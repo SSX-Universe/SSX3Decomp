@@ -82,3 +82,6 @@ or another agent, will review everything listed there.
 - **PAL builds.** After NTSC-U, support the PAL 1.0 and PAL 2.0 executables from the same source tree.
   Each version will be selected with a compile/configure flag (a version define plus its own splat
   config and symbol file), and each will be checked for a byte-identical build the same way NTSC-U is.
+- **Review build debug menu.** After the PAL builds, the review build will be added, but only for its debug
+  menu: that code will be brought into the source tree. None of the review build's bugs or other
+  differences will be carried over.
