@@ -46,6 +46,26 @@ After a full link, re-run `python3 configure.py -c -o && ninja` to get back to t
   `configure.py`.
 - When the PSP or prototype builds disagree with the retail PS2 assembly, the PS2 assembly wins.
 
+## When a function won't match
+
+If a function isn't at `MATCH` and your last 10 attempts made no progress (the match percentage and the
+`!!` rows stay the same), stop working on it:
+
+1. **Record it** in [docs/problematic_functions.md](docs/problematic_functions.md). Give the unit, the
+   mangled symbol, the best match percentage, what still differs, and what you tried.
+2. **Decide whether your best version does the same thing as the original.** Compare the logic against the
+   retail asm: same reads and writes, same calls with the same arguments, same branches and return values.
+   - **Same behaviour, different instructions** (register allocation, instruction order, a different but
+     equivalent expression): leave the readable version in place under `#ifdef SKIP_ASM`, and put a comment
+     above it with the percentage and pointing to the entry in `problematic_functions.md`.
+   - **Different behaviour** (it computes or does something the original doesn't): comment out the
+     incorrect version, keep it in the file with notes on what you tried and where it goes wrong, and
+     replace it with code that is technically correct. That code does exactly what the asm does, even if
+     it's a less readable, literal transcription. Mark it in `problematic_functions.md` too.
+
+Either way the `INCLUDE_ASM` line stays, so the linked build keeps matching. A later pass, by a person
+or another agent, will review everything listed there.
+
 ## Roadmap
 
 - **Variable names from prototype asserts.** The older PS2 builds (`disc_july17`, `disc_september112003`,

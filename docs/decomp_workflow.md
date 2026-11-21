@@ -175,6 +175,11 @@ python3 scripts/check_func.py util/menu onGainFocus__5cMenuP8cMenuSys
   Don't give up on readability to force a match. If a function only matches with unnatural code, leave it at
   its best readable version and note the percentage above it (`// 97.5%: register swap in the loop`).
 
+  If 10 attempts in a row make no progress, stop and follow "When a function won't match" in
+  [AGENTS.md](../AGENTS.md): record the function in [problematic_functions.md](problematic_functions.md).
+  Keep the readable version only if it behaves the same as the original. If it doesn't, comment it out with
+  notes and replace it with a correct literal version.
+
 ### 7. Verify the whole build
 
 Before finishing a batch:
