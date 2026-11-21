@@ -85,3 +85,6 @@ or another agent, will review everything listed there.
 - **Review build debug menu.** After the PAL builds, the review build will be added, but only for its debug
   menu: that code will be brought into the source tree. None of the review build's bugs or other
   differences will be carried over.
+- **Final cleanup.** Once the decompilation is finished, create a branch named `splat` to keep the final
+  state of the splat-based project for later reference. Then, on `main`, remove splat, the scripts, the
+  docs and the rest of the tooling until only the game code and the compile script are left.

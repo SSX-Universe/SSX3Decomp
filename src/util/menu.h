@@ -178,6 +178,53 @@ public:
     /* 0x20 */ void* Data;
 };
 
+// Edits one channel of a tARGB colour. Size 0x24.
+class cColorMenuItem : public cMenuItem {
+public:
+    enum tCMIColor {
+        CMI_Alpha = 0,
+        CMI_Red = 1,
+        CMI_Green = 2,
+        CMI_Blue = 3,
+    };
+
+    cColorMenuItem(tARGB* color, tCMIColor adjust);
+    tMIR input();
+    tRect preRender();
+    void render(const tRect& rect);
+
+    /* 0x14 */ tARGB* Color;
+    /* 0x18 */ tCMIColor Adjust;
+    /* 0x1C */ int AccelCount;
+    /* 0x20 */ int AccelDir;
+};
+
+// A non-selectable line showing a colour swatch and caption. Size 0x1C.
+class cRGBTitleMenuItem : public cMenuItem {
+public:
+    cRGBTitleMenuItem(const char* caption, tARGB* color);
+    int canHaveFocus();
+    tRect preRender();
+    void render(const tRect& rect);
+
+    /* 0x14 */ tARGB* Color;
+    /* 0x18 */ const char* Caption;
+};
+
+struct t3Vector;
+
+// A non-selectable line showing a vector's components and caption. Size 0x1C.
+class cVectorTitleMenuItem : public cMenuItem {
+public:
+    cVectorTitleMenuItem(const char* caption, t3Vector* vector);
+    int canHaveFocus();
+    tRect preRender();
+    void render(const tRect& rect);
+
+    /* 0x14 */ t3Vector* Vector;
+    /* 0x18 */ const char* Caption;
+};
+
 // Calls a function when selected. Size 0x1C.
 class cCallbackMenuItem : public cMenuItem {
 public:
@@ -344,6 +391,7 @@ public:
     virtual void drawBox(const tRect& rect, const tARGB& colour);
 
     void addItem(cMenuItem* item, int position);
+    void remItem(int index);
     void remAllItems();
     void setFocus(int item);
     int getFocus();
@@ -407,6 +455,54 @@ public:
     /* 0x5C */ cInput* Input;
     /* 0x60 */ int BoxTexture;
     /* 0x64 */ int MenuYOffset;
+};
+
+class cExpandMenuItem;
+
+// The sub-menu embedded in a cExpandMenuItem; passes its events on to the item. Size 0x134.
+class cExpandMenuItemMenu : public cMenu {
+public:
+    cExpandMenuItemMenu();
+    tMIR onCommand(cMenuItem* item, int command);
+    void onChange(cMenuItem* item);
+
+    /* 0x130 */ cExpandMenuItem* Item;
+};
+
+// An item that opens in place into a list of child items (e.g. a colour's A/R/G/B values).
+// Size 0x5AC. Adds two virtuals after cMenuItem's: onCommand (vtable+0x48) and onChange (+0x50).
+class cExpandMenuItem : public cMenuItem {
+public:
+    cExpandMenuItem(int id, cMenuItem* title);
+    void addItem(cMenuItem* item, int position);
+    void remItem(int index);
+    void remAllItems();
+    tMIR input();
+    tRect preRender();
+    void render(const tRect& rect);
+    void gainFocus(tMIGainFocus from);
+    void loseFocus();
+    void zeroValue();
+    virtual tMIR onCommand(cMenuItem* item, int command);
+    virtual void onChange(cMenuItem* item);
+
+    /* 0x014 */ cMenuItem* Title;
+    /* 0x018 */ cExpandMenuItemMenu ExpandMenu;
+    /* 0x14C */ tRect ItemRect[70];
+};
+
+// An expandable item editing a whole tARGB colour through four cColorMenuItems. Size 0x65C.
+class cARGBMenuItem : public cExpandMenuItem {
+public:
+    cARGBMenuItem(int id, const char* caption, tARGB* color);
+    tMIR input();
+
+    /* 0x5AC */ tARGB* Color;
+    /* 0x5B0 */ cColorMenuItem Alpha;
+    /* 0x5D4 */ cColorMenuItem Red;
+    /* 0x5F8 */ cColorMenuItem Green;
+    /* 0x61C */ cColorMenuItem Blue;
+    /* 0x640 */ cRGBTitleMenuItem Title;
 };
 
 #endif /* UTIL_MENU_H */

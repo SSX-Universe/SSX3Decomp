@@ -10,9 +10,9 @@ INCLUDE_ASM("util/menu", func_002CB8C8);
 
 INCLUDE_ASM("util/menu", func_002CBAC8);
 
-INCLUDE_ASM("util/menu", cMenu_addItem);
+INCLUDE_ASM("util/menu", addItem__5cMenuP9cMenuItemi);
 
-INCLUDE_ASM("util/menu", func_002CBD50);
+INCLUDE_ASM("util/menu", remItem__5cMenui);
 
 INCLUDE_ASM("util/menu", remAllItems__5cMenu);
 #ifdef SKIP_ASM
@@ -904,7 +904,26 @@ cTextMenuItem::cTextMenuItem(const char* caption, const char* text) : cMenuItem(
 
 INCLUDE_ASM("util/menu", func_002CE488);
 
-INCLUDE_ASM("util/menu", func_002CE820);
+INCLUDE_ASM("util/menu", preRender__13cTextMenuItem);
+#ifdef SKIP_ASM
+// While the item has the focus and the cursor is at the end, a "_" cursor is shown.
+tRect cTextMenuItem::preRender()
+{
+    char text[32];
+    tRect rect;
+    bool focused = (this == getMenu().getFocusItem());
+
+    strcpy(text, Text);
+    int length = strlen(Text);
+
+    if (focused && CursorPos == length && CursorPos < 15) {
+        strcat(text, "_");
+    }
+
+    rect = textPreRender(Caption, 0, text);
+    return rect;
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_002CE910);
 
@@ -916,29 +935,81 @@ INCLUDE_ASM("util/menu", preRender__14cColorMenuItem);
 
 INCLUDE_ASM("util/menu", render__14cColorMenuItemRC5tRect);
 
-INCLUDE_ASM("util/menu", func_002CF788);
+INCLUDE_ASM("util/menu", onCommand__19cExpandMenuItemMenuP9cMenuItemi);
+#ifdef SKIP_ASM
+tMIR cExpandMenuItemMenu::onCommand(cMenuItem* item, int command)
+{
+    return Item->onCommand(item, command);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CF7B8);
+INCLUDE_ASM("util/menu", onChange__19cExpandMenuItemMenuP9cMenuItem);
+#ifdef SKIP_ASM
+void cExpandMenuItemMenu::onChange(cMenuItem* item)
+{
+    Item->onChange(item);
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_002CF7E8);
 
 INCLUDE_ASM("util/menu", func_002CF860);
 
-INCLUDE_ASM("util/menu", func_002CF8D8);
+INCLUDE_ASM("util/menu", zeroValue__15cExpandMenuItem);
+#ifdef SKIP_ASM
+void cExpandMenuItem::zeroValue()
+{
+    ExpandMenu.getFocusItem()->zeroValue();
+}
+#endif
 
-INCLUDE_ASM("util/menu", cExpandMenuItem_addItem);
+INCLUDE_ASM("util/menu", addItem__15cExpandMenuItemP9cMenuItemi);
+#ifdef SKIP_ASM
+void cExpandMenuItem::addItem(cMenuItem* item, int position)
+{
+    ExpandMenu.addItem(item, position);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CF928);
+INCLUDE_ASM("util/menu", remItem__15cExpandMenuItemi);
+#ifdef SKIP_ASM
+void cExpandMenuItem::remItem(int index)
+{
+    ExpandMenu.remItem(index);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CF948);
+INCLUDE_ASM("util/menu", remAllItems__15cExpandMenuItem);
+#ifdef SKIP_ASM
+// Removes the children, keeping the title line.
+void cExpandMenuItem::remAllItems()
+{
+    ExpandMenu.remAllItems();
+    if (Title) {
+        addItem(Title, -1);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_002CF988);
 
-INCLUDE_ASM("util/menu", func_002CFA08);
+INCLUDE_ASM("util/menu", input__15cExpandMenuItem);
 
-INCLUDE_ASM("util/menu", func_002CFAF8);
+INCLUDE_ASM("util/menu", onCommand__15cExpandMenuItemP9cMenuItemi);
+#ifdef SKIP_ASM
+tMIR cExpandMenuItem::onCommand(cMenuItem* item, int command)
+{
+    return Menu->onCommand(item, command);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CFB28);
+INCLUDE_ASM("util/menu", onChange__15cExpandMenuItemP9cMenuItem);
+#ifdef SKIP_ASM
+void cExpandMenuItem::onChange(cMenuItem* item)
+{
+    Menu->onChange(this);
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_002CFB58);
 
@@ -946,11 +1017,24 @@ INCLUDE_ASM("util/menu", func_002CFD28);
 
 INCLUDE_ASM("util/menu", func_002CFE78);
 
-INCLUDE_ASM("util/menu", func_002CFEF8);
+INCLUDE_ASM("util/menu", loseFocus__15cExpandMenuItem);
+#ifdef SKIP_ASM
+void cExpandMenuItem::loseFocus()
+{
+    cMenuItem::loseFocus();
+    ExpandMenu.onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("util/menu", cRGBTitleMenuItem_cRGBTitleMenuItem);
 
-INCLUDE_ASM("util/menu", func_002CFF80);
+INCLUDE_ASM("util/menu", canHaveFocus__17cRGBTitleMenuItem);
+#ifdef SKIP_ASM
+int cRGBTitleMenuItem::canHaveFocus()
+{
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_002CFF88);
 
@@ -958,11 +1042,23 @@ INCLUDE_ASM("util/menu", func_002D0008);
 
 INCLUDE_ASM("util/menu", cARGBMenuItem_cARGBMenuItem);
 
-INCLUDE_ASM("util/menu", func_002D03D0);
+INCLUDE_ASM("util/menu", input__13cARGBMenuItem);
+#ifdef SKIP_ASM
+tMIR cARGBMenuItem::input()
+{
+    return cExpandMenuItem::input();
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_002D03F0);
 
-INCLUDE_ASM("util/menu", func_002D0448);
+INCLUDE_ASM("util/menu", canHaveFocus__20cVectorTitleMenuItem);
+#ifdef SKIP_ASM
+int cVectorTitleMenuItem::canHaveFocus()
+{
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_002D0450);
 

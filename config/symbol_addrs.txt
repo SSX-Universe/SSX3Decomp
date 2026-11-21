@@ -652,6 +652,23 @@ input__14cAngleMenuItem = 0x002CE1F0; //type:func
 preRender__14cAngleMenuItem = 0x002CE368; //type:func
 __13cTextMenuItemPCcT1 = 0x002CE418; //type:func
 
+// util/menu: expand items, title items, cMenu::remItem
+strcat = 0x004162D0; //type:func
+remItem__5cMenui = 0x002CBD50; //type:func
+preRender__13cTextMenuItem = 0x002CE820; //type:func
+onCommand__19cExpandMenuItemMenuP9cMenuItemi = 0x002CF788; //type:func
+onChange__19cExpandMenuItemMenuP9cMenuItem = 0x002CF7B8; //type:func
+zeroValue__15cExpandMenuItem = 0x002CF8D8; //type:func
+remItem__15cExpandMenuItemi = 0x002CF928; //type:func
+remAllItems__15cExpandMenuItem = 0x002CF948; //type:func
+input__15cExpandMenuItem = 0x002CFA08; //type:func
+onCommand__15cExpandMenuItemP9cMenuItemi = 0x002CFAF8; //type:func
+onChange__15cExpandMenuItemP9cMenuItem = 0x002CFB28; //type:func
+loseFocus__15cExpandMenuItem = 0x002CFEF8; //type:func
+canHaveFocus__17cRGBTitleMenuItem = 0x002CFF80; //type:func
+input__13cARGBMenuItem = 0x002D03D0; //type:func
+canHaveFocus__20cVectorTitleMenuItem = 0x002D0448; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func
@@ -715,7 +732,7 @@ cRenderStateMan_readFromReplayFrame = 0x002EF2D8; //type:func
 __13cNullMenuItemPCc = 0x002CD2A0; //type:func
 __14cSpaceMenuItemi = 0x002CD350; //type:func
 __12cIntMenuItemiPiiiPCc = 0x002CD8F8; //type:func
-cMenu_addItem = 0x002CBCC8; //type:func
+addItem__5cMenuP9cMenuItemi = 0x002CBCC8; //type:func
 operator_new = 0x00317E30; //type:func
 cReplay_addCache = 0x00270070; //type:func
 cRiderAnimBase_cRiderAnimBase = 0x003118D0; //type:func
@@ -1227,7 +1244,7 @@ cObjectInterface_getInstanceMan = 0x002D1CE0; //type:func
 cBaseClass_DynamicEmitter_reset = 0x00370D60; //type:func
 cBaseClass_DynamicEmitter_Allocate = 0x00370C60; //type:func
 cPathSys_resolvePaths = 0x0026B310; //type:func
-cExpandMenuItem_addItem = 0x002CF908; //type:func
+addItem__15cExpandMenuItemP9cMenuItemi = 0x002CF908; //type:func
 cDynamicColourEmitter_reset = 0x00371600; //type:func
 cDynamicColourEmitter_Allocate = 0x00371548; //type:func
 cPSPLightMan_cPSPLightMan = 0x0038AE10; //type:func
