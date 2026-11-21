@@ -9,13 +9,13 @@ Usage:
     python3 scripts/psp_class.py <TypeName> [<TypeName> ...]     dump the layout(s)
     python3 scripts/psp_class.py --grep <substring>               list matching type names
 Options:
-    --prx <path>   default: disc/pspdisc/USRDIR/old/ssxd_dvd.prx (debug build)
+    --prx <path>   default: pspdisc/USRDIR/old/ssxd_dvd.prx (debug build)
     --methods      also list the member functions declared in the class
 """
 import os, pickle, struct, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_PRX = os.path.join(ROOT, "disc", "pspdisc", "USRDIR", "old", "ssxd_dvd.prx")
+DEFAULT_PRX = os.path.join(ROOT, "pspdisc", "USRDIR", "old", "ssxd_dvd.prx")
 
 TAG = {0x01: "array", 0x02: "class", 0x04: "enum", 0x05: "param", 0x06: "func", 0x07: "var", 0x0D: "member",
        0x0F: "pointer", 0x10: "reference", 0x11: "cu", 0x13: "struct", 0x14: "func", 0x15: "functype",
