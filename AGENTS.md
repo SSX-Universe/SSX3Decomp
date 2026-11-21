@@ -45,6 +45,10 @@ After a full link, re-run `python3 configure.py -c -o && ninja` to get back to t
 - Don't set `gp_value` in the yaml, and don't remove `-fno-exceptions` or change the two assembler rules in
   `configure.py`.
 - When the PSP or prototype builds disagree with the retail PS2 assembly, the PS2 assembly wins.
+- Every commit that changes code regenerates `MATCHING.md` and `docs/progress.svg` (the progress graphic
+  in the README). The pre-commit hook in `scripts/hooks` does it; enable it once per clone with
+  `git config core.hooksPath scripts/hooks`. Without the hook, run
+  `python3 scripts/matching_report.py` after the dual build and commit both files with your change.
 
 ## Unnamed symbols
 

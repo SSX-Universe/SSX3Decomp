@@ -1,0 +1,60 @@
+"""Shared rules for deciding whether a decompiled function matches, from objdiff's JSON diff output.
+
+Used by check_func.py (one function) and matching_report.py (every function).
+
+A function matches when objdiff reports 100%, or when the only differences are:
+  - the trailing nop that pads the retail function to an 8-byte boundary (part of the retail symbol's
+    size but not of the compiled function's), or
+  - the name of a data symbol: retail code still refers to unsplit data as D_XXXXXXXX (or jtbl_/lit_),
+    while the C++ defines that data itself (a static table, a string literal, a vtable).
+"""
+import re
+
+DATA_SYM = re.compile(r"\b(?:D|jtbl|lit|literal)_[0-9A-Fa-f]{8}\b")
+
+
+def rows(sym):
+    out = []
+    for r in sym.get("instructions", []):
+        ins = r.get("instruction")
+        out.append((ins["formatted"] if ins else "", r.get("diff_kind", "")))
+    return out
+
+
+def _strip_syms(text):
+    return re.sub(r"%(hi|lo|gp_rel)\([^)]*\)", r"%\1(sym)", text)
+
+
+def compare(left, right):
+    """left = retail symbol, right = compiled symbol (objdiff JSON). Returns (matched, percent, notes)."""
+    pct = left.get("match_percent") or 0.0
+    if right is None:
+        return False, pct, []
+    lr, rr = rows(left), rows(right)
+    data_renames = set()
+
+    def same_but_data_name(i):
+        if i >= len(lr) or i >= len(rr):
+            return False
+        a, b = lr[i][0], rr[i][0]
+        if a == b or not DATA_SYM.search(a) or _strip_syms(a) != _strip_syms(b):
+            return False
+        m = re.search(r"%(?:hi|lo|gp_rel)\(([^)]*)\)", b)
+        data_renames.add((DATA_SYM.search(a).group(0), m.group(1) if m else "?"))
+        return True
+
+    def is_padding(i):
+        return all(lr[j][0].strip() in ("nop", "") and (j >= len(rr) or not rr[j][0].strip())
+                   for j in range(i, len(lr)))
+
+    first_diff = next((i for i in range(max(len(lr), len(rr)))
+                       if ((i < len(lr) and lr[i][1]) or (i < len(rr) and rr[i][1])) and not same_but_data_name(i)),
+                      None)
+    padded = pct < 100.0 and first_diff is not None and len(rr) <= len(lr) and is_padding(first_diff)
+    matched = pct >= 100.0 or padded or (first_diff is None and len(lr) == len(rr))
+    notes = []
+    if padded:
+        notes.append("only the trailing alignment nop differs")
+    if matched and data_renames:
+        notes.append("static data not linked yet: " + ", ".join(f"{t} = {c}" for t, c in sorted(data_renames)))
+    return matched, pct, notes

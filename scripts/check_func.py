@@ -16,6 +16,9 @@ Exit status 0 only on a MATCH.
 """
 import json, os, re, subprocess, sys, tempfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import match_rules
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OBJDIFF = os.path.join(ROOT, "tools", "objdiff", "objdiff-cli")
 
@@ -67,47 +70,8 @@ def main():
         print("functions your build defines:", ", ".join(names))
         sys.exit(1)
 
-    def rows(sym):
-        out = []
-        for r in sym.get("instructions", []):
-            ins = r.get("instruction")
-            out.append((ins["formatted"] if ins else "", r.get("diff_kind", "")))
-        return out
-
-    lr, rr = rows(left), rows(right)
-
-    # The retail symbol size includes the nop that pads the next function to 8 bytes; the compiled
-    # function's size does not. A diff that is only trailing padding nops on the target side is a match.
-    def is_padding(i):
-        return all(lr[j][0].strip() in ("nop", "") and (j >= len(rr) or not rr[j][0].strip()) for j in range(i, len(lr)))
-
-    # Retail data that has not been moved into C++ yet is still referenced as D_XXXXXXXX (or jtbl_/
-    # lit_ labels). When the C++ defines that data itself (a function-static table, a string literal),
-    # the instruction is the same but the relocation names a different symbol. Treat a row as equal
-    # when the only difference is such a data symbol name.
-    data_sym = re.compile(r"\b(?:D|jtbl|lit|literal)_[0-9A-Fa-f]{8}\b")
-    def strip_syms(text):
-        return re.sub(r"%(hi|lo|gp_rel)\([^)]*\)", r"%\1(sym)", text)
-    data_renames = set()
-    def same_but_data_name(i):
-        if i >= len(lr) or i >= len(rr):
-            return False
-        a, b = lr[i][0], rr[i][0]
-        if a == b or not data_sym.search(a) or strip_syms(a) != strip_syms(b):
-            return False
-        data_renames.add((data_sym.search(a).group(0), re.search(r"%(?:hi|lo|gp_rel)\(([^)]*)\)", b).group(1)))
-        return True
-
-    first_diff = next((i for i in range(max(len(lr), len(rr)))
-                       if ((i < len(lr) and lr[i][1]) or (i < len(rr) and rr[i][1])) and not same_but_data_name(i)), None)
-    pct = left.get("match_percent", 0.0)
-    padded = pct < 100.0 and first_diff is not None and len(rr) <= len(lr) and is_padding(first_diff)
-    matched = pct >= 100.0 or padded or (first_diff is None and len(lr) == len(rr))
-    notes = []
-    if padded:
-        notes.append("only the trailing alignment nop differs")
-    if matched and data_renames:
-        notes.append("static data not linked yet: " + ", ".join(f"{t} = {c}" for t, c in sorted(data_renames)))
+    matched, pct, notes = match_rules.compare(left, right)
+    lr, rr = match_rules.rows(left), match_rules.rows(right)
     note = f" ({'; '.join(notes)})" if notes else ""
     print(f"{symbol}: {'MATCH' if matched else f'{pct:.2f}%'}{note}  (target {left.get('size')} bytes, current {right.get('size')} bytes)")
     if matched or quiet:

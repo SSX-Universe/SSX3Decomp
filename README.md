@@ -1,5 +1,9 @@
 # SSX 3 (2003)
 
+![Decompilation progress](docs/progress.svg)
+
+Per-function status is in [MATCHING.md](MATCHING.md).
+
 This is a work-in-progress decompilation of SSX 3 (2003) for the PlayStation 2. This project builds the NTSC-U version of the game (`SLUS_207.72`, sha1 `77114dfd1205eaccf1ccc18c5f9650097fa78bd8`). Other regions and versions may be considered once NTSC-U has been completed and matched.
 
 The main goal of this project is to decompile the game code to matching source code. This project doesn't contain any game assets or original code from the game's executable. It requires your own copy of the game to build and run this project.

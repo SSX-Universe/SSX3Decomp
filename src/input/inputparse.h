@@ -1,1 +1,123 @@
-//Known file in project
+#ifndef INPUT_INPUTPARSE_H
+#define INPUT_INPUTPARSE_H
+
+#include "common.h"
+
+struct tInputOpCode;
+
+// Compiles the text input-map files (button/axis expressions assigned to input states) into op codes.
+// Layout from the SSX On Tour (PSP) debug info. bool is 4 bytes on PS2 (1 on PSP), so from ErrorFlag
+// on every member is 4 bytes further on than in the PSP build.
+class cInputMapParser {
+public:
+    enum eToken {
+        kTokenEOF = 0,
+        kTokenError = 1,
+        kTokenIdent = 2,
+        kTokenAssign = 3,
+        kTokenPeriod = 4,
+        kTokenSemicolon = 5,
+        kTokenQuestion = 6,
+        kTokenColon = 7,
+        kTokenComma = 8,
+        kTokenOpenBracket = 9,
+        kTokenCloseBracket = 10,
+        kTokenConstant = 11,
+        kTokenOr = 12,
+        kTokenAnd = 13,
+        kTokenGR = 14,
+        kTokenGE = 15,
+        kTokenLS = 16,
+        kTokenLE = 17,
+        kTokenEQ = 18,
+        kTokenNE = 19,
+        kTokenPlus = 20,
+        kTokenMinus = 21,
+        kTokenMul = 22,
+        kTokenDiv = 23,
+        kTokenNot = 24,
+        kTokenMax = 25,
+        kTokenMin = 26,
+        kTokenPow = 27,
+        kTokenAtan2 = 28,
+        kTokenAtan = 29,
+        kTokenSin = 30,
+        kTokenCos = 31,
+        kTokenExp = 32,
+        kTokenLog = 33,
+        kTokenFloor = 34,
+        kTokenCeil = 35,
+        kTokenAbs = 36,
+        kTokenSqrt = 37,
+        kTokenMinRadian = 38,
+    };
+
+    // A node of a parsed expression. Free nodes are chained through Child[0]. Size 0x10.
+    struct tParseNode {
+        /* 0x0 */ int Type;
+        /* 0x4 */ tParseNode* Child[3];
+    };
+
+    // A named sub-expression defined in the file. Size 0x44.
+    struct tIdentifier {
+        /* 0x00 */ char Name[64];
+        /* 0x40 */ tParseNode* Expression;
+    };
+
+    cInputMapParser(const char* file, int length);
+
+    void error(const char* format, ...);
+    void skipPastSemicolon();
+    tParseNode* newParseNode();
+    void freeParseNode(tParseNode* node);
+    tIdentifier* lookupIdentifierName(const char* name);
+    int configToRegister(int config);
+    int buttonToRegister(int button, int modifier);
+    void readToken();
+    void parseFile();
+    void parseStatement();
+
+    /* 0x00000 */ const char* File;
+    /* 0x00004 */ int FileLength;
+    /* 0x00008 */ const char* FilePointer;
+    /* 0x0000C */ char FileName[128];
+    /* 0x0008C */ int LineNumber;
+    /* 0x00090 */ bool IsLineStart;
+    /* 0x00094 */ bool ErrorFlag;
+    /* 0x00098 */ eToken CurrentToken;
+    /* 0x0009C */ char TokenText[64];
+    /* 0x000DC */ float TokenValue;
+    /* 0x000E0 */ tParseNode* FreeParseNodes;
+    /* 0x000E4 */ tParseNode ParseNodes[2048];
+    /* 0x080E4 */ int NumIdentifiers;
+    /* 0x080E8 */ tIdentifier Identifiers[512];
+    /* 0x108E8 */ tIdentifier* CurrentIdentifier;
+    /* 0x108EC */ int FreeRegisters[63];
+    /* 0x109E8 */ int NumFreeRegisters;
+};
+
+// Runs the input-map files through a small C-style preprocessor (comments, #include, line tags)
+// into one output buffer. Size 0x10.
+class cInputPreProcessor {
+public:
+    // A file being read. Size 0x10.
+    struct tInputSource {
+        /* 0x0 */ const char* Data;
+        /* 0x4 */ int DataLen;
+        /* 0x8 */ const char* ReadPtr;
+        /* 0xC */ int LineNumber;
+    };
+
+    void readChar(tInputSource& source);
+    void skipToEOL(tInputSource& source);
+    void writeString(const char* string);
+    void writeChar(char c);
+    void writeTagLine(int line, const char* file);
+
+    /* 0x0 */ int OutputTop;
+    /* 0x4 */ int OutputLen;
+    /* 0x8 */ char* OutputBuf;
+    /* 0xC */ int CurrentChar;  // last character read, or -1 at the end of the source
+};
+
+#endif /* INPUT_INPUTPARSE_H */

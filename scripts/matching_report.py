@@ -1,11 +1,10 @@
-"""Generates MATCHING.md, a full per-function breakdown of match status.
+"""Generates MATCHING.md (per-function match status) and docs/progress.svg (the README graphic).
 
 Requires a dual build first: `./configure.py -c -o && ninja`.
 
-For each unit, diffs obj/target against obj/current and classifies every
-function as Matching (100%, or a near-miss objdiff's own report still counts
-as matched — see README.md), Partial (has a C implementation that doesn't yet
-byte-match), or Not Started (still a raw INCLUDE_ASM stub).
+For each unit, diffs obj/target against obj/current and classifies every function as Matching (the
+same rules as scripts/check_func.py, see scripts/match_rules.py), Partial (has C++ that doesn't match
+yet) or Not Started (still a raw INCLUDE_ASM stub).
 """
 
 import json
@@ -14,6 +13,9 @@ import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import match_rules
 
 ROOT = Path(__file__).parent.parent
 OBJDIFF_CLI = ROOT / "tools" / "objdiff" / "objdiff-cli"
@@ -25,6 +27,7 @@ elif sys.platform == "darwin":
     OBJDIFF_CLI = ROOT / "tools" / "objdiff" / "objdiff-cli-macos"
 OBJDIFF_JSON = ROOT / "objdiff.json"
 OUTPUT = ROOT / "MATCHING.md"
+GRAPHIC = ROOT / "docs" / "progress.svg"
 
 
 def load_units():
@@ -91,13 +94,21 @@ def collect_functions(units):
         if data is None:
             continue
 
+        right = {s.get("name"): s for s in data.get("right", {}).get("symbols", [])
+                 if s.get("kind") == "SYMBOL_FUNCTION"}
         for sym in data.get("left", {}).get("symbols", []):
             if sym.get("kind") != "SYMBOL_FUNCTION":
                 continue
             name = sym.get("name")
             if not name or name.endswith(".NON_MATCHING"):
                 continue
-            results.append((u["name"], name, sym.get("demangled_name"), sym.get("size"), sym.get("match_percent")))
+            other = right.get(name) if base_path else None
+            if other is None:
+                status, mp = "Not Started", None
+            else:
+                matched, mp, _ = match_rules.compare(sym, other)
+                status = "Matching" if matched else "Partial"
+            results.append((u["name"], name, sym.get("demangled_name"), int(sym.get("size") or 0), status, mp))
 
         if (i + 1) % 40 == 0:
             print(f"...{i + 1}/{len(units)} units diffed", file=sys.stderr)
@@ -105,44 +116,6 @@ def collect_functions(units):
     if tmp_path.exists():
         tmp_path.unlink()
     return results
-
-
-def classify(results, matched_counts):
-    """Splits functions into Matching/Partial/Not Started per unit.
-
-    A unit's `matched_functions` count from `report generate` is usually
-    higher than the number of exactly-100% functions we see here: objdiff's
-    own report still counts a function as matched if the only remaining byte
-    difference is a relocation immediate (see the gp-relative note in
-    README.md), which shows up as a near-100% (not exactly 100%) score in a
-    plain diff. We approximate that by promoting the highest-scoring partial
-    functions in each unit up to Matching until the counts reconcile.
-    """
-    by_unit = defaultdict(list)
-    for unit, name, dem, size, mp in results:
-        by_unit[unit].append((name, dem, size, mp))
-
-    final = []
-    for unit, items in by_unit.items():
-        exact100 = [it for it in items if it[3] == 100.0]
-        partial = [it for it in items if it[3] is not None and it[3] != 100.0]
-        not_started = [it for it in items if it[3] is None]
-
-        report_mf = matched_counts.get(unit, len(exact100))
-        extra = max(0, report_mf - len(exact100))
-
-        partial_sorted = sorted(partial, key=lambda x: -x[3])
-        bonus_matching = partial_sorted[:extra]
-        real_partial = partial_sorted[extra:]
-
-        for name, dem, size, mp in exact100 + bonus_matching:
-            final.append((unit, name, dem, size, "Matching", mp))
-        for name, dem, size, mp in real_partial:
-            final.append((unit, name, dem, size, "Partial", mp))
-        for name, dem, size, mp in not_started:
-            final.append((unit, name, dem, size, "Not Started", mp))
-
-    return final
 
 
 def write_markdown(final, snapshot_date):
@@ -169,18 +142,15 @@ def write_markdown(final, snapshot_date):
     lines.append("")
     lines.append("**Status definitions:**")
     lines.append(
-        "- **Matching** — byte-for-byte identical to the retail binary (100%), or a near-miss "
-        "where objdiff's own report considers the function matched despite a lower raw "
-        "percentage (this happens for a handful of functions where the only remaining byte "
-        "difference is a relocation immediate baked in at link time by the original SN "
-        "toolchain, not a real code difference — see the gp-relative note in "
-        "[README.md](README.md))."
+        "- **Matching**: the C++ compiles to the same instructions as retail, by the rules of "
+        "`scripts/check_func.py` (it also counts a function whose only differences are the retail "
+        "alignment nop after it, or the name of a data symbol that hasn't been split out yet)."
     )
     lines.append(
-        "- **Partial** — has a C implementation (not raw `INCLUDE_ASM`) but doesn't yet "
-        "byte-match; the percentage is objdiff's fuzzy match score."
+        "- **Partial**: has C++ under `#ifdef SKIP_ASM`, but it doesn't match yet. The percentage is "
+        "objdiff's match score."
     )
-    lines.append("- **Not started** — still a raw `INCLUDE_ASM` stub with no C implementation attempted.")
+    lines.append("- **Not started**: still only an `INCLUDE_ASM` stub.")
     lines.append("")
     lines.append("| | Count | % of total |")
     lines.append("|---|---|---|")
@@ -189,12 +159,9 @@ def write_markdown(final, snapshot_date):
     lines.append(f"| Not started | {total_not_started:,} | {total_not_started / total * 100:.2f}% |")
     lines.append(f"| **Total** | **{total:,}** | |")
     lines.append("")
-    lines.append(
-        "(Total here may differ slightly from the function count in README.md's progress "
-        "table — that one comes from objdiff's own aggregate report, this one from summing "
-        "every unit's individual symbol list, and the two count a handful of duplicated/weak "
-        "symbols differently.)"
-    )
+    matched_bytes = sum(r[3] for r in final if r[4] == "Matching")
+    total_bytes = sum(r[3] for r in final)
+    lines.append(f"Code matched: {matched_bytes:,} of {total_bytes:,} bytes ({matched_bytes / total_bytes * 100:.2f}%).")
     lines.append("")
     lines.append("## Per-file summary")
     lines.append("")
@@ -251,6 +218,51 @@ def write_markdown(final, snapshot_date):
     print(f"Wrote {OUTPUT} ({total_matching} matching, {total_partial} partial, {total_not_started} not started)")
 
 
+def write_graphic(final, snapshot_date):
+    """docs/progress.svg: progress bars for matched code and matched functions."""
+    total = len(final)
+    matching = sum(1 for r in final if r[4] == "Matching")
+    partial = sum(1 for r in final if r[4] == "Partial")
+    total_bytes = sum(r[3] for r in final) or 1
+    matched_bytes = sum(r[3] for r in final if r[4] == "Matching")
+    partial_bytes = sum(r[3] for r in final if r[4] == "Partial")
+
+    width, bar_x, bar_w = 640, 24, 592
+
+    def bar(y, label, done, part, whole, detail):
+        done_w = max(0.0, bar_w * done / whole)
+        part_w = max(0.0, bar_w * part / whole)
+        pct = done / whole * 100
+        return f"""
+  <text x="{bar_x}" y="{y}" class="label">{label}</text>
+  <text x="{bar_x + bar_w}" y="{y}" class="pct" text-anchor="end">{pct:.2f}%</text>
+  <rect x="{bar_x}" y="{y + 10}" width="{bar_w}" height="18" rx="4" class="track"/>
+  <rect x="{bar_x}" y="{y + 10}" width="{done_w:.1f}" height="18" rx="4" class="done"/>
+  <rect x="{bar_x + done_w:.1f}" y="{y + 10}" width="{part_w:.1f}" height="18" class="partial"/>
+  <text x="{bar_x}" y="{y + 46}" class="detail">{detail}</text>"""
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="236" viewBox="0 0 {width} 236">
+  <style>
+    .bg {{ fill: #0d1117; }}
+    .title {{ font: 600 18px sans-serif; fill: #e6edf3; }}
+    .sub {{ font: 12px sans-serif; fill: #8b949e; }}
+    .label {{ font: 600 14px sans-serif; fill: #e6edf3; }}
+    .pct {{ font: 600 14px sans-serif; fill: #3fb950; }}
+    .detail {{ font: 12px sans-serif; fill: #8b949e; }}
+    .track {{ fill: #21262d; }}
+    .done {{ fill: #3fb950; }}
+    .partial {{ fill: #d29922; }}
+  </style>
+  <rect width="{width}" height="236" rx="10" class="bg"/>
+  <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
+  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(84, "Code", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes matched")}{bar(158, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}
+</svg>
+"""
+    GRAPHIC.parent.mkdir(exist_ok=True)
+    GRAPHIC.write_text(svg)
+    print(f"Wrote {GRAPHIC}")
+
+
 def main():
     if not (ROOT / "obj" / "target").exists() or not (ROOT / "obj" / "current").exists():
         print("obj/target and obj/current not found.")
@@ -263,11 +275,9 @@ def main():
     snapshot_date = datetime.date.today().isoformat()
 
     units = load_units()
-    report = run_report()
-    matched_counts = per_unit_matched_counts(report)
-    results = collect_functions(units)
-    final = classify(results, matched_counts)
+    final = collect_functions(units)
     write_markdown(final, snapshot_date)
+    write_graphic(final, snapshot_date)
 
 
 if __name__ == "__main__":

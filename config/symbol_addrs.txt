@@ -676,6 +676,10 @@ __15cExpandMenuItemiP9cMenuItem = 0x002CF860; //type:func
 setTitle__15cExpandMenuItemP9cMenuItem = 0x002CF988; //type:func
 __20cVectorTitleMenuItemPCcP8t3Vector = 0x002D03F0; //type:func
 
+// input/inputparse; EE C library memset
+configToRegister__15cInputMapParseri = 0x00321AD0; //type:func
+buttonToRegister__15cInputMapParserii = 0x00321AD8; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func
@@ -1109,10 +1113,10 @@ cInputMap_loadMapFile = 0x00320DB0; //type:func
 cInputMap_compileMap = 0x00320E18; //type:func
 cInputMapParser_compileStatement = 0x003245A8; //type:func
 cInputMap_purgeMapFile = 0x00320F10; //type:func
-cInputMapParser_readToken = 0x00321AF0; //type:func
+readToken__15cInputMapParser = 0x00321AF0; //type:func
 cInputMapParser_lookupModifierName = 0x003217D0; //type:func
 cInputMapParser_lookupConfigName = 0x00321880; //type:func
-cInputMapParser_parseStatement = 0x003230E0; //type:func
+parseStatement__15cInputMapParser = 0x003230E0; //type:func
 cInputMapParser_parseExpression = 0x00323268; //type:func
 cInputMapParser_parseTerm = 0x00323BD8; //type:func
 cInputMapParser_parseBinaryFunc = 0x00324138; //type:func
@@ -2327,7 +2331,7 @@ __make_dp = 0x00412778; //type:func
 __unpack_f = 0x00413068; //type:func
 __extendsfdf2 = 0x00413AF8; //type:func
 matherr = 0x00415FB8; //type:func
-__record_needed_destruction = 0x00416210; //type:func
+memset = 0x00416210; //type:func
 strncasecmp = 0x0041AB78; //type:func
 strrchr = 0x0041ACC0; //type:func
 _vfwrite = 0x0041B550; //type:func

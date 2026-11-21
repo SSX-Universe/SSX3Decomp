@@ -1,0 +1,32 @@
+#!/bin/sh
+# Regenerates MATCHING.md and docs/progress.svg before each commit that touches code, and adds them to
+# the commit. Enable once per clone with:  git config core.hooksPath scripts/hooks
+#
+# It needs the Linux build environment (WSL, venv, the dual-object build). Where that isn't available
+# (for example a Windows git client), it prints a note and lets the commit through unchanged.
+
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+# Only when sources, headers or the split/symbol config are part of the commit.
+if ! git diff --cached --name-only | grep -qE '^(src/|include/|config/)'; then
+    exit 0
+fi
+
+if [ ! -f venv/bin/activate ] || [ ! -f build.ninja ] || [ ! -d obj/current ] || ! command -v ninja >/dev/null 2>&1; then
+    echo "pre-commit: build environment not found; MATCHING.md and docs/progress.svg were not regenerated." >&2
+    echo "pre-commit: run 'python3 configure.py -c -o && ninja && python3 scripts/matching_report.py' in WSL." >&2
+    exit 0
+fi
+
+. venv/bin/activate
+if ! ninja >/tmp/ssx3-precommit-ninja.log 2>&1; then
+    echo "pre-commit: ninja failed (see /tmp/ssx3-precommit-ninja.log); progress files not regenerated." >&2
+    exit 0
+fi
+if python3 scripts/matching_report.py >/tmp/ssx3-precommit-report.log 2>&1; then
+    git add MATCHING.md docs/progress.svg
+    tail -n 2 /tmp/ssx3-precommit-report.log | head -n 1
+else
+    echo "pre-commit: matching_report.py failed (see /tmp/ssx3-precommit-report.log)." >&2
+fi
+exit 0
