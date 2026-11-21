@@ -46,6 +46,13 @@ After a full link, re-run `python3 configure.py -c -o && ninja` to get back to t
   `configure.py`.
 - When the PSP or prototype builds disagree with the retail PS2 assembly, the PS2 assembly wins.
 
+## Unnamed symbols
+
+[docs/unnamed_symbols.md](docs/unnamed_symbols.md) is a numbered to-do list of the functions and
+variables that still have placeholder names (`func_`, `D_`, `jtbl_`, raw `$gp` offsets) in code already
+examined. When you work on a function, add any unnamed function or variable it uses to that list, with
+what you learned about it. When you name one, remove it from the list.
+
 ## When a function won't match
 
 If a function isn't at `MATCH` and your last 10 attempts made no progress (the match percentage and the
