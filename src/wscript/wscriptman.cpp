@@ -1,32 +1,177 @@
 #include "common.h"
+#include "hashvalue.h"
+#include "wscript/wscriptman.h"
+#include "wscript/wscriptmission.h"
 
 INCLUDE_ASM("wscript/wscriptman", _$_12cProcessList);
+#ifdef SKIP_ASM
+cProcessList::~cProcessList()
+{
+    cWScriptProcess* next = List;
+    while (next) {
+        cWScriptProcess* process = next;
+        next = next->getNext();
+        delete process;
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", unloadSection__12cProcessListUi);
 
 INCLUDE_ASM("wscript/wscriptman", deleteAll__12cProcessList);
+#ifdef SKIP_ASM
+void cProcessList::deleteAll()
+{
+    cWScriptProcess* process;
+    while ((process = removeHead()) != 0) {
+        delete process;
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", removeHead__12cProcessList);
+#ifdef SKIP_ASM
+cWScriptProcess* cProcessList::removeHead()
+{
+    cWScriptProcess* head = List;
+    if (head) {
+        List = head->getNext();
+    }
+    return head;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B228);
+INCLUDE_ASM("wscript/wscriptman", getCount__C12cProcessList);
+#ifdef SKIP_ASM
+int cProcessList::getCount() const
+{
+    int count = 0;
+    for (cWScriptProcess* process = List; process; process = process->getNext()) {
+        count++;
+    }
+    return count;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B260);
+INCLUDE_ASM("wscript/wscriptman", addProcess__12cProcessListP15cWScriptProcess);
+#ifdef SKIP_ASM
+// Adds a process at the front of the list.
+void cProcessList::addProcess(cWScriptProcess* process)
+{
+    process->setNext(List);
+    List = process;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B270);
+INCLUDE_ASM("wscript/wscriptman", appendProcess__12cProcessListP15cWScriptProcess);
+#ifdef SKIP_ASM
+// Adds a process at the end of the list.
+void cProcessList::appendProcess(cWScriptProcess* process)
+{
+    process->setNext(0);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B2C0);
+    cWScriptProcess* last = List;
+    if (last) {
+        while (last->getNext()) {
+            last = last->getNext();
+        }
+        last->setNext(process);
+    } else {
+        List = process;
+    }
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B2D0);
+INCLUDE_ASM("wscript/wscriptman", addProcess__12cProcessListP15cWScriptMission);
+#ifdef SKIP_ASM
+void cProcessList::addProcess(cWScriptMission* mission)
+{
+    mission->setNext(List);
+    List = mission;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B320);
+INCLUDE_ASM("wscript/wscriptman", removeProcess__12cProcessListP15cWScriptProcess);
+#ifdef SKIP_ASM
+// Unlinks a process. Returns false if it was not in the list.
+bool cProcessList::removeProcess(cWScriptProcess* process)
+{
+    if (process == List) {
+        List = process->getNext();
+        return true;
+    }
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B350);
+    cWScriptProcess* next = List;
+    while (next) {
+        cWScriptProcess* prev = next;
+        next = next->getNext();
+        if (next == process) {
+            prev->setNext(next->getNext());
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B388);
+INCLUDE_ASM("wscript/wscriptman", findProcess__C12cProcessListUi);
+#ifdef SKIP_ASM
+cWScriptProcess* cProcessList::findProcess(unsigned int processId) const
+{
+    for (cWScriptProcess* process = List; process; process = process->getNext()) {
+        if (process->getProcessId() == processId) {
+            return process;
+        }
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B3F0);
+INCLUDE_ASM("wscript/wscriptman", findProcess__C12cProcessListPCc);
+#ifdef SKIP_ASM
+cWScriptProcess* cProcessList::findProcess(const char* name) const
+{
+    return findProcess(GetHashValue32(name));
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B428);
+INCLUDE_ASM("wscript/wscriptman", findMission__C12cProcessListUi);
+#ifdef SKIP_ASM
+cWScriptMission* cProcessList::findMission(unsigned int processId) const
+{
+    cWScriptMission* mission = 0;
+
+    if (processId != 0xFFFFFFFF) {
+        cWScriptProcess* process = findProcess(processId);
+        if (process && process->isMission()) {
+            mission = (cWScriptMission*)process;
+        }
+    }
+    return mission;
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptman", findMission__C12cProcessListPCc);
+#ifdef SKIP_ASM
+cWScriptMission* cProcessList::findMission(const char* name) const
+{
+    return findMission(GetHashValue32(name));
+}
+#endif
+
+INCLUDE_ASM("wscript/wscriptman", findProcess__C12cProcessListP15cWScriptProcess);
+#ifdef SKIP_ASM
+// Returns whether the process is in this list.
+bool cProcessList::findProcess(cWScriptProcess* process) const
+{
+    for (cWScriptProcess* p = List; p; p = p->getNext()) {
+        if (p == process) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", func_0030B458);
 

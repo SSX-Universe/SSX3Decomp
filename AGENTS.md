@@ -20,6 +20,7 @@ targets, recovering names and class layouts, writing the C++, and checking that 
 | `asm/` | Splat output (generated, git-ignored). `asm/nonmatchings/<unit>/<func>.s` holds the retail asm of each stub. |
 | `scripts/` | Tools: `check_func.py`, `find_candidates.py`, `psp_class.py`, `psp_disasm.py`, `matching_report.py` (the workflow doc explains each). |
 | `docs/notes/` | Notes on what functions, globals and objects do. These are leads, not truth. |
+| [SSX-Library](https://github.com/GlitcherOG/SSX-Library) | External C# library that reads and writes the SSX games' file formats. Use it to name file-related code: loaders, parsers, chunk and record structs and their fields. Check field order and sizes against the PS2 asm. |
 | `disc/` | The retail NTSC-U disc files (`disc/SLUS_207.72` is the build target). Git-ignored. |
 | `disc_psp/` | SSX On Tour (PSP). Its debug build (`USRDIR/old/ssxd_dvd.*`) has a full symbol map and DWARF types. Git-ignored. |
 | `disc_july17/`, `disc_september112003/`, `disc_koreademo/`, `disc_SSX3PS2Demo/` | PS2 prototype builds with asserts left in. Git-ignored. |

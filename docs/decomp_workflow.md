@@ -158,6 +158,10 @@ python3 scripts/check_func.py util/menu onGainFocus__5cMenuP8cMenuSys
 - `MATCH`: done.
 - `MATCH (only the trailing alignment nop differs)` also counts as done. The retail symbol size includes the
   `nop` that pads to the next 8-byte boundary; the compiled function's size doesn't.
+- `MATCH (static data not linked yet: D_0048DAF8 = pad.9)` also counts as done. The instructions are
+  identical, but your C++ defines data, such as a function-static table or a string literal, that retail
+  still references as a `D_` symbol from the unsplit data sections. Check by eye that your data has the
+  same contents as the `D_` symbol (`grep -n "glabel D_0048DAF8" -A20 asm/data/*.s`).
 - Otherwise, read the `!!` rows:
   - **Same instructions in a different order (stores, loads):** reorder the source statements. Check the
     PSP debug disassembly for the original order.

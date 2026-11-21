@@ -1,7 +1,7 @@
-tHashName32_getHashValue__FPUiPc = 0x00317618; //type:func
-GetHashValue32__FPc = 0x00317670; //type:func
-GetHashValue64__FPc = 0x003176F0; //type:func
-tHashName64_getHashValue__FPUlPc = 0x00317690; //type:func
+getHashValue__11tHashName32PCc = 0x00317618; //type:func
+GetHashValue32__FPCc = 0x00317670; //type:func
+GetHashValue64__FPCc = 0x003176F0; //type:func
+getHashValue__11tHashName64PCc = 0x00317690; //type:func
 
 BXsrand__FUi = 0x003177C8; //type:func
 BXrand__Fv = 0x003177F0; //type:func
@@ -556,6 +556,22 @@ getRightShift__8cMenuSys = 0x002CC318; //type:func
 __16cReplayFrameList = 0x0026E5A8; //type:func
 remFrame__16cReplayFrameListP12cReplayFrame = 0x0026E608; //type:func
 remTail__16cReplayFrameList = 0x0026E670; //type:func
+
+// wscript/wscriptman: cProcessList
+getCount__C12cProcessList = 0x0030B228; //type:func
+addProcess__12cProcessListP15cWScriptProcess = 0x0030B260; //type:func
+appendProcess__12cProcessListP15cWScriptProcess = 0x0030B270; //type:func
+addProcess__12cProcessListP15cWScriptMission = 0x0030B2C0; //type:func
+removeProcess__12cProcessListP15cWScriptProcess = 0x0030B2D0; //type:func
+findProcess__C12cProcessListUi = 0x0030B320; //type:func
+findProcess__C12cProcessListPCc = 0x0030B350; //type:func
+findMission__C12cProcessListUi = 0x0030B388; //type:func
+findMission__C12cProcessListPCc = 0x0030B3F0; //type:func
+findProcess__C12cProcessListP15cWScriptProcess = 0x0030B428; //type:func
+isMission__C15cWScriptProcess = 0x0030D3D8; //type:func
+
+// EE C library
+memcpy = 0x0041605C; //type:func
 
 // Spreadsheet Auto Generation
 

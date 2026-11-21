@@ -9,11 +9,12 @@ Usage (from the repo root, venv active, after `python3 configure.py -c -o`):
 
 Prints MATCH, or the objdiff match percentage plus a side-by-side listing (target = retail on the left,
 current = your C++ on the right) with the rows objdiff marks as different flagged `!!`.
-A function whose only difference is the retail alignment nop after it counts as a MATCH.
+A function whose only differences are the retail alignment nop after it, or the name of a data
+symbol (retail D_XXXXXXXX vs. data your C++ defines, e.g. a static table), counts as a MATCH.
 Branch targets print as section offsets, so they can differ between the columns without being a diff.
 Exit status 0 only on a MATCH.
 """
-import json, os, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OBJDIFF = os.path.join(ROOT, "tools", "objdiff", "objdiff-cli")
@@ -76,12 +77,34 @@ def main():
     def is_padding(i):
         return all(lr[j][0].strip() in ("nop", "") and (j >= len(rr) or not rr[j][0].strip()) for j in range(i, len(lr)))
 
+    # Retail data that has not been moved into C++ yet is still referenced as D_XXXXXXXX (or jtbl_/
+    # lit_ labels). When the C++ defines that data itself (a function-static table, a string literal),
+    # the instruction is the same but the relocation names a different symbol. Treat a row as equal
+    # when the only difference is such a data symbol name.
+    data_sym = re.compile(r"\b(?:D|jtbl|lit|literal)_[0-9A-Fa-f]{8}\b")
+    def strip_syms(text):
+        return re.sub(r"%(hi|lo|gp_rel)\([^)]*\)", r"%\1(sym)", text)
+    data_renames = set()
+    def same_but_data_name(i):
+        if i >= len(lr) or i >= len(rr):
+            return False
+        a, b = lr[i][0], rr[i][0]
+        if a == b or not data_sym.search(a) or strip_syms(a) != strip_syms(b):
+            return False
+        data_renames.add((data_sym.search(a).group(0), re.search(r"%(?:hi|lo|gp_rel)\(([^)]*)\)", b).group(1)))
+        return True
+
     first_diff = next((i for i in range(max(len(lr), len(rr)))
-                       if (i < len(lr) and lr[i][1]) or (i < len(rr) and rr[i][1])), None)
+                       if ((i < len(lr) and lr[i][1]) or (i < len(rr) and rr[i][1])) and not same_but_data_name(i)), None)
     pct = left.get("match_percent", 0.0)
     padded = pct < 100.0 and first_diff is not None and len(rr) <= len(lr) and is_padding(first_diff)
-    matched = pct >= 100.0 or padded
-    note = " (only the trailing alignment nop differs)" if padded else ""
+    matched = pct >= 100.0 or padded or (first_diff is None and len(lr) == len(rr))
+    notes = []
+    if padded:
+        notes.append("only the trailing alignment nop differs")
+    if matched and data_renames:
+        notes.append("static data not linked yet: " + ", ".join(f"{t} = {c}" for t, c in sorted(data_renames)))
+    note = f" ({'; '.join(notes)})" if notes else ""
     print(f"{symbol}: {'MATCH' if matched else f'{pct:.2f}%'}{note}  (target {left.get('size')} bytes, current {right.get('size')} bytes)")
     if matched or quiet:
         sys.exit(0 if matched else 1)

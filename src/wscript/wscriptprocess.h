@@ -1,1 +1,72 @@
-//Known file in project
+#ifndef WSCRIPT_WSCRIPTPROCESS_H
+#define WSCRIPT_WSCRIPTPROCESS_H
+
+#include "common.h"
+
+class cWScriptMan;
+class cWScriptTask;
+class cLunoTable;
+class cReplayFramePtr;
+struct tWScriptProcessData;
+struct tWScriptEvent;
+
+// The part of a process's state that is saved into replays. Size 0x10.
+class cWScriptProcessState {
+public:
+    /* 0x0 */ int State;
+    /* 0x4 */ int NumTasks;
+    /* 0x8 */ int RunningTask;
+    /* 0xC */ unsigned int SectionId;
+};
+
+// A running world script: a list of tasks plus event handlers. Size 0x60.
+// Processes are chained through Next in a cProcessList.
+// Virtual order is from the PS2 vtable (0x00489B70).
+class cWScriptProcess : public cWScriptProcessState {
+public:
+    cWScriptProcess(cWScriptMan* manager, unsigned int processId, const tWScriptProcessData* data);
+    virtual ~cWScriptProcess();
+    virtual void processComplete();
+    virtual bool isMission() const { return false; }
+    virtual void processStart();
+    virtual void processUpdate();
+    virtual void processEnd();
+    virtual void eventOnCollide();
+    virtual void eventOnJump();
+    virtual void eventOnLand();
+    virtual void eventOnTrick();
+    virtual void eventOnWipeout();
+    virtual void eventOnReset();
+    virtual void eventOnCollect();
+    virtual void eventOnEvent1();
+    virtual void eventOnEvent2();
+    virtual void eventOnEvent3();
+
+    void update();
+    void dispatchProcessEvent(const tWScriptEvent& event);
+    void dispatchTaskEvent(const tWScriptEvent& event);
+    void endTask();
+    void end();
+    unsigned int getRunningTaskId() const;
+    void gotoTask(unsigned int taskId);
+    void advanceToTask(unsigned int taskId);
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
+
+    cWScriptProcess* getNext() const { return Next; }
+    void setNext(cWScriptProcess* next) { Next = next; }
+    cLunoTable* getLocalTable() const { return Local; }
+    unsigned int getProcessId() const { return ProcessId; }
+
+    /* 0x10 */ cWScriptMan* Manager;
+    /* 0x14 */ cWScriptTask* Tasks;
+    /* 0x18 */ cWScriptProcess* Next;
+    /* 0x1C */ cLunoTable* Local;
+    /* 0x20 */ unsigned int ProcessId;
+    /* 0x24 */ unsigned int SectionId;
+    /* 0x28 */ const char* ProcessScriptCode[3];
+    /* 0x34 */ const char* EventScriptCode[10];
+    /* 0x5C */ // vtable pointer
+};
+
+#endif /* WSCRIPT_WSCRIPTPROCESS_H */

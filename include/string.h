@@ -1,0 +1,23 @@
+#ifndef STRING_H
+#define STRING_H
+
+// Minimal stand-in for the EE C library's <string.h> (newlib), until the SDK headers are added.
+
+#ifndef _SIZE_T
+#define _SIZE_T
+typedef unsigned int size_t;
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void* memcpy(void* dest, const void* src, size_t n);
+void* memset(void* dest, int c, size_t n);
+size_t strlen(const char* s);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* STRING_H */

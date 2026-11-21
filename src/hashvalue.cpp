@@ -1,64 +1,65 @@
 #include "common.h"
-
-int GetHashValue32(char* param_1);
-int tHashName32_getHashValue(uint*, char*);
-
+#include "hashvalue.h"
+#include "md5.h"
+#include <string.h>
 
 //100%
 //https://decomp.me/scratch/YWMcE
-INCLUDE_ASM("hashvalue", tHashName32_getHashValue__FPUiPc);
+INCLUDE_ASM("hashvalue", getHashValue__11tHashName32PCc);
 #ifdef SKIP_ASM
-int tHashName32_getHashValue(uint* out, char* str) {
-    uint hash = 0;
-    uint top;
+unsigned int tHashName32::getHashValue(const char* name)
+{
+    unsigned int hash = 0;
+    unsigned int top;
 
-    while (*str) {
-        hash = (hash << 4) + *str++;
+    while (*name) {
+        hash = (hash << 4) + *name++;
         top = hash & 0xF0000000;
         if (top != 0) {
             hash = (hash ^ (top >> 23)) ^ top;
         }
     }
 
-    *out = hash;
-    return *out;
+    Value = hash;
+    return Value;
 }
 #endif
 
 //100%
 //https://decomp.me/scratch/VD967
-INCLUDE_ASM("hashvalue", GetHashValue32__FPc);
+INCLUDE_ASM("hashvalue", GetHashValue32__FPCc);
 #ifdef SKIP_ASM
-int GetHashValue32(char* param_1) {
-    char hash[4];
-    return tHashName32_getHashValue((uint*)hash, param_1);
+unsigned int GetHashValue32(const char* name)
+{
+    tHashName32 hash;
+    return hash.getHashValue(name);
 }
 #endif
 
-//99.17%
-//https://decomp.me/scratch/ZrcdK
-INCLUDE_ASM("hashvalue", tHashName64_getHashValue__FPUlPc);
+INCLUDE_ASM("hashvalue", getHashValue__11tHashName64PCc);
 #ifdef SKIP_ASM
-ulong tHashName64_getHashValue(ulong* out, char* str) {
-    //char md5[96];
-    ulong hash[2];
+unsigned long tHashName64::getHashValue(const char* name)
+{
+    md5_state_t state;
+    unsigned long digest[2];
 
-    //md5_init(md5);
-    //md5_append(md5, str, strlen(str));
-    //md5_finish(md5, hash);
-    *out = hash[0];
-    return hash[0];
+    md5_init(&state);
+    md5_append(&state, (const md5_byte_t*)name, strlen(name));
+    md5_finish(&state, (md5_byte_t*)digest);
+
+    Value = digest[0];
+    return Value;
 }
 #endif
-
 
 //100%
 //https://decomp.me/scratch/I4NLb
-INCLUDE_ASM("hashvalue", GetHashValue64__FPc);
+INCLUDE_ASM("hashvalue", GetHashValue64__FPCc);
 #ifdef SKIP_ASM
-ulong GetHashValue64(char* str) {
-    char hash[8];
-    return tHashName64_getHashValue((ulong*)hash, str);
+unsigned long GetHashValue64(const char* name)
+{
+    tHashName64 hash;
+    return hash.getHashValue(name);
 }
 #endif
 
