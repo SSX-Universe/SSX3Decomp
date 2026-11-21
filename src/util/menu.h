@@ -154,6 +154,108 @@ public:
     /* 0x14 */ const char* Caption;
 };
 
+// Sends Arg to the menu's onCommand() when selected. Size 0x24.
+class cCommandMenuItem : public cMenuItem {
+public:
+    cCommandMenuItem();
+    cCommandMenuItem(int id);
+    cCommandMenuItem(int id, const char* caption, int arg);
+    void init(const char* caption, int arg);
+    tMIR input();
+    tRect preRender();
+    void render(const tRect& rect);
+
+    void setStateText(const char* state) { State = state; }
+    void setCaption(const char* caption) { Caption = caption; }
+    const char* getCaption() { return Caption; }
+    void setData(void* data) { Data = data; }
+    void* getData() { return Data; }
+
+    /* 0x14 */ const char* Caption;
+    /* 0x18 */ const char* State;  // optional text shown on the right
+    /* 0x1C */ int Arg;
+    /* 0x20 */ void* Data;
+};
+
+// Calls a function when selected. Size 0x1C.
+class cCallbackMenuItem : public cMenuItem {
+public:
+    cCallbackMenuItem();
+    cCallbackMenuItem(int id, const char* caption, void (*callback)());
+    void init(const char* caption, void (*callback)());
+    tMIR input();
+    tRect preRender();
+    void render(const tRect& rect);
+
+    void setCaption(const char* caption) { Caption = caption; }
+    const char* getCaption() { return Caption; }
+
+    /* 0x14 */ const char* Caption;
+    /* 0x18 */ void (*Callback)();
+};
+
+// Edits a signed char between Min and Max. Size 0x2C.
+class cCharMenuItem : public cMenuItem {
+public:
+    cCharMenuItem();
+    cCharMenuItem(int id);
+    cCharMenuItem(int id, char* value, char min, char max, const char* caption);
+    void setMinMax(int min, int max);
+    void zeroValue();
+    tMIR input();
+    tRect preRender();
+    void render(const tRect& rect);
+
+    /* 0x14 */ const char* Caption;
+    /* 0x18 */ char* Value;
+    /* 0x1C */ char Min;
+    /* 0x1D */ char Max;
+    /* 0x20 */ int AccelCount;  // frames the stick has been held in one direction
+    /* 0x24 */ int AccelDir;    // -1, 0 or 1
+    /* 0x28 */ float Fraction;
+};
+
+// Edits an int between Min and Max. Size 0x30.
+class cIntMenuItem : public cMenuItem {
+public:
+    cIntMenuItem();
+    cIntMenuItem(int id);
+    cIntMenuItem(int id, int* value, int min, int max, const char* caption);
+    void setMinMax(int min, int max);
+    void zeroValue();
+    tMIR input();
+    tRect preRender();
+    void render(const tRect& rect);
+
+    /* 0x14 */ const char* Caption;
+    /* 0x18 */ int* Value;
+    /* 0x1C */ int Min;
+    /* 0x20 */ int Max;
+    /* 0x24 */ int AccelCount;
+    /* 0x28 */ int AccelDir;
+    /* 0x2C */ float Fraction;
+};
+
+// Edits a float between Min and Max; the shown value is Value * ValueScale + ValueOffset. Size 0x34.
+class cFloatMenuItem : public cMenuItem {
+public:
+    cFloatMenuItem();
+    cFloatMenuItem(int id, float* value, float min, float max, const char* caption);
+    void zeroValue();
+    tMIR input();
+    tRect preRender();
+    void render(const tRect& rect);
+
+    /* 0x14 */ const char* Caption;
+    /* 0x18 */ float* Value;
+    /* 0x1C */ float Min;
+    /* 0x20 */ float Max;
+    /* 0x24 */ float ValueScale;
+    /* 0x28 */ float ValueOffset;
+    /* 0x2C */ int AccelCount;
+    /* 0x30 */ int AccelDir;
+};
+
 // An on/off item showing OnText or OffText. Size 0x24.
 class cBoolMenuItem : public cMenuItem {
 public:

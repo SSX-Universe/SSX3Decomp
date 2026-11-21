@@ -31,7 +31,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 | 11 | `D_00445D40` | 0x00445D40 | `cCrowdRender2D_init__Fv` | Inside #9: the animation name strings. |
 | 12 | `jtbl_00486630` | 0x00486630 | `func_002CC0C0` (util/menu) | Switch jump table in `cMenuSys::input` (#5). |
 | 13 | `D_004866B8` | 0x004866B8 | `cEnumMenuItem::render` | String "-- Invalid --", shown when the value matches no tag. Will become a string literal. |
-| 14 | `D_004866E0` | 0x004866E0 | `preRender__12cIntMenuItem` | String "-9999999": the widest value, used to size the item. |
+| 14 | `D_004866E0` | 0x004866E0 | `cCharMenuItem::preRender`, `cIntMenuItem::preRender` | String "-9999999": the widest value, used to size the item. |
 | 15 | `D_004866F0` | 0x004866F0 | `preRender__14cFloatMenuItem` | String "-9999999.999": the widest value for float items. |
 | 16 | `D_00486C50` | 0x00486C50 | `cSpaceMenuItem::cSpaceMenuItem` | vtable: `_vt$14cSpaceMenuItem`. |
 | 17 | `D_00486CA0` | 0x00486CA0 | `cNullMenuItem::cNullMenuItem` | vtable: `_vt$13cNullMenuItem`. |
@@ -55,12 +55,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 | 30 | `+0x2A74($gp)` | 0x004A5B64 | `cCrowdAnim2D_cCrowdAnim2D__FPvT0` | crowdrender2d global. |
 | 31 | `+0x2A90($gp)` | 0x004A5B80 | `cCrowdRender2D_init`, `cCrowdRender2D_purge` | crowdrender2d global. |
 | 32 | `-0x3FF4($gp)` | 0x0049F0FC | `func_002CC350` (util/menu) | Float constant 0.85 (font scale in `cMenuSys::render`). |
-| 33 | `-0x3FF0($gp)` | 0x0049F100 | `input__12cIntMenuItem` | Float constant -0.1: stick dead zone. |
-| 34 | `-0x3FEC($gp)` | 0x0049F104 | `input__12cIntMenuItem` | Float constant 0.1: stick dead zone. |
-| 35 | `-0x3FE8($gp)` | 0x0049F108 | `input__12cIntMenuItem` | Float constant 0.1: acceleration step. |
-
-## Names to double-check
-
-| # | Symbol | Address | Note |
-|---|---|---|---|
-| 36 | `zeroValue__12cIntMenuItem`, `input__12cIntMenuItem` | 0x002CD578, 0x002CD5A0 | Named `cIntMenuItem` from PSP vtable matching, but they use `cCharMenuItem`'s layout (byte `Value`, `AccelCount` at 0x20). They are probably `cCharMenuItem` methods; check the neighbouring functions and the vtables. |
+| 33 | `-0x3FF0($gp)` | 0x0049F100 | `input__13cCharMenuItem` | Float constant -0.1: stick dead zone. |
+| 34 | `-0x3FEC($gp)` | 0x0049F104 | `input__13cCharMenuItem` | Float constant 0.1: stick dead zone. |
+| 35 | `-0x3FE8($gp)` | 0x0049F108 | `input__13cCharMenuItem` | Float constant 0.1: acceleration step. |
+| 36 | `D_004A3970` | 0x004A3970 | `cCharMenuItem::render`, `cIntMenuItem::render` | `"%d"` format string for `sprintf`. |

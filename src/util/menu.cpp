@@ -1,6 +1,7 @@
 #include "common.h"
 #include "util/menu.h"
 #include "input/input.h"
+#include <stdio.h>
 
 INCLUDE_ASM("util/menu", func_002CB880);
 
@@ -410,31 +411,140 @@ void cPopMenuItem::render(const tRect& rect)
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002CCF08);
+INCLUDE_ASM("util/menu", __16cCommandMenuItem);
+#ifdef SKIP_ASM
+cCommandMenuItem::cCommandMenuItem() : cMenuItem(-1)
+{
+    Caption = 0;
+    Arg = 0;
+    Data = 0;
+    State = 0;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CCF50);
+INCLUDE_ASM("util/menu", __16cCommandMenuItemi);
+#ifdef SKIP_ASM
+cCommandMenuItem::cCommandMenuItem(int id) : cMenuItem(id)
+{
+    Caption = 0;
+    Arg = 0;
+    Data = 0;
+    State = 0;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CCF98);
+INCLUDE_ASM("util/menu", __16cCommandMenuItemiPCci);
+#ifdef SKIP_ASM
+cCommandMenuItem::cCommandMenuItem(int id, const char* caption, int arg) : cMenuItem(id)
+{
+    Caption = caption;
+    Arg = arg;
+    Data = 0;
+    State = 0;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CCFF8);
+INCLUDE_ASM("util/menu", init__16cCommandMenuItemPCci);
+#ifdef SKIP_ASM
+void cCommandMenuItem::init(const char* caption, int arg)
+{
+    Caption = caption;
+    Arg = arg;
+    State = 0;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD008);
+INCLUDE_ASM("util/menu", input__16cCommandMenuItem);
+#ifdef SKIP_ASM
+tMIR cCommandMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
 
-INCLUDE_ASM("util/menu", func_002CD090);
+    if (!isLocked() && result == MIR_Null && getKey() == kMenuKeySelect) {
+        result = getMenu().onCommand(this, Arg);
+    }
+    return result;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD0E8);
+INCLUDE_ASM("util/menu", preRender__16cCommandMenuItem);
+#ifdef SKIP_ASM
+tRect cCommandMenuItem::preRender()
+{
+    if (State) {
+        return textPreRender(Caption, 0, State);
+    }
+    return textPreRender(0, Caption, 0);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD128);
+INCLUDE_ASM("util/menu", render__16cCommandMenuItemRC5tRect);
+#ifdef SKIP_ASM
+void cCommandMenuItem::render(const tRect& rect)
+{
+    if (State) {
+        textRender(rect, Caption, 0, State);
+    } else {
+        textRender(rect, 0, Caption, 0);
+    }
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD168);
+INCLUDE_ASM("util/menu", __17cCallbackMenuItem);
+#ifdef SKIP_ASM
+cCallbackMenuItem::cCallbackMenuItem() : cMenuItem(-1)
+{
+    Caption = 0;
+    Callback = 0;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD1C0);
+INCLUDE_ASM("util/menu", __17cCallbackMenuItemiPCcPFv_v);
+#ifdef SKIP_ASM
+cCallbackMenuItem::cCallbackMenuItem(int id, const char* caption, void (*callback)()) : cMenuItem(id)
+{
+    Caption = caption;
+    Callback = callback;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD1D0);
+INCLUDE_ASM("util/menu", init__17cCallbackMenuItemPCcPFv_v);
+#ifdef SKIP_ASM
+void cCallbackMenuItem::init(const char* caption, void (*callback)())
+{
+    Caption = caption;
+    Callback = callback;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD240);
+INCLUDE_ASM("util/menu", input__17cCallbackMenuItem);
+#ifdef SKIP_ASM
+tMIR cCallbackMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
 
-INCLUDE_ASM("util/menu", func_002CD278);
+    if (!isLocked() && result == MIR_Null && getKey() == kMenuKeySelect) {
+        Callback();
+    }
+    return result;
+}
+#endif
+
+INCLUDE_ASM("util/menu", preRender__17cCallbackMenuItem);
+#ifdef SKIP_ASM
+tRect cCallbackMenuItem::preRender()
+{
+    return textPreRender(Caption, 0, "[Callback on Select]");
+}
+#endif
+
+INCLUDE_ASM("util/menu", render__17cCallbackMenuItemRC5tRect);
+#ifdef SKIP_ASM
+void cCallbackMenuItem::render(const tRect& rect)
+{
+    textRender(rect, Caption, 0, "[Callback on Select]");
+}
+#endif
 
 INCLUDE_ASM("util/menu", __13cNullMenuItemPCc);
 #ifdef SKIP_ASM
@@ -502,39 +612,210 @@ void cSpaceMenuItem::render(const tRect& rect)
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002CD3F8);
+INCLUDE_ASM("util/menu", __13cCharMenuItem);
+#ifdef SKIP_ASM
+cCharMenuItem::cCharMenuItem() : cMenuItem(-1)
+{
+    Caption = 0;
+    Value = 0;
+    Min = 0;
+    Max = 0;
+    AccelDir = 0;
+    AccelCount = 0;
+    Fraction = 0.0f;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD450);
+INCLUDE_ASM("util/menu", __13cCharMenuItemi);
+#ifdef SKIP_ASM
+cCharMenuItem::cCharMenuItem(int id) : cMenuItem(id)
+{
+    Caption = 0;
+    Value = 0;
+    Min = 0;
+    Max = 0;
+    AccelDir = 0;
+    AccelCount = 0;
+    Fraction = 0.0f;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD4A0);
+INCLUDE_ASM("util/menu", __13cCharMenuItemiPcccPCc);
+#ifdef SKIP_ASM
+cCharMenuItem::cCharMenuItem(int id, char* value, char min, char max, const char* caption) : cMenuItem(id)
+{
+    Caption = caption;
+    Value = value;
+    Min = min;
+    Max = max;
+    AccelDir = 0;
+    AccelCount = 0;
+    Fraction = 0.0f;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD528);
+INCLUDE_ASM("util/menu", setMinMax__13cCharMenuItemii);
+#ifdef SKIP_ASM
+// Changes the range and clamps the current value into it.
+void cCharMenuItem::setMinMax(int min, int max)
+{
+    Min = min;
+    Max = max;
+
+    if (Value) {
+        if (*Value < Min) {
+            *Value = Min;
+        }
+        if (*Value > Max) {
+            *Value = Max;
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("util/menu", zeroValue__13cCharMenuItem);
+#ifdef SKIP_ASM
+// Resets to 0, or to Min when 0 is out of range.
+void cCharMenuItem::zeroValue()
+{
+    if (Min <= 0) {
+        *Value = 0;
+    } else {
+        *Value = Min;
+    }
+}
+#endif
+
+INCLUDE_ASM("util/menu", input__13cCharMenuItem);
+
+INCLUDE_ASM("util/menu", preRender__13cCharMenuItem);
+#ifdef SKIP_ASM
+tRect cCharMenuItem::preRender()
+{
+    return textPreRender(Caption, 0, "-9999999");
+}
+#endif
+
+INCLUDE_ASM("util/menu", render__13cCharMenuItemRC5tRect);
+#ifdef SKIP_ASM
+void cCharMenuItem::render(const tRect& rect)
+{
+    char text[100];
+
+    sprintf(text, "%d", *Value);
+    textRender(rect, Caption, 0, text);
+}
+#endif
+
+INCLUDE_ASM("util/menu", __12cIntMenuItem);
+#ifdef SKIP_ASM
+cIntMenuItem::cIntMenuItem() : cMenuItem(-1)
+{
+    Caption = 0;
+    Value = 0;
+    Min = 0;
+    Max = 0;
+    AccelDir = 0;
+    AccelCount = 0;
+    Fraction = 0.0f;
+}
+#endif
+
+INCLUDE_ASM("util/menu", __12cIntMenuItemi);
+#ifdef SKIP_ASM
+cIntMenuItem::cIntMenuItem(int id) : cMenuItem(id)
+{
+    Caption = 0;
+    Value = 0;
+    Min = 0;
+    Max = 0;
+    AccelDir = 0;
+    AccelCount = 0;
+    Fraction = 0.0f;
+}
+#endif
+
+INCLUDE_ASM("util/menu", __12cIntMenuItemiPiiiPCc);
+#ifdef SKIP_ASM
+cIntMenuItem::cIntMenuItem(int id, int* value, int min, int max, const char* caption) : cMenuItem(id)
+{
+    Caption = caption;
+    Value = value;
+    Min = min;
+    Max = max;
+    AccelDir = 0;
+    AccelCount = 0;
+    Fraction = 0.0f;
+}
+#endif
+
+INCLUDE_ASM("util/menu", setMinMax__12cIntMenuItemii);
+#ifdef SKIP_ASM
+// Changes the range and clamps the current value into it.
+void cIntMenuItem::setMinMax(int min, int max)
+{
+    Min = min;
+    Max = max;
+
+    if (Value) {
+        if (*Value < Min) {
+            *Value = Min;
+        }
+        if (*Value > Max) {
+            *Value = Max;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", zeroValue__12cIntMenuItem);
+#ifdef SKIP_ASM
+// Resets to 0, or to Min when 0 is out of range.
+void cIntMenuItem::zeroValue()
+{
+    if (Min <= 0) {
+        *Value = 0;
+    } else {
+        *Value = Min;
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", input__12cIntMenuItem);
 
 INCLUDE_ASM("util/menu", preRender__12cIntMenuItem);
+#ifdef SKIP_ASM
+tRect cIntMenuItem::preRender()
+{
+    return textPreRender(Caption, 0, "-9999999");
+}
+#endif
 
 INCLUDE_ASM("util/menu", render__12cIntMenuItemRC5tRect);
+#ifdef SKIP_ASM
+void cIntMenuItem::render(const tRect& rect)
+{
+    char text[100];
 
-INCLUDE_ASM("util/menu", func_002CD850);
+    sprintf(text, "%d", *Value);
+    textRender(rect, Caption, 0, text);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD8A8);
-
-INCLUDE_ASM("util/menu", cIntMenuItem_cIntMenuItem);
-
-INCLUDE_ASM("util/menu", func_002CD978);
-
-INCLUDE_ASM("util/menu", func_002CD9B8);
-
-INCLUDE_ASM("util/menu", func_002CD9D8);
-
-INCLUDE_ASM("util/menu", func_002CDBF0);
-
-INCLUDE_ASM("util/menu", func_002CDC28);
-
-INCLUDE_ASM("util/menu", func_002CDC88);
+INCLUDE_ASM("util/menu", __14cFloatMenuItem);
+#ifdef SKIP_ASM
+cFloatMenuItem::cFloatMenuItem() : cMenuItem(-1)
+{
+    ValueScale = 1.0f;
+    Caption = 0;
+    Value = 0;
+    Min = 0;
+    Max = 0;
+    AccelDir = 0;
+    AccelCount = 0;
+    ValueOffset = 0;
+}
+#endif
 
 INCLUDE_ASM("util/menu", cFloatMenuItem_cFloatMenuItem);
 

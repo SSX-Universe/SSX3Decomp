@@ -615,6 +615,37 @@ input__12cPopMenuItem = 0x002CCE38; //type:func
 preRender__12cPopMenuItem = 0x002CCEA8; //type:func
 render__12cPopMenuItemRC5tRect = 0x002CCEE0; //type:func
 
+// util/menu: command and callback items
+__16cCommandMenuItem = 0x002CCF08; //type:func
+__16cCommandMenuItemi = 0x002CCF50; //type:func
+__16cCommandMenuItemiPCci = 0x002CCF98; //type:func
+init__16cCommandMenuItemPCci = 0x002CCFF8; //type:func
+input__16cCommandMenuItem = 0x002CD008; //type:func
+preRender__16cCommandMenuItem = 0x002CD090; //type:func
+render__16cCommandMenuItemRC5tRect = 0x002CD0E8; //type:func
+__17cCallbackMenuItem = 0x002CD128; //type:func
+__17cCallbackMenuItemiPCcPFv_v = 0x002CD168; //type:func
+init__17cCallbackMenuItemPCcPFv_v = 0x002CD1C0; //type:func
+input__17cCallbackMenuItem = 0x002CD1D0; //type:func
+preRender__17cCallbackMenuItem = 0x002CD240; //type:func
+render__17cCallbackMenuItemRC5tRect = 0x002CD278; //type:func
+
+// util/menu: cCharMenuItem (was misnamed cIntMenuItem)
+__13cCharMenuItem = 0x002CD3F8; //type:func
+__13cCharMenuItemi = 0x002CD450; //type:func
+__13cCharMenuItemiPcccPCc = 0x002CD4A0; //type:func
+setMinMax__13cCharMenuItemii = 0x002CD528; //type:func
+
+// util/menu: cIntMenuItem, cFloatMenuItem
+__12cIntMenuItem = 0x002CD850; //type:func
+__12cIntMenuItemi = 0x002CD8A8; //type:func
+setMinMax__12cIntMenuItemii = 0x002CD978; //type:func
+zeroValue__12cIntMenuItem = 0x002CD9B8; //type:func
+input__12cIntMenuItem = 0x002CD9D8; //type:func
+preRender__12cIntMenuItem = 0x002CDBF0; //type:func
+render__12cIntMenuItemRC5tRect = 0x002CDC28; //type:func
+__14cFloatMenuItem = 0x002CDC88; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func
@@ -677,7 +708,7 @@ cWorldPainterMan_reset = 0x002C03E8; //type:func
 cRenderStateMan_readFromReplayFrame = 0x002EF2D8; //type:func
 __13cNullMenuItemPCc = 0x002CD2A0; //type:func
 __14cSpaceMenuItemi = 0x002CD350; //type:func
-cIntMenuItem_cIntMenuItem = 0x002CD8F8; //type:func
+__12cIntMenuItemiPiiiPCc = 0x002CD8F8; //type:func
 cMenu_addItem = 0x002CBCC8; //type:func
 operator_new = 0x00317E30; //type:func
 cReplay_addCache = 0x00270070; //type:func
@@ -1516,7 +1547,7 @@ HUFF_analysis__FP17HuffEncodeContextUiUi = 0x002C8E48; //type:func
 HUFF_pack__FP17HuffEncodeContextP13HUFFMemStructUi = 0x002C9A48; //type:func
 HUFF_packfile__FP17HuffEncodeContextP13HUFFMemStructT1ii = 0x002C9F60; //type:func
 textPreRender__9cMenuItemPCcN21 = 0x002CA4C8; //type:func
-preRender__12cIntMenuItem = 0x002CD7B8; //type:func
+preRender__13cCharMenuItem = 0x002CD7B8; //type:func
 preRender__14cFloatMenuItem = 0x002CDFA0; //type:func
 prettyFloat__Ff = 0x002CDFD8; //type:func
 preRender__14cColorMenuItem = 0x002CEEE8; //type:func
@@ -2386,9 +2417,9 @@ OnEndObjectUse__16cScriptObjCamerai = 0x0027D8D8; //type:func
 GetNumScriptEntities__16cScriptObjCamera = 0x00284A88; //type:func
 GetScriptEntity__16cScriptObjCamerai = 0x00284A90; //type:func
 canHaveFocus__9cMenuItem = 0x002CA320; //type:func
-zeroValue__12cIntMenuItem = 0x002CD578; //type:func
-input__12cIntMenuItem = 0x002CD5A0; //type:func
-render__12cIntMenuItemRC5tRect = 0x002CD7F0; //type:func
+zeroValue__13cCharMenuItem = 0x002CD578; //type:func
+input__13cCharMenuItem = 0x002CD5A0; //type:func
+render__13cCharMenuItemRC5tRect = 0x002CD7F0; //type:func
 input__14cFloatMenuItem = 0x002CDD78; //type:func
 zeroValue__14cFloatMenuItem = 0x002CDF78; //type:func
 render__14cFloatMenuItemRC5tRect = 0x002CE100; //type:func
