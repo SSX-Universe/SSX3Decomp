@@ -669,6 +669,13 @@ canHaveFocus__17cRGBTitleMenuItem = 0x002CFF80; //type:func
 input__13cARGBMenuItem = 0x002D03D0; //type:func
 canHaveFocus__20cVectorTitleMenuItem = 0x002D0448; //type:func
 
+// util/menu: cMenu ctor, expand/title item constructors
+__5cMenu = 0x002CAA58; //type:func
+__15cExpandMenuItem = 0x002CF7E8; //type:func
+__15cExpandMenuItemiP9cMenuItem = 0x002CF860; //type:func
+setTitle__15cExpandMenuItemP9cMenuItem = 0x002CF988; //type:func
+__20cVectorTitleMenuItemPCcP8t3Vector = 0x002D03F0; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func
@@ -1308,7 +1315,7 @@ render__14cAngleMenuItemRC5tRect = 0x002CE3A0; //type:func
 HUFF_about = 0x002C8348; //type:func
 get_string = 0x002D27B0; //type:func
 get_data = 0x002D2868; //type:func
-cRGBTitleMenuItem_cRGBTitleMenuItem = 0x002CFF28; //type:func
+__17cRGBTitleMenuItemPCcP5tARGB = 0x002CFF28; //type:func
 cConsoleConfig_setTimeString = 0x002C6F78; //type:func
 USTR_vsprintf = 0x003DC450; //type:func
 cBoardTrailFX_initialize = 0x002E81E8; //type:func

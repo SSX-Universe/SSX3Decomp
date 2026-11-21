@@ -15,6 +15,8 @@ Add new entries at the bottom of the table, and put details in a section below i
 | Unit | Symbol | Best | Status | What differs |
 |---|---|---|---|---|
 | util/menu | `render__13cEnumMenuItemRC5tRect` | 78.47% | equivalent | Loop layout: retail enters the loop through a jump to the test and hoists `%hi` of the "-- Invalid --" string above the loop |
+| util/menu | `__15cExpandMenuItem` | 69.17% | equivalent | Embedded cExpandMenuItemMenu construction: extra saved register for `&ExpandMenu`; retail stores its vtable relative to `this` |
+| util/menu | `__15cExpandMenuItemiP9cMenuItem` | 50.43% | equivalent | Same as above, and retail has no `ItemRect` constructor loop in this constructor while the default constructor does |
 
 <!--
 Template for the details section of an entry:
@@ -40,3 +42,18 @@ Template for the details section of an entry:
 - **Ideas:** the string may have been a file-static `const char*` or array (the PSP build loads it through a
   global pointer); try a static array, or a different `NumTags`/`Tags` access such as a local copy before
   the loop.
+
+## util/menu: __15cExpandMenuItem and __15cExpandMenuItemiP9cMenuItem
+
+- **Best:** 69.17% and 50.43%. Parked after 3 attempts (fewer than the usual 10) to keep moving; the C++
+  behaves the same as the original.
+- **Differs:** the compiled versions keep `this + 0x18` (the embedded `ExpandMenu`) in its own saved
+  register and store the `cExpandMenuItemMenu` vtable at `0x12C(s0)`; retail passes `this + 0x18` only
+  in `a0` and stores the vtable at `0x144(this)`. Retail's default constructor runs an empty 70-iteration
+  loop (the `ItemRect[70]` elements' empty `tRect()` constructor), but the `(int, cMenuItem*)`
+  constructor has no loop at all.
+- **Tried:** `cExpandMenuItemMenu` with an inline empty constructor and with an implicit one (no change);
+  `tRect` without a default constructor (doesn't compile: `tRect rect;` is used elsewhere).
+- **Ideas:** `ItemRect` may have been a different element type, or the arrays may differ between builds;
+  try `Title` set in the body instead of the initializer list; try `ExpandMenu.Item = this` placed before
+  other statements; check the PSP debug versions with `psp_disasm.py "cExpandMenuItem::cExpandMenuItem(int, cMenuItem *)"`.

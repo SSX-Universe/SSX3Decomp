@@ -13,6 +13,29 @@ INCLUDE_ASM("util/menu", func_002CBAC8);
 INCLUDE_ASM("util/menu", addItem__5cMenuP9cMenuItemi);
 
 INCLUDE_ASM("util/menu", remItem__5cMenui);
+#ifdef SKIP_ASM
+void cMenu::remItem(int index)
+{
+    for (int i = index; i < NumItems - 1; i++) {
+        Items[i] = Items[i + 1];
+    }
+    NumItems--;
+
+    // Keep the focus on the same item, and inside the list.
+    if (index < FocusItem) {
+        FocusItem--;
+    }
+    if (FocusItem >= NumItems) {
+        FocusItem = NumItems - 1;
+    }
+    if (index == FocusItem) {
+        checkFocus();
+    }
+    if (FocusItem < 0) {
+        FocusItem = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", remAllItems__5cMenu);
 #ifdef SKIP_ASM
@@ -951,9 +974,26 @@ void cExpandMenuItemMenu::onChange(cMenuItem* item)
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002CF7E8);
+INCLUDE_ASM("util/menu", __15cExpandMenuItem);
+#ifdef SKIP_ASM
+// Not matching yet (same behaviour); see docs/problematic_functions.md.
+cExpandMenuItem::cExpandMenuItem() : cMenuItem(-1), Title(0)
+{
+    ExpandMenu.Item = this;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CF860);
+INCLUDE_ASM("util/menu", __15cExpandMenuItemiP9cMenuItem);
+#ifdef SKIP_ASM
+// Not matching yet (same behaviour); see docs/problematic_functions.md.
+cExpandMenuItem::cExpandMenuItem(int id, cMenuItem* title) : cMenuItem(id), Title(title)
+{
+    ExpandMenu.Item = this;
+    if (Title) {
+        addItem(Title, -1);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", zeroValue__15cExpandMenuItem);
 #ifdef SKIP_ASM
@@ -991,7 +1031,21 @@ void cExpandMenuItem::remAllItems()
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002CF988);
+INCLUDE_ASM("util/menu", setTitle__15cExpandMenuItemP9cMenuItem);
+#ifdef SKIP_ASM
+// Replaces the title line (always the first child).
+void cExpandMenuItem::setTitle(cMenuItem* title)
+{
+    for (int i = 0; i < ExpandMenu.NumItems; i++) {
+        if (ExpandMenu.Items[i] == Title) {
+            ExpandMenu.remItem(i);
+            break;
+        }
+    }
+    Title = title;
+    addItem(title, 0);
+}
+#endif
 
 INCLUDE_ASM("util/menu", input__15cExpandMenuItem);
 
@@ -1026,7 +1080,14 @@ void cExpandMenuItem::loseFocus()
 }
 #endif
 
-INCLUDE_ASM("util/menu", cRGBTitleMenuItem_cRGBTitleMenuItem);
+INCLUDE_ASM("util/menu", __17cRGBTitleMenuItemPCcP5tARGB);
+#ifdef SKIP_ASM
+cRGBTitleMenuItem::cRGBTitleMenuItem(const char* caption, tARGB* color) : cMenuItem(-1)
+{
+    Color = color;
+    Caption = caption;
+}
+#endif
 
 INCLUDE_ASM("util/menu", canHaveFocus__17cRGBTitleMenuItem);
 #ifdef SKIP_ASM
@@ -1050,7 +1111,14 @@ tMIR cARGBMenuItem::input()
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002D03F0);
+INCLUDE_ASM("util/menu", __20cVectorTitleMenuItemPCcP8t3Vector);
+#ifdef SKIP_ASM
+cVectorTitleMenuItem::cVectorTitleMenuItem(const char* caption, t3Vector* vector) : cMenuItem(-1)
+{
+    Vector = vector;
+    Caption = caption;
+}
+#endif
 
 INCLUDE_ASM("util/menu", canHaveFocus__20cVectorTitleMenuItem);
 #ifdef SKIP_ASM

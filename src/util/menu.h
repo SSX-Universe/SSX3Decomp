@@ -462,7 +462,6 @@ class cExpandMenuItem;
 // The sub-menu embedded in a cExpandMenuItem; passes its events on to the item. Size 0x134.
 class cExpandMenuItemMenu : public cMenu {
 public:
-    cExpandMenuItemMenu();
     tMIR onCommand(cMenuItem* item, int command);
     void onChange(cMenuItem* item);
 
@@ -473,7 +472,9 @@ public:
 // Size 0x5AC. Adds two virtuals after cMenuItem's: onCommand (vtable+0x48) and onChange (+0x50).
 class cExpandMenuItem : public cMenuItem {
 public:
+    cExpandMenuItem();
     cExpandMenuItem(int id, cMenuItem* title);
+    void setTitle(cMenuItem* title);
     void addItem(cMenuItem* item, int position);
     void remItem(int index);
     void remAllItems();
