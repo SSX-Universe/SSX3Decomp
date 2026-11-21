@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 import os
+import re
 import shutil
 import sys
 import json
@@ -23,7 +24,7 @@ ELF_PATH = f"{OUTDIR}/{BASENAME}"
 MAP_PATH = f"{OUTDIR}/{BASENAME}.map"
 PRE_ELF_PATH = f"{OUTDIR}/{BASENAME}.elf"
 
-COMMON_INCLUDES = "-Iinclude -isystem include/sdk/ee -isystem include/gcc"
+COMMON_INCLUDES = "-Iinclude -Isrc -isystem include/sdk/ee -isystem include/gcc"
 
 
 CC_DIR = f"{TOOLS_DIR}/cc/eegcc-2.95.3-V1.36"
@@ -31,7 +32,7 @@ DRIVER_PATH_FLAG = f"-B{CC_DIR}/lib/gcc-lib/ee/2.95.3/"
 
 # See tools/cc/README.md for how these were gathered
 COMMON_CFLAGS = "-O2"
-COMMON_CXXFLAGS = ""
+COMMON_CXXFLAGS = "-fno-exceptions"
 
 COMPILE_C_RULE = f"{CC_DIR}/bin/ee-gcc2953.exe -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} $in"
 COMPILE_CXX_RULE = f"{CC_DIR}/bin/ee-gcc2953.exe -xc++ -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} {COMMON_CXXFLAGS} $in"
@@ -205,8 +206,18 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         command=f"{COMPILE_C_RULE} $cflags -o $out && {cross}strip $out -N dummy-symbol-name",
     )
 
+    # INCLUDE_ASM code is assembled with binutils: EE GCC's own assembler wrongly pads loops in it
+    # whose first instructions carry a relocation (its R5900 short-loop workaround).
     ninja.rule(
         "cpp",
+        description="cpp $in",
+        command=f"{COMPILE_CXX_RULE} $cflags -S -o $out.s && {cross}as -no-pad-sections -EL -march=5900 -mabi=eabi -Iinclude $out.s -o $out && {cross}strip $out -N dummy-symbol-name",
+    )
+
+    # Compiled C++ (the -DSKIP_ASM objects) keeps EE GCC's own assembler: retail code was assembled
+    # with its `move` encoding and short-loop padding, which binutils doesn't reproduce.
+    ninja.rule(
+        "cpp_ee_as",
         description="cpp $in",
         command=f"{COMPILE_CXX_RULE} $cflags -o $out && {cross}strip $out -N dummy-symbol-name",
     )
@@ -247,18 +258,19 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                 build(entry.object_path, entry.src_paths, "as", out_dir="obj/current", extra_flags="-DSKIP_ASM")
             else:
                 build(entry.object_path, entry.src_paths, "as")
+        # CommonSegCpp subclasses CommonSegC, so it must be checked first
+        elif isinstance(seg, splat.segtypes.common.cpp.CommonSegCpp):
+            if dual_objects:
+                build(entry.object_path, entry.src_paths, "cpp", out_dir="obj/target", collect_objdiff=True, orig_entry=entry)
+                build(entry.object_path, entry.src_paths, "cpp_ee_as", out_dir="obj/current", extra_flags="-DSKIP_ASM")
+            else:
+                build(entry.object_path, entry.src_paths, "cpp")
         elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
             if dual_objects:
                 build(entry.object_path, entry.src_paths, "cc", out_dir="obj/target", collect_objdiff=True, orig_entry=entry)
                 build(entry.object_path, entry.src_paths, "cc", out_dir="obj/current", extra_flags="-DSKIP_ASM")
             else:
                 build(entry.object_path, entry.src_paths, "cc")
-        elif isinstance(seg, splat.segtypes.common.cpp.CommonSegCpp):
-            if dual_objects:
-                build(entry.object_path, entry.src_paths, "cpp", out_dir="obj/target", collect_objdiff=True, orig_entry=entry)
-                build(entry.object_path, entry.src_paths, "cpp", out_dir="obj/current", extra_flags="-DSKIP_ASM")
-            else:
-                build(entry.object_path, entry.src_paths, "cpp")
         elif isinstance(seg, splat.segtypes.common.databin.CommonSegDatabin):
             if dual_objects:
                 build(entry.object_path, entry.src_paths, "as", out_dir="obj/target", collect_objdiff=True, orig_entry=entry)
@@ -349,6 +361,21 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     else:
         print("Not adding sha1 rule")
 
+def fix_vu_acc_registers():
+    # splat writes the VU0 special registers (ACC, Q, I, R) without a '$' in C/C++ segments, for
+    # EE GCC's old assembler, but the cpp rule assembles with binutils, which needs the '$'.
+    vu_line = re.compile(r"^(\s*(?:/\*.*?\*/\s*)?v\w*(?:\.\w+)?\s)(.*)$")
+    reg = re.compile(r"(?<![\w$])(ACC|Q|I|R)\b")
+    for path in (ROOT / "asm" / "nonmatchings").rglob("*.s"):
+        lines = path.read_text(encoding="utf-8").split("\n")
+        fixed = []
+        for line in lines:
+            m = vu_line.match(line)
+            fixed.append(m.group(1) + reg.sub(r"$\1", m.group(2)) if m else line)
+        if fixed != lines:
+            path.write_text("\n".join(fixed), encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Configure the project")
     parser.add_argument(
@@ -390,6 +417,7 @@ def main():
             return
 
     split.main([YAML_FILE], modes="all", verbose=False)
+    fix_vu_acc_registers()
 
     linker_entries = split.linker_writer.entries
 

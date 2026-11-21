@@ -1,1 +1,49 @@
-//Known file in project
+#ifndef REPLAY_FRAMEPTR_H
+#define REPLAY_FRAMEPTR_H
+
+#include "common.h"
+
+class cInstanceNode;
+struct tInstanceRecord;
+struct tFramePos;
+struct tFramePtrSave;
+
+// Replay stream interface: no data, just the vtable pointer at 0x0.
+// Virtual order follows the PSP debug info (which readReplayInstance/writeReplayInstance
+// overload comes first is not confirmed yet).
+class cBxReplayFrame {
+public:
+    virtual void write(const char* data, int size);
+    virtual void read(char* data, int size);
+    virtual tInstanceRecord* readReplayInstance(cInstanceNode* node);
+    virtual tInstanceRecord* readReplayInstance();
+    virtual void writeReplayInstance(cInstanceNode* node);
+    virtual void writeReplayInstance(const tInstanceRecord* record);
+};
+
+// A block of replay data with separate read and write cursors. Size 0x14.
+class cReplayFramePtr : public cBxReplayFrame {
+public:
+    cReplayFramePtr();
+    ~cReplayFramePtr();
+
+    void initBlock(int size);
+    void purgeBlock();
+    void clearBlock();
+    bool loadBlock(char** data, tFramePtrSave* save);
+    void setBlock(char* block, int size);
+    void putFrameBlock(bool);
+    void getFrameBlock(bool);
+    void readRewind();
+    void writeRewind();
+    void getReadPos(tFramePos& pos);
+    void setReadPos(const tFramePos& pos);
+
+    /* 0x00 */ // vtable pointer (cBxReplayFrame)
+    /* 0x04 */ char* Block;
+    /* 0x08 */ char* WriteData;
+    /* 0x0C */ char* ReadData;
+    /* 0x10 */ int Size;
+};
+
+#endif /* REPLAY_FRAMEPTR_H */

@@ -1,1 +1,68 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("animation/animsequencer", func_00313868);
+
+INCLUDE_ASM("animation/animsequencer", func_00313938);
+
+INCLUDE_ASM("animation/animsequencer", func_003139A8);
+
+INCLUDE_ASM("animation/animsequencer", cAnimSequence_fadeWeight);
+
+INCLUDE_ASM("animation/animsequencer", func_00313A20);
+
+INCLUDE_ASM("animation/animsequencer", func_00313A70);
+
+INCLUDE_ASM("animation/animsequencer", func_00313AD8);
+
+INCLUDE_ASM("animation/animsequencer", func_00313B38);
+
+INCLUDE_ASM("animation/animsequencer", func_00313BA8);
+
+INCLUDE_ASM("animation/animsequencer", removeAllTriggers__13cAnimSequence);
+
+INCLUDE_ASM("animation/animsequencer", func_00313C50);
+
+INCLUDE_ASM("animation/animsequencer", func_00313CF0);
+
+INCLUDE_ASM("animation/animsequencer", func_00313D10);
+
+INCLUDE_ASM("animation/animsequencer", func_00313D28);
+
+INCLUDE_ASM("animation/animsequencer", func_00313D40);
+
+INCLUDE_ASM("animation/animsequencer", func_00313D58);
+
+INCLUDE_ASM("animation/animsequencer", func_00313D70);
+
+INCLUDE_ASM("animation/animsequencer", func_00313DD0);
+
+INCLUDE_ASM("animation/animsequencer", func_00314050);
+
+INCLUDE_ASM("animation/animsequencer", init__14cAnimSequencer);
+
+INCLUDE_ASM("animation/animsequencer", func_003142F8);
+
+INCLUDE_ASM("animation/animsequencer", func_00314368);
+
+INCLUDE_ASM("animation/animsequencer", func_003143C8);
+
+INCLUDE_ASM("animation/animsequencer", func_00314418);
+
+INCLUDE_ASM("animation/animsequencer", func_00314518);
+
+INCLUDE_ASM("animation/animsequencer", func_00314588);
+
+INCLUDE_ASM("animation/animsequencer", expire__14cAnimSequencerP13cAnimSequence);
+
+INCLUDE_ASM("animation/animsequencer", expireAll__14cAnimSequencer);
+
+INCLUDE_ASM("animation/animsequencer", func_003146D0);
+
+INCLUDE_ASM("animation/animsequencer", func_00314718);
+
+INCLUDE_ASM("animation/animsequencer", cAnimSequencer_getSequence);
+
+INCLUDE_ASM("animation/animsequencer", func_00314788);
+
+INCLUDE_ASM("animation/animsequencer", func_003147B8);
+

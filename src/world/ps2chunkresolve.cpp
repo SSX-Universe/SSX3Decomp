@@ -1,1 +1,14 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("world/ps2chunkresolve", func_003ABF20);
+
+INCLUDE_ASM("world/ps2chunkresolve", func_003ABF50);
+
+INCLUDE_ASM("world/ps2chunkresolve", func_003ABFC0);
+
+INCLUDE_ASM("world/ps2chunkresolve", func_003AC048);
+
+INCLUDE_ASM("world/ps2chunkresolve", func_003AC2A8);
+
+INCLUDE_ASM("world/ps2chunkresolve", func_003AC358);
+

@@ -1,0 +1,207 @@
+# Decompiling functions: step-by-step workflow
+
+This is the procedure for turning `INCLUDE_ASM` stubs into matching C++. It is written so that a person or an
+AI agent can follow it without prior context.
+
+## Goals
+
+- **The PS2 binary is the target.** A function is done when EE GCC 2.95.3 compiles your C++ to the same
+  instructions as retail `SLUS_207.72`, checked with objdiff. Nothing else counts as matching.
+- **It is C++, written the way the original programmers wrote it.** That means real classes with
+  member functions, constructors and destructors, `this`, enums, `bool`, and member names.
+  Do not write C-style `func(int* param_1)` or pointer arithmetic on raw offsets. Do not use `extern "C"`.
+  Someone tracing calls through `src/` should be able to read it like source code.
+- **Keep the linked ELF byte-identical.** The `INCLUDE_ASM` line stays in place, and the C++ goes
+  under `#ifdef SKIP_ASM` directly below it. The full build links the assembly. The `-o` build compiles the
+  C++ into `obj/current` so objdiff can compare it.
+
+## Tools
+
+All commands run inside WSL from the repo root, with `. venv/bin/activate`.
+
+| Command | What it does |
+|---|---|
+| `python3 scripts/find_candidates.py [max_insns] [path filter]` | Lists named functions in `src/` that have no C++ yet, smallest first. |
+| `python3 scripts/psp_class.py [--methods] <Type>...` | Prints a class, struct, enum or typedef from the PSP debug build's DWARF: member names, types and offsets, bases and declared methods. `--grep <text>` searches type names. |
+| `python3 scripts/psp_disasm.py "<Class::method(args)>"` | Disassembles a function from the **unoptimised** PSP debug build. `--grep <text>` searches the map. |
+| `python3 scripts/check_func.py <unit> <mangled symbol>` | Rebuilds one unit and diffs one function with objdiff. It prints `MATCH`, or a side-by-side listing with the differing rows marked `!!`. |
+| `asm/nonmatchings/<unit>/<symbol>.s` | The retail assembly of a function. Splat writes it only for functions listed in a `.cpp` file's `INCLUDE_ASM` lines. |
+| `disc/pspdisc/USRDIR/old/ssxd_dvd.map` | The PSP debug map: every function with its demangled name, address and size. |
+
+### What the PSP build is good for
+
+SSX On Tour (PSP) shares SSX 3's code base, and its debug `.prx` carries full DWARF type information.
+
+- **Names.** It shows which class and method a PS2 function is. The map is demangled, so you write the
+  GCC 2.95 mangled name yourself (see below).
+- **Layouts.** It gives real member names and offsets. Polymorphic classes use the same GCC 2.x layout
+  on both builds: the vtable pointer comes after the members of the first class that declares virtuals.
+  For example, `cMenuItem` has its vtable pointer at 0x10 and `cMenu` at 0x12C.
+- **Statement order.** The debug build is compiled with `-O0`, so its code follows the source statement
+  by statement. When the scheduled PS2 code doesn't make the order obvious, write the statements in the
+  PSP order. It also shows calls to inline helpers that the PS2 build folded away. For example,
+  `cMenuSys::init` calls `setFont(0)`.
+
+Treat the PSP build as a lead, not as truth. It is newer than the PS2 build. It has asserts (`bxFailAssert`)
+that retail PS2 compiles out, and it has some PSP-only code. A few PSP-derived names in `symbol_addrs.txt`
+are wrong. For example, the functions labelled `cIntMenuItem::zeroValue/input` use `cCharMenuItem`'s layout.
+**When the PSP build and the PS2 assembly disagree, the PS2 assembly wins.**
+
+## Procedure
+
+### 1. Pick a group of related functions
+
+Run `find_candidates.py` and pick a **class**, not scattered functions. Methods of one class share a
+header, and small accessors are quick wins that pin down the layout. Look at neighbouring `func_XXXXXXXX`
+stubs in the same file too. The PS2 functions of one class sit together, and the PSP map lists the same
+class's methods with sizes, which usually identifies them.
+
+### 2. Gather facts before writing code
+
+1. Read the PS2 assembly of every function you will write. `asm/nonmatchings/<unit>/<name>.s`
+   is the source of truth.
+2. Dump the class layouts: `psp_class.py --methods cFoo cBar`. Check each offset the PS2 code touches
+   against the dump.
+3. Get exact signatures: `psp_disasm.py --grep "cFoo::"`. Parameter types come from the demangled map
+   names.
+4. For any virtual call (`lw vptr; lh delta,N(vt); lw fn,N+4(vt); jalr`), work out the slot. The vtable
+   has 8-byte entries, and slot 0 (offset 0) is reserved, so offset `N` is the `N/8`-th virtual function
+   in declaration order, counting from 1. Declare the virtuals in the order the DWARF method list gives
+   them, and confirm the slots against the PS2 code.
+5. If the statement order is unclear, read the PSP debug disassembly with `psp_disasm.py`.
+
+### 3. Name the functions
+
+Give every function you write, and every function it calls, its real mangled name in
+`config/symbol_addrs.txt`. Add the names above the `// Spreadsheet Auto Generation` line, under a comment
+naming the unit. A call to a function that is still named `func_XXXXXXXX` will not match, because objdiff
+compares relocation symbol names.
+
+GCC 2.95 mangling, in short:
+
+| Kind | Mangled form | Example |
+|---|---|---|
+| Method | `name__<len><Class><params>` | `getFocus__5cMenu`, `activate__8cMenuSysi` |
+| Const method | `name__C<len><Class><params>` | `getMissionID__C19cBEMissionInterfacei` |
+| Constructor | `__<len><Class><params>` | `__8cMenuSys`, `__16cReplayFrameList` |
+| Destructor | `_$_<len><Class>` | `_$_8cMenuSys` |
+| Plain function | `name__F<params>` | `GetHashValue32__FPc` |
+
+- Basic types: `v` void, `b` bool, `c` char, `i` int, `Ui` unsigned int, `f` float, `P` pointer,
+  `R` reference, `C` const.
+- Class types are written as `<len><Name>`, for example `P8cMenuSys`.
+- A repeated type is written `T<n>` (once) or `N<count><n>` (several times in a row), where `n` is the
+  1-based index of the earlier parameter. For example, `textPreRender__9cMenuItemPCcN21` is
+  `cMenuItem::textPreRender(const char*, const char*, const char*)`.
+- Global `operator new` and `operator delete` are `__builtin_new` and `__builtin_delete`. A destructor's
+  `delete this` calls `__builtin_delete`.
+
+After editing `symbol_addrs.txt`, also rename the matching `INCLUDE_ASM(...)` lines in the `.cpp` file. Then
+run `python3 configure.py -c -o` so splat regenerates `asm/nonmatchings` under the new names.
+
+### 4. Write the header
+
+Each `src/<dir>/<file>.cpp` gets a `src/<dir>/<file>.h` with the real class definitions:
+
+- members in offset order, with offset comments (`/* 0x48 */ tMenuKeys Key;`), and a comment marking where
+  the vtable pointer sits;
+- enums with their real enumerator names (from `psp_class.py`);
+- forward declarations for classes you don't need the inside of;
+- one-line inline accessors where the PSP debug build has them as separate inline functions (they are in
+  the high `0x43xxxx`–`0x44xxxx` range of the PSP map);
+- comments only for things a reader can't see in the code, such as what a list's Head and Tail mean, or
+  which parts of the layout are still unconfirmed.
+
+If a stub header for the class already exists (for example in `src/_Unknown/`), point its users at the
+real header and delete the stub.
+
+### 5. Write the function
+
+In the `.cpp` file:
+
+```cpp
+#include "common.h"
+#include "util/menu.h"
+
+INCLUDE_ASM("util/menu", onGainFocus__5cMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cMenu::onGainFocus(cMenuSys* menuSys)
+{
+    MenuSys = menuSys;
+
+    // Items may have been removed since this menu was last open.
+    if (FocusItem >= NumItems) {
+        FocusItem = NumItems - 1;
+    }
+
+    Items[FocusItem]->gainFocus(MIGF_FromOutside);
+    checkFocus();
+}
+#endif
+```
+
+Style:
+
+- Use real names everywhere. Rename parameters from the DWARF or the map; if a name is unknown, pick a
+  descriptive one, never `param_1`.
+- Use enum constants instead of numbers when an enum exists (`kIS_MenuLeft`, not `0x3E`).
+- Use `0` for null pointers (this is pre-C++11 code; GCC 2.95 has no `nullptr`).
+- Use 4-space indents and put braces on their own line for functions.
+
+### 6. Check, then iterate
+
+```sh
+python3 configure.py -c -o      # only after symbol or INCLUDE_ASM changes
+python3 scripts/check_func.py util/menu onGainFocus__5cMenuP8cMenuSys
+```
+
+- `MATCH`: done.
+- `MATCH (only the trailing alignment nop differs)` also counts as done. The retail symbol size includes the
+  `nop` that pads to the next 8-byte boundary; the compiled function's size doesn't.
+- Otherwise, read the `!!` rows:
+  - **Same instructions in a different order (stores, loads):** reorder the source statements. Check the
+    PSP debug disassembly for the original order.
+  - **Missing or extra register moves, or a different `s` register:** change how values are held. Use a
+    temporary, or the reverse, or reorder the conditions.
+  - **Call target is a `func_` name, or a different name:** fix `symbol_addrs.txt` and the declaration.
+  - **Different vtable offset:** the virtual declaration order is wrong.
+  - **`daddu` vs `addu`, `bnel`/`beql` branch likelies, `$gp` loads:** these come from the compiler. Don't
+    hand-tune them; change the C++ until GCC produces them.
+
+  Don't give up on readability to force a match. If a function only matches with unnatural code, leave it at
+  its best readable version and note the percentage above it (`// 97.5%: register swap in the loop`).
+
+### 7. Verify the whole build
+
+Before finishing a batch:
+
+```sh
+python3 configure.py -c && ninja                        # full link
+sha1sum disc/SLUS_207.72 out/SLUS_207.72                # must both be 77114dfd1205eaccf1ccc18c5f9650097fa78bd8
+python3 configure.py -c -o && ninja                     # restore the dual-object build for objdiff
+```
+
+Re-run `check_func.py` on functions that already matched, if your header changes could affect them (for
+example, when you replace a stub header they included).
+
+## Things that bite
+
+- **Never set `gp_value` in `config/ssx3_us.yaml`.** The old EE assembler rejects `%gp_rel`, and the build
+  breaks.
+- **`$` in symbol names.** Destructors (`_$_8cMenuSys`) have `$` in their names. Quote them in shell
+  commands (`'_$_8cMenuSys'`). If a command passes through another shell layer, such as `wsl.exe` from
+  Windows, escape the `$` too.
+- **Two assemblers.** `INCLUDE_ASM` objects are assembled with binutils `as`; the compiled C++ in
+  `obj/current` uses EE GCC's own assembler, as retail did. This is already set up in `configure.py`;
+  don't change it.
+- **`-fno-exceptions`** is required. Without it every C++ object grows a `.data` frame table and the ELF
+  stops matching.
+- **Inline virtual functions are emitted at the end of the translation unit** that emits the vtable. That's
+  why some small methods, such as `cMenuItem::zeroValue`, sit after the rest of a file's code.
+
+## Record what you learn
+
+- Add the new names to `config/symbol_addrs.txt` (step 3).
+- If you find a wrong PSP-derived name, fix it in `symbol_addrs.txt` and say why in a comment next to it.
+- Write notes about what a function or object does in [`notes/`](notes/), in the file for its
+  `src/` directory.

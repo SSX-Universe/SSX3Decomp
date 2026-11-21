@@ -28,9 +28,9 @@ INCLUDE_ASM("bx/bxstring", func_00318540);
 
 INCLUDE_ASM("bx/bxstring", func_003185C8);
 
-INCLUDE_ASM("bx/bxstring", func_00318630);
+INCLUDE_ASM("bx/bxstring", __pl__FRC9cBXStringPCc);
 
-INCLUDE_ASM("bx/bxstring", func_003186D0);
+INCLUDE_ASM("bx/bxstring", __pl__FPCcRC9cBXString);
 
 INCLUDE_ASM("bx/bxstring", func_00318760);
 

@@ -1,1 +1,190 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("main/gamerender", set__11cPauseState11tPauseState);
+
+INCLUDE_ASM("main/gamerender", func_00244278);
+
+INCLUDE_ASM("main/gamerender", func_00244280);
+
+INCLUDE_ASM("main/gamerender", func_00244288);
+
+INCLUDE_ASM("main/gamerender", func_00244290);
+
+INCLUDE_ASM("main/gamerender", func_00244298);
+
+INCLUDE_ASM("main/gamerender", func_002442A0);
+
+INCLUDE_ASM("main/gamerender", func_002442A8);
+
+INCLUDE_ASM("main/gamerender", func_002442B0);
+
+INCLUDE_ASM("main/gamerender", func_002442B8);
+
+INCLUDE_ASM("main/gamerender", func_002442C0);
+
+INCLUDE_ASM("main/gamerender", func_002442C8);
+
+INCLUDE_ASM("main/gamerender", func_002442D0);
+
+INCLUDE_ASM("main/gamerender", func_002442D8);
+
+INCLUDE_ASM("main/gamerender", func_002442E0);
+
+INCLUDE_ASM("main/gamerender", func_002442E8);
+
+INCLUDE_ASM("main/gamerender", func_002442F0);
+
+INCLUDE_ASM("main/gamerender", func_002442F8);
+
+INCLUDE_ASM("main/gamerender", func_00244300);
+
+INCLUDE_ASM("main/gamerender", func_00244308);
+
+INCLUDE_ASM("main/gamerender", func_00244310);
+
+INCLUDE_ASM("main/gamerender", func_00244318);
+
+INCLUDE_ASM("main/gamerender", func_00244320);
+
+INCLUDE_ASM("main/gamerender", func_00244328);
+
+INCLUDE_ASM("main/gamerender", func_00244330);
+
+INCLUDE_ASM("main/gamerender", func_00244338);
+
+INCLUDE_ASM("main/gamerender", func_00244340);
+
+INCLUDE_ASM("main/gamerender", func_00244348);
+
+INCLUDE_ASM("main/gamerender", func_00244350);
+
+INCLUDE_ASM("main/gamerender", func_00244358);
+
+INCLUDE_ASM("main/gamerender", func_00244360);
+
+INCLUDE_ASM("main/gamerender", func_00244368);
+
+INCLUDE_ASM("main/gamerender", func_00244370);
+
+INCLUDE_ASM("main/gamerender", func_00244388);
+
+INCLUDE_ASM("main/gamerender", getCurrentRenderView__5cGame);
+
+INCLUDE_ASM("main/gamerender", func_002443B0);
+
+INCLUDE_ASM("main/gamerender", func_002443C0);
+
+INCLUDE_ASM("main/gamerender", func_002443F0);
+
+INCLUDE_ASM("main/gamerender", func_002443F8);
+
+INCLUDE_ASM("main/gamerender", func_00244400);
+
+INCLUDE_ASM("main/gamerender", func_00244408);
+
+INCLUDE_ASM("main/gamerender", func_00244410);
+
+INCLUDE_ASM("main/gamerender", func_00244478);
+
+INCLUDE_ASM("main/gamerender", func_002444A8);
+
+INCLUDE_ASM("main/gamerender", func_002444D8);
+
+INCLUDE_ASM("main/gamerender", func_002444F0);
+
+INCLUDE_ASM("main/gamerender", func_00244520);
+
+INCLUDE_ASM("main/gamerender", func_00244528__Fv);
+
+INCLUDE_ASM("main/gamerender", func_00244530);
+
+INCLUDE_ASM("main/gamerender", func_00244538__Fv);
+
+INCLUDE_ASM("main/gamerender", func_00244540__Fv);
+
+INCLUDE_ASM("main/gamerender", func_00244548);
+
+INCLUDE_ASM("main/gamerender", func_00244550__Fv);
+
+INCLUDE_ASM("main/gamerender", func_00244558__Fv);
+
+INCLUDE_ASM("main/gamerender", func_00244560);
+
+INCLUDE_ASM("main/gamerender", func_00244590);
+
+INCLUDE_ASM("main/gamerender", func_002445C0);
+
+INCLUDE_ASM("main/gamerender", func_002445F0);
+
+INCLUDE_ASM("main/gamerender", func_00244620__Fv);
+
+INCLUDE_ASM("main/gamerender", func_00244628__Fv);
+
+INCLUDE_ASM("main/gamerender", func_00244630);
+
+INCLUDE_ASM("main/gamerender", func_00244660);
+
+INCLUDE_ASM("main/gamerender", func_00244690);
+
+INCLUDE_ASM("main/gamerender", func_002446C0);
+
+INCLUDE_ASM("main/gamerender", func_002446F0);
+
+INCLUDE_ASM("main/gamerender", func_00244720);
+
+INCLUDE_ASM("main/gamerender", func_00244750);
+
+INCLUDE_ASM("main/gamerender", func_00244758);
+
+INCLUDE_ASM("main/gamerender", func_00244760);
+
+INCLUDE_ASM("main/gamerender", func_00244768);
+
+INCLUDE_ASM("main/gamerender", func_00244770);
+
+INCLUDE_ASM("main/gamerender", func_00244790);
+
+INCLUDE_ASM("main/gamerender", func_002447B0);
+
+INCLUDE_ASM("main/gamerender", func_002447C0);
+
+INCLUDE_ASM("main/gamerender", func_002447C8);
+
+INCLUDE_ASM("main/gamerender", func_002447D8);
+
+INCLUDE_ASM("main/gamerender", func_002447F0);
+
+INCLUDE_ASM("main/gamerender", func_00244810);
+
+INCLUDE_ASM("main/gamerender", func_00244830);
+
+INCLUDE_ASM("main/gamerender", func_00244838);
+
+INCLUDE_ASM("main/gamerender", func_00244840);
+
+INCLUDE_ASM("main/gamerender", func_00244848);
+
+INCLUDE_ASM("main/gamerender", func_00244850);
+
+INCLUDE_ASM("main/gamerender", func_00244858);
+
+INCLUDE_ASM("main/gamerender", func_00244860__Fv);
+
+INCLUDE_ASM("main/gamerender", func_00244868);
+
+INCLUDE_ASM("main/gamerender", func_00244870);
+
+INCLUDE_ASM("main/gamerender", func_00244878);
+
+INCLUDE_ASM("main/gamerender", func_00244880);
+
+INCLUDE_ASM("main/gamerender", func_00244888);
+
+INCLUDE_ASM("main/gamerender", _$_23cAIVisualEffectsObjNode);
+
+INCLUDE_ASM("main/gamerender", update__23cAIVisualEffectsObjNode);
+
+INCLUDE_ASM("main/gamerender", render__23cAIVisualEffectsObjNode);
+
+INCLUDE_ASM("main/gamerender", _$_16cSSXStatsObjNode);
+

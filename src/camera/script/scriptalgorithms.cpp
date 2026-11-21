@@ -1,1 +1,24 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("camera/script/scriptalgorithms", func_00169CF8);
+
+INCLUDE_ASM("camera/script/scriptalgorithms", func_00169D58);
+
+INCLUDE_ASM("camera/script/scriptalgorithms", func_00169D80);
+
+INCLUDE_ASM("camera/script/scriptalgorithms", func_00169DB0);
+
+INCLUDE_ASM("camera/script/scriptalgorithms", func_00169F88);
+
+INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A458);
+
+INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A4B8);
+
+INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A4E0);
+
+INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A510);
+
+INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A868);
+
+INCLUDE_ASM("camera/script/scriptalgorithms", func_0016AD38);
+

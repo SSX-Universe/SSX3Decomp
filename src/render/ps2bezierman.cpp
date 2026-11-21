@@ -1,1 +1,22 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("render/ps2bezierman", func_0038B338);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038B370);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038C590);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038C788);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038CA08);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038CA70);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038CE20);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038D168);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038D448);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038D638);
+

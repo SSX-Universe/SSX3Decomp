@@ -1,1 +1,78 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("render/bxps2tex", func_00366618);
+
+INCLUDE_ASM("render/bxps2tex", func_003666F8);
+
+INCLUDE_ASM("render/bxps2tex", func_003667F8);
+
+INCLUDE_ASM("render/bxps2tex", func_00366888);
+
+INCLUDE_ASM("render/bxps2tex", func_003668F8);
+
+INCLUDE_ASM("render/bxps2tex", func_003669F0);
+
+INCLUDE_ASM("render/bxps2tex", func_00366CE0);
+
+INCLUDE_ASM("render/bxps2tex", func_00366DD8);
+
+INCLUDE_ASM("render/bxps2tex", func_00366E30);
+
+INCLUDE_ASM("render/bxps2tex", func_00366E90);
+
+INCLUDE_ASM("render/bxps2tex", func_00366FE0);
+
+INCLUDE_ASM("render/bxps2tex", func_00366FE8);
+
+INCLUDE_ASM("render/bxps2tex", func_00367078);
+
+INCLUDE_ASM("render/bxps2tex", func_003670E0);
+
+INCLUDE_ASM("render/bxps2tex", cPSPGraphicsMan_NewNonBindTexID);
+
+INCLUDE_ASM("render/bxps2tex", func_003671C8);
+
+INCLUDE_ASM("render/bxps2tex", func_00367230);
+
+INCLUDE_ASM("render/bxps2tex", cPSPGraphicsMan_NewBindTexID);
+
+INCLUDE_ASM("render/bxps2tex", func_003672C0);
+
+INCLUDE_ASM("render/bxps2tex", func_00367310);
+
+INCLUDE_ASM("render/bxps2tex", func_00367340);
+
+INCLUDE_ASM("render/bxps2tex", func_00367360);
+
+INCLUDE_ASM("render/bxps2tex", func_003673D0__Fv);
+
+INCLUDE_ASM("render/bxps2tex", func_003673D8);
+
+INCLUDE_ASM("render/bxps2tex", func_00367440);
+
+INCLUDE_ASM("render/bxps2tex", func_00367B60);
+
+INCLUDE_ASM("render/bxps2tex", func_00367BC0);
+
+INCLUDE_ASM("render/bxps2tex", func_00367CD0);
+
+INCLUDE_ASM("render/bxps2tex", func_00367D20);
+
+INCLUDE_ASM("render/bxps2tex", func_00367DB8);
+
+INCLUDE_ASM("render/bxps2tex", func_00367F18);
+
+INCLUDE_ASM("render/bxps2tex", func_00368138);
+
+INCLUDE_ASM("render/bxps2tex", func_00368170);
+
+INCLUDE_ASM("render/bxps2tex", func_003684F0);
+
+INCLUDE_ASM("render/bxps2tex", func_00368660);
+
+INCLUDE_ASM("render/bxps2tex", func_00368970);
+
+INCLUDE_ASM("render/bxps2tex", func_00369098);
+
+INCLUDE_ASM("render/bxps2tex", func_00369130);
+

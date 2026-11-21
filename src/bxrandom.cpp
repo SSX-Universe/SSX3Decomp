@@ -52,7 +52,7 @@ float func_00317890(float param_1, float param_2)
 
 INCLUDE_ASM("bxrandom", func_003178E0);
 
-INCLUDE_ASM("bxrandom", func_00317908);
+INCLUDE_ASM("bxrandom", AIsetseed__FPUi);
 
 INCLUDE_ASM("bxrandom", func_00317930);
 

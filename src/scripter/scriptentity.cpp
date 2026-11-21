@@ -1,1 +1,4 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("scripter/scriptentity", func_00282F90);
+

@@ -1,1 +1,206 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BC6F8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BC728);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BC750);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BC778);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BC7A0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BC7C8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BC830);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BC890);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BC8E8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BC910);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BC980);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BC9B0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BCAF8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BCBD0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BCC00);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BCCC8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BCD68);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BCE08);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BCEA8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BCF38);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD068);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD1B8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD2E8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD378);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD518);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD5A8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD698);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BD968);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDA28__Fv);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDA30__Fv);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDA38__Fv);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDA40__Fv);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDA48__Fv);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDA50__Fv);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDA58__Fv);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDA60__Fv);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDA68__Fv);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDA70__Fv);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDA78__Fv);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDA80__Fv);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDA88__Fv);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDA90__Fv);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDA98);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDAC8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDAE0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDAF8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDB10);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDB38);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDBD0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDC78);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDD10);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDD38);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDE08);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDE30);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BDEE0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE078);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE0B0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE0C8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE0D8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE0E8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE0F8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE108);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE140);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE170);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE198);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE1A8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE1E0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE1F8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE258);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE2C8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE2D8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE378);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE3E0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE448);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE4B0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE518);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE698);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE850);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BE9D0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BEA38);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BEC60);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BECC8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BEE48);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BF2A0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BF340);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BF3E0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BF448);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BF4B0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BF518);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BF580);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BF700);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BF8B8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BFA38);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BFAA0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BFCC8);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BFD30);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002BFEB0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0308);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", cWorldPainterQuery_reset);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", cWorldPainterMan_reset);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", cWorldPainterQuery_cWorldPainterQuery);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002C06C0);
+

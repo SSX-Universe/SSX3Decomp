@@ -1,1 +1,4 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("input/ps2pad", func_00326E50);
+

@@ -1,1 +1,74 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("object/instancenode", cInstanceNode_cInstanceNode);
+
+INCLUDE_ASM("object/instancenode", func_0034FBF0);
+
+INCLUDE_ASM("object/instancenode", func_0034FC78);
+
+INCLUDE_ASM("object/instancenode", func_0034FC80);
+
+INCLUDE_ASM("object/instancenode", func_0034FCA0);
+
+INCLUDE_ASM("object/instancenode", func_0034FCC0);
+
+INCLUDE_ASM("object/instancenode", func_0034FCE0);
+
+INCLUDE_ASM("object/instancenode", func_0034FD00);
+
+INCLUDE_ASM("object/instancenode", func_0034FD90);
+
+INCLUDE_ASM("object/instancenode", func_0034FE00);
+
+INCLUDE_ASM("object/instancenode", func_0034FE28);
+
+INCLUDE_ASM("object/instancenode", func_0034FE90);
+
+INCLUDE_ASM("object/instancenode", func_0034FED8);
+
+INCLUDE_ASM("object/instancenode", func_00350288);
+
+INCLUDE_ASM("object/instancenode", cInstanceNode_getBoundBoxInfo);
+
+INCLUDE_ASM("object/instancenode", func_00350698);
+
+INCLUDE_ASM("object/instancenode", __9cDeadNodeP15tInstanceRecord);
+
+INCLUDE_ASM("object/instancenode", cDeadFadeNode_cDeadFadeNode);
+
+INCLUDE_ASM("object/instancenode", func_00350B98);
+
+INCLUDE_ASM("object/instancenode", func_00350BE0);
+
+INCLUDE_ASM("object/instancenode", func_00350C38);
+
+INCLUDE_ASM("object/instancenode", func_00350C90);
+
+INCLUDE_ASM("object/instancenode", func_00350CB8);
+
+INCLUDE_ASM("object/instancenode", func_00350E70);
+
+INCLUDE_ASM("object/instancenode", func_00350E90);
+
+INCLUDE_ASM("object/instancenode", func_00350F08);
+
+INCLUDE_ASM("object/instancenode", func_00350F40);
+
+INCLUDE_ASM("object/instancenode", func_00350F60);
+
+INCLUDE_ASM("object/instancenode", func_00350FD8);
+
+INCLUDE_ASM("object/instancenode", func_00351010);
+
+INCLUDE_ASM("object/instancenode", cWScriptCompile_parseKeywords);
+
+INCLUDE_ASM("object/instancenode", _$_12cInstanceMan);
+
+INCLUDE_ASM("object/instancenode", allocInstance__12cInstanceMan);
+
+INCLUDE_ASM("object/instancenode", allocInstance__12cInstanceManG11tResourceID);
+
+INCLUDE_ASM("object/instancenode", func_00351260);
+
+INCLUDE_ASM("object/instancenode", cInstanceMan_copyInstance);
+

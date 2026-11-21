@@ -1,1 +1,62 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("visualfx/avalanche", _$_10cAvalanche);
+
+INCLUDE_ASM("visualfx/avalanche", init__10cAvalanche);
+
+INCLUDE_ASM("visualfx/avalanche", func_002D64D8);
+
+INCLUDE_ASM("visualfx/avalanche", tAvalancheNode_calculate);
+
+INCLUDE_ASM("visualfx/avalanche", tActiveAvalancheNode_calculateScale);
+
+INCLUDE_ASM("visualfx/avalanche", update__20tActiveAvalancheNodef);
+
+INCLUDE_ASM("visualfx/avalanche", end__20tActiveAvalancheNodeb);
+
+INCLUDE_ASM("visualfx/avalanche", tActiveAvalanche_buildArray);
+
+INCLUDE_ASM("visualfx/avalanche", update__16tActiveAvalanche);
+
+INCLUDE_ASM("visualfx/avalanche", end__16tActiveAvalanche);
+
+INCLUDE_ASM("visualfx/avalanche", SaveData__10cAvalanche);
+
+INCLUDE_ASM("visualfx/avalanche", func_002D82A0);
+
+INCLUDE_ASM("visualfx/avalanche", SaveData__10cAvalanchebPCc);
+
+INCLUDE_ASM("visualfx/avalanche", LoadData__10cAvalanche);
+
+INCLUDE_ASM("visualfx/avalanche", update__10cAvalanche);
+
+INCLUDE_ASM("visualfx/avalanche", func_002D8A00);
+
+INCLUDE_ASM("visualfx/avalanche", func_002D8EA8);
+
+INCLUDE_ASM("visualfx/avalanche", render__10cAvalanche);
+
+INCLUDE_ASM("visualfx/avalanche", cAvalanche_addAvalancheNode);
+
+INCLUDE_ASM("visualfx/avalanche", func_002D9538);
+
+INCLUDE_ASM("visualfx/avalanche", calculate__10tAvalanche);
+
+INCLUDE_ASM("visualfx/avalanche", func_002D96B0);
+
+INCLUDE_ASM("visualfx/avalanche", calculate__10cAvalanche);
+
+INCLUDE_ASM("visualfx/avalanche", func_002D9738);
+
+INCLUDE_ASM("visualfx/avalanche", cAvalanche_triggerAvalanche);
+
+INCLUDE_ASM("visualfx/avalanche", end__10cAvalanche);
+
+INCLUDE_ASM("visualfx/avalanche", reset__10cAvalanche);
+
+INCLUDE_ASM("visualfx/avalanche", func_002D9C00);
+
+INCLUDE_ASM("visualfx/avalanche", func_002D9CB0);
+
+INCLUDE_ASM("visualfx/avalanche", cAvalanche_readFromReplayFrame);
+

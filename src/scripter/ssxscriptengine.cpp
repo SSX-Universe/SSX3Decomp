@@ -1,1 +1,172 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00277100);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002771A8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002771C8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00277248);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00277298);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002772B8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", OnScriptPlay__8tNISListiP17cScriptPlayerMain);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00277310);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002773A0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00277400);
+
+INCLUDE_ASM("scripter/ssxscriptengine", SetupNextScript__8tNISListib);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00277598);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002776E0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00277778);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00277800);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00277838);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00277980);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00277C08);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00277DD8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00277DE8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", Clear__18tSSXScriptBankInfo);
+
+INCLUDE_ASM("scripter/ssxscriptengine", __16cSSXScriptEngine);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002780B8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", InitOnce__16cSSXScriptEngine);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278308);
+
+INCLUDE_ASM("scripter/ssxscriptengine", cSSXScriptEngine_Load);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278590);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278710);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278718);
+
+INCLUDE_ASM("scripter/ssxscriptengine", Update__16cSSXScriptEngine);
+
+INCLUDE_ASM("scripter/ssxscriptengine", UpdateLoad__16cSSXScriptEngine);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002789C0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002789E0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278A10);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278A58);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278A98);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278AD0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", AsyncLoadTrack__16cSSXScriptEngine);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278CD8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278D58);
+
+INCLUDE_ASM("scripter/ssxscriptengine", IsPauseMenuAllowed__16cSSXScriptEngine);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278DE8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278DF0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278E20);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278E50);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278E90);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278ED0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278F38);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278F68);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278FF8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279040);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279070);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002790A0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002790F8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279148);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279178);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002791A8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002791D8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279220);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279248);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279270);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279298);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002792E0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279370);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002793B8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002793F8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279428);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279458);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279488);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002794E0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279528);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002795D0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002796B8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279720);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002797A0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", OnDataUnavailable__16cSSXScriptEnginei);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279840);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279888);
+
+INCLUDE_ASM("scripter/ssxscriptengine", OnAttachData__16cSSXScriptEnginePCcPviRPvT4);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_002799E0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279A70);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279CE0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279D00);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279DA8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279E50);
+
