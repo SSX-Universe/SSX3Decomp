@@ -319,7 +319,7 @@ func_002C5520__Fv = 0x002C5520; //type:func
 gainFocus__9cMenuItem12tMIGainFocus = 0x002CA368; //type:func
 loseFocus__9cMenuItem = 0x002CA370; //type:func
 func_002CAD50__Fv = 0x002CAD50; //type:func
-func_002CD3F0__Fv = 0x002CD3F0; //type:func
+render__14cSpaceMenuItemRC5tRect = 0x002CD3F0; //type:func
 func_002D2138__Fv = 0x002D2138; //type:func
 func_002D2140__Fv = 0x002D2140; //type:func
 func_002D21B0__Fv = 0x002D21B0; //type:func
@@ -573,6 +573,48 @@ isMission__C15cWScriptProcess = 0x0030D3D8; //type:func
 // EE C library
 memcpy = 0x0041605C; //type:func
 
+// util/menu: menu items
+textRender__9cMenuItemRC5tRectPCcN22 = 0x002CA988; //type:func
+canHaveFocus__13cNullMenuItem = 0x002CD2E8; //type:func
+preRender__13cNullMenuItem = 0x002CD2F0; //type:func
+render__13cNullMenuItemRC5tRect = 0x002CD328; //type:func
+canHaveFocus__14cSpaceMenuItem = 0x002CD398; //type:func
+preRender__14cSpaceMenuItem = 0x002CD3A0; //type:func
+
+// util/menu: cMenuSys stack, bool and enum items
+pushMenu__8cMenuSysP5cMenu = 0x002CC3B8; //type:func
+popMenu__8cMenuSys = 0x002CC460; //type:func
+__13cBoolMenuItemiPbPCcN23 = 0x002CC500; //type:func
+input__13cBoolMenuItem = 0x002CC578; //type:func
+preRender__13cBoolMenuItem = 0x002CC648; //type:func
+render__13cBoolMenuItemRC5tRect = 0x002CC758; //type:func
+__13cEnumMenuItem = 0x002CC7B0; //type:func
+__13cEnumMenuItemi = 0x002CC7F8; //type:func
+__13cEnumMenuItemiPiPCciPC11tCFMEnumTag = 0x002CC838; //type:func
+setEnumTagsNullTerm__13cEnumMenuItemPC11tCFMEnumTag = 0x002CC8B0; //type:func
+
+// util/menu: cMenuItem helpers, enum/sub/pop items
+input__9cMenuItem = 0x002CA2B0; //type:func
+isActive__9cMenuItem = 0x002CA378; //type:func
+activate__9cMenuItemi = 0x002CA388; //type:func
+isLocked__9cMenuItem = 0x002CA3B0; //type:func
+lock__9cMenuItemi = 0x002CA3C0; //type:func
+getKey__9cMenuItem = 0x002CA3E8; //type:func
+getLeft__9cMenuItem = 0x002CA408; //type:func
+getRight__9cMenuItem = 0x002CA428; //type:func
+getUp__9cMenuItem = 0x002CA448; //type:func
+getDown__9cMenuItem = 0x002CA468; //type:func
+getLeftShift__9cMenuItem = 0x002CA488; //type:func
+getRightShift__9cMenuItem = 0x002CA4A8; //type:func
+render__13cEnumMenuItemRC5tRect = 0x002CCC38; //type:func
+input__12cSubMenuItem = 0x002CCD20; //type:func
+preRender__12cSubMenuItem = 0x002CCD90; //type:func
+render__12cSubMenuItemRC5tRect = 0x002CCDC8; //type:func
+__12cPopMenuItemPCc = 0x002CCDF0; //type:func
+input__12cPopMenuItem = 0x002CCE38; //type:func
+preRender__12cPopMenuItem = 0x002CCEA8; //type:func
+render__12cPopMenuItemRC5tRect = 0x002CCEE0; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func
@@ -633,8 +675,8 @@ cBoardSparkFX_cBoardSparkFX = 0x002DA390; //type:func
 cAngerFX_cAngerFX = 0x002D48F0; //type:func
 cWorldPainterMan_reset = 0x002C03E8; //type:func
 cRenderStateMan_readFromReplayFrame = 0x002EF2D8; //type:func
-cNullMenuItem_cNullMenuItem = 0x002CD2A0; //type:func
-cSpaceMenuItem_cSpaceMenuItem = 0x002CD350; //type:func
+__13cNullMenuItemPCc = 0x002CD2A0; //type:func
+__14cSpaceMenuItemi = 0x002CD350; //type:func
 cIntMenuItem_cIntMenuItem = 0x002CD8F8; //type:func
 cMenu_addItem = 0x002CBCC8; //type:func
 operator_new = 0x00317E30; //type:func
@@ -1023,7 +1065,7 @@ luno_cLunoVM_execute = 0x002227D0; //type:func
 cAvalancheMenu_cAvalancheMenu = 0x002501E8; //type:func
 cAIVisualEffectsMainMenu_cAIVisualEffectsMainMenu = 0x002509D8; //type:func
 cFloatMenuItem_cFloatMenuItem = 0x002CDCE8; //type:func
-cSubMenuItem_cSubMenuItem = 0x002CCCC8; //type:func
+__12cSubMenuItemP5cMenuPCc = 0x002CCCC8; //type:func
 cSSXApp__cSSXApp = 0x002438F0; //type:func
 cSSXApp_loadexecpurge = 0x00228BB8; //type:func
 cSSXApp_init = 0x00226900; //type:func
@@ -1103,7 +1145,7 @@ MEM_printclass = 0x00251FC8; //type:func
 MEM_printclassf = 0x00252010; //type:func
 MEM_print = 0x00251FF0; //type:func
 REAL_abortmessage = 0x003E6070; //type:func
-cMenuItem_cMenuItem = 0x002CA258; //type:func
+__9cMenuItemi = 0x002CA258; //type:func
 RpcAlloc = 0x00256BB0; //type:func
 cCommSystem_cCommSystem = 0x002558C0; //type:func
 cCommSystem__cCommSystem = 0x002559B0; //type:func

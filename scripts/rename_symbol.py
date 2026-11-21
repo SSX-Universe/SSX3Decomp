@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Give functions their real (mangled) names in config/symbol_addrs.txt and in src/ INCLUDE_ASM lines.
+
+Usage:
+    python3 scripts/rename_symbol.py <address> <new_name> [<address> <new_name> ...]
+    python3 scripts/rename_symbol.py --file names.txt      (one "<address> <new_name>" pair per line)
+Options:
+    --section "<comment>"   heading comment for entries that have to be added (default: none)
+
+For each address:
+  - an existing symbol_addrs.txt entry at that address is renamed in place;
+  - otherwise a new entry is added above the "// Spreadsheet Auto Generation" line;
+  - every `INCLUDE_ASM("...", <old name>)` in src/ is changed to the new name. The old name is the
+    entry's previous name, or func_XXXXXXXX (with or without a __Fv suffix) for unnamed functions.
+Afterwards run `python3 configure.py -c -o` so splat regenerates asm/nonmatchings under the new names.
+"""
+import os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SYMS = os.path.join(ROOT, "config", "symbol_addrs.txt")
+MARKER = "// Spreadsheet Auto Generation"
+
+
+def main():
+    args = sys.argv[1:]
+    section = None
+    if "--section" in args:
+        i = args.index("--section")
+        section = args[i + 1]
+        del args[i:i + 2]
+    if args[:1] == ["--file"]:
+        args = open(args[1], encoding="utf-8").read().split()
+    if not args or len(args) % 2:
+        sys.exit(__doc__)
+    pairs = [(int(args[i], 16), args[i + 1]) for i in range(0, len(args), 2)]
+
+    text = open(SYMS, encoding="utf-8").read()
+    nl = "\r\n" if "\r\n" in text else "\n"
+    lines = text.split(nl)
+    by_addr = {}
+    for idx, line in enumerate(lines):
+        m = re.match(r"\s*(\S+)\s*=\s*0x([0-9A-Fa-f]+)\s*;", line)
+        if m:
+            by_addr.setdefault(int(m.group(2), 16), []).append((idx, m.group(1)))
+    names = {n for v in by_addr.values() for _, n in v}
+
+    renames, added = {}, []
+    for addr, new in pairs:
+        if new in names and not any(n == new for _, n in by_addr.get(addr, [])):
+            sys.exit(f"{new} is already used at another address")
+        olds = [f"func_{addr:08X}", f"func_{addr:08X}__Fv"]
+        if addr in by_addr:
+            for idx, old in by_addr[addr]:
+                olds.append(old)
+                lines[idx] = lines[idx].replace(old, new, 1)
+        else:
+            added.append(f"{new} = 0x{addr:08X}; //type:func")
+        for old in olds:
+            if old != new:
+                renames[old] = new
+    if added:
+        k = lines.index(MARKER)
+        block = ([section] if section else []) + added + [""]
+        lines[k:k] = block
+    open(SYMS, "w", encoding="utf-8", newline="").write(nl.join(lines))
+
+    changed = 0
+    for dirpath, _, files in os.walk(os.path.join(ROOT, "src")):
+        for fn in files:
+            if not fn.endswith(".cpp"):
+                continue
+            path = os.path.join(dirpath, fn)
+            src = open(path, encoding="utf-8", errors="surrogateescape").read()
+            new_src = re.sub(r'(INCLUDE_ASM\("[^"]+",\s*)([^)\s]+)(\s*\))',
+                             lambda m: m.group(1) + renames.get(m.group(2), m.group(2)) + m.group(3), src)
+            if new_src != src:
+                open(path, "w", encoding="utf-8", errors="surrogateescape", newline="").write(new_src)
+                changed += 1
+    print(f"{len(pairs)} names: {len(pairs) - len(added)} renamed, {len(added)} added; {changed} source files updated")
+
+
+if __name__ == "__main__":
+    main()

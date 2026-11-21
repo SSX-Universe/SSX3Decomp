@@ -15,6 +15,16 @@ class cMenuSys;
 struct tARGB;
 
 struct tRect {
+    tRect() {}
+    tRect(float x, float y, float w, float h)
+    {
+        X = x;
+        Y = y;
+        W = w;
+        H = h;
+    }
+    void set(float x, float y, float w, float h);
+
     float X;
     float Y;
     float W;
@@ -72,14 +82,24 @@ public:
     void textRender(const tRect& rect, const char* caption, const char* value, const char* widest,
                     const tARGB& captionColour, const tARGB& valueColour);
 
+    // Flags bit 0: active, bit 3: locked (input is ignored).
+    int isActive();
+    void activate(int active);
+    int isLocked();
+    void lock(int locked);
+
+    // These forward to the menu system that owns this item's menu.
     tMenuKeys getKey();
     float getLeft();
     float getRight();
+    float getUp();
+    float getDown();
     bool getLeftShift();
     bool getRightShift();
     cFont& getFont();
 
     int getID() { return ID; }
+    cMenu& getMenu() { return *Menu; }
 
     /* 0x00 */ cMenu* Menu;
     /* 0x04 */ int Flags;
@@ -88,8 +108,92 @@ public:
     /* 0x10 */ // vtable pointer
 };
 
+// A caption-only line. Size 0x1C.
+class cNullMenuItem : public cMenuItem {
+public:
+    cNullMenuItem(const char* caption);
+    int canHaveFocus();
+    tRect preRender();
+    void render(const tRect& rect);
+
+    /* 0x14 */ const char* Caption;
+    /* 0x18 */ const char* State;
+};
+
+// Empty vertical space between items. Size 0x18.
+class cSpaceMenuItem : public cMenuItem {
+public:
+    cSpaceMenuItem(int space);
+    int canHaveFocus();
+    tRect preRender();
+    void render(const tRect& rect);
+
+    /* 0x14 */ int Space;  // height in pixels
+};
+
+// Opens another menu when selected. Size 0x1C.
+class cSubMenuItem : public cMenuItem {
+public:
+    cSubMenuItem(cMenu* sub, const char* caption);
+    tMIR input();
+    tRect preRender();
+    void render(const tRect& rect);
+
+    /* 0x14 */ const char* Caption;
+    /* 0x18 */ cMenu* Sub;
+};
+
+// Closes the current menu when selected ("back"). Size 0x18.
+class cPopMenuItem : public cMenuItem {
+public:
+    cPopMenuItem(const char* caption);
+    tMIR input();
+    tRect preRender();
+    void render(const tRect& rect);
+
+    /* 0x14 */ const char* Caption;
+};
+
+// An on/off item showing OnText or OffText. Size 0x24.
+class cBoolMenuItem : public cMenuItem {
+public:
+    cBoolMenuItem(int id, bool* flag, const char* caption, const char* onText, const char* offText);
+    tMIR input();
+    tRect preRender();
+    void render(const tRect& rect);
+
+    /* 0x14 */ const char* Caption;
+    /* 0x18 */ const char* OnText;
+    /* 0x1C */ const char* OffText;
+    /* 0x20 */ bool* Flag;
+};
+
+// One entry of a cEnumMenuItem's value list. Lists are terminated by a null Text.
+struct tCFMEnumTag {
+    /* 0x0 */ const char* Text;
+    /* 0x4 */ int Value;
+};
+
+// An item that cycles an int through a list of named values. Size 0x24.
+class cEnumMenuItem : public cMenuItem {
+public:
+    cEnumMenuItem();
+    cEnumMenuItem(int id);
+    cEnumMenuItem(int id, int* value, const char* caption, int numTags, const tCFMEnumTag* tags);
+    void setEnumTagsNullTerm(const tCFMEnumTag* tags);
+    tMIR input();
+    tRect preRender();
+    void render(const tRect& rect);
+
+    /* 0x14 */ const char* Caption;
+    /* 0x18 */ int NumTags;
+    /* 0x1C */ const tCFMEnumTag* Tags;
+    /* 0x20 */ int* Enum;
+};
+
 // A page of menu items. Size 0x130; the vtable pointer is at 0x12C.
-// Only the first virtuals are known so far (onCommand is overridden by the debug lobby menus).
+// Virtual order confirmed by the PS2 calls: render at vtable+0x28, onGainFocus +0x30,
+// onLoseFocus +0x38, drawBox(rect, colour) +0x40.
 class cMenu {
 public:
     cMenu();
@@ -97,14 +201,17 @@ public:
     virtual tMIR input();
     virtual tMIR onCommand(cMenuItem* item, int command);
     virtual void onChange(cMenuItem* item);
+    virtual void render();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
+    virtual void drawBox(const tRect& rect, const tARGB& colour);
 
     void addItem(cMenuItem* item, int position);
     void remAllItems();
     void setFocus(int item);
     int getFocus();
     cMenuItem* getFocusItem();
-    void onGainFocus(cMenuSys* menuSys);
-    void onLoseFocus();
+    void drawBox(const tRect& rect, bool focused);
     void checkFocus();
     void nextFocus();
     void prevFocus();

@@ -189,47 +189,226 @@ bool cMenuSys::getRightShift()
 
 INCLUDE_ASM("util/menu", func_002CC350);
 
-INCLUDE_ASM("util/menu", func_002CC3B8);
+INCLUDE_ASM("util/menu", pushMenu__8cMenuSysP5cMenu);
+#ifdef SKIP_ASM
+// Opens a menu on top of the stack and gives it the focus.
+void cMenuSys::pushMenu(cMenu* menu)
+{
+    if (MenuDepth) {
+        MenuStack[MenuDepth - 1]->onLoseFocus();
+    }
 
-INCLUDE_ASM("util/menu", func_002CC460);
+    MenuStack[MenuDepth++] = menu;
+    MenuStack[MenuDepth - 1]->onGainFocus(this);
+    activate(1);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CC500);
+INCLUDE_ASM("util/menu", popMenu__8cMenuSys);
+#ifdef SKIP_ASM
+// Closes the top menu. Closing the last one deactivates the menu system.
+void cMenuSys::popMenu()
+{
+    MenuDepth--;
+    MenuStack[MenuDepth]->onLoseFocus();
 
-INCLUDE_ASM("util/menu", func_002CC578);
+    if (MenuDepth) {
+        MenuStack[MenuDepth - 1]->onGainFocus(this);
+    }
+    if (!MenuDepth) {
+        activate(0);
+    }
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CC648);
+INCLUDE_ASM("util/menu", __13cBoolMenuItemiPbPCcN23);
+#ifdef SKIP_ASM
+cBoolMenuItem::cBoolMenuItem(int id, bool* flag, const char* caption, const char* onText, const char* offText)
+    : cMenuItem(id)
+{
+    Caption = caption;
+    OnText = onText;
+    OffText = offText;
+    Flag = flag;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CC758);
+INCLUDE_ASM("util/menu", input__13cBoolMenuItem);
+#ifdef SKIP_ASM
+// Left/right (when there are on/off texts) or select toggles the flag.
+tMIR cBoolMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
 
-INCLUDE_ASM("util/menu", func_002CC7B0);
+    if (isLocked() || result != MIR_Null) {
+        return result;
+    }
 
-INCLUDE_ASM("util/menu", func_002CC7F8);
+    if ((OnText && OffText && (getKey() == kMenuKeyLeft || getKey() == kMenuKeyRight)) ||
+        getKey() == kMenuKeySelect) {
+        *Flag = !*Flag;
+        Menu->onChange(this);
+    }
+    return result;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CC838);
+INCLUDE_ASM("util/menu", preRender__13cBoolMenuItem);
 
-INCLUDE_ASM("util/menu", func_002CC8B0);
+INCLUDE_ASM("util/menu", render__13cBoolMenuItemRC5tRect);
+#ifdef SKIP_ASM
+void cBoolMenuItem::render(const tRect& rect)
+{
+    if (OnText && OffText) {
+        textRender(rect, Caption, 0, *Flag ? OnText : OffText);
+    } else {
+        textRender(rect, 0, Caption, 0);
+    }
+}
+#endif
+
+INCLUDE_ASM("util/menu", __13cEnumMenuItem);
+#ifdef SKIP_ASM
+cEnumMenuItem::cEnumMenuItem() : cMenuItem(-1)
+{
+    Caption = 0;
+    Enum = 0;
+    NumTags = 0;
+}
+#endif
+
+INCLUDE_ASM("util/menu", __13cEnumMenuItemi);
+#ifdef SKIP_ASM
+cEnumMenuItem::cEnumMenuItem(int id) : cMenuItem(id)
+{
+    Caption = 0;
+    Enum = 0;
+    NumTags = 0;
+}
+#endif
+
+INCLUDE_ASM("util/menu", __13cEnumMenuItemiPiPCciPC11tCFMEnumTag);
+#ifdef SKIP_ASM
+cEnumMenuItem::cEnumMenuItem(int id, int* value, const char* caption, int numTags, const tCFMEnumTag* tags)
+    : cMenuItem(id)
+{
+    Caption = caption;
+    Enum = value;
+    NumTags = numTags;
+    Tags = tags;
+}
+#endif
+
+INCLUDE_ASM("util/menu", setEnumTagsNullTerm__13cEnumMenuItemPC11tCFMEnumTag);
+#ifdef SKIP_ASM
+// Uses a tag list that ends with a null Text, counting the entries.
+void cEnumMenuItem::setEnumTagsNullTerm(const tCFMEnumTag* tags)
+{
+    Tags = tags;
+    NumTags = 0;
+    while (tags[NumTags].Text) {
+        NumTags++;
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_002CC8F0);
 
 INCLUDE_ASM("util/menu", func_002CCB18);
 
-INCLUDE_ASM("util/menu", func_002CCC38);
+INCLUDE_ASM("util/menu", render__13cEnumMenuItemRC5tRect);
+#ifdef SKIP_ASM
+// 78.47%: same behaviour; retail jumps straight to the loop test and hoists the string address
+// above the loop. See docs/problematic_functions.md.
+// Shows the caption and the text of the tag matching the current value.
+void cEnumMenuItem::render(const tRect& rect)
+{
+    int i = 0;
+    while (i != NumTags) {
+        const tCFMEnumTag* tag = &Tags[i++];
+        if (*Enum == tag->Value) {
+            textRender(rect, Caption, 0, tag->Text);
+            return;
+        }
+    }
+    textRender(rect, Caption, 0, "-- Invalid --");
+}
+#endif
 
-INCLUDE_ASM("util/menu", cSubMenuItem_cSubMenuItem);
+INCLUDE_ASM("util/menu", __12cSubMenuItemP5cMenuPCc);
+#ifdef SKIP_ASM
+cSubMenuItem::cSubMenuItem(cMenu* sub, const char* caption) : cMenuItem(-1)
+{
+    Caption = caption;
+    Sub = sub;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CCD20);
+INCLUDE_ASM("util/menu", input__12cSubMenuItem);
+#ifdef SKIP_ASM
+tMIR cSubMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
 
-INCLUDE_ASM("util/menu", func_002CCD90);
+    if (!isLocked() && result == MIR_Null && getKey() == kMenuKeySelect) {
+        getMenu().getMenuSys()->pushMenu(Sub);
+    }
+    return result;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CCDC8);
+INCLUDE_ASM("util/menu", preRender__12cSubMenuItem);
+#ifdef SKIP_ASM
+tRect cSubMenuItem::preRender()
+{
+    return textPreRender(0, Caption, 0);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CCDF0);
+INCLUDE_ASM("util/menu", render__12cSubMenuItemRC5tRect);
+#ifdef SKIP_ASM
+void cSubMenuItem::render(const tRect& rect)
+{
+    textRender(rect, 0, Caption, 0);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CCE38);
+INCLUDE_ASM("util/menu", __12cPopMenuItemPCc);
+#ifdef SKIP_ASM
+cPopMenuItem::cPopMenuItem(const char* caption) : cMenuItem(-1)
+{
+    Caption = caption;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CCEA8);
+INCLUDE_ASM("util/menu", input__12cPopMenuItem);
+#ifdef SKIP_ASM
+tMIR cPopMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
 
-INCLUDE_ASM("util/menu", func_002CCEE0);
+    if (!isLocked() && result == MIR_Null && getKey() == kMenuKeySelect) {
+        getMenu().getMenuSys()->popMenu();
+    }
+    return result;
+}
+#endif
+
+INCLUDE_ASM("util/menu", preRender__12cPopMenuItem);
+#ifdef SKIP_ASM
+tRect cPopMenuItem::preRender()
+{
+    return textPreRender(0, Caption, 0);
+}
+#endif
+
+INCLUDE_ASM("util/menu", render__12cPopMenuItemRC5tRect);
+#ifdef SKIP_ASM
+void cPopMenuItem::render(const tRect& rect)
+{
+    textRender(rect, 0, Caption, 0);
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_002CCF08);
 
@@ -257,21 +436,71 @@ INCLUDE_ASM("util/menu", func_002CD240);
 
 INCLUDE_ASM("util/menu", func_002CD278);
 
-INCLUDE_ASM("util/menu", cNullMenuItem_cNullMenuItem);
+INCLUDE_ASM("util/menu", __13cNullMenuItemPCc);
+#ifdef SKIP_ASM
+cNullMenuItem::cNullMenuItem(const char* caption) : cMenuItem(-1)
+{
+    Caption = caption;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD2E8);
+INCLUDE_ASM("util/menu", canHaveFocus__13cNullMenuItem);
+#ifdef SKIP_ASM
+int cNullMenuItem::canHaveFocus()
+{
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD2F0);
+INCLUDE_ASM("util/menu", preRender__13cNullMenuItem);
+#ifdef SKIP_ASM
+tRect cNullMenuItem::preRender()
+{
+    return textPreRender(0, Caption, 0);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD328);
+INCLUDE_ASM("util/menu", render__13cNullMenuItemRC5tRect);
+#ifdef SKIP_ASM
+void cNullMenuItem::render(const tRect& rect)
+{
+    textRender(rect, 0, Caption, 0);
+}
+#endif
 
-INCLUDE_ASM("util/menu", cSpaceMenuItem_cSpaceMenuItem);
+INCLUDE_ASM("util/menu", __14cSpaceMenuItemi);
+#ifdef SKIP_ASM
+cSpaceMenuItem::cSpaceMenuItem(int space) : cMenuItem(-1)
+{
+    Space = space;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD398);
+INCLUDE_ASM("util/menu", canHaveFocus__14cSpaceMenuItem);
+#ifdef SKIP_ASM
+int cSpaceMenuItem::canHaveFocus()
+{
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD3A0);
+INCLUDE_ASM("util/menu", preRender__14cSpaceMenuItem);
+#ifdef SKIP_ASM
+tRect cSpaceMenuItem::preRender()
+{
+    tRect rect;
+    rect.X = rect.Y = rect.W = 0.0f;
+    rect.H = Space;
+    return rect;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CD3F0__Fv);
+INCLUDE_ASM("util/menu", render__14cSpaceMenuItemRC5tRect);
+#ifdef SKIP_ASM
+void cSpaceMenuItem::render(const tRect& rect)
+{
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_002CD3F8);
 

@@ -24,6 +24,7 @@ All commands run inside WSL from the repo root, with `. venv/bin/activate`.
 | `python3 scripts/find_candidates.py [max_insns] [path filter]` | Lists named functions in `src/` that have no C++ yet, smallest first. |
 | `python3 scripts/psp_class.py [--methods] <Type>...` | Prints a class, struct, enum or typedef from the PSP debug build's DWARF: member names, types and offsets, bases and declared methods. `--grep <text>` searches type names. |
 | `python3 scripts/psp_disasm.py "<Class::method(args)>"` | Disassembles a function from the **unoptimised** PSP debug build. `--grep <text>` searches the map. |
+| `python3 scripts/rename_symbol.py <address> <name> ...` | Renames functions in `symbol_addrs.txt` (or adds them) and updates the matching `INCLUDE_ASM` lines in `src/`. `--file` reads address/name pairs from a file. |
 | `python3 scripts/check_func.py <unit> <mangled symbol>` | Rebuilds one unit and diffs one function with objdiff. It prints `MATCH`, or a side-by-side listing with the differing rows marked `!!`. |
 | `asm/nonmatchings/<unit>/<symbol>.s` | The retail assembly of a function. Splat writes it only for functions listed in a `.cpp` file's `INCLUDE_ASM` lines. |
 | `disc_psp/USRDIR/old/ssxd_dvd.map` | The PSP debug map: every function with its demangled name, address and size. |
@@ -96,8 +97,8 @@ GCC 2.95 mangling, in short:
 - Global `operator new` and `operator delete` are `__builtin_new` and `__builtin_delete`. A destructor's
   `delete this` calls `__builtin_delete`.
 
-After editing `symbol_addrs.txt`, also rename the matching `INCLUDE_ASM(...)` lines in the `.cpp` file. Then
-run `python3 configure.py -c -o` so splat regenerates `asm/nonmatchings` under the new names.
+`scripts/rename_symbol.py` does both edits: the `symbol_addrs.txt` entry and the matching `INCLUDE_ASM(...)` lines.
+Then run `python3 configure.py -c -o` so splat regenerates `asm/nonmatchings` under the new names.
 
 ### 4. Write the header
 
@@ -205,6 +206,7 @@ example, when you replace a stub header they included).
   don't change it.
 - **`-fno-exceptions`** is required. Without it every C++ object grows a `.data` frame table and the ELF
   stops matching.
+- **`bool` is 4 bytes** with this compiler (loads and stores of `bool` members are `lw`/`sw`).
 - **Inline virtual functions are emitted at the end of the translation unit** that emits the vtable. That's
   why some small methods, such as `cMenuItem::zeroValue`, sit after the rest of a file's code.
 
