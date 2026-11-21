@@ -33,6 +33,10 @@ def main():
     if unit is None:
         sys.exit(f"no unit '{unit_name}' in objdiff.json (run `python3 configure.py -c -o` after adding a cpp segment)")
 
+    # build.ninja has no header dependencies, so always recompile the C++ object: a header-only change
+    # would otherwise be missed.
+    if os.path.exists(unit["base_path"]):
+        os.remove(unit["base_path"])
     build = subprocess.run(["ninja", unit["target_path"], unit["base_path"]], capture_output=True, text=True)
     if build.returncode != 0:
         print(build.stdout[-6000:], build.stderr[-3000:])

@@ -2,6 +2,7 @@
 #define UTIL_MENU_H
 
 #include "common.h"
+#include "bx/bxstring.h"
 
 // Debug menu system (the in-game developer menus).
 // Layouts and names come from the SSX On Tour (PSP) debug info and were checked against the
@@ -255,6 +256,40 @@ public:
     /* 0x2C */ int AccelCount;
     /* 0x30 */ int AccelDir;
 };
+
+// Edits an angle stored in radians, shown in degrees. Size 0x2C.
+class cAngleMenuItem : public cMenuItem {
+public:
+    cAngleMenuItem(int id, float* value, float min, float max, const char* caption);
+    tMIR input();
+    tRect preRender();
+    void render(const tRect& rect);
+
+    /* 0x14 */ const char* Caption;
+    /* 0x18 */ float* Value;
+    /* 0x1C */ float Min;
+    /* 0x20 */ float Max;
+    /* 0x24 */ int AccelCount;
+    /* 0x28 */ int AccelDir;
+};
+
+// Edits a short text string (up to 15 characters). Size 0x2C.
+class cTextMenuItem : public cMenuItem {
+public:
+    cTextMenuItem(const char* caption, const char* text);
+    tMIR input();
+    tRect preRender();
+    void render(const tRect& rect);
+    const char* gettext();
+    void settext(const char* text);
+
+    /* 0x14 */ const char* Caption;
+    /* 0x18 */ char Text[16];
+    /* 0x28 */ int CursorPos;
+};
+
+// Formats a float for display without trailing zeros.
+cBXString prettyFloat(float value);
 
 // An on/off item showing OnText or OffText. Size 0x24.
 class cBoolMenuItem : public cMenuItem {

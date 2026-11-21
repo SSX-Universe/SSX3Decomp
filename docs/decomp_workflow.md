@@ -206,6 +206,11 @@ example, when you replace a stub header they included).
   don't change it.
 - **`-fno-exceptions`** is required. Without it every C++ object grows a `.data` frame table and the ELF
   stops matching.
+- **`build.ninja` has no header dependencies.** After changing only a header, touch the `.cpp` files that
+  include it before running `ninja`. `check_func.py` always rebuilds the object it checks.
+- **Classes returned by value:** a class with a declared copy constructor or destructor (such as `cBXString`)
+  is returned through a hidden pointer. Declare its constructors in the header, or calls that return it
+  won't match.
 - **`bool` is 4 bytes** with this compiler (loads and stores of `bool` members are `lw`/`sw`).
 - **Inline virtual functions are emitted at the end of the translation unit** that emits the vtable. That's
   why some small methods, such as `cMenuItem::zeroValue`, sit after the rest of a file's code.

@@ -12,7 +12,7 @@ INCLUDE_ASM("bx/bxstring", cBXString_Resize);
 
 INCLUDE_ASM("bx/bxstring", func_003181E8);
 
-INCLUDE_ASM("bx/bxstring", cBXString__cBXString);
+INCLUDE_ASM("bx/bxstring", _$_9cBXString);
 
 INCLUDE_ASM("bx/bxstring", cBXString_cBXString2);
 

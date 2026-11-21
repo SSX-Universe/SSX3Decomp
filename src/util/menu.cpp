@@ -2,6 +2,7 @@
 #include "util/menu.h"
 #include "input/input.h"
 #include <stdio.h>
+#include <string.h>
 
 INCLUDE_ASM("util/menu", func_002CB880);
 
@@ -817,27 +818,89 @@ cFloatMenuItem::cFloatMenuItem() : cMenuItem(-1)
 }
 #endif
 
-INCLUDE_ASM("util/menu", cFloatMenuItem_cFloatMenuItem);
+INCLUDE_ASM("util/menu", __14cFloatMenuItemiPfffPCc);
+#ifdef SKIP_ASM
+cFloatMenuItem::cFloatMenuItem(int id, float* value, float min, float max, const char* caption) : cMenuItem(id)
+{
+    Caption = caption;
+    Value = value;
+    Min = min;
+    Max = max;
+    ValueScale = 1.0f;
+    AccelDir = 0;
+    AccelCount = 0;
+    ValueOffset = 0;
+}
+#endif
 
 INCLUDE_ASM("util/menu", input__14cFloatMenuItem);
 
 INCLUDE_ASM("util/menu", zeroValue__14cFloatMenuItem);
+#ifdef SKIP_ASM
+void cFloatMenuItem::zeroValue()
+{
+    if (Min <= 0.0f) {
+        *Value = 0.0f;
+    } else {
+        *Value = Min;
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", preRender__14cFloatMenuItem);
+#ifdef SKIP_ASM
+tRect cFloatMenuItem::preRender()
+{
+    return textPreRender(Caption, 0, "-9999999.999");
+}
+#endif
 
 INCLUDE_ASM("util/menu", prettyFloat__Ff);
 
 INCLUDE_ASM("util/menu", render__14cFloatMenuItemRC5tRect);
+#ifdef SKIP_ASM
+void cFloatMenuItem::render(const tRect& rect)
+{
+    cBXString text = prettyFloat(*Value * ValueScale + ValueOffset);
+    textRender(rect, Caption, 0, text);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CE170);
+INCLUDE_ASM("util/menu", __14cAngleMenuItemiPfffPCc);
+#ifdef SKIP_ASM
+cAngleMenuItem::cAngleMenuItem(int id, float* value, float min, float max, const char* caption) : cMenuItem(id)
+{
+    Caption = caption;
+    Value = value;
+    Min = min;
+    Max = max;
+    AccelDir = 0;
+    AccelCount = 0;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CE1F0);
+INCLUDE_ASM("util/menu", input__14cAngleMenuItem);
 
-INCLUDE_ASM("util/menu", func_002CE368);
+INCLUDE_ASM("util/menu", preRender__14cAngleMenuItem);
+#ifdef SKIP_ASM
+tRect cAngleMenuItem::preRender()
+{
+    return textPreRender(Caption, 0, "-9999999.999");
+}
+#endif
 
-INCLUDE_ASM("util/menu", cAngleMenuItem_render);
+INCLUDE_ASM("util/menu", render__14cAngleMenuItemRC5tRect);
 
-INCLUDE_ASM("util/menu", func_002CE418);
+INCLUDE_ASM("util/menu", __13cTextMenuItemPCcT1);
+#ifdef SKIP_ASM
+cTextMenuItem::cTextMenuItem(const char* caption, const char* text) : cMenuItem(-1)
+{
+    Caption = caption;
+    CursorPos = 0;
+    strncpy(Text, text, sizeof(Text) - 1);
+    Text[sizeof(Text) - 1] = 0;
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_002CE488);
 

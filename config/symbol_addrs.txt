@@ -36,7 +36,7 @@ cBXString_operatorE = 0x00318448; //type:func
 cBXString_Realloc = 0x00318040; //type:func
 cBXString_Reset = 0x003180b8; //type:func
 cBXString_Resize = 0x00318188; //type:func
-cBXString__cBXString = 0x00318260; //type:func
+_$_9cBXString = 0x00318260; //type:func
 
 cDirtysock_tag__TagFieldSetupAppend__FPcN20 = 0x003eb198;
 cDirtysock_tag__TagFieldSetupTerm = 0x003eb1e0;
@@ -646,6 +646,12 @@ preRender__12cIntMenuItem = 0x002CDBF0; //type:func
 render__12cIntMenuItemRC5tRect = 0x002CDC28; //type:func
 __14cFloatMenuItem = 0x002CDC88; //type:func
 
+// util/menu: float, angle and text items; cBXString destructor
+__14cAngleMenuItemiPfffPCc = 0x002CE170; //type:func
+input__14cAngleMenuItem = 0x002CE1F0; //type:func
+preRender__14cAngleMenuItem = 0x002CE368; //type:func
+__13cTextMenuItemPCcT1 = 0x002CE418; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func
@@ -1095,7 +1101,7 @@ luno_cLunoTable_set = 0x00225338; //type:func
 luno_cLunoVM_execute = 0x002227D0; //type:func
 cAvalancheMenu_cAvalancheMenu = 0x002501E8; //type:func
 cAIVisualEffectsMainMenu_cAIVisualEffectsMainMenu = 0x002509D8; //type:func
-cFloatMenuItem_cFloatMenuItem = 0x002CDCE8; //type:func
+__14cFloatMenuItemiPfffPCc = 0x002CDCE8; //type:func
 __12cSubMenuItemP5cMenuPCc = 0x002CCCC8; //type:func
 cSSXApp__cSSXApp = 0x002438F0; //type:func
 cSSXApp_loadexecpurge = 0x00228BB8; //type:func
@@ -1281,7 +1287,7 @@ cUIText_setUnicodeStringPrivate = 0x003A0EB0; //type:func
 cUIText_setAsciiStringPrivate = 0x003A0C70; //type:func
 cUIText_getNumTextLines = 0x003A0B90; //type:func
 cUITextScroll_addUnicodeString = 0x003A1BF8; //type:func
-cAngleMenuItem_render = 0x002CE3A0; //type:func
+render__14cAngleMenuItemRC5tRect = 0x002CE3A0; //type:func
 HUFF_about = 0x002C8348; //type:func
 get_string = 0x002D27B0; //type:func
 get_data = 0x002D2868; //type:func
