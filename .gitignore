@@ -22,11 +22,7 @@ config/undefined_syms_auto.txt
 
 # stuff
 disc/
-pspdisc/
-july17/
-koreademo/
-september112003/
-SSX3PS2Demo/
+disc_*/
 tools/cc/eegcc-2.95.3-V1.36
 tools/objdiff
 

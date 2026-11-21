@@ -15,7 +15,7 @@ Options:
 import os, re, struct, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OLD = os.path.join(ROOT, "pspdisc", "USRDIR", "old")
+OLD = os.path.join(ROOT, "disc_psp", "USRDIR", "old")
 
 
 def load_map(path):

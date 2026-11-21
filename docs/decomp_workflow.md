@@ -26,7 +26,7 @@ All commands run inside WSL from the repo root, with `. venv/bin/activate`.
 | `python3 scripts/psp_disasm.py "<Class::method(args)>"` | Disassembles a function from the **unoptimised** PSP debug build. `--grep <text>` searches the map. |
 | `python3 scripts/check_func.py <unit> <mangled symbol>` | Rebuilds one unit and diffs one function with objdiff. It prints `MATCH`, or a side-by-side listing with the differing rows marked `!!`. |
 | `asm/nonmatchings/<unit>/<symbol>.s` | The retail assembly of a function. Splat writes it only for functions listed in a `.cpp` file's `INCLUDE_ASM` lines. |
-| `pspdisc/USRDIR/old/ssxd_dvd.map` | The PSP debug map: every function with its demangled name, address and size. |
+| `disc_psp/USRDIR/old/ssxd_dvd.map` | The PSP debug map: every function with its demangled name, address and size. |
 
 ### What the PSP build is good for
 
