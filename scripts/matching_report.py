@@ -218,6 +218,26 @@ def write_markdown(final, snapshot_date):
     print(f"Wrote {OUTPUT} ({total_matching} matching, {total_partial} partial, {total_not_started} not started)")
 
 
+DATA_START, DATA_END = 0x33DE00, 0x3A5C00  # file offsets of .data, .rodata, .lit4 and .sdata
+C_DATA_TYPES = {"c", "cpp", ".data", ".rodata", ".sdata", ".lit4", ".sbss", ".bss"}
+
+
+def data_progress():
+    """(bytes of initialised data owned by C/C++ segments, total initialised data bytes) from the yaml."""
+    import re
+    entries = []
+    for line in (ROOT / "config" / "ssx3_us.yaml").read_text().splitlines():
+        m = re.match(r"\s*- \[(0x[0-9A-Fa-f]+),\s*([\w.]+)", line)
+        if m:
+            entries.append((int(m.group(1), 16), m.group(2)))
+    entries.sort()
+    done = 0
+    for (off, typ), (next_off, _) in zip(entries, entries[1:] + [(DATA_END, None)]):
+        if DATA_START <= off < DATA_END and typ in C_DATA_TYPES:
+            done += min(next_off, DATA_END) - off
+    return done, DATA_END - DATA_START
+
+
 def write_graphic(final, snapshot_date):
     """docs/progress.svg: progress bars for matched code and matched functions."""
     total = len(final)
@@ -227,6 +247,7 @@ def write_graphic(final, snapshot_date):
     matched_bytes = sum(r[3] for r in final if r[4] == "Matching")
     partial_bytes = sum(r[3] for r in final if r[4] == "Partial")
 
+    data_done, data_total = data_progress()
     width, bar_x, bar_w = 640, 24, 592
 
     def bar(y, label, done, part, whole, detail):
@@ -241,7 +262,8 @@ def write_graphic(final, snapshot_date):
   <rect x="{bar_x + done_w:.1f}" y="{y + 10}" width="{part_w:.1f}" height="18" class="partial"/>
   <text x="{bar_x}" y="{y + 46}" class="detail">{detail}</text>"""
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="236" viewBox="0 0 {width} 236">
+    height = 310
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
   <style>
     .bg {{ fill: #0d1117; }}
     .title {{ font: 600 18px sans-serif; fill: #e6edf3; }}
@@ -253,9 +275,9 @@ def write_graphic(final, snapshot_date):
     .done {{ fill: #3fb950; }}
     .partial {{ fill: #d29922; }}
   </style>
-  <rect width="{width}" height="236" rx="10" class="bg"/>
+  <rect width="{width}" height="{height}" rx="10" class="bg"/>
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
-  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(84, "Code", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes matched")}{bar(158, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}
+  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(84, "Code", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes matched")}{bar(158, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(232, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of initialised data in C++ (.data, .rodata, .lit4, .sdata)")}
 </svg>
 """
     GRAPHIC.parent.mkdir(exist_ok=True)

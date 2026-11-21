@@ -52,10 +52,51 @@ public:
         kTokenMinRadian = 38,
     };
 
-    // A node of a parsed expression. Free nodes are chained through Child[0]. Size 0x10.
+    enum eNodeType {
+        kNodeNull = 0,
+        kNodeReference = 1,
+        kNodeButton = 2,
+        kNodeConfig = 3,
+        kNodeConstant = 4,
+        kNodeSelection = 5,
+        kNodeOr = 6,
+        kNodeAnd = 7,
+        kNodeGR = 8,
+        kNodeGE = 9,
+        kNodeLS = 10,
+        kNodeLE = 11,
+        kNodeEQ = 12,
+        kNodeNE = 13,
+        kNodeAdd = 14,
+        kNodeSub = 15,
+        kNodeMul = 16,
+        kNodeDiv = 17,
+        kNodeNeg = 18,
+        kNodeNot = 19,
+        kNodeMax = 20,
+        kNodeMin = 21,
+        kNodePow = 22,
+        kNodeAtan2 = 23,
+        kNodeAtan = 24,
+        kNodeSin = 25,
+        kNodeCos = 26,
+        kNodeExp = 27,
+        kNodeLog = 28,
+        kNodeFloor = 29,
+        kNodeCeil = 30,
+        kNodeAbs = 31,
+        kNodeSqrt = 32,
+        kNodeMinRadian = 33,
+    };
+
+    // A node of a parsed expression. Size 0x10.
     struct tParseNode {
-        /* 0x0 */ int Type;
-        /* 0x4 */ tParseNode* Child[3];
+        /* 0x0 */ int Type;  // eNodeType
+        union {
+            /* 0x4 */ tParseNode* Child[3];
+            /* 0x4 */ float Value;       // kNodeConstant
+            /* 0x4 */ tParseNode* Next;  // while on the free list
+        };
     };
 
     // A named sub-expression defined in the file. Size 0x44.
@@ -76,6 +117,9 @@ public:
     void readToken();
     void parseFile();
     void parseStatement();
+    tParseNode* parseOr();
+    tParseNode* parseAnd();
+    int lookupButtonName(const char* name);
 
     /* 0x00000 */ const char* File;
     /* 0x00004 */ int FileLength;

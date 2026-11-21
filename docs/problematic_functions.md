@@ -17,6 +17,8 @@ Add new entries at the bottom of the table, and put details in a section below i
 | util/menu | `render__13cEnumMenuItemRC5tRect` | 78.47% | equivalent | Loop layout: retail enters the loop through a jump to the test and hoists `%hi` of the "-- Invalid --" string above the loop |
 | util/menu | `__15cExpandMenuItem` | 69.17% | equivalent | Embedded cExpandMenuItemMenu construction: extra saved register for `&ExpandMenu`; retail stores its vtable relative to `this` |
 | util/menu | `__15cExpandMenuItemiP9cMenuItem` | 50.43% | equivalent | Same as above, and retail has no `ItemRect` constructor loop in this constructor while the default constructor does |
+| input/inputparse | `lookupButtonName__15cInputMapParserPCc` | 84.31% | equivalent | Register allocation in the digit loop and around the first digit test |
+| input/inputparse | `error__15cInputMapParserPCce` | not started | n/a | Needs the EE compiler's varargs (`va_list`) layout: retail passes a pointer to the saved a2 area to `vsprintf`; the toolchain ships no `stdarg.h` |
 
 <!--
 Template for the details section of an entry:
@@ -57,3 +59,20 @@ Template for the details section of an entry:
 - **Ideas:** `ItemRect` may have been a different element type, or the arrays may differ between builds;
   try `Title` set in the body instead of the initializer list; try `ExpandMenu.Item = this` placed before
   other statements; check the PSP debug versions with `psp_disasm.py "cExpandMenuItem::cExpandMenuItem(int, cMenuItem *)"`.
+
+## input/inputparse: lookupButtonName__15cInputMapParserPCc
+
+- **Best:** 84.31%. Parked after 3 attempts; behaves the same.
+- **Differs:** retail keeps `name[6] - '0'` in v1 and copies it to a2, and its first digit test branches with
+  `beqz`; the compiled version uses a0 and `bnezl`. The loop's registers differ (v1/a0/a2/a3).
+- **Tried:** `isdigit`-style range checks; `(unsigned char)` cast for the first digit and an unsigned
+  compare in the loop (this got the instruction shapes right); arithmetic order `button * 10 - '0' + c`.
+- **Ideas:** a separate `int digit` local for the first character; the original may use `isdigit`/`isalpha`
+  macros from the EE C library's `<ctype.h>` (as table lookups replaced by range checks).
+
+## input/inputparse: error__15cInputMapParserPCce
+
+- **Not started:** the body is `sprintf(text, "%s(%d): ", FileName, LineNumber); vsprintf(text + n, format,
+  args); ErrorFlag = true;` with `char text[1024]`. Retail saves the variadic registers (a2..t3, f12..f18)
+  and passes the address of the saved a2 to `vsprintf`. A `stdarg.h` built on `__builtin_next_arg` passes
+  a different address, so it isn't equivalent. This needs the real EE GCC `va-mips.h` (EABI) definitions.

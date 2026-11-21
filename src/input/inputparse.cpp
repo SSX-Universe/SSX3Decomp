@@ -22,15 +22,105 @@ INCLUDE_ASM("input/inputparse", newParseNode__15cInputMapParser);
 cInputMapParser::tParseNode* cInputMapParser::newParseNode()
 {
     tParseNode* node = FreeParseNodes;
-    FreeParseNodes = node->Child[0];
+    FreeParseNodes = node->Next;
     memset(node, 0, sizeof(tParseNode));
     return node;
 }
 #endif
 
 INCLUDE_ASM("input/inputparse", freeParseNode__15cInputMapParserPQ215cInputMapParser10tParseNode);
+#ifdef SKIP_ASM
+// Returns a node and its children to the free list.
+void cInputMapParser::freeParseNode(tParseNode* node)
+{
+    if (!node) {
+        return;
+    }
+
+    switch (node->Type) {
+    case kNodeNull:
+    case kNodeReference:
+    case kNodeButton:
+    case kNodeConfig:
+    case kNodeConstant:
+    case kNodePow:    // binary, but their children are not freed
+    case kNodeAtan2:
+        break;
+    case kNodeNeg:
+    case kNodeNot:
+    case kNodeAtan:
+    case kNodeSin:
+    case kNodeCos:
+    case kNodeExp:
+    case kNodeLog:
+    case kNodeFloor:
+    case kNodeCeil:
+    case kNodeAbs:
+    case kNodeSqrt:
+    case kNodeMinRadian:
+        freeParseNode(node->Child[0]);
+        break;
+    case kNodeOr:
+    case kNodeAnd:
+    case kNodeGR:
+    case kNodeGE:
+    case kNodeLS:
+    case kNodeLE:
+    case kNodeEQ:
+    case kNodeNE:
+    case kNodeAdd:
+    case kNodeSub:
+    case kNodeMul:
+    case kNodeDiv:
+    case kNodeMax:
+    case kNodeMin:
+        freeParseNode(node->Child[0]);
+        freeParseNode(node->Child[1]);
+        break;
+    case kNodeSelection:
+        freeParseNode(node->Child[0]);
+        freeParseNode(node->Child[1]);
+        freeParseNode(node->Child[2]);
+        break;
+    }
+
+    node->Next = FreeParseNodes;
+    FreeParseNodes = node;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", lookupButtonName__15cInputMapParserPCc);
+#ifdef SKIP_ASM
+// Parses "button<number>"; returns the button number, or -1.
+int cInputMapParser::lookupButtonName(const char* name)
+{
+    if (strncasecmp(name, "button", 6) != 0) {
+        return -1;
+    }
+
+    int button = name[6] - '0';
+    if ((unsigned char)button > 9) {
+        return -1;
+    }
+
+    const char* p = name + 7;
+    while ((unsigned)(*p - '0') < 10) {
+        button = button * 10 - '0' + *p++;
+    }
+
+    int alpha = 0;
+    if ((unsigned)(*p - 'a') < 26 || (unsigned)(*p - 'A') < 26) {
+        alpha = 1;
+    }
+    if (alpha || *p == '_') {
+        return -1;
+    }
+    if (button < 924) {
+        return button;
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", cInputMapParser_lookupModifierName);
 
@@ -84,6 +174,55 @@ INCLUDE_ASM("input/inputparse", parseStatement__15cInputMapParser);
 INCLUDE_ASM("input/inputparse", cInputMapParser_parseExpression);
 
 INCLUDE_ASM("input/inputparse", parseOr__15cInputMapParser);
+#ifdef SKIP_ASM
+// or-expression := and-expression { "||" and-expression }
+// Constant operands are folded: a true constant makes the result 1, a false one drops out.
+cInputMapParser::tParseNode* cInputMapParser::parseOr()
+{
+    tParseNode* left = parseAnd();
+    if (!left) {
+        return 0;
+    }
+
+    bool alwaysTrue = false;
+    if (left->Type == kNodeConstant && left->Value != 0.0f) {
+        alwaysTrue = true;
+    }
+
+    while (CurrentToken == kTokenOr) {
+        readToken();
+        tParseNode* right = parseAnd();
+        if (!right) {
+            freeParseNode(left);
+            return 0;
+        }
+
+        if (alwaysTrue) {
+            left->Value = 1.0f;
+            freeParseNode(right);
+        } else if (right->Type == kNodeConstant) {
+            if (right->Value != 0.0f) {
+                right->Value = 1.0f;
+                freeParseNode(left);
+                left = right;
+                alwaysTrue = true;
+            } else {
+                freeParseNode(right);
+            }
+        } else if (left->Type == kNodeConstant) {
+            freeParseNode(left);
+            left = right;
+        } else {
+            tParseNode* node = newParseNode();
+            node->Child[0] = left;
+            node->Child[1] = right;
+            node->Type = kNodeOr;
+            left = node;
+        }
+    }
+    return left;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", parseAnd__15cInputMapParser);
 
