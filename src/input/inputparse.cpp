@@ -225,10 +225,126 @@ cInputMapParser::tParseNode* cInputMapParser::parseOr()
 #endif
 
 INCLUDE_ASM("input/inputparse", parseAnd__15cInputMapParser);
+#ifdef SKIP_ASM
+// and-expression := compare-expression { "&&" compare-expression }
+// Constant operands are folded: a false constant makes the result 0, a true one drops out.
+cInputMapParser::tParseNode* cInputMapParser::parseAnd()
+{
+    tParseNode* left = parseCompare();
+    if (!left) {
+        return 0;
+    }
+
+    bool alwaysFalse = false;
+    if (left->Type == kNodeConstant && left->Value == 0.0f) {
+        alwaysFalse = true;
+    }
+
+    while (CurrentToken == kTokenAnd) {
+        readToken();
+        tParseNode* right = parseCompare();
+        if (!right) {
+            freeParseNode(left);
+            return 0;
+        }
+
+        if (alwaysFalse) {
+            freeParseNode(right);
+        } else if (right->Type == kNodeConstant) {
+            if (right->Value == 0.0f) {
+                freeParseNode(left);
+                left = right;
+                alwaysFalse = true;
+            } else {
+                freeParseNode(right);
+                if (left->Type == kNodeConstant) {
+                    left->Value = 1.0f;
+                }
+            }
+        } else if (left->Type == kNodeConstant) {
+            freeParseNode(left);
+            left = right;
+        } else {
+            tParseNode* node = newParseNode();
+            node->Child[0] = left;
+            node->Child[1] = right;
+            node->Type = kNodeAnd;
+            left = node;
+        }
+    }
+    return left;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", parseCompare__15cInputMapParser);
 
 INCLUDE_ASM("input/inputparse", parseSum__15cInputMapParser);
+#ifdef SKIP_ASM
+// 97.33%: same behaviour, register choice differs; see docs/problematic_functions.md.
+// sum-expression := product-expression { ("+" | "-") product-expression }
+// Constants are collected into one running constant node.
+cInputMapParser::tParseNode* cInputMapParser::parseSum()
+{
+    tParseNode* left = parseProduct();
+    if (!left) {
+        return 0;
+    }
+
+    int op;
+    tParseNode* constant = (left->Type == kNodeConstant) ? left : 0;
+
+    for (;;) {
+        switch (CurrentToken) {
+        case kTokenPlus:
+            op = kNodeAdd;
+            break;
+        case kTokenMinus:
+            op = kNodeSub;
+            break;
+        default:
+            return left;
+        }
+
+        readToken();
+        tParseNode* right = parseProduct();
+        if (!right) {
+            freeParseNode(left);
+            return 0;
+        }
+
+        tParseNode* node;
+        if (right->Type == kNodeConstant) {
+            if (constant) {
+                switch (op) {
+                case kNodeAdd:
+                    constant->Value += right->Value;
+                    break;
+                case kNodeSub:
+                    constant->Value -= right->Value;
+                    break;
+                }
+                freeParseNode(right);
+                continue;
+            }
+
+            // The first constant becomes the running constant; "x - c" is stored as "x + -c".
+            constant = right;
+            if (op == kNodeSub) {
+                right->Value = -right->Value;
+            }
+            node = newParseNode();
+            node->Child[0] = left;
+            node->Type = kNodeAdd;
+        } else {
+            node = newParseNode();
+            node->Child[0] = left;
+            node->Type = op;
+        }
+        left = node;
+        node->Child[1] = right;
+    }
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", parseProduct__15cInputMapParser);
 

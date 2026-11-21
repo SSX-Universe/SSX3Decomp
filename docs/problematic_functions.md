@@ -19,6 +19,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | util/menu | `__15cExpandMenuItemiP9cMenuItem` | 50.43% | equivalent | Same as above, and retail has no `ItemRect` constructor loop in this constructor while the default constructor does |
 | input/inputparse | `lookupButtonName__15cInputMapParserPCc` | 84.31% | equivalent | Register allocation in the digit loop and around the first digit test |
 | input/inputparse | `error__15cInputMapParserPCce` | not started | n/a | Needs the EE compiler's varargs (`va_list`) layout: retail passes a pointer to the saved a2 area to `vsprintf`; the toolchain ships no `stdarg.h` |
+| input/inputparse | `parseSum__15cInputMapParser` | 97.33% | equivalent | Copy of the new node pointer: retail builds the node in v0 and moves it to s1; the compiled code goes through v1 |
 
 <!--
 Template for the details section of an entry:
@@ -76,3 +77,13 @@ Template for the details section of an entry:
   args); ErrorFlag = true;` with `char text[1024]`. Retail saves the variadic registers (a2..t3, f12..f18)
   and passes the address of the saved a2 to `vsprintf`. A `stdarg.h` built on `__builtin_next_arg` passes
   a different address, so it isn't equivalent. This needs the real EE GCC `va-mips.h` (EABI) definitions.
+
+## input/inputparse: parseSum__15cInputMapParser
+
+- **Best:** 97.33%. Behaves the same.
+- **Differs:** only the two newParseNode() tails: retail stores through v0 and copies it to s1 (left), the
+  compiled code first copies v0 to v1.
+- **Tried (5):** if/else vs switch for the operator (switch is right); declaring `op` before `constant`
+  (fixed the s3/s4 swap); `constant = right` before the negation; per-branch vs shared tails, and the
+  order of `left = node` and `node->Child[1] = right`.
+- **Ideas:** assign straight to `left` (`tParseNode* prev = left; left = newParseNode(); left->Child[0] = prev`).

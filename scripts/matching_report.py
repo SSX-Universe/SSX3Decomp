@@ -238,6 +238,24 @@ def data_progress():
     return done, DATA_END - DATA_START
 
 
+def name_progress(final):
+    """Functions and data symbols with real names (not func_/D_/jtbl_/lit_ placeholders)."""
+    import re
+    placeholder_func = re.compile(r"^func_[0-9A-Fa-f]{8}")
+    funcs_total = len(final)
+    funcs_named = sum(1 for r in final if not placeholder_func.match(r[1]))
+    placeholder_data = re.compile(r"^(D|jtbl|lit|literal)_[0-9A-Fa-f]{8}$")
+    data_total = data_named = 0
+    for path in sorted((ROOT / "asm" / "data").glob("*.s")):
+        for line in path.read_text(errors="replace").splitlines():
+            m = re.match(r"\s*(?:glabel|dlabel)\s+(\S+)", line)
+            if m:
+                data_total += 1
+                if not placeholder_data.match(m.group(1)):
+                    data_named += 1
+    return funcs_named, funcs_total, data_named, data_total
+
+
 def write_graphic(final, snapshot_date):
     """docs/progress.svg: progress bars for matched code and matched functions."""
     total = len(final)
@@ -248,6 +266,7 @@ def write_graphic(final, snapshot_date):
     partial_bytes = sum(r[3] for r in final if r[4] == "Partial")
 
     data_done, data_total = data_progress()
+    funcs_named, funcs_total, vars_named, vars_total = name_progress(final)
     width, bar_x, bar_w = 640, 24, 592
 
     def bar(y, label, done, part, whole, detail):
@@ -262,7 +281,7 @@ def write_graphic(final, snapshot_date):
   <rect x="{bar_x + done_w:.1f}" y="{y + 10}" width="{part_w:.1f}" height="18" class="partial"/>
   <text x="{bar_x}" y="{y + 46}" class="detail">{detail}</text>"""
 
-    height = 310
+    height = 384
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
   <style>
     .bg {{ fill: #0d1117; }}
@@ -277,7 +296,7 @@ def write_graphic(final, snapshot_date):
   </style>
   <rect width="{width}" height="{height}" rx="10" class="bg"/>
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
-  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(84, "Code", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes matched")}{bar(158, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(232, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of initialised data in C++ (.data, .rodata, .lit4, .sdata)")}
+  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(84, "Code", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes matched")}{bar(158, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(232, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of initialised data in C++ (.data, .rodata, .lit4, .sdata)")}{bar(306, "Names", funcs_named + vars_named, 0, funcs_total + vars_total, f"{funcs_named:,} of {funcs_total:,} functions and {vars_named:,} of {vars_total:,} variables have real names")}
 </svg>
 """
     GRAPHIC.parent.mkdir(exist_ok=True)

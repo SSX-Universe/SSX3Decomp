@@ -119,6 +119,9 @@ public:
     void parseStatement();
     tParseNode* parseOr();
     tParseNode* parseAnd();
+    tParseNode* parseCompare();
+    tParseNode* parseSum();
+    tParseNode* parseProduct();
     int lookupButtonName(const char* name);
 
     /* 0x00000 */ const char* File;
