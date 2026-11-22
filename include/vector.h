@@ -22,4 +22,19 @@ struct t3Vector {
     /* 0x8 */ float z;
 };
 
+// Only the components are declared so far. The PSP build derives t4Vector from t4vect, which holds them in an
+// anonymous union and has static Zero/Origin/XAxis/YAxis/ZAxis constants. Size 0x10.
+struct t4Vector {
+    /* 0x0 */ float x;
+    /* 0x4 */ float y;
+    /* 0x8 */ float z;
+    /* 0xC */ float w;
+};
+
+// An axis-aligned bounding box (names from the PSP debug info). Size 0x20.
+struct tBoundBox {
+    /* 0x00 */ t4Vector MinPoint;
+    /* 0x10 */ t4Vector MaxPoint;
+};
+
 #endif /* VECTOR_H */

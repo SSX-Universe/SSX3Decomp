@@ -19,6 +19,12 @@ INCLUDE_ASM("object/rollermodifier", runCollide__15cRollerModifieri);
 INCLUDE_ASM("object/rollermodifier", setBoundBox__15cRollerModifierRC9tBoundBox);
 
 INCLUDE_ASM("object/rollermodifier", getBoundBox__C15cRollerModifier);
+#ifdef SKIP_ASM
+const tBoundBox* cRollerModifier::getBoundBox() const
+{
+    return &boundbox;
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", getRadius__C15cRollerModifier);
 
