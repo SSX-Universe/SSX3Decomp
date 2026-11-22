@@ -14,7 +14,6 @@ INCLUDE_ASM("fe/debugfe", func_0017A830);
 INCLUDE_ASM("fe/debugfe", func_0017A978);
 
 INCLUDE_ASM("fe/debugfe", __14cBackgroundMan);
-
 #ifdef SKIP_ASM
 cBackgroundMan::cBackgroundMan()
 {
