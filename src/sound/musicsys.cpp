@@ -1,5 +1,15 @@
 #include "common.h"
 
+INCLUDE_ASM("sound/musicsys", func_002B1A98);
+
+INCLUDE_ASM("sound/musicsys", func_002B1B68);
+
+INCLUDE_ASM("sound/musicsys", func_002B1B98);
+
+INCLUDE_ASM("sound/musicsys", func_002B1C50);
+
+INCLUDE_ASM("sound/musicsys", func_002B1F78);
+
 INCLUDE_ASM("sound/musicsys", func_002B2018);
 
 INCLUDE_ASM("sound/musicsys", func_002B2070);
@@ -143,4 +153,20 @@ INCLUDE_ASM("sound/musicsys", func_002B48B8);
 INCLUDE_ASM("sound/musicsys", func_002B48C8);
 
 INCLUDE_ASM("sound/musicsys", func_002B4908);
+
+INCLUDE_ASM("sound/musicsys", func_002B4920);
+
+INCLUDE_ASM("sound/musicsys", func_002B4978);
+
+INCLUDE_ASM("sound/musicsys", func_002B49C0);
+
+INCLUDE_ASM("sound/musicsys", func_002B49E0);
+
+INCLUDE_ASM("sound/musicsys", func_002B4A08);
+
+INCLUDE_ASM("sound/musicsys", func_002B4A20);
+
+INCLUDE_ASM("sound/musicsys", func_002B4AA0);
+
+INCLUDE_ASM("sound/musicsys", func_002B4AE8);
 

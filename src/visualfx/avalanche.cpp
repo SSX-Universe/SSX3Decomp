@@ -1,5 +1,21 @@
 #include "common.h"
 
+INCLUDE_ASM("visualfx/avalanche", func_002D5598);
+
+INCLUDE_ASM("visualfx/avalanche", func_002D55C0);
+
+INCLUDE_ASM("visualfx/avalanche", func_002D5658);
+
+INCLUDE_ASM("visualfx/avalanche", func_002D56B0);
+
+INCLUDE_ASM("visualfx/avalanche", func_002D5718);
+
+INCLUDE_ASM("visualfx/avalanche", func_002D5750);
+
+INCLUDE_ASM("visualfx/avalanche", tActiveAvalancheNode_getFrameData);
+
+INCLUDE_ASM("visualfx/avalanche", func_002D6290);
+
 INCLUDE_ASM("visualfx/avalanche", _$_10cAvalanche);
 
 INCLUDE_ASM("visualfx/avalanche", init__10cAvalanche);
@@ -59,4 +75,8 @@ INCLUDE_ASM("visualfx/avalanche", func_002D9C00);
 INCLUDE_ASM("visualfx/avalanche", func_002D9CB0);
 
 INCLUDE_ASM("visualfx/avalanche", cAvalanche_readFromReplayFrame);
+
+INCLUDE_ASM("visualfx/avalanche", resolve__10cAvalanchePv);
+
+INCLUDE_ASM("visualfx/avalanche", cAvalanche_resolveDataPointers);
 

@@ -7,6 +7,8 @@
 #include <stdio.h>
 #include <string.h>
 
+INCLUDE_ASM("input/inputparse", __15cInputMapParserPCci);
+
 INCLUDE_ASM("input/inputparse", error__15cInputMapParserPCce);
 
 INCLUDE_ASM("input/inputparse", skipPastSemicolon__15cInputMapParser);

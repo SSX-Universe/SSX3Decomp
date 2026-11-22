@@ -1,5 +1,11 @@
 #include "common.h"
 
+INCLUDE_ASM("object/objnode", cBucketMan_init);
+
+INCLUDE_ASM("object/objnode", purge__10cBucketMan);
+
+INCLUDE_ASM("object/objnode", cBucketMan_add);
+
 INCLUDE_ASM("object/objnode", mergeBucket__10cBucketMani);
 
 INCLUDE_ASM("object/objnode", func_00354E48);
@@ -23,4 +29,8 @@ INCLUDE_ASM("object/objnode", func_00354F98);
 INCLUDE_ASM("object/objnode", func_00355028);
 
 INCLUDE_ASM("object/objnode", func_003550A0);
+
+INCLUDE_ASM("object/objnode", cBucketMan_purgeBucket);
+
+INCLUDE_ASM("object/objnode", purgeBucket__10cBucketManiUi);
 

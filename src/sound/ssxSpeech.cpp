@@ -1,5 +1,63 @@
 #include "common.h"
 
+INCLUDE_ASM("sound/ssxSpeech", func_0029F0D8);
+
+INCLUDE_ASM("sound/ssxSpeech", func_0029F128);
+
+INCLUDE_ASM("sound/ssxSpeech", func_0029F160);
+
+INCLUDE_ASM("sound/ssxSpeech", func_0029F198);
+
+INCLUDE_ASM("sound/ssxSpeech", func_0029F2B0);
+
+INCLUDE_ASM("sound/ssxSpeech", func_0029F330);
+
+INCLUDE_ASM("sound/ssxSpeech", func_0029F378);
+
+INCLUDE_ASM("sound/ssxSpeech", func_0029F3F8);
+
+INCLUDE_ASM("sound/ssxSpeech", func_0029F5E0);
+
+INCLUDE_ASM("sound/ssxSpeech", func_0029F620);
+
+INCLUDE_ASM("sound/ssxSpeech", func_0029F660);
+
+INCLUDE_ASM("sound/ssxSpeech", func_0029FCC8);
+
+INCLUDE_ASM("sound/ssxSpeech", func_0029FF80);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A02D8);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A0560);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A0A30);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A0E70);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A1028);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A10C0);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A1138);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A1280);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A1388);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A1400);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A1560);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A16B0);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A1778);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A1820);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A19D8);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A1B58);
+
 INCLUDE_ASM("sound/ssxSpeech", func_002A1B88);
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A1BD0);
@@ -75,4 +133,64 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A3860);
 INCLUDE_ASM("sound/ssxSpeech", func_002A39E0);
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A3AA0);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A3B18);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A3C00);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A3CE8);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A3DE0);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A3EB8);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A3F90);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A3FD8);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A3FE8);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4030);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4040);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4078);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A40E0);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A40E8);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4158);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4168);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A41C8);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A41D8);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4238);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4248);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4290);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A42C8);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4318);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4368);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A43B8);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4550);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4590);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A45C0);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4660);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4718);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4770);
 

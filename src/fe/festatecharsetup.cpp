@@ -1,5 +1,27 @@
 #include "common.h"
 
+INCLUDE_ASM("fe/festatecharsetup", func_001817E8);
+
+INCLUDE_ASM("fe/festatecharsetup", func_00181BD0);
+
+INCLUDE_ASM("fe/festatecharsetup", func_00181EF0);
+
+INCLUDE_ASM("fe/festatecharsetup", func_00182220);
+
+INCLUDE_ASM("fe/festatecharsetup", func_00182420);
+
+INCLUDE_ASM("fe/festatecharsetup", cFEStateCheatCharSelect_onWidgetCreate);
+
+INCLUDE_ASM("fe/festatecharsetup", func_00182690);
+
+INCLUDE_ASM("fe/festatecharsetup", func_00182808);
+
+INCLUDE_ASM("fe/festatecharsetup", func_00182870);
+
+INCLUDE_ASM("fe/festatecharsetup", func_001828C0);
+
+INCLUDE_ASM("fe/festatecharsetup", cFEStateCharSetup_onCreateScreen);
+
 INCLUDE_ASM("fe/festatecharsetup", func_00182C08);
 
 INCLUDE_ASM("fe/festatecharsetup", func_00182C38);

@@ -1,5 +1,15 @@
 #include "common.h"
 
+INCLUDE_ASM("object/modifierblock", tModifierBlock_tModifierBlock);
+
+INCLUDE_ASM("object/modifierblock", func_00352AE8);
+
+INCLUDE_ASM("object/modifierblock", func_00352B88);
+
+INCLUDE_ASM("object/modifierblock", tModifierBlock_setBoundBox);
+
+INCLUDE_ASM("object/modifierblock", func_00352BF8);
+
 INCLUDE_ASM("object/modifierblock", tModifierBlock_setRadius);
 
 INCLUDE_ASM("object/modifierblock", func_00352C70);
@@ -43,4 +53,6 @@ INCLUDE_ASM("object/modifierblock", func_00353398);
 INCLUDE_ASM("object/modifierblock", func_00353418);
 
 INCLUDE_ASM("object/modifierblock", func_00353448);
+
+INCLUDE_ASM("object/modifierblock", tModifierBlock_readFromReplayFrame);
 

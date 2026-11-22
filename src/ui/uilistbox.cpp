@@ -1,1 +1,36 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("ui/uilistbox", func_00399768);
+
+INCLUDE_ASM("ui/uilistbox", setUIData__10cUIListBoxP13tUIBaseObject);
+
+INCLUDE_ASM("ui/uilistbox", func_00399920);
+
+INCLUDE_ASM("ui/uilistbox", onInput__10cUIListBoxPC8cUIInput);
+
+INCLUDE_ASM("ui/uilistbox", setUnicodePrivate__10cUIListBoxUcPCUs);
+
+INCLUDE_ASM("ui/uilistbox", updateLocale__10cUIListBox);
+
+INCLUDE_ASM("ui/uilistbox", render2D__10cUIListBoxff);
+
+INCLUDE_ASM("ui/uilistbox", cUIListBox_addEntryByAsciiString);
+
+INCLUDE_ASM("ui/uilistbox", func_0039A4B0);
+
+INCLUDE_ASM("ui/uilistbox", cUIListBox_addEntryByStringID);
+
+INCLUDE_ASM("ui/uilistbox", func_0039A670);
+
+INCLUDE_ASM("ui/uilistbox", func_0039A708);
+
+INCLUDE_ASM("ui/uilistbox", func_0039A738);
+
+INCLUDE_ASM("ui/uilistbox", func_0039A768);
+
+INCLUDE_ASM("ui/uilistbox", func_0039A7A8);
+
+INCLUDE_ASM("ui/uilistbox", func_0039A7C8);
+
+INCLUDE_ASM("ui/uilistbox", cUIListBox_setEntryByAsciiString);
+

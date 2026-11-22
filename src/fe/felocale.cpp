@@ -1,1 +1,18 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("fe/felocale", __9cFELocale);
+
+INCLUDE_ASM("fe/felocale", func_001958F0);
+
+INCLUDE_ASM("fe/felocale", func_00195948);
+
+INCLUDE_ASM("fe/felocale", cFELocale_addFile);
+
+INCLUDE_ASM("fe/felocale", func_00195A50);
+
+INCLUDE_ASM("fe/felocale", func_00195A98__Fv);
+
+INCLUDE_ASM("fe/felocale", func_00195AA0);
+
+INCLUDE_ASM("fe/felocale", loadCommon__9cFELocale);
+

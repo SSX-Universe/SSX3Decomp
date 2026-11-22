@@ -1,4 +1,44 @@
 #include "common.h"
 
+INCLUDE_ASM("render/font", __5cFontPCci);
+
+INCLUDE_ASM("render/font", func_003916C0);
+
+INCLUDE_ASM("render/font", loadFont__5cFontPCci);
+
+INCLUDE_ASM("render/font", cFont_linkFont);
+
+INCLUDE_ASM("render/font", func_003919E8);
+
+INCLUDE_ASM("render/font", cFont_downloadTexture);
+
 INCLUDE_ASM("render/font", func_00391C48);
+
+INCLUDE_ASM("render/font", func_00391CB0);
+
+INCLUDE_ASM("render/font", text__5cFontffPCUs);
+
+INCLUDE_ASM("render/font", textExtent__C5cFontffPCcP5tRectb);
+
+INCLUDE_ASM("render/font", textExtent__C5cFontffPCUsP5tRectb);
+
+INCLUDE_ASM("render/font", func_00392430);
+
+INCLUDE_ASM("render/font", func_00392680);
+
+INCLUDE_ASM("render/font", func_00392908);
+
+INCLUDE_ASM("render/font", func_00392980);
+
+INCLUDE_ASM("render/font", func_003929F8);
+
+INCLUDE_ASM("render/font", func_00392A60);
+
+INCLUDE_ASM("render/font", func_00392AD0);
+
+INCLUDE_ASM("render/font", func_00392B40);
+
+INCLUDE_ASM("render/font", charAdvance__C5cFontc);
+
+INCLUDE_ASM("render/font", charAdvance__C5cFontUs);
 

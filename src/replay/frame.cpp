@@ -109,3 +109,5 @@ cReplayFrame* cReplayFrameList::remTail()
 }
 #endif
 
+INCLUDE_ASM("replay/frame", func_0026E6A0);
+

@@ -1,1 +1,26 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("object/rollermodifier", _$_15cRollerModifier);
+
+INCLUDE_ASM("object/rollermodifier", shouldRebound__15cRollerModifier);
+
+INCLUDE_ASM("object/rollermodifier", isComplete__15cRollerModifier);
+
+INCLUDE_ASM("object/rollermodifier", collide__15cRollerModifierPC12tCollideInfoPC14tIntersectInfo);
+
+INCLUDE_ASM("object/rollermodifier", runCollide__15cRollerModifieri);
+
+INCLUDE_ASM("object/rollermodifier", setBoundBox__15cRollerModifierRC9tBoundBox);
+
+INCLUDE_ASM("object/rollermodifier", getBoundBox__C15cRollerModifier);
+
+INCLUDE_ASM("object/rollermodifier", getRadius__C15cRollerModifier);
+
+INCLUDE_ASM("object/rollermodifier", setRadius__15cRollerModifierf);
+
+INCLUDE_ASM("object/rollermodifier", getRootTransform__15cRollerModifier);
+
+INCLUDE_ASM("object/rollermodifier", getRootTransform__15cRollerModifierP15tInstanceRecord);
+
+INCLUDE_ASM("object/rollermodifier", getTransformType__C15cRollerModifier);
+

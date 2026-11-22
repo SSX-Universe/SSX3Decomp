@@ -1,5 +1,17 @@
 #include "common.h"
 
+INCLUDE_ASM("render/particle", setupEmitter__14cStaticEmitterRC8t4MatrixPC13tParticleData);
+
+INCLUDE_ASM("render/particle", func_00370708);
+
+INCLUDE_ASM("render/particle", func_00370758);
+
+INCLUDE_ASM("render/particle", func_00370788);
+
+INCLUDE_ASM("render/particle", func_00370888);
+
+INCLUDE_ASM("render/particle", func_003708C0);
+
 INCLUDE_ASM("render/particle", func_00370AA8);
 
 INCLUDE_ASM("render/particle", readFromReplayFrame__14cStaticEmitterP14cBxReplayFrame);
@@ -35,4 +47,8 @@ INCLUDE_ASM("render/particle", cDynamicColourEmitter_Allocate);
 INCLUDE_ASM("render/particle", purge__21cDynamicColourEmitterb);
 
 INCLUDE_ASM("render/particle", cDynamicColourEmitter_reset);
+
+INCLUDE_ASM("render/particle", func_00371688);
+
+INCLUDE_ASM("render/particle", update__21cDynamicColourEmitterPC8t4VectorN21bf);
 

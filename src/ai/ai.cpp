@@ -1,4 +1,122 @@
 #include "common.h"
 
+INCLUDE_ASM("ai/ai", cAI_cAI);
+
+INCLUDE_ASM("ai/ai", _$_3cAI);
+
+INCLUDE_ASM("ai/ai", init__3cAI);
+
+INCLUDE_ASM("ai/ai", initAIRiders__3cAI);
+
+INCLUDE_ASM("ai/ai", initAIActors__3cAIi);
+
+INCLUDE_ASM("ai/ai", func_001289F0);
+
 INCLUDE_ASM("ai/ai", func_00128A10);
+
+INCLUDE_ASM("ai/ai", func_00128A48);
+
+INCLUDE_ASM("ai/ai", reinitMissionRiders__3cAI);
+
+INCLUDE_ASM("ai/ai", update__3cAI);
+
+INCLUDE_ASM("ai/ai", func_00129160);
+
+INCLUDE_ASM("ai/ai", render__3cAI);
+
+INCLUDE_ASM("ai/ai", loadRiders__3cAI);
+
+INCLUDE_ASM("ai/ai", restart__3cAI8tAIState);
+
+INCLUDE_ASM("ai/ai", commonInit__3cAIb);
+
+INCLUDE_ASM("ai/ai", func_001298C8);
+
+INCLUDE_ASM("ai/ai", cAI_InitPlayers);
+
+INCLUDE_ASM("ai/ai", cAI_initMissionRiders);
+
+INCLUDE_ASM("ai/ai", cAI_initComputerRiders);
+
+INCLUDE_ASM("ai/ai", cAI_initComputerActors);
+
+INCLUDE_ASM("ai/ai", func_0012A180);
+
+INCLUDE_ASM("ai/ai", func_0012A1F0);
+
+INCLUDE_ASM("ai/ai", func_0012A240);
+
+INCLUDE_ASM("ai/ai", func_0012A250);
+
+INCLUDE_ASM("ai/ai", func_0012A2B0);
+
+INCLUDE_ASM("ai/ai", func_0012A340);
+
+INCLUDE_ASM("ai/ai", func_0012A490);
+
+INCLUDE_ASM("ai/ai", func_0012A4D0);
+
+INCLUDE_ASM("ai/ai", func_0012A4F0);
+
+INCLUDE_ASM("ai/ai", func_0012A558__Fv);
+
+INCLUDE_ASM("ai/ai", func_0012A560);
+
+INCLUDE_ASM("ai/ai", func_0012A768);
+
+INCLUDE_ASM("ai/ai", func_0012A998);
+
+INCLUDE_ASM("ai/ai", func_0012AA78);
+
+INCLUDE_ASM("ai/ai", func_0012AB20);
+
+INCLUDE_ASM("ai/ai", func_0012ABD0);
+
+INCLUDE_ASM("ai/ai", func_0012AC48);
+
+INCLUDE_ASM("ai/ai", func_0012ACF8);
+
+INCLUDE_ASM("ai/ai", func_0012AD70);
+
+INCLUDE_ASM("ai/ai", func_0012ADC0);
+
+INCLUDE_ASM("ai/ai", func_0012AE38);
+
+INCLUDE_ASM("ai/ai", func_0012AED0);
+
+INCLUDE_ASM("ai/ai", purgeMissionRiders__3cAI);
+
+INCLUDE_ASM("ai/ai", func_0012B000);
+
+INCLUDE_ASM("ai/ai", func_0012B030);
+
+INCLUDE_ASM("ai/ai", func_0012B060);
+
+INCLUDE_ASM("ai/ai", func_0012B090);
+
+INCLUDE_ASM("ai/ai", resetRidersStatTotals__3cAI);
+
+INCLUDE_ASM("ai/ai", func_0012B200);
+
+INCLUDE_ASM("ai/ai", cAI_loadAnims);
+
+INCLUDE_ASM("ai/ai", func_0012B340);
+
+INCLUDE_ASM("ai/ai", func_0012B420);
+
+INCLUDE_ASM("ai/ai", applyPlayerRulesCustom__3cAIP7cPlayeri);
+
+INCLUDE_ASM("ai/ai", func_0012B698);
+
+INCLUDE_ASM("ai/ai", updateOverlapList__3cAI);
+
+INCLUDE_ASM("ai/ai", writeToReplayFrame__3cAIP15cReplayFramePtr);
+
+INCLUDE_ASM("ai/ai", cAI_readFromReplayFrame);
+
+INCLUDE_ASM("ai/ai", setPodiumActorList__3cAIP13eBECharacters);
+
+INCLUDE_ASM("ai/ai", func_0012BAF0);
+
+INCLUDE_ASM("ai/ai", func_0012BB20);
 

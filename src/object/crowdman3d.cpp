@@ -20,3 +20,25 @@ INCLUDE_ASM("object/crowdman3d", func_00344240);
 
 INCLUDE_ASM("object/crowdman3d", func_003442E0);
 
+INCLUDE_ASM("object/crowdman3d", func_00344348);
+
+INCLUDE_ASM("object/crowdman3d", func_00344368);
+
+INCLUDE_ASM("object/crowdman3d", func_003443A8);
+
+INCLUDE_ASM("object/crowdman3d", func_00344730);
+
+INCLUDE_ASM("object/crowdman3d", func_00344800);
+
+INCLUDE_ASM("object/crowdman3d", func_00344898);
+
+INCLUDE_ASM("object/crowdman3d", func_003449F0);
+
+INCLUDE_ASM("object/crowdman3d", func_00344AA0);
+
+INCLUDE_ASM("object/crowdman3d", func_00344E18);
+
+INCLUDE_ASM("object/crowdman3d", func_00344FC0);
+
+INCLUDE_ASM("object/crowdman3d", func_00344FF8);
+

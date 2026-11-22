@@ -1,5 +1,19 @@
 #include "common.h"
 
+INCLUDE_ASM("world/worldcache", func_003A76C0);
+
+INCLUDE_ASM("world/worldcache", func_003A7768);
+
+INCLUDE_ASM("world/worldcache", func_003A7790);
+
+INCLUDE_ASM("world/worldcache", func_003A77B0);
+
+INCLUDE_ASM("world/worldcache", func_003A77D0);
+
+INCLUDE_ASM("world/worldcache", func_003A7818);
+
+INCLUDE_ASM("world/worldcache", func_003A7878);
+
 INCLUDE_ASM("world/worldcache", __15cWorldMemoryMan);
 
 INCLUDE_ASM("world/worldcache", _$_15cWorldMemoryMan);
@@ -11,4 +25,6 @@ INCLUDE_ASM("world/worldcache", func_003A7B98);
 INCLUDE_ASM("world/worldcache", cHullPage_cHullPage);
 
 INCLUDE_ASM("world/worldcache", func_003A7C30);
+
+INCLUDE_ASM("world/worldcache", cWorldCacheTable_cWorldCacheTable);
 

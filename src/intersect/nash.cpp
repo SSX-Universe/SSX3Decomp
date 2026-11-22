@@ -1,1 +1,16 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("intersect/nash", helpX__Q34nash5privyt11QueryHelper3Z24OverlapInstancesCallbackZ24OverlapInstancesCallbackZ9tBoundBoxRC24OverlapInstancesCallbackT1RC9tBoundBoxPCQ24nash4CellRCQ24nash7CellKey);
+
+INCLUDE_ASM("intersect/nash", func_00339598);
+
+INCLUDE_ASM("intersect/nash", func_0033A3D8);
+
+INCLUDE_ASM("intersect/nash", func_0033B748);
+
+INCLUDE_ASM("intersect/nash", helpX__Q34nash5privyt11QueryHelper3Z15TerrainCallbackZ15TerrainCallbackZ9tBoundBoxRC15TerrainCallbackT1RC9tBoundBoxPCQ24nash4CellRCQ24nash7CellKey);
+
+INCLUDE_ASM("intersect/nash", help__Q34nash5privyt11QueryHelper3Z15TerrainCallbackZ15TerrainCallbackZ25VerticalLineProximityTestRC15TerrainCallbackT1RC25VerticalLineProximityTestPCQ24nash4CellRCQ24nash7CellKey);
+
+INCLUDE_ASM("intersect/nash", helpX__Q34nash5privyt11QueryHelper3Z20StaticObjectCallbackZ20StaticObjectCallbackZ9tBoundBoxRC20StaticObjectCallbackT1RC9tBoundBoxPCQ24nash4CellRCQ24nash7CellKey);
+

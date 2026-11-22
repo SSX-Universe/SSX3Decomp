@@ -1,6 +1,12 @@
 #include "common.h"
 #include "animation/animsequencer.h"
 
+INCLUDE_ASM("animation/animsequencer", func_00313508);
+
+INCLUDE_ASM("animation/animsequencer", func_003135B0);
+
+INCLUDE_ASM("animation/animsequencer", func_00313800);
+
 INCLUDE_ASM("animation/animsequencer", func_00313868);
 
 INCLUDE_ASM("animation/animsequencer", func_00313938);
@@ -91,4 +97,8 @@ INCLUDE_ASM("animation/animsequencer", cAnimSequencer_getSequence);
 INCLUDE_ASM("animation/animsequencer", func_00314788);
 
 INCLUDE_ASM("animation/animsequencer", func_003147B8);
+
+INCLUDE_ASM("animation/animsequencer", func_003147F0);
+
+INCLUDE_ASM("animation/animsequencer", func_00314880);
 

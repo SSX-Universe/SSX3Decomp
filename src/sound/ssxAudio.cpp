@@ -1,6 +1,10 @@
 #include "common.h"
 #include "sound/ssxaudio.h"
 
+INCLUDE_ASM("sound/ssxAudio", func_00284BA0);
+
+INCLUDE_ASM("sound/ssxAudio", SSXAUDIO_Init);
+
 INCLUDE_ASM("sound/ssxAudio", func_00284C28);
 
 INCLUDE_ASM("sound/ssxAudio", func_00284C68);
@@ -165,4 +169,6 @@ INCLUDE_ASM("sound/ssxAudio", func_00289BB8);
 INCLUDE_ASM("sound/ssxAudio", func_00289C18);
 
 INCLUDE_ASM("sound/ssxAudio", func_00289C98);
+
+INCLUDE_ASM("sound/ssxAudio", BEAudioModeToAudioMode__9cSSXAudioUc);
 

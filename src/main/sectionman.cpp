@@ -1,6 +1,56 @@
 #include "common.h"
 #include "main/sectionman.h"
 
+INCLUDE_ASM("main/sectionman", __11cSectionManP5cGame);
+
+INCLUDE_ASM("main/sectionman", _$_11cSectionMan);
+
+INCLUDE_ASM("main/sectionman", init__11cSectionMan);
+
+INCLUDE_ASM("main/sectionman", func_0022CEA8);
+
+INCLUDE_ASM("main/sectionman", activate__11cSectionMan13eBELocationID15eSectionManMode);
+
+INCLUDE_ASM("main/sectionman", func_0022D278);
+
+INCLUDE_ASM("main/sectionman", func_0022D390);
+
+INCLUDE_ASM("main/sectionman", func_0022D3D8);
+
+INCLUDE_ASM("main/sectionman", func_0022D478);
+
+INCLUDE_ASM("main/sectionman", func_0022D598);
+
+INCLUDE_ASM("main/sectionman", func_0022D640);
+
+INCLUDE_ASM("main/sectionman", func_0022D668);
+
+INCLUDE_ASM("main/sectionman", eventbegin__11cSectionMan15eSectionManMode);
+
+INCLUDE_ASM("main/sectionman", update__11cSectionMan);
+
+INCLUDE_ASM("main/sectionman", func_0022DE58);
+
+INCLUDE_ASM("main/sectionman", skySwap__11cSectionMan);
+
+INCLUDE_ASM("main/sectionman", preLoadMode__11cSectionMan);
+
+INCLUDE_ASM("main/sectionman", isPreLoadModeDone__11cSectionMan);
+
+INCLUDE_ASM("main/sectionman", changeMode__11cSectionMan);
+
+INCLUDE_ASM("main/sectionman", func_0022E078);
+
+INCLUDE_ASM("main/sectionman", func_0022E098);
+
+INCLUDE_ASM("main/sectionman", func_0022E0C8);
+
+INCLUDE_ASM("main/sectionman", func_0022E0E0);
+
+INCLUDE_ASM("main/sectionman", func_0022E118);
+
+INCLUDE_ASM("main/sectionman", cSectionMan_setSky);
+
 INCLUDE_ASM("main/sectionman", func_0022E228);
 
 INCLUDE_ASM("main/sectionman", func_0022E278);
@@ -20,4 +70,6 @@ tSectionManEvent* cSectionMan::getNextActiveEvent(tSectionManEvent* event)
     return m_pActiveEventList;
 }
 #endif
+
+INCLUDE_ASM("main/sectionman", func_0022E360);
 

@@ -1,5 +1,19 @@
 #include "common.h"
 
+INCLUDE_ASM("visualfx/transitionman", __14cTransitionManii);
+
+INCLUDE_ASM("visualfx/transitionman", func_002E42D0);
+
+INCLUDE_ASM("visualfx/transitionman", func_002E4370);
+
+INCLUDE_ASM("visualfx/transitionman", func_002E44C8);
+
+INCLUDE_ASM("visualfx/transitionman", func_002E44F0);
+
+INCLUDE_ASM("visualfx/transitionman", func_002E4540);
+
+INCLUDE_ASM("visualfx/transitionman", func_002E4578);
+
 INCLUDE_ASM("visualfx/transitionman", func_002E4638);
 
 INCLUDE_ASM("visualfx/transitionman", func_002E4678);

@@ -1,5 +1,13 @@
 #include "common.h"
 
+INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_cBENewPlayerInterface);
+
+INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_getThis);
+
+INCLUDE_ASM("be/beintplayer", func_001459B8);
+
+INCLUDE_ASM("be/beintplayer", func_00145A98);
+
 INCLUDE_ASM("be/beintplayer", func_00145B20);
 
 INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_defaultCtrl);
@@ -99,4 +107,8 @@ INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_getPlayerID);
 INCLUDE_ASM("be/beintplayer", func_001477B0);
 
 INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_isMissionMan);
+
+INCLUDE_ASM("be/beintplayer", func_00147828);
+
+INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_resetFromMissionMan);
 

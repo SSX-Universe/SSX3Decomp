@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 614 | 1.18% |
+| Matching | 589 | 1.13% |
 | Partial | 18 | 0.03% |
-| Not started | 51,503 | 98.79% |
+| Not started | 51,528 | 98.84% |
 | **Total** | **52,135** | |
 
-Code matched: 38,896 of 3,863,540 bytes (1.01%).
+Code matched: 38,696 of 3,867,628 bytes (1.00%).
 
 ## Per-file summary
 
@@ -24,27 +24,24 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
-| `util/menu` | 111 | 6 | 58 | 175 |
-| `input/inputparse` | 37 | 6 | 120 | 163 |
-| `wscript/wscriptman` | 13 | 0 | 32 | 45 |
+| `util/menu` | 111 | 6 | 93 | 210 |
+| `input/inputparse` | 37 | 6 | 121 | 164 |
+| `wscript/wscriptman` | 13 | 0 | 91 | 104 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
 | `bxrandom` | 3 | 2 | 5 | 10 |
-| `replay/frame` | 5 | 0 | 37 | 42 |
+| `main/gamestate` | 5 | 0 | 3 | 8 |
+| `replay/frame` | 5 | 0 | 38 | 43 |
+| `ui/uistate` | 5 | 0 | 14 | 19 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `md5` | 4 | 0 | 0 | 4 |
-| `animation/animsequencer` | 3 | 0 | 30 | 33 |
+| `animation/animsequencer` | 3 | 0 | 35 | 38 |
+| `replay/frameptr` | 2 | 0 | 13 | 15 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBEScoreInterface_readFromReplayFrame` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBEScoreInterface_writeToReplayFrame` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_postpause` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_prepause` | 1 | 0 | 0 | 1 |
-| `_Unknown/cGameAnimMap_testResolve` | 1 | 0 | 0 | 1 |
-| `_Unknown/cGameState_loseFocus` | 1 | 0 | 0 | 1 |
-| `_Unknown/cGameState_onWidgetEvent` | 1 | 0 | 0 | 1 |
-| `_Unknown/cGameState_preloadCancel` | 1 | 0 | 0 | 1 |
-| `_Unknown/cGameState_preloadInit` | 1 | 0 | 0 | 1 |
-| `_Unknown/cGameState_preloadUpdate` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMenuItem_zeroValue` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_MAP_onMenuGainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_MAP_onWidgetCreate` | 1 | 0 | 0 | 1 |
@@ -55,8 +52,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cObjNode_renderModel` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_writeToReplayFrame` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPreStartScreen_load` | 1 | 0 | 0 | 1 |
-| `_Unknown/cReplayFramePtr_getFrameBlock` | 1 | 0 | 0 | 1 |
-| `_Unknown/cReplayFramePtr_putFrameBlock` | 1 | 0 | 0 | 1 |
 | `_Unknown/cReplay_frameSync` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRollerModifier_updateRootTransform` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_CountdownStart` | 1 | 0 | 0 | 1 |
@@ -70,16 +65,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cTransformModifier_updateIntersectInfo` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_updateOverlapSystem` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIState_onInputAlways` | 1 | 0 | 0 | 1 |
-| `_Unknown/cUIState_onLoseFocus` | 1 | 0 | 0 | 1 |
-| `_Unknown/cUIState_onPopupEvent` | 1 | 0 | 0 | 1 |
-| `_Unknown/cUIState_onPreRender2D` | 1 | 0 | 0 | 1 |
-| `_Unknown/cUIState_onWidgetCreate` | 1 | 0 | 0 | 1 |
-| `_Unknown/cUIState_onWidgetEvent` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_render2D` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_render3D` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_updateLocale` | 1 | 0 | 0 | 1 |
 | `_Unknown/cVisualEffect_deferredRender` | 1 | 0 | 0 | 1 |
-| `_Unknown/cWorldView_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113A98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113CB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113CE0` | 1 | 0 | 0 | 1 |
@@ -92,7 +81,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00113E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00116930` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00125AD0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0012A558` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0012E9B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00136978` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00136F28` | 1 | 0 | 0 | 1 |
@@ -110,7 +98,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00140C80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00144068` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0014A078` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0014A180` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0014F100` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001547D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001547E0` | 1 | 0 | 0 | 1 |
@@ -143,9 +130,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00168000` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00168008` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00168010` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0016CA08` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0016CA10` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0016CF40` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001762A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001762A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001762B0` | 1 | 0 | 0 | 1 |
@@ -155,21 +139,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001765F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00177E28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00179730` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00194980` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00195A98` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0019BFE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A3300` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A7BB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A8768` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A94D8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001D5F38` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001D93A8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001D93C0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001D93C8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001D93D0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001D9878` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCCA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD918` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DDDD8` | 1 | 0 | 0 | 1 |
@@ -229,8 +204,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0023E4F0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002438E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002438E8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00243CC8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00243CD0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244230` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244238` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00244A38` | 1 | 0 | 0 | 1 |
@@ -244,9 +217,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002557B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00256250` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00259390` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0025FC20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267DC8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0026ADA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0026C410` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0026C418` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002705A8` | 1 | 0 | 0 | 1 |
@@ -286,7 +257,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D37C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D39E0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F0388` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F64E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F6908` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A60` | 1 | 0 | 0 | 1 |
@@ -313,7 +283,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00319D08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00319D10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0031A260` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0031FE28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003200E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00320518` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00320520` | 1 | 0 | 0 | 1 |
@@ -375,7 +344,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361F90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369FF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00375A00` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0038D660` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC50` | 1 | 0 | 0 | 1 |
@@ -384,7 +352,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0038DC68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F7F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00393FA8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00394008` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003942C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003942C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003942D0` | 1 | 0 | 0 | 1 |
@@ -437,7 +404,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A4DE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A5AA8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003AAE60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003B11E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003B5470` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003C2438` | 1 | 0 | 0 | 1 |
@@ -458,25 +424,33 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0042E318` | 1 | 0 | 0 | 1 |
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
 | `dirtysock/tags` | 1 | 0 | 39 | 40 |
-| `fe/debugfe` | 1 | 0 | 38 | 39 |
+| `fe/debugfe` | 1 | 0 | 133 | 134 |
 | `main/gamerender` | 1 | 0 | 93 | 94 |
-| `main/sectionman` | 1 | 0 | 4 | 5 |
-| `replay/frameptr` | 1 | 0 | 9 | 10 |
-| `scripter/ssxscriptengine` | 1 | 0 | 84 | 85 |
-| `sound/ssxAudio` | 1 | 0 | 96 | 97 |
-| `world/chunkresolve` | 1 | 0 | 5 | 6 |
+| `main/sectionman` | 1 | 0 | 70 | 71 |
+| `scripter/ssxscriptengine` | 1 | 0 | 182 | 183 |
+| `sound/ssxAudio` | 1 | 0 | 99 | 100 |
+| `world/chunkresolve` | 1 | 0 | 22 | 23 |
+| `world/worldview` | 1 | 0 | 39 | 40 |
 
 ## Full per-file breakdown
 
 Every unit, including ones with no progress yet. Matching and Partial functions are listed individually with their match percentage; Not Started functions are only counted (there's nothing to report per-function until an implementation is attempted).
 
+### `101288`
+
+0 matching, 0 partial, 56 not started (56 total)
+
 ### `1097F0`
 
-0 matching, 0 partial, 239 not started (239 total)
+0 matching, 0 partial, 101 not started (101 total)
+
+### `10F9A0`
+
+0 matching, 0 partial, 137 not started (137 total)
 
 ### `1218`
 
-0 matching, 0 partial, 19 not started (19 total)
+0 matching, 0 partial, 8 not started (8 total)
 
 ### `1222C8`
 
@@ -498,21 +472,29 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 56 not started (56 total)
 
+### `12408`
+
+0 matching, 0 partial, 74 not started (74 total)
+
 ### `126248`
 
-0 matching, 0 partial, 34 not started (34 total)
+0 matching, 0 partial, 16 not started (16 total)
 
-### `12A820`
+### `12A180`
 
-0 matching, 0 partial, 7 not started (7 total)
+0 matching, 0 partial, 1 not started (1 total)
+
+### `12ABA8`
+
+0 matching, 0 partial, 4 not started (4 total)
 
 ### `12AF88`
 
-0 matching, 0 partial, 95 not started (95 total)
+0 matching, 0 partial, 30 not started (30 total)
 
-### `12F360`
+### `12F3B8`
 
-0 matching, 0 partial, 22 not started (22 total)
+0 matching, 0 partial, 21 not started (21 total)
 
 ### `131698`
 
@@ -524,7 +506,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `133720`
 
-0 matching, 0 partial, 35 not started (35 total)
+0 matching, 0 partial, 19 not started (19 total)
+
+### `1342C8`
+
+0 matching, 0 partial, 15 not started (15 total)
 
 ### `134B90`
 
@@ -536,15 +522,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `138038`
 
-0 matching, 0 partial, 6 not started (6 total)
+0 matching, 0 partial, 3 not started (3 total)
+
+### `1383B8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `138950`
 
-0 matching, 0 partial, 8 not started (8 total)
+0 matching, 0 partial, 7 not started (7 total)
 
-### `1392D8`
+### `139348`
 
-0 matching, 0 partial, 19 not started (19 total)
+0 matching, 0 partial, 18 not started (18 total)
 
 ### `13C268`
 
@@ -556,11 +546,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `13F4F8`
 
-0 matching, 0 partial, 96 not started (96 total)
+0 matching, 0 partial, 70 not started (70 total)
+
+### `142AA0`
+
+0 matching, 0 partial, 23 not started (23 total)
 
 ### `1435C0`
 
-0 matching, 0 partial, 11 not started (11 total)
+0 matching, 0 partial, 3 not started (3 total)
+
+### `143D50`
+
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `1448F0`
 
@@ -569,10 +567,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `144AB8`
 
 0 matching, 0 partial, 12 not started (12 total)
-
-### `144CE0`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `144CF0`
 
@@ -636,7 +630,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `152D08`
 
-0 matching, 0 partial, 50 not started (50 total)
+0 matching, 0 partial, 44 not started (44 total)
 
 ### `154AD0`
 
@@ -662,21 +656,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 3 not started (3 total)
 
-### `157460`
+### `157510`
 
-0 matching, 0 partial, 111 not started (111 total)
+0 matching, 0 partial, 110 not started (110 total)
 
 ### `15A398`
 
-0 matching, 0 partial, 97 not started (97 total)
+0 matching, 0 partial, 4 not started (4 total)
 
-### `160C28`
+### `166880`
 
-0 matching, 0 partial, 5 not started (5 total)
-
-### `164500`
-
-0 matching, 0 partial, 45 not started (45 total)
+0 matching, 0 partial, 6 not started (6 total)
 
 ### `167788`
 
@@ -688,35 +678,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `168DD0`
 
-0 matching, 0 partial, 123 not started (123 total)
+0 matching, 0 partial, 116 not started (116 total)
 
 ### `16AB0`
 
 0 matching, 0 partial, 14 not started (14 total)
 
-### `16BDA8`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `16C680`
-
-0 matching, 0 partial, 11 not started (11 total)
-
-### `16D420`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `16E020`
-
-0 matching, 0 partial, 24 not started (24 total)
-
-### `16F6A0`
+### `16CA48`
 
 0 matching, 0 partial, 8 not started (8 total)
 
-### `16FD28`
+### `16D420`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 4 not started (4 total)
+
+### `16E5E8`
+
+0 matching, 0 partial, 8 not started (8 total)
+
+### `16F6E0`
+
+0 matching, 0 partial, 5 not started (5 total)
 
 ### `16FD98`
 
@@ -736,23 +718,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `171F20`
 
-0 matching, 0 partial, 179 not started (179 total)
+0 matching, 0 partial, 43 not started (43 total)
+
+### `175578`
+
+0 matching, 0 partial, 51 not started (51 total)
 
 ### `176760`
 
-0 matching, 0 partial, 3 not started (3 total)
+0 matching, 0 partial, 2 not started (2 total)
 
-### `176920`
+### `176A20`
 
-0 matching, 0 partial, 30 not started (30 total)
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `17938`
 
+0 matching, 0 partial, 10 not started (10 total)
+
+### `17CFD0`
+
 0 matching, 0 partial, 36 not started (36 total)
-
-### `17AED8`
-
-0 matching, 0 partial, 112 not started (112 total)
 
 ### `17E0C0`
 
@@ -760,23 +746,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `17E7F0`
 
-0 matching, 0 partial, 7 not started (7 total)
+0 matching, 0 partial, 5 not started (5 total)
 
 ### `181458`
 
-0 matching, 0 partial, 28 not started (28 total)
+0 matching, 0 partial, 11 not started (11 total)
 
 ### `182C68`
 
-0 matching, 0 partial, 31 not started (31 total)
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `183C18`
 
-0 matching, 0 partial, 7 not started (7 total)
+0 matching, 0 partial, 4 not started (4 total)
 
 ### `183DD0`
 
-0 matching, 0 partial, 6 not started (6 total)
+0 matching, 0 partial, 4 not started (4 total)
 
 ### `183FB8`
 
@@ -792,7 +778,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `184720`
 
-0 matching, 0 partial, 22 not started (22 total)
+0 matching, 0 partial, 2 not started (2 total)
+
+### `184AF8`
+
+0 matching, 0 partial, 14 not started (14 total)
 
 ### `1857C8`
 
@@ -812,15 +802,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `185888`
 
-0 matching, 0 partial, 44 not started (44 total)
+0 matching, 0 partial, 5 not started (5 total)
 
-### `18AD08`
+### `185940`
 
-0 matching, 0 partial, 8 not started (8 total)
+0 matching, 0 partial, 2 not started (2 total)
+
+### `1859B8`
+
+0 matching, 0 partial, 33 not started (33 total)
+
+### `18AD60`
+
+0 matching, 0 partial, 4 not started (4 total)
 
 ### `18BAF8`
 
-0 matching, 0 partial, 23 not started (23 total)
+0 matching, 0 partial, 2 not started (2 total)
+
+### `18C188`
+
+0 matching, 0 partial, 19 not started (19 total)
 
 ### `18C830`
 
@@ -860,47 +862,67 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `19F578`
 
-0 matching, 0 partial, 58 not started (58 total)
+0 matching, 0 partial, 9 not started (9 total)
 
-### `1A4B18`
+### `1A59E8`
 
-0 matching, 0 partial, 40 not started (40 total)
+0 matching, 0 partial, 5 not started (5 total)
 
-### `1A83A8`
+### `1A87A8`
 
-0 matching, 0 partial, 38 not started (38 total)
+0 matching, 0 partial, 21 not started (21 total)
 
-### `1A938`
+### `1A9450`
 
-0 matching, 0 partial, 66 not started (66 total)
+0 matching, 0 partial, 3 not started (3 total)
 
-### `1AA2F8`
+### `1AA350`
 
-0 matching, 0 partial, 84 not started (84 total)
+0 matching, 0 partial, 30 not started (30 total)
+
+### `1AB7F0`
+
+0 matching, 0 partial, 51 not started (51 total)
 
 ### `1AD220`
 
-0 matching, 0 partial, 43 not started (43 total)
+0 matching, 0 partial, 23 not started (23 total)
+
+### `1AEC10`
+
+0 matching, 0 partial, 6 not started (6 total)
 
 ### `1AEF60`
 
-0 matching, 0 partial, 54 not started (54 total)
+0 matching, 0 partial, 44 not started (44 total)
 
-### `1B1E28`
+### `1B2758`
 
-0 matching, 0 partial, 27 not started (27 total)
+0 matching, 0 partial, 3 not started (3 total)
 
-### `1B5920`
+### `1B5AF0`
 
-0 matching, 0 partial, 15 not started (15 total)
+0 matching, 0 partial, 3 not started (3 total)
 
-### `1B7740`
+### `1B7A38`
 
-0 matching, 0 partial, 160 not started (160 total)
+0 matching, 0 partial, 2 not started (2 total)
 
-### `1BC390`
+### `1B7AE0`
 
-0 matching, 0 partial, 75 not started (75 total)
+0 matching, 0 partial, 28 not started (28 total)
+
+### `1BAD40`
+
+0 matching, 0 partial, 23 not started (23 total)
+
+### `1BAFF8`
+
+0 matching, 0 partial, 49 not started (49 total)
+
+### `1BC6B8`
+
+0 matching, 0 partial, 69 not started (69 total)
 
 ### `1C1778`
 
@@ -908,7 +930,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `1C2460`
 
-0 matching, 0 partial, 78 not started (78 total)
+0 matching, 0 partial, 70 not started (70 total)
+
+### `1C3088`
+
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `1C3210`
 
@@ -916,15 +942,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `1C4FA8`
 
-0 matching, 0 partial, 6 not started (6 total)
+0 matching, 0 partial, 5 not started (5 total)
 
-### `1C7B00`
+### `1C7D70`
 
-0 matching, 0 partial, 51 not started (51 total)
+0 matching, 0 partial, 3 not started (3 total)
 
-### `1D1808`
+### `1D28B0`
 
-0 matching, 0 partial, 37 not started (37 total)
+0 matching, 0 partial, 14 not started (14 total)
+
+### `1D2CF0`
+
+0 matching, 0 partial, 5 not started (5 total)
 
 ### `1D3148`
 
@@ -944,51 +974,71 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `1D4A00`
 
-0 matching, 0 partial, 90 not started (90 total)
+0 matching, 0 partial, 77 not started (77 total)
 
-### `1DAFB8`
+### `1D5BE0`
 
-0 matching, 0 partial, 8 not started (8 total)
+0 matching, 0 partial, 3 not started (3 total)
 
-### `1DCD10`
+### `1DB1C0`
 
-0 matching, 0 partial, 42 not started (42 total)
+0 matching, 0 partial, 1 not started (1 total)
 
-### `1E4060`
+### `1DBA78`
 
-0 matching, 0 partial, 20 not started (20 total)
+0 matching, 0 partial, 3 not started (3 total)
 
-### `1E5CE8`
-
-0 matching, 0 partial, 10 not started (10 total)
-
-### `1E6DA0`
-
-0 matching, 0 partial, 27 not started (27 total)
-
-### `1EB900`
-
-0 matching, 0 partial, 24 not started (24 total)
-
-### `1EDC28`
+### `1DCF80`
 
 0 matching, 0 partial, 5 not started (5 total)
 
-### `1EEFD0`
+### `1DF398`
 
-0 matching, 0 partial, 77 not started (77 total)
+0 matching, 0 partial, 26 not started (26 total)
 
-### `1F1390`
+### `1E4060`
 
-0 matching, 0 partial, 19 not started (19 total)
+0 matching, 0 partial, 13 not started (13 total)
+
+### `1E5CE8`
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `1E7640`
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `1E96F0`
+
+0 matching, 0 partial, 10 not started (10 total)
+
+### `1EBAE0`
+
+0 matching, 0 partial, 18 not started (18 total)
+
+### `1EDCB8`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `1F0368`
+
+0 matching, 0 partial, 8 not started (8 total)
+
+### `1F10A0`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `1F1438`
+
+0 matching, 0 partial, 15 not started (15 total)
 
 ### `1F29F0`
 
-0 matching, 0 partial, 38 not started (38 total)
+0 matching, 0 partial, 37 not started (37 total)
 
-### `1F6400`
+### `1F7238`
 
-0 matching, 0 partial, 20 not started (20 total)
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `1F74F0`
 
@@ -1060,59 +1110,67 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `1FB600`
 
-0 matching, 0 partial, 129 not started (129 total)
+0 matching, 0 partial, 22 not started (22 total)
+
+### `1FFE98`
+
+0 matching, 0 partial, 97 not started (97 total)
 
 ### `204E60`
 
-0 matching, 0 partial, 36 not started (36 total)
+0 matching, 0 partial, 32 not started (32 total)
 
 ### `208308`
 
-0 matching, 0 partial, 4 not started (4 total)
+0 matching, 0 partial, 3 not started (3 total)
 
-### `208EC0`
+### `209038`
 
-0 matching, 0 partial, 130 not started (130 total)
+0 matching, 0 partial, 68 not started (68 total)
 
 ### `20D738`
 
-0 matching, 0 partial, 66 not started (66 total)
+0 matching, 0 partial, 52 not started (52 total)
 
-### `211458`
-
-0 matching, 0 partial, 11 not started (11 total)
-
-### `212110`
-
-0 matching, 0 partial, 12 not started (12 total)
-
-### `212E38`
-
-0 matching, 0 partial, 46 not started (46 total)
-
-### `2157F0`
+### `20E450`
 
 0 matching, 0 partial, 9 not started (9 total)
 
-### `215B70`
+### `211EA8`
 
-0 matching, 0 partial, 13 not started (13 total)
+0 matching, 0 partial, 5 not started (5 total)
+
+### `212110`
+
+0 matching, 0 partial, 9 not started (9 total)
+
+### `213AA0`
+
+0 matching, 0 partial, 32 not started (32 total)
+
+### `215978`
+
+0 matching, 0 partial, 7 not started (7 total)
+
+### `215D60`
+
+0 matching, 0 partial, 9 not started (9 total)
 
 ### `2160B8`
 
-0 matching, 0 partial, 25 not started (25 total)
+0 matching, 0 partial, 17 not started (17 total)
+
+### `217A00`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `217C00`
 
 0 matching, 0 partial, 2 not started (2 total)
 
-### `217CD0`
+### `218458`
 
-0 matching, 0 partial, 6 not started (6 total)
-
-### `218348`
-
-0 matching, 0 partial, 11 not started (11 total)
+0 matching, 0 partial, 9 not started (9 total)
 
 ### `218AE8`
 
@@ -1122,13 +1180,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `21A1C0`
+### `21A610`
 
-0 matching, 0 partial, 28 not started (28 total)
+0 matching, 0 partial, 12 not started (12 total)
 
 ### `21AD18`
 
-0 matching, 0 partial, 8 not started (8 total)
+0 matching, 0 partial, 1 not started (1 total)
+
+### `21B258`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `21B268`
 
@@ -1144,15 +1206,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `21E7E0`
 
-0 matching, 0 partial, 8 not started (8 total)
-
-### `220858`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `220E30`
-
-0 matching, 0 partial, 16 not started (16 total)
+0 matching, 0 partial, 5 not started (5 total)
 
 ### `2210E8`
 
@@ -1164,11 +1218,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `221960`
 
-0 matching, 0 partial, 33 not started (33 total)
+0 matching, 0 partial, 24 not started (24 total)
+
+### `221C18`
+
+0 matching, 0 partial, 3 not started (3 total)
 
 ### `221FA8`
 
-0 matching, 0 partial, 6 not started (6 total)
+0 matching, 0 partial, 5 not started (5 total)
 
 ### `227A28`
 
@@ -1176,11 +1234,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `227CA0`
 
-0 matching, 0 partial, 5 not started (5 total)
+0 matching, 0 partial, 4 not started (4 total)
 
-### `227EB0`
+### `228800`
 
-0 matching, 0 partial, 15 not started (15 total)
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `228810`
 
@@ -1188,7 +1246,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `229170`
 
-0 matching, 0 partial, 15 not started (15 total)
+0 matching, 0 partial, 10 not started (10 total)
 
 ### `22AB90`
 
@@ -1200,75 +1258,95 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `231128`
 
-0 matching, 0 partial, 14 not started (14 total)
+0 matching, 0 partial, 3 not started (3 total)
+
+### `231540`
+
+0 matching, 0 partial, 9 not started (9 total)
 
 ### `232450`
 
-0 matching, 0 partial, 31 not started (31 total)
+0 matching, 0 partial, 21 not started (21 total)
+
+### `23FD60`
+
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `241A10`
 
-0 matching, 0 partial, 60 not started (60 total)
+0 matching, 0 partial, 41 not started (41 total)
 
-### `245348`
+### `243D88`
 
-0 matching, 0 partial, 29 not started (29 total)
+0 matching, 0 partial, 17 not started (17 total)
+
+### `246048`
+
+0 matching, 0 partial, 12 not started (12 total)
 
 ### `246F90`
 
-0 matching, 0 partial, 16 not started (16 total)
+0 matching, 0 partial, 13 not started (13 total)
 
 ### `248268`
 
-0 matching, 0 partial, 13 not started (13 total)
+0 matching, 0 partial, 5 not started (5 total)
 
-### `24B028`
+### `24B568`
 
-0 matching, 0 partial, 9 not started (9 total)
+0 matching, 0 partial, 4 not started (4 total)
 
-### `24C038`
+### `24C228`
 
-0 matching, 0 partial, 37 not started (37 total)
+0 matching, 0 partial, 35 not started (35 total)
 
-### `24F448`
+### `24F600`
 
-0 matching, 0 partial, 19 not started (19 total)
+0 matching, 0 partial, 8 not started (8 total)
+
+### `24FF08`
+
+0 matching, 0 partial, 8 not started (8 total)
 
 ### `2522C0`
 
-0 matching, 0 partial, 16 not started (16 total)
+0 matching, 0 partial, 15 not started (15 total)
 
-### `252B0`
+### `253500`
 
-0 matching, 0 partial, 10 not started (10 total)
+0 matching, 0 partial, 5 not started (5 total)
 
-### `253208`
+### `254B10`
 
-0 matching, 0 partial, 12 not started (12 total)
+0 matching, 0 partial, 7 not started (7 total)
 
-### `2546D8`
+### `254FC0`
 
-0 matching, 0 partial, 28 not started (28 total)
+0 matching, 0 partial, 14 not started (14 total)
 
-### `256118`
+### `256260`
 
-0 matching, 0 partial, 9 not started (9 total)
+0 matching, 0 partial, 1 not started (1 total)
 
-### `257C48`
+### `257F68`
 
-0 matching, 0 partial, 12 not started (12 total)
+0 matching, 0 partial, 3 not started (3 total)
 
 ### `258108`
 
-0 matching, 0 partial, 44 not started (44 total)
+0 matching, 0 partial, 14 not started (14 total)
 
-### `259780`
+### `258950`
 
 0 matching, 0 partial, 25 not started (25 total)
 
-### `25B5D8`
+### `259C30`
 
-0 matching, 0 partial, 21 not started (21 total)
+0 matching, 0 partial, 16 not started (16 total)
+
+### `25C670`
+
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `25D5A0`
 
@@ -1342,10 +1420,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 2 not started (2 total)
 
-### `261C08`
-
-0 matching, 0 partial, 2 not started (2 total)
-
 ### `261C68`
 
 0 matching, 0 partial, 5 not started (5 total)
@@ -1380,11 +1454,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `262A58`
 
-0 matching, 0 partial, 51 not started (51 total)
+0 matching, 0 partial, 26 not started (26 total)
+
+### `262D48`
+
+0 matching, 0 partial, 13 not started (13 total)
 
 ### `262F98`
 
-0 matching, 0 partial, 70 not started (70 total)
+0 matching, 0 partial, 60 not started (60 total)
+
+### `26958`
+
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `26A1B0`
 
@@ -1392,15 +1474,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `26AD8`
 
-0 matching, 0 partial, 32 not started (32 total)
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `26AFF8`
 
-0 matching, 0 partial, 49 not started (49 total)
+0 matching, 0 partial, 43 not started (43 total)
 
-### `272688`
+### `2728`
 
-0 matching, 0 partial, 9 not started (9 total)
+0 matching, 0 partial, 8 not started (8 total)
+
+### `2728E8`
+
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `2730F0`
 
@@ -1414,17 +1500,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 29 not started (29 total)
 
+### `286F0`
+
+0 matching, 0 partial, 22 not started (22 total)
+
 ### `287640`
 
 0 matching, 0 partial, 44 not started (44 total)
 
-### `28BCD0`
+### `28BDB0`
 
-0 matching, 0 partial, 12 not started (12 total)
-
-### `28E668`
-
-0 matching, 0 partial, 4 not started (4 total)
+0 matching, 0 partial, 11 not started (11 total)
 
 ### `28EC28`
 
@@ -1440,19 +1526,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `290800`
 
-0 matching, 0 partial, 27 not started (27 total)
+0 matching, 0 partial, 21 not started (21 total)
 
-### `292CB0`
+### `293D18`
 
-0 matching, 0 partial, 32 not started (32 total)
+0 matching, 0 partial, 18 not started (18 total)
 
 ### `294FB0`
 
-0 matching, 0 partial, 4 not started (4 total)
-
-### `295010`
-
-0 matching, 0 partial, 45 not started (45 total)
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `2952D8`
 
@@ -1484,11 +1566,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `295B88`
 
-0 matching, 0 partial, 18 not started (18 total)
+0 matching, 0 partial, 2 not started (2 total)
+
+### `295BC0`
+
+0 matching, 0 partial, 15 not started (15 total)
 
 ### `295C68`
 
-0 matching, 0 partial, 6 not started (6 total)
+0 matching, 0 partial, 1 not started (1 total)
+
+### `295D10`
+
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `295D50`
 
@@ -1516,19 +1606,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `297960`
 
-0 matching, 0 partial, 124 not started (124 total)
+0 matching, 0 partial, 71 not started (71 total)
+
+### `298078`
+
+0 matching, 0 partial, 15 not started (15 total)
+
+### `2984B0`
+
+0 matching, 0 partial, 21 not started (21 total)
 
 ### `2994E8`
 
-0 matching, 0 partial, 84 not started (84 total)
+0 matching, 0 partial, 4 not started (4 total)
 
-### `29A48`
+### `299998`
 
-0 matching, 0 partial, 22 not started (22 total)
+0 matching, 0 partial, 3 not started (3 total)
 
-### `29DED0`
+### `29B8D8`
 
-0 matching, 0 partial, 35 not started (35 total)
+0 matching, 0 partial, 1 not started (1 total)
+
+### `29CAB0`
+
+0 matching, 0 partial, 18 not started (18 total)
+
+### `29EFB0`
+
+0 matching, 0 partial, 11 not started (11 total)
 
 ### `29F510`
 
@@ -1536,15 +1642,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `29FCB0`
 
-0 matching, 0 partial, 10 not started (10 total)
+0 matching, 0 partial, 8 not started (8 total)
 
-### `2A0290`
+### `2A0AE8`
 
-0 matching, 0 partial, 27 not started (27 total)
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `2A1318`
 
-0 matching, 0 partial, 127 not started (127 total)
+0 matching, 0 partial, 2 not started (2 total)
+
+### `2A2030`
+
+0 matching, 0 partial, 10 not started (10 total)
+
+### `2A29F8`
+
+0 matching, 0 partial, 13 not started (13 total)
+
+### `2A4F08`
+
+0 matching, 0 partial, 48 not started (48 total)
 
 ### `2A5BF8`
 
@@ -1552,43 +1670,39 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `2A5DF0`
 
-0 matching, 0 partial, 103 not started (103 total)
+0 matching, 0 partial, 51 not started (51 total)
 
-### `2A6AB0`
+### `2A6528`
+
+0 matching, 0 partial, 51 not started (51 total)
+
+### `2A6B48`
+
+0 matching, 0 partial, 91 not started (91 total)
+
+### `2A7948`
+
+0 matching, 0 partial, 14 not started (14 total)
+
+### `2A8598`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `2A8D80`
+
+0 matching, 0 partial, 33 not started (33 total)
+
+### `2AAE50`
 
 0 matching, 0 partial, 3 not started (3 total)
-
-### `2A6AD8`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `2A6B20`
-
-0 matching, 0 partial, 134 not started (134 total)
-
-### `2A8C88`
-
-0 matching, 0 partial, 37 not started (37 total)
-
-### `2AA188`
-
-0 matching, 0 partial, 9 not started (9 total)
-
-### `2AA858`
-
-0 matching, 0 partial, 31 not started (31 total)
-
-### `2ABA08`
-
-0 matching, 0 partial, 8 not started (8 total)
 
 ### `2ABE68`
 
 0 matching, 0 partial, 45 not started (45 total)
 
-### `2AD438`
+### `2AD7C8`
 
-0 matching, 0 partial, 4 not started (4 total)
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `2ADA70`
 
@@ -1597,10 +1711,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `2B21F0`
 
 0 matching, 0 partial, 107 not started (107 total)
-
-### `2B560`
-
-0 matching, 0 partial, 150 not started (150 total)
 
 ### `2B6478`
 
@@ -1613,6 +1723,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `2C8AB0`
 
 0 matching, 0 partial, 224 not started (224 total)
+
+### `2CE20`
+
+0 matching, 0 partial, 120 not started (120 total)
 
 ### `2D26D0`
 
@@ -1692,15 +1806,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `37980`
 
-0 matching, 0 partial, 7 not started (7 total)
+0 matching, 0 partial, 2 not started (2 total)
+
+### `37D40`
+
+0 matching, 0 partial, 4 not started (4 total)
 
 ### `37F30`
 
-0 matching, 0 partial, 19 not started (19 total)
+0 matching, 0 partial, 10 not started (10 total)
+
+### `39BA0`
+
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `3AA20`
 
-0 matching, 0 partial, 37 not started (37 total)
+0 matching, 0 partial, 18 not started (18 total)
+
+### `3D878`
+
+0 matching, 0 partial, 18 not started (18 total)
 
 ### `416D0`
 
@@ -1714,53 +1840,45 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 54 not started (54 total)
 
-### `43B0`
-
-0 matching, 0 partial, 82 not started (82 total)
-
 ### `45070`
 
-0 matching, 0 partial, 55 not started (55 total)
+0 matching, 0 partial, 41 not started (41 total)
 
 ### `463D0`
 
-0 matching, 0 partial, 33 not started (33 total)
+0 matching, 0 partial, 29 not started (29 total)
 
-### `48828`
+### `46A0`
 
-0 matching, 0 partial, 24 not started (24 total)
+0 matching, 0 partial, 78 not started (78 total)
+
+### `48908`
+
+0 matching, 0 partial, 22 not started (22 total)
 
 ### `49AA8`
 
 0 matching, 0 partial, 31 not started (31 total)
 
-### `4B080`
+### `4BBE0`
 
-0 matching, 0 partial, 4 not started (4 total)
-
-### `4B188`
-
-0 matching, 0 partial, 24 not started (24 total)
-
-### `4CC18`
-
-0 matching, 0 partial, 16 not started (16 total)
+0 matching, 0 partial, 20 not started (20 total)
 
 ### `4D658`
 
-0 matching, 0 partial, 30 not started (30 total)
+0 matching, 0 partial, 25 not started (25 total)
 
-### `4F048`
+### `4F050`
 
-0 matching, 0 partial, 35 not started (35 total)
+0 matching, 0 partial, 34 not started (34 total)
 
 ### `50108`
 
-0 matching, 0 partial, 13 not started (13 total)
+0 matching, 0 partial, 6 not started (6 total)
 
-### `50810`
+### `50898`
 
-0 matching, 0 partial, 22 not started (22 total)
+0 matching, 0 partial, 20 not started (20 total)
 
 ### `51540`
 
@@ -1768,11 +1886,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `521E8`
 
-0 matching, 0 partial, 97 not started (97 total)
+0 matching, 0 partial, 56 not started (56 total)
 
-### `555B0`
+### `55760`
 
-0 matching, 0 partial, 6 not started (6 total)
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `557E8`
 
@@ -1802,9 +1920,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 76 not started (76 total)
 
-### `5CF8`
+### `5D50`
 
-0 matching, 0 partial, 44 not started (44 total)
+0 matching, 0 partial, 19 not started (19 total)
 
 ### `5D6E8`
 
@@ -1812,11 +1930,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `5D7E0`
 
-0 matching, 0 partial, 30 not started (30 total)
+0 matching, 0 partial, 11 not started (11 total)
+
+### `5D940`
+
+0 matching, 0 partial, 18 not started (18 total)
 
 ### `5E078`
 
-0 matching, 0 partial, 82 not started (82 total)
+0 matching, 0 partial, 30 not started (30 total)
+
+### `60568`
+
+0 matching, 0 partial, 29 not started (29 total)
 
 ### `60D50`
 
@@ -1852,19 +1978,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `6BD98`
 
-0 matching, 0 partial, 45 not started (45 total)
+0 matching, 0 partial, 16 not started (16 total)
 
-### `6DA18`
+### `6D5D0`
 
-0 matching, 0 partial, 5 not started (5 total)
+0 matching, 0 partial, 9 not started (9 total)
 
-### `6DF18`
+### `6E1D8`
 
-0 matching, 0 partial, 1 not started (1 total)
-
-### `6DF48`
-
-0 matching, 0 partial, 119 not started (119 total)
+0 matching, 0 partial, 117 not started (117 total)
 
 ### `772B8`
 
@@ -1888,39 +2010,51 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `7A738`
 
-0 matching, 0 partial, 14 not started (14 total)
+0 matching, 0 partial, 4 not started (4 total)
 
-### `7E6F0`
+### `80DF0`
 
-0 matching, 0 partial, 174 not started (174 total)
+0 matching, 0 partial, 63 not started (63 total)
 
 ### `84D08`
 
-0 matching, 0 partial, 85 not started (85 total)
-
-### `8E108`
-
-0 matching, 0 partial, 106 not started (106 total)
-
-### `93918`
-
-0 matching, 0 partial, 69 not started (69 total)
-
-### `95988`
-
 0 matching, 0 partial, 30 not started (30 total)
 
-### `96AA0`
+### `86F40`
 
-0 matching, 0 partial, 30 not started (30 total)
+0 matching, 0 partial, 44 not started (44 total)
+
+### `8E240`
+
+0 matching, 0 partial, 43 not started (43 total)
+
+### `922D0`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `94310`
+
+0 matching, 0 partial, 54 not started (54 total)
+
+### `95A60`
+
+0 matching, 0 partial, 20 not started (20 total)
+
+### `96BE0`
+
+0 matching, 0 partial, 28 not started (28 total)
 
 ### `98B88`
 
-0 matching, 0 partial, 73 not started (73 total)
+0 matching, 0 partial, 18 not started (18 total)
 
-### `9CFE8`
+### `9D7E8`
 
-0 matching, 0 partial, 196 not started (196 total)
+0 matching, 0 partial, 30 not started (30 total)
+
+### `A0138`
+
+0 matching, 0 partial, 122 not started (122 total)
 
 ### `A2DC0`
 
@@ -1944,35 +2078,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `AA4E0`
 
-0 matching, 0 partial, 714 not started (714 total)
-
-### `C790`
-
-0 matching, 0 partial, 181 not started (181 total)
+0 matching, 0 partial, 622 not started (622 total)
 
 ### `CB900`
 
-0 matching, 0 partial, 124 not started (124 total)
+0 matching, 0 partial, 113 not started (113 total)
 
-### `D57A0`
+### `D5BC8`
 
-0 matching, 0 partial, 27 not started (27 total)
+0 matching, 0 partial, 12 not started (12 total)
 
-### `D6F40`
+### `DA9C8`
 
-0 matching, 0 partial, 65 not started (65 total)
-
-### `DA3B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `DA3D8`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `DA880`
-
-0 matching, 0 partial, 53 not started (53 total)
+0 matching, 0 partial, 51 not started (51 total)
 
 ### `DD940`
 
@@ -2046,6 +2164,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 9 not started (9 total)
 
+### `E1A0`
+
+0 matching, 0 partial, 44 not started (44 total)
+
 ### `E1BA8`
 
 0 matching, 0 partial, 4 not started (4 total)
@@ -2096,7 +2218,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `E9FC8`
 
-0 matching, 0 partial, 112 not started (112 total)
+0 matching, 0 partial, 1 not started (1 total)
+
+### `EA130`
+
+0 matching, 0 partial, 108 not started (108 total)
 
 ### `F64B0`
 
@@ -2104,7 +2230,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `F9728`
 
-0 matching, 0 partial, 165 not started (165 total)
+0 matching, 0 partial, 108 not started (108 total)
 
 ### `_Unknown/cAppModule_gainFocus`
 
@@ -2153,54 +2279,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cExecutionMan_prepause()` | Matching | 100.00% | 8 |
-
-### `_Unknown/cGameAnimMap_testResolve`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGameAnimMap_testResolve()` | Matching | 100.00% | 8 |
-
-### `_Unknown/cGameState_loseFocus`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGameState::loseFocus` | Matching | 100.00% | 8 |
-
-### `_Unknown/cGameState_onWidgetEvent`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGameState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
-
-### `_Unknown/cGameState_preloadCancel`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGameState::preloadCancel` | Matching | 100.00% | 8 |
-
-### `_Unknown/cGameState_preloadInit`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGameState::preloadInit` | Matching | 100.00% | 8 |
-
-### `_Unknown/cGameState_preloadUpdate`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cGameState::preloadUpdate` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cMenuItem_zeroValue`
 
@@ -2281,22 +2359,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPreStartScreen::load` | Matching | 100.00% | 8 |
-
-### `_Unknown/cReplayFramePtr_getFrameBlock`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cReplayFramePtr_getFrameBlock()` | Matching | 100.00% | 8 |
-
-### `_Unknown/cReplayFramePtr_putFrameBlock`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cReplayFramePtr::putFrameBlock(bool)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cReplay_frameSync`
 
@@ -2402,46 +2464,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cUIState::onInputAlways(cUIInput *)` | Matching | 100.00% | 8 |
 
-### `_Unknown/cUIState_onLoseFocus`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIState::onLoseFocus(cUIState *)` | Matching | 100.00% | 8 |
-
-### `_Unknown/cUIState_onPopupEvent`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIState::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 8 |
-
-### `_Unknown/cUIState_onPreRender2D`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIState::onPreRender2D` | Matching | 100.00% | 8 |
-
-### `_Unknown/cUIState_onWidgetCreate`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIState::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 8 |
-
-### `_Unknown/cUIState_onWidgetEvent`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
-
 ### `_Unknown/cUIThing_render2D`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2473,14 +2495,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cVisualEffect::deferredRender` | Matching | 100.00% | 8 |
-
-### `_Unknown/cWorldView_purge`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cWorldView::purge` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00113A98`
 
@@ -2577,14 +2591,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00125AD0()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0012A558`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0012A558()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0012E9B0`
 
@@ -2721,14 +2727,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0014A078()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0014A180`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0014A180()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0014F100`
 
@@ -2986,30 +2984,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00168010()` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_0016CA08`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0016CA08()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0016CA10`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0016CA10()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0016CF40`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0016CF40()` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_001762A0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3082,30 +3056,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00179730()` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_00194980`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00194980()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00195A98`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00195A98()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0019BFE0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0019BFE0()` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_001A3300`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3153,54 +3103,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001A94D8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001D5F38`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001D5F38()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001D93A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001D93A8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001D93C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001D93C0()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001D93C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001D93C8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001D93D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001D93D0()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001D9878`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001D9878()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DCCA8`
 
@@ -3674,22 +3576,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002438E8()` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_00243CC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00243CC8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00243CD0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00243CD0()` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_00244230`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3794,14 +3680,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00259390()` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_0025FC20`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0025FC20()` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_00267DC8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3809,14 +3687,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00267DC8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0026ADA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0026ADA0()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0026C410`
 
@@ -4130,14 +4000,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002D39E0()` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_002F0388`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F0388()` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_002F64E8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4345,14 +4207,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0031A260()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0031FE28`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0031FE28()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003200E0`
 
@@ -4842,14 +4696,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00375A00()` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_0038D660`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0038D660()` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_0038DC20`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4913,14 +4759,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00393FA8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00394008`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00394008()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003942C0`
 
@@ -5338,14 +5176,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_003A5AA8()` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_003AAE60`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003AAE60()` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_003B11E8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -5500,15 +5330,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 60 not started (60 total)
 
 ### `ai/airpredictor`
 
-0 matching, 0 partial, 2 not started (2 total)
+0 matching, 0 partial, 6 not started (6 total)
 
 ### `ai/computer`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 67 not started (67 total)
 
 ### `ai/control/handplantcontrol`
 
@@ -5518,25 +5348,53 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 3 not started (3 total)
 
+### `ai/dangerman`
+
+0 matching, 0 partial, 3 not started (3 total)
+
 ### `ai/focusbox`
+
+0 matching, 0 partial, 6 not started (6 total)
+
+### `ai/motion/airmotion`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `ai/motion/groundmotion`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `ai/motion/handplantmotion`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `ai/motion/wipeoutmotion`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `ai/player`
 
 0 matching, 0 partial, 2 not started (2 total)
 
 ### `ai/rider`
 
-0 matching, 0 partial, 96 not started (96 total)
+0 matching, 0 partial, 151 not started (151 total)
 
 ### `ai/rideranim`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 3 not started (3 total)
 
 ### `ai/ridercontrol`
 
 0 matching, 0 partial, 1 not started (1 total)
 
+### `ai/riderhandler`
+
+0 matching, 0 partial, 16 not started (16 total)
+
 ### `ai/ridermetrix`
 
-0 matching, 0 partial, 18 not started (18 total)
+0 matching, 0 partial, 63 not started (63 total)
 
 ### `animation/animdatabase`
 
@@ -5544,11 +5402,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animmodel`
 
-0 matching, 0 partial, 13 not started (13 total)
+0 matching, 0 partial, 23 not started (23 total)
 
 ### `animation/animsequencer`
 
-3 matching, 0 partial, 30 not started (33 total)
+3 matching, 0 partial, 35 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5556,17 +5414,29 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimSequence::removeAllTriggers` | Matching | 100.00% | 72 |
 | `cAnimSequencer::init` | Matching | 75.00% | 16 |
 
+### `animation/gameanimmap`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `animation/mdfarchive`
 
-0 matching, 0 partial, 2 not started (2 total)
+0 matching, 0 partial, 6 not started (6 total)
 
 ### `animation/rideranimbase`
 
-0 matching, 0 partial, 11 not started (11 total)
+0 matching, 0 partial, 25 not started (25 total)
+
+### `apt/aptfe`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `apt/aptloadingscreen`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `be/be`
 
-0 matching, 0 partial, 4 not started (4 total)
+0 matching, 0 partial, 10 not started (10 total)
 
 ### `be/bedbbolt`
 
@@ -5578,7 +5448,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintbolt`
 
-0 matching, 0 partial, 19 not started (19 total)
+0 matching, 0 partial, 35 not started (35 total)
 
 ### `be/beintecon`
 
@@ -5586,19 +5456,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintmission`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 46 not started (46 total)
 
 ### `be/beintnewrace`
 
-0 matching, 0 partial, 16 not started (16 total)
+0 matching, 0 partial, 30 not started (30 total)
 
 ### `be/beintoption`
 
-0 matching, 0 partial, 7 not started (7 total)
+0 matching, 0 partial, 16 not started (16 total)
 
 ### `be/beintplayer`
 
-0 matching, 0 partial, 62 not started (62 total)
+0 matching, 0 partial, 68 not started (68 total)
 
 ### `be/beintreward`
 
@@ -5608,17 +5478,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 16 not started (16 total)
 
+### `be/belibrary`
+
+0 matching, 0 partial, 9 not started (9 total)
+
 ### `bx/appman`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 9 not started (9 total)
+
+### `bx/bigfile`
+
+0 matching, 0 partial, 5 not started (5 total)
 
 ### `bx/blockman`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 3 not started (3 total)
 
 ### `bx/bxstring`
 
-0 matching, 0 partial, 44 not started (44 total)
+0 matching, 0 partial, 54 not started (54 total)
 
 ### `bx/cubicspline`
 
@@ -5626,11 +5504,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/dlmall`
 
-0 matching, 0 partial, 11 not started (11 total)
+0 matching, 0 partial, 37 not started (37 total)
+
+### `bx/memblockman`
+
+0 matching, 0 partial, 6 not started (6 total)
+
+### `bx/memman`
+
+0 matching, 0 partial, 6 not started (6 total)
 
 ### `bx/ps2main`
 
 0 matching, 0 partial, 7 not started (7 total)
+
+### `bx/statsman`
+
+0 matching, 0 partial, 3 not started (3 total)
 
 ### `bxrandom`
 
@@ -5644,6 +5534,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00317890(float, float)` | Matching | 95.00% | 80 |
 | `BXsrand(unsigned int)` | Partial | 89.50% | 40 |
 
+### `camera/camera`
+
+0 matching, 0 partial, 23 not started (23 total)
+
+### `camera/cameraalgolist`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `camera/cameracontroller`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -5652,9 +5550,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 11 not started (11 total)
 
+### `camera/trigger/cameratriggerlist`
+
+0 matching, 0 partial, 16 not started (16 total)
+
 ### `camera/trigger/cameratriggerman`
 
-0 matching, 0 partial, 2 not started (2 total)
+0 matching, 0 partial, 17 not started (17 total)
 
 ### `data/33DE00.data`
 
@@ -5682,43 +5584,91 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-1 matching, 0 partial, 38 not started (39 total)
+1 matching, 0 partial, 133 not started (134 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBackgroundMan::cBackgroundMan(void)` | Matching | 100.00% | 24 |
 
+### `fe/fe`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `fe/felocale`
+
+0 matching, 0 partial, 8 not started (8 total)
+
+### `fe/fememcard`
+
+0 matching, 0 partial, 89 not started (89 total)
+
 ### `fe/fepopup`
 
-0 matching, 0 partial, 50 not started (50 total)
+0 matching, 0 partial, 142 not started (142 total)
 
 ### `fe/fereal`
 
 0 matching, 0 partial, 1 not started (1 total)
 
+### `fe/ferider`
+
+0 matching, 0 partial, 42 not started (42 total)
+
 ### `fe/festatebigradio`
 
 0 matching, 0 partial, 1 not started (1 total)
 
+### `fe/festatecharequip`
+
+0 matching, 0 partial, 57 not started (57 total)
+
+### `fe/festatecharselect`
+
+0 matching, 0 partial, 8 not started (8 total)
+
 ### `fe/festatecharsetup`
 
-0 matching, 0 partial, 18 not started (18 total)
+0 matching, 0 partial, 36 not started (36 total)
+
+### `fe/festatecredits`
+
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `fe/festateoptions`
 
-0 matching, 0 partial, 34 not started (34 total)
+0 matching, 0 partial, 44 not started (44 total)
 
 ### `fe/festaterewards`
 
-0 matching, 0 partial, 122 not started (122 total)
+0 matching, 0 partial, 138 not started (138 total)
+
+### `fe/festateriderbio`
+
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `fe/festateruleselect`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 66 not started (66 total)
+
+### `fe/festatetitle`
+
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `fe/messagecenter`
 
 0 matching, 0 partial, 3 not started (3 total)
+
+### `fe/ovstatehiscorelist`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `fe/ovstaterewardslist`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `fe/ovstatetrophy`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `hashvalue`
 
@@ -5731,13 +5681,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tHashName64::getHashValue(char const *)` | Matching | 100.00% | 96 |
 | `GetHashValue64(const char*)` | Matching | 100.00% | 32 |
 
-### `input/inputmap`
+### `input/input`
 
 0 matching, 0 partial, 1 not started (1 total)
 
+### `input/inputmap`
+
+0 matching, 0 partial, 6 not started (6 total)
+
 ### `input/inputparse`
 
-37 matching, 6 partial, 120 not started (163 total)
+37 matching, 6 partial, 121 not started (164 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5791,11 +5745,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/ps2pad`
 
+0 matching, 0 partial, 16 not started (16 total)
+
+### `inseq/inseq`
+
+0 matching, 0 partial, 85 not started (85 total)
+
+### `intersect/aifwddiff`
+
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `intersect/bxtree`
 
 0 matching, 0 partial, 4 not started (4 total)
+
+### `intersect/nash`
+
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `intersect/overlaplist`
 
@@ -5803,11 +5769,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/riderspheretree`
 
-0 matching, 0 partial, 4 not started (4 total)
+0 matching, 0 partial, 9 not started (9 total)
 
 ### `intersect/worldsphere`
 
 0 matching, 0 partial, 1 not started (1 total)
+
+### `intersect/worldsphtree`
+
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `luno/lunotable`
 
@@ -5815,7 +5785,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/crowdman2d`
 
-0 matching, 0 partial, 10 not started (10 total)
+0 matching, 0 partial, 13 not started (13 total)
 
 ### `main/game`
 
@@ -5823,7 +5793,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamemode`
 
-0 matching, 0 partial, 18 not started (18 total)
+0 matching, 0 partial, 20 not started (20 total)
 
 ### `main/gamemodehandler`
 
@@ -5837,17 +5807,41 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cGame::getCurrentRenderView` | Matching | 100.00% | 24 |
 
+### `main/gamestate`
+
+5 matching, 0 partial, 3 not started (8 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGameState::preloadInit` | Matching | 100.00% | 8 |
+| `cGameState::preloadUpdate` | Matching | 100.00% | 8 |
+| `cGameState::preloadCancel` | Matching | 100.00% | 8 |
+| `cGameState::loseFocus` | Matching | 100.00% | 8 |
+| `cGameState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
+
+### `main/inputsync`
+
+0 matching, 0 partial, 2 not started (2 total)
+
 ### `main/occlude`
 
 0 matching, 0 partial, 2 not started (2 total)
 
 ### `main/sectionman`
 
-1 matching, 0 partial, 4 not started (5 total)
+1 matching, 0 partial, 70 not started (71 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSectionMan::getNextActiveEvent(tSectionManEvent *)` | Matching | 100.00% | 24 |
+
+### `main/ssxapp`
+
+0 matching, 0 partial, 17 not started (17 total)
+
+### `main/streampause`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `md5`
 
@@ -5862,67 +5856,95 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `movie/movieplayer`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `object/animnode`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `object/crowdman3d`
 
-0 matching, 0 partial, 10 not started (10 total)
+0 matching, 0 partial, 21 not started (21 total)
+
+### `object/debouncenode`
+
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `object/effectmodifier`
 
-0 matching, 0 partial, 8 not started (8 total)
+0 matching, 0 partial, 14 not started (14 total)
 
 ### `object/flagnode`
 
-0 matching, 0 partial, 7 not started (7 total)
+0 matching, 0 partial, 12 not started (12 total)
 
 ### `object/flexbridgenode`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 4 not started (4 total)
 
 ### `object/flexrailnode`
 
-0 matching, 0 partial, 16 not started (16 total)
+0 matching, 0 partial, 26 not started (26 total)
+
+### `object/floatingnode`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `object/instancenode`
 
-0 matching, 0 partial, 36 not started (36 total)
+0 matching, 0 partial, 37 not started (37 total)
 
 ### `object/meshanimnode`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 4 not started (4 total)
 
 ### `object/modifierblock`
 
-0 matching, 0 partial, 22 not started (22 total)
+0 matching, 0 partial, 28 not started (28 total)
 
 ### `object/movenode`
 
-0 matching, 0 partial, 46 not started (46 total)
+0 matching, 0 partial, 60 not started (60 total)
 
 ### `object/objnode`
 
-0 matching, 0 partial, 12 not started (12 total)
+0 matching, 0 partial, 17 not started (17 total)
 
 ### `object/parentmodifier`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 2 not started (2 total)
+
+### `object/particlenode`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `object/physicsmodifier`
+
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `object/railmannode`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `object/railmodifier`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `object/rollermodifier`
+
+0 matching, 0 partial, 12 not started (12 total)
+
+### `object/skybox`
 
 0 matching, 0 partial, 2 not started (2 total)
 
 ### `object/splinemodifier`
 
-0 matching, 0 partial, 10 not started (10 total)
+0 matching, 0 partial, 29 not started (29 total)
+
+### `object/spring`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `online/commsystem`
 
@@ -5930,11 +5952,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/dnasman`
 
-0 matching, 0 partial, 5 not started (5 total)
+0 matching, 0 partial, 6 not started (6 total)
 
 ### `online/lobbyman`
 
-0 matching, 0 partial, 59 not started (59 total)
+0 matching, 0 partial, 197 not started (197 total)
 
 ### `online/sharedloginman`
 
@@ -5946,15 +5968,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/pathsys`
 
-0 matching, 0 partial, 13 not started (13 total)
+0 matching, 0 partial, 28 not started (28 total)
 
 ### `render/beziercache`
 
 0 matching, 0 partial, 8 not started (8 total)
 
+### `render/bezierman`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `render/bxps2tex`
 
-0 matching, 0 partial, 84 not started (84 total)
+0 matching, 0 partial, 94 not started (94 total)
 
 ### `render/dmautil`
 
@@ -5962,31 +5988,47 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/font`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 21 not started (21 total)
+
+### `render/graphicsman`
+
+0 matching, 0 partial, 49 not started (49 total)
 
 ### `render/irradiance`
 
-0 matching, 0 partial, 3 not started (3 total)
+0 matching, 0 partial, 4 not started (4 total)
+
+### `render/lightman`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `render/particle`
 
-0 matching, 0 partial, 18 not started (18 total)
+0 matching, 0 partial, 26 not started (26 total)
 
 ### `render/ps2bezierman`
 
-0 matching, 0 partial, 10 not started (10 total)
+0 matching, 0 partial, 14 not started (14 total)
 
 ### `render/ps2graphicsman`
 
 0 matching, 0 partial, 110 not started (110 total)
 
+### `render/ps2lightman`
+
+0 matching, 0 partial, 3 not started (3 total)
+
 ### `render/ps2scratchpad`
 
 0 matching, 0 partial, 4 not started (4 total)
 
+### `render/screentint`
+
+0 matching, 0 partial, 5 not started (5 total)
+
 ### `replay/frame`
 
-5 matching, 0 partial, 37 not started (42 total)
+5 matching, 0 partial, 38 not started (43 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5998,19 +6040,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/frameptr`
 
-1 matching, 0 partial, 9 not started (10 total)
+2 matching, 0 partial, 13 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cReplayFramePtr::putFrameBlock(bool)` | Matching | 100.00% | 8 |
 | `cReplayFramePtr::readRewind` | Matching | 75.00% | 16 |
 
 ### `replay/playbackman`
 
-0 matching, 0 partial, 18 not started (18 total)
+0 matching, 0 partial, 20 not started (20 total)
 
 ### `replay/replay`
 
 0 matching, 0 partial, 1 not started (1 total)
+
+### `replay/replaycache`
+
+0 matching, 0 partial, 15 not started (15 total)
 
 ### `sce/crt0`
 
@@ -6018,11 +6065,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/bxscriptengine`
 
-0 matching, 0 partial, 11 not started (11 total)
+0 matching, 0 partial, 41 not started (41 total)
 
 ### `scripter/datamanager`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 3 not started (3 total)
 
 ### `scripter/scanimmgr`
 
@@ -6034,7 +6081,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptentity`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 3 not started (3 total)
 
 ### `scripter/scriptentitycam`
 
@@ -6050,15 +6097,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptobjcammgr`
 
-0 matching, 0 partial, 3 not started (3 total)
+0 matching, 0 partial, 20 not started (20 total)
+
+### `scripter/scriptobjevent`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `scripter/scriptobjgs`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `scripter/scriptobjrider`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 3 not started (3 total)
 
 ### `scripter/scriptobjtransition`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 4 not started (4 total)
 
 ### `scripter/scsndmgr`
 
@@ -6066,47 +6121,79 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-1 matching, 0 partial, 84 not started (85 total)
+1 matching, 0 partial, 182 not started (183 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `tSSXScriptBankInfo::Clear` | Matching | 100.00% | 24 |
 
+### `scripter/videngine`
+
+0 matching, 0 partial, 6 not started (6 total)
+
 ### `sound/asyncsys`
 
-0 matching, 0 partial, 4 not started (4 total)
+0 matching, 0 partial, 7 not started (7 total)
+
+### `sound/audiointerface`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `sound/bankmanager`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `sound/bankmonitor`
 
 0 matching, 0 partial, 1 not started (1 total)
 
+### `sound/banksys`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `sound/controller`
+
+0 matching, 0 partial, 2 not started (2 total)
+
 ### `sound/crowdsys`
 
-0 matching, 0 partial, 22 not started (22 total)
+0 matching, 0 partial, 34 not started (34 total)
+
+### `sound/icepick/worldsound`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `sound/icepick/worldtriggermanager`
 
-0 matching, 0 partial, 22 not started (22 total)
+0 matching, 0 partial, 36 not started (36 total)
+
+### `sound/monitor`
+
+0 matching, 0 partial, 12 not started (12 total)
 
 ### `sound/musicsys`
 
-0 matching, 0 partial, 72 not started (72 total)
+0 matching, 0 partial, 85 not started (85 total)
 
 ### `sound/ps2soundman`
 
-0 matching, 0 partial, 6 not started (6 total)
+0 matching, 0 partial, 12 not started (12 total)
+
+### `sound/sndplayopts`
+
+0 matching, 0 partial, 45 not started (45 total)
+
+### `sound/soundsys`
+
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `sound/speechsys`
 
-0 matching, 0 partial, 13 not started (13 total)
+0 matching, 0 partial, 42 not started (42 total)
 
 ### `sound/ssxAudio`
 
-1 matching, 0 partial, 96 not started (97 total)
+1 matching, 0 partial, 99 not started (100 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6118,31 +6205,91 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSpeech`
 
-0 matching, 0 partial, 94 not started (94 total)
+0 matching, 0 partial, 173 not started (173 total)
 
-### `ui/uiengine`
+### `sound/streamsys`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `ui/uianimation`
 
 0 matching, 0 partial, 5 not started (5 total)
 
-### `ui/uiscreen`
+### `ui/uiengine`
 
 0 matching, 0 partial, 12 not started (12 total)
 
+### `ui/uigroup`
+
+0 matching, 0 partial, 6 not started (6 total)
+
+### `ui/uiicon`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `ui/uilistbox`
+
+0 matching, 0 partial, 17 not started (17 total)
+
+### `ui/uimenu`
+
+0 matching, 0 partial, 14 not started (14 total)
+
+### `ui/uipair`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `ui/uiscreen`
+
+0 matching, 0 partial, 56 not started (56 total)
+
+### `ui/uistate`
+
+5 matching, 0 partial, 14 not started (19 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIState::onLoseFocus(cUIState *)` | Matching | 100.00% | 8 |
+| `cUIState::onPreRender2D` | Matching | 100.00% | 8 |
+| `cUIState::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 8 |
+| `cUIState::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 8 |
+| `cUIState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
+
 ### `ui/uistatestack`
+
+0 matching, 0 partial, 15 not started (15 total)
+
+### `ui/uitext`
+
+0 matching, 0 partial, 15 not started (15 total)
+
+### `ui/uitextscroll`
 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `ui/uithing`
 
-0 matching, 0 partial, 33 not started (33 total)
+0 matching, 0 partial, 46 not started (46 total)
+
+### `ui/uivector`
+
+0 matching, 0 partial, 38 not started (38 total)
 
 ### `util/bxps2memcard`
 
-0 matching, 0 partial, 154 not started (154 total)
+0 matching, 0 partial, 164 not started (164 total)
+
+### `util/consoleconfig`
+
+0 matching, 0 partial, 10 not started (10 total)
+
+### `util/localefile`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `util/menu`
 
-111 matching, 6 partial, 58 not started (175 total)
+111 matching, 6 partial, 93 not started (210 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6264,17 +6411,45 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cExpandMenuItem::cExpandMenuItem(void)` | Partial | 69.17% | 120 |
 | `cExpandMenuItem::cExpandMenuItem(int, cMenuItem *)` | Partial | 50.43% | 120 |
 
-### `visualfx/attachedemitterfx`
+### `util/objectinterface`
+
+0 matching, 0 partial, 11 not started (11 total)
+
+### `viewer/viewer`
+
+0 matching, 0 partial, 10 not started (10 total)
+
+### `visualfx/aivisualeffectsman`
 
 0 matching, 0 partial, 4 not started (4 total)
 
+### `visualfx/angerfx`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `visualfx/attachedemitterfx`
+
+0 matching, 0 partial, 6 not started (6 total)
+
 ### `visualfx/avalanche`
 
-0 matching, 0 partial, 30 not started (30 total)
+0 matching, 0 partial, 40 not started (40 total)
+
+### `visualfx/boardsparkfx`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `visualfx/boardtrailfx`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `visualfx/boardwakefx`
+
+0 matching, 0 partial, 8 not started (8 total)
 
 ### `visualfx/boltonfx`
 
-0 matching, 0 partial, 2 not started (2 total)
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `visualfx/crowdrender2d`
 
@@ -6291,31 +6466,43 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/cutscenetransitionman`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 8 not started (8 total)
+
+### `visualfx/fxloader`
+
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `visualfx/lensfx`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `visualfx/renderstateman`
 
-0 matching, 0 partial, 6 not started (6 total)
+0 matching, 0 partial, 73 not started (73 total)
 
 ### `visualfx/snowfall`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 10 not started (10 total)
+
+### `visualfx/speedboostfx`
+
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `visualfx/transitionman`
 
-0 matching, 0 partial, 8 not started (8 total)
+0 matching, 0 partial, 15 not started (15 total)
+
+### `visualfx/visualeffectsman`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `visualfx/worldlightman`
 
-0 matching, 0 partial, 3 not started (3 total)
+0 matching, 0 partial, 22 not started (22 total)
 
 ### `world/chunkresolve`
 
-1 matching, 0 partial, 5 not started (6 total)
+1 matching, 0 partial, 22 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6323,23 +6510,39 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/ps2chunkresolve`
 
-0 matching, 0 partial, 6 not started (6 total)
+0 matching, 0 partial, 8 not started (8 total)
+
+### `world/streamman`
+
+0 matching, 0 partial, 11 not started (11 total)
+
+### `world/world`
+
+0 matching, 0 partial, 5 not started (5 total)
 
 ### `world/worldcache`
 
-0 matching, 0 partial, 6 not started (6 total)
+0 matching, 0 partial, 14 not started (14 total)
 
 ### `world/worldview`
 
-0 matching, 0 partial, 7 not started (7 total)
+1 matching, 0 partial, 39 not started (40 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldView::purge` | Matching | 100.00% | 8 |
 
 ### `world/wscriptcache`
+
+0 matching, 0 partial, 7 not started (7 total)
+
+### `worldpainter/quadtree`
 
 0 matching, 0 partial, 6 not started (6 total)
 
 ### `worldpainter/worldpainterman`
 
-0 matching, 0 partial, 4 not started (4 total)
+0 matching, 0 partial, 10 not started (10 total)
 
 ### `worldpainter/worldpainterquery`
 
@@ -6351,7 +6554,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptman`
 
-13 matching, 0 partial, 32 not started (45 total)
+13 matching, 0 partial, 91 not started (104 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6371,9 +6574,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptmission`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 5 not started (5 total)
 
 ### `wscript/wscriptprocess`
 
-0 matching, 0 partial, 31 not started (31 total)
+0 matching, 0 partial, 35 not started (35 total)
+
+### `wscript/wscripttask`
+
+0 matching, 0 partial, 1 not started (1 total)
 

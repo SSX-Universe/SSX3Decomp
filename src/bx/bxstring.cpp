@@ -109,3 +109,12 @@ INCLUDE_ASM("bx/bxstring", cBXString_cBXString5);
 INCLUDE_ASM("bx/bxstring", func_00319120);
 
 INCLUDE_ASM("bx/bxstring", func_00319170);
+
+INCLUDE_ASM("bx/bxstring", func_003191C0);
+
+INCLUDE_ASM("bx/bxstring", printf__9cBXStringPCce);
+
+INCLUDE_ASM("bx/bxstring", func_003194F0);
+
+INCLUDE_ASM("bx/bxstring", func_00319578);
+

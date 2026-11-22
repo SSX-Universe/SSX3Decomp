@@ -1,5 +1,55 @@
 #include "common.h"
 
+INCLUDE_ASM("scripter/bxscriptengine", __15cBXScriptEngine);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00281ED8);
+
+INCLUDE_ASM("scripter/bxscriptengine", cBXScriptEngine_SetupBXEngine);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282020);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_002820B0);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282150);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282178);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_002821A0);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_002822A0);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282338);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282390);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_002823F0);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282450);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282498);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282500);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282510);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282540);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282698);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_002826B8);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_002826D8);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282720);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282790);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282798);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_002827F8);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282838);
+
 INCLUDE_ASM("scripter/bxscriptengine", func_002828B8);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282908);

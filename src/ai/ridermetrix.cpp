@@ -1,5 +1,57 @@
 #include "common.h"
 
+INCLUDE_ASM("ai/ridermetrix", __12cRiderMetrix);
+
+INCLUDE_ASM("ai/ridermetrix", func_00117290);
+
+INCLUDE_ASM("ai/ridermetrix", cRiderMetrix_linkToRider);
+
+INCLUDE_ASM("ai/ridermetrix", resetHUDfx__12cRiderMetrix);
+
+INCLUDE_ASM("ai/ridermetrix", func_00117400);
+
+INCLUDE_ASM("ai/ridermetrix", func_001174B0);
+
+INCLUDE_ASM("ai/ridermetrix", func_001174E8);
+
+INCLUDE_ASM("ai/ridermetrix", func_00117520);
+
+INCLUDE_ASM("ai/ridermetrix", reset__12cRiderMetrix);
+
+INCLUDE_ASM("ai/ridermetrix", resetTotals__12cRiderMetrix);
+
+INCLUDE_ASM("ai/ridermetrix", resetComboChain__12cRiderMetrix);
+
+INCLUDE_ASM("ai/ridermetrix", func_00117638);
+
+INCLUDE_ASM("ai/ridermetrix", func_001176F8);
+
+INCLUDE_ASM("ai/ridermetrix", func_00117708);
+
+INCLUDE_ASM("ai/ridermetrix", func_00117718);
+
+INCLUDE_ASM("ai/ridermetrix", resetCurTrick__12cRiderMetrix);
+
+INCLUDE_ASM("ai/ridermetrix", func_00117900);
+
+INCLUDE_ASM("ai/ridermetrix", func_00117908);
+
+INCLUDE_ASM("ai/ridermetrix", func_00117948);
+
+INCLUDE_ASM("ai/ridermetrix", func_00117990);
+
+INCLUDE_ASM("ai/ridermetrix", removeHUDfx__12cRiderMetrix8eHUDFXID);
+
+INCLUDE_ASM("ai/ridermetrix", allocHUDfx__12cRiderMetrix8eHUDFXID);
+
+INCLUDE_ASM("ai/ridermetrix", addHUDfx__12cRiderMetrix8eHUDFXIDPCcfi);
+
+INCLUDE_ASM("ai/ridermetrix", addHUDfx__12cRiderMetrix8eHUDFXIDifi);
+
+INCLUDE_ASM("ai/ridermetrix", func_00117C28);
+
+INCLUDE_ASM("ai/ridermetrix", func_00117FE0);
+
 INCLUDE_ASM("ai/ridermetrix", func_00118FF8);
 
 INCLUDE_ASM("ai/ridermetrix", func_00119068);
@@ -35,4 +87,32 @@ INCLUDE_ASM("ai/ridermetrix", func_00119898);
 INCLUDE_ASM("ai/ridermetrix", func_001198D8);
 
 INCLUDE_ASM("ai/ridermetrix", func_00119918);
+
+INCLUDE_ASM("ai/ridermetrix", func_00119938);
+
+INCLUDE_ASM("ai/ridermetrix", func_00119958);
+
+INCLUDE_ASM("ai/ridermetrix", func_001199F8);
+
+INCLUDE_ASM("ai/ridermetrix", func_00119A38);
+
+INCLUDE_ASM("ai/ridermetrix", func_00119AD8);
+
+INCLUDE_ASM("ai/ridermetrix", func_00119B08);
+
+INCLUDE_ASM("ai/ridermetrix", func_00119BB0);
+
+INCLUDE_ASM("ai/ridermetrix", func_00119BF0);
+
+INCLUDE_ASM("ai/ridermetrix", func_00119C38);
+
+INCLUDE_ASM("ai/ridermetrix", func_00119C98);
+
+INCLUDE_ASM("ai/ridermetrix", func_00119D40);
+
+INCLUDE_ASM("ai/ridermetrix", func_00119E38);
+
+INCLUDE_ASM("ai/ridermetrix", func_00119EF8);
+
+INCLUDE_ASM("ai/ridermetrix", cRiderMetrix_evAutoResetSurface);
 

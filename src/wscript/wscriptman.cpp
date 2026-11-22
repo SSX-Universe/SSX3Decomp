@@ -3,6 +3,64 @@
 #include "wscript/wscriptman.h"
 #include "wscript/wscriptmission.h"
 
+INCLUDE_ASM("wscript/wscriptman", getScriptCode__C11cWScriptManG11tResourceID);
+
+INCLUDE_ASM("wscript/wscriptman", func_00309BA8);
+
+INCLUDE_ASM("wscript/wscriptman", func_00309C88);
+
+INCLUDE_ASM("wscript/wscriptman", func_00309D20);
+
+INCLUDE_ASM("wscript/wscriptman", isFunc__C11cWScriptManUiUi);
+
+INCLUDE_ASM("wscript/wscriptman", runFunc__11cWScriptManUiUi);
+
+INCLUDE_ASM("wscript/wscriptman", runGlobalScripts__11cWScriptMan);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A060);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A270);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A298);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A2E8);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A310);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A3A0);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A460);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A548);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A598);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A5C0);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A610);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A660);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A688);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A6D8);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A700);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A728);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030A868);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030AC98);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030ADA8);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030AEB8);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030AF08);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030B058);
+
 INCLUDE_ASM("wscript/wscriptman", _$_12cProcessList);
 #ifdef SKIP_ASM
 cProcessList::~cProcessList()

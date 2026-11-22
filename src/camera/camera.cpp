@@ -1,1 +1,48 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("camera/camera", __13cSimpleCamera);
+
+INCLUDE_ASM("camera/camera", func_0015D700);
+
+INCLUDE_ASM("camera/camera", func_0015D780);
+
+INCLUDE_ASM("camera/camera", func_0015D880);
+
+INCLUDE_ASM("camera/camera", func_0015D928);
+
+INCLUDE_ASM("camera/camera", func_0015DAC0);
+
+INCLUDE_ASM("camera/camera", func_0015DAE0);
+
+INCLUDE_ASM("camera/camera", func_0015DB58);
+
+INCLUDE_ASM("camera/camera", cCamera_resetChaseControllerSwitches);
+
+INCLUDE_ASM("camera/camera", cCamera_cCamera);
+
+INCLUDE_ASM("camera/camera", _$_7cCamera);
+
+INCLUDE_ASM("camera/camera", cCamera_init);
+
+INCLUDE_ASM("camera/camera", update__7cCamera);
+
+INCLUDE_ASM("camera/camera", setCurrentController__7cCamera18eCamControllerType);
+
+INCLUDE_ASM("camera/camera", func_0015E030);
+
+INCLUDE_ASM("camera/camera", func_0015E050);
+
+INCLUDE_ASM("camera/camera", func_0015E2A8);
+
+INCLUDE_ASM("camera/camera", func_0015E360);
+
+INCLUDE_ASM("camera/camera", func_0015E460);
+
+INCLUDE_ASM("camera/camera", func_0015E668);
+
+INCLUDE_ASM("camera/camera", func_0015EC98);
+
+INCLUDE_ASM("camera/camera", switchChaseControllerTargetRider__7cCameraP6cRider);
+
+INCLUDE_ASM("camera/camera", func_0015EE00);
+

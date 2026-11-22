@@ -20,3 +20,11 @@ INCLUDE_ASM("render/ps2bezierman", func_0038D448);
 
 INCLUDE_ASM("render/ps2bezierman", func_0038D638);
 
+INCLUDE_ASM("render/ps2bezierman", func_0038D660__Fv);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038D668);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038D690);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038D968);
+

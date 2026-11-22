@@ -1,5 +1,63 @@
 #include "common.h"
 
+INCLUDE_ASM("ai/rider", func_0011A0C0);
+
+INCLUDE_ASM("ai/rider", func_0011A0D0);
+
+INCLUDE_ASM("ai/rider", func_0011A0E0);
+
+INCLUDE_ASM("ai/rider", func_0011A110);
+
+INCLUDE_ASM("ai/rider", func_0011A168);
+
+INCLUDE_ASM("ai/rider", func_0011A228);
+
+INCLUDE_ASM("ai/rider", func_0011A7A8);
+
+INCLUDE_ASM("ai/rider", func_0011A8C8);
+
+INCLUDE_ASM("ai/rider", func_0011B1A8);
+
+INCLUDE_ASM("ai/rider", func_0011B2C0);
+
+INCLUDE_ASM("ai/rider", func_0011B3F8);
+
+INCLUDE_ASM("ai/rider", func_0011B678);
+
+INCLUDE_ASM("ai/rider", cRider_cRider);
+
+INCLUDE_ASM("ai/rider", func_0011B978);
+
+INCLUDE_ASM("ai/rider", cRider_addFocusBox);
+
+INCLUDE_ASM("ai/rider", cRider_addRiderMetrix);
+
+INCLUDE_ASM("ai/rider", func_0011BBE8);
+
+INCLUDE_ASM("ai/rider", func_0011BD60);
+
+INCLUDE_ASM("ai/rider", func_0011BE88);
+
+INCLUDE_ASM("ai/rider", func_0011C0E0);
+
+INCLUDE_ASM("ai/rider", func_0011C138);
+
+INCLUDE_ASM("ai/rider", cRider_initOnce);
+
+INCLUDE_ASM("ai/rider", loadRider__6cRider);
+
+INCLUDE_ASM("ai/rider", initAlways__6cRider);
+
+INCLUDE_ASM("ai/rider", isLoaded__6cRider);
+
+INCLUDE_ASM("ai/rider", func_0011D660);
+
+INCLUDE_ASM("ai/rider", func_0011DD98);
+
+INCLUDE_ASM("ai/rider", func_0011DE60);
+
+INCLUDE_ASM("ai/rider", func_0011DF18);
+
 INCLUDE_ASM("ai/rider", func_0011DFE0);
 
 INCLUDE_ASM("ai/rider", cRider_updateOrientationImplicit);
@@ -147,4 +205,20 @@ INCLUDE_ASM("ai/rider", func_00123E30);
 INCLUDE_ASM("ai/rider", func_00123F38);
 
 INCLUDE_ASM("ai/rider", func_001241C0);
+
+INCLUDE_ASM("ai/rider", func_001242B0);
+
+INCLUDE_ASM("ai/rider", func_00124788);
+
+INCLUDE_ASM("ai/rider", func_00125038);
+
+INCLUDE_ASM("ai/rider", func_001250A8);
+
+INCLUDE_ASM("ai/rider", func_00125108);
+
+INCLUDE_ASM("ai/rider", func_00125228);
+
+INCLUDE_ASM("ai/rider", cRider_quitEvent);
+
+INCLUDE_ASM("ai/rider", func_00125448);
 

@@ -1,5 +1,13 @@
 #include "common.h"
 
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B4B70);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B4BE0);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B4C08);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B4C38);
+
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Stop__21cWorldTriggerInstance);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B5818);
@@ -43,4 +51,24 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6628);
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6630);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B66E8);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6740);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B67D8);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6808);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6868);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", Reset__20cWorldTriggerManager);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", ResetStates__20cWorldTriggerManager);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6918);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6950);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6988);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B69B8);
 

@@ -1,6 +1,10 @@
 #include "common.h"
 #include "replay/frameptr.h"
 
+INCLUDE_ASM("replay/frameptr", cReplayFramePtr_initBlock);
+
+INCLUDE_ASM("replay/frameptr", func_0026E950);
+
 INCLUDE_ASM("replay/frameptr", func_0026E968);
 
 INCLUDE_ASM("replay/frameptr", readRewind__15cReplayFramePtr);
@@ -27,4 +31,13 @@ INCLUDE_ASM("replay/frameptr", func_0026EB48);
 INCLUDE_ASM("replay/frameptr", func_0026EC08);
 
 INCLUDE_ASM("replay/frameptr", func_0026ECD8);
+
+INCLUDE_ASM("replay/frameptr", func_0026ED28);
+
+INCLUDE_ASM("replay/frameptr", putFrameBlock__15cReplayFramePtrb);
+#ifdef SKIP_ASM
+void cReplayFramePtr::putFrameBlock(bool) {}
+#endif
+
+INCLUDE_ASM("replay/frameptr", cReplayFramePtr_getFrameBlock__Fv);
 

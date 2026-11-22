@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("util/bxps2memcard", func_002C4210);
+
 INCLUDE_ASM("util/bxps2memcard", func_002C4290);
 
 INCLUDE_ASM("util/bxps2memcard", func_002C42B0);
@@ -165,4 +167,22 @@ INCLUDE_ASM("util/bxps2memcard", func_002C6A60);
 INCLUDE_ASM("util/bxps2memcard", func_002C6A88);
 
 INCLUDE_ASM("util/bxps2memcard", func_002C6AE0);
+
+INCLUDE_ASM("util/bxps2memcard", func_002C6B00);
+
+INCLUDE_ASM("util/bxps2memcard", func_002C6B50);
+
+INCLUDE_ASM("util/bxps2memcard", func_002C6B78);
+
+INCLUDE_ASM("util/bxps2memcard", func_002C6BD0);
+
+INCLUDE_ASM("util/bxps2memcard", func_002C6BF8);
+
+INCLUDE_ASM("util/bxps2memcard", func_002C6C50);
+
+INCLUDE_ASM("util/bxps2memcard", func_002C6C88);
+
+INCLUDE_ASM("util/bxps2memcard", func_002C6CE0);
+
+INCLUDE_ASM("util/bxps2memcard", func_002C6D18);
 

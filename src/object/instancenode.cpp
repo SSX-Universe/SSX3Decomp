@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("object/instancenode", __13cInstanceNodei12tObjNodeTypeP15tInstanceRecord);
+
 INCLUDE_ASM("object/instancenode", cInstanceNode_cInstanceNode);
 
 INCLUDE_ASM("object/instancenode", func_0034FBF0);

@@ -50,13 +50,17 @@ segments:
     subsegments:
       - [0x1000, asm, sce/crt0]
       - [0x1218, asm]
+      - [0x2310, cpp, ai/dangerman]
+      - [0x2728, asm]
       - [0x4308, cpp, ai/focusbox]
-      - [0x43b0, asm]
+      - [0x46a0, asm]
       - [0x5cc8, cpp, ai/rideranim]
-      - [0x5cf8, asm]
-      - [0xc750, cpp, ai/computer]
-      - [0xc790, asm]
-      - [0x145b8, cpp, ai/airpredictor]
+      - [0x5d50, asm]
+      - [0x9c80, cpp, ai/computer]
+      - [0xe1a0, asm]
+      - [0x10cd8, cpp, ai/riderhandler]
+      - [0x12408, asm]
+      - [0x14138, cpp, ai/airpredictor]
       - [0x14648, asm]
       - [0x14a98, cpp, _Unknown/func_00113A98]  # needs to be sorted
       - [0x14aa0, asm]
@@ -79,16 +83,15 @@ segments:
       - [0x16ab0, asm]
       - [0x17930, cpp, _Unknown/func_00116930]  # needs to be sorted
       - [0x17938, asm]
-      - [0x19ff8, cpp, ai/ridermetrix]
-      - [0x1a938, asm]
-      - [0x1efe0, cpp, ai/rider]
-      - [0x252b0, asm]
+      - [0x18248, cpp, ai/ridermetrix]
+      - [0x1b0c0, cpp, ai/rider]
+      - [0x26958, asm]
       - [0x26ad0, cpp, _Unknown/func_00125AD0]  # needs to be sorted
       - [0x26ad8, asm]
-      - [0x29a10, cpp, ai/ai]
-      - [0x29a48, asm]
-      - [0x2b558, cpp, _Unknown/func_0012A558]  # needs to be sorted
-      - [0x2b560, asm]
+      - [0x26c70, cpp, ai/player]
+      - [0x286f0, asm]
+      - [0x296a0, cpp, ai/ai]
+      - [0x2ce20, asm]
       - [0x2f9b0, cpp, _Unknown/func_0012E9B0]  # needs to be sorted
       - [0x2f9b8, asm]
       - [0x339b0, cpp, ai/control/handplantcontrol]
@@ -97,10 +100,17 @@ segments:
       - [0x36be0, asm]
       - [0x37978, cpp, _Unknown/func_00136978]  # needs to be sorted
       - [0x37980, asm]
+      - [0x37c40, cpp, ai/motion/wipeoutmotion]
+      - [0x37d40, asm]
       - [0x37f28, cpp, _Unknown/func_00136F28]  # needs to be sorted
       - [0x37f30, asm]
+      - [0x39b48, cpp, ai/motion/handplantmotion]
+      - [0x39ba0, asm]
+      - [0x3a9e0, cpp, ai/motion/airmotion]
       - [0x3aa18, cpp, _Unknown/func_00139A18]  # needs to be sorted
       - [0x3aa20, asm]
+      - [0x3d7a8, cpp, ai/motion/groundmotion]
+      - [0x3d878, asm]
       - [0x416c8, cpp, _Unknown/func_001406C8]  # needs to be sorted
       - [0x416d0, asm]
       - [0x41708, cpp, _Unknown/func_00140708]  # needs to be sorted
@@ -117,32 +127,30 @@ segments:
       - [0x41c88, asm]
       - [0x45068, cpp, _Unknown/func_00144068]  # needs to be sorted
       - [0x45070, asm]
-      - [0x45c98, cpp, be/beintnewrace]
+      - [0x458d8, cpp, be/beintnewrace]
       - [0x463d0, asm]
-      - [0x46b20, cpp, be/beintplayer]
-      - [0x48828, asm]
+      - [0x46930, cpp, be/beintplayer]
+      - [0x48908, asm]
       - [0x49328, cpp, be/beintstat]
       - [0x49aa8, asm]
       - [0x4b078, cpp, _Unknown/func_0014A078]  # needs to be sorted
-      - [0x4b080, asm]
-      - [0x4b180, cpp, _Unknown/func_0014A180]  # needs to be sorted
-      - [0x4b188, asm]
+      - [0x4b080, cpp, be/belibrary]
+      - [0x4bbe0, asm]
       - [0x4c2f8, cpp, be/beintbolt]
-      - [0x4cc18, asm]
       - [0x4d620, cpp, be/bedbbolt]
       - [0x4d658, asm]
-      - [0x4ee68, cpp, be/be]
-      - [0x4f048, asm]
+      - [0x4ec80, cpp, be/be]
+      - [0x4f050, asm]
       - [0x50100, cpp, _Unknown/func_0014F100]  # needs to be sorted
       - [0x50108, asm]
-      - [0x50648, cpp, be/beintoption]
-      - [0x50810, asm]
+      - [0x50250, cpp, be/beintoption]
+      - [0x50898, asm]
       - [0x51528, cpp, be/beintbagt]
       - [0x51540, asm]
       - [0x52178, cpp, be/beintecon]
       - [0x521e8, asm]
-      - [0x55588, cpp, be/beintmission]
-      - [0x555b0, asm]
+      - [0x54200, cpp, be/beintmission]
+      - [0x55760, asm]
       - [0x557d8, cpp, _Unknown/func_001547D8]  # needs to be sorted
       - [0x557e0, cpp, _Unknown/func_001547E0]  # needs to be sorted
       - [0x557e8, asm]
@@ -172,8 +180,12 @@ segments:
       - [0x5d7d0, cpp, _Unknown/func_0015C7D0]  # needs to be sorted
       - [0x5d7d8, cpp, _Unknown/func_0015C7D8]  # needs to be sorted
       - [0x5d7e0, asm]
+      - [0x5d930, cpp, camera/cameraalgolist]
+      - [0x5d940, asm]
       - [0x5e050, cpp, camera/cameracontroller]
       - [0x5e078, asm]
+      - [0x5e698, cpp, camera/camera]
+      - [0x60568, asm]
       - [0x60d48, cpp, _Unknown/func_0015FD48]  # needs to be sorted
       - [0x60d50, asm]
       - [0x63560, cpp, _Unknown/func_00162560]  # needs to be sorted
@@ -198,13 +210,10 @@ segments:
       - [0x69018, asm]
       - [0x6acf8, cpp, camera/script/scriptalgorithms]
       - [0x6bd98, asm]
-      - [0x6da08, cpp, _Unknown/func_0016CA08]  # needs to be sorted
-      - [0x6da10, cpp, _Unknown/func_0016CA10]  # needs to be sorted
-      - [0x6da18, asm]
-      - [0x6dec8, cpp, camera/trigger/cameratriggerman]
-      - [0x6df18, asm]
-      - [0x6df40, cpp, _Unknown/func_0016CF40]  # needs to be sorted
-      - [0x6df48, asm]
+      - [0x6cf20, cpp, camera/trigger/cameratriggerlist]
+      - [0x6d5d0, asm]
+      - [0x6d888, cpp, camera/trigger/cameratriggerman]
+      - [0x6e1d8, asm]
       - [0x772a0, cpp, _Unknown/func_001762A0]  # needs to be sorted
       - [0x772a8, cpp, _Unknown/func_001762A8]  # needs to be sorted
       - [0x772b0, cpp, _Unknown/func_001762B0]  # needs to be sorted
@@ -220,22 +229,31 @@ segments:
       - [0x78e30, asm]
       - [0x7a730, cpp, _Unknown/func_00179730]  # needs to be sorted
       - [0x7a738, asm]
-      - [0x7b220, cpp, fe/debugfe]
-      - [0x7e6f0, asm]
-      - [0x83c08, cpp, fe/festatecharsetup]
+      - [0x7afc8, cpp, fe/debugfe]
+      - [0x80df0, asm]
+      - [0x82148, cpp, fe/festatecharselect]
+      - [0x827e8, cpp, fe/festatecharsetup]
       - [0x84d08, asm]
-      - [0x89ee8, cpp, fe/festateoptions]
-      - [0x8e108, asm]
-      - [0x937b0, cpp, fe/festateruleselect]
-      - [0x93918, asm]
-      - [0x95980, cpp, _Unknown/func_00194980]  # needs to be sorted
-      - [0x95988, asm]
-      - [0x96a98, cpp, _Unknown/func_00195A98]  # needs to be sorted
-      - [0x96aa0, asm]
+      - [0x86a98, cpp, fe/festatecredits]
+      - [0x86f40, asm]
+      - [0x88d38, cpp, fe/festateoptions]
+      - [0x8e240, asm]
+      - [0x918c0, cpp, fe/festateriderbio]
+      - [0x922d0, asm]
+      - [0x923b8, cpp, fe/festateruleselect]
+      - [0x94310, asm]
+      - [0x95778, cpp, fe/festatetitle]
+      - [0x95a60, asm]
+      - [0x966f8, cpp, fe/fe]
+      - [0x96880, cpp, fe/felocale]
+      - [0x96be0, asm]
       - [0x98ad8, cpp, fe/festatebigradio]
       - [0x98b88, asm]
-      - [0x9cfe0, cpp, _Unknown/func_0019BFE0]  # needs to be sorted
-      - [0x9cfe8, asm]
+      - [0x99db8, cpp, fe/festatecharequip]
+      - [0x9d7e8, asm]
+      - [0x9ef20, cpp, fe/ferider]
+      - [0xa0138, asm]
+      - [0xa2ce8, cpp, apt/aptfe]
       - [0xa2d50, cpp, fe/fereal]
       - [0xa2dc0, asm]
       - [0xa4300, cpp, _Unknown/func_001A3300]  # needs to be sorted
@@ -249,20 +267,12 @@ segments:
       - [0xa9770, asm]
       - [0xaa4d8, cpp, _Unknown/func_001A94D8]  # needs to be sorted
       - [0xaa4e0, asm]
-      - [0xc9050, cpp, fe/fepopup]
+      - [0xc3468, cpp, fe/fepopup]
       - [0xcb900, asm]
-      - [0xd00b0, cpp, fe/festaterewards]
-      - [0xd57a0, asm]
-      - [0xd6f38, cpp, _Unknown/func_001D5F38]  # needs to be sorted
-      - [0xd6f40, asm]
-      - [0xda3a8, cpp, _Unknown/func_001D93A8]  # needs to be sorted
-      - [0xda3b0, asm]
-      - [0xda3c0, cpp, _Unknown/func_001D93C0]  # needs to be sorted
-      - [0xda3c8, cpp, _Unknown/func_001D93C8]  # needs to be sorted
-      - [0xda3d0, cpp, _Unknown/func_001D93D0]  # needs to be sorted
-      - [0xda3d8, asm]
-      - [0xda878, cpp, _Unknown/func_001D9878]  # needs to be sorted
-      - [0xda880, asm]
+      - [0xcf5e0, cpp, fe/festaterewards]
+      - [0xd5bc8, asm]
+      - [0xd6330, cpp, fe/fememcard]
+      - [0xda9c8, asm]
       - [0xdd930, cpp, _Unknown/cAppModule_purge]  # needs to be sorted
       - [0xdd938, cpp, _Unknown/cAppModule_gainFocus]  # needs to be sorted
       - [0xdd940, asm]
@@ -339,12 +349,18 @@ segments:
       - [0xe8928, asm]
       - [0xe9fc0, cpp, _Unknown/func_001E8FC0]  # needs to be sorted
       - [0xe9fc8, asm]
+      - [0xe9ff0, cpp, fe/ovstatehiscorelist]
+      - [0xea130, asm]
       - [0xf64a8, cpp, _Unknown/func_001F54A8]  # needs to be sorted
       - [0xf64b0, asm]
       - [0xf9720, cpp, _Unknown/cOVTemplate_PauseMenu_onLoseFocus]  # needs to be sorted
       - [0xf9728, asm]
+      - [0x101218, cpp, fe/ovstaterewardslist]
+      - [0x101288, asm]
       - [0x1097e8, cpp, _Unknown/cOVState_MAP_onWidgetCreate]  # needs to be sorted
       - [0x1097f0, asm]
+      - [0x10f938, cpp, fe/ovstatetrophy]
+      - [0x10f9a0, asm]
       - [0x1222c0, cpp, _Unknown/func_002212C0]  # needs to be sorted
       - [0x1222c8, asm]
       - [0x122400, cpp, _Unknown/cOVState_MAP_onMenuGainFocus]  # needs to be sorted
@@ -358,12 +374,14 @@ segments:
       - [0x1234b8, asm]
       - [0x1260e0, cpp, luno/lunotable]
       - [0x126248, asm]
+      - [0x127830, cpp, main/ssxapp]
+      - [0x12a180, asm]
       - [0x12a278, cpp, main/crowdman2d]
-      - [0x12a820, asm]
+      - [0x12aba8, asm]
       - [0x12af80, cpp, _Unknown/func_00229F80]  # needs to be sorted
       - [0x12af88, asm]
-      - [0x12f228, cpp, main/sectionman]
-      - [0x12f360, asm]
+      - [0x12dce8, cpp, main/sectionman]
+      - [0x12f3b8, asm]
       - [0x131640, cpp, main/game]
       - [0x131698, asm]
       - [0x131e90, cpp, _Unknown/func_00230E90]  # needs to be sorted
@@ -371,37 +389,38 @@ segments:
       - [0x133710, cpp, _Unknown/func_00232710]  # needs to be sorted
       - [0x133718, cpp, _Unknown/func_00232718]  # needs to be sorted
       - [0x133720, asm]
+      - [0x134260, cpp, apt/aptloadingscreen]
+      - [0x1342c8, asm]
       - [0x134b88, cpp, _Unknown/func_00233B88]  # needs to be sorted
       - [0x134b90, asm]
       - [0x137af0, cpp, _Unknown/func_00236AF0]  # needs to be sorted
       - [0x137af8, asm]
       - [0x138030, cpp, _Unknown/func_00237030]  # needs to be sorted
       - [0x138038, asm]
+      - [0x138140, cpp, main/inputsync]
+      - [0x1383b8, asm]
       - [0x138948, cpp, _Unknown/func_00237948]  # needs to be sorted
       - [0x138950, asm]
-      - [0x1390e8, cpp, main/gamemode]
-      - [0x1392d8, asm]
+      - [0x138cf8, cpp, main/gamemode]
+      - [0x139348, asm]
       - [0x13ad18, cpp, main/gamemodehandler]
       - [0x13c268, asm]
       - [0x13f2c0, cpp, _Unknown/func_0023E2C0]  # needs to be sorted
       - [0x13f2c8, asm]
       - [0x13f4f0, cpp, _Unknown/func_0023E4F0]  # needs to be sorted
       - [0x13f4f8, asm]
+      - [0x142928, cpp, bx/statsman]
+      - [0x142aa0, asm]
       - [0x143540, cpp, main/occlude]
       - [0x1435c0, asm]
+      - [0x143d10, cpp, main/streampause]
+      - [0x143d50, asm]
       - [0x1448e0, cpp, _Unknown/func_002438E0]  # needs to be sorted
       - [0x1448e8, cpp, _Unknown/func_002438E8]  # needs to be sorted
       - [0x1448f0, asm]
       - [0x144ab0, cpp, _Unknown/cPreStartScreen_load]  # needs to be sorted
       - [0x144ab8, asm]
-      - [0x144cb0, cpp, _Unknown/cGameState_preloadInit]  # needs to be sorted
-      - [0x144cb8, cpp, _Unknown/cGameState_preloadUpdate]  # needs to be sorted
-      - [0x144cc0, cpp, _Unknown/cGameState_preloadCancel]  # needs to be sorted
-      - [0x144cc8, cpp, _Unknown/func_00243CC8]  # needs to be sorted
-      - [0x144cd0, cpp, _Unknown/func_00243CD0]  # needs to be sorted
-      - [0x144cd8, cpp, _Unknown/cGameState_loseFocus]  # needs to be sorted
-      - [0x144ce0, asm]
-      - [0x144ce8, cpp, _Unknown/cGameState_onWidgetEvent]  # needs to be sorted
+      - [0x144cb0, cpp, main/gamestate]
       - [0x144cf0, asm]
       - [0x145230, cpp, _Unknown/func_00244230]  # needs to be sorted
       - [0x145238, cpp, _Unknown/func_00244238]  # needs to be sorted
@@ -419,7 +438,7 @@ segments:
       - [0x146dc0, asm]
       - [0x152d00, cpp, _Unknown/func_00251D00]  # needs to be sorted
       - [0x152d08, asm]
-      - [0x154aa0, cpp, movie/movieplayer]
+      - [0x154748, cpp, movie/movieplayer]
       - [0x154ad0, asm]
       - [0x156668, cpp, _Unknown/func_00255668]  # needs to be sorted
       - [0x156670, asm]
@@ -432,34 +451,28 @@ segments:
       - [0x157250, cpp, _Unknown/func_00256250]  # needs to be sorted
       - [0x157258, asm]
       - [0x1573f8, cpp, online/dnasman]
-      - [0x157460, asm]
+      - [0x157510, asm]
       - [0x15a390, cpp, _Unknown/func_00259390]  # needs to be sorted
       - [0x15a398, asm]
-      - [0x160c20, cpp, _Unknown/func_0025FC20]  # needs to be sorted
-      - [0x160c28, asm]
-      - [0x161e50, cpp, online/lobbyman]
-      - [0x164500, asm]
+      - [0x15a400, cpp, online/lobbyman]
+      - [0x166880, asm]
       - [0x1669e8, cpp, online/sharedloginman]
       - [0x167788, asm]
       - [0x1677e8, cpp, online/usbkeyboard]
       - [0x1678e8, asm]
       - [0x168dc8, cpp, _Unknown/func_00267DC8]  # needs to be sorted
       - [0x168dd0, asm]
-      - [0x16bda0, cpp, _Unknown/func_0026ADA0]  # needs to be sorted
-      - [0x16bda8, asm]
-      - [0x16bf00, cpp, path/pathsys]
-      - [0x16c680, asm]
+      - [0x16b9b0, cpp, path/pathsys]
+      - [0x16ca48, asm]
       - [0x16d410, cpp, _Unknown/func_0026C410]  # needs to be sorted
       - [0x16d418, cpp, _Unknown/func_0026C418]  # needs to be sorted
       - [0x16d420, asm]
-      - [0x16d588, cpp, replay/playbackman]
-      - [0x16e020, asm]
+      - [0x16d458, cpp, replay/playbackman]
+      - [0x16e0a0, cpp, replay/replaycache]
+      - [0x16e5e8, asm]
       - [0x16e988, cpp, replay/frame]
-      - [0x16f6a0, asm]
-      - [0x16f968, cpp, replay/frameptr]
-      - [0x16fd28, asm]
-      - [0x16fd88, cpp, _Unknown/cReplayFramePtr_putFrameBlock]  # needs to be sorted
-      - [0x16fd90, cpp, _Unknown/cReplayFramePtr_getFrameBlock]  # needs to be sorted
+      - [0x16f6e0, asm]
+      - [0x16f908, cpp, replay/frameptr]
       - [0x16fd98, asm]
       - [0x170498, cpp, _Unknown/cReplay_frameSync]  # needs to be sorted
       - [0x1704a0, asm]
@@ -469,25 +482,27 @@ segments:
       - [0x1715b0, asm]
       - [0x171f18, cpp, _Unknown/func_00270F18]  # needs to be sorted
       - [0x171f20, asm]
+      - [0x1732e0, cpp, inseq/inseq]
+      - [0x175578, asm]
       - [0x176698, cpp, scripter/scanimmgr]
       - [0x176760, asm]
-      - [0x1768c0, cpp, scripter/datamanager]
-      - [0x176920, asm]
-      - [0x178100, cpp, scripter/ssxscriptengine]
-      - [0x17aed8, asm]
+      - [0x176828, cpp, scripter/datamanager]
+      - [0x176a20, asm]
+      - [0x176d10, cpp, scripter/ssxscriptengine]
+      - [0x17cfd0, asm]
       - [0x17e050, cpp, scripter/scriptdbobject]
       - [0x17e0c0, asm]
       - [0x17e790, cpp, scripter/scriptobjcam]
       - [0x17e7f0, asm]
-      - [0x1813f0, cpp, scripter/scriptobjrider]
+      - [0x180968, cpp, scripter/scriptobjrider]
       - [0x181458, asm]
-      - [0x182a50, cpp, scripter/scriptobjcammgr]
+      - [0x182018, cpp, scripter/scriptobjcammgr]
       - [0x182c68, asm]
-      - [0x1838b8, cpp, scripter/bxscriptengine]
+      - [0x182e80, cpp, scripter/bxscriptengine]
       - [0x183c18, asm]
-      - [0x183db0, cpp, scripter/scriptobjtransition]
+      - [0x183cd0, cpp, scripter/scriptobjtransition]
       - [0x183dd0, asm]
-      - [0x183f90, cpp, scripter/scriptentity]
+      - [0x183f60, cpp, scripter/scriptentity]
       - [0x183fb8, asm]
       - [0x184180, cpp, scripter/scriptentitycam]
       - [0x1841b0, asm]
@@ -495,6 +510,8 @@ segments:
       - [0x184320, asm]
       - [0x184658, cpp, scripter/scsndmgr]
       - [0x184720, asm]
+      - [0x184798, cpp, scripter/videngine]
+      - [0x184af8, asm]
       - [0x1857a8, cpp, _Unknown/func_002847A8]  # needs to be sorted
       - [0x1857b0, cpp, _Unknown/func_002847B0]  # needs to be sorted
       - [0x1857b8, cpp, _Unknown/func_002847B8]  # needs to be sorted
@@ -515,11 +532,17 @@ segments:
       - [0x185878, cpp, _Unknown/func_00284878]  # needs to be sorted
       - [0x185880, cpp, _Unknown/func_00284880]  # needs to be sorted
       - [0x185888, asm]
-      - [0x185c28, cpp, sound/ssxAudio]
-      - [0x18ad08, asm]
-      - [0x18b230, cpp, sound/asyncsys]
+      - [0x1858d8, cpp, scripter/scriptobjgs]
+      - [0x185940, asm]
+      - [0x185950, cpp, scripter/scriptobjevent]
+      - [0x1859b8, asm]
+      - [0x185ba0, cpp, sound/ssxAudio]
+      - [0x18ad60, asm]
+      - [0x18b058, cpp, sound/asyncsys]
       - [0x18baf8, asm]
-      - [0x18c7e0, cpp, sound/bankmanager]
+      - [0x18c180, cpp, sound/audiointerface]
+      - [0x18c188, asm]
+      - [0x18c788, cpp, sound/bankmanager]
       - [0x18c830, asm]
       - [0x192430, cpp, _Unknown/func_00291430]  # needs to be sorted
       - [0x192438, asm]
@@ -541,37 +564,56 @@ segments:
       - [0x19f568, cpp, _Unknown/func_0029E568]  # needs to be sorted
       - [0x19f570, cpp, _Unknown/func_0029E570]  # needs to be sorted
       - [0x19f578, asm]
-      - [0x1a2b88, cpp, sound/ssxSpeech]
-      - [0x1a4b18, asm]
-      - [0x1a5d68, cpp, sound/crowdsys]
-      - [0x1a83a8, asm]
-      - [0x1a9fa0, cpp, sound/ps2soundman]
-      - [0x1aa2f8, asm]
+      - [0x1a00d8, cpp, sound/ssxSpeech]
+      - [0x1a59e8, asm]
+      - [0x1a5ba8, cpp, sound/crowdsys]
+      - [0x1a87a8, asm]
+      - [0x1a9140, cpp, sound/controller]
+      - [0x1a9450, asm]
+      - [0x1a9c20, cpp, sound/ps2soundman]
+      - [0x1aa350, asm]
+      - [0x1ab490, cpp, sound/streamsys]
+      - [0x1ab7f0, asm]
       - [0x1ad180, cpp, sound/bankmonitor]
       - [0x1ad220, asm]
+      - [0x1ae848, cpp, sound/monitor]
+      - [0x1aec10, asm]
+      - [0x1aee88, cpp, sound/soundsys]
       - [0x1aef58, cpp, _Unknown/func_002ADF58]  # needs to be sorted
       - [0x1aef60, asm]
-      - [0x1b1290, cpp, sound/speechsys]
-      - [0x1b1e28, asm]
-      - [0x1b3018, cpp, sound/musicsys]
-      - [0x1b5920, asm]
-      - [0x1b6758, cpp, sound/icepick/worldtriggermanager]
-      - [0x1b7740, asm]
+      - [0x1b08e0, cpp, sound/speechsys]
+      - [0x1b2758, asm]
+      - [0x1b2a98, cpp, sound/musicsys]
+      - [0x1b5af0, asm]
+      - [0x1b5b70, cpp, sound/icepick/worldtriggermanager]
+      - [0x1b7a38, asm]
+      - [0x1b7aa0, cpp, sound/icepick/worldsound]
+      - [0x1b7ae0, asm]
+      - [0x1ba150, cpp, sound/sndplayopts]
+      - [0x1bad40, asm]
+      - [0x1bafb8, cpp, sound/banksys]
+      - [0x1baff8, asm]
       - [0x1bc2b8, cpp, worldpainter/worldpainterman]
-      - [0x1bc390, asm]
+      - [0x1bc6b8, asm]
       - [0x1bd6f8, cpp, worldpainter/worldpainterquery]
       - [0x1c1778, asm]
       - [0x1c2458, cpp, _Unknown/func_002C1458]  # needs to be sorted
       - [0x1c2460, asm]
+      - [0x1c27d0, cpp, worldpainter/quadtree]
+      - [0x1c3088, asm]
       - [0x1c3200, cpp, _Unknown/func_002C2200]  # needs to be sorted
       - [0x1c3208, cpp, _Unknown/func_002C2208]  # needs to be sorted
       - [0x1c3210, asm]
       - [0x1c4fa0, cpp, _Unknown/cSurfPropCache_purge]  # needs to be sorted
       - [0x1c4fa8, asm]
-      - [0x1c5290, cpp, util/bxps2memcard]
-      - [0x1c7b00, asm]
-      - [0x1cb258, cpp, util/menu]
-      - [0x1d1808, asm]
+      - [0x1c5210, cpp, util/bxps2memcard]
+      - [0x1c7d70, asm]
+      - [0x1c7e98, cpp, util/localefile]
+      - [0x1c7f78, cpp, util/consoleconfig]
+      - [0x1c8478, cpp, util/menu]
+      - [0x1d28b0, asm]
+      - [0x1d2be0, cpp, util/objectinterface]
+      - [0x1d2cf0, asm]
       - [0x1d3138, cpp, _Unknown/func_002D2138]  # needs to be sorted
       - [0x1d3140, cpp, _Unknown/func_002D2140]  # needs to be sorted
       - [0x1d3148, asm]
@@ -585,28 +627,40 @@ segments:
       - [0x1d49e8, asm]
       - [0x1d49f8, cpp, _Unknown/cMenuItem_zeroValue]  # needs to be sorted
       - [0x1d4a00, asm]
-      - [0x1d7378, cpp, visualfx/avalanche]
-      - [0x1dafb8, asm]
+      - [0x1d58f0, cpp, visualfx/angerfx]
+      - [0x1d5be0, asm]
+      - [0x1d6598, cpp, visualfx/avalanche]
+      - [0x1db1c0, asm]
+      - [0x1db390, cpp, visualfx/boardsparkfx]
+      - [0x1dba78, asm]
       - [0x1dc6d8, cpp, visualfx/crowdrender2d]
-      - [0x1dcd10, asm]
-      - [0x1e3ff8, cpp, visualfx/lensfx]
+      - [0x1dcd10, cpp, visualfx/fxloader]
+      - [0x1dcf80, asm]
+      - [0x1ddb88, cpp, visualfx/boardwakefx]
+      - [0x1df398, asm]
+      - [0x1e3fa8, cpp, visualfx/lensfx]
       - [0x1e4060, asm]
-      - [0x1e5638, cpp, visualfx/transitionman]
+      - [0x1e5228, cpp, visualfx/transitionman]
       - [0x1e5ce8, asm]
-      - [0x1e6d18, cpp, visualfx/snowfall]
-      - [0x1e6da0, asm]
-      - [0x1eb8b8, cpp, visualfx/cutscenetransitionman]
-      - [0x1eb900, asm]
-      - [0x1edb28, cpp, visualfx/boltonfx]
-      - [0x1edc28, asm]
-      - [0x1ee1d0, cpp, visualfx/renderstateman]
-      - [0x1eefd0, asm]
-      - [0x1f1388, cpp, _Unknown/func_002F0388]  # needs to be sorted
-      - [0x1f1390, asm]
-      - [0x1f2850, cpp, visualfx/attachedemitterfx]
+      - [0x1e5f10, cpp, visualfx/snowfall]
+      - [0x1e7320, cpp, visualfx/speedboostfx]
+      - [0x1e7640, asm]
+      - [0x1e91e8, cpp, visualfx/boardtrailfx]
+      - [0x1e96f0, asm]
+      - [0x1eb670, cpp, visualfx/cutscenetransitionman]
+      - [0x1ebae0, asm]
+      - [0x1ed9d0, cpp, visualfx/boltonfx]
+      - [0x1edcb8, asm]
+      - [0x1edfa0, cpp, visualfx/renderstateman]
+      - [0x1f0368, asm]
+      - [0x1f0f98, cpp, visualfx/visualeffectsman]
+      - [0x1f10a0, asm]
+      - [0x1f1368, cpp, visualfx/aivisualeffectsman]
+      - [0x1f1438, asm]
+      - [0x1f27d0, cpp, visualfx/attachedemitterfx]
       - [0x1f29f0, asm]
-      - [0x1f6230, cpp, visualfx/worldlightman]
-      - [0x1f6400, asm]
+      - [0x1f6180, cpp, visualfx/worldlightman]
+      - [0x1f7238, asm]
       - [0x1f74e8, cpp, _Unknown/func_002F64E8]  # needs to be sorted
       - [0x1f74f0, asm]
       - [0x1f7908, cpp, _Unknown/func_002F6908]  # needs to be sorted
@@ -647,43 +701,51 @@ segments:
       - [0x1fa000, asm]
       - [0x1fb5f8, cpp, _Unknown/func_002FA5F8]  # needs to be sorted
       - [0x1fb600, asm]
+      - [0x1fe420, cpp, viewer/viewer]
+      - [0x1ffe98, asm]
       - [0x204d88, cpp, _Unknown/func_00303D88]  # needs to be sorted
       - [0x204d90, cpp, wscript/wscriptfunc]
       - [0x204e60, asm]
-      - [0x2082b0, cpp, wscript/wscriptmission]
+      - [0x208128, cpp, wscript/wscriptmission]
       - [0x208308, asm]
-      - [0x208738, cpp, wscript/wscriptprocess]
-      - [0x208ec0, asm]
-      - [0x20c068, cpp, wscript/wscriptman]
+      - [0x208598, cpp, wscript/wscriptprocess]
+      - [0x209038, asm]
+      - [0x20ab70, cpp, wscript/wscriptman]
       - [0x20d738, asm]
-      - [0x20eba0, cpp, animation/animmodel]
-      - [0x211458, asm]
+      - [0x20e420, cpp, wscript/wscripttask]
+      - [0x20e450, asm]
+      - [0x20e840, cpp, animation/animmodel]
+      - [0x211ea8, asm]
       - [0x2120d0, cpp, animation/animdatabase]
       - [0x212110, asm]
-      - [0x2128d0, cpp, animation/rideranimbase]
-      - [0x212e38, asm]
-      - [0x214868, cpp, animation/animsequencer]
-      - [0x2157f0, asm]
+      - [0x212860, cpp, animation/rideranimbase]
+      - [0x213aa0, asm]
+      - [0x214508, cpp, animation/animsequencer]
+      - [0x215978, asm]
       - [0x215ac0, cpp, animation/mdfarchive]
-      - [0x215b70, asm]
-      - [0x2160b0, cpp, _Unknown/cGameAnimMap_testResolve]  # needs to be sorted
+      - [0x215d60, asm]
+      - [0x2160b0, cpp, animation/gameanimmap]
       - [0x2160b8, asm]
-      - [0x217be0, cpp, bx/blockman]
+      - [0x217898, cpp, bx/bigfile]
+      - [0x217a00, asm]
+      - [0x217a20, cpp, bx/blockman]
       - [0x217c00, asm]
       - [0x217cc8, cpp, _Unknown/func_00316CC8]  # needs to be sorted
-      - [0x217cd0, asm]
-      - [0x218328, cpp, bx/appman]
-      - [0x218348, asm]
+      - [0x217cd0, cpp, bx/appman]
+      - [0x218458, asm]
       - [0x218618, cpp, hashvalue]
       - [0x2187c8, cpp, bxrandom]
       - [0x218ae8, asm]
       - [0x218fc0, cpp, _Unknown/func_00317FC0]  # needs to be sorted
       - [0x218fc8, asm]
       - [0x218fe8, cpp, bx/bxstring]
-      - [0x21a1c0, asm]
+      - [0x21a610, asm]
+      - [0x21aa30, cpp, bx/memman]
       - [0x21ad08, cpp, _Unknown/func_00319D08]  # needs to be sorted
       - [0x21ad10, cpp, _Unknown/func_00319D10]  # needs to be sorted
       - [0x21ad18, asm]
+      - [0x21ad20, cpp, bx/memblockman]
+      - [0x21b258, asm]
       - [0x21b260, cpp, _Unknown/func_0031A260]  # needs to be sorted
       - [0x21b268, asm]
       - [0x21bac8, cpp, bx/ps2main]
@@ -692,10 +754,7 @@ segments:
       - [0x21e5a8, asm]
       - [0x21e700, cpp, bx/cubicspline]
       - [0x21e7e0, asm]
-      - [0x21f6d8, cpp, bx/dlmall]
-      - [0x220858, asm]
-      - [0x220e28, cpp, _Unknown/func_0031FE28]  # needs to be sorted
-      - [0x220e30, asm]
+      - [0x21f1d8, cpp, bx/dlmall]
       - [0x2210e0, cpp, _Unknown/func_003200E0]  # needs to be sorted
       - [0x2210e8, asm]
       - [0x221518, cpp, _Unknown/func_00320518]  # needs to be sorted
@@ -709,57 +768,73 @@ segments:
       - [0x221950, cpp, _Unknown/cExecutionMan_prepause]  # needs to be sorted
       - [0x221958, cpp, _Unknown/cExecutionMan_postpause]  # needs to be sorted
       - [0x221960, asm]
-      - [0x221f10, cpp, input/inputmap]
+      - [0x221bf0, cpp, input/input]
+      - [0x221c18, asm]
+      - [0x221ca0, cpp, input/inputmap]
       - [0x221fa8, asm]
-      - [0x222500, cpp, input/inputparse]
+      - [0x222428, cpp, input/inputparse]
       - [0x227a28, asm]
       - [0x227a68, cpp, input/padcache]
       - [0x227ca0, asm]
-      - [0x227e50, cpp, input/ps2pad]
-      - [0x227eb0, asm]
+      - [0x227df0, cpp, input/ps2pad]
+      - [0x228800, asm]
       - [0x228808, cpp, _Unknown/func_00327808]  # needs to be sorted
       - [0x228810, asm]
       - [0x228cc8, cpp, intersect/bxtree]
       - [0x229170, asm]
-      - [0x22aa28, cpp, intersect/riderspheretree]
+      - [0x22a910, cpp, intersect/riderspheretree]
       - [0x22ab90, asm]
       - [0x22c460, cpp, _Unknown/func_0032B460]  # needs to be sorted
       - [0x22c468, asm]
       - [0x2310f8, cpp, intersect/worldsphere]
       - [0x231128, asm]
+      - [0x2313f0, cpp, intersect/worldsphtree]
+      - [0x231540, asm]
       - [0x231ba8, cpp, intersect/overlaplist]
       - [0x232450, asm]
+      - [0x239920, cpp, intersect/nash]
+      - [0x23fd60, asm]
+      - [0x241970, cpp, intersect/aifwddiff]
       - [0x241a08, cpp, _Unknown/func_00340A08]  # needs to be sorted
       - [0x241a10, asm]
+      - [0x243c08, cpp, object/debouncenode]
+      - [0x243d88, asm]
       - [0x244b28, cpp, object/crowdman3d]
-      - [0x245348, asm]
-      - [0x246ad0, cpp, object/effectmodifier]
+      - [0x246048, asm]
+      - [0x246798, cpp, object/effectmodifier]
       - [0x246f90, asm]
-      - [0x2480d0, cpp, object/flexbridgenode]
+      - [0x2476a0, cpp, object/flexbridgenode]
       - [0x248268, asm]
-      - [0x249b90, cpp, object/flexrailnode]
-      - [0x24b028, asm]
-      - [0x24bea0, cpp, object/flagnode]
-      - [0x24c038, asm]
+      - [0x248d90, cpp, object/flexrailnode]
+      - [0x24b568, asm]
+      - [0x24bc88, cpp, object/flagnode]
+      - [0x24c228, asm]
       - [0x24f3d8, cpp, object/animnode]
-      - [0x24f448, asm]
-      - [0x250b90, cpp, object/instancenode]
+      - [0x24f600, asm]
+      - [0x24feb8, cpp, object/floatingnode]
+      - [0x24ff08, asm]
+      - [0x250b00, cpp, object/instancenode]
       - [0x2522c0, asm]
-      - [0x253168, cpp, object/meshanimnode]
-      - [0x253208, asm]
-      - [0x253c38, cpp, object/modifierblock]
-      - [0x2546d8, asm]
-      - [0x255c98, cpp, object/objnode]
-      - [0x256118, asm]
-      - [0x256550, cpp, object/movenode]
-      - [0x257c48, asm]
-      - [0x258090, cpp, object/parentmodifier]
+      - [0x252b40, cpp, object/meshanimnode]
+      - [0x253500, asm]
+      - [0x253aa8, cpp, object/modifierblock]
+      - [0x254ac0, cpp, object/skybox]
+      - [0x254b10, asm]
+      - [0x254f00, cpp, object/spring]
+      - [0x254fc0, asm]
+      - [0x2559e0, cpp, object/objnode]
+      - [0x256260, asm]
+      - [0x256280, cpp, object/movenode]
+      - [0x257f68, asm]
+      - [0x258038, cpp, object/parentmodifier]
       - [0x258108, asm]
-      - [0x259700, cpp, object/railmannode]
-      - [0x259780, asm]
-      - [0x25aeb8, cpp, object/splinemodifier]
-      - [0x25b5d8, asm]
-      - [0x25d4e0, cpp, object/railmodifier]
+      - [0x2588a8, cpp, object/particlenode]
+      - [0x258950, asm]
+      - [0x2594f0, cpp, object/railmannode]
+      - [0x259c30, asm]
+      - [0x25a460, cpp, object/splinemodifier]
+      - [0x25c670, asm]
+      - [0x25d0e8, cpp, object/railmodifier]
       - [0x25d5a0, asm]
       - [0x25dfe0, cpp, _Unknown/func_0035CFE0]  # needs to be sorted
       - [0x25dfe8, asm]
@@ -819,7 +894,7 @@ segments:
       - [0x261be8, cpp, _Unknown/cTransformModifier_updateOverlapSystem]  # needs to be sorted
       - [0x261bf0, asm]
       - [0x261c00, cpp, _Unknown/func_00360C00]  # needs to be sorted
-      - [0x261c08, asm]
+      - [0x261c08, cpp, object/physicsmodifier]
       - [0x261c58, cpp, _Unknown/func_00360C58]  # needs to be sorted
       - [0x261c60, cpp, _Unknown/func_00360C60]  # needs to be sorted
       - [0x261c68, asm]
@@ -847,14 +922,16 @@ segments:
       - [0x262900, asm]
       - [0x262a50, cpp, _Unknown/func_00361A50]  # needs to be sorted
       - [0x262a58, asm]
+      - [0x262c78, cpp, object/rollermodifier]
+      - [0x262d48, asm]
       - [0x262f90, cpp, _Unknown/func_00361F90]  # needs to be sorted
       - [0x262f98, asm]
-      - [0x267618, cpp, render/bxps2tex]
+      - [0x266e40, cpp, render/bxps2tex]
       - [0x26a1b0, asm]
       - [0x26aff0, cpp, _Unknown/func_00369FF0]  # needs to be sorted
       - [0x26aff8, asm]
-      - [0x271aa8, cpp, render/particle]
-      - [0x272688, asm]
+      - [0x2715e0, cpp, render/particle]
+      - [0x2728e8, asm]
       - [0x272ea0, cpp, render/dmautil]
       - [0x2730f0, asm]
       - [0x2747d0, cpp, render/beziercache]
@@ -864,10 +941,9 @@ segments:
       - [0x27b540, cpp, render/ps2graphicsman]
       - [0x287640, asm]
       - [0x28bbf8, cpp, render/irradiance]
-      - [0x28bcd0, asm]
+      - [0x28bdb0, asm]
       - [0x28c338, cpp, render/ps2bezierman]
-      - [0x28e660, cpp, _Unknown/func_0038D660]  # needs to be sorted
-      - [0x28e668, asm]
+      - [0x28ebd0, cpp, render/lightman]
       - [0x28ec20, cpp, _Unknown/func_0038DC20]  # needs to be sorted
       - [0x28ec28, asm]
       - [0x28ec48, cpp, _Unknown/func_0038DC48]  # needs to be sorted
@@ -880,12 +956,11 @@ segments:
       - [0x2906d0, asm]
       - [0x2907f8, cpp, _Unknown/func_0038F7F8]  # needs to be sorted
       - [0x290800, asm]
-      - [0x292c48, cpp, render/font]
-      - [0x292cb0, asm]
+      - [0x2925e8, cpp, render/font]
+      - [0x293d18, asm]
       - [0x294fa8, cpp, _Unknown/func_00393FA8]  # needs to be sorted
       - [0x294fb0, asm]
-      - [0x295008, cpp, _Unknown/func_00394008]  # needs to be sorted
-      - [0x295010, asm]
+      - [0x294fb8, cpp, render/graphicsman]
       - [0x2952c0, cpp, _Unknown/func_003942C0]  # needs to be sorted
       - [0x2952c8, cpp, _Unknown/func_003942C8]  # needs to be sorted
       - [0x2952d0, cpp, _Unknown/func_003942D0]  # needs to be sorted
@@ -924,11 +999,15 @@ segments:
       - [0x295b78, cpp, _Unknown/func_00394B78]  # needs to be sorted
       - [0x295b80, cpp, _Unknown/func_00394B80]  # needs to be sorted
       - [0x295b88, asm]
+      - [0x295b98, cpp, render/bezierman]
+      - [0x295bc0, asm]
       - [0x295c48, cpp, _Unknown/func_00394C48]  # needs to be sorted
       - [0x295c50, cpp, _Unknown/func_00394C50]  # needs to be sorted
       - [0x295c58, cpp, _Unknown/func_00394C58]  # needs to be sorted
       - [0x295c60, cpp, _Unknown/func_00394C60]  # needs to be sorted
       - [0x295c68, asm]
+      - [0x295c88, cpp, render/ps2lightman]
+      - [0x295d10, asm]
       - [0x295d30, cpp, _Unknown/func_00394D30]  # needs to be sorted
       - [0x295d38, cpp, _Unknown/func_00394D38]  # needs to be sorted
       - [0x295d40, cpp, _Unknown/func_00394D40]  # needs to be sorted
@@ -949,18 +1028,35 @@ segments:
       - [0x297928, asm]
       - [0x297958, cpp, _Unknown/func_00396958]  # needs to be sorted
       - [0x297960, asm]
-      - [0x299380, cpp, ui/uiengine]
+      - [0x297fe0, cpp, render/screentint]
+      - [0x298078, asm]
+      - [0x2982a0, cpp, ui/uianimation]
+      - [0x2984b0, asm]
+      - [0x298c40, cpp, ui/uiengine]
       - [0x2994e8, asm]
-      - [0x29dbc8, cpp, ui/uiscreen]
-      - [0x29ded0, asm]
+      - [0x2996b0, cpp, ui/uigroup]
+      - [0x299998, asm]
+      - [0x29a730, cpp, ui/uiicon]
+      - [0x29a768, cpp, ui/uilistbox]
+      - [0x29b8d8, asm]
+      - [0x29b928, cpp, ui/uimenu]
+      - [0x29cab0, asm]
+      - [0x29d688, cpp, ui/uiscreen]
+      - [0x29efb0, asm]
       - [0x29f508, cpp, _Unknown/cUIState_onInputAlways]  # needs to be sorted
       - [0x29f510, asm]
       - [0x29fca8, cpp, _Unknown/func_0039ECA8]  # needs to be sorted
       - [0x29fcb0, asm]
-      - [0x2a0238, cpp, ui/uistatestack]
-      - [0x2a0290, asm]
-      - [0x2a1048, cpp, ui/uithing]
+      - [0x2a0190, cpp, ui/uistatestack]
+      - [0x2a0ae8, asm]
+      - [0x2a0b30, cpp, ui/uithing]
       - [0x2a1318, asm]
+      - [0x2a1348, cpp, ui/uitext]
+      - [0x2a2030, asm]
+      - [0x2a2958, cpp, ui/uitextscroll]
+      - [0x2a29f8, asm]
+      - [0x2a4280, cpp, ui/uivector]
+      - [0x2a4f08, asm]
       - [0x2a5be0, cpp, _Unknown/cUIThing_updateLocale]  # needs to be sorted
       - [0x2a5be8, cpp, _Unknown/cUIThing_render2D]  # needs to be sorted
       - [0x2a5bf0, cpp, _Unknown/cUIThing_render3D]  # needs to be sorted
@@ -969,28 +1065,24 @@ segments:
       - [0x2a5de0, cpp, _Unknown/func_003A4DE0]  # needs to be sorted
       - [0x2a5de8, cpp, _Unknown/func_003A4DE8]  # needs to be sorted
       - [0x2a5df0, asm]
+      - [0x2a6508, cpp, ui/uipair]
+      - [0x2a6528, asm]
       - [0x2a6aa8, cpp, _Unknown/func_003A5AA8]  # needs to be sorted
-      - [0x2a6ab0, asm]
-      - [0x2a6ac8, cpp, _Unknown/cUIState_onLoseFocus]  # needs to be sorted
-      - [0x2a6ad0, cpp, _Unknown/cUIState_onPreRender2D]  # needs to be sorted
-      - [0x2a6ad8, asm]
-      - [0x2a6b08, cpp, _Unknown/cUIState_onPopupEvent]  # needs to be sorted
-      - [0x2a6b10, cpp, _Unknown/cUIState_onWidgetCreate]  # needs to be sorted
-      - [0x2a6b18, cpp, _Unknown/cUIState_onWidgetEvent]  # needs to be sorted
-      - [0x2a6b20, asm]
-      - [0x2a8a20, cpp, world/worldcache]
-      - [0x2a8c88, asm]
-      - [0x2aa180, cpp, _Unknown/cWorldView_purge]  # needs to be sorted
-      - [0x2aa188, asm]
-      - [0x2aa558, cpp, world/worldview]
-      - [0x2aa858, asm]
-      - [0x2ab758, cpp, world/chunkresolve]
-      - [0x2aba08, asm]
-      - [0x2abe60, cpp, _Unknown/func_003AAE60]  # needs to be sorted
+      - [0x2a6ab0, cpp, ui/uistate]
+      - [0x2a6b48, asm]
+      - [0x2a7688, cpp, world/world]
+      - [0x2a7948, asm]
+      - [0x2a7d50, cpp, world/streamman]
+      - [0x2a8598, asm]
+      - [0x2a86c0, cpp, world/worldcache]
+      - [0x2a8d80, asm]
+      - [0x2a9f80, cpp, world/worldview]
+      - [0x2aae50, asm]
+      - [0x2ab2f0, cpp, world/chunkresolve]
       - [0x2abe68, asm]
       - [0x2acf20, cpp, world/ps2chunkresolve]
-      - [0x2ad438, asm]
-      - [0x2ad8f0, cpp, world/wscriptcache]
+      - [0x2ad7c8, asm]
+      - [0x2ad800, cpp, world/wscriptcache]
       - [0x2ada70, asm]
       - [0x2b21e8, cpp, _Unknown/func_003B11E8]  # needs to be sorted
       - [0x2b21f0, asm]

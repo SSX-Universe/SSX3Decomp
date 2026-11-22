@@ -1,5 +1,29 @@
 #include "common.h"
 
+INCLUDE_ASM("path/pathsys", func_0026A9B0);
+
+INCLUDE_ASM("path/pathsys", func_0026AA80);
+
+INCLUDE_ASM("path/pathsys", func_0026AB20);
+
+INCLUDE_ASM("path/pathsys", func_0026AC48);
+
+INCLUDE_ASM("path/pathsys", func_0026AC88);
+
+INCLUDE_ASM("path/pathsys", func_0026AD00);
+
+INCLUDE_ASM("path/pathsys", func_0026AD70);
+
+INCLUDE_ASM("path/pathsys", func_0026ADA0__Fv);
+
+INCLUDE_ASM("path/pathsys", func_0026ADA8);
+
+INCLUDE_ASM("path/pathsys", func_0026ADE8);
+
+INCLUDE_ASM("path/pathsys", func_0026ADF0);
+
+INCLUDE_ASM("path/pathsys", func_0026AE70);
+
 INCLUDE_ASM("path/pathsys", purgePaths__8cPathSys);
 
 INCLUDE_ASM("path/pathsys", func_0026AF70);
@@ -25,4 +49,10 @@ INCLUDE_ASM("path/pathsys", isStartpoint__C8cPathSys14tPathStartTypei);
 INCLUDE_ASM("path/pathsys", getStartpoint__C8cPathSys14tPathStartTypei);
 
 INCLUDE_ASM("path/pathsys", func_0026B648);
+
+INCLUDE_ASM("path/pathsys", func_0026B680);
+
+INCLUDE_ASM("path/pathsys", func_0026B7D8);
+
+INCLUDE_ASM("path/pathsys", loadStartpoints__8cPathSysPc);
 

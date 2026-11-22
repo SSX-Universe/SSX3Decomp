@@ -1,4 +1,20 @@
 #include "common.h"
+#include "world/worldview.h"
+
+INCLUDE_ASM("world/worldview", __10cWorldView);
+
+INCLUDE_ASM("world/worldview", _$_10cWorldView);
+
+INCLUDE_ASM("world/worldview", init__10cWorldViewP17tStreamDataHeaderP11cWorldCache);
+
+INCLUDE_ASM("world/worldview", purge__10cWorldView);
+#ifdef SKIP_ASM
+void cWorldView::purge() {}
+#endif
+
+INCLUDE_ASM("world/worldview", reset__10cWorldView);
+
+INCLUDE_ASM("world/worldview", update__10cWorldView);
 
 INCLUDE_ASM("world/worldview", func_003A9558);
 
@@ -13,4 +29,28 @@ INCLUDE_ASM("world/worldview", func_003A9770);
 INCLUDE_ASM("world/worldview", cWorldView_getNumSections);
 
 INCLUDE_ASM("world/worldview", func_003A9820);
+
+INCLUDE_ASM("world/worldview", cWorldView_isSectionLoaded);
+
+INCLUDE_ASM("world/worldview", isSectionUnLoaded__10cWorldViewUi);
+
+INCLUDE_ASM("world/worldview", loadSection__10cWorldViewUif);
+
+INCLUDE_ASM("world/worldview", func_003A9958);
+
+INCLUDE_ASM("world/worldview", func_003A99D8);
+
+INCLUDE_ASM("world/worldview", func_003A9A48);
+
+INCLUDE_ASM("world/worldview", func_003A9A90);
+
+INCLUDE_ASM("world/worldview", func_003A9A98);
+
+INCLUDE_ASM("world/worldview", func_003A9AB0);
+
+INCLUDE_ASM("world/worldview", func_003A9AC0);
+
+INCLUDE_ASM("world/worldview", func_003A9BB8);
+
+INCLUDE_ASM("world/worldview", func_003A9D60);
 

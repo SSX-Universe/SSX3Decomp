@@ -1,5 +1,33 @@
 #include "common.h"
 
+INCLUDE_ASM("be/beintnewrace", cBENewRaceInterface_getThis);
+
+INCLUDE_ASM("be/beintnewrace", func_00144928);
+
+INCLUDE_ASM("be/beintnewrace", func_001449E8);
+
+INCLUDE_ASM("be/beintnewrace", cBENewRaceInterface_setNumberHumans);
+
+INCLUDE_ASM("be/beintnewrace", cBENewRaceInterface_setNumberMission);
+
+INCLUDE_ASM("be/beintnewrace", func_00144B20);
+
+INCLUDE_ASM("be/beintnewrace", getLocation__C19cBENewRaceInterface);
+
+INCLUDE_ASM("be/beintnewrace", getLocationID__C19cBENewRaceInterface);
+
+INCLUDE_ASM("be/beintnewrace", getLocationName__C19cBENewRaceInterface);
+
+INCLUDE_ASM("be/beintnewrace", func_00144C10);
+
+INCLUDE_ASM("be/beintnewrace", func_00144C30);
+
+INCLUDE_ASM("be/beintnewrace", getLocationFile__C19cBENewRaceInterfacei);
+
+INCLUDE_ASM("be/beintnewrace", getLocationName__C19cBENewRaceInterfacei);
+
+INCLUDE_ASM("be/beintnewrace", func_00144C78);
+
 INCLUDE_ASM("be/beintnewrace", func_00144C98);
 
 INCLUDE_ASM("be/beintnewrace", func_00144CC0);

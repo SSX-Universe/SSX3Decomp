@@ -1,5 +1,15 @@
 #include "common.h"
 
+INCLUDE_ASM("sound/crowdsys", func_002A4BA8);
+
+INCLUDE_ASM("sound/crowdsys", func_002A4BE0);
+
+INCLUDE_ASM("sound/crowdsys", func_002A4C28);
+
+INCLUDE_ASM("sound/crowdsys", func_002A4CA0);
+
+INCLUDE_ASM("sound/crowdsys", func_002A4CF8);
+
 INCLUDE_ASM("sound/crowdsys", func_002A4D68);
 
 INCLUDE_ASM("sound/crowdsys", func_002A4E38);
@@ -43,4 +53,18 @@ INCLUDE_ASM("sound/crowdsys", func_002A72C0);
 INCLUDE_ASM("sound/crowdsys", BANKMONITOR_StopHandle__12cBankMonitorif12eMonitorType);
 
 INCLUDE_ASM("sound/crowdsys", func_002A7340);
+
+INCLUDE_ASM("sound/crowdsys", func_002A73A8);
+
+INCLUDE_ASM("sound/crowdsys", func_002A73D8);
+
+INCLUDE_ASM("sound/crowdsys", func_002A7408);
+
+INCLUDE_ASM("sound/crowdsys", func_002A7438);
+
+INCLUDE_ASM("sound/crowdsys", func_002A7468);
+
+INCLUDE_ASM("sound/crowdsys", func_002A7678);
+
+INCLUDE_ASM("sound/crowdsys", func_002A7718);
 

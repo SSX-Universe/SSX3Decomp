@@ -1,5 +1,17 @@
 #include "common.h"
 
+INCLUDE_ASM("fe/festaterewards", func_001CE5E0);
+
+INCLUDE_ASM("fe/festaterewards", func_001CE6F0);
+
+INCLUDE_ASM("fe/festaterewards", setChallengeName);
+
+INCLUDE_ASM("fe/festaterewards", setChallengeStats);
+
+INCLUDE_ASM("fe/festaterewards", func_001CED90);
+
+INCLUDE_ASM("fe/festaterewards", func_001CEEA0);
+
 INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_onCreateScreen);
 
 INCLUDE_ASM("fe/festaterewards", func_001CF168);
@@ -205,4 +217,14 @@ INCLUDE_ASM("fe/festaterewards", func_001D4660);
 INCLUDE_ASM("fe/festaterewards", func_001D4698);
 
 INCLUDE_ASM("fe/festaterewards", func_001D4760);
+
+INCLUDE_ASM("fe/festaterewards", func_001D47A0);
+
+INCLUDE_ASM("fe/festaterewards", func_001D4890);
+
+INCLUDE_ASM("fe/festaterewards", func_001D4918);
+
+INCLUDE_ASM("fe/festaterewards", func_001D4A20);
+
+INCLUDE_ASM("fe/festaterewards", func_001D4B20);
 

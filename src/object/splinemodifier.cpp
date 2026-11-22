@@ -1,5 +1,17 @@
 #include "common.h"
 
+INCLUDE_ASM("object/splinemodifier", func_00359460);
+
+INCLUDE_ASM("object/splinemodifier", cSplineModifier_cSplineModifier);
+
+INCLUDE_ASM("object/splinemodifier", func_00359688);
+
+INCLUDE_ASM("object/splinemodifier", func_00359698);
+
+INCLUDE_ASM("object/splinemodifier", func_00359830);
+
+INCLUDE_ASM("object/splinemodifier", func_00359CF8);
+
 INCLUDE_ASM("object/splinemodifier", func_00359EB8);
 
 INCLUDE_ASM("object/splinemodifier", func_00359F30);
@@ -19,4 +31,30 @@ INCLUDE_ASM("object/splinemodifier", cMultiSplineModifier_setupNodes);
 INCLUDE_ASM("object/splinemodifier", func_0035A550);
 
 INCLUDE_ASM("object/splinemodifier", update__20cMultiSplineModifier);
+
+INCLUDE_ASM("object/splinemodifier", updateRootTransform__20cMultiSplineModifier);
+
+INCLUDE_ASM("object/splinemodifier", cMultiSplineModifier_setupOverlapSystem);
+
+INCLUDE_ASM("object/splinemodifier", func_0035A780);
+
+INCLUDE_ASM("object/splinemodifier", updateOverlapSystem__20cMultiSplineModifier);
+
+INCLUDE_ASM("object/splinemodifier", func_0035AAD0);
+
+INCLUDE_ASM("object/splinemodifier", func_0035AAE0);
+
+INCLUDE_ASM("object/splinemodifier", getRootTransform__20cMultiSplineModifierP15tInstanceRecord);
+
+INCLUDE_ASM("object/splinemodifier", getAnimMats__20cMultiSplineModifierP15tInstanceRecord);
+
+INCLUDE_ASM("object/splinemodifier", postUpdate__20cMultiSplineModifier);
+
+INCLUDE_ASM("object/splinemodifier", updateNodes__20cMultiSplineModifier);
+
+INCLUDE_ASM("object/splinemodifier", updateIntersectInfo__20cMultiSplineModifierR14tIntersectInfo);
+
+INCLUDE_ASM("object/splinemodifier", render__20cMultiSplineModifier);
+
+INCLUDE_ASM("object/splinemodifier", writeToReplayFrame__20cMultiSplineModifierP14cBxReplayFrame);
 

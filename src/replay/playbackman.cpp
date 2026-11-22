@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("replay/playbackman", cPlaybackMan_cPlaybackMan);
+
 INCLUDE_ASM("replay/playbackman", _$_12cPlaybackMan);
 
 INCLUDE_ASM("replay/playbackman", cPlaybackMan_update);
@@ -35,4 +37,6 @@ INCLUDE_ASM("replay/playbackman", stop__12cPlaybackMan);
 INCLUDE_ASM("replay/playbackman", func_0026CE50);
 
 INCLUDE_ASM("replay/playbackman", func_0026CFE8);
+
+INCLUDE_ASM("replay/playbackman", func_0026D020);
 

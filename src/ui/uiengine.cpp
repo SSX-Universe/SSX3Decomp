@@ -1,5 +1,19 @@
 #include "common.h"
 
+INCLUDE_ASM("ui/uiengine", cUIEngine_loadFile);
+
+INCLUDE_ASM("ui/uiengine", cUIEngine_addScreenByHashName);
+
+INCLUDE_ASM("ui/uiengine", func_00397DF8);
+
+INCLUDE_ASM("ui/uiengine", func_00398018);
+
+INCLUDE_ASM("ui/uiengine", func_00398038);
+
+INCLUDE_ASM("ui/uiengine", func_00398078);
+
+INCLUDE_ASM("ui/uiengine", cUITextureBank_setData);
+
 INCLUDE_ASM("ui/uiengine", getElementByHashname__14cUITextureBankUi);
 
 INCLUDE_ASM("ui/uiengine", func_003983B8);

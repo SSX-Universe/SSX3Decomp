@@ -1,5 +1,17 @@
 #include "common.h"
 
+INCLUDE_ASM("object/movenode", __9cMoveNodei12tObjNodeTypeP15tInstanceRecord);
+
+INCLUDE_ASM("object/movenode", cMoveNode_cMoveNode);
+
+INCLUDE_ASM("object/movenode", func_003553C0);
+
+INCLUDE_ASM("object/movenode", func_00355420);
+
+INCLUDE_ASM("object/movenode", cMoveNode_addModifierBlock);
+
+INCLUDE_ASM("object/movenode", addTransformModifier__9cMoveNodeP18cTransformModifier);
+
 INCLUDE_ASM("object/movenode", func_00355550);
 
 INCLUDE_ASM("object/movenode", func_003555A8);
@@ -91,4 +103,20 @@ INCLUDE_ASM("object/movenode", func_00356B08);
 INCLUDE_ASM("object/movenode", func_00356B30);
 
 INCLUDE_ASM("object/movenode", func_00356BF0);
+
+INCLUDE_ASM("object/movenode", func_00356C48);
+
+INCLUDE_ASM("object/movenode", func_00356CC8);
+
+INCLUDE_ASM("object/movenode", func_00356D48);
+
+INCLUDE_ASM("object/movenode", func_00356DB0);
+
+INCLUDE_ASM("object/movenode", func_00356E60);
+
+INCLUDE_ASM("object/movenode", func_00356E98);
+
+INCLUDE_ASM("object/movenode", func_00356EB8);
+
+INCLUDE_ASM("object/movenode", func_00356F10);
 

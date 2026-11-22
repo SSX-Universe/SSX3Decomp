@@ -1,5 +1,23 @@
 #include "common.h"
 
+INCLUDE_ASM("fe/festateoptions", func_00187D38);
+
+INCLUDE_ASM("fe/festateoptions", func_001887A0);
+
+INCLUDE_ASM("fe/festateoptions", cFEStateOptions_onCreateScreen);
+
+INCLUDE_ASM("fe/festateoptions", func_00188870);
+
+INCLUDE_ASM("fe/festateoptions", func_00188980);
+
+INCLUDE_ASM("fe/festateoptions", func_00188C58);
+
+INCLUDE_ASM("fe/festateoptions", func_00188C68);
+
+INCLUDE_ASM("fe/festateoptions", func_00188D08);
+
+INCLUDE_ASM("fe/festateoptions", func_00188E58);
+
 INCLUDE_ASM("fe/festateoptions", func_00188EE8);
 
 INCLUDE_ASM("fe/festateoptions", cFEStateOptionsGame_onCreateScreen);
@@ -67,4 +85,6 @@ INCLUDE_ASM("fe/festateoptions", func_0018CDC0);
 INCLUDE_ASM("fe/festateoptions", func_0018CF50);
 
 INCLUDE_ASM("fe/festateoptions", func_0018D058);
+
+INCLUDE_ASM("fe/festateoptions", func_0018D108);
 

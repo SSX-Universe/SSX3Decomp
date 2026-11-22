@@ -1,5 +1,21 @@
 #include "common.h"
 
+INCLUDE_ASM("object/flexrailnode", func_00347D90);
+
+INCLUDE_ASM("object/flexrailnode", func_00347EA8);
+
+INCLUDE_ASM("object/flexrailnode", func_00347F90);
+
+INCLUDE_ASM("object/flexrailnode", func_00348008);
+
+INCLUDE_ASM("object/flexrailnode", func_00348058);
+
+INCLUDE_ASM("object/flexrailnode", func_003480C8);
+
+INCLUDE_ASM("object/flexrailnode", func_00348290);
+
+INCLUDE_ASM("object/flexrailnode", func_00348B40);
+
 INCLUDE_ASM("object/flexrailnode", cFlexRailNode_addSpaceHash);
 
 INCLUDE_ASM("object/flexrailnode", func_00348C48);
@@ -31,4 +47,8 @@ INCLUDE_ASM("object/flexrailnode", func_00349DB0);
 INCLUDE_ASM("object/flexrailnode", func_00349EB8);
 
 INCLUDE_ASM("object/flexrailnode", func_00349F18);
+
+INCLUDE_ASM("object/flexrailnode", func_0034A028);
+
+INCLUDE_ASM("object/flexrailnode", func_0034A0B0);
 

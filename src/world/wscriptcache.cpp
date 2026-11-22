@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("world/wscriptcache", cWScriptCache_init);
+
 INCLUDE_ASM("world/wscriptcache", _$_13cWScriptCache);
 
 INCLUDE_ASM("world/wscriptcache", func_003AC980);

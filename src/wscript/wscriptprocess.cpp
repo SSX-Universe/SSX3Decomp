@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("wscript/wscriptprocess", cWScriptProcess_cWScriptProcess);
+
 INCLUDE_ASM("wscript/wscriptprocess", func_00307738);
 
 INCLUDE_ASM("wscript/wscriptprocess", func_003077F8);
@@ -41,4 +43,10 @@ INCLUDE_ASM("wscript/wscriptprocess", func_00307D78);
 INCLUDE_ASM("wscript/wscriptprocess", func_00307DC8);
 
 INCLUDE_ASM("wscript/wscriptprocess", func_00307E10);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00307EC0);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00307F58);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00308018);
 
