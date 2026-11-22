@@ -71,6 +71,12 @@ void cMenuItem::loseFocus()
 #endif
 
 INCLUDE_ASM("util/menu", isActive__9cMenuItem);
+#ifdef SKIP_ASM
+int cMenuItem::isActive()
+{
+    return Flags & 1;
+}
+#endif
 
 INCLUDE_ASM("util/menu", activate__9cMenuItemi);
 
