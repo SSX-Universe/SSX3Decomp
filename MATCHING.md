@@ -11,12 +11,12 @@ Snapshot as of 2026-11-22.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 586 | 1.12% |
+| Matching | 587 | 1.13% |
 | Partial | 16 | 0.03% |
-| Not started | 51,533 | 98.85% |
+| Not started | 51,532 | 98.84% |
 | **Total** | **52,135** | |
 
-Code matched: 23,960 of 3,863,492 bytes (0.62%).
+Code matched: 26,768 of 3,863,492 bytes (0.69%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 96 | 3 | 43 | 142 |
-| `input/inputparse` | 27 | 6 | 128 | 161 |
+| `input/inputparse` | 28 | 6 | 127 | 161 |
 | `wscript/wscriptman` | 13 | 0 | 32 | 45 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
 | `replay/frame` | 5 | 0 | 37 | 42 |
@@ -5775,7 +5775,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/inputparse`
 
-27 matching, 6 partial, 128 not started (161 total)
+28 matching, 6 partial, 127 not started (161 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5790,6 +5790,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputExec::getButton(int, eButtonModifiers)` | Matching | 99.87% | 312 |
 | `cInputMapParser::parseCompare` | Matching | 99.86% | 552 |
 | `cInputMapParser::compileBinaryNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eInputOpCodes, eButtonModifiers)` | Matching | 99.85% | 528 |
+| `cInputExec::execute(cInputPad *, tInputOpCode *)` | Matching | 99.83% | 2808 |
 | `cInputMapParser::freeParseNode(cInputMapParser::tParseNode *)` | Matching | 99.77% | 176 |
 | `cInputMapParser::parseUnaryFunc(cInputMapParser::eNodeType)` | Matching | 99.76% | 528 |
 | `cInputMapParser::parseStatement` | Matching | 99.39% | 392 |

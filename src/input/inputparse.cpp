@@ -1296,6 +1296,131 @@ float cInputExec::getConfig(int config)
 #endif
 
 INCLUDE_ASM("input/inputparse", execute__10cInputExecP9cInputPadP12tInputOpCode);
+#ifdef SKIP_ASM
+// Runs compiled op codes against pad until kInputOpCodeEnd. The result is left in temporary register 0.
+float cInputExec::execute(cInputPad* pad, tInputOpCode* code)
+{
+    int pc = 0;
+    bool done = false;
+    Pad = pad;
+
+    while (!done) {
+        tInputOpCode* op = &code[pc++];
+        switch (op->Base.opcode) {
+        case kInputOpCodeLoad:
+            getTempReg(op->Load.dest) = code[pc++].Float.value;
+            break;
+        case kInputOpCodeMove:
+            getTempReg(op->Unary.dest) = getRegister(op->Unary.operand);
+            break;
+        case kInputOpCodeBranchFalse:
+            if (getRegister(op->Branch.operand) != 0.0f) {
+                break;
+            }
+            // fall through
+        case kInputOpCodeBranch:
+            pc += op->Branch.offset;
+            break;
+        case kInputOpCodeOr:
+            getTempReg(op->Binary.dest) =
+                getRegister(op->Binary.operand1) != 0.0f || getRegister(op->Binary.operand2) != 0.0f;
+            break;
+        case kInputOpCodeAnd:
+            getTempReg(op->Binary.dest) =
+                getRegister(op->Binary.operand1) != 0.0f && getRegister(op->Binary.operand2) != 0.0f;
+            break;
+        case kInputOpCodeGR:
+            getTempReg(op->Binary.dest) = getRegister(op->Binary.operand1) > getRegister(op->Binary.operand2);
+            break;
+        case kInputOpCodeGE:
+            getTempReg(op->Binary.dest) = getRegister(op->Binary.operand1) >= getRegister(op->Binary.operand2);
+            break;
+        case kInputOpCodeLS:
+            getTempReg(op->Binary.dest) = getRegister(op->Binary.operand1) < getRegister(op->Binary.operand2);
+            break;
+        case kInputOpCodeLE:
+            getTempReg(op->Binary.dest) = getRegister(op->Binary.operand1) <= getRegister(op->Binary.operand2);
+            break;
+        case kInputOpCodeEQ:
+            getTempReg(op->Binary.dest) = getRegister(op->Binary.operand1) == getRegister(op->Binary.operand2);
+            break;
+        case kInputOpCodeNE:
+            getTempReg(op->Binary.dest) = getRegister(op->Binary.operand1) != getRegister(op->Binary.operand2);
+            break;
+        case kInputOpCodeAdd:
+            getTempReg(op->Binary.dest) = getRegister(op->Binary.operand1) + getRegister(op->Binary.operand2);
+            break;
+        case kInputOpCodeSub:
+            getTempReg(op->Binary.dest) = getRegister(op->Binary.operand1) - getRegister(op->Binary.operand2);
+            break;
+        case kInputOpCodeMul:
+            getTempReg(op->Binary.dest) = getRegister(op->Binary.operand1) * getRegister(op->Binary.operand2);
+            break;
+        case kInputOpCodeDiv:
+            getTempReg(op->Binary.dest) = getRegister(op->Binary.operand1) / getRegister(op->Binary.operand2);
+            break;
+        case kInputOpCodeMax:
+            getTempReg(op->Binary.dest) = getRegister(op->Binary.operand1) > getRegister(op->Binary.operand2)
+                                              ? getRegister(op->Binary.operand1)
+                                              : getRegister(op->Binary.operand2);
+            break;
+        case kInputOpCodeMin:
+            getTempReg(op->Binary.dest) = getRegister(op->Binary.operand1) < getRegister(op->Binary.operand2)
+                                              ? getRegister(op->Binary.operand1)
+                                              : getRegister(op->Binary.operand2);
+            break;
+        case kInputOpCodePow:
+            getTempReg(op->Binary.dest) =
+                EA::Math::fPow(getRegister(op->Binary.operand1), getRegister(op->Binary.operand2));
+            break;
+        case kInputOpCodeAtan2:
+            getTempReg(op->Binary.dest) =
+                EA::Math::fATan2(getRegister(op->Binary.operand1), getRegister(op->Binary.operand2));
+            break;
+        case kInputOpCodeAtan:
+            getTempReg(op->Unary.dest) = EA::Math::fATan(getRegister(op->Unary.operand));
+            break;
+        case kInputOpCodeSin:
+            getTempReg(op->Unary.dest) = EA::Math::fSin(getRegister(op->Unary.operand));
+            break;
+        case kInputOpCodeCos:
+            getTempReg(op->Unary.dest) = EA::Math::fCos(getRegister(op->Unary.operand));
+            break;
+        case kInputOpCodeExp:
+            getTempReg(op->Unary.dest) = EA::Math::fExp(getRegister(op->Unary.operand));
+            break;
+        case kInputOpCodeLog:
+            getTempReg(op->Unary.dest) = EA::Math::fLog(getRegister(op->Unary.operand));
+            break;
+        case kInputOpCodeFloor:
+            getTempReg(op->Unary.dest) = EA::Math::fFloor(getRegister(op->Unary.operand));
+            break;
+        case kInputOpCodeCeil:
+            getTempReg(op->Unary.dest) = EA::Math::fCeil(getRegister(op->Unary.operand));
+            break;
+        case kInputOpCodeAbs:
+            getTempReg(op->Unary.dest) = EA::Math::fAbs(getRegister(op->Unary.operand));
+            break;
+        case kInputOpCodeSqrt:
+            getTempReg(op->Unary.dest) = EA::Math::fSqrt(getRegister(op->Unary.operand));
+            break;
+        case kInputOpCodeMinRadian:
+            getTempReg(op->Unary.dest) = minradian(getRegister(op->Unary.operand));
+            break;
+        case kInputOpCodeNeg:
+            getTempReg(op->Unary.dest) = -getRegister(op->Unary.operand);
+            break;
+        case kInputOpCodeNot:
+            getTempReg(op->Unary.dest) = getRegister(op->Unary.operand) == 0.0f;
+            break;
+        case kInputOpCodeEnd:
+            done = true;
+            break;
+        }
+    }
+    return getRegister(0);
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", loadFileSize__18cInputPreProcessorPCcPi);
 
