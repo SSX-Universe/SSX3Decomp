@@ -136,7 +136,18 @@ public:
     tParseNode* parseProduct();
     tParseNode* parseTerm();
     int lookupButtonName(const char* name);
+
+    bool isDigit(char c) { return c >= '0' && c <= '9'; }
+    bool isAlpha(char c)
+    {
+        bool alpha = false;
+        if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) {
+            alpha = true;
+        }
+        return alpha;
+    }
     eButtonModifiers lookupModifierName(const char* name);
+    int lookupConfigName(const char* name);
 
     /* 0x00000 */ const char* File;
     /* 0x00004 */ int FileLength;

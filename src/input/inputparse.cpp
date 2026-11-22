@@ -91,6 +91,7 @@ void cInputMapParser::freeParseNode(tParseNode* node)
 
 INCLUDE_ASM("input/inputparse", lookupButtonName__15cInputMapParserPCc);
 #ifdef SKIP_ASM
+// 95.09%: same behaviour, register numbering differs; see docs/problematic_functions.md.
 // Parses "button<number>"; returns the button number, or -1.
 int cInputMapParser::lookupButtonName(const char* name)
 {
@@ -98,25 +99,15 @@ int cInputMapParser::lookupButtonName(const char* name)
         return -1;
     }
 
-    int button = name[6] - '0';
-    if ((unsigned char)button > 9) {
-        return -1;
-    }
-
-    const char* p = name + 7;
-    while ((unsigned)(*p - '0') < 10) {
-        button = button * 10 - '0' + *p++;
-    }
-
-    int alpha = 0;
-    if ((unsigned)(*p - 'a') < 26 || (unsigned)(*p - 'A') < 26) {
-        alpha = 1;
-    }
-    if (alpha || *p == '_') {
-        return -1;
-    }
-    if (button < 924) {
-        return button;
+    const char* p = name + 6;
+    if (isDigit(*p)) {
+        int button = *p++ - '0';
+        while (isDigit(*p)) {
+            button = button * 10 - '0' + *p++;
+        }
+        if (!isAlpha(*p) && *p != '_' && button < 924) {
+            return button;
+        }
     }
     return -1;
 }
@@ -146,7 +137,52 @@ eButtonModifiers cInputMapParser::lookupModifierName(const char* name)
 }
 #endif
 
-INCLUDE_ASM("input/inputparse", cInputMapParser_lookupConfigName);
+INCLUDE_ASM("input/inputparse", lookupConfigName__15cInputMapParserPCc);
+#ifdef SKIP_ASM
+// 89.99%: same behaviour; see docs/problematic_functions.md.
+// Config registers: "padtype" (0), "arg1".."arg7" (1-8) and "config0".."config22" (9-31).
+// Returns -1 for anything else.
+int cInputMapParser::lookupConfigName(const char* name)
+{
+    if (!strcasecmp(name, "padtype")) {
+        return 0;
+    }
+
+    if (!strncasecmp(name, "arg", 3)) {
+        const char* p = name + 3;
+        if (isDigit(*p)) {
+            int arg = *p++ - '0';
+            while (isDigit(*p)) {
+                arg = arg * 10 + *p++ - '0';
+            }
+            if (!isAlpha(*p) && *p != '_' && arg < 8) {
+                return arg + 1;
+            }
+        }
+    }
+
+    if (strncasecmp(name, "config", 6) != 0) {
+        return -1;
+    }
+
+    const char* p = name + 6;
+    if (!isDigit(*p)) {
+        return -1;
+    }
+    int config = *p++ - '0';
+    while (isDigit(*p)) {
+        config = config * 10 + *p++ - '0';
+    }
+
+    if (isAlpha(*p) || *p == '_') {
+        return -1;
+    }
+    if (config < 23) {
+        return config + 9;
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", lookupIdentifierName__15cInputMapParserPCc);
 #ifdef SKIP_ASM
@@ -192,6 +228,57 @@ void cInputMapParser::parseFile()
 #endif
 
 INCLUDE_ASM("input/inputparse", parseStatement__15cInputMapParser);
+#ifdef SKIP_ASM
+// statement := identifier "=" expression ";"
+// Defines a new named expression. On an error the rest of the statement is skipped.
+void cInputMapParser::parseStatement()
+{
+    if (CurrentToken != kTokenIdent) {
+        error("Expected identifier in statement.");
+        skipPastSemicolon();
+        return;
+    }
+    if (lookupButtonName(TokenText) >= 0) {
+        error("Button name used as identifier '%s'", TokenText);
+        skipPastSemicolon();
+        return;
+    }
+    if (lookupConfigName(TokenText) >= 0) {
+        error("Config name used as identifier '%s'", TokenText);
+        skipPastSemicolon();
+        return;
+    }
+    if (lookupIdentifierName(TokenText)) {
+        error("Duplicate identifier name '%s'", TokenText);
+        skipPastSemicolon();
+        return;
+    }
+
+    tIdentifier* identifier = &Identifiers[NumIdentifiers];
+    CurrentIdentifier = identifier;
+    strcpy(identifier->Name, TokenText);
+    readToken();
+
+    if (CurrentToken != kTokenAssign) {
+        error("Expected '=' in statement.");
+        skipPastSemicolon();
+        return;
+    }
+    readToken();
+
+    if (!(identifier->Expression = parseExpression())) {
+        skipPastSemicolon();
+        return;
+    }
+    if (CurrentToken != kTokenSemicolon) {
+        error("Expected ';' to end statement.");
+        skipPastSemicolon();
+        return;
+    }
+    readToken();
+    NumIdentifiers++;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", parseExpression__15cInputMapParser);
 #ifdef SKIP_ASM
