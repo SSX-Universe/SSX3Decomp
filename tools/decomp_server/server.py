@@ -5,6 +5,9 @@ Run from the repo root (WSL), standard library only:
     python3 tools/decomp_server/server.py init        build/refresh the task queue from src/
     python3 tools/decomp_server/server.py serve       start the HTTP server (default 127.0.0.1:8765)
     python3 tools/decomp_server/server.py stats       print queue counts
+    python3 tools/decomp_server/server.py sync        same as init: mark tasks done whose function now has C++
+    python3 tools/decomp_server/server.py reopen ID [note]   put a task (stuck, skipped, done...) back in the queue
+    python3 tools/decomp_server/server.py note ID text       add a note to a task's history
 
 Agents talk to it through scripts/agent_client.py; the reviewer uses scripts/review_queue.py.
 State is kept in tools/decomp_server/state.db (git-ignored).
@@ -311,6 +314,25 @@ def serve():
     ThreadingHTTPServer((host, port), Handler).serve_forever()
 
 
+def reopen(task_id, note=""):
+    conn = db()
+    conn.execute("UPDATE tasks SET state='open', agent=NULL, claimed_at=NULL WHERE id=?", (task_id,))
+    add_note(conn, task_id, "manager", "reopened" + (f": {note}" if note else ""))
+    conn.commit()
+    print(f"task {task_id} reopened")
+
+
+def note(task_id, text):
+    conn = db()
+    add_note(conn, task_id, "manager", text)
+    conn.commit()
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "serve"
-    {"init": init_queue, "serve": serve, "stats": stats}.get(cmd, lambda: sys.exit(__doc__))()
+    if cmd == "reopen" and len(sys.argv) > 2:
+        reopen(int(sys.argv[2]), " ".join(sys.argv[3:]))
+    elif cmd == "note" and len(sys.argv) > 3:
+        note(int(sys.argv[2]), " ".join(sys.argv[3:]))
+    else:
+        {"init": init_queue, "sync": init_queue, "serve": serve, "stats": stats}.get(cmd, lambda: sys.exit(__doc__))()

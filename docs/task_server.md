@@ -75,3 +75,15 @@ ELF changes, `main` is reset to where it was. Accepted work isn't pushed; push w
 A rejected submission sends its task back to the queue with the review notes attached, and the next
 agent to claim it sees them. Tasks given up with `giveup` stay `stuck` until you look at them; their notes
 are in `show` and in the task history.
+
+## Manager work outside the queue
+
+The project manager (a person, or the main Claude session) may decompile, rename and merge directly
+without going through the queue. The system stays in sync:
+
+- The pre-commit hook runs `server.py sync` when `state.db` exists, so a function that gains C++ in a
+  direct commit is marked done. If a function you're working on is claimed by an agent, release it first
+  or tell the agent.
+- `server.py reopen ID [note]` puts a stuck, skipped or done task back in the queue; `server.py note ID text`
+  adds a note an agent will see when it claims the task.
+- After adding new file splits (new `cpp` segments), run `server.py sync` so their functions are queued.
