@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 613 | 1.18% |
+| Matching | 614 | 1.18% |
 | Partial | 18 | 0.03% |
-| Not started | 51,504 | 98.79% |
+| Not started | 51,503 | 98.79% |
 | **Total** | **52,135** | |
 
-Code matched: 38,896 of 3,868,612 bytes (1.01%).
+Code matched: 38,904 of 3,868,612 bytes (1.01%).
 
 ## Per-file summary
 
@@ -431,6 +431,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 1 | 0 | 93 | 94 |
 | `main/sectionman` | 1 | 0 | 70 | 71 |
 | `movie/movieplayer` | 1 | 0 | 29 | 30 |
+| `object/rollermodifier` | 1 | 0 | 11 | 12 |
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `path/pathsys` | 1 | 0 | 27 | 28 |
 | `render/graphicsman` | 1 | 0 | 48 | 49 |
@@ -5893,7 +5894,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/rollermodifier`
 
-0 matching, 0 partial, 12 not started (12 total)
+1 matching, 0 partial, 11 not started (12 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRollerModifier::shouldRebound` | Matching | 100.00% | 8 |
 
 ### `object/skybox`
 
