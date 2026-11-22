@@ -30,6 +30,11 @@ public:
         return textExtent(Scale.x, Scale.y, str, rect, shadow);
     }
     float getMaxCharHeight() const { return MaxCharHeight * BaseScale.y; }
+    void setScale(const t2Vector& scale)
+    {
+        Scale.x = BaseScale.x * scale.x;
+        Scale.y = BaseScale.y * scale.y;
+    }
 
     /* 0x00 */ int NumGlyphs;
     /* 0x04 */ tGlyph* Glyphs;

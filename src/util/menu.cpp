@@ -4,6 +4,7 @@
 #include "eamath.h"
 #include "argb.h"
 #include "render/font.h"
+#include "vector.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -216,6 +217,14 @@ bool cMenuSys::getRightShift()
 #endif
 
 INCLUDE_ASM("util/menu", render__8cMenuSys);
+#ifdef SKIP_ASM
+// Draws the menu on top of the stack, at 85% of the font's size.
+void cMenuSys::render()
+{
+    Font->setScale(t2Vector(0.85f, 0.85f));
+    MenuStack[MenuDepth - 1]->render();
+}
+#endif
 
 INCLUDE_ASM("util/menu", pushMenu__8cMenuSysP5cMenu);
 #ifdef SKIP_ASM
@@ -357,6 +366,22 @@ void cEnumMenuItem::setEnumTagsNullTerm(const tCFMEnumTag* tags)
 INCLUDE_ASM("util/menu", input__13cEnumMenuItem);
 
 INCLUDE_ASM("util/menu", preRender__13cEnumMenuItem);
+#ifdef SKIP_ASM
+// As wide as the widest tag text (or the invalid-value text).
+tRect cEnumMenuItem::preRender()
+{
+    tRect widest;
+    widest = textPreRender(Caption, 0, "-- Invalid --");
+
+    for (int i = 0; i < NumTags; i++) {
+        tRect rect = textPreRender(Caption, 0, Tags[i].Text);
+        if (rect.W > widest.W) {
+            widest = rect;
+        }
+    }
+    return widest;
+}
+#endif
 
 INCLUDE_ASM("util/menu", render__13cEnumMenuItemRC5tRect);
 #ifdef SKIP_ASM
@@ -1407,6 +1432,23 @@ INCLUDE_ASM("util/menu", preRender__15cExpandMenuItem);
 INCLUDE_ASM("util/menu", render__15cExpandMenuItemRC5tRect);
 
 INCLUDE_ASM("util/menu", gainFocus__15cExpandMenuItem12tMIGainFocus);
+#ifdef SKIP_ASM
+// Entering from above focuses the first item of the list, from below the last.
+void cExpandMenuItem::gainFocus(tMIGainFocus from)
+{
+    cMenuItem::gainFocus(from);
+
+    switch (from) {
+    case MIGF_FromAbove:
+        ExpandMenu.setFocus(0);
+        break;
+    case MIGF_FromBelow:
+        ExpandMenu.setFocus(-1);
+        break;
+    }
+    ExpandMenu.onGainFocus(Menu->MenuSys);
+}
+#endif
 
 INCLUDE_ASM("util/menu", loseFocus__15cExpandMenuItem);
 #ifdef SKIP_ASM
@@ -1435,6 +1477,16 @@ int cRGBTitleMenuItem::canHaveFocus()
 #endif
 
 INCLUDE_ASM("util/menu", preRender__17cRGBTitleMenuItem);
+#ifdef SKIP_ASM
+// Room for the colour swatch next to the caption.
+tRect cRGBTitleMenuItem::preRender()
+{
+    tRect rect = textPreRender(Caption, 0, 0);
+    rect.W += 36.0f;
+    rect.H = EA::Math::fMax(rect.H, 29.0f);
+    return rect;
+}
+#endif
 
 INCLUDE_ASM("util/menu", render__17cRGBTitleMenuItemRC5tRect);
 
@@ -1466,8 +1518,26 @@ int cVectorTitleMenuItem::canHaveFocus()
 #endif
 
 INCLUDE_ASM("util/menu", preRender__20cVectorTitleMenuItem);
+#ifdef SKIP_ASM
+tRect cVectorTitleMenuItem::preRender()
+{
+    char text[128];
+
+    sprintf(text, "%.2f, %.2f, %.2f", Vector->x, Vector->y, Vector->z);
+    return textPreRender(Caption, 0, text);
+}
+#endif
 
 INCLUDE_ASM("util/menu", render__20cVectorTitleMenuItemRC5tRect);
+#ifdef SKIP_ASM
+void cVectorTitleMenuItem::render(const tRect& rect)
+{
+    char text[128];
+
+    sprintf(text, "%.2f, %.2f, %.2f", Vector->x, Vector->y, Vector->z);
+    textRender(rect, Caption, 0, text);
+}
+#endif
 
 INCLUDE_ASM("util/menu", __15cVectorMenuItemiP8t3VectorffPCc);
 

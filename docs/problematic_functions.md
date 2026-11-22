@@ -26,6 +26,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | input/inputparse | `parseTerm__15cInputMapParser` | 97.83% | equivalent | Which register carries node-type constants and the return value at the node-building returns |
 | util/menu | `input__14cFloatMenuItem` | 99.03% | equivalent | FPU registers only: the 50.0 and 1.0 constants (fMax operand) are numbered the other way round |
 | util/menu | `input__14cAngleMenuItem` | 97.83% | equivalent | FPU register numbering in the step/clamp block; same family as cFloatMenuItem::input |
+| util/menu | `preRender__17cRGBTitleMenuItem` | 93.06% | equivalent | `fMax` operand registers swapped (retail puts the constant 29.0 in the lower register); see "fMax register order" below |
 
 <!--
 Template for the details section of an entry:
@@ -133,3 +134,16 @@ Template for the details section of an entry:
 - **Tried:** step as a statement, folded into the expression, a `range` local, a `value` local; no change.
 - **Ideas:** same as cFloatMenuItem::input. cColorMenuItem::input matched once the channel value was loaded into
   a local and then added to (`value = channel; value += stick * step;`).
+
+## fMax register order (cFloatMenuItem::input, cAngleMenuItem::input, cRGBTitleMenuItem::preRender)
+
+All three differ only in FPU register numbering around an `EA::Math::fMax(value, constant)`: retail
+gives the constant the lower-numbered register. Things that made no difference for any of them:
+
+- `fMax` defined with a `"0"` tie, early clobber, `volatile`, in-place output, by-reference arguments, or
+  with its asm inputs listed in the other order;
+- the clamp written as `if`, a ternary or a `MAX` macro (all of these are longer: only `max.s` from the
+  inline asm matches the instruction count);
+- statement order, temporaries, and naming the constant.
+
+If one of them is solved, the same fix probably applies to the others.
