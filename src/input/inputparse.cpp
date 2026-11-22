@@ -122,7 +122,29 @@ int cInputMapParser::lookupButtonName(const char* name)
 }
 #endif
 
-INCLUDE_ASM("input/inputparse", cInputMapParser_lookupModifierName);
+INCLUDE_ASM("input/inputparse", lookupModifierName__15cInputMapParserPCc);
+#ifdef SKIP_ASM
+// Returns kButtonModifier_Num for an unknown name.
+eButtonModifiers cInputMapParser::lookupModifierName(const char* name)
+{
+    if (!strcasecmp(name, "value")) {
+        return kButtonModifier_Value;
+    }
+    if (!strcasecmp(name, "held")) {
+        return kButtonModifier_Held;
+    }
+    if (!strcasecmp(name, "pressed")) {
+        return kButtonModifier_Pressed;
+    }
+    if (!strcasecmp(name, "released")) {
+        return kButtonModifier_Released;
+    }
+    if (!strcasecmp(name, "repeat")) {
+        return kButtonModifier_Repeat;
+    }
+    return kButtonModifier_Num;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", cInputMapParser_lookupConfigName);
 

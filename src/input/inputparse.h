@@ -5,6 +5,17 @@
 
 struct tInputOpCode;
 
+// How a button is read: its analogue value, held, just pressed, just released or auto-repeat.
+enum eButtonModifiers {
+    kButtonModifier_Value = 0,
+    kButtonModifier_Held = 1,
+    kButtonModifier_Pressed = 2,
+    kButtonModifier_Released = 3,
+    kButtonModifier_Repeat = 4,
+    kButtonModifier_Default = 5,
+    kButtonModifier_Num = 6,
+};
+
 // Compiles the text input-map files (button/axis expressions assigned to input states) into op codes.
 // Layout from the SSX On Tour (PSP) debug info. bool is 4 bytes on PS2 (1 on PSP), so from ErrorFlag
 // on every member is 4 bytes further on than in the PSP build.
@@ -124,6 +135,7 @@ public:
     tParseNode* parseProduct();
     tParseNode* parseTerm();
     int lookupButtonName(const char* name);
+    eButtonModifiers lookupModifierName(const char* name);
 
     /* 0x00000 */ const char* File;
     /* 0x00004 */ int FileLength;

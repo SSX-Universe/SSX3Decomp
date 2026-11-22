@@ -11,12 +11,12 @@ Snapshot as of 2026-11-22.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 571 | 1.10% |
+| Matching | 572 | 1.10% |
 | Partial | 13 | 0.02% |
-| Not started | 51,551 | 98.88% |
+| Not started | 51,550 | 98.88% |
 | **Total** | **52,135** | |
 
-Code matched: 18,208 of 3,863,492 bytes (0.47%).
+Code matched: 18,384 of 3,863,492 bytes (0.48%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 96 | 3 | 43 | 142 |
-| `input/inputparse` | 13 | 3 | 145 | 161 |
+| `input/inputparse` | 14 | 3 | 144 | 161 |
 | `wscript/wscriptman` | 13 | 0 | 32 | 45 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
 | `replay/frame` | 5 | 0 | 37 | 42 |
@@ -5774,7 +5774,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/inputparse`
 
-13 matching, 3 partial, 145 not started (161 total)
+14 matching, 3 partial, 144 not started (161 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5785,6 +5785,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputPreProcessor::skipToEOL(cInputPreProcessor::tInputSource &)` | Matching | 100.00% | 112 |
 | `cInputMapParser::freeParseNode(cInputMapParser::tParseNode *)` | Matching | 99.77% | 176 |
 | `cInputMapParser::parseOr` | Matching | 98.98% | 392 |
+| `cInputMapParser::lookupModifierName(char const *)` | Matching | 98.86% | 176 |
 | `cInputMapParser::parseProduct` | Partial | 97.39% | 368 |
 | `cInputMapParser::parseSum` | Partial | 97.33% | 360 |
 | `cInputMapParser::lookupIdentifierName(char const *)` | Matching | 97.22% | 144 |
