@@ -55,7 +55,8 @@ def lint(sub):
                 (r'extern\s+"C"', 'extern "C" (only for real C library code)'),
                 (r"\bnullptr\b", "nullptr (this compiler predates C++11; use 0)"),
                 (r"\bgoto\b", "goto"),
-                (r"\(\s*\*\s*\(\s*\w+\s*\*\s*\)\s*\(\s*\(\s*\w+\s*\)", "raw pointer arithmetic on offsets"),
+                (r"\(\s*\*\s*\(\s*\w+\s*\*\s*\)\s*\(\s*\(\s*\w+\s*\)|\*\s*\(\s*\w+\s*\*\s*\)\s*\("
+                 r"|\(\s*(char|u8|unsigned char)\s*\*\s*\)\s*\w+\s*\+", "raw pointer arithmetic on offsets"),
                 (r"\b(unk|field)_[0-9a-fA-F]+\b", "placeholder member names (unk_XX / field_XX)"),
                 (r"\t", "tab indentation (use 4 spaces)")]
     for regex, what in patterns:
