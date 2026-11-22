@@ -1,5 +1,6 @@
 #include "common.h"
 #include "input/inputparse.h"
+#include "input/inputpad.h"
 #include "eamath.h"
 #include <stdio.h>
 #include <string.h>
@@ -1046,6 +1047,26 @@ float& cInputExec::getTempReg(int reg)
 #endif
 
 INCLUDE_ASM("input/inputparse", getButton__10cInputExeci16eButtonModifiers);
+#ifdef SKIP_ASM
+float cInputExec::getButton(int button, eButtonModifiers modifier)
+{
+    switch (modifier) {
+    case kButtonModifier_Value:
+        return Pad->getButtonValue(button);
+    case kButtonModifier_Held:
+        return Pad->isButtonHeld(button);
+    case kButtonModifier_Pressed:
+        return Pad->isButtonPressed(button);
+    case kButtonModifier_Released:
+        return Pad->isButtonReleased(button);
+    case kButtonModifier_Repeat:
+        return Pad->isButtonRepeated(button);
+    case kButtonModifier_Default:
+        return getButton(button, DefaultButtonModifier);
+    }
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", getConfig__10cInputExeci);
 #ifdef SKIP_ASM
