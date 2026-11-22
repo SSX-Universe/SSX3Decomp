@@ -25,13 +25,15 @@ def rows(sym):
 
 
 GP_RAW = re.compile(r"-?0x[0-9a-fA-F]+\(gp\)")
-GP_SECTION = re.compile(r"\[\.[a-z0-9]+\](\+0x[0-9a-fA-F]+)?\(gp\)")
+# The C++ side of a $gp-relative operand: a section reference ([.lit4]+0x8(gp)) or, for a named small-data
+# global such as cBXString::EmptyString, %gp_rel(symbol)(gp).
+GP_SECTION = re.compile(r"(\[\.[a-z0-9]+\](\+0x[0-9a-fA-F]+)?|%gp_rel\([^)]*\))\(gp\)")
 
 
 def _strip_syms(text):
-    text = re.sub(r"%(hi|lo|gp_rel)\([^)]*\)", r"%\1(sym)", text)
-    # $gp-relative operands: retail shows a raw offset, the C++ a section reference.
+    # $gp-relative operands: retail shows a raw offset, the C++ a section reference or %gp_rel(symbol).
     text = GP_SECTION.sub("gpsym(gp)", text)
+    text = re.sub(r"%(hi|lo|gp_rel)\([^)]*\)", r"%\1(sym)", text)
     return GP_RAW.sub("gpsym(gp)", text)
 
 

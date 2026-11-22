@@ -11,12 +11,12 @@ Snapshot as of 2026-11-22.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 600 | 1.15% |
+| Matching | 603 | 1.16% |
 | Partial | 18 | 0.03% |
-| Not started | 51,517 | 98.81% |
+| Not started | 51,514 | 98.81% |
 | **Total** | **52,135** | |
 
-Code matched: 36,240 of 3,863,492 bytes (0.94%).
+Code matched: 37,048 of 3,863,492 bytes (0.96%).
 
 ## Per-file summary
 
@@ -24,7 +24,7 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
-| `util/menu` | 99 | 5 | 38 | 142 |
+| `util/menu` | 102 | 5 | 35 | 142 |
 | `input/inputparse` | 37 | 6 | 120 | 163 |
 | `wscript/wscriptman` | 13 | 0 | 32 | 45 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
@@ -6165,7 +6165,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/menu`
 
-99 matching, 5 partial, 38 not started (142 total)
+102 matching, 5 partial, 35 not started (142 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6222,8 +6222,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cIntMenuItem::preRender` | Matching | 99.29% | 56 |
 | `cFloatMenuItem::preRender` | Matching | 99.29% | 56 |
 | `cAngleMenuItem::preRender` | Matching | 99.29% | 56 |
+| `prettyFloat(float)` | Matching | 99.16% | 296 |
 | `cFloatMenuItem::input` | Partial | 99.03% | 512 |
 | `cCallbackMenuItem::render(tRect const &)` | Matching | 99.00% | 40 |
+| `cBoolMenuItem::preRender` | Matching | 98.53% | 272 |
+| `cExpandMenuItem::input` | Matching | 98.33% | 240 |
 | `cTextMenuItem::preRender` | Matching | 98.17% | 240 |
 | `cBoolMenuItem::input` | Matching | 98.08% | 208 |
 | `cMenu::remItem(int)` | Matching | 97.92% | 192 |

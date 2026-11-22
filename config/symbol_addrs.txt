@@ -23,7 +23,7 @@ cCrowdRender2D_constructCrowdAnim2D__FPv = 0x002DB980; //type:func
 __builtin_delete = 0x00317E50; //type:func
 
 cBXString_cBXString = 0x00268890; //type:func
-cBXString_cBXString1 = 0x00317fe8; //type:func
+__9cBXStringRC9cBXString = 0x00317fe8; //type:func
 cBXString_cBXString2 = 0x003182d8; //type:func
 cBXString_cBXString4 = 0x003184e8; //type:func
 cBXString_cBXString5 = 0x003190a8; //type:func
@@ -799,6 +799,12 @@ setBoundBox__15cSplineModifierRC9tBoundBox = 0x00361B60; //type:func
 LightningRedColour__11cScreenTint = 0x00397038; //type:func
 LightningGreenColour__11cScreenTint = 0x00397048; //type:func
 LightningBlueColour__11cScreenTint = 0x00397058; //type:func
+
+printf__9cBXStringPCce = 0x003194A8; //type:func
+_9cBXString$EmptyString = 0x004A3E90; // size:0x4
+
+setFocus__5cMenui = 0x002CBE68; //type:func
+prevFocus__5cMenu = 0x002CABE0; //type:func
 
 // Spreadsheet Auto Generation
 
@@ -2449,7 +2455,7 @@ __cmpdf2 = 0x00412500; //type:func
 __negdf2 = 0x00412740; //type:func
 __make_dp = 0x00412778; //type:func
 __unpack_f = 0x00413068; //type:func
-__extendsfdf2 = 0x00413AF8; //type:func
+fptodp = 0x00413AF8; //type:func
 matherr = 0x00415FB8; //type:func
 memset = 0x00416210; //type:func
 strncasecmp = 0x0041AB78; //type:func

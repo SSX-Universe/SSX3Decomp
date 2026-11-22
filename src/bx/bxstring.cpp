@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("bx/bxstring", cBXString_cBXString1);
+INCLUDE_ASM("bx/bxstring", __9cBXStringRC9cBXString);
 
 INCLUDE_ASM("bx/bxstring", cBXString_Realloc);
 

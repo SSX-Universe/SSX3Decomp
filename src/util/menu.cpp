@@ -50,7 +50,7 @@ void cMenu::remAllItems()
 
 INCLUDE_ASM("util/menu", func_002CBE20);
 
-INCLUDE_ASM("util/menu", func_002CBE68);
+INCLUDE_ASM("util/menu", setFocus__5cMenui);
 
 INCLUDE_ASM("util/menu", getFocus__5cMenu);
 #ifdef SKIP_ASM
@@ -281,6 +281,20 @@ tMIR cBoolMenuItem::input()
 #endif
 
 INCLUDE_ASM("util/menu", preRender__13cBoolMenuItem);
+#ifdef SKIP_ASM
+// With on/off texts the item is as wide as the wider of the two; otherwise it's just the caption.
+tRect cBoolMenuItem::preRender()
+{
+    if (OnText && OffText) {
+        tRect on;
+        tRect off;
+        on = textPreRender(Caption, 0, OnText);
+        off = textPreRender(Caption, 0, OffText);
+        return on.W > off.W ? on : off;
+    }
+    return textPreRender(0, Caption, 0);
+}
+#endif
 
 INCLUDE_ASM("util/menu", render__13cBoolMenuItemRC5tRect);
 #ifdef SKIP_ASM
@@ -1037,6 +1051,32 @@ tRect cFloatMenuItem::preRender()
 #endif
 
 INCLUDE_ASM("util/menu", prettyFloat__Ff);
+#ifdef SKIP_ASM
+// Formats value with fewer decimals the more digits it has before the point.
+cBXString prettyFloat(float value)
+{
+    int digits = (int)EA::Math::fFloor(EA::Math::fLog(value) / EA::Math::fLog(10.0f) + 4.3431621e-5f);
+    const char* format;
+
+    if (digits < 0) {
+        format = "%.4f";
+    } else if (digits <= 0) {
+        format = "%.3f";
+    } else if (digits < 2) {
+        format = "%.2f";
+    } else if (digits < 3) {
+        format = "%.1f";
+    } else if (digits < 7) {
+        format = "%.0f";
+    } else {
+        format = "%.3g";
+    }
+
+    cBXString text;
+    text.printf(format, value);
+    return text;
+}
+#endif
 
 INCLUDE_ASM("util/menu", render__14cFloatMenuItemRC5tRect);
 #ifdef SKIP_ASM
@@ -1280,6 +1320,39 @@ void cExpandMenuItem::setTitle(cMenuItem* title)
 #endif
 
 INCLUDE_ASM("util/menu", input__15cExpandMenuItem);
+#ifdef SKIP_ASM
+// Passes input to the focused item of the expanded list. Moving past either end of the list hands the
+// move back to the parent menu (the focus inside the list stays where it was).
+tMIR cExpandMenuItem::input()
+{
+    ExpandMenu.checkFocus();
+    int focus = ExpandMenu.FocusItem;
+    tMIR result = ExpandMenu.Items[focus]->input();
+
+    if (isLocked()) {
+        return result;
+    }
+
+    switch (result) {
+    case MIR_NextItem:
+        ExpandMenu.nextFocus();
+        if (focus < ExpandMenu.FocusItem) {
+            return MIR_Null;
+        }
+        ExpandMenu.setFocus(focus);
+        return MIR_NextItem;
+
+    case MIR_PrevItem:
+        ExpandMenu.prevFocus();
+        if (ExpandMenu.FocusItem < focus) {
+            return MIR_Null;
+        }
+        ExpandMenu.setFocus(focus);
+        return MIR_PrevItem;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("util/menu", onCommand__15cExpandMenuItemP9cMenuItemi);
 #ifdef SKIP_ASM
