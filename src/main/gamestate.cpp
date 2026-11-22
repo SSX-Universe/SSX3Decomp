@@ -32,6 +32,12 @@ void cGameState::loseFocus() {}
 #endif
 
 INCLUDE_ASM("main/gamestate", isPreloadComplete__10cGameState);
+#ifdef SKIP_ASM
+bool cGameState::isPreloadComplete()
+{
+    return true;
+}
+#endif
 
 INCLUDE_ASM("main/gamestate", onWidgetEvent__10cGameStateP8cUIThingUi);
 #ifdef SKIP_ASM

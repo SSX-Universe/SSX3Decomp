@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 615 | 1.18% |
+| Matching | 632 | 1.21% |
 | Partial | 18 | 0.03% |
-| Not started | 51,502 | 98.79% |
+| Not started | 51,485 | 98.75% |
 | **Total** | **52,135** | |
 
-Code matched: 38,912 of 3,868,612 bytes (1.01%).
+Code matched: 39,048 of 3,868,612 bytes (1.01%).
 
 ## Per-file summary
 
@@ -26,13 +26,14 @@ Only files with at least one Matching or Partial function are listed here; files
 |---|---|---|---|---|
 | `util/menu` | 112 | 6 | 64 | 182 |
 | `input/inputparse` | 37 | 6 | 121 | 164 |
+| `ui/uistate` | 13 | 0 | 6 | 19 |
 | `wscript/wscriptman` | 13 | 0 | 91 | 104 |
-| `main/gamestate` | 7 | 0 | 1 | 8 |
+| `main/gamestate` | 8 | 0 | 0 | 8 |
+| `object/rollermodifier` | 8 | 0 | 4 | 12 |
 | `fe/fememcard` | 6 | 0 | 83 | 89 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
 | `bxrandom` | 3 | 2 | 5 | 10 |
 | `replay/frame` | 5 | 0 | 38 | 43 |
-| `ui/uistate` | 5 | 0 | 14 | 19 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `md5` | 4 | 0 | 0 | 4 |
 | `animation/animsequencer` | 3 | 0 | 35 | 38 |
@@ -41,7 +42,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintmission` | 2 | 0 | 50 | 52 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
 | `bx/statsman` | 2 | 0 | 222 | 224 |
-| `object/rollermodifier` | 2 | 0 | 10 | 12 |
 | `world/chunkresolve` | 2 | 0 | 65 | 67 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
@@ -424,6 +424,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ai` | 1 | 0 | 59 | 60 |
 | `ai/rider` | 1 | 0 | 153 | 154 |
 | `animation/gameanimmap` | 1 | 0 | 0 | 1 |
+| `be/be` | 1 | 0 | 9 | 10 |
+| `bx/appman` | 1 | 0 | 8 | 9 |
 | `bx/dlmall` | 1 | 0 | 36 | 37 |
 | `dirtysock/tags` | 1 | 0 | 39 | 40 |
 | `fe/debugfe` | 1 | 0 | 133 | 134 |
@@ -5350,7 +5352,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/be`
 
-0 matching, 0 partial, 10 not started (10 total)
+1 matching, 0 partial, 9 not started (10 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBE::getDataSize` | Matching | 100.00% | 8 |
 
 ### `be/bedbbolt`
 
@@ -5408,7 +5414,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/appman`
 
-0 matching, 0 partial, 9 not started (9 total)
+1 matching, 0 partial, 8 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAppMan::setNextModule(cAppModule *)` | Matching | 100.00% | 8 |
 
 ### `bx/bigfile`
 
@@ -5765,7 +5775,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamestate`
 
-7 matching, 0 partial, 1 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5775,6 +5785,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00243CC8()` | Matching | 100.00% | 8 |
 | `func_00243CD0()` | Matching | 100.00% | 8 |
 | `cGameState::loseFocus` | Matching | 100.00% | 8 |
+| `cGameState::isPreloadComplete` | Matching | 100.00% | 8 |
 | `cGameState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
 
 ### `main/inputsync`
@@ -5894,12 +5905,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/rollermodifier`
 
-2 matching, 0 partial, 10 not started (12 total)
+8 matching, 0 partial, 4 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRollerModifier::shouldRebound` | Matching | 100.00% | 8 |
+| `cRollerModifier::runCollide(int)` | Matching | 100.00% | 8 |
 | `cRollerModifier::getBoundBox(void) const` | Matching | 100.00% | 8 |
+| `cRollerModifier::getRadius(void) const` | Matching | 100.00% | 8 |
+| `cRollerModifier::setRadius(float)` | Matching | 100.00% | 8 |
+| `cRollerModifier::getRootTransform` | Matching | 100.00% | 8 |
+| `cRollerModifier::getRootTransform(tInstanceRecord *)` | Matching | 100.00% | 8 |
+| `cRollerModifier::getTransformType(void) const` | Matching | 100.00% | 8 |
 
 ### `object/skybox`
 
@@ -6229,15 +6246,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uistate`
 
-5 matching, 0 partial, 14 not started (19 total)
+13 matching, 0 partial, 6 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cUIState::onGainTransition(bool)` | Matching | 100.00% | 8 |
+| `cUIState::onInputBegin(cUIInput *)` | Matching | 100.00% | 8 |
+| `cUIState::onLoseTransition` | Matching | 100.00% | 8 |
 | `cUIState::onLoseFocus(cUIState *)` | Matching | 100.00% | 8 |
 | `cUIState::onPreRender2D` | Matching | 100.00% | 8 |
+| `cUIState::onScreenEvent(cUIScreen *, unsigned int)` | Matching | 100.00% | 8 |
 | `cUIState::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 8 |
 | `cUIState::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 8 |
 | `cUIState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
+| `cUIState::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 8 |
+| `cUIState::onWidgetListBox(cUIListBox *, unsigned int)` | Matching | 100.00% | 8 |
+| `cUIState::getData(int)` | Matching | 100.00% | 8 |
+| `cUIState::handleEvent(int, void *)` | Matching | 100.00% | 8 |
 
 ### `ui/uistatestack`
 

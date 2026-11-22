@@ -7,6 +7,7 @@ class cUIThing;
 
 class cGameState {
 public:
+    bool isPreloadComplete();
     void loseFocus();
     void onWidgetEvent(cUIThing *, unsigned int);
     void preloadCancel();
