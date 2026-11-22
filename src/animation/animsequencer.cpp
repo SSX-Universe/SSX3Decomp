@@ -7,7 +7,15 @@ INCLUDE_ASM("animation/animsequencer", func_00313938);
 
 INCLUDE_ASM("animation/animsequencer", func_003139A8);
 
-INCLUDE_ASM("animation/animsequencer", cAnimSequence_fadeWeight);
+INCLUDE_ASM("animation/animsequencer", fadeWeight__13cAnimSequenceff);
+#ifdef SKIP_ASM
+void cAnimSequence::fadeWeight(float target, float time)
+{
+    TargetWeight = target;
+    WeightTimer = time;
+    IsFadeOutExpire = false;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", func_00313A20);
 
