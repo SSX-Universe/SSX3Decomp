@@ -28,6 +28,16 @@ All commands run inside WSL from the repo root, with `. venv/bin/activate`.
 | `python3 scripts/check_func.py <unit> <mangled symbol>` | Rebuilds one unit and diffs one function with objdiff. It prints `MATCH`, or a side-by-side listing with the differing rows marked `!!`. |
 | `asm/nonmatchings/<unit>/<symbol>.s` | The retail assembly of a function. Splat writes it only for functions listed in a `.cpp` file's `INCLUDE_ASM` lines. |
 | `disc_psp/USRDIR/old/ssxd_dvd.map` | The PSP debug map: every function with its demangled name, address and size. |
+| `python3 scripts/proto_linkonce.py` | Matches retail functions to the **July 17 prototype's** `.gnu.linkonce` section names (inline functions emitted out of line: getters, setters, destructors) and writes `docs/proto_linkonce_matches.txt`. `--vtables <Class>` dumps a prototype class's vtable slots, naming the inline ones. |
+
+### The July 17 prototype's section names
+
+`disc_july17/SLUS_207.72` has no symbol table, but its 3,600 section headers survived. Each inline function
+that was emitted out of line has a `.gnu.linkonce.t.<mangled name>` section, and each vtable a
+`.gnu.linkonce.d._vt$<class>` section. They name PS2-only classes the PSP build doesn't have (for example
+`cPadDevice` and `cPS2PadDevice`) and give vtable slot order. `readelf -S -W disc_july17/SLUS_207.72 | grep
+<text>` searches them. The matches in `proto_linkonce_matches.txt` marked unique are already applied; the
+ambiguous ones (short functions found in several places) need the surrounding code to place.
 
 ### What the PSP build is good for
 
