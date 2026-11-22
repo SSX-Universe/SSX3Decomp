@@ -1,0 +1,15 @@
+#ifndef ARGB_H
+#define ARGB_H
+
+// A colour with float channels in 0..1. Layout from the PSP debug info; the original header's name isn't
+// known yet. Only the members used by decompiled code are declared.
+struct tARGB {
+    float& operator[](int channel) { return (&A)[channel]; }  // 0 alpha, 1 red, 2 green, 3 blue
+
+    /* 0x0 */ float A;
+    /* 0x4 */ float R;
+    /* 0x8 */ float G;
+    /* 0xC */ float B;
+};
+
+#endif /* ARGB_H */

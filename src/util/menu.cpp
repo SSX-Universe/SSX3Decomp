@@ -1,6 +1,8 @@
 #include "common.h"
 #include "util/menu.h"
 #include "input/input.h"
+#include "eamath.h"
+#include "argb.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -711,6 +713,58 @@ void cCharMenuItem::zeroValue()
 #endif
 
 INCLUDE_ASM("util/menu", input__13cCharMenuItem);
+#ifdef SKIP_ASM
+// Left/right on the stick changes the value; holding it accelerates, and the shoulder buttons slow it
+// down (both: /50, left: /20, right: /5). The fractional part is kept between frames in Fraction.
+tMIR cCharMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
+
+    if (isLocked() || result != MIR_Null) {
+        return result;
+    }
+
+    float stick = getRight() - getLeft();
+    int dir = (stick <= -0.1f || stick >= 0.1f) ? (stick < 0.0f ? -1 : 1) : 0;
+
+    if (dir == AccelDir) {
+        AccelCount++;
+    } else {
+        AccelCount = 0;
+        AccelDir = dir;
+        Fraction = dir;
+    }
+
+    if (dir != 0) {
+        // The PSP build divides by the frame rate here; on PS2 it's the constant 60, which folds to 288.
+        float delta = stick * 0.1f;
+        delta *= AccelCount * AccelCount / 288;
+
+        float divisor = 1.0f;
+        if (getLeftShift() && getRightShift()) {
+            divisor = 50.0f;
+        } else if (getLeftShift()) {
+            divisor = 20.0f;
+        } else if (getRightShift()) {
+            divisor = 5.0f;
+        }
+        delta /= divisor;
+        Fraction += delta;
+
+        int value = (int)EA::Math::fFloor(*Value + Fraction);
+        if (value < Min) {
+            value = Min;
+        }
+        if (value > Max) {
+            value = Max;
+        }
+        Fraction += *Value - value;
+        *Value = value;
+        getMenu().onChange(this);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("util/menu", preRender__13cCharMenuItem);
 #ifdef SKIP_ASM
@@ -806,6 +860,58 @@ void cIntMenuItem::zeroValue()
 #endif
 
 INCLUDE_ASM("util/menu", input__12cIntMenuItem);
+#ifdef SKIP_ASM
+// Left/right on the stick changes the value; holding it accelerates, and the shoulder buttons slow it
+// down (both: /50, left: /20, right: /5). The fractional part is kept between frames in Fraction.
+tMIR cIntMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
+
+    if (isLocked() || result != MIR_Null) {
+        return result;
+    }
+
+    float stick = getRight() - getLeft();
+    int dir = (stick <= -0.1f || stick >= 0.1f) ? (stick < 0.0f ? -1 : 1) : 0;
+
+    if (dir == AccelDir) {
+        AccelCount++;
+    } else {
+        AccelCount = 0;
+        AccelDir = dir;
+        Fraction = dir;
+    }
+
+    if (dir != 0) {
+        // The PSP build divides by the frame rate here; on PS2 it's the constant 60, which folds to 288.
+        float delta = stick * 0.1f;
+        delta *= AccelCount * AccelCount / 288;
+
+        float divisor = 1.0f;
+        if (getLeftShift() && getRightShift()) {
+            divisor = 50.0f;
+        } else if (getLeftShift()) {
+            divisor = 20.0f;
+        } else if (getRightShift()) {
+            divisor = 5.0f;
+        }
+        delta /= divisor;
+        Fraction += delta;
+
+        int value = (int)EA::Math::fFloor(*Value + Fraction);
+        if (value < Min) {
+            value = Min;
+        }
+        if (value > Max) {
+            value = Max;
+        }
+        Fraction += *Value - value;
+        *Value = value;
+        getMenu().onChange(this);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("util/menu", preRender__12cIntMenuItem);
 #ifdef SKIP_ASM
@@ -857,6 +963,58 @@ cFloatMenuItem::cFloatMenuItem(int id, float* value, float min, float max, const
 #endif
 
 INCLUDE_ASM("util/menu", input__14cFloatMenuItem);
+#ifdef SKIP_ASM
+// Like cIntMenuItem::input, but the step is a fraction of the Min..Max range and the edit happens on the
+// displayed value (Value * ValueScale + ValueOffset).
+tMIR cFloatMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
+
+    if (isLocked() || result != MIR_Null) {
+        return result;
+    }
+
+    float stick = getRight() - getLeft();
+    int dir = (stick <= -0.1f || stick >= 0.1f) ? (stick < 0.0f ? -1 : 1) : 0;
+
+    if (dir == AccelDir) {
+        AccelCount++;
+    } else {
+        AccelCount = 0;
+        AccelDir = dir;
+    }
+
+    if (dir != 0) {
+        float divisor = 1.0f;
+        if (getLeftShift() && getRightShift()) {
+            divisor = 50.0f;
+        } else if (getLeftShift()) {
+            divisor = 20.0f;
+        } else if (getRightShift()) {
+            divisor = 5.0f;
+        }
+
+        // The PSP build divides by the frame rate twice here (/ fps * 50 / fps / 200); at 60 fps that's this.
+        float accel = EA::Math::fMax(AccelCount * AccelCount * 50.0f / divisor * (50.0f / (60.0f * 60.0f * 200.0f)),
+                                     1.0f);
+        float step = 0.00005f;
+        step *= accel;
+        step /= divisor;
+
+        float value = ValueScale * *Value + ValueOffset;
+        value += stick * step * (Max - Min);
+        if (value < Min) {
+            value = Min;
+        }
+        if (value > Max) {
+            value = Max;
+        }
+        *Value = (value - ValueOffset) / ValueScale;
+        getMenu().onChange(this);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("util/menu", zeroValue__14cFloatMenuItem);
 #ifdef SKIP_ASM
@@ -903,6 +1061,41 @@ cAngleMenuItem::cAngleMenuItem(int id, float* value, float min, float max, const
 #endif
 
 INCLUDE_ASM("util/menu", input__14cAngleMenuItem);
+#ifdef SKIP_ASM
+// Left/right on the stick changes the angle by a fraction of the Min..Max range, accelerating while held.
+tMIR cAngleMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
+
+    if (isLocked() || result != MIR_Null) {
+        return result;
+    }
+
+    float stick = getRight() - getLeft();
+    int dir = (stick <= -0.1f || stick >= 0.1f) ? (stick < 0.0f ? -1 : 1) : 0;
+
+    if (dir == AccelDir) {
+        AccelCount++;
+    } else {
+        AccelCount = 0;
+        AccelDir = dir;
+    }
+
+    if (dir != 0) {
+        float accel = EA::Math::fMax(AccelCount * AccelCount * (50.0f * 50.0f / (60.0f * 60.0f * 200.0f)), 1.0f);
+        float step = accel * 0.00005f;
+        *Value += stick * step * (Max - Min);
+        if (*Value < Min) {
+            *Value = Min;
+        }
+        if (*Value > Max) {
+            *Value = Max;
+        }
+        getMenu().onChange(this);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("util/menu", preRender__14cAngleMenuItem);
 #ifdef SKIP_ASM
@@ -953,6 +1146,45 @@ INCLUDE_ASM("util/menu", func_002CE910);
 INCLUDE_ASM("util/menu", cColorMenuItem__cColorMenuItem);
 
 INCLUDE_ASM("util/menu", input__14cColorMenuItem);
+#ifdef SKIP_ASM
+// Left/right on the stick changes the selected channel (clamped to 0..1), accelerating while held.
+tMIR cColorMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
+
+    if (isLocked() || result != MIR_Null) {
+        return result;
+    }
+
+    float stick = getRight() - getLeft();
+    int dir = (stick <= -0.1f || stick >= 0.1f) ? (stick < 0.0f ? -1 : 1) : 0;
+
+    if (dir == AccelDir) {
+        AccelCount++;
+    } else {
+        AccelCount = 0;
+        AccelDir = dir;
+    }
+
+    if (dir != 0) {
+        float step = 0.000390625f;
+        int accel = AccelCount * AccelCount / 288;  // see cIntMenuItem::input
+        step *= (accel < 1) ? 1 : accel;
+
+        float value = (*Color)[Adjust];
+        value += stick * step;
+        if (value < 0.0f) {
+            value = 0.0f;
+        }
+        if (value > 1.0f) {
+            value = 1.0f;
+        }
+        (*Color)[Adjust] = value;
+        getMenu().onChange(this);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("util/menu", preRender__14cColorMenuItem);
 

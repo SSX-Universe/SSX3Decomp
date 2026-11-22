@@ -11,12 +11,12 @@ Snapshot as of 2026-11-22.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 596 | 1.14% |
-| Partial | 16 | 0.03% |
-| Not started | 51,523 | 98.83% |
+| Matching | 600 | 1.15% |
+| Partial | 18 | 0.03% |
+| Not started | 51,517 | 98.81% |
 | **Total** | **52,135** | |
 
-Code matched: 34,776 of 3,863,492 bytes (0.90%).
+Code matched: 36,240 of 3,863,492 bytes (0.94%).
 
 ## Per-file summary
 
@@ -24,7 +24,7 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
-| `util/menu` | 96 | 3 | 43 | 142 |
+| `util/menu` | 99 | 5 | 38 | 142 |
 | `input/inputparse` | 37 | 6 | 120 | 163 |
 | `wscript/wscriptman` | 13 | 0 | 32 | 45 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
@@ -461,6 +461,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0042E318` | 1 | 0 | 0 | 1 |
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
 | `dirtysock/tags` | 1 | 0 | 39 | 40 |
+| `fe/debugfe` | 1 | 0 | 38 | 39 |
 | `replay/frameptr` | 1 | 0 | 9 | 10 |
 | `scripter/ssxscriptengine` | 1 | 0 | 84 | 85 |
 | `sound/ssxAudio` | 1 | 0 | 96 | 97 |
@@ -5712,7 +5713,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-0 matching, 0 partial, 39 not started (39 total)
+1 matching, 0 partial, 38 not started (39 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBackgroundMan::cBackgroundMan(void)` | Matching | 100.00% | 24 |
 
 ### `fe/fepopup`
 
@@ -6160,7 +6165,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/menu`
 
-96 matching, 3 partial, 43 not started (142 total)
+99 matching, 5 partial, 38 not started (142 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6195,6 +6200,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cExpandMenuItem::onChange(cMenuItem *)` | Matching | 100.00% | 48 |
 | `cRGBTitleMenuItem::canHaveFocus` | Matching | 100.00% | 8 |
 | `cVectorTitleMenuItem::canHaveFocus` | Matching | 100.00% | 8 |
+| `cCharMenuItem::input` | Matching | 99.98% | 536 |
+| `cIntMenuItem::input` | Matching | 99.98% | 536 |
+| `cColorMenuItem::input` | Matching | 99.97% | 368 |
 | `cCharMenuItem::cCharMenuItem(int, char *, char, char, char const *)` | Matching | 99.71% | 136 |
 | `cIntMenuItem::cIntMenuItem(int, int *, int, int, char const *)` | Matching | 99.69% | 128 |
 | `cFloatMenuItem::cFloatMenuItem(void)` | Matching | 99.58% | 96 |
@@ -6214,10 +6222,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cIntMenuItem::preRender` | Matching | 99.29% | 56 |
 | `cFloatMenuItem::preRender` | Matching | 99.29% | 56 |
 | `cAngleMenuItem::preRender` | Matching | 99.29% | 56 |
+| `cFloatMenuItem::input` | Partial | 99.03% | 512 |
 | `cCallbackMenuItem::render(tRect const &)` | Matching | 99.00% | 40 |
 | `cTextMenuItem::preRender` | Matching | 98.17% | 240 |
 | `cBoolMenuItem::input` | Matching | 98.08% | 208 |
 | `cMenu::remItem(int)` | Matching | 97.92% | 192 |
+| `cAngleMenuItem::input` | Partial | 97.83% | 376 |
 | `cCommandMenuItem::input` | Matching | 97.06% | 136 |
 | `cFloatMenuItem::cFloatMenuItem(int, float *, float, float, char const *)` | Matching | 96.94% | 144 |
 | `cExpandMenuItem::setTitle(cMenuItem *)` | Matching | 96.88% | 128 |

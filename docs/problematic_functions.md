@@ -24,6 +24,8 @@ Add new entries at the bottom of the table, and put details in a section below i
 | input/inputparse | `parseProduct__15cInputMapParser` | 97.39% | equivalent | Same new-node copy difference as parseSum |
 | input/inputparse | `parseBinaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType` | 95.17% | equivalent | min/max results: retail branches to a shared store, the compiled code stores in each case |
 | input/inputparse | `parseTerm__15cInputMapParser` | 97.83% | equivalent | Which register carries node-type constants and the return value at the node-building returns |
+| util/menu | `input__14cFloatMenuItem` | 99.03% | equivalent | FPU registers only: the 50.0 and 1.0 constants (fMax operand) are numbered the other way round |
+| util/menu | `input__14cAngleMenuItem` | 97.83% | equivalent | FPU register numbering in the step/clamp block; same family as cFloatMenuItem::input |
 
 <!--
 Template for the details section of an entry:
@@ -112,3 +114,22 @@ Template for the details section of an entry:
 - **Differs:** at the returns that build a node, retail puts the node-type constant in v0 and copies the node
   into v0 separately; the compiled code uses v1 for the constant. One extra `nop` at the loop head.
 - **Tried:** a single `return node` after the switch with `break`s (worse, 90.7%).
+
+## util/menu: input__14cFloatMenuItem
+
+- **Best:** 99.03% (`scripts/check_func.py util/menu input__14cFloatMenuItem`)
+- **Differs:** only which FPU registers hold the 50.0 constant, the 1/14400 literal and the 1.0 passed to
+  `fMax`; every instruction is otherwise the same.
+- **Tried:** accel as one expression, split into statements, fMax on a separate line, a named 1.0 variable,
+  folding the accel into `step`, `stick * step` vs `step * stick` (fixed one row), and four `fMax`
+  definitions in `eamath.h` (`"0"` tie, early clobber, `volatile`, in place); none moved it.
+- **Ideas:** the original may have used a different helper than `EA::Math::fMax` (the PSP build computes the
+  clamp as a ternary that repeats the expression, like a `MAX` macro).
+
+## util/menu: input__14cAngleMenuItem
+
+- **Best:** 97.83%
+- **Differs:** FPU register numbering from the `fMax` to the store of `*Value`.
+- **Tried:** step as a statement, folded into the expression, a `range` local, a `value` local; no change.
+- **Ideas:** same as cFloatMenuItem::input. cColorMenuItem::input matched once the channel value was loaded into
+  a local and then added to (`value = channel; value += stick * step;`).
