@@ -9,7 +9,7 @@
         "   .set noat\n"                                                \
         "   .set noreorder\n"                                           \
         "   .globl\t" #NAME "\n"                                        \
-        "   .ent\t" #NAME "\n" #NAME ":\n"                              \
+        "   .ent\t" #NAME "\n"                                          \
         "   .include \"asm/nonmatchings/" FOLDER "/" #NAME ".s\"\n"     \
         "   .set reorder\n"                                             \
         "   .set at\n"                                                  \
