@@ -23,6 +23,7 @@ RETAIL = os.path.join(ROOT, "disc", "SLUS_207.72")
 SYMS = os.path.join(ROOT, "config", "symbol_addrs.txt")
 OUT = os.path.join(ROOT, "docs", "proto_linkonce_matches.txt")
 MIN_WORDS = 4  # shorter functions are too generic to place
+RCMP_START = 0x0042E000  # retail address of the RCMP library code (linkonce order not reversed there)
 
 
 def sections(data):
@@ -126,6 +127,10 @@ def main():
 
     # prototype fingerprints -> names
     by_fp = defaultdict(set)
+    proto_addr = {}
+    for n, a, f, s in sections(proto):
+        if n.startswith(".gnu.linkonce.t."):
+            proto_addr[n[len(".gnu.linkonce.t."):]] = a
     for n, a, f, s in sections(proto):
         if n.startswith(".gnu.linkonce.t.") and s >= MIN_WORDS * 4:
             words = read_words(proto, f, s)
@@ -148,7 +153,7 @@ def main():
                 hits[head].append((vaddr + i * 4, words, i))
 
     names = load_names()
-    unique, ambiguous, agree, disagree = [], [], 0, []
+    unique, ordered, ambiguous, agree, disagree = [], [], [], 0, []
     for fp, pnames in by_fp.items():
         found = []
         for addr, words, i in hits.get(fp[:MIN_WORDS], []):
@@ -169,6 +174,22 @@ def main():
                 unique.append((addr, cur or "(no entry)", pname, len(fp)))
             else:
                 ambiguous.append((pname + "  [not at a function start]", len(fp), [f"{addr:08X}"], 1))
+        elif (1 < len(found) == len(pnames) <= 6 and max(found) - min(found) < 0x400
+              and max(proto_addr[p] for p in pnames) - min(proto_addr[p] for p in pnames) < 0x400
+              and all(starts_function(retail, a) for a in found)):
+            # Same code emitted for several nearby functions in both builds: pair them up by position. The
+            # prototype lays linkonce sections out in reverse (325 of 350 neighbouring known pairs), so the
+            # lowest retail address goes with the highest prototype address. The exceptions are all in the
+            # separately built RCMP library at the end of .text, which keeps the same order.
+            sign = 1 if min(found) >= RCMP_START else -1
+            for addr, pname in zip(sorted(found), sorted(pnames, key=lambda p: sign * proto_addr[p])):
+                cur = names.get(addr, "")
+                if cur == pname:
+                    agree += 1
+                elif cur and not re.match(r"(func|FUN)_[0-9A-Fa-f]{8}", cur):
+                    disagree.append((addr, cur, pname))
+                else:
+                    ordered.append((addr, cur or "(no entry)", pname, len(fp)))
         else:
             ambiguous.append((label, len(fp), [f"{a:08X}" for a in found[:8]], len(found)))
 
@@ -178,6 +199,9 @@ def main():
                  f"conflicting with an existing name: {len(disagree)}; ambiguous: {len(ambiguous)}\n\n")
         fh.write("## Unique matches (address, current name, prototype name, instructions)\n")
         for addr, cur, pname, n in sorted(unique):
+            fh.write(f"0x{addr:08X}  {cur:<40}  {pname}  ({n})\n")
+        fh.write("\n## Matched by order (identical code at n nearby places for n names; paired in reverse prototype order)\n")
+        for addr, cur, pname, n in sorted(ordered):
             fh.write(f"0x{addr:08X}  {cur:<40}  {pname}  ({n})\n")
         fh.write("\n## Conflicts with an existing name (check by hand)\n")
         for addr, cur, pname in sorted(disagree):

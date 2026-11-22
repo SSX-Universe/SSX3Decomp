@@ -769,6 +769,37 @@ getPosition__C8cUIThingR8t3Vector = 0x003A4C08; //type:func
 setPosition__8cUIThingRC8t3Vector = 0x003A4C28; //type:func
 isVisible__C9cUIScreen = 0x003A5D38; //type:func
 
+// Inline functions named from the July 17 prototype's .gnu.linkonce sections, paired by order (scripts/proto_linkonce.py)
+__15cBEPreRaceState = 0x0015C858; //type:func
+__12cBERaceState = 0x0015C898; //type:func
+__16cBEPostRaceState = 0x0015C8D8; //type:func
+__16cCTVolumeEllipse = 0x001764E8; //type:func
+__12cCTVolumeBox = 0x00176570; //type:func
+__18cCTBoundObjEllipse = 0x00176600; //type:func
+__14cCTBoundObjBox = 0x00176688; //type:func
+purge__19cCTActionBoundedCam = 0x00176840; //type:func
+purge__15cCTActionSpline = 0x00176868; //type:func
+onCommand__t18AccountDetailsMenu1ZQ217cDebugLobbyScreen8OnCreateP9cMenuItemi = 0x001DBC38; //type:func
+onCommand__t18AccountDetailsMenu1ZQ217cDebugLobbyScreen7OnLoginP9cMenuItemi = 0x001DBC68; //type:func
+getConnMan__7cRealFE = 0x001DCCD8; //type:func
+getGameConnMan__7cRealFE = 0x001DCCE8; //type:func
+_$_t18AccountDetailsMenu1ZQ217cDebugLobbyScreen7OnLogin = 0x001DCDA0; //type:func
+_$_t18AccountDetailsMenu1ZQ217cDebugLobbyScreen8OnCreate = 0x001DCE20; //type:func
+_$_12cScriptObjGS = 0x002848D8; //type:func
+_$_15cScriptObjEvent = 0x00284950; //type:func
+_$_15cScriptObjRider = 0x00284AE8; //type:func
+nextSortIndex__12cSortObjNode = 0x00360898; //type:func
+nextNoSortIndex__12cSortObjNode = 0x003608B0; //type:func
+_$_10cAnimFrame = 0x003611D8; //type:func
+_$_14cMeshAnimFrame = 0x00361290; //type:func
+_$_13cCamAnimFrame = 0x00361340; //type:func
+setBoundBox__17cPositionModifierRC9tBoundBox = 0x00361918; //type:func
+setBoundBox__18cAvaSplineModifierRC9tBoundBox = 0x00361AE0; //type:func
+setBoundBox__15cSplineModifierRC9tBoundBox = 0x00361B60; //type:func
+LightningRedColour__11cScreenTint = 0x00397038; //type:func
+LightningGreenColour__11cScreenTint = 0x00397048; //type:func
+LightningBlueColour__11cScreenTint = 0x00397058; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func
