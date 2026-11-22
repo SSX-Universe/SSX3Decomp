@@ -11,12 +11,12 @@ Snapshot as of 2026-11-22.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 587 | 1.13% |
+| Matching | 592 | 1.14% |
 | Partial | 16 | 0.03% |
-| Not started | 51,532 | 98.84% |
+| Not started | 51,527 | 98.83% |
 | **Total** | **52,135** | |
 
-Code matched: 26,768 of 3,863,492 bytes (0.69%).
+Code matched: 28,384 of 3,863,492 bytes (0.73%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 96 | 3 | 43 | 142 |
-| `input/inputparse` | 28 | 6 | 127 | 161 |
+| `input/inputparse` | 34 | 6 | 121 | 161 |
 | `wscript/wscriptman` | 13 | 0 | 32 | 45 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
 | `replay/frame` | 5 | 0 | 37 | 42 |
@@ -325,7 +325,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00320538` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00320540` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00320548` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00326A20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00327808` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
@@ -4456,11 +4455,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00326A20`
 
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00326A20()` | Matching | 100.00% | 8 |
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00327808`
 
@@ -5775,7 +5770,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/inputparse`
 
-28 matching, 6 partial, 127 not started (161 total)
+34 matching, 6 partial, 121 not started (161 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5785,12 +5780,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputMapParser::parseAnd` | Matching | 100.00% | 408 |
 | `cInputExec::getTempReg(int)` | Matching | 100.00% | 16 |
 | `cInputExec::getConfig(int)` | Matching | 100.00% | 32 |
+| `cInputPreProcessor::copyLine(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 100.00% | 440 |
 | `cInputPreProcessor::skipToEOL(cInputPreProcessor::tInputSource &)` | Matching | 100.00% | 112 |
 | `cInputMapParser::compileParseNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eButtonModifiers)` | Matching | 99.92% | 2128 |
 | `cInputExec::getButton(int, eButtonModifiers)` | Matching | 99.87% | 312 |
+| `cInputPreProcessor::loadFileSize(char const *, int *)` | Matching | 99.87% | 304 |
 | `cInputMapParser::parseCompare` | Matching | 99.86% | 552 |
+| `cInputPreProcessor::skipCComment(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 99.85% | 272 |
 | `cInputMapParser::compileBinaryNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eInputOpCodes, eButtonModifiers)` | Matching | 99.85% | 528 |
 | `cInputExec::execute(cInputPad *, tInputOpCode *)` | Matching | 99.83% | 2808 |
+| `cInputPreProcessor::skipCppComment(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 99.78% | 184 |
 | `cInputMapParser::freeParseNode(cInputMapParser::tParseNode *)` | Matching | 99.77% | 176 |
 | `cInputMapParser::parseUnaryFunc(cInputMapParser::eNodeType)` | Matching | 99.76% | 528 |
 | `cInputMapParser::parseStatement` | Matching | 99.39% | 392 |
@@ -5798,6 +5797,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputMapParser::lookupModifierName(char const *)` | Matching | 98.86% | 176 |
 | `cInputMapParser::compileUnaryNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eInputOpCodes, eButtonModifiers)` | Matching | 98.72% | 376 |
 | `cInputMapParser::parseExpression` | Matching | 98.69% | 336 |
+| `cInputPreProcessor::readFile(char const *, char const *)` | Matching | 97.96% | 216 |
+| `cInputPreProcessor::writeChar(char)` | Matching | 97.88% | 208 |
 | `cInputMapParser::parseTerm` | Partial | 97.83% | 1376 |
 | `cInputMapParser::compileStatement(char const *, tInputOpCode *, int, eButtonModifiers)` | Matching | 97.69% | 208 |
 | `cInputMapParser::parseProduct` | Partial | 97.39% | 368 |

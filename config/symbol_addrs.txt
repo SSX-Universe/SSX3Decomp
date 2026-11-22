@@ -368,7 +368,7 @@ func_00320530__Fv = 0x00320530; //type:func
 func_00320538__Fv = 0x00320538; //type:func
 func_00320540__Fv = 0x00320540; //type:func
 func_00320548__Fv = 0x00320548; //type:func
-func_00326A20__Fv = 0x00326A20; //type:func
+error__18cInputPreProcessorRQ218cInputPreProcessor12tInputSourcePCcN22 = 0x00326A20; //type:func
 func_00327808__Fv = 0x00327808; //type:func
 func_0032B460__Fv = 0x0032B460; //type:func
 func_00340A08__Fv = 0x00340A08; //type:func
@@ -696,10 +696,15 @@ execute__10cInputExecP9cInputPadP12tInputOpCode = 0x00325450; //type:func
 compileUnaryNode__15cInputMapParserPQ215cInputMapParser10tParseNodeRiP12tInputOpCodei13eInputOpCodes16eButtonModifiers = 0x003250D8; //type:func
 compileBinaryNode__15cInputMapParserPQ215cInputMapParser10tParseNodeRiP12tInputOpCodei13eInputOpCodes16eButtonModifiers = 0x00324EC8; //type:func
 
+skipCComment__18cInputPreProcessorRQ218cInputPreProcessor12tInputSourcePCcT2 = 0x003264B0; //type:func
+skipCppComment__18cInputPreProcessorRQ218cInputPreProcessor12tInputSourcePCcT2 = 0x003265C0; //type:func
+
+FILE_loadsize = 0x003E1A10; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func
-cMemMan_free = 0x00317E98; //type:func
+__builtin_vec_delete = 0x00317E98; //type:func
 systemInit = 0x0031ADB0; //type:func
 md5_process = 0x0031C350; //type:func
 iFILESYS_ExecCommand = 0x003DDFA8; //type:func
@@ -760,7 +765,7 @@ __13cNullMenuItemPCc = 0x002CD2A0; //type:func
 __14cSpaceMenuItemi = 0x002CD350; //type:func
 __12cIntMenuItemiPiiiPCc = 0x002CD8F8; //type:func
 addItem__5cMenuP9cMenuItemi = 0x002CBCC8; //type:func
-operator_new = 0x00317E30; //type:func
+__vn__FUiPCcii = 0x00317E30; //type:func
 cReplay_addCache = 0x00270070; //type:func
 cRiderAnimBase_cRiderAnimBase = 0x003118D0; //type:func
 ASYNCFILE_release = 0x003DF9D8; //type:func
@@ -1137,7 +1142,7 @@ parseExpression__15cInputMapParser = 0x00323268; //type:func
 parseTerm__15cInputMapParser = 0x00323BD8; //type:func
 parseBinaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType = 0x00324138; //type:func
 parseUnaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType = 0x00324398; //type:func
-cInputPreProcessor_readCmdLine = 0x003266E8; //type:func
+readCmdLine__18cInputPreProcessorRQ218cInputPreProcessor12tInputSourcePCcT2 = 0x003266E8; //type:func
 cAIFwdDiffCache_Init = 0x00327890; //type:func
 cWorldSphTree_cWorldSphTree = 0x003303F0; //type:func
 luno_cLunoTable_constructTable = 0x00224E50; //type:func

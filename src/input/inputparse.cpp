@@ -2,6 +2,8 @@
 #include "input/inputparse.h"
 #include "input/inputpad.h"
 #include "eamath.h"
+#include "filesys.h"
+#include "bx/memman.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -1423,10 +1425,105 @@ float cInputExec::execute(cInputPad* pad, tInputOpCode* code)
 #endif
 
 INCLUDE_ASM("input/inputparse", loadFileSize__18cInputPreProcessorPCcPi);
+#ifdef SKIP_ASM
+// Preprocesses fileName (and everything it includes) into one buffer. Returns a copy of the output and
+// stores its length in *size.
+char* cInputPreProcessor::loadFileSize(const char* fileName, int* size)
+{
+    char path[128];
+    char name[32];
+
+    OutputTop = 0;
+    OutputLen = 0x800;
+    OutputBuf = new ("PreProcBuf", 0, 0) char[0x800];
+
+    const char* slash = strrchr(fileName, '/');
+    if (slash) {
+        slash++;
+        int pathLength = slash - fileName;
+        strncpy(path, fileName, pathLength);
+        path[pathLength] = '\0';
+        strcpy(name, slash);
+    } else {
+        path[0] = '\0';
+        strcpy(name, fileName);
+    }
+    readFile(path, name);
+
+    char* data = new (fileName, 0x100, 0) char[OutputTop];
+    memcpy(data, OutputBuf, OutputTop);
+    delete[] OutputBuf;
+    *size = OutputTop;
+    return data;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", readFile__18cInputPreProcessorPCcT1);
+#ifdef SKIP_ASM
+void cInputPreProcessor::readFile(const char* path, const char* name)
+{
+    char fileName[160];
+    tInputSource source;
+
+    sprintf(fileName, "%s%s", path, name);
+    source.Data = FILE_loadsize(fileName, &source.DataLen, 0);
+    source.ReadPtr = source.Data;
+    source.LineNumber = 1;
+    readChar(source);
+    writeTagLine(source.LineNumber, fileName);
+    while (copyLine(source, path, name)) {
+    }
+    delete[] source.Data;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", copyLine__18cInputPreProcessorRQ218cInputPreProcessor12tInputSourcePCcT2);
+#ifdef SKIP_ASM
+// Copies one line to the output, handling a # command or a comment at its start.
+// Returns false at the end of the source.
+bool cInputPreProcessor::copyLine(tInputSource& source, const char* path, const char* name)
+{
+    while (isSpace(CurrentChar)) {
+        writeChar(CurrentChar);
+        readChar(source);
+        if (CurrentChar < 0) {
+            return false;
+        }
+    }
+
+    int c = CurrentChar;
+    if (c == '#') {
+        readChar(source);
+        readCmdLine(source, path, name);
+        return CurrentChar >= 0;
+    }
+
+    if (c == '/') {
+        readChar(source);
+        if (CurrentChar == '/') {
+            skipCppComment(source, path, name);
+            return CurrentChar >= 0;
+        }
+        if (CurrentChar == '*') {
+            readChar(source);
+            skipCComment(source, path, name);
+            return CurrentChar >= 0;
+        }
+        writeChar('/');
+    }
+
+    while (CurrentChar >= 0) {
+        writeChar(CurrentChar);
+        if (CurrentChar == '\n') {
+            source.LineNumber++;
+            readChar(source);
+            break;
+        }
+        readChar(source);
+    }
+    return CurrentChar >= 0;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", writeString__18cInputPreProcessorPCc);
 #ifdef SKIP_ASM
@@ -1439,6 +1536,24 @@ void cInputPreProcessor::writeString(const char* string)
 #endif
 
 INCLUDE_ASM("input/inputparse", writeChar__18cInputPreProcessorc);
+#ifdef SKIP_ASM
+void cInputPreProcessor::writeChar(char c)
+{
+    if (OutputTop == OutputLen) {
+        // Grow by half, or by at least 1KB.
+        int newLength = OutputTop + 0x400;
+        if (newLength < OutputTop * 3 / 2) {
+            newLength = OutputTop * 3 / 2;
+        }
+        char* newBuf = new ("PreProcBuf", 0, 0) char[newLength];
+        memcpy(newBuf, OutputBuf, OutputLen);
+        delete[] OutputBuf;
+        OutputBuf = newBuf;
+        OutputLen = newLength;
+    }
+    OutputBuf[OutputTop++] = c;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", writeTagLine__18cInputPreProcessoriPCc);
 #ifdef SKIP_ASM
@@ -1464,9 +1579,60 @@ void cInputPreProcessor::readChar(tInputSource& source)
 }
 #endif
 
-INCLUDE_ASM("input/inputparse", func_003264B0);
+INCLUDE_ASM("input/inputparse", skipCComment__18cInputPreProcessorRQ218cInputPreProcessor12tInputSourcePCcT2);
+#ifdef SKIP_ASM
+// Skips a /* */ comment (the opening /* has been read). Newlines are kept so line numbers stay right;
+// a comment within one line becomes a space.
+void cInputPreProcessor::skipCComment(tInputSource& source, const char* path, const char* name)
+{
+    bool singleLine = true;
 
-INCLUDE_ASM("input/inputparse", func_003265C0);
+    for (;;) {
+        if (CurrentChar == '\n') {
+            source.LineNumber++;
+            singleLine = false;
+            writeChar(CurrentChar);
+            readChar(source);
+        } else if (CurrentChar == '*') {
+            readChar(source);
+            if (CurrentChar == '/') {
+                readChar(source);
+                if (singleLine) {
+                    writeChar(' ');
+                }
+                return;
+            }
+        } else if (CurrentChar < 0) {
+            error(source, path, name, "unexpected EOF in comment");
+            return;
+        } else {
+            readChar(source);
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("input/inputparse", skipCppComment__18cInputPreProcessorRQ218cInputPreProcessor12tInputSourcePCcT2);
+#ifdef SKIP_ASM
+// Skips a // comment up to and including the end of the line (the newline is kept).
+void cInputPreProcessor::skipCppComment(tInputSource& source, const char* path, const char* name)
+{
+    while (true) {
+        if (CurrentChar == '\n') {
+            source.LineNumber++;
+            writeChar(CurrentChar);
+            readChar(source);
+            return;
+        }
+        if (CurrentChar >= 0) {
+            readChar(source);
+        } else {
+            break;
+        }
+    }
+    error(source, path, name, "unexpected EOF in comment");
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", skipToEOL__18cInputPreProcessorRQ218cInputPreProcessor12tInputSource);
 #ifdef SKIP_ASM

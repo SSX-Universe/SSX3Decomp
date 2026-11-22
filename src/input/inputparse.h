@@ -285,8 +285,23 @@ public:
         /* 0xC */ int LineNumber;
     };
 
+    char* loadFileSize(const char* fileName, int* size);
+    void readFile(const char* path, const char* name);
     void readChar(tInputSource& source);
+    bool copyLine(tInputSource& source, const char* path, const char* name);
+    void readCmdLine(tInputSource& source, const char* path, const char* name);
+    void skipCppComment(tInputSource& source, const char* path, const char* name);
+    void skipCComment(tInputSource& source, const char* path, const char* name);
     void skipToEOL(tInputSource& source);
+    void error(tInputSource& source, const char* path, const char* name, const char* message);
+    bool isSpace(int c)
+    {
+        bool space = false;
+        if (c == ' ' || c == '	' || c == '') {
+            space = true;
+        }
+        return space;
+    }
     void writeString(const char* string);
     void writeChar(char c);
     void writeTagLine(int line, const char* file);
