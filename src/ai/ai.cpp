@@ -109,7 +109,7 @@ INCLUDE_ASM("ai/ai", func_0012B420);
 
 INCLUDE_ASM("ai/ai", applyPlayerRulesCustom__3cAIP7cPlayeri);
 
-INCLUDE_ASM("ai/ai", func_0012B698);
+INCLUDE_ASM("ai/ai", applyComputerRulesCustom__3cAIP9cComputer);
 
 INCLUDE_ASM("ai/ai", updateOverlapList__3cAI);
 

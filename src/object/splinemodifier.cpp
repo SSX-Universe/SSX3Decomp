@@ -40,9 +40,9 @@ INCLUDE_ASM("object/splinemodifier", func_0035A780);
 
 INCLUDE_ASM("object/splinemodifier", updateOverlapSystem__20cMultiSplineModifier);
 
-INCLUDE_ASM("object/splinemodifier", func_0035AAD0);
+INCLUDE_ASM("object/splinemodifier", incFocusCount__20cMultiSplineModifierP15tInstanceRecord);
 
-INCLUDE_ASM("object/splinemodifier", func_0035AAE0);
+INCLUDE_ASM("object/splinemodifier", decFocusCount__20cMultiSplineModifierP15tInstanceRecord);
 
 INCLUDE_ASM("object/splinemodifier", getRootTransform__20cMultiSplineModifierP15tInstanceRecord);
 

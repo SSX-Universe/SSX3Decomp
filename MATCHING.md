@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 615 | 1.18% |
+| Matching | 613 | 1.18% |
 | Partial | 18 | 0.03% |
-| Not started | 51,502 | 98.79% |
+| Not started | 51,504 | 98.79% |
 | **Total** | **52,135** | |
 
-Code matched: 38,912 of 3,867,628 bytes (1.01%).
+Code matched: 38,896 of 3,867,628 bytes (1.01%).
 
 ## Per-file summary
 
@@ -119,7 +119,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0015C6E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015C7D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015C7D8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0015FD48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00162560` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001635C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00167E18` | 1 | 0 | 0 | 1 |
@@ -434,7 +433,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/debugfe` | 1 | 0 | 133 | 134 |
 | `fe/felocale` | 1 | 0 | 7 | 8 |
 | `fe/festatecharequip` | 1 | 0 | 56 | 57 |
-| `fe/festatetitle` | 1 | 0 | 6 | 7 |
 | `main/gamerender` | 1 | 0 | 93 | 94 |
 | `main/sectionman` | 1 | 0 | 70 | 71 |
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
@@ -2888,11 +2886,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0015FD48`
 
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0015FD48()` | Matching | 100.00% | 8 |
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00162560`
 
@@ -5705,11 +5699,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatetitle`
 
-1 matching, 0 partial, 6 not started (7 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00194980()` | Matching | 100.00% | 8 |
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `fe/messagecenter`
 

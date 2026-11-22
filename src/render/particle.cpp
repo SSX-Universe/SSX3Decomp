@@ -36,7 +36,7 @@ INCLUDE_ASM("render/particle", writeToReplayFrame__25cBaseClass_DynamicEmitterP1
 
 INCLUDE_ASM("render/particle", readFromReplayFrame__25cBaseClass_DynamicEmitterP14cBxReplayFrame);
 
-INCLUDE_ASM("render/particle", func_00371380);
+INCLUDE_ASM("render/particle", render__15cDynamicEmitter12eGMDrawLayer);
 
 INCLUDE_ASM("render/particle", __21cDynamicColourEmitter);
 

@@ -68,7 +68,7 @@ INCLUDE_ASM("be/beintplayer", func_00147318);
 
 INCLUDE_ASM("be/beintplayer", setRiderCharID__21cBENewPlayerInterfaceii);
 
-INCLUDE_ASM("be/beintplayer", func_00147398);
+INCLUDE_ASM("be/beintplayer", getRiderCheatCharID__C21cBENewPlayerInterfacei);
 
 INCLUDE_ASM("be/beintplayer", setRiderCheatCharID__21cBENewPlayerInterfaceii);
 

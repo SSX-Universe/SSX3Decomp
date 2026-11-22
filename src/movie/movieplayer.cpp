@@ -2,9 +2,9 @@
 
 INCLUDE_ASM("movie/movieplayer", syncPlay__12cMoviePlayer);
 
-INCLUDE_ASM("movie/movieplayer", func_00253860);
+INCLUDE_ASM("movie/movieplayer", asyncPlay__12cMoviePlayer);
 
-INCLUDE_ASM("movie/movieplayer", func_00253890);
+INCLUDE_ASM("movie/movieplayer", asyncRender__12cMoviePlayerb);
 
 INCLUDE_ASM("movie/movieplayer", asyncUpdate__12cMoviePlayer);
 

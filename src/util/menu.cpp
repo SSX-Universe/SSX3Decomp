@@ -50,7 +50,7 @@ INCLUDE_ASM("util/menu", HUFF_encode);
 
 INCLUDE_ASM("util/menu", __9cMenuItemi);
 
-INCLUDE_ASM("util/menu", func_002CA280);
+INCLUDE_ASM("util/menu", _$_9cMenuItem);
 
 INCLUDE_ASM("util/menu", input__9cMenuItem);
 
@@ -100,7 +100,7 @@ INCLUDE_ASM("util/menu", getRightShift__9cMenuItem);
 
 INCLUDE_ASM("util/menu", textPreRender__9cMenuItemPCcN21);
 
-INCLUDE_ASM("util/menu", func_002CA768);
+INCLUDE_ASM("util/menu", textRender__9cMenuItemRC5tRectPCcN22RC5tARGBT5);
 
 INCLUDE_ASM("util/menu", textRender__9cMenuItemRC5tRectPCcN22);
 
