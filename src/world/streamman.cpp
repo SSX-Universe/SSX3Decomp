@@ -22,3 +22,7 @@ INCLUDE_ASM("world/streamman", func_003A7218);
 
 INCLUDE_ASM("world/streamman", processChunk__10cStreamManRiRPc);
 
+INCLUDE_RODATA("world/streamman", D_00494D90);
+
+INCLUDE_RODATA("world/streamman", D_00494DA8);
+

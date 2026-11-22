@@ -14,3 +14,5 @@ INCLUDE_ASM("scripter/scriptentity", OnInSeqLock__13cScriptEntityP19cScriptPlaye
 
 INCLUDE_ASM("scripter/scriptentity", OnInSeqRelease__13cScriptEntityP19cScriptPlayerEntityi);
 
+INCLUDE_RODATA("scripter/scriptentity", D_00482418);
+

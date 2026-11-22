@@ -41,6 +41,14 @@ INCLUDE_ASM("fe/debugfe", func_0017AE00);
 
 INCLUDE_ASM("fe/debugfe", __16cDebugMenuScreen);
 
+INCLUDE_RODATA("fe/debugfe", D_0045CE20);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CE30);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CE48);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CE60);
+
 INCLUDE_ASM("fe/debugfe", update__16cDebugMenuScreen);
 
 INCLUDE_ASM("fe/debugfe", cDebugMenuScreen_draw);
@@ -48,6 +56,48 @@ INCLUDE_ASM("fe/debugfe", cDebugMenuScreen_draw);
 INCLUDE_ASM("fe/debugfe", func_0017D008);
 
 INCLUDE_ASM("fe/debugfe", func_0017D0A8);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CEC0);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CED0);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CEE0);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CEF0);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CF08);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CF18);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CF28);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CF38);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CF50);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CF68);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CF78);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CF88);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CF98);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CFA8);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CFB8);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CFD0);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CFE0);
+
+INCLUDE_RODATA("fe/debugfe", D_0045CFF0);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D008);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D018);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D028);
 
 INCLUDE_ASM("fe/debugfe", func_0017D1B8);
 
@@ -60,6 +110,8 @@ INCLUDE_ASM("fe/debugfe", func_0017D298);
 INCLUDE_ASM("fe/debugfe", func_0017D3B0);
 
 INCLUDE_ASM("fe/debugfe", func_0017D688);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D060);
 
 INCLUDE_ASM("fe/debugfe", func_0017D6F0);
 
@@ -93,6 +145,52 @@ INCLUDE_ASM("fe/debugfe", func_0017E4F0);
 
 INCLUDE_ASM("fe/debugfe", func_0017E558);
 
+INCLUDE_RODATA("fe/debugfe", D_0045D248);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D258);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D270);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D288);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D2A0);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D2B8);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D2D0);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D2E8);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D300);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D310);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D328);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D340);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D358);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D378);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D390);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D3A0);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D3C0);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D3D8);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D3F8);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D408);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D418);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D428);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D438);
+
 INCLUDE_ASM("fe/debugfe", func_0017E5C8);
 
 INCLUDE_ASM("fe/debugfe", func_0017F2D0);
@@ -114,4 +212,16 @@ INCLUDE_ASM("fe/debugfe", purge__8cDebugFE);
 INCLUDE_ASM("fe/debugfe", update__8cDebugFE);
 
 INCLUDE_ASM("fe/debugfe", render__8cDebugFE);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D4B8);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D4C8);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D4E0);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D4F8);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D510);
+
+INCLUDE_RODATA("fe/debugfe", D_0045D520);
 

@@ -109,3 +109,6 @@ void func_001547E0() {}
 INCLUDE_ASM("be/beintmission", func_001547E8);
 
 INCLUDE_ASM("be/beintmission", func_00154898);
+
+INCLUDE_RODATA("be/beintmission", D_0045A848);
+

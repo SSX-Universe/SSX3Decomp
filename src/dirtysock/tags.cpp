@@ -103,3 +103,24 @@ INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldGetTime);
 INCLUDE_ASM("dirtysock/tags", func_003EDD70);
 
 INCLUDE_ASM("dirtysock/tags", func_003EDE80);
+
+INCLUDE_RODATA("dirtysock/tags", D_00495FC0);
+
+INCLUDE_RODATA("dirtysock/tags", D_004960C0);
+
+INCLUDE_RODATA("dirtysock/tags", D_004961C0);
+
+INCLUDE_RODATA("dirtysock/tags", D_004962C0);
+
+INCLUDE_RODATA("dirtysock/tags", D_004963C0);
+
+INCLUDE_RODATA("dirtysock/tags", D_004964C0);
+
+INCLUDE_RODATA("dirtysock/tags", D_004965C0);
+
+INCLUDE_RODATA("dirtysock/tags", D_004965E0);
+
+INCLUDE_RODATA("dirtysock/tags", D_004969E0);
+
+INCLUDE_RODATA("dirtysock/tags", D_00496A40);
+

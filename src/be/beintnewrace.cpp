@@ -60,3 +60,5 @@ INCLUDE_ASM("be/beintnewrace", func_00145398);
 
 INCLUDE_ASM("be/beintnewrace", func_001453B8);
 
+INCLUDE_RODATA("be/beintnewrace", D_0045A0F0);
+

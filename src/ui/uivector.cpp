@@ -8,6 +8,14 @@ INCLUDE_ASM("ui/uivector", setColour__9cUIVectorRC5tARGB);
 
 INCLUDE_ASM("ui/uivector", cUIVector_setUIData);
 
+INCLUDE_RODATA("ui/uivector", D_004940C8);
+
+INCLUDE_RODATA("ui/uivector", D_004940D8);
+
+INCLUDE_RODATA("ui/uivector", D_004940E8);
+
+INCLUDE_RODATA("ui/uivector", D_004940F8);
+
 INCLUDE_ASM("ui/uivector", setChannelData__9cUIVectorUsf);
 
 INCLUDE_ASM("ui/uivector", setChannelDataKCP__9cUIVectorUiPs);

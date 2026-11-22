@@ -30,3 +30,7 @@ INCLUDE_ASM("ui/uitext", cUIText_setUnicodeStringPrivate);
 
 INCLUDE_ASM("ui/uitext", cUIText_setUnicodeStringByID);
 
+INCLUDE_RODATA("ui/uitext", D_00494088);
+
+INCLUDE_RODATA("ui/uitext", D_00494098);
+

@@ -102,3 +102,7 @@ INCLUDE_ASM("animation/animsequencer", func_003147F0);
 
 INCLUDE_ASM("animation/animsequencer", func_00314880);
 
+INCLUDE_RODATA("animation/animsequencer", D_0048A5B0);
+
+INCLUDE_RODATA("animation/animsequencer", D_0048A5C0);
+

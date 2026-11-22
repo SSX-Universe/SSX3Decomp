@@ -88,3 +88,95 @@ INCLUDE_ASM("fe/festateoptions", func_0018D058);
 
 INCLUDE_ASM("fe/festateoptions", func_0018D108);
 
+INCLUDE_RODATA("fe/festateoptions", D_0045DD30);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DD40);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DD50);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DD68);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DD90);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DDA0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DDB8);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DDC8);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DDD8);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DDF0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DE00);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DE10);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DE20);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DE30);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DE40);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DE50);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DE60);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DE70);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DE88);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DEA0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DEB0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DEC0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DED0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DEE0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DEF0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DF00);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DF10);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DF20);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DF30);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DF40);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DF50);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DF68);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DF88);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DFA0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DFC0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DFD0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045DFE8);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E000);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E018);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E028);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E038);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E068);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E078);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E090);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E0A0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E0B0);
+

@@ -24,3 +24,7 @@ INCLUDE_ASM("sound/monitor", func_002ADAC8);
 
 INCLUDE_ASM("sound/monitor", MONITOR_BeginMonitoring__8cMonitor);
 
+INCLUDE_RODATA("sound/monitor", D_00483BA8);
+
+INCLUDE_RODATA("sound/monitor", D_00483BC0);
+

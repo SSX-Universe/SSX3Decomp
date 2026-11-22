@@ -44,3 +44,5 @@ INCLUDE_ASM("replay/frameptr", cReplayFramePtr_getFrameBlock__Fv);
 void cReplayFramePtr_getFrameBlock() {}
 #endif
 
+INCLUDE_RODATA("replay/frameptr", D_00481730);
+

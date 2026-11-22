@@ -40,3 +40,13 @@ INCLUDE_ASM("replay/playbackman", func_0026CFE8);
 
 INCLUDE_ASM("replay/playbackman", func_0026D020);
 
+INCLUDE_RODATA("replay/playbackman", D_00481550);
+
+INCLUDE_RODATA("replay/playbackman", D_00481560);
+
+INCLUDE_RODATA("replay/playbackman", D_00481570);
+
+INCLUDE_RODATA("replay/playbackman", D_00481580);
+
+INCLUDE_RODATA("replay/playbackman", D_00481590);
+

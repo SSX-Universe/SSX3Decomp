@@ -12,3 +12,7 @@ INCLUDE_ASM("input/ps2pad", func_00327740);
 
 INCLUDE_ASM("input/ps2pad", func_003277D0);
 
+INCLUDE_RODATA("input/ps2pad", D_0048E488);
+
+INCLUDE_RODATA("input/ps2pad", D_0048E4B8);
+

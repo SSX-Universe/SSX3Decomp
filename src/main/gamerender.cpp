@@ -195,3 +195,5 @@ INCLUDE_ASM("main/gamerender", render__23cAIVisualEffectsObjNode);
 
 INCLUDE_ASM("main/gamerender", _$_16cSSXStatsObjNode);
 
+INCLUDE_RODATA("main/gamerender", D_0047D008);
+

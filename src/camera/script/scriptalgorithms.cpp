@@ -22,3 +22,9 @@ INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A868);
 
 INCLUDE_ASM("camera/script/scriptalgorithms", func_0016AD38);
 
+INCLUDE_RODATA("camera/script/scriptalgorithms", D_0045C718);
+
+INCLUDE_RODATA("camera/script/scriptalgorithms", D_0045C780);
+
+INCLUDE_RODATA("camera/script/scriptalgorithms", D_0045C7E8);
+

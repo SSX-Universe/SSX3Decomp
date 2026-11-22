@@ -14,3 +14,5 @@ INCLUDE_ASM("sound/asyncsys", func_0028A558);
 
 INCLUDE_ASM("sound/asyncsys", func_0028A728);
 
+INCLUDE_RODATA("sound/asyncsys", D_00482988);
+

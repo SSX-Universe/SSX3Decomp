@@ -87,6 +87,32 @@ INCLUDE_ASM("fe/fememcard", func_001D86A0);
 
 INCLUDE_ASM("fe/fememcard", func_001D86B0);
 
+INCLUDE_RODATA("fe/fememcard", D_004677A8);
+
+INCLUDE_RODATA("fe/fememcard", D_004677B8);
+
+INCLUDE_RODATA("fe/fememcard", D_004677D0);
+
+INCLUDE_RODATA("fe/fememcard", D_004677E8);
+
+INCLUDE_RODATA("fe/fememcard", D_00467800);
+
+INCLUDE_RODATA("fe/fememcard", D_00467818);
+
+INCLUDE_RODATA("fe/fememcard", D_00467830);
+
+INCLUDE_RODATA("fe/fememcard", D_00467848);
+
+INCLUDE_RODATA("fe/fememcard", D_00467860);
+
+INCLUDE_RODATA("fe/fememcard", D_00467878);
+
+INCLUDE_RODATA("fe/fememcard", D_00467898);
+
+INCLUDE_RODATA("fe/fememcard", D_004678B0);
+
+INCLUDE_RODATA("fe/fememcard", D_004678C8);
+
 INCLUDE_ASM("fe/fememcard", func_001D8700);
 
 INCLUDE_ASM("fe/fememcard", func_001D8BE0);
@@ -96,6 +122,10 @@ INCLUDE_ASM("fe/fememcard", exitSave__10cFEMemCard);
 INCLUDE_ASM("fe/fememcard", cFEMemCard_onInputBegin);
 
 INCLUDE_ASM("fe/fememcard", func_001D8D68);
+
+INCLUDE_RODATA("fe/fememcard", D_00467940);
+
+INCLUDE_RODATA("fe/fememcard", D_00467950);
 
 INCLUDE_ASM("fe/fememcard", func_001D8DE0);
 
@@ -145,4 +175,8 @@ void func_001D9878() {}
 INCLUDE_ASM("fe/fememcard", func_001D9880);
 
 INCLUDE_ASM("fe/fememcard", cFEMemCard_createReadBuffer);
+
+INCLUDE_RODATA("fe/fememcard", D_00467980);
+
+INCLUDE_RODATA("fe/fememcard", D_00467990);
 

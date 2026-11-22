@@ -16,6 +16,32 @@ INCLUDE_ASM("sound/ssxSpeech", func_0029F330);
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F378);
 
+INCLUDE_RODATA("sound/ssxSpeech", D_00482E88);
+
+INCLUDE_RODATA("sound/ssxSpeech", D_00482E98);
+
+INCLUDE_RODATA("sound/ssxSpeech", D_00482EA8);
+
+INCLUDE_RODATA("sound/ssxSpeech", D_00482EB8);
+
+INCLUDE_RODATA("sound/ssxSpeech", D_00482EC8);
+
+INCLUDE_RODATA("sound/ssxSpeech", D_00482ED8);
+
+INCLUDE_RODATA("sound/ssxSpeech", D_00482EE8);
+
+INCLUDE_RODATA("sound/ssxSpeech", D_00482EF8);
+
+INCLUDE_RODATA("sound/ssxSpeech", D_00482F08);
+
+INCLUDE_RODATA("sound/ssxSpeech", D_00482F18);
+
+INCLUDE_RODATA("sound/ssxSpeech", D_00482F28);
+
+INCLUDE_RODATA("sound/ssxSpeech", D_00482F38);
+
+INCLUDE_RODATA("sound/ssxSpeech", D_00482F48);
+
 INCLUDE_ASM("sound/ssxSpeech", func_0029F3F8);
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F5E0);

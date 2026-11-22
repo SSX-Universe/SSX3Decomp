@@ -15,6 +15,32 @@ INCLUDE_ASM("replay/frame", cReplay_restoreBucket);
 
 INCLUDE_ASM("replay/frame", applyBucket__7cReplayi);
 
+INCLUDE_RODATA("replay/frame", D_004815F0);
+
+INCLUDE_RODATA("replay/frame", D_00481600);
+
+INCLUDE_RODATA("replay/frame", D_00481610);
+
+INCLUDE_RODATA("replay/frame", D_00481620);
+
+INCLUDE_RODATA("replay/frame", D_00481630);
+
+INCLUDE_RODATA("replay/frame", D_00481640);
+
+INCLUDE_RODATA("replay/frame", D_00481650);
+
+INCLUDE_RODATA("replay/frame", D_00481660);
+
+INCLUDE_RODATA("replay/frame", D_00481670);
+
+INCLUDE_RODATA("replay/frame", D_00481680);
+
+INCLUDE_RODATA("replay/frame", D_00481690);
+
+INCLUDE_RODATA("replay/frame", D_004816A0);
+
+INCLUDE_RODATA("replay/frame", D_004816B0);
+
 INCLUDE_ASM("replay/frame", cReplay_restoreObject);
 
 INCLUDE_ASM("replay/frame", cReplay_restoreDeadBucket);
@@ -110,4 +136,6 @@ cReplayFrame* cReplayFrameList::remTail()
 #endif
 
 INCLUDE_ASM("replay/frame", func_0026E6A0);
+
+INCLUDE_RODATA("replay/frame", D_00481720);
 

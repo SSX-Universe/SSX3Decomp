@@ -20,3 +20,5 @@ INCLUDE_ASM("be/be", cBE_readFromReplayFrame);
 
 INCLUDE_ASM("be/be", getDataSize__3cBE);
 
+INCLUDE_RODATA("be/be", D_0045A638);
+

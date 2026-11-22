@@ -12,3 +12,5 @@ INCLUDE_ASM("animation/mdfarchive", func_00314C98);
 
 INCLUDE_ASM("animation/mdfarchive", cMdfArchive_getModelPartByIndex);
 
+INCLUDE_RODATA("animation/mdfarchive", D_0048A5D0);
+

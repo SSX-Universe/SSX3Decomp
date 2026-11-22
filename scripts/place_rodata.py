@@ -31,8 +31,12 @@ def main():
         syms = sorted(set(re.findall(r"undefined reference to `((?:D|jtbl)_[0-9A-F]{8})'", log)))
     # migrated symbols: glabels inside the .rodata block of each function file
     migrated = []   # (addr, sym, function)
+    src_text = open(os.path.join(ROOT, "src", unit + ".cpp"), encoding="utf-8").read()
+    funcs = set(re.findall(r'^INCLUDE_ASM\("[^"]+", ([^)]+)\);', src_text, re.M))
     for p in glob.glob(os.path.join(ROOT, "asm", "nonmatchings", unit, "*.s")):
         func = os.path.basename(p)[:-2]
+        if func not in funcs:          # an INCLUDE_RODATA file, not a function
+            continue
         in_rodata = False
         for line in open(p, encoding="utf-8", errors="replace"):
             if line.startswith(".section"):
@@ -49,23 +53,25 @@ def main():
     seq = [pos[f] for _, _, f in migrated]
     if seq != sorted(seq):
         sys.exit("migrated rodata isn't in function order; the piece boundaries are probably wrong")
-    before = {}       # function -> [syms to emit before its INCLUDE_ASM]
-    tail = []
+    # anchors: every rodata symbol already emitted, with the source line it's emitted at (a migrated one at
+    # its function's INCLUDE_ASM, an included one at its INCLUDE_RODATA line). Each new symbol goes just
+    # before the anchor with the next higher address, so repeated runs keep the address order.
+    existing = set(re.findall(rf'^INCLUDE_RODATA\("{re.escape(unit)}", ([^)]+)\);', src, re.M))
+    syms = [s for s in syms if s not in existing]
+    added_end = 0
     for s in sorted(syms, key=addr):
-        nxt = next((m for m in migrated if m[0] > addr(s)), None)
+        anchors = [(a, f'INCLUDE_ASM("{unit}", {f});') for a, _, f in migrated]
+        anchors += [(addr(e), f'INCLUDE_RODATA("{unit}", {e});')
+                    for e in re.findall(rf'^INCLUDE_RODATA\("{re.escape(unit)}", ([^)]+)\);', src, re.M)]
+        nxt = min((x for x in anchors if x[0] > addr(s)), default=None)
+        line = f'INCLUDE_RODATA("{unit}", {s});\n\n'
         if nxt:
-            before.setdefault(nxt[2], []).append(s)
+            src = src.replace(nxt[1], line + nxt[1], 1)
         else:
-            tail.append(s)
-    for func, ss in before.items():
-        marker = f'INCLUDE_ASM("{unit}", {func});'
-        block = "".join(f'INCLUDE_RODATA("{unit}", {s});\n\n' for s in ss)
-        src = src.replace(marker, block + marker, 1)
-    if tail:
-        src = src.rstrip("\n") + "\n\n" + "".join(f'INCLUDE_RODATA("{unit}", {s});\n\n' for s in tail)
+            src = src.rstrip("\n") + "\n\n" + line
+            added_end += 1
     open(src_path, "w", encoding="utf-8", newline="\n").write(src)
-    print(f"{len(syms)} INCLUDE_RODATA lines: {sum(len(v) for v in before.values())} before functions, "
-          f"{len(tail)} at the end; {len(migrated)} migrated symbols")
+    print(f"{len(syms)} INCLUDE_RODATA lines added ({added_end} at the end); {len(migrated)} migrated symbols")
 
 
 if __name__ == "__main__":

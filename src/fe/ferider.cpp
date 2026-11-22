@@ -92,6 +92,42 @@ INCLUDE_ASM("fe/ferider", cFERider_initBoneMap);
 
 INCLUDE_ASM("fe/ferider", func_0019E7F0);
 
+INCLUDE_RODATA("fe/ferider", D_004609C0);
+
+INCLUDE_RODATA("fe/ferider", D_004609D8);
+
+INCLUDE_RODATA("fe/ferider", D_004609F0);
+
+INCLUDE_RODATA("fe/ferider", D_00460A00);
+
+INCLUDE_RODATA("fe/ferider", D_00460A10);
+
+INCLUDE_RODATA("fe/ferider", D_00460A20);
+
+INCLUDE_RODATA("fe/ferider", D_00460A30);
+
+INCLUDE_RODATA("fe/ferider", D_00460A40);
+
+INCLUDE_RODATA("fe/ferider", D_00460A50);
+
+INCLUDE_RODATA("fe/ferider", D_00460A60);
+
+INCLUDE_RODATA("fe/ferider", D_00460A70);
+
+INCLUDE_RODATA("fe/ferider", D_00460A80);
+
+INCLUDE_RODATA("fe/ferider", D_00460A90);
+
+INCLUDE_RODATA("fe/ferider", D_00460AA0);
+
+INCLUDE_RODATA("fe/ferider", D_00460AB0);
+
+INCLUDE_RODATA("fe/ferider", D_00460AC0);
+
+INCLUDE_RODATA("fe/ferider", D_00460AD8);
+
+INCLUDE_RODATA("fe/ferider", D_00460AF0);
+
 INCLUDE_ASM("fe/ferider", cFERider_init);
 
 INCLUDE_ASM("fe/ferider", func_0019EBA0);
@@ -99,6 +135,8 @@ INCLUDE_ASM("fe/ferider", func_0019EBA0);
 INCLUDE_ASM("fe/ferider", func_0019EC68);
 
 INCLUDE_ASM("fe/ferider", func_0019ED80);
+
+INCLUDE_RODATA("fe/ferider", D_00460B28);
 
 INCLUDE_ASM("fe/ferider", func_0019EE88);
 

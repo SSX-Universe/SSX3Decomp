@@ -30,3 +30,7 @@ INCLUDE_ASM("visualfx/transitionman", func_002E4C90);
 
 INCLUDE_ASM("visualfx/transitionman", InitializeBuffers__14cTransitionObj);
 
+INCLUDE_RODATA("visualfx/transitionman", D_00488100);
+
+INCLUDE_RODATA("visualfx/transitionman", D_00488158);
+

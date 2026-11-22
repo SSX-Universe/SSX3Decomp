@@ -65,6 +65,10 @@ void* cCrowdAnim2D_cCrowdAnim2D(void* memory, void* param_1)
 }
 #endif
 
+INCLUDE_RODATA("visualfx/crowdrender2d", D_004875C0);
+
+INCLUDE_RODATA("visualfx/crowdrender2d", D_004875D8);
+
 INCLUDE_ASM("visualfx/crowdrender2d", cCrowdAnim2D_advanceFrame);
 
 INCLUDE_ASM("visualfx/crowdrender2d", cCrowdAnim2D_update);

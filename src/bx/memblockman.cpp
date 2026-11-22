@@ -12,3 +12,17 @@ INCLUDE_ASM("bx/memblockman", func_0031A130);
 
 INCLUDE_ASM("bx/memblockman", validate__12cMemBlockMan);
 
+INCLUDE_RODATA("bx/memblockman", D_0048DA18);
+
+INCLUDE_RODATA("bx/memblockman", D_0048DA28);
+
+INCLUDE_RODATA("bx/memblockman", D_0048DA38);
+
+INCLUDE_RODATA("bx/memblockman", D_0048DA48);
+
+INCLUDE_RODATA("bx/memblockman", D_0048DA58);
+
+INCLUDE_RODATA("bx/memblockman", D_0048DA68);
+
+INCLUDE_RODATA("bx/memblockman", D_0048DA78);
+

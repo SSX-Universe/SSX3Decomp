@@ -122,3 +122,45 @@ INCLUDE_ASM("object/movenode", func_00356F10);
 
 INCLUDE_ASM("object/movenode", func_00356F68);
 
+INCLUDE_RODATA("object/movenode", D_0048E9D8);
+
+INCLUDE_RODATA("object/movenode", D_0048E9E8);
+
+INCLUDE_RODATA("object/movenode", D_0048EA00);
+
+INCLUDE_RODATA("object/movenode", D_0048EA10);
+
+INCLUDE_RODATA("object/movenode", D_0048EA20);
+
+INCLUDE_RODATA("object/movenode", D_0048EA30);
+
+INCLUDE_RODATA("object/movenode", D_0048EA40);
+
+INCLUDE_RODATA("object/movenode", D_0048EA50);
+
+INCLUDE_RODATA("object/movenode", D_0048EA60);
+
+INCLUDE_RODATA("object/movenode", D_0048EA70);
+
+INCLUDE_RODATA("object/movenode", D_0048EC28);
+
+INCLUDE_RODATA("object/movenode", D_0048EDE0);
+
+INCLUDE_RODATA("object/movenode", D_0048EE60);
+
+INCLUDE_RODATA("object/movenode", D_0048F008);
+
+INCLUDE_RODATA("object/movenode", D_0048F080);
+
+INCLUDE_RODATA("object/movenode", D_0048F168);
+
+INCLUDE_RODATA("object/movenode", D_0048F250);
+
+INCLUDE_RODATA("object/movenode", D_0048F338);
+
+INCLUDE_RODATA("object/movenode", D_0048F420);
+
+INCLUDE_RODATA("object/movenode", D_0048F508);
+
+INCLUDE_RODATA("object/movenode", D_0048F5F0);
+

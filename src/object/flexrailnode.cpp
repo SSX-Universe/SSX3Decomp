@@ -52,3 +52,15 @@ INCLUDE_ASM("object/flexrailnode", func_0034A028);
 
 INCLUDE_ASM("object/flexrailnode", func_0034A0B0);
 
+INCLUDE_RODATA("object/flexrailnode", D_0048E7C8);
+
+INCLUDE_RODATA("object/flexrailnode", D_0048E7D8);
+
+INCLUDE_RODATA("object/flexrailnode", D_0048E7F0);
+
+INCLUDE_RODATA("object/flexrailnode", D_0048E808);
+
+INCLUDE_RODATA("object/flexrailnode", D_0048E820);
+
+INCLUDE_RODATA("object/flexrailnode", D_0048E830);
+

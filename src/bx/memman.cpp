@@ -12,3 +12,5 @@ INCLUDE_ASM("bx/memman", cMemMan_internalResizeBlock);
 
 INCLUDE_ASM("bx/memman", validate__7cMemMan);
 
+INCLUDE_RODATA("bx/memman", D_0048DA08);
+

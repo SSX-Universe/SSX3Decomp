@@ -201,3 +201,6 @@ void md5_finish(md5_state_t* pms, md5_byte_t digest[16])
     }
 }
 #endif
+
+INCLUDE_RODATA("md5", D_0048DAF8);
+

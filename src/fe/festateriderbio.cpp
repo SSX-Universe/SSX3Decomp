@@ -14,3 +14,519 @@ INCLUDE_ASM("fe/festateriderbio", cFEStateRiderBio_fillQnAInfo);
 
 INCLUDE_ASM("fe/festateriderbio", cFEStateRiderBio_fillBioInfo);
 
+INCLUDE_RODATA("fe/festateriderbio", D_0045E398);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E3A8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E3B8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E3C8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E3D8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E3E8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E3F8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E408);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E418);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E428);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E438);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E450);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E460);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E470);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E498);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E4A8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E4B8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E4C8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E4D8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E4E8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E4F8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E508);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E518);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E528);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E538);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E548);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E558);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E568);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E578);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E588);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E598);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E5A8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E5B8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E5C8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E5D8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E5E8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E5F8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E608);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E618);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E628);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E638);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E648);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E658);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E668);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E678);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E688);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E698);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E6A8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E6B8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E6C8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E6D8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E6E8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E6F8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E708);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E718);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E728);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E738);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E748);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E758);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E768);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E778);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E788);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E798);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E7A8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E7B8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E7C8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E7D8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E7E8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E7F8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E808);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E818);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E828);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E838);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E848);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E858);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E868);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E878);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E888);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E898);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E8A8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E8B8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E8C8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E8D8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E8E8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E8F8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E908);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E918);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E928);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E938);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E948);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E958);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E968);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E978);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E988);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045E998);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EAD8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EAE8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EAF8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EB08);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EB18);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EB28);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EB38);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EB48);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EB58);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EB68);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EB78);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EB88);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EB98);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EBA8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EBB8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EBC8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EBD8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EBE8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EBF8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EC08);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EC18);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EC28);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EC38);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EC48);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EC58);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EC70);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EC88);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045ECA0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045ECB8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045ECD0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045ECE8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045ED00);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045ED18);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045ED30);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045ED48);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045ED60);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045ED78);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045ED88);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045ED98);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EDA8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EDB8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EDC8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EDD8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EDE8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EDF8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EE08);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EE18);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EE28);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EE38);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EE48);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EE58);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EE68);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EE78);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EE88);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EE98);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EEA8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EEB8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EEC8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EED8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EEE8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EEF8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EF08);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EF18);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EF28);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EF38);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EF48);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EF58);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EF68);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EF78);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EF88);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EF98);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EFA8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EFB8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EFC8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EFD8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EFE8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045EFF8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F008);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F018);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F028);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F038);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F048);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F058);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F068);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F078);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F088);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F098);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F0A8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F0B8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F0C8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F0D8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F0E8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F0F8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F108);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F118);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F128);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F138);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F148);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F158);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F168);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F178);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F188);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F198);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F1A8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F1B8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F1C8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F1E0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F1F8);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F210);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F220);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F230);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F240);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F250);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F260);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F270);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F280);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F290);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F2A0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F2B0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F2C0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F2D0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F4B0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F4C0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F4D0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F4E0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F4F0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F500);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F510);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F520);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F530);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F540);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F550);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F560);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F570);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F580);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F590);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F5A0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F5B0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F5C0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F5D0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F5E0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F5F0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F600);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F610);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F620);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F630);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F640);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F650);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F660);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F670);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F680);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F690);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F6A0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F6B0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F6C0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F6D0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F6E0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F6F0);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F700);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F710);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F720);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F730);
+
+INCLUDE_RODATA("fe/festateriderbio", D_0045F7D0);
+

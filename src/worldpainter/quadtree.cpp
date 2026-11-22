@@ -22,3 +22,9 @@ INCLUDE_ASM("worldpainter/quadtree", func_002C1CD8);
 
 INCLUDE_ASM("worldpainter/quadtree", cQuadTree_exportTree);
 
+INCLUDE_RODATA("worldpainter/quadtree", D_00485F98);
+
+INCLUDE_RODATA("worldpainter/quadtree", D_00485FB0);
+
+INCLUDE_RODATA("worldpainter/quadtree", D_00485FC8);
+

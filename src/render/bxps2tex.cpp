@@ -68,6 +68,10 @@ INCLUDE_ASM("render/bxps2tex", func_003673D0__Fv);
 
 INCLUDE_ASM("render/bxps2tex", func_003673D8);
 
+INCLUDE_RODATA("render/bxps2tex", D_00492068);
+
+INCLUDE_RODATA("render/bxps2tex", D_00492078);
+
 INCLUDE_ASM("render/bxps2tex", func_00367440);
 
 INCLUDE_ASM("render/bxps2tex", func_00367B60);

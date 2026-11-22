@@ -63,3 +63,9 @@ INCLUDE_ASM("movie/movieplayer", func_00255670);
 
 INCLUDE_ASM("movie/movieplayer", func_002556B0);
 
+INCLUDE_RODATA("movie/movieplayer", D_00480258);
+
+INCLUDE_RODATA("movie/movieplayer", D_00480270);
+
+INCLUDE_RODATA("movie/movieplayer", D_004802B0);
+

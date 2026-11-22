@@ -74,3 +74,7 @@ INCLUDE_ASM("object/instancenode", func_00351260);
 
 INCLUDE_ASM("object/instancenode", cInstanceMan_copyInstance);
 
+INCLUDE_RODATA("object/instancenode", D_0048E8A8);
+
+INCLUDE_RODATA("object/instancenode", D_0048E8C0);
+

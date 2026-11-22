@@ -58,3 +58,69 @@ INCLUDE_ASM("fe/festatecharsetup", func_00183B08);
 
 INCLUDE_ASM("fe/festatecharsetup", func_00183C08);
 
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D6E0);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D6F0);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D700);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D710);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D720);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D730);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D740);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D750);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D760);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D770);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D780);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D790);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D7A0);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D7B0);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D7C0);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D7D0);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D7F0);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D810);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D820);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D830);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D840);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D850);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D860);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D870);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D888);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D898);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D8A8);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D8B8);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D8C8);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D8D8);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D8E8);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D900);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D910);
+

@@ -200,6 +200,34 @@ INCLUDE_ASM("worldpainter/worldpainterquery", cWorldPainterQuery_reset);
 
 INCLUDE_ASM("worldpainter/worldpainterquery", cWorldPainterMan_reset);
 
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483CB8);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483CD0);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483CE0);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483CF0);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483D00);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483D10);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483D20);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483D38);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483D50);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483D60);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483D70);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483D80);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483D90);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483DA0);
+
 INCLUDE_ASM("worldpainter/worldpainterquery", cWorldPainterQuery_cWorldPainterQuery);
 
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002C06C0);
@@ -224,4 +252,38 @@ void func_002C1458() {}
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002C1460);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483DE8);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483E00);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483E20);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00484058);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00484290);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_004844C8);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00484700);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00484938);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00484B70);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00484DA8);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00484FE0);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00485218);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00485450);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00485688);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_004858C0);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00485AF8);
+
+INCLUDE_RODATA("worldpainter/worldpainterquery", D_00485D30);
 

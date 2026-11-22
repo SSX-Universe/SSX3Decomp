@@ -32,3 +32,7 @@ INCLUDE_ASM("be/beintoption", func_0014F810);
 
 INCLUDE_ASM("be/beintoption", func_0014F870);
 
+INCLUDE_RODATA("be/beintoption", D_0045A6B0);
+
+INCLUDE_RODATA("be/beintoption", D_0045A6C0);
+

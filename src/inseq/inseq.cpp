@@ -222,3 +222,11 @@ INCLUDE_ASM("inseq/inseq", func_00274DE0);
 
 INCLUDE_ASM("inseq/inseq", func_002751A0);
 
+INCLUDE_RODATA("inseq/inseq", D_004818F0);
+
+INCLUDE_RODATA("inseq/inseq", D_00481950);
+
+INCLUDE_RODATA("inseq/inseq", D_004819B0);
+
+INCLUDE_RODATA("inseq/inseq", D_00481A10);
+

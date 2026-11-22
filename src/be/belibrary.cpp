@@ -34,3 +34,7 @@ INCLUDE_ASM("be/belibrary", func_0014AB20);
 
 INCLUDE_ASM("be/belibrary", cBELibrary_getScoreType);
 
+INCLUDE_RODATA("be/belibrary", D_0045A2E0);
+
+INCLUDE_RODATA("be/belibrary", D_0045A2F8);
+

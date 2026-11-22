@@ -397,3 +397,301 @@ INCLUDE_ASM("online/lobbyman", func_00265700);
 
 INCLUDE_ASM("online/lobbyman", func_00265768);
 
+INCLUDE_RODATA("online/lobbyman", D_00480610);
+
+INCLUDE_RODATA("online/lobbyman", D_00480620);
+
+INCLUDE_RODATA("online/lobbyman", D_00480660);
+
+INCLUDE_RODATA("online/lobbyman", D_00480670);
+
+INCLUDE_RODATA("online/lobbyman", D_00480680);
+
+INCLUDE_RODATA("online/lobbyman", D_004807D8);
+
+INCLUDE_RODATA("online/lobbyman", D_004807E8);
+
+INCLUDE_RODATA("online/lobbyman", D_004807F8);
+
+INCLUDE_RODATA("online/lobbyman", D_00480808);
+
+INCLUDE_RODATA("online/lobbyman", D_00480818);
+
+INCLUDE_RODATA("online/lobbyman", D_00480828);
+
+INCLUDE_RODATA("online/lobbyman", D_00480838);
+
+INCLUDE_RODATA("online/lobbyman", D_00480848);
+
+INCLUDE_RODATA("online/lobbyman", D_00480870);
+
+INCLUDE_RODATA("online/lobbyman", D_00480880);
+
+INCLUDE_RODATA("online/lobbyman", D_00480890);
+
+INCLUDE_RODATA("online/lobbyman", D_004808A0);
+
+INCLUDE_RODATA("online/lobbyman", D_004808B0);
+
+INCLUDE_RODATA("online/lobbyman", D_004808C0);
+
+INCLUDE_RODATA("online/lobbyman", D_004808D0);
+
+INCLUDE_RODATA("online/lobbyman", D_004808E0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480910);
+
+INCLUDE_RODATA("online/lobbyman", D_00480920);
+
+INCLUDE_RODATA("online/lobbyman", D_00480930);
+
+INCLUDE_RODATA("online/lobbyman", D_00480940);
+
+INCLUDE_RODATA("online/lobbyman", D_00480950);
+
+INCLUDE_RODATA("online/lobbyman", D_00480960);
+
+INCLUDE_RODATA("online/lobbyman", D_00480970);
+
+INCLUDE_RODATA("online/lobbyman", D_00480980);
+
+INCLUDE_RODATA("online/lobbyman", D_00480990);
+
+INCLUDE_RODATA("online/lobbyman", D_004809A0);
+
+INCLUDE_RODATA("online/lobbyman", D_004809B0);
+
+INCLUDE_RODATA("online/lobbyman", D_004809C0);
+
+INCLUDE_RODATA("online/lobbyman", D_004809D0);
+
+INCLUDE_RODATA("online/lobbyman", D_004809E0);
+
+INCLUDE_RODATA("online/lobbyman", D_004809F0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480A00);
+
+INCLUDE_RODATA("online/lobbyman", D_00480A10);
+
+INCLUDE_RODATA("online/lobbyman", D_00480A20);
+
+INCLUDE_RODATA("online/lobbyman", D_00480A30);
+
+INCLUDE_RODATA("online/lobbyman", D_00480A40);
+
+INCLUDE_RODATA("online/lobbyman", D_00480A50);
+
+INCLUDE_RODATA("online/lobbyman", D_00480A60);
+
+INCLUDE_RODATA("online/lobbyman", D_00480A70);
+
+INCLUDE_RODATA("online/lobbyman", D_00480A80);
+
+INCLUDE_RODATA("online/lobbyman", D_00480A90);
+
+INCLUDE_RODATA("online/lobbyman", D_00480AA0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480AB0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480AC0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480AD0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480AE0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480AF0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480B00);
+
+INCLUDE_RODATA("online/lobbyman", D_00480B10);
+
+INCLUDE_RODATA("online/lobbyman", D_00480B20);
+
+INCLUDE_RODATA("online/lobbyman", D_00480B30);
+
+INCLUDE_RODATA("online/lobbyman", D_00480B40);
+
+INCLUDE_RODATA("online/lobbyman", D_00480B50);
+
+INCLUDE_RODATA("online/lobbyman", D_00480B60);
+
+INCLUDE_RODATA("online/lobbyman", D_00480B70);
+
+INCLUDE_RODATA("online/lobbyman", D_00480B80);
+
+INCLUDE_RODATA("online/lobbyman", D_00480B90);
+
+INCLUDE_RODATA("online/lobbyman", D_00480BA0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480BB0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480BC0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480BD0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480BE0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480BF0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480C00);
+
+INCLUDE_RODATA("online/lobbyman", D_00480C10);
+
+INCLUDE_RODATA("online/lobbyman", D_00480C20);
+
+INCLUDE_RODATA("online/lobbyman", D_00480C30);
+
+INCLUDE_RODATA("online/lobbyman", D_00480C40);
+
+INCLUDE_RODATA("online/lobbyman", D_00480C50);
+
+INCLUDE_RODATA("online/lobbyman", D_00480C60);
+
+INCLUDE_RODATA("online/lobbyman", D_00480C70);
+
+INCLUDE_RODATA("online/lobbyman", D_00480C80);
+
+INCLUDE_RODATA("online/lobbyman", D_00480C90);
+
+INCLUDE_RODATA("online/lobbyman", D_00480CA0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480CB0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480CC0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480CD0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480CE0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480CF0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480D00);
+
+INCLUDE_RODATA("online/lobbyman", D_00480D10);
+
+INCLUDE_RODATA("online/lobbyman", D_00480D20);
+
+INCLUDE_RODATA("online/lobbyman", D_00480D30);
+
+INCLUDE_RODATA("online/lobbyman", D_00480D40);
+
+INCLUDE_RODATA("online/lobbyman", D_00480D50);
+
+INCLUDE_RODATA("online/lobbyman", D_00480D60);
+
+INCLUDE_RODATA("online/lobbyman", D_00480D70);
+
+INCLUDE_RODATA("online/lobbyman", D_00480D80);
+
+INCLUDE_RODATA("online/lobbyman", D_00480D90);
+
+INCLUDE_RODATA("online/lobbyman", D_00480DA0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480DB0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480DC0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480DD0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480DE0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480DF0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480E00);
+
+INCLUDE_RODATA("online/lobbyman", D_00480E10);
+
+INCLUDE_RODATA("online/lobbyman", D_00480E20);
+
+INCLUDE_RODATA("online/lobbyman", D_00480E48);
+
+INCLUDE_RODATA("online/lobbyman", D_00480E58);
+
+INCLUDE_RODATA("online/lobbyman", D_00480E68);
+
+INCLUDE_RODATA("online/lobbyman", D_00480E78);
+
+INCLUDE_RODATA("online/lobbyman", D_00480E98);
+
+INCLUDE_RODATA("online/lobbyman", D_00480EA8);
+
+INCLUDE_RODATA("online/lobbyman", D_00480EC0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480ED0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480EE0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480EF0);
+
+INCLUDE_RODATA("online/lobbyman", D_00480F08);
+
+INCLUDE_RODATA("online/lobbyman", D_00480F18);
+
+INCLUDE_RODATA("online/lobbyman", D_00480F30);
+
+INCLUDE_RODATA("online/lobbyman", jtbl_00480F40);
+
+INCLUDE_RODATA("online/lobbyman", jtbl_00480FA0);
+
+INCLUDE_RODATA("online/lobbyman", jtbl_00480FE0);
+
+INCLUDE_RODATA("online/lobbyman", jtbl_00481020);
+
+INCLUDE_RODATA("online/lobbyman", jtbl_00481040);
+
+INCLUDE_RODATA("online/lobbyman", jtbl_00481060);
+
+INCLUDE_RODATA("online/lobbyman", D_00481080);
+
+INCLUDE_RODATA("online/lobbyman", D_00481090);
+
+INCLUDE_RODATA("online/lobbyman", D_004810A0);
+
+INCLUDE_RODATA("online/lobbyman", D_004810B0);
+
+INCLUDE_RODATA("online/lobbyman", D_004810C8);
+
+INCLUDE_RODATA("online/lobbyman", D_004810E0);
+
+INCLUDE_RODATA("online/lobbyman", D_00481110);
+
+INCLUDE_RODATA("online/lobbyman", D_00481130);
+
+INCLUDE_RODATA("online/lobbyman", D_00481150);
+
+INCLUDE_RODATA("online/lobbyman", D_00481170);
+
+INCLUDE_RODATA("online/lobbyman", D_00481190);
+
+INCLUDE_RODATA("online/lobbyman", D_004811B0);
+
+INCLUDE_RODATA("online/lobbyman", D_004811D0);
+
+INCLUDE_RODATA("online/lobbyman", D_004811F0);
+
+INCLUDE_RODATA("online/lobbyman", D_00481210);
+
+INCLUDE_RODATA("online/lobbyman", D_00481230);
+
+INCLUDE_RODATA("online/lobbyman", D_00481250);
+
+INCLUDE_RODATA("online/lobbyman", D_00481270);
+
+INCLUDE_RODATA("online/lobbyman", D_00481290);
+
+INCLUDE_RODATA("online/lobbyman", D_004812B0);
+
+INCLUDE_RODATA("online/lobbyman", D_004812D0);
+
+INCLUDE_RODATA("online/lobbyman", D_00481320);
+
+INCLUDE_RODATA("online/lobbyman", D_00481370);
+
+INCLUDE_RODATA("online/lobbyman", D_00481380);
+
+INCLUDE_RODATA("online/lobbyman", D_00481390);
+
+INCLUDE_RODATA("online/lobbyman", D_004813A0);
+
+INCLUDE_RODATA("online/lobbyman", D_004813B0);
+

@@ -19,3 +19,5 @@ INCLUDE_ASM("fe/felocale", func_00195AA0);
 
 INCLUDE_ASM("fe/felocale", loadCommon__9cFELocale);
 
+INCLUDE_RODATA("fe/felocale", D_004603F0);
+

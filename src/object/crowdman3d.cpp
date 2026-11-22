@@ -42,3 +42,5 @@ INCLUDE_ASM("object/crowdman3d", func_00344FC0);
 
 INCLUDE_ASM("object/crowdman3d", func_00344FF8);
 
+INCLUDE_RODATA("object/crowdman3d", D_0048E768);
+

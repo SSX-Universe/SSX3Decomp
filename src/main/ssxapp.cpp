@@ -34,3 +34,471 @@ INCLUDE_ASM("main/ssxapp", func_00228C08);
 
 INCLUDE_ASM("main/ssxapp", initOnline);
 
+INCLUDE_RODATA("main/ssxapp", D_00479918);
+
+INCLUDE_RODATA("main/ssxapp", D_00479938);
+
+INCLUDE_RODATA("main/ssxapp", D_00479950);
+
+INCLUDE_RODATA("main/ssxapp", D_00479968);
+
+INCLUDE_RODATA("main/ssxapp", D_00479980);
+
+INCLUDE_RODATA("main/ssxapp", D_00479998);
+
+INCLUDE_RODATA("main/ssxapp", D_004799B0);
+
+INCLUDE_RODATA("main/ssxapp", D_004799C8);
+
+INCLUDE_RODATA("main/ssxapp", D_004799E0);
+
+INCLUDE_RODATA("main/ssxapp", D_004799F8);
+
+INCLUDE_RODATA("main/ssxapp", D_00479A10);
+
+INCLUDE_RODATA("main/ssxapp", D_00479A28);
+
+INCLUDE_RODATA("main/ssxapp", D_00479A40);
+
+INCLUDE_RODATA("main/ssxapp", D_00479A50);
+
+INCLUDE_RODATA("main/ssxapp", D_00479A60);
+
+INCLUDE_RODATA("main/ssxapp", D_00479A70);
+
+INCLUDE_RODATA("main/ssxapp", D_00479A80);
+
+INCLUDE_RODATA("main/ssxapp", D_00479A90);
+
+INCLUDE_RODATA("main/ssxapp", D_00479AA0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479AB0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479AC0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479AD0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479AE0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479AF0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479B00);
+
+INCLUDE_RODATA("main/ssxapp", D_00479B10);
+
+INCLUDE_RODATA("main/ssxapp", D_00479B20);
+
+INCLUDE_RODATA("main/ssxapp", D_00479B30);
+
+INCLUDE_RODATA("main/ssxapp", D_00479B40);
+
+INCLUDE_RODATA("main/ssxapp", D_00479B50);
+
+INCLUDE_RODATA("main/ssxapp", D_00479B60);
+
+INCLUDE_RODATA("main/ssxapp", D_00479B70);
+
+INCLUDE_RODATA("main/ssxapp", D_00479B80);
+
+INCLUDE_RODATA("main/ssxapp", D_00479B90);
+
+INCLUDE_RODATA("main/ssxapp", D_00479BA0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479BB0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479BC0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479BD0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479BE0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479BF0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479C00);
+
+INCLUDE_RODATA("main/ssxapp", D_00479C10);
+
+INCLUDE_RODATA("main/ssxapp", D_00479C28);
+
+INCLUDE_RODATA("main/ssxapp", D_00479C38);
+
+INCLUDE_RODATA("main/ssxapp", D_00479C48);
+
+INCLUDE_RODATA("main/ssxapp", D_00479C58);
+
+INCLUDE_RODATA("main/ssxapp", D_00479C68);
+
+INCLUDE_RODATA("main/ssxapp", D_00479C78);
+
+INCLUDE_RODATA("main/ssxapp", D_00479C88);
+
+INCLUDE_RODATA("main/ssxapp", D_00479C98);
+
+INCLUDE_RODATA("main/ssxapp", D_00479CA8);
+
+INCLUDE_RODATA("main/ssxapp", D_00479CB8);
+
+INCLUDE_RODATA("main/ssxapp", D_00479CC8);
+
+INCLUDE_RODATA("main/ssxapp", D_00479CD8);
+
+INCLUDE_RODATA("main/ssxapp", D_00479CE8);
+
+INCLUDE_RODATA("main/ssxapp", D_00479CF8);
+
+INCLUDE_RODATA("main/ssxapp", D_00479D10);
+
+INCLUDE_RODATA("main/ssxapp", D_00479D28);
+
+INCLUDE_RODATA("main/ssxapp", D_00479D40);
+
+INCLUDE_RODATA("main/ssxapp", D_00479D58);
+
+INCLUDE_RODATA("main/ssxapp", D_00479D70);
+
+INCLUDE_RODATA("main/ssxapp", D_00479D88);
+
+INCLUDE_RODATA("main/ssxapp", D_00479DA0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479DB0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479DC0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479DD0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479DE0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479DF0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479E00);
+
+INCLUDE_RODATA("main/ssxapp", D_00479E10);
+
+INCLUDE_RODATA("main/ssxapp", D_00479E28);
+
+INCLUDE_RODATA("main/ssxapp", D_00479E40);
+
+INCLUDE_RODATA("main/ssxapp", D_00479E58);
+
+INCLUDE_RODATA("main/ssxapp", D_00479E68);
+
+INCLUDE_RODATA("main/ssxapp", D_00479E80);
+
+INCLUDE_RODATA("main/ssxapp", D_00479E98);
+
+INCLUDE_RODATA("main/ssxapp", D_00479EA8);
+
+INCLUDE_RODATA("main/ssxapp", D_00479EB8);
+
+INCLUDE_RODATA("main/ssxapp", D_00479ED0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479EE0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479EF0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479F08);
+
+INCLUDE_RODATA("main/ssxapp", D_00479F18);
+
+INCLUDE_RODATA("main/ssxapp", D_00479F28);
+
+INCLUDE_RODATA("main/ssxapp", D_00479F38);
+
+INCLUDE_RODATA("main/ssxapp", D_00479F48);
+
+INCLUDE_RODATA("main/ssxapp", D_00479F60);
+
+INCLUDE_RODATA("main/ssxapp", D_00479F70);
+
+INCLUDE_RODATA("main/ssxapp", D_00479F80);
+
+INCLUDE_RODATA("main/ssxapp", D_00479F90);
+
+INCLUDE_RODATA("main/ssxapp", D_00479FA0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479FB8);
+
+INCLUDE_RODATA("main/ssxapp", D_00479FD0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479FE0);
+
+INCLUDE_RODATA("main/ssxapp", D_00479FF0);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A008);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A020);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A038);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A050);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A068);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A080);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A098);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A0A8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A0B8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A0C8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A0D8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A0E8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A100);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A110);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A128);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A138);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A148);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A158);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A168);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A178);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A188);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A198);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A1A8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A1B8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A1C8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A1D8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A1E8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A1F8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A208);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A218);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A228);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A238);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A248);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A258);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A268);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A278);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A288);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A298);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A2A8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A2B8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A2C8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A2D8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A2E8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A2F8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A308);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A318);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A328);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A338);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A348);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A358);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A368);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A380);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A398);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A3A8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A3B8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A3C8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A3E0);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A3F8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A410);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A428);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A440);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A460);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A480);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A4A0);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A4B8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A4D8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A4F8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A510);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A530);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A550);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A578);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A598);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A5B8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A5D8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A5F8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A608);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A618);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A630);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A640);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A650);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A660);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A670);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A680);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A690);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A6A0);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A6B8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A6D0);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A6E8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A700);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A718);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A728);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A740);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A758);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A770);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A788);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A798);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A7A8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A7B8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A7C8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A7D8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A7E8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A7F8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A808);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A818);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A828);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A840);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A858);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A870);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A888);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A8D0);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A8E0);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A8F8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A910);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A928);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A940);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A958);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A968);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A978);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A988);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A998);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A9C8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A9D8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A9E8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047A9F8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047AA08);
+
+INCLUDE_RODATA("main/ssxapp", D_0047AA20);
+
+INCLUDE_RODATA("main/ssxapp", D_0047AA58);
+
+INCLUDE_RODATA("main/ssxapp", D_0047AA68);
+
+INCLUDE_RODATA("main/ssxapp", D_0047AA78);
+
+INCLUDE_RODATA("main/ssxapp", D_0047AA90);
+
+INCLUDE_RODATA("main/ssxapp", D_0047AAA0);
+
+INCLUDE_RODATA("main/ssxapp", D_0047AAC8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047AAD8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047AAE8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047AAF8);
+
+INCLUDE_RODATA("main/ssxapp", D_0047AB08);
+
+INCLUDE_RODATA("main/ssxapp", D_0047AB18);
+
+INCLUDE_RODATA("main/ssxapp", D_0047AB30);
+
+INCLUDE_RODATA("main/ssxapp", D_0047AB40);
+

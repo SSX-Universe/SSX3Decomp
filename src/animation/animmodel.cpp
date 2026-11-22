@@ -46,3 +46,29 @@ INCLUDE_ASM("animation/animmodel", getBoneSkelIndex__10cAnimModeliPCc);
 
 INCLUDE_ASM("animation/animmodel", getGraftMask__10cAnimModeliPCc);
 
+INCLUDE_RODATA("animation/animmodel", D_00489C70);
+
+INCLUDE_RODATA("animation/animmodel", D_00489C80);
+
+INCLUDE_RODATA("animation/animmodel", D_00489C90);
+
+INCLUDE_RODATA("animation/animmodel", D_00489CA0);
+
+INCLUDE_RODATA("animation/animmodel", D_00489CB0);
+
+INCLUDE_RODATA("animation/animmodel", D_00489CC0);
+
+INCLUDE_RODATA("animation/animmodel", D_00489CD0);
+
+INCLUDE_RODATA("animation/animmodel", D_00489CE0);
+
+INCLUDE_RODATA("animation/animmodel", D_00489CF0);
+
+INCLUDE_RODATA("animation/animmodel", D_00489D08);
+
+INCLUDE_RODATA("animation/animmodel", D_00489D18);
+
+INCLUDE_RODATA("animation/animmodel", D_00489D30);
+
+INCLUDE_RODATA("animation/animmodel", D_00489D40);
+

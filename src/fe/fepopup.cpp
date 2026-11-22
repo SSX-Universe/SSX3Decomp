@@ -1,8 +1,26 @@
 #include "common.h"
 
+INCLUDE_RODATA("fe/fepopup", D_004644A8);
+
+INCLUDE_RODATA("fe/fepopup", D_004644C0);
+
+INCLUDE_RODATA("fe/fepopup", D_004644D8);
+
+INCLUDE_RODATA("fe/fepopup", D_004644F0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464508);
+
 INCLUDE_ASM("fe/fepopup", func_001B7E40);
 
+INCLUDE_RODATA("fe/fepopup", D_00464588);
+
 INCLUDE_ASM("fe/fepopup", func_001B8238);
+
+INCLUDE_RODATA("fe/fepopup", D_00464608);
+
+INCLUDE_RODATA("fe/fepopup", D_00464628);
+
+INCLUDE_RODATA("fe/fepopup", D_00464640);
 
 INCLUDE_ASM("fe/fepopup", func_001B83C0);
 
@@ -22,11 +40,53 @@ INCLUDE_ASM("fe/fepopup", func_001B8A08);
 
 INCLUDE_ASM("fe/fepopup", func_001B8AA0);
 
+INCLUDE_RODATA("fe/fepopup", D_00464740);
+
+INCLUDE_RODATA("fe/fepopup", D_00464750);
+
+INCLUDE_RODATA("fe/fepopup", D_00464768);
+
+INCLUDE_RODATA("fe/fepopup", D_00464780);
+
+INCLUDE_RODATA("fe/fepopup", D_00464790);
+
+INCLUDE_RODATA("fe/fepopup", D_004647A8);
+
+INCLUDE_RODATA("fe/fepopup", D_004647B8);
+
+INCLUDE_RODATA("fe/fepopup", D_004647D0);
+
+INCLUDE_RODATA("fe/fepopup", D_004647E0);
+
+INCLUDE_RODATA("fe/fepopup", D_004647F8);
+
+INCLUDE_RODATA("fe/fepopup", D_00464810);
+
+INCLUDE_RODATA("fe/fepopup", D_00464828);
+
+INCLUDE_RODATA("fe/fepopup", D_00464838);
+
+INCLUDE_RODATA("fe/fepopup", D_00464848);
+
+INCLUDE_RODATA("fe/fepopup", D_00464860);
+
 INCLUDE_ASM("fe/fepopup", func_001B8C38);
 
 INCLUDE_ASM("fe/fepopup", func_001B9088);
 
 INCLUDE_ASM("fe/fepopup", func_001B91C8);
+
+INCLUDE_RODATA("fe/fepopup", D_004648A8);
+
+INCLUDE_RODATA("fe/fepopup", D_004648C8);
+
+INCLUDE_RODATA("fe/fepopup", D_004648E0);
+
+INCLUDE_RODATA("fe/fepopup", D_004648F8);
+
+INCLUDE_RODATA("fe/fepopup", D_00464910);
+
+INCLUDE_RODATA("fe/fepopup", D_00464930);
 
 INCLUDE_ASM("fe/fepopup", func_001B92C8);
 
@@ -86,6 +146,26 @@ INCLUDE_ASM("fe/fepopup", func_001BA8B8);
 
 INCLUDE_ASM("fe/fepopup", func_001BA9F8);
 
+INCLUDE_RODATA("fe/fepopup", D_00464960);
+
+INCLUDE_RODATA("fe/fepopup", D_00464978);
+
+INCLUDE_RODATA("fe/fepopup", D_00464998);
+
+INCLUDE_RODATA("fe/fepopup", D_004649B8);
+
+INCLUDE_RODATA("fe/fepopup", D_004649D8);
+
+INCLUDE_RODATA("fe/fepopup", D_004649F8);
+
+INCLUDE_RODATA("fe/fepopup", D_00464A08);
+
+INCLUDE_RODATA("fe/fepopup", D_00464A18);
+
+INCLUDE_RODATA("fe/fepopup", D_00464A28);
+
+INCLUDE_RODATA("fe/fepopup", D_00464A38);
+
 INCLUDE_ASM("fe/fepopup", func_001BAA88);
 
 INCLUDE_ASM("fe/fepopup", func_001BAB28);
@@ -93,6 +173,8 @@ INCLUDE_ASM("fe/fepopup", func_001BAB28);
 INCLUDE_ASM("fe/fepopup", func_001BAC90);
 
 INCLUDE_ASM("fe/fepopup", func_001BADE8);
+
+INCLUDE_RODATA("fe/fepopup", D_00464AD0);
 
 INCLUDE_ASM("fe/fepopup", func_001BAED8);
 
@@ -158,6 +240,64 @@ INCLUDE_ASM("fe/fepopup", func_001BC728);
 
 INCLUDE_ASM("fe/fepopup", func_001BC818);
 
+INCLUDE_RODATA("fe/fepopup", D_00464B10);
+
+INCLUDE_RODATA("fe/fepopup", D_00464B20);
+
+INCLUDE_RODATA("fe/fepopup", D_00464B30);
+
+INCLUDE_RODATA("fe/fepopup", D_00464B40);
+
+INCLUDE_RODATA("fe/fepopup", D_00464B50);
+
+INCLUDE_RODATA("fe/fepopup", D_00464B60);
+
+INCLUDE_RODATA("fe/fepopup", D_00464B70);
+
+INCLUDE_RODATA("fe/fepopup", D_00464B80);
+
+INCLUDE_RODATA("fe/fepopup", D_00464B90);
+
+INCLUDE_RODATA("fe/fepopup", D_00464BA0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464BB0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464BC0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464BD0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464BE0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464BF0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464C08);
+
+INCLUDE_RODATA("fe/fepopup", D_00464C20);
+
+INCLUDE_RODATA("fe/fepopup", D_00464C38);
+
+INCLUDE_RODATA("fe/fepopup", D_00464C50);
+
+INCLUDE_RODATA("fe/fepopup", D_00464C68);
+
+INCLUDE_RODATA("fe/fepopup", D_00464C78);
+
+INCLUDE_RODATA("fe/fepopup", D_00464C90);
+
+INCLUDE_RODATA("fe/fepopup", D_00464CA0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464CB8);
+
+INCLUDE_RODATA("fe/fepopup", D_00464CC8);
+
+INCLUDE_RODATA("fe/fepopup", D_00464CE8);
+
+INCLUDE_RODATA("fe/fepopup", D_00464D08);
+
+INCLUDE_RODATA("fe/fepopup", D_00464D30);
+
+INCLUDE_RODATA("fe/fepopup", D_00464D50);
+
 INCLUDE_ASM("fe/fepopup", func_001BC990);
 
 INCLUDE_ASM("fe/fepopup", func_001BCB58);
@@ -172,6 +312,58 @@ INCLUDE_ASM("fe/fepopup", func_001BCE18);
 
 INCLUDE_ASM("fe/fepopup", func_001BCE38);
 
+INCLUDE_RODATA("fe/fepopup", D_00464DA0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464DB0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464DC0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464DD0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464DE8);
+
+INCLUDE_RODATA("fe/fepopup", D_00464E00);
+
+INCLUDE_RODATA("fe/fepopup", D_00464E10);
+
+INCLUDE_RODATA("fe/fepopup", D_00464E20);
+
+INCLUDE_RODATA("fe/fepopup", D_00464E30);
+
+INCLUDE_RODATA("fe/fepopup", D_00464E40);
+
+INCLUDE_RODATA("fe/fepopup", D_00464E50);
+
+INCLUDE_RODATA("fe/fepopup", D_00464E60);
+
+INCLUDE_RODATA("fe/fepopup", D_00464E70);
+
+INCLUDE_RODATA("fe/fepopup", D_00464E80);
+
+INCLUDE_RODATA("fe/fepopup", D_00464E90);
+
+INCLUDE_RODATA("fe/fepopup", D_00464EA0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464EB0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464EC8);
+
+INCLUDE_RODATA("fe/fepopup", D_00464EE0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464EF8);
+
+INCLUDE_RODATA("fe/fepopup", D_00464F10);
+
+INCLUDE_RODATA("fe/fepopup", D_00464F20);
+
+INCLUDE_RODATA("fe/fepopup", D_00464F30);
+
+INCLUDE_RODATA("fe/fepopup", D_00464F40);
+
+INCLUDE_RODATA("fe/fepopup", D_00464F50);
+
+INCLUDE_RODATA("fe/fepopup", D_00464F60);
+
 INCLUDE_ASM("fe/fepopup", func_001BD1B8);
 
 INCLUDE_ASM("fe/fepopup", func_001BD428);
@@ -181,6 +373,12 @@ INCLUDE_ASM("fe/fepopup", func_001BD460);
 INCLUDE_ASM("fe/fepopup", func_001BD540);
 
 INCLUDE_ASM("fe/fepopup", func_001BD610);
+
+INCLUDE_RODATA("fe/fepopup", D_00464FA8);
+
+INCLUDE_RODATA("fe/fepopup", D_00464FC0);
+
+INCLUDE_RODATA("fe/fepopup", D_00464FD8);
 
 INCLUDE_ASM("fe/fepopup", func_001BD738);
 
@@ -270,6 +468,106 @@ INCLUDE_ASM("fe/fepopup", func_001BFCC0);
 
 INCLUDE_ASM("fe/fepopup", func_001BFD98);
 
+INCLUDE_RODATA("fe/fepopup", D_004650A0);
+
+INCLUDE_RODATA("fe/fepopup", D_004650B8);
+
+INCLUDE_RODATA("fe/fepopup", D_004650D0);
+
+INCLUDE_RODATA("fe/fepopup", D_004650F0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465108);
+
+INCLUDE_RODATA("fe/fepopup", D_00465128);
+
+INCLUDE_RODATA("fe/fepopup", D_00465148);
+
+INCLUDE_RODATA("fe/fepopup", D_00465160);
+
+INCLUDE_RODATA("fe/fepopup", D_00465178);
+
+INCLUDE_RODATA("fe/fepopup", D_00465198);
+
+INCLUDE_RODATA("fe/fepopup", D_004651B0);
+
+INCLUDE_RODATA("fe/fepopup", D_004651C8);
+
+INCLUDE_RODATA("fe/fepopup", D_004651E0);
+
+INCLUDE_RODATA("fe/fepopup", D_004651F8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465208);
+
+INCLUDE_RODATA("fe/fepopup", D_00465218);
+
+INCLUDE_RODATA("fe/fepopup", D_00465228);
+
+INCLUDE_RODATA("fe/fepopup", D_00465238);
+
+INCLUDE_RODATA("fe/fepopup", D_00465248);
+
+INCLUDE_RODATA("fe/fepopup", D_00465260);
+
+INCLUDE_RODATA("fe/fepopup", D_00465278);
+
+INCLUDE_RODATA("fe/fepopup", D_00465290);
+
+INCLUDE_RODATA("fe/fepopup", D_004652B0);
+
+INCLUDE_RODATA("fe/fepopup", D_004652C0);
+
+INCLUDE_RODATA("fe/fepopup", D_004652D0);
+
+INCLUDE_RODATA("fe/fepopup", D_004652E0);
+
+INCLUDE_RODATA("fe/fepopup", D_004652F0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465300);
+
+INCLUDE_RODATA("fe/fepopup", D_00465318);
+
+INCLUDE_RODATA("fe/fepopup", D_00465330);
+
+INCLUDE_RODATA("fe/fepopup", D_00465348);
+
+INCLUDE_RODATA("fe/fepopup", D_00465360);
+
+INCLUDE_RODATA("fe/fepopup", D_00465380);
+
+INCLUDE_RODATA("fe/fepopup", D_00465398);
+
+INCLUDE_RODATA("fe/fepopup", D_004653A8);
+
+INCLUDE_RODATA("fe/fepopup", D_004653C8);
+
+INCLUDE_RODATA("fe/fepopup", D_004653F0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465408);
+
+INCLUDE_RODATA("fe/fepopup", D_00465420);
+
+INCLUDE_RODATA("fe/fepopup", D_00465430);
+
+INCLUDE_RODATA("fe/fepopup", D_00465440);
+
+INCLUDE_RODATA("fe/fepopup", D_00465458);
+
+INCLUDE_RODATA("fe/fepopup", D_00465470);
+
+INCLUDE_RODATA("fe/fepopup", D_00465480);
+
+INCLUDE_RODATA("fe/fepopup", D_004654A0);
+
+INCLUDE_RODATA("fe/fepopup", D_004654C0);
+
+INCLUDE_RODATA("fe/fepopup", D_004654E0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465500);
+
+INCLUDE_RODATA("fe/fepopup", D_00465510);
+
+INCLUDE_RODATA("fe/fepopup", D_00465530);
+
 INCLUDE_ASM("fe/fepopup", func_001BFE70);
 
 INCLUDE_ASM("fe/fepopup", func_001C0138);
@@ -302,6 +600,66 @@ INCLUDE_ASM("fe/fepopup", func_001C0B20);
 
 INCLUDE_ASM("fe/fepopup", func_001C0CE0);
 
+INCLUDE_RODATA("fe/fepopup", D_00465568);
+
+INCLUDE_RODATA("fe/fepopup", D_00465580);
+
+INCLUDE_RODATA("fe/fepopup", D_00465590);
+
+INCLUDE_RODATA("fe/fepopup", D_004655A0);
+
+INCLUDE_RODATA("fe/fepopup", D_004655B0);
+
+INCLUDE_RODATA("fe/fepopup", D_004655C0);
+
+INCLUDE_RODATA("fe/fepopup", D_004655D0);
+
+INCLUDE_RODATA("fe/fepopup", D_004655E0);
+
+INCLUDE_RODATA("fe/fepopup", D_004655F0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465600);
+
+INCLUDE_RODATA("fe/fepopup", D_00465610);
+
+INCLUDE_RODATA("fe/fepopup", D_00465620);
+
+INCLUDE_RODATA("fe/fepopup", D_00465630);
+
+INCLUDE_RODATA("fe/fepopup", D_00465640);
+
+INCLUDE_RODATA("fe/fepopup", D_00465650);
+
+INCLUDE_RODATA("fe/fepopup", D_00465660);
+
+INCLUDE_RODATA("fe/fepopup", D_00465670);
+
+INCLUDE_RODATA("fe/fepopup", D_00465680);
+
+INCLUDE_RODATA("fe/fepopup", D_00465690);
+
+INCLUDE_RODATA("fe/fepopup", D_004656A0);
+
+INCLUDE_RODATA("fe/fepopup", D_004656B0);
+
+INCLUDE_RODATA("fe/fepopup", D_004656C0);
+
+INCLUDE_RODATA("fe/fepopup", D_004656D0);
+
+INCLUDE_RODATA("fe/fepopup", D_004656E0);
+
+INCLUDE_RODATA("fe/fepopup", D_004656F0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465700);
+
+INCLUDE_RODATA("fe/fepopup", D_00465710);
+
+INCLUDE_RODATA("fe/fepopup", D_00465720);
+
+INCLUDE_RODATA("fe/fepopup", D_00465730);
+
+INCLUDE_RODATA("fe/fepopup", D_00465740);
+
 INCLUDE_ASM("fe/fepopup", func_001C0D28);
 
 INCLUDE_ASM("fe/fepopup", func_001C0E88);
@@ -328,6 +686,54 @@ INCLUDE_ASM("fe/fepopup", func_001C17E0);
 
 INCLUDE_ASM("fe/fepopup", func_001C17F8);
 
+INCLUDE_RODATA("fe/fepopup", D_00465778);
+
+INCLUDE_RODATA("fe/fepopup", D_00465798);
+
+INCLUDE_RODATA("fe/fepopup", D_004657C0);
+
+INCLUDE_RODATA("fe/fepopup", D_004657E0);
+
+INCLUDE_RODATA("fe/fepopup", D_004657F8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465808);
+
+INCLUDE_RODATA("fe/fepopup", D_00465818);
+
+INCLUDE_RODATA("fe/fepopup", D_00465828);
+
+INCLUDE_RODATA("fe/fepopup", D_00465838);
+
+INCLUDE_RODATA("fe/fepopup", D_00465848);
+
+INCLUDE_RODATA("fe/fepopup", D_00465858);
+
+INCLUDE_RODATA("fe/fepopup", D_00465868);
+
+INCLUDE_RODATA("fe/fepopup", D_00465878);
+
+INCLUDE_RODATA("fe/fepopup", D_00465890);
+
+INCLUDE_RODATA("fe/fepopup", D_004658A0);
+
+INCLUDE_RODATA("fe/fepopup", D_004658B0);
+
+INCLUDE_RODATA("fe/fepopup", D_004658C0);
+
+INCLUDE_RODATA("fe/fepopup", D_004658D0);
+
+INCLUDE_RODATA("fe/fepopup", D_004658E0);
+
+INCLUDE_RODATA("fe/fepopup", D_004658F0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465900);
+
+INCLUDE_RODATA("fe/fepopup", D_00465918);
+
+INCLUDE_RODATA("fe/fepopup", D_00465938);
+
+INCLUDE_RODATA("fe/fepopup", D_00465958);
+
 INCLUDE_ASM("fe/fepopup", func_001C19C8);
 
 INCLUDE_ASM("fe/fepopup", func_001C1B48);
@@ -343,6 +749,24 @@ INCLUDE_ASM("fe/fepopup", func_001C1D10);
 INCLUDE_ASM("fe/fepopup", func_001C1D30);
 
 INCLUDE_ASM("fe/fepopup", func_001C1E08);
+
+INCLUDE_RODATA("fe/fepopup", D_00465A38);
+
+INCLUDE_RODATA("fe/fepopup", D_00465A48);
+
+INCLUDE_RODATA("fe/fepopup", D_00465A60);
+
+INCLUDE_RODATA("fe/fepopup", D_00465A80);
+
+INCLUDE_RODATA("fe/fepopup", D_00465A90);
+
+INCLUDE_RODATA("fe/fepopup", D_00465AA8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465AC0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465AD0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465AE0);
 
 INCLUDE_ASM("fe/fepopup", func_001C1EA8);
 
@@ -363,6 +787,26 @@ INCLUDE_ASM("fe/fepopup", func_001C2418);
 INCLUDE_ASM("fe/fepopup", func_001C2468);
 
 INCLUDE_ASM("fe/fepopup", func_001C2578);
+
+INCLUDE_RODATA("fe/fepopup", D_00465B20);
+
+INCLUDE_RODATA("fe/fepopup", D_00465B38);
+
+INCLUDE_RODATA("fe/fepopup", D_00465B50);
+
+INCLUDE_RODATA("fe/fepopup", D_00465B70);
+
+INCLUDE_RODATA("fe/fepopup", D_00465B88);
+
+INCLUDE_RODATA("fe/fepopup", D_00465BA0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465BB0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465BC0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465BE0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465C00);
 
 INCLUDE_ASM("fe/fepopup", func_001C2740);
 
@@ -391,6 +835,60 @@ INCLUDE_ASM("fe/fepopup", func_001C32B8);
 INCLUDE_ASM("fe/fepopup", func_001C3310);
 
 INCLUDE_ASM("fe/fepopup", func_001C3570);
+
+INCLUDE_RODATA("fe/fepopup", D_00465C48);
+
+INCLUDE_RODATA("fe/fepopup", D_00465C68);
+
+INCLUDE_RODATA("fe/fepopup", D_00465C78);
+
+INCLUDE_RODATA("fe/fepopup", D_00465C88);
+
+INCLUDE_RODATA("fe/fepopup", D_00465C98);
+
+INCLUDE_RODATA("fe/fepopup", D_00465CA8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465CB8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465CC8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465CE0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465CF0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465D00);
+
+INCLUDE_RODATA("fe/fepopup", D_00465D10);
+
+INCLUDE_RODATA("fe/fepopup", D_00465D20);
+
+INCLUDE_RODATA("fe/fepopup", D_00465D30);
+
+INCLUDE_RODATA("fe/fepopup", D_00465D40);
+
+INCLUDE_RODATA("fe/fepopup", D_00465D50);
+
+INCLUDE_RODATA("fe/fepopup", D_00465D60);
+
+INCLUDE_RODATA("fe/fepopup", D_00465D70);
+
+INCLUDE_RODATA("fe/fepopup", D_00465D80);
+
+INCLUDE_RODATA("fe/fepopup", D_00465D90);
+
+INCLUDE_RODATA("fe/fepopup", D_00465DA0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465DB0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465DC0);
+
+INCLUDE_RODATA("fe/fepopup", D_00465DD8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465DF8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465E10);
+
+INCLUDE_RODATA("fe/fepopup", D_00465E20);
 
 INCLUDE_ASM("fe/fepopup", func_001C3668);
 
@@ -570,6 +1068,86 @@ INCLUDE_ASM("fe/fepopup", func_001CA0F0);
 
 INCLUDE_ASM("fe/fepopup", func_001CA150);
 
+INCLUDE_RODATA("fe/fepopup", D_00465E58);
+
+INCLUDE_RODATA("fe/fepopup", D_00465E68);
+
+INCLUDE_RODATA("fe/fepopup", D_00465E78);
+
+INCLUDE_RODATA("fe/fepopup", D_00465E88);
+
+INCLUDE_RODATA("fe/fepopup", D_00465E98);
+
+INCLUDE_RODATA("fe/fepopup", D_00465EA8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465EB8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465EC8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465ED8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465EE8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465F00);
+
+INCLUDE_RODATA("fe/fepopup", D_00465F18);
+
+INCLUDE_RODATA("fe/fepopup", D_00465F28);
+
+INCLUDE_RODATA("fe/fepopup", D_00465F38);
+
+INCLUDE_RODATA("fe/fepopup", D_00465F48);
+
+INCLUDE_RODATA("fe/fepopup", D_00465F58);
+
+INCLUDE_RODATA("fe/fepopup", D_00465F70);
+
+INCLUDE_RODATA("fe/fepopup", D_00465F90);
+
+INCLUDE_RODATA("fe/fepopup", D_00465FA8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465FB8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465FC8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465FD8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465FE8);
+
+INCLUDE_RODATA("fe/fepopup", D_00465FF8);
+
+INCLUDE_RODATA("fe/fepopup", D_00466008);
+
+INCLUDE_RODATA("fe/fepopup", D_00466018);
+
+INCLUDE_RODATA("fe/fepopup", D_00466028);
+
+INCLUDE_RODATA("fe/fepopup", D_00466038);
+
+INCLUDE_RODATA("fe/fepopup", D_00466048);
+
+INCLUDE_RODATA("fe/fepopup", D_00466058);
+
+INCLUDE_RODATA("fe/fepopup", D_00466070);
+
+INCLUDE_RODATA("fe/fepopup", D_00466080);
+
+INCLUDE_RODATA("fe/fepopup", D_00466090);
+
+INCLUDE_RODATA("fe/fepopup", D_00466098);
+
+INCLUDE_RODATA("fe/fepopup", D_004660A8);
+
+INCLUDE_RODATA("fe/fepopup", D_004660B8);
+
+INCLUDE_RODATA("fe/fepopup", D_004660D8);
+
+INCLUDE_RODATA("fe/fepopup", D_004660E8);
+
+INCLUDE_RODATA("fe/fepopup", D_004660F8);
+
+INCLUDE_RODATA("fe/fepopup", D_00466110);
+
 INCLUDE_ASM("fe/fepopup", func_001CA180);
 
 INCLUDE_ASM("fe/fepopup", onWidgetEvent__12cScreenPopupP8cUIThingUi);
@@ -589,4 +1167,6 @@ INCLUDE_ASM("fe/fepopup", func_001CA598);
 INCLUDE_ASM("fe/fepopup", cScreenPopup_checkAndFixTextEntry);
 
 INCLUDE_ASM("fe/fepopup", func_001CA8A0);
+
+INCLUDE_RODATA("fe/fepopup", D_004661A0);
 

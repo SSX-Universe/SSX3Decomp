@@ -4,3 +4,7 @@ INCLUDE_ASM("online/dnasman", func_002563F8);
 
 INCLUDE_ASM("online/dnasman", func_00256460);
 
+INCLUDE_RODATA("online/dnasman", D_00480428);
+
+INCLUDE_RODATA("online/dnasman", D_00480438);
+

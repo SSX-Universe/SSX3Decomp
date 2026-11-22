@@ -59,3 +59,9 @@ INCLUDE_ASM("path/pathsys", func_0026B7D8);
 
 INCLUDE_ASM("path/pathsys", loadStartpoints__8cPathSysPc);
 
+INCLUDE_RODATA("path/pathsys", D_00481438);
+
+INCLUDE_RODATA("path/pathsys", D_00481448);
+
+INCLUDE_RODATA("path/pathsys", D_00481478);
+

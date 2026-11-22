@@ -114,7 +114,19 @@ INCLUDE_ASM("ai/ridermetrix", func_00119D40);
 
 INCLUDE_ASM("ai/ridermetrix", func_00119E38);
 
+INCLUDE_RODATA("ai/ridermetrix", D_00457820);
+
+INCLUDE_RODATA("ai/ridermetrix", D_00457830);
+
+INCLUDE_RODATA("ai/ridermetrix", D_00457840);
+
+INCLUDE_RODATA("ai/ridermetrix", D_00457850);
+
+INCLUDE_RODATA("ai/ridermetrix", D_00457860);
+
 INCLUDE_ASM("ai/ridermetrix", func_00119EF8);
 
 INCLUDE_ASM("ai/ridermetrix", cRiderMetrix_evAutoResetSurface);
+
+INCLUDE_RODATA("ai/ridermetrix", D_00457888);
 

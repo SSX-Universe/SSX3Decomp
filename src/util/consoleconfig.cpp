@@ -20,3 +20,15 @@ INCLUDE_ASM("util/consoleconfig", func_002C73C0);
 
 INCLUDE_ASM("util/consoleconfig", construct__14cConsoleConfig);
 
+INCLUDE_RODATA("util/consoleconfig", D_00486500);
+
+INCLUDE_RODATA("util/consoleconfig", D_00486510);
+
+INCLUDE_RODATA("util/consoleconfig", D_00486528);
+
+INCLUDE_RODATA("util/consoleconfig", D_00486540);
+
+INCLUDE_RODATA("util/consoleconfig", D_00486550);
+
+INCLUDE_RODATA("util/consoleconfig", D_00486560);
+

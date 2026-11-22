@@ -16,3 +16,7 @@ INCLUDE_ASM("ui/uitextscroll", func_003A1F18);
 
 INCLUDE_ASM("ui/uitextscroll", func_003A1F90);
 
+INCLUDE_RODATA("ui/uitextscroll", D_004940A8);
+
+INCLUDE_RODATA("ui/uitextscroll", D_004940B8);
+

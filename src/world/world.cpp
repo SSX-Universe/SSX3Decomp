@@ -24,3 +24,9 @@ INCLUDE_ASM("world/world", getNumProcessScripts__C6cWorldUi);
 
 INCLUDE_ASM("world/world", getProcessScripts__C6cWorldUi);
 
+INCLUDE_RODATA("world/world", D_00494D58);
+
+INCLUDE_RODATA("world/world", D_00494D68);
+
+INCLUDE_RODATA("world/world", D_00494D78);
+

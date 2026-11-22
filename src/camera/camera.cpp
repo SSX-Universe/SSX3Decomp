@@ -46,3 +46,15 @@ INCLUDE_ASM("camera/camera", switchChaseControllerTargetRider__7cCameraP6cRider)
 
 INCLUDE_ASM("camera/camera", func_0015EE00);
 
+INCLUDE_RODATA("camera/camera", D_0045B748);
+
+INCLUDE_RODATA("camera/camera", D_0045B760);
+
+INCLUDE_RODATA("camera/camera", D_0045B778);
+
+INCLUDE_RODATA("camera/camera", D_0045B790);
+
+INCLUDE_RODATA("camera/camera", D_0045B7A8);
+
+INCLUDE_RODATA("camera/camera", D_0045B888);
+

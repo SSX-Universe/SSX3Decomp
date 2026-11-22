@@ -48,5 +48,19 @@ INCLUDE_ASM("world/worldcache", update__11cWorldCache);
 
 INCLUDE_ASM("world/worldcache", initPageMap__11cWorldCache);
 
+INCLUDE_RODATA("world/worldcache", D_00494DE8);
+
+INCLUDE_RODATA("world/worldcache", D_00494E00);
+
+INCLUDE_RODATA("world/worldcache", D_00494E18);
+
+INCLUDE_RODATA("world/worldcache", D_00494E30);
+
+INCLUDE_RODATA("world/worldcache", D_00494E40);
+
+INCLUDE_RODATA("world/worldcache", D_00494E50);
+
+INCLUDE_RODATA("world/worldcache", D_00494E60);
+
 INCLUDE_ASM("world/worldcache", resetPageMap__11cWorldCache);
 

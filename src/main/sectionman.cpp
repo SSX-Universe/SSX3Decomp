@@ -27,6 +27,10 @@ INCLUDE_ASM("main/sectionman", func_0022D668);
 
 INCLUDE_ASM("main/sectionman", eventbegin__11cSectionMan15eSectionManMode);
 
+INCLUDE_RODATA("main/sectionman", D_0047B470);
+
+INCLUDE_RODATA("main/sectionman", D_0047B480);
+
 INCLUDE_ASM("main/sectionman", update__11cSectionMan);
 
 INCLUDE_ASM("main/sectionman", func_0022DE58);

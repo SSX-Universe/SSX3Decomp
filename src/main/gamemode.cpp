@@ -4,9 +4,89 @@ INCLUDE_ASM("main/gamemode", cGameModeMan_getGM);
 
 INCLUDE_ASM("main/gamemode", func_002380E8);
 
+INCLUDE_RODATA("main/gamemode", D_0047C0A8);
+
+INCLUDE_RODATA("main/gamemode", D_0047C0B8);
+
 INCLUDE_ASM("main/gamemode", cGameModeMan_initGameMode);
 
 INCLUDE_ASM("main/gamemode", func_002382B8);
 
 INCLUDE_ASM("main/gamemode", cGameModeMan_restartHeat);
+
+INCLUDE_RODATA("main/gamemode", D_0047C128);
+
+INCLUDE_RODATA("main/gamemode", D_0047C138);
+
+INCLUDE_RODATA("main/gamemode", D_0047C150);
+
+INCLUDE_RODATA("main/gamemode", D_0047C160);
+
+INCLUDE_RODATA("main/gamemode", D_0047C178);
+
+INCLUDE_RODATA("main/gamemode", D_0047C188);
+
+INCLUDE_RODATA("main/gamemode", jtbl_0047C1A0);
+
+INCLUDE_RODATA("main/gamemode", jtbl_0047C280);
+
+INCLUDE_RODATA("main/gamemode", D_0047C360);
+
+INCLUDE_RODATA("main/gamemode", D_0047C378);
+
+INCLUDE_RODATA("main/gamemode", D_0047C390);
+
+INCLUDE_RODATA("main/gamemode", D_0047C3A8);
+
+INCLUDE_RODATA("main/gamemode", D_0047C3B8);
+
+INCLUDE_RODATA("main/gamemode", D_0047C3D0);
+
+INCLUDE_RODATA("main/gamemode", D_0047C3E8);
+
+INCLUDE_RODATA("main/gamemode", D_0047C408);
+
+INCLUDE_RODATA("main/gamemode", D_0047C420);
+
+INCLUDE_RODATA("main/gamemode", jtbl_0047C440);
+
+INCLUDE_RODATA("main/gamemode", D_0047C520);
+
+INCLUDE_RODATA("main/gamemode", D_0047C538);
+
+INCLUDE_RODATA("main/gamemode", D_0047C608);
+
+INCLUDE_RODATA("main/gamemode", D_0047C6D8);
+
+INCLUDE_RODATA("main/gamemode", D_0047C7A8);
+
+INCLUDE_RODATA("main/gamemode", D_0047C878);
+
+INCLUDE_RODATA("main/gamemode", D_0047C948);
+
+INCLUDE_RODATA("main/gamemode", D_0047CA18);
+
+INCLUDE_RODATA("main/gamemode", D_0047CAE8);
+
+INCLUDE_RODATA("main/gamemode", D_0047CB60);
+
+INCLUDE_RODATA("main/gamemode", D_0047CBD8);
+
+INCLUDE_RODATA("main/gamemode", D_0047CC60);
+
+INCLUDE_RODATA("main/gamemode", D_0047CCC8);
+
+INCLUDE_RODATA("main/gamemode", D_0047CD30);
+
+INCLUDE_RODATA("main/gamemode", D_0047CD98);
+
+INCLUDE_RODATA("main/gamemode", D_0047CE00);
+
+INCLUDE_RODATA("main/gamemode", D_0047CE68);
+
+INCLUDE_RODATA("main/gamemode", D_0047CED0);
+
+INCLUDE_RODATA("main/gamemode", D_0047CF38);
+
+INCLUDE_RODATA("main/gamemode", D_0047CFA0);
 

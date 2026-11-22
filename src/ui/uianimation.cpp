@@ -10,3 +10,5 @@ INCLUDE_ASM("ui/uianimation", func_00397458);
 
 INCLUDE_ASM("ui/uianimation", start__12cUIAnimationUcUs);
 
+INCLUDE_RODATA("ui/uianimation", D_00493D60);
+

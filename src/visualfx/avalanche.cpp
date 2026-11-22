@@ -80,3 +80,13 @@ INCLUDE_ASM("visualfx/avalanche", resolve__10cAvalanchePv);
 
 INCLUDE_ASM("visualfx/avalanche", cAvalanche_resolveDataPointers);
 
+INCLUDE_RODATA("visualfx/avalanche", D_00487538);
+
+INCLUDE_RODATA("visualfx/avalanche", D_00487548);
+
+INCLUDE_RODATA("visualfx/avalanche", D_00487558);
+
+INCLUDE_RODATA("visualfx/avalanche", D_00487568);
+
+INCLUDE_RODATA("visualfx/avalanche", D_00487578);
+

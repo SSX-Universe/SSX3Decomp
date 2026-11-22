@@ -20,3 +20,9 @@ INCLUDE_ASM("viewer/viewer", func_002FE668);
 
 INCLUDE_ASM("viewer/viewer", cViewer_addParticle);
 
+INCLUDE_RODATA("viewer/viewer", D_00489718);
+
+INCLUDE_RODATA("viewer/viewer", D_00489730);
+
+INCLUDE_RODATA("viewer/viewer", D_00489740);
+

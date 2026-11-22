@@ -10,6 +10,50 @@ INCLUDE_ASM("fe/festaterewards", setChallengeStats);
 
 INCLUDE_ASM("fe/festaterewards", func_001CED90);
 
+INCLUDE_RODATA("fe/festaterewards", D_00466BB8);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466BD0);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466BE8);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466C00);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466C10);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466C20);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466C30);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466C40);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466C50);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466C60);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466C70);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466C80);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466C90);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466CA8);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466CB8);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466CC8);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466CE0);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466CF8);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466D10);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466D28);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466D38);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466D50);
+
 INCLUDE_ASM("fe/festaterewards", func_001CEEA0);
 
 INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_onCreateScreen);
@@ -19,6 +63,54 @@ INCLUDE_ASM("fe/festaterewards", func_001CF168);
 INCLUDE_ASM("fe/festaterewards", func_001CF238);
 
 INCLUDE_ASM("fe/festaterewards", func_001CF270);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466D88);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466DA0);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466DB0);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466DC0);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466DD8);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466DE8);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466DF8);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466E08);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466E18);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466E30);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466E40);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466E50);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466E60);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466E70);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466E88);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466EA0);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466EB0);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466EC0);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466ED0);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466EE8);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466EF8);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466F10);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466F20);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466F30);
 
 INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_onWidgetCreate);
 
@@ -128,6 +220,54 @@ INCLUDE_ASM("fe/festaterewards", func_001D1B68);
 
 INCLUDE_ASM("fe/festaterewards", cFEStatePreviewReward_onCreateScreen);
 
+INCLUDE_RODATA("fe/festaterewards", D_00466F78);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466F90);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466FB0);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466FC8);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466FE0);
+
+INCLUDE_RODATA("fe/festaterewards", D_00466FF8);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467010);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467028);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467040);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467050);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467060);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467070);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467098);
+
+INCLUDE_RODATA("fe/festaterewards", D_004670C8);
+
+INCLUDE_RODATA("fe/festaterewards", D_004670F0);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467118);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467140);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467150);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467160);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467170);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467188);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467198);
+
+INCLUDE_RODATA("fe/festaterewards", D_004671A8);
+
+INCLUDE_RODATA("fe/festaterewards", D_004671C0);
+
 INCLUDE_ASM("fe/festaterewards", cFEStatePreviewReward_onWidgetCreate);
 
 INCLUDE_ASM("fe/festaterewards", func_001D1F78);
@@ -227,4 +367,148 @@ INCLUDE_ASM("fe/festaterewards", func_001D4918);
 INCLUDE_ASM("fe/festaterewards", func_001D4A20);
 
 INCLUDE_ASM("fe/festaterewards", func_001D4B20);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467208);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467218);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467228);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467238);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467250);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467260);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467270);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467280);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467298);
+
+INCLUDE_RODATA("fe/festaterewards", D_004672A0);
+
+INCLUDE_RODATA("fe/festaterewards", D_004672B0);
+
+INCLUDE_RODATA("fe/festaterewards", D_004672C0);
+
+INCLUDE_RODATA("fe/festaterewards", D_004672D0);
+
+INCLUDE_RODATA("fe/festaterewards", D_004672E0);
+
+INCLUDE_RODATA("fe/festaterewards", D_004672F0);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467308);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467320);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467338);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467348);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467358);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467368);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467380);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467398);
+
+INCLUDE_RODATA("fe/festaterewards", D_004673B0);
+
+INCLUDE_RODATA("fe/festaterewards", D_004673D0);
+
+INCLUDE_RODATA("fe/festaterewards", D_004673F0);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467410);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467420);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467430);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467440);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467450);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467460);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467478);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467490);
+
+INCLUDE_RODATA("fe/festaterewards", D_004674A8);
+
+INCLUDE_RODATA("fe/festaterewards", D_004674B8);
+
+INCLUDE_RODATA("fe/festaterewards", D_004674C8);
+
+INCLUDE_RODATA("fe/festaterewards", D_004674D8);
+
+INCLUDE_RODATA("fe/festaterewards", D_004674E8);
+
+INCLUDE_RODATA("fe/festaterewards", D_004674F8);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467508);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467518);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467528);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467538);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467548);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467558);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467568);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467578);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467588);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467598);
+
+INCLUDE_RODATA("fe/festaterewards", D_004675A8);
+
+INCLUDE_RODATA("fe/festaterewards", D_004675B8);
+
+INCLUDE_RODATA("fe/festaterewards", D_004675C8);
+
+INCLUDE_RODATA("fe/festaterewards", D_004675D8);
+
+INCLUDE_RODATA("fe/festaterewards", D_004675E8);
+
+INCLUDE_RODATA("fe/festaterewards", D_004675F8);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467608);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467618);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467628);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467638);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467648);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467658);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467668);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467678);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467688);
+
+INCLUDE_RODATA("fe/festaterewards", D_004676A0);
+
+INCLUDE_RODATA("fe/festaterewards", D_004676B8);
+
+INCLUDE_RODATA("fe/festaterewards", D_004676C8);
+
+INCLUDE_RODATA("fe/festaterewards", D_004676D8);
+
+INCLUDE_RODATA("fe/festaterewards", D_004676F0);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467708);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467720);
 

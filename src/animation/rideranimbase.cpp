@@ -54,3 +54,11 @@ INCLUDE_ASM("animation/rideranimbase", cRiderAnimBase_play);
 
 INCLUDE_ASM("animation/rideranimbase", func_003129E0);
 
+INCLUDE_RODATA("animation/rideranimbase", D_00489D60);
+
+INCLUDE_RODATA("animation/rideranimbase", D_0048A4C0);
+
+INCLUDE_RODATA("animation/rideranimbase", D_0048A4D0);
+
+INCLUDE_RODATA("animation/rideranimbase", D_0048A4E0);
+

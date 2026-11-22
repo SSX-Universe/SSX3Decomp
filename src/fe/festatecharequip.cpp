@@ -1,5 +1,9 @@
 #include "common.h"
 
+INCLUDE_RODATA("fe/festatecharequip", D_004607A8);
+
+INCLUDE_RODATA("fe/festatecharequip", D_004607B8);
+
 INCLUDE_ASM("fe/festatecharequip", cFEStateCharEquip_cFEStateCharEquip);
 
 INCLUDE_ASM("fe/festatecharequip", func_00199148);
@@ -21,6 +25,30 @@ INCLUDE_ASM("fe/festatecharequip", cFEStateCharEquip_onUpdate);
 INCLUDE_ASM("fe/festatecharequip", func_00199A38);
 
 INCLUDE_ASM("fe/festatecharequip", func_00199C28);
+
+INCLUDE_RODATA("fe/festatecharequip", D_004607E8);
+
+INCLUDE_RODATA("fe/festatecharequip", D_004607F8);
+
+INCLUDE_RODATA("fe/festatecharequip", D_00460810);
+
+INCLUDE_RODATA("fe/festatecharequip", D_00460820);
+
+INCLUDE_RODATA("fe/festatecharequip", D_00460830);
+
+INCLUDE_RODATA("fe/festatecharequip", D_00460840);
+
+INCLUDE_RODATA("fe/festatecharequip", D_00460850);
+
+INCLUDE_RODATA("fe/festatecharequip", D_00460860);
+
+INCLUDE_RODATA("fe/festatecharequip", D_00460870);
+
+INCLUDE_RODATA("fe/festatecharequip", D_00460880);
+
+INCLUDE_RODATA("fe/festatecharequip", D_00460890);
+
+INCLUDE_RODATA("fe/festatecharequip", D_004608A0);
 
 INCLUDE_ASM("fe/festatecharequip", func_00199F20);
 
@@ -92,4 +120,24 @@ void func_0019BFE0() {}
 INCLUDE_ASM("fe/festatecharequip", func_0019BFE8);
 
 INCLUDE_ASM("fe/festatecharequip", func_0019C7E8);
+
+INCLUDE_RODATA("fe/festatecharequip", D_004608D8);
+
+INCLUDE_RODATA("fe/festatecharequip", D_004608F0);
+
+INCLUDE_RODATA("fe/festatecharequip", D_00460908);
+
+INCLUDE_RODATA("fe/festatecharequip", D_00460920);
+
+INCLUDE_RODATA("fe/festatecharequip", D_00460940);
+
+INCLUDE_RODATA("fe/festatecharequip", D_00460958);
+
+INCLUDE_RODATA("fe/festatecharequip", D_00460970);
+
+INCLUDE_RODATA("fe/festatecharequip", D_00460988);
+
+INCLUDE_RODATA("fe/festatecharequip", D_004609A0);
+
+INCLUDE_RODATA("fe/festatecharequip", D_004609B0);
 

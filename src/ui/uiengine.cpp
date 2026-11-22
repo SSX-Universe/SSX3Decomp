@@ -24,3 +24,11 @@ INCLUDE_ASM("ui/uiengine", func_00398438);
 
 INCLUDE_ASM("ui/uiengine", func_003984B0);
 
+INCLUDE_RODATA("ui/uiengine", D_00493D80);
+
+INCLUDE_RODATA("ui/uiengine", D_00493D90);
+
+INCLUDE_RODATA("ui/uiengine", D_00493DA0);
+
+INCLUDE_RODATA("ui/uiengine", D_00493DB0);
+
