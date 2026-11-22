@@ -1,4 +1,5 @@
 #include "common.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("sound/ssxAudio", func_00284C28);
 
@@ -147,6 +148,11 @@ INCLUDE_ASM("sound/ssxAudio", func_002899E8);
 INCLUDE_ASM("sound/ssxAudio", func_002899F8);
 
 INCLUDE_ASM("sound/ssxAudio", RiderCreated__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+void cSSXAudio::RiderCreated(cRider* rider)
+{
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", func_00289AF8);
 

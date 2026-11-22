@@ -11,12 +11,12 @@ Snapshot as of 2026-11-22.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 569 | 1.09% |
+| Matching | 571 | 1.10% |
 | Partial | 13 | 0.02% |
-| Not started | 51,553 | 98.88% |
+| Not started | 51,551 | 98.88% |
 | **Total** | **52,135** | |
 
-Code matched: 18,176 of 3,863,492 bytes (0.47%).
+Code matched: 18,208 of 3,863,492 bytes (0.47%).
 
 ## Per-file summary
 
@@ -462,6 +462,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0042E318` | 1 | 0 | 0 | 1 |
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
 | `dirtysock/tags` | 1 | 0 | 39 | 40 |
+| `scripter/ssxscriptengine` | 1 | 0 | 84 | 85 |
+| `sound/ssxAudio` | 1 | 0 | 96 | 97 |
 
 ## Full per-file breakdown
 
@@ -6062,7 +6064,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-0 matching, 0 partial, 85 not started (85 total)
+1 matching, 0 partial, 84 not started (85 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tSSXScriptBankInfo::Clear` | Matching | 100.00% | 24 |
 
 ### `sound/asyncsys`
 
@@ -6098,7 +6104,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxAudio`
 
-0 matching, 0 partial, 97 not started (97 total)
+1 matching, 0 partial, 96 not started (97 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::RiderCreated(cRider *)` | Matching | 100.00% | 8 |
 
 ### `sound/ssxSFX`
 

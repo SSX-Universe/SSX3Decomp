@@ -1,4 +1,5 @@
 #include "common.h"
+#include "scripter/ssxscriptengine.h"
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00277100);
 
@@ -41,6 +42,15 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00277DD8);
 INCLUDE_ASM("scripter/ssxscriptengine", func_00277DE8);
 
 INCLUDE_ASM("scripter/ssxscriptengine", Clear__18tSSXScriptBankInfo);
+#ifdef SKIP_ASM
+void tSSXScriptBankInfo::Clear()
+{
+    dataBankHandle = 0;
+    dataIdentifier = -1;
+    asyncHandle = 0;
+    dynamicMem = false;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", __16cSSXScriptEngine);
 
