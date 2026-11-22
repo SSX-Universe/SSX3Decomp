@@ -11,12 +11,12 @@ Snapshot as of 2026-11-22.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 567 | 1.09% |
+| Matching | 569 | 1.09% |
 | Partial | 13 | 0.02% |
-| Not started | 51,555 | 98.89% |
+| Not started | 51,553 | 98.88% |
 | **Total** | **52,135** | |
 
-Code matched: 18,088 of 3,863,492 bytes (0.47%).
+Code matched: 18,176 of 3,863,492 bytes (0.47%).
 
 ## Per-file summary
 
@@ -32,6 +32,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bxrandom` | 1 | 3 | 6 | 10 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `md5` | 4 | 0 | 0 | 4 |
+| `animation/animsequencer` | 2 | 0 | 31 | 33 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBEScoreInterface_readFromReplayFrame` | 1 | 0 | 0 | 1 |
@@ -5588,7 +5589,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animsequencer`
 
-0 matching, 0 partial, 33 not started (33 total)
+2 matching, 0 partial, 31 not started (33 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimSequence::removeAllTriggers` | Matching | 100.00% | 72 |
+| `cAnimSequencer::init` | Matching | 75.00% | 16 |
 
 ### `animation/mdfarchive`
 

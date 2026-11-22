@@ -1,4 +1,5 @@
 #include "common.h"
+#include "animation/animsequencer.h"
 
 INCLUDE_ASM("animation/animsequencer", func_00313868);
 
@@ -19,6 +20,16 @@ INCLUDE_ASM("animation/animsequencer", func_00313B38);
 INCLUDE_ASM("animation/animsequencer", func_00313BA8);
 
 INCLUDE_ASM("animation/animsequencer", removeAllTriggers__13cAnimSequence);
+#ifdef SKIP_ASM
+void cAnimSequence::removeAllTriggers()
+{
+    while (Triggers) {
+        tTrigger* trigger = Triggers;
+        Triggers = trigger->Next;
+        delete trigger;
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", func_00313C50);
 
@@ -39,6 +50,13 @@ INCLUDE_ASM("animation/animsequencer", func_00313DD0);
 INCLUDE_ASM("animation/animsequencer", func_00314050);
 
 INCLUDE_ASM("animation/animsequencer", init__14cAnimSequencer);
+#ifdef SKIP_ASM
+void cAnimSequencer::init()
+{
+    NumPlaying = 0;
+    PlayList = 0;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", func_003142F8);
 
