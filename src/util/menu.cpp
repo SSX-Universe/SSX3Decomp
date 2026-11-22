@@ -7,11 +7,11 @@
 #include <stdio.h>
 #include <string.h>
 
-INCLUDE_ASM("util/menu", func_002CB880);
+INCLUDE_ASM("util/menu", drawBox__5cMenuRC5tRectb);
 
-INCLUDE_ASM("util/menu", func_002CB8C8);
+INCLUDE_ASM("util/menu", renderUpArrow__5cMenuRC5tRect);
 
-INCLUDE_ASM("util/menu", func_002CBAC8);
+INCLUDE_ASM("util/menu", renderDownArrow__5cMenuRC5tRect);
 
 INCLUDE_ASM("util/menu", addItem__5cMenuP9cMenuItemi);
 
@@ -141,7 +141,7 @@ void cMenuSys::activate(int active)
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002CC0C0);
+INCLUDE_ASM("util/menu", input__8cMenuSys);
 
 INCLUDE_ASM("util/menu", getKey__8cMenuSys);
 #ifdef SKIP_ASM
@@ -215,7 +215,7 @@ bool cMenuSys::getRightShift()
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002CC350);
+INCLUDE_ASM("util/menu", render__8cMenuSys);
 
 INCLUDE_ASM("util/menu", pushMenu__8cMenuSysP5cMenu);
 #ifdef SKIP_ASM
@@ -354,9 +354,9 @@ void cEnumMenuItem::setEnumTagsNullTerm(const tCFMEnumTag* tags)
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002CC8F0);
+INCLUDE_ASM("util/menu", input__13cEnumMenuItem);
 
-INCLUDE_ASM("util/menu", func_002CCB18);
+INCLUDE_ASM("util/menu", preRender__13cEnumMenuItem);
 
 INCLUDE_ASM("util/menu", render__13cEnumMenuItemRC5tRect);
 #ifdef SKIP_ASM
@@ -1147,6 +1147,16 @@ tRect cAngleMenuItem::preRender()
 #endif
 
 INCLUDE_ASM("util/menu", render__14cAngleMenuItemRC5tRect);
+#ifdef SKIP_ASM
+// Shows the angle in degrees.
+void cAngleMenuItem::render(const tRect& rect)
+{
+    char text[100];
+
+    sprintf(text, "%3.2f", *Value * 57.295776f);  // 180 / pi
+    textRender(rect, Caption, 0, text);
+}
+#endif
 
 INCLUDE_ASM("util/menu", __13cTextMenuItemPCcT1);
 #ifdef SKIP_ASM
@@ -1159,7 +1169,7 @@ cTextMenuItem::cTextMenuItem(const char* caption, const char* text) : cMenuItem(
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002CE488);
+INCLUDE_ASM("util/menu", input__13cTextMenuItem);
 
 INCLUDE_ASM("util/menu", preRender__13cTextMenuItem);
 #ifdef SKIP_ASM
@@ -1182,9 +1192,9 @@ tRect cTextMenuItem::preRender()
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002CE910);
+INCLUDE_ASM("util/menu", render__13cTextMenuItemRC5tRect);
 
-INCLUDE_ASM("util/menu", cColorMenuItem__cColorMenuItem);
+INCLUDE_ASM("util/menu", __14cColorMenuItemP5tARGBQ214cColorMenuItem9tCMIColor);
 
 INCLUDE_ASM("util/menu", input__14cColorMenuItem);
 #ifdef SKIP_ASM
@@ -1392,11 +1402,11 @@ void cExpandMenuItem::onChange(cMenuItem* item)
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002CFB58);
+INCLUDE_ASM("util/menu", preRender__15cExpandMenuItem);
 
-INCLUDE_ASM("util/menu", func_002CFD28);
+INCLUDE_ASM("util/menu", render__15cExpandMenuItemRC5tRect);
 
-INCLUDE_ASM("util/menu", func_002CFE78);
+INCLUDE_ASM("util/menu", gainFocus__15cExpandMenuItem12tMIGainFocus);
 
 INCLUDE_ASM("util/menu", loseFocus__15cExpandMenuItem);
 #ifdef SKIP_ASM
@@ -1424,11 +1434,11 @@ int cRGBTitleMenuItem::canHaveFocus()
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002CFF88);
+INCLUDE_ASM("util/menu", preRender__17cRGBTitleMenuItem);
 
-INCLUDE_ASM("util/menu", func_002D0008);
+INCLUDE_ASM("util/menu", render__17cRGBTitleMenuItemRC5tRect);
 
-INCLUDE_ASM("util/menu", cARGBMenuItem_cARGBMenuItem);
+INCLUDE_ASM("util/menu", __13cARGBMenuItemiPCcP5tARGB);
 
 INCLUDE_ASM("util/menu", input__13cARGBMenuItem);
 #ifdef SKIP_ASM
@@ -1455,11 +1465,11 @@ int cVectorTitleMenuItem::canHaveFocus()
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_002D0450);
+INCLUDE_ASM("util/menu", preRender__20cVectorTitleMenuItem);
 
-INCLUDE_ASM("util/menu", func_002D0500);
+INCLUDE_ASM("util/menu", render__20cVectorTitleMenuItemRC5tRect);
 
-INCLUDE_ASM("util/menu", func_002D05A8);
+INCLUDE_ASM("util/menu", __15cVectorMenuItemiP8t3VectorffPCc);
 
-INCLUDE_ASM("util/menu", func_002D06E8);
+INCLUDE_ASM("util/menu", input__15cVectorMenuItem);
 

@@ -806,6 +806,26 @@ _9cBXString$EmptyString = 0x004A3E90; // size:0x4
 setFocus__5cMenui = 0x002CBE68; //type:func
 prevFocus__5cMenu = 0x002CABE0; //type:func
 
+drawBox__5cMenuRC5tRectb = 0x002CB880; //type:func
+renderUpArrow__5cMenuRC5tRect = 0x002CB8C8; //type:func
+renderDownArrow__5cMenuRC5tRect = 0x002CBAC8; //type:func
+input__8cMenuSys = 0x002CC0C0; //type:func
+render__8cMenuSys = 0x002CC350; //type:func
+input__13cEnumMenuItem = 0x002CC8F0; //type:func
+preRender__13cEnumMenuItem = 0x002CCB18; //type:func
+
+input__13cTextMenuItem = 0x002CE488; //type:func
+render__13cTextMenuItemRC5tRect = 0x002CE910; //type:func
+preRender__15cExpandMenuItem = 0x002CFB58; //type:func
+render__15cExpandMenuItemRC5tRect = 0x002CFD28; //type:func
+gainFocus__15cExpandMenuItem12tMIGainFocus = 0x002CFE78; //type:func
+preRender__17cRGBTitleMenuItem = 0x002CFF88; //type:func
+render__17cRGBTitleMenuItemRC5tRect = 0x002D0008; //type:func
+preRender__20cVectorTitleMenuItem = 0x002D0450; //type:func
+render__20cVectorTitleMenuItemRC5tRect = 0x002D0500; //type:func
+__15cVectorMenuItemiP8t3VectorffPCc = 0x002D05A8; //type:func
+input__15cVectorMenuItem = 0x002D06E8; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func
@@ -1309,7 +1329,7 @@ cLensFxMan_construct = 0x002EC3E0; //type:func
 cPlaybackMan_update = 0x0026C5F8; //type:func
 cVisualEffectsMainMenu_cVisualEffectsMainMenu = 0x0024D2F0; //type:func
 cWorldView_isSectionLoaded = 0x003A9858; //type:func
-cColorMenuItem__cColorMenuItem = 0x002CED20; //type:func
+__14cColorMenuItemP5tARGBQ214cColorMenuItem9tCMIColor = 0x002CED20; //type:func
 cRenderTogglesMenu_cRenderTogglesMenu = 0x00247E60; //type:func
 cVisualEffectsTestMenu_cVisualEffectsTestMenu = 0x00248970; //type:func
 cPlantsMenu_cPlantsMenu = 0x00248DC8; //type:func
@@ -1328,7 +1348,7 @@ cSnowfallTogglesMenu_cSnowfallTogglesMenu = 0x0024BBE8; //type:func
 cSplashTogglesMenu_cSplashTogglesMenu = 0x0024BF60; //type:func
 cTubeMenu_cTubeMenu = 0x0024CCA0; //type:func
 cPathArrowMenu_cPathArrowMenu = 0x0024CEB0; //type:func
-cARGBMenuItem_cARGBMenuItem = 0x002D02B0; //type:func
+__13cARGBMenuItemiPCcP5tARGB = 0x002D02B0; //type:func
 MEM_initblock = 0x002516D0; //type:func
 MEMCLASS_create = 0x00251718; //type:func
 MEMCLASS_link = 0x00251D50; //type:func
