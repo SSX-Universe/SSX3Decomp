@@ -41,6 +41,12 @@ int cMenuItem::isActive()
 INCLUDE_ASM("util/menu", activate__9cMenuItemi);
 
 INCLUDE_ASM("util/menu", isLocked__9cMenuItem);
+#ifdef SKIP_ASM
+int cMenuItem::isLocked()
+{
+    return Flags & 0x8;
+}
+#endif
 
 INCLUDE_ASM("util/menu", lock__9cMenuItemi);
 

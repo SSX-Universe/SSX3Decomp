@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 632 | 1.21% |
+| Matching | 635 | 1.22% |
 | Partial | 18 | 0.03% |
-| Not started | 51,485 | 98.75% |
+| Not started | 51,482 | 98.75% |
 | **Total** | **52,135** | |
 
-Code matched: 39,048 of 3,868,612 bytes (1.01%).
+Code matched: 39,080 of 3,868,612 bytes (1.01%).
 
 ## Per-file summary
 
@@ -24,7 +24,7 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
-| `util/menu` | 112 | 6 | 64 | 182 |
+| `util/menu` | 113 | 6 | 63 | 182 |
 | `input/inputparse` | 37 | 6 | 121 | 164 |
 | `ui/uistate` | 13 | 0 | 6 | 19 |
 | `wscript/wscriptman` | 13 | 0 | 91 | 104 |
@@ -119,6 +119,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0015C6E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015C7D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015C7D8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015FD48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00162560` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001635C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00167E18` | 1 | 0 | 0 | 1 |
@@ -431,6 +432,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/debugfe` | 1 | 0 | 133 | 134 |
 | `fe/felocale` | 1 | 0 | 7 | 8 |
 | `fe/festatecharequip` | 1 | 0 | 57 | 58 |
+| `fe/festatetitle` | 1 | 0 | 6 | 7 |
 | `main/gamerender` | 1 | 0 | 93 | 94 |
 | `main/sectionman` | 1 | 0 | 70 | 71 |
 | `movie/movieplayer` | 1 | 0 | 29 | 30 |
@@ -2814,7 +2816,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0015FD48`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cManualCameraAlgorithm::snap(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00162560`
 
@@ -5618,7 +5624,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatetitle`
 
-0 matching, 0 partial, 7 not started (7 total)
+1 matching, 0 partial, 6 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateTitle::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 8 |
 
 ### `fe/messagecenter`
 
@@ -6298,7 +6308,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/menu`
 
-112 matching, 6 partial, 64 not started (182 total)
+113 matching, 6 partial, 63 not started (182 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6416,6 +6426,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cARGBMenuItem::input` | Matching | 87.50% | 32 |
 | `cEnumMenuItem::render(tRect const &)` | Partial | 78.47% | 144 |
 | `cMenuItem::isActive` | Matching | 75.00% | 16 |
+| `cMenuItem::isLocked` | Matching | 75.00% | 16 |
 | `cMenu::remAllItems` | Matching | 75.00% | 16 |
 | `cCallbackMenuItem::init(char const *, void (*)(void))` | Matching | 75.00% | 16 |
 | `cExpandMenuItem::cExpandMenuItem(void)` | Partial | 69.17% | 120 |
