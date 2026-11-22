@@ -141,7 +141,7 @@ void cMenu::onGainFocus(cMenuSys* menuSys)
 #endif
 ```
 
-Style:
+Style (the full rules are in [style_guide.md](style_guide.md)):
 
 - Use real names everywhere. Rename parameters from the DWARF or the map; if a name is unknown, pick a
   descriptive one, never `param_1`.

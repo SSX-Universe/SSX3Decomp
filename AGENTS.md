@@ -7,7 +7,8 @@ The game was written in C++, so the decompiled code is C++ too: classes, member 
 destructors, enums, and the original names. Don't use C-style `param_1` code or `extern "C"`.
 
 **To decompile functions, follow [docs/decomp_workflow.md](docs/decomp_workflow.md).** It covers picking
-targets, recovering names and class layouts, writing the C++, and checking that it matches.
+targets, recovering names and class layouts, writing the C++, and checking that it matches. Write code and
+choose names following [docs/style_guide.md](docs/style_guide.md).
 
 ## Layout
 
