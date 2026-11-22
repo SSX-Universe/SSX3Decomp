@@ -1,8 +1,14 @@
-#include "common.h"
-
+#include "object/rollermodifier.h"
 INCLUDE_ASM("object/rollermodifier", _$_15cRollerModifier);
 
 INCLUDE_ASM("object/rollermodifier", shouldRebound__15cRollerModifier);
+
+#ifdef SKIP_ASM
+bool cRollerModifier::shouldRebound()
+{
+    return false;
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", isComplete__15cRollerModifier);
 
