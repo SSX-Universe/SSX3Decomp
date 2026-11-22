@@ -1,4 +1,5 @@
 #include "common.h"
+#include "be/be.h"
 
 INCLUDE_ASM("be/be", cBE_getBE);
 
@@ -19,6 +20,12 @@ INCLUDE_ASM("be/be", func_0014DF08);
 INCLUDE_ASM("be/be", cBE_readFromReplayFrame);
 
 INCLUDE_ASM("be/be", getDataSize__3cBE);
+#ifdef SKIP_ASM
+unsigned int cBE::getDataSize()
+{
+    return 0xBB78;
+}
+#endif
 
 INCLUDE_RODATA("be/be", D_0045A638);
 

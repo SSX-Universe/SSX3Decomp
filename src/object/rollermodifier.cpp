@@ -15,6 +15,12 @@ INCLUDE_ASM("object/rollermodifier", isComplete__15cRollerModifier);
 INCLUDE_ASM("object/rollermodifier", collide__15cRollerModifierPC12tCollideInfoPC14tIntersectInfo);
 
 INCLUDE_ASM("object/rollermodifier", runCollide__15cRollerModifieri);
+#ifdef SKIP_ASM
+bool cRollerModifier::runCollide(int)
+{
+    return false;
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", setBoundBox__15cRollerModifierRC9tBoundBox);
 
@@ -27,12 +33,42 @@ const tBoundBox* cRollerModifier::getBoundBox() const
 #endif
 
 INCLUDE_ASM("object/rollermodifier", getRadius__C15cRollerModifier);
+#ifdef SKIP_ASM
+float cRollerModifier::getRadius() const
+{
+    return Radius;
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", setRadius__15cRollerModifierf);
+#ifdef SKIP_ASM
+void cRollerModifier::setRadius(float radius)
+{
+    Radius = radius;
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", getRootTransform__15cRollerModifier);
+#ifdef SKIP_ASM
+const t4Matrix* cRollerModifier::getRootTransform()
+{
+    return &Transform;
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", getRootTransform__15cRollerModifierP15tInstanceRecord);
+#ifdef SKIP_ASM
+const t4Matrix* cRollerModifier::getRootTransform(tInstanceRecord*)
+{
+    return &Transform;
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", getTransformType__C15cRollerModifier);
+#ifdef SKIP_ASM
+int cRollerModifier::getTransformType() const
+{
+    return 5;
+}
+#endif
 

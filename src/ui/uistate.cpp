@@ -2,10 +2,28 @@
 #include "ui/uistate.h"
 
 INCLUDE_ASM("ui/uistate", onGainTransition__8cUIStateb);
+#ifdef SKIP_ASM
+bool cUIState::onGainTransition(bool)
+{
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ui/uistate", onInputBegin__8cUIStateP8cUIInput);
+#ifdef SKIP_ASM
+bool cUIState::onInputBegin(cUIInput *)
+{
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ui/uistate", onLoseTransition__8cUIState);
+#ifdef SKIP_ASM
+bool cUIState::onLoseTransition()
+{
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ui/uistate", onLoseFocus__8cUIStateP8cUIState);
 #ifdef SKIP_ASM
@@ -18,6 +36,12 @@ void cUIState::onPreRender2D() {}
 #endif
 
 INCLUDE_ASM("ui/uistate", onScreenEvent__8cUIStateP9cUIScreenUi);
+#ifdef SKIP_ASM
+bool cUIState::onScreenEvent(cUIScreen *, unsigned int)
+{
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ui/uistate", func_003A5AE0);
 
@@ -45,12 +69,36 @@ void cUIState::onWidgetEvent(cUIThing *, unsigned int) {}
 #endif
 
 INCLUDE_ASM("ui/uistate", onWidgetMenu__8cUIStateP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cUIState::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)
+{
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("ui/uistate", onWidgetPair__8cUIStateP7cUIPairUi);
 
 INCLUDE_ASM("ui/uistate", onWidgetListBox__8cUIStateP10cUIListBoxUi);
+#ifdef SKIP_ASM
+int cUIState::onWidgetListBox(cUIListBox *, unsigned int)
+{
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("ui/uistate", getData__8cUIStatei);
+#ifdef SKIP_ASM
+void* cUIState::getData(int)
+{
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uistate", handleEvent__8cUIStateiPv);
+#ifdef SKIP_ASM
+int cUIState::handleEvent(int, void *)
+{
+    return 0;
+}
+#endif
 

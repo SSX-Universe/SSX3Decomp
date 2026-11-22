@@ -11,4 +11,10 @@ enum eBEMedalID {
     kMEDAL_NUM = 3,
 };
 
+// The back end (career, unlocks, stats). Only the methods decompiled so far are declared.
+class cBE {
+public:
+    unsigned int getDataSize();
+};
+
 #endif /* BE_BE_H */

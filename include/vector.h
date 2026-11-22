@@ -37,4 +37,10 @@ struct tBoundBox {
     /* 0x10 */ t4Vector MaxPoint;
 };
 
+// Only the size is declared so far: the PSP build derives t4Matrix from t4mat, whose rows aren't in its debug
+// info. Size 0x40.
+struct t4Matrix {
+    /* 0x00 */ t4Vector Unknown00[4];
+};
+
 #endif /* VECTOR_H */
