@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-11-22.
+Snapshot as of 2026-11-23.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -12,8 +12,8 @@ Snapshot as of 2026-11-22.
 | | Count | % of total |
 |---|---|---|
 | Matching | 613 | 1.18% |
-| Partial | 19 | 0.04% |
-| Not started | 51,503 | 98.79% |
+| Partial | 20 | 0.04% |
+| Not started | 51,502 | 98.79% |
 | **Total** | **52,135** | |
 
 Code matched: 38,840 of 3,863,492 bytes (1.01%).
@@ -28,8 +28,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputparse` | 37 | 6 | 120 | 163 |
 | `wscript/wscriptman` | 13 | 0 | 32 | 45 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
+| `bxrandom` | 1 | 4 | 5 | 10 |
 | `replay/frame` | 5 | 0 | 37 | 42 |
-| `bxrandom` | 1 | 3 | 6 | 10 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `md5` | 4 | 0 | 0 | 4 |
 | `animation/animsequencer` | 3 | 0 | 30 | 33 |
@@ -5669,11 +5669,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bxrandom`
 
-1 matching, 3 partial, 6 not started (10 total)
+1 matching, 4 partial, 5 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `AIrandf(float, float)` | Partial | 98.92% | 96 |
+| `AIrand()` | Partial | 99.38% | 32 |
+| `AIrandf(float, float)` | Partial | 99.12% | 96 |
 | `BXrand()` | Partial | 98.12% | 32 |
 | `func_00317890(float, float)` | Matching | 95.00% | 80 |
 | `BXsrand(unsigned int)` | Partial | 88.50% | 40 |

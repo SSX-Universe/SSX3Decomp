@@ -5,7 +5,7 @@ getHashValue__11tHashName64PCc = 0x00317690; //type:func
 
 BXsrand__FUi = 0x003177C8; //type:func
 BXrand__Fv = 0x003177F0; //type:func
-AIrand = 0x00317810; //type:func
+AIrand__Fv = 0x00317810; //type:func
 AIrandf__Fff = 0x00317830; //type:func
 func_00317890__Fff = 0x00317890; //type:func
 cBxPseudoRng_Seed = 0x00317958; //type:func
