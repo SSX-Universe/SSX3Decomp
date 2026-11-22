@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 615 | 1.18% |
+| Matching | 614 | 1.18% |
 | Partial | 18 | 0.03% |
-| Not started | 51,502 | 98.79% |
+| Not started | 51,503 | 98.79% |
 | **Total** | **52,135** | |
 
-Code matched: 38,904 of 3,863,492 bytes (1.01%).
+Code matched: 38,896 of 3,863,540 bytes (1.01%).
 
 ## Per-file summary
 
@@ -24,7 +24,7 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
-| `util/menu` | 109 | 6 | 27 | 142 |
+| `util/menu` | 111 | 6 | 58 | 175 |
 | `input/inputparse` | 37 | 6 | 120 | 163 |
 | `wscript/wscriptman` | 13 | 0 | 32 | 45 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
@@ -45,8 +45,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cGameState_preloadCancel` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGameState_preloadInit` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGameState_preloadUpdate` | 1 | 0 | 0 | 1 |
-| `_Unknown/cMenuItem_gainFocus` | 1 | 0 | 0 | 1 |
-| `_Unknown/cMenuItem_loseFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMenuItem_zeroValue` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_MAP_onMenuGainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_MAP_onWidgetCreate` | 1 | 0 | 0 | 1 |
@@ -281,7 +279,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C1458` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2200` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2208` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002CAD50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2138` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2140` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D21B0` | 1 | 0 | 0 | 1 |
@@ -923,15 +920,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `1C7B00`
 
-0 matching, 0 partial, 55 not started (55 total)
-
-### `1CB378`
-
-0 matching, 0 partial, 21 not started (21 total)
-
-### `1CBD58`
-
-0 matching, 0 partial, 5 not started (5 total)
+0 matching, 0 partial, 51 not started (51 total)
 
 ### `1D1808`
 
@@ -2212,22 +2201,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGameState::preloadUpdate` | Matching | 100.00% | 8 |
-
-### `_Unknown/cMenuItem_gainFocus`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMenuItem::gainFocus(tMIGainFocus)` | Matching | 100.00% | 8 |
-
-### `_Unknown/cMenuItem_loseFocus`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMenuItem::loseFocus` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cMenuItem_zeroValue`
 
@@ -4100,14 +4073,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002C2208()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002CAD50`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002CAD50()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002D2138`
 
@@ -6177,10 +6142,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/menu`
 
-109 matching, 6 partial, 27 not started (142 total)
+111 matching, 6 partial, 58 not started (175 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMenuItem::gainFocus(tMIGainFocus)` | Matching | 100.00% | 8 |
+| `cMenuItem::loseFocus` | Matching | 100.00% | 8 |
 | `cMenu::getFocus` | Matching | 100.00% | 40 |
 | `cMenu::getFocusItem` | Matching | 100.00% | 48 |
 | `cMenu::onGainFocus(cMenuSys *)` | Matching | 100.00% | 112 |

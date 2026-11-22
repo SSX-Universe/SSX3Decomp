@@ -8,6 +8,82 @@
 #include <stdio.h>
 #include <string.h>
 
+INCLUDE_ASM("util/menu", __9cMenuItemi);
+
+INCLUDE_ASM("util/menu", func_002CA280);
+
+INCLUDE_ASM("util/menu", input__9cMenuItem);
+
+INCLUDE_ASM("util/menu", canHaveFocus__9cMenuItem);
+
+INCLUDE_ASM("util/menu", gainFocus__9cMenuItem12tMIGainFocus);
+#ifdef SKIP_ASM
+void cMenuItem::gainFocus(tMIGainFocus from)
+{
+}
+#endif
+
+INCLUDE_ASM("util/menu", loseFocus__9cMenuItem);
+#ifdef SKIP_ASM
+void cMenuItem::loseFocus()
+{
+}
+#endif
+
+INCLUDE_ASM("util/menu", isActive__9cMenuItem);
+
+INCLUDE_ASM("util/menu", activate__9cMenuItemi);
+
+INCLUDE_ASM("util/menu", isLocked__9cMenuItem);
+
+INCLUDE_ASM("util/menu", lock__9cMenuItemi);
+
+INCLUDE_ASM("util/menu", getKey__9cMenuItem);
+
+INCLUDE_ASM("util/menu", getLeft__9cMenuItem);
+
+INCLUDE_ASM("util/menu", getRight__9cMenuItem);
+
+INCLUDE_ASM("util/menu", getUp__9cMenuItem);
+
+INCLUDE_ASM("util/menu", getDown__9cMenuItem);
+
+INCLUDE_ASM("util/menu", getLeftShift__9cMenuItem);
+
+INCLUDE_ASM("util/menu", getRightShift__9cMenuItem);
+
+INCLUDE_ASM("util/menu", textPreRender__9cMenuItemPCcN21);
+
+INCLUDE_ASM("util/menu", func_002CA768);
+
+INCLUDE_ASM("util/menu", textRender__9cMenuItemRC5tRectPCcN22);
+
+INCLUDE_ASM("util/menu", __5cMenu);
+
+INCLUDE_ASM("util/menu", func_002CAA80);
+
+INCLUDE_ASM("util/menu", checkFocus__5cMenu);
+
+INCLUDE_ASM("util/menu", nextFocus__5cMenu);
+
+INCLUDE_ASM("util/menu", prevFocus__5cMenu);
+
+INCLUDE_ASM("util/menu", func_002CACC0);
+
+INCLUDE_ASM("util/menu", func_002CAD48);
+
+INCLUDE_ASM("util/menu", func_002CAD50__Fv);
+
+INCLUDE_ASM("util/menu", func_002CAD58);
+
+INCLUDE_ASM("util/menu", func_002CB180);
+
+INCLUDE_ASM("util/menu", func_002CB2F8);
+
+INCLUDE_ASM("util/menu", func_002CB350);
+
+INCLUDE_ASM("util/menu", func_002CB498);
+
 INCLUDE_ASM("util/menu", drawBox__5cMenuRC5tRectb);
 
 INCLUDE_ASM("util/menu", renderUpArrow__5cMenuRC5tRect);

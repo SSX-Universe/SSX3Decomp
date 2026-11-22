@@ -570,12 +570,7 @@ segments:
       - [0x1c4fa8, asm]
       - [0x1c5290, cpp, util/bxps2memcard]
       - [0x1c7b00, asm]
-      - [0x1cb368, cpp, _Unknown/cMenuItem_gainFocus]  # needs to be sorted
-      - [0x1cb370, cpp, _Unknown/cMenuItem_loseFocus]  # needs to be sorted
-      - [0x1cb378, asm]
-      - [0x1cbd50, cpp, _Unknown/func_002CAD50]  # needs to be sorted
-      - [0x1cbd58, asm]
-      - [0x1cc880, cpp, util/menu]
+      - [0x1cb258, cpp, util/menu]
       - [0x1d1808, asm]
       - [0x1d3138, cpp, _Unknown/func_002D2138]  # needs to be sorted
       - [0x1d3140, cpp, _Unknown/func_002D2140]  # needs to be sorted
