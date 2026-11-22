@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("sound/ssxSpeech", func_0029F0A0);
+
 INCLUDE_ASM("sound/ssxSpeech", func_0029F0D8);
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F128);
@@ -193,4 +195,12 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A4660);
 INCLUDE_ASM("sound/ssxSpeech", func_002A4718);
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A4770);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A49E8);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4A38);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4A68);
+
+INCLUDE_ASM("sound/ssxSpeech", func_002A4A78);
 

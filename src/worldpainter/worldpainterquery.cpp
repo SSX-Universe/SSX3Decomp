@@ -204,3 +204,24 @@ INCLUDE_ASM("worldpainter/worldpainterquery", cWorldPainterQuery_cWorldPainterQu
 
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002C06C0);
 
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0778);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0A10);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", cWorldPainterMan_getQuery);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0AA0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0AF0);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0B30);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0B70);
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002C1458__Fv);
+#ifdef SKIP_ASM
+void func_002C1458() {}
+#endif
+
+INCLUDE_ASM("worldpainter/worldpainterquery", func_002C1460);
+

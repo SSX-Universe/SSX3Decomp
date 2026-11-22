@@ -1,5 +1,9 @@
 #include "common.h"
 
+INCLUDE_ASM("animation/rideranimbase", func_003115E0);
+
+INCLUDE_ASM("animation/rideranimbase", func_00311710);
+
 INCLUDE_ASM("animation/rideranimbase", func_00311860);
 
 INCLUDE_ASM("animation/rideranimbase", func_00311870);

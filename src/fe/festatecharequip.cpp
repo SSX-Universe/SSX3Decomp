@@ -91,3 +91,5 @@ void func_0019BFE0() {}
 
 INCLUDE_ASM("fe/festatecharequip", func_0019BFE8);
 
+INCLUDE_ASM("fe/festatecharequip", func_0019C7E8);
+

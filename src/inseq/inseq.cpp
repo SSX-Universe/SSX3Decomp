@@ -170,3 +170,43 @@ INCLUDE_ASM("inseq/inseq", func_002743E8);
 
 INCLUDE_ASM("inseq/inseq", func_00274518);
 
+INCLUDE_ASM("inseq/inseq", func_00274578);
+
+INCLUDE_ASM("inseq/inseq", func_002745C0);
+
+INCLUDE_ASM("inseq/inseq", func_002746F8);
+
+INCLUDE_ASM("inseq/inseq", func_00274808);
+
+INCLUDE_ASM("inseq/inseq", func_00274810);
+
+INCLUDE_ASM("inseq/inseq", func_00274830);
+
+INCLUDE_ASM("inseq/inseq", func_00274860);
+
+INCLUDE_ASM("inseq/inseq", func_00274868);
+
+INCLUDE_ASM("inseq/inseq", func_002748F8);
+
+INCLUDE_ASM("inseq/inseq", func_00274908);
+
+INCLUDE_ASM("inseq/inseq", func_00274918);
+
+INCLUDE_ASM("inseq/inseq", func_002749E8);
+
+INCLUDE_ASM("inseq/inseq", func_00274A08);
+
+INCLUDE_ASM("inseq/inseq", func_00274A30);
+
+INCLUDE_ASM("inseq/inseq", func_00274C10);
+
+INCLUDE_ASM("inseq/inseq", func_00274C20);
+
+INCLUDE_ASM("inseq/inseq", func_00274C38);
+
+INCLUDE_ASM("inseq/inseq", func_00274C58);
+
+INCLUDE_ASM("inseq/inseq", func_00274C60);
+
+INCLUDE_ASM("inseq/inseq", func_00274C68);
+

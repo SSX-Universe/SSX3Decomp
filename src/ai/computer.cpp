@@ -76,3 +76,25 @@ INCLUDE_ASM("ai/computer", func_0010CF68);
 
 INCLUDE_ASM("ai/computer", resetCounters__9cComputer);
 
+INCLUDE_ASM("ai/computer", func_0010D1A0);
+
+INCLUDE_ASM("ai/computer", func_0010D410);
+
+INCLUDE_ASM("ai/computer", func_0010D870);
+
+INCLUDE_ASM("ai/computer", func_0010D8F8);
+
+INCLUDE_ASM("ai/computer", func_0010D938);
+
+INCLUDE_ASM("ai/computer", func_0010D990);
+
+INCLUDE_ASM("ai/computer", func_0010D9E8);
+
+INCLUDE_ASM("ai/computer", func_0010DA10);
+
+INCLUDE_ASM("ai/computer", func_0010DBF0);
+
+INCLUDE_ASM("ai/computer", func_0010DEB0);
+
+INCLUDE_ASM("ai/computer", func_0010DEF0);
+

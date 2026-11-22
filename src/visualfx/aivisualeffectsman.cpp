@@ -11,3 +11,5 @@ INCLUDE_ASM("visualfx/aivisualeffectsman", construct__19cAIVisualEffectsMan);
 
 INCLUDE_ASM("visualfx/aivisualeffectsman", func_002F03C8);
 
+INCLUDE_ASM("visualfx/aivisualeffectsman", func_002F0438);
+

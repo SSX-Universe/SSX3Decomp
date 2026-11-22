@@ -120,3 +120,5 @@ INCLUDE_ASM("object/movenode", func_00356EB8);
 
 INCLUDE_ASM("object/movenode", func_00356F10);
 
+INCLUDE_ASM("object/movenode", func_00356F68);
+

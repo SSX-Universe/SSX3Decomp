@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("ui/uiscreen", func_0039C558);
+
 INCLUDE_ASM("ui/uiscreen", cUIScreen_setData);
 
 INCLUDE_ASM("ui/uiscreen", func_0039C728);

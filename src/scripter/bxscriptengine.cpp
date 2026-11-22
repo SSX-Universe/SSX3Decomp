@@ -72,3 +72,11 @@ INCLUDE_ASM("scripter/bxscriptengine", func_00282BE0);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282BF0);
 
+INCLUDE_ASM("scripter/bxscriptengine", func_00282C18);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282C38);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282C88);
+
+INCLUDE_ASM("scripter/bxscriptengine", func_00282CB0);
+

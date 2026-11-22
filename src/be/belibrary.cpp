@@ -1,5 +1,18 @@
 #include "common.h"
 
+INCLUDE_ASM("be/belibrary", __10cBELibrary);
+
+INCLUDE_ASM("be/belibrary", func_001499A8);
+
+INCLUDE_ASM("be/belibrary", func_00149A88);
+
+INCLUDE_ASM("be/belibrary", func_00149BB8);
+
+INCLUDE_ASM("be/belibrary", func_0014A078__Fv);
+#ifdef SKIP_ASM
+void func_0014A078() {}
+#endif
+
 INCLUDE_ASM("be/belibrary", cBELibrary_getCharacterID);
 
 INCLUDE_ASM("be/belibrary", func_0014A0B0);

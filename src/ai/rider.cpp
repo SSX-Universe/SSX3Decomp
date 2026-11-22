@@ -222,3 +222,12 @@ INCLUDE_ASM("ai/rider", cRider_quitEvent);
 
 INCLUDE_ASM("ai/rider", func_00125448);
 
+INCLUDE_ASM("ai/rider", func_00125958);
+
+INCLUDE_ASM("ai/rider", func_00125970);
+
+INCLUDE_ASM("ai/rider", func_00125AD0__Fv);
+#ifdef SKIP_ASM
+void func_00125AD0() {}
+#endif
+

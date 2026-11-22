@@ -38,3 +38,31 @@ INCLUDE_ASM("fe/festateruleselect", func_00192D00);
 
 INCLUDE_ASM("fe/festateruleselect", cFEStateBraggingRights_onCreateScreen);
 
+INCLUDE_ASM("fe/festateruleselect", func_00193310);
+
+INCLUDE_ASM("fe/festateruleselect", func_00193318);
+
+INCLUDE_ASM("fe/festateruleselect", func_00193338);
+
+INCLUDE_ASM("fe/festateruleselect", func_00193568);
+
+INCLUDE_ASM("fe/festateruleselect", cFEStateBraggingRights_onWidgetCreate);
+
+INCLUDE_ASM("fe/festateruleselect", func_001938F8);
+
+INCLUDE_ASM("fe/festateruleselect", func_00193C00);
+
+INCLUDE_ASM("fe/festateruleselect", func_00193CF8);
+
+INCLUDE_ASM("fe/festateruleselect", func_00193DE0);
+
+INCLUDE_ASM("fe/festateruleselect", func_00193F38);
+
+INCLUDE_ASM("fe/festateruleselect", func_00194080);
+
+INCLUDE_ASM("fe/festateruleselect", func_00194138);
+
+INCLUDE_ASM("fe/festateruleselect", func_00194168);
+
+INCLUDE_ASM("fe/festateruleselect", func_001941B0);
+

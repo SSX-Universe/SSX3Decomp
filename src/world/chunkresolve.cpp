@@ -58,3 +58,7 @@ INCLUDE_ASM("world/chunkresolve", func_003AAE60__Fv);
 void func_003AAE60() {}
 #endif
 
+INCLUDE_ASM("world/chunkresolve", resolve__16cPspChunkResolve17eBxStreamDataTypeG11tResourceIDPc);
+
+INCLUDE_ASM("world/chunkresolve", unresolve__16cPspChunkResolve17eBxStreamDataTypeG11tResourceIDPc);
+

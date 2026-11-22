@@ -32,3 +32,5 @@ INCLUDE_ASM("scripter/scriptobjcammgr", func_00281AC8);
 
 INCLUDE_ASM("scripter/scriptobjcammgr", func_00281C40);
 
+INCLUDE_ASM("scripter/scriptobjcammgr", func_00281C68);
+

@@ -1,5 +1,51 @@
 #include "common.h"
 
+INCLUDE_ASM("fe/ferider", func_0019CB38);
+
+INCLUDE_ASM("fe/ferider", func_0019CB60);
+
+INCLUDE_ASM("fe/ferider", func_0019CBE0);
+
+INCLUDE_ASM("fe/ferider", func_0019CC30);
+
+INCLUDE_ASM("fe/ferider", func_0019CCE8);
+
+INCLUDE_ASM("fe/ferider", func_0019CD38);
+
+INCLUDE_ASM("fe/ferider", func_0019CDF0);
+
+INCLUDE_ASM("fe/ferider", func_0019CE20);
+
+INCLUDE_ASM("fe/ferider", func_0019CE68);
+
+INCLUDE_ASM("fe/ferider", func_0019CF40);
+
+INCLUDE_ASM("fe/ferider", func_0019D000);
+
+INCLUDE_ASM("fe/ferider", func_0019D140);
+
+INCLUDE_ASM("fe/ferider", func_0019D250);
+
+INCLUDE_ASM("fe/ferider", func_0019D3B0);
+
+INCLUDE_ASM("fe/ferider", func_0019D428);
+
+INCLUDE_ASM("fe/ferider", func_0019D4B8);
+
+INCLUDE_ASM("fe/ferider", func_0019D578);
+
+INCLUDE_ASM("fe/ferider", func_0019D738);
+
+INCLUDE_ASM("fe/ferider", func_0019D8B8);
+
+INCLUDE_ASM("fe/ferider", func_0019DA10);
+
+INCLUDE_ASM("fe/ferider", func_0019DC20);
+
+INCLUDE_ASM("fe/ferider", func_0019DD10);
+
+INCLUDE_ASM("fe/ferider", func_0019DE18);
+
 INCLUDE_ASM("fe/ferider", func_0019DF20);
 
 INCLUDE_ASM("fe/ferider", func_0019E070);

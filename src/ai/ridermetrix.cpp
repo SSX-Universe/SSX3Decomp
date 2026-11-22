@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("ai/ridermetrix", func_001171A8);
+
 INCLUDE_ASM("ai/ridermetrix", __12cRiderMetrix);
 
 INCLUDE_ASM("ai/ridermetrix", func_00117290);

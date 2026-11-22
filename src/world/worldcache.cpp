@@ -28,3 +28,25 @@ INCLUDE_ASM("world/worldcache", func_003A7C30);
 
 INCLUDE_ASM("world/worldcache", cWorldCacheTable_cWorldCacheTable);
 
+INCLUDE_ASM("world/worldcache", _$_16cWorldCacheTable);
+
+INCLUDE_ASM("world/worldcache", __11cWorldCache);
+
+INCLUDE_ASM("world/worldcache", _$_11cWorldCache);
+
+INCLUDE_ASM("world/worldcache", purge__11cWorldCache);
+
+INCLUDE_ASM("world/worldcache", reset__11cWorldCache);
+
+INCLUDE_ASM("world/worldcache", cWorldCache_init);
+
+INCLUDE_ASM("world/worldcache", cWorldCache_activateSectionMem);
+
+INCLUDE_ASM("world/worldcache", func_003A8230);
+
+INCLUDE_ASM("world/worldcache", update__11cWorldCache);
+
+INCLUDE_ASM("world/worldcache", initPageMap__11cWorldCache);
+
+INCLUDE_ASM("world/worldcache", resetPageMap__11cWorldCache);
+

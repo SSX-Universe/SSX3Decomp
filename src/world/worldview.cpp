@@ -1,6 +1,8 @@
 #include "common.h"
 #include "world/worldview.h"
 
+INCLUDE_ASM("world/worldview", func_003A8F10);
+
 INCLUDE_ASM("world/worldview", __10cWorldView);
 
 INCLUDE_ASM("world/worldview", _$_10cWorldView);

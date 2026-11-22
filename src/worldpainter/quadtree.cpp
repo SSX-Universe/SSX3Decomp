@@ -1,5 +1,13 @@
 #include "common.h"
 
+INCLUDE_ASM("worldpainter/quadtree", func_002C16B8);
+
+INCLUDE_ASM("worldpainter/quadtree", func_002C1718);
+
+INCLUDE_ASM("worldpainter/quadtree", func_002C1728);
+
+INCLUDE_ASM("worldpainter/quadtree", func_002C17C0);
+
 INCLUDE_ASM("worldpainter/quadtree", cQuadTree_getFreeNode);
 
 INCLUDE_ASM("worldpainter/quadtree", func_002C18E8);

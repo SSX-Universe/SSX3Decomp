@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("ui/uigroup", func_00398638);
+
 INCLUDE_ASM("ui/uigroup", getObjectByHashName__8cUIGroupUi);
 
 INCLUDE_ASM("ui/uigroup", updateLocale__8cUIGroup);
