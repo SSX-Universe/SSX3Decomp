@@ -65,7 +65,21 @@ def lint(sub):
             warnings.append(f"{what}: {hits[0].strip()[:90]}")
     if not any("#ifdef SKIP_ASM" in l for l in added):
         warnings.append("no new #ifdef SKIP_ASM block")
+    for f in files:
+        if f.endswith(".cpp"):
+            new = misplaced_blocks(sh(f"git show {sub['commit_sha']}:{f}", check=False))
+            old = misplaced_blocks(sh(f"git show {base}:{f}", check=False))
+            for what in new[len(old):] if len(new) > len(old) else []:
+                warnings.append(f"{f}: #ifdef SKIP_ASM block not directly below its INCLUDE_ASM line ({what})")
     return warnings
+
+
+def misplaced_blocks(text):
+    """`#ifdef SKIP_ASM` blocks whose line just above isn't an INCLUDE_ASM(...) line, described by the next line."""
+    lines = text.splitlines()
+    return [(lines[i + 1].strip() if i + 1 < len(lines) else "?")
+            for i, l in enumerate(lines) if l.strip() == "#ifdef SKIP_ASM"
+            and not (i > 0 and lines[i - 1].strip().startswith("INCLUDE_ASM("))]
 
 
 def cmd_list(args):
