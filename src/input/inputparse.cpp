@@ -1006,6 +1006,149 @@ int cInputMapParser::compileStatement(const char* name, tInputOpCode* code, int 
 #endif
 
 INCLUDE_ASM("input/inputparse", compileParseNode__15cInputMapParserPQ215cInputMapParser10tParseNodeRiP12tInputOpCodei16eButtonModifiers);
+#ifdef SKIP_ASM
+// Compiles one expression node into op codes. The value ends up in reg: if reg is -1 on entry, a button or
+// config node just sets reg to its own register and writes nothing. Returns the number of op codes, or -1.
+int cInputMapParser::compileParseNode(tParseNode* node, int& reg, tInputOpCode* code, int maxCodes,
+                                      eButtonModifiers modifier)
+{
+    switch (node->Type) {
+    case kNodeConstant:
+        getOutputRegister(reg);
+        if (reg < 0) {
+            error("failed to allocate temporary register");
+            return -1;
+        }
+        if (maxCodes < 2) {
+            error("opcode buffer overflow");
+            return -1;
+        }
+        code[0].Load.opcode = kInputOpCodeLoad;
+        code[0].Load.dest = reg;
+        code[0].Load.pad = 0;
+        code[1].Float.value = node->Value;
+        return 2;
+
+    case kNodeReference:
+        if (node->Ref.Modifier != kButtonModifier_Default) {
+            modifier = (eButtonModifiers)node->Ref.Modifier;
+        }
+        return compileParseNode(node->Ref.Identifier->Expression, reg, code, maxCodes, modifier);
+
+    case kNodeButton: {
+        int input = buttonToRegister(node->Input.Index,
+                                     node->Input.Modifier == kButtonModifier_Default ? modifier : node->Input.Modifier);
+        if (reg == -1) {
+            reg = input;
+            return 0;
+        }
+        if (maxCodes <= 0) {
+            error("opcode buffer overflow");
+            return -1;
+        }
+        code->Unary.opcode = kInputOpCodeMove;
+        code->Unary.dest = reg;
+        code->Unary.operand = input;
+        code->Unary.pad = 0;
+        return 1;
+    }
+
+    case kNodeConfig:
+        if (reg == -1) {
+            reg = configToRegister(node->Input.Index);
+            return 0;
+        }
+        if (maxCodes <= 0) {
+            error("opcode buffer overflow");
+            return -1;
+        }
+        code->Unary.opcode = kInputOpCodeMove;
+        code->Unary.dest = reg;
+        code->Unary.operand = configToRegister(node->Input.Index);
+        code->Unary.pad = 0;
+        return 1;
+
+    case kNodeSelection: {
+        // condition ? a : b  ->  cond; BranchFalse cond, +A; a; Branch +B; b
+        int condition = -1;
+        int countCond = compileParseNode(node->Child[0], condition, code, maxCodes, modifier);
+        if (countCond < 0) {
+            return -1;
+        }
+        code += countCond;
+        maxCodes -= countCond;
+        if (maxCodes <= 0) {
+            error("opcode buffer overflow");
+            return -1;
+        }
+        code->Branch.opcode = kInputOpCodeBranchFalse;
+        code->Branch.operand = condition;
+        freeOutputRegister(condition);
+        maxCodes--;
+
+        int countTrue = compileParseNode(node->Child[1], reg, code + 1, maxCodes, modifier);
+        if (countTrue < 0) {
+            return -1;
+        }
+        if (countTrue + 1 > 0xFFFF) {
+            error("branch offset overflow");
+            return -1;
+        }
+        code->Branch.offset = countTrue + 1;
+        code += countTrue + 1;
+        maxCodes -= countTrue;
+        if (maxCodes <= 0) {
+            error("opcode buffer overflow");
+            return -1;
+        }
+        code->Branch.opcode = kInputOpCodeBranch;
+        code->Branch.operand = 0;
+
+        int countFalse = compileParseNode(node->Child[2], reg, code + 1, maxCodes - 1, modifier);
+        if (countFalse < 0) {
+            return -1;
+        }
+        if (countFalse > 0xFFFF) {
+            error("branch offset overflow");
+            return -1;
+        }
+        code->Branch.offset = countFalse;
+        return countCond + countTrue + countFalse + 2;
+    }
+
+    case kNodeOr:    return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeOr, modifier);
+    case kNodeAnd:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeAnd, modifier);
+    case kNodeGR:    return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeGR, modifier);
+    case kNodeGE:    return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeGE, modifier);
+    case kNodeLS:    return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeLS, modifier);
+    case kNodeLE:    return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeLE, modifier);
+    case kNodeEQ:    return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeEQ, modifier);
+    case kNodeNE:    return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeNE, modifier);
+    case kNodeAdd:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeAdd, modifier);
+    case kNodeSub:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeSub, modifier);
+    case kNodeMul:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeMul, modifier);
+    case kNodeDiv:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeDiv, modifier);
+    case kNodeMax:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeMax, modifier);
+    case kNodeMin:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeMin, modifier);
+    case kNodePow:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodePow, modifier);
+    case kNodeAtan2: return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeAtan2, modifier);
+
+    case kNodeAtan:      return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeAtan, modifier);
+    case kNodeSin:       return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeSin, modifier);
+    case kNodeCos:       return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeCos, modifier);
+    case kNodeExp:       return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeExp, modifier);
+    case kNodeLog:       return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeLog, modifier);
+    case kNodeFloor:     return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeFloor, modifier);
+    case kNodeCeil:      return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeCeil, modifier);
+    case kNodeAbs:       return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeAbs, modifier);
+    case kNodeSqrt:      return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeSqrt, modifier);
+    case kNodeMinRadian: return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeMinRadian, modifier);
+    case kNodeNeg:       return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeNeg, modifier);
+    case kNodeNot:       return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeNot, modifier);
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", compileBinaryNode__15cInputMapParserPQ215cInputMapParser10tParseNodeRiP12tInputOpCodei13eInputOpCodes16eButtonModifiers);
 #ifdef SKIP_ASM

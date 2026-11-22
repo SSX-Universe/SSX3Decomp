@@ -11,12 +11,12 @@ Snapshot as of 2026-11-22.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 584 | 1.12% |
+| Matching | 586 | 1.12% |
 | Partial | 16 | 0.03% |
-| Not started | 51,535 | 98.85% |
+| Not started | 51,533 | 98.85% |
 | **Total** | **52,135** | |
 
-Code matched: 21,816 of 3,863,492 bytes (0.56%).
+Code matched: 23,960 of 3,863,492 bytes (0.62%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 96 | 3 | 43 | 142 |
-| `input/inputparse` | 26 | 6 | 129 | 161 |
+| `input/inputparse` | 27 | 6 | 128 | 161 |
 | `wscript/wscriptman` | 13 | 0 | 32 | 45 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
 | `replay/frame` | 5 | 0 | 37 | 42 |
@@ -462,6 +462,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0042E318` | 1 | 0 | 0 | 1 |
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
 | `dirtysock/tags` | 1 | 0 | 39 | 40 |
+| `replay/frameptr` | 1 | 0 | 9 | 10 |
 | `scripter/ssxscriptengine` | 1 | 0 | 84 | 85 |
 | `sound/ssxAudio` | 1 | 0 | 96 | 97 |
 
@@ -5774,7 +5775,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/inputparse`
 
-26 matching, 6 partial, 129 not started (161 total)
+27 matching, 6 partial, 128 not started (161 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5785,6 +5786,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputExec::getTempReg(int)` | Matching | 100.00% | 16 |
 | `cInputExec::getConfig(int)` | Matching | 100.00% | 32 |
 | `cInputPreProcessor::skipToEOL(cInputPreProcessor::tInputSource &)` | Matching | 100.00% | 112 |
+| `cInputMapParser::compileParseNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eButtonModifiers)` | Matching | 99.92% | 2128 |
 | `cInputExec::getButton(int, eButtonModifiers)` | Matching | 99.87% | 312 |
 | `cInputMapParser::parseCompare` | Matching | 99.86% | 552 |
 | `cInputMapParser::compileBinaryNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eInputOpCodes, eButtonModifiers)` | Matching | 99.85% | 528 |
@@ -6016,7 +6018,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/frameptr`
 
-0 matching, 0 partial, 10 not started (10 total)
+1 matching, 0 partial, 9 not started (10 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cReplayFramePtr::readRewind` | Matching | 75.00% | 16 |
 
 ### `replay/playbackman`
 

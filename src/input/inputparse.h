@@ -43,11 +43,39 @@ union tInputOpCode {
 };
 
 enum eInputOpCodes {
-    kInputOpCodeLoad = 0,
+    kInputOpCodeLoad = 0,         // dest = the float in the next word
+    kInputOpCodeMove = 1,         // dest = operand
+    kInputOpCodeBranchFalse = 2,  // skip offset words if operand is zero
+    kInputOpCodeBranch = 3,       // skip offset words
+    kInputOpCodeOr = 4,
+    kInputOpCodeAnd = 5,
+    kInputOpCodeGR = 6,
+    kInputOpCodeGE = 7,
+    kInputOpCodeLS = 8,
+    kInputOpCodeLE = 9,
+    kInputOpCodeEQ = 10,
+    kInputOpCodeNE = 11,
+    kInputOpCodeAdd = 12,
+    kInputOpCodeSub = 13,
+    kInputOpCodeMul = 14,
+    kInputOpCodeDiv = 15,
+    kInputOpCodeMax = 16,
+    kInputOpCodeMin = 17,
+    kInputOpCodePow = 18,
+    kInputOpCodeAtan2 = 19,
+    kInputOpCodeAtan = 20,
+    kInputOpCodeSin = 21,
+    kInputOpCodeCos = 22,
+    kInputOpCodeExp = 23,
+    kInputOpCodeLog = 24,
+    kInputOpCodeFloor = 25,
+    kInputOpCodeCeil = 26,
+    kInputOpCodeAbs = 27,
+    kInputOpCodeSqrt = 28,
+    kInputOpCodeMinRadian = 29,
     kInputOpCodeNeg = 30,
     kInputOpCodeNot = 31,
     kInputOpCodeEnd = 32,
-    // 1..29 are the other operators (see the PSP debug info for their names)
 };
 
 // How a button is read: its analogue value, held, just pressed, just released or auto-repeat.
