@@ -16,9 +16,14 @@ struct tTrigger {
 class cAnimSequence {
 public:
     void removeAllTriggers();
+    void fadeWeight(float target, float time);
 
     /* 0x00 */ int SequenceID;
-    /* 0x04 */ char Unknown04[0xA8];  // SubAnims, OrientationOffset, IsFlipped, Priority, Mask, weights, fade times
+    /* 0x04 */ char Unknown04[0x94];  // SubAnims, OrientationOffset, IsFlipped, Priority, Mask
+    /* 0x98 */ float TargetWeight;
+    /* 0x9C */ float WeightTimer;
+    /* 0xA0 */ bool IsFadeOutExpire;
+    /* 0xA4 */ char UnknownA4[0x8];  // padding to align to 0xAC
     /* 0xAC */ tTrigger* Triggers;
 };
 
