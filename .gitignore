@@ -21,12 +21,12 @@ config/undefined_syms_auto.txt
 *.ld
 
 # stuff
-disc/
-disc_*/
+/disc
+/disc_*
 tools/cc/eegcc-2.95.3-V1.36
 tools/objdiff
 
-venv/
+/venv
 
 temp_sheet.xlsx
 objdiff.json
