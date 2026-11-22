@@ -1,5 +1,6 @@
 #include "common.h"
 void cBxPseudoRng_Seed(uint* param_1, uint seedAddend);
+unsigned int cBxPseudoRng_NextInt(const uint* state);   // name unconfirmed, see docs/unnamed_symbols.md #37
 void BXsrand(uint seed);
 extern const uint D_004FF018[];
 extern const uint AIrandom[];
@@ -17,8 +18,6 @@ void BXsrand(uint seed)
 
 INCLUDE_ASM("bxrandom", BXrand__Fv);
 #ifdef SKIP_ASM
-unsigned int cBxPseudoRng_NextInt(const uint[]);                         /* extern */
-
 void BXrand() 
 {
     cBxPseudoRng_NextInt(D_004FF018);
@@ -30,7 +29,7 @@ INCLUDE_ASM("bxrandom", AIrand__Fv);
 #ifdef SKIP_ASM
 unsigned int AIrand()
 {
-	return cBxPseudoRng_NextInt((const uint*)AIrandom);
+    return cBxPseudoRng_NextInt(AIrandom);
 }
 #endif
 
@@ -65,4 +64,4 @@ INCLUDE_ASM("bxrandom", func_00317930);
 
 INCLUDE_ASM("bxrandom", cBxPseudoRng_Seed);
 
-INCLUDE_ASM("bxrandom", cBxPseudoRng_NextInt);
+INCLUDE_ASM("bxrandom", cBxPseudoRng_NextInt__FPCUi);

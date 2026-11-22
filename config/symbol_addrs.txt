@@ -9,7 +9,7 @@ AIrand__Fv = 0x00317810; //type:func
 AIrandf__Fff = 0x00317830; //type:func
 func_00317890__Fff = 0x00317890; //type:func
 cBxPseudoRng_Seed = 0x00317958; //type:func
-cBxPseudoRng_NextInt = 0x00317a08; //type:func
+cBxPseudoRng_NextInt__FPCUi = 0x00317a08; //type:func
 
 cCrowdAnim2D_update = 0x002DBAC0; //type:func
 cCrowdAnim2D_advanceFrame = 0x002DBA08; //type:func

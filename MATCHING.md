@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 613 | 1.18% |
-| Partial | 20 | 0.04% |
+| Matching | 614 | 1.18% |
+| Partial | 19 | 0.04% |
 | Not started | 51,502 | 98.79% |
 | **Total** | **52,135** | |
 
-Code matched: 38,840 of 3,863,492 bytes (1.01%).
+Code matched: 38,872 of 3,863,492 bytes (1.01%).
 
 ## Per-file summary
 
@@ -28,7 +28,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputparse` | 37 | 6 | 120 | 163 |
 | `wscript/wscriptman` | 13 | 0 | 32 | 45 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
-| `bxrandom` | 1 | 4 | 5 | 10 |
+| `bxrandom` | 2 | 3 | 5 | 10 |
 | `replay/frame` | 5 | 0 | 37 | 42 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `md5` | 4 | 0 | 0 | 4 |
@@ -5669,13 +5669,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bxrandom`
 
-1 matching, 4 partial, 5 not started (10 total)
+2 matching, 3 partial, 5 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `AIrand()` | Partial | 99.38% | 32 |
+| `AIrand()` | Matching | 100.00% | 32 |
 | `AIrandf(float, float)` | Partial | 99.12% | 96 |
-| `BXrand()` | Partial | 98.12% | 32 |
+| `BXrand()` | Partial | 98.75% | 32 |
 | `func_00317890(float, float)` | Matching | 95.00% | 80 |
 | `BXsrand(unsigned int)` | Partial | 88.50% | 40 |
 
