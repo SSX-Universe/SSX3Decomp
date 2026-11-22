@@ -247,15 +247,16 @@ class Handler(BaseHTTPRequestHandler):
     def next_task(self, conn, agent, want=None):
         expire_leases(conn)
         row = conn.execute("SELECT * FROM tasks WHERE state='claimed' AND agent=?", (agent,)).fetchone()
-        if row is None and want:
-            # A specific task, e.g. the manager pointing an agent at a near miss. Open or stuck only.
-            row = conn.execute("SELECT * FROM tasks WHERE id=? AND state IN ('open','stuck')", (want,)).fetchone()
-            if row is None:
-                return self.reply(409, {"error": f"task {want} is not open or stuck"})
-        elif row is None:
-            row = conn.execute("SELECT * FROM tasks WHERE state='open' ORDER BY priority, id LIMIT 1").fetchone()
-            if row is None:
-                return self.reply(200, {"task": None, "message": "queue is empty"})
+        if row is None:
+            if want:
+                # A specific task, e.g. the manager pointing an agent at a near miss. Open or stuck only.
+                row = conn.execute("SELECT * FROM tasks WHERE id=? AND state IN ('open','stuck')", (want,)).fetchone()
+                if row is None:
+                    return self.reply(409, {"error": f"task {want} is not open or stuck"})
+            else:
+                row = conn.execute("SELECT * FROM tasks WHERE state='open' ORDER BY priority, id LIMIT 1").fetchone()
+                if row is None:
+                    return self.reply(200, {"task": None, "message": "queue is empty"})
             conn.execute("UPDATE tasks SET state='claimed', agent=?, claimed_at=?, attempts=attempts+1 WHERE id=?",
                          (agent, time.time(), row["id"]))
             row = conn.execute("SELECT * FROM tasks WHERE id=?", (row["id"],)).fetchone()
