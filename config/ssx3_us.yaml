@@ -57,7 +57,6 @@ segments:
       - [0x5cc8, cpp, ai/rideranim]
       - [0x5d50, asm]
       - [0x9c80, cpp, ai/computer]
-      - [0xf028, asm]
       - [0x10cd8, cpp, ai/riderhandler]
       - [0x12408, asm]
       - [0x14138, cpp, ai/airpredictor]
@@ -146,8 +145,8 @@ segments:
       - [0x51540, asm]
       - [0x52178, cpp, be/beintecon]
       - [0x521e8, asm]
-      - [0x53638, cpp, be/beintmission]
-      - [0x559a8, asm]
+      - [0x54200, cpp, be/beintmission]
+      - [0x55948, asm]
       - [0x559e0, cpp, _Unknown/func_001549E0]  # needs to be sorted
       - [0x559e8, asm]
       - [0x56380, cpp, _Unknown/cBEScoreInterface_writeToReplayFrame]  # needs to be sorted
@@ -235,7 +234,7 @@ segments:
       - [0x918c0, cpp, fe/festateriderbio]
       - [0x922d0, asm]
       - [0x923b8, cpp, fe/festateruleselect]
-      - [0x95440, asm]
+      - [0x95498, asm]
       - [0x95778, cpp, fe/festatetitle]
       - [0x95a60, asm]
       - [0x966f8, cpp, fe/fe]
@@ -244,8 +243,7 @@ segments:
       - [0x98ad8, cpp, fe/festatebigradio]
       - [0x98b88, asm]
       - [0x99db8, cpp, fe/festatecharequip]
-      - [0x9d880, asm]
-      - [0x9db38, cpp, fe/ferider]
+      - [0x9d880, cpp, fe/ferider]
       - [0xa0138, asm]
       - [0xa2ce8, cpp, apt/aptfe]
       - [0xa2d50, cpp, fe/fereal]
@@ -428,10 +426,8 @@ segments:
       - [0x146dc0, asm]
       - [0x152d00, cpp, _Unknown/func_00251D00]  # needs to be sorted
       - [0x152d08, asm]
-      - [0x1546c8, cpp, movie/movieplayer]
-      - [0x1557b8, asm]
-      - [0x156668, cpp, _Unknown/func_00255668]  # needs to be sorted
-      - [0x156670, asm]
+      - [0x1545f8, cpp, movie/movieplayer]
+      - [0x1566f0, asm]
       - [0x1567a8, cpp, _Unknown/func_002557A8]  # needs to be sorted
       - [0x1567b0, asm]
       - [0x1567b8, cpp, _Unknown/func_002557B8]  # needs to be sorted
@@ -473,7 +469,7 @@ segments:
       - [0x171f18, cpp, _Unknown/func_00270F18]  # needs to be sorted
       - [0x171f20, asm]
       - [0x1732e0, cpp, inseq/inseq]
-      - [0x175c70, asm]
+      - [0x1762f0, asm]
       - [0x176698, cpp, scripter/scanimmgr]
       - [0x176760, asm]
       - [0x176828, cpp, scripter/datamanager]
@@ -584,7 +580,7 @@ segments:
       - [0x1bc6b8, asm]
       - [0x1bd6f8, cpp, worldpainter/worldpainterquery]
       - [0x1c2490, asm]
-      - [0x1c26b8, cpp, worldpainter/quadtree]
+      - [0x1c26a8, cpp, worldpainter/quadtree]
       - [0x1c3088, asm]
       - [0x1c3200, cpp, _Unknown/func_002C2200]  # needs to be sorted
       - [0x1c3208, cpp, _Unknown/func_002C2208]  # needs to be sorted
@@ -595,7 +591,8 @@ segments:
       - [0x1c7d70, asm]
       - [0x1c7e98, cpp, util/localefile]
       - [0x1c7f78, cpp, util/consoleconfig]
-      - [0x1c8478, cpp, util/menu]
+      - [0x1c8478, asm]
+      - [0x1cb258, cpp, util/menu]
       - [0x1d28b0, asm]
       - [0x1d2be0, cpp, util/objectinterface]
       - [0x1d2cf0, asm]

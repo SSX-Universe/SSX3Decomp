@@ -8,46 +8,6 @@
 #include <stdio.h>
 #include <string.h>
 
-INCLUDE_ASM("util/menu", __17cPSPConsoleConfig);
-
-INCLUDE_ASM("util/menu", func_002C76C0);
-
-INCLUDE_ASM("util/menu", HUFF_about);
-
-INCLUDE_ASM("util/menu", func_002C8468);
-
-INCLUDE_ASM("util/menu", func_002C84A0);
-
-INCLUDE_ASM("util/menu", func_002C8550);
-
-INCLUDE_ASM("util/menu", func_002C85A0);
-
-INCLUDE_ASM("util/menu", HUFF_deltabytes__FPUcT0i);
-
-INCLUDE_ASM("util/menu", HUFF_writebits__FP17HuffEncodeContextP13HUFFMemStructUiUi);
-
-INCLUDE_ASM("util/menu", HUFF_treechase__FP17HuffEncodeContextUiUi);
-
-INCLUDE_ASM("util/menu", HUFF_maketree__FP17HuffEncodeContext);
-
-INCLUDE_ASM("util/menu", HUFF_minrep__FP17HuffEncodeContextUiUi);
-
-INCLUDE_ASM("util/menu", HUFF_writenum__FP17HuffEncodeContextP13HUFFMemStructUi);
-
-INCLUDE_ASM("util/menu", HUFF_writeexp__FP17HuffEncodeContextP13HUFFMemStructUi);
-
-INCLUDE_ASM("util/menu", HUFF_writecode__FP17HuffEncodeContextP13HUFFMemStructUi);
-
-INCLUDE_ASM("util/menu", HUFF_init__FP17HuffEncodeContext);
-
-INCLUDE_ASM("util/menu", HUFF_analysis__FP17HuffEncodeContextUiUi);
-
-INCLUDE_ASM("util/menu", HUFF_pack__FP17HuffEncodeContextP13HUFFMemStructUi);
-
-INCLUDE_ASM("util/menu", HUFF_packfile__FP17HuffEncodeContextP13HUFFMemStructT1ii);
-
-INCLUDE_ASM("util/menu", HUFF_encode);
-
 INCLUDE_ASM("util/menu", __9cMenuItemi);
 
 INCLUDE_ASM("util/menu", _$_9cMenuItem);

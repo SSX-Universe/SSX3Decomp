@@ -286,8 +286,12 @@ def plan():
     owned_elsewhere = set(cls_units)
 
     def foreign(f, u):
+        """A named function that doesn't belong to u's classes: another class, or a named C function
+        (HUFF_encode). Only func_ placeholders and u's own classes can be filled in by position."""
         c = class_of(f["name"])
-        return c is not None and c not in file_classes[u]
+        if c is None:
+            return not f["name"].startswith("func_") and "__F" not in f["name"]
+        return c not in file_classes[u]
 
     by_name = {f["name"]: f for f in funcs}
     callers = defaultdict(set)
@@ -308,7 +312,9 @@ def plan():
                 c = class_of(f["name"])
                 for a in f["consts"]:
                     u = const_file(a)
-                    if u in allowed and not (c and c in owned_elsewhere and c not in file_classes[u]):
+                    # constants never pull in a function of another class (cPSPConsoleConfig landed in
+                    # util/menu that way)
+                    if u in allowed and not (c and c not in file_classes[u]):
                         votes[u] += 2
                         cvotes[u] += 1
                 owners = {by_name[x]["owner"] for x in callers.get(f["name"], ()) if x in by_name}

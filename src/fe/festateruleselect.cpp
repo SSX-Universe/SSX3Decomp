@@ -66,3 +66,5 @@ INCLUDE_ASM("fe/festateruleselect", func_00194168);
 
 INCLUDE_ASM("fe/festateruleselect", func_001941B0);
 
+INCLUDE_ASM("fe/festateruleselect", func_00194440);
+

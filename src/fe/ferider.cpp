@@ -1,5 +1,17 @@
 #include "common.h"
 
+INCLUDE_ASM("fe/ferider", func_0019C880);
+
+INCLUDE_ASM("fe/ferider", func_0019C8D0);
+
+INCLUDE_ASM("fe/ferider", func_0019C8F8);
+
+INCLUDE_ASM("fe/ferider", func_0019C920);
+
+INCLUDE_ASM("fe/ferider", func_0019C938);
+
+INCLUDE_ASM("fe/ferider", func_0019CA70);
+
 INCLUDE_ASM("fe/ferider", func_0019CB38);
 
 INCLUDE_ASM("fe/ferider", func_0019CB60);

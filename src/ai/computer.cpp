@@ -98,3 +98,55 @@ INCLUDE_ASM("ai/computer", func_0010DEB0);
 
 INCLUDE_ASM("ai/computer", func_0010DEF0);
 
+INCLUDE_ASM("ai/computer", func_0010E028);
+
+INCLUDE_ASM("ai/computer", func_0010E098);
+
+INCLUDE_ASM("ai/computer", func_0010E228);
+
+INCLUDE_ASM("ai/computer", func_0010E2E8);
+
+INCLUDE_ASM("ai/computer", func_0010E3A8);
+
+INCLUDE_ASM("ai/computer", func_0010E468);
+
+INCLUDE_ASM("ai/computer", func_0010E558);
+
+INCLUDE_ASM("ai/computer", func_0010E5D8);
+
+INCLUDE_ASM("ai/computer", func_0010E770);
+
+INCLUDE_ASM("ai/computer", func_0010E7D0);
+
+INCLUDE_ASM("ai/computer", func_0010E830);
+
+INCLUDE_ASM("ai/computer", func_0010E8B8);
+
+INCLUDE_ASM("ai/computer", func_0010E910);
+
+INCLUDE_ASM("ai/computer", func_0010EB30);
+
+INCLUDE_ASM("ai/computer", func_0010F1C0);
+
+INCLUDE_ASM("ai/computer", func_0010F280);
+
+INCLUDE_ASM("ai/computer", func_0010F2B8);
+
+INCLUDE_ASM("ai/computer", func_0010F2D8);
+
+INCLUDE_ASM("ai/computer", func_0010F338);
+
+INCLUDE_ASM("ai/computer", func_0010F398);
+
+INCLUDE_ASM("ai/computer", func_0010F3B8);
+
+INCLUDE_ASM("ai/computer", func_0010F560);
+
+INCLUDE_ASM("ai/computer", func_0010F878);
+
+INCLUDE_ASM("ai/computer", func_0010F998);
+
+INCLUDE_ASM("ai/computer", func_0010FBF0);
+
+INCLUDE_ASM("ai/computer", func_0010FC30);
+

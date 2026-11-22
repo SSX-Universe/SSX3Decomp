@@ -210,3 +210,15 @@ INCLUDE_ASM("inseq/inseq", func_00274C60);
 
 INCLUDE_ASM("inseq/inseq", func_00274C68);
 
+INCLUDE_ASM("inseq/inseq", func_00274C70);
+
+INCLUDE_ASM("inseq/inseq", func_00274D08);
+
+INCLUDE_ASM("inseq/inseq", func_00274D70);
+
+INCLUDE_ASM("inseq/inseq", func_00274D90);
+
+INCLUDE_ASM("inseq/inseq", func_00274DE0);
+
+INCLUDE_ASM("inseq/inseq", func_002751A0);
+

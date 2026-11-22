@@ -1,33 +1,5 @@
 #include "common.h"
 
-INCLUDE_ASM("be/beintmission", cBESaveInterface_getThis);
-
-INCLUDE_ASM("be/beintmission", func_00152688);
-
-INCLUDE_ASM("be/beintmission", getGameReplayBuffer__16cBESaveInterface);
-
-INCLUDE_ASM("be/beintmission", func_00152700);
-
-INCLUDE_ASM("be/beintmission", func_00152728);
-
-INCLUDE_ASM("be/beintmission", func_00152758);
-
-INCLUDE_ASM("be/beintmission", func_00152948);
-
-INCLUDE_ASM("be/beintmission", func_00152950);
-
-INCLUDE_ASM("be/beintmission", func_00152BA8);
-
-INCLUDE_ASM("be/beintmission", func_00152BB0);
-
-INCLUDE_ASM("be/beintmission", func_00152DE0);
-
-INCLUDE_ASM("be/beintmission", func_00153050);
-
-INCLUDE_ASM("be/beintmission", cBERaceState_getState);
-
-INCLUDE_ASM("be/beintmission", func_001530E0);
-
 INCLUDE_ASM("be/beintmission", func_00153200);
 
 INCLUDE_ASM("be/beintmission", func_00153258);
@@ -137,6 +109,3 @@ void func_001547E0() {}
 INCLUDE_ASM("be/beintmission", func_001547E8);
 
 INCLUDE_ASM("be/beintmission", func_00154898);
-
-INCLUDE_ASM("be/beintmission", cBEScoreInterface_getThis);
-
