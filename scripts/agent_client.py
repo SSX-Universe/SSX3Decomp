@@ -5,7 +5,7 @@ Each agent works in its own git worktree, never in the main checkout:
 
     python3 scripts/agent_client.py setup ../ssx3-agent-1          (once, from the main checkout)
     cd ../ssx3-agent-1 && . venv/bin/activate
-    python3 scripts/agent_client.py next                            claim a function; prints the brief
+    python3 scripts/agent_client.py next [--task ID]                claim a function (or task ID); prints the brief
     ... edit src/, header, config/symbol_addrs.txt ...
     python3 scripts/agent_client.py check                           does it match yet?
     python3 scripts/agent_client.py submit --notes "what I did / what's left"
@@ -113,7 +113,8 @@ def cmd_next(args):
         sys.exit(f"you already have task {t['id']} ({t['symbol']}); submit, giveup or release it first")
     if git("status", "--porcelain"):
         sys.exit("worktree has uncommitted changes; clean it up first")
-    reply = api("GET", f"/api/next?agent={agent_name()}")
+    want = f"&task={int(args[args.index('--task') + 1])}" if "--task" in args else ""
+    reply = api("GET", f"/api/next?agent={agent_name()}{want}")
     task = reply.get("task")
     if not task:
         sys.exit(reply.get("message", "no task"))

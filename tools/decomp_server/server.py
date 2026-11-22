@@ -13,7 +13,7 @@ Agents talk to it through scripts/agent_client.py; the reviewer uses scripts/rev
 State is kept in tools/decomp_server/state.db (git-ignored).
 
 API (JSON):
-    GET  /api/next?agent=NAME                 claim the next open task (or re-get your current one)
+    GET  /api/next?agent=NAME[&task=ID]       claim the next open task, or task ID (open or stuck), or re-get your current one
     GET  /api/task/ID                         task details
     POST /api/task/ID/submit                  {agent, branch, commit, matched, percent, notes}
     POST /api/task/ID/release                 {agent, notes, stuck}   give a task back
@@ -201,7 +201,7 @@ class Handler(BaseHTTPRequestHandler):
             conn = db()
             try:
                 if url.path == "/api/next":
-                    return self.next_task(conn, q.get("agent", "anonymous"))
+                    return self.next_task(conn, q.get("agent", "anonymous"), q.get("task"))
                 if parts[:2] == ["api", "task"] and len(parts) == 3:
                     row = conn.execute("SELECT * FROM tasks WHERE id=?", (parts[2],)).fetchone()
                     return self.reply(200, task_dict(row)) if row else self.reply(404, {"error": "no such task"})
@@ -244,10 +244,15 @@ class Handler(BaseHTTPRequestHandler):
                 conn.commit()
                 conn.close()
 
-    def next_task(self, conn, agent):
+    def next_task(self, conn, agent, want=None):
         expire_leases(conn)
         row = conn.execute("SELECT * FROM tasks WHERE state='claimed' AND agent=?", (agent,)).fetchone()
-        if row is None:
+        if row is None and want:
+            # A specific task, e.g. the manager pointing an agent at a near miss. Open or stuck only.
+            row = conn.execute("SELECT * FROM tasks WHERE id=? AND state IN ('open','stuck')", (want,)).fetchone()
+            if row is None:
+                return self.reply(409, {"error": f"task {want} is not open or stuck"})
+        elif row is None:
             row = conn.execute("SELECT * FROM tasks WHERE state='open' ORDER BY priority, id LIMIT 1").fetchone()
             if row is None:
                 return self.reply(200, {"task": None, "message": "queue is empty"})
