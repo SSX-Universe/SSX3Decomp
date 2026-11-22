@@ -2,7 +2,7 @@
 void cBxPseudoRng_Seed(uint* param_1, uint seedAddend);
 unsigned int cBxPseudoRng_NextInt(const uint* state);   // name unconfirmed, see docs/unnamed_symbols.md #37
 void BXsrand(uint seed);
-extern const uint D_004FF018[];
+extern const uint BXrandom[];
 extern const uint AIrandom[];
 
 //100%
@@ -11,7 +11,7 @@ INCLUDE_ASM("bxrandom", BXsrand__FUi);
 #ifdef SKIP_ASM
 void BXsrand(uint seed)
 {
-	cBxPseudoRng_Seed((uint*)D_004FF018, seed);
+	cBxPseudoRng_Seed((uint*)BXrandom, seed);
 	return;
 }
 #endif
@@ -20,7 +20,7 @@ INCLUDE_ASM("bxrandom", BXrand__Fv);
 #ifdef SKIP_ASM
 void BXrand() 
 {
-    cBxPseudoRng_NextInt(D_004FF018);
+    cBxPseudoRng_NextInt(BXrandom);
 }
 #endif
 
