@@ -12,8 +12,8 @@ Snapshot as of 2026-11-22.
 | | Count | % of total |
 |---|---|---|
 | Matching | 577 | 1.11% |
-| Partial | 15 | 0.03% |
-| Not started | 51,543 | 98.86% |
+| Partial | 16 | 0.03% |
+| Not started | 51,542 | 98.86% |
 | **Total** | **52,135** | |
 
 Code matched: 20,400 of 3,863,492 bytes (0.53%).
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 96 | 3 | 43 | 142 |
-| `input/inputparse` | 19 | 5 | 137 | 161 |
+| `input/inputparse` | 19 | 6 | 136 | 161 |
 | `wscript/wscriptman` | 13 | 0 | 32 | 45 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
 | `replay/frame` | 5 | 0 | 37 | 42 |
@@ -5774,7 +5774,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/inputparse`
 
-19 matching, 5 partial, 137 not started (161 total)
+19 matching, 6 partial, 136 not started (161 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5790,6 +5790,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputMapParser::parseOr` | Matching | 98.98% | 392 |
 | `cInputMapParser::lookupModifierName(char const *)` | Matching | 98.86% | 176 |
 | `cInputMapParser::parseExpression` | Matching | 98.69% | 336 |
+| `cInputMapParser::parseTerm` | Partial | 97.83% | 1376 |
 | `cInputMapParser::compileStatement(char const *, tInputOpCode *, int, eButtonModifiers)` | Matching | 97.69% | 208 |
 | `cInputMapParser::parseProduct` | Partial | 97.39% | 368 |
 | `cInputMapParser::parseSum` | Partial | 97.33% | 360 |

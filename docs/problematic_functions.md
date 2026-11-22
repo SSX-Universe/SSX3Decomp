@@ -23,6 +23,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | input/inputparse | `parseSum__15cInputMapParser` | 97.33% | equivalent | Copy of the new node pointer: retail builds the node in v0 and moves it to s1; the compiled code goes through v1 |
 | input/inputparse | `parseProduct__15cInputMapParser` | 97.39% | equivalent | Same new-node copy difference as parseSum |
 | input/inputparse | `parseBinaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType` | 95.17% | equivalent | min/max results: retail branches to a shared store, the compiled code stores in each case |
+| input/inputparse | `parseTerm__15cInputMapParser` | 97.83% | equivalent | Which register carries node-type constants and the return value at the node-building returns |
 
 <!--
 Template for the details section of an entry:
@@ -102,3 +103,12 @@ Template for the details section of an entry:
 - **Differs:** the Min and Max cases store `a->Value` themselves; retail jumps to the store shared with the
   atan2 tail.
 - **Tried:** a `result` local stored once after the switch, with and without a `default` (both worse).
+
+## input/inputparse: parseTerm__15cInputMapParser
+
+- **Best:** 97.83%. Behaves the same.
+- **Found:** a `const char* name = TokenText` local, the unexpected-identifier error after an
+  `if (identifier) { ... }` block, and one `node` variable for the whole function each moved it closer.
+- **Differs:** at the returns that build a node, retail puts the node-type constant in v0 and copies the node
+  into v0 separately; the compiled code uses v1 for the constant. One extra `nop` at the loop head.
+- **Tried:** a single `return node` after the switch with `break`s (worse, 90.7%).

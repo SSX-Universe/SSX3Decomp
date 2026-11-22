@@ -145,6 +145,8 @@ public:
         kNodeMinRadian = 33,
     };
 
+    struct tIdentifier;
+
     // A node of a parsed expression. Size 0x10.
     struct tParseNode {
         /* 0x0 */ int Type;  // eNodeType
@@ -152,6 +154,14 @@ public:
             /* 0x4 */ tParseNode* Child[3];
             /* 0x4 */ float Value;       // kNodeConstant
             /* 0x4 */ tParseNode* Next;  // while on the free list
+            struct {
+                /* 0x4 */ int Index;     // kNodeButton: button number; kNodeConfig: config register
+                /* 0x8 */ int Modifier;  // kNodeButton: eButtonModifiers
+            } Input;
+            struct {
+                /* 0x4 */ tIdentifier* Identifier;
+                /* 0x8 */ int Modifier;  // eButtonModifiers applied to the referenced expression
+            } Ref;  // kNodeReference
         };
     };
 
