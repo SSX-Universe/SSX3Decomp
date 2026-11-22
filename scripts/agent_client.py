@@ -64,8 +64,18 @@ def run_build():
         sys.exit("build failed; see /tmp/agent_configure.log and /tmp/agent_ninja.log")
 
 
+def current_symbol(task):
+    """The task's function name now: agents often give it its real name with rename_symbol.py."""
+    addr = int(task["address"], 16)
+    for line in open(os.path.join(ROOT, "config", "symbol_addrs.txt"), encoding="utf-8", errors="replace"):
+        m = re.match(r"\s*(\S+)\s*=\s*0x([0-9A-Fa-f]+)\s*;", line)
+        if m and int(m.group(2), 16) == addr:
+            return m.group(1)
+    return task["symbol"]
+
+
 def check(task, quiet=False):
-    args = [sys.executable, "scripts/check_func.py", task["unit"], task["symbol"]] + (["--quiet"] if quiet else [])
+    args = [sys.executable, "scripts/check_func.py", task["unit"], current_symbol(task)] + (["--quiet"] if quiet else [])
     r = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
     out = (r.stdout + r.stderr).strip()
     first = out.splitlines()[0] if out else ""
@@ -162,15 +172,16 @@ def cmd_submit(args):
     if not matched and "--partial" not in args:
         sys.exit("not a MATCH. Keep working, or submit it anyway with --partial and explain in --notes "
                  "(only if it behaves exactly like the original), or giveup --notes.")
-    git("add", "-A", "--", ".", ":!.agent_task.json")
+    git("add", "-A")
     if not git("diff", "--cached", "--name-only"):
         sys.exit("nothing to submit: no changes")
-    msg = f"Decompile {task['symbol']} ({task['unit']})\n\nTask {task['id']}. " + \
+    symbol = current_symbol(task)
+    msg = f"Decompile {symbol} ({task['unit']})\n\nTask {task['id']}. " + \
           ("Matches." if matched else f"Partial: {percent:.2f}%.") + (f"\n\nAgent notes: {notes}" if notes else "")
     git("-c", f"user.name={agent_name()}", "-c", f"user.email={agent_name()}@decomp.local", "commit", "-q", "-m", msg)
     sha = git("rev-parse", "HEAD")
     reply = api("POST", f"/api/task/{task['id']}/submit", {
-        "agent": agent_name(), "branch": task["branch"], "commit": sha,
+        "agent": agent_name(), "branch": task["branch"], "commit": sha, "symbol": symbol,
         "matched": matched, "percent": percent, "notes": notes})
     os.remove(TASK_FILE)
     print(f"submitted as #{reply['submission']} on {task['branch']} ({sha[:8]})")

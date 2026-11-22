@@ -57,7 +57,8 @@ CREATE TABLE IF NOT EXISTS submissions (
     created REAL,
     state TEXT NOT NULL DEFAULT 'pending',  -- pending, accepted, rejected
     review_notes TEXT,
-    reviewed REAL
+    reviewed REAL,
+    symbol TEXT                             -- the function's name at submission (agents may rename it)
 );
 """
 
@@ -66,6 +67,9 @@ def db():
     conn = sqlite3.connect(DB)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    cols = [r[1] for r in conn.execute("PRAGMA table_info(submissions)")]
+    if "symbol" not in cols:
+        conn.execute("ALTER TABLE submissions ADD COLUMN symbol TEXT")
     return conn
 
 
@@ -199,11 +203,11 @@ class Handler(BaseHTTPRequestHandler):
                     row = conn.execute("SELECT * FROM tasks WHERE id=?", (parts[2],)).fetchone()
                     return self.reply(200, task_dict(row)) if row else self.reply(404, {"error": "no such task"})
                 if url.path == "/api/submissions":
-                    rows = conn.execute("SELECT s.*, t.unit, t.symbol FROM submissions s JOIN tasks t ON t.id=s.task_id "
+                    rows = conn.execute("SELECT s.*, t.unit, COALESCE(s.symbol, t.symbol) AS symbol FROM submissions s JOIN tasks t ON t.id=s.task_id "
                                         "WHERE s.state=? ORDER BY s.id", (q.get("state", "pending"),)).fetchall()
                     return self.reply(200, [dict(r) for r in rows])
                 if parts[:2] == ["api", "submission"] and len(parts) == 3:
-                    row = conn.execute("SELECT s.*, t.unit, t.symbol FROM submissions s JOIN tasks t ON t.id=s.task_id "
+                    row = conn.execute("SELECT s.*, t.unit, COALESCE(s.symbol, t.symbol) AS symbol FROM submissions s JOIN tasks t ON t.id=s.task_id "
                                        "WHERE s.id=?", (parts[2],)).fetchone()
                     return self.reply(200, dict(row)) if row else self.reply(404, {"error": "no such submission"})
                 if url.path == "/api/stats":
@@ -266,10 +270,10 @@ class Handler(BaseHTTPRequestHandler):
         for key in ("branch", "commit"):
             if not data.get(key):
                 return self.reply(400, {"error": f"missing {key}"})
-        cur = conn.execute("INSERT INTO submissions (task_id, agent, branch, commit_sha, matched, percent, notes, created) "
-                           "VALUES (?,?,?,?,?,?,?,?)",
+        cur = conn.execute("INSERT INTO submissions (task_id, agent, branch, commit_sha, matched, percent, notes, "
+                           "created, symbol) VALUES (?,?,?,?,?,?,?,?,?)",
                            (task_id, agent, data["branch"], data["commit"], int(bool(data.get("matched"))),
-                            data.get("percent"), data.get("notes", ""), time.time()))
+                            data.get("percent"), data.get("notes", ""), time.time(), data.get("symbol")))
         conn.execute("UPDATE tasks SET state='submitted' WHERE id=?", (task_id,))
         add_note(conn, task_id, agent, f"submitted #{cur.lastrowid}: {data.get('notes', '')}".strip())
         return self.reply(200, {"submission": cur.lastrowid})
