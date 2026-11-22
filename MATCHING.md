@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 589 | 1.13% |
+| Matching | 590 | 1.13% |
 | Partial | 18 | 0.03% |
-| Not started | 51,528 | 98.84% |
+| Not started | 51,527 | 98.83% |
 | **Total** | **52,135** | |
 
-Code matched: 38,696 of 3,867,628 bytes (1.00%).
+Code matched: 38,712 of 3,867,628 bytes (1.00%).
 
 ## Per-file summary
 
@@ -24,7 +24,7 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
-| `util/menu` | 111 | 6 | 93 | 210 |
+| `util/menu` | 112 | 6 | 92 | 210 |
 | `input/inputparse` | 37 | 6 | 121 | 164 |
 | `wscript/wscriptman` | 13 | 0 | 91 | 104 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
@@ -6289,7 +6289,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/menu`
 
-111 matching, 6 partial, 93 not started (210 total)
+112 matching, 6 partial, 92 not started (210 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6406,6 +6406,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cExpandMenuItem::remItem(int)` | Matching | 87.50% | 32 |
 | `cARGBMenuItem::input` | Matching | 87.50% | 32 |
 | `cEnumMenuItem::render(tRect const &)` | Partial | 78.47% | 144 |
+| `cMenuItem::isActive` | Matching | 75.00% | 16 |
 | `cMenu::remAllItems` | Matching | 75.00% | 16 |
 | `cCallbackMenuItem::init(char const *, void (*)(void))` | Matching | 75.00% | 16 |
 | `cExpandMenuItem::cExpandMenuItem(void)` | Partial | 69.17% | 120 |
