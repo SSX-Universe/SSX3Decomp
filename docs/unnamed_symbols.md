@@ -55,3 +55,5 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 | 34 | `-0x3FEC($gp)` | 0x0049F104 | `input__13cCharMenuItem` | Float constant 0.1: stick dead zone. |
 | 35 | `-0x3FE8($gp)` | 0x0049F108 | `input__13cCharMenuItem` | Float constant 0.1: acceleration step. |
 | 36 | `D_004A3970` | 0x004A3970 | `cCharMenuItem::render`, `cIntMenuItem::render` | `"%d"` format string for `sprintf`. |
+| 37 | `cBxPseudoRng_NextInt` | 0x00317A08 | `AIrand`, `BXrand` (bxrandom) | Name pulled in from another source, not confirmed for SSX 3; the PSP build has no `cBxPseudoRng` class. Random-number step on a state block. |
+| 38 | `cBxPseudoRng_Seed` | 0x00317958 | `BXsrand` (bxrandom) | Same unconfirmed source as #37; seeds a random-number state block. |
