@@ -42,7 +42,7 @@ After a full link, re-run `python3 configure.py -c -o && ninja` to get back to t
 
 - Keep each `INCLUDE_ASM` line when adding C++. The linked build uses the asm, objdiff compares the C++.
 - A function counts as done only when `scripts/check_func.py` reports `MATCH`.
-- Before finishing a batch, run a full link and compare the SHA-1.
+- Before finishing a batch, run `scripts/verify_build.sh`; it must print `IDENTICAL`.
 - Don't set `gp_value` in the yaml, and don't remove `-fno-exceptions` or change the two assembler rules in
   `configure.py`.
 - When the PSP or prototype builds disagree with the retail PS2 assembly, the PS2 assembly wins.

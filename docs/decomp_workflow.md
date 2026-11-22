@@ -186,9 +186,7 @@ python3 scripts/check_func.py util/menu onGainFocus__5cMenuP8cMenuSys
 Before finishing a batch:
 
 ```sh
-python3 configure.py -c && ninja                        # full link
-sha1sum disc/SLUS_207.72 out/SLUS_207.72                # must both be 77114dfd1205eaccf1ccc18c5f9650097fa78bd8
-python3 configure.py -c -o && ninja                     # restore the dual-object build for objdiff
+scripts/verify_build.sh     # full link, compare with retail (prints IDENTICAL), then restore the dual-object build
 ```
 
 Re-run `check_func.py` on functions that already matched, if your header changes could affect them (for
