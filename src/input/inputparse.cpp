@@ -347,8 +347,74 @@ cInputMapParser::tParseNode* cInputMapParser::parseSum()
 #endif
 
 INCLUDE_ASM("input/inputparse", parseProduct__15cInputMapParser);
+#ifdef SKIP_ASM
+// 97.39%: same behaviour, register choice differs; see docs/problematic_functions.md.
+// product-expression := term { ("*" | "/") term }
+// Constants are collected into one running constant node.
+cInputMapParser::tParseNode* cInputMapParser::parseProduct()
+{
+    tParseNode* left = parseTerm();
+    if (!left) {
+        return 0;
+    }
 
-INCLUDE_ASM("input/inputparse", cInputMapParser_parseTerm);
+    int op;
+    tParseNode* constant = (left->Type == kNodeConstant) ? left : 0;
+
+    for (;;) {
+        switch (CurrentToken) {
+        case kTokenMul:
+            op = kNodeMul;
+            break;
+        case kTokenDiv:
+            op = kNodeDiv;
+            break;
+        default:
+            return left;
+        }
+
+        readToken();
+        tParseNode* right = parseTerm();
+        if (!right) {
+            freeParseNode(left);
+            return 0;
+        }
+
+        tParseNode* node;
+        if (right->Type == kNodeConstant) {
+            if (constant) {
+                switch (op) {
+                case kNodeMul:
+                    constant->Value *= right->Value;
+                    break;
+                case kNodeDiv:
+                    constant->Value /= right->Value;
+                    break;
+                }
+                freeParseNode(right);
+                continue;
+            }
+
+            // The first constant becomes the running constant; "x / c" is stored as "x * (1 / c)".
+            constant = right;
+            if (op == kNodeDiv) {
+                right->Value = 1.0f / right->Value;
+            }
+            node = newParseNode();
+            node->Child[0] = left;
+            node->Type = kNodeMul;
+        } else {
+            node = newParseNode();
+            node->Child[0] = left;
+            node->Type = op;
+        }
+        left = node;
+        node->Child[1] = right;
+    }
+}
+#endif
+
+INCLUDE_ASM("input/inputparse", parseTerm__15cInputMapParser);
 
 INCLUDE_ASM("input/inputparse", cInputMapParser_parseBinaryFunc);
 

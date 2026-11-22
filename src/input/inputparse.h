@@ -122,6 +122,7 @@ public:
     tParseNode* parseCompare();
     tParseNode* parseSum();
     tParseNode* parseProduct();
+    tParseNode* parseTerm();
     int lookupButtonName(const char* name);
 
     /* 0x00000 */ const char* File;
