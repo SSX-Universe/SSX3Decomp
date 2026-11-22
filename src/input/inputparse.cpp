@@ -656,7 +656,34 @@ INCLUDE_ASM("input/inputparse", cInputMapParser_parseBinaryFunc);
 
 INCLUDE_ASM("input/inputparse", cInputMapParser_parseUnaryFunc);
 
-INCLUDE_ASM("input/inputparse", cInputMapParser_compileStatement);
+INCLUDE_ASM("input/inputparse", compileStatement__15cInputMapParserPCcP12tInputOpCodei16eButtonModifiers);
+#ifdef SKIP_ASM
+// Compiles the named expression into op codes, ending with kInputOpCodeEnd.
+// Returns the number of op codes written, or -1 on an error.
+int cInputMapParser::compileStatement(const char* name, tInputOpCode* code, int maxCodes, eButtonModifiers modifier)
+{
+    tIdentifier* identifier = lookupIdentifierName(name);
+    if (!identifier) {
+        error("unknown identifier '%s'
+", name);
+        return -1;
+    }
+
+    int reg = 0;
+    int count = compileParseNode(identifier->Expression, reg, code, maxCodes, modifier);
+    maxCodes -= count;
+    code += count;
+
+    if (maxCodes <= 0) {
+        error("opcode buffer overflow");
+        return -1;
+    }
+
+    code->Base.opcode = kInputOpCodeEnd;
+    code->Base.pad = 0;
+    return count + 1;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", compileParseNode__15cInputMapParserPQ215cInputMapParser10tParseNodeRiP12tInputOpCodei16eButtonModifiers);
 

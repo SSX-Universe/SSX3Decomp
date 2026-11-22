@@ -3,7 +3,52 @@
 
 #include "common.h"
 
-struct tInputOpCode;
+// One word of compiled input-map code. Opcodes are eInputOpCodes; registers are 6- or 10-bit indices.
+struct tInputOpCodeBase {
+    unsigned int opcode : 6;
+    unsigned int pad : 26;
+};
+struct tInputOpCodeUnary {
+    unsigned int opcode : 6;
+    unsigned int dest : 6;
+    unsigned int operand : 10;
+    unsigned int pad : 10;
+};
+struct tInputOpCodeBinary {
+    unsigned int opcode : 6;
+    unsigned int dest : 6;
+    unsigned int operand1 : 10;
+    unsigned int operand2 : 10;
+};
+struct tInputOpCodeBranch {
+    unsigned int opcode : 6;
+    unsigned int operand : 10;
+    unsigned int offset : 16;
+};
+struct tInputOpCodeLoad {
+    unsigned int opcode : 6;
+    unsigned int dest : 6;
+    unsigned int pad : 20;
+};
+struct tInputOpCodeFloat {
+    float value;  // constant following a load
+};
+union tInputOpCode {
+    tInputOpCodeBase Base;
+    tInputOpCodeUnary Unary;
+    tInputOpCodeBinary Binary;
+    tInputOpCodeBranch Branch;
+    tInputOpCodeLoad Load;
+    tInputOpCodeFloat Float;
+};
+
+enum eInputOpCodes {
+    kInputOpCodeLoad = 0,
+    kInputOpCodeNeg = 30,
+    kInputOpCodeNot = 31,
+    kInputOpCodeEnd = 32,
+    // 1..29 are the other operators (see the PSP debug info for their names)
+};
 
 // How a button is read: its analogue value, held, just pressed, just released or auto-repeat.
 enum eButtonModifiers {
@@ -126,6 +171,8 @@ public:
     int configToRegister(int config);
     int buttonToRegister(int button, int modifier);
     void readToken();
+    int compileStatement(const char* name, tInputOpCode* code, int maxCodes, eButtonModifiers modifier);
+    int compileParseNode(tParseNode* node, int& reg, tInputOpCode* code, int maxCodes, eButtonModifiers modifier);
     void parseFile();
     void parseStatement();
     tParseNode* parseExpression();
