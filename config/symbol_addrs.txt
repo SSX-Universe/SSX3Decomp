@@ -685,6 +685,14 @@ fATan__Q22EA4Mathf = 0x0031C228; //type:func
 fSin__Q22EA4Mathf = 0x0031BF60; //type:func
 fCos__Q22EA4Mathf = 0x0031C040; //type:func
 
+// input/inputparse: cInputExec
+__10cInputExec = 0x00325250; //type:func
+getRegister__10cInputExeci = 0x00325260; //type:func
+getTempReg__10cInputExeci = 0x003252E8; //type:func
+getButton__10cInputExeci16eButtonModifiers = 0x003252F8; //type:func
+getConfig__10cInputExeci = 0x00325430; //type:func
+execute__10cInputExecP9cInputPadP12tInputOpCode = 0x00325450; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func

@@ -1010,17 +1010,56 @@ INCLUDE_ASM("input/inputparse", func_00324EC8);
 
 INCLUDE_ASM("input/inputparse", func_003250D8);
 
-INCLUDE_ASM("input/inputparse", func_00325250);
+INCLUDE_ASM("input/inputparse", __10cInputExec);
+#ifdef SKIP_ASM
+cInputExec::cInputExec()
+{
+    DefaultButtonModifier = kButtonModifier_Value;
+}
+#endif
 
-INCLUDE_ASM("input/inputparse", func_00325260);
+INCLUDE_ASM("input/inputparse", getRegister__10cInputExeci);
+#ifdef SKIP_ASM
+float cInputExec::getRegister(int reg)
+{
+    if (reg >= 0 && reg < 64) {
+        return Temp[reg];
+    }
+    if (reg >= 64 && reg < 96) {
+        return getConfig(reg - 64);
+    }
 
-INCLUDE_ASM("input/inputparse", func_003252E8);
+    int button = reg - 96;
+    if (button >= 0 && button < 924) {
+        return getButton(button / 6, (eButtonModifiers)(button % 6));
+    }
+    return 0.0f;
+}
+#endif
 
-INCLUDE_ASM("input/inputparse", func_003252F8);
+INCLUDE_ASM("input/inputparse", getTempReg__10cInputExeci);
+#ifdef SKIP_ASM
+float& cInputExec::getTempReg(int reg)
+{
+    return Temp[reg];
+}
+#endif
 
-INCLUDE_ASM("input/inputparse", func_00325430);
+INCLUDE_ASM("input/inputparse", getButton__10cInputExeci16eButtonModifiers);
 
-INCLUDE_ASM("input/inputparse", func_00325450);
+INCLUDE_ASM("input/inputparse", getConfig__10cInputExeci);
+#ifdef SKIP_ASM
+// Config register 0 is always 0.
+float cInputExec::getConfig(int config)
+{
+    if (config == 0) {
+        return 0.0f;
+    }
+    return Config[config];
+}
+#endif
+
+INCLUDE_ASM("input/inputparse", execute__10cInputExecP9cInputPadP12tInputOpCode);
 
 INCLUDE_ASM("input/inputparse", loadFileSize__18cInputPreProcessorPCcPi);
 

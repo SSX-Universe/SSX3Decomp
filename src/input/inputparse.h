@@ -251,4 +251,23 @@ public:
     /* 0xC */ int CurrentChar;  // last character read, or -1 at the end of the source
 };
 
+class cInputPad;
+
+// Runs compiled input-map op codes against a pad. Size 0x188.
+// Registers: 0-63 temporaries, 64-95 config values, 96 and up buttons (button * 6 + modifier).
+class cInputExec {
+public:
+    cInputExec();
+    float execute(cInputPad* pad, tInputOpCode* code);
+    float getButton(int button, eButtonModifiers modifier);
+    float getConfig(int config);
+    float getRegister(int reg);
+    float& getTempReg(int reg);
+
+    /* 0x000 */ eButtonModifiers DefaultButtonModifier;
+    /* 0x004 */ cInputPad* Pad;
+    /* 0x008 */ float Temp[64];
+    /* 0x108 */ float Config[32];
+};
+
 #endif /* INPUT_INPUTPARSE_H */

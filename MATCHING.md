@@ -11,12 +11,12 @@ Snapshot as of 2026-11-22.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 577 | 1.11% |
+| Matching | 581 | 1.11% |
 | Partial | 16 | 0.03% |
-| Not started | 51,542 | 98.86% |
+| Not started | 51,538 | 98.85% |
 | **Total** | **52,135** | |
 
-Code matched: 20,400 of 3,863,492 bytes (0.53%).
+Code matched: 20,600 of 3,863,492 bytes (0.53%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 96 | 3 | 43 | 142 |
-| `input/inputparse` | 19 | 6 | 136 | 161 |
+| `input/inputparse` | 23 | 6 | 132 | 161 |
 | `wscript/wscriptman` | 13 | 0 | 32 | 45 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
 | `replay/frame` | 5 | 0 | 37 | 42 |
@@ -5774,7 +5774,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/inputparse`
 
-19 matching, 6 partial, 136 not started (161 total)
+23 matching, 6 partial, 132 not started (161 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5782,6 +5782,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputMapParser::newParseNode` | Matching | 100.00% | 64 |
 | `cInputMapParser::configToRegister(int)` | Matching | 100.00% | 8 |
 | `cInputMapParser::parseAnd` | Matching | 100.00% | 408 |
+| `cInputExec::getTempReg(int)` | Matching | 100.00% | 16 |
+| `cInputExec::getConfig(int)` | Matching | 100.00% | 32 |
 | `cInputPreProcessor::skipToEOL(cInputPreProcessor::tInputSource &)` | Matching | 100.00% | 112 |
 | `cInputMapParser::parseCompare` | Matching | 99.86% | 552 |
 | `cInputMapParser::freeParseNode(cInputMapParser::tParseNode *)` | Matching | 99.77% | 176 |
@@ -5795,6 +5797,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputMapParser::parseProduct` | Partial | 97.39% | 368 |
 | `cInputMapParser::parseSum` | Partial | 97.33% | 360 |
 | `cInputMapParser::lookupIdentifierName(char const *)` | Matching | 97.22% | 144 |
+| `cInputExec::getRegister(int)` | Matching | 97.06% | 136 |
 | `cInputPreProcessor::writeString(char const *)` | Matching | 95.45% | 88 |
 | `cInputMapParser::parseBinaryFunc(cInputMapParser::eNodeType)` | Partial | 95.17% | 608 |
 | `cInputMapParser::lookupButtonName(char const *)` | Partial | 95.09% | 232 |
@@ -5803,6 +5806,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputPreProcessor::readChar(cInputPreProcessor::tInputSource &)` | Matching | 92.86% | 56 |
 | `cInputMapParser::lookupConfigName(char const *)` | Partial | 89.99% | 448 |
 | `cInputMapParser::buttonToRegister(int, int)` | Matching | 83.33% | 24 |
+| `cInputExec::cInputExec(void)` | Matching | 75.00% | 16 |
 
 ### `input/padcache`
 
