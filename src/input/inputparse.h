@@ -242,6 +242,21 @@ public:
     tParseNode* parseBinaryFunc(eNodeType type);
     int lookupButtonName(const char* name);
 
+    // The character offset places ahead of the read position, or -1 past the end of the file.
+    int getChar(int offset)
+    {
+        if (FilePointer + offset >= File + FileLength) {
+            return -1;
+        }
+        return (unsigned char)FilePointer[offset];
+    }
+    void readChar()
+    {
+        if (FilePointer < File + FileLength) {
+            FilePointer++;
+        }
+    }
+    bool isSpace(char c) { return c == ' ' || c == '\t' || c == '\n' || c == '\r'; }
     bool isDigit(char c) { return c >= '0' && c <= '9'; }
     bool isAlpha(char c)
     {
@@ -297,7 +312,7 @@ public:
     bool isSpace(int c)
     {
         bool space = false;
-        if (c == ' ' || c == '	' || c == '') {
+        if (c == ' ' || c == '\t' || c == '\r') {
             space = true;
         }
         return space;

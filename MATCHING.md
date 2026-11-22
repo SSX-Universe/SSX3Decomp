@@ -11,12 +11,12 @@ Snapshot as of 2026-11-22.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 592 | 1.14% |
+| Matching | 593 | 1.14% |
 | Partial | 16 | 0.03% |
-| Not started | 51,527 | 98.83% |
+| Not started | 51,526 | 98.83% |
 | **Total** | **52,135** | |
 
-Code matched: 28,384 of 3,863,492 bytes (0.73%).
+Code matched: 33,928 of 3,863,492 bytes (0.88%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 96 | 3 | 43 | 142 |
-| `input/inputparse` | 34 | 6 | 121 | 161 |
+| `input/inputparse` | 35 | 6 | 120 | 161 |
 | `wscript/wscriptman` | 13 | 0 | 32 | 45 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
 | `replay/frame` | 5 | 0 | 37 | 42 |
@@ -5770,7 +5770,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/inputparse`
 
-34 matching, 6 partial, 121 not started (161 total)
+35 matching, 6 partial, 120 not started (161 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5789,6 +5789,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputPreProcessor::skipCComment(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 99.85% | 272 |
 | `cInputMapParser::compileBinaryNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eInputOpCodes, eButtonModifiers)` | Matching | 99.85% | 528 |
 | `cInputExec::execute(cInputPad *, tInputOpCode *)` | Matching | 99.83% | 2808 |
+| `cInputMapParser::readToken` | Matching | 99.81% | 5544 |
 | `cInputPreProcessor::skipCppComment(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 99.78% | 184 |
 | `cInputMapParser::freeParseNode(cInputMapParser::tParseNode *)` | Matching | 99.77% | 176 |
 | `cInputMapParser::parseUnaryFunc(cInputMapParser::eNodeType)` | Matching | 99.76% | 528 |

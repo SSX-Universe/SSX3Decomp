@@ -219,6 +219,350 @@ int cInputMapParser::buttonToRegister(int button, int modifier)
 #endif
 
 INCLUDE_ASM("input/inputparse", readToken__15cInputMapParser);
+#ifdef SKIP_ASM
+// Reads the next token into CurrentToken, TokenText and (for constants) TokenValue. Skips white space,
+// // comments and the "# line "file"" tags written by cInputPreProcessor.
+void cInputMapParser::readToken()
+{
+    int c;
+
+    do {
+        c = getChar(0);
+        if (c == '\n') {
+            readChar();
+            LineNumber++;
+            IsLineStart = true;
+        } else if (c == '#' && IsLineStart) {
+            readChar();
+            while (isSpace(getChar(0)) && getChar(0) != -1 && getChar(0) != '\n') {
+                readChar();
+            }
+            if (!isDigit(getChar(0))) {
+                error("malformed pre-processor line");
+                while (getChar(0) != '\n' && getChar(0) != -1) {
+                    readChar();
+                }
+            } else {
+                LineNumber = 0;
+                while (isDigit(getChar(0))) {
+                    LineNumber = LineNumber * 10 + (getChar(0) - '0');
+                    readChar();
+                }
+                while (isSpace(getChar(0)) && getChar(0) != -1 && getChar(0) != '\n') {
+                    readChar();
+                }
+                if (getChar(0) != '"') {
+                    error("malformed pre-processor line");
+                    while (getChar(0) != '\n' && getChar(0) != -1) {
+                        readChar();
+                    }
+                    c = ' ';
+                } else {
+                    readChar();
+                    char* name = FileName;
+                    while (true) {
+                        if (getChar(0) == '\n' || getChar(0) == -1) {
+                            error("malformed pre-processor line");
+                            readChar();
+                            break;
+                        }
+                        if (getChar(0) == '"') {
+                            readChar();
+                            break;
+                        }
+                        if (name - FileName < 127) {
+                            *name++ = getChar(0);
+                        }
+                        readChar();
+                    }
+                    *name = '\0';
+
+                    while (isSpace(getChar(0)) && getChar(0) != -1 && getChar(0) != '\n') {
+                        readChar();
+                    }
+                    if (getChar(0) != '\n') {
+                        error("malformed pre-processor line");
+                        while (isSpace(getChar(0)) && getChar(0) != -1 && getChar(0) != '\n') {
+                            readChar();
+                        }
+                    } else {
+                        readChar();
+                    }
+                    c = getChar(0);
+                }
+            }
+        } else if (c == '/' && getChar(1) == '/') {
+            readChar();
+            readChar();
+            while (getChar(0) != '\n' && getChar(0) != -1) {
+                readChar();
+            }
+            IsLineStart = false;
+            c = ' ';
+        } else if (isSpace(c)) {
+            readChar();
+        }
+    } while (isSpace(c));
+
+    IsLineStart = false;
+    char* text = TokenText;
+    c = getChar(0);
+    *text++ = c;
+
+    if (c == -1) {
+        readChar();
+        *text = '\0';
+        CurrentToken = kTokenEOF;
+    } else if (c == '!') {
+        readChar();
+        c = getChar(0);
+        if (c == '=') {
+            *text++ = c;
+            readChar();
+            *text = '\0';
+            CurrentToken = kTokenNE;
+        } else {
+            *text = '\0';
+            CurrentToken = kTokenNot;
+        }
+    } else if (c == '+') {
+        readChar();
+        c = getChar(0);
+        if (c == '+') {
+            *text++ = c;
+            readChar();
+            *text = '\0';
+            error("Operator '++' not defined.");
+            CurrentToken = kTokenError;
+        } else {
+            *text = '\0';
+            CurrentToken = kTokenPlus;
+        }
+    } else if (c == '-') {
+        readChar();
+        c = getChar(0);
+        if (c == '+') {  // original bug: probably meant '-', so "-+" is reported as '++'
+            *text++ = c;
+            readChar();
+            *text = '\0';
+            error("Operator '++' not defined.");
+            CurrentToken = kTokenError;
+        } else {
+            *text = '\0';
+            CurrentToken = kTokenMinus;
+        }
+    } else if (c == '.') {
+        readChar();
+        *text = '\0';
+        CurrentToken = kTokenPeriod;
+    } else if (c == '*') {
+        readChar();
+        *text = '\0';
+        CurrentToken = kTokenMul;
+    } else if (c == '/') {
+        readChar();
+        *text = '\0';
+        CurrentToken = kTokenDiv;
+    } else if (c == '=') {
+        readChar();
+        c = getChar(0);
+        if (c == '=') {
+            *text++ = c;
+            readChar();
+            *text = '\0';
+            CurrentToken = kTokenEQ;
+        } else {
+            *text = '\0';
+            CurrentToken = kTokenAssign;
+        }
+    } else if (c == '<') {
+        readChar();
+        c = getChar(0);
+        if (c == '=') {
+            *text++ = c;
+            readChar();
+            *text = '\0';
+            CurrentToken = kTokenLE;
+        } else {
+            *text = '\0';
+            CurrentToken = kTokenLS;
+        }
+    } else if (c == '>') {
+        readChar();
+        c = getChar(0);
+        if (c == '=') {
+            *text++ = c;
+            readChar();
+            *text = '\0';
+            CurrentToken = kTokenGE;
+        } else {
+            *text = '\0';
+            CurrentToken = kTokenGR;
+        }
+    } else if (c == '&' && getChar(1) == '&') {
+        readChar();
+        *text++ = getChar(0);
+        readChar();
+        *text = '\0';
+        CurrentToken = kTokenAnd;
+    } else if (c == '|' && getChar(1) == '|') {
+        readChar();
+        *text++ = getChar(0);
+        readChar();
+        *text = '\0';
+        CurrentToken = kTokenOr;
+    } else if (c == '(') {
+        readChar();
+        *text = '\0';
+        CurrentToken = kTokenOpenBracket;
+    } else if (c == ')') {
+        readChar();
+        *text = '\0';
+        CurrentToken = kTokenCloseBracket;
+    } else if (c == ',') {
+        readChar();
+        *text = '\0';
+        CurrentToken = kTokenComma;
+    } else if (c == '?') {
+        readChar();
+        *text = '\0';
+        CurrentToken = kTokenQuestion;
+    } else if (c == ';') {
+        readChar();
+        *text = '\0';
+        CurrentToken = kTokenSemicolon;
+    } else if (c == ':') {
+        readChar();
+        *text = '\0';
+        CurrentToken = kTokenColon;
+    } else if (isAlpha(c)) {
+        readChar();
+        while (true) {
+            c = getChar(0);
+            if (!isAlpha(c) && !isDigit(c) && c != '_') {
+                break;
+            }
+            if (text - TokenText >= 63) {
+                *text = '\0';
+                error("Identifer exceeds 64 characters.");
+                CurrentToken = kTokenError;
+            }
+            *text++ = c;
+            readChar();
+        }
+        *text = '\0';
+
+        if (!strcasecmp(TokenText, "max")) {
+            CurrentToken = kTokenMax;
+        } else if (!strcasecmp(TokenText, "min")) {
+            CurrentToken = kTokenMin;
+        } else if (!strcasecmp(TokenText, "pow")) {
+            CurrentToken = kTokenPow;
+        } else if (!strcasecmp(TokenText, "atan2")) {
+            CurrentToken = kTokenAtan2;
+        } else if (!strcasecmp(TokenText, "atan")) {
+            CurrentToken = kTokenAtan;
+        } else if (!strcasecmp(TokenText, "sin")) {
+            CurrentToken = kTokenSin;
+        } else if (!strcasecmp(TokenText, "cos")) {
+            CurrentToken = kTokenCos;
+        } else if (!strcasecmp(TokenText, "exp")) {
+            CurrentToken = kTokenExp;
+        } else if (!strcasecmp(TokenText, "log")) {
+            CurrentToken = kTokenLog;
+        } else if (!strcasecmp(TokenText, "floor")) {
+            CurrentToken = kTokenFloor;
+        } else if (!strcasecmp(TokenText, "ceil")) {
+            CurrentToken = kTokenCeil;
+        } else if (!strcasecmp(TokenText, "abs")) {
+            CurrentToken = kTokenAbs;
+        } else if (!strcasecmp(TokenText, "sqrt")) {
+            CurrentToken = kTokenSqrt;
+        } else if (!strcasecmp(TokenText, "minradian")) {
+            CurrentToken = kTokenMinRadian;
+        } else {
+            CurrentToken = kTokenIdent;
+        }
+    } else if (c == '+' || c == '-' || isDigit(c)) {
+        readChar();
+        while (true) {
+            c = getChar(0);
+            if (!isDigit(c)) {
+                break;
+            }
+            if (text - TokenText >= 63) {
+                *text = '\0';
+                error("Constant exceeds 64 characters.");
+                CurrentToken = kTokenError;
+            }
+            *text++ = c;
+            readChar();
+        }
+
+        if (c == '.' || c == 'E' || c == 'e') {
+            if (c == '.') {
+                do {
+                    if (text - TokenText >= 63) {
+                        *text = '\0';
+                        error("Constant exceeds 64 characters.");
+                        CurrentToken = kTokenError;
+                    }
+                    *text++ = c;
+                    readChar();
+                    c = getChar(0);
+                } while (isDigit(c));
+            }
+            if (c == 'E' || c == 'e') {
+                if (text - TokenText >= 63) {
+                    *text = '\0';
+                    error("Constant exceeds 64 characters.");
+                    CurrentToken = kTokenError;
+                }
+                *text++ = c;
+                readChar();
+                c = getChar(0);
+                if (c == '-' || c == '+') {
+                    if (text - TokenText >= 63) {
+                        *text = '\0';
+                        error("Constant exceeds 64 characters.");
+                        CurrentToken = kTokenError;
+                    }
+                    *text++ = c;
+                    readChar();
+                    c = getChar(0);
+                }
+                if (!isDigit(c)) {
+                    *text = '\0';
+                    error("Malformed floating point constant.");
+                    CurrentToken = kTokenError;
+                }
+                do {
+                    if (text - TokenText >= 63) {
+                        *text = '\0';
+                        error("Constant exceeds 64 characters.");
+                        CurrentToken = kTokenError;
+                    }
+                    *text++ = c;
+                    readChar();
+                    c = getChar(0);
+                } while (isDigit(c));
+            }
+        }
+        if (c == 'f') {
+            readChar();
+            c = getChar(0);
+        }
+        *text = '\0';
+        sscanf(TokenText, "%f", &TokenValue);
+        CurrentToken = kTokenConstant;
+    } else {
+        error("Unexpected character in input '%c'", c);
+        *text = '\0';
+        readChar();
+        CurrentToken = kTokenError;
+    }
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", parseFile__15cInputMapParser);
 #ifdef SKIP_ASM
