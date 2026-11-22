@@ -97,7 +97,7 @@ public:
     float getDown();
     bool getLeftShift();
     bool getRightShift();
-    cFont& getFont();
+    cFont& getFont();  // inline, defined at the end of this file
 
     int getID() { return ID; }
     cMenu& getMenu() { return *Menu; }
@@ -505,5 +505,10 @@ public:
     /* 0x61C */ cColorMenuItem Blue;
     /* 0x640 */ cRGBTitleMenuItem Title;
 };
+
+inline cFont& cMenuItem::getFont()
+{
+    return *Menu->MenuSys->Font;
+}
 
 #endif /* UTIL_MENU_H */

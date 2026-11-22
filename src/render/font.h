@@ -1,1 +1,51 @@
-//Known file in project
+#ifndef RENDER_FONT_H
+#define RENDER_FONT_H
+
+#include "common.h"
+#include "vector.h"
+#include "argb.h"
+
+struct tRect;
+
+// One character of a font texture. Size 0xC.
+struct tGlyph {
+    /* 0x0 */ unsigned short code;
+    /* 0x2 */ unsigned char width;
+    /* 0x3 */ unsigned char height;
+    /* 0x4 */ unsigned short u;
+    /* 0x6 */ unsigned short v;
+    /* 0x8 */ signed char advance;
+    /* 0x9 */ signed char xoffset;
+    /* 0xA */ signed char yoffset;
+    /* 0xB */ unsigned char pad;
+};
+
+// A bitmap font. Size 0x90; layout from the PSP debug info, matching the PS2 code.
+class cFont {
+public:
+    // Width of str drawn at the given scale; fills rect with its bounds if rect isn't null.
+    float textExtent(float scaleX, float scaleY, const char* str, tRect* rect, bool shadow) const;
+    float textExtent(const char* str, tRect* rect, bool shadow) const
+    {
+        return textExtent(Scale.x, Scale.y, str, rect, shadow);
+    }
+    float getMaxCharHeight() const { return MaxCharHeight * BaseScale.y; }
+
+    /* 0x00 */ int NumGlyphs;
+    /* 0x04 */ tGlyph* Glyphs;
+    /* 0x08 */ tGlyph* MissingGlyph;
+    /* 0x0C */ int FirstCode;
+    /* 0x10 */ int LastLinearCode;
+    /* 0x14 */ int MaxCharHeight;
+    /* 0x18 */ t2Vector Offset;
+    /* 0x20 */ t2Vector UVScale;
+    /* 0x28 */ t2Vector ShadowOffset;
+    /* 0x30 */ t2Vector BaseScale;
+    /* 0x38 */ t2Vector Scale;
+    /* 0x40 */ tARGB Color;
+    /* 0x50 */ tARGB ShadowColor;
+    /* 0x60 */ int TextureID;
+    /* 0x64 */ char FontName[32];
+};
+
+#endif /* RENDER_FONT_H */

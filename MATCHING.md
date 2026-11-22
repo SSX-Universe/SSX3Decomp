@@ -11,12 +11,12 @@ Snapshot as of 2026-11-22.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 606 | 1.16% |
+| Matching | 607 | 1.16% |
 | Partial | 18 | 0.03% |
-| Not started | 51,511 | 98.80% |
+| Not started | 51,510 | 98.80% |
 | **Total** | **52,135** | |
 
-Code matched: 37,120 of 3,863,492 bytes (0.96%).
+Code matched: 37,856 of 3,863,492 bytes (0.98%).
 
 ## Per-file summary
 
@@ -24,7 +24,7 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
-| `util/menu` | 102 | 5 | 35 | 142 |
+| `util/menu` | 103 | 5 | 34 | 142 |
 | `input/inputparse` | 37 | 6 | 120 | 163 |
 | `wscript/wscriptman` | 13 | 0 | 32 | 45 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
@@ -6176,7 +6176,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/menu`
 
-102 matching, 5 partial, 35 not started (142 total)
+103 matching, 5 partial, 34 not started (142 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6215,6 +6215,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cIntMenuItem::input` | Matching | 99.98% | 536 |
 | `cColorMenuItem::input` | Matching | 99.97% | 368 |
 | `cCharMenuItem::cCharMenuItem(int, char *, char, char, char const *)` | Matching | 99.71% | 136 |
+| `cColorMenuItem::preRender` | Matching | 99.70% | 736 |
 | `cIntMenuItem::cIntMenuItem(int, int *, int, int, char const *)` | Matching | 99.69% | 128 |
 | `cFloatMenuItem::cFloatMenuItem(void)` | Matching | 99.58% | 96 |
 | `cSubMenuItem::cSubMenuItem(cMenu *, char const *)` | Matching | 99.55% | 88 |

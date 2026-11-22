@@ -3,6 +3,7 @@
 #include "input/input.h"
 #include "eamath.h"
 #include "argb.h"
+#include "render/font.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -1227,6 +1228,27 @@ tMIR cColorMenuItem::input()
 #endif
 
 INCLUDE_ASM("util/menu", preRender__14cColorMenuItem);
+#ifdef SKIP_ASM
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+
+// Channel captions, indexed by tCMIColor. (The table's real name isn't known.)
+static const char* const ColorNames[] = { "Alpha", "Red", "Green", "Blue" };
+
+// Wide enough for the longest caption, the value and the colour swatch.
+tRect cColorMenuItem::preRender()
+{
+    tRect rect;
+    char text[64];
+
+    sprintf(text, "%.3f   999", (*Color)[Adjust]);
+    rect.X = rect.Y = 0.0f;
+    rect.H = getFont().getMaxCharHeight() + 12.0f;
+    rect.W = MAX(MAX(getFont().textExtent(ColorNames[0], 0, false), getFont().textExtent(ColorNames[1], 0, false)),
+                 getFont().textExtent(ColorNames[2], 0, false));
+    rect.W = rect.W + getFont().textExtent(text, 0, false) + 144.0f;
+    return rect;
+}
+#endif
 
 INCLUDE_ASM("util/menu", render__14cColorMenuItemRC5tRect);
 
