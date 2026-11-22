@@ -13,8 +13,8 @@ Snapshot as of 2026-11-23.
 |---|---|---|
 | Matching | 615 | 1.18% |
 | Partial | 18 | 0.03% |
-| Not started | 51,502 | 98.79% |
-| **Total** | **52,135** | |
+| Not started | 51,383 | 98.78% |
+| **Total** | **52,016** | |
 
 Code matched: 38,912 of 3,868,612 bytes (1.01%).
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 112 | 6 | 64 | 182 |
-| `input/inputparse` | 37 | 6 | 121 | 164 |
+| `input/inputparse` | 37 | 6 | 45 | 88 |
 | `wscript/wscriptman` | 13 | 0 | 91 | 104 |
 | `main/gamestate` | 7 | 0 | 1 | 8 |
 | `fe/fememcard` | 6 | 0 | 83 | 89 |
@@ -5503,7 +5503,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `data/357900.rodata`
 
-0 matching, 0 partial, 6604 not started (6604 total)
+0 matching, 0 partial, 5785 not started (5785 total)
+
+### `data/38F460.rodata`
+
+0 matching, 0 partial, 776 not started (776 total)
 
 ### `data/39C100.lit4`
 
@@ -5647,7 +5651,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/inputparse`
 
-37 matching, 6 partial, 121 not started (164 total)
+37 matching, 6 partial, 45 not started (88 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

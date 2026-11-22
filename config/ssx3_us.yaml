@@ -1115,6 +1115,8 @@ segments:
 
       # --- .rodata
       - [0x357900, rodata]
+      - [0x38ed40, .rodata, input/inputparse]
+      - [0x38f460, rodata]
       
       - [0x39c080, rodatabin, gcc_except_table]
       

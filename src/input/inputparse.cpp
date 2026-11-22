@@ -34,6 +34,8 @@ cInputMapParser::tParseNode* cInputMapParser::newParseNode()
 }
 #endif
 
+INCLUDE_RODATA("input/inputparse", D_0048DD40);
+
 INCLUDE_ASM("input/inputparse", freeParseNode__15cInputMapParserPQ215cInputMapParser10tParseNode);
 #ifdef SKIP_ASM
 // Returns a node and its children to the free list.
@@ -788,6 +790,36 @@ cInputMapParser::tParseNode* cInputMapParser::parseAnd()
 }
 #endif
 
+INCLUDE_RODATA("input/inputparse", D_0048DDD8);
+
+INCLUDE_RODATA("input/inputparse", D_0048DDE8);
+
+INCLUDE_RODATA("input/inputparse", D_0048DE08);
+
+INCLUDE_RODATA("input/inputparse", D_0048DE28);
+
+INCLUDE_RODATA("input/inputparse", D_0048DE50);
+
+INCLUDE_RODATA("input/inputparse", D_0048DE60);
+
+INCLUDE_RODATA("input/inputparse", D_0048DE80);
+
+INCLUDE_RODATA("input/inputparse", D_0048DEA8);
+
+INCLUDE_RODATA("input/inputparse", D_0048DED0);
+
+INCLUDE_RODATA("input/inputparse", D_0048DEF8);
+
+INCLUDE_RODATA("input/inputparse", D_0048DF20);
+
+INCLUDE_RODATA("input/inputparse", D_0048DF48);
+
+INCLUDE_RODATA("input/inputparse", D_0048DF68);
+
+INCLUDE_RODATA("input/inputparse", D_0048DF88);
+
+INCLUDE_RODATA("input/inputparse", D_0048DFA8);
+
 INCLUDE_ASM("input/inputparse", parseCompare__15cInputMapParser);
 #ifdef SKIP_ASM
 // compare-expression := sum-expression { ("<" | "<=" | ">=" | ">" | "==" | "!=") sum-expression }
@@ -999,6 +1031,20 @@ cInputMapParser::tParseNode* cInputMapParser::parseProduct()
     }
 }
 #endif
+
+INCLUDE_RODATA("input/inputparse", D_0048E008);
+
+INCLUDE_RODATA("input/inputparse", D_0048E028);
+
+INCLUDE_RODATA("input/inputparse", D_0048E048);
+
+INCLUDE_RODATA("input/inputparse", D_0048E070);
+
+INCLUDE_RODATA("input/inputparse", D_0048E098);
+
+INCLUDE_RODATA("input/inputparse", D_0048E0B8);
+
+INCLUDE_RODATA("input/inputparse", D_0048E0D8);
 
 INCLUDE_ASM("input/inputparse", parseTerm__15cInputMapParser);
 #ifdef SKIP_ASM
@@ -1258,6 +1304,10 @@ cInputMapParser::tParseNode* cInputMapParser::parseBinaryFunc(eNodeType type)
 }
 #endif
 
+INCLUDE_RODATA("input/inputparse", D_0048E198);
+
+INCLUDE_RODATA("input/inputparse", D_0048E1B8);
+
 INCLUDE_ASM("input/inputparse", parseUnaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType);
 #ifdef SKIP_ASM
 // unary-function := name "(" expression ")"   (the name has already been read)
@@ -1352,6 +1402,14 @@ int cInputMapParser::compileStatement(const char* name, tInputOpCode* code, int 
     return count + 1;
 }
 #endif
+
+INCLUDE_RODATA("input/inputparse", D_0048E208);
+
+INCLUDE_RODATA("input/inputparse", D_0048E228);
+
+INCLUDE_RODATA("input/inputparse", D_0048E240);
+
+INCLUDE_RODATA("input/inputparse", D_0048E268);
 
 INCLUDE_ASM("input/inputparse", compileParseNode__15cInputMapParserPQ215cInputMapParser10tParseNodeRiP12tInputOpCodei16eButtonModifiers);
 #ifdef SKIP_ASM
@@ -2099,3 +2157,16 @@ void cInputPreProcessor::error(tInputSource& source, const char* path, const cha
 {
 }
 #endif
+
+INCLUDE_RODATA("input/inputparse", D_0048E3B8);
+
+INCLUDE_RODATA("input/inputparse", D_0048E3C8);
+
+INCLUDE_RODATA("input/inputparse", D_0048E3D8);
+
+INCLUDE_RODATA("input/inputparse", D_0048E3F8);
+
+INCLUDE_RODATA("input/inputparse", D_0048E420);
+
+INCLUDE_RODATA("input/inputparse", D_0048E440);
+
