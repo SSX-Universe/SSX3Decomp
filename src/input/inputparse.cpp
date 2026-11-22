@@ -193,7 +193,60 @@ void cInputMapParser::parseFile()
 
 INCLUDE_ASM("input/inputparse", parseStatement__15cInputMapParser);
 
-INCLUDE_ASM("input/inputparse", cInputMapParser_parseExpression);
+INCLUDE_ASM("input/inputparse", parseExpression__15cInputMapParser);
+#ifdef SKIP_ASM
+// expression := or-expression [ "?" expression ":" expression ]
+// A constant condition selects one branch at parse time.
+cInputMapParser::tParseNode* cInputMapParser::parseExpression()
+{
+    tParseNode* condition = parseOr();
+    if (!condition) {
+        return 0;
+    }
+    if (CurrentToken != kTokenQuestion) {
+        return condition;
+    }
+
+    readToken();
+    tParseNode* ifTrue = parseExpression();
+    if (!ifTrue) {
+        freeParseNode(condition);
+        return 0;
+    }
+
+    if (CurrentToken != kTokenColon) {
+        error("Expected ':' in expression
+");
+        freeParseNode(condition);
+        freeParseNode(ifTrue);
+        return 0;
+    }
+
+    readToken();
+    tParseNode* ifFalse = parseExpression();
+    if (!ifFalse) {
+        freeParseNode(condition);
+        freeParseNode(ifTrue);
+        return 0;
+    }
+
+    if (condition->Type == kNodeConstant) {
+        if (condition->Value != 0.0f) {
+            freeParseNode(ifFalse);
+            return ifTrue;
+        }
+        freeParseNode(ifTrue);
+        return ifFalse;
+    }
+
+    tParseNode* node = newParseNode();
+    node->Type = kNodeSelection;
+    node->Child[0] = condition;
+    node->Child[1] = ifTrue;
+    node->Child[2] = ifFalse;
+    return node;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", parseOr__15cInputMapParser);
 #ifdef SKIP_ASM
@@ -299,6 +352,80 @@ cInputMapParser::tParseNode* cInputMapParser::parseAnd()
 #endif
 
 INCLUDE_ASM("input/inputparse", parseCompare__15cInputMapParser);
+#ifdef SKIP_ASM
+// compare-expression := sum-expression { ("<" | "<=" | ">=" | ">" | "==" | "!=") sum-expression }
+// Comparing two constants gives the constant 1 or 0.
+cInputMapParser::tParseNode* cInputMapParser::parseCompare()
+{
+    tParseNode* left = parseSum();
+    if (!left) {
+        return 0;
+    }
+
+    for (;;) {
+        int op;
+        switch (CurrentToken) {
+        case kTokenLS:
+            op = kNodeLS;
+            break;
+        case kTokenLE:
+            op = kNodeLE;
+            break;
+        case kTokenGE:
+            op = kNodeGE;
+            break;
+        case kTokenGR:
+            op = kNodeGR;
+            break;
+        case kTokenEQ:
+            op = kNodeEQ;
+            break;
+        case kTokenNE:
+            op = kNodeNE;
+            break;
+        default:
+            return left;
+        }
+
+        readToken();
+        tParseNode* right = parseSum();
+        if (!right) {
+            freeParseNode(left);
+            return 0;
+        }
+
+        if (left->Type == kNodeConstant && right->Type == kNodeConstant) {
+            switch (op) {
+            case kNodeLS:
+                left->Value = (left->Value < right->Value) ? 1.0f : 0.0f;
+                break;
+            case kNodeLE:
+                left->Value = (left->Value <= right->Value) ? 1.0f : 0.0f;
+                break;
+            case kNodeGE:
+                left->Value = (left->Value >= right->Value) ? 1.0f : 0.0f;
+                break;
+            case kNodeGR:
+                left->Value = (left->Value > right->Value) ? 1.0f : 0.0f;
+                break;
+            case kNodeEQ:
+                left->Value = (left->Value == right->Value) ? 1.0f : 0.0f;
+                break;
+            case kNodeNE:
+                left->Value = (left->Value != right->Value) ? 1.0f : 0.0f;
+                break;
+            }
+            freeParseNode(right);
+        } else {
+            tParseNode* node = newParseNode();
+            node->Child[0] = left;
+            node->Type = op;
+            node->Child[1] = right;
+            left = node;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", parseSum__15cInputMapParser);
 #ifdef SKIP_ASM

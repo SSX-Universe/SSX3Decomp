@@ -128,6 +128,7 @@ public:
     void readToken();
     void parseFile();
     void parseStatement();
+    tParseNode* parseExpression();
     tParseNode* parseOr();
     tParseNode* parseAnd();
     tParseNode* parseCompare();
