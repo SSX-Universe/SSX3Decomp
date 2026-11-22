@@ -182,6 +182,8 @@ public:
     tParseNode* parseSum();
     tParseNode* parseProduct();
     tParseNode* parseTerm();
+    tParseNode* parseUnaryFunc(eNodeType type);
+    tParseNode* parseBinaryFunc(eNodeType type);
     int lookupButtonName(const char* name);
 
     bool isDigit(char c) { return c >= '0' && c <= '9'; }

@@ -22,6 +22,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | input/inputparse | `error__15cInputMapParserPCce` | not started | n/a | Needs the EE compiler's varargs (`va_list`) layout: retail passes a pointer to the saved a2 area to `vsprintf`; the toolchain ships no `stdarg.h` |
 | input/inputparse | `parseSum__15cInputMapParser` | 97.33% | equivalent | Copy of the new node pointer: retail builds the node in v0 and moves it to s1; the compiled code goes through v1 |
 | input/inputparse | `parseProduct__15cInputMapParser` | 97.39% | equivalent | Same new-node copy difference as parseSum |
+| input/inputparse | `parseBinaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType` | 95.17% | equivalent | min/max results: retail branches to a shared store, the compiled code stores in each case |
 
 <!--
 Template for the details section of an entry:
@@ -91,3 +92,13 @@ Template for the details section of an entry:
   order of `left = node` and `node->Child[1] = right`.
 - **Also tried:** assigning straight to `left` through a `prev` copy (worse: 92%, an extra saved register).
 - **parseProduct** has the same structure and the same leftover difference (97.39%).
+
+## input/inputparse: parseBinaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType
+
+- **Best:** 95.17%. Behaves the same.
+- **Found:** min/max are inline `min.s`/`max.s` asm (ternaries don't produce them); pow goes through an
+  inline `EA::Math::fPow(x, y)` (that loads `y` before the `logf` call, as retail does); the x == 0 branch of
+  `fATan2` is if/return, not a ternary.
+- **Differs:** the Min and Max cases store `a->Value` themselves; retail jumps to the store shared with the
+  atan2 tail.
+- **Tried:** a `result` local stored once after the switch, with and without a `default` (both worse).

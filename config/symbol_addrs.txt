@@ -680,6 +680,11 @@ __20cVectorTitleMenuItemPCcP8t3Vector = 0x002D03F0; //type:func
 configToRegister__15cInputMapParseri = 0x00321AD0; //type:func
 buttonToRegister__15cInputMapParserii = 0x00321AD8; //type:func
 
+// input/inputparse unary/binary functions; EA::Math
+fATan__Q22EA4Mathf = 0x0031C228; //type:func
+fSin__Q22EA4Mathf = 0x0031BF60; //type:func
+fCos__Q22EA4Mathf = 0x0031C040; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func
@@ -1119,8 +1124,8 @@ lookupConfigName__15cInputMapParserPCc = 0x00321880; //type:func
 parseStatement__15cInputMapParser = 0x003230E0; //type:func
 parseExpression__15cInputMapParser = 0x00323268; //type:func
 parseTerm__15cInputMapParser = 0x00323BD8; //type:func
-cInputMapParser_parseBinaryFunc = 0x00324138; //type:func
-cInputMapParser_parseUnaryFunc = 0x00324398; //type:func
+parseBinaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType = 0x00324138; //type:func
+parseUnaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType = 0x00324398; //type:func
 cInputPreProcessor_readCmdLine = 0x003266E8; //type:func
 cAIFwdDiffCache_Init = 0x00327890; //type:func
 cWorldSphTree_cWorldSphTree = 0x003303F0; //type:func

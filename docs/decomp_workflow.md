@@ -163,6 +163,9 @@ python3 scripts/check_func.py util/menu onGainFocus__5cMenuP8cMenuSys
   identical, but your C++ defines data, such as a function-static table or a string literal, that retail
   still references as a `D_` symbol from the unsplit data sections. Check by eye that your data has the
   same contents as the `D_` symbol (`grep -n "glabel D_0048DAF8" -A20 asm/data/*.s`).
+- A `$gp` difference (retail `-0x2e2c(gp)`, yours `[.lit4](gp)`) also counts as done, as long as the value
+  is the same: your float constants land in `.lit4` and are reached through `$gp` like retail's. Check the
+  retail value at `0x004A30F0` plus the offset.
 - Otherwise, read the `!!` rows:
   - **Same instructions in a different order (stores, loads):** reorder the source statements. Check the
     PSP debug disassembly for the original order.
@@ -209,6 +212,9 @@ example, when you replace a stub header they included).
 - **Classes returned by value:** a class with a declared copy constructor or destructor (such as `cBXString`)
   is returned through a hidden pointer. Declare its constructors in the header, or calls that return it
   won't match.
+- **EA math helpers are inline asm.** `fSqrt`, `fAbs`, `fMin`, `fMax` and the float truncation in `fFloor`/
+  `fCeil` compile to single FPU instructions (`sqrt.s`, `abs.s`, `min.s`, `max.s`, `cvt.w.s`+`cvt.s.w`). See
+  `include/eamath.h`; plain C (`sqrtf`, ternaries, `(float)(int)x`) produces different code.
 - **`bool` is 4 bytes** with this compiler (loads and stores of `bool` members are `lw`/`sw`).
 - **Inline virtual functions are emitted at the end of the translation unit** that emits the vtable. That's
   why some small methods, such as `cMenuItem::zeroValue`, sit after the rest of a file's code.

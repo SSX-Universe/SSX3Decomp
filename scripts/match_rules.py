@@ -6,7 +6,10 @@ A function matches when objdiff reports 100%, or when the only differences are:
   - the trailing nop that pads the retail function to an 8-byte boundary (part of the retail symbol's
     size but not of the compiled function's), or
   - the name of a data symbol: retail code still refers to unsplit data as D_XXXXXXXX (or jtbl_/lit_),
-    while the C++ defines that data itself (a static table, a string literal, a vtable).
+    while the C++ defines that data itself (a static table, a string literal, a vtable), or
+  - a $gp-relative operand: retail shows a raw offset such as -0x2e2c(gp) (a .lit4 float constant or a
+    small global), the C++ a section reference such as [.lit4](gp). The values are not compared, so
+    check them by hand (the retail address is 0x004A30F0 plus the offset).
 """
 import re
 
@@ -21,8 +24,15 @@ def rows(sym):
     return out
 
 
+GP_RAW = re.compile(r"-?0x[0-9a-fA-F]+\(gp\)")
+GP_SECTION = re.compile(r"\[\.[a-z0-9]+\](\+0x[0-9a-fA-F]+)?\(gp\)")
+
+
 def _strip_syms(text):
-    return re.sub(r"%(hi|lo|gp_rel)\([^)]*\)", r"%\1(sym)", text)
+    text = re.sub(r"%(hi|lo|gp_rel)\([^)]*\)", r"%\1(sym)", text)
+    # $gp-relative operands: retail shows a raw offset, the C++ a section reference.
+    text = GP_SECTION.sub("gpsym(gp)", text)
+    return GP_RAW.sub("gpsym(gp)", text)
 
 
 def compare(left, right):
@@ -37,10 +47,14 @@ def compare(left, right):
         if i >= len(lr) or i >= len(rr):
             return False
         a, b = lr[i][0], rr[i][0]
-        if a == b or not DATA_SYM.search(a) or _strip_syms(a) != _strip_syms(b):
+        if a == b or not (DATA_SYM.search(a) or GP_RAW.search(a)) or _strip_syms(a) != _strip_syms(b):
             return False
-        m = re.search(r"%(?:hi|lo|gp_rel)\(([^)]*)\)", b)
-        data_renames.add((DATA_SYM.search(a).group(0), m.group(1) if m else "?"))
+        if DATA_SYM.search(a):
+            m = re.search(r"%(?:hi|lo|gp_rel)\(([^)]*)\)", b)
+            data_renames.add((DATA_SYM.search(a).group(0), m.group(1) if m else "?"))
+        else:
+            m = GP_SECTION.search(b)
+            data_renames.add((GP_RAW.search(a).group(0), m.group(0) if m else "?"))
         return True
 
     def is_padding(i):

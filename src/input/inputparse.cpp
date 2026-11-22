@@ -1,5 +1,6 @@
 #include "common.h"
 #include "input/inputparse.h"
+#include "eamath.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -652,9 +653,134 @@ cInputMapParser::tParseNode* cInputMapParser::parseProduct()
 
 INCLUDE_ASM("input/inputparse", parseTerm__15cInputMapParser);
 
-INCLUDE_ASM("input/inputparse", cInputMapParser_parseBinaryFunc);
+INCLUDE_ASM("input/inputparse", parseBinaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType);
+#ifdef SKIP_ASM
+// 95.17%: same behaviour; see docs/problematic_functions.md.
+// binary-function := name "(" expression "," expression ")"   (the name has already been read)
+// Constant arguments are evaluated at parse time.
+cInputMapParser::tParseNode* cInputMapParser::parseBinaryFunc(eNodeType type)
+{
+    if (CurrentToken != kTokenOpenBracket) {
+        error("Expected '(' in expression");
+        return 0;
+    }
+    readToken();
 
-INCLUDE_ASM("input/inputparse", cInputMapParser_parseUnaryFunc);
+    tParseNode* a = parseExpression();
+    if (!a) {
+        return 0;
+    }
+    if (CurrentToken != kTokenComma) {
+        error("Expected ',' in expression");
+        freeParseNode(a);
+        return 0;
+    }
+    readToken();
+
+    tParseNode* b = parseExpression();
+    if (!b) {
+        return 0;
+    }
+    if (CurrentToken != kTokenCloseBracket) {
+        error("Expected ')' in expression");
+        freeParseNode(a);
+        freeParseNode(b);
+        return 0;
+    }
+    readToken();
+
+    if (a->Type == kNodeConstant && b->Type == kNodeConstant) {
+        switch (type) {
+        case kNodeMin:
+            a->Value = EA::Math::fMin(b->Value, a->Value);
+            break;
+        case kNodeMax:
+            a->Value = EA::Math::fMax(b->Value, a->Value);
+            break;
+        case kNodePow:
+            a->Value = EA::Math::fPow(a->Value, b->Value);
+            break;
+        case kNodeAtan2:
+            a->Value = EA::Math::fATan2(a->Value, b->Value);
+            break;
+        }
+        freeParseNode(b);
+        return a;
+    }
+
+    tParseNode* node = newParseNode();
+    node->Type = type;
+    node->Child[0] = a;
+    node->Child[1] = b;
+    return node;
+}
+#endif
+
+INCLUDE_ASM("input/inputparse", parseUnaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType);
+#ifdef SKIP_ASM
+// unary-function := name "(" expression ")"   (the name has already been read)
+// A constant argument is evaluated at parse time.
+cInputMapParser::tParseNode* cInputMapParser::parseUnaryFunc(eNodeType type)
+{
+    if (CurrentToken != kTokenOpenBracket) {
+        error("Expected '(' in expression");
+        return 0;
+    }
+    readToken();
+
+    tParseNode* arg = parseExpression();
+    if (!arg) {
+        return 0;
+    }
+    if (CurrentToken != kTokenCloseBracket) {
+        error("Expected ')' in expression");
+        freeParseNode(arg);
+        return 0;
+    }
+    readToken();
+
+    if (arg->Type == kNodeConstant) {
+        switch (type) {
+        case kNodeAtan:
+            arg->Value = EA::Math::fATan(arg->Value);
+            break;
+        case kNodeSin:
+            arg->Value = EA::Math::fSin(arg->Value);
+            break;
+        case kNodeCos:
+            arg->Value = EA::Math::fCos(arg->Value);
+            break;
+        case kNodeExp:
+            arg->Value = EA::Math::fExp(arg->Value);
+            break;
+        case kNodeLog:
+            arg->Value = EA::Math::fLog(arg->Value);
+            break;
+        case kNodeFloor:
+            arg->Value = EA::Math::fFloor(arg->Value);
+            break;
+        case kNodeCeil:
+            arg->Value = EA::Math::fCeil(arg->Value);
+            break;
+        case kNodeAbs:
+            arg->Value = EA::Math::fAbs(arg->Value);
+            break;
+        case kNodeSqrt:
+            arg->Value = EA::Math::fSqrt(arg->Value);
+            break;
+        case kNodeMinRadian:
+            arg->Value = minradian(arg->Value);
+            break;
+        }
+        return arg;
+    }
+
+    tParseNode* node = newParseNode();
+    node->Type = type;
+    node->Child[0] = arg;
+    return node;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", compileStatement__15cInputMapParserPCcP12tInputOpCodei16eButtonModifiers);
 #ifdef SKIP_ASM
