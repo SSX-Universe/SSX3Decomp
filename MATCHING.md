@@ -11,12 +11,12 @@ Snapshot as of 2026-11-22.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 582 | 1.12% |
+| Matching | 584 | 1.12% |
 | Partial | 16 | 0.03% |
-| Not started | 51,537 | 98.85% |
+| Not started | 51,535 | 98.85% |
 | **Total** | **52,135** | |
 
-Code matched: 20,912 of 3,863,492 bytes (0.54%).
+Code matched: 21,816 of 3,863,492 bytes (0.56%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 96 | 3 | 43 | 142 |
-| `input/inputparse` | 24 | 6 | 131 | 161 |
+| `input/inputparse` | 26 | 6 | 129 | 161 |
 | `wscript/wscriptman` | 13 | 0 | 32 | 45 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
 | `replay/frame` | 5 | 0 | 37 | 42 |
@@ -5774,7 +5774,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/inputparse`
 
-24 matching, 6 partial, 131 not started (161 total)
+26 matching, 6 partial, 129 not started (161 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5787,11 +5787,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputPreProcessor::skipToEOL(cInputPreProcessor::tInputSource &)` | Matching | 100.00% | 112 |
 | `cInputExec::getButton(int, eButtonModifiers)` | Matching | 99.87% | 312 |
 | `cInputMapParser::parseCompare` | Matching | 99.86% | 552 |
+| `cInputMapParser::compileBinaryNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eInputOpCodes, eButtonModifiers)` | Matching | 99.85% | 528 |
 | `cInputMapParser::freeParseNode(cInputMapParser::tParseNode *)` | Matching | 99.77% | 176 |
 | `cInputMapParser::parseUnaryFunc(cInputMapParser::eNodeType)` | Matching | 99.76% | 528 |
 | `cInputMapParser::parseStatement` | Matching | 99.39% | 392 |
 | `cInputMapParser::parseOr` | Matching | 98.98% | 392 |
 | `cInputMapParser::lookupModifierName(char const *)` | Matching | 98.86% | 176 |
+| `cInputMapParser::compileUnaryNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eInputOpCodes, eButtonModifiers)` | Matching | 98.72% | 376 |
 | `cInputMapParser::parseExpression` | Matching | 98.69% | 336 |
 | `cInputMapParser::parseTerm` | Partial | 97.83% | 1376 |
 | `cInputMapParser::compileStatement(char const *, tInputOpCode *, int, eButtonModifiers)` | Matching | 97.69% | 208 |

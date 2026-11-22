@@ -183,6 +183,24 @@ public:
     void readToken();
     int compileStatement(const char* name, tInputOpCode* code, int maxCodes, eButtonModifiers modifier);
     int compileParseNode(tParseNode* node, int& reg, tInputOpCode* code, int maxCodes, eButtonModifiers modifier);
+    int compileUnaryNode(tParseNode* node, int& reg, tInputOpCode* code, int maxCodes, eInputOpCodes op,
+                         eButtonModifiers modifier);
+    int compileBinaryNode(tParseNode* node, int& reg, tInputOpCode* code, int maxCodes, eInputOpCodes op,
+                          eButtonModifiers modifier);
+
+    // Temporary registers (0-63) are recycled through FreeRegisters.
+    void freeOutputRegister(int reg)
+    {
+        if ((unsigned int)reg < 64) {
+            FreeRegisters[NumFreeRegisters++] = reg;
+        }
+    }
+    void getOutputRegister(int& reg)
+    {
+        if (reg < 0 && NumFreeRegisters > 0) {
+            reg = FreeRegisters[--NumFreeRegisters];
+        }
+    }
     void parseFile();
     void parseStatement();
     tParseNode* parseExpression();

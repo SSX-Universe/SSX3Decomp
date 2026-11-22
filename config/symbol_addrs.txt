@@ -693,6 +693,9 @@ getButton__10cInputExeci16eButtonModifiers = 0x003252F8; //type:func
 getConfig__10cInputExeci = 0x00325430; //type:func
 execute__10cInputExecP9cInputPadP12tInputOpCode = 0x00325450; //type:func
 
+compileUnaryNode__15cInputMapParserPQ215cInputMapParser10tParseNodeRiP12tInputOpCodei13eInputOpCodes16eButtonModifiers = 0x003250D8; //type:func
+compileBinaryNode__15cInputMapParserPQ215cInputMapParser10tParseNodeRiP12tInputOpCodei13eInputOpCodes16eButtonModifiers = 0x00324EC8; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func

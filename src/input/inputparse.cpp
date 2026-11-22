@@ -1007,9 +1007,81 @@ int cInputMapParser::compileStatement(const char* name, tInputOpCode* code, int 
 
 INCLUDE_ASM("input/inputparse", compileParseNode__15cInputMapParserPQ215cInputMapParser10tParseNodeRiP12tInputOpCodei16eButtonModifiers);
 
-INCLUDE_ASM("input/inputparse", func_00324EC8);
+INCLUDE_ASM("input/inputparse", compileBinaryNode__15cInputMapParserPQ215cInputMapParser10tParseNodeRiP12tInputOpCodei13eInputOpCodes16eButtonModifiers);
+#ifdef SKIP_ASM
+// Compiles node's two operands, then one op code: reg = op(operand1, operand2).
+// Returns the number of op codes, or -1.
+int cInputMapParser::compileBinaryNode(tParseNode* node, int& reg, tInputOpCode* code, int maxCodes, eInputOpCodes op,
+                                       eButtonModifiers modifier)
+{
+    int operand1 = -1;
+    int count1 = compileParseNode(node->Child[0], operand1, code, maxCodes, modifier);
+    if (count1 < 0) {
+        return -1;
+    }
+    code += count1;
+    maxCodes -= count1;
 
-INCLUDE_ASM("input/inputparse", func_003250D8);
+    int operand2 = -1;
+    int count2 = compileParseNode(node->Child[1], operand2, code, maxCodes, modifier);
+    if (count2 < 0) {
+        return -1;
+    }
+    code += count2;
+    maxCodes -= count2;
+
+    freeOutputRegister(operand2);
+    freeOutputRegister(operand1);
+    getOutputRegister(reg);
+    if (reg < 0) {
+        error("failed to allocate temporary register");
+        return -1;
+    }
+    if (maxCodes <= 0) {
+        error("opcode buffer overflow");
+        return -1;
+    }
+
+    code->Binary.opcode = op;
+    code->Binary.dest = reg;
+    code->Binary.operand1 = operand1;
+    code->Binary.operand2 = operand2;
+    return count1 + count2 + 1;
+}
+#endif
+
+INCLUDE_ASM("input/inputparse", compileUnaryNode__15cInputMapParserPQ215cInputMapParser10tParseNodeRiP12tInputOpCodei13eInputOpCodes16eButtonModifiers);
+#ifdef SKIP_ASM
+// Compiles node's operand, then one op code: reg = op(operand). Returns the number of op codes, or -1.
+int cInputMapParser::compileUnaryNode(tParseNode* node, int& reg, tInputOpCode* code, int maxCodes, eInputOpCodes op,
+                                      eButtonModifiers modifier)
+{
+    int operand = -1;
+    int count = compileParseNode(node->Child[0], operand, code, maxCodes, modifier);
+    if (count < 0) {
+        return -1;
+    }
+    code += count;
+    maxCodes -= count;
+
+    freeOutputRegister(operand);
+    getOutputRegister(reg);
+    if (reg < 0) {
+        error("failed to allocate temporary register");
+        return -1;
+    }
+    if (maxCodes <= 0) {
+        error("opcode buffer overflow");
+        return -1;
+    }
+
+    code->Unary.opcode = op;
+    code->Unary.dest = reg;
+    code->Unary.operand = operand;
+    code->Unary.pad = 0;
+    return count + 1;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", __10cInputExec);
 #ifdef SKIP_ASM
