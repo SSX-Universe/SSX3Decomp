@@ -10,6 +10,12 @@ destructors, enums, and the original names. Don't use C-style `param_1` code or 
 targets, recovering names and class layouts, writing the C++, and checking that it matches. Write code and
 choose names following [docs/style_guide.md](docs/style_guide.md).
 
+## Working as a task agent
+
+If you were given a worktree and told to take tasks from the task server, follow
+[docs/agent_task_prompt.md](docs/agent_task_prompt.md). How the server and reviews work is in
+[docs/task_server.md](docs/task_server.md).
+
 ## Layout
 
 | Path | Contents |

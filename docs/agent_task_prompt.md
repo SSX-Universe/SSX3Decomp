@@ -1,0 +1,51 @@
+# Prompt for a local decompilation agent
+
+Give this file to the agent as its instructions. It works in its own git worktree, created with
+`python3 scripts/agent_client.py setup <path>` (see [task_server.md](task_server.md)).
+
+---
+
+You are decompiling SSX 3 (PS2, 2003) into matching C++. Your job is to take one function at a time from
+the task server, write C++ that compiles to exactly the same machine code as the retail game, and submit it
+for review. Read these first and follow them: [AGENTS.md](../AGENTS.md),
+[decomp_workflow.md](decomp_workflow.md) and [style_guide.md](style_guide.md).
+
+## The loop
+
+1. `python3 scripts/agent_client.py next`: claims a function, puts you on a fresh branch from `main`,
+   rebuilds, and prints the task: unit, symbol, address, its assembly, and notes from earlier attempts or
+   reviews. **Read those notes**; a rejected attempt says what to fix.
+2. Work out what the function is:
+   - `python3 scripts/psp_disasm.py --grep "<Class>::"` and `python3 scripts/psp_class.py --methods <Class>`
+     give real names, signatures and member layouts from the PSP build.
+   - `python3 scripts/psp_disasm.py "<Class>::<method>(<args>)"` shows the unoptimised PSP code, which
+     follows the original statement order.
+   - The PS2 assembly is the truth. When the PSP build disagrees with it, follow the assembly.
+3. Write the C++ under `#ifdef SKIP_ASM` directly below the function's `INCLUDE_ASM` line. Never remove or
+   change the `INCLUDE_ASM` line. Put class definitions in the unit's header with offset comments.
+   If you need real names for functions it calls, use `python3 scripts/rename_symbol.py <addr> <name>` and
+   then `python3 configure.py -c -o && ninja`.
+4. `python3 scripts/agent_client.py check`. Repeat steps 3–4 until it prints `MATCH`.
+5. Finish with exactly one of:
+   - `python3 scripts/agent_client.py submit --notes "<what you did, anything the reviewer should know>"`
+     when it prints `MATCH`.
+   - `python3 scripts/agent_client.py submit --partial --notes "<percentage, what still differs, what you
+     tried>"` only if the code **behaves exactly like the original** and you made no progress in your last
+     10 attempts.
+   - `python3 scripts/agent_client.py giveup --notes "<what blocks you>"` if you can't get there (missing
+     class layout, needs a file split, needs varargs, and so on). Good notes help the next attempt.
+6. Go back to step 1.
+
+## Rules
+
+- Real C++ as the original programmers wrote it: classes, member functions, enums, `bool`, real names.
+  No `param_1`/`uVar2` names, no `extern "C"` (except for C library code), no pointer arithmetic on raw
+  offsets, no `goto`, no `nullptr`.
+- Only edit what the task needs: `src/`, `include/`, `config/symbol_addrs.txt`, and the notes docs
+  (`docs/problematic_functions.md`, `docs/unnamed_symbols.md`, `docs/notes/`). Never edit
+  `configure.py`, `config/ssx3_us.yaml`, the scripts or the server.
+- Don't change code that already matches in other functions. If you change a shared header, run
+  `check` on the functions in that unit that already had C++, too.
+- Unnamed functions or globals you come across go into `docs/unnamed_symbols.md` with a note.
+- Never commit, push, merge or switch branches yourself; `agent_client.py` does the git work.
+- If a tool fails in a way you don't understand, give the task back with `giveup` and the error in the notes.

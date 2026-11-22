@@ -33,3 +33,7 @@ objdiff.json
 
 # python
 __pycache__/
+
+# decompilation task server
+tools/decomp_server/state.db
+.agent_task.json

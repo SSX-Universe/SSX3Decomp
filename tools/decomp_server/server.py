@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""Decompilation task server: hands out functions to decompile, collects submissions for review.
+
+Run from the repo root (WSL), standard library only:
+    python3 tools/decomp_server/server.py init        build/refresh the task queue from src/
+    python3 tools/decomp_server/server.py serve       start the HTTP server (default 127.0.0.1:8765)
+    python3 tools/decomp_server/server.py stats       print queue counts
+
+Agents talk to it through scripts/agent_client.py; the reviewer uses scripts/review_queue.py.
+State is kept in tools/decomp_server/state.db (git-ignored).
+
+API (JSON):
+    GET  /api/next?agent=NAME                 claim the next open task (or re-get your current one)
+    GET  /api/task/ID                         task details
+    POST /api/task/ID/submit                  {agent, branch, commit, matched, percent, notes}
+    POST /api/task/ID/release                 {agent, notes, stuck}   give a task back
+    GET  /api/submissions?state=pending       submissions waiting for review
+    GET  /api/submission/ID                   one submission
+    POST /api/submission/ID/decision          {decision: accepted|rejected, notes}
+    GET  /api/stats                           counts
+    GET  /api/guide                           AGENTS.md, workflow and style guide text
+"""
+import json, os, re, sqlite3, sys, threading, time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.db")
+LEASE_SECONDS = int(os.environ.get("DECOMP_LEASE_SECONDS", str(4 * 3600)))
+MAX_INSTRUCTIONS = int(os.environ.get("DECOMP_MAX_INSTRUCTIONS", "200"))
+LOCK = threading.Lock()
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS tasks (
+    id INTEGER PRIMARY KEY,
+    unit TEXT NOT NULL,
+    symbol TEXT NOT NULL UNIQUE,
+    address TEXT,
+    instructions INTEGER,
+    named INTEGER,
+    priority INTEGER,
+    state TEXT NOT NULL DEFAULT 'open',   -- open, claimed, submitted, done, stuck, skipped
+    agent TEXT,
+    claimed_at REAL,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    notes TEXT NOT NULL DEFAULT '[]'      -- JSON list of {time, who, text}
+);
+CREATE TABLE IF NOT EXISTS submissions (
+    id INTEGER PRIMARY KEY,
+    task_id INTEGER NOT NULL,
+    agent TEXT,
+    branch TEXT,
+    commit_sha TEXT,
+    matched INTEGER,
+    percent REAL,
+    notes TEXT,
+    created REAL,
+    state TEXT NOT NULL DEFAULT 'pending',  -- pending, accepted, rejected
+    review_notes TEXT,
+    reviewed REAL
+);
+"""
+
+
+def db():
+    conn = sqlite3.connect(DB)
+    conn.row_factory = sqlite3.Row
+    conn.executescript(SCHEMA)
+    return conn
+
+
+def add_note(conn, task_id, who, text):
+    if not text:
+        return
+    row = conn.execute("SELECT notes FROM tasks WHERE id=?", (task_id,)).fetchone()
+    notes = json.loads(row["notes"]) if row else []
+    notes.append({"time": time.strftime("%Y-%m-%d %H:%M"), "who": who, "text": text})
+    conn.execute("UPDATE tasks SET notes=? WHERE id=?", (json.dumps(notes), task_id))
+
+
+# ---------------------------------------------------------------- task queue
+
+def problematic_symbols():
+    path = os.path.join(ROOT, "docs", "problematic_functions.md")
+    if not os.path.exists(path):
+        return set()
+    return set(re.findall(r"\|\s*[\w/]+\s*\|\s*`([^`]+)`", open(path, encoding="utf-8").read()))
+
+
+def scan_candidates():
+    """Every INCLUDE_ASM stub in src/ with no C++ yet, with its size and address."""
+    out = []
+    insn = re.compile(r"\s*/\* [0-9A-F]+ ([0-9A-F]+) [0-9A-F]{8} \*/")
+    for dirpath, _, files in os.walk(os.path.join(ROOT, "src")):
+        for fn in files:
+            if not fn.endswith(".cpp"):
+                continue
+            path = os.path.join(dirpath, fn)
+            unit = os.path.relpath(path, os.path.join(ROOT, "src"))[:-4].replace(os.sep, "/")
+            text = open(path, encoding="utf-8", errors="replace").read()
+            for m in re.finditer(r'INCLUDE_ASM\("([^"]+)",\s*([^)\s]+)\);[ \t]*\n?(#ifdef SKIP_ASM)?', text):
+                folder, name, done = m.groups()
+                if done:
+                    continue
+                s = os.path.join(ROOT, "asm", "nonmatchings", folder, name + ".s")
+                if not os.path.exists(s):
+                    continue
+                count, address = 0, None
+                for line in open(s, encoding="utf-8", errors="replace"):
+                    mm = insn.match(line)
+                    if mm:
+                        count += 1
+                        address = address or mm.group(1)
+                out.append((unit, name, address, count))
+    return out
+
+
+def init_queue():
+    skip = problematic_symbols()
+    conn = db()
+    added = updated = 0
+    present = set()
+    for unit, name, address, count in scan_candidates():
+        present.add(name)
+        named = 0 if name.startswith("func_") else 1
+        # Named and small first; very large functions are queued but last.
+        priority = (0 if named else 100000) + count + (50000 if count > MAX_INSTRUCTIONS else 0)
+        row = conn.execute("SELECT id, state FROM tasks WHERE symbol=?", (name,)).fetchone()
+        if row is None:
+            state = "skipped" if name in skip else "open"
+            conn.execute("INSERT INTO tasks (unit, symbol, address, instructions, named, priority, state) "
+                         "VALUES (?,?,?,?,?,?,?)", (unit, name, address, count, named, priority, state))
+            added += 1
+        else:
+            conn.execute("UPDATE tasks SET unit=?, address=?, instructions=?, named=?, priority=? WHERE id=?",
+                         (unit, address, count, named, priority, row["id"]))
+            updated += 1
+    # Functions that now have C++ (merged, or done by hand) are finished.
+    for row in conn.execute("SELECT id, symbol, state FROM tasks WHERE state IN ('open','claimed','stuck')").fetchall():
+        if row["symbol"] not in present:
+            conn.execute("UPDATE tasks SET state='done' WHERE id=?", (row["id"],))
+    conn.commit()
+    print(f"queue: {added} added, {updated} refreshed")
+    stats(conn)
+
+
+def expire_leases(conn):
+    cutoff = time.time() - LEASE_SECONDS
+    for row in conn.execute("SELECT id, agent FROM tasks WHERE state='claimed' AND claimed_at < ?", (cutoff,)).fetchall():
+        add_note(conn, row["id"], "server", f"lease of {row['agent']} expired")
+        conn.execute("UPDATE tasks SET state='open', agent=NULL, claimed_at=NULL WHERE id=?", (row["id"],))
+
+
+def task_dict(row):
+    d = dict(row)
+    d["notes"] = json.loads(d["notes"])
+    d["asm_path"] = f"asm/nonmatchings/{d['unit']}/{d['symbol']}.s"
+    d["source_path"] = f"src/{d['unit']}.cpp"
+    return d
+
+
+def stats(conn=None):
+    conn = conn or db()
+    counts = {r["state"]: r["n"] for r in conn.execute("SELECT state, COUNT(*) n FROM tasks GROUP BY state")}
+    subs = {r["state"]: r["n"] for r in conn.execute("SELECT state, COUNT(*) n FROM submissions GROUP BY state")}
+    result = {"tasks": counts, "submissions": subs}
+    print(json.dumps(result, indent=1))
+    return result
+
+
+# ---------------------------------------------------------------- HTTP API
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, fmt, *args):
+        sys.stderr.write("%s %s\n" % (time.strftime("%H:%M:%S"), fmt % args))
+
+    def reply(self, code, obj):
+        body = json.dumps(obj, indent=1).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def body(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        return json.loads(self.rfile.read(n) or b"{}")
+
+    def do_GET(self):
+        url = urlparse(self.path)
+        q = {k: v[0] for k, v in parse_qs(url.query).items()}
+        parts = url.path.strip("/").split("/")
+        with LOCK:
+            conn = db()
+            try:
+                if url.path == "/api/next":
+                    return self.next_task(conn, q.get("agent", "anonymous"))
+                if parts[:2] == ["api", "task"] and len(parts) == 3:
+                    row = conn.execute("SELECT * FROM tasks WHERE id=?", (parts[2],)).fetchone()
+                    return self.reply(200, task_dict(row)) if row else self.reply(404, {"error": "no such task"})
+                if url.path == "/api/submissions":
+                    rows = conn.execute("SELECT s.*, t.unit, t.symbol FROM submissions s JOIN tasks t ON t.id=s.task_id "
+                                        "WHERE s.state=? ORDER BY s.id", (q.get("state", "pending"),)).fetchall()
+                    return self.reply(200, [dict(r) for r in rows])
+                if parts[:2] == ["api", "submission"] and len(parts) == 3:
+                    row = conn.execute("SELECT s.*, t.unit, t.symbol FROM submissions s JOIN tasks t ON t.id=s.task_id "
+                                       "WHERE s.id=?", (parts[2],)).fetchone()
+                    return self.reply(200, dict(row)) if row else self.reply(404, {"error": "no such submission"})
+                if url.path == "/api/stats":
+                    return self.reply(200, stats(conn))
+                if url.path == "/api/guide":
+                    text = {}
+                    for name in ("AGENTS.md", "docs/decomp_workflow.md", "docs/style_guide.md", "docs/agent_task_prompt.md"):
+                        path = os.path.join(ROOT, name)
+                        if os.path.exists(path):
+                            text[name] = open(path, encoding="utf-8").read()
+                    return self.reply(200, text)
+                return self.reply(404, {"error": "unknown endpoint"})
+            finally:
+                conn.commit()
+                conn.close()
+
+    def do_POST(self):
+        parts = urlparse(self.path).path.strip("/").split("/")
+        data = self.body()
+        with LOCK:
+            conn = db()
+            try:
+                if parts[:2] == ["api", "task"] and len(parts) == 4 and parts[3] == "submit":
+                    return self.submit(conn, int(parts[2]), data)
+                if parts[:2] == ["api", "task"] and len(parts) == 4 and parts[3] == "release":
+                    return self.release(conn, int(parts[2]), data)
+                if parts[:2] == ["api", "submission"] and len(parts) == 4 and parts[3] == "decision":
+                    return self.decide(conn, int(parts[2]), data)
+                return self.reply(404, {"error": "unknown endpoint"})
+            finally:
+                conn.commit()
+                conn.close()
+
+    def next_task(self, conn, agent):
+        expire_leases(conn)
+        row = conn.execute("SELECT * FROM tasks WHERE state='claimed' AND agent=?", (agent,)).fetchone()
+        if row is None:
+            row = conn.execute("SELECT * FROM tasks WHERE state='open' ORDER BY priority, id LIMIT 1").fetchone()
+            if row is None:
+                return self.reply(200, {"task": None, "message": "queue is empty"})
+            conn.execute("UPDATE tasks SET state='claimed', agent=?, claimed_at=?, attempts=attempts+1 WHERE id=?",
+                         (agent, time.time(), row["id"]))
+            row = conn.execute("SELECT * FROM tasks WHERE id=?", (row["id"],)).fetchone()
+        return self.reply(200, {"task": task_dict(row), "lease_seconds": LEASE_SECONDS})
+
+    def owned(self, conn, task_id, agent):
+        row = conn.execute("SELECT * FROM tasks WHERE id=?", (task_id,)).fetchone()
+        if row is None:
+            self.reply(404, {"error": "no such task"})
+            return None
+        if row["state"] != "claimed" or row["agent"] != agent:
+            self.reply(409, {"error": f"task is {row['state']} by {row['agent']}, not claimed by {agent}"})
+            return None
+        return row
+
+    def submit(self, conn, task_id, data):
+        agent = data.get("agent", "anonymous")
+        if self.owned(conn, task_id, agent) is None:
+            return
+        for key in ("branch", "commit"):
+            if not data.get(key):
+                return self.reply(400, {"error": f"missing {key}"})
+        cur = conn.execute("INSERT INTO submissions (task_id, agent, branch, commit_sha, matched, percent, notes, created) "
+                           "VALUES (?,?,?,?,?,?,?,?)",
+                           (task_id, agent, data["branch"], data["commit"], int(bool(data.get("matched"))),
+                            data.get("percent"), data.get("notes", ""), time.time()))
+        conn.execute("UPDATE tasks SET state='submitted' WHERE id=?", (task_id,))
+        add_note(conn, task_id, agent, f"submitted #{cur.lastrowid}: {data.get('notes', '')}".strip())
+        return self.reply(200, {"submission": cur.lastrowid})
+
+    def release(self, conn, task_id, data):
+        agent = data.get("agent", "anonymous")
+        if self.owned(conn, task_id, agent) is None:
+            return
+        state = "stuck" if data.get("stuck") else "open"
+        add_note(conn, task_id, agent, ("stuck: " if data.get("stuck") else "released: ") + data.get("notes", ""))
+        conn.execute("UPDATE tasks SET state=?, agent=NULL, claimed_at=NULL WHERE id=?", (state, task_id))
+        return self.reply(200, {"state": state})
+
+    def decide(self, conn, sub_id, data):
+        decision = data.get("decision")
+        if decision not in ("accepted", "rejected"):
+            return self.reply(400, {"error": "decision must be accepted or rejected"})
+        row = conn.execute("SELECT * FROM submissions WHERE id=?", (sub_id,)).fetchone()
+        if row is None:
+            return self.reply(404, {"error": "no such submission"})
+        conn.execute("UPDATE submissions SET state=?, review_notes=?, reviewed=? WHERE id=?",
+                     (decision, data.get("notes", ""), time.time(), sub_id))
+        # Accepted: the task is done. Rejected: back to the queue with the reviewer's notes attached.
+        new_state = "done" if decision == "accepted" else "open"
+        conn.execute("UPDATE tasks SET state=?, agent=NULL, claimed_at=NULL WHERE id=?", (new_state, row["task_id"]))
+        add_note(conn, row["task_id"], "reviewer", f"{decision} #{sub_id}: {data.get('notes', '')}".strip())
+        return self.reply(200, {"task_state": new_state})
+
+
+def serve():
+    host = os.environ.get("DECOMP_HOST", "127.0.0.1")
+    port = int(os.environ.get("DECOMP_PORT", "8765"))
+    db().close()
+    print(f"decomp task server on http://{host}:{port} (db {DB})")
+    ThreadingHTTPServer((host, port), Handler).serve_forever()
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "serve"
+    {"init": init_queue, "serve": serve, "stats": stats}.get(cmd, lambda: sys.exit(__doc__))()

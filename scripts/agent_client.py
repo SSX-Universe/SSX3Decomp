@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""Client for the decompilation task server, for local AI agents (or people).
+
+Each agent works in its own git worktree, never in the main checkout:
+
+    python3 scripts/agent_client.py setup ../ssx3-agent-1          (once, from the main checkout)
+    cd ../ssx3-agent-1 && . venv/bin/activate
+    python3 scripts/agent_client.py next                            claim a function; prints the brief
+    ... edit src/, header, config/symbol_addrs.txt ...
+    python3 scripts/agent_client.py check                           does it match yet?
+    python3 scripts/agent_client.py submit --notes "what I did / what's left"
+    python3 scripts/agent_client.py giveup --notes "why"            stuck: hand it back with notes
+    python3 scripts/agent_client.py release --notes "why"           not stuck, just not doing it
+    python3 scripts/agent_client.py status
+
+Environment: DECOMP_SERVER (default http://127.0.0.1:8765), DECOMP_AGENT (default: the worktree name).
+Read docs/agent_task_prompt.md first.
+"""
+import json, os, re, subprocess, sys, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SERVER = os.environ.get("DECOMP_SERVER", "http://127.0.0.1:8765")
+TASK_FILE = os.path.join(ROOT, ".agent_task.json")
+# Untracked inputs a worktree needs from the main checkout.
+SHARED = ["disc", "disc_psp", "disc_july17", "disc_koreademo", "disc_september112003", "disc_SSX3PS2Demo",
+          "tools/cc/eegcc-2.95.3-V1.36", "tools/objdiff", "venv"]
+
+
+def agent_name():
+    return os.environ.get("DECOMP_AGENT") or os.path.basename(ROOT)
+
+
+def api(method, path, data=None):
+    req = urllib.request.Request(SERVER + path, method=method,
+                                 data=json.dumps(data).encode() if data is not None else None,
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        sys.exit(f"server: {e.code} {e.read().decode(errors='replace')}")
+    except urllib.error.URLError as e:
+        sys.exit(f"cannot reach {SERVER}: {e.reason} (is tools/decomp_server/server.py serve running?)")
+
+
+def git(*args, check=True, cwd=ROOT):
+    r = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    if check and r.returncode != 0:
+        sys.exit(f"git {' '.join(args)} failed:\n{r.stderr}")
+    return r.stdout.strip()
+
+
+def load_task():
+    if not os.path.exists(TASK_FILE):
+        sys.exit("no current task; run `agent_client.py next`")
+    return json.load(open(TASK_FILE))
+
+
+def run_build():
+    print("regenerating and building (configure.py -c -o && ninja) ...")
+    r = subprocess.run("python3 configure.py -c -o > /tmp/agent_configure.log 2>&1 && ninja > /tmp/agent_ninja.log 2>&1",
+                       shell=True, cwd=ROOT)
+    if r.returncode != 0:
+        sys.exit("build failed; see /tmp/agent_configure.log and /tmp/agent_ninja.log")
+
+
+def check(task, quiet=False):
+    args = [sys.executable, "scripts/check_func.py", task["unit"], task["symbol"]] + (["--quiet"] if quiet else [])
+    r = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+    out = (r.stdout + r.stderr).strip()
+    first = out.splitlines()[0] if out else ""
+    matched = r.returncode == 0 and "MATCH" in first
+    m = re.search(r"(\d+(?:\.\d+)?)%", first)
+    percent = 100.0 if matched else (float(m.group(1)) if m else 0.0)
+    return matched, percent, out
+
+
+# ------------------------------------------------------------------ commands
+
+def cmd_setup(args):
+    if not args:
+        sys.exit("usage: agent_client.py setup <path for the new worktree>")
+    path = os.path.abspath(args[0])
+    name = os.path.basename(path)
+    git("worktree", "add", "-B", f"agent/{name}/idle", path, "main")
+    for rel in SHARED:
+        src = os.path.join(ROOT, rel)
+        if os.path.exists(src):
+            dst = os.path.join(path, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if not os.path.exists(dst):
+                os.symlink(src, dst)
+    print(f"worktree ready at {path}. Building it once (takes a few minutes) ...")
+    r = subprocess.run(f". venv/bin/activate && python3 configure.py -c -o > /dev/null 2>&1 && ninja > /dev/null 2>&1",
+                       shell=True, cwd=path, executable="/bin/bash")
+    print("build ok" if r.returncode == 0 else "build FAILED: run `python3 configure.py -c -o && ninja` there to see why")
+    print(f"next: cd {path} && . venv/bin/activate && DECOMP_AGENT={name} python3 scripts/agent_client.py next")
+
+
+def cmd_next(args):
+    if os.path.exists(TASK_FILE):
+        t = json.load(open(TASK_FILE))
+        sys.exit(f"you already have task {t['id']} ({t['symbol']}); submit, giveup or release it first")
+    if git("status", "--porcelain"):
+        sys.exit("worktree has uncommitted changes; clean it up first")
+    reply = api("GET", f"/api/next?agent={agent_name()}")
+    task = reply.get("task")
+    if not task:
+        sys.exit(reply.get("message", "no task"))
+    short = re.sub(r"[^A-Za-z0-9_]", "_", task["symbol"])[:40]
+    branch = f"agent/{agent_name()}/{task['id']}-{short}"
+    git("fetch", ".", "main:main", check=False)
+    git("checkout", "-B", branch, "main")
+    task["branch"] = branch
+    json.dump(task, open(TASK_FILE, "w"), indent=1)
+    if "--no-build" not in args:
+        run_build()
+    print_brief(task)
+
+
+def print_brief(task):
+    print(f"""
+=== Task {task['id']}: {task['symbol']} ===
+unit:          {task['unit']}       (source {task['source_path']})
+address:       0x{task['address']}   instructions: {task['instructions']}
+branch:        {task['branch']}
+asm:           {task['asm_path']}
+""")
+    if task["notes"]:
+        print("Notes from earlier attempts and reviews:")
+        for n in task["notes"]:
+            print(f"  [{n['time']} {n['who']}] {n['text']}")
+        print()
+    asm = os.path.join(ROOT, task["asm_path"])
+    if os.path.exists(asm):
+        print(open(asm, encoding="utf-8", errors="replace").read())
+    print("""Steps (details in docs/agent_task_prompt.md and docs/decomp_workflow.md):
+  1. Find the real name/class: python3 scripts/psp_disasm.py --grep "<Class>::" ; python3 scripts/psp_class.py --methods <Class>
+  2. Write the C++ under #ifdef SKIP_ASM below the INCLUDE_ASM line (keep the INCLUDE_ASM line).
+  3. python3 scripts/agent_client.py check     (repeat until MATCH, or 10 tries without progress)
+  4. python3 scripts/agent_client.py submit --notes "..."    or    giveup --notes "..."
+""")
+
+
+def cmd_check(args):
+    task = load_task()
+    matched, percent, out = check(task)
+    print(out)
+
+
+def notes_arg(args):
+    if "--notes" in args:
+        return args[args.index("--notes") + 1]
+    return ""
+
+
+def cmd_submit(args):
+    task = load_task()
+    notes = notes_arg(args)
+    matched, percent, out = check(task, quiet=True)
+    print(out.splitlines()[0] if out else "check produced no output")
+    if not matched and "--partial" not in args:
+        sys.exit("not a MATCH. Keep working, or submit it anyway with --partial and explain in --notes "
+                 "(only if it behaves exactly like the original), or giveup --notes.")
+    git("add", "-A", "--", ".", ":!.agent_task.json")
+    if not git("diff", "--cached", "--name-only"):
+        sys.exit("nothing to submit: no changes")
+    msg = f"Decompile {task['symbol']} ({task['unit']})\n\nTask {task['id']}. " + \
+          ("Matches." if matched else f"Partial: {percent:.2f}%.") + (f"\n\nAgent notes: {notes}" if notes else "")
+    git("-c", f"user.name={agent_name()}", "-c", f"user.email={agent_name()}@decomp.local", "commit", "-q", "-m", msg)
+    sha = git("rev-parse", "HEAD")
+    reply = api("POST", f"/api/task/{task['id']}/submit", {
+        "agent": agent_name(), "branch": task["branch"], "commit": sha,
+        "matched": matched, "percent": percent, "notes": notes})
+    os.remove(TASK_FILE)
+    print(f"submitted as #{reply['submission']} on {task['branch']} ({sha[:8]})")
+
+
+def release(args, stuck):
+    task = load_task()
+    notes = notes_arg(args)
+    if not notes:
+        sys.exit("say why with --notes \"...\"")
+    api("POST", f"/api/task/{task['id']}/release", {"agent": agent_name(), "notes": notes, "stuck": stuck})
+    git("checkout", "-q", "--", ".", check=False)
+    git("clean", "-fdq", "-e", ".agent_task.json", "--", "src", "include", "config", check=False)
+    os.remove(TASK_FILE)
+    print(f"task {task['id']} handed back ({'stuck' if stuck else 'released'})")
+
+
+def cmd_status(args):
+    if os.path.exists(TASK_FILE):
+        print_brief(load_task())
+    else:
+        print("no current task")
+    print(json.dumps(api("GET", "/api/stats"), indent=1))
+
+
+COMMANDS = {"setup": cmd_setup, "next": cmd_next, "check": cmd_check, "submit": cmd_submit,
+            "giveup": lambda a: release(a, True), "release": lambda a: release(a, False), "status": cmd_status}
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:
+        sys.exit(__doc__)
+    COMMANDS[sys.argv[1]](sys.argv[2:])
