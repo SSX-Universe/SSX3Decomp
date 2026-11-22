@@ -2,6 +2,7 @@
 void cBxPseudoRng_Seed(uint* param_1, uint seedAddend);
 void BXsrand(uint seed);
 extern const uint D_004FF018[];
+extern const uint AIrandom[];
 
 //100%
 //https://decomp.me/scratch/ViFdz
@@ -16,7 +17,7 @@ void BXsrand(uint seed)
 
 INCLUDE_ASM("bxrandom", BXrand__Fv);
 #ifdef SKIP_ASM
-void cBxPseudoRng_NextInt(const uint[]);                         /* extern */
+unsigned int cBxPseudoRng_NextInt(const uint[]);                         /* extern */
 
 void BXrand() 
 {
@@ -25,7 +26,13 @@ void BXrand()
 #endif
 
 
-INCLUDE_ASM("bxrandom", AIrand);
+INCLUDE_ASM("bxrandom", AIrand__Fv);
+#ifdef SKIP_ASM
+unsigned int AIrand()
+{
+	return cBxPseudoRng_NextInt((const uint*)AIrandom);
+}
+#endif
 
 INCLUDE_ASM("bxrandom", AIrandf__Fff);
 #ifdef SKIP_ASM
