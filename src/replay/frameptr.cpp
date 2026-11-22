@@ -1,8 +1,16 @@
 #include "common.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("replay/frameptr", func_0026E968);
 
-INCLUDE_ASM("replay/frameptr", cReplayFramePtr_readRewind);
+INCLUDE_ASM("replay/frameptr", readRewind__15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Restarts reading from the beginning of the block.
+void cReplayFramePtr::readRewind()
+{
+    ReadData = Block;
+}
+#endif
 
 INCLUDE_ASM("replay/frameptr", func_0026E9C0);
 
