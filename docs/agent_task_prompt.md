@@ -59,6 +59,8 @@ members differ). Small worked examples: `src/main/game.h` with `cGame::getCurren
 - Only edit what the task needs: `src/`, `include/`, `config/symbol_addrs.txt`, and the notes docs
   (`docs/problematic_functions.md`, `docs/unnamed_symbols.md`, `docs/notes/`). Never edit
   `configure.py`, `config/ssx3_us.yaml`, the scripts or the server.
+- Never move, reorder or delete `INCLUDE_RODATA` lines. They emit the unit's shared constants in address
+  order; changing them breaks the byte-identical build. Your C++ goes directly below its `INCLUDE_ASM` line.
 - Don't change code that already matches in other functions. If you change a shared header, run
   `check` on the functions in that unit that already had C++, too.
 - Unnamed functions or globals you come across go into `docs/unnamed_symbols.md` with a note.

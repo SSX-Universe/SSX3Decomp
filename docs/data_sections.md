@@ -1,9 +1,9 @@
 # Data sections
 
-All data is still in four monolithic segments in `config/ssx3_us.yaml`: `.data` (0x33DE00), `.rodata`
+Data started out in four monolithic segments in `config/ssx3_us.yaml`: `.data` (0x33DE00), `.rodata`
 (0x357900, plus `gcc_except_table`) and `.lit4` (0x39C100), each one asm file under `asm/data/`. `.sbss` and
-`.bss` aren't split at all. This page records what's known about splitting them per source file and how to
-move a unit's data into its C++.
+`.bss` aren't split at all. This page records what's known about splitting them per source file and how a unit takes
+ownership of its data.
 
 ## What's known
 
@@ -18,26 +18,35 @@ move a unit's data into its C++.
   `util/menu`'s range contains `D_00487460`, which `util/bxps2memcard` uses.
 - **`.lit4` holds more than floats**: short strings (`"%s%s"`, `"Alpha"`) are also there (gp-relative).
 
-## Moving a unit's data into C++ (splat rodata migration)
+## Status
 
-splat only lets a data piece named after a code unit be that unit's own section (`.rodata`, with the dot).
-When it is:
+101 units own their `.rodata` (all of the plan except `ai/rider` and `be/beintbolt`, whose pieces contain
+data nothing references, so their size came out short; they're plain `rodata` until those symbols get
+`INCLUDE_RODATA` lines too). `.lit4`, `.data`, `.sbss` and `.bss` are still monolithic.
+
+## How a unit owns its .rodata (splat rodata migration)
+
+A data piece named after a code unit (`[0x..., .rodata, <unit>]`, with the dot) is that unit's own section.
+Then:
 
 1. constants used by exactly one function move into that function's `asm/nonmatchings/<unit>/<func>.s`
-   (in a `.section .rodata` block before the code), so `INCLUDE_ASM` brings them along and a decompiled
-   function's own literals replace them;
-2. everything else in the piece (string literals shared by several functions, tables, `static` data) must
-   be **defined by the unit's C++** in the original order, or with `INCLUDE_RODATA` for what isn't
-   decompiled yet. Nothing generates it, so the link fails with undefined `D_` symbols until it's written.
+   (a `.section .rodata` block before the code), so `INCLUDE_ASM` emits them;
+2. every other symbol in the piece needs an `INCLUDE_RODATA("<unit>", D_xxxxxxxx);` line, and the lines must
+   put the whole section in **address order**: each goes just before the `INCLUDE_ASM` of the function (or
+   the `INCLUDE_RODATA`) holding the next higher-addressed constant. splat generates the files they include.
 
-So a unit is ready for `.rodata` when its shared data has been written as C++ (string tables, const
-arrays) and the piece boundaries are confirmed by hand. The full link (`scripts/verify_build.sh`) must stay
-byte-identical. `include/include_asm.h` already supports it: `INCLUDE_ASM` no longer defines the function
-label itself (the `.s` file's `glabel` does), because a function `.s` that switches to `.rodata` and back
-made the label a duplicate.
+`scripts/place_rodata.py <unit> --from-link <ninja log>` adds the lines for the symbols a failed link reports
+as undefined, in the right places. Data that points at other data (pointer tables) only shows up as
+undefined after the first round, so repeat configure/link/place until it links. Data nothing references
+never shows up at all: compare each unit's `.rodata` size in `out/SLUS_207.72.map` with its piece and add the
+missing symbols by hand (`--syms`). `scripts/verify_build.sh` must say IDENTICAL.
 
-Trying it: `python3 scripts/split_data.py rodata --apply --only <unit>`, then `configure.py -c -o`,
-`ninja`, and `verify_build.sh`; the undefined symbols it reports are the shared data still to write.
+In the C++ build (`-DSKIP_ASM`) `INCLUDE_RODATA` is empty and the decompiled functions' own literals
+provide the data, which is what objdiff compares. `INCLUDE_ASM` doesn't define the function label itself
+(the `.s` file's `glabel` does), because a migrated `.s` switches to `.rodata` and back.
+
+Rules for decompiling in these units: never move or delete `INCLUDE_RODATA` lines, and keep each function's
+C++ directly below its `INCLUDE_ASM` line.
 
 ## Plans (`python3 scripts/split_data.py rodata --all`, `... lit4 --all`)
 
