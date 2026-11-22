@@ -309,14 +309,6 @@ public:
     void skipCComment(tInputSource& source, const char* path, const char* name);
     void skipToEOL(tInputSource& source);
     void error(tInputSource& source, const char* path, const char* name, const char* message);
-    bool isSpace(int c)
-    {
-        bool space = false;
-        if (c == ' ' || c == '\t' || c == '\r') {
-            space = true;
-        }
-        return space;
-    }
     void writeString(const char* string);
     void writeChar(char c);
     void writeTagLine(int line, const char* file);

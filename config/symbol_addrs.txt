@@ -701,6 +701,8 @@ skipCppComment__18cInputPreProcessorRQ218cInputPreProcessor12tInputSourcePCcT2 =
 
 FILE_loadsize = 0x003E1A10; //type:func
 
+strcmp = 0x004165A8; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func

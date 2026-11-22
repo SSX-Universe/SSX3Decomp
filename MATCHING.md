@@ -11,12 +11,12 @@ Snapshot as of 2026-11-22.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 593 | 1.14% |
+| Matching | 596 | 1.14% |
 | Partial | 16 | 0.03% |
-| Not started | 51,526 | 98.83% |
+| Not started | 51,523 | 98.83% |
 | **Total** | **52,135** | |
 
-Code matched: 33,928 of 3,863,492 bytes (0.88%).
+Code matched: 34,776 of 3,863,492 bytes (0.90%).
 
 ## Per-file summary
 
@@ -25,14 +25,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 96 | 3 | 43 | 142 |
-| `input/inputparse` | 35 | 6 | 120 | 161 |
+| `input/inputparse` | 37 | 6 | 120 | 163 |
 | `wscript/wscriptman` | 13 | 0 | 32 | 45 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
 | `replay/frame` | 5 | 0 | 37 | 42 |
 | `bxrandom` | 1 | 3 | 6 | 10 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `md5` | 4 | 0 | 0 | 4 |
-| `animation/animsequencer` | 2 | 0 | 31 | 33 |
+| `animation/animsequencer` | 3 | 0 | 30 | 33 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBEScoreInterface_readFromReplayFrame` | 1 | 0 | 0 | 1 |
@@ -1176,10 +1176,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `221FA8`
 
 0 matching, 0 partial, 6 not started (6 total)
-
-### `2276E8`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `227A28`
 
@@ -4453,10 +4449,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00320548()` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_00326A20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00327808`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -5587,10 +5579,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animsequencer`
 
-2 matching, 0 partial, 31 not started (33 total)
+3 matching, 0 partial, 30 not started (33 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cAnimSequence::fadeWeight(float, float)` | Matching | 100.00% | 16 |
 | `cAnimSequence::removeAllTriggers` | Matching | 100.00% | 72 |
 | `cAnimSequencer::init` | Matching | 75.00% | 16 |
 
@@ -5770,7 +5763,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/inputparse`
 
-35 matching, 6 partial, 120 not started (161 total)
+37 matching, 6 partial, 120 not started (163 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5782,6 +5775,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputExec::getConfig(int)` | Matching | 100.00% | 32 |
 | `cInputPreProcessor::copyLine(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 100.00% | 440 |
 | `cInputPreProcessor::skipToEOL(cInputPreProcessor::tInputSource &)` | Matching | 100.00% | 112 |
+| `cInputPreProcessor::error(cInputPreProcessor::tInputSource &, char const *, char const *, char const *)` | Matching | 100.00% | 8 |
 | `cInputMapParser::compileParseNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eButtonModifiers)` | Matching | 99.92% | 2128 |
 | `cInputExec::getButton(int, eButtonModifiers)` | Matching | 99.87% | 312 |
 | `cInputPreProcessor::loadFileSize(char const *, int *)` | Matching | 99.87% | 304 |
@@ -5793,6 +5787,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputPreProcessor::skipCppComment(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 99.78% | 184 |
 | `cInputMapParser::freeParseNode(cInputMapParser::tParseNode *)` | Matching | 99.77% | 176 |
 | `cInputMapParser::parseUnaryFunc(cInputMapParser::eNodeType)` | Matching | 99.76% | 528 |
+| `cInputPreProcessor::readCmdLine(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 99.68% | 824 |
 | `cInputMapParser::parseStatement` | Matching | 99.39% | 392 |
 | `cInputMapParser::parseOr` | Matching | 98.98% | 392 |
 | `cInputMapParser::lookupModifierName(char const *)` | Matching | 98.86% | 176 |

@@ -1768,6 +1768,26 @@ float cInputExec::execute(cInputPad* pad, tInputOpCode* code)
 }
 #endif
 
+// The preprocessor's own character classes (the PSP build has them as isspace(int) and isalpha(int) in this
+// file). A newline isn't white space here: it ends a line.
+static inline bool isspace(int c)
+{
+    bool space = false;
+    if (c == ' ' || c == '\t' || c == '\r') {
+        space = true;
+    }
+    return space;
+}
+
+static inline bool isalpha(int c)
+{
+    bool alpha = false;
+    if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) {
+        alpha = true;
+    }
+    return alpha;
+}
+
 INCLUDE_ASM("input/inputparse", loadFileSize__18cInputPreProcessorPCcPi);
 #ifdef SKIP_ASM
 // Preprocesses fileName (and everything it includes) into one buffer. Returns a copy of the output and
@@ -1827,7 +1847,7 @@ INCLUDE_ASM("input/inputparse", copyLine__18cInputPreProcessorRQ218cInputPreProc
 // Returns false at the end of the source.
 bool cInputPreProcessor::copyLine(tInputSource& source, const char* path, const char* name)
 {
-    while (isSpace(CurrentChar)) {
+    while (isspace(CurrentChar)) {
         writeChar(CurrentChar);
         readChar(source);
         if (CurrentChar < 0) {
@@ -1995,3 +2015,85 @@ void cInputPreProcessor::skipToEOL(tInputSource& source)
 }
 #endif
 
+INCLUDE_ASM("input/inputparse", readCmdLine__18cInputPreProcessorRQ218cInputPreProcessor12tInputSourcePCcT2);
+#ifdef SKIP_ASM
+// Handles a # line (the # has been read). The only command is: #include "file", which is read in place
+// relative to path, followed by a line tag to return to this file.
+void cInputPreProcessor::readCmdLine(tInputSource& source, const char* path, const char* name)
+{
+    char command[16];
+    char fileName[160];
+    char returnName[160];
+
+    while (isspace(CurrentChar)) {
+        readChar(source);
+    }
+    if (CurrentChar <= 0) {
+        error(source, path, name, "unexpected EOF in pre-processor command");
+        return;
+    }
+
+    char* p = command;
+    while (isalpha(CurrentChar)) {
+        *p++ = CurrentChar;
+        readChar(source);
+        if (p - command >= 15) {
+            break;
+        }
+    }
+    *p = '\0';
+
+    if (strcmp(command, "include") == 0) {
+        while (isspace(CurrentChar)) {
+            readChar(source);
+        }
+        if (CurrentChar != '"') {
+            error(source, path, name, "illegal 'include' directive");
+            skipToEOL(source);
+            return;
+        }
+        readChar(source);
+
+        int length = 0;
+        while (CurrentChar != '"') {
+            if (CurrentChar < 0 || CurrentChar == '\n') {
+                error(source, path, name, "illegal 'include' directive");
+                skipToEOL(source);
+                return;
+            }
+            fileName[length++] = CurrentChar;
+            readChar(source);
+        }
+        fileName[length] = '\0';
+        readChar(source);
+
+        while (isspace(CurrentChar)) {
+            readChar(source);
+        }
+        if (CurrentChar >= 0 && CurrentChar != '\n') {
+            error(source, path, name, "illegal 'include' directive");
+            skipToEOL(source);
+            return;
+        }
+        if (CurrentChar == '\n') {
+            source.LineNumber++;
+        }
+
+        readFile(path, fileName);
+        sprintf(returnName, "%s%s", path, name);
+        writeTagLine(source.LineNumber, returnName);
+        readChar(source);
+    } else {
+        error(source, path, name, "illegal pre-processor directive");
+        skipToEOL(source);
+    }
+}
+#endif
+
+INCLUDE_ASM("input/inputparse", error__18cInputPreProcessorRQ218cInputPreProcessor12tInputSourcePCcN22);
+#ifdef SKIP_ASM
+// Reports a preprocessor error; empty in the release build.
+void cInputPreProcessor::error(tInputSource& source, const char* path, const char* name, const char* message)
+{
+}
+#endif

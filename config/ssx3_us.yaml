@@ -717,8 +717,6 @@ segments:
       - [0x221f10, cpp, input/inputmap]
       - [0x221fa8, asm]
       - [0x222500, cpp, input/inputparse]
-      - [0x2276e8, asm]
-      - [0x227a20, cpp, _Unknown/func_00326A20]  # needs to be sorted
       - [0x227a28, asm]
       - [0x227a68, cpp, input/padcache]
       - [0x227ca0, asm]
