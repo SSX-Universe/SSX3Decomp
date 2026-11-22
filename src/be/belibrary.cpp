@@ -9,6 +9,9 @@ INCLUDE_ASM("be/belibrary", cBELibrary_getProfileIndex);
 INCLUDE_ASM("be/belibrary", cBELibrary_getRiderIndex);
 
 INCLUDE_ASM("be/belibrary", func_0014A180__Fv);
+#ifdef SKIP_ASM
+void func_0014A180() {}
+#endif
 
 INCLUDE_ASM("be/belibrary", func_0014A188);
 

@@ -17,8 +17,14 @@ void cGameState::preloadCancel() {}
 #endif
 
 INCLUDE_ASM("main/gamestate", func_00243CC8__Fv);
+#ifdef SKIP_ASM
+void func_00243CC8() {}
+#endif
 
 INCLUDE_ASM("main/gamestate", func_00243CD0__Fv);
+#ifdef SKIP_ASM
+void func_00243CD0() {}
+#endif
 
 INCLUDE_ASM("main/gamestate", loseFocus__10cGameState);
 #ifdef SKIP_ASM

@@ -28,6 +28,7 @@ All commands run inside WSL from the repo root, with `. venv/bin/activate`.
 | `python3 scripts/check_func.py <unit> <mangled symbol>` | Rebuilds one unit and diffs one function with objdiff. It prints `MATCH`, or a side-by-side listing with the differing rows marked `!!`. |
 | `asm/nonmatchings/<unit>/<symbol>.s` | The retail assembly of a function. Splat writes it only for functions listed in a `.cpp` file's `INCLUDE_ASM` lines. |
 | `disc_psp/USRDIR/old/ssxd_dvd.map` | The PSP debug map: every function with its demangled name, address and size. |
+| `python3 scripts/propose_splits.py [--apply]` | Places functions still in `asm` segments (or one-function `_Unknown` stubs) into real source files on evidence (class name, the file's own `.rodata`/`.lit4` constants, callers, lying between functions of one file) and writes the reasons to `docs/split_proposals.txt`. `--apply` edits the yaml and `.cpp` files. Run `python3 configure.py -c -o` **first** (it reads `asm/`), then `scripts/verify_build.sh` after. Re-run it after naming more functions: new names give it more evidence. |
 | `python3 scripts/proto_linkonce.py` | Matches retail functions to the **July 17 prototype's** `.gnu.linkonce` section names (inline functions emitted out of line: getters, setters, destructors) and writes `docs/proto_linkonce_matches.txt`. `--vtables <Class>` dumps a prototype class's vtable slots, naming the inline ones. |
 
 ### The July 17 prototype's section names

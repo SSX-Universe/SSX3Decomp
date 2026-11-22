@@ -7,6 +7,9 @@ INCLUDE_ASM("render/graphicsman", GetScreenXOffset__12cGraphicsMan);
 INCLUDE_ASM("render/graphicsman", GetScreenYOffset__12cGraphicsMan);
 
 INCLUDE_ASM("render/graphicsman", func_00394008__Fv);
+#ifdef SKIP_ASM
+void func_00394008() {}
+#endif
 
 INCLUDE_ASM("render/graphicsman", func_00394010);
 

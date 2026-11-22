@@ -54,4 +54,7 @@ INCLUDE_ASM("world/chunkresolve", _$_16cPspChunkResolve);
 INCLUDE_ASM("world/chunkresolve", func_003AAE40);
 
 INCLUDE_ASM("world/chunkresolve", func_003AAE60__Fv);
+#ifdef SKIP_ASM
+void func_003AAE60() {}
+#endif
 

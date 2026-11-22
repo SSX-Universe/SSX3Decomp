@@ -40,4 +40,7 @@ void cReplayFramePtr::putFrameBlock(bool) {}
 #endif
 
 INCLUDE_ASM("replay/frameptr", cReplayFramePtr_getFrameBlock__Fv);
+#ifdef SKIP_ASM
+void cReplayFramePtr_getFrameBlock() {}
+#endif
 

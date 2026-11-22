@@ -21,6 +21,9 @@ INCLUDE_ASM("fe/fememcard", func_001D5D78);
 INCLUDE_ASM("fe/fememcard", func_001D5DF0);
 
 INCLUDE_ASM("fe/fememcard", func_001D5F38__Fv);
+#ifdef SKIP_ASM
+void func_001D5F38() {}
+#endif
 
 INCLUDE_ASM("fe/fememcard", func_001D5F40);
 
@@ -103,14 +106,26 @@ INCLUDE_ASM("fe/fememcard", SetLoadPressed__10cFEMemCardb);
 INCLUDE_ASM("fe/fememcard", func_001D9368);
 
 INCLUDE_ASM("fe/fememcard", func_001D93A8__Fv);
+#ifdef SKIP_ASM
+void func_001D93A8() {}
+#endif
 
 INCLUDE_ASM("fe/fememcard", func_001D93B0);
 
 INCLUDE_ASM("fe/fememcard", func_001D93C0__Fv);
+#ifdef SKIP_ASM
+void func_001D93C0() {}
+#endif
 
 INCLUDE_ASM("fe/fememcard", func_001D93C8__Fv);
+#ifdef SKIP_ASM
+void func_001D93C8() {}
+#endif
 
 INCLUDE_ASM("fe/fememcard", func_001D93D0__Fv);
+#ifdef SKIP_ASM
+void func_001D93D0() {}
+#endif
 
 INCLUDE_ASM("fe/fememcard", func_001D93D8);
 
@@ -123,6 +138,9 @@ INCLUDE_ASM("fe/fememcard", checkNextAvailableDevice__10cFEMemCardP17cMCOverlayM
 INCLUDE_ASM("fe/fememcard", func_001D9818);
 
 INCLUDE_ASM("fe/fememcard", func_001D9878__Fv);
+#ifdef SKIP_ASM
+void func_001D9878() {}
+#endif
 
 INCLUDE_ASM("fe/fememcard", func_001D9880);
 

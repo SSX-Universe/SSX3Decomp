@@ -448,6 +448,8 @@ def apply(lines, segs, game, gaps):
             u = f["owner"]
             if u == gg["left"] and u is not None and not pieces:
                 append[u].append(f)
+                if f["seg"]["kind"] == "cpp":
+                    absorbed.add(f["seg"]["name"])
                 continue
             if pieces and pieces[-1][0] == u and u is not None:
                 pieces[-1][1].append(f)
@@ -541,8 +543,10 @@ def apply(lines, segs, game, gaps):
             return ""
         src = open(os.path.join(ROOT, "src", f["seg"]["name"] + ".cpp"), encoding="utf-8").read()
         m = re.search(r"#ifdef SKIP_ASM\n(.*?)#endif", src, re.S)
-        if not (m and "::" in m.group(1)):
+        if not m:
             return ""
+        # keep method bodies, and empty placeholder functions (an 8-byte `jr ra` stub that already
+        # matches under its func_ name)
         for inc in re.findall(r'^#include [<"][^>"]+[>"]', src, re.M):
             if inc != '#include "common.h"' and inc not in extra_includes[unit]:
                 extra_includes[unit].append(inc)

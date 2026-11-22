@@ -11,6 +11,9 @@ INCLUDE_ASM("fe/felocale", cFELocale_addFile);
 INCLUDE_ASM("fe/felocale", func_00195A50);
 
 INCLUDE_ASM("fe/felocale", func_00195A98__Fv);
+#ifdef SKIP_ASM
+void func_00195A98() {}
+#endif
 
 INCLUDE_ASM("fe/felocale", func_00195AA0);
 

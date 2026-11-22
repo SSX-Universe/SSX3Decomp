@@ -15,6 +15,9 @@ INCLUDE_ASM("path/pathsys", func_0026AD00);
 INCLUDE_ASM("path/pathsys", func_0026AD70);
 
 INCLUDE_ASM("path/pathsys", func_0026ADA0__Fv);
+#ifdef SKIP_ASM
+void func_0026ADA0() {}
+#endif
 
 INCLUDE_ASM("path/pathsys", func_0026ADA8);
 

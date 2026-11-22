@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 589 | 1.13% |
+| Matching | 614 | 1.18% |
 | Partial | 18 | 0.03% |
-| Not started | 51,528 | 98.84% |
+| Not started | 51,503 | 98.79% |
 | **Total** | **52,135** | |
 
-Code matched: 38,696 of 3,867,628 bytes (1.00%).
+Code matched: 38,896 of 3,867,628 bytes (1.01%).
 
 ## Per-file summary
 
@@ -27,15 +27,18 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 111 | 6 | 93 | 210 |
 | `input/inputparse` | 37 | 6 | 121 | 164 |
 | `wscript/wscriptman` | 13 | 0 | 91 | 104 |
+| `main/gamestate` | 7 | 0 | 1 | 8 |
+| `fe/fememcard` | 6 | 0 | 83 | 89 |
 | `visualfx/crowdrender2d` | 2 | 4 | 7 | 13 |
 | `bxrandom` | 3 | 2 | 5 | 10 |
-| `main/gamestate` | 5 | 0 | 3 | 8 |
 | `replay/frame` | 5 | 0 | 38 | 43 |
 | `ui/uistate` | 5 | 0 | 14 | 19 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `md5` | 4 | 0 | 0 | 4 |
 | `animation/animsequencer` | 3 | 0 | 35 | 38 |
-| `replay/frameptr` | 2 | 0 | 13 | 15 |
+| `camera/trigger/cameratriggerman` | 3 | 0 | 14 | 17 |
+| `replay/frameptr` | 3 | 0 | 12 | 15 |
+| `world/chunkresolve` | 2 | 0 | 21 | 23 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBEScoreInterface_readFromReplayFrame` | 1 | 0 | 0 | 1 |
@@ -423,13 +426,24 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0042E308` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0042E318` | 1 | 0 | 0 | 1 |
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
+| `ai/ai` | 1 | 0 | 59 | 60 |
+| `animation/gameanimmap` | 1 | 0 | 0 | 1 |
+| `be/belibrary` | 1 | 0 | 8 | 9 |
+| `bx/dlmall` | 1 | 0 | 36 | 37 |
 | `dirtysock/tags` | 1 | 0 | 39 | 40 |
 | `fe/debugfe` | 1 | 0 | 133 | 134 |
+| `fe/felocale` | 1 | 0 | 7 | 8 |
+| `fe/festatecharequip` | 1 | 0 | 56 | 57 |
+| `fe/festatetitle` | 1 | 0 | 6 | 7 |
 | `main/gamerender` | 1 | 0 | 93 | 94 |
 | `main/sectionman` | 1 | 0 | 70 | 71 |
+| `online/lobbyman` | 1 | 0 | 196 | 197 |
+| `path/pathsys` | 1 | 0 | 27 | 28 |
+| `render/graphicsman` | 1 | 0 | 48 | 49 |
+| `render/ps2bezierman` | 1 | 0 | 13 | 14 |
 | `scripter/ssxscriptengine` | 1 | 0 | 182 | 183 |
 | `sound/ssxAudio` | 1 | 0 | 99 | 100 |
-| `world/chunkresolve` | 1 | 0 | 22 | 23 |
+| `visualfx/aivisualeffectsman` | 1 | 0 | 3 | 4 |
 | `world/worldview` | 1 | 0 | 39 | 40 |
 
 ## Full per-file breakdown
@@ -5330,7 +5344,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-0 matching, 0 partial, 60 not started (60 total)
+1 matching, 0 partial, 59 not started (60 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0012A558()` | Matching | 100.00% | 8 |
 
 ### `ai/airpredictor`
 
@@ -5416,7 +5434,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/gameanimmap`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGameAnimMap_testResolve()` | Matching | 100.00% | 8 |
 
 ### `animation/mdfarchive`
 
@@ -5480,7 +5502,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/belibrary`
 
-0 matching, 0 partial, 9 not started (9 total)
+1 matching, 0 partial, 8 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0014A180()` | Matching | 100.00% | 8 |
 
 ### `bx/appman`
 
@@ -5504,7 +5530,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/dlmall`
 
-0 matching, 0 partial, 37 not started (37 total)
+1 matching, 0 partial, 36 not started (37 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0031FE28()` | Matching | 100.00% | 8 |
 
 ### `bx/memblockman`
 
@@ -5556,7 +5586,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggerman`
 
-0 matching, 0 partial, 17 not started (17 total)
+3 matching, 0 partial, 14 not started (17 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0016CA08()` | Matching | 100.00% | 8 |
+| `func_0016CA10()` | Matching | 100.00% | 8 |
+| `func_0016CF40()` | Matching | 100.00% | 8 |
 
 ### `data/33DE00.data`
 
@@ -5596,11 +5632,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/felocale`
 
-0 matching, 0 partial, 8 not started (8 total)
+1 matching, 0 partial, 7 not started (8 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00195A98()` | Matching | 100.00% | 8 |
 
 ### `fe/fememcard`
 
-0 matching, 0 partial, 89 not started (89 total)
+6 matching, 0 partial, 83 not started (89 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_001D5F38()` | Matching | 100.00% | 8 |
+| `func_001D93A8()` | Matching | 100.00% | 8 |
+| `func_001D93C0()` | Matching | 100.00% | 8 |
+| `func_001D93C8()` | Matching | 100.00% | 8 |
+| `func_001D93D0()` | Matching | 100.00% | 8 |
+| `func_001D9878()` | Matching | 100.00% | 8 |
 
 ### `fe/fepopup`
 
@@ -5620,7 +5669,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecharequip`
 
-0 matching, 0 partial, 57 not started (57 total)
+1 matching, 0 partial, 56 not started (57 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0019BFE0()` | Matching | 100.00% | 8 |
 
 ### `fe/festatecharselect`
 
@@ -5652,7 +5705,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatetitle`
 
-0 matching, 0 partial, 7 not started (7 total)
+1 matching, 0 partial, 6 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00194980()` | Matching | 100.00% | 8 |
 
 ### `fe/messagecenter`
 
@@ -5809,13 +5866,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamestate`
 
-5 matching, 0 partial, 3 not started (8 total)
+7 matching, 0 partial, 1 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGameState::preloadInit` | Matching | 100.00% | 8 |
 | `cGameState::preloadUpdate` | Matching | 100.00% | 8 |
 | `cGameState::preloadCancel` | Matching | 100.00% | 8 |
+| `func_00243CC8()` | Matching | 100.00% | 8 |
+| `func_00243CD0()` | Matching | 100.00% | 8 |
 | `cGameState::loseFocus` | Matching | 100.00% | 8 |
 | `cGameState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
 
@@ -5956,7 +6015,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-0 matching, 0 partial, 197 not started (197 total)
+1 matching, 0 partial, 196 not started (197 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0025FC20()` | Matching | 100.00% | 8 |
 
 ### `online/sharedloginman`
 
@@ -5968,7 +6031,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/pathsys`
 
-0 matching, 0 partial, 28 not started (28 total)
+1 matching, 0 partial, 27 not started (28 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0026ADA0()` | Matching | 100.00% | 8 |
 
 ### `render/beziercache`
 
@@ -5992,7 +6059,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/graphicsman`
 
-0 matching, 0 partial, 49 not started (49 total)
+1 matching, 0 partial, 48 not started (49 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00394008()` | Matching | 100.00% | 8 |
 
 ### `render/irradiance`
 
@@ -6008,7 +6079,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2bezierman`
 
-0 matching, 0 partial, 14 not started (14 total)
+1 matching, 0 partial, 13 not started (14 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0038D660()` | Matching | 100.00% | 8 |
 
 ### `render/ps2graphicsman`
 
@@ -6040,11 +6115,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/frameptr`
 
-2 matching, 0 partial, 13 not started (15 total)
+3 matching, 0 partial, 12 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cReplayFramePtr::putFrameBlock(bool)` | Matching | 100.00% | 8 |
+| `cReplayFramePtr_getFrameBlock()` | Matching | 100.00% | 8 |
 | `cReplayFramePtr::readRewind` | Matching | 75.00% | 16 |
 
 ### `replay/playbackman`
@@ -6421,7 +6497,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/aivisualeffectsman`
 
-0 matching, 0 partial, 4 not started (4 total)
+1 matching, 0 partial, 3 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002F0388()` | Matching | 100.00% | 8 |
 
 ### `visualfx/angerfx`
 
@@ -6502,10 +6582,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/chunkresolve`
 
-1 matching, 0 partial, 22 not started (23 total)
+2 matching, 0 partial, 21 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_003AAE60()` | Matching | 100.00% | 8 |
 | `cChunkResolve::resolveChannel(tChannelRecord *, void *)` | Matching | 83.33% | 24 |
 
 ### `world/ps2chunkresolve`

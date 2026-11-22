@@ -85,6 +85,9 @@ INCLUDE_ASM("fe/festatecharequip", func_0019BE80);
 INCLUDE_ASM("fe/festatecharequip", func_0019BEE8);
 
 INCLUDE_ASM("fe/festatecharequip", func_0019BFE0__Fv);
+#ifdef SKIP_ASM
+void func_0019BFE0() {}
+#endif
 
 INCLUDE_ASM("fe/festatecharequip", func_0019BFE8);
 

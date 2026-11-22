@@ -41,6 +41,9 @@ INCLUDE_ASM("bx/dlmall", func_0031FBB8);
 INCLUDE_ASM("bx/dlmall", func_0031FC20);
 
 INCLUDE_ASM("bx/dlmall", func_0031FE28__Fv);
+#ifdef SKIP_ASM
+void func_0031FE28() {}
+#endif
 
 INCLUDE_ASM("bx/dlmall", func_0031FE30);
 

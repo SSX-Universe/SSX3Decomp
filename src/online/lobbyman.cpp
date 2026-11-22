@@ -187,6 +187,9 @@ INCLUDE_ASM("online/lobbyman", func_0025FB58);
 INCLUDE_ASM("online/lobbyman", func_0025FB80);
 
 INCLUDE_ASM("online/lobbyman", func_0025FC20__Fv);
+#ifdef SKIP_ASM
+void func_0025FC20() {}
+#endif
 
 INCLUDE_ASM("online/lobbyman", func_0025FC28);
 

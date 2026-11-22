@@ -21,6 +21,9 @@ INCLUDE_ASM("render/ps2bezierman", func_0038D448);
 INCLUDE_ASM("render/ps2bezierman", func_0038D638);
 
 INCLUDE_ASM("render/ps2bezierman", func_0038D660__Fv);
+#ifdef SKIP_ASM
+void func_0038D660() {}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_0038D668);
 

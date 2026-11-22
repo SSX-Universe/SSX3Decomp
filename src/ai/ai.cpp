@@ -59,6 +59,9 @@ INCLUDE_ASM("ai/ai", func_0012A4D0);
 INCLUDE_ASM("ai/ai", func_0012A4F0);
 
 INCLUDE_ASM("ai/ai", func_0012A558__Fv);
+#ifdef SKIP_ASM
+void func_0012A558() {}
+#endif
 
 INCLUDE_ASM("ai/ai", func_0012A560);
 
