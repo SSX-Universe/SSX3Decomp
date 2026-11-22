@@ -36,6 +36,21 @@ for review. Read these first and follow them: [AGENTS.md](../AGENTS.md),
      class layout, needs a file split, needs varargs, and so on). Good notes help the next attempt.
 6. Go back to step 1.
 
+## Writing the header
+
+Many headers are still a one-line placeholder (`//Known file in project`). Replace it with a normal header
+that declares only what your function needs:
+
+- the class with the method you're writing, and only the members it touches, each with its PS2 offset;
+- `char UnknownXX[0x..];` for the unknown space in front of a member (see `docs/style_guide.md`);
+- forward declarations (`class cCamera;`) for types you only use through pointers.
+
+Then add `#include "<dir>/<file>.h"` after `#include "common.h"` in the `.cpp`. Offsets come from the PS2
+assembly; the PSP layout (`psp_class.py`) gives the names but can be shifted (PS2 `bool` is 4 bytes, and some
+members differ). Small worked examples: `src/main/game.h` with `cGame::getCurrentRenderView`,
+`src/main/sectionman.h` with `cSectionMan::getNextActiveEvent`, and `src/world/chunkresolve.h` with
+`cChunkResolve::resolveChannel`.
+
 ## Rules
 
 - Real C++ as the original programmers wrote it: classes, member functions, enums, `bool`, real names.

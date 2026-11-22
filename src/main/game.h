@@ -1,1 +1,31 @@
-//Known file in project
+#ifndef MAIN_GAME_H
+#define MAIN_GAME_H
+
+#include "common.h"
+
+class cCamera;
+
+// Owns the cameras of the player views. Layout from the PSP debug info, checked against PS2 code: the PS2
+// build reads the current view index at 0x14, straight after PlayerCamera (the PSP build has m_GFState and
+// m_uiNumView in between). Only the members used by decompiled code are declared.
+class cGameViewMan {
+public:
+    cCamera* getCurrentView() const { return PlayerCamera[m_uiCurrentView]; }
+
+    /* 0x00 */ unsigned int m_uiNumPlayers;
+    /* 0x04 */ cCamera* PlayerCamera[4];
+    /* 0x14 */ unsigned int m_uiCurrentView;
+};
+
+// The running game. Only the members used by decompiled code are declared.
+class cGame {
+public:
+    cCamera* getCurrentRenderView();
+
+    // The PSP build has the same managers up to SectionMan (0x7C) and InputSync (0x80), then a cPauseState
+    // at 0x84 and ViewMan at 0x88; on PS2 ViewMan is at 0x84.
+    /* 0x00 */ char Unknown00[0x84];
+    /* 0x84 */ cGameViewMan* ViewMan;
+};
+
+#endif /* MAIN_GAME_H */

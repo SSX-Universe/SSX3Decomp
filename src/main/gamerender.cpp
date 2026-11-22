@@ -1,4 +1,5 @@
 #include "common.h"
+#include "main/game.h"
 
 INCLUDE_ASM("main/gamerender", set__11cPauseState11tPauseState);
 
@@ -69,6 +70,12 @@ INCLUDE_ASM("main/gamerender", func_00244370);
 INCLUDE_ASM("main/gamerender", func_00244388);
 
 INCLUDE_ASM("main/gamerender", getCurrentRenderView__5cGame);
+#ifdef SKIP_ASM
+cCamera* cGame::getCurrentRenderView()
+{
+    return ViewMan->getCurrentView();
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", func_002443B0);
 

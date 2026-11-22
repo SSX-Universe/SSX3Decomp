@@ -11,12 +11,12 @@ Snapshot as of 2026-11-22.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 603 | 1.16% |
+| Matching | 606 | 1.16% |
 | Partial | 18 | 0.03% |
-| Not started | 51,514 | 98.81% |
+| Not started | 51,511 | 98.80% |
 | **Total** | **52,135** | |
 
-Code matched: 37,048 of 3,863,492 bytes (0.96%).
+Code matched: 37,120 of 3,863,492 bytes (0.96%).
 
 ## Per-file summary
 
@@ -462,9 +462,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
 | `dirtysock/tags` | 1 | 0 | 39 | 40 |
 | `fe/debugfe` | 1 | 0 | 38 | 39 |
+| `main/gamerender` | 1 | 0 | 93 | 94 |
+| `main/sectionman` | 1 | 0 | 4 | 5 |
 | `replay/frameptr` | 1 | 0 | 9 | 10 |
 | `scripter/ssxscriptengine` | 1 | 0 | 84 | 85 |
 | `sound/ssxAudio` | 1 | 0 | 96 | 97 |
+| `world/chunkresolve` | 1 | 0 | 5 | 6 |
 
 ## Full per-file breakdown
 
@@ -5862,7 +5865,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamerender`
 
-0 matching, 0 partial, 94 not started (94 total)
+1 matching, 0 partial, 93 not started (94 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGame::getCurrentRenderView` | Matching | 100.00% | 24 |
 
 ### `main/occlude`
 
@@ -5870,7 +5877,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/sectionman`
 
-0 matching, 0 partial, 5 not started (5 total)
+1 matching, 0 partial, 4 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSectionMan::getNextActiveEvent(tSectionManEvent *)` | Matching | 100.00% | 24 |
 
 ### `md5`
 
@@ -6328,7 +6339,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/chunkresolve`
 
-0 matching, 0 partial, 6 not started (6 total)
+1 matching, 0 partial, 5 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cChunkResolve::resolveChannel(tChannelRecord *, void *)` | Matching | 83.33% | 24 |
 
 ### `world/ps2chunkresolve`
 
