@@ -51,6 +51,9 @@ def lint(sub):
     if any("INCLUDE_ASM" in l for l in removed) and \
             sum("INCLUDE_ASM" in l for l in removed) > sum("INCLUDE_ASM" in l for l in added):
         warnings.append("removes INCLUDE_ASM lines (they must stay; the C++ goes under #ifdef SKIP_ASM)")
+    if any(l.startswith("INCLUDE_RODATA") for l in removed):
+        warnings.append("removes or moves INCLUDE_RODATA lines (they place the unit's .rodata in address order; "
+                        "see docs/data_sections.md)")
     patterns = [(r"\bparam_\d+|\b[ui]Var\d+|\bf?Var\d+\b", "decompiler-style names (param_1, uVar2, ...)"),
                 (r'extern\s+"C"', 'extern "C" (only for real C library code)'),
                 (r"\bnullptr\b", "nullptr (this compiler predates C++11; use 0)"),
