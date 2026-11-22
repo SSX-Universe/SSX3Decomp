@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("render/font", __5cFontPCci);
 
-INCLUDE_ASM("render/font", func_003916C0);
+INCLUDE_ASM("render/font", _$_5cFont);
 
 INCLUDE_ASM("render/font", loadFont__5cFontPCci);
 

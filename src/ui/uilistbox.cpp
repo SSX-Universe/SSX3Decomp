@@ -4,7 +4,7 @@ INCLUDE_ASM("ui/uilistbox", func_00399768);
 
 INCLUDE_ASM("ui/uilistbox", setUIData__10cUIListBoxP13tUIBaseObject);
 
-INCLUDE_ASM("ui/uilistbox", func_00399920);
+INCLUDE_ASM("ui/uilistbox", getFont__10cUIListBox);
 
 INCLUDE_ASM("ui/uilistbox", onInput__10cUIListBoxPC8cUIInput);
 

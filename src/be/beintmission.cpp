@@ -36,7 +36,7 @@ INCLUDE_ASM("be/beintmission", func_00153B00);
 
 INCLUDE_ASM("be/beintmission", getMissionName__19cBEMissionInterfaceUi);
 
-INCLUDE_ASM("be/beintmission", func_00153CD8);
+INCLUDE_ASM("be/beintmission", getMissionNameID__19cBEMissionInterfaceUi);
 
 INCLUDE_ASM("be/beintmission", getMissionLongDesc__19cBEMissionInterfaceUi);
 
@@ -74,13 +74,13 @@ INCLUDE_ASM("be/beintmission", getNumberMissions__C19cBEMissionInterface);
 
 INCLUDE_ASM("be/beintmission", getNumberMissionsOnTrack__C19cBEMissionInterface13eBELocationID);
 
-INCLUDE_ASM("be/beintmission", func_001542E0);
+INCLUDE_ASM("be/beintmission", getNumberCompletedMissionsOnTrack__C19cBEMissionInterface13eBELocationID10eBEMedalID);
 
 INCLUDE_ASM("be/beintmission", getNumberMissionsOnPeak__C19cBEMissionInterface9eBEPeakID);
 
 INCLUDE_ASM("be/beintmission", getNumberCompletedMissionsOnPeak__C19cBEMissionInterface9eBEPeakID);
 
-INCLUDE_ASM("be/beintmission", func_001544D0);
+INCLUDE_ASM("be/beintmission", getNumberCompletedMissionsOnPeakByChar__C19cBEMissionInterfacei13eBECharacters9eBEPeakID);
 
 INCLUDE_ASM("be/beintmission", getMissionID__C19cBEMissionInterfacei);
 
@@ -88,7 +88,7 @@ INCLUDE_ASM("be/beintmission", getMissionIDOnTrack__C19cBEMissionInterfacei13eBE
 
 INCLUDE_ASM("be/beintmission", getNumberSessionsOnTrack__C19cBEMissionInterface13eBELocationID);
 
-INCLUDE_ASM("be/beintmission", func_00154630);
+INCLUDE_ASM("be/beintmission", isSessionPoint__C19cBEMissionInterfacei13eBELocationID);
 
 INCLUDE_ASM("be/beintmission", getPictureDBRecord__C19cBEMissionInterface13eBELocationID);
 
