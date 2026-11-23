@@ -172,4 +172,4 @@ in a0. Tried an early return instead of the enclosing if (worse).
 
 Only register numbering differs: retail keeps the pivot bits in a0 (this is dead after the load), ours in v1.
 Tried the bits as int/unsigned char/char locals and reading mAttr.mPivot each time (worse); the
- form is the closest.
+(pivot & 1) == 0 form is the closest.
