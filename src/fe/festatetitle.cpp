@@ -19,4 +19,14 @@ INCLUDE_ASM("fe/festatetitle", onWidgetCreate__13cFEStateTitleP8cUIThing);
 INCLUDE_ASM("fe/festatetitle", onWidgetEvent__13cFEStateTitleP8cUIThingUi);
 
 INCLUDE_ASM("fe/festatetitle", onWidgetMenu__13cFEStateTitleP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEStateTitle::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    if (event == 6)
+    {
+        return 0x101;
+    }
+    return 0x100;
+}
+#endif
 

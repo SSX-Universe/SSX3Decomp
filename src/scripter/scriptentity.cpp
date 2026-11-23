@@ -1,8 +1,16 @@
 #include "common.h"
+#include "scripter/scriptentity.h"
 
 INCLUDE_ASM("scripter/scriptentity", __13cScriptEntity);
 
 INCLUDE_ASM("scripter/scriptentity", IsPlaying__13cScriptEntity);
+#ifdef SKIP_ASM
+// The PSP build also asserts that the attached entity is playing; the assert is compiled out here.
+bool cScriptEntity::IsPlaying()
+{
+    return mpEntity != 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptentity", DetachEntity__13cScriptEntity);
 

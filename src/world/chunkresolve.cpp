@@ -14,6 +14,14 @@ INCLUDE_ASM("world/chunkresolve", resolveParticleModel__13cChunkResolveP20tParti
 INCLUDE_ASM("world/chunkresolve", resolveParticleModelHeirarchy__13cChunkResolveP20tParticleModelRecord);
 
 INCLUDE_ASM("world/chunkresolve", resolveParticleMesh__13cChunkResolveP19tParticleMeshRecord);
+#ifdef SKIP_ASM
+// The volume list is stored as an offset from the start of the mesh record.
+bool cChunkResolve::resolveParticleMesh(tParticleMeshRecord* mesh)
+{
+    mesh->m_ParticleVolumes.m_iVolume += (int)mesh;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", func_003AA700);
 

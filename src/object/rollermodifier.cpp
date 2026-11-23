@@ -23,6 +23,12 @@ bool cRollerModifier::runCollide(int)
 #endif
 
 INCLUDE_ASM("object/rollermodifier", setBoundBox__15cRollerModifierRC9tBoundBox);
+#ifdef SKIP_ASM
+void cRollerModifier::setBoundBox(const tBoundBox& box)
+{
+    boundbox = box;
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", getBoundBox__C15cRollerModifier);
 #ifdef SKIP_ASM

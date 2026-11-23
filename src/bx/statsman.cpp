@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/statsman.h"
 
 INCLUDE_ASM("bx/statsman", cMCOverlayManager_getManager);
 
@@ -7,6 +8,12 @@ INCLUDE_ASM("bx/statsman", func_0023C850);
 INCLUDE_ASM("bx/statsman", func_0023C860);
 
 INCLUDE_ASM("bx/statsman", isManagerDone__17cMCOverlayManager);
+#ifdef SKIP_ASM
+bool cMCOverlayManager::isManagerDone()
+{
+    return mState == kMCOverlay_Done;
+}
+#endif
 
 INCLUDE_ASM("bx/statsman", func_0023C8A8);
 

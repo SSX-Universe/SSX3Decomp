@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ui/uithing.h"
 
 INCLUDE_ASM("ui/uithing", __8cUIThingP9cUIScreenP8cUIThing);
 
@@ -19,6 +20,16 @@ INCLUDE_ASM("ui/uithing", applyPivot__8cUIThingP8t3VectorRC8t3Vector);
 INCLUDE_ASM("ui/uithing", func_0039FF50);
 
 INCLUDE_ASM("ui/uithing", getObjectByHashName__8cUIThingUi);
+#ifdef SKIP_ASM
+cUIThing* cUIThing::getObjectByHashName(unsigned int hashName)
+{
+    if (mHashName == hashName)
+    {
+        return this;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uithing", cUIThing_getKeyframerEvent);
 

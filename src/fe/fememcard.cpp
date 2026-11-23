@@ -1,4 +1,5 @@
 #include "common.h"
+#include "fe/fememcard.h"
 
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei12tOVStateEnum);
 
@@ -118,6 +119,14 @@ INCLUDE_ASM("fe/fememcard", func_001D8700);
 INCLUDE_ASM("fe/fememcard", func_001D8BE0);
 
 INCLUDE_ASM("fe/fememcard", exitSave__10cFEMemCard);
+#ifdef SKIP_ASM
+void cFEMemCard::exitSave()
+{
+    mIsSavePressed = false;
+    mIsProcessing = false;
+    mState = 1;
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", cFEMemCard_onInputBegin);
 

@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+class cAI;
+class cBXNash;
 class cCamera;
 
 // Owns the cameras of the player views. Layout from the PSP debug info, checked against PS2 code: the PS2
@@ -21,10 +23,17 @@ public:
 class cGame {
 public:
     cCamera* getCurrentRenderView();
+    cAI* getAI() { return AI; }
+    cBXNash* getNash() { return BXNash; }
 
-    // The PSP build has the same managers up to SectionMan (0x7C) and InputSync (0x80), then a cPauseState
-    // at 0x84 and ViewMan at 0x88; on PS2 ViewMan is at 0x84.
-    /* 0x00 */ char Unknown00[0x84];
+    // The PSP build has AI at 0x14 and BXNash at 0x28 (8 bytes further on), the same managers up to
+    // SectionMan (0x7C) and InputSync (0x80), then a cPauseState at 0x84 and ViewMan at 0x88; on PS2 ViewMan
+    // is at 0x84.
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ cAI* AI;
+    /* 0x10 */ char Unknown10[0x10];
+    /* 0x20 */ cBXNash* BXNash;
+    /* 0x24 */ char Unknown24[0x60];
     /* 0x84 */ cGameViewMan* ViewMan;
 };
 

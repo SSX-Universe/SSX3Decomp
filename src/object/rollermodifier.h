@@ -13,6 +13,7 @@ public:
     void updateRootTransform();
     bool shouldRebound();
     bool runCollide(int);
+    void setBoundBox(const tBoundBox& box);
     const tBoundBox* getBoundBox() const;
     float getRadius() const;
     void setRadius(float radius);

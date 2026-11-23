@@ -1,4 +1,5 @@
 #include "common.h"
+#include "object/splinemodifier.h"
 
 INCLUDE_ASM("object/splinemodifier", func_00359460);
 
@@ -43,6 +44,12 @@ INCLUDE_ASM("object/splinemodifier", updateOverlapSystem__20cMultiSplineModifier
 INCLUDE_ASM("object/splinemodifier", incFocusCount__20cMultiSplineModifierP15tInstanceRecord);
 
 INCLUDE_ASM("object/splinemodifier", decFocusCount__20cMultiSplineModifierP15tInstanceRecord);
+#ifdef SKIP_ASM
+void cMultiSplineModifier::decFocusCount(tInstanceRecord* instance)
+{
+    FocusCount--;
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", getRootTransform__20cMultiSplineModifierP15tInstanceRecord);
 

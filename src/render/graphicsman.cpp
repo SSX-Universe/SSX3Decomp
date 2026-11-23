@@ -1,10 +1,23 @@
 #include "common.h"
+#include "render/graphicsman.h"
 
 INCLUDE_ASM("render/graphicsman", SetScreenOffset__12cGraphicsManii);
 
 INCLUDE_ASM("render/graphicsman", GetScreenXOffset__12cGraphicsMan);
+#ifdef SKIP_ASM
+int cGraphicsMan::GetScreenXOffset()
+{
+    return (int)m_screenOffset.x;
+}
+#endif
 
 INCLUDE_ASM("render/graphicsman", GetScreenYOffset__12cGraphicsMan);
+#ifdef SKIP_ASM
+int cGraphicsMan::GetScreenYOffset()
+{
+    return (int)m_screenOffset.y;
+}
+#endif
 
 INCLUDE_ASM("render/graphicsman", func_00394008__Fv);
 #ifdef SKIP_ASM

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 641 | 4.25% |
+| Matching | 654 | 4.33% |
 | Partial | 18 | 0.12% |
-| Not started | 14,433 | 95.63% |
+| Not started | 14,420 | 95.55% |
 | **Total** | **15,092** | |
 
-Code matched: 39,168 of 3,317,856 bytes (1.18%).
+Code matched: 39,448 of 3,317,856 bytes (1.19%).
 
 ## Per-file summary
 
@@ -28,22 +28,25 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputparse` | 37 | 6 | 2 | 45 |
 | `ui/uistate` | 13 | 0 | 6 | 19 |
 | `wscript/wscriptman` | 13 | 0 | 61 | 74 |
+| `object/rollermodifier` | 9 | 0 | 3 | 12 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
-| `object/rollermodifier` | 8 | 0 | 4 | 12 |
-| `fe/fememcard` | 6 | 0 | 58 | 64 |
+| `fe/fememcard` | 7 | 0 | 57 | 64 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `bxrandom` | 3 | 2 | 5 | 10 |
 | `replay/frame` | 5 | 0 | 16 | 21 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `md5` | 4 | 0 | 0 | 4 |
 | `animation/animsequencer` | 3 | 0 | 35 | 38 |
+| `bx/statsman` | 3 | 0 | 117 | 120 |
 | `camera/trigger/cameratriggerman` | 3 | 0 | 14 | 17 |
+| `render/graphicsman` | 3 | 0 | 46 | 49 |
 | `render/screentint` | 3 | 0 | 2 | 5 |
 | `replay/frameptr` | 3 | 0 | 12 | 15 |
+| `world/chunkresolve` | 3 | 0 | 22 | 25 |
 | `be/beintmission` | 2 | 0 | 50 | 52 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
-| `bx/statsman` | 2 | 0 | 118 | 120 |
-| `world/chunkresolve` | 2 | 0 | 23 | 25 |
+| `fe/festatetitle` | 2 | 0 | 5 | 7 |
+| `util/objectinterface` | 2 | 0 | 9 | 11 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBEScoreInterface_readFromReplayFrame` | 1 | 0 | 0 | 1 |
@@ -429,23 +432,25 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/be` | 1 | 0 | 9 | 10 |
 | `be/beintnewrace` | 1 | 0 | 29 | 30 |
 | `bx/appman` | 1 | 0 | 8 | 9 |
+| `bx/bigfile` | 1 | 0 | 4 | 5 |
 | `bx/dlmall` | 1 | 0 | 30 | 31 |
 | `camera/cameraalgolist` | 1 | 0 | 0 | 1 |
 | `dirtysock/tags` | 1 | 0 | 39 | 40 |
 | `fe/debugfe` | 1 | 0 | 52 | 53 |
 | `fe/felocale` | 1 | 0 | 7 | 8 |
 | `fe/festatecharequip` | 1 | 0 | 44 | 45 |
-| `fe/festatetitle` | 1 | 0 | 6 | 7 |
 | `main/gamerender` | 1 | 0 | 93 | 94 |
 | `main/sectionman` | 1 | 0 | 30 | 31 |
 | `movie/movieplayer` | 1 | 0 | 29 | 30 |
+| `object/splinemodifier` | 1 | 0 | 28 | 29 |
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `path/pathsys` | 1 | 0 | 27 | 28 |
-| `render/graphicsman` | 1 | 0 | 48 | 49 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
+| `scripter/scriptentity` | 1 | 0 | 6 | 7 |
 | `scripter/ssxscriptengine` | 1 | 0 | 139 | 140 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
 | `sound/ssxAudio` | 1 | 0 | 82 | 83 |
+| `ui/uithing` | 1 | 0 | 15 | 16 |
 | `visualfx/aivisualeffectsman` | 1 | 0 | 4 | 5 |
 | `world/worldview` | 1 | 0 | 25 | 26 |
 | `worldpainter/worldpainterquery` | 1 | 0 | 110 | 111 |
@@ -5436,7 +5441,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/bigfile`
 
-0 matching, 0 partial, 5 not started (5 total)
+1 matching, 0 partial, 4 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBigFile::cBigFile(void)` | Matching | 83.33% | 24 |
 
 ### `bx/blockman`
 
@@ -5472,10 +5481,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/statsman`
 
-2 matching, 0 partial, 118 not started (120 total)
+3 matching, 0 partial, 117 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMCOverlayManager::isManagerDone` | Matching | 100.00% | 16 |
 | `func_0023E2C0()` | Matching | 100.00% | 8 |
 | `func_0023E4F0()` | Matching | 100.00% | 8 |
 
@@ -5555,7 +5565,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fememcard`
 
-6 matching, 0 partial, 58 not started (64 total)
+7 matching, 0 partial, 57 not started (64 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5565,6 +5575,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001D93C8()` | Matching | 100.00% | 8 |
 | `func_001D93D0()` | Matching | 100.00% | 8 |
 | `func_001D9878()` | Matching | 100.00% | 8 |
+| `cFEMemCard::exitSave` | Matching | 83.33% | 24 |
 
 ### `fe/fepopup`
 
@@ -5620,11 +5631,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatetitle`
 
-1 matching, 0 partial, 6 not started (7 total)
+2 matching, 0 partial, 5 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateTitle::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 8 |
+| `cFEStateTitle::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 83.33% | 24 |
 
 ### `fe/messagecenter`
 
@@ -5911,7 +5923,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/rollermodifier`
 
-8 matching, 0 partial, 4 not started (12 total)
+9 matching, 0 partial, 3 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5923,6 +5935,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRollerModifier::getRootTransform` | Matching | 100.00% | 8 |
 | `cRollerModifier::getRootTransform(tInstanceRecord *)` | Matching | 100.00% | 8 |
 | `cRollerModifier::getTransformType(void) const` | Matching | 100.00% | 8 |
+| `cRollerModifier::setBoundBox(tBoundBox const &)` | Matching | 83.33% | 24 |
 
 ### `object/skybox`
 
@@ -5930,7 +5943,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/splinemodifier`
 
-0 matching, 0 partial, 29 not started (29 total)
+1 matching, 0 partial, 28 not started (29 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMultiSplineModifier::decFocusCount(tInstanceRecord *)` | Matching | 100.00% | 16 |
 
 ### `object/spring`
 
@@ -5990,11 +6007,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/graphicsman`
 
-1 matching, 0 partial, 48 not started (49 total)
+3 matching, 0 partial, 46 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00394008()` | Matching | 100.00% | 8 |
+| `cGraphicsMan::GetScreenXOffset` | Matching | 83.33% | 24 |
+| `cGraphicsMan::GetScreenYOffset` | Matching | 83.33% | 24 |
 
 ### `render/irradiance`
 
@@ -6094,7 +6113,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptentity`
 
-0 matching, 0 partial, 7 not started (7 total)
+1 matching, 0 partial, 6 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScriptEntity::IsPlaying` | Matching | 75.00% | 16 |
 
 ### `scripter/scriptentitycam`
 
@@ -6294,7 +6317,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uithing`
 
-0 matching, 0 partial, 16 not started (16 total)
+1 matching, 0 partial, 15 not started (16 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::getObjectByHashName(unsigned int)` | Matching | 83.33% | 24 |
 
 ### `ui/uivector`
 
@@ -6440,7 +6467,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/objectinterface`
 
-0 matching, 0 partial, 11 not started (11 total)
+2 matching, 0 partial, 9 not started (11 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cObjectInterface::getNash` | Matching | 99.75% | 16 |
+| `cObjectInterface::getAITick` | Matching | 83.17% | 24 |
 
 ### `viewer/viewer`
 
@@ -6533,11 +6565,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/chunkresolve`
 
-2 matching, 0 partial, 23 not started (25 total)
+3 matching, 0 partial, 22 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_003AAE60()` | Matching | 100.00% | 8 |
+| `cChunkResolve::resolveParticleMesh(tParticleMeshRecord *)` | Matching | 83.33% | 24 |
 | `cChunkResolve::resolveChannel(tChannelRecord *, void *)` | Matching | 83.33% | 24 |
 
 ### `world/ps2chunkresolve`
