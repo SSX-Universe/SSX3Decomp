@@ -1,1 +1,26 @@
-//Known file in project
+#ifndef WORLD_WSCRIPTCACHE_H
+#define WORLD_WSCRIPTCACHE_H
+
+#include "common.h"
+
+class cWorld;
+
+// The world scripts of one section. Size 0xC. Only the members used by decompiled code are declared.
+class cWScriptCacheEntry {
+public:
+    int getNumProcessScripts() const;
+    void* getProcessScripts() const;
+
+    /* 0x0 */ char Unknown0[0xC];
+};
+
+// The world scripts of the loaded sections. Size 0x10.
+class cWScriptCache {
+public:
+    /* 0x0 */ cWorld* mpWorld;
+    /* 0x4 */ cWScriptCacheEntry* mpCache;
+    /* 0x8 */ unsigned int mNumSections;
+    /* 0xC */ int mNumLoading;
+};
+
+#endif /* WORLD_WSCRIPTCACHE_H */

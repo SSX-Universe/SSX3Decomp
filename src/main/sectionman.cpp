@@ -3,6 +3,13 @@
 #include "main/sectionman.h"
 
 INCLUDE_ASM("main/sectionman", __11cSectionManP5cGame);
+#ifdef SKIP_ASM
+cSectionMan::cSectionMan(cGame* game)
+{
+    mpGame = game;
+    init();
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", _$_11cSectionMan);
 

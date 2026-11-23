@@ -10,13 +10,17 @@ void STREAM_destroy(int handle);
 void STREAM_cancelrequest(int handle, int request);
 }
 
-// Streams a world's data file in. Same layout as the PSP build so far. Only the members used by decompiled
+// Streams a world's data file in. Same layout as the PSP build up to m_uiBxChunkSizeLeft; the PS2 bools after it
+// are 4 bytes each. Only the members used by decompiled
 // code are declared.
 class cStreamMan {
 public:
     bool init(const char* fileName, cWorldCache* worldCache);
     void purge();
+    void reset();
     void cancelStreamRequest(unsigned int hull);
+    void setBandWidthLimit(int bytesPerSecond);
+    void limitBandWidth(bool limit) { m_bLimitBandWidth = limit; }
 
     /* 0x00 */ cWorldCache* mp_WorldCache;
     /* 0x04 */ char m_filename[128];
@@ -27,6 +31,19 @@ public:
     /* 0x94 */ int m_ActiveHull;
     /* 0x98 */ unsigned int m_uiNumHullChunk;
     /* 0x9C */ int m_streamRequest;
+    /* 0xA0 */ int m_iCarrySize;
+    /* 0xA4 */ char m_sCarryData[8];
+    /* 0xAC */ bool m_bAllocFailed;
+    /* 0xB0 */ int m_iDecompressSizeLeft;
+    /* 0xB4 */ char* m_pDecompressDataLeft;
+    /* 0xB8 */ int m_BxChunkDataType;
+    /* 0xBC */ int m_BxChunkResourceID;
+    /* 0xC0 */ unsigned int m_uiBxChunkSizeLeft;
+    /* 0xC4 */ bool m_bBxNullChunk;
+    /* 0xC8 */ bool m_bBxChunkWriteEnable;
+    /* 0xCC */ char* m_pBxChunkMemHandle;
+    /* 0xD0 */ char* m_pBxChunkMemPtr;
+    /* 0xD4 */ bool m_bLimitBandWidth;
 };
 
 #endif /* WORLD_STREAMMAN_H */

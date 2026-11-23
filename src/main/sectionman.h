@@ -15,6 +15,8 @@ struct tSectionManEvent {
 // Streams world sections in and out. Only the members used by decompiled code are declared.
 class cSectionMan {
 public:
+    cSectionMan(cGame* game);
+    void init();
     tSectionManEvent* getNextActiveEvent(tSectionManEvent* event);
     bool isPreLoadModeDone();
 

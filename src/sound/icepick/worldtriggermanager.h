@@ -7,6 +7,8 @@
 // mLastHitObjectResult. Only the members used by decompiled code are declared.
 class cWorldTriggerManager {
 public:
+    void Reset();
+    void StopAllTriggers();
     void ResetStates();
 
     /* 0x000 */ char Unknown000[0x324]; // m_aWorldTriggerInstances, mHitObjects[200]

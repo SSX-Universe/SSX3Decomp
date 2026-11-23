@@ -17,6 +17,25 @@ bool cStreamMan::init(const char* fileName, cWorldCache* worldCache)
 #endif
 
 INCLUDE_ASM("world/streamman", reset__10cStreamMan);
+#ifdef SKIP_ASM
+void cStreamMan::reset()
+{
+    m_ActiveHull = -1;
+    m_uiNumHullChunk = 0;
+    m_filename[0] = 0;
+    m_bActive = false;
+    m_uiBxChunkSizeLeft = 0;
+    m_pBxChunkMemHandle = 0;
+    m_pBxChunkMemPtr = 0;
+    m_bBxChunkWriteEnable = false;
+    m_bBxNullChunk = false;
+    m_bAllocFailed = false;
+    m_iDecompressSizeLeft = 0;
+    m_pDecompressDataLeft = 0;
+    limitBandWidth(true);
+    setBandWidthLimit(0x19000);
+}
+#endif
 
 INCLUDE_ASM("world/streamman", purge__10cStreamMan);
 #ifdef SKIP_ASM

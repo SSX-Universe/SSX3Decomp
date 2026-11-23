@@ -11,6 +11,12 @@ bool cRollerModifier::shouldRebound()
 #endif
 
 INCLUDE_ASM("object/rollermodifier", isComplete__15cRollerModifier);
+#ifdef SKIP_ASM
+bool cRollerModifier::isComplete()
+{
+    return Life >= 17.0f;
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", collide__15cRollerModifierPC12tCollideInfoPC14tIntersectInfo);
 

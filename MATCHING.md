@@ -11,12 +11,12 @@ Snapshot as of 2026-11-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 835 | 5.53% |
+| Matching | 841 | 5.57% |
 | Partial | 19 | 0.13% |
-| Not started | 14,238 | 94.34% |
+| Not started | 14,232 | 94.30% |
 | **Total** | **15,092** | |
 
-Code matched: 48,080 of 3,317,856 bytes (1.45%).
+Code matched: 48,408 of 3,317,856 bytes (1.46%).
 
 ## Per-file summary
 
@@ -31,7 +31,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnewrace` | 14 | 0 | 16 | 30 |
 | `ui/uistate` | 13 | 0 | 6 | 19 |
 | `wscript/wscriptman` | 13 | 0 | 61 | 74 |
-| `object/rollermodifier` | 9 | 0 | 3 | 12 |
+| `object/rollermodifier` | 10 | 0 | 2 | 12 |
 | `ai/ridermetrix` | 8 | 0 | 51 | 59 |
 | `be/beintplayer` | 8 | 0 | 48 | 56 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
@@ -45,23 +45,24 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/statsman` | 4 | 0 | 116 | 120 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `md5` | 4 | 0 | 0 | 4 |
+| `world/streamman` | 4 | 0 | 7 | 11 |
+| `world/world` | 4 | 0 | 8 | 12 |
 | `animation/animsequencer` | 3 | 0 | 35 | 38 |
 | `camera/trigger/cameratriggerman` | 3 | 0 | 14 | 17 |
+| `main/sectionman` | 3 | 0 | 28 | 31 |
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
 | `render/screentint` | 3 | 0 | 2 | 5 |
 | `replay/frameptr` | 3 | 0 | 12 | 15 |
 | `scripter/scriptentity` | 3 | 0 | 4 | 7 |
-| `world/streamman` | 3 | 0 | 8 | 11 |
 | `ai/rider` | 2 | 0 | 112 | 114 |
 | `be/beintmission` | 2 | 0 | 50 | 52 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
 | `fe/debugfe` | 2 | 0 | 51 | 53 |
 | `fe/festatetitle` | 2 | 0 | 5 | 7 |
-| `main/sectionman` | 2 | 0 | 29 | 31 |
 | `path/pathsys` | 2 | 0 | 26 | 28 |
 | `scripter/scsndmgr` | 2 | 0 | 6 | 8 |
+| `sound/icepick/worldtriggermanager` | 2 | 0 | 34 | 36 |
 | `util/objectinterface` | 2 | 0 | 9 | 11 |
-| `world/world` | 2 | 0 | 10 | 12 |
 | `world/worldview` | 2 | 0 | 24 | 26 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
@@ -461,7 +462,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
 | `scripter/ssxscriptengine` | 1 | 0 | 139 | 140 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
-| `sound/icepick/worldtriggermanager` | 1 | 0 | 35 | 36 |
 | `sound/ssxAudio` | 1 | 0 | 82 | 83 |
 | `ui/uiengine` | 1 | 0 | 11 | 12 |
 | `ui/uithing` | 1 | 0 | 15 | 16 |
@@ -5886,11 +5886,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/sectionman`
 
-2 matching, 0 partial, 29 not started (31 total)
+3 matching, 0 partial, 28 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSectionMan::getNextActiveEvent(tSectionManEvent *)` | Matching | 100.00% | 24 |
+| `cSectionMan::cSectionMan(cGame *)` | Matching | 91.67% | 48 |
 | `cSectionMan::isPreLoadModeDone` | Matching | 87.50% | 32 |
 
 ### `main/ssxapp`
@@ -5998,11 +5999,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/rollermodifier`
 
-9 matching, 0 partial, 3 not started (12 total)
+10 matching, 0 partial, 2 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRollerModifier::shouldRebound` | Matching | 100.00% | 8 |
+| `cRollerModifier::isComplete` | Matching | 100.00% | 40 |
 | `cRollerModifier::runCollide(int)` | Matching | 100.00% | 8 |
 | `cRollerModifier::getBoundBox(void) const` | Matching | 100.00% | 8 |
 | `cRollerModifier::getRadius(void) const` | Matching | 100.00% | 8 |
@@ -6335,11 +6337,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/icepick/worldtriggermanager`
 
-1 matching, 0 partial, 35 not started (36 total)
+2 matching, 0 partial, 34 not started (36 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldTriggerManager::ResetStates` | Matching | 100.00% | 24 |
+| `cWorldTriggerManager::Reset` | Matching | 91.67% | 48 |
 
 ### `sound/monitor`
 
@@ -6805,20 +6808,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/streamman`
 
-3 matching, 0 partial, 8 not started (11 total)
+4 matching, 0 partial, 7 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cStreamMan::reset` | Matching | 100.00% | 96 |
 | `cStreamMan::purge` | Matching | 100.00% | 80 |
 | `cStreamMan::cancelStreamRequest(unsigned int)` | Matching | 94.44% | 72 |
 | `cStreamMan::init(char const *, cWorldCache *)` | Matching | 92.50% | 64 |
 
 ### `world/world`
 
-2 matching, 0 partial, 10 not started (12 total)
+4 matching, 0 partial, 8 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cWorld::getNumProcessScripts(unsigned int) const` | Matching | 91.67% | 48 |
+| `cWorld::getProcessScripts(unsigned int) const` | Matching | 91.67% | 48 |
 | `cWorld::init` | Matching | 87.50% | 32 |
 | `cWorld::update` | Matching | 87.50% | 32 |
 

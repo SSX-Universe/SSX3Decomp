@@ -1,6 +1,7 @@
 #include "common.h"
 #include "world/world.h"
 #include "world/worldcache.h"
+#include "world/wscriptcache.h"
 
 INCLUDE_ASM("world/world", cWorld_cWorld);
 
@@ -36,8 +37,20 @@ INCLUDE_ASM("world/world", func_003A6BA8);
 INCLUDE_ASM("world/world", func_003A6BD8);
 
 INCLUDE_ASM("world/world", getNumProcessScripts__C6cWorldUi);
+#ifdef SKIP_ASM
+int cWorld::getNumProcessScripts(unsigned int section) const
+{
+    return m_pWScriptCache->mpCache[section].getNumProcessScripts();
+}
+#endif
 
 INCLUDE_ASM("world/world", getProcessScripts__C6cWorldUi);
+#ifdef SKIP_ASM
+void* cWorld::getProcessScripts(unsigned int section) const
+{
+    return m_pWScriptCache->mpCache[section].getProcessScripts();
+}
+#endif
 
 INCLUDE_RODATA("world/world", D_00494D58);
 

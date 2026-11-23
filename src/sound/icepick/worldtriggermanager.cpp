@@ -62,6 +62,13 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6808);
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6868);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Reset__20cWorldTriggerManager);
+#ifdef SKIP_ASM
+void cWorldTriggerManager::Reset()
+{
+    StopAllTriggers();
+    ResetStates();
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", ResetStates__20cWorldTriggerManager);
 #ifdef SKIP_ASM
