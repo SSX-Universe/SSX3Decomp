@@ -81,6 +81,11 @@ are in `show` and in the task history.
 The project manager (a person, or the main Claude session) may decompile, rename and merge directly
 without going through the queue. The system stays in sync:
 
+- **Claim before you start**, so agents don't pick up the same functions:
+  `python3 scripts/claim_tasks.py <unit> [symbol ...]` (the whole unit if no symbols are given). Tasks an
+  agent already holds or has submitted are left alone and listed. After committing, give back what you
+  didn't finish with `python3 scripts/claim_tasks.py --release <unit>`; `--list` shows what you hold.
+  Claims lapse after the server's lease time (4 hours) like an agent's.
 - The pre-commit hook runs `server.py sync` when `state.db` exists, so a function that gains C++ in a
   direct commit is marked done. If a function you're working on is claimed by an agent, release it first
   or tell the agent.

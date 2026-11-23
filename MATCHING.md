@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 757 | 5.02% |
+| Matching | 802 | 5.31% |
 | Partial | 19 | 0.13% |
-| Not started | 14,316 | 94.86% |
+| Not started | 14,271 | 94.56% |
 | **Total** | **15,092** | |
 
-Code matched: 45,624 of 3,317,856 bytes (1.38%).
+Code matched: 46,312 of 3,317,856 bytes (1.40%).
 
 ## Per-file summary
 
@@ -25,6 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 136 | 7 | 30 | 173 |
+| `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 37 | 6 | 2 | 45 |
 | `be/beintnewrace` | 14 | 0 | 16 | 30 |
@@ -43,7 +44,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animsequencer` | 3 | 0 | 35 | 38 |
 | `bx/statsman` | 3 | 0 | 117 | 120 |
 | `camera/trigger/cameratriggerman` | 3 | 0 | 14 | 17 |
-| `render/graphicsman` | 3 | 0 | 46 | 49 |
 | `render/screentint` | 3 | 0 | 2 | 5 |
 | `replay/frameptr` | 3 | 0 | 12 | 15 |
 | `world/chunkresolve` | 3 | 0 | 22 | 25 |
@@ -6053,11 +6053,56 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/graphicsman`
 
-3 matching, 0 partial, 46 not started (49 total)
+48 matching, 0 partial, 1 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00394008()` | Matching | 100.00% | 8 |
+| `cGraphicsMan::IsRenderReady` | Matching | 100.00% | 8 |
+| `cGraphicsMan::IsRenderIdle` | Matching | 100.00% | 8 |
+| `cGraphicsMan::SetNumViews(int)` | Matching | 100.00% | 8 |
+| `cGraphicsMan::GetNumViews(void) const` | Matching | 100.00% | 8 |
+| `cGraphicsMan::SetViewIndex(int)` | Matching | 100.00% | 8 |
+| `cGraphicsMan::GetViewIndex(void) const` | Matching | 100.00% | 8 |
+| `cGraphicsMan::setSpecularTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getSpecularTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setPatchSpecularTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getPatchSpecularTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setSnowSparkleTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getSnowSparkleTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setRimTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getRimTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setisInNIS(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getisInNIS(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setSnowSparkleDensity(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getSnowSparkleDensity(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setDrawDistance(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getDrawDistance(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setFogDensity(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getFogDensity(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setFogColourR(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getFogColourR(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setFogColourG(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getFogColourG(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setFogColourB(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getFogColourB(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setFogNear(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getFogNear(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setFogFar(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getFogFar(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setScreenTintScaleR(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getScreenTintScaleR(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setScreenTintScaleG(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getScreenTintScaleG(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setScreenTintScaleB(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getScreenTintScaleB(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setScreenTintOffsetR(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getScreenTintOffsetR(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setScreenTintOffsetG(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getScreenTintOffsetG(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::setScreenTintOffsetB(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
+| `cGraphicsMan::getScreenTintOffsetB(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::SetScreenOffset(int, int)` | Matching | 87.50% | 32 |
 | `cGraphicsMan::GetScreenXOffset` | Matching | 83.33% | 24 |
 | `cGraphicsMan::GetScreenYOffset` | Matching | 83.33% | 24 |
 
