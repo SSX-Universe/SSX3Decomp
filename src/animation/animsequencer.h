@@ -15,6 +15,7 @@ struct tTrigger {
 // Only the members used by decompiled code are declared so far; offsets are confirmed on PS2.
 class cAnimSequence {
 public:
+    ~cAnimSequence() { removeAllTriggers(); }
     void removeAllTriggers();
     void fadeWeight(float target, float time);
 
@@ -25,12 +26,16 @@ public:
     /* 0xA0 */ bool IsFadeOutExpire;
     /* 0xA4 */ char UnknownA4[0x8];  // padding to align to 0xAC
     /* 0xAC */ tTrigger* Triggers;
+    /* 0xB0 */ char UnknownB0[0x18];
+    /* 0xC8 */ cAnimSequence* Next; // PSP 0xC4
 };
 
 // The list of animations playing on a model. Size 0x8.
 class cAnimSequencer {
 public:
     void init();
+    void expire(cAnimSequence* sequence);
+    void expireAll();
 
     /* 0x0 */ int NumPlaying;
     /* 0x4 */ cAnimSequence* PlayList;

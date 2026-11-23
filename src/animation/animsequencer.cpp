@@ -85,8 +85,36 @@ INCLUDE_ASM("animation/animsequencer", func_00314518);
 INCLUDE_ASM("animation/animsequencer", func_00314588);
 
 INCLUDE_ASM("animation/animsequencer", expire__14cAnimSequencerP13cAnimSequence);
+#ifdef SKIP_ASM
+void cAnimSequencer::expire(cAnimSequence* sequence)
+{
+    for (cAnimSequence** link = &PlayList; *link; link = &(*link)->Next)
+    {
+        cAnimSequence* current = *link;
+        if (current == sequence)
+        {
+            *link = current->Next;
+            delete current;
+            NumPlaying--;
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", expireAll__14cAnimSequencer);
+#ifdef SKIP_ASM
+void cAnimSequencer::expireAll()
+{
+    while (PlayList)
+    {
+        cAnimSequence* sequence = PlayList;
+        PlayList = sequence->Next;
+        delete sequence;
+        NumPlaying--;
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", func_003146D0);
 

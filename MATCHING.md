@@ -11,12 +11,12 @@ Snapshot as of 2026-11-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 859 | 5.69% |
-| Partial | 20 | 0.13% |
-| Not started | 14,213 | 94.18% |
+| Matching | 861 | 5.71% |
+| Partial | 21 | 0.14% |
+| Not started | 14,210 | 94.16% |
 | **Total** | **15,092** | |
 
-Code matched: 50,016 of 3,317,856 bytes (1.51%).
+Code matched: 50,232 of 3,317,856 bytes (1.51%).
 
 ## Per-file summary
 
@@ -40,6 +40,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uitext` | 6 | 0 | 9 | 15 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `world/chunkresolve` | 6 | 0 | 19 | 25 |
+| `animation/animsequencer` | 5 | 0 | 33 | 38 |
 | `bxrandom` | 3 | 2 | 5 | 10 |
 | `replay/frame` | 5 | 0 | 16 | 21 |
 | `bx/statsman` | 4 | 0 | 116 | 120 |
@@ -48,7 +49,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/streamman` | 4 | 0 | 7 | 11 |
 | `world/world` | 4 | 0 | 8 | 12 |
 | `ai/rider` | 3 | 0 | 111 | 114 |
-| `animation/animsequencer` | 3 | 0 | 35 | 38 |
 | `be/beintmission` | 3 | 0 | 49 | 52 |
 | `camera/trigger/cameratriggerman` | 3 | 0 | 14 | 17 |
 | `main/sectionman` | 3 | 0 | 28 | 31 |
@@ -59,6 +59,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 3 | 0 | 4 | 7 |
 | `sound/icepick/worldtriggermanager` | 3 | 0 | 33 | 36 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
+| `world/worldview` | 2 | 1 | 23 | 26 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
 | `bx/dlmall` | 2 | 0 | 29 | 31 |
 | `fe/debugfe` | 2 | 0 | 51 | 53 |
@@ -66,7 +67,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scsndmgr` | 2 | 0 | 6 | 8 |
 | `util/objectinterface` | 2 | 0 | 9 | 11 |
 | `visualfx/cutscenetransitionman` | 2 | 0 | 6 | 8 |
-| `world/worldview` | 2 | 0 | 24 | 26 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBEScoreInterface_readFromReplayFrame` | 1 | 0 | 0 | 1 |
@@ -5382,12 +5382,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animsequencer`
 
-3 matching, 0 partial, 35 not started (38 total)
+5 matching, 0 partial, 33 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAnimSequence::fadeWeight(float, float)` | Matching | 100.00% | 16 |
 | `cAnimSequence::removeAllTriggers` | Matching | 100.00% | 72 |
+| `cAnimSequencer::expire(cAnimSequence *)` | Matching | 100.00% | 112 |
+| `cAnimSequencer::expireAll` | Matching | 100.00% | 104 |
 | `cAnimSequencer::init` | Matching | 75.00% | 16 |
 
 ### `animation/gameanimmap`
@@ -6876,12 +6878,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldview`
 
-2 matching, 0 partial, 24 not started (26 total)
+2 matching, 1 partial, 23 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldView::purge` | Matching | 100.00% | 8 |
 | `cWorldView::isSectionUnLoaded(unsigned int)` | Matching | 92.86% | 56 |
+| `cWorldView::loadSection(unsigned int, float)` | Partial | 49.72% | 144 |
 
 ### `world/wscriptcache`
 

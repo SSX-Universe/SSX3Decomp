@@ -42,11 +42,33 @@ bool cWorldView::isSectionUnLoaded(unsigned int section)
     {
         return false;
     }
-    return mp_SectionState[section].state == kSectionState_Unloaded;
+    return mp_SectionState[section].state == kSection_Empty;
 }
 #endif
 
 INCLUDE_ASM("world/worldview", loadSection__10cWorldViewUif);
+#ifdef SKIP_ASM
+// Queues a section for loading (or cancels a queued unload). Fails only while it's unloading.
+bool cWorldView::loadSection(unsigned int section, float priority)
+{
+    if (mp_Hdr && section < mp_Hdr->m_uiNumSections)
+    {
+        mp_SectionState[section].priority = priority;
+        switch (mp_SectionState[section].state)
+        {
+        case kSection_Empty:
+            mp_SectionState[section].state = kSection_LoadQueue;
+            return true;
+        case kSection_UnLoadQueue:
+            mp_SectionState[section].state = kSection_Loaded;
+            break;
+        case kSection_UnLoading:
+            return false;
+        }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/worldview", func_003A9958);
 
