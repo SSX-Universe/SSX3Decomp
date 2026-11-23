@@ -147,3 +147,10 @@ gives the constant the lower-numbered register. Things that made no difference f
 - statement order, temporaries, and naming the constant.
 
 If one of them is solved, the same fix probably applies to the others.
+
+## util/menu: drawBox__5cMenuRC5tRectb (99.89%)
+
+`drawBox(rect, focused ? D_004D5380 : D_004D5390)` calls the virtual `drawBox(const tRect&, const tARGB&)`.
+The only difference: retail keeps the address of the vtable slot's function pointer (`vtbl + 0x44`) across
+the branch and loads it with offset 0, while ours keeps the slot start (`+ 0x40`) and loads with offset 4.
+Tried: the colour in a local reference (much worse), non-const colour globals (no change).

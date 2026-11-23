@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 699 | 4.63% |
-| Partial | 18 | 0.12% |
-| Not started | 14,375 | 95.25% |
+| Matching | 722 | 4.78% |
+| Partial | 19 | 0.13% |
+| Not started | 14,351 | 95.09% |
 | **Total** | **15,092** | |
 
-Code matched: 42,504 of 3,317,856 bytes (1.28%).
+Code matched: 44,144 of 3,317,856 bytes (1.33%).
 
 ## Per-file summary
 
@@ -24,7 +24,7 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
-| `util/menu` | 113 | 6 | 54 | 173 |
+| `util/menu` | 136 | 7 | 30 | 173 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 37 | 6 | 2 | 45 |
 | `ui/uistate` | 13 | 0 | 6 | 19 |
@@ -6390,12 +6390,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/menu`
 
-113 matching, 6 partial, 54 not started (173 total)
+136 matching, 7 partial, 30 not started (173 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMenuItem::input` | Matching | 100.00% | 112 |
+| `cMenuItem::canHaveFocus` | Matching | 100.00% | 72 |
 | `cMenuItem::gainFocus(tMIGainFocus)` | Matching | 100.00% | 8 |
 | `cMenuItem::loseFocus` | Matching | 100.00% | 8 |
+| `cMenuItem::getKey` | Matching | 100.00% | 32 |
+| `cMenuItem::getLeft` | Matching | 100.00% | 32 |
+| `cMenuItem::getRight` | Matching | 100.00% | 32 |
+| `cMenuItem::getUp` | Matching | 100.00% | 32 |
+| `cMenuItem::getDown` | Matching | 100.00% | 32 |
+| `cMenuItem::getLeftShift` | Matching | 100.00% | 32 |
+| `cMenuItem::getRightShift` | Matching | 100.00% | 32 |
+| `cMenu::nextFocus` | Matching | 100.00% | 216 |
+| `cMenu::onCommand(cMenuItem *, int)` | Matching | 100.00% | 8 |
+| `cMenu::onChange(cMenuItem *)` | Matching | 100.00% | 8 |
 | `cMenu::getFocus` | Matching | 100.00% | 40 |
 | `cMenu::getFocusItem` | Matching | 100.00% | 48 |
 | `cMenu::onGainFocus(cMenuSys *)` | Matching | 100.00% | 112 |
@@ -6431,6 +6443,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cIntMenuItem::input` | Matching | 99.98% | 536 |
 | `cColorMenuItem::input` | Matching | 99.97% | 368 |
 | `cMenuSys::render` | Matching | 99.96% | 104 |
+| `cMenu::drawBox(tRect const &, bool)` | Partial | 99.89% | 72 |
 | `cVectorTitleMenuItem::render(tRect const &)` | Matching | 99.76% | 168 |
 | `cCharMenuItem::cCharMenuItem(int, char *, char, char, char const *)` | Matching | 99.71% | 136 |
 | `cColorMenuItem::preRender` | Matching | 99.70% | 736 |
@@ -6453,17 +6466,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cIntMenuItem::preRender` | Matching | 99.29% | 56 |
 | `cFloatMenuItem::preRender` | Matching | 99.29% | 56 |
 | `cAngleMenuItem::preRender` | Matching | 99.29% | 56 |
+| `cMenuItem::~cMenuItem(void)` | Matching | 99.17% | 48 |
+| `cMenu::~cMenu(void)` | Matching | 99.17% | 48 |
 | `prettyFloat(float)` | Matching | 99.16% | 296 |
 | `cFloatMenuItem::input` | Partial | 99.03% | 512 |
 | `cCallbackMenuItem::render(tRect const &)` | Matching | 99.00% | 40 |
 | `cBoolMenuItem::preRender` | Matching | 98.53% | 272 |
 | `cEnumMenuItem::preRender` | Matching | 98.47% | 288 |
 | `cExpandMenuItem::input` | Matching | 98.33% | 240 |
+| `cMenu::prevFocus` | Matching | 98.21% | 224 |
 | `cTextMenuItem::preRender` | Matching | 98.17% | 240 |
 | `cBoolMenuItem::input` | Matching | 98.08% | 208 |
 | `cMenu::remItem(int)` | Matching | 97.92% | 192 |
 | `cAngleMenuItem::input` | Partial | 97.83% | 376 |
+| `cMenu::setFocus(int)` | Matching | 97.50% | 160 |
 | `cVectorTitleMenuItem::preRender` | Matching | 97.50% | 176 |
+| `cMenu::input` | Matching | 97.06% | 136 |
+| `cMenu::addItem(cMenuItem *, int)` | Matching | 97.06% | 136 |
 | `cCommandMenuItem::input` | Matching | 97.06% | 136 |
 | `cFloatMenuItem::cFloatMenuItem(int, float *, float, float, char const *)` | Matching | 96.94% | 144 |
 | `cExpandMenuItem::setTitle(cMenuItem *)` | Matching | 96.88% | 128 |
@@ -6474,6 +6493,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoolMenuItem::cBoolMenuItem(int, bool *, char const *, char const *, char const *)` | Matching | 96.33% | 120 |
 | `cEnumMenuItem::cEnumMenuItem(int, int *, char const *, int, tCFMEnumTag const *)` | Matching | 96.33% | 120 |
 | `cTextMenuItem::cTextMenuItem(char const *, char const *)` | Matching | 96.07% | 112 |
+| `cMenu::checkFocus` | Matching | 95.45% | 88 |
 | `cCommandMenuItem::preRender` | Matching | 95.45% | 88 |
 | `cCommandMenuItem::cCommandMenuItem(int, char const *, int)` | Matching | 95.42% | 96 |
 | `cCharMenuItem::render(tRect const &)` | Matching | 95.42% | 96 |
@@ -6496,11 +6516,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cExpandMenuItemMenu::onChange(cMenuItem *)` | Matching | 91.67% | 48 |
 | `cExpandMenuItem::onCommand(cMenuItem *, int)` | Matching | 91.67% | 48 |
 | `cExpandMenuItem::loseFocus` | Matching | 91.67% | 48 |
+| `cMenuItem::activate(int)` | Matching | 90.00% | 40 |
+| `cMenuItem::lock(int)` | Matching | 90.00% | 40 |
 | `cMenuSys::~cMenuSys(void)` | Matching | 90.00% | 40 |
 | `cSubMenuItem::render(tRect const &)` | Matching | 90.00% | 40 |
 | `cPopMenuItem::render(tRect const &)` | Matching | 90.00% | 40 |
 | `cNullMenuItem::render(tRect const &)` | Matching | 90.00% | 40 |
 | `cCharMenuItem::zeroValue` | Matching | 90.00% | 40 |
+| `cMenuItem::cMenuItem(int)` | Matching | 89.00% | 40 |
+| `cMenu::cMenu(void)` | Matching | 89.00% | 40 |
 | `cMenuSys::isActive` | Matching | 87.50% | 32 |
 | `cIntMenuItem::zeroValue` | Matching | 87.50% | 32 |
 | `cExpandMenuItem::addItem(cMenuItem *, int)` | Matching | 87.50% | 32 |

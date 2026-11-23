@@ -318,7 +318,7 @@ purge__14cSurfPropCache = 0x002C3FA0; //type:func
 func_002C5520__Fv = 0x002C5520; //type:func
 gainFocus__9cMenuItem12tMIGainFocus = 0x002CA368; //type:func
 loseFocus__9cMenuItem = 0x002CA370; //type:func
-func_002CAD50__Fv = 0x002CAD50; //type:func
+onChange__5cMenuP9cMenuItem = 0x002CAD50; //type:func
 render__14cSpaceMenuItemRC5tRect = 0x002CD3F0; //type:func
 func_002D2138__Fv = 0x002D2138; //type:func
 func_002D2140__Fv = 0x002D2140; //type:func
@@ -909,6 +909,11 @@ OPTS_GetTwoPlayerPan__12cSndPlayOpts = 0x002B9308; //type:func
 OPTS_GetTwoPlayerSide__12cSndPlayOpts = 0x002B9320; //type:func
 OPTS_Reset__12cSndPlayOpts = 0x002B93B8; //type:func
 OPTS_Open__12cSndPlayOpts = 0x002B95B0; //type:func
+
+_$_5cMenu = 0x002CAA80; //type:func
+input__5cMenu = 0x002CACC0; //type:func
+onCommand__5cMenuP9cMenuItemi = 0x002CAD48; //type:func
+render__5cMenu = 0x002CAD58; //type:func
 
 // Spreadsheet Auto Generation
 

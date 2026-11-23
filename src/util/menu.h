@@ -68,7 +68,7 @@ enum tMenuKeys {
 // gainFocus at +0x30, loseFocus at +0x38.
 class cMenuItem {
 public:
-    cMenuItem(int flags);
+    cMenuItem(int id);
     virtual ~cMenuItem();
     virtual tMIR input();
     virtual int canHaveFocus();

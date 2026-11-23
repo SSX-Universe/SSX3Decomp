@@ -9,12 +9,48 @@
 #include <string.h>
 
 INCLUDE_ASM("util/menu", __9cMenuItemi);
+#ifdef SKIP_ASM
+cMenuItem::cMenuItem(int id)
+{
+    Flags = 1;
+    ID = id;
+    Arg = 0;
+}
+#endif
 
 INCLUDE_ASM("util/menu", _$_9cMenuItem);
+#ifdef SKIP_ASM
+cMenuItem::~cMenuItem()
+{
+}
+#endif
 
 INCLUDE_ASM("util/menu", input__9cMenuItem);
+#ifdef SKIP_ASM
+tMIR cMenuItem::input()
+{
+    switch (getKey())
+    {
+    case kMenuKeyBack:
+        return MIR_PopMenu;
+    case kMenuKeyCancel:
+        return MIR_ExitMenu;
+    case kMenuKeyUp:
+        return MIR_PrevItem;
+    case kMenuKeyDown:
+        return MIR_NextItem;
+    }
+    return MIR_Null;
+}
+#endif
 
 INCLUDE_ASM("util/menu", canHaveFocus__9cMenuItem);
+#ifdef SKIP_ASM
+int cMenuItem::canHaveFocus()
+{
+    return isActive() && !isLocked();
+}
+#endif
 
 INCLUDE_ASM("util/menu", gainFocus__9cMenuItem12tMIGainFocus);
 #ifdef SKIP_ASM
@@ -39,6 +75,19 @@ int cMenuItem::isActive()
 #endif
 
 INCLUDE_ASM("util/menu", activate__9cMenuItemi);
+#ifdef SKIP_ASM
+void cMenuItem::activate(int active)
+{
+    if (active)
+    {
+        Flags |= 1;
+    }
+    else
+    {
+        Flags &= ~1;
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", isLocked__9cMenuItem);
 #ifdef SKIP_ASM
@@ -49,20 +98,75 @@ int cMenuItem::isLocked()
 #endif
 
 INCLUDE_ASM("util/menu", lock__9cMenuItemi);
+#ifdef SKIP_ASM
+void cMenuItem::lock(int locked)
+{
+    if (locked)
+    {
+        Flags |= 0x8;
+    }
+    else
+    {
+        Flags &= ~0x8;
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", getKey__9cMenuItem);
+#ifdef SKIP_ASM
+tMenuKeys cMenuItem::getKey()
+{
+    return Menu->getMenuSys()->getKey();
+}
+#endif
 
 INCLUDE_ASM("util/menu", getLeft__9cMenuItem);
+#ifdef SKIP_ASM
+float cMenuItem::getLeft()
+{
+    return Menu->getMenuSys()->getLeft();
+}
+#endif
 
 INCLUDE_ASM("util/menu", getRight__9cMenuItem);
+#ifdef SKIP_ASM
+float cMenuItem::getRight()
+{
+    return Menu->getMenuSys()->getRight();
+}
+#endif
 
 INCLUDE_ASM("util/menu", getUp__9cMenuItem);
+#ifdef SKIP_ASM
+float cMenuItem::getUp()
+{
+    return Menu->getMenuSys()->getUp();
+}
+#endif
 
 INCLUDE_ASM("util/menu", getDown__9cMenuItem);
+#ifdef SKIP_ASM
+float cMenuItem::getDown()
+{
+    return Menu->getMenuSys()->getDown();
+}
+#endif
 
 INCLUDE_ASM("util/menu", getLeftShift__9cMenuItem);
+#ifdef SKIP_ASM
+bool cMenuItem::getLeftShift()
+{
+    return Menu->getMenuSys()->getLeftShift();
+}
+#endif
 
 INCLUDE_ASM("util/menu", getRightShift__9cMenuItem);
+#ifdef SKIP_ASM
+bool cMenuItem::getRightShift()
+{
+    return Menu->getMenuSys()->getRightShift();
+}
+#endif
 
 INCLUDE_ASM("util/menu", textPreRender__9cMenuItemPCcN21);
 
@@ -71,22 +175,105 @@ INCLUDE_ASM("util/menu", textRender__9cMenuItemRC5tRectPCcN22RC5tARGBT5);
 INCLUDE_ASM("util/menu", textRender__9cMenuItemRC5tRectPCcN22);
 
 INCLUDE_ASM("util/menu", __5cMenu);
+#ifdef SKIP_ASM
+cMenu::cMenu()
+{
+    NumItems = 0;
+    FocusItem = 0;
+    TopItem = 0;
+    MenuSys = 0;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CAA80);
+INCLUDE_ASM("util/menu", _$_5cMenu);
+#ifdef SKIP_ASM
+cMenu::~cMenu()
+{
+}
+#endif
 
 INCLUDE_ASM("util/menu", checkFocus__5cMenu);
+#ifdef SKIP_ASM
+void cMenu::checkFocus()
+{
+    if (!Items[FocusItem]->canHaveFocus())
+    {
+        nextFocus();
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", nextFocus__5cMenu);
+#ifdef SKIP_ASM
+void cMenu::nextFocus()
+{
+    int old = FocusItem;
+    do
+    {
+        FocusItem = (FocusItem + 1) % NumItems;
+        if (FocusItem == old)
+        {
+            return;
+        }
+    } while (!Items[FocusItem]->canHaveFocus());
+    Items[old]->loseFocus();
+    Items[FocusItem]->gainFocus(MIGF_FromAbove);
+}
+#endif
 
 INCLUDE_ASM("util/menu", prevFocus__5cMenu);
+#ifdef SKIP_ASM
+void cMenu::prevFocus()
+{
+    int old = FocusItem;
+    do
+    {
+        FocusItem = (FocusItem + NumItems - 1) % NumItems;
+        if (FocusItem == old)
+        {
+            return;
+        }
+    } while (!Items[FocusItem]->canHaveFocus());
+    Items[old]->loseFocus();
+    Items[FocusItem]->gainFocus(MIGF_FromBelow);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CACC0);
+INCLUDE_ASM("util/menu", input__5cMenu);
+#ifdef SKIP_ASM
+tMIR cMenu::input()
+{
+    checkFocus();
+    tMIR result = Items[FocusItem]->input();
+    switch (result)
+    {
+    case MIR_NextItem:
+        nextFocus();
+        return MIR_Null;
+    case MIR_PrevItem:
+        prevFocus();
+        return MIR_Null;
+    }
+    return result;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CAD48);
+INCLUDE_ASM("util/menu", onCommand__5cMenuP9cMenuItemi);
+#ifdef SKIP_ASM
+tMIR cMenu::onCommand(cMenuItem* item, int command)
+{
+    return MIR_Null;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CAD50__Fv);
+INCLUDE_ASM("util/menu", onChange__5cMenuP9cMenuItem);
+#ifdef SKIP_ASM
+void cMenu::onChange(cMenuItem* item)
+{
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_002CAD58);
+INCLUDE_ASM("util/menu", render__5cMenu);
 
 INCLUDE_ASM("util/menu", func_002CB180);
 
@@ -97,12 +284,42 @@ INCLUDE_ASM("util/menu", func_002CB350);
 INCLUDE_ASM("util/menu", func_002CB498);
 
 INCLUDE_ASM("util/menu", drawBox__5cMenuRC5tRectb);
+#ifdef SKIP_ASM
+// Box colours for the focused and the other menus; the real names aren't known.
+extern const tARGB D_004D5380;
+extern const tARGB D_004D5390;
+
+void cMenu::drawBox(const tRect& rect, bool focused)
+{
+    drawBox(rect, focused ? D_004D5380 : D_004D5390);
+}
+#endif
 
 INCLUDE_ASM("util/menu", renderUpArrow__5cMenuRC5tRect);
 
 INCLUDE_ASM("util/menu", renderDownArrow__5cMenuRC5tRect);
 
 INCLUDE_ASM("util/menu", addItem__5cMenuP9cMenuItemi);
+#ifdef SKIP_ASM
+void cMenu::addItem(cMenuItem* item, int position)
+{
+    item->Menu = this;
+    if (position < 0)
+    {
+        position = NumItems;
+    }
+    for (int i = NumItems; i > position; i--)
+    {
+        Items[i] = Items[i - 1];
+    }
+    Items[position] = item;
+    if (MenuSys && FocusItem >= position && NumItems)
+    {
+        FocusItem++;
+    }
+    NumItems++;
+}
+#endif
 
 INCLUDE_ASM("util/menu", remItem__5cMenui);
 #ifdef SKIP_ASM
@@ -141,6 +358,22 @@ void cMenu::remAllItems()
 INCLUDE_ASM("util/menu", func_002CBE20);
 
 INCLUDE_ASM("util/menu", setFocus__5cMenui);
+#ifdef SKIP_ASM
+void cMenu::setFocus(int item)
+{
+    if (item < 0)
+    {
+        item += NumItems;
+    }
+    if (item != FocusItem)
+    {
+        Items[FocusItem]->loseFocus();
+        FocusItem = item;
+        Items[item]->gainFocus(MIGF_FromOutside);
+        checkFocus();
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", getFocus__5cMenu);
 #ifdef SKIP_ASM
