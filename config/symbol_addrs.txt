@@ -966,6 +966,8 @@ getScreenTintOffsetG__C12cGraphicsMan19eRenderStateQueryId = 0x00394270; //type:
 setScreenTintOffsetB__12cGraphicsManf19eRenderStateQueryId = 0x00394280; //type:func
 getScreenTintOffsetB__C12cGraphicsMan19eRenderStateQueryId = 0x00394290; //type:func
 
+SetEntityComm__19cScriptPlayerEntityP16cInSeqCommEntity = 0x00274240; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func

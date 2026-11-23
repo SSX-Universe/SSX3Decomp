@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 802 | 5.31% |
+| Matching | 807 | 5.35% |
 | Partial | 19 | 0.13% |
-| Not started | 14,271 | 94.56% |
+| Not started | 14,266 | 94.53% |
 | **Total** | **15,092** | |
 
-Code matched: 46,312 of 3,317,856 bytes (1.40%).
+Code matched: 46,568 of 3,317,856 bytes (1.40%).
 
 ## Per-file summary
 
@@ -37,6 +37,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fememcard` | 7 | 0 | 57 | 64 |
 | `ui/uitext` | 6 | 0 | 9 | 15 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
+| `world/chunkresolve` | 6 | 0 | 19 | 25 |
 | `bxrandom` | 3 | 2 | 5 | 10 |
 | `replay/frame` | 5 | 0 | 16 | 21 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
@@ -46,7 +47,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerman` | 3 | 0 | 14 | 17 |
 | `render/screentint` | 3 | 0 | 2 | 5 |
 | `replay/frameptr` | 3 | 0 | 12 | 15 |
-| `world/chunkresolve` | 3 | 0 | 22 | 25 |
+| `scripter/scriptentity` | 3 | 0 | 4 | 7 |
 | `ai/rider` | 2 | 0 | 112 | 114 |
 | `be/beintmission` | 2 | 0 | 50 | 52 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
@@ -453,7 +454,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `path/pathsys` | 1 | 0 | 27 | 28 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
-| `scripter/scriptentity` | 1 | 0 | 6 | 7 |
 | `scripter/ssxscriptengine` | 1 | 0 | 139 | 140 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
 | `sound/icepick/worldtriggermanager` | 1 | 0 | 35 | 36 |
@@ -6204,10 +6204,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptentity`
 
-1 matching, 0 partial, 6 not started (7 total)
+3 matching, 0 partial, 4 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cScriptEntity::DetachEntity` | Matching | 100.00% | 40 |
+| `cScriptEntity::cScriptEntity(void)` | Matching | 98.75% | 32 |
 | `cScriptEntity::IsPlaying` | Matching | 75.00% | 16 |
 
 ### `scripter/scriptentitycam`
@@ -6741,11 +6743,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/chunkresolve`
 
-3 matching, 0 partial, 22 not started (25 total)
+6 matching, 0 partial, 19 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cChunkResolve::unresolveLight(tLightRecord *)` | Matching | 100.00% | 56 |
 | `func_003AAE60()` | Matching | 100.00% | 8 |
+| `cChunkResolve::resolveLight(tLightRecord *)` | Matching | 95.41% | 88 |
+| `cChunkResolve::resolveMaterial(tMaterialRecord *)` | Matching | 90.00% | 40 |
 | `cChunkResolve::resolveParticleMesh(tParticleMeshRecord *)` | Matching | 83.33% | 24 |
 | `cChunkResolve::resolveChannel(tChannelRecord *, void *)` | Matching | 83.33% | 24 |
 

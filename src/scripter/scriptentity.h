@@ -5,12 +5,27 @@
 
 class cScriptPlayerEntity;
 
-// Derives from cInSeqCommEntity (0x0) in the PSP build. Size 0xC.
-class cScriptEntity {
+// Something an in-game sequence can lock and release. Only a vtable.
+class cInSeqCommEntity {
 public:
-    bool IsPlaying();
+    virtual void OnInSeqLock(cScriptPlayerEntity* entity, int arg);
+    virtual void OnInSeqRelease(cScriptPlayerEntity* entity, int arg);
+};
 
-    /* 0x0 */ char Unknown0[0x4];
+// Only the members used by decompiled code are declared.
+class cScriptPlayerEntity {
+public:
+    void SetEntityComm(cInSeqCommEntity* comm);
+};
+
+// A scripted object in the world that a script player can drive. Size 0xC.
+class cScriptEntity : public cInSeqCommEntity {
+public:
+    cScriptEntity();
+    bool IsPlaying();
+    void DetachEntity();
+
+    /* 0x0 */ // vtable pointer
     /* 0x4 */ int mDBID;
     /* 0x8 */ cScriptPlayerEntity* mpEntity;
 };

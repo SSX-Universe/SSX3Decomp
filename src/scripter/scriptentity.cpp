@@ -2,6 +2,13 @@
 #include "scripter/scriptentity.h"
 
 INCLUDE_ASM("scripter/scriptentity", __13cScriptEntity);
+#ifdef SKIP_ASM
+cScriptEntity::cScriptEntity()
+{
+    mDBID = -1;
+    mpEntity = 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptentity", IsPlaying__13cScriptEntity);
 #ifdef SKIP_ASM
@@ -13,6 +20,15 @@ bool cScriptEntity::IsPlaying()
 #endif
 
 INCLUDE_ASM("scripter/scriptentity", DetachEntity__13cScriptEntity);
+#ifdef SKIP_ASM
+void cScriptEntity::DetachEntity()
+{
+    if (mpEntity)
+    {
+        mpEntity->SetEntityComm(0);
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptentity", PauseEntityScript__13cScriptEntity);
 

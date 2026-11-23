@@ -138,7 +138,7 @@ INCLUDE_ASM("inseq/inseq", func_00274100);
 
 INCLUDE_ASM("inseq/inseq", func_00274230);
 
-INCLUDE_ASM("inseq/inseq", func_00274240);
+INCLUDE_ASM("inseq/inseq", SetEntityComm__19cScriptPlayerEntityP16cInSeqCommEntity);
 
 INCLUDE_ASM("inseq/inseq", func_002742C8);
 

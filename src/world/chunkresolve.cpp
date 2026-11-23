@@ -26,6 +26,20 @@ bool cChunkResolve::resolveParticleMesh(tParticleMeshRecord* mesh)
 INCLUDE_ASM("world/chunkresolve", func_003AA700);
 
 INCLUDE_ASM("world/chunkresolve", resolveMaterial__13cChunkResolveP15tMaterialRecord);
+#ifdef SKIP_ASM
+bool cChunkResolve::resolveMaterial(tMaterialRecord* material)
+{
+    if (material->m_TextureFlip.m_iTextureFlip == -1)
+    {
+        material->m_TextureFlip.m_pTextureFlip = 0;
+    }
+    else
+    {
+        material->m_TextureFlip.m_pTextureFlip = (tTextureFlipRecord*)(material + 1);
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", resolveMaterialBlocks__13cChunkResolveiP20tMaterialBlockRecord);
 
@@ -50,8 +64,46 @@ INCLUDE_ASM("world/chunkresolve", resolveCollideModel__13cChunkResolveG11tResour
 INCLUDE_ASM("world/chunkresolve", resolveHalo__13cChunkResolveP11tHaloRecord);
 
 INCLUDE_ASM("world/chunkresolve", resolveLight__13cChunkResolveP12tLightRecord);
+#ifdef SKIP_ASM
+// Only spot and point lights are used; their range is capped.
+bool cChunkResolve::resolveLight(tLightRecord* light)
+{
+    const float maxDistance = 5000.0f;
+    if (light->m_iFlags & 0x100)
+    {
+        return false;
+    }
+    switch (light->m_eLightType)
+    {
+    case eNEWLight_Spot:
+    case eNEWLight_Point:
+        if (light->m_fMaxDistance > maxDistance)
+        {
+            light->m_fMaxDistance = maxDistance;
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", unresolveLight__13cChunkResolveP12tLightRecord);
+#ifdef SKIP_ASM
+bool cChunkResolve::unresolveLight(tLightRecord* light)
+{
+    if (light->m_iFlags & 0x100)
+    {
+        return false;
+    }
+    switch (light->m_eLightType)
+    {
+    case eNEWLight_Spot:
+    case eNEWLight_Point:
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", func_003AACE0);
 
