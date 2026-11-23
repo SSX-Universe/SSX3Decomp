@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 815 | 5.40% |
+| Matching | 826 | 5.47% |
 | Partial | 19 | 0.13% |
-| Not started | 14,258 | 94.47% |
+| Not started | 14,247 | 94.40% |
 | **Total** | **15,092** | |
 
-Code matched: 46,984 of 3,317,856 bytes (1.42%).
+Code matched: 47,616 of 3,317,856 bytes (1.44%).
 
 ## Per-file summary
 
@@ -33,6 +33,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 13 | 0 | 61 | 74 |
 | `object/rollermodifier` | 9 | 0 | 3 | 12 |
 | `ai/ridermetrix` | 8 | 0 | 51 | 59 |
+| `be/beintplayer` | 8 | 0 | 48 | 56 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
 | `fe/fememcard` | 7 | 0 | 57 | 64 |
@@ -49,6 +50,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/screentint` | 3 | 0 | 2 | 5 |
 | `replay/frameptr` | 3 | 0 | 12 | 15 |
 | `scripter/scriptentity` | 3 | 0 | 4 | 7 |
+| `world/streamman` | 3 | 0 | 8 | 11 |
 | `ai/rider` | 2 | 0 | 112 | 114 |
 | `be/beintmission` | 2 | 0 | 50 | 52 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
@@ -5454,7 +5456,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintplayer`
 
-0 matching, 0 partial, 56 not started (56 total)
+8 matching, 0 partial, 48 not started (56 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENewPlayerInterface::setRiderCheatCharID(int, int)` | Matching | 99.38% | 64 |
+| `cBENewPlayerInterface::getPlayerID(int)` | Matching | 98.33% | 24 |
+| `cBENewPlayerInterface::getControllerMapping(int) const` | Matching | 93.12% | 64 |
+| `cBENewPlayerInterface::isMissionMan(int)` | Matching | 93.12% | 64 |
+| `cBENewPlayerInterface::setPlayerName(int, char const *)` | Matching | 92.14% | 56 |
+| `cBENewPlayerInterface::getRiderCharID(int) const` | Matching | 92.14% | 56 |
+| `cBENewPlayerInterface::getRiderCheatCharID(int) const` | Matching | 92.14% | 56 |
+| `cBENewPlayerInterface::getPlayerCharID(int) const` | Matching | 86.25% | 32 |
 
 ### `be/beintreward`
 
@@ -6772,7 +6785,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/streamman`
 
-0 matching, 0 partial, 11 not started (11 total)
+3 matching, 0 partial, 8 not started (11 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamMan::purge` | Matching | 100.00% | 80 |
+| `cStreamMan::cancelStreamRequest(unsigned int)` | Matching | 94.44% | 72 |
+| `cStreamMan::init(char const *, cWorldCache *)` | Matching | 92.50% | 64 |
 
 ### `world/world`
 

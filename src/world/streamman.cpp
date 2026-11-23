@@ -1,18 +1,53 @@
 #include "common.h"
+#include "world/streamman.h"
+#include <stdio.h>
 
 INCLUDE_ASM("world/streamman", cStreamMan_cStreamMan);
 
 INCLUDE_ASM("world/streamman", _$_10cStreamMan);
 
 INCLUDE_ASM("world/streamman", init__10cStreamManPCcP11cWorldCache);
+#ifdef SKIP_ASM
+bool cStreamMan::init(const char* fileName, cWorldCache* worldCache)
+{
+    mp_WorldCache = worldCache;
+    sprintf(m_filename, "|%s%s", fileName, ".ssb");
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/streamman", reset__10cStreamMan);
 
 INCLUDE_ASM("world/streamman", purge__10cStreamMan);
+#ifdef SKIP_ASM
+void cStreamMan::purge()
+{
+    STREAM_destroy(m_streamHandle);
+    if (m_streamBuffer)
+    {
+        delete[] m_streamBuffer;
+    }
+    if (m_pDecompressBuffer)
+    {
+        delete[] m_pDecompressBuffer;
+    }
+}
+#endif
 
 INCLUDE_ASM("world/streamman", addStreamRequest__10cStreamManUiUiUi);
 
 INCLUDE_ASM("world/streamman", cancelStreamRequest__10cStreamManUi);
+#ifdef SKIP_ASM
+void cStreamMan::cancelStreamRequest(unsigned int hull)
+{
+    if (m_bActive)
+    {
+        STREAM_cancelrequest(m_streamHandle, m_streamRequest);
+        m_bActive = false;
+        m_ActiveHull = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("world/streamman", setBandWidthLimit__10cStreamMani);
 

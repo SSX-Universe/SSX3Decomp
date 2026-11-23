@@ -829,7 +829,7 @@ input__15cVectorMenuItem = 0x002D06E8; //type:func
 // Named from the PSP map by method order (scripts/psp_align_names.py)
 Update__10cDangerMan = 0x001013A8; //type:func
 applyComputerRulesCustom__3cAIP9cComputer = 0x0012B698; //type:func
-getRiderCheatCharID__C21cBENewPlayerInterfacei = 0x00147398; //type:func
+getRiderCharID__C21cBENewPlayerInterfacei = 0x00147398; //type:func
 getMissionNameID__19cBEMissionInterfaceUi = 0x00153CD8; //type:func
 getNumberCompletedMissionsOnTrack__C19cBEMissionInterface13eBELocationID10eBEMedalID = 0x001542E0; //type:func
 getNumberCompletedMissionsOnPeakByChar__C19cBEMissionInterfacei13eBECharacters9eBEPeakID = 0x001544D0; //type:func
@@ -973,6 +973,9 @@ setInitialPointsTotal__12cRiderMetrixi = 0x00117520; //type:func
 cancelComboChainReset__12cRiderMetrix = 0x001176F8; //type:func
 delayComboChainReset__12cRiderMetrixf = 0x00117708; //type:func
 
+getRiderCheatCharID__C21cBENewPlayerInterfacei = 0x00147410; //type:func
+setPlayerName__21cBENewPlayerInterfaceiPCc = 0x00147138; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func
@@ -1066,13 +1069,13 @@ setNumberHumans__19cBENewRaceInterfacei = 0x00144AA8; //type:func
 cBENewRaceInterface_setNumberAI = 0x00144D98; //type:func
 setNumberMission__19cBENewRaceInterfacei = 0x00144AF8; //type:func
 cBENewRaceInterface_setGameMode = 0x00144DF0; //type:func
-cBENewPlayerInterface_isMissionMan = 0x001477E8; //type:func
+isMissionMan__21cBENewPlayerInterfacei = 0x001477E8; //type:func
 cBENewPlayerInterface_resetFromMissionMan = 0x00147898; //type:func
 cBENewRaceInterface_setGameEvent = 0x001451E8; //type:func
 cBENewPlayerInterface_cBENewPlayerInterface = 0x00145930; //type:func
 cBENewPlayerInterface_defaultCtrl = 0x00145BD8; //type:func
-cBENewPlayerInterface_getPlayerID = 0x00147798; //type:func
-cBENewPlayerInterface_getPlayerCharID = 0x00147488; //type:func
+getPlayerID__21cBENewPlayerInterfacei = 0x00147798; //type:func
+getPlayerCharID__C21cBENewPlayerInterfacei = 0x00147488; //type:func
 cBENewPlayerInterface_isPeakLocked = 0x00145F90; //type:func
 cBENewPlayerInterface_isPeakLocked1 = 0x00146008; //type:func
 cBEEconInterface_getTotalMoneyEarned = 0x001509C0; //type:func

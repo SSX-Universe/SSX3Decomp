@@ -1,4 +1,6 @@
 #include "common.h"
+#include "be/beintplayer.h"
+#include <string.h>
 
 INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_cBENewPlayerInterface);
 
@@ -54,7 +56,13 @@ INCLUDE_ASM("be/beintplayer", func_00146F40);
 
 INCLUDE_ASM("be/beintplayer", func_00146F88);
 
-INCLUDE_ASM("be/beintplayer", func_00147138);
+INCLUDE_ASM("be/beintplayer", setPlayerName__21cBENewPlayerInterfaceiPCc);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::setPlayerName(int player, const char* name)
+{
+    strncpy(cBELibrary::playerDB[player].strUserName, name, 12);
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", getPlayerName__C21cBENewPlayerInterfacei);
 
@@ -68,15 +76,41 @@ INCLUDE_ASM("be/beintplayer", func_00147318);
 
 INCLUDE_ASM("be/beintplayer", setRiderCharID__21cBENewPlayerInterfaceii);
 
-INCLUDE_ASM("be/beintplayer", getRiderCheatCharID__C21cBENewPlayerInterfacei);
+INCLUDE_ASM("be/beintplayer", getRiderCharID__C21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+int cBENewPlayerInterface::getRiderCharID(int rider) const
+{
+    int player = getPlayerID(rider);
+    return cBELibrary::playerDB[player].cCharacterID;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", setRiderCheatCharID__21cBENewPlayerInterfaceii);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::setRiderCheatCharID(int rider, int cheatCharID)
+{
+    cBELibrary::playerDB[getPlayerID(rider)].cCheatCharacterID = cheatCharID;
+}
+#endif
 
-INCLUDE_ASM("be/beintplayer", func_00147410);
+INCLUDE_ASM("be/beintplayer", getRiderCheatCharID__C21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+int cBENewPlayerInterface::getRiderCheatCharID(int rider) const
+{
+    int player = getPlayerID(rider);
+    return cBELibrary::playerDB[player].cCheatCharacterID;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_00147448);
 
-INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_getPlayerCharID);
+INCLUDE_ASM("be/beintplayer", getPlayerCharID__C21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+int cBENewPlayerInterface::getPlayerCharID(int player) const
+{
+    return cBELibrary::playerDB[player].cCharacterID;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_001474A8);
 
@@ -91,6 +125,12 @@ INCLUDE_ASM("be/beintplayer", func_00147580);
 INCLUDE_ASM("be/beintplayer", func_001475C0);
 
 INCLUDE_ASM("be/beintplayer", getControllerMapping__C21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+int cBENewPlayerInterface::getControllerMapping(int rider) const
+{
+    return cBELibrary::playerDB[getPlayerID(rider)].cControlMap;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_00147658);
 
@@ -102,11 +142,24 @@ INCLUDE_ASM("be/beintplayer", func_00147718);
 
 INCLUDE_ASM("be/beintplayer", func_00147758);
 
-INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_getPlayerID);
+INCLUDE_ASM("be/beintplayer", getPlayerID__21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+// Maps a rider to the player playing it.
+int cBENewPlayerInterface::getPlayerID(int rider)
+{
+    return cBELibrary::raceDB.playerID[rider];
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_001477B0);
 
-INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_isMissionMan);
+INCLUDE_ASM("be/beintplayer", isMissionMan__21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+bool cBENewPlayerInterface::isMissionMan(int rider)
+{
+    return cBELibrary::playerDB[getPlayerID(rider)].iIsMissionMan;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_00147828);
 

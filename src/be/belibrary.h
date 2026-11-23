@@ -73,9 +73,39 @@ struct tBESectionDB {
     /* 0x14 */ eBESectionType type;
 };
 
+// A race setup. The PS2 build has six riders (the PSP build four), so everything after the arrays is
+// 0x10 further on. Only the members used by decompiled code are declared.
+class cBERaceDB {
+public:
+    /* 0x00 */ int playerID[6];
+    /* 0x18 */ int riderID[6];
+    /* 0x30 */ int iNumberRiders;
+    /* 0x34 */ int iNumberHumans;
+    /* 0x38 */ int iNumberMissionRiders;
+    /* 0x3C */ int iNumberAI;
+    /* 0x40 */ int iLocationIdx;
+};
+
+// A player's settings. The PS2 record is much smaller than the PSP build's (0x3C): a 12-character name, and
+// one more flag bit in front of iIsMissionMan. Size 0x1C. Only the members used by decompiled code are
+// declared.
+class cBEPlayerDB {
+public:
+    /* 0x00 */ char strUserName[12];
+    /* 0x0C */ int iControllerID;
+    /* 0x10 */ unsigned int Unknown10 : 2;
+    /* 0x10 */ unsigned int iIsMissionMan : 1;
+    /* 0x11 */ char cCharacterID;
+    /* 0x12 */ char cCheatCharacterID;
+    /* 0x13 */ char cControlMap;
+    /* 0x14 */ char Unknown14[0x8];
+};
+
 // The back end's static game data tables. Only the tables used by decompiled code are declared.
 class cBELibrary {
 public:
+    static cBERaceDB raceDB;
+    static cBEPlayerDB playerDB[];
     static tBELocationDB locationDB[kMAX_LOCATIONS];
     static tBESectionDB sectionDB[60];
 };
