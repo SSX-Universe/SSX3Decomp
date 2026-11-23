@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 654 | 4.33% |
+| Matching | 699 | 4.63% |
 | Partial | 18 | 0.12% |
-| Not started | 14,420 | 95.55% |
+| Not started | 14,375 | 95.25% |
 | **Total** | **15,092** | |
 
-Code matched: 39,448 of 3,317,856 bytes (1.19%).
+Code matched: 42,504 of 3,317,856 bytes (1.28%).
 
 ## Per-file summary
 
@@ -25,6 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 113 | 6 | 54 | 173 |
+| `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 37 | 6 | 2 | 45 |
 | `ui/uistate` | 13 | 0 | 6 | 19 |
 | `wscript/wscriptman` | 13 | 0 | 61 | 74 |
@@ -6221,7 +6222,55 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/sndplayopts`
 
-0 matching, 0 partial, 45 not started (45 total)
+45 matching, 0 partial, 0 not started (45 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSndPlayOpts::OPTS_Current` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_GetStaticPos` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_GetVol` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_GetVolControl` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_GetPtr` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_GetViewport` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_GetVanish` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_GetRadius` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_GetExternalVol` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_GetMapToMaxVol` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_GetCloseOnEnd` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_GetTwoPlayerPan` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_GetTwoPlayerSide` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_Reset` | Matching | 100.00% | 504 |
+| `cSndPlayOpts::OPTS_ScaleVol(int)` | Matching | 100.00% | 352 |
+| `cSndPlayOpts::OPTS_DelayCount(int)` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_DelayTime(int)` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_DelayFeedback(int)` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_DelayLevel(int)` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_Viewport(int)` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_LowPassCutOffFrequency(int)` | Matching | 100.00% | 56 |
+| `cSndPlayOpts::OPTS_Ptr(void *)` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_VolControl(float *)` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_ExternalVol(bool)` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_MapToMaxVol(int)` | Matching | 100.00% | 24 |
+| `cSndPlayOpts::OPTS_Open` | Matching | 99.23% | 520 |
+| `cSndPlayOpts::OPTS_ScaleVol(float)` | Matching | 98.75% | 320 |
+| `cSndPlayOpts::OPTS_Vol(int)` | Matching | 97.37% | 152 |
+| `cSndPlayOpts::OPTS_SetDefault` | Matching | 95.00% | 80 |
+| `cSndPlayOpts::OPTS_GetCallback` | Matching | 93.75% | 64 |
+| `cSndPlayOpts::OPTS_LibDefault` | Matching | 91.67% | 48 |
+| `cSndPlayOpts::OPTS_Callback(void (cController::*)(cBankMonitorInstance *, float))` | Matching | 91.67% | 48 |
+| `cSndPlayOpts::OPTS_GetAzimuth` | Matching | 87.50% | 32 |
+| `cSndPlayOpts::OPTS_GetElevation` | Matching | 87.50% | 32 |
+| `cSndPlayOpts::OPTS_Key(signed char)` | Matching | 87.50% | 32 |
+| `cSndPlayOpts::OPTS_Velocity(signed char)` | Matching | 87.50% | 32 |
+| `cSndPlayOpts::OPTS_Bend(signed char)` | Matching | 87.50% | 32 |
+| `cSndPlayOpts::OPTS_PitchMult(unsigned short)` | Matching | 87.50% | 32 |
+| `cSndPlayOpts::OPTS_Azimuth(unsigned short)` | Matching | 87.50% | 32 |
+| `cSndPlayOpts::OPTS_Elevation(short)` | Matching | 87.50% | 32 |
+| `cSndPlayOpts::OPTS_StaticPos` | Matching | 87.50% | 32 |
+| `cSndPlayOpts::OPTS_GetPos` | Matching | 83.33% | 24 |
+| `cSndPlayOpts::OPTS_GetDelay` | Matching | 83.33% | 24 |
+| `cSndPlayOpts::OPTS_Close` | Matching | 83.33% | 24 |
+| `cSndPlayOpts::OPTS_Position(t4Vector const *)` | Matching | 83.33% | 24 |
 
 ### `sound/soundsys`
 

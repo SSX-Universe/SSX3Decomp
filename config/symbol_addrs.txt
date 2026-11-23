@@ -904,6 +904,12 @@ opencallback__FiiPv = 0x003E00D8; //type:func
 closecallback__FiiPv = 0x003E0118; //type:func
 readcallback__FiiPv = 0x003E0170; //type:func
 
+OPTS_GetCloseOnEnd__12cSndPlayOpts = 0x002B92F0; //type:func
+OPTS_GetTwoPlayerPan__12cSndPlayOpts = 0x002B9308; //type:func
+OPTS_GetTwoPlayerSide__12cSndPlayOpts = 0x002B9320; //type:func
+OPTS_Reset__12cSndPlayOpts = 0x002B93B8; //type:func
+OPTS_Open__12cSndPlayOpts = 0x002B95B0; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func
@@ -3187,7 +3193,7 @@ OPTS_GetViewport__12cSndPlayOpts = 0x002B9278; //type:func
 OPTS_GetVanish__12cSndPlayOpts = 0x002B9290; //type:func
 OPTS_GetRadius__12cSndPlayOpts = 0x002B92A8; //type:func
 OPTS_GetExternalVol__12cSndPlayOpts = 0x002B92C0; //type:func
-OPTS_GetCloseOnEnd__12cSndPlayOpts = 0x002B92D8; //type:func
+OPTS_GetMapToMaxVol__12cSndPlayOpts = 0x002B92D8; //type:func
 OPTS_LibDefault__12cSndPlayOpts = 0x002B9338; //type:func
 OPTS_SetDefault__12cSndPlayOpts = 0x002B9368; //type:func
 OPTS_Key__12cSndPlayOptsSc = 0x002B97D0; //type:func
@@ -3210,7 +3216,7 @@ OPTS_Ptr__12cSndPlayOptsPv = 0x002B9CB0; //type:func
 OPTS_VolControl__12cSndPlayOptsPf = 0x002B9CC8; //type:func
 OPTS_Callback__12cSndPlayOptsPM11cControllerFP11cControllerP20cBankMonitorInstancef_v = 0x002B9CE0; //type:func
 OPTS_ExternalVol__12cSndPlayOptsb = 0x002B9D10; //type:func
-OPTS_CloseOnEnd__12cSndPlayOptsb = 0x002B9D28; //type:func
+OPTS_MapToMaxVol__12cSndPlayOptsi = 0x002B9D28; //type:func
 ASYNCSYS_GetCurrOperationUserHandle__9cAsyncSys = 0x002B9E28; //type:func
 SFX_Bank__8cBankSysi = 0x002B9FB8; //type:func
 SFX_Patch__8cBankSysi = 0x002B9FD8; //type:func
