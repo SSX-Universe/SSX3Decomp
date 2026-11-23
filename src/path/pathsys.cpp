@@ -64,6 +64,24 @@ bool cPathSys::isStartpoint(tPathStartType type, int arg) const
 #endif
 
 INCLUDE_ASM("path/pathsys", getStartpoint__C8cPathSys14tPathStartTypei);
+#ifdef SKIP_ASM
+// Falls back to the first start point when there's no exact one.
+tPathStartpoint* cPathSys::getStartpoint(tPathStartType type, int arg) const
+{
+    for (int i = 0; i < NumStartpoints; i++)
+    {
+        if (Startpoints[i].Type == type && Startpoints[i].Arg == arg)
+        {
+            return &Startpoints[i];
+        }
+    }
+    if (NumStartpoints > 0)
+    {
+        return Startpoints;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", func_0026B648);
 

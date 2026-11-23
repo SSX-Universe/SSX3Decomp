@@ -66,8 +66,14 @@ enum eHUDFXID {
 // One heads-up display effect (trick name, points popup, ...). Size 0x9C.
 class cHUDFX {
 public:
+    bool isFree() const { return ID == kHFX_Null; }
+    void set(eHUDFXID id, const char* text, float decay, int data);
+    void set(eHUDFXID id, int value, float decay, int data);
+
     /* 0x00 */ eHUDFXID ID;
-    /* 0x04 */ char Unknown04[0x98];
+    /* 0x04 */ float MaxDecay;
+    /* 0x08 */ float CurDecay;
+    /* 0x0C */ char Unknown0C[0x90];
 };
 
 // A rider's running statistics. The PS2 build's BestTrick is 4 bytes smaller, so TotalPoints is at 0x9C (PSP
@@ -103,6 +109,9 @@ public:
     void resetTotals();
     void resetHUDfx();
     void removeHUDfx(eHUDFXID id);
+    int allocHUDfx(eHUDFXID id);
+    int addHUDfx(eHUDFXID id, const char* text, float decay, int data);
+    int addHUDfx(eHUDFXID id, int value, float decay, int data);
     void resetComboChain();
     void cancelComboChainReset();
     void delayComboChainReset(float delay);

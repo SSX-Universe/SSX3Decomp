@@ -11,12 +11,12 @@ Snapshot as of 2026-11-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 852 | 5.65% |
+| Matching | 859 | 5.69% |
 | Partial | 20 | 0.13% |
-| Not started | 14,220 | 94.22% |
+| Not started | 14,213 | 94.18% |
 | **Total** | **15,092** | |
 
-Code matched: 49,056 of 3,317,856 bytes (1.48%).
+Code matched: 50,016 of 3,317,856 bytes (1.51%).
 
 ## Per-file summary
 
@@ -31,8 +31,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnewrace` | 14 | 0 | 16 | 30 |
 | `wscript/wscriptman` | 13 | 1 | 60 | 74 |
 | `ui/uistate` | 13 | 0 | 6 | 19 |
+| `ai/ridermetrix` | 12 | 0 | 47 | 59 |
 | `object/rollermodifier` | 10 | 0 | 2 | 12 |
-| `ai/ridermetrix` | 8 | 0 | 51 | 59 |
 | `be/beintplayer` | 8 | 0 | 48 | 56 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
@@ -53,18 +53,19 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerman` | 3 | 0 | 14 | 17 |
 | `main/sectionman` | 3 | 0 | 28 | 31 |
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
+| `path/pathsys` | 3 | 0 | 25 | 28 |
 | `render/screentint` | 3 | 0 | 2 | 5 |
 | `replay/frameptr` | 3 | 0 | 12 | 15 |
 | `scripter/scriptentity` | 3 | 0 | 4 | 7 |
+| `sound/icepick/worldtriggermanager` | 3 | 0 | 33 | 36 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
 | `bx/dlmall` | 2 | 0 | 29 | 31 |
 | `fe/debugfe` | 2 | 0 | 51 | 53 |
 | `fe/festatetitle` | 2 | 0 | 5 | 7 |
-| `path/pathsys` | 2 | 0 | 26 | 28 |
 | `scripter/scsndmgr` | 2 | 0 | 6 | 8 |
-| `sound/icepick/worldtriggermanager` | 2 | 0 | 34 | 36 |
 | `util/objectinterface` | 2 | 0 | 9 | 11 |
+| `visualfx/cutscenetransitionman` | 2 | 0 | 6 | 8 |
 | `world/worldview` | 2 | 0 | 24 | 26 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
@@ -471,7 +472,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uipair` | 1 | 0 | 0 | 1 |
 | `ui/uithing` | 1 | 0 | 15 | 16 |
 | `visualfx/aivisualeffectsman` | 1 | 0 | 4 | 5 |
-| `visualfx/cutscenetransitionman` | 1 | 0 | 7 | 8 |
 | `visualfx/worldlightman` | 1 | 0 | 11 | 12 |
 | `worldpainter/worldpainterquery` | 1 | 0 | 110 | 111 |
 
@@ -5355,7 +5355,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridermetrix`
 
-8 matching, 0 partial, 51 not started (59 total)
+12 matching, 0 partial, 47 not started (59 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5364,6 +5364,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderMetrix::resetTotals` | Matching | 100.00% | 64 |
 | `cRiderMetrix::cancelComboChainReset` | Matching | 100.00% | 16 |
 | `cRiderMetrix::delayComboChainReset(float)` | Matching | 100.00% | 16 |
+| `cRiderMetrix::removeHUDfx(eHUDFXID)` | Matching | 100.00% | 120 |
+| `cRiderMetrix::addHUDfx(eHUDFXID, char const *, float, int)` | Matching | 97.50% | 160 |
+| `cRiderMetrix::addHUDfx(eHUDFXID, int, float, int)` | Matching | 97.50% | 160 |
+| `cRiderMetrix::allocHUDfx(eHUDFXID)` | Matching | 97.22% | 144 |
 | `cRiderMetrix::cRiderMetrix(void)` | Matching | 94.44% | 72 |
 | `cRiderMetrix::resetComboChain` | Matching | 93.75% | 64 |
 | `cRiderMetrix::setInitialPointsTotal(int)` | Matching | 87.50% | 32 |
@@ -6075,11 +6079,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/pathsys`
 
-2 matching, 0 partial, 26 not started (28 total)
+3 matching, 0 partial, 25 not started (28 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0026ADA0()` | Matching | 100.00% | 8 |
+| `cPathSys::getStartpoint(tPathStartType, int) const` | Matching | 96.15% | 104 |
 | `cPathSys::isStartpoint(tPathStartType, int) const` | Matching | 94.44% | 72 |
 
 ### `render/beziercache`
@@ -6358,10 +6363,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/icepick/worldtriggermanager`
 
-2 matching, 0 partial, 34 not started (36 total)
+3 matching, 0 partial, 33 not started (36 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cWorldTriggerManager::StopAllTriggers` | Matching | 100.00% | 112 |
 | `cWorldTriggerManager::ResetStates` | Matching | 100.00% | 24 |
 | `cWorldTriggerManager::Reset` | Matching | 91.67% | 48 |
 
@@ -6782,10 +6788,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/cutscenetransitionman`
 
-1 matching, 0 partial, 7 not started (8 total)
+2 matching, 0 partial, 6 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cCutSceneTransitionMan::EndCutScene(float)` | Matching | 97.50% | 160 |
 | `cCutSceneTransitionMan::Pause(bool)` | Matching | 94.44% | 72 |
 
 ### `visualfx/fxloader`

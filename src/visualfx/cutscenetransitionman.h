@@ -16,6 +16,7 @@ public:
     };
 
     void Pause(bool pause);
+    void EndCutScene(float time);
 
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ eCurrentState mCurrentState;

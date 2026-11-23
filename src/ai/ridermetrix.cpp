@@ -114,12 +114,85 @@ INCLUDE_ASM("ai/ridermetrix", func_00117948);
 INCLUDE_ASM("ai/ridermetrix", func_00117990);
 
 INCLUDE_ASM("ai/ridermetrix", removeHUDfx__12cRiderMetrix8eHUDFXID);
+#ifdef SKIP_ASM
+// Effects below kHFX_UniqueFXNum have their own slot; the others share the slots after it.
+void cRiderMetrix::removeHUDfx(eHUDFXID id)
+{
+    if (HUDfx)
+    {
+        if (id < kHFX_UniqueFXNum)
+        {
+            HUDfx[id].ID = kHFX_Null;
+        }
+        else
+        {
+            for (int i = kHFX_UniqueFXNum + 1; i < NumHUDfx; i++)
+            {
+                if (HUDfx[i].ID == id)
+                {
+                    HUDfx[i].ID = kHFX_Null;
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", allocHUDfx__12cRiderMetrix8eHUDFXID);
+#ifdef SKIP_ASM
+// A shared effect takes a free slot, or else the one closest to fading out.
+int cRiderMetrix::allocHUDfx(eHUDFXID id)
+{
+    if (id < kHFX_UniqueFXNum)
+    {
+        return id;
+    }
+    int best = -1;
+    float bestDecay = 1.0f;
+    for (int i = kHFX_UniqueFXNum + 1; i < NumHUDfx; i++)
+    {
+        if (HUDfx[i].isFree())
+        {
+            return i;
+        }
+        float decay = HUDfx[i].CurDecay / HUDfx[i].MaxDecay;
+        if (decay < bestDecay)
+        {
+            bestDecay = decay;
+            best = i;
+        }
+    }
+    return best;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", addHUDfx__12cRiderMetrix8eHUDFXIDPCcfi);
+#ifdef SKIP_ASM
+int cRiderMetrix::addHUDfx(eHUDFXID id, const char* text, float decay, int data)
+{
+    if (!HUDfx)
+    {
+        return -1;
+    }
+    int slot = allocHUDfx(id);
+    HUDfx[slot].set(id, text, decay, data);
+    return slot;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", addHUDfx__12cRiderMetrix8eHUDFXIDifi);
+#ifdef SKIP_ASM
+int cRiderMetrix::addHUDfx(eHUDFXID id, int value, float decay, int data)
+{
+    if (!HUDfx)
+    {
+        return -1;
+    }
+    int slot = allocHUDfx(id);
+    HUDfx[slot].set(id, value, decay, data);
+    return slot;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", func_00117C28);
 

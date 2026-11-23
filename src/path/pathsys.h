@@ -21,6 +21,7 @@ struct tPathStartpoint {
 // dummy and debug data first). Only the members used by decompiled code are declared.
 class cPathSys {
 public:
+    tPathStartpoint* getStartpoint(tPathStartType type, int arg) const;
     bool isStartpoint(tPathStartType type, int arg) const;
 
     /* 0x0 */ int NumStartpoints;

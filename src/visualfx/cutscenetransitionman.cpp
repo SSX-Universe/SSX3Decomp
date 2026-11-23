@@ -6,6 +6,31 @@ INCLUDE_ASM("visualfx/cutscenetransitionman", __22cCutSceneTransitionMani);
 INCLUDE_ASM("visualfx/cutscenetransitionman", StartCutScene__22cCutSceneTransitionManf);
 
 INCLUDE_ASM("visualfx/cutscenetransitionman", EndCutScene__22cCutSceneTransitionManf);
+#ifdef SKIP_ASM
+// Starts the transition back to the regular TV format over the given time, continuing from wherever a
+// transition already in progress has got to.
+void cCutSceneTransitionMan::EndCutScene(float time)
+{
+    switch (mCurrentState)
+    {
+    case kRegularMode:
+        return;
+    case kCutSceneMode:
+        mfLengthOfTime = time;
+        mfCurrentTime = 0.0f;
+        break;
+    case kTransitionToRegularMode:
+        mfCurrentTime = mfCurrentTime / mfLengthOfTime * time;
+        mfLengthOfTime = time;
+        break;
+    case kTransitionToCutSceneMode:
+        mfCurrentTime = (1.0f - mfCurrentTime / mfLengthOfTime) * time;
+        mfLengthOfTime = time;
+        break;
+    }
+    mCurrentState = kTransitionToRegularMode;
+}
+#endif
 
 INCLUDE_ASM("visualfx/cutscenetransitionman", ForceToRegularMode__22cCutSceneTransitionMan);
 

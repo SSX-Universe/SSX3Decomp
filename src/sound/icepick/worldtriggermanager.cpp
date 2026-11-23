@@ -36,6 +36,19 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B5C68);
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B5D78);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", StopAllTriggers__20cWorldTriggerManager);
+#ifdef SKIP_ASM
+void cWorldTriggerManager::StopAllTriggers()
+{
+    for (int i = 0; i < 40; i++)
+    {
+        if (m_aWorldTriggerInstances[i].InUse() == true)
+        {
+            m_aWorldTriggerInstances[i].SetInUse(false);
+            m_aWorldTriggerInstances[i].Stop();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B5ED8);
 
