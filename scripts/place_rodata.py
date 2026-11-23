@@ -41,7 +41,7 @@ def main():
         for line in open(p, encoding="utf-8", errors="replace"):
             if line.startswith(".section"):
                 in_rodata = ".rodata" in line
-            m = re.match(r"glabel (\S+)", line)
+            m = re.match(r"(?:glabel|dlabel|jlabel) (\S+)", line)
             if m and in_rodata and addr(m.group(1)):
                 migrated.append((addr(m.group(1)), m.group(1), func))
     migrated.sort()

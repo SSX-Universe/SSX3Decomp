@@ -3,6 +3,16 @@
     .type \label, @function
     \label:
 .endm
+# A symbol inside a function (an alternate entry point) and a jump-table case target: global, so other
+# objects can reference them, but not typed as functions.
+.macro alabel label
+    .global \label
+    \label:
+.endm
+.macro jlabel label
+    .global \label
+    \label:
+.endm
 .macro dlabel label
     .global \label
     \label:

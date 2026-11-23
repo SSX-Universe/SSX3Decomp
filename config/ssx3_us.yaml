@@ -35,6 +35,12 @@ options:
   auto_link_sections: [".data", ".rodata", ".bss"]
 
   subalign: 4
+  # Only real functions get glabel (which types the symbol @function); splat's EEGCC default uses glabel
+  # for data and jump-table labels too, which made them count as functions in objdiff and MATCHING.md.
+  asm_function_macro: glabel
+  asm_function_alt_macro: alabel
+  asm_jtbl_label_macro: jlabel
+  asm_data_macro: dlabel
 
 segments:
   - name: elf_header

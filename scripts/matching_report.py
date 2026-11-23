@@ -8,6 +8,7 @@ yet) or Not Started (still a raw INCLUDE_ASM stub).
 """
 
 import json
+import re
 import os
 import subprocess
 import sys
@@ -77,10 +78,24 @@ def diff_unit(target_path, base_path, tmp_path):
     return data
 
 
+NOT_A_FUNCTION = re.compile(r"^(D_[0-9A-F]{8}|jtbl_[0-9A-F]{8}|lit_|\.?L[0-9A-F]{8}$)")
+TEXT_SIZE = 0x0042E020 - 0x00100000      # .text of SLUS_207.72
+
+
+def check_totals(results):
+    """Fail loudly if the report counts more function bytes than the game has code."""
+    total = sum(r[3] for r in results)
+    if total > TEXT_SIZE:
+        sys.exit(f"matching_report: {total:#x} bytes of functions, but .text is only {TEXT_SIZE:#x} bytes; "
+                 "data or jump-table labels are being counted as functions")
+
+
 def collect_functions(units):
     tmp_path = ROOT / "_matching_report_diff.tmp.json"
     results = []  # (unit, name, demangled, size, match_percent)
     for i, u in enumerate(units):
+        if u["name"].startswith("data/"):      # data-only splits have no code
+            continue
         target_path = u.get("target_path")
         if not target_path or not (ROOT / target_path).exists():
             continue
@@ -101,6 +116,10 @@ def collect_functions(units):
                 continue
             name = sym.get("name")
             if not name or name.endswith(".NON_MATCHING"):
+                continue
+            # Data and jump-table labels aren't functions even if an older split typed them @function
+            # (splat's EEGCC default wrote every label with glabel; see config/ssx3_us.yaml).
+            if NOT_A_FUNCTION.match(name):
                 continue
             other = right.get(name) if base_path else None
             if other is None:
@@ -317,6 +336,7 @@ def main():
 
     units = load_units()
     final = collect_functions(units)
+    check_totals(final)
     write_markdown(final, snapshot_date)
     write_graphic(final, snapshot_date)
 

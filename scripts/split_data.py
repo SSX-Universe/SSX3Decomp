@@ -42,7 +42,7 @@ def labels(path):
     """Sorted VRAM addresses where a data label starts."""
     out, pending = [], False
     for line in open(path, encoding="utf-8", errors="replace"):
-        if re.match(r"\s*(glabel|dlabel) ", line):
+        if re.match(r"\s*(glabel|dlabel|jlabel) ", line):
             pending = True
             continue
         if pending:
