@@ -1,8 +1,19 @@
 #include "common.h"
+#include "ai/riderhandler.h"
 
 INCLUDE_ASM("ai/riderhandler", __13cRiderHandler);
 
 INCLUDE_ASM("ai/riderhandler", _setMotionState__13cRiderHandler12eMotionState);
+#ifdef SKIP_ASM
+// Leaving the old state is told the new one, entering the new state is told the old one.
+void cRiderHandler::_setMotionState(eMotionState state)
+{
+    loseMotionState(state);
+    eMotionState previous = MotionState;
+    MotionState = state;
+    gainMotionState(previous);
+}
+#endif
 
 INCLUDE_ASM("ai/riderhandler", loseMotionState__13cRiderHandler12eMotionState);
 

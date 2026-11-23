@@ -11,12 +11,12 @@ Snapshot as of 2026-11-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 841 | 5.57% |
+| Matching | 844 | 5.59% |
 | Partial | 19 | 0.13% |
-| Not started | 14,232 | 94.30% |
+| Not started | 14,229 | 94.28% |
 | **Total** | **15,092** | |
 
-Code matched: 48,408 of 3,317,856 bytes (1.46%).
+Code matched: 48,624 of 3,317,856 bytes (1.47%).
 
 ## Per-file summary
 
@@ -446,11 +446,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ai` | 1 | 0 | 59 | 60 |
 | `ai/computer` | 1 | 0 | 74 | 75 |
 | `ai/rideranim` | 1 | 0 | 2 | 3 |
+| `ai/riderhandler` | 1 | 0 | 3 | 4 |
 | `animation/gameanimmap` | 1 | 0 | 0 | 1 |
 | `be/be` | 1 | 0 | 9 | 10 |
 | `bx/appman` | 1 | 0 | 8 | 9 |
 | `bx/bigfile` | 1 | 0 | 4 | 5 |
 | `bx/dlmall` | 1 | 0 | 30 | 31 |
+| `camera/camera` | 1 | 0 | 22 | 23 |
 | `camera/cameraalgolist` | 1 | 0 | 0 | 1 |
 | `dirtysock/tags` | 1 | 0 | 39 | 40 |
 | `fe/felocale` | 1 | 0 | 7 | 8 |
@@ -460,6 +462,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `movie/movieplayer` | 1 | 0 | 29 | 30 |
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
+| `replay/replay` | 1 | 0 | 0 | 1 |
 | `scripter/ssxscriptengine` | 1 | 0 | 139 | 140 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
 | `sound/ssxAudio` | 1 | 0 | 82 | 83 |
@@ -5340,7 +5343,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/riderhandler`
 
-0 matching, 0 partial, 4 not started (4 total)
+1 matching, 0 partial, 3 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRiderHandler::_setMotionState(eMotionState)` | Matching | 100.00% | 64 |
 
 ### `ai/ridermetrix`
 
@@ -5562,7 +5569,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/camera`
 
-0 matching, 0 partial, 23 not started (23 total)
+1 matching, 0 partial, 22 not started (23 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCamera::setCurrentController(eCamControllerType)` | Matching | 95.45% | 88 |
 
 ### `camera/cameraalgolist`
 
@@ -6210,7 +6221,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replay`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cReplay::startRace` | Matching | 93.75% | 64 |
 
 ### `replay/replaycache`
 

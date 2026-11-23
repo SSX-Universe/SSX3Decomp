@@ -1,4 +1,5 @@
 #include "common.h"
+#include "camera/camera.h"
 
 INCLUDE_ASM("camera/camera", __13cSimpleCamera);
 
@@ -27,6 +28,23 @@ INCLUDE_ASM("camera/camera", cCamera_init);
 INCLUDE_ASM("camera/camera", update__7cCamera);
 
 INCLUDE_ASM("camera/camera", setCurrentController__7cCamera18eCamControllerType);
+#ifdef SKIP_ASM
+void cCamera::setCurrentController(eCamControllerType type)
+{
+    switch (type)
+    {
+    case CAMERA_CONTROLLER_MANUAL:
+        Controller = (cCameraController*)ManualController;
+        break;
+    case CAMERA_CONTROLLER_CHASE:
+        Controller = (cCameraController*)ChaseController;
+        break;
+    case CAMERA_CONTROLLER_SCRIPT:
+        Controller = (cCameraController*)ScriptController;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/camera", func_0015E030);
 
