@@ -13,12 +13,12 @@
   <rect width="640" height="458" rx="10" class="bg"/>
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
   <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated 2026-11-23</text>
-  <text x="24" y="84" class="label">Code</text>
+  <text x="24" y="84" class="label">Total matching</text>
   <text x="616" y="84" class="pct" text-anchor="end">1.18%</text>
   <rect x="24" y="94" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="94" width="7.0" height="18" rx="4" class="done"/>
   <rect x="31.0" y="94" width="1.0" height="18" class="partial"/>
-  <text x="24" y="130" class="detail">39,080 of 3,317,856 bytes matched</text>
+  <text x="24" y="130" class="detail">39,080 of 3,317,856 bytes of code matched</text>
   <text x="24" y="158" class="label">Functions</text>
   <text x="616" y="158" class="pct" text-anchor="end">4.21%</text>
   <rect x="24" y="168" width="592" height="18" rx="4" class="track"/>
