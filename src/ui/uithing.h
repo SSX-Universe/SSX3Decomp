@@ -4,12 +4,14 @@
 #include "common.h"
 
 class cUIRenderContext;
+struct tUIBaseObject;
 
 class cUIThing {
 public:
     void render2D(float, float);
     void render3D(cUIRenderContext *);
     void updateLocale();
+    void setUIData(tUIBaseObject* data);
     cUIThing* getObjectByHashName(unsigned int hashName);
 
     // The PSP build has mHashName at 0x3C.

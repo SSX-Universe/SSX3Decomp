@@ -282,6 +282,18 @@ INCLUDE_ASM("wscript/wscriptman", func_0030BEE8);
 INCLUDE_ASM("wscript/wscriptman", func_0030BFC0);
 
 INCLUDE_ASM("wscript/wscriptman", init__12cCollectPool);
+#ifdef SKIP_ASM
+void cCollectPool::init()
+{
+    PoolId = 0xFFFFFFFF;
+    Size = 0;
+    NumInstIds = 0;
+    for (int i = 63; i >= 0; i--)
+    {
+        InstIds[i] = tResourceID::Invalid();
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", func_0030C3E0);
 

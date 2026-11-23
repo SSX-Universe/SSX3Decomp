@@ -154,3 +154,10 @@ If one of them is solved, the same fix probably applies to the others.
 The only difference: retail keeps the address of the vtable slot's function pointer (`vtbl + 0x44`) across
 the branch and loads it with offset 0, while ours keeps the slot start (`+ 0x40`) and loads with offset 4.
 Tried: the colour in a local reference (much worse), non-const colour globals (no change).
+
+## wscript/wscriptman: init__12cCollectPool (77%)
+
+Sets PoolId to 0xFFFFFFFF, clears Size and NumInstIds, then fills InstIds[64] with tResourceID::Invalid(),
+counting down from the last entry. Retail builds the fill value with `lui/ori` (an unsigned 0xFFFFFFFF, like
+PoolId) before the loop; ours gets `addiu -1`. Tried: assigning `m_ID = 0xFFFFFFFF` directly or through a
+setter (81%), and Invalid() with an initializer (77%).

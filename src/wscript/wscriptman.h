@@ -4,6 +4,29 @@
 #include "common.h"
 
 class cWScriptProcess;
+
+// An instance reference: section in the low byte, index above it; -1 when invalid.
+struct tResourceID {
+    static tResourceID Invalid()
+    {
+        tResourceID id;
+        id.m_ID = 0xFFFFFFFF;
+        return id;
+    }
+
+    unsigned int m_ID;
+};
+
+// A pool of collectibles (instance IDs). Size 0x10C.
+class cCollectPool {
+public:
+    void init();
+
+    /* 0x000 */ unsigned int PoolId;
+    /* 0x004 */ int Size;
+    /* 0x008 */ int NumInstIds;
+    /* 0x00C */ tResourceID InstIds[64];
+};
 class cWScriptMission;
 
 // Singly linked list of script processes, chained through cWScriptProcess::Next. Size 0x4.

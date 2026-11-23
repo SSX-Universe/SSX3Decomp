@@ -11,12 +11,12 @@ Snapshot as of 2026-11-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 844 | 5.59% |
-| Partial | 19 | 0.13% |
-| Not started | 14,229 | 94.28% |
+| Matching | 848 | 5.62% |
+| Partial | 20 | 0.13% |
+| Not started | 14,224 | 94.25% |
 | **Total** | **15,092** | |
 
-Code matched: 48,624 of 3,317,856 bytes (1.47%).
+Code matched: 48,920 of 3,317,856 bytes (1.47%).
 
 ## Per-file summary
 
@@ -29,8 +29,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 37 | 6 | 2 | 45 |
 | `be/beintnewrace` | 14 | 0 | 16 | 30 |
+| `wscript/wscriptman` | 13 | 1 | 60 | 74 |
 | `ui/uistate` | 13 | 0 | 6 | 19 |
-| `wscript/wscriptman` | 13 | 0 | 61 | 74 |
 | `object/rollermodifier` | 10 | 0 | 2 | 12 |
 | `ai/ridermetrix` | 8 | 0 | 51 | 59 |
 | `be/beintplayer` | 8 | 0 | 48 | 56 |
@@ -54,6 +54,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/screentint` | 3 | 0 | 2 | 5 |
 | `replay/frameptr` | 3 | 0 | 12 | 15 |
 | `scripter/scriptentity` | 3 | 0 | 4 | 7 |
+| `ui/uimenu` | 3 | 0 | 11 | 14 |
 | `ai/rider` | 2 | 0 | 112 | 114 |
 | `be/beintmission` | 2 | 0 | 50 | 52 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
@@ -470,6 +471,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uithing` | 1 | 0 | 15 | 16 |
 | `visualfx/aivisualeffectsman` | 1 | 0 | 4 | 5 |
 | `visualfx/cutscenetransitionman` | 1 | 0 | 7 | 8 |
+| `visualfx/worldlightman` | 1 | 0 | 11 | 12 |
 | `worldpainter/worldpainterquery` | 1 | 0 | 110 | 111 |
 
 ## Full per-file breakdown
@@ -6477,7 +6479,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uimenu`
 
-0 matching, 0 partial, 14 not started (14 total)
+3 matching, 0 partial, 11 not started (14 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIMenu::setUIData(tUIBaseObject *)` | Matching | 100.00% | 64 |
+| `cUIMenu::setInputMap(char)` | Matching | 100.00% | 80 |
+| `cUIMenu::setScrollableMenu(unsigned char)` | Matching | 94.44% | 72 |
 
 ### `ui/uipair`
 
@@ -6802,7 +6810,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/worldlightman`
 
-0 matching, 0 partial, 12 not started (12 total)
+1 matching, 0 partial, 11 not started (12 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldLightMan::purgeLightCache` | Matching | 95.00% | 80 |
 
 ### `world/chunkresolve`
 
@@ -6882,7 +6894,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptman`
 
-13 matching, 0 partial, 61 not started (74 total)
+13 matching, 1 partial, 60 not started (74 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6899,6 +6911,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cProcessList::findProcess(char const *) const` | Matching | 92.86% | 56 |
 | `cProcessList::findMission(char const *) const` | Matching | 92.86% | 56 |
 | `cProcessList::removeHead` | Matching | 87.50% | 32 |
+| `cCollectPool::init` | Partial | 77.30% | 80 |
 
 ### `wscript/wscriptmission`
 

@@ -1,10 +1,39 @@
 #include "common.h"
+#include "ui/uimenu.h"
 
 INCLUDE_ASM("ui/uimenu", setFocus__7cUIMenub);
 
 INCLUDE_ASM("ui/uimenu", setUIData__7cUIMenuP13tUIBaseObject);
+#ifdef SKIP_ASM
+void cUIMenu::setUIData(tUIBaseObject* data)
+{
+    cUIThing::setUIData(data);
+    mScrollItemNum = mScrollItemNumVisible = mList.size();
+    setInputMap(0);
+}
+#endif
 
 INCLUDE_ASM("ui/uimenu", setInputMap__7cUIMenuc);
+#ifdef SKIP_ASM
+// Map 0 is up/down, any other map uses the other four directions.
+void cUIMenu::setInputMap(char map)
+{
+    if (map == 0)
+    {
+        mInputMap[0] = 0;
+        mInputMap[1] = 1;
+        mInputMap[2] = 2;
+        mInputMap[3] = 3;
+    }
+    else
+    {
+        mInputMap[0] = 4;
+        mInputMap[1] = 5;
+        mInputMap[2] = 6;
+        mInputMap[3] = 7;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uimenu", getNext__7cUIMenu);
 
@@ -19,6 +48,16 @@ INCLUDE_ASM("ui/uimenu", onInput__7cUIMenuPC8cUIInput);
 INCLUDE_ASM("ui/uimenu", render2D__7cUIMenuff);
 
 INCLUDE_ASM("ui/uimenu", setScrollableMenu__7cUIMenuUc);
+#ifdef SKIP_ASM
+void cUIMenu::setScrollableMenu(unsigned char numItems)
+{
+    mScrollItemCurrent = 0;
+    mScrollItemNum = numItems;
+    mScrollMenu = true;
+    mScrollItemNumVisible = mList.size();
+    mScrollItemOffset = 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uimenu", func_0039B7A8);
 

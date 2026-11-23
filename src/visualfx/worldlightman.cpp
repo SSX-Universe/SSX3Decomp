@@ -1,4 +1,5 @@
 #include "common.h"
+#include "visualfx/worldlightman.h"
 
 INCLUDE_ASM("visualfx/worldlightman", __14cWorldLightManP7cBXNash);
 
@@ -7,6 +8,15 @@ INCLUDE_ASM("visualfx/worldlightman", _$_14cWorldLightMan);
 INCLUDE_ASM("visualfx/worldlightman", cWorldLightMan_initLightCache);
 
 INCLUDE_ASM("visualfx/worldlightman", purgeLightCache__14cWorldLightMan);
+#ifdef SKIP_ASM
+void cWorldLightMan::purgeLightCache()
+{
+    for (unsigned int i = 0; i < 8; i++)
+    {
+        delete OverlapNodeList[i].pOverlapList;
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/worldlightman", func_002F5400);
 
