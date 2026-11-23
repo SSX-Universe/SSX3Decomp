@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 807 | 5.35% |
+| Matching | 815 | 5.40% |
 | Partial | 19 | 0.13% |
-| Not started | 14,266 | 94.53% |
+| Not started | 14,258 | 94.47% |
 | **Total** | **15,092** | |
 
-Code matched: 46,568 of 3,317,856 bytes (1.40%).
+Code matched: 46,984 of 3,317,856 bytes (1.42%).
 
 ## Per-file summary
 
@@ -32,6 +32,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 13 | 0 | 6 | 19 |
 | `wscript/wscriptman` | 13 | 0 | 61 | 74 |
 | `object/rollermodifier` | 9 | 0 | 3 | 12 |
+| `ai/ridermetrix` | 8 | 0 | 51 | 59 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
 | `fe/fememcard` | 7 | 0 | 57 | 64 |
@@ -5338,7 +5339,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridermetrix`
 
-0 matching, 0 partial, 59 not started (59 total)
+8 matching, 0 partial, 51 not started (59 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRiderMetrix::~cRiderMetrix(void)` | Matching | 100.00% | 80 |
+| `cRiderMetrix::resetHUDfx` | Matching | 100.00% | 72 |
+| `cRiderMetrix::resetTotals` | Matching | 100.00% | 64 |
+| `cRiderMetrix::cancelComboChainReset` | Matching | 100.00% | 16 |
+| `cRiderMetrix::delayComboChainReset(float)` | Matching | 100.00% | 16 |
+| `cRiderMetrix::cRiderMetrix(void)` | Matching | 94.44% | 72 |
+| `cRiderMetrix::resetComboChain` | Matching | 93.75% | 64 |
+| `cRiderMetrix::setInitialPointsTotal(int)` | Matching | 87.50% | 32 |
 
 ### `animation/animdatabase`
 

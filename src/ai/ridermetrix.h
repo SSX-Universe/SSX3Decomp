@@ -1,1 +1,120 @@
-//Known file in project
+#ifndef AI_RIDERMETRIX_H
+#define AI_RIDERMETRIX_H
+
+#include "common.h"
+
+class cRider;
+
+extern "C" void MEM_fill(void* dest, int value, int size);
+
+enum eHUDFXID {
+    kHFX_TrickName = 0,
+    kHFX_PotentialPoints = 1,
+    kHFX_PotentialBonusPoints = 2,
+    kHFX_PotentialComboPoints = 3,
+    kHFX_TrickMultiplier = 4,
+    kHFX_PotentialPower = 5,
+    kHFX_CurrentPower = 6,
+    kHFX_TotalPoints = 7,
+    kHFX_BuildUber = 8,
+    kHFX_UberState = 9,
+    kHFX_AirUber = 10,
+    kHFX_WipeoutRecover = 11,
+    kHFX_StyleMeter = 12,
+    kHFX_StylePointer = 13,
+    kHFX_StyleLabel = 14,
+    kHFX_StyleMultiplier = 15,
+    kHFX_StyleZoneR = 16,
+    kHFX_StyleZoneUR = 17,
+    kHFX_StyleZoneU = 18,
+    kHFX_StyleZoneUL = 19,
+    kHFX_StyleZoneL = 20,
+    kHFX_StyleZoneDL = 21,
+    kHFX_StyleZoneD = 22,
+    kHFX_StyleZoneDR = 23,
+    kHFX_CashOrPointsAdded = 24,
+    kHFX_TotalCash = 25,
+    kHFX_MissionStart = 26,
+    kHFX_MissionSuccess = 27,
+    kHFX_EarnAirTimePoints = 28,
+    kHFX_EarnLongRailPoints = 29,
+    kHFX_EarnLongPressPoints = 30,
+    kHFX_EarnLongHandplantPoints = 31,
+    kHFX_EarnLongGrabPoints = 32,
+    kHFX_EarnWipeoutRecover = 33,
+    kHFX_UniqueFXNum = 34,
+    kHFX_EarnPoints = 35,
+    kHFX_EarnRepeatPoints = 36,
+    kHFX_LosePoints = 37,
+    kHFX_EarnComboPoints = 38,
+    kHFX_LoseComboBonusPoints = 39,
+    kHFX_LoseBonusPoints = 40,
+    kHFX_CheckpointTime = 41,
+    kHFX_SplitTime = 42,
+    kHFX_SplitPoints = 43,
+    kHFX_Frag = 44,
+    kHFX_Death = 45,
+    kHFX_EarnBonusCash = 46,
+    kHFX_EarnTrickPointCash = 47,
+    kHFX_EarnComboCash = 48,
+    kHFX_EarnCollectible = 49,
+    kHFX_EarnMonsterTrick = 50,
+    kHFX_WrongWay = 51,
+    kHFX_Null = 52,
+};
+
+// One heads-up display effect (trick name, points popup, ...). Size 0x9C.
+class cHUDFX {
+public:
+    /* 0x00 */ eHUDFXID ID;
+    /* 0x04 */ char Unknown04[0x98];
+};
+
+// A rider's running statistics. The PS2 build's BestTrick is 4 bytes smaller, so TotalPoints is at 0x9C (PSP
+// 0xA0). Size 0xAC. Only the members used by decompiled code are declared.
+struct tRiderStats {
+    /* 0x00 */ char Unknown00[0x90];
+    /* 0x90 */ int BestTrickPoints;
+    /* 0x94 */ char Unknown94[0x8]; // BestTrick
+    /* 0x9C */ int TotalPoints;
+    /* 0xA0 */ char UnknownA0[0xC];
+};
+
+// The scoring state of a rider's current trick and combo. The PS2 layout differs from the PSP build (combo
+// fields 8 bytes further on, Totals 0x20 earlier). Size 0x1AC. Only the members used by decompiled code are
+// declared.
+class cRiderMetrixState {
+public:
+    /* 0x000 */ char Unknown000[0x9C];
+    /* 0x09C */ int NumCombos;
+    /* 0x0A0 */ int ComboPoints;
+    /* 0x0A4 */ float ComboResetDelay;
+    /* 0x0A8 */ char Unknown0A8[0x54];
+    /* 0x0FC */ tRiderStats Totals;
+    /* 0x1A8 */ float CurAvgSpeedCPS;
+};
+
+// Scores a rider's tricks and drives the trick HUD. Members 0x24 lower than the PSP build.
+class cRiderMetrix : public cRiderMetrixState {
+public:
+    cRiderMetrix();
+    ~cRiderMetrix();
+    void reset();
+    void resetTotals();
+    void resetHUDfx();
+    void removeHUDfx(eHUDFXID id);
+    void resetComboChain();
+    void cancelComboChainReset();
+    void delayComboChainReset(float delay);
+    void setInitialPointsTotal(int total);
+
+    /* 0x1AC */ cRider* Rider;
+    /* 0x1B0 */ cHUDFX* HUDfx;
+    /* 0x1B4 */ int NumHUDfx;
+    /* 0x1B8 */ unsigned int ActiveFXListCache[2];
+    /* 0x1C0 */ bool IsActiveFXListCacheInvalid;
+    /* 0x1C4 */ float mPointsMultiplier;
+    /* 0x1C8 */ int mPointsTotalInitial;
+};
+
+#endif /* AI_RIDERMETRIX_H */

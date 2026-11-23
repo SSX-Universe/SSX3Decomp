@@ -968,6 +968,11 @@ getScreenTintOffsetB__C12cGraphicsMan19eRenderStateQueryId = 0x00394290; //type:
 
 SetEntityComm__19cScriptPlayerEntityP16cInSeqCommEntity = 0x00274240; //type:func
 
+_$_12cRiderMetrix = 0x00117290; //type:func
+setInitialPointsTotal__12cRiderMetrixi = 0x00117520; //type:func
+cancelComboChainReset__12cRiderMetrix = 0x001176F8; //type:func
+delayComboChainReset__12cRiderMetrixf = 0x00117708; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func

@@ -1,14 +1,48 @@
 #include "common.h"
+#include "ai/ridermetrix.h"
+#include "eamath.h"
 
 INCLUDE_ASM("ai/ridermetrix", func_001171A8);
 
 INCLUDE_ASM("ai/ridermetrix", __12cRiderMetrix);
+#ifdef SKIP_ASM
+cRiderMetrix::cRiderMetrix()
+{
+    Rider = 0;
+    HUDfx = 0;
+    NumHUDfx = 0;
+    mPointsTotalInitial = 0;
+    mPointsMultiplier = 1.0f;
+    reset();
+}
+#endif
 
-INCLUDE_ASM("ai/ridermetrix", func_00117290);
+INCLUDE_ASM("ai/ridermetrix", _$_12cRiderMetrix);
+#ifdef SKIP_ASM
+cRiderMetrix::~cRiderMetrix()
+{
+    if (HUDfx)
+    {
+        delete[] HUDfx;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", cRiderMetrix_linkToRider);
 
 INCLUDE_ASM("ai/ridermetrix", resetHUDfx__12cRiderMetrix);
+#ifdef SKIP_ASM
+void cRiderMetrix::resetHUDfx()
+{
+    if (HUDfx)
+    {
+        for (int i = 0; i < NumHUDfx; i++)
+        {
+            HUDfx[i].ID = kHFX_Null;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", func_00117400);
 
@@ -16,19 +50,56 @@ INCLUDE_ASM("ai/ridermetrix", func_001174B0);
 
 INCLUDE_ASM("ai/ridermetrix", func_001174E8);
 
-INCLUDE_ASM("ai/ridermetrix", func_00117520);
+INCLUDE_ASM("ai/ridermetrix", setInitialPointsTotal__12cRiderMetrixi);
+#ifdef SKIP_ASM
+void cRiderMetrix::setInitialPointsTotal(int total)
+{
+    int previous = mPointsTotalInitial;
+    mPointsTotalInitial = total;
+    Totals.TotalPoints += total - previous;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", reset__12cRiderMetrix);
 
 INCLUDE_ASM("ai/ridermetrix", resetTotals__12cRiderMetrix);
+#ifdef SKIP_ASM
+void cRiderMetrix::resetTotals()
+{
+    MEM_fill(&Totals, 0, sizeof(Totals));
+    Totals.BestTrickPoints = -1;
+    Totals.TotalPoints = mPointsTotalInitial;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", resetComboChain__12cRiderMetrix);
+#ifdef SKIP_ASM
+void cRiderMetrix::resetComboChain()
+{
+    removeHUDfx(kHFX_PotentialComboPoints);
+    NumCombos = 0;
+    ComboPoints = 0;
+    ComboResetDelay = -1.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", func_00117638);
 
-INCLUDE_ASM("ai/ridermetrix", func_001176F8);
+INCLUDE_ASM("ai/ridermetrix", cancelComboChainReset__12cRiderMetrix);
+#ifdef SKIP_ASM
+void cRiderMetrix::cancelComboChainReset()
+{
+    ComboResetDelay = -1.0f;
+}
+#endif
 
-INCLUDE_ASM("ai/ridermetrix", func_00117708);
+INCLUDE_ASM("ai/ridermetrix", delayComboChainReset__12cRiderMetrixf);
+#ifdef SKIP_ASM
+void cRiderMetrix::delayComboChainReset(float delay)
+{
+    ComboResetDelay = EA::Math::fMax(ComboResetDelay, delay);
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", func_00117718);
 
