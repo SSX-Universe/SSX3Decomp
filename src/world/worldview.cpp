@@ -28,12 +28,22 @@ INCLUDE_ASM("world/worldview", func_003A96E0);
 
 INCLUDE_ASM("world/worldview", func_003A9770);
 
-INCLUDE_ASM("world/worldview", cWorldView_getNumSections);
+INCLUDE_ASM("world/worldview", getNumSections__10cWorldView);
+#ifdef SKIP_ASM
+unsigned int cWorldView::getNumSections()
+{
+    if (!mp_Hdr)
+    {
+        return 0;
+    }
+    
+    return mp_Hdr->m_uiNumSections;
+}
+#endif
 
 INCLUDE_ASM("world/worldview", func_003A9820);
 
 INCLUDE_ASM("world/worldview", cWorldView_isSectionLoaded);
-
 INCLUDE_ASM("world/worldview", isSectionUnLoaded__10cWorldViewUi);
 #ifdef SKIP_ASM
 bool cWorldView::isSectionUnLoaded(unsigned int section)
@@ -44,8 +54,8 @@ bool cWorldView::isSectionUnLoaded(unsigned int section)
     }
     return mp_SectionState[section].state == kSectionState_Unloaded;
 }
-#endif
 
+#endif
 INCLUDE_ASM("world/worldview", loadSection__10cWorldViewUif);
 
 INCLUDE_ASM("world/worldview", func_003A9958);
