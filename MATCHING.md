@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 722 | 4.78% |
+| Matching | 741 | 4.91% |
 | Partial | 19 | 0.13% |
-| Not started | 14,351 | 95.09% |
+| Not started | 14,332 | 94.96% |
 | **Total** | **15,092** | |
 
-Code matched: 44,144 of 3,317,856 bytes (1.33%).
+Code matched: 44,976 of 3,317,856 bytes (1.36%).
 
 ## Per-file summary
 
@@ -27,11 +27,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 136 | 7 | 30 | 173 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 37 | 6 | 2 | 45 |
+| `be/beintnewrace` | 14 | 0 | 16 | 30 |
 | `ui/uistate` | 13 | 0 | 6 | 19 |
 | `wscript/wscriptman` | 13 | 0 | 61 | 74 |
 | `object/rollermodifier` | 9 | 0 | 3 | 12 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
 | `fe/fememcard` | 7 | 0 | 57 | 64 |
+| `ui/uitext` | 6 | 0 | 9 | 15 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `bxrandom` | 3 | 2 | 5 | 10 |
 | `replay/frame` | 5 | 0 | 16 | 21 |
@@ -431,7 +433,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 1 | 0 | 113 | 114 |
 | `animation/gameanimmap` | 1 | 0 | 0 | 1 |
 | `be/be` | 1 | 0 | 9 | 10 |
-| `be/beintnewrace` | 1 | 0 | 29 | 30 |
 | `bx/appman` | 1 | 0 | 8 | 9 |
 | `bx/bigfile` | 1 | 0 | 4 | 5 |
 | `bx/dlmall` | 1 | 0 | 30 | 31 |
@@ -5401,11 +5402,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintnewrace`
 
-1 matching, 0 partial, 29 not started (30 total)
+14 matching, 0 partial, 16 not started (30 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBENewRaceInterface::getLocationID(void) const` | Matching | 75.00% | 16 |
+| `cBENewRaceInterface::getLocation(void) const` | Matching | 98.75% | 32 |
+| `cBENewRaceInterface::getLocationFile(int) const` | Matching | 98.33% | 24 |
+| `cBENewRaceInterface::getLocationName(int) const` | Matching | 98.33% | 24 |
+| `cBENewRaceInterface::getSectionFile(int) const` | Matching | 98.33% | 24 |
+| `cBENewRaceInterface::getLocationName(void) const` | Matching | 97.50% | 32 |
+| `cBENewRaceInterface::setNumberHumans(int)` | Matching | 94.50% | 80 |
+| `cBENewRaceInterface::getLocationIDFromScript(int) const` | Matching | 92.86% | 56 |
+| `cBENewRaceInterface::setNumberMission(int)` | Matching | 89.00% | 40 |
+| `cBENewRaceInterface::getLocationPeak(void) const` | Matching | 89.00% | 40 |
+| `cBENewRaceInterface::assignPlayer(int, int)` | Matching | 89.00% | 40 |
+| `cBENewRaceInterface::getLocationPeak(int) const` | Matching | 87.50% | 32 |
+| `cBENewRaceInterface::getLocationType(int) const` | Matching | 87.50% | 32 |
+| `cBENewRaceInterface::getSectionType(int) const` | Matching | 86.25% | 32 |
+| `cBENewRaceInterface::getLocationID(void) const` | Matching | 72.50% | 16 |
 
 ### `be/beintoption`
 
@@ -6358,7 +6372,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uitext`
 
-0 matching, 0 partial, 15 not started (15 total)
+6 matching, 0 partial, 9 not started (15 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIText::setAsciiString(char const *)` | Matching | 100.00% | 32 |
+| `cUIText::setUnicodeString(unsigned short const *)` | Matching | 100.00% | 32 |
+| `cUIText::getNumTextLines` | Matching | 96.39% | 112 |
+| `cUIText::deleteText` | Matching | 95.45% | 88 |
+| `cUIText::getAsciiString(void) const` | Matching | 90.00% | 40 |
+| `cUIText::getUnicodeString(void) const` | Matching | 90.00% | 40 |
 
 ### `ui/uitextscroll`
 

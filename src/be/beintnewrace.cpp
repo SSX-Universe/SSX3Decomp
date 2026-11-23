@@ -7,47 +7,140 @@ INCLUDE_ASM("be/beintnewrace", func_00144928);
 
 INCLUDE_ASM("be/beintnewrace", func_001449E8);
 
-INCLUDE_ASM("be/beintnewrace", cBENewRaceInterface_setNumberHumans);
+INCLUDE_ASM("be/beintnewrace", setNumberHumans__19cBENewRaceInterfacei);
+#ifdef SKIP_ASM
+void cBENewRaceInterface::setNumberHumans(int number)
+{
+    newRace.iNumberHumans = number;
+    newRace.iNumberRiders = number + newRace.iNumberAI + newRace.iNumberMissionRiders;
+    for (int i = 0; i < 6; i++)
+    {
+        newRace.playerID[i] = i;
+        newRace.riderID[i] = i;
+    }
+}
+#endif
 
-INCLUDE_ASM("be/beintnewrace", cBENewRaceInterface_setNumberMission);
+INCLUDE_ASM("be/beintnewrace", setNumberMission__19cBENewRaceInterfacei);
+#ifdef SKIP_ASM
+void cBENewRaceInterface::setNumberMission(int number)
+{
+    newRace.iNumberMissionRiders = number;
+    newRace.iNumberRiders = newRace.iNumberHumans + newRace.iNumberAI + number;
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", func_00144B20);
 
 INCLUDE_ASM("be/beintnewrace", getLocation__C19cBENewRaceInterface);
+#ifdef SKIP_ASM
+const tBELocationDB* cBENewRaceInterface::getLocation() const
+{
+    return &cBELibrary::locationDB[newRace.iLocationIdx];
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", getLocationID__C19cBENewRaceInterface);
 #ifdef SKIP_ASM
 int cBENewRaceInterface::getLocationID() const
 {
-    return D_00535C08[0];
+    return newRace.iLocationIdx;
 }
 #endif
 
 INCLUDE_ASM("be/beintnewrace", getLocationName__C19cBENewRaceInterface);
+#ifdef SKIP_ASM
+const char* cBENewRaceInterface::getLocationName() const
+{
+    return cBELibrary::locationDB[newRace.iLocationIdx].locationName;
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", func_00144C10);
 
 INCLUDE_ASM("be/beintnewrace", func_00144C30);
 
 INCLUDE_ASM("be/beintnewrace", getLocationFile__C19cBENewRaceInterfacei);
+#ifdef SKIP_ASM
+const char* cBENewRaceInterface::getLocationFile(int location) const
+{
+    return cBELibrary::locationDB[location].fileName;
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", getLocationName__C19cBENewRaceInterfacei);
+#ifdef SKIP_ASM
+const char* cBENewRaceInterface::getLocationName(int location) const
+{
+    return cBELibrary::locationDB[location].locationName;
+}
+#endif
 
-INCLUDE_ASM("be/beintnewrace", func_00144C78);
+INCLUDE_ASM("be/beintnewrace", getLocationPeak__C19cBENewRaceInterfacei);
+#ifdef SKIP_ASM
+eBEPeakID cBENewRaceInterface::getLocationPeak(int location) const
+{
+    return cBELibrary::locationDB[location].segmentID;
+}
+#endif
 
-INCLUDE_ASM("be/beintnewrace", func_00144C98);
+INCLUDE_ASM("be/beintnewrace", getLocationPeak__C19cBENewRaceInterface);
+#ifdef SKIP_ASM
+eBEPeakID cBENewRaceInterface::getLocationPeak() const
+{
+    return cBELibrary::locationDB[newRace.iLocationIdx].segmentID;
+}
+#endif
 
-INCLUDE_ASM("be/beintnewrace", func_00144CC0);
+INCLUDE_ASM("be/beintnewrace", getLocationType__C19cBENewRaceInterfacei);
+#ifdef SKIP_ASM
+eBELocationType cBENewRaceInterface::getLocationType(int location) const
+{
+    return cBELibrary::locationDB[location].type;
+}
+#endif
 
-INCLUDE_ASM("be/beintnewrace", func_00144CE0);
+INCLUDE_ASM("be/beintnewrace", getLocationIDFromScript__C19cBENewRaceInterfacei);
+#ifdef SKIP_ASM
+eBELocationID cBENewRaceInterface::getLocationIDFromScript(int script) const
+{
+    for (int i = 0; i < kMAX_LOCATIONS; i++)
+    {
+        if (cBELibrary::locationDB[i].scriptID == script)
+        {
+            return cBELibrary::locationDB[i].locationID;
+        }
+    }
+    return kLOCATION_DEBUG;
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", func_00144D18);
 
 INCLUDE_ASM("be/beintnewrace", getSectionFile__C19cBENewRaceInterfacei);
+#ifdef SKIP_ASM
+const char* cBENewRaceInterface::getSectionFile(int section) const
+{
+    return cBELibrary::sectionDB[section].fileName;
+}
+#endif
 
-INCLUDE_ASM("be/beintnewrace", func_00144D50);
+INCLUDE_ASM("be/beintnewrace", getSectionType__C19cBENewRaceInterfacei);
+#ifdef SKIP_ASM
+eBESectionType cBENewRaceInterface::getSectionType(int section) const
+{
+    return cBELibrary::sectionDB[section].type;
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", assignPlayer__19cBENewRaceInterfaceii);
+#ifdef SKIP_ASM
+void cBENewRaceInterface::assignPlayer(int player, int rider)
+{
+    newRace.playerID[player] = rider;
+    newRace.riderID[rider] = player;
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", cBENewRaceInterface_setNumberAI);
 

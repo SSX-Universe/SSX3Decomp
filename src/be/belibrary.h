@@ -1,0 +1,83 @@
+#ifndef BE_BELIBRARY_H
+#define BE_BELIBRARY_H
+
+#include "common.h"
+
+enum eBELocationID {
+    kLOCATION_ARA1 = 0,
+    kLOCATION_BRA2 = 1,
+    kLOCATION_CRA3 = 2,
+    kLOCATION_DRA4 = 3,
+    kLOCATION_ERA5 = 4,
+    kLOCATION_ASS1 = 5,
+    kLOCATION_DSS2 = 6,
+    kLOCATION_ESS3 = 7,
+    kLOCATION_ABA1 = 8,
+    kLOCATION_CBA2 = 9,
+    kLOCATION_EBA3 = 10,
+    kLOCATION_BHP1 = 11,
+    kLOCATION_CHP2 = 12,
+    kLOCATION_EHP3 = 13,
+    kLOCATION_ABC1 = 14,
+    kLOCATION_DBC2 = 15,
+    kLOCATION_EBC3 = 16,
+    kLOCATION_HUB_A = 17,
+    kLOCATION_HUB_B = 18,
+    kLOCATION_HUB_C = 19,
+    kLOCATION_HUB_D = 20,
+    kLOCATION_HUB_E = 21,
+    kLOCATION_DEBUG = 22,
+    kMAX_LOCATIONS = 23,
+};
+
+enum eBEPeakID {
+    kPEAK_1 = 0,
+    kPEAK_2 = 1,
+    kPEAK_3 = 2,
+    kPEAK_NUM = 3,
+};
+
+enum eBELocationType {
+    kLOCATIONTYPE_COURSE = 0,
+    kLOCATIONTYPE_HUB = 1,
+    kLOCATIONTYPE_NUM = 2,
+};
+
+enum eBESectionType {
+    kSECTIONTYPE_COURSE = 0,
+    kSECTIONTYPE_HUB = 1,
+    kSECTIONTYPE_SPOKE = 2,
+    kSECTIONTYPE_TRANSPORT = 3,
+    kSECTIONTYPE_SKY = 4,
+    kSECTIONTYPE_NUM = 5,
+};
+
+// One location (course or hub). The PSP build has a 32-character bigfileName, so its later fields are 0x10
+// further on. Size 0x64.
+struct tBELocationDB {
+    /* 0x00 */ eBELocationID locationID;
+    /* 0x04 */ char locationName[32];
+    /* 0x24 */ char shortName[16];
+    /* 0x34 */ char fileName[16];
+    /* 0x44 */ char bigfileName[16];
+    /* 0x54 */ eBEPeakID segmentID;
+    /* 0x58 */ eBELocationType type;
+    /* 0x5C */ int scriptID;
+    /* 0x60 */ int difficulty; // eLocationDifficulty
+};
+
+// One world section. Size 0x18.
+struct tBESectionDB {
+    /* 0x00 */ int sectionID; // eBESectionID
+    /* 0x04 */ char fileName[16];
+    /* 0x14 */ eBESectionType type;
+};
+
+// The back end's static game data tables. Only the tables used by decompiled code are declared.
+class cBELibrary {
+public:
+    static tBELocationDB locationDB[kMAX_LOCATIONS];
+    static tBESectionDB sectionDB[60];
+};
+
+#endif /* BE_BELIBRARY_H */

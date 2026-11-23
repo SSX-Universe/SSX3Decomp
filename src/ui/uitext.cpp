@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ui/uitext.h"
 
 INCLUDE_ASM("ui/uitext", func_003A0348);
 
@@ -10,25 +11,109 @@ INCLUDE_ASM("ui/uitext", updateLocale__7cUIText);
 
 INCLUDE_ASM("ui/uitext", cUIText_render2D);
 
-INCLUDE_ASM("ui/uitext", cUIText_deleteText);
+INCLUDE_ASM("ui/uitext", deleteText__7cUIText);
+#ifdef SKIP_ASM
+void cUIText::deleteText()
+{
+    mNumLines = 0;
+    if (mpLineOffset)
+    {
+        delete[] mpLineOffset;
+        mpLineOffset = 0;
+    }
+    if (mpString)
+    {
+        delete[] mpString;
+        mpString = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("ui/uitext", cUIText_getNumTextLines);
+INCLUDE_ASM("ui/uitext", getNumTextLines__7cUIText);
+#ifdef SKIP_ASM
+// The new-line character (small data); its real name isn't known.
+extern unsigned short D_004A47A8;
+
+char cUIText::getNumTextLines()
+{
+    if (!mpString)
+    {
+        return 0;
+    }
+    int lines = 1;
+    unsigned short* c = mpString;
+    while (*c)
+    {
+        unsigned short c0 = c[0];
+        unsigned short c1 = c[1];
+        if (c0 == D_004A47A8 && c1 == D_004A47A8)
+        {
+            c += 2;
+            lines++;
+        }
+        else if (c0 == '\r')
+        {
+            c++;
+            lines++;
+        }
+        else
+        {
+            c++;
+        }
+    }
+    return lines;
+}
+#endif
 
 INCLUDE_ASM("ui/uitext", getAsciiString__C7cUIText);
+#ifdef SKIP_ASM
+const char* cUIText::getAsciiString() const
+{
+    if (!isUnicode())
+    {
+        return (const char*)mpString;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uitext", getUnicodeString__C7cUIText);
+#ifdef SKIP_ASM
+const unsigned short* cUIText::getUnicodeString() const
+{
+    if (isUnicode())
+    {
+        return mpString;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("ui/uitext", cUIText_setAsciiString);
+INCLUDE_ASM("ui/uitext", setAsciiString__7cUITextPCc);
+#ifdef SKIP_ASM
+void cUIText::setAsciiString(const char* string)
+{
+    mStringID = 0;
+    setAsciiStringPrivate(string);
+}
+#endif
 
-INCLUDE_ASM("ui/uitext", cUIText_setAsciiStringPrivate);
+INCLUDE_ASM("ui/uitext", setAsciiStringPrivate__7cUITextPCc);
 
 INCLUDE_ASM("ui/uitext", setUnicodeStringWrap__7cUITextPCUs);
 
 INCLUDE_ASM("ui/uitext", setUnicodeString__7cUITextPCUs);
+#ifdef SKIP_ASM
+void cUIText::setUnicodeString(const unsigned short* string)
+{
+    mStringID = 0;
+    setUnicodeStringPrivate(string);
+}
+#endif
 
-INCLUDE_ASM("ui/uitext", cUIText_setUnicodeStringPrivate);
+INCLUDE_ASM("ui/uitext", setUnicodeStringPrivate__7cUITextPCUs);
 
-INCLUDE_ASM("ui/uitext", cUIText_setUnicodeStringByID);
+INCLUDE_ASM("ui/uitext", setUnicodeStringByID__7cUITextUi);
 
 INCLUDE_RODATA("ui/uitext", D_00494088);
 
