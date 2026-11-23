@@ -1,4 +1,5 @@
 #include "common.h"
+#include "render/particle.h"
 
 INCLUDE_ASM("render/particle", setupEmitter__14cStaticEmitterRC8t4MatrixPC13tParticleData);
 
@@ -23,6 +24,26 @@ INCLUDE_ASM("render/particle", func_00370C08);
 INCLUDE_ASM("render/particle", cBaseClass_DynamicEmitter_Allocate);
 
 INCLUDE_ASM("render/particle", purge__25cBaseClass_DynamicEmitterb);
+#ifdef SKIP_ASM
+void cBaseClass_DynamicEmitter::purge(bool full)
+{
+    if (m_positions)
+    {
+        delete[] m_positions;
+        m_positions = 0;
+    }
+    if (m_velocities)
+    {
+        delete[] m_velocities;
+        m_velocities = 0;
+    }
+    if (full)
+    {
+        m_numSubEmitters = -1;
+        m_initialized = false;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/particle", cBaseClass_DynamicEmitter_reset);
 
@@ -45,6 +66,17 @@ INCLUDE_ASM("render/particle", _$_21cDynamicColourEmitter);
 INCLUDE_ASM("render/particle", cDynamicColourEmitter_Allocate);
 
 INCLUDE_ASM("render/particle", purge__21cDynamicColourEmitterb);
+#ifdef SKIP_ASM
+void cDynamicColourEmitter::purge(bool full)
+{
+    if (m_colours)
+    {
+        delete[] m_colours;
+        m_colours = 0;
+    }
+    cBaseClass_DynamicEmitter::purge(full);
+}
+#endif
 
 INCLUDE_ASM("render/particle", cDynamicColourEmitter_reset);
 

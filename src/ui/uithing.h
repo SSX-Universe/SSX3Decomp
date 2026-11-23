@@ -3,7 +3,9 @@
 
 #include "common.h"
 
+class cUIAnimation;
 class cUIRenderContext;
+struct t3Vector;
 struct tUIBaseObject;
 
 class cUIThing {
@@ -12,10 +14,31 @@ public:
     void render3D(cUIRenderContext *);
     void updateLocale();
     void setUIData(tUIBaseObject* data);
+    void deleteAnimation();
+    void playAnimation(cUIAnimation* anim, unsigned char status, unsigned short frame, bool loop);
+    void applyPivot(t3Vector* pos, const t3Vector& size);
     cUIThing* getObjectByHashName(unsigned int hashName);
 
     // The PSP build has mHashName at 0x3C.
-    /* 0x00 */ char Unknown00[0x38];
+    // Size 4.
+    struct tAttrThing {
+        unsigned int mOrientation : 1;
+        unsigned int mActive : 1;
+        unsigned int mCached : 1;
+        unsigned int mEnabled : 1;
+        unsigned int mFocused : 1;
+        unsigned int mStatic : 1;
+        unsigned int mVisible : 1;
+        unsigned int mWrap : 1;
+        unsigned int mLayer : 5;
+        unsigned int mPivot : 6;
+    };
+
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ cUIAnimation* mpAnim;
+    /* 0x10 */ unsigned char mAnimPlaybackStatus;
+    /* 0x14 */ tAttrThing mAttr;
+    /* 0x18 */ char Unknown18[0x20];
     /* 0x38 */ unsigned int mHashName;
 };
 

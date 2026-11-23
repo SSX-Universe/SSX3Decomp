@@ -11,12 +11,12 @@ Snapshot as of 2026-11-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 861 | 5.71% |
-| Partial | 21 | 0.14% |
-| Not started | 14,210 | 94.16% |
+| Matching | 865 | 5.73% |
+| Partial | 22 | 0.15% |
+| Not started | 14,205 | 94.12% |
 | **Total** | **15,092** | |
 
-Code matched: 50,232 of 3,317,856 bytes (1.51%).
+Code matched: 50,616 of 3,317,856 bytes (1.53%).
 
 ## Per-file summary
 
@@ -59,12 +59,15 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 3 | 0 | 4 | 7 |
 | `sound/icepick/worldtriggermanager` | 3 | 0 | 33 | 36 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
+| `ui/uithing` | 2 | 1 | 13 | 16 |
 | `world/worldview` | 2 | 1 | 23 | 26 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
 | `bx/dlmall` | 2 | 0 | 29 | 31 |
 | `fe/debugfe` | 2 | 0 | 51 | 53 |
 | `fe/festatetitle` | 2 | 0 | 5 | 7 |
+| `render/particle` | 2 | 0 | 24 | 26 |
 | `scripter/scsndmgr` | 2 | 0 | 6 | 8 |
+| `sound/ssxAudio` | 2 | 0 | 81 | 83 |
 | `util/objectinterface` | 2 | 0 | 9 | 11 |
 | `visualfx/cutscenetransitionman` | 2 | 0 | 6 | 8 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
@@ -467,10 +470,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replay` | 1 | 0 | 0 | 1 |
 | `scripter/ssxscriptengine` | 1 | 0 | 139 | 140 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
-| `sound/ssxAudio` | 1 | 0 | 82 | 83 |
 | `ui/uiengine` | 1 | 0 | 11 | 12 |
 | `ui/uipair` | 1 | 0 | 0 | 1 |
-| `ui/uithing` | 1 | 0 | 15 | 16 |
 | `visualfx/aivisualeffectsman` | 1 | 0 | 4 | 5 |
 | `visualfx/worldlightman` | 1 | 0 | 11 | 12 |
 | `worldpainter/worldpainterquery` | 1 | 0 | 110 | 111 |
@@ -6174,7 +6175,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/particle`
 
-0 matching, 0 partial, 26 not started (26 total)
+2 matching, 0 partial, 24 not started (26 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBaseClass_DynamicEmitter::purge(bool)` | Matching | 100.00% | 104 |
+| `cDynamicColourEmitter::purge(bool)` | Matching | 95.00% | 80 |
 
 ### `render/ps2bezierman`
 
@@ -6447,11 +6453,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxAudio`
 
-1 matching, 0 partial, 82 not started (83 total)
+2 matching, 0 partial, 81 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSSXAudio::RiderCreated(cRider *)` | Matching | 100.00% | 8 |
+| `cSSXAudio::BEAudioModeToAudioMode(unsigned char)` | Matching | 95.45% | 88 |
 
 ### `sound/ssxSFX`
 
@@ -6554,10 +6561,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uithing`
 
-1 matching, 0 partial, 15 not started (16 total)
+2 matching, 1 partial, 13 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cUIThing::applyPivot(t3Vector *, t3Vector const &)` | Partial | 98.16% | 152 |
+| `cUIThing::playAnimation(cUIAnimation *, unsigned char, unsigned short, bool)` | Matching | 96.43% | 112 |
 | `cUIThing::getObjectByHashName(unsigned int)` | Matching | 83.33% | 24 |
 
 ### `ui/uivector`

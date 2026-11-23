@@ -171,4 +171,26 @@ INCLUDE_ASM("sound/ssxAudio", func_00289C18);
 INCLUDE_ASM("sound/ssxAudio", func_00289C98);
 
 INCLUDE_ASM("sound/ssxAudio", BEAudioModeToAudioMode__9cSSXAudioUc);
+#ifdef SKIP_ASM
+// Maps the back end's audio option to the sound library's speaker mode.
+int cSSXAudio::BEAudioModeToAudioMode(unsigned char mode)
+{
+    int audioMode = 1;
+    switch (mode)
+    {
+    case 0:
+        break;
+    case 1:
+        audioMode = 2;
+        break;
+    case 2:
+        audioMode = 0;
+        break;
+    case 3:
+        audioMode = 3;
+        break;
+    }
+    return audioMode;
+}
+#endif
 

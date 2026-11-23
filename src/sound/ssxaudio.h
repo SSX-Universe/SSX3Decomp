@@ -9,6 +9,7 @@ class cSSXAudio {
 public:
     void CountdownStart();
     void RiderCreated(cRider* rider);
+    int BEAudioModeToAudioMode(unsigned char mode);
 };
 
 #endif /* SOUND_SSXAUDIO_H */

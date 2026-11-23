@@ -1,4 +1,6 @@
 #include "common.h"
+#include "vector.h"
+#include "ui/uianimation.h"
 #include "ui/uithing.h"
 
 INCLUDE_ASM("ui/uithing", __8cUIThingP9cUIScreenP8cUIThing);
@@ -6,6 +8,18 @@ INCLUDE_ASM("ui/uithing", __8cUIThingP9cUIScreenP8cUIThing);
 INCLUDE_ASM("ui/uithing", _$_8cUIThing);
 
 INCLUDE_ASM("ui/uithing", playAnimation__8cUIThingP12cUIAnimationUcUsb);
+#ifdef SKIP_ASM
+void cUIThing::playAnimation(cUIAnimation* anim, unsigned char status, unsigned short frame, bool loop)
+{
+    if (mpAnim != anim)
+    {
+        deleteAnimation();
+    }
+    mAnimPlaybackStatus = status;
+    mpAnim = anim;
+    mpAnim->start(mAnimPlaybackStatus, frame);
+}
+#endif
 
 INCLUDE_ASM("ui/uithing", deleteAnimation__8cUIThing);
 
@@ -16,6 +30,36 @@ INCLUDE_ASM("ui/uithing", func_0039FDD8);
 INCLUDE_ASM("ui/uithing", setUIData__8cUIThingP13tUIBaseObject);
 
 INCLUDE_ASM("ui/uithing", applyPivot__8cUIThingP8t3VectorRC8t3Vector);
+#ifdef SKIP_ASM
+// Moves a position from the pivot point to the top left: the pivot bits pick top/middle/bottom (0x1, 0x4)
+// and left/centre/right (0x8, 0x20).
+void cUIThing::applyPivot(t3Vector* pos, const t3Vector& size)
+{
+    unsigned int pivot = mAttr.mPivot;
+    if ((pivot & 0x1) == 0)
+    {
+        if (pivot & 0x4)
+        {
+            pos->y -= size.y;
+        }
+        else
+        {
+            pos->y -= size.y * 0.5f;
+        }
+    }
+    if ((pivot & 0x8) == 0)
+    {
+        if (pivot & 0x20)
+        {
+            pos->x -= size.x;
+        }
+        else
+        {
+            pos->x -= size.x * 0.5f;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uithing", func_0039FF50);
 
