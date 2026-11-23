@@ -11,12 +11,12 @@ Snapshot as of 2026-11-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 848 | 5.62% |
+| Matching | 852 | 5.65% |
 | Partial | 20 | 0.13% |
-| Not started | 14,224 | 94.25% |
+| Not started | 14,220 | 94.22% |
 | **Total** | **15,092** | |
 
-Code matched: 48,920 of 3,317,856 bytes (1.47%).
+Code matched: 49,056 of 3,317,856 bytes (1.48%).
 
 ## Per-file summary
 
@@ -47,7 +47,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `md5` | 4 | 0 | 0 | 4 |
 | `world/streamman` | 4 | 0 | 7 | 11 |
 | `world/world` | 4 | 0 | 8 | 12 |
+| `ai/rider` | 3 | 0 | 111 | 114 |
 | `animation/animsequencer` | 3 | 0 | 35 | 38 |
+| `be/beintmission` | 3 | 0 | 49 | 52 |
 | `camera/trigger/cameratriggerman` | 3 | 0 | 14 | 17 |
 | `main/sectionman` | 3 | 0 | 28 | 31 |
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
@@ -55,9 +57,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frameptr` | 3 | 0 | 12 | 15 |
 | `scripter/scriptentity` | 3 | 0 | 4 | 7 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
-| `ai/rider` | 2 | 0 | 112 | 114 |
-| `be/beintmission` | 2 | 0 | 50 | 52 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
+| `bx/dlmall` | 2 | 0 | 29 | 31 |
 | `fe/debugfe` | 2 | 0 | 51 | 53 |
 | `fe/festatetitle` | 2 | 0 | 5 | 7 |
 | `path/pathsys` | 2 | 0 | 26 | 28 |
@@ -452,7 +453,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/be` | 1 | 0 | 9 | 10 |
 | `bx/appman` | 1 | 0 | 8 | 9 |
 | `bx/bigfile` | 1 | 0 | 4 | 5 |
-| `bx/dlmall` | 1 | 0 | 30 | 31 |
 | `camera/camera` | 1 | 0 | 22 | 23 |
 | `camera/cameraalgolist` | 1 | 0 | 0 | 1 |
 | `dirtysock/tags` | 1 | 0 | 39 | 40 |
@@ -468,6 +468,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
 | `sound/ssxAudio` | 1 | 0 | 82 | 83 |
 | `ui/uiengine` | 1 | 0 | 11 | 12 |
+| `ui/uipair` | 1 | 0 | 0 | 1 |
 | `ui/uithing` | 1 | 0 | 15 | 16 |
 | `visualfx/aivisualeffectsman` | 1 | 0 | 4 | 5 |
 | `visualfx/cutscenetransitionman` | 1 | 0 | 7 | 8 |
@@ -5324,10 +5325,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-2 matching, 0 partial, 112 not started (114 total)
+3 matching, 0 partial, 111 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cRider::isLoaded` | Matching | 100.00% | 32 |
 | `func_00125AD0()` | Matching | 100.00% | 8 |
 | `cRider::getHipPosition(void) const` | Matching | 90.00% | 40 |
 
@@ -5434,12 +5436,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintmission`
 
-2 matching, 0 partial, 50 not started (52 total)
+3 matching, 0 partial, 49 not started (52 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001547D8()` | Matching | 100.00% | 8 |
 | `func_001547E0()` | Matching | 100.00% | 8 |
+| `cBEMissionInterface::getMissionID(int) const` | Matching | 90.00% | 40 |
 
 ### `be/beintnewrace`
 
@@ -5528,11 +5531,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/dlmall`
 
-1 matching, 0 partial, 30 not started (31 total)
+2 matching, 0 partial, 29 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0031FE28()` | Matching | 100.00% | 8 |
+| `cDynamicMemMan::free(void *)` | Matching | 87.50% | 32 |
 
 ### `bx/memblockman`
 
@@ -6489,7 +6493,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uipair`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIPair::tAttrPair::tAttrPair(void)` | Matching | 100.00% | 32 |
 
 ### `ui/uiscreen`
 

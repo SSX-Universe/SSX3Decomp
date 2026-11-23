@@ -1,1 +1,18 @@
-//Known file in project
+#ifndef BE_BEINTMISSION_H
+#define BE_BEINTMISSION_H
+
+#include "common.h"
+#include "be/belibrary.h"
+
+// The location missions are looked up for (unnamed global; the PSP build reads it as a field of a larger
+// structure, which isn't identified yet). Reached by absolute address, so it's declared without a size.
+extern eBELocationID D_005305F0[];
+
+// Back-end interface to the mission lists. Only the members decompiled so far are declared.
+class cBEMissionInterface {
+public:
+    unsigned int getMissionID(int mission) const;
+    unsigned int getMissionIDOnTrack(int mission, eBELocationID location) const;
+};
+
+#endif /* BE_BEINTMISSION_H */

@@ -11,10 +11,13 @@ class cRider {
 public:
     cAnimModel* getAnimModel() { return AnimModel; }
     t4Vector getHipPosition() const;
+    bool isLoaded();
 
     /* 0x000 */ char Unknown000[0x780];
     /* 0x780 */ cAnimModel* AnimModel;
-    /* 0x784 */ char Unknown784[0x118];
+    /* 0x784 */ char Unknown784[0xFC];
+    /* 0x880 */ int LoadingState; // eLoadState in the PSP build (0x1424); 7 = loaded
+    /* 0x884 */ char Unknown884[0x18];
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
 };
 

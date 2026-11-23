@@ -1,4 +1,5 @@
 #include "common.h"
+#include "be/beintmission.h"
 
 INCLUDE_ASM("be/beintmission", func_00153200);
 
@@ -83,6 +84,12 @@ INCLUDE_ASM("be/beintmission", getNumberCompletedMissionsOnPeak__C19cBEMissionIn
 INCLUDE_ASM("be/beintmission", getNumberCompletedMissionsOnPeakByChar__C19cBEMissionInterfacei13eBECharacters9eBEPeakID);
 
 INCLUDE_ASM("be/beintmission", getMissionID__C19cBEMissionInterfacei);
+#ifdef SKIP_ASM
+unsigned int cBEMissionInterface::getMissionID(int mission) const
+{
+    return getMissionIDOnTrack(mission, D_005305F0[0]);
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getMissionIDOnTrack__C19cBEMissionInterfacei13eBELocationID);
 

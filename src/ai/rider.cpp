@@ -50,6 +50,16 @@ INCLUDE_ASM("ai/rider", loadRider__6cRider);
 INCLUDE_ASM("ai/rider", initAlways__6cRider);
 
 INCLUDE_ASM("ai/rider", isLoaded__6cRider);
+#ifdef SKIP_ASM
+bool cRider::isLoaded()
+{
+    // The PSP build tests the same state twice, so this is how the source read.
+    if (LoadingState == 7) {
+        return true;
+    }
+    return LoadingState == 7;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_0011D660);
 

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/dlmall.h"
 
 INCLUDE_ASM("bx/dlmall", func_0031E1D8);
 
@@ -64,4 +65,10 @@ INCLUDE_ASM("bx/dlmall", func_00320078);
 INCLUDE_ASM("bx/dlmall", func_00320098);
 
 INCLUDE_ASM("bx/dlmall", free__14cDynamicMemManPv);
+#ifdef SKIP_ASM
+void cDynamicMemMan::free(void* ptr)
+{
+    dlfree(ptr);
+}
+#endif
 
