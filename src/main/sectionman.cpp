@@ -1,4 +1,5 @@
 #include "common.h"
+#include "main/game.h"
 #include "main/sectionman.h"
 
 INCLUDE_ASM("main/sectionman", __11cSectionManP5cGame);
@@ -40,6 +41,12 @@ INCLUDE_ASM("main/sectionman", skySwap__11cSectionMan);
 INCLUDE_ASM("main/sectionman", preLoadMode__11cSectionMan);
 
 INCLUDE_ASM("main/sectionman", isPreLoadModeDone__11cSectionMan);
+#ifdef SKIP_ASM
+bool cSectionMan::isPreLoadModeDone()
+{
+    return mpGame->isPreloadedStateReady();
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", changeMode__11cSectionMan);
 

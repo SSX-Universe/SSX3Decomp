@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ai/computer.h"
 
 INCLUDE_ASM("ai/computer", __9cComputerb);
 
@@ -65,6 +66,12 @@ INCLUDE_ASM("ai/computer", updateRiderDifficulty__9cComputer);
 INCLUDE_ASM("ai/computer", func_0010C9A8);
 
 INCLUDE_ASM("ai/computer", initRiderDifficulty__9cComputer);
+#ifdef SKIP_ASM
+void cComputer::initRiderDifficulty()
+{
+    updateRiderDifficulty();
+}
+#endif
 
 INCLUDE_ASM("ai/computer", func_0010CAD8);
 

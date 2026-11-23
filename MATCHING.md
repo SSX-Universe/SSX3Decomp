@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 749 | 4.96% |
+| Matching | 757 | 5.02% |
 | Partial | 19 | 0.13% |
-| Not started | 14,324 | 94.91% |
+| Not started | 14,316 | 94.86% |
 | **Total** | **15,092** | |
 
-Code matched: 45,368 of 3,317,856 bytes (1.37%).
+Code matched: 45,624 of 3,317,856 bytes (1.38%).
 
 ## Per-file summary
 
@@ -47,10 +47,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/screentint` | 3 | 0 | 2 | 5 |
 | `replay/frameptr` | 3 | 0 | 12 | 15 |
 | `world/chunkresolve` | 3 | 0 | 22 | 25 |
+| `ai/rider` | 2 | 0 | 112 | 114 |
 | `be/beintmission` | 2 | 0 | 50 | 52 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
+| `fe/debugfe` | 2 | 0 | 51 | 53 |
 | `fe/festatetitle` | 2 | 0 | 5 | 7 |
+| `main/sectionman` | 2 | 0 | 29 | 31 |
 | `util/objectinterface` | 2 | 0 | 9 | 11 |
+| `world/world` | 2 | 0 | 10 | 12 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBEScoreInterface_readFromReplayFrame` | 1 | 0 | 0 | 1 |
@@ -431,7 +435,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0042E318` | 1 | 0 | 0 | 1 |
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
 | `ai/ai` | 1 | 0 | 59 | 60 |
-| `ai/rider` | 1 | 0 | 113 | 114 |
+| `ai/computer` | 1 | 0 | 74 | 75 |
 | `ai/rideranim` | 1 | 0 | 2 | 3 |
 | `animation/gameanimmap` | 1 | 0 | 0 | 1 |
 | `be/be` | 1 | 0 | 9 | 10 |
@@ -440,11 +444,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/dlmall` | 1 | 0 | 30 | 31 |
 | `camera/cameraalgolist` | 1 | 0 | 0 | 1 |
 | `dirtysock/tags` | 1 | 0 | 39 | 40 |
-| `fe/debugfe` | 1 | 0 | 52 | 53 |
 | `fe/felocale` | 1 | 0 | 7 | 8 |
 | `fe/festatecharequip` | 1 | 0 | 44 | 45 |
 | `main/gamerender` | 1 | 0 | 93 | 94 |
-| `main/sectionman` | 1 | 0 | 30 | 31 |
+| `main/ssxapp` | 1 | 0 | 16 | 17 |
 | `movie/movieplayer` | 1 | 0 | 29 | 30 |
 | `object/splinemodifier` | 1 | 0 | 28 | 29 |
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
@@ -453,6 +456,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 1 | 0 | 6 | 7 |
 | `scripter/ssxscriptengine` | 1 | 0 | 139 | 140 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
+| `sound/icepick/worldtriggermanager` | 1 | 0 | 35 | 36 |
 | `sound/ssxAudio` | 1 | 0 | 82 | 83 |
 | `ui/uithing` | 1 | 0 | 15 | 16 |
 | `visualfx/aivisualeffectsman` | 1 | 0 | 4 | 5 |
@@ -5265,7 +5269,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/computer`
 
-0 matching, 0 partial, 75 not started (75 total)
+1 matching, 0 partial, 74 not started (75 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cComputer::initRiderDifficulty` | Matching | 87.50% | 32 |
 
 ### `ai/control/handplantcontrol`
 
@@ -5305,11 +5313,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-1 matching, 0 partial, 113 not started (114 total)
+2 matching, 0 partial, 112 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00125AD0()` | Matching | 100.00% | 8 |
+| `cRider::getHipPosition(void) const` | Matching | 90.00% | 40 |
 
 ### `ai/rideranim`
 
@@ -5576,11 +5585,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-1 matching, 0 partial, 52 not started (53 total)
+2 matching, 0 partial, 51 not started (53 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBackgroundMan::cBackgroundMan(void)` | Matching | 100.00% | 24 |
+| `cDebugFE::loseFocus` | Matching | 100.00% | 32 |
 
 ### `fe/fe`
 
@@ -5847,15 +5857,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/sectionman`
 
-1 matching, 0 partial, 30 not started (31 total)
+2 matching, 0 partial, 29 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSectionMan::getNextActiveEvent(tSectionManEvent *)` | Matching | 100.00% | 24 |
+| `cSectionMan::isPreLoadModeDone` | Matching | 87.50% | 32 |
 
 ### `main/ssxapp`
 
-0 matching, 0 partial, 17 not started (17 total)
+1 matching, 0 partial, 16 not started (17 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXApp::getMCManager` | Matching | 87.50% | 32 |
 
 ### `main/streampause`
 
@@ -6236,7 +6251,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/icepick/worldtriggermanager`
 
-0 matching, 0 partial, 36 not started (36 total)
+1 matching, 0 partial, 35 not started (36 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldTriggerManager::ResetStates` | Matching | 100.00% | 24 |
 
 ### `sound/monitor`
 
@@ -6695,7 +6714,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/world`
 
-0 matching, 0 partial, 12 not started (12 total)
+2 matching, 0 partial, 10 not started (12 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorld::init` | Matching | 87.50% | 32 |
+| `cWorld::update` | Matching | 87.50% | 32 |
 
 ### `world/worldcache`
 

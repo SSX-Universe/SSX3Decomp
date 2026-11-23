@@ -1,14 +1,29 @@
 #include "common.h"
+#include "world/world.h"
+#include "world/worldcache.h"
 
 INCLUDE_ASM("world/world", cWorld_cWorld);
 
 INCLUDE_ASM("world/world", _$_6cWorld);
 
 INCLUDE_ASM("world/world", init__6cWorld);
+#ifdef SKIP_ASM
+void cWorld::init()
+{
+    resetMap();
+}
+#endif
 
-INCLUDE_ASM("world/world", cWorld_resetMap);
+INCLUDE_ASM("world/world", resetMap__6cWorld);
 
 INCLUDE_ASM("world/world", update__6cWorld);
+#ifdef SKIP_ASM
+// The PSP build also times this with a cScopeTimer and updates the stream statistics.
+void cWorld::update()
+{
+    m_pWorldCache->update();
+}
+#endif
 
 INCLUDE_ASM("world/world", func_003A6948);
 

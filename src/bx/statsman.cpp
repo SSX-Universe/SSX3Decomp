@@ -1,7 +1,7 @@
 #include "common.h"
 #include "bx/statsman.h"
 
-INCLUDE_ASM("bx/statsman", cMCOverlayManager_getManager);
+INCLUDE_ASM("bx/statsman", getManager__17cMCOverlayManager);
 
 INCLUDE_ASM("bx/statsman", func_0023C850);
 

@@ -23,6 +23,7 @@ public:
 class cGame {
 public:
     cCamera* getCurrentRenderView();
+    bool isPreloadedStateReady();
     cAI* getAI() { return AI; }
     cBXNash* getNash() { return BXNash; }
 

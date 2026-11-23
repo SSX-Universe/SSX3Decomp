@@ -1,4 +1,6 @@
 #include "common.h"
+#include "main/ssxapp.h"
+#include "bx/statsman.h"
 
 INCLUDE_ASM("main/ssxapp", cSSXApp_cSSXApp);
 
@@ -15,6 +17,12 @@ INCLUDE_ASM("main/ssxapp", cSSXApp_preUpdate);
 INCLUDE_ASM("main/ssxapp", cSSXApp_timerCallback);
 
 INCLUDE_ASM("main/ssxapp", getMCManager__7cSSXApp);
+#ifdef SKIP_ASM
+cMCOverlayManager* cSSXApp::getMCManager()
+{
+    return cMCOverlayManager::getManager();
+}
+#endif
 
 INCLUDE_ASM("main/ssxapp", func_00227FA0);
 

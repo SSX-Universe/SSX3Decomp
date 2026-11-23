@@ -67,6 +67,7 @@ enum tMCOverlayManagerState {
 // by decompiled code are declared.
 class cMCOverlayManager {
 public:
+    static cMCOverlayManager* getManager();
     bool isManagerDone();
 
     /* 0x000 */ char Unknown000[0x130];

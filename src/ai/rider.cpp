@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ai/rider.h"
 
 INCLUDE_ASM("ai/rider", func_0011A0C0);
 
@@ -87,6 +88,12 @@ INCLUDE_ASM("ai/rider", func_0011FEF8);
 INCLUDE_ASM("ai/rider", func_0011FF18);
 
 INCLUDE_ASM("ai/rider", getHipPosition__C6cRider);
+#ifdef SKIP_ASM
+t4Vector cRider::getHipPosition() const
+{
+    return AnimModel->getSkelPose()[HipSkelIndex].P;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_0011FF70);
 

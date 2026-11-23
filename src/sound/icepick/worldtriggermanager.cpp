@@ -1,4 +1,5 @@
 #include "common.h"
+#include "sound/icepick/worldtriggermanager.h"
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B4B70);
 
@@ -63,6 +64,15 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6868);
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Reset__20cWorldTriggerManager);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", ResetStates__20cWorldTriggerManager);
+#ifdef SKIP_ASM
+void cWorldTriggerManager::ResetStates()
+{
+    mNumHitObjects = 0;
+    mLastHitObject = -1;
+    mLastHitObjectChecked = -1;
+    mLastHitObjectResult = false;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6918);
 

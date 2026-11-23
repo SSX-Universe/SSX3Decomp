@@ -206,6 +206,12 @@ INCLUDE_ASM("fe/debugfe", load__8cDebugFE);
 INCLUDE_ASM("fe/debugfe", gainFocus__8cDebugFE);
 
 INCLUDE_ASM("fe/debugfe", loseFocus__8cDebugFE);
+#ifdef SKIP_ASM
+bool cDebugFE::loseFocus()
+{
+    return cFadeScreen::loseFocus();
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", purge__8cDebugFE);
 
