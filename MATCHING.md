@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 741 | 4.91% |
+| Matching | 742 | 4.92% |
 | Partial | 19 | 0.13% |
-| Not started | 14,332 | 94.96% |
+| Not started | 14,331 | 94.96% |
 | **Total** | **15,092** | |
 
-Code matched: 44,976 of 3,317,856 bytes (1.36%).
+Code matched: 45,000 of 3,317,856 bytes (1.36%).
 
 ## Per-file summary
 
@@ -431,6 +431,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
 | `ai/ai` | 1 | 0 | 59 | 60 |
 | `ai/rider` | 1 | 0 | 113 | 114 |
+| `ai/rideranim` | 1 | 0 | 2 | 3 |
 | `animation/gameanimmap` | 1 | 0 | 0 | 1 |
 | `be/be` | 1 | 0 | 9 | 10 |
 | `bx/appman` | 1 | 0 | 8 | 9 |
@@ -5311,7 +5312,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rideranim`
 
-0 matching, 0 partial, 3 not started (3 total)
+1 matching, 0 partial, 2 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRiderAnim::linkToRider(cRider *)` | Matching | 83.33% | 24 |
 
 ### `ai/ridercontrol`
 
