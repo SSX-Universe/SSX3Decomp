@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 635 | 4.21% |
+| Matching | 641 | 4.25% |
 | Partial | 18 | 0.12% |
-| Not started | 14,439 | 95.67% |
+| Not started | 14,433 | 95.63% |
 | **Total** | **15,092** | |
 
-Code matched: 39,080 of 3,317,856 bytes (1.18%).
+Code matched: 39,168 of 3,317,856 bytes (1.18%).
 
 ## Per-file summary
 
@@ -38,6 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `md5` | 4 | 0 | 0 | 4 |
 | `animation/animsequencer` | 3 | 0 | 35 | 38 |
 | `camera/trigger/cameratriggerman` | 3 | 0 | 14 | 17 |
+| `render/screentint` | 3 | 0 | 2 | 5 |
 | `replay/frameptr` | 3 | 0 | 12 | 15 |
 | `be/beintmission` | 2 | 0 | 50 | 52 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
@@ -426,8 +427,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 1 | 0 | 113 | 114 |
 | `animation/gameanimmap` | 1 | 0 | 0 | 1 |
 | `be/be` | 1 | 0 | 9 | 10 |
+| `be/beintnewrace` | 1 | 0 | 29 | 30 |
 | `bx/appman` | 1 | 0 | 8 | 9 |
 | `bx/dlmall` | 1 | 0 | 30 | 31 |
+| `camera/cameraalgolist` | 1 | 0 | 0 | 1 |
 | `dirtysock/tags` | 1 | 0 | 39 | 40 |
 | `fe/debugfe` | 1 | 0 | 52 | 53 |
 | `fe/felocale` | 1 | 0 | 7 | 8 |
@@ -441,6 +444,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 1 | 0 | 48 | 49 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
 | `scripter/ssxscriptengine` | 1 | 0 | 139 | 140 |
+| `sound/audiointerface` | 1 | 0 | 0 | 1 |
 | `sound/ssxAudio` | 1 | 0 | 82 | 83 |
 | `visualfx/aivisualeffectsman` | 1 | 0 | 4 | 5 |
 | `world/worldview` | 1 | 0 | 25 | 26 |
@@ -5391,7 +5395,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintnewrace`
 
-0 matching, 0 partial, 30 not started (30 total)
+1 matching, 0 partial, 29 not started (30 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENewRaceInterface::getLocationID(void) const` | Matching | 75.00% | 16 |
 
 ### `be/beintoption`
 
@@ -5489,7 +5497,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/cameraalgolist`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCameraAlgoList::cCameraAlgoList(void)` | Matching | 100.00% | 16 |
 
 ### `camera/cameracontroller`
 
@@ -6018,7 +6030,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/screentint`
 
-0 matching, 0 partial, 5 not started (5 total)
+3 matching, 0 partial, 2 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScreenTint::LightningRedColour` | Matching | 99.50% | 16 |
+| `cScreenTint::LightningGreenColour` | Matching | 99.50% | 16 |
+| `cScreenTint::LightningBlueColour` | Matching | 99.50% | 16 |
 
 ### `replay/frame`
 
@@ -6132,7 +6150,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/audiointerface`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAudioInterface::bxAudio` | Matching | 99.50% | 8 |
 
 ### `sound/bankmanager`
 

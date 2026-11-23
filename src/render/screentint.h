@@ -1,1 +1,21 @@
-//Known file in project
+#ifndef RENDER_SCREENTINT_H
+#define RENDER_SCREENTINT_H
+
+#include "common.h"
+
+// Unnamed small-data floats used by the lightning colour getters. The three per-channel values are consecutive
+// and probably the PSP build's static members m_LightningColourR/G/B; D_004A469C is the factor they share.
+extern float D_004A469C;
+extern float D_004A46A0;
+extern float D_004A46A4;
+extern float D_004A46A8;
+
+// Screen tint and lightning flashes. Only the members decompiled so far are declared.
+class cScreenTint {
+public:
+    static float LightningRedColour();
+    static float LightningGreenColour();
+    static float LightningBlueColour();
+};
+
+#endif /* RENDER_SCREENTINT_H */

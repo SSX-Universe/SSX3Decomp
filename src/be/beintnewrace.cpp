@@ -1,4 +1,5 @@
 #include "common.h"
+#include "be/beintnewrace.h"
 
 INCLUDE_ASM("be/beintnewrace", cBENewRaceInterface_getThis);
 
@@ -15,6 +16,12 @@ INCLUDE_ASM("be/beintnewrace", func_00144B20);
 INCLUDE_ASM("be/beintnewrace", getLocation__C19cBENewRaceInterface);
 
 INCLUDE_ASM("be/beintnewrace", getLocationID__C19cBENewRaceInterface);
+#ifdef SKIP_ASM
+int cBENewRaceInterface::getLocationID() const
+{
+    return D_00535C08[0];
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", getLocationName__C19cBENewRaceInterface);
 
