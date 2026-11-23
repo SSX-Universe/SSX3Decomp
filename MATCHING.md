@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 742 | 4.92% |
+| Matching | 749 | 4.96% |
 | Partial | 19 | 0.13% |
-| Not started | 14,331 | 94.96% |
+| Not started | 14,324 | 94.91% |
 | **Total** | **15,092** | |
 
-Code matched: 45,000 of 3,317,856 bytes (1.36%).
+Code matched: 45,368 of 3,317,856 bytes (1.37%).
 
 ## Per-file summary
 
@@ -32,6 +32,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 13 | 0 | 61 | 74 |
 | `object/rollermodifier` | 9 | 0 | 3 | 12 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
+| `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
 | `fe/fememcard` | 7 | 0 | 57 | 64 |
 | `ui/uitext` | 6 | 0 | 9 | 15 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
@@ -5543,7 +5544,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggerlist`
 
-0 matching, 0 partial, 16 not started (16 total)
+7 matching, 0 partial, 9 not started (16 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCameraTriggerList::init` | Matching | 100.00% | 32 |
+| `cCameraTriggerList::insert(tCameraTrigger *, int)` | Matching | 100.00% | 80 |
+| `cCameraTriggerList::initHeader` | Matching | 100.00% | 24 |
+| `cCameraTriggerList::readHeader(char **, int)` | Matching | 95.45% | 88 |
+| `cCameraTriggerList::purge` | Matching | 93.75% | 64 |
+| `cCameraTriggerList::readCookie(char **)` | Matching | 90.00% | 40 |
+| `tCameraTrigger::~tCameraTrigger(void)` | Matching | 90.00% | 40 |
 
 ### `camera/trigger/cameratriggerman`
 
