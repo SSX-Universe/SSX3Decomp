@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-11-23.
+Snapshot as of 2026-11-24.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-11-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 826 | 5.47% |
+| Matching | 829 | 5.49% |
 | Partial | 19 | 0.13% |
-| Not started | 14,247 | 94.40% |
+| Not started | 14,244 | 94.38% |
 | **Total** | **15,092** | |
 
-Code matched: 47,616 of 3,317,856 bytes (1.44%).
+Code matched: 47,696 of 3,317,856 bytes (1.44%).
 
 ## Per-file summary
 
@@ -42,11 +42,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/chunkresolve` | 6 | 0 | 19 | 25 |
 | `bxrandom` | 3 | 2 | 5 | 10 |
 | `replay/frame` | 5 | 0 | 16 | 21 |
+| `bx/statsman` | 4 | 0 | 116 | 120 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `md5` | 4 | 0 | 0 | 4 |
 | `animation/animsequencer` | 3 | 0 | 35 | 38 |
-| `bx/statsman` | 3 | 0 | 117 | 120 |
 | `camera/trigger/cameratriggerman` | 3 | 0 | 14 | 17 |
+| `object/splinemodifier` | 3 | 0 | 26 | 29 |
 | `render/screentint` | 3 | 0 | 2 | 5 |
 | `replay/frameptr` | 3 | 0 | 12 | 15 |
 | `scripter/scriptentity` | 3 | 0 | 4 | 7 |
@@ -453,7 +454,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 1 | 0 | 93 | 94 |
 | `main/ssxapp` | 1 | 0 | 16 | 17 |
 | `movie/movieplayer` | 1 | 0 | 29 | 30 |
-| `object/splinemodifier` | 1 | 0 | 28 | 29 |
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `path/pathsys` | 1 | 0 | 27 | 28 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
@@ -5536,13 +5536,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/statsman`
 
-3 matching, 0 partial, 117 not started (120 total)
+4 matching, 0 partial, 116 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMCOverlayManager::isManagerDone` | Matching | 100.00% | 16 |
 | `func_0023E2C0()` | Matching | 100.00% | 8 |
 | `func_0023E4F0()` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::GatherDeviceInfo` | Matching | 87.50% | 32 |
 
 ### `bxrandom`
 
@@ -6014,11 +6015,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/splinemodifier`
 
-1 matching, 0 partial, 28 not started (29 total)
+3 matching, 0 partial, 26 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMultiSplineModifier::incFocusCount(tInstanceRecord *)` | Matching | 100.00% | 16 |
 | `cMultiSplineModifier::decFocusCount(tInstanceRecord *)` | Matching | 100.00% | 16 |
+| `cMultiSplineModifier::updateRootTransform` | Matching | 87.50% | 32 |
 
 ### `object/spring`
 

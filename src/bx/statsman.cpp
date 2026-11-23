@@ -242,6 +242,12 @@ INCLUDE_ASM("bx/statsman", getDeviceNumberString__17cMCOverlayManagerPUsi);
 INCLUDE_ASM("bx/statsman", func_00241E18);
 
 INCLUDE_ASM("bx/statsman", GatherDeviceInfo__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::GatherDeviceInfo()
+{
+    GatherDeviceInfo(mCurrCheckDevice);
+}
+#endif
 
 INCLUDE_ASM("bx/statsman", InitiateFileCheck__17cMCOverlayManager);
 

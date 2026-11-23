@@ -34,6 +34,12 @@ INCLUDE_ASM("object/splinemodifier", func_0035A550);
 INCLUDE_ASM("object/splinemodifier", update__20cMultiSplineModifier);
 
 INCLUDE_ASM("object/splinemodifier", updateRootTransform__20cMultiSplineModifier);
+#ifdef SKIP_ASM
+void cMultiSplineModifier::updateRootTransform()
+{
+    updateNodes();
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", cMultiSplineModifier_setupOverlapSystem);
 
@@ -42,6 +48,12 @@ INCLUDE_ASM("object/splinemodifier", func_0035A780);
 INCLUDE_ASM("object/splinemodifier", updateOverlapSystem__20cMultiSplineModifier);
 
 INCLUDE_ASM("object/splinemodifier", incFocusCount__20cMultiSplineModifierP15tInstanceRecord);
+#ifdef SKIP_ASM
+void cMultiSplineModifier::incFocusCount(tInstanceRecord* instance)
+{
+    FocusCount++;
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", decFocusCount__20cMultiSplineModifierP15tInstanceRecord);
 #ifdef SKIP_ASM

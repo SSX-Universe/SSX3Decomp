@@ -69,9 +69,14 @@ class cMCOverlayManager {
 public:
     static cMCOverlayManager* getManager();
     bool isManagerDone();
+    void GatherDeviceInfo();
+    void GatherDeviceInfo(int device);
 
     /* 0x000 */ char Unknown000[0x130];
     /* 0x130 */ tMCOverlayManagerState mState;
+    /* 0x134 */ char Unknown134[0x2F4];
+    /* 0x428 */ int mSelectedDevice; // PSP 0x32C
+    /* 0x42C */ int mCurrCheckDevice;
 };
 
 #endif /* BX_STATSMAN_H */
