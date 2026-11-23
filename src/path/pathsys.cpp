@@ -1,4 +1,5 @@
 #include "common.h"
+#include "path/pathsys.h"
 
 INCLUDE_ASM("path/pathsys", func_0026A9B0);
 
@@ -48,6 +49,19 @@ INCLUDE_ASM("path/pathsys", func_0026B508);
 INCLUDE_ASM("path/pathsys", func_0026B550);
 
 INCLUDE_ASM("path/pathsys", isStartpoint__C8cPathSys14tPathStartTypei);
+#ifdef SKIP_ASM
+bool cPathSys::isStartpoint(tPathStartType type, int arg) const
+{
+    for (int i = 0; i < NumStartpoints; i++)
+    {
+        if (Startpoints[i].Type == type && Startpoints[i].Arg == arg)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", getStartpoint__C8cPathSys14tPathStartTypei);
 

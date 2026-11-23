@@ -11,12 +11,12 @@ Snapshot as of 2026-11-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 829 | 5.49% |
+| Matching | 835 | 5.53% |
 | Partial | 19 | 0.13% |
-| Not started | 14,244 | 94.38% |
+| Not started | 14,238 | 94.34% |
 | **Total** | **15,092** | |
 
-Code matched: 47,696 of 3,317,856 bytes (1.44%).
+Code matched: 48,080 of 3,317,856 bytes (1.45%).
 
 ## Per-file summary
 
@@ -58,8 +58,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/debugfe` | 2 | 0 | 51 | 53 |
 | `fe/festatetitle` | 2 | 0 | 5 | 7 |
 | `main/sectionman` | 2 | 0 | 29 | 31 |
+| `path/pathsys` | 2 | 0 | 26 | 28 |
+| `scripter/scsndmgr` | 2 | 0 | 6 | 8 |
 | `util/objectinterface` | 2 | 0 | 9 | 11 |
 | `world/world` | 2 | 0 | 10 | 12 |
+| `world/worldview` | 2 | 0 | 24 | 26 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBEScoreInterface_readFromReplayFrame` | 1 | 0 | 0 | 1 |
@@ -455,15 +458,15 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/ssxapp` | 1 | 0 | 16 | 17 |
 | `movie/movieplayer` | 1 | 0 | 29 | 30 |
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
-| `path/pathsys` | 1 | 0 | 27 | 28 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
 | `scripter/ssxscriptengine` | 1 | 0 | 139 | 140 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
 | `sound/icepick/worldtriggermanager` | 1 | 0 | 35 | 36 |
 | `sound/ssxAudio` | 1 | 0 | 82 | 83 |
+| `ui/uiengine` | 1 | 0 | 11 | 12 |
 | `ui/uithing` | 1 | 0 | 15 | 16 |
 | `visualfx/aivisualeffectsman` | 1 | 0 | 4 | 5 |
-| `world/worldview` | 1 | 0 | 25 | 26 |
+| `visualfx/cutscenetransitionman` | 1 | 0 | 7 | 8 |
 | `worldpainter/worldpainterquery` | 1 | 0 | 110 | 111 |
 
 ## Full per-file breakdown
@@ -6053,11 +6056,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/pathsys`
 
-1 matching, 0 partial, 27 not started (28 total)
+2 matching, 0 partial, 26 not started (28 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0026ADA0()` | Matching | 100.00% | 8 |
+| `cPathSys::isStartpoint(tPathStartType, int) const` | Matching | 94.44% | 72 |
 
 ### `render/beziercache`
 
@@ -6274,7 +6278,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scsndmgr`
 
-0 matching, 0 partial, 8 not started (8 total)
+2 matching, 0 partial, 6 not started (8 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScriptSoundBankManager::GetEmptyBankInfo` | Matching | 100.00% | 56 |
+| `cScriptSoundBankManager::GetBankInfo(int)` | Matching | 94.44% | 72 |
 
 ### `scripter/ssxscriptengine`
 
@@ -6430,7 +6439,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uiengine`
 
-0 matching, 0 partial, 12 not started (12 total)
+1 matching, 0 partial, 11 not started (12 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUITextureBank::getElementByHashname(unsigned int)` | Matching | 100.00% | 56 |
 
 ### `ui/uigroup`
 
@@ -6735,7 +6748,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/cutscenetransitionman`
 
-0 matching, 0 partial, 8 not started (8 total)
+1 matching, 0 partial, 7 not started (8 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCutSceneTransitionMan::Pause(bool)` | Matching | 94.44% | 72 |
 
 ### `visualfx/fxloader`
 
@@ -6811,11 +6828,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldview`
 
-1 matching, 0 partial, 25 not started (26 total)
+2 matching, 0 partial, 24 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldView::purge` | Matching | 100.00% | 8 |
+| `cWorldView::isSectionUnLoaded(unsigned int)` | Matching | 92.86% | 56 |
 
 ### `world/wscriptcache`
 

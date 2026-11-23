@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ui/uiengine.h"
 
 INCLUDE_ASM("ui/uiengine", cUIEngine_loadFile);
 
@@ -15,6 +16,19 @@ INCLUDE_ASM("ui/uiengine", func_00398078);
 INCLUDE_ASM("ui/uiengine", cUITextureBank_setData);
 
 INCLUDE_ASM("ui/uiengine", getElementByHashname__14cUITextureBankUi);
+#ifdef SKIP_ASM
+cTextureElement* cUITextureBank::getElementByHashname(unsigned int hash)
+{
+    for (int i = 0; i < mNumElements; i++)
+    {
+        if (mpElements[i].mHashID == hash)
+        {
+            return &mpElements[i];
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uiengine", func_003983B8);
 

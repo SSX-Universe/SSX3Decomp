@@ -35,6 +35,16 @@ INCLUDE_ASM("world/worldview", func_003A9820);
 INCLUDE_ASM("world/worldview", cWorldView_isSectionLoaded);
 
 INCLUDE_ASM("world/worldview", isSectionUnLoaded__10cWorldViewUi);
+#ifdef SKIP_ASM
+bool cWorldView::isSectionUnLoaded(unsigned int section)
+{
+    if (!mp_Hdr || section >= mp_Hdr->m_uiNumSections)
+    {
+        return false;
+    }
+    return mp_SectionState[section].state == kSectionState_Unloaded;
+}
+#endif
 
 INCLUDE_ASM("world/worldview", loadSection__10cWorldViewUif);
 

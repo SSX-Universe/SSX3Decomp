@@ -1,0 +1,24 @@
+#ifndef SCRIPTER_SCSNDMGR_H
+#define SCRIPTER_SCSNDMGR_H
+
+#include "common.h"
+
+// A sound bank loaded for a script. Size 0xC.
+struct tScriptSoundBankInfo {
+    /* 0x0 */ int userID;
+    /* 0x4 */ int bankNum;
+    /* 0x8 */ char* pData; // 0 when the slot is free
+};
+
+// The sound banks scripts have loaded. Size 0x10.
+class cScriptSoundBankManager {
+public:
+    tScriptSoundBankInfo* GetBankInfo(int userID);
+    tScriptSoundBankInfo* GetEmptyBankInfo();
+
+    /* 0x0 */ int mMemFlags;
+    /* 0x4 */ int mMaxBanks;
+    /* 0x8 */ tScriptSoundBankInfo* mpBankInfo;
+};
+
+#endif /* SCRIPTER_SCSNDMGR_H */
