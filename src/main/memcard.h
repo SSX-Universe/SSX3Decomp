@@ -69,7 +69,7 @@ enum tMCOverlayManagerAction {
 };
 
 // The memory card device interface. Virtual order is the PSP build's declaration order; PS2 code confirms
-// slots 5 (CheckDevice), 11 (IsBusy), 44 (SetWriteFailed), 69 (GetMaxDevices) and 73 (DidErrorOccur).
+// slots 5, 9, 11, 44, 52, 65, 67, 69 and 73.
 // The PSP build has no implementation class, so parameter lists are unknown: the second and third
 // overloads only have placeholder parameters.
 class cMemCard {
@@ -127,8 +127,8 @@ public:
     virtual bool IsInvalid(int);
     virtual bool IsDamaged();
     virtual bool IsDamaged(int);
-    virtual bool IsAvailable();
-    virtual bool IsAvailable(int);
+    virtual bool IsAvailable(int device);
+    virtual bool IsAvailable(int, int);
     virtual bool IsActionable();
     virtual bool IsFormatted();
     virtual bool IsFormatted(int);
@@ -140,9 +140,9 @@ public:
     virtual bool IsRemovable(int);
     virtual bool CardChanged();
     virtual void GetStatus();
-    virtual bool IsFileSlotBroken();
+    virtual bool IsFileSlotBroken(int slot);
     virtual bool IsFileSlotDisabled();
-    virtual bool HasFileName();
+    virtual bool HasFileName(int slot);
     virtual int GetMaxFiles();
     virtual int GetMaxDevices();
     virtual void GetDeviceName();
@@ -183,6 +183,14 @@ public:
     void UpdateSaveFile();
     void UpdateSaveTooBig();
     void UpdateSaveFailed();
+    void UpdateLoadCorrupt();
+    void UpdateDeleteProgress();
+    void UpdateLoadFailed();
+    void UpdatePreSaveFileDelete();
+    void UpdatePreSaveFile();
+    void UpdateInitFileCheckDevice();
+    void UpdateFormatProgress();
+    void UpdateInitFormatProgress();
     int getMaxDevicesSupported();
     void UpdateFormatFailed();
     void UpdateInitFormatFailed();
@@ -214,11 +222,15 @@ public:
     /* 0x030 */ tQueryCallback callbackDeleteDone;
     /* 0x034 */ char Unknown034[0x4];
     /* 0x038 */ tCallback callbackFileNotFound;
-    /* 0x03C */ char Unknown03C[0x30];
+    /* 0x03C */ char Unknown03C[0x2C];
+    /* 0x068 */ tQueryCallback callbackIsDeletePressed;
     /* 0x06C */ tQueryCallback callbackIsCancelPressed;
     /* 0x070 */ char Unknown070[0x14];
     /* 0x084 */ tQueryCallback callbackIsRetryPressed;
-    /* 0x088 */ char Unknown088[0x24];
+    /* 0x088 */ char Unknown088[0x10];
+    /* 0x098 */ tCallback callbackDisplayNoFiles;
+    /* 0x09C */ tCallback callbackDisplayNoCards;
+    /* 0x0A0 */ char Unknown0A0[0xC];
     /* 0x0AC */ tCallback callbackSysRecheckFile;
     /* 0x0B0 */ char Unknown0B0[0x8];
     /* 0x0B8 */ tMCOverlayManagerAction mAction;
@@ -230,7 +242,9 @@ public:
     /* 0x0E4 */ int mSavedSize;
     /* 0x0E8 */ char Unknown0E8[0x8];
     /* 0x0F0 */ int mSize;
-    /* 0x0F4 */ char Unknown0F4[0x10];
+    /* 0x0F4 */ char Unknown0F4[0x4];
+    /* 0x0F8 */ int mFileCursor;
+    /* 0x0FC */ char Unknown0FC[0x8];
     /* 0x104 */ int mStackDepth;
     /* 0x108 */ int mDisplayWaitTicks;
     /* 0x10C */ float mProgress;

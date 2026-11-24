@@ -126,6 +126,24 @@ void cMCOverlayManager::UpdateInitFileCheckWait()
 #endif
 
 INCLUDE_ASM("main/memcard", UpdateInitFileCheckDevice__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::UpdateInitFileCheckDevice()
+{
+    if (!mpMemCard->IsBusy())
+    {
+        if (!mpMemCard->IsAvailable(mSelectedDevice))
+        {
+            SetState(kMCOverlay_CheckCardsWait);
+            callbackDisplayNoCards();
+        }
+        else
+        {
+            InitiateFileCheck();
+            callbackDisplayNoFiles();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", UpdateFileExists__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -252,6 +270,25 @@ INCLUDE_ASM("main/memcard", UpdateReadingCard__17cMCOverlayManager);
 INCLUDE_ASM("main/memcard", UpdateFormatConfirm__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", UpdateFormatProgress__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::UpdateFormatProgress()
+{
+    if (mDisplayWaitTicks-- <= 0)
+    {
+        if (!mpMemCard->IsBusy())
+        {
+            if (mpMemCard->DidFormatFail())
+            {
+                SetState(kMCOverlay_FormatFailed);
+            }
+            else
+            {
+                SetState(kMCOverlay_PreSaveFile);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", UpdateFormatFailed__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -331,8 +368,37 @@ void cMCOverlayManager::UpdateSaveDone()
 #endif
 
 INCLUDE_ASM("main/memcard", UpdatePreSaveFile__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::UpdatePreSaveFile()
+{
+    if (mpMemCard->HasFileName(mFileCursor) || mpMemCard->IsFileSlotBroken(mFileCursor))
+    {
+        SetState(kMCOverlay_PreSaveFileDelete);
+    }
+    else
+    {
+        SetState(kMCOverlay_CreateFile);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", UpdatePreSaveFileDelete__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::UpdatePreSaveFileDelete()
+{
+    if (!mpMemCard->IsBusy())
+    {
+        if (mpMemCard->DidErrorOccur())
+        {
+            SetState(kMCOverlay_SaveFailed);
+        }
+        else
+        {
+            SetState(kMCOverlay_CreateFile);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", UpdateCreateFile__17cMCOverlayManager);
 
@@ -386,6 +452,22 @@ void cMCOverlayManager::ReturnToDevSelectScreen()
 INCLUDE_ASM("main/memcard", UpdateSaveClosing__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", UpdateLoadFailed__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::UpdateLoadFailed()
+{
+    if (!mpMemCard->IsBusy())
+    {
+        if (callbackIsCancelPressed())
+        {
+            SetState(kMCOverlay_CheckCards);
+        }
+        else if (callbackIsRetryPressed())
+        {
+            SetState(kMCOverlay_ReadingCard);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", UpdateLoadFileNotFound__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -399,6 +481,26 @@ void cMCOverlayManager::UpdateLoadFileNotFound()
 INCLUDE_ASM("main/memcard", UpdateSaveCorrupt__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", UpdateLoadCorrupt__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::UpdateLoadCorrupt()
+{
+    if (!mpMemCard->IsBusy())
+    {
+        if (callbackIsCancelPressed())
+        {
+            CancelCardOp(true);
+        }
+        else if (callbackIsRetryPressed())
+        {
+            RetryCardOp();
+        }
+        else
+        {
+            callbackIsDeletePressed();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", UpdateLoadDoneWait__17cMCOverlayManager);
 
@@ -437,6 +539,22 @@ INCLUDE_ASM("main/memcard", UpdateLoadClosing__17cMCOverlayManager);
 INCLUDE_ASM("main/memcard", UpdateDeleteConfirm__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", UpdateDeleteProgress__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::UpdateDeleteProgress()
+{
+    if (!mpMemCard->IsBusy())
+    {
+        if (mpMemCard->DidErrorOccur())
+        {
+            SetState(kMCOverlay_DeleteFailed);
+        }
+        else
+        {
+            SetState(kMCOverlay_DeleteDoneWait);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", UpdateDeleteFailed__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -473,6 +591,25 @@ INCLUDE_ASM("main/memcard", UpdateOverwriteConfirm__17cMCOverlayManager);
 INCLUDE_ASM("main/memcard", UpdateInitFormatConfirm__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", UpdateInitFormatProgress__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::UpdateInitFormatProgress()
+{
+    if (mDisplayWaitTicks-- <= 0)
+    {
+        if (!mpMemCard->IsBusy())
+        {
+            if (mpMemCard->DidFormatFail())
+            {
+                SetState(kMCOverlay_InitFormatFailed);
+            }
+            else
+            {
+                SetState(kMCOverlay_InitFormatDone);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", UpdateInitFormatFailed__17cMCOverlayManager);
 #ifdef SKIP_ASM
