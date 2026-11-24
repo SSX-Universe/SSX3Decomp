@@ -15,6 +15,10 @@ public:
     void setRiderCheatCharID(int rider, int cheatCharID);
     int getRiderCheatCharID(int rider) const;
     int getControllerMapping(int rider) const;
+    void setRiderCharID(int rider, int charID);
+    void setRiderCtrlID(int rider, int ctrlID);
+    int getHumanRider(bool second);
+    const char* getPlayerName(int player) const;
 };
 
 #endif /* BE_BEINTPLAYER_H */

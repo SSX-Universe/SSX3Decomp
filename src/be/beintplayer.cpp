@@ -1,4 +1,8 @@
 #include "common.h"
+#include "util/bxustr.h"
+#include "hashvalue.h"
+#include "fe/felocale.h"
+#include "main/ssxapp.h"
 #include "be/beintplayer.h"
 #include <string.h>
 
@@ -51,6 +55,25 @@ INCLUDE_ASM("be/beintplayer", getLastHub__C21cBENewPlayerInterfacei);
 INCLUDE_ASM("be/beintplayer", func_00146E10);
 
 INCLUDE_ASM("be/beintplayer", getHumanRider__21cBENewPlayerInterfaceb);
+#ifdef SKIP_ASM
+// The first human-controlled rider, or the second one when second is set; -1 if there isn't one.
+int cBENewPlayerInterface::getHumanRider(bool second)
+{
+    int found = 0;
+    for (int rider = 0; rider < 6; rider++)
+    {
+        if (cBELibrary::playerDB[getPlayerID(rider)].iControllerID >= 0)
+        {
+            if (!second || found == 1)
+            {
+                return rider;
+            }
+            found++;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_00146F40);
 
@@ -65,8 +88,35 @@ void cBENewPlayerInterface::setPlayerName(int player, const char* name)
 #endif
 
 INCLUDE_ASM("be/beintplayer", getPlayerName__C21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+// 94.05%: same locale-call register pattern as cMCOverlayManager::GetTitleString.
+// The player's name; an empty one is replaced with the localised default ("Player N").
+const char* cBENewPlayerInterface::getPlayerName(int player) const
+{
+    char* name = cBELibrary::playerDB[player].strUserName;
+    if (strlen(name) == 0)
+    {
+        unsigned short text[104];
+        sprintf(text, D_004A28A8->getFELocale()->getStringByHash(GetHashValue32("kT_MEMPlayerName")), player + 1);
+        strcpy(name, text);
+    }
+    return name;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", setRiderCtrlID__21cBENewPlayerInterfaceii);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::setRiderCtrlID(int rider, int ctrlID)
+{
+    int player = getPlayerID(rider);
+    cBELibrary::playerDB[player].iControllerID = ctrlID;
+    if (ctrlID >= 0)
+    {
+        cBELibrary::playerDB[player].iHumanID = player;
+        cBELibrary::playerDB[player].iIsMissionMan = false;
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_00147290);
 
@@ -75,6 +125,20 @@ INCLUDE_ASM("be/beintplayer", func_001472C8);
 INCLUDE_ASM("be/beintplayer", getPlayerCtrlID__C21cBENewPlayerInterfacei);
 
 INCLUDE_ASM("be/beintplayer", setRiderCharID__21cBENewPlayerInterfaceii);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::setRiderCharID(int rider, int charID)
+{
+    int player = getPlayerID(rider);
+    if (cBELibrary::playerDB[player].iIsMissionMan == 1)
+    {
+        cBELibrary::playerDB[player].cCharacterID = cBELibrary::playerDB[0].cCharacterID;
+    }
+    else
+    {
+        cBELibrary::playerDB[player].cCharacterID = charID;
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", getRiderCharID__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM

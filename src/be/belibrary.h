@@ -93,7 +93,8 @@ class cBEPlayerDB {
 public:
     /* 0x00 */ char strUserName[12];
     /* 0x0C */ int iControllerID;
-    /* 0x10 */ unsigned int Unknown10 : 2;
+    /* 0x10 */ unsigned int iHumanID : 1; // a full int in the PSP build
+    /* 0x10 */ unsigned int iUseDualShock : 1;
     /* 0x10 */ unsigned int iIsMissionMan : 1;
     /* 0x11 */ char cCharacterID;
     /* 0x12 */ char cCheatCharacterID;

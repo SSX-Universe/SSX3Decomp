@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 985 | 6.53% |
-| Partial | 28 | 0.19% |
-| Not started | 14,079 | 93.29% |
+| Matching | 988 | 6.55% |
+| Partial | 29 | 0.19% |
+| Not started | 14,075 | 93.26% |
 | **Total** | **15,092** | |
 
-Code matched: 62,808 of 3,320,780 bytes (1.89%).
+Code matched: 63,184 of 3,320,780 bytes (1.90%).
 
 ## Per-file summary
 
@@ -33,10 +33,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnewrace` | 14 | 0 | 16 | 30 |
 | `ui/uistate` | 14 | 0 | 5 | 19 |
 | `ai/ridermetrix` | 12 | 0 | 53 | 65 |
+| `be/beintplayer` | 11 | 1 | 44 | 56 |
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `object/rollermodifier` | 10 | 0 | 2 | 12 |
-| `be/beintplayer` | 8 | 0 | 48 | 56 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
 | `ai/ai` | 7 | 0 | 53 | 60 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
@@ -5344,12 +5344,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintplayer`
 
-8 matching, 0 partial, 48 not started (56 total)
+11 matching, 1 partial, 44 not started (56 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBENewPlayerInterface::getHumanRider(bool)` | Matching | 99.76% | 168 |
 | `cBENewPlayerInterface::setRiderCheatCharID(int, int)` | Matching | 99.38% | 64 |
 | `cBENewPlayerInterface::getPlayerID(int)` | Matching | 98.33% | 24 |
+| `cBENewPlayerInterface::setRiderCtrlID(int, int)` | Matching | 96.07% | 112 |
+| `cBENewPlayerInterface::setRiderCharID(int, int)` | Matching | 95.42% | 96 |
+| `cBENewPlayerInterface::getPlayerName(int) const` | Partial | 94.05% | 176 |
 | `cBENewPlayerInterface::getControllerMapping(int) const` | Matching | 93.12% | 64 |
 | `cBENewPlayerInterface::isMissionMan(int)` | Matching | 93.12% | 64 |
 | `cBENewPlayerInterface::setPlayerName(int, char const *)` | Matching | 92.14% | 56 |
