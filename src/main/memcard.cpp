@@ -27,7 +27,7 @@ INCLUDE_ASM("main/memcard", func_0023C8F0);
 
 INCLUDE_ASM("main/memcard", func_0023CA28);
 
-INCLUDE_ASM("main/memcard", func_0023CA70);
+INCLUDE_ASM("main/memcard", readClose__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", func_0023CAA0);
 
@@ -782,6 +782,43 @@ void cMCOverlayManager::UpdateLoadStart()
 #endif
 
 INCLUDE_ASM("main/memcard", UpdateLoadProgress__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::UpdateLoadProgress()
+{
+    mDisplayWaitTicks--;
+    mProgress = (float)mpMemCard->GetDataSize() / (float)mSize;
+    if (mpMemCard->DidErrorOccur())
+    {
+        SetState(kMCOverlay_LoadFailed);
+        callbackReadFailed();
+    }
+    else if (mpMemCard->IsReadWaiting() == 1)
+    {
+        if (mLoadedSize < mSize)
+        {
+            if (!callbackReadUpdate(mSize - mLoadedSize))
+            {
+                ReadFailed();
+            }
+        }
+        else if (!callbackReadEnd())
+        {
+            mpMemCard->SetBrokenFile(mFileCursor);
+            ReadFailed();
+        }
+        else
+        {
+            readClose();
+            SetState(kMCOverlay_LoadClosing);
+        }
+    }
+    else if (mpMemCard->DidErrorOccur())
+    {
+        callbackReadFailed();
+        SetState(kMCOverlay_LoadFailed);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", UpdateLoad__17cMCOverlayManager);
 
@@ -1128,7 +1165,7 @@ void cMCOverlayManager::WriteFailed(bool cancel)
 
 INCLUDE_ASM("main/memcard", func_00241200);
 
-INCLUDE_ASM("main/memcard", func_00241240);
+INCLUDE_ASM("main/memcard", ReadFailed__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", func_002412A0);
 

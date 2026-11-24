@@ -106,7 +106,7 @@ public:
     virtual void SetAllDevicesChanged();
     virtual void StartFileSlotRead();
     virtual void ReadData();
-    virtual bool IsReadWaiting();
+    virtual int IsReadWaiting();
     virtual void SetReadClose();
     virtual void SetReadFailed();
     virtual void CreateFileSlot();
@@ -115,7 +115,7 @@ public:
     virtual void StartFileSlotWrite(int);
     virtual void StartFileSlotWrite(int, int);
     virtual void SetFileSlotInfo();
-    virtual void SetBrokenFile();
+    virtual void SetBrokenFile(int slot);
     virtual void WriteData();
     virtual int IsWriteWaiting();
     virtual void SetWriteClose();
@@ -187,6 +187,9 @@ public:
     void UpdateSaveFailed();
     void UpdateLoadCorrupt();
     void writeClose();
+    void readClose();
+    void ReadFailed();
+    void UpdateLoadProgress();
     void UpdateDeleteDoneWait();
     void UpdateInitDeleteProgress();
     void UpdateSaveProgress();
@@ -241,7 +244,10 @@ public:
     /* 0x004 */ bool (*callbackWriteUpdate)(int remaining);
     /* 0x008 */ tCallback callbackWriteEnd;
     /* 0x00C */ tCallback callbackSaveSuccess;
-    /* 0x010 */ char Unknown010[0x18];
+    /* 0x010 */ char Unknown010[0xC];
+    /* 0x01C */ bool (*callbackReadUpdate)(int remaining);
+    /* 0x020 */ tQueryCallback callbackReadEnd;
+    /* 0x024 */ char Unknown024[0x4];
     /* 0x028 */ tCallback callbackReadSuccess;
     /* 0x02C */ tCallback callbackReadFailed;
     /* 0x030 */ tQueryCallback callbackDeleteDone;
@@ -269,7 +275,8 @@ public:
     /* 0x0C8 */ bool mCardChanged;
     /* 0x0CC */ char Unknown0CC[0x18];
     /* 0x0E4 */ int mSavedSize;
-    /* 0x0E8 */ char Unknown0E8[0x8];
+    /* 0x0E8 */ int mLoadedSize;
+    /* 0x0EC */ char Unknown0EC[0x4];
     /* 0x0F0 */ int mSize;
     /* 0x0F4 */ char Unknown0F4[0x4];
     /* 0x0F8 */ int mFileCursor;
