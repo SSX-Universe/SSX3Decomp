@@ -28,4 +28,11 @@ public:
     /* 0x4 */ tPathStartpoint* Startpoints;
 };
 
+struct t3Vector;
+
+// Copy a value out of path data.
+void pathREAD_t3Vector(t3Vector* dest, const char* src);
+void pathREAD_tInt32(int* dest, const char* src);
+void pathREAD_float(float* dest, const char* src);
+
 #endif /* PATH_PATHSYS_H */

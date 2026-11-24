@@ -45,7 +45,7 @@ Per the current decomp split:
   "post" functions in which rider pairs are dispatched (`0x0013F178`, `0x0013F488`, `0x00139C88`, `0x0013BFA8`,
   `0x00137860`, `0x00138640`), the human route score `0x001446E8`, and the slot getter `0x00140B80`.
 - `src/be/beintaggression.cpp`: rider relationships (`0x00155BF0`, `0x00155E58`).
-- `src/bx/bxrandom.cpp`: the shared random generator `0x00317810` (`AIrand__Fv`).
+- `src/bx/bxutil.cpp`: the shared random generator `0x00317810` (`AIrand__Fv`).
 - `src/bx/bxstringctor.cpp` (as split): path projection/sampling primitives `0x0026A428`..`0x0026AFB8`.
 - `src/main/gamemode.cpp`: roster build `0x0023A4F0`, results ordering `0x00238BF8`, race results `0x0023A760`.
 - `src/fe/ovstatehud.cpp` and `asm/1137E8.s`: the in-race place display (`0x001EA930`, `0x0021E1B0`,

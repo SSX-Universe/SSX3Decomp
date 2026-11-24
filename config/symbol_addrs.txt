@@ -6,10 +6,10 @@ getHashValue__11tHashName64PCc = 0x00317690; //type:func
 BXsrand__FUi = 0x003177C8; //type:func
 BXrand__Fv = 0x003177F0; //type:func
 AIrand__Fv = 0x00317810; //type:func
-AIrandf__Fff = 0x00317830; //type:func
-func_00317890__Fff = 0x00317890; //type:func
-cBxPseudoRng_Seed = 0x00317958; //type:func
-cBxPseudoRng_NextInt__FPCUi = 0x00317a08; //type:func
+AIfrand__Fff = 0x00317830; //type:func
+AIrangernd__Fff = 0x00317890; //type:func
+seed__7cRandomUi = 0x00317958; //type:func
+random__7cRandom = 0x00317a08; //type:func
 
 cCrowdAnim2D_update = 0x002DBAC0; //type:func
 cCrowdAnim2D_advanceFrame = 0x002DBA08; //type:func
@@ -975,6 +975,9 @@ delayComboChainReset__12cRiderMetrixf = 0x00117708; //type:func
 
 getRiderCheatCharID__C21cBENewPlayerInterfacei = 0x00147410; //type:func
 setPlayerName__21cBENewPlayerInterfaceiPCc = 0x00147138; //type:func
+
+AIgetseed__FPUi = 0x003178E0; //type:func
+init__7cRandom = 0x00317930; //type:func
 
 // Spreadsheet Auto Generation
 
@@ -3128,6 +3131,7 @@ GrManPSP = 0x004A52D4; // size:0x4
 GMrandom = 0x004C9548;
 BXrandom = 0x004FF018;
 AIrandom = 0x004FF030;
+InitSeed = 0x0048DCB0; // cRandom default state (PSP name)
 gFileSysOpts = 0x00519BF8;
 __thenan_df = 0x0052ADC0;
 

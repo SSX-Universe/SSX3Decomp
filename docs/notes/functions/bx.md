@@ -18,15 +18,15 @@ Segment `0x00268890`-`0x0026B310`.
 - **`0x0026AFB8`** - Candidate path search for AI routes and reset: filters on field +0x3C, orders candidates and applies a candidate limit. *[static]*
 - **`0x0026B178`** - Three-candidate bounding-box ordering for course path selection. *[static]*
 
-## `src/bx/bxrandom.cpp`
+## `src/bx/bxutil.cpp`
 
 Segment `0x003177C8`-`0x00317AE8`.
 
 - **`0x003177F0`** `BXrand__Fv` - Draws one value from the visual/presentation random generator (six-word state at `0x004FF018`, same algorithm as the gameplay RNG; each draw increments state word 5). Consumers include particle births and emitter seeds/flipbook phase (`0x00370E14`), grind chunks, emitters `0x003710D0`, camera splash and shake, ScreenTint lightning, crowd flashes, MeshAnim, flag wind, audio helper `0x002ADF60` and awards. All race draws happen in the game update (about 6-10 per tick), never at render time. *[PS2]*
 - **`0x00317810`** `AIrand__Fv` - Gameplay RNG draw on the shared state at `0x004FF030`; draws must be consumed in the original order across riders. Used by builtin 77. *[PS2]*
-- **`0x00317830`** `AIrandf__Fff` - Draws one value from the gameplay/shared RNG (`0x004FF030`); spline ctor `0x00359460` makes one draw even with zero jitter. *[PS2]*
-- **`0x00317958`** `cBxPseudoRng_Seed` - Seeds a six-word add-with-carry generator. *[PS2]*
-- **`0x00317A08`** `cBxPseudoRng_NextInt` - Draws from a six-word add-with-carry generator (same generator type as the shared game RNG). *[PS2]*
+- **`0x00317830`** `AIfrand__Fff` - Draws one value from the gameplay/shared RNG (`0x004FF030`); spline ctor `0x00359460` makes one draw even with zero jitter. *[PS2]*
+- **`0x00317958`** `cRandom::seed` - Seeds a six-word add-with-carry generator. *[PS2]*
+- **`0x00317A08`** `cRandom::random` - Draws from a six-word add-with-carry generator (same generator type as the shared game RNG). *[PS2]*
 
 ## `src/bx/ps2main.cpp`
 

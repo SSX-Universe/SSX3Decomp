@@ -155,7 +155,7 @@ Distances are in cm. Speeds are given to the builtins in km/h and converted with
 
 - **Construction.** Builtin 19 (`0x002FDED0`, key defaults at `0x004FB778`) → `0x00355AD0` allocates `F0h` bytes →
   ctor `0x00359460`. The ctor binds the path, converts the speed, and starts at distance 0, or at L for a negative
-  speed. It always makes one random draw through `0x00317830` (`AIrandf__Fff`), even when the jitter is zero (see
+  speed. It always makes one random draw through `0x00317830` (`AIfrand__Fff`), even when the jitter is zero (see
   random-streams.md). The attach `0x003554B0` sets instance flags `&~20h | 40h` (entity route) and the radius.
 - **Tick `0x00359698`.** `distance += speed / 60`. End mode 1 loops and 2 ping-pongs. Modes 0 and 4 stop at the end
   (0, or L − 0.1) and set the finished flag.

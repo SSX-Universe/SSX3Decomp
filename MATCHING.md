@@ -11,12 +11,12 @@ Snapshot as of 2026-11-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 868 | 5.75% |
-| Partial | 23 | 0.15% |
-| Not started | 14,201 | 94.10% |
+| Matching | 880 | 5.83% |
+| Partial | 21 | 0.14% |
+| Not started | 14,191 | 94.03% |
 | **Total** | **15,092** | |
 
-Code matched: 50,800 of 3,320,236 bytes (1.53%).
+Code matched: 51,624 of 3,320,236 bytes (1.55%).
 
 ## Per-file summary
 
@@ -33,16 +33,17 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 13 | 0 | 6 | 19 |
 | `ai/ridermetrix` | 12 | 0 | 53 | 65 |
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
+| `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `object/rollermodifier` | 10 | 0 | 2 | 12 |
 | `be/beintplayer` | 8 | 0 | 48 | 56 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
 | `fe/fememcard` | 7 | 0 | 59 | 66 |
+| `path/pathsys` | 6 | 0 | 25 | 31 |
 | `ui/uitext` | 6 | 0 | 9 | 15 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `world/chunkresolve` | 6 | 0 | 19 | 25 |
 | `animation/animsequencer` | 5 | 0 | 33 | 38 |
-| `bxrandom` | 3 | 2 | 5 | 10 |
 | `replay/frame` | 5 | 0 | 23 | 28 |
 | `bx/statsman` | 4 | 0 | 116 | 120 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
@@ -56,7 +57,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fepopup` | 2 | 1 | 302 | 305 |
 | `main/sectionman` | 3 | 0 | 28 | 31 |
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
-| `path/pathsys` | 3 | 0 | 28 | 31 |
 | `render/screentint` | 3 | 0 | 2 | 5 |
 | `replay/frameptr` | 3 | 0 | 12 | 15 |
 | `replay/replay` | 3 | 0 | 52 | 55 |
@@ -70,6 +70,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/debugfe` | 2 | 0 | 51 | 53 |
 | `fe/festatetitle` | 2 | 0 | 5 | 7 |
 | `fe/ovstateautosave` | 2 | 0 | 4 | 6 |
+| `main/gamemode` | 2 | 0 | 5 | 7 |
 | `render/particle` | 2 | 0 | 44 | 46 |
 | `scripter/scsndmgr` | 2 | 0 | 6 | 8 |
 | `sound/ssxAudio` | 2 | 0 | 81 | 83 |
@@ -5479,6 +5480,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 48 not started (48 total)
 
+### `bx/bxutil`
+
+10 matching, 0 partial, 0 not started (10 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `BXrand()` | Matching | 100.00% | 32 |
+| `AIrand()` | Matching | 100.00% | 32 |
+| `AIfrand(float, float)` | Matching | 100.00% | 96 |
+| `AIsetseed(unsigned int*)` | Matching | 100.00% | 40 |
+| `cRandom::random` | Matching | 100.00% | 224 |
+| `cRandom::seed(unsigned int)` | Matching | 97.73% | 176 |
+| `AIrangernd(float, float)` | Matching | 95.00% | 80 |
+| `BXsrand(unsigned int)` | Matching | 90.00% | 40 |
+| `AIgetseed(unsigned int*)` | Matching | 90.00% | 40 |
+| `cRandom::init` | Matching | 90.00% | 40 |
+
 ### `bx/cubicspline`
 
 0 matching, 0 partial, 4 not started (4 total)
@@ -5518,18 +5536,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_0023E2C0()` | Matching | 100.00% | 8 |
 | `func_0023E4F0()` | Matching | 100.00% | 8 |
 | `cMCOverlayManager::GatherDeviceInfo` | Matching | 87.50% | 32 |
-
-### `bxrandom`
-
-3 matching, 2 partial, 5 not started (10 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `BXrand()` | Matching | 100.00% | 32 |
-| `AIrand()` | Matching | 100.00% | 32 |
-| `AIrandf(float, float)` | Partial | 99.12% | 96 |
-| `func_00317890(float, float)` | Matching | 95.00% | 80 |
-| `BXsrand(unsigned int)` | Partial | 89.50% | 40 |
 
 ### `camera/camera`
 
@@ -5944,7 +5950,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamemode`
 
-0 matching, 0 partial, 7 not started (7 total)
+2 matching, 0 partial, 5 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `GMrand()` | Matching | 100.00% | 32 |
+| `GMsrand(unsigned int)` | Matching | 90.00% | 40 |
 
 ### `main/gamemodehandler`
 
@@ -6199,11 +6210,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/pathsys`
 
-3 matching, 0 partial, 28 not started (31 total)
+6 matching, 0 partial, 25 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0026ADA0()` | Matching | 100.00% | 8 |
+| `pathREAD_t3Vector(t3Vector*, const char*)` | Matching | 100.00% | 32 |
+| `pathREAD_tInt32(int*, const char*)` | Matching | 100.00% | 32 |
+| `pathREAD_float(float*, const char*)` | Matching | 100.00% | 32 |
 | `cPathSys::getStartpoint(tPathStartType, int) const` | Matching | 96.15% | 104 |
 | `cPathSys::isStartpoint(tPathStartType, int) const` | Matching | 94.44% | 72 |
 

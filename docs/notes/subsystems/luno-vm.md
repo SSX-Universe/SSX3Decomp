@@ -392,7 +392,7 @@ draw. The tick `0x00341D48` advances 1/60 s per game tick in the entity pass, th
 (`0x0034EBA0` → `0x0030A688`); a finished once-mode player runs slot 4 (`0x0034FCC0` → `0x0030A598`). (PS2)
 
 **19, Spline (`0x002FDED0`).** Speed in km/h × 27.777779 (cm/s), starting at 0, or at the path length for a
-negative speed; the constructor makes one `AIrandf__Fff` draw (`0x00317830`) even with zero jitter. At the path end
+negative speed; the constructor makes one `AIfrand__Fff` draw (`0x00317830`) even with zero jitter. At the path end
 the entity update `0x00356198` runs handler slot 4 (entity vtable +0x114, `0x0034FD00`). For the stop-mode pieces
 (Snow Jam rockets, spin twins, dragons) that slot calls builtin 16, which turns the entity into an emitter, frees the
 spline and attaches a PositionModifier (`0x00356F10`) holding the end matrix. (PS2)

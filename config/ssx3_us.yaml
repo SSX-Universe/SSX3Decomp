@@ -759,7 +759,7 @@ segments:
       - [0x217cd0, cpp, bx/appman]
       - [0x218458, asm]
       - [0x218618, cpp, hashvalue]
-      - [0x2187c8, cpp, bxrandom]
+      - [0x2187c8, cpp, bx/bxutil]
       - [0x218ae8, asm]
       - [0x218f38, cpp, bx/bx]
       - [0x218f98, asm]

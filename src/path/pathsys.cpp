@@ -1,5 +1,7 @@
 #include "common.h"
 #include "path/pathsys.h"
+#include "bx/bxutil.h"
+#include "vector.h"
 
 INCLUDE_ASM("path/pathsys", func_0026A9B0);
 
@@ -98,8 +100,35 @@ INCLUDE_RODATA("path/pathsys", D_00481448);
 INCLUDE_RODATA("path/pathsys", D_00481478);
 
 INCLUDE_ASM("path/pathsys", pathREAD_t3Vector__FP8t3VectorPCc);
+#ifdef SKIP_ASM
+void pathREAD_t3Vector(t3Vector* dest, const char* src)
+{
+    if ((const char*)dest != src)
+    {
+        MEM_copy(dest, src, sizeof(t3Vector));
+    }
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", pathREAD_tInt32__FPiPCc);
+#ifdef SKIP_ASM
+void pathREAD_tInt32(int* dest, const char* src)
+{
+    if ((const char*)dest != src)
+    {
+        MEM_copy(dest, src, sizeof(int));
+    }
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", pathREAD_float__FPfPCc);
+#ifdef SKIP_ASM
+void pathREAD_float(float* dest, const char* src)
+{
+    if ((const char*)dest != src)
+    {
+        MEM_copy(dest, src, sizeof(float));
+    }
+}
+#endif
 

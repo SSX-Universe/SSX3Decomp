@@ -15,7 +15,7 @@ mistaken for EE addresses.
 
 ## Where it lives
 
-- `src/bx/bxrandom.cpp`: the generator (`0x00317958` `cBxPseudoRng_Seed`, `0x00317A08` `cBxPseudoRng_NextInt`)
+- `src/bx/bxutil.cpp`: the generator (`0x00317958` `cRandom::seed`, `0x00317A08` `cRandom::random`)
   and all the wrappers from `0x003177C8` (`BXsrand__FUi`) to `0x00317930`.
 - `src/bx/ps2main.cpp`: the boot seed, inside `0x0031ADB0` (`systemInit`).
 - `src/main/gameload.cpp`: `0x0022EBC8` (`cGame_load`), which draws the roster seed, and the race game update
@@ -28,7 +28,7 @@ mistaken for EE addresses.
   `src/camera/camera.cpp`, `src/sound/bankmonitor.cpp`, `src/sound/soundsys.cpp`, and the camera splash in the
   unsplit segment `asm/1F1548.s`.
 - Gameplay-stream consumers: `asm/1218.s` (rider pairs, crash and related rider code), `src/ai/computer.cpp`,
-  `src/ai/ai.cpp`, `asm/14B10.s`, `src/ai/control/handplantcontrol.cpp`, plus the `AIrandf__Fff` callers listed
+  `src/ai/ai.cpp`, `asm/14B10.s`, `src/ai/control/handplantcontrol.cpp`, plus the `AIfrand__Fff` callers listed
   below.
 - State save and restore: `src/replay/replay.cpp`, `src/replay/playbackman.cpp`, `asm/156860.s`
   (`cGameComm_syncGame`).
@@ -38,7 +38,7 @@ mistaken for EE addresses.
 | Stream | State | Draw | Seeded | Working names in older notes |
 |---|---|---|---|---|
 | Presentation | `0x004FF018`, 6 words | `0x003177F0` `BXrand__Fv` | once at boot, by `0x003177C8` (`BXsrand__FUi`) | visual RNG, particle RNG, presentation generator |
-| Gameplay | `0x004FF030`, 6 words | `0x00317810` `AIrand__Fv`, `0x00317830` `AIrandf__Fff`, `0x00317890` | reset to the seed-0 state at the event load | gameplay RNG, shared game RNG, world RNG |
+| Gameplay | `0x004FF030`, 6 words | `0x00317810` `AIrand__Fv`, `0x00317830` `AIfrand__Fff`, `0x00317890` | reset to the seed-0 state at the event load | gameplay RNG, shared game RNG, world RNG |
 | Roster | `0x004C9548`, 6 words | `0x00237CD8` | `0x00237CB0`, from one presentation draw in `cGame_load` | roster generator |
 | Visual LCG | `0x004A3AFC` (gp+0xA0C), 1 word | inline in each consumer | not covered here | visual LCG, trail LCG |
 | VU random | VU `RINIT`/`RNEXT` | VU microcode | per emitter (see below) | sprite LFSR |
@@ -46,7 +46,7 @@ mistaken for EE addresses.
 `0x004FF018` and `0x004FF030` are adjacent 24-byte objects. There is no separate per-rider generator. Every rider,
 human or computer, draws from the one gameplay state in the order the tick runs them.
 
-## The six-word generator (cBxPseudoRng)
+## The six-word generator (cRandom)
 
 ### State layout
 
@@ -60,7 +60,7 @@ Because w5 counts draws, the difference in w5 between two snapshots of the same 
 between them. **(PS2)**: stepping the generator by the change in w5 between consecutive savestates of a Snow Jam race
 lands exactly on the next savestate's six words, for all 44 pairs tested.
 
-### `0x00317A08` `cBxPseudoRng_NextInt(state)`
+### `0x00317A08` `cRandom::random(state)`
 
 It takes a pointer to the six words and returns a full 32-bit value:
 
@@ -81,7 +81,7 @@ return s
   checked (see below).
 - The only direct callers are `BXrand__Fv`, `AIrand__Fv` and the roster wrapper `0x00237CD8`.
 
-### `0x00317958` `cBxPseudoRng_Seed(state, seed)`
+### `0x00317958` `cRandom::seed(state, seed)`
 
 Each word is the seed plus a running sum of six fixed constants (mod 2^32): `w[i] = seed + K0 + ... + Ki`.
 
@@ -101,15 +101,15 @@ Each word is the seed plus a running sum of six fixed constants (mod 2^32): `w[i
 - **Test vector (PS2):** boot seed `182200h` gives `B57109A9h` as the 130th draw. That is the roster seed of the
   reference sessions.
 
-### Wrappers in `src/bx/bxrandom.cpp`
+### Wrappers in `src/bx/bxutil.cpp`
 
 | Address | Name | Behaviour |
 |---|---|---|
-| `0x003177C8` | `BXsrand__FUi` | `cBxPseudoRng_Seed(0x004FF018, seed)`. Its one caller is the boot. |
-| `0x003177F0` | `BXrand__Fv` | `cBxPseudoRng_NextInt(0x004FF018)`. It has 99 call sites in 34 functions. |
-| `0x00317810` | `AIrand__Fv` | `cBxPseudoRng_NextInt(0x004FF030)`. It has 36 call sites in 21 functions, one of them `AIrandf__Fff`. |
-| `0x00317830` | `AIrandf__Fff(a, b)` | One `AIrand` draw r. It computes u = float_bits((r & `7FFFFFh`) \| `3F800000h`) − 1.0, which is in [0, 1), and returns a + (b − a)·u. |
-| `0x00317890` | – | a + b·`AIrandf(-1, 1)`: a value centred on a. Its only caller is the LiveComp constructor `0x00341AA0`. |
+| `0x003177C8` | `BXsrand__FUi` | `cRandom::seed(0x004FF018, seed)`. Its one caller is the boot. |
+| `0x003177F0` | `BXrand__Fv` | `cRandom::random(0x004FF018)`. It has 99 call sites in 34 functions. |
+| `0x00317810` | `AIrand__Fv` | `cRandom::random(0x004FF030)`. It has 36 call sites in 21 functions, one of them `AIfrand__Fff`. |
+| `0x00317830` | `AIfrand__Fff(a, b)` | One `AIrand` draw r. It computes u = float_bits((r & `7FFFFFh`) \| `3F800000h`) − 1.0, which is in [0, 1), and returns a + (b − a)·u. |
+| `0x00317890` | `AIrangernd__Fff(c, r)` | a + b·`AIfrand(-1, 1)`: a value centred on a. Its only caller is the LiveComp constructor `0x00341AA0`. |
 | `0x003178E0` | – | Copies the 24 gameplay-stream bytes out to a buffer, through the block copy `0x003E6574` (probably memcpy; unconfirmed). |
 | `0x00317908` | – | Copies 24 bytes from a buffer into the gameplay stream. |
 | `0x00317930` | – | Copies the seed-0 block `0x0048DCB0` into the six words its argument points to. |
@@ -174,8 +174,8 @@ Callers of the copy helpers:
 
 ### Roster generator `0x004C9548`
 
-- `0x00237CB0(seed)` is `cBxPseudoRng_Seed(0x004C9548, seed)`. `0x00237CD8()` is
-  `cBxPseudoRng_NextInt(0x004C9548)`.
+- `0x00237CB0(seed)` is `cRandom::seed(0x004C9548, seed)`. `0x00237CD8()` is
+  `cRandom::random(0x004C9548)`.
 - **Normal path.** `cGame_load` draws `BXrand` at `0x0022EFE8` (return address `0x0022EFF0`) and passes the value to
   `0x00237CB0`.
 - **Sync path.** `cGameComm_syncGame` first restores the gameplay stream (`0x0025861C`), then draws `AIrand` at
@@ -525,7 +525,7 @@ The hook totals equal the change in w5.
 | `0x00258448` (`cGameComm_syncGame`) | 1 | roster seed on the sync path |
 | `0x00311710` | 1 | not described |
 
-### Callers of `AIrandf__Fff`
+### Callers of `AIfrand__Fff`
 
 | Function | Sites | What it is |
 |---|---|---|

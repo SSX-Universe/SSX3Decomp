@@ -1,8 +1,22 @@
 #include "common.h"
+#include "main/gamemode.h"
+#include "bx/bxutil.h"
 
 INCLUDE_ASM("main/gamemode", GMsrand__FUi);
+#ifdef SKIP_ASM
+void GMsrand(unsigned int seed)
+{
+    GMrandom.seed(seed);
+}
+#endif
 
 INCLUDE_ASM("main/gamemode", GMrand__Fv);
+#ifdef SKIP_ASM
+unsigned int GMrand()
+{
+    return GMrandom.random();
+}
+#endif
 
 INCLUDE_ASM("main/gamemode", cGameModeMan_getGM);
 
