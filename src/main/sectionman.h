@@ -19,6 +19,7 @@ public:
     void init();
     tSectionManEvent* getNextActiveEvent(tSectionManEvent* event);
     bool isPreLoadModeDone();
+    ~cSectionMan(); // Add destructor declaration
 
     // The event pool comes first, as in the PSP build: 51 events on PS2 (0x198 bytes), 61 on PSP.
     /* 0x000 */ tSectionManEvent m_EventPool[51];
@@ -27,5 +28,4 @@ public:
     /* 0x1A0 */ char Unknown1A0[0x10];
     /* 0x1B0 */ cGame* mpGame; // PSP 0x2F0
 };
-
 #endif /* MAIN_SECTIONMAN_H */
