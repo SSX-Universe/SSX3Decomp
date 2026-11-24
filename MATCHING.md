@@ -11,12 +11,12 @@ Snapshot as of 2026-11-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 867 | 5.74% |
+| Matching | 868 | 5.75% |
 | Partial | 23 | 0.15% |
-| Not started | 14,202 | 94.10% |
+| Not started | 14,201 | 94.10% |
 | **Total** | **15,092** | |
 
-Code matched: 50,768 of 3,320,236 bytes (1.53%).
+Code matched: 50,800 of 3,320,236 bytes (1.53%).
 
 ## Per-file summary
 
@@ -49,6 +49,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `md5` | 4 | 0 | 0 | 4 |
 | `world/streamman` | 4 | 0 | 7 | 11 |
 | `world/world` | 4 | 0 | 8 | 12 |
+| `world/worldview` | 3 | 1 | 22 | 26 |
 | `ai/rider` | 3 | 0 | 111 | 114 |
 | `be/beintmission` | 3 | 0 | 49 | 52 |
 | `camera/trigger/cameratriggerman` | 3 | 0 | 14 | 17 |
@@ -63,7 +64,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/icepick/worldtriggermanager` | 3 | 0 | 35 | 38 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
 | `ui/uithing` | 2 | 1 | 13 | 16 |
-| `world/worldview` | 2 | 1 | 23 | 26 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
 | `bx/dlmall` | 2 | 0 | 29 | 31 |
 | `camera/race/racealgorithms` | 2 | 0 | 45 | 47 |
@@ -7054,12 +7054,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldview`
 
-2 matching, 1 partial, 23 not started (26 total)
+3 matching, 1 partial, 22 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldView::purge` | Matching | 100.00% | 8 |
 | `cWorldView::isSectionUnLoaded(unsigned int)` | Matching | 92.86% | 56 |
+| `cWorldView::getNumSections` | Matching | 87.50% | 32 |
 | `cWorldView::loadSection(unsigned int, float)` | Partial | 49.72% | 144 |
 
 ### `world/wscriptcache`

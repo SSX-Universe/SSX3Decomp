@@ -36,7 +36,6 @@ unsigned int cWorldView::getNumSections()
     {
         return 0;
     }
-    
     return mp_Hdr->m_uiNumSections;
 }
 #endif
@@ -44,6 +43,7 @@ unsigned int cWorldView::getNumSections()
 INCLUDE_ASM("world/worldview", func_003A9820);
 
 INCLUDE_ASM("world/worldview", cWorldView_isSectionLoaded);
+
 INCLUDE_ASM("world/worldview", isSectionUnLoaded__10cWorldViewUi);
 #ifdef SKIP_ASM
 bool cWorldView::isSectionUnLoaded(unsigned int section)
@@ -54,8 +54,8 @@ bool cWorldView::isSectionUnLoaded(unsigned int section)
     }
     return mp_SectionState[section].state == kSection_Empty;
 }
-
 #endif
+
 INCLUDE_ASM("world/worldview", loadSection__10cWorldViewUif);
 #ifdef SKIP_ASM
 // Queues a section for loading (or cancels a queued unload). Fails only while it's unloading.
