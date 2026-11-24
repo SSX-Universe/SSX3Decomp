@@ -25,8 +25,34 @@ INCLUDE_ASM("world/worldview", func_003A95C0);
 INCLUDE_ASM("world/worldview", setFocus__10cWorldView14eStreamFocusIDRC8t4Vectorf);
 
 INCLUDE_ASM("world/worldview", getFocus__10cWorldView14eStreamFocusIDR8t4VectorRf);
+#ifdef SKIP_ASM
+bool cWorldView::getFocus(eStreamFocusID id, t4Vector& pos, float& radius)
+{
+    if (!m_StreamFocus[id].m_bActive)
+    {
+        return false;
+    }
+    refreshStreamFocus(id);
+    pos = m_StreamFocus[id].m_v4LoadPos;
+    radius = m_StreamFocus[id].m_fSafeRadius - 0.5f;
+    return radius > 0.0f;
+}
+#endif
 
 INCLUDE_ASM("world/worldview", getTestFocus__10cWorldView14eStreamFocusIDR8t4VectorRf);
+#ifdef SKIP_ASM
+bool cWorldView::getTestFocus(eStreamFocusID id, t4Vector& pos, float& radius)
+{
+    if (!m_StreamFocus[id].m_bActive)
+    {
+        return false;
+    }
+    refreshStreamFocus(id);
+    pos = m_StreamFocus[id].m_v4LoadPos;
+    radius = m_StreamFocus[id].m_fSafeTestRadius - 0.5f;
+    return radius > 0.0f;
+}
+#endif
 
 INCLUDE_ASM("world/worldview", getNumSections__10cWorldView);
 #ifdef SKIP_ASM
@@ -96,5 +122,5 @@ INCLUDE_ASM("world/worldview", func_003A9AC0);
 
 INCLUDE_ASM("world/worldview", func_003A9BB8);
 
-INCLUDE_ASM("world/worldview", func_003A9D60);
+INCLUDE_ASM("world/worldview", refreshStreamFocus__10cWorldView14eStreamFocusID);
 

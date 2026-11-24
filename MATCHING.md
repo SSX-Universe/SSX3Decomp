@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,004 | 6.65% |
+| Matching | 1,006 | 6.67% |
 | Partial | 30 | 0.20% |
-| Not started | 14,058 | 93.15% |
+| Not started | 14,056 | 93.14% |
 | **Total** | **15,092** | |
 
-Code matched: 64,256 of 3,320,780 bytes (1.93%).
+Code matched: 64,544 of 3,320,780 bytes (1.94%).
 
 ## Per-file summary
 
@@ -46,6 +46,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/pathsys` | 6 | 0 | 25 | 31 |
 | `ui/uithing` | 5 | 1 | 12 | 18 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
+| `world/worldview` | 5 | 1 | 20 | 26 |
 | `animation/animsequencer` | 5 | 0 | 33 | 38 |
 | `replay/frame` | 5 | 0 | 23 | 28 |
 | `camera/trigger/cameratriggerman` | 4 | 0 | 13 | 17 |
@@ -56,7 +57,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uidef` | 4 | 0 | 10 | 14 |
 | `world/streamman` | 4 | 0 | 7 | 11 |
 | `world/world` | 4 | 0 | 15 | 19 |
-| `world/worldview` | 3 | 1 | 22 | 26 |
 | `ai/rider` | 3 | 0 | 111 | 114 |
 | `be/beintmission` | 3 | 0 | 49 | 52 |
 | `be/beintscore` | 3 | 0 | 18 | 21 |
@@ -7172,11 +7172,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldview`
 
-3 matching, 1 partial, 22 not started (26 total)
+5 matching, 1 partial, 20 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldView::purge` | Matching | 100.00% | 8 |
+| `cWorldView::getFocus(eStreamFocusID, t4Vector &, float &)` | Matching | 100.00% | 144 |
+| `cWorldView::getTestFocus(eStreamFocusID, t4Vector &, float &)` | Matching | 100.00% | 144 |
 | `cWorldView::isSectionUnLoaded(unsigned int)` | Matching | 92.86% | 56 |
 | `cWorldView::getNumSections` | Matching | 87.50% | 32 |
 | `cWorldView::loadSection(unsigned int, float)` | Partial | 49.72% | 144 |

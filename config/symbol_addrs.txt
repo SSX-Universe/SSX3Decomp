@@ -1173,6 +1173,8 @@ getTestFocus__10cWorldView14eStreamFocusIDR8t4VectorRf = 0x003A9770; //type:func
 Collision__15cRollerModifierPC12tCollideInfoPC14tIntersectInfo = 0x0035DDE8; //type:func
 RenderVideo__10cVidEngine = 0x00283AF8; //type:func
 
+refreshStreamFocus__10cWorldView14eStreamFocusID = 0x003A9D60; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

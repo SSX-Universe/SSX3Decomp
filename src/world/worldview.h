@@ -2,6 +2,7 @@
 #define WORLD_WORLDVIEW_H
 
 #include "common.h"
+#include "vector.h"
 
 struct tStreamDataHeader {
     /* 0x0 */ char m_cCookie[4];
@@ -16,6 +17,25 @@ struct tSectionState {
 };
 
 // Same layout as the PSP build so far. Only the members used by decompiled code are declared.
+enum eStreamFocusID {
+    kStreamFocus_Unknown = -1,
+    kStreamFocus_0 = 0,
+    kStreamFocus_1 = 1,
+    kStreamFocus_Num = 2,
+};
+
+// One stream focus: where the world is loaded around. Size 0x50 (bool is 4 bytes on PS2).
+struct tStreamFocusInfo {
+    /* 0x00 */ bool m_bActive;
+    /* 0x04 */ bool m_bFocusUpdate;
+    /* 0x08 */ int m_iFocusTick;
+    /* 0x10 */ t4Vector m_v4LoadPos;
+    /* 0x20 */ tBoundBox m_FocusBox;
+    /* 0x40 */ float m_fLoadRadius;
+    /* 0x44 */ float m_fSafeRadius;
+    /* 0x48 */ float m_fSafeTestRadius;
+};
+
 class cWorldView {
 public:
     enum eSectionState {
@@ -32,11 +52,17 @@ public:
     void purge();
     bool isSectionUnLoaded(unsigned int section);
     unsigned int getNumSections();
+    void refreshStreamFocus(eStreamFocusID id);
+    bool getFocus(eStreamFocusID id, t4Vector& pos, float& radius);
+    bool getTestFocus(eStreamFocusID id, t4Vector& pos, float& radius);
 
     /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ tStreamDataHeader* mp_Hdr;
     /* 0x08 */ char Unknown08[0xC];
-    /* 0x14 */ tSectionState mp_SectionState[64];
+    /* 0x014 */ tSectionState mp_SectionState[64];
+    /* 0x214 */ char Unknown214[0xC];
+    /* 0x220 */ tBoundBox m_WorldBoundBox;
+    /* 0x240 */ tStreamFocusInfo m_StreamFocus[kStreamFocus_Num];
 };
 
 #endif /* WORLD_WORLDVIEW_H */
