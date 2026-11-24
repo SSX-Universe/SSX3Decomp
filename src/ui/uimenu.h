@@ -16,7 +16,7 @@ public:
 // 0x74 (PSP 0x80).
 class cUIGroup : public cUIThing {
 public:
-    /* 0x3C */ char Unknown3C[0x38];
+    /* 0x50 */ char Unknown50[0x24];
     /* 0x74 */ cList mList;
 };
 

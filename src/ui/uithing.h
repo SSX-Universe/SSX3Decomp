@@ -2,10 +2,10 @@
 #define UI_UITHING_H
 
 #include "common.h"
+#include "vector.h"
 
 class cUIAnimation;
 class cUIRenderContext;
-struct t3Vector;
 struct tUIBaseObject;
 
 class cUIThing {
@@ -17,6 +17,7 @@ public:
     void deleteAnimation();
     void playAnimation(cUIAnimation* anim, unsigned char status, unsigned short frame, bool loop);
     void applyPivot(t3Vector* pos, const t3Vector& size);
+    void setPosition(const t3Vector& pos) { mPosition = pos; }
     cUIThing* getObjectByHashName(unsigned int hashName);
 
     // The PSP build has mHashName at 0x3C.
@@ -40,6 +41,8 @@ public:
     /* 0x14 */ tAttrThing mAttr;
     /* 0x18 */ char Unknown18[0x20];
     /* 0x38 */ unsigned int mHashName;
+    /* 0x3C */ char Unknown3C[0x8]; // mpEvents, mpParent
+    /* 0x44 */ t3Vector mPosition;
 };
 
 #endif /* UI_UITHING_H */

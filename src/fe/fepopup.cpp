@@ -1,4 +1,5 @@
 #include "common.h"
+#include "fe/fepopup.h"
 
 INCLUDE_RODATA("fe/fepopup", D_004644A8);
 
@@ -1011,6 +1012,17 @@ INCLUDE_ASM("fe/fepopup", scaleBackground__12cScreenPopupG8t3Vector);
 INCLUDE_ASM("fe/fepopup", resizeBackground__12cScreenPopupG8t3Vectorff);
 
 INCLUDE_ASM("fe/fepopup", centerOffset__12cScreenPopup);
+#ifdef SKIP_ASM
+float cScreenPopup::centerOffset()
+{
+    float offset = 0.0f;
+    if (!mbCenterText)
+    {
+        offset = (640.0f - mvCurSize.x) * 0.5f - mvPosTitle.x;
+    }
+    return offset;
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", centerPopup__12cScreenPopup);
 
@@ -1035,6 +1047,18 @@ INCLUDE_ASM("fe/fepopup", createTitleBar__12cScreenPopupP10cPopupInfo);
 INCLUDE_ASM("fe/fepopup", adjustMenuPosition__12cScreenPopup);
 
 INCLUDE_ASM("fe/fepopup", adjustButtonPosition__12cScreenPopup);
+#ifdef SKIP_ASM
+void cScreenPopup::adjustButtonPosition()
+{
+    if (mpButtonGroup)
+    {
+        t3Vector pos = mvPosButtons;
+        pos.y += mvButtonOffset.y;
+        pos.x += mvButtonOffset.x;
+        mpButtonGroup->setPosition(pos);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", changePivot__12cScreenPopupP7cUITextUcf);
 
@@ -1059,6 +1083,17 @@ INCLUDE_ASM("fe/fepopup", func_001C9938);
 INCLUDE_ASM("fe/fepopup", func_001C9B28);
 
 INCLUDE_ASM("fe/fepopup", increaseBoxSize__12cScreenPopupR8t3VectorR5tRect);
+#ifdef SKIP_ASM
+// Grows the box to the widest line and adds the line's height.
+void cScreenPopup::increaseBoxSize(t3Vector& size, tRect& rect)
+{
+    if (size.x < rect.W)
+    {
+        size.x = rect.W;
+    }
+    size.y += rect.H;
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", cScreenPopup_createConfirmationPopup);
 

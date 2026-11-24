@@ -11,12 +11,12 @@ Snapshot as of 2026-11-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 865 | 5.73% |
-| Partial | 22 | 0.15% |
-| Not started | 14,205 | 94.12% |
+| Matching | 867 | 5.74% |
+| Partial | 23 | 0.15% |
+| Not started | 14,202 | 94.10% |
 | **Total** | **15,092** | |
 
-Code matched: 50,616 of 3,317,856 bytes (1.53%).
+Code matched: 50,768 of 3,317,856 bytes (1.53%).
 
 ## Per-file summary
 
@@ -51,6 +51,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 3 | 0 | 111 | 114 |
 | `be/beintmission` | 3 | 0 | 49 | 52 |
 | `camera/trigger/cameratriggerman` | 3 | 0 | 14 | 17 |
+| `fe/fepopup` | 2 | 1 | 292 | 295 |
 | `main/sectionman` | 3 | 0 | 28 | 31 |
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
 | `path/pathsys` | 3 | 0 | 25 | 28 |
@@ -5673,7 +5674,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fepopup`
 
-0 matching, 0 partial, 295 not started (295 total)
+2 matching, 1 partial, 292 not started (295 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScreenPopup::adjustButtonPosition` | Matching | 96.15% | 104 |
+| `cScreenPopup::increaseBoxSize(t3Vector &, tRect &)` | Matching | 91.67% | 48 |
+| `cScreenPopup::centerOffset` | Partial | 80.94% | 64 |
 
 ### `fe/fereal`
 
