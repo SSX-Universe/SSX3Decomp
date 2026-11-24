@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("wscript/wscriptprocess", cWScriptProcess_cWScriptProcess);
+INCLUDE_ASM("wscript/wscriptprocess", __15cWScriptProcessP11cWScriptManUiPC19tWScriptProcessData);
 
 INCLUDE_ASM("wscript/wscriptprocess", func_00307738);
 

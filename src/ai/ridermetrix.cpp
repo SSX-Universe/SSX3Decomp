@@ -40,7 +40,7 @@ cRiderMetrix::~cRiderMetrix()
 }
 #endif
 
-INCLUDE_ASM("ai/ridermetrix", cRiderMetrix_linkToRider);
+INCLUDE_ASM("ai/ridermetrix", linkToRider__12cRiderMetrixP6cRider);
 
 INCLUDE_ASM("ai/ridermetrix", resetHUDfx__12cRiderMetrix);
 #ifdef SKIP_ASM

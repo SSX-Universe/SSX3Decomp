@@ -14,7 +14,7 @@ INCLUDE_ASM("fe/feasyncfile", cFEAsyncManager_Load1PeakPic);
 
 INCLUDE_ASM("fe/feasyncfile", LoadLocationPic__15cFEAsyncManager13eBELocationIDib);
 
-INCLUDE_ASM("fe/feasyncfile", cFEAsyncManager_UnloadFEAsyncFile);
+INCLUDE_ASM("fe/feasyncfile", UnloadFEAsyncFile__15cFEAsyncManageri);
 
 INCLUDE_ASM("fe/feasyncfile", cFEAsyncManager_GetFileStatus);
 

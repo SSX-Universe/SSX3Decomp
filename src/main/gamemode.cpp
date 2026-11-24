@@ -26,7 +26,7 @@ INCLUDE_RODATA("main/gamemode", D_0047C0A8);
 
 INCLUDE_RODATA("main/gamemode", D_0047C0B8);
 
-INCLUDE_ASM("main/gamemode", cGameModeMan_initGameMode);
+INCLUDE_ASM("main/gamemode", initGameMode__12cGameModeMani);
 
 INCLUDE_ASM("main/gamemode", func_002382B8);
 

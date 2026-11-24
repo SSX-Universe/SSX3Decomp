@@ -6,13 +6,13 @@ INCLUDE_ASM("ui/uiscreen", cUIScreen_setData);
 
 INCLUDE_ASM("ui/uiscreen", func_0039C728);
 
-INCLUDE_ASM("ui/uiscreen", cUIScreen_getFrameByLabel);
+INCLUDE_ASM("ui/uiscreen", getFrameByLabel__9cUIScreenUi);
 
-INCLUDE_ASM("ui/uiscreen", cUIScreen_getPrimaryThread);
+INCLUDE_ASM("ui/uiscreen", getPrimaryThread__9cUIScreen);
 
 INCLUDE_ASM("ui/uiscreen", cUIScreen_jumpToFrame);
 
-INCLUDE_ASM("ui/uiscreen", cUIScreen_playFrame);
+INCLUDE_ASM("ui/uiscreen", playFrame__9cUIScreenUsQ29cUIThread5tType);
 
 INCLUDE_ASM("ui/uiscreen", func_0039C978);
 
@@ -50,7 +50,7 @@ INCLUDE_ASM("ui/uiscreen", func_0039D758);
 
 INCLUDE_ASM("ui/uiscreen", update__9cUIScreen);
 
-INCLUDE_ASM("ui/uiscreen", cUIScreen_getObjectByHashName);
+INCLUDE_ASM("ui/uiscreen", getObjectByHashName__9cUIScreenUi);
 
 INCLUDE_ASM("ui/uiscreen", func_0039D8C0);
 
@@ -58,7 +58,7 @@ INCLUDE_ASM("ui/uiscreen", func_0039D948);
 
 INCLUDE_ASM("ui/uiscreen", func_0039D968);
 
-INCLUDE_ASM("ui/uiscreen", func_0039DA20);
+INCLUDE_ASM("ui/uiscreen", setValues__12cUIScrollBariii);
 
 INCLUDE_ASM("ui/uiscreen", func_0039DE68);
 

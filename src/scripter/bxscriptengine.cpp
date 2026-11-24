@@ -4,13 +4,13 @@ INCLUDE_ASM("scripter/bxscriptengine", __15cBXScriptEngine);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00281ED8);
 
-INCLUDE_ASM("scripter/bxscriptengine", cBXScriptEngine_SetupBXEngine);
+INCLUDE_ASM("scripter/bxscriptengine", SetupBXEngine__15cBXScriptEngineiii);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282020);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_002820B0);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282150);
+INCLUDE_ASM("scripter/bxscriptengine", AttachScript__15cBXScriptEnginePvi);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282178);
 
@@ -54,7 +54,7 @@ INCLUDE_ASM("scripter/bxscriptengine", func_002828B8);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282908);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_002829D0);
+INCLUDE_ASM("scripter/bxscriptengine", OnInSeqPlay__15cBXScriptEngineP17cScriptPlayerMain);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282A18);
 

@@ -25,13 +25,13 @@ INCLUDE_ASM("ai/rider", func_0011B3F8);
 
 INCLUDE_ASM("ai/rider", func_0011B678);
 
-INCLUDE_ASM("ai/rider", cRider_cRider);
+INCLUDE_ASM("ai/rider", __6cRider);
 
 INCLUDE_ASM("ai/rider", func_0011B978);
 
 INCLUDE_ASM("ai/rider", cRider_addFocusBox);
 
-INCLUDE_ASM("ai/rider", cRider_addRiderMetrix);
+INCLUDE_ASM("ai/rider", addRiderMetrix__6cRider);
 
 INCLUDE_ASM("ai/rider", func_0011BBE8);
 

@@ -1,1 +1,265 @@
-//Known file in project
+#include "common.h"
+#include "main/memcard.h"
+
+INCLUDE_ASM("main/memcard", getManager__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", func_0023C850);
+
+INCLUDE_ASM("main/memcard", func_0023C860);
+
+INCLUDE_ASM("main/memcard", isManagerDone__17cMCOverlayManager);
+#ifdef SKIP_ASM
+bool cMCOverlayManager::isManagerDone()
+{
+    return mState == kMCOverlay_Done;
+}
+#endif
+
+INCLUDE_ASM("main/memcard", func_0023C8A8);
+
+INCLUDE_ASM("main/memcard", func_0023C8B8);
+
+INCLUDE_ASM("main/memcard", func_0023C8C0);
+
+INCLUDE_ASM("main/memcard", func_0023C8D0);
+
+INCLUDE_ASM("main/memcard", func_0023C8F0);
+
+INCLUDE_ASM("main/memcard", func_0023CA28);
+
+INCLUDE_ASM("main/memcard", func_0023CA70);
+
+INCLUDE_ASM("main/memcard", func_0023CAA0);
+
+INCLUDE_ASM("main/memcard", func_0023CAE8);
+
+INCLUDE_ASM("main/memcard", func_0023CC20);
+
+INCLUDE_ASM("main/memcard", func_0023CC58);
+
+INCLUDE_ASM("main/memcard", GetTitleString__17cMCOverlayManageriPUs);
+
+INCLUDE_ASM("main/memcard", cMCOverlayManager_setTitleString);
+
+INCLUDE_ASM("main/memcard", SetState__17cMCOverlayManager22tMCOverlayManagerState);
+
+INCLUDE_ASM("main/memcard", SetAction__17cMCOverlayManager23tMCOverlayManagerAction);
+
+INCLUDE_ASM("main/memcard", ManagerGainState__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", func_0023D5E8);
+
+INCLUDE_ASM("main/memcard", update__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", managerDeviceSelectUpdate__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", func_0023D7A8);
+
+INCLUDE_ASM("main/memcard", ManagerLoadSaveUpdate__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateInitCardsCheck__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateInitCardsCheckDone__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::UpdateInitCardsCheckDone()
+{
+}
+#endif
+
+INCLUDE_ASM("main/memcard", UpdateInitFileCheckWait__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateInitFileCheckDevice__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateFileExists__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateCardChanged__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateInitFileCheck__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateInitFileCheckDone__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::UpdateInitFileCheckDone()
+{
+}
+#endif
+
+INCLUDE_ASM("main/memcard", UpdateCheckCardsWait__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateCheckCards__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateNoCardsError__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", func_0023E8A0);
+
+INCLUDE_ASM("main/memcard", CancelCardOp__17cMCOverlayManagerb);
+
+INCLUDE_ASM("main/memcard", func_0023EA90);
+
+INCLUDE_ASM("main/memcard", func_0023EB50);
+
+INCLUDE_ASM("main/memcard", UpdateCardInvalid__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateReadingCard__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateFormatConfirm__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateFormatProgress__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateFormatFailed__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateSaveFailed__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateSaveTooBig__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateNoFreeBlocks__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateSaveDone__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdatePreSaveFile__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdatePreSaveFileDelete__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateCreateFile__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateSaveFile__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateSaveProgress__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateSave__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", func_0023FAE0);
+
+INCLUDE_ASM("main/memcard", func_0023FB18);
+
+INCLUDE_ASM("main/memcard", checkDevice__17cMCOverlayManageri);
+
+INCLUDE_ASM("main/memcard", func_0023FB58);
+
+INCLUDE_ASM("main/memcard", UpdateSaveClosing__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateLoadFailed__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateLoadFileNotFound__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateSaveCorrupt__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateLoadCorrupt__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateLoadDoneWait__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateLoadDone__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateLoadConfirm__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateLoadStart__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateLoadProgress__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateLoad__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateLoadClosing__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateDeleteConfirm__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateDeleteProgress__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateDeleteFailed__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateDeleteDoneWait__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateDeleteDone__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateOverwriteConfirm__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateInitFormatConfirm__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateInitFormatProgress__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateInitFormatFailed__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateInitFormatDone__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateInitDeleteConfirm__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateInitDeleteProgress__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateInitDeleteFailed__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateInitDeleteDone__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateCardUnusable__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", UpdateCardDamaged__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", func_00240FB0);
+
+INCLUDE_ASM("main/memcard", func_00241000);
+
+INCLUDE_ASM("main/memcard", func_00241050);
+
+INCLUDE_ASM("main/memcard", func_002410A0);
+
+INCLUDE_ASM("main/memcard", func_002410D0);
+
+INCLUDE_ASM("main/memcard", func_00241138);
+
+INCLUDE_ASM("main/memcard", func_00241180);
+
+INCLUDE_ASM("main/memcard", func_00241200);
+
+INCLUDE_ASM("main/memcard", func_00241240);
+
+INCLUDE_ASM("main/memcard", func_002412A0);
+
+INCLUDE_ASM("main/memcard", func_00241380);
+
+INCLUDE_ASM("main/memcard", OnHighlightNextDevice__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", OnHighlightPrevDevice__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", func_00241678);
+
+INCLUDE_ASM("main/memcard", func_002416C0);
+
+INCLUDE_ASM("main/memcard", cMCOverlayManager_GetDeviceDisplayString);
+
+INCLUDE_ASM("main/memcard", __9cStatsMan);
+
+INCLUDE_ASM("main/memcard", func_002419D8);
+
+INCLUDE_ASM("main/memcard", cMCOverlayManager_GetDeviceTotalString);
+
+INCLUDE_ASM("main/memcard", func_00241AA0);
+
+INCLUDE_ASM("main/memcard", getMaxDevicesSupported__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", func_00241B20);
+
+INCLUDE_ASM("main/memcard", func_00241CD8);
+
+INCLUDE_ASM("main/memcard", getFileName__17cMCOverlayManager11tMCFileTypePUsi);
+
+INCLUDE_ASM("main/memcard", func_00241DC0);
+
+INCLUDE_ASM("main/memcard", getDeviceNumberString__17cMCOverlayManagerPUsi);
+
+INCLUDE_ASM("main/memcard", func_00241E18);
+
+INCLUDE_ASM("main/memcard", GatherDeviceInfo__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::GatherDeviceInfo()
+{
+    GatherDeviceInfo(mCurrCheckDevice);
+}
+#endif
+
+INCLUDE_ASM("main/memcard", InitiateFileCheck__17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", func_00242050);
+
+INCLUDE_ASM("main/memcard", GatherDeviceInfo__17cMCOverlayManageri);
+
+INCLUDE_ASM("main/memcard", __17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", _$_17cMCOverlayManager);
+

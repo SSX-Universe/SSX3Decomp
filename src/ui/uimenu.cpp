@@ -61,9 +61,9 @@ void cUIMenu::setScrollableMenu(unsigned char numItems)
 
 INCLUDE_ASM("ui/uimenu", func_0039B7A8);
 
-INCLUDE_ASM("ui/uimenu", func_0039B7B0);
+INCLUDE_ASM("ui/uimenu", findFirstHighlightable__7cUIMenuUc);
 
 INCLUDE_ASM("ui/uimenu", func_0039B878);
 
-INCLUDE_ASM("ui/uimenu", cUIMenu_setSelectedByIndex);
+INCLUDE_ASM("ui/uimenu", setSelectedByIndex__7cUIMenuUc);
 

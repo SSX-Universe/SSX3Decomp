@@ -422,7 +422,7 @@ segments:
       - [0x139348, asm]
       - [0x13ad18, cpp, main/gamemodehandler]
       - [0x13c268, asm]
-      - [0x13d808, cpp, bx/statsman]
+      - [0x13d808, cpp, main/memcard]
       - [0x143500, cpp, main/occlude]
       - [0x1435c0, asm]
       - [0x143d10, cpp, main/streampause]

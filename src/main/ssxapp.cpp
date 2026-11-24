@@ -1,6 +1,6 @@
 #include "common.h"
 #include "main/ssxapp.h"
-#include "bx/statsman.h"
+#include "main/memcard.h"
 
 INCLUDE_ASM("main/ssxapp", cSSXApp_cSSXApp);
 

@@ -64,7 +64,7 @@ INCLUDE_ASM("main/sectionman", changeMode__11cSectionMan);
 
 INCLUDE_ASM("main/sectionman", func_0022E078);
 
-INCLUDE_ASM("main/sectionman", func_0022E098);
+INCLUDE_ASM("main/sectionman", getWorldSectionIDFromBELocationID__11cSectionMan13eBELocationID);
 
 INCLUDE_ASM("main/sectionman", func_0022E0C8);
 

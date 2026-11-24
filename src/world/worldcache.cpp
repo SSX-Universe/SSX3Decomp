@@ -86,9 +86,9 @@ INCLUDE_ASM("world/worldcache", func_003A88A8);
 
 INCLUDE_ASM("world/worldcache", func_003A89C8);
 
-INCLUDE_ASM("world/worldcache", cWorldCache_addBxStreamDataTest);
+INCLUDE_ASM("world/worldcache", addBxStreamDataTest__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDUi);
 
-INCLUDE_ASM("world/worldcache", func_003A8CD0);
+INCLUDE_ASM("world/worldcache", addBxStreamDataSubmit__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDPc);
 
 INCLUDE_ASM("world/worldcache", func_003A8E20);
 

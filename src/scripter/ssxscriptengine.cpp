@@ -110,7 +110,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00278590);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00278710);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278718);
+INCLUDE_ASM("scripter/ssxscriptengine", DeInit__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", Update__16cSSXScriptEngine);
 
@@ -158,7 +158,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00279040);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00279070);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002790A0);
+INCLUDE_ASM("scripter/ssxscriptengine", ResetNISList__16cSSXScriptEngine8eNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_002790F8);
 
@@ -262,13 +262,13 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_0027B268);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027B370);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027B410);
+INCLUDE_ASM("scripter/ssxscriptengine", PurgeScriptBank__16cSSXScriptEnginei);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027B4B8);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027B528);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027B578);
+INCLUDE_ASM("scripter/ssxscriptengine", GetBankNumberByDataIdentifier__16cSSXScriptEngineii);
 
 INCLUDE_ASM("scripter/ssxscriptengine", ProcessAsyncLoadScriptBankComplete__16cSSXScriptEnginei);
 
@@ -286,7 +286,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_0027BD90);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027BDB8);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027BF50);
+INCLUDE_ASM("scripter/ssxscriptengine", IsBankLoading__16cSSXScriptEnginei);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027BF90);
 

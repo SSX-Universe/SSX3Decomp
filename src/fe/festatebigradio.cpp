@@ -36,29 +36,29 @@ INCLUDE_ASM("fe/festatebigradio", onPopupEvent__19cFEStateRequestLineP8cUIStateU
 
 INCLUDE_ASM("fe/festatebigradio", func_00197AD8);
 
-INCLUDE_ASM("fe/festatebigradio", func_00197B88);
+INCLUDE_ASM("fe/festatebigradio", updatePlayList__19cFEStateRequestLine);
 
 INCLUDE_ASM("fe/festatebigradio", func_00197BC8);
 
 INCLUDE_ASM("fe/festatebigradio", func_00197CA0);
 
-INCLUDE_ASM("fe/festatebigradio", func_00197DB8);
+INCLUDE_ASM("fe/festatebigradio", updatePlayListArrows__19cFEStateRequestLine);
 
 INCLUDE_ASM("fe/festatebigradio", func_00197E70);
 
 INCLUDE_ASM("fe/festatebigradio", func_00198118);
 
-INCLUDE_ASM("fe/festatebigradio", cFEStateRequestLine_updateHelpText);
+INCLUDE_ASM("fe/festatebigradio", updateHelpText__19cFEStateRequestLinei);
 
-INCLUDE_ASM("fe/festatebigradio", cFEStateRequestLine_updateButtonsText);
+INCLUDE_ASM("fe/festatebigradio", updateButtonsText__19cFEStateRequestLinei);
 
-INCLUDE_ASM("fe/festatebigradio", func_001985B0);
+INCLUDE_ASM("fe/festatebigradio", updateCash__19cFEStateRequestLine);
 
-INCLUDE_ASM("fe/festatebigradio", func_001985F0);
+INCLUDE_ASM("fe/festatebigradio", updateFreeSongMarkers__19cFEStateRequestLine);
 
-INCLUDE_ASM("fe/festatebigradio", cFEStateRequestLine_updateHilightedSongInfo);
+INCLUDE_ASM("fe/festatebigradio", updateHilightedSongInfo__19cFEStateRequestLinei);
 
-INCLUDE_ASM("fe/festatebigradio", func_001988D8);
+INCLUDE_ASM("fe/festatebigradio", buySong__19cFEStateRequestLinei);
 
 INCLUDE_ASM("fe/festatebigradio", func_00198988);
 

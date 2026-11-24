@@ -36,7 +36,7 @@ INCLUDE_ASM("main/game", sectionUnloading__5cGameUi);
 
 INCLUDE_ASM("main/game", func_00230430);
 
-INCLUDE_ASM("main/game", cGame_exit);
+INCLUDE_ASM("main/game", exit__5cGameb);
 
 INCLUDE_ASM("main/game", func_00230558);
 

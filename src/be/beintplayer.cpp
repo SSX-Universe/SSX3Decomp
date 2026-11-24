@@ -20,7 +20,7 @@ INCLUDE_ASM("be/beintplayer", func_00145CB0);
 
 INCLUDE_ASM("be/beintplayer", func_00145D38);
 
-INCLUDE_ASM("be/beintplayer", func_00145DD0);
+INCLUDE_ASM("be/beintplayer", setFirstTimeOnTrack__C21cBENewPlayerInterfacebi13eBELocationID);
 
 INCLUDE_ASM("be/beintplayer", func_00145E68);
 
@@ -72,7 +72,7 @@ INCLUDE_ASM("be/beintplayer", func_00147290);
 
 INCLUDE_ASM("be/beintplayer", func_001472C8);
 
-INCLUDE_ASM("be/beintplayer", func_00147318);
+INCLUDE_ASM("be/beintplayer", getPlayerCtrlID__C21cBENewPlayerInterfacei);
 
 INCLUDE_ASM("be/beintplayer", setRiderCharID__21cBENewPlayerInterfaceii);
 

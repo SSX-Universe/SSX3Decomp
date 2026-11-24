@@ -18,7 +18,7 @@ INCLUDE_ASM("object/movenode", func_003555A8);
 
 INCLUDE_ASM("object/movenode", func_00355600);
 
-INCLUDE_ASM("object/movenode", cMoveNode_addEffectModifier);
+INCLUDE_ASM("object/movenode", addEffectModifier__9cMoveNodeP15cEffectModifier);
 
 INCLUDE_ASM("object/movenode", func_003556A8);
 
@@ -54,7 +54,7 @@ INCLUDE_ASM("object/movenode", func_00355BF0);
 
 INCLUDE_ASM("object/movenode", func_00355C50);
 
-INCLUDE_ASM("object/movenode", cMoveNode_addParticle);
+INCLUDE_ASM("object/movenode", addParticle__9cMoveNodeP16tAddParticleData);
 
 INCLUDE_ASM("object/movenode", cMoveNode_addDynamicParticle);
 

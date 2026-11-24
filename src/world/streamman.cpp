@@ -2,7 +2,7 @@
 #include "world/streamman.h"
 #include <stdio.h>
 
-INCLUDE_ASM("world/streamman", cStreamMan_cStreamMan);
+INCLUDE_ASM("world/streamman", __10cStreamMan);
 
 INCLUDE_ASM("world/streamman", _$_10cStreamMan);
 

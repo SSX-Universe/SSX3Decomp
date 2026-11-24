@@ -75,7 +75,7 @@ cUIThing* cUIThing::getObjectByHashName(unsigned int hashName)
 }
 #endif
 
-INCLUDE_ASM("ui/uithing", cUIThing_getKeyframerEvent);
+INCLUDE_ASM("ui/uithing", getKeyframerEvent__8cUIThingc);
 
 INCLUDE_ASM("ui/uithing", func_0039FFA0);
 

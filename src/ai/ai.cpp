@@ -147,9 +147,9 @@ INCLUDE_ASM("ai/ai", resetRidersStatTotals__3cAI);
 
 INCLUDE_ASM("ai/ai", func_0012B200);
 
-INCLUDE_ASM("ai/ai", cAI_loadAnims);
+INCLUDE_ASM("ai/ai", loadAnims__3cAI);
 
-INCLUDE_ASM("ai/ai", func_0012B340);
+INCLUDE_ASM("ai/ai", finishRemotePlayer__3cAI);
 
 INCLUDE_ASM("ai/ai", func_0012B420);
 

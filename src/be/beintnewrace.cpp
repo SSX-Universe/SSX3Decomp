@@ -144,11 +144,11 @@ void cBENewRaceInterface::assignPlayer(int player, int rider)
 
 INCLUDE_ASM("be/beintnewrace", cBENewRaceInterface_setNumberAI);
 
-INCLUDE_ASM("be/beintnewrace", cBENewRaceInterface_setGameMode);
+INCLUDE_ASM("be/beintnewrace", setGameMode__19cBENewRaceInterface11eBEGameMode);
 
 INCLUDE_ASM("be/beintnewrace", func_00145108);
 
-INCLUDE_ASM("be/beintnewrace", cBENewRaceInterface_setGameEvent);
+INCLUDE_ASM("be/beintnewrace", setGameEvent__19cBENewRaceInterface12eBEGameEvent);
 
 INCLUDE_ASM("be/beintnewrace", func_00145340);
 

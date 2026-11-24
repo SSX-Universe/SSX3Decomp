@@ -1,11 +1,11 @@
 #include "common.h"
 #include "replay/frameptr.h"
 
-INCLUDE_ASM("replay/frameptr", cReplayFramePtr_initBlock);
+INCLUDE_ASM("replay/frameptr", initBlock__15cReplayFramePtri);
 
 INCLUDE_ASM("replay/frameptr", func_0026E950);
 
-INCLUDE_ASM("replay/frameptr", func_0026E968);
+INCLUDE_ASM("replay/frameptr", purgeBlock__15cReplayFramePtr);
 
 INCLUDE_ASM("replay/frameptr", readRewind__15cReplayFramePtr);
 #ifdef SKIP_ASM

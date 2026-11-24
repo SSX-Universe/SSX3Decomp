@@ -953,7 +953,7 @@ INCLUDE_ASM("fe/fepopup", func_001C57C0);
 
 INCLUDE_ASM("fe/fepopup", func_001C57E0);
 
-INCLUDE_ASM("fe/fepopup", func_001C5800);
+INCLUDE_ASM("fe/fepopup", getPopupOptionNames__10cPopupInfoi);
 
 INCLUDE_ASM("fe/fepopup", func_001C5810);
 

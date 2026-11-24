@@ -1,4 +1,4 @@
 #include "common.h"
 
-INCLUDE_ASM("ai/motion/wipeoutmotion", cWipeoutMotion_gainFocus);
+INCLUDE_ASM("ai/motion/wipeoutmotion", gainFocus__14cWipeoutMotion12eMotionState);
 

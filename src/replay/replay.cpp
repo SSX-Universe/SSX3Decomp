@@ -76,7 +76,7 @@ INCLUDE_ASM("replay/replay", func_002700D8);
 
 INCLUDE_ASM("replay/replay", allocReplayFrame__7cReplay);
 
-INCLUDE_ASM("replay/replay", func_002701A0);
+INCLUDE_ASM("replay/replay", freeOneReplayFrame__7cReplay);
 
 INCLUDE_ASM("replay/replay", func_00270238);
 

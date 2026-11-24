@@ -46,8 +46,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/chunkresolve` | 6 | 0 | 19 | 25 |
 | `animation/animsequencer` | 5 | 0 | 33 | 38 |
 | `replay/frame` | 5 | 0 | 23 | 28 |
-| `bx/statsman` | 4 | 0 | 116 | 120 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
+| `main/memcard` | 4 | 0 | 116 | 120 |
 | `main/sectionman` | 4 | 0 | 27 | 31 |
 | `md5` | 4 | 0 | 0 | 4 |
 | `replay/replay` | 4 | 0 | 51 | 55 |
@@ -5541,17 +5541,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 7 not started (7 total)
 
-### `bx/statsman`
-
-4 matching, 0 partial, 116 not started (120 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMCOverlayManager::isManagerDone` | Matching | 100.00% | 16 |
-| `func_0023E2C0()` | Matching | 100.00% | 8 |
-| `func_0023E4F0()` | Matching | 100.00% | 8 |
-| `cMCOverlayManager::GatherDeviceInfo` | Matching | 87.50% | 32 |
-
 ### `camera/camera`
 
 1 matching, 0 partial, 22 not started (23 total)
@@ -6014,6 +6003,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `main/loadscreens`
 
 0 matching, 0 partial, 9 not started (9 total)
+
+### `main/memcard`
+
+4 matching, 0 partial, 116 not started (120 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMCOverlayManager::isManagerDone` | Matching | 100.00% | 16 |
+| `cMCOverlayManager::UpdateInitCardsCheckDone` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::UpdateInitFileCheckDone` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::GatherDeviceInfo` | Matching | 87.50% | 32 |
 
 ### `main/occlude`
 

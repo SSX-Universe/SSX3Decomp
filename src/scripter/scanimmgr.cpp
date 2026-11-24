@@ -4,7 +4,7 @@ INCLUDE_ASM("scripter/scanimmgr", cScriptAnimBankManager_cScriptAnimBankManager)
 
 INCLUDE_ASM("scripter/scanimmgr", func_00275498);
 
-INCLUDE_ASM("scripter/scanimmgr", cScriptAnimBankManager_LinkBank);
+INCLUDE_ASM("scripter/scanimmgr", LinkBank__22cScriptAnimBankManageriPc);
 
 INCLUDE_ASM("scripter/scanimmgr", func_00275650);
 

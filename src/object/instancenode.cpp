@@ -6,7 +6,7 @@ INCLUDE_ASM("object/instancenode", cInstanceNode_cInstanceNode);
 
 INCLUDE_ASM("object/instancenode", func_0034FBF0);
 
-INCLUDE_ASM("object/instancenode", func_0034FC78);
+INCLUDE_ASM("object/instancenode", setActiveNode__13cInstanceNodeP15tInstanceRecord);
 
 INCLUDE_ASM("object/instancenode", func_0034FC80);
 

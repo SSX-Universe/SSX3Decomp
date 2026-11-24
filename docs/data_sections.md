@@ -277,7 +277,7 @@ lit4: 108 units reference it, 59 in order, 59 named pieces
    0x0049DF04 -
    0x0049DF9C main/gamemodehandler
    0x0049DFA4 -
-   0x0049DFA8 bx/statsman
+   0x0049DFA8 main/memcard
    0x0049DFD4 -
    0x0049E344 movie/movieplayer
    0x0049E56C -

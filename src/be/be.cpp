@@ -5,7 +5,7 @@ INCLUDE_ASM("be/be", cBE_getBE);
 
 INCLUDE_ASM("be/be", func_0014DD48);
 
-INCLUDE_ASM("be/be", cBE_getInterface);
+INCLUDE_ASM("be/be", getInterface__3cBE13eBE_Interface);
 
 INCLUDE_ASM("be/be", func_0014DD98);
 

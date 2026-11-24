@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("fe/festaterewards", func_001CE5E0);
+INCLUDE_ASM("fe/festaterewards", handleQuickKeyPress__14cKeyboardPopupi);
 
 INCLUDE_ASM("fe/festaterewards", func_001CE6F0);
 
