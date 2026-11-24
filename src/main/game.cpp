@@ -1,4 +1,5 @@
 #include "common.h"
+#include "main/game.h"
 
 INCLUDE_ASM("main/game", cGameViewMan_cGameViewMan);
 
@@ -60,6 +61,17 @@ INCLUDE_ASM("main/game", loseFocus__5cGame);
 INCLUDE_ASM("main/game", updateState__5cGame);
 
 INCLUDE_ASM("main/game", setState__5cGameiib);
+#ifdef SKIP_ASM
+void cGame::setState(int state, int startupFlag, bool update)
+{
+    mPendingStateID = state;
+    mPendingStateStartupFlag = startupFlag;
+    if (update)
+    {
+        updateState();
+    }
+}
+#endif
 
 INCLUDE_ASM("main/game", func_00231278);
 

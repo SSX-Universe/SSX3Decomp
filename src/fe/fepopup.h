@@ -8,8 +8,37 @@
 
 // A front-end message box with buttons. The PS2 positions are 8 bytes further on than the PSP build's, and the
 // PS2 bools are 4 bytes. Only the members used by decompiled code are declared.
+class cUIThing;
+class cUIMenu;
+
+// One piece of popup text (ePopupStringType plus its data). Size 0x8.
+struct tPopupElement {
+    /* 0x0 */ int eType;
+    /* 0x4 */ int Data;
+};
+
+// What a popup shows. Only the members used by decompiled code are declared.
+class cPopupInfo {
+public:
+    tPopupElement* getPopupOptionNames(int index);
+
+    /* 0x00 */ int meType;
+    /* 0x04 */ tPopupElement mtMessage;
+    /* 0x0C */ tPopupElement mtTitle;
+    /* 0x14 */ tPopupElement mtEntryBoxTitle;
+    /* 0x1C */ tPopupElement mtEntryBoxInitial;
+    /* 0x24 */ tPopupElement mtOptionNames[5];
+};
+
+class cUIStateBuyPopup {
+public:
+    unsigned int onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event);
+};
+
 class cScreenPopup {
 public:
+    void hideWidgetSafe(cUIThing* thing);
+    void showWidgetSafe(cUIThing* thing);
     void adjustButtonPosition();
     void increaseBoxSize(t3Vector& size, tRect& rect);
     float centerOffset();

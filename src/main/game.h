@@ -24,6 +24,8 @@ class cGame {
 public:
     cCamera* getCurrentRenderView();
     bool isPreloadedStateReady();
+    void setState(int state, int startupFlag, bool update);
+    void updateState();
     cAI* getAI() { return AI; }
     cBXNash* getNash() { return BXNash; }
 
@@ -36,6 +38,11 @@ public:
     /* 0x20 */ cBXNash* BXNash;
     /* 0x24 */ char Unknown24[0x60];
     /* 0x84 */ cGameViewMan* ViewMan;
+    /* 0x88 */ char Unknown88[0x188];
+    /* 0x210 */ int mPendingStateID;
+    /* 0x214 */ int mCurrentStateID;
+    /* 0x218 */ int mPrevStateID;
+    /* 0x21C */ int mPendingStateStartupFlag;
 };
 
 #endif /* MAIN_GAME_H */

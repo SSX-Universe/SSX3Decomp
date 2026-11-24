@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,020 | 6.76% |
-| Partial | 30 | 0.20% |
-| Not started | 14,042 | 93.04% |
+| Matching | 1,025 | 6.79% |
+| Partial | 31 | 0.21% |
+| Not started | 14,036 | 93.00% |
 | **Total** | **15,092** | |
 
-Code matched: 65,344 of 3,320,780 bytes (1.97%).
+Code matched: 65,584 of 3,320,780 bytes (1.97%).
 
 ## Per-file summary
 
@@ -44,10 +44,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/chunkresolve` | 8 | 0 | 17 | 25 |
 | `ai/ai` | 7 | 0 | 53 | 60 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
+| `fe/fepopup` | 5 | 2 | 75 | 82 |
+| `ui/uithing` | 6 | 1 | 11 | 18 |
 | `path/pathsys` | 6 | 0 | 25 | 31 |
 | `replay/frame` | 6 | 0 | 22 | 28 |
 | `replay/frameptr` | 6 | 0 | 9 | 15 |
-| `ui/uithing` | 5 | 1 | 12 | 18 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `world/worldview` | 5 | 1 | 20 | 26 |
 | `animation/animsequencer` | 5 | 0 | 33 | 38 |
@@ -62,7 +63,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 3 | 0 | 111 | 114 |
 | `be/beintmission` | 3 | 0 | 49 | 52 |
 | `be/beintscore` | 3 | 0 | 18 | 21 |
-| `fe/fepopup` | 2 | 1 | 79 | 82 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
 | `render/screentint` | 3 | 0 | 2 | 5 |
@@ -75,6 +75,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/debugfe` | 2 | 0 | 51 | 53 |
 | `fe/festatetitle` | 2 | 0 | 5 | 7 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
+| `main/game` | 2 | 0 | 35 | 37 |
 | `main/gamemode` | 2 | 0 | 8 | 10 |
 | `online/commchannel` | 2 | 0 | 1 | 3 |
 | `render/particle` | 2 | 0 | 44 | 46 |
@@ -454,7 +455,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharequip` | 1 | 0 | 46 | 47 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `luno/lunovm` | 1 | 0 | 5 | 6 |
-| `main/game` | 1 | 0 | 36 | 37 |
 | `main/gamerender` | 1 | 0 | 93 | 94 |
 | `main/occlude` | 1 | 0 | 3 | 4 |
 | `main/ssxapp` | 1 | 0 | 16 | 17 |
@@ -5622,13 +5622,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fepopup`
 
-2 matching, 1 partial, 79 not started (82 total)
+5 matching, 2 partial, 75 not started (82 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPopupInfo::getPopupOptionNames(int)` | Matching | 100.00% | 16 |
 | `cScreenPopup::adjustButtonPosition` | Matching | 96.15% | 104 |
+| `cScreenPopup::hideWidgetSafe(cUIThing *)` | Matching | 92.86% | 56 |
+| `cScreenPopup::showWidgetSafe(cUIThing *)` | Matching | 92.86% | 56 |
 | `cScreenPopup::increaseBoxSize(t3Vector &, tRect &)` | Matching | 91.67% | 48 |
 | `cScreenPopup::centerOffset` | Partial | 80.94% | 64 |
+| `cUIStateBuyPopup::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 56.30% | 40 |
 
 ### `fe/fereal`
 
@@ -5910,11 +5914,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/game`
 
-1 matching, 0 partial, 36 not started (37 total)
+2 matching, 0 partial, 35 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00230E90()` | Matching | 100.00% | 8 |
+| `cGame::setState(int, int, bool)` | Matching | 100.00% | 40 |
 
 ### `main/gamemode`
 
@@ -6835,13 +6840,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uithing`
 
-5 matching, 1 partial, 12 not started (18 total)
+6 matching, 1 partial, 11 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIThing::getKeyframerEvent(char)` | Matching | 100.00% | 40 |
 | `cUIThing::applyPivot(t3Vector *, t3Vector const &)` | Partial | 98.16% | 152 |
 | `cUIThing::playAnimation(cUIAnimation *, unsigned char, unsigned short, bool)` | Matching | 96.43% | 112 |
+| `cUIThing::deleteAnimation` | Matching | 94.44% | 72 |
 | `cUIThing::update(unsigned short)` | Matching | 94.44% | 72 |
 | `cUIThing::getObjectByHashName(unsigned int)` | Matching | 83.33% | 24 |
 | `cUIThing::setSound(char, int)` | Matching | 83.33% | 24 |

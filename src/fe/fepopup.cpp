@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ui/uithing.h"
 #include "fe/fepopup.h"
 
 INCLUDE_ASM("fe/fepopup", func_001C5780);
@@ -10,6 +11,12 @@ INCLUDE_ASM("fe/fepopup", func_001C57C0);
 INCLUDE_ASM("fe/fepopup", func_001C57E0);
 
 INCLUDE_ASM("fe/fepopup", getPopupOptionNames__10cPopupInfoi);
+#ifdef SKIP_ASM
+tPopupElement* cPopupInfo::getPopupOptionNames(int index)
+{
+    return &mtOptionNames[index];
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", func_001C5810);
 
@@ -208,8 +215,26 @@ INCLUDE_ASM("fe/fepopup", func_001CA180);
 INCLUDE_ASM("fe/fepopup", onWidgetEvent__12cScreenPopupP8cUIThingUi);
 
 INCLUDE_ASM("fe/fepopup", hideWidgetSafe__12cScreenPopupP8cUIThing);
+#ifdef SKIP_ASM
+void cScreenPopup::hideWidgetSafe(cUIThing* thing)
+{
+    if (thing)
+    {
+        thing->setVisible(false);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", showWidgetSafe__12cScreenPopupP8cUIThing);
+#ifdef SKIP_ASM
+void cScreenPopup::showWidgetSafe(cUIThing* thing)
+{
+    if (thing)
+    {
+        thing->setVisible(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", func_001CA4F8);
 
@@ -240,6 +265,20 @@ INCLUDE_ASM("fe/fepopup", onCreateScreen__16cUIStateBuyPopup);
 INCLUDE_ASM("fe/fepopup", cUIStateBuyPopup_onWidgetCreate);
 
 INCLUDE_ASM("fe/fepopup", onWidgetMenu__16cUIStateBuyPopupP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// 56.30%: same result; retail tests event < 10, then event < 7 with movn. Not recorded yet.
+unsigned int cUIStateBuyPopup::onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event)
+{
+    switch (event)
+    {
+    case 7:
+    case 8:
+    case 9:
+        return 0x100;
+    }
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", onWidgetEvent__16cUIStateBuyPopupP8cUIThingUi);
 

@@ -22,6 +22,16 @@ void cUIThing::playAnimation(cUIAnimation* anim, unsigned char status, unsigned 
 #endif
 
 INCLUDE_ASM("ui/uithing", deleteAnimation__8cUIThing);
+#ifdef SKIP_ASM
+void cUIThing::deleteAnimation()
+{
+    if (mpAnim)
+    {
+        delete mpAnim;
+        mpAnim = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uithing", func_0039FD80);
 
