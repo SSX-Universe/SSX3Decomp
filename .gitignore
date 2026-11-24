@@ -37,3 +37,4 @@ __pycache__/
 # decompilation task server
 tools/decomp_server/state.db
 .agent_task.json
+tools/decomp_server/server.log
