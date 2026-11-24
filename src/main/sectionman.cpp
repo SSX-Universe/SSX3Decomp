@@ -65,6 +65,13 @@ INCLUDE_ASM("main/sectionman", changeMode__11cSectionMan);
 INCLUDE_ASM("main/sectionman", func_0022E078);
 
 INCLUDE_ASM("main/sectionman", getWorldSectionIDFromBELocationID__11cSectionMan13eBELocationID);
+#ifdef SKIP_ASM
+// The world section of a location's first section.
+int cSectionMan::getWorldSectionIDFromBELocationID(eBELocationID location)
+{
+    return mSectionMap[mLocationMap[location].iBESectionID[0]].iWorldSectionID;
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", func_0022E0C8);
 

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,006 | 6.67% |
+| Matching | 1,007 | 6.67% |
 | Partial | 30 | 0.20% |
-| Not started | 14,056 | 93.14% |
+| Not started | 14,055 | 93.13% |
 | **Total** | **15,092** | |
 
-Code matched: 64,544 of 3,320,780 bytes (1.94%).
+Code matched: 64,592 of 3,320,780 bytes (1.95%).
 
 ## Per-file summary
 
@@ -48,10 +48,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `world/worldview` | 5 | 1 | 20 | 26 |
 | `animation/animsequencer` | 5 | 0 | 33 | 38 |
+| `main/sectionman` | 5 | 0 | 26 | 31 |
 | `replay/frame` | 5 | 0 | 23 | 28 |
 | `camera/trigger/cameratriggerman` | 4 | 0 | 13 | 17 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
-| `main/sectionman` | 4 | 0 | 27 | 31 |
 | `md5` | 4 | 0 | 0 | 4 |
 | `replay/replay` | 4 | 0 | 51 | 55 |
 | `ui/uidef` | 4 | 0 | 10 | 14 |
@@ -6056,11 +6056,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/sectionman`
 
-4 matching, 0 partial, 27 not started (31 total)
+5 matching, 0 partial, 26 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSectionMan::getNextActiveEvent(tSectionManEvent *)` | Matching | 100.00% | 24 |
+| `cSectionMan::getWorldSectionIDFromBELocationID(eBELocationID)` | Matching | 99.17% | 48 |
 | `cSectionMan::cSectionMan(cGame *)` | Matching | 91.67% | 48 |
 | `cSectionMan::~cSectionMan(void)` | Matching | 90.00% | 40 |
 | `cSectionMan::isPreLoadModeDone` | Matching | 87.50% | 32 |

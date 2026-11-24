@@ -2,6 +2,7 @@
 #define MAIN_SECTIONMAN_H
 
 #include "common.h"
+#include "be/belibrary.h"
 
 class cGame;
 
@@ -12,9 +13,30 @@ struct tSectionManEvent {
     /* 0x4 */ tSectionManEvent* pNext;
 };
 
+// A location's sections. Size 0x28.
+struct tLocationMap {
+    /* 0x00 */ eBELocationID LocationID;
+    /* 0x04 */ int iNumSection;
+    /* 0x08 */ int iBESkySectionID;
+    /* 0x0C */ int iBETransportSectionID;
+    /* 0x10 */ int iBESectionID[6];
+};
+
+// A BE section's world section and streaming state. Size 0x10.
+struct tSectionMap {
+    /* 0x0 */ int SectionID; // eBESectionID
+    /* 0x4 */ int iWorldSectionID;
+    /* 0x8 */ int State;
+    /* 0xC */ int Priority;
+};
+
 // Streams world sections in and out. Only the members used by decompiled code are declared.
 class cSectionMan {
 public:
+    static tLocationMap mLocationMap[23];
+    static tSectionMap mSectionMap[];
+
+    int getWorldSectionIDFromBELocationID(eBELocationID location);
     cSectionMan(cGame* game);
     void init();
     tSectionManEvent* getNextActiveEvent(tSectionManEvent* event);
