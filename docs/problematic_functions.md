@@ -26,6 +26,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | util/menu | `input__14cFloatMenuItem` | 99.03% | equivalent | FPU registers only: the 50.0 and 1.0 constants (fMax operand) are numbered the other way round |
 | util/menu | `input__14cAngleMenuItem` | 97.83% | equivalent | FPU register numbering in the step/clamp block; same family as cFloatMenuItem::input |
 | util/menu | `preRender__17cRGBTitleMenuItem` | 93.06% | equivalent | `fMax` operand registers swapped (retail puts the constant 29.0 in the lower register); see "fMax register order" below |
+| main/memcard | `managerDeviceSelectUpdate__17cMCOverlayManager` | 92.93% | equivalent | The "not initialising" test: retail compares the state with `xori`/`beqz` per value, ours with `li`/`beq` |
 
 <!--
 Template for the details section of an entry:
@@ -139,6 +140,15 @@ gives the constant the lower-numbered register. Things that made no difference f
 - statement order, temporaries, and naming the constant.
 
 If one of them is solved, the same fix probably applies to the others.
+
+## main/memcard: managerDeviceSelectUpdate__17cMCOverlayManager (92.93%)
+
+Behaves the same. The only difference is how the five "initialising" states (0x31-0x34, 0x36) are tested:
+retail does `xori v0, state, N; beqz v0` per value, ours `li v0, N; beq state, v0`.
+- **Tried (6):** `==`/`||` and `!=`/`&&` chains, in a local bool and directly in the `if`; reading mState
+  directly (GCC folds the four consecutive values into one range check: 72-89%); an `int` copy of the state.
+  Going through the inline `GetState()` (a real PSP method) stops the range fold: 92.93%.
+- **Ideas:** a different inline predicate around the chain; the states compared through another enum type.
 
 ## util/menu: drawBox__5cMenuRC5tRectb (99.89%)
 

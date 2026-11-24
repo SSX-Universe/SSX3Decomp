@@ -85,11 +85,11 @@ public:
     virtual void GetDir(int);
     virtual void Format();
     virtual bool DidFormatFail();
-    virtual void DeleteFileSlot();
+    virtual void DeleteFileSlot(int slot);
     virtual bool IsBusy();
     virtual void CleanUp();
     virtual int GetNumFiles();
-    virtual void GetTitleString();
+    virtual void GetTitleString(int slot, unsigned short* title);
     virtual void GetFileDate();
     virtual void GetFileTime();
     virtual int GetLastSavedFile();
@@ -117,7 +117,7 @@ public:
     virtual void SetFileSlotInfo();
     virtual void SetBrokenFile();
     virtual void WriteData();
-    virtual bool IsWriteWaiting();
+    virtual int IsWriteWaiting();
     virtual void SetWriteClose();
     virtual void SetWriteFailed();
     virtual void SetTitleString();
@@ -162,6 +162,7 @@ public:
 
     static cMCOverlayManager* getManager();
     bool isManagerDone();
+    tMCOverlayManagerState GetState() { return mState; }
     void GatherDeviceInfo();
     void GatherDeviceInfo(int device);
     void update();
@@ -185,6 +186,11 @@ public:
     void UpdateSaveTooBig();
     void UpdateSaveFailed();
     void UpdateLoadCorrupt();
+    void writeClose();
+    void UpdateDeleteDoneWait();
+    void UpdateInitDeleteProgress();
+    void UpdateSaveProgress();
+    void UpdateSaveCorrupt();
     void selectDevice(int device);
     void setSelectedDevice();
     bool hasCardStatusCriticalError();
@@ -231,7 +237,9 @@ public:
     virtual void SetState(tMCOverlayManagerState state);
     virtual ~cMCOverlayManager();
 
-    /* 0x000 */ char Unknown000[0xC];
+    /* 0x000 */ char Unknown000[0x4];
+    /* 0x004 */ bool (*callbackWriteUpdate)(int remaining);
+    /* 0x008 */ tCallback callbackWriteEnd;
     /* 0x00C */ tCallback callbackSaveSuccess;
     /* 0x010 */ char Unknown010[0x18];
     /* 0x028 */ tCallback callbackReadSuccess;
@@ -278,7 +286,9 @@ public:
     /* 0x128 */ bool mShowCardChangeNotify;
     /* 0x12C */ bool mRetryToInit;
     /* 0x130 */ tMCOverlayManagerState mState;
-    /* 0x134 */ char Unknown134[0x204];
+    /* 0x134 */ char Unknown134[0x100];
+    /* 0x234 */ unsigned short mActiveTitleString[32]; // PSP 0x188
+    /* 0x274 */ char Unknown274[0xC4];
     /* 0x338 */ bool mCheckCard; // PSP 0x248
     /* 0x33C */ char Unknown33C[0xE8];
     /* 0x424 */ int mMaxDevices; // PSP 0x328
@@ -286,7 +296,8 @@ public:
     /* 0x42C */ int mCurrCheckDevice;
     /* 0x430 */ int mLastCheckDevice;
     /* 0x434 */ cMemCard* mpMemCard;
-    /* 0x438 */ char Unknown438[0x8];
+    /* 0x438 */ int mCurrDeleteFile; // PSP 0x33C
+    /* 0x43C */ char Unknown43C[0x4];
     /* 0x440 */ bool mCurrDeviceStateAck; // PSP 0x344
     /* 0x444 */ char Unknown444[0x304];
     // vtable pointer at 0x748
