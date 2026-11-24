@@ -29,6 +29,12 @@ void cReplay::frameSync() {}
 #endif
 
 INCLUDE_ASM("replay/replay", setReplayState__7cReplay12tReplayState);
+#ifdef SKIP_ASM
+void cReplay::setReplayState(tReplayState state)
+{
+    State = state;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_0026F4A8);
 
