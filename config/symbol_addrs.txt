@@ -1114,6 +1114,8 @@ ReturnToDevSelectScreen__17cMCOverlayManager = 0x0023FB58; //type:func
 WriteFailed__17cMCOverlayManagerb = 0x00241180; //type:func
 RecheckCard__17cMCOverlayManager = 0x00242050; //type:func
 
+RetryCardOp__17cMCOverlayManager = 0x0023EA90; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func

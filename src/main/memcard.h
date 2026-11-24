@@ -69,8 +69,9 @@ enum tMCOverlayManagerAction {
 };
 
 // The memory card device interface. Virtual order is the PSP build's declaration order; PS2 code confirms
-// slots 5 (CheckDevice), 11 (IsBusy) and 69 (GetMaxDevices). The PSP build has no implementation class, so
-// parameter lists are unknown: the second and third overloads only have placeholder parameters.
+// slots 5 (CheckDevice), 11 (IsBusy), 44 (SetWriteFailed), 69 (GetMaxDevices) and 73 (DidErrorOccur).
+// The PSP build has no implementation class, so parameter lists are unknown: the second and third
+// overloads only have placeholder parameters.
 class cMemCard {
 public:
     static cMemCard* CreateInstance();
@@ -144,6 +145,10 @@ public:
     virtual bool HasFileName();
     virtual int GetMaxFiles();
     virtual int GetMaxDevices();
+    virtual void GetDeviceName();
+    virtual void GetDeviceNameRaw();
+    virtual bool HasCustomDeviceName();
+    virtual bool DidErrorOccur();
 };
 
 // The memory card overlay. Size 0x74C, with the vtable pointer at the end (0x748). Most PS2 offsets differ
@@ -168,6 +173,16 @@ public:
     void ReturnToDevSelectScreen();
     void WriteFailed(bool cancel);
     void RecheckCard();
+    void RetryCardOp();
+    void InitiateFileCheck();
+    void UpdateCardDamaged();
+    void UpdateCardInvalid();
+    void UpdateLoadStart();
+    void UpdateNoCardsError();
+    void UpdateNoFreeBlocks();
+    void UpdateSaveFile();
+    void UpdateSaveTooBig();
+    void UpdateSaveFailed();
     int getMaxDevicesSupported();
     void UpdateFormatFailed();
     void UpdateInitFormatFailed();
@@ -194,25 +209,35 @@ public:
     virtual void SetState(tMCOverlayManagerState state);
     virtual ~cMCOverlayManager();
 
-    /* 0x000 */ char Unknown000[0x30];
+    /* 0x000 */ char Unknown000[0x2C];
+    /* 0x02C */ tCallback callbackReadFailed;
     /* 0x030 */ tQueryCallback callbackDeleteDone;
     /* 0x034 */ char Unknown034[0x4];
     /* 0x038 */ tCallback callbackFileNotFound;
     /* 0x03C */ char Unknown03C[0x30];
     /* 0x06C */ tQueryCallback callbackIsCancelPressed;
-    /* 0x070 */ char Unknown070[0x48];
+    /* 0x070 */ char Unknown070[0x14];
+    /* 0x084 */ tQueryCallback callbackIsRetryPressed;
+    /* 0x088 */ char Unknown088[0x24];
+    /* 0x0AC */ tCallback callbackSysRecheckFile;
+    /* 0x0B0 */ char Unknown0B0[0x8];
     /* 0x0B8 */ tMCOverlayManagerAction mAction;
     /* 0x0BC */ bool mSave;
     /* 0x0C0 */ bool mDelete;
     /* 0x0C4 */ bool mFormatPressedBuffered;
     /* 0x0C8 */ bool mCardChanged;
-    /* 0x0CC */ char Unknown0CC[0x38];
+    /* 0x0CC */ char Unknown0CC[0x18];
+    /* 0x0E4 */ int mSavedSize;
+    /* 0x0E8 */ char Unknown0E8[0x8];
+    /* 0x0F0 */ int mSize;
+    /* 0x0F4 */ char Unknown0F4[0x10];
     /* 0x104 */ int mStackDepth;
     /* 0x108 */ int mDisplayWaitTicks;
     /* 0x10C */ float mProgress;
     /* 0x110 */ float mFlash;
     /* 0x114 */ float mFlashStep;
-    /* 0x118 */ char Unknown118[0x18];
+    /* 0x118 */ bool mWriteInProgress;
+    /* 0x11C */ char Unknown11C[0x14];
     /* 0x130 */ tMCOverlayManagerState mState;
     /* 0x134 */ char Unknown134[0x204];
     /* 0x338 */ bool mCheckCard; // PSP 0x248
@@ -220,7 +245,7 @@ public:
     /* 0x424 */ int mMaxDevices; // PSP 0x328
     /* 0x428 */ int mSelectedDevice; // PSP 0x32C
     /* 0x42C */ int mCurrCheckDevice;
-    /* 0x430 */ char Unknown430[0x4];
+    /* 0x430 */ int mLastCheckDevice;
     /* 0x434 */ cMemCard* mpMemCard;
     /* 0x438 */ char Unknown438[0x8];
     /* 0x440 */ bool mCurrDeviceStateAck; // PSP 0x344

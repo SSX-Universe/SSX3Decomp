@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 941 | 6.24% |
+| Matching | 953 | 6.31% |
 | Partial | 21 | 0.14% |
-| Not started | 14,130 | 93.63% |
+| Not started | 14,118 | 93.55% |
 | **Total** | **15,092** | |
 
-Code matched: 55,112 of 3,320,616 bytes (1.66%).
+Code matched: 56,616 of 3,320,616 bytes (1.70%).
 
 ## Per-file summary
 
@@ -28,7 +28,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
-| `main/memcard` | 27 | 0 | 93 | 120 |
+| `main/memcard` | 39 | 0 | 81 | 120 |
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
 | `be/beintnewrace` | 14 | 0 | 16 | 30 |
 | `ui/uistate` | 14 | 0 | 5 | 19 |
@@ -5979,7 +5979,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-27 matching, 0 partial, 93 not started (120 total)
+39 matching, 0 partial, 81 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5991,9 +5991,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::UpdateFileExists` | Matching | 100.00% | 104 |
 | `cMCOverlayManager::UpdateInitFileCheck` | Matching | 100.00% | 88 |
 | `cMCOverlayManager::UpdateInitFileCheckDone` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::UpdateNoCardsError` | Matching | 100.00% | 128 |
+| `cMCOverlayManager::UpdateCardInvalid` | Matching | 100.00% | 128 |
+| `cMCOverlayManager::UpdateSaveFailed` | Matching | 100.00% | 136 |
+| `cMCOverlayManager::UpdateSaveTooBig` | Matching | 100.00% | 128 |
+| `cMCOverlayManager::UpdateSaveFile` | Matching | 100.00% | 128 |
+| `cMCOverlayManager::UpdateLoadStart` | Matching | 100.00% | 128 |
 | `cMCOverlayManager::UpdateDeleteDone` | Matching | 100.00% | 104 |
 | `cMCOverlayManager::ManagerGainState` | Matching | 99.94% | 64 |
+| `cMCOverlayManager::UpdateNoFreeBlocks` | Matching | 96.88% | 128 |
+| `cMCOverlayManager::UpdateCardDamaged` | Matching | 96.88% | 128 |
+| `cMCOverlayManager::InitiateFileCheck` | Matching | 96.88% | 128 |
+| `cMCOverlayManager::WriteFailed(bool)` | Matching | 96.84% | 128 |
+| `cMCOverlayManager::RecheckCard` | Matching | 96.67% | 120 |
 | `cMCOverlayManager::UpdateCardChanged` | Matching | 96.43% | 112 |
+| `cMCOverlayManager::ReturnToDevSelectScreen` | Matching | 95.83% | 96 |
 | `cMCOverlayManager::UpdateDeleteFailed` | Matching | 95.83% | 96 |
 | `cMCOverlayManager::UpdateInitFormatFailed` | Matching | 95.83% | 96 |
 | `cMCOverlayManager::getMaxDevicesSupported` | Matching | 95.83% | 96 |
