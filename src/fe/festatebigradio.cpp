@@ -1,5 +1,5 @@
 #include "common.h"
-
+#include "fe/festatebigradio.h"
 INCLUDE_ASM("fe/festatebigradio", __20cFEStateAudioOptionsP9cUIEnginecb);
 
 INCLUDE_ASM("fe/festatebigradio", onCreateScreen__20cFEStateAudioOptions);
@@ -67,4 +67,10 @@ INCLUDE_ASM("fe/festatebigradio", func_00198A88);
 INCLUDE_ASM("fe/festatebigradio", getSongArtist__19cFEStateRequestLinei);
 
 INCLUDE_ASM("fe/festatebigradio", getSongCost__19cFEStateRequestLinei);
+#ifdef SKIP_ASM
+int cFEStateRequestLine::getSongCost(int param)
+{
+    return 5000;
+}
+#endif
 
