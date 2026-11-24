@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 982 | 6.51% |
+| Matching | 983 | 6.51% |
 | Partial | 25 | 0.17% |
-| Not started | 14,085 | 93.33% |
+| Not started | 14,084 | 93.32% |
 | **Total** | **15,092** | |
 
-Code matched: 62,384 of 3,320,616 bytes (1.88%).
+Code matched: 62,456 of 3,320,616 bytes (1.88%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 136 | 7 | 30 | 173 |
-| `main/memcard` | 68 | 4 | 48 | 120 |
+| `main/memcard` | 69 | 4 | 47 | 120 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
@@ -5979,7 +5979,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-68 matching, 4 partial, 48 not started (120 total)
+69 matching, 4 partial, 47 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6044,6 +6044,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::getDeviceNumberString(unsigned short *, int)` | Matching | 94.50% | 80 |
 | `cMCOverlayManager::UpdateCheckCards` | Partial | 94.48% | 736 |
 | `cMCOverlayManager::UpdateCheckCardsWait` | Matching | 94.44% | 72 |
+| `cMCOverlayManager::getManager` | Matching | 93.72% | 72 |
 | `cMCOverlayManager::managerDeviceSelectUpdate` | Partial | 92.93% | 328 |
 | `cMCOverlayManager::checkDevice(int)` | Matching | 92.86% | 56 |
 | `cMCOverlayManager::UpdateLoadFileNotFound` | Matching | 92.86% | 56 |

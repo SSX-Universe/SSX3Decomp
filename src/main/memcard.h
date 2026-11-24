@@ -188,6 +188,7 @@ public:
     void UpdateLoad();
     void UpdateCheckCards();
     void UpdateReadingCard();
+    cMCOverlayManager();
     void GatherDeviceInfo();
     void GatherDeviceInfo(int device);
     void update();
@@ -253,6 +254,7 @@ public:
     void UpdateCardChanged();
 
     static bool mSaveInProgress;
+    static cMCOverlayManager* instance;
     void UpdateInitCardsCheckDone();
     void UpdateInitFileCheckDone();
     void UpdateCheckCardsWait();

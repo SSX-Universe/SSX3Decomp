@@ -1,9 +1,20 @@
 #include "common.h"
 #include "main/memcard.h"
+#include "bx/memman.h"
 #include "realmem.h"
 #include "util/bxustr.h"
 
 INCLUDE_ASM("main/memcard", getManager__17cMCOverlayManager);
+#ifdef SKIP_ASM
+cMCOverlayManager* cMCOverlayManager::getManager()
+{
+    if (!instance)
+    {
+        instance = new ("MCManager", 0, 0) cMCOverlayManager;
+    }
+    return instance;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", func_0023C850);
 
