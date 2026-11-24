@@ -433,6 +433,100 @@ void cMCOverlayManager::UpdateCardInvalid()
 #endif
 
 INCLUDE_ASM("main/memcard", UpdateReadingCard__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// 95.85%: same device-state register pattern as UpdateLoad; see docs/problematic_functions.md.
+void cMCOverlayManager::UpdateReadingCard()
+{
+    bool changed = updateDeviceStateMonitor();
+
+    if (mDisplayWaitTicks-- > 0)
+    {
+        return;
+    }
+    if (mpMemCard->IsBusy())
+    {
+        return;
+    }
+
+    if (mCardChanged)
+    {
+        bool inOperation = isInSaveOperation() || isInDeleteOperation() || isInLoadOperation();
+        if (mShowCardChangeNotify && inOperation)
+        {
+            SetState(kMCOverlay_CardChanged);
+            return;
+        }
+        if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged() &&
+            !mpMemCard->IsWrongDevice())
+        {
+            SetState(kMCOverlay_ReadingCard);
+            return;
+        }
+    }
+
+    if (mSave)
+    {
+        int state = mCurrDeviceStateLast;
+        if (!(state & 8))
+        {
+            if (state & 1)
+            {
+                SetState(kMCOverlay_SaveFailed);
+                return;
+            }
+            if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged() &&
+                !mpMemCard->IsWrongDevice() && mpMemCard->GetNumFiles() == 0)
+            {
+                int required = mpMemCard->SpaceRequired();
+                if (mpMemCard->GetFreeSpace() < required || mpMemCard->GetFreeDirEntries() == 0)
+                {
+                    SetState(kMCOverlay_SaveTooBig);
+                    return;
+                }
+            }
+        }
+        else if (changed)
+        {
+            TriggerPollNoCardError();
+            return;
+        }
+        GatherDeviceInfo();
+        SetState(kMCOverlay_Save);
+        return;
+    }
+
+    bool inOperation = isInSaveOperation() || isInDeleteOperation() || isInLoadOperation();
+    int state = mCurrDeviceStateLast;
+    if (mPollForNoCard || inOperation)
+    {
+        if (state & 8)
+        {
+            TriggerPollNoCardError();
+            return;
+        }
+    }
+    else if (state & 8)
+    {
+        GatherDeviceInfo();
+        SetState(kMCOverlay_Load);
+        return;
+    }
+    if (state & 1)
+    {
+        if (callbackIsLoadPressed())
+        {
+            SetState(kMCOverlay_LoadFailed);
+        }
+        else
+        {
+            SetState(kMCOverlay_CardInvalid);
+        }
+        return;
+    }
+    GatherDeviceInfo();
+    SetState(kMCOverlay_Load);
+}
+#endif
 
 INCLUDE_ASM("main/memcard", UpdateFormatConfirm__17cMCOverlayManager);
 #ifdef SKIP_ASM

@@ -114,8 +114,8 @@ public:
     virtual void SetDataSize();
     virtual int GetFreeSpace();
     virtual int GetTotalSpace();
-    virtual int SpaceRequired();
     virtual int SpaceRequired(int);
+    virtual int SpaceRequired();
     virtual int GetBlockSize();
     virtual int GetFreeDirEntries();
     virtual bool IsDeviceChanged();
@@ -187,6 +187,7 @@ public:
     void TriggerPollNoCardError();
     void UpdateLoad();
     void UpdateCheckCards();
+    void UpdateReadingCard();
     void GatherDeviceInfo();
     void GatherDeviceInfo(int device);
     void update();

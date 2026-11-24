@@ -29,6 +29,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | main/memcard | `managerDeviceSelectUpdate__17cMCOverlayManager` | 92.93% | equivalent | The "not initialising" test: retail compares the state with `xori`/`beqz` per value, ours with `li`/`beq` |
 | main/memcard | `UpdateLoad__17cMCOverlayManager` | 96.74% | equivalent | Retail reads mCurrDeviceStateLast into v0 then copies it to v1, and tests the Load state with `xori`; ours loads into v1 and uses `li`/`beq` |
 | main/memcard | `UpdateCheckCards__17cMCOverlayManager` | 94.48% | equivalent | Same device-state register pattern as UpdateLoad, plus block order in the bit tests |
+| main/memcard | `UpdateReadingCard__17cMCOverlayManager` | 95.85% | equivalent | Same device-state register pattern as UpdateLoad |
 
 <!--
 Template for the details section of an entry:
@@ -159,6 +160,7 @@ reads of mCurrDeviceStateLast (retail `lw v0; daddu v1, v0`), which register hol
 the `mState == Load` test (`xori`/`bnezl` in retail). Same family as managerDeviceSelectUpdate.
 UpdateCheckCards (94.48%) has the same mCurrDeviceStateLast pattern; its final IsFormatted/... block
 matched best with the save branch written as `if (bad)` and the load branch as `if (ok)`.
+UpdateReadingCard (95.85%) too: hoisting the in-operation bool and testing `!(state & 8)` first helped.
 - **Tried (3):** GetState() in the Load test (no change); the test through a local bool and unsigned state
   copies (both much worse).
 
