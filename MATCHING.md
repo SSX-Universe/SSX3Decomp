@@ -59,7 +59,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 3 | 0 | 111 | 114 |
 | `be/beintmission` | 3 | 0 | 49 | 52 |
 | `be/beintscore` | 3 | 0 | 18 | 21 |
-| `fe/fepopup` | 2 | 1 | 302 | 305 |
+| `fe/fepopup` | 2 | 1 | 79 | 82 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
 | `render/screentint` | 3 | 0 | 2 | 5 |
@@ -457,7 +457,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 1 | 0 | 93 | 94 |
 | `main/occlude` | 1 | 0 | 3 | 4 |
 | `main/ssxapp` | 1 | 0 | 16 | 17 |
-| `movie/movieplayer` | 1 | 0 | 29 | 30 |
+| `movie/ps2/ps2videodriver` | 1 | 0 | 15 | 16 |
 | `object/instancenode` | 1 | 0 | 36 | 37 |
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
@@ -5273,7 +5273,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bedbbolt`
 
-0 matching, 0 partial, 24 not started (24 total)
+0 matching, 0 partial, 33 not started (33 total)
 
 ### `be/bedbprofile`
 
@@ -5289,7 +5289,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintbolt`
 
-0 matching, 0 partial, 25 not started (25 total)
+0 matching, 0 partial, 16 not started (16 total)
 
 ### `be/beintcharacter`
 
@@ -5579,6 +5579,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFEAsyncManager::SetFileStatus(int, int)` | Matching | 83.33% | 24 |
 
+### `fe/feboltfilemanager`
+
+0 matching, 0 partial, 38 not started (38 total)
+
 ### `fe/fefullkeyboard`
 
 0 matching, 0 partial, 2 not started (2 total)
@@ -5607,7 +5611,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fepopup`
 
-2 matching, 1 partial, 302 not started (305 total)
+2 matching, 1 partial, 79 not started (82 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5621,7 +5625,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ferider`
 
-0 matching, 0 partial, 51 not started (51 total)
+0 matching, 0 partial, 13 not started (13 total)
 
 ### `fe/festatebigradio`
 
@@ -5668,6 +5672,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `fe/festatenetconfig`
 
 0 matching, 0 partial, 144 not started (144 total)
+
+### `fe/festatenetcreate`
+
+0 matching, 0 partial, 135 not started (135 total)
+
+### `fe/festatenetmainmenu`
+
+0 matching, 0 partial, 88 not started (88 total)
 
 ### `fe/festateoptions`
 
@@ -6082,7 +6094,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `movie/movieplayer`
 
-1 matching, 0 partial, 29 not started (30 total)
+0 matching, 0 partial, 14 not started (14 total)
+
+### `movie/ps2/ps2videodriver`
+
+1 matching, 0 partial, 15 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

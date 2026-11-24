@@ -1,5 +1,23 @@
 #include "common.h"
 
+INCLUDE_ASM("be/bedbbolt", func_0014BE70);
+
+INCLUDE_ASM("be/bedbbolt", func_0014C068);
+
+INCLUDE_ASM("be/bedbbolt", func_0014C2B0);
+
+INCLUDE_ASM("be/bedbbolt", func_0014C320);
+
+INCLUDE_ASM("be/bedbbolt", func_0014C3C8);
+
+INCLUDE_ASM("be/bedbbolt", func_0014C488);
+
+INCLUDE_ASM("be/bedbbolt", func_0014C548);
+
+INCLUDE_ASM("be/bedbbolt", func_0014C590);
+
+INCLUDE_ASM("be/bedbbolt", func_0014C5D8);
+
 INCLUDE_ASM("be/bedbbolt", func_0014C620);
 
 INCLUDE_ASM("be/bedbbolt", func_0014C658);
