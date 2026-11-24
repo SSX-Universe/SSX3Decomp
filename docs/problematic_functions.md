@@ -19,7 +19,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | util/menu | `__15cExpandMenuItemiP9cMenuItem` | 50.43% | equivalent | Same as above, and retail has no `ItemRect` constructor loop in this constructor while the default constructor does |
 | input/inputparse | `lookupButtonName__15cInputMapParserPCc` | 95.09% | equivalent | Register numbering only (the number is in a2 in retail, a0 here) |
 | input/inputparse | `lookupConfigName__15cInputMapParserPCc` | 89.99% | equivalent | Same number-parsing pattern as lookupButtonName, used twice |
-| input/inputparse | `error__15cInputMapParserPCce` | not started | n/a | Needs the EE compiler's varargs (`va_list`) layout: retail passes a pointer to the saved a2 area to `vsprintf`; the toolchain ships no `stdarg.h` |
 | input/inputparse | `parseSum__15cInputMapParser` | 97.33% | equivalent | Copy of the new node pointer: retail builds the node in v0 and moves it to s1; the compiled code goes through v1 |
 | input/inputparse | `parseProduct__15cInputMapParser` | 97.39% | equivalent | Same new-node copy difference as parseSum |
 | input/inputparse | `parseBinaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType` | 95.17% | equivalent | min/max results: retail branches to a shared store, the compiled code stores in each case |

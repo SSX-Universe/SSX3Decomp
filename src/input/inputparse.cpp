@@ -10,6 +10,20 @@
 INCLUDE_ASM("input/inputparse", __15cInputMapParserPCci);
 
 INCLUDE_ASM("input/inputparse", error__15cInputMapParserPCce);
+#ifdef SKIP_ASM
+// Builds "file(line): message" and flags the parse as failed. The text isn't printed in retail.
+void cInputMapParser::error(const char* format, ...)
+{
+    char message[1024];
+    va_list args;
+
+    va_start(args, format);
+    int length = sprintf(message, "%s(%d): ", FileName, LineNumber);
+    vsprintf(message + length, format, args);
+    va_end(args);
+    ErrorFlag = true;
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", skipPastSemicolon__15cInputMapParser);
 #ifdef SKIP_ASM

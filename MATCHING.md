@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 906 | 6.00% |
+| Matching | 907 | 6.01% |
 | Partial | 21 | 0.14% |
-| Not started | 14,165 | 93.86% |
+| Not started | 14,164 | 93.85% |
 | **Total** | **15,092** | |
 
-Code matched: 53,056 of 3,320,616 bytes (1.60%).
+Code matched: 53,200 of 3,320,616 bytes (1.60%).
 
 ## Per-file summary
 
@@ -27,7 +27,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 136 | 7 | 30 | 173 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
-| `input/inputparse` | 37 | 6 | 2 | 45 |
+| `input/inputparse` | 38 | 6 | 1 | 45 |
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
 | `be/beintnewrace` | 14 | 0 | 16 | 30 |
 | `ui/uistate` | 13 | 0 | 6 | 19 |
@@ -5799,49 +5799,50 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/inputparse`
 
-37 matching, 6 partial, 2 not started (45 total)
+38 matching, 6 partial, 1 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cInputMapParser::error(char const *, ...)` | Matching | 100.00% | 144 |
 | `cInputMapParser::skipPastSemicolon` | Matching | 100.00% | 104 |
 | `cInputMapParser::newParseNode` | Matching | 100.00% | 64 |
+| `cInputMapParser::freeParseNode(cInputMapParser::tParseNode *)` | Matching | 100.00% | 176 |
 | `cInputMapParser::configToRegister(int)` | Matching | 100.00% | 8 |
+| `cInputMapParser::parseStatement` | Matching | 100.00% | 392 |
 | `cInputMapParser::parseAnd` | Matching | 100.00% | 408 |
+| `cInputMapParser::parseCompare` | Matching | 100.00% | 552 |
+| `cInputMapParser::compileBinaryNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eInputOpCodes, eButtonModifiers)` | Matching | 100.00% | 528 |
 | `cInputExec::getTempReg(int)` | Matching | 100.00% | 16 |
+| `cInputExec::getButton(int, eButtonModifiers)` | Matching | 100.00% | 312 |
 | `cInputExec::getConfig(int)` | Matching | 100.00% | 32 |
+| `cInputPreProcessor::loadFileSize(char const *, int *)` | Matching | 100.00% | 304 |
 | `cInputPreProcessor::copyLine(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 100.00% | 440 |
+| `cInputPreProcessor::skipCComment(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 100.00% | 272 |
+| `cInputPreProcessor::skipCppComment(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 100.00% | 184 |
 | `cInputPreProcessor::skipToEOL(cInputPreProcessor::tInputSource &)` | Matching | 100.00% | 112 |
 | `cInputPreProcessor::error(cInputPreProcessor::tInputSource &, char const *, char const *, char const *)` | Matching | 100.00% | 8 |
-| `cInputMapParser::compileParseNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eButtonModifiers)` | Matching | 99.92% | 2128 |
-| `cInputExec::getButton(int, eButtonModifiers)` | Matching | 99.87% | 312 |
-| `cInputPreProcessor::loadFileSize(char const *, int *)` | Matching | 99.87% | 304 |
-| `cInputMapParser::parseCompare` | Matching | 99.86% | 552 |
-| `cInputPreProcessor::skipCComment(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 99.85% | 272 |
-| `cInputMapParser::compileBinaryNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eInputOpCodes, eButtonModifiers)` | Matching | 99.85% | 528 |
-| `cInputExec::execute(cInputPad *, tInputOpCode *)` | Matching | 99.83% | 2808 |
-| `cInputMapParser::readToken` | Matching | 99.81% | 5544 |
-| `cInputPreProcessor::skipCppComment(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 99.78% | 184 |
-| `cInputMapParser::freeParseNode(cInputMapParser::tParseNode *)` | Matching | 99.77% | 176 |
-| `cInputMapParser::parseUnaryFunc(cInputMapParser::eNodeType)` | Matching | 99.76% | 528 |
-| `cInputPreProcessor::readCmdLine(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 99.68% | 824 |
-| `cInputMapParser::parseStatement` | Matching | 99.39% | 392 |
+| `cInputMapParser::compileParseNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eButtonModifiers)` | Matching | 99.99% | 2128 |
+| `cInputMapParser::parseUnaryFunc(cInputMapParser::eNodeType)` | Matching | 99.98% | 528 |
+| `cInputMapParser::readToken` | Matching | 99.90% | 5544 |
+| `cInputPreProcessor::readCmdLine(cInputPreProcessor::tInputSource &, char const *, char const *)` | Matching | 99.88% | 824 |
+| `cInputExec::execute(cInputPad *, tInputOpCode *)` | Matching | 99.85% | 2808 |
+| `cInputMapParser::lookupModifierName(char const *)` | Matching | 99.09% | 176 |
 | `cInputMapParser::parseOr` | Matching | 98.98% | 392 |
-| `cInputMapParser::lookupModifierName(char const *)` | Matching | 98.86% | 176 |
-| `cInputMapParser::compileUnaryNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eInputOpCodes, eButtonModifiers)` | Matching | 98.72% | 376 |
-| `cInputMapParser::parseExpression` | Matching | 98.69% | 336 |
+| `cInputMapParser::compileUnaryNode(cInputMapParser::tParseNode *, int &, tInputOpCode *, int, eInputOpCodes, eButtonModifiers)` | Matching | 98.94% | 376 |
+| `cInputMapParser::parseExpression` | Matching | 98.81% | 336 |
+| `cInputMapParser::parseTerm` | Partial | 98.10% | 1376 |
+| `cInputMapParser::compileStatement(char const *, tInputOpCode *, int, eButtonModifiers)` | Matching | 98.08% | 208 |
+| `cInputPreProcessor::writeChar(char)` | Matching | 98.08% | 208 |
 | `cInputPreProcessor::readFile(char const *, char const *)` | Matching | 97.96% | 216 |
-| `cInputPreProcessor::writeChar(char)` | Matching | 97.88% | 208 |
-| `cInputMapParser::parseTerm` | Partial | 97.83% | 1376 |
-| `cInputMapParser::compileStatement(char const *, tInputOpCode *, int, eButtonModifiers)` | Matching | 97.69% | 208 |
 | `cInputMapParser::parseProduct` | Partial | 97.39% | 368 |
 | `cInputMapParser::parseSum` | Partial | 97.33% | 360 |
 | `cInputMapParser::lookupIdentifierName(char const *)` | Matching | 97.22% | 144 |
 | `cInputExec::getRegister(int)` | Matching | 97.06% | 136 |
 | `cInputPreProcessor::writeString(char const *)` | Matching | 95.45% | 88 |
-| `cInputMapParser::parseBinaryFunc(cInputMapParser::eNodeType)` | Partial | 95.17% | 608 |
+| `cInputMapParser::parseBinaryFunc(cInputMapParser::eNodeType)` | Partial | 95.37% | 608 |
 | `cInputMapParser::lookupButtonName(char const *)` | Partial | 95.09% | 232 |
 | `cInputMapParser::parseFile` | Matching | 94.44% | 72 |
-| `cInputPreProcessor::writeTagLine(int, char const *)` | Matching | 93.89% | 72 |
+| `cInputPreProcessor::writeTagLine(int, char const *)` | Matching | 94.44% | 72 |
 | `cInputPreProcessor::readChar(cInputPreProcessor::tInputSource &)` | Matching | 92.86% | 56 |
 | `cInputMapParser::lookupConfigName(char const *)` | Partial | 89.99% | 448 |
 | `cInputMapParser::buttonToRegister(int, int)` | Matching | 83.33% | 24 |
