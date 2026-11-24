@@ -1,1 +1,25 @@
-//Known file in project
+#ifndef FE_FEASYNCFILE_H
+#define FE_FEASYNCFILE_H
+
+#include "common.h"
+
+struct tFEAsyncFile {
+    /* 0x000 */ char fileName[256];
+    /* 0x100 */ void* dataPtr;
+    /* 0x104 */ int asyncFileHandle;
+    /* 0x108 */ bool useAsync;
+    /* 0x109 */ char Unknown0109[3];
+    /* 0x10C */ int fileSize;
+    /* 0x110 */ int texID;
+    /* 0x114 */ int fileStatus;
+    /* 0x118 */ int safeToDeleteTick;
+};
+class cFEAsyncManager {
+public:
+    /* 0x000 */ tFEAsyncFile fileList[5];
+    /* 0x58c */ int mMapGfxBigFile;
+
+    void SetFileStatus(int fileNum, int status);
+};
+
+#endif
