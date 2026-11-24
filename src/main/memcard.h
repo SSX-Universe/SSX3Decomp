@@ -68,8 +68,9 @@ enum tMCOverlayManagerAction {
     kMCOVAction_DeviceSelect = 1,
 };
 
-// The memory card device interface. Virtual order is from the PSP build; slot 5 (CheckDevice) is
-// confirmed by cMCOverlayManager::checkDevice.
+// The memory card device interface. Virtual order is the PSP build's declaration order; PS2 code confirms
+// slots 5 (CheckDevice), 11 (IsBusy) and 69 (GetMaxDevices). The PSP build has no implementation class, so
+// parameter lists are unknown: the second and third overloads only have placeholder parameters.
 class cMemCard {
 public:
     static cMemCard* CreateInstance();
@@ -79,6 +80,70 @@ public:
     virtual void Update();
     virtual int GetDevice();
     virtual void CheckDevice(int device);
+    virtual void GetDir();
+    virtual void GetDir(int);
+    virtual void Format();
+    virtual bool DidFormatFail();
+    virtual void DeleteFileSlot();
+    virtual bool IsBusy();
+    virtual void CleanUp();
+    virtual int GetNumFiles();
+    virtual void GetTitleString();
+    virtual void GetFileDate();
+    virtual void GetFileTime();
+    virtual int GetLastSavedFile();
+    virtual int GetDataSize();
+    virtual void SetDataSize();
+    virtual int GetFreeSpace();
+    virtual int GetTotalSpace();
+    virtual int SpaceRequired();
+    virtual int SpaceRequired(int);
+    virtual int GetBlockSize();
+    virtual int GetFreeDirEntries();
+    virtual bool IsDeviceChanged();
+    virtual void ClearDeviceChanges();
+    virtual void SetAllDevicesChanged();
+    virtual void StartFileSlotRead();
+    virtual void ReadData();
+    virtual bool IsReadWaiting();
+    virtual void SetReadClose();
+    virtual void SetReadFailed();
+    virtual void CreateFileSlot();
+    virtual void CreateFileSlot(int);
+    virtual void StartFileSlotWrite();
+    virtual void StartFileSlotWrite(int);
+    virtual void StartFileSlotWrite(int, int);
+    virtual void SetFileSlotInfo();
+    virtual void SetBrokenFile();
+    virtual void WriteData();
+    virtual bool IsWriteWaiting();
+    virtual void SetWriteClose();
+    virtual void SetWriteFailed();
+    virtual void SetTitleString();
+    virtual void SetTitleString(int);
+    virtual void ClearCardChanged();
+    virtual bool IsInvalid();
+    virtual bool IsInvalid(int);
+    virtual bool IsDamaged();
+    virtual bool IsDamaged(int);
+    virtual bool IsAvailable();
+    virtual bool IsAvailable(int);
+    virtual bool IsActionable();
+    virtual bool IsFormatted();
+    virtual bool IsFormatted(int);
+    virtual bool IsEncodingCorrect();
+    virtual bool IsEncodingCorrect(int);
+    virtual bool IsWrongDevice();
+    virtual bool IsWrongDevice(int);
+    virtual bool IsRemovable();
+    virtual bool IsRemovable(int);
+    virtual bool CardChanged();
+    virtual void GetStatus();
+    virtual bool IsFileSlotBroken();
+    virtual bool IsFileSlotDisabled();
+    virtual bool HasFileName();
+    virtual int GetMaxFiles();
+    virtual int GetMaxDevices();
 };
 
 // The memory card overlay. Size 0x74C, with the vtable pointer at the end (0x748). Most PS2 offsets differ
@@ -87,6 +152,7 @@ public:
 class cMCOverlayManager {
 public:
     typedef void (*tCallback)();
+    typedef bool (*tQueryCallback)();
 
     static cMCOverlayManager* getManager();
     bool isManagerDone();
@@ -100,6 +166,20 @@ public:
     void checkDevice(int device);
     void CancelCardOp(bool cancel);
     void ReturnToDevSelectScreen();
+    void WriteFailed(bool cancel);
+    void RecheckCard();
+    int getMaxDevicesSupported();
+    void UpdateFormatFailed();
+    void UpdateInitFormatFailed();
+    void UpdateInitCardsCheck();
+    void UpdateInitFileCheckWait();
+    void UpdateInitFileCheck();
+    void UpdateDeleteFailed();
+    void UpdateDeleteDone();
+    void UpdateFileExists();
+    void UpdateCardChanged();
+
+    static bool mSaveInProgress;
     void UpdateInitCardsCheckDone();
     void UpdateInitFileCheckDone();
     void UpdateCheckCardsWait();
@@ -114,11 +194,19 @@ public:
     virtual void SetState(tMCOverlayManagerState state);
     virtual ~cMCOverlayManager();
 
-    /* 0x000 */ char Unknown000[0x38];
+    /* 0x000 */ char Unknown000[0x30];
+    /* 0x030 */ tQueryCallback callbackDeleteDone;
+    /* 0x034 */ char Unknown034[0x4];
     /* 0x038 */ tCallback callbackFileNotFound;
-    /* 0x03C */ char Unknown03C[0x7C];
+    /* 0x03C */ char Unknown03C[0x30];
+    /* 0x06C */ tQueryCallback callbackIsCancelPressed;
+    /* 0x070 */ char Unknown070[0x48];
     /* 0x0B8 */ tMCOverlayManagerAction mAction;
-    /* 0x0BC */ char Unknown0BC[0x48];
+    /* 0x0BC */ bool mSave;
+    /* 0x0C0 */ bool mDelete;
+    /* 0x0C4 */ bool mFormatPressedBuffered;
+    /* 0x0C8 */ bool mCardChanged;
+    /* 0x0CC */ char Unknown0CC[0x38];
     /* 0x104 */ int mStackDepth;
     /* 0x108 */ int mDisplayWaitTicks;
     /* 0x10C */ float mProgress;
@@ -126,12 +214,17 @@ public:
     /* 0x114 */ float mFlashStep;
     /* 0x118 */ char Unknown118[0x18];
     /* 0x130 */ tMCOverlayManagerState mState;
-    /* 0x134 */ char Unknown134[0x2F4];
+    /* 0x134 */ char Unknown134[0x204];
+    /* 0x338 */ bool mCheckCard; // PSP 0x248
+    /* 0x33C */ char Unknown33C[0xE8];
+    /* 0x424 */ int mMaxDevices; // PSP 0x328
     /* 0x428 */ int mSelectedDevice; // PSP 0x32C
     /* 0x42C */ int mCurrCheckDevice;
     /* 0x430 */ char Unknown430[0x4];
     /* 0x434 */ cMemCard* mpMemCard;
-    /* 0x438 */ char Unknown438[0x310];
+    /* 0x438 */ char Unknown438[0x8];
+    /* 0x440 */ bool mCurrDeviceStateAck; // PSP 0x344
+    /* 0x444 */ char Unknown444[0x304];
     // vtable pointer at 0x748
 };
 

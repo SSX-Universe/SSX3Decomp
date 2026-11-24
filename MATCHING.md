@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 930 | 6.16% |
+| Matching | 941 | 6.24% |
 | Partial | 21 | 0.14% |
-| Not started | 14,141 | 93.70% |
+| Not started | 14,130 | 93.63% |
 | **Total** | **15,092** | |
 
-Code matched: 54,056 of 3,320,616 bytes (1.63%).
+Code matched: 55,112 of 3,320,616 bytes (1.66%).
 
 ## Per-file summary
 
@@ -28,8 +28,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
+| `main/memcard` | 27 | 0 | 93 | 120 |
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
-| `main/memcard` | 16 | 0 | 104 | 120 |
 | `be/beintnewrace` | 14 | 0 | 16 | 30 |
 | `ui/uistate` | 14 | 0 | 5 | 19 |
 | `ai/ridermetrix` | 12 | 0 | 53 | 65 |
@@ -5979,15 +5979,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-16 matching, 0 partial, 104 not started (120 total)
+27 matching, 0 partial, 93 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMCOverlayManager::isManagerDone` | Matching | 100.00% | 16 |
 | `cMCOverlayManager::update` | Matching | 100.00% | 72 |
+| `cMCOverlayManager::UpdateInitCardsCheck` | Matching | 100.00% | 88 |
 | `cMCOverlayManager::UpdateInitCardsCheckDone` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::UpdateInitFileCheckWait` | Matching | 100.00% | 88 |
+| `cMCOverlayManager::UpdateFileExists` | Matching | 100.00% | 104 |
+| `cMCOverlayManager::UpdateInitFileCheck` | Matching | 100.00% | 88 |
 | `cMCOverlayManager::UpdateInitFileCheckDone` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::UpdateDeleteDone` | Matching | 100.00% | 104 |
 | `cMCOverlayManager::ManagerGainState` | Matching | 99.94% | 64 |
+| `cMCOverlayManager::UpdateCardChanged` | Matching | 96.43% | 112 |
+| `cMCOverlayManager::UpdateDeleteFailed` | Matching | 95.83% | 96 |
+| `cMCOverlayManager::UpdateInitFormatFailed` | Matching | 95.83% | 96 |
+| `cMCOverlayManager::getMaxDevicesSupported` | Matching | 95.83% | 96 |
+| `cMCOverlayManager::CancelCardOp(bool)` | Matching | 95.79% | 96 |
+| `cMCOverlayManager::UpdateFormatFailed` | Matching | 95.45% | 88 |
 | `cMCOverlayManager::UpdateCheckCardsWait` | Matching | 94.44% | 72 |
 | `cMCOverlayManager::checkDevice(int)` | Matching | 92.86% | 56 |
 | `cMCOverlayManager::UpdateLoadFileNotFound` | Matching | 92.86% | 56 |
