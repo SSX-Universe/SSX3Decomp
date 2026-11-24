@@ -1,5 +1,5 @@
-#ifndef NETWORK_COMMCHANNEL_H
-#define NETWORK_COMMCHANNEL_H
+#ifndef ONLINE_COMMCHANNEL_H
+#define ONLINE_COMMCHANNEL_H
 
 #include "common.h"
 
@@ -16,4 +16,4 @@ public:
     // vtable pointer at 0x8
 };
 
-#endif /* NETWORK_COMMCHANNEL_H */
+#endif /* ONLINE_COMMCHANNEL_H */

@@ -457,7 +457,7 @@ segments:
       - [0x1567b0, asm]
       - [0x1567b8, cpp, _Unknown/func_002557B8]  # needs to be sorted
       - [0x1567c0, asm]
-      - [0x1567e0, cpp, network/commchannel]
+      - [0x1567e0, cpp, online/commchannel]
       - [0x156840, asm]
       - [0x156860, cpp, online/commsystem]
       - [0x157038, asm]

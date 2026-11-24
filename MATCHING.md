@@ -74,7 +74,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatetitle` | 2 | 0 | 5 | 7 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
 | `main/gamemode` | 2 | 0 | 8 | 10 |
-| `network/commchannel` | 2 | 0 | 1 | 3 |
+| `online/commchannel` | 2 | 0 | 1 | 3 |
 | `render/particle` | 2 | 0 | 44 | 46 |
 | `scripter/scriptobj` | 2 | 0 | 6 | 8 |
 | `scripter/scsndmgr` | 2 | 0 | 6 | 8 |
@@ -6104,15 +6104,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00255668()` | Matching | 100.00% | 8 |
 
-### `network/commchannel`
-
-2 matching, 0 partial, 1 not started (3 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cCommChannel::channelOpen` | Matching | 100.00% | 16 |
-| `cCommChannel::cCommChannel(void)` | Matching | 87.50% | 32 |
-
 ### `object/animnode`
 
 0 matching, 0 partial, 3 not started (3 total)
@@ -6227,6 +6218,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `object/spring`
 
 0 matching, 0 partial, 1 not started (1 total)
+
+### `online/commchannel`
+
+2 matching, 0 partial, 1 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCommChannel::channelOpen` | Matching | 100.00% | 16 |
+| `cCommChannel::cCommChannel(void)` | Matching | 87.50% | 32 |
 
 ### `online/commsystem`
 
