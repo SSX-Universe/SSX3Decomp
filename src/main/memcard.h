@@ -169,6 +169,12 @@ public:
     static cMCOverlayManager* getManager();
     bool isManagerDone();
     tMCOverlayManagerState GetState() { return mState; }
+    bool isInSaveOperation() { return mSave; }
+    bool isInDeleteOperation() { return mDelete; }
+    bool isInLoadOperation() { return callbackIsLoadPressed(); }
+    bool updateDeviceStateMonitor();
+    void TriggerPollNoCardError();
+    void UpdateLoad();
     void GatherDeviceInfo();
     void GatherDeviceInfo(int device);
     void update();
@@ -273,7 +279,9 @@ public:
     /* 0x08C */ char Unknown08C[0xC];
     /* 0x098 */ tCallback callbackDisplayNoFiles;
     /* 0x09C */ tCallback callbackDisplayNoCards;
-    /* 0x0A0 */ char Unknown0A0[0xC];
+    /* 0x0A0 */ char Unknown0A0[0x4];
+    /* 0x0A4 */ tCallback callbackLoadReady;
+    /* 0x0A8 */ char Unknown0A8[0x4];
     /* 0x0AC */ tCallback callbackSysRecheckFile;
     /* 0x0B0 */ char Unknown0B0[0x8];
     /* 0x0B8 */ tMCOverlayManagerAction mAction;
@@ -281,7 +289,12 @@ public:
     /* 0x0C0 */ bool mDelete;
     /* 0x0C4 */ bool mFormatPressedBuffered;
     /* 0x0C8 */ bool mCardChanged;
-    /* 0x0CC */ char Unknown0CC[0x18];
+    /* 0x0CC */ bool mSaveOk;
+    /* 0x0D0 */ bool mLoadOk;
+    /* 0x0D4 */ bool mDeleteOk;
+    /* 0x0D8 */ bool mCancelOk;
+    /* 0x0DC */ bool mSaved;
+    /* 0x0E0 */ bool mGetDir;
     /* 0x0E4 */ int mSavedSize;
     /* 0x0E8 */ int mLoadedSize;
     /* 0x0EC */ char Unknown0EC[0x4];

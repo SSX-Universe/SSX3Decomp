@@ -1125,6 +1125,9 @@ writeClose__17cMCOverlayManager = 0x0023CC20; //type:func
 ReadFailed__17cMCOverlayManager = 0x00241240; //type:func
 readClose__17cMCOverlayManager = 0x0023CA70; //type:func
 
+updateDeviceStateMonitor__17cMCOverlayManager = 0x00241CD8; //type:func
+TriggerPollNoCardError__17cMCOverlayManager = 0x0023EB50; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func

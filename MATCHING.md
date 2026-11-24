@@ -12,8 +12,8 @@ Snapshot as of 2026-11-25.
 | | Count | % of total |
 |---|---|---|
 | Matching | 981 | 6.50% |
-| Partial | 22 | 0.15% |
-| Not started | 14,089 | 93.35% |
+| Partial | 23 | 0.15% |
+| Not started | 14,088 | 93.35% |
 | **Total** | **15,092** | |
 
 Code matched: 61,936 of 3,320,616 bytes (1.87%).
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 136 | 7 | 30 | 173 |
-| `main/memcard` | 67 | 1 | 52 | 120 |
+| `main/memcard` | 67 | 2 | 51 | 120 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
@@ -5979,7 +5979,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-67 matching, 1 partial, 52 not started (120 total)
+67 matching, 2 partial, 51 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6030,6 +6030,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::UpdateCardDamaged` | Matching | 96.88% | 128 |
 | `cMCOverlayManager::InitiateFileCheck` | Matching | 96.88% | 128 |
 | `cMCOverlayManager::WriteFailed(bool)` | Matching | 96.84% | 128 |
+| `cMCOverlayManager::UpdateLoad` | Partial | 96.74% | 768 |
 | `cMCOverlayManager::RecheckCard` | Matching | 96.67% | 120 |
 | `cMCOverlayManager::UpdateCardChanged` | Matching | 96.43% | 112 |
 | `cMCOverlayManager::ReturnToDevSelectScreen` | Matching | 95.83% | 96 |

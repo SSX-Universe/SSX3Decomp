@@ -27,6 +27,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | util/menu | `input__14cAngleMenuItem` | 97.83% | equivalent | FPU register numbering in the step/clamp block; same family as cFloatMenuItem::input |
 | util/menu | `preRender__17cRGBTitleMenuItem` | 93.06% | equivalent | `fMax` operand registers swapped (retail puts the constant 29.0 in the lower register); see "fMax register order" below |
 | main/memcard | `managerDeviceSelectUpdate__17cMCOverlayManager` | 92.93% | equivalent | The "not initialising" test: retail compares the state with `xori`/`beqz` per value, ours with `li`/`beq` |
+| main/memcard | `UpdateLoad__17cMCOverlayManager` | 96.74% | equivalent | Retail reads mCurrDeviceStateLast into v0 then copies it to v1, and tests the Load state with `xori`; ours loads into v1 and uses `li`/`beq` |
 
 <!--
 Template for the details section of an entry:
@@ -149,6 +150,14 @@ retail does `xori v0, state, N; beqz v0` per value, ours `li v0, N; beq state, v
   directly (GCC folds the four consecutive values into one range check: 72-89%); an `int` copy of the state.
   Going through the inline `GetState()` (a real PSP method) stops the range fold: 92.93%.
 - **Ideas:** a different inline predicate around the chain; the states compared through another enum type.
+
+## main/memcard: UpdateLoad__17cMCOverlayManager (96.74%)
+
+Behaves the same (all branches, calls and states checked against the asm). Remaining differences: the two
+reads of mCurrDeviceStateLast (retail `lw v0; daddu v1, v0`), which register holds callbackLoadReady, and
+the `mState == Load` test (`xori`/`bnezl` in retail). Same family as managerDeviceSelectUpdate.
+- **Tried (3):** GetState() in the Load test (no change); the test through a local bool and unsigned state
+  copies (both much worse).
 
 ## util/menu: drawBox__5cMenuRC5tRectb (99.89%)
 

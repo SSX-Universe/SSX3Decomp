@@ -322,7 +322,7 @@ void cMCOverlayManager::RetryCardOp()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_0023EB50);
+INCLUDE_ASM("main/memcard", TriggerPollNoCardError__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", UpdateCardInvalid__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -840,6 +840,110 @@ void cMCOverlayManager::UpdateLoadProgress()
 #endif
 
 INCLUDE_ASM("main/memcard", UpdateLoad__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// 96.74%: register choice for the device-state reads and the Load-state test; see
+// docs/problematic_functions.md.
+void cMCOverlayManager::UpdateLoad()
+{
+    if (mCheckCard)
+    {
+        return;
+    }
+
+    bool inOperation = isInSaveOperation() || isInDeleteOperation() || isInLoadOperation();
+    int lastState = mCurrDeviceStateLast;
+    bool changed = updateDeviceStateMonitor();
+
+    if (!callbackIsLoadPressed() && changed)
+    {
+        int state = mCurrDeviceStateLast;
+        if (state & 8)
+        {
+            if (mPollForNoCard || callbackIsLoadPressed() || callbackIsDeletePressed() || inOperation)
+            {
+                TriggerPollNoCardError();
+                return;
+            }
+        }
+        else
+        {
+            if (mPollForUnformatted && (state & 0x10))
+            {
+                SetState(kMCOverlay_InitFormatConfirm);
+                return;
+            }
+            if (state & 1)
+            {
+                SetState(kMCOverlay_CardInvalid);
+                return;
+            }
+            if (mPollForFullCard && (state & 4))
+            {
+                SetState(kMCOverlay_NoFreeBlocks);
+                return;
+            }
+        }
+        state = mCurrDeviceStateLast;
+        if ((!(state & 8) && (lastState & 8)) || (state == 0 && (lastState & ~4)))
+        {
+            InitiateFileCheck();
+            return;
+        }
+    }
+
+    if (!inOperation)
+    {
+        if (mCardChanged)
+        {
+            mCardChanged = false;
+            RecheckCard();
+        }
+        if (mCurrDeviceStateLast & 8)
+        {
+            SetState(kMCOverlay_InitCardsCheck);
+            return;
+        }
+    }
+
+    callbackLoadReady();
+    if (GetState() != kMCOverlay_Load)
+    {
+        return;
+    }
+
+    if (callbackIsLoadPressed())
+    {
+        if (mLoadOk)
+        {
+            SetState(kMCOverlay_LoadStart);
+        }
+        else if (!mpMemCard->IsAvailable())
+        {
+            SetState(kMCOverlay_LoadFailed);
+        }
+        else if (!mpMemCard->HasFileName(mFileCursor))
+        {
+            SetState(kMCOverlay_LoadCorrupt);
+        }
+        else if (mpMemCard->IsFileSlotBroken(mFileCursor))
+        {
+            SetState(kMCOverlay_LoadCorrupt);
+        }
+    }
+    else if (callbackIsDeletePressed())
+    {
+        if (mDeleteOk)
+        {
+            mpMemCard->GetTitleString(mFileCursor, mActiveTitleString);
+            SetState(kMCOverlay_DeleteConfirm);
+        }
+    }
+    else if (callbackIsCancelPressed())
+    {
+        SetState(kMCOverlay_Done);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", UpdateLoadClosing__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -1226,7 +1330,7 @@ int cMCOverlayManager::getMaxDevicesSupported()
 
 INCLUDE_ASM("main/memcard", func_00241B20);
 
-INCLUDE_ASM("main/memcard", func_00241CD8);
+INCLUDE_ASM("main/memcard", updateDeviceStateMonitor__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", getFileName__17cMCOverlayManager11tMCFileTypePUsi);
 #ifdef SKIP_ASM
