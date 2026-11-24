@@ -3,6 +3,24 @@
 
 #include "common.h"
 
+// Localised string lookup used by the UI. Size 0x8, vtable pointer at 0x4. The virtual order is from the
+// PSP build's declarations and the July 17 prototype's vtable (slot 2 = setDisplayMode); PS2 code
+// confirms slot 4 (getStringByHash).
+class cUILocaleInterface {
+public:
+    virtual ~cUILocaleInterface();
+    virtual void setDisplayMode(char mode);
+    virtual void setLanguage(char language);
+    virtual unsigned short* getStringByHash(unsigned int hash);
+    virtual unsigned short* getStringByIndex(unsigned int index);
+
+    /* 0x0 */ char mDisplayMode;
+    /* 0x1 */ char mLanguage;
+    /* 0x2 */ char mNumLanguages;
+    /* 0x3 */ char mAttrLocale;
+    // vtable pointer at 0x4
+};
+
 // One texture rectangle in a UI texture bank. Size 0x20.
 class cTextureElement {
 public:

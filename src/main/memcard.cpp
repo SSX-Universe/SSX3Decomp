@@ -1,5 +1,8 @@
 #include "common.h"
 #include "main/memcard.h"
+#include "hashvalue.h"
+#include "fe/felocale.h"
+#include "main/ssxapp.h"
 #include "bx/memman.h"
 #include "realmem.h"
 #include "util/bxustr.h"
@@ -51,6 +54,36 @@ INCLUDE_ASM("main/memcard", writeClose__17cMCOverlayManager);
 INCLUDE_ASM("main/memcard", func_0023CC58);
 
 INCLUDE_ASM("main/memcard", GetTitleString__17cMCOverlayManageriPUs);
+#ifdef SKIP_ASM
+// 95.62%: register pair around the getStringByHash virtual call; see docs/problematic_functions.md.
+void cMCOverlayManager::GetTitleString(int slot, unsigned short* title)
+{
+    switch (mFileType)
+    {
+    case kMCFileType_Replay:
+    {
+        unsigned short name[128];
+        unsigned short format[256];
+        strcpy(format, "%s%d");
+        getFileName(mFileType, name, 128);
+        sprintf(title, format, name, slot + 1);
+        break;
+    }
+    case kMCFileType_Settings:
+        strcpy(title, D_004A28A8->getFELocale()->getStringByHash(GetHashValue32("kT_OVGameOptions")));
+        break;
+    case kMCFileType_Profile:
+    {
+        unsigned short name[128];
+        unsigned short format[256];
+        strcpy(format, "%s%d");
+        getFileName(mFileType, name, 128);
+        sprintf(title, format, name, slot + 1);
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", cMCOverlayManager_setTitleString);
 
@@ -1490,8 +1523,106 @@ INCLUDE_ASM("main/memcard", func_002412A0);
 INCLUDE_ASM("main/memcard", func_00241380);
 
 INCLUDE_ASM("main/memcard", OnHighlightNextDevice__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// 97.44%: early-return epilogue placement; see docs/problematic_functions.md.
+void cMCOverlayManager::OnHighlightNextDevice()
+{
+    if (mMaxDevices == -1)
+    {
+        return;
+    }
+
+    int device = mSelectedDevice;
+    for (;;)
+    {
+        if (device < mMaxDevices - 1)
+        {
+            device++;
+        }
+        else if (mWrapItems)
+        {
+            device = 0;
+        }
+        if (mpMemCard->IsAvailable(device))
+        {
+            break;
+        }
+        if (device == mMaxDevices - 1 || mWrapItems)
+        {
+            if (device == mSelectedDevice || mWrapItems != true)
+            {
+                break;
+            }
+        }
+    }
+
+    if (!mWrapItems && device == mMaxDevices - 1 && !mpMemCard->IsAvailable(device))
+    {
+        device = mSelectedDevice;
+        if (!mpMemCard->IsAvailable(device))
+        {
+            device = 0;
+        }
+    }
+    if (mSelectedDevice != device)
+    {
+        selectDevice(device);
+        setSelectedDevice();
+    }
+    mGetDir = false;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", OnHighlightPrevDevice__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// 93.59%: loop entry block placement; see docs/problematic_functions.md.
+void cMCOverlayManager::OnHighlightPrevDevice()
+{
+    if (mMaxDevices == -1)
+    {
+        return;
+    }
+
+    int device = mSelectedDevice;
+    for (;;)
+    {
+        if (device > 0)
+        {
+            device--;
+        }
+        else if (mWrapItems)
+        {
+            device = mMaxDevices - 1;
+        }
+        if (mpMemCard->IsAvailable(device))
+        {
+            break;
+        }
+        if (device == 0 || mWrapItems)
+        {
+            if (device == mSelectedDevice || mWrapItems != true)
+            {
+                break;
+            }
+        }
+    }
+
+    if (!mWrapItems && device == 0 && !mpMemCard->IsAvailable(device))
+    {
+        device = mSelectedDevice;
+        if (!mpMemCard->IsAvailable(device))
+        {
+            device = 0;
+        }
+    }
+    if (mSelectedDevice != device)
+    {
+        selectDevice(device);
+        setSelectedDevice();
+    }
+    mGetDir = false;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", func_00241678);
 
@@ -1499,11 +1630,41 @@ INCLUDE_ASM("main/memcard", func_002416C0);
 
 INCLUDE_ASM("main/memcard", cMCOverlayManager_GetDeviceDisplayString);
 
-INCLUDE_ASM("main/memcard", __9cStatsMan);
+INCLUDE_ASM("main/memcard", GetDeviceFreeString__17cMCOverlayManageriPUs);
+#ifdef SKIP_ASM
+void cMCOverlayManager::GetDeviceFreeString(int device, unsigned short* string)
+{
+    if (mDevices[device].bPluggedIn && mDevices[device].bValid && mDevices[device].bFormatted &&
+        mDevices[device].bCorrectEncoding)
+    {
+        unsigned short label[256];
+        unsigned short format[256];
+
+        strcpy(label, "Free");
+        strcpy(format, "%d %s");
+        sprintf(string, format, mDevices[device].iFreeSpace, label);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", func_002419D8);
 
-INCLUDE_ASM("main/memcard", cMCOverlayManager_GetDeviceTotalString);
+INCLUDE_ASM("main/memcard", GetDeviceTotalString__17cMCOverlayManageriPUs);
+#ifdef SKIP_ASM
+void cMCOverlayManager::GetDeviceTotalString(int device, unsigned short* string)
+{
+    if (mDevices[device].bPluggedIn && mDevices[device].bValid && mDevices[device].bFormatted &&
+        mDevices[device].bCorrectEncoding)
+    {
+        unsigned short label[256];
+        unsigned short format[256];
+
+        strcpy(label, "Total");
+        strcpy(format, "%d %s");
+        sprintf(string, format, mDevices[device].iTotalSpace, label);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", func_00241AA0);
 

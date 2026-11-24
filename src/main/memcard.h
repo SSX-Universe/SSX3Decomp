@@ -188,6 +188,8 @@ public:
     void UpdateLoad();
     void UpdateCheckCards();
     void UpdateReadingCard();
+    void OnHighlightNextDevice();
+    void OnHighlightPrevDevice();
     cMCOverlayManager();
     void GatherDeviceInfo();
     void GatherDeviceInfo(int device);
@@ -224,6 +226,9 @@ public:
     void setSelectedDevice();
     void getDeviceNumberString(unsigned short* string, int device);
     void getFileName(tMCFileType type, unsigned short* name, int size);
+    void GetTitleString(int slot, unsigned short* title);
+    void GetDeviceFreeString(int device, unsigned short* string);
+    void GetDeviceTotalString(int device, unsigned short* string);
     bool hasCardStatusCriticalError();
     void UpdateLoadClosing();
     void UpdateSaveClosing();
@@ -298,7 +303,8 @@ public:
     /* 0x0A4 */ tCallback callbackLoadReady;
     /* 0x0A8 */ char Unknown0A8[0x4];
     /* 0x0AC */ tCallback callbackSysRecheckFile;
-    /* 0x0B0 */ char Unknown0B0[0x8];
+    /* 0x0B0 */ char Unknown0B0[0x4];
+    /* 0x0B4 */ tMCFileType mFileType;
     /* 0x0B8 */ tMCOverlayManagerAction mAction;
     /* 0x0BC */ bool mSave;
     /* 0x0C0 */ bool mDelete;
@@ -316,7 +322,8 @@ public:
     /* 0x0F0 */ int mSize;
     /* 0x0F4 */ char Unknown0F4[0x4];
     /* 0x0F8 */ int mFileCursor;
-    /* 0x0FC */ char Unknown0FC[0x8];
+    /* 0x0FC */ char Unknown0FC[0x4];
+    /* 0x100 */ bool mWrapItems; // PSP 0xE4
     /* 0x104 */ int mStackDepth;
     /* 0x108 */ int mDisplayWaitTicks;
     /* 0x10C */ float mProgress;
