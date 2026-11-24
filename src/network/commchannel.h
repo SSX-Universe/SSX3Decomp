@@ -9,6 +9,7 @@ class cCommChannel {
 public:
     cCommChannel();
     virtual ~cCommChannel();
+    void channelOpen();
 
     /* 0x0 */ bool mChannelOpen;
     /* 0x4 */ bool mError;

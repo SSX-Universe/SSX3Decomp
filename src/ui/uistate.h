@@ -5,6 +5,7 @@
 
 class cUIInput;
 class cUIListBox;
+class cUIPair;
 class cUIMenu;
 class cUIScreen;
 class cUIThing;
@@ -16,6 +17,7 @@ public:
     bool onLoseTransition();
     bool onScreenEvent(cUIScreen *, unsigned int);
     int onWidgetMenu(cUIMenu *, unsigned int, unsigned int);
+    int onWidgetPair(cUIPair *, unsigned int);
     int onWidgetListBox(cUIListBox *, unsigned int);
     void* getData(int);
     int handleEvent(int, void *);

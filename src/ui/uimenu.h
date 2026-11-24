@@ -5,18 +5,32 @@
 #include "ui/uithing.h"
 
 // A linked list of UI things. Size 0x1C. Only the members used by decompiled code are declared.
+// A list node. The list's mStart and mEnd are sentinels; mEnd links to itself.
+class cListNode {
+public:
+    bool isSentinel() { return mpNext == this; }
+
+    /* 0x0 */ cListNode* mpPrev;
+    /* 0x4 */ cListNode* mpNext;
+    /* 0x8 */ char Unknown8[0x4];
+};
+
+// A linked list of UI things. Size 0x1C.
 class cList {
 public:
     int size();
+    cListNode* first();
+    void clear();
 
-    /* 0x00 */ char Unknown00[0x1C]; // mStart, mEnd
+    /* 0x00 */ cListNode mStart;
+    /* 0x0C */ cListNode mEnd;
+    /* 0x18 */ char Unknown18[0x4];
 };
 
 // A UI thing holding a list of child things. The PS2 cUIThing is 0xC smaller than the PSP one, so mList is at
 // 0x74 (PSP 0x80).
 class cUIGroup : public cUIThing {
 public:
-    /* 0x50 */ char Unknown50[0x24];
     /* 0x74 */ cList mList;
 };
 

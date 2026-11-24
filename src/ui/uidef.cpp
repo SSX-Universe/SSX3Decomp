@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ui/uimenu.h"
 
 INCLUDE_ASM("ui/uidef", cListNode_isSentinel);
 
@@ -11,6 +12,17 @@ INCLUDE_ASM("ui/uidef", traverseRecurse__9cListNodeP13cListOperator);
 INCLUDE_ASM("ui/uidef", __5cList);
 
 INCLUDE_ASM("ui/uidef", first__5cList);
+#ifdef SKIP_ASM
+cListNode* cList::first()
+{
+    cListNode* node = mStart.mpNext;
+    if (node->isSentinel())
+    {
+        return 0;
+    }
+    return node;
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", func_00397858);
 
@@ -23,6 +35,15 @@ INCLUDE_ASM("ui/uidef", addToFront__5cListP9cListNode);
 INCLUDE_ASM("ui/uidef", cList_addToEnd);
 
 INCLUDE_ASM("ui/uidef", clear__5cList);
+#ifdef SKIP_ASM
+void cList::clear()
+{
+    mStart.mpPrev = &mStart;
+    mStart.mpNext = &mEnd;
+    mEnd.mpPrev = &mStart;
+    mEnd.mpNext = &mEnd;
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", destroyList__5cList);
 

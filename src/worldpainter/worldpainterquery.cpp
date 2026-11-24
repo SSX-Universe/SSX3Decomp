@@ -1,4 +1,6 @@
 #include "common.h"
+#include "worldpainter/worldpainterman.h"
+#include "worldpainter/worldpainterquery.h"
 
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002BC6F8);
 
@@ -196,9 +198,15 @@ INCLUDE_ASM("worldpainter/worldpainterquery", func_002BFEB0);
 
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0308);
 
-INCLUDE_ASM("worldpainter/worldpainterquery", cWorldPainterQuery_reset);
+INCLUDE_ASM("worldpainter/worldpainterquery", reset__18cWorldPainterQuery);
 
-INCLUDE_ASM("worldpainter/worldpainterquery", cWorldPainterMan_reset);
+INCLUDE_ASM("worldpainter/worldpainterquery", reset__16cWorldPainterMan);
+#ifdef SKIP_ASM
+void cWorldPainterMan::reset()
+{
+    cWorldPainterQuery::reset();
+}
+#endif
 
 INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483CB8);
 

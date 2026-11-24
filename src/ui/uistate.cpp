@@ -77,6 +77,12 @@ int cUIState::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)
 #endif
 
 INCLUDE_ASM("ui/uistate", onWidgetPair__8cUIStateP7cUIPairUi);
+#ifdef SKIP_ASM
+int cUIState::onWidgetPair(cUIPair *, unsigned int)
+{
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("ui/uistate", onWidgetListBox__8cUIStateP10cUIListBoxUi);
 #ifdef SKIP_ASM

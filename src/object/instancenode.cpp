@@ -1,4 +1,5 @@
 #include "common.h"
+#include "object/instancenode.h"
 
 INCLUDE_ASM("object/instancenode", __13cInstanceNodei12tObjNodeTypeP15tInstanceRecord);
 
@@ -7,6 +8,12 @@ INCLUDE_ASM("object/instancenode", cInstanceNode_cInstanceNode);
 INCLUDE_ASM("object/instancenode", func_0034FBF0);
 
 INCLUDE_ASM("object/instancenode", setActiveNode__13cInstanceNodeP15tInstanceRecord);
+#ifdef SKIP_ASM
+void cInstanceNode::setActiveNode(tInstanceRecord* instance)
+{
+    instance->m_pActiveNode = this;
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", func_0034FC80);
 

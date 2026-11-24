@@ -1,4 +1,5 @@
 #include "common.h"
+#include "worldpainter/worldpainterman.h"
 
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BAF08);
 
@@ -11,6 +12,12 @@ INCLUDE_ASM("worldpainter/worldpainterman", func_002BB0E0);
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BB100);
 
 INCLUDE_ASM("worldpainter/worldpainterman", __16cWorldPainterMan);
+#ifdef SKIP_ASM
+cWorldPainterMan::cWorldPainterMan()
+{
+    m_pCache = 0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterman", _$_16cWorldPainterMan);
 

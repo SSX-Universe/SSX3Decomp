@@ -2,6 +2,8 @@
 #define UI_UITHING_H
 
 #include "common.h"
+
+class cUIScreen;
 #include "vector.h"
 
 class cUIAnimation;
@@ -13,6 +15,7 @@ public:
     void render2D(float, float);
     void update(unsigned short FrameNum);
     unsigned short getKeyframerEvent(char event);
+    void setSound(char index, int soundId);
     void render3D(cUIRenderContext *);
     void updateLocale();
     void setUIData(tUIBaseObject* data);
@@ -46,6 +49,10 @@ public:
     /* 0x3C */ unsigned short* mpEvents;
     /* 0x40 */ char Unknown40[0x4]; // mpParent
     /* 0x44 */ t3Vector mPosition;
+    /* 0x50 */ t3Vector mScale;
+    /* 0x5C */ cUIScreen* mpScreen;
+    /* 0x60 */ t3Vector mSize;
+    /* 0x6C */ int mSound[2];
 };
 
 #endif /* UI_UITHING_H */
