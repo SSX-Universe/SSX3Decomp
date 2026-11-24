@@ -31,6 +31,7 @@ public:
     bool loadSection(unsigned int section, float priority);
     void purge();
     bool isSectionUnLoaded(unsigned int section);
+    unsigned int getNumSections();
 
     /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ tStreamDataHeader* mp_Hdr;
