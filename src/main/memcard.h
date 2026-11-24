@@ -111,7 +111,7 @@ public:
     virtual void GetFileTime();
     virtual int GetLastSavedFile();
     virtual int GetDataSize();
-    virtual void SetDataSize();
+    virtual void SetDataSize(int size);
     virtual int GetFreeSpace();
     virtual int GetTotalSpace();
     virtual int SpaceRequired(int);
@@ -216,6 +216,7 @@ public:
     void UpdateLoadCorrupt();
     void writeClose();
     void readClose();
+    void readSetSize(int size);
     void ReadFailed();
     void UpdateLoadProgress();
     void UpdateDeleteDoneWait();

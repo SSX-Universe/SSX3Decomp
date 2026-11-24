@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,011 | 6.70% |
+| Matching | 1,020 | 6.76% |
 | Partial | 30 | 0.20% |
-| Not started | 14,051 | 93.10% |
+| Not started | 14,042 | 93.04% |
 | **Total** | **15,092** | |
 
-Code matched: 64,848 of 3,320,780 bytes (1.95%).
+Code matched: 65,344 of 3,320,780 bytes (1.97%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 136 | 7 | 30 | 173 |
-| `main/memcard` | 72 | 7 | 41 | 120 |
+| `main/memcard` | 76 | 7 | 37 | 120 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
@@ -39,6 +39,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/fememcard` | 8 | 1 | 57 | 66 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
+| `scripter/ssxscriptengine` | 8 | 0 | 132 | 140 |
 | `ui/uitext` | 8 | 0 | 7 | 15 |
 | `world/chunkresolve` | 8 | 0 | 17 | 25 |
 | `ai/ai` | 7 | 0 | 53 | 60 |
@@ -66,7 +67,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
 | `render/screentint` | 3 | 0 | 2 | 5 |
 | `scripter/scriptentity` | 3 | 0 | 4 | 7 |
-| `scripter/ssxscriptengine` | 3 | 0 | 137 | 140 |
 | `sound/icepick/worldtriggermanager` | 3 | 0 | 35 | 38 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
@@ -5962,11 +5962,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-72 matching, 7 partial, 41 not started (120 total)
+76 matching, 7 partial, 37 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMCOverlayManager::isManagerDone` | Matching | 100.00% | 16 |
+| `cMCOverlayManager::readSetSize(int)` | Matching | 100.00% | 72 |
+| `cMCOverlayManager::writeClose` | Matching | 100.00% | 56 |
 | `cMCOverlayManager::update` | Matching | 100.00% | 72 |
 | `cMCOverlayManager::UpdateInitCardsCheck` | Matching | 100.00% | 88 |
 | `cMCOverlayManager::UpdateInitCardsCheckDone` | Matching | 100.00% | 8 |
@@ -6037,6 +6039,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::checkDevice(int)` | Matching | 92.86% | 56 |
 | `cMCOverlayManager::UpdateLoadFileNotFound` | Matching | 92.86% | 56 |
 | `cMCOverlayManager::SetAction(tMCOverlayManagerAction)` | Matching | 92.79% | 56 |
+| `cMCOverlayManager::readClose` | Matching | 91.67% | 48 |
+| `cMCOverlayManager::TriggerPollNoCardError` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::UpdateSaveDone` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::UpdateLoadDone` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::UpdateInitFormatDone` | Matching | 91.67% | 48 |
@@ -6556,12 +6560,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-3 matching, 0 partial, 137 not started (140 total)
+8 matching, 0 partial, 132 not started (140 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `tSSXScriptBankInfo::Clear` | Matching | 100.00% | 24 |
+| `cSSXScriptEngine::OnScriptDataReleased(int)` | Matching | 100.00% | 56 |
 | `cSSXScriptEngine::AllocScriptSetupInfo` | Matching | 100.00% | 24 |
+| `cSSXScriptEngine::IsPauseMenuAllowed` | Matching | 94.44% | 72 |
+| `cSSXScriptEngine::ForceEndScriptsAll` | Matching | 92.86% | 56 |
+| `cSSXScriptEngine::Restart` | Matching | 91.67% | 48 |
+| `cSSXScriptEngine::ReleaseScriptSetupInfo(tSSXScriptSetupInfo *)` | Matching | 90.00% | 40 |
 | `cSSXScriptEngine::Render` | Matching | 87.50% | 32 |
 
 ### `scripter/videngine`

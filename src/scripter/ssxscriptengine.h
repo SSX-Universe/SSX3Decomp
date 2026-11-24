@@ -18,6 +18,8 @@ struct tSSXScriptBankInfo {
 // The base script engine. Only its size is known so far.
 class cBXScriptEngine {
 public:
+    void StopScriptAll();
+
     /* 0x000 */ char Unknown000[0x500];
 };
 
@@ -30,7 +32,17 @@ public:
 };
 
 struct tSSXScriptSetupInfo {
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ int mainCharAIIndex;
+    /* 0x04 */ int supportChar0AIIndex;
+    /* 0x08 */ int supportChar1AIIndex;
+    /* 0x0C */ int viewIndex;
+};
+
+// A queue of scripted sequences (NIS). Size 0xCC.
+struct tNISList {
+    bool IsPauseMenuAllowed();
+
+    /* 0x00 */ char Unknown00[0xCC];
 };
 
 struct tSSXScriptSetupInfoLinked : public tSSXScriptSetupInfo {
@@ -43,10 +55,21 @@ struct tSSXScriptSetupInfoLinked : public tSSXScriptSetupInfo {
 class cSSXScriptEngine : public cBXScriptEngine, public cVidEngine {
 public:
     void Render();
+    void Restart();
+    void ForceEndScriptsAll();
+    void ResetNISListAll();
+    void ResetIdleListAll();
+    bool IsPauseMenuAllowed();
+    void OnScriptDataReleased(int dataIdentifier);
+    int GetBankNumberByDataIdentifier(int dataIdentifier, int type);
+    void PurgeScriptBank(int bank);
     tSSXScriptSetupInfo* AllocScriptSetupInfo();
+    void ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info);
 
     /* 0x510 */ char Unknown510[0x38];
     /* 0x548 */ tSSXScriptSetupInfoLinked* mpSetupInfoUnused; // PSP 0x53C
+    /* 0x54C */ tNISList* mpNISLists;
+    /* 0x550 */ int mPlayingNISList; // eNISList
 };
 
 #endif /* SCRIPTER_SSXSCRIPTENGINE_H */

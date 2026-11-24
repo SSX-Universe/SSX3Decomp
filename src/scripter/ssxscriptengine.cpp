@@ -43,7 +43,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00276F48);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00277060);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002770C0);
+INCLUDE_ASM("scripter/ssxscriptengine", IsPauseMenuAllowed__8tNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00277100);
 
@@ -125,12 +125,27 @@ void cSSXScriptEngine::Render()
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", Restart__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::Restart()
+{
+    ResetNISListAll();
+    ResetIdleListAll();
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AttachAnchorDataTable__16cSSXScriptEngineiPCc);
 
 INCLUDE_ASM("scripter/ssxscriptengine", DetachAnchorDataTable__16cSSXScriptEnginei);
 
 INCLUDE_ASM("scripter/ssxscriptengine", ForceEndScriptsAll__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::ForceEndScriptsAll()
+{
+    ResetNISListAll();
+    ResetIdleListAll();
+    StopScriptAll();
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", ForcePlayUpdate__16cSSXScriptEnginei);
 
@@ -141,6 +156,16 @@ INCLUDE_ASM("scripter/ssxscriptengine", PurgeTrack__16cSSXScriptEngine);
 INCLUDE_ASM("scripter/ssxscriptengine", IsLoadTrackComplete__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsPauseMenuAllowed__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+bool cSSXScriptEngine::IsPauseMenuAllowed()
+{
+    if (mPlayingNISList == 2)
+    {
+        return true;
+    }
+    return mpNISLists[mPlayingNISList].IsPauseMenuAllowed();
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00278DE8);
 
@@ -166,7 +191,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00279070);
 
 INCLUDE_ASM("scripter/ssxscriptengine", ResetNISList__16cSSXScriptEngine8eNISList);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002790F8);
+INCLUDE_ASM("scripter/ssxscriptengine", ResetNISListAll__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00279148);
 
@@ -196,7 +221,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00279428);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00279458);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279488);
+INCLUDE_ASM("scripter/ssxscriptengine", ResetIdleListAll__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_002794E0);
 
@@ -215,6 +240,16 @@ INCLUDE_ASM("scripter/ssxscriptengine", OnDataUnavailable__16cSSXScriptEnginei);
 INCLUDE_ASM("scripter/ssxscriptengine", OnPendingDataCancelled__16cSSXScriptEnginei);
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnScriptDataReleased__16cSSXScriptEnginei);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::OnScriptDataReleased(int dataIdentifier)
+{
+    int bank = GetBankNumberByDataIdentifier(dataIdentifier, 2);
+    if (bank >= 0)
+    {
+        PurgeScriptBank(bank);
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnAttachData__16cSSXScriptEnginePCcPviRPvT4);
 
@@ -298,6 +333,18 @@ tSSXScriptSetupInfo* cSSXScriptEngine::AllocScriptSetupInfo()
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", ReleaseScriptSetupInfo__16cSSXScriptEngineP19tSSXScriptSetupInfo);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info)
+{
+    tSSXScriptSetupInfoLinked* linked = (tSSXScriptSetupInfoLinked*)info;
+    linked->pNext = mpSetupInfoUnused;
+    linked->mainCharAIIndex = -1;
+    linked->supportChar0AIIndex = -1;
+    linked->supportChar1AIIndex = -1;
+    linked->viewIndex = -1;
+    mpSetupInfoUnused = linked;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", BuildCharacterBitRoleArray__16cSSXScriptEnginePiiii);
 

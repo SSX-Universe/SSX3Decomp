@@ -53,12 +53,34 @@ INCLUDE_ASM("main/memcard", func_0023C8F0);
 INCLUDE_ASM("main/memcard", func_0023CA28);
 
 INCLUDE_ASM("main/memcard", readClose__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::readClose()
+{
+    mpMemCard->SetReadClose();
+}
+#endif
 
 INCLUDE_ASM("main/memcard", readSetSize__17cMCOverlayManageri);
+#ifdef SKIP_ASM
+void cMCOverlayManager::readSetSize(int size)
+{
+    mpMemCard->SetDataSize(size);
+    mSize = size;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", writeSetFileType__17cMCOverlayManager11tMCFileTypei);
 
 INCLUDE_ASM("main/memcard", writeClose__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::writeClose()
+{
+    if (mWriteInProgress)
+    {
+        mpMemCard->SetWriteClose();
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", func_0023CC58);
 
@@ -466,6 +488,12 @@ void cMCOverlayManager::RetryCardOp()
 #endif
 
 INCLUDE_ASM("main/memcard", TriggerPollNoCardError__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::TriggerPollNoCardError()
+{
+    SetState(kMCOverlay_NoCardsError);
+}
+#endif
 
 INCLUDE_ASM("main/memcard", UpdateCardInvalid__17cMCOverlayManager);
 #ifdef SKIP_ASM

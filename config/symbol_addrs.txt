@@ -1175,6 +1175,11 @@ RenderVideo__10cVidEngine = 0x00283AF8; //type:func
 
 refreshStreamFocus__10cWorldView14eStreamFocusID = 0x003A9D60; //type:func
 
+ResetNISListAll__16cSSXScriptEngine = 0x002790F8; //type:func
+ResetIdleListAll__16cSSXScriptEngine = 0x00279488; //type:func
+StopScriptAll__15cBXScriptEngine = 0x00282390; //type:func
+IsPauseMenuAllowed__8tNISList = 0x002770C0; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

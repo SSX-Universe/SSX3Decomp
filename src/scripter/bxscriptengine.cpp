@@ -20,7 +20,7 @@ INCLUDE_ASM("scripter/bxscriptengine", func_002822A0);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282338);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282390);
+INCLUDE_ASM("scripter/bxscriptengine", StopScriptAll__15cBXScriptEngine);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_002823F0);
 
