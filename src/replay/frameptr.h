@@ -8,6 +8,16 @@ struct tInstanceRecord;
 struct tFramePos;
 struct tFramePtrSave;
 
+// An object node's type (tObjNodeType values are ATYPE_*; only the type is needed so far).
+typedef int tObjNodeType;
+
+// The first part of every saved object node state. Size 0x4.
+class cTypeObjNodeState {
+public:
+    /* 0x0 */ short ObjNodeType;
+    /* 0x2 */ short Flags;
+};
+
 // Replay stream interface: no data, just the vtable pointer at 0x0.
 // Virtual order follows the PSP debug info (which readReplayInstance/writeReplayInstance
 // overload comes first is not confirmed yet).
@@ -38,6 +48,7 @@ public:
     void writeRewind();
     void getReadPos(tFramePos& pos);
     void setReadPos(const tFramePos& pos);
+    tObjNodeType peekObjNodeType();
 
     /* 0x00 */ // vtable pointer (cBxReplayFrame)
     /* 0x04 */ char* Block;

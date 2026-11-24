@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,007 | 6.67% |
+| Matching | 1,011 | 6.70% |
 | Partial | 30 | 0.20% |
-| Not started | 14,055 | 93.13% |
+| Not started | 14,051 | 93.10% |
 | **Total** | **15,092** | |
 
-Code matched: 64,592 of 3,320,780 bytes (1.95%).
+Code matched: 64,848 of 3,320,780 bytes (1.95%).
 
 ## Per-file summary
 
@@ -44,12 +44,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ai` | 7 | 0 | 53 | 60 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
 | `path/pathsys` | 6 | 0 | 25 | 31 |
+| `replay/frame` | 6 | 0 | 22 | 28 |
+| `replay/frameptr` | 6 | 0 | 9 | 15 |
 | `ui/uithing` | 5 | 1 | 12 | 18 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `world/worldview` | 5 | 1 | 20 | 26 |
 | `animation/animsequencer` | 5 | 0 | 33 | 38 |
 | `main/sectionman` | 5 | 0 | 26 | 31 |
-| `replay/frame` | 5 | 0 | 23 | 28 |
 | `camera/trigger/cameratriggerman` | 4 | 0 | 13 | 17 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `md5` | 4 | 0 | 0 | 4 |
@@ -64,7 +65,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
 | `render/screentint` | 3 | 0 | 2 | 5 |
-| `replay/frameptr` | 3 | 0 | 12 | 15 |
 | `scripter/scriptentity` | 3 | 0 | 4 | 7 |
 | `scripter/ssxscriptengine` | 3 | 0 | 137 | 140 |
 | `sound/icepick/worldtriggermanager` | 3 | 0 | 35 | 38 |
@@ -6431,7 +6431,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/frame`
 
-5 matching, 0 partial, 23 not started (28 total)
+6 matching, 0 partial, 22 not started (28 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6439,16 +6439,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplayFrameList::addFrame(cReplayFrame *)` | Matching | 100.00% | 56 |
 | `cReplayFrameList::remFrame(cReplayFrame *)` | Matching | 100.00% | 104 |
 | `cReplayFrameList::remTail` | Matching | 91.67% | 48 |
+| `cReplay::restoreFrame(cReplayFrame *)` | Matching | 87.50% | 32 |
 | `cReplayFrameList::cReplayFrameList(void)` | Matching | 83.33% | 24 |
 
 ### `replay/frameptr`
 
-3 matching, 0 partial, 12 not started (15 total)
+6 matching, 0 partial, 9 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cReplayFramePtr::initBlock(int)` | Matching | 100.00% | 72 |
+| `cReplayFramePtr::peekObjNodeType` | Matching | 100.00% | 80 |
 | `cReplayFramePtr::putFrameBlock(bool)` | Matching | 100.00% | 8 |
 | `cReplayFramePtr_getFrameBlock()` | Matching | 100.00% | 8 |
+| `cReplayFramePtr::purgeBlock` | Matching | 94.44% | 72 |
 | `cReplayFramePtr::readRewind` | Matching | 75.00% | 16 |
 
 ### `replay/playbackman`

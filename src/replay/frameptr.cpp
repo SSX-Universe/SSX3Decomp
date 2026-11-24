@@ -1,11 +1,34 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "replay/frameptr.h"
 
 INCLUDE_ASM("replay/frameptr", initBlock__15cReplayFramePtri);
+#ifdef SKIP_ASM
+void cReplayFramePtr::initBlock(int size)
+{
+    Block = new ("Frame Block", 0, 0) char[size];
+    Size = 0;
+    WriteData = Block;
+    ReadData = Block;
+}
+#endif
 
 INCLUDE_ASM("replay/frameptr", func_0026E950);
 
 INCLUDE_ASM("replay/frameptr", purgeBlock__15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cReplayFramePtr::purgeBlock()
+{
+    if (Block)
+    {
+        delete[] Block;
+    }
+    Block = 0;
+    WriteData = 0;
+    ReadData = 0;
+    Size = 0;
+}
+#endif
 
 INCLUDE_ASM("replay/frameptr", readRewind__15cReplayFramePtr);
 #ifdef SKIP_ASM
@@ -23,6 +46,17 @@ INCLUDE_ASM("replay/frameptr", func_0026E9D0);
 INCLUDE_ASM("replay/frameptr", func_0026EA20);
 
 INCLUDE_ASM("replay/frameptr", peekObjNodeType__15cReplayFramePtr);
+#ifdef SKIP_ASM
+// The type of the next object node state, without moving the read cursor.
+tObjNodeType cReplayFramePtr::peekObjNodeType()
+{
+    cTypeObjNodeState obj;
+    char* save = ReadData;
+    read((char*)&obj, sizeof(obj));
+    ReadData = save;
+    return obj.ObjNodeType;
+}
+#endif
 
 INCLUDE_ASM("replay/frameptr", loadBlock__15cReplayFramePtrPPcP13tFramePtrSave);
 

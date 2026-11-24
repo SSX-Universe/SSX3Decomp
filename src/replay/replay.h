@@ -23,8 +23,13 @@ enum tReplayState {
 };
 
 // Records and plays back races. Only the members used by decompiled code are declared.
+class cReplayFrame;
+class cReplayFramePtr;
+
 class cReplay {
 public:
+    void restoreFrame(cReplayFrame* frame);
+    void restoreFrame(cReplayFramePtr* frame);
     bool isActive() const
     {
         bool active = false;

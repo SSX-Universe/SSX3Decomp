@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/replay.h"
 #include "replay/frame.h"
 
 INCLUDE_ASM("replay/frame", clearFrame__12cReplayFrame);
@@ -22,8 +23,14 @@ INCLUDE_ASM("replay/frame", func_0026DA88);
 INCLUDE_ASM("replay/frame", func_0026DB88);
 
 INCLUDE_ASM("replay/frame", restoreFrame__7cReplayP12cReplayFrame);
+#ifdef SKIP_ASM
+void cReplay::restoreFrame(cReplayFrame* frame)
+{
+    restoreFrame((cReplayFramePtr*)frame);
+}
+#endif
 
-INCLUDE_ASM("replay/frame", cReplay_restoreFrame);
+INCLUDE_ASM("replay/frame", restoreFrame__7cReplayP15cReplayFramePtr);
 
 INCLUDE_ASM("replay/frame", cReplay_restoreBucket);
 
