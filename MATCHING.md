@@ -11,12 +11,12 @@ Snapshot as of 2026-11-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 890 | 5.90% |
+| Matching | 895 | 5.93% |
 | Partial | 21 | 0.14% |
-| Not started | 14,181 | 93.96% |
+| Not started | 14,176 | 93.93% |
 | **Total** | **15,092** | |
 
-Code matched: 52,400 of 3,320,236 bytes (1.58%).
+Code matched: 52,776 of 3,320,236 bytes (1.59%).
 
 ## Per-file summary
 
@@ -37,6 +37,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/rollermodifier` | 10 | 0 | 2 | 12 |
 | `be/beintplayer` | 8 | 0 | 48 | 56 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
+| `ai/ai` | 7 | 0 | 53 | 60 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
 | `fe/fememcard` | 7 | 0 | 59 | 66 |
 | `path/pathsys` | 6 | 0 | 25 | 31 |
@@ -64,7 +65,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 3 | 0 | 4 | 7 |
 | `sound/icepick/worldtriggermanager` | 3 | 0 | 35 | 38 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
-| `ai/ai` | 2 | 0 | 58 | 60 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
 | `bx/dlmall` | 2 | 0 | 29 | 31 |
 | `camera/race/racealgorithms` | 2 | 0 | 45 | 47 |
@@ -5166,12 +5166,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-2 matching, 0 partial, 58 not started (60 total)
+7 matching, 0 partial, 53 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cAI::initAIRiders` | Matching | 100.00% | 64 |
+| `cAI::reinitMissionRiders` | Matching | 100.00% | 48 |
 | `func_0012A558()` | Matching | 100.00% | 8 |
+| `cAI::loadRiders` | Matching | 96.43% | 112 |
+| `cAI::updateOverlapList` | Matching | 96.15% | 104 |
 | `cAI::restart(tAIState)` | Matching | 95.83% | 96 |
+| `cAI::setPodiumActorList(eBECharacters *)` | Matching | 91.67% | 48 |
 
 ### `ai/airpredictor`
 
