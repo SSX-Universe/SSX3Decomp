@@ -80,6 +80,16 @@ INCLUDE_ASM("ui/uithing", cUIThing_getKeyframerEvent);
 INCLUDE_ASM("ui/uithing", func_0039FFA0);
 
 INCLUDE_ASM("ui/uithing", update__8cUIThingUs);
+#ifdef SKIP_ASM
+void cUIThing::update(unsigned short FrameNum)
+{
+    if (mpAnim)
+    {
+        mpAnim->updateThing(this, mAnimPlaybackStatus, FrameNum);
+        mpAnim->updateFrame(mAnimPlaybackStatus);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uithing", setChannelData__8cUIThingUsf);
 

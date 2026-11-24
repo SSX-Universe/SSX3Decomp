@@ -11,12 +11,12 @@ Snapshot as of 2026-11-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 888 | 5.88% |
+| Matching | 890 | 5.90% |
 | Partial | 21 | 0.14% |
-| Not started | 14,183 | 93.98% |
+| Not started | 14,181 | 93.96% |
 | **Total** | **15,092** | |
 
-Code matched: 52,232 of 3,320,236 bytes (1.57%).
+Code matched: 52,400 of 3,320,236 bytes (1.58%).
 
 ## Per-file summary
 
@@ -48,6 +48,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/statsman` | 4 | 0 | 116 | 120 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `md5` | 4 | 0 | 0 | 4 |
+| `ui/uithing` | 3 | 1 | 12 | 16 |
 | `world/streamman` | 4 | 0 | 7 | 11 |
 | `world/world` | 4 | 0 | 8 | 12 |
 | `world/worldview` | 3 | 1 | 22 | 26 |
@@ -63,7 +64,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 3 | 0 | 4 | 7 |
 | `sound/icepick/worldtriggermanager` | 3 | 0 | 35 | 38 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
-| `ui/uithing` | 2 | 1 | 13 | 16 |
+| `ai/ai` | 2 | 0 | 58 | 60 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
 | `bx/dlmall` | 2 | 0 | 29 | 31 |
 | `camera/race/racealgorithms` | 2 | 0 | 45 | 47 |
@@ -434,7 +435,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0042E308` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0042E318` | 1 | 0 | 0 | 1 |
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
-| `ai/ai` | 1 | 0 | 59 | 60 |
 | `ai/computer` | 1 | 0 | 74 | 75 |
 | `ai/rideranim` | 1 | 0 | 33 | 34 |
 | `ai/riderhandler` | 1 | 0 | 3 | 4 |
@@ -5166,11 +5166,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-1 matching, 0 partial, 59 not started (60 total)
+2 matching, 0 partial, 58 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0012A558()` | Matching | 100.00% | 8 |
+| `cAI::restart(tAIState)` | Matching | 95.83% | 96 |
 
 ### `ai/airpredictor`
 
@@ -6722,12 +6723,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uithing`
 
-2 matching, 1 partial, 13 not started (16 total)
+3 matching, 1 partial, 12 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIThing::applyPivot(t3Vector *, t3Vector const &)` | Partial | 98.16% | 152 |
 | `cUIThing::playAnimation(cUIAnimation *, unsigned char, unsigned short, bool)` | Matching | 96.43% | 112 |
+| `cUIThing::update(unsigned short)` | Matching | 94.44% | 72 |
 | `cUIThing::getObjectByHashName(unsigned int)` | Matching | 83.33% | 24 |
 
 ### `ui/uivector`

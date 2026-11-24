@@ -982,6 +982,9 @@ init__7cRandom = 0x00317930; //type:func
 getWScriptScript__6cWorldRC11tResourceID = 0x003A6D18; //type:func
 unload__18cWScriptCacheEntry = 0x003ACC90; //type:func
 
+updateThing__12cUIAnimationP8cUIThingUcUs = 0x003975E0; //type:func
+updateFrame__12cUIAnimationUc = 0x003974B0; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func
@@ -1009,7 +1012,7 @@ cRider_getMass = 0x0011FF98; //type:func
 cRiderMetrix_evAutoResetSurface = 0x0011A088; //type:func
 cWipeoutMotion_gainFocus = 0x00136C40; //type:func
 cHandplantMotion_gainFocus = 0x00138B48; //type:func
-cAI_setAIState = 0x00113B10; //type:func
+setAIState__3cAI8tAIState = 0x00113B10; //type:func
 cAI_cAI = 0x001286A0; //type:func
 cAI_loadAnims = 0x0012B280; //type:func
 cAI_initComputerRiders = 0x00129E20; //type:func

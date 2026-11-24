@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ai/ai.h"
 
 INCLUDE_ASM("ai/ai", cAI_cAI);
 
@@ -27,6 +28,17 @@ INCLUDE_ASM("ai/ai", render__3cAI);
 INCLUDE_ASM("ai/ai", loadRiders__3cAI);
 
 INCLUDE_ASM("ai/ai", restart__3cAI8tAIState);
+#ifdef SKIP_ASM
+void cAI::restart(tAIState mode)
+{
+    FocusMan->reset();
+    DangerMan->Reset();
+    CurrentAIStateHandler = 0;
+    CurrentAIState = AIS_Null;
+    setAIState(mode);
+    commonInit(true);
+}
+#endif
 
 INCLUDE_ASM("ai/ai", commonInit__3cAIb);
 

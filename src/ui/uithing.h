@@ -11,6 +11,7 @@ struct tUIBaseObject;
 class cUIThing {
 public:
     void render2D(float, float);
+    void update(unsigned short FrameNum);
     void render3D(cUIRenderContext *);
     void updateLocale();
     void setUIData(tUIBaseObject* data);
