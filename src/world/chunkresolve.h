@@ -65,13 +65,68 @@ struct tLightRecord {
 
 // Turns the offsets in a loaded world chunk into pointers. Only the members used by decompiled code are
 // declared.
+struct tModelRecord;
+struct tMeshRecord;
+struct tMeshContextRecord;
+struct tMaterialBlockRecord;
+struct tAnimRecord;
+struct tInstanceRecord;
+struct tParticleInstanceRecord;
+struct tSplineRecord;
+struct tCollideModelRecord;
+struct tResourceID;
+class cWorld;
+struct tCollideRecord;
+
+// The PS2 particle model record. Only the members used by decompiled code are declared.
+struct tParticleModelRecord {
+    /* 0x00 */ char Unknown00[0x8];
+    /* 0x08 */ char* m_pParticleMeshes; // stored as an offset from the record until resolved
+};
+
+// Turns the offsets in loaded world chunks into pointers. The virtual order is the PSP build's declaration
+// order; the July 17 prototype's cPS2ChunkResolve vtable has 19 slots with resolveMeshContext at slot 8, and
+// resolveParticleModel calls slot 15. init/resolve/unresolve aren't in the PSP map: their parameters are
+// unknown.
 class cChunkResolve {
 public:
-    bool resolveParticleMesh(tParticleMeshRecord* mesh);
-    bool resolveChannel(tChannelRecord* channel, void* base);
-    bool resolveMaterial(tMaterialRecord* material);
+    cChunkResolve();
+    static cChunkResolve* construct();
+
+    virtual ~cChunkResolve();
+    virtual void init();
+    virtual char* resolve();
+    virtual char* unresolve();
+    virtual bool resolveModel(tModelRecord* model);
+    virtual bool resolveModelHeirarchy(tModelRecord* model);
+    virtual bool resolveMesh(tMeshRecord* mesh, tModelRecord* model);
+    virtual bool resolveMeshContext(tMeshContextRecord* context, tModelRecord* model);
+    virtual bool resolveMaterial(tMaterialRecord* material);
+    virtual bool resolveMaterialBlocks(int count, tMaterialBlockRecord* blocks);
+    virtual bool resolveAnimation(tAnimRecord* anim, void* base);
+    virtual bool resolveChannel(tChannelRecord* channel, void* base);
+    virtual bool resolveInstance(tInstanceRecord* instance);
+    virtual bool resolveParticleModel(tParticleModelRecord* model);
+    virtual bool resolveParticleModelHeirarchy(tParticleModelRecord* model);
+    virtual bool resolveParticleMesh(tParticleMeshRecord* mesh);
+    virtual bool resolveParticleInstance(tParticleInstanceRecord* instance);
+    virtual bool resolveSpline(tSplineRecord* spline);
+    virtual bool resolveCollideModel(tResourceID id, tCollideModelRecord* model);
+
     bool resolveLight(tLightRecord* light);
     bool unresolveLight(tLightRecord* light);
+
+    /* 0x0 */ cWorld* mp_World;
+    /* 0x4 */ tCollideRecord* m_pDummyCollideRecord;
+    // vtable pointer at 0x8
+};
+
+// The PS2 implementation (the PSP build has cPspChunkResolve). Size 0x14.
+class cPS2ChunkResolve : public cChunkResolve {
+public:
+    cPS2ChunkResolve() {}
+
+    /* 0xC */ char UnknownC[0x8];
 };
 
 #endif /* WORLD_CHUNKRESOLVE_H */

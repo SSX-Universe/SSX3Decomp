@@ -1,5 +1,6 @@
 #include "common.h"
 #include "world/chunkresolve.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("world/chunkresolve", __13cChunkResolve);
 
@@ -10,6 +11,14 @@ INCLUDE_ASM("world/chunkresolve", resolveModelHeirarchy__13cChunkResolveP12tMode
 INCLUDE_ASM("world/chunkresolve", resolveMesh__13cChunkResolveP11tMeshRecordP12tModelRecord);
 
 INCLUDE_ASM("world/chunkresolve", resolveParticleModel__13cChunkResolveP20tParticleModelRecord);
+#ifdef SKIP_ASM
+bool cChunkResolve::resolveParticleModel(tParticleModelRecord* model)
+{
+    model->m_pParticleMeshes += (int)model;
+    resolveParticleModelHeirarchy(model);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", resolveParticleModelHeirarchy__13cChunkResolveP20tParticleModelRecord);
 
@@ -108,6 +117,12 @@ bool cChunkResolve::unresolveLight(tLightRecord* light)
 INCLUDE_ASM("world/chunkresolve", func_003AACE0);
 
 INCLUDE_ASM("world/chunkresolve", construct__13cChunkResolve);
+#ifdef SKIP_ASM
+cChunkResolve* cChunkResolve::construct()
+{
+    return new ("cPS2ChunkResolve", 0, 0) cPS2ChunkResolve;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", _$_16cPspChunkResolve);
 

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,000 | 6.63% |
+| Matching | 1,002 | 6.64% |
 | Partial | 30 | 0.20% |
-| Not started | 14,062 | 93.18% |
+| Not started | 14,060 | 93.16% |
 | **Total** | **15,092** | |
 
-Code matched: 63,920 of 3,320,780 bytes (1.92%).
+Code matched: 64,064 of 3,320,780 bytes (1.93%).
 
 ## Per-file summary
 
@@ -39,13 +39,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/fememcard` | 8 | 1 | 57 | 66 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
+| `world/chunkresolve` | 8 | 0 | 17 | 25 |
 | `ai/ai` | 7 | 0 | 53 | 60 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
 | `path/pathsys` | 6 | 0 | 25 | 31 |
 | `ui/uitext` | 6 | 0 | 9 | 15 |
 | `ui/uithing` | 5 | 1 | 12 | 18 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
-| `world/chunkresolve` | 6 | 0 | 19 | 25 |
 | `animation/animsequencer` | 5 | 0 | 33 | 38 |
 | `replay/frame` | 5 | 0 | 23 | 28 |
 | `camera/trigger/cameratriggerman` | 4 | 0 | 13 | 17 |
@@ -7125,13 +7125,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/chunkresolve`
 
-6 matching, 0 partial, 19 not started (25 total)
+8 matching, 0 partial, 17 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cChunkResolve::unresolveLight(tLightRecord *)` | Matching | 100.00% | 56 |
 | `func_003AAE60()` | Matching | 100.00% | 8 |
+| `cChunkResolve::construct` | Matching | 99.50% | 80 |
 | `cChunkResolve::resolveLight(tLightRecord *)` | Matching | 95.41% | 88 |
+| `cChunkResolve::resolveParticleModel(tParticleModelRecord *)` | Matching | 93.75% | 64 |
 | `cChunkResolve::resolveMaterial(tMaterialRecord *)` | Matching | 90.00% | 40 |
 | `cChunkResolve::resolveParticleMesh(tParticleMeshRecord *)` | Matching | 83.33% | 24 |
 | `cChunkResolve::resolveChannel(tChannelRecord *, void *)` | Matching | 83.33% | 24 |
