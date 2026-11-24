@@ -587,6 +587,12 @@ INCLUDE_ASM("main/memcard", UpdateSave__17cMCOverlayManager);
 INCLUDE_ASM("main/memcard", setSelectedDevice__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", selectDevice__17cMCOverlayManageri);
+#ifdef SKIP_ASM
+void cMCOverlayManager::selectDevice(int device)
+{
+    mSelectedDevice = device;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", checkDevice__17cMCOverlayManageri);
 #ifdef SKIP_ASM

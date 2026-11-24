@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 977 | 6.47% |
+| Matching | 978 | 6.48% |
 | Partial | 22 | 0.15% |
-| Not started | 14,093 | 93.38% |
+| Not started | 14,092 | 93.37% |
 | **Total** | **15,092** | |
 
-Code matched: 61,664 of 3,320,616 bytes (1.86%).
+Code matched: 61,672 of 3,320,616 bytes (1.86%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 136 | 7 | 30 | 173 |
-| `main/memcard` | 63 | 1 | 56 | 120 |
+| `main/memcard` | 64 | 1 | 55 | 120 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
@@ -5979,7 +5979,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-63 matching, 1 partial, 56 not started (120 total)
+64 matching, 1 partial, 55 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5999,6 +5999,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::UpdateSaveTooBig` | Matching | 100.00% | 128 |
 | `cMCOverlayManager::UpdatePreSaveFile` | Matching | 100.00% | 152 |
 | `cMCOverlayManager::UpdateSaveFile` | Matching | 100.00% | 128 |
+| `cMCOverlayManager::selectDevice(int)` | Matching | 100.00% | 8 |
 | `cMCOverlayManager::UpdateSaveClosing` | Matching | 100.00% | 184 |
 | `cMCOverlayManager::UpdateLoadFailed` | Matching | 100.00% | 152 |
 | `cMCOverlayManager::UpdateSaveCorrupt` | Matching | 100.00% | 304 |
