@@ -180,3 +180,35 @@ INCLUDE_RODATA("fe/festateoptions", D_0045E0A0);
 
 INCLUDE_RODATA("fe/festateoptions", D_0045E0B0);
 
+INCLUDE_ASM("fe/festateoptions", func_0018D240);
+
+INCLUDE_ASM("fe/festateoptions", cFEStateOptionsSaveLoad_onCreateScreen);
+
+INCLUDE_ASM("fe/festateoptions", cFEStateOptionsSaveLoad_onWidgetCreate);
+
+INCLUDE_ASM("fe/festateoptions", func_0018D3C0);
+
+INCLUDE_ASM("fe/festateoptions", func_0018D438);
+
+INCLUDE_ASM("fe/festateoptions", func_0018D460);
+
+INCLUDE_ASM("fe/festateoptions", cFEStateOptionsSaveLoad_onWidgetEvent);
+
+INCLUDE_ASM("fe/festateoptions", func_0018D7F0);
+
+INCLUDE_ASM("fe/festateoptions", cFEStateOptionsDeviceSelect_onCreateScreen);
+
+INCLUDE_ASM("fe/festateoptions", func_0018DDD0);
+
+INCLUDE_ASM("fe/festateoptions", func_0018DEA0);
+
+INCLUDE_ASM("fe/festateoptions", func_0018E178);
+
+INCLUDE_ASM("fe/festateoptions", func_0018E2C0);
+
+INCLUDE_ASM("fe/festateoptions", func_0018E368);
+
+INCLUDE_ASM("fe/festateoptions", func_0018E478);
+
+INCLUDE_ASM("fe/festateoptions", func_0018E510);
+

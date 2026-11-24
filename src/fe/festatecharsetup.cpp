@@ -124,3 +124,31 @@ INCLUDE_RODATA("fe/festatecharsetup", D_0045D900);
 
 INCLUDE_RODATA("fe/festatecharsetup", D_0045D910);
 
+INCLUDE_ASM("fe/festatecharsetup", func_00183D08);
+
+INCLUDE_ASM("fe/festatecharsetup", cWScriptMan_checkGate);
+
+INCLUDE_ASM("fe/festatecharsetup", func_00184520);
+
+INCLUDE_ASM("fe/festatecharsetup", cFEStateUberTrick_costVisible);
+
+INCLUDE_ASM("fe/festatecharsetup", func_00184780);
+
+INCLUDE_ASM("fe/festatecharsetup", cFEStateUberTrick_trickVisible);
+
+INCLUDE_ASM("fe/festatecharsetup", __19cFEStateRequestLineP9cUIEnginecb);
+
+INCLUDE_ASM("fe/festatecharsetup", func_00184B70);
+
+INCLUDE_ASM("fe/festatecharsetup", func_00184BB8);
+
+INCLUDE_ASM("fe/festatecharsetup", func_00184BE0);
+
+INCLUDE_ASM("fe/festatecharsetup", func_00184C60);
+
+INCLUDE_ASM("fe/festatecharsetup", func_00184F40);
+
+INCLUDE_ASM("fe/festatecharsetup", cFEStateUberTrick_onWidgetCreate);
+
+INCLUDE_ASM("fe/festatecharsetup", func_00185268);
+

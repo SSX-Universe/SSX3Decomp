@@ -24,3 +24,19 @@ INCLUDE_ASM("object/flagnode", func_0034B038);
 
 INCLUDE_ASM("object/flagnode", func_0034B168);
 
+INCLUDE_ASM("object/flagnode", cFlagSet_CreateMesh);
+
+INCLUDE_ASM("object/flagnode", func_0034B7B8);
+
+INCLUDE_ASM("object/flagnode", update__8cFlagSet);
+
+INCLUDE_ASM("object/flagnode", func_0034B9B0);
+
+INCLUDE_ASM("object/flagnode", updateGrid__8cFlagSetP8t3Vector);
+
+INCLUDE_ASM("object/flagnode", func_0034C2E0);
+
+INCLUDE_ASM("object/flagnode", func_0034C378);
+
+INCLUDE_ASM("object/flagnode", __12cFlagManageri);
+

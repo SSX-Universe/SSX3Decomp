@@ -43,9 +43,4 @@ public:
     /* 0x8 */ int NumFrames;
 };
 
-class cReplay {
-public:
-    void frameSync();
-};
-
 #endif /* REPLAY_FRAME_H */

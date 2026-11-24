@@ -1,4 +1,63 @@
 #include "common.h"
 
+INCLUDE_ASM("main/game", cGameViewMan_cGameViewMan);
+
+INCLUDE_ASM("main/game", func_0022E550);
+
+INCLUDE_ASM("main/game", _$_12cGameViewMan);
+
+INCLUDE_ASM("main/game", snapAll__12cGameViewMan);
+
+INCLUDE_ASM("main/game", cGameViewMan_updateAll);
+
+INCLUDE_ASM("main/game", func_0022E8B8);
+
+INCLUDE_ASM("main/game", func_0022E920);
+
+INCLUDE_ASM("main/game", __5cGame);
+
+INCLUDE_ASM("main/game", cGame_load);
+
+INCLUDE_ASM("main/game", cGame_loadTrack);
+
+INCLUDE_ASM("main/game", purge__5cGame);
+
+INCLUDE_ASM("main/game", gainFocus__5cGame);
+
+INCLUDE_ASM("main/game", resetWorld__5cGame);
+
+INCLUDE_ASM("main/game", partialRestart__5cGame);
+
+INCLUDE_ASM("main/game", func_002302A8);
+
+INCLUDE_ASM("main/game", func_00230338);
+
+INCLUDE_ASM("main/game", sectionUnloading__5cGameUi);
+
+INCLUDE_ASM("main/game", func_00230430);
+
+INCLUDE_ASM("main/game", cGame_exit);
+
+INCLUDE_ASM("main/game", func_00230558);
+
+INCLUDE_ASM("main/game", func_002305C8);
+
 INCLUDE_ASM("main/game", func_00230640);
+
+INCLUDE_ASM("main/game", func_00230698);
+
+INCLUDE_ASM("main/game", func_002306A8);
+
+INCLUDE_ASM("main/game", update__5cGame);
+
+INCLUDE_ASM("main/game", func_00230E90__Fv);
+#ifdef SKIP_ASM
+void func_00230E90() {}
+#endif
+
+INCLUDE_ASM("main/game", loseFocus__5cGame);
+
+INCLUDE_ASM("main/game", updateState__5cGame);
+
+INCLUDE_ASM("main/game", setState__5cGameiib);
 

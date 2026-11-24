@@ -1,6 +1,37 @@
 #include "common.h"
 #include "replay/replay.h"
 
+INCLUDE_ASM("replay/replay", func_0026ED98);
+
+INCLUDE_ASM("replay/replay", func_0026EDD8);
+
+INCLUDE_ASM("replay/replay", func_0026EE68);
+
+INCLUDE_ASM("replay/replay", func_0026EEA0);
+
+INCLUDE_ASM("replay/replay", func_0026EF30);
+
+INCLUDE_ASM("replay/replay", func_0026EF80);
+
+INCLUDE_ASM("replay/replay", __7cReplay);
+
+INCLUDE_ASM("replay/replay", _$_7cReplay);
+
+INCLUDE_ASM("replay/replay", init__7cReplay);
+
+INCLUDE_ASM("replay/replay", reset__7cReplay);
+
+INCLUDE_ASM("replay/replay", purge__7cReplay);
+
+INCLUDE_ASM("replay/replay", frameSync__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::frameSync() {}
+#endif
+
+INCLUDE_ASM("replay/replay", setReplayState__7cReplay12tReplayState);
+
+INCLUDE_ASM("replay/replay", func_0026F4A8);
+
 INCLUDE_ASM("replay/replay", startRace__7cReplay);
 #ifdef SKIP_ASM
 void cReplay::startRace()
@@ -14,4 +45,85 @@ void cReplay::startRace()
     }
 }
 #endif
+
+INCLUDE_ASM("replay/replay", func_0026F7F8);
+
+INCLUDE_ASM("replay/replay", func_0026F850);
+
+INCLUDE_ASM("replay/replay", func_0026F898);
+
+INCLUDE_ASM("replay/replay", func_0026F8A0);
+
+INCLUDE_ASM("replay/replay", stopReplay__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_0026FA50);
+
+INCLUDE_ASM("replay/replay", updateCameraSelect__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_0026FB88);
+
+INCLUDE_ASM("replay/replay", func_0026FE50);
+
+INCLUDE_ASM("replay/replay", cReplay_addCache);
+
+INCLUDE_ASM("replay/replay", func_002700D8);
+
+INCLUDE_ASM("replay/replay", allocReplayFrame__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_002701A0);
+
+INCLUDE_ASM("replay/replay", func_00270238);
+
+INCLUDE_ASM("replay/replay", isPauseAI__C7cReplay);
+
+INCLUDE_ASM("replay/replay", func_002702F8);
+
+INCLUDE_ASM("replay/replay", func_00270378);
+
+INCLUDE_ASM("replay/replay", func_002703F0);
+
+INCLUDE_ASM("replay/replay", func_00270538);
+
+INCLUDE_ASM("replay/replay", func_002705A8__Fv);
+#ifdef SKIP_ASM
+void func_002705A8() {}
+#endif
+
+INCLUDE_ASM("replay/replay", func_002705B0);
+
+INCLUDE_ASM("replay/replay", cancelMarkInstantReplay__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_00270658);
+
+INCLUDE_ASM("replay/replay", func_00270670);
+
+INCLUDE_ASM("replay/replay", func_002706B8);
+
+INCLUDE_ASM("replay/replay", cReplay_stopAutoReplay);
+
+INCLUDE_ASM("replay/replay", findPlayerId__Fi);
+
+INCLUDE_ASM("replay/replay", func_002707E0);
+
+INCLUDE_ASM("replay/replay", func_00270870);
+
+INCLUDE_ASM("replay/replay", func_002708F0);
+
+INCLUDE_ASM("replay/replay", eventReset__7cReplayi);
+
+INCLUDE_ASM("replay/replay", func_002709D8);
+
+INCLUDE_ASM("replay/replay", func_00270AB0);
+
+INCLUDE_ASM("replay/replay", func_00270B88);
+
+INCLUDE_ASM("replay/replay", func_00270BD8);
+
+INCLUDE_ASM("replay/replay", func_00270C40);
+
+INCLUDE_ASM("replay/replay", func_00270C58);
+
+INCLUDE_ASM("replay/replay", func_00270CE8);
+
+INCLUDE_ASM("replay/replay", cancelMarkHighlight__7cReplayi);
 

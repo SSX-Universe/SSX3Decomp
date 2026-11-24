@@ -1,5 +1,55 @@
 #include "common.h"
 
+INCLUDE_ASM("render/ps2graphicsman", func_00376468);
+
+INCLUDE_ASM("render/ps2graphicsman", func_003764C0);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00376560);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00376578);
+
+INCLUDE_ASM("render/ps2graphicsman", func_003765B8);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00376768);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00376938);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00376A70);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00376B90);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00376C10);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00376C28);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00376C58);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00377278);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00377458);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00377950);
+
+INCLUDE_ASM("render/ps2graphicsman", func_003779E0);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00377A10);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00377CF0);
+
+INCLUDE_ASM("render/ps2graphicsman", func_003781A0);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00378808);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00379028);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00379860);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00379BD0);
+
+INCLUDE_ASM("render/ps2graphicsman", func_0037A260);
+
+INCLUDE_ASM("render/ps2graphicsman", func_0037A430);
+
 INCLUDE_ASM("render/ps2graphicsman", func_0037A540);
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037A610);
@@ -177,4 +227,72 @@ INCLUDE_ASM("render/ps2graphicsman", func_00386128);
 INCLUDE_ASM("render/ps2graphicsman", func_003865D8);
 
 INCLUDE_ASM("render/ps2graphicsman", func_003865E8);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00386640);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00386688);
+
+INCLUDE_ASM("render/ps2graphicsman", func_003866E0);
+
+INCLUDE_ASM("render/ps2graphicsman", func_003866F0);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00386BD0);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00386CF0);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00386D10);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00386DD0);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00386E78);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00387EC0);
+
+INCLUDE_ASM("render/ps2graphicsman", func_003883B8);
+
+INCLUDE_ASM("render/ps2graphicsman", func_003885E0);
+
+INCLUDE_ASM("render/ps2graphicsman", func_003889F0);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389098);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389118);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389160);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389260);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389290);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389308);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389520);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389558);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389590);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389620);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389660);
+
+INCLUDE_ASM("render/ps2graphicsman", func_003896C0);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389730);
+
+INCLUDE_ASM("render/ps2graphicsman", func_003897A0);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389810);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389840);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389C38);
+
+INCLUDE_ASM("render/ps2graphicsman", func_00389CB8);
+
+INCLUDE_ASM("render/ps2graphicsman", func_0038A530);
+
+INCLUDE_ASM("render/ps2graphicsman", func_0038A618);
+
+INCLUDE_ASM("render/ps2graphicsman", func_0038A6A8);
 

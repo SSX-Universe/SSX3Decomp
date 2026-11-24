@@ -1,4 +1,56 @@
 #include "common.h"
 
+INCLUDE_ASM("fe/festatebigradio", cFEStateAudioOptions_onWidgetCreate);
+
+INCLUDE_ASM("fe/festatebigradio", cFEStateAudioOptions_onWidgetEvent);
+
+INCLUDE_ASM("fe/festatebigradio", onWidgetMenu__20cFEStateAudioOptionsP7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/festatebigradio", func_00196B90);
+
+INCLUDE_ASM("fe/festatebigradio", onCreateScreen__19cFEStateRequestLine);
+
+INCLUDE_ASM("fe/festatebigradio", onDestroyScreen__19cFEStateRequestLine);
+
+INCLUDE_ASM("fe/festatebigradio", onGainFocus__19cFEStateRequestLineP8cUIState);
+
+INCLUDE_ASM("fe/festatebigradio", onGainTransition__19cFEStateRequestLineb);
+
+INCLUDE_ASM("fe/festatebigradio", cFEStateRequestLine_onWidgetCreate);
+
+INCLUDE_ASM("fe/festatebigradio", onWidgetEvent__19cFEStateRequestLineP8cUIThingUi);
+
+INCLUDE_ASM("fe/festatebigradio", onWidgetMenu__19cFEStateRequestLineP7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/festatebigradio", onPopupEvent__19cFEStateRequestLineP8cUIStateUi);
+
 INCLUDE_ASM("fe/festatebigradio", func_00197AD8);
+
+INCLUDE_ASM("fe/festatebigradio", func_00197B88);
+
+INCLUDE_ASM("fe/festatebigradio", func_00197BC8);
+
+INCLUDE_ASM("fe/festatebigradio", func_00197CA0);
+
+INCLUDE_ASM("fe/festatebigradio", func_00197DB8);
+
+INCLUDE_ASM("fe/festatebigradio", func_00197E70);
+
+INCLUDE_ASM("fe/festatebigradio", func_00198118);
+
+INCLUDE_ASM("fe/festatebigradio", cFEStateRequestLine_updateHelpText);
+
+INCLUDE_ASM("fe/festatebigradio", cFEStateRequestLine_updateButtonsText);
+
+INCLUDE_ASM("fe/festatebigradio", func_001985B0);
+
+INCLUDE_ASM("fe/festatebigradio", func_001985F0);
+
+INCLUDE_ASM("fe/festatebigradio", cFEStateRequestLine_updateHilightedSongInfo);
+
+INCLUDE_ASM("fe/festatebigradio", func_001988D8);
+
+INCLUDE_ASM("fe/festatebigradio", func_00198988);
+
+INCLUDE_ASM("fe/festatebigradio", func_00198A88);
 

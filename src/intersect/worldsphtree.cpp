@@ -14,3 +14,9 @@ INCLUDE_RODATA("intersect/worldsphtree", D_0048E590);
 
 INCLUDE_RODATA("intersect/worldsphtree", D_0048E5F0);
 
+INCLUDE_ASM("intersect/worldsphtree", func_00330540);
+
+INCLUDE_ASM("intersect/worldsphtree", func_003306D8);
+
+INCLUDE_ASM("intersect/worldsphtree", func_00330710);
+

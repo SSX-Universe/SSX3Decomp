@@ -1,5 +1,17 @@
 #include "common.h"
 
+INCLUDE_ASM("online/sharedloginman", func_00265880);
+
+INCLUDE_ASM("online/sharedloginman", func_002658B8);
+
+INCLUDE_ASM("online/sharedloginman", func_002658E0);
+
+INCLUDE_ASM("online/sharedloginman", func_00265908);
+
+INCLUDE_ASM("online/sharedloginman", func_00265950);
+
+INCLUDE_ASM("online/sharedloginman", func_002659C0);
+
 INCLUDE_ASM("online/sharedloginman", func_002659E8);
 
 INCLUDE_ASM("online/sharedloginman", func_00265A38);

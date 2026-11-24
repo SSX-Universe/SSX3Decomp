@@ -35,6 +35,7 @@ public:
         return active;
     }
     void startRace();
+    void frameSync();
     void setReplayState(tReplayState state);
 
     /* 0x0 */ tReplayState State;

@@ -512,3 +512,15 @@ INCLUDE_RODATA("fe/festaterewards", D_00467708);
 
 INCLUDE_RODATA("fe/festaterewards", D_00467720);
 
+INCLUDE_ASM("fe/festaterewards", func_001D4BC8);
+
+INCLUDE_ASM("fe/festaterewards", cFEStateRewardsRoom_onCreateScreen);
+
+INCLUDE_ASM("fe/festaterewards", cFEStateRewardsRoom_onWidgetCreate);
+
+INCLUDE_ASM("fe/festaterewards", func_001D4EA8);
+
+INCLUDE_ASM("fe/festaterewards", func_001D4F68);
+
+INCLUDE_ASM("fe/festaterewards", func_001D4F90);
+

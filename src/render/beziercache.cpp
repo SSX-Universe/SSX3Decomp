@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("render/beziercache", func_00372B78);
+
 INCLUDE_ASM("render/beziercache", func_003737D0);
 
 INCLUDE_ASM("render/beziercache", func_003739D0);

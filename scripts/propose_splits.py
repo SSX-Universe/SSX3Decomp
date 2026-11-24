@@ -173,6 +173,25 @@ def calls(text):
 
 # ---------------------------------------------------------------- planning
 
+def load_july17():
+    """--july17 <tsv>: retail_addr, retail_name, file, how, tier (tier A rows only)."""
+    if "--july17" not in sys.argv:
+        return {}
+    path = sys.argv[sys.argv.index("--july17") + 1]
+    out = {}
+    import csv
+    with open(path, encoding="utf-8-sig") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            if row.get("tier", "A") == "A":
+                out[int(row["retail_addr"], 16)] = row["file"]
+    return out
+
+
+# July 17 file names that differ from existing unit names (same file, named differently in this repo)
+UNIT_ALIAS = {"bx/dlmalloc": "bx/dlmall"}
+JULY17 = load_july17()
+
+
 def plan():
     lines, segs = read_yaml()
     syms = load_symbols()
@@ -244,6 +263,21 @@ def plan():
             if u and (u not in seg_units or u in (g["left"], g["right"])):
                 f["owner"] = u
                 f["why"] = "class"
+
+    # seeds from the July 17 prototype alignment (optional: --july17 <tsv>). Each row places a retail
+    # function in the file its matched July 17 function's asserts name (tier A = unique match to an
+    # assert-backed file, ~94% agreement with existing units). Same rules as class seeds; the contiguity
+    # resolution below still decides.
+    if JULY17:
+        for g in gaps:
+            for f in g["funcs"]:
+                u = JULY17.get(f["addr"])
+                if f["owner"] or not u:
+                    continue
+                u = UNIT_ALIAS.get(u, u)
+                if u not in seg_units or u in (g["left"], g["right"]):
+                    f["owner"] = u
+                    f["why"] = "july17"
 
     # constant ranges per file, from functions with an owner
     # Constants used by placed functions, per section. A constant used by several files is shared
@@ -415,7 +449,7 @@ def report(gaps):
         n = sum(1 for g in gaps for f in g["funcs"] if f["owner"])
         fh.write(f"# File placement plan (scripts/propose_splits.py): {n} of {total} asm/_Unknown game functions placed\n")
         fh.write("# why: class = class name, constants = uses that file's constants, callers = only called from that\n")
-        fh.write("# file, between = lies between functions of that file\n\n")
+        fh.write("# file, july17 = July 17 prototype alignment (--july17), between = lies between functions of that file\n\n")
         for g in gaps:
             if not any(f["owner"] for f in g["funcs"]):
                 continue

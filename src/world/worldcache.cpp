@@ -64,3 +64,31 @@ INCLUDE_RODATA("world/worldcache", D_00494E60);
 
 INCLUDE_ASM("world/worldcache", resetPageMap__11cWorldCache);
 
+INCLUDE_ASM("world/worldcache", func_003A8448);
+
+INCLUDE_ASM("world/worldcache", func_003A84C8);
+
+INCLUDE_ASM("world/worldcache", func_003A84F8);
+
+INCLUDE_ASM("world/worldcache", func_003A8510);
+
+INCLUDE_ASM("world/worldcache", purgePage__11cWorldCacheUi);
+
+INCLUDE_ASM("world/worldcache", func_003A8618);
+
+INCLUDE_ASM("world/worldcache", func_003A8638);
+
+INCLUDE_ASM("world/worldcache", func_003A8650);
+
+INCLUDE_ASM("world/worldcache", cWorldCache_updatePages);
+
+INCLUDE_ASM("world/worldcache", func_003A88A8);
+
+INCLUDE_ASM("world/worldcache", func_003A89C8);
+
+INCLUDE_ASM("world/worldcache", cWorldCache_addBxStreamDataTest);
+
+INCLUDE_ASM("world/worldcache", func_003A8CD0);
+
+INCLUDE_ASM("world/worldcache", func_003A8E20);
+

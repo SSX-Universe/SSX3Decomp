@@ -2,3 +2,49 @@
 
 INCLUDE_ASM("be/bedbbolt", func_0014C620);
 
+INCLUDE_ASM("be/bedbbolt", func_0014C658);
+
+INCLUDE_ASM("be/bedbbolt", func_0014C6A0);
+
+INCLUDE_ASM("be/bedbbolt", func_0014C7A0);
+
+INCLUDE_ASM("be/bedbbolt", func_0014D068);
+
+INCLUDE_ASM("be/bedbbolt", func_0014D240);
+
+INCLUDE_ASM("be/bedbbolt", func_0014D368);
+
+INCLUDE_ASM("be/bedbbolt", func_0014D448);
+
+INCLUDE_ASM("be/bedbbolt", func_0014D4C8);
+
+INCLUDE_ASM("be/bedbbolt", func_0014D558);
+
+INCLUDE_ASM("be/bedbbolt", func_0014D608);
+
+INCLUDE_ASM("be/bedbbolt", func_0014D7E8);
+
+INCLUDE_ASM("be/bedbbolt", func_0014D908);
+
+INCLUDE_ASM("be/bedbbolt", func_0014D988);
+
+INCLUDE_ASM("be/bedbbolt", func_0014D998);
+
+INCLUDE_ASM("be/bedbbolt", func_0014D9D0);
+
+INCLUDE_ASM("be/bedbbolt", func_0014DA08);
+
+INCLUDE_ASM("be/bedbbolt", func_0014DA18);
+
+INCLUDE_ASM("be/bedbbolt", func_0014DA28);
+
+INCLUDE_ASM("be/bedbbolt", func_0014DAA0);
+
+INCLUDE_ASM("be/bedbbolt", func_0014DAC0);
+
+INCLUDE_ASM("be/bedbbolt", func_0014DB40);
+
+INCLUDE_ASM("be/bedbbolt", func_0014DC00);
+
+INCLUDE_ASM("be/bedbbolt", func_0014DC10);
+

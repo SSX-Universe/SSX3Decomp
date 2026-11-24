@@ -2,6 +2,18 @@
 #include "ai/ridermetrix.h"
 #include "eamath.h"
 
+INCLUDE_ASM("ai/ridermetrix", func_00116FA8);
+
+INCLUDE_ASM("ai/ridermetrix", func_00116FB8);
+
+INCLUDE_ASM("ai/ridermetrix", copyDispStr__6cHUDFXPCc);
+
+INCLUDE_ASM("ai/ridermetrix", set__6cHUDFX8eHUDFXIDPCcfi);
+
+INCLUDE_ASM("ai/ridermetrix", set__6cHUDFX8eHUDFXIDifi);
+
+INCLUDE_ASM("ai/ridermetrix", func_00117138);
+
 INCLUDE_ASM("ai/ridermetrix", func_001171A8);
 
 INCLUDE_ASM("ai/ridermetrix", __12cRiderMetrix);

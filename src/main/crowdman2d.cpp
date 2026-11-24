@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("main/crowdman2d", func_00229180);
+
 INCLUDE_ASM("main/crowdman2d", func_00229278);
 
 INCLUDE_ASM("main/crowdman2d", func_002292E0);

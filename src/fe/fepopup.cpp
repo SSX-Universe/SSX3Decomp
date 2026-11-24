@@ -1205,3 +1205,17 @@ INCLUDE_ASM("fe/fepopup", func_001CA8A0);
 
 INCLUDE_RODATA("fe/fepopup", D_004661A0);
 
+INCLUDE_ASM("fe/fepopup", cBuyPopupInfo_initBuySongByCredit);
+
+INCLUDE_ASM("fe/fepopup", cBuyPopupInfo_initBuySong);
+
+INCLUDE_ASM("fe/fepopup", func_001CAA18);
+
+INCLUDE_ASM("fe/fepopup", cBuyPopupInfo_initBuyBolt);
+
+INCLUDE_ASM("fe/fepopup", func_001CABA8);
+
+INCLUDE_ASM("fe/fepopup", onCreateScreen__16cUIStateBuyPopup);
+
+INCLUDE_ASM("fe/fepopup", cUIStateBuyPopup_onWidgetCreate);
+
