@@ -61,7 +61,12 @@ python3 scripts/review_queue.py list
 python3 scripts/review_queue.py show 12          # notes, history, automatic checks, full diff
 python3 scripts/review_queue.py accept 12        # merge + rebuild + check_func + verify_build, or roll back
 python3 scripts/review_queue.py reject 12 --notes "use the real member names from psp_class.py"
+python3 scripts/review_queue.py accept-batch 12 13 15   # several at once: one rebuild + one full-link verify
 ```
+
+`accept` rebuilds everything and runs a full-link verify for each submission. For a batch use `accept-batch`:
+it merges all of them, rebuilds once, re-checks each function (re-merging without any that fail), then
+verifies once. If the ELF isn't identical it restores `main`; accept those one at a time to find the culprit.
 
 If the submitted commit isn't in the local repo, `show` and `accept` first try `git fetch origin <branch>`.
 If that fails, they fetch the submission's bundle from the server, which gives the same SHA. If the bundle's

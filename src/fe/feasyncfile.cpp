@@ -22,9 +22,7 @@ INCLUDE_ASM("fe/feasyncfile", SetFileStatus__15cFEAsyncManagerii);
 #ifdef SKIP_ASM
 void cFEAsyncManager::SetFileStatus(int fileNum, int status)
 {
-    // Direct memory access to match PS2 assembly exactly
-    int* target = (int*)((char*)this + (fileNum * 0x11C) + 0x114);
-    *target = status;
+    fileList[fileNum].fileStatus = status;
 }
 #endif
 

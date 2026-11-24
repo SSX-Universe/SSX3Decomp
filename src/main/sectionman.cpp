@@ -15,9 +15,6 @@ INCLUDE_ASM("main/sectionman", _$_11cSectionMan);
 #ifdef SKIP_ASM
 cSectionMan::~cSectionMan()
 {
-    // Simple virtual destructor - just call delete if needed
-    // The assembly shows a bit check on parameter, but we'll let the compiler handle this properly
-    // This is likely a standard virtual destructor pattern in PS2
 }
 #endif
 

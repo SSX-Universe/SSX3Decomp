@@ -8,7 +8,6 @@ struct tFEAsyncFile {
     /* 0x100 */ void* dataPtr;
     /* 0x104 */ int asyncFileHandle;
     /* 0x108 */ bool useAsync;
-    /* 0x109 */ char Unknown0109[3];
     /* 0x10C */ int fileSize;
     /* 0x110 */ int texID;
     /* 0x114 */ int fileStatus;

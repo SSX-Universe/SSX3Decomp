@@ -68,7 +68,7 @@ INCLUDE_ASM("fe/festatebigradio", getSongArtist__19cFEStateRequestLinei);
 
 INCLUDE_ASM("fe/festatebigradio", getSongCost__19cFEStateRequestLinei);
 #ifdef SKIP_ASM
-int cFEStateRequestLine::getSongCost(int param)
+int cFEStateRequestLine::getSongCost(int songIndex)
 {
     return 5000;
 }

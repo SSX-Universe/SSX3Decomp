@@ -6,6 +6,8 @@ Run from the main checkout (WSL, venv active), on a clean `main`:
     python3 scripts/review_queue.py show ID                  details, automatic guideline checks and the diff
     python3 scripts/review_queue.py accept ID [--notes ".."] [--allow-partial]
             merge into main, rebuild, re-check the function and the full ELF; undone if anything fails
+    python3 scripts/review_queue.py accept-batch ID [ID ...] [--notes ".."] [--allow-partial]
+            the same for several at once: one rebuild and one full-link verify for the whole batch
     python3 scripts/review_queue.py reject ID --notes ".."   send it back to the queue with your notes
 
 The automatic checks only flag things; the reviewer reads the code against docs/decomp_workflow.md and
@@ -191,6 +193,94 @@ def cmd_accept(args):
     print(f"accepted #{sub['id']}; main is now {sh('git rev-parse --short HEAD').strip()} (not pushed)")
 
 
+def merge_submission(sub):
+    """Merge one submission into the current branch; False (and the merge undone) on a conflict."""
+    r = subprocess.run(f"git -c user.name=GlitcherOG -c user.email=54088472+GlitcherOG@users.noreply.github.com "
+                       f"merge -q --no-ff -m 'Merge agent submission #{sub['id']}: {sub['symbol']}' {sub['commit_sha']}",
+                       cwd=ROOT, shell=True, capture_output=True, text=True, executable="/bin/bash")
+    if r.returncode != 0:
+        sh("git merge --abort", check=False)
+        return False
+    return True
+
+
+def cmd_accept_batch(args):
+    """Accept several submissions with one rebuild and one full-link verify instead of one each.
+
+    Merges every submission (skipping conflicts), rebuilds once and checks each function. If any fail,
+    main is reset and only the passing ones are merged again. Then verify_build.sh runs once; if the
+    ELF isn't identical, main is reset and the slow one-at-a-time `accept` is the fallback."""
+    notes = args[args.index("--notes") + 1] if "--notes" in args else ""
+    allow_partial = "--allow-partial" in args
+    ids = [a for i, a in enumerate(args) if a.isdigit() and (i == 0 or args[i - 1] != "--notes")]
+    if not ids:
+        sys.exit("usage: review_queue.py accept-batch ID [ID ...] [--notes ..] [--allow-partial]")
+    if sh("git rev-parse --abbrev-ref HEAD").strip() != "main" or sh("git status --porcelain --untracked-files=no").strip():
+        sys.exit("run this from a clean main checkout")
+    subs = []
+    for i in ids:
+        sub = api("GET", f"/api/submission/{i}")
+        if sub["state"] != "pending":
+            print(f"#{i}: skipped, it is {sub['state']}")
+            continue
+        if not sub["matched"] and not allow_partial:
+            print(f"#{i}: skipped, not a match (use --allow-partial, or accept it on its own)")
+            continue
+        sub["commit_sha"] = ensure_commit(sub)
+        subs.append(sub)
+    before = sh("git rev-parse HEAD").strip()
+
+    def merge_all(batch):
+        merged = []
+        for sub in batch:
+            if merge_submission(sub):
+                merged.append(sub)
+            else:
+                print(f"#{sub['id']}: merge conflict, left pending")
+        return merged
+
+    def build_and_check(batch):
+        print(f"rebuilding once for {len(batch)} submission(s) ...")
+        sh(". venv/bin/activate && python3 configure.py -c -o > /dev/null && ninja > /dev/null")
+        good, bad = [], []
+        for sub in batch:
+            out = sh(f". venv/bin/activate && python3 scripts/check_func.py {sub['unit']} '{sub['symbol']}' --quiet",
+                     check=False).strip()
+            ok = "MATCH" in out or allow_partial
+            print(f"#{sub['id']}: {out.splitlines()[0] if out else 'no output'}")
+            (good if ok else bad).append(sub)
+        return good, bad
+
+    try:
+        batch = merge_all(subs)
+        good, bad = build_and_check(batch)
+        if bad:
+            print(f"{len(bad)} didn't match after merging; merging the other {len(good)} again")
+            sh(f"git reset -q --hard {before}")
+            batch = merge_all(good)
+            good, bad2 = build_and_check(batch)
+            if bad2:
+                raise RuntimeError("functions stopped matching when merged without the failures: "
+                                   + ", ".join(f"#{s['id']}" for s in bad2))
+        if not good:
+            sh(f"git reset -q --hard {before}")
+            sys.exit("nothing left to accept")
+        print("full-link verify ...")
+        out = sh(". venv/bin/activate && scripts/verify_build.sh", check=False)
+        if "IDENTICAL" not in out:
+            raise RuntimeError("full ELF is no longer identical; accept these one at a time to find the culprit:\n"
+                               + out[-1500:])
+    except RuntimeError as e:
+        sh(f"git reset -q --hard {before}", check=False)
+        sys.exit(f"accept-batch failed, main restored:\n{e}")
+    for sub in good:
+        api("POST", f"/api/submission/{sub['id']}/decision", {"decision": "accepted", "notes": notes})
+    print(f"accepted {', '.join('#' + str(s['id']) for s in good)}; main is now "
+          f"{sh('git rev-parse --short HEAD').strip()} (not pushed)")
+    for sub in bad:
+        print(f"#{sub['id']} is still pending (didn't match after merging)")
+
+
 def cmd_reject(args):
     if "--notes" not in args:
         sys.exit("say what to fix with --notes \"...\"")
@@ -199,7 +289,8 @@ def cmd_reject(args):
     print(f"rejected; task is {reply['task_state']} again with your notes attached")
 
 
-COMMANDS = {"list": cmd_list, "show": cmd_show, "accept": cmd_accept, "reject": cmd_reject}
+COMMANDS = {"list": cmd_list, "show": cmd_show, "accept": cmd_accept, "accept-batch": cmd_accept_batch,
+            "reject": cmd_reject}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS or (sys.argv[1] != "list" and len(sys.argv) < 3):
