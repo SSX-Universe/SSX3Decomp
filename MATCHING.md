@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-11-24.
+Snapshot as of 2026-11-25.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-11-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 902 | 5.98% |
+| Matching | 906 | 6.00% |
 | Partial | 21 | 0.14% |
-| Not started | 14,169 | 93.88% |
+| Not started | 14,165 | 93.86% |
 | **Total** | **15,092** | |
 
-Code matched: 52,904 of 3,320,616 bytes (1.59%).
+Code matched: 53,056 of 3,320,616 bytes (1.60%).
 
 ## Per-file summary
 
@@ -46,19 +46,19 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/chunkresolve` | 6 | 0 | 19 | 25 |
 | `animation/animsequencer` | 5 | 0 | 33 | 38 |
 | `replay/frame` | 5 | 0 | 23 | 28 |
+| `ui/uithing` | 4 | 1 | 13 | 18 |
+| `camera/trigger/cameratriggerman` | 4 | 0 | 13 | 17 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `main/memcard` | 4 | 0 | 116 | 120 |
 | `main/sectionman` | 4 | 0 | 27 | 31 |
 | `md5` | 4 | 0 | 0 | 4 |
 | `replay/replay` | 4 | 0 | 51 | 55 |
-| `ui/uithing` | 3 | 1 | 14 | 18 |
 | `world/streamman` | 4 | 0 | 7 | 11 |
 | `world/world` | 4 | 0 | 15 | 19 |
 | `world/worldview` | 3 | 1 | 22 | 26 |
 | `ai/rider` | 3 | 0 | 111 | 114 |
 | `be/beintmission` | 3 | 0 | 49 | 52 |
 | `be/beintscore` | 3 | 0 | 15 | 18 |
-| `camera/trigger/cameratriggerman` | 3 | 0 | 14 | 17 |
 | `fe/fepopup` | 2 | 1 | 302 | 305 |
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
 | `render/screentint` | 3 | 0 | 2 | 5 |
@@ -449,11 +449,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/felocale` | 1 | 0 | 7 | 8 |
 | `fe/festatebigradio` | 1 | 0 | 33 | 34 |
 | `fe/festatecharequip` | 1 | 0 | 46 | 47 |
+| `input/input` | 1 | 0 | 0 | 1 |
 | `luno/lunovm` | 1 | 0 | 5 | 6 |
 | `main/game` | 1 | 0 | 36 | 37 |
 | `main/gamerender` | 1 | 0 | 93 | 94 |
 | `main/ssxapp` | 1 | 0 | 16 | 17 |
 | `movie/movieplayer` | 1 | 0 | 29 | 30 |
+| `network/commchannel` | 1 | 0 | 2 | 3 |
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
@@ -5576,13 +5578,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggerman`
 
-3 matching, 0 partial, 14 not started (17 total)
+4 matching, 0 partial, 13 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0016CA08()` | Matching | 100.00% | 8 |
 | `func_0016CA10()` | Matching | 100.00% | 8 |
 | `func_0016CF40()` | Matching | 100.00% | 8 |
+| `cCameraTriggerMan::resolve(tResourceID, char *)` | Matching | 90.00% | 40 |
 
 ### `camera/trigger/cameratriggervolumes`
 
@@ -5784,7 +5787,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/input`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInput::getValue(eInputStates)` | Matching | 90.00% | 40 |
 
 ### `input/inputmap`
 
@@ -6039,7 +6046,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `network/commchannel`
 
-0 matching, 0 partial, 3 not started (3 total)
+1 matching, 0 partial, 2 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCommChannel::cCommChannel(void)` | Matching | 87.50% | 32 |
 
 ### `object/animnode`
 
@@ -6715,10 +6726,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uithing`
 
-3 matching, 1 partial, 14 not started (18 total)
+4 matching, 1 partial, 13 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cUIThing::getKeyframerEvent(char)` | Matching | 100.00% | 40 |
 | `cUIThing::applyPivot(t3Vector *, t3Vector const &)` | Partial | 98.16% | 152 |
 | `cUIThing::playAnimation(cUIAnimation *, unsigned char, unsigned short, bool)` | Matching | 96.43% | 112 |
 | `cUIThing::update(unsigned short)` | Matching | 94.44% | 72 |

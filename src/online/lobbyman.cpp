@@ -683,7 +683,7 @@ INCLUDE_RODATA("online/lobbyman", D_004812B0);
 
 INCLUDE_RODATA("online/lobbyman", D_004812D0);
 
-INCLUDE_RODATA("online/lobbyman", D_00481320);
+INCLUDE_RODATA("online/lobbyman", _vt$12cCommChannel);
 
 INCLUDE_RODATA("online/lobbyman", D_00481370);
 
