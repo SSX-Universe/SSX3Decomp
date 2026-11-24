@@ -1108,6 +1108,9 @@ SNDseqautovol = 0x003B9F38; //type:func
 
 getValue__9cInputMapP9cInputPadi = 0x00320FA8; //type:func
 
+CreateInstance__8cMemCard = 0x002C22C8; //type:func
+ReturnToDevSelectScreen__17cMCOverlayManager = 0x0023FB58; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func

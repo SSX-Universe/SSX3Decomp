@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 918 | 6.08% |
+| Matching | 930 | 6.16% |
 | Partial | 21 | 0.14% |
-| Not started | 14,153 | 93.78% |
+| Not started | 14,141 | 93.70% |
 | **Total** | **15,092** | |
 
-Code matched: 53,408 of 3,320,616 bytes (1.61%).
+Code matched: 54,056 of 3,320,616 bytes (1.63%).
 
 ## Per-file summary
 
@@ -29,6 +29,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
+| `main/memcard` | 16 | 0 | 104 | 120 |
 | `be/beintnewrace` | 14 | 0 | 16 | 30 |
 | `ui/uistate` | 14 | 0 | 5 | 19 |
 | `ai/ridermetrix` | 12 | 0 | 53 | 65 |
@@ -49,7 +50,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frame` | 5 | 0 | 23 | 28 |
 | `camera/trigger/cameratriggerman` | 4 | 0 | 13 | 17 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
-| `main/memcard` | 4 | 0 | 116 | 120 |
 | `main/sectionman` | 4 | 0 | 27 | 31 |
 | `md5` | 4 | 0 | 0 | 4 |
 | `replay/replay` | 4 | 0 | 51 | 55 |
@@ -5979,13 +5979,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-4 matching, 0 partial, 116 not started (120 total)
+16 matching, 0 partial, 104 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMCOverlayManager::isManagerDone` | Matching | 100.00% | 16 |
+| `cMCOverlayManager::update` | Matching | 100.00% | 72 |
 | `cMCOverlayManager::UpdateInitCardsCheckDone` | Matching | 100.00% | 8 |
 | `cMCOverlayManager::UpdateInitFileCheckDone` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::ManagerGainState` | Matching | 99.94% | 64 |
+| `cMCOverlayManager::UpdateCheckCardsWait` | Matching | 94.44% | 72 |
+| `cMCOverlayManager::checkDevice(int)` | Matching | 92.86% | 56 |
+| `cMCOverlayManager::UpdateLoadFileNotFound` | Matching | 92.86% | 56 |
+| `cMCOverlayManager::SetAction(tMCOverlayManagerAction)` | Matching | 92.79% | 56 |
+| `cMCOverlayManager::UpdateSaveDone` | Matching | 91.67% | 48 |
+| `cMCOverlayManager::UpdateLoadDone` | Matching | 91.67% | 48 |
+| `cMCOverlayManager::UpdateInitFormatDone` | Matching | 91.67% | 48 |
+| `cMCOverlayManager::UpdateInitDeleteFailed` | Matching | 91.67% | 48 |
+| `cMCOverlayManager::UpdateInitDeleteDone` | Matching | 91.67% | 48 |
+| `cMCOverlayManager::UpdateCardUnusable` | Matching | 87.50% | 32 |
 | `cMCOverlayManager::GatherDeviceInfo` | Matching | 87.50% | 32 |
 
 ### `main/occlude`

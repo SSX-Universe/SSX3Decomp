@@ -63,22 +63,76 @@ enum tMCOverlayManagerState {
     kMCOverlay_CardChanged = 56,
 };
 
-// The memory card overlay. The PSP build keeps mState at 0x104; on PS2 it's at 0x130. Only the members used
-// by decompiled code are declared.
+enum tMCOverlayManagerAction {
+    kMCOVAction_LoadSave = 0,
+    kMCOVAction_DeviceSelect = 1,
+};
+
+// The memory card device interface. Virtual order is from the PSP build; slot 5 (CheckDevice) is
+// confirmed by cMCOverlayManager::checkDevice.
+class cMemCard {
+public:
+    static cMemCard* CreateInstance();
+
+    virtual ~cMemCard();
+    virtual void Init();
+    virtual void Update();
+    virtual int GetDevice();
+    virtual void CheckDevice(int device);
+};
+
+// The memory card overlay. Size 0x74C, with the vtable pointer at the end (0x748). Most PS2 offsets differ
+// from the PSP build: bool is 4 bytes here, so mStackDepth and the flash fields sit 0x1C later, mState 0x2C
+// later and the device fields 0xFC later. Only the members used by decompiled code are declared.
 class cMCOverlayManager {
 public:
+    typedef void (*tCallback)();
+
     static cMCOverlayManager* getManager();
     bool isManagerDone();
     void GatherDeviceInfo();
     void GatherDeviceInfo(int device);
+    void update();
+    void ManagerLoadSaveUpdate();
+    void managerDeviceSelectUpdate();
+    void SetAction(tMCOverlayManagerAction action);
+    void ManagerGainState();
+    void checkDevice(int device);
+    void CancelCardOp(bool cancel);
+    void ReturnToDevSelectScreen();
     void UpdateInitCardsCheckDone();
     void UpdateInitFileCheckDone();
+    void UpdateCheckCardsWait();
+    void UpdateLoadFileNotFound();
+    void UpdateCardUnusable();
+    void UpdateLoadDone();
+    void UpdateSaveDone();
+    void UpdateInitDeleteDone();
+    void UpdateInitDeleteFailed();
+    void UpdateInitFormatDone();
 
-    /* 0x000 */ char Unknown000[0x130];
+    virtual void SetState(tMCOverlayManagerState state);
+    virtual ~cMCOverlayManager();
+
+    /* 0x000 */ char Unknown000[0x38];
+    /* 0x038 */ tCallback callbackFileNotFound;
+    /* 0x03C */ char Unknown03C[0x7C];
+    /* 0x0B8 */ tMCOverlayManagerAction mAction;
+    /* 0x0BC */ char Unknown0BC[0x48];
+    /* 0x104 */ int mStackDepth;
+    /* 0x108 */ int mDisplayWaitTicks;
+    /* 0x10C */ float mProgress;
+    /* 0x110 */ float mFlash;
+    /* 0x114 */ float mFlashStep;
+    /* 0x118 */ char Unknown118[0x18];
     /* 0x130 */ tMCOverlayManagerState mState;
     /* 0x134 */ char Unknown134[0x2F4];
     /* 0x428 */ int mSelectedDevice; // PSP 0x32C
     /* 0x42C */ int mCurrCheckDevice;
+    /* 0x430 */ char Unknown430[0x4];
+    /* 0x434 */ cMemCard* mpMemCard;
+    /* 0x438 */ char Unknown438[0x310];
+    // vtable pointer at 0x748
 };
 
 #endif /* MAIN_MEMCARD_H */
