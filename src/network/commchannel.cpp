@@ -1,6 +1,14 @@
 #include "common.h"
+#include "network/commchannel.h"
 
 INCLUDE_ASM("network/commchannel", __12cCommChannel);
+#ifdef SKIP_ASM
+cCommChannel::cCommChannel()
+{
+    mChannelOpen = false;
+    mError = false;
+}
+#endif
 
 INCLUDE_ASM("network/commchannel", func_00255800);
 

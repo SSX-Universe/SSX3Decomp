@@ -1106,6 +1106,8 @@ SNDMIDI_pitchmult = 0x003B9B68; //type:func
 SNDMIDI_azimuth = 0x003B9C20; //type:func
 SNDseqautovol = 0x003B9F38; //type:func
 
+getValue__9cInputMapP9cInputPadi = 0x00320FA8; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func
@@ -1288,7 +1290,7 @@ cActiveTriggerList_add = 0x0016C718; //type:func
 init__19cCameraTriggerStack = 0x0016D200; //type:func
 cCameraTriggerMan_purge = 0x0016CBE0; //type:func
 cCameraTriggerMan_cleanupOnExit = 0x0016C9B0; //type:func
-cCameraTriggerMan_streamIn = 0x0016CE30; //type:func
+streamIn__17cCameraTriggerManPc = 0x0016CE30; //type:func
 cCameraTriggerMan_loadTriggers = 0x0016CDC8; //type:func
 get_uint__FPPcRUi = 0x002D2558; //type:func
 get_float = 0x002D2510; //type:func
@@ -3291,6 +3293,7 @@ __tfQ24RCMP11RCMP_SYSTEM = 0x0042E4C8; //type:func
 Update__Q24RCMP11AV_MS_TIMER = 0x0042E508; //type:func
 _vt$Q24RCMP5CODEC = 0x00456810;
 _vt$23PS2_SONY_CODEC_INTERNAL = 0x00456850;
+_vt$12cCommChannel = 0x00481320;
 _vt$Q24RCMP11RCMP_SYSTEM = 0x00456890;
 _vt$Q24RCMP7DECODER = 0x004568A8;
 

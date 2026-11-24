@@ -12,6 +12,7 @@ class cUIThing {
 public:
     void render2D(float, float);
     void update(unsigned short FrameNum);
+    unsigned short getKeyframerEvent(char event);
     void render3D(cUIRenderContext *);
     void updateLocale();
     void setUIData(tUIBaseObject* data);
@@ -42,7 +43,8 @@ public:
     /* 0x14 */ tAttrThing mAttr;
     /* 0x18 */ char Unknown18[0x20];
     /* 0x38 */ unsigned int mHashName;
-    /* 0x3C */ char Unknown3C[0x8]; // mpEvents, mpParent
+    /* 0x3C */ unsigned short* mpEvents;
+    /* 0x40 */ char Unknown40[0x4]; // mpParent
     /* 0x44 */ t3Vector mPosition;
 };
 

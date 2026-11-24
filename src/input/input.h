@@ -4,7 +4,10 @@
 #include "common.h"
 
 class cInputPad;
-class cInputMap;
+class cInputMap {
+public:
+    float getValue(cInputPad* pad, int state);
+};
 
 // Logical input states, looked up through the current input map.
 // Taken from the SSX On Tour (PSP) debug info; the kIS_Menu* values are confirmed on PS2

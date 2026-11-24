@@ -1,4 +1,5 @@
 #include "common.h"
+#include "camera/trigger/cameratriggerman.h"
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", _$_17cCameraTriggerMan);
 
@@ -24,13 +25,22 @@ INCLUDE_ASM("camera/trigger/cameratriggerman", cCameraTriggerMan_purge);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", cCameraTriggerMan_loadTriggers);
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", cCameraTriggerMan_streamIn);
+INCLUDE_ASM("camera/trigger/cameratriggerman", streamIn__17cCameraTriggerManPc);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CEA8);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", gCamTriggerMan_resolve__FG11tResourceIDPc);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", resolve__17cCameraTriggerManG11tResourceIDPc);
+#ifdef SKIP_ASM
+void cCameraTriggerMan::resolve(tResourceID resourceId, char* fileBuffer)
+{
+    if (fileBuffer)
+    {
+        streamIn(fileBuffer);
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CF18);
 
