@@ -69,11 +69,16 @@ public:
     bool isFree() const { return ID == kHFX_Null; }
     void set(eHUDFXID id, const char* text, float decay, int data);
     void set(eHUDFXID id, int value, float decay, int data);
+    void copyDispStr(const char* text);
 
     /* 0x00 */ eHUDFXID ID;
     /* 0x04 */ float MaxDecay;
     /* 0x08 */ float CurDecay;
-    /* 0x0C */ char Unknown0C[0x90];
+    /* 0x0C */ int Data;
+    /* 0x10 */ int AdditionalData;
+    /* 0x14 */ int DisplayInt;
+    /* 0x18 */ char DisplayStr[128];
+    /* 0x98 */ int SlotID;
 };
 
 // A rider's running statistics. The PS2 build's BestTrick is 4 bytes smaller, so TotalPoints is at 0x9C (PSP

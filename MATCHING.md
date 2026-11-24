@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 996 | 6.60% |
+| Matching | 999 | 6.62% |
 | Partial | 30 | 0.20% |
-| Not started | 14,066 | 93.20% |
+| Not started | 14,063 | 93.18% |
 | **Total** | **15,092** | |
 
-Code matched: 63,496 of 3,320,780 bytes (1.91%).
+Code matched: 63,800 of 3,320,780 bytes (1.92%).
 
 ## Per-file summary
 
@@ -30,10 +30,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
+| `ai/ridermetrix` | 15 | 0 | 50 | 65 |
 | `be/beintnewrace` | 14 | 0 | 16 | 30 |
 | `ui/uistate` | 14 | 0 | 5 | 19 |
 | `be/beintplayer` | 12 | 1 | 43 | 56 |
-| `ai/ridermetrix` | 12 | 0 | 53 | 65 |
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
 | `object/rollermodifier` | 11 | 0 | 1 | 12 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
@@ -5198,20 +5198,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridermetrix`
 
-12 matching, 0 partial, 53 not started (65 total)
+15 matching, 0 partial, 50 not started (65 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cHUDFX::set(eHUDFXID, char const *, float, int)` | Matching | 100.00% | 96 |
 | `cRiderMetrix::~cRiderMetrix(void)` | Matching | 100.00% | 80 |
 | `cRiderMetrix::resetHUDfx` | Matching | 100.00% | 72 |
 | `cRiderMetrix::resetTotals` | Matching | 100.00% | 64 |
 | `cRiderMetrix::cancelComboChainReset` | Matching | 100.00% | 16 |
 | `cRiderMetrix::delayComboChainReset(float)` | Matching | 100.00% | 16 |
 | `cRiderMetrix::removeHUDfx(eHUDFXID)` | Matching | 100.00% | 120 |
+| `cHUDFX::set(eHUDFXID, int, float, int)` | Matching | 99.44% | 144 |
 | `cRiderMetrix::addHUDfx(eHUDFXID, char const *, float, int)` | Matching | 97.50% | 160 |
 | `cRiderMetrix::addHUDfx(eHUDFXID, int, float, int)` | Matching | 97.50% | 160 |
 | `cRiderMetrix::allocHUDfx(eHUDFXID)` | Matching | 97.22% | 144 |
 | `cRiderMetrix::cRiderMetrix(void)` | Matching | 94.44% | 72 |
+| `cHUDFX::copyDispStr(char const *)` | Matching | 93.75% | 64 |
 | `cRiderMetrix::resetComboChain` | Matching | 93.75% | 64 |
 | `cRiderMetrix::setInitialPointsTotal(int)` | Matching | 87.50% | 32 |
 

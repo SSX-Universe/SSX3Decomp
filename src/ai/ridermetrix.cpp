@@ -1,4 +1,5 @@
 #include "common.h"
+#include <stdio.h>
 #include "ai/ridermetrix.h"
 #include "eamath.h"
 
@@ -7,10 +8,54 @@ INCLUDE_ASM("ai/ridermetrix", func_00116FA8);
 INCLUDE_ASM("ai/ridermetrix", func_00116FB8);
 
 INCLUDE_ASM("ai/ridermetrix", copyDispStr__6cHUDFXPCc);
+#ifdef SKIP_ASM
+void cHUDFX::copyDispStr(const char* text)
+{
+    char* dest = DisplayStr;
+    if (text)
+    {
+        while (*text)
+        {
+            *dest++ = *text++;
+        }
+    }
+    *dest = 0;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", set__6cHUDFX8eHUDFXIDPCcfi);
+#ifdef SKIP_ASM
+void cHUDFX::set(eHUDFXID id, const char* text, float decay, int data)
+{
+    copyDispStr(text);
+    ID = id;
+    MaxDecay = decay;
+    Data = data;
+    CurDecay = 0.0f;
+    DisplayInt = 0;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", set__6cHUDFX8eHUDFXIDifi);
+#ifdef SKIP_ASM
+// gGenIntStr in the PSP build; inlined on PS2.
+static inline const char* gGenIntStr(int value)
+{
+    static char buffer[16];
+    sprintf(buffer, "%d", value);
+    return buffer;
+}
+
+void cHUDFX::set(eHUDFXID id, int value, float decay, int data)
+{
+    copyDispStr(gGenIntStr(value));
+    DisplayInt = value;
+    ID = id;
+    MaxDecay = decay;
+    Data = data;
+    CurDecay = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", func_00117138);
 
