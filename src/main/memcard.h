@@ -69,7 +69,7 @@ enum tMCOverlayManagerAction {
 };
 
 // The memory card device interface. Virtual order is the PSP build's declaration order; PS2 code confirms
-// slots 5, 9, 11, 44, 52, 65, 67, 69 and 73.
+// slots 5, 9, 11, 44, 52, 53, 65, 67, 69, 73 and 74.
 // The PSP build has no implementation class, so parameter lists are unknown: the second and third
 // overloads only have placeholder parameters.
 class cMemCard {
@@ -128,7 +128,7 @@ public:
     virtual bool IsDamaged();
     virtual bool IsDamaged(int);
     virtual bool IsAvailable(int device);
-    virtual bool IsAvailable(int, int);
+    virtual bool IsAvailable();
     virtual bool IsActionable();
     virtual bool IsFormatted();
     virtual bool IsFormatted(int);
@@ -149,6 +149,7 @@ public:
     virtual void GetDeviceNameRaw();
     virtual bool HasCustomDeviceName();
     virtual bool DidErrorOccur();
+    virtual bool FileExistsError();
 };
 
 // The memory card overlay. Size 0x74C, with the vtable pointer at the end (0x748). Most PS2 offsets differ
@@ -184,6 +185,19 @@ public:
     void UpdateSaveTooBig();
     void UpdateSaveFailed();
     void UpdateLoadCorrupt();
+    void selectDevice(int device);
+    void setSelectedDevice();
+    bool hasCardStatusCriticalError();
+    void UpdateLoadClosing();
+    void UpdateSaveClosing();
+    void UpdateCreateFile();
+    void UpdateLoadConfirm();
+    void UpdateLoadDoneWait();
+    void UpdateInitDeleteConfirm();
+    void UpdateInitFormatConfirm();
+    void UpdateDeleteConfirm();
+    void UpdateFormatConfirm();
+    void UpdateOverwriteConfirm();
     void UpdateDeleteProgress();
     void UpdateLoadFailed();
     void UpdatePreSaveFileDelete();
@@ -217,7 +231,10 @@ public:
     virtual void SetState(tMCOverlayManagerState state);
     virtual ~cMCOverlayManager();
 
-    /* 0x000 */ char Unknown000[0x2C];
+    /* 0x000 */ char Unknown000[0xC];
+    /* 0x00C */ tCallback callbackSaveSuccess;
+    /* 0x010 */ char Unknown010[0x18];
+    /* 0x028 */ tCallback callbackReadSuccess;
     /* 0x02C */ tCallback callbackReadFailed;
     /* 0x030 */ tQueryCallback callbackDeleteDone;
     /* 0x034 */ char Unknown034[0x4];
@@ -225,9 +242,13 @@ public:
     /* 0x03C */ char Unknown03C[0x2C];
     /* 0x068 */ tQueryCallback callbackIsDeletePressed;
     /* 0x06C */ tQueryCallback callbackIsCancelPressed;
-    /* 0x070 */ char Unknown070[0x14];
+    /* 0x070 */ tQueryCallback callbackIsOverwritePressed;
+    /* 0x074 */ char Unknown074[0x4];
+    /* 0x078 */ tQueryCallback callbackIsLoadPressed;
+    /* 0x07C */ char Unknown07C[0x8];
     /* 0x084 */ tQueryCallback callbackIsRetryPressed;
-    /* 0x088 */ char Unknown088[0x10];
+    /* 0x088 */ tQueryCallback callbackIsFormatPressed;
+    /* 0x08C */ char Unknown08C[0xC];
     /* 0x098 */ tCallback callbackDisplayNoFiles;
     /* 0x09C */ tCallback callbackDisplayNoCards;
     /* 0x0A0 */ char Unknown0A0[0xC];
@@ -251,7 +272,11 @@ public:
     /* 0x110 */ float mFlash;
     /* 0x114 */ float mFlashStep;
     /* 0x118 */ bool mWriteInProgress;
-    /* 0x11C */ char Unknown11C[0x14];
+    /* 0x11C */ bool mPollForFullCard;
+    /* 0x120 */ bool mPollForUnformatted;
+    /* 0x124 */ bool mPollForNoCard;
+    /* 0x128 */ bool mShowCardChangeNotify;
+    /* 0x12C */ bool mRetryToInit;
     /* 0x130 */ tMCOverlayManagerState mState;
     /* 0x134 */ char Unknown134[0x204];
     /* 0x338 */ bool mCheckCard; // PSP 0x248
