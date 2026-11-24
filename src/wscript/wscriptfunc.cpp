@@ -117,3 +117,59 @@ INCLUDE_ASM("wscript/wscriptfunc", func_00303DF8);
 
 INCLUDE_ASM("wscript/wscriptfunc", func_00303E60);
 
+INCLUDE_ASM("wscript/wscriptfunc", func_00303EC8);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00303F80);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00303FF0);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00304100);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00304210);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00304320);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_003044A8);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_003045B8);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00304980);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00304B38);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00304C50);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00304E38);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00304FF0);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_003050F0);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00305478);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00305660);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_003057C0);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_003059A0);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00305C88);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00305D90);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00305F40);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_003061B0);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00306300);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00306438);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_003065E8);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00306770);
+
+INCLUDE_ASM("wscript/wscriptfunc", func_00306908);
+
+INCLUDE_ASM("wscript/wscriptfunc", MultiParticleFunc__FiPQ24luno9cLunoCArg);
+

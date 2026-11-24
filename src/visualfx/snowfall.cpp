@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("visualfx/snowfall", __8cSnowBoxi12eSnowBoxTypeffff);
+
 INCLUDE_ASM("visualfx/snowfall", func_002E4F10);
 
 INCLUDE_ASM("visualfx/snowfall", func_002E4F28);

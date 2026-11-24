@@ -30,3 +30,19 @@ INCLUDE_ASM("be/beintreward", func_00157920);
 
 INCLUDE_ASM("be/beintreward", func_00157A78);
 
+INCLUDE_ASM("be/beintreward", func_00157B08);
+
+INCLUDE_ASM("be/beintreward", func_00157B70);
+
+INCLUDE_ASM("be/beintreward", isTrophyOwned__C18cBERewardInterfaceiiii);
+
+INCLUDE_ASM("be/beintreward", func_00157D60);
+
+INCLUDE_ASM("be/beintreward", func_00157DA0);
+
+INCLUDE_ASM("be/beintreward", func_00157DE0);
+
+INCLUDE_ASM("be/beintreward", func_00157E20);
+
+INCLUDE_ASM("be/beintreward", func_00157E60);
+

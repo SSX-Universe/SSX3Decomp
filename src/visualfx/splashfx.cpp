@@ -1,1 +1,34 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("visualfx/splashfx", func_002F2588);
+
+INCLUDE_ASM("visualfx/splashfx", func_002F2598);
+
+INCLUDE_ASM("visualfx/splashfx", func_002F2810);
+
+INCLUDE_ASM("visualfx/splashfx", func_002F2C30);
+
+INCLUDE_ASM("visualfx/splashfx", func_002F2D60);
+
+INCLUDE_ASM("visualfx/splashfx", func_002F2D70);
+
+INCLUDE_ASM("visualfx/splashfx", func_002F3030);
+
+INCLUDE_ASM("visualfx/splashfx", func_002F3418);
+
+INCLUDE_ASM("visualfx/splashfx", __14cSplashManagerii);
+
+INCLUDE_ASM("visualfx/splashfx", _$_14cSplashManager);
+
+INCLUDE_ASM("visualfx/splashfx", func_002F3640);
+
+INCLUDE_ASM("visualfx/splashfx", func_002F37A8);
+
+INCLUDE_ASM("visualfx/splashfx", func_002F3810);
+
+INCLUDE_ASM("visualfx/splashfx", reset__14cSplashManager);
+
+INCLUDE_ASM("visualfx/splashfx", update__14cSplashManager);
+
+INCLUDE_ASM("visualfx/splashfx", render__14cSplashManager);
+

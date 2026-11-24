@@ -1,6 +1,46 @@
 #include "common.h"
 #include "render/particle.h"
 
+INCLUDE_ASM("render/particle", init__16tParticleEmitteriiffRC8t4Vectorf);
+
+INCLUDE_ASM("render/particle", func_0036CCB8);
+
+INCLUDE_ASM("render/particle", func_0036CE00);
+
+INCLUDE_ASM("render/particle", func_0036CE28);
+
+INCLUDE_ASM("render/particle", func_0036CE48);
+
+INCLUDE_ASM("render/particle", func_0036CE58);
+
+INCLUDE_ASM("render/particle", func_0036CE80);
+
+INCLUDE_ASM("render/particle", func_0036CEF8);
+
+INCLUDE_ASM("render/particle", func_0036CFA8);
+
+INCLUDE_ASM("render/particle", func_0036D008);
+
+INCLUDE_ASM("render/particle", func_0036D020);
+
+INCLUDE_ASM("render/particle", func_0036D1F0);
+
+INCLUDE_ASM("render/particle", func_0036D318);
+
+INCLUDE_ASM("render/particle", func_0036D3D8);
+
+INCLUDE_ASM("render/particle", func_0036D3E8);
+
+INCLUDE_ASM("render/particle", func_0036D400);
+
+INCLUDE_ASM("render/particle", func_0036D428);
+
+INCLUDE_ASM("render/particle", calcBoundBox__16tParticleEmitterR9tBoundBox);
+
+INCLUDE_ASM("render/particle", __14cStaticEmitter);
+
+INCLUDE_ASM("render/particle", setupEmitter__16tParticleEmitterRC8t4MatrixPC13tParticleDataR9tBoundBoxf);
+
 INCLUDE_ASM("render/particle", setupEmitter__14cStaticEmitterRC8t4MatrixPC13tParticleData);
 
 INCLUDE_ASM("render/particle", func_00370708);

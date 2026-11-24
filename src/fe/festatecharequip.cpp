@@ -4,6 +4,10 @@ INCLUDE_RODATA("fe/festatecharequip", D_004607A8);
 
 INCLUDE_RODATA("fe/festatecharequip", D_004607B8);
 
+INCLUDE_ASM("fe/festatecharequip", getDollarString__Fi);
+
+INCLUDE_ASM("fe/festatecharequip", func_00198DA0);
+
 INCLUDE_ASM("fe/festatecharequip", cFEStateCharEquip_cFEStateCharEquip);
 
 INCLUDE_ASM("fe/festatecharequip", func_00199148);

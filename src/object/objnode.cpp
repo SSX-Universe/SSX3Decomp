@@ -1,5 +1,13 @@
 #include "common.h"
 
+INCLUDE_ASM("object/objnode", func_00354920);
+
+INCLUDE_ASM("object/objnode", func_00354948);
+
+INCLUDE_ASM("object/objnode", func_00354980);
+
+INCLUDE_ASM("object/objnode", func_003549D0);
+
 INCLUDE_ASM("object/objnode", cBucketMan_init);
 
 INCLUDE_ASM("object/objnode", purge__10cBucketMan);

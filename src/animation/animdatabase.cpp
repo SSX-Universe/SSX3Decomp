@@ -8,3 +8,15 @@ INCLUDE_ASM("animation/animdatabase", func_00311088);
 
 INCLUDE_ASM("animation/animdatabase", func_003110D0);
 
+INCLUDE_ASM("animation/animdatabase", func_00311110);
+
+INCLUDE_ASM("animation/animdatabase", __14cAdfDataSourcePv);
+
+INCLUDE_ASM("animation/animdatabase", func_00311250);
+
+INCLUDE_ASM("animation/animdatabase", func_00311290);
+
+INCLUDE_ASM("animation/animdatabase", func_003112C8);
+
+INCLUDE_ASM("animation/animdatabase", getFramePartData__C14cAdfDataSourcePfPC16tAnimSourceFrameiii);
+

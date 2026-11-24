@@ -1,5 +1,15 @@
 #include "common.h"
 
+INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno9cLunoFuncP14cBxReplayFramePCc);
+
+INCLUDE_ASM("luno/lunotable", _$_Q24luno14cLunoTableData);
+
+INCLUDE_ASM("luno/lunotable", __Q24luno10cLunoTablei);
+
+INCLUDE_ASM("luno/lunotable", func_00224DD0);
+
+INCLUDE_ASM("luno/lunotable", _$_Q24luno10cLunoTable);
+
 INCLUDE_ASM("luno/lunotable", luno_cLunoTable_constructTable);
 
 INCLUDE_ASM("luno/lunotable", destroyTable__Q24luno10cLunoTable);
@@ -13,4 +23,28 @@ INCLUDE_ASM("luno/lunotable", func_002250E0);
 INCLUDE_ASM("luno/lunotable", func_00225248);
 
 INCLUDE_ASM("luno/lunotable", luno_cLunoTable_set);
+
+INCLUDE_ASM("luno/lunotable", func_002257E0);
+
+INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno10cLunoTableP14cBxReplayFramePCc);
+
+INCLUDE_ASM("luno/lunotable", _$_Q24luno8cLunoVar);
+
+INCLUDE_ASM("luno/lunotable", func_00225BE8);
+
+INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno8cLunoVarP14cBxReplayFramePCc);
+
+INCLUDE_ASM("luno/lunotable", func_00225DE8);
+
+INCLUDE_ASM("luno/lunotable", func_00226600);
+
+INCLUDE_ASM("luno/lunotable", func_00226610);
+
+INCLUDE_ASM("luno/lunotable", func_00226618);
+
+INCLUDE_ASM("luno/lunotable", func_00226620);
+
+INCLUDE_ASM("luno/lunotable", func_00226628);
+
+INCLUDE_ASM("luno/lunotable", _$_Q24luno15cLunoTableEntry);
 

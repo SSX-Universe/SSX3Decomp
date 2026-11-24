@@ -1,5 +1,15 @@
 #include "common.h"
 
+INCLUDE_ASM("fe/festatebigradio", __20cFEStateAudioOptionsP9cUIEnginecb);
+
+INCLUDE_ASM("fe/festatebigradio", onCreateScreen__20cFEStateAudioOptions);
+
+INCLUDE_ASM("fe/festatebigradio", onDestroyScreen__20cFEStateAudioOptions);
+
+INCLUDE_ASM("fe/festatebigradio", onGainTransition__20cFEStateAudioOptionsb);
+
+INCLUDE_ASM("fe/festatebigradio", onGainFocus__20cFEStateAudioOptionsP8cUIState);
+
 INCLUDE_ASM("fe/festatebigradio", cFEStateAudioOptions_onWidgetCreate);
 
 INCLUDE_ASM("fe/festatebigradio", cFEStateAudioOptions_onWidgetEvent);
@@ -53,4 +63,8 @@ INCLUDE_ASM("fe/festatebigradio", func_001988D8);
 INCLUDE_ASM("fe/festatebigradio", func_00198988);
 
 INCLUDE_ASM("fe/festatebigradio", func_00198A88);
+
+INCLUDE_ASM("fe/festatebigradio", getSongArtist__19cFEStateRequestLinei);
+
+INCLUDE_ASM("fe/festatebigradio", getSongCost__19cFEStateRequestLinei);
 

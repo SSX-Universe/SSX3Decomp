@@ -1,1 +1,24 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("fe/ovstateprofile", displayStatus__16cOVState_PROFILE);
+
+INCLUDE_ASM("fe/ovstateprofile", displayOff__16cOVState_PROFILE);
+
+INCLUDE_ASM("fe/ovstateprofile", displayOn__16cOVState_PROFILE);
+
+INCLUDE_ASM("fe/ovstateprofile", func_00211850);
+
+INCLUDE_ASM("fe/ovstateprofile", func_00211970);
+
+INCLUDE_ASM("fe/ovstateprofile", func_00211A08);
+
+INCLUDE_ASM("fe/ovstateprofile", func_00211AA8);
+
+INCLUDE_ASM("fe/ovstateprofile", func_00211B10);
+
+INCLUDE_ASM("fe/ovstateprofile", func_00211B38);
+
+INCLUDE_ASM("fe/ovstateprofile", func_00211BC8);
+
+INCLUDE_ASM("fe/ovstateprofile", initGeneral__16cOVState_PROFILE);
+

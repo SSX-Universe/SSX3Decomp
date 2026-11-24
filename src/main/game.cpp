@@ -61,3 +61,19 @@ INCLUDE_ASM("main/game", updateState__5cGame);
 
 INCLUDE_ASM("main/game", setState__5cGameiib);
 
+INCLUDE_ASM("main/game", func_00231278);
+
+INCLUDE_ASM("main/game", func_00231280);
+
+INCLUDE_ASM("main/game", isPreloadedStateReady__5cGame);
+
+INCLUDE_ASM("main/game", func_00231320);
+
+INCLUDE_ASM("main/game", writeToReplayFrame__5cGameP15cReplayFramePtr);
+
+INCLUDE_ASM("main/game", readFromReplayFrame__5cGameP15cReplayFramePtr);
+
+INCLUDE_ASM("main/game", activatePauseMenu__5cGameb);
+
+INCLUDE_ASM("main/game", canUserActivatePauseMenu__5cGame);
+

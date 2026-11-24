@@ -1219,3 +1219,9 @@ INCLUDE_ASM("fe/fepopup", onCreateScreen__16cUIStateBuyPopup);
 
 INCLUDE_ASM("fe/fepopup", cUIStateBuyPopup_onWidgetCreate);
 
+INCLUDE_ASM("fe/fepopup", onWidgetMenu__16cUIStateBuyPopupP7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/fepopup", onWidgetEvent__16cUIStateBuyPopupP8cUIThingUi);
+
+INCLUDE_ASM("fe/fepopup", cUIStateBuyPopup_initBuyTrick);
+

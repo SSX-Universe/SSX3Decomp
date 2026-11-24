@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("ui/uianimation", setAnimChanData__19cUIAnimationChannelP14tUIAnimChannel);
+
 INCLUDE_ASM("ui/uianimation", cUIAnimation_cUIAnimation);
 
 INCLUDE_ASM("ui/uianimation", func_003973A8);

@@ -1,6 +1,10 @@
 #include "common.h"
 #include "sound/icepick/worldtriggermanager.h"
 
+INCLUDE_ASM("sound/icepick/worldtriggermanager", WORLDTRIGGERMANAGER_Init);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B4B48);
+
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B4B70);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B4BE0);

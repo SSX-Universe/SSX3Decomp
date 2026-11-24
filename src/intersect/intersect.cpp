@@ -1,5 +1,17 @@
 #include "common.h"
 
+INCLUDE_ASM("intersect/intersect", initTheAIFwdDiffCache__7cBXNash);
+
+INCLUDE_ASM("intersect/intersect", purgeTheAIFwdDiffCache__7cBXNash);
+
+INCLUDE_ASM("intersect/intersect", func_00334888);
+
+INCLUDE_ASM("intersect/intersect", func_00335128);
+
+INCLUDE_ASM("intersect/intersect", func_00335960);
+
+INCLUDE_ASM("intersect/intersect", func_00335B90);
+
 INCLUDE_ASM("intersect/intersect", func_00335D78);
 
 INCLUDE_ASM("intersect/intersect", func_00336850);

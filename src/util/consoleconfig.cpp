@@ -32,3 +32,5 @@ INCLUDE_RODATA("util/consoleconfig", D_00486550);
 
 INCLUDE_RODATA("util/consoleconfig", D_00486560);
 
+INCLUDE_ASM("util/consoleconfig", __17cPSPConsoleConfig);
+

@@ -1,4 +1,22 @@
 #include "common.h"
 
+INCLUDE_ASM("scripter/scriptobjcam", __16cScriptObjCamerai);
+
+INCLUDE_ASM("scripter/scriptobjcam", func_0027D680);
+
+INCLUDE_ASM("scripter/scriptobjcam", func_0027D688);
+
+INCLUDE_ASM("scripter/scriptobjcam", func_0027D788);
+
 INCLUDE_ASM("scripter/scriptobjcam", func_0027D790);
+
+INCLUDE_ASM("scripter/scriptobjcam", PauseObjScript__16cScriptObjCamera);
+
+INCLUDE_ASM("scripter/scriptobjcam", ResumeObjScript__16cScriptObjCamera);
+
+INCLUDE_ASM("scripter/scriptobjcam", OnStartObjectUse__16cScriptObjCamerai);
+
+INCLUDE_ASM("scripter/scriptobjcam", OnEndObjectUse__16cScriptObjCamerai);
+
+INCLUDE_ASM("scripter/scriptobjcam", func_0027D970);
 

@@ -20,3 +20,5 @@ INCLUDE_ASM("ai/ridercontrol", func_00115B58);
 
 INCLUDE_ASM("ai/ridercontrol", func_00115D48);
 
+INCLUDE_ASM("ai/ridercontrol", checkForReset__6cRiderb10eAutoReset);
+

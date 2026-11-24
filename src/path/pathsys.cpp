@@ -97,3 +97,9 @@ INCLUDE_RODATA("path/pathsys", D_00481448);
 
 INCLUDE_RODATA("path/pathsys", D_00481478);
 
+INCLUDE_ASM("path/pathsys", pathREAD_t3Vector__FP8t3VectorPCc);
+
+INCLUDE_ASM("path/pathsys", pathREAD_tInt32__FPiPCc);
+
+INCLUDE_ASM("path/pathsys", pathREAD_float__FPfPCc);
+

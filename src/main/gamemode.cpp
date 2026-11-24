@@ -1,5 +1,9 @@
 #include "common.h"
 
+INCLUDE_ASM("main/gamemode", GMsrand__FUi);
+
+INCLUDE_ASM("main/gamemode", GMrand__Fv);
+
 INCLUDE_ASM("main/gamemode", cGameModeMan_getGM);
 
 INCLUDE_ASM("main/gamemode", func_002380E8);

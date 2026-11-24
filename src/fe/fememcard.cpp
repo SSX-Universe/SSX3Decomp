@@ -189,3 +189,7 @@ INCLUDE_RODATA("fe/fememcard", D_00467980);
 
 INCLUDE_RODATA("fe/fememcard", D_00467990);
 
+INCLUDE_ASM("fe/fememcard", __15cFEPopupConfirmP9cUIEngineP8cUIStatePUsbT4iT4T4);
+
+INCLUDE_ASM("fe/fememcard", func_001D9A80);
+

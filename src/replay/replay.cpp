@@ -127,3 +127,5 @@ INCLUDE_ASM("replay/replay", func_00270CE8);
 
 INCLUDE_ASM("replay/replay", cancelMarkHighlight__7cReplayi);
 
+INCLUDE_ASM("replay/replay", func_00270E18);
+

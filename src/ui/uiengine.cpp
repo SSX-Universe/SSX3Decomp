@@ -1,6 +1,12 @@
 #include "common.h"
 #include "ui/uiengine.h"
 
+INCLUDE_ASM("ui/uiengine", UIAsciiToUnicode);
+
+INCLUDE_ASM("ui/uiengine", func_00397B08);
+
+INCLUDE_ASM("ui/uiengine", func_00397B70);
+
 INCLUDE_ASM("ui/uiengine", cUIEngine_loadFile);
 
 INCLUDE_ASM("ui/uiengine", cUIEngine_addScreenByHashName);

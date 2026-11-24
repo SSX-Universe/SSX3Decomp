@@ -1,6 +1,16 @@
 #include "common.h"
 #include "replay/frame.h"
 
+INCLUDE_ASM("replay/frame", clearFrame__12cReplayFrame);
+
+INCLUDE_ASM("replay/frame", loadFrame__12cReplayFramePPc);
+
+INCLUDE_ASM("replay/frame", func_0026D730);
+
+INCLUDE_ASM("replay/frame", func_0026D740);
+
+INCLUDE_ASM("replay/frame", saveReplayFrame__7cReplayG16tReplayFrameType);
+
 INCLUDE_ASM("replay/frame", func_0026D7D0);
 
 INCLUDE_ASM("replay/frame", func_0026D818);

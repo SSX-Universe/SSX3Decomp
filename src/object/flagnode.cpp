@@ -40,3 +40,17 @@ INCLUDE_ASM("object/flagnode", func_0034C378);
 
 INCLUDE_ASM("object/flagnode", __12cFlagManageri);
 
+INCLUDE_ASM("object/flagnode", _$_12cFlagManager);
+
+INCLUDE_ASM("object/flagnode", AddFlag__12cFlagManagerP15tInstanceRecordP10tFlagState);
+
+INCLUDE_ASM("object/flagnode", RemoveFlag__12cFlagManagerP15tInstanceRecord);
+
+INCLUDE_ASM("object/flagnode", update__12cFlagManager);
+
+INCLUDE_ASM("object/flagnode", render__12cFlagManager);
+
+INCLUDE_ASM("object/flagnode", writeToReplayFrame__12cFlagManagerP14cBxReplayFrame);
+
+INCLUDE_ASM("object/flagnode", readFromReplayFrame__12cFlagManagerP14cBxReplayFrame);
+

@@ -2,6 +2,12 @@
 #include "ai/rideranim.h"
 #include "ai/rider.h"
 
+INCLUDE_ASM("ai/rideranim", func_00103BE0);
+
+INCLUDE_ASM("ai/rideranim", func_00103CC8);
+
+INCLUDE_ASM("ai/rideranim", func_00103E28);
+
 INCLUDE_ASM("ai/rideranim", func_00103FF8);
 
 INCLUDE_ASM("ai/rideranim", func_00104110);

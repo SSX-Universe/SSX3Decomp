@@ -28,3 +28,5 @@ INCLUDE_ASM("replay/replaysaveload", func_002716F0);
 
 INCLUDE_ASM("replay/replaysaveload", func_00271708);
 
+INCLUDE_ASM("replay/replaysaveload", load__7cReplayPc);
+

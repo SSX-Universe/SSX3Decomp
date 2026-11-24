@@ -1,5 +1,25 @@
 #include "common.h"
 
+INCLUDE_ASM("fe/feasyncfile", __15cFEAsyncManager);
+
+INCLUDE_ASM("fe/feasyncfile", _$_15cFEAsyncManager);
+
+INCLUDE_ASM("fe/feasyncfile", Init__15cFEAsyncManager);
+
+INCLUDE_ASM("fe/feasyncfile", func_001A3698);
+
+INCLUDE_ASM("fe/feasyncfile", cFEAsyncManager_Load3PeakPic);
+
+INCLUDE_ASM("fe/feasyncfile", cFEAsyncManager_Load1PeakPic);
+
+INCLUDE_ASM("fe/feasyncfile", LoadLocationPic__15cFEAsyncManager13eBELocationIDib);
+
+INCLUDE_ASM("fe/feasyncfile", cFEAsyncManager_UnloadFEAsyncFile);
+
+INCLUDE_ASM("fe/feasyncfile", cFEAsyncManager_GetFileStatus);
+
+INCLUDE_ASM("fe/feasyncfile", cFEAsyncManager_SetFileStatus);
+
 INCLUDE_ASM("fe/feasyncfile", Update__15cFEAsyncManager);
 
 INCLUDE_ASM("fe/feasyncfile", GetFreeAsyncFile__15cFEAsyncManager);

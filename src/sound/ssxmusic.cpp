@@ -1,0 +1,82 @@
+#include "common.h"
+
+INCLUDE_ASM("sound/ssxmusic", func_0028CD48);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028CDF8);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028CF98);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028D488);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028D5A0);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028D630);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028D740);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028D7D8);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028D898);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028D8A0);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028D960);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028D988);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028DEF0);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028DF08);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028DF18);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028E068);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028E088);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028E100);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028E510);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028E548);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028E888);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028E8C0);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028EF90);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028F000);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028F108);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028F140);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028F200);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028F2C0);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028F328);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028F3C8);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028F478);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028F520);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028F558);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028F5B8);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028F678);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028F700);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028F730);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028F768);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028FA98);
+
+INCLUDE_ASM("sound/ssxmusic", func_0028FAE0);
+

@@ -1,5 +1,218 @@
 #include "common.h"
 
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167DE8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167E18__Fv);
+#ifdef SKIP_ASM
+void func_00167E18() {}
+#endif
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167E20__Fv);
+#ifdef SKIP_ASM
+void func_00167E20() {}
+#endif
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167E28__Fv);
+#ifdef SKIP_ASM
+void func_00167E28() {}
+#endif
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167E30);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167E40);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167E58__Fv);
+#ifdef SKIP_ASM
+void func_00167E58() {}
+#endif
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167E60__Fv);
+#ifdef SKIP_ASM
+void func_00167E60() {}
+#endif
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167E68);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167E90__Fv);
+#ifdef SKIP_ASM
+void func_00167E90() {}
+#endif
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167E98);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167EA0);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167ED0);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167EE0);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167EE8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167EF0);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167F00);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167F08);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167F10);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167F40);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167F70);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167FA0);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167FB0);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167FB8__Fv);
+#ifdef SKIP_ASM
+void func_00167FB8() {}
+#endif
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167FC0);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167FC8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167FD0);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167FD8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167FE0);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167FE8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167FF0);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00167FF8__Fv);
+#ifdef SKIP_ASM
+void func_00167FF8() {}
+#endif
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168000__Fv);
+#ifdef SKIP_ASM
+void func_00168000() {}
+#endif
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168008__Fv);
+#ifdef SKIP_ASM
+void func_00168008() {}
+#endif
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168010__Fv);
+#ifdef SKIP_ASM
+void func_00168010() {}
+#endif
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168018);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168020);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168028);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168030);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168060);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168080);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168088);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168090);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168098);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_001680A0);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_001680A8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_001680B0);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_001680B8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_001680C8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_001680D8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_001680F0);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_001680F8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168100);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168108);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168110);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168118);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168120);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168128);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168130);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168138);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168140);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168148);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168150);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168298);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_001682B8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_001682F8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168320);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168330);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168338);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168508);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168650);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168690);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_001686B8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_001686C8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_001686D0);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168940);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_001689C8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168A08);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168A30);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168A40);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168A70);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168C50);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168CD8);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168D18);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168D40);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168D50);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168D80);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_00168F60);
+
+INCLUDE_ASM("camera/script/scriptcontroller", cScriptCameraController_cScriptCameraController);
+
+INCLUDE_ASM("camera/script/scriptcontroller", func_001690D0);
+
 INCLUDE_ASM("camera/script/scriptcontroller", cScriptCameraController_addCamera);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_001692D8);

@@ -1,5 +1,21 @@
 #include "common.h"
 
+INCLUDE_ASM("worldpainter/worldpainterman", func_002BAF08);
+
+INCLUDE_ASM("worldpainter/worldpainterman", func_002BAF90);
+
+INCLUDE_ASM("worldpainter/worldpainterman", func_002BAFB0);
+
+INCLUDE_ASM("worldpainter/worldpainterman", func_002BB0E0);
+
+INCLUDE_ASM("worldpainter/worldpainterman", func_002BB100);
+
+INCLUDE_ASM("worldpainter/worldpainterman", __16cWorldPainterMan);
+
+INCLUDE_ASM("worldpainter/worldpainterman", _$_16cWorldPainterMan);
+
+INCLUDE_ASM("worldpainter/worldpainterman", init__16cWorldPainterMani);
+
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BB2B8);
 
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BB318);

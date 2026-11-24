@@ -367,3 +367,11 @@ INCLUDE_ASM("wscript/wscriptman", func_0030C6C8);
 
 INCLUDE_ASM("wscript/wscriptman", func_0030C700);
 
+INCLUDE_ASM("wscript/wscriptman", __17tMissionMenuQueue);
+
+INCLUDE_ASM("wscript/wscriptman", init__17tMissionMenuQueue);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030C790);
+
+INCLUDE_ASM("wscript/wscriptman", func_0030C7C0);
+
