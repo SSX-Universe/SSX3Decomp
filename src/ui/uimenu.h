@@ -21,6 +21,8 @@ public:
     int size();
     cListNode* first();
     void clear();
+    void addToFront(cListNode* node);
+    void addToEnd(cListNode* node);
 
     /* 0x00 */ cListNode mStart;
     /* 0x0C */ cListNode mEnd;

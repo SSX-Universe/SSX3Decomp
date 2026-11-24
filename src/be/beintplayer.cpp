@@ -123,6 +123,12 @@ INCLUDE_ASM("be/beintplayer", func_00147290);
 INCLUDE_ASM("be/beintplayer", func_001472C8);
 
 INCLUDE_ASM("be/beintplayer", getPlayerCtrlID__C21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+int cBENewPlayerInterface::getPlayerCtrlID(int player) const
+{
+    return cBELibrary::playerDB[player].iControllerID;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", setRiderCharID__21cBENewPlayerInterfaceii);
 #ifdef SKIP_ASM

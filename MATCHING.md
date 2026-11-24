@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 988 | 6.55% |
+| Matching | 995 | 6.59% |
 | Partial | 29 | 0.19% |
-| Not started | 14,075 | 93.26% |
+| Not started | 14,068 | 93.21% |
 | **Total** | **15,092** | |
 
-Code matched: 63,184 of 3,320,780 bytes (1.90%).
+Code matched: 63,400 of 3,320,780 bytes (1.91%).
 
 ## Per-file summary
 
@@ -25,18 +25,18 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 136 | 7 | 30 | 173 |
-| `main/memcard` | 71 | 7 | 42 | 120 |
+| `main/memcard` | 72 | 7 | 41 | 120 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
 | `be/beintnewrace` | 14 | 0 | 16 | 30 |
 | `ui/uistate` | 14 | 0 | 5 | 19 |
+| `be/beintplayer` | 12 | 1 | 43 | 56 |
 | `ai/ridermetrix` | 12 | 0 | 53 | 65 |
-| `be/beintplayer` | 11 | 1 | 44 | 56 |
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
+| `object/rollermodifier` | 11 | 0 | 1 | 12 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
-| `object/rollermodifier` | 10 | 0 | 2 | 12 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
 | `ai/ai` | 7 | 0 | 53 | 60 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
@@ -53,6 +53,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/sectionman` | 4 | 0 | 27 | 31 |
 | `md5` | 4 | 0 | 0 | 4 |
 | `replay/replay` | 4 | 0 | 51 | 55 |
+| `ui/uidef` | 4 | 0 | 10 | 14 |
 | `world/streamman` | 4 | 0 | 7 | 11 |
 | `world/world` | 4 | 0 | 15 | 19 |
 | `world/worldview` | 3 | 1 | 22 | 26 |
@@ -65,6 +66,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/screentint` | 3 | 0 | 2 | 5 |
 | `replay/frameptr` | 3 | 0 | 12 | 15 |
 | `scripter/scriptentity` | 3 | 0 | 4 | 7 |
+| `scripter/ssxscriptengine` | 3 | 0 | 137 | 140 |
 | `sound/icepick/worldtriggermanager` | 3 | 0 | 35 | 38 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
@@ -79,7 +81,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobj` | 2 | 0 | 6 | 8 |
 | `scripter/scsndmgr` | 2 | 0 | 6 | 8 |
 | `sound/ssxAudio` | 2 | 0 | 81 | 83 |
-| `ui/uidef` | 2 | 0 | 12 | 14 |
 | `util/objectinterface` | 2 | 0 | 9 | 11 |
 | `visualfx/cutscenetransitionman` | 2 | 0 | 6 | 8 |
 | `worldpainter/worldpainterquery` | 2 | 0 | 109 | 111 |
@@ -462,7 +463,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
-| `scripter/ssxscriptengine` | 1 | 0 | 139 | 140 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
 | `ui/uianimation` | 1 | 0 | 9 | 10 |
 | `ui/uiengine` | 1 | 0 | 14 | 15 |
@@ -5344,7 +5344,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintplayer`
 
-11 matching, 1 partial, 44 not started (56 total)
+12 matching, 1 partial, 43 not started (56 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5359,6 +5359,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::setPlayerName(int, char const *)` | Matching | 92.14% | 56 |
 | `cBENewPlayerInterface::getRiderCharID(int) const` | Matching | 92.14% | 56 |
 | `cBENewPlayerInterface::getRiderCheatCharID(int) const` | Matching | 92.14% | 56 |
+| `cBENewPlayerInterface::getPlayerCtrlID(int) const` | Matching | 86.25% | 32 |
 | `cBENewPlayerInterface::getPlayerCharID(int) const` | Matching | 86.25% | 32 |
 
 ### `be/beintreward`
@@ -5955,7 +5956,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-71 matching, 7 partial, 42 not started (120 total)
+72 matching, 7 partial, 41 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6035,6 +6036,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::UpdateInitFormatDone` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::UpdateInitDeleteFailed` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::UpdateInitDeleteDone` | Matching | 91.67% | 48 |
+| `cMCOverlayManager::hasCardStatusCriticalError` | Matching | 87.50% | 32 |
 | `cMCOverlayManager::UpdateCardUnusable` | Matching | 87.50% | 32 |
 | `cMCOverlayManager::GatherDeviceInfo` | Matching | 87.50% | 32 |
 
@@ -6190,12 +6192,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/rollermodifier`
 
-10 matching, 0 partial, 2 not started (12 total)
+11 matching, 0 partial, 1 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRollerModifier::shouldRebound` | Matching | 100.00% | 8 |
 | `cRollerModifier::isComplete` | Matching | 100.00% | 40 |
+| `cRollerModifier::collide(tCollideInfo const *, tIntersectInfo const *)` | Matching | 100.00% | 32 |
 | `cRollerModifier::runCollide(int)` | Matching | 100.00% | 8 |
 | `cRollerModifier::getBoundBox(void) const` | Matching | 100.00% | 8 |
 | `cRollerModifier::getRadius(void) const` | Matching | 100.00% | 8 |
@@ -6542,11 +6545,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-1 matching, 0 partial, 139 not started (140 total)
+3 matching, 0 partial, 137 not started (140 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `tSSXScriptBankInfo::Clear` | Matching | 100.00% | 24 |
+| `cSSXScriptEngine::AllocScriptSetupInfo` | Matching | 100.00% | 24 |
+| `cSSXScriptEngine::Render` | Matching | 87.50% | 32 |
 
 ### `scripter/videngine`
 
@@ -6709,11 +6714,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uidef`
 
-2 matching, 0 partial, 12 not started (14 total)
+4 matching, 0 partial, 10 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cList::clear` | Matching | 100.00% | 24 |
+| `cList::addToFront(cListNode *)` | Matching | 87.50% | 32 |
+| `cList::addToEnd(cListNode *)` | Matching | 87.50% | 32 |
 | `cList::first` | Matching | 83.33% | 24 |
 
 ### `ui/uiengine`

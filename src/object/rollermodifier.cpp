@@ -19,6 +19,13 @@ bool cRollerModifier::isComplete()
 #endif
 
 INCLUDE_ASM("object/rollermodifier", collide__15cRollerModifierPC12tCollideInfoPC14tIntersectInfo);
+#ifdef SKIP_ASM
+void cRollerModifier::collide(const tCollideInfo* info, const tIntersectInfo* intersect)
+{
+    Life = 0.0f;
+    Collision(info, intersect);
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", runCollide__15cRollerModifieri);
 #ifdef SKIP_ASM

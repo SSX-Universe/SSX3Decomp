@@ -5,11 +5,15 @@
 #include "vector.h"
 
 class tInstanceRecord;
+struct tCollideInfo;
+struct tIntersectInfo;
 
 // The PSP build derives cRollerModifier from cTransformModifier (0x0), cRollerNodeState (0x4) and
 // cRigidBody (0x30); the bases aren't declared yet, so their members are padding here. Size 0x2D0.
 class cRollerModifier {
 public:
+    void collide(const tCollideInfo* info, const tIntersectInfo* intersect);
+    void Collision(const tCollideInfo* info, const tIntersectInfo* intersect);
     void updateRootTransform();
     bool shouldRebound();
     bool isComplete();

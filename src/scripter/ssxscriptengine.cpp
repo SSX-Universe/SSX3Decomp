@@ -117,6 +117,12 @@ INCLUDE_ASM("scripter/ssxscriptengine", Update__16cSSXScriptEngine);
 INCLUDE_ASM("scripter/ssxscriptengine", UpdateLoad__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", Render__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::Render()
+{
+    RenderVideo();
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", Restart__16cSSXScriptEngine);
 
@@ -281,6 +287,15 @@ INCLUDE_ASM("scripter/ssxscriptengine", FillOrientationFromRiderOrientationInfo_
 INCLUDE_ASM("scripter/ssxscriptengine", FillOrientationFromObjectOrientationInfo__16cSSXScriptEngineiR8t4VectorRfN2312eBESectionIDP8t4Vector);
 
 INCLUDE_ASM("scripter/ssxscriptengine", AllocScriptSetupInfo__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+tSSXScriptSetupInfo* cSSXScriptEngine::AllocScriptSetupInfo()
+{
+    tSSXScriptSetupInfoLinked* info = mpSetupInfoUnused;
+    mpSetupInfoUnused = info->pNext;
+    info->pNext = 0;
+    return info;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", ReleaseScriptSetupInfo__16cSSXScriptEngineP19tSSXScriptSetupInfo);
 

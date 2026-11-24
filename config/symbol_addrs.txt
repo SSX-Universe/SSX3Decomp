@@ -1170,6 +1170,9 @@ getAnimChanType__C19cUIAnimationChannel = 0x00397278; //type:func
 getFocus__10cWorldView14eStreamFocusIDR8t4VectorRf = 0x003A96E0; //type:func
 getTestFocus__10cWorldView14eStreamFocusIDR8t4VectorRf = 0x003A9770; //type:func
 
+Collision__15cRollerModifierPC12tCollideInfoPC14tIntersectInfo = 0x0035DDE8; //type:func
+RenderVideo__10cVidEngine = 0x00283AF8; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1597,7 +1600,7 @@ SSXAUDIO_Init = 0x00284BB0; //type:func
 cUIListBox_addEntryByStringID = 0x0039A568; //type:func
 cMCOverlayManager_GetDeviceDisplayString = 0x00241710; //type:func
 cUIListBox_addEntryByAsciiString = 0x0039A3F8; //type:func
-cList_addToEnd = 0x00397910; //type:func
+addToEnd__5cListP9cListNode = 0x00397910; //type:func
 cInputMap_init = 0x00320CA0; //type:func
 cInputMap_loadMapFile = 0x00320DB0; //type:func
 cInputMap_compileMap = 0x00320E18; //type:func

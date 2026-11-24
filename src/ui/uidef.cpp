@@ -31,8 +31,28 @@ INCLUDE_ASM("ui/uidef", getByIndex__5cListi);
 INCLUDE_ASM("ui/uidef", func_003978E8);
 
 INCLUDE_ASM("ui/uidef", addToFront__5cListP9cListNode);
+#ifdef SKIP_ASM
+void cList::addToFront(cListNode* node)
+{
+    cListNode* next = mStart.mpNext;
+    node->mpNext = next;
+    node->mpPrev = next->mpPrev;
+    next->mpPrev = node;
+    mStart.mpNext = node;
+}
+#endif
 
-INCLUDE_ASM("ui/uidef", cList_addToEnd);
+INCLUDE_ASM("ui/uidef", addToEnd__5cListP9cListNode);
+#ifdef SKIP_ASM
+void cList::addToEnd(cListNode* node)
+{
+    cListNode* prev = mEnd.mpPrev;
+    node->mpPrev = prev;
+    node->mpNext = prev->mpNext;
+    prev->mpNext = node;
+    mEnd.mpPrev = node;
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", clear__5cList);
 #ifdef SKIP_ASM

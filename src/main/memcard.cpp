@@ -38,6 +38,15 @@ INCLUDE_ASM("main/memcard", func_0023C8B8);
 INCLUDE_ASM("main/memcard", func_0023C8C0);
 
 INCLUDE_ASM("main/memcard", hasCardStatusCriticalError__17cMCOverlayManager);
+#ifdef SKIP_ASM
+bool cMCOverlayManager::hasCardStatusCriticalError()
+{
+    int state = mCurrDeviceStateLast;
+    state &= ~4;
+    state &= ~0x1E0;
+    return state != 0;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", func_0023C8F0);
 
