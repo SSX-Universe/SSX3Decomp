@@ -16,7 +16,11 @@ Each agent works in its own git worktree, never in the main checkout:
 Environment: DECOMP_SERVER (default http://127.0.0.1:8765), DECOMP_AGENT (default: the worktree name).
 Read docs/agent_task_prompt.md first.
 """
-import json, os, re, subprocess, sys, urllib.request
+import base64, json, os, re, subprocess, sys, urllib.request
+
+# submit sends the commit (bundle + patch) to the server, so a reviewer on another machine can fetch it.
+# Agent harnesses check for this name before claiming tasks.
+SUBMIT_SENDS_PATCH = True
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SERVER = os.environ.get("DECOMP_SERVER", "http://127.0.0.1:8765")
@@ -35,7 +39,7 @@ def api(method, path, data=None):
                                  data=json.dumps(data).encode() if data is not None else None,
                                  headers={"Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with urllib.request.urlopen(req, timeout=120) as r:
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
         sys.exit(f"server: {e.code} {e.read().decode(errors='replace')}")
@@ -181,9 +185,17 @@ def cmd_submit(args):
           ("Matches." if matched else f"Partial: {percent:.2f}%.") + (f"\n\nAgent notes: {notes}" if notes else "")
     git("-c", f"user.name={agent_name()}", "-c", f"user.email={agent_name()}@decomp.local", "commit", "-q", "-m", msg)
     sha = git("rev-parse", "HEAD")
+    # The reviewer may be on another machine: send the commit itself, as a git bundle (same SHA when fetched)
+    # plus a format-patch fallback in case the reviewer lacks the base commit.
+    base = git("rev-parse", "HEAD~1")
+    bundle = subprocess.run(["git", "bundle", "create", "-", f"{base}..HEAD"], cwd=ROOT, capture_output=True)
+    if bundle.returncode != 0:
+        sys.exit(f"git bundle failed (the commit is kept; submit again to retry):\n{bundle.stderr.decode(errors='replace')}")
+    patch = git("format-patch", "-1", "--stdout", "HEAD")
     reply = api("POST", f"/api/task/{task['id']}/submit", {
         "agent": agent_name(), "branch": task["branch"], "commit": sha, "symbol": symbol,
-        "matched": matched, "percent": percent, "notes": notes})
+        "matched": matched, "percent": percent, "notes": notes,
+        "base_commit": base, "bundle_b64": base64.b64encode(bundle.stdout).decode(), "patch": patch})
     os.remove(TASK_FILE)
     print(f"submitted as #{reply['submission']} on {task['branch']} ({sha[:8]})")
 

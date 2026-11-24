@@ -15,15 +15,18 @@ State is kept in tools/decomp_server/state.db (git-ignored).
 API (JSON):
     GET  /api/next?agent=NAME[&task=ID]       claim the next open task, or task ID (open or stuck), or re-get your current one
     GET  /api/task/ID                         task details
-    POST /api/task/ID/submit                  {agent, branch, commit, matched, percent, notes}
+    GET  /api/tasks?state=open&limit=N        tasks in queue order (read-only); add &agent=NAME, e.g. state=claimed
+    POST /api/task/ID/submit                  {agent, branch, commit, matched, percent, notes,
+                                               base_commit, bundle_b64, patch}   body at most 5 MB
     POST /api/task/ID/release                 {agent, notes, stuck}   give a task back
     GET  /api/submissions?state=pending       submissions waiting for review
-    GET  /api/submission/ID                   one submission
+    GET  /api/submission/ID                   one submission, with base_commit and patch
+    GET  /api/submission/ID/bundle            the raw git bundle of the submitted commit
     POST /api/submission/ID/decision          {decision: accepted|rejected, notes}
     GET  /api/stats                           counts
     GET  /api/guide                           AGENTS.md, workflow and style guide text
 """
-import json, os, re, sqlite3, sys, threading, time
+import base64, json, os, re, sqlite3, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -61,9 +64,16 @@ CREATE TABLE IF NOT EXISTS submissions (
     state TEXT NOT NULL DEFAULT 'pending',  -- pending, accepted, rejected
     review_notes TEXT,
     reviewed REAL,
-    symbol TEXT                             -- the function's name at submission (agents may rename it)
+    symbol TEXT,                            -- the function's name at submission (agents may rename it)
+    base_commit TEXT,                       -- parent of commit_sha in the agent's worktree
+    bundle_b64 TEXT,                        -- base64 `git bundle` of base_commit..commit_sha
+    patch TEXT                              -- `git format-patch` of the commit, fallback if the base is missing
 );
 """
+MAX_BODY = int(os.environ.get("DECOMP_MAX_BODY", str(5 * 1024 * 1024)))
+# Columns of a submission returned as JSON: everything except the (large) bundle.
+SUB_COLS = ("s.id, s.task_id, s.agent, s.branch, s.commit_sha, s.matched, s.percent, s.notes, s.created, s.state, "
+            "s.review_notes, s.reviewed, s.base_commit, (s.bundle_b64 IS NOT NULL) AS has_bundle")
 
 
 def db():
@@ -71,8 +81,9 @@ def db():
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
     cols = [r[1] for r in conn.execute("PRAGMA table_info(submissions)")]
-    if "symbol" not in cols:
-        conn.execute("ALTER TABLE submissions ADD COLUMN symbol TEXT")
+    for col in ("symbol", "base_commit", "bundle_b64", "patch"):
+        if col not in cols:
+            conn.execute(f"ALTER TABLE submissions ADD COLUMN {col} TEXT")
     return conn
 
 
@@ -205,14 +216,28 @@ class Handler(BaseHTTPRequestHandler):
                 if parts[:2] == ["api", "task"] and len(parts) == 3:
                     row = conn.execute("SELECT * FROM tasks WHERE id=?", (parts[2],)).fetchone()
                     return self.reply(200, task_dict(row)) if row else self.reply(404, {"error": "no such task"})
+                if url.path == "/api/tasks":
+                    return self.list_tasks(conn, q)
                 if url.path == "/api/submissions":
-                    rows = conn.execute("SELECT s.*, t.unit, COALESCE(s.symbol, t.symbol) AS symbol FROM submissions s JOIN tasks t ON t.id=s.task_id "
-                                        "WHERE s.state=? ORDER BY s.id", (q.get("state", "pending"),)).fetchall()
+                    rows = conn.execute(f"SELECT {SUB_COLS}, t.unit, COALESCE(s.symbol, t.symbol) AS symbol FROM submissions s "
+                                        "JOIN tasks t ON t.id=s.task_id WHERE s.state=? ORDER BY s.id",
+                                        (q.get("state", "pending"),)).fetchall()
                     return self.reply(200, [dict(r) for r in rows])
                 if parts[:2] == ["api", "submission"] and len(parts) == 3:
-                    row = conn.execute("SELECT s.*, t.unit, COALESCE(s.symbol, t.symbol) AS symbol FROM submissions s JOIN tasks t ON t.id=s.task_id "
-                                       "WHERE s.id=?", (parts[2],)).fetchone()
+                    row = conn.execute(f"SELECT {SUB_COLS}, s.patch, t.unit, COALESCE(s.symbol, t.symbol) AS symbol "
+                                       "FROM submissions s JOIN tasks t ON t.id=s.task_id WHERE s.id=?", (parts[2],)).fetchone()
                     return self.reply(200, dict(row)) if row else self.reply(404, {"error": "no such submission"})
+                if parts[:2] == ["api", "submission"] and len(parts) == 4 and parts[3] == "bundle":
+                    row = conn.execute("SELECT bundle_b64 FROM submissions WHERE id=?", (parts[2],)).fetchone()
+                    if row is None or not row["bundle_b64"]:
+                        return self.reply(404, {"error": "no bundle for that submission"})
+                    body = base64.b64decode(row["bundle_b64"])
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/octet-stream")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
                 if url.path == "/api/stats":
                     return self.reply(200, stats(conn))
                 if url.path == "/api/guide":
@@ -229,6 +254,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         parts = urlparse(self.path).path.strip("/").split("/")
+        if int(self.headers.get("Content-Length") or 0) > MAX_BODY:
+            self.close_connection = True
+            return self.reply(413, {"error": f"request body over {MAX_BODY} bytes"})
         data = self.body()
         with LOCK:
             conn = db()
@@ -262,6 +290,21 @@ class Handler(BaseHTTPRequestHandler):
             row = conn.execute("SELECT * FROM tasks WHERE id=?", (row["id"],)).fetchone()
         return self.reply(200, {"task": task_dict(row), "lease_seconds": LEASE_SECONDS})
 
+    def list_tasks(self, conn, q):
+        """Read-only task listing: ?state=open&limit=N in queue order, or ?state=claimed&agent=NAME."""
+        state = q.get("state", "open")
+        try:
+            limit = max(1, min(int(q.get("limit", "100")), 5000))
+        except ValueError:
+            return self.reply(400, {"error": "limit must be a number"})
+        sql, args = "SELECT * FROM tasks WHERE state=?", [state]
+        if q.get("agent"):
+            sql += " AND agent=?"
+            args.append(q["agent"])
+        sql += " ORDER BY priority, id LIMIT ?"
+        args.append(limit)
+        return self.reply(200, [task_dict(r) for r in conn.execute(sql, args).fetchall()])
+
     def owned(self, conn, task_id, agent):
         row = conn.execute("SELECT * FROM tasks WHERE id=?", (task_id,)).fetchone()
         if row is None:
@@ -279,10 +322,16 @@ class Handler(BaseHTTPRequestHandler):
         for key in ("branch", "commit"):
             if not data.get(key):
                 return self.reply(400, {"error": f"missing {key}"})
+        if data.get("bundle_b64"):
+            try:
+                base64.b64decode(data["bundle_b64"], validate=True)
+            except (ValueError, TypeError):
+                return self.reply(400, {"error": "bundle_b64 is not valid base64"})
         cur = conn.execute("INSERT INTO submissions (task_id, agent, branch, commit_sha, matched, percent, notes, "
-                           "created, symbol) VALUES (?,?,?,?,?,?,?,?,?)",
+                           "created, symbol, base_commit, bundle_b64, patch) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                            (task_id, agent, data["branch"], data["commit"], int(bool(data.get("matched"))),
-                            data.get("percent"), data.get("notes", ""), time.time(), data.get("symbol")))
+                            data.get("percent"), data.get("notes", ""), time.time(), data.get("symbol"),
+                            data.get("base_commit"), data.get("bundle_b64"), data.get("patch")))
         conn.execute("UPDATE tasks SET state='submitted' WHERE id=?", (task_id,))
         add_note(conn, task_id, agent, f"submitted #{cur.lastrowid}: {data.get('notes', '')}".strip())
         return self.reply(200, {"submission": cur.lastrowid})

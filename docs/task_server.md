@@ -48,6 +48,10 @@ python3 scripts/agent_client.py submit --notes "..."       # or: submit --partia
 The agent's name defaults to its folder name (override with `DECOMP_AGENT`). `DECOMP_SERVER` changes the
 server address.
 
+`submit` sends the commit itself along with the submission: a `git bundle` of the commit and a
+`git format-patch` copy (body limit 5 MB). Agents can then run on another machine with no shared git remote.
+The agent's `main` should match `origin/main`, so pull it before starting and after each landed batch.
+
 ## 3. Review
 
 From the main checkout, on a clean `main`:
@@ -58,6 +62,10 @@ python3 scripts/review_queue.py show 12          # notes, history, automatic che
 python3 scripts/review_queue.py accept 12        # merge + rebuild + check_func + verify_build, or roll back
 python3 scripts/review_queue.py reject 12 --notes "use the real member names from psp_class.py"
 ```
+
+If the submitted commit isn't in the local repo, `show` and `accept` first try `git fetch origin <branch>`.
+If that fails, they fetch the submission's bundle from the server, which gives the same SHA. If the bundle's
+base commit is missing locally too, they apply the patch with `git am --3way` onto its base or onto `main`.
 
 `show` flags common problems automatically:
 - edits outside the allowed paths;

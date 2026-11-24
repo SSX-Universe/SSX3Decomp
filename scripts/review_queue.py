@@ -37,6 +37,55 @@ def sh(cmd, check=True):
     return r.stdout
 
 
+def ensure_commit(sub):
+    """Make the submission's commit available locally. Agents on other machines send it with the submission:
+    a git bundle (fetching it gives the same SHA) and a format-patch fallback for when the bundle's base is
+    missing here. Returns the commit to review, which is sub['commit_sha'] unless the patch had to be used."""
+    sha = sub["commit_sha"]
+    if subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=ROOT, capture_output=True).returncode == 0:
+        return sha
+    if subprocess.run(["git", "fetch", "-q", "origin", sub["branch"]], cwd=ROOT, capture_output=True).returncode == 0 \
+            and subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=ROOT, capture_output=True).returncode == 0:
+        return sha
+    ref = f"refs/heads/{sub['branch']}"
+    if sub.get("has_bundle"):
+        path = os.path.join(ROOT, ".git", f"submission-{sub['id']}.bundle")
+        try:
+            with urllib.request.urlopen(f"{SERVER}/api/submission/{sub['id']}/bundle", timeout=120) as r, \
+                    open(path, "wb") as f:
+                f.write(r.read())
+            r = subprocess.run(["git", "fetch", "-q", path, f"+HEAD:{ref}"], cwd=ROOT, capture_output=True, text=True)
+            if r.returncode == 0:
+                return sha
+            print(f"bundle fetch failed ({r.stderr.strip()[-300:]}); trying the patch")
+        except urllib.error.URLError as e:
+            print(f"bundle download failed ({e}); trying the patch")
+        finally:
+            if os.path.exists(path):
+                os.remove(path)
+    if not sub.get("patch"):
+        sys.exit(f"commit {sha[:10]} isn't here, and the submission has no usable bundle or patch")
+    # Apply the patch in a temporary worktree so the main checkout is never touched.
+    base = sub.get("base_commit")
+    if not base or subprocess.run(["git", "cat-file", "-e", f"{base}^{{commit}}"], cwd=ROOT,
+                                  capture_output=True).returncode != 0:
+        base = "main"
+    tmp = os.path.join(ROOT, ".git", f"submission-{sub['id']}-wt")
+    try:
+        sh(f"git worktree add -q --detach '{tmp}' {base}")
+        r = subprocess.run(["git", "-c", "user.name=GlitcherOG",
+                            "-c", "user.email=54088472+GlitcherOG@users.noreply.github.com", "am", "-q", "--3way"],
+                           cwd=tmp, input=sub["patch"], capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.exit(f"the submission's patch doesn't apply onto {base}:\n{r.stderr[-1500:]}")
+        new = subprocess.run(["git", "rev-parse", "HEAD"], cwd=tmp, capture_output=True, text=True).stdout.strip()
+        sh(f"git update-ref {ref} {new}")
+        print(f"applied the patch onto {base[:10]} as {new[:10]} (branch {sub['branch']})")
+        return new
+    finally:
+        sh(f"git worktree remove --force '{tmp}'", check=False)
+
+
 def lint(sub):
     """Automatic checks against the workflow and style guide. Returns a list of warnings."""
     warnings = []
@@ -98,6 +147,7 @@ def cmd_list(args):
 
 def cmd_show(args):
     sub = api("GET", f"/api/submission/{args[0]}")
+    sub["commit_sha"] = ensure_commit(sub)
     task = api("GET", f"/api/task/{sub['task_id']}")
     print(json.dumps({k: sub[k] for k in ("id", "task_id", "agent", "branch", "commit_sha", "matched", "percent",
                                           "notes", "state", "review_notes")}, indent=1))
@@ -120,6 +170,7 @@ def cmd_accept(args):
         sys.exit("run this from a clean main checkout")
     if not sub["matched"] and "--allow-partial" not in args:
         sys.exit("submission doesn't match; pass --allow-partial to accept a same-behaviour partial anyway")
+    sub["commit_sha"] = ensure_commit(sub)
     before = sh("git rev-parse HEAD").strip()
     try:
         sh(f"git -c user.name=GlitcherOG -c user.email=54088472+GlitcherOG@users.noreply.github.com "
