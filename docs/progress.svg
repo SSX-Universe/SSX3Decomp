@@ -18,7 +18,7 @@
   <rect x="24" y="94" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="94" width="9.4" height="18" rx="4" class="done"/>
   <rect x="33.4" y="94" width="1.1" height="18" class="partial"/>
-  <text x="24" y="130" class="detail">52,904 of 3,320,236 bytes of code matched</text>
+  <text x="24" y="130" class="detail">52,904 of 3,320,616 bytes of code matched</text>
   <text x="24" y="158" class="label">Functions</text>
   <text x="616" y="158" class="pct" text-anchor="end">5.98%</text>
   <rect x="24" y="168" width="592" height="18" rx="4" class="track"/>

@@ -44,3 +44,37 @@ INCLUDE_ASM("be/beintstat", func_00148950);
 
 INCLUDE_ASM("be/beintstat", setStatLevel__16cBEStatInterfaceii);
 
+INCLUDE_ASM("be/beintstat", func_00148B50);
+
+INCLUDE_ASM("be/beintstat", func_00148B78);
+
+INCLUDE_ASM("be/beintstat", func_00148BA0);
+
+INCLUDE_ASM("be/beintstat", func_00148BC8);
+
+INCLUDE_ASM("be/beintstat", func_00148BF0);
+
+INCLUDE_ASM("be/beintstat", func_00148C18);
+
+INCLUDE_ASM("be/beintstat", func_00148C40);
+
+INCLUDE_ASM("be/beintstat", func_00148C68);
+
+INCLUDE_ASM("be/beintstat", func_00148C90);
+
+INCLUDE_ASM("be/beintstat", func_00148CB8);
+
+INCLUDE_ASM("be/beintstat", func_00148CE0);
+
+INCLUDE_ASM("be/beintstat", func_00148D08);
+
+INCLUDE_ASM("be/beintstat", func_00148D30);
+
+INCLUDE_ASM("be/beintstat", func_00148D58);
+
+INCLUDE_ASM("be/beintstat", func_00148D80);
+
+INCLUDE_ASM("be/beintstat", func_00148E68);
+
+INCLUDE_ASM("be/beintstat", cBEStatInterface_getCollisionAttrib);
+

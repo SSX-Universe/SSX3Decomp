@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("luno/lunotable", func_00224C00);
+
 INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno9cLunoFuncP14cBxReplayFramePCc);
 
 INCLUDE_ASM("luno/lunotable", _$_Q24luno14cLunoTableData);

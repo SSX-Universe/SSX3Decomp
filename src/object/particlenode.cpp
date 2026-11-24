@@ -36,3 +36,17 @@ INCLUDE_ASM("object/particlenode", __14cMultiParticleP14cBxReplayFrame);
 
 INCLUDE_ASM("object/particlenode", _$_14cMultiParticle);
 
+INCLUDE_ASM("object/particlenode", setupMultiParticle__14cMultiParticle);
+
+INCLUDE_ASM("object/particlenode", func_00358120);
+
+INCLUDE_ASM("object/particlenode", func_00358140);
+
+INCLUDE_ASM("object/particlenode", func_003581B8);
+
+INCLUDE_ASM("object/particlenode", func_003581F0);
+
+INCLUDE_ASM("object/particlenode", func_00358260);
+
+INCLUDE_ASM("object/particlenode", func_00358380);
+

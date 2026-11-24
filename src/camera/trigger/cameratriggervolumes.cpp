@@ -18,3 +18,5 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_cCTVolumeEllipse);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_cCTVolumeBox);
 
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001731C0);
+

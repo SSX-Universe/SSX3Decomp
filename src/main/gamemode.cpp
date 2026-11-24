@@ -108,3 +108,9 @@ INCLUDE_RODATA("main/gamemode", D_0047CF38);
 
 INCLUDE_RODATA("main/gamemode", D_0047CFA0);
 
+INCLUDE_ASM("main/gamemode", func_00238348);
+
+INCLUDE_ASM("main/gamemode", func_00238358);
+
+INCLUDE_ASM("main/gamemode", riderCheckpointHit__12cGameModeManii);
+

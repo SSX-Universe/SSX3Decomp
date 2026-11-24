@@ -1,5 +1,13 @@
 #include "common.h"
 
+INCLUDE_ASM("be/beintecon", cBEEconInterface_getThis);
+
+INCLUDE_ASM("be/beintecon", func_00150928);
+
+INCLUDE_ASM("be/beintecon", func_00150960);
+
+INCLUDE_ASM("be/beintecon", cBEEconInterface_getTotalMoneyEarned);
+
 INCLUDE_ASM("be/beintecon", getTotalMoneyEarned__C16cBEEconInterfacei);
 
 INCLUDE_ASM("be/beintecon", func_00150A58);

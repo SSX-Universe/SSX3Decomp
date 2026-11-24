@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("fe/ovstateautosave", func_00222218);
+
 INCLUDE_ASM("fe/ovstateautosave", func_00222280);
 
 INCLUDE_ASM("fe/ovstateautosave", func_002222A8__Fv);

@@ -1,5 +1,15 @@
 #include "common.h"
 
+INCLUDE_ASM("fe/festatenetconfig", func_001ADE88);
+
+INCLUDE_ASM("fe/festatenetconfig", func_001ADFB8);
+
+INCLUDE_ASM("fe/festatenetconfig", func_001ADFE8);
+
+INCLUDE_ASM("fe/festatenetconfig", func_001AE0E0);
+
+INCLUDE_ASM("fe/festatenetconfig", func_001AE100);
+
 INCLUDE_ASM("fe/festatenetconfig", func_001AE128);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001AE680);

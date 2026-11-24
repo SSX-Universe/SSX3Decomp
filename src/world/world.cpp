@@ -58,3 +58,17 @@ INCLUDE_RODATA("world/world", D_00494D68);
 
 INCLUDE_RODATA("world/world", D_00494D78);
 
+INCLUDE_ASM("world/world", func_003A6C68);
+
+INCLUDE_ASM("world/world", func_003A6C98);
+
+INCLUDE_ASM("world/world", func_003A6CC8);
+
+INCLUDE_ASM("world/world", func_003A6CD8);
+
+INCLUDE_ASM("world/world", func_003A6CE8);
+
+INCLUDE_ASM("world/world", func_003A6D00);
+
+INCLUDE_ASM("world/world", getWScriptScript__6cWorldRC11tResourceID);
+

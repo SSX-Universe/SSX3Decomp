@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_ASM("fe/ovstates", func_0020A1A8);
+
 INCLUDE_ASM("fe/ovstates", onCreateScreen__8cOVState);
 
 INCLUDE_ASM("fe/ovstates", onDestroyScreen__8cOVState);

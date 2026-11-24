@@ -1,6 +1,10 @@
 #include "common.h"
 #include "ui/uianimation.h"
 
+INCLUDE_ASM("ui/uianimation", func_003971C8);
+
+INCLUDE_ASM("ui/uianimation", func_00397278);
+
 INCLUDE_ASM("ui/uianimation", setAnimChanData__19cUIAnimationChannelP14tUIAnimChannel);
 #ifdef SKIP_ASM
 void cUIAnimationChannel::setAnimChanData(tUIAnimChannel* pAnimChan)
@@ -20,4 +24,8 @@ INCLUDE_ASM("ui/uianimation", func_00397458);
 INCLUDE_ASM("ui/uianimation", start__12cUIAnimationUcUs);
 
 INCLUDE_RODATA("ui/uianimation", D_00493D60);
+
+INCLUDE_ASM("ui/uianimation", updateFrame__12cUIAnimationUc);
+
+INCLUDE_ASM("ui/uianimation", updateThing__12cUIAnimationP8cUIThingUcUs);
 
