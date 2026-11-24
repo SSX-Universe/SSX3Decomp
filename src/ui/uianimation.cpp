@@ -1,6 +1,13 @@
 #include "common.h"
+#include "ui/uianimation.h"
 
 INCLUDE_ASM("ui/uianimation", setAnimChanData__19cUIAnimationChannelP14tUIAnimChannel);
+#ifdef SKIP_ASM
+void cUIAnimationChannel::setAnimChanData(tUIAnimChannel* pAnimChan)
+{
+    mpAnimChan = pAnimChan;
+}
+#endif
 
 INCLUDE_ASM("ui/uianimation", cUIAnimation_cUIAnimation);
 

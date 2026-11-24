@@ -13,4 +13,13 @@ public:
     void updateFrame(unsigned char playback);
 };
 
+class tUIAnimChannel;
+
+class cUIAnimationChannel {
+public:
+    /* 0x000 */ tUIAnimChannel* mpAnimChan;
+    
+    void setAnimChanData(tUIAnimChannel* pAnimChan);
+};
+
 #endif /* UI_UIANIMATION_H */
