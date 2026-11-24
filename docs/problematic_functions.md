@@ -34,6 +34,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | main/memcard | `OnHighlightNextDevice__17cMCOverlayManager` | 97.44% | equivalent | The `mMaxDevices == -1` early return: retail branches to the shared epilogue, ours restores s0 in the delay slot. Tried for(;;)/while(true), operand order of the final compare |
 | main/memcard | `OnHighlightPrevDevice__17cMCOverlayManager` | 93.59% | equivalent | Loop entry: retail jumps into the loop with `s2 = 1` set in the branch delay slot; ours sets s2 before. Same attempts as OnHighlightNextDevice |
 | be/beintplayer | `getPlayerName__C21cBENewPlayerInterfacei` | 94.05% | equivalent | Same `getFELocale()->getStringByHash()` register pattern as cMCOverlayManager::GetTitleString. Also tried declaring getStringByHash as a cFELocale override (no change) |
+| fe/fememcard | `checkNextAvailableDevice__10cFEMemCardP17cMCOverlayManagerib` | 68.07% | equivalent | Retail: step = movn(1, -1, previous), then the -1/1 results in branch delay slots. Tried (6): step as ternary/variable/if, combined or separate range tests, a result variable, a ternary return |
 
 <!--
 Template for the details section of an entry:

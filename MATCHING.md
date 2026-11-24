@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 995 | 6.59% |
-| Partial | 29 | 0.19% |
-| Not started | 14,068 | 93.21% |
+| Matching | 996 | 6.60% |
+| Partial | 30 | 0.20% |
+| Not started | 14,066 | 93.20% |
 | **Total** | **15,092** | |
 
-Code matched: 63,400 of 3,320,780 bytes (1.91%).
+Code matched: 63,496 of 3,320,780 bytes (1.91%).
 
 ## Per-file summary
 
@@ -37,10 +37,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
 | `object/rollermodifier` | 11 | 0 | 1 | 12 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
+| `fe/fememcard` | 8 | 1 | 57 | 66 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
 | `ai/ai` | 7 | 0 | 53 | 60 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
-| `fe/fememcard` | 7 | 0 | 59 | 66 |
 | `path/pathsys` | 6 | 0 | 25 | 31 |
 | `ui/uitext` | 6 | 0 | 9 | 15 |
 | `ui/uithing` | 5 | 1 | 12 | 18 |
@@ -5602,7 +5602,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fememcard`
 
-7 matching, 0 partial, 59 not started (66 total)
+8 matching, 1 partial, 57 not started (66 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5612,7 +5612,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001D93C8()` | Matching | 100.00% | 8 |
 | `func_001D93D0()` | Matching | 100.00% | 8 |
 | `func_001D9878()` | Matching | 100.00% | 8 |
+| `cFEMemCard::SetLoadPressed(bool)` | Matching | 95.79% | 96 |
 | `cFEMemCard::exitSave` | Matching | 83.33% | 24 |
+| `cFEMemCard::checkNextAvailableDevice(cMCOverlayManager *, int, bool)` | Partial | 68.07% | 56 |
 
 ### `fe/fepopup`
 

@@ -1,4 +1,6 @@
 #include "common.h"
+#include "main/ssxapp.h"
+#include "main/memcard.h"
 #include "fe/fememcard.h"
 
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei12tOVStateEnum);
@@ -141,6 +143,21 @@ INCLUDE_ASM("fe/fememcard", func_001D8DE0);
 INCLUDE_ASM("fe/fememcard", func_001D9258);
 
 INCLUDE_ASM("fe/fememcard", SetLoadPressed__10cFEMemCardb);
+#ifdef SKIP_ASM
+void cFEMemCard::SetLoadPressed(bool pressed)
+{
+    mIsLoadPressed = pressed;
+    if (pressed)
+    {
+        cMCOverlayManager* manager = D_004A28A8->getMCManager();
+        manager->mpMemCard->GetTitleString(manager->mFileCursor, mTitleString);
+    }
+    else
+    {
+        mTitleString[0] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", func_001D9368);
 
@@ -173,6 +190,21 @@ INCLUDE_ASM("fe/fememcard", func_001D93E8);
 INCLUDE_ASM("fe/fememcard", cFEMemCard_triggerDisplayState);
 
 INCLUDE_ASM("fe/fememcard", checkNextAvailableDevice__10cFEMemCardP17cMCOverlayManagerib);
+#ifdef SKIP_ASM
+// 68.07%: retail builds the step with movn and sets the return value in the branch delay slots; see
+// docs/problematic_functions.md.
+// 1 if there is a device after (or before, when previous is set) the given one, -1 if not.
+int cFEMemCard::checkNextAvailableDevice(cMCOverlayManager* manager, int device, bool previous)
+{
+    int step = previous ? -1 : 1;
+    device += step;
+    if (device < 0 || device > manager->mMaxDevices - 1)
+    {
+        return -1;
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", func_001D9818);
 
