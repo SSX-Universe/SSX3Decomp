@@ -250,6 +250,95 @@ void cMCOverlayManager::UpdateCheckCardsWait()
 #endif
 
 INCLUDE_ASM("main/memcard", UpdateCheckCards__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// 94.48%: same device-state register pattern as UpdateLoad; see docs/problematic_functions.md.
+void cMCOverlayManager::UpdateCheckCards()
+{
+    if (mpMemCard->IsBusy())
+    {
+        return;
+    }
+
+    bool inOperation = isInSaveOperation() || isInDeleteOperation() || isInLoadOperation();
+    if (mShowCardChangeNotify && mCardChanged && inOperation)
+    {
+        SetState(kMCOverlay_CardChanged);
+        return;
+    }
+
+    int lastState = mCurrDeviceStateLast;
+    if (updateDeviceStateMonitor())
+    {
+        int state = mCurrDeviceStateLast;
+        if (mPollForNoCard || inOperation)
+        {
+            if (state & 8)
+            {
+                TriggerPollNoCardError();
+                return;
+            }
+        }
+        if (!(state & 8))
+        {
+            if (state & 1)
+            {
+                SetState(kMCOverlay_CardInvalid);
+                return;
+            }
+            if (mPollForUnformatted && (state & 0x10))
+            {
+                SetState(kMCOverlay_InitFormatConfirm);
+                return;
+            }
+        }
+        if ((!(state & 8) && (lastState & 8)) || (state == 0 && (lastState & ~4)))
+        {
+            InitiateFileCheck();
+            return;
+        }
+    }
+
+    if (!inOperation)
+    {
+        if (mCardChanged)
+        {
+            mCardChanged = false;
+            RecheckCard();
+            return;
+        }
+        if (mCurrDeviceStateLast & 8)
+        {
+            SetState(kMCOverlay_InitCardsCheck);
+            return;
+        }
+    }
+
+    if (mSave)
+    {
+        if (!mpMemCard->IsFormatted() || !mpMemCard->IsEncodingCorrect() || mpMemCard->IsDamaged() ||
+            mpMemCard->IsWrongDevice())
+        {
+            SetState(kMCOverlay_Save);
+        }
+        else
+        {
+            SetState(kMCOverlay_ReadingCard);
+        }
+    }
+    else
+    {
+        if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged() &&
+            !mpMemCard->IsWrongDevice())
+        {
+            SetState(kMCOverlay_ReadingCard);
+        }
+        else
+        {
+            SetState(kMCOverlay_Load);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", UpdateNoCardsError__17cMCOverlayManager);
 #ifdef SKIP_ASM

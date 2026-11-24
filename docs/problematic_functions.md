@@ -28,6 +28,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | util/menu | `preRender__17cRGBTitleMenuItem` | 93.06% | equivalent | `fMax` operand registers swapped (retail puts the constant 29.0 in the lower register); see "fMax register order" below |
 | main/memcard | `managerDeviceSelectUpdate__17cMCOverlayManager` | 92.93% | equivalent | The "not initialising" test: retail compares the state with `xori`/`beqz` per value, ours with `li`/`beq` |
 | main/memcard | `UpdateLoad__17cMCOverlayManager` | 96.74% | equivalent | Retail reads mCurrDeviceStateLast into v0 then copies it to v1, and tests the Load state with `xori`; ours loads into v1 and uses `li`/`beq` |
+| main/memcard | `UpdateCheckCards__17cMCOverlayManager` | 94.48% | equivalent | Same device-state register pattern as UpdateLoad, plus block order in the bit tests |
 
 <!--
 Template for the details section of an entry:
@@ -156,6 +157,8 @@ retail does `xori v0, state, N; beqz v0` per value, ours `li v0, N; beq state, v
 Behaves the same (all branches, calls and states checked against the asm). Remaining differences: the two
 reads of mCurrDeviceStateLast (retail `lw v0; daddu v1, v0`), which register holds callbackLoadReady, and
 the `mState == Load` test (`xori`/`bnezl` in retail). Same family as managerDeviceSelectUpdate.
+UpdateCheckCards (94.48%) has the same mCurrDeviceStateLast pattern; its final IsFormatted/... block
+matched best with the save branch written as `if (bad)` and the load branch as `if (ok)`.
 - **Tried (3):** GetState() in the Load test (no change); the test through a local bool and unsigned state
   copies (both much worse).
 

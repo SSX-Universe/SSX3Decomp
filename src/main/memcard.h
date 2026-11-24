@@ -131,15 +131,15 @@ public:
     virtual void ClearCardChanged();
     virtual bool IsInvalid();
     virtual bool IsInvalid(int);
-    virtual bool IsDamaged();
     virtual bool IsDamaged(int);
+    virtual bool IsDamaged();
     virtual bool IsAvailable(int device);
     virtual bool IsAvailable();
     virtual bool IsActionable();
     virtual bool IsFormatted();
     virtual bool IsFormatted(int);
-    virtual bool IsEncodingCorrect();
     virtual bool IsEncodingCorrect(int);
+    virtual bool IsEncodingCorrect();
     virtual bool IsWrongDevice();
     virtual bool IsWrongDevice(int);
     virtual bool IsRemovable();
@@ -175,6 +175,7 @@ public:
     bool updateDeviceStateMonitor();
     void TriggerPollNoCardError();
     void UpdateLoad();
+    void UpdateCheckCards();
     void GatherDeviceInfo();
     void GatherDeviceInfo(int device);
     void update();
