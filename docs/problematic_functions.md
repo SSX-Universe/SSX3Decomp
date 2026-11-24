@@ -78,13 +78,6 @@ Template for the details section of an entry:
 - **Ideas:** a shared inline helper that parses the number (both functions use the same code); the
   original `isDigit` may take an `int`.
 
-## input/inputparse: error__15cInputMapParserPCce
-
-- **Not started:** the body is `sprintf(text, "%s(%d): ", FileName, LineNumber); vsprintf(text + n, format,
-  args); ErrorFlag = true;` with `char text[1024]`. Retail saves the variadic registers (a2..t3, f12..f18)
-  and passes the address of the saved a2 to `vsprintf`. A `stdarg.h` built on `__builtin_next_arg` passes
-  a different address, so it isn't equivalent. This needs the real EE GCC `va-mips.h` (EABI) definitions.
-
 ## input/inputparse: parseSum__15cInputMapParser
 
 - **Best:** 97.33%. Behaves the same.
