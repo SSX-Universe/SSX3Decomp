@@ -118,6 +118,21 @@ void cRiderMetrix::setInitialPointsTotal(int total)
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", reset__12cRiderMetrix);
+#ifdef SKIP_ASM
+void cRiderMetrix::reset()
+{
+    resetTotals();
+    resetHUDfx();
+    MEM_fill(TrickHistory, 0, sizeof(TrickHistory));
+    TrickHistoryPtr = 0;
+    resetCurTrick();
+    resetComboChain();
+    CurAvgSpeedCPS = 0.0f;
+    ComboResetDelay = -1.0f;
+    MEM_fill(ActiveFXListCache, 0, sizeof(ActiveFXListCache));
+    IsActiveFXListCacheInvalid = true;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", resetTotals__12cRiderMetrix);
 #ifdef SKIP_ASM

@@ -100,7 +100,8 @@ public:
     /* 0x09C */ int NumCombos;
     /* 0x0A0 */ int ComboPoints;
     /* 0x0A4 */ float ComboResetDelay;
-    /* 0x0A8 */ char Unknown0A8[0x54];
+    /* 0x0A8 */ char TrickHistory[0x50]; // tTrickNameDef[10]: 8 bytes each on PS2 (0xC in the PSP build)
+    /* 0x0F8 */ int TrickHistoryPtr;
     /* 0x0FC */ tRiderStats Totals;
     /* 0x1A8 */ float CurAvgSpeedCPS;
 };
@@ -117,6 +118,7 @@ public:
     int allocHUDfx(eHUDFXID id);
     int addHUDfx(eHUDFXID id, const char* text, float decay, int data);
     int addHUDfx(eHUDFXID id, int value, float decay, int data);
+    void resetCurTrick();
     void resetComboChain();
     void cancelComboChainReset();
     void delayComboChainReset(float delay);

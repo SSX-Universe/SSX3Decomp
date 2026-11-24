@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 999 | 6.62% |
+| Matching | 1,000 | 6.63% |
 | Partial | 30 | 0.20% |
-| Not started | 14,063 | 93.18% |
+| Not started | 14,062 | 93.18% |
 | **Total** | **15,092** | |
 
-Code matched: 63,800 of 3,320,780 bytes (1.92%).
+Code matched: 63,920 of 3,320,780 bytes (1.92%).
 
 ## Per-file summary
 
@@ -30,7 +30,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
-| `ai/ridermetrix` | 15 | 0 | 50 | 65 |
+| `ai/ridermetrix` | 16 | 0 | 49 | 65 |
 | `be/beintnewrace` | 14 | 0 | 16 | 30 |
 | `ui/uistate` | 14 | 0 | 5 | 19 |
 | `be/beintplayer` | 12 | 1 | 43 | 56 |
@@ -5198,13 +5198,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridermetrix`
 
-15 matching, 0 partial, 50 not started (65 total)
+16 matching, 0 partial, 49 not started (65 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cHUDFX::set(eHUDFXID, char const *, float, int)` | Matching | 100.00% | 96 |
 | `cRiderMetrix::~cRiderMetrix(void)` | Matching | 100.00% | 80 |
 | `cRiderMetrix::resetHUDfx` | Matching | 100.00% | 72 |
+| `cRiderMetrix::reset` | Matching | 100.00% | 120 |
 | `cRiderMetrix::resetTotals` | Matching | 100.00% | 64 |
 | `cRiderMetrix::cancelComboChainReset` | Matching | 100.00% | 16 |
 | `cRiderMetrix::delayComboChainReset(float)` | Matching | 100.00% | 16 |
