@@ -1,5 +1,6 @@
 #include "common.h"
 #include "main/memcard.h"
+#include "realmem.h"
 #include "util/bxustr.h"
 
 INCLUDE_ASM("main/memcard", getManager__17cMCOverlayManager);
@@ -1496,6 +1497,37 @@ void cMCOverlayManager::RecheckCard()
 #endif
 
 INCLUDE_ASM("main/memcard", GatherDeviceInfo__17cMCOverlayManageri);
+#ifdef SKIP_ASM
+void cMCOverlayManager::GatherDeviceInfo(int device)
+{
+    mDevices[device].bValid = true;
+    mDevices[device].bFormatted = true;
+    mDevices[device].bCorrectEncoding = true;
+    mDevices[device].bPluggedIn = true;
+    MEM_fill(mDevices[device].szName, 0, sizeof(mDevices[device].szName));
+
+    if (mpMemCard->IsInvalid(device) || mpMemCard->IsDamaged(device) || mpMemCard->IsWrongDevice(device))
+    {
+        mDevices[device].bValid = false;
+        return;
+    }
+    if (!mpMemCard->IsFormatted(device))
+    {
+        mDevices[device].bFormatted = false;
+        return;
+    }
+    if (!mpMemCard->IsEncodingCorrect(device))
+    {
+        mDevices[device].bCorrectEncoding = false;
+        return;
+    }
+    if (device == mCurrCheckDevice)
+    {
+        mDevices[mCurrCheckDevice].iFreeSpace = mpMemCard->GetFreeSpace();
+    }
+    mpMemCard->GetDeviceName(device, mDevices[device].szName, 100);
+}
+#endif
 
 INCLUDE_ASM("main/memcard", __17cMCOverlayManager);
 

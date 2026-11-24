@@ -63,6 +63,17 @@ enum tMCOverlayManagerState {
     kMCOverlay_CardChanged = 56,
 };
 
+// A memory card device's status. Size 0xE0 (bool is 4 bytes on PS2; 0xD4 in the PSP build).
+struct sdevice {
+    /* 0x00 */ bool bValid;
+    /* 0x04 */ bool bFormatted;
+    /* 0x08 */ bool bCorrectEncoding;
+    /* 0x0C */ bool bPluggedIn;
+    /* 0x10 */ int iFreeSpace;
+    /* 0x14 */ int iTotalSpace;
+    /* 0x18 */ unsigned short szName[100];
+};
+
 enum tMCFileType {
     kMCFileType_Replay = 0,
     kMCFileType_Profile = 1,
@@ -129,19 +140,19 @@ public:
     virtual void SetTitleString();
     virtual void SetTitleString(int);
     virtual void ClearCardChanged();
+    virtual bool IsInvalid(int device);
     virtual bool IsInvalid();
-    virtual bool IsInvalid(int);
-    virtual bool IsDamaged(int);
+    virtual bool IsDamaged(int device);
     virtual bool IsDamaged();
     virtual bool IsAvailable(int device);
     virtual bool IsAvailable();
     virtual bool IsActionable();
     virtual bool IsFormatted();
-    virtual bool IsFormatted(int);
-    virtual bool IsEncodingCorrect(int);
+    virtual bool IsFormatted(int device);
+    virtual bool IsEncodingCorrect(int device);
     virtual bool IsEncodingCorrect();
     virtual bool IsWrongDevice();
-    virtual bool IsWrongDevice(int);
+    virtual bool IsWrongDevice(int device);
     virtual bool IsRemovable();
     virtual bool IsRemovable(int);
     virtual bool CardChanged();
@@ -151,7 +162,7 @@ public:
     virtual bool HasFileName(int slot);
     virtual int GetMaxFiles();
     virtual int GetMaxDevices();
-    virtual void GetDeviceName();
+    virtual void GetDeviceName(int device, unsigned short* name, int size);
     virtual void GetDeviceNameRaw();
     virtual bool HasCustomDeviceName();
     virtual bool DidErrorOccur();
@@ -319,7 +330,9 @@ public:
     /* 0x234 */ unsigned short mActiveTitleString[32]; // PSP 0x188
     /* 0x274 */ char Unknown274[0xC4];
     /* 0x338 */ bool mCheckCard; // PSP 0x248
-    /* 0x33C */ char Unknown33C[0xE8];
+    /* 0x33C */ int mCheckDeviceTicks;
+    /* 0x340 */ bool mCheckAllowed;
+    /* 0x344 */ sdevice mDevices[1];
     /* 0x424 */ int mMaxDevices; // PSP 0x328
     /* 0x428 */ int mSelectedDevice; // PSP 0x32C
     /* 0x42C */ int mCurrCheckDevice;

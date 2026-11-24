@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 981 | 6.50% |
+| Matching | 982 | 6.51% |
 | Partial | 24 | 0.16% |
-| Not started | 14,087 | 93.34% |
+| Not started | 14,086 | 93.33% |
 | **Total** | **15,092** | |
 
-Code matched: 61,936 of 3,320,616 bytes (1.87%).
+Code matched: 62,384 of 3,320,616 bytes (1.88%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 136 | 7 | 30 | 173 |
-| `main/memcard` | 67 | 3 | 50 | 120 |
+| `main/memcard` | 68 | 3 | 49 | 120 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
@@ -5979,7 +5979,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-67 matching, 3 partial, 50 not started (120 total)
+68 matching, 3 partial, 49 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6017,6 +6017,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::UpdateInitDeleteConfirm` | Matching | 100.00% | 208 |
 | `cMCOverlayManager::RetryCardOp` | Matching | 99.98% | 192 |
 | `cMCOverlayManager::ManagerGainState` | Matching | 99.94% | 64 |
+| `cMCOverlayManager::GatherDeviceInfo(int)` | Matching | 99.11% | 448 |
 | `cMCOverlayManager::getFileName(tMCFileType, unsigned short *, int)` | Matching | 99.06% | 128 |
 | `cMCOverlayManager::UpdateLoadProgress` | Matching | 99.04% | 416 |
 | `cMCOverlayManager::UpdateSaveProgress` | Matching | 98.61% | 288 |
