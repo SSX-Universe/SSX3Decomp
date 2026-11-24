@@ -985,6 +985,8 @@ unload__18cWScriptCacheEntry = 0x003ACC90; //type:func
 updateThing__12cUIAnimationP8cUIThingUcUs = 0x003975E0; //type:func
 updateFrame__12cUIAnimationUc = 0x003974B0; //type:func
 
+processRiderStats__17cBEScoreInterfaceiPC10tRiderStats = 0x00154A58; //type:func
+
 // Spreadsheet Auto Generation
 
 cMemMan_alloc = 0x00317D70; //type:func
@@ -1015,10 +1017,10 @@ cHandplantMotion_gainFocus = 0x00138B48; //type:func
 setAIState__3cAI8tAIState = 0x00113B10; //type:func
 cAI_cAI = 0x001286A0; //type:func
 cAI_loadAnims = 0x0012B280; //type:func
-cAI_initComputerRiders = 0x00129E20; //type:func
-cAI_initComputerActors = 0x00129FF8; //type:func
+initComputerRiders__3cAI = 0x00129E20; //type:func
+initComputerActors__3cAI = 0x00129FF8; //type:func
 cAI_forceAIState = 0x00113B48; //type:func
-cAI_initMissionRiders = 0x00129C00; //type:func
+initMissionRiders__3cAI = 0x00129C00; //type:func
 cAirPredictor_reset = 0x00113198; //type:func
 cAirPredictor_initLaunch = 0x00113618; //type:func
 cBE_getBE = 0x0014DC80; //type:func

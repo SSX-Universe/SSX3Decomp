@@ -2,6 +2,7 @@
 #define AI_AI_H
 
 #include "common.h"
+#include "be/be.h"
 
 // The AI manager. Only the members used by decompiled code are declared.
 class cFocusMan {
@@ -15,6 +16,8 @@ public:
 };
 
 class cAIStateHandler;
+class cRider;
+class cMissionRider;
 
 // From the PSP debug build's DWARF.
 enum tAIState {
@@ -29,11 +32,33 @@ public:
     void restart(tAIState mode);
     void setAIState(tAIState state);
     void commonInit(bool shouldInitHuman);
+    void initAIRiders();
+    void initComputerRiders();
+    void initMissionRiders();
+    void reinitMissionRiders();
+    void purgeMissionRiders();
+    void loadRiders();
+    void updateOverlapList();
+    void setPodiumActorList(eBECharacters* list);
 
     /* 0x00 */ tAIState CurrentAIState; // cAIState base
     /* 0x04 */ char Unknown4[0x4];
     /* 0x08 */ int AITick;
-    /* 0x0C */ char UnknownC[0x88];
+    /* 0x0C */ char UnknownC[0x14];
+    /* 0x20 */ eBECharacters PodiumActorList[2]; // PS2 only
+    // The PS2 build has 3 more pointers than the PSP build between 0x28 and 0x70 (PSP: Riders[4],
+    // Players[4], Computers[3], Actors[3], MissionRiders[1]); how they divide up is unconfirmed.
+    /* 0x28 */ cRider* Riders[4];
+    /* 0x38 */ char Unknown38[0x38];
+    /* 0x70 */ cMissionRider* MissionRiders[1];
+    /* 0x74 */ int RaceRankType;
+    /* 0x78 */ int NumberOfRidersAllocated;
+    /* 0x7C */ int NumberOfPlayersAllocated;
+    /* 0x80 */ int NumberOfComputersAllocated;
+    /* 0x84 */ int NumberOfActorsAllocated;
+    /* 0x88 */ int NumberOfMissionRidersLoaded;
+    /* 0x8C */ bool ComputerActorsActive;
+    /* 0x90 */ bool MissionRidersActive;
     /* 0x94 */ int NumberOfActorsRequired;
     /* 0x98 */ cAIStateHandler* CurrentAIStateHandler;
     /* 0x9C */ char Unknown9C[0x8];

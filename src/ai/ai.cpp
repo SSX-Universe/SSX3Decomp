@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/ai.h"
+#include "ai/rider.h"
 
 INCLUDE_ASM("ai/ai", cAI_cAI);
 
@@ -8,6 +9,17 @@ INCLUDE_ASM("ai/ai", _$_3cAI);
 INCLUDE_ASM("ai/ai", init__3cAI);
 
 INCLUDE_ASM("ai/ai", initAIRiders__3cAI);
+#ifdef SKIP_ASM
+void cAI::initAIRiders()
+{
+    NumberOfActorsRequired = 0;
+    if (NumberOfMissionRidersLoaded > 0)
+    {
+        purgeMissionRiders();
+    }
+    initComputerRiders();
+}
+#endif
 
 INCLUDE_ASM("ai/ai", initAIActors__3cAIi);
 
@@ -18,6 +30,13 @@ INCLUDE_ASM("ai/ai", func_00128A10);
 INCLUDE_ASM("ai/ai", func_00128A48);
 
 INCLUDE_ASM("ai/ai", reinitMissionRiders__3cAI);
+#ifdef SKIP_ASM
+void cAI::reinitMissionRiders()
+{
+    initMissionRiders();
+    commonInit(false);
+}
+#endif
 
 INCLUDE_ASM("ai/ai", update__3cAI);
 
@@ -26,6 +45,21 @@ INCLUDE_ASM("ai/ai", func_00129160);
 INCLUDE_ASM("ai/ai", render__3cAI);
 
 INCLUDE_ASM("ai/ai", loadRiders__3cAI);
+#ifdef SKIP_ASM
+// Loads one rider per call, so the loading is spread over several frames.
+void cAI::loadRiders()
+{
+    for (int i = 0; i < NumberOfRidersAllocated; i++)
+    {
+        if (Riders[i]->isLoaded())
+        {
+            continue;
+        }
+        Riders[i]->loadRider();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", restart__3cAI8tAIState);
 #ifdef SKIP_ASM
@@ -46,11 +80,11 @@ INCLUDE_ASM("ai/ai", func_001298C8);
 
 INCLUDE_ASM("ai/ai", cAI_InitPlayers);
 
-INCLUDE_ASM("ai/ai", cAI_initMissionRiders);
+INCLUDE_ASM("ai/ai", initMissionRiders__3cAI);
 
-INCLUDE_ASM("ai/ai", cAI_initComputerRiders);
+INCLUDE_ASM("ai/ai", initComputerRiders__3cAI);
 
-INCLUDE_ASM("ai/ai", cAI_initComputerActors);
+INCLUDE_ASM("ai/ai", initComputerActors__3cAI);
 
 INCLUDE_ASM("ai/ai", func_0012A180);
 
@@ -124,12 +158,30 @@ INCLUDE_ASM("ai/ai", applyPlayerRulesCustom__3cAIP7cPlayeri);
 INCLUDE_ASM("ai/ai", applyComputerRulesCustom__3cAIP9cComputer);
 
 INCLUDE_ASM("ai/ai", updateOverlapList__3cAI);
+#ifdef SKIP_ASM
+void cAI::updateOverlapList()
+{
+    for (int i = 0; i < NumberOfRidersAllocated; i++)
+    {
+        Riders[i]->updateOverlapList();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", writeToReplayFrame__3cAIP15cReplayFramePtr);
 
 INCLUDE_ASM("ai/ai", cAI_readFromReplayFrame);
 
 INCLUDE_ASM("ai/ai", setPodiumActorList__3cAIP13eBECharacters);
+#ifdef SKIP_ASM
+void cAI::setPodiumActorList(eBECharacters* list)
+{
+    for (int i = 0; i < 2; i++)
+    {
+        PodiumActorList[i] = list[i];
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_0012BAF0);
 

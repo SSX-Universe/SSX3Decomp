@@ -12,6 +12,8 @@ public:
     cAnimModel* getAnimModel() { return AnimModel; }
     t4Vector getHipPosition() const;
     bool isLoaded();
+    void loadRider();
+    void updateOverlapList();
 
     /* 0x000 */ char Unknown000[0x780];
     /* 0x780 */ cAnimModel* AnimModel;

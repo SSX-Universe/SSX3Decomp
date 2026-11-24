@@ -3,6 +3,11 @@
 
 #include "common.h"
 
+// The playable characters. The PSP build's list is SSX On Tour's own riders, so the PS2 values are
+// not known yet.
+enum eBECharacters {
+};
+
 enum eBEMedalID {
     kMEDAL_NONE = -1,
     kMEDAL_GOLD = 0,
