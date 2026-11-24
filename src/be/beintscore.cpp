@@ -46,3 +46,9 @@ INCLUDE_ASM("be/beintscore", readFromReplayFrame__17cBEScoreInterfaceP15cReplayF
 void cBEScoreInterface::readFromReplayFrame(cReplayFramePtr *) {}
 #endif
 
+INCLUDE_ASM("be/beintscore", func_00155390);
+
+INCLUDE_ASM("be/beintscore", func_00155420);
+
+INCLUDE_ASM("be/beintscore", func_001557E0);
+

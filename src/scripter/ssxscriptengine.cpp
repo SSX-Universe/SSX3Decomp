@@ -264,9 +264,9 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_0027B370);
 
 INCLUDE_ASM("scripter/ssxscriptengine", PurgeScriptBank__16cSSXScriptEnginei);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027B4B8);
+INCLUDE_ASM("scripter/ssxscriptengine", CancelAsyncLoadScriptBank__16cSSXScriptEngineii);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027B528);
+INCLUDE_ASM("scripter/ssxscriptengine", GetNextAvailableAsyncBankID__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetBankNumberByDataIdentifier__16cSSXScriptEngineii);
 
@@ -274,17 +274,17 @@ INCLUDE_ASM("scripter/ssxscriptengine", ProcessAsyncLoadScriptBankComplete__16cS
 
 INCLUDE_ASM("scripter/ssxscriptengine", ProcessAsyncLoadTrackTableComplete__16cSSXScriptEnginei);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027B750);
+INCLUDE_ASM("scripter/ssxscriptengine", FillOrientationFromStartPointInfo__16cSSXScriptEngineP6cRiderR8t4VectorRfN23);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027B948);
+INCLUDE_ASM("scripter/ssxscriptengine", FillOrientationFromRiderOrientationInfo__16cSSXScriptEngineP6cRiderR8t4VectorRfN23);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027BB08);
+INCLUDE_ASM("scripter/ssxscriptengine", FillOrientationFromObjectOrientationInfo__16cSSXScriptEngineiR8t4VectorRfN2312eBESectionIDP8t4Vector);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027BD78);
+INCLUDE_ASM("scripter/ssxscriptengine", AllocScriptSetupInfo__16cSSXScriptEngine);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027BD90);
+INCLUDE_ASM("scripter/ssxscriptengine", ReleaseScriptSetupInfo__16cSSXScriptEngineP19tSSXScriptSetupInfo);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027BDB8);
+INCLUDE_ASM("scripter/ssxscriptengine", BuildCharacterBitRoleArray__16cSSXScriptEnginePiiii);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsBankLoading__16cSSXScriptEnginei);
 

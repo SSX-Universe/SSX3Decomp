@@ -5,9 +5,9 @@ INCLUDE_ASM("camera/trigger/cameratriggerman", _$_17cCameraTriggerMan);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", init__17cCameraTriggerMan);
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C968);
+INCLUDE_ASM("camera/trigger/cameratriggerman", initOnRestart__17cCameraTriggerMan);
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", cCameraTriggerMan_cleanupOnExit);
+INCLUDE_ASM("camera/trigger/cameratriggerman", cleanupOnExit__17cCameraTriggerMan);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CA08__Fv);
 #ifdef SKIP_ASM
@@ -21,7 +21,7 @@ void func_0016CA10() {}
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CA18);
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", cCameraTriggerMan_purge);
+INCLUDE_ASM("camera/trigger/cameratriggerman", purge__17cCameraTriggerMan);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", cCameraTriggerMan_loadTriggers);
 
@@ -51,5 +51,5 @@ void func_0016CF40() {}
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CF48);
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", cCameraTriggerMan_setInGameTriggers);
+INCLUDE_ASM("camera/trigger/cameratriggerman", setInGameTriggers__17cCameraTriggerMan);
 

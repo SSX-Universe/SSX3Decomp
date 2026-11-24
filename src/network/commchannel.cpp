@@ -10,7 +10,7 @@ cCommChannel::cCommChannel()
 }
 #endif
 
-INCLUDE_ASM("network/commchannel", func_00255800);
+INCLUDE_ASM("network/commchannel", _$_12cCommChannel);
 
 INCLUDE_ASM("network/commchannel", channelOpen__12cCommChannel);
 #ifdef SKIP_ASM

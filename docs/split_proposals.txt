@@ -1,141 +1,11 @@
-# File placement plan (scripts/propose_splits.py): 185 of 6324 asm/_Unknown game functions placed
+# File placement plan (scripts/propose_splits.py): 102 of 6139 asm/_Unknown game functions placed
 # why: class = class name, constants = uses that file's constants, callers = only called from that
 # file, july17 = July 17 prototype alignment (--july17), between = lies between functions of that file
 
-gap between ai/motion/airmotion and ai/motion/groundmotion:
-    0x00139A18 func_00139A18__Fv                                            -  
-    0x00139A20 func_00139A20                                                -  
-    0x00139C88 func_00139C88                                                -  
-    0x0013A7B0 func_0013A7B0                                                -  
-    0x0013A8F8 func_0013A8F8                                                -  
-    0x0013A968 func_0013A968                                                -  
-    0x0013AA48 func_0013AA48                                                -  
-    0x0013ACB0 func_0013ACB0                                                -  
-    0x0013ACE8 func_0013ACE8                                                -  
-    0x0013AD20 gainFocus__16cRailslideMotion12eMotionState                  ai/motion/railslidemotion  class
-    0x0013ADC0 func_0013ADC0                                                -  
-    0x0013AF28 func_0013AF28                                                -  
-    0x0013BD80 func_0013BD80                                                -  
-    0x0013BFA8 func_0013BFA8                                                -  
-    0x0013C140 func_0013C140                                                -  
-    0x0013C5A0 func_0013C5A0                                                -  
-    0x0013C5E0 func_0013C5E0                                                -  
-    0x0013C618 func_0013C618                                                -  
-    0x0013C650 func_0013C650                                                -  
-
-gap between be/beintstat and be/belibrary:
-    0x00148B50 func_00148B50                                                be/beintstat  between
-    0x00148B78 func_00148B78                                                be/beintstat  between
-    0x00148BA0 func_00148BA0                                                be/beintstat  between
-    0x00148BC8 func_00148BC8                                                be/beintstat  between
-    0x00148BF0 func_00148BF0                                                be/beintstat  between
-    0x00148C18 func_00148C18                                                be/beintstat  between
-    0x00148C40 func_00148C40                                                be/beintstat  between
-    0x00148C68 func_00148C68                                                be/beintstat  between
-    0x00148C90 func_00148C90                                                be/beintstat  between
-    0x00148CB8 func_00148CB8                                                be/beintstat  between
-    0x00148CE0 func_00148CE0                                                be/beintstat  between
-    0x00148D08 func_00148D08                                                be/beintstat  between
-    0x00148D30 func_00148D30                                                be/beintstat  between
-    0x00148D58 func_00148D58                                                be/beintstat  between
-    0x00148D80 func_00148D80                                                be/beintstat  between
-    0x00148E68 func_00148E68                                                be/beintstat  between
-    0x00148F50 cBEStatInterface_getCollisionAttrib                          be/beintstat  class
-    0x00149038 func_00149038                                                -  
-    0x00149120 func_00149120                                                -  
-    0x00149208 func_00149208                                                -  
-    0x001492F0 func_001492F0                                                -  
-    0x001493D8 func_001493D8                                                -  
-    0x001494C0 func_001494C0                                                -  
-    0x001495A8 func_001495A8                                                -  
-    0x00149690 func_00149690                                                -  
-    0x00149778 func_00149778                                                -  
-
-gap between be/be and be/beintnetwork:
-    0x0014E050 func_0014E050                                                -  
-    0x0014E0C0 func_0014E0C0                                                -  
-    0x0014E0E0 cBENetworkInterface_getThis                                  be/beintnetwork  class
-    0x0014E130 func_0014E130                                                be/beintnetwork  between
-    0x0014E1F8 func_0014E1F8                                                be/beintnetwork  between
-
-gap between be/beintnetwork and be/beintcharacter:
-    0x0014EB08 func_0014EB08                                                be/beintnetwork  callers
-    0x0014EBB8 func_0014EBB8                                                -  
-    0x0014EBD8 func_0014EBD8                                                -  
-    0x0014EBF8 func_0014EBF8                                                -  
-    0x0014ECA0 func_0014ECA0                                                -  
-
-gap between be/beintcharacter and be/beintoption:
-    0x0014EEC8 func_0014EEC8                                                be/beintcharacter  between
-    0x0014EF00 func_0014EF00                                                be/beintcharacter  between
-    0x0014EF30 cBECharacterInterface_getWeight                              be/beintcharacter  class
-    0x0014EF70 func_0014EF70                                                be/beintcharacter  between
-    0x0014EFA8 getScale__C21cBECharacterInterfacei                          be/beintcharacter  class
-    0x0014F100 func_0014F100__Fv                                            -  
-    0x0014F108 func_0014F108                                                -  
-    0x0014F138 func_0014F138                                                -  
-    0x0014F170 func_0014F170                                                -  
-    0x0014F1B0 func_0014F1B0                                                -  
-    0x0014F1E0 func_0014F1E0                                                -  
-    0x0014F210 func_0014F210                                                -  
-
-gap between be/beintbagt and be/beintecon:
-    0x00150540 func_00150540                                                -  
-    0x00150558 func_00150558                                                -  
-    0x001508D8 cBEEconInterface_getThis                                     be/beintecon  class
-    0x00150928 func_00150928                                                be/beintecon  between
-    0x00150960 func_00150960                                                be/beintecon  between
-    0x001509C0 cBEEconInterface_getTotalMoneyEarned                         be/beintecon  class
-
-gap between be/bedbprofile and be/beintsavefile:
-    0x00151BD0 func_00151BD0                                                -  
-    0x00151C20 func_00151C20                                                -  
-    0x00151C48 func_00151C48                                                -  
-    0x00151C90 func_00151C90                                                -  
-    0x00151EF0 func_00151EF0                                                -  
-    0x001520E8 func_001520E8                                                -  
-    0x001521F0 func_001521F0                                                -  
-    0x00152340 func_00152340                                                -  
-    0x00152368 func_00152368                                                -  
-    0x00152398 cBECharProfileDB_getScoreStats                               -  
-    0x001523E8 func_001523E8                                                -  
-    0x00152430 func_00152430                                                -  
-    0x00152460 func_00152460                                                -  
-    0x00152528 func_00152528                                                -  
-    0x00152638 cBESaveInterface_getThis                                     be/beintsavefile  class
-
-gap between be/beintsavefile and be/beintmission:
-    0x00152758 func_00152758                                                be/beintsavefile  constants
-    0x00152948 func_00152948                                                be/beintsavefile  between
-    0x00152950 func_00152950                                                be/beintsavefile  constants
-    0x00152BA8 func_00152BA8                                                be/beintsavefile  between
-    0x00152BB0 func_00152BB0                                                be/beintsavefile  between
-    0x00152DE0 func_00152DE0                                                be/beintsavefile  between
-    0x00153050 func_00153050                                                be/beintsavefile  constants
-    0x00153088 cBERaceState_getState                                        -  
-    0x001530E0 func_001530E0                                                -  
-
-gap between be/beintmission and be/beintscore:
-    0x00154948 cBEScoreInterface_getThis                                    be/beintscore  class
-
 gap between be/beintscore and be/beintreward:
-    0x00154A58 processRiderStats__17cBEScoreInterfaceiPC10tRiderStats       be/beintscore  class
-    0x00154AB8 func_00154AB8                                                be/beintscore  between
-    0x00154EE8 func_00154EE8                                                be/beintscore  between
-    0x001550E8 func_001550E8                                                be/beintscore  between
-    0x00155130 func_00155130                                                be/beintscore  between
-    0x00155190 func_00155190                                                be/beintscore  between
-    0x00155208 func_00155208                                                be/beintscore  between
-    0x00155270 func_00155270                                                be/beintscore  between
-    0x00155288 func_00155288                                                be/beintscore  between
-    0x001552B0 cBEScoreInterface_getCurrentHighlightLevel                   be/beintscore  class
-    0x001552F8 func_001552F8                                                be/beintscore  between
-    0x00155328 func_00155328                                                be/beintscore  between
-    0x00155380 writeToReplayFrame__17cBEScoreInterfaceP15cReplayFramePtr    be/beintscore  class
-    0x00155388 readFromReplayFrame__17cBEScoreInterfaceP15cReplayFramePtr   be/beintscore  class
-    0x00155390 func_00155390                                                -  
-    0x00155420 func_00155420                                                -  
-    0x001557E0 func_001557E0                                                -  
+    0x00155390 func_00155390                                                be/beintscore  callers
+    0x00155420 func_00155420                                                be/beintscore  callers
+    0x001557E0 func_001557E0                                                be/beintscore  callers
     0x00155848 func_00155848                                                -  
     0x001558F8 func_001558F8                                                -  
     0x001559A8 func_001559A8                                                -  
@@ -189,517 +59,112 @@ gap between be/beintscore and be/beintreward:
     0x00157350 func_00157350                                                -  
     0x00157370 func_00157370                                                -  
 
-gap between camera/cameraalgolist and camera/cameracontroller:
-    0x0015C940 func_0015C940                                                -  
-    0x0015C988 cCameraAlgoList_insert                                       -  
-    0x0015CA50 func_0015CA50                                                -  
-    0x0015CB08 func_0015CB08                                                -  
-    0x0015CBA0 __17cCameraControllerP7cCamera                               camera/cameracontroller  class
-    0x0015CC10 func_0015CC10                                                camera/cameracontroller  constants
-    0x0015CC70 func_0015CC70                                                camera/cameracontroller  callers
-    0x0015CCF0 func_0015CCF0                                                camera/cameracontroller  callers
-    0x0015CD60 func_0015CD60                                                camera/cameracontroller  between
-    0x0015CD80 cManualCameraController_cManualCameraController              camera/cameracontroller  class
-
-gap between camera/trigger/cameratriggervolumes and camera/race/fromfrontchasealgo:
-    0x001731C0 func_001731C0                                                camera/trigger/cameratriggervolumes  callers
-    0x00173208 func_00173208                                                -  
-    0x001732B8 func_001732B8                                                -  
-    0x001732E8 func_001732E8                                                -  
-    0x00173678 func_00173678                                                -  
-    0x001736E0 func_001736E0                                                -  
-    0x00173E40 func_00173E40                                                -  
-    0x00174190 func_00174190                                                -  
-    0x001741D8 func_001741D8                                                -  
-    0x00174200 func_00174200                                                -  
-    0x001744B0 func_001744B0                                                -  
-    0x001747A0 func_001747A0                                                -  
-    0x00174808 func_00174808                                                -  
-    0x00174848 func_00174848                                                -  
-    0x00175A20 func_00175A20                                                -  
-    0x00176270 func_00176270                                                -  
-    0x001762A0 func_001762A0__Fv                                            -  
-    0x001762A8 func_001762A8__Fv                                            -  
-    0x001762B0 func_001762B0__Fv                                            -  
-    0x001762B8 func_001762B8                                                -  
-    0x001762C8 func_001762C8                                                -  
-    0x001762E0 func_001762E0__Fv                                            -  
-    0x001762E8 func_001762E8__Fv                                            -  
-    0x001762F0 func_001762F0                                                -  
-    0x00176318 func_00176318__Fv                                            -  
-    0x00176320 func_00176320                                                -  
-    0x00176328 func_00176328                                                -  
-    0x00176358 func_00176358                                                -  
-    0x00176368 func_00176368                                                -  
-    0x00176398 func_00176398                                                -  
-    0x001763C8 func_001763C8                                                -  
-    0x001763F8 func_001763F8                                                -  
-    0x00176428 func_00176428                                                -  
-    0x00176430 func_00176430                                                -  
-    0x00176438 func_00176438                                                -  
-    0x00176440 func_00176440                                                -  
-    0x00176448 func_00176448                                                -  
-    0x00176450 func_00176450                                                -  
-    0x00176458 func_00176458                                                -  
-    0x00176460 func_00176460                                                -  
-    0x00176468 __9cCTVolume                                                 -  
-    0x001764E8 __16cCTVolumeEllipse                                         -  
-    0x00176570 __12cCTVolumeBox                                             -  
-    0x001765F8 func_001765F8__Fv                                            -  
-    0x00176600 __18cCTBoundObjEllipse                                       -  
-    0x00176688 __14cCTBoundObjBox                                           -  
-    0x00176710 func_00176710                                                -  
-    0x001767F8 func_001767F8                                                -  
-    0x00176800 func_00176800                                                -  
-    0x00176808 limitPoint__16cCTBoundObjPointR8t4Vector                     -  
-    0x00176840 purge__19cCTActionBoundedCam                                 -  
-    0x00176868 purge__15cCTActionSpline                                     -  
-    0x00176890 func_00176890                                                -  
-    0x00176A28 func_00176A28                                                -  
-    0x00176A48 func_00176A48                                                -  
-    0x00176A68 func_00176A68                                                -  
-    0x00176AA8 func_00176AA8                                                -  
-    0x00176AD0 func_00176AD0                                                -  
-    0x00176AE0 func_00176AE0                                                -  
-    0x00176B10 func_00176B10                                                -  
-    0x00176CE0 func_00176CE0                                                -  
-
 gap between fe/feasyncfile and fe/festatenetaccount:
-    0x001A3DC8 func_001A3DC8                                                -  
-    0x001A3E30 func_001A3E30                                                -  
-    0x001A3EA0 func_001A3EA0                                                -  
-    0x001A3F68 func_001A3F68                                                -  
-    0x001A3FE0 func_001A3FE0                                                -  
-    0x001A4040 func_001A4040                                                -  
-    0x001A4170 func_001A4170                                                -  
-    0x001A41C0 func_001A41C0                                                -  
-    0x001A4300 func_001A4300                                                -  
-    0x001A4330 func_001A4330                                                -  
-    0x001A4670 func_001A4670                                                -  
-    0x001A4740 func_001A4740                                                -  
-    0x001A4750 func_001A4750                                                -  
-    0x001A4810 func_001A4810                                                -  
-    0x001A4928 func_001A4928                                                -  
-    0x001A49A0 func_001A49A0                                                -  
-    0x001A4B20 func_001A4B20                                                -  
-    0x001A4C58 func_001A4C58                                                -  
-    0x001A4CE8 func_001A4CE8                                                -  
-    0x001A4D90 func_001A4D90                                                -  
-    0x001A4E28 func_001A4E28                                                -  
-    0x001A4FB0 func_001A4FB0                                                -  
-    0x001A5010 func_001A5010                                                -  
-    0x001A5128 func_001A5128                                                -  
-    0x001A52B0 func_001A52B0                                                -  
-    0x001A5450 func_001A5450                                                -  
-    0x001A54D8 func_001A54D8                                                -  
-    0x001A56D0 func_001A56D0                                                -  
-    0x001A5768 func_001A5768                                                -  
-    0x001A5800 func_001A5800                                                -  
-    0x001A5898 func_001A5898                                                -  
-    0x001A5FB8 func_001A5FB8                                                -  
-    0x001A6070 func_001A6070                                                -  
-    0x001A63C8 func_001A63C8                                                -  
-    0x001A6618 func_001A6618                                                -  
-    0x001A66A8 func_001A66A8                                                -  
-    0x001A6978 func_001A6978                                                -  
-    0x001A6C40 func_001A6C40                                                -  
-    0x001A6CA0 func_001A6CA0                                                -  
-    0x001A6E70 func_001A6E70                                                -  
-    0x001A6F70 func_001A6F70                                                -  
-    0x001A71B0 func_001A71B0                                                -  
-    0x001A7390 func_001A7390                                                -  
-    0x001A77A0 func_001A77A0                                                -  
-    0x001A7848 func_001A7848                                                -  
-    0x001A7970 func_001A7970                                                -  
-    0x001A7B20 func_001A7B20                                                -  
-    0x001A7B40 func_001A7B40                                                -  
-    0x001A7BB0 func_001A7BB0__Fv                                            -  
-    0x001A7BB8 func_001A7BB8                                                -  
-    0x001A7D10 func_001A7D10                                                -  
-    0x001A7D40 func_001A7D40                                                -  
-    0x001A7D90 func_001A7D90                                                -  
-    0x001A7DD8 func_001A7DD8                                                -  
-    0x001A7ED8 func_001A7ED8                                                -  
-    0x001A7F78 func_001A7F78                                                -  
-    0x001A81F0 func_001A81F0                                                -  
-    0x001A83D8 func_001A83D8                                                -  
-    0x001A8500 func_001A8500                                                -  
-    0x001A85D0 func_001A85D0                                                -  
-    0x001A86E8 func_001A86E8                                                -  
-    0x001A8768 func_001A8768__Fv                                            -  
-    0x001A8770 func_001A8770                                                -  
-    0x001A87D0 func_001A87D0                                                -  
-    0x001A8828 func_001A8828                                                -  
-    0x001A8830 func_001A8830                                                -  
-    0x001A8918 func_001A8918                                                -  
-    0x001A89B0 func_001A89B0                                                -  
-    0x001A8A40 func_001A8A40                                                -  
-    0x001A8AE8 func_001A8AE8                                                -  
-    0x001A8B88 func_001A8B88                                                -  
-    0x001A8E40 func_001A8E40                                                -  
-    0x001A8F98 func_001A8F98                                                -  
-    0x001A9090 func_001A9090                                                -  
-    0x001A90F0 func_001A90F0                                                -  
-    0x001A9150 func_001A9150                                                -  
-    0x001A91B0 func_001A91B0                                                -  
-    0x001A9268 func_001A9268                                                -  
-    0x001A92D8 func_001A92D8                                                -  
-    0x001A93D0 func_001A93D0                                                -  
-    0x001A9438 func_001A9438                                                -  
-    0x001A94D8 func_001A94D8__Fv                                            -  
-    0x001A94E0 func_001A94E0                                                -  
-    0x001A9578 func_001A9578                                                -  
-    0x001A9638 func_001A9638                                                -  
-    0x001A9668 func_001A9668                                                -  
-    0x001A9710 func_001A9710                                                -  
-    0x001A97B8 func_001A97B8                                                -  
-    0x001A9890 func_001A9890                                                -  
-    0x001A98B0 func_001A98B0                                                -  
-    0x001A98B8 func_001A98B8                                                -  
-    0x001A9930 func_001A9930                                                -  
-    0x001A9A18 func_001A9A18                                                -  
-    0x001A9AB8 func_001A9AB8                                                -  
-    0x001A9B58 func_001A9B58                                                -  
-    0x001A9BC0 func_001A9BC0                                                -  
-    0x001A9C50 func_001A9C50                                                -  
-    0x001A9CC0 func_001A9CC0                                                fe/festatenetaccount  constants
-    0x001AA9B0 func_001AA9B0                                                fe/festatenetaccount  between
-    0x001AAB68 func_001AAB68                                                fe/festatenetaccount  between
-    0x001AAD50 func_001AAD50                                                fe/festatenetaccount  between
-    0x001AAF90 func_001AAF90                                                fe/festatenetaccount  between
-    0x001AB108 func_001AB108                                                fe/festatenetaccount  between
-    0x001AB178 func_001AB178                                                fe/festatenetaccount  between
-    0x001AB288 func_001AB288                                                fe/festatenetaccount  between
-    0x001AB370 func_001AB370                                                fe/festatenetaccount  between
-    0x001AB3D0 func_001AB3D0                                                fe/festatenetaccount  between
-    0x001AB478 func_001AB478                                                fe/festatenetaccount  between
-    0x001ABB30 func_001ABB30                                                fe/festatenetaccount  between
-    0x001ABC50 func_001ABC50                                                fe/festatenetaccount  between
-    0x001ABCD0 func_001ABCD0                                                fe/festatenetaccount  between
-    0x001ABE58 func_001ABE58                                                fe/festatenetaccount  between
-    0x001ABED8 func_001ABED8                                                fe/festatenetaccount  between
-    0x001ABF70 func_001ABF70                                                fe/festatenetaccount  between
-    0x001ABFA8 func_001ABFA8                                                fe/festatenetaccount  between
-    0x001AC010 func_001AC010                                                fe/festatenetaccount  between
-    0x001AC068 func_001AC068                                                fe/festatenetaccount  between
-    0x001AC0B8 func_001AC0B8                                                fe/festatenetaccount  between
-    0x001AC150 func_001AC150                                                fe/festatenetaccount  between
-    0x001AC170 func_001AC170                                                fe/festatenetaccount  between
-    0x001AC2B8 func_001AC2B8                                                fe/festatenetaccount  between
-    0x001AC360 func_001AC360                                                fe/festatenetaccount  between
-    0x001AC408 func_001AC408                                                fe/festatenetaccount  between
-    0x001AC448 func_001AC448                                                fe/festatenetaccount  between
-    0x001AC4F0 func_001AC4F0                                                fe/festatenetaccount  between
-    0x001AC5A8 func_001AC5A8                                                fe/festatenetaccount  between
-    0x001AC5C0 func_001AC5C0                                                fe/festatenetaccount  between
-    0x001AC920 func_001AC920                                                fe/festatenetaccount  between
-    0x001AC9C0 func_001AC9C0                                                fe/festatenetaccount  between
-    0x001ACA88 func_001ACA88                                                fe/festatenetaccount  between
-    0x001ACB48 func_001ACB48                                                fe/festatenetaccount  between
-    0x001ACCD0 func_001ACCD0                                                fe/festatenetaccount  between
-    0x001ACDD0 func_001ACDD0                                                fe/festatenetaccount  between
-    0x001ACEF8 func_001ACEF8                                                fe/festatenetaccount  between
-    0x001AD130 func_001AD130                                                fe/festatenetaccount  between
-    0x001AD178 func_001AD178                                                fe/festatenetaccount  between
-    0x001AD1E8 func_001AD1E8                                                fe/festatenetaccount  between
+    0x001A3DC8 func_001A3DC8                                                fe/festatenetaccount  callers
+    0x001A3E30 func_001A3E30                                                fe/festatenetaccount  between
+    0x001A3EA0 func_001A3EA0                                                fe/festatenetaccount  between
+    0x001A3F68 func_001A3F68                                                fe/festatenetaccount  between
+    0x001A3FE0 func_001A3FE0                                                fe/festatenetaccount  between
+    0x001A4040 func_001A4040                                                fe/festatenetaccount  between
+    0x001A4170 func_001A4170                                                fe/festatenetaccount  between
+    0x001A41C0 func_001A41C0                                                fe/festatenetaccount  between
+    0x001A4300 func_001A4300                                                fe/festatenetaccount  between
+    0x001A4330 func_001A4330                                                fe/festatenetaccount  between
+    0x001A4670 func_001A4670                                                fe/festatenetaccount  between
+    0x001A4740 func_001A4740                                                fe/festatenetaccount  between
+    0x001A4750 func_001A4750                                                fe/festatenetaccount  between
+    0x001A4810 func_001A4810                                                fe/festatenetaccount  between
+    0x001A4928 func_001A4928                                                fe/festatenetaccount  between
+    0x001A49A0 func_001A49A0                                                fe/festatenetaccount  between
+    0x001A4B20 func_001A4B20                                                fe/festatenetaccount  between
+    0x001A4C58 func_001A4C58                                                fe/festatenetaccount  between
+    0x001A4CE8 func_001A4CE8                                                fe/festatenetaccount  between
+    0x001A4D90 func_001A4D90                                                fe/festatenetaccount  between
+    0x001A4E28 func_001A4E28                                                fe/festatenetaccount  between
+    0x001A4FB0 func_001A4FB0                                                fe/festatenetaccount  between
+    0x001A5010 func_001A5010                                                fe/festatenetaccount  between
+    0x001A5128 func_001A5128                                                fe/festatenetaccount  between
+    0x001A52B0 func_001A52B0                                                fe/festatenetaccount  between
+    0x001A5450 func_001A5450                                                fe/festatenetaccount  between
+    0x001A54D8 func_001A54D8                                                fe/festatenetaccount  between
+    0x001A56D0 func_001A56D0                                                fe/festatenetaccount  between
+    0x001A5768 func_001A5768                                                fe/festatenetaccount  between
+    0x001A5800 func_001A5800                                                fe/festatenetaccount  between
+    0x001A5898 func_001A5898                                                fe/festatenetaccount  between
+    0x001A5FB8 func_001A5FB8                                                fe/festatenetaccount  between
+    0x001A6070 func_001A6070                                                fe/festatenetaccount  between
+    0x001A63C8 func_001A63C8                                                fe/festatenetaccount  between
+    0x001A6618 func_001A6618                                                fe/festatenetaccount  between
+    0x001A66A8 func_001A66A8                                                fe/festatenetaccount  between
+    0x001A6978 func_001A6978                                                fe/festatenetaccount  between
+    0x001A6C40 func_001A6C40                                                fe/festatenetaccount  between
+    0x001A6CA0 func_001A6CA0                                                fe/festatenetaccount  between
+    0x001A6E70 func_001A6E70                                                fe/festatenetaccount  between
+    0x001A6F70 func_001A6F70                                                fe/festatenetaccount  between
+    0x001A71B0 func_001A71B0                                                fe/festatenetaccount  between
+    0x001A7390 func_001A7390                                                fe/festatenetaccount  between
+    0x001A77A0 func_001A77A0                                                fe/festatenetaccount  callers
+    0x001A7848 func_001A7848                                                fe/festatenetaccount  between
+    0x001A7970 func_001A7970                                                fe/festatenetaccount  between
+    0x001A7B20 func_001A7B20                                                fe/festatenetaccount  between
+    0x001A7B40 func_001A7B40                                                fe/festatenetaccount  between
+    0x001A7BB0 func_001A7BB0__Fv                                            fe/festatenetaccount  between
+    0x001A7BB8 func_001A7BB8                                                fe/festatenetaccount  between
+    0x001A7D10 func_001A7D10                                                fe/festatenetaccount  between
+    0x001A7D40 func_001A7D40                                                fe/festatenetaccount  between
+    0x001A7D90 func_001A7D90                                                fe/festatenetaccount  between
+    0x001A7DD8 func_001A7DD8                                                fe/festatenetaccount  between
+    0x001A7ED8 func_001A7ED8                                                fe/festatenetaccount  between
+    0x001A7F78 func_001A7F78                                                fe/festatenetaccount  between
+    0x001A81F0 func_001A81F0                                                fe/festatenetaccount  between
+    0x001A83D8 func_001A83D8                                                fe/festatenetaccount  between
+    0x001A8500 func_001A8500                                                fe/festatenetaccount  between
+    0x001A85D0 func_001A85D0                                                fe/festatenetaccount  between
+    0x001A86E8 func_001A86E8                                                fe/festatenetaccount  between
+    0x001A8768 func_001A8768__Fv                                            fe/festatenetaccount  between
+    0x001A8770 func_001A8770                                                fe/festatenetaccount  between
+    0x001A87D0 func_001A87D0                                                fe/festatenetaccount  between
+    0x001A8828 func_001A8828                                                fe/festatenetaccount  between
+    0x001A8830 func_001A8830                                                fe/festatenetaccount  between
+    0x001A8918 func_001A8918                                                fe/festatenetaccount  between
+    0x001A89B0 func_001A89B0                                                fe/festatenetaccount  between
+    0x001A8A40 func_001A8A40                                                fe/festatenetaccount  between
+    0x001A8AE8 func_001A8AE8                                                fe/festatenetaccount  between
+    0x001A8B88 func_001A8B88                                                fe/festatenetaccount  between
+    0x001A8E40 func_001A8E40                                                fe/festatenetaccount  between
+    0x001A8F98 func_001A8F98                                                fe/festatenetaccount  constants
+    0x001A9090 func_001A9090                                                fe/festatenetaccount  between
+    0x001A90F0 func_001A90F0                                                fe/festatenetaccount  between
+    0x001A9150 func_001A9150                                                fe/festatenetaccount  between
+    0x001A91B0 func_001A91B0                                                fe/festatenetaccount  between
+    0x001A9268 func_001A9268                                                fe/festatenetaccount  constants
+    0x001A92D8 func_001A92D8                                                fe/festatenetaccount  callers
+    0x001A93D0 func_001A93D0                                                fe/festatenetaccount  constants
+    0x001A9438 func_001A9438                                                fe/festatenetaccount  constants
+    0x001A94D8 func_001A94D8__Fv                                            fe/festatenetaccount  between
+    0x001A94E0 func_001A94E0                                                fe/festatenetaccount  callers
+    0x001A9578 func_001A9578                                                fe/festatenetaccount  callers
+    0x001A9638 func_001A9638                                                fe/festatenetaccount  callers
+    0x001A9668 func_001A9668                                                fe/festatenetaccount  constants
+    0x001A9710 func_001A9710                                                fe/festatenetaccount  callers
+    0x001A97B8 func_001A97B8                                                fe/festatenetaccount  constants
+    0x001A9890 func_001A9890                                                fe/festatenetaccount  between
+    0x001A98B0 func_001A98B0                                                fe/festatenetaccount  between
+    0x001A98B8 func_001A98B8                                                fe/festatenetaccount  between
+    0x001A9930 func_001A9930                                                fe/festatenetaccount  constants
+    0x001A9A18 func_001A9A18                                                fe/festatenetaccount  between
+    0x001A9AB8 func_001A9AB8                                                fe/festatenetaccount  between
+    0x001A9B58 func_001A9B58                                                fe/festatenetaccount  constants
+    0x001A9BC0 func_001A9BC0                                                fe/festatenetaccount  between
+    0x001A9C50 func_001A9C50                                                fe/festatenetaccount  constants
 
 gap between fe/festatenetaccount and fe/festatenetconfig:
-    0x001ADDD0 func_001ADDD0                                                -  
-    0x001ADE88 func_001ADE88                                                fe/festatenetconfig  constants
-    0x001ADFB8 func_001ADFB8                                                fe/festatenetconfig  between
-    0x001ADFE8 func_001ADFE8                                                fe/festatenetconfig  constants
-    0x001AE0E0 func_001AE0E0                                                fe/festatenetconfig  between
-    0x001AE100 func_001AE100                                                fe/festatenetconfig  between
+    0x001ADDD0 func_001ADDD0                                                fe/festatenetaccount  callers
 
-gap between fe/ovstatemap and fe/ovstates:
-    0x00200DE8 cUITemplate_MAP_setupMenus                                   -  
-    0x00201720 cUITemplate_MAP_setupEventUnlock                             -  
-    0x00201750 cUITemplate_MAP_setupPeakUnlock                              -  
-    0x00201868 func_00201868                                                -  
-    0x002018A8 onWidgetEvent__15cUITemplate_MAPP8cUIThingUi                 -  
-    0x00202738 onWidgetMenu__15cUITemplate_MAPP7cUIMenuUiUi                 -  
-    0x00202768 onInputBegin__15cUITemplate_MAPP8cUIInput                    -  
-    0x00202770 onInputAlways__15cUITemplate_MAPP8cUIInput                   -  
-    0x00202828 cUITemplate_MAP_onUpdate                                     -  
-    0x00202AD8 cUITemplate_MAP_setupLayout                                  -  
-    0x002030A0 cUITemplate_MAP_setupMenuFocus                               -  
-    0x00203990 cUITemplate_MAP_setupMapPic                                  -  
-    0x00203A58 cUITemplate_MAP_setupPopup                                   -  
-    0x00203CB8 cUITemplate_MAP_setShowInfo                                  -  
-    0x00203D40 cUITemplate_MAP_setupPeakInfo                                -  
-    0x00204FF0 getMedalStr__15cUITemplate_MAPi                              -  
-    0x00205098 cUITemplate_MAP_setupPeakGoals                               -  
-    0x00206690 cUITemplate_MAP_showEventPath                                -  
-    0x00207430 func_00207430                                                -  
-    0x002083D8 func_002083D8                                                -  
-    0x00208438 setWidgetUnHiliteColor__15cUITemplate_MAPP7cUITextb          -  
-    0x00208498 func_00208498                                                -  
-    0x00208518 func_00208518                                                -  
-    0x00208538 func_00208538                                                -  
-    0x00208558 func_00208558                                                -  
-    0x00208588 func_00208588                                                -  
-    0x002085B8 func_002085B8                                                -  
-    0x00208610 func_00208610                                                -  
-    0x00208638 func_00208638                                                -  
-    0x00208658 func_00208658                                                -  
-    0x00208678 func_00208678                                                -  
-    0x002086A8 cOVState_MAP_onCreateScreen                                  -  
-    0x002087E8 onWidgetCreate__12cOVState_MAPP8cUIThing                     -  
-    0x002087F0 cOVState_MAP_onGainTransition                                -  
-    0x00208B00 onGainFocus__12cOVState_MAPP8cUIState                        -  
-    0x00208B78 onDestroyScreen__12cOVState_MAP                              -  
-    0x00208BB8 setupScreenExit__12cOVState_MAP                              -  
-    0x00208C28 onWidgetEvent__12cOVState_MAPP8cUIThingUi                    -  
-    0x00208EF8 onWidgetMenu__12cOVState_MAPP7cUIMenuUiUi                    -  
-    0x00208F10 setupMapPic__12cOVState_MAP                                  -  
-    0x00208F88 cOVState_MAP_setupPopup                                      -  
-    0x00209300 onInputAlways__12cOVState_MAPP8cUIInput                      -  
-    0x00209370 onUpdate__12cOVState_MAP                                     -  
-    0x002095E8 setWidgetHiliteColor__12cOVState_MAPP7cUITextb               -  
-    0x00209648 setWidgetUnHiliteColor__12cOVState_MAPP7cUITextb             -  
-    0x002096A8 cOVState_MAP_setupPlayerIndicator                            -  
-    0x00209970 cOVState_MAP_setupLocalSessionList                           -  
-    0x00209E78 showIndicators__12cOVState_MAP                               -  
-    0x00209FD0 func_00209FD0                                                -  
-    0x0020A088 cleanupIndicators__12cOVState_MAP                            -  
-    0x0020A1A8 func_0020A1A8                                                fe/ovstates  constants
-
-gap between fe/ovstatehud and fe/ovstateautosave:
-    0x0021ED48 func_0021ED48                                                -  
-    0x0021F338 func_0021F338                                                -  
-    0x0021F660 func_0021F660                                                -  
-    0x0021F9B0 func_0021F9B0                                                -  
-    0x0021FD38 func_0021FD38                                                -  
-    0x002200C0 func_002200C0                                                -  
-    0x002204A0 func_002204A0                                                -  
-    0x00220AD0 func_00220AD0                                                -  
-    0x00220D38 func_00220D38                                                -  
-    0x00220D70 _$_13cFEStateLodge                                           -  
-    0x00220D98 func_00220D98                                                -  
-    0x00220DD0 func_00220DD0                                                -  
-    0x00220DF8 func_00220DF8                                                -  
-    0x00220E30 func_00220E30                                                -  
-    0x00220E58 func_00220E58                                                -  
-    0x00220E90 func_00220E90                                                -  
-    0x00220EB8 _$_19cOVState_ENTERLODGE                                     -  
-    0x00220EE0 func_00220EE0                                                -  
-    0x00220F48 func_00220F48                                                -  
-    0x00220FA8 func_00220FA8                                                -  
-    0x00221018 _$_27cOVState_BIGCHALLENGE_START                             -  
-    0x00221040 func_00221040                                                -  
-    0x002210A0 func_002210A0                                                -  
-    0x00221110 func_00221110                                                -  
-    0x00221138 _$_17cOVState_TOPTIMES                                       -  
-    0x00221160 func_00221160                                                -  
-    0x002211C8 func_002211C8                                                -  
-    0x00221228 func_00221228                                                -  
-    0x00221298 func_00221298                                                -  
-    0x002212C0 func_002212C0__Fv                                            -  
-    0x002212C8 func_002212C8                                                -  
-    0x00221350 func_00221350                                                -  
-    0x002213D8 _$_12cOVState_MAP                                            -  
-    0x00221400 onMenuGainFocus__12cOVState_MAPP8cUIGroup                    -  
-    0x00221408 func_00221408                                                -  
-    0x00221468 func_00221468                                                -  
-    0x002214D0 func_002214D0                                                -  
-    0x002214F8 func_002214F8                                                -  
-    0x00221558 func_00221558                                                -  
-    0x002215C8 _$_21cOVTemplate_PauseMenu                                   -  
-    0x002215F0 func_002215F0                                                -  
-    0x00221658 func_00221658                                                -  
-    0x002216C8 func_002216C8                                                -  
-    0x002216F0 func_002216F0                                                -  
-    0x00221758 func_00221758                                                -  
-    0x002217C8 func_002217C8                                                -  
-    0x002217F0 func_002217F0                                                -  
-    0x00221858 func_00221858                                                -  
-    0x002218C8 func_002218C8                                                -  
-    0x002218F0 func_002218F0                                                -  
-    0x00221958 func_00221958                                                -  
-    0x002219C8 func_002219C8                                                -  
-    0x002219F0 func_002219F0                                                -  
-    0x00221A58 func_00221A58                                                -  
-    0x00221AC8 func_00221AC8                                                -  
-    0x00221AF0 func_00221AF0                                                -  
-    0x00221B58 func_00221B58                                                -  
-    0x00221BC8 func_00221BC8                                                -  
-    0x00221BF0 _$_22cOVState_PAUSE_OPTIONS                                  -  
-    0x00221C18 func_00221C18                                                -  
-    0x00221C80 func_00221C80                                                -  
-    0x00221CE0 func_00221CE0                                                -  
-    0x00221D58 _$_27cOVState_PAUSE_ONLINE_ERROR                             -  
-    0x00221D80 onMenuGainFocus__27cOVState_PAUSE_ONLINE_ERRORP8cUIGroup     -  
-    0x00221D88 func_00221D88                                                -  
-    0x00221DB0 func_00221DB0                                                -  
-    0x00221DF0 func_00221DF0                                                -  
-    0x00221E18 func_00221E18                                                -  
-    0x00221E80 func_00221E80                                                -  
-    0x00221EA8 func_00221EA8                                                -  
-    0x00221F10 func_00221F10                                                -  
-    0x00221F38 func_00221F38                                                -  
-    0x00221FA0 func_00221FA0                                                -  
-    0x00221FC8 func_00221FC8                                                -  
-    0x00222030 func_00222030                                                -  
-    0x00222058 func_00222058                                                -  
-    0x00222098 func_00222098                                                -  
-    0x002220C0 func_002220C0                                                -  
-    0x00222100 func_00222100                                                -  
-    0x00222160 func_00222160                                                -  
-    0x002221C8 func_002221C8                                                -  
-    0x002221F0 _$_16cOVState_REWARDS                                        -  
-    0x00222218 func_00222218                                                fe/ovstateautosave  constants
-
-gap between luno/lunovm and luno/lunotable:
-    0x00224C00 func_00224C00                                                luno/lunotable  callers
-
-gap between main/gamemode and main/gamemodehandler:
-    0x00238348 func_00238348                                                main/gamemode  between
-    0x00238358 func_00238358                                                main/gamemode  between
-    0x00238510 riderCheckpointHit__12cGameModeManii                         main/gamemode  class
-    0x00238550 func_00238550                                                -  
-    0x00238590 func_00238590                                                -  
-    0x002385D0 func_002385D0                                                -  
-    0x002388A0 func_002388A0                                                -  
-    0x00238B70 func_00238B70                                                -  
-    0x00238BF8 func_00238BF8                                                -  
-    0x00238C80 func_00238C80                                                -  
-    0x00238D30 func_00238D30                                                -  
-    0x00238DA8 func_00238DA8                                                -  
-    0x00238E20 func_00238E20                                                -  
-    0x00239230 func_00239230                                                -  
-    0x002398E8 func_002398E8                                                -  
-    0x00239938 func_00239938                                                -  
-    0x00239AA0 func_00239AA0                                                -  
-    0x00239CE0 func_00239CE0                                                -  
-
-gap between network/commchannel and online/commsystem:
-    0x00255800 func_00255800                                                network/commchannel  between
-    0x00255830 channelOpen__12cCommChannel                                  network/commchannel  class
-    0x00255840 func_00255840                                                -  
-
-gap between online/gamecomm and online/lobbyman:
-    0x00256C50 func_00256C50                                                online/gamecomm  between
-    0x00256C78 __9cGameCommii                                               online/gamecomm  class
-    0x00256EE0 func_00256EE0                                                online/gamecomm  between
-    0x00257038 setState__9cGameComm9tGameComm                               online/gamecomm  class
-    0x002570D8 func_002570D8                                                online/gamecomm  constants
-    0x00257610 func_00257610                                                online/gamecomm  between
-    0x00257678 func_00257678                                                online/gamecomm  callers
-    0x00257750 func_00257750                                                online/gamecomm  callers
-    0x002577C8 func_002577C8                                                online/gamecomm  callers
-    0x002578F8 func_002578F8                                                online/gamecomm  callers
-    0x002579C8 func_002579C8                                                online/gamecomm  callers
-    0x00257A80 func_00257A80                                                online/gamecomm  callers
-    0x00257BD8 func_00257BD8                                                online/gamecomm  between
-    0x00257CD8 func_00257CD8                                                online/gamecomm  between
-    0x00257DC0 func_00257DC0                                                online/gamecomm  between
-    0x00257E98 func_00257E98                                                online/gamecomm  between
-    0x00257F98 func_00257F98                                                online/gamecomm  constants
-    0x00258160 func_00258160                                                online/gamecomm  between
-    0x00258188 allocPacket__9cGameComm                                      online/gamecomm  class
-    0x002581B8 func_002581B8                                                online/gamecomm  between
-    0x002581D8 func_002581D8                                                online/gamecomm  callers
-    0x002581E8 func_002581E8                                                online/gamecomm  callers
-    0x002581F8 func_002581F8                                                online/gamecomm  callers
-    0x00258280 func_00258280                                                online/gamecomm  callers
-    0x00258290 func_00258290                                                online/gamecomm  callers
-    0x002582A0 func_002582A0                                                online/gamecomm  callers
-    0x00258330 func_00258330                                                online/gamecomm  callers
-    0x00258360 func_00258360                                                online/gamecomm  between
-    0x002583A8 func_002583A8                                                online/gamecomm  between
-    0x00258448 cGameComm_syncGame                                           online/gamecomm  class
-    0x002586B0 func_002586B0                                                online/gamecomm  between
-    0x00258790 func_00258790                                                online/gamecomm  between
-    0x00258870 func_00258870                                                online/gamecomm  between
-    0x002588A8 func_002588A8                                                online/gamecomm  between
-    0x00258950 func_00258950                                                online/gamecomm  between
-    0x00258968 gameStartGate__9cGameComm                                    online/gamecomm  class
-    0x00258988 func_00258988                                                -  
-    0x00258A48 func_00258A48                                                -  
-    0x00258AE0 func_00258AE0                                                -  
-    0x00258BC8 func_00258BC8                                                -  
-    0x00258C00 func_00258C00                                                -  
-    0x00258C50 func_00258C50                                                -  
-    0x00258CB0 func_00258CB0                                                -  
-    0x00258F20 func_00258F20                                                -  
-    0x00259098 func_00259098                                                -  
-    0x00259198 func_00259198                                                -  
-    0x002591A8 func_002591A8                                                -  
-    0x002591B8 func_002591B8                                                -  
-    0x002591D0 func_002591D0                                                -  
-    0x002591E8 func_002591E8                                                -  
-    0x00259210 func_00259210                                                -  
-    0x00259230 func_00259230                                                -  
-    0x00259288 cDirtysock_tag_TagFieldSetUnk                                -  
-    0x00259310 cDirtysock_tag_TagFieldGetUnk                                -  
-    0x00259390 func_00259390__Fv                                            -  
-    0x00259398 func_00259398                                                -  
-    0x002593B8 func_002593B8                                                -  
-    0x002593D8 func_002593D8                                                -  
-    0x002593F0 func_002593F0                                                -  
-
-gap between scripter/scriptobj and scripter/scsndmgr:
-    0x00283320 func_00283320                                                scripter/scriptobj  between
-    0x002833A8 func_002833A8                                                scripter/scriptobj  between
-    0x00283430 OnStartObjectUse__13cScriptObjecti                           scripter/scriptobj  class
-    0x00283440 OnEndObjectUse__13cScriptObjecti                             scripter/scriptobj  class
-
-gap between object/particlenode and object/railmannode:
-    0x00358020 setupMultiParticle__14cMultiParticle                         object/particlenode  class
-    0x00358120 func_00358120                                                object/particlenode  callers
-    0x00358140 func_00358140                                                object/particlenode  callers
-    0x003581B8 func_003581B8                                                object/particlenode  callers
-    0x003581F0 func_003581F0                                                object/particlenode  callers
-    0x00358260 func_00358260                                                object/particlenode  callers
-    0x00358380 func_00358380                                                object/particlenode  callers
-    0x00358468 func_00358468                                                -  
-    0x003584B8 func_003584B8                                                -  
-
-gap between render/screentint and ui/uianimation:
-    0x00397078 func_00397078                                                -  
-    0x00397088 func_00397088                                                -  
-    0x00397098 func_00397098                                                -  
-    0x003970A8 func_003970A8                                                -  
-    0x003970B8 func_003970B8                                                -  
-    0x003970C8 func_003970C8                                                -  
-    0x003970D8 func_003970D8                                                -  
-    0x003970E8 func_003970E8                                                -  
-    0x003970F8 func_003970F8                                                -  
-    0x00397118 func_00397118                                                -  
-    0x00397138 setData__16cUIAnimationBankPc                                -  
-    0x00397140 getAnimationByHashName__16cUIAnimationBankUi                 -  
-    0x003971C8 func_003971C8                                                ui/uianimation  callers
-    0x00397278 func_00397278                                                ui/uianimation  callers
-
-gap between ui/uianimation and ui/uidef:
-    0x003974B0 updateFrame__12cUIAnimationUc                                ui/uianimation  class
-    0x003975E0 updateThing__12cUIAnimationP8cUIThingUcUs                    ui/uianimation  class
-    0x00397718 cListNode_isSentinel                                         ui/uidef  class
-    0x00397740 cListNode_removeFromList                                     ui/uidef  class
-
-gap between ui/uidef and ui/uiengine:
-    0x00397840 first__5cList                                                ui/uidef  class
-    0x00397858 func_00397858                                                ui/uidef  between
-    0x00397870 getByIndex__5cListi                                          ui/uidef  class
-    0x003978E8 func_003978E8                                                ui/uidef  between
-    0x003978F0 addToFront__5cListP9cListNode                                ui/uidef  class
-    0x00397910 cList_addToEnd                                               ui/uidef  class
-    0x00397930 clear__5cList                                                ui/uidef  class
-    0x00397948 destroyList__5cList                                          ui/uidef  class
-    0x003979C0 size__5cList                                                 ui/uidef  class
-    0x003979F8 func_003979F8                                                -  
-    0x00397A68 func_00397A68                                                -  
-
-gap between ui/uithing and ui/uitext:
-    0x003A0318 func_003A0318                                                ui/uithing  between
-    0x003A0330 setSound__8cUIThingci                                        ui/uithing  class
-
-gap between world/world and world/streamman:
-    0x003A6C68 func_003A6C68                                                world/world  between
-    0x003A6C98 func_003A6C98                                                world/world  between
-    0x003A6CC8 func_003A6CC8                                                world/world  between
-    0x003A6CD8 func_003A6CD8                                                world/world  between
-    0x003A6CE8 func_003A6CE8                                                world/world  between
-    0x003A6D00 func_003A6D00                                                world/world  between
-    0x003A6D18 getWScriptScript__6cWorldRC11tResourceID                     world/world  class
+gap between input/inputmap and input/inputparse:
+    0x00320FA8 getValue__9cInputMapP9cInputPadi                             input/inputmap  class
+    0x00321010 func_00321010                                                -  
+    0x00321108 func_00321108                                                -  
+    0x00321188 func_00321188                                                -  
+    0x00321298 func_00321298                                                -  
 

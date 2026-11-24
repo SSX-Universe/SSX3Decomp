@@ -34,19 +34,19 @@ INCLUDE_ASM("fe/festatebigradio", onWidgetMenu__19cFEStateRequestLineP7cUIMenuUi
 
 INCLUDE_ASM("fe/festatebigradio", onPopupEvent__19cFEStateRequestLineP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatebigradio", func_00197AD8);
+INCLUDE_ASM("fe/festatebigradio", generatePlayList__19cFEStateRequestLine);
 
 INCLUDE_ASM("fe/festatebigradio", updatePlayList__19cFEStateRequestLine);
 
-INCLUDE_ASM("fe/festatebigradio", func_00197BC8);
+INCLUDE_ASM("fe/festatebigradio", updatePlayListSongTitles__19cFEStateRequestLine);
 
-INCLUDE_ASM("fe/festatebigradio", func_00197CA0);
+INCLUDE_ASM("fe/festatebigradio", updatePlayListCheckMarks__19cFEStateRequestLine);
 
 INCLUDE_ASM("fe/festatebigradio", updatePlayListArrows__19cFEStateRequestLine);
 
 INCLUDE_ASM("fe/festatebigradio", func_00197E70);
 
-INCLUDE_ASM("fe/festatebigradio", func_00198118);
+INCLUDE_ASM("fe/festatebigradio", updatePlayListCounter__19cFEStateRequestLine);
 
 INCLUDE_ASM("fe/festatebigradio", updateHelpText__19cFEStateRequestLinei);
 

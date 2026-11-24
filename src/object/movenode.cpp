@@ -12,11 +12,11 @@ INCLUDE_ASM("object/movenode", cMoveNode_addModifierBlock);
 
 INCLUDE_ASM("object/movenode", addTransformModifier__9cMoveNodeP18cTransformModifier);
 
-INCLUDE_ASM("object/movenode", func_00355550);
+INCLUDE_ASM("object/movenode", addUVScrollModifier__9cMoveNodeP17cUVScrollModifier);
 
-INCLUDE_ASM("object/movenode", func_003555A8);
+INCLUDE_ASM("object/movenode", addTexFlipModifier__9cMoveNodeP16cTexFlipModifier);
 
-INCLUDE_ASM("object/movenode", func_00355600);
+INCLUDE_ASM("object/movenode", addPhysicsModifier__9cMoveNodeP16cPhysicsModifier);
 
 INCLUDE_ASM("object/movenode", addEffectModifier__9cMoveNodeP15cEffectModifier);
 

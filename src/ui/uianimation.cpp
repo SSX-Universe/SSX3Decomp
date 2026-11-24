@@ -1,9 +1,9 @@
 #include "common.h"
 #include "ui/uianimation.h"
 
-INCLUDE_ASM("ui/uianimation", func_003971C8);
+INCLUDE_ASM("ui/uianimation", evalAtFrameFloat__C19cUIAnimationChanneli);
 
-INCLUDE_ASM("ui/uianimation", func_00397278);
+INCLUDE_ASM("ui/uianimation", getAnimChanType__C19cUIAnimationChannel);
 
 INCLUDE_ASM("ui/uianimation", setAnimChanData__19cUIAnimationChannelP14tUIAnimChannel);
 #ifdef SKIP_ASM

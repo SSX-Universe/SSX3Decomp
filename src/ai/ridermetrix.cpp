@@ -95,7 +95,7 @@ void cRiderMetrix::resetComboChain()
 }
 #endif
 
-INCLUDE_ASM("ai/ridermetrix", func_00117638);
+INCLUDE_ASM("ai/ridermetrix", addToComboChain__12cRiderMetrixi);
 
 INCLUDE_ASM("ai/ridermetrix", cancelComboChainReset__12cRiderMetrix);
 #ifdef SKIP_ASM

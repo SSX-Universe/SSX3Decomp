@@ -1,5 +1,208 @@
 #include "common.h"
 
+INCLUDE_ASM("fe/festatenetaccount", func_001A3DC8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A3E30);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A3EA0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A3F68);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A3FE0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A4040);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A4170);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A41C0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A4300);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A4330);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A4670);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A4740);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A4750);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A4810);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A4928);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A49A0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A4B20);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A4C58);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A4CE8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A4D90);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A4E28);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A4FB0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A5010);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A5128);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A52B0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A5450);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A54D8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A56D0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A5768);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A5800);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A5898);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A5FB8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A6070);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A63C8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A6618);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A66A8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A6978);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A6C40);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A6CA0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A6E70);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A6F70);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A71B0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A7390);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A77A0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A7848);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A7970);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A7B20);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A7B40);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A7BB0__Fv);
+#ifdef SKIP_ASM
+void func_001A7BB0() {}
+#endif
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A7BB8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A7D10);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A7D40);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A7D90);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A7DD8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A7ED8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A7F78);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A81F0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A83D8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A8500);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A85D0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A86E8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A8768__Fv);
+#ifdef SKIP_ASM
+void func_001A8768() {}
+#endif
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A8770);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A87D0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A8828);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A8830);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A8918);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A89B0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A8A40);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A8AE8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A8B88);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A8E40);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A8F98);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A9090);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A90F0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A9150);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A91B0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A9268);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A92D8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A93D0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A9438);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A94D8__Fv);
+#ifdef SKIP_ASM
+void func_001A94D8() {}
+#endif
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A94E0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A9578);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A9638);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A9668);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A9710);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A97B8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A9890);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A98B0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A98B8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A9930);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A9A18);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A9AB8);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A9B58);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A9BC0);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001A9C50);
+
 INCLUDE_ASM("fe/festatenetaccount", func_001A9CC0);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AA9B0);
@@ -99,4 +302,6 @@ INCLUDE_ASM("fe/festatenetaccount", func_001AD9C8);
 INCLUDE_ASM("fe/festatenetaccount", func_001ADA30);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001ADC30);
+
+INCLUDE_ASM("fe/festatenetaccount", func_001ADDD0);
 

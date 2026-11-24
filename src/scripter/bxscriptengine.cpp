@@ -2,13 +2,13 @@
 
 INCLUDE_ASM("scripter/bxscriptengine", __15cBXScriptEngine);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00281ED8);
+INCLUDE_ASM("scripter/bxscriptengine", _$_15cBXScriptEngine);
 
 INCLUDE_ASM("scripter/bxscriptengine", SetupBXEngine__15cBXScriptEngineiii);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282020);
+INCLUDE_ASM("scripter/bxscriptengine", PurgeBXEngine__15cBXScriptEngine);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_002820B0);
+INCLUDE_ASM("scripter/bxscriptengine", Update__15cBXScriptEngine);
 
 INCLUDE_ASM("scripter/bxscriptengine", AttachScript__15cBXScriptEnginePvi);
 

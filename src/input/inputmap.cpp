@@ -20,3 +20,5 @@ INCLUDE_RODATA("input/inputmap", D_0048DD20);
 
 INCLUDE_RODATA("input/inputmap", D_0048DD30);
 
+INCLUDE_ASM("input/inputmap", getValue__9cInputMapP9cInputPadi);
+

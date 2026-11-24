@@ -170,7 +170,7 @@ segments:
       - [0x54088, asm]
       - [0x54200, cpp, be/beintmission]
       - [0x55948, cpp, be/beintscore]
-      - [0x56390, asm]
+      - [0x56848, asm]
       - [0x56aa0, cpp, _Unknown/func_00155AA0]  # needs to be sorted
       - [0x56aa8, cpp, _Unknown/func_00155AA8]  # needs to be sorted
       - [0x56ab0, asm]
@@ -266,15 +266,7 @@ segments:
       - [0xa44a8, cpp, _Unknown/func_001A34A8]  # needs to be sorted
       - [0xa44b0, asm]
       - [0xa4590, cpp, fe/feasyncfile]
-      - [0xa4dc8, asm]
-      - [0xa8bb0, cpp, _Unknown/func_001A7BB0]  # needs to be sorted
-      - [0xa8bb8, asm]
-      - [0xa9768, cpp, _Unknown/func_001A8768]  # needs to be sorted
-      - [0xa9770, asm]
-      - [0xaa4d8, cpp, _Unknown/func_001A94D8]  # needs to be sorted
-      - [0xaa4e0, asm]
-      - [0xaacc0, cpp, fe/festatenetaccount]
-      - [0xaedd0, asm]
+      - [0xa4dc8, cpp, fe/festatenetaccount]
       - [0xaee88, cpp, fe/festatenetconfig]
       - [0xb8e40, cpp, fe/fepopup]
       - [0xcbfc0, asm]
@@ -794,7 +786,7 @@ segments:
       - [0x221bf0, cpp, input/input]
       - [0x221c18, asm]
       - [0x221ca0, cpp, input/inputmap]
-      - [0x221fa8, asm]
+      - [0x222010, asm]
       - [0x222428, cpp, input/inputparse]
       - [0x227a28, asm]
       - [0x227a68, cpp, input/padcache]

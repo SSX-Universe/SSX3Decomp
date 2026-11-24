@@ -24,9 +24,9 @@ INCLUDE_ASM("world/worldview", func_003A95C0);
 
 INCLUDE_ASM("world/worldview", setFocus__10cWorldView14eStreamFocusIDRC8t4Vectorf);
 
-INCLUDE_ASM("world/worldview", func_003A96E0);
+INCLUDE_ASM("world/worldview", getFocus__10cWorldView14eStreamFocusIDR8t4VectorRf);
 
-INCLUDE_ASM("world/worldview", func_003A9770);
+INCLUDE_ASM("world/worldview", getTestFocus__10cWorldView14eStreamFocusIDR8t4VectorRf);
 
 INCLUDE_ASM("world/worldview", getNumSections__10cWorldView);
 #ifdef SKIP_ASM

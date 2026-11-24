@@ -1128,6 +1128,48 @@ readClose__17cMCOverlayManager = 0x0023CA70; //type:func
 updateDeviceStateMonitor__17cMCOverlayManager = 0x00241CD8; //type:func
 TriggerPollNoCardError__17cMCOverlayManager = 0x0023EB50; //type:func
 
+// Named from the PSP build by callee alignment
+buySong__C18cBERewardInterfaceiiib = 0x00158558; //type:func
+updatePlayListSongTitles__19cFEStateRequestLine = 0x00197BC8; //type:func
+updatePlayListCheckMarks__19cFEStateRequestLine = 0x00197CA0; //type:func
+updatePlayListCounter__19cFEStateRequestLine = 0x00198118; //type:func
+CancelAsyncLoadScriptBank__16cSSXScriptEngineii = 0x0027B4B8; //type:func
+setScrollVisibile__12cUIScrollBarb = 0x0039DE68; //type:func
+SNDSTRM_pitchmult = 0x003B7FB8; //type:func
+
+// Named from the PSP map by method order (scripts/psp_align_names.py)
+addToComboChain__12cRiderMetrixi = 0x00117638; //type:func
+initOnRestart__17cCameraTriggerMan = 0x0016C968; //type:func
+draw__10cHeartBeati = 0x0017F500; //type:func
+generatePlayList__19cFEStateRequestLine = 0x00197AD8; //type:func
+handleNext__17cOVState_TOPTIMESP8cUIThing = 0x001F8118; //type:func
+readSetSize__17cMCOverlayManageri = 0x0023CAA0; //type:func
+writeSetFileType__17cMCOverlayManager11tMCFileTypei = 0x0023CAE8; //type:func
+getDeviceState__17cMCOverlayManager = 0x00241B20; //type:func
+_$_12cCommChannel = 0x00255800; //type:func
+GetNextAvailableAsyncBankID__16cSSXScriptEngine = 0x0027B528; //type:func
+FillOrientationFromStartPointInfo__16cSSXScriptEngineP6cRiderR8t4VectorRfN23 = 0x0027B750; //type:func
+FillOrientationFromRiderOrientationInfo__16cSSXScriptEngineP6cRiderR8t4VectorRfN23 = 0x0027B948; //type:func
+FillOrientationFromObjectOrientationInfo__16cSSXScriptEngineiR8t4VectorRfN2312eBESectionIDP8t4Vector = 0x0027BB08; //type:func
+AllocScriptSetupInfo__16cSSXScriptEngine = 0x0027BD78; //type:func
+ReleaseScriptSetupInfo__16cSSXScriptEngineP19tSSXScriptSetupInfo = 0x0027BD90; //type:func
+BuildCharacterBitRoleArray__16cSSXScriptEnginePiiii = 0x0027BDB8; //type:func
+_$_15cBXScriptEngine = 0x00281ED8; //type:func
+PurgeBXEngine__15cBXScriptEngine = 0x00282020; //type:func
+Update__15cBXScriptEngine = 0x002820B0; //type:func
+DeInitScriptObject__13cScriptObject = 0x002832D8; //type:func
+PauseObjScript__13cScriptObject = 0x00283320; //type:func
+ResumeObjScript__13cScriptObject = 0x002833A8; //type:func
+SetBaseVolume__15cStreamInstancei = 0x002A9F30; //type:func
+_$_15cAIFwdDiffCache = 0x00327828; //type:func
+addUVScrollModifier__9cMoveNodeP17cUVScrollModifier = 0x00355550; //type:func
+addTexFlipModifier__9cMoveNodeP16cTexFlipModifier = 0x003555A8; //type:func
+addPhysicsModifier__9cMoveNodeP16cPhysicsModifier = 0x00355600; //type:func
+evalAtFrameFloat__C19cUIAnimationChanneli = 0x003971C8; //type:func
+getAnimChanType__C19cUIAnimationChannel = 0x00397278; //type:func
+getFocus__10cWorldView14eStreamFocusIDR8t4VectorRf = 0x003A96E0; //type:func
+getTestFocus__10cWorldView14eStreamFocusIDR8t4VectorRf = 0x003A9770; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1295,7 +1337,7 @@ cScriptCameraController_cScriptCameraController = 0x00168FE8; //type:func
 addCamera__23cScriptCameraControllerP16cScriptObjCamera = 0x00169190; //type:func
 cManualCameraController_cManualCameraController = 0x0015CD80; //type:func
 cCamera_cCamera = 0x0015DC70; //type:func
-cCameraTriggerMan_setInGameTriggers = 0x0016D1B8; //type:func
+setInGameTriggers__17cCameraTriggerMan = 0x0016D1B8; //type:func
 cCamera_resetChaseControllerSwitches = 0x0015DC18; //type:func
 _$_14tCameraTrigger = 0x0016C5A8; //type:func
 init__18cCameraTriggerList = 0x0016BF20; //type:func
@@ -1308,8 +1350,8 @@ insert__18cCameraTriggerListP14tCameraTriggeri = 0x0016C120; //type:func
 purge__18cActiveTriggerList = 0x0016C628; //type:func
 cActiveTriggerList_add = 0x0016C718; //type:func
 init__19cCameraTriggerStack = 0x0016D200; //type:func
-cCameraTriggerMan_purge = 0x0016CBE0; //type:func
-cCameraTriggerMan_cleanupOnExit = 0x0016C9B0; //type:func
+purge__17cCameraTriggerMan = 0x0016CBE0; //type:func
+cleanupOnExit__17cCameraTriggerMan = 0x0016C9B0; //type:func
 streamIn__17cCameraTriggerManPc = 0x0016CE30; //type:func
 cCameraTriggerMan_loadTriggers = 0x0016CDC8; //type:func
 get_uint__FPPcRUi = 0x002D2558; //type:func

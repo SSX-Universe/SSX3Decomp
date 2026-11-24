@@ -7,11 +7,11 @@ INCLUDE_ASM("scripter/scriptobj", _$_13cScriptObject);
 
 INCLUDE_ASM("scripter/scriptobj", InitScriptObject__13cScriptObject);
 
-INCLUDE_ASM("scripter/scriptobj", func_002832D8);
+INCLUDE_ASM("scripter/scriptobj", DeInitScriptObject__13cScriptObject);
 
-INCLUDE_ASM("scripter/scriptobj", func_00283320);
+INCLUDE_ASM("scripter/scriptobj", PauseObjScript__13cScriptObject);
 
-INCLUDE_ASM("scripter/scriptobj", func_002833A8);
+INCLUDE_ASM("scripter/scriptobj", ResumeObjScript__13cScriptObject);
 
 INCLUDE_ASM("scripter/scriptobj", OnStartObjectUse__13cScriptObjecti);
 #ifdef SKIP_ASM

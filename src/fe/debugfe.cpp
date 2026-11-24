@@ -195,7 +195,7 @@ INCLUDE_ASM("fe/debugfe", func_0017E5C8);
 
 INCLUDE_ASM("fe/debugfe", update__10cHeartBeat);
 
-INCLUDE_ASM("fe/debugfe", func_0017F500);
+INCLUDE_ASM("fe/debugfe", draw__10cHeartBeati);
 
 INCLUDE_ASM("fe/debugfe", __8cDebugFE);
 

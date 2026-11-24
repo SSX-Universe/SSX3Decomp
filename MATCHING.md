@@ -16,7 +16,7 @@ Snapshot as of 2026-11-25.
 | Not started | 14,079 | 93.29% |
 | **Total** | **15,092** | |
 
-Code matched: 62,808 of 3,320,616 bytes (1.89%).
+Code matched: 62,808 of 3,320,780 bytes (1.89%).
 
 ## Per-file summary
 
@@ -58,8 +58,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldview` | 3 | 1 | 22 | 26 |
 | `ai/rider` | 3 | 0 | 111 | 114 |
 | `be/beintmission` | 3 | 0 | 49 | 52 |
-| `be/beintscore` | 3 | 0 | 15 | 18 |
+| `be/beintscore` | 3 | 0 | 18 | 21 |
 | `fe/fepopup` | 2 | 1 | 302 | 305 |
+| `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
 | `render/screentint` | 3 | 0 | 2 | 5 |
 | `replay/frameptr` | 3 | 0 | 12 | 15 |
@@ -167,9 +168,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001A3300` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001A34A8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001A7BB0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001A8768` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001A94D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DCCA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD918` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DDDD8` | 1 | 0 | 0 | 1 |
@@ -1258,9 +1256,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 3 not started (3 total)
 
-### `221FA8`
+### `222010`
 
-0 matching, 0 partial, 5 not started (5 total)
+0 matching, 0 partial, 4 not started (4 total)
 
 ### `227A28`
 
@@ -1958,9 +1956,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 2 not started (2 total)
 
-### `56390`
+### `56848`
 
-0 matching, 0 partial, 7 not started (7 total)
+0 matching, 0 partial, 4 not started (4 total)
 
 ### `56AB0`
 
@@ -2113,26 +2111,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `A44B0`
 
 0 matching, 0 partial, 2 not started (2 total)
-
-### `A4DC8`
-
-0 matching, 0 partial, 48 not started (48 total)
-
-### `A8BB8`
-
-0 matching, 0 partial, 12 not started (12 total)
-
-### `A9770`
-
-0 matching, 0 partial, 19 not started (19 total)
-
-### `AA4E0`
-
-0 matching, 0 partial, 15 not started (15 total)
-
-### `AEDD0`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `CBFC0`
 
@@ -2961,30 +2939,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001A34A8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001A7BB0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001A7BB0()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001A8768`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001A8768()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001A94D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001A94D8()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DCCA8`
 
@@ -5413,7 +5367,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintscore`
 
-3 matching, 0 partial, 15 not started (18 total)
+3 matching, 0 partial, 18 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5703,7 +5657,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetaccount`
 
-0 matching, 0 partial, 50 not started (50 total)
+3 matching, 0 partial, 145 not started (148 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_001A7BB0()` | Matching | 100.00% | 8 |
+| `func_001A8768()` | Matching | 100.00% | 8 |
+| `func_001A94D8()` | Matching | 100.00% | 8 |
 
 ### `fe/festatenetconfig`
 
@@ -5800,7 +5760,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/inputmap`
 
-0 matching, 0 partial, 6 not started (6 total)
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `input/inputparse`
 

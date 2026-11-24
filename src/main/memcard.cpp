@@ -45,9 +45,9 @@ INCLUDE_ASM("main/memcard", func_0023CA28);
 
 INCLUDE_ASM("main/memcard", readClose__17cMCOverlayManager);
 
-INCLUDE_ASM("main/memcard", func_0023CAA0);
+INCLUDE_ASM("main/memcard", readSetSize__17cMCOverlayManageri);
 
-INCLUDE_ASM("main/memcard", func_0023CAE8);
+INCLUDE_ASM("main/memcard", writeSetFileType__17cMCOverlayManager11tMCFileTypei);
 
 INCLUDE_ASM("main/memcard", writeClose__17cMCOverlayManager);
 
@@ -1684,7 +1684,7 @@ int cMCOverlayManager::getMaxDevicesSupported()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_00241B20);
+INCLUDE_ASM("main/memcard", getDeviceState__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", updateDeviceStateMonitor__17cMCOverlayManager);
 

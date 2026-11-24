@@ -60,7 +60,7 @@ INCLUDE_ASM("ui/uiscreen", func_0039D968);
 
 INCLUDE_ASM("ui/uiscreen", setValues__12cUIScrollBariii);
 
-INCLUDE_ASM("ui/uiscreen", func_0039DE68);
+INCLUDE_ASM("ui/uiscreen", setScrollVisibile__12cUIScrollBarb);
 
 INCLUDE_ASM("ui/uiscreen", func_0039DF28);
 
