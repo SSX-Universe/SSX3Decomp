@@ -14,3 +14,8 @@ stubs, almost all as `extern "C"` functions. So nearly every function not done h
 reference body there. Its `MATCHING.md` is a stale 2026-08-02 snapshot (1,433), and
 `devvydont_matched_todo.tsv` was built from that snapshot, so it lists only 980 of them. Find a body by
 searching their `src/` for the address or name.
+
+**Decision (2026-11-25): port it.** For each function, take its matching body as the structural reference and
+rewrite it in this project's style (member function, real class/member names, no `extern "C"`, no `self`,
+no raw casts), then check it with `check_func.py` as usual. `scripts/devvy_body.py <symbol|0xADDR>` prints
+its body for a function (needs a clone at `$DEVVY_SRC`, default `../devvy-ssx3`).
