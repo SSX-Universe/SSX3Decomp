@@ -54,4 +54,49 @@ public:
     /* 0x0 */ cWScriptProcess* List;
 };
 
+struct tMissionMenuQueueEntry {
+    /* 0x0 */ unsigned int MissionId;
+    /* 0x4 */ int Cmd;
+    /* 0x8 */ int Being;
+};
+
+// Mission commands from the front end, waiting to be run. Size 0xC8.
+struct tMissionMenuQueue {
+    tMissionMenuQueue();
+    void init();
+
+    /* 0x00 */ int Current;
+    /* 0x04 */ int Next;
+    /* 0x08 */ tMissionMenuQueueEntry Queue[16];
+};
+
+class cWorld;
+struct tWScriptProcessData;
+namespace luno {
+class cLunoTable;
+}
+
+// The world-script manager. The PS2 base class (cWScriptManState) is 0x84 bytes smaller than the PSP
+// build's, and there is one word less between World and IdleList. Only the members used by decompiled code
+// are declared.
+class cWScriptMan {
+public:
+    void purgeGlobalTables();
+    void unloadSection(unsigned int sectionId);
+    void activeSection(unsigned int sectionId);
+    void purgeMissions();
+    cWScriptProcess* addProcess(unsigned int sectionId, const tWScriptProcessData* data, bool start);
+    const char* getScriptCode(tResourceID scriptId) const;
+    void purgeSection(unsigned int sectionId);
+
+    /* 0x000 */ char Unknown000[0x28C];
+    /* 0x28C */ cWorld* World;
+    /* 0x290 */ char Unknown290[0x24];
+    /* 0x2B4 */ cProcessList IdleList;
+    /* 0x2B8 */ cProcessList ActiveList;
+    /* 0x2BC */ cProcessList AddList;
+    /* 0x2C0 */ cCollectPool CollectPools[1];
+    /* 0x3CC */ luno::cLunoTable* GlobalTables[50];
+};
+
 #endif /* WSCRIPT_WSCRIPTMAN_H */

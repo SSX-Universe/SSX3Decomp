@@ -46,7 +46,7 @@ int cWorld::getNumProcessScripts(unsigned int section) const
 
 INCLUDE_ASM("world/world", getProcessScripts__C6cWorldUi);
 #ifdef SKIP_ASM
-void* cWorld::getProcessScripts(unsigned int section) const
+const tWScriptProcessData* cWorld::getProcessScripts(unsigned int section) const
 {
     return m_pWScriptCache->mpCache[section].getProcessScripts();
 }

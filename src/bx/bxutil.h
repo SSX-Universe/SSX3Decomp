@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-extern "C" void MEM_copy(void* dest, const void* source, int count);
+#include "realmem.h"
 
 // Pseudo-random number generator: a 192-bit add-with-carry state. The game keeps one per stream
 // (BXrandom, AIrandom, GMrandom) so replays and network games can save and restore each one.

@@ -5,7 +5,7 @@
 
 class cRider;
 
-extern "C" void MEM_fill(void* dest, int value, int size);
+#include "realmem.h"
 
 enum eHUDFXID {
     kHFX_TrickName = 0,

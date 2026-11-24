@@ -2,6 +2,10 @@
 #include "hashvalue.h"
 #include "wscript/wscriptman.h"
 #include "wscript/wscriptmission.h"
+#include "world/world.h"
+#include "world/wscriptcache.h"
+#include "luno/lunotable.h"
+#include "realmem.h"
 
 INCLUDE_ASM("wscript/wscriptman", __11cWScriptMan);
 
@@ -10,6 +14,19 @@ INCLUDE_ASM("wscript/wscriptman", _$_11cWScriptMan);
 INCLUDE_ASM("wscript/wscriptman", init__11cWScriptMan);
 
 INCLUDE_ASM("wscript/wscriptman", purgeGlobalTables__11cWScriptMan);
+#ifdef SKIP_ASM
+void cWScriptMan::purgeGlobalTables()
+{
+    for (int i = 0; i < 50; i++)
+    {
+        if (GlobalTables[i])
+        {
+            delete GlobalTables[i];
+            GlobalTables[i] = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", rebuildGlobalTables__11cWScriptMan);
 
@@ -18,16 +35,57 @@ INCLUDE_ASM("wscript/wscriptman", func_00308B58);
 INCLUDE_ASM("wscript/wscriptman", func_00308B78);
 
 INCLUDE_ASM("wscript/wscriptman", activeSection__11cWScriptManUi);
+#ifdef SKIP_ASM
+void cWScriptMan::activeSection(unsigned int sectionId)
+{
+    int numScripts = World->getNumProcessScripts(sectionId);
+    const tWScriptProcessData* scripts = World->getProcessScripts(sectionId);
+
+    for (int i = 0; i < numScripts; i++)
+    {
+        addProcess(sectionId, &scripts[i], false);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", setupMissions__11cWScriptMan);
 
 INCLUDE_ASM("wscript/wscriptman", func_00308DB8);
 
 INCLUDE_ASM("wscript/wscriptman", purgeMissions__11cWScriptMan);
+#ifdef SKIP_ASM
+void cWScriptMan::purgeMissions()
+{
+    ActiveList.deleteAll();
+    AddList.deleteAll();
+    IdleList.deleteAll();
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", purgeSection__11cWScriptManUi);
+#ifdef SKIP_ASM
+void cWScriptMan::purgeSection(unsigned int sectionId)
+{
+    IdleList.unloadSection(sectionId);
+    ActiveList.unloadSection(sectionId);
+    AddList.unloadSection(sectionId);
+
+    if (GlobalTables[sectionId])
+    {
+        delete GlobalTables[sectionId];
+        GlobalTables[sectionId] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", unloadSection__11cWScriptManUi);
+#ifdef SKIP_ASM
+void cWScriptMan::unloadSection(unsigned int sectionId)
+{
+    purgeSection(sectionId);
+    World->getWScriptCache()->unload(sectionId);
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", initMissions__11cWScriptMan);
 
@@ -35,7 +93,7 @@ INCLUDE_ASM("wscript/wscriptman", func_00309118);
 
 INCLUDE_ASM("wscript/wscriptman", func_00309270);
 
-INCLUDE_ASM("wscript/wscriptman", cWScriptMan_addProcess);
+INCLUDE_ASM("wscript/wscriptman", addProcess__11cWScriptManUiPC19tWScriptProcessDatab);
 
 INCLUDE_ASM("wscript/wscriptman", cWScriptMan_addProcess1);
 
@@ -66,6 +124,16 @@ INCLUDE_ASM("wscript/wscriptman", func_00309AA0);
 INCLUDE_ASM("wscript/wscriptman", func_00309B00);
 
 INCLUDE_ASM("wscript/wscriptman", getScriptCode__C11cWScriptManG11tResourceID);
+#ifdef SKIP_ASM
+const char* cWScriptMan::getScriptCode(tResourceID scriptId) const
+{
+    if (scriptId.m_ID != tResourceID::Invalid().m_ID)
+    {
+        return World->getWScriptScript(scriptId);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", func_00309BA8);
 
@@ -368,8 +436,22 @@ INCLUDE_ASM("wscript/wscriptman", func_0030C6C8);
 INCLUDE_ASM("wscript/wscriptman", func_0030C700);
 
 INCLUDE_ASM("wscript/wscriptman", __17tMissionMenuQueue);
+#ifdef SKIP_ASM
+tMissionMenuQueue::tMissionMenuQueue()
+{
+    init();
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", init__17tMissionMenuQueue);
+#ifdef SKIP_ASM
+void tMissionMenuQueue::init()
+{
+    Current = 0;
+    Next = 0;
+    MEM_fill(Queue, 0, sizeof(Queue));
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", func_0030C790);
 

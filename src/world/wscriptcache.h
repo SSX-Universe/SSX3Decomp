@@ -4,12 +4,14 @@
 #include "common.h"
 
 class cWorld;
+struct tWScriptProcessData;
 
 // The world scripts of one section. Size 0xC. Only the members used by decompiled code are declared.
 class cWScriptCacheEntry {
 public:
     int getNumProcessScripts() const;
-    void* getProcessScripts() const;
+    const tWScriptProcessData* getProcessScripts() const;
+    void unload();
 
     /* 0x0 */ char Unknown0[0xC];
 };
@@ -17,6 +19,8 @@ public:
 // The world scripts of the loaded sections. Size 0x10.
 class cWScriptCache {
 public:
+    void unload(unsigned int section) { mpCache[section].unload(); }
+
     /* 0x0 */ cWorld* mpWorld;
     /* 0x4 */ cWScriptCacheEntry* mpCache;
     /* 0x8 */ unsigned int mNumSections;

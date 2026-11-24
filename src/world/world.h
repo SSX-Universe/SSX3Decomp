@@ -5,6 +5,8 @@
 
 class cWorldCache;
 class cWScriptCache;
+struct tResourceID;
+struct tWScriptProcessData;
 
 // The loaded world. Only the members used by decompiled code are declared.
 class cWorld {
@@ -13,7 +15,9 @@ public:
     void update();
     void resetMap();
     int getNumProcessScripts(unsigned int section) const;
-    void* getProcessScripts(unsigned int section) const;
+    const tWScriptProcessData* getProcessScripts(unsigned int section) const;
+    const char* getWScriptScript(const tResourceID& scriptId);
+    cWScriptCache* getWScriptCache() const { return m_pWScriptCache; }
 
     /* 0x0 */ cWorldCache* m_pWorldCache;
     /* 0x4 */ cWScriptCache* m_pWScriptCache;

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 880 | 5.83% |
+| Matching | 888 | 5.88% |
 | Partial | 21 | 0.14% |
-| Not started | 14,191 | 94.03% |
+| Not started | 14,183 | 93.98% |
 | **Total** | **15,092** | |
 
-Code matched: 51,624 of 3,320,236 bytes (1.55%).
+Code matched: 52,232 of 3,320,236 bytes (1.57%).
 
 ## Per-file summary
 
@@ -28,8 +28,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 37 | 6 | 2 | 45 |
+| `wscript/wscriptman` | 21 | 1 | 87 | 109 |
 | `be/beintnewrace` | 14 | 0 | 16 | 30 |
-| `wscript/wscriptman` | 13 | 1 | 95 | 109 |
 | `ui/uistate` | 13 | 0 | 6 | 19 |
 | `ai/ridermetrix` | 12 | 0 | 53 | 65 |
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
@@ -7107,19 +7107,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptman`
 
-13 matching, 1 partial, 95 not started (109 total)
+21 matching, 1 partial, 87 not started (109 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cWScriptMan::purgeMissions` | Matching | 100.00% | 56 |
+| `cWScriptMan::purgeSection(unsigned int)` | Matching | 100.00% | 112 |
 | `cProcessList::deleteAll` | Matching | 100.00% | 80 |
 | `cProcessList::addProcess(cWScriptProcess *)` | Matching | 100.00% | 16 |
 | `cProcessList::addProcess(cWScriptMission *)` | Matching | 100.00% | 16 |
 | `cProcessList::findProcess(unsigned int) const` | Matching | 100.00% | 48 |
 | `cProcessList::findProcess(cWScriptProcess *) const` | Matching | 100.00% | 48 |
+| `tMissionMenuQueue::tMissionMenuQueue(void)` | Matching | 100.00% | 40 |
+| `tMissionMenuQueue::init` | Matching | 100.00% | 48 |
+| `cWScriptMan::activeSection(unsigned int)` | Matching | 96.88% | 128 |
 | `cProcessList::~cProcessList(void)` | Matching | 96.88% | 128 |
 | `cProcessList::findMission(unsigned int) const` | Matching | 96.15% | 104 |
+| `cWScriptMan::purgeGlobalTables` | Matching | 95.45% | 88 |
+| `cWScriptMan::unloadSection(unsigned int)` | Matching | 95.00% | 80 |
 | `cProcessList::appendProcess(cWScriptProcess *)` | Matching | 95.00% | 80 |
 | `cProcessList::removeProcess(cWScriptProcess *)` | Matching | 95.00% | 80 |
+| `cWScriptMan::getScriptCode(tResourceID) const` | Matching | 92.86% | 56 |
 | `cProcessList::getCount(void) const` | Matching | 92.86% | 56 |
 | `cProcessList::findProcess(char const *) const` | Matching | 92.86% | 56 |
 | `cProcessList::findMission(char const *) const` | Matching | 92.86% | 56 |

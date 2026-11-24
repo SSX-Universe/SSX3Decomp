@@ -2,12 +2,20 @@
 #define WSCRIPT_WSCRIPTPROCESS_H
 
 #include "common.h"
+#include "wscript/wscriptman.h"
 
 class cWScriptMan;
 class cWScriptTask;
 class cLunoTable;
 class cReplayFramePtr;
-struct tWScriptProcessData;
+// A process script's entry in the world data. Size 0x40.
+struct tWScriptProcessData {
+    /* 0x00 */ unsigned int ProcessId;
+    /* 0x04 */ int NumTasks;
+    /* 0x08 */ int Unknown08;  // unnamed in the PSP DWARF
+    /* 0x0C */ tResourceID ProcessScriptId[3];
+    /* 0x18 */ tResourceID EventScriptId[10];
+};
 struct tWScriptEvent;
 
 // The part of a process's state that is saved into replays. Size 0x10.
