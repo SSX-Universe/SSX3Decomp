@@ -5,16 +5,6 @@
 #include "ui/uithing.h"
 
 // A linked list of UI things. Size 0x1C. Only the members used by decompiled code are declared.
-// A list node. The list's mStart and mEnd are sentinels; mEnd links to itself.
-class cListNode {
-public:
-    bool isSentinel() { return mpNext == this; }
-
-    /* 0x0 */ cListNode* mpPrev;
-    /* 0x4 */ cListNode* mpNext;
-    /* 0x8 */ char Unknown8[0x4];
-};
-
 // A linked list of UI things. Size 0x1C.
 class cList {
 public:

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,002 | 6.64% |
+| Matching | 1,004 | 6.65% |
 | Partial | 30 | 0.20% |
-| Not started | 14,060 | 93.16% |
+| Not started | 14,058 | 93.15% |
 | **Total** | **15,092** | |
 
-Code matched: 64,064 of 3,320,780 bytes (1.93%).
+Code matched: 64,256 of 3,320,780 bytes (1.93%).
 
 ## Per-file summary
 
@@ -39,11 +39,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/fememcard` | 8 | 1 | 57 | 66 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
+| `ui/uitext` | 8 | 0 | 7 | 15 |
 | `world/chunkresolve` | 8 | 0 | 17 | 25 |
 | `ai/ai` | 7 | 0 | 53 | 60 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
 | `path/pathsys` | 6 | 0 | 25 | 31 |
-| `ui/uitext` | 6 | 0 | 9 | 15 |
 | `ui/uithing` | 5 | 1 | 12 | 18 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `animation/animsequencer` | 5 | 0 | 33 | 38 |
@@ -6802,12 +6802,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uitext`
 
-6 matching, 0 partial, 9 not started (15 total)
+8 matching, 0 partial, 7 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIText::setAsciiString(char const *)` | Matching | 100.00% | 32 |
 | `cUIText::setUnicodeString(unsigned short const *)` | Matching | 100.00% | 32 |
+| `cUIText::setUnicodeStringByID(unsigned int)` | Matching | 100.00% | 48 |
+| `cUIText::setAsciiStringPrivate(char const *)` | Matching | 97.22% | 144 |
 | `cUIText::getNumTextLines` | Matching | 96.39% | 112 |
 | `cUIText::deleteText` | Matching | 95.45% | 88 |
 | `cUIText::getAsciiString(void) const` | Matching | 90.00% | 40 |

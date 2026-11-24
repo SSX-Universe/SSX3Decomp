@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ui/uiengine.h"
 
-INCLUDE_ASM("ui/uiengine", UIAsciiToUnicode);
+INCLUDE_ASM("ui/uiengine", UIAsciiToUnicode__FPUsPCc);
 
 INCLUDE_ASM("ui/uiengine", func_00397B08);
 

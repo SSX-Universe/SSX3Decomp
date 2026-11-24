@@ -9,21 +9,53 @@ class cUIScreen;
 class cUIAnimation;
 class cUIRenderContext;
 struct tUIBaseObject;
+struct tARGB;
+class cUIInput;
+class cListOperator;
 
-class cUIThing {
+// A list node. A list's mStart and mEnd are sentinels; mEnd links to itself. Size 0xC.
+class cListNode {
 public:
-    void render2D(float, float);
-    void update(unsigned short FrameNum);
+    bool isSentinel() { return mpNext == this; }
+
+    virtual ~cListNode();
+    virtual void traverseFlat(cListOperator* op);
+    virtual void traverseRecurse(cListOperator* op);
+
+    /* 0x0 */ cListNode* mpPrev;
+    /* 0x4 */ cListNode* mpNext;
+    // vtable pointer at 0x8
+};
+
+// A UI element. The virtual order is the retail cUIText vtable's (D_00494588).
+class cUIThing : public cListNode {
+public:
+    virtual ~cUIThing();
+    virtual void setActive(bool active);
+    virtual void setCached(bool cached);
+    virtual void setEnabled(bool enabled);
+    virtual void setFocus(bool focus);
+    virtual void setStatic(bool isStatic);
+    virtual void setVisible(bool visible);
+    virtual void setUIData(tUIBaseObject* data);
+    virtual void setColour(const tARGB& colour);
+    virtual void setChannelData(unsigned short channel, float value);
+    virtual void setChannelDataKCP(unsigned int channel, short* data);
+    virtual cUIThing* getObjectByHashName(unsigned int hashName);
+    virtual bool onInput(const cUIInput* input);
+    virtual void updateLocale();
+    virtual void render2D(float, float);
+    virtual void render3D(cUIRenderContext *);
+    virtual void update(unsigned short FrameNum);
+    virtual void getSize(t3Vector& size);
+    virtual void setSize(const t3Vector& size);
+
     unsigned short getKeyframerEvent(char event);
     void setSound(char index, int soundId);
-    void render3D(cUIRenderContext *);
-    void updateLocale();
-    void setUIData(tUIBaseObject* data);
     void deleteAnimation();
     void playAnimation(cUIAnimation* anim, unsigned char status, unsigned short frame, bool loop);
     void applyPivot(t3Vector* pos, const t3Vector& size);
     void setPosition(const t3Vector& pos) { mPosition = pos; }
-    cUIThing* getObjectByHashName(unsigned int hashName);
 
     // The PSP build has mHashName at 0x3C.
     // Size 4.
@@ -40,7 +72,6 @@ public:
         unsigned int mPivot : 6;
     };
 
-    /* 0x00 */ char Unknown00[0xC];
     /* 0x0C */ cUIAnimation* mpAnim;
     /* 0x10 */ unsigned char mAnimPlaybackStatus;
     /* 0x14 */ tAttrThing mAttr;

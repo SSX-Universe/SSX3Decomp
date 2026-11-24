@@ -1,4 +1,5 @@
 #include "common.h"
+#include <string.h>
 #include "ui/uitext.h"
 
 INCLUDE_ASM("ui/uitext", func_003A0348);
@@ -99,6 +100,20 @@ void cUIText::setAsciiString(const char* string)
 #endif
 
 INCLUDE_ASM("ui/uitext", setAsciiStringPrivate__7cUITextPCc);
+#ifdef SKIP_ASM
+void cUIText::setAsciiStringPrivate(const char* string)
+{
+    setCached(true);
+    setUnicode(false);
+    int length = strlen(string) + 1;
+    if (length < 0x200)
+    {
+        unsigned short unicode[512];
+        UIAsciiToUnicode(unicode, string);
+        setUnicodeStringPrivate(unicode);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uitext", setUnicodeStringWrap__7cUITextPCUs);
 
@@ -114,6 +129,13 @@ void cUIText::setUnicodeString(const unsigned short* string)
 INCLUDE_ASM("ui/uitext", setUnicodeStringPrivate__7cUITextPCUs);
 
 INCLUDE_ASM("ui/uitext", setUnicodeStringByID__7cUITextUi);
+#ifdef SKIP_ASM
+void cUIText::setUnicodeStringByID(unsigned int stringID)
+{
+    mStringID = stringID;
+    setCached(false);
+}
+#endif
 
 INCLUDE_RODATA("ui/uitext", D_00494088);
 
