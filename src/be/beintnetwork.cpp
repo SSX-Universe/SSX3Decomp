@@ -1,6 +1,13 @@
 #include "common.h"
+#include "be/beintnetwork.h"
 
 INCLUDE_ASM("be/beintnetwork", getSyncDataSize__C19cBENetworkInterface);
+#ifdef SKIP_ASM
+int cBENetworkInterface::getSyncDataSize() const
+{
+    return 0xc44;
+}
+#endif
 
 INCLUDE_ASM("be/beintnetwork", func_0014E2C8);
 
