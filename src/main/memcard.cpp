@@ -1,5 +1,6 @@
 #include "common.h"
 #include "main/memcard.h"
+#include "util/bxustr.h"
 
 INCLUDE_ASM("main/memcard", getManager__17cMCOverlayManager);
 
@@ -585,6 +586,18 @@ void cMCOverlayManager::UpdateSaveProgress()
 INCLUDE_ASM("main/memcard", UpdateSave__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", setSelectedDevice__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::setSelectedDevice()
+{
+    if (mLastMountedDevice != mSelectedDevice)
+    {
+        mLastMountedDevice = mSelectedDevice;
+        mCurrDeviceStateLast = 0;
+        mCurrDeviceStateAck = false;
+    }
+    checkDevice(mSelectedDevice);
+}
+#endif
 
 INCLUDE_ASM("main/memcard", selectDevice__17cMCOverlayManageri);
 #ifdef SKIP_ASM
@@ -1216,10 +1229,36 @@ INCLUDE_ASM("main/memcard", func_00241B20);
 INCLUDE_ASM("main/memcard", func_00241CD8);
 
 INCLUDE_ASM("main/memcard", getFileName__17cMCOverlayManager11tMCFileTypePUsi);
+#ifdef SKIP_ASM
+void cMCOverlayManager::getFileName(tMCFileType type, unsigned short* name, int size)
+{
+    switch (type)
+    {
+    case kMCFileType_Replay:
+        strcpy(name, "REP");
+        break;
+    case kMCFileType_Profile:
+        strcpy(name, "GAM");
+        break;
+    case kMCFileType_Settings:
+        strcpy(name, "SET");
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", func_00241DC0);
 
 INCLUDE_ASM("main/memcard", getDeviceNumberString__17cMCOverlayManagerPUsi);
+#ifdef SKIP_ASM
+void cMCOverlayManager::getDeviceNumberString(unsigned short* string, int device)
+{
+    unsigned short format[256];
+
+    strcpy(format, "%d");
+    sprintf(string, format, device + 1);
+}
+#endif
 
 INCLUDE_ASM("main/memcard", func_00241E18);
 

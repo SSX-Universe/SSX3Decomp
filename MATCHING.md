@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 978 | 6.48% |
+| Matching | 981 | 6.50% |
 | Partial | 22 | 0.15% |
-| Not started | 14,092 | 93.37% |
+| Not started | 14,089 | 93.35% |
 | **Total** | **15,092** | |
 
-Code matched: 61,672 of 3,320,616 bytes (1.86%).
+Code matched: 61,936 of 3,320,616 bytes (1.87%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 136 | 7 | 30 | 173 |
-| `main/memcard` | 64 | 1 | 55 | 120 |
+| `main/memcard` | 67 | 1 | 52 | 120 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
@@ -5979,7 +5979,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-64 matching, 1 partial, 55 not started (120 total)
+67 matching, 1 partial, 52 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5999,6 +5999,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::UpdateSaveTooBig` | Matching | 100.00% | 128 |
 | `cMCOverlayManager::UpdatePreSaveFile` | Matching | 100.00% | 152 |
 | `cMCOverlayManager::UpdateSaveFile` | Matching | 100.00% | 128 |
+| `cMCOverlayManager::setSelectedDevice` | Matching | 100.00% | 56 |
 | `cMCOverlayManager::selectDevice(int)` | Matching | 100.00% | 8 |
 | `cMCOverlayManager::UpdateSaveClosing` | Matching | 100.00% | 184 |
 | `cMCOverlayManager::UpdateLoadFailed` | Matching | 100.00% | 152 |
@@ -6016,6 +6017,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::UpdateInitDeleteConfirm` | Matching | 100.00% | 208 |
 | `cMCOverlayManager::RetryCardOp` | Matching | 99.98% | 192 |
 | `cMCOverlayManager::ManagerGainState` | Matching | 99.94% | 64 |
+| `cMCOverlayManager::getFileName(tMCFileType, unsigned short *, int)` | Matching | 99.06% | 128 |
 | `cMCOverlayManager::UpdateLoadProgress` | Matching | 99.04% | 416 |
 | `cMCOverlayManager::UpdateSaveProgress` | Matching | 98.61% | 288 |
 | `cMCOverlayManager::UpdateInitDeleteProgress` | Matching | 98.61% | 288 |
@@ -6036,6 +6038,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::getMaxDevicesSupported` | Matching | 95.83% | 96 |
 | `cMCOverlayManager::CancelCardOp(bool)` | Matching | 95.79% | 96 |
 | `cMCOverlayManager::UpdateFormatFailed` | Matching | 95.45% | 88 |
+| `cMCOverlayManager::getDeviceNumberString(unsigned short *, int)` | Matching | 94.50% | 80 |
 | `cMCOverlayManager::UpdateCheckCardsWait` | Matching | 94.44% | 72 |
 | `cMCOverlayManager::managerDeviceSelectUpdate` | Partial | 92.93% | 328 |
 | `cMCOverlayManager::checkDevice(int)` | Matching | 92.86% | 56 |

@@ -63,6 +63,12 @@ enum tMCOverlayManagerState {
     kMCOverlay_CardChanged = 56,
 };
 
+enum tMCFileType {
+    kMCFileType_Replay = 0,
+    kMCFileType_Profile = 1,
+    kMCFileType_Settings = 2,
+};
+
 enum tMCOverlayManagerAction {
     kMCOVAction_LoadSave = 0,
     kMCOVAction_DeviceSelect = 1,
@@ -196,6 +202,8 @@ public:
     void UpdateSaveCorrupt();
     void selectDevice(int device);
     void setSelectedDevice();
+    void getDeviceNumberString(unsigned short* string, int device);
+    void getFileName(tMCFileType type, unsigned short* name, int size);
     bool hasCardStatusCriticalError();
     void UpdateLoadClosing();
     void UpdateSaveClosing();
@@ -304,9 +312,10 @@ public:
     /* 0x430 */ int mLastCheckDevice;
     /* 0x434 */ cMemCard* mpMemCard;
     /* 0x438 */ int mCurrDeleteFile; // PSP 0x33C
-    /* 0x43C */ char Unknown43C[0x4];
+    /* 0x43C */ int mCurrDeviceStateLast; // sDeviceState in the PSP build
     /* 0x440 */ bool mCurrDeviceStateAck; // PSP 0x344
-    /* 0x444 */ char Unknown444[0x304];
+    /* 0x444 */ int mLastMountedDevice; // PSP 0x348
+    /* 0x448 */ char Unknown448[0x300];
     // vtable pointer at 0x748
 };
 
