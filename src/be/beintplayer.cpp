@@ -35,6 +35,17 @@ INCLUDE_ASM("be/beintplayer", func_00145A98);
 INCLUDE_ASM("be/beintplayer", discard__21cBENewPlayerInterface);
 
 INCLUDE_ASM("be/beintplayer", defaultCtrl__21cBENewPlayerInterface);
+#ifdef SKIP_ASM
+// Gives every player the default control scheme, then reloads the working copy.
+void cBENewPlayerInterface::defaultCtrl()
+{
+    for (int i = 0; i < 6; i++) {
+        cBELibrary::playerDB[i].cControlMap = 0;
+        cBELibrary::playerDB[i].iUseDualShock = 1;
+    }
+    discard();
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_00145C38);
 
