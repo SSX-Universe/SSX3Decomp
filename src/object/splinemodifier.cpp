@@ -1,6 +1,7 @@
 #include "common.h"
 #include "object/splinemodifier.h"
 #include "object/movenode.h"
+#include "util/objectinterface.h"
 
 INCLUDE_ASM("object/splinemodifier", func_00359460);
 
@@ -27,6 +28,14 @@ INCLUDE_ASM("object/splinemodifier", _$_20cMultiSplineModifier);
 INCLUDE_ASM("object/splinemodifier", cMultiSplineModifier_allocNodes);
 
 INCLUDE_ASM("object/splinemodifier", allocInstances__20cMultiSplineModifier);
+#ifdef SKIP_ASM
+void cMultiSplineModifier::allocInstances()
+{
+    for (int i = 0; i < NumModels; i++) {
+        NodeInst[i] = cObjectInterface::getInstanceMan()->allocInstance();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", cMultiSplineModifier_setupNodes);
 
