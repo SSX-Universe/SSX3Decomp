@@ -8,6 +8,7 @@
 class cFlagSet {
 public:
     void render();
+    void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x00 */ char Unknown00[0x5C];
     /* 0x5C */ int mCurrentNumInstances;
@@ -19,6 +20,7 @@ class cFlagManager : public cObjNode {
 public:
     ~cFlagManager();
     virtual void render();
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x10 */ float mCurrentWindFactor;
     /* 0x14 */ float mWindBase;
