@@ -3,6 +3,7 @@
 #include "world/worldcache.h"
 #include "world/wscriptcache.h"
 #include "wscript/wscriptman.h"
+#include "object/instancenode.h"
 
 INCLUDE_ASM("world/world", cWorld_cWorld);
 
@@ -66,6 +67,12 @@ INCLUDE_ASM("world/world", getMissionScripts__C6cWorldUi);
 INCLUDE_ASM("world/world", getSphereTreeInfo__6cWorldPC15tInstanceRecord);
 
 INCLUDE_ASM("world/world", getPolyModelInfo__6cWorldPC15tInstanceRecord);
+#ifdef SKIP_ASM
+tPolyModelList* cWorld::getPolyModelInfo(const tInstanceRecord* instance)
+{
+    return instance->m_pCollideRecord->CollideModel->m_pPolyModelList;
+}
+#endif
 
 INCLUDE_ASM("world/world", func_003A6CE8);
 

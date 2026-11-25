@@ -4,6 +4,8 @@
 #include "common.h"
 
 class cWorldCache;
+struct tInstanceRecord;
+struct tPolyModelList;
 class cWScriptCache;
 struct tResourceID;
 struct tWScriptProcessData;
@@ -12,6 +14,7 @@ struct tWScriptProcessData;
 class cWorld {
 public:
     void init();
+    tPolyModelList* getPolyModelInfo(const tInstanceRecord* instance);
     void update();
     void resetMap();
     int getNumProcessScripts(unsigned int section) const;

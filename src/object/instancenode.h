@@ -14,6 +14,20 @@ class tIntersectInfo;
 
 // A placed world instance. The PS2 record is laid out differently from the PSP one (m_pActiveNode is at
 // 0x98 there). Only the members used by decompiled code are declared.
+struct tPolyModelList;
+
+// A collision model. Only the member used by decompiled code is declared.
+struct tCollideModelRecord {
+    /* 0x0 */ char Unknown0[0x8];
+    /* 0x8 */ tPolyModelList* m_pPolyModelList;
+};
+
+// An instance's collision record.
+struct tCollideRecord {
+    /* 0x0 */ char Unknown0[0xC];
+    /* 0xC */ tCollideModelRecord* CollideModel;
+};
+
 struct tInstanceRecord {
     /* 0x0 */ char Unknown0[0x8];
     /* 0x8 */ int m_iFlags;
@@ -21,7 +35,9 @@ struct tInstanceRecord {
     /* 0x10 */ t4Matrix m_fmTransform;
     /* 0x50 */ char Unknown50[0x28];
     /* 0x78 */ tResourceID m_RID;
-    /* 0x7C */ char Unknown7C[0x24]; // size of the record is 0xA0
+    /* 0x7C */ char Unknown7C[0xC];
+    /* 0x88 */ tCollideRecord* m_pCollideRecord; // PSP 0x9C
+    /* 0x8C */ char Unknown8C[0x14]; // size of the record is 0xA0
 };
 
 // The free list threads through the first word of each unused instance record.
