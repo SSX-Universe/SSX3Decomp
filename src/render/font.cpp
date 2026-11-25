@@ -1,14 +1,21 @@
 #include "common.h"
+#include "render/font.h"
 
 INCLUDE_ASM("render/font", __5cFontPCci);
 
 INCLUDE_ASM("render/font", _$_5cFont);
+#ifdef SKIP_ASM
+cFont::~cFont()
+{
+    purge();
+}
+#endif
 
 INCLUDE_ASM("render/font", loadFont__5cFontPCci);
 
 INCLUDE_ASM("render/font", cFont_linkFont);
 
-INCLUDE_ASM("render/font", func_003919E8);
+INCLUDE_ASM("render/font", purge__5cFont);
 
 INCLUDE_ASM("render/font", cFont_downloadTexture);
 
