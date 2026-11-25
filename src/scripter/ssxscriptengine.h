@@ -65,6 +65,15 @@ struct tSSXScriptSetupInfo {
     /* 0x0C */ int viewIndex;
 };
 
+// The header of a script's data. Size 0x20 in the PSP build. Only the members used by decompiled code are declared.
+struct tSSXScriptHeader {
+    /* 0x00 */ char isTransport;
+    /* 0x01 */ char Unknown01[0x1F];
+};
+
+class cScriptPlayerMain;
+tSSXScriptHeader* GetSSXScriptHeader(cScriptPlayerMain* player);
+
 // A queue of scripted sequences (NIS). Size 0xCC.
 class cSSXScriptEngine;
 
@@ -107,6 +116,8 @@ struct tNISList {
     void WaitOnPendingNextScript();
     void PlayNextScript();
     void PlayNextScriptOnAvailable();
+    bool IsPlayingScriptOwner(cScriptPlayerMain* player);
+    void OnScriptPlay(int requestHandle, cScriptPlayerMain* player);
 
     /* 0x00 */ cSSXScriptEngine* mpNISEngine;
     /* 0x04 */ bool mIsCutSceneHandler;

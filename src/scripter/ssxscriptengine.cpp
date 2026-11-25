@@ -3,6 +3,7 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "scripter/ssxscriptengine.h"
+#include "visualfx/renderstateman.h"
 
 INCLUDE_ASM("scripter/ssxscriptengine", __placement_array_new);
 
@@ -83,7 +84,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00277100);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_002771A8);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002771C8);
+INCLUDE_ASM("scripter/ssxscriptengine", IsPlayingScriptOwner__8tNISListP17cScriptPlayerMain);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00277248);
 
@@ -92,6 +93,19 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00277298);
 INCLUDE_ASM("scripter/ssxscriptengine", func_002772B8);
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnScriptPlay__8tNISListiP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+// A transport script (one whose header says so) switches to the custom transport irradiance.
+void tNISList::OnScriptPlay(int requestHandle, cScriptPlayerMain* player)
+{
+    if (IsPlayingScriptOwner(player)) {
+        tSSXScriptHeader* header = GetSSXScriptHeader(player);
+        const char* irradiance = "TRANSP";
+        if (header->isTransport) {
+            cRenderStateMan::setCustomIrradiance(irradiance);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnScriptUpdate__8tNISListiP17cScriptPlayerMainff);
 
