@@ -24,6 +24,8 @@ public:
     void defaultGame();
     void defaultSound();
 
+    static cBEOptionInterface* getThis();
+
     static cBEOptionInterface* instance;
     static tBEOptionDB mOption;
     unsigned int getDefaultQuickKeyMessageHashValue(int message);
