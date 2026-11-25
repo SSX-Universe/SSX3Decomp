@@ -1,10 +1,18 @@
 #include "common.h"
+#include "network/commsystem.h"
+#include "bx/memman.h"
 
-INCLUDE_ASM("network/commsystem", cCommSystem_construct);
+INCLUDE_ASM("network/commsystem", construct__11cCommSystem);
+#ifdef SKIP_ASM
+void cCommSystem::construct()
+{
+    mCommSystem = new ("cCommSystem", 0x20000000, 0) cCommSystem;
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", func_00255898);
 
-INCLUDE_ASM("network/commsystem", cCommSystem_cCommSystem);
+INCLUDE_ASM("network/commsystem", __11cCommSystem);
 
 INCLUDE_ASM("network/commsystem", cCommSystem__cCommSystem);
 
