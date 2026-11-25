@@ -1,6 +1,14 @@
 #include "common.h"
+#include "object/effectmodifier.h"
 
 INCLUDE_ASM("object/effectmodifier", __15cEffectModifierP15tInstanceRecord);
+#ifdef SKIP_ASM
+cEffectModifier::cEffectModifier(tInstanceRecord* instance)
+{
+    Instance = instance;
+    EffectCount++;
+}
+#endif
 
 INCLUDE_ASM("object/effectmodifier", __15cEffectModifierP14cBxReplayFrame);
 

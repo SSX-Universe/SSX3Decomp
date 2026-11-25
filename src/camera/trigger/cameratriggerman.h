@@ -8,6 +8,8 @@
 class cCameraTriggerMan {
 public:
     void streamIn(char* fileBuffer);
+    void setTriggers(int type);
+    void setInGameTriggers();
     void resolve(tResourceID resourceId, char* fileBuffer);
 };
 

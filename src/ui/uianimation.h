@@ -18,10 +18,17 @@ public:
     // vtable pointer at 0x10
 };
 
-class tUIAnimChannel;
+// A channel's data in the animation file. Only the members used by decompiled code are declared.
+class tUIAnimChannel {
+public:
+    /* 0x0 */ char Unknown0[0x2];
+    /* 0x2 */ unsigned short mType;
+};
 
 class cUIAnimationChannel {
 public:
+    unsigned short getAnimChanType() const;
+
     /* 0x000 */ tUIAnimChannel* mpAnimChan;
     
     void setAnimChanData(tUIAnimChannel* pAnimChan);

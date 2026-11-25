@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,025 | 6.79% |
-| Partial | 31 | 0.21% |
-| Not started | 14,036 | 93.00% |
+| Matching | 1,034 | 6.85% |
+| Partial | 32 | 0.21% |
+| Not started | 14,026 | 92.94% |
 | **Total** | **15,092** | |
 
-Code matched: 65,584 of 3,320,780 bytes (1.97%).
+Code matched: 65,968 of 3,320,780 bytes (1.99%).
 
 ## Per-file summary
 
@@ -52,9 +52,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `world/worldview` | 5 | 1 | 20 | 26 |
 | `animation/animsequencer` | 5 | 0 | 33 | 38 |
+| `camera/trigger/cameratriggerman` | 5 | 0 | 12 | 17 |
 | `main/sectionman` | 5 | 0 | 26 | 31 |
-| `camera/trigger/cameratriggerman` | 4 | 0 | 13 | 17 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
+| `main/gamerender` | 3 | 1 | 90 | 94 |
 | `md5` | 4 | 0 | 0 | 4 |
 | `replay/replay` | 4 | 0 | 51 | 55 |
 | `ui/uidef` | 4 | 0 | 10 | 14 |
@@ -82,6 +83,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobj` | 2 | 0 | 6 | 8 |
 | `scripter/scsndmgr` | 2 | 0 | 6 | 8 |
 | `sound/ssxAudio` | 2 | 0 | 81 | 83 |
+| `ui/uianimation` | 2 | 0 | 8 | 10 |
 | `util/objectinterface` | 2 | 0 | 9 | 11 |
 | `visualfx/cutscenetransitionman` | 2 | 0 | 6 | 8 |
 | `worldpainter/worldpainterquery` | 2 | 0 | 109 | 111 |
@@ -438,9 +440,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0042E308` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0042E318` | 1 | 0 | 0 | 1 |
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
+| `ai/airpredictor` | 1 | 0 | 5 | 6 |
 | `ai/computer` | 1 | 0 | 74 | 75 |
 | `ai/rideranim` | 1 | 0 | 33 | 34 |
 | `ai/riderhandler` | 1 | 0 | 3 | 4 |
+| `animation/animmodel` | 1 | 0 | 22 | 23 |
 | `animation/gameanimmap` | 1 | 0 | 0 | 1 |
 | `be/be` | 1 | 0 | 9 | 10 |
 | `be/beintnetwork` | 1 | 0 | 9 | 10 |
@@ -455,16 +459,17 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharequip` | 1 | 0 | 46 | 47 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `luno/lunovm` | 1 | 0 | 5 | 6 |
-| `main/gamerender` | 1 | 0 | 93 | 94 |
 | `main/occlude` | 1 | 0 | 3 | 4 |
 | `main/ssxapp` | 1 | 0 | 16 | 17 |
+| `mem/memfree` | 1 | 0 | 0 | 1 |
 | `movie/ps2/ps2videodriver` | 1 | 0 | 15 | 16 |
+| `object/effectmodifier` | 1 | 0 | 13 | 14 |
 | `object/instancenode` | 1 | 0 | 36 | 37 |
+| `object/skybox` | 1 | 0 | 1 | 2 |
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
-| `ui/uianimation` | 1 | 0 | 9 | 10 |
 | `ui/uiengine` | 1 | 0 | 14 | 15 |
 | `ui/uipair` | 1 | 0 | 0 | 1 |
 | `visualfx/aivisualeffectsman` | 1 | 0 | 4 | 5 |
@@ -5100,7 +5105,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/airpredictor`
 
-0 matching, 0 partial, 6 not started (6 total)
+1 matching, 0 partial, 5 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAirPredictor::initLaunch(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 48 |
 
 ### `ai/aistate`
 
@@ -5225,7 +5234,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animmodel`
 
-0 matching, 0 partial, 23 not started (23 total)
+1 matching, 0 partial, 22 not started (23 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimModel::setScale(float, float)` | Matching | 91.67% | 48 |
 
 ### `animation/animsequencer`
 
@@ -5546,7 +5559,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggerman`
 
-4 matching, 0 partial, 13 not started (17 total)
+5 matching, 0 partial, 12 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5554,6 +5567,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_0016CA10()` | Matching | 100.00% | 8 |
 | `func_0016CF40()` | Matching | 100.00% | 8 |
 | `cCameraTriggerMan::resolve(tResourceID, char *)` | Matching | 90.00% | 40 |
+| `cCameraTriggerMan::setInGameTriggers` | Matching | 87.50% | 32 |
 
 ### `camera/trigger/cameratriggervolumes`
 
@@ -5936,11 +5950,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamerender`
 
-1 matching, 0 partial, 93 not started (94 total)
+3 matching, 1 partial, 90 not started (94 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGame::getCurrentRenderView` | Matching | 100.00% | 24 |
+| `cAIVisualEffectsObjNode::update` | Matching | 91.67% | 48 |
+| `cAIVisualEffectsObjNode::render` | Matching | 91.67% | 48 |
+| `cAIVisualEffectsObjNode::~cAIVisualEffectsObjNode(void)` | Partial | 0.00% | 104 |
 
 ### `main/gamestate`
 
@@ -6108,7 +6125,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `mem/memfree`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEM_free` | Matching | 90.00% | 40 |
 
 ### `mem/meminit`
 
@@ -6144,7 +6165,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/effectmodifier`
 
-0 matching, 0 partial, 14 not started (14 total)
+1 matching, 0 partial, 13 not started (14 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cEffectModifier::cEffectModifier(tInstanceRecord *)` | Matching | 90.67% | 48 |
 
 ### `object/flagnode`
 
@@ -6226,7 +6251,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/skybox`
 
-0 matching, 0 partial, 2 not started (2 total)
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSkyBox::cSkyBox(void)` | Matching | 99.00% | 40 |
 
 ### `object/splinemodifier`
 
@@ -6731,11 +6760,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uianimation`
 
-1 matching, 0 partial, 9 not started (10 total)
+2 matching, 0 partial, 8 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIAnimationChannel::setAnimChanData(tUIAnimChannel *)` | Matching | 100.00% | 8 |
+| `cUIAnimationChannel::getAnimChanType(void) const` | Matching | 87.50% | 32 |
 
 ### `ui/uidef`
 

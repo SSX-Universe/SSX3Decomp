@@ -1,4 +1,5 @@
 #include "common.h"
+#include "animation/animmodel.h"
 
 INCLUDE_ASM("animation/animmodel", func_0030D840);
 
@@ -9,6 +10,17 @@ INCLUDE_ASM("animation/animmodel", func_0030DB70);
 INCLUDE_ASM("animation/animmodel", func_0030DB90);
 
 INCLUDE_ASM("animation/animmodel", setScale__10cAnimModelff);
+#ifdef SKIP_ASM
+void cAnimModel::setScale(float lengthScale, float widthScale)
+{
+    t4Vector scale;
+    scale.x = lengthScale;
+    scale.y = widthScale;
+    scale.z = widthScale;
+    scale.w = 1.0f;
+    ScaleVect = scale;
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", cAnimModel_compile);
 

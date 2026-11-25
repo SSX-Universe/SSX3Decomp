@@ -1,1 +1,29 @@
-//Known file in project
+#ifndef OBJECT_EFFECTMODIFIER_H
+#define OBJECT_EFFECTMODIFIER_H
+
+#include "common.h"
+
+struct tInstanceRecord;
+
+// A link in an instance's effect list. Size 0xC, vtable pointer at 0x8.
+class cEffectLink {
+public:
+    cEffectLink() { Next = 0; Prev = 0; }
+    virtual ~cEffectLink();
+
+    /* 0x0 */ cEffectLink* Next;
+    /* 0x4 */ cEffectLink* Prev;
+};
+
+// An effect attached to an instance. Size 0x10.
+class cEffectModifier : public cEffectLink {
+public:
+    cEffectModifier(tInstanceRecord* instance);
+    ~cEffectModifier();
+
+    static int EffectCount;
+
+    /* 0xC */ tInstanceRecord* Instance;
+};
+
+#endif /* OBJECT_EFFECTMODIFIER_H */

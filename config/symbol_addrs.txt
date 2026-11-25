@@ -1180,6 +1180,8 @@ ResetIdleListAll__16cSSXScriptEngine = 0x00279488; //type:func
 StopScriptAll__15cBXScriptEngine = 0x00282390; //type:func
 IsPauseMenuAllowed__8tNISList = 0x002770C0; //type:func
 
+setTriggers__17cCameraTriggerMani = 0x0016CF48; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1215,7 +1217,7 @@ initComputerActors__3cAI = 0x00129FF8; //type:func
 cAI_forceAIState = 0x00113B48; //type:func
 initMissionRiders__3cAI = 0x00129C00; //type:func
 cAirPredictor_reset = 0x00113198; //type:func
-cAirPredictor_initLaunch = 0x00113618; //type:func
+initLaunch__13cAirPredictorRC8t4VectorT1 = 0x00113618; //type:func
 cBE_getBE = 0x0014DC80; //type:func
 getInterface__3cBE13eBE_Interface = 0x0014DD58; //type:func
 sprintf = 0x00417828; //type:func

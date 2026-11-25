@@ -49,7 +49,13 @@ INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CF40__Fv);
 void func_0016CF40() {}
 #endif
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CF48);
+INCLUDE_ASM("camera/trigger/cameratriggerman", setTriggers__17cCameraTriggerMani);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", setInGameTriggers__17cCameraTriggerMan);
+#ifdef SKIP_ASM
+void cCameraTriggerMan::setInGameTriggers()
+{
+    setTriggers(2);
+}
+#endif
 

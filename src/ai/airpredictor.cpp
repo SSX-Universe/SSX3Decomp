@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ai/airpredictor.h"
 
 INCLUDE_ASM("ai/airpredictor", __13cAirPredictor);
 
@@ -10,5 +11,16 @@ INCLUDE_ASM("ai/airpredictor", func_00113200);
 
 INCLUDE_ASM("ai/airpredictor", cAirPredictor_startLaunchIntoAir);
 
-INCLUDE_ASM("ai/airpredictor", cAirPredictor_initLaunch);
+INCLUDE_ASM("ai/airpredictor", initLaunch__13cAirPredictorRC8t4VectorT1);
+#ifdef SKIP_ASM
+void cAirPredictor::initLaunch(const t4Vector& launchPos, const t4Vector& launchVel)
+{
+    SimState = 0;
+    PrevTickPos = launchPos;
+    PrevTickVel = launchVel;
+    CurSimPos = launchPos;
+    CurSimVel = launchVel;
+    TotalAirTime = CurAirTime;
+}
+#endif
 

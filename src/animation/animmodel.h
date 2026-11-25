@@ -16,8 +16,12 @@ class cAnimModel {
 public:
     tPose* getSkelPose() { return SkelPoses; }
 
-    /* 0x00 */ char Unknown00[0x2C];
-    /* 0x2C */ tPose* SkelPoses;
+    void setScale(float lengthScale, float widthScale);
+
+    /* 0x000 */ char Unknown000[0x2C];
+    /* 0x02C */ tPose* SkelPoses;
+    /* 0x030 */ char Unknown030[0x110];
+    /* 0x140 */ t4Vector ScaleVect;
 };
 
 #endif /* ANIMATION_ANIMMODEL_H */

@@ -4,6 +4,16 @@
 INCLUDE_ASM("ui/uianimation", evalAtFrameFloat__C19cUIAnimationChanneli);
 
 INCLUDE_ASM("ui/uianimation", getAnimChanType__C19cUIAnimationChannel);
+#ifdef SKIP_ASM
+unsigned short cUIAnimationChannel::getAnimChanType() const
+{
+    if (mpAnimChan)
+    {
+        return mpAnimChan->mType;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uianimation", setAnimChanData__19cUIAnimationChannelP14tUIAnimChannel);
 #ifdef SKIP_ASM

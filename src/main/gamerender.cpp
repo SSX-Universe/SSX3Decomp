@@ -1,5 +1,16 @@
 #include "common.h"
+#include "visualfx/aivisualeffectsman.h"
+#include "object/objnode.h"
 #include "main/game.h"
+
+// The object node that updates and renders the AI visual effects. Size 0x14.
+class cAIVisualEffectsObjNode : public cObjNode {
+public:
+    void update();
+    void render();
+
+    /* 0x10 */ cAIVisualEffectsMan* AIVisualEffectsMan;
+};
 
 INCLUDE_ASM("main/gamerender", set__11cPauseState11tPauseState);
 
@@ -190,8 +201,20 @@ INCLUDE_ASM("main/gamerender", func_00244888);
 INCLUDE_ASM("main/gamerender", _$_23cAIVisualEffectsObjNode);
 
 INCLUDE_ASM("main/gamerender", update__23cAIVisualEffectsObjNode);
+#ifdef SKIP_ASM
+void cAIVisualEffectsObjNode::update()
+{
+    AIVisualEffectsMan->update();
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", render__23cAIVisualEffectsObjNode);
+#ifdef SKIP_ASM
+void cAIVisualEffectsObjNode::render()
+{
+    AIVisualEffectsMan->render();
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", _$_16cSSXStatsObjNode);
 
