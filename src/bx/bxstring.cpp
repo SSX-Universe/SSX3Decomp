@@ -1,4 +1,6 @@
 #include "common.h"
+#include "bx/bxstring.h"
+#include <string.h>
 
 INCLUDE_ASM("bx/bxstring", __9cBXStringRC9cBXString);
 
@@ -58,7 +60,18 @@ INCLUDE_ASM("bx/bxstring", func_00318BC0);
 
 INCLUDE_ASM("bx/bxstring", func_00318BF8);
 
-INCLUDE_ASM("bx/bxstring", cBXString_FindLastOf);
+INCLUDE_ASM("bx/bxstring", find__C9cBXStringci);
+#ifdef SKIP_ASM
+// Returns the offset of the first ch at or after start, or -1.
+int cBXString::find(char ch, int start) const
+{
+    char* found = strchr(Str + start, ch);
+    if (found == 0) {
+        return -1;
+    }
+    return found - Str;
+}
+#endif
 //94.17%
 //https://decomp.me/scratch/p8aRA
 

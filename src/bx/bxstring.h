@@ -13,6 +13,7 @@ public:
     cBXString(const char* str);
     ~cBXString();
 
+    int find(char ch, int start) const;
     void printf(const char* format, ...);
 
     operator const char*() const { return Str; }
