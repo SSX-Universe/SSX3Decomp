@@ -13,7 +13,9 @@ public:
 
     /* 0x000 */ cAppModule* ActiveModule;
     /* 0x004 */ cAppModule* LoadingModule;
-    /* 0x008 */ char Unknown008[0x54];
+    /* 0x008 */ char Unknown008[0x8]; // ExecutionMan, AIUpdatesPerRender
+    /* 0x010 */ int TimerHz;
+    /* 0x014 */ char Unknown014[0x48];
     // vtable pointer at 0x5C
 };
 

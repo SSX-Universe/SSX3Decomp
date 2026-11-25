@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/appman.h"
 #include "world/streamman.h"
 #include <stdio.h>
 
@@ -69,6 +70,16 @@ void cStreamMan::cancelStreamRequest(unsigned int hull)
 #endif
 
 INCLUDE_ASM("world/streamman", setBandWidthLimit__10cStreamMani);
+#ifdef SKIP_ASM
+void cStreamMan::setBandWidthLimit(int bytesPerSecond)
+{
+    // At least 0x8000 bytes per second.
+    int rate = bytesPerSecond < 0x8000 ? 0x8000 : bytesPerSecond;
+    m_iDataRatePerSecond = rate;
+    // Timer ticks to spend on each 32 KB chunk.
+    m_fTicksPerChunk = (float)TheAppMan->TimerHz / ((float)rate * (1.0f / 32768.0f));
+}
+#endif
 
 INCLUDE_ASM("world/streamman", update__10cStreamMan);
 

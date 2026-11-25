@@ -45,6 +45,8 @@ public:
     /* 0xCC */ char* m_pBxChunkMemHandle;
     /* 0xD0 */ char* m_pBxChunkMemPtr;
     /* 0xD4 */ bool m_bLimitBandWidth;
+    /* 0xD8 */ int m_iDataRatePerSecond;
+    /* 0xDC */ float m_fTicksPerChunk;
 };
 
 #endif /* WORLD_STREAMMAN_H */
