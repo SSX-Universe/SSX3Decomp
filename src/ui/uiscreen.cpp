@@ -118,6 +118,12 @@ INCLUDE_ASM("ui/uiscreen", func_0039D008);
 INCLUDE_ASM("ui/uiscreen", cUIScreen_createObjectByStruct);
 
 INCLUDE_ASM("ui/uiscreen", onInput__9cUIScreenPC8cUIInput);
+#ifdef SKIP_ASM
+bool cUIScreen::onInput(const cUIInput* input)
+{
+    return mRootGroup.cUIGroup::onInput(input);
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", update__9cUIScreen);
 #ifdef SKIP_ASM
