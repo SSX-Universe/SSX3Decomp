@@ -81,6 +81,13 @@ cUIThread* cUIScreen::playFrame(unsigned short frame, cUIThread::tType type)
 INCLUDE_ASM("ui/uiscreen", playFrameByThread__9cUIScreenP9cUIThread);
 
 INCLUDE_ASM("ui/uiscreen", parseKeyframePause__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
+#ifdef SKIP_ASM
+// A pause keyframe stops the thread that reached it.
+void cUIScreen::parseKeyframePause(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+{
+    pThread->setActive(false);
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", parseKeyframeJump__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
