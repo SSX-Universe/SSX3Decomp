@@ -57,7 +57,7 @@ INCLUDE_ASM("path/pathsys", getNearAIPaths__C8cPathSysRC8t4VectorPP7cAIPathib);
 
 INCLUDE_ASM("path/pathsys", getNearTrackPaths__C8cPathSysRC8t4VectorPP10cTrackPathi);
 
-INCLUDE_ASM("path/pathsys", cPathSys_resolvePaths);
+INCLUDE_ASM("path/pathsys", loadTrackPaths__8cPathSysPc);
 
 INCLUDE_ASM("path/pathsys", loadAIPaths__8cPathSysPc);
 
