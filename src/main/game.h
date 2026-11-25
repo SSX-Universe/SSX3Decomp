@@ -61,6 +61,7 @@ public:
     void setState(int state, int startupFlag, bool update);
     void updateState();
     cAI* getAI() { return AI; }
+    cGameState* getCurrentStateInstance() { return mCurrentState; }
     cBXNash* getNash() { return BXNash; }
     cInstanceMan* getInstanceMan() { return InstanceMan; }
     void setPreloadState(int iNextState);
@@ -80,7 +81,8 @@ public:
     /* 0x7C */ char Unknown7C[0x8];
     /* 0x84 */ cGameViewMan* ViewMan;
     /* 0x88 */ cInstanceMan* InstanceMan; // PSP 0x8C
-    /* 0x8C */ char Unknown8C[0x178];
+    /* 0x8C */ char Unknown8C[0x174];
+    /* 0x200 */ cGameState* mCurrentState;
     /* 0x204 */ cGameState* mPreloadingState;
     /* 0x208 */ int mPendingPreloadStateID;
     /* 0x20C */ int mPreloadStateID;
