@@ -137,6 +137,10 @@ public:
     cManualCameraAlgorithm();
 };
 
+// The editor's freely moved camera. Size 0x40.
+class cEditorCameraAlgorithm : public cBasicCameraAlgorithm {
+};
+
 class cRiderCameraTarget;
 
 // The base of the chase cameras that follow a rider. Size 0x40.
