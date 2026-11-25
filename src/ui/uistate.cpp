@@ -56,6 +56,12 @@ cUIState* cUIState::getParentState()
 INCLUDE_ASM("ui/uistate", func_003A5AF0);
 
 INCLUDE_ASM("ui/uistate", setUserNum__8cUIStatec);
+#ifdef SKIP_ASM
+void cUIState::setUserNum(char userNum)
+{
+    mUserNum = userNum;
+}
+#endif
 
 INCLUDE_ASM("ui/uistate", func_003A5B00);
 
