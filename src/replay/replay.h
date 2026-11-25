@@ -26,6 +26,7 @@ enum tReplayState {
 // Records and plays back races. Only the members used by decompiled code are declared.
 class cReplayFrame;
 class cReplayFramePtr;
+class cReplayCache;
 
 // One player's replay highlight. Size 0xB4 on PS2. Only what decompiled code uses is declared.
 class cReplayHighlight {
@@ -37,6 +38,7 @@ public:
 
 class cReplay {
 public:
+    cReplayCache* addCache();
     void restoreFrame(cReplayFrame* frame);
     void restoreFrame(cReplayFramePtr* frame);
     bool isActive() const
@@ -75,7 +77,8 @@ public:
     /* 0x3D4 */ cReplayFrame* InstantReplayFrame;
     /* 0x3D8 */ char InstantReplayStats[0xAC]; // tRiderStats
     /* 0x484 */ int PlaybackTick;
-    /* 0x488 */ char Unknown488[0xC]; // PlaybackFrame, InputCache...
+    /* 0x488 */ char Unknown488[4]; // PlaybackFrame
+    /* 0x48C */ cReplayCache* InputCache[2]; // PSP 0x58C, which has 4
     /* 0x494 */ cReplayHighlight Highlight[2]; // PSP 0x59C, which has 4
     /* 0x5FC */ int Chapters[2];
     /* 0x604 */ bool NextFrame;
