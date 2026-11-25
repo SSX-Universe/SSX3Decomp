@@ -1311,6 +1311,8 @@ remPhysicsModifier__14tModifierBlock = 0x00353188; //type:func
 ClearNISPlayListState__16cSSXScriptEngine = 0x0027BF90; //type:func
 restoreFrame__12cPlaybackMan = 0x0026CC18; //type:func
 
+readFromReplayFrame__8cFlagSetP14cBxReplayFrame = 0x0034C378; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1681,7 +1683,7 @@ setupMenus__15cUITemplate_MAP = 0x00200DE8; //type:func
 UnloadFEAsyncFile__15cFEAsyncManageri = 0x001A38C0; //type:func
 cUITemplate_MAP_setupPeakGoals = 0x00205098; //type:func
 cUITemplate_MAP_onUpdate = 0x00202828; //type:func
-cFEAsyncManager_GetFileStatus = 0x001A39C0; //type:func
+GetFileStatus__15cFEAsyncManageri = 0x001A39C0; //type:func
 cFEAsyncManager_Load3PeakPic = 0x001A36E8; //type:func
 cFEAsyncManager_Load1PeakPic = 0x001A3768; //type:func
 cUITemplate_MAP_showEventPath = 0x00206690; //type:func

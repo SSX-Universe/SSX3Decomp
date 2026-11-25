@@ -2,6 +2,14 @@
 #include "sound/streamsys.h"
 
 INCLUDE_ASM("sound/streamsys", Set3DPosition__15cStreamInstanceii);
+#ifdef SKIP_ASM
+void cStreamInstance::Set3DPosition(int azimuth, int elevation)
+{
+    SNDSYS_entercritical();
+    SNDSTRM_setazimuth(mHandle, azimuth, elevation);
+    SNDSYS_leavecritical();
+}
+#endif
 
 INCLUDE_ASM("sound/streamsys", SetBaseVolume__15cStreamInstancei);
 #ifdef SKIP_ASM

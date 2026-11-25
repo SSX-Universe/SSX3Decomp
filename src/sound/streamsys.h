@@ -7,6 +7,7 @@ extern "C" {
 void SNDSYS_entercritical();
 void SNDSYS_leavecritical();
 void SNDSTRM_pitchmult(int handle, int pitch);
+void SNDSTRM_setazimuth(int handle, int azimuth, int elevation);
 }
 
 // One playing audio stream. Names from the PSP build. Size 0x84; only the members used by decompiled
@@ -15,6 +16,7 @@ class cStreamInstance {
 public:
     void SetBaseVolume(int Vol);
     void SetPitch(int pitch);
+    void Set3DPosition(int azimuth, int elevation);
 
     /* 0x00 */ char* mBuffer;
     /* 0x04 */ bool mExternalBuffer;

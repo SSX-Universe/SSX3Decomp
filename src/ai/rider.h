@@ -12,6 +12,8 @@ struct tLightRecord;
 
 // A rider on the mountain (player or AI). Only the members decompiled so far are declared; the PS2 layout is
 // much smaller than the PSP build's, so offsets are the PS2 ones.
+class cRiderMetrix;
+
 class cRider {
 public:
     cAnimModel* getAnimModel() { return AnimModel; }
@@ -19,6 +21,7 @@ public:
     bool isLoaded();
     void loadRider();
     void updateOverlapList();
+    void addRiderMetrix();
     void updateActiveLights();
 
     /* 0x000 */ char Unknown000[0x110];
@@ -31,7 +34,8 @@ public:
     /* 0x780 */ cAnimModel* AnimModel;
     /* 0x784 */ char Unknown784[4];
     /* 0x788 */ cAirPredictor* AirPredictor;
-    /* 0x78C */ char Unknown78C[8];
+    /* 0x78C */ char Unknown78C[4];
+    /* 0x790 */ cRiderMetrix* RiderMetrix; // PSP 0x13A0
     /* 0x794 */ tLightRecord* ActiveLights[8]; // PSP 0x13A4
     /* 0x7B4 */ char Unknown7B4[0xAC];
     /* 0x860 */ cOverlapList* OverlapList;

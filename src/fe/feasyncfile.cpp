@@ -42,7 +42,7 @@ INCLUDE_ASM("fe/feasyncfile", LoadLocationPic__15cFEAsyncManager13eBELocationIDi
 
 INCLUDE_ASM("fe/feasyncfile", UnloadFEAsyncFile__15cFEAsyncManageri);
 
-INCLUDE_ASM("fe/feasyncfile", cFEAsyncManager_GetFileStatus);
+INCLUDE_ASM("fe/feasyncfile", GetFileStatus__15cFEAsyncManageri);
 
 INCLUDE_ASM("fe/feasyncfile", SetFileStatus__15cFEAsyncManagerii);
 #ifdef SKIP_ASM
@@ -55,6 +55,18 @@ void cFEAsyncManager::SetFileStatus(int fileNum, int status)
 INCLUDE_ASM("fe/feasyncfile", Update__15cFEAsyncManager);
 
 INCLUDE_ASM("fe/feasyncfile", GetFreeAsyncFile__15cFEAsyncManager);
+#ifdef SKIP_ASM
+// The first of the 5 async files that is idle, or -1.
+int cFEAsyncManager::GetFreeAsyncFile()
+{
+    for (int i = 0; i < 5; i++) {
+        if (GetFileStatus(i) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("fe/feasyncfile", func_001A3C50);
 

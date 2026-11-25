@@ -1,4 +1,5 @@
 #include "common.h"
+#include "object/particlenode.h"
 
 INCLUDE_ASM("object/particlenode", __13cParticleNodeiP15tInstanceRecordP17tMakeParticleDataP13cInstanceNode);
 
@@ -19,6 +20,15 @@ INCLUDE_ASM("object/particlenode", func_00357AE8);
 INCLUDE_ASM("object/particlenode", func_00357B10);
 
 INCLUDE_ASM("object/particlenode", reset__17cMultiParticleMan);
+#ifdef SKIP_ASM
+void cMultiParticleMan::reset()
+{
+    for (int i = 0; i < 4; i++) {
+        delete Particles[i];
+        Particles[i] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", func_00357B90);
 

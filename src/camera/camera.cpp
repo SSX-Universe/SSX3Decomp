@@ -1,4 +1,6 @@
 #include "common.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
 #include "camera/camera.h"
 #include "camera/cameracontroller.h"
 
@@ -19,6 +21,20 @@ INCLUDE_ASM("camera/camera", func_0015DAE0);
 INCLUDE_ASM("camera/camera", func_0015DB58);
 
 INCLUDE_ASM("camera/camera", resetChaseControllerSwitches__7cCamera);
+#ifdef SKIP_ASM
+// Soft-resets the chase camera of each player's view.
+void cCamera::resetChaseControllerSwitches()
+{
+    cGameViewMan* viewMan = SSXApp->getGame()->ViewMan;
+    if (viewMan != 0) {
+        viewMan->PlayerCamera[0]->ChaseController->switchCamera_SoftReset();
+        int numPlayers = viewMan->m_uiNumPlayers;
+        if (numPlayers >= 2) {
+            viewMan->PlayerCamera[1]->ChaseController->switchCamera_SoftReset();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/camera", cCamera_cCamera);
 

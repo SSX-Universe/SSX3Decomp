@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,283 | 8.50% |
+| Matching | 1,289 | 8.54% |
 | Partial | 39 | 0.26% |
-| Not started | 13,770 | 91.24% |
+| Not started | 13,764 | 91.20% |
 | **Total** | **15,092** | |
 
-Code matched: 81,632 of 3,321,060 bytes (2.46%).
+Code matched: 82,152 of 3,321,060 bytes (2.47%).
 
 ## Per-file summary
 
@@ -56,6 +56,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `sound/bankmanager` | 7 | 0 | 22 | 29 |
 | `ui/uithing` | 6 | 1 | 11 | 18 |
+| `ai/rider` | 6 | 0 | 108 | 114 |
 | `fe/ovstatepause` | 6 | 0 | 2 | 8 |
 | `main/gamerender` | 5 | 1 | 88 | 94 |
 | `main/sectionman` | 6 | 0 | 25 | 31 |
@@ -63,7 +64,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/particle` | 6 | 0 | 40 | 46 |
 | `replay/frameptr` | 6 | 0 | 9 | 15 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
-| `ai/rider` | 5 | 0 | 109 | 114 |
 | `be/beintscore` | 5 | 0 | 16 | 21 |
 | `fe/festatebigradio` | 5 | 0 | 29 | 34 |
 | `main/game` | 5 | 0 | 32 | 37 |
@@ -78,7 +78,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxstring` | 4 | 0 | 44 | 48 |
 | `bx/hashname` | 4 | 0 | 2 | 6 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
+| `camera/camera` | 4 | 0 | 19 | 23 |
 | `fe/debugfe` | 4 | 0 | 49 | 53 |
+| `fe/feasyncfile` | 4 | 0 | 10 | 14 |
 | `object/splinemodifier` | 4 | 0 | 25 | 29 |
 | `sound/icepick/worldtriggermanager` | 4 | 0 | 34 | 38 |
 | `ui/uianimation` | 4 | 0 | 8 | 12 |
@@ -86,14 +88,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterquery` | 4 | 0 | 107 | 111 |
 | `ai/airpredictor` | 3 | 0 | 3 | 6 |
 | `bx/bigfile` | 3 | 0 | 2 | 5 |
-| `camera/camera` | 3 | 0 | 20 | 23 |
 | `camera/race/racecontroller` | 3 | 0 | 12 | 15 |
 | `dirtysock/tags` | 3 | 0 | 37 | 40 |
-| `fe/feasyncfile` | 3 | 0 | 11 | 14 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `fe/festatetitle` | 3 | 0 | 4 | 7 |
 | `luno/lunotable` | 3 | 0 | 22 | 25 |
 | `network/commchannel` | 3 | 0 | 0 | 3 |
+| `object/flagnode` | 3 | 0 | 24 | 27 |
 | `object/instancenode` | 3 | 0 | 34 | 37 |
 | `object/modifierblock` | 3 | 0 | 25 | 28 |
 | `object/objnode` | 3 | 0 | 18 | 21 |
@@ -101,6 +102,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 3 | 0 | 37 | 40 |
 | `scripter/scsndmgr` | 3 | 0 | 5 | 8 |
 | `sound/bankmonitor` | 3 | 0 | 16 | 19 |
+| `sound/streamsys` | 3 | 0 | 21 | 24 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
 | `util/objectinterface` | 3 | 0 | 8 | 11 |
 | `visualfx/aivisualeffectsman` | 3 | 0 | 2 | 5 |
@@ -122,13 +124,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/riderspheretree` | 1 | 1 | 7 | 9 |
 | `main/gamemode` | 2 | 0 | 8 | 10 |
 | `main/ssxapp` | 2 | 0 | 15 | 17 |
-| `object/flagnode` | 2 | 0 | 25 | 27 |
 | `replay/playbackman` | 2 | 0 | 18 | 20 |
 | `replay/replaycache` | 2 | 0 | 9 | 11 |
 | `scripter/scriptobjcam` | 2 | 0 | 8 | 10 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
 | `sound/ssxAudio` | 2 | 0 | 81 | 83 |
-| `sound/streamsys` | 2 | 0 | 22 | 24 |
 | `ui/uiengine` | 2 | 0 | 13 | 15 |
 | `ui/uiscreen` | 2 | 0 | 30 | 32 |
 | `util/comm/commendian` | 2 | 0 | 1 | 3 |
@@ -516,6 +516,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commsystem` | 1 | 0 | 19 | 20 |
 | `object/effectmodifier` | 1 | 0 | 13 | 14 |
 | `object/floatingnode` | 1 | 0 | 0 | 1 |
+| `object/particlenode` | 1 | 0 | 24 | 25 |
 | `object/physicsmodifier` | 1 | 0 | 1 | 2 |
 | `object/skybox` | 1 | 0 | 1 | 2 |
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
@@ -5273,12 +5274,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-5 matching, 0 partial, 109 not started (114 total)
+6 matching, 0 partial, 108 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRider::isLoaded` | Matching | 100.00% | 32 |
 | `func_00125AD0()` | Matching | 100.00% | 8 |
+| `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
 | `cRider::updateActiveLights` | Matching | 94.95% | 80 |
 | `cRider::updateOverlapList` | Matching | 92.86% | 56 |
 | `cRider::getHipPosition(void) const` | Matching | 90.00% | 40 |
@@ -5667,12 +5669,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/camera`
 
-3 matching, 0 partial, 20 not started (23 total)
+4 matching, 0 partial, 19 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCamera::update` | Matching | 100.00% | 64 |
 | `cCamera::switchChaseControllerTargetRider(cRider *)` | Matching | 100.00% | 56 |
+| `cCamera::resetChaseControllerSwitches` | Matching | 99.95% | 88 |
 | `cCamera::setCurrentController(eCamControllerType)` | Matching | 95.45% | 88 |
 
 ### `camera/cameraalgolist`
@@ -5811,11 +5814,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/feasyncfile`
 
-3 matching, 0 partial, 11 not started (14 total)
+4 matching, 0 partial, 10 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEAsyncManager::Init` | Matching | 99.25% | 80 |
+| `cFEAsyncManager::GetFreeAsyncFile` | Matching | 95.83% | 96 |
 | `cFEAsyncManager::cFEAsyncManager(void)` | Matching | 95.00% | 88 |
 | `cFEAsyncManager::SetFileStatus(int, int)` | Matching | 83.33% | 24 |
 
@@ -6507,11 +6511,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/flagnode`
 
-2 matching, 0 partial, 25 not started (27 total)
+3 matching, 0 partial, 24 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFlagManager::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
+| `cFlagManager::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
 | `cFlagManager::render` | Matching | 95.00% | 80 |
 
 ### `object/flexbridgenode`
@@ -6582,7 +6587,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/particlenode`
 
-0 matching, 0 partial, 25 not started (25 total)
+1 matching, 0 partial, 24 not started (25 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMultiParticleMan::reset` | Matching | 95.45% | 88 |
 
 ### `object/physicsmodifier`
 
@@ -7222,11 +7231,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/streamsys`
 
-2 matching, 0 partial, 22 not started (24 total)
+3 matching, 0 partial, 21 not started (24 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cStreamInstance::SetBaseVolume(int)` | Matching | 100.00% | 8 |
+| `cStreamInstance::Set3DPosition(int, int)` | Matching | 95.45% | 88 |
 | `cStreamInstance::SetPitch(int)` | Matching | 94.44% | 72 |
 
 ### `system/cmn/assert`

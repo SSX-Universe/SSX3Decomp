@@ -20,6 +20,8 @@ public:
 
     cFEAsyncManager();
     void Init();
+    int GetFileStatus(int fileNum);
+    int GetFreeAsyncFile();
     void SetFileStatus(int fileNum, int status);
 };
 

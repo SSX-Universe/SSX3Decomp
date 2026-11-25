@@ -1,4 +1,6 @@
 #include "common.h"
+#include "bx/memman.h"
+#include "ai/ridermetrix.h"
 #include "visualfx/worldlightman.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
@@ -35,6 +37,13 @@ INCLUDE_ASM("ai/rider", func_0011B978);
 INCLUDE_ASM("ai/rider", cRider_addFocusBox);
 
 INCLUDE_ASM("ai/rider", addRiderMetrix__6cRider);
+#ifdef SKIP_ASM
+void cRider::addRiderMetrix()
+{
+    RiderMetrix = new ("RiderMetrix", 0, 0) cRiderMetrix;
+    RiderMetrix->linkToRider(this);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_0011BBE8);
 

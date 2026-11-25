@@ -111,6 +111,7 @@ class cRiderMetrix : public cRiderMetrixState {
 public:
     cRiderMetrix();
     ~cRiderMetrix();
+    void linkToRider(cRider* rider);
     void reset();
     void resetTotals();
     void resetHUDfx();
