@@ -60,6 +60,21 @@ INCLUDE_ASM("be/beintecon", func_00150E68);
 INCLUDE_ASM("be/beintecon", func_00151040);
 
 INCLUDE_ASM("be/beintecon", getCollectableCash__C16cBEEconInterface9eBEPeakID);
+#ifdef SKIP_ASM
+// What one collectable is worth on a peak.
+int cBEEconInterface::getCollectableCash(eBEPeakID peak) const
+{
+    switch (peak) {
+    case kPEAK_1:
+    default:
+        return 500;
+    case kPEAK_2:
+        return 1000;
+    case kPEAK_3:
+        return 2000;
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintecon", getMissionCash__C16cBEEconInterfacei);
 
