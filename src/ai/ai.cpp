@@ -47,6 +47,12 @@ void cAI::initAIActors(int numberOfActors)
 #endif
 
 INCLUDE_ASM("ai/ai", resolveRace__3cAI);
+#ifdef SKIP_ASM
+void cAI::resolveRace()
+{
+    commonInit(false);
+}
+#endif
 
 INCLUDE_ASM("ai/ai", initFreeride__3cAI);
 

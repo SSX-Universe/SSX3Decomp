@@ -33,6 +33,7 @@ public:
     void forceAIState(tAIState state);
     void commonInit(bool shouldInitHuman);
     void initAIRiders();
+    void resolveRace();
     void initComputerRiders();
     void initMissionRiders();
     void reinitMissionRiders();
