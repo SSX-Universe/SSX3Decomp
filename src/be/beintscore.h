@@ -2,16 +2,23 @@
 #define BE_BEINTSCORE_H
 
 #include "common.h"
+#include "be/beintplayer.h"
 
 class cReplayFramePtr;
 struct tRiderStats;
 
-// The back end's view of the current score. Virtual order from the retail vtable (D_0045ACA8).
+// A rider's result in the last event. Size 0xB0 on PS2 (0xB4 on PSP).
+struct tLastEventRiderStats {
+    /* 0x00 */ char ridingStats[0xAC]; // tRiderStats
+    /* 0xAC */ int rank;
+};
+
+// The back end's view of the current score. Retail vtable D_0045ACA8.
 // Only what decompiled code uses is declared.
-class cBEScoreInterface {
+class cBEScoreInterface : public cBEInterface {
 public:
     cBEScoreInterface();
-    virtual ~cBEScoreInterface();
+    virtual void submit();
     virtual void discard();
     static void processRiderStats(int iRider, const tRiderStats* riderStat);
     static void processRiderBest(int iRider, const tRiderStats* riderStat, int iEvent, int iLocation);
@@ -19,8 +26,9 @@ public:
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
     int getCurrentHighlightLevel(int highlight);
 
-    /* 0x0 */ char Unknown0[0xC];
-    // vtable pointer at 0xC
+    /* 0x010 */ bool bNewHighScore[2];
+    /* 0x018 */ int mNewTrackHighScoreIndex[2];
+    /* 0x020 */ tLastEventRiderStats LastEventStats[2]; // PSP has 4
 };
 
 #endif /* BE_BEINTSCORE_H */

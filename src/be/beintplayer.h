@@ -11,6 +11,9 @@ class cReplayFramePtr;
 class cBEInterface {
 public:
     cBEInterface() : bIsActive(false) {}
+    // For the interfaces whose retail constructor leaves bIsActive alone (cBEScoreInterface).
+    enum eNoInit { kNoInit };
+    cBEInterface(eNoInit) {}
     virtual void submit() = 0;
     virtual void discard() = 0;
     virtual void writeToReplayFrame(cReplayFramePtr* frame);

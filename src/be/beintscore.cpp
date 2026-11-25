@@ -1,23 +1,38 @@
 #include "common.h"
 #include "be/beintscore.h"
 #include "be/belibrary.h"
+#include "realmem.h"
 
 INCLUDE_ASM("be/beintscore", cBEScoreInterface_getThis);
 
 INCLUDE_ASM("be/beintscore", __17cBEScoreInterface);
 #ifdef SKIP_ASM
 cBEScoreInterface::cBEScoreInterface()
+    : cBEInterface(kNoInit)
 {
     discard();
 }
 #endif
 
-INCLUDE_ASM("be/beintscore", func_001549E0__Fv);
+INCLUDE_ASM("be/beintscore", submit__17cBEScoreInterface);
 #ifdef SKIP_ASM
-void func_001549E0() {}
+void cBEScoreInterface::submit() {}
 #endif
 
 INCLUDE_ASM("be/beintscore", discard__17cBEScoreInterface);
+#ifdef SKIP_ASM
+void cBEScoreInterface::discard()
+{
+    bNewHighScore[0] = false;
+    bNewHighScore[1] = false;
+    mNewTrackHighScoreIndex[0] = -1;
+    mNewTrackHighScoreIndex[1] = -1;
+    MEM_fill(LastEventStats, 0, sizeof(LastEventStats));
+    for (int i = 0; i < 2; i++) {
+        LastEventStats[i].rank = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintscore", processRiderStats__17cBEScoreInterfaceiPC11tRiderStats);
 #ifdef SKIP_ASM
