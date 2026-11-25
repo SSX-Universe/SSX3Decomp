@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ui/uithing.h"
+#include "ui/uitext.h"
 #include "fe/fepopup.h"
 
 INCLUDE_ASM("fe/fepopup", func_001C5780);
@@ -104,6 +105,16 @@ INCLUDE_ASM("fe/fepopup", func_001C84A8);
 INCLUDE_ASM("fe/fepopup", func_001C8568);
 
 INCLUDE_ASM("fe/fepopup", getStringSize__12cScreenPopupP7cUITextP5tRect);
+#ifdef SKIP_ASM
+// Stores the text widget's width and height in rect.
+void cScreenPopup::getStringSize(cUIText* text, tRect* rect)
+{
+    t3Vector size;
+    text->getSize(size);
+    rect->W = size.x;
+    rect->H = size.y;
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", createTitleBar__12cScreenPopupP10cPopupInfo);
 
