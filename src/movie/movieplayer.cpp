@@ -36,6 +36,15 @@ void cMoviePlayer::asyncPause()
 #endif
 
 INCLUDE_ASM("movie/movieplayer", asyncResume__12cMoviePlayer);
+#ifdef SKIP_ASM
+void cMoviePlayer::asyncResume()
+{
+    if (m_pPlayer != 0 && m_pVd != 0 && !mbMovieFinished && mbPaused) {
+        m_pPlayer->UnPause();
+        mbPaused = false;
+    }
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", func_00253AA0);
 
