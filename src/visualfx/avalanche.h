@@ -26,6 +26,10 @@ struct tAvalanche {
 class cAvalanche {
 public:
     void init();
+    static tAvalanche* m_avalancheList;
+    static void calculate();
+    static void end();
+    static void LoadData();
     static void SaveData();
     static void SaveData(bool, const char*);
 };
