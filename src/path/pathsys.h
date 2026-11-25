@@ -17,8 +17,10 @@ struct tPathStartpoint {
     /* 0x08 */ char Unknown08[0x20];
 };
 
-// An AI rider's path. Only the type is needed so far (the PS2 build frees the array without destructors).
+// An AI rider's path. Size 0x40; no members declared yet (the PS2 build frees the array without destructors).
 class cAIPath {
+public:
+    char Unknown00[0x40];
 };
 
 // A track's main path. Only the type is needed so far.
@@ -38,6 +40,7 @@ public:
     tPathStartpoint* getStartpoint(tPathStartType type, int arg) const;
     bool isStartpoint(tPathStartType type, int arg) const;
     void purgePaths();
+    cAIPath* getAIPath(int index);
 
     /* 0x00 */ int NumStartpoints;
     /* 0x04 */ tPathStartpoint* Startpoints;

@@ -50,6 +50,12 @@ void cPathSys::purgePaths()
 INCLUDE_ASM("path/pathsys", getTrackPath__8cPathSysi);
 
 INCLUDE_ASM("path/pathsys", getAIPath__8cPathSysi);
+#ifdef SKIP_ASM
+cAIPath* cPathSys::getAIPath(int index)
+{
+    return &AIPaths[index];
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", getNearResetPaths__C8cPathSysRC8t4VectorPP7cAIPathi);
 
