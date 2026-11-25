@@ -198,6 +198,12 @@ INCLUDE_ASM("world/worldcache", touchPage__11cWorldCacheUif);
 INCLUDE_ASM("world/worldcache", flushPage__11cWorldCacheUi);
 
 INCLUDE_ASM("world/worldcache", setPageLock__11cWorldCacheUib);
+#ifdef SKIP_ASM
+void cWorldCache::setPageLock(unsigned int page, bool lock)
+{
+    m_HullPages[page].m_bLock = lock;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", func_003A8510);
 
