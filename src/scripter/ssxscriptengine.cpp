@@ -590,6 +590,12 @@ bool cSSXScriptEngine::IsPauseMenuAllowed()
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", DisallowNISListSkip__16cSSXScriptEnginei);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::DisallowNISListSkip(int numFrames)
+{
+    mNumFramesNoSkip = numFrames;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00278DF0);
 
