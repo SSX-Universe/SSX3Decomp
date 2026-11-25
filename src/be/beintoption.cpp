@@ -1,9 +1,23 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "be/beintoption.h"
 #include "bx/hashname.h"
 #include <stdio.h>
 
-INCLUDE_ASM("be/beintoption", cBEOptionInterface_getThis);
+INCLUDE_ASM("be/beintoption", getThis__18cBEOptionInterface);
+#ifdef SKIP_ASM
+// The options interface singleton, created on first use.
+cBEOptionInterface* cBEOptionInterface::getThis()
+{
+    if (instance == 0) {
+        cBEOptionInterface* option = new ("BEOptionInt", 0, 0) cBEOptionInterface;
+        instance = option;
+        option->bIsActive = false;
+        option->revert();
+    }
+    return instance;
+}
+#endif
 
 INCLUDE_ASM("be/beintoption", func_0014F2A8);
 
