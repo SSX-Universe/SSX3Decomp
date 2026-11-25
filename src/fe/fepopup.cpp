@@ -3,6 +3,8 @@
 #include "ui/uitext.h"
 #include "fe/fepopup.h"
 #include "bx/hashname.h"
+#include "ui/uiscreen.h"
+#include "ui/uiengine.h"
 
 INCLUDE_ASM("fe/fepopup", func_001C5780);
 
@@ -295,13 +297,22 @@ INCLUDE_ASM("fe/fepopup", cBuyPopupInfo_initBuyBolt);
 INCLUDE_ASM("fe/fepopup", func_001CABA8);
 
 INCLUDE_ASM("fe/fepopup", onCreateScreen__16cUIStateBuyPopup);
+#ifdef SKIP_ASM
+void cUIStateBuyPopup::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("139buy_popup"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", cUIStateBuyPopup_onWidgetCreate);
 
 INCLUDE_ASM("fe/fepopup", onWidgetMenu__16cUIStateBuyPopupP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 // 56.30%: same result; retail tests event < 10, then event < 7 with movn. Not recorded yet.
-unsigned int cUIStateBuyPopup::onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event)
+int cUIStateBuyPopup::onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event)
 {
     switch (event)
     {
