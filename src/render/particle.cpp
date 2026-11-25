@@ -67,6 +67,12 @@ INCLUDE_ASM("render/particle", readFromReplayFrame__14cStaticEmitterP14cBxReplay
 INCLUDE_ASM("render/particle", __25cBaseClass_DynamicEmitter);
 
 INCLUDE_ASM("render/particle", _$_25cBaseClass_DynamicEmitter);
+#ifdef SKIP_ASM
+cBaseClass_DynamicEmitter::~cBaseClass_DynamicEmitter()
+{
+    purge(true);
+}
+#endif
 
 INCLUDE_ASM("render/particle", cBaseClass_DynamicEmitter_Allocate);
 
