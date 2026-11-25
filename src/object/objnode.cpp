@@ -8,6 +8,13 @@ INCLUDE_ASM("object/objnode", writeToReplayFrame__12cTypeObjNodeP14cBxReplayFram
 INCLUDE_ASM("object/objnode", writeToReplayFrame__12cSortObjNodeP14cBxReplayFrame);
 
 INCLUDE_ASM("object/objnode", __10cBucketMan);
+#ifdef SKIP_ASM
+cBucketMan::cBucketMan()
+{
+    Buckets = 0;
+    NumBuckets = 0;
+}
+#endif
 
 INCLUDE_ASM("object/objnode", cBucketMan_init);
 
