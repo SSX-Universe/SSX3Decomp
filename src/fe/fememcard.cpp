@@ -87,6 +87,12 @@ INCLUDE_ASM("fe/fememcard", getPopup__10cFEMemCardPUsbT2iT2T2);
 INCLUDE_ASM("fe/fememcard", exitDelete__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", exit__10cFEMemCard);
+#ifdef SKIP_ASM
+void cFEMemCard::exit()
+{
+    mState = 6;
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", startLoad__10cFEMemCard);
 
