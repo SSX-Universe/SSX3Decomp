@@ -14,6 +14,7 @@ void SNDseqpause(int handle);
 class cBankMonitorInstance {
 public:
     void StopSound();
+    void SetBank(int Bank, int Patch);
     void Reset();
     bool DonePlaying();
     bool IsFree();
@@ -25,7 +26,10 @@ public:
     /* 0x00 */ int mMonitorType; // eMonitorType
     /* 0x04 */ int mHandle;
     /* 0x08 */ bool mActive;
-    /* 0x0C */ char mRestartInfo[0x48];
+    // mRestartInfo in the PSP build, a union by monitor type; only a bank monitor's two words are declared.
+    /* 0x0C */ int mRestartBank;
+    /* 0x10 */ int mRestartPatch;
+    /* 0x14 */ char Unknown14[0x40];
     /* 0x54 */ int mFading;
     /* 0x58 */ bool mCloseStateLocked;
     /* 0x5C */ char Unknown5C[0x40];
