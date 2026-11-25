@@ -6,10 +6,16 @@
 class cAppModule;
 
 // Runs the timer and sync threads and halts the main thread on request (PSP name). Size 0xC; only the
-// methods used so far are declared.
+// members used so far are declared.
 class cExecutionMan {
 public:
+    virtual ~cExecutionMan();
+    virtual void init();
+    virtual void purge();
     void checkHalt(bool wait);
+
+    /* 0x0 */ char Unknown00[0x8]; // HaltCallback, HaltData
+    // vtable pointer at 0x8
 };
 
 // Runs the game's modules and switches between them. Size 0x60; only the members used so far are declared.
@@ -19,6 +25,7 @@ public:
     virtual ~cAppMan();
     void setNextModule(cAppModule* module);
     void checkHalt();
+    void loadexecpurge();
 
     /* 0x000 */ cAppModule* ActiveModule;
     /* 0x004 */ cAppModule* LoadingModule;
