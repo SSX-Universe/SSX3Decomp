@@ -13,17 +13,37 @@ enum eMotionState {
     MS_Num = 6,
 };
 
+enum eControlState {
+    CS_Cruise = 0,
+    CS_BoardPress = 1,
+    CS_Prewind = 2,
+    CS_Bump = 3,
+    CS_NaturalAir = 4,
+    CS_Spin = 5,
+    CS_Gate = 6,
+    CS_Railslide = 7,
+    CS_Wipeout = 8,
+    CS_Reset = 9,
+    CS_FinishLine = 10,
+    CS_Handplant = 11,
+    CS_UberGrind = 12,
+    CS_Void = 13,
+    CS_Num = 14,
+};
+
 // Drives a rider's physics state machine. The PS2 offsets differ from the PSP build (MotionState is at 0x7F4
 // there). Only the members used by decompiled code are declared.
 class cRiderHandler {
 public:
     eMotionState _getMotionState() const { return MotionState; }
+    eControlState _getControlState() const { return ControlState; }
     void _setMotionState(eMotionState state);
     void loseMotionState(eMotionState state);
     void gainMotionState(eMotionState state);
 
     /* 0x000 */ char Unknown000[0xDE0];
     /* 0xDE0 */ eMotionState MotionState;
+    /* 0xDE4 */ eControlState ControlState;
 };
 
 #endif /* AI_RIDERHANDLER_H */
