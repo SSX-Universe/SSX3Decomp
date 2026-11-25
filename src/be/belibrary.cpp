@@ -16,7 +16,7 @@ void func_0014A078() {}
 
 INCLUDE_ASM("be/belibrary", getCharacterID__10cBELibraryi);
 
-INCLUDE_ASM("be/belibrary", func_0014A0B0);
+INCLUDE_ASM("be/belibrary", getCheatCharacterID__10cBELibraryi);
 
 INCLUDE_ASM("be/belibrary", getProfileIndex__10cBELibraryi);
 #ifdef SKIP_ASM

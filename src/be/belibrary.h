@@ -194,7 +194,9 @@ struct tBEPictureDB {  // size 0x2C
 
 // One character. Size 0x88, same as the PSP build. Only the members used by decompiled code are declared.
 struct tBECharacterDB {
-    /* 0x00 */ char Unknown00[0x40];
+    /* 0x00 */ char cName[32];
+    /* 0x20 */ char cShortName[16];
+    /* 0x30 */ char cNickName[16];
     /* 0x40 */ int iWeight;
     /* 0x44 */ char Unknown44[0x44];
 };
@@ -229,6 +231,7 @@ class cBELibrary {
 public:
     static cBEProfileLib profileLib[][10]; // [profile][character] on the PS2 (cBEProfileLib[4] in the PSP)
     static int getCharacterID(int rider);
+    static int getCheatCharacterID(int rider);
     static int getProfileIndex(int rider);
     static int getRiderIndex(int profile);
 

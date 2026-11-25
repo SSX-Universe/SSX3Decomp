@@ -15,6 +15,11 @@ public:
 class cTransitionMan {
 public:
     void EndTransition();
+    float GetTransitionTimeLeft();
+    bool IsTransitionActive() { return mbPlayingTransition; }
+
+    /* 0x00 */ char Unknown00[0x44]; // cObjNode, cScriptObjTransition, mNumPause
+    /* 0x44 */ bool mbPlayingTransition; // PSP 0x40
 };
 
 #endif /* VISUALFX_TRANSITIONMAN_H */

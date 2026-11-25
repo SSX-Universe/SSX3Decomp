@@ -13,6 +13,7 @@ public:
 
     static cBECharacterInterface* instance;
     int getWeight(int rider);
+    const char* getShortName(int rider);
 };
 
 #endif /* BE_BEINTCHARACTER_H */

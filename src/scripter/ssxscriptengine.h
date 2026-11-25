@@ -2,6 +2,7 @@
 #define SCRIPTER_SSXSCRIPTENGINE_H
 
 #include "common.h"
+#include "scripter/scriptdbobject.h"
 
 // A loaded script data bank. Size 0x10 on PS2 (cSSXScriptEngine indexes mScriptDataBanks 0x10 apart); the PSP
 // build also has bankMemSize and a 64-byte debug file name.
@@ -66,8 +67,19 @@ enum eScriptRequestType {
     keScriptRequestType_Num = 2,
 };
 
-class cBXScriptEngine {
+// The in-game sequencer's callbacks into its owner. Only a vtable; only what decompiled code uses is declared.
+class cInSeqComm {
 public:
+    virtual void OnInSeqPlay(cScriptPlayerMain* pPlayer);
+};
+
+// The script engine: the script database (cScriptDatabaseObject, vtable at 0x2A8) and the sequencer's
+// callbacks (cInSeqComm at 0x2AC) are its bases, as in the PSP build.
+class cBXScriptEngine : public cScriptDatabaseObject, public cInSeqComm {
+public:
+    virtual ~cBXScriptEngine();
+    virtual void Update();
+    virtual bool ForcePlayUpdate(int requestHandle);
     void StopScriptAll();
     bool AttachScript(void* scriptData, int index);
     void* DetachScript(int scriptIndex);
@@ -75,7 +87,6 @@ public:
     void StopScript(int requestHandle);
     cScriptPlayerMain* GetRequestPlayerByReqHandle(int requestHandle);
     int GetRequestScriptIndex(int requestHandle);
-    // Virtual in the original (slot 1 of the vtable at 0x00482450); the engines' virtuals aren't declared yet.
     void OnInSeqPlay(cScriptPlayerMain* pPlayer);
     int GetRequestState(int requestHandle); // eScriptRequestState
     tScriptRequestInfo* GetRequest(int requestHandle);
@@ -83,10 +94,8 @@ public:
     bool IsRequestPlaybackEnding(int requestHandle);
     void ReleaseRequest(int requestHandle);
     void UpdatePendingRequestState(tScriptRequestInfo* request);
-    bool ForcePlayUpdate(int requestHandle);
     void PauseScript(int requestHandle);
 
-    /* 0x000 */ char Unknown000[0x2B0];
     /* 0x2B0 */ tBXScriptState* mpScriptDatabase;
     /* 0x2B4 */ int mScriptDatabaseSize;
     /* 0x2B8 */ cInSeq* mpInSeq;
@@ -101,6 +110,7 @@ class cMoviePlayer;
 class cVidEngine {
 public:
     void RenderVideo();
+    void PlayVideo();
     void UpdateVideo();
     void ResetVideoEngine();
 
@@ -243,6 +253,7 @@ struct tSSXScriptSetupInfoLinked : public tSSXScriptSetupInfo {
 // decompiled code are declared.
 class cSSXScriptEngine : public cBXScriptEngine, public cVidEngine {
 public:
+    virtual ~cSSXScriptEngine();
     void Render();
     void Restart();
     void ForceEndScriptsAll();
@@ -268,6 +279,7 @@ public:
     bool OnDataUnavailable(int scriptDataIndex);
     void AsyncLoadScriptBank(int bankNum, const char* pFilename, int memFlags, int dataIdentifier, char* pMem, int memSize);
     void OnPendingDataCancelled(int dataIdentifier);
+    void PlayRequestScript(int viewIndex, int requestHandle, bool autoRecycle, bool loop);
     void PurgeTrack();
 
     /* 0x510 */ char Unknown510[0x28];

@@ -398,6 +398,42 @@ void tNISList::PlayNextScriptOnAvailable()
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", PlayNextScript__8tNISList);
+#ifdef SKIP_ASM
+// Moves on to the next script in the list, or, when there is none, resets the list and ends the cut scene
+// (over the rest of the view's transition if one is running, else over half a second).
+void tNISList::PlayNextScript()
+{
+    if (mNextPendingScriptIndex > 0) {
+        mDoSkip = 0;
+        RemoveFromHead(mNextPendingScriptIndex);
+        mNumScriptsToSkipInProgress = 0;
+        mNextPendingScriptIndex = -1;
+        tNISListEntry* entry = &mList[0];
+        if (!IsVideo(entry)) {
+            mpNISEngine->PlayRequestScript(mViewIndex, entry->scriptHandle, false, (entry->controlBits >> 3) & 1);
+            mpNISEngine->ForcePlayUpdate(entry->scriptHandle);
+        } else {
+            mpNISEngine->PlayVideo();
+        }
+        if (mInScriptTransition) {
+            mIsStartTransition = true;
+        }
+        mNextPendingScriptIndex = SetupNextScript(1, false);
+    } else {
+        bool inScriptTransition = mInScriptTransition;
+        Reset(false);
+        if (mIsCutSceneHandler) {
+            cCutSceneTransitionMan* cutScene = SSXApp->Game->CutSceneTransitionMan;
+            cTransitionMan* transition = SSXApp->Game->getTransitionMan(0);
+            if (inScriptTransition && transition->IsTransitionActive()) {
+                cutScene->EndCutScene(transition->GetTransitionTimeLeft());
+            } else {
+                cutScene->EndCutScene(0.5f);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", DoTransitionToNext__8tNISList);
 
@@ -630,7 +666,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_002795D0);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_002796B8);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279720);
+INCLUDE_ASM("scripter/ssxscriptengine", PlayRequestScript__16cSSXScriptEngineiibT3);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_002797A0);
 

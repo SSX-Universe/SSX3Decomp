@@ -17,7 +17,7 @@ INCLUDE_ASM("visualfx/transitionman", EndTransition__14cTransitionMan);
 
 INCLUDE_ASM("visualfx/transitionman", func_002E4638);
 
-INCLUDE_ASM("visualfx/transitionman", func_002E4678);
+INCLUDE_ASM("visualfx/transitionman", GetTransitionTimeLeft__14cTransitionMan);
 
 INCLUDE_ASM("visualfx/transitionman", func_002E46C8);
 

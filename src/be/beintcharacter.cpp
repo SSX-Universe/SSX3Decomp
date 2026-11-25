@@ -19,6 +19,22 @@ cBECharacterInterface* cBECharacterInterface::getThis()
 INCLUDE_ASM("be/beintcharacter", func_0014EE28);
 
 INCLUDE_ASM("be/beintcharacter", getShortName__21cBECharacterInterfacei);
+#ifdef SKIP_ASM
+// Cheat characters 10-29 have their own short names; everyone else uses the character table.
+const char* cBECharacterInterface::getShortName(int rider)
+{
+    static const char sCheatShortNames[20][8] = {
+        "Brodi", "Eddie", "JP", "Luther", "Marisol", "Marty", "Seeiah", "Hiro", "Jurgen", "Luther",
+        "Stretch", "Cudmore", "Bun San", "Churchl", "Gutless", "Snowbal", "Legend", "? Rider", "Canhuck", "Myth",
+    };
+    int character = cBELibrary::getCharacterID(rider);
+    int cheat = cBELibrary::getCheatCharacterID(rider);
+    if (cheat >= 10 && cheat < 30) {
+        return sCheatShortNames[cheat - 10];
+    }
+    return cBELibrary::characterDB[character].cShortName;
+}
+#endif
 
 INCLUDE_ASM("be/beintcharacter", func_0014EEC8);
 
