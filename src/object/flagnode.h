@@ -17,6 +17,7 @@ public:
 // Keeps all the flags of the world. Only the members used by decompiled code are declared.
 class cFlagManager : public cObjNode {
 public:
+    ~cFlagManager();
     virtual void render();
 
     /* 0x10 */ float mCurrentWindFactor;

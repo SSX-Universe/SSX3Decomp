@@ -24,7 +24,7 @@
   <rect x="24" y="168" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="168" width="48.8" height="18" rx="4" class="done"/>
   <rect x="72.8" y="168" width="1.4" height="18" class="partial"/>
-  <text x="24" y="204" class="detail">1,243 of 15,092 functions matched · 36 partial</text>
+  <text x="24" y="204" class="detail">1,243 of 15,092 functions matched · 35 partial</text>
   <text x="24" y="232" class="label">Data</text>
   <text x="616" y="232" class="pct" text-anchor="end">17.19%</text>
   <rect x="24" y="242" width="592" height="18" rx="4" class="track"/>

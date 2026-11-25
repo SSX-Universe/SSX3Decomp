@@ -12,8 +12,8 @@ Snapshot as of 2026-11-25.
 | | Count | % of total |
 |---|---|---|
 | Matching | 1,243 | 8.24% |
-| Partial | 36 | 0.24% |
-| Not started | 13,813 | 91.53% |
+| Partial | 35 | 0.23% |
+| Not started | 13,814 | 91.53% |
 | **Total** | **15,092** | |
 
 Code matched: 78,408 of 3,321,060 bytes (2.36%).
@@ -117,7 +117,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `luno/lunotable` | 2 | 0 | 23 | 25 |
 | `main/gamemode` | 2 | 0 | 8 | 10 |
 | `main/ssxapp` | 2 | 0 | 15 | 17 |
-| `object/flagnode` | 1 | 1 | 25 | 27 |
 | `object/instancenode` | 2 | 0 | 35 | 37 |
 | `replay/replaycache` | 2 | 0 | 9 | 11 |
 | `scripter/scriptobjcam` | 2 | 0 | 8 | 10 |
@@ -512,6 +511,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `movie/ps2/ps2videodriver` | 1 | 0 | 15 | 16 |
 | `network/commsystem` | 1 | 0 | 19 | 20 |
 | `object/effectmodifier` | 1 | 0 | 13 | 14 |
+| `object/flagnode` | 1 | 0 | 26 | 27 |
 | `object/floatingnode` | 1 | 0 | 0 | 1 |
 | `object/movenode` | 1 | 0 | 60 | 61 |
 | `object/physicsmodifier` | 1 | 0 | 1 | 2 |
@@ -6484,12 +6484,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/flagnode`
 
-1 matching, 1 partial, 25 not started (27 total)
+1 matching, 0 partial, 26 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFlagManager::render` | Matching | 95.00% | 80 |
-| `cFlagManager::~cFlagManager(void)` | Partial | 0.00% | 144 |
 
 ### `object/flexbridgenode`
 
