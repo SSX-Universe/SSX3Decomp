@@ -23,8 +23,10 @@ public:
     char Unknown00[0x40];
 };
 
-// A track's main path. Only the type is needed so far.
+// A track's main path. Size 0x3C; no members declared yet.
 class cTrackPath {
+public:
+    char Unknown00[0x3C];
 };
 
 // A checkpoint along the track. Size 0x8.
@@ -41,6 +43,7 @@ public:
     bool isStartpoint(tPathStartType type, int arg) const;
     void purgePaths();
     cAIPath* getAIPath(int index);
+    cTrackPath* getTrackPath(int index);
 
     /* 0x00 */ int NumStartpoints;
     /* 0x04 */ tPathStartpoint* Startpoints;
