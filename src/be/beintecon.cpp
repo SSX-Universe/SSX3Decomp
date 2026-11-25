@@ -8,6 +8,14 @@ INCLUDE_ASM("be/beintecon", func_00150928);
 INCLUDE_ASM("be/beintecon", func_00150960);
 
 INCLUDE_ASM("be/beintecon", getTotalMoneyEarned__C16cBEEconInterfacei13eBECharacters);
+#ifdef SKIP_ASM
+// Same behaviour, partial: only the operand order of the final add differs. See docs/problematic_functions.md.
+// Only the two human profiles save a career.
+unsigned int cBEEconInterface::getTotalMoneyEarned(int profile, eBECharacters character) const
+{
+    return profile < 2 ? cBELibrary::profileLib[profile][character].mTotalMoneyEarned : 0;
+}
+#endif
 
 INCLUDE_ASM("be/beintecon", getTotalMoneyEarned__C16cBEEconInterfacei);
 #ifdef SKIP_ASM
