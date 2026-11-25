@@ -20,4 +20,13 @@ const tWScriptHeader* cWScriptCache::getScriptBase(unsigned int section) const
 #endif
 
 INCLUDE_ASM("world/wscriptcache", __18cWScriptCacheEntry);
+#ifdef SKIP_ASM
+cWScriptCacheEntry::cWScriptCacheEntry()
+{
+    mState = 0;
+    mpScriptHeader = 0;
+    mAsyncHandle = -1;
+    mStreamed = 0;
+}
+#endif
 

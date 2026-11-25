@@ -10,13 +10,16 @@ struct tWScriptProcessData;
 // The world scripts of one section. Size 0xC. Only the members used by decompiled code are declared.
 class cWScriptCacheEntry {
 public:
+    cWScriptCacheEntry();
     const char* getWScriptScript(unsigned int index) const;
     int getNumProcessScripts() const;
     const tWScriptProcessData* getProcessScripts() const;
     void unload();
     const tWScriptHeader* getScriptHeader() const { return mpScriptHeader; }
 
-    /* 0x0 */ char Unknown0[0x8];
+    /* 0x0 */ short mState;
+    /* 0x2 */ short mStreamed;
+    /* 0x4 */ int mAsyncHandle;
     /* 0x8 */ tWScriptHeader* mpScriptHeader;
 };
 
