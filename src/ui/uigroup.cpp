@@ -41,6 +41,16 @@ void cUIGroup::updateLocale()
 #endif
 
 INCLUDE_ASM("ui/uigroup", onInput__8cUIGroupPC8cUIInput);
+#ifdef SKIP_ASM
+bool cUIGroup::onInput(const cUIInput* input)
+{
+    if (isStatic()) {
+        return false;
+    }
+    cListOpOnInput op(input);
+    return mList.traverseFlat(&op) != 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uigroup", render3D__8cUIGroupP16cUIRenderContext);
 

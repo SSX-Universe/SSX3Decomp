@@ -17,7 +17,7 @@ class cListNode;
 // Visits list nodes (cListOpOnInput, cListOpSetFocus...). Virtual order from the PSP build.
 class cListOperator {
 public:
-    virtual ~cListOperator();
+    virtual ~cListOperator() {}
     virtual void* onListNode(cListNode* pNode) = 0;
 };
 
@@ -43,6 +43,15 @@ public:
     /* 0x0 */ cListNode* mpPrev;
     /* 0x4 */ cListNode* mpNext;
     // vtable pointer at 0x8
+};
+
+// Passes the input to a node until one handles it.
+class cListOpOnInput : public cListOperator {
+public:
+    cListOpOnInput(const cUIInput* input) : mpInput(input) {}
+    virtual void* onListNode(cListNode* pNode);
+
+    /* 0x4 */ const cUIInput* mpInput; // after cListOperator's vtable pointer at 0x0
 };
 
 // A UI element. The virtual order is the retail cUIText vtable's (D_00494588).
@@ -71,6 +80,7 @@ public:
     unsigned short getKeyframerEvent(char event);
     cUIEngine* getEngine();
     bool isVisible() const { return mAttr.mVisible; }
+    bool isStatic() const { return mAttr.mStatic; }
     cUIScreen* getScreen() { return mpScreen; }
     void setSound(char index, int soundId);
     unsigned int getHashName() const { return mHashName; }
