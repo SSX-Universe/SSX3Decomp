@@ -1,6 +1,7 @@
 #ifndef CAMERA_CAMERAALGORITHMS_H
 #define CAMERA_CAMERAALGORITHMS_H
 
+#include "animation/animmodel.h"
 #include "common.h"
 
 #include "vector.h"
@@ -163,6 +164,10 @@ class cLookAtChaseAlgorithm : public cChaseAlgorithm {
 public:
     cLookAtChaseAlgorithm();
     void updateCamTarget(const cChaseSetup& setup);
+    tPose getPose();
+
+    /* 0x40 */ char Unknown40[0x20];
+    /* 0x60 */ tPose CalculatedPose;
 };
 
 #endif /* CAMERA_CAMERAALGORITHMS_H */
