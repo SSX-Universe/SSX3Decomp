@@ -28,6 +28,18 @@ INCLUDE_ASM("camera/race/racecontroller", switchCamera_Volume__22cChaseCameraCon
 INCLUDE_ASM("camera/race/racecontroller", func_001620D0);
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_SoftReset__22cChaseCameraController);
+#ifdef SKIP_ASM
+void cChaseCameraController::switchCamera_SoftReset()
+{
+    CamSwitchRecord.IsInReplay = 0;
+    CamSwitchRecord.IsInVolume = 0;
+    CamSwitchRecord.IsSlow = 0;
+    CamSwitchRecord.VolumeType = CamSwitchRecord.PlayerChoiceType;
+    GoingSlow = 0;
+    NumFramesSlowGround = 0;
+    CamSwitchRecord.TriggerAction = 0;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_Restart__22cChaseCameraController);
 #ifdef SKIP_ASM

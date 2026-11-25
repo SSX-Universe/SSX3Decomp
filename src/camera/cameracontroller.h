@@ -45,6 +45,9 @@ public:
     /* 0x1C */ eCamAlgoType PreferredChaseAlgoLastFrame;
     /* 0x20 */ cRiderCameraTarget* Target;
     /* 0x24 */ tCameraSwitchRecord CamSwitchRecord;
+    /* 0x38 */ float TimeSinceLastSuggestedVolumeTrigger;
+    /* 0x3C */ bool GoingSlow;
+    /* 0x40 */ int NumFramesSlowGround;
 };
 
 #endif /* CAMERA_CAMERACONTROLLER_H */
