@@ -6,6 +6,100 @@
 class cUIThing;
 class cUIEngine;
 
+enum eKeyStateType {
+    eKeyStateType_Reg = 0,
+    eKeyStateType_Alt = 1,
+    eKeyStateType_Both = 2,
+};
+
+enum eScreenFullKeyboard {
+    eKeyboard_ESC = 0,
+    eKeyboard_DUMMY00 = 1,
+    eKeyboard_DUMMY01 = 2,
+    eKeyboard_DUMMY02 = 3,
+    eKeyboard_Q1 = 4,
+    eKeyboard_Q2 = 5,
+    eKeyboard_Q3 = 6,
+    eKeyboard_Q4 = 7,
+    eKeyboard_Q5 = 8,
+    eKeyboard_Q6 = 9,
+    eKeyboard_Q7 = 10,
+    eKeyboard_Q8 = 11,
+    eKeyboard_Q9 = 12,
+    eKeyboard_Q10 = 13,
+    eKeyboard_TILDA = 14,
+    eKeyboard_1 = 15,
+    eKeyboard_2 = 16,
+    eKeyboard_3 = 17,
+    eKeyboard_4 = 18,
+    eKeyboard_5 = 19,
+    eKeyboard_6 = 20,
+    eKeyboard_7 = 21,
+    eKeyboard_8 = 22,
+    eKeyboard_9 = 23,
+    eKeyboard_0 = 24,
+    eKeyboard_MINUS = 25,
+    eKeyboard_EQUALS = 26,
+    eKeyboard_BACKSPACE = 27,
+    eKeyboard_TAB = 28,
+    eKeyboard_Q = 29,
+    eKeyboard_W = 30,
+    eKeyboard_E = 31,
+    eKeyboard_R = 32,
+    eKeyboard_T = 33,
+    eKeyboard_Y = 34,
+    eKeyboard_U = 35,
+    eKeyboard_I = 36,
+    eKeyboard_O = 37,
+    eKeyboard_P = 38,
+    eKeyboard_OPEN = 39,
+    eKeyboard_CLOSE = 40,
+    eKeyboard_BACKSLASH = 41,
+    eKeyboard_CAPS = 42,
+    eKeyboard_A = 43,
+    eKeyboard_S = 44,
+    eKeyboard_D = 45,
+    eKeyboard_F = 46,
+    eKeyboard_G = 47,
+    eKeyboard_H = 48,
+    eKeyboard_J = 49,
+    eKeyboard_K = 50,
+    eKeyboard_L = 51,
+    eKeyboard_SEMI = 52,
+    eKeyboard_APOS = 53,
+    eKeyboard_DUMMY30 = 54,
+    eKeyboard_ENTER = 55,
+    eKeyboard_LSHIFT = 56,
+    eKeyboard_Z = 57,
+    eKeyboard_X = 58,
+    eKeyboard_C = 59,
+    eKeyboard_V = 60,
+    eKeyboard_B = 61,
+    eKeyboard_N = 62,
+    eKeyboard_M = 63,
+    eKeyboard_COMA = 64,
+    eKeyboard_PERIOD = 65,
+    eKeyboard_FORWARDSLASH = 66,
+    eKeyboard_DUMMY40 = 67,
+    eKeyboard_DUMMY41 = 68,
+    eKeyboard_UARROW = 69,
+    eKeyboard_CLEAR = 70,
+    eKeyboard_DUMMY50 = 71,
+    eKeyboard_DUMMY51 = 72,
+    eKeyboard_DUMMY52 = 73,
+    eKeyboard_DUMMY53 = 74,
+    eKeyboard_SPACE = 75,
+    eKeyboard_LARROW = 76,
+    eKeyboard_DUMMY54 = 77,
+    eKeyboard_DUMMY55 = 78,
+    eKeyboard_DARROW = 79,
+    eKeyboard_DUMMY56 = 80,
+    eKeyboard_DUMMY57 = 81,
+    eKeyboard_DUMMY58 = 82,
+    eKeyboard_RARROW = 83,
+    eKeyboard_Count = 84,
+};
+
 // The on-screen full keyboard. Only the members used by decompiled code are declared.
 class cKeyboardPopup {
 public:
@@ -17,6 +111,7 @@ public:
     void moveDownRows();
     void skipRowToTop();
     void setPasswordText(char* szText);
+    void setIncludeKey(eScreenFullKeyboard key, bool include, eKeyStateType state);
     void onWidgetEvent(cUIThing* pWidget, unsigned int event);
 
     /* 0x00 */ char Unknown00[0x10];
@@ -27,6 +122,9 @@ public:
     /* 0xF4 */ char mszPasswordString[64];
     /* 0x134 */ char Unknown134[0xC];
     /* 0x140 */ int miCurrentKey;
+    /* 0x144 */ eKeyStateType meSkipState;
+    /* 0x148 */ bool mbRegular[84];
+    /* 0x298 */ bool mbAlternate[84];
 };
 
 #endif /* FE_FEFULLKEYBOARD_H */
