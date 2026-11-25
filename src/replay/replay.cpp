@@ -73,6 +73,12 @@ INCLUDE_ASM("replay/replay", pushReplaySaveFrame__7cReplay);
 INCLUDE_ASM("replay/replay", popReplaySaveFrame__7cReplay);
 
 INCLUDE_ASM("replay/replay", setReplayPadNum__7cReplayi);
+#ifdef SKIP_ASM
+void cReplay::setReplayPadNum(int padNum)
+{
+    PadNum = padNum;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", startReplay__7cReplayP12cReplayFramebT2);
 

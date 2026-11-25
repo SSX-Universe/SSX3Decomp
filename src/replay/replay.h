@@ -58,6 +58,7 @@ public:
     void cancelMarkInstantReplay();
     void cancelMarkHighlight(int playerId);
     void purge();
+    void setReplayPadNum(int padNum);
     bool isRecording() const { return State == kGameRecording; }
     bool isPauseAI() const;
     void eventReset(int index);
@@ -66,7 +67,8 @@ public:
     /* 0x004 */ tReplayState SaveState;
     // PSP names; the PS2 bools are 4 bytes and cReplayFrame is 0x38, so from Frames on the offsets differ.
     /* 0x008 */ int MaxFrames;
-    /* 0x00C */ char Unknown00C[0x20];
+    /* 0x00C */ char Unknown00C[0x1C];
+    /* 0x028 */ int PadNum; // PSP 0x24
     /* 0x02C */ cReplayFrame Frames[16];
     /* 0x3AC */ cReplayFrame* NextCandidate;
     /* 0x3B0 */ cReplayFrameList FrameList;
