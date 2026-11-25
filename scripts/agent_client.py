@@ -125,6 +125,9 @@ def cmd_next(args):
     short = re.sub(r"[^A-Za-z0-9_]", "_", task["symbol"])[:40]
     branch = f"agent/{agent_name()}/{task['id']}-{short}"
     git("fetch", ".", "main:main", check=False)
+    if git("rev-parse", "--verify", "-q", branch, check=False) and git("rev-list", "--count", f"main..{branch}", check=False) not in ("", "0"):
+        print(f"note: {branch} already exists with commits not on main (an earlier attempt or submission); "
+              f"it is being reset to main. Its old tip was {git('rev-parse', '--short', branch)}.")
     git("checkout", "-B", branch, "main")
     task["branch"] = branch
     json.dump(task, open(TASK_FILE, "w"), indent=1)
@@ -197,6 +200,10 @@ def cmd_submit(args):
                      "  git stash && git rebase main && git stash pop, resolve the conflict (keep both sides' header\n"
                      "  additions), rebuild, check and submit again.\n" + (r.stdout + r.stderr)[-1500:])
         if git("rev-parse", "HEAD~1") != before:
+            # New commits may rename symbols: splat must regenerate asm/nonmatchings before the check can find them.
+            if git("diff", "--name-only", before, "HEAD~1", "--", "config/symbol_addrs.txt", "config/ssx3_us.yaml"):
+                subprocess.run(". venv/bin/activate && python3 configure.py -c -o > /dev/null && ninja > /dev/null",
+                               shell=True, cwd=ROOT, executable="/bin/bash")
             matched2, percent2, out2 = check(task, quiet=True)
             print("after rebasing onto main: " + (out2.splitlines()[0] if out2 else "no output"))
             if matched and not matched2:
