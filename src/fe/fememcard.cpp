@@ -173,6 +173,12 @@ void func_001D93A8() {}
 #endif
 
 INCLUDE_ASM("fe/fememcard", updateSkip__10cFEMemCard);
+#ifdef SKIP_ASM
+void cFEMemCard::updateSkip()
+{
+    mState = 1;
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", func_001D93C0__Fv);
 #ifdef SKIP_ASM
