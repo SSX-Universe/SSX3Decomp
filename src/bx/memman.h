@@ -6,12 +6,15 @@
 // Small-block allocator that sits underneath cMemMan.
 class cMemBlockMan {
 public:
+    static bool isMemBlock(const void* ptr);
+    static void free(void* ptr);
     static void validate();
 };
 
 // The game's memory manager. Only the members used by decompiled code are declared.
 class cMemMan {
 public:
+    static void internalFree(void* ptr);
     static void validate();
 
     static MUTEX m_mutex;
