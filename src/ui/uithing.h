@@ -66,6 +66,8 @@ public:
     unsigned short getKeyframerEvent(char event);
     cUIEngine* getEngine();
     void setSound(char index, int soundId);
+    unsigned int getHashName() const { return mHashName; }
+    void setMiscData(int data) { mMiscData = data; }
     void deleteAnimation();
     void playAnimation(cUIAnimation* anim, unsigned char status, unsigned short frame, bool loop);
     void applyPivot(t3Vector* pos, const t3Vector& size);
@@ -89,7 +91,8 @@ public:
     /* 0x0C */ cUIAnimation* mpAnim;
     /* 0x10 */ unsigned char mAnimPlaybackStatus;
     /* 0x14 */ tAttrThing mAttr;
-    /* 0x18 */ char Unknown18[0x20];
+    /* 0x18 */ int mMiscData;
+    /* 0x1C */ char Unknown1C[0x1C];
     /* 0x38 */ unsigned int mHashName;
     /* 0x3C */ unsigned short* mpEvents;
     /* 0x40 */ char Unknown40[0x4]; // mpParent
