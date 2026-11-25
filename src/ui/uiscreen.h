@@ -4,7 +4,7 @@
 #include "common.h"
 #include "ui/uithread.h"
 
-class cUIState;
+#include "ui/uistate.h"
 
 // The keyframe block of a UI screen: a count, then that many variable-size frames.
 struct tUIKeyframeBlock {
@@ -23,6 +23,7 @@ struct tUIFrameHeader {
 class cUIScreen {
 public:
     unsigned short getFrameByLabel(unsigned int hashname);
+    cUIEngine* getEngine() { return mpState->getEngine(); }
     cUIThread* getPrimaryThread();
     void playFrame(unsigned short frame, cUIThread::tType type);
     void jumpToFrame(unsigned short frame);

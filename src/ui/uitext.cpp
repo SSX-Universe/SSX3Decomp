@@ -1,12 +1,24 @@
 #include "common.h"
 #include <string.h>
 #include "ui/uitext.h"
+#include "ui/uiengine.h"
+#include "ui/uiscreen.h"
 
 INCLUDE_ASM("ui/uitext", func_003A0348);
 
 INCLUDE_ASM("ui/uitext", setUIData__7cUITextP13tUIBaseObject);
 
 INCLUDE_ASM("ui/uitext", getFont__7cUIText);
+#ifdef SKIP_ASM
+cFont* cUIText::getFont()
+{
+    cUIEngine* engine = getScreen()->getEngine();
+    if (engine) {
+        return engine->getFontInterface()->getFont(mAttrText.mFont);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uitext", updateLocale__7cUIText);
 

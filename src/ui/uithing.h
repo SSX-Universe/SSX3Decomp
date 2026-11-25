@@ -65,6 +65,7 @@ public:
 
     unsigned short getKeyframerEvent(char event);
     cUIEngine* getEngine();
+    cUIScreen* getScreen() { return mpScreen; }
     void setSound(char index, int soundId);
     void deleteAnimation();
     void playAnimation(cUIAnimation* anim, unsigned char status, unsigned short frame, bool loop);

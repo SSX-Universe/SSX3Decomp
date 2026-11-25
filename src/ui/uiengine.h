@@ -9,6 +9,8 @@ class cFont;
 
 // The UI's fonts. Only the font table is declared; each entry is 0xC bytes (hash, file name, font).
 struct cUIFontEntry {
+    cFont* getFont() { return mpFont; }
+
     /* 0x0 */ unsigned int mHashID;
     /* 0x4 */ const char* mpFileName;
     /* 0x8 */ cFont* mpFont;
@@ -16,6 +18,8 @@ struct cUIFontEntry {
 
 class cUIFontInterface {
 public:
+    cFont* getFont(unsigned char index) { return mFontEntry[index].getFont(); }
+
     /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ cUIFontEntry mFontEntry[4];
 };
@@ -65,6 +69,8 @@ public:
 // The UI engine. Size 0x70. Only the members used by decompiled code are declared.
 class cUIEngine {
 public:
+    cUIFontInterface* getFontInterface() { return mpFontInterface; }
+
     /* 0x00 */ char Unknown00[0x8];
     /* 0x08 */ cUIFontInterface* mpFontInterface;
     /* 0x0C */ char Unknown0C[0xC];

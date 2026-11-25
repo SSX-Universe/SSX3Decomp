@@ -9,6 +9,8 @@
 // Converts an ASCII string to UTF-16 (ui/uiengine).
 void UIAsciiToUnicode(unsigned short* dest, const char* src);
 
+class cFont;
+
 class cUIText : public cUIThing {
 public:
     virtual char getType();
@@ -30,6 +32,7 @@ public:
 
     bool isUnicode() const { return mAttrText.mUnicode; }
 
+    cFont* getFont();
     void deleteText();
     char getNumTextLines();
     void setAsciiStringPrivate(const char* string);
