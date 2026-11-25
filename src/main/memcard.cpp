@@ -83,6 +83,12 @@ void cMCOverlayManager::writeClose()
 #endif
 
 INCLUDE_ASM("main/memcard", writeSetSize__17cMCOverlayManageri);
+#ifdef SKIP_ASM
+void cMCOverlayManager::writeSetSize(int size)
+{
+    readSetSize(size);
+}
+#endif
 
 INCLUDE_ASM("main/memcard", GetTitleString__17cMCOverlayManageriPUs);
 #ifdef SKIP_ASM
