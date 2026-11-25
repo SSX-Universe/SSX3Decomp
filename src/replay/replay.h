@@ -50,6 +50,8 @@ public:
     void startRace();
     void frameSync();
     void setReplayState(tReplayState state);
+    void stopReplay();
+    void stopAutoReplay();
     void cancelMarkInstantReplay();
     void cancelMarkHighlight(int playerId);
 
@@ -58,7 +60,15 @@ public:
     /* 0x008 */ char Unknown008[0x3CC];
     /* 0x3D4 */ cReplayFrame* InstantReplayFrame;
     /* 0x3D8 */ char Unknown3D8[0xBC]; // InstantReplayStats (tRiderStats, 0xAC) ...
-    /* 0x494 */ cReplayHighlight Highlight[4]; // PSP 0x59C
+    /* 0x494 */ cReplayHighlight Highlight[2]; // PSP 0x59C, which has 4
+    /* 0x5FC */ int Chapters[2];
+    /* 0x604 */ bool NextFrame;
+    /* 0x608 */ bool Loaded;
+    /* 0x60C */ bool EndReplay;
+    /* 0x610 */ bool ReplayError;
+    /* 0x614 */ int ShowError;
+    /* 0x618 */ int Cmd;
+    /* 0x61C */ bool AutoReplay;
 };
 
 #endif /* REPLAY_REPLAY_H */

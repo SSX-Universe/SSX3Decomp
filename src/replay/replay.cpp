@@ -123,7 +123,17 @@ INCLUDE_ASM("replay/replay", func_00270670);
 
 INCLUDE_ASM("replay/replay", func_002706B8);
 
-INCLUDE_ASM("replay/replay", cReplay_stopAutoReplay);
+INCLUDE_ASM("replay/replay", stopAutoReplay__7cReplay);
+#ifdef SKIP_ASM
+// stopReplay picks a state of its own; the auto replay always ends in kReplayEnd.
+void cReplay::stopAutoReplay()
+{
+    if (AutoReplay) {
+        stopReplay();
+    }
+    setReplayState(kReplayEnd);
+}
+#endif
 
 INCLUDE_ASM("replay/replay", findPlayerId__Fi);
 
