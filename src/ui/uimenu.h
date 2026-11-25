@@ -32,6 +32,7 @@ public:
     virtual void updateLocale();
     virtual void render2D(float x, float y);
     virtual void update(unsigned short frame);
+    virtual void render3D(cUIRenderContext* context);
     virtual bool onInput(const cUIInput* input);
 
     /* 0x74 */ cList mList;
