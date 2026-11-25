@@ -6,6 +6,12 @@ INCLUDE_ASM("be/be", cBE_getBE);
 INCLUDE_ASM("be/be", func_0014DD48);
 
 INCLUDE_ASM("be/be", getInterface__3cBE13eBE_Interface);
+#ifdef SKIP_ASM
+cBEInterface* cBE::getInterface(eBE_Interface kind)
+{
+    return aBEState[currentState]->getInterface(kind);
+}
+#endif
 
 INCLUDE_ASM("be/be", func_0014DD98);
 

@@ -16,10 +16,42 @@ enum eBEMedalID {
     kMEDAL_NUM = 3,
 };
 
+enum eBE_Interface {
+    kInt_Newrace = 0,
+    kInt_Newplayer = 1,
+    kInt_Character = 2,
+    kInt_Stat = 3,
+    kInt_Option = 4,
+    kInt_Save = 5,
+    kInt_BAGT = 6,
+    kInt_Network = 7,
+    kInt_Score = 8,
+    kInt_Mission = 9,
+    kInt_Economy = 10,
+    kInt_Aggression = 11,
+    kInt_Reward = 12,
+    kInt_Events = 13,
+    kNum_Interfaces = 14,
+};
+
+class cBEInterface;
+
+// One state of the back end's game flow. Only getInterface is declared of its virtual functions.
+class cBEState {
+public:
+    /* 0x0 */ int nextState;
+    /* 0x4 */ // vtable pointer
+    virtual cBEInterface* getInterface(eBE_Interface kind);
+};
+
 // The back end (career, unlocks, stats). Only the methods decompiled so far are declared.
 class cBE {
 public:
+    cBEInterface* getInterface(eBE_Interface kind);
     unsigned int getDataSize();
+
+    static cBEState* aBEState[3];
+    static int currentState;
 };
 
 #endif /* BE_BE_H */
