@@ -16,13 +16,23 @@ cBXString::cBXString(const cBXString& other)
 }
 #endif
 
-INCLUDE_ASM("bx/bxstring", cBXString_Realloc);
+INCLUDE_ASM("bx/bxstring", allocBuffer__9cBXStringi);
 
-INCLUDE_ASM("bx/bxstring", cBXString_Reset);
+INCLUDE_ASM("bx/bxstring", release__9cBXString);
 
 INCLUDE_ASM("bx/bxstring", func_00318120);
 
-INCLUDE_ASM("bx/bxstring", cBXString_Resize);
+INCLUDE_ASM("bx/bxstring", allocBeforeWrite__9cBXStringi);
+#ifdef SKIP_ASM
+// Gives the string a buffer of its own that holds at least length characters.
+void cBXString::allocBeforeWrite(int length)
+{
+    if (getData()->NumRefs > 1 || getAllocLength() < length) {
+        release();
+        allocBuffer(length);
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", func_003181E8);
 

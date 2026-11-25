@@ -33,6 +33,11 @@ public:
     operator const char*() const { return Str; }
     void init() { Str = (char*)EmptyString; }
     tStringData* getData() const { return (tStringData*)Str - 1; }
+    // Indexes instead of using getData(): only this form folds into one load.
+    int getAllocLength() const { return ((tStringData*)Str)[-1].AllocLength; }
+    void allocBeforeWrite(int length);
+    void release();
+    void allocBuffer(int length);
 
     /* 0x0 */ char* Str;
 

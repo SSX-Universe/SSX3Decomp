@@ -33,9 +33,9 @@ cBXString_FindFirstOf = 0x00318ca0; //type:func
 find__C9cBXStringci = 0x00318c18; //type:func
 assignCopy__9cBXStringiPCc = 0x003183d8; //type:func
 cBXString_operatorE = 0x00318448; //type:func
-cBXString_Realloc = 0x00318040; //type:func
-cBXString_Reset = 0x003180b8; //type:func
-cBXString_Resize = 0x00318188; //type:func
+allocBuffer__9cBXStringi = 0x00318040; //type:func
+release__9cBXString = 0x003180b8; //type:func
+allocBeforeWrite__9cBXStringi = 0x00318188; //type:func
 _$_9cBXString = 0x00318260; //type:func
 
 cDirtysock_tag__TagFieldSetupAppend__FPcN20 = 0x003eb198;
