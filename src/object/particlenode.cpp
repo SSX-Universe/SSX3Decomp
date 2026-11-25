@@ -2,6 +2,16 @@
 #include "object/particlenode.h"
 
 INCLUDE_ASM("object/particlenode", __13cParticleNodeiP15tInstanceRecordP17tMakeParticleDataP13cInstanceNode);
+#ifdef SKIP_ASM
+// Takes over the instance from the node that drove it before, then starts the particles.
+cParticleNode::cParticleNode(const int id, tInstanceRecord* instance, tMakeParticleData* data,
+                             cInstanceNode* oldNode)
+    : cMoveNode(id, ATYPE_PARTICLE, instance)
+{
+    transferFromOld(oldNode);
+    addParticle(data);
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", func_00357918);
 
