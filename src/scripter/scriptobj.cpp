@@ -15,6 +15,13 @@ cScriptObject::cScriptObject(int objType)
 INCLUDE_ASM("scripter/scriptobj", _$_13cScriptObject);
 
 INCLUDE_ASM("scripter/scriptobj", InitScriptObject__13cScriptObject);
+#ifdef SKIP_ASM
+// Adds this object to the script database, which gives it its ID.
+void cScriptObject::InitScriptObject()
+{
+    mObjID = cScriptDatabaseObject::GetDatabaseObject()->AddObject(this);
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobj", DeInitScriptObject__13cScriptObject);
 #ifdef SKIP_ASM

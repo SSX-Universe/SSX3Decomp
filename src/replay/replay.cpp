@@ -150,6 +150,15 @@ INCLUDE_ASM("replay/replay", func_00270C58);
 INCLUDE_ASM("replay/replay", func_00270CE8);
 
 INCLUDE_ASM("replay/replay", cancelMarkHighlight__7cReplayi);
+#ifdef SKIP_ASM
+// Only while recording a game.
+void cReplay::cancelMarkHighlight(int playerId)
+{
+    if (State == kGameRecording) {
+        Highlight[playerId].cancel();
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00270E18);
 

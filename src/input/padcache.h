@@ -7,6 +7,10 @@
 class cPadCache {
 public:
     int flush() const;
+
+    /* 0x0000 */ char Unknown0000[0x2EE0];
+    /* 0x2EE0 */ mutable int CacheReadPos;
+    /* 0x2EE4 */ volatile int CacheWritePos;
 };
 
 // The game's pad cache (small data).

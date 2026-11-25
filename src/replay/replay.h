@@ -26,6 +26,14 @@ enum tReplayState {
 class cReplayFrame;
 class cReplayFramePtr;
 
+// One player's replay highlight. Size 0xB4 on PS2. Only what decompiled code uses is declared.
+class cReplayHighlight {
+public:
+    void cancel();
+
+    /* 0x00 */ char Unknown00[0xB4];
+};
+
 class cReplay {
 public:
     void restoreFrame(cReplayFrame* frame);
@@ -43,11 +51,14 @@ public:
     void frameSync();
     void setReplayState(tReplayState state);
     void cancelMarkInstantReplay();
+    void cancelMarkHighlight(int playerId);
 
     /* 0x000 */ tReplayState State;
     /* 0x004 */ tReplayState SaveState;
     /* 0x008 */ char Unknown008[0x3CC];
     /* 0x3D4 */ cReplayFrame* InstantReplayFrame;
+    /* 0x3D8 */ char Unknown3D8[0xBC]; // InstantReplayStats (tRiderStats, 0xAC) ...
+    /* 0x494 */ cReplayHighlight Highlight[4]; // PSP 0x59C
 };
 
 #endif /* REPLAY_REPLAY_H */

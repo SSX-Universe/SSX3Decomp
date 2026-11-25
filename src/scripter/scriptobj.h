@@ -10,6 +10,7 @@ public:
     virtual ~cScriptObject();
     virtual void PauseObjScript();
     virtual void ResumeObjScript();
+    void InitScriptObject();
     void DeInitScriptObject();
     void OnStartObjectUse(int playerId);
     void OnEndObjectUse(int playerId);

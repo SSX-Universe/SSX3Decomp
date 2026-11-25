@@ -1263,6 +1263,11 @@ reset__12cReplayCache = 0x0026D168; //type:func
 
 SNDbankremove = 0x003B6300; //type:func
 
+getBESectionIDFromWorldSectionID__11cSectionMani = 0x0022E0E0; //type:func
+
+cancel__16cReplayHighlight = 0x0026E800; //type:func
+BANK_UnAttach__12cBankManageri = 0x0028BE90; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1295,7 +1300,7 @@ cAI_cAI = 0x001286A0; //type:func
 loadAnims__3cAI = 0x0012B280; //type:func
 initComputerRiders__3cAI = 0x00129E20; //type:func
 initComputerActors__3cAI = 0x00129FF8; //type:func
-cAI_forceAIState = 0x00113B48; //type:func
+forceAIState__3cAI8tAIState = 0x00113B48; //type:func
 initMissionRiders__3cAI = 0x00129C00; //type:func
 reset__13cAirPredictor = 0x00113198; //type:func
 initLaunch__13cAirPredictorRC8t4VectorT1 = 0x00113618; //type:func

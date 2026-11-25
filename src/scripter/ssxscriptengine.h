@@ -3,7 +3,8 @@
 
 #include "common.h"
 
-// A loaded script data bank. Size 0x54.
+// A loaded script data bank. Size 0x10 on PS2 (cSSXScriptEngine indexes mScriptDataBanks 0x10 apart); the PSP
+// build also has bankMemSize and a 64-byte debug file name.
 struct tSSXScriptBankInfo {
     void Clear();
 
@@ -11,8 +12,6 @@ struct tSSXScriptBankInfo {
     /* 0x04 */ int dataIdentifier;  // -1 when unused
     /* 0x08 */ int asyncHandle;
     /* 0x0C */ bool dynamicMem;
-    /* 0x10 */ int bankMemSize;
-    /* 0x14 */ char debugFileName[64];
 };
 
 // The base script engine. Only its size is known so far.
@@ -69,6 +68,8 @@ struct tSSXScriptSetupInfo {
 // A queue of scripted sequences (NIS). Size 0xCC.
 class cSSXScriptEngine;
 
+struct tResourceID;
+
 // One queued scripted sequence. Size 0x1C.
 struct tNISListEntry {
     /* 0x00 */ int category;
@@ -103,13 +104,17 @@ struct tNISList {
     int GetLength();
     int GetState();
     void CheckOnLoading();
+    void WaitOnPendingNextScript();
+    void PlayNextScript();
+    void PlayNextScriptOnAvailable();
 
     /* 0x00 */ cSSXScriptEngine* mpNISEngine;
     /* 0x04 */ bool mIsCutSceneHandler;
     /* 0x08 */ int mViewIndex;
     /* 0x0C */ cCircularBuffer<5, tNISListEntry> mList;
     /* 0xA4 */ int mState; // eNISListState
-    /* 0xA8 */ char UnknownA8[0x24];
+    /* 0xA8 */ bool mPausedOnNextScriptLoading;
+    /* 0xAC */ char UnknownAC[0x20];
 };
 
 struct tSSXScriptSetupInfoLinked : public tSSXScriptSetupInfo {
@@ -134,7 +139,9 @@ public:
     void ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info);
     void DeInit();
     void UpdateLoad();
-    int IsBankLoading(int bank);
+    int IsBankLoading(int bankNum);
+    void AttachAnchorDataTable(int worldSectionID, const char* pData);
+    void DetachAnchorDataTable(int worldSectionID);
     bool IsLoadTrackComplete();
     void CancelAsyncLoadScriptBank(int bank, int dataIdentifier);
     void OnPendingDataCancelled(int dataIdentifier);
@@ -146,6 +153,10 @@ public:
     /* 0x54C */ tNISList* mpNISLists;
     /* 0x550 */ int mPlayingNISList; // eNISList
     /* 0x554 */ int mNumFramesNoSkip;
+    /* 0x558 */ tResourceID* mpAnchorTableDB[50];
+    /* 0x620 */ int mNumAsyncs;
+    /* 0x624 */ tNISList* mpIdleLists;
+    /* 0x628 */ tSSXScriptBankInfo mScriptDataBanks[10];
 };
 
 #endif /* SCRIPTER_SSXSCRIPTENGINE_H */

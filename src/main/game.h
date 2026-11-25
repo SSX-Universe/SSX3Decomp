@@ -21,6 +21,7 @@ public:
 
 // The running game. Only the members used by decompiled code are declared.
 class cTransitionMan;
+class cSectionMan;
 
 enum tPauseState {
     kPauseState_Init = 0,
@@ -71,7 +72,9 @@ public:
     /* 0x20 */ cBXNash* BXNash;
     /* 0x24 */ char Unknown24[0x38];
     /* 0x5C */ cTransitionMan* TransitionMan[2]; // one per player
-    /* 0x64 */ char Unknown64[0x20];
+    /* 0x64 */ char Unknown64[0x14];
+    /* 0x78 */ cSectionMan* SectionMan; // PSP 0x7C
+    /* 0x7C */ char Unknown7C[0x8];
     /* 0x84 */ cGameViewMan* ViewMan;
     /* 0x88 */ char Unknown88[0x180];
     /* 0x208 */ int mPendingPreloadStateID;

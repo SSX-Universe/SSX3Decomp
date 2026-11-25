@@ -32,6 +32,7 @@ public:
     void initComputerActors();
     void restart(tAIState mode);
     void setAIState(tAIState state);
+    void forceAIState(tAIState state);
     void commonInit(bool shouldInitHuman);
     void initAIRiders();
     void initComputerRiders();
@@ -43,7 +44,7 @@ public:
     void setPodiumActorList(eBECharacters* list);
 
     /* 0x00 */ tAIState CurrentAIState; // cAIState base
-    /* 0x04 */ char Unknown4[0x4];
+    /* 0x04 */ tAIState PreviousAIState;
     /* 0x08 */ int AITick;
     /* 0x0C */ char UnknownC[0x14];
     /* 0x20 */ eBECharacters PodiumActorList[2]; // PS2 only
@@ -62,7 +63,8 @@ public:
     /* 0x90 */ bool MissionRidersActive;
     /* 0x94 */ int NumberOfActorsRequired;
     /* 0x98 */ cAIStateHandler* CurrentAIStateHandler;
-    /* 0x9C */ char Unknown9C[0x8];
+    /* 0x9C */ cAIStateHandler* PreviousAIStateHandler;
+    /* 0xA0 */ char UnknownA0[0x4];
     /* 0xA4 */ cFocusMan* FocusMan;
     /* 0xA8 */ cDangerMan* DangerMan;
 };

@@ -91,7 +91,7 @@ void cBankManager::BANK_Attach(int Bank, char* pMainMemData, int iMainMemSize)
 }
 #endif
 
-INCLUDE_ASM("sound/bankmanager", func_0028BE90);
+INCLUDE_ASM("sound/bankmanager", BANK_UnAttach__12cBankManageri);
 
 INCLUDE_ASM("sound/bankmanager", func_0028BEB8);
 

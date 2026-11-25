@@ -1,4 +1,7 @@
 #include "common.h"
+#include "main/sectionman.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
 #include "scripter/ssxscriptengine.h"
 
 INCLUDE_ASM("scripter/ssxscriptengine", __placement_array_new);
@@ -105,6 +108,15 @@ INCLUDE_ASM("scripter/ssxscriptengine", WaitOnPendingNextScript__8tNISList);
 INCLUDE_ASM("scripter/ssxscriptengine", CheckOnLoading__8tNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", PlayNextScriptOnAvailable__8tNISList);
+#ifdef SKIP_ASM
+void tNISList::PlayNextScriptOnAvailable()
+{
+    WaitOnPendingNextScript();
+    if (!mPausedOnNextScriptLoading) {
+        PlayNextScript();
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", PlayNextScript__8tNISList);
 
@@ -171,8 +183,22 @@ void cSSXScriptEngine::Restart()
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AttachAnchorDataTable__16cSSXScriptEngineiPCc);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::AttachAnchorDataTable(int worldSectionID, const char* pData)
+{
+    int section = SSXApp->getGame()->SectionMan->getBESectionIDFromWorldSectionID(worldSectionID);
+    mpAnchorTableDB[section] = (tResourceID*)pData;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", DetachAnchorDataTable__16cSSXScriptEnginei);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::DetachAnchorDataTable(int worldSectionID)
+{
+    int section = SSXApp->getGame()->SectionMan->getBESectionIDFromWorldSectionID(worldSectionID);
+    mpAnchorTableDB[section] = 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", ForceEndScriptsAll__16cSSXScriptEngine);
 #ifdef SKIP_ASM
@@ -399,6 +425,13 @@ void cSSXScriptEngine::ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info)
 INCLUDE_ASM("scripter/ssxscriptengine", BuildCharacterBitRoleArray__16cSSXScriptEnginePiiii);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsBankLoading__16cSSXScriptEnginei);
+#ifdef SKIP_ASM
+int cSSXScriptEngine::IsBankLoading(int bankNum)
+{
+    UpdateLoad();
+    return mScriptDataBanks[bankNum].asyncHandle != 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027BF90);
 

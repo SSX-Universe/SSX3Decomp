@@ -75,7 +75,7 @@ int cSectionMan::getWorldSectionIDFromBELocationID(eBELocationID location)
 
 INCLUDE_ASM("main/sectionman", func_0022E0C8);
 
-INCLUDE_ASM("main/sectionman", func_0022E0E0);
+INCLUDE_ASM("main/sectionman", getBESectionIDFromWorldSectionID__11cSectionMani);
 
 INCLUDE_ASM("main/sectionman", func_0022E118);
 

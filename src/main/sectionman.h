@@ -37,6 +37,7 @@ public:
     static tSectionMap mSectionMap[];
 
     int getWorldSectionIDFromBELocationID(eBELocationID location);
+    int getBESectionIDFromWorldSectionID(int worldSectionID);
     cSectionMan(cGame* game);
     void init();
     tSectionManEvent* getNextActiveEvent(tSectionManEvent* event);
