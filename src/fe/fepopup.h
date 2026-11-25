@@ -9,6 +9,7 @@
 // A front-end message box with buttons. The PS2 positions are 8 bytes further on than the PSP build's, and the
 // PS2 bools are 4 bytes. Only the members used by decompiled code are declared.
 class cUIThing;
+class cUIText;
 class cUIMenu;
 
 // One piece of popup text (ePopupStringType plus its data). Size 0x8.
@@ -42,6 +43,7 @@ public:
     void adjustButtonPosition();
     void increaseBoxSize(t3Vector& size, tRect& rect);
     float centerOffset();
+    void getStringSize(cUIText* text, tRect* rect);
 
     /* 0x000 */ char Unknown000[0x70];
     /* 0x070 */ cUIGroup* mpButtonGroup;
