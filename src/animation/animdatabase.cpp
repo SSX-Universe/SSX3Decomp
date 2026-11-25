@@ -23,6 +23,17 @@ cAdfDataSource::cAdfDataSource(void* data)
 INCLUDE_ASM("animation/animdatabase", func_00311250);
 
 INCLUDE_ASM("animation/animdatabase", populateFromData__14cAdfDataSourcePv);
+#ifdef SKIP_ASM
+void cAdfDataSource::populateFromData(void* data)
+{
+    tAdfArchive* archive = (tAdfArchive*)data;
+    Archive = archive;
+    Anims = (tAdfAnimHeader*)(archive + 1);
+    Chunks = (tAdfAnimChunk*)((char*)archive + archive->AnimChunkOffset);
+    Tags = (tAdfTag*)((char*)archive + archive->TagOffset);
+    ChannelData = (unsigned char*)archive + archive->ChannelOffset;
+}
+#endif
 
 INCLUDE_ASM("animation/animdatabase", func_003112C8);
 
