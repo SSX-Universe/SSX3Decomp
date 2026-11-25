@@ -1,7 +1,17 @@
 #include "common.h"
+#include "filesys.h"
 #include "fe/feasyncfile.h"
 #include <string.h>
 INCLUDE_ASM("fe/feasyncfile", __15cFEAsyncManager);
+#ifdef SKIP_ASM
+// Opens the map graphics big file when it exists.
+cFEAsyncManager::cFEAsyncManager()
+{
+    if (BXFILE_exists("data/ui/mapgfx.big")) {
+        FILESYS_addbigsync("data/ui/mapgfx.big", 0, 100, &mMapGfxBigFile);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/feasyncfile", _$_15cFEAsyncManager);
 

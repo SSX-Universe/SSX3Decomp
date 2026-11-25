@@ -19,6 +19,12 @@ char* FILE_loadsize(const char* name, int* size, int memFlags);
 // Fills in *info for a file without going through the async queue. Returns 1 when the file was found.
 int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, tFileInfo* info);
 
+// Returns whether a file exists.
+int BXFILE_exists(const char* name);
+
+// Opens a big file and stores its handle in *handle (the game passes 0 and 100 as the middle arguments).
+void FILESYS_addbigsync(const char* name, int arg1, int arg2, int* handle);
+
 // Closes a big file's handle (the game passes 100 as the second argument). Returns 0 on success.
 int FILESYS_delbigsync(int handle, int arg);
 
