@@ -9,6 +9,7 @@
 // A vector-drawn UI element. Only what decompiled code uses is declared.
 class cUIVector : public cUIThing {
 public:
+    ~cUIVector();
     void update(unsigned short ev);
 };
 

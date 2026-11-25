@@ -23,8 +23,8 @@
   <text x="616" y="158" class="pct" text-anchor="end">7.45%</text>
   <rect x="24" y="168" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="168" width="44.1" height="18" rx="4" class="done"/>
-  <rect x="68.1" y="168" width="1.4" height="18" class="partial"/>
-  <text x="24" y="204" class="detail">1,124 of 15,092 functions matched · 35 partial</text>
+  <rect x="68.1" y="168" width="1.3" height="18" class="partial"/>
+  <text x="24" y="204" class="detail">1,124 of 15,092 functions matched · 34 partial</text>
   <text x="24" y="232" class="label">Data</text>
   <text x="616" y="232" class="pct" text-anchor="end">17.19%</text>
   <rect x="24" y="242" width="592" height="18" rx="4" class="track"/>

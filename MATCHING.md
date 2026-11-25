@@ -12,8 +12,8 @@ Snapshot as of 2026-11-25.
 | | Count | % of total |
 |---|---|---|
 | Matching | 1,124 | 7.45% |
-| Partial | 35 | 0.23% |
-| Not started | 13,933 | 92.32% |
+| Partial | 34 | 0.23% |
+| Not started | 13,934 | 92.33% |
 | **Total** | **15,092** | |
 
 Code matched: 70,768 of 3,321,060 bytes (2.13%).
@@ -104,7 +104,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxAudio` | 2 | 0 | 81 | 83 |
 | `sound/streamsys` | 2 | 0 | 22 | 24 |
 | `ui/uiengine` | 2 | 0 | 13 | 15 |
-| `ui/uivector` | 1 | 1 | 8 | 10 |
 | `util/objectinterface` | 2 | 0 | 9 | 11 |
 | `visualfx/avalanche` | 2 | 0 | 38 | 40 |
 | `worldpainter/worldpainterquery` | 2 | 0 | 109 | 111 |
@@ -497,6 +496,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uipair` | 1 | 0 | 0 | 1 |
 | `ui/uiscreen` | 1 | 0 | 31 | 32 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
+| `ui/uivector` | 1 | 0 | 9 | 10 |
 | `util/consoleconfig` | 1 | 0 | 10 | 11 |
 | `visualfx/splashfx` | 1 | 0 | 15 | 16 |
 | `visualfx/worldlightman` | 1 | 0 | 11 | 12 |
@@ -7092,12 +7092,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uivector`
 
-1 matching, 1 partial, 8 not started (10 total)
+1 matching, 0 partial, 9 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIVector::update(unsigned short)` | Matching | 94.44% | 72 |
-| `cUIVector::~cUIVector(void)` | Partial | 0.00% | 168 |
 
 ### `util/bxmemcard`
 
