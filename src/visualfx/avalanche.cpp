@@ -78,6 +78,18 @@ void tAvalanche::calculate()
 INCLUDE_ASM("visualfx/avalanche", func_002D96B0);
 
 INCLUDE_ASM("visualfx/avalanche", calculate__10cAvalanche);
+#ifdef SKIP_ASM
+// Recalculates every avalanche, then saves and reloads the data file.
+void cAvalanche::calculate()
+{
+    end();
+    for (tAvalanche* avalanche = m_avalancheList; avalanche; avalanche = avalanche->m_next) {
+        avalanche->calculate();
+    }
+    SaveData();
+    LoadData();
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", func_002D9738);
 
