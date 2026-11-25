@@ -2,6 +2,22 @@
 #include "camera/cameracontroller.h"
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_HardReset__22cChaseCameraControlleri);
+#ifdef SKIP_ASM
+void cChaseCameraController::switchCamera_HardReset(int viewIndex)
+{
+    PreferredChaseAlgoLastFrame = getPreferredChaseAlgorithm();
+    TimeSinceLastSuggestedVolumeTrigger = 0.0f;
+    GoingSlow = false;
+    NumFramesSlowGround = 0;
+    CamSwitchRecord.IsInReplay = 0;
+    CamSwitchRecord.IsInVolume = 0;
+    CamSwitchRecord.IsSlow = 0;
+    CamSwitchRecord.LatestReplayType = getPreferredChaseAlgorithm();
+    CamSwitchRecord.PlayerChoiceType = persistentPlayerChoiceType[viewIndex];
+    CamSwitchRecord.TriggerAction = 0;
+    CamSwitchRecord.VolumeType = getPreferredChaseAlgorithm();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", __22cChaseCameraControlleriP7cCamera);
 

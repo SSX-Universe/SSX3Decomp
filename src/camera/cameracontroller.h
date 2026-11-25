@@ -46,6 +46,10 @@ public:
 
 class cChaseCameraController : public cCameraController {
 public:
+    static eCamAlgoType getPreferredChaseAlgorithm() { return CAMERA_ALGORITHM_CHASE_DEFAULT_3; }
+    // The player's own choice of algorithm for each view (small data).
+    static eCamAlgoType persistentPlayerChoiceType[2];
+    void switchCamera_HardReset(int viewIndex);
     cRiderCameraTarget* getTarget() { return Target; }
     void setTarget(cRiderCameraTarget* target);
     void switchCamera_Restart();
