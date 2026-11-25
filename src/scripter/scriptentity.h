@@ -17,9 +17,12 @@ public:
 class cScriptPlayerEntity {
 public:
     void SetEntityComm(cInSeqCommEntity* comm);
+    int GetCurrVariation();
 
     /* 0x0 */ char Unknown0[0x8];
     /* 0x8 */ cScriptPlayerMain* mpOwner;
+    /* 0xC */ char UnknownC[0xC];
+    /* 0x18 */ int mCurrVariation;
 
     cScriptPlayerMain* GetOwner() { return mpOwner; }
 };
