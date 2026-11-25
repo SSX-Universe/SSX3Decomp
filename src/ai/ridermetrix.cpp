@@ -178,6 +178,12 @@ INCLUDE_ASM("ai/ridermetrix", earnComboChain__12cRiderMetrix);
 INCLUDE_ASM("ai/ridermetrix", resetCurTrick__12cRiderMetrix);
 
 INCLUDE_ASM("ai/ridermetrix", getCurTrickPower__C12cRiderMetrix);
+#ifdef SKIP_ASM
+float cRiderMetrix::getCurTrickPower() const
+{
+    return CurTrickPower;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", getCurTrickStyleSubPoints__C12cRiderMetrix);
 
