@@ -100,6 +100,13 @@ INCLUDE_ASM("render/particle", readFromReplayFrame__25cBaseClass_DynamicEmitterP
 INCLUDE_ASM("render/particle", render__15cDynamicEmitter12eGMDrawLayer);
 
 INCLUDE_ASM("render/particle", __21cDynamicColourEmitter);
+#ifdef SKIP_ASM
+cDynamicColourEmitter::cDynamicColourEmitter()
+{
+    m_IsAvalanche = false;
+    m_colours = 0;
+}
+#endif
 
 INCLUDE_ASM("render/particle", _$_21cDynamicColourEmitter);
 
