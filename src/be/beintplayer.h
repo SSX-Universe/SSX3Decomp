@@ -42,6 +42,7 @@ public:
     static bool isMissionMan(int rider);
     void setPlayerName(int player, const char* name);
     int getPlayerCharID(int player) const;
+    int getPlayerCheatCharID(int player) const;
     int getRiderCharID(int rider) const;
     void setRiderCheatCharID(int rider, int cheatCharID);
     int getRiderCheatCharID(int rider) const;
