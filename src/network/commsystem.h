@@ -16,6 +16,7 @@ public:
     cCommSystem();
     ~cCommSystem();
     static void construct();
+    static void destroy();
 
     /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ MUTEX mCommMsgAllocMutex;

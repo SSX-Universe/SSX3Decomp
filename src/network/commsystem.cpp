@@ -11,6 +11,15 @@ void cCommSystem::construct()
 #endif
 
 INCLUDE_ASM("network/commsystem", destroy__11cCommSystem);
+#ifdef SKIP_ASM
+void cCommSystem::destroy()
+{
+    if (mCommSystem) {
+        delete mCommSystem;
+        mCommSystem = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", __11cCommSystem);
 
