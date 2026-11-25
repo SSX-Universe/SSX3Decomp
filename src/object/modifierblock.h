@@ -9,6 +9,7 @@
 // code are declared.
 struct tModifierBlock {
     void setBoundBox(const tBoundBox& boundbox);
+    void setRadius(float radius);
 
     /* 0x00 */ cTransformModifier* RootTransform;
 };
