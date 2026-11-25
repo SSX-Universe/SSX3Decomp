@@ -1,7 +1,19 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "be/beintecon.h"
 
-INCLUDE_ASM("be/beintecon", cBEEconInterface_getThis);
+INCLUDE_ASM("be/beintecon", getThis__16cBEEconInterface);
+#ifdef SKIP_ASM
+// Same behaviour, partial: retail stores the inlined constructor's fields before `instance`, this build
+// stores `instance` first (see docs/problematic_functions.md, the getThis singletons).
+cBEEconInterface* cBEEconInterface::getThis()
+{
+    if (instance == 0) {
+        instance = new ("BEEconInt", 0, 0) cBEEconInterface;
+    }
+    return instance;
+}
+#endif
 
 INCLUDE_ASM("be/beintecon", func_00150928);
 
