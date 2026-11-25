@@ -169,6 +169,17 @@ INCLUDE_ASM("fe/fefullkeyboard", func_001CD0B0);
 INCLUDE_ASM("fe/fefullkeyboard", getObjName__14cKeyboardPopupiPcb);
 
 INCLUDE_ASM("fe/fefullkeyboard", onGainFocus__14cKeyboardPopupP8cUIState);
+#ifdef SKIP_ASM
+void cKeyboardPopup::onGainFocus(cUIState* previous)
+{
+    // Keep the cursor on the last character of a full string.
+    if (miCursorPos == miMaxCharacters) {
+        miCursorPos--;
+    }
+    updateCursor();
+    cUIState::onGainFocus(previous);
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", cKeyboardPopup_onGainTransition);
 
