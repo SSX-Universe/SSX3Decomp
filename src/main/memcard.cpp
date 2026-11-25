@@ -1,6 +1,6 @@
 #include "common.h"
 #include "main/memcard.h"
-#include "hashvalue.h"
+#include "bx/hashname.h"
 #include "fe/felocale.h"
 #include "main/ssxapp.h"
 #include "bx/memman.h"

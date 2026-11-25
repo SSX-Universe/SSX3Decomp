@@ -1,5 +1,5 @@
 #include "common.h"
-#include "hashvalue.h"
+#include "bx/hashname.h"
 #include "wscript/wscriptman.h"
 #include "wscript/wscriptmission.h"
 #include "world/world.h"

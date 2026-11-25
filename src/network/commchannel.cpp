@@ -1,7 +1,7 @@
 #include "common.h"
-#include "online/commchannel.h"
+#include "network/commchannel.h"
 
-INCLUDE_ASM("online/commchannel", __12cCommChannel);
+INCLUDE_ASM("network/commchannel", __12cCommChannel);
 #ifdef SKIP_ASM
 cCommChannel::cCommChannel()
 {
@@ -10,9 +10,9 @@ cCommChannel::cCommChannel()
 }
 #endif
 
-INCLUDE_ASM("online/commchannel", _$_12cCommChannel);
+INCLUDE_ASM("network/commchannel", _$_12cCommChannel);
 
-INCLUDE_ASM("online/commchannel", channelOpen__12cCommChannel);
+INCLUDE_ASM("network/commchannel", channelOpen__12cCommChannel);
 #ifdef SKIP_ASM
 void cCommChannel::channelOpen()
 {

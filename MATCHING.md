@@ -58,9 +58,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/sectionman` | 5 | 0 | 26 | 31 |
 | `replay/replay` | 4 | 1 | 50 | 55 |
 | `be/beintscore` | 4 | 0 | 17 | 21 |
-| `hashvalue` | 4 | 0 | 2 | 6 |
+| `bx/hashname` | 4 | 0 | 2 | 6 |
+| `bx/md5` | 4 | 0 | 0 | 4 |
 | `main/gamerender` | 3 | 1 | 90 | 94 |
-| `md5` | 4 | 0 | 0 | 4 |
 | `render/screentint` | 4 | 0 | 1 | 5 |
 | `world/streamman` | 4 | 0 | 7 | 11 |
 | `world/world` | 4 | 0 | 15 | 19 |
@@ -86,7 +86,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/game` | 2 | 0 | 35 | 37 |
 | `main/gamemode` | 2 | 0 | 8 | 10 |
 | `main/ssxapp` | 2 | 0 | 15 | 17 |
-| `online/commchannel` | 2 | 0 | 1 | 3 |
+| `network/commchannel` | 2 | 0 | 1 | 3 |
 | `render/particle` | 2 | 0 | 44 | 46 |
 | `scripter/scriptobjcam` | 2 | 0 | 8 | 10 |
 | `scripter/scsndmgr` | 2 | 0 | 6 | 8 |
@@ -5508,6 +5508,28 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_0031FE28()` | Matching | 100.00% | 8 |
 | `cDynamicMemMan::free(void *)` | Matching | 87.50% | 32 |
 
+### `bx/hashname`
+
+4 matching, 0 partial, 2 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tHashName32::getHashValue(char const *)` | Matching | 100.00% | 88 |
+| `GetHashValue32(const char*)` | Matching | 100.00% | 32 |
+| `tHashName64::getHashValue(char const *)` | Matching | 100.00% | 96 |
+| `GetHashValue64(const char*)` | Matching | 100.00% | 32 |
+
+### `bx/md5`
+
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `md5_process` | Matching | 99.90% | 4120 |
+| `md5_append` | Matching | 98.65% | 296 |
+| `md5_finish` | Matching | 98.15% | 216 |
+| `md5_init` | Matching | 93.75% | 64 |
+
 ### `bx/memblockman`
 
 0 matching, 0 partial, 6 not started (6 total)
@@ -5841,17 +5863,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `hashvalue`
-
-4 matching, 0 partial, 2 not started (6 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `tHashName32::getHashValue(char const *)` | Matching | 100.00% | 88 |
-| `GetHashValue32(const char*)` | Matching | 100.00% | 32 |
-| `tHashName64::getHashValue(char const *)` | Matching | 100.00% | 96 |
-| `GetHashValue64(const char*)` | Matching | 100.00% | 32 |
-
 ### `input/input`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -6184,17 +6195,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `md5`
-
-4 matching, 0 partial, 0 not started (4 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `md5_process` | Matching | 99.90% | 4120 |
-| `md5_append` | Matching | 98.65% | 296 |
-| `md5_finish` | Matching | 98.15% | 216 |
-| `md5_init` | Matching | 93.75% | 64 |
-
 ### `mem/memblock`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -6230,6 +6230,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00255668()` | Matching | 100.00% | 8 |
+
+### `network/commchannel`
+
+2 matching, 0 partial, 1 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCommChannel::channelOpen` | Matching | 100.00% | 16 |
+| `cCommChannel::cCommChannel(void)` | Matching | 87.50% | 32 |
+
+### `network/commsystem`
+
+0 matching, 0 partial, 20 not started (20 total)
+
+### `network/dsockchannel`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `network/gamecomm`
+
+0 matching, 0 partial, 37 not started (37 total)
 
 ### `object/animnode`
 
@@ -6356,30 +6377,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `online/commchannel`
-
-2 matching, 0 partial, 1 not started (3 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cCommChannel::channelOpen` | Matching | 100.00% | 16 |
-| `cCommChannel::cCommChannel(void)` | Matching | 87.50% | 32 |
-
-### `online/commsystem`
-
-0 matching, 0 partial, 20 not started (20 total)
-
 ### `online/dnasman`
 
 0 matching, 0 partial, 5 not started (5 total)
-
-### `online/dsockchannel`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `online/gamecomm`
-
-0 matching, 0 partial, 37 not started (37 total)
 
 ### `online/lobbyman`
 

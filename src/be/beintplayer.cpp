@@ -1,6 +1,6 @@
 #include "common.h"
 #include "util/bxustr.h"
-#include "hashvalue.h"
+#include "bx/hashname.h"
 #include "fe/felocale.h"
 #include "main/ssxapp.h"
 #include "be/beintplayer.h"
