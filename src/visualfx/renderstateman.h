@@ -91,6 +91,7 @@ public:
     static float SnowFlakeColourR(eRenderStateQueryId id);
 
     static tRenderState m_state[kNumRenderStateQueryIds];
+    static void setCustomIrradiance(const char* name);
 };
 
 #endif /* VISUALFX_RENDERSTATEMAN_H */

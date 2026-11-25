@@ -1283,6 +1283,9 @@ _$_25cBaseClass_DynamicEmitter = 0x00370C08; //type:func
 _$_8cObjNode = 0x003546C8; //type:func
 
 getEngine__8cUIThing = 0x0039FF50; //type:func
+IsPlayingScriptOwner__8tNISListP17cScriptPlayerMain = 0x002771C8; //type:func
+GetSSXScriptHeader__FP17cScriptPlayerMain = 0x0027C070; //type:func
+setCustomIrradiance__15cRenderStateManPCc = 0x002EF378; //type:func
 
 // Spreadsheet Auto Generation
 
