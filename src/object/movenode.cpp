@@ -21,6 +21,22 @@ void cMoveNode::addModifierBlock()
 #endif
 
 INCLUDE_ASM("object/movenode", addTransformModifier__9cMoveNodeP18cTransformModifier);
+#ifdef SKIP_ASM
+// Swaps in a new root transform, with the overlap system taken down while it changes. The instance flag
+// 0x20 is cleared and 0x40 set (their names aren't known yet).
+void cMoveNode::addTransformModifier(cTransformModifier* modifier)
+{
+    restoreOverlapSystem();
+    if (ModifierBlock == 0) {
+        addModifierBlock();
+    } else {
+        ModifierBlock->remTransformModifier();
+    }
+    ModifierBlock->RootTransform = modifier;
+    setupOverlapSystem();
+    Instance->m_iFlags = (Instance->m_iFlags & ~0x20u) | 0x40;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addUVScrollModifier__9cMoveNodeP17cUVScrollModifier);
 #ifdef SKIP_ASM

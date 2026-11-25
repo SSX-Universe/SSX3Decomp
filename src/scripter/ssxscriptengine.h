@@ -49,6 +49,23 @@ struct tScriptRequestInfo {
     /* 0x20 */ int requestType; // eScriptRequestType
 };
 
+enum eScriptRequestState {
+    keScriptRequestState_Invalid = 0,
+    keScriptRequestState_DataPending = 1,
+    keScriptRequestState_Ready = 2,
+    keScriptRequestState_PlayPending = 3,
+    keScriptRequestState_Playing = 4,
+    keScriptRequestState_Paused = 5,
+    keScriptRequestState_Released = 6,
+    keScriptRequestState_Reset = 7,
+};
+
+enum eScriptRequestType {
+    keScriptRequestType_Unused = 0,
+    keScriptRequestType_Animation = 1,
+    keScriptRequestType_Num = 2,
+};
+
 class cBXScriptEngine {
 public:
     void StopScriptAll();
@@ -62,6 +79,7 @@ public:
     void OnInSeqPlay(cScriptPlayerMain* pPlayer);
     int GetRequestState(int requestHandle); // eScriptRequestState
     tScriptRequestInfo* GetRequest(int requestHandle);
+    int PlayScript(int requestHandle, bool autoRecycle, bool loop); // eScriptRequestState
     void UpdatePendingRequestState(tScriptRequestInfo* request);
     bool ForcePlayUpdate(int requestHandle);
     void PauseScript(int requestHandle);

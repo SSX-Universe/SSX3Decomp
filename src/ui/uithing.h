@@ -65,6 +65,7 @@ public:
 
     unsigned short getKeyframerEvent(char event);
     cUIEngine* getEngine();
+    bool isVisible() const { return mAttr.mVisible; }
     cUIScreen* getScreen() { return mpScreen; }
     void setSound(char index, int soundId);
     unsigned int getHashName() const { return mHashName; }

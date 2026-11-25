@@ -87,7 +87,7 @@ public:
     virtual const tBoundBox* getBoundBox() const;
     virtual bool isFlexRail() const;
 
-    /* 0x18 */ char Unknown18[0x4];
+    /* 0x18 */ tInstanceRecord* Instance;
 };
 
 #endif /* OBJECT_INSTANCENODE_H */

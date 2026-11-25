@@ -25,6 +25,8 @@ public:
     int getNumberMissionsOnTrack(eBELocationID location) const;
     int getNumberMissionsOnPeak(eBEPeakID peak) const;
     int getNumberCompletedMissionsOnTrack(eBELocationID location, eBEMedalID medal) const;
+    int getNumberCompletedMissionsOnPeak(eBEPeakID peak) const;
+    int getNumberCompletedMissionsOnPeakByChar(int profile, eBECharacters character, eBEPeakID peak) const;
     int getNumberMissions() const;
     unsigned short* getMissionName(unsigned int missionID);
     unsigned short* getMissionNameID(unsigned int missionID);

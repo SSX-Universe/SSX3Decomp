@@ -18,6 +18,7 @@ class cUIEngine;
 class cUIState : public cListNode {
 public:
     cUIEngine* getEngine() { return mpEngine; }
+    unsigned int getHashName() const { return mHashName; }
     void setEnabled(bool enabled) { mEnabled = enabled; }
     void setExplicit(bool isExplicit) { mExplicit = isExplicit; }
     void setMode(unsigned char mode) { mMode = mode; }
@@ -46,7 +47,7 @@ public:
     virtual void* getData(int);
     virtual int handleEvent(int, void *);
 
-    /* 0x0C */ char Unknown0C[0x4];
+    /* 0x0C */ unsigned int mHashName;
     /* 0x10 */ cUIEngine* mpEngine;
     /* 0x14 */ char Unknown14[0x8];
     // tAttrState: bit fields from the least significant bit; a full int on PS2 (a short in the PSP build).

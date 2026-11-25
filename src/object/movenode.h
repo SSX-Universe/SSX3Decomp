@@ -13,6 +13,7 @@ class cUVScrollModifier;
 class cTexFlipModifier;
 class cPhysicsModifier;
 class cEffectModifier;
+class cTransformModifier;
 class cMoveNode : public cInstanceNode {
 public:
     void addModifierBlock();
@@ -20,6 +21,7 @@ public:
     void addTexFlipModifier(cTexFlipModifier* modifier);
     void addPhysicsModifier(cPhysicsModifier* modifier);
     void addEffectModifier(cEffectModifier* modifier);
+    void addTransformModifier(cTransformModifier* modifier);
 
     virtual void updateAnimState();
     virtual void setupOverlapSystem();

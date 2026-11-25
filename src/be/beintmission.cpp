@@ -182,6 +182,22 @@ int cBEMissionInterface::getNumberMissionsOnPeak(eBEPeakID peak) const
 INCLUDE_ASM("be/beintmission", getNumberCompletedMissionsOnPeak__C19cBEMissionInterface9eBEPeakID);
 
 INCLUDE_ASM("be/beintmission", getNumberCompletedMissionsOnPeakByChar__C19cBEMissionInterfacei13eBECharacters9eBEPeakID);
+#ifdef SKIP_ASM
+// In a game this is the current character's count; otherwise it is read from the given profile.
+int cBEMissionInterface::getNumberCompletedMissionsOnPeakByChar(int profile, eBECharacters character, eBEPeakID peak) const
+{
+    if (SSXApp->Game != 0) {
+        return getNumberCompletedMissionsOnPeak(peak);
+    }
+    int count = 0;
+    for (int i = 0; i < 88; i++) {
+        if (cBELibrary::locationDB[cBELibrary::missionInfo[i].iLocationID].segmentID == peak) {
+            count += cBELibrary::profileLib[profile][character].mMissions[i].bIsCompleted;
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getMissionID__C19cBEMissionInterfacei);
 #ifdef SKIP_ASM

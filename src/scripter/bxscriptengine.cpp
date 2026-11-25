@@ -43,6 +43,26 @@ void* cBXScriptEngine::DetachScript(int scriptIndex)
 INCLUDE_ASM("scripter/bxscriptengine", RequestAnimationScript__15cBXScriptEngineiPv);
 
 INCLUDE_ASM("scripter/bxscriptengine", PlayScript__15cBXScriptEngineibT2);
+#ifdef SKIP_ASM
+// Starts a request that is ready. Returns the request's state, or keScriptRequestState_Invalid if there is no
+// such request.
+int cBXScriptEngine::PlayScript(int requestHandle, bool autoRecycle, bool loop)
+{
+    tScriptRequestInfo* pRequest = GetRequest(requestHandle);
+    if (pRequest == 0) {
+        return keScriptRequestState_Invalid;
+    }
+    if (pRequest->state != keScriptRequestState_Ready) {
+        return pRequest->state;
+    }
+    pRequest->purgeAfterPlay = autoRecycle;
+    if (pRequest->requestType == keScriptRequestType_Animation) {
+        pRequest->state = keScriptRequestState_PlayPending;
+        mpInSeq->Play(pRequest->pPlayer->GetID(), loop);
+    }
+    return pRequest->state;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", StopScript__15cBXScriptEnginei);
 #ifdef SKIP_ASM

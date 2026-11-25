@@ -32,6 +32,21 @@ INCLUDE_ASM("ui/uigroup", onInput__8cUIGroupPC8cUIInput);
 INCLUDE_ASM("ui/uigroup", render3D__8cUIGroupP16cUIRenderContext);
 
 INCLUDE_ASM("ui/uigroup", render2D__8cUIGroupff);
+#ifdef SKIP_ASM
+// Draws the visible children at the group's position.
+void cUIGroup::render2D(float x, float y)
+{
+    cUIThing* child = static_cast<cUIThing*>(mList.first());
+    if (child != 0) {
+        do {
+            if (child->isVisible()) {
+                child->render2D(mPosition.x + x, mPosition.y + y);
+            }
+            child = static_cast<cUIThing*>(child->next());
+        } while (!child->isSentinel());
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uigroup", update__8cUIGroupUs);
 

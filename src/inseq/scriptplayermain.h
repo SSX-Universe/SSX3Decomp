@@ -19,6 +19,7 @@ public:
     bool IsPaused() { return mNumPaused > 0; }
     int GetNumUpdatesToEndLeft();
     void UpdateFrame();
+    void Play(bool loopScript);
     void Stop();
 
     /* 0x00 */ int mID;

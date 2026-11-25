@@ -44,7 +44,13 @@ INCLUDE_ASM("inseq/inseq", func_00272A50);
 
 INCLUDE_ASM("inseq/inseq", func_00272AA0);
 
-INCLUDE_ASM("inseq/inseq", func_00272AD0);
+INCLUDE_ASM("inseq/inseq", Play__6cInSeqib);
+#ifdef SKIP_ASM
+void cInSeq::Play(int playerID, bool loopScript)
+{
+    GetPlayer(playerID)->Play(loopScript);
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00272B00);
 
@@ -196,7 +202,7 @@ INCLUDE_ASM("inseq/inseq", func_00274808);
 
 INCLUDE_ASM("inseq/inseq", func_00274810);
 
-INCLUDE_ASM("inseq/inseq", func_00274830);
+INCLUDE_ASM("inseq/inseq", Play__17cScriptPlayerMainb);
 
 INCLUDE_ASM("inseq/inseq", func_00274860);
 

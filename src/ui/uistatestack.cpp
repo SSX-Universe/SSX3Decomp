@@ -73,6 +73,29 @@ void cUIStateStack::purgeNormalStates()
 INCLUDE_ASM("ui/uistatestack", func_0039F8C8);
 
 INCLUDE_ASM("ui/uistatestack", findState__13cUIStateStackUi);
+#ifdef SKIP_ASM
+// Looks for a state by hash name on the normal stack, then on the explicit one.
+cUIState* cUIStateStack::findState(unsigned int hashName)
+{
+    cUIState* state = static_cast<cUIState*>(mStack.first());
+    if (state != 0) {
+        for (; !state->isSentinel(); state = static_cast<cUIState*>(state->next())) {
+            if (state->getHashName() == hashName) {
+                return state;
+            }
+        }
+    }
+    state = static_cast<cUIState*>(mExplicitStack.first());
+    if (state != 0) {
+        for (; !state->isSentinel(); state = static_cast<cUIState*>(state->next())) {
+            if (state->getHashName() == hashName) {
+                return state;
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", cUIStateStack_getCurrentState);
 

@@ -1367,6 +1367,9 @@ RemoveFlag__8cFlagSetP15tInstanceRecord = 0x0034B168; //type:func
 IsObjInUseByPlayer__21cScriptDatabaseObjectii = 0x0027D210; //type:func
 IsEntityInUseByPlayer__21cScriptDatabaseObjectii = 0x0027D2C8; //type:func
 
+Play__6cInSeqib = 0x00272AD0; //type:func
+Play__17cScriptPlayerMainb = 0x00274830; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
