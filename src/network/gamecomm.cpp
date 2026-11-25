@@ -59,6 +59,14 @@ bool cGameComm::asyncReadComplete() const
 #endif
 
 INCLUDE_ASM("network/gamecomm", asyncRead__9cGameCommiPvi);
+#ifdef SKIP_ASM
+// Starts an asynchronous read. The PS2 build ignores the size.
+void cGameComm::asyncRead(int playerID, void* pData, int size)
+{
+    Unknown124 = playerID;
+    mAsyncReadData = pData;
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", asyncReadUpdate__9cGameComm);
 
