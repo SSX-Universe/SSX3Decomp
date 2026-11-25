@@ -13,6 +13,7 @@ public:
     cUIState* getCurrentState();
     void purgeNormalStates();
     cUIState* findState(unsigned int hashName);
+    void push(cUIState* state);
     void pushCheck(cUIState* state);
     void pushExplicit(cUIState* state);
 

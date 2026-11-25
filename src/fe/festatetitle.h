@@ -5,11 +5,12 @@
 
 class cUIMenu;
 class cUIThing;
-class cUIState;
+#include "ui/uistate.h"
 
 // The title screen's front-end state. Only the methods decompiled so far are declared.
-class cFEStateTitle {
+class cFEStateTitle : public cUIState {
 public:
+    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
     void onWidgetCreate(cUIThing* thing);
     void onPopupEvent(cUIState *, unsigned int);
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);

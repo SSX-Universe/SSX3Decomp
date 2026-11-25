@@ -75,6 +75,7 @@ public:
     void setSound(char index, int soundId);
     unsigned int getHashName() const { return mHashName; }
     void setMiscData(int data) { mMiscData = data; }
+    int getMiscData() const { return mMiscData; }
     void deleteAnimation();
     void playAnimation(cUIAnimation* anim, unsigned char status, unsigned short frame, bool loop);
     void applyPivot(t3Vector* pos, const t3Vector& size);

@@ -2,6 +2,7 @@
 #include "fe/festatetitle.h"
 #include "bx/hashname.h"
 #include "ui/uithing.h"
+#include "ui/uiengine.h"
 
 INCLUDE_ASM("fe/festatetitle", cFEStateTitle_onCreateScreen);
 
@@ -28,6 +29,20 @@ void cFEStateTitle::onWidgetCreate(cUIThing* thing)
 #endif
 
 INCLUDE_ASM("fe/festatetitle", onWidgetEvent__13cFEStateTitleP8cUIThingUi);
+#ifdef SKIP_ASM
+// On accept, pushes whichever state the front end says follows the chosen item.
+void cFEStateTitle::onWidgetEvent(cUIThing* thing, unsigned int event)
+{
+    if (event == 5)
+    {
+        cUIState* next = getEngine()->mpCustomInterface->getNextState(this, thing->getMiscData());
+        if (next != 0)
+        {
+            getEngine()->mStateStack.push(next);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatetitle", onWidgetMenu__13cFEStateTitleP7cUIMenuUiUi);
 #ifdef SKIP_ASM
