@@ -1,4 +1,6 @@
 #include "common.h"
+#include "ai/rideranim.h"
+#include "animation/animsequencer.h"
 
 INCLUDE_ASM("animation/rideranimbase", func_003115E0);
 
@@ -25,6 +27,13 @@ INCLUDE_ASM("animation/rideranimbase", reset__14cRiderAnimBase);
 INCLUDE_ASM("animation/rideranimbase", getCurrentAnimCategory__C14cRiderAnimBase18tAIAnimSequencerID);
 
 INCLUDE_ASM("animation/rideranimbase", getCurrentAnimSequence__14cRiderAnimBase18tAIAnimSequencerID);
+#ifdef SKIP_ASM
+// The newest sequence playing on one of the rider's sequencers.
+cAnimSequence* cRiderAnimBase::getCurrentAnimSequence(tAIAnimSequencerID sequencer)
+{
+    return Sequencer[sequencer].getSequence(0);
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", cRiderAnimBase_changeHeadingOffset);
 
