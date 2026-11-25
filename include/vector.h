@@ -13,6 +13,8 @@ struct t2Vector {
 
     /* 0x0 */ float x;
     /* 0x4 */ float y;
+
+    static const t2Vector Zero; // t2vect::Zero in the PSP build
 };
 
 // Only the components are declared so far.
@@ -32,6 +34,8 @@ struct __attribute__((aligned(16))) t4Vector {
     /* 0xC */ float w;
 
     static const t4Vector Origin; // (0, 0, 0, 1); t4vect::Origin in the PSP build
+    static const t4Vector Zero;   // (0, 0, 0, 0)
+    static const t4Vector ZAxis;  // (0, 0, 1, 0)
 };
 
 // VU0 vector math: like the EA::Math helpers, these are inline asm in the original.
