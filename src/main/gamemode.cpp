@@ -18,7 +18,7 @@ unsigned int GMrand()
 }
 #endif
 
-INCLUDE_ASM("main/gamemode", cGameModeMan_getGM);
+INCLUDE_ASM("main/gamemode", getGM__12cGameModeMan);
 
 INCLUDE_ASM("main/gamemode", func_002380E8);
 

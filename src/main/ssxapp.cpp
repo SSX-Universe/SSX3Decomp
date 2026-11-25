@@ -1,5 +1,8 @@
 #include "common.h"
 #include "main/ssxapp.h"
+#include "main/game.h"
+#include "main/gamemodeman.h"
+#include "bx/memman.h"
 #include "main/memcard.h"
 #include "input/padcache.h"
 
@@ -39,7 +42,16 @@ INCLUDE_ASM("main/ssxapp", func_00227FA0);
 
 INCLUDE_ASM("main/ssxapp", cSSXApp_purge);
 
-INCLUDE_ASM("main/ssxapp", cSSXApp_startGameLoad);
+INCLUDE_ASM("main/ssxapp", startGameLoad__7cSSXApp);
+#ifdef SKIP_ASM
+// Creates the game and makes it the next module to run.
+void cSSXApp::startGameLoad()
+{
+    Game = new ("cGame", 0, 0) cGame;
+    setNextModule(Game);
+    GameModeMan = cGameModeMan::getGM();
+}
+#endif
 
 INCLUDE_ASM("main/ssxapp", startFELoad__7cSSXApp);
 

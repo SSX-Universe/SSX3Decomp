@@ -2,6 +2,7 @@
 #define MAIN_GAME_H
 
 #include "common.h"
+#include "_Unknown/cAppModule.h"
 
 class cAI;
 class cBXNash;
@@ -57,8 +58,10 @@ public:
     static tPauseState Stack[8];
 };
 
-class cGame {
+class cGame : public cAppModule {
 public:
+    cGame();
+    virtual ~cGame();
     cCamera* getCurrentRenderView();
     bool isPreloadedStateReady();
     void setState(int state, int startupFlag, bool update);
@@ -74,7 +77,7 @@ public:
     // The PSP build has AI at 0x14 and BXNash at 0x28 (8 bytes further on), the same managers up to
     // SectionMan (0x7C) and InputSync (0x80), then a cPauseState at 0x84 and ViewMan at 0x88; on PS2 ViewMan
     // is at 0x84.
-    /* 0x00 */ char Unknown00[0xC];
+    /* 0x04 */ char Unknown04[0x8]; // the vtable pointer is at 0x0
     /* 0x0C */ cAI* AI;
     /* 0x10 */ char Unknown10[0x10];
     /* 0x20 */ cBXNash* BXNash;
@@ -99,6 +102,7 @@ public:
     /* 0x214 */ int mCurrentStateID;
     /* 0x218 */ int mPrevStateID;
     /* 0x21C */ int mPendingStateStartupFlag;
+    /* 0x220 */ char Unknown220[0xC];
 };
 
 #endif /* MAIN_GAME_H */
