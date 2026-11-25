@@ -4,6 +4,12 @@
 #include "eamath.h"
 
 INCLUDE_ASM("ai/ridermetrix", __6cHUDFX);
+#ifdef SKIP_ASM
+cHUDFX::cHUDFX()
+{
+    ID = kHFX_Null;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", update__6cHUDFX);
 
