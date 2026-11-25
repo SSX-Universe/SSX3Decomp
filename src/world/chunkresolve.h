@@ -85,7 +85,7 @@ struct tParticleModelRecord {
 };
 
 // Turns the offsets in loaded world chunks into pointers. The virtual order is the PSP build's declaration
-// order; the July 17 prototype's cPS2ChunkResolve vtable has 19 slots with resolveMeshContext at slot 8, and
+// order; the July 17 prototype's cPspChunkResolve vtable has 19 slots with resolveMeshContext at slot 8, and
 // resolveParticleModel calls slot 15. init/resolve/unresolve aren't in the PSP map: their parameters are
 // unknown.
 class cChunkResolve {
@@ -93,7 +93,7 @@ public:
     cChunkResolve();
     static cChunkResolve* construct();
 
-    virtual ~cChunkResolve();
+    virtual ~cChunkResolve() {}
     virtual void init();
     virtual char* resolve();
     virtual char* unresolve();
@@ -121,10 +121,12 @@ public:
     // vtable pointer at 0x8
 };
 
-// The PS2 implementation (the PSP build has cPspChunkResolve). Size 0x14.
-class cPS2ChunkResolve : public cChunkResolve {
+// The PS2/PSP implementation. Size 0x14 (the original symbols call it cPspChunkResolve).
+class cPspChunkResolve : public cChunkResolve {
 public:
-    cPS2ChunkResolve() {}
+    cPspChunkResolve() {}
+    ~cPspChunkResolve();
+    void purge();
 
     /* 0xC */ char UnknownC[0x8];
 };
