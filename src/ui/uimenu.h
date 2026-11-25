@@ -10,6 +10,7 @@ class cList {
 public:
     int size();
     cListNode* first();
+    void* traverseFlat(cListOperator* op);
     void clear();
     void destroyList();
     cListNode* getByIndex(int index);
@@ -28,6 +29,7 @@ public:
     virtual cUIThing* getObjectByHashName(unsigned int hashName);
     virtual void render2D(float x, float y);
     virtual void update(unsigned short frame);
+    virtual bool onInput(const cUIInput* input);
 
     /* 0x74 */ cList mList;
 };
