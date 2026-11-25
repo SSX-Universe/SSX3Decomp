@@ -54,7 +54,7 @@ tObjNodeType cReplayFramePtr::peekObjNodeType()
     char* save = ReadData;
     read((char*)&obj, sizeof(obj));
     ReadData = save;
-    return obj.ObjNodeType;
+    return (tObjNodeType)obj.ObjNodeType;
 }
 #endif
 

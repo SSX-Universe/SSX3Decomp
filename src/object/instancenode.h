@@ -52,6 +52,8 @@ public:
 // signatures from the PSP build); cMoveNode overrides exactly the PSP overrides among them.
 class cInstanceNode : public cSortObjNode {
 public:
+    cInstanceNode(const int id, tObjNodeType type, tInstanceRecord* instance);
+
     void setActiveNode(tInstanceRecord* instance);
     void getBoundBoxInfo(tBoundBox& box, float& radius) const;
 
