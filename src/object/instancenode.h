@@ -12,6 +12,22 @@ struct tInstanceRecord {
     /* 0xC */ cInstanceNode* m_pActiveNode;
 };
 
+// One entry of the instance manager's array. Only the size is unknown.
+struct tInstanceManRecord {
+    char Unknown0[4];
+};
+
+// Owns the array of placed world instances. Size 0x10.
+class cInstanceMan {
+public:
+    ~cInstanceMan();
+
+    /* 0x0 */ unsigned int InstanceSectionId;
+    /* 0x4 */ int NumInstances;
+    /* 0x8 */ char* FreeInstances; // tInstanceList* in the PSP build
+    /* 0xC */ tInstanceManRecord* Instances;
+};
+
 // Only the members used by decompiled code are declared.
 class cInstanceNode {
 public:

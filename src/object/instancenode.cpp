@@ -72,6 +72,14 @@ INCLUDE_ASM("object/instancenode", func_00351010);
 INCLUDE_ASM("object/instancenode", cWScriptCompile_parseKeywords);
 
 INCLUDE_ASM("object/instancenode", _$_12cInstanceMan);
+#ifdef SKIP_ASM
+cInstanceMan::~cInstanceMan()
+{
+    if (Instances) {
+        delete[] Instances;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", allocInstance__12cInstanceMan);
 
