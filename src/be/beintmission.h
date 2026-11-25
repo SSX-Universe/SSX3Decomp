@@ -15,6 +15,7 @@ public:
     int getNumberSessionsOnTrack(eBELocationID location) const;
     int getMissionIdx(unsigned int missionID) const;
     int getNumberMissionsOnTrack(eBELocationID location) const;
+    unsigned short* getMissionLongDesc(unsigned int missionID);
     unsigned int getMissionID(int mission) const;
     unsigned int getMissionIDOnTrack(int mission, eBELocationID location) const;
 };

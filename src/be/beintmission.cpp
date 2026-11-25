@@ -1,5 +1,7 @@
 #include "common.h"
 #include "be/beintmission.h"
+#include "fe/felocale.h"
+#include "main/ssxapp.h"
 
 INCLUDE_ASM("be/beintmission", func_00153200);
 
@@ -40,6 +42,13 @@ INCLUDE_ASM("be/beintmission", getMissionName__19cBEMissionInterfaceUi);
 INCLUDE_ASM("be/beintmission", getMissionNameID__19cBEMissionInterfaceUi);
 
 INCLUDE_ASM("be/beintmission", getMissionLongDesc__19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+unsigned short* cBEMissionInterface::getMissionLongDesc(unsigned int missionID)
+{
+    int idx = getMissionIdx(missionID);
+    return SSXApp->getFELocale()->getStringByHash(cBELibrary::missionInfo[idx].uiMissionLongDescHash);
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", isMissionCompleted__C19cBEMissionInterfaceUi);
 
