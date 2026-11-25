@@ -88,6 +88,12 @@ void cAnimSequence::setSubAnimWeight(int index, float weight)
 #endif
 
 INCLUDE_ASM("animation/animsequencer", setSubAnimType__13cAnimSequenceiQ213cAnimSequence13eSequenceType);
+#ifdef SKIP_ASM
+void cAnimSequence::setSubAnimType(int index, eSequenceType type)
+{
+    SubAnims[index].Type = type;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", func_00313D58);
 
