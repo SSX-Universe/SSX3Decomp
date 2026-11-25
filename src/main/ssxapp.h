@@ -3,6 +3,7 @@
 
 #include "common.h"
 
+class cAppModule;
 class cGame;
 class cMCOverlayManager;
 class cFELocale;
@@ -16,7 +17,9 @@ public:
     cFELocale* getFELocale() { return FELocale; }
     int flush() const;
 
-    /* 0x00 */ char Unknown00[0x84];
+    /* 0x00 */ cAppModule* ActiveModule; // cAppMan base
+    /* 0x04 */ cAppModule* LoadingModule;
+    /* 0x08 */ char Unknown08[0x7C];
     /* 0x84 */ cGame* Game;
     /* 0x88 */ char Unknown88[0x4];
     /* 0x8C */ cFELocale* FELocale; // PSP 0x90
