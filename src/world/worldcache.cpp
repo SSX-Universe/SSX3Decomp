@@ -30,6 +30,14 @@ INCLUDE_ASM("world/worldcache", func_003A7C30);
 INCLUDE_ASM("world/worldcache", cWorldCacheTable_cWorldCacheTable);
 
 INCLUDE_ASM("world/worldcache", _$_16cWorldCacheTable);
+#ifdef SKIP_ASM
+cWorldCacheTable::~cWorldCacheTable()
+{
+    if (m_pCacheTableMem) {
+        delete[] m_pCacheTableMem;
+    }
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", __11cWorldCache);
 

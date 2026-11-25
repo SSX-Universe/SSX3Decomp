@@ -9,6 +9,15 @@
 class tStreamDataHeader;
 class cChunkResolve;
 
+// The table of cached world data. Only the members used by decompiled code are declared.
+class cWorldCacheTable {
+public:
+    ~cWorldCacheTable();
+
+    /* 0x00 */ char* m_pCacheTableMem;
+    /* 0x04 */ char Unknown04[0xE4];
+};
+
 class cWorldCache {
 public:
     void update();
