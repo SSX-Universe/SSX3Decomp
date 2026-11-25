@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/particle.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("render/particle", init__16tParticleEmitteriiffRC8t4Vectorf);
 
@@ -107,6 +108,18 @@ INCLUDE_ASM("render/particle", func_003710D0);
 INCLUDE_ASM("render/particle", func_00371268);
 
 INCLUDE_ASM("render/particle", writeToReplayFrame__25cBaseClass_DynamicEmitterP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cBaseClass_DynamicEmitter::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    tDynamicEmitterReplayData data;
+    data.Duration = Duration;
+    data.EndTime = m_emitter.EndTime;
+    data.Initialized = m_initialized;
+    data.Enabled = m_enabled;
+    data.SubEmitterId = m_subEmitterId;
+    frame->write((const char*)&data, sizeof(data));
+}
+#endif
 
 INCLUDE_ASM("render/particle", readFromReplayFrame__25cBaseClass_DynamicEmitterP14cBxReplayFrame);
 
