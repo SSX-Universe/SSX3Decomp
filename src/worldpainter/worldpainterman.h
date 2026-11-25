@@ -3,9 +3,20 @@
 
 #include "common.h"
 
-class cWorldPainterSection;
 class cWorldPainterQuery;
 struct tWorldPainterRegionType;
+struct tWPHeader;
+
+// One section's world painter data. Size 0xC.
+class cWorldPainterSection {
+public:
+    cWorldPainterSection();
+
+    /* 0x0 */ short m_iState;
+    /* 0x2 */ short m_iStreamed;
+    /* 0x4 */ int m_iAsyncHandle;
+    /* 0x8 */ tWPHeader* m_pWPHeader;
+};
 
 // Only the members used by decompiled code are declared.
 class cWorldPainterMan {

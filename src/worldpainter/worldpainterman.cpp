@@ -30,6 +30,15 @@ INCLUDE_ASM("worldpainter/worldpainterman", func_002BB318);
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BB348);
 
 INCLUDE_ASM("worldpainter/worldpainterman", __20cWorldPainterSection);
+#ifdef SKIP_ASM
+cWorldPainterSection::cWorldPainterSection()
+{
+    m_iAsyncHandle = -1;
+    m_pWPHeader = 0;
+    m_iState = 0;
+    m_iStreamed = 0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BB390);
 
