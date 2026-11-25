@@ -14,7 +14,13 @@ struct tResourceID {
         return id;
     }
 
-    unsigned int m_ID;
+    union {
+        unsigned int m_ID;
+        struct {
+            unsigned int m_Section : 8;
+            unsigned int m_Index : 24;
+        };
+    };
 };
 
 // A pool of collectibles (instance IDs). Size 0x10C.
