@@ -84,6 +84,7 @@ public:
     bool isStatic() const { return mAttr.mStatic; }
     cUIScreen* getScreen() { return mpScreen; }
     void setSound(char index, int soundId);
+    int getSound(char index) const;
     unsigned int getHashName() const { return mHashName; }
     void setMiscData(int data) { mMiscData = data; }
     int getMiscData() const { return mMiscData; }
