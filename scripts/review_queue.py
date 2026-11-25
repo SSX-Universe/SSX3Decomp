@@ -178,7 +178,12 @@ def cmd_accept(args):
         sh(f"git -c user.name=GlitcherOG -c user.email=54088472+GlitcherOG@users.noreply.github.com "
            f"merge --no-ff -m 'Merge agent submission #{sub['id']}: {sub['symbol']}' {sub['commit_sha']}")
         print("merged; rebuilding ...")
-        sh(". venv/bin/activate && python3 configure.py -c -o > /dev/null && ninja > /dev/null")
+        sh(". venv/bin/activate && python3 configure.py -c -o > /dev/null")
+        # Keep going past compile errors: a submission whose unit doesn't build just fails its check below and
+        # is set aside, instead of sinking the whole batch.
+        errs = sh(". venv/bin/activate && ninja -k 0 2>&1 | grep -E '^src/.*: |FAILED' | head -20", check=False)
+        if errs.strip():
+            print("build errors (those submissions will be set aside):\n" + errs.rstrip())
         out = sh(f". venv/bin/activate && python3 scripts/check_func.py {sub['unit']} '{sub['symbol']}' --quiet", check=False)
         print(out.strip())
         if "MATCH" not in out and "--allow-partial" not in args:
@@ -241,7 +246,10 @@ def cmd_accept_batch(args):
 
     def build_and_check(batch):
         print(f"rebuilding once for {len(batch)} submission(s) ...")
-        sh(". venv/bin/activate && python3 configure.py -c -o > /dev/null && ninja > /dev/null")
+        sh(". venv/bin/activate && python3 configure.py -c -o > /dev/null")
+        errs = sh(". venv/bin/activate && ninja -k 0 2>&1 | grep -E '^src/.*: |FAILED' | head -20", check=False)
+        if errs.strip():
+            print("build errors (those submissions will be set aside):\n" + errs.rstrip())
         good, bad = [], []
         for sub in batch:
             out = sh(f". venv/bin/activate && python3 scripts/check_func.py {sub['unit']} '{sub['symbol']}' --quiet",
