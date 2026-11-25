@@ -5,7 +5,7 @@
 
 INCLUDE_ASM("main/game", cGameViewMan_cGameViewMan);
 
-INCLUDE_ASM("main/game", func_0022E550);
+INCLUDE_ASM("main/game", updateViewState__12cGameViewMan);
 
 INCLUDE_ASM("main/game", _$_12cGameViewMan);
 
@@ -13,9 +13,9 @@ INCLUDE_ASM("main/game", snapAll__12cGameViewMan);
 
 INCLUDE_ASM("main/game", cGameViewMan_updateAll);
 
-INCLUDE_ASM("main/game", func_0022E8B8);
+INCLUDE_ASM("main/game", updateStreamFocus__12cGameViewMan);
 
-INCLUDE_ASM("main/game", func_0022E920);
+INCLUDE_ASM("main/game", isStreamReady__12cGameViewMan);
 
 INCLUDE_ASM("main/game", __5cGame);
 
@@ -31,21 +31,21 @@ INCLUDE_ASM("main/game", resetWorld__5cGame);
 
 INCLUDE_ASM("main/game", partialRestart__5cGame);
 
-INCLUDE_ASM("main/game", func_002302A8);
+INCLUDE_ASM("main/game", restart__5cGame);
 
-INCLUDE_ASM("main/game", func_00230338);
+INCLUDE_ASM("main/game", sectionLoaded__5cGameUi);
 
 INCLUDE_ASM("main/game", sectionUnloading__5cGameUi);
 
-INCLUDE_ASM("main/game", func_00230430);
+INCLUDE_ASM("main/game", loadWScriptManSection__5cGameUi);
 
 INCLUDE_ASM("main/game", exit__5cGameb);
 
 INCLUDE_ASM("main/game", func_00230558);
 
-INCLUDE_ASM("main/game", func_002305C8);
+INCLUDE_ASM("main/game", stopReplay__5cGame);
 
-INCLUDE_ASM("main/game", func_00230640);
+INCLUDE_ASM("main/game", renderBuckets__5cGame);
 
 INCLUDE_ASM("main/game", getTransitionMan__5cGamei);
 #ifdef SKIP_ASM
@@ -55,7 +55,7 @@ cTransitionMan* cGame::getTransitionMan(int viewIndex)
 }
 #endif
 
-INCLUDE_ASM("main/game", func_002306A8);
+INCLUDE_ASM("main/game", getSplashManager__5cGamei);
 
 INCLUDE_ASM("main/game", update__5cGame);
 
@@ -105,7 +105,7 @@ bool cGame::isPreloadedStateReady()
 }
 #endif
 
-INCLUDE_ASM("main/game", func_00231320);
+INCLUDE_ASM("main/game", doNextState__5cGame);
 
 INCLUDE_ASM("main/game", writeToReplayFrame__5cGameP15cReplayFramePtr);
 

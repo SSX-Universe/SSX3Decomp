@@ -15,18 +15,18 @@ INCLUDE_ASM("path/pathsys", func_0026AC88);
 
 INCLUDE_ASM("path/pathsys", func_0026AD00);
 
-INCLUDE_ASM("path/pathsys", func_0026AD70);
+INCLUDE_ASM("path/pathsys", loadInjectedPaths__8cPathSysPc);
 
 INCLUDE_ASM("path/pathsys", func_0026ADA0__Fv);
 #ifdef SKIP_ASM
 void func_0026ADA0() {}
 #endif
 
-INCLUDE_ASM("path/pathsys", func_0026ADA8);
+INCLUDE_ASM("path/pathsys", loadPaths__8cPathSysPCc);
 
 INCLUDE_ASM("path/pathsys", func_0026ADE8);
 
-INCLUDE_ASM("path/pathsys", func_0026ADF0);
+INCLUDE_ASM("path/pathsys", resolvePaths__8cPathSys);
 
 INCLUDE_ASM("path/pathsys", func_0026AE70);
 
@@ -47,23 +47,23 @@ void cPathSys::purgePaths()
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_0026AF70);
+INCLUDE_ASM("path/pathsys", getTrackPath__8cPathSysi);
 
-INCLUDE_ASM("path/pathsys", func_0026AF88);
+INCLUDE_ASM("path/pathsys", getAIPath__8cPathSysi);
 
-INCLUDE_ASM("path/pathsys", func_0026AF98);
+INCLUDE_ASM("path/pathsys", getNearResetPaths__C8cPathSysRC8t4VectorPP7cAIPathi);
 
-INCLUDE_ASM("path/pathsys", func_0026AFB8);
+INCLUDE_ASM("path/pathsys", getNearAIPaths__C8cPathSysRC8t4VectorPP7cAIPathib);
 
-INCLUDE_ASM("path/pathsys", func_0026B178);
+INCLUDE_ASM("path/pathsys", getNearTrackPaths__C8cPathSysRC8t4VectorPP10cTrackPathi);
 
 INCLUDE_ASM("path/pathsys", cPathSys_resolvePaths);
 
-INCLUDE_ASM("path/pathsys", func_0026B410);
+INCLUDE_ASM("path/pathsys", loadAIPaths__8cPathSysPc);
 
-INCLUDE_ASM("path/pathsys", func_0026B508);
+INCLUDE_ASM("path/pathsys", getTrackPathIndex__C8cPathSysPC10cTrackPath);
 
-INCLUDE_ASM("path/pathsys", func_0026B550);
+INCLUDE_ASM("path/pathsys", getAIPathIndex__C8cPathSysPC7cAIPath);
 
 INCLUDE_ASM("path/pathsys", isStartpoint__C8cPathSys14tPathStartTypei);
 #ifdef SKIP_ASM
@@ -100,11 +100,11 @@ tPathStartpoint* cPathSys::getStartpoint(tPathStartType type, int arg) const
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_0026B648);
+INCLUDE_ASM("path/pathsys", getStartpointByIndex__8cPathSysi);
 
-INCLUDE_ASM("path/pathsys", func_0026B680);
+INCLUDE_ASM("path/pathsys", getNearestSessionPoint__C8cPathSysR8t3Vector);
 
-INCLUDE_ASM("path/pathsys", func_0026B7D8);
+INCLUDE_ASM("path/pathsys", loadCheckpoints__8cPathSysPc);
 
 INCLUDE_ASM("path/pathsys", loadStartpoints__8cPathSysPc);
 

@@ -3,9 +3,9 @@
 #include "ai/ridermetrix.h"
 #include "eamath.h"
 
-INCLUDE_ASM("ai/ridermetrix", func_00116FA8);
+INCLUDE_ASM("ai/ridermetrix", __6cHUDFX);
 
-INCLUDE_ASM("ai/ridermetrix", func_00116FB8);
+INCLUDE_ASM("ai/ridermetrix", update__6cHUDFX);
 
 INCLUDE_ASM("ai/ridermetrix", copyDispStr__6cHUDFXPCc);
 #ifdef SKIP_ASM
@@ -59,7 +59,7 @@ void cHUDFX::set(eHUDFXID id, int value, float decay, int data)
 
 INCLUDE_ASM("ai/ridermetrix", func_00117138);
 
-INCLUDE_ASM("ai/ridermetrix", func_001171A8);
+INCLUDE_ASM("ai/ridermetrix", setAsync__6cHUDFX8eHUDFXIDifi);
 
 INCLUDE_ASM("ai/ridermetrix", __12cRiderMetrix);
 #ifdef SKIP_ASM
@@ -101,11 +101,11 @@ void cRiderMetrix::resetHUDfx()
 }
 #endif
 
-INCLUDE_ASM("ai/ridermetrix", func_00117400);
+INCLUDE_ASM("ai/ridermetrix", hasActiveHUDfx__12cRiderMetrix8eHUDFXID);
 
-INCLUDE_ASM("ai/ridermetrix", func_001174B0);
+INCLUDE_ASM("ai/ridermetrix", writeToReplayFrame__12cRiderMetrixP14cBxReplayFrame);
 
-INCLUDE_ASM("ai/ridermetrix", func_001174E8);
+INCLUDE_ASM("ai/ridermetrix", readFromReplayFrame__12cRiderMetrixP14cBxReplayFrame);
 
 INCLUDE_ASM("ai/ridermetrix", setInitialPointsTotal__12cRiderMetrixi);
 #ifdef SKIP_ASM
@@ -173,17 +173,17 @@ void cRiderMetrix::delayComboChainReset(float delay)
 }
 #endif
 
-INCLUDE_ASM("ai/ridermetrix", func_00117718);
+INCLUDE_ASM("ai/ridermetrix", earnComboChain__12cRiderMetrix);
 
 INCLUDE_ASM("ai/ridermetrix", resetCurTrick__12cRiderMetrix);
 
-INCLUDE_ASM("ai/ridermetrix", func_00117900);
+INCLUDE_ASM("ai/ridermetrix", getCurTrickPower__C12cRiderMetrix);
 
-INCLUDE_ASM("ai/ridermetrix", func_00117908);
+INCLUDE_ASM("ai/ridermetrix", getCurTrickStyleSubPoints__C12cRiderMetrix);
 
-INCLUDE_ASM("ai/ridermetrix", func_00117948);
+INCLUDE_ASM("ai/ridermetrix", getCurTrickPoints__C12cRiderMetrix);
 
-INCLUDE_ASM("ai/ridermetrix", func_00117990);
+INCLUDE_ASM("ai/ridermetrix", getCurTrickPointsWithMult__C12cRiderMetrix);
 
 INCLUDE_ASM("ai/ridermetrix", removeHUDfx__12cRiderMetrix8eHUDFXID);
 #ifdef SKIP_ASM
@@ -266,69 +266,69 @@ int cRiderMetrix::addHUDfx(eHUDFXID id, int value, float decay, int data)
 }
 #endif
 
-INCLUDE_ASM("ai/ridermetrix", func_00117C28);
+INCLUDE_ASM("ai/ridermetrix", update__12cRiderMetrix);
 
-INCLUDE_ASM("ai/ridermetrix", func_00117FE0);
+INCLUDE_ASM("ai/ridermetrix", updateStaticHUD__12cRiderMetrix);
 
-INCLUDE_ASM("ai/ridermetrix", func_00118FF8);
+INCLUDE_ASM("ai/ridermetrix", addTrick__12cRiderMetrixPC13tTrickNameDefb);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119068);
+INCLUDE_ASM("ai/ridermetrix", addGrab__12cRiderMetrix14eTrickNameGrab);
 
-INCLUDE_ASM("ai/ridermetrix", func_001190F0);
+INCLUDE_ASM("ai/ridermetrix", addToHistory__12cRiderMetrixPC13tTrickNameDef);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119210);
+INCLUDE_ASM("ai/ridermetrix", updateBonusLevelAndCalcPoints__12cRiderMetrixRifPC12tHoldBonusDB8eHUDFXID);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119310);
+INCLUDE_ASM("ai/ridermetrix", calcTrickLevel__C12cRiderMetrixi);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119368);
+INCLUDE_ASM("ai/ridermetrix", evReset__12cRiderMetrixb);
 
-INCLUDE_ASM("ai/ridermetrix", func_001193E0);
+INCLUDE_ASM("ai/ridermetrix", evFinishRace__12cRiderMetrix);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119400);
+INCLUDE_ASM("ai/ridermetrix", evFrag__12cRiderMetrix);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119448);
+INCLUDE_ASM("ai/ridermetrix", evCollectMultiplier__12cRiderMetrixf);
 
-INCLUDE_ASM("ai/ridermetrix", func_001194C0);
+INCLUDE_ASM("ai/ridermetrix", evCheckpoint__12cRiderMetrixi);
 
-INCLUDE_ASM("ai/ridermetrix", func_001195A8);
+INCLUDE_ASM("ai/ridermetrix", evSplitTime__12cRiderMetrixi);
 
-INCLUDE_ASM("ai/ridermetrix", func_001195D8);
+INCLUDE_ASM("ai/ridermetrix", evSplitPoints__12cRiderMetrixi);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119608);
+INCLUDE_ASM("ai/ridermetrix", evAddPoints__12cRiderMetrixi);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119708);
+INCLUDE_ASM("ai/ridermetrix", evGrabHold__12cRiderMetrix14eTrickNameGrab);
 
-INCLUDE_ASM("ai/ridermetrix", func_001197D8);
+INCLUDE_ASM("ai/ridermetrix", evReleaseGrab__12cRiderMetrix14eTrickNameGrab);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119898);
+INCLUDE_ASM("ai/ridermetrix", evSpin__12cRiderMetrixf);
 
-INCLUDE_ASM("ai/ridermetrix", func_001198D8);
+INCLUDE_ASM("ai/ridermetrix", evFlip__12cRiderMetrixf);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119918);
+INCLUDE_ASM("ai/ridermetrix", evRailSpin__12cRiderMetrixfi);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119938);
+INCLUDE_ASM("ai/ridermetrix", evUberGrindStart__12cRiderMetrix19eTrickNameUberGrindi);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119958);
+INCLUDE_ASM("ai/ridermetrix", evUberGrindEnd__12cRiderMetrixi);
 
-INCLUDE_ASM("ai/ridermetrix", func_001199F8);
+INCLUDE_ASM("ai/ridermetrix", evPressStart__12cRiderMetrixi);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119A38);
+INCLUDE_ASM("ai/ridermetrix", evPressEnd__12cRiderMetrix);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119AD8);
+INCLUDE_ASM("ai/ridermetrix", evPressPivot__12cRiderMetrixi);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119B08);
+INCLUDE_ASM("ai/ridermetrix", evWipeout__12cRiderMetrixb);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119BB0);
+INCLUDE_ASM("ai/ridermetrix", evWipeoutRecover__12cRiderMetrixb);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119BF0);
+INCLUDE_ASM("ai/ridermetrix", evHandplantStart__12cRiderMetrix19eTrickNameHandplant);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119C38);
+INCLUDE_ASM("ai/ridermetrix", evHandplantEnd__12cRiderMetrix);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119C98);
+INCLUDE_ASM("ai/ridermetrix", evLateSpin__12cRiderMetrixb);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119D40);
+INCLUDE_ASM("ai/ridermetrix", evLand__12cRiderMetrixbT1ii);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119E38);
+INCLUDE_ASM("ai/ridermetrix", evTakeoff__12cRiderMetrixbT1);
 
 INCLUDE_RODATA("ai/ridermetrix", D_00457820);
 
@@ -340,7 +340,7 @@ INCLUDE_RODATA("ai/ridermetrix", D_00457850);
 
 INCLUDE_RODATA("ai/ridermetrix", D_00457860);
 
-INCLUDE_ASM("ai/ridermetrix", func_00119EF8);
+INCLUDE_ASM("ai/ridermetrix", evAddCash__12cRiderMetrix22eRiderMetrixCashSourcei);
 
 INCLUDE_ASM("ai/ridermetrix", evAutoResetSurface__12cRiderMetrix);
 #ifdef SKIP_ASM

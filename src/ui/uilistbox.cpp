@@ -2,7 +2,7 @@
 #include "ui/uilistbox.h"
 #include "ui/uiengine.h"
 
-INCLUDE_ASM("ui/uilistbox", func_00399768);
+INCLUDE_ASM("ui/uilistbox", __10cUIListBoxP9cUIScreenP8cUIThing);
 
 INCLUDE_ASM("ui/uilistbox", setUIData__10cUIListBoxP13tUIBaseObject);
 
@@ -33,15 +33,15 @@ INCLUDE_ASM("ui/uilistbox", func_0039A4B0);
 
 INCLUDE_ASM("ui/uilistbox", cUIListBox_addEntryByStringID);
 
-INCLUDE_ASM("ui/uilistbox", func_0039A670);
+INCLUDE_ASM("ui/uilistbox", deleteAllEntries__10cUIListBox);
 
 INCLUDE_ASM("ui/uilistbox", func_0039A708);
 
-INCLUDE_ASM("ui/uilistbox", func_0039A738);
+INCLUDE_ASM("ui/uilistbox", getCurrentEntryData__C10cUIListBox);
 
-INCLUDE_ASM("ui/uilistbox", func_0039A768);
+INCLUDE_ASM("ui/uilistbox", getEntryByData__10cUIListBoxPvPUc);
 
-INCLUDE_ASM("ui/uilistbox", func_0039A7A8);
+INCLUDE_ASM("ui/uilistbox", setCurrentEntryByIndex__10cUIListBoxUc);
 
 INCLUDE_ASM("ui/uilistbox", func_0039A7C8);
 

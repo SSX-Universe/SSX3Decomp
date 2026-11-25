@@ -16,7 +16,7 @@ cBECharacterInterface* cBECharacterInterface::getThis()
 }
 #endif
 
-INCLUDE_ASM("be/beintcharacter", func_0014EE28);
+INCLUDE_ASM("be/beintcharacter", getName__21cBECharacterInterfacei);
 
 INCLUDE_ASM("be/beintcharacter", getShortName__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
@@ -48,7 +48,7 @@ int cBECharacterInterface::getWeight(int rider)
 }
 #endif
 
-INCLUDE_ASM("be/beintcharacter", func_0014EF70);
+INCLUDE_ASM("be/beintcharacter", getIsGoofyFoot__C21cBECharacterInterfacei);
 
 INCLUDE_ASM("be/beintcharacter", getScale__C21cBECharacterInterfacei);
 

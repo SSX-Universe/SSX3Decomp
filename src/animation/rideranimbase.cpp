@@ -6,7 +6,7 @@ INCLUDE_ASM("animation/rideranimbase", func_00311710);
 
 INCLUDE_ASM("animation/rideranimbase", func_00311860);
 
-INCLUDE_ASM("animation/rideranimbase", func_00311870);
+INCLUDE_ASM("animation/rideranimbase", initAIAnimEventMap__14cRiderAnimBase);
 
 INCLUDE_ASM("animation/rideranimbase", func_003118A8);
 
@@ -22,9 +22,9 @@ INCLUDE_ASM("animation/rideranimbase", func_00311A30);
 
 INCLUDE_ASM("animation/rideranimbase", reset__14cRiderAnimBase);
 
-INCLUDE_ASM("animation/rideranimbase", func_00311AE8);
+INCLUDE_ASM("animation/rideranimbase", getCurrentAnimCategory__C14cRiderAnimBase18tAIAnimSequencerID);
 
-INCLUDE_ASM("animation/rideranimbase", func_00311B20);
+INCLUDE_ASM("animation/rideranimbase", getCurrentAnimSequence__14cRiderAnimBase18tAIAnimSequencerID);
 
 INCLUDE_ASM("animation/rideranimbase", cRiderAnimBase_changeHeadingOffset);
 
@@ -34,25 +34,25 @@ INCLUDE_ASM("animation/rideranimbase", func_00311D88);
 
 INCLUDE_ASM("animation/rideranimbase", func_00311E38);
 
-INCLUDE_ASM("animation/rideranimbase", func_00311E88);
+INCLUDE_ASM("animation/rideranimbase", blendOutAll__14cRiderAnimBase18tAIAnimSequencerIDf);
 
-INCLUDE_ASM("animation/rideranimbase", func_00311F00);
+INCLUDE_ASM("animation/rideranimbase", onInput__14cRiderAnimBaseP14cAnimSequencer9tAIAnimIDG7tAnimIDbfi);
 
-INCLUDE_ASM("animation/rideranimbase", func_003123C0);
+INCLUDE_ASM("animation/rideranimbase", updateAnimation__14cRiderAnimBasefb);
 
-INCLUDE_ASM("animation/rideranimbase", func_00312490);
+INCLUDE_ASM("animation/rideranimbase", expireAnimation__14cRiderAnimBase);
 
-INCLUDE_ASM("animation/rideranimbase", func_00312598);
+INCLUDE_ASM("animation/rideranimbase", setupAnimation__14cRiderAnimBaseb);
 
 INCLUDE_ASM("animation/rideranimbase", getAIAnimFrame__14cRiderAnimBase9tAIAnimIDfG7tAnimID);
 
-INCLUDE_ASM("animation/rideranimbase", func_00312790);
+INCLUDE_ASM("animation/rideranimbase", getAIAnimDuration__C14cRiderAnimBase9tAIAnimID);
 
-INCLUDE_ASM("animation/rideranimbase", func_00312820);
+INCLUDE_ASM("animation/rideranimbase", getAIAnimEventTime__C14cRiderAnimBase9tAIAnimIDi);
 
 INCLUDE_ASM("animation/rideranimbase", cRiderAnimBase_play);
 
-INCLUDE_ASM("animation/rideranimbase", func_003129E0);
+INCLUDE_ASM("animation/rideranimbase", playFromAnimID__14cRiderAnimBase9tAIAnimIDG7tAnimIDf);
 
 INCLUDE_RODATA("animation/rideranimbase", D_00489D60);
 

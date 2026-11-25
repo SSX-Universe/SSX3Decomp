@@ -2,19 +2,19 @@
 #include "fe/debugfe.h"
 #include "main/ssxapp.h"
 
-INCLUDE_ASM("fe/debugfe", func_00179FC8);
+INCLUDE_ASM("fe/debugfe", testWCBAMStartLocation__13cTrackFileMan13eBELocationID);
 
-INCLUDE_ASM("fe/debugfe", func_0017A028);
+INCLUDE_ASM("fe/debugfe", getNextWCBAMStartLocation__13cTrackFileMani);
 
-INCLUDE_ASM("fe/debugfe", func_0017A0B8);
+INCLUDE_ASM("fe/debugfe", getPrevWCBAMStartLocation__13cTrackFileMani);
 
-INCLUDE_ASM("fe/debugfe", func_0017A158);
+INCLUDE_ASM("fe/debugfe", legalTrackMode__13cTrackFileMani11eBEGameMode);
 
-INCLUDE_ASM("fe/debugfe", func_0017A220);
+INCLUDE_ASM("fe/debugfe", getNextLocation__13cTrackFileMani11eBEGameMode);
 
-INCLUDE_ASM("fe/debugfe", func_0017A2C8);
+INCLUDE_ASM("fe/debugfe", getPrevLocation__13cTrackFileMani11eBEGameMode);
 
-INCLUDE_ASM("fe/debugfe", func_0017A378);
+INCLUDE_ASM("fe/debugfe", scanTrackIndex__13cTrackFileManPCc);
 
 INCLUDE_ASM("fe/debugfe", scanLocations__13cTrackFileMan);
 
@@ -38,7 +38,7 @@ INCLUDE_ASM("fe/debugfe", func_0017AC98);
 
 INCLUDE_ASM("fe/debugfe", cBackgroundMan_loadImages);
 
-INCLUDE_ASM("fe/debugfe", func_0017AE00);
+INCLUDE_ASM("fe/debugfe", renderImage__14cBackgroundMan);
 
 INCLUDE_ASM("fe/debugfe", __16cDebugMenuScreen);
 
@@ -54,7 +54,7 @@ INCLUDE_ASM("fe/debugfe", update__16cDebugMenuScreen);
 
 INCLUDE_ASM("fe/debugfe", cDebugMenuScreen_draw);
 
-INCLUDE_ASM("fe/debugfe", func_0017D008);
+INCLUDE_ASM("fe/debugfe", setGamePath__16cDebugMenuScreeni);
 
 INCLUDE_ASM("fe/debugfe", func_0017D0A8);
 
@@ -100,7 +100,7 @@ INCLUDE_RODATA("fe/debugfe", D_0045D018);
 
 INCLUDE_RODATA("fe/debugfe", D_0045D028);
 
-INCLUDE_ASM("fe/debugfe", func_0017D1B8);
+INCLUDE_ASM("fe/debugfe", getMaxAIRiders__16cDebugMenuScreen11eBEGamePath11eBEGameMode12eBEGameEvent);
 
 INCLUDE_ASM("fe/debugfe", func_0017D200);
 

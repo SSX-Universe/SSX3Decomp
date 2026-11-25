@@ -6,5 +6,5 @@ INCLUDE_ASM("object/meshanimnode", func_00352168);
 
 INCLUDE_ASM("object/meshanimnode", func_00352208);
 
-INCLUDE_ASM("object/meshanimnode", func_00352230);
+INCLUDE_ASM("object/meshanimnode", init__13cMeshAnimNode);
 

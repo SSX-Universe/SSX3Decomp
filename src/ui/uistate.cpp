@@ -45,11 +45,11 @@ bool cUIState::onScreenEvent(cUIScreen *, unsigned int)
 
 INCLUDE_ASM("ui/uistate", func_003A5AE0);
 
-INCLUDE_ASM("ui/uistate", func_003A5AE8);
+INCLUDE_ASM("ui/uistate", getParentState__8cUIState);
 
 INCLUDE_ASM("ui/uistate", func_003A5AF0);
 
-INCLUDE_ASM("ui/uistate", func_003A5AF8);
+INCLUDE_ASM("ui/uistate", setUserNum__8cUIStatec);
 
 INCLUDE_ASM("ui/uistate", func_003A5B00);
 

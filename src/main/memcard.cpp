@@ -21,7 +21,7 @@ cMCOverlayManager* cMCOverlayManager::getManager()
 
 INCLUDE_ASM("main/memcard", func_0023C850);
 
-INCLUDE_ASM("main/memcard", func_0023C860);
+INCLUDE_ASM("main/memcard", purge__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", isManagerDone__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -48,9 +48,9 @@ bool cMCOverlayManager::hasCardStatusCriticalError()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_0023C8F0);
+INCLUDE_ASM("main/memcard", readSetFileType__17cMCOverlayManager11tMCFileType);
 
-INCLUDE_ASM("main/memcard", func_0023CA28);
+INCLUDE_ASM("main/memcard", readFile__17cMCOverlayManageriPci);
 
 INCLUDE_ASM("main/memcard", readClose__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -82,7 +82,7 @@ void cMCOverlayManager::writeClose()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_0023CC58);
+INCLUDE_ASM("main/memcard", writeSetSize__17cMCOverlayManageri);
 
 INCLUDE_ASM("main/memcard", GetTitleString__17cMCOverlayManageriPUs);
 #ifdef SKIP_ASM
@@ -149,7 +149,7 @@ void cMCOverlayManager::ManagerGainState()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_0023D5E8);
+INCLUDE_ASM("main/memcard", ManagerLoseState__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", update__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -1528,11 +1528,11 @@ INCLUDE_ASM("main/memcard", func_00241000);
 
 INCLUDE_ASM("main/memcard", func_00241050);
 
-INCLUDE_ASM("main/memcard", func_002410A0);
+INCLUDE_ASM("main/memcard", cleanUp__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", func_002410D0);
 
-INCLUDE_ASM("main/memcard", func_00241138);
+INCLUDE_ASM("main/memcard", WriteData__17cMCOverlayManagerPci);
 
 INCLUDE_ASM("main/memcard", WriteFailed__17cMCOverlayManagerb);
 #ifdef SKIP_ASM
@@ -1551,7 +1551,7 @@ void cMCOverlayManager::WriteFailed(bool cancel)
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_00241200);
+INCLUDE_ASM("main/memcard", ReadData__17cMCOverlayManagerPci);
 
 INCLUDE_ASM("main/memcard", ReadFailed__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -1563,9 +1563,9 @@ void cMCOverlayManager::ReadFailed()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_002412A0);
+INCLUDE_ASM("main/memcard", SettingsWriteStart__17cMCOverlayManager);
 
-INCLUDE_ASM("main/memcard", func_00241380);
+INCLUDE_ASM("main/memcard", ManagerStart__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", OnHighlightNextDevice__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -1765,7 +1765,7 @@ void cMCOverlayManager::getDeviceNumberString(unsigned short* string, int device
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_00241E18);
+INCLUDE_ASM("main/memcard", GetMessage__17cMCOverlayManagerPUsi);
 
 INCLUDE_ASM("main/memcard", GatherDeviceInfo__17cMCOverlayManager);
 #ifdef SKIP_ASM

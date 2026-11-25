@@ -2,25 +2,25 @@
 
 INCLUDE_ASM("be/beintsavefile", cBESaveInterface_getThis);
 
-INCLUDE_ASM("be/beintsavefile", func_00152688);
+INCLUDE_ASM("be/beintsavefile", getReplayBuffer__16cBESaveInterface);
 
 INCLUDE_ASM("be/beintsavefile", getGameReplayBuffer__16cBESaveInterface);
 
-INCLUDE_ASM("be/beintsavefile", func_00152700);
+INCLUDE_ASM("be/beintsavefile", releaseBuffer__16cBESaveInterface);
 
-INCLUDE_ASM("be/beintsavefile", func_00152728);
+INCLUDE_ASM("be/beintsavefile", releaseReplayBuffer__16cBESaveInterface);
 
-INCLUDE_ASM("be/beintsavefile", func_00152758);
+INCLUDE_ASM("be/beintsavefile", generateSaveGame__16cBESaveInterface);
 
-INCLUDE_ASM("be/beintsavefile", func_00152948);
+INCLUDE_ASM("be/beintsavefile", getSaveGameSize__16cBESaveInterface);
 
-INCLUDE_ASM("be/beintsavefile", func_00152950);
+INCLUDE_ASM("be/beintsavefile", generateSaveProfile__16cBESaveInterfaceiPc);
 
-INCLUDE_ASM("be/beintsavefile", func_00152BA8);
+INCLUDE_ASM("be/beintsavefile", getSaveProfileSize__16cBESaveInterface);
 
-INCLUDE_ASM("be/beintsavefile", func_00152BB0);
+INCLUDE_ASM("be/beintsavefile", loadSaveGame__16cBESaveInterfacePc);
 
-INCLUDE_ASM("be/beintsavefile", func_00152DE0);
+INCLUDE_ASM("be/beintsavefile", loadSaveProfile__16cBESaveInterfacePci);
 
-INCLUDE_ASM("be/beintsavefile", func_00153050);
+INCLUDE_ASM("be/beintsavefile", purgeInterface__16cBESaveInterface);
 

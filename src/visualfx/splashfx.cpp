@@ -21,11 +21,11 @@ INCLUDE_ASM("visualfx/splashfx", __14cSplashManagerii);
 
 INCLUDE_ASM("visualfx/splashfx", _$_14cSplashManager);
 
-INCLUDE_ASM("visualfx/splashfx", func_002F3640);
+INCLUDE_ASM("visualfx/splashfx", AddCrystal__14cSplashManagerRC8t2Vectori);
 
-INCLUDE_ASM("visualfx/splashfx", func_002F37A8);
+INCLUDE_ASM("visualfx/splashfx", AddDrop__14cSplashManagerRC8t2VectorT1);
 
-INCLUDE_ASM("visualfx/splashfx", func_002F3810);
+INCLUDE_ASM("visualfx/splashfx", AddSplashes__14cSplashManager);
 
 INCLUDE_ASM("visualfx/splashfx", reset__14cSplashManager);
 #ifdef SKIP_ASM

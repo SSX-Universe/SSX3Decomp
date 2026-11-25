@@ -33,9 +33,9 @@ void cPlaybackMan::restart()
 
 INCLUDE_ASM("replay/playbackman", func_0026CAF8);
 
-INCLUDE_ASM("replay/playbackman", func_0026CBB0);
+INCLUDE_ASM("replay/playbackman", reset__12cPlaybackMan);
 
-INCLUDE_ASM("replay/playbackman", func_0026CBB8);
+INCLUDE_ASM("replay/playbackman", saveFrame__12cPlaybackMan);
 
 INCLUDE_ASM("replay/playbackman", restoreFrame__12cPlaybackMan);
 #ifdef SKIP_ASM
@@ -48,7 +48,7 @@ void cPlaybackMan::restoreFrame()
 }
 #endif
 
-INCLUDE_ASM("replay/playbackman", func_0026CC48);
+INCLUDE_ASM("replay/playbackman", startPreview__12cPlaybackMan);
 
 INCLUDE_ASM("replay/playbackman", stopPreview__12cPlaybackMan);
 
@@ -81,7 +81,7 @@ void cPlaybackMan::stop()
 }
 #endif
 
-INCLUDE_ASM("replay/playbackman", func_0026CE50);
+INCLUDE_ASM("replay/playbackman", isPauseAI__12cPlaybackMan);
 
 INCLUDE_ASM("replay/playbackman", func_0026CFE8);
 

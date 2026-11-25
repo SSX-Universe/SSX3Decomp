@@ -39,71 +39,71 @@ void cPauseState::set(tPauseState state)
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", func_00244278);
+INCLUDE_ASM("main/gamerender", getCurrentState__5cGame);
 
 INCLUDE_ASM("main/gamerender", func_00244280);
 
-INCLUDE_ASM("main/gamerender", func_00244288);
+INCLUDE_ASM("main/gamerender", getCurrentStateInstance__5cGame);
 
-INCLUDE_ASM("main/gamerender", func_00244290);
+INCLUDE_ASM("main/gamerender", getNash__5cGame);
 
-INCLUDE_ASM("main/gamerender", func_00244298);
+INCLUDE_ASM("main/gamerender", getWorld__5cGame);
 
-INCLUDE_ASM("main/gamerender", func_002442A0);
+INCLUDE_ASM("main/gamerender", getDebugFont__5cGame);
 
-INCLUDE_ASM("main/gamerender", func_002442A8);
+INCLUDE_ASM("main/gamerender", getMenuSys__5cGame);
 
-INCLUDE_ASM("main/gamerender", func_002442B0);
+INCLUDE_ASM("main/gamerender", getAI__5cGame);
 
-INCLUDE_ASM("main/gamerender", func_002442B8);
+INCLUDE_ASM("main/gamerender", getUI__5cGame);
 
-INCLUDE_ASM("main/gamerender", func_002442C0);
+INCLUDE_ASM("main/gamerender", getReplay__5cGame);
 
 INCLUDE_ASM("main/gamerender", func_002442C8);
 
-INCLUDE_ASM("main/gamerender", func_002442D0);
+INCLUDE_ASM("main/gamerender", getSurfPropCache__5cGame);
 
-INCLUDE_ASM("main/gamerender", func_002442D8);
+INCLUDE_ASM("main/gamerender", getWorldSound__5cGame);
 
 INCLUDE_ASM("main/gamerender", func_002442E0);
 
 INCLUDE_ASM("main/gamerender", func_002442E8);
 
-INCLUDE_ASM("main/gamerender", func_002442F0);
+INCLUDE_ASM("main/gamerender", getCutSceneTransitionman__5cGame);
 
-INCLUDE_ASM("main/gamerender", func_002442F8);
+INCLUDE_ASM("main/gamerender", getFlagManager__5cGame);
 
 INCLUDE_ASM("main/gamerender", func_00244300);
 
-INCLUDE_ASM("main/gamerender", func_00244308);
+INCLUDE_ASM("main/gamerender", getPlaybackMan__5cGame);
 
-INCLUDE_ASM("main/gamerender", func_00244310);
+INCLUDE_ASM("main/gamerender", getSectionMan__5cGame);
 
-INCLUDE_ASM("main/gamerender", func_00244318);
+INCLUDE_ASM("main/gamerender", getInputSync__5cGame);
 
-INCLUDE_ASM("main/gamerender", func_00244320);
+INCLUDE_ASM("main/gamerender", getSkyBox__5cGame);
 
 INCLUDE_ASM("main/gamerender", func_00244328);
 
 INCLUDE_ASM("main/gamerender", func_00244330);
 
-INCLUDE_ASM("main/gamerender", func_00244338);
+INCLUDE_ASM("main/gamerender", getMultiParticleMan__C5cGame);
 
-INCLUDE_ASM("main/gamerender", func_00244340);
+INCLUDE_ASM("main/gamerender", getInstanceMan__C5cGame);
 
-INCLUDE_ASM("main/gamerender", func_00244348);
+INCLUDE_ASM("main/gamerender", getOcclusionMan__C5cGame);
 
-INCLUDE_ASM("main/gamerender", func_00244350);
+INCLUDE_ASM("main/gamerender", getWorldLightMan__C5cGame);
 
-INCLUDE_ASM("main/gamerender", func_00244358);
+INCLUDE_ASM("main/gamerender", getLoadIndicator__C5cGame);
 
-INCLUDE_ASM("main/gamerender", func_00244360);
+INCLUDE_ASM("main/gamerender", getControllerUnplugged__5cGame);
 
-INCLUDE_ASM("main/gamerender", func_00244368);
+INCLUDE_ASM("main/gamerender", getViewMan__5cGame);
 
-INCLUDE_ASM("main/gamerender", func_00244370);
+INCLUDE_ASM("main/gamerender", getGameView__5cGameUi);
 
-INCLUDE_ASM("main/gamerender", func_00244388);
+INCLUDE_ASM("main/gamerender", getNumGameView__5cGame);
 
 INCLUDE_ASM("main/gamerender", getCurrentRenderView__5cGame);
 #ifdef SKIP_ASM
@@ -113,7 +113,7 @@ cCamera* cGame::getCurrentRenderView()
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", func_002443B0);
+INCLUDE_ASM("main/gamerender", getCurrentRenderViewNum__5cGame);
 
 INCLUDE_ASM("main/gamerender", func_002443C0);
 

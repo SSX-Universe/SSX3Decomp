@@ -34,23 +34,23 @@ void cChaseCameraController::setTarget(cRiderCameraTarget* target)
 }
 #endif
 
-INCLUDE_ASM("camera/race/racecontroller", func_00161AA0);
+INCLUDE_ASM("camera/race/racecontroller", getRider__22cChaseCameraController);
 
-INCLUDE_ASM("camera/race/racecontroller", func_00161AB0);
+INCLUDE_ASM("camera/race/racecontroller", processInput__22cChaseCameraController);
 
-INCLUDE_ASM("camera/race/racecontroller", func_00161BB8);
+INCLUDE_ASM("camera/race/racecontroller", update__22cChaseCameraController);
 
-INCLUDE_ASM("camera/race/racecontroller", func_00161E58);
+INCLUDE_ASM("camera/race/racecontroller", addAlgorithm__22cChaseCameraControllerP16cCameraAlgorithmf);
 
-INCLUDE_ASM("camera/race/racecontroller", func_00161EF0);
+INCLUDE_ASM("camera/race/racecontroller", switchCamera_UserChange__22cChaseCameraController12eCamAlgoType);
 
-INCLUDE_ASM("camera/race/racecontroller", func_00161F50);
+INCLUDE_ASM("camera/race/racecontroller", switchCamera_EndReplay__22cChaseCameraController);
 
-INCLUDE_ASM("camera/race/racecontroller", func_00161FA0);
+INCLUDE_ASM("camera/race/racecontroller", switchCamera_ReplayToggle__22cChaseCameraController12eCamAlgoType);
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_Volume__22cChaseCameraController12eCamAlgoTypeP9cCTActionf);
 
-INCLUDE_ASM("camera/race/racecontroller", func_001620D0);
+INCLUDE_ASM("camera/race/racecontroller", switchCamera_Chapter__22cChaseCameraController);
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_SoftReset__22cChaseCameraController);
 #ifdef SKIP_ASM

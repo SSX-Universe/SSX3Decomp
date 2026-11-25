@@ -83,7 +83,7 @@ void cStreamMan::setBandWidthLimit(int bytesPerSecond)
 
 INCLUDE_ASM("world/streamman", update__10cStreamMan);
 
-INCLUDE_ASM("world/streamman", func_003A7218);
+INCLUDE_ASM("world/streamman", decompressChunk__10cStreamManPciPCc);
 
 INCLUDE_ASM("world/streamman", processChunk__10cStreamManRiRPc);
 

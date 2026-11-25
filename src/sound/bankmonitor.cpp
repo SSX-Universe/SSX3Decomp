@@ -54,13 +54,13 @@ float cBankMonitorInstance::Doppler(float delta, float time)
 }
 #endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002ABCE8);
+INCLUDE_ASM("sound/bankmonitor", SetBank__20cBankMonitorInstanceii);
 
 INCLUDE_ASM("sound/bankmonitor", func_002ABCF8);
 
 INCLUDE_ASM("sound/bankmonitor", func_002ABD38);
 
-INCLUDE_ASM("sound/bankmonitor", func_002ABD48);
+INCLUDE_ASM("sound/bankmonitor", SetLastDistance__20cBankMonitorInstanceP12cBankMonitor);
 
 INCLUDE_ASM("sound/bankmonitor", PosUpdate__20cBankMonitorInstanceii);
 

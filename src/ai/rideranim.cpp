@@ -2,71 +2,71 @@
 #include "ai/rideranim.h"
 #include "ai/rider.h"
 
-INCLUDE_ASM("ai/rideranim", func_00103BE0);
+INCLUDE_ASM("ai/rideranim", updatePosNegSlider__10cRiderAnimP14cAnimSequencerP13cAnimSequencef15tGameAnimDataIDT4f);
 
-INCLUDE_ASM("ai/rideranim", func_00103CC8);
+INCLUDE_ASM("ai/rideranim", update3Cycle__10cRiderAnimP14cAnimSequencerP13cAnimSequencef15tGameAnimDataIDN24f);
 
-INCLUDE_ASM("ai/rideranim", func_00103E28);
+INCLUDE_ASM("ai/rideranim", update5Cycle__10cRiderAnimP14cAnimSequencerP13cAnimSequencef15tGameAnimDataIDN44f);
 
-INCLUDE_ASM("ai/rideranim", func_00103FF8);
+INCLUDE_ASM("ai/rideranim", updateIntoCycle__10cRiderAnimP14cAnimSequencerP13cAnimSequencef15tGameAnimDataIDT4);
 
-INCLUDE_ASM("ai/rideranim", func_00104110);
+INCLUDE_ASM("ai/rideranim", onUpdateASYNC_CRUISE3__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_00104178);
+INCLUDE_ASM("ai/rideranim", onUpdateASYNC_CRUISE5__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_00104238);
+INCLUDE_ASM("ai/rideranim", onUpdateASYNC_RAIL__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_001042A8);
+INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BRAKE__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_001042E0);
+INCLUDE_ASM("ai/rideranim", onUpdateASYNC_UBERGRIND__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_00104358);
+INCLUDE_ASM("ai/rideranim", onUpdateASYNC_PREWIND__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_001043F8);
+INCLUDE_ASM("ai/rideranim", onUpdateASYNC_AIR_ADJ__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_001045B8);
+INCLUDE_ASM("ai/rideranim", onUpdateASYNC_AIR_CYC__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_001045D8);
+INCLUDE_ASM("ai/rideranim", onUpdateASYNC_GATEROCK__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_00104660);
+INCLUDE_ASM("ai/rideranim", onUpdateASYNC_HANDPLANT__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_001046B0);
+INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BP_BAL__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_00104728);
+INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BP_INTO__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_001047F0);
+INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BP_PIVOT__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_001048C0);
+INCLUDE_ASM("ai/rideranim", onUpdateFWD__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_00104940);
+INCLUDE_ASM("ai/rideranim", onUpdateHOLD_LAST__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_001049C0);
+INCLUDE_ASM("ai/rideranim", onUpdateCYCLE__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
-INCLUDE_ASM("ai/rideranim", func_00104A40);
+INCLUDE_ASM("ai/rideranim", onExpireINTO_AIR__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
-INCLUDE_ASM("ai/rideranim", func_00104A60);
+INCLUDE_ASM("ai/rideranim", onExpireINTO_SPIN_CYC__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
-INCLUDE_ASM("ai/rideranim", func_00104B48);
+INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_AIR__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
-INCLUDE_ASM("ai/rideranim", func_00104B78);
+INCLUDE_ASM("ai/rideranim", onExpireINTO_CRUISE__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
-INCLUDE_ASM("ai/rideranim", func_00104B98);
+INCLUDE_ASM("ai/rideranim", onExpireINTO_FL_STAND__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
-INCLUDE_ASM("ai/rideranim", func_00104BB8);
+INCLUDE_ASM("ai/rideranim", onExpireINTO_RSFS__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
-INCLUDE_ASM("ai/rideranim", func_00104BD8);
+INCLUDE_ASM("ai/rideranim", onExpireINTO_PRESS__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
-INCLUDE_ASM("ai/rideranim", func_00104C18);
+INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_CRUISE__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
-INCLUDE_ASM("ai/rideranim", func_00104C38);
+INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_RAIL__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
-INCLUDE_ASM("ai/rideranim", func_00104C80);
+INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_GEAR_CYC__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
-INCLUDE_ASM("ai/rideranim", func_00104CA0);
+INCLUDE_ASM("ai/rideranim", onExpireNOP__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
-INCLUDE_ASM("ai/rideranim", func_00104CC8);
+INCLUDE_ASM("ai/rideranim", triggerAnimSound__10cRiderAnimUs);
 
-INCLUDE_ASM("ai/rideranim", func_00104CF8);
+INCLUDE_ASM("ai/rideranim", mapAIDToGAD__C10cRiderAnim9tAIAnimID);
 
 INCLUDE_ASM("ai/rideranim", linkToRider__10cRiderAnimP6cRider);
 #ifdef SKIP_ASM

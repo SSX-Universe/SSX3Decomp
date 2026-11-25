@@ -10,7 +10,7 @@ void cGameComm::construct(int playerID, int numPlayers)
 }
 #endif
 
-INCLUDE_ASM("network/gamecomm", func_00256C50);
+INCLUDE_ASM("network/gamecomm", destroy__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", __9cGameCommii);
 
@@ -18,67 +18,67 @@ INCLUDE_ASM("network/gamecomm", func_00256EE0);
 
 INCLUDE_ASM("network/gamecomm", setState__9cGameComm9tGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_002570D8);
+INCLUDE_ASM("network/gamecomm", update__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_00257610);
+INCLUDE_ASM("network/gamecomm", localDisconnected__9cGameCommb);
 
-INCLUDE_ASM("network/gamecomm", func_00257678);
+INCLUDE_ASM("network/gamecomm", setCommError__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_00257750);
+INCLUDE_ASM("network/gamecomm", updateTimeout__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_002577C8);
+INCLUDE_ASM("network/gamecomm", checkErrors__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_002578F8);
+INCLUDE_ASM("network/gamecomm", displayError__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_002579C8);
+INCLUDE_ASM("network/gamecomm", updateDisplayError__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_00257A80);
+INCLUDE_ASM("network/gamecomm", checkActive__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_00257BD8);
+INCLUDE_ASM("network/gamecomm", readPacket__9cGameCommiiPvi);
 
 INCLUDE_ASM("network/gamecomm", func_00257CD8);
 
-INCLUDE_ASM("network/gamecomm", func_00257DC0);
+INCLUDE_ASM("network/gamecomm", updateWriteQueue__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_00257E98);
+INCLUDE_ASM("network/gamecomm", writePacket__9cGameCommiiiPCvi);
 
-INCLUDE_ASM("network/gamecomm", func_00257F98);
+INCLUDE_ASM("network/gamecomm", updateCmdQueue__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", func_00258160);
 
 INCLUDE_ASM("network/gamecomm", allocPacket__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_002581B8);
+INCLUDE_ASM("network/gamecomm", freePacket__9cGameCommP15tGameCommPacket);
 
-INCLUDE_ASM("network/gamecomm", func_002581D8);
+INCLUDE_ASM("network/gamecomm", asyncReadComplete__C9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_002581E8);
+INCLUDE_ASM("network/gamecomm", asyncRead__9cGameCommiPvi);
 
-INCLUDE_ASM("network/gamecomm", func_002581F8);
+INCLUDE_ASM("network/gamecomm", asyncReadUpdate__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_00258280);
+INCLUDE_ASM("network/gamecomm", asyncWriteComplete__C9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_00258290);
+INCLUDE_ASM("network/gamecomm", asyncWrite__9cGameCommiiPvi);
 
-INCLUDE_ASM("network/gamecomm", func_002582A0);
+INCLUDE_ASM("network/gamecomm", asyncWriteUpdate__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_00258330);
+INCLUDE_ASM("network/gamecomm", calcLatency__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_00258360);
+INCLUDE_ASM("network/gamecomm", getLatency__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", func_002583A8);
 
 INCLUDE_ASM("network/gamecomm", cGameComm_syncGame);
 
-INCLUDE_ASM("network/gamecomm", func_002586B0);
+INCLUDE_ASM("network/gamecomm", syncWait__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_00258790);
+INCLUDE_ASM("network/gamecomm", sendPauseCmd__9cGameCommb);
 
 INCLUDE_ASM("network/gamecomm", func_00258870);
 
-INCLUDE_ASM("network/gamecomm", func_002588A8);
+INCLUDE_ASM("network/gamecomm", setUnPauseTimer__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", func_00258950);
+INCLUDE_ASM("network/gamecomm", setFinishRaceAlone__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", gameStartGate__9cGameComm);
 

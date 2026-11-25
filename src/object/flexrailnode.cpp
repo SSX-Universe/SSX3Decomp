@@ -6,19 +6,19 @@ INCLUDE_ASM("object/flexrailnode", func_00347EA8);
 
 INCLUDE_ASM("object/flexrailnode", func_00347F90);
 
-INCLUDE_ASM("object/flexrailnode", func_00348008);
+INCLUDE_ASM("object/flexrailnode", update__13cFlexRailNode);
 
-INCLUDE_ASM("object/flexrailnode", func_00348058);
+INCLUDE_ASM("object/flexrailnode", updateSpaceHash__13cFlexRailNode);
 
-INCLUDE_ASM("object/flexrailnode", func_003480C8);
+INCLUDE_ASM("object/flexrailnode", render__13cFlexRailNode);
 
-INCLUDE_ASM("object/flexrailnode", func_00348290);
+INCLUDE_ASM("object/flexrailnode", splineIntersect__13cFlexRailNodeRC8t4VectorN21UiRbRfP14tIntersectInfo);
 
-INCLUDE_ASM("object/flexrailnode", func_00348B40);
+INCLUDE_ASM("object/flexrailnode", writeToReplayFrame__13cFlexRailNodeP14cBxReplayFrame);
 
 INCLUDE_ASM("object/flexrailnode", cFlexRailNode_addSpaceHash);
 
-INCLUDE_ASM("object/flexrailnode", func_00348C48);
+INCLUDE_ASM("object/flexrailnode", remSpaceHash__13cFlexRailNode);
 
 INCLUDE_ASM("object/flexrailnode", func_00348D98);
 

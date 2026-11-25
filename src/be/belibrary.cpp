@@ -5,9 +5,9 @@ INCLUDE_ASM("be/belibrary", __10cBELibrary);
 
 INCLUDE_ASM("be/belibrary", func_001499A8);
 
-INCLUDE_ASM("be/belibrary", func_00149A88);
+INCLUDE_ASM("be/belibrary", newProfile__10cBELibraryc);
 
-INCLUDE_ASM("be/belibrary", func_00149BB8);
+INCLUDE_ASM("be/belibrary", loadData__10cBELibrary);
 
 INCLUDE_ASM("be/belibrary", func_0014A078__Fv);
 #ifdef SKIP_ASM
@@ -57,9 +57,9 @@ INCLUDE_ASM("be/belibrary", func_0014A180__Fv);
 void func_0014A180() {}
 #endif
 
-INCLUDE_ASM("be/belibrary", func_0014A188);
+INCLUDE_ASM("be/belibrary", writeToData__10cBELibraryPv);
 
-INCLUDE_ASM("be/belibrary", func_0014A5E0);
+INCLUDE_ASM("be/belibrary", readFromData__10cBELibraryPv);
 
 INCLUDE_ASM("be/belibrary", func_0014AB20);
 

@@ -16,27 +16,27 @@ void cInstanceNode::setActiveNode(tInstanceRecord* instance)
 }
 #endif
 
-INCLUDE_ASM("object/instancenode", func_0034FC80);
+INCLUDE_ASM("object/instancenode", clearActiveNode__13cInstanceNodeP15tInstanceRecord);
 
 INCLUDE_ASM("object/instancenode", func_0034FCA0);
 
-INCLUDE_ASM("object/instancenode", func_0034FCC0);
+INCLUDE_ASM("object/instancenode", runExpireScript__13cInstanceNode);
 
-INCLUDE_ASM("object/instancenode", func_0034FCE0);
+INCLUDE_ASM("object/instancenode", runOnLoseFocusScript__13cInstanceNode);
 
-INCLUDE_ASM("object/instancenode", func_0034FD00);
+INCLUDE_ASM("object/instancenode", expire__13cInstanceNodeb);
 
-INCLUDE_ASM("object/instancenode", func_0034FD90);
+INCLUDE_ASM("object/instancenode", loseFocus__13cInstanceNode);
 
-INCLUDE_ASM("object/instancenode", func_0034FE00);
+INCLUDE_ASM("object/instancenode", runCollideScript__13cInstanceNodePC12tCollideInfoPC14tIntersectInfoP6cBeing);
 
-INCLUDE_ASM("object/instancenode", func_0034FE28);
+INCLUDE_ASM("object/instancenode", makeThisDead__13cInstanceNode);
 
-INCLUDE_ASM("object/instancenode", func_0034FE90);
+INCLUDE_ASM("object/instancenode", writeToReplayFrame__13cInstanceNodeP14cBxReplayFrame);
 
-INCLUDE_ASM("object/instancenode", func_0034FED8);
+INCLUDE_ASM("object/instancenode", buildMeshMat__13cInstanceNodePC15tInstanceRecordiR8t4Matrix);
 
-INCLUDE_ASM("object/instancenode", func_00350288);
+INCLUDE_ASM("object/instancenode", makeAnimMats__13cInstanceNodePC8t4MatrixP8t4Matrix);
 
 INCLUDE_ASM("object/instancenode", getBoundBoxInfo__C13cInstanceNodeR9tBoundBoxRf);
 
@@ -50,13 +50,13 @@ INCLUDE_ASM("object/instancenode", func_00350B98);
 
 INCLUDE_ASM("object/instancenode", func_00350BE0);
 
-INCLUDE_ASM("object/instancenode", func_00350C38);
+INCLUDE_ASM("object/instancenode", update__13cDeadFadeNode);
 
-INCLUDE_ASM("object/instancenode", func_00350C90);
+INCLUDE_ASM("object/instancenode", loseFocus__13cDeadFadeNode);
 
-INCLUDE_ASM("object/instancenode", func_00350CB8);
+INCLUDE_ASM("object/instancenode", render__13cDeadFadeNode);
 
-INCLUDE_ASM("object/instancenode", func_00350E70);
+INCLUDE_ASM("object/instancenode", writeToReplayFrame__13cDeadFadeNodeP14cBxReplayFrame);
 
 INCLUDE_ASM("object/instancenode", func_00350E90);
 

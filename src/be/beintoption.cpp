@@ -19,9 +19,9 @@ cBEOptionInterface* cBEOptionInterface::getThis()
 }
 #endif
 
-INCLUDE_ASM("be/beintoption", func_0014F2A8);
+INCLUDE_ASM("be/beintoption", submit__18cBEOptionInterface);
 
-INCLUDE_ASM("be/beintoption", func_0014F360);
+INCLUDE_ASM("be/beintoption", discard__18cBEOptionInterface);
 
 INCLUDE_ASM("be/beintoption", revert__18cBEOptionInterface);
 #ifdef SKIP_ASM
@@ -62,7 +62,7 @@ unsigned int cBEOptionInterface::getDefaultQuickKeyMessageHashValue(int message)
 }
 #endif
 
-INCLUDE_ASM("be/beintoption", func_0014F6A8);
+INCLUDE_ASM("be/beintoption", getQuickKeyMessage__18cBEOptionInterfacei);
 
 INCLUDE_ASM("be/beintoption", func_0014F6E8);
 

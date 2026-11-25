@@ -31,11 +31,11 @@ void cFocusMan::reset()
 }
 #endif
 
-INCLUDE_ASM("ai/focusbox", func_001033B0);
+INCLUDE_ASM("ai/focusbox", addbox__9cFocusManP9cFocusBox);
 
-INCLUDE_ASM("ai/focusbox", func_001033F8);
+INCLUDE_ASM("ai/focusbox", removebox__9cFocusManP9cFocusBox);
 
-INCLUDE_ASM("ai/focusbox", func_00103480);
+INCLUDE_ASM("ai/focusbox", writeToReplayFrame__9cFocusManP15cReplayFramePtr);
 
 INCLUDE_ASM("ai/focusbox", readFromReplayFrame__9cFocusManP15cReplayFramePtr);
 

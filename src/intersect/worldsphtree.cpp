@@ -14,9 +14,9 @@ INCLUDE_RODATA("intersect/worldsphtree", D_0048E590);
 
 INCLUDE_RODATA("intersect/worldsphtree", D_0048E5F0);
 
-INCLUDE_ASM("intersect/worldsphtree", func_00330540);
+INCLUDE_ASM("intersect/worldsphtree", IsInBoxTransformed__C13cWorldSphTreeRC6t3vectT1);
 
-INCLUDE_ASM("intersect/worldsphtree", func_003306D8);
+INCLUDE_ASM("intersect/worldsphtree", GetIdealParam__C13cWorldSphTree);
 
-INCLUDE_ASM("intersect/worldsphtree", func_00330710);
+INCLUDE_ASM("intersect/worldsphtree", Transform__13cWorldSphTreeRC8t4Matrixf);
 

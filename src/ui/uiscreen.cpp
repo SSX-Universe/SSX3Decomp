@@ -7,7 +7,7 @@ INCLUDE_ASM("ui/uiscreen", func_0039C558);
 
 INCLUDE_ASM("ui/uiscreen", cUIScreen_setData);
 
-INCLUDE_ASM("ui/uiscreen", func_0039C728);
+INCLUDE_ASM("ui/uiscreen", getFrameByIndex__9cUIScreenUs);
 
 INCLUDE_ASM("ui/uiscreen", getFrameByLabel__9cUIScreenUi);
 #ifdef SKIP_ASM
@@ -80,29 +80,29 @@ cUIThread* cUIScreen::playFrame(unsigned short frame, cUIThread::tType type)
 
 INCLUDE_ASM("ui/uiscreen", playFrameByThread__9cUIScreenP9cUIThread);
 
-INCLUDE_ASM("ui/uiscreen", func_0039CBC8);
+INCLUDE_ASM("ui/uiscreen", parseKeyframePause__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
-INCLUDE_ASM("ui/uiscreen", func_0039CBE0);
+INCLUDE_ASM("ui/uiscreen", parseKeyframeJump__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
-INCLUDE_ASM("ui/uiscreen", func_0039CC38);
+INCLUDE_ASM("ui/uiscreen", parseKeyframeSpawn__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
-INCLUDE_ASM("ui/uiscreen", func_0039CCA8);
+INCLUDE_ASM("ui/uiscreen", parseObjectAnim__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
-INCLUDE_ASM("ui/uiscreen", func_0039CD30);
+INCLUDE_ASM("ui/uiscreen", parseObjectSetPos__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
 INCLUDE_ASM("ui/uiscreen", func_0039CD90__Fv);
 
 INCLUDE_ASM("ui/uiscreen", func_0039CD98__Fv);
 
-INCLUDE_ASM("ui/uiscreen", func_0039CDA0);
+INCLUDE_ASM("ui/uiscreen", parseEventTrigger__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
-INCLUDE_ASM("ui/uiscreen", func_0039CE20);
+INCLUDE_ASM("ui/uiscreen", parseScreenFocusGain__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
-INCLUDE_ASM("ui/uiscreen", func_0039CE48);
+INCLUDE_ASM("ui/uiscreen", parseScreenFocusLose__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
 INCLUDE_ASM("ui/uiscreen", func_0039CE90__Fv);
 
-INCLUDE_ASM("ui/uiscreen", func_0039CE98);
+INCLUDE_ASM("ui/uiscreen", parseScreenEnd__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
 INCLUDE_ASM("ui/uiscreen", cUIScreen_createAllObjects);
 
@@ -110,7 +110,7 @@ INCLUDE_ASM("ui/uiscreen", func_0039D008);
 
 INCLUDE_ASM("ui/uiscreen", cUIScreen_createObjectByStruct);
 
-INCLUDE_ASM("ui/uiscreen", func_0039D758);
+INCLUDE_ASM("ui/uiscreen", onInput__9cUIScreenPC8cUIInput);
 
 INCLUDE_ASM("ui/uiscreen", update__9cUIScreen);
 #ifdef SKIP_ASM
@@ -164,9 +164,9 @@ cUIThing* cUIScreen::getObjectByHashName(unsigned int hashname)
 
 INCLUDE_ASM("ui/uiscreen", func_0039D8C0);
 
-INCLUDE_ASM("ui/uiscreen", func_0039D948);
+INCLUDE_ASM("ui/uiscreen", setUIData__12cUIScrollBarP13tUIBaseObject);
 
-INCLUDE_ASM("ui/uiscreen", func_0039D968);
+INCLUDE_ASM("ui/uiscreen", render2D__12cUIScrollBarff);
 
 INCLUDE_ASM("ui/uiscreen", setValues__12cUIScrollBariii);
 

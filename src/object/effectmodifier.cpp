@@ -40,11 +40,11 @@ INCLUDE_ASM("object/effectmodifier", __17cParticleModifierP14cBxReplayFrame);
 
 INCLUDE_ASM("object/effectmodifier", func_00345AD0);
 
-INCLUDE_ASM("object/effectmodifier", func_00345B40);
+INCLUDE_ASM("object/effectmodifier", update__17cParticleModifier);
 
-INCLUDE_ASM("object/effectmodifier", func_00345BC8);
+INCLUDE_ASM("object/effectmodifier", render__17cParticleModifier);
 
-INCLUDE_ASM("object/effectmodifier", func_00345BF0);
+INCLUDE_ASM("object/effectmodifier", writeToReplayFrame__17cParticleModifierP14cBxReplayFrame);
 
 INCLUDE_ASM("object/effectmodifier", func_00345C90);
 

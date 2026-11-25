@@ -4,7 +4,7 @@
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
 
-INCLUDE_ASM("ui/uitext", func_003A0348);
+INCLUDE_ASM("ui/uitext", __7cUITextP9cUIScreenP8cUIThing);
 
 INCLUDE_ASM("ui/uitext", setUIData__7cUITextP13tUIBaseObject);
 

@@ -252,9 +252,9 @@ INCLUDE_ASM("worldpainter/worldpainterquery", __18cWorldPainterQueryG23tWorldPai
 
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002C06C0);
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0778);
+INCLUDE_ASM("worldpainter/worldpainterquery", queryPosition__18cWorldPainterQueryfff);
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0A10);
+INCLUDE_ASM("worldpainter/worldpainterquery", lookupRegion__18cWorldPainterQueryP18cWorldPainterLayerff);
 
 INCLUDE_ASM("worldpainter/worldpainterquery", getQuery__16cWorldPainterManRC23tWorldPainterRegionType);
 #ifdef SKIP_ASM

@@ -5,19 +5,19 @@ INCLUDE_ASM("camera/cameracontroller", __17cCameraControllerP7cCamera);
 
 INCLUDE_ASM("camera/cameracontroller", func_0015CC10);
 
-INCLUDE_ASM("camera/cameracontroller", func_0015CC70);
+INCLUDE_ASM("camera/cameracontroller", snap__17cCameraControlleri);
 
-INCLUDE_ASM("camera/cameracontroller", func_0015CCF0);
+INCLUDE_ASM("camera/cameracontroller", snapCurrent__17cCameraController);
 
-INCLUDE_ASM("camera/cameracontroller", func_0015CD60);
+INCLUDE_ASM("camera/cameracontroller", clearAlgorithms__17cCameraController);
 
 INCLUDE_ASM("camera/cameracontroller", cManualCameraController_cManualCameraController);
 
 INCLUDE_ASM("camera/cameracontroller", func_0015CE10);
 
-INCLUDE_ASM("camera/cameracontroller", func_0015CE98);
+INCLUDE_ASM("camera/cameracontroller", snap__23cManualCameraControlleri);
 
-INCLUDE_ASM("camera/cameracontroller", func_0015CEE8);
+INCLUDE_ASM("camera/cameracontroller", snapCurrent__23cManualCameraController);
 
 INCLUDE_ASM("camera/cameracontroller", addAlgorithm__23cManualCameraControllerP16cCameraAlgorithmb);
 
@@ -39,9 +39,9 @@ void cManualCameraController::setCurrentAlgorithmType(eCamAlgoType type)
 
 INCLUDE_ASM("camera/cameracontroller", func_0015CFD0);
 
-INCLUDE_ASM("camera/cameracontroller", func_0015CFE8);
+INCLUDE_ASM("camera/cameracontroller", update__23cManualCameraController);
 
-INCLUDE_ASM("camera/cameracontroller", func_0015D020);
+INCLUDE_ASM("camera/cameracontroller", shouldDoExtraGroundTest__22cChaseCameraController);
 
 INCLUDE_ASM("camera/cameracontroller", createChaseAlgorithmCut__22cChaseCameraController12eCamAlgoTypeP9cCTAction);
 #ifdef SKIP_ASM

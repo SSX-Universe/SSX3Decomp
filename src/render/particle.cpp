@@ -4,11 +4,11 @@
 
 INCLUDE_ASM("render/particle", init__16tParticleEmitteriiffRC8t4Vectorf);
 
-INCLUDE_ASM("render/particle", func_0036CCB8);
+INCLUDE_ASM("render/particle", randomize__16tParticleEmitter);
 
-INCLUDE_ASM("render/particle", func_0036CE00);
+INCLUDE_ASM("render/particle", setSize__16tParticleEmitterfff);
 
-INCLUDE_ASM("render/particle", func_0036CE28);
+INCLUDE_ASM("render/particle", setLife__16tParticleEmitterff);
 
 INCLUDE_ASM("render/particle", func_0036CE48);
 
@@ -16,25 +16,25 @@ INCLUDE_ASM("render/particle", func_0036CE58);
 
 INCLUDE_ASM("render/particle", func_0036CE80);
 
-INCLUDE_ASM("render/particle", func_0036CEF8);
+INCLUDE_ASM("render/particle", setPlane__16tParticleEmitterRC8t4VectorN21);
 
 INCLUDE_ASM("render/particle", func_0036CFA8);
 
-INCLUDE_ASM("render/particle", func_0036D008);
+INCLUDE_ASM("render/particle", stopMotion__16tParticleEmitter);
 
 INCLUDE_ASM("render/particle", func_0036D020);
 
 INCLUDE_ASM("render/particle", func_0036D1F0);
 
-INCLUDE_ASM("render/particle", func_0036D318);
+INCLUDE_ASM("render/particle", setColour__16tParticleEmitterRC8t4VectorN31f);
 
-INCLUDE_ASM("render/particle", func_0036D3D8);
+INCLUDE_ASM("render/particle", setTime__16tParticleEmitterf);
 
-INCLUDE_ASM("render/particle", func_0036D3E8);
+INCLUDE_ASM("render/particle", step__16tParticleEmitterf);
 
 INCLUDE_ASM("render/particle", func_0036D400);
 
-INCLUDE_ASM("render/particle", func_0036D428);
+INCLUDE_ASM("render/particle", stepContinous__16tParticleEmitterf);
 
 INCLUDE_ASM("render/particle", calcBoundBox__16tParticleEmitterR9tBoundBox);
 
@@ -55,13 +55,13 @@ INCLUDE_ASM("render/particle", func_00370708);
 
 INCLUDE_ASM("render/particle", func_00370758);
 
-INCLUDE_ASM("render/particle", func_00370788);
+INCLUDE_ASM("render/particle", update__14cStaticEmitterf);
 
 INCLUDE_ASM("render/particle", func_00370888);
 
 INCLUDE_ASM("render/particle", func_003708C0);
 
-INCLUDE_ASM("render/particle", func_00370AA8);
+INCLUDE_ASM("render/particle", writeToReplayFrame__14cStaticEmitterP14cBxReplayFrame);
 
 INCLUDE_ASM("render/particle", readFromReplayFrame__14cStaticEmitterP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -170,7 +170,7 @@ void cDynamicColourEmitter::purge(bool full)
 
 INCLUDE_ASM("render/particle", cDynamicColourEmitter_reset);
 
-INCLUDE_ASM("render/particle", func_00371688);
+INCLUDE_ASM("render/particle", render__21cDynamicColourEmitter12eGMDrawLayer);
 
 INCLUDE_ASM("render/particle", update__21cDynamicColourEmitterPC8t4VectorN21bf);
 

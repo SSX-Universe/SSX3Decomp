@@ -19,7 +19,7 @@ INCLUDE_ASM("render/font", purge__5cFont);
 
 INCLUDE_ASM("render/font", cFont_downloadTexture);
 
-INCLUDE_ASM("render/font", func_00391C48);
+INCLUDE_ASM("render/font", vtextf__5cFontffPCcPc);
 
 INCLUDE_ASM("render/font", func_00391CB0);
 
@@ -37,13 +37,13 @@ INCLUDE_ASM("render/font", func_00392908);
 
 INCLUDE_ASM("render/font", func_00392980);
 
-INCLUDE_ASM("render/font", func_003929F8);
+INCLUDE_ASM("render/font", vcentertextf__5cFontffPCcPc);
 
 INCLUDE_ASM("render/font", func_00392A60);
 
 INCLUDE_ASM("render/font", func_00392AD0);
 
-INCLUDE_ASM("render/font", func_00392B40);
+INCLUDE_ASM("render/font", vrighttextf__5cFontffPCcPc);
 
 INCLUDE_ASM("render/font", charAdvance__C5cFontc);
 #ifdef SKIP_ASM

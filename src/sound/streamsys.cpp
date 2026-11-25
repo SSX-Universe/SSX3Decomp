@@ -61,7 +61,7 @@ INCLUDE_ASM("sound/streamsys", func_002AA320);
 
 INCLUDE_ASM("sound/streamsys", func_002AA398);
 
-INCLUDE_ASM("sound/streamsys", func_002AA408);
+INCLUDE_ASM("sound/streamsys", Purge__15cStreamInstance);
 
 INCLUDE_ASM("sound/streamsys", func_002AA428);
 

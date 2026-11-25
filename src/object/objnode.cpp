@@ -3,11 +3,11 @@
 
 INCLUDE_ASM("object/objnode", func_00354920);
 
-INCLUDE_ASM("object/objnode", func_00354948);
+INCLUDE_ASM("object/objnode", writeToReplayFrame__12cTypeObjNodeP14cBxReplayFrame);
 
-INCLUDE_ASM("object/objnode", func_00354980);
+INCLUDE_ASM("object/objnode", writeToReplayFrame__12cSortObjNodeP14cBxReplayFrame);
 
-INCLUDE_ASM("object/objnode", func_003549D0);
+INCLUDE_ASM("object/objnode", __10cBucketMan);
 
 INCLUDE_ASM("object/objnode", cBucketMan_init);
 
@@ -28,7 +28,7 @@ INCLUDE_ASM("object/objnode", cBucketMan_add);
 
 INCLUDE_ASM("object/objnode", mergeBucket__10cBucketMani);
 
-INCLUDE_ASM("object/objnode", func_00354E48);
+INCLUDE_ASM("object/objnode", remove__10cBucketManP8cObjNode);
 
 INCLUDE_ASM("object/objnode", func_00354E78);
 
@@ -89,13 +89,13 @@ cObjNode* cBucketMan::addfirst(int bucket)
 }
 #endif
 
-INCLUDE_ASM("object/objnode", func_00354F70);
+INCLUDE_ASM("object/objnode", addnext__10cBucketManP8cObjNodei);
 
-INCLUDE_ASM("object/objnode", func_00354F98);
+INCLUDE_ASM("object/objnode", updateBucket__10cBucketMani);
 
-INCLUDE_ASM("object/objnode", func_00355028);
+INCLUDE_ASM("object/objnode", applyBucket__10cBucketMani);
 
-INCLUDE_ASM("object/objnode", func_003550A0);
+INCLUDE_ASM("object/objnode", renderBucket__10cBucketMani);
 
 INCLUDE_ASM("object/objnode", purgeBucket__10cBucketMani);
 

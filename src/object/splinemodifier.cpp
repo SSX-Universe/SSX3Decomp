@@ -7,17 +7,17 @@ INCLUDE_ASM("object/splinemodifier", func_00359460);
 
 INCLUDE_ASM("object/splinemodifier", cSplineModifier_cSplineModifier);
 
-INCLUDE_ASM("object/splinemodifier", func_00359688);
+INCLUDE_ASM("object/splinemodifier", setSpeed__15cSplineModifierf);
 
-INCLUDE_ASM("object/splinemodifier", func_00359698);
+INCLUDE_ASM("object/splinemodifier", update__15cSplineModifier);
 
-INCLUDE_ASM("object/splinemodifier", func_00359830);
+INCLUDE_ASM("object/splinemodifier", updateRootTransform__15cSplineModifier);
 
-INCLUDE_ASM("object/splinemodifier", func_00359CF8);
+INCLUDE_ASM("object/splinemodifier", updateIntersectInfo__15cSplineModifierR14tIntersectInfo);
 
-INCLUDE_ASM("object/splinemodifier", func_00359EB8);
+INCLUDE_ASM("object/splinemodifier", signal__15cSplineModifierif);
 
-INCLUDE_ASM("object/splinemodifier", func_00359F30);
+INCLUDE_ASM("object/splinemodifier", writeToReplayFrame__15cSplineModifierP14cBxReplayFrame);
 
 INCLUDE_ASM("object/splinemodifier", __20cMultiSplineModifierRC19tAddMultiSplineDataP15tInstanceRecord);
 
@@ -39,7 +39,7 @@ void cMultiSplineModifier::allocInstances()
 
 INCLUDE_ASM("object/splinemodifier", cMultiSplineModifier_setupNodes);
 
-INCLUDE_ASM("object/splinemodifier", func_0035A550);
+INCLUDE_ASM("object/splinemodifier", setSpeed__20cMultiSplineModifierf);
 
 INCLUDE_ASM("object/splinemodifier", update__20cMultiSplineModifier);
 
@@ -53,7 +53,7 @@ void cMultiSplineModifier::updateRootTransform()
 
 INCLUDE_ASM("object/splinemodifier", cMultiSplineModifier_setupOverlapSystem);
 
-INCLUDE_ASM("object/splinemodifier", func_0035A780);
+INCLUDE_ASM("object/splinemodifier", restoreOverlapSystem__20cMultiSplineModifier);
 
 INCLUDE_ASM("object/splinemodifier", updateOverlapSystem__20cMultiSplineModifier);
 

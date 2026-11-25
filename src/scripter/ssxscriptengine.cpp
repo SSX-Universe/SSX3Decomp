@@ -21,13 +21,13 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00275D90);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00275DD8);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00275ED0);
+INCLUDE_ASM("scripter/ssxscriptengine", AddByScriptCategory__8tNISList18eSSXScriptCategoryibiii);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00276048);
+INCLUDE_ASM("scripter/ssxscriptengine", AddByScriptIndex__8tNISListiiiii);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00276198);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00276270);
+INCLUDE_ASM("scripter/ssxscriptengine", ReadyList__8tNISListQ28tNISList12ePlayOnReady);
 
 INCLUDE_ASM("scripter/ssxscriptengine", Play__8tNISListbT1);
 
@@ -262,7 +262,7 @@ bool tNISList::IsPauseMenuAllowed()
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00277100);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002771A8);
+INCLUDE_ASM("scripter/ssxscriptengine", IsListFull__8tNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsPlayingScriptOwner__8tNISListP17cScriptPlayerMain);
 #ifdef SKIP_ASM
@@ -282,9 +282,9 @@ bool tNISList::IsPlayingScriptOwner(cScriptPlayerMain* player)
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00277248);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00277298);
+INCLUDE_ASM("scripter/ssxscriptengine", IsPausedPendingNextScript__8tNISList);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002772B8);
+INCLUDE_ASM("scripter/ssxscriptengine", IsInTransition__8tNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnScriptPlay__8tNISListiP17cScriptPlayerMain);
 #ifdef SKIP_ASM
@@ -448,7 +448,7 @@ bool tNISList::IsVideo(tNISListEntry* entry)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00277DE8);
+INCLUDE_ASM("scripter/ssxscriptengine", GetVideoDBRecord__8tNISListP13tNISListEntry);
 
 INCLUDE_ASM("scripter/ssxscriptengine", Clear__18tSSXScriptBankInfo);
 #ifdef SKIP_ASM
@@ -467,13 +467,13 @@ INCLUDE_ASM("scripter/ssxscriptengine", _$_16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", InitOnce__16cSSXScriptEngine);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278308);
+INCLUDE_ASM("scripter/ssxscriptengine", DeInitOnce__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", cSSXScriptEngine_Load);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278590);
+INCLUDE_ASM("scripter/ssxscriptengine", Purge__16cSSXScriptEngine);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278710);
+INCLUDE_ASM("scripter/ssxscriptengine", Init__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", DeInit__16cSSXScriptEngine);
 #ifdef SKIP_ASM
@@ -577,27 +577,27 @@ bool cSSXScriptEngine::IsPauseMenuAllowed()
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278DE8);
+INCLUDE_ASM("scripter/ssxscriptengine", DisallowNISListSkip__16cSSXScriptEnginei);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00278DF0);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00278E20);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278E50);
+INCLUDE_ASM("scripter/ssxscriptengine", AddToNISListByScriptCategory__16cSSXScriptEngine8eNISList18eSSXScriptCategoryibiii);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278E90);
+INCLUDE_ASM("scripter/ssxscriptengine", AddToNISListByScriptIndex__16cSSXScriptEngine8eNISListiiiii);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278ED0);
+INCLUDE_ASM("scripter/ssxscriptengine", AddToNISListByScriptHashID__16cSSXScriptEngine8eNISListUiiiii);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278F38);
+INCLUDE_ASM("scripter/ssxscriptengine", ReadyNISList__16cSSXScriptEngine8eNISList);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278F68);
+INCLUDE_ASM("scripter/ssxscriptengine", PlayNISList__16cSSXScriptEngine8eNISListbT2);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00278FF8);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279040);
+INCLUDE_ASM("scripter/ssxscriptengine", PauseNISList__16cSSXScriptEngine8eNISListb);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279070);
+INCLUDE_ASM("scripter/ssxscriptengine", SkipNISListScripts__16cSSXScriptEngine8eNISListib);
 
 INCLUDE_ASM("scripter/ssxscriptengine", ResetNISList__16cSSXScriptEngine8eNISList);
 #ifdef SKIP_ASM
@@ -620,25 +620,25 @@ void cSSXScriptEngine::ResetNISListAll()
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279148);
+INCLUDE_ASM("scripter/ssxscriptengine", GetNISListScriptCategory__16cSSXScriptEngine8eNISListi);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279178);
+INCLUDE_ASM("scripter/ssxscriptengine", GetNISListVideoCategory__16cSSXScriptEngine8eNISListi);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002791A8);
+INCLUDE_ASM("scripter/ssxscriptengine", GetNISListScriptIndex__16cSSXScriptEngine8eNISListi);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002791D8);
+INCLUDE_ASM("scripter/ssxscriptengine", GetNISListState__16cSSXScriptEngine8eNISList);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279220);
+INCLUDE_ASM("scripter/ssxscriptengine", GetNISListPlayState__16cSSXScriptEngine8eNISList);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279248);
+INCLUDE_ASM("scripter/ssxscriptengine", GetNISListLength__16cSSXScriptEngine8eNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00279270);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279298);
+INCLUDE_ASM("scripter/ssxscriptengine", IsActiveNISInTransition__16cSSXScriptEngine);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002792E0);
+INCLUDE_ASM("scripter/ssxscriptengine", IsActiveNISSkippable__16cSSXScriptEngine);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279370);
+INCLUDE_ASM("scripter/ssxscriptengine", IsPlayingNISListPlayer__16cSSXScriptEngineP17cScriptPlayerMain);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_002793B8);
 
@@ -660,15 +660,15 @@ void cSSXScriptEngine::ResetIdleListAll()
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_002794E0);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279528);
+INCLUDE_ASM("scripter/ssxscriptengine", RequestScriptByCategory__16cSSXScriptEngine18eSSXScriptCategoryiii);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002795D0);
+INCLUDE_ASM("scripter/ssxscriptengine", RequestScriptByIndex__16cSSXScriptEngineiiii);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_002796B8);
 
 INCLUDE_ASM("scripter/ssxscriptengine", PlayRequestScript__16cSSXScriptEngineiibT3);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002797A0);
+INCLUDE_ASM("scripter/ssxscriptengine", SelectScriptFromCategory__16cSSXScriptEngine18eSSXScriptCategoryiii);
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnDataUnavailable__16cSSXScriptEnginei);
 #ifdef SKIP_ASM
@@ -704,31 +704,31 @@ void cSSXScriptEngine::OnScriptDataReleased(int dataIdentifier)
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnAttachData__16cSSXScriptEnginePCcPviRPvT4);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002799E0);
+INCLUDE_ASM("scripter/ssxscriptengine", OnDetachData__16cSSXScriptEnginePviT1T1);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279A70);
+INCLUDE_ASM("scripter/ssxscriptengine", OnStartScript__16cSSXScriptEngineP17cScriptPlayerMainiPv);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279CE0);
+INCLUDE_ASM("scripter/ssxscriptengine", OnReleaseRequest__16cSSXScriptEngineiPv);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279D00);
+INCLUDE_ASM("scripter/ssxscriptengine", AddObject__16cSSXScriptEngineP13cScriptObject);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279DA8);
+INCLUDE_ASM("scripter/ssxscriptengine", RemoveObject__16cSSXScriptEnginei);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279E50);
+INCLUDE_ASM("scripter/ssxscriptengine", IsObjInUseByPlayer__16cSSXScriptEngineii);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279ED8);
+INCLUDE_ASM("scripter/ssxscriptengine", GetAnimationBankInfo__16cSSXScriptEnginei);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279EF8);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSoundBankInfo__16cSSXScriptEnginei);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279F18);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSubjectRider__16cSSXScriptEngineiP17cScriptPlayerMain);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027A0D8);
+INCLUDE_ASM("scripter/ssxscriptengine", GetAnchorOrientation__16cSSXScriptEngineiP17cScriptPlayerMainR8t4VectorRfN24);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027A4A0);
+INCLUDE_ASM("scripter/ssxscriptengine", MakeTransitionObject__16cSSXScriptEngineii);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027A668);
+INCLUDE_ASM("scripter/ssxscriptengine", GetScriptSetupInfo__16cSSXScriptEngineP17cScriptPlayerMain);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027A688);
+INCLUDE_ASM("scripter/ssxscriptengine", GetTransportWorldSectionID__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnInSeqPlay__16cSSXScriptEngineP17cScriptPlayerMain);
 #ifdef SKIP_ASM
@@ -743,25 +743,25 @@ void cSSXScriptEngine::OnInSeqPlay(cScriptPlayerMain* pPlayer)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027A720);
+INCLUDE_ASM("scripter/ssxscriptengine", OnInSeqUpdate__16cSSXScriptEngineP17cScriptPlayerMainff);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027A798);
+INCLUDE_ASM("scripter/ssxscriptengine", OnInSeqPlayStopping__16cSSXScriptEngineP17cScriptPlayerMain);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027A7F0);
+INCLUDE_ASM("scripter/ssxscriptengine", OnInSeqStop__16cSSXScriptEngineP17cScriptPlayerMain);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027A860);
+INCLUDE_ASM("scripter/ssxscriptengine", PlayTransportSequence__16cSSXScriptEnginebT1);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027A9F0);
+INCLUDE_ASM("scripter/ssxscriptengine", EndTransportSequence__16cSSXScriptEngine);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027AA80);
+INCLUDE_ASM("scripter/ssxscriptengine", IsInTransportSequence__16cSSXScriptEngine);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027AAF8);
+INCLUDE_ASM("scripter/ssxscriptengine", AppendStartSequence__16cSSXScriptEngine18eNISStartSituation);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027AC60);
+INCLUDE_ASM("scripter/ssxscriptengine", AppendEndEventSequence__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", cSSXScriptEngine_GetScriptFromCategory);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027B268);
+INCLUDE_ASM("scripter/ssxscriptengine", SyncLoadScriptBank__16cSSXScriptEngineiPCciiPci);
 
 INCLUDE_ASM("scripter/ssxscriptengine", AsyncLoadScriptBank__16cSSXScriptEngineiPCciiPci);
 
@@ -884,7 +884,7 @@ bool cScriptObjGS::IsMatchingEntity(cScriptPlayerEntity* pEntity, int type)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C050);
+INCLUDE_ASM("scripter/ssxscriptengine", OnInSeqKeyEvent__12cScriptObjGSP19cScriptPlayerEntityifi);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXScriptHeader__FP17cScriptPlayerMain);
 #ifdef SKIP_ASM

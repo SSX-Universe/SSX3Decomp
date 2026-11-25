@@ -1,32 +1,32 @@
 #include "common.h"
 
-INCLUDE_ASM("replay/replaysaveload", func_00270FC0);
+INCLUDE_ASM("replay/replaysaveload", writeBuffered__7cReplay);
 
-INCLUDE_ASM("replay/replaysaveload", func_00271058);
+INCLUDE_ASM("replay/replaysaveload", writeSetup__7cReplayPci);
 
-INCLUDE_ASM("replay/replaysaveload", func_002710A8);
+INCLUDE_ASM("replay/replaysaveload", getSaveData__7cReplayPP19tReplayMemCardBlockRi);
 
-INCLUDE_ASM("replay/replaysaveload", func_00271228);
+INCLUDE_ASM("replay/replaysaveload", writeHeaderStart__7cReplay);
 
-INCLUDE_ASM("replay/replaysaveload", func_002712C0);
+INCLUDE_ASM("replay/replaysaveload", writeHeader__7cReplay);
 
-INCLUDE_ASM("replay/replaysaveload", func_002712F8);
+INCLUDE_ASM("replay/replaysaveload", writeFrameCount__7cReplay);
 
-INCLUDE_ASM("replay/replaysaveload", func_00271348);
+INCLUDE_ASM("replay/replaysaveload", writeFramesStart__7cReplay);
 
-INCLUDE_ASM("replay/replaysaveload", func_00271380);
+INCLUDE_ASM("replay/replaysaveload", writeFrames__7cReplay);
 
-INCLUDE_ASM("replay/replaysaveload", func_002714E0);
+INCLUDE_ASM("replay/replaysaveload", writeInputStart__7cReplay);
 
-INCLUDE_ASM("replay/replaysaveload", func_00271510);
+INCLUDE_ASM("replay/replaysaveload", writeInput__7cReplay);
 
-INCLUDE_ASM("replay/replaysaveload", func_00271620);
+INCLUDE_ASM("replay/replaysaveload", writePadStart__7cReplay);
 
-INCLUDE_ASM("replay/replaysaveload", func_00271688);
+INCLUDE_ASM("replay/replaysaveload", writePad__7cReplay);
 
-INCLUDE_ASM("replay/replaysaveload", func_002716F0);
+INCLUDE_ASM("replay/replaysaveload", writeCheckSumStart__7cReplay);
 
-INCLUDE_ASM("replay/replaysaveload", func_00271708);
+INCLUDE_ASM("replay/replaysaveload", writeCheckSum__7cReplay);
 
 INCLUDE_ASM("replay/replaysaveload", load__7cReplayPc);
 

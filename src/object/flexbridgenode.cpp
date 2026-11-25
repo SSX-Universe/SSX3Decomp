@@ -2,11 +2,11 @@
 
 INCLUDE_ASM("object/flexbridgenode", cFlexBridgeNode_setupGrid);
 
-INCLUDE_ASM("object/flexbridgenode", func_00346D38);
+INCLUDE_ASM("object/flexbridgenode", initSpringNodes__15cFlexBridgeNode);
 
-INCLUDE_ASM("object/flexbridgenode", func_00346E38);
+INCLUDE_ASM("object/flexbridgenode", applyForce__15cFlexBridgeNodeRC14tIntersectInfoRC8t4Vector);
 
-INCLUDE_ASM("object/flexbridgenode", func_003470D0);
+INCLUDE_ASM("object/flexbridgenode", updateIntersectInfo__15cFlexBridgeNodeR14tIntersectInfo);
 
 INCLUDE_RODATA("object/flexbridgenode", D_0048E778);
 

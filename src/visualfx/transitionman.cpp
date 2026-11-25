@@ -5,17 +5,17 @@ INCLUDE_ASM("visualfx/transitionman", __14cTransitionManii);
 
 INCLUDE_ASM("visualfx/transitionman", func_002E42D0);
 
-INCLUDE_ASM("visualfx/transitionman", func_002E4370);
+INCLUDE_ASM("visualfx/transitionman", StartTransition__14cTransitionMan20eTransitionInitiatorP14cTransitionObjT2fffbPf);
 
 INCLUDE_ASM("visualfx/transitionman", func_002E44C8);
 
-INCLUDE_ASM("visualfx/transitionman", func_002E44F0);
+INCLUDE_ASM("visualfx/transitionman", StartTransitionOut__14cTransitionMan20eTransitionInitiatorP14cTransitionObjf);
 
-INCLUDE_ASM("visualfx/transitionman", func_002E4540);
+INCLUDE_ASM("visualfx/transitionman", StartTransitionScreenGrab__14cTransitionMan20eTransitionInitiatorP14cTransitionObjfPf);
 
 INCLUDE_ASM("visualfx/transitionman", EndTransition__14cTransitionMan);
 
-INCLUDE_ASM("visualfx/transitionman", func_002E4638);
+INCLUDE_ASM("visualfx/transitionman", PauseTransition__14cTransitionManb);
 
 INCLUDE_ASM("visualfx/transitionman", GetTransitionTimeLeft__14cTransitionMan);
 #ifdef SKIP_ASM
@@ -33,15 +33,15 @@ float cTransitionMan::GetTransitionTimeLeft()
 }
 #endif
 
-INCLUDE_ASM("visualfx/transitionman", func_002E46C8);
+INCLUDE_ASM("visualfx/transitionman", update__14cTransitionMan);
 
-INCLUDE_ASM("visualfx/transitionman", func_002E47E8);
+INCLUDE_ASM("visualfx/transitionman", render__14cTransitionMan);
 
-INCLUDE_ASM("visualfx/transitionman", func_002E4B98);
+INCLUDE_ASM("visualfx/transitionman", OnStartObjectUse__14cTransitionMani);
 
-INCLUDE_ASM("visualfx/transitionman", func_002E4C60);
+INCLUDE_ASM("visualfx/transitionman", OnEndObjectUse__14cTransitionMani);
 
-INCLUDE_ASM("visualfx/transitionman", func_002E4C90);
+INCLUDE_ASM("visualfx/transitionman", IsTransitionPending__14cTransitionMan);
 
 INCLUDE_ASM("visualfx/transitionman", InitializeBuffers__14cTransitionObj);
 #ifdef SKIP_ASM

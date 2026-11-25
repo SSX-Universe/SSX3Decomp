@@ -47,7 +47,7 @@ INCLUDE_ASM("be/beintecon", func_00150A90);
 
 INCLUDE_ASM("be/beintecon", func_00150AE0);
 
-INCLUDE_ASM("be/beintecon", func_00150B48);
+INCLUDE_ASM("be/beintecon", reduceMoney__16cBEEconInterfacei13eBECharactersUi);
 
 INCLUDE_ASM("be/beintecon", func_00150B88);
 
@@ -59,7 +59,7 @@ INCLUDE_ASM("be/beintecon", func_00150E68);
 
 INCLUDE_ASM("be/beintecon", func_00151040);
 
-INCLUDE_ASM("be/beintecon", func_00151178);
+INCLUDE_ASM("be/beintecon", getCollectableCash__C16cBEEconInterface9eBEPeakID);
 
-INCLUDE_ASM("be/beintecon", func_001511B0);
+INCLUDE_ASM("be/beintecon", getMissionCash__C16cBEEconInterfacei);
 

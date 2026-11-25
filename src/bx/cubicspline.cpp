@@ -2,9 +2,9 @@
 
 INCLUDE_ASM("bx/cubicspline", cCubicSplineInterpolant_initCommon);
 
-INCLUDE_ASM("bx/cubicspline", func_0031D700);
+INCLUDE_ASM("bx/cubicspline", initAsNatural__23cCubicSplineInterpolanti);
 
-INCLUDE_ASM("bx/cubicspline", func_0031D738);
+INCLUDE_ASM("bx/cubicspline", initAsClamped__23cCubicSplineInterpolantiff);
 
-INCLUDE_ASM("bx/cubicspline", func_0031D790);
+INCLUDE_ASM("bx/cubicspline", purge__23cCubicSplineInterpolant);
 

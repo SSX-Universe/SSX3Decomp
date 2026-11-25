@@ -9,57 +9,57 @@ INCLUDE_ASM("ai/computer", func_00108F88);
 
 INCLUDE_ASM("ai/computer", func_00108FA8);
 
-INCLUDE_ASM("ai/computer", func_0010A768);
+INCLUDE_ASM("ai/computer", getControlCmd__9cComputerR11tControlCmd);
 
-INCLUDE_ASM("ai/computer", func_0010A898);
+INCLUDE_ASM("ai/computer", writeToReplayFrame__9cComputerP15cReplayFramePtr);
 
-INCLUDE_ASM("ai/computer", func_0010A8E8);
+INCLUDE_ASM("ai/computer", readFromReplayFrame__9cComputerP15cReplayFramePtr);
 
-INCLUDE_ASM("ai/computer", func_0010A960);
+INCLUDE_ASM("ai/computer", getCruiseCmd__9cComputerR10tCruiseCmd);
 
-INCLUDE_ASM("ai/computer", func_0010AA70);
+INCLUDE_ASM("ai/computer", getPrewindCmd__9cComputerR11tPrewindCmd);
 
-INCLUDE_ASM("ai/computer", func_0010AD78);
+INCLUDE_ASM("ai/computer", getBoardPressCmd__9cComputerR14tBoardPressCmd);
 
-INCLUDE_ASM("ai/computer", func_0010AED8);
+INCLUDE_ASM("ai/computer", getRailslideCmd__9cComputerR13tRailslideCmd);
 
-INCLUDE_ASM("ai/computer", func_0010B0E8);
+INCLUDE_ASM("ai/computer", setupEndSpin__9cComputerf);
 
-INCLUDE_ASM("ai/computer", func_0010B250);
+INCLUDE_ASM("ai/computer", getSpinCmd__9cComputerR8tSpinCmd);
 
-INCLUDE_ASM("ai/computer", func_0010B590);
+INCLUDE_ASM("ai/computer", getNaturalAirCmd__9cComputerR14tNaturalAirCmd);
 
-INCLUDE_ASM("ai/computer", func_0010B750);
+INCLUDE_ASM("ai/computer", getWipeoutCmd__9cComputerR11tWipeoutCmd);
 
-INCLUDE_ASM("ai/computer", func_0010B790);
+INCLUDE_ASM("ai/computer", getGateCmd__9cComputerR8tGateCmd);
 
-INCLUDE_ASM("ai/computer", func_0010B980);
+INCLUDE_ASM("ai/computer", checkForJumpEvent__9cComputerRfRbN42);
 
-INCLUDE_ASM("ai/computer", func_0010BB18);
+INCLUDE_ASM("ai/computer", checkForSpeedZone__9cComputerRfRb);
 
-INCLUDE_ASM("ai/computer", func_0010BBF8);
+INCLUDE_ASM("ai/computer", checkForBoardPress__9cComputerRb);
 
 INCLUDE_ASM("ai/computer", func_0010BC98);
 
-INCLUDE_ASM("ai/computer", func_0010BD10);
+INCLUDE_ASM("ai/computer", checkForTargets__9cComputerRb);
 
-INCLUDE_ASM("ai/computer", func_0010BFA8);
+INCLUDE_ASM("ai/computer", setupPrewindState__9cComputerbN31);
 
-INCLUDE_ASM("ai/computer", func_0010C0A8);
+INCLUDE_ASM("ai/computer", setupCrouch__9cComputerR10tCruiseCmd);
 
-INCLUDE_ASM("ai/computer", func_0010C140);
+INCLUDE_ASM("ai/computer", setupRecklessCrouch__9cComputerR10tCruiseCmd);
 
-INCLUDE_ASM("ai/computer", func_0010C1D0);
+INCLUDE_ASM("ai/computer", shouldRiderWipeout__9cComputer);
 
-INCLUDE_ASM("ai/computer", func_0010C258);
+INCLUDE_ASM("ai/computer", shouldRiderUber__9cComputer);
 
-INCLUDE_ASM("ai/computer", func_0010C320);
+INCLUDE_ASM("ai/computer", shouldRiderTweak__9cComputer);
 
-INCLUDE_ASM("ai/computer", func_0010C3B8);
+INCLUDE_ASM("ai/computer", shouldRiderGrab__9cComputer);
 
-INCLUDE_ASM("ai/computer", func_0010C450);
+INCLUDE_ASM("ai/computer", updateRiderPathDifficulty__9cComputerii);
 
-INCLUDE_ASM("ai/computer", func_0010C4F8);
+INCLUDE_ASM("ai/computer", setIndividualRiderDifficulty__9cComputeri18eBEDifficultyLevel);
 
 INCLUDE_ASM("ai/computer", updateRiderDifficulty__9cComputer);
 
@@ -73,13 +73,13 @@ void cComputer::initRiderDifficulty()
 }
 #endif
 
-INCLUDE_ASM("ai/computer", func_0010CAD8);
+INCLUDE_ASM("ai/computer", chooseGrabMain__9cComputerf);
 
-INCLUDE_ASM("ai/computer", func_0010CBE0);
+INCLUDE_ASM("ai/computer", chooseRandomGrab__9cComputerfb);
 
-INCLUDE_ASM("ai/computer", func_0010CD20);
+INCLUDE_ASM("ai/computer", chooseRandomTweakGrab__9cComputerfb);
 
-INCLUDE_ASM("ai/computer", func_0010CF68);
+INCLUDE_ASM("ai/computer", chooseRandomUberGrab__9cComputerf);
 
 INCLUDE_ASM("ai/computer", resetCounters__9cComputer);
 #ifdef SKIP_ASM
@@ -94,27 +94,27 @@ void cComputer::resetCounters()
 }
 #endif
 
-INCLUDE_ASM("ai/computer", func_0010D1A0);
+INCLUDE_ASM("ai/computer", checkForReset__9cComputer);
 
-INCLUDE_ASM("ai/computer", func_0010D410);
+INCLUDE_ASM("ai/computer", scorePath__9cComputerP7cAIPath);
 
-INCLUDE_ASM("ai/computer", func_0010D870);
+INCLUDE_ASM("ai/computer", calculateDifficultyScore__9cComputerbN21);
 
-INCLUDE_ASM("ai/computer", func_0010D8F8);
+INCLUDE_ASM("ai/computer", myOpponentIndex__9cComputer);
 
-INCLUDE_ASM("ai/computer", func_0010D938);
+INCLUDE_ASM("ai/computer", isFarBehind__9cComputer);
 
-INCLUDE_ASM("ai/computer", func_0010D990);
+INCLUDE_ASM("ai/computer", isFarAhead__9cComputer);
 
-INCLUDE_ASM("ai/computer", func_0010D9E8);
+INCLUDE_ASM("ai/computer", checkForAttack__9cComputeri);
 
-INCLUDE_ASM("ai/computer", func_0010DA10);
+INCLUDE_ASM("ai/computer", checkForBlock__9cComputer);
 
-INCLUDE_ASM("ai/computer", func_0010DBF0);
+INCLUDE_ASM("ai/computer", checkForPunching__9cComputerRb);
 
-INCLUDE_ASM("ai/computer", func_0010DEB0);
+INCLUDE_ASM("ai/computer", getRival__9cComputer);
 
-INCLUDE_ASM("ai/computer", func_0010DEF0);
+INCLUDE_ASM("ai/computer", setupWarp__9cComputer);
 
 INCLUDE_ASM("ai/computer", func_0010E028);
 

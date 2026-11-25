@@ -15,11 +15,11 @@ void cSnowBox::resetWind()
 
 INCLUDE_ASM("visualfx/snowfall", func_002E4F28);
 
-INCLUDE_ASM("visualfx/snowfall", func_002E4F50);
+INCLUDE_ASM("visualfx/snowfall", update__8cSnowBoxRC31tWorldPainterSnowfallParameters);
 
-INCLUDE_ASM("visualfx/snowfall", func_002E5430);
+INCLUDE_ASM("visualfx/snowfall", updateForCameraPosition__8cSnowBoxRC8t4Vector);
 
-INCLUDE_ASM("visualfx/snowfall", func_002E55D8);
+INCLUDE_ASM("visualfx/snowfall", render__8cSnowBoxR8t4Matrixfff);
 
 INCLUDE_ASM("visualfx/snowfall", __9cSnowFalli);
 

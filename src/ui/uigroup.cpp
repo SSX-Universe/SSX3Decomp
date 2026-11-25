@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ui/uimenu.h"
 
-INCLUDE_ASM("ui/uigroup", func_00398638);
+INCLUDE_ASM("ui/uigroup", setFocus__8cUIGroupb);
 
 INCLUDE_ASM("ui/uigroup", getObjectByHashName__8cUIGroupUi);
 #ifdef SKIP_ASM

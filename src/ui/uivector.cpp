@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ui/uivector.h"
 
-INCLUDE_ASM("ui/uivector", func_003A3280);
+INCLUDE_ASM("ui/uivector", __9cUIVectorP9cUIScreenP8cUIThing);
 
 INCLUDE_ASM("ui/uivector", _$_9cUIVector);
 

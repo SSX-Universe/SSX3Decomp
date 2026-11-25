@@ -14,7 +14,7 @@ cOcclusionMan::cOcclusionMan()
 
 INCLUDE_ASM("main/occlude", func_00242518);
 
-INCLUDE_ASM("main/occlude", func_00242540);
+INCLUDE_ASM("main/occlude", addVisCurtain__13cOcclusionManP17tVisCurtainRecord);
 
-INCLUDE_ASM("main/occlude", func_00242570);
+INCLUDE_ASM("main/occlude", removeVisCurtain__13cOcclusionManP17tVisCurtainRecord);
 

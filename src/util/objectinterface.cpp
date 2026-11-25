@@ -12,15 +12,15 @@ cBXNash* cObjectInterface::getNash()
 }
 #endif
 
-INCLUDE_ASM("util/objectinterface", func_002D1BF0);
+INCLUDE_ASM("util/objectinterface", addToFocusBox__16cObjectInterfaceP15tInstanceRecord);
 
-INCLUDE_ASM("util/objectinterface", func_002D1C20);
+INCLUDE_ASM("util/objectinterface", getCameraPosition__16cObjectInterfacei);
 
 INCLUDE_ASM("util/objectinterface", func_002D1C40);
 
-INCLUDE_ASM("util/objectinterface", func_002D1C58);
+INCLUDE_ASM("util/objectinterface", getCurrentCameraNum__16cObjectInterface);
 
-INCLUDE_ASM("util/objectinterface", func_002D1C70);
+INCLUDE_ASM("util/objectinterface", getUpdateTime__16cObjectInterface);
 
 INCLUDE_ASM("util/objectinterface", func_002D1C80);
 
@@ -32,9 +32,9 @@ int cObjectInterface::getAITick()
 }
 #endif
 
-INCLUDE_ASM("util/objectinterface", func_002D1CB0);
+INCLUDE_ASM("util/objectinterface", getFlagManager__16cObjectInterface);
 
-INCLUDE_ASM("util/objectinterface", func_002D1CC0);
+INCLUDE_ASM("util/objectinterface", makeDead__16cObjectInterfaceP15tInstanceRecordPC13tMakeDeadData);
 
 INCLUDE_ASM("util/objectinterface", getInstanceMan__16cObjectInterface);
 #ifdef SKIP_ASM

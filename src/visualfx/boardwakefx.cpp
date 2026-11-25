@@ -6,13 +6,13 @@ INCLUDE_ASM("visualfx/boardwakefx", func_002DCDA0);
 
 INCLUDE_ASM("visualfx/boardwakefx", reset__12cBoardWakeFX);
 
-INCLUDE_ASM("visualfx/boardwakefx", func_002DD0B8);
+INCLUDE_ASM("visualfx/boardwakefx", update__12cBoardWakeFX);
 
-INCLUDE_ASM("visualfx/boardwakefx", func_002DDAB8);
+INCLUDE_ASM("visualfx/boardwakefx", render__12cBoardWakeFX);
 
-INCLUDE_ASM("visualfx/boardwakefx", func_002DDD30);
+INCLUDE_ASM("visualfx/boardwakefx", fillCurrentSeg__12cBoardWakeFXRC8t4VectorT1f);
 
-INCLUDE_ASM("visualfx/boardwakefx", func_002DE058);
+INCLUDE_ASM("visualfx/boardwakefx", createSeg__12cBoardWakeFXPC9tSurfDataRC8t4Vector);
 
 INCLUDE_ASM("visualfx/boardwakefx", func_002DE368);
 

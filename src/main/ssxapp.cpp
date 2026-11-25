@@ -61,7 +61,7 @@ INCLUDE_ASM("main/ssxapp", cSSXApp_initLocale);
 
 INCLUDE_ASM("main/ssxapp", cSSXApp_loadexecpurge);
 
-INCLUDE_ASM("main/ssxapp", func_00228C08);
+INCLUDE_ASM("main/ssxapp", activateBEOptions__7cSSXApp);
 
 INCLUDE_ASM("main/ssxapp", initOnline);
 

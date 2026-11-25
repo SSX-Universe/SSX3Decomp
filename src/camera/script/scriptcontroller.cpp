@@ -217,9 +217,9 @@ INCLUDE_ASM("camera/script/scriptcontroller", addCamera__23cScriptCameraControll
 
 INCLUDE_ASM("camera/script/scriptcontroller", removeCamera__23cScriptCameraControllerP16cScriptObjCamera);
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00169340);
+INCLUDE_ASM("camera/script/scriptcontroller", addAlgorithm__23cScriptCameraControllerP16cCameraAlgorithmb);
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00169368);
+INCLUDE_ASM("camera/script/scriptcontroller", update__23cScriptCameraController);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00169418);
 

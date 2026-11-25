@@ -13,7 +13,7 @@ void cReplayFramePtr::initBlock(int size)
 }
 #endif
 
-INCLUDE_ASM("replay/frameptr", func_0026E950);
+INCLUDE_ASM("replay/frameptr", setBlock__15cReplayFramePtrPci);
 
 INCLUDE_ASM("replay/frameptr", purgeBlock__15cReplayFramePtr);
 #ifdef SKIP_ASM
@@ -39,11 +39,11 @@ void cReplayFramePtr::readRewind()
 }
 #endif
 
-INCLUDE_ASM("replay/frameptr", func_0026E9C0);
+INCLUDE_ASM("replay/frameptr", writeRewind__15cReplayFramePtr);
 
-INCLUDE_ASM("replay/frameptr", func_0026E9D0);
+INCLUDE_ASM("replay/frameptr", write__15cReplayFramePtrPCci);
 
-INCLUDE_ASM("replay/frameptr", func_0026EA20);
+INCLUDE_ASM("replay/frameptr", read__15cReplayFramePtrPci);
 
 INCLUDE_ASM("replay/frameptr", peekObjNodeType__15cReplayFramePtr);
 #ifdef SKIP_ASM

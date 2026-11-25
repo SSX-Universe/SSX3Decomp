@@ -20,23 +20,23 @@ cSectionMan::~cSectionMan()
 
 INCLUDE_ASM("main/sectionman", init__11cSectionMan);
 
-INCLUDE_ASM("main/sectionman", func_0022CEA8);
+INCLUDE_ASM("main/sectionman", load__11cSectionMan13eBELocationID15eSectionManMode);
 
 INCLUDE_ASM("main/sectionman", activate__11cSectionMan13eBELocationID15eSectionManMode);
 
-INCLUDE_ASM("main/sectionman", func_0022D278);
+INCLUDE_ASM("main/sectionman", isLoaded__11cSectionMan13eBELocationID);
 
 INCLUDE_ASM("main/sectionman", func_0022D390);
 
-INCLUDE_ASM("main/sectionman", func_0022D3D8);
+INCLUDE_ASM("main/sectionman", loadSection__11cSectionMan12eBESectionID);
 
-INCLUDE_ASM("main/sectionman", func_0022D478);
+INCLUDE_ASM("main/sectionman", activateSection__11cSectionMan12eBESectionID);
 
-INCLUDE_ASM("main/sectionman", func_0022D598);
+INCLUDE_ASM("main/sectionman", unloadSection__11cSectionMan12eBESectionID);
 
-INCLUDE_ASM("main/sectionman", func_0022D640);
+INCLUDE_ASM("main/sectionman", loadMode__11cSectionMan15eSectionManMode);
 
-INCLUDE_ASM("main/sectionman", func_0022D668);
+INCLUDE_ASM("main/sectionman", activateMode__11cSectionMan15eSectionManMode);
 
 INCLUDE_ASM("main/sectionman", eventbegin__11cSectionMan15eSectionManMode);
 
@@ -46,7 +46,7 @@ INCLUDE_RODATA("main/sectionman", D_0047B480);
 
 INCLUDE_ASM("main/sectionman", update__11cSectionMan);
 
-INCLUDE_ASM("main/sectionman", func_0022DE58);
+INCLUDE_ASM("main/sectionman", skyLoadComplete__11cSectionMan12eBESectionID);
 
 INCLUDE_ASM("main/sectionman", skySwap__11cSectionMan);
 
@@ -62,7 +62,7 @@ bool cSectionMan::isPreLoadModeDone()
 
 INCLUDE_ASM("main/sectionman", changeMode__11cSectionMan);
 
-INCLUDE_ASM("main/sectionman", func_0022E078);
+INCLUDE_ASM("main/sectionman", isSectionLoaded__11cSectionMan12eBESectionID);
 
 INCLUDE_ASM("main/sectionman", getWorldSectionIDFromBELocationID__11cSectionMan13eBELocationID);
 #ifdef SKIP_ASM
@@ -99,13 +99,13 @@ INCLUDE_ASM("main/sectionman", func_0022E118);
 
 INCLUDE_ASM("main/sectionman", cSectionMan_setSky);
 
-INCLUDE_ASM("main/sectionman", func_0022E228);
+INCLUDE_ASM("main/sectionman", initEventPool__11cSectionMan);
 
-INCLUDE_ASM("main/sectionman", func_0022E278);
+INCLUDE_ASM("main/sectionman", allocEvent__11cSectionMan);
 
-INCLUDE_ASM("main/sectionman", func_0022E288);
+INCLUDE_ASM("main/sectionman", freeEvent__11cSectionManP16tSectionManEvent);
 
-INCLUDE_ASM("main/sectionman", func_0022E298);
+INCLUDE_ASM("main/sectionman", addActiveEvent__11cSectionMan12eBESectionID);
 
 INCLUDE_ASM("main/sectionman", getNextActiveEvent__11cSectionManP16tSectionManEvent);
 #ifdef SKIP_ASM
@@ -119,5 +119,5 @@ tSectionManEvent* cSectionMan::getNextActiveEvent(tSectionManEvent* event)
 }
 #endif
 
-INCLUDE_ASM("main/sectionman", func_0022E360);
+INCLUDE_ASM("main/sectionman", removeActiveEvent__11cSectionManP16tSectionManEventT1);
 

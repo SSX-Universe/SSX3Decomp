@@ -5,19 +5,19 @@ INCLUDE_ASM("object/particlenode", __13cParticleNodeiP15tInstanceRecordP17tMakeP
 
 INCLUDE_ASM("object/particlenode", func_00357918);
 
-INCLUDE_ASM("object/particlenode", func_00357950);
+INCLUDE_ASM("object/particlenode", update__13cParticleNode);
 
-INCLUDE_ASM("object/particlenode", func_003579A8);
+INCLUDE_ASM("object/particlenode", writeToReplayFrame__13cParticleNodeP14cBxReplayFrame);
 
-INCLUDE_ASM("object/particlenode", func_003579C8);
+INCLUDE_ASM("object/particlenode", __17cMultiParticleMan);
 
 INCLUDE_ASM("object/particlenode", _$_17cMultiParticleMan);
 
 INCLUDE_ASM("object/particlenode", addParticle__17cMultiParticleManiP13tParticleDatai);
 
-INCLUDE_ASM("object/particlenode", func_00357AE8);
+INCLUDE_ASM("object/particlenode", addInst__17cMultiParticleManiG11tResourceID);
 
-INCLUDE_ASM("object/particlenode", func_00357B10);
+INCLUDE_ASM("object/particlenode", remInst__17cMultiParticleManiG11tResourceID);
 
 INCLUDE_ASM("object/particlenode", reset__17cMultiParticleMan);
 #ifdef SKIP_ASM
@@ -30,13 +30,13 @@ void cMultiParticleMan::reset()
 }
 #endif
 
-INCLUDE_ASM("object/particlenode", func_00357B90);
+INCLUDE_ASM("object/particlenode", unloadSection__17cMultiParticleManUi);
 
-INCLUDE_ASM("object/particlenode", func_00357BF8);
+INCLUDE_ASM("object/particlenode", update__17cMultiParticleMan);
 
-INCLUDE_ASM("object/particlenode", func_00357C50);
+INCLUDE_ASM("object/particlenode", render__17cMultiParticleMan);
 
-INCLUDE_ASM("object/particlenode", func_00357CA8);
+INCLUDE_ASM("object/particlenode", writeToReplayFrame__17cMultiParticleManP14cBxReplayFrame);
 
 INCLUDE_ASM("object/particlenode", readFromReplayFrame__17cMultiParticleManP14cBxReplayFrame);
 
@@ -48,15 +48,15 @@ INCLUDE_ASM("object/particlenode", _$_14cMultiParticle);
 
 INCLUDE_ASM("object/particlenode", setupMultiParticle__14cMultiParticle);
 
-INCLUDE_ASM("object/particlenode", func_00358120);
+INCLUDE_ASM("object/particlenode", update__14cMultiParticle);
 
-INCLUDE_ASM("object/particlenode", func_00358140);
+INCLUDE_ASM("object/particlenode", unloadSection__14cMultiParticleUi);
 
-INCLUDE_ASM("object/particlenode", func_003581B8);
+INCLUDE_ASM("object/particlenode", addInst__14cMultiParticleG11tResourceID);
 
-INCLUDE_ASM("object/particlenode", func_003581F0);
+INCLUDE_ASM("object/particlenode", remInst__14cMultiParticleG11tResourceID);
 
-INCLUDE_ASM("object/particlenode", func_00358260);
+INCLUDE_ASM("object/particlenode", render__14cMultiParticle);
 
-INCLUDE_ASM("object/particlenode", func_00358380);
+INCLUDE_ASM("object/particlenode", writeToReplayFrame__14cMultiParticleP14cBxReplayFrame);
 

@@ -20,7 +20,7 @@ INCLUDE_ASM("bx/bxstring", allocBuffer__9cBXStringi);
 
 INCLUDE_ASM("bx/bxstring", release__9cBXString);
 
-INCLUDE_ASM("bx/bxstring", func_00318120);
+INCLUDE_ASM("bx/bxstring", copyBeforeWrite__9cBXString);
 
 INCLUDE_ASM("bx/bxstring", allocBeforeWrite__9cBXStringi);
 #ifdef SKIP_ASM
@@ -34,7 +34,7 @@ void cBXString::allocBeforeWrite(int length)
 }
 #endif
 
-INCLUDE_ASM("bx/bxstring", func_003181E8);
+INCLUDE_ASM("bx/bxstring", allocCopy__C9cBXStringR9cBXStringiii);
 
 INCLUDE_ASM("bx/bxstring", _$_9cBXString);
 
@@ -55,7 +55,7 @@ const cBXString& cBXString::operator=(const char* str)
 }
 #endif
 
-INCLUDE_ASM("bx/bxstring", func_00318540);
+INCLUDE_ASM("bx/bxstring", concatCopy__9cBXStringiPCciT2);
 
 INCLUDE_ASM("bx/bxstring", func_003185C8);
 
@@ -142,7 +142,7 @@ INCLUDE_ASM("bx/bxstring", cBXString_FindFirstOf);
 
 INCLUDE_ASM("bx/bxstring", func_00318CE8);
 
-INCLUDE_ASM("bx/bxstring", func_00318D28);
+INCLUDE_ASM("bx/bxstring", makeUpper__9cBXString);
 
 INCLUDE_ASM("bx/bxstring", func_00318D90);
 
@@ -158,7 +158,7 @@ INCLUDE_ASM("bx/bxstring", func_00318F58);
 
 INCLUDE_ASM("bx/bxstring", func_00318F90);
 
-INCLUDE_ASM("bx/bxstring", func_00319028);
+INCLUDE_ASM("bx/bxstring", right__C9cBXStringi);
 
 INCLUDE_ASM("bx/bxstring", cBXString_cBXString5);
 

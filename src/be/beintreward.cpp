@@ -1,34 +1,34 @@
 #include "common.h"
 
-INCLUDE_ASM("be/beintreward", func_00157390);
+INCLUDE_ASM("be/beintreward", countOwnedRewards__C18cBERewardInterfaceiPCc);
 
-INCLUDE_ASM("be/beintreward", func_001573F0);
+INCLUDE_ASM("be/beintreward", markRewardOwned__C18cBERewardInterfaceiPc);
 
 INCLUDE_ASM("be/beintreward", func_00157430);
 
 INCLUDE_ASM("be/beintreward", func_00157468);
 
-INCLUDE_ASM("be/beintreward", func_00157518);
+INCLUDE_ASM("be/beintreward", getNumOwnedRewards__C18cBERewardInterfaceiii);
 
-INCLUDE_ASM("be/beintreward", func_001575C0);
+INCLUDE_ASM("be/beintreward", getNumOwnedPosters__C18cBERewardInterfaceii);
 
-INCLUDE_ASM("be/beintreward", func_00157620);
+INCLUDE_ASM("be/beintreward", getNumOwnedTradingCards__C18cBERewardInterfaceii);
 
-INCLUDE_ASM("be/beintreward", func_00157680);
+INCLUDE_ASM("be/beintreward", getNumOwnedConceptArts__C18cBERewardInterfaceii);
 
-INCLUDE_ASM("be/beintreward", func_001576E0);
+INCLUDE_ASM("be/beintreward", getNumOwnedToys__C18cBERewardInterfaceii);
 
-INCLUDE_ASM("be/beintreward", func_00157740);
+INCLUDE_ASM("be/beintreward", getNumOwnedVideos__C18cBERewardInterfaceii);
 
-INCLUDE_ASM("be/beintreward", func_001577A0);
+INCLUDE_ASM("be/beintreward", getNumOwnedCheatChars__C18cBERewardInterfaceii);
 
-INCLUDE_ASM("be/beintreward", func_001577E0);
+INCLUDE_ASM("be/beintreward", isMountainConquered__C18cBERewardInterfaceii);
 
-INCLUDE_ASM("be/beintreward", func_001578A0);
+INCLUDE_ASM("be/beintreward", isMountainCompleted__C18cBERewardInterfaceii);
 
-INCLUDE_ASM("be/beintreward", func_00157920);
+INCLUDE_ASM("be/beintreward", isPeakConquered__C18cBERewardInterfaceiii);
 
-INCLUDE_ASM("be/beintreward", func_00157A78);
+INCLUDE_ASM("be/beintreward", isPeakCompleted__C18cBERewardInterfaceiii);
 
 INCLUDE_ASM("be/beintreward", func_00157B08);
 
@@ -52,13 +52,13 @@ INCLUDE_ASM("be/beintreward", func_00157EE0);
 
 INCLUDE_ASM("be/beintreward", func_00157F20);
 
-INCLUDE_ASM("be/beintreward", func_00157FD0);
+INCLUDE_ASM("be/beintreward", buyPoster__C18cBERewardInterfaceiiib);
 
-INCLUDE_ASM("be/beintreward", func_001580F8);
+INCLUDE_ASM("be/beintreward", buyTradingCard__C18cBERewardInterfaceiiib);
 
-INCLUDE_ASM("be/beintreward", func_00158220);
+INCLUDE_ASM("be/beintreward", buyConceptArt__C18cBERewardInterfaceiiib);
 
-INCLUDE_ASM("be/beintreward", func_00158348);
+INCLUDE_ASM("be/beintreward", buyToy__C18cBERewardInterfaceiiib);
 
 INCLUDE_ASM("be/beintreward", func_00158470);
 

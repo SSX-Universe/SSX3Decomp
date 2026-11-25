@@ -32,7 +32,7 @@ INCLUDE_ASM("intersect/intersect", func_00335D78);
 
 INCLUDE_ASM("intersect/intersect", func_00336850);
 
-INCLUDE_ASM("intersect/intersect", func_003369D8);
+INCLUDE_ASM("intersect/intersect", getGroundHeight__7cBXNashRC8t4VectorR8t4VectorT2);
 
 INCLUDE_ASM("intersect/intersect", func_00336D40);
 

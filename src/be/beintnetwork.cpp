@@ -15,9 +15,9 @@ cBENetworkInterface* cBENetworkInterface::getThis()
 }
 #endif
 
-INCLUDE_ASM("be/beintnetwork", func_0014E130);
+INCLUDE_ASM("be/beintnetwork", submit__19cBENetworkInterface);
 
-INCLUDE_ASM("be/beintnetwork", func_0014E1F8);
+INCLUDE_ASM("be/beintnetwork", discard__19cBENetworkInterface);
 
 INCLUDE_ASM("be/beintnetwork", getSyncDataSize__C19cBENetworkInterface);
 #ifdef SKIP_ASM
@@ -27,13 +27,13 @@ int cBENetworkInterface::getSyncDataSize() const
 }
 #endif
 
-INCLUDE_ASM("be/beintnetwork", func_0014E2C8);
+INCLUDE_ASM("be/beintnetwork", getSyncData__C19cBENetworkInterfaceiPv);
 
-INCLUDE_ASM("be/beintnetwork", func_0014E5C8);
+INCLUDE_ASM("be/beintnetwork", setSyncData__19cBENetworkInterfaceiPv);
 
-INCLUDE_ASM("be/beintnetwork", func_0014E9C0);
+INCLUDE_ASM("be/beintnetwork", copyProfile__19cBENetworkInterfaceii);
 
-INCLUDE_ASM("be/beintnetwork", func_0014E9F8);
+INCLUDE_ASM("be/beintnetwork", preInitBE__19cBENetworkInterface);
 
 INCLUDE_ASM("be/beintnetwork", postInitBE__19cBENetworkInterface);
 

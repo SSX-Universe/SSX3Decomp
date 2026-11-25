@@ -30,9 +30,9 @@ void cWScriptMan::purgeGlobalTables()
 
 INCLUDE_ASM("wscript/wscriptman", rebuildGlobalTables__11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_00308B58);
+INCLUDE_ASM("wscript/wscriptman", loadSection__11cWScriptManUi);
 
-INCLUDE_ASM("wscript/wscriptman", func_00308B78);
+INCLUDE_ASM("wscript/wscriptman", allocateGlobalTable__11cWScriptManUi);
 
 INCLUDE_ASM("wscript/wscriptman", activeSection__11cWScriptManUi);
 #ifdef SKIP_ASM
@@ -50,7 +50,7 @@ void cWScriptMan::activeSection(unsigned int sectionId)
 
 INCLUDE_ASM("wscript/wscriptman", setupMissions__11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_00308DB8);
+INCLUDE_ASM("wscript/wscriptman", updateWorld__11cWScriptMan);
 
 INCLUDE_ASM("wscript/wscriptman", purgeMissions__11cWScriptMan);
 #ifdef SKIP_ASM
@@ -89,9 +89,9 @@ void cWScriptMan::unloadSection(unsigned int sectionId)
 
 INCLUDE_ASM("wscript/wscriptman", initMissions__11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_00309118);
+INCLUDE_ASM("wscript/wscriptman", processLocalMissionCmd__11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_00309270);
+INCLUDE_ASM("wscript/wscriptman", update__11cWScriptMan);
 
 INCLUDE_ASM("wscript/wscriptman", addProcess__11cWScriptManUiPC19tWScriptProcessDatab);
 
@@ -101,27 +101,27 @@ INCLUDE_ASM("wscript/wscriptman", func_00309618);
 
 INCLUDE_ASM("wscript/wscriptman", func_003096F0);
 
-INCLUDE_ASM("wscript/wscriptman", func_00309750);
+INCLUDE_ASM("wscript/wscriptman", startProcess__11cWScriptManP15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptman", func_00309798);
+INCLUDE_ASM("wscript/wscriptman", stopProcess__11cWScriptManP15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptman", func_003097E0);
+INCLUDE_ASM("wscript/wscriptman", eventCollide__11cWScriptManG11tResourceID);
 
-INCLUDE_ASM("wscript/wscriptman", func_00309848);
+INCLUDE_ASM("wscript/wscriptman", eventJump__11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_003098B0);
+INCLUDE_ASM("wscript/wscriptman", eventLand__11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_00309918);
+INCLUDE_ASM("wscript/wscriptman", eventTrick__11cWScriptManPC13tTrickNameDef);
 
-INCLUDE_ASM("wscript/wscriptman", func_00309990);
+INCLUDE_ASM("wscript/wscriptman", eventWipeout__11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_003099F8);
+INCLUDE_ASM("wscript/wscriptman", eventReset__11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_00309A60);
+INCLUDE_ASM("wscript/wscriptman", processStart__11cWScriptManP15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptman", func_00309AA0);
+INCLUDE_ASM("wscript/wscriptman", processEnd__11cWScriptManP15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptman", func_00309B00);
+INCLUDE_ASM("wscript/wscriptman", processPass__11cWScriptManP15cWScriptProcess);
 
 INCLUDE_ASM("wscript/wscriptman", getScriptCode__C11cWScriptManG11tResourceID);
 #ifdef SKIP_ASM
@@ -135,7 +135,7 @@ const char* cWScriptMan::getScriptCode(tResourceID scriptId) const
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_00309BA8);
+INCLUDE_ASM("wscript/wscriptman", getHeightCurr__11cWScriptMan);
 
 INCLUDE_ASM("wscript/wscriptman", func_00309C88);
 
@@ -147,49 +147,49 @@ INCLUDE_ASM("wscript/wscriptman", runFunc__11cWScriptManUiUi);
 
 INCLUDE_ASM("wscript/wscriptman", runGlobalScripts__11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A060);
+INCLUDE_ASM("wscript/wscriptman", doOnCollideScript__11cWScriptManPC12tCollideInfoPC14tIntersectInfoP6cBeing);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A270);
+INCLUDE_ASM("wscript/wscriptman", hasOnFocusScript__C11cWScriptManP15tInstanceRecord);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A298);
+INCLUDE_ASM("wscript/wscriptman", doOnFocusScript__11cWScriptManP15tInstanceRecord);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A2E8);
+INCLUDE_ASM("wscript/wscriptman", hasOnLoseFocusScript__C11cWScriptManP15tInstanceRecord);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A310);
+INCLUDE_ASM("wscript/wscriptman", isFocusInstance__C11cWScriptManP15tInstanceRecord);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A3A0);
+INCLUDE_ASM("wscript/wscriptman", upFocusScript__11cWScriptManP15tInstanceRecord);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A460);
+INCLUDE_ASM("wscript/wscriptman", downFocusScript__11cWScriptManP15tInstanceRecord);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A548);
+INCLUDE_ASM("wscript/wscriptman", doOnLoseFocusScript__11cWScriptManP15tInstanceRecord);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A598);
+INCLUDE_ASM("wscript/wscriptman", hasOnExpireScript__C11cWScriptManP15tInstanceRecord);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A5C0);
+INCLUDE_ASM("wscript/wscriptman", doOnExpireScript__11cWScriptManP15tInstanceRecord);
 
 INCLUDE_ASM("wscript/wscriptman", func_0030A610);
 
 INCLUDE_ASM("wscript/wscriptman", func_0030A660);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A688);
+INCLUDE_ASM("wscript/wscriptman", doOnFrameUpdateScript__11cWScriptManP15tInstanceRecord);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A6D8);
+INCLUDE_ASM("wscript/wscriptman", gotoTask__11cWScriptManUi);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A700);
+INCLUDE_ASM("wscript/wscriptman", advanceToTask__11cWScriptManUi);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A728);
+INCLUDE_ASM("wscript/wscriptman", doProcessCmd__11cWScriptManUii);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030A868);
+INCLUDE_ASM("wscript/wscriptman", doMissionCmd__11cWScriptManUiii);
 
 INCLUDE_ASM("wscript/wscriptman", func_0030AC98);
 
 INCLUDE_ASM("wscript/wscriptman", func_0030ADA8);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030AEB8);
+INCLUDE_ASM("wscript/wscriptman", getCurrentMission__11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030AF08);
+INCLUDE_ASM("wscript/wscriptman", getCurrentTrick__C11cWScriptManii);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B058);
+INCLUDE_ASM("wscript/wscriptman", __12cProcessList);
 
 INCLUDE_ASM("wscript/wscriptman", _$_12cProcessList);
 #ifdef SKIP_ASM
@@ -365,51 +365,51 @@ INCLUDE_ASM("wscript/wscriptman", func_0030B458);
 
 INCLUDE_ASM("wscript/wscriptman", func_0030B4B8__Fv);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B4C0);
+INCLUDE_ASM("wscript/wscriptman", updateMissionPoints__11cWScriptManii);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B4D8);
+INCLUDE_ASM("wscript/wscriptman", updateMissionCount__11cWScriptManii);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B4F0);
+INCLUDE_ASM("wscript/wscriptman", updateMissionTicks__11cWScriptManii);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B508);
+INCLUDE_ASM("wscript/wscriptman", updateMissionHeight__11cWScriptManiP15tInstanceRecord);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B520);
+INCLUDE_ASM("wscript/wscriptman", updateMissionTrick__11cWScriptManRC13tTrickNameDef);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B540);
+INCLUDE_ASM("wscript/wscriptman", startLocalMission__11cWScriptMan);
 
 INCLUDE_ASM("wscript/wscriptman", func_0030B590);
 
 INCLUDE_ASM("wscript/wscriptman", func_0030B608);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B658);
+INCLUDE_ASM("wscript/wscriptman", cancelLocalMission__11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B6F8);
+INCLUDE_ASM("wscript/wscriptman", restartLocalMission__11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B758);
+INCLUDE_ASM("wscript/wscriptman", quitLocalMission__11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B7F8);
+INCLUDE_ASM("wscript/wscriptman", failActiveLocalMission__11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B898);
+INCLUDE_ASM("wscript/wscriptman", isProcessActive__C11cWScriptManP15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B8C0);
+INCLUDE_ASM("wscript/wscriptman", isLocalMissionActive__C11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B928);
+INCLUDE_ASM("wscript/wscriptman", collectPool__11cWScriptManUii);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030B9A0);
+INCLUDE_ASM("wscript/wscriptman", collect__11cWScriptManiUiG11tResourceID);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030BA80);
+INCLUDE_ASM("wscript/wscriptman", collectCount__11cWScriptManUi);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030BAC8);
+INCLUDE_ASM("wscript/wscriptman", collectInst__11cWScriptManUiP11tResourceIDi);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030BB10);
+INCLUDE_ASM("wscript/wscriptman", writeToReplayFrame__11cWScriptManP15cReplayFramePtr);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030BC80);
+INCLUDE_ASM("wscript/wscriptman", writeReplayProcessList__11cWScriptManRC12cProcessListP15cReplayFramePtr);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030BD20);
+INCLUDE_ASM("wscript/wscriptman", readFromReplayFrame__11cWScriptManP15cReplayFramePtr);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030BEE8);
+INCLUDE_ASM("wscript/wscriptman", readReplayProcessList__11cWScriptManR12cProcessListP15cReplayFramePtr);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030BFC0);
+INCLUDE_ASM("wscript/wscriptman", checkGate__11cWScriptManG11tResourceIDN21);
 
 INCLUDE_ASM("wscript/wscriptman", init__12cCollectPool);
 #ifdef SKIP_ASM
@@ -425,15 +425,15 @@ void cCollectPool::init()
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030C3E0);
+INCLUDE_ASM("wscript/wscriptman", collect__12cCollectPoolG11tResourceID);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030C468);
+INCLUDE_ASM("wscript/wscriptman", collectCount__12cCollectPool);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030C4A8);
+INCLUDE_ASM("wscript/wscriptman", collectInst__12cCollectPoolP11tResourceIDi);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030C6C8);
+INCLUDE_ASM("wscript/wscriptman", writeToReplayFrame__12cCollectPoolP15cReplayFramePtr);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030C700);
+INCLUDE_ASM("wscript/wscriptman", readFromReplayFrame__12cCollectPoolP15cReplayFramePtr);
 
 INCLUDE_ASM("wscript/wscriptman", __17tMissionMenuQueue);
 #ifdef SKIP_ASM
@@ -453,7 +453,7 @@ void tMissionMenuQueue::init()
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", func_0030C790);
+INCLUDE_ASM("wscript/wscriptman", empty__17tMissionMenuQueue);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030C7C0);
+INCLUDE_ASM("wscript/wscriptman", addEntry__17tMissionMenuQueueUiii);
 

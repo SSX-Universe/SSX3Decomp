@@ -97,7 +97,7 @@ void cBXScriptEngine::StopScriptAll()
 }
 #endif
 
-INCLUDE_ASM("scripter/bxscriptengine", func_002823F0);
+INCLUDE_ASM("scripter/bxscriptengine", ReleaseRequestAll__15cBXScriptEngine);
 
 INCLUDE_ASM("scripter/bxscriptengine", ForcePlayUpdate__15cBXScriptEnginei);
 #ifdef SKIP_ASM
@@ -140,7 +140,7 @@ void cBXScriptEngine::PauseScript(int requestHandle)
 }
 #endif
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282720);
+INCLUDE_ASM("scripter/bxscriptengine", ResumeScript__15cBXScriptEnginei);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282790);
 
@@ -177,19 +177,19 @@ int cBXScriptEngine::GetRequestScriptIndex(int requestHandle)
 
 INCLUDE_ASM("scripter/bxscriptengine", IsRequestPlaybackEnding__15cBXScriptEnginei);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_002828B8);
+INCLUDE_ASM("scripter/bxscriptengine", ResetInstVars__15cBXScriptEngine);
 
 INCLUDE_ASM("scripter/bxscriptengine", UpdatePendingRequestState__15cBXScriptEngineP18tScriptRequestInfo);
 
 INCLUDE_ASM("scripter/bxscriptengine", OnInSeqPlay__15cBXScriptEngineP17cScriptPlayerMain);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282A18);
+INCLUDE_ASM("scripter/bxscriptengine", OnInSeqStop__15cBXScriptEngineP17cScriptPlayerMain);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282A80);
+INCLUDE_ASM("scripter/bxscriptengine", OnInSeqRequestEntityCommInterface__15cBXScriptEngineP19cScriptPlayerEntityi);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282B40);
+INCLUDE_ASM("scripter/bxscriptengine", OnInSeqRemoteScriptPlayerReady__15cBXScriptEngineP17cScriptPlayerMain);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282B88);
+INCLUDE_ASM("scripter/bxscriptengine", OnInSeqRemoteScriptPlayerDiscard__15cBXScriptEngineP17cScriptPlayerMain);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282BB0);
 
@@ -216,11 +216,11 @@ cScriptPlayerMain* cBXScriptEngine::GetRequestPlayerByReqHandle(int requestHandl
 }
 #endif
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282C18);
+INCLUDE_ASM("scripter/bxscriptengine", GetRequestPlayerByPlayerID__15cBXScriptEnginei);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282C38);
+INCLUDE_ASM("scripter/bxscriptengine", CreateNewRequest__15cBXScriptEngine18eScriptRequestType);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282C88);
+INCLUDE_ASM("scripter/bxscriptengine", ResetRequest__15cBXScriptEngineP18tScriptRequestInfo);
 
 INCLUDE_ASM("scripter/bxscriptengine", GetRequest__15cBXScriptEnginei);
 #ifdef SKIP_ASM

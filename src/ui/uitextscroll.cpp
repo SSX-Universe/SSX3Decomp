@@ -8,11 +8,11 @@ INCLUDE_ASM("ui/uitextscroll", cUITextScroll_addUnicodeString);
 
 INCLUDE_ASM("ui/uitextscroll", func_003A1C80);
 
-INCLUDE_ASM("ui/uitextscroll", func_003A1CF0);
+INCLUDE_ASM("ui/uitextscroll", setUnicodeStringWrap__13cUITextScrollPCUs);
 
-INCLUDE_ASM("ui/uitextscroll", func_003A1D30);
+INCLUDE_ASM("ui/uitextscroll", addUnicodeStringWrap__13cUITextScrollPCUs);
 
-INCLUDE_ASM("ui/uitextscroll", func_003A1F18);
+INCLUDE_ASM("ui/uitextscroll", addUnicodeStringByID__13cUITextScrollUi);
 
 INCLUDE_ASM("ui/uitextscroll", func_003A1F90);
 

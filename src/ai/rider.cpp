@@ -6,27 +6,27 @@
 #include "main/ssxapp.h"
 #include "ai/rider.h"
 
-INCLUDE_ASM("ai/rider", func_0011A0C0);
+INCLUDE_ASM("ai/rider", evDangerLevelChange__12cRiderMetrixi);
 
 INCLUDE_ASM("ai/rider", func_0011A0D0);
 
-INCLUDE_ASM("ai/rider", func_0011A0E0);
+INCLUDE_ASM("ai/rider", evMissionStart__12cRiderMetrix);
 
-INCLUDE_ASM("ai/rider", func_0011A110);
+INCLUDE_ASM("ai/rider", evMissionSuccess__12cRiderMetrixii);
 
-INCLUDE_ASM("ai/rider", func_0011A168);
+INCLUDE_ASM("ai/rider", earnName__12cRiderMetrixbT1ii);
 
-INCLUDE_ASM("ai/rider", func_0011A228);
+INCLUDE_ASM("ai/rider", earnNameAndPoints__12cRiderMetrixbT1iiT1);
 
-INCLUDE_ASM("ai/rider", func_0011A7A8);
+INCLUDE_ASM("ai/rider", losePoints__12cRiderMetrix);
 
-INCLUDE_ASM("ai/rider", func_0011A8C8);
+INCLUDE_ASM("ai/rider", buildTrickName__12cRiderMetrixR13tTrickNameDefbT2ii);
 
-INCLUDE_ASM("ai/rider", func_0011B1A8);
+INCLUDE_ASM("ai/rider", checkForMonsterTrick__12cRiderMetrixR13tTrickNameDef);
 
 INCLUDE_ASM("ai/rider", func_0011B2C0);
 
-INCLUDE_ASM("ai/rider", func_0011B3F8);
+INCLUDE_ASM("ai/rider", updateTerminalVelocity__6cRider);
 
 INCLUDE_ASM("ai/rider", func_0011B678);
 
@@ -51,9 +51,9 @@ INCLUDE_ASM("ai/rider", func_0011BD60);
 
 INCLUDE_ASM("ai/rider", func_0011BE88);
 
-INCLUDE_ASM("ai/rider", func_0011C0E0);
+INCLUDE_ASM("ai/rider", isSafeToDelete__6cRider);
 
-INCLUDE_ASM("ai/rider", func_0011C138);
+INCLUDE_ASM("ai/rider", parsePartsFromBuf__6cRiderPv);
 
 INCLUDE_ASM("ai/rider", cRider_initOnce);
 
@@ -73,39 +73,39 @@ bool cRider::isLoaded()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_0011D660);
+INCLUDE_ASM("ai/rider", putAt__6cRiderRC8t4VectorT1f9tAIAnimID);
 
 INCLUDE_ASM("ai/rider", func_0011DD98);
 
-INCLUDE_ASM("ai/rider", func_0011DE60);
+INCLUDE_ASM("ai/rider", putAtStartpoint__6cRideri14tPathStartType);
 
-INCLUDE_ASM("ai/rider", func_0011DF18);
+INCLUDE_ASM("ai/rider", cleanupAfterPutAt__6cRiderb);
 
-INCLUDE_ASM("ai/rider", func_0011DFE0);
+INCLUDE_ASM("ai/rider", rotateOrientation__6cRiderRC8t4Vectorf);
 
 INCLUDE_ASM("ai/rider", cRider_updateOrientationImplicit);
 
-INCLUDE_ASM("ai/rider", func_0011E150);
+INCLUDE_ASM("ai/rider", updateBoundBox__6cRiderP8t4Vector);
 
-INCLUDE_ASM("ai/rider", func_0011EB60);
+INCLUDE_ASM("ai/rider", updateAnimation__6cRiderf);
 
-INCLUDE_ASM("ai/rider", func_0011EB98);
+INCLUDE_ASM("ai/rider", updateSkeleton__6cRider);
 
-INCLUDE_ASM("ai/rider", func_0011F3D8);
+INCLUDE_ASM("ai/rider", doLegIK__6cRiderRQ26cRider8tLegInfoRC5tPosef);
 
 INCLUDE_ASM("ai/rider", cRider_doLeanPoseAdjust);
 
-INCLUDE_ASM("ai/rider", func_0011FE78);
+INCLUDE_ASM("ai/rider", setMotionState__6cRider12eMotionState);
 
-INCLUDE_ASM("ai/rider", func_0011FE98);
+INCLUDE_ASM("ai/rider", getMotionState__C6cRider);
 
 INCLUDE_ASM("ai/rider", func_0011FEA8);
 
-INCLUDE_ASM("ai/rider", func_0011FEC8);
+INCLUDE_ASM("ai/rider", setControlState__6cRider13eControlState);
 
-INCLUDE_ASM("ai/rider", func_0011FEE8);
+INCLUDE_ASM("ai/rider", getControlState__C6cRider);
 
-INCLUDE_ASM("ai/rider", func_0011FEF8);
+INCLUDE_ASM("ai/rider", getControlStateName__C6cRider);
 
 INCLUDE_ASM("ai/rider", func_0011FF18);
 
@@ -121,19 +121,19 @@ INCLUDE_ASM("ai/rider", func_0011FF70);
 
 INCLUDE_ASM("ai/rider", cRider_getMass);
 
-INCLUDE_ASM("ai/rider", func_00120038);
+INCLUDE_ASM("ai/rider", getGrabAnimSpeedScale__C6cRider);
 
-INCLUDE_ASM("ai/rider", func_00120090);
+INCLUDE_ASM("ai/rider", updateTimeWarp__6cRiderf);
 
-INCLUDE_ASM("ai/rider", func_001200D0);
+INCLUDE_ASM("ai/rider", updateBoost__6cRider);
 
 INCLUDE_ASM("ai/rider", func_00120378);
 
-INCLUDE_ASM("ai/rider", func_00120D58);
+INCLUDE_ASM("ai/rider", initBoost__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00120D90);
+INCLUDE_ASM("ai/rider", updateLegIK__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00120E30);
+INCLUDE_ASM("ai/rider", updateFocus__6cRider);
 
 INCLUDE_ASM("ai/rider", updateOverlapList__6cRider);
 #ifdef SKIP_ASM
@@ -144,37 +144,37 @@ void cRider::updateOverlapList()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_00120E88);
+INCLUDE_ASM("ai/rider", updateSplitMiscFX__6cRider);
 
 INCLUDE_ASM("ai/rider", func_00120EB8);
 
-INCLUDE_ASM("ai/rider", func_00120ED8);
+INCLUDE_ASM("ai/rider", updateSplitPaused__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00120F20);
+INCLUDE_ASM("ai/rider", updateSplit1__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00121068);
+INCLUDE_ASM("ai/rider", updateSplit2__6cRider);
 
-INCLUDE_ASM("ai/rider", func_001210B0);
+INCLUDE_ASM("ai/rider", updateSplit3__6cRider);
 
-INCLUDE_ASM("ai/rider", func_001211F8);
+INCLUDE_ASM("ai/rider", updateSplit4__6cRider);
 
-INCLUDE_ASM("ai/rider", func_001216E0);
+INCLUDE_ASM("ai/rider", updateSplit5__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00121700);
+INCLUDE_ASM("ai/rider", updateSplit6__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00121728);
+INCLUDE_ASM("ai/rider", updateSplit7__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00121750);
+INCLUDE_ASM("ai/rider", updateSplit8__6cRider);
 
-INCLUDE_ASM("ai/rider", func_001217F8);
+INCLUDE_ASM("ai/rider", updateSplit9__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00121818);
+INCLUDE_ASM("ai/rider", updateSplit10__6cRider);
 
-INCLUDE_ASM("ai/rider", func_001218D0);
+INCLUDE_ASM("ai/rider", updateSplit11__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00121950);
+INCLUDE_ASM("ai/rider", updateSplit12__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00121AA0);
+INCLUDE_ASM("ai/rider", alignRiderAxis__6cRiderRC8t4VectorT1ff);
 
 INCLUDE_ASM("ai/rider", func_00121F30);
 
@@ -190,85 +190,85 @@ void cRider::updateActiveLights()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_001220D8);
+INCLUDE_ASM("ai/rider", SetRiderLights__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00122278);
+INCLUDE_ASM("ai/rider", renderClip__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00122448);
+INCLUDE_ASM("ai/rider", renderBody__6cRider);
 
-INCLUDE_ASM("ai/rider", func_001225C0);
+INCLUDE_ASM("ai/rider", renderLights__6cRider);
 
-INCLUDE_ASM("ai/rider", func_001225F0);
+INCLUDE_ASM("ai/rider", renderShadow__6cRider);
 
 INCLUDE_ASM("ai/rider", func_00122618);
 
 INCLUDE_ASM("ai/rider", func_00122638);
 
-INCLUDE_ASM("ai/rider", func_00122658);
+INCLUDE_ASM("ai/rider", flushActiveLights__6cRider);
 
 INCLUDE_ASM("ai/rider", func_00122680);
 
-INCLUDE_ASM("ai/rider", func_00122898);
+INCLUDE_ASM("ai/rider", RenderShadow__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00122C28);
+INCLUDE_ASM("ai/rider", getEventStartPos__6cRider);
 
 INCLUDE_ASM("ai/rider", func_00122C88);
 
-INCLUDE_ASM("ai/rider", func_00122C98);
+INCLUDE_ASM("ai/rider", isInVertZone__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00122CD0);
+INCLUDE_ASM("ai/rider", isVertZoneApplicable__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00122CF0);
+INCLUDE_ASM("ai/rider", updateDangerLevel__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00122D78);
+INCLUDE_ASM("ai/rider", estimateFinishTick__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00122E50);
+INCLUDE_ASM("ai/rider", estimateFinishScore__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00122EE8);
+INCLUDE_ASM("ai/rider", getMissionInt__C6cRider13eMissionQuery);
 
-INCLUDE_ASM("ai/rider", func_00123128);
+INCLUDE_ASM("ai/rider", getIdentity__C6cRider);
 
 INCLUDE_ASM("ai/rider", func_00123168);
 
-INCLUDE_ASM("ai/rider", func_001231A8);
+INCLUDE_ASM("ai/rider", isGroundNormalValid__C6cRider);
 
-INCLUDE_ASM("ai/rider", func_00123210);
+INCLUDE_ASM("ai/rider", transport__6cRiderRC8t4Matrix);
 
-INCLUDE_ASM("ai/rider", func_001234D0);
+INCLUDE_ASM("ai/rider", initForMission__6cRiderRC8t4Matrix);
 
-INCLUDE_ASM("ai/rider", func_001235F8);
+INCLUDE_ASM("ai/rider", resetForMission__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00123640);
+INCLUDE_ASM("ai/rider", OnStartObjectUse__6cRideri);
 
-INCLUDE_ASM("ai/rider", func_00123B48);
+INCLUDE_ASM("ai/rider", OnEndObjectUse__6cRideri);
 
-INCLUDE_ASM("ai/rider", func_00123DA8);
+INCLUDE_ASM("ai/rider", OnInSeqUpdate__6cRiderP19cScriptPlayerEntityiffi);
 
-INCLUDE_ASM("ai/rider", func_00123E30);
+INCLUDE_ASM("ai/rider", OnInSeqKeyEvent__6cRiderP19cScriptPlayerEntityifi);
 
-INCLUDE_ASM("ai/rider", func_00123F38);
+INCLUDE_ASM("ai/rider", GetNISEndPosition__6cRider);
 
-INCLUDE_ASM("ai/rider", func_001241C0);
+INCLUDE_ASM("ai/rider", EulerToQuat__6cRiderR11tQuaternionfff);
 
-INCLUDE_ASM("ai/rider", func_001242B0);
+INCLUDE_ASM("ai/rider", SetNISGroundVectors__6cRiderP8t4Vector);
 
-INCLUDE_ASM("ai/rider", func_00124788);
+INCLUDE_ASM("ai/rider", DoInSeqAnimUpdate__6cRiderP14tSSXFrameActorffi);
 
-INCLUDE_ASM("ai/rider", func_00125038);
+INCLUDE_ASM("ai/rider", cancelRiderTransitions__6cRider);
 
-INCLUDE_ASM("ai/rider", func_001250A8);
+INCLUDE_ASM("ai/rider", applyBoost__6cRiderRC8t4Vector);
 
-INCLUDE_ASM("ai/rider", func_00125108);
+INCLUDE_ASM("ai/rider", doFinishEvent__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00125228);
+INCLUDE_ASM("ai/rider", updateFinishTest__6cRider);
 
 INCLUDE_ASM("ai/rider", cRider_quitEvent);
 
-INCLUDE_ASM("ai/rider", func_00125448);
+INCLUDE_ASM("ai/rider", DoInSeqSoundUpdate__6cRiderP14tSSXFrameActorffi);
 
-INCLUDE_ASM("ai/rider", func_00125958);
+INCLUDE_ASM("ai/rider", setUbersAllowed__6cRideri);
 
-INCLUDE_ASM("ai/rider", func_00125970);
+INCLUDE_ASM("ai/rider", updateWind__6cRider);
 
 INCLUDE_ASM("ai/rider", func_00125AD0__Fv);
 #ifdef SKIP_ASM

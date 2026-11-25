@@ -5,21 +5,21 @@ INCLUDE_ASM("bx/dlmall", func_0031E1D8);
 
 INCLUDE_ASM("bx/dlmall", func_0031E260);
 
-INCLUDE_ASM("bx/dlmall", func_0031E2D8);
+INCLUDE_ASM("bx/dlmall", sYSMALLOc__14cDynamicMemManUiP12malloc_state);
 
-INCLUDE_ASM("bx/dlmall", func_0031E6D8);
+INCLUDE_ASM("bx/dlmall", sYSTRIm__14cDynamicMemManUiP12malloc_state);
 
-INCLUDE_ASM("bx/dlmall", func_0031E818);
+INCLUDE_ASM("bx/dlmall", dlmalloc__14cDynamicMemManUi);
 
 INCLUDE_ASM("bx/dlmall", dlfree__14cDynamicMemManPv);
 
-INCLUDE_ASM("bx/dlmall", func_0031EEE8);
+INCLUDE_ASM("bx/dlmall", malloc_consolidate__14cDynamicMemManP12malloc_state);
 
 INCLUDE_ASM("bx/dlmall", func_0031F018);
 
-INCLUDE_ASM("bx/dlmall", func_0031F2C8);
+INCLUDE_ASM("bx/dlmall", dlmemalign__14cDynamicMemManUiUi);
 
-INCLUDE_ASM("bx/dlmall", func_0031F4E8);
+INCLUDE_ASM("bx/dlmall", dlmemalignhdr__14cDynamicMemManUiUiUi);
 
 INCLUDE_ASM("bx/dlmall", func_0031F718);
 
@@ -37,9 +37,9 @@ INCLUDE_ASM("bx/dlmall", func_0031FB00);
 
 INCLUDE_ASM("bx/dlmall", func_0031FB68);
 
-INCLUDE_ASM("bx/dlmall", func_0031FBB8);
+INCLUDE_ASM("bx/dlmall", dlmalloc_usable_size__14cDynamicMemManPv);
 
-INCLUDE_ASM("bx/dlmall", func_0031FC20);
+INCLUDE_ASM("bx/dlmall", dlmallinfo__14cDynamicMemMan);
 
 INCLUDE_ASM("bx/dlmall", func_0031FE28__Fv);
 #ifdef SKIP_ASM
@@ -48,19 +48,19 @@ void func_0031FE28() {}
 
 INCLUDE_ASM("bx/dlmall", func_0031FE30);
 
-INCLUDE_ASM("bx/dlmall", func_0031FF20);
+INCLUDE_ASM("bx/dlmall", __14cDynamicMemMan);
 
 INCLUDE_ASM("bx/dlmall", func_0031FF38);
 
 INCLUDE_ASM("bx/dlmall", init__14cDynamicMemManPvUi);
 
-INCLUDE_ASM("bx/dlmall", func_0031FFD8);
+INCLUDE_ASM("bx/dlmall", dlmorecore__14cDynamicMemManl);
 
 INCLUDE_ASM("bx/dlmall", func_00320038);
 
-INCLUDE_ASM("bx/dlmall", func_00320058);
+INCLUDE_ASM("bx/dlmall", allocAlign__14cDynamicMemManUiUi);
 
-INCLUDE_ASM("bx/dlmall", func_00320078);
+INCLUDE_ASM("bx/dlmall", allocAlignHdr__14cDynamicMemManUiUiUi);
 
 INCLUDE_ASM("bx/dlmall", func_00320098);
 

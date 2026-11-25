@@ -1,11 +1,11 @@
 #include "common.h"
 #include "animation/animmodel.h"
 
-INCLUDE_ASM("animation/animmodel", func_0030D840);
+INCLUDE_ASM("animation/animmodel", init__10cAnimModelii);
 
 INCLUDE_ASM("animation/animmodel", cAnimModel_addModelPartLOD);
 
-INCLUDE_ASM("animation/animmodel", func_0030DB70);
+INCLUDE_ASM("animation/animmodel", addTextureFile__10cAnimModelPCv);
 
 INCLUDE_ASM("animation/animmodel", func_0030DB90);
 
@@ -45,7 +45,7 @@ bool cAnimModel::isPartEnabled(int partID, int lod) const
 
 INCLUDE_ASM("animation/animmodel", func_0030EC18);
 
-INCLUDE_ASM("animation/animmodel", func_0030ECA0);
+INCLUDE_ASM("animation/animmodel", addAnimMinPart__10cAnimModeli);
 
 INCLUDE_ASM("animation/animmodel", func_0030ECD8);
 
@@ -53,15 +53,15 @@ INCLUDE_ASM("animation/animmodel", func_0030F2B0);
 
 INCLUDE_ASM("animation/animmodel", func_00310120);
 
-INCLUDE_ASM("animation/animmodel", func_00310200);
+INCLUDE_ASM("animation/animmodel", transform__10cAnimModeliPC5tPose);
 
-INCLUDE_ASM("animation/animmodel", func_003103F0);
+INCLUDE_ASM("animation/animmodel", buildSkelMatrices__10cAnimModel);
 
 INCLUDE_ASM("animation/animmodel", func_00310458);
 
-INCLUDE_ASM("animation/animmodel", func_00310530);
+INCLUDE_ASM("animation/animmodel", applyOffset__10cAnimModelRC8t4Vector);
 
-INCLUDE_ASM("animation/animmodel", func_00310640);
+INCLUDE_ASM("animation/animmodel", render__10cAnimModelibT2);
 
 INCLUDE_ASM("animation/animmodel", func_00310948);
 

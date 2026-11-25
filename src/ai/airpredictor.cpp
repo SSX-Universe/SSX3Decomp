@@ -19,7 +19,7 @@ cAirPredictor::~cAirPredictor()
 
 INCLUDE_ASM("ai/airpredictor", reset__13cAirPredictor);
 
-INCLUDE_ASM("ai/airpredictor", func_00113200);
+INCLUDE_ASM("ai/airpredictor", simStep__13cAirPredictor);
 
 INCLUDE_ASM("ai/airpredictor", startLaunchIntoAir__13cAirPredictorRC8t4VectorT1f);
 #ifdef SKIP_ASM

@@ -4,34 +4,34 @@ INCLUDE_ASM("camera/race/racealgorithms", __21cLookAtChaseAlgorithm);
 
 INCLUDE_ASM("camera/race/racealgorithms", func_00162458);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001624E8);
+INCLUDE_ASM("camera/race/racealgorithms", updateAlgorithm__21cLookAtChaseAlgorithmb);
 
 INCLUDE_ASM("camera/race/racealgorithms", func_00162560__Fv);
 #ifdef SKIP_ASM
 void func_00162560() {}
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00162568);
+INCLUDE_ASM("camera/race/racealgorithms", setupChaseData__21cLookAtChaseAlgorithmR11cChaseSetupffffffff);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00162998);
+INCLUDE_ASM("camera/race/racealgorithms", setupHandplantBlend__21cLookAtChaseAlgorithmR11cChaseSetup);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00162A20);
+INCLUDE_ASM("camera/race/racealgorithms", setupHalfPipeCam__21cLookAtChaseAlgorithmR11cChaseSetup);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00162B80);
+INCLUDE_ASM("camera/race/racealgorithms", updateCamTarget__21cLookAtChaseAlgorithmRC11cChaseSetup);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00162B90);
+INCLUDE_ASM("camera/race/racealgorithms", updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00162C78);
+INCLUDE_ASM("camera/race/racealgorithms", setupCamDirection__21cLookAtChaseAlgorithmR11cChaseSetup);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00163010);
+INCLUDE_ASM("camera/race/racealgorithms", updateFollowDistance__21cLookAtChaseAlgorithmRC11cChaseSetupffffffff);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00163158);
+INCLUDE_ASM("camera/race/racealgorithms", updateLateralShift__21cLookAtChaseAlgorithmRC11cChaseSetupff);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00163270);
+INCLUDE_ASM("camera/race/racealgorithms", updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001633B0);
+INCLUDE_ASM("camera/race/racealgorithms", updateFOVWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupffff);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00163450);
+INCLUDE_ASM("camera/race/racealgorithms", updateHandplant__21cLookAtChaseAlgorithmRC11cChaseSetupffffffff);
 
 INCLUDE_ASM("camera/race/racealgorithms", func_001635C0__Fv);
 #ifdef SKIP_ASM
@@ -48,45 +48,45 @@ INCLUDE_ASM("camera/race/racealgorithms", func_001635E8);
 
 INCLUDE_ASM("camera/race/racealgorithms", func_001635F0);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001635F8);
+INCLUDE_ASM("camera/race/racealgorithms", updateAirCam__21cLookAtChaseAlgorithmRC11cChaseSetupffff);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001641C0);
+INCLUDE_ASM("camera/race/racealgorithms", updateViewCam__21cLookAtChaseAlgorithmRC11cChaseSetupffff);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001643A8);
+INCLUDE_ASM("camera/race/racealgorithms", updateSlowSpeedCam__21cLookAtChaseAlgorithmRC11cChaseSetupfff);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001646A0);
+INCLUDE_ASM("camera/race/racealgorithms", updateRailCam__21cLookAtChaseAlgorithmRC11cChaseSetupff);
 
 INCLUDE_ASM("camera/race/racealgorithms", func_00164868);
 
 INCLUDE_ASM("camera/race/racealgorithms", func_00164870);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00164878);
+INCLUDE_ASM("camera/race/racealgorithms", updateHalfPipeCam__21cLookAtChaseAlgorithmRC11cChaseSetupf);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00165540);
+INCLUDE_ASM("camera/race/racealgorithms", updateRotation__21cLookAtChaseAlgorithmf);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001656B0);
+INCLUDE_ASM("camera/race/racealgorithms", setupCameraShake__21cLookAtChaseAlgorithmfff);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00165938);
+INCLUDE_ASM("camera/race/racealgorithms", updateCameraShake__21cLookAtChaseAlgorithmbT1fff);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00166228);
+INCLUDE_ASM("camera/race/racealgorithms", doRaceCamFinalPhase__21cLookAtChaseAlgorithmb);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001662A0);
+INCLUDE_ASM("camera/race/racealgorithms", updatePitchBlending__21cLookAtChaseAlgorithmffff);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00166530);
+INCLUDE_ASM("camera/race/racealgorithms", updateDebugCam__21cLookAtChaseAlgorithm);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00166550);
+INCLUDE_ASM("camera/race/racealgorithms", setupInitialCamDir__21cLookAtChaseAlgorithmff);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00166640);
+INCLUDE_ASM("camera/race/racealgorithms", calcPitchHeading__21cLookAtChaseAlgorithmb);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001668B8);
+INCLUDE_ASM("camera/race/racealgorithms", calcLookVectorFromPitchAndHeading__21cLookAtChaseAlgorithmP8t4Vector);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00166C60);
+INCLUDE_ASM("camera/race/racealgorithms", snap__21cLookAtChaseAlgorithmi);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00166F28);
+INCLUDE_ASM("camera/race/racealgorithms", snapCurrent__21cLookAtChaseAlgorithm);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00166F90);
+INCLUDE_ASM("camera/race/racealgorithms", calcPose__21cLookAtChaseAlgorithm);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001673A0);
+INCLUDE_ASM("camera/race/racealgorithms", getPose__21cLookAtChaseAlgorithm);
 
 INCLUDE_ASM("camera/race/racealgorithms", func_001673B8);
 

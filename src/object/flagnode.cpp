@@ -19,15 +19,15 @@ INCLUDE_ASM("object/flagnode", __vec_new);
 
 INCLUDE_ASM("object/flagnode", func_0034AFB8);
 
-INCLUDE_ASM("object/flagnode", func_0034AFE8);
+INCLUDE_ASM("object/flagnode", SameKind__8cFlagSetP10tFlagStateP15tInstanceRecord);
 
-INCLUDE_ASM("object/flagnode", func_0034B038);
+INCLUDE_ASM("object/flagnode", AddFlag__8cFlagSetP10tFlagStateP15tInstanceRecord);
 
 INCLUDE_ASM("object/flagnode", RemoveFlag__8cFlagSetP15tInstanceRecord);
 
 INCLUDE_ASM("object/flagnode", cFlagSet_CreateMesh);
 
-INCLUDE_ASM("object/flagnode", func_0034B7B8);
+INCLUDE_ASM("object/flagnode", PurgeMesh__8cFlagSet);
 
 INCLUDE_ASM("object/flagnode", update__8cFlagSet);
 

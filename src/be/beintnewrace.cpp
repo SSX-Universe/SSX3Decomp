@@ -14,9 +14,9 @@ cBENewRaceInterface* cBENewRaceInterface::getThis()
 }
 #endif
 
-INCLUDE_ASM("be/beintnewrace", func_00144928);
+INCLUDE_ASM("be/beintnewrace", submit__19cBENewRaceInterface);
 
-INCLUDE_ASM("be/beintnewrace", func_001449E8);
+INCLUDE_ASM("be/beintnewrace", discard__19cBENewRaceInterface);
 
 INCLUDE_ASM("be/beintnewrace", setNumberHumans__19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
@@ -41,7 +41,7 @@ void cBENewRaceInterface::setNumberMission(int number)
 }
 #endif
 
-INCLUDE_ASM("be/beintnewrace", func_00144B20);
+INCLUDE_ASM("be/beintnewrace", setDebugLocationFile__19cBENewRaceInterfacePCc);
 
 INCLUDE_ASM("be/beintnewrace", getLocation__C19cBENewRaceInterface);
 #ifdef SKIP_ASM
@@ -166,7 +166,7 @@ bool cBENewRaceInterface::setNumberAI(unsigned int number)
 
 INCLUDE_ASM("be/beintnewrace", setGameMode__19cBENewRaceInterface11eBEGameMode);
 
-INCLUDE_ASM("be/beintnewrace", func_00145108);
+INCLUDE_ASM("be/beintnewrace", setGamePath__19cBENewRaceInterface11eBEGamePath);
 
 INCLUDE_ASM("be/beintnewrace", setGameEvent__19cBENewRaceInterface12eBEGameEvent);
 
@@ -174,7 +174,7 @@ INCLUDE_ASM("be/beintnewrace", func_00145340);
 
 INCLUDE_ASM("be/beintnewrace", func_00145360);
 
-INCLUDE_ASM("be/beintnewrace", func_00145378);
+INCLUDE_ASM("be/beintnewrace", getPathName__C19cBENewRaceInterface);
 
 INCLUDE_ASM("be/beintnewrace", func_00145398);
 

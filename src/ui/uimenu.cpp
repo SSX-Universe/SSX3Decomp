@@ -37,7 +37,7 @@ void cUIMenu::setInputMap(char map)
 
 INCLUDE_ASM("ui/uimenu", getNext__7cUIMenu);
 
-INCLUDE_ASM("ui/uimenu", func_0039AC48);
+INCLUDE_ASM("ui/uimenu", getPrev__7cUIMenu);
 
 INCLUDE_ASM("ui/uimenu", cUIMenu_setSelected);
 

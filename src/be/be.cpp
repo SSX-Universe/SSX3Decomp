@@ -13,15 +13,15 @@ cBEInterface* cBE::getInterface(eBE_Interface kind)
 }
 #endif
 
-INCLUDE_ASM("be/be", func_0014DD98);
+INCLUDE_ASM("be/be", purgeBE__3cBE);
 
-INCLUDE_ASM("be/be", func_0014DE28);
+INCLUDE_ASM("be/be", newProfile__3cBEc);
 
 INCLUDE_ASM("be/be", cBE_setState);
 
 INCLUDE_ASM("be/be", func_0014DEE8);
 
-INCLUDE_ASM("be/be", func_0014DF08);
+INCLUDE_ASM("be/be", writeToReplayFrame__3cBEP15cReplayFramePtr);
 
 INCLUDE_ASM("be/be", cBE_readFromReplayFrame);
 

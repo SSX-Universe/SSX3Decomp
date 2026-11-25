@@ -7,17 +7,17 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 
-INCLUDE_ASM("replay/replay", func_0026ED98);
+INCLUDE_ASM("replay/replay", cycleReplayCameraAlgorithm__7cReplay);
 
-INCLUDE_ASM("replay/replay", func_0026EDD8);
+INCLUDE_ASM("replay/replay", setCurrentReplayCamera__7cReplay);
 
-INCLUDE_ASM("replay/replay", func_0026EE68);
+INCLUDE_ASM("replay/replay", setupReplayCameras__7cReplay);
 
-INCLUDE_ASM("replay/replay", func_0026EEA0);
+INCLUDE_ASM("replay/replay", setupGameCamerasOnExitReplay__7cReplay);
 
-INCLUDE_ASM("replay/replay", func_0026EF30);
+INCLUDE_ASM("replay/replay", setupInstantReplayCameras__7cReplay);
 
-INCLUDE_ASM("replay/replay", func_0026EF80);
+INCLUDE_ASM("replay/replay", setupGameCamerasOnExitInstantReplay__7cReplay);
 
 INCLUDE_ASM("replay/replay", __7cReplay);
 
@@ -68,21 +68,21 @@ void cReplay::startRace()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_0026F7F8);
+INCLUDE_ASM("replay/replay", pushReplaySaveFrame__7cReplay);
 
-INCLUDE_ASM("replay/replay", func_0026F850);
+INCLUDE_ASM("replay/replay", popReplaySaveFrame__7cReplay);
 
-INCLUDE_ASM("replay/replay", func_0026F898);
+INCLUDE_ASM("replay/replay", setReplayPadNum__7cReplayi);
 
-INCLUDE_ASM("replay/replay", func_0026F8A0);
+INCLUDE_ASM("replay/replay", startReplay__7cReplayP12cReplayFramebT2);
 
 INCLUDE_ASM("replay/replay", stopReplay__7cReplay);
 
-INCLUDE_ASM("replay/replay", func_0026FA50);
+INCLUDE_ASM("replay/replay", endReplay__7cReplay);
 
 INCLUDE_ASM("replay/replay", updateCameraSelect__7cReplay);
 
-INCLUDE_ASM("replay/replay", func_0026FB88);
+INCLUDE_ASM("replay/replay", updateInput__7cReplayb);
 
 INCLUDE_ASM("replay/replay", func_0026FE50);
 
@@ -101,13 +101,13 @@ cReplayCache* cReplay::addCache()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_002700D8);
+INCLUDE_ASM("replay/replay", removeCache__7cReplayP12cReplayCache);
 
 INCLUDE_ASM("replay/replay", allocReplayFrame__7cReplay);
 
 INCLUDE_ASM("replay/replay", freeOneReplayFrame__7cReplay);
 
-INCLUDE_ASM("replay/replay", func_00270238);
+INCLUDE_ASM("replay/replay", freeReplayFrame__7cReplayP12cReplayFrame);
 
 INCLUDE_ASM("replay/replay", isPauseAI__C7cReplay);
 #ifdef SKIP_ASM
@@ -145,11 +145,11 @@ bool cReplay::isPauseAI() const
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_002702F8);
+INCLUDE_ASM("replay/replay", rewind__7cReplayP12cReplayFrame);
 
 INCLUDE_ASM("replay/replay", func_00270378);
 
-INCLUDE_ASM("replay/replay", func_002703F0);
+INCLUDE_ASM("replay/replay", stepFrame__7cReplayb);
 
 INCLUDE_ASM("replay/replay", func_00270538);
 
@@ -158,7 +158,7 @@ INCLUDE_ASM("replay/replay", func_002705A8__Fv);
 void func_002705A8() {}
 #endif
 
-INCLUDE_ASM("replay/replay", func_002705B0);
+INCLUDE_ASM("replay/replay", endMarkInstantReplay__7cReplayPC11tRiderStatsb);
 
 INCLUDE_ASM("replay/replay", cancelMarkInstantReplay__7cReplay);
 #ifdef SKIP_ASM
@@ -176,11 +176,11 @@ void cReplay::cancelMarkInstantReplay()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00270658);
+INCLUDE_ASM("replay/replay", startInstantReplay__7cReplay);
 
 INCLUDE_ASM("replay/replay", func_00270670);
 
-INCLUDE_ASM("replay/replay", func_002706B8);
+INCLUDE_ASM("replay/replay", startAutoReplay__7cReplay);
 
 INCLUDE_ASM("replay/replay", stopAutoReplay__7cReplay);
 #ifdef SKIP_ASM
@@ -196,11 +196,11 @@ void cReplay::stopAutoReplay()
 
 INCLUDE_ASM("replay/replay", findPlayerId__Fi);
 
-INCLUDE_ASM("replay/replay", func_002707E0);
+INCLUDE_ASM("replay/replay", eventJump__7cReplayiRC11tRiderStats);
 
-INCLUDE_ASM("replay/replay", func_00270870);
+INCLUDE_ASM("replay/replay", eventLand__7cReplayiRC11tRiderStats);
 
-INCLUDE_ASM("replay/replay", func_002708F0);
+INCLUDE_ASM("replay/replay", eventWipeout__7cReplayiRC11tRiderStats);
 
 INCLUDE_ASM("replay/replay", eventReset__7cReplayi);
 #ifdef SKIP_ASM
@@ -217,19 +217,19 @@ void cReplay::eventReset(int index)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_002709D8);
+INCLUDE_ASM("replay/replay", eventWScript__7cReplayii);
 
-INCLUDE_ASM("replay/replay", func_00270AB0);
+INCLUDE_ASM("replay/replay", eventChapter__7cReplayii);
 
-INCLUDE_ASM("replay/replay", func_00270B88);
+INCLUDE_ASM("replay/replay", beginMarkHighlight__7cReplayiPC11tRiderStats);
 
-INCLUDE_ASM("replay/replay", func_00270BD8);
+INCLUDE_ASM("replay/replay", countHighlights__C7cReplayib);
 
-INCLUDE_ASM("replay/replay", func_00270C40);
+INCLUDE_ASM("replay/replay", maxHighlights__C7cReplayb);
 
-INCLUDE_ASM("replay/replay", func_00270C58);
+INCLUDE_ASM("replay/replay", compareHighlights__C7cReplayiP12cReplayFrameb);
 
-INCLUDE_ASM("replay/replay", func_00270CE8);
+INCLUDE_ASM("replay/replay", endMarkHighlight__7cReplayiPC11tRiderStatsb);
 
 INCLUDE_ASM("replay/replay", cancelMarkHighlight__7cReplayi);
 #ifdef SKIP_ASM

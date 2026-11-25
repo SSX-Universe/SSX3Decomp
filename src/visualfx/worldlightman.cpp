@@ -28,7 +28,7 @@ void cWorldLightMan::purgeLightCache()
 
 INCLUDE_ASM("visualfx/worldlightman", func_002F5400);
 
-INCLUDE_ASM("visualfx/worldlightman", func_002F5998);
+INCLUDE_ASM("visualfx/worldlightman", flushOverlapCache__14cWorldLightMan);
 
 INCLUDE_ASM("visualfx/worldlightman", func_002F59D0);
 
@@ -38,7 +38,7 @@ INCLUDE_ASM("visualfx/worldlightman", func_002F5AF0);
 
 INCLUDE_ASM("visualfx/worldlightman", IntersectLights__14cWorldLightManRC8t4VectorP12cOverlapListPP12tLightRecordi);
 
-INCLUDE_ASM("visualfx/worldlightman", func_002F5D30);
+INCLUDE_ASM("visualfx/worldlightman", GetIntensity__14cWorldLightManRC8t4VectorRC12tLightRecord);
 
-INCLUDE_ASM("visualfx/worldlightman", func_002F6168);
+INCLUDE_ASM("visualfx/worldlightman", CalcLightDist__14cWorldLightManPC8t4VectorPC12tLightRecordPfN23);
 

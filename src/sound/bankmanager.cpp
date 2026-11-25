@@ -3,23 +3,23 @@
 #include "realmem.h"
 #include "sound/bankmanager.h"
 
-INCLUDE_ASM("sound/bankmanager", func_0028B248);
+INCLUDE_ASM("sound/bankmanager", __13cBankInstance);
 
 INCLUDE_ASM("sound/bankmanager", func_0028B278);
 
 INCLUDE_ASM("sound/bankmanager", SharedUnload__13cBankInstance);
 
-INCLUDE_ASM("sound/bankmanager", func_0028B320);
+INCLUDE_ASM("sound/bankmanager", SyncLoad__13cBankInstancePci);
 
 INCLUDE_ASM("sound/bankmanager", Unload__13cBankInstance);
 
 INCLUDE_ASM("sound/bankmanager", AllocMem__13cBankInstanceiii);
 
-INCLUDE_ASM("sound/bankmanager", func_0028B650);
+INCLUDE_ASM("sound/bankmanager", DeallocMem__13cBankInstance);
 
 INCLUDE_ASM("sound/bankmanager", func_0028B6C8);
 
-INCLUDE_ASM("sound/bankmanager", func_0028B730);
+INCLUDE_ASM("sound/bankmanager", UnshareBank__13cBankInstance);
 
 INCLUDE_ASM("sound/bankmanager", Attach__13cBankInstancePci);
 #ifdef SKIP_ASM
@@ -88,17 +88,17 @@ void* cBankInstance::OnAsyncMainMemAlloc(int size, int memflags)
 }
 #endif
 
-INCLUDE_ASM("sound/bankmanager", func_0028B928);
+INCLUDE_ASM("sound/bankmanager", OnAsyncMainMemSize__13cBankInstance);
 
-INCLUDE_ASM("sound/bankmanager", func_0028B930);
+INCLUDE_ASM("sound/bankmanager", OnEndAsyncLoad__13cBankInstancei17eAsyncSysEndStatePcPvi);
 
 INCLUDE_ASM("sound/bankmanager", cBankManager_cBankManager);
 
 INCLUDE_ASM("sound/bankmanager", func_0028BB10);
 
-INCLUDE_ASM("sound/bankmanager", func_0028BC58);
+INCLUDE_ASM("sound/bankmanager", BANK_SyncLoad__12cBankManageriPci);
 
-INCLUDE_ASM("sound/bankmanager", func_0028BCE8);
+INCLUDE_ASM("sound/bankmanager", BANK_UnLoad__12cBankManageri);
 
 INCLUDE_ASM("sound/bankmanager", func_0028BD10);
 
@@ -110,7 +110,7 @@ void cBankManager::BANK_AllocMem(int Bank, int mainMemSize, int soundMemSize, in
 }
 #endif
 
-INCLUDE_ASM("sound/bankmanager", func_0028BDE0);
+INCLUDE_ASM("sound/bankmanager", BANK_DeallocMem__12cBankManageri);
 
 INCLUDE_ASM("sound/bankmanager", func_0028BE08);
 
@@ -132,7 +132,7 @@ void cBankManager::BANK_UnAttach(int Bank)
 }
 #endif
 
-INCLUDE_ASM("sound/bankmanager", func_0028BEB8);
+INCLUDE_ASM("sound/bankmanager", ASYNCSYS_OnBeginAsyncLoad__12cBankManageri);
 
 INCLUDE_ASM("sound/bankmanager", ASYNCSYS_OnAsyncMainMemAlloc__12cBankManageriii);
 #ifdef SKIP_ASM

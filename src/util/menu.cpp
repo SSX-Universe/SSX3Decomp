@@ -275,9 +275,9 @@ void cMenu::onChange(cMenuItem* item)
 
 INCLUDE_ASM("util/menu", render__5cMenu);
 
-INCLUDE_ASM("util/menu", func_002CB180);
+INCLUDE_ASM("util/menu", preRender__5cMenu);
 
-INCLUDE_ASM("util/menu", func_002CB2F8);
+INCLUDE_ASM("util/menu", postRender__5cMenu);
 
 INCLUDE_ASM("util/menu", func_002CB350);
 

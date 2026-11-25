@@ -25,7 +25,7 @@ INCLUDE_ASM("be/beintmission", func_001532F0);
 
 INCLUDE_ASM("be/beintmission", func_00153330);
 
-INCLUDE_ASM("be/beintmission", func_00153350);
+INCLUDE_ASM("be/beintmission", getTotalCollectForSection__C19cBEMissionInterface13eBELocationID);
 
 INCLUDE_ASM("be/beintmission", getTotalCollectForPeak__C19cBEMissionInterface9eBEPeakID);
 #ifdef SKIP_ASM
@@ -43,25 +43,25 @@ int cBEMissionInterface::getTotalCollectForPeak(eBEPeakID peak) const
 }
 #endif
 
-INCLUDE_ASM("be/beintmission", func_001533F8);
+INCLUDE_ASM("be/beintmission", getCurrentCollectForMnt__C19cBEMissionInterfaceiUi);
 
-INCLUDE_ASM("be/beintmission", func_00153498);
+INCLUDE_ASM("be/beintmission", getCurrentCollectByType__C19cBEMissionInterfaceiUi);
 
-INCLUDE_ASM("be/beintmission", func_00153520);
+INCLUDE_ASM("be/beintmission", getCurrentCollectForSection__C19cBEMissionInterfacei13eBELocationID);
 
 INCLUDE_ASM("be/beintmission", cBEMissionInterface_getCurrentCollectForPeak);
 
-INCLUDE_ASM("be/beintmission", func_00153688);
+INCLUDE_ASM("be/beintmission", getCurrentCollectForPeak__C19cBEMissionInterfacei9eBEPeakID);
 
-INCLUDE_ASM("be/beintmission", func_00153708);
+INCLUDE_ASM("be/beintmission", getCurrentCollectForPeakByChar__C19cBEMissionInterfacei13eBECharacters9eBEPeakID);
 
 INCLUDE_ASM("be/beintmission", func_00153858);
 
-INCLUDE_ASM("be/beintmission", func_001538E8);
+INCLUDE_ASM("be/beintmission", isBitSet__C19cBEMissionInterfaceiiUi);
 
 INCLUDE_ASM("be/beintmission", func_001539A8);
 
-INCLUDE_ASM("be/beintmission", func_00153B00);
+INCLUDE_ASM("be/beintmission", setBit__19cBEMissionInterfaceiiUi);
 
 INCLUDE_ASM("be/beintmission", getMissionName__19cBEMissionInterfaceUi);
 #ifdef SKIP_ASM
@@ -100,31 +100,31 @@ bool cBEMissionInterface::isMissionCompleted(unsigned int missionID) const
 }
 #endif
 
-INCLUDE_ASM("be/beintmission", func_00153DD0);
+INCLUDE_ASM("be/beintmission", isMissionReady__C19cBEMissionInterfaceUi);
 
-INCLUDE_ASM("be/beintmission", func_00153E28);
+INCLUDE_ASM("be/beintmission", isMissionLocked__C19cBEMissionInterfaceUi);
 
-INCLUDE_ASM("be/beintmission", func_00153E80);
+INCLUDE_ASM("be/beintmission", isMissionAvailable__C19cBEMissionInterfaceUi);
 
-INCLUDE_ASM("be/beintmission", func_00153ED8);
+INCLUDE_ASM("be/beintmission", isMissionShowIcon__C19cBEMissionInterfaceUi);
 
-INCLUDE_ASM("be/beintmission", func_00153F30);
+INCLUDE_ASM("be/beintmission", getLocationID__C19cBEMissionInterfaceUi);
 
 INCLUDE_ASM("be/beintmission", func_00153F68);
 
-INCLUDE_ASM("be/beintmission", func_00153FA0);
+INCLUDE_ASM("be/beintmission", getDiffLevel__C19cBEMissionInterfaceUi);
 
-INCLUDE_ASM("be/beintmission", func_00153FD8);
+INCLUDE_ASM("be/beintmission", getNextMissionID__C19cBEMissionInterfaceUi);
 
-INCLUDE_ASM("be/beintmission", func_00154010);
+INCLUDE_ASM("be/beintmission", setIsLocked__19cBEMissionInterfaceUib);
 
-INCLUDE_ASM("be/beintmission", func_00154080);
+INCLUDE_ASM("be/beintmission", setIsReady__19cBEMissionInterfaceUib);
 
-INCLUDE_ASM("be/beintmission", func_001540F0);
+INCLUDE_ASM("be/beintmission", setIsAvailable__19cBEMissionInterfaceUib);
 
-INCLUDE_ASM("be/beintmission", func_00154160);
+INCLUDE_ASM("be/beintmission", setIsCompleted__19cBEMissionInterfaceUib);
 
-INCLUDE_ASM("be/beintmission", func_001541D0);
+INCLUDE_ASM("be/beintmission", setIsShowIcon__19cBEMissionInterfaceUib);
 
 INCLUDE_ASM("be/beintmission", getMissionIdx__C19cBEMissionInterfaceUi);
 #ifdef SKIP_ASM
@@ -295,7 +295,7 @@ tBEPictureDB cBEMissionInterface::getPictureDBRecord(eBELocationID location) con
 }
 #endif
 
-INCLUDE_ASM("be/beintmission", func_00154760);
+INCLUDE_ASM("be/beintmission", getPictureFileName__C19cBEMissionInterface13eBELocationID);
 
 INCLUDE_ASM("be/beintmission", func_001547A0);
 
@@ -309,9 +309,9 @@ INCLUDE_ASM("be/beintmission", func_001547E0__Fv);
 void func_001547E0() {}
 #endif
 
-INCLUDE_ASM("be/beintmission", func_001547E8);
+INCLUDE_ASM("be/beintmission", writeToReplayFrame__19cBEMissionInterfaceP15cReplayFramePtr);
 
-INCLUDE_ASM("be/beintmission", func_00154898);
+INCLUDE_ASM("be/beintmission", readFromReplayFrame__19cBEMissionInterfaceP15cReplayFramePtr);
 
 INCLUDE_RODATA("be/beintmission", D_0045A848);
 

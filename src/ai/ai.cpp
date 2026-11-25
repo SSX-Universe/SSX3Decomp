@@ -46,11 +46,11 @@ void cAI::initAIActors(int numberOfActors)
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_001289F0);
+INCLUDE_ASM("ai/ai", resolveRace__3cAI);
 
-INCLUDE_ASM("ai/ai", func_00128A10);
+INCLUDE_ASM("ai/ai", initFreeride__3cAI);
 
-INCLUDE_ASM("ai/ai", func_00128A48);
+INCLUDE_ASM("ai/ai", setRaceRankType__3cAI13tRaceRankType);
 
 INCLUDE_ASM("ai/ai", reinitMissionRiders__3cAI);
 #ifdef SKIP_ASM
@@ -63,7 +63,7 @@ void cAI::reinitMissionRiders()
 
 INCLUDE_ASM("ai/ai", update__3cAI);
 
-INCLUDE_ASM("ai/ai", func_00129160);
+INCLUDE_ASM("ai/ai", updateAnimation__3cAI);
 
 INCLUDE_ASM("ai/ai", render__3cAI);
 
@@ -109,19 +109,19 @@ INCLUDE_ASM("ai/ai", initComputerRiders__3cAI);
 
 INCLUDE_ASM("ai/ai", initComputerActors__3cAI);
 
-INCLUDE_ASM("ai/ai", func_0012A180);
+INCLUDE_ASM("ai/ai", isAILoadedAndReady__3cAI);
 
 INCLUDE_ASM("ai/ai", func_0012A1F0);
 
 INCLUDE_ASM("ai/ai", func_0012A240);
 
-INCLUDE_ASM("ai/ai", func_0012A250);
+INCLUDE_ASM("ai/ai", isRaceFinished__3cAI);
 
 INCLUDE_ASM("ai/ai", func_0012A2B0);
 
-INCLUDE_ASM("ai/ai", func_0012A340);
+INCLUDE_ASM("ai/ai", swaploadInjectedPathFile__3cAIUiUiPc);
 
-INCLUDE_ASM("ai/ai", func_0012A490);
+INCLUDE_ASM("ai/ai", removeInjectedFile__3cAIUi);
 
 INCLUDE_ASM("ai/ai", func_0012A4D0);
 
@@ -140,27 +140,27 @@ INCLUDE_ASM("ai/ai", func_0012A998);
 
 INCLUDE_ASM("ai/ai", func_0012AA78);
 
-INCLUDE_ASM("ai/ai", func_0012AB20);
+INCLUDE_ASM("ai/ai", prepareToPurgeComputerRiders__3cAI);
 
-INCLUDE_ASM("ai/ai", func_0012ABD0);
+INCLUDE_ASM("ai/ai", isReadyToPurgeComputerRiders__3cAI);
 
-INCLUDE_ASM("ai/ai", func_0012AC48);
+INCLUDE_ASM("ai/ai", prepareToPurgeComputerActors__3cAI);
 
-INCLUDE_ASM("ai/ai", func_0012ACF8);
+INCLUDE_ASM("ai/ai", isReadyToPurgeComputerActors__3cAI);
 
 INCLUDE_ASM("ai/ai", func_0012AD70);
 
 INCLUDE_ASM("ai/ai", func_0012ADC0);
 
-INCLUDE_ASM("ai/ai", func_0012AE38);
+INCLUDE_ASM("ai/ai", purgeComputerRiders__3cAI);
 
-INCLUDE_ASM("ai/ai", func_0012AED0);
+INCLUDE_ASM("ai/ai", purgeComputerActors__3cAI);
 
 INCLUDE_ASM("ai/ai", purgeMissionRiders__3cAI);
 
-INCLUDE_ASM("ai/ai", func_0012B000);
+INCLUDE_ASM("ai/ai", cleanupActors__3cAI);
 
-INCLUDE_ASM("ai/ai", func_0012B030);
+INCLUDE_ASM("ai/ai", cleanupAfterRace__3cAI);
 
 INCLUDE_ASM("ai/ai", func_0012B060);
 
@@ -178,13 +178,13 @@ void cAI::resetRidersStatTotals()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012B200);
+INCLUDE_ASM("ai/ai", purgeAnims__3cAI);
 
 INCLUDE_ASM("ai/ai", loadAnims__3cAI);
 
 INCLUDE_ASM("ai/ai", finishRemotePlayer__3cAI);
 
-INCLUDE_ASM("ai/ai", func_0012B420);
+INCLUDE_ASM("ai/ai", syncCheckSum__3cAI);
 
 INCLUDE_ASM("ai/ai", applyPlayerRulesCustom__3cAIP7cPlayeri);
 
@@ -216,7 +216,7 @@ void cAI::setPodiumActorList(eBECharacters* list)
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_0012BAF0);
+INCLUDE_ASM("ai/ai", getPodiumActorList__3cAIP13eBECharacters);
 
-INCLUDE_ASM("ai/ai", func_0012BB20);
+INCLUDE_ASM("ai/ai", onlineAICheck__3cAI);
 

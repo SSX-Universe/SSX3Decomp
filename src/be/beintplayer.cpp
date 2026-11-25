@@ -30,7 +30,7 @@ cBENewPlayerInterface* cBENewPlayerInterface::getThis()
 
 INCLUDE_ASM("be/beintplayer", submit__21cBENewPlayerInterface);
 
-INCLUDE_ASM("be/beintplayer", func_00145A98);
+INCLUDE_ASM("be/beintplayer", ingameSubmit__21cBENewPlayerInterface);
 
 INCLUDE_ASM("be/beintplayer", discard__21cBENewPlayerInterface);
 
@@ -47,11 +47,11 @@ void cBENewPlayerInterface::defaultCtrl()
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00145C38);
+INCLUDE_ASM("be/beintplayer", isFirstTimeWC__C21cBENewPlayerInterfacei);
 
-INCLUDE_ASM("be/beintplayer", func_00145CB0);
+INCLUDE_ASM("be/beintplayer", setIsFirstTimeWC__21cBENewPlayerInterfaceib);
 
-INCLUDE_ASM("be/beintplayer", func_00145D38);
+INCLUDE_ASM("be/beintplayer", isFirstTimeOnTrack__C21cBENewPlayerInterfacei13eBELocationID);
 
 INCLUDE_ASM("be/beintplayer", setFirstTimeOnTrack__C21cBENewPlayerInterfacebi13eBELocationID);
 
@@ -72,13 +72,13 @@ bool cBENewPlayerInterface::isPeakLocked(int rider, eBEPeakID peak) const
 
 INCLUDE_ASM("be/beintplayer", func_00146070);
 
-INCLUDE_ASM("be/beintplayer", func_00146150);
+INCLUDE_ASM("be/beintplayer", isRivalChallengePlayed__C21cBENewPlayerInterfacei9eBEPeakIDb);
 
-INCLUDE_ASM("be/beintplayer", func_00146320);
+INCLUDE_ASM("be/beintplayer", setRivalChallengePlayed__21cBENewPlayerInterfacei9eBEPeakIDbT3);
 
 INCLUDE_ASM("be/beintplayer", isEventLocked__21cBENewPlayerInterfacei13eBECharacters12eBEGameEvent);
 
-INCLUDE_ASM("be/beintplayer", func_001466A0);
+INCLUDE_ASM("be/beintplayer", isRivalEventLocked__21cBENewPlayerInterfacei13eBECharacters9eBEPeakIDb);
 
 INCLUDE_ASM("be/beintplayer", func_001468B0);
 
@@ -98,7 +98,7 @@ eBELocationID cBENewPlayerInterface::getLastHub(int rider) const
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00146E10);
+INCLUDE_ASM("be/beintplayer", setLastHub__21cBENewPlayerInterfacei13eBELocationID);
 
 INCLUDE_ASM("be/beintplayer", getHumanRider__21cBENewPlayerInterfaceb);
 #ifdef SKIP_ASM
@@ -164,9 +164,9 @@ void cBENewPlayerInterface::setRiderCtrlID(int rider, int ctrlID)
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00147290);
+INCLUDE_ASM("be/beintplayer", getRiderCtrlID__C21cBENewPlayerInterfacei);
 
-INCLUDE_ASM("be/beintplayer", func_001472C8);
+INCLUDE_ASM("be/beintplayer", setPlayerCtrlID__21cBENewPlayerInterfaceii);
 
 INCLUDE_ASM("be/beintplayer", getPlayerCtrlID__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
@@ -218,7 +218,7 @@ int cBENewPlayerInterface::getRiderCheatCharID(int rider) const
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00147448);
+INCLUDE_ASM("be/beintplayer", setPlayerCharID__21cBENewPlayerInterfaceii);
 
 INCLUDE_ASM("be/beintplayer", getPlayerCharID__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
@@ -230,7 +230,7 @@ int cBENewPlayerInterface::getPlayerCharID(int player) const
 
 INCLUDE_ASM("be/beintplayer", func_001474A8);
 
-INCLUDE_ASM("be/beintplayer", func_001474C8);
+INCLUDE_ASM("be/beintplayer", getPlayerCheatCharID__C21cBENewPlayerInterfacei);
 
 INCLUDE_ASM("be/beintplayer", func_001474E8);
 
@@ -248,7 +248,7 @@ int cBENewPlayerInterface::getControllerMapping(int rider) const
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00147658);
+INCLUDE_ASM("be/beintplayer", setControllerMapping__21cBENewPlayerInterfaceii);
 
 INCLUDE_ASM("be/beintplayer", func_00147698);
 
@@ -277,7 +277,7 @@ bool cBENewPlayerInterface::isMissionMan(int rider)
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00147828);
+INCLUDE_ASM("be/beintplayer", setToMissionMan__21cBENewPlayerInterfacei);
 
 INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_resetFromMissionMan);
 

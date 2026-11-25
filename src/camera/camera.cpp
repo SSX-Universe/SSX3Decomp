@@ -6,19 +6,19 @@
 
 INCLUDE_ASM("camera/camera", __13cSimpleCamera);
 
-INCLUDE_ASM("camera/camera", func_0015D700);
+INCLUDE_ASM("camera/camera", init__13cSimpleCamerafffi);
 
 INCLUDE_ASM("camera/camera", func_0015D780);
 
 INCLUDE_ASM("camera/camera", func_0015D880);
 
-INCLUDE_ASM("camera/camera", func_0015D928);
+INCLUDE_ASM("camera/camera", updateCamMat__13cSimpleCamera);
 
-INCLUDE_ASM("camera/camera", func_0015DAC0);
+INCLUDE_ASM("camera/camera", invalidateSafePosition__7cCamera);
 
 INCLUDE_ASM("camera/camera", func_0015DAE0);
 
-INCLUDE_ASM("camera/camera", func_0015DB58);
+INCLUDE_ASM("camera/camera", onRestart__7cCamera);
 
 INCLUDE_ASM("camera/camera", resetChaseControllerSwitches__7cCamera);
 #ifdef SKIP_ASM
@@ -70,19 +70,19 @@ void cCamera::setCurrentController(eCamControllerType type)
 }
 #endif
 
-INCLUDE_ASM("camera/camera", func_0015E030);
+INCLUDE_ASM("camera/camera", snapResultAlgorithm__7cCamera);
 
 INCLUDE_ASM("camera/camera", func_0015E050);
 
 INCLUDE_ASM("camera/camera", func_0015E2A8);
 
-INCLUDE_ASM("camera/camera", func_0015E360);
+INCLUDE_ASM("camera/camera", shakeCamera__7cCamera13eCamShakeTypeff);
 
-INCLUDE_ASM("camera/camera", func_0015E460);
+INCLUDE_ASM("camera/camera", applyCameraShake__7cCamera);
 
 INCLUDE_ASM("camera/camera", updateCamMat__7cCamera);
 
-INCLUDE_ASM("camera/camera", func_0015EC98);
+INCLUDE_ASM("camera/camera", updateStreamFocus__7cCamera);
 
 INCLUDE_ASM("camera/camera", switchChaseControllerTargetRider__7cCameraP6cRider);
 #ifdef SKIP_ASM
@@ -93,7 +93,7 @@ void cCamera::switchChaseControllerTargetRider(cRider* rider)
 }
 #endif
 
-INCLUDE_ASM("camera/camera", func_0015EE00);
+INCLUDE_ASM("camera/camera", avoidGround__7cCamera);
 
 INCLUDE_RODATA("camera/camera", D_0045B748);
 

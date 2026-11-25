@@ -3,13 +3,13 @@
 
 INCLUDE_ASM("scripter/scriptobjcam", __16cScriptObjCamerai);
 
-INCLUDE_ASM("scripter/scriptobjcam", func_0027D680);
+INCLUDE_ASM("scripter/scriptobjcam", SetCameraManager__16cScriptObjCameraP23cScriptObjCameraManager);
 
-INCLUDE_ASM("scripter/scriptobjcam", func_0027D688);
+INCLUDE_ASM("scripter/scriptobjcam", SetCameraEntity__16cScriptObjCameraP19cScriptEntityCamera);
 
-INCLUDE_ASM("scripter/scriptobjcam", func_0027D788);
+INCLUDE_ASM("scripter/scriptobjcam", SetCameraWeight__16cScriptObjCameraf);
 
-INCLUDE_ASM("scripter/scriptobjcam", func_0027D790);
+INCLUDE_ASM("scripter/scriptobjcam", IsInUseByPlayer__16cScriptObjCamerai);
 
 INCLUDE_ASM("scripter/scriptobjcam", PauseObjScript__16cScriptObjCamera);
 #ifdef SKIP_ASM

@@ -3,7 +3,7 @@
 #include "bx/appman.h"
 #include "world/worldview.h"
 
-INCLUDE_ASM("world/worldview", func_003A8F10);
+INCLUDE_ASM("world/worldview", activateSectionPatches__11cWorldCacheUi);
 
 INCLUDE_ASM("world/worldview", __10cWorldView);
 
@@ -92,9 +92,9 @@ void cWorldView::reset()
 
 INCLUDE_ASM("world/worldview", update__10cWorldView);
 
-INCLUDE_ASM("world/worldview", func_003A9558);
+INCLUDE_ASM("world/worldview", recursiveFlushPages__10cWorldViewP10tBxBSPNode);
 
-INCLUDE_ASM("world/worldview", func_003A95C0);
+INCLUDE_ASM("world/worldview", recursiveIsEmptyPages__10cWorldViewP10tBxBSPNodeRb);
 
 INCLUDE_ASM("world/worldview", setFocus__10cWorldView14eStreamFocusIDRC8t4Vectorf);
 
@@ -200,15 +200,15 @@ bool cWorldView::loadSection(unsigned int section, float priority)
 }
 #endif
 
-INCLUDE_ASM("world/worldview", func_003A9958);
+INCLUDE_ASM("world/worldview", unloadSection__10cWorldViewUi);
 
-INCLUDE_ASM("world/worldview", func_003A99D8);
+INCLUDE_ASM("world/worldview", activateSection__10cWorldViewUi);
 
 INCLUDE_ASM("world/worldview", func_003A9A48);
 
 INCLUDE_ASM("world/worldview", func_003A9A90);
 
-INCLUDE_ASM("world/worldview", func_003A9A98);
+INCLUDE_ASM("world/worldview", getHull__C10cWorldViewUi);
 
 INCLUDE_ASM("world/worldview", getNumHull__C10cWorldView);
 #ifdef SKIP_ASM

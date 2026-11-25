@@ -32,9 +32,9 @@ void cBEScoreInterface::processRiderStats(int iRider, const tRiderStats* riderSt
 }
 #endif
 
-INCLUDE_ASM("be/beintscore", func_00154AB8);
+INCLUDE_ASM("be/beintscore", processEventRiderStats__17cBEScoreInterfaceiPC11tRiderStatsUi);
 
-INCLUDE_ASM("be/beintscore", func_00154EE8);
+INCLUDE_ASM("be/beintscore", processRiderRanking__17cBEScoreInterfaceiiUi);
 
 INCLUDE_ASM("be/beintscore", func_001550E8);
 
@@ -60,7 +60,7 @@ int cBEScoreInterface::getCurrentHighlightLevel(int highlight)
 
 INCLUDE_ASM("be/beintscore", func_001552F8);
 
-INCLUDE_ASM("be/beintscore", func_00155328);
+INCLUDE_ASM("be/beintscore", convertRankToMedal__17cBEScoreInterfacei);
 
 INCLUDE_ASM("be/beintscore", writeToReplayFrame__17cBEScoreInterfaceP15cReplayFramePtr);
 #ifdef SKIP_ASM
@@ -72,7 +72,7 @@ INCLUDE_ASM("be/beintscore", readFromReplayFrame__17cBEScoreInterfaceP15cReplayF
 void cBEScoreInterface::readFromReplayFrame(cReplayFramePtr *) {}
 #endif
 
-INCLUDE_ASM("be/beintscore", func_00155390);
+INCLUDE_ASM("be/beintscore", processHighlight__17cBEScoreInterfaceP16cBECharProfileDB16eBEChallengeTypei);
 
 INCLUDE_ASM("be/beintscore", processRiderBest__17cBEScoreInterfaceiPC11tRiderStatsii);
 

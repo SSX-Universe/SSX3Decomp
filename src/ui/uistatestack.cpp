@@ -36,7 +36,7 @@ void cUIStateStack::pushExplicit(cUIState* state)
 }
 #endif
 
-INCLUDE_ASM("ui/uistatestack", func_0039F290);
+INCLUDE_ASM("ui/uistatestack", pushPopup__13cUIStateStackP8cUIState);
 
 INCLUDE_ASM("ui/uistatestack", cUIStateStack_pushSpecial);
 
@@ -87,9 +87,9 @@ INCLUDE_ASM("ui/uistatestack", func_0039F600);
 
 INCLUDE_ASM("ui/uistatestack", func_0039F698);
 
-INCLUDE_ASM("ui/uistatestack", func_0039F718);
+INCLUDE_ASM("ui/uistatestack", popToStateInclusive__13cUIStateStack);
 
-INCLUDE_ASM("ui/uistatestack", func_0039F7B8);
+INCLUDE_ASM("ui/uistatestack", setVisibleToChain__13cUIStateStackP8cUIStatebT2);
 
 INCLUDE_ASM("ui/uistatestack", purgeNormalStates__13cUIStateStack);
 #ifdef SKIP_ASM
@@ -109,7 +109,7 @@ void cUIStateStack::purgeNormalStates()
 }
 #endif
 
-INCLUDE_ASM("ui/uistatestack", func_0039F8C8);
+INCLUDE_ASM("ui/uistatestack", destroyStates__13cUIStateStack);
 
 INCLUDE_ASM("ui/uistatestack", findState__13cUIStateStackUi);
 #ifdef SKIP_ASM

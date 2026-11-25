@@ -20,33 +20,33 @@ void cScriptObjCameraManager::Update()
 }
 #endif
 
-INCLUDE_ASM("scripter/scriptobjcammgr", func_00281160);
+INCLUDE_ASM("scripter/scriptobjcammgr", SetViewIndex__23cScriptObjCameraManageri);
 
-INCLUDE_ASM("scripter/scriptobjcammgr", func_00281168);
+INCLUDE_ASM("scripter/scriptobjcammgr", GetNumScriptEntities__23cScriptObjCameraManager);
 
-INCLUDE_ASM("scripter/scriptobjcammgr", func_00281170);
+INCLUDE_ASM("scripter/scriptobjcammgr", GetScriptEntity__23cScriptObjCameraManageri);
 
-INCLUDE_ASM("scripter/scriptobjcammgr", func_00281190);
+INCLUDE_ASM("scripter/scriptobjcammgr", AddCameraObject__23cScriptObjCameraManagerP16cScriptObjCamera);
 
-INCLUDE_ASM("scripter/scriptobjcammgr", func_002811E8);
+INCLUDE_ASM("scripter/scriptobjcammgr", RemoveCameraObject__23cScriptObjCameraManagerP16cScriptObjCamera);
 
-INCLUDE_ASM("scripter/scriptobjcammgr", func_002812E0);
+INCLUDE_ASM("scripter/scriptobjcammgr", SetTransitionObject__23cScriptObjCameraManagerP20cScriptObjTransition);
 
-INCLUDE_ASM("scripter/scriptobjcammgr", func_00281370);
+INCLUDE_ASM("scripter/scriptobjcammgr", OnStartObjectUse__23cScriptObjCameraManageri);
 
-INCLUDE_ASM("scripter/scriptobjcammgr", func_00281400);
+INCLUDE_ASM("scripter/scriptobjcammgr", OnEndObjectUse__23cScriptObjCameraManageri);
 
-INCLUDE_ASM("scripter/scriptobjcammgr", func_002814F8);
+INCLUDE_ASM("scripter/scriptobjcammgr", OnInSeqKeyEvent__23cScriptObjCameraManagerP19cScriptPlayerEntityifi);
 
-INCLUDE_ASM("scripter/scriptobjcammgr", func_002816A0);
+INCLUDE_ASM("scripter/scriptobjcammgr", OnInSeqUpdate__23cScriptObjCameraManagerP19cScriptPlayerEntityiffi);
 
-INCLUDE_ASM("scripter/scriptobjcammgr", func_00281A00);
+INCLUDE_ASM("scripter/scriptobjcammgr", IsMatchingEntity__23cScriptObjCameraManagerP19cScriptPlayerEntityi);
 
 INCLUDE_ASM("scripter/scriptobjcammgr", ResetScriptManagementVars__23cScriptObjCameraManager);
 
 INCLUDE_ASM("scripter/scriptobjcammgr", SetupCameraObject__23cScriptObjCameraManagerii);
 
-INCLUDE_ASM("scripter/scriptobjcammgr", func_00281C40);
+INCLUDE_ASM("scripter/scriptobjcammgr", GetCameraObjectByTrack__23cScriptObjCameraManageri);
 
-INCLUDE_ASM("scripter/scriptobjcammgr", func_00281C68);
+INCLUDE_ASM("scripter/scriptobjcammgr", DoCameraTransition__23cScriptObjCameraManagerP22tSSXFrameCameraManagerf);
 

@@ -10,7 +10,7 @@ void cCommSystem::construct()
 }
 #endif
 
-INCLUDE_ASM("network/commsystem", func_00255898);
+INCLUDE_ASM("network/commsystem", destroy__11cCommSystem);
 
 INCLUDE_ASM("network/commsystem", __11cCommSystem);
 
@@ -27,23 +27,23 @@ cCommSystem::~cCommSystem()
 
 INCLUDE_ASM("network/commsystem", cCommSystem_getSignature);
 
-INCLUDE_ASM("network/commsystem", func_00255A20);
+INCLUDE_ASM("network/commsystem", update__11cCommSystem);
 
 INCLUDE_ASM("network/commsystem", cCommSystem_openDSockChannel);
 
-INCLUDE_ASM("network/commsystem", func_00255CC8);
+INCLUDE_ASM("network/commsystem", closeChannel__11cCommSystemi);
 
 INCLUDE_ASM("network/commsystem", func_00255D38);
 
-INCLUDE_ASM("network/commsystem", func_00255D50);
+INCLUDE_ASM("network/commsystem", isChannelConnected__C11cCommSystemi);
 
-INCLUDE_ASM("network/commsystem", func_00255D88);
+INCLUDE_ASM("network/commsystem", getLatency__C11cCommSystemi);
 
-INCLUDE_ASM("network/commsystem", func_00255DC0);
+INCLUDE_ASM("network/commsystem", readPacket__11cCommSystemiPvi);
 
-INCLUDE_ASM("network/commsystem", func_00255E00);
+INCLUDE_ASM("network/commsystem", writePacket__11cCommSystemiPCvi);
 
-INCLUDE_ASM("network/commsystem", func_00255E40);
+INCLUDE_ASM("network/commsystem", getError__C11cCommSystemi);
 
 INCLUDE_ASM("network/commsystem", func_00255E68);
 
@@ -51,9 +51,9 @@ INCLUDE_ASM("network/commsystem", func_00255EC0);
 
 INCLUDE_ASM("network/commsystem", func_00255F20);
 
-INCLUDE_ASM("network/commsystem", func_00255F50);
+INCLUDE_ASM("network/commsystem", netConnConnect__11cCommSystemPCcPC13NetConfigRecT);
 
-INCLUDE_ASM("network/commsystem", func_00255FA0);
+INCLUDE_ASM("network/commsystem", netConnDisconnect__11cCommSystem);
 
-INCLUDE_ASM("network/commsystem", func_00255FE8);
+INCLUDE_ASM("network/commsystem", netConnFailed__11cCommSystemi);
 

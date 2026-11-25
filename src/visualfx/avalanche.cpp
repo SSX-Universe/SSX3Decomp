@@ -21,7 +21,7 @@ INCLUDE_ASM("visualfx/avalanche", _$_10cAvalanche);
 
 INCLUDE_ASM("visualfx/avalanche", init__10cAvalanche);
 
-INCLUDE_ASM("visualfx/avalanche", func_002D64D8);
+INCLUDE_ASM("visualfx/avalanche", fixVelocity__14tAvalancheNodeR8t4Vector);
 
 INCLUDE_ASM("visualfx/avalanche", calculate__14tAvalancheNodeP10tAvalanche);
 
@@ -47,7 +47,7 @@ void cAvalanche::SaveData()
 }
 #endif
 
-INCLUDE_ASM("visualfx/avalanche", func_002D82A0);
+INCLUDE_ASM("visualfx/avalanche", writeData__10cAvalanchebiiPcii);
 
 INCLUDE_ASM("visualfx/avalanche", SaveData__10cAvalanchebPCc);
 
@@ -55,9 +55,9 @@ INCLUDE_ASM("visualfx/avalanche", LoadData__10cAvalanche);
 
 INCLUDE_ASM("visualfx/avalanche", update__10cAvalanche);
 
-INCLUDE_ASM("visualfx/avalanche", func_002D8A00);
+INCLUDE_ASM("visualfx/avalanche", renderLines__20tActiveAvalancheNode);
 
-INCLUDE_ASM("visualfx/avalanche", func_002D8EA8);
+INCLUDE_ASM("visualfx/avalanche", render__16tActiveAvalanche);
 
 INCLUDE_ASM("visualfx/avalanche", render__10cAvalanche);
 
@@ -91,7 +91,7 @@ void cAvalanche::calculate()
 }
 #endif
 
-INCLUDE_ASM("visualfx/avalanche", func_002D9738);
+INCLUDE_ASM("visualfx/avalanche", addGroundCollision__10tAvalancheiP14tAvalancheNode);
 
 INCLUDE_ASM("visualfx/avalanche", cAvalanche_triggerAvalanche);
 
@@ -99,9 +99,9 @@ INCLUDE_ASM("visualfx/avalanche", end__10cAvalanche);
 
 INCLUDE_ASM("visualfx/avalanche", reset__10cAvalanche);
 
-INCLUDE_ASM("visualfx/avalanche", func_002D9C00);
+INCLUDE_ASM("visualfx/avalanche", getTransform__10cAvalancheP15tInstanceRecordR8t4Matrix);
 
-INCLUDE_ASM("visualfx/avalanche", func_002D9CB0);
+INCLUDE_ASM("visualfx/avalanche", writeToReplayFrame__10cAvalancheP15cReplayFramePtr);
 
 INCLUDE_ASM("visualfx/avalanche", cAvalanche_readFromReplayFrame);
 

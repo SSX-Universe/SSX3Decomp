@@ -18,7 +18,7 @@ tModifierBlock::tModifierBlock()
 
 INCLUDE_ASM("object/modifierblock", func_00352AE8);
 
-INCLUDE_ASM("object/modifierblock", func_00352B88);
+INCLUDE_ASM("object/modifierblock", getBoundBox__C14tModifierBlock);
 
 INCLUDE_ASM("object/modifierblock", setBoundBox__14tModifierBlockRC9tBoundBox);
 #ifdef SKIP_ASM
@@ -51,25 +51,25 @@ void tModifierBlock::setRadius(float radius)
 }
 #endif
 
-INCLUDE_ASM("object/modifierblock", func_00352C70);
+INCLUDE_ASM("object/modifierblock", preUpdate__14tModifierBlock);
 
-INCLUDE_ASM("object/modifierblock", func_00352D20);
+INCLUDE_ASM("object/modifierblock", postUpdate__14tModifierBlock);
 
-INCLUDE_ASM("object/modifierblock", func_00352DD0);
+INCLUDE_ASM("object/modifierblock", render__14tModifierBlock);
 
-INCLUDE_ASM("object/modifierblock", func_00352E50);
+INCLUDE_ASM("object/modifierblock", isRootTransformDirty__C14tModifierBlock);
 
 INCLUDE_ASM("object/modifierblock", func_00352E98);
 
-INCLUDE_ASM("object/modifierblock", func_00352ED0);
+INCLUDE_ASM("object/modifierblock", isComplete__14tModifierBlock);
 
-INCLUDE_ASM("object/modifierblock", func_00352F08);
+INCLUDE_ASM("object/modifierblock", clearComplete__14tModifierBlock);
 
-INCLUDE_ASM("object/modifierblock", func_00352F40);
+INCLUDE_ASM("object/modifierblock", signal__14tModifierBlockif);
 
-INCLUDE_ASM("object/modifierblock", func_00353020);
+INCLUDE_ASM("object/modifierblock", applyForce__14tModifierBlockRC14tIntersectInfoRC8t4Vector);
 
-INCLUDE_ASM("object/modifierblock", func_00353098);
+INCLUDE_ASM("object/modifierblock", updateIntersectInfo__14tModifierBlockR14tIntersectInfo);
 
 INCLUDE_ASM("object/modifierblock", remTransformModifier__14tModifierBlock);
 #ifdef SKIP_ASM
@@ -115,19 +115,19 @@ void tModifierBlock::remPhysicsModifier()
 }
 #endif
 
-INCLUDE_ASM("object/modifierblock", func_003531D0);
+INCLUDE_ASM("object/modifierblock", remEffectModifier__14tModifierBlock);
 
-INCLUDE_ASM("object/modifierblock", func_00353228);
+INCLUDE_ASM("object/modifierblock", fadeEffectModifier__14tModifierBlock);
 
-INCLUDE_ASM("object/modifierblock", func_00353278);
+INCLUDE_ASM("object/modifierblock", remHaloModifier__14tModifierBlock);
 
-INCLUDE_ASM("object/modifierblock", func_00353300);
+INCLUDE_ASM("object/modifierblock", remRailModifier__14tModifierBlockG11tResourceID);
 
-INCLUDE_ASM("object/modifierblock", func_00353398);
+INCLUDE_ASM("object/modifierblock", transferEffectModifier__14tModifierBlockR11cEffectLink);
 
-INCLUDE_ASM("object/modifierblock", func_00353418);
+INCLUDE_ASM("object/modifierblock", findRail__14tModifierBlockG11tResourceID);
 
-INCLUDE_ASM("object/modifierblock", func_00353448);
+INCLUDE_ASM("object/modifierblock", writeToReplayFrame__14tModifierBlockP14cBxReplayFrame);
 
 INCLUDE_ASM("object/modifierblock", tModifierBlock_readFromReplayFrame);
 

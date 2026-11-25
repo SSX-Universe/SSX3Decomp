@@ -4,49 +4,49 @@ INCLUDE_ASM("wscript/wscriptprocess", __15cWScriptProcessP11cWScriptManUiPC19tWS
 
 INCLUDE_ASM("wscript/wscriptprocess", func_00307738);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_003077F8);
+INCLUDE_ASM("wscript/wscriptprocess", update__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_003078C0);
+INCLUDE_ASM("wscript/wscriptprocess", dispatchProcessEvent__15cWScriptProcessRC13tWScriptEvent);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_003079D8);
+INCLUDE_ASM("wscript/wscriptprocess", getRunningTaskId__C15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307A10);
+INCLUDE_ASM("wscript/wscriptprocess", dispatchTaskEvent__15cWScriptProcessRC13tWScriptEvent);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307A60);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnCollide__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307A90);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnJump__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307AC0);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnLand__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307AF0);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnTrick__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307B20);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnWipeout__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307B50);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnReset__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307B80);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnCollect__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307BB0);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnEvent1__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307BE0);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnEvent2__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307C10);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnEvent3__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307C40);
+INCLUDE_ASM("wscript/wscriptprocess", processStart__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307D00);
+INCLUDE_ASM("wscript/wscriptprocess", processUpdate__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307D30);
+INCLUDE_ASM("wscript/wscriptprocess", processEnd__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307D78);
+INCLUDE_ASM("wscript/wscriptprocess", end__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307DC8);
+INCLUDE_ASM("wscript/wscriptprocess", processComplete__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307E10);
+INCLUDE_ASM("wscript/wscriptprocess", endTask__15cWScriptProcess);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307EC0);
+INCLUDE_ASM("wscript/wscriptprocess", gotoTask__15cWScriptProcessUi);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307F58);
+INCLUDE_ASM("wscript/wscriptprocess", advanceToTask__15cWScriptProcessUi);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00308018);
+INCLUDE_ASM("wscript/wscriptprocess", getScriptCode__C15cWScriptProcessG11tResourceID);
 

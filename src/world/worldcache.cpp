@@ -179,25 +179,25 @@ void cWorldCache::resetPageMap()
 }
 #endif
 
-INCLUDE_ASM("world/worldcache", func_003A8448);
+INCLUDE_ASM("world/worldcache", touchPage__11cWorldCacheUif);
 
-INCLUDE_ASM("world/worldcache", func_003A84C8);
+INCLUDE_ASM("world/worldcache", flushPage__11cWorldCacheUi);
 
-INCLUDE_ASM("world/worldcache", func_003A84F8);
+INCLUDE_ASM("world/worldcache", setPageLock__11cWorldCacheUib);
 
 INCLUDE_ASM("world/worldcache", func_003A8510);
 
 INCLUDE_ASM("world/worldcache", purgePage__11cWorldCacheUi);
 
-INCLUDE_ASM("world/worldcache", func_003A8618);
+INCLUDE_ASM("world/worldcache", isPageLoaded__11cWorldCacheUi);
 
-INCLUDE_ASM("world/worldcache", func_003A8638);
+INCLUDE_ASM("world/worldcache", isPageEmpty__11cWorldCacheUi);
 
-INCLUDE_ASM("world/worldcache", func_003A8650);
+INCLUDE_ASM("world/worldcache", signalPageLoadComplete__11cWorldCacheUi);
 
 INCLUDE_ASM("world/worldcache", updatePages__11cWorldCache);
 
-INCLUDE_ASM("world/worldcache", func_003A88A8);
+INCLUDE_ASM("world/worldcache", flushInActivePages__11cWorldCache);
 
 INCLUDE_ASM("world/worldcache", func_003A89C8);
 
@@ -205,5 +205,5 @@ INCLUDE_ASM("world/worldcache", addBxStreamDataTest__11cWorldCacheUi17eBxStreamD
 
 INCLUDE_ASM("world/worldcache", addBxStreamDataSubmit__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDPc);
 
-INCLUDE_ASM("world/worldcache", func_003A8E20);
+INCLUDE_ASM("world/worldcache", removeBxStreamData__11cWorldCacheUi17eBxStreamDataTypeG11tResourceID);
 

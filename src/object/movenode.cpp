@@ -21,7 +21,7 @@ INCLUDE_ASM("object/movenode", cMoveNode_cMoveNode);
 
 INCLUDE_ASM("object/movenode", func_003553C0);
 
-INCLUDE_ASM("object/movenode", func_00355420);
+INCLUDE_ASM("object/movenode", shouldRebound__9cMoveNode);
 
 INCLUDE_ASM("object/movenode", addModifierBlock__9cMoveNode);
 #ifdef SKIP_ASM
@@ -102,27 +102,27 @@ void cMoveNode::addEffectModifier(cEffectModifier* modifier)
 }
 #endif
 
-INCLUDE_ASM("object/movenode", func_003556A8);
+INCLUDE_ASM("object/movenode", addRailModifier__9cMoveNodeP13cRailModifier);
 
-INCLUDE_ASM("object/movenode", func_003556F8);
+INCLUDE_ASM("object/movenode", preUpdateModifierBlock__9cMoveNode);
 
-INCLUDE_ASM("object/movenode", func_00355748);
+INCLUDE_ASM("object/movenode", postUpdateModifierBlock__9cMoveNode);
 
-INCLUDE_ASM("object/movenode", func_00355770);
+INCLUDE_ASM("object/movenode", onCollide__9cMoveNodePC12tCollideInfoPC14tIntersectInfoP6cBeing);
 
-INCLUDE_ASM("object/movenode", func_00355858);
+INCLUDE_ASM("object/movenode", setDebounce__9cMoveNodef);
 
-INCLUDE_ASM("object/movenode", func_00355878);
+INCLUDE_ASM("object/movenode", addFade__9cMoveNodeRC12tAddFadeData);
 
-INCLUDE_ASM("object/movenode", func_00355888);
+INCLUDE_ASM("object/movenode", addDebounce__9cMoveNodeRC16tAddDebounceData);
 
 INCLUDE_ASM("object/movenode", func_003558B8);
 
 INCLUDE_ASM("object/movenode", func_00355918);
 
-INCLUDE_ASM("object/movenode", func_00355978);
+INCLUDE_ASM("object/movenode", addParent__9cMoveNodeP15tInstanceRecordiRC8t4Vector);
 
-INCLUDE_ASM("object/movenode", func_003559F8);
+INCLUDE_ASM("object/movenode", addMagnet__9cMoveNodeRC8t4Matrixff);
 
 INCLUDE_ASM("object/movenode", func_00355A78);
 
@@ -130,67 +130,67 @@ INCLUDE_ASM("object/movenode", func_00355AD0);
 
 INCLUDE_ASM("object/movenode", cMoveNode_addSpline);
 
-INCLUDE_ASM("object/movenode", func_00355B90);
+INCLUDE_ASM("object/movenode", addUVScroll__9cMoveNodeRC16tAddUVScrollData);
 
-INCLUDE_ASM("object/movenode", func_00355BF0);
+INCLUDE_ASM("object/movenode", addTexFlip__9cMoveNodeRC15tAddTexFlipData);
 
-INCLUDE_ASM("object/movenode", func_00355C50);
+INCLUDE_ASM("object/movenode", addBoost__9cMoveNodeRC13tAddBoostData);
 
 INCLUDE_ASM("object/movenode", addParticle__9cMoveNodeP16tAddParticleData);
 
 INCLUDE_ASM("object/movenode", cMoveNode_addDynamicParticle);
 
-INCLUDE_ASM("object/movenode", func_00355DB8);
+INCLUDE_ASM("object/movenode", addRoller__9cMoveNodeRC14tAddRollerDataPC14tIntersectInfoPC12tCollideInfo);
 
-INCLUDE_ASM("object/movenode", func_00355E38);
+INCLUDE_ASM("object/movenode", addRail__9cMoveNodeRC12tAddRailData);
 
 INCLUDE_ASM("object/movenode", cMoveNode_addHalo);
 
 INCLUDE_ASM("object/movenode", transferFromOld__9cMoveNodeP13cInstanceNode);
 
-INCLUDE_ASM("object/movenode", func_00356020);
+INCLUDE_ASM("object/movenode", transferEffectModifier__9cMoveNodeP9cMoveNode);
 
 INCLUDE_ASM("object/movenode", func_00356078);
 
-INCLUDE_ASM("object/movenode", func_003560C0);
+INCLUDE_ASM("object/movenode", getInstAnimMats__9cMoveNodeP15tInstanceRecord);
 
 INCLUDE_ASM("object/movenode", func_00356128);
 
-INCLUDE_ASM("object/movenode", func_00356198);
+INCLUDE_ASM("object/movenode", update__9cMoveNode);
 
-INCLUDE_ASM("object/movenode", func_00356298);
+INCLUDE_ASM("object/movenode", render__9cMoveNode);
 
-INCLUDE_ASM("object/movenode", func_00356608);
+INCLUDE_ASM("object/movenode", renderModel__9cMoveNodePC8t4Matrixi);
 
 INCLUDE_ASM("object/movenode", cMoveNode_setupOverlapSystem);
 
-INCLUDE_ASM("object/movenode", func_003567E0);
+INCLUDE_ASM("object/movenode", restoreOverlapSystem__9cMoveNode);
 
-INCLUDE_ASM("object/movenode", func_003568B0);
+INCLUDE_ASM("object/movenode", updateOverlapSystem__9cMoveNode);
 
-INCLUDE_ASM("object/movenode", func_003569D0);
+INCLUDE_ASM("object/movenode", hasBoundBox__9cMoveNode);
 
-INCLUDE_ASM("object/movenode", func_00356A00);
+INCLUDE_ASM("object/movenode", getBoundBox__C9cMoveNode);
 
-INCLUDE_ASM("object/movenode", func_00356A28);
+INCLUDE_ASM("object/movenode", hasIntersect__C9cMoveNode);
 
-INCLUDE_ASM("object/movenode", func_00356A70);
+INCLUDE_ASM("object/movenode", intersect__9cMoveNodeR19cWorldIntersectTypeP14tIntersectInfoii);
 
-INCLUDE_ASM("object/movenode", func_00356AB8);
+INCLUDE_ASM("object/movenode", applyForce__9cMoveNodeRC14tIntersectInfoRC8t4Vector);
 
-INCLUDE_ASM("object/movenode", func_00356AE0);
+INCLUDE_ASM("object/movenode", updateIntersectInfo__9cMoveNodeR14tIntersectInfo);
 
-INCLUDE_ASM("object/movenode", func_00356B08);
+INCLUDE_ASM("object/movenode", signal__9cMoveNodeif);
 
-INCLUDE_ASM("object/movenode", func_00356B30);
+INCLUDE_ASM("object/movenode", writeToReplayFrame__9cMoveNodeP14cBxReplayFrame);
 
-INCLUDE_ASM("object/movenode", func_00356BF0);
+INCLUDE_ASM("object/movenode", hasFocusCount__C9cMoveNode);
 
-INCLUDE_ASM("object/movenode", func_00356C48);
+INCLUDE_ASM("object/movenode", incFocusCount__9cMoveNodeP15tInstanceRecord);
 
-INCLUDE_ASM("object/movenode", func_00356CC8);
+INCLUDE_ASM("object/movenode", decFocusCount__9cMoveNodeP15tInstanceRecord);
 
-INCLUDE_ASM("object/movenode", func_00356D48);
+INCLUDE_ASM("object/movenode", getFocusCount__C9cMoveNode);
 
 INCLUDE_ASM("object/movenode", func_00356DB0);
 

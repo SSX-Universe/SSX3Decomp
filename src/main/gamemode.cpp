@@ -20,7 +20,7 @@ unsigned int GMrand()
 
 INCLUDE_ASM("main/gamemode", getGM__12cGameModeMan);
 
-INCLUDE_ASM("main/gamemode", func_002380E8);
+INCLUDE_ASM("main/gamemode", purgeGM__12cGameModeMan);
 
 INCLUDE_RODATA("main/gamemode", D_0047C0A8);
 
@@ -108,9 +108,9 @@ INCLUDE_RODATA("main/gamemode", D_0047CF38);
 
 INCLUDE_RODATA("main/gamemode", D_0047CFA0);
 
-INCLUDE_ASM("main/gamemode", func_00238348);
+INCLUDE_ASM("main/gamemode", restorePreviousHeat__12cGameModeMan);
 
-INCLUDE_ASM("main/gamemode", func_00238358);
+INCLUDE_ASM("main/gamemode", raceFinish__12cGameModeManiPC11tRiderStats);
 
 INCLUDE_ASM("main/gamemode", riderCheckpointHit__12cGameModeManii);
 

@@ -9,28 +9,28 @@ INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei);
 
 INCLUDE_ASM("fe/fememcard", func_001D5428);
 
-INCLUDE_ASM("fe/fememcard", func_001D5460);
+INCLUDE_ASM("fe/fememcard", onWidgetMenu__10cFEMemCardP7cUIMenuUiUi);
 
 INCLUDE_ASM("fe/fememcard", initFEMemCard__10cFEMemCardi);
 
-INCLUDE_ASM("fe/fememcard", func_001D58B8);
+INCLUDE_ASM("fe/fememcard", onDestroyScreen__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D59A0);
+INCLUDE_ASM("fe/fememcard", writeStart__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D5C28);
+INCLUDE_ASM("fe/fememcard", callbackReadUpdate__10cFEMemCardi);
 
-INCLUDE_ASM("fe/fememcard", func_001D5D78);
+INCLUDE_ASM("fe/fememcard", callbackWriteUpdate__10cFEMemCardi);
 
-INCLUDE_ASM("fe/fememcard", func_001D5DF0);
+INCLUDE_ASM("fe/fememcard", readStart__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", func_001D5F38__Fv);
 #ifdef SKIP_ASM
 void func_001D5F38() {}
 #endif
 
-INCLUDE_ASM("fe/fememcard", func_001D5F40);
+INCLUDE_ASM("fe/fememcard", readDone__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D64C0);
+INCLUDE_ASM("fe/fememcard", setSoundMode__10cFEMemCardUi);
 
 INCLUDE_ASM("fe/fememcard", cFEMemCard_callbackSaveSuccess);
 
@@ -40,55 +40,55 @@ INCLUDE_ASM("fe/fememcard", func_001D68E8);
 
 INCLUDE_ASM("fe/fememcard", func_001D69E0);
 
-INCLUDE_ASM("fe/fememcard", func_001D6AD0);
+INCLUDE_ASM("fe/fememcard", callbackConfirmLoadFailed__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D6C28);
+INCLUDE_ASM("fe/fememcard", callbackConfirmSaveFailed__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D6D88);
+INCLUDE_ASM("fe/fememcard", callbackConfirmNoCards__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D7010);
+INCLUDE_ASM("fe/fememcard", callbackFileCorrupt__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D7190);
+INCLUDE_ASM("fe/fememcard", callbackSaveFileCorrupt__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D72A8);
+INCLUDE_ASM("fe/fememcard", callbackFileNotFound__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D7318);
+INCLUDE_ASM("fe/fememcard", callbackConfirmFormat__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", cFEMemCard_callbackConfirmFormatDone);
 
-INCLUDE_ASM("fe/fememcard", func_001D7548);
+INCLUDE_ASM("fe/fememcard", callbackConfirmFormatFail__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", cFEMemCard_callbackConfirmDelete);
 
-INCLUDE_ASM("fe/fememcard", func_001D77E8);
+INCLUDE_ASM("fe/fememcard", callbackConfirmInvalidCard__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D7998);
+INCLUDE_ASM("fe/fememcard", callbackConfirmSaveTooBig__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D7B18);
+INCLUDE_ASM("fe/fememcard", callbackConfirmNoFreeBlocks__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", cFEMemCard_callbackFileExists);
 
-INCLUDE_ASM("fe/fememcard", func_001D7D70);
+INCLUDE_ASM("fe/fememcard", callbackCardChanged__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", cFEMemCard_callbackDeleteDone);
 
-INCLUDE_ASM("fe/fememcard", func_001D8020);
+INCLUDE_ASM("fe/fememcard", callbackDeleteFailed__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D8160);
+INCLUDE_ASM("fe/fememcard", callbackCardsChecked__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", callbackDisplayNoCards__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D8358);
+INCLUDE_ASM("fe/fememcard", callbackDisplayNoFiles__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D83A8);
+INCLUDE_ASM("fe/fememcard", callbackFileChecked__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D8530);
+INCLUDE_ASM("fe/fememcard", getPopup__10cFEMemCardPUsbT2iT2T2);
 
-INCLUDE_ASM("fe/fememcard", func_001D8670);
+INCLUDE_ASM("fe/fememcard", exitDelete__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D86A0);
+INCLUDE_ASM("fe/fememcard", exit__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D86B0);
+INCLUDE_ASM("fe/fememcard", startLoad__10cFEMemCard);
 
 INCLUDE_RODATA("fe/fememcard", D_004677A8);
 
@@ -116,9 +116,9 @@ INCLUDE_RODATA("fe/fememcard", D_004678B0);
 
 INCLUDE_RODATA("fe/fememcard", D_004678C8);
 
-INCLUDE_ASM("fe/fememcard", func_001D8700);
+INCLUDE_ASM("fe/fememcard", onPopupEvent__10cFEMemCardP8cUIStateUi);
 
-INCLUDE_ASM("fe/fememcard", func_001D8BE0);
+INCLUDE_ASM("fe/fememcard", cancel__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", exitSave__10cFEMemCard);
 #ifdef SKIP_ASM
@@ -132,15 +132,15 @@ void cFEMemCard::exitSave()
 
 INCLUDE_ASM("fe/fememcard", cFEMemCard_onInputBegin);
 
-INCLUDE_ASM("fe/fememcard", func_001D8D68);
+INCLUDE_ASM("fe/fememcard", displayStatusPopup__10cFEMemCard);
 
 INCLUDE_RODATA("fe/fememcard", D_00467940);
 
 INCLUDE_RODATA("fe/fememcard", D_00467950);
 
-INCLUDE_ASM("fe/fememcard", func_001D8DE0);
+INCLUDE_ASM("fe/fememcard", onUpdate__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D9258);
+INCLUDE_ASM("fe/fememcard", setMenuHighlight__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", SetLoadPressed__10cFEMemCardb);
 #ifdef SKIP_ASM
@@ -159,14 +159,14 @@ void cFEMemCard::SetLoadPressed(bool pressed)
 }
 #endif
 
-INCLUDE_ASM("fe/fememcard", func_001D9368);
+INCLUDE_ASM("fe/fememcard", updateStart__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", func_001D93A8__Fv);
 #ifdef SKIP_ASM
 void func_001D93A8() {}
 #endif
 
-INCLUDE_ASM("fe/fememcard", func_001D93B0);
+INCLUDE_ASM("fe/fememcard", updateSkip__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", func_001D93C0__Fv);
 #ifdef SKIP_ASM
@@ -183,9 +183,9 @@ INCLUDE_ASM("fe/fememcard", func_001D93D0__Fv);
 void func_001D93D0() {}
 #endif
 
-INCLUDE_ASM("fe/fememcard", func_001D93D8);
+INCLUDE_ASM("fe/fememcard", onLoseTransition__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", func_001D93E8);
+INCLUDE_ASM("fe/fememcard", triggerArrowPulse__10cFEMemCardPCcT1);
 
 INCLUDE_ASM("fe/fememcard", cFEMemCard_triggerDisplayState);
 
@@ -206,14 +206,14 @@ int cFEMemCard::checkNextAvailableDevice(cMCOverlayManager* manager, int device,
 }
 #endif
 
-INCLUDE_ASM("fe/fememcard", func_001D9818);
+INCLUDE_ASM("fe/fememcard", onGainFocus__10cFEMemCardP8cUIState);
 
 INCLUDE_ASM("fe/fememcard", func_001D9878__Fv);
 #ifdef SKIP_ASM
 void func_001D9878() {}
 #endif
 
-INCLUDE_ASM("fe/fememcard", func_001D9880);
+INCLUDE_ASM("fe/fememcard", displayFileOK__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", cFEMemCard_createReadBuffer);
 
@@ -223,5 +223,5 @@ INCLUDE_RODATA("fe/fememcard", D_00467990);
 
 INCLUDE_ASM("fe/fememcard", __15cFEPopupConfirmP9cUIEngineP8cUIStatePUsbT4iT4T4);
 
-INCLUDE_ASM("fe/fememcard", func_001D9A80);
+INCLUDE_ASM("fe/fememcard", initPopup__15cFEPopupConfirmPUsbT2iT2T2);
 

@@ -30,7 +30,7 @@ INCLUDE_ASM("fe/fepopup", func_001C5878);
 
 INCLUDE_ASM("fe/fepopup", func_001C58A0);
 
-INCLUDE_ASM("fe/fepopup", func_001C58D0);
+INCLUDE_ASM("fe/fepopup", getPopupConfirmation__10cPopupInfoi);
 
 INCLUDE_ASM("fe/fepopup", cScreenPopup_cScreenPopup);
 
@@ -38,13 +38,13 @@ INCLUDE_ASM("fe/fepopup", func_001C5A90);
 
 INCLUDE_ASM("fe/fepopup", cScreenPopup_onCreateScreen);
 
-INCLUDE_ASM("fe/fepopup", func_001C5B68);
+INCLUDE_ASM("fe/fepopup", onDestroyScreen__12cScreenPopup);
 
 INCLUDE_ASM("fe/fepopup", onGainFocus__12cScreenPopupP8cUIState);
 
 INCLUDE_ASM("fe/fepopup", cScreenPopup_onGainTransition);
 
-INCLUDE_ASM("fe/fepopup", func_001C5DD0);
+INCLUDE_ASM("fe/fepopup", onLoseTransition__12cScreenPopup);
 
 INCLUDE_ASM("fe/fepopup", redrawPopup__12cScreenPopup);
 
@@ -244,7 +244,7 @@ INCLUDE_RODATA("fe/fepopup", D_004660F8);
 
 INCLUDE_RODATA("fe/fepopup", D_00466110);
 
-INCLUDE_ASM("fe/fepopup", func_001CA180);
+INCLUDE_ASM("fe/fepopup", onWidgetMenu__12cScreenPopupP7cUIMenuUiUi);
 
 INCLUDE_ASM("fe/fepopup", onWidgetEvent__12cScreenPopupP8cUIThingUi);
 
@@ -270,17 +270,17 @@ void cScreenPopup::showWidgetSafe(cUIThing* thing)
 }
 #endif
 
-INCLUDE_ASM("fe/fepopup", func_001CA4F8);
+INCLUDE_ASM("fe/fepopup", handleEvent__12cScreenPopupiPv);
 
-INCLUDE_ASM("fe/fepopup", func_001CA528);
+INCLUDE_ASM("fe/fepopup", onUpdate__12cScreenPopup);
 
-INCLUDE_ASM("fe/fepopup", func_001CA578);
+INCLUDE_ASM("fe/fepopup", onRender2D__12cScreenPopup);
 
-INCLUDE_ASM("fe/fepopup", func_001CA598);
+INCLUDE_ASM("fe/fepopup", onPopupEvent__12cScreenPopupP8cUIStateUi);
 
 INCLUDE_ASM("fe/fepopup", cScreenPopup_checkAndFixTextEntry);
 
-INCLUDE_ASM("fe/fepopup", func_001CA8A0);
+INCLUDE_ASM("fe/fepopup", clear__13cBuyPopupInfo);
 
 INCLUDE_RODATA("fe/fepopup", D_004661A0);
 
@@ -292,7 +292,7 @@ INCLUDE_ASM("fe/fepopup", func_001CAA18);
 
 INCLUDE_ASM("fe/fepopup", cBuyPopupInfo_initBuyBolt);
 
-INCLUDE_ASM("fe/fepopup", func_001CABA8);
+INCLUDE_ASM("fe/fepopup", __16cUIStateBuyPopupP9cUIEngineP8cUIStatec);
 
 INCLUDE_ASM("fe/fepopup", onCreateScreen__16cUIStateBuyPopup);
 

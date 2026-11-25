@@ -17,13 +17,13 @@ void cAsyncSys::ASYNCSYS_Init(unsigned int bufferSize, int memFlags)
 }
 #endif
 
-INCLUDE_ASM("sound/asyncsys", func_0028A230);
+INCLUDE_ASM("sound/asyncsys", ASYNCSYS_DeInit__9cAsyncSys);
 
-INCLUDE_ASM("sound/asyncsys", func_0028A298);
+INCLUDE_ASM("sound/asyncsys", ASYNCSYS_StartLoad__9cAsyncSys);
 
 INCLUDE_ASM("sound/asyncsys", func_0028A558);
 
-INCLUDE_ASM("sound/asyncsys", func_0028A728);
+INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Cancel__9cAsyncSysi);
 
 INCLUDE_RODATA("sound/asyncsys", D_00482988);
 

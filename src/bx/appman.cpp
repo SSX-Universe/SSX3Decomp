@@ -50,7 +50,7 @@ void cAppMan::checkHalt()
 }
 #endif
 
-INCLUDE_ASM("bx/appman", func_00317348);
+INCLUDE_ASM("bx/appman", timerFunction__7cAppMan);
 
 INCLUDE_ASM("bx/appman", loadexecpurge__7cAppMan);
 #ifdef SKIP_ASM

@@ -4,7 +4,7 @@
 
 INCLUDE_ASM("world/chunkresolve", __13cChunkResolve);
 
-INCLUDE_ASM("world/chunkresolve", func_003AA3F0);
+INCLUDE_ASM("world/chunkresolve", resolveModel__13cChunkResolveP12tModelRecord);
 
 INCLUDE_ASM("world/chunkresolve", resolveModelHeirarchy__13cChunkResolveP12tModelRecord);
 
@@ -32,7 +32,7 @@ bool cChunkResolve::resolveParticleMesh(tParticleMeshRecord* mesh)
 }
 #endif
 
-INCLUDE_ASM("world/chunkresolve", func_003AA700);
+INCLUDE_ASM("world/chunkresolve", resolveParticleInstance__13cChunkResolveP23tParticleInstanceRecord);
 
 INCLUDE_ASM("world/chunkresolve", resolveMaterial__13cChunkResolveP15tMaterialRecord);
 #ifdef SKIP_ASM
@@ -64,7 +64,7 @@ bool cChunkResolve::resolveChannel(tChannelRecord* channel, void* base)
 }
 #endif
 
-INCLUDE_ASM("world/chunkresolve", func_003AA8F0);
+INCLUDE_ASM("world/chunkresolve", resolveInstance__13cChunkResolveP15tInstanceRecord);
 
 INCLUDE_ASM("world/chunkresolve", resolveSpline__13cChunkResolveP13tSplineRecord);
 

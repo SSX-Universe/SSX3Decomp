@@ -19,9 +19,9 @@ void cReplayFrame::clearFrame()
 
 INCLUDE_ASM("replay/frame", loadFrame__12cReplayFramePPc);
 
-INCLUDE_ASM("replay/frame", func_0026D730);
+INCLUDE_ASM("replay/frame", setRanking__12cReplayFrameii);
 
-INCLUDE_ASM("replay/frame", func_0026D740);
+INCLUDE_ASM("replay/frame", addReplayFrame__7cReplayP12cReplayFrame);
 
 INCLUDE_ASM("replay/frame", saveReplayFrame__7cReplayG16tReplayFrameType);
 
@@ -29,11 +29,11 @@ INCLUDE_ASM("replay/frame", func_0026D7D0);
 
 INCLUDE_ASM("replay/frame", saveFrame__7cReplayP15cReplayFramePtr);
 
-INCLUDE_ASM("replay/frame", func_0026D988);
+INCLUDE_ASM("replay/frame", saveBucket__7cReplayP15cReplayFramePtri);
 
-INCLUDE_ASM("replay/frame", func_0026DA88);
+INCLUDE_ASM("replay/frame", saveDeadBucket__7cReplayP15cReplayFramePtr);
 
-INCLUDE_ASM("replay/frame", func_0026DB88);
+INCLUDE_ASM("replay/frame", restoreReplayFrame__7cReplayP12cReplayFrame);
 
 INCLUDE_ASM("replay/frame", restoreFrame__7cReplayP12cReplayFrame);
 #ifdef SKIP_ASM
@@ -79,7 +79,7 @@ INCLUDE_ASM("replay/frame", cReplay_restoreObject);
 
 INCLUDE_ASM("replay/frame", cReplay_restoreDeadBucket);
 
-INCLUDE_ASM("replay/frame", func_0026E448);
+INCLUDE_ASM("replay/frame", findFrame__7cReplayi);
 
 INCLUDE_ASM("replay/frame", func_0026E468);
 

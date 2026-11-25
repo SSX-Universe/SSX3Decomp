@@ -76,7 +76,7 @@ int cFEAsyncManager::GetFreeAsyncFile()
 }
 #endif
 
-INCLUDE_ASM("fe/feasyncfile", func_001A3C50);
+INCLUDE_ASM("fe/feasyncfile", FlushFEAsyncTextures__15cFEAsyncManager);
 
 INCLUDE_ASM("fe/feasyncfile", cFEAsyncManager_LoadDataFile);
 

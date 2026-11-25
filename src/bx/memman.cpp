@@ -32,7 +32,7 @@ void cMemMan::internalFree(void* ptr)
 }
 #endif
 
-INCLUDE_ASM("bx/memman", func_00319B98);
+INCLUDE_ASM("bx/memman", internalBlockSize__7cMemManPCv);
 
 INCLUDE_ASM("bx/memman", cMemMan_internalResizeBlock);
 

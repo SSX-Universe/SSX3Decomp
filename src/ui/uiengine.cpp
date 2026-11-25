@@ -14,7 +14,7 @@ void UIAsciiToUnicode(unsigned short* dest, const char* src)
 }
 #endif
 
-INCLUDE_ASM("ui/uiengine", func_00397B08);
+INCLUDE_ASM("ui/uiengine", __9cUIEngine);
 
 INCLUDE_ASM("ui/uiengine", func_00397B70);
 
@@ -22,11 +22,11 @@ INCLUDE_ASM("ui/uiengine", cUIEngine_loadFile);
 
 INCLUDE_ASM("ui/uiengine", addScreenByHashName__9cUIEngineP8cUIStateUiP9cUIScreen);
 
-INCLUDE_ASM("ui/uiengine", func_00397DF8);
+INCLUDE_ASM("ui/uiengine", render2D__9cUIEngine);
 
 INCLUDE_ASM("ui/uiengine", func_00398018);
 
-INCLUDE_ASM("ui/uiengine", func_00398038);
+INCLUDE_ASM("ui/uiengine", update__9cUIEngine);
 
 INCLUDE_ASM("ui/uiengine", func_00398078);
 
@@ -49,11 +49,11 @@ cTextureElement* cUITextureBank::getElementByHashname(unsigned int hash)
 
 INCLUDE_ASM("ui/uiengine", func_003983B8);
 
-INCLUDE_ASM("ui/uiengine", func_003983F0);
+INCLUDE_ASM("ui/uiengine", getFontByHashName__16cUIFontInterfaceUi);
 
-INCLUDE_ASM("ui/uiengine", func_00398438);
+INCLUDE_ASM("ui/uiengine", purgeFonts__16cUIFontInterface);
 
-INCLUDE_ASM("ui/uiengine", func_003984B0);
+INCLUDE_ASM("ui/uiengine", addFontEntry__16cUIFontInterfaceiPcUi);
 
 INCLUDE_RODATA("ui/uiengine", D_00493D80);
 

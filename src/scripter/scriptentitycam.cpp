@@ -10,7 +10,7 @@ cScriptEntityCamera::cScriptEntityCamera()
 }
 #endif
 
-INCLUDE_ASM("scripter/scriptentitycam", func_002830C8);
+INCLUDE_ASM("scripter/scriptentitycam", OnInSeqLock__19cScriptEntityCameraP19cScriptPlayerEntityi);
 
-INCLUDE_ASM("scripter/scriptentitycam", func_00283180);
+INCLUDE_ASM("scripter/scriptentitycam", OnInSeqRelease__19cScriptEntityCameraP19cScriptPlayerEntityi);
 

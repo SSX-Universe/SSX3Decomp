@@ -2,11 +2,11 @@
 #include "inseq/inseq.h"
 #include "inseq/scriptplayermain.h"
 
-INCLUDE_ASM("inseq/inseq", func_002722E0);
+INCLUDE_ASM("inseq/inseq", __11cScriptHeapPci);
 
-INCLUDE_ASM("inseq/inseq", func_00272308);
+INCLUDE_ASM("inseq/inseq", AllocMem__11cScriptHeapUi);
 
-INCLUDE_ASM("inseq/inseq", func_002723A8);
+INCLUDE_ASM("inseq/inseq", FreeMem__11cScriptHeapPc);
 
 INCLUDE_ASM("inseq/inseq", func_00272488);
 
@@ -34,11 +34,11 @@ INCLUDE_ASM("inseq/inseq", __6cInSeqPcUiiP10cInSeqComm);
 
 INCLUDE_ASM("inseq/inseq", func_002728D0);
 
-INCLUDE_ASM("inseq/inseq", func_002728F8);
+INCLUDE_ASM("inseq/inseq", UpdateFrame__6cInSeq);
 
-INCLUDE_ASM("inseq/inseq", func_00272938);
+INCLUDE_ASM("inseq/inseq", ReadyPlayer__6cInSeqPCc);
 
-INCLUDE_ASM("inseq/inseq", func_002729A8);
+INCLUDE_ASM("inseq/inseq", RecyclePlayer__6cInSeqi);
 
 INCLUDE_ASM("inseq/inseq", func_00272A50);
 
@@ -138,47 +138,47 @@ INCLUDE_ASM("inseq/inseq", func_00273860);
 
 INCLUDE_ASM("inseq/inseq", func_002738F8);
 
-INCLUDE_ASM("inseq/inseq", func_00273938);
+INCLUDE_ASM("inseq/inseq", __19cScriptPlayerEntity);
 
 INCLUDE_ASM("inseq/inseq", func_00273970);
 
-INCLUDE_ASM("inseq/inseq", func_002739B8);
+INCLUDE_ASM("inseq/inseq", Init__19cScriptPlayerEntityPCcP17cScriptPlayerMain);
 
-INCLUDE_ASM("inseq/inseq", func_00273A00);
+INCLUDE_ASM("inseq/inseq", DeInit__19cScriptPlayerEntity);
 
-INCLUDE_ASM("inseq/inseq", func_00273A60);
+INCLUDE_ASM("inseq/inseq", SetEntityVariation__19cScriptPlayerEntityi);
 
-INCLUDE_ASM("inseq/inseq", func_00273AA8);
+INCLUDE_ASM("inseq/inseq", SetupPlay__19cScriptPlayerEntity);
 
-INCLUDE_ASM("inseq/inseq", func_00273D20);
+INCLUDE_ASM("inseq/inseq", ExecutePlay__19cScriptPlayerEntity);
 
-INCLUDE_ASM("inseq/inseq", func_00273DC0);
+INCLUDE_ASM("inseq/inseq", Stop__19cScriptPlayerEntity);
 
-INCLUDE_ASM("inseq/inseq", func_00273F68);
+INCLUDE_ASM("inseq/inseq", Restart__19cScriptPlayerEntity);
 
-INCLUDE_ASM("inseq/inseq", func_00274100);
+INCLUDE_ASM("inseq/inseq", Update__19cScriptPlayerEntityfffb);
 
 INCLUDE_ASM("inseq/inseq", func_00274230);
 
 INCLUDE_ASM("inseq/inseq", SetEntityComm__19cScriptPlayerEntityP16cInSeqCommEntity);
 
-INCLUDE_ASM("inseq/inseq", func_002742C8);
+INCLUDE_ASM("inseq/inseq", GetChannel__19cScriptPlayerEntityi);
 
 INCLUDE_ASM("inseq/inseq", func_002742E0);
 
 INCLUDE_ASM("inseq/inseq", func_00274318);
 
-INCLUDE_ASM("inseq/inseq", func_00274348);
+INCLUDE_ASM("inseq/inseq", GetScriptLength__19cScriptPlayerEntity);
 
 INCLUDE_ASM("inseq/inseq", func_00274358);
 
-INCLUDE_ASM("inseq/inseq", func_00274380);
+INCLUDE_ASM("inseq/inseq", GetCurrVariation__19cScriptPlayerEntity);
 
 INCLUDE_ASM("inseq/inseq", func_00274388);
 
 INCLUDE_ASM("inseq/inseq", func_00274398);
 
-INCLUDE_ASM("inseq/inseq", func_002743A0);
+INCLUDE_ASM("inseq/inseq", GetProjectID__19cScriptPlayerEntity);
 
 INCLUDE_ASM("inseq/inseq", func_002743B0);
 
@@ -188,17 +188,17 @@ INCLUDE_ASM("inseq/inseq", func_002743C8);
 
 INCLUDE_ASM("inseq/inseq", func_002743D8);
 
-INCLUDE_ASM("inseq/inseq", func_002743E8);
+INCLUDE_ASM("inseq/inseq", DoFrameUpdate__19cScriptPlayerEntityff);
 
-INCLUDE_ASM("inseq/inseq", func_00274518);
+INCLUDE_ASM("inseq/inseq", __17cScriptPlayerMain);
 
 INCLUDE_ASM("inseq/inseq", func_00274578);
 
-INCLUDE_ASM("inseq/inseq", func_002745C0);
+INCLUDE_ASM("inseq/inseq", Init__17cScriptPlayerMainPCcP6cInSeqi);
 
-INCLUDE_ASM("inseq/inseq", func_002746F8);
+INCLUDE_ASM("inseq/inseq", DeInit__17cScriptPlayerMain);
 
-INCLUDE_ASM("inseq/inseq", func_00274808);
+INCLUDE_ASM("inseq/inseq", SetPlaySpeed__17cScriptPlayerMainf);
 
 INCLUDE_ASM("inseq/inseq", func_00274810);
 
@@ -253,9 +253,9 @@ void cScriptPlayerMain::Resume()
 
 INCLUDE_ASM("inseq/inseq", UpdateFrame__17cScriptPlayerMain);
 
-INCLUDE_ASM("inseq/inseq", func_00274C10);
+INCLUDE_ASM("inseq/inseq", SetUserData__17cScriptPlayerMainPv);
 
-INCLUDE_ASM("inseq/inseq", func_00274C20);
+INCLUDE_ASM("inseq/inseq", GetEntity__17cScriptPlayerMaini);
 
 INCLUDE_ASM("inseq/inseq", GetHeader__17cScriptPlayerMainPCc);
 
@@ -263,19 +263,19 @@ INCLUDE_ASM("inseq/inseq", func_00274C58);
 
 INCLUDE_ASM("inseq/inseq", func_00274C60);
 
-INCLUDE_ASM("inseq/inseq", func_00274C68);
+INCLUDE_ASM("inseq/inseq", GetNumEntities__17cScriptPlayerMain);
 
-INCLUDE_ASM("inseq/inseq", func_00274C70);
+INCLUDE_ASM("inseq/inseq", GetScriptLength__17cScriptPlayerMain);
 
 INCLUDE_ASM("inseq/inseq", GetNumUpdatesToEndLeft__17cScriptPlayerMain);
 
-INCLUDE_ASM("inseq/inseq", func_00274D70);
+INCLUDE_ASM("inseq/inseq", GetInSeqCommInterface__17cScriptPlayerMain);
 
 INCLUDE_ASM("inseq/inseq", func_00274D90);
 
-INCLUDE_ASM("inseq/inseq", func_00274DE0);
+INCLUDE_ASM("inseq/inseq", DoUpdateFrame__17cScriptPlayerMain);
 
-INCLUDE_ASM("inseq/inseq", func_002751A0);
+INCLUDE_ASM("inseq/inseq", DoUpdate__17cScriptPlayerMainfff);
 
 INCLUDE_RODATA("inseq/inseq", D_004818F0);
 

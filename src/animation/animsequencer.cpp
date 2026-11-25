@@ -3,15 +3,15 @@
 
 INCLUDE_ASM("animation/animsequencer", func_00313508);
 
-INCLUDE_ASM("animation/animsequencer", func_003135B0);
+INCLUDE_ASM("animation/animsequencer", updateSubAnim__13cAnimSequenceif);
 
-INCLUDE_ASM("animation/animsequencer", func_00313800);
+INCLUDE_ASM("animation/animsequencer", updateWeight__13cAnimSequencef);
 
-INCLUDE_ASM("animation/animsequencer", func_00313868);
+INCLUDE_ASM("animation/animsequencer", checkTriggers__13cAnimSequenceff);
 
-INCLUDE_ASM("animation/animsequencer", func_00313938);
+INCLUDE_ASM("animation/animsequencer", checkTriggersAtTime__13cAnimSequencef);
 
-INCLUDE_ASM("animation/animsequencer", func_003139A8);
+INCLUDE_ASM("animation/animsequencer", setEndTriggers__13cAnimSequence);
 
 INCLUDE_ASM("animation/animsequencer", fadeWeight__13cAnimSequenceff);
 #ifdef SKIP_ASM
@@ -37,9 +37,9 @@ void cAnimSequence::fadeOutAndExpire(float time)
 }
 #endif
 
-INCLUDE_ASM("animation/animsequencer", func_00313A70);
+INCLUDE_ASM("animation/animsequencer", addTrigger__13cAnimSequencefi);
 
-INCLUDE_ASM("animation/animsequencer", func_00313AD8);
+INCLUDE_ASM("animation/animsequencer", addEndTrigger__13cAnimSequencei);
 
 INCLUDE_ASM("animation/animsequencer", func_00313B38);
 
@@ -73,23 +73,23 @@ void cAnimSequence::removeAllTriggers()
 }
 #endif
 
-INCLUDE_ASM("animation/animsequencer", func_00313C50);
+INCLUDE_ASM("animation/animsequencer", setSubAnim__13cAnimSequenceiG7tAnimID);
 
-INCLUDE_ASM("animation/animsequencer", func_00313CF0);
+INCLUDE_ASM("animation/animsequencer", setSubAnimTime__13cAnimSequenceif);
 
 INCLUDE_ASM("animation/animsequencer", func_00313D10);
 
-INCLUDE_ASM("animation/animsequencer", func_00313D28);
+INCLUDE_ASM("animation/animsequencer", setSubAnimWeight__13cAnimSequenceif);
 
-INCLUDE_ASM("animation/animsequencer", func_00313D40);
+INCLUDE_ASM("animation/animsequencer", setSubAnimType__13cAnimSequenceiQ213cAnimSequence13eSequenceType);
 
 INCLUDE_ASM("animation/animsequencer", func_00313D58);
 
-INCLUDE_ASM("animation/animsequencer", func_00313D70);
+INCLUDE_ASM("animation/animsequencer", getNetWeight__13cAnimSequencei);
 
-INCLUDE_ASM("animation/animsequencer", func_00313DD0);
+INCLUDE_ASM("animation/animsequencer", writeToReplayFrame__13cAnimSequenceP14cBxReplayFrame);
 
-INCLUDE_ASM("animation/animsequencer", func_00314050);
+INCLUDE_ASM("animation/animsequencer", readFromReplayFrame__13cAnimSequenceP14cBxReplayFrame);
 
 INCLUDE_ASM("animation/animsequencer", init__14cAnimSequencer);
 #ifdef SKIP_ASM
@@ -100,17 +100,17 @@ void cAnimSequencer::init()
 }
 #endif
 
-INCLUDE_ASM("animation/animsequencer", func_003142F8);
+INCLUDE_ASM("animation/animsequencer", newSequence__14cAnimSequenceri);
 
-INCLUDE_ASM("animation/animsequencer", func_00314368);
+INCLUDE_ASM("animation/animsequencer", appendSequence__14cAnimSequencerP13cAnimSequence);
 
 INCLUDE_ASM("animation/animsequencer", func_003143C8);
 
-INCLUDE_ASM("animation/animsequencer", func_00314418);
+INCLUDE_ASM("animation/animsequencer", getAnimBlendFrames__14cAnimSequencerP15tAnimBlendFramei);
 
-INCLUDE_ASM("animation/animsequencer", func_00314518);
+INCLUDE_ASM("animation/animsequencer", playAndHold__14cAnimSequenceriG7tAnimIDf);
 
-INCLUDE_ASM("animation/animsequencer", func_00314588);
+INCLUDE_ASM("animation/animsequencer", playAndLoop__14cAnimSequenceriG7tAnimIDf);
 
 INCLUDE_ASM("animation/animsequencer", expire__14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM
@@ -181,9 +181,9 @@ INCLUDE_ASM("animation/animsequencer", func_00314788);
 
 INCLUDE_ASM("animation/animsequencer", func_003147B8);
 
-INCLUDE_ASM("animation/animsequencer", func_003147F0);
+INCLUDE_ASM("animation/animsequencer", writeToReplayFrame__14cAnimSequencerP14cBxReplayFrame);
 
-INCLUDE_ASM("animation/animsequencer", func_00314880);
+INCLUDE_ASM("animation/animsequencer", readFromReplayFrame__14cAnimSequencerP14cBxReplayFrame);
 
 INCLUDE_RODATA("animation/animsequencer", D_0048A5B0);
 

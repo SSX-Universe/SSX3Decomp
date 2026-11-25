@@ -10,7 +10,7 @@ INCLUDE_ASM("world/wscriptcache", func_003AC9E0);
 
 INCLUDE_ASM("world/wscriptcache", func_003ACA10);
 
-INCLUDE_ASM("world/wscriptcache", func_003ACA38);
+INCLUDE_ASM("world/wscriptcache", getScriptBase__C13cWScriptCacheUi);
 
-INCLUDE_ASM("world/wscriptcache", func_003ACA50);
+INCLUDE_ASM("world/wscriptcache", __18cWScriptCacheEntry);
 

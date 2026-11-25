@@ -1,7 +1,7 @@
 #include "common.h"
 #include "movie/movieplayer.h"
 
-INCLUDE_ASM("movie/movieplayer", func_002535F8);
+INCLUDE_ASM("movie/movieplayer", purge__12cMoviePlayer);
 
 INCLUDE_ASM("movie/movieplayer", startPlay__12cMoviePlayer);
 
@@ -46,11 +46,11 @@ void cMoviePlayer::asyncResume()
 }
 #endif
 
-INCLUDE_ASM("movie/movieplayer", func_00253AA0);
+INCLUDE_ASM("movie/movieplayer", SetSSXREALDefaults__12cMoviePlayer);
 
-INCLUDE_ASM("movie/movieplayer", func_00253AD0);
+INCLUDE_ASM("movie/movieplayer", SSXAllocMemFunc__12cMoviePlayerPCciiii);
 
-INCLUDE_ASM("movie/movieplayer", func_00253AF8);
+INCLUDE_ASM("movie/movieplayer", SSXFreeMemFunc__12cMoviePlayerPv);
 
 INCLUDE_ASM("movie/movieplayer", func_00253B18);
 

@@ -31,11 +31,11 @@ INCLUDE_ASM("world/world", func_003A6948);
 
 INCLUDE_ASM("world/world", load__6cWorldPCcPQ24nash4Nash);
 
-INCLUDE_ASM("world/world", func_003A6B78);
+INCLUDE_ASM("world/world", getWScriptHeaderId__C6cWorldPC15tInstanceRecordi);
 
-INCLUDE_ASM("world/world", func_003A6BA8);
+INCLUDE_ASM("world/world", getNumGlobalScripts__C6cWorldUi);
 
-INCLUDE_ASM("world/world", func_003A6BD8);
+INCLUDE_ASM("world/world", getGlobalScripts__C6cWorldUi);
 
 INCLUDE_ASM("world/world", getNumProcessScripts__C6cWorldUi);
 #ifdef SKIP_ASM
@@ -59,13 +59,13 @@ INCLUDE_RODATA("world/world", D_00494D68);
 
 INCLUDE_RODATA("world/world", D_00494D78);
 
-INCLUDE_ASM("world/world", func_003A6C68);
+INCLUDE_ASM("world/world", getNumMissionScripts__C6cWorldUi);
 
-INCLUDE_ASM("world/world", func_003A6C98);
+INCLUDE_ASM("world/world", getMissionScripts__C6cWorldUi);
 
-INCLUDE_ASM("world/world", func_003A6CC8);
+INCLUDE_ASM("world/world", getSphereTreeInfo__6cWorldPC15tInstanceRecord);
 
-INCLUDE_ASM("world/world", func_003A6CD8);
+INCLUDE_ASM("world/world", getPolyModelInfo__6cWorldPC15tInstanceRecord);
 
 INCLUDE_ASM("world/world", func_003A6CE8);
 

@@ -121,7 +121,7 @@ void cKeyboardPopup::moveDownRows()
 
 INCLUDE_ASM("fe/fefullkeyboard", pressKey__14cKeyboardPopupb);
 
-INCLUDE_ASM("fe/fefullkeyboard", func_001CC620);
+INCLUDE_ASM("fe/fefullkeyboard", AddAsciiEdit__14cKeyboardPopupc);
 
 INCLUDE_ASM("fe/fefullkeyboard", func_001CC6E8);
 
@@ -166,7 +166,7 @@ void cKeyboardPopup::setMaxCharacters(int iMaxCharacters)
 }
 #endif
 
-INCLUDE_ASM("fe/fefullkeyboard", func_001CD0B0);
+INCLUDE_ASM("fe/fefullkeyboard", setMinCharacters__14cKeyboardPopupi);
 
 INCLUDE_ASM("fe/fefullkeyboard", getObjName__14cKeyboardPopupiPcb);
 
@@ -206,9 +206,9 @@ void cKeyboardPopup::setIncludeKey(eScreenFullKeyboard key, bool include, eKeySt
 }
 #endif
 
-INCLUDE_ASM("fe/fefullkeyboard", func_001CE408);
+INCLUDE_ASM("fe/fefullkeyboard", setDisableShiftNumbers__14cKeyboardPopupb);
 
-INCLUDE_ASM("fe/fefullkeyboard", func_001CE468);
+INCLUDE_ASM("fe/fefullkeyboard", setIncludeQuickKeyRow__14cKeyboardPopupb);
 
 INCLUDE_ASM("fe/fefullkeyboard", setScale__14cKeyboardPopupP7cUIText);
 #ifdef SKIP_ASM
