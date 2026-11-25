@@ -802,6 +802,7 @@ LightningBlueColour__11cScreenTint = 0x00397058; //type:func
 
 printf__9cBXStringPCce = 0x003194A8; //type:func
 _9cBXString$EmptyString = 0x004A3E90; // size:0x4
+_8t4Vector$Origin = 0x004FF130; // size:0x10
 
 setFocus__5cMenui = 0x002CBE68; //type:func
 prevFocus__5cMenu = 0x002CABE0; //type:func
@@ -1370,6 +1371,8 @@ IsEntityInUseByPlayer__21cScriptDatabaseObjectii = 0x0027D2C8; //type:func
 Play__6cInSeqib = 0x00272AD0; //type:func
 Play__17cScriptPlayerMainb = 0x00274830; //type:func
 
+playFrameByThread__9cUIScreenP9cUIThread = 0x0039C978; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1867,7 +1870,7 @@ cGameComm_syncGame = 0x00258448; //type:func
 cBucketMan_init = 0x003549E0; //type:func
 cWorld_cWorld = 0x003A6688; //type:func
 cPlaybackMan_cPlaybackMan = 0x0026C458; //type:func
-cBucketMan_purgeBucket = 0x00355118; //type:func
+purgeBucket__10cBucketMani = 0x00355118; //type:func
 resetMap__6cWorld = 0x003A6800; //type:func
 cLensFxMan_construct = 0x002EC3E0; //type:func
 cPlaybackMan_update = 0x0026C5F8; //type:func

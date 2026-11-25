@@ -14,6 +14,9 @@ public:
 
     void deleteThread();
     bool isPrimary() const { return mIsPrimary; }
+    bool isActive() const { return mIsActive; }
+    unsigned short getCurrentFrameNumber() const { return mCurrentFrameNumber; }
+    unsigned short getLastFrameNumber() const { return mLastFrameNumber; }
 
     /* 0x0C */ unsigned short mCurrentFrameNumber;
     /* 0x0E */ unsigned short mLastFrameNumber;

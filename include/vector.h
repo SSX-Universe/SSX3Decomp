@@ -30,6 +30,8 @@ struct __attribute__((aligned(16))) t4Vector {
     /* 0x4 */ float y;
     /* 0x8 */ float z;
     /* 0xC */ float w;
+
+    static const t4Vector Origin; // (0, 0, 0, 1); t4vect::Origin in the PSP build
 };
 
 // An axis-aligned bounding box (names from the PSP debug info). Size 0x20.

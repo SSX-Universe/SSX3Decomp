@@ -12,6 +12,17 @@ INCLUDE_ASM("object/objnode", func_003549D0);
 INCLUDE_ASM("object/objnode", cBucketMan_init);
 
 INCLUDE_ASM("object/objnode", purge__10cBucketMan);
+#ifdef SKIP_ASM
+void cBucketMan::purge()
+{
+    for (int i = 0; i < NumBuckets; i++) {
+        purgeBucket(i);
+    }
+    delete[] Buckets;
+    Buckets = 0;
+    NumBuckets = 0;
+}
+#endif
 
 INCLUDE_ASM("object/objnode", cBucketMan_add);
 
@@ -86,7 +97,7 @@ INCLUDE_ASM("object/objnode", func_00355028);
 
 INCLUDE_ASM("object/objnode", func_003550A0);
 
-INCLUDE_ASM("object/objnode", cBucketMan_purgeBucket);
+INCLUDE_ASM("object/objnode", purgeBucket__10cBucketMani);
 
 INCLUDE_ASM("object/objnode", purgeBucket__10cBucketManiUi);
 

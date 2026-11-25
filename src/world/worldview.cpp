@@ -21,6 +21,30 @@ void cWorldView::purge() {}
 #endif
 
 INCLUDE_ASM("world/worldview", reset__10cWorldView);
+#ifdef SKIP_ASM
+// Forgets the loaded world: no sections, an empty bound box and both stream focuses at the origin.
+void cWorldView::reset()
+{
+    mp_WorldCache = 0;
+    mp_Hdr = 0;
+    mp_Section = 0;
+    mp_Nodes = 0;
+    mp_Hulls = 0;
+    m_WorldBoundBox.MinPoint = t4Vector::Origin;
+    m_WorldBoundBox.MaxPoint = t4Vector::Origin;
+    unsigned int i;
+    for (i = 0; i < 64; i++) {
+        mp_SectionState[i].state = kSection_Empty;
+        mp_SectionState[i].priority = 0.0f;
+    }
+    for (i = 0; i < kStreamFocus_Num; i++) {
+        m_StreamFocus[i].m_bActive = false;
+        setFocus((eStreamFocusID)i, t4Vector::Origin, 0.0f);
+    }
+    m_uiNumSectionsLoaded = 0;
+    m_uiNumSectionsActive = 0;
+}
+#endif
 
 INCLUDE_ASM("world/worldview", update__10cWorldView);
 

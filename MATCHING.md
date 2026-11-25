@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,377 | 9.12% |
+| Matching | 1,380 | 9.14% |
 | Partial | 43 | 0.28% |
-| Not started | 13,672 | 90.59% |
+| Not started | 13,669 | 90.57% |
 | **Total** | **15,092** | |
 
-Code matched: 91,520 of 3,321,060 bytes (2.76%).
+Code matched: 92,168 of 3,321,060 bytes (2.78%).
 
 ## Per-file summary
 
@@ -45,12 +45,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerman` | 10 | 0 | 10 | 20 |
 | `fe/fefullkeyboard` | 10 | 0 | 38 | 48 |
 | `replay/replay` | 9 | 1 | 45 | 55 |
+| `world/worldview` | 9 | 1 | 16 | 26 |
 | `ai/ai` | 9 | 0 | 51 | 60 |
 | `fe/fememcard` | 8 | 1 | 57 | 66 |
 | `fe/fepopup` | 7 | 2 | 73 | 82 |
 | `ui/uitext` | 9 | 0 | 6 | 15 |
 | `world/chunkresolve` | 9 | 0 | 16 | 25 |
-| `world/worldview` | 8 | 1 | 17 | 26 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
 | `object/modifierblock` | 8 | 0 | 20 | 28 |
 | `replay/frame` | 8 | 0 | 20 | 28 |
@@ -66,6 +66,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/game` | 6 | 0 | 31 | 37 |
 | `main/gamerender` | 6 | 0 | 88 | 94 |
 | `object/movenode` | 6 | 0 | 55 | 61 |
+| `object/objnode` | 6 | 0 | 15 | 21 |
 | `render/particle` | 6 | 0 | 40 | 46 |
 | `replay/frameptr` | 6 | 0 | 9 | 15 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
@@ -75,9 +76,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatebigradio` | 5 | 0 | 29 | 34 |
 | `inseq/inseq` | 5 | 0 | 106 | 111 |
 | `luno/lunotable` | 4 | 1 | 20 | 25 |
-| `object/objnode` | 5 | 0 | 16 | 21 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `scripter/scriptdbobject` | 5 | 0 | 10 | 15 |
+| `ui/uiscreen` | 5 | 0 | 27 | 32 |
 | `world/streamman` | 5 | 0 | 6 | 11 |
 | `world/world` | 5 | 0 | 14 | 19 |
 | `be/beintoption` | 4 | 0 | 12 | 16 |
@@ -96,7 +97,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmonitor` | 4 | 0 | 15 | 19 |
 | `sound/icepick/worldtriggermanager` | 4 | 0 | 34 | 38 |
 | `ui/uianimation` | 4 | 0 | 8 | 12 |
-| `ui/uiscreen` | 4 | 0 | 28 | 32 |
 | `ui/uistatestack` | 3 | 1 | 11 | 15 |
 | `worldpainter/worldpainterquery` | 4 | 0 | 107 | 111 |
 | `ai/airpredictor` | 3 | 0 | 3 | 6 |
@@ -6615,10 +6615,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/objnode`
 
-5 matching, 0 partial, 16 not started (21 total)
+6 matching, 0 partial, 15 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBucketMan::purge` | Matching | 98.08% | 208 |
 | `cBucketMan::first(int)` | Matching | 90.00% | 40 |
 | `cBucketMan::last(int)` | Matching | 90.00% | 40 |
 | `cBucketMan::next(cObjNode *, int)` | Matching | 90.00% | 40 |
@@ -7413,12 +7414,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uiscreen`
 
-4 matching, 0 partial, 28 not started (32 total)
+5 matching, 0 partial, 27 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIScreen::getPrimaryThread` | Matching | 100.00% | 96 |
 | `cUIScreen::jumpToFrame(unsigned short)` | Matching | 100.00% | 80 |
+| `cUIScreen::update` | Matching | 98.28% | 232 |
 | `cUIScreen::getObjectByHashName(unsigned int)` | Matching | 95.83% | 96 |
 | `cUIScreen::getFrameByLabel(unsigned int)` | Matching | 94.44% | 72 |
 
@@ -7895,7 +7897,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldview`
 
-8 matching, 1 partial, 17 not started (26 total)
+9 matching, 1 partial, 16 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7903,6 +7905,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldView::getFocus(eStreamFocusID, t4Vector &, float &)` | Matching | 100.00% | 144 |
 | `cWorldView::getTestFocus(eStreamFocusID, t4Vector &, float &)` | Matching | 100.00% | 144 |
 | `cWorldView::isSectionLoaded(unsigned int)` | Matching | 100.00% | 56 |
+| `cWorldView::reset` | Matching | 98.08% | 208 |
 | `cWorldView::~cWorldView(void)` | Matching | 94.44% | 72 |
 | `cWorldView::getSectionName(unsigned int)` | Matching | 92.86% | 56 |
 | `cWorldView::isSectionUnLoaded(unsigned int)` | Matching | 92.86% | 56 |

@@ -27,6 +27,7 @@ class cUIGroup : public cUIThing {
 public:
     virtual cUIThing* getObjectByHashName(unsigned int hashName);
     virtual void render2D(float x, float y);
+    virtual void update(unsigned short frame);
 
     /* 0x74 */ cList mList;
 };

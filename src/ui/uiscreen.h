@@ -33,6 +33,8 @@ public:
     unsigned short getFrameByLabel(unsigned int hashname);
     cUIEngine* getEngine() { return mpState->getEngine(); }
     cUIThread* getPrimaryThread();
+    void playFrameByThread(cUIThread* thread);
+    void update();
     cUIThing* getObjectByHashName(unsigned int hashname);
     void playFrame(unsigned short frame, cUIThread::tType type);
     void jumpToFrame(unsigned short frame);
@@ -42,7 +44,7 @@ public:
     /* 0x34 */ tUIKeyframeBlock* mpKeyframeBlock;
     /* 0x38 */ tUIObjectBlock* mpObjectBlock;
     /* 0x3C */ cUIThing** mppObjectList;
-    /* 0x40 */ char Unknown40[0x90];
+    /* 0x40 */ cUIGroup mRootGroup;
     /* 0xD0 */ cUIState* mpState; // 0xE0 in the PSP build
 };
 

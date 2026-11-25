@@ -56,7 +56,7 @@ void cUIScreen::jumpToFrame(unsigned short frame)
 
 INCLUDE_ASM("ui/uiscreen", playFrame__9cUIScreenUsQ29cUIThread5tType);
 
-INCLUDE_ASM("ui/uiscreen", func_0039C978);
+INCLUDE_ASM("ui/uiscreen", playFrameByThread__9cUIScreenP9cUIThread);
 
 INCLUDE_ASM("ui/uiscreen", func_0039CBC8);
 
@@ -91,6 +91,38 @@ INCLUDE_ASM("ui/uiscreen", cUIScreen_createObjectByStruct);
 INCLUDE_ASM("ui/uiscreen", func_0039D758);
 
 INCLUDE_ASM("ui/uiscreen", update__9cUIScreen);
+#ifdef SKIP_ASM
+// Advances the threads whose frame changed, deleting those that finished, then updates the objects at the
+// primary thread's frame (or the first thread's, or 0xFFFF when there are none).
+void cUIScreen::update()
+{
+    cUIThread* thread = static_cast<cUIThread*>(mThreads.first());
+    if (thread != 0) {
+        while (!thread->isSentinel()) {
+            cUIThread* next = static_cast<cUIThread*>(thread->next());
+            if (thread->getLastFrameNumber() != thread->getCurrentFrameNumber()) {
+                playFrameByThread(thread);
+                if (!thread->isActive()) {
+                    thread->removeFromList();
+                    delete thread;
+                }
+            }
+            thread = next;
+        }
+    }
+    unsigned short frame = 0xFFFF;
+    cUIThread* primary = getPrimaryThread();
+    if (primary != 0) {
+        frame = primary->getCurrentFrameNumber();
+    } else {
+        cUIThread* first = static_cast<cUIThread*>(mThreads.first());
+        if (first != 0) {
+            frame = first->getCurrentFrameNumber();
+        }
+    }
+    mRootGroup.update(frame);
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", getObjectByHashName__9cUIScreenUi);
 #ifdef SKIP_ASM
