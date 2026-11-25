@@ -1,4 +1,5 @@
 #include "common.h"
+#include "inseq/scriptplayermain.h"
 #include "scripter/ssxscriptengine.h"
 
 INCLUDE_ASM("scripter/bxscriptengine", __15cBXScriptEngine);
@@ -93,6 +94,13 @@ INCLUDE_ASM("scripter/bxscriptengine", func_00282BB0);
 INCLUDE_ASM("scripter/bxscriptengine", func_00282BC0);
 
 INCLUDE_ASM("scripter/bxscriptengine", GetRequestHandleFromPlayer__15cBXScriptEngineP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+int cBXScriptEngine::GetRequestHandleFromPlayer(cScriptPlayerMain* pPlayer)
+{
+    tScriptRequestInfo* request = (tScriptRequestInfo*)pPlayer->mpUserData;
+    return request->requestHandle;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282BF0);
 

@@ -1,1 +1,35 @@
-//Known file in project
+#ifndef FE_OVSTATEPAUSE_H
+#define FE_OVSTATEPAUSE_H
+
+#include "common.h"
+
+#include "_Unknown/cOVTemplate_PauseMenu.h"
+
+// The pause menus. Each one fills in its option list and menu type, then runs the template's setup.
+class cOVState_PAUSE_COMPETE : public cOVTemplate_PauseMenu {
+public:
+    void onCreateScreen();
+};
+
+class cOVState_PAUSE_BIGCHAL : public cOVTemplate_PauseMenu {
+public:
+    void onCreateScreen();
+};
+
+class cOVState_PAUSE_FREERIDE : public cOVTemplate_PauseMenu {
+public:
+    void onCreateScreen();
+};
+
+class cOVState_PAUSE_SPOKE : public cOVTemplate_PauseMenu {
+public:
+    void onCreateScreen();
+};
+
+class cOVState_PAUSE_QUICKPLAY : public cOVTemplate_PauseMenu {
+public:
+    void onCreateScreen();
+};
+
+
+#endif /* FE_OVSTATEPAUSE_H */

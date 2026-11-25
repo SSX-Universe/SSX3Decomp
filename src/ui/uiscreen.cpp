@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ui/uiscreen.h"
 
 INCLUDE_ASM("ui/uiscreen", func_0039C558);
 
@@ -7,6 +8,21 @@ INCLUDE_ASM("ui/uiscreen", cUIScreen_setData);
 INCLUDE_ASM("ui/uiscreen", func_0039C728);
 
 INCLUDE_ASM("ui/uiscreen", getFrameByLabel__9cUIScreenUi);
+#ifdef SKIP_ASM
+// Returns the frame number of the keyframe labelled hashname, or 0xFFFF.
+unsigned short cUIScreen::getFrameByLabel(unsigned int hashname)
+{
+    tUIKeyframeBlock* block = mpKeyframeBlock;
+    tUIFrameHeader* frame = (tUIFrameHeader*)(block + 1);
+    for (unsigned int i = 0; i < block->mNumFrames; i++) {
+        if (frame->mHashID == hashname) {
+            return frame->mFrameNumber;
+        }
+        frame = (tUIFrameHeader*)((char*)frame + frame->mByteSize);
+    }
+    return 0xFFFF;
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", getPrimaryThread__9cUIScreen);
 

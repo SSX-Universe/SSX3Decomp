@@ -38,6 +38,15 @@ INCLUDE_ASM("scripter/ssxscriptengine", GetScriptIndex__8tNISListi);
 INCLUDE_ASM("scripter/ssxscriptengine", GetScriptPlayer__8tNISListi);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetState__8tNISList);
+#ifdef SKIP_ASM
+int tNISList::GetState()
+{
+    if (mState == 1) {
+        CheckOnLoading();
+    }
+    return mState;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetPlayState__8tNISList);
 
@@ -56,6 +65,16 @@ INCLUDE_ASM("scripter/ssxscriptengine", DoSkip__8tNISList);
 INCLUDE_ASM("scripter/ssxscriptengine", IsSkipAllowed__8tNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsPauseMenuAllowed__8tNISList);
+#ifdef SKIP_ASM
+// Only a playing sequence can forbid the pause menu (bit 2 of its control bits).
+bool tNISList::IsPauseMenuAllowed()
+{
+    if (mState != 3) {
+        return true;
+    }
+    return (mList[0].controlBits >> 2) & 1;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00277100);
 

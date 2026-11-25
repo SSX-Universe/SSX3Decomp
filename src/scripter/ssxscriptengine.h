@@ -22,11 +22,28 @@ struct tBXScriptState {
     /* 0x4 */ unsigned short numLocks;
 };
 
+class cScriptPlayerMain;
+
+// A request to load or play a script. Names from the PSP build. Size 0x24.
+struct tScriptRequestInfo {
+    /* 0x00 */ cScriptPlayerMain* pPlayer;
+    /* 0x04 */ int state; // eScriptRequestState
+    /* 0x08 */ int data;  // uScriptRequestData
+    /* 0x0C */ void* pUserData;
+    /* 0x10 */ short purgeAfterPlay;
+    /* 0x12 */ short loadPending;
+    /* 0x14 */ int loadingScriptIndex;
+    /* 0x18 */ float playSpeedRequest;
+    /* 0x1C */ int requestHandle;
+    /* 0x20 */ int requestType; // eScriptRequestType
+};
+
 class cBXScriptEngine {
 public:
     void StopScriptAll();
     bool AttachScript(void* scriptData, int index);
     void* DetachScript(int scriptIndex);
+    int GetRequestHandleFromPlayer(cScriptPlayerMain* pPlayer);
 
     /* 0x000 */ char Unknown000[0x2B0];
     /* 0x2B0 */ tBXScriptState* mpScriptDatabase;
@@ -69,6 +86,7 @@ class cCircularBuffer {
 public:
     void Reset();
     int GetNumEntries();
+    T& operator[](int index);
     bool IsEmpty();
 
     T mBuffer[N];
@@ -83,6 +101,8 @@ struct tNISList {
     void Pause(bool pauseList);
     void DoPause(bool pauseList, bool isPauseOnLoading);
     int GetLength();
+    int GetState();
+    void CheckOnLoading();
 
     /* 0x00 */ cSSXScriptEngine* mpNISEngine;
     /* 0x04 */ bool mIsCutSceneHandler;

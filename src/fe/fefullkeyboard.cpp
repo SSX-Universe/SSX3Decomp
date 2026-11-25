@@ -1,4 +1,5 @@
 #include "common.h"
+#include "string.h"
 #include "fe/fefullkeyboard.h"
 
 INCLUDE_ASM("fe/fefullkeyboard", __14cKeyboardPopupP9cUIEngineP8cUIStatebUc);
@@ -90,6 +91,17 @@ INCLUDE_ASM("fe/fefullkeyboard", updateViewable__14cKeyboardPopupb);
 INCLUDE_ASM("fe/fefullkeyboard", updateCursor__14cKeyboardPopup);
 
 INCLUDE_ASM("fe/fefullkeyboard", setPasswordText__14cKeyboardPopupPc);
+#ifdef SKIP_ASM
+// Shows a password as one '*' per character.
+void cKeyboardPopup::setPasswordText(char* szText)
+{
+    int length = strlen(szText);
+    for (int i = 0; i < length; i++) {
+        mszPasswordString[i] = '*';
+    }
+    mszPasswordString[length] = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", func_001CCF00);
 

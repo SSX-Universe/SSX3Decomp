@@ -1,1 +1,28 @@
-//Known file in project
+#ifndef UI_UISCREEN_H
+#define UI_UISCREEN_H
+
+#include "common.h"
+
+// The keyframe block of a UI screen: a count, then that many variable-size frames.
+struct tUIKeyframeBlock {
+    /* 0x0 */ unsigned int mNumFrames;
+};
+
+// One keyframe's header; mByteSize is the size of the whole frame record.
+struct tUIFrameHeader {
+    /* 0x0 */ unsigned int mHashID;
+    /* 0x4 */ unsigned int mByteSize;
+    /* 0x8 */ unsigned short mFrameNumber;
+    /* 0xA */ unsigned short mNumKCP;
+};
+
+// A loaded UI screen. Only the members used by decompiled code are declared.
+class cUIScreen {
+public:
+    unsigned short getFrameByLabel(unsigned int hashname);
+
+    /* 0x00 */ char Unknown00[0x34];
+    /* 0x34 */ tUIKeyframeBlock* mpKeyframeBlock;
+};
+
+#endif /* UI_UISCREEN_H */
