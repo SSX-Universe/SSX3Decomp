@@ -48,6 +48,12 @@ INCLUDE_ASM("visualfx/renderstateman", SunRadius__15cRenderStateMan19eRenderStat
 INCLUDE_ASM("visualfx/renderstateman", func_002EE2F8);
 
 INCLUDE_ASM("visualfx/renderstateman", LightIrradiance__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+cIrradiance& cRenderStateMan::LightIrradiance(eRenderStateQueryId id)
+{
+    return Irradiance(LightIrradianceName(id));
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", func_002EE340);
 
