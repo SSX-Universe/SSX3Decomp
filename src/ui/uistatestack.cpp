@@ -40,7 +40,7 @@ INCLUDE_ASM("ui/uistatestack", func_0039F290);
 
 INCLUDE_ASM("ui/uistatestack", cUIStateStack_pushSpecial);
 
-INCLUDE_ASM("ui/uistatestack", func_0039F400);
+INCLUDE_ASM("ui/uistatestack", push__13cUIStateStackP8cUIState);
 
 INCLUDE_ASM("ui/uistatestack", pushCheck__13cUIStateStackP8cUIState);
 #ifdef SKIP_ASM

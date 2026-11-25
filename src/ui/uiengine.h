@@ -68,13 +68,27 @@ public:
     /* 0x14 */ cUIEngine* mpEngine;
 };
 
+// The game's hooks into the UI engine. Size 0x8, vtable pointer at 0x4; virtual order from the PSP build's
+// declarations.
+class cUICustomInterface {
+public:
+    virtual ~cUICustomInterface();
+    virtual void onUpdate();
+    virtual bool onScreenEvent(cUIScreen* screen, unsigned int event);
+    virtual cUIState* getNextState(cUIState* state, int id);
+
+    /* 0x0 */ cUIEngine* mpEngine;
+    // vtable pointer at 0x4
+};
+
 // The UI engine. Size 0x70. Only the members used by decompiled code are declared.
 class cUIEngine {
 public:
     cUIFontInterface* getFontInterface() { return mpFontInterface; }
     cUIScreen* addScreenByHashName(cUIState* state, unsigned int hashName, cUIScreen* screen);
 
-    /* 0x00 */ char Unknown00[0x8];
+    /* 0x00 */ cUICustomInterface* mpCustomInterface;
+    /* 0x04 */ char Unknown04[0x4];
     /* 0x08 */ cUIFontInterface* mpFontInterface;
     /* 0x0C */ char Unknown0C[0xC];
     /* 0x18 */ cUIStateStack mStateStack;

@@ -1427,6 +1427,8 @@ MUTEX_destroy = 0x003E56E0; //type:func
 
 UnPause__Q24RCMP11PspAvPlayer = 0x003AE958; //type:func
 
+push__13cUIStateStackP8cUIState = 0x0039F400; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
