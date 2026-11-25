@@ -5,6 +5,7 @@
 #include "ui/uistate.h"
 
 class cUIThing;
+class cUIText;
 class cUIEngine;
 
 enum eKeyStateType {
@@ -108,6 +109,7 @@ public:
     virtual void onGainFocus(cUIState* previous);
 
     void updateCursor();
+    void setScale(cUIText* pText);
     void setMaxCharacters(int iMaxCharacters);
     bool allowSelection(int iKey, bool* bOtherState);
     void kbMoveDown(bool wrap);

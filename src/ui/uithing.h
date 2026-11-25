@@ -77,6 +77,7 @@ public:
     virtual void getSize(t3Vector& size);
     virtual void setSize(const t3Vector& size);
 
+    void getScale(t3Vector& scale) const { scale = mScale; }
     unsigned short getKeyframerEvent(char event);
     cUIEngine* getEngine();
     bool isVisible() const { return mAttr.mVisible; }

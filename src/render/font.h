@@ -59,6 +59,11 @@ public:
         } while (low < high);
         return MissingGlyph;
     }
+    void setScale(float x, float y)
+    {
+        Scale.x = BaseScale.x * x;
+        Scale.y = BaseScale.y * y;
+    }
     void setScale(const t2Vector& scale)
     {
         Scale.x = BaseScale.x * scale.x;
