@@ -3,6 +3,7 @@
 #include "object/movenode.h"
 #include "object/modifierblock.h"
 #include "bx/memman.h"
+#include "bx/appman.h"
 
 INCLUDE_ASM("object/movenode", __9cMoveNodei12tObjNodeTypeP15tInstanceRecord);
 #ifdef SKIP_ASM
@@ -111,6 +112,13 @@ INCLUDE_ASM("object/movenode", postUpdateModifierBlock__9cMoveNode);
 INCLUDE_ASM("object/movenode", onCollide__9cMoveNodePC12tCollideInfoPC14tIntersectInfoP6cBeing);
 
 INCLUDE_ASM("object/movenode", setDebounce__9cMoveNodef);
+#ifdef SKIP_ASM
+// Debounce is kept in timer ticks.
+void cMoveNode::setDebounce(float time)
+{
+    Debounce = static_cast<int>(TheAppMan->TimerHz * time);
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addFade__9cMoveNodeRC12tAddFadeData);
 #ifdef SKIP_ASM

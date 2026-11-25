@@ -34,6 +34,7 @@ public:
     void transferFromOld(cInstanceNode* oldNode);
     void addFade(const tAddFadeData& data);
     void addModifierBlock();
+    void setDebounce(float time);
     void addUVScrollModifier(cUVScrollModifier* modifier);
     void addTexFlipModifier(cTexFlipModifier* modifier);
     void addPhysicsModifier(cPhysicsModifier* modifier);
