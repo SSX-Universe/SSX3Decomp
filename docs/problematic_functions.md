@@ -225,3 +225,14 @@ engine) is null. Same instructions; retail holds the engine in a0 (and reloads a
 font index in v1, ours uses v1/v0 and loads the 0xC stride constant into a0. Tried: early return, if/else,
 ternary, a local font index, a local entries pointer, inline getFontInterface()/getFont() helpers on the engine and
 the interface, a local result variable. cUIText::getFont (same shape, getEngine inlined) is probably the same issue.
+
+## be/beintnewrace: getThis__19cBENewRaceInterface (93%)
+
+The singleton accessor: `if (instance == 0) instance = new ("BENewRaceInt", 0, 0) cBENewRaceInterface; return instance;`.
+Same behaviour and the same instruction count (the 93% is the gp-relative `instance` and vtable operands, which show
+as unlinked data, plus one ordering difference). The ctor (bIsActive = 0 at +8, vptr D_0045AE58 at +0xC) is inlined;
+retail stores those two first and the gp store of `instance` last, while this build stores `instance` first (it is
+hoisted above the ctor stores). Tried: direct assignment, a local `created` pointer assigned afterwards, an explicit
+empty ctor in the class, `new T()` with parentheses. The out-of-line-ctor singletons (cMCOverlayManager::getManager,
+cBENewPlayerInterface::getThis) match, so this one's ctor may have been shaped differently in the original (a ctor
+with a body, or members initialised in the ctor list).

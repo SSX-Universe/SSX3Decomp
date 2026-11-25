@@ -3,10 +3,14 @@
 
 #include "common.h"
 #include "be/belibrary.h"
+#include "be/beintplayer.h"
 
 // Back-end interface for setting up a new race. Only the members decompiled so far are declared.
-class cBENewRaceInterface {
+class cBENewRaceInterface : public cBEInterface {
 public:
+    virtual void submit();
+    virtual void discard();
+    static cBENewRaceInterface* getThis();
     void assignPlayer(int player, int rider);
     void setNumberHumans(int number);
     void setNumberMission(int number);
@@ -22,6 +26,7 @@ public:
     const char* getSectionFile(int section) const;
     eBESectionType getSectionType(int section) const;
 
+    static cBENewRaceInterface* instance;
     static cBERaceDB newRace;
 };
 

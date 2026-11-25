@@ -1,7 +1,18 @@
 #include "common.h"
 #include "be/beintnewrace.h"
+#include "bx/memman.h"
 
-INCLUDE_ASM("be/beintnewrace", cBENewRaceInterface_getThis);
+INCLUDE_ASM("be/beintnewrace", getThis__19cBENewRaceInterface);
+#ifdef SKIP_ASM
+// 93%, same behaviour: see docs/problematic_functions.md.
+cBENewRaceInterface* cBENewRaceInterface::getThis()
+{
+    if (instance == 0) {
+        instance = new ("BENewRaceInt", 0, 0) cBENewRaceInterface;
+    }
+    return instance;
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", func_00144928);
 
