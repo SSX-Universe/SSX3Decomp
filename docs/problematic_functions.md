@@ -208,3 +208,12 @@ the sphList[20] constructor loop, whose elements have an empty constructor from 
 loop; this build keeps the whole empty loop (`bnel` back to nops), so it is 72 bytes against 40. Tried: an
 empty `tSphereList()` constructor (as now), and a placement `new (sphList) tSphereListInit[20]` of a derived
 type with an empty constructor (the DevvyDont structure, same result here). Same behaviour.
+
+## replay/replay: cancelMarkInstantReplay__7cReplay (97.83%)
+
+If InstantReplayFrame is set and SSXApp's game has one player allocated, clears it (the PSP build also calls
+the frame's resetInstantReplay(), empty here). Only register numbers differ: retail copies this to a3 and
+keeps InstantReplayFrame in a2, ours uses a2 and v0. Tried: one combined condition, nested ifs, an early
+return, the frame in a local, the AI in a local, and the PSP shape with empty resetInstantReplay() and
+cAI::getNumPlayers() inlines (all 97.83%). DevvyDont matches it only with a FAKEMATCH (three identical
+branches on the frame's sign).

@@ -1,12 +1,24 @@
 #include "common.h"
+#include "movie/movieplayer.h"
 
 INCLUDE_ASM("movie/movieplayer", func_002535F8);
 
-INCLUDE_ASM("movie/movieplayer", func_002536C8);
+INCLUDE_ASM("movie/movieplayer", startPlay__12cMoviePlayer);
 
 INCLUDE_ASM("movie/movieplayer", syncPlay__12cMoviePlayer);
 
 INCLUDE_ASM("movie/movieplayer", asyncPlay__12cMoviePlayer);
+#ifdef SKIP_ASM
+// Starts playback if a movie is open.
+bool cMoviePlayer::asyncPlay()
+{
+    if (m_pPlayer == 0) {
+        return false;
+    }
+    startPlay();
+    return true;
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", asyncRender__12cMoviePlayerb);
 

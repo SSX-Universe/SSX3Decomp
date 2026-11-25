@@ -26,6 +26,7 @@ enum tAIState {
 
 class cAI {
 public:
+    int getNumPlayers() { return NumberOfPlayersAllocated; }
     int getAITick() { return AITick; }
     void initAIActors(int numberOfActors);
     void initComputerActors();

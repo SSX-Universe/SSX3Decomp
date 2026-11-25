@@ -1,4 +1,5 @@
 #include "common.h"
+#include "inseq/scriptplayermain.h"
 
 INCLUDE_ASM("inseq/inseq", func_002722E0);
 
@@ -193,8 +194,28 @@ INCLUDE_ASM("inseq/inseq", func_00274908);
 INCLUDE_ASM("inseq/inseq", func_00274918);
 
 INCLUDE_ASM("inseq/inseq", Pause__17cScriptPlayerMain);
+#ifdef SKIP_ASM
+// Pauses are counted, so each Pause needs a matching Resume.
+void cScriptPlayerMain::Pause()
+{
+    if (mPlayState != 0) {
+        mNumPaused++;
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Resume__17cScriptPlayerMain);
+#ifdef SKIP_ASM
+void cScriptPlayerMain::Resume()
+{
+    if (mPlayState != 0) {
+        mNumPaused--;
+        if (mNumPaused < 0) {
+            mNumPaused = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00274A30);
 

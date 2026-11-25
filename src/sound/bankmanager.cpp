@@ -1,4 +1,5 @@
 #include "common.h"
+#include "sound/bankmanager.h"
 
 INCLUDE_ASM("sound/bankmanager", func_0028B248);
 
@@ -18,7 +19,7 @@ INCLUDE_ASM("sound/bankmanager", func_0028B6C8);
 
 INCLUDE_ASM("sound/bankmanager", func_0028B730);
 
-INCLUDE_ASM("sound/bankmanager", func_0028B788);
+INCLUDE_ASM("sound/bankmanager", Attach__13cBankInstancePci);
 
 INCLUDE_ASM("sound/bankmanager", func_0028B7E0);
 
@@ -51,6 +52,12 @@ INCLUDE_ASM("sound/bankmanager", func_0028BE08);
 INCLUDE_ASM("sound/bankmanager", func_0028BE38);
 
 INCLUDE_ASM("sound/bankmanager", BANK_Attach__12cBankManageriPci);
+#ifdef SKIP_ASM
+void cBankManager::BANK_Attach(int Bank, char* pMainMemData, int iMainMemSize)
+{
+    mBank[Bank].Attach(pMainMemData, iMainMemSize);
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", func_0028BE90);
 

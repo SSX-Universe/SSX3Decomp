@@ -101,7 +101,7 @@ void cMCOverlayManager::GetTitleString(int slot, unsigned short* title)
         break;
     }
     case kMCFileType_Settings:
-        strcpy(title, D_004A28A8->getFELocale()->getStringByHash(GetHashValue32("kT_OVGameOptions")));
+        strcpy(title, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_OVGameOptions")));
         break;
     case kMCFileType_Profile:
     {

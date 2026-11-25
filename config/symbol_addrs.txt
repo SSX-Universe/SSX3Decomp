@@ -1187,6 +1187,9 @@ flush__C9cPadCache = 0x00326C60; //type:func
 Pause__17cScriptPlayerMain = 0x002749E8; //type:func
 Resume__17cScriptPlayerMain = 0x00274A08; //type:func
 
+Attach__13cBankInstancePci = 0x0028B788; //type:func
+startPlay__12cMoviePlayer = 0x002536C8; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

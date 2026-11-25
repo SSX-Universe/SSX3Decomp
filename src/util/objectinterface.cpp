@@ -8,7 +8,7 @@ INCLUDE_ASM("util/objectinterface", getNash__16cObjectInterface);
 #ifdef SKIP_ASM
 cBXNash* cObjectInterface::getNash()
 {
-    return D_004A28A8->getGame()->getNash();
+    return SSXApp->getGame()->getNash();
 }
 #endif
 
@@ -28,7 +28,7 @@ INCLUDE_ASM("util/objectinterface", getAITick__16cObjectInterface);
 #ifdef SKIP_ASM
 int cObjectInterface::getAITick()
 {
-    return D_004A28A8->getGame()->getAI()->getAITick();
+    return SSXApp->getGame()->getAI()->getAITick();
 }
 #endif
 

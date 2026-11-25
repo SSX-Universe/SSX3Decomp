@@ -42,9 +42,12 @@ public:
     void startRace();
     void frameSync();
     void setReplayState(tReplayState state);
+    void cancelMarkInstantReplay();
 
-    /* 0x0 */ tReplayState State;
-    /* 0x4 */ tReplayState SaveState;
+    /* 0x000 */ tReplayState State;
+    /* 0x004 */ tReplayState SaveState;
+    /* 0x008 */ char Unknown008[0x3CC];
+    /* 0x3D4 */ cReplayFrame* InstantReplayFrame;
 };
 
 #endif /* REPLAY_REPLAY_H */

@@ -13,6 +13,8 @@ struct tReplayFrameType {
 // One recorded replay frame, kept in a doubly linked cReplayFrameList. Size 0x48.
 class cReplayFrame : public cReplayFramePtr {
 public:
+    void resetInstantReplay() {}
+
     /* 0x14 */ cReplayFrame* Next;
     /* 0x18 */ cReplayFrame* Prev;
     /* 0x1C */ tReplayFrameType FrameType;

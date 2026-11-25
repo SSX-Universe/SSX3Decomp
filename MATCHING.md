@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,049 | 6.95% |
-| Partial | 33 | 0.22% |
-| Not started | 14,010 | 92.83% |
+| Matching | 1,053 | 6.98% |
+| Partial | 34 | 0.23% |
+| Not started | 14,005 | 92.80% |
 | **Total** | **15,092** | |
 
-Code matched: 66,520 of 3,320,780 bytes (2.00%).
+Code matched: 66,688 of 3,320,780 bytes (2.01%).
 
 ## Per-file summary
 
@@ -54,13 +54,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldview` | 5 | 1 | 20 | 26 |
 | `camera/trigger/cameratriggerman` | 5 | 0 | 12 | 17 |
 | `main/sectionman` | 5 | 0 | 26 | 31 |
+| `replay/replay` | 4 | 1 | 50 | 55 |
 | `scripter/scriptentity` | 5 | 0 | 2 | 7 |
 | `ui/uidef` | 5 | 0 | 9 | 14 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `main/gamerender` | 3 | 1 | 90 | 94 |
 | `md5` | 4 | 0 | 0 | 4 |
 | `render/screentint` | 4 | 0 | 1 | 5 |
-| `replay/replay` | 4 | 0 | 51 | 55 |
 | `world/streamman` | 4 | 0 | 7 | 11 |
 | `world/world` | 4 | 0 | 15 | 19 |
 | `ai/rider` | 3 | 0 | 111 | 114 |
@@ -77,6 +77,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racealgorithms` | 2 | 0 | 45 | 47 |
 | `fe/festatetitle` | 2 | 0 | 5 | 7 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
+| `inseq/inseq` | 2 | 0 | 109 | 111 |
 | `main/game` | 2 | 0 | 35 | 37 |
 | `main/gamemode` | 2 | 0 | 8 | 10 |
 | `main/ssxapp` | 2 | 0 | 15 | 17 |
@@ -464,6 +465,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `luno/lunovm` | 1 | 0 | 5 | 6 |
 | `main/occlude` | 1 | 0 | 3 | 4 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
+| `movie/movieplayer` | 1 | 0 | 13 | 14 |
 | `movie/ps2/ps2videodriver` | 1 | 0 | 15 | 16 |
 | `object/effectmodifier` | 1 | 0 | 13 | 14 |
 | `object/instancenode` | 1 | 0 | 36 | 37 |
@@ -474,6 +476,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2lightman` | 1 | 0 | 2 | 3 |
 | `scripter/bxscriptengine` | 1 | 0 | 39 | 40 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
+| `sound/bankmanager` | 1 | 0 | 28 | 29 |
 | `ui/uipair` | 1 | 0 | 0 | 1 |
 | `visualfx/aivisualeffectsman` | 1 | 0 | 4 | 5 |
 | `visualfx/splashfx` | 1 | 0 | 15 | 16 |
@@ -5872,7 +5875,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-0 matching, 0 partial, 111 not started (111 total)
+2 matching, 0 partial, 109 not started (111 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScriptPlayerMain::Pause` | Matching | 100.00% | 32 |
+| `cScriptPlayerMain::Resume` | Matching | 100.00% | 40 |
 
 ### `intersect/aifwddiff`
 
@@ -6150,7 +6158,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `movie/movieplayer`
 
-0 matching, 0 partial, 14 not started (14 total)
+1 matching, 0 partial, 13 not started (14 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMoviePlayer::asyncPlay` | Matching | 91.67% | 48 |
 
 ### `movie/ps2/ps2videodriver`
 
@@ -6518,13 +6530,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replay`
 
-4 matching, 0 partial, 51 not started (55 total)
+4 matching, 1 partial, 50 not started (55 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cReplay::frameSync` | Matching | 100.00% | 8 |
 | `cReplay::setReplayState(tReplayState)` | Matching | 100.00% | 8 |
 | `func_002705A8()` | Matching | 100.00% | 8 |
+| `cReplay::cancelMarkInstantReplay` | Partial | 97.83% | 48 |
 | `cReplay::startRace` | Matching | 93.75% | 64 |
 
 ### `replay/replaycache`
@@ -6651,7 +6664,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/bankmanager`
 
-0 matching, 0 partial, 29 not started (29 total)
+1 matching, 0 partial, 28 not started (29 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBankManager::BANK_Attach(int, char *, int)` | Matching | 100.00% | 48 |
 
 ### `sound/bankmonitor`
 

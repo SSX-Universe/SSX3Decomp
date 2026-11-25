@@ -97,7 +97,7 @@ const char* cBENewPlayerInterface::getPlayerName(int player) const
     if (strlen(name) == 0)
     {
         unsigned short text[104];
-        sprintf(text, D_004A28A8->getFELocale()->getStringByHash(GetHashValue32("kT_MEMPlayerName")), player + 1);
+        sprintf(text, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMPlayerName")), player + 1);
         strcpy(name, text);
     }
     return name;

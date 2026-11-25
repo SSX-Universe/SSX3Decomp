@@ -22,7 +22,7 @@ public:
     /* 0x8C */ cFELocale* FELocale; // PSP 0x90
 };
 
-// The running application (small data). The real name isn't known yet.
-extern cSSXApp* D_004A28A8;
+// The running application (small data, PSP name).
+extern cSSXApp* SSXApp;
 
 #endif /* MAIN_SSXAPP_H */

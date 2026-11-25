@@ -149,7 +149,7 @@ void cFEMemCard::SetLoadPressed(bool pressed)
     mIsLoadPressed = pressed;
     if (pressed)
     {
-        cMCOverlayManager* manager = D_004A28A8->getMCManager();
+        cMCOverlayManager* manager = SSXApp->getMCManager();
         manager->mpMemCard->GetTitleString(manager->mFileCursor, mTitleString);
     }
     else

@@ -1,5 +1,9 @@
 #include "common.h"
 #include "replay/replay.h"
+#include "replay/frame.h"
+#include "ai/ai.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
 
 INCLUDE_ASM("replay/replay", func_0026ED98);
 
@@ -98,6 +102,20 @@ void func_002705A8() {}
 INCLUDE_ASM("replay/replay", func_002705B0);
 
 INCLUDE_ASM("replay/replay", cancelMarkInstantReplay__7cReplay);
+#ifdef SKIP_ASM
+// 97.83% (same behaviour, register numbers differ): see docs/problematic_functions.md.
+// Drops a marked instant replay, in single player only.
+void cReplay::cancelMarkInstantReplay()
+{
+    if (InstantReplayFrame == 0) {
+        return;
+    }
+    if (SSXApp->getGame()->getAI()->getNumPlayers() == 1) {
+        InstantReplayFrame->resetInstantReplay();
+        InstantReplayFrame = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00270658);
 
