@@ -103,6 +103,22 @@ unsigned int cBEMissionInterface::getMissionID(int mission) const
 #endif
 
 INCLUDE_ASM("be/beintmission", getMissionIDOnTrack__C19cBEMissionInterfacei13eBELocationID);
+#ifdef SKIP_ASM
+// The mission with the given index among the missions at a location, or 0.
+unsigned int cBEMissionInterface::getMissionIDOnTrack(int mission, eBELocationID location) const
+{
+    int count = 0;
+    for (int i = 0; i < 88; i++) {
+        if (cBELibrary::missionInfo[i].iLocationID == location) {
+            if (count == mission) {
+                return cBELibrary::missionInfo[i].uiMissionID;
+            }
+            count++;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getNumberSessionsOnTrack__C19cBEMissionInterface13eBELocationID);
 #ifdef SKIP_ASM
