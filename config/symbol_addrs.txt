@@ -1414,6 +1414,10 @@ processRiderBest__17cBEScoreInterfaceiPC11tRiderStatsii = 0x00155420; //type:fun
 
 traverseFlat__5cListP13cListOperator = 0x003979F8; //type:func
 
+Unload__13cBankInstance = 0x0028B528; //type:func
+
+SharedUnload__13cBankInstance = 0x0028B2D0; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

@@ -7,11 +7,11 @@ INCLUDE_ASM("sound/bankmanager", func_0028B248);
 
 INCLUDE_ASM("sound/bankmanager", func_0028B278);
 
-INCLUDE_ASM("sound/bankmanager", func_0028B2D0);
+INCLUDE_ASM("sound/bankmanager", SharedUnload__13cBankInstance);
 
 INCLUDE_ASM("sound/bankmanager", func_0028B320);
 
-INCLUDE_ASM("sound/bankmanager", func_0028B528);
+INCLUDE_ASM("sound/bankmanager", Unload__13cBankInstance);
 
 INCLUDE_ASM("sound/bankmanager", AllocMem__13cBankInstanceiii);
 
@@ -63,6 +63,17 @@ int cBankInstance::IsBankLoaded(char* pFilename)
 #endif
 
 INCLUDE_ASM("sound/bankmanager", OnBeginAsyncLoad__13cBankInstance);
+#ifdef SKIP_ASM
+void cBankInstance::OnBeginAsyncLoad()
+{
+    Unload();
+    SharedUnload();
+    mBankStatus = 2; // loading
+    if (mAllocLocation == 2) {
+        gpBankManager->pManager->SetSoundMemLoadLimits(mSoundMemHandle);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", OnAsyncMainMemAlloc__13cBankInstanceii);
 #ifdef SKIP_ASM

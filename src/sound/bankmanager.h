@@ -18,6 +18,9 @@ public:
     void Attach(char* pMainMemData, int iMainMemSize);
     void* OnAsyncMainMemAlloc(int size, int memflags);
     void AllocMem(int mainMemSize, int soundMemSize, int memflags);
+    void Unload();
+    void SharedUnload();
+    void OnBeginAsyncLoad();
 
     /* 0x00 */ int mBankStatus; // eBankStatus
     /* 0x04 */ int mBankHandle;
@@ -43,5 +46,8 @@ public:
     /* 0xAC8 */ int mMaxBanks;
     /* 0xACC */ cBankInstance* mBank;
 };
+
+// The one bank manager (small data).
+extern cBankManager* gpBankManager;
 
 #endif /* SOUND_BANKMANAGER_H */
