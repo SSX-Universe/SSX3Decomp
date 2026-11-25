@@ -71,6 +71,13 @@ float cBankMonitorInstance::Doppler(float delta, float time)
 #endif
 
 INCLUDE_ASM("sound/bankmonitor", SetBank__20cBankMonitorInstanceii);
+#ifdef SKIP_ASM
+void cBankMonitorInstance::SetBank(int Bank, int Patch)
+{
+    mRestartBank = Bank;
+    mRestartPatch = Patch;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", func_002ABCF8);
 
