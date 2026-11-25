@@ -1,5 +1,6 @@
 #include "common.h"
 #include "object/effectmodifier.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("object/effectmodifier", __15cEffectModifierP15tInstanceRecord);
 #ifdef SKIP_ASM
@@ -13,6 +14,15 @@ cEffectModifier::cEffectModifier(tInstanceRecord* instance)
 #endif
 
 INCLUDE_ASM("object/effectmodifier", __15cEffectModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cEffectModifier::cEffectModifier(cBxReplayFrame* data)
+{
+    Next = 0;
+    Prev = 0;
+    Instance = data->readReplayInstance();
+    EffectCount++;
+}
+#endif
 
 INCLUDE_ASM("object/effectmodifier", _$_15cEffectModifier);
 #ifdef SKIP_ASM

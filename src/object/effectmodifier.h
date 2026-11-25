@@ -4,6 +4,7 @@
 #include "common.h"
 
 struct tInstanceRecord;
+class cBxReplayFrame;
 
 // A link in an instance's effect list. Size 0xC, vtable pointer at 0x8.
 class cEffectLink {
@@ -21,6 +22,7 @@ public:
 class cEffectModifier : public cEffectLink {
 public:
     cEffectModifier(tInstanceRecord* instance);
+    cEffectModifier(cBxReplayFrame* data);
     ~cEffectModifier();
 
     static int EffectCount;
