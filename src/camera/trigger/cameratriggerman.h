@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "wscript/wscriptman.h"
+#include "camera/trigger/cameratriggerlist.h"
 
 // The camera trigger manager. Only the members used by decompiled code are declared.
 // The camera triggers a rider is inside, newest on top. Only the members used by decompiled code are declared.
@@ -30,8 +31,9 @@ public:
     void setInGameTriggers();
     void resolve(tResourceID resourceId, char* fileBuffer);
     void initOnRestart();
+    void init();
 
-    /* 0x00 */ char TriggerList[0x14]; // cCameraTriggerList
+    /* 0x00 */ cCameraTriggerList TriggerList;
     /* 0x14 */ cActiveTriggerList ActiveTriggerList[2];
     /* 0x1C */ cCameraTriggerStack CameraTriggerStack[2];
 };
