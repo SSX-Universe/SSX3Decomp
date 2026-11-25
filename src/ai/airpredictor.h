@@ -14,9 +14,12 @@ public:
     void startLaunchIntoAir(const t4Vector& launchPos, const t4Vector& launchVel, float terminalVel);
     void initLaunch(const t4Vector& launchPos, const t4Vector& launchVel);
 
-    /* 0x00 */ char Unknown00[0x30];
+    /* 0x00 */ t4Vector GuessLandPosition;
+    /* 0x10 */ t4Vector GuessLandVelocity;
+    /* 0x20 */ t4Vector GuessLandNormal;
     /* 0x30 */ tResourceID GuessLandPatchRID;
-    /* 0x34 */ char Unknown34[0x1C];
+    /* 0x34 */ t2Vector GuessLandPatchUV;
+    /* 0x3C */ char Unknown3C[0x14];
     /* 0x50 */ t4Vector CurSimPos;
     /* 0x60 */ t4Vector CurSimVel;
     /* 0x70 */ t4Vector PrevTickPos;

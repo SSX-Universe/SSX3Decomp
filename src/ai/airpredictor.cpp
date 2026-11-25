@@ -18,6 +18,22 @@ cAirPredictor::~cAirPredictor()
 #endif
 
 INCLUDE_ASM("ai/airpredictor", reset__13cAirPredictor);
+#ifdef SKIP_ASM
+// Clears the prediction: no landing found yet and no air time.
+void cAirPredictor::reset()
+{
+    SimState = 0;
+    CurAirTime = 0.0f;
+    TotalAirTime = 0.0f;
+    ApexTime = 0.0f;
+    PrevTickTime = 0.0f;
+    GuessLandNormal = t4Vector::ZAxis;
+    GuessLandVelocity = t4Vector::Zero;
+    GuessLandSurface = -1;
+    GuessLandPatchRID.m_ID = 0xFFFFFFFF; // invalid; tResourceID::Invalid() shares the -1 above and differs
+    GuessLandPatchUV = t2Vector::Zero;
+}
+#endif
 
 INCLUDE_ASM("ai/airpredictor", simStep__13cAirPredictor);
 
