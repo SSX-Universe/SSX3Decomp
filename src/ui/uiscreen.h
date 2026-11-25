@@ -2,6 +2,7 @@
 #define UI_UISCREEN_H
 
 #include "common.h"
+#include "ui/uithread.h"
 
 // The keyframe block of a UI screen: a count, then that many variable-size frames.
 struct tUIKeyframeBlock {
@@ -20,6 +21,9 @@ struct tUIFrameHeader {
 class cUIScreen {
 public:
     unsigned short getFrameByLabel(unsigned int hashname);
+    cUIThread* getPrimaryThread();
+    void playFrame(unsigned short frame, cUIThread::tType type);
+    void jumpToFrame(unsigned short frame);
 
     /* 0x00 */ char Unknown00[0x34];
     /* 0x34 */ tUIKeyframeBlock* mpKeyframeBlock;
