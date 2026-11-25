@@ -122,6 +122,18 @@ void cBaseClass_DynamicEmitter::writeToReplayFrame(cBxReplayFrame* frame)
 #endif
 
 INCLUDE_ASM("render/particle", readFromReplayFrame__25cBaseClass_DynamicEmitterP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cBaseClass_DynamicEmitter::readFromReplayFrame(cBxReplayFrame* frame)
+{
+    tDynamicEmitterReplayData data;
+    frame->read((char*)&data, sizeof(data));
+    Duration = data.Duration;
+    m_emitter.EndTime = data.EndTime;
+    m_initialized = data.Initialized;
+    m_enabled = data.Enabled;
+    m_subEmitterId = data.SubEmitterId;
+}
+#endif
 
 INCLUDE_ASM("render/particle", render__15cDynamicEmitter12eGMDrawLayer);
 
