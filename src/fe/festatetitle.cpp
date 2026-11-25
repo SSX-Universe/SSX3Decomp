@@ -1,5 +1,7 @@
 #include "common.h"
 #include "fe/festatetitle.h"
+#include "bx/hashname.h"
+#include "ui/uithing.h"
 
 INCLUDE_ASM("fe/festatetitle", cFEStateTitle_onCreateScreen);
 
@@ -15,6 +17,15 @@ void cFEStateTitle::onPopupEvent(cUIState *, unsigned int)
 #endif
 
 INCLUDE_ASM("fe/festatetitle", onWidgetCreate__13cFEStateTitleP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStateTitle::onWidgetCreate(cUIThing* thing)
+{
+    if (thing->getHashName() == GetHashValue32("tReal")) {
+        thing->setMiscData(0);
+        thing->setSound(0, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatetitle", onWidgetEvent__13cFEStateTitleP8cUIThingUi);
 
