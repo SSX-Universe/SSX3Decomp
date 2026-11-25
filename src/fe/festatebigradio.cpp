@@ -59,6 +59,15 @@ INCLUDE_ASM("fe/festatebigradio", onPopupEvent__19cFEStateRequestLineP8cUIStateU
 INCLUDE_ASM("fe/festatebigradio", generatePlayList__19cFEStateRequestLine);
 
 INCLUDE_ASM("fe/festatebigradio", updatePlayList__19cFEStateRequestLine);
+#ifdef SKIP_ASM
+void cFEStateRequestLine::updatePlayList()
+{
+    updatePlayListSongTitles();
+    updatePlayListCheckMarks();
+    updatePlayListArrows();
+    updatePlayListCounter();
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", updatePlayListSongTitles__19cFEStateRequestLine);
 
