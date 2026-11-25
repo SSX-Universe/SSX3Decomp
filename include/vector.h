@@ -34,6 +34,35 @@ struct __attribute__((aligned(16))) t4Vector {
     static const t4Vector Origin; // (0, 0, 0, 1); t4vect::Origin in the PSP build
 };
 
+// VU0 vector math: like the EA::Math helpers, these are inline asm in the original.
+inline t4Vector operator-(const t4Vector& a, const t4Vector& b)
+{
+    t4Vector result;
+    asm volatile("lqc2 $vf3, %1\n"
+                 "lqc2 $vf4, %2\n"
+                 "vsub.xyzw $vf5, $vf3, $vf4\n"
+                 "sqc2 $vf5, %0"
+                 : "=m"(result)
+                 : "m"(a), "m"(b));
+    return result;
+}
+
+inline t4Vector operator/(const t4Vector& a, float divisor)
+{
+    t4Vector result;
+    asm volatile("mfc1 $4, %2\n"
+                 "qmtc2.ni $4, $vf3\n"
+                 "vdiv Q, $vf0w, $vf3x\n"
+                 "lqc2 $vf4, %1\n"
+                 "vwaitq\n"
+                 "vmulq.xyzw $vf4, $vf4, Q\n"
+                 "sqc2 $vf4, %0"
+                 : "=m"(result)
+                 : "m"(a), "f"(divisor)
+                 : "$4");
+    return result;
+}
+
 // An axis-aligned bounding box (names from the PSP debug info). Size 0x20.
 struct tBoundBox {
     /* 0x00 */ t4Vector MinPoint;
