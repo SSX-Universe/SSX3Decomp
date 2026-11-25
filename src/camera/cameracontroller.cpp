@@ -22,6 +22,20 @@ INCLUDE_ASM("camera/cameracontroller", func_0015CEE8);
 INCLUDE_ASM("camera/cameracontroller", addAlgorithm__23cManualCameraControllerP16cCameraAlgorithmb);
 
 INCLUDE_ASM("camera/cameracontroller", setCurrentAlgorithmType__23cManualCameraController12eCamAlgoType);
+#ifdef SKIP_ASM
+// Switches to the editor or the manual algorithm; other types are ignored.
+void cManualCameraController::setCurrentAlgorithmType(eCamAlgoType type)
+{
+    switch (type) {
+    case CAMERA_ALGORITHM_EDITOR:
+        addAlgorithm(EditorAlgo, false);
+        break;
+    case CAMERA_ALGORITHM_MANUAL:
+        addAlgorithm(ManualAlgo, false);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/cameracontroller", func_0015CFD0);
 

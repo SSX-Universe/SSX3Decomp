@@ -34,6 +34,16 @@ struct tCameraSwitchRecord {
     /* 0x10 */ cCTAction* TriggerAction;
 };
 
+// Controller for the freely moved (manual and editor) camera. Size 0x20.
+class cManualCameraController : public cCameraController {
+public:
+    void addAlgorithm(cCameraAlgorithm* algorithm, bool replace);
+    void setCurrentAlgorithmType(eCamAlgoType type);
+
+    /* 0x18 */ cManualCameraAlgorithm* ManualAlgo;
+    /* 0x1C */ cEditorCameraAlgorithm* EditorAlgo;
+};
+
 class cChaseCameraController : public cCameraController {
 public:
     cRiderCameraTarget* getTarget() { return Target; }
