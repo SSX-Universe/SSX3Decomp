@@ -94,6 +94,12 @@ INCLUDE_ASM("camera/race/racealgorithms", snapCurrent__21cLookAtChaseAlgorithm);
 INCLUDE_ASM("camera/race/racealgorithms", calcPose__21cLookAtChaseAlgorithm);
 
 INCLUDE_ASM("camera/race/racealgorithms", getPose__21cLookAtChaseAlgorithm);
+#ifdef SKIP_ASM
+tPose cLookAtChaseAlgorithm::getPose()
+{
+    return CalculatedPose;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", func_001673B8);
 
