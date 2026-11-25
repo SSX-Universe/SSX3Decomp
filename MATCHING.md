@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,048 | 6.94% |
-| Partial | 32 | 0.21% |
-| Not started | 14,012 | 92.84% |
+| Matching | 1,049 | 6.95% |
+| Partial | 33 | 0.22% |
+| Not started | 14,010 | 92.83% |
 | **Total** | **15,092** | |
 
-Code matched: 66,472 of 3,320,780 bytes (2.00%).
+Code matched: 66,520 of 3,320,780 bytes (2.00%).
 
 ## Per-file summary
 
@@ -71,6 +71,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
 | `sound/icepick/worldtriggermanager` | 3 | 0 | 35 | 38 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
+| `ai/computer` | 2 | 0 | 73 | 75 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
 | `bx/dlmall` | 2 | 0 | 29 | 31 |
 | `camera/race/racealgorithms` | 2 | 0 | 45 | 47 |
@@ -443,7 +444,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0042E318` | 1 | 0 | 0 | 1 |
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
 | `ai/airpredictor` | 1 | 0 | 5 | 6 |
-| `ai/computer` | 1 | 0 | 74 | 75 |
 | `ai/rideranim` | 1 | 0 | 33 | 34 |
 | `ai/riderhandler` | 1 | 0 | 3 | 4 |
 | `animation/animmodel` | 1 | 0 | 22 | 23 |
@@ -460,6 +460,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatebigradio` | 1 | 0 | 33 | 34 |
 | `fe/festatecharequip` | 1 | 0 | 46 | 47 |
 | `input/input` | 1 | 0 | 0 | 1 |
+| `intersect/riderspheretree` | 0 | 1 | 8 | 9 |
 | `luno/lunovm` | 1 | 0 | 5 | 6 |
 | `main/occlude` | 1 | 0 | 3 | 4 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
@@ -5121,10 +5122,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/computer`
 
-1 matching, 0 partial, 74 not started (75 total)
+2 matching, 0 partial, 73 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cComputer::resetCounters` | Matching | 91.67% | 48 |
 | `cComputer::initRiderDifficulty` | Matching | 87.50% | 32 |
 
 ### `ai/control/boardpresscontrol`
@@ -5894,7 +5896,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/riderspheretree`
 
-0 matching, 0 partial, 9 not started (9 total)
+0 matching, 1 partial, 8 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRiderSphereTree::cRiderSphereTree(void)` | Partial | 0.00% | 40 |
 
 ### `intersect/tree`
 

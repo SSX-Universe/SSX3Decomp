@@ -200,3 +200,11 @@ Tried the bits as int/unsigned char/char locals and reading mAttr.mPivot each ti
 Returns (640 - mvCurSize.x) / 2 - mvPosTitle.x unless mbCenterText, else 0. Retail branches over the
 computation to a shared `return 0`; the closest so far keeps the result in a local initialised to 0. A plain
 if/return was 52%.
+
+## intersect/riderspheretree: __16cRiderSphereTree (0%)
+
+Sets boundBone to -1 and sphMask to 0xFFFFFFFF. Retail starts with `li v0, 0x13; li v1, -1` (the counter of
+the sphList[20] constructor loop, whose elements have an empty constructor from t4Vector) and then drops the
+loop; this build keeps the whole empty loop (`bnel` back to nops), so it is 72 bytes against 40. Tried: an
+empty `tSphereList()` constructor (as now), and a placement `new (sphList) tSphereListInit[20]` of a derived
+type with an empty constructor (the DevvyDont structure, same result here). Same behaviour.

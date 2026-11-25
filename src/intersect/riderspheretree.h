@@ -1,1 +1,35 @@
-//Known file in project
+#ifndef INTERSECT_RIDERSPHERETREE_H
+#define INTERSECT_RIDERSPHERETREE_H
+
+#include "common.h"
+#include "vector.h"
+
+struct tPose;
+
+// One collision sphere: its centre in bone space, radius and bone. Size 0x20.
+// The PSP build's t4Vector has an empty constructor, so tSphereList has one too; the retail
+// cRiderSphereTree constructor keeps the (empty) array-constructor loop it produces.
+struct tSphereList {
+    tSphereList() {}
+
+    /* 0x00 */ t4Vector cen;
+    /* 0x10 */ float rad;
+    /* 0x14 */ int bone;
+};
+
+// A rider's (or board's) collision spheres on its bone poses, with a bounding sphere and a mask of
+// active spheres. Names from the PSP build. Size 0x2B0.
+class cRiderSphereTree {
+public:
+    cRiderSphereTree();
+
+    /* 0x000 */ const tPose* bonePoses;
+    /* 0x010 */ t4Vector boundCen;
+    /* 0x020 */ float boundRad;
+    /* 0x024 */ int boundBone;
+    /* 0x028 */ unsigned int sphMask;
+    /* 0x02C */ int listLen;
+    /* 0x030 */ tSphereList sphList[20];
+};
+
+#endif /* INTERSECT_RIDERSPHERETREE_H */

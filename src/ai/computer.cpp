@@ -82,6 +82,17 @@ INCLUDE_ASM("ai/computer", func_0010CD20);
 INCLUDE_ASM("ai/computer", func_0010CF68);
 
 INCLUDE_ASM("ai/computer", resetCounters__9cComputer);
+#ifdef SKIP_ASM
+// Forgets which grabs, uber grabs and tweaks were used recently.
+void cComputer::resetCounters()
+{
+    for (int i = 0; i < 15; i++) {
+        GrabHistoryCounter[i] = 0;
+        UberHistoryCounter[i] = 0;
+        TweakHistoryCounter[i] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", func_0010D1A0);
 
