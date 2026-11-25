@@ -1541,6 +1541,13 @@ tRect cTextMenuItem::preRender()
 INCLUDE_ASM("util/menu", render__13cTextMenuItemRC5tRect);
 
 INCLUDE_ASM("util/menu", __14cColorMenuItemP5tARGBQ214cColorMenuItem9tCMIColor);
+#ifdef SKIP_ASM
+cColorMenuItem::cColorMenuItem(tARGB* color, tCMIColor adjust) : cMenuItem(-1)
+{
+    Color = color;
+    Adjust = adjust;
+}
+#endif
 
 INCLUDE_ASM("util/menu", input__14cColorMenuItem);
 #ifdef SKIP_ASM
