@@ -175,6 +175,12 @@ INCLUDE_ASM("be/beintnewrace", func_00145340);
 INCLUDE_ASM("be/beintnewrace", func_00145360);
 
 INCLUDE_ASM("be/beintnewrace", getPathName__C19cBENewRaceInterface);
+#ifdef SKIP_ASM
+const char* cBENewRaceInterface::getPathName() const
+{
+    return cBELibrary::gamePathDB[newRace.cGamePath].strPathName;
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", func_00145398);
 
