@@ -6,11 +6,14 @@
 // One loaded sound bank. Size 0x60. Only the members used by decompiled code are declared.
 class cBankInstance {
 public:
+    int IsBankLoaded(char* pFilename); // bool in the PSP build; PS2 returns the status word
     void Attach(char* pMainMemData, int iMainMemSize);
     void* OnAsyncMainMemAlloc(int size, int memflags);
     void AllocMem(int mainMemSize, int soundMemSize, int memflags);
 
-    /* 0x00 */ char Unknown00[0x60];
+    /* 0x00 */ int mBankStatus; // eBankStatus
+    /* 0x04 */ char Unknown04[0x1C];
+    /* 0x20 */ char mBankFilename[64];
 };
 
 // The sound banks. Only the members used by

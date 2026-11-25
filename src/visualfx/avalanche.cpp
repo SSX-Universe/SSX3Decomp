@@ -1,4 +1,5 @@
 #include "common.h"
+#include "visualfx/avalanche.h"
 
 INCLUDE_ASM("visualfx/avalanche", func_002D5598);
 
@@ -37,6 +38,14 @@ INCLUDE_ASM("visualfx/avalanche", update__16tActiveAvalanche);
 INCLUDE_ASM("visualfx/avalanche", end__16tActiveAvalanche);
 
 INCLUDE_ASM("visualfx/avalanche", SaveData__10cAvalanche);
+#ifdef SKIP_ASM
+void cAvalanche::SaveData()
+{
+    SaveData(true, "xav");
+    SaveData(true, "sav");
+    SaveData(false, "gav");
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", func_002D82A0);
 

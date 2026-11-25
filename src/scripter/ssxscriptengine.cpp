@@ -172,6 +172,13 @@ INCLUDE_ASM("scripter/ssxscriptengine", AsyncLoadTrack__16cSSXScriptEngine);
 INCLUDE_ASM("scripter/ssxscriptengine", PurgeTrack__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsLoadTrackComplete__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+bool cSSXScriptEngine::IsLoadTrackComplete()
+{
+    UpdateLoad();
+    return mFilterTableAsyncHandle == 0 && !IsBankLoading(1);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsPauseMenuAllowed__16cSSXScriptEngine);
 #ifdef SKIP_ASM
@@ -256,6 +263,12 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_002797A0);
 INCLUDE_ASM("scripter/ssxscriptengine", OnDataUnavailable__16cSSXScriptEnginei);
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnPendingDataCancelled__16cSSXScriptEnginei);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::OnPendingDataCancelled(int dataIdentifier)
+{
+    CancelAsyncLoadScriptBank(GetBankNumberByDataIdentifier(dataIdentifier, 2), dataIdentifier);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnScriptDataReleased__16cSSXScriptEnginei);
 #ifdef SKIP_ASM

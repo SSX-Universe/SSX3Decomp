@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,087 | 7.20% |
+| Matching | 1,098 | 7.28% |
 | Partial | 34 | 0.23% |
-| Not started | 13,971 | 92.57% |
+| Not started | 13,960 | 92.50% |
 | **Total** | **15,092** | |
 
-Code matched: 68,112 of 3,321,060 bytes (2.05%).
+Code matched: 68,840 of 3,321,060 bytes (2.07%).
 
 ## Per-file summary
 
@@ -34,22 +34,22 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnewrace` | 14 | 0 | 16 | 30 |
 | `ui/uistate` | 14 | 0 | 5 | 19 |
 | `be/beintplayer` | 12 | 1 | 43 | 56 |
+| `scripter/ssxscriptengine` | 13 | 0 | 127 | 140 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
-| `scripter/ssxscriptengine` | 11 | 0 | 129 | 140 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/fememcard` | 8 | 1 | 57 | 66 |
+| `animation/animsequencer` | 8 | 0 | 30 | 38 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
 | `ui/uidef` | 8 | 0 | 6 | 14 |
 | `ui/uitext` | 8 | 0 | 7 | 15 |
 | `world/chunkresolve` | 8 | 0 | 17 | 25 |
 | `ai/ai` | 7 | 0 | 53 | 60 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
+| `camera/trigger/cameratriggerman` | 7 | 0 | 13 | 20 |
 | `fe/fepopup` | 5 | 2 | 75 | 82 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `ui/uithing` | 6 | 1 | 11 | 18 |
-| `animation/animsequencer` | 6 | 0 | 32 | 38 |
-| `camera/trigger/cameratriggerman` | 6 | 0 | 14 | 20 |
 | `path/pathsys` | 6 | 0 | 25 | 31 |
 | `replay/frame` | 6 | 0 | 22 | 28 |
 | `replay/frameptr` | 6 | 0 | 9 | 15 |
@@ -63,6 +63,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/game` | 4 | 0 | 33 | 37 |
 | `main/gamerender` | 3 | 1 | 90 | 94 |
 | `render/screentint` | 4 | 0 | 1 | 5 |
+| `scripter/scriptobj` | 4 | 0 | 4 | 8 |
+| `sound/bankmanager` | 4 | 0 | 25 | 29 |
 | `world/streamman` | 4 | 0 | 7 | 11 |
 | `world/world` | 4 | 0 | 15 | 19 |
 | `ai/rider` | 3 | 0 | 111 | 114 |
@@ -70,8 +72,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/debugfe` | 3 | 0 | 50 | 53 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
-| `scripter/scriptobj` | 3 | 0 | 5 | 8 |
-| `sound/bankmanager` | 3 | 0 | 26 | 29 |
 | `sound/icepick/worldtriggermanager` | 3 | 0 | 35 | 38 |
 | `ui/uianimation` | 3 | 0 | 9 | 12 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
@@ -95,6 +95,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjcam` | 2 | 0 | 8 | 10 |
 | `scripter/scsndmgr` | 2 | 0 | 6 | 8 |
 | `sound/ssxAudio` | 2 | 0 | 81 | 83 |
+| `sound/streamsys` | 2 | 0 | 22 | 24 |
 | `ui/uiengine` | 2 | 0 | 13 | 15 |
 | `util/objectinterface` | 2 | 0 | 9 | 11 |
 | `visualfx/aivisualeffectsman` | 2 | 0 | 3 | 5 |
@@ -486,10 +487,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
+| `replay/replaycache` | 1 | 0 | 10 | 11 |
 | `scripter/scriptdbobject` | 1 | 0 | 14 | 15 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
 | `ui/uipair` | 1 | 0 | 0 | 1 |
 | `util/consoleconfig` | 1 | 0 | 10 | 11 |
+| `visualfx/avalanche` | 1 | 0 | 39 | 40 |
 | `visualfx/splashfx` | 1 | 0 | 15 | 16 |
 | `visualfx/worldlightman` | 1 | 0 | 11 | 12 |
 | `world/worldcache` | 1 | 0 | 38 | 39 |
@@ -5279,7 +5282,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animsequencer`
 
-6 matching, 0 partial, 32 not started (38 total)
+8 matching, 0 partial, 30 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5287,6 +5290,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimSequence::removeAllTriggers` | Matching | 100.00% | 72 |
 | `cAnimSequencer::expire(cAnimSequence *)` | Matching | 100.00% | 112 |
 | `cAnimSequencer::expireAll` | Matching | 100.00% | 104 |
+| `cAnimSequencer::fadeOutAndExpireAll(float)` | Matching | 100.00% | 72 |
+| `cAnimSequencer::removeAllEndTriggers(int)` | Matching | 100.00% | 72 |
 | `cAnimSequencer::getSequence(int)` | Matching | 90.00% | 40 |
 | `cAnimSequencer::init` | Matching | 75.00% | 16 |
 
@@ -5629,10 +5634,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggerman`
 
-6 matching, 0 partial, 14 not started (20 total)
+7 matching, 0 partial, 13 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cCameraTriggerMan::initOnRestart` | Matching | 100.00% | 72 |
 | `func_0016CA08()` | Matching | 100.00% | 8 |
 | `func_0016CA10()` | Matching | 100.00% | 8 |
 | `func_0016CF40()` | Matching | 100.00% | 8 |
@@ -6626,7 +6632,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replaycache`
 
-0 matching, 0 partial, 11 not started (11 total)
+1 matching, 0 partial, 10 not started (11 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cReplayCache::cReplayCache(void)` | Matching | 100.00% | 72 |
 
 ### `replay/replaysaveload`
 
@@ -6681,12 +6691,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptobj`
 
-3 matching, 0 partial, 5 not started (8 total)
+4 matching, 0 partial, 4 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptObject::OnStartObjectUse(int)` | Matching | 100.00% | 16 |
 | `cScriptObject::OnEndObjectUse(int)` | Matching | 100.00% | 16 |
+| `cScriptObject::DeInitScriptObject` | Matching | 94.44% | 72 |
 | `cScriptObject::cScriptObject(int)` | Matching | 89.00% | 40 |
 
 ### `scripter/scriptobjcam`
@@ -6729,7 +6740,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-11 matching, 0 partial, 129 not started (140 total)
+13 matching, 0 partial, 127 not started (140 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6737,7 +6748,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::DeInit` | Matching | 100.00% | 8 |
 | `cSSXScriptEngine::OnScriptDataReleased(int)` | Matching | 100.00% | 56 |
 | `cSSXScriptEngine::AllocScriptSetupInfo` | Matching | 100.00% | 24 |
+| `cSSXScriptEngine::IsLoadTrackComplete` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::IsPauseMenuAllowed` | Matching | 94.44% | 72 |
+| `cSSXScriptEngine::OnPendingDataCancelled(int)` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::ForceEndScriptsAll` | Matching | 92.86% | 56 |
 | `cSSXScriptEngine::Restart` | Matching | 91.67% | 48 |
 | `cSSXScriptEngine::ReleaseScriptSetupInfo(tSSXScriptSetupInfo *)` | Matching | 90.00% | 40 |
@@ -6763,10 +6776,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/bankmanager`
 
-3 matching, 0 partial, 26 not started (29 total)
+4 matching, 0 partial, 25 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBankInstance::IsBankLoaded(char *)` | Matching | 100.00% | 72 |
 | `cBankManager::BANK_Attach(int, char *, int)` | Matching | 100.00% | 48 |
 | `cBankManager::ASYNCSYS_OnAsyncMainMemAlloc(int, int, int)` | Matching | 100.00% | 48 |
 | `cBankManager::BANK_AllocMem(int, int, int, int)` | Matching | 92.86% | 56 |
@@ -6896,7 +6910,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/streamsys`
 
-0 matching, 0 partial, 24 not started (24 total)
+2 matching, 0 partial, 22 not started (24 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamInstance::SetBaseVolume(int)` | Matching | 100.00% | 8 |
+| `cStreamInstance::SetPitch(int)` | Matching | 94.44% | 72 |
 
 ### `system/cmn/assert`
 
@@ -7254,7 +7273,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/avalanche`
 
-0 matching, 0 partial, 40 not started (40 total)
+1 matching, 0 partial, 39 not started (40 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAvalanche::SaveData` | Matching | 92.78% | 72 |
 
 ### `visualfx/boardsparkfx`
 

@@ -1,12 +1,21 @@
 #include "common.h"
+#include "bx/memman.h"
+#include "replay/replaycache.h"
 
 INCLUDE_ASM("replay/replaycache", __12cReplayCache);
+#ifdef SKIP_ASM
+cReplayCache::cReplayCache()
+{
+    CmdFrame = (tControlCmd*)new ("CmdFrame", 0, 0) char[0x8000];
+    reset();
+}
+#endif
 
 INCLUDE_ASM("replay/replaycache", func_0026D0E8);
 
 INCLUDE_ASM("replay/replaycache", func_0026D130);
 
-INCLUDE_ASM("replay/replaycache", func_0026D168);
+INCLUDE_ASM("replay/replaycache", reset__12cReplayCache);
 
 INCLUDE_RODATA("replay/replaycache", D_004815A0);
 

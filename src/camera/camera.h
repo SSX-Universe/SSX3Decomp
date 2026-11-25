@@ -21,6 +21,7 @@ enum eCamControllerType {
 class cCamera {
 public:
     void setCurrentController(eCamControllerType type);
+    static void resetChaseControllerSwitches();
 
     /* 0x00 */ char Unknown00[0xA0];
     /* 0xA0 */ cCameraController* Controller;

@@ -12,6 +12,15 @@ public:
 
     /* 0x0 */ unsigned int NumTriggers;
     /* 0x4 */ unsigned int LastEnterPlayed;
+    /* 0x8 */ unsigned int TriggerIDStack[6];
+};
+
+// The triggers a rider is currently inside. Only what decompiled code uses is declared.
+class cActiveTriggerList {
+public:
+    void purge();
+
+    /* 0x0 */ char Unknown0[0x4];
 };
 
 class cCameraTriggerMan {
@@ -20,6 +29,11 @@ public:
     void setTriggers(int type);
     void setInGameTriggers();
     void resolve(tResourceID resourceId, char* fileBuffer);
+    void initOnRestart();
+
+    /* 0x00 */ char TriggerList[0x14]; // cCameraTriggerList
+    /* 0x14 */ cActiveTriggerList ActiveTriggerList[2];
+    /* 0x1C */ cCameraTriggerStack CameraTriggerStack[2];
 };
 
 #endif /* CAMERA_TRIGGER_CAMERATRIGGERMAN_H */

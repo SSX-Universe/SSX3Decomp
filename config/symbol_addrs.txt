@@ -1257,6 +1257,10 @@ PlayNextScriptOnAvailable__8tNISList = 0x00277800; //type:func
 PlayNextScript__8tNISList = 0x00277838; //type:func
 DoTransitionToNext__8tNISList = 0x00277980; //type:func
 
+fadeOutAndExpire__13cAnimSequencef = 0x00313A20; //type:func
+removeEndTrigger__13cAnimSequencei = 0x00313BA8; //type:func
+reset__12cReplayCache = 0x0026D168; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1425,7 +1429,7 @@ addCamera__23cScriptCameraControllerP16cScriptObjCamera = 0x00169190; //type:fun
 cManualCameraController_cManualCameraController = 0x0015CD80; //type:func
 cCamera_cCamera = 0x0015DC70; //type:func
 setInGameTriggers__17cCameraTriggerMan = 0x0016D1B8; //type:func
-cCamera_resetChaseControllerSwitches = 0x0015DC18; //type:func
+resetChaseControllerSwitches__7cCamera = 0x0015DC18; //type:func
 _$_14tCameraTrigger = 0x0016C5A8; //type:func
 init__18cCameraTriggerList = 0x0016BF20; //type:func
 initHeader__18cCameraTriggerList = 0x0016C390; //type:func

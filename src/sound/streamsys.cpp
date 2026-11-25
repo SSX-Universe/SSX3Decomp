@@ -1,10 +1,25 @@
 #include "common.h"
+#include "sound/streamsys.h"
 
 INCLUDE_ASM("sound/streamsys", Set3DPosition__15cStreamInstanceii);
 
 INCLUDE_ASM("sound/streamsys", SetBaseVolume__15cStreamInstancei);
+#ifdef SKIP_ASM
+void cStreamInstance::SetBaseVolume(int Vol)
+{
+    mBaseVol = Vol;
+}
+#endif
 
 INCLUDE_ASM("sound/streamsys", SetPitch__15cStreamInstancei);
+#ifdef SKIP_ASM
+void cStreamInstance::SetPitch(int pitch)
+{
+    SNDSYS_entercritical();
+    SNDSTRM_pitchmult(mHandle, pitch);
+    SNDSYS_leavecritical();
+}
+#endif
 
 INCLUDE_ASM("sound/streamsys", func_002A9F80);
 

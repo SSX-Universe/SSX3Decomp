@@ -1,4 +1,5 @@
 #include "common.h"
+#include "camera/camera.h"
 #include "camera/trigger/cameratriggerman.h"
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", _$_17cCameraTriggerMan);
@@ -6,6 +7,16 @@ INCLUDE_ASM("camera/trigger/cameratriggerman", _$_17cCameraTriggerMan);
 INCLUDE_ASM("camera/trigger/cameratriggerman", init__17cCameraTriggerMan);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", initOnRestart__17cCameraTriggerMan);
+#ifdef SKIP_ASM
+void cCameraTriggerMan::initOnRestart()
+{
+    ActiveTriggerList[0].purge();
+    ActiveTriggerList[1].purge();
+    CameraTriggerStack[0].init();
+    CameraTriggerStack[1].init();
+    cCamera::resetChaseControllerSwitches();
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", cleanupOnExit__17cCameraTriggerMan);
 

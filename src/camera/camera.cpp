@@ -17,7 +17,7 @@ INCLUDE_ASM("camera/camera", func_0015DAE0);
 
 INCLUDE_ASM("camera/camera", func_0015DB58);
 
-INCLUDE_ASM("camera/camera", cCamera_resetChaseControllerSwitches);
+INCLUDE_ASM("camera/camera", resetChaseControllerSwitches__7cCamera);
 
 INCLUDE_ASM("camera/camera", cCamera_cCamera);
 

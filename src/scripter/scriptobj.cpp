@@ -1,4 +1,5 @@
 #include "common.h"
+#include "scripter/scriptdbobject.h"
 #include "scripter/scriptobj.h"
 
 INCLUDE_ASM("scripter/scriptobj", __13cScriptObjecti);
@@ -16,6 +17,14 @@ INCLUDE_ASM("scripter/scriptobj", _$_13cScriptObject);
 INCLUDE_ASM("scripter/scriptobj", InitScriptObject__13cScriptObject);
 
 INCLUDE_ASM("scripter/scriptobj", DeInitScriptObject__13cScriptObject);
+#ifdef SKIP_ASM
+// Takes this object out of the script database.
+void cScriptObject::DeInitScriptObject()
+{
+    cScriptDatabaseObject::GetDatabaseObject()->RemoveObject(mObjID);
+    mObjID = -1;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobj", PauseObjScript__13cScriptObject);
 

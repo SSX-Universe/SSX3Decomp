@@ -1,4 +1,5 @@
 #include "common.h"
+#include "string.h"
 #include "sound/bankmanager.h"
 
 INCLUDE_ASM("sound/bankmanager", func_0028B248);
@@ -24,6 +25,19 @@ INCLUDE_ASM("sound/bankmanager", Attach__13cBankInstancePci);
 INCLUDE_ASM("sound/bankmanager", UnAttach__13cBankInstance);
 
 INCLUDE_ASM("sound/bankmanager", IsBankLoaded__13cBankInstancePc);
+#ifdef SKIP_ASM
+int cBankInstance::IsBankLoaded(char* pFilename)
+{
+    int status = mBankStatus;
+    if (status != 1) {
+        return 0;
+    }
+    if (strcmp(pFilename, mBankFilename) != 0) {
+        status = 0;
+    }
+    return status;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", OnBeginAsyncLoad__13cBankInstance);
 

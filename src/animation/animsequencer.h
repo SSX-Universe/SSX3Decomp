@@ -18,6 +18,8 @@ public:
     ~cAnimSequence() { removeAllTriggers(); }
     void removeAllTriggers();
     void fadeWeight(float target, float time);
+    void fadeOutAndExpire(float time);
+    void removeEndTrigger(int trigger);
 
     /* 0x00 */ int SequenceID;
     /* 0x04 */ char Unknown04[0x94];  // SubAnims, OrientationOffset, IsFlipped, Priority, Mask
@@ -37,6 +39,8 @@ public:
     void expire(cAnimSequence* sequence);
     void expireAll();
     cAnimSequence* getSequence(int index);
+    void fadeOutAndExpireAll(float time);
+    void removeAllEndTriggers(int trigger);
 
     /* 0x0 */ int NumPlaying;
     /* 0x4 */ cAnimSequence* PlayList;

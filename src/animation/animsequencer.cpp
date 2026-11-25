@@ -23,7 +23,7 @@ void cAnimSequence::fadeWeight(float target, float time)
 }
 #endif
 
-INCLUDE_ASM("animation/animsequencer", func_00313A20);
+INCLUDE_ASM("animation/animsequencer", fadeOutAndExpire__13cAnimSequencef);
 
 INCLUDE_ASM("animation/animsequencer", func_00313A70);
 
@@ -31,7 +31,7 @@ INCLUDE_ASM("animation/animsequencer", func_00313AD8);
 
 INCLUDE_ASM("animation/animsequencer", func_00313B38);
 
-INCLUDE_ASM("animation/animsequencer", func_00313BA8);
+INCLUDE_ASM("animation/animsequencer", removeEndTrigger__13cAnimSequencei);
 
 INCLUDE_ASM("animation/animsequencer", removeAllTriggers__13cAnimSequence);
 #ifdef SKIP_ASM
@@ -117,8 +117,24 @@ void cAnimSequencer::expireAll()
 #endif
 
 INCLUDE_ASM("animation/animsequencer", fadeOutAndExpireAll__14cAnimSequencerf);
+#ifdef SKIP_ASM
+void cAnimSequencer::fadeOutAndExpireAll(float time)
+{
+    for (cAnimSequence* sequence = PlayList; sequence != 0; sequence = sequence->Next) {
+        sequence->fadeOutAndExpire(time);
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", removeAllEndTriggers__14cAnimSequenceri);
+#ifdef SKIP_ASM
+void cAnimSequencer::removeAllEndTriggers(int trigger)
+{
+    for (cAnimSequence* sequence = PlayList; sequence != 0; sequence = sequence->Next) {
+        sequence->removeEndTrigger(trigger);
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", getSequence__14cAnimSequenceri);
 #ifdef SKIP_ASM

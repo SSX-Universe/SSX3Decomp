@@ -113,8 +113,15 @@ public:
     tSSXScriptSetupInfo* AllocScriptSetupInfo();
     void ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info);
     void DeInit();
+    void UpdateLoad();
+    int IsBankLoading(int bank);
+    bool IsLoadTrackComplete();
+    void CancelAsyncLoadScriptBank(int bank, int dataIdentifier);
+    void OnPendingDataCancelled(int dataIdentifier);
 
-    /* 0x510 */ char Unknown510[0x38];
+    /* 0x510 */ char Unknown510[0x28];
+    /* 0x538 */ void* mFilterTableAsyncHandle;
+    /* 0x53C */ char Unknown53C[0xC];
     /* 0x548 */ tSSXScriptSetupInfoLinked* mpSetupInfoUnused; // PSP 0x53C
     /* 0x54C */ tNISList* mpNISLists;
     /* 0x550 */ int mPlayingNISList; // eNISList
