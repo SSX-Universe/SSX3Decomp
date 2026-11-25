@@ -1,1 +1,20 @@
-//Known file in project
+#ifndef UI_UIICON_H
+#define UI_UIICON_H
+
+#include "common.h"
+#include "ui/uithing.h"
+
+class cTextureElement;
+
+// A UI element that draws a texture from the engine's texture bank. The PSP build has the members 0xC
+// bytes further on. Only the members used by decompiled code are declared.
+class cUIIcon : public cUIThing {
+public:
+    void setTextureByHashValue(int hashValue);
+
+    /* 0x74 */ char Unknown74[0x4]; // tAttrIcon mAttrIcon
+    /* 0x78 */ int mTextureID;
+    /* 0x7C */ const cTextureElement* mpTextureElem;
+};
+
+#endif /* UI_UIICON_H */

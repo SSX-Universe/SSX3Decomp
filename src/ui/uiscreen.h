@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+class cUIState;
+
 // The keyframe block of a UI screen: a count, then that many variable-size frames.
 struct tUIKeyframeBlock {
     /* 0x0 */ unsigned int mNumFrames;
@@ -23,6 +25,8 @@ public:
 
     /* 0x00 */ char Unknown00[0x34];
     /* 0x34 */ tUIKeyframeBlock* mpKeyframeBlock;
+    /* 0x38 */ char Unknown38[0x98];
+    /* 0xD0 */ cUIState* mpState; // 0xE0 in the PSP build
 };
 
 #endif /* UI_UISCREEN_H */
