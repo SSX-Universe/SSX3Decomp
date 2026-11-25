@@ -33,6 +33,7 @@ struct tPlaybackFrame {
 
 class cPlaybackMan {
 public:
+    void reset();
     void restart();
     void stop();
     void stopPreview();

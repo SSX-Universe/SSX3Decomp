@@ -34,6 +34,12 @@ void cPlaybackMan::restart()
 INCLUDE_ASM("replay/playbackman", func_0026CAF8);
 
 INCLUDE_ASM("replay/playbackman", reset__12cPlaybackMan);
+#ifdef SKIP_ASM
+void cPlaybackMan::reset()
+{
+    SaveFrame = false;
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", saveFrame__12cPlaybackMan);
 
