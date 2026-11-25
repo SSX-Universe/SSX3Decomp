@@ -8,12 +8,18 @@
 // build. Only the members used by decompiled code are declared.
 class cMonitor : public cSndPlayOpts {
 public:
-    /* 0x88 */ char Unknown88[0x4];
-    /* 0x8C */ volatile int mCounter;
-    /* 0x90 */ volatile int mLastCounter;
-    /* 0x94 */ volatile int mReEntryCheck;
-    /* 0x98 */ int mPaused;
-    /* 0x9C */ char Unknown9C[0x840]; // cMonitorInstance mMonitorInstance[48]
+    void MONITOR_BeginMonitoring();
+
+    // The PS2 vtable pointer sits at 0x8D8, after the instances, so the counters start 4 bytes earlier than in
+    // the PSP build.
+    /* 0x88 */ volatile int mCounter;
+    /* 0x8C */ volatile int mLastCounter;
+    /* 0x90 */ volatile int mReEntryCheck;
+    /* 0x94 */ int mPaused;
+    /* 0x98 */ char Unknown98[0x840]; // cMonitorInstance mMonitorInstance[48], 0x2C each
 };
+
+// The 100 Hz callback that drives gMonitor.
+void MONITOR_Callback();
 
 #endif /* SOUND_MONITOR_H */

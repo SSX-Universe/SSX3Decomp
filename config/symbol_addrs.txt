@@ -1292,6 +1292,9 @@ setupLocationInfo__15cUITemplate_MAP = 0x00207430; //type:func
 render__8cFlagSet = 0x0034B9B0; //type:func
 purge__5cFont = 0x003919E8; //type:func
 
+SNDSYS_add100hzclient = 0x003B5910; //type:func
+MONITOR_Callback__Fv = 0x002AD998; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
