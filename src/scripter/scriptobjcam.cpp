@@ -4,6 +4,12 @@
 INCLUDE_ASM("scripter/scriptobjcam", __16cScriptObjCamerai);
 
 INCLUDE_ASM("scripter/scriptobjcam", SetCameraManager__16cScriptObjCameraP23cScriptObjCameraManager);
+#ifdef SKIP_ASM
+void cScriptObjCamera::SetCameraManager(cScriptObjCameraManager* manager)
+{
+    mpCameraManager = manager;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcam", SetCameraEntity__16cScriptObjCameraP19cScriptEntityCamera);
 
