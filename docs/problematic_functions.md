@@ -35,6 +35,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | main/memcard | `OnHighlightPrevDevice__17cMCOverlayManager` | 93.59% | equivalent | Loop entry: retail jumps into the loop with `s2 = 1` set in the branch delay slot; ours sets s2 before. Same attempts as OnHighlightNextDevice |
 | be/beintplayer | `getPlayerName__C21cBENewPlayerInterfacei` | 94.05% | equivalent | Same `getFELocale()->getStringByHash()` register pattern as cMCOverlayManager::GetTitleString. Also tried declaring getStringByHash as a cFELocale override (no change) |
 | fe/fememcard | `checkNextAvailableDevice__10cFEMemCardP17cMCOverlayManagerib` | 68.07% | equivalent | Retail: step = movn(1, -1, previous), then the -1/1 results in branch delay slots. Tried (6): step as ternary/variable/if, combined or separate range tests, a result variable, a ternary return |
+| ui/uidef | `__5cList` | 86.91% | equivalent | Store order and registers: retail stores every field off s0 with both vtable stores late; ours stores the cListNode vptr first and mEnd through its own &mEnd pointer |
 
 <!--
 Template for the details section of an entry:
@@ -324,3 +325,12 @@ also shifts the register allocation. Tried: `> -1`, `-1 < pending` with a state 
 Skips the playing NIS script when its entry allows it and drops the pending request or video for the next
 one. Same behaviour; the only difference is the register holding the -1 written to `entry->scriptHandle`
 (v1 in retail, v0 here). Tried: inverting the IsVideo branch (81.7%).
+
+## ui/uidef: __5cList (86.91%)
+
+Behaves the same and has the same size. cList::cList constructs mStart and mEnd (inline cListNode
+constructors), stores the cList vtable (0x494C98) and calls clear(). Only the order of the stores and the
+registers differ.
+- **Tried (9, task 5948):** forms of the inline cListNode constructor (assignment order, chained
+  assignment, initializer list, setNext/setPrev, setting the fields in the cList constructor). Rechecked
+  with the current main's inline cListNode constructor: still 86.91%.

@@ -4,10 +4,12 @@
 #include "common.h"
 #include "ui/uithing.h"
 
-// A linked list of UI things. Size 0x1C. Only the members used by decompiled code are declared.
 // A linked list of UI things. Size 0x1C.
 class cList {
 public:
+    cList();
+    virtual ~cList();
+
     int size();
     cListNode* first();
     void clear();
@@ -18,7 +20,7 @@ public:
 
     /* 0x00 */ cListNode mStart;
     /* 0x0C */ cListNode mEnd;
-    /* 0x18 */ char Unknown18[0x4];
+    // vtable pointer at 0x18
 };
 
 // A UI thing holding a list of child things. The PS2 cUIThing is 0xC smaller than the PSP one, so mList is at
