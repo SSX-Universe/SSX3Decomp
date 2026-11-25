@@ -1,0 +1,27 @@
+#ifndef AI_MOTION_HANDPLANTMOTION_H
+#define AI_MOTION_HANDPLANTMOTION_H
+
+#include "common.h"
+#include "vector.h"
+#include "ai/rider.h"
+#include "ai/riderhandler.h"
+
+// The handplant's saved state (names from the PSP build). Size 0xA0; only the members used by decompiled
+// code are declared.
+struct cHandplantMotionState {
+    /* 0x00 */ char Unknown00[0x30];
+    /* 0x30 */ t4Vector SplinePos;
+    /* 0x40 */ char Unknown40[0x44];
+    /* 0x84 */ float EnterSec;
+    /* 0x88 */ char Unknown88[0x18];
+};
+
+// The rider motion used during a handplant.
+class cHandplantMotion : public cHandplantMotionState {
+public:
+    void gainFocus(eMotionState prev);
+
+    /* 0xA0 */ cRider* Rider;
+};
+
+#endif /* AI_MOTION_HANDPLANTMOTION_H */
