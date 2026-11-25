@@ -64,6 +64,17 @@ INCLUDE_ASM("render/particle", func_003708C0);
 INCLUDE_ASM("render/particle", func_00370AA8);
 
 INCLUDE_ASM("render/particle", readFromReplayFrame__14cStaticEmitterP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cStaticEmitter::readFromReplayFrame(cBxReplayFrame* frame)
+{
+    tStaticEmitterReplayData data;
+    frame->read((char*)&data, sizeof(data));
+    Duration = data.Duration;
+    Emitter.EndTime = data.EndTime;
+    Emitter.calcBoundBox(BoundBox);
+    m_initialized = data.Initialized;
+}
+#endif
 
 INCLUDE_ASM("render/particle", __25cBaseClass_DynamicEmitter);
 

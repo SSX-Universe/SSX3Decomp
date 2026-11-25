@@ -10,11 +10,19 @@ class cBxReplayFrame;
 // The parameters and seeds of one emitter. Size 0x150; only the constructor is used so far.
 struct tParticleEmitter {
     tParticleEmitter();
+    void calcBoundBox(tBoundBox& box);
 
     /* 0x00 */ int NumParticles;
     /* 0x04 */ int NumBlur;
     /* 0x08 */ float EndTime;
     /* 0x0C */ char Unknown0C[0x144];
+};
+
+// What a static emitter saves in a replay frame. Size 0xC.
+struct tStaticEmitterReplayData {
+    /* 0x00 */ float Duration;
+    /* 0x04 */ float EndTime;
+    /* 0x08 */ bool Initialized;
 };
 
 // What a dynamic emitter saves in a replay frame. Size 0x14.
@@ -32,6 +40,7 @@ class cStaticEmitter {
 public:
     cStaticEmitter();
     virtual ~cStaticEmitter();
+    void readFromReplayFrame(cBxReplayFrame* frame);
 
     /* 0x000 */ float Duration;
     /* 0x004 */ int TextureId;
