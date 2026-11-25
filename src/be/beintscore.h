@@ -14,6 +14,7 @@ public:
     virtual void discard();
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    int getCurrentHighlightLevel(int highlight);
 
     /* 0x0 */ char Unknown0[0xC];
     // vtable pointer at 0xC

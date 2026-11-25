@@ -1,5 +1,6 @@
 #include "common.h"
 #include "be/beintscore.h"
+#include "be/belibrary.h"
 
 INCLUDE_ASM("be/beintscore", cBEScoreInterface_getThis);
 
@@ -36,7 +37,15 @@ INCLUDE_ASM("be/beintscore", func_00155270);
 
 INCLUDE_ASM("be/beintscore", func_00155288);
 
-INCLUDE_ASM("be/beintscore", cBEScoreInterface_getCurrentHighlightLevel);
+INCLUDE_ASM("be/beintscore", getCurrentHighlightLevel__17cBEScoreInterfacei);
+#ifdef SKIP_ASM
+// The level reached in one career highlight (0-7) by the character of rider 0.
+int cBEScoreInterface::getCurrentHighlightLevel(int highlight)
+{
+    int characterID = cBELibrary::getCharacterID(0);
+    return cBELibrary::profileLib[characterID].mCareerHighlights[highlight];
+}
+#endif
 
 INCLUDE_ASM("be/beintscore", func_001552F8);
 
