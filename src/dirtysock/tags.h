@@ -1,0 +1,17 @@
+#ifndef DIRTYSOCK_TAGS_H
+#define DIRTYSOCK_TAGS_H
+
+// DirtySock tag fields (key=value text). Real unmangled C library functions.
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// Parses the flag letters of a tag field value into a bit set; returns defval when the field is missing.
+int TagFieldGetFlags(const char* data, int defval);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* DIRTYSOCK_TAGS_H */

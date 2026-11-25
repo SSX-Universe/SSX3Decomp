@@ -1,4 +1,5 @@
 #include "common.h"
+#include "dirtysock/tags.h"
 
 //100%
 //https://decomp.me/scratch/fZ4tu
@@ -80,7 +81,25 @@ INCLUDE_ASM("dirtysock/tags", func_003ECE38);
 
 INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldGetNumber);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldGetFlags);
+INCLUDE_ASM("dirtysock/tags", TagFieldGetFlags);
+#ifdef SKIP_ASM
+// Maps a flag letter to its bit (the inverse of the letters TagFieldSetFlags writes).
+extern int D_004965E0[];
+
+int TagFieldGetFlags(const char* data, int defval)
+{
+    if (data) {
+        int flags = 0;
+        int bit;
+        while ((bit = D_004965E0[*data]) != 0) {
+            flags |= bit;
+            data++;
+        }
+        defval = flags;
+    }
+    return defval;
+}
+#endif
 
 //56.50%
 //https://decomp.me/scratch/98Kir
