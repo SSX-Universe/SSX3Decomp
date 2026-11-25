@@ -9,6 +9,7 @@ class cRider;
 class cRiderCameraTarget {
 public:
     void setRider(cRider* rider) { Rider = rider; }
+    cRider* getRider() { return Rider; }
 
     /* 0x00 */ char Unknown00[4]; // cCameraTarget base
     /* 0x04 */ cRider* Rider;

@@ -35,6 +35,12 @@ void cChaseCameraController::setTarget(cRiderCameraTarget* target)
 #endif
 
 INCLUDE_ASM("camera/race/racecontroller", getRider__22cChaseCameraController);
+#ifdef SKIP_ASM
+cRider* cChaseCameraController::getRider()
+{
+    return Target->getRider();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", processInput__22cChaseCameraController);
 

@@ -66,6 +66,7 @@ public:
     static eCamAlgoType persistentPlayerChoiceType[2];
     void switchCamera_HardReset(int viewIndex);
     cRiderCameraTarget* getTarget() { return Target; }
+    cRider* getRider();
     void setTarget(cRiderCameraTarget* target);
     void switchCamera_Restart();
     void switchCamera_SoftReset();
