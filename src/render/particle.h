@@ -4,12 +4,22 @@
 #include "common.h"
 #include "vector.h"
 
+struct tParticleData;
+class cBxReplayFrame;
+
 // Base of the particle emitters whose particles are simulated each frame. Same offsets as the PSP build up
-// to m_initialized; the PS2 bools are 4 bytes, so m_numSubEmitters is at 0x178 (PSP 0x174). Only the members
-// used by decompiled code are declared.
+// to m_initialized; the PS2 bools are 4 bytes, so m_numSubEmitters is at 0x178 (PSP 0x174), and the vtable
+// pointer lands at 0x1F8. Only the members used by decompiled code are declared.
 class cBaseClass_DynamicEmitter {
 public:
-    void purge(bool full);
+    cBaseClass_DynamicEmitter();
+    virtual void purge(bool full);
+    virtual void reset();
+    virtual void setupEmitter(const tParticleData* data, float time);
+    virtual ~cBaseClass_DynamicEmitter();
+    virtual void Allocate();
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
+    virtual void readFromReplayFrame(cBxReplayFrame* frame);
 
     /* 0x000 */ char Unknown000[0x170];
     /* 0x170 */ bool m_initialized;
@@ -19,14 +29,22 @@ public:
     /* 0x180 */ char Unknown180[0x20]; // m_boundBox
     /* 0x1A0 */ t4Vector* m_positions;
     /* 0x1A4 */ t4Vector* m_velocities;
+    /* 0x1A8 */ char Unknown1A8[0x4C];
+    /* 0x1F4 */ bool m_useLargeParticles;
+    /* 0x1F8 */ // vtable pointer
 };
 
 // A dynamic emitter whose particles each have a colour.
 class cDynamicColourEmitter : public cBaseClass_DynamicEmitter {
 public:
-    void purge(bool full);
+    cDynamicColourEmitter();
+    virtual ~cDynamicColourEmitter();
+    virtual void purge(bool full);
+    virtual void reset();
+    virtual void Allocate();
 
-    /* 0x1A8 */ char Unknown1A8[0x5C];
+    /* 0x1FC */ char Unknown1FC[4];
+    /* 0x200 */ bool m_IsAvalanche;
     /* 0x204 */ t4Vector* m_colours;
 };
 
