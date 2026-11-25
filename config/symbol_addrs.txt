@@ -1408,6 +1408,8 @@ PlayRequestScript__16cSSXScriptEngineiibT3 = 0x00279720; //type:func
 GetTransitionTimeLeft__14cTransitionMan = 0x002E4678; //type:func
 SetupCameraObject__23cScriptObjCameraManagerii = 0x00281AC8; //type:func
 
+Pause__Q24RCMP11PspAvPlayer = 0x003AE938; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
