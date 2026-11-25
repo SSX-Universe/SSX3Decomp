@@ -280,7 +280,13 @@ INCLUDE_ASM("inseq/inseq", func_00274C58);
 
 INCLUDE_ASM("inseq/inseq", func_00274C60);
 
-INCLUDE_ASM("inseq/inseq", GetNumEntities__17cScriptPlayerMain);
+INCLUDE_ASM("inseq/inseq", GetNumEntities__17cScriptPlayerMainPCc);
+#ifdef SKIP_ASM
+int cScriptPlayerMain::GetNumEntities(const char* pData)
+{
+    return reinterpret_cast<const tInSeqScriptHeader*>(pData)->numEntities;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetScriptLength__17cScriptPlayerMain);
 

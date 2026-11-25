@@ -24,6 +24,7 @@ class cScriptPlayerMain {
 public:
     // The script's own header inside raw script data, or null if the sequence header is shorter than 13 bytes.
     static const char* GetHeader(const char* pData);
+    static int GetNumEntities(const char* pData);
     void Pause();
     void Resume();
     int GetID() { return mID; }
