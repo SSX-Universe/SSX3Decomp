@@ -20,6 +20,17 @@ void func_001549E0() {}
 INCLUDE_ASM("be/beintscore", discard__17cBEScoreInterface);
 
 INCLUDE_ASM("be/beintscore", processRiderStats__17cBEScoreInterfaceiPC11tRiderStats);
+#ifdef SKIP_ASM
+// Records the stats in the rider's bests: only for the first two profiles, and only on game path 0.
+void cBEScoreInterface::processRiderStats(int iRider, const tRiderStats* riderStat)
+{
+    int profile = cBELibrary::getProfileIndex(iRider);
+    if (cBELibrary::raceDB.cGamePath == 0 && profile < 2)
+    {
+        processRiderBest(iRider, riderStat, -1, -1);
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintscore", func_00154AB8);
 
@@ -63,7 +74,7 @@ void cBEScoreInterface::readFromReplayFrame(cReplayFramePtr *) {}
 
 INCLUDE_ASM("be/beintscore", func_00155390);
 
-INCLUDE_ASM("be/beintscore", func_00155420);
+INCLUDE_ASM("be/beintscore", processRiderBest__17cBEScoreInterfaceiPC11tRiderStatsii);
 
 INCLUDE_ASM("be/beintscore", func_001557E0);
 
