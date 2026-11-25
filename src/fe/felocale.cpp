@@ -1,6 +1,16 @@
 #include "common.h"
+#include "fe/felocale.h"
+#include <string.h>
 
 INCLUDE_ASM("fe/felocale", __9cFELocale);
+#ifdef SKIP_ASM
+cFELocale::cFELocale()
+{
+    mNumLanguages = 4;
+    Unknown58 = 0;
+    memset(mpLocaleFile, 0, sizeof(mpLocaleFile));
+}
+#endif
 
 INCLUDE_ASM("fe/felocale", func_001958F0);
 

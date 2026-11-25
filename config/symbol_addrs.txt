@@ -2768,6 +2768,8 @@ __18cWScriptCacheEntry = 0x003ACA50; //type:func
 
 remove__15cCameraAlgoListP19cCameraAlgoListNode = 0x0015CA50; //type:func
 
+__Q218cUILocaleInterface11tAttrLocale = 0x001DCC40; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
