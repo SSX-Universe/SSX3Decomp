@@ -190,6 +190,12 @@ INCLUDE_ASM("wscript/wscriptman", getCurrentMission__11cWScriptMan);
 INCLUDE_ASM("wscript/wscriptman", getCurrentTrick__C11cWScriptManii);
 
 INCLUDE_ASM("wscript/wscriptman", __12cProcessList);
+#ifdef SKIP_ASM
+cProcessList::cProcessList()
+{
+    List = 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", _$_12cProcessList);
 #ifdef SKIP_ASM
