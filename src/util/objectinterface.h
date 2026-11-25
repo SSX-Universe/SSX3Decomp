@@ -11,6 +11,7 @@ class cObjectInterface {
 public:
     static cBXNash* getNash();
     static int getAITick();
+    static float getUpdateTime();
     static cInstanceMan* getInstanceMan();
 };
 

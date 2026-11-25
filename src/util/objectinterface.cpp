@@ -21,6 +21,12 @@ INCLUDE_ASM("util/objectinterface", func_002D1C40);
 INCLUDE_ASM("util/objectinterface", getCurrentCameraNum__16cObjectInterface);
 
 INCLUDE_ASM("util/objectinterface", getUpdateTime__16cObjectInterface);
+#ifdef SKIP_ASM
+float cObjectInterface::getUpdateTime()
+{
+    return SSXApp->TimerPeriod;
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", func_002D1C80);
 
