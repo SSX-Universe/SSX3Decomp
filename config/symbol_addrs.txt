@@ -1412,6 +1412,8 @@ Pause__Q24RCMP11PspAvPlayer = 0x003AE938; //type:func
 
 processRiderBest__17cBEScoreInterfaceiPC11tRiderStatsii = 0x00155420; //type:func
 
+__Q218cUILocaleInterface11tAttrLocale = 0x001DCC40; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

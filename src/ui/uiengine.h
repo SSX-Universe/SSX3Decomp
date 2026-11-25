@@ -31,6 +31,14 @@ public:
 // confirms slot 4 (getStringByHash).
 class cUILocaleInterface {
 public:
+    // Display option flags.
+    struct tAttrLocale {
+        tAttrLocale();
+
+        char mFlags;
+    };
+
+    cUILocaleInterface() : mDisplayMode(0), mLanguage(0), mNumLanguages(0) {}
     virtual ~cUILocaleInterface();
     virtual void setDisplayMode(char mode);
     virtual void setLanguage(char language);
@@ -40,7 +48,7 @@ public:
     /* 0x0 */ char mDisplayMode;
     /* 0x1 */ char mLanguage;
     /* 0x2 */ char mNumLanguages;
-    /* 0x3 */ char mAttrLocale;
+    /* 0x3 */ tAttrLocale mAttrLocale;
     // vtable pointer at 0x4
 };
 
