@@ -8,5 +8,5 @@ INCLUDE_ASM("input/padcache", func_00326B48);
 
 INCLUDE_ASM("input/padcache", func_00326B88);
 
-INCLUDE_ASM("input/padcache", func_00326C60);
+INCLUDE_ASM("input/padcache", flush__C9cPadCache);
 

@@ -1182,6 +1182,8 @@ IsPauseMenuAllowed__8tNISList = 0x002770C0; //type:func
 
 setTriggers__17cCameraTriggerMani = 0x0016CF48; //type:func
 
+flush__C9cPadCache = 0x00326C60; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1637,7 +1639,7 @@ cSSXApp__cSSXApp = 0x002438F0; //type:func
 cSSXApp_loadexecpurge = 0x00228BB8; //type:func
 cSSXApp_init = 0x00226900; //type:func
 cSSXApp_purge = 0x00227FC0; //type:func
-cSSXApp_flush = 0x00227E68; //type:func
+flush__C7cSSXApp = 0x00227E68; //type:func
 cSSXApp_preUpdate = 0x00227E98; //type:func
 cSSXApp_timerCallback = 0x00227F58; //type:func
 cPreStartScreen_update = 0x00232348; //type:func
@@ -1801,7 +1803,7 @@ cUIText_render2D = 0x003A05E8; //type:func
 cUIVector_setUIData = 0x003A34C0; //type:func
 UIAsciiToUnicode__FPUsPCc = 0x00397AD8; //type:func
 cUIAnimation_cUIAnimation = 0x003972A0; //type:func
-cListNode_isSentinel = 0x00397718; //type:func
+isSentinel__9cListNode = 0x00397718; //type:func
 addToFront__5cListP9cListNode = 0x003978F0; //type:func
 getKeyframerEvent__8cUIThingc = 0x0039FF78; //type:func
 cUITextureBank_setData = 0x00398138; //type:func
@@ -1853,7 +1855,7 @@ cQuadTree_exportTree = 0x002C1DA8; //type:func
 reset__18cWorldPainterQuery = 0x002C03A8; //type:func
 cWorldPainterQuery_cWorldPainterQuery = 0x002C0408; //type:func
 cAIAnimEventMap_getBlendInTime = 0x003115C8; //type:func
-cAnimSequencer_getSequence = 0x00314760; //type:func
+getSequence__14cAnimSequenceri = 0x00314760; //type:func
 getModelPartByIndex__C11cMdfArchivei = 0x00314CB0; //type:func
 SYNCTASK_add = 0x003E57F8; //type:func
 iFILESYS_CommandCompleteCallback = 0x003DE420; //type:func

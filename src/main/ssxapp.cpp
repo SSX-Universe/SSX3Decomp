@@ -1,6 +1,7 @@
 #include "common.h"
 #include "main/ssxapp.h"
 #include "main/memcard.h"
+#include "input/padcache.h"
 
 INCLUDE_ASM("main/ssxapp", cSSXApp_cSSXApp);
 
@@ -10,7 +11,17 @@ INCLUDE_ASM("main/ssxapp", cSSXApp_loadInputMap);
 
 INCLUDE_ASM("main/ssxapp", cSSXApp_parseCommandLine);
 
-INCLUDE_ASM("main/ssxapp", cSSXApp_flush);
+INCLUDE_ASM("main/ssxapp", flush__C7cSSXApp);
+#ifdef SKIP_ASM
+// Flushes buffered pad input, if there is a pad cache.
+int cSSXApp::flush() const
+{
+    if (PadCache != 0) {
+        return PadCache->flush();
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("main/ssxapp", cSSXApp_preUpdate);
 

@@ -36,6 +36,7 @@ public:
     void init();
     void expire(cAnimSequence* sequence);
     void expireAll();
+    cAnimSequence* getSequence(int index);
 
     /* 0x0 */ int NumPlaying;
     /* 0x4 */ cAnimSequence* PlayList;

@@ -120,7 +120,18 @@ INCLUDE_ASM("animation/animsequencer", func_003146D0);
 
 INCLUDE_ASM("animation/animsequencer", func_00314718);
 
-INCLUDE_ASM("animation/animsequencer", cAnimSequencer_getSequence);
+INCLUDE_ASM("animation/animsequencer", getSequence__14cAnimSequenceri);
+#ifdef SKIP_ASM
+// Returns the sequence at a position in the play list, or 0 if the list is shorter.
+cAnimSequence* cAnimSequencer::getSequence(int index)
+{
+    cAnimSequence* sequence = PlayList;
+    while (sequence != 0 && index-- > 0) {
+        sequence = sequence->Next;
+    }
+    return sequence;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", func_00314788);
 

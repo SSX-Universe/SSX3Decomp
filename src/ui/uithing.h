@@ -16,7 +16,9 @@ class cListOperator;
 // A list node. A list's mStart and mEnd are sentinels; mEnd links to itself. Size 0xC.
 class cListNode {
 public:
-    bool isSentinel() { return mpNext == this; }
+    cListNode* next() { return mpNext; }
+    cListNode* prev() { return mpPrev; }
+    bool isSentinel();
 
     virtual ~cListNode();
     virtual void traverseFlat(cListOperator* op);

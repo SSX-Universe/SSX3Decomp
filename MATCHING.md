@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,037 | 6.87% |
-| Partial | 32 | 0.21% |
-| Not started | 14,023 | 92.92% |
+| Matching | 1,041 | 6.90% |
+| Partial | 33 | 0.22% |
+| Not started | 14,018 | 92.88% |
 | **Total** | **15,092** | |
 
-Code matched: 66,104 of 3,320,780 bytes (1.99%).
+Code matched: 66,256 of 3,320,780 bytes (2.00%).
 
 ## Per-file summary
 
@@ -46,19 +46,19 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
 | `fe/fepopup` | 5 | 2 | 75 | 82 |
 | `ui/uithing` | 6 | 1 | 11 | 18 |
+| `animation/animsequencer` | 6 | 0 | 32 | 38 |
 | `path/pathsys` | 6 | 0 | 25 | 31 |
 | `replay/frame` | 6 | 0 | 22 | 28 |
 | `replay/frameptr` | 6 | 0 | 9 | 15 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `world/worldview` | 5 | 1 | 20 | 26 |
-| `animation/animsequencer` | 5 | 0 | 33 | 38 |
 | `camera/trigger/cameratriggerman` | 5 | 0 | 12 | 17 |
 | `main/sectionman` | 5 | 0 | 26 | 31 |
+| `ui/uidef` | 5 | 0 | 9 | 14 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `main/gamerender` | 3 | 1 | 90 | 94 |
 | `md5` | 4 | 0 | 0 | 4 |
 | `replay/replay` | 4 | 0 | 51 | 55 |
-| `ui/uidef` | 4 | 0 | 10 | 14 |
 | `world/streamman` | 4 | 0 | 7 | 11 |
 | `world/world` | 4 | 0 | 15 | 19 |
 | `ai/rider` | 3 | 0 | 111 | 114 |
@@ -78,6 +78,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
 | `main/game` | 2 | 0 | 35 | 37 |
 | `main/gamemode` | 2 | 0 | 8 | 10 |
+| `main/ssxapp` | 2 | 0 | 15 | 17 |
 | `online/commchannel` | 2 | 0 | 1 | 3 |
 | `render/particle` | 2 | 0 | 44 | 46 |
 | `scripter/scriptobj` | 2 | 0 | 6 | 8 |
@@ -86,6 +87,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uianimation` | 2 | 0 | 8 | 10 |
 | `util/objectinterface` | 2 | 0 | 9 | 11 |
 | `visualfx/cutscenetransitionman` | 2 | 0 | 6 | 8 |
+| `visualfx/splashfx` | 1 | 1 | 14 | 16 |
 | `worldpainter/worldpainterquery` | 2 | 0 | 109 | 111 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
@@ -460,7 +462,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/input` | 1 | 0 | 0 | 1 |
 | `luno/lunovm` | 1 | 0 | 5 | 6 |
 | `main/occlude` | 1 | 0 | 3 | 4 |
-| `main/ssxapp` | 1 | 0 | 16 | 17 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `movie/ps2/ps2videodriver` | 1 | 0 | 15 | 16 |
 | `object/effectmodifier` | 1 | 0 | 13 | 14 |
@@ -5243,7 +5244,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animsequencer`
 
-5 matching, 0 partial, 33 not started (38 total)
+6 matching, 0 partial, 32 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5251,6 +5252,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimSequence::removeAllTriggers` | Matching | 100.00% | 72 |
 | `cAnimSequencer::expire(cAnimSequence *)` | Matching | 100.00% | 112 |
 | `cAnimSequencer::expireAll` | Matching | 100.00% | 104 |
+| `cAnimSequencer::getSequence(int)` | Matching | 90.00% | 40 |
 | `cAnimSequencer::init` | Matching | 75.00% | 16 |
 
 ### `animation/dcmpmain`
@@ -6096,10 +6098,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/ssxapp`
 
-1 matching, 0 partial, 16 not started (17 total)
+2 matching, 0 partial, 15 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cSSXApp::flush(void) const` | Matching | 91.58% | 48 |
 | `cSSXApp::getMCManager` | Matching | 87.50% | 32 |
 
 ### `main/streampause`
@@ -6776,11 +6779,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uidef`
 
-4 matching, 0 partial, 10 not started (14 total)
+5 matching, 0 partial, 9 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cList::clear` | Matching | 100.00% | 24 |
+| `cListNode::isSentinel` | Matching | 90.00% | 40 |
 | `cList::addToFront(cListNode *)` | Matching | 87.50% | 32 |
 | `cList::addToEnd(cListNode *)` | Matching | 87.50% | 32 |
 | `cList::first` | Matching | 83.33% | 24 |
@@ -7164,7 +7168,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/splashfx`
 
-0 matching, 0 partial, 16 not started (16 total)
+1 matching, 1 partial, 14 not started (16 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSplashManager::reset` | Matching | 100.00% | 24 |
+| `cSplashManager::~cSplashManager(void)` | Partial | 0.00% | 40 |
 
 ### `visualfx/transitionman`
 

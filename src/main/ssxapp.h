@@ -14,6 +14,7 @@ public:
     cGame* getGame() { return Game; }
     cMCOverlayManager* getMCManager();
     cFELocale* getFELocale() { return FELocale; }
+    int flush() const;
 
     /* 0x00 */ char Unknown00[0x84];
     /* 0x84 */ cGame* Game;

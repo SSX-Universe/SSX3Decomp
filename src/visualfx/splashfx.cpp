@@ -1,4 +1,5 @@
 #include "common.h"
+#include "visualfx/splashfx.h"
 
 INCLUDE_ASM("visualfx/splashfx", func_002F2588);
 
@@ -27,6 +28,17 @@ INCLUDE_ASM("visualfx/splashfx", func_002F37A8);
 INCLUDE_ASM("visualfx/splashfx", func_002F3810);
 
 INCLUDE_ASM("visualfx/splashfx", reset__14cSplashManager);
+#ifdef SKIP_ASM
+// Clears all drops and crystals and forgets the last camera position and snowfall.
+void cSplashManager::reset()
+{
+    mLastCameraPositionValid = false;
+    mNumSplashesToAdd = 0.0f;
+    mNumActiveDrops = 0;
+    mNumActiveCrystals = 0;
+    mLastSnowfallIntensity = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("visualfx/splashfx", update__14cSplashManager);
 

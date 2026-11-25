@@ -1,7 +1,14 @@
 #include "common.h"
 #include "ui/uimenu.h"
 
-INCLUDE_ASM("ui/uidef", cListNode_isSentinel);
+INCLUDE_ASM("ui/uidef", isSentinel__9cListNode);
+#ifdef SKIP_ASM
+// A sentinel (a list's start/end node) links back to itself.
+bool cListNode::isSentinel()
+{
+    return next() == this || prev() == this;
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", cListNode_removeFromList);
 
@@ -16,7 +23,7 @@ INCLUDE_ASM("ui/uidef", first__5cList);
 cListNode* cList::first()
 {
     cListNode* node = mStart.mpNext;
-    if (node->isSentinel())
+    if (node->next() == node)
     {
         return 0;
     }
