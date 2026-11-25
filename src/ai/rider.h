@@ -5,6 +5,8 @@
 #include "vector.h"
 #include "animation/animmodel.h"
 
+class cAirPredictor;
+
 // A rider on the mountain (player or AI). Only the members decompiled so far are declared; the PS2 layout is
 // much smaller than the PSP build's, so offsets are the PS2 ones.
 class cRider {
@@ -15,9 +17,15 @@ public:
     void loadRider();
     void updateOverlapList();
 
-    /* 0x000 */ char Unknown000[0x780];
+    /* 0x000 */ char Unknown000[0x110];
+    /* 0x110 */ t4Vector Position;
+    /* 0x120 */ char Unknown120[0xC0];
+    /* 0x1E0 */ t4Vector Velocity;
+    /* 0x1F0 */ char Unknown1F0[0x590];
     /* 0x780 */ cAnimModel* AnimModel;
-    /* 0x784 */ char Unknown784[0xFC];
+    /* 0x784 */ char Unknown784[4];
+    /* 0x788 */ cAirPredictor* AirPredictor;
+    /* 0x78C */ char Unknown78C[0xF4];
     /* 0x880 */ int LoadingState; // eLoadState in the PSP build (0x1424); 7 = loaded
     /* 0x884 */ char Unknown884[0x18];
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
