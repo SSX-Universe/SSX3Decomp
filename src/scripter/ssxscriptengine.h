@@ -16,11 +16,21 @@ struct tSSXScriptBankInfo {
 };
 
 // The base script engine. Only its size is known so far.
+// One attached script (On Tour's tBXScriptState). 8 bytes.
+struct tBXScriptState {
+    /* 0x0 */ const char* pScriptData;
+    /* 0x4 */ unsigned short numLocks;
+};
+
 class cBXScriptEngine {
 public:
     void StopScriptAll();
+    bool AttachScript(void* scriptData, int index);
 
-    /* 0x000 */ char Unknown000[0x500];
+    /* 0x000 */ char Unknown000[0x2B0];
+    /* 0x2B0 */ tBXScriptState* mpScriptDatabase;
+    /* 0x2B4 */ int mScriptDatabaseSize;
+    /* 0x2B8 */ char Unknown2B8[0x248];
 };
 
 // Video playback for scripted sequences (a base of cSSXScriptEngine at 0x500).

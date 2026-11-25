@@ -1,4 +1,5 @@
 #include "common.h"
+#include "scripter/ssxscriptengine.h"
 
 INCLUDE_ASM("scripter/bxscriptengine", __15cBXScriptEngine);
 
@@ -11,6 +12,17 @@ INCLUDE_ASM("scripter/bxscriptengine", PurgeBXEngine__15cBXScriptEngine);
 INCLUDE_ASM("scripter/bxscriptengine", Update__15cBXScriptEngine);
 
 INCLUDE_ASM("scripter/bxscriptengine", AttachScript__15cBXScriptEnginePvi);
+#ifdef SKIP_ASM
+// Attaches script data to an empty slot of the script database. Returns false if the slot is in use.
+bool cBXScriptEngine::AttachScript(void* scriptData, int index)
+{
+    if (mpScriptDatabase[index].pScriptData != 0) {
+        return false;
+    }
+    mpScriptDatabase[index].pScriptData = (const char*)scriptData;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282178);
 

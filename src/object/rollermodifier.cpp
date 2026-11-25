@@ -1,6 +1,11 @@
 #include "object/rollermodifier.h"
 
 INCLUDE_ASM("object/rollermodifier", _$_15cRollerModifier);
+#ifdef SKIP_ASM
+cRollerModifier::~cRollerModifier()
+{
+}
+#endif
 
 INCLUDE_ASM("object/rollermodifier", shouldRebound__15cRollerModifier);
 #ifdef SKIP_ASM

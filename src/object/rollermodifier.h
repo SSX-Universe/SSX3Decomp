@@ -3,15 +3,17 @@
 
 #include "common.h"
 #include "vector.h"
+#include "object/transformmodifier.h"
 
 class tInstanceRecord;
 struct tCollideInfo;
 struct tIntersectInfo;
 
 // The PSP build derives cRollerModifier from cTransformModifier (0x0), cRollerNodeState (0x4) and
-// cRigidBody (0x30); the bases aren't declared yet, so their members are padding here. Size 0x2D0.
-class cRollerModifier {
+// cRigidBody (0x30); only cTransformModifier is declared, the others are padding here. Size 0x2D0.
+class cRollerModifier : public cTransformModifier {
 public:
+    ~cRollerModifier();
     void collide(const tCollideInfo* info, const tIntersectInfo* intersect);
     void Collision(const tCollideInfo* info, const tIntersectInfo* intersect);
     void updateRootTransform();
@@ -26,7 +28,7 @@ public:
     const t4Matrix* getRootTransform(tInstanceRecord*);
     int getTransformType() const;
 
-    /* 0x000 */ char Unknown000[0x20];
+    /* 0x004 */ char Unknown004[0x1C];
     /* 0x020 */ float Life;             // cRollerNodeState::Life
     /* 0x024 */ float Radius;           // cRollerNodeState::Radius (cRollerNodeState is at 0x4)
     /* 0x028 */ char Unknown028[0x1F8]; // rest of cRollerNodeState, cRigidBody, m_pInstance (0xD0), SphTree (0xE0)

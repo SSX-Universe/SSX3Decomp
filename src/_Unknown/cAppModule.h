@@ -3,8 +3,10 @@
 
 #include "common.h"
 
+// The base of every module cAppManager runs (front end, game, debug FE). Retail vtable D_0046D970.
 class cAppModule {
 public:
+    virtual ~cAppModule() {}
     void gainFocus();
     void purge();
 };

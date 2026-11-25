@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,034 | 6.85% |
+| Matching | 1,037 | 6.87% |
 | Partial | 32 | 0.21% |
-| Not started | 14,026 | 92.94% |
+| Not started | 14,023 | 92.92% |
 | **Total** | **15,092** | |
 
-Code matched: 65,968 of 3,320,780 bytes (1.99%).
+Code matched: 66,104 of 3,320,780 bytes (1.99%).
 
 ## Per-file summary
 
@@ -34,8 +34,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnewrace` | 14 | 0 | 16 | 30 |
 | `ui/uistate` | 14 | 0 | 5 | 19 |
 | `be/beintplayer` | 12 | 1 | 43 | 56 |
+| `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
-| `object/rollermodifier` | 11 | 0 | 1 | 12 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/fememcard` | 8 | 1 | 57 | 66 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
@@ -64,6 +64,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 3 | 0 | 111 | 114 |
 | `be/beintmission` | 3 | 0 | 49 | 52 |
 | `be/beintscore` | 3 | 0 | 18 | 21 |
+| `fe/debugfe` | 3 | 0 | 50 | 53 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
 | `render/screentint` | 3 | 0 | 2 | 5 |
@@ -73,7 +74,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/belibrary` | 2 | 0 | 12 | 14 |
 | `bx/dlmall` | 2 | 0 | 29 | 31 |
 | `camera/race/racealgorithms` | 2 | 0 | 45 | 47 |
-| `fe/debugfe` | 2 | 0 | 51 | 53 |
 | `fe/festatetitle` | 2 | 0 | 5 | 7 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
 | `main/game` | 2 | 0 | 35 | 37 |
@@ -469,6 +469,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
+| `scripter/bxscriptengine` | 1 | 0 | 39 | 40 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
 | `ui/uiengine` | 1 | 0 | 14 | 15 |
 | `ui/uipair` | 1 | 0 | 0 | 1 |
@@ -5583,12 +5584,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-2 matching, 0 partial, 51 not started (53 total)
+3 matching, 0 partial, 50 not started (53 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBackgroundMan::cBackgroundMan(void)` | Matching | 100.00% | 24 |
 | `cDebugFE::loseFocus` | Matching | 100.00% | 32 |
+| `cDebugFE::~cDebugFE(void)` | Matching | 99.17% | 48 |
 
 ### `fe/fe`
 
@@ -6233,7 +6235,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/rollermodifier`
 
-11 matching, 0 partial, 1 not started (12 total)
+12 matching, 0 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6247,6 +6249,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRollerModifier::getRootTransform` | Matching | 100.00% | 8 |
 | `cRollerModifier::getRootTransform(tInstanceRecord *)` | Matching | 100.00% | 8 |
 | `cRollerModifier::getTransformType(void) const` | Matching | 100.00% | 8 |
+| `cRollerModifier::~cRollerModifier(void)` | Matching | 99.17% | 48 |
 | `cRollerModifier::setBoundBox(tBoundBox const &)` | Matching | 83.33% | 24 |
 
 ### `object/skybox`
@@ -6522,7 +6525,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/bxscriptengine`
 
-0 matching, 0 partial, 40 not started (40 total)
+1 matching, 0 partial, 39 not started (40 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBXScriptEngine::AttachScript(void *, int)` | Matching | 100.00% | 40 |
 
 ### `scripter/datamanager`
 
