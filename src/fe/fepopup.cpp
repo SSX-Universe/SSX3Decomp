@@ -68,6 +68,28 @@ INCLUDE_ASM("fe/fepopup", setPopupMessage__12cScreenPopupP10cPopupInfo);
 INCLUDE_ASM("fe/fepopup", FillOptions__12cScreenPopupP10cPopupInfo);
 
 INCLUDE_ASM("fe/fepopup", setPrivateDefaultOption__12cScreenPopupP7cUIMenui10ePopupType);
+#ifdef SKIP_ASM
+// Selects the button after the given option, kept within the popup's buttons (an entry box has two).
+void cScreenPopup::setPrivateDefaultOption(cUIMenu* menu, int option, ePopupType type)
+{
+    option = option + 1;
+    int min;
+    int max;
+    if (type == ePopupType_EntryBox) {
+        min = 0;
+        max = 1;
+    } else {
+        min = 1;
+        max = type;
+    }
+    if (option < min) {
+        option = min;
+    } else if (max < option) {
+        option = max;
+    }
+    menu->setSelectedByIndex(option);
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", determineAndSetScaling__12cScreenPopupG8t3Vector);
 
