@@ -39,7 +39,23 @@ INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldDelete);
 
 INCLUDE_ASM("dirtysock/tags", func_003EB9E8);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldDupl);
+INCLUDE_ASM("dirtysock/tags", TagFieldDupl);
+#ifdef SKIP_ASM
+// DirtySock's TagFieldDupl: copies a string into a buffer of the given size, truncating it, and returns the
+// number of characters copied.
+extern "C" int TagFieldDupl(char* buffer, int size, const char* string)
+{
+    int remaining = size;
+    while (remaining > 1 && *string != 0) {
+        *buffer++ = *string++;
+        remaining--;
+    }
+    if (remaining > 0) {
+        *buffer = 0;
+    }
+    return size - remaining;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", func_003EBBA8);
 
