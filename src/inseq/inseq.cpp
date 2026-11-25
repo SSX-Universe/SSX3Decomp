@@ -1,5 +1,6 @@
 #include "common.h"
 #include "inseq/inseq.h"
+#include "scripter/scriptentity.h"
 #include "inseq/scriptplayermain.h"
 
 INCLUDE_ASM("inseq/inseq", __11cScriptHeapPci);
@@ -173,6 +174,12 @@ INCLUDE_ASM("inseq/inseq", GetScriptLength__19cScriptPlayerEntity);
 INCLUDE_ASM("inseq/inseq", func_00274358);
 
 INCLUDE_ASM("inseq/inseq", GetCurrVariation__19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+int cScriptPlayerEntity::GetCurrVariation()
+{
+    return mCurrVariation;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00274388);
 
