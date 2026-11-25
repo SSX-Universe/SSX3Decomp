@@ -42,6 +42,12 @@ INCLUDE_ASM("visualfx/transitionman", OnStartObjectUse__14cTransitionMani);
 INCLUDE_ASM("visualfx/transitionman", OnEndObjectUse__14cTransitionMani);
 
 INCLUDE_ASM("visualfx/transitionman", IsTransitionPending__14cTransitionMan);
+#ifdef SKIP_ASM
+bool cTransitionMan::IsTransitionPending()
+{
+    return mUsingScreenGrab && mRequestingScreenGrab;
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", InitializeBuffers__14cTransitionObj);
 #ifdef SKIP_ASM
