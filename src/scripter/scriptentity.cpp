@@ -30,13 +30,29 @@ void cScriptEntity::DetachEntity()
 }
 #endif
 
-INCLUDE_ASM("scripter/scriptentity", PauseEntityScript__13cScriptEntity);
-
-INCLUDE_ASM("scripter/scriptentity", ResumeEntityScript__13cScriptEntity);
-
 INCLUDE_ASM("scripter/scriptentity", OnInSeqLock__13cScriptEntityP19cScriptPlayerEntityi);
 
 INCLUDE_ASM("scripter/scriptentity", OnInSeqRelease__13cScriptEntityP19cScriptPlayerEntityi);
+
+INCLUDE_ASM("scripter/scriptentity", PauseEntityScript__13cScriptEntity);
+#ifdef SKIP_ASM
+void cScriptEntity::PauseEntityScript()
+{
+    if (mpEntity != 0) {
+        mpEntity->mpOwner->Pause();
+    }
+}
+#endif
+
+INCLUDE_ASM("scripter/scriptentity", ResumeEntityScript__13cScriptEntity);
+#ifdef SKIP_ASM
+void cScriptEntity::ResumeEntityScript()
+{
+    if (mpEntity != 0) {
+        mpEntity->mpOwner->Resume();
+    }
+}
+#endif
 
 INCLUDE_RODATA("scripter/scriptentity", D_00482418);
 

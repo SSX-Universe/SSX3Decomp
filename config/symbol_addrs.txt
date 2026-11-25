@@ -867,10 +867,10 @@ OnPendingDataCancelled__16cSSXScriptEnginei = 0x00279840; //type:func
 OnScriptDataReleased__16cSSXScriptEnginei = 0x00279888; //type:func
 IsPlaying__13cScriptEntity = 0x00282F80; //type:func
 DetachEntity__13cScriptEntity = 0x00282F90; //type:func
-PauseEntityScript__13cScriptEntity = 0x00282FB8; //type:func
-ResumeEntityScript__13cScriptEntity = 0x00283000; //type:func
-OnInSeqLock__13cScriptEntityP19cScriptPlayerEntityi = 0x00283038; //type:func
-OnInSeqRelease__13cScriptEntityP19cScriptPlayerEntityi = 0x00283060; //type:func
+OnInSeqLock__13cScriptEntityP19cScriptPlayerEntityi = 0x00282FB8; //type:func
+OnInSeqRelease__13cScriptEntityP19cScriptPlayerEntityi = 0x00283000; //type:func
+PauseEntityScript__13cScriptEntity = 0x00283038; //type:func
+ResumeEntityScript__13cScriptEntity = 0x00283060; //type:func
 _$_13cScriptObject = 0x00283228; //type:func
 UnlinkBank__23cScriptSoundBankManageri = 0x00283610; //type:func
 UnlinkBanksAll__23cScriptSoundBankManager = 0x00283658; //type:func
@@ -1183,6 +1183,9 @@ IsPauseMenuAllowed__8tNISList = 0x002770C0; //type:func
 setTriggers__17cCameraTriggerMani = 0x0016CF48; //type:func
 
 flush__C9cPadCache = 0x00326C60; //type:func
+
+Pause__17cScriptPlayerMain = 0x002749E8; //type:func
+Resume__17cScriptPlayerMain = 0x00274A08; //type:func
 
 // Spreadsheet Auto Generation
 

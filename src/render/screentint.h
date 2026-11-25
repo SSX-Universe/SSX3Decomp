@@ -16,6 +16,11 @@ public:
     static float LightningRedColour();
     static float LightningGreenColour();
     static float LightningBlueColour();
+    static void Fill(float value);
+
+    static float m_FillR;
+    static float m_FillG;
+    static float m_FillB;
 };
 
 #endif /* RENDER_SCREENTINT_H */

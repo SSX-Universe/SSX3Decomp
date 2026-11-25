@@ -111,6 +111,12 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00278590);
 INCLUDE_ASM("scripter/ssxscriptengine", func_00278710);
 
 INCLUDE_ASM("scripter/ssxscriptengine", DeInit__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::DeInit()
+{
+    mNumFramesNoSkip = 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", Update__16cSSXScriptEngine);
 

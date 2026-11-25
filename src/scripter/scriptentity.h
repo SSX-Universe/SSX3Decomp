@@ -2,6 +2,7 @@
 #define SCRIPTER_SCRIPTENTITY_H
 
 #include "common.h"
+#include "inseq/scriptplayermain.h"
 
 class cScriptPlayerEntity;
 
@@ -16,6 +17,9 @@ public:
 class cScriptPlayerEntity {
 public:
     void SetEntityComm(cInSeqCommEntity* comm);
+
+    /* 0x0 */ char Unknown0[0x8];
+    /* 0x8 */ cScriptPlayerMain* mpOwner;
 };
 
 // A scripted object in the world that a script player can drive. Size 0xC.
@@ -24,6 +28,8 @@ public:
     cScriptEntity();
     bool IsPlaying();
     void DetachEntity();
+    void PauseEntityScript();
+    void ResumeEntityScript();
 
     /* 0x0 */ // vtable pointer
     /* 0x4 */ int mDBID;

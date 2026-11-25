@@ -75,11 +75,13 @@ public:
     void PurgeScriptBank(int bank);
     tSSXScriptSetupInfo* AllocScriptSetupInfo();
     void ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info);
+    void DeInit();
 
     /* 0x510 */ char Unknown510[0x38];
     /* 0x548 */ tSSXScriptSetupInfoLinked* mpSetupInfoUnused; // PSP 0x53C
     /* 0x54C */ tNISList* mpNISLists;
     /* 0x550 */ int mPlayingNISList; // eNISList
+    /* 0x554 */ int mNumFramesNoSkip;
 };
 
 #endif /* SCRIPTER_SSXSCRIPTENGINE_H */

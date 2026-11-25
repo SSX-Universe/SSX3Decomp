@@ -1,4 +1,5 @@
 #include "common.h"
+#include "world/worldcache.h"
 
 INCLUDE_ASM("world/worldcache", func_003A76C0);
 
@@ -37,6 +38,16 @@ INCLUDE_ASM("world/worldcache", _$_11cWorldCache);
 INCLUDE_ASM("world/worldcache", purge__11cWorldCache);
 
 INCLUDE_ASM("world/worldcache", reset__11cWorldCache);
+#ifdef SKIP_ASM
+// Purges the cache and forgets the loaded data header, hull pages and chunk resolver.
+void cWorldCache::reset()
+{
+    purge();
+    mp_DataHeader = 0;
+    m_uiNumHullPage = 0;
+    mp_ChunkResolve = 0;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", cWorldCache_init);
 

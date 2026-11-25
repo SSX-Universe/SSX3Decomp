@@ -1,7 +1,18 @@
 #include "common.h"
 #include "ui/uiengine.h"
+#include "ui/uitext.h"
 
 INCLUDE_ASM("ui/uiengine", UIAsciiToUnicode__FPUsPCc);
+#ifdef SKIP_ASM
+// Widens a NUL-terminated byte string to 16-bit characters (bytes are sign-extended).
+void UIAsciiToUnicode(unsigned short* dest, const char* src)
+{
+    for (; *src != 0; src++, dest++) {
+        *dest = *src;
+    }
+    *dest = 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uiengine", func_00397B08);
 

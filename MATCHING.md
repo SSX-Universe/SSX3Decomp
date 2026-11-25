@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,041 | 6.90% |
-| Partial | 33 | 0.22% |
-| Not started | 14,018 | 92.88% |
+| Matching | 1,048 | 6.94% |
+| Partial | 32 | 0.21% |
+| Not started | 14,012 | 92.84% |
 | **Total** | **15,092** | |
 
-Code matched: 66,256 of 3,320,780 bytes (2.00%).
+Code matched: 66,472 of 3,320,780 bytes (2.00%).
 
 ## Per-file summary
 
@@ -38,8 +38,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/fememcard` | 8 | 1 | 57 | 66 |
+| `scripter/ssxscriptengine` | 9 | 0 | 131 | 140 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
-| `scripter/ssxscriptengine` | 8 | 0 | 132 | 140 |
 | `ui/uitext` | 8 | 0 | 7 | 15 |
 | `world/chunkresolve` | 8 | 0 | 17 | 25 |
 | `ai/ai` | 7 | 0 | 53 | 60 |
@@ -54,10 +54,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldview` | 5 | 1 | 20 | 26 |
 | `camera/trigger/cameratriggerman` | 5 | 0 | 12 | 17 |
 | `main/sectionman` | 5 | 0 | 26 | 31 |
+| `scripter/scriptentity` | 5 | 0 | 2 | 7 |
 | `ui/uidef` | 5 | 0 | 9 | 14 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `main/gamerender` | 3 | 1 | 90 | 94 |
 | `md5` | 4 | 0 | 0 | 4 |
+| `render/screentint` | 4 | 0 | 1 | 5 |
 | `replay/replay` | 4 | 0 | 51 | 55 |
 | `world/streamman` | 4 | 0 | 7 | 11 |
 | `world/world` | 4 | 0 | 15 | 19 |
@@ -67,8 +69,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/debugfe` | 3 | 0 | 50 | 53 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
-| `render/screentint` | 3 | 0 | 2 | 5 |
-| `scripter/scriptentity` | 3 | 0 | 4 | 7 |
 | `sound/icepick/worldtriggermanager` | 3 | 0 | 35 | 38 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
@@ -85,9 +85,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scsndmgr` | 2 | 0 | 6 | 8 |
 | `sound/ssxAudio` | 2 | 0 | 81 | 83 |
 | `ui/uianimation` | 2 | 0 | 8 | 10 |
+| `ui/uiengine` | 2 | 0 | 13 | 15 |
 | `util/objectinterface` | 2 | 0 | 9 | 11 |
 | `visualfx/cutscenetransitionman` | 2 | 0 | 6 | 8 |
-| `visualfx/splashfx` | 1 | 1 | 14 | 16 |
 | `worldpainter/worldpainterquery` | 2 | 0 | 109 | 111 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
@@ -470,12 +470,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
+| `render/ps2lightman` | 1 | 0 | 2 | 3 |
 | `scripter/bxscriptengine` | 1 | 0 | 39 | 40 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
-| `ui/uiengine` | 1 | 0 | 14 | 15 |
 | `ui/uipair` | 1 | 0 | 0 | 1 |
 | `visualfx/aivisualeffectsman` | 1 | 0 | 4 | 5 |
+| `visualfx/splashfx` | 1 | 0 | 15 | 16 |
 | `visualfx/worldlightman` | 1 | 0 | 11 | 12 |
+| `world/worldcache` | 1 | 0 | 38 | 39 |
 | `worldpainter/worldpainterman` | 1 | 0 | 17 | 18 |
 | `wscript/wscriptfunc` | 1 | 0 | 84 | 85 |
 
@@ -6457,7 +6459,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2lightman`
 
-0 matching, 0 partial, 3 not started (3 total)
+1 matching, 0 partial, 2 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2LightMan::GetLightObj(int)` | Matching | 100.00% | 16 |
 
 ### `render/ps2scratchpad`
 
@@ -6465,13 +6471,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/screentint`
 
-3 matching, 0 partial, 2 not started (5 total)
+4 matching, 0 partial, 1 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScreenTint::LightningRedColour` | Matching | 99.50% | 16 |
 | `cScreenTint::LightningGreenColour` | Matching | 99.50% | 16 |
 | `cScreenTint::LightningBlueColour` | Matching | 99.50% | 16 |
+| `cScreenTint::Fill(float)` | Matching | 99.25% | 16 |
 
 ### `replay/frame`
 
@@ -6548,11 +6555,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptentity`
 
-3 matching, 0 partial, 4 not started (7 total)
+5 matching, 0 partial, 2 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptEntity::DetachEntity` | Matching | 100.00% | 40 |
+| `cScriptEntity::PauseEntityScript` | Matching | 100.00% | 40 |
+| `cScriptEntity::ResumeEntityScript` | Matching | 100.00% | 40 |
 | `cScriptEntity::cScriptEntity(void)` | Matching | 98.75% | 32 |
 | `cScriptEntity::IsPlaying` | Matching | 75.00% | 16 |
 
@@ -6604,11 +6613,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-8 matching, 0 partial, 132 not started (140 total)
+9 matching, 0 partial, 131 not started (140 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `tSSXScriptBankInfo::Clear` | Matching | 100.00% | 24 |
+| `cSSXScriptEngine::DeInit` | Matching | 100.00% | 8 |
 | `cSSXScriptEngine::OnScriptDataReleased(int)` | Matching | 100.00% | 56 |
 | `cSSXScriptEngine::AllocScriptSetupInfo` | Matching | 100.00% | 24 |
 | `cSSXScriptEngine::IsPauseMenuAllowed` | Matching | 94.44% | 72 |
@@ -6791,10 +6801,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uiengine`
 
-1 matching, 0 partial, 14 not started (15 total)
+2 matching, 0 partial, 13 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `UIAsciiToUnicode(unsigned short*, const char*)` | Matching | 100.00% | 48 |
 | `cUITextureBank::getElementByHashname(unsigned int)` | Matching | 100.00% | 56 |
 
 ### `ui/uigroup`
@@ -7168,12 +7179,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/splashfx`
 
-1 matching, 1 partial, 14 not started (16 total)
+1 matching, 0 partial, 15 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSplashManager::reset` | Matching | 100.00% | 24 |
-| `cSplashManager::~cSplashManager(void)` | Partial | 0.00% | 40 |
 
 ### `visualfx/transitionman`
 
@@ -7234,7 +7244,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldcache`
 
-0 matching, 0 partial, 39 not started (39 total)
+1 matching, 0 partial, 38 not started (39 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldCache::reset` | Matching | 100.00% | 48 |
 
 ### `world/worldview`
 

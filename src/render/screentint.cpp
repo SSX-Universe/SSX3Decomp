@@ -28,4 +28,13 @@ float cScreenTint::LightningBlueColour()
 #endif
 
 INCLUDE_ASM("render/screentint", Fill__11cScreenTintf);
+#ifdef SKIP_ASM
+// Sets the fill colour to a grey level.
+void cScreenTint::Fill(float value)
+{
+    m_FillB = value;
+    m_FillG = value;
+    m_FillR = value;
+}
+#endif
 

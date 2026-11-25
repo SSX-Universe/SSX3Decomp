@@ -8,6 +8,7 @@
 // Snow and water drops and ice crystals splashed onto the screen (camera lens). Size 0x1030.
 class cSplashManager : public cObjNode {
 public:
+    ~cSplashManager();
     virtual void reset();
 
     /* 0x0010 */ unsigned int mViewIndex;
