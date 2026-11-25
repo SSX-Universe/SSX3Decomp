@@ -16,6 +16,12 @@ INCLUDE_ASM("visualfx/renderstateman", calculatePatchColour__15cRenderStateManP1
 INCLUDE_ASM("visualfx/renderstateman", calculateIrradianceBlend__15cRenderStateManRC5tARGB);
 
 INCLUDE_ASM("visualfx/renderstateman", getIrradiance__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+cIrradiance& cRenderStateMan::getIrradiance(eRenderStateQueryId id)
+{
+    return m_state[id].m_irradiance;
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", resolveIrradianceName__15cRenderStateManR12tWPNameField);
 

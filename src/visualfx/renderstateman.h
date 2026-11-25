@@ -81,10 +81,18 @@ struct tWorldPainterQuery {
     // vtable pointer at 0x4
 };
 
+// The lighting set (irradiance) of a view. Only the name at its start is declared.
+class cIrradiance {
+public:
+    /* 0x00 */ char name[16];
+};
+
 // The render state for one view. Size 0xF0 on the PS2 (0xA0 in the PSP build). m_query[8] is the in-game query.
 struct tRenderState {
     /* 0x00 */ tWorldPainterQuery* m_query[9];
-    /* 0x24 */ char Unknown24[0xCC];
+    /* 0x24 */ char Unknown24[0x2C];
+    /* 0x50 */ cIrradiance m_irradiance;
+    /* 0x60 */ char Unknown60[0x90];
 };
 
 // Blends the world painter's values into the render state of each view. Only the members used by decompiled
@@ -92,6 +100,7 @@ struct tRenderState {
 class cRenderStateMan {
 public:
     static float SnowFlakeColourR(eRenderStateQueryId id);
+    static cIrradiance& getIrradiance(eRenderStateQueryId id);
 
     static tRenderState m_state[kNumRenderStateQueryIds];
     static void setCustomIrradiance(const char* name);
