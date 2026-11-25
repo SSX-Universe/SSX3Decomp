@@ -1,6 +1,20 @@
 #include "common.h"
+#include "bx/memman.h"
+#include "realmem.h"
+#include "input/inputmap.h"
 
-INCLUDE_ASM("input/inputmap", cInputMap_init);
+INCLUDE_ASM("input/inputmap", init__9cInputMapi);
+#ifdef SKIP_ASM
+void cInputMap::init(int maxMaps)
+{
+    MaxMaps = maxMaps;
+    MapOffset = new ("InputMapTable", 0, 0) int[maxMaps];
+    MEM_fill(MapOffset, 0xFFFFFFFF, MaxMaps * sizeof(int));
+    OpCodeBuf = 0;
+    OpCodeLen = 0;
+    OpCodeTop = 0;
+}
+#endif
 
 INCLUDE_ASM("input/inputmap", func_00320D08);
 
