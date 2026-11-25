@@ -34,6 +34,7 @@ public:
     void OnInSeqLock(cScriptPlayerEntity* pEntity, int type);
     void OnInSeqRelease(cScriptPlayerEntity* pEntity, int type);
     void ResumeEntityScript();
+    cScriptPlayerEntity* GetPlayer() { return mpEntity; }
 
     /* 0x0 */ // vtable pointer
     /* 0x4 */ int mDBID;

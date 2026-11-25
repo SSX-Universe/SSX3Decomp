@@ -60,6 +60,7 @@ public:
 class cGame {
 public:
     cCamera* getCurrentRenderView();
+    cCamera* getGameView(unsigned int view) { return ViewMan->PlayerCamera[view]; }
     bool isPreloadedStateReady();
     void setState(int state, int startupFlag, bool update);
     void updateState();

@@ -1406,6 +1406,7 @@ getCheatCharacterID__10cBELibraryi = 0x0014A0B0; //type:func
 
 PlayRequestScript__16cSSXScriptEngineiibT3 = 0x00279720; //type:func
 GetTransitionTimeLeft__14cTransitionMan = 0x002E4678; //type:func
+SetupCameraObject__23cScriptObjCameraManagerii = 0x00281AC8; //type:func
 
 // Spreadsheet Auto Generation
 

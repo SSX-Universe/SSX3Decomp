@@ -2,6 +2,7 @@
 #define CAMERA_CAMERA_H
 
 #include "common.h"
+#include "vector.h"
 
 class cRider;
 class cCameraController;
@@ -21,13 +22,16 @@ enum eCamControllerType {
 // declared.
 class cCamera {
 public:
+    const t4Vector& getPosition() const { return Position; }
     void setCurrentController(eCamControllerType type);
     static void resetChaseControllerSwitches();
     void update();
     void updateCamMat();
     void switchChaseControllerTargetRider(cRider* rider);
 
-    /* 0x00 */ char Unknown00[0xA0];
+    /* 0x00 */ char Unknown00[0x20];
+    /* 0x20 */ t4Vector Position;
+    /* 0x30 */ char Unknown30[0x70];
     /* 0xA0 */ cCameraController* Controller;
     /* 0xA4 */ cManualCameraController* ManualController;
     /* 0xA8 */ cChaseCameraController* ChaseController;

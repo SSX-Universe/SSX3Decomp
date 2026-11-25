@@ -1,8 +1,24 @@
 #include "common.h"
+#include "scripter/scriptobjcammgr.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "camera/camera.h"
 
 INCLUDE_ASM("scripter/scriptobjcammgr", __23cScriptObjCameraManager);
 
 INCLUDE_ASM("scripter/scriptobjcammgr", Update__23cScriptObjCameraManager);
+#ifdef SKIP_ASM
+// Moves the focus box to the view's camera and, if no player entity holds the manager, picks a camera.
+void cScriptObjCameraManager::Update()
+{
+    if (IsInUse()) {
+        mFocusBox = SSXApp->getGame()->getGameView(mViewIndex)->getPosition();
+        if (GetPlayer() == 0) {
+            SetupCameraObject(0, 0);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", func_00281160);
 
@@ -28,7 +44,7 @@ INCLUDE_ASM("scripter/scriptobjcammgr", func_00281A00);
 
 INCLUDE_ASM("scripter/scriptobjcammgr", ResetScriptManagementVars__23cScriptObjCameraManager);
 
-INCLUDE_ASM("scripter/scriptobjcammgr", func_00281AC8);
+INCLUDE_ASM("scripter/scriptobjcammgr", SetupCameraObject__23cScriptObjCameraManagerii);
 
 INCLUDE_ASM("scripter/scriptobjcammgr", func_00281C40);
 
