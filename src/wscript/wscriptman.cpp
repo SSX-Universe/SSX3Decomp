@@ -372,6 +372,14 @@ INCLUDE_ASM("wscript/wscriptman", func_0030B458);
 INCLUDE_ASM("wscript/wscriptman", func_0030B4B8__Fv);
 
 INCLUDE_ASM("wscript/wscriptman", updateMissionPoints__11cWScriptManii);
+#ifdef SKIP_ASM
+void cWScriptMan::updateMissionPoints(int points, int goal)
+{
+    MissionPointsEnable = true;
+    MissionPoints = points;
+    MissionPointsGoal = goal;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", updateMissionCount__11cWScriptManii);
 
