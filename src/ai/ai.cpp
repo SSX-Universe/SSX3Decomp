@@ -9,6 +9,14 @@
 INCLUDE_ASM("ai/ai", cAI_cAI);
 
 INCLUDE_ASM("ai/ai", _$_3cAI);
+#ifdef SKIP_ASM
+cAI::~cAI()
+{
+    shutdown();
+    delete FocusMan;
+    delete DangerMan;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", init__3cAI);
 
@@ -156,7 +164,7 @@ INCLUDE_ASM("ai/ai", func_0012B030);
 
 INCLUDE_ASM("ai/ai", func_0012B060);
 
-INCLUDE_ASM("ai/ai", func_0012B090);
+INCLUDE_ASM("ai/ai", shutdown__3cAI);
 
 INCLUDE_ASM("ai/ai", resetRidersStatTotals__3cAI);
 #ifdef SKIP_ASM
