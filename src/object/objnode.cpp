@@ -1,4 +1,5 @@
 #include "common.h"
+#include "object/objnode.h"
 
 INCLUDE_ASM("object/objnode", func_00354920);
 
@@ -20,7 +21,19 @@ INCLUDE_ASM("object/objnode", func_00354E48);
 
 INCLUDE_ASM("object/objnode", func_00354E78);
 
-INCLUDE_ASM("object/objnode", cBucketMan_first);
+INCLUDE_ASM("object/objnode", first__10cBucketMani);
+#ifdef SKIP_ASM
+// Returns the first node in a bucket's main list, or 0 when the list is empty.
+cObjNode* cBucketMan::first(int bucket)
+{
+    cObjNode* node = Buckets[bucket].Head.Next;
+
+    if (node == &Buckets[bucket].Tail) {
+        return 0;
+    }
+    return node;
+}
+#endif
 
 INCLUDE_ASM("object/objnode", func_00354ED0);
 

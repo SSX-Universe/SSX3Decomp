@@ -33,4 +33,24 @@ public:
     // vtable pointer at 0xC
 };
 
+// Keeps the objects in buckets. Each bucket has a main list (Head..Tail) and a list of nodes waiting
+// to be added (AddHead..AddTail), each bounded by sentinel nodes. Size 0xC.
+class cBucketMan {
+public:
+    // One bucket. Size 0x44 (0x34 in the PSP build, whose cObjNode is smaller).
+    struct tBucketHeader {
+        /* 0x00 */ int Flags;
+        /* 0x04 */ cObjNode Head;
+        /* 0x14 */ cObjNode Tail;
+        /* 0x24 */ cObjNode AddHead;
+        /* 0x34 */ cObjNode AddTail;
+    };
+
+    cObjNode* first(int bucket);
+
+    /* 0x0 */ int NumBuckets;
+    /* 0x4 */ tBucketHeader* Buckets;
+    /* 0x8 */ int Count;
+};
+
 #endif /* OBJECT_OBJNODE_H */
