@@ -74,6 +74,13 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", AdvancedTriggerToPatch__20cWorl
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTriggerToString__20cWorldTriggerManageriPc);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", AdvancedTriggerToString__20cWorldTriggerManageriPc);
+#ifdef SKIP_ASM
+// No advanced trigger has a text form (the PSP build only asserts on the buffer).
+bool cWorldTriggerManager::AdvancedTriggerToString(int type, char* text)
+{
+    return false;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTriggerPlaying__20cWorldTriggerManageri);
 

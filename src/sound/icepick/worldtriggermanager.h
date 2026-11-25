@@ -24,6 +24,7 @@ public:
     void Reset();
     void StopAllTriggers();
     void ResetStates();
+    bool AdvancedTriggerToString(int type, char* text);
 
     /* 0x000 */ cWorldTriggerInstance* m_aWorldTriggerInstances;
     /* 0x004 */ char Unknown004[0x320]; // mHitObjects[200]
