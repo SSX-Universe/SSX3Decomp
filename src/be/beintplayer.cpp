@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "util/bxustr.h"
 #include "bx/hashname.h"
 #include "fe/felocale.h"
@@ -15,7 +16,17 @@ cBENewPlayerInterface::cBENewPlayerInterface()
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_getThis);
+INCLUDE_ASM("be/beintplayer", getThis__21cBENewPlayerInterface);
+#ifdef SKIP_ASM
+// The player interface singleton, created on first use.
+cBENewPlayerInterface* cBENewPlayerInterface::getThis()
+{
+    if (instance == 0) {
+        instance = new ("BENewPlayerInt", 0, 0) cBENewPlayerInterface;
+    }
+    return instance;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", submit__21cBENewPlayerInterface);
 
