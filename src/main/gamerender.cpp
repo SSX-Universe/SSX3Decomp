@@ -40,6 +40,12 @@ void cPauseState::set(tPauseState state)
 #endif
 
 INCLUDE_ASM("main/gamerender", getCurrentState__5cGame);
+#ifdef SKIP_ASM
+int cGame::getCurrentState()
+{
+    return mCurrentStateID;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", func_00244280);
 

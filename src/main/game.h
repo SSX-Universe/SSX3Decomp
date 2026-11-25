@@ -69,6 +69,7 @@ public:
     void setState(int state, int startupFlag, bool update);
     void updateState();
     cAI* getAI() { return AI; }
+    int getCurrentState();
     cGameState* getCurrentStateInstance() { return mCurrentState; }
     cBXNash* getNash() { return BXNash; }
     cInstanceMan* getInstanceMan() { return InstanceMan; }
