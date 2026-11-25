@@ -7,6 +7,7 @@
 // declared.
 class cDynamicMemMan {
 public:
+    void init(void* heap, unsigned int size);
     void free(void* ptr);
     void dlfree(void* ptr);
 

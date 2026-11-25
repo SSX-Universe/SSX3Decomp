@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("bx/memblockman", cMemBlockMan_initialize);
+INCLUDE_ASM("bx/memblockman", initialize__12cMemBlockMan);
 
 INCLUDE_ASM("bx/memblockman", alloc__12cMemBlockManUiUi);
 

@@ -6,6 +6,7 @@
 // Small-block allocator that sits underneath cMemMan.
 class cMemBlockMan {
 public:
+    static void initialize();
     static bool isMemBlock(const void* ptr);
     static void free(void* ptr);
     static void validate();
@@ -14,10 +15,15 @@ public:
 // The game's memory manager. Only the members used by decompiled code are declared.
 class cMemMan {
 public:
+    static void initialize(void* heap, unsigned int size);
     static void internalFree(void* ptr);
     static void validate();
 
     static MUTEX m_mutex;
+    // Small data. Set by initialize.
+    static int m_initialized;
+    static void* m_heap;
+    static unsigned int m_heapSize;
 };
 
 // new with a debug name for the memory tracker (cMemMan). flags and align as for the array form below.
