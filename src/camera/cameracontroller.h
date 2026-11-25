@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "camera/cameratarget.h"
+#include "camera/cameraalgorithms.h"
 
 class cCamera;
 
@@ -20,12 +21,30 @@ public:
 };
 
 // Controller for the chase camera.
+class cCTAction;
+
+// What the chase camera controller last switched to, and why. Size 0x14.
+struct tCameraSwitchRecord {
+    /* 0x00 */ eCamAlgoType PlayerChoiceType;
+    /* 0x04 */ eCamAlgoType VolumeType;
+    /* 0x08 */ eCamAlgoType LatestReplayType;
+    /* 0x0C */ unsigned int IsInVolume : 1;
+    /* 0x0C */ unsigned int IsInReplay : 1;
+    /* 0x0C */ unsigned int IsSlow : 1;
+    /* 0x10 */ cCTAction* TriggerAction;
+};
+
 class cChaseCameraController : public cCameraController {
 public:
     cRiderCameraTarget* getTarget() { return Target; }
+    void switchCamera_Restart();
+    void switchCamera_SoftReset();
+    void createChaseAlgorithmCut(eCamAlgoType type, cCTAction* action);
 
-    /* 0x18 */ char Unknown18[8];
+    /* 0x18 */ eCamAlgoType LatestAlgoType;
+    /* 0x1C */ eCamAlgoType PreferredChaseAlgoLastFrame;
     /* 0x20 */ cRiderCameraTarget* Target;
+    /* 0x24 */ tCameraSwitchRecord CamSwitchRecord;
 };
 
 #endif /* CAMERA_CAMERACONTROLLER_H */

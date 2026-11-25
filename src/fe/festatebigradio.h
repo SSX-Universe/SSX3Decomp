@@ -5,6 +5,7 @@
 
 
 class cUIState;
+class cUIText;
 
 // A front-end screen. Only what decompiled code uses is declared.
 class cFEState {
@@ -28,10 +29,15 @@ public:
     void updatePlayListCounter();
     void updateButtonsText(int);
     void updateHelpText(int);
+    void updateCash();
 
     /* 0x048 */ int mCharID;
     /* 0x04C */ int mSongOrder[64];
     /* 0x14C */ int mNumSongs;
     /* 0x150 */ int mFirstVisibleSong;
+    /* 0x154 */ char Unknown154[0x14];
+    /* 0x168 */ int mMoney;
+    /* 0x16C */ char Unknown16C[0x74];
+    /* 0x1E0 */ cUIText* mpCash;
 };
 #endif

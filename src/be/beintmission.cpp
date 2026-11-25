@@ -85,6 +85,18 @@ int cBEMissionInterface::getMissionIdx(unsigned int missionID) const
 INCLUDE_ASM("be/beintmission", getNumberMissions__C19cBEMissionInterface);
 
 INCLUDE_ASM("be/beintmission", getNumberMissionsOnTrack__C19cBEMissionInterface13eBELocationID);
+#ifdef SKIP_ASM
+int cBEMissionInterface::getNumberMissionsOnTrack(eBELocationID location) const
+{
+    int count = 0;
+    for (int i = 0; i < 88; i++) {
+        if (cBELibrary::missionInfo[i].iLocationID == location) {
+            count++;
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getNumberCompletedMissionsOnTrack__C19cBEMissionInterface13eBELocationID10eBEMedalID);
 

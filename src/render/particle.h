@@ -7,6 +7,32 @@
 struct tParticleData;
 class cBxReplayFrame;
 
+// The parameters and seeds of one emitter. Size 0x150; only the constructor is used so far.
+struct tParticleEmitter {
+    tParticleEmitter();
+
+    /* 0x00 */ char Unknown00[0x150];
+};
+
+// An emitter whose particles are computed in one go. The PS2 bools are 4 bytes, so m_initialized takes up
+// 0xC..0x10 and the vtable pointer follows the members at 0x18C. Size 0x190.
+class cStaticEmitter {
+public:
+    cStaticEmitter();
+    virtual ~cStaticEmitter();
+
+    /* 0x000 */ float Duration;
+    /* 0x004 */ int TextureId;
+    /* 0x008 */ int BlendMode;
+    /* 0x00C */ bool m_initialized;
+    /* 0x010 */ tParticleEmitter Emitter;
+    /* 0x160 */ tBoundBox BoundBox;
+    /* 0x180 */ int mNumFlipTextures;
+    /* 0x184 */ float mCurrentFlipTexture;
+    /* 0x188 */ float mFlipTextureRate;
+    // vtable pointer at 0x18C
+};
+
 // Base of the particle emitters whose particles are simulated each frame. Same offsets as the PSP build up
 // to m_initialized; the PS2 bools are 4 bytes, so m_numSubEmitters is at 0x178 (PSP 0x174), and the vtable
 // pointer lands at 0x1F8. Only the members used by decompiled code are declared.

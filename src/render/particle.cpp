@@ -38,6 +38,13 @@ INCLUDE_ASM("render/particle", func_0036D428);
 INCLUDE_ASM("render/particle", calcBoundBox__16tParticleEmitterR9tBoundBox);
 
 INCLUDE_ASM("render/particle", __14cStaticEmitter);
+#ifdef SKIP_ASM
+cStaticEmitter::cStaticEmitter()
+{
+    m_initialized = false;
+    mCurrentFlipTexture = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("render/particle", setupEmitter__16tParticleEmitterRC8t4MatrixPC13tParticleDataR9tBoundBoxf);
 

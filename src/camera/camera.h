@@ -23,6 +23,8 @@ class cCamera {
 public:
     void setCurrentController(eCamControllerType type);
     static void resetChaseControllerSwitches();
+    void update();
+    void updateCamMat();
     void switchChaseControllerTargetRider(cRider* rider);
 
     /* 0x00 */ char Unknown00[0xA0];

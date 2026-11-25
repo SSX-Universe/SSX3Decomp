@@ -106,7 +106,9 @@ public:
 // holds strings where the PS2 has hashes). Only the members used by decompiled code are declared.
 struct tBEMissionInfoDB {
     /* 0x00 */ unsigned int uiMissionID;
-    /* 0x04 */ char Unknown04[0x20];
+    /* 0x04 */ char Unknown04[0xC];
+    /* 0x10 */ int iLocationID;
+    /* 0x14 */ char Unknown14[0x10];
 };
 
 // The back end's static game data tables. Only the tables used by decompiled code are declared.

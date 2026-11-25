@@ -1,4 +1,6 @@
 #include "common.h"
+#include "fe/festatecharequip.h"
+#include "ui/uitext.h"
 #include "fe/festatebigradio.h"
 INCLUDE_ASM("fe/festatebigradio", __20cFEStateAudioOptionsP9cUIEnginecb);
 
@@ -84,6 +86,14 @@ INCLUDE_ASM("fe/festatebigradio", updateHelpText__19cFEStateRequestLinei);
 INCLUDE_ASM("fe/festatebigradio", updateButtonsText__19cFEStateRequestLinei);
 
 INCLUDE_ASM("fe/festatebigradio", updateCash__19cFEStateRequestLine);
+#ifdef SKIP_ASM
+void cFEStateRequestLine::updateCash()
+{
+    if (mpCash != 0) {
+        mpCash->setAsciiString(getDollarString(mMoney));
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", updateFreeSongMarkers__19cFEStateRequestLine);
 

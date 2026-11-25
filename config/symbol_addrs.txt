@@ -1271,6 +1271,11 @@ BANK_UnAttach__12cBankManageri = 0x0028BE90; //type:func
 submit__21cBENewPlayerInterface = 0x001459B8; //type:func
 discard__21cBENewPlayerInterface = 0x00145B20; //type:func
 
+switchCamera_SoftReset__22cChaseCameraController = 0x00162138; //type:func
+createChaseAlgorithmCut__22cChaseCameraController12eCamAlgoTypeP9cCTAction = 0x0015D050; //type:func
+updateCamMat__7cCamera = 0x0015E668; //type:func
+__16tParticleEmitter = 0x002F7A68; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

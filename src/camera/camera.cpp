@@ -27,6 +27,13 @@ INCLUDE_ASM("camera/camera", _$_7cCamera);
 INCLUDE_ASM("camera/camera", cCamera_init);
 
 INCLUDE_ASM("camera/camera", update__7cCamera);
+#ifdef SKIP_ASM
+void cCamera::update()
+{
+    Controller->update();
+    updateCamMat();
+}
+#endif
 
 INCLUDE_ASM("camera/camera", setCurrentController__7cCamera18eCamControllerType);
 #ifdef SKIP_ASM
@@ -57,7 +64,7 @@ INCLUDE_ASM("camera/camera", func_0015E360);
 
 INCLUDE_ASM("camera/camera", func_0015E460);
 
-INCLUDE_ASM("camera/camera", func_0015E668);
+INCLUDE_ASM("camera/camera", updateCamMat__7cCamera);
 
 INCLUDE_ASM("camera/camera", func_0015EC98);
 

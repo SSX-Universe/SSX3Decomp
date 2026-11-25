@@ -28,7 +28,7 @@ INCLUDE_ASM("camera/cameracontroller", func_0015CFE8);
 
 INCLUDE_ASM("camera/cameracontroller", func_0015D020);
 
-INCLUDE_ASM("camera/cameracontroller", func_0015D050);
+INCLUDE_ASM("camera/cameracontroller", createChaseAlgorithmCut__22cChaseCameraController12eCamAlgoTypeP9cCTAction);
 
 INCLUDE_ASM("camera/cameracontroller", cChaseCameraController_createChaseAlgorithmBlend);
 

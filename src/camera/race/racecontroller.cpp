@@ -1,4 +1,5 @@
 #include "common.h"
+#include "camera/cameracontroller.h"
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_HardReset__22cChaseCameraControlleri);
 
@@ -26,7 +27,14 @@ INCLUDE_ASM("camera/race/racecontroller", switchCamera_Volume__22cChaseCameraCon
 
 INCLUDE_ASM("camera/race/racecontroller", func_001620D0);
 
-INCLUDE_ASM("camera/race/racecontroller", func_00162138);
+INCLUDE_ASM("camera/race/racecontroller", switchCamera_SoftReset__22cChaseCameraController);
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_Restart__22cChaseCameraController);
+#ifdef SKIP_ASM
+void cChaseCameraController::switchCamera_Restart()
+{
+    switchCamera_SoftReset();
+    createChaseAlgorithmCut(CamSwitchRecord.PlayerChoiceType, 0);
+}
+#endif
 

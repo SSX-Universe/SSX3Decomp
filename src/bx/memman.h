@@ -1,13 +1,7 @@
 #ifndef BX_MEMMAN_H
 #define BX_MEMMAN_H
 
-// A kernel mutex. Size 0x10.
-struct MUTEX {
-    /* 0x0 */ int reserved[4];
-};
-
-extern "C" void MUTEX_lock(MUTEX* mutex);
-extern "C" void MUTEX_unlock(MUTEX* mutex);
+#include "mutex.h"
 
 // Small-block allocator that sits underneath cMemMan.
 class cMemBlockMan {
