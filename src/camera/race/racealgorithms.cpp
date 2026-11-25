@@ -1,4 +1,5 @@
 #include "common.h"
+#include "camera/cameraalgorithms.h"
 
 INCLUDE_ASM("camera/race/racealgorithms", __21cLookAtChaseAlgorithm);
 
@@ -18,6 +19,12 @@ INCLUDE_ASM("camera/race/racealgorithms", setupHandplantBlend__21cLookAtChaseAlg
 INCLUDE_ASM("camera/race/racealgorithms", setupHalfPipeCam__21cLookAtChaseAlgorithmR11cChaseSetup);
 
 INCLUDE_ASM("camera/race/racealgorithms", updateCamTarget__21cLookAtChaseAlgorithmRC11cChaseSetup);
+#ifdef SKIP_ASM
+void cLookAtChaseAlgorithm::updateCamTarget(const cChaseSetup& setup)
+{
+    CamTargetPos = setup.TPos;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateCamTargetLate__21cLookAtChaseAlgorithmRC11cChaseSetupfffff);
 
