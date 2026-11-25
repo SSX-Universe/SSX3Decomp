@@ -2,6 +2,7 @@
 #define BE_BEINTECON_H
 
 #include "common.h"
+#include "be/be.h"
 #include "be/beintplayer.h"
 #include "be/belibrary.h"
 
@@ -14,6 +15,7 @@ public:
 
     static cBEEconInterface* instance;
     unsigned int getTotalMoneyEarned(int rider) const;
+    unsigned int getTotalMoneyEarned(int profile, eBECharacters character) const;
 };
 
 #endif /* BE_BEINTECON_H */

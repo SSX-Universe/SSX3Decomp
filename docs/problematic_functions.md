@@ -262,6 +262,8 @@ Tried: the character call inline in the subscript (63%), a pointer to the career
 profile's row (81%), a flattened `[0][character + profile * 10]` index (72%). isMissionCompleted, which indexes
 the same table with profile 0 and a mission slot, matches. getLastHub
 (`profileLib[profile][playerDB[getPlayerID(rider)].cCharacterID].locLastHub`) has the same single swapped add.
+The (int, eBECharacters) overload, getTotalMoneyEarned__C16cBEEconInterfacei13eBECharacters (97.86% while profileLib
+has no data symbol, 98.57% with it), is the same: retail adds table to the summed indices as `addu v1, v1, v0`.
 
 ## ui/uistatestack: pop__13cUIStateStacki (85%)
 
