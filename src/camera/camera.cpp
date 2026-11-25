@@ -5,6 +5,28 @@
 #include "camera/cameracontroller.h"
 
 INCLUDE_ASM("camera/camera", __13cSimpleCamera);
+#ifdef SKIP_ASM
+cSimpleCamera::cSimpleCamera()
+{
+    {
+        t4Vector position;
+        position.x = 0.0f;
+        position.y = 0.0f;
+        position.z = 0.0f;
+        position.w = 0.0f;
+        setPosition(position);
+    }
+    {
+        t4Vector orientation;
+        orientation.w = 1.0f;
+        orientation.x = 0.0f;
+        orientation.y = 1.0f;
+        orientation.z = 0.0f;
+        setOrientation(orientation);
+    }
+    Direction = t4Vector::Origin;
+}
+#endif
 
 INCLUDE_ASM("camera/camera", init__13cSimpleCamerafffi);
 

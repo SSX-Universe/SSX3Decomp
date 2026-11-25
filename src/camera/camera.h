@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "vector.h"
+#include "animation/animmodel.h"
 
 class cRider;
 class cCameraController;
@@ -16,6 +17,23 @@ enum eCamControllerType {
     CAMERA_CONTROLLER_CHASE = 2,
     CAMERA_CONTROLLER_SCRIPT = 3,
     NUM_CAMERA_CONTROLLERS = 4,
+};
+
+// A camera's lens settings and pose. Names and offsets from the PSP build; only the members used by
+// decompiled code are declared. Size 0xA0.
+class cSimpleCamera {
+public:
+    cSimpleCamera();
+
+    void setPosition(const t4Vector& position) { Pose.P = position; }
+    void setOrientation(const t4Vector& orientation) { Pose.Q = orientation; }
+
+    /* 0x00 */ char Unknown00[0x20];
+    /* 0x20 */ tPose Pose;
+    /* 0x40 */ char Unknown40[0x40]; // CamMat
+    /* 0x80 */ t4Vector Direction;
+    /* 0x90 */ // vtable pointer
+    virtual ~cSimpleCamera();
 };
 
 // A view's camera. Same offsets as the PSP build so far. Only the members used by decompiled code are
