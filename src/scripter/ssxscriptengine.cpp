@@ -474,6 +474,12 @@ INCLUDE_ASM("scripter/ssxscriptengine", cSSXScriptEngine_Load);
 INCLUDE_ASM("scripter/ssxscriptengine", Purge__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", Init__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::Init()
+{
+    mNumFramesNoSkip = 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", DeInit__16cSSXScriptEngine);
 #ifdef SKIP_ASM
