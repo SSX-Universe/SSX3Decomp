@@ -1,4 +1,4 @@
 #include "common.h"
 
-INCLUDE_ASM("apt/aptloadingscreen", onLoadAnimationCompleted__17cAptLoadingScreenPCcT1);
+INCLUDE_ASM("apt/aptloadingscreen", gainFocus__15cGameLoadScreen);
 

@@ -20,9 +20,9 @@ INCLUDE_ASM("sound/crowdsys", func_002A5CD8);
 
 INCLUDE_ASM("sound/crowdsys", func_002A5D08);
 
-INCLUDE_ASM("sound/crowdsys", Fade__20cBankMonitorInstancefib);
+INCLUDE_ASM("sound/crowdsys", func_002A62F0);
 
-INCLUDE_ASM("sound/crowdsys", BANKMONITOR_StopBank__12cBankMonitorif);
+INCLUDE_ASM("sound/crowdsys", func_002A6430);
 
 INCLUDE_ASM("sound/crowdsys", func_002A64A0);
 
@@ -50,7 +50,7 @@ INCLUDE_ASM("sound/crowdsys", func_002A7040);
 
 INCLUDE_ASM("sound/crowdsys", func_002A72C0);
 
-INCLUDE_ASM("sound/crowdsys", BANKMONITOR_StopHandle__12cBankMonitorif12eMonitorType);
+INCLUDE_ASM("sound/crowdsys", func_002A72D8);
 
 INCLUDE_ASM("sound/crowdsys", func_002A7340);
 

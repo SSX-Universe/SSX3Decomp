@@ -5210,7 +5210,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAirPredictor::initLaunch(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 48 |
-| `cAirPredictor::reset` | Matching | 98.85% | 104 |
+| `cAirPredictor::reset` | Matching | 99.23% | 104 |
 | `cAirPredictor::startLaunchIntoAir(t4Vector const &, t4Vector const &, float)` | Matching | 95.83% | 96 |
 | `cAirPredictor::cAirPredictor(void)` | Matching | 92.86% | 56 |
 | `cAirPredictor::~cAirPredictor(void)` | Matching | 90.00% | 40 |

@@ -6,16 +6,13 @@
 
 class tInstanceAudio;
 
-// The zero vector (t4vect::Zero in the original; unnamed so far).
-extern t4Vector D_004FF120;
-
 // The audio instances overlapping a viewport. Size 0x120 (names from the PSP build).
 class cAudioOverlapList {
 public:
     cAudioOverlapList()
     {
         numoverlaps = 0;
-        lastposition = D_004FF120;
+        lastposition = t4Vector::Zero;
     }
 
     /* 0x000 */ int numoverlaps;
