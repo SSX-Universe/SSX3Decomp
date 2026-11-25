@@ -8,6 +8,17 @@ INCLUDE_ASM("sound/bankmanager", __13cBankInstance);
 INCLUDE_ASM("sound/bankmanager", func_0028B278);
 
 INCLUDE_ASM("sound/bankmanager", SharedUnload__13cBankInstance);
+#ifdef SKIP_ASM
+// Unloads every other instance in this bank's share ring.
+void cBankInstance::SharedUnload()
+{
+    if (mpNext != 0) {
+        for (cBankInstance* instance = mpNext; instance != this; instance = instance->mpNext) {
+            instance->Unload();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", SyncLoad__13cBankInstancePci);
 
