@@ -18,6 +18,7 @@ public:
     /* 0x000 */ tFEAsyncFile fileList[5];
     /* 0x58c */ int mMapGfxBigFile;
 
+    void Init();
     void SetFileStatus(int fileNum, int status);
 };
 
