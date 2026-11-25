@@ -1,4 +1,5 @@
 #include "common.h"
+#include "worldpainter/worldpainterquery.h"
 #include "worldpainter/worldpainterman.h"
 #include "worldpainter/worldpainterquery.h"
 
@@ -199,6 +200,15 @@ INCLUDE_ASM("worldpainter/worldpainterquery", func_002BFEB0);
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0308);
 
 INCLUDE_ASM("worldpainter/worldpainterquery", reset__18cWorldPainterQuery);
+#ifdef SKIP_ASM
+// Marks every query as having no result yet.
+void cWorldPainterQuery::reset()
+{
+    for (cWorldPainterQuery* query = m_queryListStart; query; query = query->m_next) {
+        *query->Result = -99999.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", reset__16cWorldPainterMan);
 #ifdef SKIP_ASM
