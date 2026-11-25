@@ -25,6 +25,15 @@ INCLUDE_ASM("movie/movieplayer", asyncRender__12cMoviePlayerb);
 INCLUDE_ASM("movie/movieplayer", asyncUpdate__12cMoviePlayer);
 
 INCLUDE_ASM("movie/movieplayer", asyncPause__12cMoviePlayer);
+#ifdef SKIP_ASM
+void cMoviePlayer::asyncPause()
+{
+    if (m_pPlayer != 0 && m_pVd != 0 && !mbMovieFinished && !mbPaused) {
+        m_pPlayer->Pause();
+        mbPaused = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", asyncResume__12cMoviePlayer);
 

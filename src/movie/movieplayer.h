@@ -3,15 +3,30 @@
 
 #include "common.h"
 
+struct VIDEO_DRIVER;
+
+// EA's movie library. The PS2 build keeps the PspAvPlayer name the PSP build uses.
+namespace RCMP {
+class PspAvPlayer {
+public:
+    int Pause();
+};
+}
+
 // Plays an FMV. Only the members used by decompiled code are declared.
 class cMoviePlayer {
 public:
     void startPlay();
     bool asyncPlay();
     void asyncUpdate();
+    void asyncPause();
 
-    /* 0x00 */ char Unknown00[0x38];
-    /* 0x38 */ void* m_pPlayer; // the AV player
+    /* 0x00 */ bool mbMovieFinished;
+    /* 0x04 */ char Unknown04[0x4];
+    /* 0x08 */ bool mbPaused;
+    /* 0x0C */ char Unknown0C[0x2C];
+    /* 0x38 */ RCMP::PspAvPlayer* m_pPlayer; // the AV player
+    /* 0x3C */ VIDEO_DRIVER* m_pVd;
 };
 
 #endif /* MOVIE_MOVIEPLAYER_H */
