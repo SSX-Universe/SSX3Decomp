@@ -29,6 +29,12 @@ INCLUDE_ASM("render/particle", func_0036D1F0);
 INCLUDE_ASM("render/particle", setColour__16tParticleEmitterRC8t4VectorN31f);
 
 INCLUDE_ASM("render/particle", setTime__16tParticleEmitterf);
+#ifdef SKIP_ASM
+void tParticleEmitter::setTime(float time)
+{
+    EndTime = time * Damp;
+}
+#endif
 
 INCLUDE_ASM("render/particle", step__16tParticleEmitterf);
 

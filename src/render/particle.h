@@ -11,11 +11,14 @@ class cBxReplayFrame;
 struct tParticleEmitter {
     tParticleEmitter();
     void calcBoundBox(tBoundBox& box);
+    void setTime(float time);
 
     /* 0x00 */ int NumParticles;
     /* 0x04 */ int NumBlur;
     /* 0x08 */ float EndTime;
-    /* 0x0C */ char Unknown0C[0x144];
+    /* 0x0C */ char Unknown0C[0x40];
+    /* 0x4C */ float Damp;
+    /* 0x50 */ char Unknown50[0x100];
 };
 
 // What a static emitter saves in a replay frame. Size 0xC.
