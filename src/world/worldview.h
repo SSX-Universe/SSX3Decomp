@@ -48,6 +48,7 @@ public:
         kSection_Active = 6,
     };
 
+    void update();
     bool loadSection(unsigned int section, float priority);
     void purge();
     bool isSectionUnLoaded(unsigned int section);
@@ -63,6 +64,7 @@ public:
     /* 0x214 */ char Unknown214[0xC];
     /* 0x220 */ tBoundBox m_WorldBoundBox;
     /* 0x240 */ tStreamFocusInfo m_StreamFocus[kStreamFocus_Num];
+    /* 0x2E0 */ char Unknown2E0[0x10]; // size of the class is 0x2F0 (the next member of cWorldCache is at 0x300)
 };
 
 #endif /* WORLD_WORLDVIEW_H */

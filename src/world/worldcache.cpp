@@ -56,6 +56,14 @@ INCLUDE_ASM("world/worldcache", cWorldCache_activateSectionMem);
 INCLUDE_ASM("world/worldcache", func_003A8230);
 
 INCLUDE_ASM("world/worldcache", update__11cWorldCache);
+#ifdef SKIP_ASM
+void cWorldCache::update()
+{
+    m_WorldView.update();
+    updatePages();
+    m_StreamMan.update();
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", initPageMap__11cWorldCache);
 
@@ -91,7 +99,7 @@ INCLUDE_ASM("world/worldcache", func_003A8638);
 
 INCLUDE_ASM("world/worldcache", func_003A8650);
 
-INCLUDE_ASM("world/worldcache", cWorldCache_updatePages);
+INCLUDE_ASM("world/worldcache", updatePages__11cWorldCache);
 
 INCLUDE_ASM("world/worldcache", func_003A88A8);
 

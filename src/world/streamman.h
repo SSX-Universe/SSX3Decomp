@@ -16,6 +16,7 @@ void STREAM_cancelrequest(int handle, int request);
 class cStreamMan {
 public:
     bool init(const char* fileName, cWorldCache* worldCache);
+    void update();
     void purge();
     void reset();
     void cancelStreamRequest(unsigned int hull);
