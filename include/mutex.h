@@ -13,6 +13,7 @@ extern "C" {
 #endif
 
 void MUTEX_create(MUTEX* mutex);
+void MUTEX_destroy(MUTEX* mutex);
 void MUTEX_lock(MUTEX* mutex);
 void MUTEX_unlock(MUTEX* mutex);
 
