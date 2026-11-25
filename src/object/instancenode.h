@@ -18,7 +18,8 @@ struct tInstanceRecord {
     /* 0x0 */ char Unknown0[0x8];
     /* 0x8 */ int m_iFlags;
     /* 0xC */ cInstanceNode* m_pActiveNode;
-    /* 0x10 */ char Unknown10[0x68];
+    /* 0x10 */ t4Matrix m_fmTransform;
+    /* 0x50 */ char Unknown50[0x28];
     /* 0x78 */ tResourceID m_RID;
     /* 0x7C */ char Unknown7C[0x24]; // size of the record is 0xA0
 };

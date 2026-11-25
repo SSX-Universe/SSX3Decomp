@@ -74,6 +74,19 @@ void cMultiSplineModifier::decFocusCount(tInstanceRecord* instance)
 #endif
 
 INCLUDE_ASM("object/splinemodifier", getRootTransform__20cMultiSplineModifierP15tInstanceRecord);
+#ifdef SKIP_ASM
+// The modifier's own instance takes its node's root transform; the other instances keep their placed one.
+const t4Matrix* cMultiSplineModifier::getRootTransform(tInstanceRecord* instance)
+{
+    if (RootTransformDirty) {
+        updateRootTransform();
+    }
+    if (instance == Instance) {
+        return instance->m_pActiveNode->getRootTransform();
+    }
+    return &instance->m_fmTransform;
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", getAnimMats__20cMultiSplineModifierP15tInstanceRecord);
 

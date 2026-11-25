@@ -2,24 +2,27 @@
 #define OBJECT_SPLINEMODIFIER_H
 
 #include "common.h"
+#include "object/transformmodifier.h"
 
 struct tInstanceRecord;
 
 // The PSP build derives cMultiSplineModifier from cTransformModifier (0x0) and cMultiSplineModifierState
-// (0x10, which holds FocusCount); the bases aren't declared yet. Only the members used by decompiled code
+// (0x10, which holds FocusCount); only the first base is declared. Only the members used by decompiled code
 // are declared.
-class cMultiSplineModifier {
+class cMultiSplineModifier : public cTransformModifier {
 public:
+    virtual ~cMultiSplineModifier();
+    const t4Matrix* getRootTransform(tInstanceRecord* instance);
     void incFocusCount(tInstanceRecord* instance);
     void decFocusCount(tInstanceRecord* instance);
-    void updateRootTransform();
+    virtual void updateRootTransform();
     void updateNodes();
     void postUpdate();
     void allocInstances();
 
-    /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ int NumModels;
-    /* 0x08 */ char Unknown08[0x2C];
+    /* 0x08 */ char Unknown08[0x28];
+    /* 0x30 */ bool RootTransformDirty;
     /* 0x34 */ int FocusCount;
     /* 0x38 */ char Unknown38[0x8];  // AnimMats, Nodes (PSP 0x50, 0x54)
     /* 0x40 */ tInstanceRecord* Instance; // PSP 0x58
