@@ -119,6 +119,12 @@ INCLUDE_ASM("ai/rider", func_0011FEA8);
 INCLUDE_ASM("ai/rider", setControlState__6cRider13eControlState);
 
 INCLUDE_ASM("ai/rider", getControlState__C6cRider);
+#ifdef SKIP_ASM
+eControlState cRider::getControlState() const
+{
+    return RiderHandler->_getControlState();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", getControlStateName__C6cRider);
 

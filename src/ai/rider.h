@@ -20,6 +20,7 @@ class cRider {
 public:
     cAnimModel* getAnimModel() { return AnimModel; }
     eMotionState getMotionState() const;
+    eControlState getControlState() const;
     t4Vector getHipPosition() const;
     bool isLoaded();
     void loadRider();
