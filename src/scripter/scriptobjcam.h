@@ -5,6 +5,7 @@
 #include "scripter/scriptobj.h"
 
 class cScriptObjCameraManager;
+class cCameraAlgorithm;
 
 // The script object for a scripted camera; pausing or resuming it pauses or resumes the camera manager's
 // script. Only the members used by decompiled code are declared.
@@ -14,7 +15,11 @@ public:
     void PauseObjScript();
     void ResumeObjScript();
 
+    cCameraAlgorithm* GetCameraAlgorithm() const { return mpCameraAlgorithm; }
+
     /* 0x10 */ cScriptObjCameraManager* mpCameraManager;
+    /* 0x14 */ char Unknown14[0x8];
+    /* 0x1C */ cCameraAlgorithm* mpCameraAlgorithm;
 };
 
 // The script object that runs the camera scripts.
