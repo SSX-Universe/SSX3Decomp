@@ -44,7 +44,7 @@ INCLUDE_ASM("fe/festatebigradio", updatePlayListCheckMarks__19cFEStateRequestLin
 
 INCLUDE_ASM("fe/festatebigradio", updatePlayListArrows__19cFEStateRequestLine);
 
-INCLUDE_ASM("fe/festatebigradio", func_00197E70);
+INCLUDE_ASM("fe/festatebigradio", updateCurrentlyPlaying__19cFEStateRequestLine);
 
 INCLUDE_ASM("fe/festatebigradio", updatePlayListCounter__19cFEStateRequestLine);
 
@@ -60,9 +60,9 @@ INCLUDE_ASM("fe/festatebigradio", updateHilightedSongInfo__19cFEStateRequestLine
 
 INCLUDE_ASM("fe/festatebigradio", buySong__19cFEStateRequestLinei);
 
-INCLUDE_ASM("fe/festatebigradio", func_00198988);
+INCLUDE_ASM("fe/festatebigradio", showBuyPopup__19cFEStateRequestLinei);
 
-INCLUDE_ASM("fe/festatebigradio", func_00198A88);
+INCLUDE_ASM("fe/festatebigradio", getSongTitle__19cFEStateRequestLinei);
 
 INCLUDE_ASM("fe/festatebigradio", getSongArtist__19cFEStateRequestLinei);
 

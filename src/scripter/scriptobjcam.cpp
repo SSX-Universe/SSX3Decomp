@@ -31,5 +31,5 @@ INCLUDE_ASM("scripter/scriptobjcam", OnStartObjectUse__16cScriptObjCamerai);
 
 INCLUDE_ASM("scripter/scriptobjcam", OnEndObjectUse__16cScriptObjCamerai);
 
-INCLUDE_ASM("scripter/scriptobjcam", func_0027D970);
+INCLUDE_ASM("scripter/scriptobjcam", CalculateBaseTransform__16cScriptObjCameraP19cScriptEntityCamera);
 

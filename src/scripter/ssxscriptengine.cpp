@@ -17,31 +17,31 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00276270);
 
 INCLUDE_ASM("scripter/ssxscriptengine", Play__8tNISListbT1);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002766B0);
+INCLUDE_ASM("scripter/ssxscriptengine", Pause__8tNISListb);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002766D0);
+INCLUDE_ASM("scripter/ssxscriptengine", SkipForward__8tNISListib);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00276868);
+INCLUDE_ASM("scripter/ssxscriptengine", Reset__8tNISListb);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00276998);
+INCLUDE_ASM("scripter/ssxscriptengine", GetScriptCategory__8tNISListi);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00276A08);
+INCLUDE_ASM("scripter/ssxscriptengine", GetVideoCategory__8tNISListi);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00276A78);
+INCLUDE_ASM("scripter/ssxscriptengine", GetScriptIndex__8tNISListi);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00276B08);
+INCLUDE_ASM("scripter/ssxscriptengine", GetScriptPlayer__8tNISListi);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00276B98);
+INCLUDE_ASM("scripter/ssxscriptengine", GetState__8tNISList);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00276BD8);
+INCLUDE_ASM("scripter/ssxscriptengine", GetPlayState__8tNISList);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00276CA8);
+INCLUDE_ASM("scripter/ssxscriptengine", GetLength__8tNISList);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00276CC8);
+INCLUDE_ASM("scripter/ssxscriptengine", Update__8tNISList);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00276F48);
+INCLUDE_ASM("scripter/ssxscriptengine", DoSkip__8tNISList);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00277060);
+INCLUDE_ASM("scripter/ssxscriptengine", IsSkipAllowed__8tNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsPauseMenuAllowed__8tNISList);
 
@@ -67,19 +67,19 @@ INCLUDE_ASM("scripter/ssxscriptengine", OnScriptStop__8tNISListiP17cScriptPlayer
 
 INCLUDE_ASM("scripter/ssxscriptengine", SetupNextScript__8tNISListib);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00277598);
+INCLUDE_ASM("scripter/ssxscriptengine", RemoveFromHead__8tNISListi);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002776E0);
+INCLUDE_ASM("scripter/ssxscriptengine", WaitOnPendingNextScript__8tNISList);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00277778);
+INCLUDE_ASM("scripter/ssxscriptengine", CheckOnLoading__8tNISList);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00277800);
+INCLUDE_ASM("scripter/ssxscriptengine", PlayNextScriptOnAvailable__8tNISList);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00277838);
+INCLUDE_ASM("scripter/ssxscriptengine", PlayNextScript__8tNISList);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00277980);
+INCLUDE_ASM("scripter/ssxscriptengine", DoTransitionToNext__8tNISList);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00277C08);
+INCLUDE_ASM("scripter/ssxscriptengine", DoPause__8tNISListbT1);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00277DD8);
 

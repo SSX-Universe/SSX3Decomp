@@ -59,3 +59,9 @@ void cCameraTriggerMan::setInGameTriggers()
 }
 #endif
 
+INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016D1D8);
+
+INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016D1F8);
+
+INCLUDE_ASM("camera/trigger/cameratriggerman", init__19cCameraTriggerStack);
+

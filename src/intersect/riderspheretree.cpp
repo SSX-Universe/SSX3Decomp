@@ -12,11 +12,11 @@ cRiderSphereTree::cRiderSphereTree()
 }
 #endif
 
-INCLUDE_ASM("intersect/riderspheretree", func_00329938);
+INCLUDE_ASM("intersect/riderspheretree", _$_16cRiderSphereTree);
 
-INCLUDE_ASM("intersect/riderspheretree", func_00329970);
+INCLUDE_ASM("intersect/riderspheretree", __as__16cRiderSphereTreeRC16cRiderSphereTree);
 
-INCLUDE_ASM("intersect/riderspheretree", func_00329998);
+INCLUDE_ASM("intersect/riderspheretree", Init__16cRiderSphereTreef);
 
 INCLUDE_ASM("intersect/riderspheretree", Init__16cRiderSphereTreePC5tPoseiPCiPCfif);
 

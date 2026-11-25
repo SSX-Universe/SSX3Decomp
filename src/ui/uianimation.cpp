@@ -1,6 +1,10 @@
 #include "common.h"
 #include "ui/uianimation.h"
 
+INCLUDE_ASM("ui/uianimation", setData__16cUIAnimationBankPc);
+
+INCLUDE_ASM("ui/uianimation", getAnimationByHashName__16cUIAnimationBankUi);
+
 INCLUDE_ASM("ui/uianimation", evalAtFrameFloat__C19cUIAnimationChanneli);
 
 INCLUDE_ASM("ui/uianimation", getAnimChanType__C19cUIAnimationChannel);

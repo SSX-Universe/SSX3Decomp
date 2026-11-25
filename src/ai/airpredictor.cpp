@@ -10,7 +10,7 @@ cAirPredictor::cAirPredictor()
 }
 #endif
 
-INCLUDE_ASM("ai/airpredictor", func_00113170);
+INCLUDE_ASM("ai/airpredictor", _$_13cAirPredictor);
 
 INCLUDE_ASM("ai/airpredictor", reset__13cAirPredictor);
 

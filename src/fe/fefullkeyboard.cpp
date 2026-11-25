@@ -1,5 +1,97 @@
 #include "common.h"
 
+INCLUDE_ASM("fe/fefullkeyboard", __14cKeyboardPopupP9cUIEngineP8cUIStatebUc);
+
+INCLUDE_ASM("fe/fefullkeyboard", _$_14cKeyboardPopup);
+
+INCLUDE_ASM("fe/fefullkeyboard", cKeyboardPopup_onCreateScreen);
+
+INCLUDE_ASM("fe/fefullkeyboard", onUpdate__14cKeyboardPopup);
+
+INCLUDE_ASM("fe/fefullkeyboard", onWidgetEvent__14cKeyboardPopupP8cUIThingUi);
+
+INCLUDE_ASM("fe/fefullkeyboard", cKeyboardPopup_onWidgetCreate);
+
+INCLUDE_ASM("fe/fefullkeyboard", handleEvent__14cKeyboardPopupiPv);
+
+INCLUDE_ASM("fe/fefullkeyboard", setInputText__14cKeyboardPopupPCc);
+
+INCLUDE_ASM("fe/fefullkeyboard", kbMoveLeft__14cKeyboardPopupb);
+
+INCLUDE_ASM("fe/fefullkeyboard", kbMoveRight__14cKeyboardPopupb);
+
+INCLUDE_ASM("fe/fefullkeyboard", kbMoveUp__14cKeyboardPopupb);
+
+INCLUDE_ASM("fe/fefullkeyboard", kbMoveDown__14cKeyboardPopupb);
+
+INCLUDE_ASM("fe/fefullkeyboard", handleMovementUpFromQuickKeyRow__14cKeyboardPopupb);
+
+INCLUDE_ASM("fe/fefullkeyboard", handleMovementDownFromQuickKeyRow__14cKeyboardPopupb);
+
+INCLUDE_ASM("fe/fefullkeyboard", handleMovementDownFromLast__14cKeyboardPopupb);
+
+INCLUDE_ASM("fe/fefullkeyboard", handleMovementUpFromNumberRow__14cKeyboardPopupb);
+
+INCLUDE_ASM("fe/fefullkeyboard", handleMovementUpFromLast__14cKeyboardPopupb);
+
+INCLUDE_ASM("fe/fefullkeyboard", handleMovementDownToLast__14cKeyboardPopupb);
+
+INCLUDE_ASM("fe/fefullkeyboard", skipRowToTop__14cKeyboardPopup);
+
+INCLUDE_ASM("fe/fefullkeyboard", skipRowToBottom__14cKeyboardPopupi);
+
+INCLUDE_ASM("fe/fefullkeyboard", moveUpRows__14cKeyboardPopup);
+
+INCLUDE_ASM("fe/fefullkeyboard", moveDownRows__14cKeyboardPopup);
+
+INCLUDE_ASM("fe/fefullkeyboard", pressKey__14cKeyboardPopupb);
+
+INCLUDE_ASM("fe/fefullkeyboard", func_001CC620);
+
+INCLUDE_ASM("fe/fefullkeyboard", func_001CC6E8);
+
+INCLUDE_ASM("fe/fefullkeyboard", AddCharacterEdit__14cKeyboardPopup);
+
+INCLUDE_ASM("fe/fefullkeyboard", updateEdit__14cKeyboardPopupb);
+
+INCLUDE_ASM("fe/fefullkeyboard", updateViewable__14cKeyboardPopupb);
+
+INCLUDE_ASM("fe/fefullkeyboard", updateCursor__14cKeyboardPopup);
+
+INCLUDE_ASM("fe/fefullkeyboard", setPasswordText__14cKeyboardPopupPc);
+
+INCLUDE_ASM("fe/fefullkeyboard", func_001CCF00);
+
+INCLUDE_ASM("fe/fefullkeyboard", cKeyboardPopup_setStatic);
+
+INCLUDE_ASM("fe/fefullkeyboard", setStatic__14cKeyboardPopupUi);
+
+INCLUDE_ASM("fe/fefullkeyboard", setMaxCharacters__14cKeyboardPopupi);
+
+INCLUDE_ASM("fe/fefullkeyboard", func_001CD0B0);
+
+INCLUDE_ASM("fe/fefullkeyboard", getObjName__14cKeyboardPopupiPcb);
+
+INCLUDE_ASM("fe/fefullkeyboard", onGainFocus__14cKeyboardPopupP8cUIState);
+
+INCLUDE_ASM("fe/fefullkeyboard", cKeyboardPopup_onGainTransition);
+
+INCLUDE_ASM("fe/fefullkeyboard", redrawScreen__14cKeyboardPopup);
+
+INCLUDE_ASM("fe/fefullkeyboard", SetNameForKey__14cKeyboardPopupP7cUITexti);
+
+INCLUDE_ASM("fe/fefullkeyboard", onInputBegin__14cKeyboardPopupP8cUIInput);
+
+INCLUDE_ASM("fe/fefullkeyboard", fillSelectableKeys__14cKeyboardPopup);
+
+INCLUDE_ASM("fe/fefullkeyboard", setIncludeKey__14cKeyboardPopup19eScreenFullKeyboardb13eKeyStateType);
+
+INCLUDE_ASM("fe/fefullkeyboard", func_001CE408);
+
+INCLUDE_ASM("fe/fefullkeyboard", func_001CE468);
+
+INCLUDE_ASM("fe/fefullkeyboard", setScale__14cKeyboardPopupP7cUIText);
+
 INCLUDE_ASM("fe/fefullkeyboard", checkAndFixConflict__14cKeyboardPopup);
 
 INCLUDE_ASM("fe/fefullkeyboard", allowSelection__14cKeyboardPopupiPb);

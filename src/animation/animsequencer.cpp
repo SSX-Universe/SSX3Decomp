@@ -116,9 +116,9 @@ void cAnimSequencer::expireAll()
 }
 #endif
 
-INCLUDE_ASM("animation/animsequencer", func_003146D0);
+INCLUDE_ASM("animation/animsequencer", fadeOutAndExpireAll__14cAnimSequencerf);
 
-INCLUDE_ASM("animation/animsequencer", func_00314718);
+INCLUDE_ASM("animation/animsequencer", removeAllEndTriggers__14cAnimSequenceri);
 
 INCLUDE_ASM("animation/animsequencer", getSequence__14cAnimSequenceri);
 #ifdef SKIP_ASM

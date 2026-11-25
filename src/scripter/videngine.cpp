@@ -12,3 +12,5 @@ INCLUDE_ASM("scripter/videngine", PlayVideo__10cVidEngine);
 
 INCLUDE_ASM("scripter/videngine", UpdateVideo__10cVidEngine);
 
+INCLUDE_ASM("scripter/videngine", RenderVideo__10cVidEngine);
+

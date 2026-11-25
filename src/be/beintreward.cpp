@@ -46,3 +46,21 @@ INCLUDE_ASM("be/beintreward", func_00157E20);
 
 INCLUDE_ASM("be/beintreward", func_00157E60);
 
+INCLUDE_ASM("be/beintreward", func_00157EA0);
+
+INCLUDE_ASM("be/beintreward", func_00157EE0);
+
+INCLUDE_ASM("be/beintreward", func_00157F20);
+
+INCLUDE_ASM("be/beintreward", func_00157FD0);
+
+INCLUDE_ASM("be/beintreward", func_001580F8);
+
+INCLUDE_ASM("be/beintreward", func_00158220);
+
+INCLUDE_ASM("be/beintreward", func_00158348);
+
+INCLUDE_ASM("be/beintreward", func_00158470);
+
+INCLUDE_ASM("be/beintreward", buySong__C18cBERewardInterfaceiiib);
+

@@ -21,11 +21,11 @@ INCLUDE_ASM("sound/bankmanager", func_0028B730);
 
 INCLUDE_ASM("sound/bankmanager", Attach__13cBankInstancePci);
 
-INCLUDE_ASM("sound/bankmanager", func_0028B7E0);
+INCLUDE_ASM("sound/bankmanager", UnAttach__13cBankInstance);
 
-INCLUDE_ASM("sound/bankmanager", func_0028B830);
+INCLUDE_ASM("sound/bankmanager", IsBankLoaded__13cBankInstancePc);
 
-INCLUDE_ASM("sound/bankmanager", func_0028B878);
+INCLUDE_ASM("sound/bankmanager", OnBeginAsyncLoad__13cBankInstance);
 
 INCLUDE_ASM("sound/bankmanager", OnAsyncMainMemAlloc__13cBankInstanceii);
 

@@ -69,7 +69,7 @@ segments:
       - [0x14648, asm]
       - [0x14a98, cpp, _Unknown/func_00113A98]  # needs to be sorted
       - [0x14aa0, asm]
-      - [0x14b48, cpp, ai/aistate]
+      - [0x14b10, cpp, ai/aistate]
       - [0x14c20, asm]
       - [0x14cb8, cpp, _Unknown/func_00113CB8]  # needs to be sorted
       - [0x14cc0, asm]
@@ -175,7 +175,7 @@ segments:
       - [0x56aa8, cpp, _Unknown/func_00155AA8]  # needs to be sorted
       - [0x56ab0, asm]
       - [0x58390, cpp, be/beintreward]
-      - [0x58ea0, asm]
+      - [0x59618, asm]
       - [0x5b778, cpp, be/bedbreward]
       - [0x5bec0, asm]
       - [0x5cb00, cpp, _Unknown/func_0015BB00]  # needs to be sorted
@@ -199,10 +199,11 @@ segments:
       - [0x5dba0, cpp, camera/cameracontroller]
       - [0x5e698, cpp, camera/camera]
       - [0x60568, asm]
+      - [0x60938, cpp, camera/cameraalgorithms]
       - [0x60d48, cpp, _Unknown/func_0015FD48]  # needs to be sorted
       - [0x60d50, asm]
-      - [0x63060, cpp, camera/race/racecontroller]
-      - [0x630d0, asm]
+      - [0x62950, cpp, camera/race/racecontroller]
+      - [0x631a8, asm]
       - [0x63318, cpp, camera/race/racealgorithms]
       - [0x68de8, cpp, camera/script/scriptcontroller]
       - [0x6a518, asm]
@@ -211,7 +212,7 @@ segments:
       - [0x6cf20, cpp, camera/trigger/cameratriggerlist]
       - [0x6d5d0, asm]
       - [0x6d888, cpp, camera/trigger/cameratriggerman]
-      - [0x6e1d8, asm]
+      - [0x6e210, asm]
       - [0x72d58, cpp, camera/trigger/cameratriggervolumes]
       - [0x74208, asm]
       - [0x772a0, cpp, _Unknown/func_001762A0]  # needs to be sorted
@@ -273,7 +274,7 @@ segments:
       - [0xc0e70, cpp, fe/festatenetmainmenu]
       - [0xc6780, cpp, fe/fepopup]
       - [0xcbfc0, asm]
-      - [0xcf520, cpp, fe/fefullkeyboard]
+      - [0xcc030, cpp, fe/fefullkeyboard]
       - [0xcf5e0, cpp, fe/festaterewards]
       - [0xd6038, asm]
       - [0xd6330, cpp, fe/fememcard]
@@ -358,8 +359,16 @@ segments:
       - [0xea130, asm]
       - [0xf64a8, cpp, _Unknown/func_001F54A8]  # needs to be sorted
       - [0xf64b0, asm]
+      - [0xf8210, cpp, fe/ovstatelodge]
+      - [0xf83a8, asm]
+      - [0xf84e0, cpp, fe/ovstatemission]
+      - [0xf86b8, asm]
       - [0xf9720, cpp, _Unknown/cOVTemplate_PauseMenu_onLoseFocus]  # needs to be sorted
       - [0xf9728, asm]
+      - [0xf9df0, cpp, fe/ovstatepause]
+      - [0xfa188, asm]
+      - [0xfcbd8, cpp, fe/ovstatenewrecord]
+      - [0xfd878, asm]
       - [0x101218, cpp, fe/ovstaterewardslist]
       - [0x101288, asm]
       - [0x1019d0, cpp, fe/ovstatemap]
@@ -519,7 +528,7 @@ segments:
       - [0x184200, cpp, scripter/scriptobj]
       - [0x184450, cpp, scripter/scsndmgr]
       - [0x184798, cpp, scripter/videngine]
-      - [0x184af8, asm]
+      - [0x184b78, asm]
       - [0x1857a8, cpp, _Unknown/func_002847A8]  # needs to be sorted
       - [0x1857b0, cpp, _Unknown/func_002847B0]  # needs to be sorted
       - [0x1857b8, cpp, _Unknown/func_002847B8]  # needs to be sorted
@@ -582,7 +591,7 @@ segments:
       - [0x1a9450, asm]
       - [0x1a9c20, cpp, sound/ps2soundman]
       - [0x1aa350, asm]
-      - [0x1ab490, cpp, sound/streamsys]
+      - [0x1aaed8, cpp, sound/streamsys]
       - [0x1ab7f0, asm]
       - [0x1aca40, cpp, sound/bankmonitor]
       - [0x1adb30, asm]
@@ -619,7 +628,8 @@ segments:
       - [0x1c7d70, asm]
       - [0x1c7e98, cpp, util/localefile]
       - [0x1c7f78, cpp, util/consoleconfig]
-      - [0x1c86c0, asm]
+      - [0x1c86c0, cpp, util/huffread]
+      - [0x1c9348, asm]
       - [0x1c95c0, cpp, util/huffwrite]
       - [0x1cb258, cpp, util/menu]
       - [0x1d28b0, asm]
@@ -814,7 +824,7 @@ segments:
       - [0x2313f0, cpp, intersect/worldsphtree]
       - [0x231778, asm]
       - [0x231ba8, cpp, intersect/overlaplist]
-      - [0x232450, asm]
+      - [0x234ef8, asm]
       - [0x235800, cpp, intersect/intersect]
       - [0x2388c0, asm]
       - [0x239920, cpp, intersect/nash]
@@ -1060,7 +1070,7 @@ segments:
       - [0x297960, asm]
       - [0x297fe0, cpp, render/screentint]
       - [0x298078, asm]
-      - [0x2981c8, cpp, ui/uianimation]
+      - [0x298138, cpp, ui/uianimation]
       - [0x298718, cpp, ui/uidef]
       - [0x2989f8, asm]
       - [0x298ad8, cpp, ui/uiengine]

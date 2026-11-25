@@ -24,13 +24,13 @@ bool cBXScriptEngine::AttachScript(void* scriptData, int index)
 }
 #endif
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282178);
+INCLUDE_ASM("scripter/bxscriptengine", DetachScript__15cBXScriptEnginei);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_002821A0);
+INCLUDE_ASM("scripter/bxscriptengine", RequestAnimationScript__15cBXScriptEngineiPv);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_002822A0);
+INCLUDE_ASM("scripter/bxscriptengine", PlayScript__15cBXScriptEngineibT2);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282338);
+INCLUDE_ASM("scripter/bxscriptengine", StopScript__15cBXScriptEnginei);
 
 INCLUDE_ASM("scripter/bxscriptengine", StopScriptAll__15cBXScriptEngine);
 
@@ -80,7 +80,7 @@ INCLUDE_ASM("scripter/bxscriptengine", func_00282BB0);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282BC0);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282BE0);
+INCLUDE_ASM("scripter/bxscriptengine", GetRequestHandleFromPlayer__15cBXScriptEngineP17cScriptPlayerMain);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282BF0);
 

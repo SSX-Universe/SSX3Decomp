@@ -12,7 +12,7 @@ INCLUDE_ASM("visualfx/transitionman", func_002E44F0);
 
 INCLUDE_ASM("visualfx/transitionman", func_002E4540);
 
-INCLUDE_ASM("visualfx/transitionman", func_002E4578);
+INCLUDE_ASM("visualfx/transitionman", EndTransition__14cTransitionMan);
 
 INCLUDE_ASM("visualfx/transitionman", func_002E4638);
 

@@ -1,5 +1,49 @@
 #include "common.h"
 
+INCLUDE_ASM("sound/streamsys", Set3DPosition__15cStreamInstanceii);
+
+INCLUDE_ASM("sound/streamsys", SetBaseVolume__15cStreamInstancei);
+
+INCLUDE_ASM("sound/streamsys", SetPitch__15cStreamInstancei);
+
+INCLUDE_ASM("sound/streamsys", func_002A9F80);
+
+INCLUDE_ASM("sound/streamsys", func_002AA020);
+
+INCLUDE_ASM("sound/streamsys", func_002AA068);
+
+INCLUDE_ASM("sound/streamsys", func_002AA0C0);
+
+INCLUDE_ASM("sound/streamsys", func_002AA108);
+
+INCLUDE_ASM("sound/streamsys", func_002AA150);
+
+INCLUDE_ASM("sound/streamsys", func_002AA188);
+
+INCLUDE_ASM("sound/streamsys", func_002AA1B8);
+
+INCLUDE_ASM("sound/streamsys", func_002AA1E8);
+
+INCLUDE_ASM("sound/streamsys", func_002AA210);
+
+INCLUDE_ASM("sound/streamsys", func_002AA240);
+
+INCLUDE_ASM("sound/streamsys", func_002AA260);
+
+INCLUDE_ASM("sound/streamsys", func_002AA2B0);
+
+INCLUDE_ASM("sound/streamsys", func_002AA2E8);
+
+INCLUDE_ASM("sound/streamsys", func_002AA320);
+
+INCLUDE_ASM("sound/streamsys", func_002AA398);
+
+INCLUDE_ASM("sound/streamsys", func_002AA408);
+
+INCLUDE_ASM("sound/streamsys", func_002AA428);
+
+INCLUDE_ASM("sound/streamsys", func_002AA448);
+
 INCLUDE_ASM("sound/streamsys", cStreamSys_cStreamSys);
 
 INCLUDE_ASM("sound/streamsys", func_002AA648);

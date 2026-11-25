@@ -1204,6 +1204,59 @@ defaultHUD__18cBEOptionInterface = 0x0014F600; //type:func
 defaultGame__18cBEOptionInterface = 0x0014F4F8; //type:func
 defaultSound__18cBEOptionInterface = 0x0014F458; //type:func
 
+_$_13cAirPredictor = 0x00113170; //type:func
+Pause__8tNISListb = 0x002766B0; //type:func
+SkipForward__8tNISListib = 0x002766D0; //type:func
+Reset__8tNISListb = 0x00276868; //type:func
+GetScriptCategory__8tNISListi = 0x00276998; //type:func
+GetVideoCategory__8tNISListi = 0x00276A08; //type:func
+GetScriptIndex__8tNISListi = 0x00276A78; //type:func
+GetScriptPlayer__8tNISListi = 0x00276B08; //type:func
+GetState__8tNISList = 0x00276B98; //type:func
+GetPlayState__8tNISList = 0x00276BD8; //type:func
+GetLength__8tNISList = 0x00276CA8; //type:func
+Update__8tNISList = 0x00276CC8; //type:func
+DoSkip__8tNISList = 0x00276F48; //type:func
+IsSkipAllowed__8tNISList = 0x00277060; //type:func
+DetachScript__15cBXScriptEnginei = 0x00282178; //type:func
+RequestAnimationScript__15cBXScriptEngineiPv = 0x002821A0; //type:func
+PlayScript__15cBXScriptEngineibT2 = 0x002822A0; //type:func
+StopScript__15cBXScriptEnginei = 0x00282338; //type:func
+UnAttach__13cBankInstance = 0x0028B7E0; //type:func
+IsBankLoaded__13cBankInstancePc = 0x0028B830; //type:func
+OnBeginAsyncLoad__13cBankInstance = 0x0028B878; //type:func
+fadeOutAndExpireAll__14cAnimSequencerf = 0x003146D0; //type:func
+removeAllEndTriggers__14cAnimSequenceri = 0x00314718; //type:func
+_$_16cRiderSphereTree = 0x00329938; //type:func
+__as__16cRiderSphereTreeRC16cRiderSphereTree = 0x00329970; //type:func
+Init__16cRiderSphereTreef = 0x00329998; //type:func
+
+updateCurrentlyPlaying__19cFEStateRequestLine = 0x00197E70; //type:func
+getSongTitle__19cFEStateRequestLinei = 0x00198A88; //type:func
+setPreloadState__5cGamei = 0x00231278; //type:func
+asyncPause__12cMoviePlayer = 0x002539E0; //type:func
+asyncResume__12cMoviePlayer = 0x00253A40; //type:func
+CalculateBaseTransform__16cScriptObjCameraP19cScriptEntityCamera = 0x0027D970; //type:func
+GetRequestHandleFromPlayer__15cBXScriptEngineP17cScriptPlayerMain = 0x00282BE0; //type:func
+geteverything__12cOverlapListRC9tBoundBox = 0x00332DB8; //type:func
+SHAPE_isclut__FPC5SHAPE = 0x003B4708; //type:func
+SNDSTRM_setazimuth = 0x003B7F60; //type:func
+strncmp = 0x00416B18; //type:func
+
+showBuyPopup__19cFEStateRequestLinei = 0x00198988; //type:func
+
+getTransitionMan__5cGamei = 0x00230698; //type:func
+RemoveFromHead__8tNISListi = 0x00277598; //type:func
+DoPause__8tNISListbT1 = 0x00277C08; //type:func
+EndTransition__14cTransitionMan = 0x002E4578; //type:func
+SNDbankadd = 0x003B6098; //type:func
+
+WaitOnPendingNextScript__8tNISList = 0x002776E0; //type:func
+CheckOnLoading__8tNISList = 0x00277778; //type:func
+PlayNextScriptOnAvailable__8tNISList = 0x00277800; //type:func
+PlayNextScript__8tNISList = 0x00277838; //type:func
+DoTransitionToNext__8tNISList = 0x00277980; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

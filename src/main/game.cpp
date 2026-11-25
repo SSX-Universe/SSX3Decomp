@@ -45,7 +45,7 @@ INCLUDE_ASM("main/game", func_002305C8);
 
 INCLUDE_ASM("main/game", func_00230640);
 
-INCLUDE_ASM("main/game", func_00230698);
+INCLUDE_ASM("main/game", getTransitionMan__5cGamei);
 
 INCLUDE_ASM("main/game", func_002306A8);
 
@@ -73,7 +73,7 @@ void cGame::setState(int state, int startupFlag, bool update)
 }
 #endif
 
-INCLUDE_ASM("main/game", func_00231278);
+INCLUDE_ASM("main/game", setPreloadState__5cGamei);
 
 INCLUDE_ASM("main/game", func_00231280);
 
