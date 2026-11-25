@@ -43,6 +43,45 @@ INCLUDE_ASM("ui/uistatestack", cUIStateStack_pushSpecial);
 INCLUDE_ASM("ui/uistatestack", func_0039F400);
 
 INCLUDE_ASM("ui/uistatestack", pushCheck__13cUIStateStackP8cUIState);
+#ifdef SKIP_ASM
+// 98%: one mode compare is unsigned here and signed in retail. See docs/problematic_functions.md.
+// Pushes a state. Popups on top are closed (mode 7) first; if the state under them can be covered it is
+// suspended (mode 6) and the new state starts in mode 1 disabled, otherwise in mode 2 enabled.
+void cUIStateStack::pushCheck(cUIState* state)
+{
+    bool covered = false;
+    bool hadPopups = false;
+    cUIState* top = static_cast<cUIState*>(mStack.first());
+    if (top != 0) {
+        if (top->isPopup()) {
+            do {
+                if (top->getMode() < 6) {
+                    top->setMode(7);
+                    top->setPendingDelete(true);
+                }
+                top->setPushCheck(true);
+                top = static_cast<cUIState*>(top->next());
+                hadPopups = true;
+            } while (top->isPopup());
+        }
+        if (hadPopups || top->isEnabled()) {
+            if (!top->isExplicit() && top->getMode() < 6) {
+                covered = true;
+                top->setMode(6);
+                top->setPendingDelete(true);
+            }
+        }
+    }
+    if (covered) {
+        state->setMode(1);
+        state->setEnabled(false);
+    } else {
+        state->setMode(2);
+        state->setEnabled(true);
+    }
+    mStack.addToFront(state);
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", func_0039F600);
 

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,383 | 9.16% |
-| Partial | 43 | 0.28% |
-| Not started | 13,666 | 90.55% |
+| Matching | 1,384 | 9.17% |
+| Partial | 44 | 0.29% |
+| Not started | 13,664 | 90.54% |
 | **Total** | **15,092** | |
 
-Code matched: 92,920 of 3,321,060 bytes (2.80%).
+Code matched: 93,200 of 3,321,060 bytes (2.81%).
 
 ## Per-file summary
 
@@ -55,13 +55,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/modifierblock` | 8 | 0 | 20 | 28 |
 | `replay/frame` | 8 | 0 | 20 | 28 |
 | `ui/uithing` | 7 | 1 | 10 | 18 |
+| `world/worldcache` | 8 | 0 | 31 | 39 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
 | `main/sectionman` | 7 | 0 | 24 | 31 |
 | `path/pathsys` | 7 | 0 | 24 | 31 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `scripter/scriptobj` | 7 | 0 | 1 | 8 |
 | `sound/bankmanager` | 7 | 0 | 22 | 29 |
-| `world/worldcache` | 7 | 0 | 32 | 39 |
 | `ai/rider` | 6 | 0 | 108 | 114 |
 | `fe/ovstatepause` | 6 | 0 | 2 | 8 |
 | `main/game` | 6 | 0 | 31 | 37 |
@@ -79,6 +79,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `luno/lunotable` | 4 | 1 | 20 | 25 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `scripter/scriptdbobject` | 5 | 0 | 10 | 15 |
+| `ui/uistatestack` | 3 | 2 | 10 | 15 |
 | `world/streamman` | 5 | 0 | 6 | 11 |
 | `world/world` | 5 | 0 | 14 | 19 |
 | `be/beintoption` | 4 | 0 | 12 | 16 |
@@ -97,7 +98,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmonitor` | 4 | 0 | 15 | 19 |
 | `sound/icepick/worldtriggermanager` | 4 | 0 | 34 | 38 |
 | `ui/uianimation` | 4 | 0 | 8 | 12 |
-| `ui/uistatestack` | 3 | 1 | 11 | 15 |
 | `worldpainter/worldpainterquery` | 4 | 0 | 107 | 111 |
 | `ai/airpredictor` | 3 | 0 | 3 | 6 |
 | `bx/bigfile` | 3 | 0 | 2 | 5 |
@@ -7456,12 +7456,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uistatestack`
 
-3 matching, 1 partial, 11 not started (15 total)
+3 matching, 2 partial, 10 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIStateStack::pushExplicit(cUIState *)` | Matching | 100.00% | 88 |
 | `cUIStateStack::purgeNormalStates` | Matching | 100.00% | 136 |
+| `cUIStateStack::pushCheck(cUIState *)` | Partial | 98.00% | 320 |
 | `cUIStateStack::findState(unsigned int)` | Matching | 97.73% | 176 |
 | `cUIStateStack::pop(int)` | Partial | 85.00% | 112 |
 
@@ -7885,13 +7886,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldcache`
 
-7 matching, 0 partial, 32 not started (39 total)
+8 matching, 0 partial, 31 not started (39 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldCacheTable::~cWorldCacheTable(void)` | Matching | 100.00% | 80 |
 | `cWorldCache::reset` | Matching | 100.00% | 48 |
 | `cWorldCache::update` | Matching | 100.00% | 56 |
+| `cWorldCache::resetPageMap` | Matching | 98.43% | 280 |
 | `cWorldCache::purge` | Matching | 98.39% | 248 |
 | `cWorldCache::initPageMap` | Matching | 96.15% | 104 |
 | `cWorldCache::~cWorldCache(void)` | Matching | 95.83% | 96 |

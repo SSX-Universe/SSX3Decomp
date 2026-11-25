@@ -12,6 +12,7 @@ public:
     cUIState* pop(int count);
     void purgeNormalStates();
     cUIState* findState(unsigned int hashName);
+    void pushCheck(cUIState* state);
     void pushExplicit(cUIState* state);
 
     /* 0x00 */ cList mStack;

@@ -23,6 +23,11 @@ public:
     void setEnabled(bool enabled) { mEnabled = enabled; }
     void setExplicit(bool isExplicit) { mExplicit = isExplicit; }
     void setMode(unsigned char mode) { mMode = mode; }
+    unsigned char getMode() const { return mMode; }
+    bool isPopup() const { return mIsPopup; }
+    bool isEnabled() const { return mEnabled; }
+    bool isExplicit() const { return mExplicit; }
+    void setPushCheck(bool pushCheck) { mPushCheck = pushCheck; }
     void setPendingDelete(bool pendingDelete) { mPendingDelete = pendingDelete; }
 
     virtual ~cUIState();
@@ -60,6 +65,8 @@ public:
     /* 0x1C */ unsigned int mExplicit : 1;
     /* 0x1C */ unsigned int mPendingDelete : 1;
     /* 0x1C */ unsigned int mMode : 6;
+    /* 0x1C */ unsigned int mPushCheck : 1;
+    /* 0x1C */ unsigned int mPopFloor : 1;
     /* 0x20 */ cUIState* mpParentState;
     /* 0x24 */ cList mScreens;
     /* 0x40 */ cUIScreen* mpScreen;

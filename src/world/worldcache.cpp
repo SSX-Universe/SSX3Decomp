@@ -141,6 +141,35 @@ INCLUDE_RODATA("world/worldcache", D_00494E50);
 INCLUDE_RODATA("world/worldcache", D_00494E60);
 
 INCLUDE_ASM("world/worldcache", resetPageMap__11cWorldCache);
+#ifdef SKIP_ASM
+// Purges every page (cancelling those still loading) and empties the page map.
+void cWorldCache::resetPageMap()
+{
+    for (unsigned int i = 0; i < m_uiNumHullPage; i++) {
+        switch (m_HullPages[i].m_State) {
+        case kHullPage_Empty:
+        case kHullPage_Queued:
+            break;
+        case kHullPage_Loading:
+            m_StreamMan.cancelStreamRequest(i);
+            m_HullPages[i].m_State = kHullPage_InActive;
+            purgePage(i);
+            break;
+        case kHullPage_Active:
+        case kHullPage_InActive:
+            m_HullPages[i].m_State = kHullPage_InActive;
+            purgePage(i);
+            break;
+        }
+        m_HullPages[i].m_State = kHullPage_Empty;
+        m_HullPages[i].mp_Page = 0;
+        m_HullPages[i].m_bLock = false;
+        m_HullPages[i].m_iTouchTick = 0;
+        m_HullPages[i].m_iRenderTick = 0;
+        m_HullPages[i].m_fPriority = 0.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", func_003A8448);
 
