@@ -1,5 +1,6 @@
 #include "common.h"
 #include "visualfx/aivisualeffectsman.h"
+#include "visualfx/avalanche.h"
 #include "bx/memman.h"
 
 INCLUDE_ASM("visualfx/aivisualeffectsman", __19cAIVisualEffectsMan);
@@ -25,6 +26,12 @@ cAIVisualEffectsMan* cAIVisualEffectsMan::construct()
 #endif
 
 INCLUDE_ASM("visualfx/aivisualeffectsman", __22cPS2AIVisualEffectsMan);
+#ifdef SKIP_ASM
+cPS2AIVisualEffectsMan::cPS2AIVisualEffectsMan()
+{
+    m_Avalanche = new ("Avalanche", 0, 0) cAvalanche;
+}
+#endif
 
 INCLUDE_ASM("visualfx/aivisualeffectsman", func_002F0438);
 
