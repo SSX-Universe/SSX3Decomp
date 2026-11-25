@@ -33,6 +33,7 @@ public:
 
     void setScale(float lengthScale, float widthScale);
     bool isPartEnabled(int partID, int lod) const;
+    void addTextureFile(const void* pFile);
 
     /* 0x000 */ char Unknown000[0xC];
     /* 0x00C */ tModelPartRef* ModelRefs;
@@ -42,7 +43,10 @@ public:
     /* 0x01C */ int* PartModelOffset;
     /* 0x020 */ char Unknown020[0xC];
     /* 0x02C */ tPose* SkelPoses;
-    /* 0x030 */ char Unknown030[0x110];
+    /* 0x030 */ char Unknown030[0x30];
+    /* 0x060 */ int NumTextureFiles; // PSP 0x6C0
+    /* 0x064 */ const void* TextureFiles[1]; // the PS2 length isn't known
+    /* 0x068 */ char Unknown068[0xD8];
     /* 0x140 */ t4Vector ScaleVect;
 };
 
