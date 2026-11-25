@@ -40,6 +40,14 @@ void cReplayFramePtr::readRewind()
 #endif
 
 INCLUDE_ASM("replay/frameptr", writeRewind__15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Restarts writing at the beginning of the block.
+void cReplayFramePtr::writeRewind()
+{
+    WriteData = Block;
+    Size = 0;
+}
+#endif
 
 INCLUDE_ASM("replay/frameptr", write__15cReplayFramePtrPCci);
 
