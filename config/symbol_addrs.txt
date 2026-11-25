@@ -1287,6 +1287,7 @@ getEngine__8cUIThing = 0x0039FF50; //type:func
 setupLocationInfo__15cUITemplate_MAP = 0x00207430; //type:func
 
 render__8cFlagSet = 0x0034B9B0; //type:func
+purge__5cFont = 0x003919E8; //type:func
 
 // Spreadsheet Auto Generation
 

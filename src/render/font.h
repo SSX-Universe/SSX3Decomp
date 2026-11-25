@@ -23,6 +23,8 @@ struct tGlyph {
 // A bitmap font. Size 0x90; layout from the PSP debug info, matching the PS2 code.
 class cFont {
 public:
+    ~cFont();
+    void purge();
     // Width of str drawn at the given scale; fills rect with its bounds if rect isn't null.
     float textExtent(float scaleX, float scaleY, const char* str, tRect* rect, bool shadow) const;
     float textExtent(const char* str, tRect* rect, bool shadow) const
