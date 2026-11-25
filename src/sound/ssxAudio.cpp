@@ -78,6 +78,12 @@ INCLUDE_ASM("sound/ssxAudio", func_002876D0);
 INCLUDE_ASM("sound/ssxAudio", SetCurrVolume__9cSSXAudio14eVolumeControlf);
 
 INCLUDE_ASM("sound/ssxAudio", GetCurrSetVolume__9cSSXAudio14eVolumeControl);
+#ifdef SKIP_ASM
+float cSSXAudio::GetCurrSetVolume(eVolumeControl control)
+{
+    return mVolumeControl[control].mSetVolume;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", func_00287930);
 
