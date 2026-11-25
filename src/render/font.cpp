@@ -46,6 +46,26 @@ INCLUDE_ASM("render/font", func_00392AD0);
 INCLUDE_ASM("render/font", func_00392B40);
 
 INCLUDE_ASM("render/font", charAdvance__C5cFontc);
+#ifdef SKIP_ASM
+float cFont::charAdvance(char ch) const
+{
+    const tGlyph* glyph = findChar(ch);
+    if (glyph != 0) {
+        return glyph->advance;
+    }
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("render/font", charAdvance__C5cFontUs);
+#ifdef SKIP_ASM
+float cFont::charAdvance(unsigned short ch) const
+{
+    const tGlyph* glyph = findChar(ch);
+    if (glyph != 0) {
+        return glyph->advance;
+    }
+    return 0.0f;
+}
+#endif
 

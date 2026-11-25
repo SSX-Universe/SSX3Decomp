@@ -32,6 +32,33 @@ public:
         return textExtent(Scale.x, Scale.y, str, rect, shadow);
     }
     float getMaxCharHeight() const { return MaxCharHeight * BaseScale.y; }
+    float charAdvance(char ch) const;
+    float charAdvance(unsigned short ch) const;
+    // Codes up to LastLinearCode index Glyphs directly; the rest are sorted and binary searched.
+    const tGlyph* findChar(int code) const
+    {
+        if (code < FirstCode) {
+            return 0;
+        }
+        if (code <= LastLinearCode) {
+            return Glyphs + code - FirstCode;
+        }
+        int low = LastLinearCode - FirstCode;
+        int high = NumGlyphs;
+        do {
+            int mid = (low + high) >> 1;
+            const tGlyph* glyph = &Glyphs[mid];
+            if (code == glyph->code) {
+                return glyph;
+            }
+            if (code < glyph->code) {
+                high = mid;
+            } else {
+                low = mid + 1;
+            }
+        } while (low < high);
+        return MissingGlyph;
+    }
     void setScale(const t2Vector& scale)
     {
         Scale.x = BaseScale.x * scale.x;

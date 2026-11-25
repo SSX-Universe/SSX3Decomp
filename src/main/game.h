@@ -5,6 +5,7 @@
 
 class cAI;
 class cBXNash;
+class cCutSceneTransitionMan;
 class cCamera;
 class cInstanceMan;
 
@@ -78,7 +79,8 @@ public:
     /* 0x20 */ cBXNash* BXNash;
     /* 0x24 */ char Unknown24[0x38];
     /* 0x5C */ cTransitionMan* TransitionMan[2]; // one per player
-    /* 0x64 */ char Unknown64[0x14];
+    /* 0x64 */ cCutSceneTransitionMan* CutSceneTransitionMan;
+    /* 0x68 */ char Unknown68[0x10];
     /* 0x78 */ cSectionMan* SectionMan; // PSP 0x7C
     /* 0x7C */ char Unknown7C[0x8];
     /* 0x84 */ cGameViewMan* ViewMan;

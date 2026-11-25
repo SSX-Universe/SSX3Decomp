@@ -20,6 +20,8 @@ public:
     void FindTVParameters();
     void Pause(bool pause);
     void EndCutScene(float time);
+    void ForceToRegularMode();
+    void ForceToCutSceneMode();
 
     /* 0x10 */ eCurrentState mCurrentState;
     /* 0x14 */ float mfCurrentTime;

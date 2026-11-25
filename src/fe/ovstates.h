@@ -2,13 +2,28 @@
 #define FE_OVSTATES_H
 
 #include "common.h"
+#include "ui/uistate.h"
 
 class cUIThing;
 
-// An overlay (in-game menu) state. Only the methods used by decompiled code are declared.
-class cOVState {
+// Manages the overlay states. Its unit isn't split yet; only what decompiled code uses is declared.
+class cOVStateManager {
+public:
+    static void removePDATemplate();
+};
+
+// An overlay (in-game menu) state. Members from the PSP build (bools are 4 bytes on the PS2). Only what
+// decompiled code uses is declared.
+class cOVState : public cUIState {
 public:
     void onWidgetEvent(cUIThing* widget, unsigned int event);
+    void onCreateScreen();
+    void onDestroyScreen();
+
+    /* 0x48 */ bool mDoneTransition;
+    /* 0x4C */ bool mAllowPauseMenu;
+    /* 0x50 */ bool mRestoreCutSceneMode;
+    /* 0x54 */ bool mRemovePDA;
 };
 
 #endif /* FE_OVSTATES_H */

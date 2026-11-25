@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ui/uithing.h"
+#include "ui/uimenu.h"
 
 class cUIGroup;
 class cUIInput;
@@ -59,6 +60,10 @@ public:
     /* 0x1C */ unsigned int mExplicit : 1;
     /* 0x1C */ unsigned int mPendingDelete : 1;
     /* 0x1C */ unsigned int mMode : 6;
+    /* 0x20 */ cUIState* mpParentState;
+    /* 0x24 */ cList mScreens;
+    /* 0x40 */ cUIScreen* mpScreen;
+    /* 0x44 */ char mUserNum;
 };
 
 #endif /* UI_UISTATE_H */

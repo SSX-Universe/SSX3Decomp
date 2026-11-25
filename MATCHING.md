@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,370 | 9.08% |
+| Matching | 1,375 | 9.11% |
 | Partial | 42 | 0.28% |
-| Not started | 13,680 | 90.64% |
+| Not started | 13,675 | 90.61% |
 | **Total** | **15,092** | |
 
-Code matched: 90,152 of 3,321,060 bytes (2.71%).
+Code matched: 91,048 of 3,321,060 bytes (2.74%).
 
 ## Per-file summary
 
@@ -105,7 +105,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/tags` | 3 | 0 | 37 | 40 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `fe/festatetitle` | 3 | 0 | 4 | 7 |
+| `fe/ovstates` | 3 | 0 | 3 | 6 |
 | `network/commchannel` | 3 | 0 | 0 | 3 |
+| `render/font` | 3 | 0 | 18 | 21 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `replay/playbackman` | 3 | 0 | 17 | 20 |
 | `sound/streamsys` | 3 | 0 | 21 | 24 |
@@ -497,6 +499,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rideranim` | 1 | 0 | 33 | 34 |
 | `ai/riderhandler` | 1 | 0 | 3 | 4 |
 | `animation/gameanimmap` | 1 | 0 | 0 | 1 |
+| `animation/mdfarchive` | 1 | 0 | 5 | 6 |
 | `be/beintecon` | 0 | 1 | 15 | 16 |
 | `bx/bx` | 1 | 0 | 1 | 2 |
 | `camera/cameraalgolist` | 1 | 0 | 0 | 1 |
@@ -509,7 +512,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatemap` | 1 | 0 | 5 | 6 |
 | `fe/ovstatemission` | 1 | 0 | 3 | 4 |
 | `fe/ovstateprofile` | 1 | 0 | 10 | 11 |
-| `fe/ovstates` | 1 | 0 | 5 | 6 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/padcache` | 1 | 0 | 4 | 5 |
 | `luno/lunovm` | 1 | 0 | 5 | 6 |
@@ -527,7 +529,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `path/basepath` | 1 | 0 | 2 | 3 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
-| `render/font` | 1 | 0 | 20 | 21 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
 | `scripter/scriptentitycam` | 1 | 0 | 2 | 3 |
@@ -5381,7 +5382,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/mdfarchive`
 
-0 matching, 0 partial, 6 not started (6 total)
+1 matching, 0 partial, 5 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMdfArchive::getModelPartByIndex(int) const` | Matching | 100.00% | 176 |
 
 ### `animation/rideranimbase`
 
@@ -6076,10 +6081,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstates`
 
-1 matching, 0 partial, 5 not started (6 total)
+3 matching, 0 partial, 3 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cOVState::onCreateScreen` | Matching | 99.75% | 176 |
+| `cOVState::onDestroyScreen` | Matching | 97.48% | 176 |
 | `cOVState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 94.39% | 72 |
 
 ### `fe/ovstatetrophy`
@@ -6761,10 +6768,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/font`
 
-1 matching, 0 partial, 20 not started (21 total)
+3 matching, 0 partial, 18 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFont::charAdvance(char) const` | Matching | 97.83% | 184 |
+| `cFont::charAdvance(unsigned short) const` | Matching | 97.83% | 184 |
 | `cFont::~cFont(void)` | Matching | 94.44% | 72 |
 
 ### `render/graphicsman`
