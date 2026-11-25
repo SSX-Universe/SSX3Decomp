@@ -6,13 +6,23 @@
 class cInSeq;
 class cInSeqComm;
 class cScriptPlayerEntity;
-struct tInSeqScriptHeader;
+
+// The start of raw script data (names from the PSP build). Size 0x10.
+struct tInSeqScriptHeader {
+    /* 0x0 */ unsigned char isSmallEndian;
+    /* 0x1 */ unsigned char numEntities;
+    /* 0x2 */ unsigned short headerSize;
+    /* 0x4 */ unsigned int projectID;
+    /* 0x8 */ unsigned int size;
+    /* 0xC */ char nextSectionStart;
+    /* 0xD */ char dummyPad[3];
+};
 
 // Plays one in-game sequence script. Names and offsets from the PSP build up to mNumSteps (the PS2
 // bools after it are 4 bytes, so later members aren't placed yet).
 class cScriptPlayerMain {
 public:
-    // The header inside raw script data, or null if the data's version is below 13.
+    // The script's own header inside raw script data, or null if the sequence header is shorter than 13 bytes.
     static const char* GetHeader(const char* pData);
     void Pause();
     void Resume();

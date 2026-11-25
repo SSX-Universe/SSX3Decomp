@@ -258,6 +258,16 @@ INCLUDE_ASM("inseq/inseq", func_00274C10);
 INCLUDE_ASM("inseq/inseq", func_00274C20);
 
 INCLUDE_ASM("inseq/inseq", GetHeader__17cScriptPlayerMainPCc);
+#ifdef SKIP_ASM
+const char* cScriptPlayerMain::GetHeader(const char* pData)
+{
+    const tInSeqScriptHeader* header = reinterpret_cast<const tInSeqScriptHeader*>(pData);
+    if (header->headerSize >= 13) {
+        return &header->nextSectionStart;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00274C58);
 
