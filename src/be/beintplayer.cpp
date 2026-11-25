@@ -231,6 +231,12 @@ int cBENewPlayerInterface::getPlayerCharID(int player) const
 INCLUDE_ASM("be/beintplayer", func_001474A8);
 
 INCLUDE_ASM("be/beintplayer", getPlayerCheatCharID__C21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+int cBENewPlayerInterface::getPlayerCheatCharID(int player) const
+{
+    return cBELibrary::playerDB[player].cCheatCharacterID;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_001474E8);
 
