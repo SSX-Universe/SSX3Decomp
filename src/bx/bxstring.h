@@ -4,6 +4,14 @@
 #include "common.h"
 #include <stdarg.h>
 
+// The header kept in front of a string's characters. NumRefs below 0 marks a string that must not be shared.
+// Names from the PSP build.
+struct tStringData {
+    /* 0x0 */ int NumRefs;
+    /* 0x4 */ int DataLength;
+    /* 0x8 */ int AllocLength;
+};
+
 // Heap-allocated string class. Size 0x4. Only the parts used by decompiled code are declared so far.
 // Strings are reference counted: the count lives in a header in front of Str (Str[-12]), and an empty
 // string points at EmptyString.
@@ -23,6 +31,8 @@ public:
     void vprintf(const char* format, va_list args);
 
     operator const char*() const { return Str; }
+    void init() { Str = (char*)EmptyString; }
+    tStringData* getData() const { return (tStringData*)Str - 1; }
 
     /* 0x0 */ char* Str;
 
