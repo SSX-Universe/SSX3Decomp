@@ -1,4 +1,6 @@
 #include "common.h"
+#include "ai/ridermetrix.h"
+#include "be/beintscore.h"
 #include "ai/ai.h"
 #include "ai/rider.h"
 #include "be/be.h"
@@ -157,6 +159,16 @@ INCLUDE_ASM("ai/ai", func_0012B060);
 INCLUDE_ASM("ai/ai", func_0012B090);
 
 INCLUDE_ASM("ai/ai", resetRidersStatTotals__3cAI);
+#ifdef SKIP_ASM
+// Hands each rider's totals to the score interface, then clears them.
+void cAI::resetRidersStatTotals()
+{
+    for (int i = 0; i < NumberOfRidersAllocated; i++) {
+        cBEScoreInterface::processRiderStats(i, &Riders[i]->RiderMetrix->Totals);
+        Riders[i]->RiderMetrix->resetTotals();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_0012B200);
 

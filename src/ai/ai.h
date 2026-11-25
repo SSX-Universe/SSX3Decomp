@@ -41,6 +41,7 @@ public:
     void purgeMissionRiders();
     void loadRiders();
     void updateOverlapList();
+    void resetRidersStatTotals();
     void setPodiumActorList(eBECharacters* list);
 
     /* 0x00 */ tAIState CurrentAIState; // cAIState base

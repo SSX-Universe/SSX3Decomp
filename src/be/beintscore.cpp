@@ -19,7 +19,7 @@ void func_001549E0() {}
 
 INCLUDE_ASM("be/beintscore", discard__17cBEScoreInterface);
 
-INCLUDE_ASM("be/beintscore", processRiderStats__17cBEScoreInterfaceiPC10tRiderStats);
+INCLUDE_ASM("be/beintscore", processRiderStats__17cBEScoreInterfaceiPC11tRiderStats);
 
 INCLUDE_ASM("be/beintscore", func_00154AB8);
 

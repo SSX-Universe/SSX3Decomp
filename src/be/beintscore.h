@@ -4,6 +4,7 @@
 #include "common.h"
 
 class cReplayFramePtr;
+struct tRiderStats;
 
 // The back end's view of the current score. Virtual order from the retail vtable (D_0045ACA8).
 // Only what decompiled code uses is declared.
@@ -12,6 +13,7 @@ public:
     cBEScoreInterface();
     virtual ~cBEScoreInterface();
     virtual void discard();
+    static void processRiderStats(int iRider, const tRiderStats* riderStat);
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
     int getCurrentHighlightLevel(int highlight);

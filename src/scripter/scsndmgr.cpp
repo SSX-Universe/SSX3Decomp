@@ -19,6 +19,16 @@ void cScriptSoundBankManager::UnlinkBank(int userID)
 #endif
 
 INCLUDE_ASM("scripter/scsndmgr", UnlinkBanksAll__23cScriptSoundBankManager);
+#ifdef SKIP_ASM
+void cScriptSoundBankManager::UnlinkBanksAll()
+{
+    for (int i = 0; i < mMaxBanks; i++) {
+        if (mpBankInfo[i].pData != 0) {
+            UnlinkBank(&mpBankInfo[i]);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scsndmgr", GetBankInfo__23cScriptSoundBankManageri);
 #ifdef SKIP_ASM

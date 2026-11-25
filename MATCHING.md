@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,298 | 8.60% |
+| Matching | 1,301 | 8.62% |
 | Partial | 40 | 0.27% |
-| Not started | 13,754 | 91.13% |
+| Not started | 13,751 | 91.11% |
 | **Total** | **15,092** | |
 
-Code matched: 83,096 of 3,321,060 bytes (2.50%).
+Code matched: 83,472 of 3,321,060 bytes (2.51%).
 
 ## Per-file summary
 
@@ -37,17 +37,17 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 14 | 0 | 5 | 19 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
+| `ui/uidef` | 11 | 0 | 3 | 14 |
 | `animation/animsequencer` | 10 | 0 | 28 | 38 |
 | `be/beintmission` | 9 | 1 | 42 | 52 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `camera/trigger/cameratriggerman` | 10 | 0 | 10 | 20 |
 | `fe/fefullkeyboard` | 10 | 0 | 38 | 48 |
-| `ui/uidef` | 10 | 0 | 4 | 14 |
+| `ai/ai` | 9 | 0 | 51 | 60 |
 | `fe/fememcard` | 8 | 1 | 57 | 66 |
 | `fe/fepopup` | 7 | 2 | 73 | 82 |
 | `ui/uitext` | 9 | 0 | 6 | 15 |
 | `world/chunkresolve` | 9 | 0 | 16 | 25 |
-| `ai/ai` | 8 | 0 | 52 | 60 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
 | `replay/replay` | 7 | 1 | 47 | 55 |
 | `world/worldview` | 7 | 1 | 18 | 26 |
@@ -83,6 +83,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feasyncfile` | 4 | 0 | 10 | 14 |
 | `object/splinemodifier` | 4 | 0 | 25 | 29 |
 | `scripter/bxscriptengine` | 4 | 0 | 36 | 40 |
+| `scripter/scsndmgr` | 4 | 0 | 4 | 8 |
 | `sound/bankmonitor` | 4 | 0 | 15 | 19 |
 | `sound/icepick/worldtriggermanager` | 4 | 0 | 34 | 38 |
 | `ui/uianimation` | 4 | 0 | 8 | 12 |
@@ -101,7 +102,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/modifierblock` | 3 | 0 | 25 | 28 |
 | `object/objnode` | 3 | 0 | 18 | 21 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
-| `scripter/scsndmgr` | 3 | 0 | 5 | 8 |
 | `sound/streamsys` | 3 | 0 | 21 | 24 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
 | `ui/uiscreen` | 3 | 0 | 29 | 32 |
@@ -5172,7 +5172,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-8 matching, 0 partial, 52 not started (60 total)
+9 matching, 0 partial, 51 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5180,6 +5180,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::reinitMissionRiders` | Matching | 100.00% | 48 |
 | `func_0012A558()` | Matching | 100.00% | 8 |
 | `cAI::initAIActors(int)` | Matching | 99.55% | 88 |
+| `cAI::resetRidersStatTotals` | Matching | 96.88% | 128 |
 | `cAI::loadRiders` | Matching | 96.43% | 112 |
 | `cAI::updateOverlapList` | Matching | 96.15% | 104 |
 | `cAI::restart(tAIState)` | Matching | 95.83% | 96 |
@@ -7011,11 +7012,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scsndmgr`
 
-3 matching, 0 partial, 5 not started (8 total)
+4 matching, 0 partial, 4 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptSoundBankManager::GetEmptyBankInfo` | Matching | 100.00% | 56 |
+| `cScriptSoundBankManager::UnlinkBanksAll` | Matching | 96.88% | 128 |
 | `cScriptSoundBankManager::UnlinkBank(int)` | Matching | 94.44% | 72 |
 | `cScriptSoundBankManager::GetBankInfo(int)` | Matching | 94.44% | 72 |
 
@@ -7264,13 +7266,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uidef`
 
-10 matching, 0 partial, 4 not started (14 total)
+11 matching, 0 partial, 3 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cListNode::removeFromList` | Matching | 100.00% | 72 |
 | `cListNode::traverseFlat(cListOperator *)` | Matching | 100.00% | 48 |
 | `cListNode::traverseRecurse(cListOperator *)` | Matching | 100.00% | 48 |
+| `cList::getByIndex(int)` | Matching | 100.00% | 120 |
 | `cList::clear` | Matching | 100.00% | 24 |
 | `cList::destroyList` | Matching | 96.67% | 120 |
 | `cList::size` | Matching | 92.86% | 56 |

@@ -71,6 +71,27 @@ cListNode* cList::first()
 INCLUDE_ASM("ui/uidef", func_00397858);
 
 INCLUDE_ASM("ui/uidef", getByIndex__5cListi);
+#ifdef SKIP_ASM
+// The node at a position in the list, or 0 if the list is shorter.
+cListNode* cList::getByIndex(int index)
+{
+    cListNode* node = first();
+    while (index > 0) {
+        if (node == 0) {
+            return 0;
+        }
+        if (node->isSentinel()) {
+            break;
+        }
+        node = node->next();
+        index--;
+    }
+    if (node != 0 && !node->isSentinel()) {
+        return node;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", func_003978E8);
 

@@ -12,6 +12,7 @@ public:
     cListNode* first();
     void clear();
     void destroyList();
+    cListNode* getByIndex(int index);
     void addToFront(cListNode* node);
     void addToEnd(cListNode* node);
 
