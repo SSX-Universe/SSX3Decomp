@@ -43,6 +43,7 @@ public:
     void init();
     tSectionManEvent* allocEvent();
     tSectionManEvent* getNextActiveEvent(tSectionManEvent* event);
+    void freeEvent(tSectionManEvent* event);
     bool isPreLoadModeDone();
     ~cSectionMan(); // Add destructor declaration
 

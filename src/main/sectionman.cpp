@@ -113,6 +113,13 @@ tSectionManEvent* cSectionMan::allocEvent()
 #endif
 
 INCLUDE_ASM("main/sectionman", freeEvent__11cSectionManP16tSectionManEvent);
+#ifdef SKIP_ASM
+void cSectionMan::freeEvent(tSectionManEvent* event)
+{
+    event->pNext = m_pFreeEventList;
+    m_pFreeEventList = event;
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", addActiveEvent__11cSectionMan12eBESectionID);
 
