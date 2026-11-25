@@ -183,7 +183,27 @@ def cmd_submit(args):
     symbol = current_symbol(task)
     msg = f"Decompile {symbol} ({task['unit']})\n\nTask {task['id']}. " + \
           ("Matches." if matched else f"Partial: {percent:.2f}%.") + (f"\n\nAgent notes: {notes}" if notes else "")
-    git("-c", f"user.name={agent_name()}", "-c", f"user.email={agent_name()}@decomp.local", "commit", "-q", "-m", msg)
+    ident = ["-c", f"user.name={agent_name()}", "-c", f"user.email={agent_name()}@decomp.local"]
+    git(*ident, "commit", "-q", "-m", msg)
+    # Rebase onto the local main (synced from GitHub) so the reviewer can merge it cleanly. On a conflict the
+    # commit is undone and the changes are left in the worktree to resolve; then rebuild, check and submit again.
+    if git("rev-parse", "--verify", "-q", "main", check=False):
+        before = git("rev-parse", "HEAD~1")
+        r = subprocess.run(["git", *ident, "rebase", "-q", "main"], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode != 0:
+            subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, capture_output=True)
+            git("reset", "-q", "--soft", "HEAD~1")
+            sys.exit("rebase onto main conflicts (nothing was submitted). Your changes are still in the worktree:\n"
+                     "  git stash && git rebase main && git stash pop, resolve the conflict (keep both sides' header\n"
+                     "  additions), rebuild, check and submit again.\n" + (r.stdout + r.stderr)[-1500:])
+        if git("rev-parse", "HEAD~1") != before:
+            matched2, percent2, out2 = check(task, quiet=True)
+            print("after rebasing onto main: " + (out2.splitlines()[0] if out2 else "no output"))
+            if matched and not matched2:
+                git("reset", "-q", "--soft", "HEAD~1")
+                sys.exit("no longer a MATCH after rebasing onto main (nothing was submitted). Your changes are in the "
+                         "worktree on top of main: fix, check and submit again.")
+            matched, percent = matched2, percent2
     sha = git("rev-parse", "HEAD")
     # The reviewer may be on another machine: send the commit itself, as a git bundle (same SHA when fetched)
     # plus a format-patch fallback in case the reviewer lacks the base commit.
