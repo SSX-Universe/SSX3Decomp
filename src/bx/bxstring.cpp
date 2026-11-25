@@ -20,11 +20,18 @@ INCLUDE_ASM("bx/bxstring", cBXString_cBXString2);
 
 INCLUDE_ASM("bx/bxstring", func_00318350);
 
-INCLUDE_ASM("bx/bxstring", cBXString_InitFromCString);
+INCLUDE_ASM("bx/bxstring", assignCopy__9cBXStringiPCc);
 
 INCLUDE_ASM("bx/bxstring", cBXString_operatorE);
 
-INCLUDE_ASM("bx/bxstring", cBXString_cBXString4);
+INCLUDE_ASM("bx/bxstring", __as__9cBXStringPCc);
+#ifdef SKIP_ASM
+const cBXString& cBXString::operator=(const char* str)
+{
+    assignCopy(str ? strlen(str) : 0, str);
+    return *this;
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", func_00318540);
 
