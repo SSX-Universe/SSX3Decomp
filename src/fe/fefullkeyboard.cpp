@@ -38,12 +38,42 @@ INCLUDE_ASM("fe/fefullkeyboard", handleMovementUpFromLast__14cKeyboardPopupb);
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementDownToLast__14cKeyboardPopupb);
 
 INCLUDE_ASM("fe/fefullkeyboard", skipRowToTop__14cKeyboardPopup);
+#ifdef SKIP_ASM
+void cKeyboardPopup::skipRowToTop()
+{
+    int key = miCurrentKey - 56;
+    while (!allowSelection(key, 0)) {
+        key += 14;
+    }
+    miCurrentKey = key;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", skipRowToBottom__14cKeyboardPopupi);
 
 INCLUDE_ASM("fe/fefullkeyboard", moveUpRows__14cKeyboardPopup);
+#ifdef SKIP_ASM
+void cKeyboardPopup::moveUpRows()
+{
+    int key = miCurrentKey - 14;
+    while (!allowSelection(key, 0)) {
+        key -= 14;
+    }
+    miCurrentKey = key;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", moveDownRows__14cKeyboardPopup);
+#ifdef SKIP_ASM
+void cKeyboardPopup::moveDownRows()
+{
+    int key = miCurrentKey + 14;
+    while (!allowSelection(key, 0)) {
+        key += 14;
+    }
+    miCurrentKey = key;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", pressKey__14cKeyboardPopupb);
 

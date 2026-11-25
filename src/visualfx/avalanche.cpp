@@ -23,7 +23,7 @@ INCLUDE_ASM("visualfx/avalanche", init__10cAvalanche);
 
 INCLUDE_ASM("visualfx/avalanche", func_002D64D8);
 
-INCLUDE_ASM("visualfx/avalanche", tAvalancheNode_calculate);
+INCLUDE_ASM("visualfx/avalanche", calculate__14tAvalancheNodeP10tAvalanche);
 
 INCLUDE_ASM("visualfx/avalanche", tActiveAvalancheNode_calculateScale);
 
@@ -66,6 +66,14 @@ INCLUDE_ASM("visualfx/avalanche", cAvalanche_addAvalancheNode);
 INCLUDE_ASM("visualfx/avalanche", func_002D9538);
 
 INCLUDE_ASM("visualfx/avalanche", calculate__10tAvalanche);
+#ifdef SKIP_ASM
+void tAvalanche::calculate()
+{
+    for (tAvalancheNode* node = m_nodeList; node != 0; node = node->m_next) {
+        node->calculate(this);
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", func_002D96B0);
 

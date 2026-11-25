@@ -3,16 +3,27 @@
 
 #include "common.h"
 
+extern "C" {
+int SNDbankremove(int handle);
+}
+
 // One loaded sound bank. Size 0x60. Only the members used by decompiled code are declared.
 class cBankInstance {
 public:
     int IsBankLoaded(char* pFilename); // bool in the PSP build; PS2 returns the status word
+    void UnAttach();
     void Attach(char* pMainMemData, int iMainMemSize);
     void* OnAsyncMainMemAlloc(int size, int memflags);
     void AllocMem(int mainMemSize, int soundMemSize, int memflags);
 
     /* 0x00 */ int mBankStatus; // eBankStatus
-    /* 0x04 */ char Unknown04[0x1C];
+    /* 0x04 */ int mBankHandle;
+    /* 0x08 */ int mAllocLocation; // eSoundMemLocation
+    /* 0x0C */ int mSoundMemHandle;
+    /* 0x10 */ char* mpMainMemData;
+    /* 0x14 */ int mMainMemDataSize;
+    /* 0x18 */ cBankInstance* mpNext;
+    /* 0x1C */ cBankInstance* mpPrev;
     /* 0x20 */ char mBankFilename[64];
 };
 

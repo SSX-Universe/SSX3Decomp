@@ -1261,6 +1261,8 @@ fadeOutAndExpire__13cAnimSequencef = 0x00313A20; //type:func
 removeEndTrigger__13cAnimSequencei = 0x00313BA8; //type:func
 reset__12cReplayCache = 0x0026D168; //type:func
 
+SNDbankremove = 0x003B6300; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1904,7 +1906,7 @@ __17cRGBTitleMenuItemPCcP5tARGB = 0x002CFF28; //type:func
 cConsoleConfig_setTimeString = 0x002C6F78; //type:func
 USTR_vsprintf = 0x003DC450; //type:func
 cBoardTrailFX_initialize = 0x002E81E8; //type:func
-tAvalancheNode_calculate = 0x002D66A0; //type:func
+calculate__14tAvalancheNodeP10tAvalanche = 0x002D66A0; //type:func
 tActiveAvalancheNode_getFrameData = 0x002D5778; //type:func
 tActiveAvalancheNode_calculateScale = 0x002D7C00; //type:func
 tActiveAvalanche_buildArray = 0x002D7E60; //type:func

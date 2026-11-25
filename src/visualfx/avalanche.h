@@ -3,6 +3,25 @@
 
 #include "common.h"
 
+struct tAvalanche;
+
+// One node of an avalanche. Size 0x120; only what decompiled code uses is declared.
+struct tAvalancheNode {
+    void calculate(tAvalanche* avalanche);
+
+    /* 0x000 */ char Unknown000[0xF4];
+    /* 0x0F4 */ tAvalancheNode* m_next;
+};
+
+// One avalanche: a list of nodes. Only what decompiled code uses is declared.
+struct tAvalanche {
+    void calculate();
+
+    /* 0x0 */ int m_id;
+    /* 0x4 */ tAvalancheNode* m_nodeList;
+    /* 0x8 */ tAvalanche* m_next;
+};
+
 // The avalanche effect. Only what decompiled code uses is declared.
 class cAvalanche {
 public:

@@ -6,7 +6,11 @@
 // Caches forward-difference data for the AI's terrain tests. Only what decompiled code uses is declared.
 class cAIFwdDiffCache {
 public:
+    cAIFwdDiffCache();
     ~cAIFwdDiffCache();
+    void Init(int size);
+
+    /* 0x0 */ char Unknown0[0x10];
 };
 
 // The world's collision octree (nash::Nash) plus the AI's forward-difference cache. Size 0xA8.
