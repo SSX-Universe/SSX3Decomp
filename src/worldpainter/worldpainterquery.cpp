@@ -1,6 +1,8 @@
 #include "common.h"
 #include "worldpainter/worldpainterquery.h"
 #include "worldpainter/worldpainterman.h"
+#include "bx/memman.h"
+#include "worldpainter/worldpainterman.h"
 #include "worldpainter/worldpainterquery.h"
 
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002BC6F8);
@@ -246,7 +248,7 @@ INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483D90);
 
 INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483DA0);
 
-INCLUDE_ASM("worldpainter/worldpainterquery", cWorldPainterQuery_cWorldPainterQuery);
+INCLUDE_ASM("worldpainter/worldpainterquery", __18cWorldPainterQueryG23tWorldPainterRegionType);
 
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002C06C0);
 
@@ -254,7 +256,13 @@ INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0778);
 
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0A10);
 
-INCLUDE_ASM("worldpainter/worldpainterquery", cWorldPainterMan_getQuery);
+INCLUDE_ASM("worldpainter/worldpainterquery", getQuery__16cWorldPainterManRC23tWorldPainterRegionType);
+#ifdef SKIP_ASM
+cWorldPainterQuery* cWorldPainterMan::getQuery(const tWorldPainterRegionType& regionType)
+{
+    return new ("WorldPainterQuery", 0, 0) cWorldPainterQuery(regionType);
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0AA0);
 
