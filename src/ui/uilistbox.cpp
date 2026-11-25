@@ -42,6 +42,14 @@ INCLUDE_ASM("ui/uilistbox", getCurrentEntryData__C10cUIListBox);
 INCLUDE_ASM("ui/uilistbox", getEntryByData__10cUIListBoxPvPUc);
 
 INCLUDE_ASM("ui/uilistbox", setCurrentEntryByIndex__10cUIListBoxUc);
+#ifdef SKIP_ASM
+void cUIListBox::setCurrentEntryByIndex(unsigned char index)
+{
+    if (index < mNumEntries) {
+        mCurrentEntry = index;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uilistbox", func_0039A7C8);
 
