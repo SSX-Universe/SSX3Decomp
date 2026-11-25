@@ -10,6 +10,21 @@ struct tPose {
     /* 0x10 */ t4Vector Q;
 };
 
+struct tModelPartVariant;
+
+// One level of detail of a model part. Size 0x8 (the PS2 bool is 4 bytes).
+struct tModelPartData {
+    /* 0x0 */ bool IsEnabled;
+    /* 0x4 */ tModelPartVariant* Variants;
+};
+
+// One part of a model, with four levels of detail. Size 0x58; only the levels are declared.
+struct tModelPartRef {
+    /* 0x00 */ char Unknown00[0x18];
+    /* 0x18 */ tModelPartData ModelLOD[4];
+    /* 0x38 */ char Unknown38[0x20];
+};
+
 // An animated skeletal model. Same offsets as the PSP build so far. Only the members used by decompiled code
 // are declared.
 class cAnimModel {
@@ -17,8 +32,15 @@ public:
     tPose* getSkelPose() { return SkelPoses; }
 
     void setScale(float lengthScale, float widthScale);
+    bool isPartEnabled(int partID, int lod) const;
 
-    /* 0x000 */ char Unknown000[0x2C];
+    /* 0x000 */ char Unknown000[0xC];
+    /* 0x00C */ tModelPartRef* ModelRefs;
+    /* 0x010 */ char Unknown010[0x4];
+    /* 0x014 */ int MaxPartID;
+    /* 0x018 */ char Unknown018[0x4];
+    /* 0x01C */ int* PartModelOffset;
+    /* 0x020 */ char Unknown020[0xC];
     /* 0x02C */ tPose* SkelPoses;
     /* 0x030 */ char Unknown030[0x110];
     /* 0x140 */ t4Vector ScaleVect;
