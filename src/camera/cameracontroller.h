@@ -17,6 +17,7 @@ public:
     virtual void snapCurrent();
 
     cCameraAlgoList* getAlgorithmList() const { return AlgorithmList; }
+    void clearAlgorithms();
 
     /* 0x00 */ char Unknown00[0x8];
     /* 0x08 */ cCameraAlgoList* AlgorithmList;

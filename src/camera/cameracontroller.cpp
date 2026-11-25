@@ -20,6 +20,14 @@ INCLUDE_ASM("camera/cameracontroller", snap__23cManualCameraControlleri);
 INCLUDE_ASM("camera/cameracontroller", snapCurrent__23cManualCameraController);
 
 INCLUDE_ASM("camera/cameracontroller", addAlgorithm__23cManualCameraControllerP16cCameraAlgorithmb);
+#ifdef SKIP_ASM
+// Replaces whatever is running with this algorithm, fully blended in.
+void cManualCameraController::addAlgorithm(cCameraAlgorithm* algorithm, bool replace)
+{
+    clearAlgorithms();
+    AlgorithmList->insert(algorithm, 1.0f, replace);
+}
+#endif
 
 INCLUDE_ASM("camera/cameracontroller", setCurrentAlgorithmType__23cManualCameraController12eCamAlgoType);
 #ifdef SKIP_ASM
