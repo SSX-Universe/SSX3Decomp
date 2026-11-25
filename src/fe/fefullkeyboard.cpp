@@ -160,6 +160,14 @@ INCLUDE_ASM("fe/fefullkeyboard", func_001CE468);
 INCLUDE_ASM("fe/fefullkeyboard", setScale__14cKeyboardPopupP7cUIText);
 
 INCLUDE_ASM("fe/fefullkeyboard", checkAndFixConflict__14cKeyboardPopup);
+#ifdef SKIP_ASM
+void cKeyboardPopup::checkAndFixConflict()
+{
+    if (!allowSelection(miCurrentKey, 0)) {
+        kbMoveDown(false);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", allowSelection__14cKeyboardPopupiPb);
 

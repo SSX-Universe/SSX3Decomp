@@ -11,6 +11,8 @@ class cKeyboardPopup {
 public:
     void setMaxCharacters(int iMaxCharacters);
     bool allowSelection(int iKey, bool* bOtherState);
+    void kbMoveDown(bool wrap);
+    void checkAndFixConflict();
     void moveUpRows();
     void moveDownRows();
     void skipRowToTop();
