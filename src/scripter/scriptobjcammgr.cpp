@@ -21,6 +21,12 @@ void cScriptObjCameraManager::Update()
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", SetViewIndex__23cScriptObjCameraManageri);
+#ifdef SKIP_ASM
+void cScriptObjCameraManager::SetViewIndex(int viewIndex)
+{
+    mViewIndex = viewIndex;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", GetNumScriptEntities__23cScriptObjCameraManager);
 

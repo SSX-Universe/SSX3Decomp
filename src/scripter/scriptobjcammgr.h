@@ -12,6 +12,7 @@ public:
     cScriptObjCameraManager();
     virtual ~cScriptObjCameraManager();
     void Update();
+    void SetViewIndex(int viewIndex);
     void SetupCameraObject(int trackIndex, int subType);
 
     /* 0x01C */ char Unknown1C[0xDC];
