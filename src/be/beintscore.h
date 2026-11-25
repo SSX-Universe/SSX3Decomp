@@ -14,6 +14,7 @@ public:
     virtual ~cBEScoreInterface();
     virtual void discard();
     static void processRiderStats(int iRider, const tRiderStats* riderStat);
+    static void processRiderBest(int iRider, const tRiderStats* riderStat, int iEvent, int iLocation);
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
     int getCurrentHighlightLevel(int highlight);
