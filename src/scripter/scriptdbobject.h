@@ -25,6 +25,7 @@ struct tScriptEntityRecord {
 
 class cScriptDatabaseObject {
 public:
+    cScriptDatabaseObject();
     virtual ~cScriptDatabaseObject();
     virtual int AddObject(cScriptObject* pObject);
     virtual bool RemoveObject(int objID);

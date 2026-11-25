@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,392 | 9.22% |
+| Matching | 1,396 | 9.25% |
 | Partial | 47 | 0.31% |
-| Not started | 13,653 | 90.47% |
+| Not started | 13,649 | 90.44% |
 | **Total** | **15,092** | |
 
-Code matched: 93,880 of 3,321,060 bytes (2.83%).
+Code matched: 94,520 of 3,321,064 bytes (2.85%).
 
 ## Per-file summary
 
@@ -32,10 +32,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/ssxscriptengine` | 40 | 1 | 99 | 140 |
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
 | `be/beintmission` | 18 | 1 | 33 | 52 |
+| `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `ai/ridermetrix` | 17 | 0 | 48 | 65 |
 | `be/beintplayer` | 14 | 2 | 40 | 56 |
 | `be/beintnewrace` | 14 | 1 | 15 | 30 |
-| `scripter/scriptdbobject` | 13 | 2 | 0 | 15 |
 | `ui/uistate` | 14 | 0 | 5 | 19 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `scripter/bxscriptengine` | 12 | 0 | 28 | 40 |
@@ -859,7 +859,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `17CFD0`
 
-0 matching, 0 partial, 36 not started (36 total)
+0 matching, 0 partial, 32 not started (32 total)
 
 ### `181458`
 
@@ -7001,10 +7001,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptdbobject`
 
-13 matching, 2 partial, 0 not started (15 total)
+17 matching, 2 partial, 0 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cScriptDatabaseObject::AddObject(cScriptObject *)` | Matching | 100.00% | 224 |
 | `cScriptDatabaseObject::RemoveObjectAll` | Matching | 100.00% | 112 |
 | `cScriptDatabaseObject::IsObjInUseByPlayer(int, int)` | Matching | 100.00% | 184 |
 | `cScriptDatabaseObject::GetPlayerIDByEntity(cScriptEntity *)` | Matching | 100.00% | 48 |
@@ -7012,7 +7013,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptDatabaseObject::RemoveEntity(cScriptEntity *)` | Matching | 100.00% | 112 |
 | `cScriptDatabaseObject::MarkEntityAsFree(cScriptEntity *)` | Matching | 100.00% | 160 |
 | `cScriptDatabaseObject::MarkEntityAsReserved(cScriptEntity *, int)` | Matching | 100.00% | 24 |
+| `cScriptDatabaseObject::cScriptDatabaseObject(void)` | Matching | 99.68% | 136 |
 | `cScriptDatabaseObject::GetDatabaseObject` | Matching | 99.50% | 8 |
+| `cScriptDatabaseObject::~cScriptDatabaseObject(void)` | Matching | 99.45% | 80 |
+| `cScriptDatabaseObject::RemoveObject(int)` | Matching | 98.00% | 200 |
 | `cScriptDatabaseObject::MarkObjectAsReserved(int, int)` | Matching | 97.73% | 176 |
 | `cScriptDatabaseObject::MarkObjectAsUnreserved(int)` | Matching | 97.50% | 160 |
 | `cScriptDatabaseObject::MarkEntityAsUsed(cScriptEntity *, int)` | Matching | 97.50% | 160 |

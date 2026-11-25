@@ -3,6 +3,73 @@
 #include "scripter/scriptentity.h"
 #include "scripter/scriptdbobject.h"
 
+INCLUDE_ASM("scripter/scriptdbobject", __21cScriptDatabaseObject);
+#ifdef SKIP_ASM
+// The database is a singleton: the newest one registers itself.
+cScriptDatabaseObject::cScriptDatabaseObject()
+{
+    mpDatabaseObject = this;
+    for (int i = 0; i < 20; i++) {
+        mpObjectDatabase[i] = 0;
+    }
+    for (int i = 0; i < 30; i++) {
+        mEntityDatabase[i].pEntity = 0;
+        mEntityDatabase[i].objID = -1;
+        mEntityDatabase[i].playerID = -1;
+        mEntityDatabase[i].relation = keScriptEntityRelation_None;
+        mEntityDatabase[i].reservedPlayerID = -1;
+    }
+}
+#endif
+
+INCLUDE_ASM("scripter/scriptdbobject", _$_21cScriptDatabaseObject);
+#ifdef SKIP_ASM
+cScriptDatabaseObject::~cScriptDatabaseObject()
+{
+    RemoveObjectAll();
+    mpDatabaseObject = 0;
+}
+#endif
+
+INCLUDE_ASM("scripter/scriptdbobject", AddObject__21cScriptDatabaseObjectP13cScriptObject);
+#ifdef SKIP_ASM
+// Stores the object in the first free slot and files its entities under it. Returns the object's ID (20
+// when the database is full).
+int cScriptDatabaseObject::AddObject(cScriptObject* pObject)
+{
+    int objID;
+    for (objID = 0; objID < 20; objID++) {
+        if (mpObjectDatabase[objID] == 0) {
+            mpObjectDatabase[objID] = pObject;
+            break;
+        }
+    }
+    int numEntities = pObject->GetNumScriptEntities();
+    for (int i = 0; i < numEntities; i++) {
+        AddEntity(objID, pObject->GetScriptEntity(i));
+    }
+    return objID;
+}
+#endif
+
+INCLUDE_ASM("scripter/scriptdbobject", RemoveObject__21cScriptDatabaseObjecti);
+#ifdef SKIP_ASM
+// Removes the object and all of its entities.
+bool cScriptDatabaseObject::RemoveObject(int objID)
+{
+    cScriptObject* object = mpObjectDatabase[objID];
+    if (object == 0) {
+        return false;
+    }
+    int numEntities = object->GetNumScriptEntities();
+    for (int i = 0; i < numEntities; i++) {
+        RemoveEntity(object->GetScriptEntity(i));
+    }
+    mpObjectDatabase[objID] = 0;
+    return true;
+}
+#endif
+
 INCLUDE_ASM("scripter/scriptdbobject", RemoveObjectAll__21cScriptDatabaseObject);
 #ifdef SKIP_ASM
 void cScriptDatabaseObject::RemoveObjectAll()
