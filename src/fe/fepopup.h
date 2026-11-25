@@ -44,7 +44,11 @@ public:
 
 class cUIStateBuyPopup {
 public:
+    void onWidgetEvent(cUIThing* widget, unsigned int event);
     unsigned int onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event);
+
+    /* 0x00 */ char Unknown00[0x6C]; // cFEState base and mInfo
+    /* 0x6C */ bool mAccept;
 };
 
 class cScreenPopup {
