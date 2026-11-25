@@ -1,1 +1,37 @@
-//Known file in project
+#ifndef RENDER_LIGHTMAN_H
+#define RENDER_LIGHTMAN_H
+
+#include "common.h"
+#include "vector.h"
+#include "argb.h"
+
+class cLightInst;
+struct tLightRecord;
+
+// The light manager's interface. The vtable pointer is its only member on PS2; the virtual functions are in
+// retail vtable order (D_00493650 for cPS2LightMan). Parameter names are descriptive, the types are from the
+// PSP build.
+class cLightMan {
+public:
+    cLightMan();
+    virtual ~cLightMan();
+    virtual cLightInst** GetLightObj(int index);
+    virtual void Init(int numLights);
+    virtual void Purge();
+    virtual void CreateLights(tLightRecord* lights, int first, int count);
+    virtual void ResetDynamicLights();
+    virtual int GetDynamicLight();
+    virtual void SetAmbient(const tARGB& colour);
+    virtual void CreateAmbient(int index, const tARGB& colour, float intensity);
+    virtual void CreateDirectional(int index, const tARGB& colour, const t3Vector& direction, float intensity);
+    virtual void CreatePoint(int index, const tARGB& colour, const t3Vector& position, float radius, int flags);
+    virtual void CreateSpot(int index, const tARGB& colour, const t3Vector& position, const t3Vector& direction,
+                            float innerAngle, float outerAngle, int flags, float radius);
+    virtual void LoadLight(int light, int channel);
+    virtual void SetChannel(int light, int channel);
+    virtual void ClearChannel(int channel);
+
+    static cLightMan* construct();
+};
+
+#endif /* RENDER_LIGHTMAN_H */

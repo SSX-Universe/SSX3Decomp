@@ -2,17 +2,19 @@
 #define RENDER_PS2LIGHTMAN_H
 
 #include "common.h"
+#include "render/lightman.h"
 
 class cLightInst;
 
 // The PS2 light manager (the PSP build's cPSPLightMan). Only the members used by decompiled code are declared.
-class cPS2LightMan {
+class cPS2LightMan : public cLightMan {
 public:
-    cLightInst** GetLightObj(int index);
-    void Purge();
-    void Init(int numLights);
+    cPS2LightMan() {}
+    virtual cLightInst** GetLightObj(int index);
+    virtual void Purge();
+    virtual void Init(int numLights);
 
-    /* 0x00 */ char Unknown00[0x4]; // vtable pointer
+    /* 0x00 */ // vtable pointer
     /* 0x04 */ cLightInst** m_pLights;
     /* 0x08 */ int m_iStartDynLight;
     /* 0x0C */ int m_iDynLight;
