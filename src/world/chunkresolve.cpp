@@ -120,17 +120,23 @@ INCLUDE_ASM("world/chunkresolve", construct__13cChunkResolve);
 #ifdef SKIP_ASM
 cChunkResolve* cChunkResolve::construct()
 {
-    return new ("cPS2ChunkResolve", 0, 0) cPS2ChunkResolve;
+    return new ("cPS2ChunkResolve", 0, 0) cPspChunkResolve;
 }
 #endif
 
 INCLUDE_ASM("world/chunkresolve", _$_16cPspChunkResolve);
+#ifdef SKIP_ASM
+cPspChunkResolve::~cPspChunkResolve()
+{
+    purge();
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", func_003AAE40);
 
-INCLUDE_ASM("world/chunkresolve", func_003AAE60__Fv);
+INCLUDE_ASM("world/chunkresolve", purge__16cPspChunkResolve);
 #ifdef SKIP_ASM
-void func_003AAE60() {}
+void cPspChunkResolve::purge() {}
 #endif
 
 INCLUDE_RODATA("world/chunkresolve", D_00494F70);
