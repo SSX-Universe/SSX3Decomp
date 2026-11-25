@@ -19,6 +19,18 @@ cBXString::cBXString(const cBXString& other)
 INCLUDE_ASM("bx/bxstring", allocBuffer__9cBXStringi);
 
 INCLUDE_ASM("bx/bxstring", release__9cBXString);
+#ifdef SKIP_ASM
+// Drops this string's reference to its buffer and leaves it empty. Retail tests against the empty literal.
+void cBXString::release()
+{
+    if (Str != "") {
+        if (--getData()->NumRefs == 0) {
+            delete[] (char*)getData();
+        }
+        init();
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", func_00318120);
 
