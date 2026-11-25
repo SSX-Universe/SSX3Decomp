@@ -183,6 +183,15 @@ void cReplay::cancelMarkInstantReplay()
 #endif
 
 INCLUDE_ASM("replay/replay", startInstantReplay__7cReplay);
+#ifdef SKIP_ASM
+// Asks for an instant replay, unless one is already showing.
+void cReplay::startInstantReplay()
+{
+    if (!InstantReplay) {
+        StartInstantReplay = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00270670);
 
