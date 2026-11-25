@@ -130,8 +130,18 @@ struct tBECharacterDB {
     /* 0x44 */ char Unknown44[0x44];
 };
 
+// A saved profile. Size 0xF88 on the PS2 (0xF98 in the PSP build, where mCareerHighlights is at 0x458). Only
+// the members used by decompiled code are declared.
+class cBEProfileLib {
+public:
+    /* 0x000 */ char Unknown000[0xBB8];
+    /* 0xBB8 */ char mCareerHighlights[8];
+    /* 0xBC0 */ char UnknownBC0[0x3C8];
+};
+
 class cBELibrary {
 public:
+    static cBEProfileLib profileLib[];
     static int getCharacterID(int rider);
 
     static tBECharacterDB characterDB[];
