@@ -30,7 +30,18 @@ INCLUDE_ASM("animation/animmodel", delbigsync__14Bigfile_Loaderii);
 
 INCLUDE_ASM("animation/animmodel", func_0030EB60);
 
-INCLUDE_ASM("animation/animmodel", sceVfpuScalarCos);
+INCLUDE_ASM("animation/animmodel", isPartEnabled__C10cAnimModelii);
+#ifdef SKIP_ASM
+// Whether the part is drawn at the given level of detail; parts that don't exist are never enabled.
+bool cAnimModel::isPartEnabled(int partID, int lod) const
+{
+    int index;
+    if (partID > MaxPartID || PartModelOffset == 0 || (index = PartModelOffset[partID]) < 0) {
+        return false;
+    }
+    return ModelRefs[index].ModelLOD[lod].IsEnabled;
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", func_0030EC18);
 
