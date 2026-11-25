@@ -16,7 +16,7 @@ INCLUDE_ASM("object/movenode", addModifierBlock__9cMoveNode);
 #ifdef SKIP_ASM
 void cMoveNode::addModifierBlock()
 {
-    ModifierBlock = new ("tModifierBlock", 0x20000000, 0) tModifierBlock;
+    ModifierBlock = new ("ModifierBlock", 0x20000000, 0) tModifierBlock;
 }
 #endif
 

@@ -1131,7 +1131,7 @@ INCLUDE_ASM("util/menu", preRender__13cCharMenuItem);
 #ifdef SKIP_ASM
 tRect cCharMenuItem::preRender()
 {
-    return textPreRender(Caption, 0, "-9999999");
+    return textPreRender(Caption, 0, "-99999999");
 }
 #endif
 
@@ -1278,7 +1278,7 @@ INCLUDE_ASM("util/menu", preRender__12cIntMenuItem);
 #ifdef SKIP_ASM
 tRect cIntMenuItem::preRender()
 {
-    return textPreRender(Caption, 0, "-9999999");
+    return textPreRender(Caption, 0, "-99999999");
 }
 #endif
 
@@ -1393,7 +1393,7 @@ INCLUDE_ASM("util/menu", preRender__14cFloatMenuItem);
 #ifdef SKIP_ASM
 tRect cFloatMenuItem::preRender()
 {
-    return textPreRender(Caption, 0, "-9999999.999");
+    return textPreRender(Caption, 0, "-9999999999.999");
 }
 #endif
 
@@ -1488,7 +1488,7 @@ INCLUDE_ASM("util/menu", preRender__14cAngleMenuItem);
 #ifdef SKIP_ASM
 tRect cAngleMenuItem::preRender()
 {
-    return textPreRender(Caption, 0, "-9999999.999");
+    return textPreRender(Caption, 0, "-9999999999.999");
 }
 #endif
 

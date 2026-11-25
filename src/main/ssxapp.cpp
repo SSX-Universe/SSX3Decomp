@@ -47,7 +47,7 @@ INCLUDE_ASM("main/ssxapp", startGameLoad__7cSSXApp);
 // Creates the game and makes it the next module to run.
 void cSSXApp::startGameLoad()
 {
-    Game = new ("cGame", 0, 0) cGame;
+    Game = new ("GameModule", 0, 0) cGame;
     setNextModule(Game);
     GameModeMan = cGameModeMan::getGM();
 }

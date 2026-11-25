@@ -20,6 +20,7 @@ import json, os, re, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import match_rules
+import check_strings
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OBJDIFF = os.path.join(ROOT, "tools", "objdiff", "objdiff-cli")
@@ -62,7 +63,7 @@ def main():
     os.unlink(out)
 
     if symbol is None:
-        sys.exit(check_unit(data))
+        sys.exit(check_unit(data, unit))
 
     def find(side):
         for s in data[side]["symbols"]:
@@ -80,6 +81,12 @@ def main():
         sys.exit(1)
 
     matched, pct, notes = match_rules.compare(left, right)
+    # A MATCH can still hide a wrong string literal: data names aren't compared, so check the bytes.
+    wrong = check_strings.wrong_literals(left, right, check_strings.sections(unit["base_path"]),
+                                         open(check_strings.ELF, "rb").read())
+    if wrong:
+        matched = False
+        notes = ["WRONG STRING LITERAL: " + "; ".join(wrong)] + notes
     lr, rr = match_rules.rows(left), match_rules.rows(right)
     note = f" ({'; '.join(notes)})" if notes else ""
     print(f"{symbol}: {'MATCH' if matched else f'{pct:.2f}%'}{note}  (target {left.get('size')} bytes, current {right.get('size')} bytes)")
@@ -94,9 +101,11 @@ def main():
     sys.exit(1)
 
 
-def check_unit(data):
+def check_unit(data, unit):
     """Prints every function the C++ defines that also exists in the retail object. Returns the exit status."""
     right = {s["name"]: s for s in data["right"]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION"}
+    secs = check_strings.sections(unit["base_path"])
+    retail = open(check_strings.ELF, "rb").read()
     total = matched_count = 0
     for left in data["left"]["symbols"]:
         if left.get("kind") != "SYMBOL_FUNCTION" or left["name"] not in right:
@@ -106,6 +115,9 @@ def check_unit(data):
             continue
         total += 1
         matched, pct, _ = match_rules.compare(left, r)
+        if matched and check_strings.wrong_literals(left, r, secs, retail):
+            matched = False
+            print(f"WRONG STRING LITERAL in {left['name']} (see check_strings.py)")
         matched_count += matched
         print(f"{'MATCH ' if matched else f'{pct:5.1f}%'}  {left['name']}")
     print(f"{matched_count} of {total} decompiled functions match")

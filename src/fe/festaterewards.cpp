@@ -338,7 +338,7 @@ INCLUDE_ASM("fe/festaterewards", onCreateScreen__16cFEStatePeakRoom);
 #ifdef SKIP_ASM
 void cFEStatePeakRoom::onCreateScreen()
 {
-    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("peakroom"), 0);
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("126peakroom"), 0);
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }

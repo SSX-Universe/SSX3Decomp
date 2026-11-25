@@ -668,8 +668,7 @@ cInputMapParser::tParseNode* cInputMapParser::parseExpression()
     }
 
     if (CurrentToken != kTokenColon) {
-        error("Expected ':' in expression
-");
+        error("Expected ':' in expression\n");
         freeParseNode(condition);
         freeParseNode(ifTrue);
         return 0;
@@ -1396,8 +1395,7 @@ int cInputMapParser::compileStatement(const char* name, tInputOpCode* code, int 
 {
     tIdentifier* identifier = lookupIdentifierName(name);
     if (!identifier) {
-        error("unknown identifier '%s'
-", name);
+        error("unknown identifier '%s'\n", name);
         return -1;
     }
 
