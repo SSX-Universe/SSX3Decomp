@@ -31,7 +31,20 @@ int cBELibrary::getProfileIndex(int rider)
 }
 #endif
 
-INCLUDE_ASM("be/belibrary", cBELibrary_getRiderIndex);
+INCLUDE_ASM("be/belibrary", getRiderIndex__10cBELibraryi);
+#ifdef SKIP_ASM
+// The rider slot played by the given profile, or -1 when no rider uses it.
+int cBELibrary::getRiderIndex(int profile)
+{
+    const int* playerID = raceDB.playerID;
+    for (int i = 0; i < 6; i++) {
+        if (playerDB[playerID[i]].iHumanID == profile) {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("be/belibrary", func_0014A180__Fv);
 #ifdef SKIP_ASM

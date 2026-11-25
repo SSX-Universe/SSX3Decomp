@@ -146,6 +146,7 @@ public:
     static cBEProfileLib profileLib[];
     static int getCharacterID(int rider);
     static int getProfileIndex(int rider);
+    static int getRiderIndex(int profile);
 
     static tBECharacterDB characterDB[];
     static cBERaceDB raceDB;
