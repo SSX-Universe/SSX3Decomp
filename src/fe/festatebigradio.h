@@ -2,22 +2,16 @@
 #define FE_FESTATEBIGRADIO_H
 
 #include "common.h"
+#include "fe/festate.h"
 
 
 class cUIState;
 class cUIText;
 
-// A front-end screen. Only what decompiled code uses is declared.
-class cFEState {
-public:
-    void onGainFocus(cUIState* state);
-
-    /* 0x00 */ char Unknown00[0x48];
-};
-
 // The radio song-request screen. Members from the PSP build (mCharID at 0x48, mSongOrder[64], mNumSongs).
 class cFEStateRequestLine : public cFEState {
 public:
+    virtual ~cFEStateRequestLine();
     void onGainFocus(cUIState* state);
     void updatePlayList();
     void updateCurrentlyPlaying();
