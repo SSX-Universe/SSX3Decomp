@@ -12,8 +12,8 @@ Snapshot as of 2026-11-26.
 | | Count | % of total |
 |---|---|---|
 | Matching | 1,270 | 8.42% |
-| Partial | 35 | 0.23% |
-| Not started | 13,787 | 91.35% |
+| Partial | 36 | 0.24% |
+| Not started | 13,786 | 91.35% |
 | **Total** | **15,092** | |
 
 Code matched: 80,624 of 3,321,060 bytes (2.43%).
@@ -32,8 +32,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
 | `scripter/ssxscriptengine` | 20 | 0 | 120 | 140 |
 | `ai/ridermetrix` | 17 | 0 | 48 | 65 |
+| `be/beintnewrace` | 14 | 1 | 15 | 30 |
 | `be/beintplayer` | 14 | 1 | 41 | 56 |
-| `be/beintnewrace` | 14 | 0 | 16 | 30 |
 | `ui/uistate` | 14 | 0 | 5 | 19 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
@@ -5456,7 +5456,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintnewrace`
 
-14 matching, 0 partial, 16 not started (30 total)
+14 matching, 1 partial, 15 not started (30 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5466,6 +5466,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewRaceInterface::getSectionFile(int) const` | Matching | 98.33% | 24 |
 | `cBENewRaceInterface::getLocationName(void) const` | Matching | 97.50% | 32 |
 | `cBENewRaceInterface::setNumberHumans(int)` | Matching | 94.50% | 80 |
+| `cBENewRaceInterface::getThis` | Partial | 93.00% | 80 |
 | `cBENewRaceInterface::getLocationIDFromScript(int) const` | Matching | 92.86% | 56 |
 | `cBENewRaceInterface::setNumberMission(int)` | Matching | 89.00% | 40 |
 | `cBENewRaceInterface::getLocationPeak(void) const` | Matching | 89.00% | 40 |
