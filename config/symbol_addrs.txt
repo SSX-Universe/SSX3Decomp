@@ -1418,6 +1418,8 @@ Unload__13cBankInstance = 0x0028B528; //type:func
 
 SharedUnload__13cBankInstance = 0x0028B2D0; //type:func
 
+GetHeader__17cScriptPlayerMainPCc = 0x00274C38; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

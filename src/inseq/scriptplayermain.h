@@ -12,6 +12,8 @@ struct tInSeqScriptHeader;
 // bools after it are 4 bytes, so later members aren't placed yet).
 class cScriptPlayerMain {
 public:
+    // The header inside raw script data, or null if the data's version is below 13.
+    static const char* GetHeader(const char* pData);
     void Pause();
     void Resume();
     int GetID() { return mID; }

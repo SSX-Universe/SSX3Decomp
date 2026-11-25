@@ -149,6 +149,7 @@ struct tSSXScriptHeader {
 
 class cScriptPlayerMain;
 tSSXScriptHeader* GetSSXScriptHeader(cScriptPlayerMain* player);
+const tSSXScriptHeader* GetSSXScriptHeader(const char* pData);
 
 // A queue of scripted sequences (NIS). Size 0xCC.
 class cSSXScriptEngine;

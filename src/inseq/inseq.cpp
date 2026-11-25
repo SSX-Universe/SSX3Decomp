@@ -257,7 +257,7 @@ INCLUDE_ASM("inseq/inseq", func_00274C10);
 
 INCLUDE_ASM("inseq/inseq", func_00274C20);
 
-INCLUDE_ASM("inseq/inseq", func_00274C38);
+INCLUDE_ASM("inseq/inseq", GetHeader__17cScriptPlayerMainPCc);
 
 INCLUDE_ASM("inseq/inseq", func_00274C58);
 
