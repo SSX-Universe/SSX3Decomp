@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,072 | 7.10% |
+| Matching | 1,074 | 7.12% |
 | Partial | 34 | 0.23% |
-| Not started | 13,986 | 92.67% |
+| Not started | 13,984 | 92.66% |
 | **Total** | **15,092** | |
 
-Code matched: 67,648 of 3,320,804 bytes (2.04%).
+Code matched: 67,768 of 3,320,804 bytes (2.04%).
 
 ## Per-file summary
 
@@ -457,6 +457,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/gameanimmap` | 1 | 0 | 0 | 1 |
 | `be/be` | 1 | 0 | 9 | 10 |
 | `be/beintnetwork` | 1 | 0 | 9 | 10 |
+| `be/beintoption` | 1 | 0 | 15 | 16 |
 | `bx/bigfile` | 1 | 0 | 4 | 5 |
 | `camera/camera` | 1 | 0 | 22 | 23 |
 | `camera/cameraalgolist` | 1 | 0 | 0 | 1 |
@@ -466,6 +467,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatebigradio` | 1 | 0 | 33 | 34 |
 | `fe/festatecharequip` | 1 | 0 | 46 | 47 |
 | `input/input` | 1 | 0 | 0 | 1 |
+| `intersect/intersect` | 1 | 0 | 10 | 11 |
 | `intersect/riderspheretree` | 0 | 1 | 8 | 9 |
 | `luno/lunovm` | 1 | 0 | 5 | 6 |
 | `main/occlude` | 1 | 0 | 3 | 4 |
@@ -5373,7 +5375,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintoption`
 
-0 matching, 0 partial, 16 not started (16 total)
+1 matching, 0 partial, 15 not started (16 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::revert` | Matching | 93.75% | 64 |
 
 ### `be/beintplayer`
 
@@ -5900,7 +5906,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/intersect`
 
-0 matching, 0 partial, 11 not started (11 total)
+1 matching, 0 partial, 10 not started (11 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBXNash::purgeTheAIFwdDiffCache` | Matching | 100.00% | 56 |
 
 ### `intersect/nash`
 

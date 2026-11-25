@@ -1,8 +1,16 @@
 #include "common.h"
+#include "intersect/bxnash.h"
 
 INCLUDE_ASM("intersect/intersect", initTheAIFwdDiffCache__7cBXNash);
 
 INCLUDE_ASM("intersect/intersect", purgeTheAIFwdDiffCache__7cBXNash);
+#ifdef SKIP_ASM
+void cBXNash::purgeTheAIFwdDiffCache()
+{
+    delete TheAIFwdDiffCache;
+    TheAIFwdDiffCache = 0;
+}
+#endif
 
 INCLUDE_ASM("intersect/intersect", func_00334888);
 

@@ -1199,6 +1199,11 @@ MarkEntityAsFree__21cScriptDatabaseObjectP13cScriptEntity = 0x0027D4A0; //type:f
 __22cPS2AIVisualEffectsMan = 0x002F03C8; //type:func
 __19cAIVisualEffectsMan = 0x002F0368; //type:func
 
+defaultCtrl__18cBEOptionInterface = 0x0014F648; //type:func
+defaultHUD__18cBEOptionInterface = 0x0014F600; //type:func
+defaultGame__18cBEOptionInterface = 0x0014F4F8; //type:func
+defaultSound__18cBEOptionInterface = 0x0014F458; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
