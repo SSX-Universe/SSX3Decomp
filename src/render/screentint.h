@@ -13,11 +13,15 @@ extern float D_004A46A8;
 // Screen tint and lightning flashes. Only the members decompiled so far are declared.
 class cScreenTint {
 public:
+    static unsigned int Colour();
     static float LightningRedColour();
     static float LightningGreenColour();
     static float LightningBlueColour();
     static void Fill(float value);
 
+    static float m_ColourR;
+    static float m_ColourG;
+    static float m_ColourB;
     static float m_FillR;
     static float m_FillG;
     static float m_FillB;
