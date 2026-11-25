@@ -30,10 +30,16 @@ struct tPopupElement {
     /* 0x4 */ int Data;
 };
 
+// What choosing one option asks the player to confirm. Size 0xC.
+struct tConfirmElement : public tPopupElement {
+    /* 0x8 */ int iDefaultOption;
+};
+
 // What a popup shows. Only the members used by decompiled code are declared.
 class cPopupInfo {
 public:
     tPopupElement* getPopupOptionNames(int index);
+    tConfirmElement* getPopupConfirmation(int index);
 
     /* 0x00 */ int meType;
     /* 0x04 */ tPopupElement mtMessage;
@@ -41,6 +47,8 @@ public:
     /* 0x14 */ tPopupElement mtEntryBoxTitle;
     /* 0x1C */ tPopupElement mtEntryBoxInitial;
     /* 0x24 */ tPopupElement mtOptionNames[5];
+    /* 0x4C */ tPopupElement mtPostPending;
+    /* 0x54 */ tConfirmElement mtConfirmation[5];
 };
 
 class cUIStateBuyPopup : public cUIState {
