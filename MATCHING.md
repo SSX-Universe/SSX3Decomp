@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,401 | 9.28% |
-| Partial | 47 | 0.31% |
-| Not started | 13,644 | 90.41% |
+| Matching | 1,402 | 9.29% |
+| Partial | 49 | 0.32% |
+| Not started | 13,641 | 90.39% |
 | **Total** | **15,092** | |
 
-Code matched: 94,856 of 3,321,120 bytes (2.86%).
+Code matched: 95,160 of 3,321,120 bytes (2.87%).
 
 ## Per-file summary
 
@@ -27,9 +27,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 137 | 7 | 29 | 173 |
 | `main/memcard` | 77 | 7 | 36 | 120 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
+| `scripter/ssxscriptengine` | 44 | 3 | 125 | 172 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
-| `scripter/ssxscriptengine` | 43 | 1 | 128 | 172 |
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
 | `be/beintmission` | 18 | 1 | 33 | 52 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
@@ -7109,7 +7109,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-43 matching, 1 partial, 128 not started (172 total)
+44 matching, 3 partial, 125 not started (172 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7129,13 +7129,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tNISList::IsPlayingScriptOwner(cScriptPlayerMain *)` | Matching | 99.97% | 128 |
 | `cSSXScriptEngine::AttachAnchorDataTable(int, char const *)` | Matching | 99.94% | 72 |
 | `cSSXScriptEngine::GetBankNumberByDataIdentifier(int, int)` | Partial | 99.83% | 96 |
+| `tNISList::Reset(bool)` | Matching | 99.83% | 304 |
 | `tNISList::OnScriptPlay(int, cScriptPlayerMain *)` | Matching | 99.50% | 80 |
+| `tNISList::DoSkip` | Partial | 98.43% | 280 |
 | `tNISList::GetScriptPlayer(int)` | Matching | 97.22% | 144 |
 | `tNISList::OnScriptUpdate(int, cScriptPlayerMain *, float, float)` | Matching | 97.22% | 144 |
 | `tNISList::CheckOnLoading` | Matching | 97.06% | 136 |
 | `cSSXScriptEngine::PurgeTrack` | Matching | 96.88% | 128 |
 | `tNISList::GetScriptCategory(int)` | Matching | 96.43% | 112 |
 | `cSSXScriptEngine::CancelAsyncLoadScriptBank(int, int)` | Matching | 96.43% | 112 |
+| `tNISList::GetPlayState` | Partial | 96.42% | 208 |
 | `cSSXScriptEngine::OnDataUnavailable(int)` | Matching | 96.00% | 120 |
 | `tNISList::OnScriptStopping(int, cScriptPlayerMain *)` | Matching | 95.83% | 96 |
 | `cSSXScriptEngine::ResetIdleListAll` | Matching | 95.45% | 88 |

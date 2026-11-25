@@ -80,6 +80,8 @@ public:
     int GetRequestState(int requestHandle); // eScriptRequestState
     tScriptRequestInfo* GetRequest(int requestHandle);
     int PlayScript(int requestHandle, bool autoRecycle, bool loop); // eScriptRequestState
+    bool IsRequestPlaybackEnding(int requestHandle);
+    void ReleaseRequest(int requestHandle);
     void UpdatePendingRequestState(tScriptRequestInfo* request);
     bool ForcePlayUpdate(int requestHandle);
     void PauseScript(int requestHandle);
@@ -100,6 +102,7 @@ class cVidEngine {
 public:
     void RenderVideo();
     void UpdateVideo();
+    void ResetVideoEngine();
 
     // The PSP build packs the bools into one word each of 1 byte; the PS2 ones are 4 bytes.
     /* 0x00 */ cMoviePlayer* mpPlayer;
@@ -192,13 +195,17 @@ struct tNISList {
     void WaitOnPendingNextScript();
     void PlayNextScript();
     void PlayNextScriptOnAvailable();
+    int SetupNextScript(int index, bool skip);
+    void DoSkip();
     void Reset(bool resetList);
+    void RemoveFromHead(int count);
     void OnScriptStop(int requestHandle, cScriptPlayerMain* player);
     void OnScriptStopping(int requestHandle, cScriptPlayerMain* player);
     void OnScriptUpdate(int requestHandle, cScriptPlayerMain* player, float currFrame, float frameDelta);
     void DoTransitionToNext();
     bool IsPlayingScriptOwner(cScriptPlayerMain* player);
     void OnScriptPlay(int requestHandle, cScriptPlayerMain* player);
+    int GetPlayState();
 
     /* 0x00 */ cSSXScriptEngine* mpNISEngine;
     /* 0x04 */ bool mIsCutSceneHandler;
@@ -211,7 +218,9 @@ struct tNISList {
     /* 0xB4 */ int mPlayOnReady; // ePlayOnReady
     /* 0xB8 */ int mTransitionWaitFrames;
     /* 0xBC */ int mNextPendingScriptIndex;
-    /* 0xC0 */ char UnknownC0[0xC];
+    /* 0xC0 */ int mNumScriptsToSkipInProgress;
+    /* 0xC4 */ int mNumPause;
+    /* 0xC8 */ int mDoSkip;
 };
 
 // The script filter table loaded with a track (layout from the PSP build).

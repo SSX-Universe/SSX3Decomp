@@ -1,4 +1,9 @@
 #include "common.h"
+#include "ui/uistate.h"
+#include "bx/hashname.h"
+#include "ui/uiengine.h"
+#include "visualfx/cutscenetransitionman.h"
+#include "visualfx/transitionman.h"
 #include "scripter/scriptobjgs.h"
 #include "realmem.h"
 #include "stdio.h"
@@ -37,6 +42,43 @@ void tNISList::Pause(bool pauseList)
 INCLUDE_ASM("scripter/ssxscriptengine", SkipForward__8tNISListib);
 
 INCLUDE_ASM("scripter/ssxscriptengine", Reset__8tNISListb);
+#ifdef SKIP_ASM
+// Stops the list: unpauses it, leaves cut-scene mode if this list handles cut scenes (ending the view's
+// transition too when asked), tells the HUD (event 1), and empties the list.
+void tNISList::Reset(bool resetList)
+{
+    if (mPausedOnNextScriptLoading) {
+        DoPause(false, true);
+    }
+    if (mNumPause != 0) {
+        mNumPause = 1;
+        DoPause(false, false);
+    }
+    if (mIsCutSceneHandler && mState == 3) {
+        cCutSceneTransitionMan* cutScene = SSXApp->Game->CutSceneTransitionMan;
+        if (resetList) {
+            cutScene->ForceToRegularMode();
+            if (mInScriptTransition) {
+                SSXApp->Game->getTransitionMan(0)->EndTransition();
+            }
+        }
+        cUIState* hud = SSXApp->Game->UI->mStateStack.findState(GetHashValue32("hud"));
+        if (hud != 0) {
+            hud->handleEvent(1, 0);
+        }
+    }
+    RemoveFromHead(5);
+    mNextPendingScriptIndex = -1;
+    mState = 0;
+    mDoSkip = 0;
+    mInScriptTransition = false;
+    mTransitionWaitFrames = 0;
+    mIsStartTransition = false;
+    mNumScriptsToSkipInProgress = 0;
+    mNumPause = 0;
+    mPlayOnReady = 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetScriptCategory__8tNISListi);
 #ifdef SKIP_ASM
@@ -120,6 +162,30 @@ int tNISList::GetState()
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetPlayState__8tNISList);
+#ifdef SKIP_ASM
+// 96.42%: retail compares the pending index against a -1 held in a register. See docs/problematic_functions.md.
+// The list's play state: 0 not playing, 1 playing, 2 holding on a held entry, 3 paused, and 4/5 when the
+// current script is finishing (4 if a next script is pending, 5 if not).
+int tNISList::GetPlayState()
+{
+    if (mState != 3) {
+        return 0;
+    }
+    if (mNumPause != 0) {
+        return 3;
+    }
+    if (mDoSkip == 0) {
+        if (mList[0].controlBits & 8) {
+            if (!mInScriptTransition || mTransitionWaitFrames - 1 > 0) {
+                return 2;
+            }
+        } else if (!mpNISEngine->IsRequestPlaybackEnding(mList[0].scriptHandle)) {
+            return 1;
+        }
+    }
+    return mNextPendingScriptIndex >= 0 ? 4 : 5;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetLength__8tNISList);
 #ifdef SKIP_ASM
@@ -132,6 +198,39 @@ int tNISList::GetLength()
 INCLUDE_ASM("scripter/ssxscriptengine", Update__8tNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", DoSkip__8tNISList);
+#ifdef SKIP_ASM
+// 98.43%: one register differs (the -1 stored to scriptHandle). See docs/problematic_functions.md.
+// Skips the playing script if its entry allows it (control bit 0): sets up the next script and drops the
+// request or video that was pending for it.
+void tNISList::DoSkip()
+{
+    if (mState != 3 || mDoSkip != 0) {
+        return;
+    }
+    if (!(mList[0].controlBits & 1)) {
+        return;
+    }
+    mDoSkip = 1;
+    if (mNextPendingScriptIndex < 0) {
+        SetupNextScript(1, true);
+        return;
+    }
+    int next = SetupNextScript(mNextPendingScriptIndex, true);
+    if (next != mNextPendingScriptIndex) {
+        tNISListEntry* entry = &mList[mNextPendingScriptIndex];
+        if (!IsVideo(entry)) {
+            mpNISEngine->ReleaseRequest(entry->scriptHandle);
+            entry->scriptHandle = -1;
+        } else if (entry->scriptHandle >= 0) {
+            mpNISEngine->ResetVideoEngine();
+        }
+        mNextPendingScriptIndex = next;
+    }
+    if (next >= 0) {
+        PlayNextScriptOnAvailable();
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsSkipAllowed__8tNISList);
 #ifdef SKIP_ASM

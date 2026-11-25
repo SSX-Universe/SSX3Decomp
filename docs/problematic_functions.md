@@ -308,3 +308,16 @@ Copies up to maxEntities entities that aren't in use and aren't reserved for ano
 array and returns how many. Same behaviour and structure; retail allocates the loop's registers differently
 (and keeps both a record pointer and its next value). Tried: indexing `mEntityDatabase[i]` (86%), walking a
 record pointer (88.4%).
+
+## scripter/ssxscriptengine: GetPlayState__8tNISList (96.42%)
+
+Returns the NIS list's play state (0 not playing, 1 playing, 2 holding, 3 paused, 4/5 finishing with or without
+a pending next script). Same behaviour and branches. The only difference is the final `pending >= 0 ? 4 : 5`:
+retail loads -1 into a register and uses `slt -1, pending`, this build folds it to `slti pending, 0`, which
+also shifts the register allocation. Tried: `> -1`, `-1 < pending` with a state variable.
+
+## scripter/ssxscriptengine: DoSkip__8tNISList (98.43%)
+
+Skips the playing NIS script when its entry allows it and drops the pending request or video for the next
+one. Same behaviour; the only difference is the register holding the -1 written to `entry->scriptHandle`
+(v1 in retail, v0 here). Tried: inverting the IsVideo branch (81.7%).
