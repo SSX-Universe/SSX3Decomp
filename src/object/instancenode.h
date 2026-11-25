@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "vector.h"
+#include "wscript/wscriptman.h"
 
 class cInstanceNode;
 
@@ -11,6 +12,8 @@ class cInstanceNode;
 struct tInstanceRecord {
     /* 0x0 */ char Unknown0[0xC];
     /* 0xC */ cInstanceNode* m_pActiveNode;
+    /* 0x10 */ char Unknown10[0x68];
+    /* 0x78 */ tResourceID m_RID;
 };
 
 // One entry of the instance manager's array. Only the size is unknown.
