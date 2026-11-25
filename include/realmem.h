@@ -11,6 +11,8 @@ int MEMCLASS_create(int classID, const char* name, MEMCLASS* mem, int size, int 
 // Creates the main "RAM" memory class over a block of memory.
 int MEM_initadr(char* mem, int size);
 void MEM_clear(void* dest, int count);
+// Allocates a named block of main memory.
+void* MEM_alloc(const char* name, int size, int flags);
 int MEM_free(void* ptr);
 void MEM_fill(void* dest, unsigned int val, int count);
 void MEM_move(void* d, const void* s, int c);
