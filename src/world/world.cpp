@@ -2,6 +2,7 @@
 #include "world/world.h"
 #include "world/worldcache.h"
 #include "world/wscriptcache.h"
+#include "wscript/wscriptman.h"
 
 INCLUDE_ASM("world/world", cWorld_cWorld);
 
@@ -71,4 +72,11 @@ INCLUDE_ASM("world/world", func_003A6CE8);
 INCLUDE_ASM("world/world", func_003A6D00);
 
 INCLUDE_ASM("world/world", getWScriptScript__6cWorldRC11tResourceID);
+#ifdef SKIP_ASM
+// A resource id holds the section in its low byte and the script index above it.
+const char* cWorld::getWScriptScript(const tResourceID& scriptId)
+{
+    return m_pWScriptCache->mpCache[scriptId.m_ID & 0xFF].getWScriptScript(scriptId.m_ID >> 8);
+}
+#endif
 
