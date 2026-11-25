@@ -6,17 +6,24 @@
 #include "be/beintplayer.h"
 #include <string.h>
 
-INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_cBENewPlayerInterface);
+INCLUDE_ASM("be/beintplayer", __21cBENewPlayerInterface);
+#ifdef SKIP_ASM
+cBENewPlayerInterface::cBENewPlayerInterface()
+{
+    discard();
+    defaultCtrl();
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_getThis);
 
-INCLUDE_ASM("be/beintplayer", func_001459B8);
+INCLUDE_ASM("be/beintplayer", submit__21cBENewPlayerInterface);
 
 INCLUDE_ASM("be/beintplayer", func_00145A98);
 
-INCLUDE_ASM("be/beintplayer", func_00145B20);
+INCLUDE_ASM("be/beintplayer", discard__21cBENewPlayerInterface);
 
-INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_defaultCtrl);
+INCLUDE_ASM("be/beintplayer", defaultCtrl__21cBENewPlayerInterface);
 
 INCLUDE_ASM("be/beintplayer", func_00145C38);
 

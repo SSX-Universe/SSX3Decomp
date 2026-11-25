@@ -4,9 +4,30 @@
 #include "common.h"
 #include "be/belibrary.h"
 
-// Back-end interface for the players' settings. Only the members decompiled so far are declared.
-class cBENewPlayerInterface {
+class cReplayFramePtr;
+
+// Base of the back-end interfaces. PS2 bools are 4 bytes, so the vtable pointer sits at 0xC.
+class cBEInterface {
 public:
+    cBEInterface() : bIsActive(false) {}
+    virtual void submit() = 0;
+    virtual void discard() = 0;
+    virtual void writeToReplayFrame(cReplayFramePtr* frame);
+    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+
+    /* 0x0 */ bool bCanSubmit;
+    /* 0x4 */ bool bDataChanged;
+    /* 0x8 */ bool bIsActive;
+    // vtable pointer at 0xC
+};
+
+// Back-end interface for the players' settings. Only the members decompiled so far are declared.
+class cBENewPlayerInterface : public cBEInterface {
+public:
+    cBENewPlayerInterface();
+    virtual void submit();
+    virtual void discard();
+    void defaultCtrl();
     static int getPlayerID(int rider);
     static bool isMissionMan(int rider);
     void setPlayerName(int player, const char* name);
