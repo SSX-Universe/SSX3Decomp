@@ -7,11 +7,15 @@
 // declared.
 class cDynamicMemMan {
 public:
+    cDynamicMemMan();
     void init(void* heap, unsigned int size);
     void free(void* ptr);
     void dlfree(void* ptr);
 
-    /* 0x0 */ char Unknown0[0x10]; // MallocState, Heap, CoreTop, HeapSize in the PSP build
+    /* 0x0 */ void* MallocState; // malloc_state* in the PSP build
+    /* 0x4 */ char* Heap;
+    /* 0x8 */ char* CoreTop;
+    /* 0xC */ unsigned int HeapSize;
 };
 
 // The one dynamic heap.

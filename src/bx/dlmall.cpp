@@ -49,6 +49,16 @@ void func_0031FE28() {}
 INCLUDE_ASM("bx/dlmall", func_0031FE30);
 
 INCLUDE_ASM("bx/dlmall", __14cDynamicMemMan);
+#ifdef SKIP_ASM
+// The order of the stores is what matches.
+cDynamicMemMan::cDynamicMemMan()
+{
+    Heap = 0;
+    CoreTop = 0;
+    HeapSize = 0;
+    MallocState = 0;
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", func_0031FF38);
 
