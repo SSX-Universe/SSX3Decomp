@@ -1,7 +1,24 @@
 #include "common.h"
 #include "bx/appman.h"
 
-INCLUDE_ASM("bx/appman", cAppMan_cAppMan);
+INCLUDE_ASM("bx/appman", __7cAppMan);
+#ifdef SKIP_ASM
+cAppMan::cAppMan()
+{
+    MaxUpdateSteps = 12;
+    GameRate = 1.0f;
+    FrameRateDamp = 0.9f;
+    mLock30Fps = false;
+    ActiveModule = 0;
+    LoadingModule = 0;
+    Tick = 0;
+    TimerTick = 0;
+    FracTick = 0.0f;
+    FrameRate = 0.0f;
+    AIUpdatesPerRender = 0;
+    TheAppMan = this;
+}
+#endif
 
 INCLUDE_ASM("bx/appman", _$_7cAppMan);
 #ifdef SKIP_ASM

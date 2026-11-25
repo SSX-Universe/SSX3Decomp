@@ -15,6 +15,7 @@ public:
 // Runs the game's modules and switches between them. Size 0x60; only the members used so far are declared.
 class cAppMan {
 public:
+    cAppMan();
     virtual ~cAppMan();
     void setNextModule(cAppModule* module);
     void checkHalt();
@@ -24,7 +25,16 @@ public:
     /* 0x008 */ cExecutionMan* ExecutionMan;
     /* 0x00C */ int AIUpdatesPerRender;
     /* 0x010 */ int TimerHz;
-    /* 0x014 */ char Unknown014[0x48];
+    /* 0x014 */ float TimerPeriod;
+    /* 0x018 */ int TimerTick;
+    /* 0x01C */ int Tick;
+    /* 0x020 */ int MaxUpdateSteps;
+    /* 0x024 */ float GameRate;
+    /* 0x028 */ float FracTick;
+    /* 0x02C */ float FrameRate;
+    /* 0x030 */ float FrameRateDamp;
+    /* 0x034 */ bool mLock30Fps;
+    /* 0x038 */ char Unknown038[0x24];
     // vtable pointer at 0x5C
 };
 
