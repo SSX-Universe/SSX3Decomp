@@ -184,6 +184,7 @@ public:
     bool isInDeleteOperation() { return mDelete; }
     bool isInLoadOperation() { return callbackIsLoadPressed(); }
     bool updateDeviceStateMonitor();
+    int getDeviceState(); // sDeviceState in the PSP build
     void TriggerPollNoCardError();
     void UpdateLoad();
     void UpdateCheckCards();
@@ -304,7 +305,7 @@ public:
     /* 0x0A4 */ tCallback callbackLoadReady;
     /* 0x0A8 */ char Unknown0A8[0x4];
     /* 0x0AC */ tCallback callbackSysRecheckFile;
-    /* 0x0B0 */ char Unknown0B0[0x4];
+    /* 0x0B0 */ tQueryCallback callbackAcknowledgeCardStatusChange;
     /* 0x0B4 */ tMCFileType mFileType;
     /* 0x0B8 */ tMCOverlayManagerAction mAction;
     /* 0x0BC */ bool mSave;

@@ -1732,6 +1732,22 @@ int cMCOverlayManager::getMaxDevicesSupported()
 INCLUDE_ASM("main/memcard", getDeviceState__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", updateDeviceStateMonitor__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// True while a change of the device state hasn't been acknowledged by the front end.
+bool cMCOverlayManager::updateDeviceStateMonitor()
+{
+    int state = getDeviceState();
+    bool changed = mCurrDeviceStateLast != state;
+    if (!mCurrDeviceStateAck || changed) {
+        mCurrDeviceStateLast = state;
+        if (changed) {
+            mCurrDeviceStateAck = callbackAcknowledgeCardStatusChange();
+        }
+        return !mCurrDeviceStateAck;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", getFileName__17cMCOverlayManager11tMCFileTypePUsi);
 #ifdef SKIP_ASM
