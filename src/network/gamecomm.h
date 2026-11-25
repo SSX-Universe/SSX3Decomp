@@ -3,13 +3,16 @@
 
 #include "common.h"
 
-// The in-race network session. Size 0x5F0 on the PS2 (0x101C in the PSP build). No members are declared yet.
+// The in-race network session. Size 0x5F0 on the PS2 (0x101C in the PSP build). Only the members used by decompiled code are declared.
 class cGameComm {
 public:
     cGameComm(int playerID, int numPlayers);
     static void construct(int playerID, int numPlayers);
+    bool asyncReadComplete() const;
 
-    char Unknown000[0x5F0];
+    /* 0x000 */ char Unknown000[0x124];
+    /* 0x124 */ int Unknown124; // 0 once the asynchronous read is done
+    /* 0x128 */ char Unknown128[0x4C8];
 
     static cGameComm* instance;
 };
