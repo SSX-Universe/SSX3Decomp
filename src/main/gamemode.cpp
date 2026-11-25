@@ -1,5 +1,6 @@
 #include "common.h"
 #include "main/gamemode.h"
+#include "main/gamemodeman.h"
 #include "bx/bxutil.h"
 
 INCLUDE_ASM("main/gamemode", GMsrand__FUi);
@@ -30,7 +31,17 @@ INCLUDE_ASM("main/gamemode", initGameMode__12cGameModeMani);
 
 INCLUDE_ASM("main/gamemode", func_002382B8);
 
-INCLUDE_ASM("main/gamemode", cGameModeMan_restartHeat);
+INCLUDE_ASM("main/gamemode", restartHeat__12cGameModeMan);
+#ifdef SKIP_ASM
+// Starts the current mode's heat over: nobody has given up yet.
+void cGameModeMan::restartHeat()
+{
+    aHandler[iCurrModeHandler]->init();
+    for (int i = 0; i < 6; i++) {
+        bGiveUp[i] = false;
+    }
+}
+#endif
 
 INCLUDE_RODATA("main/gamemode", D_0047C128);
 
