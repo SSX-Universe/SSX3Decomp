@@ -25,6 +25,7 @@ public:
     // The script's own header inside raw script data, or null if the sequence header is shorter than 13 bytes.
     static const char* GetHeader(const char* pData);
     void Pause();
+    void SetPlaySpeed(float speed);
     void Resume();
     int GetID() { return mID; }
     bool IsLoopingScript() { return mLoopScript; }
