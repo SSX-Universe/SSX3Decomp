@@ -26,6 +26,8 @@ enum tAIState {
 
 class cAI {
 public:
+    virtual ~cAI();
+    void shutdown();
     int getNumPlayers() { return NumberOfPlayersAllocated; }
     int getAITick() { return AITick; }
     void initAIActors(int numberOfActors);
@@ -68,6 +70,8 @@ public:
     /* 0xA0 */ char UnknownA0[0x4];
     /* 0xA4 */ cFocusMan* FocusMan;
     /* 0xA8 */ cDangerMan* DangerMan;
+    /* 0xAC */ char UnknownAC[0x20];
+    // vtable pointer at 0xCC
 };
 
 #endif /* AI_AI_H */
