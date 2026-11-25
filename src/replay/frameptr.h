@@ -39,7 +39,7 @@ public:
 
     void initBlock(int size);
     void purgeBlock();
-    void clearBlock();
+    void clearBlock() { WriteData = 0; ReadData = 0; Size = 0; }
     bool loadBlock(char** data, tFramePtrSave* save);
     void setBlock(char* block, int size);
     void putFrameBlock(bool);

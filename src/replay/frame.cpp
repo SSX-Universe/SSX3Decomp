@@ -3,6 +3,19 @@
 #include "replay/frame.h"
 
 INCLUDE_ASM("replay/frame", clearFrame__12cReplayFrame);
+#ifdef SKIP_ASM
+void cReplayFrame::clearFrame()
+{
+    FrameStartTick = 0;
+    FrameEndTick = -1;
+    FrameType = tReplayFrameType(0);
+    Ranking[0] = -1;
+    Ranking[1] = -1;
+    Ranking[2] = -1;
+    Ranking[3] = -1;
+    clearBlock();
+}
+#endif
 
 INCLUDE_ASM("replay/frame", loadFrame__12cReplayFramePPc);
 

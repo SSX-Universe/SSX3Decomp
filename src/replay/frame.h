@@ -5,23 +5,26 @@
 #include "replay/frameptr.h"
 
 struct tReplayFrameType {
+    tReplayFrameType(unsigned char type) : Type(type), Highlights(0), Chapter(0) {}
+
     /* 0x0 */ unsigned short Type;
     /* 0x2 */ unsigned char Highlights;
     /* 0x3 */ unsigned char Chapter;
 };
 
-// One recorded replay frame, kept in a doubly linked cReplayFrameList. Size 0x48.
+// One recorded replay frame, kept in a doubly linked cReplayFrameList. The PS2 frame has no
+// HighlightEndTick array (the PSP build adds it), so the start and end ticks sit at 0x30 and 0x34.
 class cReplayFrame : public cReplayFramePtr {
 public:
+    void clearFrame();
     void resetInstantReplay() {}
 
     /* 0x14 */ cReplayFrame* Next;
     /* 0x18 */ cReplayFrame* Prev;
     /* 0x1C */ tReplayFrameType FrameType;
     /* 0x20 */ int Ranking[4];
-    /* 0x30 */ int HighlightEndTick[4];
-    /* 0x40 */ int FrameStartTick;
-    /* 0x44 */ int FrameEndTick;
+    /* 0x30 */ int FrameStartTick;
+    /* 0x34 */ int FrameEndTick;
 };
 
 // Frames in recording order: Tail is the oldest frame, Head the newest.
