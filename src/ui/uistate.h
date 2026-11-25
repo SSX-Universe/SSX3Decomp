@@ -17,6 +17,8 @@ class cUIEngine;
 // traverseRecurse. Only the members used by decompiled code are declared.
 class cUIState : public cListNode {
 public:
+    cUIEngine* getEngine() { return mpEngine; }
+
     virtual ~cUIState();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
