@@ -33,8 +33,11 @@ public:
     void RiderCreated(cRider* rider);
     int BEAudioModeToAudioMode(unsigned char mode);
     float GetCurrSetVolume(eVolumeControl control);
+    bool NeedWPAmbience();
 
-    /* 0x0000 */ char Unknown0000[0x62BC];
+    /* 0x0000 */ char Unknown0000[0x608C];
+    /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
+    /* 0x6090 */ char Unknown6090[0x22C];
     /* 0x62BC */ tVolumeControlInfo mVolumeControl[keVolumeControl_Num];
 };
 
