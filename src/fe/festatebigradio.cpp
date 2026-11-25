@@ -25,6 +25,17 @@ INCLUDE_ASM("fe/festatebigradio", onDestroyScreen__19cFEStateRequestLine);
 INCLUDE_ASM("fe/festatebigradio", onGainFocus__19cFEStateRequestLineP8cUIState);
 
 INCLUDE_ASM("fe/festatebigradio", onGainTransition__19cFEStateRequestLineb);
+#ifdef SKIP_ASM
+bool cFEStateRequestLine::onGainTransition(bool bFirstTime)
+{
+    if (bFirstTime) {
+        updatePlayListArrows();
+        updateButtonsText(0);
+        updateHelpText(0);
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", cFEStateRequestLine_onWidgetCreate);
 

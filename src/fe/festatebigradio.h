@@ -9,5 +9,9 @@
 class cFEStateRequestLine {
 public:
     int getSongCost(int songIndex);
+    bool onGainTransition(bool bFirstTime);
+    void updatePlayListArrows();
+    void updateButtonsText(int);
+    void updateHelpText(int);
 };
 #endif

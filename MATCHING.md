@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,098 | 7.28% |
-| Partial | 34 | 0.23% |
-| Not started | 13,960 | 92.50% |
+| Matching | 1,106 | 7.33% |
+| Partial | 35 | 0.23% |
+| Not started | 13,951 | 92.44% |
 | **Total** | **15,092** | |
 
-Code matched: 68,840 of 3,321,060 bytes (2.07%).
+Code matched: 69,288 of 3,321,060 bytes (2.09%).
 
 ## Per-file summary
 
@@ -75,12 +75,15 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/icepick/worldtriggermanager` | 3 | 0 | 35 | 38 |
 | `ui/uianimation` | 3 | 0 | 9 | 12 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
+| `visualfx/aivisualeffectsman` | 3 | 0 | 2 | 5 |
+| `visualfx/cutscenetransitionman` | 3 | 0 | 5 | 8 |
 | `ai/airpredictor` | 2 | 0 | 4 | 6 |
 | `ai/computer` | 2 | 0 | 73 | 75 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
 | `bx/appman` | 2 | 0 | 7 | 9 |
 | `bx/dlmall` | 2 | 0 | 29 | 31 |
 | `camera/race/racealgorithms` | 2 | 0 | 45 | 47 |
+| `fe/festatebigradio` | 2 | 0 | 32 | 34 |
 | `fe/festatetitle` | 2 | 0 | 5 | 7 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
 | `inseq/inseq` | 2 | 0 | 109 | 111 |
@@ -94,12 +97,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 2 | 0 | 38 | 40 |
 | `scripter/scriptobjcam` | 2 | 0 | 8 | 10 |
 | `scripter/scsndmgr` | 2 | 0 | 6 | 8 |
+| `sound/bankmonitor` | 2 | 0 | 17 | 19 |
 | `sound/ssxAudio` | 2 | 0 | 81 | 83 |
 | `sound/streamsys` | 2 | 0 | 22 | 24 |
 | `ui/uiengine` | 2 | 0 | 13 | 15 |
+| `ui/uivector` | 1 | 1 | 8 | 10 |
 | `util/objectinterface` | 2 | 0 | 9 | 11 |
-| `visualfx/aivisualeffectsman` | 2 | 0 | 3 | 5 |
-| `visualfx/cutscenetransitionman` | 2 | 0 | 6 | 8 |
 | `worldpainter/worldpainterquery` | 2 | 0 | 109 | 111 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
@@ -469,7 +472,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feasyncfile` | 1 | 0 | 13 | 14 |
 | `fe/fefullkeyboard` | 1 | 0 | 47 | 48 |
 | `fe/felocale` | 1 | 0 | 7 | 8 |
-| `fe/festatebigradio` | 1 | 0 | 33 | 34 |
 | `fe/festatecharequip` | 1 | 0 | 46 | 47 |
 | `fe/ovstatelodge` | 1 | 0 | 3 | 4 |
 | `fe/ovstatemission` | 1 | 0 | 3 | 4 |
@@ -483,6 +485,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `movie/ps2/ps2videodriver` | 1 | 0 | 15 | 16 |
 | `object/effectmodifier` | 1 | 0 | 13 | 14 |
 | `object/instancenode` | 1 | 0 | 36 | 37 |
+| `object/physicsmodifier` | 1 | 0 | 1 | 2 |
 | `object/skybox` | 1 | 0 | 1 | 2 |
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
@@ -491,6 +494,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptdbobject` | 1 | 0 | 14 | 15 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
 | `ui/uipair` | 1 | 0 | 0 | 1 |
+| `ui/uisound` | 1 | 0 | 0 | 1 |
 | `util/consoleconfig` | 1 | 0 | 10 | 11 |
 | `visualfx/avalanche` | 1 | 0 | 39 | 40 |
 | `visualfx/splashfx` | 1 | 0 | 15 | 16 |
@@ -5740,10 +5744,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatebigradio`
 
-1 matching, 0 partial, 33 not started (34 total)
+2 matching, 0 partial, 32 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEStateRequestLine::onGainTransition(bool)` | Matching | 100.00% | 72 |
 | `cFEStateRequestLine::getSongCost(int)` | Matching | 100.00% | 8 |
 
 ### `fe/festatecharequip`
@@ -6356,7 +6361,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/physicsmodifier`
 
-0 matching, 0 partial, 2 not started (2 total)
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPhysicsModifier::cPhysicsModifier(void)` | Matching | 86.25% | 32 |
 
 ### `object/railmannode`
 
@@ -6787,7 +6796,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/bankmonitor`
 
-0 matching, 0 partial, 19 not started (19 total)
+2 matching, 0 partial, 17 not started (19 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBankMonitorInstance::Reset` | Matching | 100.00% | 72 |
+| `cBankMonitorInstance::Doppler(float, float)` | Matching | 94.28% | 72 |
 
 ### `sound/banksys`
 
@@ -6991,7 +7005,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uisound`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUISoundInterface::cUISoundInterface(void)` | Matching | 81.67% | 24 |
 
 ### `ui/uistate`
 
@@ -7053,7 +7071,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uivector`
 
-0 matching, 0 partial, 10 not started (10 total)
+1 matching, 1 partial, 8 not started (10 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIVector::update(unsigned short)` | Matching | 94.44% | 72 |
+| `cUIVector::~cUIVector(void)` | Partial | 0.00% | 168 |
 
 ### `util/bxmemcard`
 
@@ -7256,12 +7279,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/aivisualeffectsman`
 
-2 matching, 0 partial, 3 not started (5 total)
+3 matching, 0 partial, 2 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002F0388()` | Matching | 100.00% | 8 |
 | `cAIVisualEffectsMan::construct` | Matching | 92.14% | 56 |
+| `cAIVisualEffectsMan::cAIVisualEffectsMan(void)` | Matching | 86.12% | 32 |
 
 ### `visualfx/angerfx`
 
@@ -7310,12 +7334,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/cutscenetransitionman`
 
-2 matching, 0 partial, 6 not started (8 total)
+3 matching, 0 partial, 5 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCutSceneTransitionMan::EndCutScene(float)` | Matching | 97.50% | 160 |
 | `cCutSceneTransitionMan::Pause(bool)` | Matching | 94.44% | 72 |
+| `cCutSceneTransitionMan::cCutSceneTransitionMan(int)` | Matching | 93.89% | 72 |
 
 ### `visualfx/fxloader`
 

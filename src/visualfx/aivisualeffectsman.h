@@ -5,6 +5,8 @@
 
 // Effects driven by the AI. The vtable pointer follows one word of data; only the virtual slots used by
 // decompiled code are named.
+class cAvalanche;
+
 class cAIVisualEffectsMan {
 public:
     cAIVisualEffectsMan();
@@ -13,9 +15,12 @@ public:
     virtual void update();
     virtual void render();
 
-    /* 0x0 */ int Unknown0;
+    /* 0x0 */ cAvalanche* m_Avalanche;
     // vtable pointer at 0x4
 };
+
+// The AI visual effects manager (PSP name).
+extern cAIVisualEffectsMan* gAIVisualEffectsMan;
 
 // The PS2 implementation. Size 0x8.
 class cPS2AIVisualEffectsMan : public cAIVisualEffectsMan {

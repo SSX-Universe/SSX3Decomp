@@ -1,1 +1,28 @@
-//Known file in project
+#ifndef SOUND_BANKMONITOR_H
+#define SOUND_BANKMONITOR_H
+
+#include "common.h"
+
+// One sound a bank monitor is tracking. Names from the PSP build; the PS2 bools are 4 bytes, so the
+// members from mTwoPlayerPan on are 4 bytes further on. Size 0xC0; only the members used by decompiled
+// code are declared.
+class cBankMonitorInstance {
+public:
+    void StopSound();
+    void Reset();
+    static float Doppler(float delta, float time);
+
+    /* 0x00 */ int mMonitorType; // eMonitorType
+    /* 0x04 */ int mHandle;
+    /* 0x08 */ bool mActive;
+    /* 0x0C */ char mRestartInfo[0x48];
+    /* 0x54 */ int mFading;
+    /* 0x58 */ bool mCloseStateLocked;
+    /* 0x5C */ char Unknown5C[0x54];
+    /* 0xB0 */ int mLastPitch;
+    /* 0xB4 */ int mLastVolume;
+    /* 0xB8 */ int mLastAzimuth;
+    /* 0xBC */ char UnknownBC[0x4];
+};
+
+#endif /* SOUND_BANKMONITOR_H */

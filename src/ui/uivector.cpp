@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ui/uivector.h"
 
 INCLUDE_ASM("ui/uivector", func_003A3280);
 
@@ -23,6 +24,15 @@ INCLUDE_ASM("ui/uivector", setChannelDataKCP__9cUIVectorUiPs);
 INCLUDE_ASM("ui/uivector", render2D__9cUIVectorff);
 
 INCLUDE_ASM("ui/uivector", update__9cUIVectorUs);
+#ifdef SKIP_ASM
+void cUIVector::update(unsigned short ev)
+{
+    if (mpAnim != 0) {
+        mpAnim->updateThing(this, mAnimPlaybackStatus, ev);
+        mpAnim->updateFrame(mAnimPlaybackStatus);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uivector", getSize__9cUIVectorR8t3Vector);
 

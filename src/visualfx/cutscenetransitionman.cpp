@@ -2,6 +2,14 @@
 #include "visualfx/cutscenetransitionman.h"
 
 INCLUDE_ASM("visualfx/cutscenetransitionman", __22cCutSceneTransitionMani);
+#ifdef SKIP_ASM
+cCutSceneTransitionMan::cCutSceneTransitionMan(const int id) : cObjNode(id)
+{
+    mCurrentState = kRegularMode;
+    mNumPause = 0;
+    FindTVParameters();
+}
+#endif
 
 INCLUDE_ASM("visualfx/cutscenetransitionman", StartCutScene__22cCutSceneTransitionManf);
 

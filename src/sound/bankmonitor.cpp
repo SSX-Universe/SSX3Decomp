@@ -1,8 +1,21 @@
 #include "common.h"
+#include "sound/bankmonitor.h"
 
 INCLUDE_ASM("sound/bankmonitor", DonePlaying__20cBankMonitorInstance);
 
 INCLUDE_ASM("sound/bankmonitor", Reset__20cBankMonitorInstance);
+#ifdef SKIP_ASM
+void cBankMonitorInstance::Reset()
+{
+    StopSound();
+    mLastPitch = 0x8000;
+    mLastVolume = -1;
+    mMonitorType = 0;
+    mFading = 0;
+    mCloseStateLocked = false;
+    mLastAzimuth = 0xFFFF;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", IsFree__20cBankMonitorInstance);
 
@@ -13,6 +26,19 @@ INCLUDE_ASM("sound/bankmonitor", ExpScale__Fiff);
 INCLUDE_ASM("sound/bankmonitor", Dist2Vol__20cBankMonitorInstanceiff);
 
 INCLUDE_ASM("sound/bankmonitor", Doppler__20cBankMonitorInstanceff);
+#ifdef SKIP_ASM
+// Pitch multiplier for a sound moving at delta / time, clamped to +-894.08.
+float cBankMonitorInstance::Doppler(float delta, float time)
+{
+    float speed = delta / time;
+    if (speed < -894.08f) {
+        speed = -894.08f;
+    } else if (894.08f < speed) {
+        speed = 894.08f;
+    }
+    return (speed + 8000.0f) * 0.000125f;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", func_002ABCE8);
 

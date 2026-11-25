@@ -11,6 +11,7 @@ struct t4Matrix;
 class cObjNode {
 public:
     cObjNode() { Next = 0; Prev = 0; }
+    cObjNode(const int id);
 
     virtual ~cObjNode();
     virtual void update();
