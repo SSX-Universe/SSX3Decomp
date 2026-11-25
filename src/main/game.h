@@ -59,6 +59,8 @@ public:
     static tPauseState Stack[8];
 };
 
+class cMultiParticleMan;
+
 class cGame : public cAppModule {
 public:
     cGame();
@@ -72,6 +74,7 @@ public:
     int getCurrentState();
     cGameState* getCurrentStateInstance() { return mCurrentState; }
     cBXNash* getNash() { return BXNash; }
+    cMultiParticleMan* getMultiParticleMan() const;
     cInstanceMan* getInstanceMan() { return InstanceMan; }
     void setPreloadState(int iNextState);
     bool canUserActivatePauseMenu();
@@ -86,7 +89,9 @@ public:
     /* 0x20 */ cBXNash* BXNash;
     /* 0x24 */ char Unknown24[0x4];
     /* 0x28 */ cReplay* Replay; // PSP 0x30
-    /* 0x2C */ char Unknown2C[0x1C];
+    /* 0x2C */ char Unknown2C[0x14];
+    /* 0x40 */ cMultiParticleMan* MultiParticleMan;
+    /* 0x44 */ char Unknown44[0x4];
     /* 0x48 */ cUIEngine* UI; // the PSP build has its Apt in-game UI after it
     /* 0x4C */ char Unknown4C[0x10];
     /* 0x5C */ cTransitionMan* TransitionMan[2]; // one per player
