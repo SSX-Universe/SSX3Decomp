@@ -1,7 +1,20 @@
 #include "common.h"
 #include "fe/ovstatemission.h"
+#include "bx/hashname.h"
+#include "ui/uithing.h"
 
 INCLUDE_ASM("fe/ovstatemission", onWidgetCreate__27cOVState_BIGCHALLENGE_STARTP8cUIThing);
+#ifdef SKIP_ASM
+// Tags the yes and no buttons so the menu can tell them apart.
+void cOVState_BIGCHALLENGE_START::onWidgetCreate(cUIThing* thing)
+{
+    if (thing->getHashName() == GetHashValue32("yes")) {
+        thing->setMiscData(0);
+    } else if (thing->getHashName() == GetHashValue32("no")) {
+        thing->setMiscData(1);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemission", func_001F7548);
 
