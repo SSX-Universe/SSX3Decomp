@@ -21,6 +21,12 @@ INCLUDE_ASM("render/particle", setPlane__16tParticleEmitterRC8t4VectorN21);
 INCLUDE_ASM("render/particle", func_0036CFA8);
 
 INCLUDE_ASM("render/particle", stopMotion__16tParticleEmitter);
+#ifdef SKIP_ASM
+void tParticleEmitter::stopMotion()
+{
+    Xi = t4Vector::Zero;
+}
+#endif
 
 INCLUDE_ASM("render/particle", func_0036D020);
 
