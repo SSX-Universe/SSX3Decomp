@@ -40,6 +40,7 @@ public:
     void setInputMap(char map);
     void setScrollableMenu(unsigned char numItems);
     void setSelectedByIndex(unsigned char index);
+    char getSelectedIndex() const { return mScrollItemCurrent; }
 
     // mAttrMenu (tAttrMenu in the PSP build); declared inline so the chars after it share its word, as on PS2.
     /* 0x90 */ unsigned int mCreateThread : 1;

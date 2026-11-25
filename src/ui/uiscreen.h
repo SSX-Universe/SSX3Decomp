@@ -28,7 +28,7 @@ struct tUIObjectBlock {
 
 class cUIThing;
 
-class cUIScreen {
+class cUIScreen : public cListNode {
 public:
     unsigned short getFrameByLabel(unsigned int hashname);
     cUIEngine* getEngine() { return mpState->getEngine(); }
@@ -39,7 +39,7 @@ public:
     cUIThread* playFrame(unsigned short frame, cUIThread::tType type);
     void jumpToFrame(unsigned short frame);
 
-    /* 0x00 */ char Unknown00[0x18];
+    /* 0x0C */ char Unknown0C[0xC];
     /* 0x18 */ cList mThreads;
     /* 0x34 */ tUIKeyframeBlock* mpKeyframeBlock;
     /* 0x38 */ tUIObjectBlock* mpObjectBlock;
