@@ -149,7 +149,8 @@ public:
     /* 0x38 */ int iNumberMissionRiders;
     /* 0x3C */ int iNumberAI;
     /* 0x40 */ int iLocationIdx;
-    /* 0x44 */ char Unknown44[0x5];
+    /* 0x44 */ int iRaceTime;
+    /* 0x48 */ char cGameMode;
     /* 0x49 */ char cGamePath; // 0x3D in the PSP build
 };
 
@@ -242,6 +243,8 @@ public:
     static tBESectionDB sectionDB[60];
     static tBEMissionInfoDB missionInfo[88]; // 52 in the PSP build
     static tBEPictureDB pictureDB[22];
+    // The most AI riders allowed, by game path and game mode (the PSP table has eight modes; its name is unknown).
+    static unsigned int maxAIRiders[][7];
 };
 
 #endif /* BE_BELIBRARY_H */
