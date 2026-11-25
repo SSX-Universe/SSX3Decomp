@@ -152,6 +152,17 @@ INCLUDE_ASM("fe/fefullkeyboard", onInputBegin__14cKeyboardPopupP8cUIInput);
 INCLUDE_ASM("fe/fefullkeyboard", fillSelectableKeys__14cKeyboardPopup);
 
 INCLUDE_ASM("fe/fefullkeyboard", setIncludeKey__14cKeyboardPopup19eScreenFullKeyboardb13eKeyStateType);
+#ifdef SKIP_ASM
+void cKeyboardPopup::setIncludeKey(eScreenFullKeyboard key, bool include, eKeyStateType state)
+{
+    if (state == eKeyStateType_Reg || state == eKeyStateType_Both) {
+        mbRegular[key] = include;
+    }
+    if (state == eKeyStateType_Alt || state == eKeyStateType_Both) {
+        mbAlternate[key] = include;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", func_001CE408);
 
