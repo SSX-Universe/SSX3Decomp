@@ -44,6 +44,22 @@ INCLUDE_ASM("animation/animsequencer", func_00313AD8);
 INCLUDE_ASM("animation/animsequencer", func_00313B38);
 
 INCLUDE_ASM("animation/animsequencer", removeEndTrigger__13cAnimSequencei);
+#ifdef SKIP_ASM
+// Removes the first end trigger with this ID.
+void cAnimSequence::removeEndTrigger(int trigger)
+{
+    for (tTrigger** link = &Triggers; *link != 0; link = &(*link)->Next) {
+        if ((*link)->ID == trigger) {
+            tTrigger* t = *link;
+            if (t->IsEndTrigger) {
+                *link = t->Next;
+                delete t;
+                return;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", removeAllTriggers__13cAnimSequence);
 #ifdef SKIP_ASM

@@ -112,6 +112,17 @@ INCLUDE_ASM("scripter/ssxscriptengine", OnScriptUpdate__8tNISListiP17cScriptPlay
 INCLUDE_ASM("scripter/ssxscriptengine", OnScriptStopping__8tNISListiP17cScriptPlayerMain);
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnScriptStop__8tNISListiP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+// A transport script going away clears the custom irradiance again.
+void tNISList::OnScriptStop(int requestHandle, cScriptPlayerMain* player)
+{
+    if (IsPlayingScriptOwner(player)) {
+        if (GetSSXScriptHeader(player)->isTransport) {
+            cRenderStateMan::setCustomIrradiance(0);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", SetupNextScript__8tNISListib);
 
@@ -274,8 +285,25 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00279040);
 INCLUDE_ASM("scripter/ssxscriptengine", func_00279070);
 
 INCLUDE_ASM("scripter/ssxscriptengine", ResetNISList__16cSSXScriptEngine8eNISList);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::ResetNISList(eNISList list)
+{
+    mpNISLists[list].Reset(true);
+    if (mPlayingNISList == list) {
+        ClearNISPlayListState();
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", ResetNISListAll__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::ResetNISListAll()
+{
+    for (int i = 0; i < 2; i++) {
+        ResetNISList((eNISList)i);
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00279148);
 
@@ -306,6 +334,14 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00279428);
 INCLUDE_ASM("scripter/ssxscriptengine", func_00279458);
 
 INCLUDE_ASM("scripter/ssxscriptengine", ResetIdleListAll__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::ResetIdleListAll()
+{
+    for (int i = 0; i < 2; i++) {
+        mpIdleLists[i].Reset(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_002794E0);
 
@@ -398,6 +434,18 @@ INCLUDE_ASM("scripter/ssxscriptengine", PurgeScriptBank__16cSSXScriptEnginei);
 INCLUDE_ASM("scripter/ssxscriptengine", CancelAsyncLoadScriptBank__16cSSXScriptEngineii);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetNextAvailableAsyncBankID__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+// Banks 0 and 1 are reserved; returns -1 when all the others are in use.
+int cSSXScriptEngine::GetNextAvailableAsyncBankID()
+{
+    for (int i = 2; i < 10; i++) {
+        if (mScriptDataBanks[i].IsAvailable()) {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetBankNumberByDataIdentifier__16cSSXScriptEngineii);
 
@@ -447,5 +495,5 @@ int cSSXScriptEngine::IsBankLoading(int bankNum)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027BF90);
+INCLUDE_ASM("scripter/ssxscriptengine", ClearNISPlayListState__16cSSXScriptEngine);
 

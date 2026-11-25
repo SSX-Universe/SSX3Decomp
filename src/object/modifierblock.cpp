@@ -64,11 +64,11 @@ INCLUDE_ASM("object/modifierblock", func_00353098);
 
 INCLUDE_ASM("object/modifierblock", func_003530D0);
 
-INCLUDE_ASM("object/modifierblock", func_00353118);
+INCLUDE_ASM("object/modifierblock", remUVScrollModifier__14tModifierBlock);
 
-INCLUDE_ASM("object/modifierblock", func_00353150);
+INCLUDE_ASM("object/modifierblock", remTexFlipModifier__14tModifierBlock);
 
-INCLUDE_ASM("object/modifierblock", func_00353188);
+INCLUDE_ASM("object/modifierblock", remPhysicsModifier__14tModifierBlock);
 
 INCLUDE_ASM("object/modifierblock", func_003531D0);
 

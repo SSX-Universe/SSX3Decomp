@@ -4,6 +4,14 @@
 INCLUDE_ASM("visualfx/snowfall", __8cSnowBoxi12eSnowBoxTypeffff);
 
 INCLUDE_ASM("visualfx/snowfall", resetWind__8cSnowBox);
+#ifdef SKIP_ASM
+void cSnowBox::resetWind()
+{
+    mTotalTimeToWindChange = 0.0f;
+    mResetWind = true;
+    mCurrentTimeToWindChange = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("visualfx/snowfall", func_002E4F28);
 

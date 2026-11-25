@@ -30,6 +30,18 @@ void cCameraTriggerMan::initOnRestart()
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", cleanupOnExit__17cCameraTriggerMan);
+#ifdef SKIP_ASM
+void cCameraTriggerMan::cleanupOnExit()
+{
+    ActiveTriggerList[0].purge();
+    ActiveTriggerList[1].purge();
+    CameraTriggerStack[0].init();
+    CameraTriggerStack[1].init();
+    purge();
+    TriggerList.init();
+    cCamera::resetChaseControllerSwitches();
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CA08__Fv);
 #ifdef SKIP_ASM

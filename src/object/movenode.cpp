@@ -1,4 +1,5 @@
 #include "common.h"
+#include "object/effectmodifier.h"
 #include "object/movenode.h"
 #include "object/modifierblock.h"
 #include "bx/memman.h"
@@ -22,12 +23,57 @@ void cMoveNode::addModifierBlock()
 INCLUDE_ASM("object/movenode", addTransformModifier__9cMoveNodeP18cTransformModifier);
 
 INCLUDE_ASM("object/movenode", addUVScrollModifier__9cMoveNodeP17cUVScrollModifier);
+#ifdef SKIP_ASM
+// A node has at most one: an existing one is removed first.
+void cMoveNode::addUVScrollModifier(cUVScrollModifier* modifier)
+{
+    if (ModifierBlock == 0) {
+        addModifierBlock();
+    } else {
+        ModifierBlock->remUVScrollModifier();
+    }
+    ModifierBlock->UVScroll = modifier;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addTexFlipModifier__9cMoveNodeP16cTexFlipModifier);
+#ifdef SKIP_ASM
+// A node has at most one: an existing one is removed first.
+void cMoveNode::addTexFlipModifier(cTexFlipModifier* modifier)
+{
+    if (ModifierBlock == 0) {
+        addModifierBlock();
+    } else {
+        ModifierBlock->remTexFlipModifier();
+    }
+    ModifierBlock->TexFlip = modifier;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addPhysicsModifier__9cMoveNodeP16cPhysicsModifier);
+#ifdef SKIP_ASM
+// A node has at most one: an existing one is removed first.
+void cMoveNode::addPhysicsModifier(cPhysicsModifier* modifier)
+{
+    if (ModifierBlock == 0) {
+        addModifierBlock();
+    } else {
+        ModifierBlock->remPhysicsModifier();
+    }
+    ModifierBlock->Physics = modifier;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addEffectModifier__9cMoveNodeP15cEffectModifier);
+#ifdef SKIP_ASM
+void cMoveNode::addEffectModifier(cEffectModifier* modifier)
+{
+    if (ModifierBlock == 0) {
+        addModifierBlock();
+    }
+    ModifierBlock->Effect.add(modifier);
+}
+#endif
 
 INCLUDE_ASM("object/movenode", func_003556A8);
 

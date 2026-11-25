@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,270 | 8.42% |
+| Matching | 1,283 | 8.50% |
 | Partial | 39 | 0.26% |
-| Not started | 13,783 | 91.33% |
+| Not started | 13,770 | 91.24% |
 | **Total** | **15,092** | |
 
-Code matched: 80,624 of 3,321,060 bytes (2.43%).
+Code matched: 81,632 of 3,321,060 bytes (2.46%).
 
 ## Per-file summary
 
@@ -29,18 +29,18 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
+| `scripter/ssxscriptengine` | 25 | 0 | 115 | 140 |
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
-| `scripter/ssxscriptengine` | 20 | 0 | 120 | 140 |
 | `ai/ridermetrix` | 17 | 0 | 48 | 65 |
 | `be/beintnewrace` | 14 | 1 | 15 | 30 |
 | `be/beintplayer` | 14 | 1 | 41 | 56 |
 | `ui/uistate` | 14 | 0 | 5 | 19 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
+| `animation/animsequencer` | 10 | 0 | 28 | 38 |
 | `be/beintmission` | 9 | 1 | 42 | 52 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
-| `animation/animsequencer` | 9 | 0 | 29 | 38 |
-| `camera/trigger/cameratriggerman` | 9 | 0 | 11 | 20 |
+| `camera/trigger/cameratriggerman` | 10 | 0 | 10 | 20 |
 | `fe/fefullkeyboard` | 9 | 0 | 39 | 48 |
 | `fe/fememcard` | 8 | 1 | 57 | 66 |
 | `fe/fepopup` | 7 | 2 | 73 | 82 |
@@ -67,6 +67,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintscore` | 5 | 0 | 16 | 21 |
 | `fe/festatebigradio` | 5 | 0 | 29 | 34 |
 | `main/game` | 5 | 0 | 32 | 37 |
+| `object/movenode` | 5 | 0 | 56 | 61 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `scripter/scriptobj` | 5 | 0 | 3 | 8 |
 | `world/streamman` | 5 | 0 | 6 | 11 |
@@ -122,6 +123,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamemode` | 2 | 0 | 8 | 10 |
 | `main/ssxapp` | 2 | 0 | 15 | 17 |
 | `object/flagnode` | 2 | 0 | 25 | 27 |
+| `replay/playbackman` | 2 | 0 | 18 | 20 |
 | `replay/replaycache` | 2 | 0 | 9 | 11 |
 | `scripter/scriptobjcam` | 2 | 0 | 8 | 10 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
@@ -130,6 +132,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiengine` | 2 | 0 | 13 | 15 |
 | `ui/uiscreen` | 2 | 0 | 30 | 32 |
 | `util/comm/commendian` | 2 | 0 | 1 | 3 |
+| `visualfx/snowfall` | 2 | 0 | 9 | 11 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_postpause` | 1 | 0 | 0 | 1 |
@@ -513,7 +516,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commsystem` | 1 | 0 | 19 | 20 |
 | `object/effectmodifier` | 1 | 0 | 13 | 14 |
 | `object/floatingnode` | 1 | 0 | 0 | 1 |
-| `object/movenode` | 1 | 0 | 60 | 61 |
 | `object/physicsmodifier` | 1 | 0 | 1 | 2 |
 | `object/skybox` | 1 | 0 | 1 | 2 |
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
@@ -522,7 +524,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/font` | 1 | 0 | 20 | 21 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
-| `replay/playbackman` | 1 | 0 | 19 | 20 |
 | `scripter/scriptdbobject` | 1 | 0 | 14 | 15 |
 | `scripter/scriptentitycam` | 1 | 0 | 2 | 3 |
 | `scripter/videngine` | 1 | 0 | 6 | 7 |
@@ -538,7 +539,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uivector` | 1 | 0 | 9 | 10 |
 | `util/consoleconfig` | 1 | 0 | 10 | 11 |
 | `visualfx/renderstateman` | 1 | 0 | 72 | 73 |
-| `visualfx/snowfall` | 1 | 0 | 10 | 11 |
 | `visualfx/splashfx` | 1 | 0 | 15 | 16 |
 | `visualfx/transitionman` | 1 | 0 | 14 | 15 |
 | `visualfx/worldlightman` | 1 | 0 | 11 | 12 |
@@ -5347,7 +5347,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animsequencer`
 
-9 matching, 0 partial, 29 not started (38 total)
+10 matching, 0 partial, 28 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5358,6 +5358,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimSequencer::expireAll` | Matching | 100.00% | 104 |
 | `cAnimSequencer::fadeOutAndExpireAll(float)` | Matching | 100.00% | 72 |
 | `cAnimSequencer::removeAllEndTriggers(int)` | Matching | 100.00% | 72 |
+| `cAnimSequence::removeEndTrigger(int)` | Matching | 95.83% | 96 |
 | `cAnimSequencer::getSequence(int)` | Matching | 90.00% | 40 |
 | `cAnimSequencer::init` | Matching | 75.00% | 16 |
 
@@ -5764,11 +5765,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggerman`
 
-9 matching, 0 partial, 11 not started (20 total)
+10 matching, 0 partial, 10 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCameraTriggerMan::initOnRestart` | Matching | 100.00% | 72 |
+| `cCameraTriggerMan::cleanupOnExit` | Matching | 100.00% | 88 |
 | `func_0016CA08()` | Matching | 100.00% | 8 |
 | `func_0016CA10()` | Matching | 100.00% | 8 |
 | `func_0016CF40()` | Matching | 100.00% | 8 |
@@ -6554,10 +6556,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/movenode`
 
-1 matching, 0 partial, 60 not started (61 total)
+5 matching, 0 partial, 56 not started (61 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMoveNode::addUVScrollModifier(cUVScrollModifier *)` | Matching | 95.45% | 88 |
+| `cMoveNode::addTexFlipModifier(cTexFlipModifier *)` | Matching | 95.45% | 88 |
+| `cMoveNode::addPhysicsModifier(cPhysicsModifier *)` | Matching | 95.45% | 88 |
+| `cMoveNode::addEffectModifier(cEffectModifier *)` | Matching | 95.00% | 80 |
 | `cMoveNode::addModifierBlock` | Matching | 94.44% | 72 |
 
 ### `object/objnode`
@@ -6864,10 +6870,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/playbackman`
 
-1 matching, 0 partial, 19 not started (20 total)
+2 matching, 0 partial, 18 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPlaybackMan::stopPerform` | Matching | 100.00% | 40 |
 | `cPlaybackMan::stop` | Matching | 100.00% | 88 |
 
 ### `replay/replay`
@@ -7002,18 +7009,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-20 matching, 0 partial, 120 not started (140 total)
+25 matching, 0 partial, 115 not started (140 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `tNISList::PlayNextScriptOnAvailable` | Matching | 100.00% | 56 |
 | `tSSXScriptBankInfo::Clear` | Matching | 100.00% | 24 |
 | `cSSXScriptEngine::DeInit` | Matching | 100.00% | 8 |
+| `cSSXScriptEngine::ResetNISList(eNISList)` | Matching | 100.00% | 88 |
 | `cSSXScriptEngine::OnScriptDataReleased(int)` | Matching | 100.00% | 56 |
 | `cSSXScriptEngine::AllocScriptSetupInfo` | Matching | 100.00% | 24 |
 | `cSSXScriptEngine::IsBankLoading(int)` | Matching | 100.00% | 64 |
 | `cSSXScriptEngine::AttachAnchorDataTable(int, char const *)` | Matching | 99.94% | 72 |
 | `tNISList::OnScriptPlay(int, cScriptPlayerMain *)` | Matching | 99.50% | 80 |
+| `cSSXScriptEngine::ResetIdleListAll` | Matching | 95.45% | 88 |
+| `tNISList::OnScriptStop(int, cScriptPlayerMain *)` | Matching | 95.00% | 80 |
+| `cSSXScriptEngine::ResetNISListAll` | Matching | 95.00% | 80 |
+| `cSSXScriptEngine::GetNextAvailableAsyncBankID` | Matching | 95.00% | 80 |
 | `cSSXScriptEngine::IsLoadTrackComplete` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::IsPauseMenuAllowed` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::OnPendingDataCancelled(int)` | Matching | 94.44% | 72 |
@@ -7674,11 +7686,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/snowfall`
 
-1 matching, 0 partial, 10 not started (11 total)
+2 matching, 0 partial, 9 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSnowFall::readFromReplayFrame(cBxReplayFrame *)` | Matching | 95.45% | 88 |
+| `cSnowBox::resetWind` | Matching | 83.33% | 24 |
 
 ### `visualfx/speedboostfx`
 

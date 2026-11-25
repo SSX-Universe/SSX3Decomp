@@ -10,6 +10,7 @@ class cEffectLink {
 public:
     cEffectLink() {}
     virtual ~cEffectLink();
+    void add(cEffectLink* link);
 
     /* 0x0 */ cEffectLink* Next;
     /* 0x4 */ cEffectLink* Prev;

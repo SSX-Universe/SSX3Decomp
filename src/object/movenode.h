@@ -9,9 +9,17 @@ struct tModifierBlock;
 // A moving object in the world. Only the members used by decompiled code are declared (PS2 offsets; the PSP
 // build has ModifierBlock at 0x18). Virtual order from the retail vtable (0x00491028, 51 slots): slots 47-51
 // are its new virtuals (slot 48 is setupOverlapSystem by symbol; the others follow the PSP declaration order).
+class cUVScrollModifier;
+class cTexFlipModifier;
+class cPhysicsModifier;
+class cEffectModifier;
 class cMoveNode : public cInstanceNode {
 public:
     void addModifierBlock();
+    void addUVScrollModifier(cUVScrollModifier* modifier);
+    void addTexFlipModifier(cTexFlipModifier* modifier);
+    void addPhysicsModifier(cPhysicsModifier* modifier);
+    void addEffectModifier(cEffectModifier* modifier);
 
     virtual void updateAnimState();
     virtual void setupOverlapSystem();

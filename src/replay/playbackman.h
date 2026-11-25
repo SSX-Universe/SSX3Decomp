@@ -10,6 +10,7 @@ public:
     void stop();
     void stopPreview();
     void stopPerform();
+    void restoreFrame();
 
     /* 0x00 */ char Unknown00[0x70];
     /* 0x70 */ int State;

@@ -31,6 +31,8 @@ public:
     void setInGameTriggers();
     void resolve(tResourceID resourceId, char* fileBuffer);
     void initOnRestart();
+    void purge();
+    void cleanupOnExit();
     void init();
 
     /* 0x00 */ cCameraTriggerList TriggerList;

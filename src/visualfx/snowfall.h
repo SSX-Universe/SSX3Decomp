@@ -9,6 +9,12 @@ class cBxReplayFrame;
 class cSnowBox {
 public:
     void resetWind();
+
+    /* 0x00 */ char Unknown00[0x90];
+    /* 0x90 */ float mCurrentTimeToWindChange;
+    /* 0x94 */ float mTotalTimeToWindChange;
+    /* 0x98 */ char Unknown98[0x18];
+    /* 0xB0 */ bool mResetWind;
 };
 
 class cSnowFall {

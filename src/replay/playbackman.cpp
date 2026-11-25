@@ -23,7 +23,7 @@ INCLUDE_ASM("replay/playbackman", func_0026CBB0);
 
 INCLUDE_ASM("replay/playbackman", func_0026CBB8);
 
-INCLUDE_ASM("replay/playbackman", func_0026CC18);
+INCLUDE_ASM("replay/playbackman", restoreFrame__12cPlaybackMan);
 
 INCLUDE_ASM("replay/playbackman", func_0026CC48);
 
@@ -32,6 +32,13 @@ INCLUDE_ASM("replay/playbackman", stopPreview__12cPlaybackMan);
 INCLUDE_ASM("replay/playbackman", func_0026CD98);
 
 INCLUDE_ASM("replay/playbackman", stopPerform__12cPlaybackMan);
+#ifdef SKIP_ASM
+void cPlaybackMan::stopPerform()
+{
+    restoreFrame();
+    State = 0;
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", stop__12cPlaybackMan);
 #ifdef SKIP_ASM

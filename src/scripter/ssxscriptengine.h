@@ -12,6 +12,8 @@ struct tSSXScriptBankInfo {
     /* 0x04 */ int dataIdentifier;  // -1 when unused
     /* 0x08 */ int asyncHandle;
     /* 0x0C */ bool dynamicMem;
+
+    bool IsAvailable() { return asyncHandle == 0 && dataBankHandle == 0; }
 };
 
 // The base script engine. Only its size is known so far.
@@ -84,6 +86,13 @@ tSSXScriptHeader* GetSSXScriptHeader(cScriptPlayerMain* player);
 // A queue of scripted sequences (NIS). Size 0xCC.
 class cSSXScriptEngine;
 
+enum eNISList {
+    keNISList_Main = 0,
+    keNISList_AuxTransition = 1,
+    keNISList_TestScripts = 2,
+    keNISList_Num = 3,
+};
+
 struct tResourceID;
 
 // One queued scripted sequence. Size 0x1C.
@@ -123,6 +132,8 @@ struct tNISList {
     void WaitOnPendingNextScript();
     void PlayNextScript();
     void PlayNextScriptOnAvailable();
+    void Reset(bool resetList);
+    void OnScriptStop(int requestHandle, cScriptPlayerMain* player);
     bool IsPlayingScriptOwner(cScriptPlayerMain* player);
     void OnScriptPlay(int requestHandle, cScriptPlayerMain* player);
 
@@ -156,6 +167,9 @@ public:
     tSSXScriptSetupInfo* AllocScriptSetupInfo();
     void ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info);
     void DeInit();
+    void ResetNISList(eNISList list);
+    void ClearNISPlayListState();
+    int GetNextAvailableAsyncBankID();
     void UpdateLoad();
     int IsBankLoading(int bankNum);
     void AttachAnchorDataTable(int worldSectionID, const char* pData);

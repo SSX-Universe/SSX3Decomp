@@ -1305,6 +1305,12 @@ resetWind__8cSnowBox = 0x002E4F10; //type:func
 
 FILESYS_addbigsync = 0x003DED50; //type:func
 
+remUVScrollModifier__14tModifierBlock = 0x00353118; //type:func
+remTexFlipModifier__14tModifierBlock = 0x00353150; //type:func
+remPhysicsModifier__14tModifierBlock = 0x00353188; //type:func
+ClearNISPlayListState__16cSSXScriptEngine = 0x0027BF90; //type:func
+restoreFrame__12cPlaybackMan = 0x0026CC18; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1851,7 +1857,7 @@ cSortObjNode_cSortObjNode = 0x003548C0; //type:func
 cInstanceNode_cInstanceNode = 0x0034FB90; //type:func
 getBoundBoxInfo__C13cInstanceNodeR9tBoundBoxRf = 0x00350570; //type:func
 copyInstance__12cInstanceManP15tInstanceRecordT1 = 0x00351270; //type:func
-cEffectLink_add = 0x00345700; //type:func
+add__11cEffectLinkP11cEffectLink = 0x00345700; //type:func
 cRailModifier_buildXform = 0x0035C0E8; //type:func
 __14tModifierBlock = 0x00352AA8; //type:func
 setBoundBox__14tModifierBlockRC9tBoundBox = 0x00352BC0; //type:func
