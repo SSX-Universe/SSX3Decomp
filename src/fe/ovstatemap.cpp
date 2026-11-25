@@ -1,8 +1,21 @@
 #include "common.h"
+#include "fe/ovstatemap.h"
 
 INCLUDE_ASM("fe/ovstatemap", func_002009D0);
 
 INCLUDE_ASM("fe/ovstatemap", onGainTransition__15cUITemplate_MAPb);
+#ifdef SKIP_ASM
+bool cUITemplate_MAP::onGainTransition(bool gained)
+{
+    if (gained) {
+        setupMenuFocus(mMapState);
+        setupMenus();
+        setupLocationInfo();
+        setShowInfo(mShowInfo);
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onGainFocus__15cUITemplate_MAP);
 
