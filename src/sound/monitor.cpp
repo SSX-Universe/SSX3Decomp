@@ -19,6 +19,12 @@ INCLUDE_ASM("sound/monitor", func_002AD980);
 INCLUDE_ASM("sound/monitor", func_002AD990);
 
 INCLUDE_ASM("sound/monitor", MONITOR_Callback__Fv);
+#ifdef SKIP_ASM
+void MONITOR_Callback()
+{
+    gMonitor->MONITOR_Update();
+}
+#endif
 
 INCLUDE_ASM("sound/monitor", __8cMonitor14eSOUNDDEF_MODE);
 
