@@ -285,6 +285,12 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00277248);
 INCLUDE_ASM("scripter/ssxscriptengine", IsPausedPendingNextScript__8tNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsInTransition__8tNISList);
+#ifdef SKIP_ASM
+bool tNISList::IsInTransition()
+{
+    return mInScriptTransition;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnScriptPlay__8tNISListiP17cScriptPlayerMain);
 #ifdef SKIP_ASM

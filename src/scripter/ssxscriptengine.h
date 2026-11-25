@@ -198,6 +198,7 @@ struct tNISList {
     void Pause(bool pauseList);
     void DoPause(bool pauseList, bool isPauseOnLoading);
     int GetLength();
+    bool IsInTransition();
     int GetState();
     bool IsSkipAllowed();
     int GetScriptCategory(int index);
