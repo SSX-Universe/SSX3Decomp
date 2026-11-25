@@ -56,6 +56,7 @@ public:
     void stopReplay();
     void stopAutoReplay();
     void cancelMarkInstantReplay();
+    void startInstantReplay();
     void cancelMarkHighlight(int playerId);
     void purge();
     void setReplayPadNum(int padNum);
@@ -91,6 +92,7 @@ public:
     /* 0x618 */ int Cmd;
     /* 0x61C */ bool AutoReplay;
     /* 0x620 */ bool InstantReplay;
+    /* 0x624 */ bool StartInstantReplay; // PSP 0x89A
 };
 
 int findPlayerId(int index);
