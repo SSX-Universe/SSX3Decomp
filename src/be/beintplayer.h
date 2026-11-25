@@ -2,6 +2,7 @@
 #define BE_BEINTPLAYER_H
 
 #include "common.h"
+#include "be/be.h"
 #include "be/belibrary.h"
 
 class cReplayFramePtr;
@@ -33,6 +34,8 @@ public:
     static cBENewPlayerInterface* instance;
     static int getPlayerID(int rider);
     eBELocationID getLastHub(int rider) const;
+    bool isPeakLocked(int rider, eBEPeakID peak) const;
+    bool isPeakLocked(int profile, eBECharacters character, eBEPeakID peak) const;
     static bool isMissionMan(int rider);
     void setPlayerName(int player, const char* name);
     int getPlayerCharID(int player) const;

@@ -59,9 +59,16 @@ INCLUDE_ASM("be/beintplayer", func_00145E68);
 
 INCLUDE_ASM("be/beintplayer", func_00145EF0);
 
-INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_isPeakLocked);
+INCLUDE_ASM("be/beintplayer", isPeakLocked__C21cBENewPlayerInterfacei13eBECharacters9eBEPeakID);
 
-INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_isPeakLocked1);
+INCLUDE_ASM("be/beintplayer", isPeakLocked__C21cBENewPlayerInterfacei9eBEPeakID);
+#ifdef SKIP_ASM
+bool cBENewPlayerInterface::isPeakLocked(int rider, eBEPeakID peak) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    return isPeakLocked(profile, (eBECharacters)cBELibrary::getCharacterID(rider), peak);
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_00146070);
 
