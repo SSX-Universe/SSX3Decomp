@@ -14,6 +14,16 @@ cScriptObject::cScriptObject(int objType)
 #endif
 
 INCLUDE_ASM("scripter/scriptobj", _$_13cScriptObject);
+#ifdef SKIP_ASM
+// Leaves the script database if the object is still registered.
+cScriptObject::~cScriptObject()
+{
+    if (mObjID != -1 && mObjID != 0) {
+        DeInitScriptObject();
+        mObjID = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobj", InitScriptObject__13cScriptObject);
 #ifdef SKIP_ASM
