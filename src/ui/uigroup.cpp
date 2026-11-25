@@ -26,6 +26,19 @@ cUIThing* cUIGroup::getObjectByHashName(unsigned int hashName)
 #endif
 
 INCLUDE_ASM("ui/uigroup", updateLocale__8cUIGroup);
+#ifdef SKIP_ASM
+// Refreshes the localised text of every child.
+void cUIGroup::updateLocale()
+{
+    cUIThing* child = static_cast<cUIThing*>(mList.first());
+    if (child != 0) {
+        do {
+            child->updateLocale();
+            child = static_cast<cUIThing*>(child->next());
+        } while (!child->isSentinel());
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uigroup", onInput__8cUIGroupPC8cUIInput);
 
