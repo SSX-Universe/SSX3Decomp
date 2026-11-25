@@ -153,7 +153,16 @@ void cBENewRaceInterface::assignPlayer(int player, int rider)
 }
 #endif
 
-INCLUDE_ASM("be/beintnewrace", cBENewRaceInterface_setNumberAI);
+INCLUDE_ASM("be/beintnewrace", setNumberAI__19cBENewRaceInterfaceUi);
+#ifdef SKIP_ASM
+// Sets the AI rider count and reports whether it's within the limit for the race type.
+bool cBENewRaceInterface::setNumberAI(unsigned int number)
+{
+    newRace.iNumberAI = number;
+    newRace.iNumberRiders = newRace.iNumberHumans + number + newRace.iNumberMissionRiders;
+    return number <= cBELibrary::maxAIRiders[newRace.cGamePath][newRace.cGameMode];
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", setGameMode__19cBENewRaceInterface11eBEGameMode);
 

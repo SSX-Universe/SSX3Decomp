@@ -13,6 +13,7 @@ public:
     static cBENewRaceInterface* getThis();
     void assignPlayer(int player, int rider);
     void setNumberHumans(int number);
+    bool setNumberAI(unsigned int number);
     void setNumberMission(int number);
     const tBELocationDB* getLocation() const;
     int getLocationID() const;
