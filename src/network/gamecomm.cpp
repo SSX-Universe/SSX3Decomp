@@ -1,6 +1,14 @@
 #include "common.h"
+#include "bx/memman.h"
+#include "network/gamecomm.h"
 
-INCLUDE_ASM("network/gamecomm", cGameComm_construct);
+INCLUDE_ASM("network/gamecomm", construct__9cGameCommii);
+#ifdef SKIP_ASM
+void cGameComm::construct(int playerID, int numPlayers)
+{
+    instance = new ("cGameComm", 0x20000000, 0) cGameComm(playerID, numPlayers);
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", func_00256C50);
 
