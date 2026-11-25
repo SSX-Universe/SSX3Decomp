@@ -36,6 +36,22 @@ bool cBankMonitorInstance::IsFree()
 INCLUDE_ASM("sound/bankmonitor", func_002ABBD8);
 
 INCLUDE_ASM("sound/bankmonitor", ExpScale__Fiff);
+#ifdef SKIP_ASM
+// Volume at a distance: a squared fall-off that reaches 0 at vanish.
+int ExpScale(int Vol, float Dist, float Vanish)
+{
+    Dist -= 0.5f;
+    if (Dist < 0.0f) {
+        Dist = 0.0f;
+    }
+    int result = 0;
+    if (Dist < Vanish && 0.0f < Vanish) {
+        float scale = (Vanish - Dist) / Vanish;
+        result = (int)(scale * scale * Vol);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", Dist2Vol__20cBankMonitorInstanceiff);
 
