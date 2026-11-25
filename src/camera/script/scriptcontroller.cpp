@@ -1,5 +1,6 @@
 #include "common.h"
 #include "camera/cameracontroller.h"
+#include "camera/cameraalgolist.h"
 #include "scripter/scriptobjcam.h"
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167DE8);
@@ -239,6 +240,12 @@ void cScriptCameraController::removeCamera(cScriptObjCamera* scriptCamera)
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", addAlgorithm__23cScriptCameraControllerP16cCameraAlgorithmb);
+#ifdef SKIP_ASM
+void cScriptCameraController::addAlgorithm(cCameraAlgorithm* algorithm, bool replace)
+{
+    getAlgorithmList()->insert(algorithm, 1.0f, replace);
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", update__23cScriptCameraController);
 
