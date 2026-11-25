@@ -152,10 +152,17 @@ public:
     /* 0x34 */ char Unknown34[0xC];
 };
 
+// What a chase camera needs to know about its rider for one update. Size 0x60; only the start is declared.
+struct cChaseSetup {
+    /* 0x00 */ t4Vector SavedPos;
+    /* 0x10 */ t4Vector TPos;
+};
+
 // A chase camera that looks at the rider.
 class cLookAtChaseAlgorithm : public cChaseAlgorithm {
 public:
     cLookAtChaseAlgorithm();
+    void updateCamTarget(const cChaseSetup& setup);
 };
 
 #endif /* CAMERA_CAMERAALGORITHMS_H */
