@@ -28,6 +28,9 @@ public:
     virtual void submit();
     virtual void discard();
     void defaultCtrl();
+    static cBENewPlayerInterface* getThis();
+
+    static cBENewPlayerInterface* instance;
     static int getPlayerID(int rider);
     static bool isMissionMan(int rider);
     void setPlayerName(int player, const char* name);
