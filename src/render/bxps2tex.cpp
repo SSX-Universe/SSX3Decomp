@@ -1,4 +1,6 @@
 #include "common.h"
+#include "bx/memman.h"
+#include "render/bxps2tex.h"
 
 INCLUDE_ASM("render/bxps2tex", func_00365E40);
 
@@ -54,7 +56,14 @@ INCLUDE_ASM("render/bxps2tex", func_003671C8);
 
 INCLUDE_ASM("render/bxps2tex", func_00367230);
 
-INCLUDE_ASM("render/bxps2tex", cPSPGraphicsMan_NewBindTexID);
+INCLUDE_ASM("render/bxps2tex", NewBindTexID__10cPS2TexMani);
+#ifdef SKIP_ASM
+void cPS2TexMan::NewBindTexID(int id)
+{
+    TexInfo[id] = new ("BTexInfo", 0x21000000, 0) tPS2TexInfo;
+    NumBindTextures++;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_003672C0);
 
