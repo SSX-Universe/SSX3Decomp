@@ -4,10 +4,17 @@
 #include "common.h"
 #include "object/instancenode.h"
 
+// A box the AI keeps in focus; one per rider. Its fields are not known yet.
+class cFocusBox {
+public:
+    char Unknown00[0x10];
+};
+
 // The instances the AI keeps in focus. Only the members used by decompiled code are declared (PS2 offsets).
 class cFocusMan {
 public:
     void reset();
+    void addbox(cFocusBox* box);
     void purgesection(unsigned int section);
 
     /* 0x000 */ char Unknown000[0xD0];

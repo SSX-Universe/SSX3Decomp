@@ -5,6 +5,8 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "ai/rider.h"
+#include "ai/ai.h"
+#include "ai/focusbox.h"
 
 INCLUDE_ASM("ai/rider", evDangerLevelChange__12cRiderMetrixi);
 
@@ -34,7 +36,14 @@ INCLUDE_ASM("ai/rider", __6cRider);
 
 INCLUDE_ASM("ai/rider", func_0011B978);
 
-INCLUDE_ASM("ai/rider", cRider_addFocusBox);
+INCLUDE_ASM("ai/rider", addFocusBox__6cRider);
+#ifdef SKIP_ASM
+void cRider::addFocusBox()
+{
+    FocusBox = new ("FocusBox", 0, 0) cFocusBox;
+    SSXApp->getGame()->getAI()->FocusMan->addbox(FocusBox);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", addRiderMetrix__6cRider);
 #ifdef SKIP_ASM
