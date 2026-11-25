@@ -11,6 +11,7 @@ public:
     cAirPredictor();
     ~cAirPredictor();
     void reset();
+    void startLaunchIntoAir(const t4Vector& launchPos, const t4Vector& launchVel, float terminalVel);
     void initLaunch(const t4Vector& launchPos, const t4Vector& launchVel);
 
     /* 0x00 */ char Unknown00[0x30];
