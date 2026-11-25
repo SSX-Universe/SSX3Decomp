@@ -53,6 +53,7 @@ public:
 
 class cScreenPopup {
 public:
+    bool onLoseTransition();
     void hideWidgetSafe(cUIThing* thing);
     void showWidgetSafe(cUIThing* thing);
     void adjustButtonPosition();
