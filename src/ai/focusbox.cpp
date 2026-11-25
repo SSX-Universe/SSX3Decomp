@@ -19,6 +19,17 @@ void cFocusMan::purgesection(unsigned int section)
 #endif
 
 INCLUDE_ASM("ai/focusbox", reset__9cFocusMan);
+#ifdef SKIP_ASM
+// Empties the focus list, clearing the focus mark (0x100) that adding an instance set in its flags.
+void cFocusMan::reset()
+{
+    for (int i = 0; i < NumFocusInstances; i++) {
+        FocusInstances[i]->m_iFlags &= 0xFFFFFEFF;
+    }
+    NumFocusInstances = 0;
+    LastUpdateTick = -1;
+}
+#endif
 
 INCLUDE_ASM("ai/focusbox", func_001033B0);
 
