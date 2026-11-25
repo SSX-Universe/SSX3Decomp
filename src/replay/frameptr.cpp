@@ -14,6 +14,15 @@ void cReplayFramePtr::initBlock(int size)
 #endif
 
 INCLUDE_ASM("replay/frameptr", setBlock__15cReplayFramePtrPci);
+#ifdef SKIP_ASM
+void cReplayFramePtr::setBlock(char* block, int size)
+{
+    Block = block;
+    WriteData = Block + size;
+    ReadData = Block;
+    Size = size;
+}
+#endif
 
 INCLUDE_ASM("replay/frameptr", purgeBlock__15cReplayFramePtr);
 #ifdef SKIP_ASM
