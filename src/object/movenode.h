@@ -3,12 +3,19 @@
 
 #include "common.h"
 #include "object/instancenode.h"
+#include "wscript/wscriptman.h"
 
 struct tModifierBlock;
 
 // The settings of a particle burst. Size 0xE0 in the PSP build; the fields aren't needed yet.
 struct tAddParticleData {
     char Unknown00[0xE0];
+};
+
+// What a script asks for to fade an object.
+struct tAddFadeData {
+    /* 0x0 */ tResourceID InstId;
+    /* 0x4 */ float Fade;
 };
 
 // A moving object in the world. Only the members used by decompiled code are declared (PS2 offsets; the PSP
@@ -25,6 +32,7 @@ public:
 
     void addParticle(tAddParticleData* data);
     void transferFromOld(cInstanceNode* oldNode);
+    void addFade(const tAddFadeData& data);
     void addModifierBlock();
     void addUVScrollModifier(cUVScrollModifier* modifier);
     void addTexFlipModifier(cTexFlipModifier* modifier);
