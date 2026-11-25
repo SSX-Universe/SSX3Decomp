@@ -3,6 +3,9 @@
 
 #include "common.h"
 
+class cUIThing;
+class cUIEngine;
+
 // The on-screen full keyboard. Only the members used by decompiled code are declared.
 class cKeyboardPopup {
 public:
@@ -12,8 +15,11 @@ public:
     void moveDownRows();
     void skipRowToTop();
     void setPasswordText(char* szText);
+    void onWidgetEvent(cUIThing* pWidget, unsigned int event);
 
-    /* 0x00 */ char Unknown00[0x60];
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ cUIEngine* mpEngine; // cUIState base
+    /* 0x14 */ char Unknown14[0x4C];
     /* 0x60 */ int miMaxCharacters;
     /* 0x64 */ char Unknown64[0x90];
     /* 0xF4 */ char mszPasswordString[64];
