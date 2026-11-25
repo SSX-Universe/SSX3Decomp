@@ -1,4 +1,5 @@
 #include "common.h"
+#include "be/belibrary.h"
 
 INCLUDE_ASM("be/belibrary", __10cBELibrary);
 
@@ -17,7 +18,18 @@ INCLUDE_ASM("be/belibrary", getCharacterID__10cBELibraryi);
 
 INCLUDE_ASM("be/belibrary", func_0014A0B0);
 
-INCLUDE_ASM("be/belibrary", cBELibrary_getProfileIndex);
+INCLUDE_ASM("be/belibrary", getProfileIndex__10cBELibraryi);
+#ifdef SKIP_ASM
+// The profile a rider plays on: 0 or 1 for a human, 2 for a computer rider (no controller).
+int cBELibrary::getProfileIndex(int rider)
+{
+    cBEPlayerDB& player = playerDB[raceDB.playerID[rider]];
+    if (player.iControllerID == -1) {
+        return 2;
+    }
+    return player.iHumanID;
+}
+#endif
 
 INCLUDE_ASM("be/belibrary", cBELibrary_getRiderIndex);
 

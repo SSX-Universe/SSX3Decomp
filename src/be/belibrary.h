@@ -133,6 +133,7 @@ struct tBECharacterDB {
 class cBELibrary {
 public:
     static int getCharacterID(int rider);
+    static int getProfileIndex(int rider);
 
     static tBECharacterDB characterDB[];
     static cBERaceDB raceDB;
