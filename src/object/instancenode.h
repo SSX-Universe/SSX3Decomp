@@ -2,6 +2,7 @@
 #define OBJECT_INSTANCENODE_H
 
 #include "common.h"
+#include "vector.h"
 
 class cInstanceNode;
 
@@ -32,6 +33,9 @@ public:
 class cInstanceNode {
 public:
     void setActiveNode(tInstanceRecord* instance);
+    void getBoundBoxInfo(tBoundBox& box, float& radius) const;
+
+    /* 0x00 */ char Unknown00[0x1C];
 };
 
 #endif /* OBJECT_INSTANCENODE_H */
