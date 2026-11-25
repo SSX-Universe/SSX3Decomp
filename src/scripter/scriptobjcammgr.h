@@ -12,12 +12,14 @@ public:
     cScriptObjCameraManager();
     virtual ~cScriptObjCameraManager();
     virtual int GetNumScriptEntities();
+    virtual cScriptEntity* GetScriptEntity(int index);
     void Update();
     void SetViewIndex(int viewIndex);
     void SetupCameraObject(int trackIndex, int subType);
     void ResetScriptManagementVars();
 
-    /* 0x01C */ char Unknown1C[0xC0];
+    /* 0x01C */ cScriptEntityCamera mEntityCameras[9];
+    /* 0x0D0 */ char UnknownD0[0xC];
     /* 0x0DC */ int mAttachedCameraObject[2];
     /* 0x0E4 */ int mMainCameraIndex;
     /* 0x0E8 */ bool mInTransition;
