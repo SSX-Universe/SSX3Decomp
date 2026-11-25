@@ -6,8 +6,15 @@
 struct tTriggerTypePointer;
 
 // One world sound trigger. Size 0x70. Only the members used by decompiled code are declared.
+enum eTriggerToPatchCheck {
+    eTriggerToPatchCheck_General = 0,
+    eTriggerToPatchCheck_Crowd = 1,
+    eTriggerToPatchCheck_Swap = 2,
+};
+
 class cWorldTriggerInstance {
 public:
+    bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
     bool InUse() const { return m_bInUse; }
     void SetInUse(bool inUse) { m_bInUse = inUse; }
     void Stop();
@@ -20,6 +27,7 @@ public:
 // Only the members used by decompiled code are named.
 class cWorldTriggerManager {
 public:
+    bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
     cWorldTriggerManager();
     void Reset();
     void StopAllTriggers();
