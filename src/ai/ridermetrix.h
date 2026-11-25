@@ -96,7 +96,13 @@ struct tRiderStats {
 // declared.
 class cRiderMetrixState {
 public:
-    /* 0x000 */ char Unknown000[0x9C];
+    /* 0x000 */ bool InitTrickIsFakie;
+    /* 0x004 */ bool InitTrickIsPipe;
+    /* 0x008 */ bool InitTrickIsLateSpin;
+    /* 0x00C */ int InitTrickRailslideMode;
+    /* 0x010 */ int InitTrickPressMode;
+    /* 0x014 */ float CurTrickPower;
+    /* 0x018 */ char Unknown018[0x84];
     /* 0x09C */ int NumCombos;
     /* 0x0A0 */ int ComboPoints;
     /* 0x0A4 */ float ComboResetDelay;
@@ -125,6 +131,7 @@ public:
     void cancelComboChainReset();
     void delayComboChainReset(float delay);
     void setInitialPointsTotal(int total);
+    float getCurTrickPower() const;
 
     /* 0x1AC */ cRider* Rider;
     /* 0x1B0 */ cHUDFX* HUDfx;
