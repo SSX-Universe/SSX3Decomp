@@ -24,6 +24,7 @@ public:
     void setEnabled(bool enabled) { mEnabled = enabled; }
     void setExplicit(bool isExplicit) { mExplicit = isExplicit; }
     void setMode(unsigned char mode) { mMode = mode; }
+    void setUserNum(char userNum);
     unsigned char getMode() const { return mMode; }
     bool isPopup() const { return mIsPopup; }
     bool isEnabled() const { return mEnabled; }
