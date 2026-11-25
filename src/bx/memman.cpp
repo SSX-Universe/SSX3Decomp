@@ -2,7 +2,18 @@
 #include "bx/memman.h"
 #include "bx/dlmall.h"
 
-INCLUDE_ASM("bx/memman", cMemMan_initialize);
+INCLUDE_ASM("bx/memman", initialize__7cMemManPvUi);
+#ifdef SKIP_ASM
+void cMemMan::initialize(void* heap, unsigned int size)
+{
+    MUTEX_create(&m_mutex);
+    m_heap = heap;
+    m_heapSize = size;
+    TheDynamicMemMan.init(heap, size);
+    m_initialized = 1;
+    cMemBlockMan::initialize();
+}
+#endif
 
 INCLUDE_ASM("bx/memman", internalAlloc__7cMemManUiUiUiUi);
 
