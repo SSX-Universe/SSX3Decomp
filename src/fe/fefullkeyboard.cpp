@@ -3,6 +3,8 @@
 #include "string.h"
 #include "fe/fefullkeyboard.h"
 #include "ui/uiengine.h"
+#include "ui/uitext.h"
+#include "render/font.h"
 
 INCLUDE_ASM("fe/fefullkeyboard", __14cKeyboardPopupP9cUIEngineP8cUIStatebUc);
 
@@ -209,6 +211,15 @@ INCLUDE_ASM("fe/fefullkeyboard", func_001CE408);
 INCLUDE_ASM("fe/fefullkeyboard", func_001CE468);
 
 INCLUDE_ASM("fe/fefullkeyboard", setScale__14cKeyboardPopupP7cUIText);
+#ifdef SKIP_ASM
+// Scales the text's font by the text's own scale.
+void cKeyboardPopup::setScale(cUIText* pText)
+{
+    t3Vector scale;
+    pText->getScale(scale);
+    pText->getFont()->setScale(scale.x, scale.y);
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", checkAndFixConflict__14cKeyboardPopup);
 #ifdef SKIP_ASM
