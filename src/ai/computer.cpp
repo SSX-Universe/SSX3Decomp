@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/computer.h"
+#include "ai/rider.h"
 
 INCLUDE_ASM("ai/computer", __9cComputerb);
 
@@ -107,6 +108,13 @@ INCLUDE_ASM("ai/computer", isFarBehind__9cComputer);
 INCLUDE_ASM("ai/computer", isFarAhead__9cComputer);
 
 INCLUDE_ASM("ai/computer", checkForAttack__9cComputeri);
+#ifdef SKIP_ASM
+// Whether the rider is angry at the given AI.
+bool cComputer::checkForAttack(int aiIndex)
+{
+    return Rider->PissedOff && Rider->PissedAIIndex == aiIndex;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", checkForBlock__9cComputer);
 
