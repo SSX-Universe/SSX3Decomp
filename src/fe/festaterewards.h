@@ -1,1 +1,14 @@
-//Known file in project
+#ifndef FE_FESTATEREWARDS_H
+#define FE_FESTATEREWARDS_H
+
+#include "common.h"
+#include "ui/uistate.h"
+
+// The peak room screen of the rewards menus. The PSP build derives it from cFEState; only what decompiled
+// code uses is declared.
+class cFEStatePeakRoom : public cUIState {
+public:
+    virtual void onCreateScreen();
+};
+
+#endif /* FE_FESTATEREWARDS_H */
