@@ -24,6 +24,18 @@ void cAnimSequence::fadeWeight(float target, float time)
 #endif
 
 INCLUDE_ASM("animation/animsequencer", fadeOutAndExpire__13cAnimSequencef);
+#ifdef SKIP_ASM
+// Starts fading the sequence out and marks it to be removed once the fade ends. An already running, shorter
+// fade-out keeps its time.
+void cAnimSequence::fadeOutAndExpire(float time)
+{
+    if (TargetWeight != 0.0f || WeightTimer == 0.0f || time < WeightTimer) {
+        WeightTimer = time;
+    }
+    TargetWeight = 0.0f;
+    IsFadeOutExpire = true;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", func_00313A70);
 
