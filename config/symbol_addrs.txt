@@ -1196,6 +1196,9 @@ GetDatabaseObject__21cScriptDatabaseObject = 0x0027D2E8; //type:func
 MarkEntityAsUsed__21cScriptDatabaseObjectP13cScriptEntityi = 0x0027D400; //type:func
 MarkEntityAsFree__21cScriptDatabaseObjectP13cScriptEntity = 0x0027D4A0; //type:func
 
+__22cPS2AIVisualEffectsMan = 0x002F03C8; //type:func
+__19cAIVisualEffectsMan = 0x002F0368; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1306,7 +1309,7 @@ cBERewardInterface_getTrackMedal = 0x00158910; //type:func
 cBERewardInterface_getEarningsMedal = 0x00158AF0; //type:func
 FILE_load = 0x003E18C8; //type:func
 cExecutionMan__cExecutionMan = 0x00320920; //type:func
-cAppMan__cAppMan = 0x00316D28; //type:func
+_$_7cAppMan = 0x00316D28; //type:func
 cAppMan_loadexecpurge = 0x00317400; //type:func
 operator_new1 = 0x00317D20; //type:func
 operator_new2 = 0x00317D48; //type:func
@@ -2581,7 +2584,7 @@ getFELocale__7cSSXApp = 0x002C24D0; //type:func
 usprintf__FPUsPCce = 0x002C2718; //type:func
 init__14cSurfPropCache = 0x002C2F18; //type:func
 InitLocale__11cLocaleFilePCc = 0x002C6E98; //type:func
-__17cPSPConsoleConfig = 0x002C7478; //type:func
+__17cPS2ConsoleConfig = 0x002C7478; //type:func
 HUFF_writenum__FP17HuffEncodeContextP13HUFFMemStructUi = 0x002C8A78; //type:func
 HUFF_writeexp__FP17HuffEncodeContextP13HUFFMemStructUi = 0x002C8C30; //type:func
 HUFF_writecode__FP17HuffEncodeContextP13HUFFMemStructUi = 0x002C8CA8; //type:func

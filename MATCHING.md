@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,068 | 7.08% |
+| Matching | 1,072 | 7.10% |
 | Partial | 34 | 0.23% |
-| Not started | 13,990 | 92.70% |
+| Not started | 13,986 | 92.67% |
 | **Total** | **15,092** | |
 
-Code matched: 67,424 of 3,320,804 bytes (2.03%).
+Code matched: 67,648 of 3,320,804 bytes (2.04%).
 
 ## Per-file summary
 
@@ -57,6 +57,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerman` | 5 | 0 | 12 | 17 |
 | `main/sectionman` | 5 | 0 | 26 | 31 |
 | `replay/replay` | 4 | 1 | 50 | 55 |
+| `be/beintscore` | 4 | 0 | 17 | 21 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `main/gamerender` | 3 | 1 | 90 | 94 |
 | `md5` | 4 | 0 | 0 | 4 |
@@ -65,7 +66,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/world` | 4 | 0 | 15 | 19 |
 | `ai/rider` | 3 | 0 | 111 | 114 |
 | `be/beintmission` | 3 | 0 | 49 | 52 |
-| `be/beintscore` | 3 | 0 | 18 | 21 |
 | `fe/debugfe` | 3 | 0 | 50 | 53 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
@@ -76,6 +76,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/airpredictor` | 2 | 0 | 4 | 6 |
 | `ai/computer` | 2 | 0 | 73 | 75 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
+| `bx/appman` | 2 | 0 | 7 | 9 |
 | `bx/dlmall` | 2 | 0 | 29 | 31 |
 | `camera/race/racealgorithms` | 2 | 0 | 45 | 47 |
 | `fe/festatetitle` | 2 | 0 | 5 | 7 |
@@ -93,6 +94,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uianimation` | 2 | 0 | 8 | 10 |
 | `ui/uiengine` | 2 | 0 | 13 | 15 |
 | `util/objectinterface` | 2 | 0 | 9 | 11 |
+| `visualfx/aivisualeffectsman` | 2 | 0 | 3 | 5 |
 | `visualfx/cutscenetransitionman` | 2 | 0 | 6 | 8 |
 | `worldpainter/worldpainterquery` | 2 | 0 | 109 | 111 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
@@ -455,7 +457,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/gameanimmap` | 1 | 0 | 0 | 1 |
 | `be/be` | 1 | 0 | 9 | 10 |
 | `be/beintnetwork` | 1 | 0 | 9 | 10 |
-| `bx/appman` | 1 | 0 | 8 | 9 |
 | `bx/bigfile` | 1 | 0 | 4 | 5 |
 | `camera/camera` | 1 | 0 | 22 | 23 |
 | `camera/cameraalgolist` | 1 | 0 | 0 | 1 |
@@ -482,7 +483,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptdbobject` | 1 | 0 | 14 | 15 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
 | `ui/uipair` | 1 | 0 | 0 | 1 |
-| `visualfx/aivisualeffectsman` | 1 | 0 | 4 | 5 |
+| `util/consoleconfig` | 1 | 0 | 10 | 11 |
 | `visualfx/splashfx` | 1 | 0 | 15 | 16 |
 | `visualfx/worldlightman` | 1 | 0 | 11 | 12 |
 | `world/worldcache` | 1 | 0 | 38 | 39 |
@@ -5404,13 +5405,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintscore`
 
-3 matching, 0 partial, 18 not started (21 total)
+4 matching, 0 partial, 17 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001549E0()` | Matching | 100.00% | 8 |
 | `cBEScoreInterface::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
 | `cBEScoreInterface::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cBEScoreInterface::cBEScoreInterface(void)` | Matching | 92.14% | 56 |
 
 ### `be/beintstat`
 
@@ -5427,11 +5429,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/appman`
 
-1 matching, 0 partial, 8 not started (9 total)
+2 matching, 0 partial, 7 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAppMan::setNextModule(cAppModule *)` | Matching | 100.00% | 8 |
+| `cAppMan::~cAppMan(void)` | Matching | 92.07% | 56 |
 
 ### `bx/bigfile`
 
@@ -6972,7 +6975,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/consoleconfig`
 
-0 matching, 0 partial, 11 not started (11 total)
+1 matching, 0 partial, 10 not started (11 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cConsoleConfig::construct` | Matching | 92.14% | 56 |
 
 ### `util/huffwrite`
 
@@ -7151,11 +7158,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/aivisualeffectsman`
 
-1 matching, 0 partial, 4 not started (5 total)
+2 matching, 0 partial, 3 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002F0388()` | Matching | 100.00% | 8 |
+| `cAIVisualEffectsMan::construct` | Matching | 92.14% | 56 |
 
 ### `visualfx/angerfx`
 

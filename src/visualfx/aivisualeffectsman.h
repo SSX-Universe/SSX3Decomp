@@ -7,12 +7,20 @@
 // decompiled code are named.
 class cAIVisualEffectsMan {
 public:
+    cAIVisualEffectsMan();
+    static cAIVisualEffectsMan* construct();
     virtual ~cAIVisualEffectsMan();
     virtual void update();
     virtual void render();
 
     /* 0x0 */ int Unknown0;
     // vtable pointer at 0x4
+};
+
+// The PS2 implementation. Size 0x8.
+class cPS2AIVisualEffectsMan : public cAIVisualEffectsMan {
+public:
+    cPS2AIVisualEffectsMan();
 };
 
 #endif /* VISUALFX_AIVISUALEFFECTSMAN_H */

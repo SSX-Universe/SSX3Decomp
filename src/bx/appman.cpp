@@ -3,7 +3,13 @@
 
 INCLUDE_ASM("bx/appman", cAppMan_cAppMan);
 
-INCLUDE_ASM("bx/appman", cAppMan__cAppMan);
+INCLUDE_ASM("bx/appman", _$_7cAppMan);
+#ifdef SKIP_ASM
+cAppMan::~cAppMan()
+{
+    TheAppMan = 0;
+}
+#endif
 
 INCLUDE_ASM("bx/appman", cAppMan_run);
 

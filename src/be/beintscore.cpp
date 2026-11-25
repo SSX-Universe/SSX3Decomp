@@ -1,9 +1,15 @@
 #include "common.h"
-#include "_Unknown/cBEScoreInterface.h"
+#include "be/beintscore.h"
 
 INCLUDE_ASM("be/beintscore", cBEScoreInterface_getThis);
 
 INCLUDE_ASM("be/beintscore", __17cBEScoreInterface);
+#ifdef SKIP_ASM
+cBEScoreInterface::cBEScoreInterface()
+{
+    discard();
+}
+#endif
 
 INCLUDE_ASM("be/beintscore", func_001549E0__Fv);
 #ifdef SKIP_ASM
