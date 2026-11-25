@@ -895,6 +895,12 @@ tSSXScriptHeader* GetSSXScriptHeader(cScriptPlayerMain* player)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXScriptHeader__FPCc);
+#ifdef SKIP_ASM
+const tSSXScriptHeader* GetSSXScriptHeader(const char* pData)
+{
+    return reinterpret_cast<const tSSXScriptHeader*>(cScriptPlayerMain::GetHeader(pData));
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C098);
 
