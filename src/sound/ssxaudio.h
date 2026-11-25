@@ -5,11 +5,37 @@
 
 class cRider;
 
+enum eVolumeControl {
+    keVolumeControl_All = -1,
+    keVolumeControl_Master = 0,
+    keVolumeControl_Music = 1,
+    keVolumeControl_DJ = 2,
+    keVolumeControl_PA = 3,
+    keVolumeControl_Character = 4,
+    keVolumeControl_SFX = 5,
+    keVolumeControl_Board = 6,
+    keVolumeControl_Collision = 7,
+    keVolumeControl_Ambient = 8,
+    keVolumeControl_ArcadeSFX = 9,
+    keVolumeControl_ArcadeSpeech = 10,
+    keVolumeControl_Num = 11,
+};
+
+// One volume control's levels. Size 0x10; only the requested volume is known.
+struct tVolumeControlInfo {
+    /* 0x0 */ float mSetVolume;
+    /* 0x4 */ char Unknown4[0xC];
+};
+
 class cSSXAudio {
 public:
     void CountdownStart();
     void RiderCreated(cRider* rider);
     int BEAudioModeToAudioMode(unsigned char mode);
+    float GetCurrSetVolume(eVolumeControl control);
+
+    /* 0x0000 */ char Unknown0000[0x62BC];
+    /* 0x62BC */ tVolumeControlInfo mVolumeControl[keVolumeControl_Num];
 };
 
 #endif /* SOUND_SSXAUDIO_H */
