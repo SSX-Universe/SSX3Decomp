@@ -1268,6 +1268,9 @@ getBESectionIDFromWorldSectionID__11cSectionMani = 0x0022E0E0; //type:func
 cancel__16cReplayHighlight = 0x0026E800; //type:func
 BANK_UnAttach__12cBankManageri = 0x0028BE90; //type:func
 
+submit__21cBENewPlayerInterface = 0x001459B8; //type:func
+discard__21cBENewPlayerInterface = 0x00145B20; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1364,8 +1367,8 @@ setGameMode__19cBENewRaceInterface11eBEGameMode = 0x00144DF0; //type:func
 isMissionMan__21cBENewPlayerInterfacei = 0x001477E8; //type:func
 cBENewPlayerInterface_resetFromMissionMan = 0x00147898; //type:func
 setGameEvent__19cBENewRaceInterface12eBEGameEvent = 0x001451E8; //type:func
-cBENewPlayerInterface_cBENewPlayerInterface = 0x00145930; //type:func
-cBENewPlayerInterface_defaultCtrl = 0x00145BD8; //type:func
+__21cBENewPlayerInterface = 0x00145930; //type:func
+defaultCtrl__21cBENewPlayerInterface = 0x00145BD8; //type:func
 getPlayerID__21cBENewPlayerInterfacei = 0x00147798; //type:func
 getPlayerCharID__C21cBENewPlayerInterfacei = 0x00147488; //type:func
 cBENewPlayerInterface_isPeakLocked = 0x00145F90; //type:func
