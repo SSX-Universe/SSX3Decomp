@@ -70,6 +70,17 @@ INCLUDE_ASM("be/beintmission", func_00154160);
 INCLUDE_ASM("be/beintmission", func_001541D0);
 
 INCLUDE_ASM("be/beintmission", getMissionIdx__C19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+int cBEMissionInterface::getMissionIdx(unsigned int missionID) const
+{
+    for (int i = 0; i < 88; i++) {
+        if (D_0043EE10[i].uiMissionID == missionID) {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getNumberMissions__C19cBEMissionInterface);
 
@@ -94,6 +105,17 @@ unsigned int cBEMissionInterface::getMissionID(int mission) const
 INCLUDE_ASM("be/beintmission", getMissionIDOnTrack__C19cBEMissionInterfacei13eBELocationID);
 
 INCLUDE_ASM("be/beintmission", getNumberSessionsOnTrack__C19cBEMissionInterface13eBELocationID);
+#ifdef SKIP_ASM
+int cBEMissionInterface::getNumberSessionsOnTrack(eBELocationID location) const
+{
+    for (int i = 0; i < 22; i++) {
+        if (cBELibrary::pictureDB[i].iLocationID == location) {
+            return cBELibrary::pictureDB[i].numSessionPoints;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", isSessionPoint__C19cBEMissionInterfacei13eBELocationID);
 
