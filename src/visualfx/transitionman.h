@@ -16,6 +16,7 @@ class cTransitionMan {
 public:
     void EndTransition();
     float GetTransitionTimeLeft();
+    bool IsTransitionPending();
     bool IsTransitionActive() { return mbPlayingTransition; }
 
     /* 0x00 */ char Unknown00[0x44]; // cObjNode, cScriptObjTransition, mNumPause
@@ -25,6 +26,8 @@ public:
     /* 0x54 */ float mfInTime;
     /* 0x58 */ float mfHoldTime;
     /* 0x5C */ float mfOutTime;
+    /* 0x60 */ bool mUsingScreenGrab;
+    /* 0x64 */ bool mRequestingScreenGrab;
 };
 
 #endif /* VISUALFX_TRANSITIONMAN_H */
