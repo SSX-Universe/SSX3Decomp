@@ -1,5 +1,7 @@
 #include "common.h"
 #include "replay/playbackman.h"
+#include "main/game.h"
+#include "replay/replay.h"
 
 INCLUDE_ASM("replay/playbackman", cPlaybackMan_cPlaybackMan);
 
@@ -36,6 +38,15 @@ INCLUDE_ASM("replay/playbackman", func_0026CBB0);
 INCLUDE_ASM("replay/playbackman", func_0026CBB8);
 
 INCLUDE_ASM("replay/playbackman", restoreFrame__12cPlaybackMan);
+#ifdef SKIP_ASM
+// Puts the replay back to the state saved before the playback started.
+void cPlaybackMan::restoreFrame()
+{
+    if (SaveFrame) {
+        Game->Replay->restoreFrame(&SaveFramePtr);
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", func_0026CC48);
 

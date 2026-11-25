@@ -23,6 +23,7 @@ public:
 
 // The running game. Only the members used by decompiled code are declared.
 class cTransitionMan;
+class cReplay;
 class cUIEngine;
 class cGameState;
 class cSectionMan;
@@ -78,7 +79,9 @@ public:
     /* 0x0C */ cAI* AI;
     /* 0x10 */ char Unknown10[0x10];
     /* 0x20 */ cBXNash* BXNash;
-    /* 0x24 */ char Unknown24[0x24];
+    /* 0x24 */ char Unknown24[0x4];
+    /* 0x28 */ cReplay* Replay; // PSP 0x30
+    /* 0x2C */ char Unknown2C[0x1C];
     /* 0x48 */ cUIEngine* UI; // the PSP build has its Apt in-game UI after it
     /* 0x4C */ char Unknown4C[0x10];
     /* 0x5C */ cTransitionMan* TransitionMan[2]; // one per player
