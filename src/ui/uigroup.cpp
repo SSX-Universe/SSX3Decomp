@@ -53,6 +53,18 @@ bool cUIGroup::onInput(const cUIInput* input)
 #endif
 
 INCLUDE_ASM("ui/uigroup", render3D__8cUIGroupP16cUIRenderContext);
+#ifdef SKIP_ASM
+void cUIGroup::render3D(cUIRenderContext* context)
+{
+    cUIThing* child = static_cast<cUIThing*>(mList.first());
+    if (child != 0) {
+        while (!child->isSentinel()) {
+            child->render3D(context);
+            child = static_cast<cUIThing*>(child->next());
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uigroup", render2D__8cUIGroupff);
 #ifdef SKIP_ASM
