@@ -4,6 +4,7 @@
 #include "common.h"
 
 class cUIScreen;
+class cUIEngine;
 #include "vector.h"
 
 class cUIAnimation;
@@ -63,6 +64,7 @@ public:
     virtual void setSize(const t3Vector& size);
 
     unsigned short getKeyframerEvent(char event);
+    cUIEngine* getEngine();
     void setSound(char index, int soundId);
     void deleteAnimation();
     void playAnimation(cUIAnimation* anim, unsigned char status, unsigned short frame, bool loop);

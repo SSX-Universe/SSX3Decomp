@@ -5,6 +5,20 @@
 #include "ui/uistatestack.h"
 
 class cUIEngine;
+class cFont;
+
+// The UI's fonts. Only the font table is declared; each entry is 0xC bytes (hash, file name, font).
+struct cUIFontEntry {
+    /* 0x0 */ unsigned int mHashID;
+    /* 0x4 */ const char* mpFileName;
+    /* 0x8 */ cFont* mpFont;
+};
+
+class cUIFontInterface {
+public:
+    /* 0x00 */ char Unknown00[0x4];
+    /* 0x04 */ cUIFontEntry mFontEntry[4];
+};
 
 // Localised string lookup used by the UI. Size 0x8, vtable pointer at 0x4. The virtual order is from the
 // PSP build's declarations and the July 17 prototype's vtable (slot 2 = setDisplayMode); PS2 code
@@ -51,7 +65,9 @@ public:
 // The UI engine. Size 0x70. Only the members used by decompiled code are declared.
 class cUIEngine {
 public:
-    /* 0x00 */ char Unknown00[0x18];
+    /* 0x00 */ char Unknown00[0x8];
+    /* 0x08 */ cUIFontInterface* mpFontInterface;
+    /* 0x0C */ char Unknown0C[0xC];
     /* 0x18 */ cUIStateStack mStateStack;
     /* 0x50 */ char Unknown50[0x8]; // cUIAnimationBank mAnimBank
     /* 0x58 */ cUITextureBank mTextureBank;

@@ -217,3 +217,11 @@ keeps InstantReplayFrame in a2, ours uses a2 and v0. Tried: one combined conditi
 return, the frame in a local, the AI in a local, and the PSP shape with empty resetInstantReplay() and
 cAI::getNumPlayers() inlines (all 97.83%). DevvyDont matches it only with a FAKEMATCH (three identical
 branches on the frame's sign).
+
+## ui/uilistbox: getFont__10cUIListBox (97.00%)
+
+Returns engine->mpFontInterface->mFontEntry[mAttrListBox.mFont].mpFont, or 0 when getEngine() (screen's state's
+engine) is null. Same instructions; retail holds the engine in a0 (and reloads a0 with the font interface) and the
+font index in v1, ours uses v1/v0 and loads the 0xC stride constant into a0. Tried: early return, if/else,
+ternary, a local font index, a local entries pointer, inline getFontInterface()/getFont() helpers on the engine and
+the interface, a local result variable. cUIText::getFont (same shape, getEngine inlined) is probably the same issue.
