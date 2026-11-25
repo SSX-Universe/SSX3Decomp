@@ -120,6 +120,12 @@ INCLUDE_RODATA("main/gamemode", D_0047CF38);
 INCLUDE_RODATA("main/gamemode", D_0047CFA0);
 
 INCLUDE_ASM("main/gamemode", restorePreviousHeat__12cGameModeMan);
+#ifdef SKIP_ASM
+void cGameModeMan::restorePreviousHeat()
+{
+    iNextHeat = iRestoreHeat;
+}
+#endif
 
 INCLUDE_ASM("main/gamemode", raceFinish__12cGameModeManiPC11tRiderStats);
 
