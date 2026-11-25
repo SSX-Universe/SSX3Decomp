@@ -211,6 +211,12 @@ INCLUDE_ASM("world/worldview", func_003A9A90);
 INCLUDE_ASM("world/worldview", func_003A9A98);
 
 INCLUDE_ASM("world/worldview", getNumHull__C10cWorldView);
+#ifdef SKIP_ASM
+unsigned int cWorldView::getNumHull() const
+{
+    return mp_Hdr->m_uiNumBSPHulls;
+}
+#endif
 
 INCLUDE_ASM("world/worldview", func_003A9AC0);
 
