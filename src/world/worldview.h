@@ -86,6 +86,7 @@ public:
     bool loadSection(unsigned int section, float priority);
     bool isSectionLoaded(unsigned int section);
     unsigned int getNumHull() const;
+    const tBxBSPHull* getHull(unsigned int index) const;
     const char* getSectionName(unsigned int id);
     cWorldView();
     ~cWorldView();
