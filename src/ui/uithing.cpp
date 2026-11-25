@@ -125,6 +125,12 @@ INCLUDE_ASM("ui/uithing", setChannelDataKCP__8cUIThingUiPs);
 INCLUDE_ASM("ui/uithing", func_003A0290);
 
 INCLUDE_ASM("ui/uithing", getSound__C8cUIThingc);
+#ifdef SKIP_ASM
+int cUIThing::getSound(char index) const
+{
+    return mSound[index];
+}
+#endif
 
 INCLUDE_ASM("ui/uithing", setSound__8cUIThingci);
 #ifdef SKIP_ASM
