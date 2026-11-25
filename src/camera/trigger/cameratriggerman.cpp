@@ -41,6 +41,13 @@ INCLUDE_ASM("camera/trigger/cameratriggerman", streamIn__17cCameraTriggerManPc);
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CEA8);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", gCamTriggerMan_resolve__FG11tResourceIDPc);
+#ifdef SKIP_ASM
+// Resolve callback for camera trigger chunks: hands the loaded chunk to the global manager.
+void gCamTriggerMan_resolve(tResourceID resourceId, char* fileBuffer)
+{
+    gCamTriggerMan.resolve(resourceId, fileBuffer);
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", resolve__17cCameraTriggerManG11tResourceIDPc);
 #ifdef SKIP_ASM

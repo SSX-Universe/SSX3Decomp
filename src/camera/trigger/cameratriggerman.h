@@ -36,4 +36,7 @@ public:
     /* 0x1C */ cCameraTriggerStack CameraTriggerStack[2];
 };
 
+// The camera trigger manager (D_004C5830).
+extern cCameraTriggerMan gCamTriggerMan;
+
 #endif /* CAMERA_TRIGGER_CAMERATRIGGERMAN_H */
