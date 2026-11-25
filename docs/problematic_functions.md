@@ -286,3 +286,11 @@ state in mode 1 (disabled) or 2 (enabled). Same behaviour: the only difference i
 test, which retail compiles as a signed `slti` and this build as `sltiu` (the mode is a 6-bit field, so both
 give the same result). Tried: `(int)getMode()` and the bit-field `mMode` directly; GCC folds all three to the
 unsigned compare.
+
+## world/worldview: init__10cWorldViewP17tStreamDataHeaderP11cWorldCache (94.41%)
+
+Sets the section, BSP node (16-byte aligned) and hull pointers after the stream data header, turns the file's
+node and hull indices into pointers (-1 becomes null) and copies the root node's box into m_WorldBoundBox.
+Same behaviour. Retail builds the alignment mask with lui/ori (an unsigned 0xFFFFFFF0) and allocates
+registers differently throughout; with an unsigned mask (`~15u`) the mask matches but the rest drops to 91%.
+Tried: `pHeader + 1` for the section start, swapping the first stores.

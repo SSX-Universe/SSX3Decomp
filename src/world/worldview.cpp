@@ -1,4 +1,5 @@
 #include "common.h"
+#include "world/worldcache.h"
 #include "bx/appman.h"
 #include "world/worldview.h"
 
@@ -15,6 +16,48 @@ cWorldView::~cWorldView()
 #endif
 
 INCLUDE_ASM("world/worldview", init__10cWorldViewP17tStreamDataHeaderP11cWorldCache);
+#ifdef SKIP_ASM
+// 94.41%: register allocation and the alignment mask's construction differ. See docs/problematic_functions.md.
+// Points the view at loaded stream data: the sections follow the header, then the BSP nodes (16-byte
+// aligned), then the hulls. The file's node and hull indices are turned into pointers (-1 becomes null).
+bool cWorldView::init(tStreamDataHeader* pHeader, cWorldCache* pWorldCache)
+{
+    mp_WorldCache = pWorldCache;
+    mp_Hdr = pHeader;
+    mp_Section = reinterpret_cast<tBxSection*>(pHeader + 1);
+    mp_Nodes = reinterpret_cast<tBxBSPNode*>((reinterpret_cast<int>(&mp_Section[pHeader->m_uiNumSections]) + 15) & ~15);
+    mp_Hulls = reinterpret_cast<tBxBSPHull*>(&mp_Nodes[pHeader->m_uiNumBSPNodes]);
+    unsigned int i;
+    for (i = 0; i < mp_Hdr->m_uiNumSections; i++) {
+        mp_Section[i].m_pRootNode = &mp_Nodes[reinterpret_cast<int>(mp_Section[i].m_pRootNode)];
+        mp_SectionState[i].state = kSection_Empty;
+        mp_SectionState[i].priority = 0.0f;
+    }
+    for (i = 0; i < mp_Hdr->m_uiNumBSPNodes; i++) {
+        int front = reinterpret_cast<int>(mp_Nodes[i].m_pFront);
+        if (front >= 0) {
+            mp_Nodes[i].m_pFront = &mp_Nodes[front];
+        } else {
+            mp_Nodes[i].m_pFront = 0;
+        }
+        int back = reinterpret_cast<int>(mp_Nodes[i].m_pBack);
+        if (back >= 0) {
+            mp_Nodes[i].m_pBack = &mp_Nodes[back];
+        } else {
+            mp_Nodes[i].m_pBack = 0;
+        }
+        int hull = reinterpret_cast<int>(mp_Nodes[i].m_pHull);
+        if (hull >= 0) {
+            mp_Nodes[i].m_pHull = &mp_Hulls[hull];
+        } else {
+            mp_Nodes[i].m_pHull = 0;
+        }
+    }
+    m_WorldBoundBox.MinPoint = mp_Section[0].m_pRootNode->m_v4BoxMin;
+    m_WorldBoundBox.MaxPoint = mp_Section[0].m_pRootNode->m_v4BoxMax;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/worldview", purge__10cWorldView);
 #ifdef SKIP_ASM

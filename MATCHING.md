@@ -12,8 +12,8 @@ Snapshot as of 2026-11-26.
 | | Count | % of total |
 |---|---|---|
 | Matching | 1,384 | 9.17% |
-| Partial | 44 | 0.29% |
-| Not started | 13,664 | 90.54% |
+| Partial | 45 | 0.30% |
+| Not started | 13,663 | 90.53% |
 | **Total** | **15,092** | |
 
 Code matched: 93,200 of 3,321,060 bytes (2.81%).
@@ -38,9 +38,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 14 | 0 | 5 | 19 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `scripter/bxscriptengine` | 12 | 0 | 28 | 40 |
+| `world/worldview` | 10 | 2 | 14 | 26 |
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
 | `ui/uidef` | 11 | 0 | 3 | 14 |
-| `world/worldview` | 10 | 1 | 15 | 26 |
 | `animation/animsequencer` | 10 | 0 | 28 | 38 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `camera/trigger/cameratriggerman` | 10 | 0 | 10 | 20 |
@@ -7901,7 +7901,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldview`
 
-10 matching, 1 partial, 15 not started (26 total)
+10 matching, 2 partial, 14 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7912,6 +7912,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldView::refreshStreamFocus(eStreamFocusID)` | Matching | 98.32% | 240 |
 | `cWorldView::reset` | Matching | 98.08% | 208 |
 | `cWorldView::~cWorldView(void)` | Matching | 94.44% | 72 |
+| `cWorldView::init(tStreamDataHeader *, cWorldCache *)` | Partial | 94.41% | 384 |
 | `cWorldView::getSectionName(unsigned int)` | Matching | 92.86% | 56 |
 | `cWorldView::isSectionUnLoaded(unsigned int)` | Matching | 92.86% | 56 |
 | `cWorldView::getNumSections` | Matching | 87.50% | 32 |

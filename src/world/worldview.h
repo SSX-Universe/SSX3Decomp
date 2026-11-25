@@ -4,16 +4,33 @@
 #include "common.h"
 #include "vector.h"
 
+// The header of the world's stream data; the sections follow it at 0x50. Size 0x50, same as the PSP build.
 struct tStreamDataHeader {
-    /* 0x0 */ char m_cCookie[4];
-    /* 0x4 */ unsigned int m_uiCheckSum;
-    /* 0x8 */ unsigned int m_uiNumSections;
+    /* 0x00 */ char m_cCookie[4];
+    /* 0x04 */ unsigned int m_uiCheckSum;
+    /* 0x08 */ unsigned int m_uiNumSections;
+    /* 0x0C */ unsigned int m_uiNumBSPNodes;
+    /* 0x10 */ unsigned int m_uiNumBSPHulls;
+    /* 0x14 */ char Unknown14[0x3C];
 };
 
 // Size 0x8.
 class cWorldCache;
-struct tBxBSPNode;
 struct tBxBSPHull;
+
+// A node of a section's BSP tree. Size 0x60, same as the PSP build. The links are file indices until
+// cWorldView::init turns them into pointers (the PSP debug info leaves them unnamed).
+struct tBxBSPNode {
+    /* 0x00 */ t4Vector m_v4BoxMin;
+    /* 0x10 */ t4Vector m_v4BoxMax;
+    /* 0x20 */ t4Vector m_v4SplitPlaneIn;
+    /* 0x30 */ t4Vector m_v4SplitPlaneOut;
+    /* 0x40 */ t4Vector m_v4SplitPlane;
+    /* 0x50 */ tBxBSPNode* m_pFront;
+    /* 0x54 */ tBxBSPNode* m_pBack;
+    /* 0x58 */ tBxBSPHull* m_pHull;
+    /* 0x5C */ unsigned int pad;
+};
 
 struct tSectionState {
     /* 0x0 */ int state; // cWorldView::eSectionState
@@ -62,6 +79,7 @@ public:
         kSection_Active = 6,
     };
 
+    bool init(tStreamDataHeader* pHeader, cWorldCache* pWorldCache);
     void reset();
     void setFocus(eStreamFocusID id, const t4Vector& pos, float radius);
     void update();
