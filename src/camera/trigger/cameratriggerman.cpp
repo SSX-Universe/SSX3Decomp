@@ -5,6 +5,17 @@
 INCLUDE_ASM("camera/trigger/cameratriggerman", _$_17cCameraTriggerMan);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", init__17cCameraTriggerMan);
+#ifdef SKIP_ASM
+void cCameraTriggerMan::init()
+{
+    TriggerList.init();
+    ActiveTriggerList[0].purge();
+    ActiveTriggerList[1].purge();
+    CameraTriggerStack[0].init();
+    CameraTriggerStack[1].init();
+    cCamera::resetChaseControllerSwitches();
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", initOnRestart__17cCameraTriggerMan);
 #ifdef SKIP_ASM
