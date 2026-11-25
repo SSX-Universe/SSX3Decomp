@@ -1,6 +1,7 @@
 #include "common.h"
 #include "string.h"
 #include "fe/fefullkeyboard.h"
+#include "ui/uiengine.h"
 
 INCLUDE_ASM("fe/fefullkeyboard", __14cKeyboardPopupP9cUIEngineP8cUIStatebUc);
 
@@ -11,6 +12,17 @@ INCLUDE_ASM("fe/fefullkeyboard", cKeyboardPopup_onCreateScreen);
 INCLUDE_ASM("fe/fefullkeyboard", onUpdate__14cKeyboardPopup);
 
 INCLUDE_ASM("fe/fefullkeyboard", onWidgetEvent__14cKeyboardPopupP8cUIThingUi);
+#ifdef SKIP_ASM
+void cKeyboardPopup::onWidgetEvent(cUIThing* pWidget, unsigned int event)
+{
+    switch (event) {
+    case 5:
+    case 6:
+        mpEngine->mStateStack.pop(1);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", cKeyboardPopup_onWidgetCreate);
 
