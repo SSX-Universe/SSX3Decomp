@@ -9,6 +9,7 @@ struct tWScriptProcessData;
 // The world scripts of one section. Size 0xC. Only the members used by decompiled code are declared.
 class cWScriptCacheEntry {
 public:
+    const char* getWScriptScript(unsigned int index) const;
     int getNumProcessScripts() const;
     const tWScriptProcessData* getProcessScripts() const;
     void unload();
