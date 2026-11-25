@@ -19,7 +19,15 @@ void tModifierBlock::setBoundBox(const tBoundBox& boundbox)
 
 INCLUDE_ASM("object/modifierblock", func_00352BF8);
 
-INCLUDE_ASM("object/modifierblock", tModifierBlock_setRadius);
+INCLUDE_ASM("object/modifierblock", setRadius__14tModifierBlockf);
+#ifdef SKIP_ASM
+void tModifierBlock::setRadius(float radius)
+{
+    if (RootTransform != 0) {
+        RootTransform->setRadius(radius);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", func_00352C70);
 
