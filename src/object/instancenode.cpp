@@ -1,5 +1,6 @@
 #include "common.h"
 #include "object/instancenode.h"
+#include "realmem.h"
 
 INCLUDE_ASM("object/instancenode", __13cInstanceNodei12tObjNodeTypeP15tInstanceRecord);
 
@@ -87,7 +88,17 @@ INCLUDE_ASM("object/instancenode", allocInstance__12cInstanceManG11tResourceID);
 
 INCLUDE_ASM("object/instancenode", func_00351260);
 
-INCLUDE_ASM("object/instancenode", cInstanceMan_copyInstance);
+INCLUDE_ASM("object/instancenode", copyInstance__12cInstanceManP15tInstanceRecordT1);
+#ifdef SKIP_ASM
+// Copies a record over another, keeping the destination's resource ID, and flags the copy with 0x2000.
+void cInstanceMan::copyInstance(tInstanceRecord* dst, tInstanceRecord* src)
+{
+    tResourceID id = dst->m_RID;
+    MEM_copy(dst, src, sizeof(tInstanceRecord));
+    dst->m_RID = id;
+    dst->m_iFlags |= 0x2000;
+}
+#endif
 
 INCLUDE_RODATA("object/instancenode", D_0048E8A8);
 
