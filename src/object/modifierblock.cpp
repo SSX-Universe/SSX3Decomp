@@ -72,12 +72,48 @@ INCLUDE_ASM("object/modifierblock", func_00353020);
 INCLUDE_ASM("object/modifierblock", func_00353098);
 
 INCLUDE_ASM("object/modifierblock", remTransformModifier__14tModifierBlock);
+#ifdef SKIP_ASM
+void tModifierBlock::remTransformModifier()
+{
+    if (RootTransform != 0) {
+        delete RootTransform;
+        RootTransform = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", remUVScrollModifier__14tModifierBlock);
+#ifdef SKIP_ASM
+void tModifierBlock::remUVScrollModifier()
+{
+    if (UVScroll != 0) {
+        delete UVScroll;
+        UVScroll = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", remTexFlipModifier__14tModifierBlock);
+#ifdef SKIP_ASM
+void tModifierBlock::remTexFlipModifier()
+{
+    if (TexFlip != 0) {
+        delete TexFlip;
+        TexFlip = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", remPhysicsModifier__14tModifierBlock);
+#ifdef SKIP_ASM
+void tModifierBlock::remPhysicsModifier()
+{
+    if (Physics != 0) {
+        delete Physics;
+        Physics = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", func_003531D0);
 

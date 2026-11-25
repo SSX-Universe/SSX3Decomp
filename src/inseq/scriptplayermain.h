@@ -16,6 +16,7 @@ public:
     int GetID() { return mID; }
     bool IsLoopingScript() { return mLoopScript; }
     int GetNumUpdatesToEndLeft();
+    void UpdateFrame();
 
     /* 0x00 */ int mID;
     /* 0x04 */ const char* mpData;

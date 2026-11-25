@@ -7,9 +7,14 @@
 #include "object/effectmodifier.h"
 #include "object/railmodifier.h"
 
-class cUVScrollModifier;
-class cTexFlipModifier;
-class cPhysicsModifier;
+#include "object/physicsmodifier.h"
+
+// Texture-scrolling and texture-flipping modifiers: no virtual functions or destructors in retail.
+class cUVScrollModifier {
+};
+
+class cTexFlipModifier {
+};
 
 // The modifiers attached to a moving object. Names from the PSP build. Only the members used by decompiled
 // code are declared.
@@ -18,6 +23,7 @@ struct tModifierBlock {
     void setBoundBox(const tBoundBox& boundbox);
     void setRadius(float radius);
     float getRadius() const;
+    void remTransformModifier();
     void remUVScrollModifier();
     void remTexFlipModifier();
     void remPhysicsModifier();

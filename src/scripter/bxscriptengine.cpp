@@ -61,6 +61,21 @@ void cBXScriptEngine::StopScriptAll()
 INCLUDE_ASM("scripter/bxscriptengine", func_002823F0);
 
 INCLUDE_ASM("scripter/bxscriptengine", ForcePlayUpdate__15cBXScriptEnginei);
+#ifdef SKIP_ASM
+// Steps a playing (or paused) request's player one frame; false if there is nothing to update.
+bool cBXScriptEngine::ForcePlayUpdate(int requestHandle)
+{
+    tScriptRequestInfo* request = GetRequest(requestHandle);
+    if (request == 0) {
+        return false;
+    }
+    if (request->state == 3 || request->state == 4) {
+        request->pPlayer->UpdateFrame();
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282498);
 
@@ -159,4 +174,15 @@ INCLUDE_ASM("scripter/bxscriptengine", func_00282C38);
 INCLUDE_ASM("scripter/bxscriptengine", func_00282C88);
 
 INCLUDE_ASM("scripter/bxscriptengine", GetRequest__15cBXScriptEnginei);
+#ifdef SKIP_ASM
+// The request for a handle, or 0 if that slot is unused.
+tScriptRequestInfo* cBXScriptEngine::GetRequest(int requestHandle)
+{
+    tScriptRequestInfo* request = &mScriptRequests[requestHandle];
+    if (request->requestType == 0) {
+        return 0;
+    }
+    return request;
+}
+#endif
 

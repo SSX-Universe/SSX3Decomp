@@ -1349,6 +1349,8 @@ strtol = 0x0041E9E0; //type:func
 GetRequest__15cBXScriptEnginei = 0x00282CB0; //type:func
 UpdatePendingRequestState__15cBXScriptEngineP18tScriptRequestInfo = 0x00282908; //type:func
 
+UpdateFrame__17cScriptPlayerMain = 0x00274A30; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

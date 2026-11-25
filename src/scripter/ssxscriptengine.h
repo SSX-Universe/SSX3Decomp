@@ -60,6 +60,7 @@ public:
     int GetRequestState(int requestHandle); // eScriptRequestState
     tScriptRequestInfo* GetRequest(int requestHandle);
     void UpdatePendingRequestState(tScriptRequestInfo* request);
+    bool ForcePlayUpdate(int requestHandle);
     void PauseScript(int requestHandle);
 
     /* 0x000 */ char Unknown000[0x2B0];

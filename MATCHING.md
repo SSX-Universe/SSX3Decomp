@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,321 | 8.75% |
+| Matching | 1,327 | 8.79% |
 | Partial | 40 | 0.27% |
-| Not started | 13,731 | 90.98% |
+| Not started | 13,725 | 90.94% |
 | **Total** | **15,092** | |
 
-Code matched: 85,200 of 3,321,060 bytes (2.57%).
+Code matched: 85,560 of 3,321,060 bytes (2.58%).
 
 ## Per-file summary
 
@@ -46,15 +46,16 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ai` | 9 | 0 | 51 | 60 |
 | `fe/fememcard` | 8 | 1 | 57 | 66 |
 | `fe/fepopup` | 7 | 2 | 73 | 82 |
+| `scripter/bxscriptengine` | 9 | 0 | 31 | 40 |
 | `ui/uitext` | 9 | 0 | 6 | 15 |
 | `world/chunkresolve` | 9 | 0 | 16 | 25 |
 | `world/worldview` | 8 | 1 | 17 | 26 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
+| `object/modifierblock` | 8 | 0 | 20 | 28 |
 | `replay/frame` | 8 | 0 | 20 | 28 |
 | `replay/replay` | 7 | 1 | 47 | 55 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
 | `main/sectionman` | 7 | 0 | 24 | 31 |
-| `scripter/bxscriptengine` | 7 | 0 | 33 | 40 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `sound/bankmanager` | 7 | 0 | 22 | 29 |
 | `ui/uithing` | 6 | 1 | 11 | 18 |
@@ -83,7 +84,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/camera` | 4 | 0 | 19 | 23 |
 | `fe/debugfe` | 4 | 0 | 49 | 53 |
 | `fe/feasyncfile` | 4 | 0 | 10 | 14 |
-| `object/modifierblock` | 4 | 0 | 24 | 28 |
 | `object/splinemodifier` | 4 | 0 | 25 | 29 |
 | `replay/replaycache` | 4 | 0 | 7 | 11 |
 | `scripter/scsndmgr` | 4 | 0 | 4 | 8 |
@@ -6555,11 +6555,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/modifierblock`
 
-4 matching, 0 partial, 24 not started (28 total)
+8 matching, 0 partial, 20 not started (28 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `tModifierBlock::remUVScrollModifier` | Matching | 100.00% | 56 |
+| `tModifierBlock::remTexFlipModifier` | Matching | 100.00% | 56 |
 | `tModifierBlock::tModifierBlock(void)` | Matching | 98.75% | 64 |
+| `tModifierBlock::remTransformModifier` | Matching | 94.44% | 72 |
+| `tModifierBlock::remPhysicsModifier` | Matching | 94.44% | 72 |
 | `tModifierBlock::getRadius(void) const` | Matching | 93.75% | 64 |
 | `tModifierBlock::setBoundBox(tBoundBox const &)` | Matching | 92.86% | 56 |
 | `tModifierBlock::setRadius(float)` | Matching | 92.86% | 56 |
@@ -6930,16 +6934,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/bxscriptengine`
 
-7 matching, 0 partial, 33 not started (40 total)
+9 matching, 0 partial, 31 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBXScriptEngine::AttachScript(void *, int)` | Matching | 100.00% | 40 |
 | `cBXScriptEngine::DetachScript(int)` | Matching | 100.00% | 40 |
+| `cBXScriptEngine::ForcePlayUpdate(int)` | Matching | 100.00% | 72 |
 | `cBXScriptEngine::GetRequestScriptIndex(int)` | Matching | 100.00% | 64 |
 | `cBXScriptEngine::GetRequestPlayerByReqHandle(int)` | Matching | 100.00% | 40 |
 | `cBXScriptEngine::StopScriptAll` | Matching | 95.83% | 96 |
 | `cBXScriptEngine::GetRequestState(int)` | Matching | 95.83% | 96 |
+| `cBXScriptEngine::GetRequest(int)` | Matching | 87.50% | 32 |
 | `cBXScriptEngine::GetRequestHandleFromPlayer(cScriptPlayerMain *)` | Matching | 75.00% | 16 |
 
 ### `scripter/datamanager`

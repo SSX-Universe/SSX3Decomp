@@ -217,7 +217,7 @@ void cScriptPlayerMain::Resume()
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00274A30);
+INCLUDE_ASM("inseq/inseq", UpdateFrame__17cScriptPlayerMain);
 
 INCLUDE_ASM("inseq/inseq", func_00274C10);
 
