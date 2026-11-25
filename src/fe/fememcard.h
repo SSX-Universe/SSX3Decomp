@@ -23,6 +23,8 @@ public:
     /* 0x1DC */ bool mIsSavePressed;
     /* 0x1E0 */ char Unknown1E0[0x14];
     /* 0x1F4 */ bool mIsLoadPressed;
+    /* 0x1F8 */ char Unknown1F8[0x1C];
+    /* 0x214 */ int mScreenStatus;
 };
 
 #endif /* FE_FEMEMCARD_H */
