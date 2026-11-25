@@ -11,9 +11,24 @@ cReplayCache::cReplayCache()
 }
 #endif
 
-INCLUDE_ASM("replay/replaycache", func_0026D0E8);
+INCLUDE_ASM("replay/replaycache", _$_12cReplayCache);
+#ifdef SKIP_ASM
+cReplayCache::~cReplayCache()
+{
+    purge();
+}
+#endif
 
-INCLUDE_ASM("replay/replaycache", func_0026D130);
+INCLUDE_ASM("replay/replaycache", purge__12cReplayCache);
+#ifdef SKIP_ASM
+void cReplayCache::purge()
+{
+    if (CmdFrame != 0) {
+        delete[] (char*)CmdFrame;
+        CmdFrame = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replaycache", reset__12cReplayCache);
 #ifdef SKIP_ASM

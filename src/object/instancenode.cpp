@@ -86,7 +86,7 @@ INCLUDE_ASM("object/instancenode", allocInstance__12cInstanceMan);
 
 INCLUDE_ASM("object/instancenode", allocInstance__12cInstanceManG11tResourceID);
 
-INCLUDE_ASM("object/instancenode", func_00351260);
+INCLUDE_ASM("object/instancenode", freeInstance__12cInstanceManP15tInstanceRecord);
 
 INCLUDE_ASM("object/instancenode", copyInstance__12cInstanceManP15tInstanceRecordT1);
 #ifdef SKIP_ASM

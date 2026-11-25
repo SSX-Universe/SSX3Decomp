@@ -17,6 +17,7 @@ struct tModifierBlock {
     tModifierBlock();
     void setBoundBox(const tBoundBox& boundbox);
     void setRadius(float radius);
+    float getRadius() const;
     void remUVScrollModifier();
     void remTexFlipModifier();
     void remPhysicsModifier();

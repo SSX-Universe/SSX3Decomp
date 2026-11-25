@@ -72,7 +72,16 @@ unsigned int cWorldView::getNumSections()
 }
 #endif
 
-INCLUDE_ASM("world/worldview", func_003A9820);
+INCLUDE_ASM("world/worldview", getSectionName__10cWorldViewUi);
+#ifdef SKIP_ASM
+const char* cWorldView::getSectionName(unsigned int id)
+{
+    if (mp_Hdr == 0 || id >= mp_Hdr->m_uiNumSections) {
+        return 0;
+    }
+    return mp_Section[id].m_sSectionName;
+}
+#endif
 
 INCLUDE_ASM("world/worldview", isSectionLoaded__10cWorldViewUi);
 #ifdef SKIP_ASM

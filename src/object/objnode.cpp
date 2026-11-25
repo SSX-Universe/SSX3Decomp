@@ -35,7 +35,15 @@ cObjNode* cBucketMan::first(int bucket)
 }
 #endif
 
-INCLUDE_ASM("object/objnode", func_00354ED0);
+INCLUDE_ASM("object/objnode", last__10cBucketMani);
+#ifdef SKIP_ASM
+// The last node of the bucket's main list, or 0 when it is empty.
+cObjNode* cBucketMan::last(int bucket)
+{
+    cObjNode* node = Buckets[bucket].Tail.Prev;
+    return node == &Buckets[bucket].Head ? 0 : node;
+}
+#endif
 
 INCLUDE_ASM("object/objnode", next__10cBucketManP8cObjNodei);
 #ifdef SKIP_ASM
@@ -47,7 +55,15 @@ cObjNode* cBucketMan::next(cObjNode* node, const int bucket)
 }
 #endif
 
-INCLUDE_ASM("object/objnode", func_00354F20);
+INCLUDE_ASM("object/objnode", prev__10cBucketManP8cObjNodei);
+#ifdef SKIP_ASM
+// The node before node in the bucket's main list, or 0 at the Head sentinel.
+cObjNode* cBucketMan::prev(cObjNode* node, const int bucket)
+{
+    cObjNode* prev = node->Prev;
+    return prev == &Buckets[bucket].Head ? 0 : prev;
+}
+#endif
 
 INCLUDE_ASM("object/objnode", addfirst__10cBucketMani);
 #ifdef SKIP_ASM

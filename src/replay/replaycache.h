@@ -9,7 +9,9 @@ struct tControlCmd;
 class cReplayCache {
 public:
     cReplayCache();
+    ~cReplayCache();
     void reset();
+    void purge();
 
     // cReplayCacheState
     /* 0x0 */ int RecordCursor;

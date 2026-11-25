@@ -65,6 +65,8 @@ public:
     cObjNode* first(int bucket);
     cObjNode* next(cObjNode* node, const int bucket);
     cObjNode* addfirst(int bucket);
+    cObjNode* last(int bucket);
+    cObjNode* prev(cObjNode* node, const int bucket);
 
     /* 0x0 */ int NumBuckets;
     /* 0x4 */ tBucketHeader* Buckets;

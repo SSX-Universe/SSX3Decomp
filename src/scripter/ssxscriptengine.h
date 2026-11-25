@@ -25,11 +25,20 @@ struct tBXScriptState {
 
 class cScriptPlayerMain;
 
+// The data of an animation script request.
+struct tScriptAnimRequestData {
+    /* 0x0 */ int animScriptIndex;
+};
+
+union uScriptRequestData {
+    tScriptAnimRequestData animFields;
+};
+
 // A request to load or play a script. Names from the PSP build. Size 0x24.
 struct tScriptRequestInfo {
     /* 0x00 */ cScriptPlayerMain* pPlayer;
     /* 0x04 */ int state; // eScriptRequestState
-    /* 0x08 */ int data;  // uScriptRequestData
+    /* 0x08 */ uScriptRequestData data;
     /* 0x0C */ void* pUserData;
     /* 0x10 */ short purgeAfterPlay;
     /* 0x12 */ short loadPending;
@@ -49,6 +58,8 @@ public:
     cScriptPlayerMain* GetRequestPlayerByReqHandle(int requestHandle);
     int GetRequestScriptIndex(int requestHandle);
     int GetRequestState(int requestHandle); // eScriptRequestState
+    tScriptRequestInfo* GetRequest(int requestHandle);
+    void UpdatePendingRequestState(tScriptRequestInfo* request);
     void PauseScript(int requestHandle);
 
     /* 0x000 */ char Unknown000[0x2B0];

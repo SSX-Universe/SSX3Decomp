@@ -69,9 +69,9 @@ INCLUDE_ASM("bx/bxstring", func_00318968);
 
 INCLUDE_ASM("bx/bxstring", func_003189A0);
 
-INCLUDE_ASM("bx/bxstring", func_003189D0);
+INCLUDE_ASM("bx/bxstring", getBuffer__9cBXStringi);
 
-INCLUDE_ASM("bx/bxstring", func_00318A88);
+INCLUDE_ASM("bx/bxstring", releaseBuffer__9cBXStringi);
 
 INCLUDE_ASM("bx/bxstring", func_00318AF8);
 

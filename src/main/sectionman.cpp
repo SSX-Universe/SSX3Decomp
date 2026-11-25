@@ -73,7 +73,13 @@ int cSectionMan::getWorldSectionIDFromBELocationID(eBELocationID location)
 }
 #endif
 
-INCLUDE_ASM("main/sectionman", func_0022E0C8);
+INCLUDE_ASM("main/sectionman", getWorldSectionIDFromBESectionID__11cSectionMan12eBESectionID);
+#ifdef SKIP_ASM
+int cSectionMan::getWorldSectionIDFromBESectionID(eBESectionID id)
+{
+    return mSectionMap[id].iWorldSectionID;
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", getBESectionIDFromWorldSectionID__11cSectionMani);
 #ifdef SKIP_ASM

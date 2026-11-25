@@ -23,5 +23,5 @@ INCLUDE_ASM("fe/ovstatemap", func_00200AF0);
 
 INCLUDE_ASM("fe/ovstatemap", isMapEventCompleted__15cUITemplate_MAPG12tMapLocation9eBEPeakID);
 
-INCLUDE_ASM("fe/ovstatemap", func_00200D00);
+INCLUDE_ASM("fe/ovstatemap", isMapEventLocked__15cUITemplate_MAP12eBEGameEvent9eBEPeakID);
 

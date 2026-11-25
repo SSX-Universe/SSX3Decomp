@@ -301,6 +301,13 @@ INCLUDE_ASM("scripter/ssxscriptengine", DoTransitionToNext__8tNISList);
 INCLUDE_ASM("scripter/ssxscriptengine", DoPause__8tNISListbT1);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsVideo__8tNISListP13tNISListEntry);
+#ifdef SKIP_ASM
+// Categories from 29 on are videos.
+bool tNISList::IsVideo(tNISListEntry* entry)
+{
+    return entry->category >= 29;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00277DE8);
 

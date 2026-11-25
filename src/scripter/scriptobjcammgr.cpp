@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("scripter/scriptobjcammgr", __23cScriptObjCameraManager);
 
-INCLUDE_ASM("scripter/scriptobjcammgr", func_00281100);
+INCLUDE_ASM("scripter/scriptobjcammgr", Update__23cScriptObjCameraManager);
 
 INCLUDE_ASM("scripter/scriptobjcammgr", func_00281160);
 

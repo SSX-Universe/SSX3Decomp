@@ -30,7 +30,16 @@ void tModifierBlock::setBoundBox(const tBoundBox& boundbox)
 }
 #endif
 
-INCLUDE_ASM("object/modifierblock", func_00352BF8);
+INCLUDE_ASM("object/modifierblock", getRadius__C14tModifierBlock);
+#ifdef SKIP_ASM
+float tModifierBlock::getRadius() const
+{
+    if (RootTransform != 0) {
+        return RootTransform->getRadius();
+    }
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", setRadius__14tModifierBlockf);
 #ifdef SKIP_ASM
@@ -62,7 +71,7 @@ INCLUDE_ASM("object/modifierblock", func_00353020);
 
 INCLUDE_ASM("object/modifierblock", func_00353098);
 
-INCLUDE_ASM("object/modifierblock", func_003530D0);
+INCLUDE_ASM("object/modifierblock", remTransformModifier__14tModifierBlock);
 
 INCLUDE_ASM("object/modifierblock", remUVScrollModifier__14tModifierBlock);
 

@@ -36,6 +36,12 @@ struct tStreamFocusInfo {
     /* 0x48 */ float m_fSafeTestRadius;
 };
 
+// One world section's header in the stream data. Size 0x58.
+struct tBxSection {
+    /* 0x00 */ char m_sSectionName[16];
+    /* 0x10 */ char Unknown10[0x48];
+};
+
 class cWorldView {
 public:
     enum eSectionState {
@@ -51,6 +57,7 @@ public:
     void update();
     bool loadSection(unsigned int section, float priority);
     bool isSectionLoaded(unsigned int section);
+    const char* getSectionName(unsigned int id);
     ~cWorldView();
     void purge();
     bool isSectionUnLoaded(unsigned int section);
@@ -61,7 +68,8 @@ public:
 
     /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ tStreamDataHeader* mp_Hdr;
-    /* 0x08 */ char Unknown08[0xC];
+    /* 0x08 */ tBxSection* mp_Section;
+    /* 0x0C */ char Unknown0C[0x8];
     /* 0x014 */ tSectionState mp_SectionState[64];
     /* 0x214 */ char Unknown214[0xC];
     /* 0x220 */ tBoundBox m_WorldBoundBox;

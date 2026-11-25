@@ -1322,6 +1322,33 @@ PauseScript__15cBXScriptEnginei = 0x002826D8; //type:func
 
 GetNumUpdatesToEndLeft__17cScriptPlayerMain = 0x00274D08; //type:func
 
+isMapEventLocked__15cUITemplate_MAP12eBEGameEvent9eBEPeakID = 0x00200D00; //type:func
+getWorldSectionIDFromBESectionID__11cSectionMan12eBESectionID = 0x0022E0C8; //type:func
+_$_12cReplayCache = 0x0026D0E8; //type:func
+purge__12cReplayCache = 0x0026D130; //type:func
+findFrame__C16cReplayFrameListi = 0x0026E6A0; //type:func
+begin__16cReplayHighlightP12cReplayFramePC11tRiderStats = 0x0026E6E0; //type:func
+end__16cReplayHighlight = 0x0026E7F8; //type:func
+append__11cEffectLinkP11cEffectLink = 0x00345720; //type:func
+unlink__11cEffectLink = 0x00345760; //type:func
+freeInstance__12cInstanceManP15tInstanceRecord = 0x00351260; //type:func
+getRadius__C14tModifierBlock = 0x00352BF8; //type:func
+last__10cBucketMani = 0x00354ED0; //type:func
+prev__10cBucketManP8cObjNodei = 0x00354F20; //type:func
+getSectionName__10cWorldViewUi = 0x003A9820; //type:func
+
+Update__23cScriptObjCameraManager = 0x00281100; //type:func
+ForcePlayUpdate__15cBXScriptEnginei = 0x00282450; //type:func
+getBuffer__9cBXStringi = 0x003189D0; //type:func
+releaseBuffer__9cBXStringi = 0x00318A88; //type:func
+remTransformModifier__14tModifierBlock = 0x003530D0; //type:func
+FILESYS_addbig = 0x003DDAC0; //type:func
+FILESYS_delbig = 0x003DDC30; //type:func
+strtol = 0x0041E9E0; //type:func
+
+GetRequest__15cBXScriptEnginei = 0x00282CB0; //type:func
+UpdatePendingRequestState__15cBXScriptEngineP18tScriptRequestInfo = 0x00282908; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1683,14 +1710,14 @@ cUITemplate_MAP_onCreateScreen = 0x00200700; //type:func
 setShowInfo__15cUITemplate_MAPb = 0x00203CB8; //type:func
 cUITemplate_MAP_setupPeakUnlock = 0x00201750; //type:func
 cUITemplate_MAP_setupEventUnlock = 0x00201720; //type:func
-cUITemplate_MAP_setupLayout = 0x00202AD8; //type:func
+setupLayout__15cUITemplate_MAP = 0x00202AD8; //type:func
 cUITemplate_MAP_setupMapPic = 0x00203990; //type:func
 cUITemplate_MAP_setupPopup = 0x00203A58; //type:func
-cUITemplate_MAP_setupPeakInfo = 0x00203D40; //type:func
+setupPeakInfo__15cUITemplate_MAP = 0x00203D40; //type:func
 setupMenuFocus__15cUITemplate_MAP9eMapState = 0x002030A0; //type:func
 setupMenus__15cUITemplate_MAP = 0x00200DE8; //type:func
 UnloadFEAsyncFile__15cFEAsyncManageri = 0x001A38C0; //type:func
-cUITemplate_MAP_setupPeakGoals = 0x00205098; //type:func
+setupPeakGoals__15cUITemplate_MAP = 0x00205098; //type:func
 cUITemplate_MAP_onUpdate = 0x00202828; //type:func
 GetFileStatus__15cFEAsyncManageri = 0x001A39C0; //type:func
 cFEAsyncManager_Load3PeakPic = 0x001A36E8; //type:func

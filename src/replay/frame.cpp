@@ -169,7 +169,25 @@ cReplayFrame* cReplayFrameList::remTail()
 }
 #endif
 
-INCLUDE_ASM("replay/frame", func_0026E6A0);
+INCLUDE_ASM("replay/frame", findFrame__C16cReplayFrameListi);
+#ifdef SKIP_ASM
+// The frame that covers tick: the one starting at it, or the last one starting before it.
+cReplayFrame* cReplayFrameList::findFrame(int tick) const
+{
+    cReplayFrame* frame = Tail;
+    for (;;) {
+        cReplayFrame* next = frame->Next;
+        if (next == 0 || frame->FrameStartTick == tick) {
+            break;
+        }
+        if (frame->FrameStartTick < tick && tick < next->FrameStartTick) {
+            break;
+        }
+        frame = frame->Next;
+    }
+    return frame;
+}
+#endif
 
 INCLUDE_RODATA("replay/frame", D_00481720);
 

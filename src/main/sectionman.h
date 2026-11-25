@@ -38,6 +38,7 @@ public:
 
     int getWorldSectionIDFromBELocationID(eBELocationID location);
     int getBESectionIDFromWorldSectionID(int worldSectionID);
+    int getWorldSectionIDFromBESectionID(eBESectionID id);
     cSectionMan(cGame* game);
     void init();
     tSectionManEvent* getNextActiveEvent(tSectionManEvent* event);

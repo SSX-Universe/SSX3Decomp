@@ -60,7 +60,7 @@ void cBXScriptEngine::StopScriptAll()
 
 INCLUDE_ASM("scripter/bxscriptengine", func_002823F0);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282450);
+INCLUDE_ASM("scripter/bxscriptengine", ForcePlayUpdate__15cBXScriptEnginei);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282498);
 
@@ -81,14 +81,41 @@ INCLUDE_ASM("scripter/bxscriptengine", func_00282720);
 INCLUDE_ASM("scripter/bxscriptengine", func_00282790);
 
 INCLUDE_ASM("scripter/bxscriptengine", GetRequestState__15cBXScriptEnginei);
+#ifdef SKIP_ASM
+int cBXScriptEngine::GetRequestState(int requestHandle)
+{
+    tScriptRequestInfo* request = GetRequest(requestHandle);
+    if (request == 0) {
+        return 0;
+    }
+    if (request->state == 1) {
+        UpdatePendingRequestState(request);
+    }
+    return request->state;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", GetRequestScriptIndex__15cBXScriptEnginei);
+#ifdef SKIP_ASM
+// While loading, the index being loaded; otherwise the animation script's.
+int cBXScriptEngine::GetRequestScriptIndex(int requestHandle)
+{
+    tScriptRequestInfo* request = GetRequest(requestHandle);
+    if (request == 0) {
+        return -1;
+    }
+    if (request->state == 1) {
+        return request->loadingScriptIndex;
+    }
+    return request->data.animFields.animScriptIndex;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282838);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_002828B8);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282908);
+INCLUDE_ASM("scripter/bxscriptengine", UpdatePendingRequestState__15cBXScriptEngineP18tScriptRequestInfo);
 
 INCLUDE_ASM("scripter/bxscriptengine", OnInSeqPlay__15cBXScriptEngineP17cScriptPlayerMain);
 
@@ -114,6 +141,16 @@ int cBXScriptEngine::GetRequestHandleFromPlayer(cScriptPlayerMain* pPlayer)
 #endif
 
 INCLUDE_ASM("scripter/bxscriptengine", GetRequestPlayerByReqHandle__15cBXScriptEnginei);
+#ifdef SKIP_ASM
+cScriptPlayerMain* cBXScriptEngine::GetRequestPlayerByReqHandle(int requestHandle)
+{
+    tScriptRequestInfo* request = GetRequest(requestHandle);
+    if (request == 0) {
+        return 0;
+    }
+    return request->pPlayer;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282C18);
 
@@ -121,5 +158,5 @@ INCLUDE_ASM("scripter/bxscriptengine", func_00282C38);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282C88);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282CB0);
+INCLUDE_ASM("scripter/bxscriptengine", GetRequest__15cBXScriptEnginei);
 
