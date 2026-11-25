@@ -2,6 +2,7 @@
 #define BE_BEINTMISSION_H
 
 #include "common.h"
+#include "be/beintplayer.h"
 #include "be/belibrary.h"
 
 // The location missions are looked up for (unnamed global; the PSP build reads it as a field of a larger
@@ -10,8 +11,13 @@ extern eBELocationID D_005305F0[];
 
 
 // Back-end interface to the mission lists. Only the members decompiled so far are declared.
-class cBEMissionInterface {
+class cBEMissionInterface : public cBEInterface {
 public:
+    virtual void submit();
+    virtual void discard();
+    static cBEMissionInterface* getThis();
+
+    static cBEMissionInterface* instance;
     int getNumberSessionsOnTrack(eBELocationID location) const;
     bool isSessionPoint(int index, eBELocationID location) const;
     int getMissionIdx(unsigned int missionID) const;

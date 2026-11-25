@@ -2,10 +2,16 @@
 #define BE_BEINTNETWORK_H
 
 #include "common.h"
+#include "be/beintplayer.h"
 
 // Only the members used by decompiled code are declared.
-class cBENetworkInterface {
+class cBENetworkInterface : public cBEInterface {
 public:
+    virtual void submit();
+    virtual void discard();
+    static cBENetworkInterface* getThis();
+
+    static cBENetworkInterface* instance;
     int getSyncDataSize() const;
 };
 

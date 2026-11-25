@@ -2,10 +2,16 @@
 #define BE_BEINTCHARACTER_H
 
 #include "common.h"
+#include "be/beintplayer.h"
 
 // Back-end interface for the characters' static data. Only the members decompiled so far are declared.
-class cBECharacterInterface {
+class cBECharacterInterface : public cBEInterface {
 public:
+    virtual void submit();
+    virtual void discard();
+    static cBECharacterInterface* getThis();
+
+    static cBECharacterInterface* instance;
     int getWeight(int rider);
 };
 

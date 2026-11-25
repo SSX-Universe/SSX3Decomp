@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "be/beintmission.h"
 #include "fe/felocale.h"
 #include "main/ssxapp.h"
@@ -7,7 +8,18 @@ INCLUDE_ASM("be/beintmission", func_00153200);
 
 INCLUDE_ASM("be/beintmission", func_00153258);
 
-INCLUDE_ASM("be/beintmission", cBEMissionInterface_getThis);
+INCLUDE_ASM("be/beintmission", getThis__19cBEMissionInterface);
+#ifdef SKIP_ASM
+// Same behaviour, 92-93%: retail stores the inlined constructor's fields before `instance`, this build
+// stores `instance` first (see docs/problematic_functions.md, the getThis singletons).
+cBEMissionInterface* cBEMissionInterface::getThis()
+{
+    if (instance == 0) {
+        instance = new ("BEMissionInt", 0, 0) cBEMissionInterface;
+    }
+    return instance;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", func_001532F0);
 

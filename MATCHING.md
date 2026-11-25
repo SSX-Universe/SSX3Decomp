@@ -12,8 +12,8 @@ Snapshot as of 2026-11-26.
 | | Count | % of total |
 |---|---|---|
 | Matching | 1,270 | 8.42% |
-| Partial | 36 | 0.24% |
-| Not started | 13,786 | 91.35% |
+| Partial | 39 | 0.26% |
+| Not started | 13,783 | 91.33% |
 | **Total** | **15,092** | |
 
 Code matched: 80,624 of 3,321,060 bytes (2.43%).
@@ -37,9 +37,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 14 | 0 | 5 | 19 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
+| `be/beintmission` | 9 | 1 | 42 | 52 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `animation/animsequencer` | 9 | 0 | 29 | 38 |
-| `be/beintmission` | 9 | 0 | 43 | 52 |
 | `camera/trigger/cameratriggerman` | 9 | 0 | 11 | 20 |
 | `fe/fefullkeyboard` | 9 | 0 | 39 | 48 |
 | `fe/fememcard` | 8 | 1 | 57 | 66 |
@@ -109,6 +109,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animdatabase` | 2 | 0 | 8 | 10 |
 | `animation/animmodel` | 2 | 0 | 21 | 23 |
 | `be/be` | 2 | 0 | 8 | 10 |
+| `be/beintcharacter` | 1 | 1 | 6 | 8 |
+| `be/beintnetwork` | 1 | 1 | 8 | 10 |
 | `bx/dlmall` | 2 | 0 | 29 | 31 |
 | `bx/memman` | 2 | 0 | 4 | 6 |
 | `camera/cameracontroller` | 2 | 0 | 14 | 16 |
@@ -487,8 +489,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rideranim` | 1 | 0 | 33 | 34 |
 | `ai/riderhandler` | 1 | 0 | 3 | 4 |
 | `animation/gameanimmap` | 1 | 0 | 0 | 1 |
-| `be/beintcharacter` | 1 | 0 | 7 | 8 |
-| `be/beintnetwork` | 1 | 0 | 9 | 10 |
 | `bx/bx` | 1 | 0 | 1 | 2 |
 | `camera/cameraalgolist` | 1 | 0 | 0 | 1 |
 | `camera/cameraalgorithms` | 1 | 0 | 2 | 3 |
@@ -5420,11 +5420,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintcharacter`
 
-1 matching, 0 partial, 7 not started (8 total)
+1 matching, 1 partial, 6 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBECharacterInterface::getWeight(int)` | Matching | 93.75% | 64 |
+| `cBECharacterInterface::getThis` | Partial | 92.50% | 80 |
 
 ### `be/beintecon`
 
@@ -5432,7 +5433,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintmission`
 
-9 matching, 0 partial, 43 not started (52 total)
+9 matching, 1 partial, 42 not started (52 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5443,16 +5444,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEMissionInterface::getMissionIdx(unsigned int) const` | Matching | 99.29% | 56 |
 | `cBEMissionInterface::isSessionPoint(int, eBELocationID) const` | Matching | 94.44% | 72 |
 | `cBEMissionInterface::getNumberMissionsOnTrack(eBELocationID) const` | Matching | 93.12% | 64 |
+| `cBEMissionInterface::getThis` | Partial | 92.95% | 80 |
 | `cBEMissionInterface::getNumberSessionsOnTrack(eBELocationID) const` | Matching | 92.86% | 56 |
 | `cBEMissionInterface::getMissionID(int) const` | Matching | 90.00% | 40 |
 
 ### `be/beintnetwork`
 
-1 matching, 0 partial, 9 not started (10 total)
+1 matching, 1 partial, 8 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBENetworkInterface::getSyncDataSize(void) const` | Matching | 100.00% | 8 |
+| `cBENetworkInterface::getThis` | Partial | 92.50% | 80 |
 
 ### `be/beintnewrace`
 
