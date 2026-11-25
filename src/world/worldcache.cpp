@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "world/worldcache.h"
 
 INCLUDE_ASM("world/worldcache", func_003A76C0);
@@ -23,7 +24,16 @@ INCLUDE_ASM("world/worldcache", cWorldMemoryMan_activateSectionMem);
 
 INCLUDE_ASM("world/worldcache", func_003A7B98);
 
-INCLUDE_ASM("world/worldcache", cHullPage_cHullPage);
+INCLUDE_ASM("world/worldcache", __9cHullPagePC10tBxBSPHull);
+#ifdef SKIP_ASM
+cHullPage::cHullPage(const tBxBSPHull* bspHull)
+{
+    m_pBSPHull = bspHull;
+    m_uiNumPageEntry = bspHull->m_uiNumChunk;
+    m_uiCurrentPageEntry = 0;
+    m_pPageEntries = new ("cHullPage Entries", 0x20000000, 0) tPageEntry[m_uiNumPageEntry];
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", func_003A7C30);
 
