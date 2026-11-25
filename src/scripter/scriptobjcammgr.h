@@ -12,6 +12,7 @@ public:
     cScriptObjCameraManager();
     virtual ~cScriptObjCameraManager();
     void Update();
+    void SetViewIndex(int viewIndex);
     void SetupCameraObject(int trackIndex, int subType);
     void ResetScriptManagementVars();
 
