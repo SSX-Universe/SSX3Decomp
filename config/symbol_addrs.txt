@@ -1281,6 +1281,8 @@ vprintf__9cBXStringPCcPc = 0x003191C0; //type:func
 
 _$_25cBaseClass_DynamicEmitter = 0x00370C08; //type:func
 
+getEngine__8cUIThing = 0x0039FF50; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

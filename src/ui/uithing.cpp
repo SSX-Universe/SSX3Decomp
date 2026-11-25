@@ -71,7 +71,7 @@ void cUIThing::applyPivot(t3Vector* pos, const t3Vector& size)
 }
 #endif
 
-INCLUDE_ASM("ui/uithing", func_0039FF50);
+INCLUDE_ASM("ui/uithing", getEngine__8cUIThing);
 
 INCLUDE_ASM("ui/uithing", getObjectByHashName__8cUIThingUi);
 #ifdef SKIP_ASM

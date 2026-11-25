@@ -1,10 +1,23 @@
 #include "common.h"
+#include "ui/uilistbox.h"
+#include "ui/uiengine.h"
 
 INCLUDE_ASM("ui/uilistbox", func_00399768);
 
 INCLUDE_ASM("ui/uilistbox", setUIData__10cUIListBoxP13tUIBaseObject);
 
 INCLUDE_ASM("ui/uilistbox", getFont__10cUIListBox);
+#ifdef SKIP_ASM
+// 97%: retail keeps the engine in a0 and the font index in v1 (register allocation only); see problematic_functions.md
+cFont* cUIListBox::getFont()
+{
+    cUIEngine* engine = getEngine();
+    if (engine) {
+        return engine->mpFontInterface->mFontEntry[mAttrListBox.mFont].mpFont;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uilistbox", onInput__10cUIListBoxPC8cUIInput);
 
