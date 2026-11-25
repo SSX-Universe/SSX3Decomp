@@ -7,6 +7,8 @@
 class cBigFile {
 public:
     cBigFile();
+    ~cBigFile();
+    bool close();
 
     /* 0x0 */ int Handle;
     /* 0x4 */ bool Mounted;
