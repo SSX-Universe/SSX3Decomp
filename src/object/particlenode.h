@@ -2,6 +2,18 @@
 #define OBJECT_PARTICLENODE_H
 
 #include "common.h"
+#include "object/movenode.h"
+
+// What a particle node is made from; the same layout as tAddParticleData.
+struct tMakeParticleData : public tAddParticleData {
+};
+
+// A moving node that emits particles.
+class cParticleNode : public cMoveNode {
+public:
+    cParticleNode(const int id, tInstanceRecord* instance, tMakeParticleData* data, cInstanceNode* oldNode);
+    virtual ~cParticleNode();
+};
 
 // A particle effect made of several emitters. Only what decompiled code uses is declared.
 class cMultiParticle {
