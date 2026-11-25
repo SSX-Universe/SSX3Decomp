@@ -111,6 +111,7 @@ public:
     void updateCursor();
     void setScale(cUIText* pText);
     void setMaxCharacters(int iMaxCharacters);
+    void setMinCharacters(int iMinCharacters);
     bool allowSelection(int iKey, bool* bOtherState);
     void kbMoveDown(bool wrap);
     void checkAndFixConflict();
@@ -125,7 +126,8 @@ public:
 
     /* 0x48 */ char Unknown48[0x18];
     /* 0x60 */ int miMaxCharacters;
-    /* 0x64 */ char Unknown64[0x90];
+    /* 0x64 */ int miMinCharacters;
+    /* 0x68 */ char Unknown68[0x8C];
     /* 0xF4 */ char mszPasswordString[64];
     /* 0x134 */ int miCursorPos;
     /* 0x138 */ char Unknown138[0x8];

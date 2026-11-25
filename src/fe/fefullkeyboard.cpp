@@ -167,6 +167,18 @@ void cKeyboardPopup::setMaxCharacters(int iMaxCharacters)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", setMinCharacters__14cKeyboardPopupi);
+#ifdef SKIP_ASM
+void cKeyboardPopup::setMinCharacters(int iMinCharacters)
+{
+    if (iMinCharacters < 0) {
+        miMinCharacters = 0;
+    } else if (iMinCharacters >= 64) {
+        miMinCharacters = 63;
+    } else {
+        miMinCharacters = iMinCharacters;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", getObjName__14cKeyboardPopupiPcb);
 
