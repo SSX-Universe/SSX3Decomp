@@ -77,4 +77,16 @@ INCLUDE_ASM("sound/bankmonitor", CheckActive__20cBankMonitorInstanceP12cBankMoni
 INCLUDE_ASM("sound/bankmonitor", Update3D__20cBankMonitorInstanceP12cBankMonitorf);
 
 INCLUDE_ASM("sound/bankmonitor", Pause__20cBankMonitorInstance);
+#ifdef SKIP_ASM
+void cBankMonitorInstance::Pause()
+{
+    if (!IsFree() && !mFading) {
+        PitchUpdate(0);
+        VolUpdate(0);
+        if (mMonitorType == 2) {
+            SNDseqpause(mHandle);
+        }
+    }
+}
+#endif
 

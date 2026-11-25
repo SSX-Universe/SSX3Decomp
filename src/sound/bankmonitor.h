@@ -2,6 +2,10 @@
 #define SOUND_BANKMONITOR_H
 
 #include "common.h"
+
+extern "C" {
+void SNDseqpause(int handle);
+}
 #include "sound/monitor.h"
 
 // One sound a bank monitor is tracking. Names from the PSP build; the PS2 bools are 4 bytes, so the
@@ -13,6 +17,9 @@ public:
     void Reset();
     bool DonePlaying();
     bool IsFree();
+    void PitchUpdate(int Pitch);
+    void VolUpdate(int Vol);
+    void Pause();
     static float Doppler(float delta, float time);
 
     /* 0x00 */ int mMonitorType; // eMonitorType

@@ -34,8 +34,31 @@ INCLUDE_ASM("scripter/ssxscriptengine", SkipForward__8tNISListib);
 INCLUDE_ASM("scripter/ssxscriptengine", Reset__8tNISListb);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetScriptCategory__8tNISListi);
+#ifdef SKIP_ASM
+// The category of a queued sequence, or 28 (none) when there is no such entry or it isn't a script.
+int tNISList::GetScriptCategory(int index)
+{
+    if (index < mList.GetNumEntries() && mList[index].category < 28) {
+        return mList[index].category;
+    }
+    return 28;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetVideoCategory__8tNISListi);
+#ifdef SKIP_ASM
+// Video categories come after the script ones; 32 (none) when there is no such entry or it isn't a video.
+int tNISList::GetVideoCategory(int index)
+{
+    if (index < mList.GetNumEntries()) {
+        if (mList[index].category < 29) {
+            return 32;
+        }
+        return mList[index].category;
+    }
+    return 32;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetScriptIndex__8tNISListi);
 

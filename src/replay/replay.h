@@ -2,6 +2,7 @@
 #define REPLAY_REPLAY_H
 
 #include "common.h"
+#include "replay/frame.h"
 
 enum tReplayState {
     kGameRecording = 0,
@@ -54,10 +55,18 @@ public:
     void stopAutoReplay();
     void cancelMarkInstantReplay();
     void cancelMarkHighlight(int playerId);
+    void purge();
 
     /* 0x000 */ tReplayState State;
     /* 0x004 */ tReplayState SaveState;
-    /* 0x008 */ char Unknown008[0x3CC];
+    // PSP names; the PS2 bools are 4 bytes and cReplayFrame is 0x38, so from Frames on the offsets differ.
+    /* 0x008 */ int MaxFrames;
+    /* 0x00C */ char Unknown00C[0x20];
+    /* 0x02C */ cReplayFrame Frames[16];
+    /* 0x3AC */ cReplayFrame* NextCandidate;
+    /* 0x3B0 */ cReplayFrameList FrameList;
+    /* 0x3BC */ cReplayFrameList FreeFrameList;
+    /* 0x3C8 */ char Unknown3C8[0xC];
     /* 0x3D4 */ cReplayFrame* InstantReplayFrame;
     /* 0x3D8 */ char Unknown3D8[0xBC]; // InstantReplayStats (tRiderStats, 0xAC) ...
     /* 0x494 */ cReplayHighlight Highlight[2]; // PSP 0x59C, which has 4

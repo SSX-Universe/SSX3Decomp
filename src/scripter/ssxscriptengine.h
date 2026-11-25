@@ -132,6 +132,8 @@ struct tNISList {
     int GetLength();
     int GetState();
     bool IsSkipAllowed();
+    int GetScriptCategory(int index);
+    int GetVideoCategory(int index);
     void CheckOnLoading();
     void WaitOnPendingNextScript();
     void PlayNextScript();

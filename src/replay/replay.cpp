@@ -26,6 +26,16 @@ INCLUDE_ASM("replay/replay", init__7cReplay);
 INCLUDE_ASM("replay/replay", reset__7cReplay);
 
 INCLUDE_ASM("replay/replay", purge__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::purge()
+{
+    for (int i = 0; i < MaxFrames; i++) {
+        Frames[i].purgeBlock();
+    }
+    FrameList.reset();
+    FreeFrameList.reset();
+}
+#endif
 
 INCLUDE_ASM("replay/replay", frameSync__7cReplay);
 #ifdef SKIP_ASM

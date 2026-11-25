@@ -110,6 +110,19 @@ void cList::clear()
 #endif
 
 INCLUDE_ASM("ui/uidef", destroyList__5cList);
+#ifdef SKIP_ASM
+// Deletes every node, then empties the list.
+void cList::destroyList()
+{
+    cListNode* node = mStart.next();
+    while (node->next() != node) {
+        cListNode* next = node->next();
+        delete node;
+        node = next;
+    }
+    clear();
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", size__5cList);
 #ifdef SKIP_ASM
