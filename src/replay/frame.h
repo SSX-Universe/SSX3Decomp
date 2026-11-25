@@ -17,6 +17,7 @@ struct tReplayFrameType {
 class cReplayFrame : public cReplayFramePtr {
 public:
     void clearFrame();
+    void setRanking(int rider, int ranking);
     void resetInstantReplay() {}
 
     /* 0x14 */ cReplayFrame* Next;
