@@ -42,6 +42,7 @@ struct tDynamicEmitterReplayData {
 class cStaticEmitter {
 public:
     cStaticEmitter();
+    void update(float elapsed);
     virtual ~cStaticEmitter();
     void readFromReplayFrame(cBxReplayFrame* frame);
 

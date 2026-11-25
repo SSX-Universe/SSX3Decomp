@@ -16,9 +16,15 @@ public:
 };
 
 // A particle effect made of several emitters. Only what decompiled code uses is declared.
+class cStaticEmitter;
+
 class cMultiParticle {
 public:
     ~cMultiParticle();
+    void update();
+
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ cStaticEmitter* Emitter;
 };
 
 // The multi-particle effects in play. Size 0x10.
