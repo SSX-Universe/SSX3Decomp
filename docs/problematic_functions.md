@@ -252,11 +252,21 @@ instructions; only the loop's base pointer differs: retail walks a pointer to ea
 (+0x62C, reading asyncHandle at +4 and dataBankHandle at -4), this build walks the bank start (+0x628). Tried
 indexing and a pointer to the bank; the IsAvailable() test comes first in both.
 
-## be/beintecon: getTotalMoneyEarned__C16cBEEconInterfacei (98.75%)
+## be/beintecon, be/beintplayer: getTotalMoneyEarned__C16cBEEconInterfacei (98.75%), getLastHub__C21cBENewPlayerInterfacei (98.67%)
 
 `return cBELibrary::profileLib[getProfileIndex(rider)][getCharacterID(rider)].mTotalMoneyEarned;` Same behaviour
 and instruction count. Retail adds the two scaled indices first and then the table address (`addu v0, v0, v1`
 with v1 = profileLib); this build adds them the other way round, so the final load's base register differs.
 Tried: the character call inline in the subscript (63%), a pointer to the career (90%), a pointer to the
 profile's row (81%), a flattened `[0][character + profile * 10]` index (72%). isMissionCompleted, which indexes
-the same table with profile 0 and a mission slot, matches.
+the same table with profile 0 and a mission slot, matches. getLastHub
+(`profileLib[profile][playerDB[getPlayerID(rider)].cCharacterID].locLastHub`) has the same single swapped add.
+
+## ui/uistatestack: pop__13cUIStateStacki (85%)
+
+Walks `count` states from the top of `mStack`, setting each one's mode to 6 and mPendingDelete, and returns the
+state it stops at (0 if the stack runs out). Same behaviour. Retail loads the two bit-field masks (-0x3F01,
+-0x81) before the loop and exits through a `beqzl` that shares the return; this build loads them inside the loop
+after the null test and returns through its own path. Tried: `break` on null (69%), the null test in the loop
+condition (69%), `if (state) {...} else break;` (31%), the PSP's `if (state) {...}` without a break (70.5%), and
+`return 0` / `return state` inside the loop (85%).

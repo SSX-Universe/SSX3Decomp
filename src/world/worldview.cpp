@@ -142,7 +142,7 @@ INCLUDE_ASM("world/worldview", func_003A9A90);
 
 INCLUDE_ASM("world/worldview", func_003A9A98);
 
-INCLUDE_ASM("world/worldview", func_003A9AB0);
+INCLUDE_ASM("world/worldview", getNumHull__C10cWorldView);
 
 INCLUDE_ASM("world/worldview", func_003A9AC0);
 

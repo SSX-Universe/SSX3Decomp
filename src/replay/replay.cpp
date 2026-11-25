@@ -95,6 +95,40 @@ INCLUDE_ASM("replay/replay", freeOneReplayFrame__7cReplay);
 INCLUDE_ASM("replay/replay", func_00270238);
 
 INCLUDE_ASM("replay/replay", isPauseAI__C7cReplay);
+#ifdef SKIP_ASM
+// Whether the AI should hold still for the current replay state.
+bool cReplay::isPauseAI() const
+{
+    bool pause = false;
+    switch (State) {
+    case kGamePlayback:
+    case kPlaybackStart:
+        if (!NextFrame) {
+            pause = true;
+        }
+        if (!(PlaybackTick < EndRecordTick)) {
+            pause = true;
+        }
+        break;
+    case kPlaybackStep:
+        if (!(PlaybackTick < EndRecordTick)) {
+            pause = true;
+        }
+        break;
+    case kPlaybackInput:
+    case kPlaybackUpdate:
+    case kPlaybackStepUpdate:
+    case kPlaybackLoad:
+    case kStartAutoReplay:
+        pause = true;
+        break;
+    case kGameRecording:
+    case kReplayInit:
+        break;
+    }
+    return pause;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_002702F8);
 
@@ -154,6 +188,19 @@ INCLUDE_ASM("replay/replay", func_00270870);
 INCLUDE_ASM("replay/replay", func_002708F0);
 
 INCLUDE_ASM("replay/replay", eventReset__7cReplayi);
+#ifdef SKIP_ASM
+// A rider reset while recording drops that rider's pending highlight and the instant replay.
+void cReplay::eventReset(int index)
+{
+    if (!AutoReplay && !InstantReplay && isRecording()) {
+        int playerId = findPlayerId(index);
+        if (playerId >= 0) {
+            cancelMarkHighlight(playerId);
+            cancelMarkInstantReplay();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_002709D8);
 

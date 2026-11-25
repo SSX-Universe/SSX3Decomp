@@ -31,6 +31,21 @@ INCLUDE_ASM("path/pathsys", func_0026ADF0);
 INCLUDE_ASM("path/pathsys", func_0026AE70);
 
 INCLUDE_ASM("path/pathsys", purgePaths__8cPathSys);
+#ifdef SKIP_ASM
+// Frees the path arrays, and the path file if this system loaded it.
+void cPathSys::purgePaths()
+{
+    delete[] AIPaths;
+    AIPaths = 0;
+    delete[] TrackPaths;
+    TrackPaths = 0;
+    if (Data != 0 && m_bIsFileLoaded) {
+        delete[] Data;
+    }
+    Data = 0;
+    m_bIsFileLoaded = false;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", func_0026AF70);
 

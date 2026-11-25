@@ -20,6 +20,8 @@ public:
     cUIEngine* getEngine() { return mpEngine; }
     void setEnabled(bool enabled) { mEnabled = enabled; }
     void setExplicit(bool isExplicit) { mExplicit = isExplicit; }
+    void setMode(unsigned char mode) { mMode = mode; }
+    void setPendingDelete(bool pendingDelete) { mPendingDelete = pendingDelete; }
 
     virtual ~cUIState();
     virtual void onCreateScreen();
@@ -54,6 +56,8 @@ public:
     /* 0x1C */ unsigned int mFirstTime : 1;
     /* 0x1C */ unsigned int mEnabled : 1;
     /* 0x1C */ unsigned int mExplicit : 1;
+    /* 0x1C */ unsigned int mPendingDelete : 1;
+    /* 0x1C */ unsigned int mMode : 6;
 };
 
 #endif /* UI_UISTATE_H */

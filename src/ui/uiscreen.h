@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ui/uithread.h"
+#include "ui/uimenu.h"
 
 #include "ui/uistate.h"
 
@@ -36,7 +37,8 @@ public:
     void playFrame(unsigned short frame, cUIThread::tType type);
     void jumpToFrame(unsigned short frame);
 
-    /* 0x00 */ char Unknown00[0x34];
+    /* 0x00 */ char Unknown00[0x18];
+    /* 0x18 */ cList mThreads;
     /* 0x34 */ tUIKeyframeBlock* mpKeyframeBlock;
     /* 0x38 */ tUIObjectBlock* mpObjectBlock;
     /* 0x3C */ cUIThing** mppObjectList;

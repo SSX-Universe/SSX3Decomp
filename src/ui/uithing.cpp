@@ -76,7 +76,7 @@ INCLUDE_ASM("ui/uithing", getEngine__8cUIThing);
 #ifdef SKIP_ASM
 cUIEngine* cUIThing::getEngine()
 {
-    return mpScreen->mpState->getEngine();
+    return mpScreen->getEngine();
 }
 #endif
 

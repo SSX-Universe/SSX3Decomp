@@ -26,6 +26,20 @@ unsigned short cUIScreen::getFrameByLabel(unsigned int hashname)
 #endif
 
 INCLUDE_ASM("ui/uiscreen", getPrimaryThread__9cUIScreen);
+#ifdef SKIP_ASM
+cUIThread* cUIScreen::getPrimaryThread()
+{
+    cUIThread* thread = static_cast<cUIThread*>(mThreads.first());
+    if (thread != 0) {
+        for (; !thread->isSentinel(); thread = static_cast<cUIThread*>(thread->next())) {
+            if (thread->isPrimary()) {
+                return thread;
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", jumpToFrame__9cUIScreenUs);
 #ifdef SKIP_ASM

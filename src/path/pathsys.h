@@ -17,15 +17,37 @@ struct tPathStartpoint {
     /* 0x08 */ char Unknown08[0x20];
 };
 
+// An AI rider's path. Only the type is needed so far (the PS2 build frees the array without destructors).
+class cAIPath {
+};
+
+// A track's main path. Only the type is needed so far.
+class cTrackPath {
+};
+
+// A checkpoint along the track. Size 0x8.
+struct tPathCheckpoint {
+    /* 0x0 */ int TimeBonusSec;
+    /* 0x4 */ float DistanceLeft;
+};
+
 // The track's paths and start points. The PS2 build starts with the start point list (the PSP build has
 // dummy and debug data first). Only the members used by decompiled code are declared.
 class cPathSys {
 public:
     tPathStartpoint* getStartpoint(tPathStartType type, int arg) const;
     bool isStartpoint(tPathStartType type, int arg) const;
+    void purgePaths();
 
-    /* 0x0 */ int NumStartpoints;
-    /* 0x4 */ tPathStartpoint* Startpoints;
+    /* 0x00 */ int NumStartpoints;
+    /* 0x04 */ tPathStartpoint* Startpoints;
+    /* 0x08 */ int NumAIPaths;
+    /* 0x0C */ cAIPath* AIPaths;
+    /* 0x10 */ int NumTrackPaths;
+    /* 0x14 */ cTrackPath* TrackPaths;
+    /* 0x18 */ tPathCheckpoint CheckpointList[6];
+    /* 0x48 */ char* Data;
+    /* 0x4C */ bool m_bIsFileLoaded;
 };
 
 struct t3Vector;

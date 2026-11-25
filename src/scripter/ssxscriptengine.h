@@ -58,6 +58,8 @@ public:
     void StopScript(int requestHandle);
     cScriptPlayerMain* GetRequestPlayerByReqHandle(int requestHandle);
     int GetRequestScriptIndex(int requestHandle);
+    // Virtual in the original (slot 1 of the vtable at 0x00482450); the engines' virtuals aren't declared yet.
+    void OnInSeqPlay(cScriptPlayerMain* pPlayer);
     int GetRequestState(int requestHandle); // eScriptRequestState
     tScriptRequestInfo* GetRequest(int requestHandle);
     void UpdatePendingRequestState(tScriptRequestInfo* request);
@@ -224,6 +226,9 @@ public:
     void DetachAnchorDataTable(int worldSectionID);
     bool IsLoadTrackComplete();
     void CancelAsyncLoadScriptBank(int bank, int dataIdentifier);
+    void OnInSeqPlay(cScriptPlayerMain* pPlayer);
+    bool OnDataUnavailable(int scriptDataIndex);
+    void AsyncLoadScriptBank(int bankNum, const char* pFilename, int memFlags, int dataIdentifier, char* pMem, int memSize);
     void OnPendingDataCancelled(int dataIdentifier);
 
     /* 0x510 */ char Unknown510[0x28];

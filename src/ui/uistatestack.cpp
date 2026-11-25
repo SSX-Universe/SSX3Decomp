@@ -3,6 +3,25 @@
 #include "ui/uistate.h"
 
 INCLUDE_ASM("ui/uistatestack", pop__13cUIStateStacki);
+#ifdef SKIP_ASM
+// 85%: the two bit-field masks are loaded after the first null test instead of before the loop. See
+// docs/problematic_functions.md.
+// Marks the top count states for deletion (mode 6, the mode the PSP build also sets when popping) and
+// returns the state below them.
+cUIState* cUIStateStack::pop(int count)
+{
+    cUIState* state = static_cast<cUIState*>(mStack.first());
+    for (int i = 0; i < count; i++) {
+        if (state == 0) {
+            return state;
+        }
+        state->setMode(6);
+        state->setPendingDelete(true);
+        state = static_cast<cUIState*>(state->next());
+    }
+    return state;
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", func_0039F200);
 

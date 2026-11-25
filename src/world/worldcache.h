@@ -44,6 +44,25 @@ public:
 
 class cWorldCache {
 public:
+    enum eHullPageState {
+        kHullPage_Empty = 0,
+        kHullPage_Queued = 1,
+        kHullPage_Loading = 2,
+        kHullPage_Active = 3,
+        kHullPage_InActive = 4,
+    };
+
+    // A loaded hull page. Size 0x18, same as the PSP build.
+    struct tWorldCacheHullPage {
+        /* 0x00 */ eHullPageState m_State;
+        /* 0x04 */ bool m_bLock;
+        /* 0x08 */ cHullPage* mp_Page;
+        /* 0x0C */ float m_fPriority;
+        /* 0x10 */ int m_iTouchTick;
+        /* 0x14 */ int m_iRenderTick;
+    };
+
+    void initPageMap();
     void update();
     void updatePages();
     ~cWorldCache();
@@ -57,6 +76,7 @@ public:
     /* 0x3E0 */ char Unknown3E0[0x8]; // cStreamMan is 0xE0 (16-byte aligned)
     /* 0x3E8 */ cChunkResolve* mp_ChunkResolve;
     /* 0x3EC */ unsigned int m_uiNumHullPage;
+    /* 0x3F0 */ tWorldCacheHullPage m_HullPages[256];
 };
 
 #endif /* WORLD_WORLDCACHE_H */

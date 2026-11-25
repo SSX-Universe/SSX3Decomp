@@ -69,6 +69,16 @@ INCLUDE_ASM("be/beintplayer", getTrackMedal__C18cBERewardInterfaceiiii);
 INCLUDE_ASM("be/beintplayer", func_00146C10);
 
 INCLUDE_ASM("be/beintplayer", getLastHub__C21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+// 98.67%: the final add takes its operands the other way round. See docs/problematic_functions.md.
+// The hub the rider's character was last at, from their profile.
+eBELocationID cBENewPlayerInterface::getLastHub(int rider) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int player = getPlayerID(rider);
+    return cBELibrary::profileLib[profile][cBELibrary::playerDB[player].cCharacterID].locLastHub;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_00146E10);
 

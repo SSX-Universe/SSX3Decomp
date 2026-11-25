@@ -56,6 +56,9 @@ public:
     void cancelMarkInstantReplay();
     void cancelMarkHighlight(int playerId);
     void purge();
+    bool isRecording() const { return State == kGameRecording; }
+    bool isPauseAI() const;
+    void eventReset(int index);
 
     /* 0x000 */ tReplayState State;
     /* 0x004 */ tReplayState SaveState;
@@ -66,9 +69,13 @@ public:
     /* 0x3AC */ cReplayFrame* NextCandidate;
     /* 0x3B0 */ cReplayFrameList FrameList;
     /* 0x3BC */ cReplayFrameList FreeFrameList;
-    /* 0x3C8 */ char Unknown3C8[0xC];
+    /* 0x3C8 */ int RecordTick;
+    /* 0x3CC */ int EndRecordTick;
+    /* 0x3D0 */ cReplayFrame* SaveFrame;
     /* 0x3D4 */ cReplayFrame* InstantReplayFrame;
-    /* 0x3D8 */ char Unknown3D8[0xBC]; // InstantReplayStats (tRiderStats, 0xAC) ...
+    /* 0x3D8 */ char InstantReplayStats[0xAC]; // tRiderStats
+    /* 0x484 */ int PlaybackTick;
+    /* 0x488 */ char Unknown488[0xC]; // PlaybackFrame, InputCache...
     /* 0x494 */ cReplayHighlight Highlight[2]; // PSP 0x59C, which has 4
     /* 0x5FC */ int Chapters[2];
     /* 0x604 */ bool NextFrame;
@@ -78,6 +85,9 @@ public:
     /* 0x614 */ int ShowError;
     /* 0x618 */ int Cmd;
     /* 0x61C */ bool AutoReplay;
+    /* 0x620 */ bool InstantReplay;
 };
+
+int findPlayerId(int index);
 
 #endif /* REPLAY_REPLAY_H */

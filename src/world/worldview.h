@@ -57,6 +57,7 @@ public:
     void update();
     bool loadSection(unsigned int section, float priority);
     bool isSectionLoaded(unsigned int section);
+    unsigned int getNumHull() const;
     const char* getSectionName(unsigned int id);
     ~cWorldView();
     void purge();

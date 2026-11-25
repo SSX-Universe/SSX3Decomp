@@ -32,6 +32,7 @@ public:
 
     static cBENewPlayerInterface* instance;
     static int getPlayerID(int rider);
+    eBELocationID getLastHub(int rider) const;
     static bool isMissionMan(int rider);
     void setPlayerName(int player, const char* name);
     int getPlayerCharID(int player) const;

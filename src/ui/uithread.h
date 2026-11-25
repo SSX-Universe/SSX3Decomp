@@ -2,10 +2,10 @@
 #define UI_UITHREAD_H
 
 #include "common.h"
+#include "ui/uithing.h"
 
-// An animation thread of a UI screen (a cListNode in the original). Only the members used by decompiled code
-// are declared.
-class cUIThread {
+// An animation thread of a UI screen. Size 0x14, same layout as the PSP build.
+class cUIThread : public cListNode {
 public:
     enum tType {
         kTHREAD_PRIMARY = 0,
@@ -13,6 +13,14 @@ public:
     };
 
     void deleteThread();
+    bool isPrimary() const { return mIsPrimary; }
+
+    /* 0x0C */ unsigned short mCurrentFrameNumber;
+    /* 0x0E */ unsigned short mLastFrameNumber;
+    /* 0x10 */ unsigned short mStopFrameNumber;
+    /* 0x12 */ signed char mFrameIncrement;
+    /* 0x13 */ unsigned char mIsActive : 1;
+    /* 0x13 */ unsigned char mIsPrimary : 1;
 };
 
 #endif /* UI_UITHREAD_H */

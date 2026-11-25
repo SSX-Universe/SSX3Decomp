@@ -216,7 +216,9 @@ class cBEProfileLib {
 public:
     /* 0x000 */ char Unknown000[0x118];
     /* 0x118 */ tBEMissionFlags mMissions[88];
-    /* 0x278 */ char Unknown278[0x850];
+    /* 0x278 */ char Unknown278[0x4];
+    /* 0x27C */ eBELocationID locLastHub;
+    /* 0x280 */ char Unknown280[0x848];
     /* 0xAC8 */ unsigned int mTotalMoneyEarned;
     /* 0xACC */ char UnknownACC[0xEC];
     /* 0xBB8 */ char mCareerHighlights[8];

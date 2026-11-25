@@ -90,6 +90,21 @@ void cWorldCache::update()
 #endif
 
 INCLUDE_ASM("world/worldcache", initPageMap__11cWorldCache);
+#ifdef SKIP_ASM
+// One empty page slot for each hull of the world.
+void cWorldCache::initPageMap()
+{
+    m_uiNumHullPage = m_WorldView.getNumHull();
+    for (unsigned int i = 0; i < m_uiNumHullPage; i++) {
+        m_HullPages[i].m_State = kHullPage_Empty;
+        m_HullPages[i].m_bLock = false;
+        m_HullPages[i].mp_Page = 0;
+        m_HullPages[i].m_iTouchTick = 0;
+        m_HullPages[i].m_iRenderTick = 0;
+        m_HullPages[i].m_fPriority = 0.0f;
+    }
+}
+#endif
 
 INCLUDE_RODATA("world/worldcache", D_00494DE8);
 

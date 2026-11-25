@@ -1,4 +1,6 @@
 #include "common.h"
+#include "stdio.h"
+#include "asyncfile.h"
 #include "inseq/scriptplayermain.h"
 #include "main/sectionman.h"
 #include "main/game.h"
@@ -514,6 +516,16 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00279720);
 INCLUDE_ASM("scripter/ssxscriptengine", func_002797A0);
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnDataUnavailable__16cSSXScriptEnginei);
+#ifdef SKIP_ASM
+// Script data that isn't loaded is streamed in from its own bank file.
+bool cSSXScriptEngine::OnDataUnavailable(int scriptDataIndex)
+{
+    char fileName[128];
+    sprintf(fileName, "%s%08d.big", "data/scripts/scdat.big|data/scripts/", scriptDataIndex);
+    AsyncLoadScriptBank(GetNextAvailableAsyncBankID(), fileName, 0x100, scriptDataIndex, 0, 0);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnPendingDataCancelled__16cSSXScriptEnginei);
 #ifdef SKIP_ASM
@@ -564,6 +576,17 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_0027A668);
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027A688);
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnInSeqPlay__16cSSXScriptEngineP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+// Tells the NIS list that is playing, if any, that one of its scripts started. 2 means no list is playing
+// (ClearNISPlayListState sets it; the PSP build uses keNISList_Num, 3, as it has a third list).
+void cSSXScriptEngine::OnInSeqPlay(cScriptPlayerMain* pPlayer)
+{
+    cBXScriptEngine::OnInSeqPlay(pPlayer);
+    if (mPlayingNISList != 2) {
+        mpNISLists[mPlayingNISList].OnScriptPlay(GetRequestHandleFromPlayer(pPlayer), pPlayer);
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027A720);
 
@@ -585,11 +608,24 @@ INCLUDE_ASM("scripter/ssxscriptengine", cSSXScriptEngine_GetScriptFromCategory);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027B268);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027B370);
+INCLUDE_ASM("scripter/ssxscriptengine", AsyncLoadScriptBank__16cSSXScriptEngineiPCciiPci);
 
 INCLUDE_ASM("scripter/ssxscriptengine", PurgeScriptBank__16cSSXScriptEnginei);
 
 INCLUDE_ASM("scripter/ssxscriptengine", CancelAsyncLoadScriptBank__16cSSXScriptEngineii);
+#ifdef SKIP_ASM
+// Stops a bank's pending load and frees its slot.
+void cSSXScriptEngine::CancelAsyncLoadScriptBank(int bank, int dataIdentifier)
+{
+    tSSXScriptBankInfo* info = &mScriptDataBanks[bank];
+    if (info->asyncHandle != 0) {
+        ASYNCFILE_cancel(info->asyncHandle);
+        ASYNCFILE_release(info->asyncHandle, 0, 0);
+        mNumAsyncs--;
+        info->Clear();
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetNextAvailableAsyncBankID__16cSSXScriptEngine);
 #ifdef SKIP_ASM
