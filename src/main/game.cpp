@@ -1,5 +1,6 @@
 #include "common.h"
 #include "main/game.h"
+#include "main/gamestate.h"
 
 INCLUDE_ASM("main/game", cGameViewMan_cGameViewMan);
 
@@ -90,6 +91,18 @@ void cGame::setPreloadState(int iNextState)
 INCLUDE_ASM("main/game", func_00231280);
 
 INCLUDE_ASM("main/game", isPreloadedStateReady__5cGame);
+#ifdef SKIP_ASM
+bool cGame::isPreloadedStateReady()
+{
+    if (mPendingPreloadStateID != 0) {
+        return false;
+    }
+    if (!mPreloadingState) {
+        return true;
+    }
+    return mPreloadingState->isPreloadComplete();
+}
+#endif
 
 INCLUDE_ASM("main/game", func_00231320);
 

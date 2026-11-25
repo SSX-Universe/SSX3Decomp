@@ -5,14 +5,24 @@
 
 class cUIThing;
 
+// Base class of the game states. Virtual slots (from scripts/vtable_slots.py): 1 destructor, 2 preloadInit,
+// 3 preloadUpdate, 4 preloadCancel, 5 gainFocus, 6 update, 7 loseFocus, 8 isPreloadComplete, 9 onWidgetEvent.
+// The vtable pointer sits at 0xC, after the data members.
 class cGameState {
 public:
-    bool isPreloadComplete();
-    void loseFocus();
-    void onWidgetEvent(cUIThing *, unsigned int);
-    void preloadCancel();
-    void preloadInit();
-    void preloadUpdate();
+    virtual ~cGameState();
+    virtual void preloadInit();
+    virtual void preloadUpdate();
+    virtual void preloadCancel();
+    virtual void gainFocus();
+    virtual void update();
+    virtual void loseFocus();
+    virtual bool isPreloadComplete();
+    virtual void onWidgetEvent(cUIThing*, unsigned int);
+
+    /* 0x00 */ int mNextState; // eGFState in the PSP build
+    /* 0x04 */ int mStartupFlag;
+    /* 0x08 */ bool mOverlayDone;
 };
 
 #endif /* MAIN_GAMESTATE_H */
