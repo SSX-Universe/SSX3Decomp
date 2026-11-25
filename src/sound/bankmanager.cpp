@@ -100,6 +100,12 @@ void* cBankInstance::OnAsyncMainMemAlloc(int size, int memflags)
 #endif
 
 INCLUDE_ASM("sound/bankmanager", OnAsyncMainMemSize__13cBankInstance);
+#ifdef SKIP_ASM
+int cBankInstance::OnAsyncMainMemSize()
+{
+    return mMainMemDataSize;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", OnEndAsyncLoad__13cBankInstancei17eAsyncSysEndStatePcPvi);
 
