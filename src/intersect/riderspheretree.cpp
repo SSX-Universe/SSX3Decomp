@@ -32,6 +32,21 @@ void cRiderSphereTree::Init(float cursorRadius)
 #endif
 
 INCLUDE_ASM("intersect/riderspheretree", Init__16cRiderSphereTreePC5tPoseiPCiPCfif);
+#ifdef SKIP_ASM
+void cRiderSphereTree::Init(const tPose* poses, int numSpheres, const int* bones, const float* radii, int bone,
+                            float radius)
+{
+    ClearSphereMask();
+    listLen = numSpheres;
+    for (int i = 0; i < listLen; i++) {
+        sphList[i].bone = bones[i];
+        sphList[i].rad = radii[i];
+    }
+    bonePoses = poses;
+    boundRad = radius;
+    boundBone = bone;
+}
+#endif
 
 INCLUDE_ASM("intersect/riderspheretree", func_00329A28);
 

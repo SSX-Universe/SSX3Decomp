@@ -23,6 +23,8 @@ class cRiderSphereTree {
 public:
     cRiderSphereTree();
     void Init(float cursorRadius);
+    void Init(const tPose* poses, int numSpheres, const int* bones, const float* radii, int bone, float radius);
+    void ClearSphereMask() { sphMask = 0xFFFFFFFF; }
 
     /* 0x000 */ const tPose* bonePoses;
     /* 0x010 */ t4Vector boundCen;
