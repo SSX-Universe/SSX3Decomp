@@ -37,6 +37,7 @@ public:
     virtual ~cScriptObjTransition();
     virtual void PauseObjScript();
     virtual void ResumeObjScript();
+    void SetCameraManager(cScriptObjCameraManager* pManager);
 
     /* 0x10 */ cScriptObjCameraManager* mpCameraManager;
     /* 0x14 */ int mPlayerID;

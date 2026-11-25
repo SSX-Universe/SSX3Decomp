@@ -20,6 +20,12 @@ cScriptObjTransition::cScriptObjTransition()
 INCLUDE_ASM("scripter/scriptobjtransition", Update__20cScriptObjTransitionf);
 
 INCLUDE_ASM("scripter/scriptobjtransition", SetCameraManager__20cScriptObjTransitionP23cScriptObjCameraManager);
+#ifdef SKIP_ASM
+void cScriptObjTransition::SetCameraManager(cScriptObjCameraManager* pManager)
+{
+    mpCameraManager = pManager;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjtransition", func_00282DB0);
 
