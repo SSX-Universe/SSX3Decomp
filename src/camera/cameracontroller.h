@@ -41,6 +41,7 @@ public:
     void switchCamera_Restart();
     void switchCamera_SoftReset();
     void createChaseAlgorithmCut(eCamAlgoType type, cCTAction* action);
+    void createChaseAlgorithmBlend(eCamAlgoType type, cCTAction* action, float blendTime);
 
     /* 0x18 */ eCamAlgoType LatestAlgoType;
     /* 0x1C */ eCamAlgoType PreferredChaseAlgoLastFrame;

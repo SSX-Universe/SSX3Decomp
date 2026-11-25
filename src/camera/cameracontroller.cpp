@@ -1,4 +1,5 @@
 #include "common.h"
+#include "camera/cameracontroller.h"
 
 INCLUDE_ASM("camera/cameracontroller", __17cCameraControllerP7cCamera);
 
@@ -29,6 +30,12 @@ INCLUDE_ASM("camera/cameracontroller", func_0015CFE8);
 INCLUDE_ASM("camera/cameracontroller", func_0015D020);
 
 INCLUDE_ASM("camera/cameracontroller", createChaseAlgorithmCut__22cChaseCameraController12eCamAlgoTypeP9cCTAction);
+#ifdef SKIP_ASM
+void cChaseCameraController::createChaseAlgorithmCut(eCamAlgoType type, cCTAction* action)
+{
+    createChaseAlgorithmBlend(type, action, 1.0f);
+}
+#endif
 
-INCLUDE_ASM("camera/cameracontroller", cChaseCameraController_createChaseAlgorithmBlend);
+INCLUDE_ASM("camera/cameracontroller", createChaseAlgorithmBlend__22cChaseCameraController12eCamAlgoTypeP9cCTActionf);
 
