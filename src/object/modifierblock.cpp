@@ -1,7 +1,7 @@
 #include "common.h"
 #include "object/modifierblock.h"
 
-INCLUDE_ASM("object/modifierblock", tModifierBlock_tModifierBlock);
+INCLUDE_ASM("object/modifierblock", __14tModifierBlock);
 
 INCLUDE_ASM("object/modifierblock", func_00352AE8);
 
