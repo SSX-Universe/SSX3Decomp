@@ -1,4 +1,5 @@
 #include "common.h"
+#include "visualfx/transitionman.h"
 
 INCLUDE_ASM("visualfx/transitionman", __14cTransitionManii);
 
@@ -29,6 +30,14 @@ INCLUDE_ASM("visualfx/transitionman", func_002E4C60);
 INCLUDE_ASM("visualfx/transitionman", func_002E4C90);
 
 INCLUDE_ASM("visualfx/transitionman", InitializeBuffers__14cTransitionObj);
+#ifdef SKIP_ASM
+void cTransitionObj::InitializeBuffers()
+{
+    for (int i = 0; i < 4; i++) {
+        mbBufferUsed[i] = false;
+    }
+}
+#endif
 
 INCLUDE_RODATA("visualfx/transitionman", D_00488100);
 

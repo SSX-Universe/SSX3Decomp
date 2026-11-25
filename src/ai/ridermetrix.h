@@ -119,6 +119,7 @@ public:
     int addHUDfx(eHUDFXID id, const char* text, float decay, int data);
     int addHUDfx(eHUDFXID id, int value, float decay, int data);
     void resetCurTrick();
+    float evAutoResetSurface();
     void resetComboChain();
     void cancelComboChainReset();
     void delayComboChainReset(float delay);

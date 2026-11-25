@@ -2,19 +2,28 @@
 #define OBJECT_TRANSFORMMODIFIER_H
 
 #include "common.h"
+#include "vector.h"
 
 class tCollideInfo;
 class tIntersectInfo;
 
-// The abstract base of every root-transform modifier a cMoveNode owns. Size 0x4 (vptr only).
+// The abstract base of every root-transform modifier a cMoveNode owns. Size 0x4 (vptr only). Virtual order
+// from the retail vtable (27 slots, the same order as the PSP build); only the first 13 are declared.
 class cTransformModifier {
 public:
     virtual ~cTransformModifier() {}
-    void clearComplete();
-    void collide(const tCollideInfo *, const tIntersectInfo *);
-    void postUpdate();
-    void render();
-    void signal(int, float);
+    virtual void update();
+    virtual void updateRootTransform();
+    virtual void postUpdate();
+    virtual void signal(int, float);
+    virtual bool isComplete();
+    virtual void clearComplete();
+    virtual bool shouldRebound();
+    virtual bool runCollide(int);
+    virtual void collide(const tCollideInfo *, const tIntersectInfo *);
+    virtual void render();
+    virtual const tBoundBox* getBoundBox() const;
+    virtual void setBoundBox(const tBoundBox& box);
     void updateIntersectInfo(tIntersectInfo &);
     void updateOverlapSystem();
 };

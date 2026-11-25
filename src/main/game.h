@@ -22,6 +22,35 @@ public:
 // The running game. Only the members used by decompiled code are declared.
 class cTransitionMan;
 
+enum tPauseState {
+    kPauseState_Init = 0,
+    kPauseState_EventOverlay = 1,
+    kPauseState_Menu = 2,
+    kPauseState_Mission = 3,
+    kPauseState_Viewer = 4,
+    kPauseState_PathEditor = 5,
+    kPauseState_PathEditorRecord = 6,
+    kPauseState_ManualCam = 7,
+    kPauseState_Replay = 8,
+    kPauseState_AudioComm = 9,
+    kPauseState_NIS = 10,
+    kPauseState_Preview = 11,
+    kPauseState_NetworkError = 12,
+    kPauseState_Num = 13,
+};
+
+// What the game is paused for: a stack of states and the flags of the current one (all static, as in the PSP
+// build).
+class cPauseState {
+public:
+    static void set(tPauseState state);
+
+    static unsigned int FlagsTable[kPauseState_Num];
+    static unsigned int Flags;
+    static int StackIdx;
+    static tPauseState Stack[8];
+};
+
 class cGame {
 public:
     cCamera* getCurrentRenderView();

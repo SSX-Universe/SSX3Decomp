@@ -342,7 +342,14 @@ INCLUDE_RODATA("ai/ridermetrix", D_00457860);
 
 INCLUDE_ASM("ai/ridermetrix", func_00119EF8);
 
-INCLUDE_ASM("ai/ridermetrix", cRiderMetrix_evAutoResetSurface);
+INCLUDE_ASM("ai/ridermetrix", evAutoResetSurface__12cRiderMetrix);
+#ifdef SKIP_ASM
+float cRiderMetrix::evAutoResetSurface()
+{
+    addHUDfx(kHFX_WrongWay, "Wrong Way!", 1.5f, 0);
+    return 0.0f;
+}
+#endif
 
 INCLUDE_RODATA("ai/ridermetrix", D_00457888);
 

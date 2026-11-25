@@ -49,6 +49,7 @@ public:
     };
 
     bool loadSection(unsigned int section, float priority);
+    bool isSectionLoaded(unsigned int section);
     void purge();
     bool isSectionUnLoaded(unsigned int section);
     unsigned int getNumSections();

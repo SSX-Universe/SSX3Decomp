@@ -9,6 +9,7 @@
 class cAirPredictor {
 public:
     cAirPredictor();
+    ~cAirPredictor();
     void reset();
     void initLaunch(const t4Vector& launchPos, const t4Vector& launchVel);
 

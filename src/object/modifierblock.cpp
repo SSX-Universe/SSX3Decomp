@@ -1,4 +1,5 @@
 #include "common.h"
+#include "object/modifierblock.h"
 
 INCLUDE_ASM("object/modifierblock", tModifierBlock_tModifierBlock);
 
@@ -6,7 +7,15 @@ INCLUDE_ASM("object/modifierblock", func_00352AE8);
 
 INCLUDE_ASM("object/modifierblock", func_00352B88);
 
-INCLUDE_ASM("object/modifierblock", tModifierBlock_setBoundBox);
+INCLUDE_ASM("object/modifierblock", setBoundBox__14tModifierBlockRC9tBoundBox);
+#ifdef SKIP_ASM
+void tModifierBlock::setBoundBox(const tBoundBox& boundbox)
+{
+    if (RootTransform != 0) {
+        RootTransform->setBoundBox(boundbox);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", func_00352BF8);
 

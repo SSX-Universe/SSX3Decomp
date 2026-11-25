@@ -11,6 +11,11 @@ cAirPredictor::cAirPredictor()
 #endif
 
 INCLUDE_ASM("ai/airpredictor", _$_13cAirPredictor);
+#ifdef SKIP_ASM
+cAirPredictor::~cAirPredictor()
+{
+}
+#endif
 
 INCLUDE_ASM("ai/airpredictor", reset__13cAirPredictor);
 

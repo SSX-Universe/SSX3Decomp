@@ -11,6 +11,11 @@ cCommChannel::cCommChannel()
 #endif
 
 INCLUDE_ASM("network/commchannel", _$_12cCommChannel);
+#ifdef SKIP_ASM
+cCommChannel::~cCommChannel()
+{
+}
+#endif
 
 INCLUDE_ASM("network/commchannel", channelOpen__12cCommChannel);
 #ifdef SKIP_ASM

@@ -11,7 +11,10 @@ public:
     cReplayCache();
     void reset();
 
-    /* 0x0 */ char Unknown0[0xC]; // cReplayCacheState
+    // cReplayCacheState
+    /* 0x0 */ int RecordCursor;
+    /* 0x4 */ int PlaybackCursor;
+    /* 0x8 */ int PlaybackLeft;
     /* 0xC */ tControlCmd* CmdFrame;
 };
 

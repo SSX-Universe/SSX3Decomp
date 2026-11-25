@@ -13,6 +13,14 @@ public:
 };
 
 INCLUDE_ASM("main/gamerender", set__11cPauseState11tPauseState);
+#ifdef SKIP_ASM
+// Replaces the state on top of the stack.
+void cPauseState::set(tPauseState state)
+{
+    Flags = FlagsTable[state];
+    Stack[StackIdx] = state;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", func_00244278);
 

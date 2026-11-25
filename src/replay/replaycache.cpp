@@ -16,6 +16,14 @@ INCLUDE_ASM("replay/replaycache", func_0026D0E8);
 INCLUDE_ASM("replay/replaycache", func_0026D130);
 
 INCLUDE_ASM("replay/replaycache", reset__12cReplayCache);
+#ifdef SKIP_ASM
+void cReplayCache::reset()
+{
+    RecordCursor = 0;
+    PlaybackCursor = 0;
+    PlaybackLeft = 0;
+}
+#endif
 
 INCLUDE_RODATA("replay/replaycache", D_004815A0);
 
