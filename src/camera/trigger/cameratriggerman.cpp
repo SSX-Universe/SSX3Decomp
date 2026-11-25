@@ -115,6 +115,12 @@ void cCameraTriggerMan::setInGameTriggers()
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", setReplayTriggers__17cCameraTriggerMan);
+#ifdef SKIP_ASM
+void cCameraTriggerMan::setReplayTriggers()
+{
+    setTriggers(1);
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016D1F8);
 

@@ -30,6 +30,7 @@ public:
     void streamIn(char* fileBuffer);
     void setTriggers(int type);
     void setInGameTriggers();
+    void setReplayTriggers();
     void resolve(tResourceID resourceId, char* fileBuffer);
     void initOnRestart();
     void purge();
