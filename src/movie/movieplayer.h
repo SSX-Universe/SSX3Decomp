@@ -10,6 +10,7 @@ namespace RCMP {
 class PspAvPlayer {
 public:
     int Pause();
+    int UnPause();
 };
 }
 
@@ -20,6 +21,7 @@ public:
     bool asyncPlay();
     void asyncUpdate();
     void asyncPause();
+    void asyncResume();
 
     /* 0x00 */ bool mbMovieFinished;
     /* 0x04 */ char Unknown04[0x4];

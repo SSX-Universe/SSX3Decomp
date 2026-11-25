@@ -1425,6 +1425,8 @@ shutdown__3cAI = 0x0012B090; //type:func
 
 MUTEX_destroy = 0x003E56E0; //type:func
 
+UnPause__Q24RCMP11PspAvPlayer = 0x003AE958; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
