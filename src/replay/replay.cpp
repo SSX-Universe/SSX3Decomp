@@ -1,6 +1,8 @@
 #include "common.h"
 #include "replay/replay.h"
 #include "replay/frame.h"
+#include "replay/replaycache.h"
+#include "bx/memman.h"
 #include "ai/ai.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
@@ -84,7 +86,20 @@ INCLUDE_ASM("replay/replay", func_0026FB88);
 
 INCLUDE_ASM("replay/replay", func_0026FE50);
 
-INCLUDE_ASM("replay/replay", cReplay_addCache);
+INCLUDE_ASM("replay/replay", addCache__7cReplay);
+#ifdef SKIP_ASM
+// Builds an input cache in the first free slot; returns 0 if both are taken.
+cReplayCache* cReplay::addCache()
+{
+    for (int i = 0; i < 2; i++) {
+        if (InputCache[i] == 0) {
+            InputCache[i] = new ("ReplayCache", 0, 0) cReplayCache;
+            return InputCache[i];
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_002700D8);
 
