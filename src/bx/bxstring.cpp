@@ -3,6 +3,18 @@
 #include <string.h>
 
 INCLUDE_ASM("bx/bxstring", __9cBXStringRC9cBXString);
+#ifdef SKIP_ASM
+cBXString::cBXString(const cBXString& other)
+{
+    if (other.getData()->NumRefs >= 0) {
+        Str = other.Str;
+        getData()->NumRefs++;
+    } else {
+        init();
+        *this = other.Str;
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", cBXString_Realloc);
 
