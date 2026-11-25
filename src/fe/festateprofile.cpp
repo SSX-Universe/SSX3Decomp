@@ -1,4 +1,5 @@
 #include "common.h"
+#include "fe/festateprofile.h"
 
 INCLUDE_ASM("fe/festateprofile", __19cFEStateProfileLoadP9cUIEngineiUc);
 
@@ -15,6 +16,16 @@ INCLUDE_ASM("fe/festateprofile", func_0018F0B8);
 INCLUDE_ASM("fe/festateprofile", func_0018F168);
 
 INCLUDE_ASM("fe/festateprofile", displayStatus__19cFEStateProfileLoad);
+#ifdef SKIP_ASM
+void cFEStateProfileLoad::displayStatus()
+{
+    if (mScreenStatus == 3) {
+        displayOn();
+    } else {
+        displayOff();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", displayOn__19cFEStateProfileLoad);
 
