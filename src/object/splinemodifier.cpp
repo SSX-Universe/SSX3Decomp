@@ -8,6 +8,13 @@ INCLUDE_ASM("object/splinemodifier", func_00359460);
 INCLUDE_ASM("object/splinemodifier", cSplineModifier_cSplineModifier);
 
 INCLUDE_ASM("object/splinemodifier", setSpeed__15cSplineModifierf);
+#ifdef SKIP_ASM
+// The speed is given in km/h and kept in cm/s.
+void cSplineModifier::setSpeed(float speed)
+{
+    Speed = speed * (1000.0f / 36.0f);
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", update__15cSplineModifier);
 

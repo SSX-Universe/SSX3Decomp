@@ -32,4 +32,15 @@ public:
     /* 0x44 */ tInstanceRecord** NodeInst; // PSP 0x5C
 };
 
+// Moves an instance along one spline. Only the members used by decompiled code are declared; the PSP build
+// also derives it from cSplineModifierState.
+class cSplineModifier : public cTransformModifier {
+public:
+    virtual ~cSplineModifier();
+    void setSpeed(float speed);
+
+    /* 0x04 */ char Unknown04[0x44];
+    /* 0x48 */ float Speed;
+};
+
 #endif /* OBJECT_SPLINEMODIFIER_H */
