@@ -20,6 +20,12 @@ void cReplayFrame::clearFrame()
 INCLUDE_ASM("replay/frame", loadFrame__12cReplayFramePPc);
 
 INCLUDE_ASM("replay/frame", setRanking__12cReplayFrameii);
+#ifdef SKIP_ASM
+void cReplayFrame::setRanking(int rider, int ranking)
+{
+    Ranking[rider] = ranking;
+}
+#endif
 
 INCLUDE_ASM("replay/frame", addReplayFrame__7cReplayP12cReplayFrame);
 
