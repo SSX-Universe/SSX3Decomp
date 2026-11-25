@@ -75,6 +75,7 @@ public:
     void purgePage(unsigned int page);
     void update();
     void updatePages();
+    cWorldCache();
     ~cWorldCache();
     void purge();
     void reset();
@@ -89,6 +90,7 @@ public:
     /* 0x3E8 */ cChunkResolve* mp_ChunkResolve;
     /* 0x3EC */ unsigned int m_uiNumHullPage;
     /* 0x3F0 */ tWorldCacheHullPage m_HullPages[256];
+    /* 0x1BF0 */ int m_iTouchStaleAge; // in ticks
 };
 
 #endif /* WORLD_WORLDCACHE_H */

@@ -2,6 +2,7 @@
 #include "world/chunkresolve.h"
 #include "bx/memman.h"
 #include "world/worldcache.h"
+#include "bx/appman.h"
 
 INCLUDE_ASM("world/worldcache", func_003A76C0);
 
@@ -51,6 +52,19 @@ cWorldCacheTable::~cWorldCacheTable()
 #endif
 
 INCLUDE_ASM("world/worldcache", __11cWorldCache);
+#ifdef SKIP_ASM
+cWorldCache::cWorldCache()
+{
+    mp_DataHeader = 0;
+    m_uiNumHullPage = 0;
+    mp_ChunkResolve = 0;
+    m_pWorldMemMan = 0;
+    m_pSharedCacheTable = 0;
+    m_pSectionCacheTable = 0;
+    // A page untouched for a tenth of a second is stale.
+    m_iTouchStaleAge = (int)(TheAppMan->TimerHz * 0.1f);
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", _$_11cWorldCache);
 #ifdef SKIP_ASM
