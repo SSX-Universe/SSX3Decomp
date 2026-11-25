@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/playbackman.h"
 
 INCLUDE_ASM("replay/playbackman", cPlaybackMan_cPlaybackMan);
 
@@ -26,13 +27,29 @@ INCLUDE_ASM("replay/playbackman", func_0026CC18);
 
 INCLUDE_ASM("replay/playbackman", func_0026CC48);
 
-INCLUDE_ASM("replay/playbackman", func_0026CD20);
+INCLUDE_ASM("replay/playbackman", stopPreview__12cPlaybackMan);
 
 INCLUDE_ASM("replay/playbackman", func_0026CD98);
 
-INCLUDE_ASM("replay/playbackman", func_0026CDD0);
+INCLUDE_ASM("replay/playbackman", stopPerform__12cPlaybackMan);
 
 INCLUDE_ASM("replay/playbackman", stop__12cPlaybackMan);
+#ifdef SKIP_ASM
+// Stops whatever the playback manager is doing.
+void cPlaybackMan::stop()
+{
+    switch (State) {
+    case 0:
+        break;
+    case 1:
+        stopPreview();
+        break;
+    case 2:
+        stopPerform();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", func_0026CE50);
 

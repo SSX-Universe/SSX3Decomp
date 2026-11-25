@@ -1297,6 +1297,10 @@ MONITOR_Callback__Fv = 0x002AD998; //type:func
 
 writeToReplayFrame__8cFlagSetP14cBxReplayFrame = 0x0034C2E0; //type:func
 
+stopPreview__12cPlaybackMan = 0x0026CD20; //type:func
+
+stopPerform__12cPlaybackMan = 0x0026CDD0; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
