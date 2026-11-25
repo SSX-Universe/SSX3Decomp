@@ -36,5 +36,11 @@ INCLUDE_ASM("util/objectinterface", func_002D1CB0);
 
 INCLUDE_ASM("util/objectinterface", func_002D1CC0);
 
-INCLUDE_ASM("util/objectinterface", cObjectInterface_getInstanceMan);
+INCLUDE_ASM("util/objectinterface", getInstanceMan__16cObjectInterface);
+#ifdef SKIP_ASM
+cInstanceMan* cObjectInterface::getInstanceMan()
+{
+    return SSXApp->getGame()->getInstanceMan();
+}
+#endif
 

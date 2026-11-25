@@ -4,12 +4,14 @@
 #include "common.h"
 
 class cBXNash;
+class cInstanceMan;
 
 // Static accessors that game objects use to reach the game's managers.
 class cObjectInterface {
 public:
     static cBXNash* getNash();
     static int getAITick();
+    static cInstanceMan* getInstanceMan();
 };
 
 #endif /* UTIL_OBJECTINTERFACE_H */
