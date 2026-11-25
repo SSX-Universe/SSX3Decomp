@@ -1835,4 +1835,10 @@ void cMCOverlayManager::GatherDeviceInfo(int device)
 INCLUDE_ASM("main/memcard", __17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", _$_17cMCOverlayManager);
+#ifdef SKIP_ASM
+cMCOverlayManager::~cMCOverlayManager()
+{
+    instance = 0;
+}
+#endif
 
