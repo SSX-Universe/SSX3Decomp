@@ -1301,6 +1301,8 @@ stopPreview__12cPlaybackMan = 0x0026CD20; //type:func
 
 stopPerform__12cPlaybackMan = 0x0026CDD0; //type:func
 
+resetWind__8cSnowBox = 0x002E4F10; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
