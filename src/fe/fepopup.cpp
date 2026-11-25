@@ -33,6 +33,12 @@ INCLUDE_ASM("fe/fepopup", func_001C5878);
 INCLUDE_ASM("fe/fepopup", func_001C58A0);
 
 INCLUDE_ASM("fe/fepopup", getPopupConfirmation__10cPopupInfoi);
+#ifdef SKIP_ASM
+tConfirmElement* cPopupInfo::getPopupConfirmation(int index)
+{
+    return &mtConfirmation[index];
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", cScreenPopup_cScreenPopup);
 
