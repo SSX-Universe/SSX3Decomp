@@ -2,14 +2,13 @@
 #define REPLAY_FRAMEPTR_H
 
 #include "common.h"
+#include "object/objnode.h"
 
 class cInstanceNode;
 struct tInstanceRecord;
 struct tFramePos;
 struct tFramePtrSave;
 
-// An object node's type (tObjNodeType values are ATYPE_*; only the type is needed so far).
-typedef int tObjNodeType;
 
 // The first part of every saved object node state. Size 0x4.
 class cTypeObjNodeState {

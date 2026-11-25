@@ -6,6 +6,14 @@
 class cBxReplayFrame;
 struct t4Matrix;
 
+// What kind of world object a node drives (names from the PSP build).
+enum tObjNodeType {
+    ATYPE_DEBOUNCE, ATYPE_ANIMOBJECT, ATYPE_ANIMDELTA, ATYPE_ANIMCOMBO, ATYPE_ANIMTEETER, ATYPE_FLEXBRIDGE,
+    ATYPE_DEAD, ATYPE_COUNTER, ATYPE_BOOST, ATYPE_FENCE, ATYPE_FLAG, ATYPE_MESHANIM, ATYPE_TRICKTRIGGER,
+    ATYPE_PARTICLE, ATYPE_FLOATING, ATYPE_CONVEYOR, ATYPE_HIDE, ATYPE_OBJECT, ATYPE_RAILMAN, ATYPE_RESTORE,
+    ATYPE_FLOATRAIL, ATYPE_SPRINGRAIL, ATYPE_DEADFADE, kNumObjNodeType
+};
+
 // A node in an object bucket list. Size 0x10; the PS2 build has a word before Next that the PSP build
 // doesn't. Virtual order from the retail cObjNode vtable (0x00491F00).
 class cObjNode {
@@ -39,7 +47,10 @@ class cTypeObjNode : public cObjNode {
 public:
     virtual bool shouldRebound();
 
-    /* 0x10 */ char Unknown10[0x4]; // cTypeObjNodeState base: ObjNodeType, Flags
+    void setRootTransformDirty() { Flags |= 1; }
+
+    /* 0x10 */ short ObjNodeType; // 0x10-0x13 is the cTypeObjNodeState base
+    /* 0x12 */ unsigned short Flags;
 };
 
 // A node with a render sort index (cSortObjNodeState). Size 0x18 (PSP 0x14). Its retail vtable (0x00491E00)

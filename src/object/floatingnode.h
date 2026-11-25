@@ -6,6 +6,7 @@
 #include "object/instancenode.h"
 
 struct t4Matrix;
+struct tMakeFloatingData;
 
 // The bounding box of a floating node's instance and its radius. Size 0x30.
 struct tFloatBoundBoxInfo {
@@ -17,6 +18,8 @@ struct tFloatBoundBoxInfo {
 // cFloatingNodeState (at 0x2C on PS2). Only the members used by decompiled code are declared.
 class cFloatingNode : public cInstanceNode {
 public:
+    cFloatingNode(const int id, tInstanceRecord* instance, tMakeFloatingData* data);
+
     void initInfo();
 
     /* 0x1C */ char Unknown1C[0x58];

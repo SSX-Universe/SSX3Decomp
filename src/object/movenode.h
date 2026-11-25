@@ -16,6 +16,8 @@ class cEffectModifier;
 class cTransformModifier;
 class cMoveNode : public cInstanceNode {
 public:
+    cMoveNode(const int id, tObjNodeType type, tInstanceRecord* instance);
+
     void addModifierBlock();
     void addUVScrollModifier(cUVScrollModifier* modifier);
     void addTexFlipModifier(cTexFlipModifier* modifier);
@@ -30,6 +32,9 @@ public:
     virtual void updateRootTransform();
 
     /* 0x1C */ tModifierBlock* ModifierBlock;
+    /* 0x20 */ int Debounce;
+    /* 0x24 */ float Fade;
+    /* 0x28 */ bool TransferHack;
 };
 
 #endif /* OBJECT_MOVENODE_H */

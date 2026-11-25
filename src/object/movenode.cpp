@@ -5,6 +5,17 @@
 #include "bx/memman.h"
 
 INCLUDE_ASM("object/movenode", __9cMoveNodei12tObjNodeTypeP15tInstanceRecord);
+#ifdef SKIP_ASM
+cMoveNode::cMoveNode(const int id, tObjNodeType type, tInstanceRecord* instance)
+    : cInstanceNode(id, type, instance)
+{
+    ModifierBlock = 0;
+    Debounce = 0;
+    Fade = 1.0f;
+    TransferHack = false;
+    setRootTransformDirty();
+}
+#endif
 
 INCLUDE_ASM("object/movenode", cMoveNode_cMoveNode);
 
