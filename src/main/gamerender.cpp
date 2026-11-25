@@ -94,6 +94,12 @@ INCLUDE_ASM("main/gamerender", func_00244328);
 INCLUDE_ASM("main/gamerender", func_00244330);
 
 INCLUDE_ASM("main/gamerender", getMultiParticleMan__C5cGame);
+#ifdef SKIP_ASM
+cMultiParticleMan* cGame::getMultiParticleMan() const
+{
+    return MultiParticleMan;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", getInstanceMan__C5cGame);
 
