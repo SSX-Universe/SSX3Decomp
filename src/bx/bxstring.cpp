@@ -45,11 +45,25 @@ INCLUDE_ASM("bx/bxstring", func_00318760);
 
 INCLUDE_ASM("bx/bxstring", func_003187C8);
 
-INCLUDE_ASM("bx/bxstring", cBXString_ConcatImpl);
+INCLUDE_ASM("bx/bxstring", concatInPlace__9cBXStringiPCc);
 
 //94.09%
 //https://decomp.me/scratch/4rHwX
-INCLUDE_ASM("bx/bxstring", cBXString_Concat);
+INCLUDE_ASM("bx/bxstring", __apl__9cBXStringPCc);
+#ifdef SKIP_ASM
+// Appends a C string; a null string appends nothing.
+const cBXString& cBXString::operator+=(const char* str)
+{
+    int length;
+    if (str != 0) {
+        length = strlen(str);
+    } else {
+        length = 0;
+    }
+    concatInPlace(length, str);
+    return *this;
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", func_00318968);
 

@@ -16,6 +16,8 @@ public:
 
     const cBXString& operator=(const char* str);
     void assignCopy(int length, const char* str);
+    const cBXString& operator+=(const char* str);
+    void concatInPlace(int length, const char* str);
     int find(char ch, int start) const;
     void printf(const char* format, ...);
     void vprintf(const char* format, va_list args);
