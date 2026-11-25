@@ -87,6 +87,7 @@ public:
     bool isSectionLoaded(unsigned int section);
     unsigned int getNumHull() const;
     const char* getSectionName(unsigned int id);
+    cWorldView();
     ~cWorldView();
     void purge();
     bool isSectionUnLoaded(unsigned int section);
