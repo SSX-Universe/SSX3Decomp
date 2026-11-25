@@ -6,6 +6,13 @@
 INCLUDE_ASM("scripter/bxscriptengine", __15cBXScriptEngine);
 
 INCLUDE_ASM("scripter/bxscriptengine", _$_15cBXScriptEngine);
+#ifdef SKIP_ASM
+cBXScriptEngine::~cBXScriptEngine()
+{
+    PurgeBXEngine();
+    mpInstance = 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", SetupBXEngine__15cBXScriptEngineiii);
 

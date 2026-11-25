@@ -78,6 +78,9 @@ public:
 class cBXScriptEngine : public cScriptDatabaseObject, public cInSeqComm {
 public:
     virtual ~cBXScriptEngine();
+    void PurgeBXEngine();
+    // The one engine (small data).
+    static cBXScriptEngine* mpInstance;
     virtual void Update();
     virtual bool ForcePlayUpdate(int requestHandle);
     void StopScriptAll();
