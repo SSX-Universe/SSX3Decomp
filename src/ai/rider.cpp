@@ -124,6 +124,13 @@ INCLUDE_ASM("ai/rider", func_00120D90);
 INCLUDE_ASM("ai/rider", func_00120E30);
 
 INCLUDE_ASM("ai/rider", updateOverlapList__6cRider);
+#ifdef SKIP_ASM
+void cRider::updateOverlapList()
+{
+    OverlapList->geteverything(BoundBox);
+    updateActiveLights();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_00120E88);
 
