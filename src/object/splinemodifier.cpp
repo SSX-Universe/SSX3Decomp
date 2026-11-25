@@ -40,6 +40,13 @@ void cMultiSplineModifier::allocInstances()
 INCLUDE_ASM("object/splinemodifier", cMultiSplineModifier_setupNodes);
 
 INCLUDE_ASM("object/splinemodifier", setSpeed__20cMultiSplineModifierf);
+#ifdef SKIP_ASM
+// speed is in km/h; Velocity is in cm/s.
+void cMultiSplineModifier::setSpeed(float speed)
+{
+    Velocity = speed * (100.0f / 3.6f);
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", update__20cMultiSplineModifier);
 
