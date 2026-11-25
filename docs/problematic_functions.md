@@ -242,7 +242,8 @@ with a body, or members initialised in the ctor list).
 `getThis__19cBEMissionInterface`, `getThis__21cBECharacterInterface` and `getThis__19cBENetworkInterface` are the
 same singleton accessor as `getThis__19cBENewRaceInterface` above, with the same single difference: retail stores
 the inlined cBEInterface constructor's fields (bIsActive, then the vtable pointer) before `instance`, this build
-stores `instance` first. Same behaviour. cBEOptionInterface::getThis matches because its body sets bIsActive and
+stores `instance` first. Same behaviour. `getThis__16cBEEconInterface` (be/beintecon) is the same again.
+cBEOptionInterface::getThis matches because its body sets bIsActive and
 calls revert() after storing `instance`; these have nothing after the store, so that trick doesn't apply.
 
 ## scripter/ssxscriptengine: GetBankNumberByDataIdentifier__16cSSXScriptEngineii (99.83%)
