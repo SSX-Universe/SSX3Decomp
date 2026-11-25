@@ -8,6 +8,15 @@ INCLUDE_ASM("scripter/scsndmgr", func_00283518);
 INCLUDE_ASM("scripter/scsndmgr", LinkBank__23cScriptSoundBankManageriPci);
 
 INCLUDE_ASM("scripter/scsndmgr", UnlinkBank__23cScriptSoundBankManageri);
+#ifdef SKIP_ASM
+void cScriptSoundBankManager::UnlinkBank(int userID)
+{
+    tScriptSoundBankInfo* bankInfo = GetBankInfo(userID);
+    if (bankInfo) {
+        UnlinkBank(bankInfo);
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scsndmgr", UnlinkBanksAll__23cScriptSoundBankManager);
 

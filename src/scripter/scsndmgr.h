@@ -13,12 +13,16 @@ struct tScriptSoundBankInfo {
 // The sound banks scripts have loaded. Size 0x10.
 class cScriptSoundBankManager {
 public:
+    virtual ~cScriptSoundBankManager();
+    virtual void UnlinkBank(tScriptSoundBankInfo* bankInfo);
+    void UnlinkBank(int userID);
     tScriptSoundBankInfo* GetBankInfo(int userID);
     tScriptSoundBankInfo* GetEmptyBankInfo();
 
     /* 0x0 */ int mMemFlags;
     /* 0x4 */ int mMaxBanks;
     /* 0x8 */ tScriptSoundBankInfo* mpBankInfo;
+    /* 0xC */ // vtable pointer
 };
 
 #endif /* SCRIPTER_SCSNDMGR_H */
