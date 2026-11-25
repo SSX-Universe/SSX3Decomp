@@ -2,8 +2,8 @@
 #define FE_FEFULLKEYBOARD_H
 
 #include "common.h"
+#include "ui/uistate.h"
 
-class cUIState;
 class cUIThing;
 class cUIEngine;
 
@@ -102,8 +102,12 @@ enum eScreenFullKeyboard {
 };
 
 // The on-screen full keyboard. Only the members used by decompiled code are declared.
-class cKeyboardPopup {
+class cKeyboardPopup : public cUIState {
 public:
+    virtual ~cKeyboardPopup();
+    virtual void onGainFocus(cUIState* previous);
+
+    void updateCursor();
     void setMaxCharacters(int iMaxCharacters);
     bool allowSelection(int iKey, bool* bOtherState);
     void kbMoveDown(bool wrap);
@@ -117,15 +121,12 @@ public:
     void onWidgetEvent(cUIThing* pWidget, unsigned int event);
     int handleEvent(int msg, void* pParam);
 
-    /* 0x00 */ char Unknown00[0x10];
-    /* 0x10 */ cUIEngine* mpEngine; // cUIState base
-    /* 0x14 */ char Unknown14[0xC];
-    /* 0x20 */ cUIState* mpParentState; // cUIState base
-    /* 0x24 */ char Unknown24[0x3C];
+    /* 0x48 */ char Unknown48[0x18];
     /* 0x60 */ int miMaxCharacters;
     /* 0x64 */ char Unknown64[0x90];
     /* 0xF4 */ char mszPasswordString[64];
-    /* 0x134 */ char Unknown134[0xC];
+    /* 0x134 */ int miCursorPos;
+    /* 0x138 */ char Unknown138[0x8];
     /* 0x140 */ int miCurrentKey;
     /* 0x144 */ eKeyStateType meSkipState;
     /* 0x148 */ bool mbRegular[84];
