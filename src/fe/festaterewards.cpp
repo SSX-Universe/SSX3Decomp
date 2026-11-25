@@ -359,7 +359,16 @@ INCLUDE_ASM("fe/festaterewards", func_001D3F80);
 
 INCLUDE_ASM("fe/festaterewards", func_001D4268);
 
-INCLUDE_ASM("fe/festaterewards", cFEStateTrophyRoom_onCreateScreen);
+INCLUDE_ASM("fe/festaterewards", onCreateScreen__18cFEStateTrophyRoom);
+#ifdef SKIP_ASM
+void cFEStateTrophyRoom::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("127trophyroom"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D43D0);
 

@@ -11,4 +11,10 @@ public:
     virtual void onCreateScreen();
 };
 
+// The trophy room screen of the rewards menus, derived from cFEState in the PSP build too.
+class cFEStateTrophyRoom : public cUIState {
+public:
+    virtual void onCreateScreen();
+};
+
 #endif /* FE_FESTATEREWARDS_H */
