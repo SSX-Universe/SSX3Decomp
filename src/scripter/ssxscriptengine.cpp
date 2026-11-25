@@ -887,6 +887,12 @@ bool cScriptObjGS::IsMatchingEntity(cScriptPlayerEntity* pEntity, int type)
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C050);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXScriptHeader__FP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+tSSXScriptHeader* GetSSXScriptHeader(cScriptPlayerMain* player)
+{
+    return (tSSXScriptHeader*)player->mpDataHeader;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXScriptHeader__FPCc);
 
