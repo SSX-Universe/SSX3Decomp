@@ -19,9 +19,12 @@ public:
     void updateNodes();
     void postUpdate();
     void allocInstances();
+    void setSpeed(float speed);
 
     /* 0x04 */ int NumModels;
-    /* 0x08 */ char Unknown08[0x28];
+    /* 0x08 */ char Unknown08[0xC]; // OrientType, HeadTweak, OffsetDistance
+    /* 0x14 */ float Velocity;
+    /* 0x18 */ char Unknown18[0x18];
     /* 0x30 */ bool RootTransformDirty;
     /* 0x34 */ int FocusCount;
     /* 0x38 */ char Unknown38[0x8];  // AnimMats, Nodes (PSP 0x50, 0x54)
