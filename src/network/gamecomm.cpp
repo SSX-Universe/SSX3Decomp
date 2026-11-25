@@ -51,6 +51,12 @@ INCLUDE_ASM("network/gamecomm", allocPacket__9cGameComm);
 INCLUDE_ASM("network/gamecomm", freePacket__9cGameCommP15tGameCommPacket);
 
 INCLUDE_ASM("network/gamecomm", asyncReadComplete__C9cGameComm);
+#ifdef SKIP_ASM
+bool cGameComm::asyncReadComplete() const
+{
+    return Unknown124 == 0;
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", asyncRead__9cGameCommiPvi);
 
