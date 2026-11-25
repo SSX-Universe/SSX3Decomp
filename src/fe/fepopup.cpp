@@ -47,6 +47,12 @@ INCLUDE_ASM("fe/fepopup", onGainFocus__12cScreenPopupP8cUIState);
 INCLUDE_ASM("fe/fepopup", cScreenPopup_onGainTransition);
 
 INCLUDE_ASM("fe/fepopup", onLoseTransition__12cScreenPopup);
+#ifdef SKIP_ASM
+bool cScreenPopup::onLoseTransition()
+{
+    return true;
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", redrawPopup__12cScreenPopup);
 
