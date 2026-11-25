@@ -1,4 +1,6 @@
 #include "common.h"
+#include "camera/cameracontroller.h"
+#include "scripter/scriptobjcam.h"
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167DE8);
 
@@ -216,6 +218,25 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_001690D0);
 INCLUDE_ASM("camera/script/scriptcontroller", addCamera__23cScriptCameraControllerP16cScriptObjCamera);
 
 INCLUDE_ASM("camera/script/scriptcontroller", removeCamera__23cScriptCameraControllerP16cScriptObjCamera);
+#ifdef SKIP_ASM
+// Takes the script camera's algorithm out of the list; the controller goes inactive when none are left.
+void cScriptCameraController::removeCamera(cScriptObjCamera* scriptCamera)
+{
+    if (IsActive) {
+        cCameraAlgoList* list = getAlgorithmList();
+        for (cCameraAlgoListNode* node = list->begin(); node; node = node->getNext()) {
+            cCameraAlgorithm* algorithm = scriptCamera->GetCameraAlgorithm();
+            if (node->getAlgorithm() == algorithm) {
+                list->remove(node);
+                break;
+            }
+        }
+        if (list->length() <= 0) {
+            IsActive = false;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", addAlgorithm__23cScriptCameraControllerP16cCameraAlgorithmb);
 

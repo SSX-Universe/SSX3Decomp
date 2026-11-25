@@ -2766,6 +2766,8 @@ resolveInstance__13cChunkResolveP15tInstanceRecord = 0x003AA8F0; //type:func
 getScriptBase__C13cWScriptCacheUi = 0x003ACA38; //type:func
 __18cWScriptCacheEntry = 0x003ACA50; //type:func
 
+remove__15cCameraAlgoListP19cCameraAlgoListNode = 0x0015CA50; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

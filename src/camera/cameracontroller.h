@@ -4,6 +4,7 @@
 #include "common.h"
 #include "camera/cameratarget.h"
 #include "camera/cameraalgorithms.h"
+#include "camera/cameraalgolist.h"
 
 class cCamera;
 
@@ -15,7 +16,11 @@ public:
     virtual void snap(int);
     virtual void snapCurrent();
 
-    /* 0x00 */ char Unknown00[0x10];
+    cCameraAlgoList* getAlgorithmList() const { return AlgorithmList; }
+
+    /* 0x00 */ char Unknown00[0x8];
+    /* 0x08 */ cCameraAlgoList* AlgorithmList;
+    /* 0x0C */ char Unknown0C[0x4];
     /* 0x10 */ cCamera* Camera;
     /* 0x14 */ // vtable pointer
 };
@@ -42,6 +47,16 @@ public:
 
     /* 0x18 */ cManualCameraAlgorithm* ManualAlgo;
     /* 0x1C */ cEditorCameraAlgorithm* EditorAlgo;
+};
+
+class cScriptObjCamera;
+
+// Controller for the cameras run by scripts. Size 0x20; only the members used by decompiled code are declared.
+class cScriptCameraController : public cCameraController {
+public:
+    void removeCamera(cScriptObjCamera* scriptCamera);
+
+    /* 0x18 */ bool IsActive;
 };
 
 class cChaseCameraController : public cCameraController {
