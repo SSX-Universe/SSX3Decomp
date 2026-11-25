@@ -37,6 +37,12 @@ INCLUDE_ASM("camera/camera", func_0015D880);
 INCLUDE_ASM("camera/camera", updateCamMat__13cSimpleCamera);
 
 INCLUDE_ASM("camera/camera", invalidateSafePosition__7cCamera);
+#ifdef SKIP_ASM
+void cCamera::invalidateSafePosition()
+{
+    SSXApp->getGame()->getGameView(0)->LastSafePositionInvalid = true;
+}
+#endif
 
 INCLUDE_ASM("camera/camera", func_0015DAE0);
 
