@@ -1,1 +1,29 @@
-//Known file in project
+#ifndef OBJECT_FLAGNODE_H
+#define OBJECT_FLAGNODE_H
+
+#include "common.h"
+#include "object/objnode.h"
+
+// One set of flags of the same kind. Size 0x188. Only the members used by decompiled code are declared.
+class cFlagSet {
+public:
+    void render();
+
+    /* 0x00 */ char Unknown00[0x5C];
+    /* 0x5C */ int mCurrentNumInstances;
+    /* 0x60 */ char Unknown60[0x128];
+};
+
+// Keeps all the flags of the world. Only the members used by decompiled code are declared.
+class cFlagManager : public cObjNode {
+public:
+    virtual void render();
+
+    /* 0x10 */ float mCurrentWindFactor;
+    /* 0x14 */ float mWindBase;
+    /* 0x18 */ float mWindDelta;
+    /* 0x1C */ float mWindTime;
+    /* 0x20 */ cFlagSet mFlagSets[15];
+};
+
+#endif /* OBJECT_FLAGNODE_H */

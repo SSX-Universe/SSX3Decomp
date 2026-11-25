@@ -1,4 +1,5 @@
 #include "common.h"
+#include "object/flagnode.h"
 
 INCLUDE_ASM("object/flagnode", func_0034AC88);
 
@@ -30,7 +31,7 @@ INCLUDE_ASM("object/flagnode", func_0034B7B8);
 
 INCLUDE_ASM("object/flagnode", update__8cFlagSet);
 
-INCLUDE_ASM("object/flagnode", func_0034B9B0);
+INCLUDE_ASM("object/flagnode", render__8cFlagSet);
 
 INCLUDE_ASM("object/flagnode", updateGrid__8cFlagSetP8t3Vector);
 
@@ -49,6 +50,17 @@ INCLUDE_ASM("object/flagnode", RemoveFlag__12cFlagManagerP15tInstanceRecord);
 INCLUDE_ASM("object/flagnode", update__12cFlagManager);
 
 INCLUDE_ASM("object/flagnode", render__12cFlagManager);
+#ifdef SKIP_ASM
+void cFlagManager::render()
+{
+    for (int i = 0; i < 15; i++) {
+        cFlagSet* flags = &mFlagSets[i];
+        if (flags->mCurrentNumInstances != 0) {
+            flags->render();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", writeToReplayFrame__12cFlagManagerP14cBxReplayFrame);
 
