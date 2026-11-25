@@ -26,6 +26,7 @@ class cBXScriptEngine {
 public:
     void StopScriptAll();
     bool AttachScript(void* scriptData, int index);
+    void* DetachScript(int scriptIndex);
 
     /* 0x000 */ char Unknown000[0x2B0];
     /* 0x2B0 */ tBXScriptState* mpScriptDatabase;
@@ -49,10 +50,46 @@ struct tSSXScriptSetupInfo {
 };
 
 // A queue of scripted sequences (NIS). Size 0xCC.
+class cSSXScriptEngine;
+
+// One queued scripted sequence. Size 0x1C.
+struct tNISListEntry {
+    /* 0x00 */ int category;
+    /* 0x04 */ int scriptIndex;
+    /* 0x08 */ int controlBits;
+    /* 0x0C */ int scriptHandle;
+    /* 0x10 */ int aiCharIndexMain;
+    /* 0x14 */ int aiCharIndexSupport0;
+    /* 0x18 */ int aiCharIndexSupport1;
+};
+
+// A fixed-size ring of entries (PSP template; layout from its debug info).
+template <int N, class T>
+class cCircularBuffer {
+public:
+    void Reset();
+    int GetNumEntries();
+    bool IsEmpty();
+
+    T mBuffer[N];
+    int mHeadIndex;
+    int mTailIndex;
+    bool mIsFull;
+};
+
+// A queue of scripted sequences (NIS). Size 0xCC; the PSP layout up to mState.
 struct tNISList {
     bool IsPauseMenuAllowed();
+    void Pause(bool pauseList);
+    void DoPause(bool pauseList, bool isPauseOnLoading);
+    int GetLength();
 
-    /* 0x00 */ char Unknown00[0xCC];
+    /* 0x00 */ cSSXScriptEngine* mpNISEngine;
+    /* 0x04 */ bool mIsCutSceneHandler;
+    /* 0x08 */ int mViewIndex;
+    /* 0x0C */ cCircularBuffer<5, tNISListEntry> mList;
+    /* 0xA4 */ int mState; // eNISListState
+    /* 0xA8 */ char UnknownA8[0x24];
 };
 
 struct tSSXScriptSetupInfoLinked : public tSSXScriptSetupInfo {

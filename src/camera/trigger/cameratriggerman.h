@@ -5,6 +5,15 @@
 #include "wscript/wscriptman.h"
 
 // The camera trigger manager. Only the members used by decompiled code are declared.
+// The camera triggers a rider is inside, newest on top. Only the members used by decompiled code are declared.
+class cCameraTriggerStack {
+public:
+    void init();
+
+    /* 0x0 */ unsigned int NumTriggers;
+    /* 0x4 */ unsigned int LastEnterPlayed;
+};
+
 class cCameraTriggerMan {
 public:
     void streamIn(char* fileBuffer);

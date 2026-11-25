@@ -2,6 +2,12 @@
 #include "ui/uianimation.h"
 
 INCLUDE_ASM("ui/uianimation", setData__16cUIAnimationBankPc);
+#ifdef SKIP_ASM
+void cUIAnimationBank::setData(char* pData)
+{
+    mpAnimationBlock = (tUIAnimationBlock*)pData;
+}
+#endif
 
 INCLUDE_ASM("ui/uianimation", getAnimationByHashName__16cUIAnimationBankUi);
 

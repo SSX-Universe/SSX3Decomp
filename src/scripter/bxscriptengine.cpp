@@ -25,6 +25,18 @@ bool cBXScriptEngine::AttachScript(void* scriptData, int index)
 #endif
 
 INCLUDE_ASM("scripter/bxscriptengine", DetachScript__15cBXScriptEnginei);
+#ifdef SKIP_ASM
+// Takes the script data out of a slot; returns it, or 0 if the slot was empty.
+void* cBXScriptEngine::DetachScript(int scriptIndex)
+{
+    const char* data = mpScriptDatabase[scriptIndex].pScriptData;
+    if (data == 0) {
+        return 0;
+    }
+    mpScriptDatabase[scriptIndex].pScriptData = 0;
+    return (void*)data;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", RequestAnimationScript__15cBXScriptEngineiPv);
 

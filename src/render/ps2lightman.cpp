@@ -12,4 +12,10 @@ cLightInst** cPS2LightMan::GetLightObj(int index)
 INCLUDE_ASM("render/ps2lightman", Init__12cPS2LightMani);
 
 INCLUDE_ASM("render/ps2lightman", Purge__12cPS2LightMan);
+#ifdef SKIP_ASM
+void cPS2LightMan::Purge()
+{
+    delete[] m_pLights;
+}
+#endif
 

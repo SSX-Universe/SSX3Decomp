@@ -9,6 +9,7 @@ class cLightInst;
 class cPS2LightMan {
 public:
     cLightInst** GetLightObj(int index);
+    void Purge();
 
     /* 0x00 */ char Unknown00[0x4]; // vtable pointer
     /* 0x04 */ cLightInst** m_pLights;

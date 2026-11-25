@@ -17,6 +17,19 @@ INCLUDE_ASM("intersect/riderspheretree", _$_16cRiderSphereTree);
 INCLUDE_ASM("intersect/riderspheretree", __as__16cRiderSphereTreeRC16cRiderSphereTree);
 
 INCLUDE_ASM("intersect/riderspheretree", Init__16cRiderSphereTreef);
+#ifdef SKIP_ASM
+// A single sphere of the given radius, not attached to a bone (the cursor).
+void cRiderSphereTree::Init(float cursorRadius)
+{
+    sphMask = 0xFFFFFFFF;
+    listLen = 1;
+    boundRad = cursorRadius;
+    sphList[0].rad = cursorRadius;
+    boundBone = -1;
+    sphList[0].bone = -1;
+    bonePoses = 0;
+}
+#endif
 
 INCLUDE_ASM("intersect/riderspheretree", Init__16cRiderSphereTreePC5tPoseiPCiPCfif);
 

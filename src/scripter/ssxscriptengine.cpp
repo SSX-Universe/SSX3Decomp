@@ -18,6 +18,12 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00276270);
 INCLUDE_ASM("scripter/ssxscriptengine", Play__8tNISListbT1);
 
 INCLUDE_ASM("scripter/ssxscriptengine", Pause__8tNISListb);
+#ifdef SKIP_ASM
+void tNISList::Pause(bool pauseList)
+{
+    DoPause(pauseList, false);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", SkipForward__8tNISListib);
 
@@ -36,6 +42,12 @@ INCLUDE_ASM("scripter/ssxscriptengine", GetState__8tNISList);
 INCLUDE_ASM("scripter/ssxscriptengine", GetPlayState__8tNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetLength__8tNISList);
+#ifdef SKIP_ASM
+int tNISList::GetLength()
+{
+    return mList.GetNumEntries();
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", Update__8tNISList);
 

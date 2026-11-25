@@ -46,6 +46,12 @@ INCLUDE_ASM("main/game", func_002305C8);
 INCLUDE_ASM("main/game", func_00230640);
 
 INCLUDE_ASM("main/game", getTransitionMan__5cGamei);
+#ifdef SKIP_ASM
+cTransitionMan* cGame::getTransitionMan(int viewIndex)
+{
+    return TransitionMan[viewIndex];
+}
+#endif
 
 INCLUDE_ASM("main/game", func_002306A8);
 
@@ -74,6 +80,12 @@ void cGame::setState(int state, int startupFlag, bool update)
 #endif
 
 INCLUDE_ASM("main/game", setPreloadState__5cGamei);
+#ifdef SKIP_ASM
+void cGame::setPreloadState(int iNextState)
+{
+    mPendingPreloadStateID = iNextState;
+}
+#endif
 
 INCLUDE_ASM("main/game", func_00231280);
 

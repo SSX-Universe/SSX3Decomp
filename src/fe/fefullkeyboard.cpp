@@ -1,4 +1,5 @@
 #include "common.h"
+#include "fe/fefullkeyboard.h"
 
 INCLUDE_ASM("fe/fefullkeyboard", __14cKeyboardPopupP9cUIEngineP8cUIStatebUc);
 
@@ -67,6 +68,18 @@ INCLUDE_ASM("fe/fefullkeyboard", cKeyboardPopup_setStatic);
 INCLUDE_ASM("fe/fefullkeyboard", setStatic__14cKeyboardPopupUi);
 
 INCLUDE_ASM("fe/fefullkeyboard", setMaxCharacters__14cKeyboardPopupi);
+#ifdef SKIP_ASM
+void cKeyboardPopup::setMaxCharacters(int iMaxCharacters)
+{
+    if (iMaxCharacters < 0) {
+        miMaxCharacters = 0;
+    } else if (iMaxCharacters >= 64) {
+        miMaxCharacters = 63;
+    } else {
+        miMaxCharacters = iMaxCharacters;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", func_001CD0B0);
 

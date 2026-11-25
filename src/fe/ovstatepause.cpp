@@ -1,6 +1,13 @@
 #include "common.h"
+#include "_Unknown/cOVTemplate_PauseMenu.h"
 
 INCLUDE_ASM("fe/ovstatepause", onInputBegin__21cOVTemplate_PauseMenuP8cUIInput);
+#ifdef SKIP_ASM
+bool cOVTemplate_PauseMenu::onInputBegin(cUIInput* pInput)
+{
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", setPDAIconColor__21cOVTemplate_PauseMenuib);
 

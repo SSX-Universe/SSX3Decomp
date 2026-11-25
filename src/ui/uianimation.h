@@ -25,6 +25,18 @@ public:
     /* 0x2 */ unsigned short mType;
 };
 
+struct tUIAnimationBlock;
+class cUIEngine;
+
+// The loaded UI animations. Only the members used by decompiled code are declared.
+class cUIAnimationBank {
+public:
+    void setData(char* pData);
+
+    /* 0x0 */ tUIAnimationBlock* mpAnimationBlock;
+    /* 0x4 */ cUIEngine* mpEngine;
+};
+
 class cUIAnimationChannel {
 public:
     unsigned short getAnimChanType() const;

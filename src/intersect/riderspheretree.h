@@ -22,6 +22,7 @@ struct tSphereList {
 class cRiderSphereTree {
 public:
     cRiderSphereTree();
+    void Init(float cursorRadius);
 
     /* 0x000 */ const tPose* bonePoses;
     /* 0x010 */ t4Vector boundCen;
