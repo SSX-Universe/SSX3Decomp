@@ -1284,6 +1284,8 @@ _$_8cObjNode = 0x003546C8; //type:func
 
 getEngine__8cUIThing = 0x0039FF50; //type:func
 
+setupLocationInfo__15cUITemplate_MAP = 0x00207430; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1642,15 +1644,15 @@ cFEStateCareerStats_setupHighlightsList = 0x001F5DA0; //type:func
 cFEStateCareerStats_setupMenuFocus = 0x001F5BA8; //type:func
 cFEStateCareerStats_setupRidersBest = 0x001F6890; //type:func
 cUITemplate_MAP_onCreateScreen = 0x00200700; //type:func
-cUITemplate_MAP_setShowInfo = 0x00203CB8; //type:func
+setShowInfo__15cUITemplate_MAPb = 0x00203CB8; //type:func
 cUITemplate_MAP_setupPeakUnlock = 0x00201750; //type:func
 cUITemplate_MAP_setupEventUnlock = 0x00201720; //type:func
 cUITemplate_MAP_setupLayout = 0x00202AD8; //type:func
 cUITemplate_MAP_setupMapPic = 0x00203990; //type:func
 cUITemplate_MAP_setupPopup = 0x00203A58; //type:func
 cUITemplate_MAP_setupPeakInfo = 0x00203D40; //type:func
-cUITemplate_MAP_setupMenuFocus = 0x002030A0; //type:func
-cUITemplate_MAP_setupMenus = 0x00200DE8; //type:func
+setupMenuFocus__15cUITemplate_MAP9eMapState = 0x002030A0; //type:func
+setupMenus__15cUITemplate_MAP = 0x00200DE8; //type:func
 UnloadFEAsyncFile__15cFEAsyncManageri = 0x001A38C0; //type:func
 cUITemplate_MAP_setupPeakGoals = 0x00205098; //type:func
 cUITemplate_MAP_onUpdate = 0x00202828; //type:func
