@@ -1,4 +1,5 @@
 #include "common.h"
+#include "world/chunkresolve.h"
 #include "bx/memman.h"
 #include "world/worldcache.h"
 
@@ -60,6 +61,25 @@ cWorldCache::~cWorldCache()
 #endif
 
 INCLUDE_ASM("world/worldcache", purge__11cWorldCache);
+#ifdef SKIP_ASM
+// Frees everything loaded for the world.
+void cWorldCache::purge()
+{
+    resetPageMap();
+    delete mp_ChunkResolve;
+    delete m_pSharedCacheTable;
+    if (m_pSectionCacheTable != 0) {
+        for (unsigned int i = 0; i < mp_DataHeader->m_uiNumSections; i++) {
+            if (!m_WorldView.isSectionUnLoaded(i)) {
+                deactivateSectionMem(i);
+            }
+        }
+        delete[] m_pSectionCacheTable;
+    }
+    delete[] reinterpret_cast<char*>(mp_DataHeader);
+    delete m_pWorldMemMan;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", reset__11cWorldCache);
 #ifdef SKIP_ASM
@@ -77,7 +97,7 @@ INCLUDE_ASM("world/worldcache", cWorldCache_init);
 
 INCLUDE_ASM("world/worldcache", cWorldCache_activateSectionMem);
 
-INCLUDE_ASM("world/worldcache", func_003A8230);
+INCLUDE_ASM("world/worldcache", deactivateSectionMem__11cWorldCacheUi);
 
 INCLUDE_ASM("world/worldcache", update__11cWorldCache);
 #ifdef SKIP_ASM

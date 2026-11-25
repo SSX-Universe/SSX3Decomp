@@ -43,7 +43,11 @@ struct tStreamFocusInfo {
 // One world section's header in the stream data. Size 0x58.
 struct tBxSection {
     /* 0x00 */ char m_sSectionName[16];
-    /* 0x10 */ char Unknown10[0x48];
+    /* 0x10 */ int m_iNumNodes; // tBxBSPHeader m_BSP
+    /* 0x14 */ int m_iNumHulls;
+    /* 0x18 */ int m_iGlobalHull;
+    /* 0x1C */ tBxBSPNode* m_pRootNode; // unnamed in the PSP debug info
+    /* 0x20 */ short m_iTable[28];
 };
 
 class cWorldView {
@@ -70,6 +74,7 @@ public:
     bool isSectionUnLoaded(unsigned int section);
     unsigned int getNumSections();
     void refreshStreamFocus(eStreamFocusID id);
+    void recursiveTreeFocus(tBxBSPNode* node, eStreamFocusID id, const bool active);
     bool getFocus(eStreamFocusID id, t4Vector& pos, float& radius);
     bool getTestFocus(eStreamFocusID id, t4Vector& pos, float& radius);
 

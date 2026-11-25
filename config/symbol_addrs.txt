@@ -1373,6 +1373,10 @@ Play__17cScriptPlayerMainb = 0x00274830; //type:func
 
 playFrameByThread__9cUIScreenP9cUIThread = 0x0039C978; //type:func
 
+deactivateSectionMem__11cWorldCacheUi = 0x003A8230; //type:func
+
+recursiveTreeFocus__10cWorldViewP10tBxBSPNode14eStreamFocusIDb = 0x003AA028; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

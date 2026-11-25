@@ -24,6 +24,11 @@ public:
 // A list node. A list's mStart and mEnd are sentinels; mEnd links to itself. Size 0xC.
 class cListNode {
 public:
+    cListNode()
+    {
+        mpNext = this;
+        mpPrev = this;
+    }
     cListNode* next() { return mpNext; }
     cListNode* prev() { return mpPrev; }
     void setNext(cListNode* node) { mpNext = node; }

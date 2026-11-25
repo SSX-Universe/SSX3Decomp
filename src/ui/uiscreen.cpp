@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "ui/uithing.h"
 #include "ui/uiscreen.h"
 
@@ -55,6 +56,27 @@ void cUIScreen::jumpToFrame(unsigned short frame)
 #endif
 
 INCLUDE_ASM("ui/uiscreen", playFrame__9cUIScreenUsQ29cUIThread5tType);
+#ifdef SKIP_ASM
+// Starts a thread playing from a frame. A new primary thread replaces the old one.
+cUIThread* cUIScreen::playFrame(unsigned short frame, cUIThread::tType type)
+{
+    if (type == cUIThread::kTHREAD_PRIMARY) {
+        cUIThread* primary = getPrimaryThread();
+        if (primary != 0) {
+            primary->deleteThread();
+        }
+    }
+    cUIThread* thread = new ("UIThread", 0x100, 0) cUIThread;
+    thread->setFrameIncrement(1);
+    thread->setCurrentFrameNumber(frame);
+    thread->setLastFrameNumber(0xFFFF);
+    thread->setStopFrameNumber(0xFFFF);
+    thread->setActive(true);
+    thread->setPrimary(type == cUIThread::kTHREAD_PRIMARY);
+    mThreads.addToEnd(thread);
+    return thread;
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", playFrameByThread__9cUIScreenP9cUIThread);
 

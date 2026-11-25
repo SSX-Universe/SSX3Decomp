@@ -9,6 +9,12 @@
 class tStreamDataHeader;
 class cChunkResolve;
 
+// The world's memory blocks. Only the destructor is needed so far.
+class cWorldMemoryMan {
+public:
+    ~cWorldMemoryMan();
+};
+
 // The table of cached world data. Only the members used by decompiled code are declared.
 class cWorldCacheTable {
 public:
@@ -63,6 +69,8 @@ public:
     };
 
     void initPageMap();
+    void resetPageMap();
+    void deactivateSectionMem(unsigned int section);
     void update();
     void updatePages();
     ~cWorldCache();
@@ -70,7 +78,9 @@ public:
     void reset();
 
     /* 0x000 */ tStreamDataHeader* mp_DataHeader;
-    /* 0x004 */ char Unknown004[0xC];
+    /* 0x004 */ cWorldCacheTable* m_pSharedCacheTable;
+    /* 0x008 */ cWorldCacheTable** m_pSectionCacheTable;
+    /* 0x00C */ cWorldMemoryMan* m_pWorldMemMan;
     /* 0x010 */ cWorldView m_WorldView;
     /* 0x300 */ cStreamMan m_StreamMan;
     /* 0x3E0 */ char Unknown3E0[0x8]; // cStreamMan is 0xE0 (16-byte aligned)

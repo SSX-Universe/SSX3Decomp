@@ -12,7 +12,22 @@ public:
         kTHREAD_NORMAL = 1,
     };
 
+    cUIThread()
+    {
+        mCurrentFrameNumber = 0;
+        mLastFrameNumber = 0xFFFF;
+        mStopFrameNumber = 0xFFFF;
+        mFrameIncrement = 1;
+        mIsActive = false;
+        mIsPrimary = false;
+    }
     void deleteThread();
+    void setFrameIncrement(signed char increment) { mFrameIncrement = increment; }
+    void setCurrentFrameNumber(unsigned short frame) { mCurrentFrameNumber = frame; }
+    void setLastFrameNumber(unsigned short frame) { mLastFrameNumber = frame; }
+    void setStopFrameNumber(unsigned short frame) { mStopFrameNumber = frame; }
+    void setActive(bool active) { mIsActive = active; }
+    void setPrimary(bool primary) { mIsPrimary = primary; }
     bool isPrimary() const { return mIsPrimary; }
     bool isActive() const { return mIsActive; }
     unsigned short getCurrentFrameNumber() const { return mCurrentFrameNumber; }

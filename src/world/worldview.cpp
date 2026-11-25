@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/appman.h"
 #include "world/worldview.h"
 
 INCLUDE_ASM("world/worldview", func_003A8F10);
@@ -173,4 +174,22 @@ INCLUDE_ASM("world/worldview", func_003A9AC0);
 INCLUDE_ASM("world/worldview", func_003A9BB8);
 
 INCLUDE_ASM("world/worldview", refreshStreamFocus__10cWorldView14eStreamFocusID);
+#ifdef SKIP_ASM
+// Resets an active focus's safe radii to its load radius and refocuses every loaded section's tree.
+void cWorldView::refreshStreamFocus(eStreamFocusID id)
+{
+    if (m_StreamFocus[id].m_bActive) {
+        int tick = TheAppMan->TimerTick;
+        m_StreamFocus[id].m_fSafeTestRadius = m_StreamFocus[id].m_fSafeRadius = m_StreamFocus[id].m_fLoadRadius;
+        for (unsigned int i = 0; i < mp_Hdr->m_uiNumSections; i++) {
+            int state = mp_SectionState[i].state;
+            if (state == kSection_Loaded || state == kSection_Active) {
+                recursiveTreeFocus(mp_Section[i].m_pRootNode, id, state == kSection_Active);
+            }
+        }
+        m_StreamFocus[id].m_iFocusTick = tick;
+        m_StreamFocus[id].m_bFocusUpdate = false;
+    }
+}
+#endif
 

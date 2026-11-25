@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,380 | 9.14% |
+| Matching | 1,383 | 9.16% |
 | Partial | 43 | 0.28% |
-| Not started | 13,669 | 90.57% |
+| Not started | 13,666 | 90.55% |
 | **Total** | **15,092** | |
 
-Code matched: 92,168 of 3,321,060 bytes (2.78%).
+Code matched: 92,920 of 3,321,060 bytes (2.80%).
 
 ## Per-file summary
 
@@ -40,12 +40,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 12 | 0 | 28 | 40 |
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
 | `ui/uidef` | 11 | 0 | 3 | 14 |
+| `world/worldview` | 10 | 1 | 15 | 26 |
 | `animation/animsequencer` | 10 | 0 | 28 | 38 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `camera/trigger/cameratriggerman` | 10 | 0 | 10 | 20 |
 | `fe/fefullkeyboard` | 10 | 0 | 38 | 48 |
 | `replay/replay` | 9 | 1 | 45 | 55 |
-| `world/worldview` | 9 | 1 | 16 | 26 |
 | `ai/ai` | 9 | 0 | 51 | 60 |
 | `fe/fememcard` | 8 | 1 | 57 | 66 |
 | `fe/fepopup` | 7 | 2 | 73 | 82 |
@@ -61,6 +61,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `scripter/scriptobj` | 7 | 0 | 1 | 8 |
 | `sound/bankmanager` | 7 | 0 | 22 | 29 |
+| `world/worldcache` | 7 | 0 | 32 | 39 |
 | `ai/rider` | 6 | 0 | 108 | 114 |
 | `fe/ovstatepause` | 6 | 0 | 2 | 8 |
 | `main/game` | 6 | 0 | 31 | 37 |
@@ -69,8 +70,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/objnode` | 6 | 0 | 15 | 21 |
 | `render/particle` | 6 | 0 | 40 | 46 |
 | `replay/frameptr` | 6 | 0 | 9 | 15 |
+| `ui/uiscreen` | 6 | 0 | 26 | 32 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
-| `world/worldcache` | 6 | 0 | 33 | 39 |
 | `be/beintscore` | 5 | 0 | 16 | 21 |
 | `fe/feasyncfile` | 5 | 0 | 9 | 14 |
 | `fe/festatebigradio` | 5 | 0 | 29 | 34 |
@@ -78,7 +79,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `luno/lunotable` | 4 | 1 | 20 | 25 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `scripter/scriptdbobject` | 5 | 0 | 10 | 15 |
-| `ui/uiscreen` | 5 | 0 | 27 | 32 |
 | `world/streamman` | 5 | 0 | 6 | 11 |
 | `world/world` | 5 | 0 | 14 | 19 |
 | `be/beintoption` | 4 | 0 | 12 | 16 |
@@ -7414,12 +7414,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uiscreen`
 
-5 matching, 0 partial, 27 not started (32 total)
+6 matching, 0 partial, 26 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIScreen::getPrimaryThread` | Matching | 100.00% | 96 |
 | `cUIScreen::jumpToFrame(unsigned short)` | Matching | 100.00% | 80 |
+| `cUIScreen::playFrame(unsigned short, cUIThread::tType)` | Matching | 99.62% | 264 |
 | `cUIScreen::update` | Matching | 98.28% | 232 |
 | `cUIScreen::getObjectByHashName(unsigned int)` | Matching | 95.83% | 96 |
 | `cUIScreen::getFrameByLabel(unsigned int)` | Matching | 94.44% | 72 |
@@ -7884,20 +7885,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldcache`
 
-6 matching, 0 partial, 33 not started (39 total)
+7 matching, 0 partial, 32 not started (39 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldCacheTable::~cWorldCacheTable(void)` | Matching | 100.00% | 80 |
 | `cWorldCache::reset` | Matching | 100.00% | 48 |
 | `cWorldCache::update` | Matching | 100.00% | 56 |
+| `cWorldCache::purge` | Matching | 98.39% | 248 |
 | `cWorldCache::initPageMap` | Matching | 96.15% | 104 |
 | `cWorldCache::~cWorldCache(void)` | Matching | 95.83% | 96 |
 | `cHullPage::cHullPage(tBxBSPHull const *)` | Matching | 95.00% | 88 |
 
 ### `world/worldview`
 
-9 matching, 1 partial, 16 not started (26 total)
+10 matching, 1 partial, 15 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7905,6 +7907,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldView::getFocus(eStreamFocusID, t4Vector &, float &)` | Matching | 100.00% | 144 |
 | `cWorldView::getTestFocus(eStreamFocusID, t4Vector &, float &)` | Matching | 100.00% | 144 |
 | `cWorldView::isSectionLoaded(unsigned int)` | Matching | 100.00% | 56 |
+| `cWorldView::refreshStreamFocus(eStreamFocusID)` | Matching | 98.32% | 240 |
 | `cWorldView::reset` | Matching | 98.08% | 208 |
 | `cWorldView::~cWorldView(void)` | Matching | 94.44% | 72 |
 | `cWorldView::getSectionName(unsigned int)` | Matching | 92.86% | 56 |

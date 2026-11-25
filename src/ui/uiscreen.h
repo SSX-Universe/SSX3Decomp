@@ -36,7 +36,7 @@ public:
     void playFrameByThread(cUIThread* thread);
     void update();
     cUIThing* getObjectByHashName(unsigned int hashname);
-    void playFrame(unsigned short frame, cUIThread::tType type);
+    cUIThread* playFrame(unsigned short frame, cUIThread::tType type);
     void jumpToFrame(unsigned short frame);
 
     /* 0x00 */ char Unknown00[0x18];
