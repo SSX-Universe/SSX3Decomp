@@ -281,6 +281,13 @@ def cmd_accept_batch(args):
     except RuntimeError as e:
         sh(f"git reset -q --hard {before}", check=False)
         sys.exit(f"accept-batch failed, main restored:\n{e}")
+    # Merge commits skip the pre-commit hook, so refresh the matching report here (verify_build.sh has just
+    # restored the dual-object build it reads).
+    sh(". venv/bin/activate && python3 scripts/matching_report.py > /dev/null", check=False)
+    if sh("git status --porcelain --untracked-files=no").strip():
+        sh("git add MATCHING.md docs/progress.svg && git -c user.name=GlitcherOG "
+           "-c user.email=54088472+GlitcherOG@users.noreply.github.com commit -q --no-verify "
+           "-m 'Update MATCHING.md after merging agent submissions'", check=False)
     for sub in good:
         api("POST", f"/api/submission/{sub['id']}/decision", {"decision": "accepted", "notes": notes})
     print(f"accepted {', '.join('#' + str(s['id']) for s in good)}; main is now "
