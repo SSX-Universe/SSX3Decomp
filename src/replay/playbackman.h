@@ -3,6 +3,9 @@
 
 #include "common.h"
 #include "realmem.h"
+#include "replay/frame.h"
+
+class cGame;
 
 // Plays back and records replays. State: 0 idle, 1 previewing, 2 performing (the PSP build also has 3 =
 // recording, which the PS2 build lacks). Only the members used by decompiled code are declared (PS2 offsets).
@@ -40,7 +43,10 @@ public:
     /* 0x04 */ tPlaybackFrame* CurrentFrame;
     /* 0x08 */ char Unknown08[0x8];
     /* 0x10 */ bool SaveFrame;
-    /* 0x14 */ char Unknown14[0x5C];
+    /* 0x14 */ cReplayFrame SaveFramePtr; // the replay state to go back to after a playback
+    /* 0x4C */ char Unknown4C[0x10];
+    /* 0x5C */ cGame* Game;
+    /* 0x60 */ char Unknown60[0x10];
     /* 0x70 */ int State;
 };
 
