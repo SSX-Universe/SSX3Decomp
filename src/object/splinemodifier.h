@@ -15,11 +15,15 @@ public:
     void updateRootTransform();
     void updateNodes();
     void postUpdate();
+    void allocInstances();
 
-    /* 0x00 */ char Unknown00[0x34];
+    /* 0x00 */ char Unknown00[0x4];
+    /* 0x04 */ int NumModels;
+    /* 0x08 */ char Unknown08[0x2C];
     /* 0x34 */ int FocusCount;
     /* 0x38 */ char Unknown38[0x8];  // AnimMats, Nodes (PSP 0x50, 0x54)
     /* 0x40 */ tInstanceRecord* Instance; // PSP 0x58
+    /* 0x44 */ tInstanceRecord** NodeInst; // PSP 0x5C
 };
 
 #endif /* OBJECT_SPLINEMODIFIER_H */

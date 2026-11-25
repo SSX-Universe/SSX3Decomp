@@ -39,6 +39,7 @@ public:
     ~cInstanceMan();
     void copyInstance(tInstanceRecord* dst, tInstanceRecord* src);
     void freeInstance(tInstanceRecord* instance);
+    tInstanceRecord* allocInstance();
 
     /* 0x0 */ unsigned int InstanceSectionId;
     /* 0x4 */ int NumInstances;
