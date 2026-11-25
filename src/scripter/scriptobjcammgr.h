@@ -11,6 +11,7 @@ class cScriptObjCameraManager : public cScriptObject, public cScriptEntity {
 public:
     cScriptObjCameraManager();
     virtual ~cScriptObjCameraManager();
+    virtual int GetNumScriptEntities();
     void Update();
     void SetViewIndex(int viewIndex);
     void SetupCameraObject(int trackIndex, int subType);
