@@ -25,6 +25,13 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", Update__21cWorldTriggerInstance
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Stop__21cWorldTriggerInstance);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", TriggerToPatch__21cWorldTriggerInstanceiRiT2Rbi20eTriggerToPatchCheck);
+#ifdef SKIP_ASM
+bool cWorldTriggerInstance::TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index,
+                                           eTriggerToPatchCheck check)
+{
+    return gWorldTriggerManager->TriggerToPatch(trigger, patch, instance, flag, index, check);
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", CrowdTrigger__21cWorldTriggerInstancei);
 
