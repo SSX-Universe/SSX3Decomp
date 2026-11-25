@@ -287,6 +287,7 @@ public:
     void OnPendingDataCancelled(int dataIdentifier);
     void PlayRequestScript(int viewIndex, int requestHandle, bool autoRecycle, bool loop);
     void PurgeTrack();
+    void DisallowNISListSkip(int numFrames);
 
     /* 0x510 */ char Unknown510[0x28];
     /* 0x538 */ int mFilterTableAsyncHandle;
