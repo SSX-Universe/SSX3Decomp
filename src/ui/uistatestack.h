@@ -10,6 +10,7 @@ class cUIState;
 class cUIStateStack {
 public:
     cUIState* pop(int count);
+    cUIState* getCurrentState();
     void purgeNormalStates();
     cUIState* findState(unsigned int hashName);
     void pushCheck(cUIState* state);
