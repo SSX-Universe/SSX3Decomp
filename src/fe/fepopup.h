@@ -2,6 +2,7 @@
 #define FE_FEPOPUP_H
 
 #include "common.h"
+#include "ui/uistate.h"
 #include "vector.h"
 #include "ui/uimenu.h"
 #include "util/menu.h"
@@ -42,12 +43,13 @@ public:
     /* 0x24 */ tPopupElement mtOptionNames[5];
 };
 
-class cUIStateBuyPopup {
+class cUIStateBuyPopup : public cUIState {
 public:
+    virtual void onCreateScreen();
     void onWidgetEvent(cUIThing* widget, unsigned int event);
-    unsigned int onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event);
 
-    /* 0x00 */ char Unknown00[0x6C]; // cFEState base and mInfo
+    /* 0x48 */ char Unknown48[0x24]; // cFEState members and mInfo
     /* 0x6C */ bool mAccept;
 };
 
