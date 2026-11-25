@@ -48,6 +48,12 @@ void cPathSys::purgePaths()
 #endif
 
 INCLUDE_ASM("path/pathsys", getTrackPath__8cPathSysi);
+#ifdef SKIP_ASM
+cTrackPath* cPathSys::getTrackPath(int index)
+{
+    return &TrackPaths[index];
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", getAIPath__8cPathSysi);
 #ifdef SKIP_ASM
