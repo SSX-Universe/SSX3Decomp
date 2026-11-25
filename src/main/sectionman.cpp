@@ -102,6 +102,15 @@ INCLUDE_ASM("main/sectionman", cSectionMan_setSky);
 INCLUDE_ASM("main/sectionman", initEventPool__11cSectionMan);
 
 INCLUDE_ASM("main/sectionman", allocEvent__11cSectionMan);
+#ifdef SKIP_ASM
+// Takes the first event off the free list.
+tSectionManEvent* cSectionMan::allocEvent()
+{
+    tSectionManEvent* event = m_pFreeEventList;
+    m_pFreeEventList = event->pNext;
+    return event;
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", freeEvent__11cSectionManP16tSectionManEvent);
 

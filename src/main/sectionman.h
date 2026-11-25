@@ -41,6 +41,7 @@ public:
     int getWorldSectionIDFromBESectionID(eBESectionID id);
     cSectionMan(cGame* game);
     void init();
+    tSectionManEvent* allocEvent();
     tSectionManEvent* getNextActiveEvent(tSectionManEvent* event);
     bool isPreLoadModeDone();
     ~cSectionMan(); // Add destructor declaration
