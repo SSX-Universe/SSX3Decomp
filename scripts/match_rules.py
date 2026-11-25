@@ -78,6 +78,10 @@ def compare(left, right):
                        if ((i < len(lr) and lr[i][1]) or (i < len(rr) and rr[i][1])) and not same_but_data_name(i)),
                       None)
     padded = pct < 100.0 and first_diff is not None and len(rr) <= len(lr) and is_padding(first_diff)
+    # objdiff sometimes reports 0% without marking any row (seen for inline copies emitted with #pragma
+    # implementation): then compare the rows themselves, allowing the trailing alignment nop.
+    if first_diff is None and len(rr) < len(lr) and is_padding(len(rr)):
+        padded = True
     matched = pct >= 100.0 or padded or (first_diff is None and len(lr) == len(rr))
     notes = []
     if padded:

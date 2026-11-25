@@ -1,3 +1,6 @@
+#ifdef SKIP_ASM
+#pragma implementation "game.h"
+#endif
 #include "common.h"
 #include "visualfx/aivisualeffectsman.h"
 #include "object/objnode.h"

@@ -1,6 +1,8 @@
 #ifndef MAIN_GAME_H
 #define MAIN_GAME_H
 
+#pragma interface
+
 #include "common.h"
 #include "_Unknown/cAppModule.h"
 

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,540 | 10.20% |
+| Matching | 1,545 | 10.24% |
 | Partial | 52 | 0.34% |
-| Not started | 13,500 | 89.45% |
+| Not started | 13,495 | 89.42% |
 | **Total** | **15,092** | |
 
-Code matched: 104,160 of 3,321,120 bytes (3.14%).
+Code matched: 104,216 of 3,321,120 bytes (3.14%).
 
 ## Per-file summary
 
@@ -37,6 +37,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintplayer` | 16 | 2 | 38 | 56 |
 | `be/beintnewrace` | 15 | 1 | 14 | 30 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
+| `main/gamerender` | 13 | 0 | 81 | 94 |
 | `scripter/bxscriptengine` | 13 | 0 | 27 | 40 |
 | `world/worldview` | 11 | 2 | 13 | 26 |
 | `camera/script/scriptcontroller` | 12 | 0 | 86 | 98 |
@@ -60,7 +61,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uitext` | 9 | 0 | 6 | 15 |
 | `ui/uithing` | 8 | 1 | 9 | 18 |
 | `world/chunkresolve` | 9 | 0 | 16 | 25 |
-| `main/gamerender` | 8 | 0 | 86 | 94 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
 | `object/modifierblock` | 8 | 0 | 20 | 28 |
 | `object/movenode` | 8 | 0 | 53 | 61 |
@@ -6385,7 +6385,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamerender`
 
-8 matching, 0 partial, 86 not started (94 total)
+13 matching, 0 partial, 81 not started (94 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6397,6 +6397,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPauseState::set(tPauseState)` | Matching | 92.00% | 56 |
 | `cAIVisualEffectsObjNode::update` | Matching | 91.67% | 48 |
 | `cAIVisualEffectsObjNode::render` | Matching | 91.67% | 48 |
+| `cGame::getCurrentStateInstance` | Matching | 0.00% | 8 |
+| `cGame::getNash` | Matching | 0.00% | 8 |
+| `cGame::getAI` | Matching | 0.00% | 8 |
+| `cGame::getFlagManager` | Matching | 0.00% | 8 |
+| `cGame::getGameView(unsigned int)` | Matching | 0.00% | 24 |
 
 ### `main/gamestate`
 

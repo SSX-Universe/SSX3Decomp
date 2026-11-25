@@ -121,6 +121,13 @@ tMIR cBoolMenuItem::input()
   the PS2 offset differs from the PSP one (PS2 `bool`s are 4 bytes), note the PSP offset: `// PSP 0x40`.
 - Declare virtual functions in the order of the retail vtable (`scripts/vtable_slots.py` lists it), and
   declare the bases the PSP build gives a class, even when only one member is used.
+- Inline functions that retail also has as out-of-line copies (a run of tiny accessors of one class in
+  one unit, e.g. cGame's getters in main/gamerender) keep their inline body in the header. The header gets
+  `#pragma interface` after its include guard, and the one unit that holds the copies starts with
+  `#pragma implementation "game.h"` (the header's base name) inside `#ifdef SKIP_ASM`. GCC 2.95 then emits
+  every inline of that header there as a normal function, while other units still inline them. Don't
+  re-declare such a function without its body and define it in the .cpp: other units would stop
+  inlining it.
 - A class derived from one with a virtual destructor declares its own destructor, even an empty one;
   otherwise GCC emits an implicit destructor that shows up as a new partial.
 - A function that doesn't fully match keeps a one-line comment above it with its match percentage and a
