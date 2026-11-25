@@ -121,8 +121,18 @@ struct tBEPictureDB {  // size 0x2C
     /* 0x28 */ float world_bottomright_y;
 };
 
+// One character. Size 0x88, same as the PSP build. Only the members used by decompiled code are declared.
+struct tBECharacterDB {
+    /* 0x00 */ char Unknown00[0x40];
+    /* 0x40 */ int iWeight;
+    /* 0x44 */ char Unknown44[0x44];
+};
+
 class cBELibrary {
 public:
+    static int getCharacterID(int rider);
+
+    static tBECharacterDB characterDB[];
     static cBERaceDB raceDB;
     static cBEPlayerDB playerDB[];
     static tBELocationDB locationDB[kMAX_LOCATIONS];
