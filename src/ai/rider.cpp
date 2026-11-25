@@ -1,4 +1,7 @@
 #include "common.h"
+#include "visualfx/worldlightman.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
 #include "ai/rider.h"
 
 INCLUDE_ASM("ai/rider", func_0011A0C0);
@@ -169,6 +172,14 @@ INCLUDE_ASM("ai/rider", func_00121F30);
 INCLUDE_ASM("ai/rider", func_00122048);
 
 INCLUDE_ASM("ai/rider", updateActiveLights__6cRider);
+#ifdef SKIP_ASM
+// Picks the world lights that light the rider, scored from the hip position.
+void cRider::updateActiveLights()
+{
+    t4Vector hip = getHipPosition();
+    SSXApp->Game->WorldLightMan->IntersectLights(hip, OverlapList, ActiveLights, 8);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_001220D8);
 

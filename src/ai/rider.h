@@ -7,6 +7,8 @@
 #include "intersect/overlaplist.h"
 
 class cAirPredictor;
+class cOverlapList;
+struct tLightRecord;
 
 // A rider on the mountain (player or AI). Only the members decompiled so far are declared; the PS2 layout is
 // much smaller than the PSP build's, so offsets are the PS2 ones.
@@ -29,8 +31,10 @@ public:
     /* 0x780 */ cAnimModel* AnimModel;
     /* 0x784 */ char Unknown784[4];
     /* 0x788 */ cAirPredictor* AirPredictor;
-    /* 0x78C */ char Unknown78C[0xD4];
-    /* 0x860 */ cOverlapList* OverlapList; // PSP 0x1408
+    /* 0x78C */ char Unknown78C[8];
+    /* 0x794 */ tLightRecord* ActiveLights[8]; // PSP 0x13A4
+    /* 0x7B4 */ char Unknown7B4[0xAC];
+    /* 0x860 */ cOverlapList* OverlapList;
     /* 0x864 */ char Unknown864[0x1C];
     /* 0x880 */ int LoadingState; // eLoadState in the PSP build (0x1424); 7 = loaded
     /* 0x884 */ char Unknown884[0x18];

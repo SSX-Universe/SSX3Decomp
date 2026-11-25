@@ -5,6 +5,8 @@
 #include "vector.h"
 #include "intersect/overlaplist.h"
 
+struct tLightRecord;
+
 // Size 0x40.
 struct tOverlapListNode {
     /* 0x00 */ int RID; // tResourceID
@@ -18,6 +20,7 @@ struct tOverlapListNode {
 class cWorldLightMan {
 public:
     void purgeLightCache();
+    void IntersectLights(const t4Vector& position, cOverlapList* overlapList, tLightRecord** lights, int maxLights);
 
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ tOverlapListNode OverlapNodeList[8];
