@@ -125,7 +125,9 @@ tMIR cBoolMenuItem::input()
   one unit, e.g. cGame's getters in main/gamerender) keep their inline body in the header. The header gets
   `#pragma interface` after its include guard, and the one unit that holds the copies starts with
   `#pragma implementation "game.h"` (the header's base name) inside `#ifdef SKIP_ASM`. GCC 2.95 then emits
-  every inline of that header there as a normal function, while other units still inline them. Don't
+  every inline of that header there as a normal function, while other units still inline them. Under each
+  such function's `INCLUDE_ASM` line put an `#ifdef SKIP_ASM` block holding just a comment saying it's
+  emitted by the pragma (the task server and readers look for that block). Don't
   re-declare such a function without its body and define it in the .cpp: other units would stop
   inlining it.
 - A class derived from one with a virtual destructor declares its own destructor, even an empty one;
