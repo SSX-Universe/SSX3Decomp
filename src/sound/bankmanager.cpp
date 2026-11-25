@@ -27,7 +27,7 @@ INCLUDE_ASM("sound/bankmanager", func_0028B830);
 
 INCLUDE_ASM("sound/bankmanager", func_0028B878);
 
-INCLUDE_ASM("sound/bankmanager", cBankInstance_OnAsyncMainMemAlloc);
+INCLUDE_ASM("sound/bankmanager", OnAsyncMainMemAlloc__13cBankInstanceii);
 
 INCLUDE_ASM("sound/bankmanager", func_0028B928);
 
@@ -64,4 +64,11 @@ INCLUDE_ASM("sound/bankmanager", func_0028BE90);
 INCLUDE_ASM("sound/bankmanager", func_0028BEB8);
 
 INCLUDE_ASM("sound/bankmanager", ASYNCSYS_OnAsyncMainMemAlloc__12cBankManageriii);
+#ifdef SKIP_ASM
+// The async system asks for memory for a bank; userHandle is the bank index.
+void* cBankManager::ASYNCSYS_OnAsyncMainMemAlloc(int userHandle, int size, int memflags)
+{
+    return mBank[userHandle].OnAsyncMainMemAlloc(size, memflags);
+}
+#endif
 

@@ -1190,6 +1190,8 @@ Resume__17cScriptPlayerMain = 0x00274A08; //type:func
 Attach__13cBankInstancePci = 0x0028B788; //type:func
 startPlay__12cMoviePlayer = 0x002536C8; //type:func
 
+populateFromData__14cAdfDataSourcePv = 0x00311290; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1634,7 +1636,7 @@ parseUnaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType = 0x00324398; //t
 readCmdLine__18cInputPreProcessorRQ218cInputPreProcessor12tInputSourcePCcT2 = 0x003266E8; //type:func
 Init__15cAIFwdDiffCachei = 0x00327890; //type:func
 cWorldSphTree_cWorldSphTree = 0x003303F0; //type:func
-luno_cLunoTable_constructTable = 0x00224E50; //type:func
+constructTable__Q24luno10cLunoTablei = 0x00224E50; //type:func
 luno_cLunoTable_set = 0x00225338; //type:func
 luno_cLunoVM_execute = 0x002227D0; //type:func
 cAvalancheMenu_cAvalancheMenu = 0x002501E8; //type:func
@@ -1798,7 +1800,7 @@ cBankMonitor_cBankMonitor = 0x002ACD08; //type:func
 cBankMonitor_BANKMONITOR_Create = 0x002ACFE0; //type:func
 cAsyncSys_ASYNCSYS_Init = 0x0028A1E8; //type:func
 cBankInstance_AllocMem = 0x0028B588; //type:func
-cBankInstance_OnAsyncMainMemAlloc = 0x0028B8D8; //type:func
+OnAsyncMainMemAlloc__13cBankInstanceii = 0x0028B8D8; //type:func
 cBankManager_cBankManager = 0x0028B9B8; //type:func
 cBankSys_cBankSys = 0x0028FD00; //type:func
 cWorldTriggerManager_LoadTriggerInfo = 0x002B5A18; //type:func

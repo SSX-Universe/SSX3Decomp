@@ -11,7 +11,14 @@ class cUIRenderContext;
 struct tUIBaseObject;
 struct tARGB;
 class cUIInput;
-class cListOperator;
+class cListNode;
+
+// Visits list nodes (cListOpOnInput, cListOpSetFocus...). Virtual order from the PSP build.
+class cListOperator {
+public:
+    virtual ~cListOperator();
+    virtual void* onListNode(cListNode* pNode) = 0;
+};
 
 // A list node. A list's mStart and mEnd are sentinels; mEnd links to itself. Size 0xC.
 class cListNode {
@@ -21,8 +28,8 @@ public:
     bool isSentinel();
 
     virtual ~cListNode();
-    virtual void traverseFlat(cListOperator* op);
-    virtual void traverseRecurse(cListOperator* op);
+    virtual void* traverseFlat(cListOperator* op);
+    virtual void* traverseRecurse(cListOperator* op);
 
     /* 0x0 */ cListNode* mpPrev;
     /* 0x4 */ cListNode* mpNext;

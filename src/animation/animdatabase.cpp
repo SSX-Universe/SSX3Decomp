@@ -1,4 +1,5 @@
 #include "common.h"
+#include "animation/animdatabase.h"
 
 INCLUDE_ASM("animation/animdatabase", gGenCacheBucket__Fii);
 
@@ -11,10 +12,17 @@ INCLUDE_ASM("animation/animdatabase", func_003110D0);
 INCLUDE_ASM("animation/animdatabase", func_00311110);
 
 INCLUDE_ASM("animation/animdatabase", __14cAdfDataSourcePv);
+#ifdef SKIP_ASM
+cAdfDataSource::cAdfDataSource(void* data)
+{
+    Data = 0;
+    populateFromData(data);
+}
+#endif
 
 INCLUDE_ASM("animation/animdatabase", func_00311250);
 
-INCLUDE_ASM("animation/animdatabase", func_00311290);
+INCLUDE_ASM("animation/animdatabase", populateFromData__14cAdfDataSourcePv);
 
 INCLUDE_ASM("animation/animdatabase", func_003112C8);
 

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "luno/lunotable.h"
 
 INCLUDE_ASM("luno/lunotable", func_00224C00);
 
@@ -7,12 +8,19 @@ INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno9cLunoFuncP14cBxReplay
 INCLUDE_ASM("luno/lunotable", _$_Q24luno14cLunoTableData);
 
 INCLUDE_ASM("luno/lunotable", __Q24luno10cLunoTablei);
+#ifdef SKIP_ASM
+luno::cLunoTable::cLunoTable(int size)
+{
+    Data = 0;
+    constructTable(size);
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", func_00224DD0);
 
 INCLUDE_ASM("luno/lunotable", _$_Q24luno10cLunoTable);
 
-INCLUDE_ASM("luno/lunotable", luno_cLunoTable_constructTable);
+INCLUDE_ASM("luno/lunotable", constructTable__Q24luno10cLunoTablei);
 
 INCLUDE_ASM("luno/lunotable", destroyTable__Q24luno10cLunoTable);
 

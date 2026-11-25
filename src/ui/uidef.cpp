@@ -13,8 +13,20 @@ bool cListNode::isSentinel()
 INCLUDE_ASM("ui/uidef", cListNode_removeFromList);
 
 INCLUDE_ASM("ui/uidef", traverseFlat__9cListNodeP13cListOperator);
+#ifdef SKIP_ASM
+void* cListNode::traverseFlat(cListOperator* op)
+{
+    return op->onListNode(this);
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", traverseRecurse__9cListNodeP13cListOperator);
+#ifdef SKIP_ASM
+void* cListNode::traverseRecurse(cListOperator* op)
+{
+    return op->onListNode(this);
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", __5cList);
 

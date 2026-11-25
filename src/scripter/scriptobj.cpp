@@ -2,6 +2,14 @@
 #include "scripter/scriptobj.h"
 
 INCLUDE_ASM("scripter/scriptobj", __13cScriptObjecti);
+#ifdef SKIP_ASM
+cScriptObject::cScriptObject(int objType)
+{
+    mObjType = objType;
+    mObjID = -1;
+    mInUse = 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobj", _$_13cScriptObject);
 
