@@ -258,6 +258,7 @@ struct tSSXScriptSetupInfoLinked : public tSSXScriptSetupInfo {
 class cSSXScriptEngine : public cBXScriptEngine, public cVidEngine {
 public:
     virtual ~cSSXScriptEngine();
+    void Init();
     void Render();
     void Restart();
     void ForceEndScriptsAll();
