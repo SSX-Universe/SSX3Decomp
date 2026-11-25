@@ -25,6 +25,9 @@ class cListNode {
 public:
     cListNode* next() { return mpNext; }
     cListNode* prev() { return mpPrev; }
+    void setNext(cListNode* node) { mpNext = node; }
+    void setPrev(cListNode* node) { mpPrev = node; }
+    void removeFromList();
     bool isSentinel();
 
     virtual ~cListNode();

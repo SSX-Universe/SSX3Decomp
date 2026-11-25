@@ -10,7 +10,32 @@ bool cListNode::isSentinel()
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", cListNode_removeFromList);
+INCLUDE_ASM("ui/uidef", removeFromList__9cListNode);
+#ifdef SKIP_ASM
+// Unlinks the node from its neighbours and leaves it pointing at itself. A neighbour that was linked to this
+// node as its own end becomes self-linked on that side.
+void cListNode::removeFromList()
+{
+    cListNode* prevNode = prev();
+    cListNode* nextNode = next();
+    if (prevNode && prevNode != this) {
+        if (nextNode == this) {
+            prevNode->setNext(prevNode);
+        } else {
+            prevNode->setNext(nextNode);
+        }
+    }
+    if (nextNode && nextNode != this) {
+        if (prevNode == this) {
+            nextNode->setPrev(nextNode);
+        } else {
+            nextNode->setPrev(prevNode);
+        }
+    }
+    setNext(this);
+    setPrev(this);
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", traverseFlat__9cListNodeP13cListOperator);
 #ifdef SKIP_ASM
