@@ -46,6 +46,16 @@ INCLUDE_ASM("luno/lunotable", func_002257E0);
 INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno10cLunoTableP14cBxReplayFramePCc);
 
 INCLUDE_ASM("luno/lunotable", _$_Q24luno8cLunoVar);
+#ifdef SKIP_ASM
+// Releases the table reference of a table value.
+luno::cLunoVar::~cLunoVar()
+{
+    if (Type == kLunoVarTable) {
+        ((cLunoTable*)&TableData)->~cLunoTable();
+    }
+    Type = kLunoVarNil;
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", func_00225BE8);
 
