@@ -154,6 +154,12 @@ INCLUDE_ASM("sound/ssxAudio", func_00289880);
 INCLUDE_ASM("sound/ssxAudio", UpdateAudioWorldPainter__9cSSXAudioP6cRider);
 
 INCLUDE_ASM("sound/ssxAudio", NeedWPAmbience__9cSSXAudio);
+#ifdef SKIP_ASM
+bool cSSXAudio::NeedWPAmbience()
+{
+    return Unknown608C == 2;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", ReactToWPAmbienceEvent__9cSSXAudioP6cRiderPC13tWPInGameData);
 
