@@ -12,6 +12,17 @@ class cUIThing;
 class cUIText;
 class cUIMenu;
 
+// How many option buttons a popup has (-1 for an entry box).
+enum ePopupType {
+    ePopupType_EntryBox = -1,
+    ePopupType_NoButton = 0,
+    ePopupType_1Option = 1,
+    ePopupType_2Option = 2,
+    ePopupType_3Option = 3,
+    ePopupType_4Option = 4,
+    ePopupType_5Option = 5,
+};
+
 // One piece of popup text (ePopupStringType plus its data). Size 0x8.
 struct tPopupElement {
     /* 0x0 */ int eType;
@@ -44,6 +55,7 @@ public:
     void increaseBoxSize(t3Vector& size, tRect& rect);
     float centerOffset();
     void getStringSize(cUIText* text, tRect* rect);
+    void setPrivateDefaultOption(cUIMenu* menu, int option, ePopupType type);
 
     /* 0x000 */ char Unknown000[0x70];
     /* 0x070 */ cUIGroup* mpButtonGroup;
