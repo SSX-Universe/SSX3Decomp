@@ -11,7 +11,19 @@ class cBxReplayFrame;
 struct tParticleEmitter {
     tParticleEmitter();
 
-    /* 0x00 */ char Unknown00[0x150];
+    /* 0x00 */ int NumParticles;
+    /* 0x04 */ int NumBlur;
+    /* 0x08 */ float EndTime;
+    /* 0x0C */ char Unknown0C[0x144];
+};
+
+// What a dynamic emitter saves in a replay frame. Size 0x14.
+struct tDynamicEmitterReplayData {
+    /* 0x00 */ float Duration;
+    /* 0x04 */ float EndTime;
+    /* 0x08 */ bool Enabled;
+    /* 0x0C */ bool Initialized;
+    /* 0x10 */ int SubEmitterId;
 };
 
 // An emitter whose particles are computed in one go. The PS2 bools are 4 bytes, so m_initialized takes up
@@ -47,7 +59,9 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* frame);
     virtual void readFromReplayFrame(cBxReplayFrame* frame);
 
-    /* 0x000 */ char Unknown000[0x170];
+    /* 0x000 */ float Duration;
+    /* 0x004 */ char Unknown004[0x1C];
+    /* 0x020 */ tParticleEmitter m_emitter;
     /* 0x170 */ bool m_initialized;
     /* 0x174 */ bool m_enabled;
     /* 0x178 */ int m_numSubEmitters;
