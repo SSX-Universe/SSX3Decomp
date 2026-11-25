@@ -13,6 +13,7 @@ extern eBELocationID D_005305F0[];
 class cBEMissionInterface {
 public:
     int getNumberSessionsOnTrack(eBELocationID location) const;
+    bool isSessionPoint(int index, eBELocationID location) const;
     int getMissionIdx(unsigned int missionID) const;
     int getNumberMissionsOnTrack(eBELocationID location) const;
     unsigned int getMissionID(int mission) const;

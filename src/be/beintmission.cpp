@@ -146,6 +146,17 @@ int cBEMissionInterface::getNumberSessionsOnTrack(eBELocationID location) const
 #endif
 
 INCLUDE_ASM("be/beintmission", isSessionPoint__C19cBEMissionInterfacei13eBELocationID);
+#ifdef SKIP_ASM
+bool cBEMissionInterface::isSessionPoint(int index, eBELocationID location) const
+{
+    for (int i = 0; i < 22; i++) {
+        if (cBELibrary::pictureDB[i].iLocationID == location && cBELibrary::pictureDB[i].numSessionPoints >= index) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getPictureDBRecord__C19cBEMissionInterface13eBELocationID);
 
