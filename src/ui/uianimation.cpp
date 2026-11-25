@@ -42,6 +42,23 @@ INCLUDE_ASM("ui/uianimation", func_00397440);
 INCLUDE_ASM("ui/uianimation", func_00397458);
 
 INCLUDE_ASM("ui/uianimation", start__12cUIAnimationUcUs);
+#ifdef SKIP_ASM
+// Mode 0 also sets the screen's start frame; mode 2 plays backwards from the last frame.
+void cUIAnimation::start(unsigned char mode, unsigned short FrameNum)
+{
+    mode &= 7;
+    if (mode == 0) {
+        mScreenStartFrame = FrameNum;
+    }
+    if (mode == 2) {
+        mFrameDirection = 1;
+        mFrameNum = mpAnimHeader->mNumFrames - 1;
+    } else {
+        mFrameDirection = 0;
+        mFrameNum = 0;
+    }
+}
+#endif
 
 INCLUDE_RODATA("ui/uianimation", D_00493D60);
 

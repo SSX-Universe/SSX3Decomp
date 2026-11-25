@@ -6,15 +6,28 @@
 // A UI keyframe animation. Only the members decompiled so far are declared.
 class cUIThing;
 
-// The vtable pointer follows 0x10 bytes of members.
+// An animation's header in the file. Only what decompiled code uses is declared.
+struct tUIAnimation {
+    /* 0x0 */ unsigned short mTag;
+    /* 0x2 */ unsigned short mNumFrames;
+};
+
+class cUIAnimationChannel;
+
+// The vtable pointer follows 0x10 bytes of members. Names from the PSP build.
 class cUIAnimation {
 public:
     virtual ~cUIAnimation();
-    void start(unsigned char status, unsigned short frame);
+    void start(unsigned char mode, unsigned short FrameNum);
     void updateThing(cUIThing* pThing, unsigned char playback, unsigned short FrameNum);
     void updateFrame(unsigned char playback);
 
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ tUIAnimation* mpAnimHeader;
+    /* 0x04 */ cUIAnimationChannel* mpAnimChannels;
+    /* 0x08 */ short mLastFrameEval;
+    /* 0x0A */ short mFrameNum;
+    /* 0x0C */ unsigned short mScreenStartFrame;
+    /* 0x0E */ char mFrameDirection;
     // vtable pointer at 0x10
 };
 

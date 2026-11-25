@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,140 | 7.55% |
+| Matching | 1,144 | 7.58% |
 | Partial | 34 | 0.23% |
-| Not started | 13,918 | 92.22% |
+| Not started | 13,914 | 92.19% |
 | **Total** | **15,092** | |
 
-Code matched: 71,648 of 3,321,060 bytes (2.16%).
+Code matched: 71,912 of 3,321,060 bytes (2.17%).
 
 ## Per-file summary
 
@@ -67,6 +67,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `main/game` | 4 | 0 | 33 | 37 |
 | `render/screentint` | 4 | 0 | 1 | 5 |
+| `ui/uianimation` | 4 | 0 | 8 | 12 |
 | `world/streamman` | 4 | 0 | 7 | 11 |
 | `world/world` | 4 | 0 | 15 | 19 |
 | `ai/airpredictor` | 3 | 0 | 3 | 6 |
@@ -80,7 +81,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `scripter/bxscriptengine` | 3 | 0 | 37 | 40 |
 | `sound/icepick/worldtriggermanager` | 3 | 0 | 35 | 38 |
-| `ui/uianimation` | 3 | 0 | 9 | 12 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
 | `visualfx/aivisualeffectsman` | 3 | 0 | 2 | 5 |
 | `visualfx/cutscenetransitionman` | 3 | 0 | 5 | 8 |
@@ -473,6 +473,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bigfile` | 1 | 0 | 4 | 5 |
 | `camera/camera` | 1 | 0 | 22 | 23 |
 | `camera/cameraalgolist` | 1 | 0 | 0 | 1 |
+| `camera/cameraalgorithms` | 1 | 0 | 2 | 3 |
+| `camera/race/fromfrontchasealgo` | 1 | 0 | 1 | 2 |
 | `dirtysock/tags` | 1 | 0 | 39 | 40 |
 | `fe/feasyncfile` | 1 | 0 | 13 | 14 |
 | `fe/felocale` | 1 | 0 | 7 | 8 |
@@ -495,6 +497,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
 | `scripter/scriptdbobject` | 1 | 0 | 14 | 15 |
+| `scripter/scriptentitycam` | 1 | 0 | 2 | 3 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
 | `ui/uipair` | 1 | 0 | 0 | 1 |
 | `ui/uiscreen` | 1 | 0 | 31 | 32 |
@@ -5588,7 +5591,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/cameraalgorithms`
 
-0 matching, 0 partial, 3 not started (3 total)
+1 matching, 0 partial, 2 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cManualCameraAlgorithm::cManualCameraAlgorithm(void)` | Matching | 93.12% | 64 |
 
 ### `camera/cameracontroller`
 
@@ -5596,7 +5603,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/fromfrontchasealgo`
 
-0 matching, 0 partial, 2 not started (2 total)
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cDEFAULT_3ChaseAlgorithm::cDEFAULT_3ChaseAlgorithm(void)` | Matching | 93.12% | 64 |
 
 ### `camera/race/racealgorithms`
 
@@ -6732,7 +6743,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptentitycam`
 
-0 matching, 0 partial, 3 not started (3 total)
+1 matching, 0 partial, 2 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScriptEntityCamera::cScriptEntityCamera(void)` | Matching | 99.38% | 64 |
 
 ### `scripter/scriptobj`
 
@@ -6981,12 +6996,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uianimation`
 
-3 matching, 0 partial, 9 not started (12 total)
+4 matching, 0 partial, 8 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIAnimationBank::setData(char *)` | Matching | 100.00% | 8 |
 | `cUIAnimationChannel::setAnimChanData(tUIAnimChannel *)` | Matching | 100.00% | 8 |
+| `cUIAnimation::start(unsigned char, unsigned short)` | Matching | 94.44% | 72 |
 | `cUIAnimationChannel::getAnimChanType(void) const` | Matching | 87.50% | 32 |
 
 ### `ui/uidef`

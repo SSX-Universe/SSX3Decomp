@@ -40,4 +40,15 @@ public:
     /* 0x8 */ cScriptPlayerEntity* mpEntity;
 };
 
+class cScriptObjCameraManager;
+
+// A scripted camera entity. Size 0x14.
+class cScriptEntityCamera : public cScriptEntity {
+public:
+    cScriptEntityCamera();
+
+    /* 0x0C */ int mSubType;
+    /* 0x10 */ cScriptObjCameraManager* mpCamManager;
+};
+
 #endif /* SCRIPTER_SCRIPTENTITY_H */
