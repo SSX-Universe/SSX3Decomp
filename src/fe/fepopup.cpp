@@ -2,6 +2,7 @@
 #include "ui/uithing.h"
 #include "ui/uitext.h"
 #include "fe/fepopup.h"
+#include "bx/hashname.h"
 
 INCLUDE_ASM("fe/fepopup", func_001C5780);
 
@@ -314,5 +315,18 @@ unsigned int cUIStateBuyPopup::onWidgetMenu(cUIMenu* menu, unsigned int item, un
 #endif
 
 INCLUDE_ASM("fe/fepopup", onWidgetEvent__16cUIStateBuyPopupP8cUIThingUi);
+#ifdef SKIP_ASM
+// Event 5 records whether the chosen widget is the "yes" button.
+void cUIStateBuyPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget && event == 5) {
+        if (widget->getHashName() == GetHashValue32("yes")) {
+            mAccept = true;
+        } else {
+            mAccept = false;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", cUIStateBuyPopup_initBuyTrick);
