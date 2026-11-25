@@ -128,6 +128,7 @@ public:
     int addHUDfx(eHUDFXID id, int value, float decay, int data);
     void resetCurTrick();
     float evAutoResetSurface();
+    float evDangerLevelChange(int level);
     void resetComboChain();
     void cancelComboChainReset();
     void delayComboChainReset(float delay);
