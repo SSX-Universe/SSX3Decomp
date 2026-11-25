@@ -6,13 +6,18 @@
 namespace luno {
 
 // A Luno script table. Only what decompiled code uses is declared.
-class cLunoTableData;
+// A table's shared, reference-counted storage. Only what decompiled code uses is declared.
+class cLunoTableData {
+public:
+    ~cLunoTableData();
+};
 
 class cLunoTable {
 public:
     cLunoTable(int size);
     ~cLunoTable();
     void constructTable(int size);
+    void destroyTable();
 
     /* 0x0 */ cLunoTableData* Data;
 };

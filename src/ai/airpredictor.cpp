@@ -2,10 +2,17 @@
 #include "ai/airpredictor.h"
 
 INCLUDE_ASM("ai/airpredictor", __13cAirPredictor);
+#ifdef SKIP_ASM
+cAirPredictor::cAirPredictor()
+{
+    GuessLandPatchRID.m_ID = 0xFFFFFFFF;
+    reset();
+}
+#endif
 
 INCLUDE_ASM("ai/airpredictor", func_00113170);
 
-INCLUDE_ASM("ai/airpredictor", cAirPredictor_reset);
+INCLUDE_ASM("ai/airpredictor", reset__13cAirPredictor);
 
 INCLUDE_ASM("ai/airpredictor", func_00113200);
 

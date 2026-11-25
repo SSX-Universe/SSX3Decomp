@@ -17,6 +17,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 | 4 | `func_002D4008` | 0x002D4008 | `func_002CBE20` (util/menu) | `qsort` comparator for `cMenu::sortItems`; it probably calls the function stored in #28. Sits at the end of util/menu, so it may be a file-static function. |
 | 6 | `func_00266BA8` | 0x00266BA8 | `input__8cMenuSys` (util/menu) | Called from `cMenuSys::input`. Not looked at yet. |
 | 8 | `func_0030B458` | 0x0030B458 | wscript/wscriptman | Probably `cWScriptMan::findMission(unsigned int)`: tries `findMission` on three `cProcessList`s at +0x2B8, +0x2B4 and +0x2BC. These offsets differ from the PSP layout (`IdleList`/`ActiveList`/`AddList` at +0x33C..+0x344), so the PS2 `cWScriptMan` layout has to be worked out first. |
+| 37 | `func_0027D050`..`func_0027D578` | 0x0027D050 | scripter/scriptdbobject | The other 12 `cScriptDatabaseObject` methods. In PS2 order they line up with the PSP's ctor, dtor, AddObject, RemoveObject, RemoveObjectAll, ... GetPlayerIDByEntity, GetObject, MarkEntityAsReserved/Unreserved, GetAvailableEntities, AddEntity, RemoveEntity, but the PS2 build has fewer functions between them, so match each by its body before naming it. |
 
 ## Data
 

@@ -3,13 +3,18 @@
 
 #include "common.h"
 #include "vector.h"
+#include "wscript/wscriptman.h"
 
 // Predicts a rider's flight and landing. Size 0xB0. Only the members used by decompiled code are declared.
 class cAirPredictor {
 public:
+    cAirPredictor();
+    void reset();
     void initLaunch(const t4Vector& launchPos, const t4Vector& launchVel);
 
-    /* 0x00 */ char Unknown00[0x50];
+    /* 0x00 */ char Unknown00[0x30];
+    /* 0x30 */ tResourceID GuessLandPatchRID;
+    /* 0x34 */ char Unknown34[0x1C];
     /* 0x50 */ t4Vector CurSimPos;
     /* 0x60 */ t4Vector CurSimVel;
     /* 0x70 */ t4Vector PrevTickPos;

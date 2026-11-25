@@ -13,6 +13,7 @@ class cScriptPlayerMain {
 public:
     void Pause();
     void Resume();
+    int GetID() { return mID; }
 
     /* 0x00 */ int mID;
     /* 0x04 */ const char* mpData;

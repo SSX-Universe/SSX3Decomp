@@ -11,7 +11,7 @@ INCLUDE_ASM("sound/bankmanager", func_0028B320);
 
 INCLUDE_ASM("sound/bankmanager", func_0028B528);
 
-INCLUDE_ASM("sound/bankmanager", cBankInstance_AllocMem);
+INCLUDE_ASM("sound/bankmanager", AllocMem__13cBankInstanceiii);
 
 INCLUDE_ASM("sound/bankmanager", func_0028B650);
 
@@ -44,6 +44,12 @@ INCLUDE_ASM("sound/bankmanager", func_0028BCE8);
 INCLUDE_ASM("sound/bankmanager", func_0028BD10);
 
 INCLUDE_ASM("sound/bankmanager", BANK_AllocMem__12cBankManageriiii);
+#ifdef SKIP_ASM
+void cBankManager::BANK_AllocMem(int Bank, int mainMemSize, int soundMemSize, int memflags)
+{
+    mBank[Bank].AllocMem(mainMemSize, soundMemSize, memflags);
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", func_0028BDE0);
 

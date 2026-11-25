@@ -506,7 +506,6 @@ segments:
       - [0x176d10, cpp, scripter/ssxscriptengine]
       - [0x17cfd0, asm]
       - [0x17e050, cpp, scripter/scriptdbobject]
-      - [0x17e0c0, asm]
       - [0x17e5e8, cpp, scripter/scriptobjcam]
       - [0x180968, cpp, scripter/scriptobjrider]
       - [0x181458, asm]

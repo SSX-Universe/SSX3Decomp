@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,061 | 7.03% |
+| Matching | 1,068 | 7.08% |
 | Partial | 34 | 0.23% |
-| Not started | 13,997 | 92.74% |
+| Not started | 13,990 | 92.70% |
 | **Total** | **15,092** | |
 
-Code matched: 67,064 of 3,320,780 bytes (2.02%).
+Code matched: 67,424 of 3,320,804 bytes (2.03%).
 
 ## Per-file summary
 
@@ -40,12 +40,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fememcard` | 8 | 1 | 57 | 66 |
 | `scripter/ssxscriptengine` | 9 | 0 | 131 | 140 |
 | `main/gamestate` | 8 | 0 | 0 | 8 |
+| `ui/uidef` | 8 | 0 | 6 | 14 |
 | `ui/uitext` | 8 | 0 | 7 | 15 |
 | `world/chunkresolve` | 8 | 0 | 17 | 25 |
 | `ai/ai` | 7 | 0 | 53 | 60 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
 | `fe/fepopup` | 5 | 2 | 75 | 82 |
-| `ui/uidef` | 7 | 0 | 7 | 14 |
+| `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `ui/uithing` | 6 | 1 | 11 | 18 |
 | `animation/animsequencer` | 6 | 0 | 32 | 38 |
 | `path/pathsys` | 6 | 0 | 25 | 31 |
@@ -56,7 +57,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerman` | 5 | 0 | 12 | 17 |
 | `main/sectionman` | 5 | 0 | 26 | 31 |
 | `replay/replay` | 4 | 1 | 50 | 55 |
-| `scripter/scriptentity` | 5 | 0 | 2 | 7 |
 | `hashvalue` | 4 | 0 | 2 | 6 |
 | `main/gamerender` | 3 | 1 | 90 | 94 |
 | `md5` | 4 | 0 | 0 | 4 |
@@ -70,8 +70,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `object/splinemodifier` | 3 | 0 | 26 | 29 |
 | `scripter/scriptobj` | 3 | 0 | 5 | 8 |
+| `sound/bankmanager` | 3 | 0 | 26 | 29 |
 | `sound/icepick/worldtriggermanager` | 3 | 0 | 35 | 38 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
+| `ai/airpredictor` | 2 | 0 | 4 | 6 |
 | `ai/computer` | 2 | 0 | 73 | 75 |
 | `be/belibrary` | 2 | 0 | 12 | 14 |
 | `bx/dlmall` | 2 | 0 | 29 | 31 |
@@ -79,6 +81,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatetitle` | 2 | 0 | 5 | 7 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
 | `inseq/inseq` | 2 | 0 | 109 | 111 |
+| `luno/lunotable` | 2 | 0 | 23 | 25 |
 | `main/game` | 2 | 0 | 35 | 37 |
 | `main/gamemode` | 2 | 0 | 8 | 10 |
 | `main/ssxapp` | 2 | 0 | 15 | 17 |
@@ -86,7 +89,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/particle` | 2 | 0 | 44 | 46 |
 | `scripter/scriptobjcam` | 2 | 0 | 8 | 10 |
 | `scripter/scsndmgr` | 2 | 0 | 6 | 8 |
-| `sound/bankmanager` | 2 | 0 | 27 | 29 |
 | `sound/ssxAudio` | 2 | 0 | 81 | 83 |
 | `ui/uianimation` | 2 | 0 | 8 | 10 |
 | `ui/uiengine` | 2 | 0 | 13 | 15 |
@@ -446,7 +448,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0042E308` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0042E318` | 1 | 0 | 0 | 1 |
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
-| `ai/airpredictor` | 1 | 0 | 5 | 6 |
 | `ai/rideranim` | 1 | 0 | 33 | 34 |
 | `ai/riderhandler` | 1 | 0 | 3 | 4 |
 | `animation/animdatabase` | 1 | 0 | 9 | 10 |
@@ -465,7 +466,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharequip` | 1 | 0 | 46 | 47 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `intersect/riderspheretree` | 0 | 1 | 8 | 9 |
-| `luno/lunotable` | 1 | 0 | 24 | 25 |
 | `luno/lunovm` | 1 | 0 | 5 | 6 |
 | `main/occlude` | 1 | 0 | 3 | 4 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
@@ -479,6 +479,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
 | `render/ps2lightman` | 1 | 0 | 2 | 3 |
 | `scripter/bxscriptengine` | 1 | 0 | 39 | 40 |
+| `scripter/scriptdbobject` | 1 | 0 | 14 | 15 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
 | `ui/uipair` | 1 | 0 | 0 | 1 |
 | `visualfx/aivisualeffectsman` | 1 | 0 | 4 | 5 |
@@ -799,10 +800,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `17CFD0`
 
 0 matching, 0 partial, 36 not started (36 total)
-
-### `17E0C0`
-
-0 matching, 0 partial, 14 not started (14 total)
 
 ### `181458`
 
@@ -5116,11 +5113,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/airpredictor`
 
-1 matching, 0 partial, 5 not started (6 total)
+2 matching, 0 partial, 4 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAirPredictor::initLaunch(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 48 |
+| `cAirPredictor::cAirPredictor(void)` | Matching | 92.86% | 56 |
 
 ### `ai/aistate`
 
@@ -5939,10 +5937,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `luno/lunotable`
 
-1 matching, 0 partial, 24 not started (25 total)
+2 matching, 0 partial, 23 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `luno::cLunoTable::destroyTable` | Matching | 100.00% | 56 |
 | `luno::cLunoTable::cLunoTable(int)` | Matching | 91.67% | 48 |
 
 ### `luno/lunovm`
@@ -6581,18 +6580,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptdbobject`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 14 not started (15 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScriptDatabaseObject::GetDatabaseObject` | Matching | 99.50% | 8 |
 
 ### `scripter/scriptentity`
 
-5 matching, 0 partial, 2 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptEntity::DetachEntity` | Matching | 100.00% | 40 |
+| `cScriptEntity::OnInSeqLock(cScriptPlayerEntity *, int)` | Matching | 100.00% | 72 |
 | `cScriptEntity::PauseEntityScript` | Matching | 100.00% | 40 |
 | `cScriptEntity::ResumeEntityScript` | Matching | 100.00% | 40 |
 | `cScriptEntity::cScriptEntity(void)` | Matching | 98.75% | 32 |
+| `cScriptEntity::OnInSeqRelease(cScriptPlayerEntity *, int)` | Matching | 92.86% | 56 |
 | `cScriptEntity::IsPlaying` | Matching | 75.00% | 16 |
 
 ### `scripter/scriptentitycam`
@@ -6681,12 +6686,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/bankmanager`
 
-2 matching, 0 partial, 27 not started (29 total)
+3 matching, 0 partial, 26 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBankManager::BANK_Attach(int, char *, int)` | Matching | 100.00% | 48 |
 | `cBankManager::ASYNCSYS_OnAsyncMainMemAlloc(int, int, int)` | Matching | 100.00% | 48 |
+| `cBankManager::BANK_AllocMem(int, int, int, int)` | Matching | 92.86% | 56 |
 
 ### `sound/bankmonitor`
 
@@ -6830,13 +6836,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uidef`
 
-7 matching, 0 partial, 7 not started (14 total)
+8 matching, 0 partial, 6 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cListNode::traverseFlat(cListOperator *)` | Matching | 100.00% | 48 |
 | `cListNode::traverseRecurse(cListOperator *)` | Matching | 100.00% | 48 |
 | `cList::clear` | Matching | 100.00% | 24 |
+| `cList::size` | Matching | 92.86% | 56 |
 | `cListNode::isSentinel` | Matching | 90.00% | 40 |
 | `cList::addToFront(cListNode *)` | Matching | 87.50% | 32 |
 | `cList::addToEnd(cListNode *)` | Matching | 87.50% | 32 |

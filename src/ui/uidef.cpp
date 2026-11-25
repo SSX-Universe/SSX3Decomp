@@ -87,4 +87,14 @@ void cList::clear()
 INCLUDE_ASM("ui/uidef", destroyList__5cList);
 
 INCLUDE_ASM("ui/uidef", size__5cList);
+#ifdef SKIP_ASM
+int cList::size()
+{
+    int count = 0;
+    for (cListNode* node = mStart.next(); node->next() != node; node = node->next()) {
+        count++;
+    }
+    return count;
+}
+#endif
 

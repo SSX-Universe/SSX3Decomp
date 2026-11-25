@@ -20,6 +20,8 @@ public:
 
     /* 0x0 */ char Unknown0[0x8];
     /* 0x8 */ cScriptPlayerMain* mpOwner;
+
+    cScriptPlayerMain* GetOwner() { return mpOwner; }
 };
 
 // A scripted object in the world that a script player can drive. Size 0xC.
@@ -29,6 +31,8 @@ public:
     bool IsPlaying();
     void DetachEntity();
     void PauseEntityScript();
+    void OnInSeqLock(cScriptPlayerEntity* pEntity, int type);
+    void OnInSeqRelease(cScriptPlayerEntity* pEntity, int type);
     void ResumeEntityScript();
 
     /* 0x0 */ // vtable pointer

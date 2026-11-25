@@ -1,4 +1,5 @@
 #include "common.h"
+#include "scripter/scriptdbobject.h"
 #include "scripter/scriptentity.h"
 
 INCLUDE_ASM("scripter/scriptentity", __13cScriptEntity);
@@ -31,8 +32,23 @@ void cScriptEntity::DetachEntity()
 #endif
 
 INCLUDE_ASM("scripter/scriptentity", OnInSeqLock__13cScriptEntityP19cScriptPlayerEntityi);
+#ifdef SKIP_ASM
+// An in-game sequence takes this entity: bind it and mark it used by the sequence's player.
+void cScriptEntity::OnInSeqLock(cScriptPlayerEntity* pEntity, int type)
+{
+    mpEntity = pEntity;
+    cScriptDatabaseObject::GetDatabaseObject()->MarkEntityAsUsed(this, pEntity->GetOwner()->GetID());
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptentity", OnInSeqRelease__13cScriptEntityP19cScriptPlayerEntityi);
+#ifdef SKIP_ASM
+void cScriptEntity::OnInSeqRelease(cScriptPlayerEntity* pEntity, int type)
+{
+    cScriptDatabaseObject::GetDatabaseObject()->MarkEntityAsFree(this);
+    mpEntity = 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptentity", PauseEntityScript__13cScriptEntity);
 #ifdef SKIP_ASM

@@ -23,6 +23,13 @@ INCLUDE_ASM("luno/lunotable", _$_Q24luno10cLunoTable);
 INCLUDE_ASM("luno/lunotable", constructTable__Q24luno10cLunoTablei);
 
 INCLUDE_ASM("luno/lunotable", destroyTable__Q24luno10cLunoTable);
+#ifdef SKIP_ASM
+void luno::cLunoTable::destroyTable()
+{
+    delete Data;
+    Data = 0;
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", func_00224F68);
 

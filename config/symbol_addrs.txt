@@ -1192,6 +1192,10 @@ startPlay__12cMoviePlayer = 0x002536C8; //type:func
 
 populateFromData__14cAdfDataSourcePv = 0x00311290; //type:func
 
+GetDatabaseObject__21cScriptDatabaseObject = 0x0027D2E8; //type:func
+MarkEntityAsUsed__21cScriptDatabaseObjectP13cScriptEntityi = 0x0027D400; //type:func
+MarkEntityAsFree__21cScriptDatabaseObjectP13cScriptEntity = 0x0027D4A0; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1226,7 +1230,7 @@ initComputerRiders__3cAI = 0x00129E20; //type:func
 initComputerActors__3cAI = 0x00129FF8; //type:func
 cAI_forceAIState = 0x00113B48; //type:func
 initMissionRiders__3cAI = 0x00129C00; //type:func
-cAirPredictor_reset = 0x00113198; //type:func
+reset__13cAirPredictor = 0x00113198; //type:func
 initLaunch__13cAirPredictorRC8t4VectorT1 = 0x00113618; //type:func
 cBE_getBE = 0x0014DC80; //type:func
 getInterface__3cBE13eBE_Interface = 0x0014DD58; //type:func
@@ -1799,7 +1803,7 @@ __12cSndPlayOpts14eSOUNDDEF_MODE = 0x002A9350; //type:func
 cBankMonitor_cBankMonitor = 0x002ACD08; //type:func
 cBankMonitor_BANKMONITOR_Create = 0x002ACFE0; //type:func
 cAsyncSys_ASYNCSYS_Init = 0x0028A1E8; //type:func
-cBankInstance_AllocMem = 0x0028B588; //type:func
+AllocMem__13cBankInstanceiii = 0x0028B588; //type:func
 OnAsyncMainMemAlloc__13cBankInstanceii = 0x0028B8D8; //type:func
 cBankManager_cBankManager = 0x0028B9B8; //type:func
 cBankSys_cBankSys = 0x0028FD00; //type:func
