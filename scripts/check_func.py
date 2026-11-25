@@ -3,6 +3,8 @@
 
 Usage (from the repo root, venv active, after `python3 configure.py -c -o`):
     python3 scripts/check_func.py <unit> <mangled symbol> [--quiet]
+    python3 scripts/check_func.py --unit <unit>     every decompiled function of the unit, one line each
+                                                    (use it after a shared-header edit to catch regressions)
 
 <unit> is the objdiff unit name, i.e. the src path without `.cpp` (e.g. `main/gamemode`).
 <mangled symbol> is the name used in INCLUDE_ASM (e.g. `getMode__C12cGameModeMan`).
@@ -26,9 +28,13 @@ OBJDIFF = os.path.join(ROOT, "tools", "objdiff", "objdiff-cli")
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     quiet = "--quiet" in sys.argv
-    if len(args) != 2:
+    whole_unit = "--unit" in sys.argv
+    if whole_unit and len(args) == 1:
+        unit_name, symbol = args[0], None
+    elif len(args) == 2 and not whole_unit:
+        unit_name, symbol = args
+    else:
         sys.exit(__doc__)
-    unit_name, symbol = args
     os.chdir(ROOT)
 
     units = {u["name"]: u for u in json.load(open("objdiff.json"))["units"]}
@@ -47,13 +53,16 @@ def main():
 
     with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as fh:
         out = fh.name
-    res = subprocess.run([OBJDIFF, "diff", "-p", ".", "-u", unit_name, "-o", out, "--format", "json", symbol],
-                         capture_output=True, text=True)
+    cmd = [OBJDIFF, "diff", "-p", ".", "-u", unit_name, "-o", out, "--format", "json"]
+    res = subprocess.run(cmd + ([symbol] if symbol else []), capture_output=True, text=True)
     if res.returncode != 0:
         print(res.stdout, res.stderr)
         sys.exit("objdiff failed")
     data = json.load(open(out))
     os.unlink(out)
+
+    if symbol is None:
+        sys.exit(check_unit(data))
 
     def find(side):
         for s in data[side]["symbols"]:
@@ -83,6 +92,24 @@ def main():
         mark = "!!" if ka or kb else "  "
         print(f"{mark} {i * 4:4X}  {a:<42} | {b}")
     sys.exit(1)
+
+
+def check_unit(data):
+    """Prints every function the C++ defines that also exists in the retail object. Returns the exit status."""
+    right = {s["name"]: s for s in data["right"]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION"}
+    total = matched_count = 0
+    for left in data["left"]["symbols"]:
+        if left.get("kind") != "SYMBOL_FUNCTION" or left["name"] not in right:
+            continue
+        r = right[left["name"]]
+        if not r.get("instructions"):
+            continue
+        total += 1
+        matched, pct, _ = match_rules.compare(left, r)
+        matched_count += matched
+        print(f"{'MATCH ' if matched else f'{pct:5.1f}%'}  {left['name']}")
+    print(f"{matched_count} of {total} decompiled functions match")
+    return 0 if matched_count == total else 1
 
 
 if __name__ == "__main__":
