@@ -1279,6 +1279,8 @@ __16tParticleEmitter = 0x002F7A68; //type:func
 FILESYS_delbigsync = 0x003DEDC0; //type:func
 vprintf__9cBXStringPCcPc = 0x003191C0; //type:func
 
+_$_25cBaseClass_DynamicEmitter = 0x00370C08; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
