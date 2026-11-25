@@ -1,5 +1,7 @@
 #include "common.h"
 #include "be/beintoption.h"
+#include "bx/hashname.h"
+#include <stdio.h>
 
 INCLUDE_ASM("be/beintoption", cBEOptionInterface_getThis);
 
@@ -27,7 +29,17 @@ INCLUDE_ASM("be/beintoption", defaultHUD__18cBEOptionInterface);
 
 INCLUDE_ASM("be/beintoption", defaultCtrl__18cBEOptionInterface);
 
-INCLUDE_ASM("be/beintoption", cBEOptionInterface_getDefaultQuickKeyMessageHashValue);
+INCLUDE_ASM("be/beintoption", getDefaultQuickKeyMessageHashValue__18cBEOptionInterfacei);
+#ifdef SKIP_ASM
+// Returns the hash of the text key of a quick message's default text ("kT_206QuickMessage<n>").
+unsigned int cBEOptionInterface::getDefaultQuickKeyMessageHashValue(int message)
+{
+    char key[24];
+
+    sprintf(key, "kT_206QuickMessage%d", message);
+    return GetHashValue32(key);
+}
+#endif
 
 INCLUDE_ASM("be/beintoption", func_0014F6A8);
 

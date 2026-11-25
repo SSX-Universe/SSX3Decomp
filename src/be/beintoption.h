@@ -12,6 +12,7 @@ public:
     void defaultHUD();
     void defaultGame();
     void defaultSound();
+    unsigned int getDefaultQuickKeyMessageHashValue(int message);
 };
 
 #endif /* BE_BEINTOPTION_H */
