@@ -4,6 +4,8 @@
 #include "common.h"
 #include "ui/uistatestack.h"
 
+class cUIEngine;
+
 // Localised string lookup used by the UI. Size 0x8, vtable pointer at 0x4. The virtual order is from the
 // PSP build's declarations and the July 17 prototype's vtable (slot 2 = setDisplayMode); PS2 code
 // confirms slot 4 (getStringByHash).
@@ -43,6 +45,7 @@ public:
     /* 0x00 */ char Unknown00[0xC];
     /* 0x0C */ cTextureElement* mpElements;
     /* 0x10 */ int mNumElements;
+    /* 0x14 */ cUIEngine* mpEngine;
 };
 
 // The UI engine. Size 0x70. Only the members used by decompiled code are declared.
@@ -50,7 +53,8 @@ class cUIEngine {
 public:
     /* 0x00 */ char Unknown00[0x18];
     /* 0x18 */ cUIStateStack mStateStack;
-    /* 0x50 */ char Unknown50[0x20];
+    /* 0x50 */ char Unknown50[0x8]; // cUIAnimationBank mAnimBank
+    /* 0x58 */ cUITextureBank mTextureBank;
 };
 
 #endif /* UI_UIENGINE_H */

@@ -9,6 +9,7 @@ class cUIPair;
 class cUIMenu;
 class cUIScreen;
 class cUIThing;
+class cUIEngine;
 
 class cUIState {
 public:
@@ -27,6 +28,9 @@ public:
     void onPreRender2D();
     void onWidgetCreate(cUIThing *);
     void onWidgetEvent(cUIThing *, unsigned int);
+
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ cUIEngine* mpEngine;
 };
 
 #endif /* UI_UISTATE_H */
