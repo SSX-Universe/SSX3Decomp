@@ -1,6 +1,6 @@
 #include "common.h"
 #include "ui/uistate.h"
-#include "string.h"
+#include <string.h>
 #include "fe/fefullkeyboard.h"
 #include "ui/uiengine.h"
 #include "ui/uitext.h"

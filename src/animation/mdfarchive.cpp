@@ -3,7 +3,7 @@
 #include "bx/memman.h"
 #include "refpack.h"
 #include "realmem.h"
-#include "stdio.h"
+#include <stdio.h>
 
 INCLUDE_ASM("animation/mdfarchive", func_00314AC0);
 

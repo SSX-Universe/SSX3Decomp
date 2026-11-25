@@ -12,8 +12,13 @@ below are for choosing names that aren't known yet, so that guesses look like th
   map (see `src/readme.md`); keep their spelling, including odd cases such as `sound/ssxAudio.cpp`.
 - A header with the same name holds the classes of that file: `src/util/menu.h`. Include guards are
   `DIR_FILE_H` (`UTIL_MENU_H`).
-- Include project headers by path from `src` (`#include "util/menu.h"`). C library headers use angle
-  brackets (`#include <string.h>`); stand-ins for those are in `include/`.
+- Include project headers by path from `src` (`#include "util/menu.h"`). The standard C headers use angle
+  brackets (`#include <string.h>`, `<stdio.h>`, `<stdarg.h>`); stand-ins for those are in `include/`.
+- EA's own C libraries (`MEM_`, `FILESYS_`, `ASYNCFILE_`, `MUTEX_`, `unpack`...) are declared in quoted
+  stand-in headers in `include/` (`#include "realmem.h"`, `"filesys.h"`, `"asyncfile.h"`, `"refpack.h"`),
+  each wrapping its prototypes in one `extern "C"` block. Add missing prototypes there (from the PSP debug
+  info where it has them), never as a loose `extern "C"` in a game source or header. A unit that is entirely
+  C library code can become a `.c` file when it is split.
 
 ## Type names
 
@@ -76,6 +81,8 @@ Magic numbers that have a known meaning become named enumerators or are explaine
 - When you must name something yourself (a local variable, a parameter, a member the PSP build doesn't have),
   pick a plain descriptive name in the style above. For a member whose purpose is unknown, use its offset:
   `int Unknown94;` or `char Unknown04[0xA8];`, with a comment saying what is known.
+- A PS2-only function (one the PSP build doesn't have) keeps its `func_` name until something names it. In
+  particular, a wrapper doesn't take the PSP name of the function it calls.
 - Record unnamed functions and globals in [unnamed_symbols.md](unnamed_symbols.md).
 
 ## Code layout
@@ -102,10 +109,22 @@ tMIR cBoolMenuItem::input()
   line, and they are always used, even for one statement.
 - Use `0` for null pointers (pre-C++11; there's no `nullptr`) and `true`/`false` for `bool`.
 - Float literals have an `f` suffix (`0.0f`, `1.0f`).
+- String literals are byte-for-byte the retail string: `scripts/check_strings.py` and `check_func.py` compare
+  them, since objdiff doesn't. Write control characters as escapes (`"\n"`), never as a raw line break inside
+  the literal.
+- Use C++ casts in new code: `static_cast` between related classes (`static_cast<cUIThread*>(node->next())`),
+  `reinterpret_cast` for pointer/integer reinterpretation. Avoid C-style casts.
 - Keep the statement order needed for a match, but otherwise write the most natural form. Split long
   conditions over lines at `&&`/`||`.
 - Headers list members in offset order with offset comments (`/* 0x48 */ tMenuKeys Key;`) and mark where
-  the vtable pointer sits (`/* 0x10 */ // vtable pointer`). Put the size of the class in its comment.
+  the vtable pointer sits (`/* 0x10 */ // vtable pointer`). Put the size of the class in its comment. Where
+  the PS2 offset differs from the PSP one (PS2 `bool`s are 4 bytes), note the PSP offset: `// PSP 0x40`.
+- Declare virtual functions in the order of the retail vtable (`scripts/vtable_slots.py` lists it), and
+  declare the bases the PSP build gives a class, even when only one member is used.
+- A class derived from one with a virtual destructor declares its own destructor, even an empty one;
+  otherwise GCC emits an implicit destructor that shows up as a new partial.
+- A function that doesn't fully match keeps a one-line comment above it with its match percentage and a
+  pointer to its entry in [problematic_functions.md](problematic_functions.md).
 - Comments explain intent or something non-obvious (what Head and Tail mean, a constant's meaning, why
   the code does something odd). Don't narrate the code line by line, and don't leave decompiler leftovers
   (`param_1`, `uVar3`, `// WARNING`).

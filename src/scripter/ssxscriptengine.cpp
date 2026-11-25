@@ -6,7 +6,7 @@
 #include "visualfx/transitionman.h"
 #include "scripter/scriptobjgs.h"
 #include "realmem.h"
-#include "stdio.h"
+#include <stdio.h>
 #include "asyncfile.h"
 #include "inseq/scriptplayermain.h"
 #include "main/sectionman.h"
