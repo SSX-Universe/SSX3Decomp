@@ -1,7 +1,7 @@
 #include "common.h"
 #include "be/be.h"
 
-INCLUDE_ASM("be/be", cBE_getBE);
+INCLUDE_ASM("be/be", getBE__3cBE);
 
 INCLUDE_ASM("be/be", func_0014DD48);
 
