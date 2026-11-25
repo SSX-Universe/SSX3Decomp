@@ -51,11 +51,18 @@ public:
 };
 
 // Video playback for scripted sequences (a base of cSSXScriptEngine at 0x500).
+class cMoviePlayer;
+
 class cVidEngine {
 public:
     void RenderVideo();
+    void UpdateVideo();
 
-    /* 0x00 */ char Unknown00[0x10];
+    // The PSP build packs the bools into one word each of 1 byte; the PS2 ones are 4 bytes.
+    /* 0x00 */ cMoviePlayer* mpPlayer;
+    /* 0x04 */ int mIsPlaying;
+    /* 0x08 */ int mFrameUpdated;
+    /* 0x0C */ int mNumPause;
 };
 
 struct tSSXScriptSetupInfo {
