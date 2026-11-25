@@ -6,6 +6,12 @@ INCLUDE_ASM("world/worldview", func_003A8F10);
 INCLUDE_ASM("world/worldview", __10cWorldView);
 
 INCLUDE_ASM("world/worldview", _$_10cWorldView);
+#ifdef SKIP_ASM
+cWorldView::~cWorldView()
+{
+    purge();
+}
+#endif
 
 INCLUDE_ASM("world/worldview", init__10cWorldViewP17tStreamDataHeaderP11cWorldCache);
 

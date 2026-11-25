@@ -51,6 +51,7 @@ public:
     void update();
     bool loadSection(unsigned int section, float priority);
     bool isSectionLoaded(unsigned int section);
+    ~cWorldView();
     void purge();
     bool isSectionUnLoaded(unsigned int section);
     unsigned int getNumSections();
