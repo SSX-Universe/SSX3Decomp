@@ -21,6 +21,7 @@ public:
     void Unload();
     void SharedUnload();
     void OnBeginAsyncLoad();
+    int OnAsyncMainMemSize();
 
     /* 0x00 */ int mBankStatus; // eBankStatus
     /* 0x04 */ int mBankHandle;
