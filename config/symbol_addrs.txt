@@ -1288,6 +1288,10 @@ setupLocationInfo__15cUITemplate_MAP = 0x00207430; //type:func
 
 render__8cFlagSet = 0x0034B9B0; //type:func
 
+stopPreview__12cPlaybackMan = 0x0026CD20; //type:func
+
+stopPerform__12cPlaybackMan = 0x0026CDD0; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
