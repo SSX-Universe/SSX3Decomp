@@ -53,8 +53,14 @@ int cGame::getCurrentState()
 INCLUDE_ASM("main/gamerender", func_00244280);
 
 INCLUDE_ASM("main/gamerender", getCurrentStateInstance__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getNash__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getWorld__5cGame);
 
@@ -63,6 +69,9 @@ INCLUDE_ASM("main/gamerender", getDebugFont__5cGame);
 INCLUDE_ASM("main/gamerender", getMenuSys__5cGame);
 
 INCLUDE_ASM("main/gamerender", getAI__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getUI__5cGame);
 
@@ -81,6 +90,9 @@ INCLUDE_ASM("main/gamerender", func_002442E8);
 INCLUDE_ASM("main/gamerender", getCutSceneTransitionman__5cGame);
 
 INCLUDE_ASM("main/gamerender", getFlagManager__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", func_00244300);
 
@@ -117,6 +129,9 @@ INCLUDE_ASM("main/gamerender", getControllerUnplugged__5cGame);
 INCLUDE_ASM("main/gamerender", getViewMan__5cGame);
 
 INCLUDE_ASM("main/gamerender", getGameView__5cGameUi);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getNumGameView__5cGame);
 
