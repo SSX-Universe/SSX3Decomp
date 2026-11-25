@@ -120,6 +120,12 @@ cCamera* cGame::getCurrentRenderView()
 #endif
 
 INCLUDE_ASM("main/gamerender", getCurrentRenderViewNum__5cGame);
+#ifdef SKIP_ASM
+unsigned int cGame::getCurrentRenderViewNum()
+{
+    return ViewMan->getCurrentViewNum();
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", func_002443C0);
 

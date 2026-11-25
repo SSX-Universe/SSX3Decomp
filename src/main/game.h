@@ -16,6 +16,7 @@ class cInstanceMan;
 class cGameViewMan {
 public:
     cCamera* getCurrentView() const { return PlayerCamera[m_uiCurrentView]; }
+    unsigned int getCurrentViewNum() const { return m_uiCurrentView; }
 
     /* 0x00 */ unsigned int m_uiNumPlayers;
     /* 0x04 */ cCamera* PlayerCamera[4];
@@ -64,6 +65,7 @@ public:
     cGame();
     virtual ~cGame();
     cCamera* getCurrentRenderView();
+    unsigned int getCurrentRenderViewNum();
     cCamera* getGameView(unsigned int view) { return ViewMan->PlayerCamera[view]; }
     bool isPreloadedStateReady();
     void setState(int state, int startupFlag, bool update);
