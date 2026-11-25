@@ -1,5 +1,6 @@
 #include "common.h"
 #include "string.h"
+#include "realmem.h"
 #include "sound/bankmanager.h"
 
 INCLUDE_ASM("sound/bankmanager", func_0028B248);
@@ -54,6 +55,17 @@ int cBankInstance::IsBankLoaded(char* pFilename)
 INCLUDE_ASM("sound/bankmanager", OnBeginAsyncLoad__13cBankInstance);
 
 INCLUDE_ASM("sound/bankmanager", OnAsyncMainMemAlloc__13cBankInstanceii);
+#ifdef SKIP_ASM
+// Gives an asynchronous load its main memory: allocates it unless the bank already has some.
+void* cBankInstance::OnAsyncMainMemAlloc(int size, int memflags)
+{
+    if (mAllocLocation == 0) {
+        mpMainMemData = (char*)MEM_alloc("DynamicSoundMem", size, memflags);
+        mMainMemDataSize = size;
+    }
+    return mpMainMemData;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", func_0028B928);
 
