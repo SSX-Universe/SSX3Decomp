@@ -270,3 +270,11 @@ state it stops at (0 if the stack runs out). Same behaviour. Retail loads the tw
 after the null test and returns through its own path. Tried: `break` on null (69%), the null test in the loop
 condition (69%), `if (state) {...} else break;` (31%), the PSP's `if (state) {...}` without a break (70.5%), and
 `return 0` / `return state` inside the loop (85%).
+
+## luno/lunotable: constructTable__Q24luno10cLunoTablei (93.21%)
+
+`Data = new cLunoTableData; Data->Entries = new cLunoTableEntry[size]; Data->Modulus = size - 1; Data->RefCount = 1;`
+with the inlined cLunoTableData, cLunoVar and cLunoTableEntry constructors. Same behaviour and instruction count.
+Retail stores `Data` before the inlined constructor's zero stores and keeps `&Data->Entries` in a saved register
+for the later store; this build keeps the new pointer itself and stores `Data` after the constructor. Tried: a
+pointer to `Data->Entries` (91.9%), an initialiser-list constructor (93.2%).

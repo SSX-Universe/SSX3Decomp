@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,375 | 9.11% |
-| Partial | 42 | 0.28% |
-| Not started | 13,675 | 90.61% |
+| Matching | 1,377 | 9.12% |
+| Partial | 43 | 0.28% |
+| Not started | 13,672 | 90.59% |
 | **Total** | **15,092** | |
 
-Code matched: 91,048 of 3,321,060 bytes (2.74%).
+Code matched: 91,520 of 3,321,060 bytes (2.76%).
 
 ## Per-file summary
 
@@ -31,8 +31,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputparse` | 38 | 6 | 1 | 45 |
 | `scripter/ssxscriptengine` | 40 | 1 | 99 | 140 |
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
+| `be/beintmission` | 18 | 1 | 33 | 52 |
 | `ai/ridermetrix` | 17 | 0 | 48 | 65 |
-| `be/beintmission` | 16 | 1 | 35 | 52 |
 | `be/beintplayer` | 14 | 2 | 40 | 56 |
 | `be/beintnewrace` | 14 | 1 | 15 | 30 |
 | `ui/uistate` | 14 | 0 | 5 | 19 |
@@ -74,6 +74,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feasyncfile` | 5 | 0 | 9 | 14 |
 | `fe/festatebigradio` | 5 | 0 | 29 | 34 |
 | `inseq/inseq` | 5 | 0 | 106 | 111 |
+| `luno/lunotable` | 4 | 1 | 20 | 25 |
 | `object/objnode` | 5 | 0 | 16 | 21 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `scripter/scriptdbobject` | 5 | 0 | 10 | 15 |
@@ -87,7 +88,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `camera/camera` | 4 | 0 | 19 | 23 |
 | `fe/debugfe` | 4 | 0 | 49 | 53 |
-| `luno/lunotable` | 4 | 0 | 21 | 25 |
 | `object/flagnode` | 4 | 0 | 23 | 27 |
 | `object/instancenode` | 4 | 0 | 33 | 37 |
 | `object/splinemodifier` | 4 | 0 | 25 | 29 |
@@ -5448,13 +5448,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintmission`
 
-16 matching, 1 partial, 35 not started (52 total)
+18 matching, 1 partial, 33 not started (52 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001547D8()` | Matching | 100.00% | 8 |
 | `func_001547E0()` | Matching | 100.00% | 8 |
 | `cBEMissionInterface::getNumberCompletedMissionsOnTrack(eBELocationID, eBEMedalID) const` | Matching | 99.71% | 136 |
+| `cBEMissionInterface::getNumberCompletedMissionsOnPeak(eBEPeakID) const` | Matching | 99.67% | 240 |
 | `cBEMissionInterface::isMissionCompleted(unsigned int) const` | Matching | 99.55% | 88 |
 | `cBEMissionInterface::getMissionName(unsigned int)` | Matching | 99.45% | 80 |
 | `cBEMissionInterface::getMissionNameID(unsigned int)` | Matching | 99.45% | 80 |
@@ -5462,6 +5463,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEMissionInterface::getMissionIDOnTrack(int, eBELocationID) const` | Matching | 99.44% | 72 |
 | `cBEMissionInterface::getNumberCompletedMissionsOnPeakByChar(int, eBECharacters, eBEPeakID) const` | Matching | 99.33% | 184 |
 | `cBEMissionInterface::getMissionIdx(unsigned int) const` | Matching | 99.29% | 56 |
+| `cBEMissionInterface::getPictureDBRecord(eBELocationID) const` | Matching | 98.28% | 232 |
 | `cBEMissionInterface::getNumberMissionsOnPeak(eBEPeakID) const` | Matching | 96.33% | 120 |
 | `cBEMissionInterface::isSessionPoint(int, eBELocationID) const` | Matching | 94.44% | 72 |
 | `cBEMissionInterface::getNumberMissionsOnTrack(eBELocationID) const` | Matching | 93.12% | 64 |
@@ -6236,13 +6238,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `luno/lunotable`
 
-4 matching, 0 partial, 21 not started (25 total)
+4 matching, 1 partial, 20 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `luno::cLunoTable::destroyTable` | Matching | 100.00% | 56 |
 | `luno::cLunoTable::~cLunoTable(void)` | Matching | 95.83% | 96 |
 | `luno::cLunoVar::~cLunoVar(void)` | Matching | 95.45% | 88 |
+| `luno::cLunoTable::constructTable(int)` | Partial | 93.21% | 224 |
 | `luno::cLunoTable::cLunoTable(int)` | Matching | 91.67% | 48 |
 
 ### `luno/lunovm`

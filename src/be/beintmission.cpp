@@ -180,6 +180,22 @@ int cBEMissionInterface::getNumberMissionsOnPeak(eBEPeakID peak) const
 #endif
 
 INCLUDE_ASM("be/beintmission", getNumberCompletedMissionsOnPeak__C19cBEMissionInterface9eBEPeakID);
+#ifdef SKIP_ASM
+// Completed missions at any location of the peak (the debug location is left out).
+int cBEMissionInterface::getNumberCompletedMissionsOnPeak(eBEPeakID peak) const
+{
+    int count = 0;
+    for (int i = 0; i < 88; i++) {
+        for (int location = 0; location < kLOCATION_DEBUG; location++) {
+            if (cBELibrary::missionInfo[i].iLocationID == location && cBELibrary::locationDB[location].segmentID == peak
+                && isMissionCompleted(cBELibrary::missionInfo[i].uiMissionID)) {
+                count++;
+            }
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getNumberCompletedMissionsOnPeakByChar__C19cBEMissionInterfacei13eBECharacters9eBEPeakID);
 #ifdef SKIP_ASM
@@ -252,6 +268,18 @@ bool cBEMissionInterface::isSessionPoint(int index, eBELocationID location) cons
 #endif
 
 INCLUDE_ASM("be/beintmission", getPictureDBRecord__C19cBEMissionInterface13eBELocationID);
+#ifdef SKIP_ASM
+// The location's map picture record, or the first record if the location has none.
+tBEPictureDB cBEMissionInterface::getPictureDBRecord(eBELocationID location) const
+{
+    for (int i = 0; i < 22; i++) {
+        if (cBELibrary::pictureDB[i].iLocationID == location) {
+            return cBELibrary::pictureDB[i];
+        }
+    }
+    return cBELibrary::pictureDB[0];
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", func_00154760);
 

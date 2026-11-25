@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "luno/lunotable.h"
 
 INCLUDE_ASM("luno/lunotable", func_00224C00);
@@ -30,6 +31,17 @@ luno::cLunoTable::~cLunoTable()
 #endif
 
 INCLUDE_ASM("luno/lunotable", constructTable__Q24luno10cLunoTablei);
+#ifdef SKIP_ASM
+// 93.21%: register allocation and the base of the Entries store differ. See docs/problematic_functions.md.
+// Allocates the table's data and its entry array; the hash modulus is size - 1.
+void luno::cLunoTable::constructTable(int size)
+{
+    Data = new ("LunoTable", 0xA0000000, 0) cLunoTableData;
+    Data->Entries = new ("TableData", 0xA0000000, 0) cLunoTableEntry[size];
+    Data->Modulus = size - 1;
+    Data->RefCount = 1;
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", destroyTable__Q24luno10cLunoTable);
 #ifdef SKIP_ASM
