@@ -2,6 +2,8 @@
 #define SOUND_BANKMANAGER_H
 
 #include "common.h"
+#include "sound/asyncsys.h"
+#include "sound/bankmonitor.h"
 
 extern "C" {
 int SNDbankremove(int handle);
@@ -27,16 +29,17 @@ public:
     /* 0x20 */ char mBankFilename[64];
 };
 
-// The sound banks. Only the members used by
-// decompiled code are declared.
-class cBankManager {
+// The sound banks. cAsyncSys at 0x0, cBankMonitor at 0x1D8, then its own members (one word further on
+// than the PSP build, from cBankMonitor's 4-byte bools). Only the members used by decompiled code are
+// declared.
+class cBankManager : public cAsyncSys, public cBankMonitor, virtual public cSoundSys {
 public:
     void BANK_Attach(int Bank, char* pMainMemData, int iMainMemSize);
     void* ASYNCSYS_OnAsyncMainMemAlloc(int userHandle, int size, int memflags);
     void BANK_AllocMem(int Bank, int mainMemSize, int soundMemSize, int memflags);
     void BANK_UnAttach(int Bank);
 
-    /* 0x000 */ char Unknown000[0xACC];
+    /* 0xAC8 */ int mMaxBanks;
     /* 0xACC */ cBankInstance* mBank;
 };
 

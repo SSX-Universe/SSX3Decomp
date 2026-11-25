@@ -2,6 +2,7 @@
 #define SOUND_SNDPLAYOPTS_H
 
 #include "common.h"
+#include "sound/soundsys.h"
 
 struct t4Vector;
 class cController;
@@ -40,8 +41,9 @@ struct cDelayOpts {
 };
 
 // A stack of play options: OPTS_Open pushes a level, the setters change the current level (mInst) and
-// OPTS_Close pops it. Same layout as the PSP build. Only the members used by decompiled code are declared.
-class cSndPlayOpts {
+// OPTS_Close pops it. Same layout as the PSP build: 0x88 bytes before its virtual cSoundSys base. Only the
+// members used by decompiled code are declared.
+class cSndPlayOpts : virtual public cSoundSys {
 public:
     SNDPLAYOPTS* OPTS_Current();
     const t4Vector* OPTS_GetPos();
@@ -90,7 +92,7 @@ public:
     void OPTS_ExternalVol(bool external);
     void OPTS_MapToMaxVol(int vol);
 
-    /* 0x00 */ char Unknown00[0x4];
+    // virtual base pointer (cSoundSys) at 0x0
     /* 0x04 */ SNDPLAYOPTS mDefault;
     /* 0x1C */ volatile int mInst;
     /* 0x20 */ SNDPLAYOPTS* mCurrent;

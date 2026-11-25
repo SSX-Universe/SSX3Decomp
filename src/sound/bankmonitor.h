@@ -2,6 +2,7 @@
 #define SOUND_BANKMONITOR_H
 
 #include "common.h"
+#include "sound/monitor.h"
 
 // One sound a bank monitor is tracking. Names from the PSP build; the PS2 bools are 4 bytes, so the
 // members from mTwoPlayerPan on are 4 bytes further on. Size 0xC0; only the members used by decompiled
@@ -23,6 +24,17 @@ public:
     /* 0xB4 */ int mLastVolume;
     /* 0xB8 */ int mLastAzimuth;
     /* 0xBC */ char UnknownBC[0x4];
+};
+
+// Monitors the sounds played from banks. 0x8F0 bytes before its virtual cSoundSys base (PSP 0x8EC: the
+// bools are 4 bytes here).
+class cBankMonitor : public cMonitor {
+public:
+    /* 0x8DC */ volatile int mReEntry;
+    /* 0x8E0 */ bool mDopplerEnable;
+    /* 0x8E4 */ bool mPositionalEnable;
+    /* 0x8E8 */ int mPaused;
+    /* 0x8EC */ cBankMonitorInstance* mBankMonitorInstance;
 };
 
 #endif /* SOUND_BANKMONITOR_H */

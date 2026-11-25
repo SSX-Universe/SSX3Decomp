@@ -11,6 +11,7 @@ public:
     /* 0x000 */ char Unknown000[0x1CC];
     /* 0x1CC */ char* mpBuffer;
     /* 0x1D0 */ int mBufferSize;
+    /* 0x1D4 */ char Unknown1D4[0x4];
 };
 
 #endif /* SOUND_ASYNCSYS_H */
