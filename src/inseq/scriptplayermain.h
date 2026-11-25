@@ -15,6 +15,8 @@ public:
     void Resume();
     int GetID() { return mID; }
     bool IsLoopingScript() { return mLoopScript; }
+    bool IsPlaying() { return mPlayState != 0; }
+    bool IsPaused() { return mNumPaused > 0; }
     int GetNumUpdatesToEndLeft();
     void UpdateFrame();
 

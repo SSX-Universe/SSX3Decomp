@@ -1351,6 +1351,8 @@ UpdatePendingRequestState__15cBXScriptEngineP18tScriptRequestInfo = 0x00282908; 
 
 UpdateFrame__17cScriptPlayerMain = 0x00274A30; //type:func
 
+Stop__6cInSeqi = 0x00272B58; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

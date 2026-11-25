@@ -1,4 +1,5 @@
 #include "common.h"
+#include "inseq/inseq.h"
 #include "inseq/scriptplayermain.h"
 #include "scripter/ssxscriptengine.h"
 
@@ -44,6 +45,17 @@ INCLUDE_ASM("scripter/bxscriptengine", RequestAnimationScript__15cBXScriptEngine
 INCLUDE_ASM("scripter/bxscriptengine", PlayScript__15cBXScriptEngineibT2);
 
 INCLUDE_ASM("scripter/bxscriptengine", StopScript__15cBXScriptEnginei);
+#ifdef SKIP_ASM
+// Stops a playing script request through the in-game sequencer.
+void cBXScriptEngine::StopScript(int requestHandle)
+{
+    tScriptRequestInfo* request = GetRequest(requestHandle);
+    cScriptPlayerMain* player = request->pPlayer;
+    if (player != 0 && player->IsPlaying() && request->requestType == 1) {
+        mpInSeq->Stop(player->GetID());
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", StopScriptAll__15cBXScriptEngine);
 #ifdef SKIP_ASM
@@ -90,6 +102,16 @@ INCLUDE_ASM("scripter/bxscriptengine", func_00282698);
 INCLUDE_ASM("scripter/bxscriptengine", func_002826B8);
 
 INCLUDE_ASM("scripter/bxscriptengine", PauseScript__15cBXScriptEnginei);
+#ifdef SKIP_ASM
+void cBXScriptEngine::PauseScript(int requestHandle)
+{
+    tScriptRequestInfo* request = &mScriptRequests[requestHandle];
+    request->pPlayer->Pause();
+    if (request->pPlayer->IsPaused()) {
+        request->state = 5;
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282720);
 

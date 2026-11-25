@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,327 | 8.79% |
+| Matching | 1,329 | 8.81% |
 | Partial | 40 | 0.27% |
-| Not started | 13,725 | 90.94% |
+| Not started | 13,723 | 90.93% |
 | **Total** | **15,092** | |
 
-Code matched: 85,560 of 3,321,060 bytes (2.58%).
+Code matched: 85,720 of 3,321,060 bytes (2.58%).
 
 ## Per-file summary
 
@@ -37,6 +37,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 14 | 0 | 5 | 19 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
+| `scripter/bxscriptengine` | 11 | 0 | 29 | 40 |
 | `ui/uidef` | 11 | 0 | 3 | 14 |
 | `animation/animsequencer` | 10 | 0 | 28 | 38 |
 | `be/beintmission` | 9 | 1 | 42 | 52 |
@@ -46,7 +47,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ai` | 9 | 0 | 51 | 60 |
 | `fe/fememcard` | 8 | 1 | 57 | 66 |
 | `fe/fepopup` | 7 | 2 | 73 | 82 |
-| `scripter/bxscriptengine` | 9 | 0 | 31 | 40 |
 | `ui/uitext` | 9 | 0 | 6 | 15 |
 | `world/chunkresolve` | 9 | 0 | 16 | 25 |
 | `world/worldview` | 8 | 1 | 17 | 26 |
@@ -6934,13 +6934,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/bxscriptengine`
 
-9 matching, 0 partial, 31 not started (40 total)
+11 matching, 0 partial, 29 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBXScriptEngine::AttachScript(void *, int)` | Matching | 100.00% | 40 |
 | `cBXScriptEngine::DetachScript(int)` | Matching | 100.00% | 40 |
+| `cBXScriptEngine::StopScript(int)` | Matching | 100.00% | 88 |
 | `cBXScriptEngine::ForcePlayUpdate(int)` | Matching | 100.00% | 72 |
+| `cBXScriptEngine::PauseScript(int)` | Matching | 100.00% | 72 |
 | `cBXScriptEngine::GetRequestScriptIndex(int)` | Matching | 100.00% | 64 |
 | `cBXScriptEngine::GetRequestPlayerByReqHandle(int)` | Matching | 100.00% | 40 |
 | `cBXScriptEngine::StopScriptAll` | Matching | 95.83% | 96 |

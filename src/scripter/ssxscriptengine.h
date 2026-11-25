@@ -24,6 +24,7 @@ struct tBXScriptState {
 };
 
 class cScriptPlayerMain;
+class cInSeq;
 
 // The data of an animation script request.
 struct tScriptAnimRequestData {
@@ -66,7 +67,8 @@ public:
     /* 0x000 */ char Unknown000[0x2B0];
     /* 0x2B0 */ tBXScriptState* mpScriptDatabase;
     /* 0x2B4 */ int mScriptDatabaseSize;
-    /* 0x2B8 */ char Unknown2B8[0x8]; // mpInSeq, mpInSeqHeap
+    /* 0x2B8 */ cInSeq* mpInSeq;
+    /* 0x2BC */ char* mpInSeqHeap;
     /* 0x2C0 */ tScriptRequestInfo mScriptRequests[16];
     /* 0x500 */ // end
 };

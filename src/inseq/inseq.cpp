@@ -47,7 +47,7 @@ INCLUDE_ASM("inseq/inseq", func_00272AD0);
 
 INCLUDE_ASM("inseq/inseq", func_00272B00);
 
-INCLUDE_ASM("inseq/inseq", func_00272B58);
+INCLUDE_ASM("inseq/inseq", Stop__6cInSeqi);
 
 INCLUDE_ASM("inseq/inseq", func_00272B80);
 
