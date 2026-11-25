@@ -44,6 +44,7 @@ public:
     cStaticEmitter();
     virtual ~cStaticEmitter();
     void readFromReplayFrame(cBxReplayFrame* frame);
+    void render();
 
     /* 0x000 */ float Duration;
     /* 0x004 */ int TextureId;

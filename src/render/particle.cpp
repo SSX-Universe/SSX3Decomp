@@ -65,7 +65,7 @@ INCLUDE_ASM("render/particle", update__14cStaticEmitterf);
 
 INCLUDE_ASM("render/particle", func_00370888);
 
-INCLUDE_ASM("render/particle", func_003708C0);
+INCLUDE_ASM("render/particle", render__14cStaticEmitter);
 
 INCLUDE_ASM("render/particle", writeToReplayFrame__14cStaticEmitterP14cBxReplayFrame);
 
