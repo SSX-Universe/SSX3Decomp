@@ -11,12 +11,12 @@ Snapshot as of 2026-11-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,175 | 7.79% |
-| Partial | 35 | 0.23% |
+| Matching | 1,176 | 7.79% |
+| Partial | 34 | 0.23% |
 | Not started | 13,882 | 91.98% |
 | **Total** | **15,092** | |
 
-Code matched: 73,784 of 3,321,060 bytes (2.22%).
+Code matched: 73,832 of 3,321,060 bytes (2.22%).
 
 ## Per-file summary
 
@@ -111,7 +111,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiengine` | 2 | 0 | 13 | 15 |
 | `util/objectinterface` | 2 | 0 | 9 | 11 |
 | `visualfx/avalanche` | 2 | 0 | 38 | 40 |
-| `world/worldcache` | 1 | 1 | 37 | 39 |
+| `world/worldcache` | 2 | 0 | 37 | 39 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_postpause` | 1 | 0 | 0 | 1 |
@@ -7563,12 +7563,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldcache`
 
-1 matching, 1 partial, 37 not started (39 total)
+2 matching, 0 partial, 37 not started (39 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cWorldCache::reset` | Matching | 100.00% | 48 |
 | `cWorldCache::update` | Matching | 100.00% | 56 |
-| `cWorldCache::reset` | Partial | 99.83% | 48 |
 
 ### `world/worldview`
 

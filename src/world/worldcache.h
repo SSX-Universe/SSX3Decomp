@@ -20,7 +20,7 @@ public:
     /* 0x004 */ char Unknown004[0xC];
     /* 0x010 */ cWorldView m_WorldView;
     /* 0x300 */ cStreamMan m_StreamMan;
-    /* 0x3D8 */ char Unknown3D8[0x10];
+    /* 0x3E0 */ char Unknown3E0[0x8]; // cStreamMan is 0xE0 (16-byte aligned)
     /* 0x3E8 */ cChunkResolve* mp_ChunkResolve;
     /* 0x3EC */ unsigned int m_uiNumHullPage;
 };
