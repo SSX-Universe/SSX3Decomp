@@ -73,6 +73,7 @@ public:
     void resetPageMap();
     void deactivateSectionMem(unsigned int section);
     void purgePage(unsigned int page);
+    void signalPageLoadComplete(unsigned int uiPage);
     void setPageLock(unsigned int page, bool lock);
     void update();
     void updatePages();
