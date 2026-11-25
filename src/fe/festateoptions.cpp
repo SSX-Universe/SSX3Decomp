@@ -1,4 +1,8 @@
 #include "common.h"
+#include "bx/hashname.h"
+#include "fe/festateoptions.h"
+#include "ui/uiengine.h"
+#include "ui/uiscreen.h"
 
 INCLUDE_ASM("fe/festateoptions", func_00187D38);
 
@@ -182,7 +186,16 @@ INCLUDE_RODATA("fe/festateoptions", D_0045E0B0);
 
 INCLUDE_ASM("fe/festateoptions", func_0018D240);
 
-INCLUDE_ASM("fe/festateoptions", cFEStateOptionsSaveLoad_onCreateScreen);
+INCLUDE_ASM("fe/festateoptions", onCreateScreen__23cFEStateOptionsSaveLoad);
+#ifdef SKIP_ASM
+void cFEStateOptionsSaveLoad::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("25saveload"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", cFEStateOptionsSaveLoad_onWidgetCreate);
 
