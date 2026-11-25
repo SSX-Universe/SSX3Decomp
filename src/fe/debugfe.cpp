@@ -1,5 +1,6 @@
 #include "common.h"
 #include "fe/debugfe.h"
+#include "main/ssxapp.h"
 
 INCLUDE_ASM("fe/debugfe", func_00179FC8);
 
@@ -221,6 +222,18 @@ bool cDebugFE::loseFocus()
 INCLUDE_ASM("fe/debugfe", purge__8cDebugFE);
 
 INCLUDE_ASM("fe/debugfe", update__8cDebugFE);
+#ifdef SKIP_ASM
+// One frame of the debug front end: the fade, the active screen (unless the app is loading a module) and the
+// heartbeat.
+void cDebugFE::update()
+{
+    cFadeScreen::update();
+    if (SSXApp->LoadingModule == 0) {
+        ActiveScreen->update();
+    }
+    HeartBeat.update();
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", render__8cDebugFE);
 
