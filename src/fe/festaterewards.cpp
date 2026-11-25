@@ -1,4 +1,8 @@
 #include "common.h"
+#include "bx/hashname.h"
+#include "fe/festaterewards.h"
+#include "ui/uiengine.h"
+#include "ui/uiscreen.h"
 
 INCLUDE_ASM("fe/festaterewards", handleQuickKeyPress__14cKeyboardPopupi);
 
@@ -330,7 +334,16 @@ INCLUDE_ASM("fe/festaterewards", func_001D3340);
 
 INCLUDE_ASM("fe/festaterewards", func_001D3780);
 
-INCLUDE_ASM("fe/festaterewards", cFEStatePeakRoom_onCreateScreen);
+INCLUDE_ASM("fe/festaterewards", onCreateScreen__16cFEStatePeakRoom);
+#ifdef SKIP_ASM
+void cFEStatePeakRoom::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("peakroom"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", cFEStatePeakRoom_onWidgetCreate);
 

@@ -5,6 +5,8 @@
 #include "ui/uistatestack.h"
 
 class cUIEngine;
+class cUIState;
+class cUIScreen;
 class cFont;
 
 // The UI's fonts. Only the font table is declared; each entry is 0xC bytes (hash, file name, font).
@@ -70,6 +72,7 @@ public:
 class cUIEngine {
 public:
     cUIFontInterface* getFontInterface() { return mpFontInterface; }
+    cUIScreen* addScreenByHashName(cUIState* state, unsigned int hashName, cUIScreen* screen);
 
     /* 0x00 */ char Unknown00[0x8];
     /* 0x08 */ cUIFontInterface* mpFontInterface;
