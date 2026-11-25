@@ -3,9 +3,7 @@
 
 #include "common.h"
 #include "vector.h"
-
-class cOverlapList {
-};
+#include "intersect/overlaplist.h"
 
 // Size 0x40.
 struct tOverlapListNode {
