@@ -47,6 +47,7 @@ public:
 // The back end (career, unlocks, stats). Only the methods decompiled so far are declared.
 class cBE {
 public:
+    static cBE* getBE();
     cBEInterface* getInterface(eBE_Interface kind);
     unsigned int getDataSize();
 

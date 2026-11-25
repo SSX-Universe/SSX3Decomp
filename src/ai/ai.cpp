@@ -1,6 +1,8 @@
 #include "common.h"
 #include "ai/ai.h"
 #include "ai/rider.h"
+#include "be/be.h"
+#include "be/beintnewrace.h"
 
 INCLUDE_ASM("ai/ai", cAI_cAI);
 
@@ -22,6 +24,17 @@ void cAI::initAIRiders()
 #endif
 
 INCLUDE_ASM("ai/ai", initAIActors__3cAIi);
+#ifdef SKIP_ASM
+// Computer actors are only set up when no game path has been chosen.
+void cAI::initAIActors(int numberOfActors)
+{
+    cBE::getBE()->getInterface(kInt_Newrace);
+    if (cBENewRaceInterface::newRace.cGamePath == 0) {
+        NumberOfActorsRequired = numberOfActors;
+        initComputerActors();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_001289F0);
 

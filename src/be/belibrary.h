@@ -84,6 +84,8 @@ public:
     /* 0x38 */ int iNumberMissionRiders;
     /* 0x3C */ int iNumberAI;
     /* 0x40 */ int iLocationIdx;
+    /* 0x44 */ char Unknown44[0x5];
+    /* 0x49 */ char cGamePath; // 0x3D in the PSP build
 };
 
 // A player's settings. The PS2 record is much smaller than the PSP build's (0x3C): a 12-character name, and
