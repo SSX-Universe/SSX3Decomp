@@ -1,5 +1,6 @@
 #include "common.h"
 #include "object/splinemodifier.h"
+#include "object/movenode.h"
 
 INCLUDE_ASM("object/splinemodifier", func_00359460);
 
@@ -68,6 +69,13 @@ INCLUDE_ASM("object/splinemodifier", getRootTransform__20cMultiSplineModifierP15
 INCLUDE_ASM("object/splinemodifier", getAnimMats__20cMultiSplineModifierP15tInstanceRecord);
 
 INCLUDE_ASM("object/splinemodifier", postUpdate__20cMultiSplineModifier);
+#ifdef SKIP_ASM
+// The instance's active node is always this modifier's cMoveNode.
+void cMultiSplineModifier::postUpdate()
+{
+    static_cast<cMoveNode*>(Instance->m_pActiveNode)->updateRootTransform();
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", updateNodes__20cMultiSplineModifier);
 
