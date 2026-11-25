@@ -18,6 +18,20 @@ void cBankMonitorInstance::Reset()
 #endif
 
 INCLUDE_ASM("sound/bankmonitor", IsFree__20cBankMonitorInstance);
+#ifdef SKIP_ASM
+// A slot is free when it holds no sound, or when its sound closes itself on end and has finished.
+bool cBankMonitorInstance::IsFree()
+{
+    if (mMonitorType == 0) {
+        return true;
+    }
+    if (mCloseOnEnd && DonePlaying()) {
+        Reset();
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", func_002ABBD8);
 

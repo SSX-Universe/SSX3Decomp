@@ -11,6 +11,8 @@ class cBankMonitorInstance {
 public:
     void StopSound();
     void Reset();
+    bool DonePlaying();
+    bool IsFree();
     static float Doppler(float delta, float time);
 
     /* 0x00 */ int mMonitorType; // eMonitorType
@@ -19,7 +21,9 @@ public:
     /* 0x0C */ char mRestartInfo[0x48];
     /* 0x54 */ int mFading;
     /* 0x58 */ bool mCloseStateLocked;
-    /* 0x5C */ char Unknown5C[0x54];
+    /* 0x5C */ char Unknown5C[0x40];
+    /* 0x9C */ bool mCloseOnEnd;
+    /* 0xA0 */ char UnknownA0[0x10];
     /* 0xB0 */ int mLastPitch;
     /* 0xB4 */ int mLastVolume;
     /* 0xB8 */ int mLastAzimuth;
