@@ -66,6 +66,7 @@ enum eHUDFXID {
 // One heads-up display effect (trick name, points popup, ...). Size 0x9C.
 class cHUDFX {
 public:
+    cHUDFX();
     bool isFree() const { return ID == kHFX_Null; }
     void set(eHUDFXID id, const char* text, float decay, int data);
     void set(eHUDFXID id, int value, float decay, int data);
