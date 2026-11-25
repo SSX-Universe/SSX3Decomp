@@ -1,1 +1,46 @@
-//Known file in project
+#ifndef SCRIPTER_SCRIPTOBJTRANSITION_H
+#define SCRIPTER_SCRIPTOBJTRANSITION_H
+
+#include "common.h"
+#include "scripter/scriptobj.h"
+
+class cScriptObjCameraManager;
+
+// How a scripted camera transition looks (names from the PSP build).
+enum eScriptTransition {
+    keScriptTransition_CameraBlend,
+    keScriptTransition_Fade,
+    keScriptTransition_WipeLeft,
+    keScriptTransition_WipeRight,
+    keScriptTransition_WipeUp,
+    keScriptTransition_WipeDown,
+    keScriptTransition_WipeCircle,
+    keScriptTransition_CrossFade,
+    keScriptTransition_Cut,
+    keScriptTransition_Num
+};
+
+// The transition being run. Size 0x18.
+struct tScriptObjTransitionInfo {
+    /* 0x00 */ eScriptTransition transition;
+    /* 0x04 */ float inTime;
+    /* 0x08 */ float holdTime;
+    /* 0x0C */ float outTime;
+    /* 0x10 */ int transitionColour;
+    /* 0x14 */ float currTime;
+};
+
+// The script object that runs camera transitions. Size 0x30.
+class cScriptObjTransition : public cScriptObject {
+public:
+    cScriptObjTransition();
+    virtual ~cScriptObjTransition();
+    virtual void PauseObjScript();
+    virtual void ResumeObjScript();
+
+    /* 0x10 */ cScriptObjCameraManager* mpCameraManager;
+    /* 0x14 */ int mPlayerID;
+    /* 0x18 */ tScriptObjTransitionInfo mInfo;
+};
+
+#endif /* SCRIPTER_SCRIPTOBJTRANSITION_H */
