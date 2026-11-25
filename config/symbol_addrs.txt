@@ -1295,6 +1295,8 @@ purge__5cFont = 0x003919E8; //type:func
 SNDSYS_add100hzclient = 0x003B5910; //type:func
 MONITOR_Callback__Fv = 0x002AD998; //type:func
 
+writeToReplayFrame__8cFlagSetP14cBxReplayFrame = 0x0034C2E0; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

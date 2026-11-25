@@ -35,7 +35,7 @@ INCLUDE_ASM("object/flagnode", render__8cFlagSet);
 
 INCLUDE_ASM("object/flagnode", updateGrid__8cFlagSetP8t3Vector);
 
-INCLUDE_ASM("object/flagnode", func_0034C2E0);
+INCLUDE_ASM("object/flagnode", writeToReplayFrame__8cFlagSetP14cBxReplayFrame);
 
 INCLUDE_ASM("object/flagnode", func_0034C378);
 
@@ -63,6 +63,14 @@ void cFlagManager::render()
 #endif
 
 INCLUDE_ASM("object/flagnode", writeToReplayFrame__12cFlagManagerP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cFlagManager::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    for (int i = 0; i < 15; i++) {
+        mFlagSets[i].writeToReplayFrame(frame);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", readFromReplayFrame__12cFlagManagerP14cBxReplayFrame);
 
