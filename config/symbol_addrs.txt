@@ -1411,6 +1411,7 @@ SetupCameraObject__23cScriptObjCameraManagerii = 0x00281AC8; //type:func
 Pause__Q24RCMP11PspAvPlayer = 0x003AE938; //type:func
 
 processRiderBest__17cBEScoreInterfaceiPC11tRiderStatsii = 0x00155420; //type:func
+deactivateSectionMem__15cWorldMemoryManUi = 0x003A7B98; //type:func
 
 traverseFlat__5cListP13cListOperator = 0x003979F8; //type:func
 

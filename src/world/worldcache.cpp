@@ -23,7 +23,7 @@ INCLUDE_ASM("world/worldcache", _$_15cWorldMemoryMan);
 
 INCLUDE_ASM("world/worldcache", cWorldMemoryMan_activateSectionMem);
 
-INCLUDE_ASM("world/worldcache", func_003A7B98);
+INCLUDE_ASM("world/worldcache", deactivateSectionMem__15cWorldMemoryManUi);
 
 INCLUDE_ASM("world/worldcache", __9cHullPagePC10tBxBSPHull);
 #ifdef SKIP_ASM
@@ -98,6 +98,14 @@ INCLUDE_ASM("world/worldcache", cWorldCache_init);
 INCLUDE_ASM("world/worldcache", cWorldCache_activateSectionMem);
 
 INCLUDE_ASM("world/worldcache", deactivateSectionMem__11cWorldCacheUi);
+#ifdef SKIP_ASM
+void cWorldCache::deactivateSectionMem(unsigned int section)
+{
+    m_pWorldMemMan->deactivateSectionMem(section);
+    delete m_pSectionCacheTable[section];
+    m_pSectionCacheTable[section] = 0;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", update__11cWorldCache);
 #ifdef SKIP_ASM

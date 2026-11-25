@@ -13,6 +13,7 @@ class cChunkResolve;
 class cWorldMemoryMan {
 public:
     ~cWorldMemoryMan();
+    void deactivateSectionMem(unsigned int section);
 };
 
 // The table of cached world data. Only the members used by decompiled code are declared.
