@@ -24,6 +24,7 @@ public:
 class cTransitionMan;
 class cGameState;
 class cSectionMan;
+class cWorldLightMan;
 
 enum tPauseState {
     kPauseState_Init = 0,
@@ -81,7 +82,9 @@ public:
     /* 0x7C */ char Unknown7C[0x8];
     /* 0x84 */ cGameViewMan* ViewMan;
     /* 0x88 */ cInstanceMan* InstanceMan; // PSP 0x8C
-    /* 0x8C */ char Unknown8C[0x174];
+    /* 0x8C */ char Unknown8C[0x4];
+    /* 0x90 */ cWorldLightMan* WorldLightMan; // PSP 0x94
+    /* 0x94 */ char Unknown94[0x16C];
     /* 0x200 */ cGameState* mCurrentState;
     /* 0x204 */ cGameState* mPreloadingState;
     /* 0x208 */ int mPendingPreloadStateID;
