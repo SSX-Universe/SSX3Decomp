@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,384 | 9.17% |
-| Partial | 45 | 0.30% |
-| Not started | 13,663 | 90.53% |
+| Matching | 1,389 | 9.20% |
+| Partial | 46 | 0.30% |
+| Not started | 13,657 | 90.49% |
 | **Total** | **15,092** | |
 
-Code matched: 93,200 of 3,321,060 bytes (2.81%).
+Code matched: 93,432 of 3,321,060 bytes (2.81%).
 
 ## Per-file summary
 
@@ -40,6 +40,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 12 | 0 | 28 | 40 |
 | `world/worldview` | 10 | 2 | 14 | 26 |
 | `camera/script/scriptcontroller` | 11 | 0 | 87 | 98 |
+| `scripter/scriptdbobject` | 10 | 1 | 4 | 15 |
 | `ui/uidef` | 11 | 0 | 3 | 14 |
 | `animation/animsequencer` | 10 | 0 | 28 | 38 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
@@ -78,7 +79,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inseq/inseq` | 5 | 0 | 106 | 111 |
 | `luno/lunotable` | 4 | 1 | 20 | 25 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
-| `scripter/scriptdbobject` | 5 | 0 | 10 | 15 |
 | `ui/uistatestack` | 3 | 2 | 10 | 15 |
 | `world/streamman` | 5 | 0 | 6 | 11 |
 | `world/world` | 5 | 0 | 14 | 19 |
@@ -7001,15 +7001,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptdbobject`
 
-5 matching, 0 partial, 10 not started (15 total)
+10 matching, 1 partial, 4 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptDatabaseObject::IsObjInUseByPlayer(int, int)` | Matching | 100.00% | 184 |
+| `cScriptDatabaseObject::GetPlayerIDByEntity(cScriptEntity *)` | Matching | 100.00% | 48 |
+| `cScriptDatabaseObject::GetObject(int)` | Matching | 100.00% | 16 |
+| `cScriptDatabaseObject::RemoveEntity(cScriptEntity *)` | Matching | 100.00% | 112 |
 | `cScriptDatabaseObject::MarkEntityAsFree(cScriptEntity *)` | Matching | 100.00% | 160 |
+| `cScriptDatabaseObject::MarkEntityAsReserved(cScriptEntity *, int)` | Matching | 100.00% | 24 |
 | `cScriptDatabaseObject::GetDatabaseObject` | Matching | 99.50% | 8 |
 | `cScriptDatabaseObject::MarkEntityAsUsed(cScriptEntity *, int)` | Matching | 97.50% | 160 |
 | `cScriptDatabaseObject::IsEntityInUseByPlayer(int, int)` | Matching | 87.50% | 32 |
+| `cScriptDatabaseObject::MarkEntityAsUnreserved(cScriptEntity *)` | Matching | 87.50% | 32 |
+| `cScriptDatabaseObject::AddEntity(int, cScriptEntity *)` | Partial | 87.25% | 96 |
 
 ### `scripter/scriptentity`
 

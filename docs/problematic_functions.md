@@ -294,3 +294,10 @@ node and hull indices into pointers (-1 becomes null) and copies the root node's
 Same behaviour. Retail builds the alignment mask with lui/ori (an unsigned 0xFFFFFFF0) and allocates
 registers differently throughout; with an unsigned mask (`~15u`) the mask matches but the rest drops to 91%.
 Tried: `pHeader + 1` for the section start, swapping the first stores.
+
+## scripter/scriptdbobject: AddEntity__21cScriptDatabaseObjectiP13cScriptEntity (87.25%)
+
+Puts the entity in the first free entity record (objID, pEntity, then the entity's mDBID) and returns the
+index (30 when full). Same behaviour. GCC peels the first loop iteration in both builds; retail stores
+record 0's fields at fixed offsets from `this` (0x54, 0x50), this build goes through a pointer to the record.
+Tried: indexing `mEntityDatabase[i]` throughout (70.8%), the record pointer taken inside the `if` (71.6%).

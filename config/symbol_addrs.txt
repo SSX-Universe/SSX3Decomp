@@ -1377,6 +1377,13 @@ deactivateSectionMem__11cWorldCacheUi = 0x003A8230; //type:func
 
 recursiveTreeFocus__10cWorldViewP10tBxBSPNode14eStreamFocusIDb = 0x003AA028; //type:func
 
+GetPlayerIDByEntity__21cScriptDatabaseObjectP13cScriptEntity = 0x0027D2F0; //type:func
+GetObject__21cScriptDatabaseObjecti = 0x0027D320; //type:func
+AddEntity__21cScriptDatabaseObjectiP13cScriptEntity = 0x0027D330; //type:func
+RemoveEntity__21cScriptDatabaseObjectP13cScriptEntity = 0x0027D390; //type:func
+MarkEntityAsReserved__21cScriptDatabaseObjectP13cScriptEntityi = 0x0027D540; //type:func
+MarkEntityAsUnreserved__21cScriptDatabaseObjectP13cScriptEntity = 0x0027D558; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

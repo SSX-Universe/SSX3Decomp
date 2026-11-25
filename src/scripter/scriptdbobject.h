@@ -33,6 +33,12 @@ public:
     static cScriptDatabaseObject* GetDatabaseObject();
     void MarkEntityAsUsed(cScriptEntity* pEntity, int playerID);
     void MarkEntityAsFree(cScriptEntity* pEntity);
+    int GetPlayerIDByEntity(cScriptEntity* pEntity);
+    cScriptObject* GetObject(int objID);
+    int AddEntity(int objID, cScriptEntity* pEntity);
+    bool RemoveEntity(cScriptEntity* pEntity);
+    void MarkEntityAsReserved(cScriptEntity* pEntity, int playerID);
+    void MarkEntityAsUnreserved(cScriptEntity* pEntity);
 
     static cScriptDatabaseObject* mpDatabaseObject;
 

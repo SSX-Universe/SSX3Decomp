@@ -41,13 +41,65 @@ cScriptDatabaseObject* cScriptDatabaseObject::GetDatabaseObject()
 }
 #endif
 
-INCLUDE_ASM("scripter/scriptdbobject", func_0027D2F0);
+INCLUDE_ASM("scripter/scriptdbobject", GetPlayerIDByEntity__21cScriptDatabaseObjectP13cScriptEntity);
+#ifdef SKIP_ASM
+// The player using the entity, or -1.
+int cScriptDatabaseObject::GetPlayerIDByEntity(cScriptEntity* pEntity)
+{
+    tScriptEntityRecord* record = &mEntityDatabase[pEntity->mDBID];
+    if (record->relation != keScriptEntityRelation_InUse) {
+        return -1;
+    }
+    return record->playerID;
+}
+#endif
 
-INCLUDE_ASM("scripter/scriptdbobject", func_0027D320);
+INCLUDE_ASM("scripter/scriptdbobject", GetObject__21cScriptDatabaseObjecti);
+#ifdef SKIP_ASM
+cScriptObject* cScriptDatabaseObject::GetObject(int objID)
+{
+    return mpObjectDatabase[objID];
+}
+#endif
 
-INCLUDE_ASM("scripter/scriptdbobject", func_0027D330);
+INCLUDE_ASM("scripter/scriptdbobject", AddEntity__21cScriptDatabaseObjectiP13cScriptEntity);
+#ifdef SKIP_ASM
+// 87.25%: the peeled first iteration addresses record 0 through a pointer. See docs/problematic_functions.md.
+// Files the entity under the object in the first free record and returns its database ID (30 when full).
+int cScriptDatabaseObject::AddEntity(int objID, cScriptEntity* pEntity)
+{
+    int i;
+    for (i = 0; i < 30; i++) {
+        tScriptEntityRecord* record = &mEntityDatabase[i];
+        if (record->pEntity == 0) {
+            record->objID = objID;
+            record->pEntity = pEntity;
+            pEntity->mDBID = i;
+            break;
+        }
+    }
+    return i;
+}
+#endif
 
-INCLUDE_ASM("scripter/scriptdbobject", func_0027D390);
+INCLUDE_ASM("scripter/scriptdbobject", RemoveEntity__21cScriptDatabaseObjectP13cScriptEntity);
+#ifdef SKIP_ASM
+// Detaches the entity if it's in use and clears its record.
+bool cScriptDatabaseObject::RemoveEntity(cScriptEntity* pEntity)
+{
+    tScriptEntityRecord* record = &mEntityDatabase[pEntity->mDBID];
+    if (record->relation == keScriptEntityRelation_InUse) {
+        pEntity->DetachEntity();
+    }
+    record->pEntity->mDBID = -1;
+    record->objID = -1;
+    record->pEntity = 0;
+    record->playerID = -1;
+    record->relation = keScriptEntityRelation_None;
+    record->reservedPlayerID = -1;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptdbobject", MarkEntityAsUsed__21cScriptDatabaseObjectP13cScriptEntityi);
 #ifdef SKIP_ASM
@@ -78,8 +130,20 @@ void cScriptDatabaseObject::MarkEntityAsFree(cScriptEntity* pEntity)
 }
 #endif
 
-INCLUDE_ASM("scripter/scriptdbobject", func_0027D540);
+INCLUDE_ASM("scripter/scriptdbobject", MarkEntityAsReserved__21cScriptDatabaseObjectP13cScriptEntityi);
+#ifdef SKIP_ASM
+void cScriptDatabaseObject::MarkEntityAsReserved(cScriptEntity* pEntity, int playerID)
+{
+    mEntityDatabase[pEntity->mDBID].reservedPlayerID = playerID;
+}
+#endif
 
-INCLUDE_ASM("scripter/scriptdbobject", func_0027D558);
+INCLUDE_ASM("scripter/scriptdbobject", MarkEntityAsUnreserved__21cScriptDatabaseObjectP13cScriptEntity);
+#ifdef SKIP_ASM
+void cScriptDatabaseObject::MarkEntityAsUnreserved(cScriptEntity* pEntity)
+{
+    mEntityDatabase[pEntity->mDBID].reservedPlayerID = -1;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptdbobject", func_0027D578);
