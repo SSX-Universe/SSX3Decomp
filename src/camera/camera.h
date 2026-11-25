@@ -3,6 +3,7 @@
 
 #include "common.h"
 
+class cRider;
 class cCameraController;
 class cManualCameraController;
 class cChaseCameraController;
@@ -22,6 +23,7 @@ class cCamera {
 public:
     void setCurrentController(eCamControllerType type);
     static void resetChaseControllerSwitches();
+    void switchChaseControllerTargetRider(cRider* rider);
 
     /* 0x00 */ char Unknown00[0xA0];
     /* 0xA0 */ cCameraController* Controller;

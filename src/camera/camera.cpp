@@ -1,5 +1,6 @@
 #include "common.h"
 #include "camera/camera.h"
+#include "camera/cameracontroller.h"
 
 INCLUDE_ASM("camera/camera", __13cSimpleCamera);
 
@@ -61,6 +62,13 @@ INCLUDE_ASM("camera/camera", func_0015E668);
 INCLUDE_ASM("camera/camera", func_0015EC98);
 
 INCLUDE_ASM("camera/camera", switchChaseControllerTargetRider__7cCameraP6cRider);
+#ifdef SKIP_ASM
+void cCamera::switchChaseControllerTargetRider(cRider* rider)
+{
+    ChaseController->getTarget()->setRider(rider);
+    ChaseController->snapCurrent();
+}
+#endif
 
 INCLUDE_ASM("camera/camera", func_0015EE00);
 
