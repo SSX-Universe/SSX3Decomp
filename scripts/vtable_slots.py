@@ -56,7 +56,12 @@ def main():
     name = lambda a: by_addr.get(a, f"func_{a:08X}")
     if sys.argv[1] == "--has":
         t = sys.argv[2]
-        target = by_name.get(t) or int(t.replace("func_", "0x"), 16)
+        target = by_name.get(t)
+        if target is None:
+            try:
+                target = int(t.replace("func_", "0x"), 16)
+            except ValueError:
+                sys.exit(f"don't know {t}: pass a name from config/symbol_addrs.txt, func_XXXXXXXX or 0xADDRESS")
         needle = struct.pack("<I", target)
         start = 0x00380000 - FILE_DELTA   # .rodata/.data: where vtables live
         i = data.find(needle, start)
