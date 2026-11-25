@@ -2,6 +2,7 @@
 #define AI_RIDER_H
 
 #include "common.h"
+#include "ai/riderhandler.h"
 #include "vector.h"
 #include "animation/animmodel.h"
 #include "intersect/overlaplist.h"
@@ -18,6 +19,7 @@ class cFocusBox;
 class cRider {
 public:
     cAnimModel* getAnimModel() { return AnimModel; }
+    eMotionState getMotionState() const;
     t4Vector getHipPosition() const;
     bool isLoaded();
     void loadRider();
@@ -32,7 +34,8 @@ public:
     /* 0x1E0 */ t4Vector Velocity;
     /* 0x1F0 */ char Unknown1F0[0x210];
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
-    /* 0x420 */ char Unknown420[0x360];
+    /* 0x420 */ char Unknown420[0x35C];
+    /* 0x77C */ cRiderHandler* RiderHandler; // PSP 0x138C
     /* 0x780 */ cAnimModel* AnimModel;
     /* 0x784 */ char Unknown784[4];
     /* 0x788 */ cAirPredictor* AirPredictor;

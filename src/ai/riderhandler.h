@@ -17,6 +17,7 @@ enum eMotionState {
 // there). Only the members used by decompiled code are declared.
 class cRiderHandler {
 public:
+    eMotionState _getMotionState() const { return MotionState; }
     void _setMotionState(eMotionState state);
     void loseMotionState(eMotionState state);
     void gainMotionState(eMotionState state);

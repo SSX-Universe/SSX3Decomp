@@ -107,6 +107,12 @@ INCLUDE_ASM("ai/rider", cRider_doLeanPoseAdjust);
 INCLUDE_ASM("ai/rider", setMotionState__6cRider12eMotionState);
 
 INCLUDE_ASM("ai/rider", getMotionState__C6cRider);
+#ifdef SKIP_ASM
+eMotionState cRider::getMotionState() const
+{
+    return RiderHandler->_getMotionState();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_0011FEA8);
 
