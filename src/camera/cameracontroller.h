@@ -37,6 +37,7 @@ struct tCameraSwitchRecord {
 class cChaseCameraController : public cCameraController {
 public:
     cRiderCameraTarget* getTarget() { return Target; }
+    void setTarget(cRiderCameraTarget* target);
     void switchCamera_Restart();
     void switchCamera_SoftReset();
     void createChaseAlgorithmCut(eCamAlgoType type, cCTAction* action);

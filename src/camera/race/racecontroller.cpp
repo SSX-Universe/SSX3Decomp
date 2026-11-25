@@ -8,6 +8,15 @@ INCLUDE_ASM("camera/race/racecontroller", __22cChaseCameraControlleriP7cCamera);
 INCLUDE_ASM("camera/race/racecontroller", func_00161A10);
 
 INCLUDE_ASM("camera/race/racecontroller", setTarget__22cChaseCameraControllerP18cRiderCameraTarget);
+#ifdef SKIP_ASM
+void cChaseCameraController::setTarget(cRiderCameraTarget* target)
+{
+    if (Target) {
+        delete Target;
+    }
+    Target = target;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", func_00161AA0);
 
