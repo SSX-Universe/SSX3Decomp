@@ -43,7 +43,7 @@ INCLUDE_ASM("be/beintscore", getCurrentHighlightLevel__17cBEScoreInterfacei);
 int cBEScoreInterface::getCurrentHighlightLevel(int highlight)
 {
     int characterID = cBELibrary::getCharacterID(0);
-    return cBELibrary::profileLib[characterID].mCareerHighlights[highlight];
+    return cBELibrary::profileLib[0][characterID].mCareerHighlights[highlight];
 }
 #endif
 

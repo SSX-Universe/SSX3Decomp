@@ -23,6 +23,11 @@ struct tInstanceRecord {
     /* 0x7C */ char Unknown7C[0x24]; // size of the record is 0xA0
 };
 
+// The free list threads through the first word of each unused instance record.
+struct tInstanceList {
+    /* 0x0 */ tInstanceList* Next;
+};
+
 // One entry of the instance manager's array. Only the size is unknown.
 struct tInstanceManRecord {
     char Unknown0[4];
@@ -33,10 +38,11 @@ class cInstanceMan {
 public:
     ~cInstanceMan();
     void copyInstance(tInstanceRecord* dst, tInstanceRecord* src);
+    void freeInstance(tInstanceRecord* instance);
 
     /* 0x0 */ unsigned int InstanceSectionId;
     /* 0x4 */ int NumInstances;
-    /* 0x8 */ char* FreeInstances; // tInstanceList* in the PSP build
+    /* 0x8 */ tInstanceList* FreeInstances;
     /* 0xC */ tInstanceManRecord* Instances;
 };
 

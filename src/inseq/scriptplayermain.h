@@ -36,6 +36,7 @@ public:
     /* 0x30 */ int mScriptLength;
     /* 0x34 */ int mJumpFrame;
     /* 0x38 */ int mNumSteps;
+    /* 0x3C */ char Unknown3C[0xC];
 };
 
 #endif /* INSEQ_SCRIPTPLAYERMAIN_H */

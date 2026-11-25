@@ -50,8 +50,22 @@ INCLUDE_ASM("be/beintmission", func_001539A8);
 INCLUDE_ASM("be/beintmission", func_00153B00);
 
 INCLUDE_ASM("be/beintmission", getMissionName__19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+unsigned short* cBEMissionInterface::getMissionName(unsigned int missionID)
+{
+    int idx = getMissionIdx(missionID);
+    return SSXApp->getFELocale()->getStringByHash(cBELibrary::missionInfo[idx].uiMissionNameHash);
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getMissionNameID__19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+unsigned short* cBEMissionInterface::getMissionNameID(unsigned int missionID)
+{
+    int idx = getMissionIdx(missionID);
+    return SSXApp->getFELocale()->getStringByHash(cBELibrary::missionInfo[idx].uiMissionShortDescHash);
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getMissionLongDesc__19cBEMissionInterfaceUi);
 #ifdef SKIP_ASM
@@ -63,6 +77,14 @@ unsigned short* cBEMissionInterface::getMissionLongDesc(unsigned int missionID)
 #endif
 
 INCLUDE_ASM("be/beintmission", isMissionCompleted__C19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+// Completion is kept per character, in profile 0.
+bool cBEMissionInterface::isMissionCompleted(unsigned int missionID) const
+{
+    int idx = getMissionIdx(missionID);
+    return cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsCompleted;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", func_00153DD0);
 
@@ -104,6 +126,12 @@ int cBEMissionInterface::getMissionIdx(unsigned int missionID) const
 #endif
 
 INCLUDE_ASM("be/beintmission", getNumberMissions__C19cBEMissionInterface);
+#ifdef SKIP_ASM
+int cBEMissionInterface::getNumberMissions() const
+{
+    return getNumberMissionsOnTrack(D_005305F0[0]);
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getNumberMissionsOnTrack__C19cBEMissionInterface13eBELocationID);
 #ifdef SKIP_ASM

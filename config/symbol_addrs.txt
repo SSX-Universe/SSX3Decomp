@@ -1356,6 +1356,8 @@ Stop__6cInSeqi = 0x00272B58; //type:func
 GetPlayer__6cInSeqi = 0x00272CC0; //type:func
 Stop__17cScriptPlayerMain = 0x00274918; //type:func
 
+setInNIS__15cRenderStateManb = 0x002EF368; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

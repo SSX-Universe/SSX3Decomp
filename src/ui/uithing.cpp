@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ui/uiscreen.h"
 #include "vector.h"
 #include "ui/uianimation.h"
 #include "ui/uithing.h"
@@ -72,6 +73,12 @@ void cUIThing::applyPivot(t3Vector* pos, const t3Vector& size)
 #endif
 
 INCLUDE_ASM("ui/uithing", getEngine__8cUIThing);
+#ifdef SKIP_ASM
+cUIEngine* cUIThing::getEngine()
+{
+    return mpScreen->mpState->getEngine();
+}
+#endif
 
 INCLUDE_ASM("ui/uithing", getObjectByHashName__8cUIThingUi);
 #ifdef SKIP_ASM

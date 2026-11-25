@@ -67,6 +67,14 @@ INCLUDE_ASM("inseq/inseq", func_00272C48);
 INCLUDE_ASM("inseq/inseq", func_00272C70);
 
 INCLUDE_ASM("inseq/inseq", GetPlayer__6cInSeqi);
+#ifdef SKIP_ASM
+// A slot with no script data has no player.
+cScriptPlayerMain* cInSeq::GetPlayer(int playerID)
+{
+    tScriptMainNode* node = &mpScriptHeap[playerID];
+    return node->script.mpData != 0 ? &node->script : 0;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00272CE0);
 

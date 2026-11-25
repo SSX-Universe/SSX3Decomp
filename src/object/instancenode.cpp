@@ -87,6 +87,15 @@ INCLUDE_ASM("object/instancenode", allocInstance__12cInstanceMan);
 INCLUDE_ASM("object/instancenode", allocInstance__12cInstanceManG11tResourceID);
 
 INCLUDE_ASM("object/instancenode", freeInstance__12cInstanceManP15tInstanceRecord);
+#ifdef SKIP_ASM
+// Puts the record back on the free list.
+void cInstanceMan::freeInstance(tInstanceRecord* instance)
+{
+    tInstanceList* node = reinterpret_cast<tInstanceList*>(instance);
+    node->Next = FreeInstances;
+    FreeInstances = node;
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", copyInstance__12cInstanceManP15tInstanceRecordT1);
 #ifdef SKIP_ASM

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "be/beintecon.h"
 
 INCLUDE_ASM("be/beintecon", cBEEconInterface_getThis);
 
@@ -9,6 +10,16 @@ INCLUDE_ASM("be/beintecon", func_00150960);
 INCLUDE_ASM("be/beintecon", cBEEconInterface_getTotalMoneyEarned);
 
 INCLUDE_ASM("be/beintecon", getTotalMoneyEarned__C16cBEEconInterfacei);
+#ifdef SKIP_ASM
+// 98.75%: the final add takes its operands the other way round. See docs/problematic_functions.md.
+// Money is kept per character within each profile.
+unsigned int cBEEconInterface::getTotalMoneyEarned(int rider) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    return cBELibrary::profileLib[profile][character].mTotalMoneyEarned;
+}
+#endif
 
 INCLUDE_ASM("be/beintecon", func_00150A58);
 

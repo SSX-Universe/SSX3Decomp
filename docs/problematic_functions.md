@@ -251,3 +251,12 @@ Returns the first bank from startBankNum on that is in use and holds dataIdentif
 instructions; only the loop's base pointer differs: retail walks a pointer to each bank's dataIdentifier field
 (+0x62C, reading asyncHandle at +4 and dataBankHandle at -4), this build walks the bank start (+0x628). Tried
 indexing and a pointer to the bank; the IsAvailable() test comes first in both.
+
+## be/beintecon: getTotalMoneyEarned__C16cBEEconInterfacei (98.75%)
+
+`return cBELibrary::profileLib[getProfileIndex(rider)][getCharacterID(rider)].mTotalMoneyEarned;` Same behaviour
+and instruction count. Retail adds the two scaled indices first and then the table address (`addu v0, v0, v1`
+with v1 = profileLib); this build adds them the other way round, so the final load's base register differs.
+Tried: the character call inline in the subscript (63%), a pointer to the career (90%), a pointer to the
+profile's row (81%), a flattened `[0][character + profile * 10]` index (72%). isMissionCompleted, which indexes
+the same table with profile 0 and a mission slot, matches.

@@ -2,14 +2,43 @@
 #define INSEQ_INSEQ_H
 
 #include "common.h"
+#include "inseq/scriptplayermain.h"
 
-class cScriptPlayerMain;
+class cInSeqComm;
+struct tFreeBlock;
+
+// Script memory, carved into free blocks.
+class cScriptHeap {
+public:
+    /* 0x0 */ char* mpHeap;
+    /* 0x4 */ int mHeapSize;
+    /* 0x8 */ tFreeBlock* mpTopFreeBlock;
+};
+
+// Allocated with the script heap.
+class cScriptMemOp {
+};
+
+// One script slot. The empty base takes 4 bytes on the PS2 (the PSP lays index at 0x0, the player at 0x4).
+struct tScriptMainNode : public cScriptMemOp {
+    /* 0x04 */ int index;
+    /* 0x08 */ cScriptPlayerMain script;
+    /* 0x50 */ tScriptMainNode* pNext;
+    /* 0x54 */ tScriptMainNode* pPrev;
+};
 
 // The in-game sequencer that runs script players. Only what decompiled code uses is declared.
 class cInSeq {
 public:
     void Stop(int playerID);
     cScriptPlayerMain* GetPlayer(int playerID);
+
+    /* 0x00 */ cInSeqComm* mpCommInterface;
+    /* 0x04 */ unsigned int mMaxScripts;
+    /* 0x08 */ cScriptHeap mHeap;
+    /* 0x14 */ tScriptMainNode* mpScriptHeap;
+    /* 0x18 */ tScriptMainNode* mpScriptUnused;
+    /* 0x1C */ tScriptMainNode* mpScriptUsed;
 };
 
 #endif /* INSEQ_INSEQ_H */

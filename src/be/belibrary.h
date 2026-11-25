@@ -199,18 +199,33 @@ struct tBECharacterDB {
     /* 0x44 */ char Unknown44[0x44];
 };
 
-// A saved profile. Size 0xF88 on the PS2 (0xF98 in the PSP build, where mCareerHighlights is at 0x458). Only
-// the members used by decompiled code are declared.
+// A mission's progress in a profile. On the PS2 a mission's record is just these flags (the PSP's
+// tBEMissionDB adds medal bits).
+struct tBEMissionFlags {
+    unsigned int bIsLocked : 1;
+    unsigned int bIsReady : 1;
+    unsigned int bIsAvailable : 1;
+    unsigned int bIsCompleted : 1;
+    unsigned int bIsShowIcon : 1;
+};
+
+// A character's saved career in one profile. Size 0xF88 on the PS2 (the PSP's cBECharProfileDB is 0xF98, where
+// mMissions is at 0x130, mTotalMoneyEarned at 0x2E0 and mCareerHighlights at 0x458). Only the members used by
+// decompiled code are declared.
 class cBEProfileLib {
 public:
-    /* 0x000 */ char Unknown000[0xBB8];
+    /* 0x000 */ char Unknown000[0x118];
+    /* 0x118 */ tBEMissionFlags mMissions[88];
+    /* 0x278 */ char Unknown278[0x850];
+    /* 0xAC8 */ unsigned int mTotalMoneyEarned;
+    /* 0xACC */ char UnknownACC[0xEC];
     /* 0xBB8 */ char mCareerHighlights[8];
     /* 0xBC0 */ char UnknownBC0[0x3C8];
 };
 
 class cBELibrary {
 public:
-    static cBEProfileLib profileLib[];
+    static cBEProfileLib profileLib[][10]; // [profile][character] on the PS2 (cBEProfileLib[4] in the PSP)
     static int getCharacterID(int rider);
     static int getProfileIndex(int rider);
     static int getRiderIndex(int profile);

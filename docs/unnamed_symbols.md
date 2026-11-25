@@ -18,6 +18,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 | 6 | `func_00266BA8` | 0x00266BA8 | `input__8cMenuSys` (util/menu) | Called from `cMenuSys::input`. Not looked at yet. |
 | 8 | `func_0030B458` | 0x0030B458 | wscript/wscriptman | Probably `cWScriptMan::findMission(unsigned int)`: tries `findMission` on three `cProcessList`s at +0x2B8, +0x2B4 and +0x2BC. These offsets differ from the PSP layout (`IdleList`/`ActiveList`/`AddList` at +0x33C..+0x344), so the PS2 `cWScriptMan` layout has to be worked out first. |
 | 37 | `func_0027D050`..`func_0027D578` | 0x0027D050 | scripter/scriptdbobject | The other 12 `cScriptDatabaseObject` methods. In PS2 order they line up with the PSP's ctor, dtor, AddObject, RemoveObject, RemoveObjectAll, ... GetPlayerIDByEntity, GetObject, MarkEntityAsReserved/Unreserved, GetAvailableEntities, AddEntity, RemoveEntity, but the PS2 build has fewer functions between them, so match each by its body before naming it. |
+| 38 | `func_0028E888` | 0x0028E888 | `ClearNISPlayListState__16cSSXScriptEngine` (sound/ssxmusic) | An audio method called on `cAudioInterface::bxAudio()` when a NIS play list is cleared: if the word at +0x6254 is set, calls `func_0028E8C0(this, 0x13, 1)` and clears it. Probably stops a music cue or restores music after a NIS; the PSP's ClearNISPlayListState has no audio call. |
 
 ## Data
 

@@ -22,7 +22,11 @@ public:
     bool isSessionPoint(int index, eBELocationID location) const;
     int getMissionIdx(unsigned int missionID) const;
     int getNumberMissionsOnTrack(eBELocationID location) const;
+    int getNumberMissions() const;
+    unsigned short* getMissionName(unsigned int missionID);
+    unsigned short* getMissionNameID(unsigned int missionID);
     unsigned short* getMissionLongDesc(unsigned int missionID);
+    bool isMissionCompleted(unsigned int missionID) const;
     unsigned int getMissionID(int mission) const;
     unsigned int getMissionIDOnTrack(int mission, eBELocationID location) const;
 };
