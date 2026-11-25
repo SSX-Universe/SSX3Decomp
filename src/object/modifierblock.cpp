@@ -126,6 +126,17 @@ INCLUDE_ASM("object/modifierblock", remRailModifier__14tModifierBlockG11tResourc
 INCLUDE_ASM("object/modifierblock", transferEffectModifier__14tModifierBlockR11cEffectLink);
 
 INCLUDE_ASM("object/modifierblock", findRail__14tModifierBlockG11tResourceID);
+#ifdef SKIP_ASM
+bool tModifierBlock::findRail(tResourceID splineId)
+{
+    for (cRailLink* link = Rail.Next; link; link = link->Next) {
+        if (static_cast<cRailModifier*>(link)->SplineId.m_ID == splineId.m_ID) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", writeToReplayFrame__14tModifierBlockP14cBxReplayFrame);
 
