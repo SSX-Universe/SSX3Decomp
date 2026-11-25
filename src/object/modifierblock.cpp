@@ -2,6 +2,19 @@
 #include "object/modifierblock.h"
 
 INCLUDE_ASM("object/modifierblock", __14tModifierBlock);
+#ifdef SKIP_ASM
+tModifierBlock::tModifierBlock()
+{
+    Effect.Next = 0;
+    Effect.Prev = 0;
+    Rail.Next = 0;
+    Rail.Prev = 0;
+    RootTransform = 0;
+    UVScroll = 0;
+    TexFlip = 0;
+    Physics = 0;
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", func_00352AE8);
 

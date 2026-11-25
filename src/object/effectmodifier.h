@@ -8,7 +8,7 @@ struct tInstanceRecord;
 // A link in an instance's effect list. Size 0xC, vtable pointer at 0x8.
 class cEffectLink {
 public:
-    cEffectLink() { Next = 0; Prev = 0; }
+    cEffectLink() {}
     virtual ~cEffectLink();
 
     /* 0x0 */ cEffectLink* Next;
