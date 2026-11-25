@@ -6,6 +6,7 @@
 class cAI;
 class cBXNash;
 class cCamera;
+class cInstanceMan;
 
 // Owns the cameras of the player views. Layout from the PSP debug info, checked against PS2 code: the PS2
 // build reads the current view index at 0x14, straight after PlayerCamera (the PSP build has m_GFState and
@@ -61,6 +62,7 @@ public:
     void updateState();
     cAI* getAI() { return AI; }
     cBXNash* getNash() { return BXNash; }
+    cInstanceMan* getInstanceMan() { return InstanceMan; }
     void setPreloadState(int iNextState);
     cTransitionMan* getTransitionMan(int viewIndex);
 
@@ -77,7 +79,8 @@ public:
     /* 0x78 */ cSectionMan* SectionMan; // PSP 0x7C
     /* 0x7C */ char Unknown7C[0x8];
     /* 0x84 */ cGameViewMan* ViewMan;
-    /* 0x88 */ char Unknown88[0x17C];
+    /* 0x88 */ cInstanceMan* InstanceMan; // PSP 0x8C
+    /* 0x8C */ char Unknown8C[0x178];
     /* 0x204 */ cGameState* mPreloadingState;
     /* 0x208 */ int mPendingPreloadStateID;
     /* 0x20C */ int mPreloadStateID;
