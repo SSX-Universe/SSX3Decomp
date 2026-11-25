@@ -1,7 +1,16 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "sound/icepick/worldtriggermanager.h"
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", WORLDTRIGGERMANAGER_Init);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", WORLDTRIGGERMANAGER_Init__Fv);
+#ifdef SKIP_ASM
+void WORLDTRIGGERMANAGER_Init()
+{
+    if (gWorldTriggerManager == 0) {
+        gWorldTriggerManager = new ("WorldTriggerManager", 0, 0) cWorldTriggerManager;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B4B48);
 
@@ -23,7 +32,7 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B5878);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B5898);
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", cWorldTriggerManager_cWorldTriggerManager);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", __20cWorldTriggerManager);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B5988);
 

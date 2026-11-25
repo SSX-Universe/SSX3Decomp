@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+struct tTriggerTypePointer;
+
 // One world sound trigger. Size 0x70. Only the members used by decompiled code are declared.
 class cWorldTriggerInstance {
 public:
@@ -14,10 +16,11 @@ public:
     /* 0x04 */ char Unknown04[0x6C];
 };
 
-// Tracks which world sound triggers the camera is in. Same layout as the PSP build up to
-// mLastHitObjectResult. Only the members used by decompiled code are declared.
+// Tracks which world sound triggers the camera is in. Size 0x344. Same layout as the PSP build, with 4-byte bools.
+// Only the members used by decompiled code are named.
 class cWorldTriggerManager {
 public:
+    cWorldTriggerManager();
     void Reset();
     void StopAllTriggers();
     void ResetStates();
@@ -28,6 +31,16 @@ public:
     /* 0x328 */ int mLastHitObject;
     /* 0x32C */ int mLastHitObjectChecked;
     /* 0x330 */ bool mLastHitObjectResult;
+    /* 0x334 */ bool mMonitorTriggers;
+    /* 0x338 */ char* m_pcTriggerInfoFile;
+    /* 0x33C */ tTriggerTypePointer* m_aTriggerInfo;
+    /* 0x340 */ int m_iNumTriggers;
 };
+
+// Creates the world trigger manager if it does not exist yet.
+void WORLDTRIGGERMANAGER_Init();
+
+// The one world trigger manager.
+extern cWorldTriggerManager* gWorldTriggerManager;
 
 #endif /* SOUND_ICEPICK_WORLDTRIGGERMANAGER_H */
