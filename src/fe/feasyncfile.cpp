@@ -1,10 +1,26 @@
 #include "common.h"
 #include "fe/feasyncfile.h"
+#include <string.h>
 INCLUDE_ASM("fe/feasyncfile", __15cFEAsyncManager);
 
 INCLUDE_ASM("fe/feasyncfile", _$_15cFEAsyncManager);
 
 INCLUDE_ASM("fe/feasyncfile", Init__15cFEAsyncManager);
+#ifdef SKIP_ASM
+void cFEAsyncManager::Init()
+{
+    for (int i = 0; i < 5; i++) {
+        strcpy(fileList[i].fileName, "");
+        fileList[i].dataPtr = 0;
+        fileList[i].asyncFileHandle = -1;
+        fileList[i].useAsync = true;
+        fileList[i].fileSize = 0;
+        fileList[i].texID = -1;
+        fileList[i].fileStatus = 0;
+        fileList[i].safeToDeleteTick = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/feasyncfile", func_001A3698);
 
