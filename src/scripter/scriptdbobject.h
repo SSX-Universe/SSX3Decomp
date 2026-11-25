@@ -39,6 +39,10 @@ public:
     bool RemoveEntity(cScriptEntity* pEntity);
     void MarkEntityAsReserved(cScriptEntity* pEntity, int playerID);
     void MarkEntityAsUnreserved(cScriptEntity* pEntity);
+    void RemoveObjectAll();
+    void MarkObjectAsReserved(int objID, int playerID);
+    void MarkObjectAsUnreserved(int objID);
+    int GetAvailableEntities(int playerID, cScriptEntity** pEntities, int maxEntities);
 
     static cScriptDatabaseObject* mpDatabaseObject;
 

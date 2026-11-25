@@ -1384,6 +1384,11 @@ RemoveEntity__21cScriptDatabaseObjectP13cScriptEntity = 0x0027D390; //type:func
 MarkEntityAsReserved__21cScriptDatabaseObjectP13cScriptEntityi = 0x0027D540; //type:func
 MarkEntityAsUnreserved__21cScriptDatabaseObjectP13cScriptEntity = 0x0027D558; //type:func
 
+RemoveObjectAll__21cScriptDatabaseObject = 0x0027D050; //type:func
+MarkObjectAsReserved__21cScriptDatabaseObjectii = 0x0027D0C0; //type:func
+MarkObjectAsUnreserved__21cScriptDatabaseObjecti = 0x0027D170; //type:func
+GetAvailableEntities__21cScriptDatabaseObjectiPP13cScriptEntityi = 0x0027D578; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

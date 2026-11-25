@@ -301,3 +301,10 @@ Puts the entity in the first free entity record (objID, pEntity, then the entity
 index (30 when full). Same behaviour. GCC peels the first loop iteration in both builds; retail stores
 record 0's fields at fixed offsets from `this` (0x54, 0x50), this build goes through a pointer to the record.
 Tried: indexing `mEntityDatabase[i]` throughout (70.8%), the record pointer taken inside the `if` (71.6%).
+
+## scripter/scriptdbobject: GetAvailableEntities__21cScriptDatabaseObjectiPP13cScriptEntityi (88.39%)
+
+Copies up to maxEntities entities that aren't in use and aren't reserved for another player into the output
+array and returns how many. Same behaviour and structure; retail allocates the loop's registers differently
+(and keeps both a record pointer and its next value). Tried: indexing `mEntityDatabase[i]` (86%), walking a
+record pointer (88.4%).
