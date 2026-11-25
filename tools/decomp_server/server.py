@@ -144,6 +144,12 @@ def init_queue():
         # Named and small first; very large functions are queued but last.
         priority = (0 if named else 100000) + count + (50000 if count > MAX_INSTRUCTIONS else 0)
         row = conn.execute("SELECT id, state FROM tasks WHERE symbol=?", (name,)).fetchone()
+        if row is None and address:
+            # A renamed function (func_XXXXXXXX -> its real name) keeps its task, state and history.
+            row = conn.execute("SELECT id, state FROM tasks WHERE address=? AND unit=?", (address, unit)).fetchone()
+            if row is not None:
+                add_note(conn, row["id"], "server", f"renamed to {name}")
+                conn.execute("UPDATE tasks SET symbol=? WHERE id=?", (name, row["id"]))
         if row is None:
             state = "skipped" if name in skip else "open"
             conn.execute("INSERT INTO tasks (unit, symbol, address, instructions, named, priority, state) "

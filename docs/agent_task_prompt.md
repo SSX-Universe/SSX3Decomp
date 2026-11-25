@@ -34,7 +34,13 @@ for review. Read these first and follow them: [AGENTS.md](../AGENTS.md),
      10 attempts.
    - `python3 scripts/agent_client.py giveup --notes "<what blocks you>"` if you can't get there (missing
      class layout, needs a file split, needs varargs, and so on). Good notes help the next attempt.
+   - If the function already has a section in `docs/problematic_functions.md` (a known dead end), don't spend
+     the 10 attempts: try anything that section doesn't list, then `giveup` and cite the section.
 6. Go back to step 1.
+
+Useful lookups: `python3 scripts/psp_class.py <class>` (PSP member layout; PS2 bools are 4 bytes, so later
+members shift), `python3 scripts/vtable_slots.py <class|0xVTABLE>` (retail virtual order; `--has <symbol>` finds
+the vtables and slot of a function), `python3 scripts/devvy_body.py <symbol>` (DevvyDont structure, a hint only).
 
 ## Writing the header
 

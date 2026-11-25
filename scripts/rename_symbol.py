@@ -77,6 +77,9 @@ def main():
                 open(path, "w", encoding="utf-8", errors="surrogateescape", newline="").write(new_src)
                 changed += 1
     print(f"{len(pairs)} names: {len(pairs) - len(added)} renamed, {len(added)} added; {changed} source files updated")
+    if pairs:
+        print("Now run `python3 configure.py -c -o` (then ninja): until splat regenerates asm/nonmatchings under the")
+        print("new names, the build and check_func.py can't find the renamed functions.")
 
 
 if __name__ == "__main__":
