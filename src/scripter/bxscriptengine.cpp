@@ -82,7 +82,7 @@ INCLUDE_ASM("scripter/bxscriptengine", func_00282790);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282798);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_002827F8);
+INCLUDE_ASM("scripter/bxscriptengine", GetRequestScriptIndex__15cBXScriptEnginei);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282838);
 
@@ -113,7 +113,7 @@ int cBXScriptEngine::GetRequestHandleFromPlayer(cScriptPlayerMain* pPlayer)
 }
 #endif
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282BF0);
+INCLUDE_ASM("scripter/bxscriptengine", GetRequestPlayerByReqHandle__15cBXScriptEnginei);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282C18);
 

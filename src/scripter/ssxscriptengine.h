@@ -46,6 +46,8 @@ public:
     void* DetachScript(int scriptIndex);
     int GetRequestHandleFromPlayer(cScriptPlayerMain* pPlayer);
     void StopScript(int requestHandle);
+    cScriptPlayerMain* GetRequestPlayerByReqHandle(int requestHandle);
+    int GetRequestScriptIndex(int requestHandle);
 
     /* 0x000 */ char Unknown000[0x2B0];
     /* 0x2B0 */ tBXScriptState* mpScriptDatabase;
@@ -134,6 +136,9 @@ struct tNISList {
     bool IsSkipAllowed();
     int GetScriptCategory(int index);
     int GetVideoCategory(int index);
+    bool IsVideo(tNISListEntry* entry);
+    cScriptPlayerMain* GetScriptPlayer(int index);
+    int GetScriptIndex(int index);
     void CheckOnLoading();
     void WaitOnPendingNextScript();
     void PlayNextScript();
@@ -196,5 +201,8 @@ public:
     /* 0x624 */ tNISList* mpIdleLists;
     /* 0x628 */ tSSXScriptBankInfo mScriptDataBanks[10];
 };
+
+// The script engine (small data, PSP name).
+extern cSSXScriptEngine* ScriptEngine;
 
 #endif /* SCRIPTER_SSXSCRIPTENGINE_H */

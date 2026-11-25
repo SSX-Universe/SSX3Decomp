@@ -66,6 +66,7 @@ public:
     cBXNash* getNash() { return BXNash; }
     cInstanceMan* getInstanceMan() { return InstanceMan; }
     void setPreloadState(int iNextState);
+    bool canUserActivatePauseMenu();
     cTransitionMan* getTransitionMan(int viewIndex);
 
     // The PSP build has AI at 0x14 and BXNash at 0x28 (8 bytes further on), the same managers up to

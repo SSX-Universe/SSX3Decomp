@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,301 | 8.62% |
+| Matching | 1,304 | 8.64% |
 | Partial | 40 | 0.27% |
-| Not started | 13,751 | 91.11% |
+| Not started | 13,748 | 91.09% |
 | **Total** | **15,092** | |
 
-Code matched: 83,472 of 3,321,060 bytes (2.51%).
+Code matched: 83,912 of 3,321,060 bytes (2.53%).
 
 ## Per-file summary
 
@@ -29,7 +29,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
-| `scripter/ssxscriptengine` | 28 | 1 | 111 | 140 |
+| `scripter/ssxscriptengine` | 30 | 1 | 109 | 140 |
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
 | `ai/ridermetrix` | 17 | 0 | 48 | 65 |
 | `be/beintnewrace` | 14 | 1 | 15 | 30 |
@@ -58,6 +58,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uithing` | 6 | 1 | 11 | 18 |
 | `ai/rider` | 6 | 0 | 108 | 114 |
 | `fe/ovstatepause` | 6 | 0 | 2 | 8 |
+| `main/game` | 6 | 0 | 31 | 37 |
 | `main/gamerender` | 5 | 1 | 88 | 94 |
 | `main/sectionman` | 6 | 0 | 25 | 31 |
 | `path/pathsys` | 6 | 0 | 25 | 31 |
@@ -66,7 +67,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `be/beintscore` | 5 | 0 | 16 | 21 |
 | `fe/festatebigradio` | 5 | 0 | 29 | 34 |
-| `main/game` | 5 | 0 | 32 | 37 |
 | `object/movenode` | 5 | 0 | 56 | 61 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `scripter/scriptobj` | 5 | 0 | 3 | 8 |
@@ -6233,7 +6233,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/game`
 
-5 matching, 0 partial, 32 not started (37 total)
+6 matching, 0 partial, 31 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6242,6 +6242,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::setState(int, int, bool)` | Matching | 100.00% | 40 |
 | `cGame::setPreloadState(int)` | Matching | 100.00% | 8 |
 | `cGame::isPreloadedStateReady` | Matching | 100.00% | 72 |
+| `cGame::canUserActivatePauseMenu` | Matching | 99.95% | 152 |
 
 ### `main/gamemode`
 
@@ -7023,11 +7024,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-28 matching, 1 partial, 111 not started (140 total)
+30 matching, 1 partial, 109 not started (140 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `tNISList::GetVideoCategory(int)` | Matching | 100.00% | 112 |
+| `tNISList::GetScriptIndex(int)` | Matching | 100.00% | 144 |
 | `tNISList::IsSkipAllowed` | Matching | 100.00% | 96 |
 | `tNISList::PlayNextScriptOnAvailable` | Matching | 100.00% | 56 |
 | `tSSXScriptBankInfo::Clear` | Matching | 100.00% | 24 |
@@ -7039,6 +7041,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::AttachAnchorDataTable(int, char const *)` | Matching | 99.94% | 72 |
 | `cSSXScriptEngine::GetBankNumberByDataIdentifier(int, int)` | Partial | 99.83% | 96 |
 | `tNISList::OnScriptPlay(int, cScriptPlayerMain *)` | Matching | 99.50% | 80 |
+| `tNISList::GetScriptPlayer(int)` | Matching | 97.22% | 144 |
 | `tNISList::GetScriptCategory(int)` | Matching | 96.43% | 112 |
 | `cSSXScriptEngine::ResetIdleListAll` | Matching | 95.45% | 88 |
 | `tNISList::OnScriptStop(int, cScriptPlayerMain *)` | Matching | 95.00% | 80 |

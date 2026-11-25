@@ -1313,6 +1313,10 @@ restoreFrame__12cPlaybackMan = 0x0026CC18; //type:func
 
 readFromReplayFrame__8cFlagSetP14cBxReplayFrame = 0x0034C378; //type:func
 
+IsVideo__8tNISListP13tNISListEntry = 0x00277DD8; //type:func
+GetRequestPlayerByReqHandle__15cBXScriptEnginei = 0x00282BF0; //type:func
+GetRequestScriptIndex__15cBXScriptEnginei = 0x002827F8; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

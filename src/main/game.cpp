@@ -1,4 +1,5 @@
 #include "common.h"
+#include "scripter/ssxscriptengine.h"
 #include "main/game.h"
 #include "main/gamestate.h"
 
@@ -113,4 +114,22 @@ INCLUDE_ASM("main/game", readFromReplayFrame__5cGameP15cReplayFramePtr);
 INCLUDE_ASM("main/game", activatePauseMenu__5cGameb);
 
 INCLUDE_ASM("main/game", canUserActivatePauseMenu__5cGame);
+#ifdef SKIP_ASM
+// Not during (or while switching to) states 1, 5, 10 or 14, nor while a script forbids it.
+bool cGame::canUserActivatePauseMenu()
+{
+    int pending = mPendingStateID;
+    if (pending != 0) {
+        if (pending == 5 || pending == 14 || pending == 1 || pending == 10) {
+            return false;
+        }
+    }
+    bool allowed = false;
+    if (ScriptEngine->IsPauseMenuAllowed()) {
+        int current = mCurrentStateID;
+        allowed = current != 5 && current != 14 && current != 1 && current != 10;
+    }
+    return allowed;
+}
+#endif
 

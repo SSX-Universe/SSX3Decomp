@@ -61,8 +61,47 @@ int tNISList::GetVideoCategory(int index)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetScriptIndex__8tNISListi);
+#ifdef SKIP_ASM
+// A queued script's index, from the entry or from its request; -1 for videos and unknown entries.
+int tNISList::GetScriptIndex(int index)
+{
+    if (index >= mList.GetNumEntries()) {
+        return -1;
+    }
+    tNISListEntry* entry = &mList[index];
+    if (IsVideo(entry)) {
+        return -1;
+    }
+    int scriptIndex = entry->scriptIndex;
+    if (scriptIndex < 0) {
+        int handle = entry->scriptHandle;
+        scriptIndex = -1;
+        if (handle >= 0) {
+            scriptIndex = mpNISEngine->GetRequestScriptIndex(handle);
+        }
+    }
+    return scriptIndex;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetScriptPlayer__8tNISListi);
+#ifdef SKIP_ASM
+// The player running a queued script, or 0 (videos have none).
+cScriptPlayerMain* tNISList::GetScriptPlayer(int index)
+{
+    if (index < mList.GetNumEntries()) {
+        tNISListEntry* entry = &mList[index];
+        if (IsVideo(entry)) {
+            return 0;
+        }
+        if (entry->scriptHandle < 0) {
+            return 0;
+        }
+        return mpNISEngine->GetRequestPlayerByReqHandle(entry->scriptHandle);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetState__8tNISList);
 #ifdef SKIP_ASM
@@ -186,7 +225,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", DoTransitionToNext__8tNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", DoPause__8tNISListbT1);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00277DD8);
+INCLUDE_ASM("scripter/ssxscriptengine", IsVideo__8tNISListP13tNISListEntry);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00277DE8);
 
