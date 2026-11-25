@@ -26,6 +26,7 @@ public:
 class cUIGroup : public cUIThing {
 public:
     virtual cUIThing* getObjectByHashName(unsigned int hashName);
+    virtual void updateLocale();
     virtual void render2D(float x, float y);
     virtual void update(unsigned short frame);
 
