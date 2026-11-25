@@ -14,6 +14,7 @@ public:
     cScriptObjCamera(int objType);
     void PauseObjScript();
     void ResumeObjScript();
+    void SetCameraManager(cScriptObjCameraManager* manager);
 
     cCameraAlgorithm* GetCameraAlgorithm() const { return mpCameraAlgorithm; }
 
