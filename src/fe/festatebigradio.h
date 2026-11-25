@@ -22,7 +22,10 @@ public:
     void updateCurrentlyPlaying();
     int getSongCost(int songIndex);
     bool onGainTransition(bool bFirstTime);
+    void updatePlayListSongTitles();
+    void updatePlayListCheckMarks();
     void updatePlayListArrows();
+    void updatePlayListCounter();
     void updateButtonsText(int);
     void updateHelpText(int);
 
