@@ -18,6 +18,7 @@ public:
     virtual cScriptEntity* GetScriptEntity(int index);
     void InitScriptObject();
     void DeInitScriptObject();
+    bool IsInUse() const { return mInUse > 0; }
 
     /* 0x0 */ int mObjType;
     /* 0x4 */ int mObjID;
