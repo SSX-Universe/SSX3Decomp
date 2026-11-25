@@ -22,6 +22,16 @@ INCLUDE_ASM("sound/bankmanager", func_0028B6C8);
 INCLUDE_ASM("sound/bankmanager", func_0028B730);
 
 INCLUDE_ASM("sound/bankmanager", Attach__13cBankInstancePci);
+#ifdef SKIP_ASM
+void cBankInstance::Attach(char* pMainMemData, int iMainMemSize)
+{
+    UnAttach();
+    mpMainMemData = pMainMemData;
+    mMainMemDataSize = iMainMemSize;
+    SNDbankadd(&mBankHandle, pMainMemData);
+    mBankStatus = 1;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", UnAttach__13cBankInstance);
 #ifdef SKIP_ASM
