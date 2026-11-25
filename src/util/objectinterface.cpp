@@ -39,6 +39,12 @@ int cObjectInterface::getAITick()
 #endif
 
 INCLUDE_ASM("util/objectinterface", getFlagManager__16cObjectInterface);
+#ifdef SKIP_ASM
+cFlagManager* cObjectInterface::getFlagManager()
+{
+    return SSXApp->getGame()->getFlagManager();
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", makeDead__16cObjectInterfaceP15tInstanceRecordPC13tMakeDeadData);
 

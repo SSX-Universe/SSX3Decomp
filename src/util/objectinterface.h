@@ -5,6 +5,7 @@
 
 class cBXNash;
 class cInstanceMan;
+class cFlagManager;
 
 // Static accessors that game objects use to reach the game's managers.
 class cObjectInterface {
@@ -13,6 +14,7 @@ public:
     static int getAITick();
     static float getUpdateTime();
     static cInstanceMan* getInstanceMan();
+    static cFlagManager* getFlagManager();
 };
 
 #endif /* UTIL_OBJECTINTERFACE_H */
