@@ -9,6 +9,7 @@ class cMCOverlayManager;
 // apart than in the PSP build. Only the members used by decompiled code are declared.
 class cFEMemCard {
 public:
+    void exit();
     void exitSave();
     int checkNextAvailableDevice(cMCOverlayManager* manager, int device, bool previous);
     void SetLoadPressed(bool pressed);
