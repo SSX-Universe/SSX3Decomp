@@ -22,6 +22,26 @@ public:
     /* 0x0 */ cLunoTableData* Data;
 };
 
+enum eLunoVarType {
+    kLunoVarNil = 0,
+    kLunoVarTable = 4,
+};
+
+// A Luno script value. Size 0xC: the value (a table reference when the type is 4) at 0x0 and its type at 0x8.
+class cLunoVar {
+public:
+    ~cLunoVar();
+
+    // A value of type table is a cLunoTable stored in place (a class with a constructor can't be a union member).
+    /* 0x0 */ union {
+        int Int;
+        float Float;
+        cLunoTableData* TableData;
+    };
+    /* 0x4 */ int Unknown4;
+    /* 0x8 */ eLunoVarType Type;
+};
+
 } // namespace luno
 
 #endif /* LUNO_LUNOTABLE_H */
