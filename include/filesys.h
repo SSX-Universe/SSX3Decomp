@@ -3,6 +3,11 @@
 
 // Stand-in for EA's C file-system library (FILE_*, FILESYS_*), until its real header is reconstructed.
 
+// File information filled in by FILESYS_bypassqueuefileinfo. Only the size is known so far.
+struct tFileInfo {
+    /* 0x00 */ int Size;
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -10,6 +15,9 @@ extern "C" {
 // Loads a whole file into a newly allocated buffer and stores its length in *size (if size isn't null).
 // Returns the buffer, or 0 if the file couldn't be read.
 char* FILE_loadsize(const char* name, int* size, int memFlags);
+
+// Fills in *info for a file without going through the async queue. Returns 1 when the file was found.
+int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, tFileInfo* info);
 
 #ifdef __cplusplus
 }

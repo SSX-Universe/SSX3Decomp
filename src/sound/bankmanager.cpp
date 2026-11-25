@@ -92,6 +92,12 @@ void cBankManager::BANK_Attach(int Bank, char* pMainMemData, int iMainMemSize)
 #endif
 
 INCLUDE_ASM("sound/bankmanager", BANK_UnAttach__12cBankManageri);
+#ifdef SKIP_ASM
+void cBankManager::BANK_UnAttach(int Bank)
+{
+    mBank[Bank].UnAttach();
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", func_0028BEB8);
 

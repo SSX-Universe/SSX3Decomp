@@ -74,7 +74,7 @@ INCLUDE_ASM("be/beintmission", getMissionIdx__C19cBEMissionInterfaceUi);
 int cBEMissionInterface::getMissionIdx(unsigned int missionID) const
 {
     for (int i = 0; i < 88; i++) {
-        if (D_0043EE10[i].uiMissionID == missionID) {
+        if (cBELibrary::missionInfo[i].uiMissionID == missionID) {
             return i;
         }
     }

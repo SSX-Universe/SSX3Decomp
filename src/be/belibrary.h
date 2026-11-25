@@ -102,6 +102,13 @@ public:
     /* 0x14 */ char Unknown14[0x8];
 };
 
+// One mission of the back-end library: 0x24 bytes on the PS2 (the PSP build's tBEMissionInfoDB is 0x4C and
+// holds strings where the PS2 has hashes). Only the members used by decompiled code are declared.
+struct tBEMissionInfoDB {
+    /* 0x00 */ unsigned int uiMissionID;
+    /* 0x04 */ char Unknown04[0x20];
+};
+
 // The back end's static game data tables. Only the tables used by decompiled code are declared.
 // A location's map picture and its session count (same layout as the PSP build).
 struct tBEPictureDB {  // size 0x2C
@@ -120,6 +127,7 @@ public:
     static cBEPlayerDB playerDB[];
     static tBELocationDB locationDB[kMAX_LOCATIONS];
     static tBESectionDB sectionDB[60];
+    static tBEMissionInfoDB missionInfo[88]; // 52 in the PSP build
     static tBEPictureDB pictureDB[22];
 };
 
