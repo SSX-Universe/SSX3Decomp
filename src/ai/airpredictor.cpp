@@ -22,6 +22,14 @@ INCLUDE_ASM("ai/airpredictor", reset__13cAirPredictor);
 INCLUDE_ASM("ai/airpredictor", func_00113200);
 
 INCLUDE_ASM("ai/airpredictor", startLaunchIntoAir__13cAirPredictorRC8t4VectorT1f);
+#ifdef SKIP_ASM
+void cAirPredictor::startLaunchIntoAir(const t4Vector& launchPos, const t4Vector& launchVel, float terminalVel)
+{
+    reset();
+    TerminalVel = terminalVel;
+    initLaunch(launchPos, launchVel);
+}
+#endif
 
 INCLUDE_ASM("ai/airpredictor", initLaunch__13cAirPredictorRC8t4VectorT1);
 #ifdef SKIP_ASM
