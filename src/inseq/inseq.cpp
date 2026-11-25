@@ -206,6 +206,12 @@ INCLUDE_ASM("inseq/inseq", Init__17cScriptPlayerMainPCcP6cInSeqi);
 INCLUDE_ASM("inseq/inseq", DeInit__17cScriptPlayerMain);
 
 INCLUDE_ASM("inseq/inseq", SetPlaySpeed__17cScriptPlayerMainf);
+#ifdef SKIP_ASM
+void cScriptPlayerMain::SetPlaySpeed(float speed)
+{
+    mPlaySpeed = speed;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00274810);
 
