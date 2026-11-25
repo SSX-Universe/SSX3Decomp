@@ -103,12 +103,24 @@ public:
 };
 
 // The back end's static game data tables. Only the tables used by decompiled code are declared.
+// A location's map picture and its session count (same layout as the PSP build).
+struct tBEPictureDB {  // size 0x2C
+    /* 0x00 */ int iLocationID;
+    /* 0x04 */ char strFileName[20];
+    /* 0x18 */ int numSessionPoints;
+    /* 0x1C */ float world_topleft_x;
+    /* 0x20 */ float world_topleft_y;
+    /* 0x24 */ float world_bottomright_x;
+    /* 0x28 */ float world_bottomright_y;
+};
+
 class cBELibrary {
 public:
     static cBERaceDB raceDB;
     static cBEPlayerDB playerDB[];
     static tBELocationDB locationDB[kMAX_LOCATIONS];
     static tBESectionDB sectionDB[60];
+    static tBEPictureDB pictureDB[22];
 };
 
 #endif /* BE_BELIBRARY_H */
