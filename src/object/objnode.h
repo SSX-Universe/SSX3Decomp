@@ -33,6 +33,22 @@ public:
     // vtable pointer at 0xC
 };
 
+// A node with a type and root-transform flags (cTypeObjNodeState). Size 0x14 (PSP 0x10). Virtual order from
+// the retail cTypeObjNode vtable (0x00491E80): it adds one slot (14) to cObjNode's.
+class cTypeObjNode : public cObjNode {
+public:
+    virtual bool shouldRebound();
+
+    /* 0x10 */ char Unknown10[0x4]; // cTypeObjNodeState base: ObjNodeType, Flags
+};
+
+// A node with a render sort index (cSortObjNodeState). Size 0x18 (PSP 0x14). Its retail vtable (0x00491E00)
+// adds no slots.
+class cSortObjNode : public cTypeObjNode {
+public:
+    /* 0x14 */ char Unknown14[0x4]; // cSortObjNodeState base
+};
+
 // Keeps the objects in buckets. Each bucket has a main list (Head..Tail) and a list of nodes waiting
 // to be added (AddHead..AddTail), each bounded by sentinel nodes. Size 0xC.
 class cBucketMan {

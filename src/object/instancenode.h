@@ -4,8 +4,13 @@
 #include "common.h"
 #include "vector.h"
 #include "wscript/wscriptman.h"
+#include "object/objnode.h"
 
 class cInstanceNode;
+class cBeing;
+class cWorldIntersectType;
+class tCollideInfo;
+class tIntersectInfo;
 
 // A placed world instance. The PS2 record is laid out differently from the PSP one (m_pActiveNode is at
 // 0x98 there). Only the members used by decompiled code are declared.
@@ -32,13 +37,48 @@ public:
     /* 0xC */ tInstanceManRecord* Instances;
 };
 
-// Only the members used by decompiled code are declared.
-class cInstanceNode {
+// A node that drives a placed world instance. Size 0x1C (PSP 0x18). Virtual order from the retail vtable
+// (0x00491C80, 46 slots): slots 15-46 are its new virtuals, in the PSP declaration order (names and
+// signatures from the PSP build); cMoveNode overrides exactly the PSP overrides among them.
+class cInstanceNode : public cSortObjNode {
 public:
     void setActiveNode(tInstanceRecord* instance);
     void getBoundBoxInfo(tBoundBox& box, float& radius) const;
 
-    /* 0x00 */ char Unknown00[0x1C];
+    virtual bool updateNode();
+    virtual bool isMoveNode();
+    virtual bool isComplete();
+    virtual void throwMe(const t4Vector& velocity);
+    virtual void* getNodeState();
+    virtual bool hasFocusCount() const;
+    virtual int incFocusCount(tInstanceRecord* instance);
+    virtual int decFocusCount(tInstanceRecord* instance);
+    virtual int getFocusCount() const;
+    virtual const t4Matrix* getRootTransform();
+    virtual const t4Matrix* getRootTransform(tInstanceRecord* instance);
+    virtual bool hasAnimMats() const;
+    virtual const t4Matrix* getAnimMats();
+    virtual const t4Matrix* getInstAnimMats(tInstanceRecord* instance);
+    virtual const t4Matrix* getAnimMat(int index);
+    virtual float getAnimFrame() const;
+    virtual int getAnimDir() const;
+    virtual int frameUpdateEvent(float frame);
+    virtual void makeAnimMats(const t4Matrix* root, t4Matrix* mats);
+    virtual void expire(const bool runScript);
+    virtual void loseFocus();
+    virtual void signal(int signal, float value);
+    virtual void makeActive();
+    virtual bool hasIntersect() const;
+    virtual int intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags);
+    virtual void onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
+    virtual void setDebounce(float time);
+    virtual void updateIntersectInfo(tIntersectInfo& info);
+    virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
+    virtual bool hasBoundBox();
+    virtual const tBoundBox* getBoundBox() const;
+    virtual bool isFlexRail() const;
+
+    /* 0x18 */ char Unknown18[0x4];
 };
 
 #endif /* OBJECT_INSTANCENODE_H */

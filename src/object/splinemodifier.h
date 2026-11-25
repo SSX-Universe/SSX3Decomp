@@ -14,9 +14,12 @@ public:
     void decFocusCount(tInstanceRecord* instance);
     void updateRootTransform();
     void updateNodes();
+    void postUpdate();
 
     /* 0x00 */ char Unknown00[0x34];
     /* 0x34 */ int FocusCount;
+    /* 0x38 */ char Unknown38[0x8];  // AnimMats, Nodes (PSP 0x50, 0x54)
+    /* 0x40 */ tInstanceRecord* Instance; // PSP 0x58
 };
 
 #endif /* OBJECT_SPLINEMODIFIER_H */
