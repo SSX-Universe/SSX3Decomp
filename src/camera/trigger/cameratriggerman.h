@@ -26,6 +26,7 @@ public:
 
 class cCameraTriggerMan {
 public:
+    int loadTriggers(const char* fileName);
     void streamIn(char* fileBuffer);
     void setTriggers(int type);
     void setInGameTriggers();

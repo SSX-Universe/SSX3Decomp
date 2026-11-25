@@ -57,7 +57,21 @@ INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CA18);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", purge__17cCameraTriggerMan);
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", cCameraTriggerMan_loadTriggers);
+INCLUDE_ASM("camera/trigger/cameratriggerman", loadTriggers__17cCameraTriggerManPCc);
+#ifdef SKIP_ASM
+// Loads a trigger file; the new triggers aren't in the spatial tree yet.
+int cCameraTriggerMan::loadTriggers(const char* fileName)
+{
+    int result = TriggerList.loadFromFile(fileName);
+    if (result != 0) {
+        return result;
+    }
+    for (int i = 0; i < TriggerList.NumTriggers; i++) {
+        TriggerList.Triggers[i]->SpaceNode.Trigger = 0;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", streamIn__17cCameraTriggerManPc);
 
