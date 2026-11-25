@@ -19,6 +19,7 @@ class cUIEngine;
 class cUIState : public cListNode {
 public:
     cUIEngine* getEngine() { return mpEngine; }
+    cUIState* getParentState();
     unsigned int getHashName() const { return mHashName; }
     void setEnabled(bool enabled) { mEnabled = enabled; }
     void setExplicit(bool isExplicit) { mExplicit = isExplicit; }
