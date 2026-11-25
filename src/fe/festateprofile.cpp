@@ -6,6 +6,12 @@ INCLUDE_ASM("fe/festateprofile", __19cFEStateProfileLoadP9cUIEngineiUc);
 INCLUDE_ASM("fe/festateprofile", cFEStateProfileLoad_onCreateScreen);
 
 INCLUDE_ASM("fe/festateprofile", onRender2D__19cFEStateProfileLoad);
+#ifdef SKIP_ASM
+void cFEStateProfileLoad::onRender2D()
+{
+    cUIState::onRender2D();
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", onWidgetMenu__19cFEStateProfileLoadP7cUIMenuUiUi);
 
