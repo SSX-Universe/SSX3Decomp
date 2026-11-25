@@ -9,6 +9,13 @@
 #include "ai/focusbox.h"
 
 INCLUDE_ASM("ai/rider", evDangerLevelChange__12cRiderMetrixi);
+#ifdef SKIP_ASM
+// A danger level change is worth nothing (compare evAutoResetSurface).
+float cRiderMetrix::evDangerLevelChange(int level)
+{
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_0011A0D0);
 
