@@ -1554,6 +1554,14 @@ void cMCOverlayManager::WriteFailed(bool cancel)
 INCLUDE_ASM("main/memcard", func_00241200);
 
 INCLUDE_ASM("main/memcard", ReadFailed__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::ReadFailed()
+{
+    mpMemCard->SetReadFailed();
+    SetState(kMCOverlay_LoadFailed);
+    callbackReadFailed();
+}
+#endif
 
 INCLUDE_ASM("main/memcard", func_002412A0);
 
