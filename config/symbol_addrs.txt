@@ -1394,6 +1394,9 @@ _$_21cScriptDatabaseObject = 0x0027CE58; //type:func
 AddObject__21cScriptDatabaseObjectP13cScriptObject = 0x0027CEA8; //type:func
 RemoveObject__21cScriptDatabaseObjecti = 0x0027CF88; //type:func
 
+IsMatchingEntity__12cScriptObjGSP19cScriptPlayerEntityi = 0x0027C040; //type:func
+OnEndObjectUse__12cScriptObjGSi = 0x0027C020; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "scripter/scriptobjgs.h"
 #include "realmem.h"
 #include "stdio.h"
 #include "asyncfile.h"
@@ -723,3 +724,85 @@ int cSSXScriptEngine::IsBankLoading(int bankNum)
 
 INCLUDE_ASM("scripter/ssxscriptengine", ClearNISPlayListState__16cSSXScriptEngine);
 
+INCLUDE_ASM("scripter/ssxscriptengine", __12cScriptObjGS);
+#ifdef SKIP_ASM
+// Emitted here, where cSSXScriptEngine's mObjectGameState member is constructed.
+cScriptObjGS::cScriptObjGS() : cScriptObject(4)
+{
+}
+#endif
+
+INCLUDE_ASM("scripter/ssxscriptengine", OnEndObjectUse__12cScriptObjGSi);
+#ifdef SKIP_ASM
+void cScriptObjGS::OnEndObjectUse(int playerId)
+{
+    cScriptObject::OnEndObjectUse(playerId);
+}
+#endif
+
+INCLUDE_ASM("scripter/ssxscriptengine", IsMatchingEntity__12cScriptObjGSP19cScriptPlayerEntityi);
+#ifdef SKIP_ASM
+// Only script entities of type 6 drive the game state.
+bool cScriptObjGS::IsMatchingEntity(cScriptPlayerEntity* pEntity, int type)
+{
+    return type == 6;
+}
+#endif
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C050);
+
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXScriptHeader__FP17cScriptPlayerMain);
+
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXScriptHeader__FPCc);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C098);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C0A0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C0C0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C0F0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C2A8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C2B0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C2D0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C300);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C4B8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C4C0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C4E0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C510);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6A0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6A8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6C8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6F8);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C888);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C890);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C8B0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C8E0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C958);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C960);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C980);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C9B0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027CBB0);
+
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027CC28);

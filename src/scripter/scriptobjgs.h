@@ -1,1 +1,19 @@
-//Known file in project
+#ifndef SCRIPTER_SCRIPTOBJGS_H
+#define SCRIPTER_SCRIPTOBJGS_H
+
+#include "common.h"
+#include "scripter/scriptentity.h"
+#include "scripter/scriptobj.h"
+
+// The script object for the game state (object type 4). Size 0x1C, same as the PSP build. Only what
+// decompiled code uses is declared; the virtuals follow the retail vtables 0x004822E0 (entity part) and
+// 0x00482318 (object part).
+class cScriptObjGS : public cScriptEntity, public cScriptObject {
+public:
+    cScriptObjGS();
+    virtual ~cScriptObjGS();
+    virtual bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
+    virtual void OnEndObjectUse(int playerId);
+};
+
+#endif /* SCRIPTER_SCRIPTOBJGS_H */

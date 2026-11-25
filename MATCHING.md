@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,396 | 9.25% |
+| Matching | 1,401 | 9.28% |
 | Partial | 47 | 0.31% |
-| Not started | 13,649 | 90.44% |
+| Not started | 13,644 | 90.41% |
 | **Total** | **15,092** | |
 
-Code matched: 94,520 of 3,321,064 bytes (2.85%).
+Code matched: 94,856 of 3,321,120 bytes (2.86%).
 
 ## Per-file summary
 
@@ -29,7 +29,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
-| `scripter/ssxscriptengine` | 40 | 1 | 99 | 140 |
+| `scripter/ssxscriptengine` | 43 | 1 | 128 | 172 |
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
 | `be/beintmission` | 18 | 1 | 33 | 52 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
@@ -532,6 +532,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
 | `scripter/scriptentitycam` | 1 | 0 | 2 | 3 |
+| `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
+| `scripter/scriptobjgs` | 1 | 0 | 0 | 1 |
 | `scripter/videngine` | 1 | 0 | 6 | 7 |
 | `sound/asyncsys` | 1 | 0 | 6 | 7 |
 | `sound/audiointerface` | 1 | 0 | 0 | 1 |
@@ -856,10 +858,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `17938`
 
 0 matching, 0 partial, 3 not started (3 total)
-
-### `17CFD0`
-
-0 matching, 0 partial, 32 not started (32 total)
 
 ### `181458`
 
@@ -7076,11 +7074,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptobjevent`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScriptObjEvent::~cScriptObjEvent(void)` | Matching | 95.38% | 104 |
 
 ### `scripter/scriptobjgs`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cScriptObjGS::~cScriptObjGS(void)` | Matching | 95.38% | 104 |
 
 ### `scripter/scriptobjrider`
 
@@ -7103,7 +7109,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-40 matching, 1 partial, 99 not started (140 total)
+43 matching, 1 partial, 128 not started (172 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7139,6 +7145,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::IsLoadTrackComplete` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::IsPauseMenuAllowed` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::OnPendingDataCancelled(int)` | Matching | 94.44% | 72 |
+| `cScriptObjGS::cScriptObjGS(void)` | Matching | 94.00% | 80 |
 | `tNISList::GetState` | Matching | 93.75% | 64 |
 | `tNISList::IsPauseMenuAllowed` | Matching | 93.75% | 64 |
 | `cSSXScriptEngine::DetachAnchorDataTable(int)` | Matching | 93.69% | 64 |
@@ -7148,6 +7155,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tNISList::Pause(bool)` | Matching | 87.50% | 32 |
 | `tNISList::GetLength` | Matching | 87.50% | 32 |
 | `cSSXScriptEngine::Render` | Matching | 87.50% | 32 |
+| `cScriptObjGS::OnEndObjectUse(int)` | Matching | 87.50% | 32 |
+| `cScriptObjGS::IsMatchingEntity(cScriptPlayerEntity *, int)` | Matching | 75.00% | 16 |
 
 ### `scripter/videngine`
 
