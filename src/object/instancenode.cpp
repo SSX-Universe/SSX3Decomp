@@ -37,7 +37,7 @@ INCLUDE_ASM("object/instancenode", func_0034FED8);
 
 INCLUDE_ASM("object/instancenode", func_00350288);
 
-INCLUDE_ASM("object/instancenode", cInstanceNode_getBoundBoxInfo);
+INCLUDE_ASM("object/instancenode", getBoundBoxInfo__C13cInstanceNodeR9tBoundBoxRf);
 
 INCLUDE_ASM("object/instancenode", func_00350698);
 
