@@ -8,6 +8,7 @@
 // decompiled code are declared.
 class cBankSys : virtual public cBankManager {
 public:
+    void SFX_Bank(int bank);
     void SFX_Patch(int patch);
 
     // virtual base pointer (cBankManager) at 0x0
