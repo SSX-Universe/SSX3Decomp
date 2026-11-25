@@ -80,6 +80,12 @@ INCLUDE_ASM("animation/animsequencer", setSubAnimTime__13cAnimSequenceif);
 INCLUDE_ASM("animation/animsequencer", func_00313D10);
 
 INCLUDE_ASM("animation/animsequencer", setSubAnimWeight__13cAnimSequenceif);
+#ifdef SKIP_ASM
+void cAnimSequence::setSubAnimWeight(int index, float weight)
+{
+    SubAnims[index].Weight = weight;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", setSubAnimType__13cAnimSequenceiQ213cAnimSequence13eSequenceType);
 
