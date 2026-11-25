@@ -23,7 +23,7 @@ INCLUDE_ASM("object/flagnode", func_0034AFE8);
 
 INCLUDE_ASM("object/flagnode", func_0034B038);
 
-INCLUDE_ASM("object/flagnode", func_0034B168);
+INCLUDE_ASM("object/flagnode", RemoveFlag__8cFlagSetP15tInstanceRecord);
 
 INCLUDE_ASM("object/flagnode", cFlagSet_CreateMesh);
 
@@ -46,6 +46,17 @@ INCLUDE_ASM("object/flagnode", _$_12cFlagManager);
 INCLUDE_ASM("object/flagnode", AddFlag__12cFlagManagerP15tInstanceRecordP10tFlagState);
 
 INCLUDE_ASM("object/flagnode", RemoveFlag__12cFlagManagerP15tInstanceRecord);
+#ifdef SKIP_ASM
+// Takes the instance's flag out of whichever set holds it.
+void cFlagManager::RemoveFlag(tInstanceRecord* instance)
+{
+    for (int i = 0; i < 15; i++) {
+        if (!mFlagSets[i].Empty() && mFlagSets[i].RemoveFlag(instance)) {
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", update__12cFlagManager);
 

@@ -16,6 +16,18 @@ INCLUDE_ASM("replay/playbackman", func_0026C998);
 INCLUDE_ASM("replay/playbackman", func_0026C9F0);
 
 INCLUDE_ASM("replay/playbackman", restart__12cPlaybackMan);
+#ifdef SKIP_ASM
+// Stops, then clears the current recording so it starts again from nothing.
+void cPlaybackMan::restart()
+{
+    stop();
+    State = 0;
+    SaveFrame = false;
+    if (CurrentFrame != 0) {
+        CurrentFrame->reset();
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", func_0026CAF8);
 

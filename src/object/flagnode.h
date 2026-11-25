@@ -4,12 +4,16 @@
 #include "common.h"
 #include "object/objnode.h"
 
+struct tInstanceRecord;
+
 // One set of flags of the same kind. Size 0x188. Only the members used by decompiled code are declared.
 class cFlagSet {
 public:
     void render();
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
+    bool Empty() { return mCurrentNumInstances == 0; }
+    bool RemoveFlag(tInstanceRecord* instance);
 
     /* 0x00 */ char Unknown00[0x5C];
     /* 0x5C */ int mCurrentNumInstances;
@@ -23,6 +27,7 @@ public:
     virtual void render();
     virtual void writeToReplayFrame(cBxReplayFrame* frame);
     virtual void readFromReplayFrame(cBxReplayFrame* frame);
+    void RemoveFlag(tInstanceRecord* instance);
 
     /* 0x10 */ float mCurrentWindFactor;
     /* 0x14 */ float mWindBase;

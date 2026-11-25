@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "be/beintplayer.h"
+#include "be/be.h"
 #include "be/belibrary.h"
 
 // The location missions are looked up for (unnamed global; the PSP build reads it as a field of a larger
@@ -22,6 +23,8 @@ public:
     bool isSessionPoint(int index, eBELocationID location) const;
     int getMissionIdx(unsigned int missionID) const;
     int getNumberMissionsOnTrack(eBELocationID location) const;
+    int getNumberMissionsOnPeak(eBEPeakID peak) const;
+    int getNumberCompletedMissionsOnTrack(eBELocationID location, eBEMedalID medal) const;
     int getNumberMissions() const;
     unsigned short* getMissionName(unsigned int missionID);
     unsigned short* getMissionNameID(unsigned int missionID);

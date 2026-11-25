@@ -1,8 +1,29 @@
 #include "common.h"
+#include "ui/uimenu.h"
 
 INCLUDE_ASM("ui/uigroup", func_00398638);
 
 INCLUDE_ASM("ui/uigroup", getObjectByHashName__8cUIGroupUi);
+#ifdef SKIP_ASM
+// The group itself, or the first child (searched recursively) with that hash name.
+cUIThing* cUIGroup::getObjectByHashName(unsigned int hashName)
+{
+    if (cUIThing::getObjectByHashName(hashName) != 0) {
+        return this;
+    }
+    cUIThing* child = static_cast<cUIThing*>(mList.first());
+    if (child != 0) {
+        do {
+            cUIThing* found = child->getObjectByHashName(hashName);
+            if (found != 0) {
+                return found;
+            }
+            child = static_cast<cUIThing*>(child->next());
+        } while (!child->isSentinel());
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uigroup", updateLocale__8cUIGroup);
 

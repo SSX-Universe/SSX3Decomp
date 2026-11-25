@@ -53,6 +53,22 @@ INCLUDE_ASM("ui/uistatestack", func_0039F718);
 INCLUDE_ASM("ui/uistatestack", func_0039F7B8);
 
 INCLUDE_ASM("ui/uistatestack", purgeNormalStates__13cUIStateStack);
+#ifdef SKIP_ASM
+// Marks every state on the normal stack for deletion (mode 7).
+void cUIStateStack::purgeNormalStates()
+{
+    cUIState* state = static_cast<cUIState*>(mStack.first());
+    if (state != 0) {
+        while (!state->isSentinel()) {
+            cUIState* next = static_cast<cUIState*>(state->next());
+            state->setMode(7);
+            state->setPendingDelete(true);
+            state->setEnabled(true);
+            state = next;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", func_0039F8C8);
 

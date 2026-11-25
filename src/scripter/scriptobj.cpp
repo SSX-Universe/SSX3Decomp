@@ -1,4 +1,5 @@
 #include "common.h"
+#include "scripter/scriptentity.h"
 #include "scripter/scriptdbobject.h"
 #include "scripter/scriptobj.h"
 
@@ -34,8 +35,26 @@ void cScriptObject::DeInitScriptObject()
 #endif
 
 INCLUDE_ASM("scripter/scriptobj", PauseObjScript__13cScriptObject);
+#ifdef SKIP_ASM
+void cScriptObject::PauseObjScript()
+{
+    int numEntities = GetNumScriptEntities();
+    for (int i = 0; i < numEntities; i++) {
+        GetScriptEntity(i)->PauseEntityScript();
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobj", ResumeObjScript__13cScriptObject);
+#ifdef SKIP_ASM
+void cScriptObject::ResumeObjScript()
+{
+    int numEntities = GetNumScriptEntities();
+    for (int i = 0; i < numEntities; i++) {
+        GetScriptEntity(i)->ResumeEntityScript();
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobj", OnStartObjectUse__13cScriptObjecti);
 #ifdef SKIP_ASM

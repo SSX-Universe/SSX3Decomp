@@ -10,6 +10,7 @@ class cUIState;
 class cUIStateStack {
 public:
     cUIState* pop(int count);
+    void purgeNormalStates();
     void pushExplicit(cUIState* state);
 
     /* 0x00 */ cList mStack;

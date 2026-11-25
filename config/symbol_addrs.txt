@@ -1362,6 +1362,11 @@ getNumHull__C10cWorldView = 0x003A9AB0; //type:func
 
 AsyncLoadScriptBank__16cSSXScriptEngineiPCciiPci = 0x0027B370; //type:func
 
+RemoveFlag__8cFlagSetP15tInstanceRecord = 0x0034B168; //type:func
+
+IsObjInUseByPlayer__21cScriptDatabaseObjectii = 0x0027D210; //type:func
+IsEntityInUseByPlayer__21cScriptDatabaseObjectii = 0x0027D2C8; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

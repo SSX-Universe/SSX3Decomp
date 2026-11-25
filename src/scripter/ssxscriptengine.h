@@ -196,6 +196,17 @@ struct tNISList {
     /* 0xC0 */ char UnknownC0[0xC];
 };
 
+// The script filter table loaded with a track (layout from the PSP build).
+struct tSSXHiveScriptFilterCategory {
+    /* 0x0 */ int numScripts;
+    /* 0x4 */ int scriptFilterPtr; // tSSXHiveScriptFilterPtr
+};
+
+struct tSSXHiveScriptFilterTableHeader {
+    /* 0x0 */ int numScriptCategories;
+    /* 0x4 */ tSSXHiveScriptFilterCategory scriptFilterCategoryStart;
+};
+
 struct tSSXScriptSetupInfoLinked : public tSSXScriptSetupInfo {
     /* 0x10 */ tSSXScriptSetupInfoLinked* pNext;
 };
@@ -230,10 +241,13 @@ public:
     bool OnDataUnavailable(int scriptDataIndex);
     void AsyncLoadScriptBank(int bankNum, const char* pFilename, int memFlags, int dataIdentifier, char* pMem, int memSize);
     void OnPendingDataCancelled(int dataIdentifier);
+    void PurgeTrack();
 
     /* 0x510 */ char Unknown510[0x28];
-    /* 0x538 */ void* mFilterTableAsyncHandle;
-    /* 0x53C */ char Unknown53C[0xC];
+    /* 0x538 */ int mFilterTableAsyncHandle;
+    /* 0x53C */ tSSXHiveScriptFilterTableHeader* mpFilterTableHeader;
+    /* 0x540 */ tSSXHiveScriptFilterCategory* mpCategoryFilterTable;
+    /* 0x544 */ tSSXScriptSetupInfoLinked* mpSetupInfoHeap;
     /* 0x548 */ tSSXScriptSetupInfoLinked* mpSetupInfoUnused; // PSP 0x53C
     /* 0x54C */ tNISList* mpNISLists;
     /* 0x550 */ int mPlayingNISList; // eNISList

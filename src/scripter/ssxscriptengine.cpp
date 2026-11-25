@@ -1,4 +1,5 @@
 #include "common.h"
+#include "realmem.h"
 #include "stdio.h"
 #include "asyncfile.h"
 #include "inseq/scriptplayermain.h"
@@ -400,6 +401,24 @@ INCLUDE_ASM("scripter/ssxscriptengine", ForcePlayUpdate__16cSSXScriptEnginei);
 INCLUDE_ASM("scripter/ssxscriptengine", AsyncLoadTrack__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", PurgeTrack__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+// Drops the track's script data: a pending filter-table load, the track bank and the filter table.
+void cSSXScriptEngine::PurgeTrack()
+{
+    if (mFilterTableAsyncHandle != 0) {
+        ASYNCFILE_cancel(mFilterTableAsyncHandle);
+        ASYNCFILE_release(mFilterTableAsyncHandle, 0, 0);
+        mNumAsyncs--;
+    }
+    PurgeScriptBank(1);
+    if (mpFilterTableHeader != 0) {
+        MEM_free(mpFilterTableHeader);
+    }
+    mFilterTableAsyncHandle = 0;
+    mpFilterTableHeader = 0;
+    mpCategoryFilterTable = 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsLoadTrackComplete__16cSSXScriptEngine);
 #ifdef SKIP_ASM

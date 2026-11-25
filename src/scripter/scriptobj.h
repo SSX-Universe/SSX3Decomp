@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+class cScriptEntity;
+
 // Only the members used by decompiled code are declared.
 class cScriptObject {
 public:
@@ -10,10 +12,12 @@ public:
     virtual ~cScriptObject();
     virtual void PauseObjScript();
     virtual void ResumeObjScript();
+    virtual void OnStartObjectUse(int playerId);
+    virtual void OnEndObjectUse(int playerId);
+    virtual int GetNumScriptEntities();
+    virtual cScriptEntity* GetScriptEntity(int index);
     void InitScriptObject();
     void DeInitScriptObject();
-    void OnStartObjectUse(int playerId);
-    void OnEndObjectUse(int playerId);
 
     /* 0x0 */ int mObjType;
     /* 0x4 */ int mObjID;

@@ -2,17 +2,45 @@
 #define REPLAY_PLAYBACKMAN_H
 
 #include "common.h"
+#include "realmem.h"
 
 // Plays back and records replays. State: 0 idle, 1 previewing, 2 performing (the PSP build also has 3 =
 // recording, which the PS2 build lacks). Only the members used by decompiled code are declared (PS2 offsets).
+// One recorded playback: the input stream and the AI state it starts from. Size 0x1C22C, same as the PSP build.
+struct tPlaybackInputBuffer {
+    /* 0x0 */ int Size;
+    /* 0x4 */ int Index;
+    /* 0x8 */ int IndexMax;
+    /* 0xC */ unsigned char Buffer[115200];
+};
+
+struct tPlaybackFrame {
+    void reset()
+    {
+        MEM_fill(this, 0, sizeof(tPlaybackFrame));
+        Version = 0xDBAC0101;
+        Buffer.Size = sizeof(Buffer.Buffer);
+    }
+
+    /* 0x00000 */ unsigned int Version;
+    /* 0x00004 */ tPlaybackInputBuffer Buffer;
+    /* 0x1C210 */ int AITick;
+    /* 0x1C214 */ unsigned int AISeed[6];
+};
+
 class cPlaybackMan {
 public:
+    void restart();
     void stop();
     void stopPreview();
     void stopPerform();
     void restoreFrame();
 
-    /* 0x00 */ char Unknown00[0x70];
+    /* 0x00 */ char Unknown00[0x4]; // BigFile
+    /* 0x04 */ tPlaybackFrame* CurrentFrame;
+    /* 0x08 */ char Unknown08[0x8];
+    /* 0x10 */ bool SaveFrame;
+    /* 0x14 */ char Unknown14[0x5C];
     /* 0x70 */ int State;
 };
 

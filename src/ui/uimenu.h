@@ -25,6 +25,8 @@ public:
 // 0x74 (PSP 0x80).
 class cUIGroup : public cUIThing {
 public:
+    virtual cUIThing* getObjectByHashName(unsigned int hashName);
+
     /* 0x74 */ cList mList;
 };
 

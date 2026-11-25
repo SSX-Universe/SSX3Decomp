@@ -148,8 +148,36 @@ int cBEMissionInterface::getNumberMissionsOnTrack(eBELocationID location) const
 #endif
 
 INCLUDE_ASM("be/beintmission", getNumberCompletedMissionsOnTrack__C19cBEMissionInterface13eBELocationID10eBEMedalID);
+#ifdef SKIP_ASM
+// Completed missions at a location. The medal isn't checked in this build.
+int cBEMissionInterface::getNumberCompletedMissionsOnTrack(eBELocationID location, eBEMedalID medal) const
+{
+    int count = 0;
+    for (int i = 0; i < 88; i++) {
+        if (cBELibrary::missionInfo[i].iLocationID == location && isMissionCompleted(cBELibrary::missionInfo[i].uiMissionID)) {
+            count++;
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getNumberMissionsOnPeak__C19cBEMissionInterface9eBEPeakID);
+#ifdef SKIP_ASM
+// Missions at any location of the peak (the debug location is left out).
+int cBEMissionInterface::getNumberMissionsOnPeak(eBEPeakID peak) const
+{
+    int count = 0;
+    for (int i = 0; i < 88; i++) {
+        for (int location = 0; location < kLOCATION_DEBUG; location++) {
+            if (cBELibrary::locationDB[location].segmentID == peak && cBELibrary::missionInfo[i].iLocationID == location) {
+                count++;
+            }
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getNumberCompletedMissionsOnPeak__C19cBEMissionInterface9eBEPeakID);
 
