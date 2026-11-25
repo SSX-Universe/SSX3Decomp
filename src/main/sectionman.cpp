@@ -76,6 +76,18 @@ int cSectionMan::getWorldSectionIDFromBELocationID(eBELocationID location)
 INCLUDE_ASM("main/sectionman", func_0022E0C8);
 
 INCLUDE_ASM("main/sectionman", getBESectionIDFromWorldSectionID__11cSectionMani);
+#ifdef SKIP_ASM
+// Returns the number of sections (50) when no section maps to the world section.
+int cSectionMan::getBESectionIDFromWorldSectionID(int worldSectionID)
+{
+    for (int i = 0; i < 50; i++) {
+        if (worldSectionID == mSectionMap[i].iWorldSectionID) {
+            return i;
+        }
+    }
+    return 50;
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", func_0022E118);
 
