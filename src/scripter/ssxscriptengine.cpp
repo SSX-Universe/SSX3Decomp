@@ -67,6 +67,20 @@ INCLUDE_ASM("scripter/ssxscriptengine", Update__8tNISList);
 INCLUDE_ASM("scripter/ssxscriptengine", DoSkip__8tNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsSkipAllowed__8tNISList);
+#ifdef SKIP_ASM
+// Only a playing sequence that allows it (bit 0 of its control bits), and not while waiting for the next one.
+bool tNISList::IsSkipAllowed()
+{
+    if (mState != 3) {
+        return false;
+    }
+    int allowed = 0;
+    if (mList[0].controlBits & 1) {
+        allowed = !mPausedOnNextScriptLoading;
+    }
+    return allowed;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsPauseMenuAllowed__8tNISList);
 #ifdef SKIP_ASM
@@ -448,6 +462,19 @@ int cSSXScriptEngine::GetNextAvailableAsyncBankID()
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetBankNumberByDataIdentifier__16cSSXScriptEngineii);
+#ifdef SKIP_ASM
+// 99.83% (same behaviour): see docs/problematic_functions.md.
+int cSSXScriptEngine::GetBankNumberByDataIdentifier(int dataIdentifier, int startBankNum)
+{
+    for (int i = startBankNum; i < 10; i++) {
+        tSSXScriptBankInfo* bank = &mScriptDataBanks[i];
+        if (!bank->IsAvailable() && bank->dataIdentifier == dataIdentifier) {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", ProcessAsyncLoadScriptBankComplete__16cSSXScriptEnginei);
 

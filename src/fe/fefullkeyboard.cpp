@@ -76,6 +76,22 @@ void cKeyboardPopup::skipRowToTop()
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", skipRowToBottom__14cKeyboardPopupi);
+#ifdef SKIP_ASM
+// Goes to the given key, or (with -1) to the bottom row, moving up until a key can be selected.
+void cKeyboardPopup::skipRowToBottom(int key)
+{
+    int i;
+    if (key == -1) {
+        i = miCurrentKey + 56;
+    } else {
+        i = key;
+    }
+    while (!allowSelection(i, 0)) {
+        i -= 14;
+    }
+    miCurrentKey = i;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", moveUpRows__14cKeyboardPopup);
 #ifdef SKIP_ASM

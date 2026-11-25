@@ -244,3 +244,10 @@ same singleton accessor as `getThis__19cBENewRaceInterface` above, with the same
 the inlined cBEInterface constructor's fields (bIsActive, then the vtable pointer) before `instance`, this build
 stores `instance` first. Same behaviour. cBEOptionInterface::getThis matches because its body sets bIsActive and
 calls revert() after storing `instance`; these have nothing after the store, so that trick doesn't apply.
+
+## scripter/ssxscriptengine: GetBankNumberByDataIdentifier__16cSSXScriptEngineii (99.83%)
+
+Returns the first bank from startBankNum on that is in use and holds dataIdentifier, or -1. Same behaviour and
+instructions; only the loop's base pointer differs: retail walks a pointer to each bank's dataIdentifier field
+(+0x62C, reading asyncHandle at +4 and dataBankHandle at -4), this build walks the bank start (+0x628). Tried
+indexing and a pointer to the bank; the IsAvailable() test comes first in both.

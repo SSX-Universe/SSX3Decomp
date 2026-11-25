@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ui/uithing.h"
 #include "ui/uiscreen.h"
 
 INCLUDE_ASM("ui/uiscreen", func_0039C558);
@@ -78,6 +79,20 @@ INCLUDE_ASM("ui/uiscreen", func_0039D758);
 INCLUDE_ASM("ui/uiscreen", update__9cUIScreen);
 
 INCLUDE_ASM("ui/uiscreen", getObjectByHashName__9cUIScreenUi);
+#ifdef SKIP_ASM
+cUIThing* cUIScreen::getObjectByHashName(unsigned int hashname)
+{
+    if (mppObjectList != 0) {
+        for (unsigned int i = 0; i < mpObjectBlock->mNumObjects; i++) {
+            cUIThing* object = mppObjectList[i];
+            if (object != 0 && object->getHashName() == hashname) {
+                return object;
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", func_0039D8C0);
 

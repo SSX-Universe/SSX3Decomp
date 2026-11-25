@@ -46,6 +46,17 @@ INCLUDE_ASM("scripter/bxscriptengine", PlayScript__15cBXScriptEngineibT2);
 INCLUDE_ASM("scripter/bxscriptengine", StopScript__15cBXScriptEnginei);
 
 INCLUDE_ASM("scripter/bxscriptengine", StopScriptAll__15cBXScriptEngine);
+#ifdef SKIP_ASM
+void cBXScriptEngine::StopScriptAll()
+{
+    for (int i = 0; i < 16; i++) {
+        tScriptRequestInfo* request = &mScriptRequests[i];
+        if (request->pPlayer != 0) {
+            StopScript(request->requestHandle);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", func_002823F0);
 

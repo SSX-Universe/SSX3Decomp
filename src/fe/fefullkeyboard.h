@@ -111,6 +111,7 @@ public:
     void moveUpRows();
     void moveDownRows();
     void skipRowToTop();
+    void skipRowToBottom(int key);
     void setPasswordText(char* szText);
     void setIncludeKey(eScreenFullKeyboard key, bool include, eKeyStateType state);
     void onWidgetEvent(cUIThing* pWidget, unsigned int event);

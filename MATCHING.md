@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,289 | 8.54% |
-| Partial | 39 | 0.26% |
-| Not started | 13,764 | 91.20% |
+| Matching | 1,293 | 8.57% |
+| Partial | 40 | 0.27% |
+| Not started | 13,759 | 91.17% |
 | **Total** | **15,092** | |
 
-Code matched: 82,152 of 3,321,060 bytes (2.47%).
+Code matched: 82,536 of 3,321,060 bytes (2.49%).
 
 ## Per-file summary
 
@@ -29,7 +29,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
-| `scripter/ssxscriptengine` | 25 | 0 | 115 | 140 |
+| `scripter/ssxscriptengine` | 26 | 1 | 113 | 140 |
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
 | `ai/ridermetrix` | 17 | 0 | 48 | 65 |
 | `be/beintnewrace` | 14 | 1 | 15 | 30 |
@@ -41,7 +41,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintmission` | 9 | 1 | 42 | 52 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `camera/trigger/cameratriggerman` | 10 | 0 | 10 | 20 |
-| `fe/fefullkeyboard` | 9 | 0 | 39 | 48 |
+| `fe/fefullkeyboard` | 10 | 0 | 38 | 48 |
 | `fe/fememcard` | 8 | 1 | 57 | 66 |
 | `fe/fepopup` | 7 | 2 | 73 | 82 |
 | `ui/uidef` | 9 | 0 | 5 | 14 |
@@ -82,6 +82,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/debugfe` | 4 | 0 | 49 | 53 |
 | `fe/feasyncfile` | 4 | 0 | 10 | 14 |
 | `object/splinemodifier` | 4 | 0 | 25 | 29 |
+| `scripter/bxscriptengine` | 4 | 0 | 36 | 40 |
 | `sound/icepick/worldtriggermanager` | 4 | 0 | 34 | 38 |
 | `ui/uianimation` | 4 | 0 | 8 | 12 |
 | `world/worldcache` | 4 | 0 | 35 | 39 |
@@ -99,11 +100,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/modifierblock` | 3 | 0 | 25 | 28 |
 | `object/objnode` | 3 | 0 | 18 | 21 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
-| `scripter/bxscriptengine` | 3 | 0 | 37 | 40 |
 | `scripter/scsndmgr` | 3 | 0 | 5 | 8 |
 | `sound/bankmonitor` | 3 | 0 | 16 | 19 |
 | `sound/streamsys` | 3 | 0 | 21 | 24 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
+| `ui/uiscreen` | 3 | 0 | 29 | 32 |
 | `util/objectinterface` | 3 | 0 | 8 | 11 |
 | `visualfx/aivisualeffectsman` | 3 | 0 | 2 | 5 |
 | `visualfx/avalanche` | 3 | 0 | 37 | 40 |
@@ -130,7 +131,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/banksys` | 2 | 0 | 0 | 2 |
 | `sound/ssxAudio` | 2 | 0 | 81 | 83 |
 | `ui/uiengine` | 2 | 0 | 13 | 15 |
-| `ui/uiscreen` | 2 | 0 | 30 | 32 |
 | `util/comm/commendian` | 2 | 0 | 1 | 3 |
 | `visualfx/snowfall` | 2 | 0 | 9 | 11 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
@@ -5829,13 +5829,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fefullkeyboard`
 
-9 matching, 0 partial, 39 not started (48 total)
+10 matching, 0 partial, 38 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cKeyboardPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 56 |
 | `cKeyboardPopup::handleEvent(int, void *)` | Matching | 100.00% | 72 |
 | `cKeyboardPopup::skipRowToTop` | Matching | 100.00% | 80 |
+| `cKeyboardPopup::skipRowToBottom(int)` | Matching | 100.00% | 96 |
 | `cKeyboardPopup::moveUpRows` | Matching | 100.00% | 80 |
 | `cKeyboardPopup::moveDownRows` | Matching | 100.00% | 80 |
 | `cKeyboardPopup::setMaxCharacters(int)` | Matching | 100.00% | 40 |
@@ -6919,12 +6920,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/bxscriptengine`
 
-3 matching, 0 partial, 37 not started (40 total)
+4 matching, 0 partial, 36 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBXScriptEngine::AttachScript(void *, int)` | Matching | 100.00% | 40 |
 | `cBXScriptEngine::DetachScript(int)` | Matching | 100.00% | 40 |
+| `cBXScriptEngine::StopScriptAll` | Matching | 95.83% | 96 |
 | `cBXScriptEngine::GetRequestHandleFromPlayer(cScriptPlayerMain *)` | Matching | 75.00% | 16 |
 
 ### `scripter/datamanager`
@@ -7018,10 +7020,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-25 matching, 0 partial, 115 not started (140 total)
+26 matching, 1 partial, 113 not started (140 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `tNISList::IsSkipAllowed` | Matching | 100.00% | 96 |
 | `tNISList::PlayNextScriptOnAvailable` | Matching | 100.00% | 56 |
 | `tSSXScriptBankInfo::Clear` | Matching | 100.00% | 24 |
 | `cSSXScriptEngine::DeInit` | Matching | 100.00% | 8 |
@@ -7030,6 +7033,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::AllocScriptSetupInfo` | Matching | 100.00% | 24 |
 | `cSSXScriptEngine::IsBankLoading(int)` | Matching | 100.00% | 64 |
 | `cSSXScriptEngine::AttachAnchorDataTable(int, char const *)` | Matching | 99.94% | 72 |
+| `cSSXScriptEngine::GetBankNumberByDataIdentifier(int, int)` | Partial | 99.83% | 96 |
 | `tNISList::OnScriptPlay(int, cScriptPlayerMain *)` | Matching | 99.50% | 80 |
 | `cSSXScriptEngine::ResetIdleListAll` | Matching | 95.45% | 88 |
 | `tNISList::OnScriptStop(int, cScriptPlayerMain *)` | Matching | 95.00% | 80 |
@@ -7319,11 +7323,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uiscreen`
 
-2 matching, 0 partial, 30 not started (32 total)
+3 matching, 0 partial, 29 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIScreen::jumpToFrame(unsigned short)` | Matching | 100.00% | 80 |
+| `cUIScreen::getObjectByHashName(unsigned int)` | Matching | 95.83% | 96 |
 | `cUIScreen::getFrameByLabel(unsigned int)` | Matching | 94.44% | 72 |
 
 ### `ui/uisound`

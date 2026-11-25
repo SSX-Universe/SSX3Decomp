@@ -20,17 +20,27 @@ struct tUIFrameHeader {
 };
 
 // A loaded UI screen. Only the members used by decompiled code are declared.
+// The objects block of a UI screen: a count of the objects that follow.
+struct tUIObjectBlock {
+    /* 0x0 */ unsigned int mNumObjects;
+};
+
+class cUIThing;
+
 class cUIScreen {
 public:
     unsigned short getFrameByLabel(unsigned int hashname);
     cUIEngine* getEngine() { return mpState->getEngine(); }
     cUIThread* getPrimaryThread();
+    cUIThing* getObjectByHashName(unsigned int hashname);
     void playFrame(unsigned short frame, cUIThread::tType type);
     void jumpToFrame(unsigned short frame);
 
     /* 0x00 */ char Unknown00[0x34];
     /* 0x34 */ tUIKeyframeBlock* mpKeyframeBlock;
-    /* 0x38 */ char Unknown38[0x98];
+    /* 0x38 */ tUIObjectBlock* mpObjectBlock;
+    /* 0x3C */ cUIThing** mppObjectList;
+    /* 0x40 */ char Unknown40[0x90];
     /* 0xD0 */ cUIState* mpState; // 0xE0 in the PSP build
 };
 

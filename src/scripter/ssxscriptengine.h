@@ -45,11 +45,14 @@ public:
     bool AttachScript(void* scriptData, int index);
     void* DetachScript(int scriptIndex);
     int GetRequestHandleFromPlayer(cScriptPlayerMain* pPlayer);
+    void StopScript(int requestHandle);
 
     /* 0x000 */ char Unknown000[0x2B0];
     /* 0x2B0 */ tBXScriptState* mpScriptDatabase;
     /* 0x2B4 */ int mScriptDatabaseSize;
-    /* 0x2B8 */ char Unknown2B8[0x248];
+    /* 0x2B8 */ char Unknown2B8[0x8]; // mpInSeq, mpInSeqHeap
+    /* 0x2C0 */ tScriptRequestInfo mScriptRequests[16];
+    /* 0x500 */ // end
 };
 
 // Video playback for scripted sequences (a base of cSSXScriptEngine at 0x500).
@@ -128,6 +131,7 @@ struct tNISList {
     void DoPause(bool pauseList, bool isPauseOnLoading);
     int GetLength();
     int GetState();
+    bool IsSkipAllowed();
     void CheckOnLoading();
     void WaitOnPendingNextScript();
     void PlayNextScript();
@@ -142,7 +146,7 @@ struct tNISList {
     /* 0x08 */ int mViewIndex;
     /* 0x0C */ cCircularBuffer<5, tNISListEntry> mList;
     /* 0xA4 */ int mState; // eNISListState
-    /* 0xA8 */ bool mPausedOnNextScriptLoading;
+    /* 0xA8 */ int mPausedOnNextScriptLoading; // bool in the PSP build; PS2 code tests it as an int
     /* 0xAC */ char UnknownAC[0x20];
 };
 
@@ -162,7 +166,7 @@ public:
     void ResetIdleListAll();
     bool IsPauseMenuAllowed();
     void OnScriptDataReleased(int dataIdentifier);
-    int GetBankNumberByDataIdentifier(int dataIdentifier, int type);
+    int GetBankNumberByDataIdentifier(int dataIdentifier, int startBankNum);
     void PurgeScriptBank(int bank);
     tSSXScriptSetupInfo* AllocScriptSetupInfo();
     void ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info);
