@@ -28,6 +28,12 @@ public:
     void init();
     static tAvalanche* m_avalancheList;
     static void calculate();
+    static void reset();
+    static void resolve(void* data);
+    static void resolveDataPointers();
+    static void* m_filedata;
+    static bool m_fileDataDeleteable;
+    static bool m_badCookie;
     static void end();
     static void LoadData();
     static void SaveData();

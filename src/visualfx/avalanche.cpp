@@ -106,8 +106,29 @@ INCLUDE_ASM("visualfx/avalanche", writeToReplayFrame__10cAvalancheP15cReplayFram
 INCLUDE_ASM("visualfx/avalanche", cAvalanche_readFromReplayFrame);
 
 INCLUDE_ASM("visualfx/avalanche", resolve__10cAvalanchePv);
+#ifdef SKIP_ASM
+// Takes over a loaded data file, if it starts with the right cookie.
+void cAvalanche::resolve(void* data)
+{
+    reset();
+    if (m_filedata != 0 && m_fileDataDeleteable) {
+        operator delete[](m_filedata);
+    }
+    m_filedata = data;
+    m_fileDataDeleteable = false;
+    // The file starts with a cookie word. (Reading it through a struct member loads it too early.)
+    const int* cookie = (const int*)data;
+    if (*cookie != 0x2BEEF00) {
+        m_filedata = 0;
+        m_badCookie = true;
+    } else {
+        m_badCookie = false;
+        resolveDataPointers();
+    }
+}
+#endif
 
-INCLUDE_ASM("visualfx/avalanche", cAvalanche_resolveDataPointers);
+INCLUDE_ASM("visualfx/avalanche", resolveDataPointers__10cAvalanche);
 
 INCLUDE_RODATA("visualfx/avalanche", D_00487538);
 
