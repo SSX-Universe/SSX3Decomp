@@ -25,7 +25,13 @@ INCLUDE_ASM("bx/appman", cAppMan_mainLoop);
 
 INCLUDE_ASM("bx/appman", func_00317308);
 
-INCLUDE_ASM("bx/appman", cAppMan_checkHalt);
+INCLUDE_ASM("bx/appman", checkHalt__7cAppMan);
+#ifdef SKIP_ASM
+void cAppMan::checkHalt()
+{
+    ExecutionMan->checkHalt(true);
+}
+#endif
 
 INCLUDE_ASM("bx/appman", func_00317348);
 
