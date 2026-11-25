@@ -1,4 +1,7 @@
 #include "common.h"
+#include "object/movenode.h"
+#include "object/modifierblock.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("object/movenode", __9cMoveNodei12tObjNodeTypeP15tInstanceRecord);
 
@@ -8,7 +11,13 @@ INCLUDE_ASM("object/movenode", func_003553C0);
 
 INCLUDE_ASM("object/movenode", func_00355420);
 
-INCLUDE_ASM("object/movenode", cMoveNode_addModifierBlock);
+INCLUDE_ASM("object/movenode", addModifierBlock__9cMoveNode);
+#ifdef SKIP_ASM
+void cMoveNode::addModifierBlock()
+{
+    ModifierBlock = new ("tModifierBlock", 0x20000000, 0) tModifierBlock;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addTransformModifier__9cMoveNodeP18cTransformModifier);
 
