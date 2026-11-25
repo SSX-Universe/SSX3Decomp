@@ -43,6 +43,26 @@ INCLUDE_ASM("scripter/scriptobjcammgr", func_002816A0);
 INCLUDE_ASM("scripter/scriptobjcammgr", func_00281A00);
 
 INCLUDE_ASM("scripter/scriptobjcammgr", ResetScriptManagementVars__23cScriptObjCameraManager);
+#ifdef SKIP_ASM
+void cScriptObjCameraManager::ResetScriptManagementVars()
+{
+    for (int i = 0; i < 2; i++) {
+        mAttachedCameraObject[i] = -1;
+    }
+    mMainCameraIndex = 0;
+    mInTransition = false;
+    mCutOnBeat = false;
+    mBeatOccurred = true;
+    mLastBeatTimeLeft = 1000000000.0f;
+    t4Vector origin;
+    origin.x = 0.0f;
+    origin.y = 0.0f;
+    origin.z = 0.0f;
+    origin.w = 1.0f;
+    mFocusBox = origin;
+    mUseFocusBox = false;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", SetupCameraObject__23cScriptObjCameraManagerii);
 

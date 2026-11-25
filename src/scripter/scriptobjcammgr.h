@@ -13,10 +13,18 @@ public:
     virtual ~cScriptObjCameraManager();
     void Update();
     void SetupCameraObject(int trackIndex, int subType);
+    void ResetScriptManagementVars();
 
-    /* 0x01C */ char Unknown1C[0xDC];
+    /* 0x01C */ char Unknown1C[0xC0];
+    /* 0x0DC */ int mAttachedCameraObject[2];
+    /* 0x0E4 */ int mMainCameraIndex;
+    /* 0x0E8 */ bool mInTransition;
+    /* 0x0EC */ bool mCutOnBeat;
+    /* 0x0F0 */ bool mBeatOccurred;
+    /* 0x0F4 */ float mLastBeatTimeLeft;
     /* 0x0F8 */ int mViewIndex;
     /* 0x100 */ t4Vector mFocusBox; // cFocusBox in the PSP build: the position the cameras look at
+    /* 0x110 */ bool mUseFocusBox;
 };
 
 #endif /* SCRIPTER_SCRIPTOBJCAMMGR_H */
