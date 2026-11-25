@@ -113,6 +113,12 @@ INCLUDE_ASM("object/movenode", onCollide__9cMoveNodePC12tCollideInfoPC14tInterse
 INCLUDE_ASM("object/movenode", setDebounce__9cMoveNodef);
 
 INCLUDE_ASM("object/movenode", addFade__9cMoveNodeRC12tAddFadeData);
+#ifdef SKIP_ASM
+void cMoveNode::addFade(const tAddFadeData& data)
+{
+    Fade = data.Fade;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addDebounce__9cMoveNodeRC16tAddDebounceData);
 
