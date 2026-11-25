@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,266 | 8.39% |
-| Partial | 39 | 0.26% |
+| Matching | 1,270 | 8.42% |
+| Partial | 35 | 0.23% |
 | Not started | 13,787 | 91.35% |
 | **Total** | **15,092** | |
 
-Code matched: 80,432 of 3,321,060 bytes (2.42%).
+Code matched: 80,624 of 3,321,060 bytes (2.43%).
 
 ## Per-file summary
 
@@ -54,7 +54,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frame` | 7 | 0 | 21 | 28 |
 | `replay/replay` | 6 | 1 | 48 | 55 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
-| `sound/bankmanager` | 3 | 4 | 22 | 29 |
+| `sound/bankmanager` | 7 | 0 | 22 | 29 |
 | `ui/uithing` | 6 | 1 | 11 | 18 |
 | `fe/ovstatepause` | 6 | 0 | 2 | 8 |
 | `main/gamerender` | 5 | 1 | 88 | 94 |
@@ -7049,17 +7049,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/bankmanager`
 
-3 matching, 4 partial, 22 not started (29 total)
+7 matching, 0 partial, 22 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBankInstance::UnAttach` | Matching | 100.00% | 80 |
 | `cBankInstance::IsBankLoaded(char *)` | Matching | 100.00% | 72 |
-| `cBankManager::BANK_Attach(int, char *, int)` | Partial | 99.92% | 48 |
-| `cBankManager::ASYNCSYS_OnAsyncMainMemAlloc(int, int, int)` | Partial | 99.92% | 48 |
-| `cBankManager::BANK_UnAttach(int)` | Partial | 99.90% | 40 |
+| `cBankManager::BANK_Attach(int, char *, int)` | Matching | 100.00% | 48 |
+| `cBankManager::BANK_UnAttach(int)` | Matching | 100.00% | 40 |
+| `cBankManager::ASYNCSYS_OnAsyncMainMemAlloc(int, int, int)` | Matching | 100.00% | 48 |
 | `cBankInstance::OnAsyncMainMemAlloc(int, int)` | Matching | 94.50% | 80 |
-| `cBankManager::BANK_AllocMem(int, int, int, int)` | Partial | 92.79% | 56 |
+| `cBankManager::BANK_AllocMem(int, int, int, int)` | Matching | 92.86% | 56 |
 
 ### `sound/bankmonitor`
 

@@ -8,6 +8,7 @@
 // build. Only the members used by decompiled code are declared.
 class cMonitor : public cSndPlayOpts {
 public:
+    virtual ~cMonitor(); // the vtable's one slot (0x483BA8)
     void MONITOR_BeginMonitoring();
 
     // The PS2 vtable pointer sits at 0x8D8, after the instances, so the counters start 4 bytes earlier than in
@@ -17,6 +18,7 @@ public:
     /* 0x90 */ volatile int mReEntryCheck;
     /* 0x94 */ int mPaused;
     /* 0x98 */ char Unknown98[0x840]; // cMonitorInstance mMonitorInstance[48], 0x2C each
+    // vtable pointer at 0x8D8
 };
 
 // The 100 Hz callback that drives gMonitor.
