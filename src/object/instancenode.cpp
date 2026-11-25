@@ -17,6 +17,15 @@ void cInstanceNode::setActiveNode(tInstanceRecord* instance)
 #endif
 
 INCLUDE_ASM("object/instancenode", clearActiveNode__13cInstanceNodeP15tInstanceRecord);
+#ifdef SKIP_ASM
+// Detaches the instance from this node if this is the node driving it.
+void cInstanceNode::clearActiveNode(tInstanceRecord* instance)
+{
+    if (instance != 0 && instance->m_pActiveNode == this) {
+        instance->m_pActiveNode = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", func_0034FCA0);
 

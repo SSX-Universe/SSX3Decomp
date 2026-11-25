@@ -56,6 +56,7 @@ public:
     cInstanceNode(const int id, tObjNodeType type, tInstanceRecord* instance);
 
     void setActiveNode(tInstanceRecord* instance);
+    void clearActiveNode(tInstanceRecord* instance);
     void getBoundBoxInfo(tBoundBox& box, float& radius) const;
 
     virtual bool updateNode();
