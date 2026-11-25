@@ -26,7 +26,18 @@ unsigned short cUIScreen::getFrameByLabel(unsigned int hashname)
 
 INCLUDE_ASM("ui/uiscreen", getPrimaryThread__9cUIScreen);
 
-INCLUDE_ASM("ui/uiscreen", cUIScreen_jumpToFrame);
+INCLUDE_ASM("ui/uiscreen", jumpToFrame__9cUIScreenUs);
+#ifdef SKIP_ASM
+// Restarts the screen's animation at the given frame.
+void cUIScreen::jumpToFrame(unsigned short frame)
+{
+    cUIThread* thread = getPrimaryThread();
+    if (thread) {
+        thread->deleteThread();
+    }
+    playFrame(frame, cUIThread::kTHREAD_PRIMARY);
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", playFrame__9cUIScreenUsQ29cUIThread5tType);
 
