@@ -136,5 +136,20 @@ cUIState* cUIStateStack::findState(unsigned int hashName)
 }
 #endif
 
-INCLUDE_ASM("ui/uistatestack", cUIStateStack_getCurrentState);
+INCLUDE_ASM("ui/uistatestack", getCurrentState__13cUIStateStack);
+#ifdef SKIP_ASM
+// The topmost enabled state on the normal stack, or 0.
+cUIState* cUIStateStack::getCurrentState()
+{
+    cUIState* state = static_cast<cUIState*>(mStack.first());
+    if (state != 0) {
+        for (; !state->isSentinel(); state = static_cast<cUIState*>(state->next())) {
+            if (state->isEnabled()) {
+                return state;
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
