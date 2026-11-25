@@ -1280,6 +1280,7 @@ FILESYS_delbigsync = 0x003DEDC0; //type:func
 vprintf__9cBXStringPCcPc = 0x003191C0; //type:func
 
 _$_25cBaseClass_DynamicEmitter = 0x00370C08; //type:func
+_$_8cObjNode = 0x003546C8; //type:func
 
 getEngine__8cUIThing = 0x0039FF50; //type:func
 

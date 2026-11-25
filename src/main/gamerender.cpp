@@ -3,6 +3,22 @@
 #include "object/objnode.h"
 #include "main/game.h"
 
+// The object node that updates and renders the SSX stats manager. Size 0x14.
+// The SSX stats manager (members not decompiled yet).
+class cSSXStatsMan {
+public:
+    char Unknown0[4];
+};
+
+class cSSXStatsObjNode : public cObjNode {
+public:
+    ~cSSXStatsObjNode();
+    void update();
+    void render();
+
+    /* 0x10 */ cSSXStatsMan* SSXStatsMan;
+};
+
 // The object node that updates and renders the AI visual effects. Size 0x14.
 class cAIVisualEffectsObjNode : public cObjNode {
 public:
@@ -225,6 +241,12 @@ void cAIVisualEffectsObjNode::render()
 #endif
 
 INCLUDE_ASM("main/gamerender", _$_16cSSXStatsObjNode);
+#ifdef SKIP_ASM
+cSSXStatsObjNode::~cSSXStatsObjNode()
+{
+    delete SSXStatsMan;
+}
+#endif
 
 INCLUDE_RODATA("main/gamerender", D_0047D008);
 
