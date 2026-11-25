@@ -18,6 +18,20 @@ INCLUDE_ASM("visualfx/transitionman", EndTransition__14cTransitionMan);
 INCLUDE_ASM("visualfx/transitionman", func_002E4638);
 
 INCLUDE_ASM("visualfx/transitionman", GetTransitionTimeLeft__14cTransitionMan);
+#ifdef SKIP_ASM
+// Seconds until the playing transition ends, 0 if none is playing.
+float cTransitionMan::GetTransitionTimeLeft()
+{
+    if (!mbPlayingTransition) {
+        return 0.0f;
+    }
+    float timeLeft = mfInTime + mfHoldTime + mfOutTime - mfCurrentTime;
+    if (timeLeft < 0.0f) {
+        return 0.0f;
+    }
+    return timeLeft;
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", func_002E46C8);
 
