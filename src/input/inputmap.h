@@ -4,12 +4,13 @@
 #include "common.h"
 
 class cInputMapParser;
-struct tInputOpCode;
+union tInputOpCode;
 
 // Maps pad input to game actions through compiled expressions. Layout from the PSP debug info. Size 0x18.
 class cInputMap {
 public:
     void init(int maxMaps);
+    void loadMapFile(const char* file, int length);
 
     /* 0x00 */ int MaxMaps;
     /* 0x04 */ int* MapOffset; // -1 for a map with no code

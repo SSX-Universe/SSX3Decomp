@@ -2,6 +2,7 @@
 #include "bx/memman.h"
 #include "realmem.h"
 #include "input/inputmap.h"
+#include "input/inputparse.h"
 
 INCLUDE_ASM("input/inputmap", init__9cInputMapi);
 #ifdef SKIP_ASM
@@ -20,7 +21,13 @@ INCLUDE_ASM("input/inputmap", func_00320D08);
 
 INCLUDE_ASM("input/inputmap", func_00320D50);
 
-INCLUDE_ASM("input/inputmap", cInputMap_loadMapFile);
+INCLUDE_ASM("input/inputmap", loadMapFile__9cInputMapPCci);
+#ifdef SKIP_ASM
+void cInputMap::loadMapFile(const char* file, int length)
+{
+    Parser = new ("InputParser", 0x100, 0) cInputMapParser(file, length);
+}
+#endif
 
 INCLUDE_ASM("input/inputmap", cInputMap_compileMap);
 
