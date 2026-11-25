@@ -1,4 +1,5 @@
 #include "common.h"
+#include "refpack.h"
 #include "bx/appman.h"
 #include "world/streamman.h"
 #include <stdio.h>
@@ -84,6 +85,13 @@ void cStreamMan::setBandWidthLimit(int bytesPerSecond)
 INCLUDE_ASM("world/streamman", update__10cStreamMan);
 
 INCLUDE_ASM("world/streamman", decompressChunk__10cStreamManPciPCc);
+#ifdef SKIP_ASM
+// Unpacks a compressed chunk and returns its unpacked size.
+int cStreamMan::decompressChunk(char* dst, int dstSize, const char* src)
+{
+    return unpack(src, dst);
+}
+#endif
 
 INCLUDE_ASM("world/streamman", processChunk__10cStreamManRiRPc);
 
