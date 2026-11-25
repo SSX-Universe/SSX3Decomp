@@ -1412,6 +1412,8 @@ Pause__Q24RCMP11PspAvPlayer = 0x003AE938; //type:func
 
 processRiderBest__17cBEScoreInterfaceiPC11tRiderStatsii = 0x00155420; //type:func
 
+MUTEX_destroy = 0x003E56E0; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1945,7 +1947,7 @@ REAL_abortmessage = 0x003E6070; //type:func
 __9cMenuItemi = 0x002CA258; //type:func
 RpcAlloc = 0x00256BB0; //type:func
 __11cCommSystem = 0x002558C0; //type:func
-cCommSystem__cCommSystem = 0x002559B0; //type:func
+_$_11cCommSystem = 0x002559B0; //type:func
 cCommSystem_getSignature = 0x00255A10; //type:func
 cMoveNode_setupOverlapSystem = 0x00356780; //type:func
 cBucketMan_add = 0x00354C08; //type:func

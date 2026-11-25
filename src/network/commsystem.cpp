@@ -14,7 +14,16 @@ INCLUDE_ASM("network/commsystem", func_00255898);
 
 INCLUDE_ASM("network/commsystem", __11cCommSystem);
 
-INCLUDE_ASM("network/commsystem", cCommSystem__cCommSystem);
+INCLUDE_ASM("network/commsystem", _$_11cCommSystem);
+#ifdef SKIP_ASM
+cCommSystem::~cCommSystem()
+{
+    MUTEX_destroy(&mCommMsgAllocMutex);
+    delete[] mPool;
+    mPool = 0;
+    mFree = 0;
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", cCommSystem_getSignature);
 
