@@ -11,27 +11,33 @@ struct tTrigger {
     /* 0xC */ tTrigger* Next;
 };
 
-// One of a sequence's blended animations. Size 0x1C.
-struct tSubAnim {
-    /* 0x00 */ int AnimID; // tAnimID
-    /* 0x04 */ float Time;
-    /* 0x08 */ float TimeScale;
-    /* 0x0C */ float TotalTime;
-    /* 0x10 */ float Weight;
-    /* 0x14 */ bool IsActive;
-    /* 0x18 */ int Type; // eSequenceType
-};
-
 // One playing animation (up to three blended sub-animations). Size 0xD0 on PSP.
 // Only the members used by decompiled code are declared so far; offsets are confirmed on PS2.
 class cAnimSequence {
 public:
+    enum eSequenceType {
+        kSequenceHold,
+        kSequenceLoop
+    };
+
+    // One of the sequence's blended animations. Size 0x1C.
+    struct tSubAnim {
+        /* 0x00 */ int AnimID; // tAnimID
+        /* 0x04 */ float Time;
+        /* 0x08 */ float TimeScale;
+        /* 0x0C */ float TotalTime;
+        /* 0x10 */ float Weight;
+        /* 0x14 */ bool IsActive;
+        /* 0x18 */ eSequenceType Type;
+    };
+
     ~cAnimSequence() { removeAllTriggers(); }
     void removeAllTriggers();
     void fadeWeight(float target, float time);
     void fadeOutAndExpire(float time);
     void removeEndTrigger(int trigger);
     void setSubAnimWeight(int index, float weight);
+    void setSubAnimType(int index, eSequenceType type);
 
     /* 0x00 */ int SequenceID;
     /* 0x04 */ tSubAnim SubAnims[3];
