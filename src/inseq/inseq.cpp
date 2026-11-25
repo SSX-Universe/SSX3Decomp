@@ -203,6 +203,19 @@ INCLUDE_ASM("inseq/inseq", func_00274808);
 INCLUDE_ASM("inseq/inseq", func_00274810);
 
 INCLUDE_ASM("inseq/inseq", Play__17cScriptPlayerMainb);
+#ifdef SKIP_ASM
+void cScriptPlayerMain::Play(bool loopScript)
+{
+    if (IsPlaying()) {
+        if (mEntityUpdateInProgress) {
+            mDoStopInEntityUpdate = false;
+        }
+        return;
+    }
+    mPlayState = 1;
+    mLoopScript = loopScript;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00274860);
 

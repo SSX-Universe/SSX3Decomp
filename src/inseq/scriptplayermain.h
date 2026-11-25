@@ -4,6 +4,7 @@
 #include "common.h"
 
 class cInSeq;
+class cInSeqComm;
 class cScriptPlayerEntity;
 struct tInSeqScriptHeader;
 
@@ -37,7 +38,9 @@ public:
     /* 0x30 */ int mScriptLength;
     /* 0x34 */ int mJumpFrame;
     /* 0x38 */ int mNumSteps;
-    /* 0x3C */ char Unknown3C[0xC];
+    /* 0x3C */ bool mEntityUpdateInProgress;
+    /* 0x40 */ bool mDoStopInEntityUpdate;
+    /* 0x44 */ cInSeqComm* mpPreviewCommInterface;
 };
 
 #endif /* INSEQ_SCRIPTPLAYERMAIN_H */
