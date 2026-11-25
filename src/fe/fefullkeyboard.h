@@ -3,6 +3,7 @@
 
 #include "common.h"
 
+class cUIState;
 class cUIThing;
 class cUIEngine;
 
@@ -113,10 +114,13 @@ public:
     void setPasswordText(char* szText);
     void setIncludeKey(eScreenFullKeyboard key, bool include, eKeyStateType state);
     void onWidgetEvent(cUIThing* pWidget, unsigned int event);
+    int handleEvent(int msg, void* pParam);
 
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ cUIEngine* mpEngine; // cUIState base
-    /* 0x14 */ char Unknown14[0x4C];
+    /* 0x14 */ char Unknown14[0xC];
+    /* 0x20 */ cUIState* mpParentState; // cUIState base
+    /* 0x24 */ char Unknown24[0x3C];
     /* 0x60 */ int miMaxCharacters;
     /* 0x64 */ char Unknown64[0x90];
     /* 0xF4 */ char mszPasswordString[64];
@@ -125,6 +129,8 @@ public:
     /* 0x144 */ eKeyStateType meSkipState;
     /* 0x148 */ bool mbRegular[84];
     /* 0x298 */ bool mbAlternate[84];
+    /* 0x3E8 */ char Unknown3E8[0x50];
+    /* 0x438 */ bool mbReferEventsToParent;
 };
 
 #endif /* FE_FEFULLKEYBOARD_H */

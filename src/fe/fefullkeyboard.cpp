@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ui/uistate.h"
 #include "string.h"
 #include "fe/fefullkeyboard.h"
 #include "ui/uiengine.h"
@@ -27,6 +28,18 @@ void cKeyboardPopup::onWidgetEvent(cUIThing* pWidget, unsigned int event)
 INCLUDE_ASM("fe/fefullkeyboard", cKeyboardPopup_onWidgetCreate);
 
 INCLUDE_ASM("fe/fefullkeyboard", handleEvent__14cKeyboardPopupiPv);
+#ifdef SKIP_ASM
+// Hands the event to the parent state when the keyboard refers its events to it.
+int cKeyboardPopup::handleEvent(int msg, void* pParam)
+{
+    if (mbReferEventsToParent) {
+        if (mpParentState != 0) {
+            return mpParentState->handleEvent(msg, pParam);
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", setInputText__14cKeyboardPopupPCc);
 
