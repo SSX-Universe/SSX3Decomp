@@ -28,6 +28,20 @@ INCLUDE_ASM("be/beintmission", func_00153330);
 INCLUDE_ASM("be/beintmission", func_00153350);
 
 INCLUDE_ASM("be/beintmission", getTotalCollectForPeak__C19cBEMissionInterface9eBEPeakID);
+#ifdef SKIP_ASM
+int cBEMissionInterface::getTotalCollectForPeak(eBEPeakID peak) const
+{
+    int total = 0;
+    for (int kind = 0; kind < 1; kind++) {
+        for (int i = 0; i < 22; i++) {
+            if (cBELibrary::locationDB[i].segmentID == peak) {
+                total += cBELibrary::locationCollectibles[i][kind];
+            }
+        }
+    }
+    return total;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", func_001533F8);
 
