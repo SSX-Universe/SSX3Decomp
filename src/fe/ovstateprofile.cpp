@@ -1,6 +1,20 @@
 #include "common.h"
+#include "fe/ovstateprofile.h"
 
 INCLUDE_ASM("fe/ovstateprofile", displayStatus__16cOVState_PROFILE);
+#ifdef SKIP_ASM
+void cOVState_PROFILE::displayStatus()
+{
+    if (mState != 0) {
+        mIsOn = true;
+    }
+    if (mScreenStatus == 3) {
+        displayOn();
+    } else {
+        displayOff();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateprofile", displayOff__16cOVState_PROFILE);
 
