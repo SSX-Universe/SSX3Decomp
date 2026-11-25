@@ -3,7 +3,18 @@
 
 #include "common.h"
 
-class cSoundManager;
+// The platform's sound memory manager. Virtual order from the PSP build; parameters and return types of the
+// slots no decompiled code calls are unknown.
+class cSoundManager {
+public:
+    virtual void Init();
+    virtual int SetMode();
+    virtual void Shutdown();
+    virtual int AllocSoundMem();
+    virtual void DeallocSoundMem();
+    virtual void SetSoundMemLoadLimits(int soundMemHandle);
+    // vtable pointer at 0x0
+};
 
 // Registers a function the sound library calls at 100 Hz (EA sound library, C code).
 extern "C" void SNDSYS_add100hzclient(void (*callback)());
