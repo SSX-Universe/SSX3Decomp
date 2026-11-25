@@ -37,11 +37,30 @@ cObjNode* cBucketMan::first(int bucket)
 
 INCLUDE_ASM("object/objnode", func_00354ED0);
 
-INCLUDE_ASM("object/objnode", cBucketMan_next);
+INCLUDE_ASM("object/objnode", next__10cBucketManP8cObjNodei);
+#ifdef SKIP_ASM
+// The node after node in the bucket's main list, or 0 at the Tail sentinel.
+cObjNode* cBucketMan::next(cObjNode* node, const int bucket)
+{
+    cObjNode* next = node->Next;
+    return next == &Buckets[bucket].Tail ? 0 : next;
+}
+#endif
 
 INCLUDE_ASM("object/objnode", func_00354F20);
 
-INCLUDE_ASM("object/objnode", cBucketMan_addfirst);
+INCLUDE_ASM("object/objnode", addfirst__10cBucketMani);
+#ifdef SKIP_ASM
+// The first node waiting to be added to the bucket, or 0 when there is none.
+cObjNode* cBucketMan::addfirst(int bucket)
+{
+    cObjNode* node = Buckets[bucket].AddHead.Next;
+    if (node == &Buckets[bucket].AddTail) {
+        return 0;
+    }
+    return node;
+}
+#endif
 
 INCLUDE_ASM("object/objnode", func_00354F70);
 

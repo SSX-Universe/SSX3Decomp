@@ -19,6 +19,9 @@ char* FILE_loadsize(const char* name, int* size, int memFlags);
 // Fills in *info for a file without going through the async queue. Returns 1 when the file was found.
 int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, tFileInfo* info);
 
+// Closes a big file's handle (the game passes 100 as the second argument). Returns 0 on success.
+int FILESYS_delbigsync(int handle, int arg);
+
 #ifdef __cplusplus
 }
 #endif

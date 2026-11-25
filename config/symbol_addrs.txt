@@ -1276,6 +1276,9 @@ createChaseAlgorithmCut__22cChaseCameraController12eCamAlgoTypeP9cCTAction = 0x0
 updateCamMat__7cCamera = 0x0015E668; //type:func
 __16tParticleEmitter = 0x002F7A68; //type:func
 
+FILESYS_delbigsync = 0x003DEDC0; //type:func
+vprintf__9cBXStringPCcPc = 0x003191C0; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
@@ -1815,8 +1818,8 @@ cMoveNode_setupOverlapSystem = 0x00356780; //type:func
 cBucketMan_add = 0x00354C08; //type:func
 cObjNode_cObjNode = 0x00354688; //type:func
 first__10cBucketMani = 0x00354EA8; //type:func
-cBucketMan_next = 0x00354EF8; //type:func
-cBucketMan_addfirst = 0x00354F48; //type:func
+next__10cBucketManP8cObjNodei = 0x00354EF8; //type:func
+addfirst__10cBucketMani = 0x00354F48; //type:func
 cTypeObjNode_cTypeObjNode = 0x00354788; //type:func
 cSortObjNode_cSortObjNode = 0x003548C0; //type:func
 cInstanceNode_cInstanceNode = 0x0034FB90; //type:func

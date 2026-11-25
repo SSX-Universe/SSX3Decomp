@@ -2,6 +2,7 @@
 #define BX_BXSTRING_H
 
 #include "common.h"
+#include <stdarg.h>
 
 // Heap-allocated string class. Size 0x4. Only the parts used by decompiled code are declared so far.
 // Strings are reference counted: the count lives in a header in front of Str (Str[-12]), and an empty
@@ -15,6 +16,7 @@ public:
 
     int find(char ch, int start) const;
     void printf(const char* format, ...);
+    void vprintf(const char* format, va_list args);
 
     operator const char*() const { return Str; }
 

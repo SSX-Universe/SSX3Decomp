@@ -123,9 +123,18 @@ INCLUDE_ASM("bx/bxstring", func_00319120);
 
 INCLUDE_ASM("bx/bxstring", func_00319170);
 
-INCLUDE_ASM("bx/bxstring", func_003191C0);
+INCLUDE_ASM("bx/bxstring", vprintf__9cBXStringPCcPc);
 
 INCLUDE_ASM("bx/bxstring", printf__9cBXStringPCce);
+#ifdef SKIP_ASM
+void cBXString::printf(const char* format, ...)
+{
+    va_list args;
+    va_start(args, format);
+    vprintf(format, args);
+    va_end(args);
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", func_003194F0);
 
