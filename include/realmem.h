@@ -2,7 +2,14 @@
 #define REALMEM_H
 
 // Memory helpers from EA's RealCore library (C code, so unmangled names).
+struct MEMCLASS;
+
 extern "C" {
+// Creates a memory class (a heap) over a block of memory.
+int MEMCLASS_create(int classID, const char* name, MEMCLASS* mem, int size, int minBlock, int alignment,
+                    int headerSize, int arg8, int arg9, int lock);
+// Creates the main "RAM" memory class over a block of memory.
+int MEM_initadr(char* mem, int size);
 void MEM_clear(void* dest, int count);
 int MEM_free(void* ptr);
 void MEM_fill(void* dest, unsigned int val, int count);
