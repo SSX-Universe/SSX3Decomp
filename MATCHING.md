@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,329 | 8.81% |
-| Partial | 40 | 0.27% |
-| Not started | 13,723 | 90.93% |
+| Matching | 1,336 | 8.85% |
+| Partial | 39 | 0.26% |
+| Not started | 13,717 | 90.89% |
 | **Total** | **15,092** | |
 
-Code matched: 85,720 of 3,321,060 bytes (2.58%).
+Code matched: 86,360 of 3,321,060 bytes (2.60%).
 
 ## Per-file summary
 
@@ -62,12 +62,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 6 | 0 | 108 | 114 |
 | `fe/ovstatepause` | 6 | 0 | 2 | 8 |
 | `main/game` | 6 | 0 | 31 | 37 |
-| `main/gamerender` | 5 | 1 | 88 | 94 |
+| `main/gamerender` | 6 | 0 | 88 | 94 |
 | `path/pathsys` | 6 | 0 | 25 | 31 |
 | `render/particle` | 6 | 0 | 40 | 46 |
 | `replay/frameptr` | 6 | 0 | 9 | 15 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `be/beintscore` | 5 | 0 | 16 | 21 |
+| `fe/feasyncfile` | 5 | 0 | 9 | 14 |
 | `fe/festatebigradio` | 5 | 0 | 29 | 34 |
 | `object/movenode` | 5 | 0 | 56 | 61 |
 | `object/objnode` | 5 | 0 | 16 | 21 |
@@ -75,6 +76,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobj` | 5 | 0 | 3 | 8 |
 | `world/streamman` | 5 | 0 | 6 | 11 |
 | `world/world` | 5 | 0 | 14 | 19 |
+| `world/worldcache` | 5 | 0 | 34 | 39 |
 | `be/beintoption` | 4 | 0 | 12 | 16 |
 | `be/belibrary` | 4 | 0 | 10 | 14 |
 | `bx/appman` | 4 | 0 | 5 | 9 |
@@ -83,14 +85,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `camera/camera` | 4 | 0 | 19 | 23 |
 | `fe/debugfe` | 4 | 0 | 49 | 53 |
-| `fe/feasyncfile` | 4 | 0 | 10 | 14 |
+| `luno/lunotable` | 4 | 0 | 21 | 25 |
 | `object/splinemodifier` | 4 | 0 | 25 | 29 |
 | `replay/replaycache` | 4 | 0 | 7 | 11 |
 | `scripter/scsndmgr` | 4 | 0 | 4 | 8 |
 | `sound/bankmonitor` | 4 | 0 | 15 | 19 |
 | `sound/icepick/worldtriggermanager` | 4 | 0 | 34 | 38 |
 | `ui/uianimation` | 4 | 0 | 8 | 12 |
-| `world/worldcache` | 4 | 0 | 35 | 39 |
 | `worldpainter/worldpainterquery` | 4 | 0 | 107 | 111 |
 | `ai/airpredictor` | 3 | 0 | 3 | 6 |
 | `bx/bigfile` | 3 | 0 | 2 | 5 |
@@ -98,7 +99,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/tags` | 3 | 0 | 37 | 40 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `fe/festatetitle` | 3 | 0 | 4 | 7 |
-| `luno/lunotable` | 3 | 0 | 22 | 25 |
+| `inseq/inseq` | 3 | 0 | 108 | 111 |
 | `network/commchannel` | 3 | 0 | 0 | 3 |
 | `object/flagnode` | 3 | 0 | 24 | 27 |
 | `object/instancenode` | 3 | 0 | 34 | 37 |
@@ -121,11 +122,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameracontroller` | 2 | 0 | 14 | 16 |
 | `camera/race/racealgorithms` | 2 | 0 | 45 | 47 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
-| `inseq/inseq` | 2 | 0 | 109 | 111 |
 | `intersect/intersect` | 2 | 0 | 9 | 11 |
 | `intersect/riderspheretree` | 1 | 1 | 7 | 9 |
 | `main/gamemode` | 2 | 0 | 8 | 10 |
 | `main/ssxapp` | 2 | 0 | 15 | 17 |
+| `object/effectmodifier` | 2 | 0 | 12 | 14 |
 | `replay/playbackman` | 2 | 0 | 18 | 20 |
 | `scripter/scriptobjcam` | 2 | 0 | 8 | 10 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
@@ -133,6 +134,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiengine` | 2 | 0 | 13 | 15 |
 | `util/comm/commendian` | 2 | 0 | 1 | 3 |
 | `visualfx/snowfall` | 2 | 0 | 9 | 11 |
+| `visualfx/worldlightman` | 2 | 0 | 10 | 12 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_postpause` | 1 | 0 | 0 | 1 |
@@ -514,7 +516,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `movie/movieplayer` | 1 | 0 | 13 | 14 |
 | `movie/ps2/ps2videodriver` | 1 | 0 | 15 | 16 |
 | `network/commsystem` | 1 | 0 | 19 | 20 |
-| `object/effectmodifier` | 1 | 0 | 13 | 14 |
 | `object/floatingnode` | 1 | 0 | 0 | 1 |
 | `object/particlenode` | 1 | 0 | 24 | 25 |
 | `object/physicsmodifier` | 1 | 0 | 1 | 2 |
@@ -542,7 +543,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/renderstateman` | 1 | 0 | 72 | 73 |
 | `visualfx/splashfx` | 1 | 0 | 15 | 16 |
 | `visualfx/transitionman` | 1 | 0 | 14 | 15 |
-| `visualfx/worldlightman` | 1 | 0 | 11 | 12 |
 | `worldpainter/worldpainterman` | 1 | 0 | 17 | 18 |
 | `wscript/wscriptfunc` | 1 | 0 | 84 | 85 |
 
@@ -5815,10 +5815,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/feasyncfile`
 
-4 matching, 0 partial, 10 not started (14 total)
+5 matching, 0 partial, 9 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEAsyncManager::~cFEAsyncManager(void)` | Matching | 99.58% | 96 |
 | `cFEAsyncManager::Init` | Matching | 99.25% | 80 |
 | `cFEAsyncManager::GetFreeAsyncFile` | Matching | 95.83% | 96 |
 | `cFEAsyncManager::cFEAsyncManager(void)` | Matching | 95.00% | 88 |
@@ -6148,12 +6149,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-2 matching, 0 partial, 109 not started (111 total)
+3 matching, 0 partial, 108 not started (111 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptPlayerMain::Pause` | Matching | 100.00% | 32 |
 | `cScriptPlayerMain::Resume` | Matching | 100.00% | 40 |
+| `cInSeq::Stop(int)` | Matching | 90.00% | 40 |
 
 ### `intersect/aifwddiff`
 
@@ -6211,11 +6213,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `luno/lunotable`
 
-3 matching, 0 partial, 22 not started (25 total)
+4 matching, 0 partial, 21 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `luno::cLunoTable::destroyTable` | Matching | 100.00% | 56 |
+| `luno::cLunoTable::~cLunoTable(void)` | Matching | 95.83% | 96 |
 | `luno::cLunoVar::~cLunoVar(void)` | Matching | 95.45% | 88 |
 | `luno::cLunoTable::cLunoTable(int)` | Matching | 91.67% | 48 |
 
@@ -6259,16 +6262,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamerender`
 
-5 matching, 1 partial, 88 not started (94 total)
+6 matching, 0 partial, 88 not started (94 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGame::getCurrentRenderView` | Matching | 100.00% | 24 |
+| `cAIVisualEffectsObjNode::~cAIVisualEffectsObjNode(void)` | Matching | 95.77% | 104 |
 | `cSSXStatsObjNode::~cSSXStatsObjNode(void)` | Matching | 94.50% | 80 |
 | `cPauseState::set(tPauseState)` | Matching | 92.00% | 56 |
 | `cAIVisualEffectsObjNode::update` | Matching | 91.67% | 48 |
 | `cAIVisualEffectsObjNode::render` | Matching | 91.67% | 48 |
-| `cAIVisualEffectsObjNode::~cAIVisualEffectsObjNode(void)` | Partial | 0.00% | 104 |
 
 ### `main/gamestate`
 
@@ -6507,10 +6510,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/effectmodifier`
 
-1 matching, 0 partial, 13 not started (14 total)
+2 matching, 0 partial, 12 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cEffectModifier::~cEffectModifier(void)` | Matching | 99.15% | 104 |
 | `cEffectModifier::cEffectModifier(tInstanceRecord *)` | Matching | 90.67% | 48 |
 
 ### `object/flagnode`
@@ -7769,10 +7773,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/worldlightman`
 
-1 matching, 0 partial, 11 not started (12 total)
+2 matching, 0 partial, 10 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cWorldLightMan::~cWorldLightMan(void)` | Matching | 100.00% | 104 |
 | `cWorldLightMan::purgeLightCache` | Matching | 95.00% | 80 |
 
 ### `world/chunkresolve`
@@ -7821,13 +7826,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldcache`
 
-4 matching, 0 partial, 35 not started (39 total)
+5 matching, 0 partial, 34 not started (39 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldCacheTable::~cWorldCacheTable(void)` | Matching | 100.00% | 80 |
 | `cWorldCache::reset` | Matching | 100.00% | 48 |
 | `cWorldCache::update` | Matching | 100.00% | 56 |
+| `cWorldCache::~cWorldCache(void)` | Matching | 95.83% | 96 |
 | `cHullPage::cHullPage(tBxBSPHull const *)` | Matching | 95.00% | 88 |
 
 ### `world/worldview`

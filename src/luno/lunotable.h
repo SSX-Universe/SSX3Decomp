@@ -10,6 +10,9 @@ namespace luno {
 class cLunoTableData {
 public:
     ~cLunoTableData();
+
+    /* 0x0 */ char Unknown0[0x8]; // cLunoTableDataState
+    /* 0x8 */ int RefCount;
 };
 
 class cLunoTable {

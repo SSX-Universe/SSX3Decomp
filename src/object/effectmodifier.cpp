@@ -15,6 +15,12 @@ cEffectModifier::cEffectModifier(tInstanceRecord* instance)
 INCLUDE_ASM("object/effectmodifier", __15cEffectModifierP14cBxReplayFrame);
 
 INCLUDE_ASM("object/effectmodifier", _$_15cEffectModifier);
+#ifdef SKIP_ASM
+cEffectModifier::~cEffectModifier()
+{
+    EffectCount--;
+}
+#endif
 
 INCLUDE_ASM("object/effectmodifier", writeToReplayFrame__15cEffectModifierP14cBxReplayFrame);
 

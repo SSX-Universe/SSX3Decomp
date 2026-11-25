@@ -9,8 +9,9 @@ struct tInstanceRecord;
 class cEffectLink {
 public:
     cEffectLink() {}
-    virtual ~cEffectLink();
+    virtual ~cEffectLink() { unlink(); }
     void add(cEffectLink* link);
+    void unlink();
 
     /* 0x0 */ cEffectLink* Next;
     /* 0x4 */ cEffectLink* Prev;

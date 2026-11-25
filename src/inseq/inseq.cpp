@@ -1,4 +1,5 @@
 #include "common.h"
+#include "inseq/inseq.h"
 #include "inseq/scriptplayermain.h"
 
 INCLUDE_ASM("inseq/inseq", func_002722E0);
@@ -48,6 +49,12 @@ INCLUDE_ASM("inseq/inseq", func_00272AD0);
 INCLUDE_ASM("inseq/inseq", func_00272B00);
 
 INCLUDE_ASM("inseq/inseq", Stop__6cInSeqi);
+#ifdef SKIP_ASM
+void cInSeq::Stop(int playerID)
+{
+    GetPlayer(playerID)->Stop();
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00272B80);
 
@@ -59,7 +66,7 @@ INCLUDE_ASM("inseq/inseq", func_00272C48);
 
 INCLUDE_ASM("inseq/inseq", func_00272C70);
 
-INCLUDE_ASM("inseq/inseq", func_00272CC0);
+INCLUDE_ASM("inseq/inseq", GetPlayer__6cInSeqi);
 
 INCLUDE_ASM("inseq/inseq", func_00272CE0);
 
@@ -191,7 +198,7 @@ INCLUDE_ASM("inseq/inseq", func_002748F8);
 
 INCLUDE_ASM("inseq/inseq", func_00274908);
 
-INCLUDE_ASM("inseq/inseq", func_00274918);
+INCLUDE_ASM("inseq/inseq", Stop__17cScriptPlayerMain);
 
 INCLUDE_ASM("inseq/inseq", Pause__17cScriptPlayerMain);
 #ifdef SKIP_ASM

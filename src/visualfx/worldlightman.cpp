@@ -1,9 +1,17 @@
 #include "common.h"
+#include "visualfx/renderstateman.h"
 #include "visualfx/worldlightman.h"
 
 INCLUDE_ASM("visualfx/worldlightman", __14cWorldLightManP7cBXNash);
 
 INCLUDE_ASM("visualfx/worldlightman", _$_14cWorldLightMan);
+#ifdef SKIP_ASM
+cWorldLightMan::~cWorldLightMan()
+{
+    delete m_pWPQuery;
+    purgeLightCache();
+}
+#endif
 
 INCLUDE_ASM("visualfx/worldlightman", cWorldLightMan_initLightCache);
 

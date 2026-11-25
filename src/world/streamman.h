@@ -15,6 +15,7 @@ void STREAM_cancelrequest(int handle, int request);
 // code are declared.
 class cStreamMan {
 public:
+    ~cStreamMan();
     bool init(const char* fileName, cWorldCache* worldCache);
     void update();
     void purge();

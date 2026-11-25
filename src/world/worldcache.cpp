@@ -52,6 +52,12 @@ cWorldCacheTable::~cWorldCacheTable()
 INCLUDE_ASM("world/worldcache", __11cWorldCache);
 
 INCLUDE_ASM("world/worldcache", _$_11cWorldCache);
+#ifdef SKIP_ASM
+cWorldCache::~cWorldCache()
+{
+    purge();
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", purge__11cWorldCache);
 

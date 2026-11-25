@@ -22,6 +22,7 @@ public:
 // The object node that updates and renders the AI visual effects. Size 0x14.
 class cAIVisualEffectsObjNode : public cObjNode {
 public:
+    ~cAIVisualEffectsObjNode();
     void update();
     void render();
 
@@ -223,6 +224,12 @@ INCLUDE_ASM("main/gamerender", func_00244880);
 INCLUDE_ASM("main/gamerender", func_00244888);
 
 INCLUDE_ASM("main/gamerender", _$_23cAIVisualEffectsObjNode);
+#ifdef SKIP_ASM
+cAIVisualEffectsObjNode::~cAIVisualEffectsObjNode()
+{
+    delete AIVisualEffectsMan;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", update__23cAIVisualEffectsObjNode);
 #ifdef SKIP_ASM

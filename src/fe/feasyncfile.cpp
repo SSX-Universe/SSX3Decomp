@@ -14,6 +14,14 @@ cFEAsyncManager::cFEAsyncManager()
 #endif
 
 INCLUDE_ASM("fe/feasyncfile", _$_15cFEAsyncManager);
+#ifdef SKIP_ASM
+cFEAsyncManager::~cFEAsyncManager()
+{
+    if (BXFILE_exists("data/ui/mapgfx.big")) {
+        FILESYS_delbigsync(mMapGfxBigFile, 100);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/feasyncfile", Init__15cFEAsyncManager);
 #ifdef SKIP_ASM

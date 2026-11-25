@@ -75,7 +75,10 @@ public:
 
 // The world painter's answer for one position. Size 0x8.
 struct tWorldPainterQuery {
+    virtual ~tWorldPainterQuery();
+
     /* 0x0 */ tWPInGameData* m_data;
+    // vtable pointer at 0x4
 };
 
 // The render state for one view. Size 0xF0 on the PS2 (0xA0 in the PSP build). m_query[8] is the in-game query.

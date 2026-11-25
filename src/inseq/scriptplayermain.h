@@ -19,6 +19,7 @@ public:
     bool IsPaused() { return mNumPaused > 0; }
     int GetNumUpdatesToEndLeft();
     void UpdateFrame();
+    void Stop();
 
     /* 0x00 */ int mID;
     /* 0x04 */ const char* mpData;

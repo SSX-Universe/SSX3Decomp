@@ -6,6 +6,8 @@
 #include "intersect/overlaplist.h"
 
 struct tLightRecord;
+class cBXNash;
+struct tWorldPainterQuery;
 
 // Size 0x40.
 struct tOverlapListNode {
@@ -19,10 +21,13 @@ struct tOverlapListNode {
 // are declared.
 class cWorldLightMan {
 public:
+    ~cWorldLightMan();
     void purgeLightCache();
     void IntersectLights(const t4Vector& position, cOverlapList* overlapList, tLightRecord** lights, int maxLights);
 
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ cBXNash* m_pNash;
+    /* 0x04 */ tWorldPainterQuery* m_pWPQuery;
+    /* 0x08 */ char Unknown08[0x8];
     /* 0x10 */ tOverlapListNode OverlapNodeList[8];
 };
 

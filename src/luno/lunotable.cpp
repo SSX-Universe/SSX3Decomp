@@ -19,6 +19,15 @@ luno::cLunoTable::cLunoTable(int size)
 INCLUDE_ASM("luno/lunotable", func_00224DD0);
 
 INCLUDE_ASM("luno/lunotable", _$_Q24luno10cLunoTable);
+#ifdef SKIP_ASM
+// Tables share their data; the last reference frees it.
+luno::cLunoTable::~cLunoTable()
+{
+    if (--Data->RefCount == 0) {
+        destroyTable();
+    }
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", constructTable__Q24luno10cLunoTablei);
 

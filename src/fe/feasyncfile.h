@@ -15,6 +15,7 @@ struct tFEAsyncFile {
 };
 class cFEAsyncManager {
 public:
+    ~cFEAsyncManager();
     /* 0x000 */ tFEAsyncFile fileList[5];
     /* 0x58c */ int mMapGfxBigFile;
 

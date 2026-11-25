@@ -46,6 +46,7 @@ class cWorldCache {
 public:
     void update();
     void updatePages();
+    ~cWorldCache();
     void purge();
     void reset();
 
