@@ -1,1 +1,96 @@
-//Known file in project
+#ifndef VISUALFX_RENDERSTATEMAN_H
+#define VISUALFX_RENDERSTATEMAN_H
+
+#include "common.h"
+#include "render/graphicsman.h"
+
+struct tWPNameField;
+
+// The world painter's in-game values. The getters are virtual on the PS2, in the PSP build's declaration order
+// (slot 1 is Type; SnowFlakeColourR is slot 55 and SnowFlakeColourB slot 57). The vtable pointer is at 0x4.
+// Only the declared getters are listed.
+class tWPInGameData {
+public:
+    virtual const int& Type();
+    virtual const int& Value();
+    virtual const int& MixPreset();
+    virtual const int& BankID();
+    virtual const int& SpeechID();
+    virtual const float& DrawDistance();
+    virtual const float& FogDensity();
+    virtual const float& FogNear();
+    virtual const float& FogFar();
+    virtual const float& FogColourR();
+    virtual const float& FogColourG();
+    virtual const float& FogColourB();
+    virtual const float& LightGlowCutoff();
+    virtual const float& LightGlowCutoffScale();
+    virtual const float& LightGlowCopyIntensity();
+    virtual const float& LightGlowSourceIntensity();
+    virtual const float& LightGlowFrameIntensity();
+    virtual const float& LightGlowBlend2();
+    virtual const float& LightGlowBlend3();
+    virtual const float& ScreenTintScaleR();
+    virtual const float& ScreenTintScaleG();
+    virtual const float& ScreenTintScaleB();
+    virtual const float& ScreenTintOffsetR();
+    virtual const float& ScreenTintOffsetG();
+    virtual const float& ScreenTintOffsetB();
+    virtual const float& SkyBoxRotation();
+    virtual const float& SunPitchOffset();
+    virtual const float& SunYawOffset();
+    virtual const float& SunColorR();
+    virtual const float& SunColorG();
+    virtual const float& SunColorB();
+    virtual const float& SunIntensity();
+    virtual const int& SunType();
+    virtual const float& LensIntensity();
+    virtual const float& SunRadius();
+    virtual const float& SnowSparkleDensity();
+    virtual const tWPNameField& LightIrradianceName();
+    virtual const tWPNameField& ShadowIrradianceName();
+    virtual const tWPNameField& TunnelIrradianceName();
+    virtual const tWPNameField& ObjectIrradianceName();
+    virtual const float& AmbientLightIntensityOffset();
+    virtual const float& RimLightIntensityOffset();
+    virtual const float& SnowIntensity();
+    virtual const float& FlakeSize();
+    virtual const float& WindIntensity();
+    virtual const float& WindRotation();
+    virtual const float& PlayerWindIntensity();
+    virtual const float& Temperature();
+    virtual const float& SnowFlurries();
+    virtual const float& SnowGravityMultiplier();
+    virtual const float& SnowFluffItensity();
+    virtual const float& SnowFluffWindIntensity();
+    virtual const float& LightningChance();
+    virtual const float& SnowFlakeColourA();
+    virtual const float& SnowFlakeColourR();
+    virtual const float& SnowFlakeColourG();
+    virtual const float& SnowFlakeColourB();
+
+    /* 0x0 */ float m_wpTravelDistance;
+    // vtable pointer at 0x4
+};
+
+// The world painter's answer for one position. Size 0x8.
+struct tWorldPainterQuery {
+    /* 0x0 */ tWPInGameData* m_data;
+};
+
+// The render state for one view. Size 0xF0 on the PS2 (0xA0 in the PSP build). m_query[8] is the in-game query.
+struct tRenderState {
+    /* 0x00 */ tWorldPainterQuery* m_query[9];
+    /* 0x24 */ char Unknown24[0xCC];
+};
+
+// Blends the world painter's values into the render state of each view. Only the members used by decompiled
+// code are declared.
+class cRenderStateMan {
+public:
+    static float SnowFlakeColourR(eRenderStateQueryId id);
+
+    static tRenderState m_state[kNumRenderStateQueryIds];
+};
+
+#endif /* VISUALFX_RENDERSTATEMAN_H */

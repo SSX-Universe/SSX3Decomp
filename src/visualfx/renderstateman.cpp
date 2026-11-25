@@ -1,4 +1,5 @@
 #include "common.h"
+#include "visualfx/renderstateman.h"
 
 INCLUDE_ASM("visualfx/renderstateman", purge__15cRenderStateMan);
 
@@ -74,7 +75,15 @@ INCLUDE_ASM("visualfx/renderstateman", func_002EE738);
 
 INCLUDE_ASM("visualfx/renderstateman", func_002EE780);
 
-INCLUDE_ASM("visualfx/renderstateman", cRenderStateMan_SnowFlakeColourR);
+INCLUDE_ASM("visualfx/renderstateman", SnowFlakeColourR__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SnowFlakeColourR(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->SnowFlakeColourR();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", cRenderStateMan_SnowFlakeColourG);
 
