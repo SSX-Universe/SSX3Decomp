@@ -66,7 +66,7 @@ INCLUDE_ASM("render/particle", readFromReplayFrame__14cStaticEmitterP14cBxReplay
 
 INCLUDE_ASM("render/particle", __25cBaseClass_DynamicEmitter);
 
-INCLUDE_ASM("render/particle", func_00370C08);
+INCLUDE_ASM("render/particle", _$_25cBaseClass_DynamicEmitter);
 
 INCLUDE_ASM("render/particle", cBaseClass_DynamicEmitter_Allocate);
 
@@ -116,6 +116,12 @@ cDynamicColourEmitter::cDynamicColourEmitter()
 #endif
 
 INCLUDE_ASM("render/particle", _$_21cDynamicColourEmitter);
+#ifdef SKIP_ASM
+cDynamicColourEmitter::~cDynamicColourEmitter()
+{
+    cDynamicColourEmitter::purge(false);
+}
+#endif
 
 INCLUDE_ASM("render/particle", cDynamicColourEmitter_Allocate);
 
