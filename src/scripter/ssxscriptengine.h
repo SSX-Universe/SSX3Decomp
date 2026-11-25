@@ -48,6 +48,8 @@ public:
     void StopScript(int requestHandle);
     cScriptPlayerMain* GetRequestPlayerByReqHandle(int requestHandle);
     int GetRequestScriptIndex(int requestHandle);
+    int GetRequestState(int requestHandle); // eScriptRequestState
+    void PauseScript(int requestHandle);
 
     /* 0x000 */ char Unknown000[0x2B0];
     /* 0x2B0 */ tBXScriptState* mpScriptDatabase;
@@ -81,8 +83,21 @@ struct tSSXScriptSetupInfo {
 
 // The header of a script's data. Size 0x20 in the PSP build. Only the members used by decompiled code are declared.
 struct tSSXScriptHeader {
-    /* 0x00 */ char isTransport;
-    /* 0x01 */ char Unknown01[0x1F];
+    /* 0x00 */ signed char isTransport;
+    /* 0x01 */ signed char padding[3];
+    /* 0x04 */ int track;
+    /* 0x08 */ signed char startTransitionType;
+    /* 0x09 */ signed char startTransitionColour;
+    /* 0x0A */ short startFadeToTransitionFrames;
+    /* 0x0C */ short startHoldTransitionFrames;
+    /* 0x0E */ short startFadeFromTransitionFrames;
+    /* 0x10 */ signed char endTransitionType;
+    /* 0x11 */ signed char endTransitionColour;
+    /* 0x12 */ short endFadeToTransitionFrames;
+    /* 0x14 */ short endHoldTransitionFrames;
+    /* 0x16 */ short endFadeFromTransitionFrames;
+    /* 0x18 */ int scriptIndex;
+    /* 0x1C */ int bankNum;
 };
 
 class cScriptPlayerMain;
@@ -145,6 +160,9 @@ struct tNISList {
     void PlayNextScriptOnAvailable();
     void Reset(bool resetList);
     void OnScriptStop(int requestHandle, cScriptPlayerMain* player);
+    void OnScriptStopping(int requestHandle, cScriptPlayerMain* player);
+    void OnScriptUpdate(int requestHandle, cScriptPlayerMain* player, float currFrame, float frameDelta);
+    void DoTransitionToNext();
     bool IsPlayingScriptOwner(cScriptPlayerMain* player);
     void OnScriptPlay(int requestHandle, cScriptPlayerMain* player);
 
@@ -154,7 +172,12 @@ struct tNISList {
     /* 0x0C */ cCircularBuffer<5, tNISListEntry> mList;
     /* 0xA4 */ int mState; // eNISListState
     /* 0xA8 */ int mPausedOnNextScriptLoading; // bool in the PSP build; PS2 code tests it as an int
-    /* 0xAC */ char UnknownAC[0x20];
+    /* 0xAC */ bool mIsStartTransition;
+    /* 0xB0 */ bool mInScriptTransition;
+    /* 0xB4 */ int mPlayOnReady; // ePlayOnReady
+    /* 0xB8 */ int mTransitionWaitFrames;
+    /* 0xBC */ int mNextPendingScriptIndex;
+    /* 0xC0 */ char UnknownC0[0xC];
 };
 
 struct tSSXScriptSetupInfoLinked : public tSSXScriptSetupInfo {

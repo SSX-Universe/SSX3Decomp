@@ -14,6 +14,8 @@ public:
     void Pause();
     void Resume();
     int GetID() { return mID; }
+    bool IsLoopingScript() { return mLoopScript; }
+    int GetNumUpdatesToEndLeft();
 
     /* 0x00 */ int mID;
     /* 0x04 */ const char* mpData;

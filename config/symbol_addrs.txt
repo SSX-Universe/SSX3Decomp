@@ -1317,6 +1317,11 @@ IsVideo__8tNISListP13tNISListEntry = 0x00277DD8; //type:func
 GetRequestPlayerByReqHandle__15cBXScriptEnginei = 0x00282BF0; //type:func
 GetRequestScriptIndex__15cBXScriptEnginei = 0x002827F8; //type:func
 
+GetRequestState__15cBXScriptEnginei = 0x00282798; //type:func
+PauseScript__15cBXScriptEnginei = 0x002826D8; //type:func
+
+GetNumUpdatesToEndLeft__17cScriptPlayerMain = 0x00274D08; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func

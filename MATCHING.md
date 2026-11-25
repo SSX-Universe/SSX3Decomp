@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,304 | 8.64% |
+| Matching | 1,309 | 8.67% |
 | Partial | 40 | 0.27% |
-| Not started | 13,748 | 91.09% |
+| Not started | 13,743 | 91.06% |
 | **Total** | **15,092** | |
 
-Code matched: 83,912 of 3,321,060 bytes (2.53%).
+Code matched: 84,568 of 3,321,060 bytes (2.55%).
 
 ## Per-file summary
 
@@ -29,7 +29,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 38 | 6 | 1 | 45 |
-| `scripter/ssxscriptengine` | 30 | 1 | 109 | 140 |
+| `scripter/ssxscriptengine` | 35 | 1 | 104 | 140 |
 | `wscript/wscriptman` | 21 | 1 | 87 | 109 |
 | `ai/ridermetrix` | 17 | 0 | 48 | 65 |
 | `be/beintnewrace` | 14 | 1 | 15 | 30 |
@@ -7024,13 +7024,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-30 matching, 1 partial, 109 not started (140 total)
+35 matching, 1 partial, 104 not started (140 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `tNISList::GetVideoCategory(int)` | Matching | 100.00% | 112 |
 | `tNISList::GetScriptIndex(int)` | Matching | 100.00% | 144 |
 | `tNISList::IsSkipAllowed` | Matching | 100.00% | 96 |
+| `tNISList::WaitOnPendingNextScript` | Matching | 100.00% | 152 |
 | `tNISList::PlayNextScriptOnAvailable` | Matching | 100.00% | 56 |
 | `tSSXScriptBankInfo::Clear` | Matching | 100.00% | 24 |
 | `cSSXScriptEngine::DeInit` | Matching | 100.00% | 8 |
@@ -7038,11 +7039,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::OnScriptDataReleased(int)` | Matching | 100.00% | 56 |
 | `cSSXScriptEngine::AllocScriptSetupInfo` | Matching | 100.00% | 24 |
 | `cSSXScriptEngine::IsBankLoading(int)` | Matching | 100.00% | 64 |
+| `tNISList::IsPlayingScriptOwner(cScriptPlayerMain *)` | Matching | 99.97% | 128 |
 | `cSSXScriptEngine::AttachAnchorDataTable(int, char const *)` | Matching | 99.94% | 72 |
 | `cSSXScriptEngine::GetBankNumberByDataIdentifier(int, int)` | Partial | 99.83% | 96 |
 | `tNISList::OnScriptPlay(int, cScriptPlayerMain *)` | Matching | 99.50% | 80 |
 | `tNISList::GetScriptPlayer(int)` | Matching | 97.22% | 144 |
+| `tNISList::OnScriptUpdate(int, cScriptPlayerMain *, float, float)` | Matching | 97.22% | 144 |
+| `tNISList::CheckOnLoading` | Matching | 97.06% | 136 |
 | `tNISList::GetScriptCategory(int)` | Matching | 96.43% | 112 |
+| `tNISList::OnScriptStopping(int, cScriptPlayerMain *)` | Matching | 95.83% | 96 |
 | `cSSXScriptEngine::ResetIdleListAll` | Matching | 95.45% | 88 |
 | `tNISList::OnScriptStop(int, cScriptPlayerMain *)` | Matching | 95.00% | 80 |
 | `cSSXScriptEngine::ResetNISListAll` | Matching | 95.00% | 80 |

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "inseq/scriptplayermain.h"
 #include "main/sectionman.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
@@ -161,6 +162,20 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00277100);
 INCLUDE_ASM("scripter/ssxscriptengine", func_002771A8);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsPlayingScriptOwner__8tNISListP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+// Whether player runs the script now playing at the head of the list.
+bool tNISList::IsPlayingScriptOwner(cScriptPlayerMain* player)
+{
+    if (mState != 3) {
+        return false;
+    }
+    tNISListEntry* entry = &mList[0];
+    if (IsVideo(entry)) {
+        return false;
+    }
+    return player == ScriptEngine->GetRequestPlayerByReqHandle(entry->scriptHandle);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00277248);
 
@@ -184,8 +199,32 @@ void tNISList::OnScriptPlay(int requestHandle, cScriptPlayerMain* player)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnScriptUpdate__8tNISListiP17cScriptPlayerMainff);
+#ifdef SKIP_ASM
+// A cut-scene list starts the transition to the next sequence when the script's end fade begins.
+void tNISList::OnScriptUpdate(int requestHandle, cScriptPlayerMain* player, float currFrame, float frameDelta)
+{
+    if (IsPlayingScriptOwner(player) && mIsCutSceneHandler && !player->IsLoopingScript()) {
+        tSSXScriptHeader* header = GetSSXScriptHeader(player);
+        int updatesLeft = player->GetNumUpdatesToEndLeft();
+        if (header->endFadeToTransitionFrames >= updatesLeft + 1) {
+            DoTransitionToNext();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnScriptStopping__8tNISListiP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+void tNISList::OnScriptStopping(int requestHandle, cScriptPlayerMain* player)
+{
+    if (IsPlayingScriptOwner(player)) {
+        if (mTransitionWaitFrames != 0) {
+            mpNISEngine->PauseScript(requestHandle);
+        }
+        WaitOnPendingNextScript();
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnScriptStop__8tNISListiP17cScriptPlayerMain);
 #ifdef SKIP_ASM
@@ -205,8 +244,44 @@ INCLUDE_ASM("scripter/ssxscriptengine", SetupNextScript__8tNISListib);
 INCLUDE_ASM("scripter/ssxscriptengine", RemoveFromHead__8tNISListi);
 
 INCLUDE_ASM("scripter/ssxscriptengine", WaitOnPendingNextScript__8tNISList);
+#ifdef SKIP_ASM
+// Pauses the list while the next queued script is still loading (request state 1).
+void tNISList::WaitOnPendingNextScript()
+{
+    int next = mNextPendingScriptIndex;
+    if (next >= 0) {
+        tNISListEntry* entry = &mList[next];
+        bool loading;
+        if (!IsVideo(entry)) {
+            loading = mpNISEngine->GetRequestState(mList[mNextPendingScriptIndex].scriptHandle) == 1;
+        } else {
+            loading = entry->scriptHandle < 0;
+        }
+        if (loading) {
+            DoPause(true, true);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", CheckOnLoading__8tNISList);
+#ifdef SKIP_ASM
+// While loading: a video is ready at once, a script once its request reaches state 2.
+void tNISList::CheckOnLoading()
+{
+    if (mState == 1) {
+        tNISListEntry* entry = &mList[0];
+        if (!IsVideo(entry)) {
+            int requestState = mpNISEngine->GetRequestState(entry->scriptHandle);
+            if (requestState == 2) {
+                mState = requestState;
+            }
+        } else {
+            mState = 2;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", PlayNextScriptOnAvailable__8tNISList);
 #ifdef SKIP_ASM

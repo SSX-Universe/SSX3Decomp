@@ -74,13 +74,13 @@ INCLUDE_ASM("scripter/bxscriptengine", func_00282698);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_002826B8);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_002826D8);
+INCLUDE_ASM("scripter/bxscriptengine", PauseScript__15cBXScriptEnginei);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282720);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282790);
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282798);
+INCLUDE_ASM("scripter/bxscriptengine", GetRequestState__15cBXScriptEnginei);
 
 INCLUDE_ASM("scripter/bxscriptengine", GetRequestScriptIndex__15cBXScriptEnginei);
 
