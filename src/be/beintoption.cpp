@@ -26,6 +26,13 @@ INCLUDE_ASM("be/beintoption", defaultSound__18cBEOptionInterface);
 INCLUDE_ASM("be/beintoption", defaultGame__18cBEOptionInterface);
 
 INCLUDE_ASM("be/beintoption", defaultHUD__18cBEOptionInterface);
+#ifdef SKIP_ASM
+void cBEOptionInterface::defaultHUD()
+{
+    mOption.iHUDDetail = 0;
+    instance->submit();
+}
+#endif
 
 INCLUDE_ASM("be/beintoption", defaultCtrl__18cBEOptionInterface);
 
