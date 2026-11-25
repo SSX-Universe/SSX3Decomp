@@ -87,6 +87,7 @@ class cLunoTable;
 // are declared.
 class cWScriptMan {
 public:
+    void updateMissionPoints(int points, int goal);
     void purgeGlobalTables();
     void unloadSection(unsigned int sectionId);
     void activeSection(unsigned int sectionId);
@@ -95,7 +96,11 @@ public:
     const char* getScriptCode(tResourceID scriptId) const;
     void purgeSection(unsigned int sectionId);
 
-    /* 0x000 */ char Unknown000[0x28C];
+    /* 0x000 */ int Being;
+    /* 0x004 */ bool MissionPointsEnable;
+    /* 0x008 */ int MissionPoints;
+    /* 0x00C */ int MissionPointsGoal;
+    /* 0x010 */ char Unknown010[0x27C];
     /* 0x28C */ cWorld* World;
     /* 0x290 */ char Unknown290[0x24];
     /* 0x2B4 */ cProcessList IdleList;
