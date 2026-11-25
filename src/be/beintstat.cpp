@@ -1,6 +1,22 @@
 #include "common.h"
+#include "be/beintstat.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("be/beintstat", getThis__16cBEStatInterface);
+#ifdef SKIP_ASM
+// The statistics interface singleton, created on first use.
+cBEStatInterface* cBEStatInterface::getThis()
+{
+    if (instance == 0) {
+        // The tag is shared with cBECharacterInterface in the retail game.
+        cBEStatInterface* stats = new ("BECharInt", 0, 0) cBEStatInterface;
+        instance = stats;
+        stats->bIsActive = false;
+        stats->discard();
+    }
+    return instance;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", func_00147FD8);
 
