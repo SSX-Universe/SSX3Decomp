@@ -1,10 +1,21 @@
 #include "common.h"
+#include "ui/uistatestack.h"
+#include "ui/uistate.h"
 
 INCLUDE_ASM("ui/uistatestack", pop__13cUIStateStacki);
 
 INCLUDE_ASM("ui/uistatestack", func_0039F200);
 
-INCLUDE_ASM("ui/uistatestack", cUIStateStack_pushExplicit);
+INCLUDE_ASM("ui/uistatestack", pushExplicit__13cUIStateStackP8cUIState);
+#ifdef SKIP_ASM
+void cUIStateStack::pushExplicit(cUIState* state)
+{
+    state->setEnabled(true);
+    state->setExplicit(true);
+    state->onCreateScreen();
+    mExplicitStack.addToEnd(state);
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", func_0039F290);
 

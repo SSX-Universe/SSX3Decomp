@@ -18,6 +18,8 @@ class cUIEngine;
 class cUIState : public cListNode {
 public:
     cUIEngine* getEngine() { return mpEngine; }
+    void setEnabled(bool enabled) { mEnabled = enabled; }
+    void setExplicit(bool isExplicit) { mExplicit = isExplicit; }
 
     virtual ~cUIState();
     virtual void onCreateScreen();
@@ -44,6 +46,14 @@ public:
 
     /* 0x0C */ char Unknown0C[0x4];
     /* 0x10 */ cUIEngine* mpEngine;
+    /* 0x14 */ char Unknown14[0x8];
+    // tAttrState: bit fields from the least significant bit; a full int on PS2 (a short in the PSP build).
+    /* 0x1C */ unsigned int mIsPopup : 1;
+    /* 0x1C */ unsigned int mHasPopup : 2;
+    /* 0x1C */ unsigned int mVisible : 1;
+    /* 0x1C */ unsigned int mFirstTime : 1;
+    /* 0x1C */ unsigned int mEnabled : 1;
+    /* 0x1C */ unsigned int mExplicit : 1;
 };
 
 #endif /* UI_UISTATE_H */

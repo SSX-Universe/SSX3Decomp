@@ -2,13 +2,18 @@
 #define UI_UISTATESTACK_H
 
 #include "common.h"
+#include "ui/uimenu.h"
+
+class cUIState;
 
 // The stack of active UI states. Size 0x38. Only the methods used by decompiled code are declared.
 class cUIStateStack {
 public:
     void pop(int count);
+    void pushExplicit(cUIState* state);
 
-    /* 0x00 */ char Unknown00[0x38];
+    /* 0x00 */ cList mStack;
+    /* 0x1C */ cList mExplicitStack;
 };
 
 #endif /* UI_UISTATESTACK_H */
