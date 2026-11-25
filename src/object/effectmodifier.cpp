@@ -5,6 +5,8 @@ INCLUDE_ASM("object/effectmodifier", __15cEffectModifierP15tInstanceRecord);
 #ifdef SKIP_ASM
 cEffectModifier::cEffectModifier(tInstanceRecord* instance)
 {
+    Next = 0;
+    Prev = 0;
     Instance = instance;
     EffectCount++;
 }
