@@ -25,6 +25,7 @@ public:
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
     int getCurrentHighlightLevel(int highlight);
+    int convertRankToMedal(int rank);
 
     /* 0x010 */ bool bNewHighScore[2];
     /* 0x018 */ int mNewTrackHighScoreIndex[2];

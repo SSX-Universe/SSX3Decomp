@@ -76,6 +76,22 @@ int cBEScoreInterface::getCurrentHighlightLevel(int highlight)
 INCLUDE_ASM("be/beintscore", func_001552F8);
 
 INCLUDE_ASM("be/beintscore", convertRankToMedal__17cBEScoreInterfacei);
+#ifdef SKIP_ASM
+// The medal for a finishing rank (0 is first place). The PS2 values are one above the PSP build's.
+int cBEScoreInterface::convertRankToMedal(int rank)
+{
+    switch (rank) {
+    case 0:
+        return 1;
+    case 1:
+        return 2;
+    case 2:
+        return 3;
+    default:
+        return -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintscore", writeToReplayFrame__17cBEScoreInterfaceP15cReplayFramePtr);
 #ifdef SKIP_ASM
