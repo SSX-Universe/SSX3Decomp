@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "camera/camera.h"
 #include "camera/trigger/cameratriggerman.h"
 
@@ -25,6 +26,18 @@ INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C6B0);
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C6E0);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", add__18cActiveTriggerListP14tCameraTrigger);
+#ifdef SKIP_ASM
+// Pushes a node for the trigger, flagged as new and active, onto the front of the list.
+void cActiveTriggerList::add(tCameraTrigger* trigger)
+{
+    cActiveTriggerNode* node = new ("Active Camera Trigger", 0x20000000, 0) cActiveTriggerNode;
+    node->setTrigger(trigger);
+    node->flagActive(true);
+    node->flagNew(true);
+    node->setNext(Head);
+    Head = node;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C778);
 
