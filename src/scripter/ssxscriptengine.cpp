@@ -163,7 +163,6 @@ int tNISList::GetState()
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetPlayState__8tNISList);
 #ifdef SKIP_ASM
-// 96.42%: retail compares the pending index against a -1 held in a register. See docs/problematic_functions.md.
 // The list's play state: 0 not playing, 1 playing, 2 holding on a held entry, 3 paused, and 4/5 when the
 // current script is finishing (4 if a next script is pending, 5 if not).
 int tNISList::GetPlayState()
@@ -183,7 +182,8 @@ int tNISList::GetPlayState()
             return 1;
         }
     }
-    return mNextPendingScriptIndex >= 0 ? 4 : 5;
+    int noScript = -1;
+    return mNextPendingScriptIndex <= noScript ? 5 : 4;
 }
 #endif
 
