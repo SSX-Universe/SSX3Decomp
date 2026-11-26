@@ -129,6 +129,15 @@ tPathStartpoint* cPathSys::getStartpoint(tPathStartType type, int arg) const
 #endif
 
 INCLUDE_ASM("path/pathsys", getStartpointByIndex__8cPathSysi);
+#ifdef SKIP_ASM
+tPathStartpoint* cPathSys::getStartpointByIndex(int index)
+{
+    if (NumStartpoints <= 0 || index >= NumStartpoints || index < 0) {
+        return 0;
+    }
+    return &Startpoints[index];
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", getNearestSessionPoint__C8cPathSysR8t3Vector);
 
