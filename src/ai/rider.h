@@ -41,6 +41,13 @@ struct tOpponentInfo {
     /* 0x08 */ char Unknown08[0x1C];
 };
 
+// A value that moves toward a target (PSP layout). Size 0xC.
+struct cSlider {
+    /* 0x0 */ float Value;
+    /* 0x4 */ float Rate;
+    /* 0x8 */ float Terminus;
+};
+
 // The rider's state, cRider's first base. Size 0x6C0 (up to the cBeing base).
 class cRiderState {
 public:
@@ -57,14 +64,18 @@ public:
     /* 0x110 */ t4Vector Position;
     /* 0x120 */ char Unknown120[0xC0];
     /* 0x1E0 */ t4Vector Velocity;
-    /* 0x1F0 */ char Unknown1F0[0x100];
+    /* 0x1F0 */ char Unknown1F0[0x24];
+    /* 0x214 */ cSlider Brake; // PSP 0xE38
+    /* 0x220 */ char Unknown220[0xD0];
     /* 0x2F0 */ float UberStateSec;
     /* 0x2F4 */ eUberState UberState;
     /* 0x2F8 */ float BoostPowerBar; // PSP 0xF18
     /* 0x2FC */ float BoostWarp;
     /* 0x300 */ float TimeWarp; // PSP 0xF20
     /* 0x304 */ int mBoostMode; // eBoostMode
-    /* 0x308 */ char Unknown308[0xF8];
+    /* 0x308 */ char Unknown308[0x18];
+    /* 0x320 */ bool IsRidingFakie; // PSP 0xF40
+    /* 0x324 */ char Unknown324[0xDC];
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
     /* 0x420 */ char Unknown420[0x50];
     /* 0x470 */ float PostFinishSec; // negative until the rider has finished (PSP 0x1080)
