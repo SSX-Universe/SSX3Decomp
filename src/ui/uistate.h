@@ -23,7 +23,12 @@ static inline int defaultWidgetMenuResult()
 // A front-end state. Virtual order from the retail vtable: slots 2 and 3 are cListNode's traverseFlat and
 // traverseRecurse. Only the members used by decompiled code are declared.
 class cUIState : public cListNode {
+protected:
+    // For the derived classes whose constructors aren't declared yet.
+    cUIState() {}
+
 public:
+    cUIState(cUIEngine* engine);
     cUIEngine* getEngine() { return mpEngine; }
     cUIState* getParentState();
     unsigned int getHashName() const { return mHashName; }
