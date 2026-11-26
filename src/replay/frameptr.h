@@ -37,7 +37,6 @@ public:
     cReplayFramePtr();
     virtual void write(const char* data, int size);
     virtual void read(char* data, int size);
-    ~cReplayFramePtr();
 
     void initBlock(int size);
     void purgeBlock();

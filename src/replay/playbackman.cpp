@@ -2,10 +2,22 @@
 #include "replay/playbackman.h"
 #include "main/game.h"
 #include "replay/replay.h"
+#include "bx/bigfile.h"
+#include "input/input.h"
+#include "input/inputpad.h"
 
 INCLUDE_ASM("replay/playbackman", __12cPlaybackMani);
 
 INCLUDE_ASM("replay/playbackman", _$_12cPlaybackMan);
+#ifdef SKIP_ASM
+cPlaybackMan::~cPlaybackMan()
+{
+    delete BigFile;
+    delete Input;
+    delete InputPad;
+    purgeLocation();
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", update__12cPlaybackMan);
 

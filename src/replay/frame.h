@@ -16,6 +16,7 @@ struct tReplayFrameType {
 // HighlightEndTick array (the PSP build adds it), so the start and end ticks sit at 0x30 and 0x34.
 class cReplayFrame : public cReplayFramePtr {
 public:
+    ~cReplayFrame() {}
     void clearFrame();
     void setRanking(int rider, int ranking);
     void resetInstantReplay() {}
