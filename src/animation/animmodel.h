@@ -36,10 +36,13 @@ public:
     bool isPartEnabled(int partID, int lod) const;
     void addTextureFile(const void* pFile);
     void addAnimMinPart(int partID);
+    void buildSkelMatrices();
+    // Builds one bone's skeleton matrices from its pose. Real name unknown (inline in the PSP build).
+    void func_00310120(int bone, tPose* pose);
 
     /* 0x000 */ char Unknown000[0xC];
     /* 0x00C */ tModelPartRef* ModelRefs;
-    /* 0x010 */ char Unknown010[0x4];
+    /* 0x010 */ int TotalBones;
     /* 0x014 */ int MaxPartID;
     /* 0x018 */ char Unknown018[0x4];
     /* 0x01C */ int* PartModelOffset;
