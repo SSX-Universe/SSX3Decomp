@@ -72,6 +72,16 @@ void cMultiParticleMan::reset()
 INCLUDE_ASM("object/particlenode", unloadSection__17cMultiParticleManUi);
 
 INCLUDE_ASM("object/particlenode", update__17cMultiParticleMan);
+#ifdef SKIP_ASM
+void cMultiParticleMan::update()
+{
+    for (int i = 0; i < 4; i++) {
+        if (Particles[i] != 0) {
+            Particles[i]->update();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", render__17cMultiParticleMan);
 
