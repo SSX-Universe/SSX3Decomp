@@ -19,15 +19,16 @@ public:
 
 // Replay stream interface: no data, just the vtable pointer at 0x0.
 // Virtual order follows the PSP debug info. cEffectModifier's replay constructor calls slot 3 with no
-// argument, so that is readReplayInstance(); the writeReplayInstance overload order is not confirmed yet.
+// argument, so that is readReplayInstance(). Slot 5 is the record overload of writeReplayInstance
+// (cRailModifier::writeToReplayFrame passes it a record).
 class cBxReplayFrame {
 public:
     virtual void write(const char* data, int size);
     virtual void read(char* data, int size);
     virtual tInstanceRecord* readReplayInstance();
     virtual tInstanceRecord* readReplayInstance(cInstanceNode* node);
-    virtual void writeReplayInstance(cInstanceNode* node);
     virtual void writeReplayInstance(const tInstanceRecord* record);
+    virtual void writeReplayInstance(cInstanceNode* node);
 };
 
 // A block of replay data with separate read and write cursors. Size 0x14.
