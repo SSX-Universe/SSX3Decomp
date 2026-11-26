@@ -13,7 +13,20 @@ public:
     virtual ~cExecutionMan();
     virtual void init();
     virtual void purge();
-    void checkHalt(bool wait);
+    // Slots 4-14 of the retail vtable (0x0048DC30). PSP names; the PS2 build has fewer slots than the PSP
+    // build, so which names fill 4-10 is not certain.
+    virtual void wait();
+    virtual void sync();
+    virtual void syncWait();
+    virtual void syncGo();
+    virtual void wakeup();
+    virtual unsigned int getCurrentThreadId();
+    virtual void setTimerHz(int hz);
+    virtual void prepause();
+    virtual void postpause();
+    virtual void halt();
+    virtual void signalHalt();
+    void checkHalt(bool signal);
 
     /* 0x0 */ void (*HaltCallback)(void* data);
     /* 0x4 */ void* HaltData;
