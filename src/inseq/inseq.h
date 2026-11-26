@@ -38,6 +38,7 @@ struct tScriptMainNode : public cScriptMemOp {
 // The in-game sequencer that runs script players. Only what decompiled code uses is declared.
 class cInSeq {
 public:
+    void UpdateFrame();
     void Play(int playerID, bool loopScript);
     void Stop(int playerID);
     cScriptPlayerMain* GetPlayer(int playerID);
