@@ -31,9 +31,11 @@ class cReplayCache;
 // One player's replay highlight. Size 0xB4 on PS2. Only what decompiled code uses is declared.
 class cReplayHighlight {
 public:
+    void end();
     void cancel();
 
-    /* 0x00 */ char Unknown00[0xB4];
+    /* 0x00 */ char Unknown00[0xB0];
+    /* 0xB0 */ cReplayFrame* Frame; // PSP 0xB4
 };
 
 class cReplay {
