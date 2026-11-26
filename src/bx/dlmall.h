@@ -8,6 +8,7 @@
 class cDynamicMemMan {
 public:
     cDynamicMemMan();
+    unsigned int dlmalloc_usable_size(void* ptr);
     void init(void* heap, unsigned int size);
     void free(void* ptr);
     void dlfree(void* ptr);

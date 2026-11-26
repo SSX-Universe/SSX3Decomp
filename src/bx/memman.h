@@ -9,6 +9,7 @@ public:
     static void initialize();
     static bool isMemBlock(const void* ptr);
     static void free(void* ptr);
+    static unsigned int blockSize(const void* ptr);
     static void validate();
 };
 
@@ -17,6 +18,7 @@ class cMemMan {
 public:
     static void initialize(void* heap, unsigned int size);
     static void internalFree(void* ptr);
+    static unsigned int internalBlockSize(const void* ptr);
     static void validate();
 
     static MUTEX m_mutex;
