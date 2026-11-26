@@ -43,6 +43,7 @@ public:
     void allocBeforeWrite(int length);
     void release();
     void allocBuffer(int length);
+    void releaseBuffer(int length);
 
     /* 0x0 */ char* Str;
 

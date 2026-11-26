@@ -131,6 +131,22 @@ INCLUDE_ASM("bx/bxstring", func_003189A0);
 INCLUDE_ASM("bx/bxstring", getBuffer__9cBXStringi);
 
 INCLUDE_ASM("bx/bxstring", releaseBuffer__9cBXStringi);
+#ifdef SKIP_ASM
+// Sets the length after the characters were written directly; -1 measures them. Retail tests against the empty literal.
+void cBXString::releaseBuffer(int length)
+{
+    copyBeforeWrite();
+    if (length == -1)
+    {
+        length = strlen(Str);
+    }
+    if (Str != "")
+    {
+        getData()->DataLength = length;
+        Str[length] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", func_00318AF8);
 
