@@ -1984,6 +1984,7 @@ loadFrame__12cReplayFramePPc = 0x0026D678; //type:func
 setRanking__12cReplayFrameii = 0x0026D730; //type:func
 addReplayFrame__7cReplayP12cReplayFrame = 0x0026D740; //type:func
 saveReplayFrame__7cReplayG16tReplayFrameType = 0x0026D760; //type:func
+saveFrame__7cReplayP12cReplayFrameG16tReplayFrameType = 0x0026D7D0; //type:func
 saveFrame__7cReplayP15cReplayFramePtr = 0x0026D818; //type:func
 saveBucket__7cReplayP15cReplayFramePtri = 0x0026D988; //type:func
 saveDeadBucket__7cReplayP15cReplayFramePtr = 0x0026DA88; //type:func

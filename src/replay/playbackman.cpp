@@ -42,6 +42,16 @@ void cPlaybackMan::reset()
 #endif
 
 INCLUDE_ASM("replay/playbackman", saveFrame__12cPlaybackMan);
+#ifdef SKIP_ASM
+// Saves the replay state, once, to go back to after a playback.
+void cPlaybackMan::saveFrame()
+{
+    if (!SaveFrame) {
+        Game->Replay->saveFrame(&SaveFramePtr, tReplayFrameType(1));
+        SaveFrame = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", restoreFrame__12cPlaybackMan);
 #ifdef SKIP_ASM

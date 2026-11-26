@@ -39,6 +39,7 @@ public:
     void stopPreview();
     void stopPerform();
     void restoreFrame();
+    void saveFrame();
 
     /* 0x00 */ char Unknown00[0x4]; // BigFile
     /* 0x04 */ tPlaybackFrame* CurrentFrame;
