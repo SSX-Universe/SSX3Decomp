@@ -22,6 +22,8 @@ struct t3Vector {
     /* 0x0 */ float x;
     /* 0x4 */ float y;
     /* 0x8 */ float z;
+
+    static const t3Vector Zero; // (0, 0, 0); t3vect::Zero in the PSP build
 };
 
 // Only the components are declared so far. The PSP build derives t4Vector from t4vect, which holds them in an
