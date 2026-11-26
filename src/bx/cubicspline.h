@@ -3,7 +3,15 @@
 
 #include "common.h"
 
-class cCSICubicSpline;
+// One cubic segment (PSP layout). Size 0x14.
+class cCSICubicSpline {
+public:
+    /* 0x00 */ float A;
+    /* 0x04 */ float B;
+    /* 0x08 */ float C;
+    /* 0x0C */ float D;
+    /* 0x10 */ float X0;
+};
 
 // Interpolates a set of cubic splines. Layout from the PSP build. Size 0xC; only what decompiled code uses
 // is declared.
@@ -11,6 +19,7 @@ class cCubicSplineInterpolant {
 public:
     void initCommon(int numSplines);
     void initAsNatural(int numSplines);
+    void purge();
 
     /* 0x0 */ unsigned int Type : 1; // 0 natural, 1 clamped
     /* 0x0 */ unsigned int Initialized : 1;
