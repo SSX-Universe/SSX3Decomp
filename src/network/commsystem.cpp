@@ -1,6 +1,7 @@
 #include "common.h"
 #include "network/commsystem.h"
 #include "bx/memman.h"
+#include "netconn.h"
 
 INCLUDE_ASM("network/commsystem", construct__11cCommSystem);
 #ifdef SKIP_ASM
@@ -96,6 +97,18 @@ INCLUDE_ASM("network/commsystem", func_00255F20);
 INCLUDE_ASM("network/commsystem", netConnConnect__11cCommSystemPCcPC13NetConfigRecT);
 
 INCLUDE_ASM("network/commsystem", netConnDisconnect__11cCommSystem);
+#ifdef SKIP_ASM
+void cCommSystem::netConnDisconnect()
+{
+    if (mActiveNetConn >= 0) {
+        mActiveNetConn = -1;
+        NetConnDisconnect();
+    }
+    mNetConnState = 1;
+    mNetConnTimeOut = 0;
+    mNetConnError = 0;
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", netConnFailed__11cCommSystemi);
 

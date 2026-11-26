@@ -4688,6 +4688,7 @@ cDirtysock_tag_TagFieldGetBinary = 0x003ed578;
 cDirtysock_tag_TagFieldGetStructure = 0x003ed678;
 cDirtysock_tag_TagFieldGetCrypt = 0x003ed970;
 cDirtysock_tag_TagFieldGetTime = 0x003edb08;
+NetConnDisconnect = 0x003F40B8; //type:func
 func_003F5908__Fv = 0x003F5908; //type:func
 func_003FB2F8__Fv = 0x003FB2F8; //type:func
 func_003FD908__Fv = 0x003FD908; //type:func
