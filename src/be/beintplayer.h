@@ -37,6 +37,7 @@ public:
     static cBENewPlayerInterface* instance;
     static int getPlayerID(int rider);
     eBELocationID getLastHub(int rider) const;
+    void setLastHub(int rider, eBELocationID hub);
     int isFirstTimeWC(int rider) const;
     void setIsFirstTimeWC(int rider, bool value);
     bool isPeakLocked(int rider, eBEPeakID peak) const;

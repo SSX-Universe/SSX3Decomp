@@ -192,6 +192,10 @@ reduceMoney__16cBEEconInterfacei13eBECharactersUi (98.12%) is the same swapped a
 (, 98.12%), the direct subscript or pointer expression (86%), a local reference in an
  (69%), and a nested ten-character row type (88%).
 
+setLastHub__21cBENewPlayerInterfacei13eBELocationID (96.47%, the setter of getLastHub) has the same swapped final add.
+Also tried there: getCareer() (96.47%, same code), operands reversed with pointer arithmetic (96.47%), a character
+local (84%), a row pointer (89%) and a flattened index (71%).
+
 ## ui/uistatestack: pop__13cUIStateStacki (85%)
 
 Walks `count` states from the top of `mStack`, setting each one's mode to 6 and mPendingDelete, and returns the
