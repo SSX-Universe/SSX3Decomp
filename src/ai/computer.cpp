@@ -174,7 +174,7 @@ INCLUDE_ASM("ai/computer", func_0010F1C0);
 
 INCLUDE_ASM("ai/computer", func_0010F280);
 
-INCLUDE_ASM("ai/computer", func_0010F2B8);
+INCLUDE_ASM("ai/computer", flagEventMissionStart__6cRider);
 
 INCLUDE_ASM("ai/computer", func_0010F2D8);
 

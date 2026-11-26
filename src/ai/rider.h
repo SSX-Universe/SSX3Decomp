@@ -53,6 +53,7 @@ public:
     void updateOverlapList();
     void addFocusBox();
     void addRiderMetrix();
+    void flagEventMissionStart();
     void updateActiveLights();
 
     /* 0x000 */ tOpponentInfo Opponents[6]; // 4 in the PSP build
