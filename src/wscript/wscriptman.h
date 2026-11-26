@@ -85,6 +85,8 @@ class cLunoTable;
 // The world-script manager. The PS2 base class (cWScriptManState) is 0x84 bytes smaller than the PSP
 // build's, and there is one word less between World and IdleList. Only the members used by decompiled code
 // are declared.
+struct tInstanceRecord;
+
 class cWScriptMan {
 public:
     void updateMissionPoints(int points, int goal);
@@ -95,6 +97,7 @@ public:
     void runScriptCode(cWScriptProcess* process, const char* code);
     void updateMissionCount(int count, int max);
     void updateMissionTicks(int ticks, int direction);
+    void updateMissionHeight(int height, tInstanceRecord* instance);
     cWScriptProcess* addProcess(unsigned int sectionId, const tWScriptProcessData* data, bool start);
     const char* getScriptCode(tResourceID scriptId) const;
     void purgeSection(unsigned int sectionId);
@@ -109,7 +112,10 @@ public:
     /* 0x01C */ bool MissionTicksEnable;
     /* 0x020 */ int MissionTicks;
     /* 0x024 */ int MissionTicksDir;
-    /* 0x028 */ char Unknown028[0x264];
+    /* 0x028 */ bool MissionHeightEnable;
+    /* 0x02C */ tResourceID MissionHeightInstId;
+    /* 0x030 */ int MissionHeight;
+    /* 0x034 */ char Unknown034[0x258];
     /* 0x28C */ cWorld* World;
     /* 0x290 */ char Unknown290[0x24];
     /* 0x2B4 */ cProcessList IdleList;

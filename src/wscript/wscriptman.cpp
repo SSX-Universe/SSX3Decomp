@@ -5,6 +5,7 @@
 #include "world/world.h"
 #include "world/wscriptcache.h"
 #include "luno/lunotable.h"
+#include "object/instancenode.h"
 #include "realmem.h"
 
 INCLUDE_ASM("wscript/wscriptman", __11cWScriptMan);
@@ -402,6 +403,14 @@ void cWScriptMan::updateMissionTicks(int ticks, int direction)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", updateMissionHeight__11cWScriptManiP15tInstanceRecord);
+#ifdef SKIP_ASM
+void cWScriptMan::updateMissionHeight(int height, tInstanceRecord* instance)
+{
+    MissionHeightEnable = true;
+    MissionHeight = height;
+    MissionHeightInstId = instance->m_RID;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", updateMissionTrick__11cWScriptManRC13tTrickNameDef);
 
