@@ -4,6 +4,12 @@
 #include "animation/animsequencer.h"
 
 INCLUDE_ASM("animation/rideranimbase", getAnimPlayAttr__15cAIAnimEventMap9tAIAnimID);
+#ifdef SKIP_ASM
+tAIAnimPlayAttr* cAIAnimEventMap::getAnimPlayAttr(tAIAnimID anim)
+{
+    return &AnimPlayAttr[anim];
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", initMaps__15cAIAnimEventMap);
 
