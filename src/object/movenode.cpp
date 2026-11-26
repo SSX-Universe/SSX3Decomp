@@ -18,7 +18,7 @@ cMoveNode::cMoveNode(const int id, tObjNodeType type, tInstanceRecord* instance)
 }
 #endif
 
-INCLUDE_ASM("object/movenode", cMoveNode_cMoveNode);
+INCLUDE_ASM("object/movenode", __9cMoveNodeiP14cBxReplayFrame);
 
 INCLUDE_ASM("object/movenode", func_003553C0);
 
