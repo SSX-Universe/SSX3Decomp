@@ -2,6 +2,8 @@
 #include "camera/cameracontroller.h"
 #include "camera/cameraalgolist.h"
 #include "scripter/scriptobjcam.h"
+#include "camera/cameraalgorithms.h"
+#include "eamath.h"
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167DE8);
 
@@ -21,6 +23,12 @@ void func_00167E28() {}
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", getDefaultView__16cCameraAlgorithm);
+#ifdef SKIP_ASM
+float cCameraAlgorithm::getDefaultView()
+{
+    return EA::Math::kPi * 0.25f;
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167E40);
 
