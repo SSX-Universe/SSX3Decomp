@@ -23,4 +23,10 @@ void cManualCameraAlgorithm::snap(int)
 INCLUDE_ASM("camera/cameraalgorithms", update__22cManualCameraAlgorithm);
 
 INCLUDE_ASM("camera/cameraalgorithms", __22cEditorCameraAlgorithm);
+#ifdef SKIP_ASM
+cEditorCameraAlgorithm::cEditorCameraAlgorithm()
+{
+    AlgorithmType = CAMERA_ALGORITHM_EDITOR;
+}
+#endif
 
