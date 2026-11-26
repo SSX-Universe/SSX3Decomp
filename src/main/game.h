@@ -21,6 +21,7 @@ class cSurfPropCache;
 class cGameViewMan {
 public:
     bool isStreamReady();
+    unsigned int getNumView() const { return m_uiNumView; }
     cCamera* getCurrentView() const { return PlayerCamera[m_uiCurrentView]; }
     unsigned int getCurrentViewNum() const { return m_uiCurrentView; }
 
@@ -78,6 +79,7 @@ public:
     cCamera* getCurrentRenderView();
     unsigned int getCurrentRenderViewNum() { return ViewMan->getCurrentViewNum(); }
     cCamera* getGameView(unsigned int view) { return ViewMan->PlayerCamera[view]; }
+    unsigned int getNumGameView() { return ViewMan->getNumView(); }
     bool isPreloadedStateReady();
     void setState(int state, int startupFlag, bool update);
     void updateState();
