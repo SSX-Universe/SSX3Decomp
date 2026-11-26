@@ -13,6 +13,7 @@ class cOVTemplate_PauseMenu : public cOVState {
 public:
     void onLoseFocus(cUIState *);
     bool onInputBegin(cUIInput* pInput);
+    int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     void onCreateScreen();
     void onDestroyScreen();
 

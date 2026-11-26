@@ -25,6 +25,19 @@ void cOVTemplate_PauseMenu::onDestroyScreen()
 #endif
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetMenu__21cOVTemplate_PauseMenuP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cOVTemplate_PauseMenu::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    switch (event) {
+    case 8:
+    case 9:
+        return 0x100;
+    case 6:
+        return 0;
+    }
+    return defaultWidgetMenuResult();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__21cOVTemplate_PauseMenuP8cUIThingUi);
 
