@@ -25,11 +25,19 @@ enum eCamControllerType {
 class cSimpleCamera {
 public:
     cSimpleCamera();
+    void init(float view, float nearPlane, float farPlane, int viewIndex);
+    void updateCamMat();
 
     void setPosition(const t4Vector& position) { Pose.P = position; }
     void setOrientation(const t4Vector& orientation) { Pose.Q = orientation; }
 
-    /* 0x00 */ char Unknown00[0x20];
+    /* 0x00 */ float View;
+    /* 0x04 */ float Near;
+    /* 0x08 */ float Far;
+    /* 0x0C */ float MaxView;
+    /* 0x10 */ float MinNear;
+    /* 0x14 */ float MaxFar;
+    /* 0x18 */ int ViewIndex;
     /* 0x20 */ tPose Pose;
     /* 0x40 */ char Unknown40[0x40]; // CamMat
     /* 0x80 */ t4Vector Direction;
