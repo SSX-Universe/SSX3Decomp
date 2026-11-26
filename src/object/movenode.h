@@ -29,6 +29,7 @@ class cTransformModifier;
 class cMoveNode : public cInstanceNode {
 public:
     cMoveNode(const int id, tObjNodeType type, tInstanceRecord* instance);
+    cMoveNode(const int id, cBxReplayFrame* data);
 
     void addParticle(tAddParticleData* data);
     void transferFromOld(cInstanceNode* oldNode);
