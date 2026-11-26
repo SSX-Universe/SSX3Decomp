@@ -12,8 +12,8 @@ Snapshot as of 2026-11-27.
 | | Count | % of total |
 |---|---|---|
 | Matching | 2,407 | 15.94% |
-| Partial | 46 | 0.30% |
-| Not started | 12,652 | 83.76% |
+| Partial | 47 | 0.31% |
+| Not started | 12,651 | 83.75% |
 | **Total** | **15,105** | |
 
 Code matched: 170,064 of 3,321,880 bytes (5.12%).
@@ -107,6 +107,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
 | `movie/movieplayer` | 7 | 0 | 7 | 14 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
+| `ui/uistatestack` | 5 | 2 | 8 | 15 |
 | `visualfx/transitionman` | 7 | 0 | 8 | 15 |
 | `world/streamman` | 7 | 0 | 4 | 11 |
 | `animation/animmodel` | 6 | 0 | 17 | 23 |
@@ -120,7 +121,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flagnode` | 6 | 0 | 21 | 27 |
 | `ui/uiengine` | 6 | 0 | 11 | 17 |
 | `ui/uigroup` | 6 | 0 | 1 | 7 |
-| `ui/uistatestack` | 5 | 1 | 9 | 15 |
 | `visualfx/avalanche` | 6 | 0 | 34 | 40 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `ai/airpredictor` | 5 | 0 | 1 | 6 |
@@ -8399,13 +8399,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uistatestack`
 
-5 matching, 1 partial, 9 not started (15 total)
+5 matching, 2 partial, 8 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIStateStack::pushExplicit(cUIState *)` | Matching | 100.00% | 88 |
 | `cUIStateStack::purgeNormalStates` | Matching | 100.00% | 136 |
 | `cUIStateStack::getCurrentState` | Matching | 100.00% | 96 |
+| `cUIStateStack::setVisibleToChain(cUIState *, bool, bool)` | Partial | 99.71% | 136 |
 | `cUIStateStack::pushCheck(cUIState *)` | Matching | 98.75% | 320 |
 | `cUIStateStack::findState(unsigned int)` | Matching | 97.73% | 176 |
 | `cUIStateStack::pop(int)` | Partial | 85.00% | 112 |
