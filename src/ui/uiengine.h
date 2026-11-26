@@ -12,6 +12,7 @@ class cFont;
 // The UI's fonts. Only the font table is declared; each entry is 0xC bytes (hash, file name, font).
 struct cUIFontEntry {
     cFont* getFont() { return mpFont; }
+    unsigned int getHashName() const { return mHashID; }
     void setHashName(unsigned int hashName) { mHashID = hashName; }
     void setFileName(const char* pFileName) { mpFileName = pFileName; }
 
@@ -24,6 +25,7 @@ class cUIFontInterface {
 public:
     cFont* getFont(unsigned char index) { return mFontEntry[index].getFont(); }
     void addFontEntry(int index, char* pFileName, unsigned int hashName);
+    cFont* getFontByHashName(unsigned int hashName);
 
     /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ cUIFontEntry mFontEntry[4];
