@@ -39,6 +39,13 @@ cTypeObjNode::cTypeObjNode(const int id, tObjNodeType type) : cObjNode(id)
 #endif
 
 INCLUDE_ASM("object/objnode", __12cTypeObjNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cTypeObjNode::cTypeObjNode(const int id, cBxReplayFrame* data) : cObjNode(id, data)
+{
+    data->read(&ObjNodeType, 4); // ObjNodeType and Flags
+    ObjNodeCount[ObjNodeType]++;
+}
+#endif
 
 INCLUDE_ASM("object/objnode", func_00354808);
 
