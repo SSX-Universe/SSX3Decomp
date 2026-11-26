@@ -1,1 +1,24 @@
-//Known file in project
+#ifndef WORLDPAINTER_WORLDPAINTERLAYER_H
+#define WORLDPAINTER_WORLDPAINTERLAYER_H
+
+#include "common.h"
+
+// One painted region (names from the PSP build). Size 0x8.
+struct tWPRegion {
+    /* 0x0 */ int m_iRegionType;
+    /* 0x4 */ char Unknown4[0x4];
+};
+
+// A layer of the world painter: a quad tree whose leaves hold region indices. Size 0xC. Only the members used
+// by decompiled code are declared.
+class cWorldPainterLayer {
+public:
+    // The region index at a position, or -1 for none.
+    int getQuadTreeContents(float x, float y) const;
+    tWPRegion* getRegion(int index) { return &m_pRegions[index]; }
+
+    /* 0x0 */ char Unknown0[0x8]; // the quad tree and the number of regions
+    /* 0x8 */ tWPRegion* m_pRegions;
+};
+
+#endif /* WORLDPAINTER_WORLDPAINTERLAYER_H */

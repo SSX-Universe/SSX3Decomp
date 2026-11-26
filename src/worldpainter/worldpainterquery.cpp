@@ -255,6 +255,16 @@ INCLUDE_ASM("worldpainter/worldpainterquery", func_002C06C0);
 INCLUDE_ASM("worldpainter/worldpainterquery", queryPosition__18cWorldPainterQueryfff);
 
 INCLUDE_ASM("worldpainter/worldpainterquery", lookupRegion__18cWorldPainterQueryP18cWorldPainterLayerff);
+#ifdef SKIP_ASM
+tWPRegion* cWorldPainterQuery::lookupRegion(cWorldPainterLayer* layer, float x, float y)
+{
+    int index = layer->getQuadTreeContents(x, y);
+    if (index == -1) {
+        return 0;
+    }
+    return layer->getRegion(index);
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", getQuery__16cWorldPainterManRC23tWorldPainterRegionType);
 #ifdef SKIP_ASM
