@@ -371,6 +371,32 @@ INCLUDE_ASM("ai/ridermetrix", addToHistory__12cRiderMetrixPC13tTrickNameDef);
 INCLUDE_ASM("ai/ridermetrix", updateBonusLevelAndCalcPoints__12cRiderMetrixRifPC12tHoldBonusDB8eHUDFXID);
 
 INCLUDE_ASM("ai/ridermetrix", calcTrickLevel__C12cRiderMetrixi);
+#ifdef SKIP_ASM
+int cRiderMetrix::calcTrickLevel(int points) const
+{
+    if (points < 1000)
+    {
+        return 0;
+    }
+    if (points < 2500)
+    {
+        return 1;
+    }
+    if (points < 4000)
+    {
+        return 2;
+    }
+    if (points < 7500)
+    {
+        return 3;
+    }
+    if (points < 11500)
+    {
+        return 4;
+    }
+    return 5;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evReset__12cRiderMetrixb);
 
