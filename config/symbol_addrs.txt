@@ -2345,6 +2345,7 @@ OnInSeqStop__15cBXScriptEngineP17cScriptPlayerMain = 0x00282A18; //type:func
 OnInSeqRequestEntityCommInterface__15cBXScriptEngineP19cScriptPlayerEntityi = 0x00282A80; //type:func
 OnInSeqRemoteScriptPlayerReady__15cBXScriptEngineP17cScriptPlayerMain = 0x00282B40; //type:func
 OnInSeqRemoteScriptPlayerDiscard__15cBXScriptEngineP17cScriptPlayerMain = 0x00282B88; //type:func
+GetRequestUserData__15cBXScriptEngineP17cScriptPlayerMain = 0x00282BB0; //type:func
 GetRequestHandleFromPlayer__15cBXScriptEngineP17cScriptPlayerMain = 0x00282BE0; //type:func
 GetRequestPlayerByReqHandle__15cBXScriptEnginei = 0x00282BF0; //type:func
 GetRequestPlayerByPlayerID__15cBXScriptEnginei = 0x00282C18; //type:func
