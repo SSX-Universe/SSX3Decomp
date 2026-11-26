@@ -10,10 +10,13 @@ class cUIMenu;
 class cUIText;
 class cUIIcon;
 class cUIScreen;
+class cUIInput;
 
 class cOVState_MAP : public cOVState {
 public:
     void onDestroyScreen();
+    void onInputAlways(cUIInput* input);
+    void showIndicators();
     void setupScreenExit();
     void cleanupIndicators();
     void setWidgetHiliteColor(cUIText* text, bool hilite);
