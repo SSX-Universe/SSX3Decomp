@@ -49,6 +49,16 @@ public:
     void setupReplayCameras();
     void setupGameCamerasOnExitInstantReplay();
     void setCurrentReplayCamera();
+    void cycleReplayCameraAlgorithm();
+    void setupInstantReplayCameras();
+    cReplayFrame* saveReplayFrame(tReplayFrameType type);
+    void restoreReplayFrame(cReplayFrame* frame);
+    void pushReplaySaveFrame();
+    void popReplaySaveFrame();
+    cReplayFrame* allocReplayFrame();
+    void freeReplayFrame(cReplayFrame* frame);
+    void freeOneReplayFrame();
+    void removeCache(cReplayCache* cache);
     cReplayFrame* findFrame(int tick);
     void saveFrame(cReplayFrame* frame, tReplayFrameType type);
     void restoreFrame(cReplayFrame* frame);
@@ -112,7 +122,10 @@ public:
     /* 0x61C */ bool AutoReplay;
     /* 0x620 */ bool InstantReplay;
     /* 0x624 */ bool StartInstantReplay; // PSP 0x89A
-    /* 0x628 */ char Unknown628[0x10]; // PauseRecord, PauseRecordTick and the two replay camera indices
+    /* 0x628 */ bool PauseRecord;
+    /* 0x62C */ int PauseRecordTick;
+    /* 0x630 */ int CurrentReplayCamIndex; // PSP 0x8A0
+    /* 0x634 */ int CurrentInstantReplayCamIndex;
     /* 0x638 */ int WriteState;
     /* 0x63C */ char Unknown63C[0x4]; // WriteBlock
     /* 0x640 */ char* WriteTmp;

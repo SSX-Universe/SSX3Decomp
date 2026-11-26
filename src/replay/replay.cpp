@@ -10,6 +10,13 @@
 #include "camera/camera.h"
 
 INCLUDE_ASM("replay/replay", cycleReplayCameraAlgorithm__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::cycleReplayCameraAlgorithm()
+{
+    CurrentReplayCamIndex = (CurrentReplayCamIndex + 1) % 9;
+    setCurrentReplayCamera();
+}
+#endif
 
 INCLUDE_ASM("replay/replay", setCurrentReplayCamera__7cReplay);
 
@@ -25,6 +32,13 @@ void cReplay::setupReplayCameras()
 INCLUDE_ASM("replay/replay", setupGameCamerasOnExitReplay__7cReplay);
 
 INCLUDE_ASM("replay/replay", setupInstantReplayCameras__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::setupInstantReplayCameras()
+{
+    gCamTriggerMan.setReplayTriggers();
+    CurrentInstantReplayCamIndex = (CurrentInstantReplayCamIndex + 1) % 9;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", setupGameCamerasOnExitInstantReplay__7cReplay);
 #ifdef SKIP_ASM
@@ -85,8 +99,27 @@ void cReplay::startRace()
 #endif
 
 INCLUDE_ASM("replay/replay", pushReplaySaveFrame__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::pushReplaySaveFrame()
+{
+    if (!SaveFrame) {
+        SaveFrame = saveReplayFrame(tReplayFrameType(1));
+        addReplayFrame(SaveFrame);
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", popReplaySaveFrame__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::popReplaySaveFrame()
+{
+    if (SaveFrame) {
+        restoreReplayFrame(SaveFrame);
+        freeReplayFrame(SaveFrame);
+        SaveFrame = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", setReplayPadNum__7cReplayi);
 #ifdef SKIP_ASM
@@ -133,12 +166,50 @@ cReplayCache* cReplay::addCache()
 #endif
 
 INCLUDE_ASM("replay/replay", removeCache__7cReplayP12cReplayCache);
+#ifdef SKIP_ASM
+void cReplay::removeCache(cReplayCache* cache)
+{
+    if (cache) {
+        for (int i = 0; i < 2; i++) {
+            if (InputCache[i] == cache) {
+                delete InputCache[i];
+                InputCache[i] = 0;
+                return;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", allocReplayFrame__7cReplay);
+#ifdef SKIP_ASM
+// 90.50% (same behaviour): see docs/problematic_functions.md.
+cReplayFrame* cReplay::allocReplayFrame()
+{
+    if (FreeFrameList.getNumFrames() <= 0) {
+        freeOneReplayFrame();
+    }
+    cReplayFrame* frame = FreeFrameList.remTail();
+    frame->FrameType = tReplayFrameType(0);
+    frame->Ranking[0] = -1;
+    frame->Ranking[1] = -1;
+    frame->FrameStartTick = 0;
+    frame->FrameEndTick = -1;
+    return frame;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", freeOneReplayFrame__7cReplay);
 
 INCLUDE_ASM("replay/replay", freeReplayFrame__7cReplayP12cReplayFrame);
+#ifdef SKIP_ASM
+void cReplay::freeReplayFrame(cReplayFrame* frame)
+{
+    FrameList.remFrame(frame);
+    frame->clearFrame();
+    FreeFrameList.addFrame(frame);
+}
+#endif
 
 INCLUDE_ASM("replay/replay", isPauseAI__C7cReplay);
 #ifdef SKIP_ASM

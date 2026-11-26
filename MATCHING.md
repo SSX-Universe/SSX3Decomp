@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,210 | 14.64% |
-| Partial | 46 | 0.30% |
-| Not started | 12,836 | 85.05% |
+| Matching | 2,216 | 14.68% |
+| Partial | 47 | 0.31% |
+| Not started | 12,829 | 85.01% |
 | **Total** | **15,092** | |
 
-Code matched: 149,072 of 3,321,884 bytes (4.49%).
+Code matched: 149,536 of 3,321,884 bytes (4.50%).
 
 ## Per-file summary
 
@@ -37,13 +37,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 31 | 1 | 82 | 114 |
 | `be/beintmission` | 25 | 0 | 27 | 52 |
 | `object/movenode` | 25 | 0 | 36 | 61 |
+| `replay/replay` | 23 | 2 | 30 | 55 |
 | `be/beintplayer` | 22 | 2 | 32 | 56 |
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
 | `inseq/inseq` | 20 | 0 | 91 | 111 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `fe/fememcard` | 17 | 1 | 48 | 66 |
-| `replay/replay` | 17 | 1 | 37 | 55 |
 | `world/worldcache` | 18 | 0 | 22 | 40 |
 | `be/beintnewrace` | 16 | 1 | 13 | 30 |
 | `sound/bankmanager` | 17 | 0 | 12 | 29 |
@@ -7488,13 +7488,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replay`
 
-17 matching, 1 partial, 37 not started (55 total)
+23 matching, 2 partial, 30 not started (55 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cReplay::frameSync` | Matching | 100.00% | 8 |
 | `cReplay::setReplayState(tReplayState)` | Matching | 100.00% | 8 |
 | `cReplay::setReplayPadNum(int)` | Matching | 100.00% | 8 |
+| `cReplay::removeCache(cReplayCache *)` | Matching | 100.00% | 88 |
+| `cReplay::freeReplayFrame(cReplayFrame *)` | Matching | 100.00% | 72 |
 | `func_002705A8()` | Matching | 100.00% | 8 |
 | `cReplay::startInstantReplay` | Matching | 100.00% | 24 |
 | `cReplay::startAutoReplay` | Matching | 100.00% | 56 |
@@ -7507,8 +7509,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::cancelMarkInstantReplay` | Partial | 97.83% | 48 |
 | `cReplay::purge` | Matching | 96.43% | 112 |
 | `cReplay::isPauseAI(void) const` | Matching | 96.33% | 120 |
+| `cReplay::pushReplaySaveFrame` | Matching | 95.45% | 88 |
+| `cReplay::setupInstantReplayCameras` | Matching | 95.00% | 80 |
+| `cReplay::popReplaySaveFrame` | Matching | 94.44% | 72 |
+| `cReplay::cycleReplayCameraAlgorithm` | Matching | 93.75% | 64 |
 | `cReplay::startRace` | Matching | 93.75% | 64 |
 | `cReplay::setupReplayCameras` | Matching | 92.86% | 56 |
+| `cReplay::allocReplayFrame` | Partial | 90.50% | 112 |
 | `cReplay::endReplay` | Matching | 90.00% | 40 |
 
 ### `replay/replaycache`
