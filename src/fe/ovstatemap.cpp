@@ -187,6 +187,20 @@ void cOVState_MAP::setWidgetHiliteColor(cUIText* text, bool hilite)
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", setWidgetUnHiliteColor__12cOVState_MAPP7cUITextb);
+#ifdef SKIP_ASM
+// The unhighlighted pair of the map screen's text colours; the real names aren't known.
+extern const tARGB D_004C8B48;
+extern const tARGB D_004C8B58;
+
+void cOVState_MAP::setWidgetUnHiliteColor(cUIText* text, bool hilite)
+{
+    if (hilite) {
+        text->setColour(D_004C8B58);
+    } else {
+        text->setColour(D_004C8B48);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setupPlayerIndicator__12cOVState_MAP);
 
