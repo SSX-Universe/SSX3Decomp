@@ -363,6 +363,22 @@ INCLUDE_ASM("ai/ridermetrix", evPressPivot__12cRiderMetrixi);
 INCLUDE_ASM("ai/ridermetrix", evWipeout__12cRiderMetrixb);
 
 INCLUDE_ASM("ai/ridermetrix", evWipeoutRecover__12cRiderMetrixb);
+#ifdef SKIP_ASM
+float cRiderMetrix::evWipeoutRecover(bool recovered)
+{
+    float result;
+    if (recovered)
+    {
+        addHUDfx(kHFX_EarnWipeoutRecover, 0, 1.5f, 0);
+        result = 0.1f;
+    }
+    else
+    {
+        result = 0.0f;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evHandplantStart__12cRiderMetrix19eTrickNameHandplant);
 
