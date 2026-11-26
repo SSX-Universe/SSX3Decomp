@@ -13,6 +13,7 @@ struct tParticleEmitter {
     void calcBoundBox(tBoundBox& box);
     void setTime(float time);
     void stopMotion();
+    void step(float time);
 
     /* 0x00 */ int NumParticles;
     /* 0x04 */ int NumBlur;
