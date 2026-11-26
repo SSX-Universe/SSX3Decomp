@@ -3,9 +3,10 @@
 
 //100%
 //https://decomp.me/scratch/fZ4tu
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag__TagFieldSetupAppend__FPcN20);
+INCLUDE_ASM("dirtysock/tags", _TagFieldSetupAppend);
 #ifdef SKIP_ASM
-char* cDirtysock_tag__TagFieldSetupAppend(char* message, char* buffer, char* key)
+// DirtySDK's static helper _TagFieldSetupAppend (C).
+char* _TagFieldSetupAppend(char* message, char* buffer, char* key)
 {
     if (key == (char*)0x0) {
         *message = 0;

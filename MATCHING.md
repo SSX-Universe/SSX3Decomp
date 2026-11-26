@@ -2371,7 +2371,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cExecutionMan_postpause()` | Matching | 100.00% | 8 |
+| `func_00320958()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cExecutionMan_prepause`
 
@@ -2379,7 +2379,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cExecutionMan_prepause()` | Matching | 100.00% | 8 |
+| `func_00320950()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cMenuItem_zeroValue`
 
@@ -5403,7 +5403,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGameAnimMap_testResolve()` | Matching | 100.00% | 8 |
+| `func_003150B0()` | Matching | 100.00% | 8 |
 
 ### `animation/mdfarchive`
 
@@ -6034,7 +6034,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cDirtysock_tag__TagFieldSetupAppend(char *, char *, char *)` | Matching | 100.00% | 72 |
+| `_TagFieldSetupAppend` | Matching | 100.00% | 72 |
 | `TagFieldDupl` | Matching | 100.00% | 72 |
 | `TagFieldGetFlags` | Matching | 100.00% | 72 |
 
@@ -7559,7 +7559,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplayFramePtr::writeRewind` | Matching | 100.00% | 16 |
 | `cReplayFramePtr::peekObjNodeType` | Matching | 100.00% | 80 |
 | `cReplayFramePtr::putFrameBlock(bool)` | Matching | 100.00% | 8 |
-| `cReplayFramePtr_getFrameBlock()` | Matching | 100.00% | 8 |
+| `cReplayFramePtr::getFrameBlock(bool)` | Matching | 100.00% | 8 |
 | `cReplayFramePtr::write(char const *, int)` | Matching | 95.00% | 80 |
 | `cReplayFramePtr::purgeBlock` | Matching | 94.44% | 72 |
 | `cReplayFramePtr::read(char *, int)` | Matching | 94.44% | 72 |
@@ -8655,12 +8655,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cCrowdRender2D_cCrowdRender2D(int)` | Matching | 100.00% | 40 |
-| `cCrowdRender2D__cCrowdRender2D(int *, int)` | Matching | 94.44% | 72 |
-| `cCrowdRender2D_constructCrowdAnim2D(void*)` | Partial | 94.17% | 72 |
-| `cCrowdAnim2D_cCrowdAnim2D(void *, void *)` | Partial | 8.75% | 64 |
-| `cCrowdRender2D_purge(int*)` | Partial | 2.33% | 240 |
-| `cCrowdRender2D_init()` | Partial | 1.71% | 328 |
+| `func_002DB6D8(void*)` | Matching | 100.00% | 40 |
+| `func_002DB700(void*, int)` | Matching | 94.44% | 72 |
+| `func_002DB980(void*)` | Partial | 94.17% | 72 |
+| `func_002DB9C8(void *, void *)` | Partial | 8.75% | 64 |
+| `func_002DB890(int*)` | Partial | 2.33% | 240 |
+| `func_002DB748()` | Partial | 1.71% | 328 |
 
 ### `visualfx/cutscenetransitionman`
 

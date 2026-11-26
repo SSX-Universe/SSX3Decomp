@@ -10,6 +10,9 @@ extern "C" {
 // Parses the flag letters of a tag field value into a bit set; returns defval when the field is missing.
 int TagFieldGetFlags(const char* data, int defval);
 
+// Appends "key=" to buffer and returns the end; with no key it empties message.
+char* _TagFieldSetupAppend(char* message, char* buffer, char* key);
+
 #ifdef __cplusplus
 }
 #endif

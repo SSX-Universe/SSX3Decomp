@@ -106,9 +106,9 @@ INCLUDE_ASM("replay/frameptr", putFrameBlock__15cReplayFramePtrb);
 void cReplayFramePtr::putFrameBlock(bool) {}
 #endif
 
-INCLUDE_ASM("replay/frameptr", cReplayFramePtr_getFrameBlock__Fv);
+INCLUDE_ASM("replay/frameptr", getFrameBlock__15cReplayFramePtrb);
 #ifdef SKIP_ASM
-void cReplayFramePtr_getFrameBlock() {}
+void cReplayFramePtr::getFrameBlock(bool) {}
 #endif
 
 INCLUDE_RODATA("replay/frameptr", D_00481730);

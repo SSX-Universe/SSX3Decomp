@@ -1,67 +1,65 @@
 #include "visualfx/crowdrender2d.h"
 #include <common.h>
 
-//100%
-//https://decomp.me/scratch/pOTwa
+// The functions in this file have no PSP counterpart, so they keep func_ names (DevvyDont calls them
+// cCrowdRender2D/cCrowdAnim2D methods; see docs/unnamed_symbols.md). They take the object as a plain pointer
+// until the class is known.
 
-INCLUDE_ASM("visualfx/crowdrender2d", cCrowdRender2D_cCrowdRender2D__Fi);
+INCLUDE_ASM("visualfx/crowdrender2d", func_002DB6D8__FPv);
 #ifdef SKIP_ASM
-int cCrowdRender2D_cCrowdRender2D(int param_1) {
-	cCrowdRender2D_init();
-	return param_1;
-}
-#endif
-
-//100%
-//https://decomp.me/scratch/zsTkS
-INCLUDE_ASM("visualfx/crowdrender2d", cCrowdRender2D__cCrowdRender2D__FPii);
-#ifdef SKIP_ASM
-void cCrowdRender2D__cCrowdRender2D(int* param_1, int param_2)
+void* func_002DB6D8(void* object)
 {
-	cCrowdRender2D_purge(param_1);
-
-	if ((param_2 & 1) != 0) {
-		operator delete(param_1);
-	}
-
-	return;
+    func_002DB748();
+    return object;
 }
 #endif
 
-INCLUDE_ASM("visualfx/crowdrender2d", cCrowdRender2D_init__Fv);
+INCLUDE_ASM("visualfx/crowdrender2d", func_002DB700__FPvi);
 #ifdef SKIP_ASM
-void cCrowdRender2D_init()
+void func_002DB700(void* object, int flags)
 {
-
+    func_002DB890(static_cast<int*>(object));
+    if ((flags & 1) != 0) {
+        operator delete(object);
+    }
 }
 #endif
 
-INCLUDE_ASM("visualfx/crowdrender2d", cCrowdRender2D_purge__FPi);
+INCLUDE_ASM("visualfx/crowdrender2d", func_002DB748__Fv);
 #ifdef SKIP_ASM
-int cCrowdRender2D_purge(int *param_1)
+// Partial: not decompiled yet (the body is a placeholder).
+void func_002DB748()
 {
-	return *param_1;
 }
 #endif
 
-//100%
-//https://decomp.me/scratch/Rbiv4
-INCLUDE_ASM("visualfx/crowdrender2d", cCrowdRender2D_constructCrowdAnim2D__FPv);
+INCLUDE_ASM("visualfx/crowdrender2d", func_002DB890__FPi);
 #ifdef SKIP_ASM
-
-void* cMemMan_alloc(int a, const char* b, uint32_t c, int d);
-
-void* cCrowdRender2D_constructCrowdAnim2D(void* param) {
-	void* memory = cMemMan_alloc(0x20, D_004875D8, 0x20000000, 0);
-	return cCrowdAnim2D_cCrowdAnim2D(memory, param);
-}
-#endif
-
-INCLUDE_ASM("visualfx/crowdrender2d", cCrowdAnim2D_cCrowdAnim2D__FPvT0);
-#ifdef SKIP_ASM
-void* cCrowdAnim2D_cCrowdAnim2D(void* memory, void* param_1)
+// Partial: not decompiled yet (the body is a placeholder).
+int func_002DB890(int* object)
 {
+    return *object;
+}
+#endif
 
+INCLUDE_ASM("visualfx/crowdrender2d", func_002DB980__FPv);
+#ifdef SKIP_ASM
+void* cMemMan_alloc(int size, const char* tag, unsigned int flags, int align);
+
+// Partial: allocates a 0x20-byte object and constructs it from data.
+void* func_002DB980(void* data)
+{
+    void* memory = cMemMan_alloc(0x20, D_004875D8, 0x20000000, 0);
+    return func_002DB9C8(memory, data);
+}
+#endif
+
+INCLUDE_ASM("visualfx/crowdrender2d", func_002DB9C8__FPvT0);
+#ifdef SKIP_ASM
+// Partial: not decompiled yet (the body is a placeholder).
+void* func_002DB9C8(void* memory, void* data)
+{
+    return memory;
 }
 #endif
 
