@@ -261,6 +261,24 @@ cScriptPlayerMain* cBXScriptEngine::GetRequestPlayerByPlayerID(int playerID)
 #endif
 
 INCLUDE_ASM("scripter/bxscriptengine", CreateNewRequest__15cBXScriptEngine18eScriptRequestType);
+#ifdef SKIP_ASM
+// Claims the first unused request, or returns 0 when all are in use.
+tScriptRequestInfo* cBXScriptEngine::CreateNewRequest(eScriptRequestType type)
+{
+    for (int i = 0; i < 16; i++) {
+        if (mScriptRequests[i].requestType == keScriptRequestType_Unused) {
+            mScriptRequests[i].requestType = type;
+            switch (type) {
+            case keScriptRequestType_Animation:
+                mScriptRequests[i].data.animFields.animScriptIndex = -1;
+                break;
+            }
+            return &mScriptRequests[i];
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", ResetRequest__15cBXScriptEngineP18tScriptRequestInfo);
 #ifdef SKIP_ASM
