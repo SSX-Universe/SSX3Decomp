@@ -170,6 +170,12 @@ INCLUDE_ASM("inseq/inseq", func_002742E0);
 INCLUDE_ASM("inseq/inseq", func_00274318);
 
 INCLUDE_ASM("inseq/inseq", GetScriptLength__19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+int cScriptPlayerEntity::GetScriptLength()
+{
+    return mpSystemHeader->numFrames;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00274358);
 
