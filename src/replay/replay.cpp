@@ -261,6 +261,32 @@ void func_002705A8() {}
 #endif
 
 INCLUDE_ASM("replay/replay", endMarkInstantReplay__7cReplayPC11tRiderStatsb);
+#ifdef SKIP_ASM
+// In single player only: starts the marked instant replay if the points gained (keep) or lost to
+// wipeouts since the mark reach 1000, and otherwise drops it.
+void cReplay::endMarkInstantReplay(const tRiderStats* stats, bool keep)
+{
+    if (InstantReplayFrame == 0) {
+        return;
+    }
+    if (SSXApp->getGame()->getAI()->getNumPlayers() != 1) {
+        return;
+    }
+    if (keep) {
+        if (stats->TotalPoints - InstantReplayStats.TotalPoints >= 1000) {
+            startInstantReplay();
+            return;
+        }
+    } else {
+        if (stats->TotalPointsLostToWipeouts - InstantReplayStats.TotalPointsLostToWipeouts >= 1000) {
+            startInstantReplay();
+            return;
+        }
+    }
+    InstantReplayFrame->resetInstantReplay();
+    InstantReplayFrame = 0;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", cancelMarkInstantReplay__7cReplay);
 #ifdef SKIP_ASM
