@@ -61,6 +61,12 @@ INCLUDE_ASM("ai/rideranim", onExpireINTO_SPIN_CYC__10cRiderAnimP14cAnimSequencer
 INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_AIR__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
 INCLUDE_ASM("ai/rideranim", onExpireINTO_CRUISE__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
+#ifdef SKIP_ASM
+void cRiderAnim::onExpireINTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence)
+{
+    playInto(sequencer, sequence, kAID_CruiseFwd);
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onExpireINTO_FL_STAND__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
