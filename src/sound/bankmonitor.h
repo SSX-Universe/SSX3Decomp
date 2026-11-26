@@ -23,6 +23,7 @@ public:
     void PitchUpdate(int Pitch);
     void VolUpdate(int Vol);
     void Pause();
+    int Dist2Vol(int Vol, float Dist, float Vanish);
     static float Doppler(float delta, float time);
     void SetLastDistance(cBankMonitor* monitor);
 

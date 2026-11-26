@@ -59,6 +59,12 @@ int ExpScale(int Vol, float Dist, float Vanish)
 #endif
 
 INCLUDE_ASM("sound/bankmonitor", Dist2Vol__20cBankMonitorInstanceiff);
+#ifdef SKIP_ASM
+int cBankMonitorInstance::Dist2Vol(int Vol, float Dist, float Vanish)
+{
+    return ExpScale(Vol, Dist, Vanish);
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", Doppler__20cBankMonitorInstanceff);
 #ifdef SKIP_ASM
