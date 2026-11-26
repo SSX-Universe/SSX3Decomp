@@ -8,6 +8,7 @@
 class cBxReplayFrame {
 public:
     virtual void write(const void* data, int size);
+    virtual void read(void* data, int size);
 };
 
 #endif /* BX_REPLAYFRAME_H */
