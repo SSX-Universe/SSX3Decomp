@@ -109,6 +109,12 @@ tMIR cBoolMenuItem::input()
   line, and they are always used, even for one statement.
 - Use `0` for null pointers (pre-C++11; there's no `nullptr`) and `true`/`false` for `bool`.
 - Float literals have an `f` suffix (`0.0f`, `1.0f`).
+- Float constants usually come from folded math in the original source, so write the natural expression
+  and check its bits against retail's `.lit4` word: `180.0f / EA::Math::kPi` (0x42652EE0, degrees per radian),
+  `EA::Math::kPi * (1.0f / 180.0f)` (0x3C8EFA36), `EA::Math::kPi / 2.0f`. A hand-typed decimal can be one bit
+  off (`57.29578f` gives 0x42652EE1) and check_func won't notice, since objdiff doesn't compare float constants.
+  Parenthesise the constant part: `x * 180.0f / kPi` doesn't fold. Use the exact long literal
+  (`57.2957763671875f`) only when no natural expression gives the retail bits.
 - String literals are byte-for-byte the retail string: `scripts/check_strings.py` and `check_func.py` compare
   them, since objdiff doesn't. Write control characters as escapes (`"\n"`), never as a raw line break inside
   the literal.

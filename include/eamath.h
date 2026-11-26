@@ -8,6 +8,10 @@
 namespace EA {
 namespace Math {
 
+// From the PSP debug map (EA::Math::kPi, file-local in every object that includes this header). It must stay
+// visible in the translation unit: `180.0f / kPi` then folds to retail's 0x42652EE0 at compile time.
+static const float kPi = 3.1415927f;
+
 float fATan(float x);
 float fSin(float x);
 float fCos(float x);
@@ -84,9 +88,9 @@ inline float fATan2(float y, float x)
     float angle = fATan(y / x);
     if (x < 0.0f) {
         if (y > 0.0f) {
-            angle += 3.1415927f;
+            angle += kPi;
         } else {
-            angle -= 3.1415927f;
+            angle -= kPi;
         }
     }
     return angle;
