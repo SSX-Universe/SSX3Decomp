@@ -22,6 +22,7 @@ public:
     bool getError(int channel) const;
     bool isChannelConnected(int channel) const;
     float getLatency(int channel) const;
+    int readPacket(int channel, void* data, int size);
 
     /* 0x00 */ cCommChannel* mChannels[1]; // the PSP build has 4
     /* 0x04 */ MUTEX mCommMsgAllocMutex;
