@@ -7,6 +7,9 @@
 class cLocaleFile {
 public:
     ~cLocaleFile();
+
+    /* 0x0 */ char mLanguage;
+    /* 0x4 */ char* mpStringTableData;
 };
 
 #endif /* UTIL_LOCALEFILE_H */
