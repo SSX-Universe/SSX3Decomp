@@ -27,6 +27,7 @@ public:
     int getDiffLevel(unsigned int missionID) const;
     int getNumberMissionsOnTrack(eBELocationID location) const;
     int getNumberMissionsOnPeak(eBEPeakID peak) const;
+    int getTotalCollectForSection(eBELocationID location) const;
     int getTotalCollectForPeak(eBEPeakID peak) const;
     int getNumberCompletedMissionsOnTrack(eBELocationID location, eBEMedalID medal) const;
     int getNumberCompletedMissionsOnPeak(eBEPeakID peak) const;
