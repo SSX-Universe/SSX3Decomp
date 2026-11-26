@@ -5,6 +5,7 @@
 #include "fe/festate.h"
 
 
+class cUIMenu;
 class cUIState;
 class cUIText;
 
@@ -12,6 +13,13 @@ class cUIText;
 class cFEStateAudioOptions : public cFEState {
 public:
     virtual void onDestroyScreen();
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
+    bool isInStore() const { return mInStore; }
+
+    /* 0x48 */ char Unknown48[0x2C];
+    /* 0x74 */ bool mInStore;
+    /* 0x78 */ int mRadioMode; // eRadioModeID in the PSP build
+    /* 0x7C */ bool mCreatedRequestList;
 };
 
 // The radio song-request screen. Members from the PSP build (mCharID at 0x48, mSongOrder[64], mNumSongs).
