@@ -37,6 +37,12 @@ public:
     virtual void draw();
 };
 
+// The debug menu's main page. Only the members used by decompiled code are declared.
+class cDebugMenuScreen : public cDebugScreen {
+public:
+    int getMaxAIRiders(eBEGamePath path, eBEGameMode mode, eBEGameEvent event);
+};
+
 // The debug front end. Only the members used by decompiled code are declared.
 class cDebugFE : public cFadeScreen {
 public:
