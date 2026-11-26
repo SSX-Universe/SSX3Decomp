@@ -15,4 +15,16 @@ public:
     /* 0x4 */ bool ending;
 };
 
+// The first loading screen, shown while the application loads. Only the members used by decompiled code
+// are declared.
+class cInitLoadScreen : public cAppModule {
+public:
+    virtual ~cInitLoadScreen();
+    void load();
+
+    // vtable pointer at 0x0
+    /* 0x4 */ bool progressive;
+    /* 0x8 */ bool ending;
+};
+
 #endif /* MAIN_LOADSCREENS_H */

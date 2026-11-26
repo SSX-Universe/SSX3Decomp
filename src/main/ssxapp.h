@@ -15,6 +15,7 @@ class cSSXApp : public cAppMan {
 public:
     virtual ~cSSXApp();
     void startGameLoad();
+    void initload();
     cGame* getGame() { return Game; }
     cMCOverlayManager* getMCManager();
     cFELocale* getFELocale() { return FELocale; }
