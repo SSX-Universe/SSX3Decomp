@@ -6,6 +6,7 @@
 class cBXNash;
 class cInstanceMan;
 class cFlagManager;
+struct t4Vector;
 
 // Static accessors that game objects use to reach the game's managers.
 class cObjectInterface {
@@ -16,6 +17,7 @@ public:
     static cInstanceMan* getInstanceMan();
     static cFlagManager* getFlagManager();
     static int getCurrentCameraNum();
+    static const t4Vector& getCameraPosition(int view);
 };
 
 #endif /* UTIL_OBJECTINTERFACE_H */
