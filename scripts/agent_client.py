@@ -195,10 +195,13 @@ def cmd_submit(args):
         r = subprocess.run(["git", *ident, "rebase", "-q", "main"], cwd=ROOT, capture_output=True, text=True)
         if r.returncode != 0:
             subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, capture_output=True)
-            git("reset", "-q", "--soft", "HEAD~1")
-            sys.exit("rebase onto main conflicts (nothing was submitted). Your changes are still in the worktree:\n"
-                     "  git stash && git rebase main && git stash pop, resolve the conflict (keep both sides' header\n"
-                     "  additions), rebuild, check and submit again.\n" + (r.stdout + r.stderr)[-1500:])
+            # Leave the work as one commit on this worktree's own branch: rebasing that is per-worktree, unlike
+            # git stash, whose refs/stash every worktree of the repo shares (one worker could pop another's).
+            sys.exit("rebase onto main conflicts (nothing was submitted). Your work is committed on your branch:\n"
+                     "  git rebase main            then fix the conflicted files (keep both sides' header additions),\n"
+                     "  git add <files> && git rebase --continue\n"
+                     "  git reset --soft HEAD~1    to uncommit it again, then rebuild, check and submit.\n"
+                     "Never use git stash: all worktrees share one stash.\n" + (r.stdout + r.stderr)[-1500:])
         if git("rev-parse", "HEAD~1") != before:
             # New commits may rename symbols: splat must regenerate asm/nonmatchings before the check can find them.
             if git("diff", "--name-only", before, "HEAD~1", "--", "config/symbol_addrs.txt", "config/ssx3_us.yaml"):
