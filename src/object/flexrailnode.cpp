@@ -24,6 +24,14 @@ INCLUDE_ASM("object/flexrailnode", render__13cFlexRailNode);
 INCLUDE_ASM("object/flexrailnode", splineIntersect__13cFlexRailNodeRC8t4VectorN21UiRbRfP14tIntersectInfo);
 
 INCLUDE_ASM("object/flexrailnode", writeToReplayFrame__13cFlexRailNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cFlexRailNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cInstanceNode::writeToReplayFrame(data);
+    cFlexRailNodeState* state = this;
+    data->write(state, sizeof(cFlexRailNodeState));
+}
+#endif
 
 INCLUDE_ASM("object/flexrailnode", addSpaceHash__13cFlexRailNode);
 

@@ -3,14 +3,24 @@
 
 #include "common.h"
 #include "object/instancenode.h"
+#include "bx/replayframe.h"
+
+// A flex rail's saved state (PSP layout). Size 0x30.
+class cFlexRailNodeState {
+public:
+    /* 0x00 */ int NumNodes;
+    /* 0x04 */ int RailFlags;
+    /* 0x10 */ tBoundBox BoundBox;
+};
 
 // A bendable rail. Only what decompiled code uses is declared; updateNodes and updateMats are its own
 // first two virtuals (vtable 0x0048FD90, slots 47 and 48).
-class cFlexRailNode : public cInstanceNode {
+class cFlexRailNode : public cInstanceNode, public cFlexRailNodeState {
 public:
     cFlexRailNode(const int id, cBxReplayFrame* data);
     virtual ~cFlexRailNode();
     virtual void update();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void updateNodes();
     virtual void updateMats();
     void updateSpaceHash();
