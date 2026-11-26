@@ -55,6 +55,7 @@ class cScriptObjCamera;
 // Controller for the cameras run by scripts. Size 0x20; only the members used by decompiled code are declared.
 class cScriptCameraController : public cCameraController {
 public:
+    void addAlgorithm(cCameraAlgorithm* algorithm, bool replace);
     void removeCamera(cScriptObjCamera* scriptCamera);
 
     /* 0x18 */ bool IsActive;
