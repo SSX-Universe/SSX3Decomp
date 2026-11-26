@@ -217,6 +217,22 @@ bool cWorldView::loadSection(unsigned int section, float priority)
 INCLUDE_ASM("world/worldview", unloadSection__10cWorldViewUi);
 
 INCLUDE_ASM("world/worldview", activateSection__10cWorldViewUi);
+#ifdef SKIP_ASM
+// Makes a loaded section active. Returns true if it is active afterwards.
+bool cWorldView::activateSection(unsigned int section)
+{
+    if (mp_Hdr != 0 && section < mp_Hdr->m_uiNumSections) {
+        if (mp_SectionState[section].state == kSection_Loaded) {
+            mp_SectionState[section].state = kSection_Active;
+            mp_WorldCache->activateSectionPatches(section);
+            return true;
+        } else if (mp_SectionState[section].state == kSection_Active) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("world/worldview", func_003A9A48);
 

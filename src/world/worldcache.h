@@ -84,6 +84,8 @@ public:
 
 class cWorldCache {
 public:
+    void activateSectionPatches(unsigned int section);
+
     enum eHullPageState {
         kHullPage_Empty = 0,
         kHullPage_Queued = 1,
