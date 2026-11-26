@@ -3,6 +3,7 @@
 #include "be/beintoption.h"
 #include "bx/hashname.h"
 #include <stdio.h>
+#include <string.h>
 
 INCLUDE_ASM("be/beintoption", getThis__18cBEOptionInterface);
 #ifdef SKIP_ASM
@@ -63,6 +64,14 @@ unsigned int cBEOptionInterface::getDefaultQuickKeyMessageHashValue(int message)
 #endif
 
 INCLUDE_ASM("be/beintoption", getQuickKeyMessage__18cBEOptionInterfacei);
+#ifdef SKIP_ASM
+// The quick chat text for a message slot, or 0 when it is empty.
+char* cBEOptionInterface::getQuickKeyMessage(int message)
+{
+    char* text = mOption.QuickKeyMessage[message];
+    return strlen(text) != 0 ? text : 0;
+}
+#endif
 
 INCLUDE_ASM("be/beintoption", func_0014F6E8);
 
