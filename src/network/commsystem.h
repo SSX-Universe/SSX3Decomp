@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "mutex.h"
+#include "network/commchannel.h"
 
 // One pooled network message (0xFC bytes in the PSP build); no members decompiled yet.
 struct tCommMsgElem {
@@ -17,12 +18,16 @@ public:
     ~cCommSystem();
     static void construct();
     static void destroy();
+    int getNetConnError() const { return mNetConnError; }
+    bool getError(int channel) const;
 
-    /* 0x00 */ char Unknown00[0x4];
+    /* 0x00 */ cCommChannel* mChannels[1]; // the PSP build has 4
     /* 0x04 */ MUTEX mCommMsgAllocMutex;
     /* 0x14 */ tCommMsgElem* mPool;
     /* 0x18 */ tCommMsgElem* mFree;
-    /* 0x1C */ char Unknown1C[0x18];
+    /* 0x1C */ char Unknown1C[0xC]; // mActiveNetConn, mNetConnState, mNetConnTimeOut
+    /* 0x28 */ int mNetConnError;
+    /* 0x2C */ char Unknown2C[0x8];
 
     static cCommSystem* mCommSystem;
 };

@@ -53,6 +53,15 @@ INCLUDE_ASM("network/commsystem", readPacket__11cCommSystemiPvi);
 INCLUDE_ASM("network/commsystem", writePacket__11cCommSystemiPCvi);
 
 INCLUDE_ASM("network/commsystem", getError__C11cCommSystemi);
+#ifdef SKIP_ASM
+bool cCommSystem::getError(int channel) const
+{
+    if (getNetConnError()) {
+        return true;
+    }
+    return mChannels[channel]->getError();
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", func_00255E68);
 

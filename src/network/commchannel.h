@@ -10,6 +10,7 @@ public:
     cCommChannel();
     virtual ~cCommChannel();
     void channelOpen();
+    bool getError() const { return mError; }
 
     /* 0x0 */ bool mChannelOpen;
     /* 0x4 */ bool mError;
