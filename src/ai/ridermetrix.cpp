@@ -324,6 +324,13 @@ INCLUDE_ASM("ai/ridermetrix", evSpin__12cRiderMetrixf);
 INCLUDE_ASM("ai/ridermetrix", evFlip__12cRiderMetrixf);
 
 INCLUDE_ASM("ai/ridermetrix", evRailSpin__12cRiderMetrixfi);
+#ifdef SKIP_ASM
+float cRiderMetrix::evRailSpin(float angle, int railslideMode)
+{
+    CurTrickRailslideMode = railslideMode;
+    return evSpin(angle);
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evUberGrindStart__12cRiderMetrix19eTrickNameUberGrindi);
 

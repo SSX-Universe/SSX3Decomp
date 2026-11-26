@@ -103,7 +103,9 @@ public:
     /* 0x00C */ int InitTrickRailslideMode;
     /* 0x010 */ int InitTrickPressMode;
     /* 0x014 */ float CurTrickPower;
-    /* 0x018 */ char Unknown018[0x84];
+    /* 0x018 */ char Unknown018[0x8];
+    /* 0x020 */ int CurTrickRailslideMode; // PSP 0x18
+    /* 0x024 */ char Unknown024[0x78];
     /* 0x09C */ int NumCombos;
     /* 0x0A0 */ int ComboPoints;
     /* 0x0A4 */ float ComboResetDelay;
@@ -130,6 +132,8 @@ public:
     float evAutoResetSurface();
     float evFinishRace();
     void earnComboChain();
+    float evSpin(float angle);
+    float evRailSpin(float angle, int railslideMode);
     float evDangerLevelChange(int level);
     void resetComboChain();
     void cancelComboChainReset();
