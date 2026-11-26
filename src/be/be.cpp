@@ -28,7 +28,17 @@ void cBE::newProfile(char profile)
 }
 #endif
 
-INCLUDE_ASM("be/be", cBE_setState);
+INCLUDE_ASM("be/be", setState__3cBEi);
+#ifdef SKIP_ASM
+void cBE::setState(int state)
+{
+    if (currentState != state) {
+        aBEState[currentState]->onExit();
+        currentState = state;
+        aBEState[currentState]->onEnter();
+    }
+}
+#endif
 
 INCLUDE_ASM("be/be", func_0014DEE8);
 
