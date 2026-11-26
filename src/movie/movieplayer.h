@@ -14,6 +14,15 @@ public:
 };
 }
 
+// The memory hooks the movie library allocates through. The PSP build has no name for the global.
+struct tRealMemFuncs {
+    /* 0x0 */ void* (*Alloc)(const char* name, int size, int align, int offset, int flags);
+    /* 0x4 */ void (*Free)(void* ptr);
+    /* 0x8 */ int Unknown8; // set to 0x400
+};
+
+extern tRealMemFuncs gRealMemFuncs;
+
 // Plays an FMV. Only the members used by decompiled code are declared.
 class cMoviePlayer {
 public:
@@ -24,6 +33,7 @@ public:
     void asyncUpdate();
     void asyncPause();
     void asyncResume();
+    void SetSSXREALDefaults();
 
     /* 0x00 */ bool mbMovieFinished;
     /* 0x04 */ char Unknown04[0x4];
