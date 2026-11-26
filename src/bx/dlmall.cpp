@@ -69,6 +69,12 @@ INCLUDE_ASM("bx/dlmall", dlmorecore__14cDynamicMemManl);
 INCLUDE_ASM("bx/dlmall", func_00320038);
 
 INCLUDE_ASM("bx/dlmall", allocAlign__14cDynamicMemManUiUi);
+#ifdef SKIP_ASM
+void* cDynamicMemMan::allocAlign(unsigned int alignment, unsigned int size)
+{
+    return dlmemalign(alignment, size);
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", allocAlignHdr__14cDynamicMemManUiUiUi);
 

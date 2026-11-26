@@ -11,6 +11,8 @@ public:
     void init(void* heap, unsigned int size);
     void free(void* ptr);
     void dlfree(void* ptr);
+    void* dlmemalign(unsigned int alignment, unsigned int size);
+    void* allocAlign(unsigned int alignment, unsigned int size);
 
     /* 0x0 */ void* MallocState; // malloc_state* in the PSP build
     /* 0x4 */ char* Heap;
