@@ -3055,6 +3055,7 @@ construct__19cAIVisualEffectsMan = 0x002F0390; //type:func
 __22cPS2AIVisualEffectsMan = 0x002F03C8; //type:func
 construct__17cVisualEffectsMan = 0x002F0510; //type:func
 cPSPVisualEffectsMan_cPSPVisualEffectsMan = 0x002F0548; //type:func
+init__5tDropG8t2VectorRC8t2Vector = 0x002F2598; //type:func
 __14cSplashManagerii = 0x002F3550; //type:func
 _$_14cSplashManager = 0x002F3618; //type:func
 AddCrystal__14cSplashManagerRC8t2Vectori = 0x002F3640; //type:func

@@ -5,16 +5,32 @@
 #include "vector.h"
 #include "object/objnode.h"
 
+// Debug-menu settings of the screen splashes. Only the settings used by decompiled code are declared.
+class cSplashToggles {
+public:
+    static int& NumDrops() { return m_NumDrops; }
+
+    static int m_NumDrops;
+};
+
+// One drop on the screen. Size 0x3C on the PS2 (0x50 in the PSP build); no members are declared yet.
+struct tDrop {
+    void init(t2Vector position, const t2Vector& velocity);
+
+    /* 0x00 */ char Unknown00[0x3C];
+};
+
 // Snow and water drops and ice crystals splashed onto the screen (camera lens). Size 0x1030.
 class cSplashManager : public cObjNode {
 public:
     ~cSplashManager();
     virtual void reset();
+    void AddDrop(const t2Vector& position, const t2Vector& velocity);
 
     /* 0x0010 */ unsigned int mViewIndex;
     /* 0x0014 */ int mNumActiveDrops;
     /* 0x0018 */ int mNumActiveCrystals;
-    /* 0x001C */ char mDropList[30 * 0x3C];     // tDrop[30]
+    /* 0x001C */ tDrop mDropList[30];
     /* 0x0724 */ char mCrystalList[30 * 0x4C];  // tCrystal[30]
     /* 0x100C */ bool mLastCameraPositionValid;
     /* 0x1010 */ t4Vector mLastCameraPosition;

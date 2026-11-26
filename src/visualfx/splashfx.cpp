@@ -3,7 +3,7 @@
 
 INCLUDE_ASM("visualfx/splashfx", func_002F2588);
 
-INCLUDE_ASM("visualfx/splashfx", func_002F2598);
+INCLUDE_ASM("visualfx/splashfx", init__5tDropG8t2VectorRC8t2Vector);
 
 INCLUDE_ASM("visualfx/splashfx", func_002F2810);
 
@@ -24,6 +24,15 @@ INCLUDE_ASM("visualfx/splashfx", _$_14cSplashManager);
 INCLUDE_ASM("visualfx/splashfx", AddCrystal__14cSplashManagerRC8t2Vectori);
 
 INCLUDE_ASM("visualfx/splashfx", AddDrop__14cSplashManagerRC8t2VectorT1);
+#ifdef SKIP_ASM
+void cSplashManager::AddDrop(const t2Vector& position, const t2Vector& velocity)
+{
+    if (mNumActiveDrops < cSplashToggles::NumDrops()) {
+        mDropList[mNumActiveDrops].init(position, velocity);
+        mNumActiveDrops++;
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/splashfx", AddSplashes__14cSplashManager);
 
