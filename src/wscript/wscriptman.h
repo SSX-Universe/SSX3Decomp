@@ -98,6 +98,23 @@ namespace luno {
 class cLunoTable;
 }
 
+// An event for the world scripts. Size 0xC on the PS2 (0x10 in the PSP build).
+struct tWScriptEvent {
+    /* 0x0 */ int EventId; // tWScriptEventBase
+    union {
+        tResourceID InstId;
+        int Data[2];
+    };
+};
+
+// The events waiting for the scripts. Size 0x184 on the PS2.
+struct tWScriptEventList {
+    void add(tWScriptEvent event) { Events[NumEvents++] = event; }
+
+    /* 0x0 */ int NumEvents;
+    /* 0x4 */ tWScriptEvent Events[32];
+};
+
 // The world-script manager. The PS2 base class (cWScriptManState) is 0x84 bytes smaller than the PSP
 // build's, and the PS2 has no LastMedalWon (PSP 0x328), so there is one word less between World and IdleList. Only the members used by decompiled code
 // are declared.
@@ -106,6 +123,7 @@ struct tInstanceRecord;
 class cWScriptMan {
 public:
     void eventTrick(const tTrickNameDef* trick);
+    void eventCollide(tResourceID instId);
 
     static cWScriptMan* TheWScriptMan;
 
@@ -167,7 +185,7 @@ public:
     /* 0x030 */ int MissionHeight;
     /* 0x034 */ bool MissionTrickEnable;
     /* 0x038 */ tTrickNameDef MissionTrick;
-    /* 0x040 */ char Unknown040[0x184];
+    /* 0x040 */ tWScriptEventList Events;
     /* 0x1C4 */ tMissionMenuQueue MissionMenuQueue;
     /* 0x28C */ cWorld* World;
     /* 0x290 */ tInstanceRecord* Inst;

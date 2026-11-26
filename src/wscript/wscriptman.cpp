@@ -150,6 +150,15 @@ void cWScriptMan::stopProcess(cWScriptProcess* process)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", eventCollide__11cWScriptManG11tResourceID);
+#ifdef SKIP_ASM
+void cWScriptMan::eventCollide(tResourceID instId)
+{
+    tWScriptEvent event;
+    event.EventId = 0x70000; // the collision event
+    event.InstId = instId;
+    Events.add(event);
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", eventJump__11cWScriptMan);
 
