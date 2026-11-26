@@ -29,5 +29,18 @@ int get_uint(char** cursor, unsigned int& value)
 }
 #endif
 
-INCLUDE_ASM("util/comm/commendian", get_t3Vector);
+INCLUDE_ASM("util/comm/commendian", get_t3Vector__FPPcR8t3Vector);
+#ifdef SKIP_ASM
+// Reads the three components of a vector. Returns the bytes read.
+int get_t3Vector(char** stream, t3Vector& value)
+{
+    t3Vector result;
+    int size = 0;
+    for (int i = 0; i < 3; i++) {
+        size += get_float(stream, (&result.x)[i]);
+    }
+    value = result;
+    return size;
+}
+#endif
 
