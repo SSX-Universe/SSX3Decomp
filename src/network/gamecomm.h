@@ -3,12 +3,19 @@
 
 #include "common.h"
 
+// A game packet. Size 0xF0 in the PSP build.
+struct tGameCommPacket {
+    /* 0x00 */ char Unknown00[0x4]; // tGameCommHeader
+    /* 0x04 */ unsigned char mData[236];
+};
+
 // The in-race network session. Size 0x5F0 on the PS2 (0x101C in the PSP build). Only the members used by decompiled code are declared.
 class cGameComm {
 public:
     cGameComm(int playerID, int numPlayers);
     static void construct(int playerID, int numPlayers);
     void setFinishRaceAlone();
+    void freePacket(tGameCommPacket* pPacket);
     bool asyncReadComplete() const;
     bool asyncWriteComplete() const;
     void asyncRead(int playerID, void* pData, int size);
