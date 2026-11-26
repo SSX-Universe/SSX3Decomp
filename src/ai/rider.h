@@ -46,6 +46,7 @@ public:
     void setMotionState(eMotionState state);
     eMotionState getMotionState() const;
     eControlState getControlState() const;
+    const char* getControlStateName() const;
     void setControlState(eControlState state);
     t4Vector getHipPosition() const;
     bool isLoaded();

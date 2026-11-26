@@ -37,6 +37,7 @@ class cRiderHandler {
 public:
     eMotionState _getMotionState() const { return MotionState; }
     eControlState _getControlState() const { return ControlState; }
+    const char* _getControlStateName() const;
     void _setMotionState(eMotionState state);
     void _setControlState(eControlState state);
     void loseMotionState(eMotionState state);
