@@ -32,6 +32,7 @@ public:
     bool IsLoopingScript() { return mLoopScript; }
     bool IsPlaying() { return mPlayState != 0; }
     bool IsPaused() { return mNumPaused > 0; }
+    bool IsFrameDataAvailable() { return mPlayState == 3 || mPlayState == 4; }
     int GetNumUpdatesToEndLeft();
     int GetScriptLength();
     void UpdateFrame();

@@ -114,6 +114,7 @@ public:
     void ReleaseRequestAll();
     void UpdatePendingRequestState(tScriptRequestInfo* request);
     void PauseScript(int requestHandle);
+    void ResumeScript(int requestHandle);
     cScriptPlayerMain* GetRequestPlayerByPlayerID(int playerID);
 
     /* 0x2B0 */ tBXScriptState* mpScriptDatabase;

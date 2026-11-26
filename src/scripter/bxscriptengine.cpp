@@ -152,6 +152,20 @@ void cBXScriptEngine::PauseScript(int requestHandle)
 #endif
 
 INCLUDE_ASM("scripter/bxscriptengine", ResumeScript__15cBXScriptEnginei);
+#ifdef SKIP_ASM
+void cBXScriptEngine::ResumeScript(int requestHandle)
+{
+    tScriptRequestInfo* request = &mScriptRequests[requestHandle];
+    request->pPlayer->Resume();
+    if (request->state == keScriptRequestState_Paused && !request->pPlayer->IsPaused()) {
+        if (request->pPlayer->IsFrameDataAvailable()) {
+            request->state = keScriptRequestState_Playing;
+        } else {
+            request->state = keScriptRequestState_PlayPending;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282790);
 
