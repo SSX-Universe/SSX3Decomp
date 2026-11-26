@@ -599,6 +599,23 @@ float cRiderMetrix::evSplitPoints(int points)
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", evAddPoints__12cRiderMetrixi);
+#ifdef SKIP_ASM
+float cRiderMetrix::evAddPoints(int points)
+{
+    int total = static_cast<int>(points * mPointsMultiplier + 0.5f);
+    if (!gDoCashAward())
+    {
+        addHUDfx(kHFX_EarnPoints, total, 2.5f, 0);
+        addHUDfx(kHFX_CashOrPointsAdded, total, 0.7f, 0);
+    }
+    else
+    {
+        evAddCash(kCashSource_Points, gPointsToCash(total));
+    }
+    Totals.TotalPoints += total;
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evGrabHold__12cRiderMetrix14eTrickNameGrab);
 
