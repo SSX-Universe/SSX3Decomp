@@ -2372,6 +2372,7 @@ PlayVideo__10cVidEngine = 0x002839A8; //type:func
 UpdateVideo__10cVidEngine = 0x00283AA0; //type:func
 RenderVideo__10cVidEngine = 0x00283AF8; //type:func
 Reset__t15cCircularBuffer2i5Z13tNISListEntry = 0x00283C20; //type:func
+IsFull__t15cCircularBuffer2i5Z13tNISListEntry = 0x00283C58; //type:func
 IncBufferIndex__t15cCircularBuffer2i5Z13tNISListEntryi = 0x00283C60; //type:func
 AddToTail__t15cCircularBuffer2i5Z13tNISListEntryR13tNISListEntry = 0x00283C80; //type:func
 GetNumEntries__t15cCircularBuffer2i5Z13tNISListEntry = 0x00283D28; //type:func
