@@ -1,5 +1,6 @@
 #include "common.h"
 #include "object/spline3d.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("object/spline3d", calcLength__7cSpline);
 #ifdef SKIP_ASM
@@ -16,6 +17,12 @@ float cSpline::calcLength()
 #endif
 
 INCLUDE_ASM("object/spline3d", writeToReplayFrame__7cSplineP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cSpline::writeToReplayFrame(cBxReplayFrame* data)
+{
+    data->write(reinterpret_cast<const char*>(this), 8);
+}
+#endif
 
 INCLUDE_ASM("object/spline3d", readFromReplayFrame__7cSplineP14cBxReplayFrame);
 
