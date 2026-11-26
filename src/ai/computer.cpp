@@ -1,6 +1,9 @@
 #include "common.h"
 #include "ai/computer.h"
 #include "ai/rider.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "ai/ai.h"
 
 INCLUDE_ASM("ai/computer", __9cComputerb);
 
@@ -139,6 +142,16 @@ INCLUDE_ASM("ai/computer", checkForBlock__9cComputer);
 INCLUDE_ASM("ai/computer", checkForPunching__9cComputerRb);
 
 INCLUDE_ASM("ai/computer", getRival__9cComputer);
+#ifdef SKIP_ASM
+cRider* cComputer::getRival()
+{
+    int index = myOpponentIndex();
+    if (index < 0) {
+        return 0;
+    }
+    return SSXApp->getGame()->getAI()->getRider(index);
+}
+#endif
 
 INCLUDE_ASM("ai/computer", setupWarp__9cComputer);
 
