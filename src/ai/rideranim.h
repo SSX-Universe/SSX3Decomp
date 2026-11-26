@@ -31,6 +31,7 @@ enum tAIAnimSequencerID {
 // PSP ones (kAID_AirCycle is 0xDB there).
 enum tAIAnimID {
     kAID_CruiseFwd = 5, // same value as the PSP build
+    kAID_RSFSCycle = 0x13, // what INTO_RSFS leads into (no PSP name matched)
     kAID_AirCycle = 0x11F,
     kAID_Invalid = 0x1B6, // no animation (0x29E in the PSP build)
 };
@@ -73,6 +74,7 @@ public:
     void linkToRider(cRider* rider);
     void onExpireINTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireINTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);
+    void onExpireINTO_RSFS(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void updateIntoCycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
                          tGameAnimDataID second);
     void onUpdateASYNC_AIR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
