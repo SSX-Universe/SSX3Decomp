@@ -28,6 +28,7 @@ class cWorldTriggerInstance {
 public:
     bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
     bool InUse() const { return m_bInUse; }
+    bool CrowdTrigger(int trigger);
     void SetInUse(bool inUse) { m_bInUse = inUse; }
     void Touch(bool touch) { m_bTouch = touch; }
     void Reset();
