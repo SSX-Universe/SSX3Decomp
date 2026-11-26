@@ -1,5 +1,7 @@
 #include "common.h"
 #include "sound/audiointerface.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
 
 INCLUDE_ASM("sound/audiointerface", bxAudio__15cAudioInterface);
 #ifdef SKIP_ASM
@@ -22,6 +24,12 @@ INCLUDE_ASM("sound/audiointerface", func_0028B1D8);
 INCLUDE_ASM("sound/audiointerface", func_0028B1E8);
 
 INCLUDE_ASM("sound/audiointerface", getNumGameView__15cAudioInterface);
+#ifdef SKIP_ASM
+int cAudioInterface::getNumGameView()
+{
+    return SSXApp->getGame()->getNumGameView();
+}
+#endif
 
 INCLUDE_ASM("sound/audiointerface", getGameView__15cAudioInterfaceUi);
 
