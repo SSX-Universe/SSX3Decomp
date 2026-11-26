@@ -10,6 +10,24 @@ INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei);
 INCLUDE_ASM("fe/fememcard", func_001D5428);
 
 INCLUDE_ASM("fe/fememcard", onWidgetMenu__10cFEMemCardP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// cUIState::onWidgetMenu's body (inline in the original header; the result only matches through an inline).
+// Move it into ui/uistate.h once that unit's file split has landed.
+static inline int defaultWidgetMenuResult()
+{
+    return 0x101;
+}
+
+int cFEMemCard::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    switch (event) {
+    case 8:
+    case 9:
+        return 0x100;
+    }
+    return defaultWidgetMenuResult();
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", initFEMemCard__10cFEMemCardi);
 
