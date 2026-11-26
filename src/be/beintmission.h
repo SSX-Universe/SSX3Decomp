@@ -25,6 +25,15 @@ public:
     // m_bMissionSetFromFE, m_missionSet and nextSessionID here; which one the PS2 keeps is not known yet.
     /* 0x10 */ unsigned int Unknown10;
     int getNumberSessionsOnTrack(eBELocationID location) const;
+    bool isMissionReady(unsigned int missionID) const;
+    bool isMissionLocked(unsigned int missionID) const;
+    bool isMissionAvailable(unsigned int missionID) const;
+    bool isMissionShowIcon(unsigned int missionID) const;
+    void setIsLocked(unsigned int missionID, bool value);
+    void setIsReady(unsigned int missionID, bool value);
+    void setIsAvailable(unsigned int missionID, bool value);
+    void setIsCompleted(unsigned int missionID, bool value);
+    void setIsShowIcon(unsigned int missionID, bool value);
     int getCurrentCollectByType(int type, unsigned int poolId) const;
     void setBit(int type, int bit, unsigned int poolId);
     bool isSessionPoint(int index, eBELocationID location) const;

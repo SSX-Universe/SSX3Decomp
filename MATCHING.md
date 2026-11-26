@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,216 | 14.68% |
+| Matching | 2,225 | 14.74% |
 | Partial | 47 | 0.31% |
-| Not started | 12,829 | 85.01% |
+| Not started | 12,820 | 84.95% |
 | **Total** | **15,092** | |
 
-Code matched: 149,536 of 3,321,884 bytes (4.50%).
+Code matched: 150,448 of 3,321,884 bytes (4.53%).
 
 ## Per-file summary
 
@@ -33,9 +33,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 41 | 3 | 1 | 45 |
+| `be/beintmission` | 34 | 0 | 18 | 52 |
 | `main/gamerender` | 33 | 0 | 61 | 94 |
 | `ai/rider` | 31 | 1 | 82 | 114 |
-| `be/beintmission` | 25 | 0 | 27 | 52 |
 | `object/movenode` | 25 | 0 | 36 | 61 |
 | `replay/replay` | 23 | 2 | 30 | 55 |
 | `be/beintplayer` | 22 | 2 | 32 | 56 |
@@ -5491,12 +5491,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintmission`
 
-25 matching, 0 partial, 27 not started (52 total)
+34 matching, 0 partial, 18 not started (52 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBEMissionInterface::getTotalCollectForPeak(eBEPeakID) const` | Matching | 100.00% | 104 |
 | `cBEMissionInterface::isMissionCompleted(unsigned int) const` | Matching | 100.00% | 88 |
+| `cBEMissionInterface::isMissionReady(unsigned int) const` | Matching | 100.00% | 88 |
+| `cBEMissionInterface::isMissionAvailable(unsigned int) const` | Matching | 100.00% | 88 |
+| `cBEMissionInterface::isMissionShowIcon(unsigned int) const` | Matching | 100.00% | 88 |
+| `cBEMissionInterface::setIsReady(unsigned int, bool)` | Matching | 100.00% | 112 |
+| `cBEMissionInterface::setIsAvailable(unsigned int, bool)` | Matching | 100.00% | 112 |
+| `cBEMissionInterface::setIsCompleted(unsigned int, bool)` | Matching | 100.00% | 112 |
+| `cBEMissionInterface::setIsShowIcon(unsigned int, bool)` | Matching | 100.00% | 112 |
 | `cBEMissionInterface::getMissionIdx(unsigned int) const` | Matching | 100.00% | 56 |
 | `cBEMissionInterface::getNumberCompletedMissionsOnTrack(eBELocationID, eBEMedalID) const` | Matching | 100.00% | 136 |
 | `cBEMissionInterface::getNumberCompletedMissionsOnPeak(eBEPeakID) const` | Matching | 100.00% | 240 |
@@ -5510,6 +5517,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEMissionInterface::getNumberCompletedMissionsOnPeakByChar(int, eBECharacters, eBEPeakID) const` | Matching | 99.76% | 184 |
 | `cBEMissionInterface::getPictureDBRecord(eBELocationID) const` | Matching | 98.28% | 232 |
 | `cBEMissionInterface::getNumberMissionsOnPeak(eBEPeakID) const` | Matching | 96.67% | 120 |
+| `cBEMissionInterface::setIsLocked(unsigned int, bool)` | Matching | 96.43% | 112 |
+| `cBEMissionInterface::isMissionLocked(unsigned int) const` | Matching | 95.45% | 88 |
 | `cBEMissionInterface::getThis` | Matching | 94.85% | 80 |
 | `cBEMissionInterface::isSessionPoint(int, eBELocationID) const` | Matching | 94.44% | 72 |
 | `cBEMissionInterface::getTotalCollectForSection(eBELocationID) const` | Matching | 93.75% | 64 |

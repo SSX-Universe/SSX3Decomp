@@ -112,12 +112,40 @@ bool cBEMissionInterface::isMissionCompleted(unsigned int missionID) const
 #endif
 
 INCLUDE_ASM("be/beintmission", isMissionReady__C19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+bool cBEMissionInterface::isMissionReady(unsigned int missionID) const
+{
+    int idx = getMissionIdx(missionID);
+    return cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsReady;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", isMissionLocked__C19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+bool cBEMissionInterface::isMissionLocked(unsigned int missionID) const
+{
+    int idx = getMissionIdx(missionID);
+    return cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsLocked;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", isMissionAvailable__C19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+bool cBEMissionInterface::isMissionAvailable(unsigned int missionID) const
+{
+    int idx = getMissionIdx(missionID);
+    return cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsAvailable;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", isMissionShowIcon__C19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+bool cBEMissionInterface::isMissionShowIcon(unsigned int missionID) const
+{
+    int idx = getMissionIdx(missionID);
+    return cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsShowIcon;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getLocationID__C19cBEMissionInterfaceUi);
 #ifdef SKIP_ASM
@@ -149,14 +177,49 @@ unsigned int cBEMissionInterface::getNextMissionID(unsigned int missionID) const
 #endif
 
 INCLUDE_ASM("be/beintmission", setIsLocked__19cBEMissionInterfaceUib);
+#ifdef SKIP_ASM
+void cBEMissionInterface::setIsLocked(unsigned int missionID, bool value)
+{
+    int idx = getMissionIdx(missionID);
+    cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsLocked = value;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", setIsReady__19cBEMissionInterfaceUib);
+#ifdef SKIP_ASM
+void cBEMissionInterface::setIsReady(unsigned int missionID, bool value)
+{
+    int idx = getMissionIdx(missionID);
+    cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsReady = value;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", setIsAvailable__19cBEMissionInterfaceUib);
+#ifdef SKIP_ASM
+void cBEMissionInterface::setIsAvailable(unsigned int missionID, bool value)
+{
+    int idx = getMissionIdx(missionID);
+    cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsAvailable = value;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", setIsCompleted__19cBEMissionInterfaceUib);
+#ifdef SKIP_ASM
+void cBEMissionInterface::setIsCompleted(unsigned int missionID, bool value)
+{
+    int idx = getMissionIdx(missionID);
+    cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsCompleted = value;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", setIsShowIcon__19cBEMissionInterfaceUib);
+#ifdef SKIP_ASM
+void cBEMissionInterface::setIsShowIcon(unsigned int missionID, bool value)
+{
+    int idx = getMissionIdx(missionID);
+    cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsShowIcon = value;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getMissionIdx__C19cBEMissionInterfaceUi);
 #ifdef SKIP_ASM
