@@ -32,4 +32,10 @@ int cAudioInterface::getNumGameView()
 #endif
 
 INCLUDE_ASM("sound/audiointerface", getGameView__15cAudioInterfaceUi);
+#ifdef SKIP_ASM
+cCamera* cAudioInterface::getGameView(unsigned int view)
+{
+    return SSXApp->getGame()->getGameView(view);
+}
+#endif
 
