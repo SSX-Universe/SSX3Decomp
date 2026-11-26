@@ -18,10 +18,13 @@ class cTexFlipModifier {
 
 // The modifiers attached to a moving object. Names from the PSP build. Only the members used by decompiled
 // code are declared.
+class tIntersectInfo;
+
 struct tModifierBlock {
     tModifierBlock();
     void applyForce(const tIntersectInfo& info, const t4Vector& force);
     void postUpdate();
+    void updateIntersectInfo(tIntersectInfo& info);
     void setBoundBox(const tBoundBox& boundbox);
     void setRadius(float radius);
     float getRadius() const;

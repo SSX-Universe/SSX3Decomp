@@ -35,6 +35,7 @@ public:
     void addFade(const tAddFadeData& data);
     void addModifierBlock();
     void postUpdateModifierBlock();
+    void updateIntersectInfo(tIntersectInfo& info);
     void setDebounce(float time);
     void addUVScrollModifier(cUVScrollModifier* modifier);
     void addTexFlipModifier(cTexFlipModifier* modifier);

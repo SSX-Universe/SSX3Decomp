@@ -218,6 +218,14 @@ void cMoveNode::applyForce(const tIntersectInfo& info, const t4Vector& force)
 #endif
 
 INCLUDE_ASM("object/movenode", updateIntersectInfo__9cMoveNodeR14tIntersectInfo);
+#ifdef SKIP_ASM
+void cMoveNode::updateIntersectInfo(tIntersectInfo& info)
+{
+    if (ModifierBlock) {
+        ModifierBlock->updateIntersectInfo(info);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/movenode", signal__9cMoveNodeif);
 
