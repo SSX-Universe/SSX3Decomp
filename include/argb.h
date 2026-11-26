@@ -5,6 +5,7 @@
 // known yet. Only the members used by decompiled code are declared.
 struct tARGB {
     float& operator[](int channel) { return (&A)[channel]; }  // 0 alpha, 1 red, 2 green, 3 blue
+    float getIntensity() const { return R * 0.299f + G * 0.587f + B * 0.114f; }
 
     /* 0x0 */ float A;
     /* 0x4 */ float R;

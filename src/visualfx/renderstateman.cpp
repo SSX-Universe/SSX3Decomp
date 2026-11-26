@@ -1,5 +1,6 @@
 #include "common.h"
 #include <string.h>
+#include "eamath.h"
 #include "visualfx/renderstateman.h"
 #include "render/irradiance.h"
 
@@ -29,6 +30,34 @@ INCLUDE_ASM("visualfx/renderstateman", update__15cRenderStateMan19eRenderStateQu
 INCLUDE_ASM("visualfx/renderstateman", calculatePatchColour__15cRenderStateManP12tPatchRecordffR5tARGBT4);
 
 INCLUDE_ASM("visualfx/renderstateman", calculateIrradianceBlend__15cRenderStateManRC5tARGB);
+#ifdef SKIP_ASM
+// How far a colour's intensity is between the two blend thresholds, on a curve. The PSP build reads the
+// thresholds and the exponent from globals and calls fLog/fExp; here they are constants the compiler folds,
+// and the curve is fPow (the exponent is loaded before the logf call).
+float cRenderStateMan::calculateIrradianceBlend(const tARGB& colour)
+{
+    const float threshold0 = 0.1f;
+    const float threshold1 = 0.45f;
+    const float exponent = 0.600117564f;
+    float intensity = colour.getIntensity();
+    float lo, hi;
+    if (threshold1 <= threshold0) {
+        lo = threshold1;
+        hi = threshold0;
+    } else {
+        lo = threshold0;
+        hi = threshold1;
+    }
+    if (intensity <= lo) {
+        return 0.0f;
+    }
+    if (hi <= intensity) {
+        return 1.0f;
+    }
+    intensity = (intensity - lo) / EA::Math::fAbs(hi - lo);
+    return bracket(0.0f, EA::Math::fPow(intensity, exponent), 1.0f);
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", getIrradiance__15cRenderStateMan19eRenderStateQueryId);
 #ifdef SKIP_ASM

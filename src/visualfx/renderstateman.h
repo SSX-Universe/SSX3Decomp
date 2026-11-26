@@ -4,6 +4,7 @@
 #include "common.h"
 #include "render/graphicsman.h"
 #include "render/irradiance.h"
+#include "argb.h"
 
 class cReplayFramePtr;
 
@@ -189,6 +190,7 @@ public:
     static void setCustomIrradiance(const char* name);
     static void setInNIS(bool inNIS);
     static void purge();
+    static float calculateIrradianceBlend(const tARGB& colour);
     static void writeToReplayFrame(cReplayFramePtr* frame);
     static void readFromReplayFrame(cReplayFramePtr* frame);
     static bool m_initialized;

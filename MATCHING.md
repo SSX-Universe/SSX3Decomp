@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,123 | 14.07% |
+| Matching | 2,124 | 14.07% |
 | Partial | 45 | 0.30% |
-| Not started | 12,924 | 85.63% |
+| Not started | 12,923 | 85.63% |
 | **Total** | **15,092** | |
 
-Code matched: 142,720 of 3,321,884 bytes (4.30%).
+Code matched: 142,904 of 3,321,884 bytes (4.30%).
 
 ## Per-file summary
 
@@ -26,8 +26,8 @@ Only files with at least one Matching or Partial function are listed here; files
 |---|---|---|---|---|
 | `util/menu` | 138 | 7 | 28 | 173 |
 | `main/memcard` | 85 | 7 | 28 | 120 |
+| `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
 | `scripter/ssxscriptengine` | 60 | 2 | 110 | 172 |
-| `visualfx/renderstateman` | 62 | 0 | 13 | 75 |
 | `ai/ridermetrix` | 58 | 0 | 7 | 65 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
@@ -8517,7 +8517,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/renderstateman`
 
-62 matching, 0 partial, 13 not started (75 total)
+63 matching, 0 partial, 12 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8571,6 +8571,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRenderStateMan::purge` | Matching | 99.95% | 168 |
 | `cRenderStateMan::LightIrradianceName(eRenderStateQueryId)` | Matching | 99.91% | 88 |
 | `cRenderStateMan::TunnelIrradianceName(eRenderStateQueryId)` | Matching | 99.91% | 88 |
+| `cRenderStateMan::calculateIrradianceBlend(tARGB const &)` | Matching | 99.85% | 184 |
 | `cRenderStateMan::setCustomIrradiance(char const *)` | Matching | 99.79% | 56 |
 | `cRenderStateMan::setInNIS(bool)` | Matching | 99.50% | 16 |
 | `cRenderStateMan::writeToReplayFrame(cReplayFramePtr *)` | Matching | 97.22% | 144 |
