@@ -1,5 +1,6 @@
 #include "common.h"
 #include "visualfx/renderstateman.h"
+#include "render/irradiance.h"
 
 INCLUDE_ASM("visualfx/renderstateman", purge__15cRenderStateMan);
 
@@ -24,6 +25,13 @@ cIrradiance& cRenderStateMan::getIrradiance(eRenderStateQueryId id)
 #endif
 
 INCLUDE_ASM("visualfx/renderstateman", resolveIrradianceName__15cRenderStateManR12tWPNameField);
+#ifdef SKIP_ASM
+void cRenderStateMan::resolveIrradianceName(tWPNameField& name)
+{
+    name.m_resolved.m_nameId = cIrradianceDataBase::TheDataBase.GetIDByName(name.m_name);
+    name.m_resolved.m_resolvedTag = tWPNameField::kResolved;
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", Irradiance__15cRenderStateManRC12tWPNameField);
 
