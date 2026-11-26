@@ -13,6 +13,7 @@ int SNDbankadd(int* pHandle, void* pData);
 // One loaded sound bank. Size 0x60. Only the members used by decompiled code are declared.
 class cBankInstance {
 public:
+    cBankInstance();
     int IsBankLoaded(char* pFilename); // bool in the PSP build; PS2 returns the status word
     void UnAttach();
     void DeallocMem();
