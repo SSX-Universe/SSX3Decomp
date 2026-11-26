@@ -196,6 +196,14 @@ void cWorldCache::resetPageMap()
 INCLUDE_ASM("world/worldcache", touchPage__11cWorldCacheUif);
 
 INCLUDE_ASM("world/worldcache", flushPage__11cWorldCacheUi);
+#ifdef SKIP_ASM
+// Unlocks a hull page and ages it so that it counts as stale at once.
+void cWorldCache::flushPage(unsigned int page)
+{
+    m_HullPages[page].m_bLock = false;
+    m_HullPages[page].m_iTouchTick = TheAppMan->Tick - m_iTouchStaleAge;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", setPageLock__11cWorldCacheUib);
 #ifdef SKIP_ASM
