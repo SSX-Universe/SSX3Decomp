@@ -1,6 +1,9 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "replay/replaycache.h"
+#include "replay/replay.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
 
 INCLUDE_ASM("replay/replaycache", __12cReplayCache);
 #ifdef SKIP_ASM
@@ -45,6 +48,19 @@ INCLUDE_RODATA("replay/replaycache", D_004815A0);
 INCLUDE_ASM("replay/replaycache", updateControlCmd__12cReplayCacheR11tControlCmd);
 
 INCLUDE_ASM("replay/replaycache", addCmdFrame__12cReplayCacheRC11tControlCmd);
+#ifdef SKIP_ASM
+// Records a new command lasting one frame; with the buffer full, the replay is marked as failed.
+void cReplayCache::addCmdFrame(const tControlCmd& cmd)
+{
+    if (RecordCursor >= 0x1000) {
+        SSXApp->getGame()->getReplay()->setError();
+    } else {
+        CmdFrame[RecordCursor] = cmd;
+        CmdFrame[RecordCursor].VoidCmd.Count = 1;
+        RecordCursor++;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replaycache", addControlCmd__12cReplayCacheRC11tControlCmd);
 

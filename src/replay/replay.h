@@ -86,6 +86,12 @@ public:
     void applyBucket(int bucket);
     void writePadStart();
     void writePad();
+    // Records that the replay failed and shows the error for a while.
+    void setError()
+    {
+        ReplayError = true;
+        ShowError = 180;
+    }
     void restoreFrame(cReplayFrame* frame);
     void addReplayFrame(cReplayFrame* frame);
     void restoreFrame(cReplayFramePtr* frame);
