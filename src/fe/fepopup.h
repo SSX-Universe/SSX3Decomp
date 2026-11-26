@@ -57,6 +57,8 @@ public:
     void clear();
     void setCost(int cost) { mCost = cost; }
     void setCash(int cash) { mMoney = cash; }
+    void setCreditsLeft(int credits) { mCreditsLeft = credits; }
+    void initBuySongByCredit(const char* name, int credits);
     // Element type 2 is a literal string, 3 a string ID.
     void setItemType(unsigned int stringID)
     {
