@@ -4,8 +4,20 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "camera/camera.h"
+#include "wscript/wscriptman.h"
 
 INCLUDE_ASM("util/objectinterface", runExpireScript__16cObjectInterfaceP15tInstanceRecord);
+#ifdef SKIP_ASM
+// Runs the instance's on-expire script; returns false if it has none.
+bool cObjectInterface::runExpireScript(tInstanceRecord* instance)
+{
+    if (cWScriptMan::TheWScriptMan->hasOnExpireScript(instance)) {
+        cWScriptMan::TheWScriptMan->doOnExpireScript(instance);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", runOnLoseFocusScript__16cObjectInterfaceP15tInstanceRecord);
 
