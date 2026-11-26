@@ -59,6 +59,11 @@ INCLUDE_ASM("main/gamestate", func_00243DE8);
 INCLUDE_ASM("main/gamestate", func_00243E20);
 
 INCLUDE_ASM("main/gamestate", _$_12cGFGateState);
+#ifdef SKIP_ASM
+cGFGateState::~cGFGateState()
+{
+}
+#endif
 
 INCLUDE_ASM("main/gamestate", func_00243E80);
 

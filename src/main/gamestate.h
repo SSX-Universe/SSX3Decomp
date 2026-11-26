@@ -10,7 +10,7 @@ class cUIThing;
 // The vtable pointer sits at 0xC, after the data members.
 class cGameState {
 public:
-    virtual ~cGameState();
+    virtual ~cGameState() {} // inline: derived destructors store the base vtable (0x0047D6E8)
     virtual void preloadInit();
     virtual void preloadUpdate();
     virtual void preloadCancel();
@@ -23,6 +23,12 @@ public:
     /* 0x00 */ int mNextState; // eGFState in the PSP build
     /* 0x04 */ int mStartupFlag;
     /* 0x08 */ bool mOverlayDone;
+};
+
+// The state at the start gate (no members of its own).
+class cGFGateState : public cGameState {
+public:
+    virtual ~cGFGateState();
 };
 
 #endif /* MAIN_GAMESTATE_H */
