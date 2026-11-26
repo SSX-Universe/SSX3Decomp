@@ -3,13 +3,14 @@
 
 #include "common.h"
 #include "ui/uistate.h"
+#include "fe/ovstates.h"
 
 class cMCOverlayManager;
 class cKeyboardPopup;
 
 // The front end's memory card screen. Offsets are the PS2 ones: PS2 bool is 4 bytes, so they're further
 // apart than in the PSP build. Only the members used by decompiled code are declared.
-class cFEMemCard : public cUIState {
+class cFEMemCard : public cOVState {
 public:
     void createReadBuffer(int size);
     virtual ~cFEMemCard();
@@ -54,7 +55,7 @@ public:
 
     static cFEMemCard* mInstance; // gp-0x10C8
 
-    /* 0x048 */ char Unknown048[0x54];
+    /* 0x058 */ char Unknown058[0x44];
     /* 0x09C */ unsigned short mTitleString[32];
     /* 0x0DC */ char Unknown0DC[0xC8];
     /* 0x1A4 */ cKeyboardPopup* mpKeyboard; // PSP 0x118

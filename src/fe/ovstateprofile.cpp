@@ -1,9 +1,25 @@
 #include "common.h"
 #include "fe/ovstateprofile.h"
+#include "ui/uiengine.h"
+#include "ui/uiscreen.h"
+#include "bx/hashname.h"
 
 INCLUDE_ASM("fe/ovstateprofile", __16cOVState_PROFILEP9cUIEngineUc12tOVStateEnum);
 
 INCLUDE_ASM("fe/ovstateprofile", onCreateScreen__16cOVState_PROFILE);
+#ifdef SKIP_ASM
+void cOVState_PROFILE::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("121Profilesave_pda"), 0);
+    if (mpScreen)
+    {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cOVStateManager::addPDATemplate();
+    initGeneral();
+    cOVState::onCreateScreen();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateprofile", displayStatus__16cOVState_PROFILE);
 #ifdef SKIP_ASM
