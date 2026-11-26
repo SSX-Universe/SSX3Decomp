@@ -3,6 +3,7 @@
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "camera/camera.h"
+#include "scripter/ssxscriptengine.h"
 
 INCLUDE_ASM("scripter/scriptobjcammgr", __23cScriptObjCameraManager);
 
@@ -63,6 +64,17 @@ INCLUDE_ASM("scripter/scriptobjcammgr", OnInSeqKeyEvent__23cScriptObjCameraManag
 INCLUDE_ASM("scripter/scriptobjcammgr", OnInSeqUpdate__23cScriptObjCameraManagerP19cScriptPlayerEntityiffi);
 
 INCLUDE_ASM("scripter/scriptobjcammgr", IsMatchingEntity__23cScriptObjCameraManagerP19cScriptPlayerEntityi);
+#ifdef SKIP_ASM
+// A camera entity (type 4) matches when its script was set up for this manager's view.
+bool cScriptObjCameraManager::IsMatchingEntity(cScriptPlayerEntity* pEntity, int type)
+{
+    if (type != 4) {
+        return false;
+    } else {
+        return ScriptEngine->GetScriptSetupInfo(pEntity->GetOwner())->viewIndex == mViewIndex;
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", ResetScriptManagementVars__23cScriptObjCameraManager);
 #ifdef SKIP_ASM

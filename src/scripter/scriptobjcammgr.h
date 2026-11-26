@@ -16,6 +16,7 @@ public:
     virtual int GetNumScriptEntities();
     virtual cScriptEntity* GetScriptEntity(int index);
     void Update();
+    bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     void SetViewIndex(int viewIndex);
     void SetupCameraObject(int trackIndex, int subType);
     void ResetScriptManagementVars();
