@@ -64,6 +64,38 @@ INCLUDE_ASM("be/belibrary", readFromData__10cBELibraryPv);
 INCLUDE_ASM("be/belibrary", func_0014AB20);
 
 INCLUDE_ASM("be/belibrary", getScoreType__10cBELibrary13eBELocationID12eBEGameEvent);
+#ifdef SKIP_ASM
+// One event and its score table slot.
+struct tScoreTypeEntry {
+    int event;
+    int scoreType;
+};
+
+// Two entries for each location up to EBC3 (see docs/unnamed_symbols.md).
+extern const tScoreTypeEntry D_0045A2F8[][2];
+
+int cBELibrary::getScoreType(eBELocationID location, eBEGameEvent event)
+{
+    if (location > kLOCATION_EBC3) {
+        return 26;
+    }
+    // Events 6 to 11 have slots 0 to 5 wherever they are (PS2 values; they differ from the PSP enum).
+    int value = event;
+    if (static_cast<unsigned int>(value - 6) < 3) {
+        return value - 6;
+    }
+    if (static_cast<unsigned int>(value - 9) < 3) {
+        return value - 6;
+    }
+    const tScoreTypeEntry* row = D_0045A2F8[location];
+    for (int i = 0; i < 2; i++) {
+        if (row[i].event == event) {
+            return row[i].scoreType;
+        }
+    }
+    return 26;
+}
+#endif
 
 INCLUDE_RODATA("be/belibrary", D_0045A2E0);
 
