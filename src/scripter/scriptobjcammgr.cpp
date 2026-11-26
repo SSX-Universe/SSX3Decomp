@@ -37,6 +37,16 @@ int cScriptObjCameraManager::GetNumScriptEntities()
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", GetScriptEntity__23cScriptObjCameraManageri);
+#ifdef SKIP_ASM
+// Entity 0 is the manager itself; the others are its cameras.
+cScriptEntity* cScriptObjCameraManager::GetScriptEntity(int index)
+{
+    if (index == 0) {
+        return this;
+    }
+    return &mEntityCameras[index - 1];
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", AddCameraObject__23cScriptObjCameraManagerP16cScriptObjCamera);
 
