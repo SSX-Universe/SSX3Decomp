@@ -43,6 +43,36 @@ INCLUDE_ASM("ai/rider", earnName__12cRiderMetrixbT1ii);
 INCLUDE_ASM("ai/rider", earnNameAndPoints__12cRiderMetrixbT1iiT1);
 
 INCLUDE_ASM("ai/rider", losePoints__12cRiderMetrix);
+#ifdef SKIP_ASM
+// Shows what a wipeout or reset throws away; returns the trick points lost.
+int cRiderMetrix::losePoints()
+{
+    int points = getCurTrickPoints();
+    if (points > 0)
+    {
+        removeHUDfx(kHFX_PotentialPoints);
+        addHUDfx(kHFX_LosePoints, points, 1.5f, 0);
+    }
+    if (ComboPoints > 0)
+    {
+        removeHUDfx(kHFX_PotentialComboPoints);
+        addHUDfx(kHFX_LoseComboBonusPoints, ComboPoints, 1.5f, 0);
+    }
+    int bonus = CurTrickBonusPoints + getCurTrickStyleSubPoints();
+    if (bonus > 0)
+    {
+        removeHUDfx(kHFX_PotentialBonusPoints);
+        removeHUDfx(kHFX_EarnLongRailPoints);
+        removeHUDfx(kHFX_EarnAirTimePoints);
+        removeHUDfx(kHFX_EarnLongPressPoints);
+        removeHUDfx(kHFX_EarnLongHandplantPoints);
+        removeHUDfx(kHFX_EarnLongGrabPoints);
+        addHUDfx(kHFX_LoseBonusPoints, bonus, 1.5f, 0);
+    }
+    removeHUDfx(kHFX_TrickMultiplier);
+    return points;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", buildTrickName__12cRiderMetrixR13tTrickNameDefbT2ii);
 
