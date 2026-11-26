@@ -4,6 +4,14 @@
 INCLUDE_ASM("input/padcache", purge__9cPadCache);
 
 INCLUDE_ASM("input/padcache", clearAllVibrations__9cPadCache);
+#ifdef SKIP_ASM
+void cPadCache::clearAllVibrations()
+{
+    for (int i = 0; i < numPads(); i++) {
+        PadDevices[i]->clearAllVibrations();
+    }
+}
+#endif
 
 INCLUDE_ASM("input/padcache", nextInput__9cPadCache);
 #ifdef SKIP_ASM

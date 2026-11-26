@@ -3524,6 +3524,7 @@ clearAllVibrations__9cPadCache = 0x00326AE0; //type:func
 nextInput__9cPadCache = 0x00326B48; //type:func
 cacheInput__9cPadCache = 0x00326B88; //type:func
 flush__C9cPadCache = 0x00326C60; //type:func
+clearAllVibrations__10cPadDevice = 0x00326CF0; //type:func
 func_00327808__Fv = 0x00327808; //type:func
 __15cAIFwdDiffCache = 0x00327810; //type:func
 _$_15cAIFwdDiffCache = 0x00327828; //type:func
