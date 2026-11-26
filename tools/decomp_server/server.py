@@ -162,7 +162,7 @@ def init_queue():
     # Functions that now have C++ (merged, or done by hand) are finished, unless they are still partial
     # (scripts/matching_report.py writes partial_symbols.txt): those stay open, and done ones are reopened,
     # so an improved version can be claimed and submitted.
-    partials, partial_addr = set(), {}
+    partials, partial_addr, partial_size = set(), {}, {}
     ppath = os.path.join(os.path.dirname(os.path.abspath(__file__)), "partial_symbols.txt")
     insn = re.compile(r"\s*/\* [0-9A-F]+ ([0-9A-F]+) [0-9A-F]{8} \*/")
     if os.path.exists(ppath):
@@ -174,11 +174,10 @@ def init_queue():
             partials.add(sym)
             spath = os.path.join(ROOT, "asm", "nonmatchings", unit, sym + ".s")
             if os.path.exists(spath):
-                for l2 in open(spath, encoding="utf-8", errors="replace"):
-                    mm = insn.match(l2)
-                    if mm:
-                        partial_addr[mm.group(1)] = (unit, sym)   # tasks renamed since keep their address
-                        break
+                addrs = [mm.group(1) for mm in map(insn.match, open(spath, encoding="utf-8", errors="replace")) if mm]
+                if addrs:
+                    partial_addr[addrs[0]] = (unit, sym)   # tasks renamed since keep their address
+                    partial_size[sym] = len(addrs)
     reopened = 0
     for row in conn.execute("SELECT id, symbol, state, address FROM tasks").fetchall():
         hit = partial_addr.get((row["address"] or "").upper())
@@ -195,6 +194,18 @@ def init_queue():
                 reopened += 1
         elif row["state"] in ("open", "claimed", "stuck") and row["symbol"] not in present:
             conn.execute("UPDATE tasks SET state='done' WHERE id=?", (row["id"],))
+    # A partial that never had a task (decompiled by hand, or placed after the queue was built) gets one.
+    for addr, (unit, sym) in partial_addr.items():
+        if conn.execute("SELECT 1 FROM tasks WHERE symbol=? OR address=?", (sym, addr)).fetchone():
+            continue
+        count = partial_size[sym]
+        named = 0 if sym.startswith("func_") else 1
+        priority = (0 if named else 100000) + count + (50000 if count > MAX_INSTRUCTIONS else 0)
+        cur = conn.execute("INSERT INTO tasks (unit, symbol, address, instructions, named, priority, state) "
+                           "VALUES (?,?,?,?,?,?,'open')", (unit, sym, addr, count, named, priority))
+        add_note(conn, cur.lastrowid, "manager", "partial on main: open for an improved version "
+                 "(see docs/problematic_functions.md)")
+        reopened += 1
     if reopened:
         print(f"reopened {reopened} task(s) of partial functions")
     conn.commit()
