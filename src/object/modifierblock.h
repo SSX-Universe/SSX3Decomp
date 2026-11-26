@@ -25,6 +25,7 @@ struct tModifierBlock {
     void applyForce(const tIntersectInfo& info, const t4Vector& force);
     void postUpdate();
     bool isComplete();
+    void clearComplete();
     void updateIntersectInfo(tIntersectInfo& info);
     void setBoundBox(const tBoundBox& boundbox);
     void setRadius(float radius);
