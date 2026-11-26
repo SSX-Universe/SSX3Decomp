@@ -109,6 +109,13 @@ INCLUDE_ASM("be/beintmission", isMissionAvailable__C19cBEMissionInterfaceUi);
 INCLUDE_ASM("be/beintmission", isMissionShowIcon__C19cBEMissionInterfaceUi);
 
 INCLUDE_ASM("be/beintmission", getLocationID__C19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+int cBEMissionInterface::getLocationID(unsigned int missionID) const
+{
+    int idx = getMissionIdx(missionID);
+    return cBELibrary::missionInfo[idx].iLocationID;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", func_00153F68);
 
