@@ -295,6 +295,13 @@ INCLUDE_ASM("ai/ridermetrix", calcTrickLevel__C12cRiderMetrixi);
 INCLUDE_ASM("ai/ridermetrix", evReset__12cRiderMetrixb);
 
 INCLUDE_ASM("ai/ridermetrix", evFinishRace__12cRiderMetrix);
+#ifdef SKIP_ASM
+float cRiderMetrix::evFinishRace()
+{
+    earnComboChain();
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evFrag__12cRiderMetrix);
 
