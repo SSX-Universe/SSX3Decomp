@@ -55,6 +55,7 @@ struct tModifierBlock {
     void remTexFlipModifier();
     void remPhysicsModifier();
     void fadeEffectModifier();
+    void transferEffectModifier(cEffectLink& effect);
     void remEffectModifier();
 
     /* 0x00 */ cTransformModifier* RootTransform;

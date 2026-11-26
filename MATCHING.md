@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,267 | 15.02% |
+| Matching | 2,271 | 15.05% |
 | Partial | 46 | 0.30% |
-| Not started | 12,779 | 84.67% |
+| Not started | 12,775 | 84.65% |
 | **Total** | **15,092** | |
 
-Code matched: 154,280 of 3,321,884 bytes (4.64%).
+Code matched: 154,624 of 3,321,884 bytes (4.65%).
 
 ## Per-file summary
 
@@ -36,8 +36,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintmission` | 34 | 0 | 18 | 52 |
 | `main/gamerender` | 33 | 0 | 61 | 94 |
 | `ai/rider` | 31 | 1 | 82 | 114 |
+| `object/movenode` | 28 | 0 | 33 | 61 |
 | `replay/replay` | 24 | 2 | 29 | 55 |
-| `object/movenode` | 25 | 0 | 36 | 61 |
 | `be/beintplayer` | 22 | 2 | 32 | 56 |
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
@@ -68,8 +68,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uidef` | 12 | 1 | 2 | 15 |
 | `fe/ovstatepause` | 12 | 0 | 16 | 28 |
 | `main/loadscreens` | 12 | 0 | 25 | 37 |
+| `object/instancenode` | 12 | 0 | 25 | 37 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
-| `object/instancenode` | 11 | 0 | 26 | 37 |
 | `object/particlenode` | 11 | 0 | 14 | 25 |
 | `util/objectinterface` | 11 | 0 | 11 | 22 |
 | `world/world` | 11 | 0 | 8 | 19 |
@@ -7025,12 +7025,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/instancenode`
 
-11 matching, 0 partial, 26 not started (37 total)
+12 matching, 0 partial, 25 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cInstanceNode::setActiveNode(tInstanceRecord *)` | Matching | 100.00% | 8 |
 | `cInstanceNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 72 |
+| `cDeadFadeNode::update` | Matching | 100.00% | 88 |
 | `cInstanceMan::~cInstanceMan(void)` | Matching | 100.00% | 80 |
 | `cInstanceMan::freeInstance(tInstanceRecord *)` | Matching | 100.00% | 16 |
 | `cInstanceMan::copyInstance(tInstanceRecord *, tInstanceRecord *)` | Matching | 95.00% | 80 |
@@ -7082,15 +7083,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/movenode`
 
-25 matching, 0 partial, 36 not started (61 total)
+28 matching, 0 partial, 33 not started (61 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMoveNode::shouldRebound` | Matching | 100.00% | 72 |
 | `cMoveNode::preUpdateModifierBlock` | Matching | 100.00% | 80 |
 | `cMoveNode::postUpdateModifierBlock` | Matching | 100.00% | 40 |
+| `cMoveNode::transferEffectModifier(cMoveNode *)` | Matching | 100.00% | 88 |
 | `cMoveNode::getBoundBox(void) const` | Matching | 100.00% | 40 |
 | `cMoveNode::hasIntersect(void) const` | Matching | 100.00% | 72 |
+| `cMoveNode::intersect(cWorldIntersectType &, tIntersectInfo *, int, int)` | Matching | 100.00% | 72 |
 | `cMoveNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 100.00% | 40 |
 | `cMoveNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 100.00% | 40 |
 | `cMoveNode::signal(int, float)` | Matching | 100.00% | 40 |
@@ -7101,6 +7104,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMoveNode::addHalo(tAddHaloData const &)` | Matching | 99.58% | 96 |
 | `cMoveNode::cMoveNode(int, tObjNodeType, tInstanceRecord *)` | Matching | 99.55% | 88 |
 | `cMoveNode::addTransformModifier(cTransformModifier *)` | Matching | 97.50% | 160 |
+| `cMoveNode::setupOverlapSystem` | Matching | 95.83% | 96 |
 | `cMoveNode::addUVScrollModifier(cUVScrollModifier *)` | Matching | 95.45% | 88 |
 | `cMoveNode::addTexFlipModifier(cTexFlipModifier *)` | Matching | 95.45% | 88 |
 | `cMoveNode::addPhysicsModifier(cPhysicsModifier *)` | Matching | 95.45% | 88 |

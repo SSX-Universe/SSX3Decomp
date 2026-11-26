@@ -87,6 +87,18 @@ INCLUDE_ASM("object/instancenode", func_00350B98);
 INCLUDE_ASM("object/instancenode", func_00350BE0);
 
 INCLUDE_ASM("object/instancenode", update__13cDeadFadeNode);
+#ifdef SKIP_ASM
+// Drifts while fading; once faded out, the instance is made dead.
+void cDeadFadeNode::update()
+{
+    Dist += DistRate;
+    if (0.0f < Fade) {
+        Fade -= FadeRate;
+    } else {
+        cObjectInterface::makeDead(Instance, &Data);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", loseFocus__13cDeadFadeNode);
 #ifdef SKIP_ASM

@@ -8,6 +8,17 @@
 #include "bx/memman.h"
 #include "bx/appman.h"
 
+#ifdef SKIP_ASM
+// Inline in the PSP build (defined here because movenode.h only forward-declares tModifierBlock).
+inline cTransformModifier* cMoveNode::getTransformModifier() const
+{
+    if (ModifierBlock) {
+        return ModifierBlock->getTransformModifier();
+    }
+    return 0;
+}
+#endif
+
 INCLUDE_ASM("object/movenode", __9cMoveNodei12tObjNodeTypeP15tInstanceRecord);
 #ifdef SKIP_ASM
 cMoveNode::cMoveNode(const int id, tObjNodeType type, tInstanceRecord* instance)
@@ -243,6 +254,18 @@ void cMoveNode::addHalo(const tAddHaloData& data)
 INCLUDE_ASM("object/movenode", transferFromOld__9cMoveNodeP13cInstanceNode);
 
 INCLUDE_ASM("object/movenode", transferEffectModifier__9cMoveNodeP9cMoveNode);
+#ifdef SKIP_ASM
+// Moves the other node's effect modifiers to this node.
+void cMoveNode::transferEffectModifier(cMoveNode* node)
+{
+    if (node->ModifierBlock) {
+        if (!ModifierBlock) {
+            addModifierBlock();
+        }
+        ModifierBlock->transferEffectModifier(node->ModifierBlock->Effect);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/movenode", func_00356078);
 
@@ -257,6 +280,19 @@ INCLUDE_ASM("object/movenode", render__9cMoveNode);
 INCLUDE_ASM("object/movenode", renderModel__9cMoveNodePC8t4Matrixi);
 
 INCLUDE_ASM("object/movenode", setupOverlapSystem__9cMoveNode);
+#ifdef SKIP_ASM
+// Gives the modifier block the instance's bound box and radius, if it has a transform modifier.
+void cMoveNode::setupOverlapSystem()
+{
+    if (getTransformModifier()) {
+        tBoundBox box;
+        float radius;
+        getBoundBoxInfo(box, radius);
+        ModifierBlock->setBoundBox(box);
+        ModifierBlock->setRadius(radius);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/movenode", restoreOverlapSystem__9cMoveNode);
 
@@ -299,6 +335,18 @@ bool cMoveNode::hasIntersect() const
 #endif
 
 INCLUDE_ASM("object/movenode", intersect__9cMoveNodeR19cWorldIntersectTypeP14tIntersectInfoii);
+#ifdef SKIP_ASM
+int cMoveNode::intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags)
+{
+    if (ModifierBlock) {
+        cTransformModifier* transform = ModifierBlock->getTransformModifier();
+        if (transform) {
+            return transform->intersect(type, info, mesh, flags);
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", applyForce__9cMoveNodeRC14tIntersectInfoRC8t4Vector);
 #ifdef SKIP_ASM

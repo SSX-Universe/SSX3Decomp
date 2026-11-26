@@ -32,6 +32,8 @@ class cTexFlipModifier;
 class cPhysicsModifier;
 class cEffectModifier;
 class cTransformModifier;
+class cWorldIntersectType;
+class tIntersectInfo;
 class cRailModifier;
 struct tAddUVScrollData;
 struct tAddTexFlipData;
@@ -54,6 +56,9 @@ public:
     void addModifierBlock();
     void preUpdateModifierBlock();
     bool hasIntersect() const;
+    cTransformModifier* getTransformModifier() const;
+    int intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags);
+    void transferEffectModifier(cMoveNode* node);
     bool shouldRebound();
     void postUpdateModifierBlock();
     void updateIntersectInfo(tIntersectInfo& info);
