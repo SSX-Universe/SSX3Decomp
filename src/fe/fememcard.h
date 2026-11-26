@@ -13,6 +13,7 @@ class cFEMemCard : public cUIState {
 public:
     virtual ~cFEMemCard();
     virtual void onDestroyScreen();
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 
     void updateSkip();
     bool onLoseTransition();
