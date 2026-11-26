@@ -37,6 +37,7 @@ class cSSXAudio {
 public:
     void SetAudioUpdateState(eUpdateState state);
     void CountdownStart();
+    void func_0028E888(); // see docs/unnamed_symbols.md
     // A level from 0 to 100 as a fraction. A negative value gives the current (or target) level of the control.
     float MixIntToFloat(int control, int value);
     // Sets the target level of a control; with step set, the level moves there over time seconds.

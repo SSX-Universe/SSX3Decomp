@@ -1,4 +1,6 @@
 #include "common.h"
+#include "sound/ssxaudio.h"
+#include "sound/audiointerface.h"
 #include "ui/uistate.h"
 #include "bx/hashname.h"
 #include "ui/uiengine.h"
@@ -1159,6 +1161,17 @@ int cSSXScriptEngine::IsBankLoading(int bankNum)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", ClearNISPlayListState__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::ClearNISPlayListState()
+{
+    if (mPlayingNISList != keNISList_Num) {
+        mPlayingNISList = keNISList_Num;
+        mNumFramesNoSkip = 0;
+        cAudioInterface::bxAudio()->func_0028E888();
+        cRenderStateMan::setInNIS(false);
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", __12cScriptObjGS);
 #ifdef SKIP_ASM
