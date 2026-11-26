@@ -16,6 +16,9 @@ extern "C" {
 // Returns the buffer, or 0 if the file couldn't be read.
 char* FILE_loadsize(const char* name, int* size, int memFlags);
 
+// Loads a whole packed file into a newly allocated buffer and returns it.
+char* FILE_loadpack(const char* name, int memFlags);
+
 // Fills in *info for a file without going through the async queue. Returns 1 when the file was found.
 int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, tFileInfo* info);
 

@@ -43,6 +43,7 @@ public:
     tPathStartpoint* getStartpoint(tPathStartType type, int arg) const;
     bool isStartpoint(tPathStartType type, int arg) const;
     void purgePaths();
+    void loadPaths(const char* fileName);
     tPathStartpoint* getStartpointByIndex(int index);
     bool loadInjectedPaths(char* data);
     void resolvePaths();
