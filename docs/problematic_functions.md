@@ -334,3 +334,11 @@ registers differ.
 - **Tried (9, task 5948):** forms of the inline cListNode constructor (assignment order, chained
   assignment, initializer list, setNext/setPrev, setting the fields in the cList constructor). Rechecked
   with the current main's inline cListNode constructor: still 86.91%.
+
+## fe/ovstates: onWidgetMenu__15cOVState_REPLAYP7cUIMenuUiUi (88.5%)
+
+Returns 0x101 (cUIState::onWidgetMenu's value, inlined) for events 2-5 while the popup menu is up, else 0.
+Retail builds the result straight in v0 (`movn v0, zero, v1`); this build keeps it in a0 and copies it to v0
+at the end. Tried: a switch on cases 2-5 (compare tree), `event >= 2 && event <= 5` and `event - 2 > 3`
+forms as ternaries, early returns, if/else, and with or without a `result` local (best: a local initialised
+to 0 and assigned the ternary).
