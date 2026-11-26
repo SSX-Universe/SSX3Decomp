@@ -198,6 +198,14 @@ INCLUDE_ASM("visualfx/renderstateman", writeToReplayFrame__15cRenderStateManP15c
 INCLUDE_ASM("visualfx/renderstateman", cRenderStateMan_readFromReplayFrame);
 
 INCLUDE_ASM("visualfx/renderstateman", setInNIS__15cRenderStateManb);
+#ifdef SKIP_ASM
+// The plants only sway during an in-game sequence.
+void cRenderStateMan::setInNIS(bool inNIS)
+{
+    m_inNIS = inNIS;
+    cPlants::Enable() = inNIS != 0;
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", setCustomIrradiance__15cRenderStateManPCc);
 
