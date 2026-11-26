@@ -20,6 +20,7 @@ public:
     int countOwnedRewards(int count, const char* pOwnedBits) const;
     int getNumOwnedCheatChars(int profile, int character) const;
     void clearUserAwards() const;
+    void func_001597B0(int aiIndex, int cash); // see docs/unnamed_symbols.md
 };
 
 #endif /* BE_BEINTREWARD_H */

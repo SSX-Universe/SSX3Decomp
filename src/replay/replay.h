@@ -108,6 +108,7 @@ public:
     void purge();
     void setReplayPadNum(int padNum);
     bool isRecording() const { return State == kGameRecording; }
+    bool isPlayback() const { return State != kGameRecording && State < kPreRace; }
     bool isPauseAI() const;
     int maxHighlights(bool allPlayers) const;
     void writeCheckSumStart();

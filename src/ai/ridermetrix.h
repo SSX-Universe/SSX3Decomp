@@ -87,8 +87,10 @@ enum eTrickNameHandplant {
 
 // Why cash was earned.
 enum eRiderMetrixCashSource {
+    kCashSource_TrickPoints = 0,
     kCashSource_Points = 1,
     kCashSource_Combo = 2,
+    kCashSource_Collectible = 3,
     kCashSource_Mission = 4,
 };
 
