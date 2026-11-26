@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "replay/frame.h"
+#include "ai/ridermetrix.h"
 
 enum tReplayState {
     kGameRecording = 0,
@@ -26,7 +27,6 @@ enum tReplayState {
 // Records and plays back races. Only the members used by decompiled code are declared.
 class cReplayFrame;
 class cReplayFramePtr;
-struct tRiderStats;
 class cReplayCache;
 
 // One player's replay highlight. Size 0xB4 on PS2. Only what decompiled code uses is declared.
@@ -140,7 +140,7 @@ public:
     /* 0x3CC */ int EndRecordTick;
     /* 0x3D0 */ cReplayFrame* SaveFrame;
     /* 0x3D4 */ cReplayFrame* InstantReplayFrame;
-    /* 0x3D8 */ char InstantReplayStats[0xAC]; // tRiderStats
+    /* 0x3D8 */ tRiderStats InstantReplayStats;
     /* 0x484 */ int PlaybackTick;
     /* 0x488 */ char Unknown488[4]; // PlaybackFrame
     /* 0x48C */ cReplayCache* InputCache[2]; // PSP 0x58C, which has 4
