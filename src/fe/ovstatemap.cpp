@@ -56,6 +56,16 @@ INCLUDE_ASM("fe/ovstatemap", func_00201868);
 INCLUDE_ASM("fe/ovstatemap", onWidgetEvent__15cUITemplate_MAPP8cUIThingUi);
 
 INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__15cUITemplate_MAPP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// 0x101 is cUIState::onWidgetMenu's result.
+int cUITemplate_MAP::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+{
+    if (event == 6 || event == 9 || event == 8) {
+        return 0;
+    }
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onInputBegin__15cUITemplate_MAPP8cUIInput);
 #ifdef SKIP_ASM
