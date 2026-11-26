@@ -97,6 +97,7 @@ public:
     void reset();
     void frameSync();
     void setReplayState(tReplayState state);
+    void unpauseReplay() { setReplayState(SaveState); }
     void stopReplay();
     void endReplay();
     void startAutoReplay();

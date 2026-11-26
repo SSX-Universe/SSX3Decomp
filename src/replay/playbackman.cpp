@@ -1,4 +1,6 @@
 #include "common.h"
+#include "camera/camera.h"
+#include "ai/ai.h"
 #include "replay/playbackman.h"
 #include "main/game.h"
 #include "replay/replay.h"
@@ -79,6 +81,22 @@ void cPlaybackMan::restoreFrame()
 INCLUDE_ASM("replay/playbackman", startPreview__12cPlaybackMan);
 
 INCLUDE_ASM("replay/playbackman", stopPreview__12cPlaybackMan);
+#ifdef SKIP_ASM
+// Ends a mission preview: the mission riders come back, the replay and saved frame are restored, and the
+// first view follows the first rider again.
+void cPlaybackMan::stopPreview()
+{
+    if (State == 1) {
+        AI->purgeMissionRiders();
+        AI->reinitMissionRiders();
+        Game->getReplay()->unpauseReplay();
+        restoreFrame();
+        State = 0;
+        cRider* rider = AI->getRider(0);
+        Game->getGameView(0)->switchChaseControllerTargetRider(rider);
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", func_0026CD98);
 

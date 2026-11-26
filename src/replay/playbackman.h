@@ -34,6 +34,8 @@ struct tPlaybackFrame {
     /* 0x1C214 */ unsigned int AISeed[6];
 };
 
+class cAI;
+
 class cPlaybackMan {
 public:
     ~cPlaybackMan();
@@ -53,7 +55,8 @@ public:
     /* 0x14 */ cReplayFrame SaveFramePtr; // the replay state to go back to after a playback
     /* 0x4C */ char Unknown4C[0x10];
     /* 0x5C */ cGame* Game;
-    /* 0x60 */ char Unknown60[0x8];
+    /* 0x60 */ cAI* AI; // PSP 0x88
+    /* 0x64 */ char Unknown64[0x4];
     /* 0x68 */ cInputPad* InputPad; // PSP 0x90
     /* 0x6C */ cInput* Input; // PSP 0x94
     /* 0x70 */ int State;

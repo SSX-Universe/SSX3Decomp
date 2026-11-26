@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,303 | 15.26% |
+| Matching | 2,304 | 15.27% |
 | Partial | 47 | 0.31% |
-| Not started | 12,742 | 84.43% |
+| Not started | 12,741 | 84.42% |
 | **Total** | **15,092** | |
 
-Code matched: 158,168 of 3,321,884 bytes (4.76%).
+Code matched: 158,288 of 3,321,884 bytes (4.77%).
 
 ## Per-file summary
 
@@ -93,6 +93,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uithing` | 8 | 1 | 9 | 18 |
 | `camera/race/racecontroller` | 8 | 0 | 9 | 17 |
 | `render/font` | 8 | 0 | 13 | 21 |
+| `replay/playbackman` | 8 | 0 | 12 | 20 |
 | `replay/replaysaveload` | 8 | 0 | 7 | 15 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobjcammgr` | 8 | 0 | 9 | 17 |
@@ -103,7 +104,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstates` | 6 | 1 | 30 | 37 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
 | `object/effectmodifier` | 7 | 0 | 10 | 17 |
-| `replay/playbackman` | 7 | 0 | 13 | 20 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `visualfx/transitionman` | 7 | 0 | 8 | 15 |
 | `be/beintecon` | 3 | 3 | 10 | 16 |
@@ -7547,7 +7547,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/playbackman`
 
-7 matching, 0 partial, 13 not started (20 total)
+8 matching, 0 partial, 12 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7556,6 +7556,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPlaybackMan::reset` | Matching | 100.00% | 8 |
 | `cPlaybackMan::stopPerform` | Matching | 100.00% | 40 |
 | `cPlaybackMan::stop` | Matching | 100.00% | 88 |
+| `cPlaybackMan::stopPreview` | Matching | 96.67% | 120 |
 | `cPlaybackMan::saveFrame` | Matching | 95.83% | 96 |
 | `cPlaybackMan::restoreFrame` | Matching | 91.67% | 48 |
 
