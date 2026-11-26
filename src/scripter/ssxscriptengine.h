@@ -81,6 +81,7 @@ class cBXScriptEngine : public cScriptDatabaseObject, public cInSeqComm {
 public:
     virtual ~cBXScriptEngine();
     void PurgeBXEngine();
+    void ResetInstVars();
     // The one engine (small data).
     static cBXScriptEngine* mpInstance;
     virtual void Update();
