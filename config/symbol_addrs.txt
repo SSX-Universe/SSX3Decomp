@@ -983,6 +983,7 @@ init__7cRandom = 0x00317930; //type:func
 
 getWScriptScript__6cWorldRC11tResourceID = 0x003A6D18; //type:func
 unload__18cWScriptCacheEntry = 0x003ACC90; //type:func
+getWScriptHeaderId__C18cWScriptCacheEntryPC15tInstanceRecordi = 0x003AD120; //type:func
 
 updateThing__12cUIAnimationP8cUIThingUcUs = 0x003975E0; //type:func
 updateFrame__12cUIAnimationUc = 0x003974B0; //type:func

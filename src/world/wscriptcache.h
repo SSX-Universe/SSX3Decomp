@@ -2,6 +2,8 @@
 #define WORLD_WSCRIPTCACHE_H
 
 #include "common.h"
+#include "object/instancenode.h"
+#include "wscript/wscriptman.h"
 
 class cWorld;
 struct tWScriptHeader;
@@ -13,6 +15,7 @@ public:
     cWScriptCacheEntry();
     const char* getWScriptScript(unsigned int index) const;
     int getNumProcessScripts() const;
+    tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const;
     const tWScriptProcessData* getProcessScripts() const;
     void unload();
     const tWScriptHeader* getScriptHeader() const { return mpScriptHeader; }
@@ -28,6 +31,10 @@ class cWScriptCache {
 public:
     void unload(unsigned int section) { mpCache[section].unload(); }
     const tWScriptHeader* getScriptBase(unsigned int section) const;
+    tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const
+    {
+        return mpCache[instance->m_RID.m_Section].getWScriptHeaderId(instance, index);
+    }
 
     /* 0x0 */ cWorld* mpWorld;
     /* 0x4 */ cWScriptCacheEntry* mpCache;
