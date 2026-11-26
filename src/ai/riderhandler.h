@@ -52,6 +52,7 @@ public:
     void gainControlState(eControlState state);
     void stepMotion();
     void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 
     /* 0x000 */ char Unknown000[0x18];
     /* 0x018 */ cRider* Rider;
