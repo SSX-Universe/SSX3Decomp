@@ -3559,6 +3559,7 @@ __15cAnimObjectNodei12tObjNodeTypeP15tInstanceRecordPC19tMakeAnimObjectData = 0x
 __13cDebounceNodeiP15tInstanceRecordPC17tMakeDebounceDataP13cInstanceNode = 0x00342C08; //type:func
 cDebounceNode_cDebounceNode = 0x00342D10; //type:func
 calcLength__7cSpline = 0x003454E8; //type:func
+writeToReplayFrame__7cSplineP14cBxReplayFrame = 0x00345538; //type:func
 readFromReplayFrame__7cSplineP14cBxReplayFrame = 0x00345570; //type:func
 add__11cEffectLinkP11cEffectLink = 0x00345700; //type:func
 append__11cEffectLinkP11cEffectLink = 0x00345720; //type:func

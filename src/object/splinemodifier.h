@@ -3,8 +3,26 @@
 
 #include "common.h"
 #include "object/transformmodifier.h"
+#include "object/spline3d.h"
 
 struct tInstanceRecord;
+class cBxReplayFrame;
+
+// The part of a spline modifier saved in replays (PSP layout; PS2 bools are 4 bytes). Size 0x50.
+struct cSplineModifierState {
+    /* 0x00 */ tBoundBox BoundBox;
+    /* 0x20 */ int SequenceType;
+    /* 0x24 */ int OrientType;
+    /* 0x28 */ float HeadTweak;
+    /* 0x2C */ float OffsetDistance;
+    /* 0x30 */ float Force;
+    /* 0x34 */ float ForceTime;
+    /* 0x38 */ float Velocity;
+    /* 0x3C */ float Radius;
+    /* 0x40 */ bool Complete;
+    /* 0x44 */ bool Start;
+    /* 0x48 */ bool RootTransformDirty;
+};
 
 // The PSP build derives cMultiSplineModifier from cTransformModifier (0x0) and cMultiSplineModifierState
 // (0x10, which holds FocusCount); only the first base is declared. Only the members used by decompiled code
@@ -38,9 +56,12 @@ class cSplineModifier : public cTransformModifier {
 public:
     virtual ~cSplineModifier();
     void setSpeed(float speed);
+    void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x04 */ char Unknown04[0x44];
-    /* 0x48 */ float Speed;
+    /* 0x04 */ char Unknown04[0xC];
+    /* 0x10 */ cSplineModifierState State;
+    /* 0x60 */ char Unknown60[0x78]; // Transform, Pos, Dir, DDir, X2, Y2
+    /* 0xD8 */ cSpline Spline;
 };
 
 #endif /* OBJECT_SPLINEMODIFIER_H */

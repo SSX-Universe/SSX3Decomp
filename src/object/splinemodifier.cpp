@@ -1,6 +1,7 @@
 #include "common.h"
 #include "object/splinemodifier.h"
 #include "object/movenode.h"
+#include "replay/frameptr.h"
 #include "util/objectinterface.h"
 
 INCLUDE_ASM("object/splinemodifier", func_00359460);
@@ -12,7 +13,7 @@ INCLUDE_ASM("object/splinemodifier", setSpeed__15cSplineModifierf);
 // The speed is given in km/h and kept in cm/s.
 void cSplineModifier::setSpeed(float speed)
 {
-    Speed = speed * (1000.0f / 36.0f);
+    State.Velocity = speed * (1000.0f / 36.0f);
 }
 #endif
 
@@ -25,6 +26,13 @@ INCLUDE_ASM("object/splinemodifier", updateIntersectInfo__15cSplineModifierR14tI
 INCLUDE_ASM("object/splinemodifier", signal__15cSplineModifierif);
 
 INCLUDE_ASM("object/splinemodifier", writeToReplayFrame__15cSplineModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cSplineModifier::writeToReplayFrame(cBxReplayFrame* data)
+{
+    data->write((const char*)&State, sizeof(State));
+    Spline.writeToReplayFrame(data);
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", __20cMultiSplineModifierRC19tAddMultiSplineDataP15tInstanceRecord);
 
