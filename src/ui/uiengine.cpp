@@ -54,6 +54,16 @@ INCLUDE_ASM("ui/uiengine", getFontByHashName__16cUIFontInterfaceUi);
 INCLUDE_ASM("ui/uiengine", purgeFonts__16cUIFontInterface);
 
 INCLUDE_ASM("ui/uiengine", addFontEntry__16cUIFontInterfaceiPcUi);
+#ifdef SKIP_ASM
+void cUIFontInterface::addFontEntry(int index, char* pFileName, unsigned int hashName)
+{
+    if (mFontCount < 4) {
+        mFontEntry[index].setFileName(pFileName);
+        mFontEntry[index].setHashName(hashName);
+        mFontCount++;
+    }
+}
+#endif
 
 INCLUDE_RODATA("ui/uiengine", D_00493D80);
 
