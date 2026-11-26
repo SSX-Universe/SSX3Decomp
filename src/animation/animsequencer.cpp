@@ -122,6 +122,22 @@ void cAnimSequencer::init()
 INCLUDE_ASM("animation/animsequencer", newSequence__14cAnimSequenceri);
 
 INCLUDE_ASM("animation/animsequencer", appendSequence__14cAnimSequencerP13cAnimSequence);
+#ifdef SKIP_ASM
+void cAnimSequencer::appendSequence(cAnimSequence* sequence)
+{
+    if (PlayList) {
+        cAnimSequence* last = PlayList;
+        while (last->Next) {
+            last = last->Next;
+        }
+        last->Next = sequence;
+    } else {
+        PlayList = sequence;
+    }
+    sequence->Next = 0;
+    NumPlaying++;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", func_003143C8);
 

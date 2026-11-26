@@ -59,6 +59,7 @@ public:
     void init();
     void expire(cAnimSequence* sequence);
     void expireAll();
+    void appendSequence(cAnimSequence* sequence);
     cAnimSequence* getSequence(int index);
     void fadeOutAndExpireAll(float time);
     void removeAllEndTriggers(int trigger);
