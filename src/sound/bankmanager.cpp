@@ -37,6 +37,22 @@ void cBankInstance::SharedUnload()
 INCLUDE_ASM("sound/bankmanager", SyncLoad__13cBankInstancePci);
 
 INCLUDE_ASM("sound/bankmanager", Unload__13cBankInstance);
+#ifdef SKIP_ASM
+// Removes a loaded bank and frees its main memory if the bank owns it there.
+void cBankInstance::Unload()
+{
+    if (mBankStatus == 1) {
+        mBankStatus = 0;
+        SNDbankremove(mBankHandle);
+        mBankHandle = -1;
+        if (mAllocLocation == 0) {
+            MEM_free(mpMainMemData);
+            mpMainMemData = 0;
+            mMainMemDataSize = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", AllocMem__13cBankInstanceiii);
 
