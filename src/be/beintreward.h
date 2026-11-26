@@ -10,6 +10,8 @@ class cBERewardInterface : public cBEInterface {
 public:
     static cBERewardDB* getDB();
     int getNumOwnedPosters(int profile, int character) const;
+    bool isPeakCompleted(int profile, int character, int peak) const;
+    bool isMountainCompleted(int profile, int character) const;
     int getNumOwnedTradingCards(int profile, int character) const;
     int getNumOwnedConceptArts(int profile, int character) const;
     int getNumOwnedToys(int profile, int character) const;

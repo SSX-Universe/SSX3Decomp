@@ -93,6 +93,18 @@ int cBERewardInterface::getNumOwnedCheatChars(int profile, int character) const
 INCLUDE_ASM("be/beintreward", isMountainConquered__C18cBERewardInterfaceii);
 
 INCLUDE_ASM("be/beintreward", isMountainCompleted__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+// A mountain is completed when all three of its peaks are.
+bool cBERewardInterface::isMountainCompleted(int profile, int character) const
+{
+    for (int peak = 0; peak < 3; peak++) {
+        if (!isPeakCompleted(profile, character, peak)) {
+            return false;
+        }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", isPeakConquered__C18cBERewardInterfaceiii);
 

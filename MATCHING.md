@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,297 | 15.22% |
+| Matching | 2,298 | 15.23% |
 | Partial | 47 | 0.31% |
-| Not started | 12,748 | 84.47% |
+| Not started | 12,747 | 84.46% |
 | **Total** | **15,092** | |
 
-Code matched: 157,448 of 3,321,884 bytes (4.74%).
+Code matched: 157,576 of 3,321,884 bytes (4.74%).
 
 ## Per-file summary
 
@@ -84,13 +84,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frameptr` | 10 | 0 | 5 | 15 |
 | `world/chunkresolve` | 10 | 0 | 15 | 25 |
 | `ai/computer` | 9 | 0 | 66 | 75 |
+| `be/beintreward` | 9 | 0 | 23 | 32 |
 | `be/beintscore` | 9 | 0 | 12 | 21 |
 | `bx/bxstring` | 9 | 0 | 39 | 48 |
 | `fe/ovstatemap` | 9 | 0 | 50 | 59 |
 | `sound/bankmonitor` | 9 | 0 | 19 | 28 |
 | `ui/uitext` | 9 | 0 | 6 | 15 |
 | `ui/uithing` | 8 | 1 | 9 | 18 |
-| `be/beintreward` | 8 | 0 | 24 | 32 |
 | `camera/race/racecontroller` | 8 | 0 | 9 | 17 |
 | `render/font` | 8 | 0 | 13 | 21 |
 | `replay/replaysaveload` | 8 | 0 | 7 | 15 |
@@ -5619,12 +5619,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintreward`
 
-8 matching, 0 partial, 24 not started (32 total)
+9 matching, 0 partial, 23 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBERewardInterface::countOwnedRewards(int, char const *) const` | Matching | 100.00% | 96 |
 | `cBERewardInterface::getNumOwnedCheatChars(int, int) const` | Matching | 100.00% | 64 |
+| `cBERewardInterface::isMountainCompleted(int, int) const` | Matching | 96.88% | 128 |
 | `cBERewardInterface::getNumOwnedPosters(int, int) const` | Matching | 95.83% | 96 |
 | `cBERewardInterface::getNumOwnedTradingCards(int, int) const` | Matching | 95.83% | 96 |
 | `cBERewardInterface::getNumOwnedConceptArts(int, int) const` | Matching | 95.83% | 96 |
