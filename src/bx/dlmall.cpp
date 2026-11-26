@@ -38,6 +38,22 @@ INCLUDE_ASM("bx/dlmall", func_0031FB00);
 INCLUDE_ASM("bx/dlmall", func_0031FB68);
 
 INCLUDE_ASM("bx/dlmall", dlmalloc_usable_size__14cDynamicMemManPv);
+#ifdef SKIP_ASM
+unsigned int cDynamicMemMan::dlmalloc_usable_size(void* ptr)
+{
+    if (ptr != 0) {
+        unsigned int size = static_cast<unsigned int*>(ptr)[-1]; // the chunk header is just before the memory
+        char* chunk = static_cast<char*>(ptr) - sizeof(malloc_chunk);
+        if (size & IS_MMAPPED) {
+            return (size & ~(PREV_INUSE | IS_MMAPPED)) - 8;
+        }
+        if (reinterpret_cast<malloc_chunk*>(chunk + (size & ~PREV_INUSE))->size & PREV_INUSE) {
+            return (size & ~(PREV_INUSE | IS_MMAPPED)) - 4;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", dlmallinfo__14cDynamicMemMan);
 
