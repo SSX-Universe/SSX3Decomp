@@ -39,6 +39,19 @@ INCLUDE_ASM("fe/festatebigradio", func_00196B90);
 INCLUDE_ASM("fe/festatebigradio", onCreateScreen__19cFEStateRequestLine);
 
 INCLUDE_ASM("fe/festatebigradio", onDestroyScreen__19cFEStateRequestLine);
+#ifdef SKIP_ASM
+// In game, sends the HUD event 4, like cFEStateAudioOptions::onDestroyScreen.
+void cFEStateRequestLine::onDestroyScreen()
+{
+    if (SSXApp->Game != 0) {
+        cUIState* hud = getEngine()->mStateStack.findState(GetHashValue32("hud"));
+        if (hud != 0) {
+            hud->handleEvent(4, 0);
+        }
+    }
+    cUIState::onDestroyScreen();
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", onGainFocus__19cFEStateRequestLineP8cUIState);
 #ifdef SKIP_ASM

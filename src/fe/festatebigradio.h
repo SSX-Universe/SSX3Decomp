@@ -18,6 +18,7 @@ public:
 class cFEStateRequestLine : public cFEState {
 public:
     virtual ~cFEStateRequestLine();
+    virtual void onDestroyScreen();
     void onGainFocus(cUIState* state);
     void updatePlayList();
     void updateCurrentlyPlaying();
