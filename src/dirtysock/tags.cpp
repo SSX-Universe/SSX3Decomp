@@ -120,7 +120,26 @@ int TagFieldGetFlags(const char* data, int defval)
 
 //56.50%
 //https://decomp.me/scratch/98Kir
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldGetAddr);
+INCLUDE_ASM("dirtysock/tags", TagFieldGetAddr);
+#ifdef SKIP_ASM
+int TagFieldGetAddr(const char* data, int defval)
+{
+    unsigned int addr = 0;
+    if (data == 0) {
+        return defval;
+    }
+    for (;; data++) {
+        if (*data >= '0' && *data <= '9') {
+            addr = (addr & 0xFFFFFF00) | ((addr & 0xFF) * 10 + (*data & 15));
+        } else if (*data == '.') {
+            addr <<= 8;
+        } else {
+            break;
+        }
+    }
+    return addr;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldGetFourCC);
 
