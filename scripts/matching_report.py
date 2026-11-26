@@ -388,6 +388,10 @@ def main():
     check_totals(final)
     write_markdown(final, snapshot_date)
     write_graphic(final, snapshot_date)
+    # For the task server (local, not committed): partial functions stay open for improvement, and only a
+    # function that MATCHES closes its task.
+    (ROOT / "tools" / "decomp_server" / "partial_symbols.txt").write_text(
+        "".join(f"{r[0]} {r[1]}\n" for r in final if r[4] == "Partial"))
 
 
 if __name__ == "__main__":

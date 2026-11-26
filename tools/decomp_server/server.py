@@ -159,10 +159,44 @@ def init_queue():
             conn.execute("UPDATE tasks SET unit=?, address=?, instructions=?, named=?, priority=? WHERE id=?",
                          (unit, address, count, named, priority, row["id"]))
             updated += 1
-    # Functions that now have C++ (merged, or done by hand) are finished.
-    for row in conn.execute("SELECT id, symbol, state FROM tasks WHERE state IN ('open','claimed','stuck')").fetchall():
-        if row["symbol"] not in present:
+    # Functions that now have C++ (merged, or done by hand) are finished, unless they are still partial
+    # (scripts/matching_report.py writes partial_symbols.txt): those stay open, and done ones are reopened,
+    # so an improved version can be claimed and submitted.
+    partials, partial_addr = set(), {}
+    ppath = os.path.join(os.path.dirname(os.path.abspath(__file__)), "partial_symbols.txt")
+    insn = re.compile(r"\s*/\* [0-9A-F]+ ([0-9A-F]+) [0-9A-F]{8} \*/")
+    if os.path.exists(ppath):
+        for line in open(ppath, encoding="utf-8"):
+            parts = line.split()
+            if len(parts) != 2:
+                continue
+            unit, sym = parts
+            partials.add(sym)
+            spath = os.path.join(ROOT, "asm", "nonmatchings", unit, sym + ".s")
+            if os.path.exists(spath):
+                for l2 in open(spath, encoding="utf-8", errors="replace"):
+                    mm = insn.match(l2)
+                    if mm:
+                        partial_addr[mm.group(1)] = (unit, sym)   # tasks renamed since keep their address
+                        break
+    reopened = 0
+    for row in conn.execute("SELECT id, symbol, state, address FROM tasks").fetchall():
+        hit = partial_addr.get((row["address"] or "").upper())
+        if row["symbol"] in partials or hit:
+            if hit and row["symbol"] != hit[1]:
+                other = conn.execute("SELECT id FROM tasks WHERE symbol=?", (hit[1],)).fetchone()
+                if other and other["id"] != row["id"]:
+                    continue        # a task with the current name exists: that one is reopened instead
+                conn.execute("UPDATE tasks SET unit=?, symbol=? WHERE id=?", (hit[0], hit[1], row["id"]))
+            if row["state"] == "done":
+                conn.execute("UPDATE tasks SET state='open' WHERE id=?", (row["id"],))
+                add_note(conn, row["id"], "manager", "partial on main: open for an improved version "
+                         "(see docs/problematic_functions.md)")
+                reopened += 1
+        elif row["state"] in ("open", "claimed", "stuck") and row["symbol"] not in present:
             conn.execute("UPDATE tasks SET state='done' WHERE id=?", (row["id"],))
+    if reopened:
+        print(f"reopened {reopened} task(s) of partial functions")
     conn.commit()
     print(f"queue: {added} added, {updated} refreshed")
     stats(conn)
