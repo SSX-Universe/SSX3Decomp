@@ -218,6 +218,7 @@ public:
     void writeClose();
     void readClose();
     void readSetSize(int size);
+    void writeSetSize(int size);
     void ReadFailed();
     void UpdateLoadProgress();
     void UpdateDeleteDoneWait();
