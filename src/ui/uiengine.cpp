@@ -15,6 +15,19 @@ void UIAsciiToUnicode(unsigned short* dest, const char* src)
 #endif
 
 INCLUDE_ASM("ui/uiengine", __9cUIEngine);
+#ifdef SKIP_ASM
+cUIEngine::cUIEngine()
+    : mpCustomInterface(0), mpData(0), mpFontInterface(0), mpInput(0), mpLocaleInterface(0), mpSound(0)
+{
+    mTextureBank.mpTextureTableHeader = 0;
+    mTextureBank.mpTexturesIDs = 0;
+    mTextureBank.mNumTextureIDs = 0;
+    mTextureBank.mpElements = 0;
+    mTextureBank.mNumElements = 0;
+    mAnimBank.mpEngine = this;
+    mTextureBank.mpEngine = this;
+}
+#endif
 
 INCLUDE_ASM("ui/uiengine", func_00397B70);
 
