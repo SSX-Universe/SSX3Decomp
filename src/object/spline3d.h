@@ -1,1 +1,49 @@
-//Known file in project
+#ifndef OBJECT_SPLINE3D_H
+#define OBJECT_SPLINE3D_H
+
+#include "common.h"
+
+struct tSplineRecord;
+
+// One cubic segment of a spline, as stored in the world data. Size 0x90 in the PSP build. Only the members
+// used by decompiled code are declared.
+class cSplineSegment {
+public:
+    float getLength() const { return mLength; }
+    float getDistance() const { return mDistance; }
+    cSplineSegment* getNextSegment() const { return mpNext; }
+    inline cSplineSegment* getStartSegment() const;
+    inline int getNumSegments() const;
+
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ float mLength;
+    /* 0x10 */ char Unknown10[0x54];
+    /* 0x64 */ cSplineSegment* mpNext;
+    /* 0x68 */ tSplineRecord* mpSpline;
+    /* 0x6C */ char Unknown6C[0x18];
+    /* 0x84 */ float mDistance; // distance along the spline where this segment starts
+};
+
+// A spline in the world data.
+struct tSplineRecord {
+    /* 0x00 */ char Unknown00[0x20];
+    /* 0x20 */ int mNumSegments;
+    /* 0x24 */ cSplineSegment* mpStartSegment;
+};
+
+inline cSplineSegment* cSplineSegment::getStartSegment() const { return mpSpline->mpStartSegment; }
+inline int cSplineSegment::getNumSegments() const { return mpSpline->mNumSegments; }
+
+// A spline placed in the world. Only the members used by decompiled code are declared.
+class cSpline {
+public:
+    cSplineSegment* getStartSegment() { return Seg->getStartSegment(); }
+    int getNumSegments() { return Seg->getNumSegments(); }
+    float calcLength();
+
+    /* 0x00 */ char Unknown00[0x8];
+    /* 0x08 */ cSplineSegment* Seg;
+    /* 0x0C */ float Length;
+};
+
+#endif /* OBJECT_SPLINE3D_H */
