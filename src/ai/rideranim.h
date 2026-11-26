@@ -30,6 +30,7 @@ enum tAIAnimSequencerID {
 // A rider animation. Only the values used by decompiled code are listed. The PS2 values differ from the
 // PSP ones (kAID_AirCycle is 0xDB there).
 enum tAIAnimID {
+    kAID_CruiseFwd = 5, // same value as the PSP build
     kAID_AirCycle = 0x11F,
 };
 
@@ -51,6 +52,7 @@ class cRiderAnim : public cRiderAnimBase {
 public:
     void linkToRider(cRider* rider);
     void onExpireINTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence);
+    void onExpireINTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void updateIntoCycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
                          tGameAnimDataID second);
     void onUpdateASYNC_AIR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
