@@ -65,6 +65,16 @@ INCLUDE_ASM("fe/fememcard", callbackFileCorrupt__10cFEMemCard);
 INCLUDE_ASM("fe/fememcard", callbackSaveFileCorrupt__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", callbackFileNotFound__10cFEMemCard);
+#ifdef SKIP_ASM
+void cFEMemCard::callbackFileNotFound()
+{
+    mInstance->cancel();
+    mInstance->mIsCancelPressed = false;
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    manager->SetState(kMCOverlay_LoadFailed);
+    manager->SetAction(kMCOVAction_LoadSave);
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmFormat__10cFEMemCard);
 
