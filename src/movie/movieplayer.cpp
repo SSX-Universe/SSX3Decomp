@@ -1,5 +1,6 @@
 #include "common.h"
 #include "movie/movieplayer.h"
+#include "realmem.h"
 
 INCLUDE_ASM("movie/movieplayer", purge__12cMoviePlayer);
 
@@ -51,6 +52,13 @@ INCLUDE_ASM("movie/movieplayer", SetSSXREALDefaults__12cMoviePlayer);
 INCLUDE_ASM("movie/movieplayer", SSXAllocMemFunc__12cMoviePlayerPCciiii);
 
 INCLUDE_ASM("movie/movieplayer", SSXFreeMemFunc__12cMoviePlayerPv);
+#ifdef SKIP_ASM
+// The movie library's free callback.
+void cMoviePlayer::SSXFreeMemFunc(void* ptr)
+{
+    MEM_free(ptr);
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", func_00253B18);
 

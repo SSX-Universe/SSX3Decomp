@@ -17,6 +17,7 @@ public:
 // Plays an FMV. Only the members used by decompiled code are declared.
 class cMoviePlayer {
 public:
+    static void SSXFreeMemFunc(void* ptr);
     void startPlay();
     bool asyncPlay();
     void asyncUpdate();
