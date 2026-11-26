@@ -179,4 +179,17 @@ tSectionManEvent* cSectionMan::getNextActiveEvent(tSectionManEvent* event)
 #endif
 
 INCLUDE_ASM("main/sectionman", removeActiveEvent__11cSectionManP16tSectionManEventT1);
+#ifdef SKIP_ASM
+// The previous event is 0 when the event is the first one.
+void cSectionMan::removeActiveEvent(tSectionManEvent* previous, tSectionManEvent* event)
+{
+    if (previous == 0) {
+        m_pActiveEventList = event->pNext;
+    } else {
+        previous->pNext = event->pNext;
+    }
+    freeEvent(event);
+    m_iNumActiveEvent--;
+}
+#endif
 

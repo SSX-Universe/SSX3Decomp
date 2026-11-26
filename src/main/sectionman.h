@@ -67,6 +67,7 @@ public:
     tSectionManEvent* allocEvent();
     tSectionManEvent* getNextActiveEvent(tSectionManEvent* event);
     void freeEvent(tSectionManEvent* event);
+    void removeActiveEvent(tSectionManEvent* previous, tSectionManEvent* event);
     bool isPreLoadModeDone();
     void activateSection(eBESectionID id);
     void skyLoadComplete(eBESectionID id);
