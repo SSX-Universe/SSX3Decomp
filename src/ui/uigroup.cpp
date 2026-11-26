@@ -2,6 +2,14 @@
 #include "ui/uimenu.h"
 
 INCLUDE_ASM("ui/uigroup", setFocus__8cUIGroupb);
+#ifdef SKIP_ASM
+void cUIGroup::setFocus(bool focus)
+{
+    cListOpSetFocus op(focus);
+    mList.traverseFlat(&op);
+    mAttr.mFocused = focus != 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uigroup", getObjectByHashName__8cUIGroupUi);
 #ifdef SKIP_ASM

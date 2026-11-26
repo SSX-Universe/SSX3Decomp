@@ -54,6 +54,15 @@ public:
     /* 0x4 */ const cUIInput* mpInput; // after cListOperator's vtable pointer at 0x0
 };
 
+// Gives or takes the focus on every node it visits.
+class cListOpSetFocus : public cListOperator {
+public:
+    cListOpSetFocus(bool focus) : mFocus(focus) {}
+    virtual void* onListNode(cListNode* pNode);
+
+    /* 0x4 */ bool mFocus; // after cListOperator's vtable pointer at 0x0
+};
+
 // A UI element. The virtual order is the retail cUIText vtable's (D_00494588).
 class cUIThing : public cListNode {
 public:
