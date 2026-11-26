@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,321 | 15.37% |
-| Partial | 47 | 0.31% |
+| Matching | 2,322 | 15.37% |
+| Partial | 46 | 0.30% |
 | Not started | 12,737 | 84.32% |
 | **Total** | **15,105** | |
 
-Code matched: 160,784 of 3,321,880 bytes (4.84%).
+Code matched: 160,864 of 3,321,880 bytes (4.84%).
 
 ## Per-file summary
 
@@ -552,7 +552,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharequip` | 1 | 0 | 46 | 47 |
 | `fe/festatedebug` | 1 | 0 | 1 | 2 |
 | `fe/ovstatelodge` | 1 | 0 | 4 | 5 |
-| `fe/ovstateprofile` | 0 | 1 | 12 | 13 |
+| `fe/ovstateprofile` | 1 | 0 | 12 | 13 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `intersect/tree` | 1 | 0 | 20 | 21 |
@@ -6365,11 +6365,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstateprofile`
 
-0 matching, 1 partial, 12 not started (13 total)
+1 matching, 0 partial, 12 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cOVState_PROFILE::displayStatus` | Partial | 94.95% | 80 |
+| `cOVState_PROFILE::displayStatus` | Matching | 95.00% | 80 |
 
 ### `fe/ovstaterewardslist`
 

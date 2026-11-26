@@ -12,7 +12,6 @@ public:
     void displayOn();
     void displayOff();
 
-    /* 0x218 */ char Unknown218[0x14];
     /* 0x22C */ bool mIsOn;
 };
 
