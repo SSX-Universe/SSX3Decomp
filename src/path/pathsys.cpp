@@ -64,6 +64,12 @@ cAIPath* cPathSys::getAIPath(int index)
 #endif
 
 INCLUDE_ASM("path/pathsys", getNearResetPaths__C8cPathSysRC8t4VectorPP7cAIPathi);
+#ifdef SKIP_ASM
+int cPathSys::getNearResetPaths(const t4Vector& position, cAIPath** paths, int maxPaths) const
+{
+    return getNearAIPaths(position, paths, maxPaths, true);
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", getNearAIPaths__C8cPathSysRC8t4VectorPP7cAIPathib);
 
