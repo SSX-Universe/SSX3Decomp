@@ -4002,6 +4002,7 @@ text__5cFontffPCc = 0x00391CB0; //type:func
 text__5cFontffPCUs = 0x00391E30; //type:func
 textExtent__C5cFontffPCcP5tRectb = 0x00391FB0; //type:func
 textExtent__C5cFontffPCUsP5tRectb = 0x003921F0; //type:func
+centertext__5cFontffPCc = 0x00392908; //type:func
 vcentertextf__5cFontffPCcPc = 0x003929F8; //type:func
 vrighttextf__5cFontffPCcPc = 0x00392B40; //type:func
 charAdvance__C5cFontc = 0x00392BA8; //type:func
