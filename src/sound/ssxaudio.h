@@ -27,8 +27,12 @@ struct tVolumeControlInfo {
     /* 0x4 */ char Unknown4[0xC];
 };
 
+// The audio update mode (PSP name; its values are not known yet).
+enum eUpdateState { keUpdateState_Unknown = 0 };
+
 class cSSXAudio {
 public:
+    void SetAudioUpdateState(eUpdateState state);
     void CountdownStart();
     void RiderCreated(cRider* rider);
     int BEAudioModeToAudioMode(unsigned char mode);
@@ -39,6 +43,8 @@ public:
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
     /* 0x6090 */ char Unknown6090[0x22C];
     /* 0x62BC */ tVolumeControlInfo mVolumeControl[keVolumeControl_Num];
+    /* 0x636C */ char Unknown636C[0x108];
+    /* 0x6474 */ eUpdateState mUpdateState;
 };
 
 #endif /* SOUND_SSXAUDIO_H */

@@ -18,6 +18,14 @@ INCLUDE_ASM("sound/ssxAudio", func_002854F8);
 INCLUDE_ASM("sound/ssxAudio", Calc3DPos__9cSSXAudioPC20cBankMonitorInstanceP11SNDPLAYOPTS);
 
 INCLUDE_ASM("sound/ssxAudio", SetAudioUpdateState__9cSSXAudio12eUpdateState);
+#ifdef SKIP_ASM
+void cSSXAudio::SetAudioUpdateState(eUpdateState state)
+{
+    if (mUpdateState != state) {
+        mUpdateState = state;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", Update__9cSSXAudiofb);
 
