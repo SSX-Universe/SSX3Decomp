@@ -147,6 +147,16 @@ bool cComputer::isFarBehind()
 #endif
 
 INCLUDE_ASM("ai/computer", isFarAhead__9cComputer);
+#ifdef SKIP_ASM
+bool cComputer::isFarAhead()
+{
+    cRider* rival = getRival();
+    if (rival != 0 && rival->getDistanceLeft() - Rider->DistanceLeft > Rider->HiCheckOffset) {
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", checkForAttack__9cComputeri);
 #ifdef SKIP_ASM
