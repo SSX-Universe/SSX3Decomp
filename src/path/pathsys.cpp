@@ -1,6 +1,7 @@
 #include "common.h"
 #include "path/pathsys.h"
 #include "bx/bxutil.h"
+#include "filesys.h"
 #include "vector.h"
 
 INCLUDE_ASM("path/pathsys", func_0026A9B0);
@@ -33,6 +34,14 @@ void func_0026ADA0() {}
 #endif
 
 INCLUDE_ASM("path/pathsys", loadPaths__8cPathSysPCc);
+#ifdef SKIP_ASM
+void cPathSys::loadPaths(const char* fileName)
+{
+    Data = FILE_loadpack(fileName, 0);
+    m_bIsFileLoaded = true;
+    resolvePaths();
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", func_0026ADE8);
 
