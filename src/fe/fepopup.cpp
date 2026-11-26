@@ -362,6 +362,15 @@ void cBuyPopupInfo::clear()
 INCLUDE_RODATA("fe/fepopup", D_004661A0);
 
 INCLUDE_ASM("fe/fepopup", initBuySongByCredit__13cBuyPopupInfoPCci);
+#ifdef SKIP_ASM
+void cBuyPopupInfo::initBuySongByCredit(const char* name, int credits)
+{
+    setItemType(GetHashValue32("kT_OVRSong"));
+    setItemName(name);
+    setQuestion(GetHashValue32("kT_OVRCMNBuySongCredit"));
+    setCreditsLeft(credits);
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", initBuySong__13cBuyPopupInfoPCcii);
 
