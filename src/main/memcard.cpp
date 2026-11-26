@@ -1566,6 +1566,14 @@ void cMCOverlayManager::cleanUp()
 INCLUDE_ASM("main/memcard", func_002410D0);
 
 INCLUDE_ASM("main/memcard", WriteData__17cMCOverlayManagerPci);
+#ifdef SKIP_ASM
+void cMCOverlayManager::WriteData(char* data, int size)
+{
+    mSavedSize += size;
+    mSaveInProgress = true;
+    mpMemCard->WriteData(data, size);
+}
+#endif
 
 INCLUDE_ASM("main/memcard", WriteFailed__17cMCOverlayManagerb);
 #ifdef SKIP_ASM

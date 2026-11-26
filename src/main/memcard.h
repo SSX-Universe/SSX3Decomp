@@ -134,7 +134,7 @@ public:
     virtual void StartFileSlotWrite(int, int);
     virtual void SetFileSlotInfo();
     virtual void SetBrokenFile(int slot);
-    virtual void WriteData();
+    virtual void WriteData(char* data, int size);
     virtual int IsWriteWaiting();
     virtual void SetWriteClose();
     virtual void SetWriteFailed();
@@ -205,6 +205,7 @@ public:
     void checkDevice(int device);
     void CancelCardOp(bool cancel);
     void ReturnToDevSelectScreen();
+    void WriteData(char* data, int size);
     void WriteFailed(bool cancel);
     void RecheckCard();
     void RetryCardOp();
