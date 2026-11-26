@@ -69,6 +69,12 @@ int cCommSystem::readPacket(int channel, void* data, int size)
 #endif
 
 INCLUDE_ASM("network/commsystem", writePacket__11cCommSystemiPCvi);
+#ifdef SKIP_ASM
+int cCommSystem::writePacket(int channel, const void* data, int size)
+{
+    return mChannels[channel]->writePacket(data, size);
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", getError__C11cCommSystemi);
 #ifdef SKIP_ASM
