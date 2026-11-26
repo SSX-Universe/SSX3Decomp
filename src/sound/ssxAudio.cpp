@@ -1,6 +1,7 @@
 #include "common.h"
 #include "sound/ssxaudio.h"
 #include "sound/audiointerface.h"
+#include "main/ssxapp.h"
 #include "camera/camera.h"
 
 INCLUDE_ASM("sound/ssxAudio", func_00284BA0);
@@ -147,6 +148,16 @@ INCLUDE_ASM("sound/ssxAudio", CameraInRange__9cSSXAudioRC8t4Vectorf);
 INCLUDE_ASM("sound/ssxAudio", InCameraView__9cSSXAudioRC8t4Vectorf);
 
 INCLUDE_ASM("sound/ssxAudio", GetNumViews__9cSSXAudio);
+#ifdef SKIP_ASM
+// One view outside the game.
+int cSSXAudio::GetNumViews()
+{
+    if (cAudioInterface::getApp()->getGame()) {
+        return cAudioInterface::getNumGameView();
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", InitSoundLevels__9cSSXAudio16eGameAudioStates);
 

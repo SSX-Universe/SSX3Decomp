@@ -43,6 +43,7 @@ public:
     float GetCurrSetVolume(eVolumeControl control);
     int GetSFXVolume();
     bool NeedWPAmbience();
+    int GetNumViews();
     const t4Vector& GetCameraPos(int view);
 
     /* 0x0000 */ char Unknown0000[0x608C];
