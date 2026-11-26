@@ -279,7 +279,9 @@ public:
     /* 0xAC8 */ unsigned int mTotalMoneyEarned;
     /* 0xACC */ char UnknownACC[0xEC];
     /* 0xBB8 */ char mCareerHighlights[8];
-    /* 0xBC0 */ char UnknownBC0[0x397];
+    /* 0xBC0 */ char UnknownBC0[0x370];
+    /* 0xF30 */ char bPosters[6]; // owned bits
+    /* 0xF36 */ char UnknownF36[0x21];
     /* 0xF57 */ char bCheatChars[3]; // owned bits, in tRewardBits in the PSP build
     /* 0xF5A */ char UnknownF5A[0x2E];
 };
