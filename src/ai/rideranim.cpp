@@ -87,6 +87,12 @@ void cRiderAnim::onExpireINTO_RSFS(cAnimSequencer* sequencer, cAnimSequence* seq
 INCLUDE_ASM("ai/rideranim", onExpireINTO_PRESS__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
 INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_CRUISE__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
+#ifdef SKIP_ASM
+void cRiderAnim::onExpireBLENDTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence)
+{
+    playBlendIn(sequencer, sequence, kAID_CruiseFwd);
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_RAIL__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
