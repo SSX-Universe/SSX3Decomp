@@ -4,6 +4,7 @@
 #include "eamath.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
+#include "ai/rider.h"
 
 #ifdef SKIP_ASM
 // gDoCashAward and gPointsToCash in the PSP build; inlined on PS2. In game mode 4 on path 0, points pay cash.
@@ -527,6 +528,33 @@ INCLUDE_ASM("ai/ridermetrix", evAddPoints__12cRiderMetrixi);
 INCLUDE_ASM("ai/ridermetrix", evGrabHold__12cRiderMetrix14eTrickNameGrab);
 
 INCLUDE_ASM("ai/ridermetrix", evReleaseGrab__12cRiderMetrix14eTrickNameGrab);
+#ifdef SKIP_ASM
+float cRiderMetrix::evReleaseGrab(eTrickNameGrab grab)
+{
+    addGrab(grab);
+    if (grab >= kGrab_FirstUber)
+    {
+        CurTrickNumUbers++;
+        if (Rider->UberState >= eUS_SuperUber)
+        {
+            CurTrickNumSuperUbers++;
+        }
+    }
+    else if (grab >= kGrab_FirstTweak)
+    {
+        CurTrickNumTweaks++;
+    }
+    else
+    {
+        CurTrickNumGrabs++;
+    }
+    CurTrickTotalGrabHoldSec += CurGrabHoldSec;
+    CurTrickMaxGrabHoldSec = EA::Math::fMax(CurGrabHoldSec, CurTrickMaxGrabHoldSec);
+    CurGrabHoldSec = -1.0f;
+    CurTrickIsUber = false;
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evSpin__12cRiderMetrixf);
 #ifdef SKIP_ASM
