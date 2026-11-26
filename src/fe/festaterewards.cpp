@@ -3,6 +3,8 @@
 #include "fe/festaterewards.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("fe/festaterewards", handleQuickKeyPress__14cKeyboardPopupi);
 
@@ -536,7 +538,17 @@ INCLUDE_RODATA("fe/festaterewards", D_00467720);
 
 INCLUDE_ASM("fe/festaterewards", func_001D4BC8);
 
-INCLUDE_ASM("fe/festaterewards", cFEStateRewardsRoom_onCreateScreen);
+INCLUDE_ASM("fe/festaterewards", onCreateScreen__19cFEStateRewardsRoom);
+#ifdef SKIP_ASM
+void cFEStateRewardsRoom::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("128rewardsroom"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cAudioInterface::bxAudio()->func_0028F140(6);
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", cFEStateRewardsRoom_onWidgetCreate);
 
