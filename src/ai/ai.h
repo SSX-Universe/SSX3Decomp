@@ -48,6 +48,7 @@ public:
     void updateOverlapList();
     void resetRidersStatTotals();
     void setPodiumActorList(eBECharacters* list);
+    void getPodiumActorList(eBECharacters* list);
 
     /* 0x00 */ tAIState CurrentAIState; // cAIState base
     /* 0x04 */ tAIState PreviousAIState;
