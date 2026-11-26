@@ -2,6 +2,7 @@
 #include <string.h>
 #include "realmem.h"
 #include "sound/bankmanager.h"
+#include "sound/soundsys.h"
 
 INCLUDE_ASM("sound/bankmanager", __13cBankInstance);
 #ifdef SKIP_ASM
@@ -57,6 +58,23 @@ void cBankInstance::Unload()
 INCLUDE_ASM("sound/bankmanager", AllocMem__13cBankInstanceiii);
 
 INCLUDE_ASM("sound/bankmanager", DeallocMem__13cBankInstance);
+#ifdef SKIP_ASM
+// Unloads the bank, then frees its sound memory (if it has any) and its main memory.
+void cBankInstance::DeallocMem()
+{
+    Unload();
+    if (mAllocLocation != 0) {
+        if (mAllocLocation == 2) {
+            gpBankManager->GetSoundManager()->DeallocSoundMem(mSoundMemHandle);
+            mSoundMemHandle = -1;
+        }
+        MEM_free(mpMainMemData);
+        mpMainMemData = 0;
+        mMainMemDataSize = 0;
+        mAllocLocation = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", func_0028B6C8);
 
