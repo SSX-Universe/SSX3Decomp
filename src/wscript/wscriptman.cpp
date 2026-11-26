@@ -569,6 +569,13 @@ void cWScriptMan::updateMissionHeight(int height, tInstanceRecord* instance)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", updateMissionTrick__11cWScriptManRC13tTrickNameDef);
+#ifdef SKIP_ASM
+void cWScriptMan::updateMissionTrick(const tTrickNameDef& trick)
+{
+    MissionTrickEnable = true;
+    MissionTrick = trick;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", startLocalMission__11cWScriptMan);
 #ifdef SKIP_ASM

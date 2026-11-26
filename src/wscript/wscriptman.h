@@ -2,6 +2,7 @@
 #define WSCRIPT_WSCRIPTMAN_H
 
 #include "common.h"
+#include "ai/trickname.h"
 
 class cWScriptProcess;
 class cWScriptTask;
@@ -146,6 +147,7 @@ public:
     void updateMissionCount(int count, int max);
     void updateMissionTicks(int ticks, int direction);
     void updateMissionHeight(int height, tInstanceRecord* instance);
+    void updateMissionTrick(const tTrickNameDef& trick);
     cWScriptProcess* addProcess(unsigned int sectionId, const tWScriptProcessData* data, bool start);
     const char* getScriptCode(tResourceID scriptId) const;
     void purgeSection(unsigned int sectionId);
@@ -163,7 +165,9 @@ public:
     /* 0x028 */ bool MissionHeightEnable;
     /* 0x02C */ tResourceID MissionHeightInstId;
     /* 0x030 */ int MissionHeight;
-    /* 0x034 */ char Unknown034[0x190];
+    /* 0x034 */ bool MissionTrickEnable;
+    /* 0x038 */ tTrickNameDef MissionTrick;
+    /* 0x040 */ char Unknown040[0x184];
     /* 0x1C4 */ tMissionMenuQueue MissionMenuQueue;
     /* 0x28C */ cWorld* World;
     /* 0x290 */ tInstanceRecord* Inst;
