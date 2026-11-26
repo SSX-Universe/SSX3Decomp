@@ -1,6 +1,9 @@
 #include "common.h"
 #include "_Unknown/cOVTemplate_PauseMenu.h"
 #include "fe/ovstatepause.h"
+#include "ui/uithing.h"
+#include "ui/uimenu.h"
+#include "bx/hashname.h"
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVTemplate_PauseMenu);
 
@@ -137,6 +140,22 @@ INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__22cOVState_PAUSE_OPTIONSP8cUIThing
 INCLUDE_ASM("fe/ovstatepause", onUpdate__22cOVState_PAUSE_OPTIONS);
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetMenu__22cOVState_PAUSE_OPTIONSP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// Events 8 and 9, and event 6 on any item but "save", give 0x100.
+int cOVState_PAUSE_OPTIONS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    switch (event) {
+    case 6:
+        if (static_cast<cUIThing*>(menu->mList.getByIndex(item))->getHashName() == GetHashValue32("save")) {
+            break;
+        }
+    case 8:
+    case 9:
+        return 0x100;
+    }
+    return defaultWidgetMenuResult();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetListBox__22cOVState_PAUSE_OPTIONSP10cUIListBoxUi);
 #ifdef SKIP_ASM
