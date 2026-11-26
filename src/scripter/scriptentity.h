@@ -56,6 +56,7 @@ public:
     void OnInSeqRelease(cScriptPlayerEntity* pEntity, int type);
     void ResumeEntityScript();
     cScriptPlayerEntity* GetPlayer() { return mpEntity; }
+    int GetDatabaseID() { return mDBID; }
 
     /* 0x0 */ // vtable pointer
     /* 0x4 */ int mDBID;
