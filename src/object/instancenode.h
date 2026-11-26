@@ -52,9 +52,10 @@ struct tInstanceList {
     /* 0x0 */ tInstanceList* Next;
 };
 
-// One entry of the instance manager's array. Only the size is unknown.
+// One entry of the instance manager's array. Size 0xB0: a tInstanceRecord plus 0x10 unknown bytes.
 struct tInstanceManRecord {
-    char Unknown0[4];
+    tInstanceRecord Record;
+    char UnknownA0[0x10];
 };
 
 // Owns the array of placed world instances. Size 0x10.
