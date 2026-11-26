@@ -52,6 +52,13 @@ bool cAnimModel::isPartEnabled(int partID, int lod) const
 INCLUDE_ASM("animation/animmodel", func_0030EC18);
 
 INCLUDE_ASM("animation/animmodel", addAnimMinPart__10cAnimModeli);
+#ifdef SKIP_ASM
+void cAnimModel::addAnimMinPart(int partID)
+{
+    tModelPartRef* ref = &ModelRefs[PartModelOffset[partID]];
+    AnimMinPartsMask |= ref->PartMask;
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", func_0030ECD8);
 

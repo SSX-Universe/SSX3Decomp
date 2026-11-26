@@ -20,7 +20,8 @@ struct tModelPartData {
 
 // One part of a model, with four levels of detail. Size 0x58; only the levels are declared.
 struct tModelPartRef {
-    /* 0x00 */ char Unknown00[0x18];
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ unsigned long PartMask; // 64-bit
     /* 0x18 */ tModelPartData ModelLOD[4];
     /* 0x38 */ char Unknown38[0x20];
 };
@@ -34,6 +35,7 @@ public:
     void setScale(float lengthScale, float widthScale);
     bool isPartEnabled(int partID, int lod) const;
     void addTextureFile(const void* pFile);
+    void addAnimMinPart(int partID);
 
     /* 0x000 */ char Unknown000[0xC];
     /* 0x00C */ tModelPartRef* ModelRefs;
@@ -48,6 +50,8 @@ public:
     /* 0x064 */ const void* TextureFiles[1]; // the PS2 length isn't known
     /* 0x068 */ char Unknown068[0xD8];
     /* 0x140 */ t4Vector ScaleVect;
+    /* 0x150 */ unsigned long AllEnabledPartsMask; // 64-bit
+    /* 0x158 */ unsigned long AnimMinPartsMask; // 64-bit
 };
 
 #endif /* ANIMATION_ANIMMODEL_H */
