@@ -1,6 +1,8 @@
 #include "common.h"
 #include "_Unknown/cOVState_MAP.h"
 #include "fe/ovstatemap.h"
+#include "fe/feasyncfile.h"
+#include "main/ssxapp.h"
 
 INCLUDE_ASM("fe/ovstatemap", func_00200388);
 
@@ -135,6 +137,15 @@ INCLUDE_ASM("fe/ovstatemap", onGainTransition__12cOVState_MAPb);
 INCLUDE_ASM("fe/ovstatemap", onGainFocus__12cOVState_MAPP8cUIState);
 
 INCLUDE_ASM("fe/ovstatemap", onDestroyScreen__12cOVState_MAP);
+#ifdef SKIP_ASM
+// Unloads the map picture before the screen goes.
+void cOVState_MAP::onDestroyScreen()
+{
+    SSXApp->GetFEAsyncManager()->UnloadFEAsyncFile(mFEAsyncMapFileIndex);
+    cleanupIndicators();
+    cOVState::onDestroyScreen();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setupScreenExit__12cOVState_MAP);
 

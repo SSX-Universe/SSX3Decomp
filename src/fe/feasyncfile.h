@@ -21,6 +21,7 @@ public:
 
     cFEAsyncManager();
     void Init();
+    void UnloadFEAsyncFile(int fileNum);
     int GetFileStatus(int fileNum);
     int GetFreeAsyncFile();
     void SetFileStatus(int fileNum, int status);
