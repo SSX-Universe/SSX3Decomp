@@ -128,6 +128,21 @@ INCLUDE_ASM("main/sectionman", func_0022E118);
 INCLUDE_ASM("main/sectionman", setSky__11cSectionMan13eBELocationID);
 
 INCLUDE_ASM("main/sectionman", initEventPool__11cSectionMan);
+#ifdef SKIP_ASM
+// Chains the whole event pool into the free list. 49 is the "no section" ID.
+void cSectionMan::initEventPool()
+{
+    m_pFreeEventList = &m_EventPool[0];
+    for (int i = 0; i < 50; i++) {
+        m_EventPool[i].SectionID = 49;
+        m_EventPool[i].pNext = &m_EventPool[i + 1];
+    }
+    m_EventPool[50].SectionID = 49;
+    m_EventPool[50].pNext = 0;
+    m_pActiveEventList = 0;
+    m_iNumActiveEvent = 0;
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", allocEvent__11cSectionMan);
 #ifdef SKIP_ASM
