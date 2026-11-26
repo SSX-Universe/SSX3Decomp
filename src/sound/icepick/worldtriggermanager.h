@@ -19,9 +19,14 @@ public:
     void SetInUse(bool inUse) { m_bInUse = inUse; }
     void Stop();
     void SwapTriggerToString(int type, char* text);
+    bool SameTriggerInstance(int objectRef, int volNum, int viewPort);
 
     /* 0x00 */ bool m_bInUse;
-    /* 0x04 */ char Unknown04[0x6C];
+    /* 0x04 */ int m_iObjectRef;
+    /* 0x08 */ int m_iVolNum;
+    /* 0x0C */ char Unknown0C[0x30];
+    /* 0x3C */ int m_iViewPort; // PSP 0x38
+    /* 0x40 */ char Unknown40[0x30];
 };
 
 // Tracks which world sound triggers the camera is in. Size 0x344. Same layout as the PSP build, with 4-byte bools.
