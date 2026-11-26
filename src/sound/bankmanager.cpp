@@ -134,6 +134,12 @@ void cBankManager::BANK_AllocMem(int Bank, int mainMemSize, int soundMemSize, in
 #endif
 
 INCLUDE_ASM("sound/bankmanager", BANK_DeallocMem__12cBankManageri);
+#ifdef SKIP_ASM
+void cBankManager::BANK_DeallocMem(int Bank)
+{
+    mBank[Bank].DeallocMem();
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", func_0028BE08);
 
