@@ -36,6 +36,12 @@ void cMultiParticleMan::addInst(int index, tResourceID resourceID)
 #endif
 
 INCLUDE_ASM("object/particlenode", remInst__17cMultiParticleManiG11tResourceID);
+#ifdef SKIP_ASM
+void cMultiParticleMan::remInst(int index, tResourceID resourceID)
+{
+    Particles[index]->remInst(resourceID);
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", reset__17cMultiParticleMan);
 #ifdef SKIP_ASM
