@@ -21,7 +21,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | input/inputparse | `lookupConfigName__15cInputMapParserPCc` | 89.99% | equivalent | Same number-parsing pattern as lookupButtonName, used twice |
 | input/inputparse | `parseSum__15cInputMapParser` | 97.33% | equivalent | Copy of the new node pointer: retail builds the node in v0 and moves it to s1; the compiled code goes through v1 |
 | input/inputparse | `parseProduct__15cInputMapParser` | 97.39% | equivalent | Same new-node copy difference as parseSum |
-| input/inputparse | `parseBinaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType` | 95.17% | equivalent | min/max results: retail branches to a shared store, the compiled code stores in each case |
 | input/inputparse | `parseTerm__15cInputMapParser` | 97.83% | equivalent | Which register carries node-type constants and the return value at the node-building returns |
 | util/menu | `input__14cFloatMenuItem` | 99.03% | equivalent | FPU registers only: the 50.0 and 1.0 constants (fMax operand) are numbered the other way round |
 | util/menu | `input__14cAngleMenuItem` | 97.83% | equivalent | FPU register numbering in the step/clamp block; same family as cFloatMenuItem::input |
@@ -97,16 +96,6 @@ Template for the details section of an entry:
   order of `left = node` and `node->Child[1] = right`.
 - **Also tried:** assigning straight to `left` through a `prev` copy (worse: 92%, an extra saved register).
 - **parseProduct** has the same structure and the same leftover difference (97.39%).
-
-## input/inputparse: parseBinaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType
-
-- **Best:** 95.17%. Behaves the same.
-- **Found:** min/max are inline `min.s`/`max.s` asm (ternaries don't produce them); pow goes through an
-  inline `EA::Math::fPow(x, y)` (that loads `y` before the `logf` call, as retail does); the x == 0 branch of
-  `fATan2` is if/return, not a ternary.
-- **Differs:** the Min and Max cases store `a->Value` themselves; retail jumps to the store shared with the
-  atan2 tail.
-- **Tried:** a `result` local stored once after the switch, with and without a `default` (both worse).
 
 ## input/inputparse: parseTerm__15cInputMapParser
 

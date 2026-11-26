@@ -1256,9 +1256,8 @@ cInputMapParser::tParseNode* cInputMapParser::parseTerm()
 
 INCLUDE_ASM("input/inputparse", parseBinaryFunc__15cInputMapParserQ215cInputMapParser9eNodeType);
 #ifdef SKIP_ASM
-// 95.17%: same behaviour; see docs/problematic_functions.md.
 // binary-function := name "(" expression "," expression ")"   (the name has already been read)
-// Constant arguments are evaluated at parse time.
+// Constant arguments are evaluated at parse time; min and max use the g++ <? and >? operators.
 cInputMapParser::tParseNode* cInputMapParser::parseBinaryFunc(eNodeType type)
 {
     if (CurrentToken != kTokenOpenBracket) {
@@ -1293,10 +1292,10 @@ cInputMapParser::tParseNode* cInputMapParser::parseBinaryFunc(eNodeType type)
     if (a->Type == kNodeConstant && b->Type == kNodeConstant) {
         switch (type) {
         case kNodeMin:
-            a->Value = EA::Math::fMin(b->Value, a->Value);
+            a->Value = b->Value <? a->Value;
             break;
         case kNodeMax:
-            a->Value = EA::Math::fMax(b->Value, a->Value);
+            a->Value = b->Value >? a->Value;
             break;
         case kNodePow:
             a->Value = EA::Math::fPow(a->Value, b->Value);
