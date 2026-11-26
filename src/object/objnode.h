@@ -62,7 +62,7 @@ public:
 };
 
 // Keeps the objects in buckets. Each bucket has a main list (Head..Tail) and a list of nodes waiting
-// to be added (AddHead..AddTail), each bounded by sentinel nodes. Size 0xC.
+// to be added (AddHead..AddTail), each bounded by sentinel nodes. Size 0x8 (the PSP build adds an int Count).
 class cBucketMan {
 public:
     // One bucket. Size 0x44 (0x34 in the PSP build, whose cObjNode is smaller).
@@ -81,13 +81,16 @@ public:
     cObjNode* addnext(cObjNode* node, const int bucket);
     cObjNode* last(int bucket);
     cObjNode* prev(cObjNode* node, const int bucket);
+    void add(cObjNode* node, const int bucket);
     void purgeBucket(int bucket);
     void remove(cObjNode* node);
     void purge();
 
     /* 0x0 */ int NumBuckets;
     /* 0x4 */ tBucketHeader* Buckets;
-    /* 0x8 */ int Count;
 };
+
+// The one object bucket manager (name not from the PSP build).
+extern cBucketMan TheBucketMan;
 
 #endif /* OBJECT_OBJNODE_H */
