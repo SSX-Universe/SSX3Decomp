@@ -32,6 +32,15 @@ void cFocusMan::reset()
 #endif
 
 INCLUDE_ASM("ai/focusbox", addbox__9cFocusManP9cFocusBox);
+#ifdef SKIP_ASM
+void cFocusMan::addbox(cFocusBox* box)
+{
+    forceupdate();
+    Boxes[NumBoxes].Box = box;
+    Boxes[NumBoxes].Position = box->getPosition();
+    NumBoxes++;
+}
+#endif
 
 INCLUDE_ASM("ai/focusbox", removebox__9cFocusManP9cFocusBox);
 

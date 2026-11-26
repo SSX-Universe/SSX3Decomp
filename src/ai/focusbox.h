@@ -3,11 +3,20 @@
 
 #include "common.h"
 #include "object/instancenode.h"
+#include "vector.h"
 
-// A box the AI keeps in focus; one per rider. Its fields are not known yet.
+// A box the AI keeps in focus; one per rider.
 class cFocusBox {
 public:
-    char Unknown00[0x10];
+    t4Vector getPosition() const { return Position; }
+
+    /* 0x00 */ t4Vector Position;
+};
+
+// One registered focus box and the position it had when added. Size 0x20.
+struct FocusRecord {
+    /* 0x00 */ cFocusBox* Box;
+    /* 0x10 */ t4Vector Position;
 };
 
 // The instances the AI keeps in focus. Only the members used by decompiled code are declared (PS2 offsets).
@@ -16,8 +25,10 @@ public:
     void reset();
     void addbox(cFocusBox* box);
     void purgesection(unsigned int section);
+    void forceupdate() { LastUpdateTick = -1; }
 
-    /* 0x000 */ char Unknown000[0xD0];
+    /* 0x000 */ int NumBoxes;
+    /* 0x010 */ FocusRecord Boxes[6];
     /* 0x0D0 */ int LastUpdateTick;
     /* 0x0D4 */ char Unknown0D4[4];
     /* 0x0D8 */ int NumFocusInstances;
