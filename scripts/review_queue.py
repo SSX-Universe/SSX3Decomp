@@ -220,13 +220,17 @@ def is_placeholder(name):
         ("__" not in name and "$" not in name and bool(re.match(r"c[A-Z]\w*_\w+$", name)))
 
 
-def resolve_symbols(ours_text, theirs_text):
+def resolve_symbols(ours_text, theirs_text, base_text=""):
     """Union of two symbol_addrs.txt versions, sorted by address. Where an address has two names, main's
     (ours) wins and the submission's name is returned for renaming. Returns (text, renames) or raises
     ValueError when one name ends up at two addresses."""
     ours, theirs = sym_entries(ours_text), sym_entries(theirs_text)
+    base = sym_entries(base_text)
     merged, renames = dict(ours), {}
     for addr, (name, line) in theirs.items():
+        # deleted on main since the branch point and unchanged on the branch: stays deleted
+        if addr not in ours and base.get(addr) == (name, line):
+            continue
         if addr in merged:
             ours_name = merged[addr][0]
             if ours_name != name:
@@ -270,7 +274,8 @@ def merge_submission(sub):
             sh("git merge --abort", check=False)
             return False
         try:
-            text, renames = resolve_symbols(sh(f"git show :2:{SYMS_PATH}"), sh(f"git show :3:{SYMS_PATH}"))
+            text, renames = resolve_symbols(sh(f"git show :2:{SYMS_PATH}"), sh(f"git show :3:{SYMS_PATH}"),
+                                            sh(f"git show :1:{SYMS_PATH}", check=False))
         except ValueError as e:
             print(f"#{sub['id']}: symbol_addrs.txt conflict not resolvable ({e})")
             sh("git merge --abort", check=False)

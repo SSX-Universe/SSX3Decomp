@@ -100,7 +100,8 @@ def resolve_symbols_conflict(ident):
     try:
         # in a rebase, stage 2 is the upstream (main) side and stage 3 the commit being replayed
         text, renames = review_queue.resolve_symbols(git("show", ":2:config/symbol_addrs.txt"),
-                                                     git("show", ":3:config/symbol_addrs.txt"))
+                                                     git("show", ":3:config/symbol_addrs.txt"),
+                                                     git("show", ":1:config/symbol_addrs.txt", check=False))
     except ValueError as e:
         print(f"symbol_addrs.txt conflict not resolvable: {e}")
         return False
