@@ -8,6 +8,8 @@
 // cFEMemCard::displayStatus (vtable offset 0xD4); the virtual functions are not declared yet.
 class cOVState_PROFILE : public cFEMemCard {
 public:
+    void onCreateScreen();
+    void initGeneral();
     void displayStatus();
     void displayOn();
     void displayOff();
