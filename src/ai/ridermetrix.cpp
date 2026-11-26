@@ -638,6 +638,29 @@ float cRiderMetrix::evPressPivot(int pressMode)
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", evWipeout__12cRiderMetrixb);
+#ifdef SKIP_ASM
+float cRiderMetrix::evWipeout(bool death)
+{
+    if (death)
+    {
+        Totals.NumDeaths++;
+        addHUDfx(kHFX_Death, 0, 1.5f, 0);
+    }
+    else
+    {
+        Totals.NumWipeouts++;
+    }
+    float result = 0.0f;
+    Totals.TotalPointsLostToWipeouts += losePoints();
+    if (getCurTrickPoints() > 0)
+    {
+        result = -0.25f;
+    }
+    resetCurTrick();
+    resetComboChain();
+    return result;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evWipeoutRecover__12cRiderMetrixb);
 #ifdef SKIP_ASM
