@@ -10,6 +10,7 @@ class cBENewRaceInterface : public cBEInterface {
 public:
     virtual void submit();
     virtual void discard();
+    cBENewRaceInterface() : cBEInterface(kNoInit) {}
     static cBENewRaceInterface* getThis();
     void assignPlayer(int player, int rider);
     void setNumberHumans(int number);

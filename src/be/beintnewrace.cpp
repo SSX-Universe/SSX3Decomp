@@ -4,11 +4,12 @@
 
 INCLUDE_ASM("be/beintnewrace", getThis__19cBENewRaceInterface);
 #ifdef SKIP_ASM
-// 93%, same behaviour: see docs/problematic_functions.md.
+// The singleton, created on first use (bIsActive cleared as in the PSP build).
 cBENewRaceInterface* cBENewRaceInterface::getThis()
 {
     if (instance == 0) {
         instance = new ("BENewRaceInt", 0, 0) cBENewRaceInterface;
+        instance->bIsActive = false;
     }
     return instance;
 }

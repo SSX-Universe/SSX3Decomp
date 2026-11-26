@@ -188,26 +188,6 @@ return, the frame in a local, the AI in a local, and the PSP shape with empty re
 cAI::getNumPlayers() inlines (all 97.83%). DevvyDont matches it only with a FAKEMATCH (three identical
 branches on the frame's sign).
 
-## be/beintnewrace: getThis__19cBENewRaceInterface (93%)
-
-The singleton accessor: `if (instance == 0) instance = new ("BENewRaceInt", 0, 0) cBENewRaceInterface; return instance;`.
-Same behaviour and the same instruction count (the 93% is the gp-relative `instance` and vtable operands, which show
-as unlinked data, plus one ordering difference). The ctor (bIsActive = 0 at +8, vptr D_0045AE58 at +0xC) is inlined;
-retail stores those two first and the gp store of `instance` last, while this build stores `instance` first (it is
-hoisted above the ctor stores). Tried: direct assignment, a local `created` pointer assigned afterwards, an explicit
-empty ctor in the class, `new T()` with parentheses. The out-of-line-ctor singletons (cMCOverlayManager::getManager,
-cBENewPlayerInterface::getThis) match, so this one's ctor may have been shaped differently in the original (a ctor
-with a body, or members initialised in the ctor list).
-
-## be/beintmission, be/beintcharacter, be/beintnetwork: getThis (92.5-93%)
-
-`getThis__19cBEMissionInterface`, `getThis__21cBECharacterInterface` and `getThis__19cBENetworkInterface` are the
-same singleton accessor as `getThis__19cBENewRaceInterface` above, with the same single difference: retail stores
-the inlined cBEInterface constructor's fields (bIsActive, then the vtable pointer) before `instance`, this build
-stores `instance` first. Same behaviour. `getThis__16cBEEconInterface` (be/beintecon) is the same again.
-cBEOptionInterface::getThis matches because its body sets bIsActive and
-calls revert() after storing `instance`; these have nothing after the store, so that trick doesn't apply.
-
 ## scripter/ssxscriptengine: GetBankNumberByDataIdentifier__16cSSXScriptEngineii (99.83%)
 
 Returns the first bank from startBankNum on that is in use and holds dataIdentifier, or -1. Same behaviour and
