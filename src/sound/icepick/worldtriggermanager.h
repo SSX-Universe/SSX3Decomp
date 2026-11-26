@@ -29,6 +29,7 @@ class cWorldTriggerManager {
 public:
     bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
     cWorldTriggerManager();
+    cWorldTriggerInstance* GetFreeInstance();
     void Reset();
     void StopAllTriggers();
     void ResetStates();
