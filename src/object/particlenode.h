@@ -17,11 +17,13 @@ public:
 
 // A particle effect made of several emitters. Only what decompiled code uses is declared.
 class cStaticEmitter;
+struct tResourceID;
 
 class cMultiParticle {
 public:
     ~cMultiParticle();
     void update();
+    void addInst(tResourceID resourceID);
 
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ cStaticEmitter* Emitter;
@@ -31,6 +33,7 @@ public:
 class cMultiParticleMan {
 public:
     void reset();
+    void addInst(int index, tResourceID resourceID);
 
     /* 0x0 */ cMultiParticle* Particles[4];
 };

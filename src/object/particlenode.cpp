@@ -1,6 +1,7 @@
 #include "common.h"
 #include "object/particlenode.h"
 #include "render/particle.h"
+#include "wscript/wscriptman.h"
 
 INCLUDE_ASM("object/particlenode", __13cParticleNodeiP15tInstanceRecordP17tMakeParticleDataP13cInstanceNode);
 #ifdef SKIP_ASM
@@ -27,6 +28,12 @@ INCLUDE_ASM("object/particlenode", _$_17cMultiParticleMan);
 INCLUDE_ASM("object/particlenode", addParticle__17cMultiParticleManiP13tParticleDatai);
 
 INCLUDE_ASM("object/particlenode", addInst__17cMultiParticleManiG11tResourceID);
+#ifdef SKIP_ASM
+void cMultiParticleMan::addInst(int index, tResourceID resourceID)
+{
+    Particles[index]->addInst(resourceID);
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", remInst__17cMultiParticleManiG11tResourceID);
 
