@@ -20,6 +20,13 @@ float cRiderMetrix::evDangerLevelChange(int level)
 INCLUDE_ASM("ai/rider", func_0011A0D0);
 
 INCLUDE_ASM("ai/rider", evMissionStart__12cRiderMetrix);
+#ifdef SKIP_ASM
+float cRiderMetrix::evMissionStart()
+{
+    addHUDfx(kHFX_MissionStart, 0, 1.0f, 0);
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", evMissionSuccess__12cRiderMetrixii);
 
