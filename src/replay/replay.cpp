@@ -7,6 +7,7 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "camera/trigger/cameratriggerman.h"
+#include "camera/camera.h"
 
 INCLUDE_ASM("replay/replay", cycleReplayCameraAlgorithm__7cReplay);
 
@@ -26,6 +27,13 @@ INCLUDE_ASM("replay/replay", setupGameCamerasOnExitReplay__7cReplay);
 INCLUDE_ASM("replay/replay", setupInstantReplayCameras__7cReplay);
 
 INCLUDE_ASM("replay/replay", setupGameCamerasOnExitInstantReplay__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::setupGameCamerasOnExitInstantReplay()
+{
+    gCamTriggerMan.setInGameTriggers();
+    SSXApp->getGame()->getGameView(0)->setCurrentController(CAMERA_CONTROLLER_CHASE);
+}
+#endif
 
 INCLUDE_ASM("replay/replay", __7cReplay);
 
