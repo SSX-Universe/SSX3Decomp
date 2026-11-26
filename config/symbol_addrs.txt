@@ -2518,6 +2518,7 @@ BANK_Attach__12cBankManageriPci = 0x0028BE60; //type:func
 BANK_UnAttach__12cBankManageri = 0x0028BE90; //type:func
 ASYNCSYS_OnBeginAsyncLoad__12cBankManageri = 0x0028BEB8; //type:func
 ASYNCSYS_OnAsyncMainMemAlloc__12cBankManageriii = 0x0028BEE0; //type:func
+func_0028F140__9cSSXAudioi = 0x0028F140; //type:func
 __8cBankSysi14eSOUNDDEF_MODE = 0x0028FD00; //type:func
 func_00291430__Fv = 0x00291430; //type:func
 StopRiderSound__9cSSXAudioP6cRider = 0x00292AE8; //type:func

@@ -3,8 +3,22 @@
 #include "bx/hashname.h"
 #include "ui/uithing.h"
 #include "ui/uiengine.h"
+#include "ui/uiscreen.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("fe/festatetitle", onCreateScreen__13cFEStateTitle);
+#ifdef SKIP_ASM
+void cFEStateTitle::onCreateScreen()
+{
+    mNumTicksIdle = 0;
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("06title"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cAudioInterface::bxAudio()->func_0028F140(0);
+}
+#endif
 
 INCLUDE_ASM("fe/festatetitle", onGainTransition__13cFEStateTitleb);
 
