@@ -7,6 +7,7 @@
 // Back-end interface for the characters' static data. Only the members decompiled so far are declared.
 class cBECharacterInterface : public cBEInterface {
 public:
+    float getScale(int rider) const;
     virtual void submit();
     virtual void discard();
     cBECharacterInterface() : cBEInterface(kNoInit) {}

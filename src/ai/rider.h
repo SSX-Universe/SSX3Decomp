@@ -72,6 +72,8 @@ public:
 
 class cRider : public cRiderState, public cBeing {
 public:
+    float getStartGateKneeOffset();
+    float getStartGateHorizOffset();
     int getIdentity() const;
     float getGrabAnimSpeedScale() const;
     void updateSplitPaused();

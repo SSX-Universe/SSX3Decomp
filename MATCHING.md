@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,271 | 15.05% |
+| Matching | 2,273 | 15.06% |
 | Partial | 46 | 0.30% |
-| Not started | 12,775 | 84.65% |
+| Not started | 12,773 | 84.63% |
 | **Total** | **15,092** | |
 
-Code matched: 154,624 of 3,321,884 bytes (4.65%).
+Code matched: 154,792 of 3,321,884 bytes (4.66%).
 
 ## Per-file summary
 
@@ -171,6 +171,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/lensfx` | 2 | 1 | 2 | 5 |
 | `visualfx/splashfx` | 3 | 0 | 13 | 16 |
 | `visualfx/worldlightman` | 3 | 0 | 9 | 12 |
+| `ai/ridercontrol` | 2 | 0 | 9 | 11 |
 | `animation/animdatabase` | 2 | 0 | 8 | 10 |
 | `fe/festateoptions` | 2 | 0 | 58 | 60 |
 | `fe/festaterewards` | 2 | 0 | 118 | 120 |
@@ -5258,7 +5259,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercontrol`
 
-0 matching, 0 partial, 11 not started (11 total)
+2 matching, 0 partial, 9 not started (11 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRider::getStartGateKneeOffset` | Matching | 95.45% | 88 |
+| `cRider::getStartGateHorizOffset` | Matching | 95.00% | 80 |
 
 ### `ai/riderhandler`
 
