@@ -47,6 +47,7 @@ public:
 class cTypeObjNode : public cObjNode {
 public:
     cTypeObjNode(const int id, tObjNodeType type);
+    cTypeObjNode(const int id, cBxReplayFrame* data);
     virtual bool shouldRebound();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
@@ -63,6 +64,7 @@ public:
 class cSortObjNode : public cTypeObjNode {
 public:
     cSortObjNode(const int id, tObjNodeType type);
+    cSortObjNode(const int id, cBxReplayFrame* data);
     static unsigned int nextSortIndex() { return ObjNodeSortIndex++; }
     static unsigned int nextNoSortIndex() { return ObjNodeNoSortIndex++; }
     virtual void writeToReplayFrame(cBxReplayFrame* data);
