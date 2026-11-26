@@ -6,9 +6,11 @@
 
 class tCollideInfo;
 class tIntersectInfo;
+class cWorldIntersectType;
+struct tInstanceRecord;
 
 // The abstract base of every root-transform modifier a cMoveNode owns. Size 0x4 (vptr only). Virtual order
-// from the retail vtable (27 slots, the same order as the PSP build); only the first 15 are declared.
+// from the retail vtable (27 slots, the same order as the PSP build); only the first 22 are declared.
 class cTransformModifier {
 public:
     virtual ~cTransformModifier() {}
@@ -26,7 +28,13 @@ public:
     virtual void setBoundBox(const tBoundBox& box);
     virtual float getRadius() const;
     virtual void setRadius(float radius);
-    void updateIntersectInfo(tIntersectInfo &);
+    virtual int getMesh() const;
+    virtual bool isRootTransformDirty() const;
+    virtual const t4Matrix* getRootTransform();
+    virtual const t4Matrix* getRootTransform(tInstanceRecord* instance);
+    virtual bool hasIntersect() const;
+    virtual int intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags);
+    virtual void updateIntersectInfo(tIntersectInfo &);
     void updateOverlapSystem();
 };
 
