@@ -19,6 +19,15 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", __21cWorldTriggerInstance);
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B4BE0);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SameTriggerInstance__21cWorldTriggerInstanceiii);
+#ifdef SKIP_ASM
+bool cWorldTriggerInstance::SameTriggerInstance(int objectRef, int volNum, int viewPort)
+{
+    if (objectRef == m_iObjectRef && volNum == m_iVolNum && viewPort == m_iViewPort) {
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Update__21cWorldTriggerInstance);
 
