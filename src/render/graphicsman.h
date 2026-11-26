@@ -17,6 +17,11 @@ enum eRenderStateQueryId {
     kNumRenderStateQueryIds = 8,
 };
 
+// One entry of the graphics manager's draw state stack. Size 0x14; the packed GS settings aren't decoded yet.
+struct sDrawState {
+    unsigned int Words[5];
+};
+
 // The graphics manager. Same layout as the PSP build up to m_ScreenTintOffsetB; the PS2 build has no
 // m_SmallTextureId[8], so mFarPlane, mNumViews and mViewIndex are 0x20 lower. Only the members used by
 // decompiled code are declared.
@@ -70,6 +75,43 @@ public:
     float getScreenTintOffsetG(eRenderStateQueryId id) const;
     void setScreenTintOffsetB(float value, eRenderStateQueryId id);
     float getScreenTintOffsetB(eRenderStateQueryId id) const;
+    void PopDrawState() { m_currentDrawState--; }
+
+    // Retail vtable 0x00493260. Only the slots decompiled code calls are named; the others hold their place.
+    virtual void UnknownVirtual01();
+    virtual void UnknownVirtual02();
+    virtual void UnknownVirtual03();
+    virtual void UnknownVirtual04();
+    virtual void UnknownVirtual05();
+    virtual void UnknownVirtual06();
+    virtual void UnknownVirtual07();
+    virtual void UnknownVirtual08();
+    virtual void UnknownVirtual09();
+    virtual void UnknownVirtual10();
+    virtual void UnknownVirtual11();
+    virtual void UnknownVirtual12();
+    virtual void UnknownVirtual13();
+    virtual void UnknownVirtual14();
+    virtual void UnknownVirtual15();
+    virtual void UnknownVirtual16();
+    virtual void UnknownVirtual17();
+    virtual void UnknownVirtual18();
+    virtual void UnknownVirtual19();
+    virtual void UnknownVirtual20();
+    virtual void UnknownVirtual21(); // PushViewport
+    virtual void PopViewport();
+    virtual void UnknownVirtual23();
+    virtual void UnknownVirtual24();
+    virtual void UnknownVirtual25();
+    virtual void UnknownVirtual26();
+    virtual void UnknownVirtual27();
+    virtual void UnknownVirtual28();
+    virtual void UnknownVirtual29();
+    virtual void UnknownVirtual30();
+    virtual void UnknownVirtual31(); // PushView
+    virtual void PopView();
+
+    static cGraphicsMan* TheGraphicsMan;
 
     /* 0x000 */ t2Vector m_screenOffset;
     /* 0x008 */ int m_AIUpdatesPerRender;
@@ -95,6 +137,10 @@ public:
     /* 0x26C */ float mFarPlane;
     /* 0x270 */ int mNumViews;
     /* 0x274 */ int mViewIndex;
+    /* 0x278 */ char Unknown278[0xC0C];
+    /* 0xE84 */ sDrawState* m_currentDrawState; // the top of the draw state stack
+    /* 0xE88 */ char UnknownE88[0x250];
+    // vtable pointer at 0x10D8
 };
 
 #endif /* RENDER_GRAPHICSMAN_H */

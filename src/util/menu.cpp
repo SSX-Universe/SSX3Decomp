@@ -1,4 +1,5 @@
 #include "common.h"
+#include "render/graphicsman.h"
 #include "util/menu.h"
 #include "input/input.h"
 #include "eamath.h"
@@ -278,6 +279,14 @@ INCLUDE_ASM("util/menu", render__5cMenu);
 INCLUDE_ASM("util/menu", preRender__5cMenu);
 
 INCLUDE_ASM("util/menu", postRender__5cMenu);
+#ifdef SKIP_ASM
+void cMenu::postRender()
+{
+    cGraphicsMan::TheGraphicsMan->PopView();
+    cGraphicsMan::TheGraphicsMan->PopViewport();
+    cGraphicsMan::TheGraphicsMan->PopDrawState();
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_002CB350);
 
