@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254350);
 
-INCLUDE_ASM("movie/ps2/ps2videodriver", func_00254368);
+INCLUDE_ASM("movie/ps2/ps2videodriver", SSX_VD_create__4RCMPPQ24RCMP7DECODERPQ24RCMP5FRAMEP12cGraphicsMan12eGMDrawLayer);
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", func_002543F0);
 

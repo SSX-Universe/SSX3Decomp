@@ -1,10 +1,27 @@
 #include "common.h"
 #include "movie/movieplayer.h"
 #include "realmem.h"
+#include "render/graphicsman.h"
 
 INCLUDE_ASM("movie/movieplayer", purge__12cMoviePlayer);
 
 INCLUDE_ASM("movie/movieplayer", startPlay__12cMoviePlayer);
+#ifdef SKIP_ASM
+// Fetches the first frame and creates the video driver for it, with playback paused meanwhile.
+void cMoviePlayer::startPlay()
+{
+    mbMovieFinished = false;
+    mbReDraw = false;
+    mpCurrFrame = 0;
+    mpCurrFrame = m_pPlayer->GetFirstFrame(1, 33);
+    mbNewFrame = true;
+    m_pPlayer->Pause();
+    m_pVd = RCMP::SSX_VD_create(m_pPlayer->GetDecoder(), mpCurrFrame, D_004A5B80,
+                                static_cast<eGMDrawLayer>(m_PlayOp.iDrawLayer));
+    m_pPlayer->UnPause();
+    m_isPlaying++;
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", syncPlay__12cMoviePlayer);
 
