@@ -104,6 +104,7 @@ public:
     int PlayScript(int requestHandle, bool autoRecycle, bool loop); // eScriptRequestState
     bool IsRequestPlaybackEnding(int requestHandle);
     void ReleaseRequest(int requestHandle);
+    void ReleaseRequestAll();
     void UpdatePendingRequestState(tScriptRequestInfo* request);
     void PauseScript(int requestHandle);
     cScriptPlayerMain* GetRequestPlayerByPlayerID(int playerID);
