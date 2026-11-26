@@ -24,6 +24,20 @@ void cUITextScroll::setUnicodeStringWrap(const unsigned short* text)
 INCLUDE_ASM("ui/uitextscroll", addUnicodeStringWrap__13cUITextScrollPCUs);
 
 INCLUDE_ASM("ui/uitextscroll", addUnicodeStringByID__13cUITextScrollUi);
+#ifdef SKIP_ASM
+void cUITextScroll::addUnicodeStringByID(unsigned int stringID)
+{
+    mStringID = stringID;
+    cUILocaleInterface* locale = getScreen()->getEngine()->getLocaleInterface();
+    if (locale) {
+        const unsigned short* text = locale->getStringByHash(mStringID);
+        if (text) {
+            addUnicodeStringWrap(text);
+        }
+        setCached(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uitextscroll", func_003A1F90);
 
