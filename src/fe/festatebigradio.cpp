@@ -2,11 +2,27 @@
 #include "fe/festatecharequip.h"
 #include "ui/uitext.h"
 #include "fe/festatebigradio.h"
+#include "bx/hashname.h"
+#include "ui/uiengine.h"
+#include "main/ssxapp.h"
 INCLUDE_ASM("fe/festatebigradio", __20cFEStateAudioOptionsP9cUIEnginecb);
 
 INCLUDE_ASM("fe/festatebigradio", onCreateScreen__20cFEStateAudioOptions);
 
 INCLUDE_ASM("fe/festatebigradio", onDestroyScreen__20cFEStateAudioOptions);
+#ifdef SKIP_ASM
+// In game, sends the HUD event 4 (as cOVState::onDestroyScreen does).
+void cFEStateAudioOptions::onDestroyScreen()
+{
+    if (SSXApp->Game != 0) {
+        cUIState* hud = getEngine()->mStateStack.findState(GetHashValue32("hud"));
+        if (hud != 0) {
+            hud->handleEvent(4, 0);
+        }
+    }
+    cUIState::onDestroyScreen();
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", onGainTransition__20cFEStateAudioOptionsb);
 

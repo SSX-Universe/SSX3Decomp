@@ -8,6 +8,12 @@
 class cUIState;
 class cUIText;
 
+// The audio options screen. Only what decompiled code uses is declared.
+class cFEStateAudioOptions : public cFEState {
+public:
+    virtual void onDestroyScreen();
+};
+
 // The radio song-request screen. Members from the PSP build (mCharID at 0x48, mSongOrder[64], mNumSongs).
 class cFEStateRequestLine : public cFEState {
 public:
