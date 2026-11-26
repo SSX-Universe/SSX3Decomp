@@ -58,7 +58,8 @@ public:
     /* 0x1F0 */ char Unknown1F0[0x100];
     /* 0x2F0 */ float UberStateSec;
     /* 0x2F4 */ eUberState UberState;
-    /* 0x2F8 */ char Unknown2F8[0x108];
+    /* 0x2F8 */ float BoostPowerBar; // PSP 0xF18
+    /* 0x2FC */ char Unknown2FC[0x104];
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
     /* 0x420 */ char Unknown420[0xB0];
     /* 0x4D0 */ float DistanceLeft; // PSP 0x10E0

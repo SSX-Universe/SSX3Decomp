@@ -4,6 +4,7 @@
 #include "eamath.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
+#include "ai/rider.h"
 
 #ifdef SKIP_ASM
 // gDoCashAward and gPointsToCash in the PSP build; inlined on PS2. In game mode 4 on path 0, points pay cash.
@@ -480,6 +481,17 @@ int cRiderMetrix::calcTrickLevel(int points) const
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", evReset__12cRiderMetrixb);
+#ifdef SKIP_ASM
+// Returns the boost the reset costs.
+float cRiderMetrix::evReset(bool automatic)
+{
+    Totals.TotalPointsLostToResets += losePoints();
+    resetCurTrick();
+    resetComboChain();
+    Totals.NumResets++;
+    return automatic ? Rider->BoostPowerBar * -0.7f : Rider->BoostPowerBar * -0.1f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evFinishRace__12cRiderMetrix);
 #ifdef SKIP_ASM
