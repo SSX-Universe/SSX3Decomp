@@ -4,6 +4,16 @@
 #include "inseq/scriptplayermain.h"
 
 INCLUDE_ASM("inseq/inseq", __11cScriptHeapPci);
+#ifdef SKIP_ASM
+cScriptHeap::cScriptHeap(char* heap, int heapSize)
+{
+    mpHeap = heap;
+    mHeapSize = heapSize;
+    mpTopFreeBlock = (tFreeBlock*)mpHeap;
+    mpTopFreeBlock->pNext = 0;
+    mpTopFreeBlock->size = heapSize - 8;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", AllocMem__11cScriptHeapUi);
 

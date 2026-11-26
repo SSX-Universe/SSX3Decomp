@@ -5,11 +5,19 @@
 #include "inseq/scriptplayermain.h"
 
 class cInSeqComm;
-struct tFreeBlock;
+// A free span of the script heap. The block's memory starts at blockStart.
+struct tFreeBlock {
+    /* 0x0 */ unsigned int size;
+    /* 0x4 */ tFreeBlock* pNext;
+    /* 0x8 */ char blockStart;
+    /* 0x9 */ char padding[3];
+};
 
 // Script memory, carved into free blocks.
 class cScriptHeap {
 public:
+    cScriptHeap(char* heap, int heapSize);
+
     /* 0x0 */ char* mpHeap;
     /* 0x4 */ int mHeapSize;
     /* 0x8 */ tFreeBlock* mpTopFreeBlock;
