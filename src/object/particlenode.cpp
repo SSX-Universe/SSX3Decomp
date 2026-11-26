@@ -157,6 +157,14 @@ INCLUDE_ASM("object/particlenode", __14cMultiParticleP13tParticleDatai);
 INCLUDE_ASM("object/particlenode", __14cMultiParticleP14cBxReplayFrame);
 
 INCLUDE_ASM("object/particlenode", _$_14cMultiParticle);
+#ifdef SKIP_ASM
+cMultiParticle::~cMultiParticle()
+{
+    delete Particle;
+    delete[] InstIds;
+    delete Emitter;
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", setupMultiParticle__14cMultiParticle);
 
