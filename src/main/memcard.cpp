@@ -1578,6 +1578,13 @@ void cMCOverlayManager::WriteFailed(bool cancel)
 #endif
 
 INCLUDE_ASM("main/memcard", ReadData__17cMCOverlayManagerPci);
+#ifdef SKIP_ASM
+void cMCOverlayManager::ReadData(char* data, int size)
+{
+    mLoadedSize += size;
+    mpMemCard->ReadData(data, size);
+}
+#endif
 
 INCLUDE_ASM("main/memcard", ReadFailed__17cMCOverlayManager);
 #ifdef SKIP_ASM
