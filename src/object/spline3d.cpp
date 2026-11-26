@@ -15,7 +15,7 @@ float cSpline::calcLength()
 }
 #endif
 
-INCLUDE_ASM("object/spline3d", func_00345538);
+INCLUDE_ASM("object/spline3d", writeToReplayFrame__7cSplineP14cBxReplayFrame);
 
 INCLUDE_ASM("object/spline3d", readFromReplayFrame__7cSplineP14cBxReplayFrame);
 
