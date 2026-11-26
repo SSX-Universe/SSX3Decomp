@@ -27,6 +27,7 @@ struct tUIObjectBlock {
 };
 
 class cUIThing;
+class cUIInput;
 
 struct tUIKCPBase;
 
@@ -37,6 +38,7 @@ public:
     cUIThread* getPrimaryThread();
     void playFrameByThread(cUIThread* thread);
     void update();
+    bool onInput(const cUIInput* input);
     cUIThing* getObjectByHashName(unsigned int hashname);
     cUIThread* playFrame(unsigned short frame, cUIThread::tType type);
     void jumpToFrame(unsigned short frame);
