@@ -671,6 +671,12 @@ int cSSXScriptEngine::GetNISListPlayState(eNISList list)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetNISListLength__16cSSXScriptEngine8eNISList);
+#ifdef SKIP_ASM
+int cSSXScriptEngine::GetNISListLength(eNISList list)
+{
+    return mpNISLists[list].GetLength();
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00279270);
 
