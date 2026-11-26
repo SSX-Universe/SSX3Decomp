@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "animation/animsequencer.h"
 
 INCLUDE_ASM("animation/animsequencer", func_00313508);
@@ -40,6 +41,17 @@ void cAnimSequence::fadeOutAndExpire(float time)
 INCLUDE_ASM("animation/animsequencer", addTrigger__13cAnimSequencefi);
 
 INCLUDE_ASM("animation/animsequencer", addEndTrigger__13cAnimSequencei);
+#ifdef SKIP_ASM
+void cAnimSequence::addEndTrigger(int trigger)
+{
+    tTrigger* t = new ("AnimTrigger", 0x20000000, 0) tTrigger;
+    t->ID = trigger;
+    t->IsEndTrigger = true;
+    t->TriggerTime = 0.0f;
+    t->Next = Triggers;
+    Triggers = t;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", func_00313B38);
 

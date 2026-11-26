@@ -35,6 +35,7 @@ public:
     void removeAllTriggers();
     void fadeWeight(float target, float time);
     void fadeOutAndExpire(float time);
+    void addEndTrigger(int trigger);
     void removeEndTrigger(int trigger);
     void setSubAnimWeight(int index, float weight);
     void setSubAnimTime(int index, float time);
