@@ -10,12 +10,23 @@ class cUIThing;
 class cPDATemplate : public cListNode {
 };
 
+// What the overlay manager does next (PSP values).
+enum tOVManagerStatus {
+    kOVSTATUS_IDLE = 0,
+    kOVSTATUS_GOTONEXT = 1,
+    kOVSTATUS_EXIT = 2,
+    kOVSTATUS_PURGENORMAL = 3,
+    kOVSTATUS_GOTOMAP = 4,
+};
+
 // Manages the overlay states. Its unit isn't split yet; only what decompiled code uses is declared.
 class cOVStateManager {
 public:
     static void removePDATemplate();
+    static void setStatus(tOVManagerStatus status) { mStatus = status; }
 
     static cPDATemplate* mpPDATemplate;
+    static tOVManagerStatus mStatus; // gp-0x9F4
 };
 
 // An overlay (in-game menu) state. Members from the PSP build (bools are 4 bytes on the PS2). Only what
