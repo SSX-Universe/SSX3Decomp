@@ -89,6 +89,7 @@ public:
     bool AttachScript(void* scriptData, int index);
     void* DetachScript(int scriptIndex);
     int GetRequestHandleFromPlayer(cScriptPlayerMain* pPlayer);
+    void* GetRequestUserData(cScriptPlayerMain* pPlayer);
     void StopScript(int requestHandle);
     cScriptPlayerMain* GetRequestPlayerByReqHandle(int requestHandle);
     int GetRequestScriptIndex(int requestHandle);

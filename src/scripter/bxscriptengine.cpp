@@ -210,7 +210,7 @@ void cBXScriptEngine::OnInSeqRemoteScriptPlayerDiscard(cScriptPlayerMain* pPlaye
 }
 #endif
 
-INCLUDE_ASM("scripter/bxscriptengine", func_00282BB0);
+INCLUDE_ASM("scripter/bxscriptengine", GetRequestUserData__15cBXScriptEngineP17cScriptPlayerMain);
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282BC0);
 
