@@ -12,6 +12,8 @@ class cFont;
 // The UI's fonts. Only the font table is declared; each entry is 0xC bytes (hash, file name, font).
 struct cUIFontEntry {
     cFont* getFont() { return mpFont; }
+    void setHashName(unsigned int hashName) { mHashID = hashName; }
+    void setFileName(const char* pFileName) { mpFileName = pFileName; }
 
     /* 0x0 */ unsigned int mHashID;
     /* 0x4 */ const char* mpFileName;
@@ -21,9 +23,11 @@ struct cUIFontEntry {
 class cUIFontInterface {
 public:
     cFont* getFont(unsigned char index) { return mFontEntry[index].getFont(); }
+    void addFontEntry(int index, char* pFileName, unsigned int hashName);
 
     /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ cUIFontEntry mFontEntry[4];
+    /* 0x34 */ char mFontCount;
 };
 
 // Localised string lookup used by the UI. Size 0x8, vtable pointer at 0x4. The virtual order is from the
