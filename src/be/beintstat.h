@@ -25,6 +25,7 @@ public:
     static cBEStatInterface* getThis();
 
     int getSpeed(int rider) const;
+    int getAccel(int rider) const;
 
     static cBEStatInterface* instance;
     static tBEStatDB currentStat[2][10]; // [profile][character] on the PS2 (currentStat[4] in the PSP build)
