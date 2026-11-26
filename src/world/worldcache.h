@@ -9,11 +9,33 @@
 class tStreamDataHeader;
 class cChunkResolve;
 
-// The allocator for one loaded section's memory. Only the destructor is declared.
+// A block of world memory (PSP layout, bool is 4 bytes on the PS2).
+struct tWorldMemBlock {
+    /* 0x00 */ char* pBaseMem;
+    /* 0x04 */ int iBaseSize;
+    /* 0x08 */ int iOffset;
+    /* 0x0C */ int iPad;
+    /* 0x10 */ bool bActive;
+    /* 0x14 */ tWorldMemBlock* pNext;
+};
+
+// Owns a pool of world memory blocks. Only what decompiled code uses is declared.
+class cWorldBlockAllocator {
+public:
+    void releaseBlock(tWorldMemBlock* block);
+};
+
+// The allocator for one loaded section's memory. Only the members used by decompiled code are declared.
 class cSectionBlockAllocator {
 public:
     ~cSectionBlockAllocator();
     void releaseBlocks();
+
+    /* 0x00 */ cWorldBlockAllocator* m_pBlockAllocator;
+    /* 0x04 */ unsigned int m_uiSectionID;
+    /* 0x08 */ unsigned int m_uiNumBlocks;
+    /* 0x0C */ tWorldMemBlock* m_pAllocBlocks;
+    /* 0x10 */ tWorldMemBlock* m_pMRUBlock;
 };
 
 // The world's memory blocks. Only the destructor is needed so far.

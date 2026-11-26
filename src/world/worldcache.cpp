@@ -10,7 +10,7 @@ INCLUDE_ASM("world/worldcache", func_003A76C0);
 
 INCLUDE_ASM("world/worldcache", func_003A7768);
 
-INCLUDE_ASM("world/worldcache", func_003A7790);
+INCLUDE_ASM("world/worldcache", releaseBlock__20cWorldBlockAllocatorP14tWorldMemBlock);
 
 INCLUDE_ASM("world/worldcache", func_003A77B0);
 
@@ -23,6 +23,18 @@ cSectionBlockAllocator::~cSectionBlockAllocator()
 #endif
 
 INCLUDE_ASM("world/worldcache", releaseBlocks__22cSectionBlockAllocator);
+#ifdef SKIP_ASM
+// Returns every block of the section to the pool.
+void cSectionBlockAllocator::releaseBlocks()
+{
+    while (m_pAllocBlocks != 0) {
+        tWorldMemBlock* next = m_pAllocBlocks->pNext;
+        m_pBlockAllocator->releaseBlock(m_pAllocBlocks);
+        m_pAllocBlocks = next;
+        m_uiNumBlocks--;
+    }
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", func_003A7878);
 
