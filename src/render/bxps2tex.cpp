@@ -50,7 +50,19 @@ INCLUDE_ASM("render/bxps2tex", func_00367078);
 
 INCLUDE_ASM("render/bxps2tex", func_003670E0);
 
-INCLUDE_ASM("render/bxps2tex", cPSPGraphicsMan_NewNonBindTexID);
+INCLUDE_ASM("render/bxps2tex", NewNonBindTexID__10cPS2TexMan);
+#ifdef SKIP_ASM
+// Takes a slot off the free list and gives it a new texture record. Returns the slot index.
+int cPS2TexMan::NewNonBindTexID()
+{
+    tPS2TexSlot* slot = FreeNonBindSlot;
+    int id = slot - TexSlots;
+    FreeNonBindSlot = slot->NextFree;
+    NumNonBindTextures++;
+    TexSlots[id].Info = new ("NBTexInfo", 0x21000000, 0) tPS2TexInfo;
+    return id;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_003671C8);
 
@@ -60,7 +72,7 @@ INCLUDE_ASM("render/bxps2tex", NewBindTexID__10cPS2TexMani);
 #ifdef SKIP_ASM
 void cPS2TexMan::NewBindTexID(int id)
 {
-    TexInfo[id] = new ("BTexInfo", 0x21000000, 0) tPS2TexInfo;
+    TexSlots[id].Info = new ("BTexInfo", 0x21000000, 0) tPS2TexInfo;
     NumBindTextures++;
 }
 #endif
