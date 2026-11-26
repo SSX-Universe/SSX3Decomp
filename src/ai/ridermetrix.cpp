@@ -194,6 +194,14 @@ float cRiderMetrix::getCurTrickPower() const
 INCLUDE_ASM("ai/ridermetrix", getCurTrickStyleSubPoints__C12cRiderMetrix);
 
 INCLUDE_ASM("ai/ridermetrix", getCurTrickPoints__C12cRiderMetrix);
+#ifdef SKIP_ASM
+// Rounded down to a multiple of 10.
+int cRiderMetrix::getCurTrickPoints() const
+{
+    int points = static_cast<int>(mPointsMultiplier * CurTrickPower * 10000.0f + 5.0f);
+    return points - points % 10;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", getCurTrickPointsWithMult__C12cRiderMetrix);
 
