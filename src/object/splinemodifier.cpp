@@ -24,6 +24,24 @@ INCLUDE_ASM("object/splinemodifier", updateRootTransform__15cSplineModifier);
 INCLUDE_ASM("object/splinemodifier", updateIntersectInfo__15cSplineModifierR14tIntersectInfo);
 
 INCLUDE_ASM("object/splinemodifier", signal__15cSplineModifierif);
+#ifdef SKIP_ASM
+// Signal 400 sets the speed, 401 restarts the spline, 402 reverses the direction; each one restarts it.
+void cSplineModifier::signal(int signal, float value)
+{
+    if (signal == 400) {
+        setSpeed(value);
+        State.Complete = false;
+        State.Start = true;
+    } else if (signal == 401) {
+        State.Complete = false;
+        State.Start = true;
+    } else if (signal == 402) {
+        State.Velocity = -State.Velocity;
+        State.Complete = false;
+        State.Start = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", writeToReplayFrame__15cSplineModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,308 | 15.29% |
+| Matching | 2,310 | 15.31% |
 | Partial | 47 | 0.31% |
-| Not started | 12,737 | 84.40% |
+| Not started | 12,735 | 84.38% |
 | **Total** | **15,092** | |
 
-Code matched: 158,792 of 3,321,884 bytes (4.78%).
+Code matched: 159,040 of 3,321,884 bytes (4.79%).
 
 ## Per-file summary
 
@@ -73,6 +73,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commsystem` | 12 | 0 | 8 | 20 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `camera/cameracontroller` | 11 | 0 | 5 | 16 |
+| `object/splinemodifier` | 11 | 0 | 18 | 29 |
 | `util/objectinterface` | 11 | 0 | 11 | 22 |
 | `world/world` | 11 | 0 | 8 | 19 |
 | `ai/rideranim` | 10 | 0 | 24 | 34 |
@@ -80,7 +81,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/game` | 10 | 0 | 27 | 37 |
 | `main/gamestate` | 10 | 0 | 10 | 20 |
 | `network/gamecomm` | 10 | 0 | 27 | 37 |
-| `object/splinemodifier` | 10 | 0 | 19 | 29 |
 | `replay/frameptr` | 10 | 0 | 5 | 15 |
 | `sound/bankmonitor` | 10 | 0 | 18 | 28 |
 | `world/chunkresolve` | 10 | 0 | 15 | 25 |
@@ -181,6 +181,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/railmodifier` | 2 | 0 | 2 | 4 |
 | `object/spline3d` | 2 | 0 | 1 | 3 |
 | `render/bxps2tex` | 2 | 0 | 46 | 48 |
+| `render/irradiance` | 2 | 0 | 2 | 4 |
 | `scripter/scriptentitycam` | 2 | 0 | 1 | 3 |
 | `sound/asyncsys` | 2 | 0 | 6 | 8 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
@@ -570,7 +571,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `path/basepath` | 1 | 0 | 2 | 3 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
-| `render/irradiance` | 1 | 0 | 3 | 4 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
@@ -7249,7 +7249,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/splinemodifier`
 
-10 matching, 0 partial, 19 not started (29 total)
+11 matching, 0 partial, 18 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7260,6 +7260,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMultiSplineModifier::postUpdate` | Matching | 100.00% | 48 |
 | `cSplineModifier::setSpeed(float)` | Matching | 99.75% | 16 |
 | `cMultiSplineModifier::setSpeed(float)` | Matching | 99.75% | 16 |
+| `cSplineModifier::signal(int, float)` | Matching | 96.67% | 120 |
 | `cMultiSplineModifier::getRootTransform(tInstanceRecord *)` | Matching | 96.43% | 112 |
 | `cSplineModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.45% | 88 |
 | `cMultiSplineModifier::updateRootTransform` | Matching | 87.50% | 32 |
@@ -7431,10 +7432,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/irradiance`
 
-1 matching, 0 partial, 3 not started (4 total)
+2 matching, 0 partial, 2 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cIrradianceDataBase::GetIDByName(char const *)` | Matching | 96.88% | 128 |
 | `cIrradianceDataBase::Get(int)` | Matching | 90.00% | 40 |
 
 ### `render/lightman`

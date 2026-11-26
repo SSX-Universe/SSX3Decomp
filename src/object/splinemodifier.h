@@ -58,6 +58,7 @@ public:
 class cSplineModifier : public cTransformModifier {
 public:
     virtual ~cSplineModifier();
+    void signal(int signal, float value);
     void setSpeed(float speed);
     void writeToReplayFrame(cBxReplayFrame* data);
 
