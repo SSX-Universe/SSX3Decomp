@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "animation/animsequencer.h"
+#include "eamath.h"
 
 INCLUDE_ASM("animation/animsequencer", func_00313508);
 
@@ -117,6 +118,22 @@ void cAnimSequence::setSubAnimType(int index, eSequenceType type)
 INCLUDE_ASM("animation/animsequencer", func_00313D58);
 
 INCLUDE_ASM("animation/animsequencer", getNetWeight__13cAnimSequencei);
+#ifdef SKIP_ASM
+// A sub-animation's blend weight, faded near its start and end.
+float cAnimSequence::getNetWeight(int index)
+{
+    float weight = CurrentWeight * SubAnims[index].Weight;
+    float totalTime = SubAnims[index].TotalTime;
+    float time = SubAnims[index].Time;
+    if (time < StartFadeTime) {
+        weight = EA::Math::fMin(time / StartFadeTime, weight);
+    }
+    if (totalTime - time < EndFadeTime) {
+        weight = EA::Math::fMin((totalTime - time) / EndFadeTime, weight);
+    }
+    return weight;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", writeToReplayFrame__13cAnimSequenceP14cBxReplayFrame);
 
