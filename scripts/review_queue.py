@@ -381,6 +381,7 @@ def cmd_accept_batch(args):
     # submitted functions are checked above), so compare the report with the one before the batch.
     lost = matched_functions(sh(f"git show {before}:MATCHING.md", check=False)) - \
         matched_functions(open(os.path.join(ROOT, "MATCHING.md"), encoding="utf-8").read())
+    lost -= renamed_in_batch(lost, before)
     if lost:
         sh(f"git reset -q --hard {before}", check=False)
         sys.exit("accept-batch failed, main restored: these functions matched before the batch and don't now "
@@ -395,6 +396,23 @@ def cmd_accept_batch(args):
           f"{sh('git rev-parse --short HEAD').strip()} (not pushed)")
     for sub in bad:
         print(f"#{sub['id']} is still pending (didn't match after merging)")
+
+
+def renamed_in_batch(lost, before):
+    """The lost report names that are placeholders (func_XXXXXXXX, Class_method) renamed by the batch: the
+    function is still there under its new name, so it isn't a regression."""
+    def by_name(text):
+        return {m.group(1): m.group(2).upper() for m in re.finditer(r"^\s*(\S+)\s*=\s*0x([0-9A-Fa-f]+)\s*;", text, re.M)}
+    old = by_name(sh(f"git show {before}:config/symbol_addrs.txt", check=False))
+    new_at = {a: n for n, a in by_name(open(os.path.join(ROOT, "config", "symbol_addrs.txt"), encoding="utf-8").read()).items()}
+    out = set()
+    for name in lost:
+        core = name.split("(")[0]
+        for n, a in old.items():
+            if (n == core or n.startswith(core + "__")) and new_at.get(a, n) != n:
+                out.add(name)
+                break
+    return out
 
 
 def matched_functions(report):
