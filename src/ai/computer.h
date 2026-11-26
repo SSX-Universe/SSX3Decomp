@@ -2,8 +2,7 @@
 #define AI_COMPUTER_H
 
 #include "common.h"
-
-class cRider;
+#include "ai/riderhandler.h"
 
 // The computer rider's command while wiped out (PSP layout).
 struct tWipeoutCmd {
@@ -12,9 +11,22 @@ struct tWipeoutCmd {
     unsigned int Recover : 1;
 };
 
-// A computer-controlled rider. Only the members used by decompiled code are declared.
-class cComputer {
+// The computer rider's state, saved into replays as one block. Size 0x150 on PS2 (0xD0 on PSP). Only the
+// members used by decompiled code are declared.
+class cComputerState {
 public:
+    /* 0x000 */ char Unknown000[0x8C];
+    /* 0x08C */ int GrabHistoryCounter[15];
+    /* 0x0C8 */ int UberHistoryCounter[15];
+    /* 0x104 */ int TweakHistoryCounter[15];
+    /* 0x140 */ char Unknown140[0x10];
+};
+
+// A computer-controlled rider; cComputerState is at 0xDF0. Only the members used by decompiled code are
+// declared.
+class cComputer : public cRiderHandler, public cComputerState {
+public:
+    void writeToReplayFrame(cReplayFramePtr* frame);
     void initRiderDifficulty();
     void updateRiderDifficulty();
     void resetCounters();
@@ -23,13 +35,6 @@ public:
     bool checkForAttack(int aiIndex);
     int myOpponentIndex();
     cRider* getRival();
-
-    /* 0x000 */ char Unknown000[0x18];
-    /* 0x018 */ cRider* Rider;
-    /* 0x01C */ char Unknown01C[0xE60];
-    /* 0xE7C */ int GrabHistoryCounter[15];
-    /* 0xEB8 */ int UberHistoryCounter[15];
-    /* 0xEF4 */ int TweakHistoryCounter[15];
 };
 
 #endif /* AI_COMPUTER_H */

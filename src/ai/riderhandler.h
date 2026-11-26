@@ -31,6 +31,9 @@ enum eControlState {
     CS_Num = 14,
 };
 
+class cRider;
+class cReplayFramePtr;
+
 // Drives a rider's physics state machine. The PS2 offsets differ from the PSP build (MotionState is at 0x7F4
 // there). Only the members used by decompiled code are declared.
 class cRiderHandler {
@@ -41,10 +44,14 @@ public:
     void _setControlState(eControlState state);
     void loseMotionState(eMotionState state);
     void gainMotionState(eMotionState state);
+    void writeToReplayFrame(cReplayFramePtr* frame);
 
-    /* 0x000 */ char Unknown000[0xDE0];
+    /* 0x000 */ char Unknown000[0x18];
+    /* 0x018 */ cRider* Rider;
+    /* 0x01C */ char Unknown01C[0xDC4];
     /* 0xDE0 */ eMotionState MotionState;
     /* 0xDE4 */ eControlState ControlState;
+    /* 0xDE8 */ char UnknownDE8[0x8];
 };
 
 #endif /* AI_RIDERHANDLER_H */
