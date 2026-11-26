@@ -38,6 +38,7 @@ inline int cSplineSegment::getNumSegments() const { return mpSpline->mNumSegment
 // A spline placed in the world. Only the members used by decompiled code are declared.
 class cSpline {
 public:
+    float getLength() const { return Length; }
     cSplineSegment* getStartSegment() { return Seg->getStartSegment(); }
     int getNumSegments() { return Seg->getNumSegments(); }
     float calcLength();
