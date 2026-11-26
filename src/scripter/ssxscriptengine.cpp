@@ -283,6 +283,16 @@ bool tNISList::IsPlayingScriptOwner(cScriptPlayerMain* player)
 INCLUDE_ASM("scripter/ssxscriptengine", func_00277248);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsPausedPendingNextScript__8tNISList);
+#ifdef SKIP_ASM
+bool tNISList::IsPausedPendingNextScript()
+{
+    bool paused = false;
+    if (mState == 3) {
+        paused = mPausedOnNextScriptLoading != 0;
+    }
+    return paused;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsInTransition__8tNISList);
 #ifdef SKIP_ASM

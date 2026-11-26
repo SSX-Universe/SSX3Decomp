@@ -224,6 +224,7 @@ struct tNISList {
     bool IsPlayingScriptOwner(cScriptPlayerMain* player);
     void OnScriptPlay(int requestHandle, cScriptPlayerMain* player);
     int GetPlayState();
+    bool IsPausedPendingNextScript();
 
     /* 0x00 */ cSSXScriptEngine* mpNISEngine;
     /* 0x04 */ bool mIsCutSceneHandler;
