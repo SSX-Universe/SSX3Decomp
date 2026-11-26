@@ -38,6 +38,7 @@ public:
     eMotionState _getMotionState() const { return MotionState; }
     eControlState _getControlState() const { return ControlState; }
     void _setMotionState(eMotionState state);
+    void _setControlState(eControlState state);
     void loseMotionState(eMotionState state);
     void gainMotionState(eMotionState state);
 
