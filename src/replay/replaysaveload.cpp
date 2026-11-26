@@ -1,6 +1,7 @@
 #include "common.h"
 #include "realmem.h"
 #include "replay/replay.h"
+#include "be/be.h"
 
 INCLUDE_ASM("replay/replaysaveload", writeBuffered__7cReplay);
 
@@ -90,6 +91,15 @@ void cReplay::writeInputStart()
 INCLUDE_ASM("replay/replaysaveload", writeInput__7cReplay);
 
 INCLUDE_ASM("replay/replaysaveload", writePadStart__7cReplay);
+#ifdef SKIP_ASM
+// Clears the staging buffer and works out how much padding brings the save up to its full size.
+void cReplay::writePadStart()
+{
+    MEM_fill(WriteTmp, 0, 0xC800);
+    WriteRemaining = 0x7FFF8 - (cBE::getBE()->getDataSize() + WriteSaveSize);
+    WriteState++;
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", writePad__7cReplay);
 #ifdef SKIP_ASM

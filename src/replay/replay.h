@@ -80,6 +80,7 @@ public:
     void eventWipeout(int index, const tRiderStats& stats);
     int countHighlights(int player, bool ranked) const;
     void applyBucket(int bucket);
+    void writePadStart();
     void writePad();
     void restoreFrame(cReplayFrame* frame);
     void addReplayFrame(cReplayFrame* frame);
