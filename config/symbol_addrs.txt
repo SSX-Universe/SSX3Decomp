@@ -5055,6 +5055,7 @@ TheAppMan = 0x004A5B64;
 _10cBELibrary$profileLib = 0x004A6CA8;
 gCamTriggerMan = 0x004C5830; // size:0x5C
 GMrandom = 0x004C9548;
+_15cRenderStateMan$m_state = 0x004FA370; // size:0x780
 BXrandom = 0x004FF018;
 AIrandom = 0x004FF030;
 _8t4Vector$Zero = 0x004FF120; // size:0x10
