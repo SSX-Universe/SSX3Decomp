@@ -1,10 +1,23 @@
 #include "common.h"
+#include "be/beintbagt.h"
+#include "bx/memman.h"
 
-INCLUDE_ASM("be/beintbagt", cBEBAGTInterface_getThis);
+INCLUDE_ASM("be/beintbagt", getThis__16cBEBAGTInterface);
+#ifdef SKIP_ASM
+cBEBAGTInterface* cBEBAGTInterface::getThis()
+{
+    if (instance == 0) {
+        instance = new ("BEBAGTInt", 0, 0) cBEBAGTInterface;
+        instance->discard();
+        instance->bIsActive = false;
+    }
+    return instance;
+}
+#endif
 
-INCLUDE_ASM("be/beintbagt", func_0014F960);
+INCLUDE_ASM("be/beintbagt", submit__16cBEBAGTInterface);
 
-INCLUDE_ASM("be/beintbagt", func_0014FAD0);
+INCLUDE_ASM("be/beintbagt", discard__16cBEBAGTInterface);
 
 INCLUDE_ASM("be/beintbagt", func_0014FC40__Fi);
 
