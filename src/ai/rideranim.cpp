@@ -2,6 +2,8 @@
 #include "ai/rideranim.h"
 #include "animation/animsequencer.h"
 #include "ai/rider.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("ai/rideranim", updatePosNegSlider__10cRiderAnimP14cAnimSequencerP13cAnimSequencef15tGameAnimDataIDT4f);
 
@@ -115,6 +117,14 @@ tAIAnimID cRiderAnim::onExpireNOP(cAnimSequencer* sequencer, cAnimSequence* sequ
 #endif
 
 INCLUDE_ASM("ai/rideranim", triggerAnimSound__10cRiderAnimUs);
+#ifdef SKIP_ASM
+void cRiderAnim::triggerAnimSound(unsigned short tag)
+{
+    if (Rider != 0) {
+        gSSXAudio->PlayAniTag(Rider, tag);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", mapAIDToGAD__C10cRiderAnim9tAIAnimID);
 

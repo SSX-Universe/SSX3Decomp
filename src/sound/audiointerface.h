@@ -7,8 +7,8 @@ class cSSXAudio;
 class cCamera;
 class cSSXApp;
 
-// The audio system (unnamed small-data global): every game-side audio call goes through bxAudio().
-extern cSSXAudio* D_004A3500;
+// The audio system: every game-side audio call goes through bxAudio().
+extern cSSXAudio* gSSXAudio;
 
 // Static accessors the game uses to reach the audio system. Only the members decompiled so far are declared.
 class cAudioInterface {

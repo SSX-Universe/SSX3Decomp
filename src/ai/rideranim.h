@@ -84,6 +84,7 @@ public:
 class cRiderAnim : public cRiderAnimBase {
 public:
     void linkToRider(cRider* rider);
+    void triggerAnimSound(unsigned short tag);
     void onExpireINTO_FL_STAND(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireINTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireINTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);

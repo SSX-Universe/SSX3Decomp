@@ -42,6 +42,7 @@ public:
     void RiderCreated(cRider* rider);
     void RiderDeleted(cRider* rider);
     void StopRiderSound(cRider* rider);
+    void PlayAniTag(cRider* rider, int tag);
     int BEAudioModeToAudioMode(unsigned char mode);
     float GetCurrSetVolume(eVolumeControl control);
     int GetSFXVolume();
