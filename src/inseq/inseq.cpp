@@ -158,6 +158,22 @@ INCLUDE_ASM("inseq/inseq", func_00273860);
 INCLUDE_ASM("inseq/inseq", func_002738F8);
 
 INCLUDE_ASM("inseq/inseq", __19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+cScriptPlayerEntity::cScriptPlayerEntity()
+{
+    mpData = 0;
+    mpOwner = 0;
+    mpUserData = 0;
+    mpBlockHeader = 0;
+    mpVariationTable = 0;
+    mCurrVariation = 0;
+    mpSystemHeader = 0;
+    mpHeader = 0;
+    mpChannelPlayers = 0;
+    mIsPlaying = false;
+    mpEntityComm = 0;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00273970);
 

@@ -6,6 +6,8 @@
 
 class cScriptPlayerEntity;
 class cScriptPlayerChannel;
+class cInSeqCommEntity;
+struct tInSeqScriptEntityBlockHeader;
 
 // Something an in-game sequence can lock and release. Only a vtable.
 class cInSeqCommEntity {
@@ -27,20 +29,26 @@ struct tInSeqEntityHeader {
 // Size 0x3C. Only the members used by decompiled code are declared.
 class cScriptPlayerEntity {
 public:
+    cScriptPlayerEntity();
     void SetEntityComm(cInSeqCommEntity* comm);
     int GetCurrVariation();
     int GetScriptLength();
     unsigned int GetProjectID();
     cScriptPlayerChannel* GetChannel(int index);
 
-    /* 0x0 */ char Unknown0[0x8];
+    /* 0x0 */ char Unknown0[0x4];
+    /* 0x4 */ const char* mpData;
     /* 0x8 */ cScriptPlayerMain* mpOwner;
-    /* 0xC */ char UnknownC[0xC];
+    /* 0xC */ void* mpUserData;
+    /* 0x10 */ tInSeqScriptEntityBlockHeader* mpBlockHeader;
+    /* 0x14 */ unsigned int* mpVariationTable;
     /* 0x18 */ int mCurrVariation;
     /* 0x1C */ tInSeqEntityHeader* mpSystemHeader;
-    /* 0x20 */ char Unknown20[0x4];
+    /* 0x20 */ const char* mpHeader;
     /* 0x24 */ cScriptPlayerChannel** mpChannelPlayers;
-    /* 0x28 */ char Unknown28[0x14];
+    /* 0x28 */ bool mIsPlaying;
+    /* 0x2C */ cInSeqCommEntity* mpEntityComm;
+    /* 0x30 */ char Unknown30[0xC];
 
     cScriptPlayerMain* GetOwner() { return mpOwner; }
 };
