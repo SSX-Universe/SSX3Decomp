@@ -288,6 +288,7 @@ public:
     void DeInit();
     void ResetNISList(eNISList list);
     int GetNISListPlayState(eNISList list);
+    int GetNISListLength(eNISList list);
     void ClearNISPlayListState();
     int GetNextAvailableAsyncBankID();
     void UpdateLoad();
