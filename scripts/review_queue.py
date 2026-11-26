@@ -16,6 +16,8 @@ docs/style_guide.md before accepting.
 import json, os, re, subprocess, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from pathlib import Path
+ROOT_PATH = Path(ROOT)
 SERVER = os.environ.get("DECOMP_SERVER", "http://127.0.0.1:8765")
 ALLOWED_PATHS = ("src/", "include/", "config/symbol_addrs.txt", "docs/problematic_functions.md",
                  "docs/unnamed_symbols.md", "docs/notes/")
@@ -198,14 +200,89 @@ def cmd_accept(args):
     print(f"accepted #{sub['id']}; main is now {sh('git rev-parse --short HEAD').strip()} (not pushed)")
 
 
+SYMS_PATH = "config/symbol_addrs.txt"
+SYM_ENTRY = re.compile(r"\s*(\S+)\s*=\s*0x([0-9A-Fa-f]+)\s*;")
+
+
+def sym_entries(text):
+    """address -> (name, line) for a symbol_addrs.txt text."""
+    out = {}
+    for line in text.splitlines():
+        m = SYM_ENTRY.match(line)
+        if m:
+            out.setdefault(int(m.group(2), 16), (m.group(1), line.strip()))
+    return out
+
+
+def resolve_symbols(ours_text, theirs_text):
+    """Union of two symbol_addrs.txt versions, sorted by address. Where an address has two names, main's
+    (ours) wins and the submission's name is returned for renaming. Returns (text, renames) or raises
+    ValueError when one name ends up at two addresses."""
+    ours, theirs = sym_entries(ours_text), sym_entries(theirs_text)
+    merged, renames = dict(ours), {}
+    for addr, (name, line) in theirs.items():
+        if addr in merged:
+            if merged[addr][0] != name:
+                renames[name] = merged[addr][0]
+            continue
+        merged[addr] = (name, line)
+    seen = {}
+    for addr, (name, _line) in merged.items():
+        if name in seen:
+            raise ValueError(f"{name} would be at both 0x{seen[name]:08X} and 0x{addr:08X}")
+        seen[name] = addr
+    return "\n".join(line for _a, (_n, line) in sorted(merged.items())) + "\n", renames
+
+
+def rename_include_asm(renames):
+    for path in (ROOT_PATH / "src").rglob("*.cpp"):
+        text = path.read_text(encoding="utf-8", errors="surrogateescape")
+        new = re.sub(r'(INCLUDE_ASM\("[^"]+",\s*)([^)\s]+)(\s*\))',
+                     lambda m: m.group(1) + renames.get(m.group(2), m.group(2)) + m.group(3), text)
+        if new != text:
+            path.write_text(new, encoding="utf-8", errors="surrogateescape")
+
+
 def merge_submission(sub):
-    """Merge one submission into the current branch; False (and the merge undone) on a conflict."""
-    r = subprocess.run(f"git -c user.name=GlitcherOG -c user.email=54088472+GlitcherOG@users.noreply.github.com "
-                       f"merge -q --no-ff -m 'Merge agent submission #{sub['id']}: {sub['symbol']}' {sub['commit_sha']}",
+    """Merge one submission into the current branch; False (and the merge undone) on a conflict.
+
+    symbol_addrs.txt is one sorted entry per line, so a conflict there alone is resolved mechanically:
+    both sides' entries are kept and re-sorted; where an address got two names, main's wins and the
+    submission's INCLUDE_ASM lines are renamed to it; a name landing at two addresses is a real conflict."""
+    msg = f"Merge agent submission #{sub['id']}: {sub['symbol']}"
+    ident = "git -c user.name=GlitcherOG -c user.email=54088472+GlitcherOG@users.noreply.github.com"
+    r = subprocess.run(f"{ident} merge -q --no-ff -m '{msg}' {sub['commit_sha']}",
                        cwd=ROOT, shell=True, capture_output=True, text=True, executable="/bin/bash")
     if r.returncode != 0:
-        sh("git merge --abort", check=False)
+        conflicted = sh("git diff --name-only --diff-filter=U", check=False).split()
+        if conflicted != [SYMS_PATH]:
+            sh("git merge --abort", check=False)
+            return False
+        try:
+            text, renames = resolve_symbols(sh(f"git show :2:{SYMS_PATH}"), sh(f"git show :3:{SYMS_PATH}"))
+        except ValueError as e:
+            print(f"#{sub['id']}: symbol_addrs.txt conflict not resolvable ({e})")
+            sh("git merge --abort", check=False)
+            return False
+        (ROOT_PATH / SYMS_PATH).write_text(text, encoding="utf-8")
+        if renames:
+            rename_include_asm(renames)
+            print(f"#{sub['id']}: kept main's names for " + ", ".join(f"{a} -> {b}" for a, b in renames.items()))
+        sh("git add -A src config", check=False)
+        sh(f"{ident} commit -q --no-verify -m '{msg} (symbol_addrs.txt merged and re-sorted)'")
+        print(f"#{sub['id']}: resolved the symbol_addrs.txt conflict")
+        return True
+    # A clean merge can still leave the file unsorted (an entry placed by an older rename_symbol.py).
+    current = (ROOT_PATH / SYMS_PATH).read_text(encoding="utf-8")
+    try:
+        text, _ = resolve_symbols(current, "")
+    except ValueError as e:
+        print(f"#{sub['id']}: {e}")
+        sh("git reset -q --hard HEAD~1", check=False)
         return False
+    if text != current:
+        (ROOT_PATH / SYMS_PATH).write_text(text, encoding="utf-8")
+        sh(f"git add {SYMS_PATH} && {ident} commit -q --no-verify --amend --no-edit", check=False)
     return True
 
 
