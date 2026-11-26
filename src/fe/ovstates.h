@@ -22,6 +22,7 @@ enum tOVManagerStatus {
 // Manages the overlay states. Its unit isn't split yet; only what decompiled code uses is declared.
 class cOVStateManager {
 public:
+    static void addPDATemplate();
     static void removePDATemplate();
     static void setStatus(tOVManagerStatus status) { mStatus = status; }
 
