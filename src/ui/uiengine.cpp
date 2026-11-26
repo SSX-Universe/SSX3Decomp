@@ -50,6 +50,17 @@ cTextureElement* cUITextureBank::getElementByHashname(unsigned int hash)
 INCLUDE_ASM("ui/uiengine", func_003983B8);
 
 INCLUDE_ASM("ui/uiengine", getFontByHashName__16cUIFontInterfaceUi);
+#ifdef SKIP_ASM
+cFont* cUIFontInterface::getFontByHashName(unsigned int hashName)
+{
+    for (char i = 0; i < mFontCount; i++) {
+        if (mFontEntry[i].getHashName() == hashName) {
+            return mFontEntry[i].getFont();
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uiengine", purgeFonts__16cUIFontInterface);
 
