@@ -230,6 +230,15 @@ void cKeyboardPopup::setDisableShiftNumbers(bool disable)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", setIncludeQuickKeyRow__14cKeyboardPopupb);
+#ifdef SKIP_ASM
+// Puts the top row (ESC and Q1-Q10) into both layouts, or takes it out.
+void cKeyboardPopup::setIncludeQuickKeyRow(bool include)
+{
+    for (int key = eKeyboard_ESC; key <= eKeyboard_Q10; key++) {
+        setIncludeKey((eScreenFullKeyboard)key, include, eKeyStateType_Both);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", setScale__14cKeyboardPopupP7cUIText);
 #ifdef SKIP_ASM
