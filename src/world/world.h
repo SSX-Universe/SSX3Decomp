@@ -16,6 +16,7 @@ public:
     void init();
     tPolyModelList* getPolyModelInfo(const tInstanceRecord* instance);
     void update();
+    tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const;
     void resetMap();
     int getNumProcessScripts(unsigned int section) const;
     const tWScriptProcessData* getProcessScripts(unsigned int section) const;

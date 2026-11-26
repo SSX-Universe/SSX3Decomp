@@ -33,6 +33,12 @@ INCLUDE_ASM("world/world", func_003A6948);
 INCLUDE_ASM("world/world", load__6cWorldPCcPQ24nash4Nash);
 
 INCLUDE_ASM("world/world", getWScriptHeaderId__C6cWorldPC15tInstanceRecordi);
+#ifdef SKIP_ASM
+tResourceID cWorld::getWScriptHeaderId(const tInstanceRecord* instance, int index) const
+{
+    return m_pWScriptCache->getWScriptHeaderId(instance, index);
+}
+#endif
 
 INCLUDE_ASM("world/world", getNumGlobalScripts__C6cWorldUi);
 
