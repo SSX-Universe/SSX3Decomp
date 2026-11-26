@@ -25,12 +25,22 @@ public:
     /* 0x4 */ bool ending;
 };
 
+// The "loading" text that fades in and out. Only the members used by decompiled code are declared.
+class cLoadIndicator {
+public:
+    bool istransparent() const { return alpha == 0.0f; }
+
+    /* 0x0 */ float phase;
+    /* 0x4 */ float alpha;
+};
+
 // The first loading screen, shown while the application loads. Only the members used by decompiled code
 // are declared.
 class cInitLoadScreen : public cAppModule {
 public:
     virtual ~cInitLoadScreen();
     void load();
+    bool loseFocus();
 
     // vtable pointer at 0x0
     /* 0x4 */ bool progressive;

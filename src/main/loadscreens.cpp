@@ -66,6 +66,14 @@ INCLUDE_ASM("main/loadscreens", update__15cInitLoadScreen);
 INCLUDE_ASM("main/loadscreens", render__15cInitLoadScreen);
 
 INCLUDE_ASM("main/loadscreens", loseFocus__15cInitLoadScreen);
+#ifdef SKIP_ASM
+// Starts ending the screen; focus can be given up once the load indicator has faded out.
+bool cInitLoadScreen::loseFocus()
+{
+    ending = true;
+    return SSXApp->getLoadIndicator()->istransparent();
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", func_00232710__Fv);
 #ifdef SKIP_ASM
