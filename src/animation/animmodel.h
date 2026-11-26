@@ -32,6 +32,7 @@ class cAnimModel {
 public:
     tPose* getSkelPose() { return SkelPoses; }
 
+    void init(int maxModelParts, int maxModelVariants);
     void setScale(float lengthScale, float widthScale);
     bool isPartEnabled(int partID, int lod) const;
     void addTextureFile(const void* pFile);
@@ -40,7 +41,9 @@ public:
     // Builds one bone's skeleton matrices from its pose. Real name unknown (inline in the PSP build).
     void func_00310120(int bone, tPose* pose);
 
-    /* 0x000 */ char Unknown000[0xC];
+    /* 0x000 */ int MaxModelParts;
+    /* 0x004 */ int MaxModelVariants;
+    /* 0x008 */ int NumModelParts;
     /* 0x00C */ tModelPartRef* ModelRefs;
     /* 0x010 */ int TotalBones;
     /* 0x014 */ int MaxPartID;

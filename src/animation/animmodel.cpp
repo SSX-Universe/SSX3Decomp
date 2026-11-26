@@ -1,7 +1,20 @@
 #include "common.h"
 #include "animation/animmodel.h"
+#include "bx/memman.h"
+#include "realmem.h"
 
 INCLUDE_ASM("animation/animmodel", init__10cAnimModelii);
+#ifdef SKIP_ASM
+void cAnimModel::init(int maxModelParts, int maxModelVariants)
+{
+    MaxModelParts = maxModelParts;
+    MaxModelVariants = maxModelVariants;
+    ModelRefs = new ("ModelRefs", 0, 0) tModelPartRef[MaxModelParts];
+    MEM_fill(ModelRefs, 0, MaxModelParts * sizeof(tModelPartRef));
+    NumModelParts = 0;
+    NumTextureFiles = 0;
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", addModelPartLOD__10cAnimModeliP15tMdfModelHeaderi);
 
