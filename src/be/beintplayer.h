@@ -49,6 +49,7 @@ public:
     int getRiderCheatCharID(int rider) const;
     int getControllerMapping(int rider) const;
     void setControllerMapping(int rider, int controlMap);
+    void setPlayerCtrlID(int player, int ctrlID);
     int getPlayerCtrlID(int player) const;
     void setRiderCharID(int rider, int charID);
     void setRiderCtrlID(int rider, int ctrlID);
