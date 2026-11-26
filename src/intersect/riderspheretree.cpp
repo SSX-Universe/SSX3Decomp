@@ -55,4 +55,13 @@ INCLUDE_ASM("intersect/riderspheretree", func_00329A90);
 INCLUDE_ASM("intersect/riderspheretree", func_00329AE0);
 
 INCLUDE_ASM("intersect/riderspheretree", ApplyOffset__16cRiderSphereTreeRC8t4Vector);
+#ifdef SKIP_ASM
+void cRiderSphereTree::ApplyOffset(const t4Vector& offset)
+{
+    boundCen += offset;
+    for (int i = 0; i < listLen; i++) {
+        sphList[i].cen += offset;
+    }
+}
+#endif
 

@@ -67,6 +67,20 @@ inline t4Vector operator/(const t4Vector& a, float divisor)
     return result;
 }
 
+inline t4Vector& operator+=(t4Vector& a, const t4Vector& b)
+{
+    asm("lqc2 $vf3, %1
+"
+                 "lqc2 $vf4, %2
+"
+                 "vadd.xyzw $vf5, $vf3, $vf4
+"
+                 "sqc2 $vf5, %0"
+                 : "=m"(a)
+                 : "m"(a), "m"(b));
+    return a;
+}
+
 // An axis-aligned bounding box (names from the PSP debug info). Size 0x20.
 struct tBoundBox {
     /* 0x00 */ t4Vector MinPoint;
