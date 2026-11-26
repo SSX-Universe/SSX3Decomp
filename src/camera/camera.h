@@ -50,6 +50,7 @@ public:
     void updateCamMat();
     void switchChaseControllerTargetRider(cRider* rider);
     void snapResultAlgorithm();
+    bool isStreamReady() { return bStreamIsReady; }
 
     /* 0x00 */ char Unknown00[0x20];
     /* 0x20 */ t4Vector Position;
@@ -58,7 +59,9 @@ public:
     /* 0xA4 */ cManualCameraController* ManualController;
     /* 0xA8 */ cChaseCameraController* ChaseController;
     /* 0xAC */ cScriptCameraController* ScriptController;
-    /* 0xB0 */ char Unknown0B0[0x10];
+    /* 0xB0 */ int StreamFocusID; // eStreamFocusID
+    /* 0xB4 */ bool bStreamIsReady;
+    /* 0xB8 */ char Unknown0B8[0x8];
     /* 0xC0 */ cDEFAULT_3ChaseAlgorithm ResultAlgorithm;
     /* 0x140 */ char Unknown140[0x364]; // includes the rest of ResultAlgorithm
     /* 0x4A4 */ bool LastSafePositionInvalid; // PSP 0x481
