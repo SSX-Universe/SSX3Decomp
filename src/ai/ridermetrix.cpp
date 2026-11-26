@@ -18,26 +18,6 @@
 #include "be/beintreward.h"
 #include "string.h"
 
-#ifdef SKIP_ASM
-// gDoCashAward and gPointsToCash in the PSP build; inlined on PS2. In game mode 4 on path 0, points pay cash.
-static inline bool gDoCashAward()
-{
-    cBE::getBE()->getInterface(kInt_Newrace);
-    bool cash = false;
-    if (cBENewRaceInterface::newRace.cGameMode == 4)
-    {
-        cash = cBENewRaceInterface::newRace.cGamePath == 0;
-    }
-    return cash;
-}
-
-static inline int gPointsToCash(int points)
-{
-    int cash = points / 500;
-    return cash > 20 ? 20 : cash;
-}
-#endif
-
 INCLUDE_ASM("ai/ridermetrix", __6cHUDFX);
 #ifdef SKIP_ASM
 cHUDFX::cHUDFX()

@@ -13,6 +13,8 @@ struct tHoldBonusDB {
 };
 
 #include "realmem.h"
+#include "be/be.h"
+#include "be/beintnewrace.h"
 
 enum eHUDFXID {
     kHFX_TrickName = 0,
@@ -288,5 +290,25 @@ public:
     /* 0x1C4 */ float mPointsMultiplier;
     /* 0x1C8 */ int mPointsTotalInitial;
 };
+
+#ifdef SKIP_ASM
+// gDoCashAward and gPointsToCash in the PSP build; inlined on PS2. In game mode 4 on path 0, points pay cash.
+static inline bool gDoCashAward()
+{
+    cBE::getBE()->getInterface(kInt_Newrace);
+    bool cash = false;
+    if (cBENewRaceInterface::newRace.cGameMode == 4)
+    {
+        cash = cBENewRaceInterface::newRace.cGamePath == 0;
+    }
+    return cash;
+}
+
+static inline int gPointsToCash(int points)
+{
+    int cash = points / 500;
+    return cash > 20 ? 20 : cash;
+}
+#endif
 
 #endif /* AI_RIDERMETRIX_H */
