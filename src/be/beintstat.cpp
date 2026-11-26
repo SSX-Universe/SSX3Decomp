@@ -29,6 +29,14 @@ INCLUDE_ASM("be/beintstat", func_001482D0);
 INCLUDE_ASM("be/beintstat", func_00148328);
 
 INCLUDE_ASM("be/beintstat", setSpeed__16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+void cBEStatInterface::setSpeed(int rider, int value)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    currentStat[profile][character].cSpeed = value;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", getSpeed__C16cBEStatInterfacei);
 #ifdef SKIP_ASM
@@ -41,6 +49,14 @@ int cBEStatInterface::getSpeed(int rider) const
 #endif
 
 INCLUDE_ASM("be/beintstat", setAccel__16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+void cBEStatInterface::setAccel(int rider, int value)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    currentStat[profile][character].cAccel = value;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", getAccel__C16cBEStatInterfacei);
 #ifdef SKIP_ASM
@@ -53,6 +69,14 @@ int cBEStatInterface::getAccel(int rider) const
 #endif
 
 INCLUDE_ASM("be/beintstat", setTrick__16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+void cBEStatInterface::setTrick(int rider, int value)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    currentStat[profile][character].cTrick = value;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", getTrick__C16cBEStatInterfacei);
 #ifdef SKIP_ASM
@@ -65,6 +89,14 @@ int cBEStatInterface::getTrick(int rider) const
 #endif
 
 INCLUDE_ASM("be/beintstat", setEdging__16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+void cBEStatInterface::setEdging(int rider, int value)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    currentStat[profile][character].cEdging = value;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", getEdging__C16cBEStatInterfacei);
 #ifdef SKIP_ASM
@@ -77,16 +109,64 @@ int cBEStatInterface::getEdging(int rider) const
 #endif
 
 INCLUDE_ASM("be/beintstat", setSpin__16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+void cBEStatInterface::setSpin(int rider, int value)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    currentStat[profile][character].cSpin = value;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", getSpin__C16cBEStatInterfacei);
+#ifdef SKIP_ASM
+int cBEStatInterface::getSpin(int rider) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    return currentStat[profile][character].cSpin;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", setToughness__16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+void cBEStatInterface::setToughness(int rider, int value)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    currentStat[profile][character].cToughness = value;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", getToughness__C16cBEStatInterfacei);
+#ifdef SKIP_ASM
+int cBEStatInterface::getToughness(int rider) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    return currentStat[profile][character].cToughness;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", setStability__16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+void cBEStatInterface::setStability(int rider, int value)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    currentStat[profile][character].cStability = value;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", getStability__C16cBEStatInterfacei);
+#ifdef SKIP_ASM
+int cBEStatInterface::getStability(int rider) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    return currentStat[profile][character].cStability;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", getStatLevel__C16cBEStatInterfacei);
 

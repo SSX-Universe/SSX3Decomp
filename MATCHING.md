@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,225 | 14.74% |
+| Matching | 2,235 | 14.81% |
 | Partial | 47 | 0.31% |
-| Not started | 12,820 | 84.95% |
+| Not started | 12,810 | 84.88% |
 | **Total** | **15,092** | |
 
-Code matched: 150,448 of 3,321,884 bytes (4.53%).
+Code matched: 151,520 of 3,321,884 bytes (4.56%).
 
 ## Per-file summary
 
@@ -53,6 +53,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fefullkeyboard` | 16 | 0 | 32 | 48 |
 | `render/particle` | 16 | 0 | 30 | 46 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
+| `be/beintstat` | 15 | 0 | 24 | 39 |
 | `object/modifierblock` | 15 | 0 | 13 | 28 |
 | `path/pathsys` | 15 | 0 | 16 | 31 |
 | `ui/uiscreen` | 15 | 0 | 23 | 38 |
@@ -117,7 +118,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animmodel` | 5 | 0 | 18 | 23 |
 | `animation/rideranimbase` | 5 | 0 | 28 | 33 |
 | `be/beintcharacter` | 5 | 0 | 3 | 8 |
-| `be/beintstat` | 5 | 0 | 34 | 39 |
 | `be/belibrary` | 5 | 0 | 9 | 14 |
 | `fe/feasyncfile` | 5 | 0 | 9 | 14 |
 | `fe/felocale` | 5 | 0 | 3 | 8 |
@@ -5645,7 +5645,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintstat`
 
-5 matching, 0 partial, 34 not started (39 total)
+15 matching, 0 partial, 24 not started (39 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5653,6 +5653,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEStatInterface::getAccel(int) const` | Matching | 100.00% | 96 |
 | `cBEStatInterface::getTrick(int) const` | Matching | 100.00% | 96 |
 | `cBEStatInterface::getEdging(int) const` | Matching | 100.00% | 96 |
+| `cBEStatInterface::getSpin(int) const` | Matching | 100.00% | 96 |
+| `cBEStatInterface::getToughness(int) const` | Matching | 100.00% | 96 |
+| `cBEStatInterface::getStability(int) const` | Matching | 100.00% | 96 |
+| `cBEStatInterface::setSpeed(int, int)` | Matching | 96.43% | 112 |
+| `cBEStatInterface::setAccel(int, int)` | Matching | 96.43% | 112 |
+| `cBEStatInterface::setTrick(int, int)` | Matching | 96.43% | 112 |
+| `cBEStatInterface::setEdging(int, int)` | Matching | 96.43% | 112 |
+| `cBEStatInterface::setSpin(int, int)` | Matching | 96.43% | 112 |
+| `cBEStatInterface::setToughness(int, int)` | Matching | 96.43% | 112 |
+| `cBEStatInterface::setStability(int, int)` | Matching | 96.43% | 112 |
 | `cBEStatInterface::getThis` | Matching | 94.88% | 96 |
 
 ### `be/belibrary`
