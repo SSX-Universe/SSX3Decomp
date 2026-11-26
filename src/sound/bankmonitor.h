@@ -8,6 +8,8 @@ void SNDseqpause(int handle);
 }
 #include "sound/monitor.h"
 
+class cBankMonitor;
+
 // One sound a bank monitor is tracking. Names from the PSP build; the PS2 bools are 4 bytes, so the
 // members from mTwoPlayerPan on are 4 bytes further on. Size 0xC0; only the members used by decompiled
 // code are declared.
@@ -22,6 +24,7 @@ public:
     void VolUpdate(int Vol);
     void Pause();
     static float Doppler(float delta, float time);
+    void SetLastDistance(cBankMonitor* monitor);
 
     /* 0x00 */ int mMonitorType; // eMonitorType
     /* 0x04 */ int mHandle;
@@ -32,7 +35,8 @@ public:
     /* 0x14 */ char Unknown14[0x40];
     /* 0x54 */ int mFading;
     /* 0x58 */ bool mCloseStateLocked;
-    /* 0x5C */ char Unknown5C[0x40];
+    /* 0x5C */ float mLastDist;
+    /* 0x60 */ char Unknown60[0x3C];
     /* 0x9C */ bool mCloseOnEnd;
     /* 0xA0 */ char UnknownA0[0x10];
     /* 0xB0 */ int mLastPitch;
@@ -45,6 +49,14 @@ public:
 // bools are 4 bytes here).
 class cBankMonitor : public cMonitor {
 public:
+    // Vtable slots 2-5 (0x483B48) aren't identified yet. Slot 6 positions an instance's sound in opts and
+    // returns the squared distance to it (cSSXAudio overrides it).
+    virtual void UnknownSlot2();
+    virtual void UnknownSlot3();
+    virtual void UnknownSlot4();
+    virtual void UnknownSlot5();
+    virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts);
+
     /* 0x8DC */ volatile int mReEntry;
     /* 0x8E0 */ bool mDopplerEnable;
     /* 0x8E4 */ bool mPositionalEnable;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "eamath.h"
 #include "sound/bankmonitor.h"
 
 INCLUDE_ASM("sound/bankmonitor", DonePlaying__20cBankMonitorInstance);
@@ -84,6 +85,13 @@ INCLUDE_ASM("sound/bankmonitor", func_002ABCF8);
 INCLUDE_ASM("sound/bankmonitor", func_002ABD38);
 
 INCLUDE_ASM("sound/bankmonitor", SetLastDistance__20cBankMonitorInstanceP12cBankMonitor);
+#ifdef SKIP_ASM
+void cBankMonitorInstance::SetLastDistance(cBankMonitor* monitor)
+{
+    SNDPLAYOPTS opts;
+    mLastDist = EA::Math::fSqrt(monitor->Calc3DPos(this, &opts));
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", PosUpdate__20cBankMonitorInstanceii);
 
