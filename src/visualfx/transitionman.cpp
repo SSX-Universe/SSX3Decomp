@@ -10,6 +10,18 @@ INCLUDE_ASM("visualfx/transitionman", StartTransition__14cTransitionMan20eTransi
 INCLUDE_ASM("visualfx/transitionman", func_002E44C8);
 
 INCLUDE_ASM("visualfx/transitionman", StartTransitionOut__14cTransitionMan20eTransitionInitiatorP14cTransitionObjf);
+#ifdef SKIP_ASM
+// Gives a playing transition its way out, or starts one that only has a way out.
+bool cTransitionMan::StartTransitionOut(eTransitionInitiator initiator, cTransitionObj* transition, float time)
+{
+    if (!mbPlayingTransition) {
+        return StartTransition(initiator, 0, transition, 0.0f, 0.0f, time, false, 0);
+    }
+    mTransitionOut = transition;
+    mfOutTime = time;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", StartTransitionScreenGrab__14cTransitionMan20eTransitionInitiatorP14cTransitionObjfPf);
 #ifdef SKIP_ASM
