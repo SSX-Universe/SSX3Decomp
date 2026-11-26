@@ -1,4 +1,5 @@
 #include "common.h"
+#include "animation/animmodel.h"
 #include "ai/computer.h"
 #include "ai/ridermetrix.h"
 #include "be/beintscore.h"
@@ -70,6 +71,22 @@ void cAI::initFreeride()
 #endif
 
 INCLUDE_ASM("ai/ai", setRaceRankType__3cAI13tRaceRankType);
+#ifdef SKIP_ASM
+// With rank type 0 every rider ranks 0; otherwise riders rank in allocation order.
+void cAI::setRaceRankType(tRaceRankType type)
+{
+    RaceRankType = type;
+    if (type == 0) {
+        for (int i = 0; i < NumberOfRidersAllocated; i++) {
+            Riders[i]->RaceRanking = 0;
+        }
+    } else {
+        for (int i = 0; i < NumberOfRidersAllocated; i++) {
+            Riders[i]->RaceRanking = i;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", reinitMissionRiders__3cAI);
 #ifdef SKIP_ASM
@@ -83,6 +100,16 @@ void cAI::reinitMissionRiders()
 INCLUDE_ASM("ai/ai", update__3cAI);
 
 INCLUDE_ASM("ai/ai", updateAnimation__3cAI);
+#ifdef SKIP_ASM
+void cAI::updateAnimation()
+{
+    for (int i = 0; i < NumberOfRidersAllocated; i++) {
+        Riders[i]->updateAnimation(1.0f);
+        Riders[i]->updateSkeleton();
+        Riders[i]->AnimModel->buildSkelMatrices();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", render__3cAI);
 

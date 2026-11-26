@@ -32,6 +32,7 @@ class cComputer;
 
 class cAI {
 public:
+    void updateAnimation();
     bool isReadyToPurgeComputerActors();
     bool isAILoadedAndReady();
     bool isReadyToPurgeComputerRiders();
