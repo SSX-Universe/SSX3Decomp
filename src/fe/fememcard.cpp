@@ -164,6 +164,21 @@ INCLUDE_RODATA("fe/fememcard", D_004678C8);
 INCLUDE_ASM("fe/fememcard", onPopupEvent__10cFEMemCardP8cUIStateUi);
 
 INCLUDE_ASM("fe/fememcard", cancel__10cFEMemCard);
+#ifdef SKIP_ASM
+void cFEMemCard::cancel()
+{
+    mIsProcessing = false;
+    mIsOverwriteOK = false;
+    mIsRetryPressed = false;
+    mIsLoadWait = false;
+    mIsCancelPressed = true;
+    SetLoadPressed(false);
+    mIsSavePressed = false;
+    mIsDeletePressed = false;
+    mIsFormatPressed = false;
+    mState = 2;
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", exitSave__10cFEMemCard);
 #ifdef SKIP_ASM
