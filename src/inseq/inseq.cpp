@@ -57,6 +57,27 @@ void cInSeq::UpdateFrame()
 #endif
 
 INCLUDE_ASM("inseq/inseq", ReadyPlayer__6cInSeqPCc);
+#ifdef SKIP_ASM
+// Moves a free script slot to the used list and loads the script into it; returns the slot's ID.
+int cInSeq::ReadyPlayer(const char* script)
+{
+    tScriptMainNode* node = mpScriptUnused;
+    mpScriptUnused = node->pNext;
+    node->pNext = 0;
+    if (mpScriptUnused != 0) {
+        mpScriptUnused->pPrev = 0;
+    }
+
+    node->script.Init(script, this, node->index);
+
+    node->pNext = mpScriptUsed;
+    if (mpScriptUsed != 0) {
+        mpScriptUsed->pPrev = node;
+    }
+    mpScriptUsed = node;
+    return node->index;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", RecyclePlayer__6cInSeqi);
 
