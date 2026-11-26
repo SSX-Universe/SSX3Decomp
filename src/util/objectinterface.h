@@ -15,6 +15,7 @@ public:
     static float getUpdateTime();
     static cInstanceMan* getInstanceMan();
     static cFlagManager* getFlagManager();
+    static int getCurrentCameraNum();
 };
 
 #endif /* UTIL_OBJECTINTERFACE_H */
