@@ -3,7 +3,7 @@
 
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BAF08);
 
-INCLUDE_ASM("worldpainter/worldpainterman", func_002BAF90);
+INCLUDE_ASM("worldpainter/worldpainterman", getQuadTreeContents__C18cWorldPainterLayerff);
 
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BAFB0);
 

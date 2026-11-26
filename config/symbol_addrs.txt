@@ -737,6 +737,7 @@ OPTS_GetDelay__12cSndPlayOpts = 0x002B9248; //type:func
 OPTS_Close__12cSndPlayOpts = 0x002B97B8; //type:func
 OPTS_Position__12cSndPlayOptsPC8t4Vector = 0x002B9C28; //type:func
 CROWD_GetData__9cCrowdSys15eCrowdIntensity = 0x002BAD18; //type:func
+getQuadTreeContents__C18cWorldPainterLayerff = 0x002BAF90; //type:func
 _$_12cWScriptTask = 0x0030D420; //type:func
 isScopeLocal__C15cWScriptMission = 0x0030D488; //type:func
 setOrientationOffset__14cRiderAnimBaseRC5tPose = 0x00315988; //type:func
