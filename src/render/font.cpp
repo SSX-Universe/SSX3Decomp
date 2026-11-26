@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/font.h"
+#include "filesys.h"
 #include "bx/bxstring.h"
 #include "stdio.h"
 
@@ -14,6 +15,15 @@ cFont::~cFont()
 #endif
 
 INCLUDE_ASM("render/font", loadFont__5cFontPCci);
+#ifdef SKIP_ASM
+void cFont::loadFont(const char* fileName, int memFlags)
+{
+    sprintf(FontName, "font:%24s", fileName);
+    char* data = FILE_load(fileName, memFlags ^ 0x100);
+    linkFont(data, memFlags);
+    delete[] data;
+}
+#endif
 
 INCLUDE_ASM("render/font", linkFont__5cFontPCci);
 
