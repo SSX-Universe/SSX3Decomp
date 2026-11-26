@@ -27,4 +27,14 @@ float cWorldSphTree::GetIdealParam() const
 #endif
 
 INCLUDE_ASM("intersect/worldsphtree", Transform__13cWorldSphTreeRC8t4Matrixf);
+#ifdef SKIP_ASM
+// Transforms a local copy of the tree and uses that from now on.
+void cWorldSphTree::Transform(const t4Matrix& matrix, float scale)
+{
+    *localTree = *st;
+    st = localTree;
+    localTree->TransformRel(matrix, scale);
+    isTransformed = true;
+}
+#endif
 

@@ -14,7 +14,8 @@ enum tIntPrecision {
 class cWorldIntersectType {
 public:
     /* 0x00 */ tIntPrecision mPrecision;
-    /* 0x04 */ char Unknown04[0x5C];
+    /* 0x04 */ bool isTransformed;
+    /* 0x08 */ char Unknown08[0x58];
 };
 
 #endif /* INTERSECT_WORLDINTTYPES_H */

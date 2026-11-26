@@ -18,7 +18,7 @@ INCLUDE_ASM("intersect/tree", func_0032C630);
 
 INCLUDE_ASM("intersect/tree", func_0032C648);
 
-INCLUDE_ASM("intersect/tree", func_0032C770);
+INCLUDE_ASM("intersect/tree", TransformRel__10SphereTreeRC8t4Matrixf);
 
 INCLUDE_ASM("intersect/tree", func_0032C898);
 

@@ -4,6 +4,8 @@
 #include "common.h"
 #include "vector.h"
 
+struct t4Matrix;
+
 // One level of a sphere tree (PSP layout). Size 0xC.
 struct tLevel {
     /* 0x0 */ float radius;
@@ -21,6 +23,7 @@ struct tSphTreeInfo {
 class SphereTree {
 public:
     float GetRadius() const;
+    void TransformRel(const t4Matrix& matrix, float scale);
 
     /* 0x00 */ t4Vector axis[8];
     /* 0x80 */ t4Vector transCenter;
@@ -31,6 +34,8 @@ public:
 
 // The PSP build's bxSphereTree adds its info block after the base.
 class bxSphereTree : public SphereTree {
+public:
+    bxSphereTree& operator=(const bxSphereTree& other);
 };
 
 #endif /* INTERSECT_TREE_H */

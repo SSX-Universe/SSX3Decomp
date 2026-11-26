@@ -9,6 +9,7 @@
 class cWorldSphTree : public cWorldIntersectType {
 public:
     float GetIdealParam() const;
+    void Transform(const t4Matrix& matrix, float scale);
 
     /* 0x60 */ bxSphereTree* st;
     /* 0x64 */ bxSphereTree* origSt;
