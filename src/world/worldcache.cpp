@@ -210,6 +210,12 @@ INCLUDE_ASM("world/worldcache", func_003A8510);
 INCLUDE_ASM("world/worldcache", purgePage__11cWorldCacheUi);
 
 INCLUDE_ASM("world/worldcache", isPageLoaded__11cWorldCacheUi);
+#ifdef SKIP_ASM
+bool cWorldCache::isPageLoaded(unsigned int page)
+{
+    return m_HullPages[page].m_State == kHullPage_Active;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", isPageEmpty__11cWorldCacheUi);
 #ifdef SKIP_ASM
