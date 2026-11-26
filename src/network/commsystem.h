@@ -19,6 +19,7 @@ public:
     static void construct();
     static void destroy();
     int getNetConnError() const { return mNetConnError; }
+    void netConnConnect(int netConn);
     void netConnDisconnect();
     bool getError(int channel) const;
     bool isChannelConnected(int channel) const;
@@ -34,7 +35,8 @@ public:
     /* 0x20 */ int mNetConnState;
     /* 0x24 */ int mNetConnTimeOut;
     /* 0x28 */ int mNetConnError;
-    /* 0x2C */ char Unknown2C[0x8];
+    /* 0x2C */ bool mBroadBand;
+    /* 0x30 */ int mInterfaceType;
 
     static cCommSystem* mCommSystem;
 };

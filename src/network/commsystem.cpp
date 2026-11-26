@@ -94,7 +94,20 @@ INCLUDE_ASM("network/commsystem", func_00255EC0);
 
 INCLUDE_ASM("network/commsystem", func_00255F20);
 
-INCLUDE_ASM("network/commsystem", netConnConnect__11cCommSystemPCcPC13NetConfigRecT);
+INCLUDE_ASM("network/commsystem", netConnConnect__11cCommSystemi);
+#ifdef SKIP_ASM
+// Drops any current connection and records the new one as connecting. Unlike the PSP build, this doesn't
+// start the connection itself.
+void cCommSystem::netConnConnect(int netConn)
+{
+    netConnDisconnect();
+    mActiveNetConn = netConn;
+    mInterfaceType = 1;
+    mNetConnTimeOut = 9000;
+    mNetConnState = 2;
+    mBroadBand = false;
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", netConnDisconnect__11cCommSystem);
 #ifdef SKIP_ASM
