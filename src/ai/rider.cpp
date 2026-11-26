@@ -146,6 +146,12 @@ eControlState cRider::getControlState() const
 #endif
 
 INCLUDE_ASM("ai/rider", getControlStateName__C6cRider);
+#ifdef SKIP_ASM
+const char* cRider::getControlStateName() const
+{
+    return RiderHandler->_getControlStateName();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_0011FF18);
 
