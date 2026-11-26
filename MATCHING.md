@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,316 | 15.35% |
+| Matching | 2,318 | 15.36% |
 | Partial | 46 | 0.30% |
-| Not started | 12,730 | 84.35% |
+| Not started | 12,728 | 84.34% |
 | **Total** | **15,092** | |
 
-Code matched: 160,136 of 3,321,884 bytes (4.82%).
+Code matched: 160,368 of 3,321,884 bytes (4.83%).
 
 ## Per-file summary
 
@@ -45,13 +45,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/objnode` | 19 | 0 | 10 | 29 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `world/worldcache` | 19 | 0 | 21 | 40 |
+| `ai/ai` | 18 | 0 | 42 | 60 |
 | `fe/fememcard` | 17 | 1 | 48 | 66 |
 | `be/beintnewrace` | 17 | 0 | 13 | 30 |
 | `be/beintstat` | 17 | 0 | 22 | 39 |
 | `fe/fefullkeyboard` | 17 | 0 | 31 | 48 |
 | `sound/bankmanager` | 17 | 0 | 12 | 29 |
 | `world/worldview` | 15 | 2 | 11 | 28 |
-| `ai/ai` | 16 | 0 | 44 | 60 |
 | `animation/animsequencer` | 16 | 0 | 22 | 38 |
 | `object/modifierblock` | 16 | 0 | 12 | 28 |
 | `object/particlenode` | 16 | 0 | 9 | 25 |
@@ -5079,17 +5079,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-16 matching, 0 partial, 44 not started (60 total)
+18 matching, 0 partial, 42 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAI::initAIRiders` | Matching | 100.00% | 64 |
 | `cAI::initAIActors(int)` | Matching | 100.00% | 88 |
 | `cAI::reinitMissionRiders` | Matching | 100.00% | 48 |
+| `cAI::isAILoadedAndReady` | Matching | 100.00% | 112 |
 | `func_0012A558()` | Matching | 100.00% | 8 |
 | `cAI::cleanupAfterRace` | Matching | 100.00% | 48 |
 | `cAI::~cAI(void)` | Matching | 99.58% | 96 |
 | `cAI::resetRidersStatTotals` | Matching | 96.88% | 128 |
+| `cAI::isReadyToPurgeComputerRiders` | Matching | 96.67% | 120 |
 | `cAI::loadRiders` | Matching | 96.43% | 112 |
 | `cAI::updateOverlapList` | Matching | 96.15% | 104 |
 | `cAI::restart(tAIState)` | Matching | 95.83% | 96 |

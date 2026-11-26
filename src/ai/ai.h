@@ -27,8 +27,13 @@ enum tRaceRankType {
     AI_RR_TotalPoints = 2,
 };
 
+class cPlayer;
+class cComputer;
+
 class cAI {
 public:
+    bool isAILoadedAndReady();
+    bool isReadyToPurgeComputerRiders();
     virtual ~cAI();
     void shutdown();
     int getNumPlayers() { return NumberOfPlayersAllocated; }
@@ -71,7 +76,9 @@ public:
     // The PS2 build has 3 more pointers than the PSP build between 0x28 and 0x70 (PSP: Riders[4],
     // Players[4], Computers[3], Actors[3], MissionRiders[1]); how they divide up is unconfirmed.
     /* 0x28 */ cRider* Riders[4];
-    /* 0x38 */ char Unknown38[0x38];
+    /* 0x38 */ cPlayer* Players[4]; // PSP 0x34
+    /* 0x48 */ cComputer* Computers[3];
+    /* 0x54 */ char Unknown54[0x1C]; // the rest of Computers and Actors
     /* 0x70 */ cMissionRider* MissionRiders[1];
     /* 0x74 */ int RaceRankType;
     /* 0x78 */ int NumberOfRidersAllocated;

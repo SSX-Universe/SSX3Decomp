@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ai/computer.h"
 #include "ai/ridermetrix.h"
 #include "be/beintscore.h"
 #include "ai/ai.h"
@@ -128,6 +129,18 @@ INCLUDE_ASM("ai/ai", initComputerRiders__3cAI);
 INCLUDE_ASM("ai/ai", initComputerActors__3cAI);
 
 INCLUDE_ASM("ai/ai", isAILoadedAndReady__3cAI);
+#ifdef SKIP_ASM
+bool cAI::isAILoadedAndReady()
+{
+    bool ready = true;
+    for (int i = 0; i < NumberOfRidersAllocated; i++) {
+        if (!Riders[i]->isLoaded()) {
+            ready = false;
+        }
+    }
+    return ready;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_0012A1F0);
 
@@ -170,6 +183,18 @@ INCLUDE_ASM("ai/ai", func_0012AA78);
 INCLUDE_ASM("ai/ai", prepareToPurgeComputerRiders__3cAI);
 
 INCLUDE_ASM("ai/ai", isReadyToPurgeComputerRiders__3cAI);
+#ifdef SKIP_ASM
+bool cAI::isReadyToPurgeComputerRiders()
+{
+    bool ready = true;
+    for (int i = 0; i < NumberOfComputersAllocated; i++) {
+        if (!Computers[i]->Rider->isSafeToDelete()) {
+            ready = false;
+        }
+    }
+    return ready;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", prepareToPurgeComputerActors__3cAI);
 

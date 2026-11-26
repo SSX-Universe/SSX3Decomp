@@ -72,6 +72,7 @@ public:
 
 class cRider : public cRiderState, public cBeing {
 public:
+    bool isSafeToDelete();
     float getStartGateKneeOffset();
     float getStartGateHorizOffset();
     int getIdentity() const;
