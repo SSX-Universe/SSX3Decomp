@@ -107,6 +107,13 @@ struct tRenderState {
     /* 0x60 */ char Unknown60[0x90];
 };
 
+// The swaying plants. Only what decompiled code uses is declared.
+class cPlants {
+public:
+    static int& Enable() { return m_Enable; }
+    static int m_Enable;
+};
+
 // Blends the world painter's values into the render state of each view. Only the members used by decompiled
 // code are declared.
 class cRenderStateMan {
@@ -124,6 +131,8 @@ public:
 
     static tRenderState m_state[kNumRenderStateQueryIds];
     static void setCustomIrradiance(const char* name);
+    static void setInNIS(bool inNIS);
+    static bool m_inNIS;
 };
 
 #endif /* VISUALFX_RENDERSTATEMAN_H */
