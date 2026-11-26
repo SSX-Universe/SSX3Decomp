@@ -6,6 +6,7 @@
 class cBXNash;
 class cInstanceMan;
 class cFlagManager;
+struct tInstanceRecord;
 struct t4Vector;
 struct tInstanceRecord;
 struct tMakeDeadData;
@@ -23,6 +24,7 @@ public:
     static cInstanceMan* getInstanceMan();
     static cFlagManager* getFlagManager();
     static int getCurrentCameraNum();
+    static void runExpireScript(tInstanceRecord* instance);
     static const t4Vector& getCameraPosition(int view);
 };
 

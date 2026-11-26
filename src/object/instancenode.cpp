@@ -1,6 +1,7 @@
 #include "common.h"
 #include "object/instancenode.h"
 #include "realmem.h"
+#include "util/objectinterface.h"
 
 INCLUDE_ASM("object/instancenode", __13cInstanceNodei12tObjNodeTypeP15tInstanceRecord);
 
@@ -30,6 +31,12 @@ void cInstanceNode::clearActiveNode(tInstanceRecord* instance)
 INCLUDE_ASM("object/instancenode", func_0034FCA0);
 
 INCLUDE_ASM("object/instancenode", runExpireScript__13cInstanceNode);
+#ifdef SKIP_ASM
+void cInstanceNode::runExpireScript()
+{
+    cObjectInterface::runExpireScript(Instance);
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", runOnLoseFocusScript__13cInstanceNode);
 
