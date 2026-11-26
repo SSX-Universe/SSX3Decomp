@@ -2,13 +2,18 @@
 #define FE_FEMEMCARD_H
 
 #include "common.h"
+#include "ui/uistate.h"
 
 class cMCOverlayManager;
+class cKeyboardPopup;
 
 // The front end's memory card screen. Offsets are the PS2 ones: PS2 bool is 4 bytes, so they're further
 // apart than in the PSP build. Only the members used by decompiled code are declared.
-class cFEMemCard {
+class cFEMemCard : public cUIState {
 public:
+    virtual ~cFEMemCard();
+    virtual void onDestroyScreen();
+
     void updateSkip();
     bool onLoseTransition();
     void exit();
@@ -16,9 +21,10 @@ public:
     int checkNextAvailableDevice(cMCOverlayManager* manager, int device, bool previous);
     void SetLoadPressed(bool pressed);
 
-    /* 0x000 */ char Unknown000[0x9C];
+    /* 0x048 */ char Unknown048[0x54];
     /* 0x09C */ unsigned short mTitleString[32];
-    /* 0x0DC */ char Unknown0DC[0xCC];
+    /* 0x0DC */ char Unknown0DC[0xC8];
+    /* 0x1A4 */ cKeyboardPopup* mpKeyboard; // PSP 0x118
     /* 0x1A8 */ bool mIsProcessing;
     /* 0x1AC */ char Unknown1AC[0x14];
     /* 0x1C0 */ int mState;

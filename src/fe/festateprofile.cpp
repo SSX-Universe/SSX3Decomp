@@ -40,6 +40,13 @@ INCLUDE_ASM("fe/festateprofile", displayOff__19cFEStateProfileLoad);
 INCLUDE_ASM("fe/festateprofile", updateDone__19cFEStateProfileLoad);
 
 INCLUDE_ASM("fe/festateprofile", onDestroyScreen__19cFEStateProfileLoad);
+#ifdef SKIP_ASM
+void cFEStateProfileLoad::onDestroyScreen()
+{
+    cFEMemCard::onDestroyScreen();
+    mpKeyboard = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", startSave__19cFEStateProfileLoad);
 
