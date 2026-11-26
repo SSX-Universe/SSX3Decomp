@@ -11,6 +11,13 @@ namespace nash {
 class Node;
 }
 
+// What a script asks for to attach a rail to an object (PSP layout).
+struct tAddRailData {
+    /* 0x0 */ tResourceID InstId;
+    /* 0x4 */ tResourceID SplineId;
+    /* 0x8 */ int Mesh;
+};
+
 // A link in an instance's rail list. Size 0xC, vtable pointer at 0x8. The links of a tModifierBlock are
 // zeroed by the block's constructor.
 class cRailLink {
@@ -33,12 +40,14 @@ struct cRailModifierState {
 // A rail attached to a moving object. Only the members used by decompiled code are declared.
 class cRailModifier : public cRailLink, public cRailModifierState {
 public:
+    cRailModifier(const tAddRailData& data, tInstanceRecord* instance);
     void update();
     void updateBoundBox();
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x40 */ tInstanceRecord* Instance;
     /* 0x44 */ nash::Node* Node; // the rail's node in the collision octree
+    /* 0x48 */ char Unknown48[0x48];
 };
 
 #endif /* OBJECT_RAILMODIFIER_H */

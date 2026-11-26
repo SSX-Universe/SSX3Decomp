@@ -39,6 +39,7 @@ struct tAddUVScrollData;
 struct tAddTexFlipData;
 struct tAddBoostData;
 struct tAddHaloData;
+struct tAddRailData;
 struct tAddMultiSplineData;
 class cMoveNode : public cInstanceNode {
 public:
@@ -51,6 +52,7 @@ public:
     void addBoost(const tAddBoostData& data);
     void addHalo(const tAddHaloData& data);
     void addRailModifier(cRailModifier* modifier);
+    void addRail(const tAddRailData& data);
     void transferFromOld(cInstanceNode* oldNode);
     void addFade(const tAddFadeData& data);
     void addDebounce(const tAddDebounceData& data);
