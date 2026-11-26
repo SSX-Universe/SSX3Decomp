@@ -44,6 +44,7 @@ public:
     bool isStartpoint(tPathStartType type, int arg) const;
     void purgePaths();
     void loadPaths(const char* fileName);
+    void removeInjectedPathFile();
     tPathStartpoint* getStartpointByIndex(int index);
     bool loadInjectedPaths(char* data);
     void resolvePaths();
@@ -64,6 +65,9 @@ public:
     /* 0x48 */ char* Data;
     /* 0x4C */ bool m_bIsFileLoaded;
 };
+
+// The game's path system (unnamed global).
+extern cPathSys D_004D33A0;
 
 struct t3Vector;
 

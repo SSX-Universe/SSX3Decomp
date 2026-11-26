@@ -28,9 +28,9 @@ bool cPathSys::loadInjectedPaths(char* data)
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_0026ADA0__Fv);
+INCLUDE_ASM("path/pathsys", removeInjectedPathFile__8cPathSys);
 #ifdef SKIP_ASM
-void func_0026ADA0() {}
+void cPathSys::removeInjectedPathFile() {}
 #endif
 
 INCLUDE_ASM("path/pathsys", loadPaths__8cPathSysPCc);

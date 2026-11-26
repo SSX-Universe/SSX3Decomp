@@ -41,6 +41,7 @@ public:
     void setAIState(tAIState state);
     void forceAIState(tAIState state);
     void commonInit(bool shouldInitHuman);
+    void removeInjectedFile(unsigned int worldSectionID);
     void initFreeride();
     void setRaceRankType(tRaceRankType type);
     void initAIRiders();
