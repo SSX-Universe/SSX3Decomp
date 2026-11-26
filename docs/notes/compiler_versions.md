@@ -27,15 +27,13 @@ empty loop is gone. `strings -a cc1plus.exe | grep 'SN BUILD'` gives the version
 | ee-gcc 2.95.3 SN BUILD v1.07 | decomp.me `ps2_compilers.tar.xz` | a8fbffac | no |
 | ee-gcc 2.95.3 SN BUILD 1.14 | decomp.me `ee-gcc2.95.3-114`; AngheloAlf/sce_ps2_sdk_24 | 17519b30 | no |
 | **ee-gcc 2.95.3 SN BUILD 1.36** (ours) | decomp.me `ee-gcc2.95.3-136`; AngheloAlf/SN-Systems-ProDG_for_PS2_3.01; tools/cc/eegcc-2.95.3-V1.36 | 2e7192cd | **yes, but it never fires** |
-| ee-gcc 2.95.3 v1.36 + DevvyDont patch | ~/devvy-ssx3/tools/patch_vecmark.py (binary patch of 2e7192cd) | 7410088e | patched to fire (not tested yet) |
+| ee-gcc 2.95.3 v1.36 + DevvyDont patch | ~/devvy-ssx3/tools/patch_vecmark.py (binary patch of 2e7192cd) | 7410088e | patched to fire; **the build uses it since 2026-11-26** (scripts/patch_vecmark.py) |
 | ee-gcc 3.2-beta2-ee-030210 | decomp.me `ee-gcc3.2-030210-beta2` | 9403395a | no (GCC 3, different code generation) |
 | ee-gcc 3.2-ee-030926 | decomp.me `ee-gcc3.2-030926` | 3b495e16 | no (GCC 3) |
 | ee-gcc 3.2-ee-040921 | decomp.me `ee-gcc3.2-040921` | ba6d9365 | no (GCC 3) |
 | iop-gcc 2.8.1 / 2.95.2 SN BUILD 1.02 | decomp.me (IOP compilers, not EE) | 45ef7f74 (cc1) / 83cf9b18 | no |
 | mwcps2 (Metrowerks CodeWarrior), every decomp.me version | decomp.me `mwcps2-*`, `ps2_compilers.tar.xz` | n/a | not checked: a different compiler, SSX 3 isn't built with it |
-
 | Sony PS2 SDK 3.0.3 (July 2005, "DEVKITUPDATE152") | user's ISO (Z:\Handoff) | not extracted | no SN build: per its Wise install script the EE toolchain is Sony's 3.2-ee-040921 plus a 3.2-ee-030926 update patch, with 2.9-ee-991111-01 and 2.96-ee-001003-1 support files (all GCC versions listed above) |
-
 | ee-gcc 2.96-ee-001003 (Linux, Sony) | ps2_sdks.zip: SCE Tool-Libs 2.4.2 DTL-S2324 | 27816b2e | no (Sony 2.96, not SN) |
 | ee-gcc 2.9-ee-991111-01 (DTL-S2324) | ps2_sdks.zip: SCE Tool-Libs 2.4.2 DTL-S2324 | 22fa0bac | no |
 | ee-gcc 2.9-ee-991111 / 2.95.2 SN v2.73a | sn_sys_consoles_2.zip: PS2/ProDGPs2usrLocalSceFiles.zip | eddcfb3c / 89661e80 | no (same builds as above) |
