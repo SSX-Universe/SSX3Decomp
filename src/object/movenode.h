@@ -47,6 +47,7 @@ public:
     virtual void restoreOverlapSystem();
     virtual void updateOverlapSystem();
     virtual void updateRootTransform();
+    virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
 
     /* 0x1C */ tModifierBlock* ModifierBlock;
     /* 0x20 */ int Debounce;
