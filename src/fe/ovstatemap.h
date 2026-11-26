@@ -9,6 +9,14 @@ enum eMapState {
     kMAPSTATE_SELECTLOCATION = 2,
 };
 
+// The kinds of event the map can select (PSP values).
+enum eMapSelectableEvent {
+    kMAPEVENT_RACE = 0,
+    kMAPEVENT_FREESTYLE = 1,
+    kMAPEVENT_FREERIDE = 2,
+    kMAPEVENT_EARNINGS = 3,
+};
+
 // The overlay world map screen. Size 0x124 in the PSP build; only the members and methods used by
 // decompiled code are declared. PS2 bools are 4 bytes.
 class cUIInput;
@@ -21,10 +29,18 @@ public:
     void setupMenuFocus(eMapState state);
     void setupLocationInfo();
     void setShowInfo(bool show);
+    void setupEventUnlock();
+    static bool isSelectPeakEvent()
+    {
+        return mSelectedEvent == kMAPEVENT_RACE || mSelectedEvent == kMAPEVENT_FREESTYLE;
+    }
 
     static eMapState mMapState; // gp-0xB54
+    static eMapSelectableEvent mSelectedEvent; // gp-0xB5C
 
     /* 0x00 */ bool mShowInfo;
+    /* 0x04 */ bool mbPeakUnlocked[3];
+    /* 0x10 */ bool mbEventUnlocked[4];
 };
 
 #endif /* FE_OVSTATEMAP_H */
