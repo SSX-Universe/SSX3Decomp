@@ -14,6 +14,7 @@ class cParticleNode : public cMoveNode {
 public:
     cParticleNode(const int id, tInstanceRecord* instance, tMakeParticleData* data, cInstanceNode* oldNode);
     virtual ~cParticleNode();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
 
 // A particle effect made of several emitters. Only what decompiled code uses is declared.
