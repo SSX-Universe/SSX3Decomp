@@ -1,5 +1,6 @@
 #include "common.h"
 #include "bx/bxstring.h"
+#include "bx/memman.h"
 #include <string.h>
 #include <ctype.h>
 
@@ -18,6 +19,23 @@ cBXString::cBXString(const cBXString& other)
 #endif
 
 INCLUDE_ASM("bx/bxstring", allocBuffer__9cBXStringi);
+#ifdef SKIP_ASM
+// Gives the string a new, unshared buffer that holds length characters.
+void cBXString::allocBuffer(int length)
+{
+    if (length == 0) {
+        init();
+    } else {
+        tStringData* data = reinterpret_cast<tStringData*>(
+            new ("cStringData", 0x20000000, 0) char[length + 1 + sizeof(tStringData)]);
+        data->NumRefs = 1;
+        data->data()[length] = '\0';
+        data->DataLength = length;
+        data->AllocLength = length;
+        Str = data->data();
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", release__9cBXString);
 #ifdef SKIP_ASM
