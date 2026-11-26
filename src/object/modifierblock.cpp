@@ -74,6 +74,14 @@ bool tModifierBlock::isComplete()
 #endif
 
 INCLUDE_ASM("object/modifierblock", clearComplete__14tModifierBlock);
+#ifdef SKIP_ASM
+void tModifierBlock::clearComplete()
+{
+    if (RootTransform != 0) {
+        RootTransform->clearComplete();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", signal__14tModifierBlockif);
 
