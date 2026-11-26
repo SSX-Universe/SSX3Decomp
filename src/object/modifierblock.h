@@ -38,6 +38,7 @@ struct tModifierBlock {
     void remUVScrollModifier();
     void remTexFlipModifier();
     void remPhysicsModifier();
+    void fadeEffectModifier();
 
     /* 0x00 */ cTransformModifier* RootTransform;
     /* 0x04 */ cUVScrollModifier* UVScroll;

@@ -162,6 +162,19 @@ void tModifierBlock::remPhysicsModifier()
 INCLUDE_ASM("object/modifierblock", remEffectModifier__14tModifierBlock);
 
 INCLUDE_ASM("object/modifierblock", fadeEffectModifier__14tModifierBlock);
+#ifdef SKIP_ASM
+void tModifierBlock::fadeEffectModifier()
+{
+    if (Effect.Next != 0) {
+        cEffectLink* link = Effect.Next;
+        while (link != 0) {
+            cEffectLink* next = link->getNext();
+            link->fadeEffect();
+            link = next;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", remHaloModifier__14tModifierBlock);
 

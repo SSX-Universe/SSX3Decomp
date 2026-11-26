@@ -12,6 +12,8 @@ class cEffectLink {
 public:
     cEffectLink() {}
     virtual ~cEffectLink() { unlink(); }
+    virtual int getType();
+    virtual void fadeEffect();
     cEffectLink* getNext() const { return Next; }
     void add(cEffectLink* link);
     void append(cEffectLink* link);
