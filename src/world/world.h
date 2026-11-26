@@ -8,6 +8,7 @@ struct tInstanceRecord;
 struct tPolyModelList;
 class cWScriptCache;
 struct tResourceID;
+struct tWScriptMissionData;
 struct tWScriptProcessData;
 struct tWScriptGlobalData;
 
@@ -24,6 +25,7 @@ public:
     const tWScriptGlobalData* getGlobalScripts(unsigned int section) const;
     int getNumProcessScripts(unsigned int section) const;
     const tWScriptProcessData* getProcessScripts(unsigned int section) const;
+    const tWScriptMissionData* getMissionScripts(unsigned int section) const;
     const char* getWScriptScript(const tResourceID& scriptId);
     cWScriptCache* getWScriptCache() const { return m_pWScriptCache; }
 

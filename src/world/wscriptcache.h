@@ -6,6 +6,7 @@
 #include "wscript/wscriptman.h"
 
 class cWorld;
+struct tWScriptMissionData;
 struct tWScriptHeader;
 struct tWScriptProcessData;
 struct tWScriptGlobalData; // a global script's entry in the world data; not declared yet
@@ -21,6 +22,7 @@ public:
     const tWScriptGlobalData* getGlobalScripts() const;
     tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const;
     const tWScriptProcessData* getProcessScripts() const;
+    const tWScriptMissionData* getMissionScripts() const;
     void unload();
     const tWScriptHeader* getScriptHeader() const { return mpScriptHeader; }
 
