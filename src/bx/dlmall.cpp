@@ -65,6 +65,23 @@ INCLUDE_ASM("bx/dlmall", func_0031FF38);
 INCLUDE_ASM("bx/dlmall", init__14cDynamicMemManPvUi);
 
 INCLUDE_ASM("bx/dlmall", dlmorecore__14cDynamicMemManl);
+#ifdef SKIP_ASM
+// Growing returns the old top, or -1 if the heap is full; shrinking returns the new top.
+void* cDynamicMemMan::dlmorecore(long increment)
+{
+    if (increment >= 0) {
+        char* oldTop = CoreTop;
+        char* newTop = oldTop + increment;
+        if (newTop <= Heap + HeapSize) {
+            CoreTop = newTop;
+            return oldTop;
+        }
+    } else {
+        return CoreTop += increment;
+    }
+    return reinterpret_cast<void*>(0xFFFFFFFF);
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", func_00320038);
 

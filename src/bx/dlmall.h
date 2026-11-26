@@ -12,6 +12,8 @@ public:
     void init(void* heap, unsigned int size);
     void free(void* ptr);
     void dlfree(void* ptr);
+    // Moves the top of the used heap, like sbrk.
+    void* dlmorecore(long increment);
     void* dlmemalign(unsigned int alignment, unsigned int size);
     void* allocAlign(unsigned int alignment, unsigned int size);
     void* dlmemalignhdr(unsigned int alignment, unsigned int size, unsigned int headerSize);
