@@ -56,6 +56,7 @@ public:
     cStaticEmitter();
     void update(float elapsed);
     virtual ~cStaticEmitter();
+    void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
     void render();
 
