@@ -3168,6 +3168,7 @@ setContinueOptionVisible__27cOVState_PAUSE_ONLINE_ERRORb = 0x001FB378; //type:fu
 cOVState_PAUSE_ONLINE_ERROR_displayPingTimedOut = 0x001FB180; //type:func
 cOVState_PAUSE_ONLINE_ERROR_displayPingReceived = 0x001FB218; //type:func
 setUnicodeStringByID__7cUITextUi = 0x003A1000; //type:func
+clearBuffer__13cUITextScroll = 0x003A18C0; //type:func
 setAsciiString__7cUITextPCc = 0x003A0C50; //type:func
 USTR_length = 0x003DBCA0; //type:func
 pushExplicit__13cUIStateStackP8cUIState = 0x0039F238; //type:func
