@@ -47,6 +47,13 @@ INCLUDE_ASM("fe/fepopup", func_001C5A90);
 INCLUDE_ASM("fe/fepopup", onCreateScreen__12cScreenPopup);
 
 INCLUDE_ASM("fe/fepopup", onDestroyScreen__12cScreenPopup);
+#ifdef SKIP_ASM
+void cScreenPopup::onDestroyScreen()
+{
+    mbShowing = false;
+    cUIState::onDestroyScreen();
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", onGainFocus__12cScreenPopupP8cUIState);
 

@@ -66,6 +66,7 @@ public:
     virtual ~cScreenPopup();
     virtual bool onLoseTransition();
     virtual void onRender2D();
+    virtual void onDestroyScreen();
     void hideWidgetSafe(cUIThing* thing);
     void showWidgetSafe(cUIThing* thing);
     void adjustButtonPosition();
@@ -83,7 +84,9 @@ public:
     /* 0x260 */ t3Vector mvCurSize;
     /* 0x26C */ char Unknown26C[0x24];
     /* 0x290 */ t3Vector mvButtonOffset;
-    /* 0x29C */ char Unknown29C[0x30];
+    /* 0x29C */ char Unknown29C[0x1C];
+    /* 0x2B8 */ bool mbShowing;
+    /* 0x2BC */ char Unknown2BC[0x10];
     /* 0x2CC */ bool mbCenterText;
 };
 
