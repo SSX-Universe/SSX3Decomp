@@ -5,6 +5,7 @@
 #include "inseq/scriptplayermain.h"
 
 class cScriptPlayerEntity;
+class cScriptPlayerChannel;
 
 // Something an in-game sequence can lock and release. Only a vtable.
 class cInSeqCommEntity {
@@ -30,13 +31,16 @@ public:
     int GetCurrVariation();
     int GetScriptLength();
     unsigned int GetProjectID();
+    cScriptPlayerChannel* GetChannel(int index);
 
     /* 0x0 */ char Unknown0[0x8];
     /* 0x8 */ cScriptPlayerMain* mpOwner;
     /* 0xC */ char UnknownC[0xC];
     /* 0x18 */ int mCurrVariation;
     /* 0x1C */ tInSeqEntityHeader* mpSystemHeader;
-    /* 0x20 */ char Unknown20[0x1C];
+    /* 0x20 */ char Unknown20[0x4];
+    /* 0x24 */ cScriptPlayerChannel** mpChannelPlayers;
+    /* 0x28 */ char Unknown28[0x14];
 
     cScriptPlayerMain* GetOwner() { return mpOwner; }
 };
