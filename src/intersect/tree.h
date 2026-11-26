@@ -2,11 +2,31 @@
 #define INTERSECT_TREE_H
 
 #include "common.h"
+#include "vector.h"
 
-// A tree of bounding spheres. Only the methods used by decompiled code are declared.
+// One level of a sphere tree (PSP layout). Size 0xC.
+struct tLevel {
+    /* 0x0 */ float radius;
+    /* 0x4 */ float cenOffset;
+    /* 0x8 */ int indexOffset;
+};
+
+// A sphere tree's shared data. Only the members used by decompiled code are declared.
+struct tSphTreeInfo {
+    /* 0x00 */ char Unknown00[0x20];
+    /* 0x20 */ tLevel* levels;
+};
+
+// A tree of bounding spheres. Only the members used by decompiled code are declared.
 class SphereTree {
 public:
     float GetRadius() const;
+
+    /* 0x00 */ t4Vector axis[8];
+    /* 0x80 */ t4Vector transCenter;
+    /* 0x90 */ float scale;
+    /* 0x94 */ float worstCase;
+    /* 0x98 */ tSphTreeInfo* treeInfo;
 };
 
 // The PSP build's bxSphereTree adds its info block after the base.
