@@ -69,6 +69,12 @@ void cRiderAnim::onExpireINTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* s
 #endif
 
 INCLUDE_ASM("ai/rideranim", onExpireINTO_FL_STAND__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
+#ifdef SKIP_ASM
+void cRiderAnim::onExpireINTO_FL_STAND(cAnimSequencer* sequencer, cAnimSequence* sequence)
+{
+    playInto(sequencer, sequence, kAID_FinishStand);
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onExpireINTO_RSFS__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
