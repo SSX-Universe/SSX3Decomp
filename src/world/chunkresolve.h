@@ -65,7 +65,14 @@ struct tLightRecord {
 
 // Turns the offsets in a loaded world chunk into pointers. Only the members used by decompiled code are
 // declared.
-struct tModelRecord;
+// A model. The PS2 record is 4 bytes shorter in front of these than the PSP one. The two references are
+// offsets from the start of the record until resolved. Only the members used by decompiled code are declared.
+struct tModelRecord {
+    /* 0x0 */ char Unknown0[0x4];
+    /* 0x4 */ int m_iNumMeshes;
+    /* 0x8 */ int m_MeshHeirarchy;
+    /* 0xC */ int m_MaterialBlock;
+};
 struct tMeshRecord;
 struct tMeshContextRecord;
 struct tMaterialBlockRecord;

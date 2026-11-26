@@ -5,6 +5,15 @@
 INCLUDE_ASM("world/chunkresolve", __13cChunkResolve);
 
 INCLUDE_ASM("world/chunkresolve", resolveModel__13cChunkResolveP12tModelRecord);
+#ifdef SKIP_ASM
+bool cChunkResolve::resolveModel(tModelRecord* model)
+{
+    model->m_MeshHeirarchy += (int)model;
+    model->m_MaterialBlock += (int)model;
+    resolveModelHeirarchy(model);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", resolveModelHeirarchy__13cChunkResolveP12tModelRecord);
 
