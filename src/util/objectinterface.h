@@ -25,6 +25,7 @@ public:
     static cFlagManager* getFlagManager();
     static int getCurrentCameraNum();
     static void runExpireScript(tInstanceRecord* instance);
+    static void runOnLoseFocusScript(tInstanceRecord* instance);
     static const t4Vector& getCameraPosition(int view);
 };
 

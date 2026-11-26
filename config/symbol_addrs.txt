@@ -2871,6 +2871,7 @@ render__20cVectorTitleMenuItemRC5tRect = 0x002D0500; //type:func
 __15cVectorMenuItemiP8t3VectorffPCc = 0x002D05A8; //type:func
 input__15cVectorMenuItem = 0x002D06E8; //type:func
 runExpireScript__16cObjectInterfaceP15tInstanceRecord = 0x002D19E8; //type:func
+runOnLoseFocusScript__16cObjectInterfaceP15tInstanceRecord = 0x002D1A30; //type:func
 getNash__16cObjectInterface = 0x002D1BE0; //type:func
 addToFocusBox__16cObjectInterfaceP15tInstanceRecord = 0x002D1BF0; //type:func
 getCameraPosition__16cObjectInterfacei = 0x002D1C20; //type:func
