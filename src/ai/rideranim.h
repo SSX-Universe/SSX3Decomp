@@ -54,6 +54,8 @@ public:
     static tAIAnimCategoryID getCategory(tAIAnimID anim) { return getAnimPlayAttr(anim)->AnimCategory; }
     void initMaps();
 
+    static tAIAnimPlayAttr AnimPlayAttr[];
+
     /* 0x000 */ char Unknown000[0x6D4]; // 0xA74 in the PSP build
 };
 
