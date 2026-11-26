@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,700 | 11.26% |
+| Matching | 1,702 | 11.28% |
 | Partial | 54 | 0.36% |
-| Not started | 13,338 | 88.38% |
+| Not started | 13,336 | 88.36% |
 | **Total** | **15,092** | |
 
-Code matched: 109,752 of 3,321,740 bytes (3.30%).
+Code matched: 109,840 of 3,321,740 bytes (3.31%).
 
 ## Per-file summary
 
@@ -82,6 +82,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxAudio` | 7 | 0 | 76 | 83 |
 | `util/objectinterface` | 7 | 0 | 4 | 11 |
 | `world/world` | 7 | 0 | 12 | 19 |
+| `bx/appman` | 6 | 0 | 12 | 18 |
 | `camera/trigger/cameratriggervolumes` | 6 | 0 | 46 | 52 |
 | `main/game` | 6 | 0 | 31 | 37 |
 | `scripter/scriptobjcammgr` | 6 | 0 | 11 | 17 |
@@ -93,7 +94,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintecon` | 2 | 3 | 11 | 16 |
 | `be/beintoption` | 5 | 0 | 11 | 16 |
 | `be/belibrary` | 5 | 0 | 9 | 14 |
-| `bx/appman` | 5 | 0 | 13 | 18 |
 | `bx/dlmall` | 5 | 0 | 26 | 31 |
 | `camera/race/racecontroller` | 5 | 0 | 10 | 15 |
 | `fe/feasyncfile` | 5 | 0 | 9 | 14 |
@@ -151,6 +151,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/worldlightman` | 3 | 0 | 9 | 12 |
 | `worldpainter/worldpainterman` | 3 | 0 | 15 | 18 |
 | `animation/animdatabase` | 2 | 0 | 8 | 10 |
+| `animation/rideranimbase` | 2 | 0 | 30 | 32 |
 | `be/be` | 2 | 0 | 8 | 10 |
 | `fe/festaterewards` | 2 | 0 | 118 | 120 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
@@ -515,7 +516,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/riderhandler` | 1 | 0 | 3 | 4 |
 | `animation/gameanimmap` | 1 | 0 | 0 | 1 |
 | `animation/mdfarchive` | 1 | 0 | 5 | 6 |
-| `animation/rideranimbase` | 1 | 0 | 31 | 32 |
 | `be/beintreward` | 1 | 0 | 31 | 32 |
 | `be/beintstat` | 1 | 0 | 38 | 39 |
 | `be/bestatepost` | 1 | 0 | 1 | 2 |
@@ -5316,10 +5316,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/rideranimbase`
 
-1 matching, 0 partial, 31 not started (32 total)
+2 matching, 0 partial, 30 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cRiderAnimBase::getCurrentAnimCategory(tAIAnimSequencerID) const` | Matching | 100.00% | 56 |
 | `cRiderAnimBase::getCurrentAnimSequence(tAIAnimSequencerID)` | Matching | 100.00% | 40 |
 
 ### `apt/aptfe`
@@ -5552,7 +5553,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/appman`
 
-5 matching, 0 partial, 13 not started (18 total)
+6 matching, 0 partial, 12 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5561,6 +5562,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAppMan::loadexecpurge` | Matching | 100.00% | 88 |
 | `cAppMan::cAppMan(void)` | Matching | 94.91% | 88 |
 | `cAppMan::~cAppMan(void)` | Matching | 92.07% | 56 |
+| `cExecutionMan::cExecutionMan(void)` | Matching | 86.25% | 32 |
 
 ### `bx/bigfile`
 
