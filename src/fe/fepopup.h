@@ -94,4 +94,17 @@ public:
     /* 0x2CC */ bool mbCenterText;
 };
 
+// What the buy popup shows (PSP layout). Size 0x24.
+class cBuyPopupInfo {
+public:
+    void clear();
+
+    /* 0x00 */ int mCost;
+    /* 0x04 */ int mMoney;
+    /* 0x08 */ int mCreditsLeft;
+    /* 0x0C */ tPopupElement mItemName;
+    /* 0x14 */ tPopupElement mItemType;
+    /* 0x1C */ tPopupElement mQuestion;
+};
+
 #endif /* FE_FEPOPUP_H */
