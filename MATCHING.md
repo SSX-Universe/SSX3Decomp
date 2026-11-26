@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,312 | 15.32% |
-| Partial | 47 | 0.31% |
+| Matching | 2,313 | 15.33% |
+| Partial | 46 | 0.30% |
 | Not started | 12,733 | 84.37% |
 | **Total** | **15,092** | |
 
-Code matched: 159,296 of 3,321,884 bytes (4.80%).
+Code matched: 159,808 of 3,321,884 bytes (4.81%).
 
 ## Per-file summary
 
@@ -24,7 +24,7 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
-| `util/menu` | 139 | 6 | 28 | 173 |
+| `util/menu` | 140 | 5 | 28 | 173 |
 | `main/memcard` | 85 | 7 | 28 | 120 |
 | `scripter/ssxscriptengine` | 83 | 2 | 87 | 172 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
@@ -8406,7 +8406,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/menu`
 
-139 matching, 6 partial, 28 not started (173 total)
+140 matching, 5 partial, 28 not started (173 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8484,10 +8484,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cIntMenuItem::preRender` | Matching | 99.29% | 56 |
 | `cFloatMenuItem::preRender` | Matching | 99.29% | 56 |
 | `cAngleMenuItem::preRender` | Matching | 99.29% | 56 |
+| `cFloatMenuItem::input` | Matching | 99.19% | 512 |
 | `cMenuItem::~cMenuItem(void)` | Matching | 99.17% | 48 |
 | `cMenu::~cMenu(void)` | Matching | 99.17% | 48 |
 | `prettyFloat(float)` | Matching | 99.16% | 296 |
-| `cFloatMenuItem::input` | Partial | 99.03% | 512 |
 | `cCallbackMenuItem::render(tRect const &)` | Matching | 99.00% | 40 |
 | `cBoolMenuItem::preRender` | Matching | 98.53% | 272 |
 | `cEnumMenuItem::preRender` | Matching | 98.47% | 288 |

@@ -1365,8 +1365,7 @@ tMIR cFloatMenuItem::input()
         }
 
         // The PSP build divides by the frame rate twice here (/ fps * 50 / fps / 200); at 60 fps that's this.
-        float accel = EA::Math::fMax(AccelCount * AccelCount * 50.0f / divisor * (50.0f / (60.0f * 60.0f * 200.0f)),
-                                     1.0f);
+        float accel = AccelCount * AccelCount * 50.0f / divisor * (50.0f / (60.0f * 60.0f * 200.0f)) >? 1.0f;
         float step = 0.00005f;
         step *= accel;
         step /= divisor;
@@ -1478,7 +1477,7 @@ tMIR cAngleMenuItem::input()
     }
 
     if (dir != 0) {
-        float accel = EA::Math::fMax(AccelCount * AccelCount * (50.0f * 50.0f / (60.0f * 60.0f * 200.0f)), 1.0f);
+        float accel = AccelCount * AccelCount * (50.0f * 50.0f / (60.0f * 60.0f * 200.0f)) >? 1.0f;
         float step = accel * 0.00005f;
         *Value += stick * step * (Max - Min);
         if (*Value < Min) {

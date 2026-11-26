@@ -24,7 +24,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | input/inputparse | `parseSum__15cInputMapParser` | 97.33% | equivalent | Copy of the new node pointer: retail builds the node in v0 and moves it to s1; the compiled code goes through v1 |
 | input/inputparse | `parseProduct__15cInputMapParser` | 97.39% | equivalent | Same new-node copy difference as parseSum |
 | input/inputparse | `parseTerm__15cInputMapParser` | 97.83% | equivalent | Which register carries node-type constants and the return value at the node-building returns |
-| util/menu | `input__14cFloatMenuItem` | 99.03% | equivalent | FPU registers only: the 50.0 and 1.0 constants (fMax operand) are numbered the other way round |
 | util/menu | `input__14cAngleMenuItem` | 97.83% | equivalent | FPU register numbering in the step/clamp block; same family as cFloatMenuItem::input |
 | main/memcard | `managerDeviceSelectUpdate__17cMCOverlayManager` | 92.93% | equivalent | The "not initialising" test: retail compares the state with `xori`/`beqz` per value, ours with `li`/`beq` |
 | main/memcard | `UpdateLoad__17cMCOverlayManager` | 96.74% | equivalent | Retail reads mCurrDeviceStateLast into v0 then copies it to v1, and tests the Load state with `xori`; ours loads into v1 and uses `li`/`beq` |
@@ -96,17 +95,6 @@ Template for the details section of an entry:
   into v0 separately; the compiled code uses v1 for the constant. One extra `nop` at the loop head.
 - **Tried:** a single `return node` after the switch with `break`s (worse, 90.7%).
 
-## util/menu: input__14cFloatMenuItem
-
-- **Best:** 99.03% (`scripts/check_func.py util/menu input__14cFloatMenuItem`)
-- **Differs:** only which FPU registers hold the 50.0 constant, the 1/14400 literal and the 1.0 passed to
-  `fMax`; every instruction is otherwise the same.
-- **Tried:** accel as one expression, split into statements, fMax on a separate line, a named 1.0 variable,
-  folding the accel into `step`, `stick * step` vs `step * stick` (fixed one row), and four `fMax`
-  definitions in `eamath.h` (`"0"` tie, early clobber, `volatile`, in place); none moved it.
-- **Ideas:** the original may have used a different helper than `EA::Math::fMax` (the PSP build computes the
-  clamp as a ternary that repeats the expression, like a `MAX` macro).
-
 ## util/menu: input__14cAngleMenuItem
 
 - **Best:** 97.83%
@@ -115,18 +103,11 @@ Template for the details section of an entry:
 - **Ideas:** same as cFloatMenuItem::input. cColorMenuItem::input matched once the channel value was loaded into
   a local and then added to (`value = channel; value += stick * step;`).
 
-## fMax register order (cFloatMenuItem::input, cAngleMenuItem::input, cRGBTitleMenuItem::preRender)
+## fMax register order (cAngleMenuItem::input)
 
-All three differ only in FPU register numbering around an `EA::Math::fMax(value, constant)`: retail
-gives the constant the lower-numbered register. Things that made no difference for any of them:
-
-- `fMax` defined with a `"0"` tie, early clobber, `volatile`, in-place output, by-reference arguments, or
-  with its asm inputs listed in the other order;
-- the clamp written as `if`, a ternary or a `MAX` macro (all of these are longer: only `max.s` from the
-  inline asm matches the instruction count);
-- statement order, temporaries, and naming the constant.
-
-If one of them is solved, the same fix probably applies to the others.
+The g++ maximum operator (`a >? b`, which compiles to `max.s`) fixed this for cFloatMenuItem::input and
+cRGBTitleMenuItem::preRender: `EA::Math::fMax`'s inline asm numbers the operands the other way round.
+cAngleMenuItem::input uses `>?` too but still numbers the FPU registers of its step/clamp block differently.
 
 ## main/memcard: managerDeviceSelectUpdate__17cMCOverlayManager (92.93%)
 
