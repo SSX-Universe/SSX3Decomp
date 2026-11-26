@@ -24,6 +24,7 @@ public:
     int length() const { return Length; }
     void remove(cCameraAlgoListNode* node);
     void insert(cCameraAlgorithm* algorithm, float blendTime, bool replace);
+    void removeAll();
 
     /* 0x0 */ cCameraAlgoListNode* Head;
     /* 0x4 */ int Length;

@@ -631,6 +631,7 @@ __16cBEPostRaceState = 0x0015C8D8; //type:func
 __15cCameraAlgoList = 0x0015C930; //type:func
 insert__15cCameraAlgoListP16cCameraAlgorithmfb = 0x0015C988; //type:func
 remove__15cCameraAlgoListP19cCameraAlgoListNode = 0x0015CA50; //type:func
+removeAll__15cCameraAlgoList = 0x0015CB08; //type:func
 __17cCameraControllerP7cCamera = 0x0015CBA0; //type:func
 snap__17cCameraControlleri = 0x0015CC70; //type:func
 snapCurrent__17cCameraController = 0x0015CCF0; //type:func
