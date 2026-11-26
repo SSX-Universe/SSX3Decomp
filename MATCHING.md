@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,775 | 11.76% |
+| Matching | 1,777 | 11.77% |
 | Partial | 54 | 0.36% |
-| Not started | 13,263 | 87.88% |
+| Not started | 13,261 | 87.87% |
 | **Total** | **15,092** | |
 
-Code matched: 113,176 of 3,321,740 bytes (3.41%).
+Code matched: 113,296 of 3,321,740 bytes (3.41%).
 
 ## Per-file summary
 
@@ -32,7 +32,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputparse` | 38 | 6 | 1 | 45 |
 | `wscript/wscriptman` | 26 | 1 | 82 | 109 |
 | `ai/ridermetrix` | 22 | 0 | 43 | 65 |
-| `be/beintmission` | 20 | 1 | 31 | 52 |
+| `be/beintmission` | 21 | 1 | 30 | 52 |
 | `be/beintplayer` | 19 | 2 | 35 | 56 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `be/beintnewrace` | 16 | 1 | 13 | 30 |
@@ -154,6 +154,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/worldlightman` | 3 | 0 | 9 | 12 |
 | `animation/animdatabase` | 2 | 0 | 8 | 10 |
 | `animation/rideranimbase` | 2 | 0 | 30 | 32 |
+| `be/beintreward` | 2 | 0 | 30 | 32 |
 | `fe/festaterewards` | 2 | 0 | 118 | 120 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
 | `fe/ovstatemission` | 2 | 0 | 4 | 6 |
@@ -520,7 +521,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/riderhandler` | 1 | 0 | 3 | 4 |
 | `animation/gameanimmap` | 1 | 0 | 0 | 1 |
 | `animation/mdfarchive` | 1 | 0 | 5 | 6 |
-| `be/beintreward` | 1 | 0 | 31 | 32 |
 | `be/beintstat` | 1 | 0 | 38 | 39 |
 | `be/bestatepost` | 1 | 0 | 1 | 2 |
 | `be/bestatepre` | 1 | 0 | 1 | 2 |
@@ -5392,29 +5392,30 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintmission`
 
-20 matching, 1 partial, 31 not started (52 total)
+21 matching, 1 partial, 30 not started (52 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBEMissionInterface::isMissionCompleted(unsigned int) const` | Matching | 100.00% | 88 |
+| `cBEMissionInterface::getMissionIdx(unsigned int) const` | Matching | 100.00% | 56 |
+| `cBEMissionInterface::getNumberCompletedMissionsOnTrack(eBELocationID, eBEMedalID) const` | Matching | 100.00% | 136 |
+| `cBEMissionInterface::getNumberCompletedMissionsOnPeak(eBEPeakID) const` | Matching | 100.00% | 240 |
+| `cBEMissionInterface::getMissionIDOnTrack(int, eBELocationID) const` | Matching | 100.00% | 72 |
 | `func_001547D8()` | Matching | 100.00% | 8 |
 | `func_001547E0()` | Matching | 100.00% | 8 |
-| `cBEMissionInterface::getNumberCompletedMissionsOnTrack(eBELocationID, eBEMedalID) const` | Matching | 99.71% | 136 |
-| `cBEMissionInterface::getNumberCompletedMissionsOnPeak(eBEPeakID) const` | Matching | 99.67% | 240 |
+| `cBEMissionInterface::getMissionName(unsigned int)` | Matching | 99.95% | 80 |
+| `cBEMissionInterface::getMissionNameID(unsigned int)` | Matching | 99.95% | 80 |
+| `cBEMissionInterface::getMissionLongDesc(unsigned int)` | Matching | 99.95% | 80 |
+| `cBEMissionInterface::getNumberCompletedMissionsOnPeakByChar(int, eBECharacters, eBEPeakID) const` | Matching | 99.76% | 184 |
 | `cBEMissionInterface::getTotalCollectForPeak(eBEPeakID) const` | Matching | 99.62% | 104 |
-| `cBEMissionInterface::getNumberCompletedMissionsOnPeakByChar(int, eBECharacters, eBEPeakID) const` | Matching | 99.54% | 184 |
-| `cBEMissionInterface::getMissionName(unsigned int)` | Matching | 99.45% | 80 |
-| `cBEMissionInterface::getMissionNameID(unsigned int)` | Matching | 99.45% | 80 |
-| `cBEMissionInterface::getMissionLongDesc(unsigned int)` | Matching | 99.45% | 80 |
-| `cBEMissionInterface::getMissionIDOnTrack(int, eBELocationID) const` | Matching | 99.44% | 72 |
-| `cBEMissionInterface::getMissionIdx(unsigned int) const` | Matching | 99.29% | 56 |
 | `cBEMissionInterface::getPictureDBRecord(eBELocationID) const` | Matching | 98.28% | 232 |
-| `cBEMissionInterface::getNumberMissionsOnPeak(eBEPeakID) const` | Matching | 96.33% | 120 |
+| `cBEMissionInterface::getNumberMissionsOnPeak(eBEPeakID) const` | Matching | 96.67% | 120 |
 | `cBEMissionInterface::isSessionPoint(int, eBELocationID) const` | Matching | 94.44% | 72 |
-| `cBEMissionInterface::getNumberMissionsOnTrack(eBELocationID) const` | Matching | 93.12% | 64 |
+| `cBEMissionInterface::getNumberMissionsOnTrack(eBELocationID) const` | Matching | 93.75% | 64 |
 | `cBEMissionInterface::getThis` | Partial | 92.95% | 80 |
+| `cBEMissionInterface::getLocationID(unsigned int) const` | Matching | 92.86% | 56 |
+| `cBEMissionInterface::getDiffLevel(unsigned int) const` | Matching | 92.86% | 56 |
 | `cBEMissionInterface::getNumberSessionsOnTrack(eBELocationID) const` | Matching | 92.86% | 56 |
-| `cBEMissionInterface::getLocationID(unsigned int) const` | Matching | 92.14% | 56 |
 | `cBEMissionInterface::getNumberMissions(void) const` | Matching | 90.00% | 40 |
 | `cBEMissionInterface::getMissionID(int) const` | Matching | 90.00% | 40 |
 
@@ -5494,10 +5495,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintreward`
 
-1 matching, 0 partial, 31 not started (32 total)
+2 matching, 0 partial, 30 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBERewardInterface::getNumOwnedCheatChars(int, int) const` | Matching | 100.00% | 64 |
 | `cBERewardInterface::markRewardOwned(int, char *) const` | Matching | 93.75% | 64 |
 
 ### `be/beintsavefile`
