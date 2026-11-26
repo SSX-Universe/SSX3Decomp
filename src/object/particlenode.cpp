@@ -28,6 +28,15 @@ void cParticleNode::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/particlenode", __17cMultiParticleMan);
+#ifdef SKIP_ASM
+cMultiParticleMan::cMultiParticleMan()
+{
+    TheMultiParticleMan = this;
+    for (int i = 0; i < 4; i++) {
+        Particles[i] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", _$_17cMultiParticleMan);
 
