@@ -41,6 +41,7 @@ public:
     bool isPeakLocked(int profile, eBECharacters character, eBEPeakID peak) const;
     static bool isMissionMan(int rider);
     void setPlayerName(int player, const char* name);
+    void setPlayerCharID(int player, int charID);
     int getPlayerCharID(int player) const;
     int getPlayerCheatCharID(int player) const;
     int getRiderCharID(int rider) const;
