@@ -10,6 +10,12 @@ INCLUDE_ASM("camera/cameracontroller", snap__17cCameraControlleri);
 INCLUDE_ASM("camera/cameracontroller", snapCurrent__17cCameraController);
 
 INCLUDE_ASM("camera/cameracontroller", clearAlgorithms__17cCameraController);
+#ifdef SKIP_ASM
+void cCameraController::clearAlgorithms()
+{
+    AlgorithmList->removeAll();
+}
+#endif
 
 INCLUDE_ASM("camera/cameracontroller", __23cManualCameraControllerP7cCamera);
 
