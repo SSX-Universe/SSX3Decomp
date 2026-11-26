@@ -15,7 +15,8 @@ public:
     virtual void onDestroyScreen();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 
-    // Slots 25-35 of the retail vtable (0x46C980). Slots with no known name are placeholders.
+    // Slots 25-47 of the retail vtable (0x46C980). Slots whose signature isn't needed yet are placeholders;
+    // the comment gives the retail function where it has a name.
     virtual bool allowPauseMenu();
     virtual void unknownSlot26();
     virtual void unknownSlot27();
@@ -27,6 +28,18 @@ public:
     virtual void unknownSlot33();
     virtual void triggerArrowPulse(const char* pName, const char* pTarget);
     virtual void triggerDisplayState(int state);
+    virtual void unknownSlot36(); // getPopup
+    virtual void unknownSlot37();
+    virtual void unknownSlot38();
+    virtual void unknownSlot39();
+    virtual void unknownSlot40(); // exit
+    virtual void unknownSlot41(); // cancel
+    virtual void unknownSlot42(); // displayFileOK
+    virtual void unknownSlot43(); // setMenuHighlight
+    virtual void unknownSlot44();
+    virtual void startLoad();
+    virtual void unknownSlot46(); // exitDelete
+    virtual void displayStatusPopup();
 
     static void callbackDisplayNoFiles();
     bool onLoseTransition();
