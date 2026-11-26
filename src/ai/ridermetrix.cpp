@@ -102,6 +102,18 @@ void cHUDFX::set(eHUDFXID id, int value, float decay, int data)
 INCLUDE_ASM("ai/ridermetrix", func_00117138);
 
 INCLUDE_ASM("ai/ridermetrix", setAsync__6cHUDFX8eHUDFXIDifi);
+#ifdef SKIP_ASM
+// Like set(), but the effect never fades and starts partway through its animation.
+void cHUDFX::setAsync(eHUDFXID id, int value, float decay, int data)
+{
+    copyDispStr(gGenIntStr(value));
+    DisplayInt = value;
+    ID = id;
+    CurDecay = -decay;
+    Data = data;
+    MaxDecay = -1.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", __12cRiderMetrix);
 #ifdef SKIP_ASM
