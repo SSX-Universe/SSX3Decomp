@@ -1,4 +1,5 @@
 #include "common.h"
+#include "realmem.h"
 #include "ui/uithing.h"
 #include "ui/uitext.h"
 #include "fe/fepopup.h"
@@ -324,6 +325,17 @@ INCLUDE_ASM("fe/fepopup", onPopupEvent__12cScreenPopupP8cUIStateUi);
 INCLUDE_ASM("fe/fepopup", checkAndFixTextEntry__12cScreenPopupP7cUITextPCc);
 
 INCLUDE_ASM("fe/fepopup", clear__13cBuyPopupInfo);
+#ifdef SKIP_ASM
+void cBuyPopupInfo::clear()
+{
+    MEM_fill(&mItemType, 0, sizeof(mItemType));
+    MEM_fill(&mItemName, 0, sizeof(mItemName));
+    MEM_fill(&mQuestion, 0, sizeof(mQuestion));
+    mCost = 0;
+    mMoney = 0;
+    mCreditsLeft = 0;
+}
+#endif
 
 INCLUDE_RODATA("fe/fepopup", D_004661A0);
 
