@@ -66,6 +66,13 @@ INCLUDE_ASM("replay/frame", saveBucket__7cReplayP15cReplayFramePtri);
 INCLUDE_ASM("replay/frame", saveDeadBucket__7cReplayP15cReplayFramePtr);
 
 INCLUDE_ASM("replay/frame", restoreReplayFrame__7cReplayP12cReplayFrame);
+#ifdef SKIP_ASM
+void cReplay::restoreReplayFrame(cReplayFrame* frame)
+{
+    frame->getFrameBlock(true);
+    restoreFrame(frame);
+}
+#endif
 
 INCLUDE_ASM("replay/frame", restoreFrame__7cReplayP12cReplayFrame);
 #ifdef SKIP_ASM
