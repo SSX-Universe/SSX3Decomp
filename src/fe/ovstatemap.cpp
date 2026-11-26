@@ -4,6 +4,7 @@
 #include "fe/feasyncfile.h"
 #include "main/ssxapp.h"
 #include "ui/uitext.h"
+#include "ui/uiicon.h"
 
 INCLUDE_ASM("fe/ovstatemap", func_00200388);
 
@@ -165,6 +166,20 @@ void cOVState_MAP::onDestroyScreen()
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", setupScreenExit__12cOVState_MAP);
+#ifdef SKIP_ASM
+// Hides the map and the player marker as the screen starts to leave.
+void cOVState_MAP::setupScreenExit()
+{
+    mMapTextureSet = false;
+    mScreenExiting = true;
+    if (mpMap) {
+        mpMap->setVisible(false);
+    }
+    if (mpPlayerIcon) {
+        mpPlayerIcon->setVisible(false);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onWidgetEvent__12cOVState_MAPP8cUIThingUi);
 
