@@ -99,6 +99,20 @@ INCLUDE_ASM("path/pathsys", loadTrackPaths__8cPathSysPc);
 INCLUDE_ASM("path/pathsys", loadAIPaths__8cPathSysPc);
 
 INCLUDE_ASM("path/pathsys", getTrackPathIndex__C8cPathSysPC10cTrackPath);
+#ifdef SKIP_ASM
+// Returns the index of a track path, or -1 if it isn't one of them.
+int cPathSys::getTrackPathIndex(const cTrackPath* path) const
+{
+    if (path) {
+        for (int i = 0; i < NumTrackPaths; i++) {
+            if (&TrackPaths[i] == path) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", getAIPathIndex__C8cPathSysPC7cAIPath);
 
