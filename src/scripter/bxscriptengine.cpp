@@ -188,6 +188,17 @@ INCLUDE_ASM("scripter/bxscriptengine", OnInSeqStop__15cBXScriptEngineP17cScriptP
 INCLUDE_ASM("scripter/bxscriptengine", OnInSeqRequestEntityCommInterface__15cBXScriptEngineP19cScriptPlayerEntityi);
 
 INCLUDE_ASM("scripter/bxscriptengine", OnInSeqRemoteScriptPlayerReady__15cBXScriptEngineP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+// A player created by a remote machine gets an animation request that is ready to play.
+void cBXScriptEngine::OnInSeqRemoteScriptPlayerReady(cScriptPlayerMain* pPlayer)
+{
+    tScriptRequestInfo* request = CreateNewRequest(keScriptRequestType_Animation);
+    request->pPlayer = pPlayer;
+    request->state = keScriptRequestState_Ready;
+    request->data.animFields.animScriptIndex = -1;
+    pPlayer->SetUserData(request);
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", OnInSeqRemoteScriptPlayerDiscard__15cBXScriptEngineP17cScriptPlayerMain);
 #ifdef SKIP_ASM
