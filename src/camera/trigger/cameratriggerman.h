@@ -16,12 +16,21 @@ public:
     /* 0x8 */ unsigned int TriggerIDStack[6];
 };
 
+// One entry of an active trigger list. Only what decompiled code uses is declared.
+class cActiveTriggerNode {
+public:
+    cActiveTriggerNode* getNext() { return Next; }
+
+    /* 0x0 */ char Unknown0[0x4];
+    /* 0x4 */ cActiveTriggerNode* Next;
+};
+
 // The triggers a rider is currently inside. Only what decompiled code uses is declared.
 class cActiveTriggerList {
 public:
     void purge();
 
-    /* 0x0 */ char Unknown0[0x4];
+    /* 0x0 */ cActiveTriggerNode* Head;
 };
 
 class cCameraTriggerMan {
