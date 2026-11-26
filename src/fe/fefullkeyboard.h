@@ -113,6 +113,11 @@ public:
 
     void updateCursor();
     void setScale(cUIText* pText);
+    void AddCharacterEdit();
+    void AddAsciiEdit(char ch);
+    // The character each key types: capitals and digits, and the other set (symbols and small letters).
+    static char m_KeyValues[eKeyboard_Count];
+    static char m_AltValues[eKeyboard_Count];
     void setMaxCharacters(int iMaxCharacters);
     void setMinCharacters(int iMinCharacters);
     bool allowSelection(int iKey, bool* bOtherState);
