@@ -35,6 +35,8 @@ public:
     void initAIRiders();
     void cleanupActors();
     void purgeComputerActors();
+    void purgeComputerRiders();
+    void cleanupAfterRace();
     void RefreshGroupAI();
     void resolveRace();
     void initComputerRiders();
@@ -49,7 +51,9 @@ public:
     /* 0x00 */ tAIState CurrentAIState; // cAIState base
     /* 0x04 */ tAIState PreviousAIState;
     /* 0x08 */ int AITick;
-    /* 0x0C */ char UnknownC[0x14];
+    /* 0x0C */ int EventTimerTick;
+    /* 0x10 */ bool IsAIReadyToRace;
+    /* 0x14 */ char Unknown14[0xC]; // ComputerRidersActive, EndOfRaceTimer, CountdownTicksLeft
     /* 0x20 */ eBECharacters PodiumActorList[2]; // PS2 only
     // The PS2 build has 3 more pointers than the PSP build between 0x28 and 0x70 (PSP: Riders[4],
     // Players[4], Computers[3], Actors[3], MissionRiders[1]); how they divide up is unconfirmed.
