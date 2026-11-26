@@ -1,1 +1,14 @@
-//Known file in project
+#ifndef BE_BESTATEPOST_H
+#define BE_BESTATEPOST_H
+
+#include "common.h"
+#include "be/be.h"
+
+// The back end's state after a race. Only what decompiled code uses is declared.
+class cBEPostRaceState : public cBEState {
+public:
+    cBEPostRaceState();
+    virtual cBEInterface* getInterface(eBE_Interface kind);
+};
+
+#endif /* BE_BESTATEPOST_H */
