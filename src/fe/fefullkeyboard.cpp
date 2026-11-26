@@ -22,6 +22,15 @@ cKeyboardPopup::~cKeyboardPopup()
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", onCreateScreen__14cKeyboardPopup);
+#ifdef SKIP_ASM
+void cKeyboardPopup::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("Fullkeyboard"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", onUpdate__14cKeyboardPopup);
 
