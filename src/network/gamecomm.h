@@ -44,18 +44,22 @@ public:
     void asyncRead(int playerID, void* pData, int size);
     void asyncWrite(void* pData, int size);
     void calcLatency();
+    void updateTimeout();
     float getLatency();
 
     // PS2 names are placed by the PSP member order: bools are 4 bytes and the player arrays have 2 entries.
     /* 0x000 */ bool mConnected;
     /* 0x004 */ bool mError;
-    /* 0x008 */ char Unknown008[0x8];
+    /* 0x008 */ int mDisplayError;
+    /* 0x00C */ char Unknown00C[0x4];
     /* 0x010 */ bool mLocalDisconnected;
     /* 0x014 */ char Unknown014[0x24];
     /* 0x038 */ int LocalEndSec; // when this machine disconnected, in seconds (descriptive name)
     /* 0x03C */ char Unknown03C[0xC];
     /* 0x048 */ bool mAlone;
-    /* 0x04C */ char Unknown04C[0x20];
+    /* 0x04C */ char Unknown04C[0x18];
+    /* 0x064 */ int mOverlayTimeout;
+    /* 0x068 */ int mPauseTimeout;
     /* 0x06C */ int mChannel; // the comm system channel (descriptive name)
     /* 0x070 */ tGameComm mState;
     /* 0x074 */ bool mPauseMenu[2];
