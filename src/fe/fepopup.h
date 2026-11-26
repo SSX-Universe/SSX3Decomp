@@ -67,6 +67,7 @@ public:
     virtual bool onLoseTransition();
     virtual void onRender2D();
     virtual void onDestroyScreen();
+    virtual int handleEvent(int msg, void* pParam);
     void hideWidgetSafe(cUIThing* thing);
     void showWidgetSafe(cUIThing* thing);
     void adjustButtonPosition();

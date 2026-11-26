@@ -292,6 +292,13 @@ void cScreenPopup::showWidgetSafe(cUIThing* thing)
 #endif
 
 INCLUDE_ASM("fe/fepopup", handleEvent__12cScreenPopupiPv);
+#ifdef SKIP_ASM
+// A popup passes events on to the state under it.
+int cScreenPopup::handleEvent(int msg, void* pParam)
+{
+    return mpParentState->handleEvent(msg, pParam);
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", onUpdate__12cScreenPopup);
 
