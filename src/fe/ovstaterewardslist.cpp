@@ -29,6 +29,27 @@ void cOVState_REWARDS::onWidgetEvent(cUIThing* widget, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/ovstaterewardslist", onWidgetMenu__16cOVState_REWARDSP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cOVState_REWARDS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+{
+    switch (event) {
+    case 4:
+        updateMenu(value);
+        return 1;
+    case 7:
+    case 8:
+    case 9:
+        return 0;
+    case 2:
+    case 3:
+        if (mItemSize < 10) {
+            return 0;
+        }
+        break;
+    }
+    return defaultWidgetMenuResult();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstaterewardslist", checkRewardList__16cOVState_REWARDSPUsi);
 
