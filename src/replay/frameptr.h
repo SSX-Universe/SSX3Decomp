@@ -34,6 +34,7 @@ public:
 class cReplayFramePtr : public cBxReplayFrame {
 public:
     cReplayFramePtr();
+    virtual void write(const char* data, int size);
     virtual void read(char* data, int size);
     ~cReplayFramePtr();
 

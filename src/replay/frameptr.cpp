@@ -60,6 +60,14 @@ void cReplayFramePtr::writeRewind()
 #endif
 
 INCLUDE_ASM("replay/frameptr", write__15cReplayFramePtrPCci);
+#ifdef SKIP_ASM
+void cReplayFramePtr::write(const char* data, int size)
+{
+    MEM_copy(WriteData, data, size);
+    WriteData += size;
+    Size += size;
+}
+#endif
 
 INCLUDE_ASM("replay/frameptr", read__15cReplayFramePtrPci);
 #ifdef SKIP_ASM
