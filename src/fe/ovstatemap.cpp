@@ -35,6 +35,19 @@ INCLUDE_ASM("fe/ovstatemap", isMapEventLocked__15cUITemplate_MAP12eBEGameEvent9e
 INCLUDE_ASM("fe/ovstatemap", setupMenus__15cUITemplate_MAP);
 
 INCLUDE_ASM("fe/ovstatemap", setupEventUnlock__15cUITemplate_MAP);
+#ifdef SKIP_ASM
+void cUITemplate_MAP::setupEventUnlock()
+{
+    mbEventUnlocked[0] = true;
+    mbEventUnlocked[1] = true;
+    mbEventUnlocked[3] = false;
+    if (isSelectPeakEvent()) {
+        mbEventUnlocked[2] = false;
+    } else {
+        mbEventUnlocked[2] = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setupPeakUnlock__15cUITemplate_MAP);
 
