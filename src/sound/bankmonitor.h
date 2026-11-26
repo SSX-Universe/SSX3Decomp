@@ -57,6 +57,8 @@ public:
     virtual void UnknownSlot5();
     virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts);
 
+    void BANKMONITOR_Pause();
+
     /* 0x8DC */ volatile int mReEntry;
     /* 0x8E0 */ bool mDopplerEnable;
     /* 0x8E4 */ bool mPositionalEnable;

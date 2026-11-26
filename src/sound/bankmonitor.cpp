@@ -138,4 +138,13 @@ INCLUDE_ASM("sound/bankmonitor", FindFreeInstance__12cBankMonitori);
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Create__12cBankMonitorii12eMonitorType);
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Pause__12cBankMonitor);
+#ifdef SKIP_ASM
+void cBankMonitor::BANKMONITOR_Pause()
+{
+    mPaused = 1;
+    for (int i = 0; i < 64; i++) {
+        mBankMonitorInstance[i].Pause();
+    }
+}
+#endif
 
