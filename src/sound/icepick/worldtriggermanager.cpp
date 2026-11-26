@@ -162,6 +162,15 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6918);
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6950);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SyncToAnimationTrigger__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+bool cWorldTriggerManager::SyncToAnimationTrigger(int type)
+{
+    if (type == 0 || type == 1) {
+        return false;
+    }
+    return m_aTriggerInfo[type].m_pTriggerTypeStruct->m_SyncToAnimation == 1;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", ObjectRefFirstFrame__20cWorldTriggerManageriP21cWorldTriggerInstance);
 
