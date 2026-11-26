@@ -55,6 +55,14 @@ int cBEStatInterface::getAccel(int rider) const
 INCLUDE_ASM("be/beintstat", setTrick__16cBEStatInterfaceii);
 
 INCLUDE_ASM("be/beintstat", getTrick__C16cBEStatInterfacei);
+#ifdef SKIP_ASM
+int cBEStatInterface::getTrick(int rider) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    return currentStat[profile][character].cTrick;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", setEdging__16cBEStatInterfaceii);
 
