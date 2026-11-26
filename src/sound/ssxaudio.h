@@ -26,7 +26,8 @@ enum eVolumeControl {
 // One volume control's levels. Size 0x10; only the requested volume is known.
 struct tVolumeControlInfo {
     /* 0x0 */ float mSetVolume;
-    /* 0x4 */ char Unknown4[0xC];
+    /* 0x4 */ char Unknown4[0x8]; // curVolume and duckedVolume in the PSP build
+    /* 0xC */ float mAppliedVolume;
 };
 
 // The audio update mode (PSP name; its values are not known yet).
@@ -42,6 +43,7 @@ public:
     int BEAudioModeToAudioMode(unsigned char mode);
     float GetCurrSetVolume(eVolumeControl control);
     int GetSFXVolume();
+    float* GetCurrAppliedVolumePtr(eVolumeControl control, int channel);
     bool NeedWPAmbience();
     int GetNumViews();
     const t4Vector& GetCameraPos(int view);
@@ -50,7 +52,8 @@ public:
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
     /* 0x6090 */ char Unknown6090[0x22C];
     /* 0x62BC */ tVolumeControlInfo mVolumeControl[keVolumeControl_Num];
-    /* 0x636C */ char Unknown636C[0x108];
+    /* 0x636C */ float mCharacterAppliedVolume[10]; // PS2 only: one per character channel
+    /* 0x6394 */ char Unknown6394[0xE0];
     /* 0x6474 */ eUpdateState mUpdateState;
 };
 
