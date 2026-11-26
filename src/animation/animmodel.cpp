@@ -6,6 +6,12 @@ INCLUDE_ASM("animation/animmodel", init__10cAnimModelii);
 INCLUDE_ASM("animation/animmodel", cAnimModel_addModelPartLOD);
 
 INCLUDE_ASM("animation/animmodel", addTextureFile__10cAnimModelPCv);
+#ifdef SKIP_ASM
+void cAnimModel::addTextureFile(const void* pFile)
+{
+    TextureFiles[NumTextureFiles++] = pFile;
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", func_0030DB90);
 
