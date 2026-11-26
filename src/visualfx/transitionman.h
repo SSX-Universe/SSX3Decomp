@@ -27,6 +27,7 @@ public:
     virtual ~cTransitionMan();
     virtual void OnEndObjectUse(int playerId);
     void EndTransition();
+    void PauseTransition(bool pause);
     void StartTransition(eTransitionInitiator initiator, cTransitionObj* transitionIn, cTransitionObj* transitionOut,
                          float inTime, float holdTime, float outTime, bool screenGrab, float* pTimePercentage);
     void StartTransitionScreenGrab(eTransitionInitiator initiator, cTransitionObj* transition, float time, float* pTimePercentage);
