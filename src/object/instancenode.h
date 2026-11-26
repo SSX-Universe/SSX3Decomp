@@ -113,12 +113,22 @@ public:
     /* 0x18 */ tInstanceRecord* Instance;
 };
 
-// An instance that fades out after dying. Only the methods used by decompiled code are declared.
+// What to do with an instance when it dies (PSP layout). Size 0xC.
+struct tMakeDeadData {
+    /* 0x0 */ tResourceID InstId;
+    /* 0x4 */ int Type;
+    /* 0x8 */ char Unknown8[0x4]; // WScriptNullType
+};
+
+// An instance that fades out after dying. Only the members used by decompiled code are declared.
 class cDeadFadeNode : public cInstanceNode {
 public:
     cDeadFadeNode(const int id, cBxReplayFrame* data);
 
+    virtual void loseFocus();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
+
+    /* 0x1C */ tMakeDeadData Data;
 };
 
 #endif /* OBJECT_INSTANCENODE_H */
