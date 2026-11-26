@@ -49,6 +49,19 @@ INCLUDE_ASM("worldpainter/worldpainterman", func_002BB4D8);
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BB570);
 
 INCLUDE_ASM("worldpainter/worldpainterman", unload__20cWorldPainterSection);
+#ifdef SKIP_ASM
+// Frees the section's data (streamed data is not owned here).
+void cWorldPainterSection::unload()
+{
+    if (m_pWPHeader != 0) {
+        if (m_iStreamed == 0) {
+            delete[] m_pWPHeader;
+        }
+        m_pWPHeader = 0;
+    }
+    m_iState = 0;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterman", resolve__20cWorldPainterSection);
 
