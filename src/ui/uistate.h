@@ -28,6 +28,7 @@ public:
     cUIState* getParentState();
     unsigned int getHashName() const { return mHashName; }
     void setEnabled(bool enabled) { mEnabled = enabled; }
+    void setVisible(bool visible) { mVisible = visible; }
     void setExplicit(bool isExplicit) { mExplicit = isExplicit; }
     void setMode(unsigned char mode) { mMode = mode; }
     void setUserNum(char userNum);
