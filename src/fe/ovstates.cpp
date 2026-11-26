@@ -98,6 +98,16 @@ INCLUDE_ASM("fe/ovstates", func_0020CFD0);
 INCLUDE_ASM("fe/ovstates", cOVStateManager_addPDATemplate);
 
 INCLUDE_ASM("fe/ovstates", removePDATemplate__15cOVStateManager);
+#ifdef SKIP_ASM
+void cOVStateManager::removePDATemplate()
+{
+    if (mpPDATemplate) {
+        mpPDATemplate->removeFromList();
+        delete mpPDATemplate;
+    }
+    mpPDATemplate = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", func_0020D1D8);
 
