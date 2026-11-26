@@ -43,6 +43,8 @@ public:
     const t4Vector& getPosition() const { return Position; }
     void setCurrentController(eCamControllerType type);
     static void resetChaseControllerSwitches();
+    // Makes the first view's camera forget its last safe position.
+    static void invalidateSafePosition();
     void update();
     void updateCamMat();
     void switchChaseControllerTargetRider(cRider* rider);
@@ -54,6 +56,8 @@ public:
     /* 0xA4 */ cManualCameraController* ManualController;
     /* 0xA8 */ cChaseCameraController* ChaseController;
     /* 0xAC */ cScriptCameraController* ScriptController;
+    /* 0xB0 */ char Unknown0B0[0x3F4];
+    /* 0x4A4 */ bool LastSafePositionInvalid; // PSP 0x481
 };
 
 #endif /* CAMERA_CAMERA_H */
