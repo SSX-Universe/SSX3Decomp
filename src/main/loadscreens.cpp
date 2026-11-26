@@ -1,4 +1,5 @@
 #include "common.h"
+#include "_Unknown/cPreStartScreen.h"
 
 INCLUDE_ASM("main/loadscreens", __11cFadeScreen);
 
@@ -13,6 +14,13 @@ INCLUDE_ASM("main/loadscreens", update__14cLoadIndicator);
 INCLUDE_ASM("main/loadscreens", render__14cLoadIndicator);
 
 INCLUDE_ASM("main/loadscreens", __15cPreStartScreen);
+#ifdef SKIP_ASM
+cPreStartScreen::cPreStartScreen()
+{
+    progressivetimer = 0.0f;
+    nextscreen = 0;
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", update__15cPreStartScreen);
 
