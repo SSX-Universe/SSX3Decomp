@@ -67,6 +67,22 @@ INCLUDE_ASM("object/modifierblock", preUpdate__14tModifierBlock);
 INCLUDE_ASM("object/modifierblock", postUpdate__14tModifierBlock);
 
 INCLUDE_ASM("object/modifierblock", render__14tModifierBlock);
+#ifdef SKIP_ASM
+// Renders the effects (each may unlink itself) and then the root transform modifier.
+void tModifierBlock::render()
+{
+    if (Effect.getNext()) {
+        cEffectLink* next;
+        for (cEffectLink* link = Effect.getNext(); link; link = next) {
+            next = link->getNext();
+            static_cast<cEffectModifier*>(link)->render();
+        }
+    }
+    if (RootTransform) {
+        RootTransform->render();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", isRootTransformDirty__C14tModifierBlock);
 #ifdef SKIP_ASM

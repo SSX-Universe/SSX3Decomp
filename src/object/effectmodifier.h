@@ -14,6 +14,7 @@ public:
     virtual ~cEffectLink() { unlink(); }
     virtual int getType();
     virtual void fadeEffect();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
     cEffectLink* getNext() const { return Next; }
     void add(cEffectLink* link);
     void append(cEffectLink* link);
@@ -29,6 +30,8 @@ public:
     cEffectModifier(tInstanceRecord* instance);
     cEffectModifier(cBxReplayFrame* data);
     ~cEffectModifier();
+    virtual void update();
+    virtual void render();
 
     static int EffectCount;
 
