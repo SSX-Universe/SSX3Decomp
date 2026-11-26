@@ -35,6 +35,8 @@ public:
     void SetAudioUpdateState(eUpdateState state);
     void CountdownStart();
     void RiderCreated(cRider* rider);
+    void RiderDeleted(cRider* rider);
+    void StopRiderSound(cRider* rider);
     int BEAudioModeToAudioMode(unsigned char mode);
     float GetCurrSetVolume(eVolumeControl control);
     bool NeedWPAmbience();

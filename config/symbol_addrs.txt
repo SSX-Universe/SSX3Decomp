@@ -286,6 +286,7 @@ func_00284880__Fv = 0x00284880; //type:func
 func_00289680__Fv = 0x00289680; //type:func
 RiderCreated__9cSSXAudioP6cRider = 0x00289AF0; //type:func
 func_00291430__Fv = 0x00291430; //type:func
+StopRiderSound__9cSSXAudioP6cRider = 0x00292AE8; //type:func
 func_00296308__Fv = 0x00296308; //type:func
 func_00296E18__Fv = 0x00296E18; //type:func
 func_00297430__Fv = 0x00297430; //type:func
