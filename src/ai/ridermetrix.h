@@ -4,6 +4,9 @@
 #include "common.h"
 
 class cRider;
+class cBxReplayFrame;
+struct tTrickNameDef;
+struct tHoldBonusDB;
 
 #include "realmem.h"
 
@@ -63,6 +66,28 @@ enum eHUDFXID {
     kHFX_Null = 52,
 };
 
+// Grab tricks. Values from kGrab_FirstTweak up are tweaked grabs, from kGrab_FirstUber up uber grabs.
+enum eTrickNameGrab {
+    kGrab_None = 0,
+    kGrab_FirstTweak = 0x13,
+    kGrab_FirstUber = 0x23,
+};
+
+enum eTrickNameUberGrind {
+    kUberGrind_None = 0,
+};
+
+enum eTrickNameHandplant {
+    kHandplant_None = 0,
+};
+
+// Why cash was earned.
+enum eRiderMetrixCashSource {
+    kCashSource_Points = 1,
+    kCashSource_Combo = 2,
+    kCashSource_Mission = 4,
+};
+
 // One heads-up display effect (trick name, points popup, ...). Size 0x9C.
 class cHUDFX {
 public:
@@ -70,6 +95,11 @@ public:
     bool isFree() const { return ID == kHFX_Null; }
     void set(eHUDFXID id, const char* text, float decay, int data);
     void set(eHUDFXID id, int value, float decay, int data);
+    void setAsync(eHUDFXID id, const char* text, float decay, int data);
+    void setAsync(eHUDFXID id, int value, float decay, int data);
+    void update();
+    void expire() { ID = kHFX_Null; }
+    void setSlotID(int slotID) { SlotID = slotID; }
     void copyDispStr(const char* text);
 
     /* 0x00 */ eHUDFXID ID;
@@ -82,24 +112,50 @@ public:
     /* 0x98 */ int SlotID;
 };
 
-// A rider's running statistics. The PS2 build's BestTrick is 4 bytes smaller, so TotalPoints is at 0x9C (PSP
-// 0xA0). Size 0xAC. Only the members used by decompiled code are declared.
+// A rider's running statistics. The PS2 build's BestTrick is 4 bytes smaller than the PSP's, so the members
+// after it are 4 bytes lower. Size 0xAC.
 struct tRiderStats {
-    /* 0x00 */ char Unknown00[0x90];
+    /* 0x00 */ int SpinDegs;
+    /* 0x04 */ int FlipDegs;
+    /* 0x08 */ int NumGrabs;
+    /* 0x0C */ int NumHandplants;
+    /* 0x10 */ int NumRails;
+    /* 0x14 */ int NumTricksLanded;
+    /* 0x18 */ int NumUberTricks;
+    /* 0x1C */ int NumSuperUberTricks;
+    /* 0x20 */ int NumUberGrindTricks;
+    /* 0x24 */ int NumResets;
+    /* 0x28 */ int NumWipeouts;
+    /* 0x2C */ int NumFrags;
+    /* 0x30 */ int NumDeaths;
+    /* 0x34 */ int NumMultipliers;
+    /* 0x38 */ int NumComboChainLinks;
+    /* 0x3C */ int NumPerfectLandingBonus;
+    /* 0x40 */ int NumLastSecondLandingBonus;
+    /* 0x44 */ float AirTime;
+    /* 0x48 */ float GrabTime;
+    /* 0x4C */ float RailDist;
+    /* 0x50 */ float BiggestAirTime;
+    /* 0x54 */ float BiggestGrabTime;
+    /* 0x58 */ float BiggestRailDist;
+    /* 0x5C */ float BiggestHandplantTime;
+    /* 0x60 */ float MaxSpeedCPS;
+    /* 0x64 */ float MaxAvgSpeedCPS;
+    /* 0x68 */ float SumSpeedCPS;
+    /* 0x6C */ float SumTick;
+    /* 0x70 */ int TricksAtLevel[6];
+    /* 0x88 */ int LongestCombo;
+    /* 0x8C */ int BestComboPoints;
     /* 0x90 */ int BestTrickPoints;
-    /* 0x94 */ char Unknown94[0x8]; // BestTrick
-    /* 0x9C */ int TotalPoints;
-    /* 0xA0 */ char UnknownA0[0xC];
+    /* 0x94 */ char BestTrick[0x8]; // tTrickNameDef (0xC in the PSP build)
+    /* 0x9C */ int TotalPoints;     // PSP 0xA0
+    /* 0xA0 */ int TotalStylePoints;
+    /* 0xA4 */ int TotalPointsLostToWipeouts;
+    /* 0xA8 */ int TotalPointsLostToResets;
 };
 
-// Which uber grind is being held (PSP name; values not decompiled yet).
-enum eTrickNameUberGrind {
-    kTrickNameUberGrind_Unknown = 0,
-};
-
-// The scoring state of a rider's current trick and combo. The PS2 layout differs from the PSP build (combo
-// fields 8 bytes further on, Totals 0x20 earlier). Size 0x1AC. Only the members used by decompiled code are
-// declared.
+// The scoring state of a rider's current trick and combo. The PS2 layout differs from the PSP build (4-byte
+// bools move the combo fields 8 bytes further on; Totals is 0x20 earlier). Size 0x1AC.
 class cRiderMetrixState {
 public:
     /* 0x000 */ bool InitTrickIsFakie;
@@ -108,14 +164,37 @@ public:
     /* 0x00C */ int InitTrickRailslideMode;
     /* 0x010 */ int InitTrickPressMode;
     /* 0x014 */ float CurTrickPower;
-    /* 0x018 */ char Unknown018[0x8];
-    /* 0x020 */ int CurTrickRailslideMode; // PSP 0x18
-    /* 0x024 */ char Unknown024[0x38];
+    /* 0x018 */ float CurTrickPointMult;
+    /* 0x01C */ float CurTrickStylePower;
+    /* 0x020 */ int CurTrickRailslideMode;
+    /* 0x024 */ float CurTrickRailslideDist;
+    /* 0x028 */ int CurTrickPressMode;
+    /* 0x02C */ float CurTrickPressSec;
+    /* 0x030 */ float CurTrickAirSec;
+    /* 0x034 */ float CurTrickSpinAng;
+    /* 0x038 */ float CurTrickFlipAng;
+    /* 0x03C */ float CurGrabPowerPerTick;
+    /* 0x040 */ float CurGrabHoldSec;
+    /* 0x044 */ float CurTrickTotalGrabHoldSec;
+    /* 0x048 */ float CurTrickMaxGrabHoldSec;
+    /* 0x04C */ int CurTrickNumGrabs;
+    /* 0x050 */ int CurTrickNumTweaks;
+    /* 0x054 */ int CurTrickNumUbers;
+    /* 0x058 */ int CurTrickNumSuperUbers;
     /* 0x05C */ bool CurTrickIsUber;
-    /* 0x060 */ char Unknown060[0xC];
+    /* 0x060 */ eTrickNameGrab CurTrickGrabList[3];
     /* 0x06C */ float CurTrickUberGrindHoldSec;
     /* 0x070 */ eTrickNameUberGrind CurTrickUberGrind;
-    /* 0x074 */ char Unknown074[0x28];
+    /* 0x074 */ int CurTrickNumUberGrinds;
+    /* 0x078 */ float CurTrickHandplantHoldSec;
+    /* 0x07C */ eTrickNameHandplant CurTrickHandplant;
+    /* 0x080 */ int CurTrickNumHandplants;
+    /* 0x084 */ int CurTrickBonusPoints;
+    /* 0x088 */ int CurTrickBigAirBonusLevel;
+    /* 0x08C */ int CurTrickLongGrabBonusLevel;
+    /* 0x090 */ int CurTrickLongPressBonusLevel;
+    /* 0x094 */ int CurTrickLongPlantBonusLevel;
+    /* 0x098 */ int CurTrickLongRailBonusLevel;
     /* 0x09C */ int NumCombos;
     /* 0x0A0 */ int ComboPoints;
     /* 0x0A4 */ float ComboResetDelay;
@@ -133,25 +212,67 @@ public:
     void linkToRider(cRider* rider);
     void reset();
     void resetTotals();
+    void update();
     void resetHUDfx();
+    bool hasActiveHUDfx(eHUDFXID id);
     void removeHUDfx(eHUDFXID id);
     int allocHUDfx(eHUDFXID id);
     int addHUDfx(eHUDFXID id, const char* text, float decay, int data);
     int addHUDfx(eHUDFXID id, int value, float decay, int data);
     void resetCurTrick();
-    float evAutoResetSurface();
+    void addTrick(const tTrickNameDef* trick, bool unknown);
+    void addGrab(eTrickNameGrab grab);
+    int addToHistory(const tTrickNameDef* trick);
+    int updateBonusLevelAndCalcPoints(int& level, float value, const tHoldBonusDB* bonuses, eHUDFXID id);
+    int calcTrickLevel(int points) const;
+    float evTakeoff(bool isFakie, bool isPipe);
+    float evLand(bool isFakie, bool isPipe, int railslideMode, int pressMode);
+    float evReset(bool automatic);
+    float evWipeout(bool death);
+    float evWipeoutRecover(bool recovered);
     float evFinishRace();
-    float evSplitTime(int time);
-    void earnComboChain();
+    float evGrabHold(eTrickNameGrab grab);
+    float evReleaseGrab(eTrickNameGrab grab);
     float evSpin(float angle);
-    float evUberGrindStart(eTrickNameUberGrind uberGrind, int railslideMode);
+    float evFlip(float angle);
     float evRailSpin(float angle, int railslideMode);
+    float evLateSpin(bool isFakie);
+    float evUberGrindStart(eTrickNameUberGrind grind, int railslideMode);
+    float evUberGrindEnd(int railslideMode);
+    float evHandplantStart(eTrickNameHandplant handplant);
+    float evHandplantEnd();
+    float evPressStart(int pressMode);
+    float evPressEnd();
+    float evPressPivot(int pressMode);
+    float evFrag();
+    float evCollectMultiplier(float multiplier);
+    float evCheckpoint(int checkpoint);
+    float evSplitTime(int time);
+    float evSplitPoints(int points);
+    float evAddPoints(int points);
+    float evAddCash(eRiderMetrixCashSource source, int amount);
+    float evAutoResetSurface();
     float evDangerLevelChange(int level);
+    float evMissionStart();
+    float evMissionSuccess(int points, int cash);
+    void earnName(bool isFakie, bool isPipe, int railslideMode, int pressMode);
+    float earnNameAndPoints(bool isFakie, bool isPipe, int railslideMode, int pressMode, bool landed);
+    int losePoints();
+    bool buildTrickName(tTrickNameDef& trick, bool isFakie, bool isPipe, int railslideMode, int pressMode);
+    int checkForMonsterTrick(tTrickNameDef& trick);
     void resetComboChain();
+    void addToComboChain(int points);
     void cancelComboChainReset();
     void delayComboChainReset(float delay);
-    void setInitialPointsTotal(int total);
+    void earnComboChain();
     float getCurTrickPower() const;
+    int getCurTrickPoints() const;
+    int getCurTrickPointsWithMult() const;
+    int getCurTrickStyleSubPoints() const;
+    void updateStaticHUD();
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
+    void setInitialPointsTotal(int total);
 
     /* 0x1AC */ cRider* Rider;
     /* 0x1B0 */ cHUDFX* HUDfx;
