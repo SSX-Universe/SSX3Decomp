@@ -283,6 +283,12 @@ void* cScriptPlayerMain::SetUserData(void* userData)
 #endif
 
 INCLUDE_ASM("inseq/inseq", GetEntity__17cScriptPlayerMaini);
+#ifdef SKIP_ASM
+cScriptPlayerEntity* cScriptPlayerMain::GetEntity(int index)
+{
+    return &mpEntityPlayers[index];
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetHeader__17cScriptPlayerMainPCc);
 #ifdef SKIP_ASM

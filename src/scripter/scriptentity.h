@@ -23,7 +23,7 @@ struct tInSeqEntityHeader {
     /* 0x9 */ char dummyPad[3];
 };
 
-// Only the members used by decompiled code are declared.
+// Size 0x3C. Only the members used by decompiled code are declared.
 class cScriptPlayerEntity {
 public:
     void SetEntityComm(cInSeqCommEntity* comm);
@@ -35,6 +35,7 @@ public:
     /* 0xC */ char UnknownC[0xC];
     /* 0x18 */ int mCurrVariation;
     /* 0x1C */ tInSeqEntityHeader* mpSystemHeader;
+    /* 0x20 */ char Unknown20[0x1C];
 
     cScriptPlayerMain* GetOwner() { return mpOwner; }
 };
