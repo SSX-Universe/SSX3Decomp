@@ -1,5 +1,6 @@
 #include "common.h"
 #include "object/flagnode.h"
+#include "render/graphicsman.h"
 #include "object/instancenode.h"
 #include "string.h"
 
@@ -43,6 +44,19 @@ INCLUDE_ASM("object/flagnode", RemoveFlag__8cFlagSetP15tInstanceRecord);
 INCLUDE_ASM("object/flagnode", CreateMesh__8cFlagSetP15tInstanceRecord);
 
 INCLUDE_ASM("object/flagnode", PurgeMesh__8cFlagSet);
+#ifdef SKIP_ASM
+void cFlagSet::PurgeMesh()
+{
+    if (mGridMesh != 0) {
+        D_004A5B80->DeleteGridMesh(mGridMesh);
+        mGridMesh = 0;
+    }
+    if (mVerts != 0) {
+        delete[] mVerts;
+        mVerts = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", update__8cFlagSet);
 

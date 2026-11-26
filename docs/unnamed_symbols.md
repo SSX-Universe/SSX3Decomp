@@ -51,7 +51,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 |---|---|---|---|---|
 | 28 | `+0x23CC($gp)` | 0x004A54BC | `func_002CBE20` (util/menu) | Static used during `cMenu::sortItems`: holds the sort argument (a compare function?) for the comparator #4, cleared afterwards. |
 | 29 | `+0x300($gp)` | 0x004A33F0 | `input__8cMenuSys` (util/menu) | Global read by `cMenuSys::input`. |
-| 31 | `+0x2A90($gp)` | 0x004A5B80 | `cCrowdRender2D_init`, `cCrowdRender2D_purge` | crowdrender2d global. |
+| 31 | `+0x2A90($gp)` | 0x004A5B80 | `cCrowdRender2D_init`, `cCrowdRender2D_purge` | cGraphicsMan pointer set by its constructor (0x369378), cleared at 0x3695F4; also used by cFlagSet::PurgeMesh. The PSP code uses cGraphicsMan::getGraphicsMan() there. |
 | 32 | `-0x3FF4($gp)` | 0x0049F0FC | `render__8cMenuSys` (util/menu) | Float constant 0.85 (font scale in `cMenuSys::render`). |
 | 33 | `-0x3FF0($gp)` | 0x0049F100 | `input__13cCharMenuItem` | Float constant -0.1: stick dead zone. |
 | 34 | `-0x3FEC($gp)` | 0x0049F104 | `input__13cCharMenuItem` | Float constant 0.1: stick dead zone. |

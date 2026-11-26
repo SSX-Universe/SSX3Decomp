@@ -22,6 +22,8 @@ struct sDrawState {
     unsigned int Words[5];
 };
 
+class cGridMesh;
+
 // The graphics manager. Same layout as the PSP build up to m_ScreenTintOffsetB; the PS2 build has no
 // m_SmallTextureId[8], so mFarPlane, mNumViews and mViewIndex are 0x20 lower. Only the members used by
 // decompiled code are declared.
@@ -110,6 +112,51 @@ public:
     virtual void UnknownVirtual30();
     virtual void UnknownVirtual31(); // PushView
     virtual void PopView();
+    virtual void UnknownVirtual33();
+    virtual void UnknownVirtual34();
+    virtual void UnknownVirtual35();
+    virtual void UnknownVirtual36();
+    virtual void UnknownVirtual37();
+    virtual void UnknownVirtual38();
+    virtual void UnknownVirtual39();
+    virtual void UnknownVirtual40();
+    virtual void UnknownVirtual41();
+    virtual void UnknownVirtual42();
+    virtual void UnknownVirtual43();
+    virtual void UnknownVirtual44();
+    virtual void UnknownVirtual45();
+    virtual void UnknownVirtual46();
+    virtual void UnknownVirtual47();
+    virtual void UnknownVirtual48();
+    virtual void UnknownVirtual49();
+    virtual void UnknownVirtual50();
+    virtual void UnknownVirtual51();
+    virtual void UnknownVirtual52();
+    virtual void UnknownVirtual53();
+    virtual void UnknownVirtual54();
+    virtual void UnknownVirtual55();
+    virtual void UnknownVirtual56();
+    virtual void UnknownVirtual57();
+    virtual void UnknownVirtual58();
+    virtual void UnknownVirtual59();
+    virtual void UnknownVirtual60();
+    virtual void UnknownVirtual61();
+    virtual void UnknownVirtual62();
+    virtual void UnknownVirtual63();
+    virtual void UnknownVirtual64();
+    virtual void UnknownVirtual65();
+    virtual void UnknownVirtual66();
+    virtual void UnknownVirtual67();
+    virtual void UnknownVirtual68();
+    virtual void UnknownVirtual69();
+    virtual void UnknownVirtual70();
+    virtual void UnknownVirtual71();
+    virtual void UnknownVirtual72();
+    virtual void UnknownVirtual73();
+    virtual void UnknownVirtual74();
+    virtual void UnknownVirtual75();
+    virtual void UnknownVirtual76();
+    virtual void DeleteGridMesh(cGridMesh* mesh);
 
     static cGraphicsMan* TheGraphicsMan;
 
@@ -142,5 +189,8 @@ public:
     /* 0xE88 */ char UnknownE88[0x250];
     // vtable pointer at 0x10D8
 };
+
+// The graphics manager pointer that its constructor sets (see docs/unnamed_symbols.md).
+extern cGraphicsMan* D_004A5B80;
 
 #endif /* RENDER_GRAPHICSMAN_H */
