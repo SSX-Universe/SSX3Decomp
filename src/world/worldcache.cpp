@@ -6,7 +6,7 @@
 
 INCLUDE_ASM("world/worldcache", init__20cWorldBlockAllocatorUiUi);
 
-INCLUDE_ASM("world/worldcache", func_003A76C0);
+INCLUDE_ASM("world/worldcache", _$_20cWorldBlockAllocator);
 
 INCLUDE_ASM("world/worldcache", func_003A7768);
 
@@ -50,6 +50,12 @@ INCLUDE_ASM("world/worldcache", func_003A7878);
 INCLUDE_ASM("world/worldcache", __15cWorldMemoryMan);
 
 INCLUDE_ASM("world/worldcache", _$_15cWorldMemoryMan);
+#ifdef SKIP_ASM
+// Only the three block allocators are destroyed.
+cWorldMemoryMan::~cWorldMemoryMan()
+{
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", activateSectionMem__15cWorldMemoryManUi18eWorldBlockMemType);
 
