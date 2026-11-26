@@ -14,6 +14,12 @@ void cScriptObjCamera::SetCameraManager(cScriptObjCameraManager* manager)
 INCLUDE_ASM("scripter/scriptobjcam", SetCameraEntity__16cScriptObjCameraP19cScriptEntityCamera);
 
 INCLUDE_ASM("scripter/scriptobjcam", SetCameraWeight__16cScriptObjCameraf);
+#ifdef SKIP_ASM
+void cScriptObjCamera::SetCameraWeight(float weight)
+{
+    mWeight = weight;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcam", IsInUseByPlayer__16cScriptObjCamerai);
 
