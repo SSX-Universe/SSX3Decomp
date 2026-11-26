@@ -2,6 +2,18 @@
 #include "ui/uivector.h"
 
 INCLUDE_ASM("ui/uivector", __9cUIVectorP9cUIScreenP8cUIThing);
+#ifdef SKIP_ASM
+cUIVector::cUIVector(cUIScreen* screen, cUIThing* parent)
+    : cUIThing(screen, parent)
+{
+    mpTriangles = 0;
+    mpVertexColour = 0;
+    mpVertexPosition = 0;
+    mpVertexPositionRender = 0;
+    mpUV = 0;
+    mpVertices = 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uivector", _$_9cUIVector);
 
