@@ -49,6 +49,12 @@ INCLUDE_ASM("network/gamecomm", func_00258160);
 INCLUDE_ASM("network/gamecomm", allocPacket__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", freePacket__9cGameCommP15tGameCommPacket);
+#ifdef SKIP_ASM
+void cGameComm::freePacket(tGameCommPacket* pPacket)
+{
+    delete pPacket;
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", asyncReadComplete__C9cGameComm);
 #ifdef SKIP_ASM
