@@ -289,6 +289,12 @@ INCLUDE_ASM("fe/fepopup", handleEvent__12cScreenPopupiPv);
 INCLUDE_ASM("fe/fepopup", onUpdate__12cScreenPopup);
 
 INCLUDE_ASM("fe/fepopup", onRender2D__12cScreenPopup);
+#ifdef SKIP_ASM
+void cScreenPopup::onRender2D()
+{
+    cUIState::onRender2D();
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", onPopupEvent__12cScreenPopupP8cUIStateUi);
 
