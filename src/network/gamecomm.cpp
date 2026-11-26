@@ -74,11 +74,19 @@ INCLUDE_ASM("network/gamecomm", asyncWriteComplete__C9cGameComm);
 #ifdef SKIP_ASM
 bool cGameComm::asyncWriteComplete() const
 {
-    return Unknown12C == 0;
+    return mAsyncWriteData == 0;
 }
 #endif
 
-INCLUDE_ASM("network/gamecomm", asyncWrite__9cGameCommiiPvi);
+INCLUDE_ASM("network/gamecomm", asyncWrite__9cGameCommPvi);
+#ifdef SKIP_ASM
+// Starts an asynchronous write. asyncWriteComplete tests mAsyncWriteData.
+void cGameComm::asyncWrite(void* pData, int size)
+{
+    mAsyncWriteData = pData;
+    mAsyncWriteSize = size;
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", asyncWriteUpdate__9cGameComm);
 
