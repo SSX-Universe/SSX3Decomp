@@ -1,5 +1,6 @@
 #include "common.h"
 #include "bx/hashname.h"
+#include "bx/memman.h"
 #include "ui/uiengine.h"
 #include "visualfx/cutscenetransitionman.h"
 #include "fe/ovstates.h"
@@ -96,6 +97,17 @@ INCLUDE_ASM("fe/ovstates", func_0020CCF8);
 INCLUDE_ASM("fe/ovstates", func_0020CFD0);
 
 INCLUDE_ASM("fe/ovstates", addPDATemplate__15cOVStateManager);
+#ifdef SKIP_ASM
+// Creates the PDA's state on top of the game's UI, if it isn't there yet.
+void cOVStateManager::addPDATemplate()
+{
+    if (mpPDATemplate == 0) {
+        cUIEngine* ui = SSXApp->getGame()->getUI();
+        mpPDATemplate = new ("PDATemplate", 0x100, 0) cPDATemplate(ui);
+        ui->mStateStack.pushExplicit(mpPDATemplate);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", removePDATemplate__15cOVStateManager);
 #ifdef SKIP_ASM

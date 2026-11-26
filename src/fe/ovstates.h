@@ -7,7 +7,10 @@
 class cUIThing;
 
 // The PDA overlay's template. Only what decompiled code uses is declared.
-class cPDATemplate : public cListNode {
+class cPDATemplate : public cUIState {
+public:
+    cPDATemplate(cUIEngine* engine) : cUIState(engine) {}
+    virtual void onCreateScreen();
 };
 
 // What the overlay manager does next (PSP values).
