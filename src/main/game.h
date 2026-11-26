@@ -70,7 +70,7 @@ public:
     cGame();
     virtual ~cGame();
     cCamera* getCurrentRenderView();
-    unsigned int getCurrentRenderViewNum();
+    unsigned int getCurrentRenderViewNum() { return ViewMan->getCurrentViewNum(); }
     cCamera* getGameView(unsigned int view) { return ViewMan->PlayerCamera[view]; }
     bool isPreloadedStateReady();
     void setState(int state, int startupFlag, bool update);

@@ -19,6 +19,12 @@ INCLUDE_ASM("util/objectinterface", getCameraPosition__16cObjectInterfacei);
 INCLUDE_ASM("util/objectinterface", func_002D1C40);
 
 INCLUDE_ASM("util/objectinterface", getCurrentCameraNum__16cObjectInterface);
+#ifdef SKIP_ASM
+int cObjectInterface::getCurrentCameraNum()
+{
+    return SSXApp->getGame()->getCurrentRenderViewNum();
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", getUpdateTime__16cObjectInterface);
 #ifdef SKIP_ASM
