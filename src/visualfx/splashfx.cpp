@@ -20,6 +20,11 @@ INCLUDE_ASM("visualfx/splashfx", func_002F3418);
 INCLUDE_ASM("visualfx/splashfx", __14cSplashManagerii);
 
 INCLUDE_ASM("visualfx/splashfx", _$_14cSplashManager);
+#ifdef SKIP_ASM
+cSplashManager::~cSplashManager()
+{
+}
+#endif
 
 INCLUDE_ASM("visualfx/splashfx", AddCrystal__14cSplashManagerRC8t2Vectori);
 
