@@ -159,6 +159,17 @@ void cUIScreen::parseKeyframeSpawn(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cU
 INCLUDE_ASM("ui/uiscreen", parseObjectAnim__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
 INCLUDE_ASM("ui/uiscreen", parseObjectSetPos__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
+#ifdef SKIP_ASM
+void cUIScreen::parseObjectSetPos(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+{
+    tUIKCPObjectSetPos* setPos = static_cast<tUIKCPObjectSetPos*>(pKCP);
+    cUIThing* thing = getObjectByHashName(setPos->mObjectHashID);
+    if (thing) {
+        thing->deleteAnimation();
+        thing->setChannelDataKCP(setPos->mNumChannels, reinterpret_cast<short*>(setPos + 1));
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", func_0039CD90__Fv);
 
