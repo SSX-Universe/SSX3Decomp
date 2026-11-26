@@ -1,5 +1,6 @@
 #include "common.h"
 #include "fe/felocale.h"
+#include "util/localefile.h"
 #include <string.h>
 
 INCLUDE_ASM("fe/felocale", __9cFELocale);
@@ -19,6 +20,15 @@ INCLUDE_ASM("fe/felocale", deleteAllFiles__9cFELocale);
 INCLUDE_ASM("fe/felocale", addFile__9cFELocalec);
 
 INCLUDE_ASM("fe/felocale", deleteFile__9cFELocalec);
+#ifdef SKIP_ASM
+void cFELocale::deleteFile(char file)
+{
+    if (mpLocaleFile[file]) {
+        delete mpLocaleFile[file];
+        mpLocaleFile[file] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/felocale", func_00195A98__Fv);
 #ifdef SKIP_ASM

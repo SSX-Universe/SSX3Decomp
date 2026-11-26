@@ -316,6 +316,7 @@ func_002C2200__Fv = 0x002C2200; //type:func
 func_002C2208__Fv = 0x002C2208; //type:func
 purge__14cSurfPropCache = 0x002C3FA0; //type:func
 func_002C5520__Fv = 0x002C5520; //type:func
+_$_11cLocaleFile = 0x002C6D70; //type:func
 gainFocus__9cMenuItem12tMIGainFocus = 0x002CA368; //type:func
 loseFocus__9cMenuItem = 0x002CA370; //type:func
 onChange__5cMenuP9cMenuItem = 0x002CAD50; //type:func
