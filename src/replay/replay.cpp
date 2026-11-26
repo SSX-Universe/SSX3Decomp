@@ -6,12 +6,20 @@
 #include "ai/ai.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
+#include "camera/trigger/cameratriggerman.h"
 
 INCLUDE_ASM("replay/replay", cycleReplayCameraAlgorithm__7cReplay);
 
 INCLUDE_ASM("replay/replay", setCurrentReplayCamera__7cReplay);
 
 INCLUDE_ASM("replay/replay", setupReplayCameras__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::setupReplayCameras()
+{
+    gCamTriggerMan.setReplayTriggers();
+    setCurrentReplayCamera();
+}
+#endif
 
 INCLUDE_ASM("replay/replay", setupGameCamerasOnExitReplay__7cReplay);
 

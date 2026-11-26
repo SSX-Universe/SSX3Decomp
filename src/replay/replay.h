@@ -40,6 +40,8 @@ class cReplay {
 public:
     cReplayCache* addCache();
     void writeInputStart();
+    void setupReplayCameras();
+    void setCurrentReplayCamera();
     cReplayFrame* findFrame(int tick);
     void restoreFrame(cReplayFrame* frame);
     void addReplayFrame(cReplayFrame* frame);
