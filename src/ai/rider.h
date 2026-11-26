@@ -29,7 +29,11 @@ public:
     void addRiderMetrix();
     void updateActiveLights();
 
-    /* 0x000 */ char Unknown000[0x110];
+    /* 0x000 */ char Unknown000[0xF0];
+    /* 0x0F0 */ bool PissedOff; // PSP 0x98
+    /* 0x0F4 */ int LastPunchTick;
+    /* 0x0F8 */ int PissedAIIndex; // the rider this one is angry with
+    /* 0x0FC */ char Unknown0FC[0x14];
     /* 0x110 */ t4Vector Position;
     /* 0x120 */ char Unknown120[0xC0];
     /* 0x1E0 */ t4Vector Velocity;
