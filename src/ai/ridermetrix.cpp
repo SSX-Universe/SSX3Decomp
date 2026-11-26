@@ -122,6 +122,33 @@ void cRiderMetrix::resetHUDfx()
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", hasActiveHUDfx__12cRiderMetrix8eHUDFXID);
+#ifdef SKIP_ASM
+// The set of active effects is cached as a bit set until the effects change.
+bool cRiderMetrix::hasActiveHUDfx(eHUDFXID id)
+{
+    if (!HUDfx)
+    {
+        return false;
+    }
+    if (IsActiveFXListCacheInvalid)
+    {
+        if (HUDfx)
+        {
+            for (int i = 0; i < NumHUDfx; i++)
+            {
+                if (HUDfx[i].ID != kHFX_Null)
+                {
+                    ActiveFXListCache[(HUDfx[i].ID & ~31) >> 5] |= 1 << HUDfx[i].ID;
+                }
+            }
+        }
+        IsActiveFXListCacheInvalid = false;
+    }
+    // The word that holds the bit, addressed by its byte offset.
+    char* words = reinterpret_cast<char*>(ActiveFXListCache);
+    return (*reinterpret_cast<unsigned int*>(words + ((id & ~31) >> 3)) & (1 << id)) != 0;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", writeToReplayFrame__12cRiderMetrixP14cBxReplayFrame);
 
