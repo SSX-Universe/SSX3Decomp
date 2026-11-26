@@ -5031,6 +5031,7 @@ _10cStreamMan$_NULLCHUNK = 0x004A47D0; // size:0x4
 GrManPSP = 0x004A52D4; // size:0x4
 _8t2Vector$Zero = 0x004A5960; // size:0x8
 _10cBELibrary$profileLib = 0x004A6CA8;
+gCamTriggerMan = 0x004C5830; // size:0x5C
 GMrandom = 0x004C9548;
 BXrandom = 0x004FF018;
 AIrandom = 0x004FF030;
