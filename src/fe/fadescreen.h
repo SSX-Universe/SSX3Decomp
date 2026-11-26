@@ -7,6 +7,7 @@
 // A front-end screen that fades in and out. Only the members used by decompiled code are declared.
 class cFadeScreen : public cAppModule {
 public:
+    cFadeScreen();
     ~cFadeScreen() {}
     int loseFocus();
     void update();

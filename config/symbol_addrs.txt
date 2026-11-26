@@ -4802,6 +4802,7 @@ _vt$Q24RCMP11RCMP_SYSTEM = 0x00456890;
 _vt$Q24RCMP7DECODER = 0x004568A8;
 _vt$16cBEPostRaceState = 0x0045ABB8;
 gEarningsMedalLevel = 0x0045B048;
+_vt$11cFadeScreen = 0x0047D980;
 _vt$12cCommChannel = 0x00481320;
 InitSeed = 0x0048DCB0; // cRandom default state (PSP name)
 halF = 0x004991A0; // size:0x8

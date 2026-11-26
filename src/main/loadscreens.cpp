@@ -2,8 +2,16 @@
 #include "_Unknown/cPreStartScreen.h"
 #include "main/loadscreens.h"
 #include "main/ssxapp.h"
+#include "fe/fadescreen.h"
 
 INCLUDE_ASM("main/loadscreens", __11cFadeScreen);
+#ifdef SKIP_ASM
+cFadeScreen::cFadeScreen()
+{
+    FadeTimer = 0.2f;
+    IsEnding = false;
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", loseFocus__11cFadeScreen);
 
