@@ -140,6 +140,18 @@ INCLUDE_ASM("sound/bankmonitor", __12cBankMonitor14eSOUNDDEF_MODE);
 INCLUDE_ASM("sound/bankmonitor", func_002ACE40);
 
 INCLUDE_ASM("sound/bankmonitor", FindFreeInstance__12cBankMonitori);
+#ifdef SKIP_ASM
+// The index of the which-th free instance (counting from 1), or -1.
+int cBankMonitor::FindFreeInstance(int which)
+{
+    for (int i = 0; i < 64; i++) {
+        if (mBankMonitorInstance[i].IsFree() && --which == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Create__12cBankMonitorii12eMonitorType);
 

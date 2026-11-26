@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,298 | 15.23% |
+| Matching | 2,300 | 15.24% |
 | Partial | 47 | 0.31% |
-| Not started | 12,747 | 84.46% |
+| Not started | 12,745 | 84.45% |
 | **Total** | **15,092** | |
 
-Code matched: 157,576 of 3,321,884 bytes (4.74%).
+Code matched: 157,832 of 3,321,884 bytes (4.75%).
 
 ## Per-file summary
 
@@ -82,13 +82,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/gamecomm` | 10 | 0 | 27 | 37 |
 | `object/splinemodifier` | 10 | 0 | 19 | 29 |
 | `replay/frameptr` | 10 | 0 | 5 | 15 |
+| `sound/bankmonitor` | 10 | 0 | 18 | 28 |
 | `world/chunkresolve` | 10 | 0 | 15 | 25 |
 | `ai/computer` | 9 | 0 | 66 | 75 |
 | `be/beintreward` | 9 | 0 | 23 | 32 |
 | `be/beintscore` | 9 | 0 | 12 | 21 |
 | `bx/bxstring` | 9 | 0 | 39 | 48 |
 | `fe/ovstatemap` | 9 | 0 | 50 | 59 |
-| `sound/bankmonitor` | 9 | 0 | 19 | 28 |
 | `ui/uitext` | 9 | 0 | 6 | 15 |
 | `ui/uithing` | 8 | 1 | 9 | 18 |
 | `camera/race/racecontroller` | 8 | 0 | 9 | 17 |
@@ -164,6 +164,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commchannel` | 3 | 0 | 0 | 3 |
 | `object/flexrailnode` | 3 | 0 | 23 | 26 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
+| `scripter/scanimmgr` | 3 | 0 | 5 | 8 |
 | `scripter/scriptobjtransition` | 3 | 0 | 1 | 4 |
 | `scripter/videngine` | 3 | 0 | 4 | 7 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
@@ -180,7 +181,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/railmodifier` | 2 | 0 | 2 | 4 |
 | `object/spline3d` | 2 | 0 | 1 | 3 |
 | `render/bxps2tex` | 2 | 0 | 46 | 48 |
-| `scripter/scanimmgr` | 2 | 0 | 6 | 8 |
 | `scripter/scriptentitycam` | 2 | 0 | 1 | 3 |
 | `sound/asyncsys` | 2 | 0 | 6 | 8 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
@@ -7660,11 +7660,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scanimmgr`
 
-2 matching, 0 partial, 6 not started (8 total)
+3 matching, 0 partial, 5 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptAnimBankManager::GetEmptyBankInfo` | Matching | 100.00% | 56 |
+| `cScriptAnimBankManager::UnlinkBanksAll` | Matching | 96.88% | 128 |
 | `cScriptAnimBankManager::GetBankInfo(int)` | Matching | 94.44% | 72 |
 
 ### `scripter/scriptdbobject`
@@ -7951,7 +7952,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/bankmonitor`
 
-9 matching, 0 partial, 19 not started (28 total)
+10 matching, 0 partial, 18 not started (28 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7960,6 +7961,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBankMonitorInstance::SetLastDistance(cBankMonitor *)` | Matching | 100.00% | 72 |
 | `cBankMonitorInstance::Pause` | Matching | 100.00% | 104 |
 | `cBankMonitor::BANKMONITOR_Pause` | Matching | 100.00% | 88 |
+| `cBankMonitor::FindFreeInstance(int)` | Matching | 96.88% | 128 |
 | `ExpScale(int, float, float)` | Matching | 96.15% | 104 |
 | `cBankMonitorInstance::Doppler(float, float)` | Matching | 94.28% | 72 |
 | `cBankMonitorInstance::Dist2Vol(int, float, float)` | Matching | 87.50% | 32 |

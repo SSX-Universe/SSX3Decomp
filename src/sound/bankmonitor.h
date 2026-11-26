@@ -59,6 +59,7 @@ public:
     virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts);
 
     void BANKMONITOR_Pause();
+    int FindFreeInstance(int which);
 
     /* 0x8DC */ volatile int mReEntry;
     /* 0x8E0 */ bool mDopplerEnable;
