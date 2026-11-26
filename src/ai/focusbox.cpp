@@ -43,6 +43,22 @@ void cFocusMan::addbox(cFocusBox* box)
 #endif
 
 INCLUDE_ASM("ai/focusbox", removebox__9cFocusManP9cFocusBox);
+#ifdef SKIP_ASM
+// Removes the box's record and moves the later records down.
+void cFocusMan::removebox(cFocusBox* box)
+{
+    forceupdate();
+    for (int i = 0; i < NumBoxes; i++) {
+        if (Boxes[i].Box == box) {
+            for (i++; i < NumBoxes; i++) {
+                Boxes[i - 1] = Boxes[i];
+            }
+            NumBoxes--;
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/focusbox", writeToReplayFrame__9cFocusManP15cReplayFramePtr);
 

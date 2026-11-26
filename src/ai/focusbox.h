@@ -25,6 +25,7 @@ class cFocusMan {
 public:
     void reset();
     void addbox(cFocusBox* box);
+    void removebox(cFocusBox* box);
     void purgesection(unsigned int section);
     void addfocusinstance(tInstanceRecord* instance);
     void forceupdate() { LastUpdateTick = -1; }
