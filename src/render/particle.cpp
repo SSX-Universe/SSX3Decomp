@@ -154,6 +154,19 @@ void cBaseClass_DynamicEmitter::purge(bool full)
 #endif
 
 INCLUDE_ASM("render/particle", reset__25cBaseClass_DynamicEmitter);
+#ifdef SKIP_ASM
+void cBaseClass_DynamicEmitter::reset()
+{
+    m_subEmitterId = 0;
+    for (int i = 0; i < m_numSubEmitters; i++)
+    {
+        m_positions[i] = t4Vector::Zero;
+        m_velocities[i] = t4Vector::Zero;
+        m_subEmitterId = 0;
+        m_enabledCount = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/particle", setupEmitter__25cBaseClass_DynamicEmitterPC13tParticleDataf);
 
