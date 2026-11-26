@@ -5,6 +5,8 @@
 #include "fe/fememcard.h"
 #include "bx/hashname.h"
 #include "ui/uiscreen.h"
+#include "main/game.h"
+#include "replay/replay.h"
 
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei12tOVStateEnum);
 
@@ -34,6 +36,22 @@ INCLUDE_ASM("fe/fememcard", writeStart__10cFEMemCard);
 INCLUDE_ASM("fe/fememcard", callbackReadUpdate__10cFEMemCardi);
 
 INCLUDE_ASM("fe/fememcard", callbackWriteUpdate__10cFEMemCardi);
+#ifdef SKIP_ASM
+// Hands the memory card manager the next block of a replay being saved (type 1).
+bool cFEMemCard::callbackWriteUpdate(int size)
+{
+    if (mInstance->mType == 1) {
+        cMCOverlayManager* manager = SSXApp->getMCManager();
+        tReplayMemCardBlock* block;
+        if (SSXApp->getGame()->getReplay()->getSaveData(&block, size)) {
+            manager->WriteData(reinterpret_cast<char*>(block), size);
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", readStart__10cFEMemCard);
 

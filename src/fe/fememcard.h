@@ -46,6 +46,7 @@ public:
 
     static void callbackDisplayNoFiles();
     static void callbackFileNotFound();
+    static bool callbackWriteUpdate(int size);
     bool onLoseTransition();
     void exitSave();
     int checkNextAvailableDevice(cMCOverlayManager* manager, int device, bool previous);
@@ -61,7 +62,8 @@ public:
     /* 0x1A8 */ bool mIsProcessing;
     /* 0x1AC */ char Unknown1AC[0x4];
     /* 0x1B0 */ bool mIsLoadWait;
-    /* 0x1B4 */ char Unknown1B4[0xC];
+    /* 0x1B4 */ char Unknown1B4[0x8];
+    /* 0x1BC */ int mType; // PSP 0x124
     /* 0x1C0 */ int mState;
     /* 0x1C4 */ char Unknown1C4[0xC];
     /* 0x1D0 */ char* mpReadBuffer; // PSP 0x138
