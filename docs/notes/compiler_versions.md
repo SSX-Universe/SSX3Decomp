@@ -86,6 +86,11 @@ and the two `cExpandMenuItem` constructors went from 69.17%/50.43% to 81.17%/80.
 `eegcc-2.95.3-V1.36` is the unpatched compiler, so scratches there still show empty array-constructor
 loops. If a newer SN build that fires the peephole on its own turns up, switch to it and drop the patch.
 
+**Counter-example (2026-11-27):** the `cDebugFE` constructor (task 2525) keeps an empty array-constructor
+loop in retail that the patched compiler removes. So retail didn't remove every empty loop: that file may
+have been built with a different compiler or flags, or the peephole only fires in some shapes. Until
+that is understood, leave such functions as documented partials rather than working around the patch.
+
 ## Version strings in the SSX games
 
 - SSX 3 PS2 retail, the prototypes (july17, september112003, koreademo, SSX3PS2Demo) and their IRX

@@ -75,7 +75,7 @@ INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_AIR__10cRiderAnimP14cAnimSequencerP1
 tAIAnimID cRiderAnim::onExpireBLENDTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence)
 {
     if (FERider != 0) {
-        return playBlendIn(sequencer, sequence, kAID_FEAirCycle);
+        return playBlendIn(sequencer, sequence, static_cast<tAIAnimID>(0x1B4)); // a front-end rider's air cycle; unnamed
     }
     return playBlendIn(sequencer, sequence, kAID_AirCycle);
 }
@@ -101,7 +101,7 @@ INCLUDE_ASM("ai/rideranim", onExpireINTO_RSFS__10cRiderAnimP14cAnimSequencerP13c
 #ifdef SKIP_ASM
 void cRiderAnim::onExpireINTO_RSFS(cAnimSequencer* sequencer, cAnimSequence* sequence)
 {
-    playInto(sequencer, sequence, kAID_RSFSCycle);
+    playInto(sequencer, sequence, static_cast<tAIAnimID>(0x13)); // what INTO_RSFS leads into; unnamed
 }
 #endif
 
@@ -121,7 +121,7 @@ INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_GEAR_CYC__10cRiderAnimP14cAnimSequen
 #ifdef SKIP_ASM
 void cRiderAnim::onExpireBLENDTO_GEAR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence)
 {
-    playBlendIn(sequencer, sequence, kAID_GearCycle);
+    playBlendIn(sequencer, sequence, static_cast<tAIAnimID>(0x1B2)); // what BLENDTO_GEAR_CYC blends into; unnamed
 }
 #endif
 

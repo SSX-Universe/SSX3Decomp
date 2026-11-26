@@ -31,14 +31,11 @@ enum tAIAnimSequencerID {
 };
 
 // A rider animation. Only the values used by decompiled code are listed. The PS2 values differ from the
-// PSP ones (kAID_AirCycle is 0xDB there).
+// PSP ones (kAID_AirCycle is 0xDB there). IDs with no PSP name are written as raw values where used.
 enum tAIAnimID {
     kAID_FinishStand = 3, // PSP name and value
     kAID_CruiseFwd = 5, // same value as the PSP build
-    kAID_RSFSCycle = 0x13, // what INTO_RSFS leads into (no PSP name matched)
     kAID_AirCycle = 0x11F,
-    kAID_GearCycle = 0x1B2, // what BLENDTO_GEAR_CYC blends into (no PSP name matched)
-    kAID_FEAirCycle = 0x1B4, // what BLENDTO_AIR blends into on a front-end rider (no PSP name matched)
     kAID_Invalid = 0x1B6, // no animation (0x29E in the PSP build)
 };
 
