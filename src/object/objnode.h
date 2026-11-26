@@ -81,6 +81,7 @@ public:
     cObjNode* last(int bucket);
     cObjNode* prev(cObjNode* node, const int bucket);
     void purgeBucket(int bucket);
+    void remove(cObjNode* node);
     void purge();
 
     /* 0x0 */ int NumBuckets;

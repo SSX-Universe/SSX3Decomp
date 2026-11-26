@@ -36,6 +36,16 @@ INCLUDE_ASM("object/objnode", cBucketMan_add);
 INCLUDE_ASM("object/objnode", mergeBucket__10cBucketMani);
 
 INCLUDE_ASM("object/objnode", remove__10cBucketManP8cObjNode);
+#ifdef SKIP_ASM
+// Unlinks a node from its bucket list; nodes that aren't linked are left alone.
+void cBucketMan::remove(cObjNode* node)
+{
+    if (node->Next != 0 && node->Prev != 0) {
+        node->Prev->Next = node->Next;
+        node->Next->Prev = node->Prev;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/objnode", func_00354E78);
 
