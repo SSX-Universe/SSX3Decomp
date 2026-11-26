@@ -86,7 +86,7 @@ enum tMCOverlayManagerAction {
 };
 
 // The memory card device interface. Virtual order is the PSP build's declaration order; PS2 code confirms
-// slots 5, 9, 11, 44, 52, 53, 65, 67, 69, 73 and 74.
+// slots 5, 9, 11, 29, 44, 52, 53, 65, 67, 69, 73 and 74.
 // The PSP build has no implementation class, so parameter lists are unknown: the second and third
 // overloads only have placeholder parameters.
 class cMemCard {
@@ -122,7 +122,7 @@ public:
     virtual bool IsDeviceChanged();
     virtual void ClearDeviceChanges();
     virtual void SetAllDevicesChanged();
-    virtual void StartFileSlotRead();
+    virtual void StartFileSlotRead(int slot, char* data, int size);
     virtual void ReadData(char* data, int size);
     virtual int IsReadWaiting();
     virtual void SetReadClose();
@@ -219,6 +219,7 @@ public:
     void UpdateSaveFailed();
     void UpdateLoadCorrupt();
     void writeClose();
+    void readFile(int slot, char* data, int size);
     void readClose();
     void ReadData(char* data, int size);
     void readSetSize(int size);

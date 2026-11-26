@@ -58,6 +58,13 @@ bool cMCOverlayManager::hasCardStatusCriticalError()
 INCLUDE_ASM("main/memcard", readSetFileType__17cMCOverlayManager11tMCFileType);
 
 INCLUDE_ASM("main/memcard", readFile__17cMCOverlayManageriPci);
+#ifdef SKIP_ASM
+void cMCOverlayManager::readFile(int slot, char* data, int size)
+{
+    mpMemCard->StartFileSlotRead(slot, data, size);
+    mLoadedSize = size;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", readClose__17cMCOverlayManager);
 #ifdef SKIP_ASM
