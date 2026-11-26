@@ -39,23 +39,23 @@ public:
 
 // A view's camera. Same offsets as the PSP build so far. Only the members used by decompiled code are
 // declared.
-class cCamera {
+class cCamera : public cSimpleCamera {
 public:
-    const t4Vector& getPosition() const { return Position; }
+    // Virtual order from the retail vtable (0x0045B888).
+    virtual void init(float view, float nearPlane, float farPlane);
+    virtual void update();
+
+    const t4Vector& getPosition() const { return Pose.P; }
     void setCurrentController(eCamControllerType type);
     static void resetChaseControllerSwitches();
     // Makes the first view's camera forget its last safe position.
     static void invalidateSafePosition();
-    void update();
     void updateCamMat();
     void switchChaseControllerTargetRider(cRider* rider);
     void snapResultAlgorithm();
     void updateStreamFocus();
     bool isStreamReady() { return bStreamIsReady; }
 
-    /* 0x00 */ char Unknown00[0x20];
-    /* 0x20 */ t4Vector Position;
-    /* 0x30 */ char Unknown30[0x70];
     /* 0xA0 */ cCameraController* Controller;
     /* 0xA4 */ cManualCameraController* ManualController;
     /* 0xA8 */ cChaseCameraController* ChaseController;

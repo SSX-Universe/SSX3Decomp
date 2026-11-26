@@ -24,6 +24,14 @@ void cGameViewMan::snapAll()
 #endif
 
 INCLUDE_ASM("main/game", updateAll__12cGameViewMan);
+#ifdef SKIP_ASM
+void cGameViewMan::updateAll()
+{
+    for (unsigned int i = 0; i < m_uiNumView; i++) {
+        PlayerCamera[i]->update();
+    }
+}
+#endif
 
 INCLUDE_ASM("main/game", updateStreamFocus__12cGameViewMan);
 #ifdef SKIP_ASM

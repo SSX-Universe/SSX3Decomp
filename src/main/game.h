@@ -25,6 +25,7 @@ public:
     unsigned int getNumView() const { return m_uiNumView; }
     void snapAll();
     void updateStreamFocus();
+    void updateAll();
     cCamera* getCurrentView() const { return PlayerCamera[m_uiCurrentView]; }
     unsigned int getCurrentViewNum() const { return m_uiCurrentView; }
 
