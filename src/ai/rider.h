@@ -79,6 +79,7 @@ public:
     bool isLoaded();
     void loadRider();
     void updateOverlapList();
+    void updateSplit5();
     void updateFocus();
     void addFocusBox();
     void addRiderMetrix();

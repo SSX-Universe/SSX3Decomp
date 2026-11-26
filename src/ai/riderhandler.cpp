@@ -19,7 +19,7 @@ INCLUDE_ASM("ai/riderhandler", loseMotionState__13cRiderHandler12eMotionState);
 
 INCLUDE_ASM("ai/riderhandler", gainMotionState__13cRiderHandler12eMotionState);
 
-INCLUDE_ASM("ai/riderhandler", func_00111408);
+INCLUDE_ASM("ai/riderhandler", stepMotion__13cRiderHandler);
 
 INCLUDE_ASM("ai/riderhandler", func_001114A0);
 

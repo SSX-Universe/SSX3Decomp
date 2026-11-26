@@ -48,6 +48,7 @@ public:
     void _setControlState(eControlState state);
     void loseMotionState(eMotionState state);
     void gainMotionState(eMotionState state);
+    void stepMotion();
     void writeToReplayFrame(cReplayFramePtr* frame);
 
     /* 0x000 */ char Unknown000[0x18];

@@ -7,6 +7,7 @@
 #include "ai/rider.h"
 #include "ai/ai.h"
 #include "ai/focusbox.h"
+#include "ai/riderhandler.h"
 
 INCLUDE_ASM("ai/rider", evDangerLevelChange__12cRiderMetrixi);
 #ifdef SKIP_ASM
@@ -228,6 +229,12 @@ INCLUDE_ASM("ai/rider", updateSplit3__6cRider);
 INCLUDE_ASM("ai/rider", updateSplit4__6cRider);
 
 INCLUDE_ASM("ai/rider", updateSplit5__6cRider);
+#ifdef SKIP_ASM
+void cRider::updateSplit5()
+{
+    RiderHandler->stepMotion();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateSplit6__6cRider);
 
