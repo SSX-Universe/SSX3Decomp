@@ -12,6 +12,18 @@ void cLensFxMan::Reset(int view)
 #endif
 
 INCLUDE_ASM("visualfx/lensfx", AddHalo__10cLensFxManP11tHaloRecordi);
+#ifdef SKIP_ASM
+// Same behaviour, partial (see docs/problematic_functions.md).
+void cLensFxMan::AddHalo(tHaloRecord* halo, int view)
+{
+    cLightHalo* light = &mLightHalo[view][mNumHalo[view]];
+    light->mpHalo = halo;
+    light->mbOnScreen = 0;
+    light->mbRequestZSample = 0;
+    light->mAngle = 0.0f;
+    mNumHalo[view]++;
+}
+#endif
 
 INCLUDE_ASM("visualfx/lensfx", AddLightHalos__10cLensFxManPPC11tHaloRecordi11GMClipCodesi);
 
