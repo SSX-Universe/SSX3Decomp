@@ -19,6 +19,7 @@ public:
     static void construct();
     static void destroy();
     int getNetConnError() const { return mNetConnError; }
+    void netConnDisconnect();
     bool getError(int channel) const;
     bool isChannelConnected(int channel) const;
     float getLatency(int channel) const;
@@ -29,7 +30,9 @@ public:
     /* 0x04 */ MUTEX mCommMsgAllocMutex;
     /* 0x14 */ tCommMsgElem* mPool;
     /* 0x18 */ tCommMsgElem* mFree;
-    /* 0x1C */ char Unknown1C[0xC]; // mActiveNetConn, mNetConnState, mNetConnTimeOut
+    /* 0x1C */ int mActiveNetConn;
+    /* 0x20 */ int mNetConnState;
+    /* 0x24 */ int mNetConnTimeOut;
     /* 0x28 */ int mNetConnError;
     /* 0x2C */ char Unknown2C[0x8];
 
