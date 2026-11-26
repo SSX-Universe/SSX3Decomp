@@ -1,4 +1,5 @@
 #include "common.h"
+#include "wscript/wscriptprocess.h"
 
 INCLUDE_ASM("wscript/wscriptprocess", __15cWScriptProcessP11cWScriptManUiPC19tWScriptProcessData);
 
@@ -49,4 +50,10 @@ INCLUDE_ASM("wscript/wscriptprocess", gotoTask__15cWScriptProcessUi);
 INCLUDE_ASM("wscript/wscriptprocess", advanceToTask__15cWScriptProcessUi);
 
 INCLUDE_ASM("wscript/wscriptprocess", getScriptCode__C15cWScriptProcessG11tResourceID);
+#ifdef SKIP_ASM
+const char* cWScriptProcess::getScriptCode(tResourceID scriptId) const
+{
+    return Manager->getScriptCode(scriptId);
+}
+#endif
 

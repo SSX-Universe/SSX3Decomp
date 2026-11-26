@@ -50,6 +50,7 @@ public:
     virtual void eventOnEvent2();
     virtual void eventOnEvent3();
 
+    const char* getScriptCode(tResourceID scriptId) const;
     void update();
     void dispatchProcessEvent(const tWScriptEvent& event);
     void dispatchTaskEvent(const tWScriptEvent& event);
