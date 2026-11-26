@@ -21,6 +21,7 @@ public:
     bool checkForReset();
     void getWipeoutCmd(tWipeoutCmd& cmd);
     bool checkForAttack(int aiIndex);
+    int myOpponentIndex();
 
     /* 0x000 */ char Unknown000[0x18];
     /* 0x018 */ cRider* Rider;

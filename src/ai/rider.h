@@ -32,6 +32,13 @@ enum eUberState {
     eAS_Num = 12
 };
 
+// What a rider knows about one other rider (PSP layout with 4-byte bools). Size 0x24.
+struct tOpponentInfo {
+    /* 0x00 */ bool IsValid;
+    /* 0x04 */ bool IsHuman;
+    /* 0x08 */ char Unknown08[0x1C];
+};
+
 class cRider {
 public:
     void setUbersAllowed(int allowed);
@@ -48,7 +55,8 @@ public:
     void addRiderMetrix();
     void updateActiveLights();
 
-    /* 0x000 */ char Unknown000[0xF0];
+    /* 0x000 */ tOpponentInfo Opponents[6]; // 4 in the PSP build
+    /* 0x0D8 */ char Unknown0D8[0x18];
     /* 0x0F0 */ bool PissedOff; // PSP 0x98
     /* 0x0F4 */ int LastPunchTick;
     /* 0x0F8 */ int PissedAIIndex; // the rider this one is angry with

@@ -108,6 +108,18 @@ INCLUDE_ASM("ai/computer", scorePath__9cComputerP7cAIPath);
 INCLUDE_ASM("ai/computer", calculateDifficultyScore__9cComputerbN21);
 
 INCLUDE_ASM("ai/computer", myOpponentIndex__9cComputer);
+#ifdef SKIP_ASM
+// The rider's opponent slot that holds a human, or -1.
+int cComputer::myOpponentIndex()
+{
+    for (int i = 0; i < 6; i++) {
+        if (Rider->Opponents[i].IsValid && Rider->Opponents[i].IsHuman) {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", isFarBehind__9cComputer);
 
