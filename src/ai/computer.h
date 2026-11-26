@@ -15,7 +15,9 @@ struct tWipeoutCmd {
 // members used by decompiled code are declared.
 class cComputerState {
 public:
-    /* 0x000 */ char Unknown000[0x8C];
+    /* 0x000 */ char Unknown000[0xC];
+    /* 0x00C */ float mTrickDifficulty;
+    /* 0x010 */ char Unknown010[0x7C];
     /* 0x08C */ int GrabHistoryCounter[15];
     /* 0x0C8 */ int UberHistoryCounter[15];
     /* 0x104 */ int TweakHistoryCounter[15];
@@ -45,6 +47,7 @@ public:
     void updateRiderDifficulty();
     void resetCounters();
     bool checkForReset();
+    bool shouldRiderWipeout();
     void getWipeoutCmd(tWipeoutCmd& cmd);
     bool checkForAttack(int aiIndex);
     int myOpponentIndex();

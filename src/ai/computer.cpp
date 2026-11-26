@@ -5,6 +5,7 @@
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "ai/ai.h"
+#include "bx/bxutil.h"
 #include "replay/frameptr.h"
 
 INCLUDE_ASM("ai/computer", __9cComputerb);
@@ -79,6 +80,13 @@ INCLUDE_ASM("ai/computer", setupCrouch__9cComputerR10tCruiseCmd);
 INCLUDE_ASM("ai/computer", setupRecklessCrouch__9cComputerR10tCruiseCmd);
 
 INCLUDE_ASM("ai/computer", shouldRiderWipeout__9cComputer);
+#ifdef SKIP_ASM
+// The higher the trick difficulty, the rarer a wipeout.
+bool cComputer::shouldRiderWipeout()
+{
+    return mTrickDifficulty * 100.0f <= AIrand() % 100;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", shouldRiderUber__9cComputer);
 
