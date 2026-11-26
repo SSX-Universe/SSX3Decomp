@@ -3,8 +3,8 @@
 
 #include "common.h"
 
-class cBxReplayFrame;
 struct tSplineRecord;
+class cBxReplayFrame;
 
 // One cubic segment of a spline, as stored in the world data. Size 0x90 in the PSP build. Only the members
 // used by decompiled code are declared.
@@ -43,7 +43,7 @@ public:
     float calcLength();
     void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x00 */ char Unknown00[0x8];
+    /* 0x00 */ char Unknown00[0x8]; // the saved state (cSplineState in the PSP build)
     /* 0x08 */ cSplineSegment* Seg;
     /* 0x0C */ float Length;
 };
