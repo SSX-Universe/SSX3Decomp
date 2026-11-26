@@ -1,3 +1,8 @@
+#ifdef SKIP_ASM
+// The unit that holds the out-of-line copies of the header's inlines.
+#pragma implementation "cameratriggervolumes.h"
+#endif
+
 #include "common.h"
 #include "camera/trigger/cameratriggervolumes.h"
 
@@ -119,12 +124,16 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176460);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", __9cCTVolume);
 #ifdef SKIP_ASM
-cCTVolume::cCTVolume()
-{
-}
+// cCTVolume::cCTVolume() is inline in cameratriggervolumes.h; emitted here by the pragma.
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", __16cCTVolumeEllipse);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", __12cCTVolumeBox);
+#ifdef SKIP_ASM
+cCTVolumeBox::cCTVolumeBox()
+{
+    Type = eCTVolumeBox;
+}
+#endif
 
