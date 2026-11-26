@@ -45,6 +45,7 @@ class cUIEngine;
 class cUIAnimationBank {
 public:
     void setData(char* pData);
+    cUIAnimation* getAnimationByHashName(unsigned int hashName);
 
     /* 0x0 */ tUIAnimationBlock* mpAnimationBlock;
     /* 0x4 */ cUIEngine* mpEngine;

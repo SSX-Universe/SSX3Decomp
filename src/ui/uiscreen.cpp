@@ -158,6 +158,20 @@ void cUIScreen::parseKeyframeSpawn(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cU
 #endif
 
 INCLUDE_ASM("ui/uiscreen", parseObjectAnim__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
+#ifdef SKIP_ASM
+// Starts the packet's animation on its object from the keyframe's frame.
+void cUIScreen::parseObjectAnim(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+{
+    tUIKCPObjectAnim* objectAnim = static_cast<tUIKCPObjectAnim*>(pKCP);
+    cUIThing* thing = getObjectByHashName(objectAnim->mObjectHashID);
+    if (thing) {
+        cUIAnimation* anim = getEngine()->getAnimBank()->getAnimationByHashName(objectAnim->mAnimHashID);
+        if (anim) {
+            thing->playAnimation(anim, objectAnim->mPlayback, pHeader->mFrameNumber, false);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", parseObjectSetPos__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
