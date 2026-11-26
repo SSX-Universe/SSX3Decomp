@@ -1,4 +1,6 @@
 #include "common.h"
+#include "replay/frameptr.h"
+#include "bx/memman.h"
 #include "object/particlenode.h"
 #include "object/modifierblock.h"
 #include "render/particle.h"
@@ -53,6 +55,14 @@ cMultiParticleMan::cMultiParticleMan()
 INCLUDE_ASM("object/particlenode", _$_17cMultiParticleMan);
 
 INCLUDE_ASM("object/particlenode", addParticle__17cMultiParticleManiP13tParticleDatai);
+#ifdef SKIP_ASM
+void cMultiParticleMan::addParticle(int index, tParticleData* data, int maxInst)
+{
+    if (Particles[index] == 0) {
+        Particles[index] = new ("MultiParticle", 0x20000000, 0) cMultiParticle(data, maxInst);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", addInst__17cMultiParticleManiG11tResourceID);
 #ifdef SKIP_ASM
@@ -82,6 +92,16 @@ void cMultiParticleMan::reset()
 #endif
 
 INCLUDE_ASM("object/particlenode", unloadSection__17cMultiParticleManUi);
+#ifdef SKIP_ASM
+void cMultiParticleMan::unloadSection(unsigned int sectionId)
+{
+    for (int i = 0; i < 4; i++) {
+        if (Particles[i] != 0) {
+            Particles[i]->unloadSection(sectionId);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", update__17cMultiParticleMan);
 #ifdef SKIP_ASM
@@ -108,6 +128,18 @@ void cMultiParticleMan::render()
 #endif
 
 INCLUDE_ASM("object/particlenode", writeToReplayFrame__17cMultiParticleManP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cMultiParticleMan::writeToReplayFrame(cBxReplayFrame* data)
+{
+    for (int i = 0; i < 4; i++) {
+        int present = Particles[i] != 0;
+        data->write(reinterpret_cast<const char*>(&present), 4);
+        if (present) {
+            Particles[i]->writeToReplayFrame(data);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", readFromReplayFrame__17cMultiParticleManP14cBxReplayFrame);
 
@@ -129,6 +161,23 @@ void cMultiParticle::update()
 #endif
 
 INCLUDE_ASM("object/particlenode", unloadSection__14cMultiParticleUi);
+#ifdef SKIP_ASM
+// Drops the instances of a section, filling each gap with the last instance.
+void cMultiParticle::unloadSection(unsigned int sectionId)
+{
+    for (int i = 0; i < NumInst; i++) {
+        if (InstIds[i].m_Section == sectionId) {
+            NumInst--;
+            if (i < NumInst) {
+                InstIds[i] = InstIds[NumInst];
+                i--;
+            } else {
+                InstIds[i].m_ID = 0xFFFFFFFF;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", addInst__14cMultiParticleG11tResourceID);
 #ifdef SKIP_ASM
@@ -141,6 +190,22 @@ void cMultiParticle::addInst(tResourceID resourceID)
 #endif
 
 INCLUDE_ASM("object/particlenode", remInst__14cMultiParticleG11tResourceID);
+#ifdef SKIP_ASM
+void cMultiParticle::remInst(tResourceID resourceID)
+{
+    for (int i = 0; i < NumInst; i++) {
+        if (InstIds[i] == resourceID) {
+            NumInst--;
+            if (i < NumInst) {
+                InstIds[i] = InstIds[NumInst];
+            } else {
+                InstIds[i].m_ID = 0xFFFFFFFF;
+            }
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", render__14cMultiParticle);
 

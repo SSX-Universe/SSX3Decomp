@@ -2,8 +2,11 @@
 #define OBJECT_PARTICLENODE_H
 
 #include "common.h"
+#include "vector.h"
 #include "object/movenode.h"
 #include "object/instancenode.h"
+
+struct tParticleData;
 
 // What a particle node is made from; the same layout as tAddParticleData.
 struct tMakeParticleData : public tAddParticleData {
@@ -24,7 +27,10 @@ struct tResourceID;
 
 class cMultiParticle {
 public:
+    cMultiParticle(tParticleData* data, int maxInst);
     ~cMultiParticle();
+    void unloadSection(unsigned int sectionId);
+    void writeToReplayFrame(cBxReplayFrame* data);
     void update();
     void render();
     void remInst(tResourceID resourceID);
@@ -32,9 +38,11 @@ public:
 
     /* 0x00 */ int MaxInst;
     /* 0x04 */ int NumInst;
-    /* 0x08 */ char Unknown08[0x4]; // tParticleData*
+    /* 0x08 */ tParticleData* Particle;
     /* 0x0C */ tResourceID* InstIds;
     /* 0x10 */ cStaticEmitter* Emitter;
+    /* 0x20 */ tBoundBox BoundBox;
+    /* 0x40 */ t4Vector Offset;
 };
 
 // The multi-particle effects in play. Size 0x10.
@@ -45,6 +53,9 @@ public:
     void update();
     void render();
     void remInst(int index, tResourceID resourceID);
+    void unloadSection(unsigned int sectionId);
+    void writeToReplayFrame(cBxReplayFrame* data);
+    void addParticle(int index, tParticleData* data, int maxInst);
     void addInst(int index, tResourceID resourceID);
 
     /* 0x0 */ cMultiParticle* Particles[4];

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,283 | 15.13% |
+| Matching | 2,288 | 15.16% |
 | Partial | 47 | 0.31% |
-| Not started | 12,762 | 84.56% |
+| Not started | 12,757 | 84.53% |
 | **Total** | **15,092** | |
 
-Code matched: 155,832 of 3,321,884 bytes (4.69%).
+Code matched: 156,408 of 3,321,884 bytes (4.71%).
 
 ## Per-file summary
 
@@ -54,6 +54,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animsequencer` | 16 | 0 | 22 | 38 |
 | `fe/fefullkeyboard` | 16 | 0 | 32 | 48 |
 | `object/modifierblock` | 16 | 0 | 12 | 28 |
+| `object/particlenode` | 16 | 0 | 9 | 25 |
 | `render/particle` | 16 | 0 | 30 | 46 |
 | `replay/frame` | 15 | 1 | 15 | 31 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
@@ -71,7 +72,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/instancenode` | 12 | 0 | 25 | 37 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `network/commsystem` | 11 | 0 | 9 | 20 |
-| `object/particlenode` | 11 | 0 | 14 | 25 |
 | `util/objectinterface` | 11 | 0 | 11 | 22 |
 | `world/world` | 11 | 0 | 8 | 19 |
 | `ai/rideranim` | 10 | 0 | 24 | 34 |
@@ -7157,15 +7157,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/particlenode`
 
-11 matching, 0 partial, 14 not started (25 total)
+16 matching, 0 partial, 9 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cParticleNode::update` | Matching | 100.00% | 88 |
 | `cMultiParticleMan::addInst(int, tResourceID)` | Matching | 100.00% | 40 |
 | `cMultiParticleMan::remInst(int, tResourceID)` | Matching | 100.00% | 40 |
+| `cMultiParticleMan::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 128 |
+| `cMultiParticle::remInst(tResourceID)` | Matching | 100.00% | 112 |
 | `cMultiParticle::update` | Matching | 99.88% | 32 |
 | `cParticleNode::cParticleNode(int, tInstanceRecord *, tMakeParticleData *, cInstanceNode *)` | Matching | 99.64% | 112 |
+| `cMultiParticleMan::addParticle(int, tParticleData *, int)` | Matching | 99.64% | 112 |
+| `cMultiParticle::unloadSection(unsigned int)` | Matching | 96.67% | 120 |
+| `cMultiParticleMan::unloadSection(unsigned int)` | Matching | 96.15% | 104 |
 | `cMultiParticleMan::reset` | Matching | 95.45% | 88 |
 | `cMultiParticleMan::update` | Matching | 95.45% | 88 |
 | `cMultiParticleMan::render` | Matching | 95.45% | 88 |
