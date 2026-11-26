@@ -48,8 +48,12 @@ struct tWriteCheckSum {
     /* 0x4 */ int CheckSum;
 };
 
+struct tReplayMemCardBlock;
+
 class cReplay {
 public:
+    // The next block of the replay to save; false when there is none left.
+    bool getSaveData(tReplayMemCardBlock** block, int& size);
     cReplayCache* addCache();
     void writeInputStart();
     void writeSetup(char* src, int size);
