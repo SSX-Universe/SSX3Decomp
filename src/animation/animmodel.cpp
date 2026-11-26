@@ -64,11 +64,19 @@ INCLUDE_ASM("animation/animmodel", func_0030ECD8);
 
 INCLUDE_ASM("animation/animmodel", func_0030F2B0);
 
-INCLUDE_ASM("animation/animmodel", func_00310120);
+INCLUDE_ASM("animation/animmodel", func_00310120__10cAnimModeliP5tPose);
 
 INCLUDE_ASM("animation/animmodel", transform__10cAnimModeliPC5tPose);
 
 INCLUDE_ASM("animation/animmodel", buildSkelMatrices__10cAnimModel);
+#ifdef SKIP_ASM
+void cAnimModel::buildSkelMatrices()
+{
+    for (int bone = 0; bone < TotalBones; bone++) {
+        func_00310120(bone, &SkelPoses[bone]);
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", func_00310458);
 
