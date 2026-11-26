@@ -2,7 +2,7 @@
 #include "ai/rideranim.h"
 #include "animation/animsequencer.h"
 
-INCLUDE_ASM("animation/rideranimbase", cAIAnimEventMap_getBlendInTime);
+INCLUDE_ASM("animation/rideranimbase", getAnimPlayAttr__15cAIAnimEventMap9tAIAnimID);
 
 INCLUDE_ASM("animation/rideranimbase", func_003115E0);
 
@@ -27,6 +27,15 @@ INCLUDE_ASM("animation/rideranimbase", func_00311A30);
 INCLUDE_ASM("animation/rideranimbase", reset__14cRiderAnimBase);
 
 INCLUDE_ASM("animation/rideranimbase", getCurrentAnimCategory__C14cRiderAnimBase18tAIAnimSequencerID);
+#ifdef SKIP_ASM
+tAIAnimCategoryID cRiderAnimBase::getCurrentAnimCategory(tAIAnimSequencerID sequencer) const
+{
+    if (CurrentAnimID[sequencer] == kAID_Invalid) {
+        return kANCAT_None;
+    }
+    return cAIAnimEventMap::getCategory(CurrentAnimID[sequencer]);
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", getCurrentAnimSequence__14cRiderAnimBase18tAIAnimSequencerID);
 #ifdef SKIP_ASM
