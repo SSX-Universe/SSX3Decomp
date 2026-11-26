@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+struct t4Vector;
+
 class cRider;
 
 enum eVolumeControl {
@@ -38,6 +40,7 @@ public:
     int BEAudioModeToAudioMode(unsigned char mode);
     float GetCurrSetVolume(eVolumeControl control);
     bool NeedWPAmbience();
+    const t4Vector& GetCameraPos(int view);
 
     /* 0x0000 */ char Unknown0000[0x608C];
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
