@@ -24,6 +24,8 @@ public:
     cRiderSphereTree();
     void Init(float cursorRadius);
     void Init(const tPose* poses, int numSpheres, const int* bones, const float* radii, int bone, float radius);
+    // Moves the bounding sphere and every collision sphere by an offset.
+    void ApplyOffset(const t4Vector& offset);
     void ClearSphereMask() { sphMask = 0xFFFFFFFF; }
 
     /* 0x000 */ const tPose* bonePoses;
