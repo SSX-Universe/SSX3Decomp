@@ -2657,6 +2657,7 @@ cQuadTree_exportTree = 0x002C1DA8; //type:func
 func_002C2200__Fv = 0x002C2200; //type:func
 func_002C2208__Fv = 0x002C2208; //type:func
 CreateInstance__8cMemCard = 0x002C22C8; //type:func
+DeleteInstance__8cMemCardP8cMemCard = 0x002C2300; //type:func
 getFELocale__7cSSXApp = 0x002C24D0; //type:func
 strcpy__FPUsPCUs = 0x002C2508; //type:func
 strcpy__FPUsPCc = 0x002C2540; //type:func

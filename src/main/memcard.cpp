@@ -156,6 +156,13 @@ void cMCOverlayManager::ManagerGainState()
 #endif
 
 INCLUDE_ASM("main/memcard", ManagerLoseState__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::ManagerLoseState()
+{
+    cMemCard::DeleteInstance(mpMemCard);
+    mpMemCard = 0;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", update__17cMCOverlayManager);
 #ifdef SKIP_ASM
