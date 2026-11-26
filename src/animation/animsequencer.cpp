@@ -3,7 +3,7 @@
 #include "animation/animsequencer.h"
 #include "eamath.h"
 
-INCLUDE_ASM("animation/animsequencer", func_00313508);
+INCLUDE_ASM("animation/animsequencer", __13cAnimSequencei);
 
 INCLUDE_ASM("animation/animsequencer", updateSubAnim__13cAnimSequenceif);
 
@@ -163,6 +163,16 @@ void cAnimSequencer::init()
 #endif
 
 INCLUDE_ASM("animation/animsequencer", newSequence__14cAnimSequenceri);
+#ifdef SKIP_ASM
+cAnimSequence* cAnimSequencer::newSequence(int sequenceID)
+{
+    cAnimSequence* sequence = new ("AnimSequence", 0x20000000, 0) cAnimSequence(sequenceID);
+    sequence->Next = PlayList;
+    PlayList = sequence;
+    NumPlaying++;
+    return sequence;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", appendSequence__14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM

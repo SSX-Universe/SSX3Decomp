@@ -40,6 +40,7 @@ public:
         /* 0x8 */ unsigned long IsJustChanged; // 64-bit on the EE
     };
 
+    cAnimSequence(int sequenceID);
     ~cAnimSequence() { removeAllTriggers(); }
     void clearEvent(int event) { EventFlags.clear(event); }
     void removeAllTriggers();
@@ -75,6 +76,7 @@ public:
     void init();
     void expire(cAnimSequence* sequence);
     void expireAll();
+    cAnimSequence* newSequence(int sequenceID);
     void appendSequence(cAnimSequence* sequence);
     cAnimSequence* getSequence(int index);
     void fadeOutAndExpireAll(float time);
