@@ -16,10 +16,12 @@ struct tScriptAnimBankInfo {
 class cScriptAnimBankManager {
 public:
     tScriptAnimBankInfo* GetEmptyBankInfo();
+    tScriptAnimBankInfo* GetBankInfo(int bankID);
 
     /* 0x00 */ int mMemFlags;
     /* 0x04 */ int mMaxBanks;
     /* 0x08 */ tScriptAnimBankInfo* mpBankInfo;
+    /* 0x0C */ char Unknown0C[0x4];
 };
 
 #endif /* SCRIPTER_SCANIMMGR_H */

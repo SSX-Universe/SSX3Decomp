@@ -752,6 +752,12 @@ INCLUDE_ASM("scripter/ssxscriptengine", RemoveObject__16cSSXScriptEnginei);
 INCLUDE_ASM("scripter/ssxscriptengine", IsObjInUseByPlayer__16cSSXScriptEngineii);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetAnimationBankInfo__16cSSXScriptEnginei);
+#ifdef SKIP_ASM
+tScriptAnimBankInfo* cSSXScriptEngine::GetAnimationBankInfo(int bankID)
+{
+    return mAnimationBankManager.GetBankInfo(bankID);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSoundBankInfo__16cSSXScriptEnginei);
 
