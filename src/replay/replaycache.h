@@ -3,7 +3,32 @@
 
 #include "common.h"
 
-struct tControlCmd;
+// The commands share their first field: how many frames the command lasts (names from the PSP build).
+struct tVoidCmd { // size 0x4
+    unsigned int Count : 12;
+};
+
+struct tCruiseCmd { // size 0x8
+    unsigned int Count : 12;
+    unsigned int Reset : 1;
+    unsigned int Handplant : 1;
+    unsigned int JumpPressed : 1;
+    unsigned int JumpHeld : 1;
+    unsigned int BoostPressed : 1;
+    unsigned int BoostHeld : 1;
+    unsigned int AttackLeft : 1;
+    unsigned int AttackRight : 1;
+    int CruiseTurn : 6;
+    int CruiseCrouch : 6;
+    int CruiseBrake : 6;
+    int BoardPress : 6;
+};
+
+// One recorded control command. Size 0x8; only the variants decompiled code uses are declared.
+union tControlCmd {
+    tCruiseCmd CruiseCmd;
+    tVoidCmd VoidCmd;
+};
 
 // The recorded control commands of a replay. Size 0x10; only what decompiled code uses is declared.
 class cReplayCache {
@@ -11,6 +36,7 @@ public:
     cReplayCache();
     ~cReplayCache();
     void reset();
+    bool moveTo(unsigned int frame);
     void purge();
 
     // cReplayCacheState
