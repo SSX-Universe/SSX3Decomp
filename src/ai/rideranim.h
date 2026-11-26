@@ -35,6 +35,7 @@ enum tAIAnimID {
     kAID_RSFSCycle = 0x13, // what INTO_RSFS leads into (no PSP name matched)
     kAID_AirCycle = 0x11F,
     kAID_GearCycle = 0x1B2, // what BLENDTO_GEAR_CYC blends into (no PSP name matched)
+    kAID_FEAirCycle = 0x1B4, // what BLENDTO_AIR blends into on a front-end rider (no PSP name matched)
     kAID_Invalid = 0x1B6, // no animation (0x29E in the PSP build)
 };
 
@@ -69,8 +70,8 @@ public:
     static void initAIAnimEventMap();
     cAnimSequence* getCurrentAnimSequence(tAIAnimSequencerID sequencer);
     void playInto(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
-    void play(tAIAnimID anim, bool restart, float blendTime);
-    void playBlendIn(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
+    tAIAnimID play(tAIAnimID anim, bool restart, float blendTime);
+    tAIAnimID playBlendIn(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
     tAIAnimCategoryID getCurrentAnimCategory(tAIAnimSequencerID sequencer) const;
 
     /* 0x00 */ tAIAnimID CurrentAnimID[kSEQR_Num];
@@ -91,6 +92,7 @@ public:
     void onExpireINTO_FL_STAND(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireINTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireINTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);
+    tAIAnimID onExpireBLENDTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireBLENDTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireBLENDTO_GEAR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireINTO_RSFS(cAnimSequencer* sequencer, cAnimSequence* sequence);
