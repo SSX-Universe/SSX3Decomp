@@ -5,6 +5,11 @@
 #include "ai/rider.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "main/sectionman.h"
+#include "path/pathsys.h"
+#include "be/belibrary.h"
 
 INCLUDE_ASM("ai/ai", __3cAI);
 
@@ -135,6 +140,15 @@ INCLUDE_ASM("ai/ai", func_0012A2B0);
 INCLUDE_ASM("ai/ai", swaploadInjectedPathFile__3cAIUiUiPc);
 
 INCLUDE_ASM("ai/ai", removeInjectedFile__3cAIUi);
+#ifdef SKIP_ASM
+// Drops the AI paths injected by a course section as it unloads.
+void cAI::removeInjectedFile(unsigned int worldSectionID)
+{
+    if (SSXApp->getGame()->getSectionMan()->getBESectionIDFromWorldSectionID(worldSectionID) < kLOCATION_DEBUG) {
+        D_004D33A0.removeInjectedPathFile();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_0012A4D0);
 

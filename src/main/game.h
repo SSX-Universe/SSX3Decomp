@@ -85,6 +85,7 @@ public:
     void setState(int state, int startupFlag, bool update);
     void updateState();
     cAI* getAI() { return AI; }
+    cSectionMan* getSectionMan() { return SectionMan; }
     cUIEngine* getUI() { return UI; }
     cReplay* getReplay() { return Replay; }
     cSurfPropCache* getSurfPropCache() { return SurfPropCache; }
