@@ -16,6 +16,8 @@ class cBankMonitor;
 class cBankMonitorInstance {
 public:
     void StopSound();
+    void RestartSound(cBankMonitor* monitor);
+    bool CheckActive(cBankMonitor* monitor, float dist);
     void SetBank(int Bank, int Patch);
     void Reset();
     bool DonePlaying();
@@ -37,7 +39,9 @@ public:
     /* 0x54 */ int mFading;
     /* 0x58 */ bool mCloseStateLocked;
     /* 0x5C */ float mLastDist;
-    /* 0x60 */ char Unknown60[0x3C];
+    /* 0x60 */ char Unknown60[0x2C];
+    /* 0x8C */ float mRadius;
+    /* 0x90 */ char Unknown90[0xC];
     /* 0x9C */ bool mCloseOnEnd;
     /* 0xA0 */ char UnknownA0[0x10];
     /* 0xB0 */ int mLastPitch;
