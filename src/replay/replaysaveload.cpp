@@ -21,6 +21,20 @@ void cReplay::writeHeader()
 INCLUDE_ASM("replay/replaysaveload", writeFrameCount__7cReplay);
 
 INCLUDE_ASM("replay/replaysaveload", writeFramesStart__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::writeFramesStart()
+{
+    WriteFrame = FrameList.getTail();
+    if (WriteFrame == SaveFrame) {
+        WriteFrame = WriteFrame->Next;
+    }
+    WriteBlockData = 0;
+    WriteSrc = 0;
+    WriteSrcSize = 0;
+    WriteState++;
+    WriteFrameCount = 0;
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", writeFrames__7cReplay);
 
