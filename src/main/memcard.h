@@ -201,6 +201,7 @@ public:
     void ManagerLoadSaveUpdate();
     void managerDeviceSelectUpdate();
     void SetAction(tMCOverlayManagerAction action);
+    void ManagerStart();
     void ManagerGainState();
     void checkDevice(int device);
     void CancelCardOp(bool cancel);
@@ -332,7 +333,7 @@ public:
     /* 0x0F0 */ int mSize;
     /* 0x0F4 */ char Unknown0F4[0x4];
     /* 0x0F8 */ int mFileCursor;
-    /* 0x0FC */ char Unknown0FC[0x4];
+    /* 0x0FC */ int mSaveProfileID; // PSP 0xE0
     /* 0x100 */ bool mWrapItems; // PSP 0xE4
     /* 0x104 */ int mStackDepth;
     /* 0x108 */ int mDisplayWaitTicks;

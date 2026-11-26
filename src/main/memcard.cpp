@@ -1614,6 +1614,23 @@ void cMCOverlayManager::ReadFailed()
 INCLUDE_ASM("main/memcard", SettingsWriteStart__17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", ManagerStart__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::ManagerStart()
+{
+    mSaved = false;
+    mCurrCheckDevice = 0;
+    mLastCheckDevice = -1;
+    mCheckAllowed = true;
+    mFileCursor = 0;
+    mSaveProfileID = -1;
+    mLastMountedDevice = -1;
+    selectDevice(0);
+    setSelectedDevice();
+    mCheckCard = true;
+    mState = kMCOverlay_CheckCardsWait;
+    mpMemCard->Update();
+}
+#endif
 
 INCLUDE_ASM("main/memcard", OnHighlightNextDevice__17cMCOverlayManager);
 #ifdef SKIP_ASM
