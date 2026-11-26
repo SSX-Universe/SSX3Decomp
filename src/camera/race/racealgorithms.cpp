@@ -1,5 +1,7 @@
 #include "common.h"
 #include "camera/cameraalgorithms.h"
+#include "camera/cameratarget.h"
+#include "ai/rider.h"
 
 INCLUDE_ASM("camera/race/racealgorithms", __21cLookAtChaseAlgorithm);
 
@@ -96,6 +98,14 @@ INCLUDE_ASM("camera/race/racealgorithms", calcLookVectorFromPitchAndHeading__21c
 INCLUDE_ASM("camera/race/racealgorithms", snap__21cLookAtChaseAlgorithmi);
 
 INCLUDE_ASM("camera/race/racealgorithms", snapCurrent__21cLookAtChaseAlgorithm);
+#ifdef SKIP_ASM
+// 90.08%: retail keeps the vtable pointer, not the entry's address, across the rider call.
+// See docs/problematic_functions.md. Snaps the camera onto the rider it is following.
+void cLookAtChaseAlgorithm::snapCurrent()
+{
+    snap(Target->getRider()->getAIIndex());
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", calcPose__21cLookAtChaseAlgorithm);
 

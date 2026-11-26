@@ -2,6 +2,7 @@
 #define AI_RIDER_H
 
 #include "common.h"
+#include "ai/being.h"
 #include "ai/riderhandler.h"
 #include "vector.h"
 #include "animation/animmodel.h"
@@ -39,7 +40,27 @@ struct tOpponentInfo {
     /* 0x08 */ char Unknown08[0x1C];
 };
 
-class cRider {
+// The rider's state, cRider's first base. Size 0x6C0 (up to the cBeing base).
+class cRiderState {
+public:
+    /* 0x000 */ tOpponentInfo Opponents[6]; // 4 in the PSP build
+    /* 0x0D8 */ char Unknown0D8[0x18];
+    /* 0x0F0 */ bool PissedOff; // PSP 0x98
+    /* 0x0F4 */ int LastPunchTick;
+    /* 0x0F8 */ int PissedAIIndex; // the rider this one is angry with
+    /* 0x0FC */ char Unknown0FC[0x14];
+    /* 0x110 */ t4Vector Position;
+    /* 0x120 */ char Unknown120[0xC0];
+    /* 0x1E0 */ t4Vector Velocity;
+    /* 0x1F0 */ char Unknown1F0[0x100];
+    /* 0x2F0 */ float UberStateSec;
+    /* 0x2F4 */ eUberState UberState;
+    /* 0x2F8 */ char Unknown2F8[0x108];
+    /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
+    /* 0x420 */ char Unknown420[0x2A0];
+};
+
+class cRider : public cRiderState, public cBeing {
 public:
     void setUbersAllowed(int allowed);
     int getViewIndex() const { return ViewIndex; }
@@ -58,21 +79,7 @@ public:
     void flagEventMissionStart();
     void updateActiveLights();
 
-    /* 0x000 */ tOpponentInfo Opponents[6]; // 4 in the PSP build
-    /* 0x0D8 */ char Unknown0D8[0x18];
-    /* 0x0F0 */ bool PissedOff; // PSP 0x98
-    /* 0x0F4 */ int LastPunchTick;
-    /* 0x0F8 */ int PissedAIIndex; // the rider this one is angry with
-    /* 0x0FC */ char Unknown0FC[0x14];
-    /* 0x110 */ t4Vector Position;
-    /* 0x120 */ char Unknown120[0xC0];
-    /* 0x1E0 */ t4Vector Velocity;
-    /* 0x1F0 */ char Unknown1F0[0x100];
-    /* 0x2F0 */ float UberStateSec;
-    /* 0x2F4 */ eUberState UberState;
-    /* 0x2F8 */ char Unknown2F8[0x108];
-    /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
-    /* 0x420 */ char Unknown420[0x35C];
+    /* 0x6D0 */ char Unknown6D0[0xAC]; // the cScriptObjRider base starts here (after cBeing at 0x6C0, padded)
     /* 0x77C */ cRiderHandler* RiderHandler; // PSP 0x138C
     /* 0x780 */ cAnimModel* AnimModel;
     /* 0x784 */ char Unknown784[4];
