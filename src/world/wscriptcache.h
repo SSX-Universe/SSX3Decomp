@@ -24,6 +24,7 @@ public:
     const tWScriptProcessData* getProcessScripts() const;
     const tWScriptMissionData* getMissionScripts() const;
     void unload();
+    bool hasScriptData() const { return mState > 1 && mpScriptHeader != 0; }
     const tWScriptHeader* getScriptHeader() const { return mpScriptHeader; }
 
     /* 0x0 */ short mState;
@@ -36,6 +37,7 @@ public:
 class cWScriptCache {
 public:
     void unload(unsigned int section) { mpCache[section].unload(); }
+    bool hasScriptData(unsigned int section) const { return mpCache[section].hasScriptData(); }
     const tWScriptHeader* getScriptBase(unsigned int section) const;
     tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const
     {
