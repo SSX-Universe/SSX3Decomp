@@ -289,6 +289,12 @@ public:
     /* 0xF5A */ char UnknownF5A[0x2E];
 };
 
+// The points a grab trick earns.
+struct tBEGrabPointsDB { // size 0x8
+    /* 0x0 */ int pointsPerGrab;
+    /* 0x4 */ int pointsPerSec;
+};
+
 class cBELibrary {
 public:
     static cBEProfileLib profileLib[][10]; // [profile][character] on the PS2 (cBEProfileLib[4] in the PSP)
@@ -309,6 +315,7 @@ public:
     static tBEMissionInfoDB missionInfo[88]; // 52 in the PSP build
     static tBEPictureDB pictureDB[22];
     static tBEPathDB gamePathDB[3];
+    static tBEGrabPointsDB grabPointsDB[81];
     // The most AI riders allowed, by game path and game mode (the PSP table has eight modes; its name is unknown).
     static unsigned int maxAIRiders[][7];
     // The collectibles on each location, one column per collectible kind (just one so far). The name is unknown.
