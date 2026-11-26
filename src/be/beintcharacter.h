@@ -9,6 +9,7 @@ class cBECharacterInterface : public cBEInterface {
 public:
     virtual void submit();
     virtual void discard();
+    cBECharacterInterface() : cBEInterface(kNoInit) {}
     static cBECharacterInterface* getThis();
 
     static cBECharacterInterface* instance;
