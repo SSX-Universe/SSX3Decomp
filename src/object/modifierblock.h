@@ -24,6 +24,7 @@ struct tModifierBlock {
     void setRadius(float radius);
     float getRadius() const;
     void remTransformModifier();
+    bool findRail(tResourceID splineId);
     void remUVScrollModifier();
     void remTexFlipModifier();
     void remPhysicsModifier();
