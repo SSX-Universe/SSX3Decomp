@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ui/uianimation.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("ui/uianimation", setData__16cUIAnimationBankPc);
 #ifdef SKIP_ASM
@@ -10,6 +11,20 @@ void cUIAnimationBank::setData(char* pData)
 #endif
 
 INCLUDE_ASM("ui/uianimation", getAnimationByHashName__16cUIAnimationBankUi);
+#ifdef SKIP_ASM
+// A new cUIAnimation for the animation with this name hash, or 0 if the bank has none.
+cUIAnimation* cUIAnimationBank::getAnimationByHashName(unsigned int hashName)
+{
+    tUIAnimation* anim = reinterpret_cast<tUIAnimation*>(mpAnimationBlock + 1);
+    for (unsigned int i = 0; i < mpAnimationBlock->mNumAnims; i++) {
+        if (anim->mHashID == hashName) {
+            return new ("UIAnim", 0x100, 0) cUIAnimation(anim);
+        }
+        anim = reinterpret_cast<tUIAnimation*>(reinterpret_cast<char*>(anim) + anim->mByteSize);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uianimation", evalAtFrameFloat__C19cUIAnimationChanneli);
 

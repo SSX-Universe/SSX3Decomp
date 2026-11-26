@@ -10,6 +10,14 @@ class cUIThing;
 struct tUIAnimation {
     /* 0x0 */ unsigned short mTag;
     /* 0x2 */ unsigned short mNumFrames;
+    /* 0x4 */ unsigned int mNumChannels;
+    /* 0x8 */ unsigned int mHashID;
+    /* 0xC */ unsigned int mByteSize; // the next animation in the block starts this far on
+};
+
+// The animation file: this header, then the animations (PSP layout).
+struct tUIAnimationBlock {
+    /* 0x0 */ unsigned int mNumAnims;
 };
 
 class cUIAnimationChannel;
@@ -17,6 +25,7 @@ class cUIAnimationChannel;
 // The vtable pointer follows 0x10 bytes of members. Names from the PSP build.
 class cUIAnimation {
 public:
+    cUIAnimation(tUIAnimation* header);
     virtual ~cUIAnimation();
     void start(unsigned char mode, unsigned short FrameNum);
     void updateThing(cUIThing* pThing, unsigned char playback, unsigned short FrameNum);
@@ -38,7 +47,6 @@ public:
     /* 0x2 */ unsigned short mType;
 };
 
-struct tUIAnimationBlock;
 class cUIEngine;
 
 // The loaded UI animations. Only the members used by decompiled code are declared.
