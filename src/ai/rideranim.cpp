@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/rideranim.h"
+#include "animation/animsequencer.h"
 #include "ai/rider.h"
 
 INCLUDE_ASM("ai/rideranim", updatePosNegSlider__10cRiderAnimP14cAnimSequencerP13cAnimSequencef15tGameAnimDataIDT4f);
@@ -105,6 +106,13 @@ void cRiderAnim::onExpireBLENDTO_GEAR_CYC(cAnimSequencer* sequencer, cAnimSequen
 #endif
 
 INCLUDE_ASM("ai/rideranim", onExpireNOP__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
+#ifdef SKIP_ASM
+tAIAnimID cRiderAnim::onExpireNOP(cAnimSequencer* sequencer, cAnimSequence* sequence)
+{
+    sequencer->expire(sequence);
+    return kAID_Invalid;
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", triggerAnimSound__10cRiderAnimUs);
 
