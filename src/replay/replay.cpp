@@ -85,6 +85,15 @@ INCLUDE_ASM("replay/replay", startReplay__7cReplayP12cReplayFramebT2);
 INCLUDE_ASM("replay/replay", stopReplay__7cReplay);
 
 INCLUDE_ASM("replay/replay", endReplay__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::endReplay()
+{
+    bool active = State != kReplayInit && State != kReplayPaused;
+    if (active) {
+        EndReplay = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", updateCameraSelect__7cReplay);
 
