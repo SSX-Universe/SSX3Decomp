@@ -169,6 +169,23 @@ cInstanceMan::~cInstanceMan()
 #endif
 
 INCLUDE_ASM("object/instancenode", allocInstance__12cInstanceMan);
+#ifdef SKIP_ASM
+// Takes the first free record, gives it a resource ID from this section and its index, and flags it 0x2000.
+tInstanceRecord* cInstanceMan::allocInstance()
+{
+    tInstanceList* node = FreeInstances;
+    if (node != 0) {
+        FreeInstances = node->Next;
+    }
+
+    tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(node);
+    instance->m_RID.m_Section = InstanceSectionId;
+    int index = reinterpret_cast<tInstanceManRecord*>(instance) - Instances;
+    instance->m_RID.m_ID = instance->m_RID.m_Section | (index << 8);
+    instance->m_iFlags |= 0x2000;
+    return instance;
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", allocInstance__12cInstanceManG11tResourceID);
 
