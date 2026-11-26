@@ -5538,7 +5538,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBEPostRaceState::cBEPostRaceState(void)` | Matching | 81.67% | 24 |
+| `cBEPostRaceState::cBEPostRaceState(void)` | Matching | 83.33% | 24 |
 
 ### `be/bestatepre`
 
