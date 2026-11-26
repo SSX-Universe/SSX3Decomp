@@ -66,6 +66,12 @@ INCLUDE_ASM("object/instancenode", loseFocus__13cDeadFadeNode);
 INCLUDE_ASM("object/instancenode", render__13cDeadFadeNode);
 
 INCLUDE_ASM("object/instancenode", writeToReplayFrame__13cDeadFadeNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cDeadFadeNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cInstanceNode::writeToReplayFrame(data);
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", func_00350E90);
 
