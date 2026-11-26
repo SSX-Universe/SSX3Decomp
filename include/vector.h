@@ -82,8 +82,40 @@ inline t4Vector& operator+=(t4Vector& a, const t4Vector& b)
     return a;
 }
 
+inline t4Vector& operator-=(t4Vector& a, const t4Vector& b)
+{
+    asm("lqc2 $vf3, %1
+"
+                 "lqc2 $vf4, %2
+"
+                 "vsub.xyzw $vf5, $vf3, $vf4
+"
+                 "sqc2 $vf5, %0"
+                 : "=m"(a)
+                 : "m"(a), "m"(b));
+    return a;
+}
+
 // An axis-aligned bounding box (names from the PSP debug info). Size 0x20.
 struct tBoundBox {
+    tBoundBox() {}
+    tBoundBox(const t4Vector& point)
+    {
+        MinPoint = point;
+        MaxPoint = point;
+    }
+    // Grows the box by amount on every side.
+    void expand(float amount)
+    {
+        t4Vector delta;
+        delta.x = amount;
+        delta.y = amount;
+        delta.z = amount;
+        delta.w = 0.0f;
+        MinPoint -= delta;
+        MaxPoint += delta;
+    }
+
     /* 0x00 */ t4Vector MinPoint;
     /* 0x10 */ t4Vector MaxPoint;
 };
