@@ -15,6 +15,7 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "scripter/ssxscriptengine.h"
+#include "scripter/scriptentity.h"
 #include "visualfx/renderstateman.h"
 
 INCLUDE_ASM("scripter/ssxscriptengine", __placement_array_new);
@@ -1291,5 +1292,13 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_0027C980);
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C9B0);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXGameStateManagerFrame__FP19cScriptPlayerEntityP25tSSXFrameGameStateManager);
+#ifdef SKIP_ASM
+// Reads this frame's game states from the entity's first channel.
+void GetSSXGameStateManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameGameStateManager* frame)
+{
+    frame->numGameState = *static_cast<int*>(pEntity->GetChannel(0)->GetValue());
+    frame->pGameStateList = static_cast<tGameState*>(pEntity->GetChannel(0)->GetCustom());
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027CC28);

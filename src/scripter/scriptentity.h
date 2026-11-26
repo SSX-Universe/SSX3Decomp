@@ -32,6 +32,19 @@ struct tInSeqEntityHeader {
     /* 0x9 */ char dummyPad[3];
 };
 
+// One channel of a scripted entity's data. The virtual order is the PSP build's; the parameters of the first
+// three aren't confirmed, and only the slots up to GetCustom are declared.
+class cScriptPlayerChannel {
+public:
+    /* 0x0 */ char Unknown0[0x4];
+    // vtable pointer at 0x4
+    virtual bool Play();
+    virtual void Stop();
+    virtual bool Update();
+    virtual void* GetValue();
+    virtual void* GetCustom();
+};
+
 // Size 0x3C. Only the members used by decompiled code are declared.
 class cScriptPlayerEntity {
 public:
