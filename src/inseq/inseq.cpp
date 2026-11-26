@@ -336,6 +336,29 @@ INCLUDE_ASM("inseq/inseq", func_002743D8);
 INCLUDE_ASM("inseq/inseq", DoFrameUpdate__19cScriptPlayerEntityff);
 
 INCLUDE_ASM("inseq/inseq", __17cScriptPlayerMain);
+#ifdef SKIP_ASM
+cScriptPlayerMain::cScriptPlayerMain()
+{
+    mID = -1;
+    mpData = 0;
+    mpManager = 0;
+    mpUserData = 0;
+    mpSystemHeader = 0;
+    mpDataHeader = 0;
+    mpEntityPlayers = 0;
+    mLoopScript = false;
+    mPlayState = 0;
+    mPlaySpeed = 1.0f;
+    mCurrFrame = 0.0f;
+    mNumPaused = 0;
+    mScriptLength = -1;
+    mJumpFrame = -1;
+    mNumSteps = 0;
+    mEntityUpdateInProgress = false;
+    mDoStopInEntityUpdate = false;
+    mpPreviewCommInterface = 0;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00274578);
 
