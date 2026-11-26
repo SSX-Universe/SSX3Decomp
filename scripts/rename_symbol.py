@@ -9,7 +9,8 @@ Options:
 
 For each address:
   - an existing symbol_addrs.txt entry at that address is renamed in place;
-  - otherwise a new entry is added above the "// Spreadsheet Auto Generation" line;
+  - otherwise a new entry is added right after the function entry with the next lower address
+    (or at the end of the file when there is none);
   - every `INCLUDE_ASM("...", <old name>)` in src/ is changed to the new name. The old name is the
     entry's previous name, or func_XXXXXXXX (with or without a __Fv suffix) for unnamed functions.
 Afterwards run `python3 configure.py -c -o` so splat regenerates asm/nonmatchings under the new names.
@@ -18,7 +19,6 @@ import os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYMS = os.path.join(ROOT, "config", "symbol_addrs.txt")
-MARKER = "// Spreadsheet Auto Generation"
 
 
 def main():
@@ -59,17 +59,19 @@ def main():
             if old != new:
                 renames[old] = new
     if added and section:
-        k = lines.index(MARKER)
-        lines[k:k] = [section] + [line for _, line in added] + [""]
+        while lines and lines[-1] == "":
+            lines.pop()
+        lines += ["", section] + [line for _, line in added] + [""]
     elif added:
         # Each new entry goes right after the function entry with the next lower address, so two unrelated
         # additions (two workers each naming a callee) touch different lines and merge cleanly. Before, every
-        # addition went above MARKER, and any two in one review batch conflicted.
+        # addition went above one shared marker line, and any two in one review batch conflicted.
         funcs = sorted((a, idx) for a, v in by_addr.items() for idx, _ in v if "type:func" in lines[idx])
         inserts = []
         for addr, line in added:
             below = [(a, idx) for a, idx in funcs if a < addr]
-            inserts.append(((max(below)[1] + 1) if below else lines.index(MARKER), addr, line))
+            first = min((idx for _a, idx in funcs), default=len(lines))
+            inserts.append(((max(below)[1] + 1) if below else first, addr, line))
         for k, _addr, line in sorted(inserts, key=lambda t: (t[0], t[1]), reverse=True):
             lines.insert(k, line)
     open(SYMS, "w", encoding="utf-8", newline="").write(nl.join(lines))
