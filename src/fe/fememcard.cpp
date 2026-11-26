@@ -97,6 +97,15 @@ INCLUDE_ASM("fe/fememcard", callbackCardsChecked__10cFEMemCard);
 INCLUDE_ASM("fe/fememcard", callbackDisplayNoCards__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", callbackDisplayNoFiles__10cFEMemCard);
+#ifdef SKIP_ASM
+void cFEMemCard::callbackDisplayNoFiles()
+{
+    if (mInstance->mScreenStatus != 2 && mInstance->mState == 0) {
+        mInstance->mScreenStatus = 2;
+        mInstance->triggerDisplayState(2);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackFileChecked__10cFEMemCard);
 
