@@ -6,7 +6,10 @@
 #include "object/movenode.h"
 #include "object/instancenode.h"
 
-struct tParticleData;
+// A particle effect's parameters. Only the first PSP member is declared; the PS2 size isn't confirmed.
+struct tParticleData {
+    /* 0x0 */ int NumParticles;
+};
 
 // What a particle node is made from; the same layout as tAddParticleData.
 struct tMakeParticleData : public tAddParticleData {
