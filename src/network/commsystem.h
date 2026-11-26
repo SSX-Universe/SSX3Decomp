@@ -20,6 +20,7 @@ public:
     static void destroy();
     int getNetConnError() const { return mNetConnError; }
     bool getError(int channel) const;
+    bool isChannelConnected(int channel) const;
     float getLatency(int channel) const;
 
     /* 0x00 */ cCommChannel* mChannels[1]; // the PSP build has 4
