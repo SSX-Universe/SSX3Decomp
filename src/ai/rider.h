@@ -9,6 +9,7 @@
 #include "intersect/overlaplist.h"
 
 class cAirPredictor;
+class cRiderAnim;
 class cOverlapList;
 struct tLightRecord;
 
@@ -59,7 +60,10 @@ public:
     /* 0x2F0 */ float UberStateSec;
     /* 0x2F4 */ eUberState UberState;
     /* 0x2F8 */ float BoostPowerBar; // PSP 0xF18
-    /* 0x2FC */ char Unknown2FC[0x104];
+    /* 0x2FC */ float BoostWarp;
+    /* 0x300 */ float TimeWarp; // PSP 0xF20
+    /* 0x304 */ int mBoostMode; // eBoostMode
+    /* 0x308 */ char Unknown308[0xF8];
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
     /* 0x420 */ char Unknown420[0xB0];
     /* 0x4D0 */ float DistanceLeft; // PSP 0x10E0
@@ -68,6 +72,19 @@ public:
 
 class cRider : public cRiderState, public cBeing {
 public:
+    void updateSplit6();
+    void updateSplit7();
+    void updateSplit9();
+    void updateAnimation(float timeWarp);
+    void updateSkeleton();
+    bool isGroundNormalValid() const;
+    bool isVertZoneApplicable();
+    void renderShadow();
+    void RenderShadow();
+    bool renderLights();
+    void SetRiderLights();
+    void flushActiveLights();
+    void initBoost();
     void resetForMission();
     void setUbersAllowed(int allowed);
     int getViewIndex() const { return ViewIndex; }
@@ -92,7 +109,7 @@ public:
     /* 0x6D0 */ char Unknown6D0[0xAC]; // the cScriptObjRider base starts here (after cBeing at 0x6C0, padded)
     /* 0x77C */ cRiderHandler* RiderHandler; // PSP 0x138C
     /* 0x780 */ cAnimModel* AnimModel;
-    /* 0x784 */ char Unknown784[4];
+    /* 0x784 */ cRiderAnim* RiderAnim; // PSP 0x1394
     /* 0x788 */ cAirPredictor* AirPredictor;
     /* 0x78C */ cFocusBox* FocusBox; // PSP 0x139C
     /* 0x790 */ cRiderMetrix* RiderMetrix; // PSP 0x13A0
@@ -105,7 +122,14 @@ public:
     /* 0x880 */ int LoadingState; // eLoadState in the PSP build (0x1424); 7 = loaded
     /* 0x884 */ char Unknown884[0x18];
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
-    /* 0x8A0 */ char Unknown8A0[0x28C];
+    /* 0x8A0 */ char Unknown8A0[0x224];
+    /* 0xAC4 */ bool mPlayingNIS; // PSP 0x15F0
+    /* 0xAC8 */ char UnknownAC8[0x50];
+    /* 0xB18 */ bool mIsRiderOnScreen; // PSP 0x1634
+    /* 0xB1C */ bool mUpdateMinAnimOnly;
+    /* 0xB20 */ int mWipeoutRecoveryMode;
+    /* 0xB24 */ float mInitialBoostPower;
+    /* 0xB28 */ int mAllowedBoostPowerSources;
     /* 0xB2C */ int UbersAllowed; // PSP 0x1644
 };
 

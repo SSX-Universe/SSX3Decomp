@@ -1,4 +1,7 @@
 #include "common.h"
+#include "realmem.h"
+#include "animation/animmodel.h"
+#include "ai/rideranim.h"
 #include "bx/memman.h"
 #include "ai/ridermetrix.h"
 #include "visualfx/worldlightman.h"
@@ -150,6 +153,13 @@ INCLUDE_ASM("ai/rider", updateOrientationImplicit__6cRider);
 INCLUDE_ASM("ai/rider", updateBoundBox__6cRiderP8t4Vector);
 
 INCLUDE_ASM("ai/rider", updateAnimation__6cRiderf);
+#ifdef SKIP_ASM
+void cRider::updateAnimation(float timeWarp)
+{
+    RiderAnim->updateAnimation(timeWarp, mUpdateMinAnimOnly);
+    RiderAnim->expireAnimation();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateSkeleton__6cRider);
 
@@ -222,6 +232,17 @@ INCLUDE_ASM("ai/rider", updateBoost__6cRider);
 INCLUDE_ASM("ai/rider", func_00120378);
 
 INCLUDE_ASM("ai/rider", initBoost__6cRider);
+#ifdef SKIP_ASM
+void cRider::initBoost()
+{
+    BoostPowerBar = mInitialBoostPower;
+    if (mBoostMode == 3) { // kBOOST_Off
+        BoostPowerBar = 0.0f;
+    } else if (mBoostMode == 0) { // kBOOST_Unlimited
+        BoostPowerBar = 1.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateLegIK__6cRider);
 
@@ -267,12 +288,34 @@ void cRider::updateSplit5()
 #endif
 
 INCLUDE_ASM("ai/rider", updateSplit6__6cRider);
+#ifdef SKIP_ASM
+void cRider::updateSplit6()
+{
+    if (!mPlayingNIS) {
+        updateAnimation(TimeWarp);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateSplit7__6cRider);
+#ifdef SKIP_ASM
+void cRider::updateSplit7()
+{
+    if (!mPlayingNIS) {
+        updateSkeleton();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateSplit8__6cRider);
 
 INCLUDE_ASM("ai/rider", updateSplit9__6cRider);
+#ifdef SKIP_ASM
+void cRider::updateSplit9()
+{
+    AnimModel->buildSkelMatrices();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateSplit10__6cRider);
 
@@ -303,14 +346,40 @@ INCLUDE_ASM("ai/rider", renderClip__6cRider);
 INCLUDE_ASM("ai/rider", renderBody__6cRider);
 
 INCLUDE_ASM("ai/rider", renderLights__6cRider);
+#ifdef SKIP_ASM
+// 74.58% (same behaviour): see docs/problematic_functions.md.
+bool cRider::renderLights()
+{
+    bool onScreen = mIsRiderOnScreen;
+    if (onScreen) {
+        SetRiderLights();
+        onScreen = true;
+    }
+    return onScreen;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", renderShadow__6cRider);
+#ifdef SKIP_ASM
+void cRider::renderShadow()
+{
+    if (mIsRiderOnScreen) {
+        RenderShadow();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_00122618);
 
 INCLUDE_ASM("ai/rider", func_00122638);
 
 INCLUDE_ASM("ai/rider", flushActiveLights__6cRider);
+#ifdef SKIP_ASM
+void cRider::flushActiveLights()
+{
+    MEM_fill(ActiveLights, 0, sizeof(ActiveLights));
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_00122680);
 
@@ -323,6 +392,12 @@ INCLUDE_ASM("ai/rider", func_00122C88);
 INCLUDE_ASM("ai/rider", isInVertZone__6cRider);
 
 INCLUDE_ASM("ai/rider", isVertZoneApplicable__6cRider);
+#ifdef SKIP_ASM
+bool cRider::isVertZoneApplicable()
+{
+    return isGroundNormalValid();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateDangerLevel__6cRider);
 

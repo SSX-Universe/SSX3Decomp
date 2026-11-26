@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,180 | 14.44% |
-| Partial | 45 | 0.30% |
-| Not started | 12,867 | 85.26% |
+| Matching | 2,188 | 14.50% |
+| Partial | 46 | 0.30% |
+| Not started | 12,858 | 85.20% |
 | **Total** | **15,092** | |
 
-Code matched: 147,592 of 3,321,884 bytes (4.44%).
+Code matched: 147,928 of 3,321,884 bytes (4.45%).
 
 ## Per-file summary
 
@@ -33,13 +33,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 41 | 3 | 1 | 45 |
+| `ai/rider` | 27 | 1 | 86 | 114 |
 | `be/beintmission` | 25 | 0 | 27 | 52 |
 | `be/beintplayer` | 22 | 2 | 32 | 56 |
 | `main/gamerender` | 24 | 0 | 70 | 94 |
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
 | `inseq/inseq` | 20 | 0 | 91 | 111 |
-| `ai/rider` | 19 | 0 | 95 | 114 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `fe/fememcard` | 17 | 1 | 48 | 66 |
 | `replay/replay` | 17 | 1 | 37 | 55 |
@@ -5201,29 +5201,38 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-19 matching, 0 partial, 95 not started (114 total)
+27 matching, 1 partial, 86 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRiderMetrix::evMissionStart` | Matching | 100.00% | 48 |
 | `cRiderMetrix::evMissionSuccess(int, int)` | Matching | 100.00% | 88 |
 | `cRider::isLoaded` | Matching | 100.00% | 32 |
+| `cRider::initBoost` | Matching | 100.00% | 56 |
+| `cRider::updateSplit6` | Matching | 100.00% | 40 |
+| `cRider::updateSplit7` | Matching | 100.00% | 40 |
+| `cRider::renderShadow` | Matching | 100.00% | 40 |
 | `cRider::setUbersAllowed(int)` | Matching | 100.00% | 24 |
 | `func_00125AD0()` | Matching | 100.00% | 8 |
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
 | `cRiderMetrix::losePoints` | Matching | 98.61% | 288 |
 | `cRider::addFocusBox` | Matching | 94.95% | 88 |
 | `cRider::updateActiveLights` | Matching | 94.95% | 80 |
+| `cRider::updateAnimation(float)` | Matching | 92.86% | 56 |
 | `cRider::updateOverlapList` | Matching | 92.86% | 56 |
 | `cRider::getHipPosition(void) const` | Matching | 90.00% | 40 |
+| `cRider::flushActiveLights` | Matching | 90.00% | 40 |
 | `cRider::setMotionState(eMotionState)` | Matching | 87.50% | 32 |
 | `cRider::setControlState(eControlState)` | Matching | 87.50% | 32 |
 | `cRider::getControlStateName(void) const` | Matching | 87.50% | 32 |
 | `cRider::updateFocus` | Matching | 87.50% | 32 |
 | `cRider::updateSplit5` | Matching | 87.50% | 32 |
+| `cRider::updateSplit9` | Matching | 87.50% | 32 |
+| `cRider::isVertZoneApplicable` | Matching | 87.50% | 32 |
 | `cRiderMetrix::evDangerLevelChange(int)` | Matching | 75.00% | 16 |
 | `cRider::getMotionState(void) const` | Matching | 75.00% | 16 |
 | `cRider::getControlState(void) const` | Matching | 75.00% | 16 |
+| `cRider::renderLights` | Partial | 74.58% | 48 |
 
 ### `ai/rideranim`
 

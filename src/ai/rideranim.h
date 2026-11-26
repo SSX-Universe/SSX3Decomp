@@ -64,6 +64,8 @@ public:
 // Only the members decompiled so far are declared.
 class cRiderAnimBase {
 public:
+    void updateAnimation(float timeWarp, bool minimalOnly);
+    void expireAnimation();
     static void initAIAnimEventMap();
     cAnimSequence* getCurrentAnimSequence(tAIAnimSequencerID sequencer);
     void playInto(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
