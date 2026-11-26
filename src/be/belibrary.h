@@ -241,6 +241,7 @@ public:
 class cBELibrary {
 public:
     static cBEProfileLib profileLib[][10]; // [profile][character] on the PS2 (cBEProfileLib[4] in the PSP)
+    void newProfile(char profile);
     static int getCharacterID(int rider);
     static int getCheatCharacterID(int rider);
     static int getProfileIndex(int rider);
