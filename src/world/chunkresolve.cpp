@@ -1,5 +1,6 @@
 #include "common.h"
 #include "world/chunkresolve.h"
+#include "world/worldcache.h"
 #include "bx/memman.h"
 
 INCLUDE_ASM("world/chunkresolve", __13cChunkResolve);
@@ -74,6 +75,16 @@ bool cChunkResolve::resolveChannel(tChannelRecord* channel, void* base)
 #endif
 
 INCLUDE_ASM("world/chunkresolve", resolveInstance__13cChunkResolveP15tInstanceRecord);
+#ifdef SKIP_ASM
+// Swaps the instance's model ID for the loaded model and takes its material block.
+bool cChunkResolve::resolveInstance(tInstanceRecord* instance)
+{
+    instance->m_pModel = mp_World->getModelResource(instance->m_ModelID);
+    instance->m_MaterialBlock = instance->m_pModel->m_MaterialBlock;
+    instance->m_pInstanceAudio = 0;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", resolveSpline__13cChunkResolveP13tSplineRecord);
 

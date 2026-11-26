@@ -2,6 +2,8 @@
 #define WORLD_WORLDCACHE_H
 
 #include "common.h"
+#include "object/instancenode.h"
+#include "world/world.h"
 #include "world/worldview.h"
 #include "world/streamman.h"
 
@@ -48,13 +50,39 @@ public:
     /* 0x3C */ cSectionBlockAllocator* m_pSectionAllocator[64];
 };
 
+// The kinds of streamed data (PSP names); only the ones used by decompiled code are declared.
+enum eBxStreamDataType {
+    kBxStreamData_Model = 2,
+    kBxStreamData_Num = 28,
+};
+
+// One cached resource: a reference count and the resource's address divided by 4 (0 if not loaded).
+struct tWorldCacheDataTag {
+    /* 0x0 */ unsigned int m_bfuiRefCnt : 8;
+    /* 0x1 */ unsigned int m_bfuiMemLoc : 24;
+};
+
+// The tags of one kind of data.
+struct tWorldCacheDataTable {
+    /* 0x0 */ tWorldCacheDataTag* m_pDataTag;
+    /* 0x4 */ unsigned int m_uiNumTag;
+};
+
 // The table of cached world data. Only the members used by decompiled code are declared.
 class cWorldCacheTable {
 public:
     ~cWorldCacheTable();
 
+    static void* TAG24toADD32(int tag) { return reinterpret_cast<void*>(tag << 2); }
+    void* get(eBxStreamDataType type, unsigned int index)
+    {
+        int tag = m_pCacheTable[type].m_pDataTag[index].m_bfuiMemLoc;
+        return tag ? TAG24toADD32(tag) : 0;
+    }
+
     /* 0x00 */ char* m_pCacheTableMem;
-    /* 0x04 */ char Unknown04[0xE4];
+    /* 0x04 */ tWorldCacheDataTable m_pCacheTable[kBxStreamData_Num];
+    /* 0xE4 */ short* m_piTable;
 };
 
 // One page entry: a stream data type and the resource that follows it. Size 4.
@@ -84,6 +112,14 @@ public:
 
 class cWorldCache {
 public:
+    tModelRecord* getModel(tResourceID id) const
+    {
+        cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
+        if (table == 0) {
+            return 0;
+        }
+        return static_cast<tModelRecord*>(table->get(kBxStreamData_Model, id.m_Index));
+    }
     void activateSectionPatches(unsigned int section);
     void touchPage(unsigned int page, float priority);
 
@@ -133,5 +169,10 @@ public:
     /* 0x3F0 */ tWorldCacheHullPage m_HullPages[256];
     /* 0x1BF0 */ int m_iTouchStaleAge; // in ticks
 };
+
+inline tModelRecord* cWorld::getModelResource(tResourceID id)
+{
+    return m_pWorldCache->getModel(id);
+}
 
 #endif /* WORLD_WORLDCACHE_H */
