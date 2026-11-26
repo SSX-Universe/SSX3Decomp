@@ -2669,6 +2669,7 @@ sprintf__FPUsPCce = 0x002C27C0; //type:func
 init__14cSurfPropCache = 0x002C2F18; //type:func
 purge__14cSurfPropCache = 0x002C3FA0; //type:func
 func_002C5520__Fv = 0x002C5520; //type:func
+_$_11cLocaleFile = 0x002C6D70; //type:func
 InitLocale__11cLocaleFilePCc = 0x002C6E98; //type:func
 cConsoleConfig_setTimeString = 0x002C6F78; //type:func
 construct__14cConsoleConfig = 0x002C7440; //type:func
