@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/replayframe.h"
 #include "object/objnode.h"
 
 INCLUDE_ASM("object/objnode", __8cObjNodei);
@@ -20,6 +21,13 @@ INCLUDE_ASM("object/objnode", cSortObjNode_cSortObjNode);
 INCLUDE_ASM("object/objnode", func_00354920);
 
 INCLUDE_ASM("object/objnode", writeToReplayFrame__12cTypeObjNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// Saves the type and root-transform flags.
+void cTypeObjNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    data->write(&ObjNodeType, 4);
+}
+#endif
 
 INCLUDE_ASM("object/objnode", writeToReplayFrame__12cSortObjNodeP14cBxReplayFrame);
 

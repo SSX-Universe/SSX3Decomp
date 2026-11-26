@@ -46,6 +46,7 @@ public:
 class cTypeObjNode : public cObjNode {
 public:
     virtual bool shouldRebound();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     void setRootTransformDirty() { Flags |= 1; }
 
