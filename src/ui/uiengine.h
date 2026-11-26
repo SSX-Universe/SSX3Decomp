@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ui/uistatestack.h"
+#include "ui/uianimation.h"
 
 class cUIEngine;
 class cUIState;
@@ -71,12 +72,18 @@ public:
     /* 0x1C */ unsigned int mHashID;
 };
 
+struct tUITextureTableHeader;
+class cUIInput;
+class cUISoundInterface;
+
 // The UI's textures. Same layout as the PSP build. Only the members used by decompiled code are declared.
 class cUITextureBank {
 public:
     cTextureElement* getElementByHashname(unsigned int hash);
 
-    /* 0x00 */ char Unknown00[0xC];
+    /* 0x00 */ tUITextureTableHeader* mpTextureTableHeader;
+    /* 0x04 */ int* mpTexturesIDs;
+    /* 0x08 */ int mNumTextureIDs;
     /* 0x0C */ cTextureElement* mpElements;
     /* 0x10 */ int mNumElements;
     /* 0x14 */ cUIEngine* mpEngine;
@@ -98,15 +105,18 @@ public:
 // The UI engine. Size 0x70. Only the members used by decompiled code are declared.
 class cUIEngine {
 public:
+    cUIEngine();
     cUIFontInterface* getFontInterface() { return mpFontInterface; }
     cUIScreen* addScreenByHashName(cUIState* state, unsigned int hashName, cUIScreen* screen);
 
     /* 0x00 */ cUICustomInterface* mpCustomInterface;
-    /* 0x04 */ char Unknown04[0x4];
+    /* 0x04 */ char* mpData;
     /* 0x08 */ cUIFontInterface* mpFontInterface;
-    /* 0x0C */ char Unknown0C[0xC];
+    /* 0x0C */ cUIInput* mpInput;
+    /* 0x10 */ cUILocaleInterface* mpLocaleInterface;
+    /* 0x14 */ cUISoundInterface* mpSound;
     /* 0x18 */ cUIStateStack mStateStack;
-    /* 0x50 */ char Unknown50[0x8]; // cUIAnimationBank mAnimBank
+    /* 0x50 */ cUIAnimationBank mAnimBank;
     /* 0x58 */ cUITextureBank mTextureBank;
 };
 
