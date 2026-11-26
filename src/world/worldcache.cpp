@@ -13,8 +13,14 @@ INCLUDE_ASM("world/worldcache", func_003A7790);
 INCLUDE_ASM("world/worldcache", func_003A77B0);
 
 INCLUDE_ASM("world/worldcache", _$_22cSectionBlockAllocator);
+#ifdef SKIP_ASM
+cSectionBlockAllocator::~cSectionBlockAllocator()
+{
+    releaseBlocks();
+}
+#endif
 
-INCLUDE_ASM("world/worldcache", func_003A7818);
+INCLUDE_ASM("world/worldcache", releaseBlocks__22cSectionBlockAllocator);
 
 INCLUDE_ASM("world/worldcache", func_003A7878);
 

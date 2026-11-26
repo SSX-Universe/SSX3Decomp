@@ -13,6 +13,7 @@ class cChunkResolve;
 class cSectionBlockAllocator {
 public:
     ~cSectionBlockAllocator();
+    void releaseBlocks();
 };
 
 // The world's memory blocks. Only the destructor is needed so far.
