@@ -6,6 +6,8 @@
 #include "scripter/scriptobj.h"
 #include "scripter/scriptentity.h"
 
+class cScriptObjCamera;
+
 // Drives a view's script cameras. Only the members used by decompiled code are declared (PS2 offsets).
 class cScriptObjCameraManager : public cScriptObject, public cScriptEntity {
 public:
@@ -17,9 +19,11 @@ public:
     void SetViewIndex(int viewIndex);
     void SetupCameraObject(int trackIndex, int subType);
     void ResetScriptManagementVars();
+    cScriptObjCamera* GetCameraObjectByTrack(int trackIndex);
 
     /* 0x01C */ cScriptEntityCamera mEntityCameras[9];
-    /* 0x0D0 */ char UnknownD0[0xC];
+    /* 0x0D0 */ cScriptObjCamera* mpCameraObjects[2];
+    /* 0x0D8 */ char UnknownD8[0x4]; // mpTransitionObject
     /* 0x0DC */ int mAttachedCameraObject[2];
     /* 0x0E4 */ int mMainCameraIndex;
     /* 0x0E8 */ bool mInTransition;
