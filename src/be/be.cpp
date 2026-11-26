@@ -24,7 +24,7 @@ void cBE::newProfile(char profile)
     if (library != 0) {
         library->newProfile(profile);
     }
-    copyProfileCharBlocks(profile);
+    func_0014FC40(profile);
 }
 #endif
 

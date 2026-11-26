@@ -38,7 +38,7 @@ class cBEInterface;
 class cBELibrary;
 
 // Copies a 0x1FE-byte block of each of a profile's ten characters out of the profile library (0x14FC40).
-void copyProfileCharBlocks(int profile);
+void func_0014FC40(int profile); // copies each character's 0x1FE-byte block; see docs/unnamed_symbols.md
 
 // One state of the back end's game flow. Only getInterface is declared of its virtual functions.
 class cBEState {

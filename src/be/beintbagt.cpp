@@ -6,7 +6,7 @@ INCLUDE_ASM("be/beintbagt", func_0014F960);
 
 INCLUDE_ASM("be/beintbagt", func_0014FAD0);
 
-INCLUDE_ASM("be/beintbagt", copyProfileCharBlocks__Fi);
+INCLUDE_ASM("be/beintbagt", func_0014FC40__Fi);
 
 INCLUDE_ASM("be/beintbagt", func_0014FD80);
 
