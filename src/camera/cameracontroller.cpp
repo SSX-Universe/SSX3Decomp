@@ -56,6 +56,14 @@ INCLUDE_ASM("camera/cameracontroller", func_0015CFD0);
 INCLUDE_ASM("camera/cameracontroller", update__23cManualCameraController);
 
 INCLUDE_ASM("camera/cameracontroller", shouldDoExtraGroundTest__22cChaseCameraController);
+#ifdef SKIP_ASM
+bool cChaseCameraController::shouldDoExtraGroundTest()
+{
+    return CamSwitchRecord.IsInReplay
+        && CamSwitchRecord.LatestReplayType != CAMERA_ALGORITHM_WEBCAM
+        && CamSwitchRecord.LatestReplayType != CAMERA_ALGORITHM_CHASE_DEFAULT_2;
+}
+#endif
 
 INCLUDE_ASM("camera/cameracontroller", createChaseAlgorithmCut__22cChaseCameraController12eCamAlgoTypeP9cCTAction);
 #ifdef SKIP_ASM
