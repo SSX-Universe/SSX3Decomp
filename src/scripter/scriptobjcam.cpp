@@ -1,5 +1,9 @@
 #include "common.h"
 #include "scripter/scriptobjcam.h"
+#include "camera/cameracontroller.h"
+#include "camera/camera.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
 #include "scripter/scriptobjcammgr.h"
 #include "scripter/scriptentity.h"
 #include "scripter/scriptdbobject.h"
@@ -52,6 +56,22 @@ void cScriptObjCamera::ResumeObjScript()
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcam", OnStartObjectUse__16cScriptObjCamerai);
+#ifdef SKIP_ASM
+// In game, gives the camera to its view's script camera controller and switches to it if it is running.
+void cScriptObjCamera::OnStartObjectUse(int playerId)
+{
+    cScriptObject::OnStartObjectUse(playerId);
+    if (SSXApp->Game != 0) {
+        mWeight = 1.0f;
+        CalculateBaseTransform(mpCameraEntity);
+        cCamera* camera = SSXApp->Game->getGameView(mViewIndex);
+        camera->ScriptController->addCamera(this);
+        if (camera->ScriptController->IsControllerActive()) {
+            camera->setCurrentController(CAMERA_CONTROLLER_SCRIPT);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcam", OnEndObjectUse__16cScriptObjCamerai);
 

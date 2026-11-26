@@ -72,7 +72,9 @@ class cScriptCameraController : public cCameraController {
 public:
     cScriptCameraController(int viewIndex, cCamera* camera);
     void addAlgorithm(cCameraAlgorithm* algorithm, bool replace);
+    void addCamera(cScriptObjCamera* scriptCamera);
     void removeCamera(cScriptObjCamera* scriptCamera);
+    bool IsControllerActive() const { return IsActive; }
 
     /* 0x18 */ bool IsActive;
 };
