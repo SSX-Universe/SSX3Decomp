@@ -37,17 +37,20 @@ public:
     void fadeOutAndExpire(float time);
     void addEndTrigger(int trigger);
     void removeEndTrigger(int trigger);
+    float getNetWeight(int index);
     void setSubAnimWeight(int index, float weight);
     void setSubAnimTime(int index, float time);
     void setSubAnimType(int index, eSequenceType type);
 
     /* 0x00 */ int SequenceID;
     /* 0x04 */ tSubAnim SubAnims[3];
-    /* 0x58 */ char Unknown58[0x40];  // OrientationOffset, IsFlipped, Priority, Mask
+    /* 0x58 */ char Unknown58[0x3C];  // OrientationOffset, IsFlipped, Priority, Mask, TimeScale
+    /* 0x94 */ float CurrentWeight;
     /* 0x98 */ float TargetWeight;
     /* 0x9C */ float WeightTimer;
     /* 0xA0 */ bool IsFadeOutExpire;
-    /* 0xA4 */ char UnknownA4[0x8];  // padding to align to 0xAC
+    /* 0xA4 */ float EndFadeTime;   // fade-out length at the end of a sub-animation
+    /* 0xA8 */ float StartFadeTime; // fade-in length at its start
     /* 0xAC */ tTrigger* Triggers;
     /* 0xB0 */ char UnknownB0[0x14];
     /* 0xC4 */ bool CheckTriggersAtCurrentFrame;
