@@ -1,4 +1,5 @@
 #include "common.h"
+#include "camera/trigger/cameratriggervolumes.h"
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_camspline);
 
@@ -117,6 +118,11 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176458);
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176460);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", __9cCTVolume);
+#ifdef SKIP_ASM
+cCTVolume::cCTVolume()
+{
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", __16cCTVolumeEllipse);
 

@@ -1,1 +1,49 @@
-//Known file in project
+#ifndef CAMERA_TRIGGER_CAMERATRIGGERVOLUMES_H
+#define CAMERA_TRIGGER_CAMERATRIGGERVOLUMES_H
+
+#include "common.h"
+#include "vector.h"
+
+struct tBoundBox;
+
+// A camera trigger object's placement. Names from the PSP build. Size 0x28.
+class cCTObject {
+public:
+    cCTObject()
+    {
+        Pos = t3Vector::Zero;
+        Heading = 0.0f;
+        Pitch = 0.0f;
+        Roll = 0.0f;
+        t3Vector one;
+        one.x = 1.0f;
+        one.y = 1.0f;
+        one.z = 1.0f;
+        Scale = one;
+    }
+
+    virtual t3Vector& pos();
+    virtual float& heading();
+    virtual float& pitch();
+    virtual float& roll();
+    virtual t3Vector& scale();
+
+    /* 0x00 */ t3Vector Pos;
+    /* 0x0C */ float Heading;
+    /* 0x10 */ float Pitch;
+    /* 0x14 */ float Roll;
+    /* 0x18 */ t3Vector Scale;
+    // vtable pointer at 0x24
+};
+
+// A trigger volume. The retail vtable (0x0045C3A0) leaves slots 6 and 7 empty; their signatures aren't
+// confirmed.
+class cCTVolume : public cCTObject {
+public:
+    cCTVolume();
+    virtual void boundBox(tBoundBox& box) = 0;
+    virtual bool containsPoint(const t4Vector& point) = 0;
+    virtual t4Vector getBoundaryPointClosestTo(const t4Vector& point, const float distance);
+};
+
+#endif /* CAMERA_TRIGGER_CAMERATRIGGERVOLUMES_H */
