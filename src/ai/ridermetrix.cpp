@@ -13,6 +13,9 @@
 #include "main/gamemodeman.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "replay/replay.h"
+#include "main/game.h"
+#include "be/beintreward.h"
 
 #ifdef SKIP_ASM
 // gDoCashAward and gPointsToCash in the PSP build; inlined on PS2. In game mode 4 on path 0, points pay cash.
@@ -1043,6 +1046,43 @@ INCLUDE_RODATA("ai/ridermetrix", D_00457850);
 INCLUDE_RODATA("ai/ridermetrix", D_00457860);
 
 INCLUDE_ASM("ai/ridermetrix", evAddCash__12cRiderMetrix22eRiderMetrixCashSourcei);
+#ifdef SKIP_ASM
+void func_001E3760(int aiIndex, int cash); // see docs/unnamed_symbols.md
+
+float cRiderMetrix::evAddCash(eRiderMetrixCashSource source, int amount)
+{
+    if (amount == 0)
+    {
+        return 0.0f;
+    }
+    if (SSXApp->getGame()->getReplay()->isPlayback())
+    {
+        return 0.0f;
+    }
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    func_001E3760(Rider->getAIIndex(), amount);
+    reward->func_001597B0(Rider->getAIIndex(), amount);
+    addHUDfx(kHFX_CashOrPointsAdded, amount, 0.7f, 0);
+    switch (source)
+    {
+        case kCashSource_Collectible:
+            addHUDfx(kHFX_EarnCollectible, amount, 1.5f, amount);
+            break;
+        case kCashSource_Points:
+            addHUDfx(kHFX_EarnBonusCash, amount, 2.5f, 0);
+            break;
+        case kCashSource_TrickPoints:
+            addHUDfx(kHFX_EarnTrickPointCash, amount, 2.5f, 0);
+            break;
+        case kCashSource_Combo:
+            addHUDfx(kHFX_EarnComboCash, amount, 2.5f, NumCombos);
+            break;
+        case kCashSource_Mission:
+            break;
+    }
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evAutoResetSurface__12cRiderMetrix);
 #ifdef SKIP_ASM

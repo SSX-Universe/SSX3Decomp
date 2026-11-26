@@ -21,6 +21,8 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 | 39 | `func_00320D50` | 0x00320D50 | input/inputmap | Loads a map file by name (FILE_loadsize), passes the data to cInputMap::loadMapFile(const char*, int) at 0x00320DB0, then frees it. PS2-only: the PSP build has no counterpart, so the naming commit's loadMapFile name belonged to 0x00320DB0. |
 | 40 | `func_002A62F0`, `func_002A6430`, `func_002A72D8` | 0x002A62F0 | sound/crowdsys | Crowd sound system methods (PS2-only: the PSP build has no crowd class). 0x002A6430 loops over the 15 crowd entries (0xC each) at this+0x20 and calls 0x002A62F0(this, index, fade) for each active one, so it's a stop-all with a fade time and 0x002A62F0 stops one crowd. They were named BANKMONITOR_StopBank/Fade/BANKMONITOR_StopHandle, which don't fit (tasks 2021, 2035). |
 - `0x002A3CE8` `cSSXAudio::func_002A3CE8(cRider*, int)` (sound/ssxSpeech): called by `cRiderMetrix::evCheckpoint` with 1 for a local human rider after the checkpoint HUD effect (checkpoint speech or sound; the PSP calls a cSSXAudio virtual with 0x8A instead).
+- `0x001E3760` `func_001E3760(int, int)` (fe unit): takes the rider's AI index and the cash earned; called by `cRiderMetrix::evAddCash` before the cash is added. Probably the earnings-goal notice (docs/notes/functions/fe.md).
+- `0x001597B0` `cBERewardInterface::func_001597B0(int, int)`: takes the AI index and cash; called by `cRiderMetrix::evAddCash` where the PSP calls `awardUserCash`.
 
 ## Data
 
