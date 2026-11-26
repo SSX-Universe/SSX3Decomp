@@ -32,6 +32,7 @@ class cComputer;
 
 class cAI {
 public:
+    bool isReadyToPurgeComputerActors();
     bool isAILoadedAndReady();
     bool isReadyToPurgeComputerRiders();
     virtual ~cAI();
@@ -77,8 +78,8 @@ public:
     // Players[4], Computers[3], Actors[3], MissionRiders[1]); how they divide up is unconfirmed.
     /* 0x28 */ cRider* Riders[4];
     /* 0x38 */ cPlayer* Players[4]; // PSP 0x34
-    /* 0x48 */ cComputer* Computers[3];
-    /* 0x54 */ char Unknown54[0x1C]; // the rest of Computers and Actors
+    /* 0x48 */ cComputer* Computers[5]; // 3 in the PSP build
+    /* 0x5C */ cComputer* Actors[5];
     /* 0x70 */ cMissionRider* MissionRiders[1];
     /* 0x74 */ int RaceRankType;
     /* 0x78 */ int NumberOfRidersAllocated;

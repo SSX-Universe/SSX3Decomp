@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,318 | 15.36% |
+| Matching | 2,319 | 15.37% |
 | Partial | 46 | 0.30% |
-| Not started | 12,728 | 84.34% |
+| Not started | 12,727 | 84.33% |
 | **Total** | **15,092** | |
 
-Code matched: 160,368 of 3,321,884 bytes (4.83%).
+Code matched: 160,488 of 3,321,884 bytes (4.83%).
 
 ## Per-file summary
 
@@ -42,10 +42,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inseq/inseq` | 22 | 0 | 89 | 111 |
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
+| `ai/ai` | 19 | 0 | 41 | 60 |
 | `object/objnode` | 19 | 0 | 10 | 29 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `world/worldcache` | 19 | 0 | 21 | 40 |
-| `ai/ai` | 18 | 0 | 42 | 60 |
 | `fe/fememcard` | 17 | 1 | 48 | 66 |
 | `be/beintnewrace` | 17 | 0 | 13 | 30 |
 | `be/beintstat` | 17 | 0 | 22 | 39 |
@@ -5079,7 +5079,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-18 matching, 0 partial, 42 not started (60 total)
+19 matching, 0 partial, 41 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5092,6 +5092,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::~cAI(void)` | Matching | 99.58% | 96 |
 | `cAI::resetRidersStatTotals` | Matching | 96.88% | 128 |
 | `cAI::isReadyToPurgeComputerRiders` | Matching | 96.67% | 120 |
+| `cAI::isReadyToPurgeComputerActors` | Matching | 96.67% | 120 |
 | `cAI::loadRiders` | Matching | 96.43% | 112 |
 | `cAI::updateOverlapList` | Matching | 96.15% | 104 |
 | `cAI::restart(tAIState)` | Matching | 95.83% | 96 |

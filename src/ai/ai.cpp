@@ -199,6 +199,18 @@ bool cAI::isReadyToPurgeComputerRiders()
 INCLUDE_ASM("ai/ai", prepareToPurgeComputerActors__3cAI);
 
 INCLUDE_ASM("ai/ai", isReadyToPurgeComputerActors__3cAI);
+#ifdef SKIP_ASM
+bool cAI::isReadyToPurgeComputerActors()
+{
+    bool ready = true;
+    for (int i = 0; i < NumberOfActorsAllocated; i++) {
+        if (!Actors[i]->Rider->isSafeToDelete()) {
+            ready = false;
+        }
+    }
+    return ready;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_0012AD70);
 
