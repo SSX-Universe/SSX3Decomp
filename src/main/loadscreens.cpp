@@ -39,6 +39,11 @@ INCLUDE_ASM("main/loadscreens", render__15cPreStartScreen);
 INCLUDE_ASM("main/loadscreens", func_00232510);
 
 INCLUDE_ASM("main/loadscreens", _$_15cInitLoadScreen);
+#ifdef SKIP_ASM
+cInitLoadScreen::~cInitLoadScreen()
+{
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", load__15cInitLoadScreen);
 #ifdef SKIP_ASM
