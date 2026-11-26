@@ -4,15 +4,82 @@
 #include "common.h"
 
 struct VIDEO_DRIVER;
+class cGraphicsMan;
+
+// The graphics manager's draw layers (PSP values; only passed through here).
+enum eGMDrawLayer {
+    GM_DRAWLAYER_BACKGROUND = 0,
+    GM_DRAWLAYER_SHADOW = 1,
+    GM_DRAWLAYER_TRACK = 2,
+    GM_DRAWLAYER_TRACK_BASE_SETUP = 3,
+    GM_DRAWLAYER_TRACK_BASE_PATCHES = 4,
+    GM_DRAWLAYER_TRACK_HIDETAIL_PATCHES = 5,
+    GM_DRAWLAYER_TRACK_LODETAIL_PATCHES = 6,
+    GM_DRAWLAYER_TRACK_MODELS = 7,
+    GM_DRAWLAYER_TRAIL = 8,
+    GM_DRAWLAYER_GAME = 9,
+    GM_DRAWLAYER_VISIBILITY = 10,
+    GM_DRAWLAYER_POSTGAME = 11,
+    GM_DRAWLAYER_FX = 12,
+    GM_DRAWLAYER_SCREENFX = 13,
+    GM_DRAWLAYER_SCREENTINT = 14,
+    GM_DRAWLAYER_OVERLAY0 = 15,
+    GM_DRAWLAYER_OVERLAY1 = 16,
+    GM_DRAWLAYER_OVERLAY2 = 17,
+    GM_DRAWLAYER_OVERLAY3 = 18,
+    GM_DRAWLAYER_OVERLAY4 = 19,
+    GM_DRAWLAYER_OVERLAY5 = 20,
+    GM_DRAWLAYER_OVERLAY6 = 21,
+    GM_DRAWLAYER_OVERLAY7 = 22,
+    GM_DRAWLAYER_OVERLAY8 = 23,
+    GM_DRAWLAYER_OVERLAY9 = 24,
+    GM_DRAWLAYER_OVERLAY10 = 25,
+    GM_DRAWLAYER_OVERLAY11 = 26,
+    GM_DRAWLAYER_OVERLAY12 = 27,
+    GM_DRAWLAYER_OVERLAY13 = 28,
+    GM_DRAWLAYER_OVERLAY14 = 29,
+    GM_DRAWLAYER_OVERLAY15 = 30,
+    GM_DRAWLAYER_OVERLAY16 = 31,
+    GM_DRAWLAYER_OVERLAY17 = 32,
+    GM_DRAWLAYER_OVERLAY18 = 33,
+    GM_DRAWLAYER_OVERLAY19 = 34,
+    GM_DRAWLAYER_OVERLAY20 = 35,
+    GM_DRAWLAYER_OVERLAY21 = 36,
+    GM_DRAWLAYER_OVERLAY22 = 37,
+    GM_DRAWLAYER_MAX = 38,
+};
 
 // EA's movie library. The PS2 build keeps the PspAvPlayer name the PSP build uses.
 namespace RCMP {
+struct DECODER;
+struct FRAME;
+
 class PspAvPlayer {
 public:
+    FRAME* GetFirstFrame(unsigned int flags, int timeout);
+    DECODER* GetDecoder() const { return mDecoder; }
     int Pause();
     int UnPause();
+
+    /* 0x00 */ char Unknown00[0x64];
+    /* 0x64 */ DECODER* mDecoder;
 };
+
+VIDEO_DRIVER* SSX_VD_create(DECODER* decoder, FRAME* frame, cGraphicsMan* graphics, eGMDrawLayer layer);
 }
+
+// How a movie is played (PSP layout; PS2 bools are 4 bytes). Size 0x24 on PS2.
+struct tMoviePlayOptions {
+    /* 0x00 */ const char* sVideoFileName;
+    /* 0x04 */ const char* sAudioFileName;
+    /* 0x08 */ bool bSoundOn;
+    /* 0x0C */ bool bFullScreen;
+    /* 0x10 */ bool bPreLoad;
+    /* 0x14 */ bool bSoftware;
+    /* 0x18 */ int iMemType;
+    /* 0x1C */ int iDrawLayer;
+    /* 0x20 */ float fPlaySpeed;
+};
 
 // The memory hooks the movie library allocates through. The PSP build has no name for the global.
 struct tRealMemFuncs {
@@ -38,11 +105,16 @@ public:
     void SetSSXREALDefaults();
 
     /* 0x00 */ bool mbMovieFinished;
-    /* 0x04 */ char Unknown04[0x4];
+    /* 0x04 */ bool mbReDraw;
     /* 0x08 */ bool mbPaused;
-    /* 0x0C */ char Unknown0C[0x2C];
+    /* 0x0C */ RCMP::FRAME* mpCurrFrame;
+    /* 0x10 */ float m_fSpeed;
+    /* 0x14 */ tMoviePlayOptions m_PlayOp;
     /* 0x38 */ RCMP::PspAvPlayer* m_pPlayer; // the AV player
     /* 0x3C */ VIDEO_DRIVER* m_pVd;
+    /* 0x40 */ bool mbNewFrame;
+
+    static int m_isPlaying; // movies started
 };
 
 #endif /* MOVIE_MOVIEPLAYER_H */
