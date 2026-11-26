@@ -4391,6 +4391,7 @@ decompressChunk__10cStreamManPciPCc = 0x003A7218; //type:func
 processChunk__10cStreamManRiRPc = 0x003A7238; //type:func
 init__20cWorldBlockAllocatorUiUi = 0x003A7598; //type:func
 _$_22cSectionBlockAllocator = 0x003A77D0; //type:func
+releaseBlocks__22cSectionBlockAllocator = 0x003A7818; //type:func
 __15cWorldMemoryMan = 0x003A7A20; //type:func
 _$_15cWorldMemoryMan = 0x003A7AA8; //type:func
 activateSectionMem__15cWorldMemoryManUi18eWorldBlockMemType = 0x003A7B18; //type:func
