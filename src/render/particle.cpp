@@ -9,6 +9,13 @@ INCLUDE_ASM("render/particle", randomize__16tParticleEmitter);
 INCLUDE_ASM("render/particle", setSize__16tParticleEmitterfff);
 
 INCLUDE_ASM("render/particle", setLife__16tParticleEmitterff);
+#ifdef SKIP_ASM
+void tParticleEmitter::setLife(float minLife, float maxLife)
+{
+    LifeR = (maxLife - minLife) * Damp;
+    Life0 = minLife * Damp - LifeR;
+}
+#endif
 
 INCLUDE_ASM("render/particle", func_0036CE48);
 
