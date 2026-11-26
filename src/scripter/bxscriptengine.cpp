@@ -201,6 +201,22 @@ int cBXScriptEngine::GetRequestScriptIndex(int requestHandle)
 #endif
 
 INCLUDE_ASM("scripter/bxscriptengine", IsRequestPlaybackEnding__15cBXScriptEnginei);
+#ifdef SKIP_ASM
+bool cBXScriptEngine::IsRequestPlaybackEnding(int requestHandle)
+{
+    tScriptRequestInfo* request = GetRequest(requestHandle);
+    if (request != 0) {
+        if (request->state == keScriptRequestState_DataPending) {
+            UpdatePendingRequestState(request);
+        }
+        if (request->state == keScriptRequestState_Playing || request->state == keScriptRequestState_Paused) {
+            return request->pPlayer->IsStopping();
+        }
+        return false;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", ResetInstVars__15cBXScriptEngine);
 #ifdef SKIP_ASM

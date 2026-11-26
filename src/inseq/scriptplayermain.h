@@ -34,6 +34,7 @@ public:
     bool IsPlaying() { return mPlayState != 0; }
     bool IsPaused() { return mNumPaused > 0; }
     bool IsFrameDataAvailable() { return mPlayState == 3 || mPlayState == 4; }
+    bool IsStopping() { return mPlayState == 4; } // eScriptPlayState
     int GetNumUpdatesToEndLeft();
     int GetScriptLength();
     void UpdateFrame();
