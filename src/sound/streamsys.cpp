@@ -72,6 +72,12 @@ INCLUDE_ASM("sound/streamsys", func_002AA320);
 INCLUDE_ASM("sound/streamsys", func_002AA398);
 
 INCLUDE_ASM("sound/streamsys", Purge__15cStreamInstance);
+#ifdef SKIP_ASM
+void cStreamInstance::Purge()
+{
+    SNDSTRM_purge(mHandle);
+}
+#endif
 
 INCLUDE_ASM("sound/streamsys", func_002AA428);
 
