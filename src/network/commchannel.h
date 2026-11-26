@@ -5,8 +5,8 @@
 
 // A network channel. The vtable pointer follows the two flags (bool is 4 bytes on PS2). The seven slots
 // after the destructor in the retail vtable (0x00481320) follow the PSP build's declaration order, and
-// their default bodies fit it. The PSP debug names don't give the packet methods' parameters, so those two
-// aren't declared.
+// their default bodies fit it. readPacket's parameters follow cCommSystem::readPacket, which forwards to it;
+// writePacket (slot 8) isn't declared.
 class cCommChannel {
 public:
     cCommChannel();
@@ -16,6 +16,7 @@ public:
     virtual bool isConnected();
     virtual float getLatency();
     virtual int getChannelType();
+    virtual int readPacket(void* data, int size);
     void channelOpen();
     bool getError() const { return mError; }
 

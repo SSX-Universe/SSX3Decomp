@@ -61,6 +61,12 @@ float cCommSystem::getLatency(int channel) const
 #endif
 
 INCLUDE_ASM("network/commsystem", readPacket__11cCommSystemiPvi);
+#ifdef SKIP_ASM
+int cCommSystem::readPacket(int channel, void* data, int size)
+{
+    return mChannels[channel]->readPacket(data, size);
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", writePacket__11cCommSystemiPCvi);
 
