@@ -2,6 +2,28 @@
 #include <stdio.h>
 #include "ai/ridermetrix.h"
 #include "eamath.h"
+#include "be/be.h"
+#include "be/beintnewrace.h"
+
+#ifdef SKIP_ASM
+// gDoCashAward and gPointsToCash in the PSP build; inlined on PS2. In game mode 4 on path 0, points pay cash.
+static inline bool gDoCashAward()
+{
+    cBE::getBE()->getInterface(kInt_Newrace);
+    bool cash = false;
+    if (cBENewRaceInterface::newRace.cGameMode == 4)
+    {
+        cash = cBENewRaceInterface::newRace.cGamePath == 0;
+    }
+    return cash;
+}
+
+static inline int gPointsToCash(int points)
+{
+    int cash = points / 500;
+    return cash > 20 ? 20 : cash;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", __6cHUDFX);
 #ifdef SKIP_ASM
@@ -194,6 +216,34 @@ void cRiderMetrix::delayComboChainReset(float delay)
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", earnComboChain__12cRiderMetrix);
+#ifdef SKIP_ASM
+void cRiderMetrix::earnComboChain()
+{
+    if (NumCombos >= 2 && ComboPoints > 0)
+    {
+        Totals.TotalPoints += ComboPoints;
+        Totals.NumComboChainLinks += NumCombos;
+        if (ComboPoints > Totals.BestComboPoints)
+        {
+            Totals.BestComboPoints = ComboPoints;
+        }
+        if (NumCombos > Totals.LongestCombo)
+        {
+            Totals.LongestCombo = NumCombos;
+        }
+        if (!gDoCashAward())
+        {
+            addHUDfx(kHFX_EarnComboPoints, ComboPoints, 1.5f, NumCombos);
+            addHUDfx(kHFX_CashOrPointsAdded, ComboPoints, 0.7f, 0);
+        }
+        else
+        {
+            evAddCash(kCashSource_Combo, gPointsToCash(ComboPoints));
+        }
+    }
+    resetComboChain();
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", resetCurTrick__12cRiderMetrix);
 #ifdef SKIP_ASM
