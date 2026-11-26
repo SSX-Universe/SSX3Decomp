@@ -1,5 +1,7 @@
 #include "common.h"
 #include "scripter/scriptobjcam.h"
+#include "scripter/scriptentity.h"
+#include "scripter/scriptdbobject.h"
 
 INCLUDE_ASM("scripter/scriptobjcam", __16cScriptObjCamerai);
 
@@ -22,6 +24,15 @@ void cScriptObjCamera::SetCameraWeight(float weight)
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcam", IsInUseByPlayer__16cScriptObjCamerai);
+#ifdef SKIP_ASM
+bool cScriptObjCamera::IsInUseByPlayer(int playerID)
+{
+    if (mpCameraEntity == 0) {
+        return false;
+    }
+    return cScriptDatabaseObject::GetDatabaseObject()->IsEntityInUseByPlayer(mpCameraEntity->GetDatabaseID(), playerID);
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcam", PauseObjScript__16cScriptObjCamera);
 #ifdef SKIP_ASM
