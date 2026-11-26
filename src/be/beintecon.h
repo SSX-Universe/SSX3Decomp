@@ -11,6 +11,7 @@ class cBEEconInterface : public cBEInterface {
 public:
     virtual void submit();
     virtual void discard();
+    cBEEconInterface() : cBEInterface(kNoInit) {}
     static cBEEconInterface* getThis();
 
     static cBEEconInterface* instance;
