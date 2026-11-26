@@ -4872,6 +4872,7 @@ _3cBE$currentState = 0x004A11F4; // size:0x4
 _3cBE$library = 0x004A11F8;
 _19cBENetworkInterface$instance = 0x004A1204;
 _21cBECharacterInterface$instance = 0x004A1208;
+_18cBEOptionInterface$instance = 0x004A120C;
 _16cBEBAGTInterface$instance = 0x004A1210;
 _16cBEEconInterface$instance = 0x004A1214;
 _19cBEMissionInterface$instance = 0x004A1238;

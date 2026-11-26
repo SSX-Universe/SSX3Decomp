@@ -50,6 +50,13 @@ void cBEOptionInterface::defaultHUD()
 #endif
 
 INCLUDE_ASM("be/beintoption", defaultCtrl__18cBEOptionInterface);
+#ifdef SKIP_ASM
+// The PS2 build has no controller options to reset here; it only submits, like the other default*() calls.
+void cBEOptionInterface::defaultCtrl()
+{
+    instance->submit();
+}
+#endif
 
 INCLUDE_ASM("be/beintoption", getDefaultQuickKeyMessageHashValue__18cBEOptionInterfacei);
 #ifdef SKIP_ASM
