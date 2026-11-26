@@ -90,6 +90,11 @@ loops. If a newer SN build that fires the peephole on its own turns up, switch t
 
 - SSX 3 PS2 retail, the prototypes (july17, september112003, koreademo, SSX3PS2Demo) and their IRX
   modules contain no compiler version string, only `gcc2_compiled.`.
+- The PAL builds (`SLES_516.97` v1.00 and v2.00) have no compiler string either. Their code generation is
+  the same as NTSC-U: of the 4,023 functions still unmatched on 2026-11-27, all but 5 (v1.00) or 6 (v2.00) are
+  instruction-for-instruction identical once addresses are masked. The ones that differ are PAL feature
+  changes (no progressive scan, no SPD dial-up, the European ESRB/network notices, a NTGUI_EU.ELF path, one
+  extra help string in v2.00), not a different compiler. So all three builds used the same compiler.
 - SSX On Tour (PSP) shows "SN Systems 1.1.03/1.1.04". That is the PSP toolchain, so it doesn't help here.
 
 ## Still to find
