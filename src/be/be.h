@@ -29,8 +29,10 @@ enum eBE_Interface {
     kInt_Mission = 9,
     kInt_Economy = 10,
     kInt_Aggression = 11,
-    kInt_Reward = 12,
-    kInt_Events = 13,
+    // The PS2 reward interface is 13 (retail passes 0xD before cBERewardInterface calls); the PSP has
+    // Reward = 12 and Events = 13. Which one the PS2 has at 12 isn't confirmed.
+    kInt_Events = 12,
+    kInt_Reward = 13,
     kNum_Interfaces = 14,
 };
 

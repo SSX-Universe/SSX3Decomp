@@ -14,6 +14,7 @@ public:
 class cOVState_REWARDS : public cOVState {
 public:
     virtual void onGainFocus(cUIState* previous);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     void updateMenu(int selection);
 };
 

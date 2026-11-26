@@ -3,6 +3,8 @@
 #include "fe/ovstaterewardslist.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
+#include "be/be.h"
+#include "be/beintreward.h"
 
 INCLUDE_ASM("fe/ovstaterewardslist", onCreateScreen__16cOVState_REWARDS);
 
@@ -16,6 +18,15 @@ void cOVState_REWARDS::onGainFocus(cUIState* previous)
 #endif
 
 INCLUDE_ASM("fe/ovstaterewardslist", onWidgetEvent__16cOVState_REWARDSP8cUIThingUi);
+#ifdef SKIP_ASM
+void cOVState_REWARDS::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget != 0 && event == 5) {
+        cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
+        static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))->clearUserAwards();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstaterewardslist", onWidgetMenu__16cOVState_REWARDSP7cUIMenuUiUi);
 
