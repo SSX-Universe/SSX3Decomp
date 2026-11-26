@@ -619,21 +619,33 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00278E20);
 
 INCLUDE_ASM("scripter/ssxscriptengine", AddToNISListByScriptCategory__16cSSXScriptEngine8eNISList18eSSXScriptCategoryibiii);
 #ifdef SKIP_ASM
-int cSSXScriptEngine::AddToNISListByScriptCategory(eNISList list, eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2)
+void cSSXScriptEngine::AddToNISListByScriptCategory(eNISList list, eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2)
 {
-    return mpNISLists[list].AddByScriptCategory(category, viewIndex, flag, arg0, arg1, arg2);
+    mpNISLists[list].AddByScriptCategory(category, viewIndex, flag, arg0, arg1, arg2);
 }
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AddToNISListByScriptIndex__16cSSXScriptEngine8eNISListiiiii);
 #ifdef SKIP_ASM
-int cSSXScriptEngine::AddToNISListByScriptIndex(eNISList list, int scriptIndex, int arg0, int arg1, int arg2, int arg3)
+void cSSXScriptEngine::AddToNISListByScriptIndex(eNISList list, int scriptIndex, int arg0, int arg1, int arg2, int arg3)
 {
-    return mpNISLists[list].AddByScriptIndex(scriptIndex, arg0, arg1, arg2, arg3);
+    mpNISLists[list].AddByScriptIndex(scriptIndex, arg0, arg1, arg2, arg3);
 }
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AddToNISListByScriptHashID__16cSSXScriptEngine8eNISListUiiiii);
+#ifdef SKIP_ASM
+// Adds the script with this hash, if the master table has it.
+void cSSXScriptEngine::AddToNISListByScriptHashID(eNISList list, unsigned int hashID, int arg0, int arg1, int arg2, int arg3)
+{
+    for (int i = 0; i < mpMasterTableHeader->numScripts; i++) {
+        if (mpMasterTable[i].hashID == hashID) {
+            AddToNISListByScriptIndex(list, i, arg0, arg1, arg2, arg3);
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", ReadyNISList__16cSSXScriptEngine8eNISList);
 #ifdef SKIP_ASM
@@ -644,6 +656,20 @@ void cSSXScriptEngine::ReadyNISList(eNISList list)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", PlayNISList__16cSSXScriptEngine8eNISListbT2);
+#ifdef SKIP_ASM
+// Starts a list. Unless it reports state 3 (playing), no list counts as playing afterwards.
+int cSSXScriptEngine::PlayNISList(eNISList list, bool arg0, bool arg1)
+{
+    mPlayingNISList = list;
+    cRenderStateMan::setInNIS(true);
+    int state = mpNISLists[list].Play(arg0, arg1);
+    if (state != 3) {
+        mPlayingNISList = keNISList_Num;
+        cRenderStateMan::setInNIS(false);
+    }
+    return state;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00278FF8);
 
@@ -895,10 +921,35 @@ void cSSXScriptEngine::OnInSeqPlay(cScriptPlayerMain* pPlayer)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnInSeqUpdate__16cSSXScriptEngineP17cScriptPlayerMainff);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::OnInSeqUpdate(cScriptPlayerMain* pPlayer, float currFrame, float frameDelta)
+{
+    if (mPlayingNISList != keNISList_Num) {
+        mpNISLists[mPlayingNISList].OnScriptUpdate(GetRequestHandleFromPlayer(pPlayer), pPlayer, currFrame, frameDelta);
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnInSeqPlayStopping__16cSSXScriptEngineP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::OnInSeqPlayStopping(cScriptPlayerMain* pPlayer)
+{
+    if (mPlayingNISList != keNISList_Num) {
+        mpNISLists[mPlayingNISList].OnScriptStopping(GetRequestHandleFromPlayer(pPlayer), pPlayer);
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnInSeqStop__16cSSXScriptEngineP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::OnInSeqStop(cScriptPlayerMain* pPlayer)
+{
+    if (mPlayingNISList != keNISList_Num) {
+        mpNISLists[mPlayingNISList].OnScriptStop(GetRequestHandleFromPlayer(pPlayer), pPlayer);
+    }
+    cBXScriptEngine::OnInSeqStop(pPlayer);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", PlayTransportSequence__16cSSXScriptEnginebT1);
 

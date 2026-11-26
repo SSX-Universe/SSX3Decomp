@@ -95,6 +95,7 @@ public:
     cScriptPlayerMain* GetRequestPlayerByReqHandle(int requestHandle);
     int GetRequestScriptIndex(int requestHandle);
     void OnInSeqPlay(cScriptPlayerMain* pPlayer);
+    void OnInSeqStop(cScriptPlayerMain* pPlayer);
     void OnInSeqRemoteScriptPlayerReady(cScriptPlayerMain* pPlayer);
     void OnInSeqRemoteScriptPlayerDiscard(cScriptPlayerMain* pPlayer);
     tScriptRequestInfo* CreateNewRequest(eScriptRequestType type);
@@ -228,6 +229,7 @@ struct tNISList {
     int AddByScriptCategory(eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2);
     int AddByScriptIndex(int scriptIndex, int arg0, int arg1, int arg2, int arg3);
     void ReadyList(ePlayOnReady playOnReady);
+    int Play(bool arg0, bool arg1);
     void SkipForward(int count, bool skip);
     bool IsPauseMenuAllowed();
     bool IsListFull();
@@ -286,6 +288,18 @@ struct tSSXHiveScriptFilterTableHeader {
     /* 0x4 */ tSSXHiveScriptFilterCategory scriptFilterCategoryStart;
 };
 
+// One script in the master table. Size 0xC.
+struct tSSXHiveScriptMaster {
+    /* 0x0 */ int numTimesPlayed;
+    /* 0x4 */ unsigned int hashID;
+    /* 0x8 */ int debugNamePtr; // tSSXHiveScriptNameDebug in the PSP build
+};
+
+struct tSSXHiveScriptMasterTableHeader {
+    /* 0x0 */ int numScripts;
+    /* 0x4 */ tSSXHiveScriptMaster masterTableStart;
+};
+
 struct tSSXScriptSetupInfoLinked : public tSSXScriptSetupInfo {
     /* 0x10 */ tSSXScriptSetupInfoLinked* pNext;
 };
@@ -312,8 +326,8 @@ public:
     void OnReleaseRequest(int requestHandle, void* pData);
     void DeInit();
     void ResetNISList(eNISList list);
-    int AddToNISListByScriptCategory(eNISList list, eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2);
-    int AddToNISListByScriptIndex(eNISList list, int scriptIndex, int arg0, int arg1, int arg2, int arg3);
+    void AddToNISListByScriptCategory(eNISList list, eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2);
+    void AddToNISListByScriptIndex(eNISList list, int scriptIndex, int arg0, int arg1, int arg2, int arg3);
     void ReadyNISList(eNISList list);
     void PauseNISList(eNISList list, bool pauseList);
     void SkipNISListScripts(eNISList list, int count, bool skip);
@@ -335,6 +349,11 @@ public:
     bool IsLoadTrackComplete();
     void CancelAsyncLoadScriptBank(int bank, int dataIdentifier);
     void OnInSeqPlay(cScriptPlayerMain* pPlayer);
+    void OnInSeqUpdate(cScriptPlayerMain* pPlayer, float currFrame, float frameDelta);
+    void OnInSeqPlayStopping(cScriptPlayerMain* pPlayer);
+    void OnInSeqStop(cScriptPlayerMain* pPlayer);
+    int PlayNISList(eNISList list, bool arg0, bool arg1);
+    void AddToNISListByScriptHashID(eNISList list, unsigned int hashID, int arg0, int arg1, int arg2, int arg3);
     bool OnDataUnavailable(int scriptDataIndex);
     void AsyncLoadScriptBank(int bankNum, const char* pFilename, int memFlags, int dataIdentifier, char* pMem, int memSize);
     void OnPendingDataCancelled(int dataIdentifier);
@@ -344,7 +363,10 @@ public:
     tScriptAnimBankInfo* GetAnimationBankInfo(int bankID);
     tScriptSoundBankInfo* GetSoundBankInfo(int userID);
 
-    /* 0x51C */ char Unknown51C[0x1C];
+    /* 0x51C */ char Unknown51C[0x10]; // cDataManager
+    /* 0x52C */ tSSXHiveScriptMasterTableHeader* mpMasterTableHeader;
+    /* 0x530 */ tSSXHiveScriptMaster* mpMasterTable;
+    /* 0x534 */ const char* mpMasterTableDebug;
     /* 0x538 */ int mFilterTableAsyncHandle;
     /* 0x53C */ tSSXHiveScriptFilterTableHeader* mpFilterTableHeader;
     /* 0x540 */ tSSXHiveScriptFilterCategory* mpCategoryFilterTable;
