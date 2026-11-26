@@ -454,6 +454,17 @@ float cRiderMetrix::evWipeoutRecover(bool recovered)
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", evHandplantStart__12cRiderMetrix19eTrickNameHandplant);
+#ifdef SKIP_ASM
+float cRiderMetrix::evHandplantStart(eTrickNameHandplant handplant)
+{
+    CurTrickPower += 0.05f;
+    CurTrickHandplant = handplant;
+    CurTrickAirSec = -1.0f;
+    CurTrickHandplantHoldSec = 0.0f;
+    cancelComboChainReset();
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evHandplantEnd__12cRiderMetrix);
 
