@@ -3990,6 +3990,7 @@ linkFont__5cFontPCci = 0x00391788; //type:func
 purge__5cFont = 0x003919E8; //type:func
 downloadTexture__5cFontPC5SHAPE = 0x00391A48; //type:func
 vtextf__5cFontffPCcPc = 0x00391C48; //type:func
+text__5cFontffPCc = 0x00391CB0; //type:func
 text__5cFontffPCUs = 0x00391E30; //type:func
 textExtent__C5cFontffPCcP5tRectb = 0x00391FB0; //type:func
 textExtent__C5cFontffPCUsP5tRectb = 0x003921F0; //type:func
