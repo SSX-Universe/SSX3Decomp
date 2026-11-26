@@ -5,6 +5,7 @@
 #include "be/beintscore.h"
 #include "ai/ai.h"
 #include "ai/rider.h"
+#include "ai/player.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
 #include "main/ssxapp.h"
@@ -174,6 +175,17 @@ INCLUDE_ASM("ai/ai", func_0012A1F0);
 INCLUDE_ASM("ai/ai", func_0012A240);
 
 INCLUDE_ASM("ai/ai", isRaceFinished__3cAI);
+#ifdef SKIP_ASM
+bool cAI::isRaceFinished()
+{
+    for (int i = 0; i < getNumPlayers(); i++) {
+        if (!Players[i]->Rider->isPastFinishLine()) {
+            return false;
+        }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_0012A2B0);
 
