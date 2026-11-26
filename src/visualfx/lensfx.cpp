@@ -26,6 +26,14 @@ void cLensFxMan::AddHalo(tHaloRecord* halo, int view)
 #endif
 
 INCLUDE_ASM("visualfx/lensfx", AddLightHalos__10cLensFxManPPC11tHaloRecordi11GMClipCodesi);
+#ifdef SKIP_ASM
+void cLensFxMan::AddLightHalos(const tHaloRecord** halos, int numHalos, GMClipCodes clipCodes, int view)
+{
+    for (int i = 0; i < numHalos; i++) {
+        AddHalo(const_cast<tHaloRecord*>(halos[i]), view);
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/lensfx", func_002E3060);
 

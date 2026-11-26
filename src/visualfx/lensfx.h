@@ -5,6 +5,9 @@
 
 struct tHaloRecord;
 
+// The clip flags of a primitive; its values are not known yet.
+enum GMClipCodes { kGMClipCodes_Unknown = 0 };
+
 // One queued halo. Size 0x30 on the PS2 (the PSP cHalo is 0x38, with two more words at the end).
 struct cLightHalo {
     /* 0x00 */ char Unknown00[0x20]; // mZRect, mZSRect
@@ -20,6 +23,7 @@ class cLensFxMan {
 public:
     void Reset(int view);
     void AddHalo(tHaloRecord* halo, int view);
+    void AddLightHalos(const tHaloRecord** halos, int numHalos, GMClipCodes clipCodes, int view);
 
     /* 0x00 */ char Unknown00[0x60]; // mViewInfo
     /* 0x60 */ int mNumHalo[2];      // halos queued per view; a single int in the PSP build
