@@ -2,6 +2,8 @@
 #include "camera/cameracontroller.h"
 #include "scripter/ssxscriptengine.h"
 #include "main/game.h"
+#include "ai/ai.h"
+#include "ai/focusbox.h"
 #include "main/gamestate.h"
 #include "camera/camera.h"
 
@@ -63,6 +65,14 @@ INCLUDE_ASM("main/game", partialRestart__5cGame);
 INCLUDE_ASM("main/game", restart__5cGame);
 
 INCLUDE_ASM("main/game", sectionLoaded__5cGameUi);
+#ifdef SKIP_ASM
+void cGame::sectionLoaded(unsigned int section)
+{
+    if (AI != 0 && AI->getFocusMan() != 0) {
+        AI->getFocusMan()->forceupdate();
+    }
+}
+#endif
 
 INCLUDE_ASM("main/game", sectionUnloading__5cGameUi);
 
