@@ -179,6 +179,7 @@ public:
     typedef bool (*tQueryCallback)();
 
     static cMCOverlayManager* getManager();
+    static void purge();
     void cleanUp();
     bool isManagerDone();
     tMCOverlayManagerState GetState() { return mState; }
