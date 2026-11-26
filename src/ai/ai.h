@@ -38,6 +38,7 @@ public:
     bool isReadyToPurgeComputerRiders();
     virtual ~cAI();
     void shutdown();
+    bool isRaceFinished();
     int getNumPlayers() { return NumberOfPlayersAllocated; }
     int getAITick() { return AITick; }
     cRider* getRider(int index) { return Riders[index]; }
@@ -76,9 +77,10 @@ public:
     /* 0x14 */ char Unknown14[0xC]; // ComputerRidersActive, EndOfRaceTimer, CountdownTicksLeft
     /* 0x20 */ eBECharacters PodiumActorList[2]; // PS2 only
     // The PS2 build has 3 more pointers than the PSP build between 0x28 and 0x70 (PSP: Riders[4],
-    // Players[4], Computers[3], Actors[3], MissionRiders[1]); how they divide up is unconfirmed.
-    /* 0x28 */ cRider* Riders[4];
-    /* 0x38 */ cPlayer* Players[4]; // PSP 0x34
+    // Players[4], Computers[3], Actors[3], MissionRiders[1]). Players starts at 0x40 (InitPlayers,
+    // isRaceFinished).
+    /* 0x28 */ cRider* Riders[6];
+    /* 0x40 */ cPlayer* Players[2]; // PSP 0x34
     /* 0x48 */ cComputer* Computers[5]; // 3 in the PSP build
     /* 0x5C */ cComputer* Actors[5];
     /* 0x70 */ cMissionRider* MissionRiders[1];

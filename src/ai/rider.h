@@ -66,7 +66,9 @@ public:
     /* 0x304 */ int mBoostMode; // eBoostMode
     /* 0x308 */ char Unknown308[0xF8];
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
-    /* 0x420 */ char Unknown420[0xB0];
+    /* 0x420 */ char Unknown420[0x50];
+    /* 0x470 */ float PostFinishSec; // negative until the rider has finished (PSP 0x1080)
+    /* 0x474 */ char Unknown474[0x5C];
     /* 0x4D0 */ float DistanceLeft; // PSP 0x10E0
     /* 0x4D4 */ char Unknown4D4[0x1EC];
 };
@@ -114,6 +116,7 @@ public:
     void flagEventMissionStart();
     void updateActiveLights();
     float getDistanceLeft() const;
+    bool isPastFinishLine() const { return PostFinishSec >= 0.0f; }
 
     /* 0x6D0 */ char Unknown6D0[0xAC]; // the cScriptObjRider base starts here (after cBeing at 0x6C0, padded)
     /* 0x77C */ cRiderHandler* RiderHandler; // PSP 0x138C
