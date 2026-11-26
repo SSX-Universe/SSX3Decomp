@@ -7,7 +7,9 @@ class cWorldCache;
 struct tInstanceRecord;
 struct tPolyModelList;
 class cWScriptCache;
-struct tResourceID;
+#include "wscript/wscriptman.h"
+
+struct tModelRecord;
 struct tWScriptMissionData;
 struct tWScriptProcessData;
 struct tWScriptGlobalData;
@@ -16,6 +18,7 @@ struct tWScriptGlobalData;
 class cWorld {
 public:
     void init();
+    tModelRecord* getModelResource(tResourceID id); // inline in world/worldcache.h
     tPolyModelList* getPolyModelInfo(const tInstanceRecord* instance);
     void update();
     tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const;

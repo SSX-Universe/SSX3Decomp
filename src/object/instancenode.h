@@ -28,10 +28,16 @@ struct tCollideRecord {
     /* 0xC */ tCollideModelRecord* CollideModel;
 };
 
-// A model record. Only the member used by decompiled code is declared.
+// A model record. Only the members used by decompiled code are declared. The two references are offsets from
+// the start of the record until resolved.
 struct tModelRecord {
     /* 0x0 */ tResourceID m_RID;
+    /* 0x4 */ int m_iNumMeshes;
+    /* 0x8 */ int m_MeshHeirarchy;
+    /* 0xC */ int m_MaterialBlock;
 };
+
+struct tInstanceAudio;
 
 struct tInstanceRecord {
     /* 0x0 */ char Unknown0[0x8];
@@ -41,10 +47,17 @@ struct tInstanceRecord {
     /* 0x50 */ char Unknown50[0x28];
     /* 0x78 */ tResourceID m_RID;
     /* 0x7C */ char Unknown7C[0x4];
-    /* 0x80 */ tModelRecord* m_pModel;
+    // The model's resource ID in the file; a pointer once the chunk is resolved.
+    union {
+        /* 0x80 */ tModelRecord* m_pModel;
+        /* 0x80 */ tResourceID m_ModelID;
+    };
     /* 0x84 */ char Unknown84[0x4];
     /* 0x88 */ tCollideRecord* m_pCollideRecord; // PSP 0x9C
-    /* 0x8C */ char Unknown8C[0x14]; // size of the record is 0xA0
+    /* 0x8C */ tInstanceAudio* m_pInstanceAudio; // PSP 0xA0
+    /* 0x90 */ char Unknown90[0x4];
+    /* 0x94 */ int m_MaterialBlock; // PSP 0xA8, the model's material block
+    /* 0x98 */ char Unknown98[0x8]; // size of the record is 0xA0
 };
 
 // The free list threads through the first word of each unused instance record.
