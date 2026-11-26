@@ -85,6 +85,23 @@ INCLUDE_ASM("object/effectmodifier", __17cParticleModifierP14cBxReplayFrame);
 INCLUDE_ASM("object/effectmodifier", func_00345AD0);
 
 INCLUDE_ASM("object/effectmodifier", update__17cParticleModifier);
+#ifdef SKIP_ASM
+// A negative duration plays forever; otherwise the effect is complete when its time runs out.
+void cParticleModifier::update()
+{
+    if (!Complete) {
+        cStaticEmitter* emitter = &Emitter;
+        if (Emitter.Duration < 0.0f) {
+            emitter->update(1.0f / 60.0f);
+        } else {
+            emitter->update(1.0f / 60.0f);
+            if (Emitter.Duration <= 0.0f) {
+                Complete = true;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/effectmodifier", render__17cParticleModifier);
 #ifdef SKIP_ASM
