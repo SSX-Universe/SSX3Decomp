@@ -3,6 +3,9 @@
 
 #include "common.h"
 
+// The path prefix of the map pictures (unnamed small data; points at "|map_mtn").
+extern const char* D_004A19F0;
+
 struct tFEAsyncFile {
     /* 0x000 */ char fileName[256];
     /* 0x100 */ void* dataPtr;
@@ -25,6 +28,7 @@ public:
     int GetFileStatus(int fileNum);
     int GetFreeAsyncFile();
     void SetFileStatus(int fileNum, int status);
+    void Load3PeakPic(int fileNum, bool isAsync);
 };
 
 #endif
