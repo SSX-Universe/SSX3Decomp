@@ -365,6 +365,25 @@ INCLUDE_ASM("ai/ridermetrix", updateStaticHUD__12cRiderMetrix);
 INCLUDE_ASM("ai/ridermetrix", addTrick__12cRiderMetrixPC13tTrickNameDefb);
 
 INCLUDE_ASM("ai/ridermetrix", addGrab__12cRiderMetrix14eTrickNameGrab);
+#ifdef SKIP_ASM
+// Records a grab in the first free slot; a repeat of the grab just before a free slot isn't recorded again.
+void cRiderMetrix::addGrab(eTrickNameGrab grab)
+{
+    for (int i = 0; i < 3; i++)
+    {
+        if (CurTrickGrabList[i] == kGrab_None)
+        {
+            CurTrickGrabList[i] = grab;
+            break;
+        }
+        if (CurTrickGrabList[i] == grab && i < 2 && CurTrickGrabList[i + 1] == kGrab_None)
+        {
+            CurTrickGrabList[i] = grab;
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", addToHistory__12cRiderMetrixPC13tTrickNameDef);
 
