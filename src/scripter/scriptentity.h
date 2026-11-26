@@ -13,16 +13,28 @@ public:
     virtual void OnInSeqRelease(cScriptPlayerEntity* entity, int arg);
 };
 
+// One entity's header inside raw script data (names from the PSP build). Size 0xC.
+struct tInSeqEntityHeader {
+    /* 0x0 */ unsigned short headerSize;
+    /* 0x2 */ unsigned char numChannels;
+    /* 0x3 */ unsigned char type;
+    /* 0x4 */ int numFrames;
+    /* 0x8 */ char nextSectionStart;
+    /* 0x9 */ char dummyPad[3];
+};
+
 // Only the members used by decompiled code are declared.
 class cScriptPlayerEntity {
 public:
     void SetEntityComm(cInSeqCommEntity* comm);
     int GetCurrVariation();
+    int GetScriptLength();
 
     /* 0x0 */ char Unknown0[0x8];
     /* 0x8 */ cScriptPlayerMain* mpOwner;
     /* 0xC */ char UnknownC[0xC];
     /* 0x18 */ int mCurrVariation;
+    /* 0x1C */ tInSeqEntityHeader* mpSystemHeader;
 
     cScriptPlayerMain* GetOwner() { return mpOwner; }
 };
