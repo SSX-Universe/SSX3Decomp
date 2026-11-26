@@ -683,6 +683,27 @@ float cRiderMetrix::evHandplantEnd()
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", evLateSpin__12cRiderMetrixb);
+#ifdef SKIP_ASM
+// Names the trick so far; what follows is scored as a new late-spin trick.
+float cRiderMetrix::evLateSpin(bool isFakie)
+{
+    earnName(false, false, 0, 0);
+    if (CurTrickPower > 0.0f)
+    {
+        InitTrickIsFakie = isFakie;
+        CurTrickSpinAng = 0.0f;
+        CurTrickFlipAng = 0.0f;
+        InitTrickIsPipe = false;
+        InitTrickRailslideMode = 0;
+        InitTrickPressMode = 0;
+        CurGrabHoldSec = -1.0f;
+        InitTrickIsLateSpin = true;
+        MEM_fill(CurTrickGrabList, 0, sizeof(CurTrickGrabList));
+    }
+    cancelComboChainReset();
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evLand__12cRiderMetrixbT1ii);
 
