@@ -174,11 +174,18 @@ const tSSXScriptHeader* GetSSXScriptHeader(const char* pData);
 // A queue of scripted sequences (NIS). Size 0xCC.
 class cSSXScriptEngine;
 
+// Script categories (PSP values; the PS2 list isn't checked).
+enum eSSXScriptCategory {
+    keSSXScriptCategory_wcentryfirsttimearrive = 0,
+    keSSXScriptCategory_Num = 28,
+};
+
+// The PSP build has a third list (keNISList_TestScripts) and keNISList_Num = 3; the PS2 code uses 2 as "no list
+// playing", so it has only these two.
 enum eNISList {
     keNISList_Main = 0,
     keNISList_AuxTransition = 1,
-    keNISList_TestScripts = 2,
-    keNISList_Num = 3,
+    keNISList_Num = 2,
 };
 
 struct tResourceID;
@@ -212,6 +219,16 @@ public:
 
 // A queue of scripted sequences (NIS). Size 0xCC; the PSP layout up to mState.
 struct tNISList {
+    enum ePlayOnReady {
+        kePlayOnReady_No = 0,
+        kePlayOnReady_YesWithTransitionIn = 1,
+        kePlayOnReady_YesWithNoTransition = 2,
+    };
+
+    int AddByScriptCategory(eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2);
+    int AddByScriptIndex(int scriptIndex, int arg0, int arg1, int arg2, int arg3);
+    void ReadyList(ePlayOnReady playOnReady);
+    void SkipForward(int count, bool skip);
     bool IsPauseMenuAllowed();
     bool IsListFull();
     void Pause(bool pauseList);
@@ -295,6 +312,18 @@ public:
     void OnReleaseRequest(int requestHandle, void* pData);
     void DeInit();
     void ResetNISList(eNISList list);
+    int AddToNISListByScriptCategory(eNISList list, eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2);
+    int AddToNISListByScriptIndex(eNISList list, int scriptIndex, int arg0, int arg1, int arg2, int arg3);
+    void ReadyNISList(eNISList list);
+    void PauseNISList(eNISList list, bool pauseList);
+    void SkipNISListScripts(eNISList list, int count, bool skip);
+    int GetNISListScriptCategory(eNISList list, int index);
+    int GetNISListVideoCategory(eNISList list, int index);
+    int GetNISListScriptIndex(eNISList list, int index);
+    int GetTransportWorldSectionID();
+    int GetNISListState(eNISList list);
+    bool IsActiveNISInTransition();
+    bool IsPlayingNISListPlayer(cScriptPlayerMain* pPlayer);
     int GetNISListPlayState(eNISList list);
     int GetNISListLength(eNISList list);
     void ClearNISPlayListState();

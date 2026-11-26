@@ -597,7 +597,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", IsPauseMenuAllowed__16cSSXScriptEngine);
 #ifdef SKIP_ASM
 bool cSSXScriptEngine::IsPauseMenuAllowed()
 {
-    if (mPlayingNISList == 2)
+    if (mPlayingNISList == keNISList_Num)
     {
         return true;
     }
@@ -618,20 +618,50 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_00278DF0);
 INCLUDE_ASM("scripter/ssxscriptengine", func_00278E20);
 
 INCLUDE_ASM("scripter/ssxscriptengine", AddToNISListByScriptCategory__16cSSXScriptEngine8eNISList18eSSXScriptCategoryibiii);
+#ifdef SKIP_ASM
+int cSSXScriptEngine::AddToNISListByScriptCategory(eNISList list, eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2)
+{
+    return mpNISLists[list].AddByScriptCategory(category, viewIndex, flag, arg0, arg1, arg2);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AddToNISListByScriptIndex__16cSSXScriptEngine8eNISListiiiii);
+#ifdef SKIP_ASM
+int cSSXScriptEngine::AddToNISListByScriptIndex(eNISList list, int scriptIndex, int arg0, int arg1, int arg2, int arg3)
+{
+    return mpNISLists[list].AddByScriptIndex(scriptIndex, arg0, arg1, arg2, arg3);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AddToNISListByScriptHashID__16cSSXScriptEngine8eNISListUiiiii);
 
 INCLUDE_ASM("scripter/ssxscriptengine", ReadyNISList__16cSSXScriptEngine8eNISList);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::ReadyNISList(eNISList list)
+{
+    mpNISLists[list].ReadyList(tNISList::kePlayOnReady_No);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", PlayNISList__16cSSXScriptEngine8eNISListbT2);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00278FF8);
 
 INCLUDE_ASM("scripter/ssxscriptengine", PauseNISList__16cSSXScriptEngine8eNISListb);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::PauseNISList(eNISList list, bool pauseList)
+{
+    mpNISLists[list].Pause(pauseList);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", SkipNISListScripts__16cSSXScriptEngine8eNISListib);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::SkipNISListScripts(eNISList list, int count, bool skip)
+{
+    mpNISLists[list].SkipForward(count, skip);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", ResetNISList__16cSSXScriptEngine8eNISList);
 #ifdef SKIP_ASM
@@ -655,12 +685,37 @@ void cSSXScriptEngine::ResetNISListAll()
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetNISListScriptCategory__16cSSXScriptEngine8eNISListi);
+#ifdef SKIP_ASM
+int cSSXScriptEngine::GetNISListScriptCategory(eNISList list, int index)
+{
+    return mpNISLists[list].GetScriptCategory(index);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetNISListVideoCategory__16cSSXScriptEngine8eNISListi);
+#ifdef SKIP_ASM
+int cSSXScriptEngine::GetNISListVideoCategory(eNISList list, int index)
+{
+    return mpNISLists[list].GetVideoCategory(index);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetNISListScriptIndex__16cSSXScriptEngine8eNISListi);
+#ifdef SKIP_ASM
+int cSSXScriptEngine::GetNISListScriptIndex(eNISList list, int index)
+{
+    return mpNISLists[list].GetScriptIndex(index);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetNISListState__16cSSXScriptEngine8eNISList);
+#ifdef SKIP_ASM
+int cSSXScriptEngine::GetNISListState(eNISList list)
+{
+    UpdateLoad();
+    return mpNISLists[list].GetState();
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetNISListPlayState__16cSSXScriptEngine8eNISList);
 #ifdef SKIP_ASM
@@ -681,10 +736,28 @@ int cSSXScriptEngine::GetNISListLength(eNISList list)
 INCLUDE_ASM("scripter/ssxscriptengine", func_00279270);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsActiveNISInTransition__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+bool cSSXScriptEngine::IsActiveNISInTransition()
+{
+    if (mPlayingNISList == keNISList_Num) {
+        return false;
+    }
+    return mpNISLists[mPlayingNISList].IsInTransition();
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsActiveNISSkippable__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsPlayingNISListPlayer__16cSSXScriptEngineP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+bool cSSXScriptEngine::IsPlayingNISListPlayer(cScriptPlayerMain* pPlayer)
+{
+    if (mPlayingNISList == keNISList_Num) {
+        return false;
+    }
+    return mpNISLists[mPlayingNISList].IsPlayingScriptOwner(pPlayer);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_002793B8);
 
@@ -801,15 +874,21 @@ tSSXScriptSetupInfo* cSSXScriptEngine::GetScriptSetupInfo(cScriptPlayerMain* pPl
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetTransportWorldSectionID__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+int cSSXScriptEngine::GetTransportWorldSectionID()
+{
+    return SSXApp->getGame()->getSectionMan()->getWorldSectionIDFromBESectionID(kSECTION_TRANSPORT);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnInSeqPlay__16cSSXScriptEngineP17cScriptPlayerMain);
 #ifdef SKIP_ASM
-// Tells the NIS list that is playing, if any, that one of its scripts started. 2 means no list is playing
-// (ClearNISPlayListState sets it; the PSP build uses keNISList_Num, 3, as it has a third list).
+// Tells the NIS list that is playing, if any, that one of its scripts started. keNISList_Num means no list is
+// playing (ClearNISPlayListState sets it).
 void cSSXScriptEngine::OnInSeqPlay(cScriptPlayerMain* pPlayer)
 {
     cBXScriptEngine::OnInSeqPlay(pPlayer);
-    if (mPlayingNISList != 2) {
+    if (mPlayingNISList != keNISList_Num) {
         mpNISLists[mPlayingNISList].OnScriptPlay(GetRequestHandleFromPlayer(pPlayer), pPlayer);
     }
 }

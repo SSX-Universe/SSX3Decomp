@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,157 | 14.29% |
+| Matching | 2,169 | 14.37% |
 | Partial | 45 | 0.30% |
-| Not started | 12,890 | 85.41% |
+| Not started | 12,878 | 85.33% |
 | **Total** | **15,092** | |
 
-Code matched: 145,528 of 3,321,884 bytes (4.38%).
+Code matched: 146,200 of 3,321,884 bytes (4.40%).
 
 ## Per-file summary
 
@@ -26,8 +26,8 @@ Only files with at least one Matching or Partial function are listed here; files
 |---|---|---|---|---|
 | `util/menu` | 138 | 7 | 28 | 173 |
 | `main/memcard` | 85 | 7 | 28 | 120 |
+| `scripter/ssxscriptengine` | 72 | 2 | 98 | 172 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
-| `scripter/ssxscriptengine` | 60 | 2 | 110 | 172 |
 | `wscript/wscriptman` | 59 | 1 | 49 | 109 |
 | `ai/ridermetrix` | 58 | 0 | 7 | 65 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
@@ -7689,7 +7689,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-60 matching, 2 partial, 110 not started (172 total)
+72 matching, 2 partial, 98 not started (172 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7706,6 +7706,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::Init` | Matching | 100.00% | 8 |
 | `cSSXScriptEngine::DeInit` | Matching | 100.00% | 8 |
 | `cSSXScriptEngine::DisallowNISListSkip(int)` | Matching | 100.00% | 8 |
+| `cSSXScriptEngine::AddToNISListByScriptCategory(eNISList, eSSXScriptCategory, int, bool, int, int, int)` | Matching | 100.00% | 64 |
+| `cSSXScriptEngine::SkipNISListScripts(eNISList, int, bool)` | Matching | 100.00% | 48 |
 | `cSSXScriptEngine::ResetNISList(eNISList)` | Matching | 100.00% | 88 |
 | `cSSXScriptEngine::GetNISListPlayState(eNISList)` | Matching | 100.00% | 40 |
 | `cSSXScriptEngine::GetNISListLength(eNISList)` | Matching | 100.00% | 40 |
@@ -7717,6 +7719,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `GetSSXScriptHeader(cScriptPlayerMain*)` | Matching | 100.00% | 8 |
 | `tNISList::IsPlayingScriptOwner(cScriptPlayerMain *)` | Matching | 99.97% | 128 |
 | `cSSXScriptEngine::AttachAnchorDataTable(int, char const *)` | Matching | 99.94% | 72 |
+| `cSSXScriptEngine::GetTransportWorldSectionID` | Matching | 99.90% | 40 |
 | `cSSXScriptEngine::GetBankNumberByDataIdentifier(int, int)` | Partial | 99.83% | 96 |
 | `tNISList::Reset(bool)` | Matching | 99.83% | 304 |
 | `tNISList::OnScriptPlay(int, cScriptPlayerMain *)` | Matching | 99.50% | 80 |
@@ -7736,13 +7739,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::GetNextAvailableAsyncBankID` | Matching | 95.00% | 80 |
 | `cSSXScriptEngine::IsLoadTrackComplete` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::IsPauseMenuAllowed` | Matching | 94.44% | 72 |
+| `cSSXScriptEngine::GetNISListState(eNISList)` | Matching | 94.44% | 72 |
+| `cSSXScriptEngine::IsActiveNISInTransition` | Matching | 94.44% | 72 |
+| `cSSXScriptEngine::IsPlayingNISListPlayer(cScriptPlayerMain *)` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::OnPendingDataCancelled(int)` | Matching | 94.44% | 72 |
 | `cScriptObjGS::cScriptObjGS(void)` | Matching | 94.00% | 80 |
 | `tNISList::GetState` | Matching | 93.75% | 64 |
 | `tNISList::IsPauseMenuAllowed` | Matching | 93.75% | 64 |
+| `cSSXScriptEngine::AddToNISListByScriptIndex(eNISList, int, int, int, int, int)` | Matching | 93.75% | 64 |
 | `cSSXScriptEngine::DetachAnchorDataTable(int)` | Matching | 93.69% | 64 |
 | `cSSXScriptEngine::ForceEndScriptsAll` | Matching | 92.86% | 56 |
 | `cSSXScriptEngine::Restart` | Matching | 91.67% | 48 |
+| `cSSXScriptEngine::ReadyNISList(eNISList)` | Matching | 91.67% | 48 |
+| `cSSXScriptEngine::PauseNISList(eNISList, bool)` | Matching | 91.67% | 48 |
+| `cSSXScriptEngine::GetNISListScriptCategory(eNISList, int)` | Matching | 91.67% | 48 |
+| `cSSXScriptEngine::GetNISListVideoCategory(eNISList, int)` | Matching | 91.67% | 48 |
+| `cSSXScriptEngine::GetNISListScriptIndex(eNISList, int)` | Matching | 91.67% | 48 |
 | `cSSXScriptEngine::ReleaseScriptSetupInfo(tSSXScriptSetupInfo *)` | Matching | 90.00% | 40 |
 | `tNISList::Pause(bool)` | Matching | 87.50% | 32 |
 | `tNISList::GetLength` | Matching | 87.50% | 32 |
