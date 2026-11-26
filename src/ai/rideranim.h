@@ -60,6 +60,7 @@ class cRiderAnimBase {
 public:
     cAnimSequence* getCurrentAnimSequence(tAIAnimSequencerID sequencer);
     void playInto(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
+    void playBlendIn(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
     tAIAnimCategoryID getCurrentAnimCategory(tAIAnimSequencerID sequencer) const;
 
     /* 0x00 */ tAIAnimID CurrentAnimID[kSEQR_Num];
@@ -76,6 +77,7 @@ public:
     void onExpireINTO_FL_STAND(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireINTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireINTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);
+    void onExpireBLENDTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireINTO_RSFS(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void updateIntoCycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
                          tGameAnimDataID second);

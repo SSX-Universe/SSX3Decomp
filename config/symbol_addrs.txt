@@ -3278,6 +3278,7 @@ getAIAnimEventTime__C14cRiderAnimBase9tAIAnimIDi = 0x00312820; //type:func
 play__14cRiderAnimBase9tAIAnimIDbf = 0x003128E8; //type:func
 playFromAnimID__14cRiderAnimBase9tAIAnimIDG7tAnimIDf = 0x003129E0; //type:func
 playInto__14cRiderAnimBaseP14cAnimSequencerP13cAnimSequence9tAIAnimID = 0x00312B18; //type:func
+playBlendIn__14cRiderAnimBaseP14cAnimSequencerP13cAnimSequence9tAIAnimID = 0x00312BD0; //type:func
 dcmpInitFrameAccessor__FP17tCmpFrameAccessorPCUci = 0x003130A8; //type:func
 updateSubAnim__13cAnimSequenceif = 0x003135B0; //type:func
 updateWeight__13cAnimSequencef = 0x00313800; //type:func
