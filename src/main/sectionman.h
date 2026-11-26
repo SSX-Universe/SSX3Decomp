@@ -67,6 +67,8 @@ public:
     tSectionManEvent* getNextActiveEvent(tSectionManEvent* event);
     void freeEvent(tSectionManEvent* event);
     bool isPreLoadModeDone();
+    void activateSection(eBESectionID id);
+    void skyLoadComplete(eBESectionID id);
     void loadMode(eSectionManMode mode);
     ~cSectionMan(); // Add destructor declaration
 
@@ -74,7 +76,9 @@ public:
     /* 0x000 */ tSectionManEvent m_EventPool[51];
     /* 0x198 */ tSectionManEvent* m_pFreeEventList;
     /* 0x19C */ tSectionManEvent* m_pActiveEventList;
-    /* 0x1A0 */ char Unknown1A0[0x10];
+    /* 0x1A0 */ char Unknown1A0[0x8]; // m_iNumActiveEvent, m_bTriggerSkySwap
+    /* 0x1A8 */ bool m_bSkySwapPending; // PSP 0x2E9
+    /* 0x1AC */ int m_iNextSkySectionID; // eBESectionID; PSP 0x2EC
     /* 0x1B0 */ cGame* mpGame; // PSP 0x2F0
     /* 0x1B4 */ eSectionModeState mModeState; // PSP 0x2F4
     /* 0x1B8 */ eSectionManMode mMode; // PSP 0x2F8
