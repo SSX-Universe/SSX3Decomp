@@ -17,6 +17,19 @@ void cEffectLink::add(cEffectLink* link)
 #endif
 
 INCLUDE_ASM("object/effectmodifier", append__11cEffectLinkP11cEffectLink);
+#ifdef SKIP_ASM
+// Adds the link at the end of the list.
+void cEffectLink::append(cEffectLink* link)
+{
+    cEffectLink* last = this;
+    while (last->Next) {
+        last = last->Next;
+    }
+    link->Next = 0;
+    link->Prev = last;
+    last->Next = link;
+}
+#endif
 
 INCLUDE_ASM("object/effectmodifier", unlink__11cEffectLink);
 #ifdef SKIP_ASM
