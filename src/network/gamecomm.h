@@ -9,12 +9,14 @@ public:
     cGameComm(int playerID, int numPlayers);
     static void construct(int playerID, int numPlayers);
     bool asyncReadComplete() const;
+    bool asyncWriteComplete() const;
     void asyncRead(int playerID, void* pData, int size);
 
     /* 0x000 */ char Unknown000[0x124];
     /* 0x124 */ int Unknown124; // 0 once the asynchronous read is done
     /* 0x128 */ void* mAsyncReadData;
-    /* 0x12C */ char Unknown12C[0x4C4];
+    /* 0x12C */ int Unknown12C; // 0 once the asynchronous write is done
+    /* 0x130 */ char Unknown130[0x4C0];
 
     static cGameComm* instance;
 };

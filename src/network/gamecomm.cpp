@@ -71,6 +71,12 @@ void cGameComm::asyncRead(int playerID, void* pData, int size)
 INCLUDE_ASM("network/gamecomm", asyncReadUpdate__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", asyncWriteComplete__C9cGameComm);
+#ifdef SKIP_ASM
+bool cGameComm::asyncWriteComplete() const
+{
+    return Unknown12C == 0;
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", asyncWrite__9cGameCommiiPvi);
 
