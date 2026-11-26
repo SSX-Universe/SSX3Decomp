@@ -64,6 +64,14 @@ void cWScriptProcess::eventOnWipeout()
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", eventOnReset__15cWScriptProcess);
+#ifdef SKIP_ASM
+void cWScriptProcess::eventOnReset()
+{
+    if (EventScriptCode[5] != 0) {
+        Manager->runScriptCode(this, EventScriptCode[5]);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", eventOnCollect__15cWScriptProcess);
 
