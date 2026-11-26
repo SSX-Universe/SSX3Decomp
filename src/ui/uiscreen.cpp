@@ -130,6 +130,15 @@ INCLUDE_ASM("ui/uiscreen", parseScreenFocusLose__9cUIScreenP14tUIFrameHeaderP10t
 INCLUDE_ASM("ui/uiscreen", func_0039CE90__Fv);
 
 INCLUDE_ASM("ui/uiscreen", parseScreenEnd__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
+#ifdef SKIP_ASM
+void cUIScreen::parseScreenEnd(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+{
+    pThread->setActive(false);
+    if (mpState) {
+        mpState->setMode(7);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", createAllObjects__9cUIScreen);
 
