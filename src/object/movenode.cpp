@@ -137,6 +137,12 @@ void cMoveNode::addFade(const tAddFadeData& data)
 #endif
 
 INCLUDE_ASM("object/movenode", addDebounce__9cMoveNodeRC16tAddDebounceData);
+#ifdef SKIP_ASM
+void cMoveNode::addDebounce(const tAddDebounceData& data)
+{
+    setDebounce(data.Time);
+}
+#endif
 
 INCLUDE_ASM("object/movenode", func_003558B8);
 

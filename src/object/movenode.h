@@ -18,6 +18,12 @@ struct tAddFadeData {
     /* 0x4 */ float Fade;
 };
 
+// What a script asks for to debounce an object.
+struct tAddDebounceData {
+    /* 0x0 */ tResourceID InstId;
+    /* 0x4 */ float Time;
+};
+
 // A moving object in the world. Only the members used by decompiled code are declared (PS2 offsets; the PSP
 // build has ModifierBlock at 0x18). Virtual order from the retail vtable (0x00491028, 51 slots): slots 47-51
 // are its new virtuals (slot 48 is setupOverlapSystem by symbol; the others follow the PSP declaration order).
@@ -33,6 +39,7 @@ public:
     void addParticle(tAddParticleData* data);
     void transferFromOld(cInstanceNode* oldNode);
     void addFade(const tAddFadeData& data);
+    void addDebounce(const tAddDebounceData& data);
     void addModifierBlock();
     void postUpdateModifierBlock();
     void updateIntersectInfo(tIntersectInfo& info);
