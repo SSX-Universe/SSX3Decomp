@@ -131,6 +131,7 @@ public:
     void resetCurTrick();
     float evAutoResetSurface();
     float evFinishRace();
+    float evSplitTime(int time);
     void earnComboChain();
     float evSpin(float angle);
     float evRailSpin(float angle, int railslideMode);

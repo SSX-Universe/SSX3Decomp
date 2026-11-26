@@ -310,6 +310,13 @@ INCLUDE_ASM("ai/ridermetrix", evCollectMultiplier__12cRiderMetrixf);
 INCLUDE_ASM("ai/ridermetrix", evCheckpoint__12cRiderMetrixi);
 
 INCLUDE_ASM("ai/ridermetrix", evSplitTime__12cRiderMetrixi);
+#ifdef SKIP_ASM
+float cRiderMetrix::evSplitTime(int time)
+{
+    addHUDfx(kHFX_SplitTime, time, 5.0f, 0);
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evSplitPoints__12cRiderMetrixi);
 
