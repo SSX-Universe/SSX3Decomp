@@ -41,9 +41,9 @@ INCLUDE_ASM("object/instancenode", func_0034FCA0);
 
 INCLUDE_ASM("object/instancenode", runExpireScript__13cInstanceNode);
 #ifdef SKIP_ASM
-void cInstanceNode::runExpireScript()
+bool cInstanceNode::runExpireScript()
 {
-    cObjectInterface::runExpireScript(Instance);
+    return cObjectInterface::runExpireScript(Instance);
 }
 #endif
 
@@ -56,6 +56,20 @@ void cInstanceNode::runOnLoseFocusScript()
 #endif
 
 INCLUDE_ASM("object/instancenode", expire__13cInstanceNodeb);
+#ifdef SKIP_ASM
+// Unless the expire script takes over, restores the instance flags from their upper half, marks the
+// instance expired and deletes the node.
+void cInstanceNode::expire(const bool runScript)
+{
+    if (runScript && runExpireScript()) {
+        return;
+    }
+    Instance->m_iFlags &= 0xFFFF0300;
+    Instance->m_iFlags |= Instance->m_iFlags >> 16;
+    Instance->m_iFlags |= 2;
+    delete this;
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", loseFocus__13cInstanceNode);
 #ifdef SKIP_ASM
