@@ -38,6 +38,15 @@ INCLUDE_ASM("ui/uilistbox", deleteAllEntries__10cUIListBox);
 INCLUDE_ASM("ui/uilistbox", func_0039A708);
 
 INCLUDE_ASM("ui/uilistbox", getCurrentEntryData__C10cUIListBox);
+#ifdef SKIP_ASM
+void* cUIListBox::getCurrentEntryData() const
+{
+    if (mCurrentEntry < mNumEntries) {
+        return mpEntries[mCurrentEntry].mpData;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uilistbox", getEntryByData__10cUIListBoxPvPUc);
 
