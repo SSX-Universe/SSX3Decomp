@@ -160,7 +160,7 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_00168140);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00168148);
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00168150);
+INCLUDE_ASM("camera/script/scriptcontroller", verify__21cLookAtChaseAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00168298);
 

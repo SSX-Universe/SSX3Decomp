@@ -726,6 +726,7 @@ func_00167FF8__Fv = 0x00167FF8; //type:func
 func_00168000__Fv = 0x00168000; //type:func
 func_00168008__Fv = 0x00168008; //type:func
 func_00168010__Fv = 0x00168010; //type:func
+verify__21cLookAtChaseAlgorithm = 0x00168150; //type:func
 __23cScriptCameraControlleriP7cCamera = 0x00168FE8; //type:func
 addCamera__23cScriptCameraControllerP16cScriptObjCamera = 0x00169190; //type:func
 removeCamera__23cScriptCameraControllerP16cScriptObjCamera = 0x001692D8; //type:func
