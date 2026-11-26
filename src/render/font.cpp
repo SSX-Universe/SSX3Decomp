@@ -57,11 +57,19 @@ void cFont::vcentertextf(float x, float y, const char* format, char* args)
 }
 #endif
 
-INCLUDE_ASM("render/font", func_00392A60);
+INCLUDE_ASM("render/font", righttext__5cFontffPCc);
 
 INCLUDE_ASM("render/font", func_00392AD0);
 
 INCLUDE_ASM("render/font", vrighttextf__5cFontffPCcPc);
+#ifdef SKIP_ASM
+void cFont::vrighttextf(float x, float y, const char* format, char* args)
+{
+    cBXString buffer;
+    buffer.vprintf(format, args);
+    righttext(x, y, buffer);
+}
+#endif
 
 INCLUDE_ASM("render/font", charAdvance__C5cFontc);
 #ifdef SKIP_ASM
