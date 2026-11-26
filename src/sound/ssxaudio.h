@@ -46,6 +46,8 @@ public:
     void StopRiderSound(cRider* rider);
     void PlayAniTag(cRider* rider, int tag);
     int BEAudioModeToAudioMode(unsigned char mode);
+    // A volume setting from 0 to 11 as a level from 0 to 1.
+    float Volume2Float(int volume);
     float GetCurrSetVolume(eVolumeControl control);
     int GetSFXVolume();
     float* GetCurrAppliedVolumePtr(eVolumeControl control, int channel);

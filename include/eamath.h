@@ -101,4 +101,14 @@ inline float minradian(float angle)
     return angle - EA::Math::fFloor(angle * 0.15915494f + 0.5f) * 6.2831855f;
 }
 
+// Clamps x to [lo, hi] (a global helper in the PSP build). The upper clamp is the g++ minimum operator, which
+// compiles to min.s.
+inline float bracket(float lo, float x, float hi)
+{
+    if (lo <= x) {
+        return x <? hi;
+    }
+    return lo;
+}
+
 #endif /* EAMATH_H */
