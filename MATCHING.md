@@ -5367,8 +5367,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBEEconInterface::getTotalMoneyEarned(int) const` | Partial | 98.75% | 96 |
-| `cBEEconInterface::getTotalMoneyEarned(int, eBECharacters) const` | Partial | 97.86% | 56 |
+| `cBEEconInterface::getTotalMoneyEarned(int) const` | Partial | 99.17% | 96 |
+| `cBEEconInterface::getTotalMoneyEarned(int, eBECharacters) const` | Partial | 98.57% | 56 |
 | `cBEEconInterface::getCollectableCash(eBEPeakID) const` | Matching | 92.86% | 56 |
 | `cBEEconInterface::getMissionCash(int) const` | Matching | 92.86% | 56 |
 | `cBEEconInterface::getThis` | Partial | 92.50% | 80 |
@@ -5379,17 +5379,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBEMissionInterface::isMissionCompleted(unsigned int) const` | Matching | 100.00% | 88 |
 | `func_001547D8()` | Matching | 100.00% | 8 |
 | `func_001547E0()` | Matching | 100.00% | 8 |
 | `cBEMissionInterface::getNumberCompletedMissionsOnTrack(eBELocationID, eBEMedalID) const` | Matching | 99.71% | 136 |
 | `cBEMissionInterface::getNumberCompletedMissionsOnPeak(eBEPeakID) const` | Matching | 99.67% | 240 |
 | `cBEMissionInterface::getTotalCollectForPeak(eBEPeakID) const` | Matching | 99.62% | 104 |
-| `cBEMissionInterface::isMissionCompleted(unsigned int) const` | Matching | 99.55% | 88 |
+| `cBEMissionInterface::getNumberCompletedMissionsOnPeakByChar(int, eBECharacters, eBEPeakID) const` | Matching | 99.54% | 184 |
 | `cBEMissionInterface::getMissionName(unsigned int)` | Matching | 99.45% | 80 |
 | `cBEMissionInterface::getMissionNameID(unsigned int)` | Matching | 99.45% | 80 |
 | `cBEMissionInterface::getMissionLongDesc(unsigned int)` | Matching | 99.45% | 80 |
 | `cBEMissionInterface::getMissionIDOnTrack(int, eBELocationID) const` | Matching | 99.44% | 72 |
-| `cBEMissionInterface::getNumberCompletedMissionsOnPeakByChar(int, eBECharacters, eBEPeakID) const` | Matching | 99.33% | 184 |
 | `cBEMissionInterface::getMissionIdx(unsigned int) const` | Matching | 99.29% | 56 |
 | `cBEMissionInterface::getPictureDBRecord(eBELocationID) const` | Matching | 98.28% | 232 |
 | `cBEMissionInterface::getNumberMissionsOnPeak(eBEPeakID) const` | Matching | 96.33% | 120 |
@@ -5456,7 +5456,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::getHumanRider(bool)` | Matching | 99.76% | 168 |
 | `cBENewPlayerInterface::cBENewPlayerInterface(void)` | Matching | 99.38% | 64 |
 | `cBENewPlayerInterface::setRiderCheatCharID(int, int)` | Matching | 99.38% | 64 |
-| `cBENewPlayerInterface::getLastHub(int) const` | Partial | 98.67% | 120 |
+| `cBENewPlayerInterface::getLastHub(int) const` | Partial | 99.00% | 120 |
 | `cBENewPlayerInterface::getPlayerID(int)` | Matching | 98.33% | 24 |
 | `cBENewPlayerInterface::setRiderCtrlID(int, int)` | Matching | 96.07% | 112 |
 | `cBENewPlayerInterface::defaultCtrl` | Matching | 95.42% | 96 |
@@ -5496,7 +5496,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEScoreInterface::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
 | `cBEScoreInterface::processRiderStats(int, tRiderStats const *)` | Matching | 99.58% | 96 |
 | `cBEScoreInterface::discard` | Matching | 96.43% | 112 |
-| `cBEScoreInterface::getCurrentHighlightLevel(int)` | Matching | 93.89% | 72 |
+| `cBEScoreInterface::getCurrentHighlightLevel(int)` | Matching | 94.44% | 72 |
 | `cBEScoreInterface::cBEScoreInterface(void)` | Matching | 92.14% | 56 |
 
 ### `be/beintstat`
@@ -5652,10 +5652,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cMemMan::internalFree(void *)` | Matching | 99.50% | 80 |
-| `cMemMan::initialize(void *, unsigned int)` | Matching | 99.46% | 96 |
+| `cMemMan::internalFree(void *)` | Matching | 100.00% | 80 |
+| `cMemMan::initialize(void *, unsigned int)` | Matching | 99.88% | 96 |
+| `cMemMan::internalBlockSize(void const *)` | Matching | 93.75% | 64 |
 | `cMemMan::validate` | Matching | 93.75% | 64 |
-| `cMemMan::internalBlockSize(void const *)` | Matching | 93.12% | 64 |
 
 ### `bx/ps2main`
 

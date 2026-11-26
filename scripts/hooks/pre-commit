@@ -7,6 +7,14 @@
 
 cd "$(git rev-parse --show-toplevel)" || exit 0
 
+# config/symbol_addrs.txt stays sorted by address (scripts/sort_symbols.py), on every branch.
+if git diff --cached --name-only | grep -q '^config/symbol_addrs.txt$'; then
+    if ! python3 scripts/sort_symbols.py --check; then
+        echo "pre-commit: run 'python3 scripts/sort_symbols.py', git add config/symbol_addrs.txt, and commit again." >&2
+        exit 1
+    fi
+fi
+
 # Agent branches (agent/<name>/...) don't regenerate the repo-wide reports: every branch would change
 # them differently and they'd conflict on merge. main regenerates them when the work lands.
 case "$(git rev-parse --abbrev-ref HEAD)" in agent/*) exit 0 ;; esac

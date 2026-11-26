@@ -38,9 +38,9 @@
   <rect x="194.7" y="316" width="0.0" height="18" class="partial"/>
   <text x="24" y="352" class="detail">4,351 of 15,092 functions have real names (not func_ placeholders)</text>
   <text x="24" y="380" class="label">Variable names</text>
-  <text x="616" y="380" class="pct" text-anchor="end">0.73%</text>
+  <text x="616" y="380" class="pct" text-anchor="end">0.74%</text>
   <rect x="24" y="390" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="390" width="4.3" height="18" rx="4" class="done"/>
-  <rect x="28.3" y="390" width="0.0" height="18" class="partial"/>
-  <text x="24" y="426" class="detail">248 of 33,780 data symbols have real names (not D_/jtbl_ placeholders)</text>
+  <rect x="24" y="390" width="4.4" height="18" rx="4" class="done"/>
+  <rect x="28.4" y="390" width="0.0" height="18" class="partial"/>
+  <text x="24" y="426" class="detail">249 of 33,780 data symbols have real names (not D_/jtbl_ placeholders)</text>
 </svg>
