@@ -16,6 +16,7 @@ public:
     virtual const t4Vector& getPosition();
     virtual const t4Matrix& getTransform();
     virtual int getAIIndex();
+    virtual bool isHuman();
 };
 
 #endif /* AI_BEING_H */

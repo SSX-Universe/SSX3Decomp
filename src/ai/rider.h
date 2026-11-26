@@ -128,7 +128,9 @@ public:
     /* 0x864 */ char Unknown864[0x8];
     /* 0x86C */ int AIIndex; // PSP 0x1414
     /* 0x870 */ int ViewIndex; // PSP 0x1418
-    /* 0x874 */ char Unknown874[0xC];
+    /* 0x874 */ bool Human; // PSP 0x141C
+    /* 0x878 */ bool Actor;
+    /* 0x87C */ bool Local;
     /* 0x880 */ int LoadingState; // eLoadState in the PSP build (0x1424); 7 = loaded
     /* 0x884 */ char Unknown884[0x18];
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
