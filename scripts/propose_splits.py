@@ -4,7 +4,8 @@
 Only game code is considered (after crt0, up to the end of world/, where the libraries start). A function
 is placed in a file on evidence:
   1. class: its mangled class already lives in exactly one existing unit, or its name matches a known
-     source file (cRiderHandler -> ai/riderhandler; files from src/ and the prototype list in src/readme.md);
+     source file (cRiderHandler -> ai/riderhandler; files from src/ and the prototype list in src/readme.md),
+     or the PSP debug info puts every function of that class in one source file (psp_class_srcfiles.tsv);
   2. constants: it loads a string, jump table or float constant that lies inside the .rodata or .lit4
      range used by one file's known functions (each file's constants are contiguous, in link order);
   3. callers: every placed function that calls it is in the same file (a static helper).
@@ -14,6 +15,7 @@ between two different files stay in asm. Functions between two pieces of the sam
 
     python3 scripts/propose_splits.py            write the plan to docs/split_proposals.txt
     python3 scripts/propose_splits.py --apply    apply it: edit config/ssx3_us.yaml and the .cpp files
+    ... --only unit[,unit...]                     plan/apply only placements into these units
 Run `python3 configure.py -c -o` and scripts/verify_build.sh afterwards.
 """
 import glob, os, re, sys
@@ -74,6 +76,23 @@ def known_files():
             if line.endswith(".cpp") and "/" in line:
                 files.add(line[:-4])
     return files
+
+
+PSP_CLASS_FILES = "/mnt/c/Ghidra/agent_export/SSXOnTour_PSP/dwarf/psp_class_srcfiles.tsv"
+
+
+def psp_class_files():
+    """class -> source file (without .cpp), for classes whose PSP functions all lie in one file."""
+    out = {}
+    if not os.path.exists(PSP_CLASS_FILES):
+        return out
+    for line in open(PSP_CLASS_FILES, encoding="utf-8", errors="replace"):
+        parts = line.rstrip("\n").split("\t")
+        # psp*.cpp files are the PSP platform layer; the PS2 has its own (ps2*) code there
+        if len(parts) >= 4 and parts[2].isdigit() and parts[2] == parts[3] and parts[1].endswith(".cpp") \
+                and not os.path.basename(parts[1]).startswith("psp"):
+            out[parts[0]] = parts[1][:-4]
+    return out
 
 
 def load_symbols():
@@ -226,6 +245,7 @@ def plan():
                 funcs.append(dict(addr=a, name=n, text=t, owner=None, seg=s, fixed=False))
     funcs.sort(key=lambda f: f["addr"])
     learned = {c: next(iter(u)) for c, u in cls_units.items() if len(u) == 1}
+    psp_files = psp_class_files()
 
     def class_file(name):
         c = class_of(name)
@@ -237,7 +257,9 @@ def plan():
             return None
         base = c[1:].lower() if len(c) > 1 and c[0] in "ct" and c[1].isupper() else c.lower()
         cands = by_base.get(base, [])
-        return cands[0] if len(cands) == 1 else None
+        if len(cands) == 1:
+            return cands[0]
+        return psp_files.get(c)
 
     # gaps: maximal runs of non-fixed functions between fixed units
     gaps, cur = [], None
@@ -629,6 +651,12 @@ def apply(lines, segs, game, gaps):
 
 def main():
     lines, segs, game, gaps = plan()
+    if "--only" in sys.argv:
+        only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
+        for g in gaps:
+            for f in g["funcs"]:
+                if f["owner"] is not None and f["owner"] not in only:
+                    f["owner"], f["why"] = None, ""
     placed = report(gaps)
     print(f"placed {sum(placed.values())} functions in {len(placed)} files -> {OUT}")
     if "--apply" in sys.argv:

@@ -16,7 +16,7 @@ Snapshot as of 2026-11-26.
 | Not started | 13,406 | 88.83% |
 | **Total** | **15,092** | |
 
-Code matched: 107,040 of 3,321,120 bytes (3.22%).
+Code matched: 107,040 of 3,321,416 bytes (3.22%).
 
 ## Per-file summary
 
@@ -74,9 +74,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxstring` | 7 | 0 | 41 | 48 |
 | `camera/camera` | 7 | 0 | 16 | 23 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
+| `fe/ovstatepause` | 7 | 0 | 21 | 28 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `sound/icepick/worldtriggermanager` | 7 | 0 | 31 | 38 |
-| `fe/ovstatepause` | 6 | 0 | 2 | 8 |
 | `main/game` | 6 | 0 | 31 | 37 |
 | `scripter/scriptobjcammgr` | 6 | 0 | 11 | 17 |
 | `sound/bankmonitor` | 6 | 0 | 13 | 19 |
@@ -130,7 +130,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/tags` | 3 | 0 | 37 | 40 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `fe/festateprofile` | 3 | 0 | 15 | 18 |
-| `fe/ovstates` | 3 | 0 | 3 | 6 |
+| `fe/ovstates` | 3 | 0 | 34 | 37 |
 | `intersect/riderspheretree` | 2 | 1 | 6 | 9 |
 | `main/ssxapp` | 3 | 0 | 14 | 17 |
 | `network/commchannel` | 3 | 0 | 0 | 3 |
@@ -149,9 +149,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/felocale` | 2 | 0 | 6 | 8 |
 | `fe/festaterewards` | 2 | 0 | 118 | 120 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
+| `fe/ovstatemap` | 2 | 0 | 57 | 59 |
 | `fe/ovstatemission` | 2 | 0 | 2 | 4 |
 | `input/inputmap` | 2 | 0 | 5 | 7 |
 | `intersect/intersect` | 2 | 0 | 9 | 11 |
+| `main/loadscreens` | 2 | 0 | 35 | 37 |
 | `main/occlude` | 2 | 0 | 2 | 4 |
 | `scripter/scriptentitycam` | 2 | 0 | 1 | 3 |
 | `scripter/scriptobjtransition` | 2 | 0 | 2 | 4 |
@@ -168,9 +170,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cExecutionMan_prepause` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMenuItem_zeroValue` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_MAP_onMenuGainFocus` | 1 | 0 | 0 | 1 |
-| `_Unknown/cOVState_MAP_onWidgetCreate` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_onMenuGainFocus` | 1 | 0 | 0 | 1 |
-| `_Unknown/cOVTemplate_PauseMenu_onLoseFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_apply` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_readFromReplayFrame` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_renderModel` | 1 | 0 | 0 | 1 |
@@ -292,8 +292,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001F54A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002212C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00229F80` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00232710` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00232718` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00233B88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236AF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00237030` | 1 | 0 | 0 | 1 |
@@ -532,7 +530,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatedebug` | 1 | 0 | 1 | 2 |
 | `fe/festateoptions` | 1 | 0 | 59 | 60 |
 | `fe/ovstatelodge` | 1 | 0 | 3 | 4 |
-| `fe/ovstatemap` | 1 | 0 | 5 | 6 |
 | `fe/ovstateprofile` | 1 | 0 | 10 | 11 |
 | `fe/ovstaterewardslist` | 1 | 0 | 0 | 1 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
@@ -577,19 +574,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `101288`
 
-0 matching, 0 partial, 4 not started (4 total)
-
-### `101DE8`
-
-0 matching, 0 partial, 32 not started (32 total)
-
-### `1097F0`
-
-0 matching, 0 partial, 17 not started (17 total)
-
-### `10B778`
-
-0 matching, 0 partial, 31 not started (31 total)
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `10F9A0`
 
@@ -597,7 +582,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `113138`
 
-0 matching, 0 partial, 67 not started (67 total)
+0 matching, 0 partial, 42 not started (42 total)
 
 ### `11FD48`
 
@@ -641,11 +626,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `132B50`
 
-0 matching, 0 partial, 18 not started (18 total)
-
-### `133720`
-
-0 matching, 0 partial, 10 not started (10 total)
+0 matching, 0 partial, 3 not started (3 total)
 
 ### `1342C8`
 
@@ -2353,15 +2334,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `F86B8`
 
-0 matching, 0 partial, 14 not started (14 total)
+0 matching, 0 partial, 11 not started (11 total)
 
-### `F9728`
+### `FC180`
 
-0 matching, 0 partial, 4 not started (4 total)
-
-### `FA188`
-
-0 matching, 0 partial, 19 not started (19 total)
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `FD878`
 
@@ -2415,14 +2392,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cOVState_MAP::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
 
-### `_Unknown/cOVState_MAP_onWidgetCreate`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cOVState_MAP::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 8 |
-
 ### `_Unknown/cOVState_PAUSE_ONLINE_ERROR_onMenuGainFocus`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2430,14 +2399,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVState_PAUSE_ONLINE_ERROR::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
-
-### `_Unknown/cOVTemplate_PauseMenu_onLoseFocus`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cOVTemplate_PauseMenu::onLoseFocus(cUIState *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cObjNode_apply`
 
@@ -3406,22 +3367,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00229F80()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00232710`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00232710()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00232718`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00232718()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00233B88`
 
@@ -5441,10 +5386,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `apt/aptloadingscreen`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `be/be`
 
 2 matching, 0 partial, 8 not started (10 total)
@@ -6142,7 +6083,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatehud`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 26 not started (26 total)
 
 ### `fe/ovstatelodge`
 
@@ -6154,10 +6095,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatemap`
 
-1 matching, 0 partial, 5 not started (6 total)
+2 matching, 0 partial, 57 not started (59 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cOVState_MAP::onWidgetCreate(cUIThing *)` | Matching | 100.00% | 8 |
 | `cUITemplate_MAP::onGainTransition(bool)` | Matching | 94.95% | 80 |
 
 ### `fe/ovstatemission`
@@ -6175,10 +6117,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatepause`
 
-6 matching, 0 partial, 2 not started (8 total)
+7 matching, 0 partial, 21 not started (28 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cOVTemplate_PauseMenu::onLoseFocus(cUIState *)` | Matching | 100.00% | 8 |
 | `cOVTemplate_PauseMenu::onInputBegin(cUIInput *)` | Matching | 100.00% | 8 |
 | `cOVState_PAUSE_COMPETE::onCreateScreen` | Matching | 95.77% | 104 |
 | `cOVState_PAUSE_BIGCHAL::onCreateScreen` | Matching | 95.77% | 104 |
@@ -6204,7 +6147,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstates`
 
-3 matching, 0 partial, 3 not started (6 total)
+3 matching, 0 partial, 34 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6467,7 +6410,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/loadscreens`
 
-0 matching, 0 partial, 9 not started (9 total)
+2 matching, 0 partial, 35 not started (37 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00232710()` | Matching | 100.00% | 8 |
+| `func_00232718()` | Matching | 100.00% | 8 |
 
 ### `main/memcard`
 

@@ -1,5 +1,25 @@
 #include "common.h"
+#include "_Unknown/cOVTemplate_PauseMenu.h"
 #include "fe/ovstatepause.h"
+
+INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVTemplate_PauseMenu);
+
+INCLUDE_ASM("fe/ovstatepause", onGainTransition__21cOVTemplate_PauseMenub);
+
+INCLUDE_ASM("fe/ovstatepause", onGainFocus__21cOVTemplate_PauseMenuP8cUIState);
+
+INCLUDE_ASM("fe/ovstatepause", onLoseFocus__21cOVTemplate_PauseMenuP8cUIState);
+#ifdef SKIP_ASM
+void cOVTemplate_PauseMenu::onLoseFocus(cUIState *) {}
+#endif
+
+INCLUDE_ASM("fe/ovstatepause", onUpdate__21cOVTemplate_PauseMenu);
+
+INCLUDE_ASM("fe/ovstatepause", onDestroyScreen__21cOVTemplate_PauseMenu);
+
+INCLUDE_ASM("fe/ovstatepause", onWidgetMenu__21cOVTemplate_PauseMenuP7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__21cOVTemplate_PauseMenuP8cUIThingUi);
 
 INCLUDE_ASM("fe/ovstatepause", onInputBegin__21cOVTemplate_PauseMenuP8cUIInput);
 #ifdef SKIP_ASM
@@ -87,4 +107,28 @@ void cOVState_PAUSE_QUICKPLAY::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVState_PAUSE_ONLINE);
+
+INCLUDE_ASM("fe/ovstatepause", onCreateScreen__22cOVState_PAUSE_OPTIONS);
+
+INCLUDE_ASM("fe/ovstatepause", onPreRender2D__22cOVState_PAUSE_OPTIONS);
+
+INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__22cOVState_PAUSE_OPTIONSP8cUIThingUi);
+
+INCLUDE_ASM("fe/ovstatepause", onUpdate__22cOVState_PAUSE_OPTIONS);
+
+INCLUDE_ASM("fe/ovstatepause", onWidgetMenu__22cOVState_PAUSE_OPTIONSP7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/ovstatepause", onWidgetListBox__22cOVState_PAUSE_OPTIONSP10cUIListBoxUi);
+
+INCLUDE_ASM("fe/ovstatepause", onWidgetPair__22cOVState_PAUSE_OPTIONSP7cUIPairUi);
+
+INCLUDE_ASM("fe/ovstatepause", onCreateScreen__27cOVState_PAUSE_ONLINE_ERROR);
+
+INCLUDE_ASM("fe/ovstatepause", onGainTransition__27cOVState_PAUSE_ONLINE_ERRORb);
+
+INCLUDE_ASM("fe/ovstatepause", func_001FAF10);
+
+INCLUDE_ASM("fe/ovstatepause", func_001FAFF8);
+
+INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__27cOVState_PAUSE_ONLINE_ERRORP8cUIThingUi);
 

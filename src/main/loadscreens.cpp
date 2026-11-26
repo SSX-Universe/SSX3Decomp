@@ -1,5 +1,65 @@
 #include "common.h"
 
+INCLUDE_ASM("main/loadscreens", __11cFadeScreen);
+
+INCLUDE_ASM("main/loadscreens", loseFocus__11cFadeScreen);
+
+INCLUDE_ASM("main/loadscreens", update__11cFadeScreen);
+
+INCLUDE_ASM("main/loadscreens", drawFade__11cFadeScreen);
+
+INCLUDE_ASM("main/loadscreens", update__14cLoadIndicator);
+
+INCLUDE_ASM("main/loadscreens", render__14cLoadIndicator);
+
+INCLUDE_ASM("main/loadscreens", __15cPreStartScreen);
+
+INCLUDE_ASM("main/loadscreens", update__15cPreStartScreen);
+
+INCLUDE_ASM("main/loadscreens", render__15cPreStartScreen);
+
+INCLUDE_ASM("main/loadscreens", func_00232510);
+
+INCLUDE_ASM("main/loadscreens", _$_15cInitLoadScreen);
+
+INCLUDE_ASM("main/loadscreens", load__15cInitLoadScreen);
+
+INCLUDE_ASM("main/loadscreens", update__15cInitLoadScreen);
+
+INCLUDE_ASM("main/loadscreens", render__15cInitLoadScreen);
+
+INCLUDE_ASM("main/loadscreens", loseFocus__15cInitLoadScreen);
+
+INCLUDE_ASM("main/loadscreens", func_00232710__Fv);
+#ifdef SKIP_ASM
+void func_00232710() {}
+#endif
+
+INCLUDE_ASM("main/loadscreens", func_00232718__Fv);
+#ifdef SKIP_ASM
+void func_00232718() {}
+#endif
+
+INCLUDE_ASM("main/loadscreens", __18cPreGameLoadScreen);
+
+INCLUDE_ASM("main/loadscreens", __16cPreFELoadScreen);
+
+INCLUDE_ASM("main/loadscreens", func_00232750);
+
+INCLUDE_ASM("main/loadscreens", func_00232780);
+
+INCLUDE_ASM("main/loadscreens", func_002327B0);
+
+INCLUDE_ASM("main/loadscreens", func_002327E8);
+
+INCLUDE_ASM("main/loadscreens", func_00232820);
+
+INCLUDE_ASM("main/loadscreens", func_002328A8);
+
+INCLUDE_ASM("main/loadscreens", func_00232930);
+
+INCLUDE_ASM("main/loadscreens", update__16cPreFELoadScreen);
+
 INCLUDE_ASM("main/loadscreens", func_00232AE0);
 
 INCLUDE_ASM("main/loadscreens", func_00232B28);
@@ -18,3 +78,4 @@ INCLUDE_ASM("main/loadscreens", func_00232E20);
 
 INCLUDE_ASM("main/loadscreens", cGameLoadScreen_loadTexture);
 
+INCLUDE_ASM("main/loadscreens", gainFocus__15cGameLoadScreen);

@@ -363,25 +363,19 @@ segments:
       - [0xf83a8, asm]
       - [0xf84e0, cpp, fe/ovstatemission]
       - [0xf86b8, asm]
-      - [0xf9720, cpp, _Unknown/cOVTemplate_PauseMenu_onLoseFocus]  # needs to be sorted
-      - [0xf9728, asm]
-      - [0xf9df0, cpp, fe/ovstatepause]
-      - [0xfa188, asm]
+      - [0xf9168, cpp, fe/ovstatepause]
+      - [0xfc180, asm]
       - [0xfcbd8, cpp, fe/ovstatenewrecord]
       - [0xfd878, asm]
       - [0x101218, cpp, fe/ovstaterewardslist]
       - [0x101288, asm]
-      - [0x1019d0, cpp, fe/ovstatemap]
-      - [0x101de8, asm]
-      - [0x1097e8, cpp, _Unknown/cOVState_MAP_onWidgetCreate]  # needs to be sorted
-      - [0x1097f0, asm]
+      - [0x101388, cpp, fe/ovstatemap]
       - [0x10b1a8, cpp, fe/ovstates]
-      - [0x10b778, asm]
       - [0x10f938, cpp, fe/ovstatetrophy]
       - [0x10f9a0, asm]
       - [0x112220, cpp, fe/ovstateprofile]
       - [0x113138, asm]
-      - [0x11fa00, cpp, fe/ovstatehud]
+      - [0x11dba0, cpp, fe/ovstatehud]
       - [0x11fd48, asm]
       - [0x1222c0, cpp, _Unknown/func_002212C0]  # needs to be sorted
       - [0x1222c8, asm]
@@ -402,11 +396,7 @@ segments:
       - [0x12dce8, cpp, main/sectionman]
       - [0x12f3b8, cpp, main/game]
       - [0x132b50, asm]
-      - [0x133710, cpp, _Unknown/func_00232710]  # needs to be sorted
-      - [0x133718, cpp, _Unknown/func_00232718]  # needs to be sorted
-      - [0x133720, asm]
-      - [0x133ae0, cpp, main/loadscreens]
-      - [0x134260, cpp, apt/aptloadingscreen]
+      - [0x132cd0, cpp, main/loadscreens]
       - [0x1342c8, asm]
       - [0x134b88, cpp, _Unknown/func_00233B88]  # needs to be sorted
       - [0x134b90, asm]

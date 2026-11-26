@@ -1,5 +1,12 @@
 #include "common.h"
+#include "_Unknown/cOVState_MAP.h"
 #include "fe/ovstatemap.h"
+
+INCLUDE_ASM("fe/ovstatemap", func_00200388);
+
+INCLUDE_ASM("fe/ovstatemap", func_002006B8);
+
+INCLUDE_ASM("fe/ovstatemap", onCreateScreen__15cUITemplate_MAPP9cUIScreenP8cUIState);
 
 INCLUDE_ASM("fe/ovstatemap", func_002009D0);
 
@@ -24,4 +31,107 @@ INCLUDE_ASM("fe/ovstatemap", func_00200AF0);
 INCLUDE_ASM("fe/ovstatemap", isMapEventCompleted__15cUITemplate_MAPG12tMapLocation9eBEPeakID);
 
 INCLUDE_ASM("fe/ovstatemap", isMapEventLocked__15cUITemplate_MAP12eBEGameEvent9eBEPeakID);
+
+INCLUDE_ASM("fe/ovstatemap", setupMenus__15cUITemplate_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", setupEventUnlock__15cUITemplate_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", setupPeakUnlock__15cUITemplate_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", func_00201868);
+
+INCLUDE_ASM("fe/ovstatemap", onWidgetEvent__15cUITemplate_MAPP8cUIThingUi);
+
+INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__15cUITemplate_MAPP7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/ovstatemap", onInputBegin__15cUITemplate_MAPP8cUIInput);
+
+INCLUDE_ASM("fe/ovstatemap", onInputAlways__15cUITemplate_MAPP8cUIInput);
+
+INCLUDE_ASM("fe/ovstatemap", onUpdate__15cUITemplate_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", setupLayout__15cUITemplate_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", setupMenuFocus__15cUITemplate_MAP9eMapState);
+
+INCLUDE_ASM("fe/ovstatemap", setupMapPic__15cUITemplate_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", setupPopup__15cUITemplate_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", setShowInfo__15cUITemplate_MAPb);
+
+INCLUDE_ASM("fe/ovstatemap", setupPeakInfo__15cUITemplate_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", getMedalStr__15cUITemplate_MAPi);
+
+INCLUDE_ASM("fe/ovstatemap", setupPeakGoals__15cUITemplate_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", showEventPath__15cUITemplate_MAPPc);
+
+INCLUDE_ASM("fe/ovstatemap", setupLocationInfo__15cUITemplate_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", func_002083D8);
+
+INCLUDE_ASM("fe/ovstatemap", setWidgetUnHiliteColor__15cUITemplate_MAPP7cUITextb);
+
+INCLUDE_ASM("fe/ovstatemap", func_00208498);
+
+INCLUDE_ASM("fe/ovstatemap", func_00208518);
+
+INCLUDE_ASM("fe/ovstatemap", func_00208538);
+
+INCLUDE_ASM("fe/ovstatemap", func_00208558);
+
+INCLUDE_ASM("fe/ovstatemap", func_00208588);
+
+INCLUDE_ASM("fe/ovstatemap", func_002085B8);
+
+INCLUDE_ASM("fe/ovstatemap", func_00208610);
+
+INCLUDE_ASM("fe/ovstatemap", func_00208638);
+
+INCLUDE_ASM("fe/ovstatemap", func_00208658);
+
+INCLUDE_ASM("fe/ovstatemap", func_00208678);
+
+INCLUDE_ASM("fe/ovstatemap", onCreateScreen__12cOVState_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", onWidgetCreate__12cOVState_MAPP8cUIThing);
+#ifdef SKIP_ASM
+void cOVState_MAP::onWidgetCreate(cUIThing *) {}
+#endif
+
+INCLUDE_ASM("fe/ovstatemap", onGainTransition__12cOVState_MAPb);
+
+INCLUDE_ASM("fe/ovstatemap", onGainFocus__12cOVState_MAPP8cUIState);
+
+INCLUDE_ASM("fe/ovstatemap", onDestroyScreen__12cOVState_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", setupScreenExit__12cOVState_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", onWidgetEvent__12cOVState_MAPP8cUIThingUi);
+
+INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__12cOVState_MAPP7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/ovstatemap", setupMapPic__12cOVState_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", setupPopup__12cOVState_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", onInputAlways__12cOVState_MAPP8cUIInput);
+
+INCLUDE_ASM("fe/ovstatemap", onUpdate__12cOVState_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", setWidgetHiliteColor__12cOVState_MAPP7cUITextb);
+
+INCLUDE_ASM("fe/ovstatemap", setWidgetUnHiliteColor__12cOVState_MAPP7cUITextb);
+
+INCLUDE_ASM("fe/ovstatemap", setupPlayerIndicator__12cOVState_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", setupLocalSessionList__12cOVState_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", showIndicators__12cOVState_MAP);
+
+INCLUDE_ASM("fe/ovstatemap", func_00209FD0);
+
+INCLUDE_ASM("fe/ovstatemap", cleanupIndicators__12cOVState_MAP);
 

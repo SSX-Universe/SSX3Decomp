@@ -71,3 +71,65 @@ void cOVState::onWidgetEvent(cUIThing* widget, unsigned int event)
 
 INCLUDE_ASM("fe/ovstates", triggerTextFade__8cOVStatePcT1);
 
+INCLUDE_ASM("fe/ovstates", onCreateScreen__12cPDATemplate);
+
+INCLUDE_ASM("fe/ovstates", func_0020A8B0);
+
+INCLUDE_ASM("fe/ovstates", func_0020A8F8);
+
+INCLUDE_ASM("fe/ovstates", triggerOverlay__15cOVStateManager12tOVStateEnum);
+
+INCLUDE_ASM("fe/ovstates", func_0020BAB8);
+
+INCLUDE_ASM("fe/ovstates", func_0020CA10);
+
+INCLUDE_ASM("fe/ovstates", func_0020CB58);
+
+INCLUDE_ASM("fe/ovstates", func_0020CBA0);
+
+INCLUDE_ASM("fe/ovstates", func_0020CBE8);
+
+INCLUDE_ASM("fe/ovstates", func_0020CC60);
+
+INCLUDE_ASM("fe/ovstates", func_0020CCF8);
+
+INCLUDE_ASM("fe/ovstates", func_0020CFD0);
+
+INCLUDE_ASM("fe/ovstates", cOVStateManager_addPDATemplate);
+
+INCLUDE_ASM("fe/ovstates", removePDATemplate__15cOVStateManager);
+
+INCLUDE_ASM("fe/ovstates", func_0020D1D8);
+
+INCLUDE_ASM("fe/ovstates", func_0020D308);
+
+INCLUDE_ASM("fe/ovstates", func_0020D318);
+
+INCLUDE_ASM("fe/ovstates", onCreateScreen__18cOVTemplate_Dialog);
+
+INCLUDE_ASM("fe/ovstates", func_0020D4F0);
+
+INCLUDE_ASM("fe/ovstates", func_0020D568);
+
+INCLUDE_ASM("fe/ovstates", onWidgetEvent__18cOVTemplate_DialogP8cUIThingUi);
+
+INCLUDE_ASM("fe/ovstates", func_0020DBD0);
+
+INCLUDE_ASM("fe/ovstates", onCreateScreen__15cOVState_REPLAY);
+
+INCLUDE_ASM("fe/ovstates", onWidgetCreate__15cOVState_REPLAYP8cUIThing);
+
+INCLUDE_ASM("fe/ovstates", onWidgetMenu__15cOVState_REPLAYP7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/ovstates", onInputBegin__15cOVState_REPLAYP8cUIInput);
+
+INCLUDE_ASM("fe/ovstates", onUpdate__15cOVState_REPLAY);
+
+INCLUDE_ASM("fe/ovstates", setupCameraName__15cOVState_REPLAY);
+
+INCLUDE_ASM("fe/ovstates", setupTicker__15cOVState_REPLAY);
+
+INCLUDE_ASM("fe/ovstates", onRender2D__8cOVState);
+
+INCLUDE_ASM("fe/ovstates", onUpdate__8cOVState);
+
