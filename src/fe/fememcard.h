@@ -15,7 +15,20 @@ public:
     virtual void onDestroyScreen();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 
-    void updateSkip();
+    // Slots 25-35 of the retail vtable (0x46C980). Slots with no known name are placeholders.
+    virtual bool allowPauseMenu();
+    virtual void unknownSlot26();
+    virtual void unknownSlot27();
+    virtual void unknownSlot28();
+    virtual void unknownSlot29();
+    virtual void unknownSlot30();
+    virtual void updateStart();
+    virtual void updateSkip();
+    virtual void unknownSlot33();
+    virtual void triggerArrowPulse(const char* pName, const char* pTarget);
+    virtual void triggerDisplayState(int state);
+
+    static void callbackDisplayNoFiles();
     bool onLoseTransition();
     void exit();
     void exitSave();
