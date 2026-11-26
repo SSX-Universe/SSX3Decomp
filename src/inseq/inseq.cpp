@@ -46,6 +46,14 @@ INCLUDE_ASM("inseq/inseq", __6cInSeqPcUiiP10cInSeqComm);
 INCLUDE_ASM("inseq/inseq", func_002728D0);
 
 INCLUDE_ASM("inseq/inseq", UpdateFrame__6cInSeq);
+#ifdef SKIP_ASM
+void cInSeq::UpdateFrame()
+{
+    for (tScriptMainNode* node = mpScriptUsed; node != 0; node = node->pNext) {
+        node->script.UpdateFrame();
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", ReadyPlayer__6cInSeqPCc);
 
