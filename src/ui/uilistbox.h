@@ -12,6 +12,7 @@ class cUIListBox : public cUIThing {
 public:
     cFont* getFont();
     void setCurrentEntryByIndex(unsigned char index);
+    void* getCurrentEntryData() const;
 
     struct tAttrListBox {
         unsigned char mFont : 2;
@@ -22,7 +23,17 @@ public:
     };
 
     /* 0x074 */ tAttrListBox mAttrListBox;
-    /* 0x075 */ char Unknown075[0x2A3];
+    /* 0x075 */ char Unknown075[0x23];
+
+    struct tListBoxEntry {
+        /* 0x00 */ unsigned int mStringID;
+        /* 0x04 */ const unsigned short* mpString;
+        /* 0x08 */ const char* mpAsciiString;
+        /* 0x0C */ void* mpData;
+        /* 0x10 */ char mUnicodeBufferSize;
+    };
+
+    /* 0x098 */ tListBoxEntry mpEntries[32];
     /* 0x318 */ unsigned char mNumEntries; // PSP 0x330
     /* 0x319 */ unsigned char mCurrentEntry;
 };
