@@ -15,6 +15,7 @@ class cAnimNode : public cAnimNodeState, public cMoveNode {
 public:
     cAnimNode(const int id, tObjNodeType type, tInstanceRecord* instance);
     virtual ~cAnimNode();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x40 */ char Unknown40[0x10];
 };
