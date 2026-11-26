@@ -226,6 +226,20 @@ int cBENewPlayerInterface::getRiderCheatCharID(int rider) const
 #endif
 
 INCLUDE_ASM("be/beintplayer", setPlayerCharID__21cBENewPlayerInterfaceii);
+#ifdef SKIP_ASM
+// A mission man always uses the first player's character.
+void cBENewPlayerInterface::setPlayerCharID(int player, int charID)
+{
+    if (cBELibrary::playerDB[player].iIsMissionMan == 1)
+    {
+        cBELibrary::playerDB[player].cCharacterID = cBELibrary::playerDB[0].cCharacterID;
+    }
+    else
+    {
+        cBELibrary::playerDB[player].cCharacterID = charID;
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", getPlayerCharID__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
