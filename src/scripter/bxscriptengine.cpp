@@ -178,6 +178,23 @@ int cBXScriptEngine::GetRequestScriptIndex(int requestHandle)
 INCLUDE_ASM("scripter/bxscriptengine", IsRequestPlaybackEnding__15cBXScriptEnginei);
 
 INCLUDE_ASM("scripter/bxscriptengine", ResetInstVars__15cBXScriptEngine);
+#ifdef SKIP_ASM
+void cBXScriptEngine::ResetInstVars()
+{
+    mpInSeq = 0;
+    mpInSeqHeap = 0;
+    for (int i = 0; i < 16; i++) {
+        mScriptRequests[i].requestHandle = i;
+        mScriptRequests[i].requestType = keScriptRequestType_Unused;
+        mScriptRequests[i].pPlayer = 0;
+        mScriptRequests[i].state = keScriptRequestState_Invalid;
+        mScriptRequests[i].purgeAfterPlay = 0;
+        mScriptRequests[i].loadPending = 0;
+        mScriptRequests[i].playSpeedRequest = 0.0f;
+        mScriptRequests[i].loadingScriptIndex = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", UpdatePendingRequestState__15cBXScriptEngineP18tScriptRequestInfo);
 
