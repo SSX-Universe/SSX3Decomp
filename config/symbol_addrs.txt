@@ -4235,6 +4235,7 @@ setUnicodeStringWrap__7cUITextPCUs = 0x003A0D00; //type:func
 setUnicodeString__7cUITextPCUs = 0x003A0E90; //type:func
 setUnicodeStringPrivate__7cUITextPCUs = 0x003A0EB0; //type:func
 setUnicodeStringByID__7cUITextUi = 0x003A1000; //type:func
+clearBuffer__13cUITextScroll = 0x003A18C0; //type:func
 allocLine__13cUITextScroll = 0x003A1958; //type:func
 cUITextScroll_addUnicodeString = 0x003A1BF8; //type:func
 setUnicodeStringWrap__13cUITextScrollPCUs = 0x003A1CF0; //type:func
