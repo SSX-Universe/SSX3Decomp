@@ -99,6 +99,12 @@ void cCamera::setCurrentController(eCamControllerType type)
 #endif
 
 INCLUDE_ASM("camera/camera", snapResultAlgorithm__7cCamera);
+#ifdef SKIP_ASM
+void cCamera::snapResultAlgorithm()
+{
+    ResultAlgorithm.snapCurrent();
+}
+#endif
 
 INCLUDE_ASM("camera/camera", func_0015E050);
 
