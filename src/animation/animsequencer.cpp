@@ -54,6 +54,17 @@ void cAnimSequence::fadeOutAndExpire(float time)
 #endif
 
 INCLUDE_ASM("animation/animsequencer", addTrigger__13cAnimSequencefi);
+#ifdef SKIP_ASM
+void cAnimSequence::addTrigger(float time, int trigger)
+{
+    tTrigger* t = new ("AnimTrigger", 0x20000000, 0) tTrigger;
+    t->ID = trigger;
+    t->IsEndTrigger = false;
+    t->TriggerTime = time;
+    t->Next = Triggers;
+    Triggers = t;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", addEndTrigger__13cAnimSequencei);
 #ifdef SKIP_ASM
