@@ -92,6 +92,24 @@ struct tBoundBox {
 // info. Size 0x40.
 struct t4Matrix {
     /* 0x00 */ t4Vector Unknown00[4];
+
+    static const t4Matrix Identity;
+
+    // VU0 copy of the identity matrix (t4mat::setIdentity in the PSP build).
+    void setIdentity()
+    {
+        asm volatile("lqc2 $vf1, 0x0(%1)\n"
+                     "lqc2 $vf2, 0x10(%1)\n"
+                     "lqc2 $vf3, 0x20(%1)\n"
+                     "lqc2 $vf4, 0x30(%1)\n"
+                     "sqc2 $vf1, 0x0(%0)\n"
+                     "sqc2 $vf2, 0x10(%0)\n"
+                     "sqc2 $vf3, 0x20(%0)\n"
+                     "sqc2 $vf4, 0x30(%0)"
+                     :
+                     : "r"(this), "r"(&Identity)
+                     : "memory");
+    }
 };
 
 #endif /* VECTOR_H */
