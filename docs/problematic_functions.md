@@ -321,12 +321,6 @@ at the end. Tried: a switch on cases 2-5 (compare tree), `event >= 2 && event <=
 forms as ternaries, early returns, if/else, and with or without a `result` local (best: a local initialised
 to 0 and assigned the ternary).
 
-## network/gamecomm: calcLatency__9cGameComm (80%)
-
-Behaviour and size match. Retail keeps 0x114 in f0 and 0x118 in f1 and does `max.s f1, f1, f0`; with
-EA::Math::fMax the two float registers come out swapped. Tried both argument orders, locals for either value,
-const references and a result local (all 80%); a ternary compiles to a branch (39%).
-
 ## visualfx/lensfx: AddHalo__10cLensFxManP11tHaloRecordi (75%)
 
 Same behaviour. Retail forms the halo address once, then stores through two extra copies of it (`daddu a2, v1`

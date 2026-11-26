@@ -111,10 +111,10 @@ INCLUDE_ASM("network/gamecomm", asyncWriteUpdate__9cGameComm);
 INCLUDE_ASM("network/gamecomm", calcLatency__9cGameComm);
 #ifdef SKIP_ASM
 // The larger of the two players' network latencies, but at least one timer tick.
-// Partial: float registers differ, see docs/problematic_functions.md.
+// The g++ maximum operator (>?) gives the retail max.s register order; EA::Math::fMax swaps them.
 void cGameComm::calcLatency()
 {
-    mLatency = EA::Math::fMax(mNetLatency[1], mNetLatency[0]);
+    mLatency = mNetLatency[1] >? mNetLatency[0];
     if (mLatency < SSXApp->TimerPeriod) {
         mLatency = SSXApp->TimerPeriod;
     }
