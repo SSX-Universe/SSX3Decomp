@@ -55,6 +55,13 @@ void cAI::resolveRace()
 #endif
 
 INCLUDE_ASM("ai/ai", initFreeride__3cAI);
+#ifdef SKIP_ASM
+void cAI::initFreeride()
+{
+    commonInit(false);
+    setRaceRankType(AI_RR_None);
+}
+#endif
 
 INCLUDE_ASM("ai/ai", setRaceRankType__3cAI13tRaceRankType);
 
