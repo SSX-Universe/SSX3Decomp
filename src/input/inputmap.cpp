@@ -42,4 +42,11 @@ INCLUDE_RODATA("input/inputmap", D_0048DD20);
 INCLUDE_RODATA("input/inputmap", D_0048DD30);
 
 INCLUDE_ASM("input/inputmap", getValue__9cInputMapP9cInputPadi);
+#ifdef SKIP_ASM
+float cInputMap::getValue(cInputPad* pad, int state)
+{
+    cInputExec exec;
+    return exec.execute(pad, &OpCodeBuf[MapOffset[state]]);
+}
+#endif
 
