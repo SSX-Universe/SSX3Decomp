@@ -23,6 +23,12 @@ struct tWorldMemBlock {
 class cWorldBlockAllocator {
 public:
     void releaseBlock(tWorldMemBlock* block);
+
+    /* 0x00 */ unsigned int m_uiBlockSize;
+    /* 0x04 */ unsigned int m_uiTotalBlocks;
+    /* 0x08 */ unsigned int m_uiNumFreeBlocks;
+    /* 0x0C */ tWorldMemBlock* m_pBlockArray;
+    /* 0x10 */ tWorldMemBlock* m_pFreeBlocks;
 };
 
 // The allocator for one loaded section's memory. Only the members used by decompiled code are declared.

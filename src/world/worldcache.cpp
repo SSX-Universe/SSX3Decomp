@@ -11,6 +11,15 @@ INCLUDE_ASM("world/worldcache", func_003A76C0);
 INCLUDE_ASM("world/worldcache", func_003A7768);
 
 INCLUDE_ASM("world/worldcache", releaseBlock__20cWorldBlockAllocatorP14tWorldMemBlock);
+#ifdef SKIP_ASM
+void cWorldBlockAllocator::releaseBlock(tWorldMemBlock* block)
+{
+    block->bActive = false;
+    block->pNext = m_pFreeBlocks;
+    m_pFreeBlocks = block;
+    m_uiNumFreeBlocks++;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", func_003A77B0);
 
