@@ -29,7 +29,7 @@ public:
     static cFlagManager* getFlagManager();
     static int getCurrentCameraNum();
     static bool runExpireScript(tInstanceRecord* instance);
-    static void runOnLoseFocusScript(tInstanceRecord* instance);
+    static bool runOnLoseFocusScript(tInstanceRecord* instance);
     static void runCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
     static const t4Vector& getCameraPosition(int view);
 };

@@ -6,7 +6,9 @@
 
 class cWScriptMan;
 class cWScriptTask;
+namespace luno {
 class cLunoTable;
+}
 class cReplayFramePtr;
 // A process script's entry in the world data. Size 0x40.
 struct tWScriptProcessData {
@@ -64,13 +66,13 @@ public:
 
     cWScriptProcess* getNext() const { return Next; }
     void setNext(cWScriptProcess* next) { Next = next; }
-    cLunoTable* getLocalTable() const { return Local; }
+    luno::cLunoTable* getLocalTable() const { return Local; }
     unsigned int getProcessId() const { return ProcessId; }
 
     /* 0x10 */ cWScriptMan* Manager;
     /* 0x14 */ cWScriptTask* Tasks;
     /* 0x18 */ cWScriptProcess* Next;
-    /* 0x1C */ cLunoTable* Local;
+    /* 0x1C */ luno::cLunoTable* Local;
     /* 0x20 */ unsigned int ProcessId;
     /* 0x24 */ unsigned int SectionId;
     /* 0x28 */ const char* ProcessScriptCode[3];

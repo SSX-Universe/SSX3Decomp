@@ -20,6 +20,17 @@ bool cObjectInterface::runExpireScript(tInstanceRecord* instance)
 #endif
 
 INCLUDE_ASM("util/objectinterface", runOnLoseFocusScript__16cObjectInterfaceP15tInstanceRecord);
+#ifdef SKIP_ASM
+// Runs the instance's on-lose-focus script; returns false if it has none.
+bool cObjectInterface::runOnLoseFocusScript(tInstanceRecord* instance)
+{
+    if (cWScriptMan::TheWScriptMan->hasOnLoseFocusScript(instance)) {
+        cWScriptMan::TheWScriptMan->doOnLoseFocusScript(instance);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", func_002D1A78);
 

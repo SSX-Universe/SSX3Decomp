@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,249 | 14.90% |
+| Matching | 2,253 | 14.93% |
 | Partial | 47 | 0.31% |
-| Not started | 12,796 | 84.79% |
+| Not started | 12,792 | 84.76% |
 | **Total** | **15,092** | |
 
-Code matched: 152,816 of 3,321,884 bytes (4.60%).
+Code matched: 153,112 of 3,321,884 bytes (4.61%).
 
 ## Per-file summary
 
@@ -55,6 +55,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fefullkeyboard` | 16 | 0 | 32 | 48 |
 | `render/particle` | 16 | 0 | 30 | 46 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
+| `wscript/wscriptprocess` | 16 | 0 | 9 | 25 |
 | `object/modifierblock` | 15 | 0 | 13 | 28 |
 | `path/pathsys` | 15 | 0 | 16 | 31 |
 | `ui/uiscreen` | 15 | 0 | 23 | 38 |
@@ -65,10 +66,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frame` | 13 | 0 | 18 | 31 |
 | `sound/ssxAudio` | 13 | 0 | 70 | 83 |
 | `ui/uidef` | 12 | 1 | 2 | 15 |
-| `wscript/wscriptprocess` | 13 | 0 | 12 | 25 |
 | `fe/ovstatepause` | 12 | 0 | 16 | 28 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `object/instancenode` | 11 | 0 | 26 | 37 |
+| `util/objectinterface` | 11 | 0 | 11 | 22 |
 | `world/world` | 11 | 0 | 8 | 19 |
 | `ai/rideranim` | 10 | 0 | 24 | 34 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
@@ -79,7 +80,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/particlenode` | 10 | 0 | 15 | 25 |
 | `object/splinemodifier` | 10 | 0 | 19 | 29 |
 | `replay/frameptr` | 10 | 0 | 5 | 15 |
-| `util/objectinterface` | 10 | 0 | 12 | 22 |
 | `world/chunkresolve` | 10 | 0 | 15 | 25 |
 | `ai/computer` | 9 | 0 | 66 | 75 |
 | `be/beintscore` | 9 | 0 | 12 | 21 |
@@ -8492,11 +8492,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/objectinterface`
 
-10 matching, 0 partial, 12 not started (22 total)
+11 matching, 0 partial, 11 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cObjectInterface::runExpireScript(tInstanceRecord *)` | Matching | 99.89% | 72 |
+| `cObjectInterface::runOnLoseFocusScript(tInstanceRecord *)` | Matching | 99.89% | 72 |
 | `cObjectInterface::getCameraPosition(int)` | Matching | 99.88% | 32 |
 | `cObjectInterface::getNash` | Matching | 99.75% | 16 |
 | `cObjectInterface::getFlagManager` | Matching | 99.75% | 16 |
@@ -8959,10 +8960,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptprocess`
 
-13 matching, 0 partial, 12 not started (25 total)
+16 matching, 0 partial, 9 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cWScriptProcess::processEnd` | Matching | 100.00% | 72 |
+| `cWScriptProcess::processComplete` | Matching | 100.00% | 72 |
+| `cWScriptProcess::end` | Matching | 95.00% | 80 |
 | `cWScriptProcess::getRunningTaskId(void) const` | Matching | 92.86% | 56 |
 | `cWScriptProcess::eventOnCollide` | Matching | 91.67% | 48 |
 | `cWScriptProcess::eventOnJump` | Matching | 91.67% | 48 |

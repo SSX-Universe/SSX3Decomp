@@ -1,4 +1,6 @@
 #include "common.h"
+#include "wscript/wscriptman.h"
+#include "luno/lunotable.h"
 #include "wscript/wscripttask.h"
 #include "wscript/wscriptprocess.h"
 
@@ -136,10 +138,37 @@ void cWScriptProcess::processUpdate()
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", processEnd__15cWScriptProcess);
+#ifdef SKIP_ASM
+void cWScriptProcess::processEnd()
+{
+    State = 3;
+    if (ProcessScriptCode[2] != 0) {
+        Manager->runScriptCode(this, ProcessScriptCode[2]);
+    }
+    end();
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", end__15cWScriptProcess);
+#ifdef SKIP_ASM
+void cWScriptProcess::end()
+{
+    State = 3;
+    Manager->processEnd(this);
+    delete Local;
+    Local = 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", processComplete__15cWScriptProcess);
+#ifdef SKIP_ASM
+void cWScriptProcess::processComplete()
+{
+    if (Manager->isProcessActive(this)) {
+        processEnd();
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", endTask__15cWScriptProcess);
 
