@@ -671,6 +671,16 @@ float cRiderMetrix::evHandplantStart(eTrickNameHandplant handplant)
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", evHandplantEnd__12cRiderMetrix);
+#ifdef SKIP_ASM
+float cRiderMetrix::evHandplantEnd()
+{
+    CurTrickNumHandplants++;
+    float result = earnNameAndPoints(false, false, 0, 0, true);
+    resetCurTrick();
+    CurTrickAirSec = 0.0f;
+    return result;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evLateSpin__12cRiderMetrixb);
 
