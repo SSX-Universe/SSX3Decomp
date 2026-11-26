@@ -28,12 +28,32 @@ cObjNode::~cObjNode()
 #endif
 
 INCLUDE_ASM("object/objnode", __12cTypeObjNodei12tObjNodeType);
+#ifdef SKIP_ASM
+// Counts the nodes of each type.
+cTypeObjNode::cTypeObjNode(const int id, tObjNodeType type) : cObjNode(id)
+{
+    ObjNodeType = type;
+    Flags = 0;
+    ObjNodeCount[ObjNodeType]++;
+}
+#endif
 
 INCLUDE_ASM("object/objnode", cTypeObjNode_cTypeObjNode);
 
 INCLUDE_ASM("object/objnode", func_00354808);
 
 INCLUDE_ASM("object/objnode", __12cSortObjNodei12tObjNodeType);
+#ifdef SKIP_ASM
+// Dead nodes are numbered separately from the others.
+cSortObjNode::cSortObjNode(const int id, tObjNodeType type) : cTypeObjNode(id, type)
+{
+    if (type == ATYPE_DEAD) {
+        SortIndex = nextNoSortIndex();
+    } else {
+        SortIndex = nextSortIndex();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/objnode", cSortObjNode_cSortObjNode);
 

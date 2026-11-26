@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,281 | 15.11% |
+| Matching | 2,283 | 15.13% |
 | Partial | 47 | 0.31% |
-| Not started | 12,764 | 84.57% |
+| Not started | 12,762 | 84.56% |
 | **Total** | **15,092** | |
 
-Code matched: 155,616 of 3,321,884 bytes (4.68%).
+Code matched: 155,832 of 3,321,884 bytes (4.69%).
 
 ## Per-file summary
 
@@ -42,12 +42,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inseq/inseq` | 22 | 0 | 89 | 111 |
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
+| `object/objnode` | 19 | 0 | 10 | 29 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `fe/fememcard` | 17 | 1 | 48 | 66 |
 | `world/worldcache` | 18 | 0 | 22 | 40 |
 | `be/beintnewrace` | 17 | 0 | 13 | 30 |
 | `be/beintstat` | 17 | 0 | 22 | 39 |
-| `object/objnode` | 17 | 0 | 12 | 29 |
 | `sound/bankmanager` | 17 | 0 | 12 | 29 |
 | `world/worldview` | 15 | 2 | 11 | 28 |
 | `ai/ai` | 16 | 0 | 44 | 60 |
@@ -7127,7 +7127,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/objnode`
 
-17 matching, 0 partial, 12 not started (29 total)
+19 matching, 0 partial, 10 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7137,6 +7137,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cObjNode::~cObjNode(void)` | Matching | 99.95% | 88 |
 | `cObjNode::cObjNode(int)` | Matching | 99.94% | 64 |
 | `cObjNode::cObjNode(int, cBxReplayFrame *)` | Matching | 99.94% | 64 |
+| `cTypeObjNode::cTypeObjNode(int, tObjNodeType)` | Matching | 99.62% | 104 |
+| `cSortObjNode::cSortObjNode(int, tObjNodeType)` | Matching | 99.50% | 112 |
 | `cBucketMan::purge` | Matching | 98.08% | 208 |
 | `cBucketMan::applyBucket(int)` | Matching | 96.67% | 120 |
 | `cBucketMan::renderBucket(int)` | Matching | 96.67% | 120 |

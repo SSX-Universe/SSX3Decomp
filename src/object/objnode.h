@@ -46,6 +46,7 @@ public:
 // the retail cTypeObjNode vtable (0x00491E80): it adds one slot (14) to cObjNode's.
 class cTypeObjNode : public cObjNode {
 public:
+    cTypeObjNode(const int id, tObjNodeType type);
     virtual bool shouldRebound();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
@@ -53,15 +54,23 @@ public:
 
     /* 0x10 */ short ObjNodeType; // 0x10-0x13 is the cTypeObjNodeState base
     /* 0x12 */ unsigned short Flags;
+
+    static int ObjNodeCount[kNumObjNodeType];
 };
 
 // A node with a render sort index (cSortObjNodeState). Size 0x18 (PSP 0x14). Its retail vtable (0x00491E00)
 // adds no slots.
 class cSortObjNode : public cTypeObjNode {
 public:
+    cSortObjNode(const int id, tObjNodeType type);
+    static unsigned int nextSortIndex() { return ObjNodeSortIndex++; }
+    static unsigned int nextNoSortIndex() { return ObjNodeNoSortIndex++; }
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x14 */ unsigned int SortIndex; // the cSortObjNodeState base
+
+    static unsigned int ObjNodeSortIndex;
+    static unsigned int ObjNodeNoSortIndex;
 };
 
 // Keeps the objects in buckets. Each bucket has a main list (Head..Tail) and a list of nodes waiting
