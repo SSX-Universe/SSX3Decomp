@@ -5,7 +5,7 @@
 
 class cRider;
 class cBxReplayFrame;
-struct tTrickNameDef;
+#include "ai/trickname.h"
 // A held-trick bonus level: the time or distance that earns it, and its points.
 struct tHoldBonusDB {
     /* 0x0 */ float minTarget;
@@ -151,7 +151,7 @@ struct tRiderStats {
     /* 0x88 */ int LongestCombo;
     /* 0x8C */ int BestComboPoints;
     /* 0x90 */ int BestTrickPoints;
-    /* 0x94 */ char BestTrick[0x8]; // tTrickNameDef (0xC in the PSP build)
+    /* 0x94 */ tTrickNameDef BestTrick;
     /* 0x9C */ int TotalPoints;     // PSP 0xA0
     /* 0xA0 */ int TotalStylePoints;
     /* 0xA4 */ int TotalPointsLostToWipeouts;
@@ -202,7 +202,7 @@ public:
     /* 0x09C */ int NumCombos;
     /* 0x0A0 */ int ComboPoints;
     /* 0x0A4 */ float ComboResetDelay;
-    /* 0x0A8 */ char TrickHistory[0x50]; // tTrickNameDef[10]: 8 bytes each on PS2 (0xC in the PSP build)
+    /* 0x0A8 */ tTrickNameDef TrickHistory[10];
     /* 0x0F8 */ int TrickHistoryPtr;
     /* 0x0FC */ tRiderStats Totals;
     /* 0x1A8 */ float CurAvgSpeedCPS;
