@@ -24,6 +24,14 @@ void cWScriptProcess::eventOnCollide()
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", eventOnJump__15cWScriptProcess);
+#ifdef SKIP_ASM
+void cWScriptProcess::eventOnJump()
+{
+    if (EventScriptCode[1] != 0) {
+        Manager->runScriptCode(this, EventScriptCode[1]);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", eventOnLand__15cWScriptProcess);
 
