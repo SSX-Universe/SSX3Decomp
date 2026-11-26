@@ -24,11 +24,14 @@ struct cSplineModifierState {
     /* 0x48 */ bool RootTransformDirty;
 };
 
+struct tAddMultiSplineData;
+
 // The PSP build derives cMultiSplineModifier from cTransformModifier (0x0) and cMultiSplineModifierState
-// (0x10, which holds FocusCount); only the first base is declared. Only the members used by decompiled code
-// are declared.
+// (0x10, which holds FocusCount); only the first base is declared. Size 0x58; only the members used by decompiled
+// code are declared.
 class cMultiSplineModifier : public cTransformModifier {
 public:
+    cMultiSplineModifier(const tAddMultiSplineData& data, tInstanceRecord* instance);
     virtual ~cMultiSplineModifier();
     const t4Matrix* getRootTransform(tInstanceRecord* instance);
     void incFocusCount(tInstanceRecord* instance);

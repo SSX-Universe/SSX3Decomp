@@ -39,6 +39,7 @@ struct tAddUVScrollData;
 struct tAddTexFlipData;
 struct tAddBoostData;
 struct tAddHaloData;
+struct tAddMultiSplineData;
 class cMoveNode : public cInstanceNode {
 public:
     cMoveNode(const int id, tObjNodeType type, tInstanceRecord* instance);
@@ -64,6 +65,7 @@ public:
     void postUpdateModifierBlock();
     void updateIntersectInfo(tIntersectInfo& info);
     void setDebounce(float time);
+    void addSpline(const tAddMultiSplineData& data);
     void addUVScrollModifier(cUVScrollModifier* modifier);
     void addTexFlipModifier(cTexFlipModifier* modifier);
     void addPhysicsModifier(cPhysicsModifier* modifier);
