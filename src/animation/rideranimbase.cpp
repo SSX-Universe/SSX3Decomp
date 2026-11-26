@@ -105,4 +105,11 @@ INCLUDE_ASM("animation/rideranimbase", func_00312AE8);
 INCLUDE_ASM("animation/rideranimbase", playInto__14cRiderAnimBaseP14cAnimSequencerP13cAnimSequence9tAIAnimID);
 
 INCLUDE_ASM("animation/rideranimbase", playBlendIn__14cRiderAnimBaseP14cAnimSequencerP13cAnimSequence9tAIAnimID);
+#ifdef SKIP_ASM
+void cRiderAnimBase::playBlendIn(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim)
+{
+    sequence->clearEvent(63);
+    play(anim, false, -1.0f);
+}
+#endif
 
