@@ -1,4 +1,5 @@
 #include "common.h"
+#include "object/transformmodifier.h"
 #include "object/modifierblock.h"
 
 INCLUDE_ASM("object/modifierblock", __14tModifierBlock);
@@ -62,6 +63,15 @@ INCLUDE_ASM("object/modifierblock", isRootTransformDirty__C14tModifierBlock);
 INCLUDE_ASM("object/modifierblock", func_00352E98);
 
 INCLUDE_ASM("object/modifierblock", isComplete__14tModifierBlock);
+#ifdef SKIP_ASM
+bool tModifierBlock::isComplete()
+{
+    if (RootTransform) {
+        return RootTransform->isComplete();
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", clearComplete__14tModifierBlock);
 
