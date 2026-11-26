@@ -3,6 +3,12 @@
 #include "object/objnode.h"
 
 INCLUDE_ASM("object/objnode", __8cObjNodei);
+#ifdef SKIP_ASM
+cObjNode::cObjNode(const int id)
+{
+    TheBucketMan.add(this, id);
+}
+#endif
 
 INCLUDE_ASM("object/objnode", cObjNode_cObjNode);
 
