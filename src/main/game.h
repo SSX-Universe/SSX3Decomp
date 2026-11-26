@@ -80,6 +80,7 @@ public:
     void updateState();
     cAI* getAI() { return AI; }
     cUIEngine* getUI() { return UI; }
+    cReplay* getReplay() { return Replay; }
     cFont* getDebugFont() { return DebugFont; }
     cMenuSys* getMenuSys() { return MenuSys; }
     int getCurrentState();
