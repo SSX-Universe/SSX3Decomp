@@ -63,6 +63,13 @@ bool cSectionMan::isPreLoadModeDone()
 INCLUDE_ASM("main/sectionman", changeMode__11cSectionMan);
 
 INCLUDE_ASM("main/sectionman", isSectionLoaded__11cSectionMan12eBESectionID);
+#ifdef SKIP_ASM
+bool cSectionMan::isSectionLoaded(eBESectionID id)
+{
+    // States 1 and 2 are kSection_LoadQueue and kSection_Loading in the PSP enum.
+    return mSectionMap[id].State == 1 || mSectionMap[id].State == 2;
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", getWorldSectionIDFromBELocationID__11cSectionMan13eBELocationID);
 #ifdef SKIP_ASM
