@@ -165,4 +165,20 @@ int cList::size()
 #endif
 
 INCLUDE_ASM("ui/uidef", traverseFlat__5cListP13cListOperator);
+#ifdef SKIP_ASM
+// Visits the nodes until one returns a result. The next node is read first, so a node may remove itself.
+void* cList::traverseFlat(cListOperator* op)
+{
+    cListNode* node = mStart.next();
+    while (node->next() != node) {
+        cListNode* nextNode = node->next();
+        void* result = node->traverseFlat(op);
+        if (result) {
+            return result;
+        }
+        node = nextNode;
+    }
+    return 0;
+}
+#endif
 
