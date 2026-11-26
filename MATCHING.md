@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,276 | 15.08% |
-| Partial | 46 | 0.30% |
-| Not started | 12,770 | 84.61% |
+| Matching | 2,281 | 15.11% |
+| Partial | 47 | 0.31% |
+| Not started | 12,764 | 84.57% |
 | **Total** | **15,092** | |
 
-Code matched: 155,040 of 3,321,884 bytes (4.67%).
+Code matched: 155,616 of 3,321,884 bytes (4.68%).
 
 ## Per-file summary
 
@@ -36,8 +36,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintmission` | 34 | 0 | 18 | 52 |
 | `main/gamerender` | 33 | 0 | 61 | 94 |
 | `ai/rider` | 31 | 1 | 82 | 114 |
+| `replay/replay` | 27 | 2 | 26 | 55 |
 | `object/movenode` | 28 | 0 | 33 | 61 |
-| `replay/replay` | 24 | 2 | 29 | 55 |
 | `be/beintplayer` | 22 | 2 | 32 | 56 |
 | `inseq/inseq` | 22 | 0 | 89 | 111 |
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
@@ -55,13 +55,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fefullkeyboard` | 16 | 0 | 32 | 48 |
 | `object/modifierblock` | 16 | 0 | 12 | 28 |
 | `render/particle` | 16 | 0 | 30 | 46 |
+| `replay/frame` | 15 | 1 | 15 | 31 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
 | `wscript/wscriptprocess` | 16 | 0 | 9 | 25 |
 | `path/pathsys` | 15 | 0 | 16 | 31 |
 | `ui/uiscreen` | 15 | 0 | 23 | 38 |
 | `camera/trigger/cameratriggerman` | 14 | 0 | 16 | 30 |
 | `main/sectionman` | 14 | 0 | 17 | 31 |
-| `replay/frame` | 14 | 0 | 17 | 31 |
 | `sound/icepick/worldtriggermanager` | 14 | 0 | 24 | 38 |
 | `camera/script/scriptcontroller` | 13 | 0 | 85 | 98 |
 | `sound/ssxAudio` | 13 | 0 | 70 | 83 |
@@ -92,6 +92,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameracontroller` | 8 | 0 | 8 | 16 |
 | `camera/race/racecontroller` | 8 | 0 | 9 | 17 |
 | `main/game` | 8 | 0 | 29 | 37 |
+| `replay/replaysaveload` | 8 | 0 | 7 | 15 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobjcammgr` | 8 | 0 | 9 | 17 |
 | `bx/appman` | 7 | 0 | 11 | 18 |
@@ -102,7 +103,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
 | `object/effectmodifier` | 7 | 0 | 10 | 17 |
 | `replay/playbackman` | 7 | 0 | 13 | 20 |
-| `replay/replaysaveload` | 7 | 0 | 8 | 15 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `visualfx/transitionman` | 7 | 0 | 8 | 15 |
 | `be/beintecon` | 3 | 3 | 10 | 16 |
@@ -7487,12 +7487,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/frame`
 
-14 matching, 0 partial, 17 not started (31 total)
+15 matching, 1 partial, 15 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cReplayFrame::clearFrame` | Matching | 100.00% | 80 |
 | `cReplayFrame::setRanking(int, int)` | Matching | 100.00% | 16 |
+| `cReplay::saveReplayFrame(tReplayFrameType)` | Matching | 100.00% | 112 |
 | `cReplay::saveFrame(cReplayFrame *, tReplayFrameType)` | Matching | 100.00% | 72 |
 | `cReplayFrameList::reset` | Matching | 100.00% | 16 |
 | `cReplayFrameList::addFrame(cReplayFrame *)` | Matching | 100.00% | 56 |
@@ -7501,6 +7502,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplayHighlight::end` | Matching | 100.00% | 8 |
 | `cReplayHighlight::cancel` | Matching | 92.86% | 56 |
 | `cReplayFrameList::remTail` | Matching | 91.67% | 48 |
+| `cReplay::applyBucket(int)` | Partial | 90.31% | 128 |
 | `cReplay::addReplayFrame(cReplayFrame *)` | Matching | 87.50% | 32 |
 | `cReplay::restoreFrame(cReplayFrame *)` | Matching | 87.50% | 32 |
 | `cReplay::findFrame(int)` | Matching | 87.50% | 32 |
@@ -7539,7 +7541,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replay`
 
-24 matching, 2 partial, 29 not started (55 total)
+27 matching, 2 partial, 26 not started (55 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7552,8 +7554,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::startInstantReplay` | Matching | 100.00% | 24 |
 | `cReplay::startAutoReplay` | Matching | 100.00% | 56 |
 | `cReplay::stopAutoReplay` | Matching | 100.00% | 64 |
+| `cReplay::eventLand(int, tRiderStats const &)` | Matching | 100.00% | 128 |
+| `cReplay::eventWipeout(int, tRiderStats const &)` | Matching | 100.00% | 128 |
 | `cReplay::eventReset(int)` | Matching | 100.00% | 104 |
 | `cReplay::beginMarkHighlight(int, tRiderStats const *)` | Matching | 100.00% | 80 |
+| `cReplay::countHighlights(int, bool) const` | Matching | 100.00% | 104 |
 | `cReplay::maxHighlights(bool) const` | Matching | 100.00% | 24 |
 | `cReplay::cancelMarkHighlight(int)` | Matching | 100.00% | 56 |
 | `cReplay::setupGameCamerasOnExitInstantReplay` | Matching | 99.93% | 56 |
@@ -7583,7 +7588,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replaysaveload`
 
-7 matching, 0 partial, 8 not started (15 total)
+8 matching, 0 partial, 7 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7591,6 +7596,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::writeFramesStart` | Matching | 100.00% | 56 |
 | `cReplay::writeInputStart` | Matching | 100.00% | 48 |
 | `cReplay::writeCheckSumStart` | Matching | 100.00% | 24 |
+| `cReplay::writePad` | Matching | 96.15% | 104 |
 | `cReplay::writeSetup(char *, int)` | Matching | 95.00% | 80 |
 | `cReplay::writeFrameCount` | Matching | 95.00% | 80 |
 | `cReplay::writeCheckSum` | Matching | 95.00% | 80 |

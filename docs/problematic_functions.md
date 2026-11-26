@@ -16,6 +16,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 |---|---|---|---|---|
 | ai/rider | `renderLights__6cRider` | 74.58% | equivalent | Retail returns the loaded mIsRiderOnScreen (0) on the false path with `ld ra` in the delay slot, and sets v0 = 1 after the call; every form tried materialises the 0 or keeps the result in another register |
 | replay/replay | `allocReplayFrame__7cReplay` | 90.50% | equivalent | Scheduling only: retail loads FreeFrameList.NumFrames from 0x3C4(a0) and computes &FreeFrameList in the branch delay slot; the compiled code computes &FreeFrameList first (tried the inline getter, the field, `< 1`, a negated test, a separate declaration) |
+| replay/frame | `applyBucket__7cReplayi` | 90.31% | equivalent | Same loop as cBucketMan::applyBucket over TheBucketMan; retail computes &TheBucketMan into a0 and copies it to s2 in the call's delay slot, the compiled code builds it in s2 and copies to a0 (also 16 bytes less stack). Tried a pointer, a reference and a while loop |
 | util/menu | `render__13cEnumMenuItemRC5tRect` | 78.47% | equivalent | Loop layout: retail enters the loop through a jump to the test and hoists `%hi` of the "-- Invalid --" string above the loop |
 | util/menu | `__15cExpandMenuItem` | 81.17% | equivalent | Embedded cExpandMenuItemMenu construction: extra saved register for `&ExpandMenu`; retail stores its vtable relative to `this` |
 | util/menu | `__15cExpandMenuItemiP9cMenuItem` | 80.43% | equivalent | Same as above |

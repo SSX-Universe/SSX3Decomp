@@ -1,4 +1,5 @@
 #include "common.h"
+#include "object/objnode.h"
 #include "replay/replay.h"
 #include "replay/frame.h"
 
@@ -36,6 +37,17 @@ void cReplay::addReplayFrame(cReplayFrame* frame)
 #endif
 
 INCLUDE_ASM("replay/frame", saveReplayFrame__7cReplayG16tReplayFrameType);
+#ifdef SKIP_ASM
+cReplayFrame* cReplay::saveReplayFrame(tReplayFrameType type)
+{
+    cReplayFrame* frame = allocReplayFrame();
+    frame->FrameType = type;
+    saveFrame(static_cast<cReplayFramePtr*>(frame));
+    frame->FrameStartTick = RecordTick;
+    frame->putFrameBlock(false);
+    return frame;
+}
+#endif
 
 INCLUDE_ASM("replay/frame", saveFrame__7cReplayP12cReplayFrameG16tReplayFrameType);
 #ifdef SKIP_ASM
@@ -68,6 +80,16 @@ INCLUDE_ASM("replay/frame", restoreFrame__7cReplayP15cReplayFramePtr);
 INCLUDE_ASM("replay/frame", restoreBucket__7cReplayiP15cReplayFramePtr);
 
 INCLUDE_ASM("replay/frame", applyBucket__7cReplayi);
+#ifdef SKIP_ASM
+// 90.31% (same behaviour): see docs/problematic_functions.md.
+void cReplay::applyBucket(int bucket)
+{
+    cBucketMan& bucketMan = TheBucketMan;
+    for (cObjNode* node = bucketMan.first(bucket); node; node = bucketMan.next(node, bucket)) {
+        node->apply();
+    }
+}
+#endif
 
 INCLUDE_RODATA("replay/frame", D_004815F0);
 

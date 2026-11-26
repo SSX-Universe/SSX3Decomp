@@ -74,6 +74,13 @@ public:
     void saveFrame(cReplayFrame* frame, tReplayFrameType type);
     void saveFrame(cReplayFramePtr* frame);
     void beginMarkHighlight(int player, const tRiderStats* stats);
+    void endMarkHighlight(int player, const tRiderStats* stats, bool keep);
+    void endMarkInstantReplay(const tRiderStats* stats, bool keep);
+    void eventLand(int index, const tRiderStats& stats);
+    void eventWipeout(int index, const tRiderStats& stats);
+    int countHighlights(int player, bool ranked) const;
+    void applyBucket(int bucket);
+    void writePad();
     void restoreFrame(cReplayFrame* frame);
     void addReplayFrame(cReplayFrame* frame);
     void restoreFrame(cReplayFramePtr* frame);

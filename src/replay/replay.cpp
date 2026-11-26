@@ -318,8 +318,32 @@ INCLUDE_ASM("replay/replay", findPlayerId__Fi);
 INCLUDE_ASM("replay/replay", eventJump__7cReplayiRC11tRiderStats);
 
 INCLUDE_ASM("replay/replay", eventLand__7cReplayiRC11tRiderStats);
+#ifdef SKIP_ASM
+void cReplay::eventLand(int index, const tRiderStats& stats)
+{
+    if (!AutoReplay && !InstantReplay && State == kGameRecording) {
+        int player = findPlayerId(index);
+        if (player >= 0) {
+            endMarkHighlight(player, &stats, true);
+            endMarkInstantReplay(&stats, true);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", eventWipeout__7cReplayiRC11tRiderStats);
+#ifdef SKIP_ASM
+void cReplay::eventWipeout(int index, const tRiderStats& stats)
+{
+    if (!AutoReplay && !InstantReplay && State == kGameRecording) {
+        int player = findPlayerId(index);
+        if (player >= 0) {
+            endMarkHighlight(player, &stats, false);
+            endMarkInstantReplay(&stats, false);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", eventReset__7cReplayi);
 #ifdef SKIP_ASM
@@ -351,6 +375,26 @@ void cReplay::beginMarkHighlight(int player, const tRiderStats* stats)
 #endif
 
 INCLUDE_ASM("replay/replay", countHighlights__C7cReplayib);
+#ifdef SKIP_ASM
+// Counts the frames that hold one of the player's highlights: with ranked, those with a ranking above 0,
+// otherwise those with no ranking (below 0).
+int cReplay::countHighlights(int player, bool ranked) const
+{
+    int count = 0;
+    for (cReplayFrame* frame = FrameList.getTail(); frame; frame = frame->Next) {
+        if ((frame->FrameType.Highlights >> player) & 1) {
+            if (ranked) {
+                if (frame->Ranking[player] > 0) {
+                    count++;
+                }
+            } else if (frame->Ranking[player] < 0) {
+                count++;
+            }
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", maxHighlights__C7cReplayb);
 #ifdef SKIP_ASM

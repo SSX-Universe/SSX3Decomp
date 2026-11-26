@@ -92,6 +92,22 @@ INCLUDE_ASM("replay/replaysaveload", writeInput__7cReplay);
 INCLUDE_ASM("replay/replaysaveload", writePadStart__7cReplay);
 
 INCLUDE_ASM("replay/replaysaveload", writePad__7cReplay);
+#ifdef SKIP_ASM
+// Writes the padding at the end of a save, at most 0x4000 bytes at a time.
+void cReplay::writePad()
+{
+    if (WriteRemaining > 0) {
+        int size = WriteRemaining;
+        if (size > 0x4000) {
+            size = 0x4000;
+        }
+        writeSetup(WriteTmp, size);
+        WriteRemaining -= size;
+    } else {
+        WriteState++;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", writeCheckSumStart__7cReplay);
 #ifdef SKIP_ASM
