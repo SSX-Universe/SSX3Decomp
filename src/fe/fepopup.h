@@ -65,6 +65,7 @@ class cScreenPopup : public cUIState {
 public:
     virtual ~cScreenPopup();
     virtual bool onLoseTransition();
+    virtual void onUpdate();
     virtual void onRender2D();
     virtual void onDestroyScreen();
     virtual int handleEvent(int msg, void* pParam);
@@ -87,7 +88,9 @@ public:
     /* 0x290 */ t3Vector mvButtonOffset;
     /* 0x29C */ char Unknown29C[0x1C];
     /* 0x2B8 */ bool mbShowing;
-    /* 0x2BC */ char Unknown2BC[0x10];
+    /* 0x2BC */ char Unknown2BC[0x4];
+    /* 0x2C0 */ bool mbPassUpdate;
+    /* 0x2C4 */ char Unknown2C4[0x8];
     /* 0x2CC */ bool mbCenterText;
 };
 

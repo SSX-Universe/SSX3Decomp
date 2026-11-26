@@ -301,6 +301,15 @@ int cScreenPopup::handleEvent(int msg, void* pParam)
 #endif
 
 INCLUDE_ASM("fe/fepopup", onUpdate__12cScreenPopup);
+#ifdef SKIP_ASM
+void cScreenPopup::onUpdate()
+{
+    if (mbPassUpdate) {
+        mpParentState->onUpdate();
+    }
+    cUIState::onUpdate();
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", onRender2D__12cScreenPopup);
 #ifdef SKIP_ASM
