@@ -89,6 +89,16 @@ void cScriptObjCameraManager::ResetScriptManagementVars()
 INCLUDE_ASM("scripter/scriptobjcammgr", SetupCameraObject__23cScriptObjCameraManagerii);
 
 INCLUDE_ASM("scripter/scriptobjcammgr", GetCameraObjectByTrack__23cScriptObjCameraManageri);
+#ifdef SKIP_ASM
+cScriptObjCamera* cScriptObjCameraManager::GetCameraObjectByTrack(int trackIndex)
+{
+    int attached = mAttachedCameraObject[trackIndex];
+    if (attached < 0) {
+        return 0;
+    }
+    return mpCameraObjects[attached];
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", DoCameraTransition__23cScriptObjCameraManagerP22tSSXFrameCameraManagerf);
 
