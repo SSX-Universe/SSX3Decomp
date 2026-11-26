@@ -146,6 +146,22 @@ INCLUDE_ASM("fe/fefullkeyboard", AddAsciiEdit__14cKeyboardPopupc);
 INCLUDE_ASM("fe/fefullkeyboard", func_001CC6E8);
 
 INCLUDE_ASM("fe/fefullkeyboard", AddCharacterEdit__14cKeyboardPopup);
+#ifdef SKIP_ASM
+// Types the current key. Caps and shift cancel each other, except on the number row, which only shift moves
+// to the symbols.
+void cKeyboardPopup::AddCharacterEdit()
+{
+    bool useKeyValues = (mbCapsOn != 0) ^ (mbShiftOn != 0);
+    if (miCurrentKey >= eKeyboard_1 && miCurrentKey <= eKeyboard_EQUALS) {
+        useKeyValues = !mbShiftOn;
+    }
+    if (useKeyValues) {
+        AddAsciiEdit(m_KeyValues[miCurrentKey]);
+    } else {
+        AddAsciiEdit(m_AltValues[miCurrentKey]);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", updateEdit__14cKeyboardPopupb);
 
