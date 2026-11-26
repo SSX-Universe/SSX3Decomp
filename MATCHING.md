@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,311 | 15.31% |
-| Partial | 48 | 0.32% |
+| Matching | 2,312 | 15.32% |
+| Partial | 47 | 0.31% |
 | Not started | 12,733 | 84.37% |
 | **Total** | **15,092** | |
 
-Code matched: 159,168 of 3,321,884 bytes (4.79%).
+Code matched: 159,296 of 3,321,884 bytes (4.80%).
 
 ## Per-file summary
 
@@ -24,7 +24,7 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
-| `util/menu` | 138 | 7 | 28 | 173 |
+| `util/menu` | 139 | 6 | 28 | 173 |
 | `main/memcard` | 85 | 7 | 28 | 120 |
 | `scripter/ssxscriptengine` | 83 | 2 | 87 | 172 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
@@ -8406,7 +8406,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/menu`
 
-138 matching, 7 partial, 28 not started (173 total)
+139 matching, 6 partial, 28 not started (173 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8454,6 +8454,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cExpandMenuItem::zeroValue` | Matching | 100.00% | 48 |
 | `cExpandMenuItem::onChange(cMenuItem *)` | Matching | 100.00% | 48 |
 | `cRGBTitleMenuItem::canHaveFocus` | Matching | 100.00% | 8 |
+| `cRGBTitleMenuItem::preRender` | Matching | 100.00% | 128 |
 | `cVectorTitleMenuItem::canHaveFocus` | Matching | 100.00% | 8 |
 | `cCharMenuItem::input` | Matching | 99.98% | 536 |
 | `cIntMenuItem::input` | Matching | 99.98% | 536 |
@@ -8525,7 +8526,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCommandMenuItem::cCommandMenuItem(int)` | Matching | 93.89% | 72 |
 | `cEnumMenuItem::setEnumTagsNullTerm(tCFMEnumTag const *)` | Matching | 93.75% | 64 |
 | `cExpandMenuItem::remAllItems` | Matching | 93.75% | 64 |
-| `cRGBTitleMenuItem::preRender` | Partial | 93.06% | 128 |
 | `cSubMenuItem::preRender` | Matching | 92.86% | 56 |
 | `cPopMenuItem::preRender` | Matching | 92.86% | 56 |
 | `cNullMenuItem::preRender` | Matching | 92.86% | 56 |

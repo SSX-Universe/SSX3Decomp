@@ -1815,12 +1815,12 @@ int cRGBTitleMenuItem::canHaveFocus()
 
 INCLUDE_ASM("util/menu", preRender__17cRGBTitleMenuItem);
 #ifdef SKIP_ASM
-// Room for the colour swatch next to the caption.
+// The caption plus room for the colour swatch: 36 wider and at least 29 high.
 tRect cRGBTitleMenuItem::preRender()
 {
     tRect rect = textPreRender(Caption, 0, 0);
     rect.W += 36.0f;
-    rect.H = EA::Math::fMax(rect.H, 29.0f);
+    rect.H = rect.H >? 29.0f;
     return rect;
 }
 #endif
