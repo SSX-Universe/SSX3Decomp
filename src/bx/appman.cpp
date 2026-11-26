@@ -28,7 +28,7 @@ cAppMan::~cAppMan()
 }
 #endif
 
-INCLUDE_ASM("bx/appman", cAppMan_run);
+INCLUDE_ASM("bx/appman", run__7cAppManP13cExecutionManiPPc);
 
 INCLUDE_ASM("bx/appman", setNextModule__7cAppManP10cAppModule);
 #ifdef SKIP_ASM
@@ -38,7 +38,7 @@ void cAppMan::setNextModule(cAppModule* module)
 }
 #endif
 
-INCLUDE_ASM("bx/appman", cAppMan_mainLoop);
+INCLUDE_ASM("bx/appman", mainLoop__7cAppMan);
 
 INCLUDE_ASM("bx/appman", func_00317308);
 

@@ -3,7 +3,7 @@
 
 INCLUDE_ASM("fe/festateprofile", __19cFEStateProfileLoadP9cUIEngineiUc);
 
-INCLUDE_ASM("fe/festateprofile", cFEStateProfileLoad_onCreateScreen);
+INCLUDE_ASM("fe/festateprofile", onCreateScreen__19cFEStateProfileLoad);
 
 INCLUDE_ASM("fe/festateprofile", onRender2D__19cFEStateProfileLoad);
 #ifdef SKIP_ASM
@@ -47,7 +47,7 @@ INCLUDE_ASM("fe/festateprofile", onWidgetEvent__19cFEStateProfileLoadP8cUIThingU
 
 INCLUDE_ASM("fe/festateprofile", initGeneral__19cFEStateProfileLoad);
 
-INCLUDE_ASM("fe/festateprofile", cFEStateProfileLoad_initCreateScreen);
+INCLUDE_ASM("fe/festateprofile", initCreateScreen__19cFEStateProfileLoad);
 
 INCLUDE_ASM("fe/festateprofile", initLoadScreen__19cFEStateProfileLoad);
 

@@ -88,7 +88,7 @@ INCLUDE_ASM("network/gamecomm", getLatency__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", func_002583A8);
 
-INCLUDE_ASM("network/gamecomm", cGameComm_syncGame);
+INCLUDE_ASM("network/gamecomm", syncGame__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", syncWait__9cGameComm);
 

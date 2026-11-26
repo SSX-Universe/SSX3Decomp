@@ -36,7 +36,7 @@ INCLUDE_ASM("fe/debugfe", func_0017ABE0);
 
 INCLUDE_ASM("fe/debugfe", func_0017AC98);
 
-INCLUDE_ASM("fe/debugfe", cBackgroundMan_loadImages);
+INCLUDE_ASM("fe/debugfe", loadImages__14cBackgroundMan);
 
 INCLUDE_ASM("fe/debugfe", renderImage__14cBackgroundMan);
 
@@ -52,7 +52,7 @@ INCLUDE_RODATA("fe/debugfe", D_0045CE60);
 
 INCLUDE_ASM("fe/debugfe", update__16cDebugMenuScreen);
 
-INCLUDE_ASM("fe/debugfe", cDebugMenuScreen_draw);
+INCLUDE_ASM("fe/debugfe", draw__16cDebugMenuScreen);
 
 INCLUDE_ASM("fe/debugfe", setGamePath__16cDebugMenuScreeni);
 

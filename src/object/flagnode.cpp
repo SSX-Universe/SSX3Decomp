@@ -25,7 +25,7 @@ INCLUDE_ASM("object/flagnode", AddFlag__8cFlagSetP10tFlagStateP15tInstanceRecord
 
 INCLUDE_ASM("object/flagnode", RemoveFlag__8cFlagSetP15tInstanceRecord);
 
-INCLUDE_ASM("object/flagnode", cFlagSet_CreateMesh);
+INCLUDE_ASM("object/flagnode", CreateMesh__8cFlagSetP15tInstanceRecord);
 
 INCLUDE_ASM("object/flagnode", PurgeMesh__8cFlagSet);
 

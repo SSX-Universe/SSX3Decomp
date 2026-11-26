@@ -42,9 +42,9 @@ void cFEAsyncManager::Init()
 
 INCLUDE_ASM("fe/feasyncfile", func_001A3698);
 
-INCLUDE_ASM("fe/feasyncfile", cFEAsyncManager_Load3PeakPic);
+INCLUDE_ASM("fe/feasyncfile", Load3PeakPic__15cFEAsyncManagerib);
 
-INCLUDE_ASM("fe/feasyncfile", cFEAsyncManager_Load1PeakPic);
+INCLUDE_ASM("fe/feasyncfile", Load1PeakPic__15cFEAsyncManageriib);
 
 INCLUDE_ASM("fe/feasyncfile", LoadLocationPic__15cFEAsyncManager13eBELocationIDib);
 
@@ -78,5 +78,5 @@ int cFEAsyncManager::GetFreeAsyncFile()
 
 INCLUDE_ASM("fe/feasyncfile", FlushFEAsyncTextures__15cFEAsyncManager);
 
-INCLUDE_ASM("fe/feasyncfile", cFEAsyncManager_LoadDataFile);
+INCLUDE_ASM("fe/feasyncfile", LoadDataFile__15cFEAsyncManageri);
 

@@ -23,7 +23,7 @@ INCLUDE_ASM("be/be", func_0014DEE8);
 
 INCLUDE_ASM("be/be", writeToReplayFrame__3cBEP15cReplayFramePtr);
 
-INCLUDE_ASM("be/be", cBE_readFromReplayFrame);
+INCLUDE_ASM("be/be", readFromReplayFrame__3cBEP15cReplayFramePtr);
 
 INCLUDE_ASM("be/be", getDataSize__3cBE);
 #ifdef SKIP_ASM

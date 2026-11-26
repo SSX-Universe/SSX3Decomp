@@ -10,7 +10,7 @@ INCLUDE_ASM("fe/fefullkeyboard", __14cKeyboardPopupP9cUIEngineP8cUIStatebUc);
 
 INCLUDE_ASM("fe/fefullkeyboard", _$_14cKeyboardPopup);
 
-INCLUDE_ASM("fe/fefullkeyboard", cKeyboardPopup_onCreateScreen);
+INCLUDE_ASM("fe/fefullkeyboard", onCreateScreen__14cKeyboardPopup);
 
 INCLUDE_ASM("fe/fefullkeyboard", onUpdate__14cKeyboardPopup);
 
@@ -27,7 +27,7 @@ void cKeyboardPopup::onWidgetEvent(cUIThing* pWidget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/fefullkeyboard", cKeyboardPopup_onWidgetCreate);
+INCLUDE_ASM("fe/fefullkeyboard", onWidgetCreate__14cKeyboardPopupP8cUIThing);
 
 INCLUDE_ASM("fe/fefullkeyboard", handleEvent__14cKeyboardPopupiPv);
 #ifdef SKIP_ASM
@@ -195,7 +195,7 @@ void cKeyboardPopup::onGainFocus(cUIState* previous)
 }
 #endif
 
-INCLUDE_ASM("fe/fefullkeyboard", cKeyboardPopup_onGainTransition);
+INCLUDE_ASM("fe/fefullkeyboard", onGainTransition__14cKeyboardPopupb);
 
 INCLUDE_ASM("fe/fefullkeyboard", redrawScreen__14cKeyboardPopup);
 

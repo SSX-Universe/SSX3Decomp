@@ -4,7 +4,7 @@
 #include "ui/uithing.h"
 #include "ui/uiengine.h"
 
-INCLUDE_ASM("fe/festatetitle", cFEStateTitle_onCreateScreen);
+INCLUDE_ASM("fe/festatetitle", onCreateScreen__13cFEStateTitle);
 
 INCLUDE_ASM("fe/festatetitle", onGainTransition__13cFEStateTitleb);
 

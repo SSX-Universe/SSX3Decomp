@@ -92,5 +92,5 @@ INCLUDE_ASM("be/beintstat", getBrakingAttrib__C16cBEStatInterfaceii);
 
 INCLUDE_ASM("be/beintstat", getEdgingAttrib__C16cBEStatInterfaceii);
 
-INCLUDE_ASM("be/beintstat", cBEStatInterface_getCollisionAttrib);
+INCLUDE_ASM("be/beintstat", getCollisionAttrib__C16cBEStatInterfaceii);
 

@@ -13,11 +13,11 @@ cFont::~cFont()
 
 INCLUDE_ASM("render/font", loadFont__5cFontPCci);
 
-INCLUDE_ASM("render/font", cFont_linkFont);
+INCLUDE_ASM("render/font", linkFont__5cFontPCci);
 
 INCLUDE_ASM("render/font", purge__5cFont);
 
-INCLUDE_ASM("render/font", cFont_downloadTexture);
+INCLUDE_ASM("render/font", downloadTexture__5cFontPC5SHAPE);
 
 INCLUDE_ASM("render/font", vtextf__5cFontffPCcPc);
 

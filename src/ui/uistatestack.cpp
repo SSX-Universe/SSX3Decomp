@@ -38,7 +38,7 @@ void cUIStateStack::pushExplicit(cUIState* state)
 
 INCLUDE_ASM("ui/uistatestack", pushPopup__13cUIStateStackP8cUIState);
 
-INCLUDE_ASM("ui/uistatestack", cUIStateStack_pushSpecial);
+INCLUDE_ASM("ui/uistatestack", pushSpecial__13cUIStateStackP8cUIStatebT2);
 
 INCLUDE_ASM("ui/uistatestack", push__13cUIStateStackP8cUIState);
 

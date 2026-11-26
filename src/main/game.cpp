@@ -3,7 +3,7 @@
 #include "main/game.h"
 #include "main/gamestate.h"
 
-INCLUDE_ASM("main/game", cGameViewMan_cGameViewMan);
+INCLUDE_ASM("main/game", __12cGameViewManUi);
 
 INCLUDE_ASM("main/game", updateViewState__12cGameViewMan);
 
@@ -11,7 +11,7 @@ INCLUDE_ASM("main/game", _$_12cGameViewMan);
 
 INCLUDE_ASM("main/game", snapAll__12cGameViewMan);
 
-INCLUDE_ASM("main/game", cGameViewMan_updateAll);
+INCLUDE_ASM("main/game", updateAll__12cGameViewMan);
 
 INCLUDE_ASM("main/game", updateStreamFocus__12cGameViewMan);
 
@@ -19,9 +19,9 @@ INCLUDE_ASM("main/game", isStreamReady__12cGameViewMan);
 
 INCLUDE_ASM("main/game", __5cGame);
 
-INCLUDE_ASM("main/game", cGame_load);
+INCLUDE_ASM("main/game", load__5cGame);
 
-INCLUDE_ASM("main/game", cGame_loadTrack);
+INCLUDE_ASM("main/game", loadTrack__5cGame);
 
 INCLUDE_ASM("main/game", purge__5cGame);
 

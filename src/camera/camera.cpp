@@ -64,11 +64,11 @@ void cCamera::resetChaseControllerSwitches()
 }
 #endif
 
-INCLUDE_ASM("camera/camera", cCamera_cCamera);
+INCLUDE_ASM("camera/camera", __7cCamerai);
 
 INCLUDE_ASM("camera/camera", _$_7cCamera);
 
-INCLUDE_ASM("camera/camera", cCamera_init);
+INCLUDE_ASM("camera/camera", init__7cCamerafffi);
 
 INCLUDE_ASM("camera/camera", update__7cCamera);
 #ifdef SKIP_ASM

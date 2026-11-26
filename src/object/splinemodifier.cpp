@@ -32,7 +32,7 @@ INCLUDE_ASM("object/splinemodifier", __20cMultiSplineModifierP14cBxReplayFrame);
 
 INCLUDE_ASM("object/splinemodifier", _$_20cMultiSplineModifier);
 
-INCLUDE_ASM("object/splinemodifier", cMultiSplineModifier_allocNodes);
+INCLUDE_ASM("object/splinemodifier", allocNodes__20cMultiSplineModifier);
 
 INCLUDE_ASM("object/splinemodifier", allocInstances__20cMultiSplineModifier);
 #ifdef SKIP_ASM
@@ -44,7 +44,7 @@ void cMultiSplineModifier::allocInstances()
 }
 #endif
 
-INCLUDE_ASM("object/splinemodifier", cMultiSplineModifier_setupNodes);
+INCLUDE_ASM("object/splinemodifier", setupNodes__20cMultiSplineModifier);
 
 INCLUDE_ASM("object/splinemodifier", setSpeed__20cMultiSplineModifierf);
 #ifdef SKIP_ASM
@@ -65,7 +65,7 @@ void cMultiSplineModifier::updateRootTransform()
 }
 #endif
 
-INCLUDE_ASM("object/splinemodifier", cMultiSplineModifier_setupOverlapSystem);
+INCLUDE_ASM("object/splinemodifier", setupOverlapSystem__20cMultiSplineModifier);
 
 INCLUDE_ASM("object/splinemodifier", restoreOverlapSystem__20cMultiSplineModifier);
 

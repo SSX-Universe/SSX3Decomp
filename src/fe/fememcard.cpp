@@ -136,7 +136,7 @@ void cFEMemCard::exitSave()
 }
 #endif
 
-INCLUDE_ASM("fe/fememcard", cFEMemCard_onInputBegin);
+INCLUDE_ASM("fe/fememcard", onInputBegin__10cFEMemCardP8cUIInput);
 
 INCLUDE_ASM("fe/fememcard", displayStatusPopup__10cFEMemCard);
 
@@ -199,7 +199,7 @@ INCLUDE_ASM("fe/fememcard", onLoseTransition__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", triggerArrowPulse__10cFEMemCardPCcT1);
 
-INCLUDE_ASM("fe/fememcard", cFEMemCard_triggerDisplayState);
+INCLUDE_ASM("fe/fememcard", triggerDisplayState__10cFEMemCardi);
 
 INCLUDE_ASM("fe/fememcard", checkNextAvailableDevice__10cFEMemCardP17cMCOverlayManagerib);
 #ifdef SKIP_ASM
@@ -227,7 +227,7 @@ void func_001D9878() {}
 
 INCLUDE_ASM("fe/fememcard", displayFileOK__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", cFEMemCard_createReadBuffer);
+INCLUDE_ASM("fe/fememcard", createReadBuffer__10cFEMemCardi);
 
 INCLUDE_RODATA("fe/fememcard", D_00467980);
 

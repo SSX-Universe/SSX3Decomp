@@ -33,7 +33,7 @@ void cUIAnimationChannel::setAnimChanData(tUIAnimChannel* pAnimChan)
 }
 #endif
 
-INCLUDE_ASM("ui/uianimation", cUIAnimation_cUIAnimation);
+INCLUDE_ASM("ui/uianimation", __12cUIAnimationP12tUIAnimation);
 
 INCLUDE_ASM("ui/uianimation", func_003973A8);
 

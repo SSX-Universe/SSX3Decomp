@@ -40,17 +40,17 @@ tConfirmElement* cPopupInfo::getPopupConfirmation(int index)
 }
 #endif
 
-INCLUDE_ASM("fe/fepopup", cScreenPopup_cScreenPopup);
+INCLUDE_ASM("fe/fepopup", __12cScreenPopupP9cUIEngineP8cUIState);
 
 INCLUDE_ASM("fe/fepopup", func_001C5A90);
 
-INCLUDE_ASM("fe/fepopup", cScreenPopup_onCreateScreen);
+INCLUDE_ASM("fe/fepopup", onCreateScreen__12cScreenPopup);
 
 INCLUDE_ASM("fe/fepopup", onDestroyScreen__12cScreenPopup);
 
 INCLUDE_ASM("fe/fepopup", onGainFocus__12cScreenPopupP8cUIState);
 
-INCLUDE_ASM("fe/fepopup", cScreenPopup_onGainTransition);
+INCLUDE_ASM("fe/fepopup", onGainTransition__12cScreenPopupb);
 
 INCLUDE_ASM("fe/fepopup", onLoseTransition__12cScreenPopup);
 #ifdef SKIP_ASM
@@ -66,7 +66,7 @@ INCLUDE_ASM("fe/fepopup", func_001C5E58);
 
 INCLUDE_ASM("fe/fepopup", SetTextObjectsAlpha__12cScreenPopupf);
 
-INCLUDE_ASM("fe/fepopup", cScreenPopup_FillObjectPointers);
+INCLUDE_ASM("fe/fepopup", FillObjectPointers__12cScreenPopup);
 
 INCLUDE_ASM("fe/fepopup", setupBackgroundType__12cScreenPopup16ePopupBackground);
 
@@ -206,7 +206,7 @@ void cScreenPopup::increaseBoxSize(t3Vector& size, tRect& rect)
 }
 #endif
 
-INCLUDE_ASM("fe/fepopup", cScreenPopup_createConfirmationPopup);
+INCLUDE_ASM("fe/fepopup", createConfirmationPopup__12cScreenPopupi);
 
 INCLUDE_ASM("fe/fepopup", adjustLayer__12cScreenPopupi);
 
@@ -292,15 +292,15 @@ INCLUDE_ASM("fe/fepopup", onRender2D__12cScreenPopup);
 
 INCLUDE_ASM("fe/fepopup", onPopupEvent__12cScreenPopupP8cUIStateUi);
 
-INCLUDE_ASM("fe/fepopup", cScreenPopup_checkAndFixTextEntry);
+INCLUDE_ASM("fe/fepopup", checkAndFixTextEntry__12cScreenPopupP7cUITextPCc);
 
 INCLUDE_ASM("fe/fepopup", clear__13cBuyPopupInfo);
 
 INCLUDE_RODATA("fe/fepopup", D_004661A0);
 
-INCLUDE_ASM("fe/fepopup", cBuyPopupInfo_initBuySongByCredit);
+INCLUDE_ASM("fe/fepopup", initBuySongByCredit__13cBuyPopupInfoPCci);
 
-INCLUDE_ASM("fe/fepopup", cBuyPopupInfo_initBuySong);
+INCLUDE_ASM("fe/fepopup", initBuySong__13cBuyPopupInfoPCcii);
 
 INCLUDE_ASM("fe/fepopup", func_001CAA18);
 
@@ -319,7 +319,7 @@ void cUIStateBuyPopup::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/fepopup", cUIStateBuyPopup_onWidgetCreate);
+INCLUDE_ASM("fe/fepopup", onWidgetCreate__16cUIStateBuyPopupP8cUIThing);
 
 INCLUDE_ASM("fe/fepopup", onWidgetMenu__16cUIStateBuyPopupP7cUIMenuUiUi);
 #ifdef SKIP_ASM

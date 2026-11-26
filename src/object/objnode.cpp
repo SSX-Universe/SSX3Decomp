@@ -16,7 +16,7 @@ cBucketMan::cBucketMan()
 }
 #endif
 
-INCLUDE_ASM("object/objnode", cBucketMan_init);
+INCLUDE_ASM("object/objnode", init__10cBucketMani);
 
 INCLUDE_ASM("object/objnode", purge__10cBucketMan);
 #ifdef SKIP_ASM
@@ -31,7 +31,7 @@ void cBucketMan::purge()
 }
 #endif
 
-INCLUDE_ASM("object/objnode", cBucketMan_add);
+INCLUDE_ASM("object/objnode", add__10cBucketManP8cObjNodei);
 
 INCLUDE_ASM("object/objnode", mergeBucket__10cBucketMani);
 

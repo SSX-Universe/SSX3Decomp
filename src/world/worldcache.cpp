@@ -22,7 +22,7 @@ INCLUDE_ASM("world/worldcache", __15cWorldMemoryMan);
 
 INCLUDE_ASM("world/worldcache", _$_15cWorldMemoryMan);
 
-INCLUDE_ASM("world/worldcache", cWorldMemoryMan_activateSectionMem);
+INCLUDE_ASM("world/worldcache", activateSectionMem__15cWorldMemoryManUi18eWorldBlockMemType);
 
 INCLUDE_ASM("world/worldcache", deactivateSectionMem__15cWorldMemoryManUi);
 
@@ -39,7 +39,7 @@ cHullPage::cHullPage(const tBxBSPHull* bspHull)
 
 INCLUDE_ASM("world/worldcache", func_003A7C30);
 
-INCLUDE_ASM("world/worldcache", cWorldCacheTable_cWorldCacheTable);
+INCLUDE_ASM("world/worldcache", __16cWorldCacheTablePs);
 
 INCLUDE_ASM("world/worldcache", _$_16cWorldCacheTable);
 #ifdef SKIP_ASM
@@ -109,7 +109,7 @@ void cWorldCache::reset()
 
 INCLUDE_ASM("world/worldcache", cWorldCache_init);
 
-INCLUDE_ASM("world/worldcache", cWorldCache_activateSectionMem);
+INCLUDE_ASM("world/worldcache", activateSectionMem__11cWorldCacheUi18eWorldBlockMemType);
 
 INCLUDE_ASM("world/worldcache", deactivateSectionMem__11cWorldCacheUi);
 #ifdef SKIP_ASM

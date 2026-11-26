@@ -34,5 +34,5 @@ bool cBigFile::close()
 }
 #endif
 
-INCLUDE_ASM("bx/bigfile", cBigFile_open);
+INCLUDE_ASM("bx/bigfile", open__8cBigFilePCci);
 

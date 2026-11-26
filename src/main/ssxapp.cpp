@@ -6,13 +6,13 @@
 #include "main/memcard.h"
 #include "input/padcache.h"
 
-INCLUDE_ASM("main/ssxapp", cSSXApp_cSSXApp);
+INCLUDE_ASM("main/ssxapp", __7cSSXApp);
 
-INCLUDE_ASM("main/ssxapp", cSSXApp_init);
+INCLUDE_ASM("main/ssxapp", init__7cSSXAppiPPc);
 
-INCLUDE_ASM("main/ssxapp", cSSXApp_loadInputMap);
+INCLUDE_ASM("main/ssxapp", loadInputMap__7cSSXAppPCc);
 
-INCLUDE_ASM("main/ssxapp", cSSXApp_parseCommandLine);
+INCLUDE_ASM("main/ssxapp", parseCommandLine__7cSSXAppiPPc);
 
 INCLUDE_ASM("main/ssxapp", flush__C7cSSXApp);
 #ifdef SKIP_ASM
@@ -26,9 +26,9 @@ int cSSXApp::flush() const
 }
 #endif
 
-INCLUDE_ASM("main/ssxapp", cSSXApp_preUpdate);
+INCLUDE_ASM("main/ssxapp", preUpdate__7cSSXApp);
 
-INCLUDE_ASM("main/ssxapp", cSSXApp_timerCallback);
+INCLUDE_ASM("main/ssxapp", timerCallback__7cSSXApp);
 
 INCLUDE_ASM("main/ssxapp", getMCManager__7cSSXApp);
 #ifdef SKIP_ASM
@@ -40,7 +40,7 @@ cMCOverlayManager* cSSXApp::getMCManager()
 
 INCLUDE_ASM("main/ssxapp", func_00227FA0);
 
-INCLUDE_ASM("main/ssxapp", cSSXApp_purge);
+INCLUDE_ASM("main/ssxapp", purge__7cSSXApp);
 
 INCLUDE_ASM("main/ssxapp", startGameLoad__7cSSXApp);
 #ifdef SKIP_ASM
@@ -55,11 +55,11 @@ void cSSXApp::startGameLoad()
 
 INCLUDE_ASM("main/ssxapp", startFELoad__7cSSXApp);
 
-INCLUDE_ASM("main/ssxapp", cSSXApp_initload);
+INCLUDE_ASM("main/ssxapp", initload__7cSSXApp);
 
-INCLUDE_ASM("main/ssxapp", cSSXApp_initLocale);
+INCLUDE_ASM("main/ssxapp", initLocale__7cSSXApp);
 
-INCLUDE_ASM("main/ssxapp", cSSXApp_loadexecpurge);
+INCLUDE_ASM("main/ssxapp", loadexecpurge__7cSSXApp);
 
 INCLUDE_ASM("main/ssxapp", activateBEOptions__7cSSXApp);
 

@@ -5,7 +5,7 @@
 
 INCLUDE_ASM("ui/uiscreen", func_0039C558);
 
-INCLUDE_ASM("ui/uiscreen", cUIScreen_setData);
+INCLUDE_ASM("ui/uiscreen", setData__9cUIScreenP15tUIScreenHeader);
 
 INCLUDE_ASM("ui/uiscreen", getFrameByIndex__9cUIScreenUs);
 
@@ -111,11 +111,11 @@ INCLUDE_ASM("ui/uiscreen", func_0039CE90__Fv);
 
 INCLUDE_ASM("ui/uiscreen", parseScreenEnd__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
-INCLUDE_ASM("ui/uiscreen", cUIScreen_createAllObjects);
+INCLUDE_ASM("ui/uiscreen", createAllObjects__9cUIScreen);
 
 INCLUDE_ASM("ui/uiscreen", func_0039D008);
 
-INCLUDE_ASM("ui/uiscreen", cUIScreen_createObjectByStruct);
+INCLUDE_ASM("ui/uiscreen", createObjectByStruct__9cUIScreenP13tUIBaseObject);
 
 INCLUDE_ASM("ui/uiscreen", onInput__9cUIScreenPC8cUIInput);
 #ifdef SKIP_ASM

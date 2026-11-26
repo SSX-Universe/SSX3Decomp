@@ -29,9 +29,9 @@ void cInputMap::loadMapFile(const char* file, int length)
 }
 #endif
 
-INCLUDE_ASM("input/inputmap", cInputMap_compileMap);
+INCLUDE_ASM("input/inputmap", compileMap__9cInputMapiPCc);
 
-INCLUDE_ASM("input/inputmap", cInputMap_purgeMapFile);
+INCLUDE_ASM("input/inputmap", purgeMapFile__9cInputMap);
 
 INCLUDE_RODATA("input/inputmap", D_0048DD00);
 

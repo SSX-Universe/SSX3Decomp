@@ -475,7 +475,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", InitOnce__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", DeInitOnce__16cSSXScriptEngine);
 
-INCLUDE_ASM("scripter/ssxscriptengine", cSSXScriptEngine_Load);
+INCLUDE_ASM("scripter/ssxscriptengine", Load__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", Purge__16cSSXScriptEngine);
 
@@ -777,7 +777,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", AppendStartSequence__16cSSXScriptEngine1
 
 INCLUDE_ASM("scripter/ssxscriptengine", AppendEndEventSequence__16cSSXScriptEngine);
 
-INCLUDE_ASM("scripter/ssxscriptengine", cSSXScriptEngine_GetScriptFromCategory);
+INCLUDE_ASM("scripter/ssxscriptengine", GetScriptFromCategory__16cSSXScriptEngine18eSSXScriptCategoryiii);
 
 INCLUDE_ASM("scripter/ssxscriptengine", SyncLoadScriptBank__16cSSXScriptEngineiPCciiPci);
 

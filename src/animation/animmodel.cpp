@@ -3,7 +3,7 @@
 
 INCLUDE_ASM("animation/animmodel", init__10cAnimModelii);
 
-INCLUDE_ASM("animation/animmodel", cAnimModel_addModelPartLOD);
+INCLUDE_ASM("animation/animmodel", addModelPartLOD__10cAnimModeliP15tMdfModelHeaderi);
 
 INCLUDE_ASM("animation/animmodel", addTextureFile__10cAnimModelPCv);
 #ifdef SKIP_ASM
@@ -28,7 +28,7 @@ void cAnimModel::setScale(float lengthScale, float widthScale)
 }
 #endif
 
-INCLUDE_ASM("animation/animmodel", cAnimModel_compile);
+INCLUDE_ASM("animation/animmodel", compile__10cAnimModelb);
 
 INCLUDE_ASM("animation/animmodel", func_0030E9E0);
 

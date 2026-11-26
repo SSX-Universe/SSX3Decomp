@@ -212,7 +212,7 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_00168D80);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00168F60);
 
-INCLUDE_ASM("camera/script/scriptcontroller", cScriptCameraController_cScriptCameraController);
+INCLUDE_ASM("camera/script/scriptcontroller", __23cScriptCameraControlleriP7cCamera);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_001690D0);
 

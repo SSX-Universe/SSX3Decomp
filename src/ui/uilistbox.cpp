@@ -27,11 +27,11 @@ INCLUDE_ASM("ui/uilistbox", updateLocale__10cUIListBox);
 
 INCLUDE_ASM("ui/uilistbox", render2D__10cUIListBoxff);
 
-INCLUDE_ASM("ui/uilistbox", cUIListBox_addEntryByAsciiString);
+INCLUDE_ASM("ui/uilistbox", addEntryByAsciiString__10cUIListBoxPCcPv);
 
 INCLUDE_ASM("ui/uilistbox", func_0039A4B0);
 
-INCLUDE_ASM("ui/uilistbox", cUIListBox_addEntryByStringID);
+INCLUDE_ASM("ui/uilistbox", addEntryByStringID__10cUIListBoxUiPv);
 
 INCLUDE_ASM("ui/uilistbox", deleteAllEntries__10cUIListBox);
 

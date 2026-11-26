@@ -12,7 +12,7 @@ INCLUDE_ASM("animation/rideranimbase", initAIAnimEventMap__14cRiderAnimBase);
 
 INCLUDE_ASM("animation/rideranimbase", func_003118A8);
 
-INCLUDE_ASM("animation/rideranimbase", cRiderAnimBase_cRiderAnimBase);
+INCLUDE_ASM("animation/rideranimbase", __14cRiderAnimBase);
 
 INCLUDE_ASM("animation/rideranimbase", func_00311958);
 
@@ -35,9 +35,9 @@ cAnimSequence* cRiderAnimBase::getCurrentAnimSequence(tAIAnimSequencerID sequenc
 }
 #endif
 
-INCLUDE_ASM("animation/rideranimbase", cRiderAnimBase_changeHeadingOffset);
+INCLUDE_ASM("animation/rideranimbase", changeHeadingOffset__14cRiderAnimBasef);
 
-INCLUDE_ASM("animation/rideranimbase", cRiderAnimBase_changeOrientationOffset);
+INCLUDE_ASM("animation/rideranimbase", changeOrientationOffset__14cRiderAnimBaseRC5tPose);
 
 INCLUDE_ASM("animation/rideranimbase", func_00311D88);
 
@@ -59,7 +59,7 @@ INCLUDE_ASM("animation/rideranimbase", getAIAnimDuration__C14cRiderAnimBase9tAIA
 
 INCLUDE_ASM("animation/rideranimbase", getAIAnimEventTime__C14cRiderAnimBase9tAIAnimIDi);
 
-INCLUDE_ASM("animation/rideranimbase", cRiderAnimBase_play);
+INCLUDE_ASM("animation/rideranimbase", play__14cRiderAnimBase9tAIAnimIDbf);
 
 INCLUDE_ASM("animation/rideranimbase", playFromAnimID__14cRiderAnimBase9tAIAnimIDG7tAnimIDf);
 

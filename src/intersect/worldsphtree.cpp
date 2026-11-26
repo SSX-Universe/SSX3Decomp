@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("intersect/worldsphtree", cWorldSphTree_cWorldSphTree);
+INCLUDE_ASM("intersect/worldsphtree", __13cWorldSphTreeP12bxSphereTreeb);
 
 INCLUDE_ASM("intersect/worldsphtree", func_003304E8);
 

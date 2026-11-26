@@ -22,7 +22,7 @@ cFont* cUIText::getFont()
 
 INCLUDE_ASM("ui/uitext", updateLocale__7cUIText);
 
-INCLUDE_ASM("ui/uitext", cUIText_render2D);
+INCLUDE_ASM("ui/uitext", render2D__7cUITextff);
 
 INCLUDE_ASM("ui/uitext", deleteText__7cUIText);
 #ifdef SKIP_ASM

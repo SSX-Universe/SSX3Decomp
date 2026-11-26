@@ -285,5 +285,5 @@ bool cBENewPlayerInterface::isMissionMan(int rider)
 
 INCLUDE_ASM("be/beintplayer", setToMissionMan__21cBENewPlayerInterfacei);
 
-INCLUDE_ASM("be/beintplayer", cBENewPlayerInterface_resetFromMissionMan);
+INCLUDE_ASM("be/beintplayer", resetFromMissionMan__21cBENewPlayerInterfacei);
 

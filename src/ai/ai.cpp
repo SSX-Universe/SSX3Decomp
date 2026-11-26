@@ -6,7 +6,7 @@
 #include "be/be.h"
 #include "be/beintnewrace.h"
 
-INCLUDE_ASM("ai/ai", cAI_cAI);
+INCLUDE_ASM("ai/ai", __3cAI);
 
 INCLUDE_ASM("ai/ai", _$_3cAI);
 #ifdef SKIP_ASM
@@ -107,7 +107,7 @@ INCLUDE_ASM("ai/ai", commonInit__3cAIb);
 
 INCLUDE_ASM("ai/ai", func_001298C8);
 
-INCLUDE_ASM("ai/ai", cAI_InitPlayers);
+INCLUDE_ASM("ai/ai", InitPlayers__3cAI);
 
 INCLUDE_ASM("ai/ai", initMissionRiders__3cAI);
 
@@ -209,7 +209,7 @@ void cAI::updateOverlapList()
 
 INCLUDE_ASM("ai/ai", writeToReplayFrame__3cAIP15cReplayFramePtr);
 
-INCLUDE_ASM("ai/ai", cAI_readFromReplayFrame);
+INCLUDE_ASM("ai/ai", readFromReplayFrame__3cAIP15cReplayFramePtr);
 
 INCLUDE_ASM("ai/ai", setPodiumActorList__3cAIP13eBECharacters);
 #ifdef SKIP_ASM

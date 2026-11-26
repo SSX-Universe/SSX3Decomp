@@ -51,7 +51,7 @@ void cReplay::restoreFrame(cReplayFrame* frame)
 
 INCLUDE_ASM("replay/frame", restoreFrame__7cReplayP15cReplayFramePtr);
 
-INCLUDE_ASM("replay/frame", cReplay_restoreBucket);
+INCLUDE_ASM("replay/frame", restoreBucket__7cReplayiP15cReplayFramePtr);
 
 INCLUDE_ASM("replay/frame", applyBucket__7cReplayi);
 
@@ -81,9 +81,9 @@ INCLUDE_RODATA("replay/frame", D_004816A0);
 
 INCLUDE_RODATA("replay/frame", D_004816B0);
 
-INCLUDE_ASM("replay/frame", cReplay_restoreObject);
+INCLUDE_ASM("replay/frame", restoreObject__7cReplayiP15cReplayFramePtr);
 
-INCLUDE_ASM("replay/frame", cReplay_restoreDeadBucket);
+INCLUDE_ASM("replay/frame", restoreDeadBucket__7cReplayP15cReplayFramePtr);
 
 INCLUDE_ASM("replay/frame", findFrame__7cReplayi);
 

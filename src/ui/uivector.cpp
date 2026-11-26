@@ -7,7 +7,7 @@ INCLUDE_ASM("ui/uivector", _$_9cUIVector);
 
 INCLUDE_ASM("ui/uivector", setColour__9cUIVectorRC5tARGB);
 
-INCLUDE_ASM("ui/uivector", cUIVector_setUIData);
+INCLUDE_ASM("ui/uivector", setUIData__9cUIVectorP13tUIBaseObject);
 
 INCLUDE_RODATA("ui/uivector", D_004940C8);
 

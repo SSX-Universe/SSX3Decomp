@@ -3,13 +3,13 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("replay/playbackman", cPlaybackMan_cPlaybackMan);
+INCLUDE_ASM("replay/playbackman", __12cPlaybackMani);
 
 INCLUDE_ASM("replay/playbackman", _$_12cPlaybackMan);
 
-INCLUDE_ASM("replay/playbackman", cPlaybackMan_update);
+INCLUDE_ASM("replay/playbackman", update__12cPlaybackMan);
 
-INCLUDE_ASM("replay/playbackman", cPlaybackMan_initLocation);
+INCLUDE_ASM("replay/playbackman", initLocation__12cPlaybackManPCc);
 
 INCLUDE_ASM("replay/playbackman", purgeLocation__12cPlaybackMan);
 

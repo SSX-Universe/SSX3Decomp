@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("bx/cubicspline", cCubicSplineInterpolant_initCommon);
+INCLUDE_ASM("bx/cubicspline", initCommon__23cCubicSplineInterpolanti);
 
 INCLUDE_ASM("bx/cubicspline", initAsNatural__23cCubicSplineInterpolanti);
 

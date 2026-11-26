@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("scripter/scanimmgr", cScriptAnimBankManager_cScriptAnimBankManager);
+INCLUDE_ASM("scripter/scanimmgr", __22cScriptAnimBankManageriii);
 
 INCLUDE_ASM("scripter/scanimmgr", func_00275498);
 

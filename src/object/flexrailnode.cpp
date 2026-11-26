@@ -16,7 +16,7 @@ INCLUDE_ASM("object/flexrailnode", splineIntersect__13cFlexRailNodeRC8t4VectorN2
 
 INCLUDE_ASM("object/flexrailnode", writeToReplayFrame__13cFlexRailNodeP14cBxReplayFrame);
 
-INCLUDE_ASM("object/flexrailnode", cFlexRailNode_addSpaceHash);
+INCLUDE_ASM("object/flexrailnode", addSpaceHash__13cFlexRailNode);
 
 INCLUDE_ASM("object/flexrailnode", remSpaceHash__13cFlexRailNode);
 

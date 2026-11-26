@@ -98,7 +98,7 @@ cBaseClass_DynamicEmitter::~cBaseClass_DynamicEmitter()
 }
 #endif
 
-INCLUDE_ASM("render/particle", cBaseClass_DynamicEmitter_Allocate);
+INCLUDE_ASM("render/particle", Allocate__25cBaseClass_DynamicEmitter);
 
 INCLUDE_ASM("render/particle", purge__25cBaseClass_DynamicEmitterb);
 #ifdef SKIP_ASM
@@ -122,7 +122,7 @@ void cBaseClass_DynamicEmitter::purge(bool full)
 }
 #endif
 
-INCLUDE_ASM("render/particle", cBaseClass_DynamicEmitter_reset);
+INCLUDE_ASM("render/particle", reset__25cBaseClass_DynamicEmitter);
 
 INCLUDE_ASM("render/particle", setupEmitter__25cBaseClass_DynamicEmitterPC13tParticleDataf);
 
@@ -177,7 +177,7 @@ cDynamicColourEmitter::~cDynamicColourEmitter()
 }
 #endif
 
-INCLUDE_ASM("render/particle", cDynamicColourEmitter_Allocate);
+INCLUDE_ASM("render/particle", Allocate__21cDynamicColourEmitter);
 
 INCLUDE_ASM("render/particle", purge__21cDynamicColourEmitterb);
 #ifdef SKIP_ASM
@@ -192,7 +192,7 @@ void cDynamicColourEmitter::purge(bool full)
 }
 #endif
 
-INCLUDE_ASM("render/particle", cDynamicColourEmitter_reset);
+INCLUDE_ASM("render/particle", reset__21cDynamicColourEmitter);
 
 INCLUDE_ASM("render/particle", render__21cDynamicColourEmitter12eGMDrawLayer);
 

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("object/flexbridgenode", cFlexBridgeNode_setupGrid);
+INCLUDE_ASM("object/flexbridgenode", setupGrid__15cFlexBridgeNode);
 
 INCLUDE_ASM("object/flexbridgenode", initSpringNodes__15cFlexBridgeNode);
 

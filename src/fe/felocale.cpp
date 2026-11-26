@@ -16,7 +16,7 @@ INCLUDE_ASM("fe/felocale", func_001958F0);
 
 INCLUDE_ASM("fe/felocale", deleteAllFiles__9cFELocale);
 
-INCLUDE_ASM("fe/felocale", cFELocale_addFile);
+INCLUDE_ASM("fe/felocale", addFile__9cFELocalec);
 
 INCLUDE_ASM("fe/felocale", deleteFile__9cFELocalec);
 

@@ -71,7 +71,7 @@ INCLUDE_ASM("ai/rider", isSafeToDelete__6cRider);
 
 INCLUDE_ASM("ai/rider", parsePartsFromBuf__6cRiderPv);
 
-INCLUDE_ASM("ai/rider", cRider_initOnce);
+INCLUDE_ASM("ai/rider", initOnce__6cRiderb);
 
 INCLUDE_ASM("ai/rider", loadRider__6cRider);
 
@@ -99,7 +99,7 @@ INCLUDE_ASM("ai/rider", cleanupAfterPutAt__6cRiderb);
 
 INCLUDE_ASM("ai/rider", rotateOrientation__6cRiderRC8t4Vectorf);
 
-INCLUDE_ASM("ai/rider", cRider_updateOrientationImplicit);
+INCLUDE_ASM("ai/rider", updateOrientationImplicit__6cRider);
 
 INCLUDE_ASM("ai/rider", updateBoundBox__6cRiderP8t4Vector);
 
@@ -109,7 +109,7 @@ INCLUDE_ASM("ai/rider", updateSkeleton__6cRider);
 
 INCLUDE_ASM("ai/rider", doLegIK__6cRiderRQ26cRider8tLegInfoRC5tPosef);
 
-INCLUDE_ASM("ai/rider", cRider_doLeanPoseAdjust);
+INCLUDE_ASM("ai/rider", doLeanPoseAdjust__6cRiderR5tPose);
 
 INCLUDE_ASM("ai/rider", setMotionState__6cRider12eMotionState);
 
@@ -147,7 +147,7 @@ t4Vector cRider::getHipPosition() const
 
 INCLUDE_ASM("ai/rider", func_0011FF70);
 
-INCLUDE_ASM("ai/rider", cRider_getMass);
+INCLUDE_ASM("ai/rider", getMass__C6cRider);
 
 INCLUDE_ASM("ai/rider", getGrabAnimSpeedScale__C6cRider);
 
@@ -290,7 +290,7 @@ INCLUDE_ASM("ai/rider", doFinishEvent__6cRider);
 
 INCLUDE_ASM("ai/rider", updateFinishTest__6cRider);
 
-INCLUDE_ASM("ai/rider", cRider_quitEvent);
+INCLUDE_ASM("ai/rider", quitEvent__6cRider);
 
 INCLUDE_ASM("ai/rider", DoInSeqSoundUpdate__6cRiderP14tSSXFrameActorffi);
 

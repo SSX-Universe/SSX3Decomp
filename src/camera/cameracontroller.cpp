@@ -11,7 +11,7 @@ INCLUDE_ASM("camera/cameracontroller", snapCurrent__17cCameraController);
 
 INCLUDE_ASM("camera/cameracontroller", clearAlgorithms__17cCameraController);
 
-INCLUDE_ASM("camera/cameracontroller", cManualCameraController_cManualCameraController);
+INCLUDE_ASM("camera/cameracontroller", __23cManualCameraControllerP7cCamera);
 
 INCLUDE_ASM("camera/cameracontroller", func_0015CE10);
 

@@ -122,7 +122,7 @@ void cMCOverlayManager::GetTitleString(int slot, unsigned short* title)
 }
 #endif
 
-INCLUDE_ASM("main/memcard", cMCOverlayManager_setTitleString);
+INCLUDE_ASM("main/memcard", setTitleString__17cMCOverlayManageri);
 
 INCLUDE_ASM("main/memcard", SetState__17cMCOverlayManager22tMCOverlayManagerState);
 
@@ -1679,7 +1679,7 @@ INCLUDE_ASM("main/memcard", func_00241678);
 
 INCLUDE_ASM("main/memcard", func_002416C0);
 
-INCLUDE_ASM("main/memcard", cMCOverlayManager_GetDeviceDisplayString);
+INCLUDE_ASM("main/memcard", GetDeviceDisplayString__17cMCOverlayManageriPUsi);
 
 INCLUDE_ASM("main/memcard", GetDeviceFreeString__17cMCOverlayManageriPUs);
 #ifdef SKIP_ASM

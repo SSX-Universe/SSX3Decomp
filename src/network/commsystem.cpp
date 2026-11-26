@@ -38,7 +38,7 @@ INCLUDE_ASM("network/commsystem", cCommSystem_getSignature);
 
 INCLUDE_ASM("network/commsystem", update__11cCommSystem);
 
-INCLUDE_ASM("network/commsystem", cCommSystem_openDSockChannel);
+INCLUDE_ASM("network/commsystem", openDSockChannel__11cCommSystemPCcUsbi);
 
 INCLUDE_ASM("network/commsystem", closeChannel__11cCommSystemi);
 

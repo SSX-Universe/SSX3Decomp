@@ -1,7 +1,7 @@
 #include "common.h"
 #include "scripter/scsndmgr.h"
 
-INCLUDE_ASM("scripter/scsndmgr", cScriptSoundBankManager_cScriptSoundBankManager);
+INCLUDE_ASM("scripter/scsndmgr", __23cScriptSoundBankManageriii);
 
 INCLUDE_ASM("scripter/scsndmgr", func_00283518);
 

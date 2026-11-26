@@ -43,7 +43,7 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", __20cWorldTriggerManager);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B5988);
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", cWorldTriggerManager_LoadTriggerInfo);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", LoadTriggerInfo__20cWorldTriggerManager);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B5B40);
 

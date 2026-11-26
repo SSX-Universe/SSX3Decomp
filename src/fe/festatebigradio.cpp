@@ -12,9 +12,9 @@ INCLUDE_ASM("fe/festatebigradio", onGainTransition__20cFEStateAudioOptionsb);
 
 INCLUDE_ASM("fe/festatebigradio", onGainFocus__20cFEStateAudioOptionsP8cUIState);
 
-INCLUDE_ASM("fe/festatebigradio", cFEStateAudioOptions_onWidgetCreate);
+INCLUDE_ASM("fe/festatebigradio", onWidgetCreate__20cFEStateAudioOptionsP8cUIThing);
 
-INCLUDE_ASM("fe/festatebigradio", cFEStateAudioOptions_onWidgetEvent);
+INCLUDE_ASM("fe/festatebigradio", onWidgetEvent__20cFEStateAudioOptionsP8cUIThingUi);
 
 INCLUDE_ASM("fe/festatebigradio", onWidgetMenu__20cFEStateAudioOptionsP7cUIMenuUiUi);
 
@@ -50,7 +50,7 @@ bool cFEStateRequestLine::onGainTransition(bool bFirstTime)
 }
 #endif
 
-INCLUDE_ASM("fe/festatebigradio", cFEStateRequestLine_onWidgetCreate);
+INCLUDE_ASM("fe/festatebigradio", onWidgetCreate__19cFEStateRequestLineP8cUIThing);
 
 INCLUDE_ASM("fe/festatebigradio", onWidgetEvent__19cFEStateRequestLineP8cUIThingUi);
 

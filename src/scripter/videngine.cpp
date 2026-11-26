@@ -8,7 +8,7 @@ INCLUDE_ASM("scripter/videngine", func_002837C8);
 
 INCLUDE_ASM("scripter/videngine", ResetVideoEngine__10cVidEngine);
 
-INCLUDE_ASM("scripter/videngine", cVidEngine_ReadyVideo);
+INCLUDE_ASM("scripter/videngine", ReadyVideo__10cVidEnginePCc);
 
 INCLUDE_ASM("scripter/videngine", PlayVideo__10cVidEngine);
 

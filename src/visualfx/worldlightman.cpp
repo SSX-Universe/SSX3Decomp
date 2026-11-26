@@ -13,7 +13,7 @@ cWorldLightMan::~cWorldLightMan()
 }
 #endif
 
-INCLUDE_ASM("visualfx/worldlightman", cWorldLightMan_initLightCache);
+INCLUDE_ASM("visualfx/worldlightman", initLightCache__14cWorldLightMan);
 
 INCLUDE_ASM("visualfx/worldlightman", purgeLightCache__14cWorldLightMan);
 #ifdef SKIP_ASM

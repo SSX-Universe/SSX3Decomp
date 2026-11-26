@@ -39,7 +39,7 @@ INCLUDE_ASM("ui/uimenu", getNext__7cUIMenu);
 
 INCLUDE_ASM("ui/uimenu", getPrev__7cUIMenu);
 
-INCLUDE_ASM("ui/uimenu", cUIMenu_setSelected);
+INCLUDE_ASM("ui/uimenu", setSelected__7cUIMenuP8cUIThingb);
 
 INCLUDE_ASM("ui/uimenu", onInputChangeItem__7cUIMenuUc);
 

@@ -5,7 +5,7 @@
 #include "wscript/wscriptman.h"
 #include "object/instancenode.h"
 
-INCLUDE_ASM("world/world", cWorld_cWorld);
+INCLUDE_ASM("world/world", __6cWorld);
 
 INCLUDE_ASM("world/world", _$_6cWorld);
 

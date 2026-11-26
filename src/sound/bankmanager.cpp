@@ -109,7 +109,7 @@ int cBankInstance::OnAsyncMainMemSize()
 
 INCLUDE_ASM("sound/bankmanager", OnEndAsyncLoad__13cBankInstancei17eAsyncSysEndStatePcPvi);
 
-INCLUDE_ASM("sound/bankmanager", cBankManager_cBankManager);
+INCLUDE_ASM("sound/bankmanager", __12cBankManageri14eSOUNDDEF_MODE);
 
 INCLUDE_ASM("sound/bankmanager", func_0028BB10);
 

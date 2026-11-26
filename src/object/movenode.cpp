@@ -158,7 +158,7 @@ INCLUDE_ASM("object/movenode", addRoller__9cMoveNodeRC14tAddRollerDataPC14tInter
 
 INCLUDE_ASM("object/movenode", addRail__9cMoveNodeRC12tAddRailData);
 
-INCLUDE_ASM("object/movenode", cMoveNode_addHalo);
+INCLUDE_ASM("object/movenode", addHalo__9cMoveNodeRC12tAddHaloData);
 
 INCLUDE_ASM("object/movenode", transferFromOld__9cMoveNodeP13cInstanceNode);
 
@@ -176,7 +176,7 @@ INCLUDE_ASM("object/movenode", render__9cMoveNode);
 
 INCLUDE_ASM("object/movenode", renderModel__9cMoveNodePC8t4Matrixi);
 
-INCLUDE_ASM("object/movenode", cMoveNode_setupOverlapSystem);
+INCLUDE_ASM("object/movenode", setupOverlapSystem__9cMoveNode);
 
 INCLUDE_ASM("object/movenode", restoreOverlapSystem__9cMoveNode);
 

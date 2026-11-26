@@ -18,7 +18,7 @@ INCLUDE_ASM("ui/uiengine", __9cUIEngine);
 
 INCLUDE_ASM("ui/uiengine", func_00397B70);
 
-INCLUDE_ASM("ui/uiengine", cUIEngine_loadFile);
+INCLUDE_ASM("ui/uiengine", loadFile__9cUIEnginePCc);
 
 INCLUDE_ASM("ui/uiengine", addScreenByHashName__9cUIEngineP8cUIStateUiP9cUIScreen);
 
@@ -30,7 +30,7 @@ INCLUDE_ASM("ui/uiengine", update__9cUIEngine);
 
 INCLUDE_ASM("ui/uiengine", func_00398078);
 
-INCLUDE_ASM("ui/uiengine", cUITextureBank_setData);
+INCLUDE_ASM("ui/uiengine", setData__14cUITextureBankPCcPc);
 
 INCLUDE_ASM("ui/uiengine", getElementByHashname__14cUITextureBankUi);
 #ifdef SKIP_ASM

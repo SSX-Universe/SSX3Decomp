@@ -104,7 +104,7 @@ int cSectionMan::getBESectionIDFromWorldSectionID(int worldSectionID)
 
 INCLUDE_ASM("main/sectionman", func_0022E118);
 
-INCLUDE_ASM("main/sectionman", cSectionMan_setSky);
+INCLUDE_ASM("main/sectionman", setSky__11cSectionMan13eBELocationID);
 
 INCLUDE_ASM("main/sectionman", initEventPool__11cSectionMan);
 
