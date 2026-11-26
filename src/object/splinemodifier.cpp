@@ -64,6 +64,19 @@ void cMultiSplineModifier::setSpeed(float speed)
 #endif
 
 INCLUDE_ASM("object/splinemodifier", update__20cMultiSplineModifier);
+#ifdef SKIP_ASM
+// Moves the models along the spline, wrapping at either end.
+void cMultiSplineModifier::update()
+{
+    OffsetDistance += Velocity * cObjectInterface::getUpdateTime();
+    if (OffsetDistance < 0.0f) {
+        OffsetDistance += Spline.getLength();
+    } else if (OffsetDistance >= Spline.getLength()) {
+        OffsetDistance -= Spline.getLength();
+    }
+    RootTransformDirty = true;
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", updateRootTransform__20cMultiSplineModifier);
 #ifdef SKIP_ASM
