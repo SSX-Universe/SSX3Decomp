@@ -5,6 +5,7 @@
 #include "object/effectmodifier.h"
 #include "object/movenode.h"
 #include "object/modifierblock.h"
+#include "object/splinemodifier.h"
 #include "bx/memman.h"
 #include "bx/appman.h"
 
@@ -202,7 +203,13 @@ INCLUDE_ASM("object/movenode", func_00355A78);
 
 INCLUDE_ASM("object/movenode", func_00355AD0);
 
-INCLUDE_ASM("object/movenode", cMoveNode_addSpline);
+INCLUDE_ASM("object/movenode", addSpline__9cMoveNodeRC19tAddMultiSplineData);
+#ifdef SKIP_ASM
+void cMoveNode::addSpline(const tAddMultiSplineData& data)
+{
+    addTransformModifier(new ("MultiSplineModifier", 0x20000000, 0) cMultiSplineModifier(data, Instance));
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addUVScroll__9cMoveNodeRC16tAddUVScrollData);
 #ifdef SKIP_ASM
