@@ -27,6 +27,20 @@ INCLUDE_ASM("ui/uiscreen", func_0039C558);
 INCLUDE_ASM("ui/uiscreen", setData__9cUIScreenP15tUIScreenHeader);
 
 INCLUDE_ASM("ui/uiscreen", getFrameByIndex__9cUIScreenUs);
+#ifdef SKIP_ASM
+tUIFrameHeader* cUIScreen::getFrameByIndex(unsigned short frameNumber)
+{
+    tUIKeyframeBlock* block = mpKeyframeBlock;
+    tUIFrameHeader* frame = reinterpret_cast<tUIFrameHeader*>(block + 1);
+    for (unsigned int i = 0; i < block->mNumFrames; i++) {
+        if (frame->mFrameNumber == frameNumber) {
+            return frame;
+        }
+        frame = reinterpret_cast<tUIFrameHeader*>(reinterpret_cast<char*>(frame) + frame->mByteSize);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", getFrameByLabel__9cUIScreenUi);
 #ifdef SKIP_ASM

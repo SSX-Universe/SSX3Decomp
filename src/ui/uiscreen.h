@@ -35,6 +35,7 @@ struct tUIKCPBase;
 class cUIScreen : public cListNode {
 public:
     unsigned short getFrameByLabel(unsigned int hashname);
+    tUIFrameHeader* getFrameByIndex(unsigned short frameNumber);
     cUIEngine* getEngine() { return mpState->getEngine(); }
     cUIThread* getPrimaryThread();
     void playFrameByThread(cUIThread* thread);
