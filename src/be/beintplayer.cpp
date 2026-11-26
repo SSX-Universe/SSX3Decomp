@@ -165,6 +165,13 @@ void cBENewPlayerInterface::setRiderCtrlID(int rider, int ctrlID)
 #endif
 
 INCLUDE_ASM("be/beintplayer", getRiderCtrlID__C21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+int cBENewPlayerInterface::getRiderCtrlID(int rider) const
+{
+    int player = getPlayerID(rider);
+    return cBELibrary::playerDB[player].iControllerID;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", setPlayerCtrlID__21cBENewPlayerInterfaceii);
 

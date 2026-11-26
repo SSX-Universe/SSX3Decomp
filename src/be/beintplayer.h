@@ -50,6 +50,7 @@ public:
     int getPlayerCtrlID(int player) const;
     void setRiderCharID(int rider, int charID);
     void setRiderCtrlID(int rider, int ctrlID);
+    int getRiderCtrlID(int rider) const;
     int getHumanRider(bool second);
     const char* getPlayerName(int player) const;
 };
