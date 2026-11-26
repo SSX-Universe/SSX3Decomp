@@ -31,6 +31,24 @@ enum tAIAnimSequencerID {
 // PSP ones (kAID_AirCycle is 0xDB there).
 enum tAIAnimID {
     kAID_AirCycle = 0x11F,
+    kAID_Invalid = 0x1B6, // no animation (0x29E in the PSP build)
+};
+
+enum tAIAnimCategoryID {
+    kANCAT_None = 0,
+};
+
+// How one rider animation plays. Size 0x1C.
+struct tAIAnimPlayAttr {
+    /* 0x00 */ tAIAnimCategoryID AnimCategory;
+    /* 0x04 */ char Unknown04[0x18];
+};
+
+// The table of every rider animation's play attributes.
+class cAIAnimEventMap {
+public:
+    static tAIAnimPlayAttr* getAnimPlayAttr(tAIAnimID anim);
+    static tAIAnimCategoryID getCategory(tAIAnimID anim) { return getAnimPlayAttr(anim)->AnimCategory; }
 };
 
 // Names from the SSX On Tour (PSP) debug info. The PS2 members sit 0x10 lower than the PSP build's.
@@ -39,8 +57,10 @@ class cRiderAnimBase {
 public:
     cAnimSequence* getCurrentAnimSequence(tAIAnimSequencerID sequencer);
     void playInto(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
+    tAIAnimCategoryID getCurrentAnimCategory(tAIAnimSequencerID sequencer) const;
 
-    /* 0x00 */ char Unknown00[0x50];
+    /* 0x00 */ tAIAnimID CurrentAnimID[kSEQR_Num];
+    /* 0x18 */ char Unknown18[0x38];
     /* 0x50 */ cAnimSequencer* Sequencer;
     /* 0x54 */ cAnimModel* AnimModel;
     /* 0x58 */ char Unknown58[0x8];
