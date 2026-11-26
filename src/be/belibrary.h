@@ -30,6 +30,25 @@ enum eBELocationID {
     kMAX_LOCATIONS = 23,
 };
 
+enum eBEGameEvent {
+    kGAMEEVENT_RACE = 0,
+    kGAMEEVENT_SLOPESTYLE = 1,
+    kGAMEEVENT_SUPERPIPE = 2,
+    kGAMEEVENT_BIGAIR = 3,
+    kGAMEEVENT_TIMETRIAL = 4,
+    kGAMEEVENT_RIVALTIME = 5,
+    kGAMEEVENT_RIVALPOINTS = 6,
+    kGAMEEVENT_TIME_PEAK1 = 7,
+    kGAMEEVENT_TIME_PEAK2 = 8,
+    kGAMEEVENT_TIME_PEAK3 = 9,
+    kGAMEEVENT_POINTS_PEAK1 = 10,
+    kGAMEEVENT_POINTS_PEAK2 = 11,
+    kGAMEEVENT_POINTS_PEAK3 = 12,
+    kGAMEEVENT_FREERIDE = 13,
+    kGAMEEVENT_MISSION = 14,
+    kGAMEEVENT_NUM = 15,
+};
+
 enum eBEPeakID {
     kPEAK_1 = 0,
     kPEAK_2 = 1,
@@ -251,6 +270,8 @@ public:
     static int getCharacterID(int rider);
     static int getCheatCharacterID(int rider);
     static int getProfileIndex(int rider);
+    // The score table slot for an event at a location; 26 means it has none.
+    static int getScoreType(eBELocationID location, eBEGameEvent event);
     static int getRiderIndex(int profile);
 
     static tBECharacterDB characterDB[];
