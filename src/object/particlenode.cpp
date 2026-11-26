@@ -20,6 +20,12 @@ INCLUDE_ASM("object/particlenode", func_00357918);
 INCLUDE_ASM("object/particlenode", update__13cParticleNode);
 
 INCLUDE_ASM("object/particlenode", writeToReplayFrame__13cParticleNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cParticleNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cMoveNode::writeToReplayFrame(data);
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", __17cMultiParticleMan);
 

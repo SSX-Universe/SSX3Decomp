@@ -49,6 +49,7 @@ public:
     virtual void restoreOverlapSystem();
     virtual void updateOverlapSystem();
     virtual void updateRootTransform();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
 
     /* 0x1C */ tModifierBlock* ModifierBlock;
