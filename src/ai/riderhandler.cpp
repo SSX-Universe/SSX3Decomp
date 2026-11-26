@@ -24,10 +24,19 @@ INCLUDE_ASM("ai/riderhandler", func_00111408);
 INCLUDE_ASM("ai/riderhandler", func_001114A0);
 
 INCLUDE_ASM("ai/riderhandler", _setControlState__13cRiderHandler13eControlState);
+#ifdef SKIP_ASM
+void cRiderHandler::_setControlState(eControlState state)
+{
+    loseControlState(state);
+    eControlState previous = ControlState;
+    ControlState = state;
+    gainControlState(previous);
+}
+#endif
 
-INCLUDE_ASM("ai/riderhandler", func_00111578);
+INCLUDE_ASM("ai/riderhandler", loseControlState__13cRiderHandler13eControlState);
 
-INCLUDE_ASM("ai/riderhandler", func_00111630);
+INCLUDE_ASM("ai/riderhandler", gainControlState__13cRiderHandler13eControlState);
 
 INCLUDE_ASM("ai/riderhandler", func_00111728);
 
