@@ -9,11 +9,20 @@
 class tStreamDataHeader;
 class cChunkResolve;
 
+// The allocator for one loaded section's memory. Only the destructor is declared.
+class cSectionBlockAllocator {
+public:
+    ~cSectionBlockAllocator();
+};
+
 // The world's memory blocks. Only the destructor is needed so far.
 class cWorldMemoryMan {
 public:
     ~cWorldMemoryMan();
     void deactivateSectionMem(unsigned int section);
+
+    /* 0x00 */ char Unknown00[0x3C]; // m_BlockAllocator[3]
+    /* 0x3C */ cSectionBlockAllocator* m_pSectionAllocator[64];
 };
 
 // The table of cached world data. Only the members used by decompiled code are declared.
