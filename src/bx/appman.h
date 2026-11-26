@@ -9,12 +9,14 @@ class cAppModule;
 // members used so far are declared.
 class cExecutionMan {
 public:
+    cExecutionMan();
     virtual ~cExecutionMan();
     virtual void init();
     virtual void purge();
     void checkHalt(bool wait);
 
-    /* 0x0 */ char Unknown00[0x8]; // HaltCallback, HaltData
+    /* 0x0 */ void (*HaltCallback)(void* data);
+    /* 0x4 */ void* HaltData;
     // vtable pointer at 0x8
 };
 

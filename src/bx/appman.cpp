@@ -61,7 +61,14 @@ void cAppMan::loadexecpurge()
 }
 #endif
 
-INCLUDE_ASM("bx/appman", cExecutionMan_halt);
+INCLUDE_ASM("bx/appman", __13cExecutionMan);
+#ifdef SKIP_ASM
+cExecutionMan::cExecutionMan()
+{
+    HaltCallback = 0;
+    HaltData = 0;
+}
+#endif
 
 INCLUDE_ASM("bx/appman", func_00317478);
 
