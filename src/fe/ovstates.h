@@ -19,6 +19,7 @@ public:
     void onWidgetEvent(cUIThing* widget, unsigned int event);
     void onCreateScreen();
     void onDestroyScreen();
+    virtual void onRender2D();
 
     /* 0x48 */ bool mDoneTransition;
     /* 0x4C */ bool mAllowPauseMenu;

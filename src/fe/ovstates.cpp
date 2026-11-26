@@ -130,6 +130,12 @@ INCLUDE_ASM("fe/ovstates", setupCameraName__15cOVState_REPLAY);
 INCLUDE_ASM("fe/ovstates", setupTicker__15cOVState_REPLAY);
 
 INCLUDE_ASM("fe/ovstates", onRender2D__8cOVState);
+#ifdef SKIP_ASM
+void cOVState::onRender2D()
+{
+    cUIState::onRender2D();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", onUpdate__8cOVState);
 
