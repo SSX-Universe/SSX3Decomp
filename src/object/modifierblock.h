@@ -38,6 +38,13 @@ struct tModifierBlock {
     tModifierBlock();
     void preUpdate();
     cTransformModifier* getTransformModifier() { return RootTransform; }
+    cMoveNode* getParent()
+    {
+        if (RootTransform != 0) {
+            return RootTransform->getParent();
+        }
+        return 0;
+    }
     void applyForce(const tIntersectInfo& info, const t4Vector& force);
     void postUpdate();
     bool isComplete();
