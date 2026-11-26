@@ -16,9 +16,14 @@ class cBEMissionInterface : public cBEInterface {
 public:
     virtual void submit();
     virtual void discard();
+    cBEMissionInterface() : cBEInterface(kNoInit) {}
     static cBEMissionInterface* getThis();
 
     static cBEMissionInterface* instance;
+
+    // getThis allocates 0x14 bytes, so one 4-byte member follows the base. The PSP build has
+    // m_bMissionSetFromFE, m_missionSet and nextSessionID here; which one the PS2 keeps is not known yet.
+    /* 0x10 */ unsigned int Unknown10;
     int getNumberSessionsOnTrack(eBELocationID location) const;
     bool isSessionPoint(int index, eBELocationID location) const;
     int getMissionIdx(unsigned int missionID) const;
