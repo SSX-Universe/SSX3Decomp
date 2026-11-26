@@ -3787,6 +3787,7 @@ updateNodes__20cMultiSplineModifier = 0x0035AC20; //type:func
 updateIntersectInfo__20cMultiSplineModifierR14tIntersectInfo = 0x0035B200; //type:func
 render__20cMultiSplineModifier = 0x0035B418; //type:func
 writeToReplayFrame__20cMultiSplineModifierP14cBxReplayFrame = 0x0035B5A8; //type:func
+updateBoundBox__13cRailModifier = 0x0035C040; //type:func
 buildXform__13cRailModifier = 0x0035C0E8; //type:func
 update__13cRailModifier = 0x0035C4E0; //type:func
 writeToReplayFrame__13cRailModifierP14cBxReplayFrame = 0x0035C540; //type:func
