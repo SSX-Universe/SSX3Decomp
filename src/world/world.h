@@ -17,6 +17,8 @@ struct tWScriptGlobalData;
 // The loaded world. Only the members used by decompiled code are declared.
 class cWorld {
 public:
+    static cWorld* getTheWorld() { return m_pTheWorld; }
+    static cWorld* m_pTheWorld;
     void init();
     tModelRecord* getModelResource(tResourceID id); // inline in world/worldcache.h
     tPolyModelList* getPolyModelInfo(const tInstanceRecord* instance);

@@ -101,6 +101,7 @@ public:
     cAI* getAI() { return AI; }
     cSectionMan* getSectionMan() { return SectionMan; }
     cUIEngine* getUI() { return UI; }
+    void loadWScriptManSection(unsigned int section);
     cReplay* getReplay() { return Replay; }
     cSplashManager* getSplashManager(int player);
     cPlaybackMan* getPlaybackMan() { return PlaybackMan; }

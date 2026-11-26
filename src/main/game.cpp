@@ -6,6 +6,9 @@
 #include "ai/ai.h"
 #include "ai/focusbox.h"
 #include "main/gamestate.h"
+#include "world/world.h"
+#include "world/wscriptcache.h"
+#include "wscript/wscriptman.h"
 #include "camera/camera.h"
 
 INCLUDE_ASM("main/game", __12cGameViewManUi);
@@ -86,6 +89,15 @@ void cGame::sectionLoaded(unsigned int section)
 INCLUDE_ASM("main/game", sectionUnloading__5cGameUi);
 
 INCLUDE_ASM("main/game", loadWScriptManSection__5cGameUi);
+#ifdef SKIP_ASM
+// Starts the section's world scripts once their data is in the cache.
+void cGame::loadWScriptManSection(unsigned int section)
+{
+    if (cWorld::getTheWorld()->getWScriptCache()->hasScriptData(section)) {
+        cWScriptMan::TheWScriptMan->loadSection(section);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/game", exit__5cGameb);
 
