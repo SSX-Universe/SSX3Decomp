@@ -19,6 +19,19 @@ void cEffectLink::add(cEffectLink* link)
 INCLUDE_ASM("object/effectmodifier", append__11cEffectLinkP11cEffectLink);
 
 INCLUDE_ASM("object/effectmodifier", unlink__11cEffectLink);
+#ifdef SKIP_ASM
+void cEffectLink::unlink()
+{
+    if (Next) {
+        Next->Prev = Prev;
+    }
+    if (Prev) {
+        Prev->Next = Next;
+    }
+    Next = 0;
+    Prev = 0;
+}
+#endif
 
 INCLUDE_ASM("object/effectmodifier", __15cEffectModifierP15tInstanceRecord);
 #ifdef SKIP_ASM
