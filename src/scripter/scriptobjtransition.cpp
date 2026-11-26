@@ -40,6 +40,13 @@ void cScriptObjTransition::SetCameraManager(cScriptObjCameraManager* pManager)
 #endif
 
 INCLUDE_ASM("scripter/scriptobjtransition", SetTransition__20cScriptObjTransitioni17eScriptTransitionffff);
+#ifdef SKIP_ASM
+void cScriptObjTransition::SetTransition(int playerID, eScriptTransition transition, float inTime, float holdTime,
+                                         float outTime, float currTime)
+{
+    SetTransition(playerID, transition, mInfo.transitionColour, inTime, holdTime, outTime, currTime);
+}
+#endif
 
 INCLUDE_RODATA("scripter/scriptobjtransition", D_00482060);
 
