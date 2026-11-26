@@ -13,6 +13,8 @@ public:
     void dlfree(void* ptr);
     void* dlmemalign(unsigned int alignment, unsigned int size);
     void* allocAlign(unsigned int alignment, unsigned int size);
+    void* dlmemalignhdr(unsigned int alignment, unsigned int size, unsigned int headerSize);
+    void* allocAlignHdr(unsigned int alignment, unsigned int size, unsigned int headerSize);
 
     /* 0x0 */ void* MallocState; // malloc_state* in the PSP build
     /* 0x4 */ char* Heap;

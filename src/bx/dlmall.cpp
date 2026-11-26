@@ -77,6 +77,12 @@ void* cDynamicMemMan::allocAlign(unsigned int alignment, unsigned int size)
 #endif
 
 INCLUDE_ASM("bx/dlmall", allocAlignHdr__14cDynamicMemManUiUiUi);
+#ifdef SKIP_ASM
+void* cDynamicMemMan::allocAlignHdr(unsigned int alignment, unsigned int size, unsigned int headerSize)
+{
+    return dlmemalignhdr(alignment, size, headerSize);
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", func_00320098);
 
