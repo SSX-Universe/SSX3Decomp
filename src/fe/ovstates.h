@@ -6,10 +6,16 @@
 
 class cUIThing;
 
+// The PDA overlay's template. Only what decompiled code uses is declared.
+class cPDATemplate : public cListNode {
+};
+
 // Manages the overlay states. Its unit isn't split yet; only what decompiled code uses is declared.
 class cOVStateManager {
 public:
     static void removePDATemplate();
+
+    static cPDATemplate* mpPDATemplate;
 };
 
 // An overlay (in-game menu) state. Members from the PSP build (bools are 4 bytes on the PS2). Only what

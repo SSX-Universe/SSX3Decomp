@@ -4830,6 +4830,7 @@ _3cBE$library = 0x004A11F8;
 _16cBEBAGTInterface$instance = 0x004A1210;
 _10cFEMemCard$mInstance = 0x004A2028;
 _15cUITemplate_MAP$mSelectedEvent = 0x004A2594;
+_15cOVStateManager$mpPDATemplate = 0x004A270C;
 _12cGraphicsMan$TheGraphicsMan = 0x004A289C;
 ScriptEngine = 0x004A28A4;
 SSXApp = 0x004A28A8;
