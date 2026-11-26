@@ -94,6 +94,7 @@ public:
     bool isPreloadedStateReady();
     void setState(int state, int startupFlag, bool update);
     void updateState();
+    void doNextState();
     cAI* getAI() { return AI; }
     cSectionMan* getSectionMan() { return SectionMan; }
     cUIEngine* getUI() { return UI; }

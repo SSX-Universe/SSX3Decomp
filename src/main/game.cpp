@@ -141,6 +141,14 @@ bool cGame::isPreloadedStateReady()
 #endif
 
 INCLUDE_ASM("main/game", doNextState__5cGame);
+#ifdef SKIP_ASM
+void cGame::doNextState()
+{
+    if (mCurrentState) {
+        mCurrentState->gotoNextState();
+    }
+}
+#endif
 
 INCLUDE_ASM("main/game", writeToReplayFrame__5cGameP15cReplayFramePtr);
 
