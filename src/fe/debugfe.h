@@ -3,6 +3,14 @@
 
 #include "common.h"
 #include "fe/fadescreen.h"
+#include "be/belibrary.h"
+
+// The debug menu's list of tracks. Only the members used by decompiled code are declared.
+class cTrackFileMan {
+public:
+    // Whether a location can start a world circuit or big mountain run.
+    bool testWCBAMStartLocation(eBELocationID location);
+};
 
 class cBackgroundMan {
 public:

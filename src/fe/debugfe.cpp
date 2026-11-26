@@ -1,8 +1,23 @@
 #include "common.h"
 #include "fe/debugfe.h"
 #include "main/ssxapp.h"
+#include "be/be.h"
+#include "be/beintnewrace.h"
 
 INCLUDE_ASM("fe/debugfe", testWCBAMStartLocation__13cTrackFileMan13eBELocationID);
+#ifdef SKIP_ASM
+bool cTrackFileMan::testWCBAMStartLocation(eBELocationID location)
+{
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (newRace->getLocationType(location) == kLOCATIONTYPE_HUB) {
+        return true;
+    }
+    if (location == kLOCATION_ABC1 || location == kLOCATION_DBC2 || location == kLOCATION_EBC3) {
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", getNextWCBAMStartLocation__13cTrackFileMani);
 
