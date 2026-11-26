@@ -126,6 +126,12 @@ INCLUDE_ASM("fe/ovstatepause", onUpdate__22cOVState_PAUSE_OPTIONS);
 INCLUDE_ASM("fe/ovstatepause", onWidgetMenu__22cOVState_PAUSE_OPTIONSP7cUIMenuUiUi);
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetListBox__22cOVState_PAUSE_OPTIONSP10cUIListBoxUi);
+#ifdef SKIP_ASM
+int cOVState_PAUSE_OPTIONS::onWidgetListBox(cUIListBox* listBox, unsigned int event)
+{
+    return event != 4 ? 0x101 : 0x100;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetPair__22cOVState_PAUSE_OPTIONSP7cUIPairUi);
 #ifdef SKIP_ASM
