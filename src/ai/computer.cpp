@@ -4,6 +4,7 @@
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "ai/ai.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("ai/computer", __9cComputerb);
 
@@ -16,6 +17,14 @@ INCLUDE_ASM("ai/computer", func_00108FA8);
 INCLUDE_ASM("ai/computer", getControlCmd__9cComputerR11tControlCmd);
 
 INCLUDE_ASM("ai/computer", writeToReplayFrame__9cComputerP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cComputer::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    cRiderHandler::writeToReplayFrame(frame);
+    cComputerState* state = this;
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cComputerState));
+}
+#endif
 
 INCLUDE_ASM("ai/computer", readFromReplayFrame__9cComputerP15cReplayFramePtr);
 

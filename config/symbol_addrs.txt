@@ -95,6 +95,7 @@ loseMotionState__13cRiderHandler12eMotionState = 0x001112F8; //type:func
 gainMotionState__13cRiderHandler12eMotionState = 0x00111380; //type:func
 _setControlState__13cRiderHandler13eControlState = 0x00111538; //type:func
 _getControlStateName__C13cRiderHandler = 0x00111860; //type:func
+writeToReplayFrame__13cRiderHandlerP15cReplayFramePtr = 0x00111AC0; //type:func
 __13cAirPredictor = 0x00113138; //type:func
 _$_13cAirPredictor = 0x00113170; //type:func
 reset__13cAirPredictor = 0x00113198; //type:func
