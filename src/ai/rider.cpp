@@ -29,6 +29,14 @@ float cRiderMetrix::evMissionStart()
 #endif
 
 INCLUDE_ASM("ai/rider", evMissionSuccess__12cRiderMetrixii);
+#ifdef SKIP_ASM
+float cRiderMetrix::evMissionSuccess(int points, int cash)
+{
+    addHUDfx(kHFX_MissionSuccess, points, 1.5f, 0);
+    evAddCash(kCashSource_Mission, points);
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", earnName__12cRiderMetrixbT1ii);
 
