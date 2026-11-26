@@ -277,6 +277,22 @@ void cMoveNode::transferEffectModifier(cMoveNode* node)
 INCLUDE_ASM("object/movenode", func_00356078);
 
 INCLUDE_ASM("object/movenode", getInstAnimMats__9cMoveNodeP15tInstanceRecord);
+#ifdef SKIP_ASM
+// The transform modifier's matrices if it has any for this instance, else the node's own.
+const t4Matrix* cMoveNode::getInstAnimMats(tInstanceRecord* instance)
+{
+    cTransformModifier* modifier = getTransformModifier();
+    if (modifier)
+    {
+        const t4Matrix* mats = modifier->getAnimMats(instance);
+        if (mats)
+        {
+            return mats;
+        }
+    }
+    return getAnimMats();
+}
+#endif
 
 INCLUDE_ASM("object/movenode", func_00356128);
 

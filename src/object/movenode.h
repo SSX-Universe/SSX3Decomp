@@ -72,6 +72,7 @@ public:
     void addEffectModifier(cEffectModifier* modifier);
     void addTransformModifier(cTransformModifier* modifier);
 
+    virtual const t4Matrix* getInstAnimMats(tInstanceRecord* instance);
     virtual void signal(int signal, float value);
     virtual void update();
     virtual bool hasBoundBox();
