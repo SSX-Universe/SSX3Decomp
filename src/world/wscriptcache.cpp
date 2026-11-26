@@ -4,6 +4,16 @@
 INCLUDE_ASM("world/wscriptcache", init__13cWScriptCachei);
 
 INCLUDE_ASM("world/wscriptcache", _$_13cWScriptCache);
+#ifdef SKIP_ASM
+cWScriptCache::~cWScriptCache()
+{
+    if (mpCache)
+    {
+        delete[] mpCache;
+    }
+    mpWScriptCache = 0;
+}
+#endif
 
 INCLUDE_ASM("world/wscriptcache", func_003AC980);
 

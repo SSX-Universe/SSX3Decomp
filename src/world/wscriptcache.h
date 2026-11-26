@@ -15,6 +15,7 @@ struct tWScriptGlobalData; // a global script's entry in the world data; not dec
 class cWScriptCacheEntry {
 public:
     cWScriptCacheEntry();
+    ~cWScriptCacheEntry();
     const char* getWScriptScript(unsigned int index) const;
     int getNumProcessScripts() const;
     int getNumGlobalScripts() const;
@@ -35,6 +36,7 @@ public:
 // The world scripts of the loaded sections. Size 0x10.
 class cWScriptCache {
 public:
+    ~cWScriptCache();
     void unload(unsigned int section) { mpCache[section].unload(); }
     const tWScriptHeader* getScriptBase(unsigned int section) const;
     tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const
@@ -46,6 +48,8 @@ public:
     /* 0x4 */ cWScriptCacheEntry* mpCache;
     /* 0x8 */ unsigned int mNumSections;
     /* 0xC */ int mNumLoading;
+
+    static cWScriptCache* mpWScriptCache; // small data
 };
 
 #endif /* WORLD_WSCRIPTCACHE_H */
