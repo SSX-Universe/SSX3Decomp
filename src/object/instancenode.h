@@ -107,8 +107,17 @@ public:
     virtual bool hasBoundBox();
     virtual const tBoundBox* getBoundBox() const;
     virtual bool isFlexRail() const;
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x18 */ tInstanceRecord* Instance;
+};
+
+// An instance that fades out after dying. Only the methods used by decompiled code are declared.
+class cDeadFadeNode : public cInstanceNode {
+public:
+    cDeadFadeNode(const int id, cBxReplayFrame* data);
+
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
 
 #endif /* OBJECT_INSTANCENODE_H */
