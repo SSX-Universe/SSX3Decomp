@@ -22,6 +22,16 @@ void cWorldBlockAllocator::releaseBlock(tWorldMemBlock* block)
 #endif
 
 INCLUDE_ASM("world/worldcache", __22cSectionBlockAllocatorP20cWorldBlockAllocatorUi);
+#ifdef SKIP_ASM
+cSectionBlockAllocator::cSectionBlockAllocator(cWorldBlockAllocator* blockAllocator, unsigned int section)
+{
+    m_uiSectionID = section;
+    m_pBlockAllocator = blockAllocator;
+    m_uiNumBlocks = 0;
+    m_pAllocBlocks = 0;
+    m_pMRUBlock = 0;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", _$_22cSectionBlockAllocator);
 #ifdef SKIP_ASM
