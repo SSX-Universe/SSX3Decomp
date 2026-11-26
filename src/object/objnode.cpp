@@ -20,6 +20,12 @@ cObjNode::cObjNode(const int id, cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/objnode", _$_8cObjNode);
+#ifdef SKIP_ASM
+cObjNode::~cObjNode()
+{
+    TheBucketMan.remove(this);
+}
+#endif
 
 INCLUDE_ASM("object/objnode", __12cTypeObjNodei12tObjNodeType);
 
