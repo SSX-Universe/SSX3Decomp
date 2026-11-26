@@ -1,6 +1,7 @@
 #include "common.h"
 #include "_Unknown/cPreStartScreen.h"
 #include "main/loadscreens.h"
+#include "main/ssxapp.h"
 
 INCLUDE_ASM("main/loadscreens", __11cFadeScreen);
 
@@ -32,6 +33,12 @@ INCLUDE_ASM("main/loadscreens", func_00232510);
 INCLUDE_ASM("main/loadscreens", _$_15cInitLoadScreen);
 
 INCLUDE_ASM("main/loadscreens", load__15cInitLoadScreen);
+#ifdef SKIP_ASM
+void cInitLoadScreen::load()
+{
+    SSXApp->initload();
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", update__15cInitLoadScreen);
 
