@@ -70,9 +70,22 @@ INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldSetFlags);
 
 INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldSetAddress);
 
-//23.48%
-//https://decomp.me/scratch/KjMXX
 INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldSetFourCC);
+#ifdef SKIP_ASM
+extern "C" int cDirtysock_tag_TagFieldSetFourCC(char* record, int reclen, char* name, int value)
+{
+    char data[0x120];
+    char* end = _TagFieldSetupAppend(record, data, name);
+    while (value != 0) {
+        if (value > 0x20FFFFFF) {
+            *end++ = value >> 24;
+        }
+        value <<= 8;
+    }
+    *end = 0;
+    return cDirtysock_tag__TagFieldSetupTerm(record, reclen, data);
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldSetString);
 
