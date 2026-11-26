@@ -3,7 +3,19 @@
 
 #include "common.h"
 
-struct tTriggerTypePointer;
+// The settings of one trigger type (names from the PSP build). Size 0x10.
+struct tTriggerType {
+    /* 0x0 */ int m_TriggerType; // eTriggerType
+    /* 0x4 */ int m_HitObjectTrigger;
+    /* 0x8 */ int m_SyncToAnimation;
+    /* 0xC */ int m_DuckAmbientAudio;
+};
+
+// Size 0x8.
+struct tTriggerTypePointer {
+    /* 0x0 */ int m_TriggerType; // eTriggerType
+    /* 0x4 */ tTriggerType* m_pTriggerTypeStruct;
+};
 
 // One world sound trigger. Size 0x70. Only the members used by decompiled code are declared.
 enum eTriggerToPatchCheck {
@@ -36,6 +48,7 @@ public:
     bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
     cWorldTriggerManager();
     cWorldTriggerInstance* GetFreeInstance();
+    bool AfterCollisionTrigger(int trigger);
     void Reset();
     void StopAllTriggers();
     void ResetStates();

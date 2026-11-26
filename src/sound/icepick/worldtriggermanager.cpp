@@ -122,6 +122,16 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", PlayingTriggerInstance__20cWorl
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HasAfterCollisionTrigger__20cWorldTriggerManageri);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", AfterCollisionTrigger__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+// Whether a trigger waits for its object to be hit. Triggers 0 and 1 never do.
+bool cWorldTriggerManager::AfterCollisionTrigger(int trigger)
+{
+    if (trigger == 0 || trigger == 1) {
+        return false;
+    }
+    return m_aTriggerInfo[trigger].m_pTriggerTypeStruct->m_HitObjectTrigger == 1;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", ObjectHit__20cWorldTriggerManageri);
 
