@@ -88,6 +88,14 @@ INCLUDE_ASM("object/modifierblock", signal__14tModifierBlockif);
 INCLUDE_ASM("object/modifierblock", applyForce__14tModifierBlockRC14tIntersectInfoRC8t4Vector);
 
 INCLUDE_ASM("object/modifierblock", updateIntersectInfo__14tModifierBlockR14tIntersectInfo);
+#ifdef SKIP_ASM
+void tModifierBlock::updateIntersectInfo(tIntersectInfo& info)
+{
+    if (RootTransform != 0) {
+        RootTransform->updateIntersectInfo(info);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", remTransformModifier__14tModifierBlock);
 #ifdef SKIP_ASM
