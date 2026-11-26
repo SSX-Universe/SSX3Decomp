@@ -145,6 +145,8 @@ public:
 
 // The editor's freely moved camera. Size 0x40.
 class cEditorCameraAlgorithm : public cBasicCameraAlgorithm {
+public:
+    cEditorCameraAlgorithm();
 };
 
 class cRiderCameraTarget;
