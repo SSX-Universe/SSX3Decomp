@@ -553,6 +553,39 @@ INCLUDE_ASM("ai/ridermetrix", evHandplantEnd__12cRiderMetrix);
 INCLUDE_ASM("ai/ridermetrix", evLateSpin__12cRiderMetrixb);
 
 INCLUDE_ASM("ai/ridermetrix", evLand__12cRiderMetrixbT1ii);
+#ifdef SKIP_ASM
+float cRiderMetrix::evLand(bool isFakie, bool isPipe, int railslideMode, int pressMode)
+{
+    if (railslideMode && CurTrickPower > 0.0f)
+    {
+        CurTrickPower += 0.13f;
+    }
+    eTrickNameUberGrind uberGrind = CurTrickUberGrind;
+    float result = earnNameAndPoints(isFakie, isPipe, railslideMode, pressMode, false);
+    resetCurTrick();
+    InitTrickIsFakie = isFakie;
+    InitTrickIsPipe = isPipe;
+    InitTrickRailslideMode = railslideMode;
+    InitTrickPressMode = pressMode;
+    if (railslideMode)
+    {
+        CurTrickRailslideMode = railslideMode;
+        CurTrickRailslideDist = 0.0f;
+    }
+    if (pressMode)
+    {
+        CurTrickPressMode = pressMode;
+        CurTrickPressSec = 0.0f;
+    }
+    if (uberGrind)
+    {
+        CurTrickUberGrind = uberGrind;
+        CurTrickIsUber = true;
+        CurTrickUberGrindHoldSec = 0.0f;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evTakeoff__12cRiderMetrixbT1);
 
