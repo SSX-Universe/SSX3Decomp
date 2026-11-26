@@ -490,6 +490,20 @@ INCLUDE_ASM("scripter/ssxscriptengine", _$_16cSSXScriptEngine);
 INCLUDE_ASM("scripter/ssxscriptengine", InitOnce__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", DeInitOnce__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::DeInitOnce()
+{
+    PurgeBXEngine();
+    MEM_free(mpMasterTableHeader);
+    if (mpMasterTableDebug) {
+        MEM_free(const_cast<char*>(mpMasterTableDebug));
+    }
+    mpMasterTableHeader = 0;
+    mpMasterTable = 0;
+    mpMasterTableDebug = 0;
+    mNumFramesNoSkip = 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", Load__16cSSXScriptEngine);
 
@@ -773,6 +787,19 @@ bool cSSXScriptEngine::IsActiveNISInTransition()
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsActiveNISSkippable__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+bool cSSXScriptEngine::IsActiveNISSkippable()
+{
+    if (mPlayingNISList == keNISList_Num) {
+        return true;
+    }
+    bool skippable = false;
+    if (mNumFramesNoSkip == 0 && mpNISLists[mPlayingNISList].IsSkipAllowed()) {
+        skippable = mpNISLists[mPlayingNISList].GetPlayState() != 3;
+    }
+    return skippable;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsPlayingNISListPlayer__16cSSXScriptEngineP17cScriptPlayerMain);
 #ifdef SKIP_ASM
@@ -954,8 +981,46 @@ void cSSXScriptEngine::OnInSeqStop(cScriptPlayerMain* pPlayer)
 INCLUDE_ASM("scripter/ssxscriptengine", PlayTransportSequence__16cSSXScriptEnginebT1);
 
 INCLUDE_ASM("scripter/ssxscriptengine", EndTransportSequence__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+// Skips the rest of a heli or gondola sequence: from the leave script that is three scripts, from the
+// in-transit start two, from the loop one.
+bool cSSXScriptEngine::EndTransportSequence()
+{
+    int skip = 0;
+    switch (GetNISListScriptCategory(keNISList_AuxTransition, 0)) {
+    case keSSXScriptCategory_wctransporthelileave:
+    case keSSXScriptCategory_wctransportgondolaleave:
+        skip = 3;
+        break;
+    case keSSXScriptCategory_wctransportheliintransitstart:
+    case keSSXScriptCategory_wctransportgondolaintransitstart:
+        skip = 2;
+        break;
+    case keSSXScriptCategory_wctransportheliintransitloop:
+    case keSSXScriptCategory_wctransportgondolaintransitloop:
+        skip = 1;
+        break;
+    }
+    SkipNISListScripts(keNISList_AuxTransition, skip, true);
+    return skip != 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsInTransportSequence__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+bool cSSXScriptEngine::IsInTransportSequence()
+{
+    if (mPlayingNISList != keNISList_AuxTransition) {
+        return false;
+    }
+    int category = GetNISListScriptCategory(keNISList_AuxTransition, 0);
+    return category == keSSXScriptCategory_wctransportgondolaleave || category == keSSXScriptCategory_wctransporthelileave ||
+           category == keSSXScriptCategory_wctransportgondolaintransitstart ||
+           category == keSSXScriptCategory_wctransportheliintransitstart ||
+           category == keSSXScriptCategory_wctransportgondolaintransitloop ||
+           category == keSSXScriptCategory_wctransportheliintransitloop;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AppendStartSequence__16cSSXScriptEngine18eNISStartSituation);
 
