@@ -8,10 +8,13 @@ class cUIGroup;
 class cUIThing;
 class cUIMenu;
 class cUIText;
+class cUIIcon;
+class cUIScreen;
 
 class cOVState_MAP : public cOVState {
 public:
     void onDestroyScreen();
+    void setupScreenExit();
     void cleanupIndicators();
     void setWidgetHiliteColor(cUIText* text, bool hilite);
     void setWidgetUnHiliteColor(cUIText* text, bool hilite);
@@ -21,6 +24,13 @@ public:
 
     /* 0x58 */ char Unknown58[0x6C];
     /* 0xC4 */ int mFEAsyncMapFileIndex; // PSP 0xA0
+    /* 0xC8 */ bool mMapTextureSet;
+    /* 0xCC */ float mMapPicAlpha;
+    /* 0xD0 */ cUIIcon* mpMap;
+    /* 0xD4 */ cUIScreen* mpScreen;
+    /* 0xD8 */ int mSelectedSessionPoint;
+    /* 0xDC */ bool mScreenExiting;
+    /* 0xE0 */ cUIIcon* mpPlayerIcon;
 };
 
 #endif /* COVSTATE_MAP_H */
