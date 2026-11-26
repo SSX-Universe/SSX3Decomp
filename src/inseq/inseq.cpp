@@ -192,6 +192,12 @@ INCLUDE_ASM("inseq/inseq", func_00274388);
 INCLUDE_ASM("inseq/inseq", func_00274398);
 
 INCLUDE_ASM("inseq/inseq", GetProjectID__19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+unsigned int cScriptPlayerEntity::GetProjectID()
+{
+    return mpOwner->mpSystemHeader->projectID;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_002743B0);
 

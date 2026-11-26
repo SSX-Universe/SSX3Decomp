@@ -29,6 +29,7 @@ public:
     void SetEntityComm(cInSeqCommEntity* comm);
     int GetCurrVariation();
     int GetScriptLength();
+    unsigned int GetProjectID();
 
     /* 0x0 */ char Unknown0[0x8];
     /* 0x8 */ cScriptPlayerMain* mpOwner;
