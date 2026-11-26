@@ -45,6 +45,12 @@ INCLUDE_ASM("fe/ovstatemap", onWidgetEvent__15cUITemplate_MAPP8cUIThingUi);
 INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__15cUITemplate_MAPP7cUIMenuUiUi);
 
 INCLUDE_ASM("fe/ovstatemap", onInputBegin__15cUITemplate_MAPP8cUIInput);
+#ifdef SKIP_ASM
+bool cUITemplate_MAP::onInputBegin(cUIInput* input)
+{
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onInputAlways__15cUITemplate_MAPP8cUIInput);
 
