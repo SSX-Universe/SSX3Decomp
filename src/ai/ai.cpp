@@ -165,6 +165,13 @@ INCLUDE_ASM("ai/ai", purgeComputerActors__3cAI);
 INCLUDE_ASM("ai/ai", purgeMissionRiders__3cAI);
 
 INCLUDE_ASM("ai/ai", cleanupActors__3cAI);
+#ifdef SKIP_ASM
+void cAI::cleanupActors()
+{
+    purgeComputerActors();
+    RefreshGroupAI();
+}
+#endif
 
 INCLUDE_ASM("ai/ai", cleanupAfterRace__3cAI);
 
