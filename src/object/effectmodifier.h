@@ -13,6 +13,7 @@ public:
     cEffectLink() {}
     virtual ~cEffectLink() { unlink(); }
     void add(cEffectLink* link);
+    void append(cEffectLink* link);
     void unlink();
 
     /* 0x0 */ cEffectLink* Next;
