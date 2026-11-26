@@ -1,6 +1,7 @@
 #include "common.h"
 #include "object/transformmodifier.h"
 #include "object/modifierblock.h"
+#include "object/movenode.h"
 
 INCLUDE_ASM("object/modifierblock", __14tModifierBlock);
 #ifdef SKIP_ASM
@@ -104,6 +105,15 @@ void tModifierBlock::clearComplete()
 INCLUDE_ASM("object/modifierblock", signal__14tModifierBlockif);
 
 INCLUDE_ASM("object/modifierblock", applyForce__14tModifierBlockRC14tIntersectInfoRC8t4Vector);
+#ifdef SKIP_ASM
+void tModifierBlock::applyForce(const tIntersectInfo& info, const t4Vector& force)
+{
+    cMoveNode* parent = getParent();
+    if (parent != 0) {
+        parent->applyForce(info, force);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", updateIntersectInfo__14tModifierBlockR14tIntersectInfo);
 #ifdef SKIP_ASM
