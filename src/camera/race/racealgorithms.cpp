@@ -78,6 +78,20 @@ INCLUDE_ASM("camera/race/racealgorithms", setupCameraShake__21cLookAtChaseAlgori
 INCLUDE_ASM("camera/race/racealgorithms", updateCameraShake__21cLookAtChaseAlgorithmbT1fff);
 
 INCLUDE_ASM("camera/race/racealgorithms", doRaceCamFinalPhase__21cLookAtChaseAlgorithmb);
+#ifdef SKIP_ASM
+void cLookAtChaseAlgorithm::doRaceCamFinalPhase(bool snap)
+{
+    cRaceCamFinalPhaseData data;
+    getRaceCamFinalPhaseData(&data);
+    calcPitchHeading(false);
+    if (data.DoPitchBlending) {
+        updatePitchBlending(data.PitchBlendingMaxAngleUp, data.PitchBlendingMaxAngleDown,
+                            data.PitchBlendingSmoothnessUp, data.PitchBlendingSmoothnessDown);
+    }
+    updateDebugCam();
+    calcPose();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updatePitchBlending__21cLookAtChaseAlgorithmffff);
 

@@ -108,6 +108,15 @@ enum eCamAlgoType {
     CAMERA_ALGORITHM_REPLAY_REAR_LEFT = 97,
 };
 
+// The pitch blending a race camera asks for in its final phase (PSP layout, bool is 4 bytes on the PS2).
+struct cRaceCamFinalPhaseData {
+    /* 0x00 */ float PitchBlendingMaxAngleUp;
+    /* 0x04 */ float PitchBlendingMaxAngleDown;
+    /* 0x08 */ float PitchBlendingSmoothnessUp;
+    /* 0x0C */ float PitchBlendingSmoothnessDown;
+    /* 0x10 */ bool DoPitchBlending;
+};
+
 // The base of every camera algorithm. Names from the PSP build. The vtable pointer follows the members.
 class cCameraAlgorithm {
 public:
@@ -116,6 +125,8 @@ public:
     virtual void snap(int viewIndex);
     virtual void snapCurrent();
     virtual void update();
+    virtual void unknownSlot6();
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
 
     /* 0x00 */ float View;
     /* 0x04 */ float Near;
@@ -172,6 +183,10 @@ public:
     cLookAtChaseAlgorithm();
     void verify();
     void updateDebugCam();
+    void doRaceCamFinalPhase(bool snap);
+    void calcPitchHeading(bool snap);
+    void updatePitchBlending(float maxAngleUp, float maxAngleDown, float smoothnessUp, float smoothnessDown);
+    void calcPose();
     void updateCamTarget(const cChaseSetup& setup);
     tPose getPose();
     virtual void snapCurrent();
