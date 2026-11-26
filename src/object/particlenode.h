@@ -40,6 +40,7 @@ class cMultiParticleMan {
 public:
     cMultiParticleMan();
     void reset();
+    void update();
     void remInst(int index, tResourceID resourceID);
     void addInst(int index, tResourceID resourceID);
 
