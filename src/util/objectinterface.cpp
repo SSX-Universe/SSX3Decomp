@@ -3,6 +3,7 @@
 #include "ai/ai.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
+#include "camera/camera.h"
 
 INCLUDE_ASM("util/objectinterface", getNash__16cObjectInterface);
 #ifdef SKIP_ASM
@@ -15,6 +16,12 @@ cBXNash* cObjectInterface::getNash()
 INCLUDE_ASM("util/objectinterface", addToFocusBox__16cObjectInterfaceP15tInstanceRecord);
 
 INCLUDE_ASM("util/objectinterface", getCameraPosition__16cObjectInterfacei);
+#ifdef SKIP_ASM
+const t4Vector& cObjectInterface::getCameraPosition(int view)
+{
+    return SSXApp->getGame()->getGameView(view)->getPosition();
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", func_002D1C40);
 
