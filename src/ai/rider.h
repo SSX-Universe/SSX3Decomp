@@ -36,6 +36,7 @@ class cRider {
 public:
     void setUbersAllowed(int allowed);
     cAnimModel* getAnimModel() { return AnimModel; }
+    void setMotionState(eMotionState state);
     eMotionState getMotionState() const;
     eControlState getControlState() const;
     t4Vector getHipPosition() const;
