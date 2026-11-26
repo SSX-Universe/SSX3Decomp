@@ -418,6 +418,16 @@ float cRiderMetrix::evUberGrindStart(eTrickNameUberGrind uberGrind, int railslid
 INCLUDE_ASM("ai/ridermetrix", evUberGrindEnd__12cRiderMetrixi);
 
 INCLUDE_ASM("ai/ridermetrix", evPressStart__12cRiderMetrixi);
+#ifdef SKIP_ASM
+float cRiderMetrix::evPressStart(int pressMode)
+{
+    CurTrickPressSec = CurTrickPressSec >? 0.0f;
+    InitTrickPressMode = pressMode;
+    CurTrickPressMode = pressMode;
+    cancelComboChainReset();
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evPressEnd__12cRiderMetrix);
 
