@@ -2,6 +2,8 @@
 #define VISUALFX_TRANSITIONMAN_H
 
 #include "common.h"
+#include "object/objnode.h"
+#include "scripter/scriptobjtransition.h"
 
 // Screen transition effects. The PSP build's cTransitionObj has only static members.
 class cTransitionObj {
@@ -12,14 +14,17 @@ public:
 };
 
 // A view's screen transition manager. Only what decompiled code uses is declared.
-class cTransitionMan {
+class cTransitionMan : public cObjNode, public cScriptObjTransition {
 public:
+    virtual ~cTransitionMan();
+    virtual void OnEndObjectUse(int playerId);
     void EndTransition();
     float GetTransitionTimeLeft();
     bool IsTransitionPending();
     bool IsTransitionActive() { return mbPlayingTransition; }
 
-    /* 0x00 */ char Unknown00[0x44]; // cObjNode, cScriptObjTransition, mNumPause
+    // cObjNode 0x0-0xF, cScriptObjTransition 0x10-0x3F
+    /* 0x40 */ int mNumPause;
     /* 0x44 */ bool mbPlayingTransition; // PSP 0x40
     /* 0x48 */ float mfCurrentTime;
     /* 0x4C */ char Unknown4C[0x8]; // mTransitionIn, mTransitionOut

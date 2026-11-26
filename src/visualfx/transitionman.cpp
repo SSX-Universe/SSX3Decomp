@@ -40,6 +40,13 @@ INCLUDE_ASM("visualfx/transitionman", render__14cTransitionMan);
 INCLUDE_ASM("visualfx/transitionman", OnStartObjectUse__14cTransitionMani);
 
 INCLUDE_ASM("visualfx/transitionman", OnEndObjectUse__14cTransitionMani);
+#ifdef SKIP_ASM
+void cTransitionMan::OnEndObjectUse(int playerId)
+{
+    cScriptObject::OnEndObjectUse(playerId);
+    EndTransition();
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", IsTransitionPending__14cTransitionMan);
 #ifdef SKIP_ASM
