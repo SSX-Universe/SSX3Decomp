@@ -48,6 +48,15 @@ void cMoviePlayer::asyncResume()
 #endif
 
 INCLUDE_ASM("movie/movieplayer", SetSSXREALDefaults__12cMoviePlayer);
+#ifdef SKIP_ASM
+// Points the movie library's memory hooks at the player's allocators.
+void cMoviePlayer::SetSSXREALDefaults()
+{
+    gRealMemFuncs.Alloc = SSXAllocMemFunc;
+    gRealMemFuncs.Free = SSXFreeMemFunc;
+    gRealMemFuncs.Unknown8 = 0x400;
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", SSXAllocMemFunc__12cMoviePlayerPCciiii);
 #ifdef SKIP_ASM
