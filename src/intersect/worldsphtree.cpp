@@ -1,4 +1,5 @@
 #include "common.h"
+#include "intersect/worldsphtree.h"
 
 INCLUDE_ASM("intersect/worldsphtree", __13cWorldSphTreeP12bxSphereTreeb);
 
@@ -17,6 +18,13 @@ INCLUDE_RODATA("intersect/worldsphtree", D_0048E5F0);
 INCLUDE_ASM("intersect/worldsphtree", IsInBoxTransformed__C13cWorldSphTreeRC6t3vectT1);
 
 INCLUDE_ASM("intersect/worldsphtree", GetIdealParam__C13cWorldSphTree);
+#ifdef SKIP_ASM
+// The shape's diameter, or -1 when it has no precision level.
+float cWorldSphTree::GetIdealParam() const
+{
+    return mPrecision != kIntPrecision_Low ? st->GetRadius() * 2.0f : -1.0f;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldsphtree", Transform__13cWorldSphTreeRC8t4Matrixf);
 

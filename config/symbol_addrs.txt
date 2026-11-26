@@ -3522,6 +3522,7 @@ Init__16cRiderSphereTreef = 0x00329998; //type:func
 Init__16cRiderSphereTreePC5tPoseiPCiPCfif = 0x003299C8; //type:func
 ApplyOffset__16cRiderSphereTreeRC8t4Vector = 0x00329B40; //type:func
 func_0032B460__Fv = 0x0032B460; //type:func
+GetRadius__C10SphereTree = 0x0032C590; //type:func
 initCache__10SphereTreeiiii = 0x0032DC10; //type:func
 purgeCache__10SphereTree = 0x0032DE20; //type:func
 __13cWorldSphTreeP12bxSphereTreeb = 0x003303F0; //type:func
