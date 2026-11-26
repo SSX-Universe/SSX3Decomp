@@ -10,6 +10,7 @@ class cFlagManager;
 class cAI;
 class cBXNash;
 class cCutSceneTransitionMan;
+class cWorld;
 class cCamera;
 class cInstanceMan;
 
@@ -79,6 +80,7 @@ public:
     int getCurrentState();
     cGameState* getCurrentStateInstance() { return mCurrentState; }
     cBXNash* getNash() { return BXNash; }
+    cWorld* getWorld() { return World; }
     cMultiParticleMan* getMultiParticleMan() const;
     cInstanceMan* getInstanceMan() { return InstanceMan; }
     cFlagManager* getFlagManager() { return FlagManager; }
@@ -91,7 +93,8 @@ public:
     // is at 0x84.
     /* 0x04 */ char Unknown04[0x8]; // the vtable pointer is at 0x0
     /* 0x0C */ cAI* AI;
-    /* 0x10 */ char Unknown10[0x10];
+    /* 0x10 */ cWorld* World; // PSP 0x18
+    /* 0x14 */ char Unknown14[0xC];
     /* 0x20 */ cBXNash* BXNash;
     /* 0x24 */ char Unknown24[0x4];
     /* 0x28 */ cReplay* Replay; // PSP 0x30
