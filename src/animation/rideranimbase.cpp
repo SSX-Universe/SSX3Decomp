@@ -1,16 +1,24 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "ai/rideranim.h"
 #include "animation/animsequencer.h"
 
 INCLUDE_ASM("animation/rideranimbase", getAnimPlayAttr__15cAIAnimEventMap9tAIAnimID);
 
-INCLUDE_ASM("animation/rideranimbase", func_003115E0);
+INCLUDE_ASM("animation/rideranimbase", initMaps__15cAIAnimEventMap);
 
 INCLUDE_ASM("animation/rideranimbase", func_00311710);
 
 INCLUDE_ASM("animation/rideranimbase", func_00311860);
 
 INCLUDE_ASM("animation/rideranimbase", initAIAnimEventMap__14cRiderAnimBase);
+#ifdef SKIP_ASM
+void cRiderAnimBase::initAIAnimEventMap()
+{
+    AIAnimEventMap = new ("AIAnimEventMap", 0, 0) cAIAnimEventMap;
+    AIAnimEventMap->initMaps();
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", func_003118A8);
 

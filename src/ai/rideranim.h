@@ -52,12 +52,16 @@ class cAIAnimEventMap {
 public:
     static tAIAnimPlayAttr* getAnimPlayAttr(tAIAnimID anim);
     static tAIAnimCategoryID getCategory(tAIAnimID anim) { return getAnimPlayAttr(anim)->AnimCategory; }
+    void initMaps();
+
+    /* 0x000 */ char Unknown000[0x6D4]; // 0xA74 in the PSP build
 };
 
 // Names from the SSX On Tour (PSP) debug info. The PS2 members sit 0x10 lower than the PSP build's.
 // Only the members decompiled so far are declared.
 class cRiderAnimBase {
 public:
+    static void initAIAnimEventMap();
     cAnimSequence* getCurrentAnimSequence(tAIAnimSequencerID sequencer);
     void playInto(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
     tAIAnimCategoryID getCurrentAnimCategory(tAIAnimSequencerID sequencer) const;
@@ -67,6 +71,9 @@ public:
     /* 0x50 */ cAnimSequencer* Sequencer;
     /* 0x54 */ cAnimModel* AnimModel;
     /* 0x58 */ char Unknown58[0x8];
+
+    // The one map from AI animations to events (small data).
+    static cAIAnimEventMap* AIAnimEventMap;
 };
 
 // Drives a rider's animations, linked either to an in-game cRider or to a front-end cFERider.
