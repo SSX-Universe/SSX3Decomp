@@ -112,6 +112,12 @@ INCLUDE_ASM("ai/rider", doLegIK__6cRiderRQ26cRider8tLegInfoRC5tPosef);
 INCLUDE_ASM("ai/rider", doLeanPoseAdjust__6cRiderR5tPose);
 
 INCLUDE_ASM("ai/rider", setMotionState__6cRider12eMotionState);
+#ifdef SKIP_ASM
+void cRider::setMotionState(eMotionState state)
+{
+    RiderHandler->_setMotionState(state);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", getMotionState__C6cRider);
 #ifdef SKIP_ASM
