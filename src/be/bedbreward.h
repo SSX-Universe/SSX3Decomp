@@ -1,1 +1,43 @@
-//Known file in project
+#ifndef BE_BEDBREWARD_H
+#define BE_BEDBREWARD_H
+
+#include "common.h"
+
+struct tTrophyInfo;
+struct tMedalInfo;
+struct tPeakPassInfo;
+struct tPosterInfo;
+struct tTradingCardInfo;
+struct tConceptArtInfo;
+struct tToyInfo;
+struct tVideoInfo;
+
+// The reward database loaded from the rewards file. Names from the PSP build; its mpCheatChars and
+// mNumCheatChars are not placed on the PS2 yet.
+class cBERewardDB {
+public:
+    cBERewardDB();
+
+    /* 0x00 */ int mRewardFileIndex;
+    /* 0x04 */ char* mpRewardsFile;
+    /* 0x08 */ tTrophyInfo* mpTrophies;
+    /* 0x0C */ tMedalInfo* mpMedals;
+    /* 0x10 */ tPeakPassInfo* mpPeakPasses;
+    /* 0x14 */ tPosterInfo* mpPosters;
+    /* 0x18 */ tTradingCardInfo* mpTradingCards;
+    /* 0x1C */ tConceptArtInfo* mpConceptArts;
+    /* 0x20 */ tToyInfo* mpToys;
+    /* 0x24 */ tVideoInfo* mpVideos;
+    /* 0x28 */ char Unknown28[0x4]; // the constructor leaves it alone
+    /* 0x2C */ char* mpStrings;
+    /* 0x30 */ int mNumTrophies;
+    /* 0x34 */ int mNumMedals;
+    /* 0x38 */ int mNumPeakPasses;
+    /* 0x3C */ int mNumPosters;
+    /* 0x40 */ int mNumTradingCards;
+    /* 0x44 */ int mNumConceptArts;
+    /* 0x48 */ int mNumToys;
+    /* 0x4C */ int mNumVideos;
+};
+
+#endif /* BE_BEDBREWARD_H */
