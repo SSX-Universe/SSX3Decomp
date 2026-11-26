@@ -22,6 +22,13 @@ cMCOverlayManager* cMCOverlayManager::getManager()
 INCLUDE_ASM("main/memcard", func_0023C850);
 
 INCLUDE_ASM("main/memcard", purge__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::purge()
+{
+    delete instance;
+    instance = 0;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", isManagerDone__17cMCOverlayManager);
 #ifdef SKIP_ASM
