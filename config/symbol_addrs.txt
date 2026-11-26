@@ -3194,6 +3194,7 @@ processEnd__11cWScriptManP15cWScriptProcess = 0x00309AA0; //type:func
 processPass__11cWScriptManP15cWScriptProcess = 0x00309B00; //type:func
 getScriptCode__C11cWScriptManG11tResourceID = 0x00309B70; //type:func
 getHeightCurr__11cWScriptMan = 0x00309BA8; //type:func
+runScript__11cWScriptManRC11tResourceID = 0x00309C88; //type:func
 isFunc__C11cWScriptManUiUi = 0x00309DD0; //type:func
 runFunc__11cWScriptManUiUi = 0x00309E50; //type:func
 runGlobalScripts__11cWScriptMan = 0x00309F18; //type:func

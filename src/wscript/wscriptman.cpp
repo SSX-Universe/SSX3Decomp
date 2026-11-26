@@ -8,6 +8,12 @@
 #include "luno/lunotable.h"
 #include "object/instancenode.h"
 #include "realmem.h"
+#include "be/beintmission.h"
+#include "be/be.h"
+#include "replay/replay.h"
+#include "replay/playbackman.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
 
 INCLUDE_ASM("wscript/wscriptman", __11cWScriptMan);
 
@@ -33,6 +39,12 @@ void cWScriptMan::purgeGlobalTables()
 INCLUDE_ASM("wscript/wscriptman", rebuildGlobalTables__11cWScriptMan);
 
 INCLUDE_ASM("wscript/wscriptman", loadSection__11cWScriptManUi);
+#ifdef SKIP_ASM
+void cWScriptMan::loadSection(unsigned int sectionId)
+{
+    allocateGlobalTable(sectionId);
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", allocateGlobalTable__11cWScriptManUi);
 
@@ -104,8 +116,26 @@ INCLUDE_ASM("wscript/wscriptman", func_00309618);
 INCLUDE_ASM("wscript/wscriptman", func_003096F0);
 
 INCLUDE_ASM("wscript/wscriptman", startProcess__11cWScriptManP15cWScriptProcess);
+#ifdef SKIP_ASM
+void cWScriptMan::startProcess(cWScriptProcess* process)
+{
+    cWScriptProcess* previous = CurrentProcess;
+    CurrentProcess = process;
+    process->processStart();
+    CurrentProcess = previous;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", stopProcess__11cWScriptManP15cWScriptProcess);
+#ifdef SKIP_ASM
+void cWScriptMan::stopProcess(cWScriptProcess* process)
+{
+    cWScriptProcess* previous = CurrentProcess;
+    CurrentProcess = process;
+    process->processEnd();
+    CurrentProcess = previous;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", eventCollide__11cWScriptManG11tResourceID);
 
@@ -120,10 +150,36 @@ INCLUDE_ASM("wscript/wscriptman", eventWipeout__11cWScriptMan);
 INCLUDE_ASM("wscript/wscriptman", eventReset__11cWScriptMan);
 
 INCLUDE_ASM("wscript/wscriptman", processStart__11cWScriptManP15cWScriptProcess);
+#ifdef SKIP_ASM
+void cWScriptMan::processStart(cWScriptProcess* process)
+{
+    IdleList.removeProcess(process);
+    ActiveList.addProcess(process);
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", processEnd__11cWScriptManP15cWScriptProcess);
+#ifdef SKIP_ASM
+void cWScriptMan::processEnd(cWScriptProcess* process)
+{
+    if (ActiveList.findProcess(process)) {
+        ActiveList.removeProcess(process);
+        IdleList.addProcess(process);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", processPass__11cWScriptManP15cWScriptProcess);
+#ifdef SKIP_ASM
+void cWScriptMan::processPass(cWScriptProcess* process)
+{
+    if (ActiveList.findProcess(process)) {
+        ActiveList.removeProcess(process);
+        IdleList.addProcess(process);
+    }
+    LocalMissionId = 0xFFFFFFFF;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", getScriptCode__C11cWScriptManG11tResourceID);
 #ifdef SKIP_ASM
@@ -139,7 +195,7 @@ const char* cWScriptMan::getScriptCode(tResourceID scriptId) const
 
 INCLUDE_ASM("wscript/wscriptman", getHeightCurr__11cWScriptMan);
 
-INCLUDE_ASM("wscript/wscriptman", func_00309C88);
+INCLUDE_ASM("wscript/wscriptman", runScript__11cWScriptManRC11tResourceID);
 
 INCLUDE_ASM("wscript/wscriptman", func_00309D20);
 
@@ -152,10 +208,33 @@ INCLUDE_ASM("wscript/wscriptman", runGlobalScripts__11cWScriptMan);
 INCLUDE_ASM("wscript/wscriptman", doOnCollideScript__11cWScriptManPC12tCollideInfoPC14tIntersectInfoP6cBeing);
 
 INCLUDE_ASM("wscript/wscriptman", hasOnFocusScript__C11cWScriptManP15tInstanceRecord);
+#ifdef SKIP_ASM
+bool cWScriptMan::hasOnFocusScript(tInstanceRecord* instance) const
+{
+    return World->getWScriptHeaderId(instance, 1) != tResourceID::Invalid();
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", doOnFocusScript__11cWScriptManP15tInstanceRecord);
+#ifdef SKIP_ASM
+void cWScriptMan::doOnFocusScript(tInstanceRecord* instance)
+{
+    Inst = instance;
+    tResourceID scriptId = World->getWScriptHeaderId(instance, 1);
+    if (scriptId != tResourceID::Invalid()) {
+        runScript(scriptId);
+    }
+    Inst = 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", hasOnLoseFocusScript__C11cWScriptManP15tInstanceRecord);
+#ifdef SKIP_ASM
+bool cWScriptMan::hasOnLoseFocusScript(tInstanceRecord* instance) const
+{
+    return World->getWScriptHeaderId(instance, 3) != tResourceID::Invalid();
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", isFocusInstance__C11cWScriptManP15tInstanceRecord);
 
@@ -164,20 +243,75 @@ INCLUDE_ASM("wscript/wscriptman", upFocusScript__11cWScriptManP15tInstanceRecord
 INCLUDE_ASM("wscript/wscriptman", downFocusScript__11cWScriptManP15tInstanceRecord);
 
 INCLUDE_ASM("wscript/wscriptman", doOnLoseFocusScript__11cWScriptManP15tInstanceRecord);
+#ifdef SKIP_ASM
+void cWScriptMan::doOnLoseFocusScript(tInstanceRecord* instance)
+{
+    Inst = instance;
+    tResourceID scriptId = World->getWScriptHeaderId(instance, 3);
+    if (scriptId != tResourceID::Invalid()) {
+        runScript(scriptId);
+    }
+    Inst = 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", hasOnExpireScript__C11cWScriptManP15tInstanceRecord);
+#ifdef SKIP_ASM
+bool cWScriptMan::hasOnExpireScript(tInstanceRecord* instance) const
+{
+    return World->getWScriptHeaderId(instance, 4) != tResourceID::Invalid();
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", doOnExpireScript__11cWScriptManP15tInstanceRecord);
+#ifdef SKIP_ASM
+void cWScriptMan::doOnExpireScript(tInstanceRecord* instance)
+{
+    Inst = instance;
+    tResourceID scriptId = World->getWScriptHeaderId(instance, 4);
+    if (scriptId != tResourceID::Invalid()) {
+        runScript(scriptId);
+    }
+    Inst = 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", func_0030A610);
 
 INCLUDE_ASM("wscript/wscriptman", func_0030A660);
 
 INCLUDE_ASM("wscript/wscriptman", doOnFrameUpdateScript__11cWScriptManP15tInstanceRecord);
+#ifdef SKIP_ASM
+void cWScriptMan::doOnFrameUpdateScript(tInstanceRecord* instance)
+{
+    Inst = instance;
+    tResourceID scriptId = World->getWScriptHeaderId(instance, 5);
+    if (scriptId != tResourceID::Invalid()) {
+        runScript(scriptId);
+    }
+    Inst = 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", gotoTask__11cWScriptManUi);
+#ifdef SKIP_ASM
+void cWScriptMan::gotoTask(unsigned int taskId)
+{
+    if (CurrentProcess) {
+        CurrentProcess->gotoTask(taskId);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", advanceToTask__11cWScriptManUi);
+#ifdef SKIP_ASM
+void cWScriptMan::advanceToTask(unsigned int taskId)
+{
+    if (CurrentProcess) {
+        CurrentProcess->advanceToTask(taskId);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", doProcessCmd__11cWScriptManUii);
 
@@ -188,6 +322,15 @@ INCLUDE_ASM("wscript/wscriptman", runScriptCode__11cWScriptManP15cWScriptProcess
 INCLUDE_ASM("wscript/wscriptman", func_0030ADA8);
 
 INCLUDE_ASM("wscript/wscriptman", getCurrentMission__11cWScriptMan);
+#ifdef SKIP_ASM
+cWScriptMission* cWScriptMan::getCurrentMission()
+{
+    if (CurrentProcess && CurrentProcess->isMission()) {
+        return static_cast<cWScriptMission*>(CurrentProcess);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", getCurrentTrick__C11cWScriptManii);
 
@@ -416,6 +559,15 @@ void cWScriptMan::updateMissionHeight(int height, tInstanceRecord* instance)
 INCLUDE_ASM("wscript/wscriptman", updateMissionTrick__11cWScriptManRC13tTrickNameDef);
 
 INCLUDE_ASM("wscript/wscriptman", startLocalMission__11cWScriptMan);
+#ifdef SKIP_ASM
+void cWScriptMan::startLocalMission()
+{
+    SSXApp->getGame()->getPlaybackMan()->stop();
+    SSXApp->getGame()->getReplay()->reset();
+    LocalMissionCmd = 1;
+    LocalMissionCmdId = LocalMissionId;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", func_0030B590);
 
@@ -424,20 +576,60 @@ INCLUDE_ASM("wscript/wscriptman", func_0030B608);
 INCLUDE_ASM("wscript/wscriptman", cancelLocalMission__11cWScriptMan);
 
 INCLUDE_ASM("wscript/wscriptman", restartLocalMission__11cWScriptMan);
+#ifdef SKIP_ASM
+void cWScriptMan::restartLocalMission()
+{
+    SSXApp->getGame()->getPlaybackMan()->stop();
+    SSXApp->getGame()->getReplay()->reset();
+    SSXApp->getGame()->getReplay()->startRace();
+    LocalMissionCmd = 2;
+    LocalMissionCmdId = LocalMissionId;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", quitLocalMission__11cWScriptMan);
 
 INCLUDE_ASM("wscript/wscriptman", failActiveLocalMission__11cWScriptMan);
 
 INCLUDE_ASM("wscript/wscriptman", isProcessActive__C11cWScriptManP15cWScriptProcess);
+#ifdef SKIP_ASM
+bool cWScriptMan::isProcessActive(cWScriptProcess* process) const
+{
+    return ActiveList.findProcess(process->getProcessId()) != 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", isLocalMissionActive__C11cWScriptMan);
+#ifdef SKIP_ASM
+bool cWScriptMan::isLocalMissionActive() const
+{
+    int count = 0;
+    for (cWScriptProcess* process = ActiveList.getHead(); process; process = process->getNext()) {
+        if (process->isMission() && static_cast<cWScriptMission*>(process)->isScopeLocal()) {
+            count++;
+        }
+    }
+    return count != 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", collectPool__11cWScriptManUii);
 
 INCLUDE_ASM("wscript/wscriptman", collect__11cWScriptManiUiG11tResourceID);
 
 INCLUDE_ASM("wscript/wscriptman", collectCount__11cWScriptManUi);
+#ifdef SKIP_ASM
+int cWScriptMan::collectCount(unsigned int poolId)
+{
+    cCollectPool* pool = CollectPools;
+    for (int i = 0; i < 1; i++, pool++) {
+        if (pool->PoolId == poolId) {
+            return pool->collectCount();
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", collectInst__11cWScriptManUiP11tResourceIDi);
 
@@ -468,6 +660,13 @@ void cCollectPool::init()
 INCLUDE_ASM("wscript/wscriptman", collect__12cCollectPoolG11tResourceID);
 
 INCLUDE_ASM("wscript/wscriptman", collectCount__12cCollectPool);
+#ifdef SKIP_ASM
+int cCollectPool::collectCount()
+{
+    cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    return mission->getCurrentCollectByType(0, PoolId);
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", collectInst__12cCollectPoolP11tResourceIDi);
 
@@ -500,6 +699,14 @@ void tMissionMenuQueue::init()
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", empty__17tMissionMenuQueue);
+#ifdef SKIP_ASM
+void tMissionMenuQueue::empty()
+{
+    Current = 0;
+    Next = 0;
+    MEM_fill(Queue, 0, sizeof(Queue));
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", addEntry__17tMissionMenuQueueUiii);
 

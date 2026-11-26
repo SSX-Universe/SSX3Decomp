@@ -15,6 +15,7 @@ public:
     void processStart();
     void processComplete();
     bool isMission() const { return true; }
+    bool isScopeLocal() const { return Scope == 2; }
 
     void processComplete(eBEMedalID medal);
     void missionRestart();

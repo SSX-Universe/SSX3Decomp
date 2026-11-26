@@ -36,6 +36,9 @@ public:
 // The running game. Only the members used by decompiled code are declared.
 class cTransitionMan;
 class cReplay;
+class cFXLoader;
+class cWScriptMan;
+class cPlaybackMan;
 class cUIEngine;
 class cGameState;
 class cSectionMan;
@@ -88,6 +91,7 @@ public:
     cSectionMan* getSectionMan() { return SectionMan; }
     cUIEngine* getUI() { return UI; }
     cReplay* getReplay() { return Replay; }
+    cPlaybackMan* getPlaybackMan() { return PlaybackMan; }
     cSurfPropCache* getSurfPropCache() { return SurfPropCache; }
     cFont* getDebugFont() { return DebugFont; }
     cMenuSys* getMenuSys() { return MenuSys; }
@@ -114,7 +118,10 @@ public:
     /* 0x20 */ cBXNash* BXNash;
     /* 0x24 */ cFont* DebugFont; // PSP 0x2C
     /* 0x28 */ cReplay* Replay; // PSP 0x30
-    /* 0x2C */ char Unknown2C[0x14];
+    /* 0x2C */ cFXLoader* FXLoader; // PSP 0x34
+    /* 0x30 */ cWScriptMan* WScriptMan;
+    /* 0x34 */ cPlaybackMan* PlaybackMan;
+    /* 0x38 */ char Unknown38[0x8];
     /* 0x40 */ cMultiParticleMan* MultiParticleMan;
     /* 0x44 */ cSurfPropCache* SurfPropCache;
     /* 0x48 */ cUIEngine* UI; // the PSP build has its Apt in-game UI after it

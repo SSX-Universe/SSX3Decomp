@@ -25,6 +25,7 @@ public:
     // m_bMissionSetFromFE, m_missionSet and nextSessionID here; which one the PS2 keeps is not known yet.
     /* 0x10 */ unsigned int Unknown10;
     int getNumberSessionsOnTrack(eBELocationID location) const;
+    int getCurrentCollectByType(int type, unsigned int poolId) const;
     bool isSessionPoint(int index, eBELocationID location) const;
     int getMissionIdx(unsigned int missionID) const;
     unsigned int getNextMissionID(unsigned int missionID) const;

@@ -4,6 +4,9 @@
 #include "common.h"
 
 class cWScriptProcess;
+class cWScriptTask;
+struct tCollideInfo;
+struct tIntersectInfo;
 
 // An instance reference: section in the low byte, index above it; -1 when invalid.
 struct tResourceID {
@@ -13,6 +16,7 @@ struct tResourceID {
         id.m_ID = 0xFFFFFFFF;
         return id;
     }
+    bool operator!=(const tResourceID& other) const { return m_ID != other.m_ID; }
 
     union {
         unsigned int m_ID;
@@ -29,6 +33,7 @@ class cReplayFramePtr;
 class cCollectPool {
 public:
     void init();
+    int collectCount();
     void writeToReplayFrame(cReplayFramePtr* frame);
 
     /* 0x000 */ unsigned int PoolId;
@@ -74,6 +79,7 @@ struct tMissionMenuQueueEntry {
 struct tMissionMenuQueue {
     tMissionMenuQueue();
     void init();
+    void empty();
 
     /* 0x00 */ int Current;
     /* 0x04 */ int Next;
@@ -87,7 +93,7 @@ class cLunoTable;
 }
 
 // The world-script manager. The PS2 base class (cWScriptManState) is 0x84 bytes smaller than the PSP
-// build's, and there is one word less between World and IdleList. Only the members used by decompiled code
+// build's, and the PS2 has no LastMedalWon (PSP 0x328), so there is one word less between World and IdleList. Only the members used by decompiled code
 // are declared.
 struct tInstanceRecord;
 
@@ -97,6 +103,27 @@ public:
 
     static cWScriptMan* TheWScriptMan;
 
+    bool hasOnFocusScript(tInstanceRecord* instance) const;
+    void doOnFocusScript(tInstanceRecord* instance);
+    bool hasOnLoseFocusScript(tInstanceRecord* instance) const;
+    void doOnLoseFocusScript(tInstanceRecord* instance);
+    void doOnFrameUpdateScript(tInstanceRecord* instance);
+    void runScript(const tResourceID& scriptId);
+    void loadSection(unsigned int sectionId);
+    void allocateGlobalTable(unsigned int sectionId);
+    bool isProcessActive(cWScriptProcess* process) const;
+    int collectCount(unsigned int poolId);
+    void processStart(cWScriptProcess* process);
+    void processEnd(cWScriptProcess* process);
+    void processPass(cWScriptProcess* process);
+    void startProcess(cWScriptProcess* process);
+    void stopProcess(cWScriptProcess* process);
+    void gotoTask(unsigned int taskId);
+    void advanceToTask(unsigned int taskId);
+    cWScriptMission* getCurrentMission();
+    bool isLocalMissionActive() const;
+    void startLocalMission();
+    void restartLocalMission();
     bool hasOnExpireScript(tInstanceRecord* instance) const;
     void doOnExpireScript(tInstanceRecord* instance);
     void updateMissionPoints(int points, int goal);
@@ -128,7 +155,15 @@ public:
     /* 0x030 */ int MissionHeight;
     /* 0x034 */ char Unknown034[0x258];
     /* 0x28C */ cWorld* World;
-    /* 0x290 */ char Unknown290[0x24];
+    /* 0x290 */ tInstanceRecord* Inst;
+    /* 0x294 */ const tCollideInfo* CollideInfo;
+    /* 0x298 */ const tIntersectInfo* IntersectInfo;
+    /* 0x29C */ const tTrickNameDef* TrickDef;
+    /* 0x2A0 */ unsigned int LocalMissionId;
+    /* 0x2A4 */ cWScriptProcess* CurrentProcess;
+    /* 0x2A8 */ cWScriptTask* CurrentTask;
+    /* 0x2AC */ int LocalMissionCmd;
+    /* 0x2B0 */ unsigned int LocalMissionCmdId;
     /* 0x2B4 */ cProcessList IdleList;
     /* 0x2B8 */ cProcessList ActiveList;
     /* 0x2BC */ cProcessList AddList;
