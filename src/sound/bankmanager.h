@@ -22,6 +22,7 @@ public:
     void AllocMem(int mainMemSize, int soundMemSize, int memflags);
     void Unload();
     void SharedUnload();
+    void UnshareBank();
     void OnBeginAsyncLoad();
     int OnAsyncMainMemSize();
 
