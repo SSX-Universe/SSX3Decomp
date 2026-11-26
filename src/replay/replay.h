@@ -39,11 +39,19 @@ public:
     /* 0xB0 */ cReplayFrame* Frame;  // PSP 0xB4
 };
 
+// A running count and byte sum of the data written to a saved replay. Size 0x8 (PSP layout).
+struct tWriteCheckSum {
+    /* 0x0 */ int Size;
+    /* 0x4 */ int CheckSum;
+};
+
 class cReplay {
 public:
     cReplayCache* addCache();
     void writeInputStart();
     void writeSetup(char* src, int size);
+    int writeFrameCount();
+    void writeCheckSum();
     void writeHeader();
     void writeFramesStart();
     void setupReplayCameras();
@@ -141,6 +149,9 @@ public:
     /* 0x66C */ void* WriteCmdFrame; // tControlCmd* in the PSP build
     /* 0x670 */ int WriteCmdFrameSize;
     /* 0x674 */ void* WriteCacheSave; // tReplayCacheSave* in the PSP build
+    /* 0x678 */ int WriteSaveSize;
+    /* 0x67C */ int WriteRemaining;
+    /* 0x680 */ tWriteCheckSum WriteCheckSum;
 };
 
 int findPlayerId(int index);

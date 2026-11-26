@@ -29,6 +29,7 @@ public:
 class cLoadIndicator {
 public:
     bool istransparent() const { return alpha == 0.0f; }
+    void update();
 
     /* 0x0 */ float phase;
     /* 0x4 */ float alpha;

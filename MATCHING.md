@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,258 | 14.96% |
+| Matching | 2,264 | 15.00% |
 | Partial | 46 | 0.30% |
-| Not started | 12,788 | 84.73% |
+| Not started | 12,782 | 84.69% |
 | **Total** | **15,092** | |
 
-Code matched: 153,576 of 3,321,884 bytes (4.62%).
+Code matched: 154,040 of 3,321,884 bytes (4.64%).
 
 ## Per-file summary
 
@@ -53,10 +53,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ai` | 16 | 0 | 44 | 60 |
 | `animation/animsequencer` | 16 | 0 | 22 | 38 |
 | `fe/fefullkeyboard` | 16 | 0 | 32 | 48 |
+| `object/modifierblock` | 16 | 0 | 12 | 28 |
 | `render/particle` | 16 | 0 | 30 | 46 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
 | `wscript/wscriptprocess` | 16 | 0 | 9 | 25 |
-| `object/modifierblock` | 15 | 0 | 13 | 28 |
 | `path/pathsys` | 15 | 0 | 16 | 31 |
 | `ui/uiscreen` | 15 | 0 | 23 | 38 |
 | `camera/trigger/cameratriggerman` | 14 | 0 | 16 | 30 |
@@ -67,6 +67,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxAudio` | 13 | 0 | 70 | 83 |
 | `ui/uidef` | 12 | 1 | 2 | 15 |
 | `fe/ovstatepause` | 12 | 0 | 16 | 28 |
+| `main/loadscreens` | 12 | 0 | 25 | 37 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `object/instancenode` | 11 | 0 | 26 | 37 |
 | `util/objectinterface` | 11 | 0 | 11 | 22 |
@@ -74,7 +75,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rideranim` | 10 | 0 | 24 | 34 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `main/gamestate` | 10 | 0 | 10 | 20 |
-| `main/loadscreens` | 10 | 0 | 27 | 37 |
 | `network/commsystem` | 10 | 0 | 10 | 20 |
 | `network/gamecomm` | 10 | 0 | 27 | 37 |
 | `object/particlenode` | 10 | 0 | 15 | 25 |
@@ -102,6 +102,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
 | `object/effectmodifier` | 7 | 0 | 10 | 17 |
 | `replay/playbackman` | 7 | 0 | 13 | 20 |
+| `replay/replaysaveload` | 7 | 0 | 8 | 15 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `visualfx/transitionman` | 7 | 0 | 8 | 15 |
 | `be/beintecon` | 3 | 3 | 10 | 16 |
@@ -138,7 +139,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatetitle` | 4 | 0 | 3 | 7 |
 | `fe/ovstaterewardslist` | 4 | 0 | 4 | 8 |
 | `replay/replaycache` | 4 | 0 | 7 | 11 |
-| `replay/replaysaveload` | 4 | 0 | 11 | 15 |
 | `scripter/scsndmgr` | 4 | 0 | 4 | 8 |
 | `sound/audiointerface` | 4 | 0 | 5 | 9 |
 | `sound/streamsys` | 4 | 0 | 25 | 29 |
@@ -6680,7 +6680,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/loadscreens`
 
-10 matching, 0 partial, 27 not started (37 total)
+12 matching, 0 partial, 25 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6692,6 +6692,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInitLoadScreen::load` | Matching | 99.88% | 32 |
 | `cPreGameLoadScreen::cPreGameLoadScreen(void)` | Matching | 98.33% | 24 |
 | `cPreFELoadScreen::cPreFELoadScreen(void)` | Matching | 98.33% | 24 |
+| `cFadeScreen::update` | Matching | 94.33% | 72 |
+| `cLoadIndicator::update` | Matching | 93.69% | 64 |
 | `cInitLoadScreen::loseFocus` | Matching | 92.79% | 56 |
 | `cPreStartScreen::cPreStartScreen(void)` | Matching | 86.25% | 32 |
 
@@ -7057,7 +7059,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/modifierblock`
 
-15 matching, 0 partial, 13 not started (28 total)
+16 matching, 0 partial, 12 not started (28 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7065,6 +7067,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tModifierBlock::isComplete` | Matching | 100.00% | 56 |
 | `tModifierBlock::remUVScrollModifier` | Matching | 100.00% | 56 |
 | `tModifierBlock::remTexFlipModifier` | Matching | 100.00% | 56 |
+| `tModifierBlock::remEffectModifier` | Matching | 100.00% | 88 |
 | `tModifierBlock::fadeEffectModifier` | Matching | 100.00% | 80 |
 | `tModifierBlock::findRail(tResourceID)` | Matching | 100.00% | 48 |
 | `tModifierBlock::tModifierBlock(void)` | Matching | 98.75% | 64 |
@@ -7564,7 +7567,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replaysaveload`
 
-4 matching, 0 partial, 11 not started (15 total)
+7 matching, 0 partial, 8 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7572,6 +7575,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::writeFramesStart` | Matching | 100.00% | 56 |
 | `cReplay::writeInputStart` | Matching | 100.00% | 48 |
 | `cReplay::writeCheckSumStart` | Matching | 100.00% | 24 |
+| `cReplay::writeSetup(char *, int)` | Matching | 95.00% | 80 |
+| `cReplay::writeFrameCount` | Matching | 95.00% | 80 |
+| `cReplay::writeCheckSum` | Matching | 95.00% | 80 |
 
 ### `sce/crt0`
 

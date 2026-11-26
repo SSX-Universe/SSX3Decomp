@@ -1,9 +1,23 @@
 #include "common.h"
+#include "realmem.h"
 #include "replay/replay.h"
 
 INCLUDE_ASM("replay/replaysaveload", writeBuffered__7cReplay);
 
 INCLUDE_ASM("replay/replaysaveload", writeSetup__7cReplayPci);
+#ifdef SKIP_ASM
+// Queues size bytes from src for writing, adding them to the checksum.
+void cReplay::writeSetup(char* src, int size)
+{
+    WriteCheckSum.Size += size;
+    for (int i = 0; i < size; i++) {
+        WriteCheckSum.CheckSum += src[i];
+    }
+    WriteSrc = src;
+    WriteSrcSize = size;
+    WriteSaveSize += size;
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", getSaveData__7cReplayPP19tReplayMemCardBlockRi);
 
@@ -19,6 +33,26 @@ void cReplay::writeHeader()
 #endif
 
 INCLUDE_ASM("replay/replaysaveload", writeFrameCount__7cReplay);
+#ifdef SKIP_ASM
+// The number of recorded frames to save. Skipping the saved frame also steps past the frame after it, which
+// is then not counted either (the PSP build does the same).
+int cReplay::writeFrameCount()
+{
+    WriteFrame = FrameList.getTail();
+    int count = 0;
+    while (WriteFrame) {
+        if (WriteFrame == SaveFrame) {
+            WriteFrame = WriteFrame->Next;
+        } else {
+            count++;
+        }
+        if (WriteFrame) {
+            WriteFrame = WriteFrame->Next;
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", writeFramesStart__7cReplay);
 #ifdef SKIP_ASM
@@ -70,6 +104,14 @@ void cReplay::writeCheckSumStart()
 #endif
 
 INCLUDE_ASM("replay/replaysaveload", writeCheckSum__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::writeCheckSum()
+{
+    MEM_copy(WriteTmp, &WriteCheckSum, sizeof(WriteCheckSum));
+    writeSetup(WriteTmp, sizeof(WriteCheckSum));
+    WriteState++;
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", load__7cReplayPc);
 

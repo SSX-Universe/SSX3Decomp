@@ -1,4 +1,5 @@
 #include "common.h"
+#include "eamath.h"
 #include "_Unknown/cPreStartScreen.h"
 #include "main/loadscreens.h"
 #include "main/ssxapp.h"
@@ -24,10 +25,32 @@ int cFadeScreen::loseFocus()
 #endif
 
 INCLUDE_ASM("main/loadscreens", update__11cFadeScreen);
+#ifdef SKIP_ASM
+// Fades in or out by 1/60 of the fade time per frame; the fade out stops at 0.
+void cFadeScreen::update()
+{
+    if (IsEnding) {
+        FadeTimer += 0.016666668f;
+    } else {
+        FadeTimer -= 0.016666668f;
+        if (FadeTimer < 0.0f) {
+            FadeTimer = 0.0f;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", drawFade__11cFadeScreen);
 
 INCLUDE_ASM("main/loadscreens", update__14cLoadIndicator);
+#ifdef SKIP_ASM
+// Advances the spinner's phase, kept in [0, 1).
+void cLoadIndicator::update()
+{
+    phase += 0.016666668f;
+    phase -= EA::Math::fFloor(phase);
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", render__14cLoadIndicator);
 
