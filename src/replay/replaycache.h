@@ -38,6 +38,7 @@ public:
     void reset();
     bool moveTo(unsigned int frame);
     void purge();
+    void addCmdFrame(const tControlCmd& cmd);
 
     // cReplayCacheState
     /* 0x0 */ int RecordCursor;
