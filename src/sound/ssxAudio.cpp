@@ -106,6 +106,16 @@ float cSSXAudio::GetCurrSetVolume(eVolumeControl control)
 INCLUDE_ASM("sound/ssxAudio", func_00287930);
 
 INCLUDE_ASM("sound/ssxAudio", GetCurrAppliedVolumePtr__9cSSXAudio14eVolumeControli);
+#ifdef SKIP_ASM
+// The applied volume a sound should follow; the first ten character channels have their own.
+float* cSSXAudio::GetCurrAppliedVolumePtr(eVolumeControl control, int channel)
+{
+    if (control != keVolumeControl_Character || channel >= 10) {
+        return &mVolumeControl[control].mAppliedVolume;
+    }
+    return &mCharacterAppliedVolume[channel];
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", func_002879A0);
 
