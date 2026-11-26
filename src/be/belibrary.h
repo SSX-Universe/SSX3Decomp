@@ -205,7 +205,8 @@ struct tBECharacterDB {
     /* 0x20 */ char cShortName[16];
     /* 0x30 */ char cNickName[16];
     /* 0x40 */ int iWeight;
-    /* 0x44 */ char Unknown44[0x44];
+    /* 0x44 */ int bIsGoofyFoot;
+    /* 0x48 */ char Unknown48[0x40];
 };
 
 // A mission's progress in a profile. On the PS2 a mission's record is just these flags (the PSP's

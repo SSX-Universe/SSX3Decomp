@@ -55,6 +55,12 @@ int cBECharacterInterface::getWeight(int rider)
 #endif
 
 INCLUDE_ASM("be/beintcharacter", getIsGoofyFoot__C21cBECharacterInterfacei);
+#ifdef SKIP_ASM
+bool cBECharacterInterface::getIsGoofyFoot(int rider) const
+{
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].bIsGoofyFoot;
+}
+#endif
 
 INCLUDE_ASM("be/beintcharacter", getScale__C21cBECharacterInterfacei);
 

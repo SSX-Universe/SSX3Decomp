@@ -13,6 +13,7 @@ public:
 
     static cBECharacterInterface* instance;
     int getWeight(int rider);
+    bool getIsGoofyFoot(int rider) const;
     const char* getShortName(int rider);
     const char* getName(int rider);
 };
