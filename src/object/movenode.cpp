@@ -382,6 +382,17 @@ void cMoveNode::signal(int signal, float value)
 INCLUDE_ASM("object/movenode", writeToReplayFrame__9cMoveNodeP14cBxReplayFrame);
 
 INCLUDE_ASM("object/movenode", hasFocusCount__C9cMoveNode);
+#ifdef SKIP_ASM
+// Whether the node is moved by a multi-spline modifier, which keeps a focus count.
+bool cMoveNode::hasFocusCount() const
+{
+    if (ModifierBlock && ModifierBlock->getTransformModifier()
+        && ModifierBlock->getTransformModifier()->getTransformType() == 2) {
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", incFocusCount__9cMoveNodeP15tInstanceRecord);
 
