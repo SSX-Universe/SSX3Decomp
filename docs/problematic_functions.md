@@ -361,3 +361,12 @@ or reference local (best 75%), an inline init (81%, not kept: no real name), the
 line (42%), and init split into nested
 clearTest/reset/setAngle inlines in several orders (36-75%).
 
+
+## cLookAtChaseAlgorithm::snapCurrent (camera/race/racealgorithms, 0x00166F28)
+
+90.08%, same behaviour. `snap(Target->getRider()->getAIIndex());`: retail keeps the vtable pointer in s1
+and `this + delta` in s0, loading the function pointer with `lw 0x1C(s1)` after the rider's virtual call.
+Ours adds 0x18 to the vtable pointer first (keeping the entry's address) and swaps s0/s1.
+Tried: a local `cRider*`/`cBeing*`, calling through `cChaseAlgorithm*`, a pointer or reference to
+`cCameraAlgorithm`, a copy of `this`, an inline accessor on cRiderCameraTarget, a static inline helper,
+and a local for the index (worse, 64%: the vtable is then loaded after the call).
