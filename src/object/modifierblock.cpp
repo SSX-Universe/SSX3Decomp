@@ -20,6 +20,15 @@ tModifierBlock::tModifierBlock()
 INCLUDE_ASM("object/modifierblock", func_00352AE8);
 
 INCLUDE_ASM("object/modifierblock", getBoundBox__C14tModifierBlock);
+#ifdef SKIP_ASM
+const tBoundBox* tModifierBlock::getBoundBox() const
+{
+    if (RootTransform) {
+        return RootTransform->getBoundBox();
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", setBoundBox__14tModifierBlockRC9tBoundBox);
 #ifdef SKIP_ASM
