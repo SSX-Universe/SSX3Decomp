@@ -305,6 +305,12 @@ struct tNISList {
 };
 
 // The script filter table loaded with a track (layout from the PSP build).
+// One filtered script entry: the script's index and its character filters. Size 0x30.
+struct tSSXHiveScriptFilter {
+    /* 0x00 */ int scriptIndex;
+    /* 0x04 */ short charFilters[21];
+};
+
 struct tSSXHiveScriptFilterCategory {
     /* 0x0 */ int numScripts;
     /* 0x4 */ int scriptFilterPtr; // tSSXHiveScriptFilterPtr
@@ -361,6 +367,8 @@ public:
     void OnScriptDataReleased(int dataIdentifier);
     int GetBankNumberByDataIdentifier(int dataIdentifier, int startBankNum);
     void PurgeScriptBank(int bank);
+    const tSSXHiveScriptFilter* GetScriptFromCategory(eSSXScriptCategory category, int arg0, int arg1, int arg2);
+    int SelectScriptFromCategory(eSSXScriptCategory category, int arg0, int arg1, int arg2);
     tSSXScriptSetupInfo* AllocScriptSetupInfo();
     void ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info);
     tSSXScriptSetupInfo* GetScriptSetupInfo(cScriptPlayerMain* pPlayer);
