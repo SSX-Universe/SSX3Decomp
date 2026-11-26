@@ -331,10 +331,24 @@ struct tSSXScriptSetupInfoLinked : public tSSXScriptSetupInfo {
     /* 0x10 */ tSSXScriptSetupInfoLinked* pNext;
 };
 
-// SSX's script engine. Bases as in the PSP build: cBXScriptEngine at 0x0, cVidEngine at 0x500 (cDataManager
-// follows at 0x51C, not declared yet). PS2 members sit 0xC later than the PSP ones (cVidEngine is 0xC bigger). Only the members used by
+// SSX's script engine. Bases as in the PSP build: cBXScriptEngine at 0x0, cVidEngine at 0x500, cDataManager
+// at 0x51C. PS2 members sit 0xC later than the PSP ones (cVidEngine is 0xC bigger). Only the members used by
 // decompiled code are declared.
-class cSSXScriptEngine : public cBXScriptEngine, public cVidEngine {
+struct tDataInstanceInfo;
+
+// Keeps track of attached data blocks. Size 0x10 (PSP layout); only what decompiled code uses is declared.
+class cDataManager {
+public:
+    virtual ~cDataManager();
+    void* DetachData(void* data);
+
+    /* 0x0 */ int mMaxDataInstances;
+    /* 0x4 */ tDataInstanceInfo* mpDataInstanceHeap;
+    /* 0x8 */ tDataInstanceInfo* mpEmptyDataInstanceList;
+    /* 0xC */ // vtable pointer
+};
+
+class cSSXScriptEngine : public cBXScriptEngine, public cVidEngine, public cDataManager {
 public:
     virtual ~cSSXScriptEngine();
     void Init();
@@ -370,6 +384,8 @@ public:
     void ClearNISPlayListState();
     int GetNextAvailableAsyncBankID();
     void UpdateLoad();
+    void ProcessAsyncLoadTrackTableComplete(int asyncHandle);
+    void ProcessAsyncLoadScriptBankComplete(int asyncHandle);
     int IsBankLoading(int bankNum);
     void AttachAnchorDataTable(int worldSectionID, const char* pData);
     void DetachAnchorDataTable(int worldSectionID);
@@ -394,7 +410,6 @@ public:
     tScriptAnimBankInfo* GetAnimationBankInfo(int bankID);
     tScriptSoundBankInfo* GetSoundBankInfo(int userID);
 
-    /* 0x51C */ char Unknown51C[0x10]; // cDataManager
     /* 0x52C */ tSSXHiveScriptMasterTableHeader* mpMasterTableHeader;
     /* 0x530 */ tSSXHiveScriptMaster* mpMasterTable;
     /* 0x534 */ const char* mpMasterTableDebug;

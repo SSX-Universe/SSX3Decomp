@@ -528,6 +528,23 @@ void cSSXScriptEngine::DeInit()
 INCLUDE_ASM("scripter/ssxscriptengine", Update__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", UpdateLoad__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+// Finishes the asynchronous loads that are done: the track's filter table, then each script bank.
+void cSSXScriptEngine::UpdateLoad()
+{
+    if (mNumAsyncs) {
+        if (mFilterTableAsyncHandle && ASYNCFILE_getstatus(mFilterTableAsyncHandle)) {
+            ProcessAsyncLoadTrackTableComplete(mFilterTableAsyncHandle);
+        }
+        for (int i = 0; i < 10; i++) {
+            int asyncHandle = mScriptDataBanks[i].asyncHandle;
+            if (asyncHandle && ASYNCFILE_getstatus(asyncHandle)) {
+                ProcessAsyncLoadScriptBankComplete(asyncHandle);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", Render__16cSSXScriptEngine);
 #ifdef SKIP_ASM
@@ -1033,6 +1050,23 @@ INCLUDE_ASM("scripter/ssxscriptengine", SyncLoadScriptBank__16cSSXScriptEngineiP
 INCLUDE_ASM("scripter/ssxscriptengine", AsyncLoadScriptBank__16cSSXScriptEngineiPCciiPci);
 
 INCLUDE_ASM("scripter/ssxscriptengine", PurgeScriptBank__16cSSXScriptEnginei);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::PurgeScriptBank(int bank)
+{
+    tSSXScriptBankInfo& info = mScriptDataBanks[bank];
+    if (info.dataBankHandle) {
+        void* data = DetachData(info.dataBankHandle);
+        if (info.dynamicMem && data) {
+            delete[] static_cast<char*>(data);
+        }
+    } else if (info.asyncHandle) {
+        ASYNCFILE_cancel(info.asyncHandle);
+        ASYNCFILE_release(info.asyncHandle, 0, 0);
+        mNumAsyncs--;
+    }
+    info.Clear();
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", CancelAsyncLoadScriptBank__16cSSXScriptEngineii);
 #ifdef SKIP_ASM

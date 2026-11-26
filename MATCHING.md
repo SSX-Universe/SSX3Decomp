@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,178 | 14.43% |
+| Matching | 2,180 | 14.44% |
 | Partial | 45 | 0.30% |
-| Not started | 12,869 | 85.27% |
+| Not started | 12,867 | 85.26% |
 | **Total** | **15,092** | |
 
-Code matched: 147,256 of 3,321,884 bytes (4.43%).
+Code matched: 147,592 of 3,321,884 bytes (4.44%).
 
 ## Per-file summary
 
@@ -26,7 +26,7 @@ Only files with at least one Matching or Partial function are listed here; files
 |---|---|---|---|---|
 | `util/menu` | 138 | 7 | 28 | 173 |
 | `main/memcard` | 85 | 7 | 28 | 120 |
-| `scripter/ssxscriptengine` | 81 | 2 | 89 | 172 |
+| `scripter/ssxscriptengine` | 83 | 2 | 87 | 172 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
 | `wscript/wscriptman` | 59 | 1 | 49 | 109 |
 | `ai/ridermetrix` | 58 | 0 | 7 | 65 |
@@ -7689,7 +7689,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-81 matching, 2 partial, 89 not started (172 total)
+83 matching, 2 partial, 87 not started (172 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7729,6 +7729,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tNISList::OnScriptPlay(int, cScriptPlayerMain *)` | Matching | 99.50% | 80 |
 | `tNISList::PlayNextScript` | Matching | 98.77% | 328 |
 | `tNISList::DoSkip` | Partial | 98.43% | 280 |
+| `cSSXScriptEngine::UpdateLoad` | Matching | 97.62% | 168 |
+| `cSSXScriptEngine::PurgeScriptBank(int)` | Matching | 97.62% | 168 |
 | `tNISList::GetScriptPlayer(int)` | Matching | 97.22% | 144 |
 | `tNISList::OnScriptUpdate(int, cScriptPlayerMain *, float, float)` | Matching | 97.22% | 144 |
 | `cSSXScriptEngine::PlayNISList(eNISList, bool, bool)` | Matching | 97.22% | 144 |
