@@ -181,7 +181,7 @@ INCLUDE_ASM("wscript/wscriptman", doProcessCmd__11cWScriptManUii);
 
 INCLUDE_ASM("wscript/wscriptman", doMissionCmd__11cWScriptManUiii);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030AC98);
+INCLUDE_ASM("wscript/wscriptman", runScriptCode__11cWScriptManP15cWScriptProcessPCc);
 
 INCLUDE_ASM("wscript/wscriptman", func_0030ADA8);
 

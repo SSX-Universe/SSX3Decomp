@@ -92,6 +92,7 @@ public:
     void unloadSection(unsigned int sectionId);
     void activeSection(unsigned int sectionId);
     void purgeMissions();
+    void runScriptCode(cWScriptProcess* process, const char* code);
     void updateMissionCount(int count, int max);
     cWScriptProcess* addProcess(unsigned int sectionId, const tWScriptProcessData* data, bool start);
     const char* getScriptCode(tResourceID scriptId) const;
