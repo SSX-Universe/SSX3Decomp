@@ -628,6 +628,14 @@ float cRiderMetrix::evPressEnd()
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", evPressPivot__12cRiderMetrixi);
+#ifdef SKIP_ASM
+// A pivot counts as another half turn of spin.
+float cRiderMetrix::evPressPivot(int pressMode)
+{
+    CurTrickPressMode = pressMode;
+    return evSpin(CurTrickSpinAng + 3.14159265f);
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evWipeout__12cRiderMetrixb);
 
