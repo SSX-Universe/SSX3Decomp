@@ -16,6 +16,13 @@ void cOVTemplate_PauseMenu::onLoseFocus(cUIState *) {}
 INCLUDE_ASM("fe/ovstatepause", onUpdate__21cOVTemplate_PauseMenu);
 
 INCLUDE_ASM("fe/ovstatepause", onDestroyScreen__21cOVTemplate_PauseMenu);
+#ifdef SKIP_ASM
+void cOVTemplate_PauseMenu::onDestroyScreen()
+{
+    mpThread = 0;
+    cOVState::onDestroyScreen();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetMenu__21cOVTemplate_PauseMenuP7cUIMenuUiUi);
 
