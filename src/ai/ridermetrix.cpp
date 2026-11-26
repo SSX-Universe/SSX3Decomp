@@ -6,6 +6,7 @@
 #include "be/beintnewrace.h"
 #include "ai/rider.h"
 #include "bx/memman.h"
+#include "be/beintbagt.h"
 
 #ifdef SKIP_ASM
 // gDoCashAward and gPointsToCash in the PSP build; inlined on PS2. In game mode 4 on path 0, points pay cash.
@@ -668,6 +669,26 @@ float cRiderMetrix::evAddPoints(int points)
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", evGrabHold__12cRiderMetrix14eTrickNameGrab);
+#ifdef SKIP_ASM
+float cRiderMetrix::evGrabHold(eTrickNameGrab grab)
+{
+    cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
+    float power = bagt->getGrabPoints(grab) * (1.0f / 10000.0f);
+    float powerPerTick = bagt->getGrabPointsPerSec(grab) * (1.0f / 60.0f / 10000.0f);
+    CurTrickPower += power;
+    CurGrabPowerPerTick = powerPerTick;
+    if (CurGrabHoldSec < 0.0f)
+    {
+        CurGrabHoldSec = 0.0f;
+    }
+    if (grab >= kGrab_FirstUber)
+    {
+        CurTrickIsUber = true;
+    }
+    cancelComboChainReset();
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evReleaseGrab__12cRiderMetrix14eTrickNameGrab);
 #ifdef SKIP_ASM
