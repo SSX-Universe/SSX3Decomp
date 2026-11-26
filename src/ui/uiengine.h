@@ -110,6 +110,7 @@ public:
     cUIFontInterface* getFontInterface() { return mpFontInterface; }
     cUILocaleInterface* getLocaleInterface() { return mpLocaleInterface; }
     cUIScreen* addScreenByHashName(cUIState* state, unsigned int hashName, cUIScreen* screen);
+    cUICustomInterface* getCustomInterface() { return mpCustomInterface; }
 
     /* 0x00 */ cUICustomInterface* mpCustomInterface;
     /* 0x04 */ char* mpData;
