@@ -1,5 +1,6 @@
 #include "common.h"
 #include "visualfx/snowfall.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("visualfx/snowfall", __8cSnowBoxi12eSnowBoxTypeffff);
 
@@ -13,7 +14,7 @@ void cSnowBox::resetWind()
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_002E4F28);
+INCLUDE_ASM("visualfx/snowfall", _$_8cSnowBox);
 
 INCLUDE_ASM("visualfx/snowfall", update__8cSnowBoxRC31tWorldPainterSnowfallParameters);
 
@@ -24,6 +25,20 @@ INCLUDE_ASM("visualfx/snowfall", render__8cSnowBoxR8t4Matrixfff);
 INCLUDE_ASM("visualfx/snowfall", __9cSnowFalli);
 
 INCLUDE_ASM("visualfx/snowfall", _$_9cSnowFall);
+#ifdef SKIP_ASM
+cSnowFall::~cSnowFall()
+{
+    cMemMan::validate();
+    for (int i = 0; i < 12; i++)
+    {
+        if (mSnowBoxes[i])
+        {
+            delete mSnowBoxes[i];
+        }
+    }
+    cMemMan::validate();
+}
+#endif
 
 INCLUDE_ASM("visualfx/snowfall", update__9cSnowFall);
 
