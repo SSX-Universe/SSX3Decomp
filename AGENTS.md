@@ -29,6 +29,7 @@ If you were given a worktree and told to take tasks from the task server, follow
 | `docs/notes/` | Notes on what functions, globals and objects do. These are leads, not truth. |
 | [SSX-Library](https://github.com/GlitcherOG/SSX-Library) | External C# library that reads and writes the SSX games' file formats. Use it to name file-related code: loaders, parsers, chunk and record structs and their fields. Check field order and sizes against the PS2 asm. |
 | `disc/` | The retail NTSC-U disc files (`disc/SLUS_207.72` is the build target). Git-ignored. |
+| `disc_pal_v100/`, `disc_pal_v200/` | The PAL executables (`SLES_516.97`, v1.00 SHA-1 `5cdfcd1c0265f438b8f89f7551fdfa718ea84525`, v2.00 SHA-1 `fa2abfc5acbf3a10094901f0908b5e64e2960485`) and their `SYSTEM.CNF`, for the PAL builds on the roadmap. Git-ignored. |
 | `disc_psp/` | SSX On Tour (PSP). Its debug build (`USRDIR/old/ssxd_dvd.*`) has a full symbol map and DWARF types. Git-ignored. |
 | `disc_july17/`, `disc_september112003/`, `disc_koreademo/`, `disc_SSX3PS2Demo/` | PS2 prototype builds with asserts left in. Git-ignored. |
 
