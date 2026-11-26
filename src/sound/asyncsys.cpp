@@ -1,6 +1,7 @@
 #include "common.h"
 #include "sound/asyncsys.h"
 #include "bx/memman.h"
+#include "realtimer.h"
 
 INCLUDE_ASM("sound/asyncsys", __9cAsyncSys);
 
@@ -18,6 +19,21 @@ void cAsyncSys::ASYNCSYS_Init(unsigned int bufferSize, int memFlags)
 #endif
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_DeInit__9cAsyncSys);
+#ifdef SKIP_ASM
+void cAsyncSys::ASYNCSYS_DeInit()
+{
+    ASYNCSYS_CancelAll();
+    while (mBusy) {
+        TIMER_waitticks(2);
+        ASYNCSYS_CancelAll();
+    }
+    if (mpBuffer) {
+        delete[] mpBuffer;
+        mpBuffer = 0;
+        mBufferSize = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_StartLoad__9cAsyncSys);
 

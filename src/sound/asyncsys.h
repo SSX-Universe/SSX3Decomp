@@ -7,8 +7,13 @@
 class cAsyncSys {
 public:
     void ASYNCSYS_Init(unsigned int bufferSize, int memFlags);
+    void ASYNCSYS_DeInit();
+    void ASYNCSYS_CancelAll() { DoCancel(true); }
+    void DoCancel(bool bAll);
 
-    /* 0x000 */ char Unknown000[0x1CC];
+    /* 0x000 */ int mHandle;
+    /* 0x004 */ int mBusy;
+    /* 0x008 */ char Unknown008[0x1C4];
     /* 0x1CC */ char* mpBuffer;
     /* 0x1D0 */ int mBufferSize;
     /* 0x1D4 */ char Unknown1D4[0x4];
