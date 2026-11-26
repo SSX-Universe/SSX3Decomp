@@ -37,6 +37,7 @@ public:
     /* 0x00C */ tResourceID InstIds[64];
 };
 class cWScriptMission;
+struct tTrickNameDef;
 
 // Singly linked list of script processes, chained through cWScriptProcess::Next. Size 0x4.
 class cProcessList {
@@ -92,6 +93,8 @@ struct tInstanceRecord;
 
 class cWScriptMan {
 public:
+    void eventTrick(const tTrickNameDef* trick);
+
     static cWScriptMan* TheWScriptMan;
 
     bool hasOnExpireScript(tInstanceRecord* instance) const;
