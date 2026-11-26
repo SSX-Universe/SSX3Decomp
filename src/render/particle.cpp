@@ -102,7 +102,7 @@ void cStaticEmitter::writeToReplayFrame(cBxReplayFrame* frame)
     data.Duration = Duration;
     data.EndTime = Emitter.EndTime;
     data.Initialized = m_initialized;
-    frame->write((const char*)&data, sizeof(data));
+    frame->write(reinterpret_cast<const char*>(&data), sizeof(data));
 }
 #endif
 
@@ -111,7 +111,7 @@ INCLUDE_ASM("render/particle", readFromReplayFrame__14cStaticEmitterP14cBxReplay
 void cStaticEmitter::readFromReplayFrame(cBxReplayFrame* frame)
 {
     tStaticEmitterReplayData data;
-    frame->read((char*)&data, sizeof(data));
+    frame->read(reinterpret_cast<char*>(&data), sizeof(data));
     Duration = data.Duration;
     Emitter.EndTime = data.EndTime;
     Emitter.calcBoundBox(BoundBox);
@@ -171,7 +171,7 @@ void cBaseClass_DynamicEmitter::writeToReplayFrame(cBxReplayFrame* frame)
     data.Initialized = m_initialized;
     data.Enabled = m_enabled;
     data.SubEmitterId = m_subEmitterId;
-    frame->write((const char*)&data, sizeof(data));
+    frame->write(reinterpret_cast<const char*>(&data), sizeof(data));
 }
 #endif
 
@@ -180,7 +180,7 @@ INCLUDE_ASM("render/particle", readFromReplayFrame__25cBaseClass_DynamicEmitterP
 void cBaseClass_DynamicEmitter::readFromReplayFrame(cBxReplayFrame* frame)
 {
     tDynamicEmitterReplayData data;
-    frame->read((char*)&data, sizeof(data));
+    frame->read(reinterpret_cast<char*>(&data), sizeof(data));
     Duration = data.Duration;
     m_emitter.EndTime = data.EndTime;
     m_initialized = data.Initialized;

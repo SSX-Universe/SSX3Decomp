@@ -23,7 +23,7 @@ INCLUDE_ASM("object/railmodifier", writeToReplayFrame__13cRailModifierP14cBxRepl
 void cRailModifier::writeToReplayFrame(cBxReplayFrame* data)
 {
     const cRailModifierState* state = this;
-    data->write((const char*)state, sizeof(cRailModifierState));
+    data->write(reinterpret_cast<const char*>(state), sizeof(cRailModifierState));
     data->writeReplayInstance(Instance);
 }
 #endif

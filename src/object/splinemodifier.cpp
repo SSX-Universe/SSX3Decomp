@@ -29,7 +29,7 @@ INCLUDE_ASM("object/splinemodifier", writeToReplayFrame__15cSplineModifierP14cBx
 #ifdef SKIP_ASM
 void cSplineModifier::writeToReplayFrame(cBxReplayFrame* data)
 {
-    data->write((const char*)&State, sizeof(State));
+    data->write(reinterpret_cast<const char*>(&State), sizeof(State));
     Spline.writeToReplayFrame(data);
 }
 #endif
