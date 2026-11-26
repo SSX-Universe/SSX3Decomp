@@ -6,7 +6,11 @@
 class cRider;
 class cBxReplayFrame;
 struct tTrickNameDef;
-struct tHoldBonusDB;
+// A held-trick bonus level: the time or distance that earns it, and its points.
+struct tHoldBonusDB {
+    /* 0x0 */ float minTarget;
+    /* 0x4 */ float points;
+};
 
 #include "realmem.h"
 

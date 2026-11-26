@@ -515,6 +515,26 @@ void cRiderMetrix::addGrab(eTrickNameGrab grab)
 INCLUDE_ASM("ai/ridermetrix", addToHistory__12cRiderMetrixPC13tTrickNameDef);
 
 INCLUDE_ASM("ai/ridermetrix", updateBonusLevelAndCalcPoints__12cRiderMetrixRifPC12tHoldBonusDB8eHUDFXID);
+#ifdef SKIP_ASM
+// Awards the next bonus level once value reaches its target; a negative target ends the table.
+int cRiderMetrix::updateBonusLevelAndCalcPoints(int& level, float value, const tHoldBonusDB* bonuses, eHUDFXID id)
+{
+    float target = bonuses[level].minTarget;
+    if (target < 0.0f || !(target <= value))
+    {
+        return 0;
+    }
+    int points = static_cast<int>(bonuses[level].points * mPointsMultiplier + 0.5f);
+    level++;
+    removeHUDfx(kHFX_EarnAirTimePoints);
+    removeHUDfx(kHFX_EarnLongRailPoints);
+    removeHUDfx(kHFX_EarnLongPressPoints);
+    removeHUDfx(kHFX_EarnLongHandplantPoints);
+    removeHUDfx(kHFX_EarnLongGrabPoints);
+    addHUDfx(id, points, 1.5f, static_cast<int>(target));
+    return points;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", calcTrickLevel__C12cRiderMetrixi);
 #ifdef SKIP_ASM
