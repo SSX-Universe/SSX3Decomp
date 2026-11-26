@@ -21,6 +21,7 @@ enum eMapSelectableEvent {
 // decompiled code are declared. PS2 bools are 4 bytes.
 class cUIInput;
 class cUIMenu;
+class cUIText;
 
 class cUITemplate_MAP {
 public:
@@ -32,6 +33,7 @@ public:
     void setupLocationInfo();
     void setShowInfo(bool show);
     void setupEventUnlock();
+    void setWidgetUnHiliteColor(cUIText* text, bool hilite);
     static bool isSelectPeakEvent()
     {
         return mSelectedEvent == kMAPEVENT_RACE || mSelectedEvent == kMAPEVENT_FREESTYLE;
