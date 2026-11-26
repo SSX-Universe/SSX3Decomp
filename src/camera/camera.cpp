@@ -24,7 +24,7 @@ cSimpleCamera::cSimpleCamera()
         orientation.z = 0.0f;
         setOrientation(orientation);
     }
-    Direction = t4Vector::Origin;
+    Direction = t4Vector::XAxis;
 }
 #endif
 

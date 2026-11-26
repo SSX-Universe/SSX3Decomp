@@ -35,6 +35,7 @@ struct __attribute__((aligned(16))) t4Vector {
 
     static const t4Vector Origin; // (0, 0, 0, 1); t4vect::Origin in the PSP build
     static const t4Vector Zero;   // (0, 0, 0, 0)
+    static const t4Vector XAxis;  // (1, 0, 0, 0)
     static const t4Vector ZAxis;  // (0, 0, 1, 0)
 };
 

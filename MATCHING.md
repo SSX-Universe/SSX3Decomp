@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,702 | 11.28% |
-| Partial | 54 | 0.36% |
+| Matching | 1,703 | 11.28% |
+| Partial | 53 | 0.35% |
 | Not started | 13,336 | 88.36% |
 | **Total** | **15,092** | |
 
-Code matched: 109,840 of 3,321,740 bytes (3.31%).
+Code matched: 109,944 of 3,321,740 bytes (3.31%).
 
 ## Per-file summary
 
@@ -74,7 +74,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `be/beintscore` | 7 | 0 | 14 | 21 |
 | `bx/bxstring` | 7 | 0 | 41 | 48 |
-| `camera/camera` | 6 | 1 | 16 | 23 |
+| `camera/camera` | 7 | 0 | 16 | 23 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
 | `network/gamecomm` | 7 | 0 | 30 | 37 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
@@ -5094,8 +5094,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cAirPredictor::reset` | Matching | 100.00% | 104 |
 | `cAirPredictor::initLaunch(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 48 |
-| `cAirPredictor::reset` | Matching | 99.23% | 104 |
 | `cAirPredictor::startLaunchIntoAir(t4Vector const &, t4Vector const &, float)` | Matching | 95.83% | 96 |
 | `cAirPredictor::cAirPredictor(void)` | Matching | 92.86% | 56 |
 | `cAirPredictor::~cAirPredictor(void)` | Matching | 90.00% | 40 |
@@ -5684,15 +5684,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/camera`
 
-6 matching, 1 partial, 16 not started (23 total)
+7 matching, 0 partial, 16 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCamera::update` | Matching | 100.00% | 64 |
 | `cCamera::switchChaseControllerTargetRider(cRider *)` | Matching | 100.00% | 56 |
 | `cCamera::resetChaseControllerSwitches` | Matching | 99.95% | 88 |
+| `cSimpleCamera::cSimpleCamera(void)` | Matching | 95.77% | 104 |
 | `cCamera::setCurrentController(eCamControllerType)` | Matching | 95.45% | 88 |
-| `cSimpleCamera::cSimpleCamera(void)` | Partial | 95.38% | 104 |
 | `cCamera::snapResultAlgorithm` | Matching | 87.50% | 32 |
 | `cCamera::invalidateSafePosition` | Matching | 87.38% | 32 |
 
