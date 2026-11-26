@@ -322,6 +322,14 @@ bool cBENewPlayerInterface::isMissionMan(int rider)
 #endif
 
 INCLUDE_ASM("be/beintplayer", setToMissionMan__21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+// The mission character takes player 0's character.
+void cBENewPlayerInterface::setToMissionMan(int rider)
+{
+    cBELibrary::playerDB[getPlayerID(rider)].cCharacterID = cBELibrary::playerDB[0].cCharacterID;
+    cBELibrary::playerDB[getPlayerID(rider)].iIsMissionMan = true;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", resetFromMissionMan__21cBENewPlayerInterfacei);
 
