@@ -145,6 +145,22 @@ void cRiderAnim::triggerAnimSound(unsigned short tag)
 #endif
 
 INCLUDE_ASM("ai/rideranim", mapAIDToGAD__C10cRiderAnim9tAIAnimID);
+#ifdef SKIP_ASM
+// Which animation data plays for an AI animation, for this rider's animation set.
+tGameAnimDataID cRiderAnim::mapAIDToGAD(tAIAnimID anim) const
+{
+    unsigned int filter = 0;
+    if (FERider)
+    {
+        filter = FERider->getAnimFilter();
+    }
+    else if (Rider)
+    {
+        filter = Rider->getAnimFilter();
+    }
+    return AIAnimEventMap->mapAIDToGAD(anim, filter);
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", linkToRider__10cRiderAnimP6cRider);
 #ifdef SKIP_ASM

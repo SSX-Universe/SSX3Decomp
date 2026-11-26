@@ -13,7 +13,7 @@ tAIAnimPlayAttr* cAIAnimEventMap::getAnimPlayAttr(tAIAnimID anim)
 
 INCLUDE_ASM("animation/rideranimbase", initMaps__15cAIAnimEventMap);
 
-INCLUDE_ASM("animation/rideranimbase", func_00311710);
+INCLUDE_ASM("animation/rideranimbase", mapAIDToGAD__C15cAIAnimEventMap9tAIAnimIDUi);
 
 INCLUDE_ASM("animation/rideranimbase", func_00311860);
 

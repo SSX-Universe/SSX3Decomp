@@ -16,8 +16,16 @@ enum tGameAnimDataID {
     kGAD_A_CYC_1 = 137,
     kGAD_A_CYC_2 = 138,
 };
-class cFERider;
 class cRider;
+
+// A front-end rider. Only what decompiled code uses is declared.
+class cFERider {
+public:
+    unsigned int getAnimFilter() const { return mAnimFilter; }
+
+    /* 0x000 */ char Unknown000[0xCD8];
+    /* 0xCD8 */ unsigned int mAnimFilter;
+};
 
 // From the PSP debug build.
 enum tAIAnimSequencerID {
@@ -55,6 +63,7 @@ public:
     static tAIAnimPlayAttr* getAnimPlayAttr(tAIAnimID anim);
     static tAIAnimCategoryID getCategory(tAIAnimID anim) { return getAnimPlayAttr(anim)->AnimCategory; }
     void initMaps();
+    tGameAnimDataID mapAIDToGAD(tAIAnimID anim, unsigned int filter) const;
 
     static tAIAnimPlayAttr AnimPlayAttr[];
 
@@ -92,6 +101,7 @@ public:
 class cRiderAnim : public cRiderAnimBase {
 public:
     void linkToRider(cRider* rider);
+    tGameAnimDataID mapAIDToGAD(tAIAnimID anim) const;
     void triggerAnimSound(unsigned short tag);
     void onExpireINTO_FL_STAND(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireINTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence);
