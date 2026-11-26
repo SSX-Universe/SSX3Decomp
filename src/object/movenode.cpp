@@ -249,6 +249,17 @@ INCLUDE_ASM("object/movenode", cMoveNode_addDynamicParticle);
 INCLUDE_ASM("object/movenode", addRoller__9cMoveNodeRC14tAddRollerDataPC14tIntersectInfoPC12tCollideInfo);
 
 INCLUDE_ASM("object/movenode", addRail__9cMoveNodeRC12tAddRailData);
+#ifdef SKIP_ASM
+// A rail already attached from the same spline isn't added again.
+void cMoveNode::addRail(const tAddRailData& data)
+{
+    if (ModifierBlock && ModifierBlock->findRail(data.SplineId))
+    {
+        return;
+    }
+    addRailModifier(new ("RailModifier", 0x20000000, 0) cRailModifier(data, Instance));
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addHalo__9cMoveNodeRC12tAddHaloData);
 #ifdef SKIP_ASM
