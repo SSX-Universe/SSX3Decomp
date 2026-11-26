@@ -663,6 +663,12 @@ INCLUDE_ASM("scripter/ssxscriptengine", GetNISListScriptIndex__16cSSXScriptEngin
 INCLUDE_ASM("scripter/ssxscriptengine", GetNISListState__16cSSXScriptEngine8eNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetNISListPlayState__16cSSXScriptEngine8eNISList);
+#ifdef SKIP_ASM
+int cSSXScriptEngine::GetNISListPlayState(eNISList list)
+{
+    return mpNISLists[list].GetPlayState();
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetNISListLength__16cSSXScriptEngine8eNISList);
 
