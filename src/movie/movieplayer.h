@@ -21,7 +21,7 @@ struct tRealMemFuncs {
     /* 0x8 */ int Unknown8; // set to 0x400
 };
 
-extern tRealMemFuncs gRealMemFuncs;
+extern tRealMemFuncs D_00509430; // the movie player's memory callbacks (name unknown; size 0xC)
 
 // Plays an FMV. Only the members used by decompiled code are declared.
 class cMoviePlayer {

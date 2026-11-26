@@ -44,6 +44,13 @@ def main():
     if not args or len(args) % 2:
         sys.exit(__doc__)
     pairs = [(int(args[i], 16), args[i + 1]) for i in range(0, len(args), 2)]
+    for _addr, name in pairs:
+        # _<len><Class> with nothing after it is a static member whose $member part a shell ate
+        # ("_10cFEMemCard$mInstance" unquoted -> "_10cFEMemCard"): single-quote such names.
+        m = re.match(r"_(\d+)([A-Za-z_]\w*)$", name)
+        if data and m and int(m.group(1)) == len(m.group(2)):
+            sys.exit(f"{name} looks like a static member name without its $member part (the shell expanded "
+                     f"$...?). Quote it: '{name}$member'")
 
     text = open(SYMS, encoding="utf-8").read()
     nl = "\r\n" if "\r\n" in text else "\n"
