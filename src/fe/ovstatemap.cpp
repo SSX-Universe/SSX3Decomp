@@ -112,6 +112,14 @@ INCLUDE_ASM("fe/ovstatemap", setupScreenExit__12cOVState_MAP);
 INCLUDE_ASM("fe/ovstatemap", onWidgetEvent__12cOVState_MAPP8cUIThingUi);
 
 INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__12cOVState_MAPP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// Every menu event but 8 and 9 gets cUIState::onWidgetMenu's result. The PSP build calls it; retail has it
+// inlined (it only returns 0x101).
+int cOVState_MAP::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+{
+    return (event == 8 || event == 9) ? 0 : 0x101;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setupMapPic__12cOVState_MAP);
 
