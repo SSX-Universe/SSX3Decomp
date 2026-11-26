@@ -44,6 +44,7 @@ public:
     void writeInputStart();
     void writeSetup(char* src, int size);
     void writeHeader();
+    void writeFramesStart();
     void setupReplayCameras();
     void setupGameCamerasOnExitInstantReplay();
     void setCurrentReplayCamera();
@@ -118,7 +119,10 @@ public:
     /* 0x64C */ char Unknown64C[0x8]; // WriteSize, WriteData
     /* 0x654 */ int WriteIndex;
     /* 0x658 */ int WriteIndexMax;
-    /* 0x65C */ char Unknown65C[0x10]; // WriteFrame, WriteBlockData, WriteBlockDataSize, WriteFrameCount
+    /* 0x65C */ cReplayFrame* WriteFrame;
+    /* 0x660 */ char* WriteBlockData;
+    /* 0x664 */ int WriteBlockDataSize;
+    /* 0x668 */ int WriteFrameCount;
     /* 0x66C */ void* WriteCmdFrame; // tControlCmd* in the PSP build
     /* 0x670 */ int WriteCmdFrameSize;
     /* 0x674 */ void* WriteCacheSave; // tReplayCacheSave* in the PSP build
