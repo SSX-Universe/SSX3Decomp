@@ -7,6 +7,9 @@
 extern "C" {
 #endif
 
+// Parses a signed decimal field value; returns defval only when data is null.
+int TagFieldGetNumber(const char* data, int defval);
+
 // Parses the flag letters of a tag field value into a bit set; returns defval when the field is missing.
 int TagFieldGetFlags(const char* data, int defval);
 

@@ -96,7 +96,27 @@ INCLUDE_ASM("dirtysock/tags", func_003ECBD8);
 
 INCLUDE_ASM("dirtysock/tags", func_003ECE38);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldGetNumber);
+INCLUDE_ASM("dirtysock/tags", TagFieldGetNumber);
+#ifdef SKIP_ASM
+int TagFieldGetNumber(const char* data, int defval)
+{
+    if (!data) {
+        return defval;
+    }
+    int sign = 1;
+    if (*data == '+') {
+        data++;
+    } else if (*data == '-') {
+        data++;
+        sign = -1;
+    }
+    int value = 0;
+    while (*data >= '0' && *data <= '9') {
+        value = value * 10 + (*data++ & 15);
+    }
+    return sign * value;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetFlags);
 #ifdef SKIP_ASM
