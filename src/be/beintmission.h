@@ -22,6 +22,7 @@ public:
     int getNumberSessionsOnTrack(eBELocationID location) const;
     bool isSessionPoint(int index, eBELocationID location) const;
     int getMissionIdx(unsigned int missionID) const;
+    unsigned int getNextMissionID(unsigned int missionID) const;
     int getLocationID(unsigned int missionID) const;
     int getDiffLevel(unsigned int missionID) const;
     int getNumberMissionsOnTrack(eBELocationID location) const;

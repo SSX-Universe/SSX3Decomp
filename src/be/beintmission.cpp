@@ -129,6 +129,13 @@ int cBEMissionInterface::getDiffLevel(unsigned int missionID) const
 #endif
 
 INCLUDE_ASM("be/beintmission", getNextMissionID__C19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+unsigned int cBEMissionInterface::getNextMissionID(unsigned int missionID) const
+{
+    int idx = getMissionIdx(missionID);
+    return cBELibrary::missionInfo[idx].uiNextMissionID;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", setIsLocked__19cBEMissionInterfaceUib);
 
