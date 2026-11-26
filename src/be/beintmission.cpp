@@ -327,6 +327,17 @@ tBEPictureDB cBEMissionInterface::getPictureDBRecord(eBELocationID location) con
 #endif
 
 INCLUDE_ASM("be/beintmission", getPictureFileName__C19cBEMissionInterface13eBELocationID);
+#ifdef SKIP_ASM
+const char* cBEMissionInterface::getPictureFileName(eBELocationID location) const
+{
+    for (int i = 0; i < 22; i++) {
+        if (cBELibrary::pictureDB[i].iLocationID == location) {
+            return cBELibrary::pictureDB[i].strFileName;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", func_001547A0);
 
