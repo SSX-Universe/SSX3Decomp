@@ -14,10 +14,14 @@ public:
 // Runs the current game mode. Only the members used by decompiled code are declared.
 class cGameModeMan {
 public:
+    ~cGameModeMan() {}
     static cGameModeMan* getGM();
+    // Deletes the mode handlers and the manager.
+    static void purgeGM();
     void restartHeat();
     void restorePreviousHeat();
 
+    static cGameModeMan* instance;
     static cGameModeHandler* aHandler[10];
     static bool bGiveUp[6]; // 4 in the PSP build
 

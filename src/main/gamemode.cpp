@@ -22,6 +22,16 @@ unsigned int GMrand()
 INCLUDE_ASM("main/gamemode", getGM__12cGameModeMan);
 
 INCLUDE_ASM("main/gamemode", purgeGM__12cGameModeMan);
+#ifdef SKIP_ASM
+void cGameModeMan::purgeGM()
+{
+    for (int i = 0; i < 10; i++) {
+        delete aHandler[i];
+    }
+    delete instance;
+    instance = 0;
+}
+#endif
 
 INCLUDE_RODATA("main/gamemode", D_0047C0A8);
 
