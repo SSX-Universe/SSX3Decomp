@@ -27,6 +27,7 @@ public:
     cFont* getFont(unsigned char index) { return mFontEntry[index].getFont(); }
     void addFontEntry(int index, char* pFileName, unsigned int hashName);
     cFont* getFontByHashName(unsigned int hashName);
+    void purgeFonts();
 
     /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ cUIFontEntry mFontEntry[4];

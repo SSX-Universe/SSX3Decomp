@@ -1,4 +1,5 @@
 #include "common.h"
+#include "render/font.h"
 #include "ui/uiengine.h"
 #include "ui/uitext.h"
 
@@ -76,6 +77,17 @@ cFont* cUIFontInterface::getFontByHashName(unsigned int hashName)
 #endif
 
 INCLUDE_ASM("ui/uiengine", purgeFonts__16cUIFontInterface);
+#ifdef SKIP_ASM
+void cUIFontInterface::purgeFonts()
+{
+    for (int i = 0; i < mFontCount; i++) {
+        delete mFontEntry[i].getFont();
+        mFontEntry[i].setFileName(0);
+        mFontEntry[i].setHashName(0);
+    }
+    mFontCount = 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uiengine", addFontEntry__16cUIFontInterfaceiPcUi);
 #ifdef SKIP_ASM

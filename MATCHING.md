@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,305 | 15.27% |
+| Matching | 2,306 | 15.28% |
 | Partial | 47 | 0.31% |
-| Not started | 12,740 | 84.42% |
+| Not started | 12,739 | 84.41% |
 | **Total** | **15,092** | |
 
-Code matched: 158,416 of 3,321,884 bytes (4.77%).
+Code matched: 158,536 of 3,321,884 bytes (4.77%).
 
 ## Per-file summary
 
@@ -113,6 +113,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/debugfe` | 6 | 0 | 47 | 53 |
 | `movie/movieplayer` | 6 | 0 | 8 | 14 |
 | `object/flagnode` | 6 | 0 | 21 | 27 |
+| `ui/uiengine` | 6 | 0 | 11 | 17 |
 | `ui/uistatestack` | 5 | 1 | 9 | 15 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `world/streamman` | 6 | 0 | 5 | 11 |
@@ -129,7 +130,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/keyframeanim` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `scripter/scriptobjcam` | 5 | 0 | 5 | 10 |
-| `ui/uiengine` | 5 | 0 | 12 | 17 |
 | `ui/uigroup` | 5 | 0 | 2 | 7 |
 | `visualfx/avalanche` | 5 | 0 | 35 | 40 |
 | `worldpainter/worldpainterquery` | 5 | 0 | 106 | 111 |
@@ -8179,7 +8179,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uiengine`
 
-5 matching, 0 partial, 12 not started (17 total)
+6 matching, 0 partial, 11 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8188,6 +8188,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITextureBank::getElementByHashname(unsigned int)` | Matching | 100.00% | 56 |
 | `cUIFontInterface::getFontByHashName(unsigned int)` | Matching | 100.00% | 72 |
 | `cUIFontInterface::addFontEntry(int, char *, unsigned int)` | Matching | 100.00% | 56 |
+| `cUIFontInterface::purgeFonts` | Matching | 96.67% | 120 |
 
 ### `ui/uigroup`
 
