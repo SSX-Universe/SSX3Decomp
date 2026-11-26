@@ -4686,6 +4686,7 @@ unresolve__16cPspChunkResolve17eBxStreamDataTypeG11tResourceIDPc = 0x003AB498; /
 
 // PSP-matched symbols (symbols_variables)
 _10cBELibrary$locationDB = 0x0043D950;
+_10cBELibrary$gamePathDB = 0x0043E700;
 _10cBELibrary$pictureDB = 0x00440770;
 _10cBELibrary$characterDB = 0x00530970;
 _11cSectionMan$mStreamBandWidthRates = 0x00442150;
