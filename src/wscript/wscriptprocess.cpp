@@ -14,6 +14,14 @@ INCLUDE_ASM("wscript/wscriptprocess", getRunningTaskId__C15cWScriptProcess);
 INCLUDE_ASM("wscript/wscriptprocess", dispatchTaskEvent__15cWScriptProcessRC13tWScriptEvent);
 
 INCLUDE_ASM("wscript/wscriptprocess", eventOnCollide__15cWScriptProcess);
+#ifdef SKIP_ASM
+void cWScriptProcess::eventOnCollide()
+{
+    if (EventScriptCode[0]) {
+        Manager->runScriptCode(this, EventScriptCode[0]);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", eventOnJump__15cWScriptProcess);
 

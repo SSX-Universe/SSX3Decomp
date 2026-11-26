@@ -3171,6 +3171,7 @@ gotoTask__11cWScriptManUi = 0x0030A6D8; //type:func
 advanceToTask__11cWScriptManUi = 0x0030A700; //type:func
 doProcessCmd__11cWScriptManUii = 0x0030A728; //type:func
 doMissionCmd__11cWScriptManUiii = 0x0030A868; //type:func
+runScriptCode__11cWScriptManP15cWScriptProcessPCc = 0x0030AC98; //type:func
 getCurrentMission__11cWScriptMan = 0x0030AEB8; //type:func
 getCurrentTrick__C11cWScriptManii = 0x0030AF08; //type:func
 __12cProcessList = 0x0030B058; //type:func
