@@ -174,6 +174,14 @@ void cAI::cleanupActors()
 #endif
 
 INCLUDE_ASM("ai/ai", cleanupAfterRace__3cAI);
+#ifdef SKIP_ASM
+void cAI::cleanupAfterRace()
+{
+    purgeComputerRiders();
+    RefreshGroupAI();
+    IsAIReadyToRace = false;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_0012B060);
 
