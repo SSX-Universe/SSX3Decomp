@@ -90,6 +90,7 @@ struct tInstanceRecord;
 class cWScriptMan {
 public:
     void updateMissionPoints(int points, int goal);
+    int getBeing() const { return Being; }
     void purgeGlobalTables();
     void unloadSection(unsigned int sectionId);
     void activeSection(unsigned int sectionId);

@@ -46,6 +46,7 @@ public:
     void updateOverlapList();
     void addFocusBox();
     void addRiderMetrix();
+    void flagEventMissionStart();
     void updateActiveLights();
 
     /* 0x000 */ char Unknown000[0xF0];

@@ -87,6 +87,7 @@ checkForBlock__9cComputer = 0x0010DA10; //type:func
 checkForPunching__9cComputerRb = 0x0010DBF0; //type:func
 getRival__9cComputer = 0x0010DEB0; //type:func
 setupWarp__9cComputer = 0x0010DEF0; //type:func
+flagEventMissionStart__6cRider = 0x0010F2B8; //type:func
 RefreshGroupAI__3cAI = 0x0010F3B8; //type:func
 __13cRiderHandler = 0x0010FCD8; //type:func
 _setMotionState__13cRiderHandler12eMotionState = 0x001112B8; //type:func
