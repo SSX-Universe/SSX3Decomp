@@ -13,13 +13,24 @@ struct tAvalancheNode {
     /* 0x0F4 */ tAvalancheNode* m_next;
 };
 
+// A node hitting the ground (names from the PSP build). Size 0x4.
+struct tAvalancheGroundCollision {
+    /* 0x0 */ unsigned short m_time;
+    /* 0x2 */ unsigned short m_nodeId;
+};
+
 // One avalanche: a list of nodes. Only what decompiled code uses is declared.
 struct tAvalanche {
     void calculate();
+    void addGroundCollision(int time, tAvalancheNode* node);
 
     /* 0x0 */ int m_id;
     /* 0x4 */ tAvalancheNode* m_nodeList;
     /* 0x8 */ tAvalanche* m_next;
+    /* 0x00C */ unsigned short m_numCollisions;
+    /* 0x00E */ unsigned short m_numGroundCollisions;
+    /* 0x010 */ char Unknown010[0x100]; // m_collisions[32]
+    /* 0x110 */ tAvalancheGroundCollision m_groundCollisions[64];
 };
 
 // The avalanche effect. Size 0x4, vtable pointer at 0x0 (retail vtable 0x488648; the PSP build derives it from

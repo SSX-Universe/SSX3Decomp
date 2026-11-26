@@ -92,6 +92,23 @@ void cAvalanche::calculate()
 #endif
 
 INCLUDE_ASM("visualfx/avalanche", addGroundCollision__10tAvalancheiP14tAvalancheNode);
+#ifdef SKIP_ASM
+void tAvalanche::addGroundCollision(int time, tAvalancheNode* node)
+{
+    if (m_numGroundCollisions < 64) {
+        int nodeId = 0;
+        for (tAvalancheNode* current = m_nodeList; current != 0; current = current->m_next) {
+            if (current == node) {
+                break;
+            }
+            nodeId++;
+        }
+        m_groundCollisions[m_numGroundCollisions].m_time = time;
+        m_groundCollisions[m_numGroundCollisions].m_nodeId = nodeId;
+        m_numGroundCollisions++;
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", cAvalanche_triggerAvalanche);
 
