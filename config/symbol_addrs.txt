@@ -2842,6 +2842,7 @@ addCache__7cReplay = 0x00270070; //type:func
 __14cRiderAnimBase = 0x003118D0; //type:func
 ASYNCFILE_release = 0x003DF9D8; //type:func
 cBEPreRaceState_getState = 0x00156570; //type:func
+copy__13cBEProfileLibPC13cBEProfileLib = 0x00156858; //type:func
 cBERaceState_getState = 0x00153088; //type:func
 cBEPostRaceState_getState = 0x00156338; //type:func
 cBE_setState = 0x0014DE68; //type:func
