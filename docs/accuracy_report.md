@@ -10,10 +10,10 @@ it is also the original source, so this report measures those as well.
 | | This repo | DevvyDont |
 |---|---|---|
 | Functions matching | 2,325 of 15,105 (15.4%) | 15,024 of 15,107 (99.5%) |
-| Functions with a real name (mangled C++ or a library/C name) | 4,245 (28.1%) | 3,806 (25.2%) |
-| ...of which a full GCC 2.95 mangled C++ name | 3,831 | 1,441 |
+| Functions with a real name (mangled C++ or a library/C name) | 4,236 (28.0%) | 3,806 (25.2%) |
+| ...of which a full GCC 2.95 mangled C++ name | 3,822 | 1,441 |
 | Invented `Class_method` names (no signature) | 165 | 8,021 |
-| Placeholder function names (`func_`, `lbl_`) or none | 10,695 | 3,280 |
+| Placeholder function names (`func_`, `lbl_`) or none | 10,704 | 3,280 |
 | Data symbols with a real name | 338 | 5,786 |
 | C/C++ translation units | 662 | 250 |
 | ...with a placeholder name (`_Unknown/`, `func_`, "needs to be sorted") | 341 | 0 |
@@ -29,10 +29,10 @@ all are counted as placeholders.
 
 | Function names | This repo | DevvyDont |
 |---|---|---|
-| Mangled C++ | 3,831 | 1,441 |
+| Mangled C++ | 3,822 | 1,441 |
 | C / library | 414 | 2,365 |
 | `Class_method` (invented) | 165 | 8,021 |
-| Placeholder | 414 | 1,635 |
+| Placeholder | 423 | 1,635 |
 | Not in the symbol file | 10,281 | 1,645 |
 
 ## File splits
@@ -62,7 +62,7 @@ legitimate around real C libraries (both repos have some), so it only signals a 
 | asm statements (inline asm or symbol bindings) | 0 | 10,940 |
 | goto statements | 0 | 272 |
 | raw offset accesses (*(T*)((char*)p + 0x..)) | 0 | 563 |
-| Ghidra-style param_N / local_N / unk names | 10 | 58 |
+| Ghidra-style param_N / local_N / unk names | 0 | 58 |
 | `UnknownXX[...]` padding fields in headers | 267 | 0 |
 
 ## Where DevvyDont falls behind
@@ -79,7 +79,7 @@ original source:
 
 - **Coverage.** 2,325 matching functions against DevvyDont's 15,024; 47.1% of .text is still outside any C/C++ unit.
 - **File splits.** 341 of 662 units are placeholders (`_Unknown/`) waiting for their real file.
-- **Placeholders.** 10,695 functions still have `func_` names and 267 header fields are `UnknownXX` padding: unknown, but not invented.
+- **Placeholders.** 10,704 functions still have `func_` names and 267 header fields are `UnknownXX` padding: unknown, but not invented.
 
 ## Caveats
 
