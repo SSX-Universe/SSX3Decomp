@@ -3,10 +3,13 @@
 
 #include "common.h"
 #include "be/beintplayer.h"
+#include "be/bedbreward.h"
 
 // The reward queries and purchases. Only the members used by decompiled code are declared.
 class cBERewardInterface : public cBEInterface {
 public:
+    static cBERewardDB* getDB();
+    int getNumOwnedPosters(int profile, int character) const;
     void markRewardOwned(int index, char* pOwnedBits) const;
     int countOwnedRewards(int count, const char* pOwnedBits) const;
     int getNumOwnedCheatChars(int profile, int character) const;

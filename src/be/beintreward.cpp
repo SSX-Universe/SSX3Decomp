@@ -38,6 +38,13 @@ INCLUDE_ASM("be/beintreward", func_00157468);
 INCLUDE_ASM("be/beintreward", getNumOwnedRewards__C18cBERewardInterfaceiii);
 
 INCLUDE_ASM("be/beintreward", getNumOwnedPosters__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+int cBERewardInterface::getNumOwnedPosters(int profile, int character) const
+{
+    cBEProfileLib& record = cBELibrary::getCareer(profile, character);
+    return countOwnedRewards(getDB()->mNumPosters, record.bPosters);
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getNumOwnedTradingCards__C18cBERewardInterfaceii);
 
