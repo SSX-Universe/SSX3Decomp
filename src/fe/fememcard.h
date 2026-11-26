@@ -31,7 +31,7 @@ public:
     virtual void unknownSlot33();
     virtual void triggerArrowPulse(const char* pName, const char* pTarget);
     virtual void triggerDisplayState(int state);
-    virtual void unknownSlot36(); // getPopup
+    virtual void getPopup(unsigned short* message, bool a, bool b, int c, bool d, bool e);
     virtual void unknownSlot37();
     virtual void unknownSlot38();
     virtual void unknownSlot39();
@@ -56,7 +56,9 @@ public:
 
     /* 0x058 */ char Unknown058[0x44];
     /* 0x09C */ unsigned short mTitleString[32];
-    /* 0x0DC */ char Unknown0DC[0xC8];
+    /* 0x0DC */ char Unknown0DC[0xC0];
+    /* 0x19C */ unsigned int mPopupType; // PSP 0x110
+    /* 0x1A0 */ char Unknown1A0[0x4];
     /* 0x1A4 */ cKeyboardPopup* mpKeyboard; // PSP 0x118
     /* 0x1A8 */ bool mIsProcessing;
     /* 0x1AC */ char Unknown1AC[0x4];
@@ -74,7 +76,8 @@ public:
     /* 0x1EC */ bool mIsRetryPressed;
     /* 0x1F0 */ bool mIsOverwriteOK;
     /* 0x1F4 */ bool mIsLoadPressed;
-    /* 0x1F8 */ char Unknown1F8[0x1C];
+    /* 0x1F8 */ char Unknown1F8[0x18];
+    /* 0x210 */ bool mIsStatusPopupOn; // PSP 0x14E
     /* 0x214 */ int mScreenStatus;
     /* 0x218 */ char Unknown218[0x10];
     /* 0x228 */ int mBufferState; // eBufferState: 1 = a buffer is allocated
