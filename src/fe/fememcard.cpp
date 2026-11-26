@@ -2,6 +2,8 @@
 #include "main/ssxapp.h"
 #include "main/memcard.h"
 #include "fe/fememcard.h"
+#include "bx/hashname.h"
+#include "ui/uiscreen.h"
 
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei12tOVStateEnum);
 
@@ -279,6 +281,17 @@ int cFEMemCard::checkNextAvailableDevice(cMCOverlayManager* manager, int device,
 #endif
 
 INCLUDE_ASM("fe/fememcard", onGainFocus__10cFEMemCardP8cUIState);
+#ifdef SKIP_ASM
+// Hides the message text box.
+void cFEMemCard::onGainFocus(cUIState* pPrevState)
+{
+    cUIState::onGainFocus(pPrevState);
+    cUIThing* textBox = mpScreen->getObjectByHashName(GetHashValue32("text box message"));
+    if (textBox != 0) {
+        textBox->setVisible(false);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", func_001D9878__Fv);
 #ifdef SKIP_ASM
