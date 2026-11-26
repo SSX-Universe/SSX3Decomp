@@ -241,6 +241,15 @@ INCLUDE_ASM("replay/replay", beginMarkHighlight__7cReplayiPC11tRiderStats);
 INCLUDE_ASM("replay/replay", countHighlights__C7cReplayib);
 
 INCLUDE_ASM("replay/replay", maxHighlights__C7cReplayb);
+#ifdef SKIP_ASM
+int cReplay::maxHighlights(bool allPlayers) const
+{
+    if (allPlayers) {
+        return MaxPlayerHighlights;
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", compareHighlights__C7cReplayiP12cReplayFrameb);
 
