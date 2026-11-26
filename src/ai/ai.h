@@ -20,6 +20,13 @@ enum tAIState {
     AIS_Null = 0,
 };
 
+// How riders are ranked during a race (PSP values).
+enum tRaceRankType {
+    AI_RR_None = 0,
+    AI_RR_DistToFinish = 1,
+    AI_RR_TotalPoints = 2,
+};
+
 class cAI {
 public:
     virtual ~cAI();
@@ -33,6 +40,8 @@ public:
     void setAIState(tAIState state);
     void forceAIState(tAIState state);
     void commonInit(bool shouldInitHuman);
+    void initFreeride();
+    void setRaceRankType(tRaceRankType type);
     void initAIRiders();
     void cleanupActors();
     void purgeComputerActors();
