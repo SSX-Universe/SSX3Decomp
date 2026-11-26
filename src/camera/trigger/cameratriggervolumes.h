@@ -1,6 +1,8 @@
 #ifndef CAMERA_TRIGGER_CAMERATRIGGERVOLUMES_H
 #define CAMERA_TRIGGER_CAMERATRIGGERVOLUMES_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 
@@ -36,14 +38,30 @@ public:
     // vtable pointer at 0x24
 };
 
+enum eCTVolumeType {
+    eCTVolumeEllipse = 0,
+    eCTVolumeBox = 1,
+    eCTVolumeNum = 2,
+};
+
 // A trigger volume. The retail vtable (0x0045C3A0) leaves slots 6 and 7 empty; their signatures aren't
 // confirmed.
 class cCTVolume : public cCTObject {
 public:
-    cCTVolume();
+    cCTVolume() {}
     virtual void boundBox(tBoundBox& box) = 0;
     virtual bool containsPoint(const t4Vector& point) = 0;
     virtual t4Vector getBoundaryPointClosestTo(const t4Vector& point, const float distance);
+
+    /* 0x28 */ eCTVolumeType Type;
+};
+
+// A box-shaped trigger volume. Size 0x2C.
+class cCTVolumeBox : public cCTVolume {
+public:
+    cCTVolumeBox();
+    virtual void boundBox(tBoundBox& box);
+    virtual bool containsPoint(const t4Vector& point);
 };
 
 #endif /* CAMERA_TRIGGER_CAMERATRIGGERVOLUMES_H */
