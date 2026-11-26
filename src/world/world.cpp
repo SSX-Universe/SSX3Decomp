@@ -41,6 +41,12 @@ tResourceID cWorld::getWScriptHeaderId(const tInstanceRecord* instance, int inde
 #endif
 
 INCLUDE_ASM("world/world", getNumGlobalScripts__C6cWorldUi);
+#ifdef SKIP_ASM
+int cWorld::getNumGlobalScripts(unsigned int section) const
+{
+    return m_pWScriptCache->mpCache[section].getNumGlobalScripts();
+}
+#endif
 
 INCLUDE_ASM("world/world", getGlobalScripts__C6cWorldUi);
 
