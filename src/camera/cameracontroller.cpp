@@ -24,6 +24,13 @@ INCLUDE_ASM("camera/cameracontroller", __23cManualCameraControllerP7cCamera);
 INCLUDE_ASM("camera/cameracontroller", func_0015CE10);
 
 INCLUDE_ASM("camera/cameracontroller", snap__23cManualCameraControlleri);
+#ifdef SKIP_ASM
+void cManualCameraController::snap(int viewIndex)
+{
+    cCameraController::snap(viewIndex);
+    ManualAlgo->snap(viewIndex);
+}
+#endif
 
 INCLUDE_ASM("camera/cameracontroller", snapCurrent__23cManualCameraController);
 #ifdef SKIP_ASM
