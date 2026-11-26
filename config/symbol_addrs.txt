@@ -490,6 +490,7 @@ setSyncData__19cBENetworkInterfaceiPv = 0x0014E5C8; //type:func
 copyProfile__19cBENetworkInterfaceii = 0x0014E9C0; //type:func
 preInitBE__19cBENetworkInterface = 0x0014E9F8; //type:func
 postInitBE__19cBENetworkInterface = 0x0014EA90; //type:func
+func_0014EB08__19cBENetworkInterface = 0x0014EB08; //type:func
 getThis__21cBECharacterInterface = 0x0014EDD8; //type:func
 getName__21cBECharacterInterfacei = 0x0014EE28; //type:func
 getShortName__21cBECharacterInterfacei = 0x0014EE58; //type:func
