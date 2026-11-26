@@ -15,4 +15,15 @@ void cCubicSplineInterpolant::initAsNatural(int numSplines)
 INCLUDE_ASM("bx/cubicspline", initAsClamped__23cCubicSplineInterpolantiff);
 
 INCLUDE_ASM("bx/cubicspline", purge__23cCubicSplineInterpolant);
+#ifdef SKIP_ASM
+void cCubicSplineInterpolant::purge()
+{
+    if (CubicSplines) {
+        delete[] CubicSplines;
+        CubicSplines = 0;
+    }
+    Initialized = 0;
+    Loaded = 0;
+}
+#endif
 
