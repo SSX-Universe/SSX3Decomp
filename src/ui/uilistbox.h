@@ -11,6 +11,7 @@ class cFont;
 class cUIListBox : public cUIThing {
 public:
     cFont* getFont();
+    void setCurrentEntryByIndex(unsigned char index);
 
     struct tAttrListBox {
         unsigned char mFont : 2;
@@ -20,7 +21,10 @@ public:
         unsigned char mStaticColour : 1;
     };
 
-    /* 0x74 */ tAttrListBox mAttrListBox;
+    /* 0x074 */ tAttrListBox mAttrListBox;
+    /* 0x075 */ char Unknown075[0x2A3];
+    /* 0x318 */ unsigned char mNumEntries; // PSP 0x330
+    /* 0x319 */ unsigned char mCurrentEntry;
 };
 
 #endif /* UI_UILISTBOX_H */
