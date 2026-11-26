@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,310 | 15.31% |
+| Matching | 2,311 | 15.31% |
 | Partial | 48 | 0.32% |
-| Not started | 12,734 | 84.38% |
+| Not started | 12,733 | 84.37% |
 | **Total** | **15,092** | |
 
-Code matched: 159,040 of 3,321,884 bytes (4.79%).
+Code matched: 159,168 of 3,321,884 bytes (4.79%).
 
 ## Per-file summary
 
@@ -55,13 +55,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fefullkeyboard` | 16 | 0 | 32 | 48 |
 | `object/modifierblock` | 16 | 0 | 12 | 28 |
 | `object/particlenode` | 16 | 0 | 9 | 25 |
+| `path/pathsys` | 16 | 0 | 15 | 31 |
 | `render/particle` | 16 | 0 | 30 | 46 |
 | `replay/frame` | 15 | 1 | 15 | 31 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
 | `wscript/wscriptprocess` | 16 | 0 | 9 | 25 |
 | `main/sectionman` | 15 | 0 | 16 | 31 |
 | `object/instancenode` | 15 | 0 | 22 | 37 |
-| `path/pathsys` | 15 | 0 | 16 | 31 |
 | `ui/uiscreen` | 15 | 0 | 23 | 38 |
 | `camera/trigger/cameratriggerman` | 14 | 0 | 16 | 30 |
 | `sound/icepick/worldtriggermanager` | 14 | 0 | 24 | 38 |
@@ -7312,12 +7312,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/pathsys`
 
-15 matching, 0 partial, 16 not started (31 total)
+16 matching, 0 partial, 15 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPathSys::removeInjectedPathFile` | Matching | 100.00% | 8 |
 | `cPathSys::loadPaths(char const *)` | Matching | 100.00% | 64 |
+| `cPathSys::resolvePaths` | Matching | 100.00% | 128 |
 | `cPathSys::purgePaths` | Matching | 100.00% | 112 |
 | `cPathSys::getAIPath(int)` | Matching | 100.00% | 16 |
 | `pathREAD_t3Vector(t3Vector*, const char*)` | Matching | 100.00% | 32 |

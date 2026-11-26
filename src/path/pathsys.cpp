@@ -46,6 +46,24 @@ void cPathSys::loadPaths(const char* fileName)
 INCLUDE_ASM("path/pathsys", func_0026ADE8);
 
 INCLUDE_ASM("path/pathsys", resolvePaths__8cPathSys);
+#ifdef SKIP_ASM
+// Reads the paths out of the loaded data: a version word, then the AI paths, track paths, checkpoints and
+// start points, each loader returning the bytes it used.
+void cPathSys::resolvePaths()
+{
+    char* data = Data;
+    NumAIPaths = 0;
+    NumTrackPaths = 0;
+    NumStartpoints = 0;
+    int version;
+    pathREAD_tInt32(&version, data);
+    data += 4;
+    data += loadAIPaths(data);
+    data += loadTrackPaths(data);
+    data += loadCheckpoints(data);
+    loadStartpoints(data);
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", func_0026AE70);
 

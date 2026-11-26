@@ -48,6 +48,10 @@ public:
     tPathStartpoint* getStartpointByIndex(int index);
     bool loadInjectedPaths(char* data);
     void resolvePaths();
+    int loadStartpoints(char* data);
+    int loadCheckpoints(char* data);
+    int loadTrackPaths(char* data);
+    int loadAIPaths(char* data);
     cAIPath* getAIPath(int index);
     cTrackPath* getTrackPath(int index);
     int getTrackPathIndex(const cTrackPath* path) const;
