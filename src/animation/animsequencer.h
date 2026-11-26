@@ -37,6 +37,7 @@ public:
     void fadeOutAndExpire(float time);
     void removeEndTrigger(int trigger);
     void setSubAnimWeight(int index, float weight);
+    void setSubAnimTime(int index, float time);
     void setSubAnimType(int index, eSequenceType type);
 
     /* 0x00 */ int SequenceID;
@@ -47,7 +48,8 @@ public:
     /* 0xA0 */ bool IsFadeOutExpire;
     /* 0xA4 */ char UnknownA4[0x8];  // padding to align to 0xAC
     /* 0xAC */ tTrigger* Triggers;
-    /* 0xB0 */ char UnknownB0[0x18];
+    /* 0xB0 */ char UnknownB0[0x14];
+    /* 0xC4 */ bool CheckTriggersAtCurrentFrame;
     /* 0xC8 */ cAnimSequence* Next; // PSP 0xC4
 };
 

@@ -76,6 +76,13 @@ void cAnimSequence::removeAllTriggers()
 INCLUDE_ASM("animation/animsequencer", setSubAnim__13cAnimSequenceiG7tAnimID);
 
 INCLUDE_ASM("animation/animsequencer", setSubAnimTime__13cAnimSequenceif);
+#ifdef SKIP_ASM
+void cAnimSequence::setSubAnimTime(int index, float time)
+{
+    SubAnims[index].Time = time;
+    CheckTriggersAtCurrentFrame = true;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", func_00313D10);
 
