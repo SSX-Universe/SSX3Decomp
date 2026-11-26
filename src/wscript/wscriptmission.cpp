@@ -22,6 +22,15 @@ void cWScriptMission::processStart()
 INCLUDE_ASM("wscript/wscriptmission", func_00307240);
 
 INCLUDE_ASM("wscript/wscriptmission", missionRestart__15cWScriptMission);
+#ifdef SKIP_ASM
+void cWScriptMission::missionRestart()
+{
+    if (State == 2) {
+        processEnd();
+    }
+    processStart();
+}
+#endif
 
 INCLUDE_RODATA("wscript/wscriptmission", D_00489A30);
 
