@@ -14,11 +14,16 @@ struct tParticleEmitter {
     void setTime(float time);
     void stopMotion();
     void step(float time);
+    void setLife(float minLife, float maxLife);
 
     /* 0x00 */ int NumParticles;
     /* 0x04 */ int NumBlur;
     /* 0x08 */ float EndTime;
-    /* 0x0C */ char Unknown0C[0x40];
+    /* 0x0C */ char Unknown0C[0x8];
+    /* 0x14 */ float LifeR;
+    /* 0x18 */ char Unknown18[0x4];
+    /* 0x1C */ float Life0;
+    /* 0x20 */ char Unknown20[0x2C];
     /* 0x4C */ float Damp;
     /* 0x50 */ char Unknown50[0x90];
     /* 0xE0 */ t4Vector Xi;
