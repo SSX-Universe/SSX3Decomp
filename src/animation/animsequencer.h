@@ -31,7 +31,16 @@ public:
         /* 0x18 */ eSequenceType Type;
     };
 
+    // The flags of the events the sequence has reached.
+    class tEventFlags {
+    public:
+        void clear(int event);
+
+        /* 0x00 */ char Unknown00[0x14];
+    };
+
     ~cAnimSequence() { removeAllTriggers(); }
+    void clearEvent(int event) { EventFlags.clear(event); }
     void removeAllTriggers();
     void fadeWeight(float target, float time);
     void fadeOutAndExpire(float time);
@@ -52,7 +61,7 @@ public:
     /* 0xA4 */ float EndFadeTime;   // fade-out length at the end of a sub-animation
     /* 0xA8 */ float StartFadeTime; // fade-in length at its start
     /* 0xAC */ tTrigger* Triggers;
-    /* 0xB0 */ char UnknownB0[0x14];
+    /* 0xB0 */ tEventFlags EventFlags;
     /* 0xC4 */ bool CheckTriggersAtCurrentFrame;
     /* 0xC8 */ cAnimSequence* Next; // PSP 0xC4
 };

@@ -367,6 +367,7 @@ incrementEventTimerTick__3cAI = 0x00144120; //type:func
 getRaceTimeElapsed__3cAI = 0x00144138; //type:func
 __cl__C13FocusCallbackRCQ24nash4CellRCQ24nash7CellKey = 0x00144368; //type:func
 __10cRiderAnim = 0x00144630; //type:func
+clear__Q213cAnimSequence11tEventFlagsi = 0x00144670; //type:func
 isJustChanged__Q213cAnimSequence11tEventFlagsi = 0x001446B8; //type:func
 isRecord__C12cPlaybackMan = 0x001448A8; //type:func
 getThis__19cBENewRaceInterface = 0x001448D8; //type:func
