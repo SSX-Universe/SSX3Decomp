@@ -49,6 +49,18 @@ void* cUIListBox::getCurrentEntryData() const
 #endif
 
 INCLUDE_ASM("ui/uilistbox", getEntryByData__10cUIListBoxPvPUc);
+#ifdef SKIP_ASM
+bool cUIListBox::getEntryByData(void* data, unsigned char* index)
+{
+    for (int i = 0; i < mNumEntries; i++) {
+        if (mpEntries[i].mpData == data) {
+            *index = i;
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ui/uilistbox", setCurrentEntryByIndex__10cUIListBoxUc);
 #ifdef SKIP_ASM
