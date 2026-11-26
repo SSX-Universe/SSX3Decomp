@@ -1,5 +1,6 @@
 #include "common.h"
 #include "camera/cameracontroller.h"
+#include "ai/rider.h"
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_HardReset__22cChaseCameraControlleri);
 #ifdef SKIP_ASM
@@ -49,6 +50,16 @@ INCLUDE_ASM("camera/race/racecontroller", update__22cChaseCameraController);
 INCLUDE_ASM("camera/race/racecontroller", addAlgorithm__22cChaseCameraControllerP16cCameraAlgorithmf);
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_UserChange__22cChaseCameraController12eCamAlgoType);
+#ifdef SKIP_ASM
+void cChaseCameraController::switchCamera_UserChange(eCamAlgoType type)
+{
+    CamSwitchRecord.PlayerChoiceType = type;
+    persistentPlayerChoiceType[Target->getRider()->getViewIndex()] = type;
+    if (!CamSwitchRecord.IsInVolume && !CamSwitchRecord.IsInReplay && !CamSwitchRecord.IsSlow) {
+        createChaseAlgorithmCut(type, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_EndReplay__22cChaseCameraController);
 #ifdef SKIP_ASM

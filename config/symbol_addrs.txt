@@ -5074,6 +5074,7 @@ _16cSnowfallToggles$m_TestFlakeSize = 0x004A4748; // size:0x4
 _16cSnowfallToggles$m_TestSnowFlurries = 0x004A4750; // size:0x4
 _16cSnowfallToggles$m_SnowGravityMultiplier = 0x004A4754; // size:0x4
 _10cStreamMan$_NULLCHUNK = 0x004A47D0; // size:0x4
+_22cChaseCameraController$persistentPlayerChoiceType = 0x004A4DD0; // size:0x8
 gWorldTriggerManager = 0x004A52D4; // size:0x4
 _8t2Vector$Zero = 0x004A5960; // size:0x8
 TheBucketMan = 0x004A5988; // size:0x8

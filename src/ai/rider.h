@@ -42,6 +42,7 @@ struct tOpponentInfo {
 class cRider {
 public:
     void setUbersAllowed(int allowed);
+    int getViewIndex() const { return ViewIndex; }
     cAnimModel* getAnimModel() { return AnimModel; }
     void setMotionState(eMotionState state);
     eMotionState getMotionState() const;
@@ -81,7 +82,9 @@ public:
     /* 0x794 */ tLightRecord* ActiveLights[8]; // PSP 0x13A4
     /* 0x7B4 */ char Unknown7B4[0xAC];
     /* 0x860 */ cOverlapList* OverlapList;
-    /* 0x864 */ char Unknown864[0x1C];
+    /* 0x864 */ char Unknown864[0xC];
+    /* 0x870 */ int ViewIndex; // PSP 0x1418
+    /* 0x874 */ char Unknown874[0xC];
     /* 0x880 */ int LoadingState; // eLoadState in the PSP build (0x1424); 7 = loaded
     /* 0x884 */ char Unknown884[0x18];
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
