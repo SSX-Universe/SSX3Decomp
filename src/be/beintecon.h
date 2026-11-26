@@ -16,6 +16,7 @@ public:
     static cBEEconInterface* instance;
     unsigned int getTotalMoneyEarned(int rider) const;
     int getCollectableCash(eBEPeakID peak) const;
+    int getMissionCash(int level) const;
     unsigned int getTotalMoneyEarned(int profile, eBECharacters character) const;
 };
 
