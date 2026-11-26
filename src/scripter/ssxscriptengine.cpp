@@ -858,6 +858,16 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_002796B8);
 INCLUDE_ASM("scripter/ssxscriptengine", PlayRequestScript__16cSSXScriptEngineiibT3);
 
 INCLUDE_ASM("scripter/ssxscriptengine", SelectScriptFromCategory__16cSSXScriptEngine18eSSXScriptCategoryiii);
+#ifdef SKIP_ASM
+int cSSXScriptEngine::SelectScriptFromCategory(eSSXScriptCategory category, int arg0, int arg1, int arg2)
+{
+    const tSSXHiveScriptFilter* filter = GetScriptFromCategory(category, arg0, arg1, arg2);
+    if (filter == 0) {
+        return -1;
+    }
+    return filter->scriptIndex;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnDataUnavailable__16cSSXScriptEnginei);
 #ifdef SKIP_ASM
