@@ -208,6 +208,16 @@ INCLUDE_ASM("animation/animsequencer", func_003143C8);
 INCLUDE_ASM("animation/animsequencer", getAnimBlendFrames__14cAnimSequencerP15tAnimBlendFramei);
 
 INCLUDE_ASM("animation/animsequencer", playAndHold__14cAnimSequenceriG7tAnimIDf);
+#ifdef SKIP_ASM
+cAnimSequence* cAnimSequencer::playAndHold(int priority, tAnimID anim, float time)
+{
+    cAnimSequence* sequence = newSequence(priority);
+    sequence->setSubAnim(0, anim);
+    sequence->setSubAnimTime(0, time);
+    sequence->setSubAnimType(0, cAnimSequence::kSequenceHold);
+    return sequence;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", playAndLoop__14cAnimSequenceriG7tAnimIDf);
 

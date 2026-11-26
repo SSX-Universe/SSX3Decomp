@@ -11,6 +11,12 @@ struct tTrigger {
     /* 0xC */ tTrigger* Next;
 };
 
+// An animation in one of the animation banks (PSP layout). Size 0x4.
+struct tAnimID {
+    /* 0x0 */ unsigned int SourceID : 8;
+    /* 0x0 */ unsigned int AnimID : 24;
+};
+
 // One playing animation (up to three blended sub-animations). Size 0xD0 on PSP.
 // Only the members used by decompiled code are declared so far; offsets are confirmed on PS2.
 class cAnimSequence {
@@ -51,6 +57,7 @@ public:
     void addEndTrigger(int trigger);
     void removeEndTrigger(int trigger);
     float getNetWeight(int index);
+    void setSubAnim(int index, tAnimID anim);
     void setSubAnimWeight(int index, float weight);
     void setSubAnimTime(int index, float time);
     void setSubAnimType(int index, eSequenceType type);
@@ -75,6 +82,8 @@ public:
 class cAnimSequencer {
 public:
     void init();
+    cAnimSequence* playAndHold(int priority, tAnimID anim, float time);
+    cAnimSequence* playAndLoop(int priority, tAnimID anim, float time);
     void expire(cAnimSequence* sequence);
     void expireAll();
     cAnimSequence* newSequence(int sequenceID);
