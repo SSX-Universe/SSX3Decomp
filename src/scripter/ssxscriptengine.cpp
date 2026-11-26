@@ -938,6 +938,13 @@ bool cScriptObjGS::IsMatchingEntity(cScriptPlayerEntity* pEntity, int type)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnInSeqKeyEvent__12cScriptObjGSP19cScriptPlayerEntityifi);
+#ifdef SKIP_ASM
+void cScriptObjGS::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int channel, float time, int flags)
+{
+    tSSXFrameGameStateManager frame;
+    GetSSXGameStateManagerFrame(pEntity, &frame);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXScriptHeader__FP17cScriptPlayerMain);
 #ifdef SKIP_ASM
@@ -1003,6 +1010,6 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_0027C980);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C9B0);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027CBB0);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXGameStateManagerFrame__FP19cScriptPlayerEntityP25tSSXFrameGameStateManager);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027CC28);

@@ -14,6 +14,8 @@ public:
     virtual ~cScriptObjGS();
     virtual bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     virtual void OnEndObjectUse(int playerId);
+    // Probably virtual; its slot isn't confirmed.
+    void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int channel, float time, int flags);
 };
 
 #endif /* SCRIPTER_SCRIPTOBJGS_H */
