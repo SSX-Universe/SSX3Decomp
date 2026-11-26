@@ -39,6 +39,12 @@ void cInstanceNode::runExpireScript()
 #endif
 
 INCLUDE_ASM("object/instancenode", runOnLoseFocusScript__13cInstanceNode);
+#ifdef SKIP_ASM
+void cInstanceNode::runOnLoseFocusScript()
+{
+    cObjectInterface::runOnLoseFocusScript(Instance);
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", expire__13cInstanceNodeb);
 
