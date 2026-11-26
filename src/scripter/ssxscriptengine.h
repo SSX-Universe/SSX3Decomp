@@ -272,6 +272,7 @@ public:
     void PurgeScriptBank(int bank);
     tSSXScriptSetupInfo* AllocScriptSetupInfo();
     void ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info);
+    void OnReleaseRequest(int requestHandle, void* pData);
     void DeInit();
     void ResetNISList(eNISList list);
     void ClearNISPlayListState();

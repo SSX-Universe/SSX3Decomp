@@ -727,6 +727,13 @@ INCLUDE_ASM("scripter/ssxscriptengine", OnDetachData__16cSSXScriptEnginePviT1T1)
 INCLUDE_ASM("scripter/ssxscriptengine", OnStartScript__16cSSXScriptEngineP17cScriptPlayerMainiPv);
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnReleaseRequest__16cSSXScriptEngineiPv);
+#ifdef SKIP_ASM
+// A script request is done with its setup info.
+void cSSXScriptEngine::OnReleaseRequest(int requestHandle, void* pData)
+{
+    ReleaseScriptSetupInfo(static_cast<tSSXScriptSetupInfo*>(pData));
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AddObject__16cSSXScriptEngineP13cScriptObject);
 
