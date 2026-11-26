@@ -102,6 +102,10 @@ public:
     virtual void onRender2D();
     virtual void onDestroyScreen();
     virtual int handleEvent(int msg, void* pParam);
+    void redrawPopup();
+    void restoreElements();
+    void initScreenPopup(cPopupInfo* pInfo);
+    void scaleBackground(t3Vector size);
     void hideWidgetSafe(cUIThing* thing);
     void showWidgetSafe(cUIThing* thing);
     void adjustButtonPosition();
@@ -112,16 +116,20 @@ public:
 
     /* 0x048 */ char Unknown048[0x28];
     /* 0x070 */ cUIGroup* mpButtonGroup;
-    /* 0x074 */ char Unknown074[0x138];
+    /* 0x074 */ char Unknown074[0x48];
+    /* 0x0BC */ cPopupInfo info;
+    /* 0x14C */ char Unknown14C[0x60];
     /* 0x1AC */ t3Vector mvPosButtons;
     /* 0x1B8 */ t3Vector mvPosTitle;
     /* 0x1C4 */ char Unknown1C4[0x9C];
     /* 0x260 */ t3Vector mvCurSize;
-    /* 0x26C */ char Unknown26C[0x24];
+    /* 0x26C */ char Unknown26C[0xC];
+    /* 0x278 */ t3Vector mvCurrentScale; // PSP 0x270
+    /* 0x284 */ char Unknown284[0xC];
     /* 0x290 */ t3Vector mvButtonOffset;
     /* 0x29C */ char Unknown29C[0x1C];
     /* 0x2B8 */ bool mbShowing;
-    /* 0x2BC */ char Unknown2BC[0x4];
+    /* 0x2BC */ bool mbFirstGainTran;
     /* 0x2C0 */ bool mbPassUpdate;
     /* 0x2C4 */ char Unknown2C4[0x8];
     /* 0x2CC */ bool mbCenterText;

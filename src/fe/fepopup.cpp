@@ -79,6 +79,18 @@ bool cScreenPopup::onLoseTransition()
 #endif
 
 INCLUDE_ASM("fe/fepopup", redrawPopup__12cScreenPopup);
+#ifdef SKIP_ASM
+// Lays the popup out again from its info.
+void cScreenPopup::redrawPopup()
+{
+    if (mbFirstGainTran) {
+        restoreElements();
+        initScreenPopup(&info);
+        scaleBackground(mvCurrentScale);
+        onGainFocus(0);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", func_001C5E58);
 
