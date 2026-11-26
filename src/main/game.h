@@ -90,6 +90,7 @@ public:
     cFlagManager* getFlagManager() { return FlagManager; }
     void setPreloadState(int iNextState);
     bool canUserActivatePauseMenu();
+    void activatePauseMenu(bool activate);
     cTransitionMan* getTransitionMan(int viewIndex);
 
     // The PSP build has AI at 0x14 and BXNash at 0x28 (8 bytes further on), the same managers up to
