@@ -121,6 +121,7 @@ public:
     void skipRowToBottom(int key);
     void setPasswordText(char* szText);
     void setDisableShiftNumbers(bool disable);
+    void setIncludeQuickKeyRow(bool include);
     void setIncludeKey(eScreenFullKeyboard key, bool include, eKeyStateType state);
     void onWidgetEvent(cUIThing* pWidget, unsigned int event);
     int handleEvent(int msg, void* pParam);
