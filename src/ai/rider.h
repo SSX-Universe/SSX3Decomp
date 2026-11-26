@@ -39,6 +39,7 @@ public:
     void setMotionState(eMotionState state);
     eMotionState getMotionState() const;
     eControlState getControlState() const;
+    void setControlState(eControlState state);
     t4Vector getHipPosition() const;
     bool isLoaded();
     void loadRider();

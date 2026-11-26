@@ -130,6 +130,12 @@ eMotionState cRider::getMotionState() const
 INCLUDE_ASM("ai/rider", func_0011FEA8);
 
 INCLUDE_ASM("ai/rider", setControlState__6cRider13eControlState);
+#ifdef SKIP_ASM
+void cRider::setControlState(eControlState state)
+{
+    RiderHandler->_setControlState(state);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", getControlState__C6cRider);
 #ifdef SKIP_ASM
