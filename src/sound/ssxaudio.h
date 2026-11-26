@@ -36,6 +36,7 @@ enum eUpdateState { keUpdateState_Unknown = 0 };
 class cSSXAudio {
 public:
     void func_002A3CE8(class cRider* rider, int unknown); // plays checkpoint speech; see docs/unnamed_symbols.md
+    void func_0028F140(int state); // changes the music state (value at 0x6290); see docs/unnamed_symbols.md
     void SetAudioUpdateState(eUpdateState state);
     void CountdownStart();
     void func_0028E888(); // see docs/unnamed_symbols.md

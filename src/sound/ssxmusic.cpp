@@ -50,7 +50,7 @@ INCLUDE_ASM("sound/ssxmusic", func_0028F000);
 
 INCLUDE_ASM("sound/ssxmusic", func_0028F108);
 
-INCLUDE_ASM("sound/ssxmusic", func_0028F140);
+INCLUDE_ASM("sound/ssxmusic", func_0028F140__9cSSXAudioi);
 
 INCLUDE_ASM("sound/ssxmusic", func_0028F200);
 
