@@ -15,7 +15,11 @@ class cOVState_REWARDS : public cOVState {
 public:
     virtual void onGainFocus(cUIState* previous);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
     void updateMenu(int selection);
+
+    /* 0x58 */ char Unknown58[0x44];
+    /* 0x9C */ int mItemSize; // PSP 0x90
 };
 
 #endif /* FE_OVSTATEREWARDSLIST_H */
