@@ -3,8 +3,14 @@
 
 #include "common.h"
 #include "object/objnode.h"
+#include "wscript/wscriptman.h"
 
 struct tInstanceRecord;
+
+// How a kind of flag moves (members used so far; PSP size 0x58).
+struct tFlagState {
+    /* 0x00 */ char Unknown00[0x58];
+};
 
 // One set of flags of the same kind. Size 0x188. Only the members used by decompiled code are declared.
 class cFlagSet {
@@ -15,7 +21,10 @@ public:
     bool Empty() { return mCurrentNumInstances == 0; }
     bool RemoveFlag(tInstanceRecord* instance);
 
-    /* 0x00 */ char Unknown00[0x5C];
+    bool SameKind(tFlagState* state, tInstanceRecord* instance);
+
+    /* 0x00 */ tFlagState mFlagData;
+    /* 0x58 */ tResourceID mModelID;
     /* 0x5C */ int mCurrentNumInstances;
     /* 0x60 */ char Unknown60[0x128];
 };

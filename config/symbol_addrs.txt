@@ -4697,6 +4697,7 @@ __unpack_f = 0x00413068; //type:func
 __make_fp = 0x00413AC8; //type:func
 fptodp = 0x00413AF8; //type:func
 matherr = 0x00415FB8; //type:func
+memcmp = 0x00415FC8; //type:func
 memcpy = 0x0041605C; //type:func
 memset = 0x00416210; //type:func
 strcat = 0x004162D0; //type:func

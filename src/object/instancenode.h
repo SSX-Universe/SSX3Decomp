@@ -28,6 +28,11 @@ struct tCollideRecord {
     /* 0xC */ tCollideModelRecord* CollideModel;
 };
 
+// A model record. Only the member used by decompiled code is declared.
+struct tModelRecord {
+    /* 0x0 */ tResourceID m_RID;
+};
+
 struct tInstanceRecord {
     /* 0x0 */ char Unknown0[0x8];
     /* 0x8 */ int m_iFlags;
@@ -35,7 +40,9 @@ struct tInstanceRecord {
     /* 0x10 */ t4Matrix m_fmTransform;
     /* 0x50 */ char Unknown50[0x28];
     /* 0x78 */ tResourceID m_RID;
-    /* 0x7C */ char Unknown7C[0xC];
+    /* 0x7C */ char Unknown7C[0x4];
+    /* 0x80 */ tModelRecord* m_pModel;
+    /* 0x84 */ char Unknown84[0x4];
     /* 0x88 */ tCollideRecord* m_pCollideRecord; // PSP 0x9C
     /* 0x8C */ char Unknown8C[0x14]; // size of the record is 0xA0
 };
