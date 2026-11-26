@@ -98,6 +98,7 @@ public:
     void ReleaseRequest(int requestHandle);
     void UpdatePendingRequestState(tScriptRequestInfo* request);
     void PauseScript(int requestHandle);
+    cScriptPlayerMain* GetRequestPlayerByPlayerID(int playerID);
 
     /* 0x2B0 */ tBXScriptState* mpScriptDatabase;
     /* 0x2B4 */ int mScriptDatabaseSize;

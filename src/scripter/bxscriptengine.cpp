@@ -217,6 +217,12 @@ cScriptPlayerMain* cBXScriptEngine::GetRequestPlayerByReqHandle(int requestHandl
 #endif
 
 INCLUDE_ASM("scripter/bxscriptengine", GetRequestPlayerByPlayerID__15cBXScriptEnginei);
+#ifdef SKIP_ASM
+cScriptPlayerMain* cBXScriptEngine::GetRequestPlayerByPlayerID(int playerID)
+{
+    return mpInSeq->GetPlayer(playerID);
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", CreateNewRequest__15cBXScriptEngine18eScriptRequestType);
 
