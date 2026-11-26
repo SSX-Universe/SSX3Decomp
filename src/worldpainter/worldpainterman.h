@@ -5,12 +5,18 @@
 
 class cWorldPainterQuery;
 struct tWorldPainterRegionType;
-struct tWPHeader;
+
+// The head of a section's world painter data. Size 0x8.
+struct tWPHeader {
+    /* 0x0 */ int m_iVersion;
+    /* 0x4 */ int m_iNumLayers;
+};
 
 // One section's world painter data. Size 0xC.
 class cWorldPainterSection {
 public:
     cWorldPainterSection();
+    void unload();
 
     /* 0x0 */ short m_iState;
     /* 0x2 */ short m_iStreamed;
