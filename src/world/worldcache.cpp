@@ -220,6 +220,13 @@ bool cWorldCache::isPageEmpty(unsigned int page)
 #endif
 
 INCLUDE_ASM("world/worldcache", signalPageLoadComplete__11cWorldCacheUi);
+#ifdef SKIP_ASM
+// The streaming manager has finished loading a hull page.
+void cWorldCache::signalPageLoadComplete(unsigned int uiPage)
+{
+    m_HullPages[uiPage].m_State = kHullPage_Active;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", updatePages__11cWorldCache);
 
