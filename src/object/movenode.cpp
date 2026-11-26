@@ -208,6 +208,14 @@ INCLUDE_ASM("object/movenode", hasIntersect__C9cMoveNode);
 INCLUDE_ASM("object/movenode", intersect__9cMoveNodeR19cWorldIntersectTypeP14tIntersectInfoii);
 
 INCLUDE_ASM("object/movenode", applyForce__9cMoveNodeRC14tIntersectInfoRC8t4Vector);
+#ifdef SKIP_ASM
+void cMoveNode::applyForce(const tIntersectInfo& info, const t4Vector& force)
+{
+    if (ModifierBlock != 0) {
+        ModifierBlock->applyForce(info, force);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/movenode", updateIntersectInfo__9cMoveNodeR14tIntersectInfo);
 
