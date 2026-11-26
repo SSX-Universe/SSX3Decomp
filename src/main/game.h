@@ -14,6 +14,7 @@ class cCutSceneTransitionMan;
 class cWorld;
 class cCamera;
 class cInstanceMan;
+class cSurfPropCache;
 
 // Owns the cameras of the player views. Layout from the PSP debug info, checked against PS2 code (the PS2
 // build has two player cameras, the PSP one four). Only the members used by decompiled code are declared.
@@ -83,6 +84,7 @@ public:
     cAI* getAI() { return AI; }
     cUIEngine* getUI() { return UI; }
     cReplay* getReplay() { return Replay; }
+    cSurfPropCache* getSurfPropCache() { return SurfPropCache; }
     cFont* getDebugFont() { return DebugFont; }
     cMenuSys* getMenuSys() { return MenuSys; }
     int getCurrentState();
@@ -109,7 +111,7 @@ public:
     /* 0x28 */ cReplay* Replay; // PSP 0x30
     /* 0x2C */ char Unknown2C[0x14];
     /* 0x40 */ cMultiParticleMan* MultiParticleMan;
-    /* 0x44 */ char Unknown44[0x4];
+    /* 0x44 */ cSurfPropCache* SurfPropCache;
     /* 0x48 */ cUIEngine* UI; // the PSP build has its Apt in-game UI after it
     /* 0x4C */ char Unknown4C[0x10];
     /* 0x5C */ cTransitionMan* TransitionMan[2]; // one per player
