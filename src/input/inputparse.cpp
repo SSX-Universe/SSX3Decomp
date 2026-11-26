@@ -160,7 +160,6 @@ eButtonModifiers cInputMapParser::lookupModifierName(const char* name)
 
 INCLUDE_ASM("input/inputparse", lookupConfigName__15cInputMapParserPCc);
 #ifdef SKIP_ASM
-// 89.99%: same behaviour; see docs/problematic_functions.md.
 // Config registers: "padtype" (0), "arg1".."arg7" (1-8) and "config0".."config22" (9-31).
 // Returns -1 for anything else.
 int cInputMapParser::lookupConfigName(const char* name)
@@ -174,7 +173,7 @@ int cInputMapParser::lookupConfigName(const char* name)
         if (isDigit(*p)) {
             int arg = *p++ - '0';
             while (isDigit(*p)) {
-                arg = arg * 10 + *p++ - '0';
+                arg = arg * 10 + (*p++ - '0');
             }
             if (!isAlpha(*p) && *p != '_' && arg < 8) {
                 return arg + 1;
@@ -187,22 +186,18 @@ int cInputMapParser::lookupConfigName(const char* name)
     }
 
     const char* p = name + 6;
-    if (!isDigit(*p)) {
-        return -1;
-    }
-    int config = *p++ - '0';
-    while (isDigit(*p)) {
-        config = config * 10 + *p++ - '0';
-    }
-
-    if (isAlpha(*p) || *p == '_') {
-        return -1;
-    }
-    if (config < 23) {
-        return config + 9;
+    if (isDigit(*p)) {
+        int config = *p++ - '0';
+        while (isDigit(*p)) {
+            config = config * 10 + (*p++ - '0');
+        }
+        if (!isAlpha(*p) && *p != '_' && config < 23) {
+            return config + 9;
+        }
     }
     return -1;
 }
+
 #endif
 
 INCLUDE_ASM("input/inputparse", lookupIdentifierName__15cInputMapParserPCc);
