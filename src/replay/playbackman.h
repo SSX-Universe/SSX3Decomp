@@ -6,6 +6,9 @@
 #include "replay/frame.h"
 
 class cGame;
+class cBigFile;
+class cInputPad;
+class cInput;
 
 // Plays back and records replays. State: 0 idle, 1 previewing, 2 performing (the PSP build also has 3 =
 // recording, which the PS2 build lacks). Only the members used by decompiled code are declared (PS2 offsets).
@@ -33,6 +36,8 @@ struct tPlaybackFrame {
 
 class cPlaybackMan {
 public:
+    ~cPlaybackMan();
+    void purgeLocation();
     void reset();
     void restart();
     void stop();
@@ -41,14 +46,16 @@ public:
     void restoreFrame();
     void saveFrame();
 
-    /* 0x00 */ char Unknown00[0x4]; // BigFile
+    /* 0x00 */ cBigFile* BigFile;
     /* 0x04 */ tPlaybackFrame* CurrentFrame;
     /* 0x08 */ char Unknown08[0x8];
     /* 0x10 */ bool SaveFrame;
     /* 0x14 */ cReplayFrame SaveFramePtr; // the replay state to go back to after a playback
     /* 0x4C */ char Unknown4C[0x10];
     /* 0x5C */ cGame* Game;
-    /* 0x60 */ char Unknown60[0x10];
+    /* 0x60 */ char Unknown60[0x8];
+    /* 0x68 */ cInputPad* InputPad; // PSP 0x90
+    /* 0x6C */ cInput* Input; // PSP 0x94
     /* 0x70 */ int State;
 };
 
