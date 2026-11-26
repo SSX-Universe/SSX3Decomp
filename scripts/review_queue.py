@@ -214,6 +214,12 @@ def sym_entries(text):
     return out
 
 
+def is_placeholder(name):
+    """func_/D_ names and C-style Class_method placeholders (no mangling)."""
+    return bool(re.match(r"(func|D|jtbl|lit)_[0-9A-Fa-f]{8}", name)) or \
+        ("__" not in name and "$" not in name and bool(re.match(r"c[A-Z]\w*_\w+$", name)))
+
+
 def resolve_symbols(ours_text, theirs_text):
     """Union of two symbol_addrs.txt versions, sorted by address. Where an address has two names, main's
     (ours) wins and the submission's name is returned for renaming. Returns (text, renames) or raises
@@ -222,8 +228,13 @@ def resolve_symbols(ours_text, theirs_text):
     merged, renames = dict(ours), {}
     for addr, (name, line) in theirs.items():
         if addr in merged:
-            if merged[addr][0] != name:
-                renames[name] = merged[addr][0]
+            ours_name = merged[addr][0]
+            if ours_name != name:
+                if is_placeholder(ours_name) and not is_placeholder(name):
+                    merged[addr] = (name, line)      # a real name beats main's placeholder
+                    renames[ours_name] = name
+                else:
+                    renames[name] = ours_name
             continue
         merged[addr] = (name, line)
     seen = {}

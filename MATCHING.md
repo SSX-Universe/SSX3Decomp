@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,701 | 11.27% |
-| Partial | 53 | 0.35% |
+| Matching | 1,700 | 11.26% |
+| Partial | 54 | 0.36% |
 | Not started | 13,338 | 88.38% |
 | **Total** | **15,092** | |
 
-Code matched: 109,856 of 3,321,740 bytes (3.31%).
+Code matched: 109,752 of 3,321,740 bytes (3.30%).
 
 ## Per-file summary
 
@@ -74,7 +74,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `be/beintscore` | 7 | 0 | 14 | 21 |
 | `bx/bxstring` | 7 | 0 | 41 | 48 |
-| `camera/camera` | 7 | 0 | 16 | 23 |
+| `camera/camera` | 6 | 1 | 16 | 23 |
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
 | `network/gamecomm` | 7 | 0 | 30 | 37 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
@@ -5682,7 +5682,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/camera`
 
-7 matching, 0 partial, 16 not started (23 total)
+6 matching, 1 partial, 16 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5690,7 +5690,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCamera::switchChaseControllerTargetRider(cRider *)` | Matching | 100.00% | 56 |
 | `cCamera::resetChaseControllerSwitches` | Matching | 99.95% | 88 |
 | `cCamera::setCurrentController(eCamControllerType)` | Matching | 95.45% | 88 |
-| `cSimpleCamera::cSimpleCamera(void)` | Matching | 95.38% | 104 |
+| `cSimpleCamera::cSimpleCamera(void)` | Partial | 95.38% | 104 |
 | `cCamera::snapResultAlgorithm` | Matching | 87.50% | 32 |
 | `cCamera::invalidateSafePosition` | Matching | 87.38% | 32 |
 

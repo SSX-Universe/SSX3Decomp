@@ -4,13 +4,16 @@
 Usage:
     python3 scripts/rename_symbol.py <address> <new_name> [<address> <new_name> ...]
     python3 scripts/rename_symbol.py --file names.txt      (one "<address> <new_name>" pair per line)
+    python3 scripts/rename_symbol.py --data <address> <name> [--size 0xNN]
+            name a global (data): writes `<name> = 0xADDR;` (with `// size:0xNN` for arrays and structs, so
+            references into it count as that object) and renames D_XXXXXXXX in INCLUDE_ASM/INCLUDE_RODATA
 Options:
     --section "<comment>"   heading comment for entries that have to be added (default: none)
 
 For each address:
   - an existing symbol_addrs.txt entry at that address is renamed in place;
-  - otherwise a new entry is added right after the function entry with the next lower address
-    (or at the end of the file when there is none);
+  - otherwise a new entry is added right after the entry with the next lower address (the file is kept
+    sorted, see scripts/sort_symbols.py);
   - every `INCLUDE_ASM("...", <old name>)` in src/ is changed to the new name. The old name is the
     entry's previous name, or func_XXXXXXXX (with or without a __Fv suffix) for unnamed functions.
 Afterwards run `python3 configure.py -c -o` so splat regenerates asm/nonmatchings under the new names.
@@ -23,6 +26,14 @@ SYMS = os.path.join(ROOT, "config", "symbol_addrs.txt")
 
 def main():
     args = sys.argv[1:]
+    data = "--data" in args
+    size = None
+    if data:
+        args.remove("--data")
+        if "--size" in args:
+            i = args.index("--size")
+            size = int(args[i + 1], 16)
+            del args[i:i + 2]
     section = None
     if "--section" in args:
         i = args.index("--section")
@@ -48,13 +59,16 @@ def main():
     for addr, new in pairs:
         if new in names and not any(n == new for _, n in by_addr.get(addr, [])):
             sys.exit(f"{new} is already used at another address")
-        olds = [f"func_{addr:08X}", f"func_{addr:08X}__Fv"]
+        olds = [f"D_{addr:08X}"] if data else [f"func_{addr:08X}", f"func_{addr:08X}__Fv"]
+        tail = (f" // size:0x{size:X}" if size else "") if data else " //type:func"
         if addr in by_addr:
             for idx, old in by_addr[addr]:
                 olds.append(old)
                 lines[idx] = lines[idx].replace(old, new, 1)
+                if data and size and "size:" not in lines[idx]:
+                    lines[idx] = lines[idx].rstrip() + f" // size:0x{size:X}"
         else:
-            added.append((addr, f"{new} = 0x{addr:08X}; //type:func"))
+            added.append((addr, f"{new} = 0x{addr:08X};{tail}"))
         for old in olds:
             if old != new:
                 renames[old] = new
@@ -66,7 +80,7 @@ def main():
         # Each new entry goes right after the function entry with the next lower address, so two unrelated
         # additions (two workers each naming a callee) touch different lines and merge cleanly. Before, every
         # addition went above one shared marker line, and any two in one review batch conflicted.
-        funcs = sorted((a, idx) for a, v in by_addr.items() for idx, _ in v if "type:func" in lines[idx])
+        funcs = sorted((a, idx) for a, v in by_addr.items() for idx, _ in v)
         inserts = []
         for addr, line in added:
             below = [(a, idx) for a, idx in funcs if a < addr]
@@ -83,7 +97,7 @@ def main():
                 continue
             path = os.path.join(dirpath, fn)
             src = open(path, encoding="utf-8", errors="surrogateescape").read()
-            new_src = re.sub(r'(INCLUDE_ASM\("[^"]+",\s*)([^)\s]+)(\s*\))',
+            new_src = re.sub(r'(INCLUDE_(?:ASM|RODATA)\("[^"]+",\s*)([^)\s]+)(\s*\))',
                              lambda m: m.group(1) + renames.get(m.group(2), m.group(2)) + m.group(3), src)
             if new_src != src:
                 open(path, "w", encoding="utf-8", errors="surrogateescape", newline="").write(new_src)
