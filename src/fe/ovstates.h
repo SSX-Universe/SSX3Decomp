@@ -26,4 +26,13 @@ public:
     /* 0x54 */ bool mRemovePDA;
 };
 
+// The replay overlay. Only what decompiled code uses is declared.
+class cOVState_REPLAY : public cOVState {
+public:
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+
+    /* 0x58 */ char Unknown58[0x44];
+    /* 0x9C */ bool mShowPopupMenu; // PSP 0x90
+};
+
 #endif /* FE_OVSTATES_H */

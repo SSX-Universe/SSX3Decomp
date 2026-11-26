@@ -120,6 +120,19 @@ INCLUDE_ASM("fe/ovstates", onCreateScreen__15cOVState_REPLAY);
 INCLUDE_ASM("fe/ovstates", onWidgetCreate__15cOVState_REPLAYP8cUIThing);
 
 INCLUDE_ASM("fe/ovstates", onWidgetMenu__15cOVState_REPLAYP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// Menu events 2-5 get cUIState::onWidgetMenu's result while the popup menu is up. The PSP build calls it;
+// retail has it inlined (it only returns 0x101).
+// Same behaviour, 88.5%: only register allocation differs (see docs/problematic_functions.md).
+int cOVState_REPLAY::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+{
+    int result = 0;
+    if (mShowPopupMenu) {
+        result = (event - 2 > 3) ? 0 : 0x101;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", onInputBegin__15cOVState_REPLAYP8cUIInput);
 
