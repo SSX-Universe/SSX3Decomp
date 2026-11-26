@@ -293,6 +293,7 @@ DoInSeqSoundUpdate__6cRiderP14tSSXFrameActorffi = 0x00125448; //type:func
 setUbersAllowed__6cRideri = 0x00125958; //type:func
 updateWind__6cRider = 0x00125970; //type:func
 func_00125AD0__Fv = 0x00125AD0; //type:func
+syncCheckSum__6cRider = 0x00125AD8; //type:func
 __7cPlayer = 0x00125C70; //type:func
 __3cAI = 0x001286A0; //type:func
 _$_3cAI = 0x001287B8; //type:func

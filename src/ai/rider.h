@@ -87,6 +87,7 @@ public:
 
 class cRider : public cRiderState, public cBeing {
 public:
+    unsigned int syncCheckSum(); // a checksum of the rider's pose for network games
     bool isSafeToDelete();
     float getStartGateKneeOffset();
     float getStartGateHorizOffset();
