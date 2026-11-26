@@ -14,6 +14,13 @@ INCLUDE_ASM("ui/uiscreen", func_0039C398);
 INCLUDE_ASM("ui/uiscreen", func_0039C428);
 
 INCLUDE_ASM("ui/uiscreen", deleteThread__9cUIThread);
+#ifdef SKIP_ASM
+void cUIThread::deleteThread()
+{
+    removeFromList();
+    delete this;
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", func_0039C558);
 
