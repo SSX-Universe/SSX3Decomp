@@ -78,6 +78,19 @@ void cBXString::allocBeforeWrite(int length)
 #endif
 
 INCLUDE_ASM("bx/bxstring", allocCopy__C9cBXStringR9cBXStringiii);
+#ifdef SKIP_ASM
+// Makes dest a copy of copyLength characters from copyIndex, with room for extraLength more.
+void cBXString::allocCopy(cBXString& dest, int copyLength, int copyIndex, int extraLength) const
+{
+    int length = copyLength + extraLength;
+    if (length == 0) {
+        dest.init();
+    } else {
+        dest.allocBuffer(length);
+        memcpy(dest.Str, Str + copyIndex, copyLength);
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", _$_9cBXString);
 

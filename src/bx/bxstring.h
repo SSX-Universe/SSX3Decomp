@@ -45,6 +45,7 @@ public:
     void allocBeforeWrite(int length);
     void release();
     void allocBuffer(int length);
+    void allocCopy(cBXString& dest, int copyLength, int copyIndex, int extraLength) const;
     void releaseBuffer(int length);
 
     /* 0x0 */ char* Str;
