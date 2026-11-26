@@ -393,4 +393,19 @@ void cUIStateBuyPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/fepopup", cUIStateBuyPopup_initBuyTrick);
+INCLUDE_ASM("fe/fepopup", initBuyTrick__16cUIStateBuyPopupPCcii);
+#ifdef SKIP_ASM
+void cUIStateBuyPopup::initBuyTrick(const char* name, int cost, int cash)
+{
+    mInfo.mCost = cost;
+    mInfo.mMoney = cash;
+    mInfo.mItemName.Data = reinterpret_cast<int>(name);
+    mInfo.mItemName.eType = 2;
+    unsigned int type = GetHashValue32("kT_OVRCMNUbertrick");
+    mInfo.mItemType.eType = 3;
+    mInfo.mItemType.Data = type;
+    unsigned int question = GetHashValue32("kT_OVRCMNBuyThisUber");
+    mInfo.mQuestion.eType = 3;
+    mInfo.mQuestion.Data = question;
+}
+#endif

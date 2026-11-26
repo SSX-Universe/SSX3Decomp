@@ -51,13 +51,45 @@ public:
     /* 0x54 */ tConfirmElement mtConfirmation[5];
 };
 
+// What the buy popup shows (PSP layout). Size 0x24.
+class cBuyPopupInfo {
+public:
+    void clear();
+    void setCost(int cost) { mCost = cost; }
+    void setCash(int cash) { mMoney = cash; }
+    // Element type 2 is a literal string, 3 a string ID.
+    void setItemType(unsigned int stringID)
+    {
+        mItemType.eType = 3;
+        mItemType.Data = stringID;
+    }
+    void setItemName(const char* name)
+    {
+        mItemName.Data = reinterpret_cast<int>(name);
+        mItemName.eType = 2;
+    }
+    void setQuestion(unsigned int stringID)
+    {
+        mQuestion.eType = 3;
+        mQuestion.Data = stringID;
+    }
+
+    /* 0x00 */ int mCost;
+    /* 0x04 */ int mMoney;
+    /* 0x08 */ int mCreditsLeft;
+    /* 0x0C */ tPopupElement mItemName;
+    /* 0x14 */ tPopupElement mItemType;
+    /* 0x1C */ tPopupElement mQuestion;
+};
+
 class cUIStateBuyPopup : public cUIState {
 public:
     virtual void onCreateScreen();
     void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event);
+    void initBuyTrick(const char* name, int cost, int cash);
 
-    /* 0x48 */ char Unknown48[0x24]; // cFEState members and mInfo
+    /* 0x48 */ cBuyPopupInfo mInfo;
     /* 0x6C */ bool mAccept;
 };
 
@@ -92,19 +124,6 @@ public:
     /* 0x2C0 */ bool mbPassUpdate;
     /* 0x2C4 */ char Unknown2C4[0x8];
     /* 0x2CC */ bool mbCenterText;
-};
-
-// What the buy popup shows (PSP layout). Size 0x24.
-class cBuyPopupInfo {
-public:
-    void clear();
-
-    /* 0x00 */ int mCost;
-    /* 0x04 */ int mMoney;
-    /* 0x08 */ int mCreditsLeft;
-    /* 0x0C */ tPopupElement mItemName;
-    /* 0x14 */ tPopupElement mItemType;
-    /* 0x1C */ tPopupElement mQuestion;
 };
 
 #endif /* FE_FEPOPUP_H */
