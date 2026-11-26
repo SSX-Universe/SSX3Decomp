@@ -382,6 +382,14 @@ void cWScriptMan::updateMissionPoints(int points, int goal)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", updateMissionCount__11cWScriptManii);
+#ifdef SKIP_ASM
+void cWScriptMan::updateMissionCount(int count, int max)
+{
+    MissionCountEnable = true;
+    MissionCount = count;
+    MissionCountMax = max;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", updateMissionTicks__11cWScriptManii);
 
