@@ -7,6 +7,7 @@
 #include "_Unknown/cAppModule.h"
 
 class cFlagManager;
+class cFont;
 class cAI;
 class cBXNash;
 class cCutSceneTransitionMan;
@@ -77,6 +78,7 @@ public:
     void setState(int state, int startupFlag, bool update);
     void updateState();
     cAI* getAI() { return AI; }
+    cFont* getDebugFont() { return DebugFont; }
     int getCurrentState();
     cGameState* getCurrentStateInstance() { return mCurrentState; }
     cBXNash* getNash() { return BXNash; }
@@ -96,7 +98,7 @@ public:
     /* 0x10 */ cWorld* World; // PSP 0x18
     /* 0x14 */ char Unknown14[0xC];
     /* 0x20 */ cBXNash* BXNash;
-    /* 0x24 */ char Unknown24[0x4];
+    /* 0x24 */ cFont* DebugFont; // PSP 0x2C
     /* 0x28 */ cReplay* Replay; // PSP 0x30
     /* 0x2C */ char Unknown2C[0x14];
     /* 0x40 */ cMultiParticleMan* MultiParticleMan;
