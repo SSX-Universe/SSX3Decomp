@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ui/uistate.h"
+#include "bx/bxstring.h"
 
 class cUIThing;
 class cUIText;
@@ -137,7 +138,10 @@ public:
     /* 0x144 */ eKeyStateType meSkipState;
     /* 0x148 */ bool mbRegular[84];
     /* 0x298 */ bool mbAlternate[84];
-    /* 0x3E8 */ char Unknown3E8[0x50];
+    /* 0x3E8 */ char Unknown3E8[0x3C];
+    /* 0x424 */ cBXString mszStatic;
+    /* 0x428 */ unsigned short* mpustrStatic;
+    /* 0x42C */ char Unknown42C[0xC];
     /* 0x438 */ bool mbReferEventsToParent;
 };
 
