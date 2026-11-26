@@ -1,7 +1,9 @@
 #ifndef OBJECT_KEYFRAMEANIM_H
 #define OBJECT_KEYFRAMEANIM_H
+#pragma interface
 
 #include "common.h"
+#include "vector.h"
 
 struct tAnimRecord;
 
@@ -9,12 +11,20 @@ struct tAnimRecord;
 // at 0x00490AF0.
 class cAnimFrame {
 public:
-    virtual ~cAnimFrame();
+    virtual ~cAnimFrame() {}
 
     /* 0x00 */ char Unknown00[0x40]; // cAnimFrameState base
     /* 0x40 */ const tAnimRecord* AnimRecord;
     /* 0x44 */ float Vals[16];
     // vtable pointer at 0x84
+};
+
+// A keyframed animation that also builds a transform matrix for a mesh.
+class cMeshAnimFrame : public cAnimFrame {
+public:
+    virtual ~cMeshAnimFrame();
+
+    /* 0x90 */ t4Matrix FrameMatrix;
 };
 
 #endif /* OBJECT_KEYFRAMEANIM_H */
