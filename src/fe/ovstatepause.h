@@ -27,10 +27,12 @@ public:
 };
 
 class cUIPair;
+class cUIListBox;
 
 class cOVState_PAUSE_OPTIONS : public cOVTemplate_PauseMenu {
 public:
     int onWidgetPair(cUIPair* pair, unsigned int event);
+    int onWidgetListBox(cUIListBox* listBox, unsigned int event);
 };
 
 class cOVState_PAUSE_ONLINE_ERROR : public cOVTemplate_PauseMenu {
