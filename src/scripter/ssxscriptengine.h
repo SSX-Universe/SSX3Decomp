@@ -287,6 +287,7 @@ public:
     void OnReleaseRequest(int requestHandle, void* pData);
     void DeInit();
     void ResetNISList(eNISList list);
+    int GetNISListPlayState(eNISList list);
     void ClearNISPlayListState();
     int GetNextAvailableAsyncBankID();
     void UpdateLoad();
