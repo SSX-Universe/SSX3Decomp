@@ -5,12 +5,13 @@
 
 INCLUDE_ASM("be/beintnetwork", getThis__19cBENetworkInterface);
 #ifdef SKIP_ASM
-// Same behaviour, 92-93%: retail stores the inlined constructor's fields before `instance`, this build
-// stores `instance` first (see docs/problematic_functions.md, the getThis singletons).
+// The singleton, created on first use. Its constructor leaves bIsActive alone; it is cleared here (as in the
+// PSP build).
 cBENetworkInterface* cBENetworkInterface::getThis()
 {
     if (instance == 0) {
         instance = new ("BENetworkInt", 0, 0) cBENetworkInterface;
+        instance->bIsActive = false;
     }
     return instance;
 }

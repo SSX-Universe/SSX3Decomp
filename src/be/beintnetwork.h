@@ -9,6 +9,7 @@ class cBENetworkInterface : public cBEInterface {
 public:
     virtual void submit();
     virtual void discard();
+    cBENetworkInterface() : cBEInterface(kNoInit) {}
     static cBENetworkInterface* getThis();
 
     static cBENetworkInterface* instance;
