@@ -26,6 +26,11 @@ public:
     void onCreateScreen();
 };
 
+class cOVState_PAUSE_ONLINE_ERROR : public cOVTemplate_PauseMenu {
+public:
+    bool onGainTransition(bool bFirstTime);
+};
+
 class cOVState_PAUSE_QUICKPLAY : public cOVTemplate_PauseMenu {
 public:
     void onCreateScreen();

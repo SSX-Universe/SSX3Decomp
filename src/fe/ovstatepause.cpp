@@ -125,6 +125,12 @@ INCLUDE_ASM("fe/ovstatepause", onWidgetPair__22cOVState_PAUSE_OPTIONSP7cUIPairUi
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__27cOVState_PAUSE_ONLINE_ERROR);
 
 INCLUDE_ASM("fe/ovstatepause", onGainTransition__27cOVState_PAUSE_ONLINE_ERRORb);
+#ifdef SKIP_ASM
+bool cOVState_PAUSE_ONLINE_ERROR::onGainTransition(bool bFirstTime)
+{
+    return true;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", func_001FAF10);
 
