@@ -210,6 +210,31 @@ void cRiderMetrix::resetComboChain()
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", addToComboChain__12cRiderMetrixi);
+#ifdef SKIP_ASM
+// Each link of the chain adds 0.05 to the multiplier on its points, between 0.5 and 2.
+void cRiderMetrix::addToComboChain(int points)
+{
+    if (points > 0)
+    {
+        int numCombos = ++NumCombos;
+        float multiplier = (numCombos + 10.0f) * 0.05f;
+        float lowest = 0.5f;
+        float highest = 2.0f;
+        float clamped = multiplier >= lowest ? (multiplier <? highest) : lowest;
+        ComboResetDelay = -1.0f;
+        ComboPoints += static_cast<int>(points * clamped);
+        if (HUDfx)
+        {
+            int shownPoints = 0;
+            if (!HUDfx[kHFX_PotentialComboPoints].isFree())
+            {
+                shownPoints = HUDfx[kHFX_PotentialComboPoints].DisplayInt;
+            }
+            HUDfx[kHFX_PotentialComboPoints].setAsync(kHFX_PotentialComboPoints, shownPoints, 0.0f, numCombos);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", cancelComboChainReset__12cRiderMetrix);
 #ifdef SKIP_ASM
