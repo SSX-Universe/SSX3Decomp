@@ -1,4 +1,6 @@
 #include "common.h"
+#include "bx/hashname.h"
+#include "ui/uiscreen.h"
 #include "ui/uistate.h"
 #include <string.h>
 #include "fe/fefullkeyboard.h"
@@ -160,6 +162,20 @@ INCLUDE_ASM("fe/fefullkeyboard", func_001CCF00);
 INCLUDE_ASM("fe/fefullkeyboard", cKeyboardPopup_setStatic);
 
 INCLUDE_ASM("fe/fefullkeyboard", setStatic__14cKeyboardPopupUi);
+#ifdef SKIP_ASM
+// Shows a string above the keyboard; before the screen exists, the ID is kept for later.
+void cKeyboardPopup::setStatic(unsigned int stringID)
+{
+    if (!mpScreen) {
+        muiStatic = stringID;
+        return;
+    }
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("StaticValue")));
+    if (text) {
+        text->setUnicodeStringByID(stringID);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", setMaxCharacters__14cKeyboardPopupi);
 #ifdef SKIP_ASM

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,313 | 15.33% |
+| Matching | 2,315 | 15.34% |
 | Partial | 46 | 0.30% |
-| Not started | 12,733 | 84.37% |
+| Not started | 12,731 | 84.36% |
 | **Total** | **15,092** | |
 
-Code matched: 159,808 of 3,321,884 bytes (4.81%).
+Code matched: 160,024 of 3,321,884 bytes (4.82%).
 
 ## Per-file summary
 
@@ -38,7 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 31 | 1 | 82 | 114 |
 | `replay/replay` | 27 | 2 | 26 | 55 |
 | `object/movenode` | 28 | 0 | 33 | 61 |
-| `be/beintplayer` | 22 | 2 | 32 | 56 |
+| `be/beintplayer` | 23 | 2 | 31 | 56 |
 | `inseq/inseq` | 22 | 0 | 89 | 111 |
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
@@ -48,11 +48,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fememcard` | 17 | 1 | 48 | 66 |
 | `be/beintnewrace` | 17 | 0 | 13 | 30 |
 | `be/beintstat` | 17 | 0 | 22 | 39 |
+| `fe/fefullkeyboard` | 17 | 0 | 31 | 48 |
 | `sound/bankmanager` | 17 | 0 | 12 | 29 |
 | `world/worldview` | 15 | 2 | 11 | 28 |
 | `ai/ai` | 16 | 0 | 44 | 60 |
 | `animation/animsequencer` | 16 | 0 | 22 | 38 |
-| `fe/fefullkeyboard` | 16 | 0 | 32 | 48 |
 | `object/modifierblock` | 16 | 0 | 12 | 28 |
 | `object/particlenode` | 16 | 0 | 9 | 25 |
 | `path/pathsys` | 16 | 0 | 15 | 31 |
@@ -5589,7 +5589,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintplayer`
 
-22 matching, 2 partial, 32 not started (56 total)
+23 matching, 2 partial, 31 not started (56 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5597,6 +5597,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::setRiderCheatCharID(int, int)` | Matching | 100.00% | 64 |
 | `cBENewPlayerInterface::setPlayerCharID(int, int)` | Matching | 100.00% | 64 |
 | `cBENewPlayerInterface::setControllerMapping(int, int)` | Matching | 100.00% | 64 |
+| `cBENewPlayerInterface::resetFromMissionMan(int)` | Matching | 100.00% | 112 |
 | `cBENewPlayerInterface::getHumanRider(bool)` | Matching | 99.76% | 168 |
 | `cBENewPlayerInterface::cBENewPlayerInterface(void)` | Matching | 99.38% | 64 |
 | `cBENewPlayerInterface::getLastHub(int) const` | Partial | 99.33% | 120 |
@@ -6067,7 +6068,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fefullkeyboard`
 
-16 matching, 0 partial, 32 not started (48 total)
+17 matching, 0 partial, 31 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6084,6 +6085,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cKeyboardPopup::checkAndFixConflict` | Matching | 100.00% | 64 |
 | `cKeyboardPopup::~cKeyboardPopup(void)` | Matching | 96.15% | 104 |
 | `cKeyboardPopup::setPasswordText(char *)` | Matching | 96.15% | 104 |
+| `cKeyboardPopup::setStatic(unsigned int)` | Matching | 95.77% | 104 |
 | `cKeyboardPopup::onGainFocus(cUIState *)` | Matching | 95.45% | 88 |
 | `cKeyboardPopup::setScale(cUIText *)` | Matching | 95.45% | 88 |
 | `cKeyboardPopup::setIncludeKey(eScreenFullKeyboard, bool, eKeyStateType)` | Matching | 93.75% | 64 |

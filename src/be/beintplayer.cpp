@@ -332,4 +332,12 @@ void cBENewPlayerInterface::setToMissionMan(int rider)
 #endif
 
 INCLUDE_ASM("be/beintplayer", resetFromMissionMan__21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+// Turns a mission rider back into a normal player.
+void cBENewPlayerInterface::resetFromMissionMan(int rider)
+{
+    cBELibrary::playerDB[getPlayerID(rider)].cCharacterID = 0;
+    cBELibrary::playerDB[getPlayerID(rider)].iIsMissionMan = 0;
+}
+#endif
 

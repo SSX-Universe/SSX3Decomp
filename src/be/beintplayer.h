@@ -46,6 +46,7 @@ public:
     int getPlayerCharID(int player) const;
     int getPlayerCheatCharID(int player) const;
     int getRiderCharID(int rider) const;
+    void resetFromMissionMan(int rider);
     void setRiderCheatCharID(int rider, int cheatCharID);
     int getRiderCheatCharID(int rider) const;
     int getControllerMapping(int rider) const;
