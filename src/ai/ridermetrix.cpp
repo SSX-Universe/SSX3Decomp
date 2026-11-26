@@ -4,6 +4,7 @@
 #include "eamath.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
+#include "wscript/wscriptman.h"
 
 #ifdef SKIP_ASM
 // gDoCashAward and gPointsToCash in the PSP build; inlined on PS2. In game mode 4 on path 0, points pay cash.
@@ -425,6 +426,18 @@ INCLUDE_ASM("ai/ridermetrix", update__12cRiderMetrix);
 INCLUDE_ASM("ai/ridermetrix", updateStaticHUD__12cRiderMetrix);
 
 INCLUDE_ASM("ai/ridermetrix", addTrick__12cRiderMetrixPC13tTrickNameDefb);
+#ifdef SKIP_ASM
+// Writes the trick's display name into name.
+void gGenTrickName(char* name, const tTrickNameDef* trick, int size);
+
+void cRiderMetrix::addTrick(const tTrickNameDef* trick, bool repeat)
+{
+    char name[256];
+    gGenTrickName(name, trick, 255);
+    addHUDfx(kHFX_TrickName, name, 3.0f, repeat);
+    cWScriptMan::TheWScriptMan->eventTrick(trick);
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", addGrab__12cRiderMetrix14eTrickNameGrab);
 #ifdef SKIP_ASM
