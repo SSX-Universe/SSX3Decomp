@@ -5,6 +5,7 @@
 #include "bx/appman.h"
 
 class cGame;
+class cLoadIndicator;
 class cGameModeMan;
 class cMCOverlayManager;
 class cFEAsyncManager;
@@ -18,6 +19,7 @@ public:
     void startGameLoad();
     void initload();
     cGame* getGame() { return Game; }
+    cLoadIndicator* getLoadIndicator() { return LoadIndicator; }
     cMCOverlayManager* getMCManager();
     cFELocale* getFELocale() { return FELocale; }
     cFEAsyncManager* GetFEAsyncManager() { return FEAsyncManager; }
@@ -27,7 +29,9 @@ public:
     /* 0x84 */ cGame* Game;
     /* 0x88 */ char Unknown88[0x4];
     /* 0x8C */ cFELocale* FELocale; // PSP 0x90
-    /* 0x90 */ char Unknown90[0x30];
+    /* 0x90 */ char Unknown90[0x14];
+    /* 0xA4 */ cLoadIndicator* LoadIndicator; // PSP name from its accessor
+    /* 0xA8 */ char UnknownA8[0x18];
     /* 0xC0 */ cGameModeMan* GameModeMan; // PSP 0xBC
     /* 0xC4 */ char UnknownC4[0x58];
     /* 0x11C */ cFEAsyncManager* FEAsyncManager; // PSP name from its accessor
