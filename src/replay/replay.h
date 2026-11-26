@@ -39,6 +39,7 @@ public:
 class cReplay {
 public:
     cReplayCache* addCache();
+    void writeInputStart();
     cReplayFrame* findFrame(int tick);
     void restoreFrame(cReplayFrame* frame);
     void addReplayFrame(cReplayFrame* frame);
@@ -104,6 +105,13 @@ public:
     /* 0x63C */ char Unknown63C[0x8]; // WriteBlock, WriteTmp
     /* 0x644 */ char* WriteSrc;
     /* 0x648 */ int WriteSrcSize;
+    /* 0x64C */ char Unknown64C[0x8]; // WriteSize, WriteData
+    /* 0x654 */ int WriteIndex;
+    /* 0x658 */ int WriteIndexMax;
+    /* 0x65C */ char Unknown65C[0x10]; // WriteFrame, WriteBlockData, WriteBlockDataSize, WriteFrameCount
+    /* 0x66C */ void* WriteCmdFrame; // tControlCmd* in the PSP build
+    /* 0x670 */ int WriteCmdFrameSize;
+    /* 0x674 */ void* WriteCacheSave; // tReplayCacheSave* in the PSP build
 };
 
 int findPlayerId(int index);
