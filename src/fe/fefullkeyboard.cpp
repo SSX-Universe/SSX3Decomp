@@ -9,6 +9,15 @@
 INCLUDE_ASM("fe/fefullkeyboard", __14cKeyboardPopupP9cUIEngineP8cUIStatebUc);
 
 INCLUDE_ASM("fe/fefullkeyboard", _$_14cKeyboardPopup);
+#ifdef SKIP_ASM
+cKeyboardPopup::~cKeyboardPopup()
+{
+    if (mpustrStatic) {
+        delete[] mpustrStatic;
+        mpustrStatic = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", onCreateScreen__14cKeyboardPopup);
 
