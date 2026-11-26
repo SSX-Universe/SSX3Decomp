@@ -43,6 +43,7 @@ public:
     void addEffectModifier(cEffectModifier* modifier);
     void addTransformModifier(cTransformModifier* modifier);
 
+    virtual void signal(int signal, float value);
     virtual const tBoundBox* getBoundBox() const;
     virtual void updateAnimState();
     virtual void setupOverlapSystem();
