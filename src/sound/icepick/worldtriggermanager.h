@@ -29,6 +29,8 @@ public:
     bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
     bool InUse() const { return m_bInUse; }
     void SetInUse(bool inUse) { m_bInUse = inUse; }
+    void Touch(bool touch) { m_bTouch = touch; }
+    void Reset();
     void Stop();
     void SwapTriggerToString(int type, char* text);
     bool SameTriggerInstance(int objectRef, int volNum, int viewPort);
@@ -36,9 +38,16 @@ public:
     /* 0x00 */ bool m_bInUse;
     /* 0x04 */ int m_iObjectRef;
     /* 0x08 */ int m_iVolNum;
-    /* 0x0C */ char Unknown0C[0x30];
+    /* 0x0C */ char Unknown0C[0x24];
+    /* 0x30 */ int m_iAudioHandle;
+    /* 0x34 */ bool m_bTouch;
+    /* 0x38 */ char Unknown38[0x4];
     /* 0x3C */ int m_iViewPort; // PSP 0x38
-    /* 0x40 */ char Unknown40[0x30];
+    /* 0x40 */ char m_iSwapString[31]; // PSP 0x3C
+    /* 0x60 */ int m_iBankReference;
+    /* 0x64 */ int m_iPatchReference;
+    /* 0x68 */ float m_iLastAnimFrame;
+    /* 0x6C */ bool m_bLastAnimFrameDecrease;
 };
 
 // Tracks which world sound triggers the camera is in. Size 0x344. Same layout as the PSP build, with 4-byte bools.

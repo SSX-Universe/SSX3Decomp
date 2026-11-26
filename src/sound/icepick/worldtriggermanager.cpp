@@ -1,5 +1,6 @@
 #include "common.h"
 #include "bx/memman.h"
+#include "string.h"
 #include "sound/icepick/worldtriggermanager.h"
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", WORLDTRIGGERMANAGER_Init__Fv);
@@ -53,6 +54,19 @@ void cWorldTriggerInstance::SwapTriggerToString(int type, char* text)
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Reset__21cWorldTriggerInstance);
+#ifdef SKIP_ASM
+void cWorldTriggerInstance::Reset()
+{
+    SetInUse(false);
+    Touch(false);
+    m_iAudioHandle = -1;
+    strcpy(m_iSwapString, "");
+    m_iBankReference = 0;
+    m_iPatchReference = 0;
+    m_iLastAnimFrame = -1.0f;
+    m_bLastAnimFrameDecrease = false;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", __20cWorldTriggerManager);
 
