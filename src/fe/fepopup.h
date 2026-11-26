@@ -61,9 +61,11 @@ public:
     /* 0x6C */ bool mAccept;
 };
 
-class cScreenPopup {
+class cScreenPopup : public cUIState {
 public:
-    bool onLoseTransition();
+    virtual ~cScreenPopup();
+    virtual bool onLoseTransition();
+    virtual void onRender2D();
     void hideWidgetSafe(cUIThing* thing);
     void showWidgetSafe(cUIThing* thing);
     void adjustButtonPosition();
@@ -72,7 +74,7 @@ public:
     void getStringSize(cUIText* text, tRect* rect);
     void setPrivateDefaultOption(cUIMenu* menu, int option, ePopupType type);
 
-    /* 0x000 */ char Unknown000[0x70];
+    /* 0x048 */ char Unknown048[0x28];
     /* 0x070 */ cUIGroup* mpButtonGroup;
     /* 0x074 */ char Unknown074[0x138];
     /* 0x1AC */ t3Vector mvPosButtons;
