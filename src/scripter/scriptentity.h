@@ -50,6 +50,8 @@ class cScriptObjCameraManager;
 class cScriptEntityCamera : public cScriptEntity {
 public:
     cScriptEntityCamera();
+    void OnInSeqLock(cScriptPlayerEntity* pEntity, int type);
+    void OnInSeqRelease(cScriptPlayerEntity* pEntity, int type);
 
     /* 0x0C */ int mSubType;
     /* 0x10 */ cScriptObjCameraManager* mpCamManager;
