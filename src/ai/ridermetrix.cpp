@@ -555,6 +555,33 @@ INCLUDE_ASM("ai/ridermetrix", evLateSpin__12cRiderMetrixb);
 INCLUDE_ASM("ai/ridermetrix", evLand__12cRiderMetrixbT1ii);
 
 INCLUDE_ASM("ai/ridermetrix", evTakeoff__12cRiderMetrixbT1);
+#ifdef SKIP_ASM
+// Leaving the ground off an uber grind keeps the trick going; otherwise the ground trick is scored.
+float cRiderMetrix::evTakeoff(bool isFakie, bool isPipe)
+{
+    float result = 0.0f;
+    eTrickNameUberGrind uberGrind = CurTrickUberGrind;
+    int railslideMode = CurTrickRailslideMode;
+    int pressMode = CurTrickPressMode;
+    if (uberGrind)
+    {
+        CurTrickSpinAng = 0.0f;
+        CurTrickRailslideDist = -1.0f;
+        CurTrickRailslideMode = 0;
+    }
+    else
+    {
+        result = earnNameAndPoints(false, false, 0, 0, true);
+        resetCurTrick();
+    }
+    InitTrickRailslideMode = railslideMode;
+    InitTrickPressMode = pressMode;
+    InitTrickIsPipe = isPipe;
+    InitTrickIsFakie = isFakie;
+    CurTrickAirSec = 0.0f;
+    return result;
+}
+#endif
 
 INCLUDE_RODATA("ai/ridermetrix", D_00457820);
 
