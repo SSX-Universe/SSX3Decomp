@@ -24,6 +24,7 @@ struct tWorldMemBlock {
 // Owns a pool of world memory blocks. Only what decompiled code uses is declared.
 class cWorldBlockAllocator {
 public:
+    ~cWorldBlockAllocator();
     void releaseBlock(tWorldMemBlock* block);
 
     /* 0x00 */ unsigned int m_uiBlockSize;
@@ -52,7 +53,7 @@ public:
     ~cWorldMemoryMan();
     void deactivateSectionMem(unsigned int section);
 
-    /* 0x00 */ char Unknown00[0x3C]; // m_BlockAllocator[3]
+    /* 0x00 */ cWorldBlockAllocator m_BlockAllocator[3];
     /* 0x3C */ cSectionBlockAllocator* m_pSectionAllocator[64];
 };
 
