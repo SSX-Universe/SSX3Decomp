@@ -111,6 +111,14 @@ enum eCamAlgoType {
 // The base of every camera algorithm. Names from the PSP build. The vtable pointer follows the members.
 class cCameraAlgorithm {
 public:
+    cCameraAlgorithm()
+    {
+        View = getDefaultView();
+        Near = 10.0f;
+        Far = 30000.0f;
+        AlgorithmType = CAMERA_ALGORITHM_GENERIC;
+    }
+    float getDefaultView();
     virtual ~cCameraAlgorithm();
     virtual tPose getPose();
     virtual void snap(int viewIndex);

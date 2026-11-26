@@ -2,6 +2,15 @@
 #include "camera/cameraalgorithms.h"
 
 INCLUDE_ASM("camera/cameraalgorithms", __21cBasicCameraAlgorithm);
+#ifdef SKIP_ASM
+cBasicCameraAlgorithm::cBasicCameraAlgorithm()
+{
+    Pitch = 0.0f;
+    Heading = 0.0f;
+    Position = t4Vector::Origin;
+    AlgorithmType = CAMERA_ALGORITHM_BASIC;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgorithms", getPose__21cBasicCameraAlgorithm);
 
