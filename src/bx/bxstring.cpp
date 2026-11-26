@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/bxstring.h"
 #include <string.h>
+#include <ctype.h>
 
 INCLUDE_ASM("bx/bxstring", __9cBXStringRC9cBXString);
 #ifdef SKIP_ASM
@@ -167,6 +168,18 @@ INCLUDE_ASM("bx/bxstring", cBXString_FindFirstOf);
 INCLUDE_ASM("bx/bxstring", func_00318CE8);
 
 INCLUDE_ASM("bx/bxstring", makeUpper__9cBXString);
+#ifdef SKIP_ASM
+void cBXString::makeUpper()
+{
+    copyBeforeWrite();
+    char* ch = Str;
+    int i = getData()->DataLength;
+    while (--i >= 0) {
+        *ch = toupper(*ch);
+        ch++;
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", func_00318D90);
 

@@ -4859,6 +4859,7 @@ ln2HI = 0x004991B8; // size:0x8
 ln2LO = 0x004991C0; // size:0x8
 __infinity = 0x00499680; // size:0x8
 __fdlib_version = 0x00499688; // size:0x4
+_ctype_ = 0x00499C80; // size:0x101
 sn___infinity = 0x0049A898; // size:0x8
 __mprec_tens = 0x0049A8F8;
 __mprec_bigtens = 0x0049A9C0;
