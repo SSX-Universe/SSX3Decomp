@@ -3,9 +3,11 @@
 
 #include "common.h"
 #include "object/objnode.h"
+#include "vector.h"
 #include "wscript/wscriptman.h"
 
 struct tInstanceRecord;
+class cGridMesh;
 
 // How a kind of flag moves (members used so far; PSP size 0x58).
 struct tFlagState {
@@ -20,13 +22,17 @@ public:
     void readFromReplayFrame(cBxReplayFrame* frame);
     bool Empty() { return mCurrentNumInstances == 0; }
     bool RemoveFlag(tInstanceRecord* instance);
+    void PurgeMesh();
 
     bool SameKind(tFlagState* state, tInstanceRecord* instance);
 
     /* 0x00 */ tFlagState mFlagData;
     /* 0x58 */ tResourceID mModelID;
     /* 0x5C */ int mCurrentNumInstances;
-    /* 0x60 */ char Unknown60[0x128];
+    /* 0x60 */ cGridMesh* mGridMesh;
+    /* 0x64 */ char Unknown64[0x10];
+    /* 0x74 */ t3Vector* mVerts;
+    /* 0x78 */ char Unknown78[0x110];
 };
 
 // Keeps all the flags of the world. Only the members used by decompiled code are declared.
