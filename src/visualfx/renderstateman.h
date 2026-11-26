@@ -133,6 +133,9 @@ public:
     static void setCustomIrradiance(const char* name);
     static void setInNIS(bool inNIS);
     static bool m_inNIS;
+    static bool m_hasCustomIrradiance;
+    // A name that replaces the world painter's irradiance names while m_hasCustomIrradiance is set.
+    static char m_customIrradiance[8];
 };
 
 #endif /* VISUALFX_RENDERSTATEMAN_H */
