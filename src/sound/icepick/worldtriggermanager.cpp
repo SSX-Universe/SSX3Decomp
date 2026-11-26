@@ -2,6 +2,8 @@
 #include "bx/memman.h"
 #include "string.h"
 #include "sound/icepick/worldtriggermanager.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", WORLDTRIGGERMANAGER_Init__Fv);
 #ifdef SKIP_ASM
@@ -127,6 +129,20 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleCollision__20cWorldTrigge
 INCLUDE_ASM("sound/icepick/worldtriggermanager", TriggerToPatch__20cWorldTriggerManageriRiT2Rbi20eTriggerToPatchCheck);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", AdvancedTriggerToPatch__20cWorldTriggerManageriRiT2Rbi);
+#ifdef SKIP_ASM
+bool cWorldTriggerManager::AdvancedTriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int viewPort)
+{
+    bool result = false;
+    patch = 0;
+    instance = 0;
+    flag = false;
+    if (trigger == 77) {
+        flag = true;
+        result = cAudioInterface::bxAudio()->func_002A34D0(0, true, viewPort);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTriggerToString__20cWorldTriggerManageriPc);
 

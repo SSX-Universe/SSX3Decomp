@@ -59,6 +59,7 @@ class cWorldTriggerManager {
 public:
     bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
     cWorldTriggerManager();
+    bool AdvancedTriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int viewPort);
     cWorldTriggerInstance* GetFreeInstance();
     bool PlayingTriggerInstance(int objectRef, int volNum, cWorldTriggerInstance* skip);
     bool AfterCollisionTrigger(int trigger);

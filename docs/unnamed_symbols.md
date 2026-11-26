@@ -72,3 +72,4 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - `func_003150B0` (animation/gameanimmap): an empty function; DevvyDont calls it `cGameAnimMap::testResolve`. Not in the PSP build.
 - `func_00320950`, `func_00320958` (_Unknown): empty functions; DevvyDont calls them `cExecutionMan::prepause`/`postpause`. Not in the PSP build.
 - `func_0028F140` (sound/ssxmusic): a `cSSXAudio` method that takes a state number (0-9), stores it at 0x6290 and does nothing if it is unchanged; the title screen calls it with 0. Probably sets the music state.
+- `0x002A34D0` `cSSXAudio::func_002A34D0(cRider*, bool flag, int viewPort)` (sound/ssxSpeech): plays a speech line for the rider, or for the view port's focus rider when it is null; `AdvancedTriggerToPatch` calls it for trigger 77. Real name and return type unknown (declared bool).
