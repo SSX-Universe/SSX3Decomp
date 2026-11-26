@@ -3,6 +3,7 @@
 #include "sound/audiointerface.h"
 #include "main/ssxapp.h"
 #include "camera/camera.h"
+#include "eamath.h"
 
 INCLUDE_ASM("sound/ssxAudio", func_00284BA0);
 
@@ -69,6 +70,12 @@ INCLUDE_ASM("sound/ssxAudio", ResetAudioVariables__9cSSXAudio);
 INCLUDE_ASM("sound/ssxAudio", func_002872A8);
 
 INCLUDE_ASM("sound/ssxAudio", Volume2Float__9cSSXAudioi);
+#ifdef SKIP_ASM
+float cSSXAudio::Volume2Float(int volume)
+{
+    return bracket(0.0f, volume * (1.0f / 11.0f), 1.0f);
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", func_00287410);
 
