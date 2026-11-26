@@ -2,6 +2,7 @@
 #include "camera/cameracontroller.h"
 #include "scripter/ssxscriptengine.h"
 #include "main/game.h"
+#include "object/objnode.h"
 #include "ai/ai.h"
 #include "ai/focusbox.h"
 #include "main/gamestate.h"
@@ -93,6 +94,18 @@ INCLUDE_ASM("main/game", func_00230558);
 INCLUDE_ASM("main/game", stopReplay__5cGame);
 
 INCLUDE_ASM("main/game", renderBuckets__5cGame);
+#ifdef SKIP_ASM
+// The order the object buckets are drawn in; the real name isn't known.
+extern const int D_004428D8[6];
+
+void cGame::renderBuckets()
+{
+    cBucketMan& buckets = TheBucketMan;
+    for (int i = 0; i < 6; i++) {
+        buckets.renderBucket(D_004428D8[i]);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/game", getTransitionMan__5cGamei);
 #ifdef SKIP_ASM
