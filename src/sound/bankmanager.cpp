@@ -45,6 +45,28 @@ INCLUDE_ASM("sound/bankmanager", DeallocMem__13cBankInstance);
 INCLUDE_ASM("sound/bankmanager", func_0028B6C8);
 
 INCLUDE_ASM("sound/bankmanager", UnshareBank__13cBankInstance);
+#ifdef SKIP_ASM
+// Takes the bank out of the ring of banks that share its sound memory and clears its memory fields.
+void cBankInstance::UnshareBank()
+{
+    if (mpNext == 0) {
+        return;
+    }
+    mpMainMemData = 0;
+    mMainMemDataSize = 0;
+    mSoundMemHandle = -1;
+    mAllocLocation = 0;
+    if (mpNext == mpPrev) {
+        mpNext->mpNext = 0;
+        mpNext->mpPrev = 0;
+    } else {
+        mpNext->mpPrev = mpPrev;
+        mpPrev->mpNext = mpNext;
+    }
+    mpPrev = 0;
+    mpNext = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", Attach__13cBankInstancePci);
 #ifdef SKIP_ASM
