@@ -3,12 +3,19 @@
 
 #include "common.h"
 
-struct tVisCurtainRecord;
+// A vis curtain in the occlusion manager's list. The PSP record holds geometry in front of these.
+struct tVisCurtainRecord {
+    /* 0x00 */ char Unknown00[0xBC];
+    /* 0xBC */ tVisCurtainRecord* m_pNext;
+    /* 0xC0 */ tVisCurtainRecord* m_pPrev;
+};
 
 // Occlusion by vis curtains. Only the members used by decompiled code are declared.
 class cOcclusionMan {
 public:
     cOcclusionMan();
+
+    void addVisCurtain(tVisCurtainRecord* pRecord);
 
     /* 0x000 */ tVisCurtainRecord* m_pPlanes;
     /* 0x004 */ int m_iNumPlanes;
