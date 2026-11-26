@@ -228,6 +228,13 @@ void cBXScriptEngine::OnInSeqRemoteScriptPlayerDiscard(cScriptPlayerMain* pPlaye
 #endif
 
 INCLUDE_ASM("scripter/bxscriptengine", GetRequestUserData__15cBXScriptEngineP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+void* cBXScriptEngine::GetRequestUserData(cScriptPlayerMain* pPlayer)
+{
+    tScriptRequestInfo* request = static_cast<tScriptRequestInfo*>(pPlayer->mpUserData);
+    return request->pUserData;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282BC0);
 
