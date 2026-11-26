@@ -29,6 +29,15 @@ void cWorldLightMan::purgeLightCache()
 INCLUDE_ASM("visualfx/worldlightman", func_002F5400);
 
 INCLUDE_ASM("visualfx/worldlightman", flushOverlapCache__14cWorldLightMan);
+#ifdef SKIP_ASM
+void cWorldLightMan::flushOverlapCache()
+{
+    for (unsigned int i = 0; i < 8; i++)
+    {
+        OverlapNodeList[i].RID = 0xFFFFFFFF;
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/worldlightman", func_002F59D0);
 

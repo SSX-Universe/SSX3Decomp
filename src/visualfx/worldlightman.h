@@ -11,7 +11,7 @@ struct tWorldPainterQuery;
 
 // Size 0x40.
 struct tOverlapListNode {
-    /* 0x00 */ int RID; // tResourceID
+    /* 0x00 */ unsigned int RID; // tResourceID::m_ID
     /* 0x04 */ int iTick;
     /* 0x10 */ tBoundBox box;
     /* 0x30 */ cOverlapList* pOverlapList;
@@ -23,6 +23,7 @@ class cWorldLightMan {
 public:
     ~cWorldLightMan();
     void purgeLightCache();
+    void flushOverlapCache();
     void IntersectLights(const t4Vector& position, cOverlapList* overlapList, tLightRecord** lights, int maxLights);
 
     /* 0x00 */ cBXNash* m_pNash;
