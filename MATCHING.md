@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,192 | 14.52% |
+| Matching | 2,201 | 14.58% |
 | Partial | 46 | 0.30% |
-| Not started | 12,854 | 85.17% |
+| Not started | 12,845 | 85.11% |
 | **Total** | **15,092** | |
 
-Code matched: 148,216 of 3,321,884 bytes (4.46%).
+Code matched: 148,288 of 3,321,884 bytes (4.46%).
 
 ## Per-file summary
 
@@ -33,10 +33,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 41 | 3 | 1 | 45 |
+| `main/gamerender` | 33 | 0 | 61 | 94 |
 | `ai/rider` | 31 | 1 | 82 | 114 |
 | `be/beintmission` | 25 | 0 | 27 | 52 |
 | `be/beintplayer` | 22 | 2 | 32 | 56 |
-| `main/gamerender` | 24 | 0 | 70 | 94 |
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
 | `inseq/inseq` | 20 | 0 | 91 | 111 |
@@ -6590,7 +6590,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamerender`
 
-24 matching, 0 partial, 70 not started (94 total)
+33 matching, 0 partial, 61 not started (94 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6612,9 +6612,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::getReplay` | Matching | 0.00% | 8 |
 | `cGame::getSurfPropCache` | Matching | 0.00% | 8 |
 | `cGame::getWorldSound` | Matching | 0.00% | 8 |
+| `cGame::getCutSceneTransitionman` | Matching | 0.00% | 8 |
 | `cGame::getFlagManager` | Matching | 0.00% | 8 |
 | `cGame::getPlaybackMan` | Matching | 0.00% | 8 |
 | `cGame::getSectionMan` | Matching | 0.00% | 8 |
+| `cGame::getInputSync` | Matching | 0.00% | 8 |
+| `cGame::getSkyBox` | Matching | 0.00% | 8 |
+| `cGame::getInstanceMan(void) const` | Matching | 0.00% | 8 |
+| `cGame::getOcclusionMan(void) const` | Matching | 0.00% | 8 |
+| `cGame::getWorldLightMan(void) const` | Matching | 0.00% | 8 |
+| `cGame::getLoadIndicator(void) const` | Matching | 0.00% | 8 |
+| `cGame::getControllerUnplugged` | Matching | 0.00% | 8 |
+| `cGame::getViewMan` | Matching | 0.00% | 8 |
 | `cGame::getGameView(unsigned int)` | Matching | 0.00% | 24 |
 | `cGame::getNumGameView` | Matching | 0.00% | 16 |
 | `cGame::getCurrentRenderViewNum` | Matching | 0.00% | 16 |

@@ -109,6 +109,9 @@ INCLUDE_ASM("main/gamerender", func_002442E0);
 INCLUDE_ASM("main/gamerender", func_002442E8);
 
 INCLUDE_ASM("main/gamerender", getCutSceneTransitionman__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getFlagManager__5cGame);
 #ifdef SKIP_ASM
@@ -118,12 +121,24 @@ INCLUDE_ASM("main/gamerender", getFlagManager__5cGame);
 INCLUDE_ASM("main/gamerender", func_00244300);
 
 INCLUDE_ASM("main/gamerender", getPlaybackMan__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getSectionMan__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getInputSync__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getSkyBox__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", func_00244328);
 
@@ -138,16 +153,34 @@ cMultiParticleMan* cGame::getMultiParticleMan() const
 #endif
 
 INCLUDE_ASM("main/gamerender", getInstanceMan__C5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getOcclusionMan__C5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getWorldLightMan__C5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getLoadIndicator__C5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getControllerUnplugged__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getViewMan__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getGameView__5cGameUi);
 #ifdef SKIP_ASM
@@ -155,6 +188,9 @@ INCLUDE_ASM("main/gamerender", getGameView__5cGameUi);
 #endif
 
 INCLUDE_ASM("main/gamerender", getNumGameView__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getCurrentRenderView__5cGame);
 #ifdef SKIP_ASM

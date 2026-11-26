@@ -37,6 +37,10 @@ public:
 class cTransitionMan;
 class cReplay;
 class cFXLoader;
+class cSkyBox;
+class cInputSync;
+class cOcclusionMan;
+class cBXLoadIndicator;
 class cWScriptMan;
 class cPlaybackMan;
 class cUIEngine;
@@ -100,7 +104,15 @@ public:
     cBXNash* getNash() { return BXNash; }
     cWorld* getWorld() { return World; }
     cMultiParticleMan* getMultiParticleMan() const;
-    cInstanceMan* getInstanceMan() { return InstanceMan; }
+    cInstanceMan* getInstanceMan() const { return InstanceMan; }
+    cOcclusionMan* getOcclusionMan() const { return OcclusionMan; }
+    cWorldLightMan* getWorldLightMan() const { return WorldLightMan; }
+    cBXLoadIndicator* getLoadIndicator() const { return LoadIndicator; }
+    cSkyBox* getSkyBox() { return SkyBox; }
+    cInputSync* getInputSync() { return InputSync; }
+    cGameViewMan* getViewMan() { return ViewMan; }
+    cCutSceneTransitionMan* getCutSceneTransitionman() { return CutSceneTransitionMan; }
+    int getControllerUnplugged() { return ControllerUnplugged; }
     cWorldSound* getWorldSound() { return WorldSound; }
     cFlagManager* getFlagManager() { return FlagManager; }
     void setPreloadState(int iNextState);
@@ -114,7 +126,8 @@ public:
     /* 0x04 */ char Unknown04[0x8]; // the vtable pointer is at 0x0
     /* 0x0C */ cAI* AI;
     /* 0x10 */ cWorld* World; // PSP 0x18
-    /* 0x14 */ char Unknown14[0xC];
+    /* 0x14 */ cSkyBox* SkyBox; // PSP 0x1C
+    /* 0x18 */ char Unknown18[0x8];
     /* 0x20 */ cBXNash* BXNash;
     /* 0x24 */ cFont* DebugFont; // PSP 0x2C
     /* 0x28 */ cReplay* Replay; // PSP 0x30
@@ -133,12 +146,14 @@ public:
     /* 0x70 */ cFlagManager* FlagManager;
     /* 0x74 */ char Unknown74[0x4];
     /* 0x78 */ cSectionMan* SectionMan; // PSP 0x7C
-    /* 0x7C */ char Unknown7C[0x8];
+    /* 0x7C */ cInputSync* InputSync; // PSP 0x80
+    /* 0x80 */ char Unknown80[0x4];
     /* 0x84 */ cGameViewMan* ViewMan;
     /* 0x88 */ cInstanceMan* InstanceMan; // PSP 0x8C
-    /* 0x8C */ char Unknown8C[0x4];
+    /* 0x8C */ cOcclusionMan* OcclusionMan;
     /* 0x90 */ cWorldLightMan* WorldLightMan; // PSP 0x94
-    /* 0x94 */ char Unknown94[0x10];
+    /* 0x94 */ cBXLoadIndicator* LoadIndicator; // PSP 0x98
+    /* 0x98 */ char Unknown98[0xC];
     /* 0xA4 */ cMenuSys* MenuSys; // PSP 0xAC
     /* 0xA8 */ char UnknownA8[0x158];
     /* 0x200 */ cGameState* mCurrentState;
@@ -149,7 +164,9 @@ public:
     /* 0x214 */ int mCurrentStateID;
     /* 0x218 */ int mPrevStateID;
     /* 0x21C */ int mPendingStateStartupFlag;
-    /* 0x220 */ char Unknown220[0xC];
+    /* 0x220 */ char Unknown220[0x4];
+    /* 0x224 */ int ControllerUnplugged;
+    /* 0x228 */ char Unknown228[0x4];
 };
 
 #endif /* MAIN_GAME_H */
