@@ -2,8 +2,20 @@
 #include "fe/ovstatemission.h"
 #include "bx/hashname.h"
 #include "ui/uithing.h"
+#include "ui/uiscreen.h"
+#include "ui/uiengine.h"
 
 INCLUDE_ASM("fe/ovstatemission", onCreateScreen__27cOVState_BIGCHALLENGE_START);
+#ifdef SKIP_ASM
+void cOVState_BIGCHALLENGE_START::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("63bc_start"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cOVState::onCreateScreen();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemission", onGainTransition__27cOVState_BIGCHALLENGE_STARTb);
 
