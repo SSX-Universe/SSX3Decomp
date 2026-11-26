@@ -24,9 +24,12 @@ struct tResourceID {
 };
 
 // A pool of collectibles (instance IDs). Size 0x10C.
+class cReplayFramePtr;
+
 class cCollectPool {
 public:
     void init();
+    void writeToReplayFrame(cReplayFramePtr* frame);
 
     /* 0x000 */ unsigned int PoolId;
     /* 0x004 */ int Size;
