@@ -31,6 +31,9 @@ enum eControlState {
     CS_Num = 14,
 };
 
+// One name per eControlState (PSP name).
+extern const char* ControlStateNames[];
+
 class cRider;
 class cReplayFramePtr;
 
