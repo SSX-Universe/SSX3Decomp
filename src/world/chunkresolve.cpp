@@ -1,5 +1,6 @@
 #include "common.h"
 #include "world/chunkresolve.h"
+#include "world/worldinterface.h"
 #include "world/worldcache.h"
 #include "bx/memman.h"
 
@@ -91,6 +92,22 @@ INCLUDE_ASM("world/chunkresolve", resolveSpline__13cChunkResolveP13tSplineRecord
 INCLUDE_ASM("world/chunkresolve", resolveCollideModel__13cChunkResolveG11tResourceIDP19tCollideModelRecord);
 
 INCLUDE_ASM("world/chunkresolve", resolveHalo__13cChunkResolveP11tHaloRecord);
+#ifdef SKIP_ASM
+// Gives the halo its bounding box from its radius.
+bool cChunkResolve::resolveHalo(tHaloRecord* halo)
+{
+    float radius = cWorldInterface::getHaloRadius(halo->m_iFlags & 0x70);
+    halo->m_fvMin.x = halo->m_fvWorldPos.x - radius;
+    halo->m_fvMin.y = halo->m_fvWorldPos.y - radius;
+    halo->m_fvMin.z = halo->m_fvWorldPos.z - radius;
+    halo->m_fvMax.x = halo->m_fvWorldPos.x + radius;
+    halo->m_fvMax.y = halo->m_fvWorldPos.y + radius;
+    halo->m_fvMax.z = halo->m_fvWorldPos.z + radius;
+    halo->m_fOcclude = 0.0f;
+    halo->Unknown44 = 0;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", resolveLight__13cChunkResolveP12tLightRecord);
 #ifdef SKIP_ASM
