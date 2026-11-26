@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/font.h"
+#include "stdio.h"
 
 INCLUDE_ASM("render/font", __5cFontPCci);
 
@@ -20,8 +21,16 @@ INCLUDE_ASM("render/font", purge__5cFont);
 INCLUDE_ASM("render/font", downloadTexture__5cFontPC5SHAPE);
 
 INCLUDE_ASM("render/font", vtextf__5cFontffPCcPc);
+#ifdef SKIP_ASM
+void cFont::vtextf(float x, float y, const char* format, char* args)
+{
+    static char buffer[0x400];
+    vsprintf(buffer, format, args);
+    text(x, y, buffer);
+}
+#endif
 
-INCLUDE_ASM("render/font", func_00391CB0);
+INCLUDE_ASM("render/font", text__5cFontffPCc);
 
 INCLUDE_ASM("render/font", text__5cFontffPCUs);
 

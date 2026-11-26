@@ -25,6 +25,8 @@ class cFont {
 public:
     ~cFont();
     void purge();
+    void text(float x, float y, const char* str);
+    void vtextf(float x, float y, const char* format, char* args);
     // Width of str drawn at the given scale; fills rect with its bounds if rect isn't null.
     float textExtent(float scaleX, float scaleY, const char* str, tRect* rect, bool shadow) const;
     float textExtent(const char* str, tRect* rect, bool shadow) const
