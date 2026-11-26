@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,116 | 14.02% |
+| Matching | 2,123 | 14.07% |
 | Partial | 45 | 0.30% |
-| Not started | 12,931 | 85.68% |
+| Not started | 12,924 | 85.63% |
 | **Total** | **15,092** | |
 
-Code matched: 141,952 of 3,321,884 bytes (4.27%).
+Code matched: 142,720 of 3,321,884 bytes (4.30%).
 
 ## Per-file summary
 
@@ -27,8 +27,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 138 | 7 | 28 | 173 |
 | `main/memcard` | 85 | 7 | 28 | 120 |
 | `scripter/ssxscriptengine` | 60 | 2 | 110 | 172 |
+| `visualfx/renderstateman` | 62 | 0 | 13 | 75 |
 | `ai/ridermetrix` | 58 | 0 | 7 | 65 |
-| `visualfx/renderstateman` | 56 | 0 | 19 | 75 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 41 | 3 | 1 | 45 |
@@ -569,6 +569,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `path/basepath` | 1 | 0 | 2 | 3 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
+| `render/irradiance` | 1 | 0 | 3 | 4 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
 | `render/ps2bezierman` | 1 | 0 | 13 | 14 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
@@ -7327,7 +7328,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/irradiance`
 
-0 matching, 0 partial, 4 not started (4 total)
+1 matching, 0 partial, 3 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cIrradianceDataBase::Get(int)` | Matching | 90.00% | 40 |
 
 ### `render/lightman`
 
@@ -8512,7 +8517,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/renderstateman`
 
-56 matching, 0 partial, 19 not started (75 total)
+62 matching, 0 partial, 13 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8559,11 +8564,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRenderStateMan::AmbientLightIntensityOffset(eRenderStateQueryId)` | Matching | 100.00% | 72 |
 | `cRenderStateMan::PlayerWindIntensity(eRenderStateQueryId)` | Matching | 100.00% | 72 |
 | `cRenderStateMan::SnowIntensity(eRenderStateQueryId)` | Matching | 99.97% | 120 |
+| `cRenderStateMan::Irradiance(tWPNameField const &)` | Matching | 99.96% | 96 |
 | `cRenderStateMan::ScreenTintScaleR(eRenderStateQueryId)` | Matching | 99.96% | 96 |
 | `cRenderStateMan::ScreenTintScaleG(eRenderStateQueryId)` | Matching | 99.96% | 96 |
 | `cRenderStateMan::ScreenTintScaleB(eRenderStateQueryId)` | Matching | 99.96% | 96 |
+| `cRenderStateMan::purge` | Matching | 99.95% | 168 |
+| `cRenderStateMan::LightIrradianceName(eRenderStateQueryId)` | Matching | 99.91% | 88 |
+| `cRenderStateMan::TunnelIrradianceName(eRenderStateQueryId)` | Matching | 99.91% | 88 |
 | `cRenderStateMan::setCustomIrradiance(char const *)` | Matching | 99.79% | 56 |
 | `cRenderStateMan::setInNIS(bool)` | Matching | 99.50% | 16 |
+| `cRenderStateMan::writeToReplayFrame(cReplayFramePtr *)` | Matching | 97.22% | 144 |
+| `cRenderStateMan::readFromReplayFrame(cReplayFramePtr *)` | Matching | 97.22% | 144 |
 | `cRenderStateMan::WindIntensity(eRenderStateQueryId)` | Matching | 96.15% | 104 |
 | `cRenderStateMan::SnowSparkleDensity(eRenderStateQueryId)` | Matching | 96.15% | 104 |
 | `cRenderStateMan::SnowFluffItensity(eRenderStateQueryId)` | Matching | 95.79% | 96 |

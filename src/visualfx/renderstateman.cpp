@@ -4,6 +4,19 @@
 #include "render/irradiance.h"
 
 INCLUDE_ASM("visualfx/renderstateman", purge__15cRenderStateMan);
+#ifdef SKIP_ASM
+void cRenderStateMan::purge()
+{
+    if (m_initialized) {
+        for (int i = 0; i < kNumRenderStateQueryIds; i++) {
+            for (int j = 0; j < 9; j++) {
+                delete m_state[i].m_query[j];
+            }
+        }
+    }
+    m_initialized = false;
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", init__15cRenderStateMan);
 
@@ -35,6 +48,18 @@ void cRenderStateMan::resolveIrradianceName(tWPNameField& name)
 #endif
 
 INCLUDE_ASM("visualfx/renderstateman", Irradiance__15cRenderStateManRC12tWPNameField);
+#ifdef SKIP_ASM
+cIrradiance& cRenderStateMan::Irradiance(const tWPNameField& name)
+{
+    if (name.m_resolved.m_resolvedTag != tWPNameField::kResolved) {
+        if (name.m_name[0] == '\0') {
+            return cIrradianceDataBase::GetTheDataBase().Get();
+        }
+        resolveIrradianceName(const_cast<tWPNameField&>(name));
+    }
+    return cIrradianceDataBase::GetTheDataBase().Get(name.m_resolved.m_nameId);
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SunPitchOffset__15cRenderStateMan19eRenderStateQueryId);
 #ifdef SKIP_ASM
@@ -611,16 +636,60 @@ float cRenderStateMan::PlayerWindIntensity(eRenderStateQueryId id)
 #endif
 
 INCLUDE_ASM("visualfx/renderstateman", LightIrradianceName__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+const tWPNameField& cRenderStateMan::LightIrradianceName(eRenderStateQueryId id)
+{
+    if (m_hasCustomIrradiance) {
+        return m_customIrradiance;
+    }
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[7]->m_data;
+    return data->LightIrradianceName();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", func_002EF140);
 
 INCLUDE_ASM("visualfx/renderstateman", TunnelIrradianceName__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+const tWPNameField& cRenderStateMan::TunnelIrradianceName(eRenderStateQueryId id)
+{
+    if (m_hasCustomIrradiance) {
+        return m_customIrradiance;
+    }
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[7]->m_data;
+    return data->TunnelIrradianceName();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", func_002EF1F0);
 
 INCLUDE_ASM("visualfx/renderstateman", writeToReplayFrame__15cRenderStateManP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Each player state's in-game query is saved twice, as in the PSP build.
+void cRenderStateMan::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    for (int i = 0; i <= eRSPlayer5; i++) {
+        tRenderState& state = m_state[i];
+        state.m_query[8]->writeToReplayFrame(frame);
+        state.m_query[8]->writeToReplayFrame(frame);
+    }
+}
+#endif
 
-INCLUDE_ASM("visualfx/renderstateman", cRenderStateMan_readFromReplayFrame);
+INCLUDE_ASM("visualfx/renderstateman", readFromReplayFrame__15cRenderStateManP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Each player state's in-game query is saved twice, as in the PSP build.
+void cRenderStateMan::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    for (int i = 0; i <= eRSPlayer5; i++) {
+        tRenderState& state = m_state[i];
+        state.m_query[8]->readFromReplayFrame(frame);
+        state.m_query[8]->readFromReplayFrame(frame);
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", setInNIS__15cRenderStateManb);
 #ifdef SKIP_ASM
@@ -639,7 +708,7 @@ void cRenderStateMan::setCustomIrradiance(const char* name)
     if (name == 0) {
         m_hasCustomIrradiance = false;
     } else {
-        strcpy(m_customIrradiance, name);
+        strcpy(m_customIrradiance.m_name, name);
         m_hasCustomIrradiance = true;
     }
 }

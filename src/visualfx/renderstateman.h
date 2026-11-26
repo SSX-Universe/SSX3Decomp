@@ -3,6 +3,9 @@
 
 #include "common.h"
 #include "render/graphicsman.h"
+#include "render/irradiance.h"
+
+class cReplayFramePtr;
 
 // A world painter name that is swapped for its database ID the first time it is used. Size 0x8.
 struct tWPNameField {
@@ -20,7 +23,7 @@ struct tWPNameField {
 
 // The world painter's in-game values. The getters are virtual on the PS2, in the PSP build's declaration order
 // (slot 1 is Type; SnowFlakeColourR is slot 55 and SnowFlakeColourB slot 57). The vtable pointer is at 0x4.
-// Declared up to slot 61 (SnowFluffColourB).
+// Declared up to slot 65 (readFromReplayFrame).
 class tWPInGameData {
 public:
     virtual const int& Type();
@@ -84,6 +87,10 @@ public:
     virtual const float& SnowFluffColourR();
     virtual const float& SnowFluffColourG();
     virtual const float& SnowFluffColourB();
+    virtual const int& Level();       // return types of these two not checked
+    virtual const int& PointRate();
+    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
+    virtual void readFromReplayFrame(cReplayFramePtr* frame);
 
     /* 0x0 */ float m_wpTravelDistance;
     // vtable pointer at 0x4
@@ -93,23 +100,20 @@ public:
 struct tWorldPainterQuery {
     virtual ~tWorldPainterQuery();
 
+    void writeToReplayFrame(cReplayFramePtr* frame) const { m_data->writeToReplayFrame(frame); }
+    void readFromReplayFrame(cReplayFramePtr* frame) { m_data->readFromReplayFrame(frame); }
+
     /* 0x0 */ tWPInGameData* m_data;
     // vtable pointer at 0x4
 };
 
 // The lighting set (irradiance) of a view. Only the name at its start is declared.
-class cIrradiance {
-public:
-    /* 0x00 */ char name[16];
-};
-
 // The render state for one view. Size 0xF0 on the PS2 (0xA0 in the PSP build). m_query[8] is the in-game query.
 struct tRenderState {
     /* 0x00 */ tWorldPainterQuery* m_query[9];
     /* 0x24 */ float m_inTunnel;
     /* 0x28 */ char Unknown28[0x28];
     /* 0x50 */ cIrradiance m_irradiance;
-    /* 0x60 */ char Unknown60[0x90];
 };
 
 // The swaying plants. Only what decompiled code uses is declared.
@@ -184,12 +188,16 @@ public:
     static tRenderState m_state[kNumRenderStateQueryIds];
     static void setCustomIrradiance(const char* name);
     static void setInNIS(bool inNIS);
+    static void purge();
+    static void writeToReplayFrame(cReplayFramePtr* frame);
+    static void readFromReplayFrame(cReplayFramePtr* frame);
+    static bool m_initialized;
     static bool m_inNIS;
     static bool m_indoor;
     static bool isIndoor() { return m_indoor; }
     static bool m_hasCustomIrradiance;
     // A name that replaces the world painter's irradiance names while m_hasCustomIrradiance is set.
-    static char m_customIrradiance[8];
+    static tWPNameField m_customIrradiance;
 };
 
 #endif /* VISUALFX_RENDERSTATEMAN_H */

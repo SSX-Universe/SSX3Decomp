@@ -1,6 +1,16 @@
 #include "common.h"
+#include "render/irradiance.h"
 
-INCLUDE_ASM("render/irradiance", func_0038ABF8);
+INCLUDE_ASM("render/irradiance", Get__19cIrradianceDataBasei);
+#ifdef SKIP_ASM
+cIrradiance& cIrradianceDataBase::Get(int id)
+{
+    if (id >= mNumItem) {
+        id = mNumItem - 1;
+    }
+    return mIrradianceArray[id];
+}
+#endif
 
 INCLUDE_ASM("render/irradiance", func_0038AC20);
 
