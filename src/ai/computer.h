@@ -36,6 +36,7 @@ public:
     int myOpponentIndex();
     cRider* getRival();
     bool isFarBehind();
+    bool isFarAhead();
 };
 
 #endif /* AI_COMPUTER_H */
