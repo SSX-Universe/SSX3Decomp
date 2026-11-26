@@ -1,9 +1,26 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "be/beintscore.h"
 #include "be/belibrary.h"
 #include "realmem.h"
 
-INCLUDE_ASM("be/beintscore", cBEScoreInterface_getThis);
+INCLUDE_ASM("be/beintscore", getThis__17cBEScoreInterface);
+#ifdef SKIP_ASM
+// The score interface singleton, created on first use. The PSP build also resets m_iBestScoreInEvent,
+// which the PS2 class does not have.
+cBEScoreInterface* cBEScoreInterface::getThis()
+{
+    if (instance == 0) {
+        instance = new ("BEScoreInt", 0, 0) cBEScoreInterface;
+        instance->bIsActive = false;
+        instance->bNewHighScore[0] = false;
+        instance->bNewHighScore[1] = false;
+        instance->mNewTrackHighScoreIndex[0] = -1;
+        instance->mNewTrackHighScoreIndex[1] = -1;
+    }
+    return instance;
+}
+#endif
 
 INCLUDE_ASM("be/beintscore", __17cBEScoreInterface);
 #ifdef SKIP_ASM

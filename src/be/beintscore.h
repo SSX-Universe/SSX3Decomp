@@ -18,6 +18,7 @@ struct tLastEventRiderStats {
 class cBEScoreInterface : public cBEInterface {
 public:
     cBEScoreInterface();
+    static cBEScoreInterface* getThis();
     virtual void submit();
     virtual void discard();
     static void processRiderStats(int iRider, const tRiderStats* riderStat);
@@ -27,9 +28,12 @@ public:
     int getCurrentHighlightLevel(int highlight);
     int convertRankToMedal(int rank);
 
+    static cBEScoreInterface* instance;
+
     /* 0x010 */ bool bNewHighScore[2];
     /* 0x018 */ int mNewTrackHighScoreIndex[2];
     /* 0x020 */ tLastEventRiderStats LastEventStats[2]; // PSP has 4
+    /* 0x180 */ char Unknown180[0xB0]; // getThis allocates 0x230; discard() clears only two LastEventStats
 };
 
 #endif /* BE_BEINTSCORE_H */
