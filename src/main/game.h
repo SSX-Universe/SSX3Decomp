@@ -15,16 +15,18 @@ class cWorld;
 class cCamera;
 class cInstanceMan;
 
-// Owns the cameras of the player views. Layout from the PSP debug info, checked against PS2 code: the PS2
-// build reads the current view index at 0x14, straight after PlayerCamera (the PSP build has m_GFState and
-// m_uiNumView in between). Only the members used by decompiled code are declared.
+// Owns the cameras of the player views. Layout from the PSP debug info, checked against PS2 code (the PS2
+// build has two player cameras, the PSP one four). Only the members used by decompiled code are declared.
 class cGameViewMan {
 public:
+    bool isStreamReady();
     cCamera* getCurrentView() const { return PlayerCamera[m_uiCurrentView]; }
     unsigned int getCurrentViewNum() const { return m_uiCurrentView; }
 
     /* 0x00 */ unsigned int m_uiNumPlayers;
-    /* 0x04 */ cCamera* PlayerCamera[4];
+    /* 0x04 */ cCamera* PlayerCamera[2];
+    /* 0x0C */ int m_GFState; // eGFState
+    /* 0x10 */ unsigned int m_uiNumView;
     /* 0x14 */ unsigned int m_uiCurrentView;
 };
 

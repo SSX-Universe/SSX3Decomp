@@ -2,6 +2,7 @@
 #include "scripter/ssxscriptengine.h"
 #include "main/game.h"
 #include "main/gamestate.h"
+#include "camera/camera.h"
 
 INCLUDE_ASM("main/game", __12cGameViewManUi);
 
@@ -16,6 +17,17 @@ INCLUDE_ASM("main/game", updateAll__12cGameViewMan);
 INCLUDE_ASM("main/game", updateStreamFocus__12cGameViewMan);
 
 INCLUDE_ASM("main/game", isStreamReady__12cGameViewMan);
+#ifdef SKIP_ASM
+bool cGameViewMan::isStreamReady()
+{
+    for (unsigned int i = 0; i < m_uiNumView; i++) {
+        if (!PlayerCamera[i]->isStreamReady()) {
+            return false;
+        }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("main/game", __5cGame);
 
