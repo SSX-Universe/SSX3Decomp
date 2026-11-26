@@ -80,6 +80,12 @@ INCLUDE_ASM("camera/race/racealgorithms", doRaceCamFinalPhase__21cLookAtChaseAlg
 INCLUDE_ASM("camera/race/racealgorithms", updatePitchBlending__21cLookAtChaseAlgorithmffff);
 
 INCLUDE_ASM("camera/race/racealgorithms", updateDebugCam__21cLookAtChaseAlgorithm);
+#ifdef SKIP_ASM
+void cLookAtChaseAlgorithm::updateDebugCam()
+{
+    verify();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setupInitialCamDir__21cLookAtChaseAlgorithmff);
 

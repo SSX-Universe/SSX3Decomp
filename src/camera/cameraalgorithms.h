@@ -163,6 +163,8 @@ struct cChaseSetup {
 class cLookAtChaseAlgorithm : public cChaseAlgorithm {
 public:
     cLookAtChaseAlgorithm();
+    void verify();
+    void updateDebugCam();
     void updateCamTarget(const cChaseSetup& setup);
     tPose getPose();
     virtual void snapCurrent();
