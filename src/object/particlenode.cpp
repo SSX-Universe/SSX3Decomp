@@ -1,5 +1,6 @@
 #include "common.h"
 #include "object/particlenode.h"
+#include "render/particle.h"
 
 INCLUDE_ASM("object/particlenode", __13cParticleNodeiP15tInstanceRecordP17tMakeParticleDataP13cInstanceNode);
 #ifdef SKIP_ASM
@@ -59,6 +60,13 @@ INCLUDE_ASM("object/particlenode", _$_14cMultiParticle);
 INCLUDE_ASM("object/particlenode", setupMultiParticle__14cMultiParticle);
 
 INCLUDE_ASM("object/particlenode", update__14cMultiParticle);
+#ifdef SKIP_ASM
+// Steps the effect's emitter by one frame.
+void cMultiParticle::update()
+{
+    Emitter->update(1.0f / 60.0f);
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", unloadSection__14cMultiParticleUi);
 
