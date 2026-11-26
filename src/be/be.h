@@ -43,12 +43,15 @@ class cBELibrary;
 // Copies a 0x1FE-byte block of each of a profile's ten characters out of the profile library (0x14FC40).
 void func_0014FC40(int profile); // copies each character's 0x1FE-byte block; see docs/unnamed_symbols.md
 
-// One state of the back end's game flow. Only getInterface is declared of its virtual functions.
+// One state of the back end's game flow. Virtual order from the retail vtables (e.g. _vt$16cBEPostRaceState).
 class cBEState {
 public:
     /* 0x0 */ int nextState;
     /* 0x4 */ // vtable pointer
     virtual cBEInterface* getInterface(eBE_Interface kind);
+    virtual void func_0015C8B0();
+    virtual void onExit();
+    virtual void onEnter();
 };
 
 // The back end (career, unlocks, stats). Only the methods decompiled so far are declared.
@@ -58,6 +61,7 @@ public:
     cBEInterface* getInterface(eBE_Interface kind);
     unsigned int getDataSize();
     void newProfile(char profile);
+    static void setState(int state);
 
     static cBELibrary* library;
 
