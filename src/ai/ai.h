@@ -33,6 +33,9 @@ public:
     void forceAIState(tAIState state);
     void commonInit(bool shouldInitHuman);
     void initAIRiders();
+    void cleanupActors();
+    void purgeComputerActors();
+    void RefreshGroupAI();
     void resolveRace();
     void initComputerRiders();
     void initMissionRiders();

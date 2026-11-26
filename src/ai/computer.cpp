@@ -170,7 +170,7 @@ INCLUDE_ASM("ai/computer", func_0010F338);
 
 INCLUDE_ASM("ai/computer", func_0010F398);
 
-INCLUDE_ASM("ai/computer", func_0010F3B8);
+INCLUDE_ASM("ai/computer", RefreshGroupAI__3cAI);
 
 INCLUDE_ASM("ai/computer", func_0010F560);
 
