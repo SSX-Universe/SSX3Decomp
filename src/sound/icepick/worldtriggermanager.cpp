@@ -142,6 +142,20 @@ bool cWorldTriggerManager::AdvancedTriggerToString(int type, char* text)
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTriggerPlaying__20cWorldTriggerManageri);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", PlayingTriggerInstance__20cWorldTriggerManageriiP21cWorldTriggerInstance);
+#ifdef SKIP_ASM
+// Whether another instance than the skipped one is in use for the same object and volume.
+bool cWorldTriggerManager::PlayingTriggerInstance(int objectRef, int volNum, cWorldTriggerInstance* skip)
+{
+    for (int i = 0; i < 40; i++) {
+        if (m_aWorldTriggerInstances[i].InUse() == true && &m_aWorldTriggerInstances[i] != skip
+            && m_aWorldTriggerInstances[i].GetObjectRef() == objectRef
+            && m_aWorldTriggerInstances[i].GetVolNum() == volNum) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HasAfterCollisionTrigger__20cWorldTriggerManageri);
 

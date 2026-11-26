@@ -28,6 +28,8 @@ class cWorldTriggerInstance {
 public:
     bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
     bool InUse() const { return m_bInUse; }
+    int GetObjectRef() const { return m_iObjectRef; }
+    int GetVolNum() const { return m_iVolNum; }
     bool CrowdTrigger(int trigger);
     void SetInUse(bool inUse) { m_bInUse = inUse; }
     void Touch(bool touch) { m_bTouch = touch; }
@@ -58,6 +60,7 @@ public:
     bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
     cWorldTriggerManager();
     cWorldTriggerInstance* GetFreeInstance();
+    bool PlayingTriggerInstance(int objectRef, int volNum, cWorldTriggerInstance* skip);
     bool AfterCollisionTrigger(int trigger);
     void Reset();
     void StopAllTriggers();
