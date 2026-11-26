@@ -34,8 +34,8 @@ public:
     virtual void unknownSlot37();
     virtual void unknownSlot38();
     virtual void unknownSlot39();
-    virtual void unknownSlot40(); // exit
-    virtual void unknownSlot41(); // cancel
+    virtual void exit();
+    virtual void cancel();
     virtual void unknownSlot42(); // displayFileOK
     virtual void unknownSlot43(); // setMenuHighlight
     virtual void unknownSlot44();
@@ -44,10 +44,9 @@ public:
     virtual void displayStatusPopup();
 
     static void callbackDisplayNoFiles();
+    static void callbackFileNotFound();
     bool onLoseTransition();
-    void exit();
     void exitSave();
-    void cancel();
     int checkNextAvailableDevice(cMCOverlayManager* manager, int device, bool previous);
     void SetLoadPressed(bool pressed);
     static void exitDelete();
