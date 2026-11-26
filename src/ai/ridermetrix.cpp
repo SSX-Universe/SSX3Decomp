@@ -329,6 +329,18 @@ INCLUDE_ASM("ai/ridermetrix", evReleaseGrab__12cRiderMetrix14eTrickNameGrab);
 INCLUDE_ASM("ai/ridermetrix", evSpin__12cRiderMetrixf);
 
 INCLUDE_ASM("ai/ridermetrix", evFlip__12cRiderMetrixf);
+#ifdef SKIP_ASM
+// A full half turn is worth 900 points; the power for the previous angle is replaced by the new one.
+float cRiderMetrix::evFlip(float angle)
+{
+    const float powerPerRadian = 900.0f / 10000.0f / 3.14159265f;
+    CurTrickPower -= EA::Math::fAbs(CurTrickFlipAng) * powerPerRadian;
+    CurTrickFlipAng = angle;
+    CurTrickPower += EA::Math::fAbs(angle) * powerPerRadian;
+    CurTrickPower = CurTrickPower >? 0.0f; // GNU max operator (max.s)
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evRailSpin__12cRiderMetrixfi);
 #ifdef SKIP_ASM
