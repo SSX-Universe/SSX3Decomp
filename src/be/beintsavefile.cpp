@@ -1,6 +1,20 @@
 #include "common.h"
+#include "bx/memman.h"
+#include "be/beintsavefile.h"
 
-INCLUDE_ASM("be/beintsavefile", cBESaveInterface_getThis);
+INCLUDE_ASM("be/beintsavefile", getThis__16cBESaveInterface);
+#ifdef SKIP_ASM
+// The save-file interface singleton, created on first use. The PSP build also clears buffer here.
+cBESaveInterface* cBESaveInterface::getThis()
+{
+    if (instance == 0) {
+        instance = new ("BESaveInt", 0, 0) cBESaveInterface;
+        instance->bIsActive = false;
+        bDoReplay = false;
+    }
+    return instance;
+}
+#endif
 
 INCLUDE_ASM("be/beintsavefile", getReplayBuffer__16cBESaveInterface);
 
