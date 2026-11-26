@@ -17,6 +17,12 @@ cBECharacterInterface* cBECharacterInterface::getThis()
 #endif
 
 INCLUDE_ASM("be/beintcharacter", getName__21cBECharacterInterfacei);
+#ifdef SKIP_ASM
+const char* cBECharacterInterface::getName(int rider)
+{
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].cName;
+}
+#endif
 
 INCLUDE_ASM("be/beintcharacter", getShortName__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
