@@ -3,6 +3,8 @@
 #include "be/be.h"
 #include "main/game.h"
 #include "main/sectionman.h"
+#include "main/ssxapp.h"
+#include "ai/ai.h"
 
 INCLUDE_ASM("main/sectionman", __11cSectionManP5cGame);
 #ifdef SKIP_ASM
@@ -118,6 +120,19 @@ bool cSectionMan::isPreLoadModeDone()
 #endif
 
 INCLUDE_ASM("main/sectionman", changeMode__11cSectionMan);
+#ifdef SKIP_ASM
+// Switches to the sky of the race's location, restarting the AI first if the mode was reset.
+void cSectionMan::changeMode()
+{
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    setSky(newRace->getLocation()->locationID);
+    if (mModeReset) {
+        mModeReset = false;
+        SSXApp->getGame()->getAI()->restart(AIS_PreRace);
+    }
+    mpGame->setState(10, 0, false);
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", isSectionLoaded__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM
