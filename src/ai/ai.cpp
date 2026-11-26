@@ -238,6 +238,15 @@ void cAI::setPodiumActorList(eBECharacters* list)
 #endif
 
 INCLUDE_ASM("ai/ai", getPodiumActorList__3cAIP13eBECharacters);
+#ifdef SKIP_ASM
+void cAI::getPodiumActorList(eBECharacters* list)
+{
+    for (int i = 0; i < 2; i++)
+    {
+        list[i] = PodiumActorList[i];
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", onlineAICheck__3cAI);
 
