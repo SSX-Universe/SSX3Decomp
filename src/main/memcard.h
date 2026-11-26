@@ -123,7 +123,7 @@ public:
     virtual void ClearDeviceChanges();
     virtual void SetAllDevicesChanged();
     virtual void StartFileSlotRead();
-    virtual void ReadData();
+    virtual void ReadData(char* data, int size);
     virtual int IsReadWaiting();
     virtual void SetReadClose();
     virtual void SetReadFailed();
@@ -220,6 +220,7 @@ public:
     void UpdateLoadCorrupt();
     void writeClose();
     void readClose();
+    void ReadData(char* data, int size);
     void readSetSize(int size);
     void writeSetSize(int size);
     void ReadFailed();
