@@ -4,6 +4,8 @@
 #include "common.h"
 #include "vector.h"
 
+struct tBxSection;
+
 // The header of the world's stream data; the sections follow it at 0x50. Size 0x50, same as the PSP build.
 struct tStreamDataHeader {
     /* 0x00 */ char m_cCookie[4];
@@ -11,7 +13,8 @@ struct tStreamDataHeader {
     /* 0x08 */ unsigned int m_uiNumSections;
     /* 0x0C */ unsigned int m_uiNumBSPNodes;
     /* 0x10 */ unsigned int m_uiNumBSPHulls;
-    /* 0x14 */ char Unknown14[0x3C];
+    /* 0x14 */ tBxSection* m_pSection; // descriptive name
+    /* 0x18 */ char Unknown18[0x38];
 };
 
 // Size 0x8.
