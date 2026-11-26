@@ -73,6 +73,17 @@ cExecutionMan::cExecutionMan()
 INCLUDE_ASM("bx/appman", func_00317478);
 
 INCLUDE_ASM("bx/appman", checkHalt__13cExecutionManb);
+#ifdef SKIP_ASM
+void cExecutionMan::checkHalt(bool signal)
+{
+    if (HaltCallback != 0) {
+        HaltCallback(HaltData);
+        if (signal) {
+            signalHalt();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/appman", func_00317500);
 
