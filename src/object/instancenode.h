@@ -82,6 +82,7 @@ public:
     void clearActiveNode(tInstanceRecord* instance);
     void runExpireScript();
     void runOnLoseFocusScript();
+    void runCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
     void getBoundBoxInfo(tBoundBox& box, float& radius) const;
 
     virtual bool updateNode();
