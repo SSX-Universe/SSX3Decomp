@@ -1,4 +1,5 @@
 #include "common.h"
+#include "eamath.h"
 #include "be/beintstat.h"
 #include "be/beintplayer.h"
 #include "be/be.h"
@@ -82,6 +83,286 @@ int cRiderMetrix::losePoints()
 #endif
 
 INCLUDE_ASM("ai/rider", buildTrickName__12cRiderMetrixR13tTrickNameDefbT2ii);
+#ifdef SKIP_ASM
+// gRound180 in the PSP build; inlined on PS2. Rounds an angle in degrees to a half turn.
+static inline int gRound180(int degrees)
+{
+    int rest = degrees % 180;
+    if (rest < -90)
+    {
+        return degrees - rest - 180;
+    }
+    if (rest > 90)
+    {
+        return degrees - rest + 180;
+    }
+    return degrees - rest;
+}
+
+// The special-trick id for each spin and flip count, off a kicker or in a pipe.
+extern unsigned char gKickerSpecial[29][11];
+extern unsigned char gWallSpecial[29][11];
+
+// Packs the trick in progress into trick; returns false if there is nothing to name.
+bool cRiderMetrix::buildTrickName(tTrickNameDef& trick, bool isFakie, bool isPipe, int railslideMode, int pressMode)
+{
+    MEM_fill(&trick, 0, sizeof(trick));
+    if (CurTrickUberGrind)
+    {
+        trick.rail = InitTrickRailslideMode;
+        trick.uberGrind = CurTrickUberGrind;
+        if (railslideMode)
+        {
+            trick.land = 3;
+        }
+        return true;
+    }
+    if (InitTrickIsFakie)
+    {
+        CurTrickSpinAng = -CurTrickSpinAng;
+    }
+    if (CurTrickRailslideMode == 4)
+    {
+        CurTrickFlipAng = -CurTrickFlipAng;
+    }
+    int spinDegrees = gRound180(static_cast<int>(CurTrickSpinAng * (180.0f / EA::Math::kPi)));
+    int flipDegrees = gRound180(static_cast<int>(CurTrickFlipAng * (180.0f / EA::Math::kPi)));
+    int flips = abs(flipDegrees / 360);
+    int spins = abs(spinDegrees / 180);
+    if (CurTrickPressMode)
+    {
+        if (spins >= 2)
+        {
+            int press;
+            if (spins < 12)
+            {
+                press = 13;
+                if (spins >= 6)
+                {
+                    press = 14;
+                }
+            }
+            else
+            {
+                press = 15;
+            }
+            trick.press = press;
+        }
+        else if (spins == 1 && CurTrickPressSec >= 3.0f)
+        {
+            if (CurTrickPressMode == spins)
+            {
+                trick.press = CurTrickPressSec < 12.0f
+                    ? (CurTrickPressSec < 9.0f ? (CurTrickPressSec >= 6.0f ? 7 : 5) : 9)
+                    : 11;
+            }
+            else
+            {
+                trick.press = CurTrickPressSec < 12.0f
+                    ? (CurTrickPressSec < 9.0f ? (CurTrickPressSec >= 6.0f ? 8 : 6) : 10)
+                    : 12;
+            }
+        }
+        else
+        {
+            if (CurTrickPressMode == 1)
+            {
+                trick.press = CurTrickRailslideMode ? 3 : 1;
+            }
+            else
+            {
+                trick.press = CurTrickRailslideMode == 0 ? 2 : 4;
+            }
+            trick.railSpin = spins < 11 ? spins : 10;
+        }
+        return true;
+    }
+    if (CurTrickRailslideMode)
+    {
+        if (CurTrickRailslideDist <= 50.0f)
+        {
+            trick.rail = 5;
+        }
+        else
+        {
+            trick.rail = CurTrickRailslideMode;
+            trick.railSpin = spins < 11 ? spins : 10;
+            if (Rider->IsGoofyStance)
+            {
+                if (CurTrickRailslideMode == 1)
+                {
+                    trick.rail = 2;
+                }
+                else if (CurTrickRailslideMode == 2)
+                {
+                    trick.rail = 1;
+                }
+            }
+        }
+        return true;
+    }
+    // Each corkscrew is a flip with three half turns of spin.
+    int spinIndex = spins;
+    int flipIndex = flips;
+    int corks = 0;
+    while (flips > 0 && spins >= 3)
+    {
+        flips--;
+        spins -= 3;
+        corks++;
+    }
+    flips = flipIndex;
+    spins = spinIndex;
+    if (spinDegrees > 0 || spins >= 15)
+    {
+        spinIndex = spins + 14;
+    }
+    if (flipDegrees < 0 || flips >= 6)
+    {
+        flipIndex = flips + 5;
+    }
+    int numGrabs;
+    for (numGrabs = 0; numGrabs < 3 && CurTrickGrabList[numGrabs] != 0; numGrabs++)
+    {
+    }
+    if (InitTrickPressMode == 1)
+    {
+        trick.takeoff = 5;
+    }
+    else if (InitTrickPressMode == 2)
+    {
+        trick.takeoff = 6;
+    }
+    else if (InitTrickRailslideMode)
+    {
+        if (InitTrickIsFakie)
+        {
+            trick.takeoff = 3;
+        }
+        else
+        {
+            trick.takeoff = 2;
+        }
+    }
+    else if (InitTrickIsLateSpin)
+    {
+        trick.takeoff = 4;
+    }
+    else if (InitTrickIsFakie)
+    {
+        trick.takeoff = 1;
+    }
+    if (spinIndex < 29 && flipIndex < 11)
+    {
+        if (InitTrickIsPipe && isPipe)
+        {
+            trick.special = gWallSpecial[spinIndex][flipIndex];
+        }
+        else
+        {
+            trick.special = gKickerSpecial[spinIndex][flipIndex];
+        }
+    }
+    else
+    {
+        MEM_fill(&trick, 0, sizeof(trick));
+        trick.special = 1;
+        return true;
+    }
+    if (!trick.special)
+    {
+        if (spins > 0)
+        {
+            if (spinDegrees > 0)
+            {
+                trick.orient = 2;
+            }
+            else
+            {
+                trick.orient = 1;
+            }
+        }
+        if (!flips)
+        {
+            trick.spin = spins;
+        }
+        trick.reps = flips;
+        if (flips > 0)
+        {
+            if (corks > 0 && corks == flips)
+            {
+                if (CurTrickFlipAng > 0.0f)
+                {
+                    trick.flip = 4;
+                }
+                else
+                {
+                    trick.flip = 3;
+                }
+            }
+            else
+            {
+                if (CurTrickFlipAng > 0.0f)
+                {
+                    trick.flip = 1;
+                }
+                else
+                {
+                    trick.flip = 2;
+                }
+            }
+        }
+    }
+    if (flips > 0 && spins != flips * 3 && spins < 15)
+    {
+        trick.postSpin = spins;
+    }
+    if (pressMode == 1)
+    {
+        trick.land = 4;
+    }
+    else if (pressMode == 2)
+    {
+        trick.land = 5;
+    }
+    else if (railslideMode)
+    {
+        trick.land = 3;
+    }
+    else if (!trick.special && (!corks || trick.postSpin))
+    {
+        if (isFakie && !InitTrickIsFakie)
+        {
+            trick.land = 2;
+        }
+        else if (!spins && !flips && numGrabs > 0)
+        {
+            trick.land = 1;
+        }
+    }
+    if (numGrabs > 0)
+    {
+        trick.grab = CurTrickGrabList[0];
+        if (numGrabs > 1)
+        {
+            trick.toLate = 1;
+            if (numGrabs == 2)
+            {
+                trick.lateGrab = CurTrickGrabList[1];
+            }
+            else
+            {
+                trick.lateGrab = 1;
+            }
+        }
+    }
+    if (CurTrickHandplant)
+    {
+        trick.handplant = CurTrickHandplant;
+    }
+    return flips > 0 || spins > 0 || numGrabs > 0 || CurTrickHandplant;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", checkForMonsterTrick__12cRiderMetrixR13tTrickNameDef);
 

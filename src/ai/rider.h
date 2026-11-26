@@ -75,7 +75,8 @@ public:
     /* 0x304 */ int mBoostMode; // eBoostMode
     /* 0x308 */ char Unknown308[0x18];
     /* 0x320 */ bool IsRidingFakie; // PSP 0xF40
-    /* 0x324 */ char Unknown324[0xDC];
+    /* 0x324 */ bool IsGoofyStance; // PSP 0xF41
+    /* 0x328 */ char Unknown328[0xD8];
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
     /* 0x420 */ char Unknown420[0x50];
     /* 0x470 */ float PostFinishSec; // negative until the rider has finished (PSP 0x1080)
