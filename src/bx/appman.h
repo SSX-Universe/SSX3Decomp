@@ -41,6 +41,8 @@ public:
     void setNextModule(cAppModule* module);
     void checkHalt();
     void loadexecpurge();
+    static cAppMan* getAppMan();
+    int getTick() { return Tick; }
 
     /* 0x000 */ cAppModule* ActiveModule;
     /* 0x004 */ cAppModule* LoadingModule;
@@ -62,5 +64,6 @@ public:
 
 // The application manager (small data, PSP name).
 extern cAppMan* TheAppMan;
+inline cAppMan* cAppMan::getAppMan() { return TheAppMan; }
 
 #endif /* BX_APPMAN_H */

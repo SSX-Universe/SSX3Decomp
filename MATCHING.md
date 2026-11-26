@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,307 | 15.29% |
+| Matching | 2,308 | 15.29% |
 | Partial | 47 | 0.31% |
-| Not started | 12,738 | 84.40% |
+| Not started | 12,737 | 84.40% |
 | **Total** | **15,092** | |
 
-Code matched: 158,664 of 3,321,884 bytes (4.78%).
+Code matched: 158,792 of 3,321,884 bytes (4.78%).
 
 ## Per-file summary
 
@@ -44,8 +44,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
 | `object/objnode` | 19 | 0 | 10 | 29 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
+| `world/worldcache` | 19 | 0 | 21 | 40 |
 | `fe/fememcard` | 17 | 1 | 48 | 66 |
-| `world/worldcache` | 18 | 0 | 22 | 40 |
 | `be/beintnewrace` | 17 | 0 | 13 | 30 |
 | `be/beintstat` | 17 | 0 | 22 | 39 |
 | `sound/bankmanager` | 17 | 0 | 12 | 29 |
@@ -8845,7 +8845,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldcache`
 
-18 matching, 0 partial, 22 not started (40 total)
+19 matching, 0 partial, 21 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8858,6 +8858,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldCache::cWorldCache(void)` | Matching | 99.92% | 104 |
 | `cWorldCache::resetPageMap` | Matching | 98.43% | 280 |
 | `cWorldCache::purge` | Matching | 98.39% | 248 |
+| `cWorldCache::touchPage(unsigned int, float)` | Matching | 96.84% | 128 |
 | `cWorldCache::initPageMap` | Matching | 96.15% | 104 |
 | `cSectionBlockAllocator::releaseBlocks` | Matching | 95.83% | 96 |
 | `cWorldCache::~cWorldCache(void)` | Matching | 95.83% | 96 |

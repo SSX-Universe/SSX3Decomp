@@ -221,6 +221,27 @@ void cWorldCache::resetPageMap()
 #endif
 
 INCLUDE_ASM("world/worldcache", touchPage__11cWorldCacheUif);
+#ifdef SKIP_ASM
+// Marks a hull page as wanted: an empty page is queued for loading, an inactive one becomes active again.
+void cWorldCache::touchPage(unsigned int page, float priority)
+{
+    m_HullPages[page].m_iTouchTick = cAppMan::getAppMan()->getTick();
+    m_HullPages[page].m_fPriority = priority;
+    m_HullPages[page].m_bLock = false;
+    switch (m_HullPages[page].m_State) {
+    case kHullPage_Empty:
+        m_HullPages[page].m_State = kHullPage_Queued;
+        break;
+    case kHullPage_Queued:
+    case kHullPage_Loading:
+    case kHullPage_Active:
+        break;
+    case kHullPage_InActive:
+        m_HullPages[page].m_State = kHullPage_Active;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", flushPage__11cWorldCacheUi);
 #ifdef SKIP_ASM
