@@ -86,6 +86,25 @@ void cChaseCameraController::switchCamera_EndReplay()
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_ReplayToggle__22cChaseCameraController12eCamAlgoType);
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_Volume__22cChaseCameraController12eCamAlgoTypeP9cCTActionf);
+#ifdef SKIP_ASM
+// A camera trigger volume picks an algorithm, or hands back to the player's choice. Replays other than the
+// webcam keep their own camera.
+void cChaseCameraController::switchCamera_Volume(eCamAlgoType type, cCTAction* action, float blendTime)
+{
+    if (type == CAMERA_ALGORITHM_CHASE_PREFERRED) {
+        type = CamSwitchRecord.PlayerChoiceType;
+        CamSwitchRecord.IsInVolume = 0;
+    } else {
+        CamSwitchRecord.IsInVolume = 1;
+        CamSwitchRecord.VolumeType = type;
+        CamSwitchRecord.TriggerAction = action;
+    }
+    bool allowed = CamSwitchRecord.IsInReplay ? CamSwitchRecord.LatestReplayType == CAMERA_ALGORITHM_WEBCAM : true;
+    if (allowed) {
+        createChaseAlgorithmBlend(type, action, blendTime);
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_Chapter__22cChaseCameraController);
 #ifdef SKIP_ASM
