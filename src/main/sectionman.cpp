@@ -57,6 +57,17 @@ INCLUDE_RODATA("main/sectionman", D_0047B480);
 INCLUDE_ASM("main/sectionman", update__11cSectionMan);
 
 INCLUDE_ASM("main/sectionman", skyLoadComplete__11cSectionMan12eBESectionID);
+#ifdef SKIP_ASM
+// A new sky has streamed in: activates it and leaves the swap pending.
+void cSectionMan::skyLoadComplete(eBESectionID id)
+{
+    if (m_iNextSkySectionID != id) {
+        m_iNextSkySectionID = id;
+        activateSection(id);
+        m_bSkySwapPending = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", skySwap__11cSectionMan);
 
