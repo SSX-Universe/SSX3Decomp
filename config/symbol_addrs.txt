@@ -5096,4 +5096,5 @@ _3cBE$aBEState = 0x005308A8;
 _10cBELibrary$characterDB = 0x00530970;
 _10cBELibrary$playerDB = 0x00534FE0;
 _16cBEStatInterface$currentStat = 0x00535538; // size:0x8C
+_19cBENewRaceInterface$newRace = 0x00535BC8; // size:0x4C
 _7cMemMan$m_mutex = 0x00538B00;
