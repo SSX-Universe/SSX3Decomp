@@ -29,6 +29,35 @@ cSimpleCamera::cSimpleCamera()
 #endif
 
 INCLUDE_ASM("camera/camera", init__13cSimpleCamerafffi);
+#ifdef SKIP_ASM
+void cSimpleCamera::init(float view, float nearPlane, float farPlane, int viewIndex)
+{
+    MaxView = view;
+    MinNear = nearPlane;
+    MaxFar = farPlane;
+    View = view;
+    Near = nearPlane;
+    Far = farPlane;
+    {
+        t4Vector position;
+        position.x = 0.0f;
+        position.y = 0.0f;
+        position.z = 0.0f;
+        position.w = 0.0f;
+        setPosition(position);
+    }
+    {
+        t4Vector orientation;
+        orientation.w = 1.0f;
+        orientation.x = 0.0f;
+        orientation.y = 1.0f;
+        orientation.z = 0.0f;
+        setOrientation(orientation);
+    }
+    Direction = t4Vector::XAxis;
+    updateCamMat();
+}
+#endif
 
 INCLUDE_ASM("camera/camera", func_0015D780);
 
