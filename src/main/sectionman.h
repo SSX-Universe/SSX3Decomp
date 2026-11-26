@@ -31,6 +31,27 @@ struct tSectionMap {
 };
 
 // Streams world sections in and out. Only the members used by decompiled code are declared.
+// Which part of loading a game mode's sections is in progress.
+enum eSectionModeState {
+    kSectionM_Idle = 0,
+    kSectionM_PreLoadQueue = 1,
+    kSectionM_PreLoading = 2,
+    kSectionM_PreLoadQueueWait = 3,
+    kSectionM_PreLoadingWait = 4,
+};
+
+enum eSectionManMode {
+    kSMMode_None = 0,
+    kSMMode_Freeride = 1,
+    kSMMode_Race = 2,
+    kSMMode_SlopeStype = 3,
+    kSMMode_BigAir = 4,
+    kSMMode_HalfPipe = 5,
+    kSMMode_TimeChallenge = 6,
+    kSMMode_Default = 7,
+    kSMMode_Num = 8,
+};
+
 class cSectionMan {
 public:
     static tLocationMap mLocationMap[23];
@@ -46,6 +67,7 @@ public:
     tSectionManEvent* getNextActiveEvent(tSectionManEvent* event);
     void freeEvent(tSectionManEvent* event);
     bool isPreLoadModeDone();
+    void loadMode(eSectionManMode mode);
     ~cSectionMan(); // Add destructor declaration
 
     // The event pool comes first, as in the PSP build: 51 events on PS2 (0x198 bytes), 61 on PSP.
@@ -54,5 +76,7 @@ public:
     /* 0x19C */ tSectionManEvent* m_pActiveEventList;
     /* 0x1A0 */ char Unknown1A0[0x10];
     /* 0x1B0 */ cGame* mpGame; // PSP 0x2F0
+    /* 0x1B4 */ eSectionModeState mModeState; // PSP 0x2F4
+    /* 0x1B8 */ eSectionManMode mMode; // PSP 0x2F8
 };
 #endif /* MAIN_SECTIONMAN_H */
