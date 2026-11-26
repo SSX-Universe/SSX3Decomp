@@ -31,12 +31,13 @@ public:
         /* 0x18 */ eSequenceType Type;
     };
 
-    // The flags of the events the sequence has reached.
+    // Which events (bit N is event N) the sequence has reached, and which of those are new. Size 0x10.
     class tEventFlags {
     public:
         void clear(int event);
 
-        /* 0x00 */ char Unknown00[0x14];
+        /* 0x0 */ unsigned long IsSet; // 64-bit on the EE
+        /* 0x8 */ unsigned long IsJustChanged; // 64-bit on the EE
     };
 
     ~cAnimSequence() { removeAllTriggers(); }
@@ -44,6 +45,7 @@ public:
     void removeAllTriggers();
     void fadeWeight(float target, float time);
     void fadeOutAndExpire(float time);
+    void setEndTriggers();
     void addEndTrigger(int trigger);
     void removeEndTrigger(int trigger);
     float getNetWeight(int index);
@@ -62,6 +64,7 @@ public:
     /* 0xA8 */ float StartFadeTime; // fade-in length at its start
     /* 0xAC */ tTrigger* Triggers;
     /* 0xB0 */ tEventFlags EventFlags;
+    /* 0xC0 */ bool EndEvent;
     /* 0xC4 */ bool CheckTriggersAtCurrentFrame;
     /* 0xC8 */ cAnimSequence* Next; // PSP 0xC4
 };
