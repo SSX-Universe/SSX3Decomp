@@ -1,5 +1,6 @@
 #include "common.h"
 #include "be/beintbagt.h"
+#include "be/belibrary.h"
 #include "bx/memman.h"
 
 INCLUDE_ASM("be/beintbagt", getThis__16cBEBAGTInterface);
@@ -54,6 +55,12 @@ INCLUDE_ASM("be/beintbagt", func_001503F8);
 INCLUDE_ASM("be/beintbagt", getGrabPoints__C16cBEBAGTInterface14eTrickNameGrab);
 
 INCLUDE_ASM("be/beintbagt", getGrabPointsPerSec__C16cBEBAGTInterface14eTrickNameGrab);
+#ifdef SKIP_ASM
+int cBEBAGTInterface::getGrabPointsPerSec(eTrickNameGrab grab) const
+{
+    return cBELibrary::grabPointsDB[grab].pointsPerSec;
+}
+#endif
 
 INCLUDE_ASM("be/beintbagt", func_00150558);
 
