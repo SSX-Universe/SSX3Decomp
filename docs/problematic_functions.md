@@ -17,8 +17,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | util/menu | `render__13cEnumMenuItemRC5tRect` | 78.47% | equivalent | Loop layout: retail enters the loop through a jump to the test and hoists `%hi` of the "-- Invalid --" string above the loop |
 | util/menu | `__15cExpandMenuItem` | 81.17% | equivalent | Embedded cExpandMenuItemMenu construction: extra saved register for `&ExpandMenu`; retail stores its vtable relative to `this` |
 | util/menu | `__15cExpandMenuItemiP9cMenuItem` | 80.43% | equivalent | Same as above |
-| input/inputparse | `lookupButtonName__15cInputMapParserPCc` | 95.09% | equivalent | Register numbering only (the number is in a2 in retail, a0 here) |
-| input/inputparse | `lookupConfigName__15cInputMapParserPCc` | 89.99% | equivalent | Same number-parsing pattern as lookupButtonName, used twice |
 | input/inputparse | `parseSum__15cInputMapParser` | 97.33% | equivalent | Copy of the new node pointer: retail builds the node in v0 and moves it to s1; the compiled code goes through v1 |
 | input/inputparse | `parseProduct__15cInputMapParser` | 97.39% | equivalent | Same new-node copy difference as parseSum |
 | input/inputparse | `parseTerm__15cInputMapParser` | 97.83% | equivalent | Which register carries node-type constants and the return value at the node-building returns |
@@ -74,17 +72,6 @@ Template for the details section of an entry:
 - **Ideas:** `ItemRect` may have been a different element type, or the arrays may differ between builds;
   try `Title` set in the body instead of the initializer list; try `ExpandMenu.Item = this` placed before
   other statements; check the PSP debug versions with `psp_disasm.py "cExpandMenuItem::cExpandMenuItem(int, cMenuItem *)"`.
-
-## input/inputparse: lookupButtonName__15cInputMapParserPCc (and lookupConfigName)
-
-- **Best:** 95.09% (lookupConfigName: 89.99%). Behaves the same.
-- **Found:** the PSP debug build shows inline `cInputMapParser::isDigit(char)` and `isAlpha(char)` helpers
-  (`isAlpha` sets a local bool), and the button parse nested inside `if (isDigit(*p))` with
-  `button = button * 10 - '0' + *p++`. That fixed the instruction shapes; only register numbers differ now.
-- **Tried:** open-coded range checks, `(unsigned char)` casts, early returns vs nesting, arithmetic order,
-  declaring `button` at function scope, splitting `*p++`.
-- **Ideas:** a shared inline helper that parses the number (both functions use the same code); the
-  original `isDigit` may take an `int`.
 
 ## input/inputparse: parseSum__15cInputMapParser
 
