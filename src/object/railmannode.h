@@ -1,1 +1,27 @@
-//Known file in project
+#ifndef OBJECT_RAILMANNODE_H
+#define OBJECT_RAILMANNODE_H
+
+#include "common.h"
+#include "object/objnode.h"
+#include "wscript/wscriptman.h"
+
+// One rail the rail manager tracks (PSP layout). Size 0x4.
+struct tRailInfo {
+    /* 0x0 */ tResourceID RailRID;
+};
+
+// Keeps the rails of the loaded sections (PSP layout, 4 bytes later on the PS2 because of cSortObjNode).
+// Only what decompiled code uses is declared.
+class cRailManNode : public cSortObjNode {
+public:
+    cRailManNode(const int id);
+    void enableRail(int index);
+    void disableRail(int index);
+    static void unloadSection(unsigned int sectionId);
+
+    /* 0x18 */ tRailInfo RailInfo[128];
+
+    static cRailManNode* ActiveNode;
+};
+
+#endif /* OBJECT_RAILMANNODE_H */

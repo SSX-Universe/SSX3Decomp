@@ -4951,6 +4951,7 @@ _11cWScriptMan$TheWScriptMan = 0x004A3DD8;
 _14cRiderAnimBase$AIAnimEventMap = 0x004A3DFC;
 _9cBXString$EmptyString = 0x004A3E90; // size:0x4
 _17cMultiParticleMan$TheMultiParticleMan = 0x004A4028;
+_12cRailManNode$ActiveNode = 0x004A4040; // size:0x4
 _7cShadow$m_Enable = 0x004A41B0; // size:0x4
 _7cShadow$m_ShadowDirX = 0x004A41B8; // size:0x4
 _7cShadow$m_ShadowDirY = 0x004A41BC; // size:0x4

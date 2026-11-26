@@ -1,4 +1,5 @@
 #include "common.h"
+#include "object/railmannode.h"
 
 INCLUDE_ASM("object/railmannode", __12cRailManNodei);
 
@@ -7,6 +8,22 @@ INCLUDE_ASM("object/railmannode", __12cRailManNodeiP14cBxReplayFrame);
 INCLUDE_ASM("object/railmannode", func_00358668);
 
 INCLUDE_ASM("object/railmannode", unloadSection__12cRailManNodeUi);
+#ifdef SKIP_ASM
+// 95.84% (same behaviour): see docs/problematic_functions.md.
+// Calls enableRail on every tracked rail of the section.
+void cRailManNode::unloadSection(unsigned int sectionId)
+{
+    if (ActiveNode) {
+        for (int i = 0; i < 128; i++) {
+            if (ActiveNode->RailInfo[i].RailRID.m_ID != 0xFFFFFFFF) {
+                if (ActiveNode->RailInfo[i].RailRID.m_Section == sectionId) {
+                    ActiveNode->enableRail(i);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", disableRail__12cRailManNodei);
 

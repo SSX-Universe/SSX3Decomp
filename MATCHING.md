@@ -12,8 +12,8 @@ Snapshot as of 2026-11-27.
 | | Count | % of total |
 |---|---|---|
 | Matching | 2,310 | 15.31% |
-| Partial | 47 | 0.31% |
-| Not started | 12,735 | 84.38% |
+| Partial | 48 | 0.32% |
+| Not started | 12,734 | 84.38% |
 | **Total** | **15,092** | |
 
 Code matched: 159,040 of 3,321,884 bytes (4.79%).
@@ -567,6 +567,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/debouncenode` | 1 | 0 | 1 | 2 |
 | `object/floatingnode` | 1 | 0 | 0 | 1 |
 | `object/physicsmodifier` | 1 | 0 | 1 | 2 |
+| `object/railmannode` | 0 | 1 | 6 | 7 |
 | `object/skybox` | 1 | 0 | 1 | 2 |
 | `online/lobbyman` | 1 | 0 | 196 | 197 |
 | `path/basepath` | 1 | 0 | 2 | 3 |
@@ -7200,7 +7201,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/railmannode`
 
-0 matching, 0 partial, 7 not started (7 total)
+0 matching, 1 partial, 6 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRailManNode::unloadSection(unsigned int)` | Partial | 95.84% | 128 |
 
 ### `object/railmodifier`
 
