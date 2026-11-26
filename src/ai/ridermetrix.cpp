@@ -340,6 +340,17 @@ float cRiderMetrix::evRailSpin(float angle, int railslideMode)
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", evUberGrindStart__12cRiderMetrix19eTrickNameUberGrindi);
+#ifdef SKIP_ASM
+float cRiderMetrix::evUberGrindStart(eTrickNameUberGrind uberGrind, int railslideMode)
+{
+    InitTrickRailslideMode = railslideMode;
+    CurTrickRailslideMode = railslideMode;
+    CurTrickUberGrindHoldSec = 0.0f;
+    CurTrickUberGrind = uberGrind;
+    CurTrickIsUber = true;
+    return CurTrickUberGrindHoldSec;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evUberGrindEnd__12cRiderMetrixi);
 

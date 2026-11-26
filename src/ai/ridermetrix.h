@@ -92,6 +92,11 @@ struct tRiderStats {
     /* 0xA0 */ char UnknownA0[0xC];
 };
 
+// Which uber grind is being held (PSP name; values not decompiled yet).
+enum eTrickNameUberGrind {
+    kTrickNameUberGrind_Unknown = 0,
+};
+
 // The scoring state of a rider's current trick and combo. The PS2 layout differs from the PSP build (combo
 // fields 8 bytes further on, Totals 0x20 earlier). Size 0x1AC. Only the members used by decompiled code are
 // declared.
@@ -105,7 +110,12 @@ public:
     /* 0x014 */ float CurTrickPower;
     /* 0x018 */ char Unknown018[0x8];
     /* 0x020 */ int CurTrickRailslideMode; // PSP 0x18
-    /* 0x024 */ char Unknown024[0x78];
+    /* 0x024 */ char Unknown024[0x38];
+    /* 0x05C */ bool CurTrickIsUber;
+    /* 0x060 */ char Unknown060[0xC];
+    /* 0x06C */ float CurTrickUberGrindHoldSec;
+    /* 0x070 */ eTrickNameUberGrind CurTrickUberGrind;
+    /* 0x074 */ char Unknown074[0x28];
     /* 0x09C */ int NumCombos;
     /* 0x0A0 */ int ComboPoints;
     /* 0x0A4 */ float ComboResetDelay;
@@ -134,6 +144,7 @@ public:
     float evSplitTime(int time);
     void earnComboChain();
     float evSpin(float angle);
+    float evUberGrindStart(eTrickNameUberGrind uberGrind, int railslideMode);
     float evRailSpin(float angle, int railslideMode);
     float evDangerLevelChange(int level);
     void resetComboChain();
