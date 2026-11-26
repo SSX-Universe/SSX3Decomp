@@ -2,6 +2,7 @@
 #define WORLD_CHUNKRESOLVE_H
 
 #include "common.h"
+#include "vector.h"
 #include "object/instancenode.h"
 
 struct tParticleVolumeRecord;
@@ -42,6 +43,19 @@ union tTextureFlipID {
 struct tMaterialRecord {
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ tTextureFlipID m_TextureFlip;
+};
+
+// A light halo. Names from the PSP build (the PS2 offsets differ). Only the members used by decompiled code
+// are declared.
+struct tHaloRecord {
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ unsigned int m_iFlags; // bits 4-6 pick the radius
+    /* 0x10 */ char Unknown10[0xC];
+    /* 0x1C */ t3Vector m_fvWorldPos;
+    /* 0x28 */ t3Vector m_fvMin;
+    /* 0x34 */ t3Vector m_fvMax;
+    /* 0x40 */ float m_fOcclude;
+    /* 0x44 */ int Unknown44;
 };
 
 enum eNEWLightType {
@@ -110,6 +124,7 @@ public:
     virtual bool resolveSpline(tSplineRecord* spline);
     virtual bool resolveCollideModel(tResourceID id, tCollideModelRecord* model);
 
+    bool resolveHalo(tHaloRecord* halo);
     bool resolveLight(tLightRecord* light);
     bool unresolveLight(tLightRecord* light);
 

@@ -4516,6 +4516,7 @@ getScriptBase__C13cWScriptCacheUi = 0x003ACA38; //type:func
 __18cWScriptCacheEntry = 0x003ACA50; //type:func
 unload__18cWScriptCacheEntry = 0x003ACC90; //type:func
 getWScriptHeaderId__C18cWScriptCacheEntryPC15tInstanceRecordi = 0x003AD120; //type:func
+getHaloRadius__15cWorldInterfacei = 0x003AD230; //type:func
 getWScriptScript__C18cWScriptCacheEntryUi = 0x003ADC50; //type:func
 getNumGlobalScripts__C18cWScriptCacheEntry = 0x003ADC80; //type:func
 getGlobalScripts__C18cWScriptCacheEntry = 0x003ADCB0; //type:func
