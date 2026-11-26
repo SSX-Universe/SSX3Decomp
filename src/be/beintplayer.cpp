@@ -48,6 +48,14 @@ void cBENewPlayerInterface::defaultCtrl()
 #endif
 
 INCLUDE_ASM("be/beintplayer", isFirstTimeWC__C21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+int cBENewPlayerInterface::isFirstTimeWC(int rider) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int player = getPlayerID(rider);
+    return cBELibrary::profileLib[profile][cBELibrary::playerDB[player].cCharacterID].bFirstTimeWorldCircuit;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", setIsFirstTimeWC__21cBENewPlayerInterfaceib);
 
