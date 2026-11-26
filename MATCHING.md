@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,069 | 13.71% |
+| Matching | 2,116 | 14.02% |
 | Partial | 45 | 0.30% |
-| Not started | 12,978 | 85.99% |
+| Not started | 12,931 | 85.68% |
 | **Total** | **15,092** | |
 
-Code matched: 138,288 of 3,321,884 bytes (4.16%).
+Code matched: 141,952 of 3,321,884 bytes (4.27%).
 
 ## Per-file summary
 
@@ -28,6 +28,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/memcard` | 85 | 7 | 28 | 120 |
 | `scripter/ssxscriptengine` | 60 | 2 | 110 | 172 |
 | `ai/ridermetrix` | 58 | 0 | 7 | 65 |
+| `visualfx/renderstateman` | 56 | 0 | 19 | 75 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 41 | 3 | 1 | 45 |
@@ -85,7 +86,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmonitor` | 9 | 0 | 19 | 28 |
 | `ui/uitext` | 9 | 0 | 6 | 15 |
 | `ui/uithing` | 8 | 1 | 9 | 18 |
-| `visualfx/renderstateman` | 9 | 0 | 66 | 75 |
 | `ai/computer` | 8 | 0 | 67 | 75 |
 | `camera/cameracontroller` | 8 | 0 | 8 | 16 |
 | `camera/race/racecontroller` | 8 | 0 | 9 | 17 |
@@ -8512,7 +8512,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/renderstateman`
 
-9 matching, 0 partial, 66 not started (75 total)
+56 matching, 0 partial, 19 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8520,9 +8520,56 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRenderStateMan::resolveIrradianceName(tWPNameField &)` | Matching | 100.00% | 64 |
 | `cRenderStateMan::SunPitchOffset(eRenderStateQueryId)` | Matching | 100.00% | 72 |
 | `cRenderStateMan::SunYawOffset(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SunColorR(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SunColorG(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SunColorB(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SunIntensity(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SunType(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::LensIntensity(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SunRadius(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::DrawDistance(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SkyBoxRotation(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::FlakeSize(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::WindRotation(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SnowFlurries(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SnowFluffWindIntensity(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SnowGravityMultiplier(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::LightningChance(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SnowFlakeColourA(eRenderStateQueryId)` | Matching | 100.00% | 72 |
 | `cRenderStateMan::SnowFlakeColourR(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SnowFlakeColourG(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SnowFlakeColourB(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SnowFluffColourA(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SnowFluffColourR(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SnowFluffColourG(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SnowFluffColourB(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::FogDensity(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::FogNear(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::FogFar(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::FogColourR(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::FogColourG(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::FogColourB(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::LightGlowCutoff(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::LightGlowCutoffScale(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::LightGlowCopyIntensity(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::LightGlowSourceIntensity(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::LightGlowFrameIntensity(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::LightGlowBlend2(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::LightGlowBlend3(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::AmbientLightIntensityOffset(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::PlayerWindIntensity(eRenderStateQueryId)` | Matching | 100.00% | 72 |
+| `cRenderStateMan::SnowIntensity(eRenderStateQueryId)` | Matching | 99.97% | 120 |
+| `cRenderStateMan::ScreenTintScaleR(eRenderStateQueryId)` | Matching | 99.96% | 96 |
+| `cRenderStateMan::ScreenTintScaleG(eRenderStateQueryId)` | Matching | 99.96% | 96 |
+| `cRenderStateMan::ScreenTintScaleB(eRenderStateQueryId)` | Matching | 99.96% | 96 |
 | `cRenderStateMan::setCustomIrradiance(char const *)` | Matching | 99.79% | 56 |
 | `cRenderStateMan::setInNIS(bool)` | Matching | 99.50% | 16 |
+| `cRenderStateMan::WindIntensity(eRenderStateQueryId)` | Matching | 96.15% | 104 |
+| `cRenderStateMan::SnowSparkleDensity(eRenderStateQueryId)` | Matching | 96.15% | 104 |
+| `cRenderStateMan::SnowFluffItensity(eRenderStateQueryId)` | Matching | 95.79% | 96 |
+| `cRenderStateMan::ScreenTintOffsetR(eRenderStateQueryId)` | Matching | 95.79% | 96 |
+| `cRenderStateMan::ScreenTintOffsetG(eRenderStateQueryId)` | Matching | 95.79% | 96 |
+| `cRenderStateMan::ScreenTintOffsetB(eRenderStateQueryId)` | Matching | 95.79% | 96 |
 | `cRenderStateMan::LightIrradiance(eRenderStateQueryId)` | Matching | 90.00% | 40 |
 | `cRenderStateMan::TunnelIrradiance(eRenderStateQueryId)` | Matching | 90.00% | 40 |
 

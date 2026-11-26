@@ -20,7 +20,7 @@ struct tWPNameField {
 
 // The world painter's in-game values. The getters are virtual on the PS2, in the PSP build's declaration order
 // (slot 1 is Type; SnowFlakeColourR is slot 55 and SnowFlakeColourB slot 57). The vtable pointer is at 0x4.
-// Only the declared getters are listed.
+// Declared up to slot 61 (SnowFluffColourB).
 class tWPInGameData {
 public:
     virtual const int& Type();
@@ -80,6 +80,10 @@ public:
     virtual const float& SnowFlakeColourR();
     virtual const float& SnowFlakeColourG();
     virtual const float& SnowFlakeColourB();
+    virtual const float& SnowFluffColourA();
+    virtual const float& SnowFluffColourR();
+    virtual const float& SnowFluffColourG();
+    virtual const float& SnowFluffColourB();
 
     /* 0x0 */ float m_wpTravelDistance;
     // vtable pointer at 0x4
@@ -102,7 +106,8 @@ public:
 // The render state for one view. Size 0xF0 on the PS2 (0xA0 in the PSP build). m_query[8] is the in-game query.
 struct tRenderState {
     /* 0x00 */ tWorldPainterQuery* m_query[9];
-    /* 0x24 */ char Unknown24[0x2C];
+    /* 0x24 */ float m_inTunnel;
+    /* 0x28 */ char Unknown28[0x28];
     /* 0x50 */ cIrradiance m_irradiance;
     /* 0x60 */ char Unknown60[0x90];
 };
@@ -119,6 +124,53 @@ public:
 class cRenderStateMan {
 public:
     static float SnowFlakeColourR(eRenderStateQueryId id);
+    static int SunType(eRenderStateQueryId id);
+    static float ScreenTintScaleR(eRenderStateQueryId id);
+    static float ScreenTintScaleG(eRenderStateQueryId id);
+    static float ScreenTintScaleB(eRenderStateQueryId id);
+    static float ScreenTintOffsetR(eRenderStateQueryId id);
+    static float ScreenTintOffsetG(eRenderStateQueryId id);
+    static float ScreenTintOffsetB(eRenderStateQueryId id);
+    static float SnowFluffItensity(eRenderStateQueryId id);
+    static float WindIntensity(eRenderStateQueryId id);
+    static float SnowSparkleDensity(eRenderStateQueryId id);
+    static float SnowIntensity(eRenderStateQueryId id);
+    static float SnowFlakeColourB(eRenderStateQueryId id);
+    static float SnowFlakeColourG(eRenderStateQueryId id);
+    static float AmbientLightIntensityOffset(eRenderStateQueryId id);
+    static float DrawDistance(eRenderStateQueryId id);
+    static float FlakeSize(eRenderStateQueryId id);
+    static float FogColourB(eRenderStateQueryId id);
+    static float FogColourG(eRenderStateQueryId id);
+    static float FogColourR(eRenderStateQueryId id);
+    static float FogDensity(eRenderStateQueryId id);
+    static float FogFar(eRenderStateQueryId id);
+    static float FogNear(eRenderStateQueryId id);
+    static float LensIntensity(eRenderStateQueryId id);
+    static float LightGlowBlend2(eRenderStateQueryId id);
+    static float LightGlowBlend3(eRenderStateQueryId id);
+    static float LightGlowCopyIntensity(eRenderStateQueryId id);
+    static float LightGlowCutoffScale(eRenderStateQueryId id);
+    static float LightGlowCutoff(eRenderStateQueryId id);
+    static float LightGlowFrameIntensity(eRenderStateQueryId id);
+    static float LightGlowSourceIntensity(eRenderStateQueryId id);
+    static float LightningChance(eRenderStateQueryId id);
+    static float PlayerWindIntensity(eRenderStateQueryId id);
+    static float SkyBoxRotation(eRenderStateQueryId id);
+    static float SnowFlakeColourA(eRenderStateQueryId id);
+    static float SnowFluffColourA(eRenderStateQueryId id);
+    static float SnowFluffColourB(eRenderStateQueryId id);
+    static float SnowFluffColourG(eRenderStateQueryId id);
+    static float SnowFluffColourR(eRenderStateQueryId id);
+    static float SnowFluffWindIntensity(eRenderStateQueryId id);
+    static float SnowFlurries(eRenderStateQueryId id);
+    static float SnowGravityMultiplier(eRenderStateQueryId id);
+    static float SunColorB(eRenderStateQueryId id);
+    static float SunColorG(eRenderStateQueryId id);
+    static float SunColorR(eRenderStateQueryId id);
+    static float SunIntensity(eRenderStateQueryId id);
+    static float SunRadius(eRenderStateQueryId id);
+    static float WindRotation(eRenderStateQueryId id);
     static float SunPitchOffset(eRenderStateQueryId id);
     static float SunYawOffset(eRenderStateQueryId id);
     static cIrradiance& getIrradiance(eRenderStateQueryId id);
@@ -133,6 +185,8 @@ public:
     static void setCustomIrradiance(const char* name);
     static void setInNIS(bool inNIS);
     static bool m_inNIS;
+    static bool m_indoor;
+    static bool isIndoor() { return m_indoor; }
     static bool m_hasCustomIrradiance;
     // A name that replaces the world painter's irradiance names while m_hasCustomIrradiance is set.
     static char m_customIrradiance[8];

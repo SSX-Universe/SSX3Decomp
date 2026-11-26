@@ -57,18 +57,74 @@ float cRenderStateMan::SunYawOffset(eRenderStateQueryId id)
 #endif
 
 INCLUDE_ASM("visualfx/renderstateman", SunColorR__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SunColorR(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[5]->m_data;
+    return data->SunColorR();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SunColorG__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SunColorG(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[5]->m_data;
+    return data->SunColorG();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SunColorB__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SunColorB(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[5]->m_data;
+    return data->SunColorB();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SunIntensity__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SunIntensity(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[5]->m_data;
+    return data->SunIntensity();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SunType__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+int cRenderStateMan::SunType(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[5]->m_data;
+    return data->SunType();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", LensIntensity__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::LensIntensity(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[5]->m_data;
+    return data->LensIntensity();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SunRadius__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SunRadius(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[5]->m_data;
+    return data->SunRadius();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", func_002EE2F8);
 
@@ -93,30 +149,138 @@ cIrradiance& cRenderStateMan::TunnelIrradiance(eRenderStateQueryId id)
 INCLUDE_ASM("visualfx/renderstateman", func_002EE390);
 
 INCLUDE_ASM("visualfx/renderstateman", DrawDistance__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::DrawDistance(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[0]->m_data;
+    return data->DrawDistance();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SkyBoxRotation__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SkyBoxRotation(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[4]->m_data;
+    return data->SkyBoxRotation();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SnowIntensity__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SnowIntensity(eRenderStateQueryId id)
+{
+    float result;
+    if (isIndoor()) {
+        result = 0.0f;
+    } else {
+        tRenderState& state = m_state[id];
+        tWPInGameData* data = state.m_query[8]->m_data;
+        result = data->SnowIntensity() * (1.0f - state.m_inTunnel);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", FlakeSize__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::FlakeSize(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->FlakeSize();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", WindIntensity__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::WindIntensity(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->WindIntensity() * (1.0f - state.m_inTunnel);
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", WindRotation__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::WindRotation(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->WindRotation();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SnowFlurries__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SnowFlurries(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->SnowFlurries();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SnowFluffItensity__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SnowFluffItensity(eRenderStateQueryId id)
+{
+    float result;
+    if (isIndoor()) {
+        result = 0.0f;
+    } else {
+        tRenderState& state = m_state[id];
+        tWPInGameData* data = state.m_query[8]->m_data;
+        result = data->SnowFluffItensity();
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SnowFluffWindIntensity__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SnowFluffWindIntensity(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->SnowFluffWindIntensity();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SnowGravityMultiplier__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SnowGravityMultiplier(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->SnowGravityMultiplier();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", func_002EE6F0);
 
 INCLUDE_ASM("visualfx/renderstateman", LightningChance__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::LightningChance(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->LightningChance();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SnowFlakeColourA__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SnowFlakeColourA(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->SnowFlakeColourA();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SnowFlakeColourR__15cRenderStateMan19eRenderStateQueryId);
 #ifdef SKIP_ASM
@@ -128,63 +292,323 @@ float cRenderStateMan::SnowFlakeColourR(eRenderStateQueryId id)
 }
 #endif
 
-INCLUDE_ASM("visualfx/renderstateman", cRenderStateMan_SnowFlakeColourG);
+INCLUDE_ASM("visualfx/renderstateman", SnowFlakeColourG__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SnowFlakeColourG(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->SnowFlakeColourG();
+}
+#endif
 
-INCLUDE_ASM("visualfx/renderstateman", cRenderStateMan_SnowFlakeColourB);
+INCLUDE_ASM("visualfx/renderstateman", SnowFlakeColourB__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SnowFlakeColourB(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->SnowFlakeColourB();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SnowFluffColourA__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SnowFluffColourA(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->SnowFluffColourA();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SnowFluffColourR__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SnowFluffColourR(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->SnowFluffColourR();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SnowFluffColourG__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SnowFluffColourG(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->SnowFluffColourG();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SnowFluffColourB__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SnowFluffColourB(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->SnowFluffColourB();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", FogDensity__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::FogDensity(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[1]->m_data;
+    return data->FogDensity();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", FogNear__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::FogNear(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[1]->m_data;
+    return data->FogNear();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", FogFar__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::FogFar(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[1]->m_data;
+    return data->FogFar();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", FogColourR__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::FogColourR(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[1]->m_data;
+    return data->FogColourR();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", FogColourG__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::FogColourG(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[1]->m_data;
+    return data->FogColourG();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", FogColourB__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::FogColourB(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[1]->m_data;
+    return data->FogColourB();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", ScreenTintScaleR__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::ScreenTintScaleR(eRenderStateQueryId id)
+{
+    float result;
+    if (isIndoor()) {
+        result = 1.0f;
+    } else {
+        tRenderState& state = m_state[id];
+        tWPInGameData* data = state.m_query[3]->m_data;
+        result = data->ScreenTintScaleR();
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", ScreenTintScaleG__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::ScreenTintScaleG(eRenderStateQueryId id)
+{
+    float result;
+    if (isIndoor()) {
+        result = 1.0f;
+    } else {
+        tRenderState& state = m_state[id];
+        tWPInGameData* data = state.m_query[3]->m_data;
+        result = data->ScreenTintScaleG();
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", ScreenTintScaleB__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::ScreenTintScaleB(eRenderStateQueryId id)
+{
+    float result;
+    if (isIndoor()) {
+        result = 1.0f;
+    } else {
+        tRenderState& state = m_state[id];
+        tWPInGameData* data = state.m_query[3]->m_data;
+        result = data->ScreenTintScaleB();
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", ScreenTintOffsetR__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::ScreenTintOffsetR(eRenderStateQueryId id)
+{
+    float result;
+    if (isIndoor()) {
+        result = 0.0f;
+    } else {
+        tRenderState& state = m_state[id];
+        tWPInGameData* data = state.m_query[3]->m_data;
+        result = data->ScreenTintOffsetR();
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", ScreenTintOffsetG__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::ScreenTintOffsetG(eRenderStateQueryId id)
+{
+    float result;
+    if (isIndoor()) {
+        result = 0.0f;
+    } else {
+        tRenderState& state = m_state[id];
+        tWPInGameData* data = state.m_query[3]->m_data;
+        result = data->ScreenTintOffsetG();
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", ScreenTintOffsetB__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::ScreenTintOffsetB(eRenderStateQueryId id)
+{
+    float result;
+    if (isIndoor()) {
+        result = 0.0f;
+    } else {
+        tRenderState& state = m_state[id];
+        tWPInGameData* data = state.m_query[3]->m_data;
+        result = data->ScreenTintOffsetB();
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", LightGlowCutoff__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::LightGlowCutoff(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[2]->m_data;
+    return data->LightGlowCutoff();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", LightGlowCutoffScale__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::LightGlowCutoffScale(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[2]->m_data;
+    return data->LightGlowCutoffScale();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", LightGlowCopyIntensity__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::LightGlowCopyIntensity(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[2]->m_data;
+    return data->LightGlowCopyIntensity();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", LightGlowSourceIntensity__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::LightGlowSourceIntensity(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[2]->m_data;
+    return data->LightGlowSourceIntensity();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", LightGlowFrameIntensity__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::LightGlowFrameIntensity(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[2]->m_data;
+    return data->LightGlowFrameIntensity();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", LightGlowBlend2__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::LightGlowBlend2(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[2]->m_data;
+    return data->LightGlowBlend2();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", LightGlowBlend3__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::LightGlowBlend3(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[2]->m_data;
+    return data->LightGlowBlend3();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", func_002EEFA8);
 
 INCLUDE_ASM("visualfx/renderstateman", AmbientLightIntensityOffset__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::AmbientLightIntensityOffset(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[7]->m_data;
+    return data->AmbientLightIntensityOffset();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SnowSparkleDensity__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SnowSparkleDensity(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[6]->m_data;
+    return data->SnowSparkleDensity() * (1.0f - state.m_inTunnel);
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", PlayerWindIntensity__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::PlayerWindIntensity(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[8]->m_data;
+    return data->PlayerWindIntensity();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", LightIrradianceName__15cRenderStateMan19eRenderStateQueryId);
 
