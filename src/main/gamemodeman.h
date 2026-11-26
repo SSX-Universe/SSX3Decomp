@@ -19,6 +19,7 @@ public:
     // Deletes the mode handlers and the manager.
     static void purgeGM();
     void restartHeat();
+    bool riderCheckpointHit(int aiIndex, int checkpoint);
     void restorePreviousHeat();
 
     static cGameModeMan* instance;

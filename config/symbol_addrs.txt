@@ -2534,6 +2534,7 @@ Avalanche__9cSSXAudiob = 0x0029DEF0; //type:func
 func_0029E560__Fv = 0x0029E560; //type:func
 func_0029E568__Fv = 0x0029E568; //type:func
 func_0029E570__Fv = 0x0029E570; //type:func
+func_002A3CE8__9cSSXAudioP6cRideri = 0x002A3CE8; //type:func
 func_002A62F0 = 0x002A62F0; //type:func
 func_002A6430 = 0x002A6430; //type:func
 func_002A72D8 = 0x002A72D8; //type:func

@@ -9,6 +9,10 @@
 #include "bx/memman.h"
 #include "be/beintbagt.h"
 #include "wscript/wscriptman.h"
+#include "main/ssxapp.h"
+#include "main/gamemodeman.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 #ifdef SKIP_ASM
 // gDoCashAward and gPointsToCash in the PSP build; inlined on PS2. In game mode 4 on path 0, points pay cash.
@@ -656,6 +660,25 @@ float cRiderMetrix::evCollectMultiplier(float multiplier)
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", evCheckpoint__12cRiderMetrixi);
+#ifdef SKIP_ASM
+float cRiderMetrix::evCheckpoint(int checkpoint)
+{
+    if (Rider->isHuman())
+    {
+        cGameModeMan* gameMode = SSXApp->getGameManager();
+        if (gameMode->riderCheckpointHit(Rider->getAIIndex(), checkpoint))
+        {
+            addHUDfx(kHFX_CheckpointTime, checkpoint, 2.5f, 0);
+            bool speak = Rider->Human && Rider->Local;
+            if (speak)
+            {
+                cAudioInterface::bxAudio()->func_002A3CE8(Rider, 1);
+            }
+        }
+    }
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evSplitTime__12cRiderMetrixi);
 #ifdef SKIP_ASM

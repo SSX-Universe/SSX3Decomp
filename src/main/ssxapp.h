@@ -20,6 +20,7 @@ public:
     void initload();
     cGame* getGame() { return Game; }
     cLoadIndicator* getLoadIndicator() { return LoadIndicator; }
+    cGameModeMan* getGameManager() { return GameModeMan; }
     cMCOverlayManager* getMCManager();
     cFELocale* getFELocale() { return FELocale; }
     cFEAsyncManager* GetFEAsyncManager() { return FEAsyncManager; }

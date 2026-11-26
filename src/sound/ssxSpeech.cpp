@@ -166,7 +166,7 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A3B18);
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A3C00);
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A3CE8);
+INCLUDE_ASM("sound/ssxSpeech", func_002A3CE8__9cSSXAudioP6cRideri);
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A3DE0);
 
