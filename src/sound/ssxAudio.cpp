@@ -132,6 +132,18 @@ INCLUDE_ASM("sound/ssxAudio", DuckToStream__9cSSXAudioiff);
 INCLUDE_ASM("sound/ssxAudio", LoadMixes__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxAudio", MixIntToFloat__9cSSXAudioii);
+#ifdef SKIP_ASM
+float cSSXAudio::MixIntToFloat(int control, int value)
+{
+    if (value >= 0) {
+        return value * 0.01f;
+    }
+    if (mMixing) {
+        return mMixFinalValue[control];
+    }
+    return mMixLevel[control];
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", MixVolume__9cSSXAudioi);
 

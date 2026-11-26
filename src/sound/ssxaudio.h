@@ -37,6 +37,8 @@ class cSSXAudio {
 public:
     void SetAudioUpdateState(eUpdateState state);
     void CountdownStart();
+    // A level from 0 to 100 as a fraction. A negative value gives the current (or target) level of the control.
+    float MixIntToFloat(int control, int value);
     void RiderCreated(cRider* rider);
     void RiderDeleted(cRider* rider);
     void StopRiderSound(cRider* rider);
@@ -53,7 +55,12 @@ public:
     /* 0x6090 */ char Unknown6090[0x22C];
     /* 0x62BC */ tVolumeControlInfo mVolumeControl[keVolumeControl_Num];
     /* 0x636C */ float mCharacterAppliedVolume[10]; // PS2 only: one per character channel
-    /* 0x6394 */ char Unknown6394[0xE0];
+    /* 0x6394 */ char Unknown6394[0x50];
+    /* 0x63E4 */ float mMixLevel[11];
+    /* 0x6410 */ bool mMixing;
+    /* 0x6414 */ float mMixStep[11];
+    /* 0x6440 */ float mMixFinalValue[11];
+    /* 0x646C */ char Unknown646C[0x8];
     /* 0x6474 */ eUpdateState mUpdateState;
 };
 
