@@ -13,9 +13,11 @@ enum eTransitionInitiator {
     eTransitionInitiator_Other = 3,
 };
 
-// Screen transition effects. The PSP build's cTransitionObj has only static members.
+// Screen transition effects. The PSP build's cTransitionObj has only static data; the vtable pointer is at 0x0.
 class cTransitionObj {
 public:
+    cTransitionObj();
+    virtual ~cTransitionObj();
     static void InitializeBuffers();
 
     static bool mbBufferUsed[4];
