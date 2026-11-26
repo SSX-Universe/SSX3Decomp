@@ -134,6 +134,16 @@ int cComputer::myOpponentIndex()
 #endif
 
 INCLUDE_ASM("ai/computer", isFarBehind__9cComputer);
+#ifdef SKIP_ASM
+bool cComputer::isFarBehind()
+{
+    cRider* rival = getRival();
+    if (rival != 0 && rival->getDistanceLeft() - Rider->DistanceLeft < Rider->LoCheckOffset) {
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", isFarAhead__9cComputer);
 

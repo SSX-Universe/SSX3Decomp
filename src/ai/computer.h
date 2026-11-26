@@ -35,6 +35,7 @@ public:
     bool checkForAttack(int aiIndex);
     int myOpponentIndex();
     cRider* getRival();
+    bool isFarBehind();
 };
 
 #endif /* AI_COMPUTER_H */

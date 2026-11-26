@@ -44,7 +44,10 @@ struct tOpponentInfo {
 class cRiderState {
 public:
     /* 0x000 */ tOpponentInfo Opponents[6]; // 4 in the PSP build
-    /* 0x0D8 */ char Unknown0D8[0x18];
+    /* 0x0D8 */ int CheckID;
+    /* 0x0DC */ float LoCheckOffset; // PSP 0x84
+    /* 0x0E0 */ float HiCheckOffset;
+    /* 0x0E4 */ char Unknown0E4[0xC]; // mGlueStrengthLevel, PrevRanking, RaceRanking
     /* 0x0F0 */ bool PissedOff; // PSP 0x98
     /* 0x0F4 */ int LastPunchTick;
     /* 0x0F8 */ int PissedAIIndex; // the rider this one is angry with
@@ -57,7 +60,9 @@ public:
     /* 0x2F4 */ eUberState UberState;
     /* 0x2F8 */ char Unknown2F8[0x108];
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
-    /* 0x420 */ char Unknown420[0x2A0];
+    /* 0x420 */ char Unknown420[0xB0];
+    /* 0x4D0 */ float DistanceLeft; // PSP 0x10E0
+    /* 0x4D4 */ char Unknown4D4[0x1EC];
 };
 
 class cRider : public cRiderState, public cBeing {
@@ -78,6 +83,7 @@ public:
     void addRiderMetrix();
     void flagEventMissionStart();
     void updateActiveLights();
+    float getDistanceLeft() const;
 
     /* 0x6D0 */ char Unknown6D0[0xAC]; // the cScriptObjRider base starts here (after cBeing at 0x6C0, padded)
     /* 0x77C */ cRiderHandler* RiderHandler; // PSP 0x138C
