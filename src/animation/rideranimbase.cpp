@@ -29,6 +29,17 @@ void cRiderAnimBase::initAIAnimEventMap()
 INCLUDE_ASM("animation/rideranimbase", func_003118A8);
 
 INCLUDE_ASM("animation/rideranimbase", __14cRiderAnimBase);
+#ifdef SKIP_ASM
+cRiderAnimBase::cRiderAnimBase()
+{
+    AnimModel = 0;
+    Sequencer = new ("Sequencers", 0, 0) cAnimSequencer[kSEQR_Num];
+    for (int i = 0; i < kSEQR_Num; i++) {
+        Sequencer[i].init();
+    }
+    reset();
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", func_00311958);
 

@@ -68,6 +68,8 @@ public:
 // Only the members decompiled so far are declared.
 class cRiderAnimBase {
 public:
+    cRiderAnimBase();
+    void reset();
     void updateAnimation(float timeWarp, bool minimalOnly);
     void expireAnimation();
     void blendOutAll(tAIAnimSequencerID sequencer, float blendTime);
@@ -82,7 +84,8 @@ public:
     /* 0x18 */ char Unknown18[0x38];
     /* 0x50 */ cAnimSequencer* Sequencer;
     /* 0x54 */ cAnimModel* AnimModel;
-    /* 0x58 */ char Unknown58[0x8];
+    /* 0x58 */ // vtable pointer (0x0048D7D8)
+    virtual ~cRiderAnimBase();
 
     // The one map from AI animations to events (small data).
     static cAIAnimEventMap* AIAnimEventMap;
@@ -108,6 +111,7 @@ public:
     void onUpdateASYNC_BRAKE(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     void onUpdateASYNC_AIR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
 
+    /* 0x5C */ char Unknown5C[0x4];
     /* 0x60 */ cRider* Rider;
     /* 0x64 */ cFERider* FERider;
 };
