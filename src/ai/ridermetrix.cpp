@@ -304,6 +304,14 @@ float cRiderMetrix::evFinishRace()
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", evFrag__12cRiderMetrix);
+#ifdef SKIP_ASM
+float cRiderMetrix::evFrag()
+{
+    Totals.NumFrags++;
+    addHUDfx(kHFX_Frag, 0, 1.5f, 0);
+    return 1.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evCollectMultiplier__12cRiderMetrixf);
 
