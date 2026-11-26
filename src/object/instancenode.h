@@ -78,6 +78,7 @@ public:
 class cInstanceNode : public cSortObjNode {
 public:
     cInstanceNode(const int id, tObjNodeType type, tInstanceRecord* instance);
+    cInstanceNode(const int id, cBxReplayFrame* data);
 
     void setActiveNode(tInstanceRecord* instance);
     void clearActiveNode(tInstanceRecord* instance);

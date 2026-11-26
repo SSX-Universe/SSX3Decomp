@@ -7,7 +7,14 @@
 
 INCLUDE_ASM("object/instancenode", __13cInstanceNodei12tObjNodeTypeP15tInstanceRecord);
 
-INCLUDE_ASM("object/instancenode", cInstanceNode_cInstanceNode);
+INCLUDE_ASM("object/instancenode", __13cInstanceNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cInstanceNode::cInstanceNode(const int id, cBxReplayFrame* data)
+    : cSortObjNode(id, data)
+{
+    Instance = data->readReplayInstance(this);
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", func_0034FBF0);
 
