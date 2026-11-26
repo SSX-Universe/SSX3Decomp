@@ -276,6 +276,12 @@ int cBENewPlayerInterface::getControllerMapping(int rider) const
 #endif
 
 INCLUDE_ASM("be/beintplayer", setControllerMapping__21cBENewPlayerInterfaceii);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::setControllerMapping(int rider, int controlMap)
+{
+    cBELibrary::playerDB[getPlayerID(rider)].cControlMap = controlMap;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_00147698);
 
