@@ -35,6 +35,10 @@ public:
     tStringData* getData() const { return (tStringData*)Str - 1; }
     // Indexes instead of using getData(): only this form folds into one load.
     int getAllocLength() const { return ((tStringData*)Str)[-1].AllocLength; }
+    // Header fields of the characters at address str. Only int arithmetic makes copyBeforeWrite match.
+    static int getNumRefsAt(int str) { return *(int*)(str - 0xC); }
+    static int getDataLengthAt(int str) { return *(int*)(str - 0x8); }
+    void copyBeforeWrite();
     void allocBeforeWrite(int length);
     void release();
     void allocBuffer(int length);

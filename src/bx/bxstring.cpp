@@ -33,6 +33,18 @@ void cBXString::release()
 #endif
 
 INCLUDE_ASM("bx/bxstring", copyBeforeWrite__9cBXString);
+#ifdef SKIP_ASM
+// Gives the string its own copy of the characters if it shares them.
+void cBXString::copyBeforeWrite()
+{
+    int old = (int)Str;
+    if (getNumRefsAt(old) > 1) {
+        release();
+        allocBuffer(getDataLengthAt(old));
+        memcpy(Str, (const char*)old, getDataLengthAt(old) + 1);
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", allocBeforeWrite__9cBXStringi);
 #ifdef SKIP_ASM
