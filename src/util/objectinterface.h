@@ -7,11 +7,17 @@ class cBXNash;
 class cInstanceMan;
 class cFlagManager;
 struct t4Vector;
+struct tInstanceRecord;
+struct tMakeDeadData;
+
+// Kills an instance (not decompiled yet).
+void makeDead(tInstanceRecord* instance, const tMakeDeadData* data);
 
 // Static accessors that game objects use to reach the game's managers.
 class cObjectInterface {
 public:
     static cBXNash* getNash();
+    static void makeDead(tInstanceRecord* instance, const tMakeDeadData* data);
     static int getAITick();
     static float getUpdateTime();
     static cInstanceMan* getInstanceMan();
