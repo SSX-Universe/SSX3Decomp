@@ -1,5 +1,6 @@
 #include "common.h"
 #include "_Unknown/cPreStartScreen.h"
+#include "main/loadscreens.h"
 
 INCLUDE_ASM("main/loadscreens", __11cFadeScreen);
 
@@ -49,6 +50,12 @@ void func_00232718() {}
 #endif
 
 INCLUDE_ASM("main/loadscreens", __18cPreGameLoadScreen);
+#ifdef SKIP_ASM
+cPreGameLoadScreen::cPreGameLoadScreen()
+{
+    ending = false;
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", __16cPreFELoadScreen);
 
