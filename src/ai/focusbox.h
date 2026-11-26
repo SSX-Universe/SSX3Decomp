@@ -9,6 +9,7 @@
 class cFocusBox {
 public:
     t4Vector getPosition() const { return Position; }
+    void setPosition(const t4Vector& position) { Position = position; }
 
     /* 0x00 */ t4Vector Position;
 };

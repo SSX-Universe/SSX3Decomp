@@ -187,6 +187,14 @@ INCLUDE_ASM("ai/rider", initBoost__6cRider);
 INCLUDE_ASM("ai/rider", updateLegIK__6cRider);
 
 INCLUDE_ASM("ai/rider", updateFocus__6cRider);
+#ifdef SKIP_ASM
+void cRider::updateFocus()
+{
+    if (FocusBox != 0) {
+        FocusBox->setPosition(Position);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateOverlapList__6cRider);
 #ifdef SKIP_ASM
