@@ -18,7 +18,26 @@
 #include "scripter/scriptentity.h"
 #include "visualfx/renderstateman.h"
 
-INCLUDE_ASM("scripter/ssxscriptengine", __placement_array_new);
+INCLUDE_ASM("scripter/ssxscriptengine", __8tNISList);
+#ifdef SKIP_ASM
+tNISList::tNISList()
+{
+    mList.Reset();
+    mState = 0;
+    mPausedOnNextScriptLoading = 0;
+    mDoSkip = 0;
+    mInScriptTransition = false;
+    mIsStartTransition = false;
+    mTransitionWaitFrames = 0;
+    mNextPendingScriptIndex = -1;
+    mNumScriptsToSkipInProgress = 0;
+    mNumPause = 0;
+    mpNISEngine = 0;
+    mIsCutSceneHandler = true;
+    mPlayOnReady = 0;
+    mViewIndex = 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00275D90);
 
