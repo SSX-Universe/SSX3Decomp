@@ -90,6 +90,7 @@ public:
     void onExpireBLENDTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireBLENDTO_GEAR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireINTO_RSFS(cAnimSequencer* sequencer, cAnimSequence* sequence);
+    tAIAnimID onExpireNOP(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void updateIntoCycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
                          tGameAnimDataID second);
     void onUpdateASYNC_AIR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
