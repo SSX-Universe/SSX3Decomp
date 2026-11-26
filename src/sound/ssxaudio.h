@@ -39,6 +39,8 @@ public:
     void CountdownStart();
     // A level from 0 to 100 as a fraction. A negative value gives the current (or target) level of the control.
     float MixIntToFloat(int control, int value);
+    // Sets the target level of a control; with step set, the level moves there over time seconds.
+    void ChangeMixFinalAndStepValues(int control, float value, float time, bool step);
     void RiderCreated(cRider* rider);
     void RiderDeleted(cRider* rider);
     void StopRiderSound(cRider* rider);

@@ -148,6 +148,19 @@ float cSSXAudio::MixIntToFloat(int control, int value)
 INCLUDE_ASM("sound/ssxAudio", MixVolume__9cSSXAudioi);
 
 INCLUDE_ASM("sound/ssxAudio", ChangeMixFinalAndStepValues__9cSSXAudioiffb);
+#ifdef SKIP_ASM
+void cSSXAudio::ChangeMixFinalAndStepValues(int control, float value, float time, bool step)
+{
+    mMixFinalValue[control] = value;
+    if (mMixFinalValue[control] != mMixLevel[control]) {
+        if (step) {
+            mMixStep[control] = (mMixFinalValue[control] - mMixLevel[control]) / time * (1.0f / 60.0f);
+        }
+    } else {
+        mMixStep[control] = 0.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", UpdateMix__9cSSXAudio);
 
