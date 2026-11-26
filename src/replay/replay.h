@@ -41,6 +41,7 @@ public:
     cReplayCache* addCache();
     void writeInputStart();
     void setupReplayCameras();
+    void setupGameCamerasOnExitInstantReplay();
     void setCurrentReplayCamera();
     cReplayFrame* findFrame(int tick);
     void restoreFrame(cReplayFrame* frame);
