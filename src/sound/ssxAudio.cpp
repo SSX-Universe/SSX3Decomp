@@ -187,6 +187,12 @@ void cSSXAudio::RiderCreated(cRider* rider)
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", RiderDeleted__9cSSXAudioP6cRider);
+#ifdef SKIP_ASM
+void cSSXAudio::RiderDeleted(cRider* rider)
+{
+    StopRiderSound(rider);
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", PlayAniTag__9cSSXAudioP6cRideri);
 
