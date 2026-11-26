@@ -16,6 +16,7 @@
 #include "replay/replay.h"
 #include "main/game.h"
 #include "be/beintreward.h"
+#include "string.h"
 
 #ifdef SKIP_ASM
 // gDoCashAward and gPointsToCash in the PSP build; inlined on PS2. In game mode 4 on path 0, points pay cash.
@@ -526,6 +527,95 @@ int cRiderMetrix::addHUDfx(eHUDFXID id, int value, float decay, int data)
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", update__12cRiderMetrix);
+#ifdef SKIP_ASM
+// The bonus levels for holding each kind of trick.
+extern const tHoldBonusDB kBigAirBonusDB[];
+extern const tHoldBonusDB kLongGrabBonusDB[];
+extern const tHoldBonusDB kLongPressBonusDB[];
+extern const tHoldBonusDB kLongPlantBonusDB[];
+extern const tHoldBonusDB kLongRailBonusDB[];
+
+// Runs the combo timer, scores the held parts of the trick and keeps the speed statistics, once a tick.
+void cRiderMetrix::update()
+{
+    float speed = ~Rider->Velocity;
+    float dt = Rider->TimeWarp * (1.0f / 60.0f);
+    if (ComboResetDelay >= 0.0f && Rider->getMotionState() == 0 && Rider->getControlState() != 1)
+    {
+        ComboResetDelay -= dt;
+        if (ComboResetDelay <= 0.0f)
+        {
+            earnComboChain();
+        }
+    }
+    if (CurTrickAirSec >= 0.0f)
+    {
+        CurTrickAirSec += dt;
+        CurTrickBonusPoints += updateBonusLevelAndCalcPoints(CurTrickBigAirBonusLevel, CurTrickAirSec, kBigAirBonusDB,
+                                                             kHFX_EarnAirTimePoints);
+    }
+    if (CurGrabHoldSec >= 0.0f)
+    {
+        CurGrabHoldSec += dt;
+        CurTrickPower += CurGrabPowerPerTick;
+        CurTrickBonusPoints += updateBonusLevelAndCalcPoints(CurTrickLongGrabBonusLevel, CurGrabHoldSec,
+                                                             kLongGrabBonusDB, kHFX_EarnLongGrabPoints);
+    }
+    if (CurTrickRailslideDist >= 0.0f)
+    {
+        float dist = speed * dt;
+        CurTrickRailslideDist += dist;
+        CurTrickPower += dist * (0.5f * (1.0f / 10000.0f));
+        if (Rider->getUp().z < 0.0f)
+        {
+            CurTrickStylePower += dist * (2.0f * (1.0f / 10000.0f));
+        }
+        CurTrickBonusPoints += updateBonusLevelAndCalcPoints(CurTrickLongRailBonusLevel, CurTrickRailslideDist,
+                                                             kLongRailBonusDB, kHFX_EarnLongRailPoints);
+    }
+    if (CurTrickPressSec >= 0.0f)
+    {
+        CurTrickPressSec += dt;
+        CurTrickPower += dt * (100.0f * (1.0f / 10000.0f));
+        CurTrickBonusPoints += updateBonusLevelAndCalcPoints(CurTrickLongPressBonusLevel, CurTrickPressSec,
+                                                             kLongPressBonusDB, kHFX_EarnLongPressPoints);
+    }
+    if (CurTrickUberGrindHoldSec >= 0.0f)
+    {
+        CurTrickUberGrindHoldSec += dt;
+        CurTrickPower += dt * (500.0f * (1.0f / 10000.0f));
+    }
+    if (CurTrickHandplantHoldSec >= 0.0f)
+    {
+        CurTrickHandplantHoldSec += dt;
+        CurTrickPower += dt * (500.0f * (1.0f / 10000.0f));
+        CurTrickBonusPoints += updateBonusLevelAndCalcPoints(CurTrickLongPlantBonusLevel, CurTrickHandplantHoldSec,
+                                                             kLongPlantBonusDB, kHFX_EarnLongHandplantPoints);
+    }
+    CurAvgSpeedCPS = CurAvgSpeedCPS * 0.9f + speed * 0.1f;
+    Totals.SumSpeedCPS += speed;
+    Totals.SumTick += 1.0f;
+    if (CurAvgSpeedCPS > Totals.MaxAvgSpeedCPS)
+    {
+        Totals.MaxAvgSpeedCPS = CurAvgSpeedCPS;
+    }
+    if (speed > Totals.MaxSpeedCPS)
+    {
+        Totals.MaxSpeedCPS = speed;
+    }
+    updateStaticHUD();
+    if (HUDfx)
+    {
+        for (int i = 0; i < NumHUDfx; i++)
+        {
+            HUDfx[i].update();
+        }
+    }
+    memset(ActiveFXListCache, 0, sizeof(ActiveFXListCache));
+    IsActiveFXListCacheInvalid = true;
+    cAudioInterface::bxAudio()->func_00290F58(Rider, CurTrickPower);
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", updateStaticHUD__12cRiderMetrix);
 

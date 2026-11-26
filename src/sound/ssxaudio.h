@@ -70,6 +70,7 @@ public:
     /* 0x6440 */ float mMixFinalValue[11];
     /* 0x646C */ char Unknown646C[0x8];
     /* 0x6474 */ eUpdateState mUpdateState;
+    void func_00290F58(class cRider* rider, float power); // see docs/unnamed_symbols.md
 };
 
 #endif /* SOUND_SSXAUDIO_H */
