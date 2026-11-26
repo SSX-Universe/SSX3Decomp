@@ -41,6 +41,7 @@ struct tParticleData;
 class cParticleModifier : public cEffectModifier {
 public:
     cParticleModifier(tInstanceRecord* instance);
+    cParticleModifier(tParticleData* data, tInstanceRecord* instance);
     ~cParticleModifier();
     void render();
 
@@ -48,6 +49,16 @@ public:
     /* 0x050 */ cStaticEmitter Emitter;
     /* 0x1E0 */ tParticleData* ParticleData;
     /* 0x1E4 */ bool Complete;
+};
+
+struct tAddHaloData;
+
+// A halo effect. Size 0x40; only the constructor is declared.
+class cHaloModifier : public cEffectModifier {
+public:
+    cHaloModifier(const tAddHaloData& data, tInstanceRecord* instance);
+
+    /* 0x10 */ char Unknown10[0x30];
 };
 
 #endif /* OBJECT_EFFECTMODIFIER_H */

@@ -17,6 +17,7 @@ class cRailLink {
 public:
     cRailLink() {}
     virtual ~cRailLink();
+    void add(cRailLink* link);
 
     /* 0x0 */ cRailLink* Next;
     /* 0x4 */ cRailLink* Prev;

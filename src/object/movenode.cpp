@@ -1,4 +1,6 @@
 #include "common.h"
+#include "object/railmodifier.h"
+#include "object/physicsmodifier.h"
 #include "object/transformmodifier.h"
 #include "object/effectmodifier.h"
 #include "object/movenode.h"
@@ -117,6 +119,15 @@ void cMoveNode::addEffectModifier(cEffectModifier* modifier)
 #endif
 
 INCLUDE_ASM("object/movenode", addRailModifier__9cMoveNodeP13cRailModifier);
+#ifdef SKIP_ASM
+void cMoveNode::addRailModifier(cRailModifier* modifier)
+{
+    if (!ModifierBlock) {
+        addModifierBlock();
+    }
+    ModifierBlock->Rail.add(modifier);
+}
+#endif
 
 INCLUDE_ASM("object/movenode", preUpdateModifierBlock__9cMoveNode);
 #ifdef SKIP_ASM
@@ -183,12 +194,37 @@ INCLUDE_ASM("object/movenode", func_00355AD0);
 INCLUDE_ASM("object/movenode", cMoveNode_addSpline);
 
 INCLUDE_ASM("object/movenode", addUVScroll__9cMoveNodeRC16tAddUVScrollData);
+#ifdef SKIP_ASM
+void cMoveNode::addUVScroll(const tAddUVScrollData& data)
+{
+    addUVScrollModifier(new ("UVScrollModifier", 0x20000000, 0) cUVScrollModifier(data));
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addTexFlip__9cMoveNodeRC15tAddTexFlipData);
+#ifdef SKIP_ASM
+void cMoveNode::addTexFlip(const tAddTexFlipData& data)
+{
+    addTexFlipModifier(new ("TexFlipModifier", 0x20000000, 0) cTexFlipModifier(data, Instance));
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addBoost__9cMoveNodeRC13tAddBoostData);
+#ifdef SKIP_ASM
+void cMoveNode::addBoost(const tAddBoostData& data)
+{
+    addPhysicsModifier(new ("BoostModifier", 0x20000000, 0) cBoostModifier(data, Instance));
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addParticle__9cMoveNodeP16tAddParticleData);
+#ifdef SKIP_ASM
+// tAddParticleData starts with the fields of tParticleData (PSP layouts), and the modifier takes it as one.
+void cMoveNode::addParticle(tAddParticleData* data)
+{
+    addEffectModifier(new ("ParticleModifier", 0x20000000, 0) cParticleModifier(reinterpret_cast<tParticleData*>(data), Instance));
+}
+#endif
 
 INCLUDE_ASM("object/movenode", cMoveNode_addDynamicParticle);
 
@@ -197,6 +233,12 @@ INCLUDE_ASM("object/movenode", addRoller__9cMoveNodeRC14tAddRollerDataPC14tInter
 INCLUDE_ASM("object/movenode", addRail__9cMoveNodeRC12tAddRailData);
 
 INCLUDE_ASM("object/movenode", addHalo__9cMoveNodeRC12tAddHaloData);
+#ifdef SKIP_ASM
+void cMoveNode::addHalo(const tAddHaloData& data)
+{
+    addEffectModifier(new ("HaloModifier", 0x20000000, 0) cHaloModifier(data, Instance));
+}
+#endif
 
 INCLUDE_ASM("object/movenode", transferFromOld__9cMoveNodeP13cInstanceNode);
 

@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-11-26.
+Snapshot as of 2026-11-27.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,204 | 14.60% |
+| Matching | 2,210 | 14.64% |
 | Partial | 46 | 0.30% |
-| Not started | 12,842 | 85.09% |
+| Not started | 12,836 | 85.05% |
 | **Total** | **15,092** | |
 
-Code matched: 148,512 of 3,321,884 bytes (4.47%).
+Code matched: 149,072 of 3,321,884 bytes (4.49%).
 
 ## Per-file summary
 
@@ -36,11 +36,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 33 | 0 | 61 | 94 |
 | `ai/rider` | 31 | 1 | 82 | 114 |
 | `be/beintmission` | 25 | 0 | 27 | 52 |
+| `object/movenode` | 25 | 0 | 36 | 61 |
 | `be/beintplayer` | 22 | 2 | 32 | 56 |
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
 | `inseq/inseq` | 20 | 0 | 91 | 111 |
-| `object/movenode` | 19 | 0 | 42 | 61 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `fe/fememcard` | 17 | 1 | 48 | 66 |
 | `replay/replay` | 17 | 1 | 37 | 55 |
@@ -7050,7 +7050,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/movenode`
 
-19 matching, 0 partial, 42 not started (61 total)
+25 matching, 0 partial, 36 not started (61 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7063,12 +7063,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMoveNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 100.00% | 40 |
 | `cMoveNode::signal(int, float)` | Matching | 100.00% | 40 |
 | `cMoveNode::setDebounce(float)` | Matching | 99.88% | 32 |
+| `cMoveNode::addTexFlip(tAddTexFlipData const &)` | Matching | 99.58% | 96 |
+| `cMoveNode::addBoost(tAddBoostData const &)` | Matching | 99.58% | 96 |
+| `cMoveNode::addParticle(tAddParticleData *)` | Matching | 99.58% | 96 |
+| `cMoveNode::addHalo(tAddHaloData const &)` | Matching | 99.58% | 96 |
 | `cMoveNode::cMoveNode(int, tObjNodeType, tInstanceRecord *)` | Matching | 99.55% | 88 |
 | `cMoveNode::addTransformModifier(cTransformModifier *)` | Matching | 97.50% | 160 |
 | `cMoveNode::addUVScrollModifier(cUVScrollModifier *)` | Matching | 95.45% | 88 |
 | `cMoveNode::addTexFlipModifier(cTexFlipModifier *)` | Matching | 95.45% | 88 |
 | `cMoveNode::addPhysicsModifier(cPhysicsModifier *)` | Matching | 95.45% | 88 |
+| `cMoveNode::addUVScroll(tAddUVScrollData const &)` | Matching | 95.42% | 96 |
 | `cMoveNode::addEffectModifier(cEffectModifier *)` | Matching | 95.00% | 80 |
+| `cMoveNode::addRailModifier(cRailModifier *)` | Matching | 95.00% | 80 |
 | `cMoveNode::addModifierBlock` | Matching | 94.44% | 72 |
 | `cMoveNode::addDebounce(tAddDebounceData const &)` | Matching | 91.67% | 48 |
 | `cMoveNode::hasBoundBox` | Matching | 91.67% | 48 |

@@ -32,12 +32,22 @@ class cTexFlipModifier;
 class cPhysicsModifier;
 class cEffectModifier;
 class cTransformModifier;
+class cRailModifier;
+struct tAddUVScrollData;
+struct tAddTexFlipData;
+struct tAddBoostData;
+struct tAddHaloData;
 class cMoveNode : public cInstanceNode {
 public:
     cMoveNode(const int id, tObjNodeType type, tInstanceRecord* instance);
     cMoveNode(const int id, cBxReplayFrame* data);
 
     void addParticle(tAddParticleData* data);
+    void addUVScroll(const tAddUVScrollData& data);
+    void addTexFlip(const tAddTexFlipData& data);
+    void addBoost(const tAddBoostData& data);
+    void addHalo(const tAddHaloData& data);
+    void addRailModifier(cRailModifier* modifier);
     void transferFromOld(cInstanceNode* oldNode);
     void addFade(const tAddFadeData& data);
     void addDebounce(const tAddDebounceData& data);

@@ -10,10 +10,24 @@
 #include "object/physicsmodifier.h"
 
 // Texture-scrolling and texture-flipping modifiers: no virtual functions or destructors in retail.
+struct tAddUVScrollData;
+struct tAddTexFlipData;
+struct tInstanceRecord;
+
+// Scrolls an instance's texture coordinates. Size 0x50; only the constructor is declared.
 class cUVScrollModifier {
+public:
+    cUVScrollModifier(const tAddUVScrollData& data);
+
+    /* 0x00 */ char Unknown00[0x50];
 };
 
+// Flips through an instance's textures. Size 0xE8; only the constructor is declared.
 class cTexFlipModifier {
+public:
+    cTexFlipModifier(const tAddTexFlipData& data, tInstanceRecord* instance);
+
+    /* 0x00 */ char Unknown00[0xE8];
 };
 
 // The modifiers attached to a moving object. Names from the PSP build. Only the members used by decompiled
