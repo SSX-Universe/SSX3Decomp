@@ -20,7 +20,7 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_00167E28__Fv);
 void func_00167E28() {}
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167E30);
+INCLUDE_ASM("camera/script/scriptcontroller", getDefaultView__16cCameraAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167E40);
 
