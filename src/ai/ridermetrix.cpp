@@ -565,6 +565,18 @@ float cRiderMetrix::evFrag()
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", evCollectMultiplier__12cRiderMetrixf);
+#ifdef SKIP_ASM
+float cRiderMetrix::evCollectMultiplier(float multiplier)
+{
+    Totals.NumMultipliers++;
+    if (HUDfx && multiplier > CurTrickPointMult)
+    {
+        HUDfx[kHFX_TrickMultiplier].setAsync(kHFX_TrickMultiplier, static_cast<int>(multiplier), 0.0f, 0);
+        CurTrickPointMult = multiplier;
+    }
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evCheckpoint__12cRiderMetrixi);
 
