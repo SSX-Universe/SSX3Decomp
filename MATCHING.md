@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,321 | 15.38% |
+| Matching | 2,321 | 15.37% |
 | Partial | 46 | 0.30% |
-| Not started | 12,725 | 84.32% |
-| **Total** | **15,092** | |
+| Not started | 12,738 | 84.33% |
+| **Total** | **15,105** | |
 
-Code matched: 160,736 of 3,321,884 bytes (4.84%).
+Code matched: 160,736 of 3,321,880 bytes (4.84%).
 
 ## Per-file summary
 
@@ -1291,7 +1291,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `21A610`
 
-0 matching, 0 partial, 11 not started (11 total)
+0 matching, 0 partial, 12 not started (12 total)
 
 ### `21AD18`
 
@@ -1847,7 +1847,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `2C3440`
 
-0 matching, 0 partial, 120 not started (120 total)
+0 matching, 0 partial, 121 not started (121 total)
 
 ### `2C8AB0`
 
@@ -1883,7 +1883,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `2E6290`
 
-0 matching, 0 partial, 108 not started (108 total)
+0 matching, 0 partial, 109 not started (109 total)
 
 ### `2EEF50`
 
@@ -1903,15 +1903,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `2FE910`
 
-0 matching, 0 partial, 365 not started (365 total)
+0 matching, 0 partial, 366 not started (366 total)
 
 ### `311410`
 
-0 matching, 0 partial, 14 not started (14 total)
+0 matching, 0 partial, 16 not started (16 total)
 
 ### `311C18`
 
-0 matching, 0 partial, 647 not started (647 total)
+0 matching, 0 partial, 653 not started (653 total)
 
 ### `32598`
 
@@ -5864,7 +5864,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/ps2main`
 
-0 matching, 0 partial, 7 not started (7 total)
+0 matching, 0 partial, 8 not started (8 total)
 
 ### `camera/camera`
 

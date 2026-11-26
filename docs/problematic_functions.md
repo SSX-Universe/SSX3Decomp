@@ -272,3 +272,30 @@ Ours adds 0x18 to the vtable pointer first (keeping the entry's address) and swa
 Tried: a local `cRider*`/`cBeing*`, calling through `cChaseAlgorithm*`, a pointer or reference to
 `cCameraAlgorithm`, a copy of `this`, an inline accessor on cRiderCameraTarget, a static inline helper,
 and a local for the index (worse, 64%: the vtable is then loaded after the call).
+
+## Function boundaries added from DevvyDont's split (review later)
+
+Not unmatched functions: splat had merged these into the function before them (or left them as local labels),
+so the progress total was 13 short of DevvyDont's count. They were added to `config/symbol_addrs.txt` on
+2026-11-27 so each is its own function. Each starts after code that can't fall through (a return, an endless
+loop, or a call that never returns) and most open with a stack frame. Review them once more of the
+surrounding code is decompiled and matched, and drop any that turn out not to be real functions.
+
+| Address | Name | Where | Why it looks like a function |
+|---|---|---|---|
+| 0x00319910 | `func_00319910` | asm/21A610.s | after an endless loop (`b` back + `nop`), opens a stack frame |
+| 0x0031AB30 | `func_0031AB30` | bx/ps2main (new INCLUDE_ASM) | after an endless loop; a rodata table (D_0048DB68) points at it |
+| 0x003C52C8 | `func_003C52C8` | asm/2C3440.s | after `jr $ra`; same `andi $t0, $a0, 0xF` start as MEM_copy |
+| 0x003E665C | `func_003E665C` | asm/2E6290.s | after `jr $ra`; MEM_copy-style start (DevvyDont: MEM_copy_2) |
+| 0x004103B0 | `__terminate` | asm/2FE910.s | libgcc; after a call to abort |
+| 0x004106E8 | `__sjpopnthrow` | asm/311410.s | libgcc; after `jr $v0` |
+| 0x00410800 | `__eh_rtime_match` | asm/311410.s | libgcc; after a call that doesn't return |
+| 0x00412818 | `__default_unexpected__Fv` | asm/311C18.s | libgcc; after a tail `jalr` |
+| 0x00412828 | `set_terminate__FPFv_v` | asm/311C18.s | libgcc; after a call that doesn't return |
+| 0x00412860 | `__cp_exception_info` | asm/311C18.s | libgcc; after a tail `jalr` |
+| 0x00412CD8 | `__throw_bad_cast` | asm/311C18.s | libgcc; after alignment padding |
+| 0x00412D58 | `__throw_bad_typeid` | asm/311C18.s | libgcc; after an endless loop |
+| 0x00412DD8 | `uncaught_exception` | asm/311C18.s | libgcc; after an endless loop |
+
+Left out: **0x003CCA38** (DevvyDont's `func_003CCA38`). The instructions before it are ordinary loads, not a
+return or jump, so it may be a second entry point into the previous function rather than a function of its own.
