@@ -47,6 +47,12 @@ INCLUDE_ASM("network/commsystem", func_00255D38);
 INCLUDE_ASM("network/commsystem", isChannelConnected__C11cCommSystemi);
 
 INCLUDE_ASM("network/commsystem", getLatency__C11cCommSystemi);
+#ifdef SKIP_ASM
+float cCommSystem::getLatency(int channel) const
+{
+    return mChannels[channel]->getLatency();
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", readPacket__11cCommSystemiPvi);
 
