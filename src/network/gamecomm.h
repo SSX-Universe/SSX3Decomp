@@ -11,12 +11,14 @@ public:
     bool asyncReadComplete() const;
     bool asyncWriteComplete() const;
     void asyncRead(int playerID, void* pData, int size);
+    void asyncWrite(void* pData, int size);
 
     /* 0x000 */ char Unknown000[0x124];
     /* 0x124 */ int Unknown124; // 0 once the asynchronous read is done
     /* 0x128 */ void* mAsyncReadData;
-    /* 0x12C */ int Unknown12C; // 0 once the asynchronous write is done
-    /* 0x130 */ char Unknown130[0x4C0];
+    /* 0x12C */ void* mAsyncWriteData; // 0 once the asynchronous write is done
+    /* 0x130 */ int mAsyncWriteSize;
+    /* 0x134 */ char Unknown134[0x4BC];
 
     static cGameComm* instance;
 };
