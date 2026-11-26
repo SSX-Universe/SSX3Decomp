@@ -1,7 +1,22 @@
 #include "common.h"
 #include "fe/ovstatelodge.h"
+#include "bx/hashname.h"
+#include "ui/uiscreen.h"
+#include "ui/uiengine.h"
+#include "ui/uithing.h"
 
 INCLUDE_ASM("fe/ovstatelodge", onCreateScreen__19cOVState_ENTERLODGE);
+#ifdef SKIP_ASM
+void cOVState_ENTERLODGE::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("98enterlodge"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cOVStateManager::addPDATemplate();
+    cOVState::onCreateScreen();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onGainFocus__19cOVState_ENTERLODGEP8cUIState);
 
