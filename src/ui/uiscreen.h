@@ -44,6 +44,7 @@ public:
     cUIThread* playFrame(unsigned short frame, cUIThread::tType type);
     void jumpToFrame(unsigned short frame);
     void parseKeyframePause(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseScreenFocusGain(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
 
     /* 0x0C */ char Unknown0C[0xC];
     /* 0x18 */ cList mThreads;
