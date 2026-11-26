@@ -104,6 +104,8 @@ public:
     static const tWPNameField& LightIrradianceName(eRenderStateQueryId id);
     static cIrradiance& Irradiance(const tWPNameField& name);
     static cIrradiance& LightIrradiance(eRenderStateQueryId id);
+    static const tWPNameField& TunnelIrradianceName(eRenderStateQueryId id);
+    static cIrradiance& TunnelIrradiance(eRenderStateQueryId id);
 
     static tRenderState m_state[kNumRenderStateQueryIds];
     static void setCustomIrradiance(const char* name);
