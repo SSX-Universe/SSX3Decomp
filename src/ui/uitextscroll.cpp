@@ -1,5 +1,7 @@
 #include "common.h"
 #include "ui/uitextscroll.h"
+#include "bx/memman.h"
+#include "ustr.h"
 
 INCLUDE_ASM("ui/uitextscroll", clearBuffer__13cUITextScroll);
 
@@ -7,7 +9,17 @@ INCLUDE_ASM("ui/uitextscroll", allocLine__13cUITextScroll);
 
 INCLUDE_ASM("ui/uitextscroll", func_003A19F8);
 
-INCLUDE_ASM("ui/uitextscroll", cUITextScroll_addUnicodeString);
+INCLUDE_ASM("ui/uitextscroll", addUnicodeString__13cUITextScrollPCUs);
+#ifdef SKIP_ASM
+// Appends a copy of text as a new line.
+void cUITextScroll::addUnicodeString(const unsigned short* text)
+{
+    int line = allocLine();
+    unsigned short* copy = new ("UITXTSCRSTR", 0x100, 0) unsigned short[USTR_length(text) + 1];
+    USTR_copy(copy, text);
+    mpLineOffset[line] = copy;
+}
+#endif
 
 INCLUDE_ASM("ui/uitextscroll", func_003A1C80);
 
