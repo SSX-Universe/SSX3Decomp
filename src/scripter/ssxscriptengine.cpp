@@ -856,6 +856,15 @@ INCLUDE_ASM("scripter/ssxscriptengine", RequestScriptByIndex__16cSSXScriptEngine
 INCLUDE_ASM("scripter/ssxscriptengine", func_002796B8);
 
 INCLUDE_ASM("scripter/ssxscriptengine", PlayRequestScript__16cSSXScriptEngineiibT3);
+#ifdef SKIP_ASM
+// Plays a requested script for a view: the view goes into the script's setup info first.
+void cSSXScriptEngine::PlayRequestScript(int viewIndex, int requestHandle, bool autoRecycle, bool loop)
+{
+    cScriptPlayerMain* player = GetRequestPlayerByReqHandle(requestHandle);
+    GetScriptSetupInfo(player)->viewIndex = viewIndex;
+    PlayScript(requestHandle, autoRecycle, loop);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", SelectScriptFromCategory__16cSSXScriptEngine18eSSXScriptCategoryiii);
 #ifdef SKIP_ASM
