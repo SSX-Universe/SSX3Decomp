@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "scripter/scanimmgr.h"
+#include "scripter/scsndmgr.h"
 #include "scripter/scriptdbobject.h"
 
 // A loaded script data bank. Size 0x10 on PS2 (cSSXScriptEngine indexes mScriptDataBanks 0x10 apart); the PSP
@@ -297,6 +298,7 @@ public:
     void PurgeTrack();
     void DisallowNISListSkip(int numFrames);
     tScriptAnimBankInfo* GetAnimationBankInfo(int bankID);
+    tScriptSoundBankInfo* GetSoundBankInfo(int userID);
 
     /* 0x510 */ char Unknown510[0x28];
     /* 0x538 */ int mFilterTableAsyncHandle;
@@ -313,6 +315,7 @@ public:
     /* 0x628 */ tSSXScriptBankInfo mScriptDataBanks[10];
     /* 0x6C8 */ char Unknown6C8[0x360]; // camera managers and script objects
     /* 0xA28 */ cScriptAnimBankManager mAnimationBankManager; // PSP 0xF24
+    /* 0xA38 */ cScriptSoundBankManager mSoundBankManager;
 };
 
 // The script engine (small data, PSP name).
