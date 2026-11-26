@@ -46,6 +46,16 @@ INCLUDE_ASM("fe/fepopup", __12cScreenPopupP9cUIEngineP8cUIState);
 INCLUDE_ASM("fe/fepopup", func_001C5A90);
 
 INCLUDE_ASM("fe/fepopup", onCreateScreen__12cScreenPopup);
+#ifdef SKIP_ASM
+void cScreenPopup::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("popup"), 0);
+    if (mpScreen) {
+        mbShowing = true;
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", onDestroyScreen__12cScreenPopup);
 #ifdef SKIP_ASM

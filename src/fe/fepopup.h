@@ -96,6 +96,7 @@ public:
 class cScreenPopup : public cUIState {
 public:
     virtual ~cScreenPopup();
+    virtual void onCreateScreen();
     virtual bool onLoseTransition();
     virtual void onUpdate();
     virtual void onRender2D();
