@@ -117,6 +117,19 @@ void cWorldView::recursiveFlushPages(tBxBSPNode* node)
 INCLUDE_ASM("world/worldview", recursiveIsEmptyPages__10cWorldViewP10tBxBSPNodeRb);
 
 INCLUDE_ASM("world/worldview", setFocus__10cWorldView14eStreamFocusIDRC8t4Vectorf);
+#ifdef SKIP_ASM
+void cWorldView::setFocus(eStreamFocusID id, const t4Vector& pos, float radius)
+{
+    m_StreamFocus[id].m_v4LoadPos = pos;
+    m_StreamFocus[id].m_fLoadRadius = radius >? 0.0f;
+    m_StreamFocus[id].m_FocusBox = tBoundBox(pos);
+    m_StreamFocus[id].m_FocusBox.expand(radius);
+    m_StreamFocus[id].m_bFocusUpdate = true;
+    m_StreamFocus[id].m_fSafeRadius = 0.0f;
+    m_StreamFocus[id].m_fSafeTestRadius = 0.0f;
+    m_StreamFocus[id].m_iFocusTick = 0;
+}
+#endif
 
 INCLUDE_ASM("world/worldview", getFocus__10cWorldView14eStreamFocusIDR8t4VectorRf);
 #ifdef SKIP_ASM
