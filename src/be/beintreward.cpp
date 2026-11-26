@@ -3,6 +3,22 @@
 #include "be/belibrary.h"
 
 INCLUDE_ASM("be/beintreward", countOwnedRewards__C18cBERewardInterfaceiPCc);
+#ifdef SKIP_ASM
+// Counts the set bits among the first count bits of an owned-rewards bit array.
+int cBERewardInterface::countOwnedRewards(int count, const char* pOwnedBits) const
+{
+    int owned = 0;
+    int index = 0;
+    while (index < count) {
+        char bits = *pOwnedBits++;
+        for (int bit = 0; bit < 8 && index < count; bit++) {
+            owned += (bits >> bit) & 1;
+            index++;
+        }
+    }
+    return owned;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", markRewardOwned__C18cBERewardInterfaceiPc);
 #ifdef SKIP_ASM
