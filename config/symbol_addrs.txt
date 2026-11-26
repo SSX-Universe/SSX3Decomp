@@ -134,6 +134,7 @@ update__6cHUDFX = 0x00116FB8; //type:func
 copyDispStr__6cHUDFXPCc = 0x00117008; //type:func
 set__6cHUDFX8eHUDFXIDPCcfi = 0x00117048; //type:func
 set__6cHUDFX8eHUDFXIDifi = 0x001170A8; //type:func
+setAsync__6cHUDFX8eHUDFXIDPCcfi = 0x00117138; //type:func
 setAsync__6cHUDFX8eHUDFXIDifi = 0x001171A8; //type:func
 __12cRiderMetrix = 0x00117248; //type:func
 _$_12cRiderMetrix = 0x00117290; //type:func
