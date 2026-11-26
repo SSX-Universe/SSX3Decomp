@@ -34,6 +34,8 @@ empty loop is gone. `strings -a cc1plus.exe | grep 'SN BUILD'` gives the version
 | iop-gcc 2.8.1 / 2.95.2 SN BUILD 1.02 | decomp.me (IOP compilers, not EE) | 45ef7f74 (cc1) / 83cf9b18 | no |
 | mwcps2 (Metrowerks CodeWarrior), every decomp.me version | decomp.me `mwcps2-*`, `ps2_compilers.tar.xz` | n/a | not checked: a different compiler, SSX 3 isn't built with it |
 
+| Sony PS2 SDK 3.0.3 (July 2005, "DEVKITUPDATE152") | user's ISO (Z:\Handoff) | not extracted | no SN build: per its Wise install script the EE toolchain is Sony's 3.2-ee-040921 plus a 3.2-ee-030926 update patch, with 2.9-ee-991111-01 and 2.96-ee-001003-1 support files (all GCC versions listed above) |
+
 As of 2026-11-26, every PS2 compiler in decomp.me's compilers release is in this table.
 
 ## Can a flag turn it on in v1.36? No (checked 2026-11-26)
