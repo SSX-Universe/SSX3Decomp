@@ -16,19 +16,29 @@ public:
     /* 0x8 */ unsigned int TriggerIDStack[6];
 };
 
+struct tCameraTrigger;
+
 // One entry of an active trigger list. Only what decompiled code uses is declared.
+// Size 0x10.
 class cActiveTriggerNode {
 public:
+    void setTrigger(tCameraTrigger* trigger) { Trigger = trigger; }
     cActiveTriggerNode* getNext() { return Next; }
+    void setNext(cActiveTriggerNode* next) { Next = next; }
+    void flagActive(bool active) { IsActiveFlag = active; }
+    void flagNew(bool isNew) { IsNewFlag = isNew; }
 
-    /* 0x0 */ char Unknown0[0x4];
+    /* 0x0 */ tCameraTrigger* Trigger;
     /* 0x4 */ cActiveTriggerNode* Next;
+    /* 0x8 */ bool IsNewFlag;
+    /* 0xC */ bool IsActiveFlag;
 };
 
 // The triggers a rider is currently inside. Only what decompiled code uses is declared.
 class cActiveTriggerList {
 public:
     void purge();
+    void add(tCameraTrigger* trigger);
 
     /* 0x0 */ cActiveTriggerNode* Head;
 };
