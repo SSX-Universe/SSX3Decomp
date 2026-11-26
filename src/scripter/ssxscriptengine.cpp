@@ -766,6 +766,12 @@ tScriptAnimBankInfo* cSSXScriptEngine::GetAnimationBankInfo(int bankID)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSoundBankInfo__16cSSXScriptEnginei);
+#ifdef SKIP_ASM
+tScriptSoundBankInfo* cSSXScriptEngine::GetSoundBankInfo(int userID)
+{
+    return mSoundBankManager.GetBankInfo(userID);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSubjectRider__16cSSXScriptEngineiP17cScriptPlayerMain);
 
