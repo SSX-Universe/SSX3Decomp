@@ -1,10 +1,25 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "luno/lunotable.h"
+#include "luno/lunofunc.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("luno/lunotable", func_00224C00);
 
 INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno9cLunoFuncP14cBxReplayFramePCc);
+#ifdef SKIP_ASM
+void luno::cLunoFunc::readFromReplayFrame(cBxReplayFrame* frame, const char* base)
+{
+    struct {
+        int ChunkOffset;
+        int FuncNum;
+    } saved;
+    frame->read(reinterpret_cast<char*>(&saved.ChunkOffset), sizeof(saved.ChunkOffset));
+    Chunk = reinterpret_cast<const tChunkHeader*>(base + saved.ChunkOffset);
+    frame->read(reinterpret_cast<char*>(&saved.FuncNum), sizeof(saved.FuncNum));
+    FuncNum = saved.FuncNum;
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", _$_Q24luno14cLunoTableData);
 
