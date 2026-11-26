@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,300 | 15.24% |
+| Matching | 2,303 | 15.26% |
 | Partial | 47 | 0.31% |
-| Not started | 12,745 | 84.45% |
+| Not started | 12,742 | 84.43% |
 | **Total** | **15,092** | |
 
-Code matched: 157,832 of 3,321,884 bytes (4.75%).
+Code matched: 158,168 of 3,321,884 bytes (4.76%).
 
 ## Per-file summary
 
@@ -59,6 +59,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frame` | 15 | 1 | 15 | 31 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
 | `wscript/wscriptprocess` | 16 | 0 | 9 | 25 |
+| `object/instancenode` | 15 | 0 | 22 | 37 |
 | `path/pathsys` | 15 | 0 | 16 | 31 |
 | `ui/uiscreen` | 15 | 0 | 23 | 38 |
 | `camera/trigger/cameratriggerman` | 14 | 0 | 16 | 30 |
@@ -70,7 +71,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatepause` | 12 | 0 | 16 | 28 |
 | `main/loadscreens` | 12 | 0 | 25 | 37 |
 | `network/commsystem` | 12 | 0 | 8 | 20 |
-| `object/instancenode` | 12 | 0 | 25 | 37 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `camera/cameracontroller` | 11 | 0 | 5 | 16 |
 | `util/objectinterface` | 11 | 0 | 11 | 22 |
@@ -7042,7 +7042,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/instancenode`
 
-12 matching, 0 partial, 25 not started (37 total)
+15 matching, 0 partial, 22 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7051,6 +7051,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDeadFadeNode::update` | Matching | 100.00% | 88 |
 | `cInstanceMan::~cInstanceMan(void)` | Matching | 100.00% | 80 |
 | `cInstanceMan::freeInstance(tInstanceRecord *)` | Matching | 100.00% | 16 |
+| `cInstanceNode::loseFocus` | Matching | 96.43% | 112 |
+| `cDeadNode::cDeadNode(tInstanceRecord *)` | Matching | 96.33% | 120 |
+| `cInstanceNode::makeThisDead` | Matching | 95.77% | 104 |
 | `cInstanceMan::copyInstance(tInstanceRecord *, tInstanceRecord *)` | Matching | 95.00% | 80 |
 | `cInstanceNode::runCollideScript(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Matching | 90.00% | 40 |
 | `cDeadFadeNode::loseFocus` | Matching | 90.00% | 40 |

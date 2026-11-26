@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "object/instancenode.h"
 #include "realmem.h"
 #include "util/objectinterface.h"
@@ -50,6 +51,16 @@ void cInstanceNode::runOnLoseFocusScript()
 INCLUDE_ASM("object/instancenode", expire__13cInstanceNodeb);
 
 INCLUDE_ASM("object/instancenode", loseFocus__13cInstanceNode);
+#ifdef SKIP_ASM
+// Clears the low half of the instance flags, ORs the high half into it, sets bit 1 and deletes this node.
+void cInstanceNode::loseFocus()
+{
+    Instance->m_iFlags &= 0xFFFF0000;
+    Instance->m_iFlags |= Instance->m_iFlags >> 16;
+    Instance->m_iFlags |= 2;
+    delete this;
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", runCollideScript__13cInstanceNodePC12tCollideInfoPC14tIntersectInfoP6cBeing);
 #ifdef SKIP_ASM
@@ -60,6 +71,14 @@ void cInstanceNode::runCollideScript(const tCollideInfo* collide, const tInterse
 #endif
 
 INCLUDE_ASM("object/instancenode", makeThisDead__13cInstanceNode);
+#ifdef SKIP_ASM
+void cInstanceNode::makeThisDead()
+{
+    tInstanceRecord* instance = Instance;
+    delete this;
+    new ("DeadNode", 0x20000000, 0) cDeadNode(instance);
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", writeToReplayFrame__13cInstanceNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -79,6 +98,13 @@ INCLUDE_ASM("object/instancenode", getBoundBoxInfo__C13cInstanceNodeR9tBoundBoxR
 INCLUDE_ASM("object/instancenode", func_00350698);
 
 INCLUDE_ASM("object/instancenode", __9cDeadNodeP15tInstanceRecord);
+#ifdef SKIP_ASM
+cDeadNode::cDeadNode(tInstanceRecord* instance) : cInstanceNode(8, ATYPE_DEAD, instance)
+{
+    Instance->m_iFlags &= ~0x60u;
+    Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", cDeadFadeNode_cDeadFadeNode);
 

@@ -106,6 +106,7 @@ public:
     virtual void makeAnimMats(const t4Matrix* root, t4Matrix* mats);
     virtual void expire(const bool runScript);
     virtual void loseFocus();
+    void makeThisDead();
     virtual void signal(int signal, float value);
     virtual void makeActive();
     virtual bool hasIntersect() const;
@@ -120,6 +121,12 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x18 */ tInstanceRecord* Instance;
+};
+
+// The node of an instance that has died (type ATYPE_DEAD). Size 0x1C.
+class cDeadNode : public cInstanceNode {
+public:
+    cDeadNode(tInstanceRecord* instance);
 };
 
 // What to do with an instance when it dies (PSP layout). Size 0xC.
