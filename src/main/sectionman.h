@@ -73,6 +73,7 @@ public:
     void activateSection(eBESectionID id);
     void skyLoadComplete(eBESectionID id);
     void loadMode(eSectionManMode mode);
+    void activateMode(eSectionManMode mode);
     ~cSectionMan(); // Add destructor declaration
 
     // The event pool comes first, as in the PSP build: 51 events on PS2 (0x198 bytes), 61 on PSP.
