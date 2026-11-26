@@ -35,6 +35,16 @@ INCLUDE_ASM("main/sectionman", activateSection__11cSectionMan12eBESectionID);
 INCLUDE_ASM("main/sectionman", unloadSection__11cSectionMan12eBESectionID);
 
 INCLUDE_ASM("main/sectionman", loadMode__11cSectionMan15eSectionManMode);
+#ifdef SKIP_ASM
+// Queues the pre-load of a game mode's sections, unless one is already in progress.
+void cSectionMan::loadMode(eSectionManMode mode)
+{
+    if (mode != kSMMode_None && mModeState == kSectionM_Idle) {
+        mMode = mode;
+        mModeState = kSectionM_PreLoadQueue;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", activateMode__11cSectionMan15eSectionManMode);
 
