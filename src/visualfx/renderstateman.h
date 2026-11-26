@@ -4,7 +4,19 @@
 #include "common.h"
 #include "render/graphicsman.h"
 
-struct tWPNameField;
+// A world painter name that is swapped for its database ID the first time it is used. Size 0x8.
+struct tWPNameField {
+    // m_resolvedTag's value once m_nameId has replaced the name.
+    enum { kResolved = 0x123400 };
+
+    union {
+        char m_name[8];
+        struct {
+            int m_nameId;
+            int m_resolvedTag;
+        } m_resolved;
+    };
+};
 
 // The world painter's in-game values. The getters are virtual on the PS2, in the PSP build's declaration order
 // (slot 1 is Type; SnowFlakeColourR is slot 55 and SnowFlakeColourB slot 57). The vtable pointer is at 0x4.
@@ -103,6 +115,7 @@ public:
     static cIrradiance& getIrradiance(eRenderStateQueryId id);
     static const tWPNameField& LightIrradianceName(eRenderStateQueryId id);
     static cIrradiance& Irradiance(const tWPNameField& name);
+    static void resolveIrradianceName(tWPNameField& name);
     static cIrradiance& LightIrradiance(eRenderStateQueryId id);
     static const tWPNameField& TunnelIrradianceName(eRenderStateQueryId id);
     static cIrradiance& TunnelIrradiance(eRenderStateQueryId id);

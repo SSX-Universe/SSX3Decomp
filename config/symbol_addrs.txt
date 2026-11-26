@@ -5039,6 +5039,7 @@ _8t4Vector$Origin = 0x004FF130; // size:0x10
 _8t4Vector$XAxis = 0x004FF140; // size:0x10
 _8t4Vector$ZAxis = 0x004FF160; // size:0x10
 TheDynamicMemMan = 0x004FF250;
+_19cIrradianceDataBase$TheDataBase = 0x005047F8; // size:0x10
 gFileSysOpts = 0x00519BF8;
 __thenan_df = 0x0052ADC0;
 _3cBE$aBEState = 0x005308A8;
