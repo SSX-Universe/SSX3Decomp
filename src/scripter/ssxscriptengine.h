@@ -86,6 +86,12 @@ public:
     static cBXScriptEngine* mpInstance;
     virtual void Update();
     virtual bool ForcePlayUpdate(int requestHandle);
+    // Slots 7-11 of the script database vtable, in the PSP order.
+    virtual bool OnDataUnavailable(int scriptDataIndex);
+    virtual void OnPendingDataCancelled(int dataIdentifier);
+    virtual void OnScriptDataReleased(int dataIdentifier);
+    virtual void OnStartScript(cScriptPlayerMain* pPlayer, int scriptIndex, void* pUserData);
+    virtual void OnStopScript(cScriptPlayerMain* pPlayer, int scriptIndex, void* pUserData);
     void StopScriptAll();
     bool AttachScript(void* scriptData, int index);
     void* DetachScript(int scriptIndex);

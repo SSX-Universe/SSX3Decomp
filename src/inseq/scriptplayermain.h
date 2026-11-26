@@ -39,6 +39,7 @@ public:
     void Stop();
     // Replaces the user data and returns the previous one.
     void* SetUserData(void* userData);
+    void* GetUserData() { return mpUserData; }
     cScriptPlayerEntity* GetEntity(int index);
     // The preview interface if one is set, otherwise the sequencer's.
     cInSeqComm* GetInSeqCommInterface();
