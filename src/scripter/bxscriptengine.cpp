@@ -190,6 +190,14 @@ INCLUDE_ASM("scripter/bxscriptengine", OnInSeqRequestEntityCommInterface__15cBXS
 INCLUDE_ASM("scripter/bxscriptengine", OnInSeqRemoteScriptPlayerReady__15cBXScriptEngineP17cScriptPlayerMain);
 
 INCLUDE_ASM("scripter/bxscriptengine", OnInSeqRemoteScriptPlayerDiscard__15cBXScriptEngineP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+void cBXScriptEngine::OnInSeqRemoteScriptPlayerDiscard(cScriptPlayerMain* pPlayer)
+{
+    tScriptRequestInfo* request = (tScriptRequestInfo*)pPlayer->mpUserData;
+    request->state = 7; // keScriptRequestState_Reset
+    ResetRequest(request);
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282BB0);
 

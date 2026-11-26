@@ -91,6 +91,8 @@ public:
     cScriptPlayerMain* GetRequestPlayerByReqHandle(int requestHandle);
     int GetRequestScriptIndex(int requestHandle);
     void OnInSeqPlay(cScriptPlayerMain* pPlayer);
+    void OnInSeqRemoteScriptPlayerDiscard(cScriptPlayerMain* pPlayer);
+    void ResetRequest(tScriptRequestInfo* request);
     int GetRequestState(int requestHandle); // eScriptRequestState
     tScriptRequestInfo* GetRequest(int requestHandle);
     int PlayScript(int requestHandle, bool autoRecycle, bool loop); // eScriptRequestState
