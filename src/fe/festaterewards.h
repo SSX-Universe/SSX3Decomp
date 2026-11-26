@@ -11,6 +11,12 @@ public:
     virtual void onCreateScreen();
 };
 
+// The rewards room screen (class name from the July 17 prototype's sections).
+class cFEStateRewardsRoom : public cUIState {
+public:
+    virtual void onCreateScreen();
+};
+
 // The trophy room screen of the rewards menus, derived from cFEState in the PSP build too.
 class cFEStateTrophyRoom : public cUIState {
 public:
