@@ -33,6 +33,16 @@ void cMemMan::internalFree(void* ptr)
 #endif
 
 INCLUDE_ASM("bx/memman", internalBlockSize__7cMemManPCv);
+#ifdef SKIP_ASM
+unsigned int cMemMan::internalBlockSize(const void* ptr)
+{
+    unsigned int size = cMemBlockMan::blockSize(ptr);
+    if (size == 0) {
+        size = TheDynamicMemMan.dlmalloc_usable_size((void*)ptr);
+    }
+    return size;
+}
+#endif
 
 INCLUDE_ASM("bx/memman", cMemMan_internalResizeBlock);
 
