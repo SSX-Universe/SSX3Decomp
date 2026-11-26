@@ -1507,7 +1507,7 @@ void cAngleMenuItem::render(const tRect& rect)
 {
     char text[100];
 
-    sprintf(text, "%3.2f", *Value * 57.295776f);  // 180 / pi
+    sprintf(text, "%3.2f", *Value * (180.0f / EA::Math::kPi));
     textRender(rect, Caption, 0, text);
 }
 #endif
@@ -1579,7 +1579,7 @@ tMIR cColorMenuItem::input()
     }
 
     if (dir != 0) {
-        float step = 0.000390625f;
+        float step = 1.0f / 2560.0f;
         int accel = AccelCount * AccelCount / 288;  // see cIntMenuItem::input
         step *= (accel < 1) ? 1 : accel;
 

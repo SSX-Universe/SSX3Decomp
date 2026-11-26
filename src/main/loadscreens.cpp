@@ -30,9 +30,9 @@ INCLUDE_ASM("main/loadscreens", update__11cFadeScreen);
 void cFadeScreen::update()
 {
     if (IsEnding) {
-        FadeTimer += 0.016666668f;
+        FadeTimer += 1.0f / 60.0f;
     } else {
-        FadeTimer -= 0.016666668f;
+        FadeTimer -= 1.0f / 60.0f;
         if (FadeTimer < 0.0f) {
             FadeTimer = 0.0f;
         }
@@ -47,7 +47,7 @@ INCLUDE_ASM("main/loadscreens", update__14cLoadIndicator);
 // Advances the spinner's phase, kept in [0, 1).
 void cLoadIndicator::update()
 {
-    phase += 0.016666668f;
+    phase += 1.0f / 60.0f;
     phase -= EA::Math::fFloor(phase);
 }
 #endif

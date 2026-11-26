@@ -77,7 +77,7 @@ float cBankMonitorInstance::Doppler(float delta, float time)
     } else if (894.08f < speed) {
         speed = 894.08f;
     }
-    return (speed + 8000.0f) * 0.000125f;
+    return (speed + 8000.0f) * (1.0f / 8000.0f);
 }
 #endif
 
