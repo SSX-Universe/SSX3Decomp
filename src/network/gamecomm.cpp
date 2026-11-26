@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "network/gamecomm.h"
+#include "network/commsystem.h"
 #include "main/ssxapp.h"
 #include "eamath.h"
 
@@ -121,6 +122,12 @@ void cGameComm::calcLatency()
 #endif
 
 INCLUDE_ASM("network/gamecomm", getLatency__9cGameComm);
+#ifdef SKIP_ASM
+float cGameComm::getLatency()
+{
+    return cCommSystem::mCommSystem->getLatency(mChannel) + mNumSamples * SSXApp->TimerPeriod;
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", func_002583A8);
 
