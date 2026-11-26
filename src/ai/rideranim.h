@@ -27,11 +27,18 @@ enum tAIAnimSequencerID {
     kSEQR_Num = 6,
 };
 
+// A rider animation. Only the values used by decompiled code are listed. The PS2 values differ from the
+// PSP ones (kAID_AirCycle is 0xDB there).
+enum tAIAnimID {
+    kAID_AirCycle = 0x11F,
+};
+
 // Names from the SSX On Tour (PSP) debug info. The PS2 members sit 0x10 lower than the PSP build's.
 // Only the members decompiled so far are declared.
 class cRiderAnimBase {
 public:
     cAnimSequence* getCurrentAnimSequence(tAIAnimSequencerID sequencer);
+    void playInto(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
 
     /* 0x00 */ char Unknown00[0x50];
     /* 0x50 */ cAnimSequencer* Sequencer;
@@ -43,6 +50,7 @@ public:
 class cRiderAnim : public cRiderAnimBase {
 public:
     void linkToRider(cRider* rider);
+    void onExpireINTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void updateIntoCycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
                          tGameAnimDataID second);
     void onUpdateASYNC_AIR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);

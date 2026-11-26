@@ -2773,6 +2773,8 @@ __Q218cUILocaleInterface11tAttrLocale = 0x001DCC40; //type:func
 
 render__14cStaticEmitter = 0x003708C0; //type:func
 
+playInto__14cRiderAnimBaseP14cAnimSequencerP13cAnimSequence9tAIAnimID = 0x00312B18; //type:func
+
 // Spreadsheet Auto Generation
 
 __nw__FUiPCcii = 0x00317D70; //type:func
