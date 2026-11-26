@@ -5,6 +5,28 @@
 #include "main/ssxapp.h"
 #include "camera/camera.h"
 
+INCLUDE_ASM("util/objectinterface", runExpireScript__16cObjectInterfaceP15tInstanceRecord);
+
+INCLUDE_ASM("util/objectinterface", runOnLoseFocusScript__16cObjectInterfaceP15tInstanceRecord);
+
+INCLUDE_ASM("util/objectinterface", func_002D1A78);
+
+INCLUDE_ASM("util/objectinterface", func_002D1AA0);
+
+INCLUDE_ASM("util/objectinterface", func_002D1AC8);
+
+INCLUDE_ASM("util/objectinterface", func_002D1AF0);
+
+INCLUDE_ASM("util/objectinterface", func_002D1B08);
+
+INCLUDE_ASM("util/objectinterface", func_002D1B30);
+
+INCLUDE_ASM("util/objectinterface", func_002D1B58);
+
+INCLUDE_ASM("util/objectinterface", func_002D1BA0);
+
+INCLUDE_ASM("util/objectinterface", func_002D1BD8);
+
 INCLUDE_ASM("util/objectinterface", getNash__16cObjectInterface);
 #ifdef SKIP_ASM
 cBXNash* cObjectInterface::getNash()

@@ -262,3 +262,7 @@ void cWorldView::refreshStreamFocus(eStreamFocusID id)
 }
 #endif
 
+INCLUDE_ASM("world/worldview", func_003A9E50);
+
+INCLUDE_ASM("world/worldview", recursiveTreeFocus__10cWorldViewP10tBxBSPNode14eStreamFocusIDb);
+

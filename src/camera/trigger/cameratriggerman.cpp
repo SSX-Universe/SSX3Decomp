@@ -2,6 +2,8 @@
 #include "camera/camera.h"
 #include "camera/trigger/cameratriggerman.h"
 
+INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C5D0);
+
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C5E0);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", purge__18cActiveTriggerList);
@@ -160,4 +162,6 @@ void cCameraTriggerStack::init()
     LastEnterPlayed = 0;
 }
 #endif
+
+INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016D210);
 

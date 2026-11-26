@@ -1,5 +1,43 @@
 #include "common.h"
 
+INCLUDE_ASM("intersect/tree", GetRadius__C10SphereTree);
+
+INCLUDE_ASM("intersect/tree", func_0032C5A8);
+
+INCLUDE_ASM("intersect/tree", func_0032C5E0);
+
+INCLUDE_ASM("intersect/tree", func_0032C630);
+
+INCLUDE_ASM("intersect/tree", func_0032C648);
+
+INCLUDE_ASM("intersect/tree", func_0032C770);
+
+INCLUDE_ASM("intersect/tree", func_0032C898);
+
+INCLUDE_ASM("intersect/tree", func_0032C928);
+
+INCLUDE_ASM("intersect/tree", func_0032C9B8);
+
+INCLUDE_ASM("intersect/tree", func_0032CA78);
+
+INCLUDE_ASM("intersect/tree", func_0032CB58);
+
+INCLUDE_ASM("intersect/tree", func_0032CBF8);
+
+INCLUDE_ASM("intersect/tree", func_0032CDB0);
+
+INCLUDE_ASM("intersect/tree", func_0032D028);
+
+INCLUDE_ASM("intersect/tree", func_0032D208);
+
+INCLUDE_ASM("intersect/tree", func_0032D440);
+
+INCLUDE_ASM("intersect/tree", func_0032D470);
+
+INCLUDE_ASM("intersect/tree", func_0032DA40);
+
+INCLUDE_ASM("intersect/tree", func_0032DB40);
+
 INCLUDE_ASM("intersect/tree", initCache__10SphereTreeiiii);
 
 INCLUDE_ASM("intersect/tree", purgeCache__10SphereTree);

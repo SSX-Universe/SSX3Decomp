@@ -209,3 +209,9 @@ cReplayFrame* cReplayFrameList::findFrame(int tick) const
 
 INCLUDE_RODATA("replay/frame", D_00481720);
 
+INCLUDE_ASM("replay/frame", begin__16cReplayHighlightP12cReplayFramePC11tRiderStats);
+
+INCLUDE_ASM("replay/frame", end__16cReplayHighlight);
+
+INCLUDE_ASM("replay/frame", cancel__16cReplayHighlight);
+

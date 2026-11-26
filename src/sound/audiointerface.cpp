@@ -9,3 +9,19 @@ cSSXAudio* cAudioInterface::bxAudio()
 }
 #endif
 
+INCLUDE_ASM("sound/audiointerface", func_0028B188);
+
+INCLUDE_ASM("sound/audiointerface", func_0028B1B0);
+
+INCLUDE_ASM("sound/audiointerface", getApp__15cAudioInterface);
+
+INCLUDE_ASM("sound/audiointerface", func_0028B1C8);
+
+INCLUDE_ASM("sound/audiointerface", func_0028B1D8);
+
+INCLUDE_ASM("sound/audiointerface", func_0028B1E8);
+
+INCLUDE_ASM("sound/audiointerface", getNumGameView__15cAudioInterface);
+
+INCLUDE_ASM("sound/audiointerface", getGameView__15cAudioInterfaceUi);
+

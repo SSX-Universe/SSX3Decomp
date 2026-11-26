@@ -140,6 +140,7 @@ public:
 class cManualCameraAlgorithm : public cBasicCameraAlgorithm {
 public:
     cManualCameraAlgorithm();
+    virtual void snap(int);
 };
 
 // The editor's freely moved camera. Size 0x40.

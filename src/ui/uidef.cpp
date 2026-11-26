@@ -164,3 +164,5 @@ int cList::size()
 }
 #endif
 
+INCLUDE_ASM("ui/uidef", traverseFlat__5cListP13cListOperator);
+

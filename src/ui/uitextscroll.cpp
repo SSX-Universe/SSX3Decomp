@@ -1,6 +1,8 @@
 #include "common.h"
 #include "ui/uitextscroll.h"
 
+INCLUDE_ASM("ui/uitextscroll", clearBuffer__13cUITextScroll);
+
 INCLUDE_ASM("ui/uitextscroll", allocLine__13cUITextScroll);
 
 INCLUDE_ASM("ui/uitextscroll", func_003A19F8);

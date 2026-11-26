@@ -19,3 +19,19 @@ INCLUDE_ASM("ai/riderhandler", loseMotionState__13cRiderHandler12eMotionState);
 
 INCLUDE_ASM("ai/riderhandler", gainMotionState__13cRiderHandler12eMotionState);
 
+INCLUDE_ASM("ai/riderhandler", func_00111408);
+
+INCLUDE_ASM("ai/riderhandler", func_001114A0);
+
+INCLUDE_ASM("ai/riderhandler", _setControlState__13cRiderHandler13eControlState);
+
+INCLUDE_ASM("ai/riderhandler", func_00111578);
+
+INCLUDE_ASM("ai/riderhandler", func_00111630);
+
+INCLUDE_ASM("ai/riderhandler", func_00111728);
+
+INCLUDE_ASM("ai/riderhandler", func_00111830);
+
+INCLUDE_ASM("ai/riderhandler", _getControlStateName__C13cRiderHandler);
+

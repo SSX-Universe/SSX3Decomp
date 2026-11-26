@@ -4,6 +4,8 @@
 #include "intersect/bxnash.h"
 #include "replay/frameptr.h"
 
+INCLUDE_ASM("object/railmodifier", updateBoundBox__13cRailModifier);
+
 INCLUDE_ASM("object/railmodifier", buildXform__13cRailModifier);
 
 INCLUDE_ASM("object/railmodifier", update__13cRailModifier);

@@ -91,3 +91,7 @@ void cChaseCameraController::switchCamera_Restart()
 }
 #endif
 
+INCLUDE_ASM("camera/race/racecontroller", func_001621A8);
+
+INCLUDE_ASM("camera/race/racecontroller", func_00162218);
+

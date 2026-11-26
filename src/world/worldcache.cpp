@@ -4,6 +4,8 @@
 #include "world/worldcache.h"
 #include "bx/appman.h"
 
+INCLUDE_ASM("world/worldcache", init__20cWorldBlockAllocatorUiUi);
+
 INCLUDE_ASM("world/worldcache", func_003A76C0);
 
 INCLUDE_ASM("world/worldcache", func_003A7768);

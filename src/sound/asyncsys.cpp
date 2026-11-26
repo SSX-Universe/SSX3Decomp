@@ -3,6 +3,8 @@
 #include "bx/memman.h"
 #include "realtimer.h"
 
+INCLUDE_ASM("sound/asyncsys", DoCancel__9cAsyncSysb);
+
 INCLUDE_ASM("sound/asyncsys", __9cAsyncSys);
 
 INCLUDE_ASM("sound/asyncsys", func_0028A148);

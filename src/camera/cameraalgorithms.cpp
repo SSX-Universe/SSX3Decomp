@@ -13,3 +13,14 @@ cManualCameraAlgorithm::cManualCameraAlgorithm()
 }
 #endif
 
+INCLUDE_ASM("camera/cameraalgorithms", snap__22cManualCameraAlgorithmi);
+#ifdef SKIP_ASM
+void cManualCameraAlgorithm::snap(int)
+{
+}
+#endif
+
+INCLUDE_ASM("camera/cameraalgorithms", update__22cManualCameraAlgorithm);
+
+INCLUDE_ASM("camera/cameraalgorithms", __22cEditorCameraAlgorithm);
+

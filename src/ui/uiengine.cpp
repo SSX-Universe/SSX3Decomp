@@ -84,3 +84,7 @@ INCLUDE_RODATA("ui/uiengine", D_00493DA0);
 
 INCLUDE_RODATA("ui/uiengine", D_00493DB0);
 
+INCLUDE_ASM("ui/uiengine", func_003984E8);
+
+INCLUDE_ASM("ui/uiengine", loadFonts__16cUIFontInterface);
+

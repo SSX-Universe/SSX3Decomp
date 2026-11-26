@@ -197,3 +197,7 @@ INCLUDE_ASM("visualfx/renderstateman", writeToReplayFrame__15cRenderStateManP15c
 
 INCLUDE_ASM("visualfx/renderstateman", cRenderStateMan_readFromReplayFrame);
 
+INCLUDE_ASM("visualfx/renderstateman", setInNIS__15cRenderStateManb);
+
+INCLUDE_ASM("visualfx/renderstateman", setCustomIrradiance__15cRenderStateManPCc);
+
