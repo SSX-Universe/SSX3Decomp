@@ -15,6 +15,7 @@ public:
     virtual ~cScriptObjCameraManager();
     virtual int GetNumScriptEntities();
     virtual cScriptEntity* GetScriptEntity(int index);
+    bool AddCameraObject(cScriptObjCamera* pCameraObject);
     void Update();
     bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     void SetViewIndex(int viewIndex);

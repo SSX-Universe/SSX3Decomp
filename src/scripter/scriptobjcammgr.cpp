@@ -1,5 +1,6 @@
 #include "common.h"
 #include "scripter/scriptobjcammgr.h"
+#include "scripter/scriptobjcam.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "camera/camera.h"
@@ -50,6 +51,20 @@ cScriptEntity* cScriptObjCameraManager::GetScriptEntity(int index)
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", AddCameraObject__23cScriptObjCameraManagerP16cScriptObjCamera);
+#ifdef SKIP_ASM
+// Takes the camera into a free slot. Returns false when both slots are used.
+bool cScriptObjCameraManager::AddCameraObject(cScriptObjCamera* pCameraObject)
+{
+    for (int i = 0; i < 2; i++) {
+        if (mpCameraObjects[i] == 0) {
+            mpCameraObjects[i] = pCameraObject;
+            pCameraObject->SetCameraManager(this);
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", RemoveCameraObject__23cScriptObjCameraManagerP16cScriptObjCamera);
 

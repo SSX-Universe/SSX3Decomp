@@ -1,5 +1,6 @@
 #include "common.h"
 #include "scripter/scriptobjcam.h"
+#include "scripter/scriptobjcammgr.h"
 #include "scripter/scriptentity.h"
 #include "scripter/scriptdbobject.h"
 
