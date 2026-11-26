@@ -114,6 +114,28 @@ INCLUDE_ASM("sound/bankmonitor", StopSound__20cBankMonitorInstance);
 INCLUDE_ASM("sound/bankmonitor", RestartSound__20cBankMonitorInstanceP12cBankMonitor);
 
 INCLUDE_ASM("sound/bankmonitor", CheckActive__20cBankMonitorInstanceP12cBankMonitorf);
+#ifdef SKIP_ASM
+// Stops the sound when the listener is beyond its radius and restarts it when back inside; a zero radius
+// means no limit. Returns whether the sound is active.
+bool cBankMonitorInstance::CheckActive(cBankMonitor* monitor, float dist)
+{
+    if (mRadius == 0.0f) {
+        return true;
+    }
+    if (mActive) {
+        if (dist > mRadius) {
+            StopSound();
+            return false;
+        }
+        return true;
+    }
+    if (dist < mRadius) {
+        RestartSound(monitor);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", Update3D__20cBankMonitorInstanceP12cBankMonitorf);
 
