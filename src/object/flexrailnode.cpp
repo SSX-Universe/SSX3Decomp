@@ -1,4 +1,5 @@
 #include "common.h"
+#include "object/flexrailnode.h"
 
 INCLUDE_ASM("object/flexrailnode", func_00347D90);
 
@@ -7,6 +8,14 @@ INCLUDE_ASM("object/flexrailnode", func_00347EA8);
 INCLUDE_ASM("object/flexrailnode", func_00347F90);
 
 INCLUDE_ASM("object/flexrailnode", update__13cFlexRailNode);
+#ifdef SKIP_ASM
+void cFlexRailNode::update()
+{
+    updateNodes();
+    updateMats();
+    updateSpaceHash();
+}
+#endif
 
 INCLUDE_ASM("object/flexrailnode", updateSpaceHash__13cFlexRailNode);
 
