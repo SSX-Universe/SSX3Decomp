@@ -281,7 +281,10 @@ public:
     /* 0xBB8 */ char mCareerHighlights[8];
     /* 0xBC0 */ char UnknownBC0[0x370];
     /* 0xF30 */ char bPosters[6]; // owned bits
-    /* 0xF36 */ char UnknownF36[0x21];
+    /* 0xF36 */ char bTradingCards[15];
+    /* 0xF45 */ char bConceptArts[13];
+    /* 0xF52 */ char bVideos[1];
+    /* 0xF53 */ char bToys[4];
     /* 0xF57 */ char bCheatChars[3]; // owned bits, in tRewardBits in the PSP build
     /* 0xF5A */ char UnknownF5A[0x2E];
 };

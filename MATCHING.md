@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,254 | 14.94% |
+| Matching | 2,258 | 14.96% |
 | Partial | 46 | 0.30% |
-| Not started | 12,792 | 84.76% |
+| Not started | 12,788 | 84.73% |
 | **Total** | **15,092** | |
 
-Code matched: 153,192 of 3,321,884 bytes (4.61%).
+Code matched: 153,576 of 3,321,884 bytes (4.62%).
 
 ## Per-file summary
 
@@ -88,6 +88,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmonitor` | 9 | 0 | 19 | 28 |
 | `ui/uitext` | 9 | 0 | 6 | 15 |
 | `ui/uithing` | 8 | 1 | 9 | 18 |
+| `be/beintreward` | 8 | 0 | 24 | 32 |
 | `camera/cameracontroller` | 8 | 0 | 8 | 16 |
 | `camera/race/racecontroller` | 8 | 0 | 9 | 17 |
 | `main/game` | 8 | 0 | 29 | 37 |
@@ -131,7 +132,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uigroup` | 5 | 0 | 2 | 7 |
 | `visualfx/avalanche` | 5 | 0 | 35 | 40 |
 | `worldpainter/worldpainterquery` | 5 | 0 | 106 | 111 |
-| `be/beintreward` | 4 | 0 | 28 | 32 |
 | `bx/hashname` | 4 | 0 | 2 | 6 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `bx/memman` | 4 | 0 | 2 | 6 |
@@ -5613,13 +5613,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintreward`
 
-4 matching, 0 partial, 28 not started (32 total)
+8 matching, 0 partial, 24 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBERewardInterface::countOwnedRewards(int, char const *) const` | Matching | 100.00% | 96 |
 | `cBERewardInterface::getNumOwnedCheatChars(int, int) const` | Matching | 100.00% | 64 |
 | `cBERewardInterface::getNumOwnedPosters(int, int) const` | Matching | 95.83% | 96 |
+| `cBERewardInterface::getNumOwnedTradingCards(int, int) const` | Matching | 95.83% | 96 |
+| `cBERewardInterface::getNumOwnedConceptArts(int, int) const` | Matching | 95.83% | 96 |
+| `cBERewardInterface::getNumOwnedToys(int, int) const` | Matching | 95.83% | 96 |
+| `cBERewardInterface::getNumOwnedVideos(int, int) const` | Matching | 95.83% | 96 |
 | `cBERewardInterface::markRewardOwned(int, char *) const` | Matching | 93.75% | 64 |
 
 ### `be/beintsavefile`

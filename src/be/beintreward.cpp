@@ -47,12 +47,40 @@ int cBERewardInterface::getNumOwnedPosters(int profile, int character) const
 #endif
 
 INCLUDE_ASM("be/beintreward", getNumOwnedTradingCards__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+int cBERewardInterface::getNumOwnedTradingCards(int profile, int character) const
+{
+    cBEProfileLib& record = cBELibrary::getCareer(profile, character);
+    return countOwnedRewards(getDB()->mNumTradingCards, record.bTradingCards);
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getNumOwnedConceptArts__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+int cBERewardInterface::getNumOwnedConceptArts(int profile, int character) const
+{
+    cBEProfileLib& record = cBELibrary::getCareer(profile, character);
+    return countOwnedRewards(getDB()->mNumConceptArts, record.bConceptArts);
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getNumOwnedToys__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+int cBERewardInterface::getNumOwnedToys(int profile, int character) const
+{
+    cBEProfileLib& record = cBELibrary::getCareer(profile, character);
+    return countOwnedRewards(getDB()->mNumToys, record.bToys);
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getNumOwnedVideos__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+int cBERewardInterface::getNumOwnedVideos(int profile, int character) const
+{
+    cBEProfileLib& record = cBELibrary::getCareer(profile, character);
+    return countOwnedRewards(getDB()->mNumVideos, record.bVideos);
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getNumOwnedCheatChars__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM

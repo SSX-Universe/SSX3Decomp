@@ -10,6 +10,10 @@ class cBERewardInterface : public cBEInterface {
 public:
     static cBERewardDB* getDB();
     int getNumOwnedPosters(int profile, int character) const;
+    int getNumOwnedTradingCards(int profile, int character) const;
+    int getNumOwnedConceptArts(int profile, int character) const;
+    int getNumOwnedToys(int profile, int character) const;
+    int getNumOwnedVideos(int profile, int character) const;
     void markRewardOwned(int index, char* pOwnedBits) const;
     int countOwnedRewards(int count, const char* pOwnedBits) const;
     int getNumOwnedCheatChars(int profile, int character) const;
