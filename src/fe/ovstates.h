@@ -20,6 +20,7 @@ public:
     void onCreateScreen();
     void onDestroyScreen();
     virtual void onRender2D();
+    virtual void onUpdate();
 
     /* 0x48 */ bool mDoneTransition;
     /* 0x4C */ bool mAllowPauseMenu;

@@ -151,4 +151,11 @@ void cOVState::onRender2D()
 #endif
 
 INCLUDE_ASM("fe/ovstates", onUpdate__8cOVState);
+#ifdef SKIP_ASM
+void cOVState::onUpdate()
+{
+    SSXApp->Game->activatePauseMenu(true);
+    cUIState::onUpdate();
+}
+#endif
 
