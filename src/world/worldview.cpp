@@ -6,6 +6,12 @@
 INCLUDE_ASM("world/worldview", activateSectionPatches__11cWorldCacheUi);
 
 INCLUDE_ASM("world/worldview", __10cWorldView);
+#ifdef SKIP_ASM
+cWorldView::cWorldView()
+{
+    reset();
+}
+#endif
 
 INCLUDE_ASM("world/worldview", _$_10cWorldView);
 #ifdef SKIP_ASM
