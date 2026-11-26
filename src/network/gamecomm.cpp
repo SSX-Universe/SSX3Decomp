@@ -1,6 +1,8 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "network/gamecomm.h"
+#include "main/ssxapp.h"
+#include "eamath.h"
 
 INCLUDE_ASM("network/gamecomm", construct__9cGameCommii);
 #ifdef SKIP_ASM
@@ -106,6 +108,17 @@ void cGameComm::asyncWrite(void* pData, int size)
 INCLUDE_ASM("network/gamecomm", asyncWriteUpdate__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", calcLatency__9cGameComm);
+#ifdef SKIP_ASM
+// The larger of the two players' network latencies, but at least one timer tick.
+// Partial: float registers differ, see docs/problematic_functions.md.
+void cGameComm::calcLatency()
+{
+    mLatency = EA::Math::fMax(mNetLatency[1], mNetLatency[0]);
+    if (mLatency < SSXApp->TimerPeriod) {
+        mLatency = SSXApp->TimerPeriod;
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", getLatency__9cGameComm);
 
