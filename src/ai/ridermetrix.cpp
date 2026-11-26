@@ -498,6 +498,23 @@ float cRiderMetrix::evUberGrindStart(eTrickNameUberGrind uberGrind, int railslid
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", evUberGrindEnd__12cRiderMetrixi);
+#ifdef SKIP_ASM
+// Scores the trick, then carries the air time and rail state into the next one.
+float cRiderMetrix::evUberGrindEnd(int railslideMode)
+{
+    float railslideDist = CurTrickRailslideDist;
+    float airSec = CurTrickAirSec;
+    CurTrickNumUbers++;
+    CurTrickNumUberGrinds++;
+    float result = earnNameAndPoints(false, false, 0, 0, false);
+    resetCurTrick();
+    InitTrickRailslideMode = railslideMode;
+    CurTrickRailslideMode = railslideMode;
+    CurTrickRailslideDist = railslideDist;
+    CurTrickAirSec = airSec;
+    return result;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evPressStart__12cRiderMetrixi);
 #ifdef SKIP_ASM
