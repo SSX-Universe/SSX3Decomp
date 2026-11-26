@@ -284,6 +284,14 @@ def cmd_accept_batch(args):
     # Merge commits skip the pre-commit hook, so refresh the matching report here (verify_build.sh has just
     # restored the dual-object build it reads).
     sh(". venv/bin/activate && python3 scripts/matching_report.py > /dev/null", check=False)
+    # A header change in one submission can break functions that already matched elsewhere (only the
+    # submitted functions are checked above), so compare the report with the one before the batch.
+    lost = matched_functions(sh(f"git show {before}:MATCHING.md", check=False)) - \
+        matched_functions(open(os.path.join(ROOT, "MATCHING.md"), encoding="utf-8").read())
+    if lost:
+        sh(f"git reset -q --hard {before}", check=False)
+        sys.exit("accept-batch failed, main restored: these functions matched before the batch and don't now "
+                 "(a shared-header change; accept the batch in parts to find it):\n  " + "\n  ".join(sorted(lost)))
     if sh("git status --porcelain --untracked-files=no").strip():
         sh("git add MATCHING.md docs/progress.svg && git -c user.name=GlitcherOG "
            "-c user.email=54088472+GlitcherOG@users.noreply.github.com commit -q --no-verify "
@@ -294,6 +302,11 @@ def cmd_accept_batch(args):
           f"{sh('git rev-parse --short HEAD').strip()} (not pushed)")
     for sub in bad:
         print(f"#{sub['id']} is still pending (didn't match after merging)")
+
+
+def matched_functions(report):
+    """The functions a MATCHING.md report lists as Matching."""
+    return set(re.findall(r"^\| `([^`]+)` \| Matching \|", report, re.M))
 
 
 def cmd_reject(args):
