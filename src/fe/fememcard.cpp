@@ -103,6 +103,16 @@ INCLUDE_ASM("fe/fememcard", callbackFileChecked__10cFEMemCard);
 INCLUDE_ASM("fe/fememcard", getPopup__10cFEMemCardPUsbT2iT2T2);
 
 INCLUDE_ASM("fe/fememcard", exitDelete__10cFEMemCard);
+#ifdef SKIP_ASM
+void cFEMemCard::exitDelete()
+{
+    if (mInstance->mState == 4) {
+        mInstance->mState = 1;
+    }
+    mInstance->mIsProcessing = false;
+    mInstance->mIsDeletePressed = false;
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", exit__10cFEMemCard);
 #ifdef SKIP_ASM

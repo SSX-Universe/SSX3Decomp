@@ -21,6 +21,9 @@ public:
     void exitSave();
     int checkNextAvailableDevice(cMCOverlayManager* manager, int device, bool previous);
     void SetLoadPressed(bool pressed);
+    static void exitDelete();
+
+    static cFEMemCard* mInstance; // gp-0x10C8
 
     /* 0x048 */ char Unknown048[0x54];
     /* 0x09C */ unsigned short mTitleString[32];
@@ -31,7 +34,8 @@ public:
     /* 0x1C0 */ int mState;
     /* 0x1C4 */ char Unknown1C4[0x18];
     /* 0x1DC */ bool mIsSavePressed;
-    /* 0x1E0 */ char Unknown1E0[0x14];
+    /* 0x1E0 */ bool mIsDeletePressed;
+    /* 0x1E4 */ char Unknown1E4[0x10];
     /* 0x1F4 */ bool mIsLoadPressed;
     /* 0x1F8 */ char Unknown1F8[0x1C];
     /* 0x214 */ int mScreenStatus;
