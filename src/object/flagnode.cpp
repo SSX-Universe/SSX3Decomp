@@ -1,5 +1,7 @@
 #include "common.h"
 #include "object/flagnode.h"
+#include "object/instancenode.h"
+#include "string.h"
 
 INCLUDE_ASM("object/flagnode", func_0034AC88);
 
@@ -20,6 +22,19 @@ INCLUDE_ASM("object/flagnode", __vec_new);
 INCLUDE_ASM("object/flagnode", func_0034AFB8);
 
 INCLUDE_ASM("object/flagnode", SameKind__8cFlagSetP10tFlagStateP15tInstanceRecord);
+#ifdef SKIP_ASM
+// True if this set already holds flags with the same model and settings as the new instance.
+bool cFlagSet::SameKind(tFlagState* state, tInstanceRecord* instance)
+{
+    if (Empty()) {
+        return false;
+    }
+    if (instance->m_pModel->m_RID.m_ID != mModelID.m_ID) {
+        return false;
+    }
+    return memcmp(state, &mFlagData, sizeof(tFlagState)) == 0;
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", AddFlag__8cFlagSetP10tFlagStateP15tInstanceRecord);
 
