@@ -12,6 +12,20 @@ cHUDFX::cHUDFX()
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", update__6cHUDFX);
+#ifdef SKIP_ASM
+// Frees the effect once it has lasted MaxDecay seconds; -1 means it never fades.
+void cHUDFX::update()
+{
+    if (ID != kHFX_Null && MaxDecay != -1.0f)
+    {
+        CurDecay += 1.0f / 60.0f;
+        if (CurDecay >= MaxDecay)
+        {
+            expire();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", copyDispStr__6cHUDFXPCc);
 #ifdef SKIP_ASM
