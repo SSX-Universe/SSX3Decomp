@@ -1,4 +1,5 @@
 #include "common.h"
+#include <string.h>
 #include "visualfx/renderstateman.h"
 #include "render/irradiance.h"
 
@@ -208,4 +209,15 @@ void cRenderStateMan::setInNIS(bool inNIS)
 #endif
 
 INCLUDE_ASM("visualfx/renderstateman", setCustomIrradiance__15cRenderStateManPCc);
+#ifdef SKIP_ASM
+void cRenderStateMan::setCustomIrradiance(const char* name)
+{
+    if (name == 0) {
+        m_hasCustomIrradiance = false;
+    } else {
+        strcpy(m_customIrradiance, name);
+        m_hasCustomIrradiance = true;
+    }
+}
+#endif
 
