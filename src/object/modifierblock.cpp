@@ -68,6 +68,15 @@ INCLUDE_ASM("object/modifierblock", postUpdate__14tModifierBlock);
 INCLUDE_ASM("object/modifierblock", render__14tModifierBlock);
 
 INCLUDE_ASM("object/modifierblock", isRootTransformDirty__C14tModifierBlock);
+#ifdef SKIP_ASM
+bool tModifierBlock::isRootTransformDirty() const
+{
+    if (RootTransform && RootTransform->isRootTransformDirty()) {
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", func_00352E98);
 
