@@ -14,6 +14,14 @@ cFadeScreen::cFadeScreen()
 #endif
 
 INCLUDE_ASM("main/loadscreens", loseFocus__11cFadeScreen);
+#ifdef SKIP_ASM
+// Starts the fade out; focus can be given up once the fade timer is full.
+int cFadeScreen::loseFocus()
+{
+    IsEnding = true;
+    return FadeTimer >= 0.2f;
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", update__11cFadeScreen);
 
