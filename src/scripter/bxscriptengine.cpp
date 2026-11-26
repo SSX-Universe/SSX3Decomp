@@ -98,6 +98,17 @@ void cBXScriptEngine::StopScriptAll()
 #endif
 
 INCLUDE_ASM("scripter/bxscriptengine", ReleaseRequestAll__15cBXScriptEngine);
+#ifdef SKIP_ASM
+void cBXScriptEngine::ReleaseRequestAll()
+{
+    for (int i = 0; i < 16; i++) {
+        tScriptRequestInfo* request = &mScriptRequests[i];
+        if (request->requestType != keScriptRequestType_Unused) {
+            ReleaseRequest(request->requestHandle);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", ForcePlayUpdate__15cBXScriptEnginei);
 #ifdef SKIP_ASM
