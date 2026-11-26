@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,345 | 15.52% |
+| Matching | 2,348 | 15.54% |
 | Partial | 46 | 0.30% |
-| Not started | 12,714 | 84.17% |
+| Not started | 12,711 | 84.15% |
 | **Total** | **15,105** | |
 
-Code matched: 162,624 of 3,321,880 bytes (4.90%).
+Code matched: 163,040 of 3,321,880 bytes (4.91%).
 
 ## Per-file summary
 
@@ -28,8 +28,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/memcard` | 86 | 7 | 27 | 120 |
 | `scripter/ssxscriptengine` | 84 | 2 | 86 | 172 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
+| `ai/ridermetrix` | 61 | 0 | 4 | 65 |
 | `wscript/wscriptman` | 60 | 1 | 48 | 109 |
-| `ai/ridermetrix` | 60 | 0 | 5 | 65 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 41 | 3 | 1 | 45 |
@@ -40,8 +40,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replay` | 27 | 2 | 26 | 55 |
 | `be/beintplayer` | 23 | 2 | 31 | 56 |
 | `inseq/inseq` | 24 | 0 | 87 | 111 |
+| `ai/ai` | 22 | 0 | 38 | 60 |
 | `scripter/bxscriptengine` | 22 | 0 | 18 | 40 |
-| `ai/ai` | 21 | 0 | 39 | 60 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
 | `object/objnode` | 20 | 0 | 9 | 29 |
 | `world/worldcache` | 20 | 0 | 20 | 40 |
@@ -78,6 +78,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/splinemodifier` | 11 | 0 | 18 | 29 |
 | `util/objectinterface` | 11 | 0 | 11 | 22 |
 | `world/world` | 11 | 0 | 8 | 19 |
+| `ai/computer` | 10 | 0 | 65 | 75 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/ovstatemap` | 10 | 0 | 49 | 59 |
 | `main/gamestate` | 10 | 0 | 10 | 20 |
@@ -85,7 +86,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frameptr` | 10 | 0 | 5 | 15 |
 | `sound/bankmonitor` | 10 | 0 | 18 | 28 |
 | `world/chunkresolve` | 10 | 0 | 15 | 25 |
-| `ai/computer` | 9 | 0 | 66 | 75 |
 | `be/beintreward` | 9 | 0 | 23 | 32 |
 | `be/beintscore` | 9 | 0 | 12 | 21 |
 | `bx/bxstring` | 9 | 0 | 39 | 48 |
@@ -5080,7 +5080,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-21 matching, 0 partial, 39 not started (60 total)
+22 matching, 0 partial, 38 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5099,6 +5099,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::loadRiders` | Matching | 96.43% | 112 |
 | `cAI::updateOverlapList` | Matching | 96.15% | 104 |
 | `cAI::restart(tAIState)` | Matching | 95.83% | 96 |
+| `cAI::isRaceFinished` | Matching | 95.83% | 96 |
 | `cAI::removeInjectedFile(unsigned int)` | Matching | 93.69% | 64 |
 | `cAI::initFreeride` | Matching | 92.86% | 56 |
 | `cAI::cleanupActors` | Matching | 91.67% | 48 |
@@ -5128,12 +5129,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/computer`
 
-9 matching, 0 partial, 66 not started (75 total)
+10 matching, 0 partial, 65 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cComputer::getWipeoutCmd(tWipeoutCmd &)` | Matching | 100.00% | 64 |
 | `cComputer::isFarBehind` | Matching | 100.00% | 88 |
+| `cComputer::isFarAhead` | Matching | 100.00% | 88 |
 | `cComputer::getRival` | Matching | 99.94% | 64 |
 | `cComputer::writeToReplayFrame(cReplayFramePtr *)` | Matching | 95.00% | 80 |
 | `cComputer::myOpponentIndex` | Matching | 93.75% | 64 |
@@ -5286,7 +5288,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridermetrix`
 
-60 matching, 0 partial, 5 not started (65 total)
+61 matching, 0 partial, 4 not started (65 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5317,6 +5319,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cHUDFX::set(eHUDFXID, int, float, int)` | Matching | 99.44% | 144 |
 | `cRiderMetrix::updateBonusLevelAndCalcPoints(int &, float, tHoldBonusDB const *, eHUDFXID)` | Matching | 98.44% | 256 |
 | `cRiderMetrix::evAddPoints(int)` | Matching | 98.42% | 256 |
+| `cRiderMetrix::evCheckpoint(int)` | Matching | 98.26% | 232 |
 | `cRiderMetrix::linkToRider(cRider *)` | Matching | 97.96% | 216 |
 | `cRiderMetrix::evReleaseGrab(eTrickNameGrab)` | Matching | 97.92% | 192 |
 | `cRiderMetrix::evTakeoff(bool, bool)` | Matching | 97.92% | 192 |
