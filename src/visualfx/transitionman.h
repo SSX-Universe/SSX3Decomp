@@ -5,6 +5,14 @@
 #include "object/objnode.h"
 #include "scripter/scriptobjtransition.h"
 
+// What started a transition (PSP values).
+enum eTransitionInitiator {
+    eTransitionInitiator_Invalid = 0,
+    eTransitionInitiator_Rider = 1,
+    eTransitionInitiator_NIS = 2,
+    eTransitionInitiator_Other = 3,
+};
+
 // Screen transition effects. The PSP build's cTransitionObj has only static members.
 class cTransitionObj {
 public:
@@ -19,6 +27,9 @@ public:
     virtual ~cTransitionMan();
     virtual void OnEndObjectUse(int playerId);
     void EndTransition();
+    void StartTransition(eTransitionInitiator initiator, cTransitionObj* transitionIn, cTransitionObj* transitionOut,
+                         float inTime, float holdTime, float outTime, bool screenGrab, float* pTimePercentage);
+    void StartTransitionScreenGrab(eTransitionInitiator initiator, cTransitionObj* transition, float time, float* pTimePercentage);
     float GetTransitionTimeLeft();
     bool IsTransitionPending();
     bool IsTransitionActive() { return mbPlayingTransition; }

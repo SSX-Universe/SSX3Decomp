@@ -12,6 +12,13 @@ INCLUDE_ASM("visualfx/transitionman", func_002E44C8);
 INCLUDE_ASM("visualfx/transitionman", StartTransitionOut__14cTransitionMan20eTransitionInitiatorP14cTransitionObjf);
 
 INCLUDE_ASM("visualfx/transitionman", StartTransitionScreenGrab__14cTransitionMan20eTransitionInitiatorP14cTransitionObjfPf);
+#ifdef SKIP_ASM
+// Fades out to a grab of the screen over the given time.
+void cTransitionMan::StartTransitionScreenGrab(eTransitionInitiator initiator, cTransitionObj* transition, float time, float* pTimePercentage)
+{
+    StartTransition(initiator, 0, transition, 0.0f, 0.0f, time, true, pTimePercentage);
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", EndTransition__14cTransitionMan);
 
