@@ -51,9 +51,9 @@ INCLUDE_ASM("be/beintbagt", func_001502C8);
 
 INCLUDE_ASM("be/beintbagt", func_001503F8);
 
-INCLUDE_ASM("be/beintbagt", func_00150528);
+INCLUDE_ASM("be/beintbagt", getGrabPoints__C16cBEBAGTInterface14eTrickNameGrab);
 
-INCLUDE_ASM("be/beintbagt", func_00150540);
+INCLUDE_ASM("be/beintbagt", getGrabPointsPerSec__C16cBEBAGTInterface14eTrickNameGrab);
 
 INCLUDE_ASM("be/beintbagt", func_00150558);
 
