@@ -43,6 +43,9 @@ public:
     int GetScriptLength();
     unsigned int GetProjectID();
     cScriptPlayerChannel* GetChannel(int index);
+    void Stop();
+    void DeInit();
+    void SetEntityVariation(int variation);
 
     /* 0x0 */ char Unknown0[0x4];
     /* 0x4 */ const char* mpData;
@@ -56,7 +59,9 @@ public:
     /* 0x24 */ cScriptPlayerChannel** mpChannelPlayers;
     /* 0x28 */ bool mIsPlaying;
     /* 0x2C */ cInSeqCommEntity* mpEntityComm;
-    /* 0x30 */ char Unknown30[0xC];
+    /* 0x30 */ bool mInUpdate; // PSP 0x2C
+    /* 0x34 */ bool mSetupScriptHasKeysLeft;
+    /* 0x38 */ int mSetupScriptInitialEventBits;
 
     cScriptPlayerMain* GetOwner() { return mpOwner; }
 };

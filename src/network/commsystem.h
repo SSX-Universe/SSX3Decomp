@@ -21,6 +21,7 @@ public:
     int getNetConnError() const { return mNetConnError; }
     void netConnConnect(int netConn);
     void netConnDisconnect();
+    void netConnFailed(int error);
     bool getError(int channel) const;
     bool isChannelConnected(int channel) const;
     float getLatency(int channel) const;

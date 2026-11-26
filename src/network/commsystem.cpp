@@ -124,4 +124,17 @@ void cCommSystem::netConnDisconnect()
 #endif
 
 INCLUDE_ASM("network/commsystem", netConnFailed__11cCommSystemi);
+#ifdef SKIP_ASM
+// Drops the connection and records why.
+void cCommSystem::netConnFailed(int error)
+{
+    if (mActiveNetConn >= 0) {
+        mActiveNetConn = -1;
+        NetConnDisconnect();
+    }
+    mNetConnState = 6;
+    mNetConnTimeOut = 0;
+    mNetConnError = error;
+}
+#endif
 

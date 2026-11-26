@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,273 | 15.06% |
+| Matching | 2,276 | 15.08% |
 | Partial | 46 | 0.30% |
-| Not started | 12,773 | 84.63% |
+| Not started | 12,770 | 84.61% |
 | **Total** | **15,092** | |
 
-Code matched: 154,792 of 3,321,884 bytes (4.66%).
+Code matched: 155,040 of 3,321,884 bytes (4.67%).
 
 ## Per-file summary
 
@@ -39,9 +39,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/movenode` | 28 | 0 | 33 | 61 |
 | `replay/replay` | 24 | 2 | 29 | 55 |
 | `be/beintplayer` | 22 | 2 | 32 | 56 |
+| `inseq/inseq` | 22 | 0 | 89 | 111 |
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
-| `inseq/inseq` | 20 | 0 | 91 | 111 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `fe/fememcard` | 17 | 1 | 48 | 66 |
 | `world/worldcache` | 18 | 0 | 22 | 40 |
@@ -70,13 +70,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/loadscreens` | 12 | 0 | 25 | 37 |
 | `object/instancenode` | 12 | 0 | 25 | 37 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
+| `network/commsystem` | 11 | 0 | 9 | 20 |
 | `object/particlenode` | 11 | 0 | 14 | 25 |
 | `util/objectinterface` | 11 | 0 | 11 | 22 |
 | `world/world` | 11 | 0 | 8 | 19 |
 | `ai/rideranim` | 10 | 0 | 24 | 34 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `main/gamestate` | 10 | 0 | 10 | 20 |
-| `network/commsystem` | 10 | 0 | 10 | 20 |
 | `network/gamecomm` | 10 | 0 | 27 | 37 |
 | `object/splinemodifier` | 10 | 0 | 19 | 29 |
 | `replay/frameptr` | 10 | 0 | 5 | 15 |
@@ -6476,13 +6476,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-20 matching, 0 partial, 91 not started (111 total)
+22 matching, 0 partial, 89 not started (111 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cInSeq::Play(int, bool)` | Matching | 100.00% | 48 |
 | `cInSeq::GetPlayer(int)` | Matching | 100.00% | 32 |
 | `cScriptPlayerEntity::Init(char const *, cScriptPlayerMain *)` | Matching | 100.00% | 72 |
+| `cScriptPlayerEntity::DeInit` | Matching | 100.00% | 96 |
 | `cScriptPlayerEntity::GetCurrVariation` | Matching | 100.00% | 8 |
 | `cScriptPlayerEntity::GetProjectID` | Matching | 100.00% | 16 |
 | `cScriptPlayerMain::SetPlaySpeed(float)` | Matching | 100.00% | 8 |
@@ -6492,6 +6493,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerMain::GetHeader(char const *)` | Matching | 100.00% | 32 |
 | `cScriptPlayerMain::GetNumEntities(char const *)` | Matching | 100.00% | 8 |
 | `cScriptPlayerMain::GetInSeqCommInterface` | Matching | 100.00% | 32 |
+| `cScriptPlayerEntity::SetEntityVariation(int)` | Matching | 94.44% | 72 |
 | `cInSeq::UpdateFrame` | Matching | 93.75% | 64 |
 | `cScriptPlayerEntity::cScriptPlayerEntity(void)` | Matching | 92.86% | 56 |
 | `cScriptHeap::cScriptHeap(char *, int)` | Matching | 90.00% | 40 |
@@ -6908,12 +6910,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `network/commsystem`
 
-10 matching, 0 partial, 10 not started (20 total)
+11 matching, 0 partial, 9 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCommSystem::~cCommSystem(void)` | Matching | 100.00% | 96 |
 | `cCommSystem::netConnConnect(int)` | Matching | 100.00% | 80 |
+| `cCommSystem::netConnFailed(int)` | Matching | 100.00% | 80 |
 | `cCommSystem::destroy` | Matching | 99.80% | 40 |
 | `cCommSystem::construct` | Matching | 99.21% | 56 |
 | `cCommSystem::netConnDisconnect` | Matching | 94.44% | 72 |

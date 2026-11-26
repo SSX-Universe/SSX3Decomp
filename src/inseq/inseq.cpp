@@ -197,8 +197,40 @@ unsigned int cScriptPlayerEntity::Init(const char* pData, cScriptPlayerMain* own
 #endif
 
 INCLUDE_ASM("inseq/inseq", DeInit__19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+void cScriptPlayerEntity::DeInit()
+{
+    if (mpData) {
+        Stop();
+        mpData = 0;
+        mpOwner = 0;
+        mpUserData = 0;
+        mpBlockHeader = 0;
+        mpVariationTable = 0;
+        mCurrVariation = 0;
+        mpSystemHeader = 0;
+        mpHeader = 0;
+        mInUpdate = false;
+        mSetupScriptHasKeysLeft = false;
+        mSetupScriptInitialEventBits = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", SetEntityVariation__19cScriptPlayerEntityi);
+#ifdef SKIP_ASM
+// Selects a variation; its header data follows the system header when the header is bigger than 8 bytes.
+void cScriptPlayerEntity::SetEntityVariation(int variation)
+{
+    mCurrVariation = variation;
+    mpSystemHeader = reinterpret_cast<tInSeqEntityHeader*>(const_cast<char*>(mpData) + mpVariationTable[variation]);
+    if (mpSystemHeader->headerSize > 8) {
+        mpHeader = &mpSystemHeader->nextSectionStart;
+    } else {
+        mpHeader = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", SetupPlay__19cScriptPlayerEntity);
 
