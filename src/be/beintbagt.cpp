@@ -61,6 +61,12 @@ int cBEBAGTInterface::getGrabPoints(eTrickNameGrab grab) const
 #endif
 
 INCLUDE_ASM("be/beintbagt", getGrabPointsPerSec__C16cBEBAGTInterface14eTrickNameGrab);
+#ifdef SKIP_ASM
+int cBEBAGTInterface::getGrabPointsPerSec(eTrickNameGrab grab) const
+{
+    return cBELibrary::grabPointsDB[grab].pointsPerSec;
+}
+#endif
 
 INCLUDE_ASM("be/beintbagt", func_00150558);
 
