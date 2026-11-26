@@ -1,5 +1,6 @@
 #include "common.h"
 #include "intersect/riderspheretree.h"
+#include "realmem.h"
 
 INCLUDE_ASM("intersect/riderspheretree", __16cRiderSphereTree);
 #ifdef SKIP_ASM
@@ -10,9 +11,20 @@ cRiderSphereTree::cRiderSphereTree()
 }
 #endif
 
-INCLUDE_ASM("intersect/riderspheretree", _$_16cRiderSphereTree);
+INCLUDE_ASM("intersect/riderspheretree", __16cRiderSphereTreeRC16cRiderSphereTree);
+#ifdef SKIP_ASM
+cRiderSphereTree::cRiderSphereTree(const cRiderSphereTree& other)
+{
+    *this = other;
+}
+#endif
 
-INCLUDE_ASM("intersect/riderspheretree", __as__16cRiderSphereTreeRC16cRiderSphereTree);
+INCLUDE_ASM("intersect/riderspheretree", _$_16cRiderSphereTree);
+#ifdef SKIP_ASM
+cRiderSphereTree::~cRiderSphereTree()
+{
+}
+#endif
 
 INCLUDE_ASM("intersect/riderspheretree", Init__16cRiderSphereTreef);
 #ifdef SKIP_ASM
@@ -46,7 +58,21 @@ void cRiderSphereTree::Init(const tPose* poses, int numSpheres, const int* bones
 }
 #endif
 
-INCLUDE_ASM("intersect/riderspheretree", func_00329A28);
+INCLUDE_ASM("intersect/riderspheretree", __as__16cRiderSphereTreeRC16cRiderSphereTree);
+#ifdef SKIP_ASM
+// Copies the bounding sphere and the sphere list (only the spheres in use).
+const cRiderSphereTree& cRiderSphereTree::operator=(const cRiderSphereTree& other)
+{
+    bonePoses = other.bonePoses;
+    boundRad = other.boundRad;
+    boundCen = other.boundCen;
+    boundBone = other.boundBone;
+    listLen = other.listLen;
+    sphMask = other.sphMask;
+    MEM_copy(sphList, other.sphList, listLen * sizeof(tSphereList));
+    return *this;
+}
+#endif
 
 INCLUDE_ASM("intersect/riderspheretree", func_00329A90);
 

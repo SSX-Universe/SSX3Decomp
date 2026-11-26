@@ -23,6 +23,9 @@ struct tSphereList {
 class cRiderSphereTree {
 public:
     cRiderSphereTree();
+    cRiderSphereTree(const cRiderSphereTree& other);
+    ~cRiderSphereTree();
+    const cRiderSphereTree& operator=(const cRiderSphereTree& other);
     void Init(float cursorRadius);
     void Init(const tPose* poses, int numSpheres, const int* bones, const float* radii, int bone, float radius);
     // Moves the bounding sphere and every collision sphere by an offset.
