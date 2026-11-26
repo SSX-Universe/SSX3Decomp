@@ -57,6 +57,13 @@ public:
 // A UI element. The virtual order is the retail cUIText vtable's (D_00494588).
 class cUIThing : public cListNode {
 public:
+    cUIThing(cUIScreen* screen, cUIThing* parent);
+
+protected:
+    // For the derived classes whose constructors aren't declared yet.
+    cUIThing() {}
+
+public:
     virtual ~cUIThing();
     virtual void setActive(bool active);
     virtual void setCached(bool cached);
