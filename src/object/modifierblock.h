@@ -22,6 +22,8 @@ class tIntersectInfo;
 
 struct tModifierBlock {
     tModifierBlock();
+    void preUpdate();
+    cTransformModifier* getTransformModifier() { return RootTransform; }
     void applyForce(const tIntersectInfo& info, const t4Vector& force);
     void postUpdate();
     bool isComplete();

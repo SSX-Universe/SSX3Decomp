@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,201 | 14.58% |
+| Matching | 2,204 | 14.60% |
 | Partial | 46 | 0.30% |
-| Not started | 12,845 | 85.11% |
+| Not started | 12,842 | 85.09% |
 | **Total** | **15,092** | |
 
-Code matched: 148,288 of 3,321,884 bytes (4.46%).
+Code matched: 148,512 of 3,321,884 bytes (4.47%).
 
 ## Per-file summary
 
@@ -40,6 +40,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
 | `inseq/inseq` | 20 | 0 | 91 | 111 |
+| `object/movenode` | 19 | 0 | 42 | 61 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `fe/fememcard` | 17 | 1 | 48 | 66 |
 | `replay/replay` | 17 | 1 | 37 | 55 |
@@ -50,7 +51,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ai` | 16 | 0 | 44 | 60 |
 | `animation/animsequencer` | 16 | 0 | 22 | 38 |
 | `fe/fefullkeyboard` | 16 | 0 | 32 | 48 |
-| `object/movenode` | 16 | 0 | 45 | 61 |
 | `render/particle` | 16 | 0 | 30 | 46 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
 | `object/modifierblock` | 15 | 0 | 13 | 28 |
@@ -7050,12 +7050,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/movenode`
 
-16 matching, 0 partial, 45 not started (61 total)
+19 matching, 0 partial, 42 not started (61 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMoveNode::shouldRebound` | Matching | 100.00% | 72 |
+| `cMoveNode::preUpdateModifierBlock` | Matching | 100.00% | 80 |
 | `cMoveNode::postUpdateModifierBlock` | Matching | 100.00% | 40 |
 | `cMoveNode::getBoundBox(void) const` | Matching | 100.00% | 40 |
+| `cMoveNode::hasIntersect(void) const` | Matching | 100.00% | 72 |
 | `cMoveNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 100.00% | 40 |
 | `cMoveNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 100.00% | 40 |
 | `cMoveNode::signal(int, float)` | Matching | 100.00% | 40 |

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "object/transformmodifier.h"
 #include "object/effectmodifier.h"
 #include "object/movenode.h"
 #include "object/modifierblock.h"
@@ -23,6 +24,18 @@ INCLUDE_ASM("object/movenode", __9cMoveNodeiP14cBxReplayFrame);
 INCLUDE_ASM("object/movenode", func_003553C0);
 
 INCLUDE_ASM("object/movenode", shouldRebound__9cMoveNode);
+#ifdef SKIP_ASM
+bool cMoveNode::shouldRebound()
+{
+    if (ModifierBlock) {
+        cTransformModifier* transform = ModifierBlock->getTransformModifier();
+        if (transform) {
+            return transform->shouldRebound();
+        }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addModifierBlock__9cMoveNode);
 #ifdef SKIP_ASM
@@ -106,6 +119,17 @@ void cMoveNode::addEffectModifier(cEffectModifier* modifier)
 INCLUDE_ASM("object/movenode", addRailModifier__9cMoveNodeP13cRailModifier);
 
 INCLUDE_ASM("object/movenode", preUpdateModifierBlock__9cMoveNode);
+#ifdef SKIP_ASM
+void cMoveNode::preUpdateModifierBlock()
+{
+    if (ModifierBlock) {
+        ModifierBlock->preUpdate();
+        if (ModifierBlock->isRootTransformDirty()) {
+            Flags |= 1;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/movenode", postUpdateModifierBlock__9cMoveNode);
 #ifdef SKIP_ASM
@@ -219,6 +243,18 @@ const tBoundBox* cMoveNode::getBoundBox() const
 #endif
 
 INCLUDE_ASM("object/movenode", hasIntersect__C9cMoveNode);
+#ifdef SKIP_ASM
+bool cMoveNode::hasIntersect() const
+{
+    if (ModifierBlock) {
+        cTransformModifier* transform = ModifierBlock->getTransformModifier();
+        if (transform) {
+            return transform->hasIntersect();
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", intersect__9cMoveNodeR19cWorldIntersectTypeP14tIntersectInfoii);
 

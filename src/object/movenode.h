@@ -42,6 +42,9 @@ public:
     void addFade(const tAddFadeData& data);
     void addDebounce(const tAddDebounceData& data);
     void addModifierBlock();
+    void preUpdateModifierBlock();
+    bool hasIntersect() const;
+    bool shouldRebound();
     void postUpdateModifierBlock();
     void updateIntersectInfo(tIntersectInfo& info);
     void setDebounce(float time);
