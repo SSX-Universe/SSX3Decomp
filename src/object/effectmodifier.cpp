@@ -3,6 +3,18 @@
 #include "replay/frameptr.h"
 
 INCLUDE_ASM("object/effectmodifier", add__11cEffectLinkP11cEffectLink);
+#ifdef SKIP_ASM
+// Inserts link right after this one.
+void cEffectLink::add(cEffectLink* link)
+{
+    if (Next) {
+        Next->Prev = link;
+    }
+    link->Prev = this;
+    link->Next = Next;
+    Next = link;
+}
+#endif
 
 INCLUDE_ASM("object/effectmodifier", append__11cEffectLinkP11cEffectLink);
 
