@@ -269,14 +269,6 @@ Retail stores `Data` before the inlined constructor's zero stores and keeps `&Da
 for the later store; this build keeps the new pointer itself and stores `Data` after the constructor. Tried: a
 pointer to `Data->Entries` (91.9%), an initialiser-list constructor (93.2%).
 
-## ui/uistatestack: pushCheck__13cUIStateStackP8cUIState (98%)
-
-Closes popups on top of the stack, suspends the state under them when it can be covered, then pushes the new
-state in mode 1 (disabled) or 2 (enabled). Same behaviour: the only difference is the second `getMode() < 6`
-test, which retail compiles as a signed `slti` and this build as `sltiu` (the mode is a 6-bit field, so both
-give the same result). Tried: `(int)getMode()` and the bit-field `mMode` directly; GCC folds all three to the
-unsigned compare.
-
 ## world/worldview: init__10cWorldViewP17tStreamDataHeaderP11cWorldCache (94.41%)
 
 Sets the section, BSP node (16-byte aligned) and hull pointers after the stream data header, turns the file's
