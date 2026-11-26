@@ -9,6 +9,7 @@ public:
     cBigFile();
     ~cBigFile();
     bool close();
+    bool open(const char* name, int memFlags);
 
     /* 0x0 */ int Handle;
     /* 0x4 */ bool Mounted;

@@ -2,6 +2,9 @@
 #include "filesys.h"
 #include "bx/bigfile.h"
 
+// The memory flags the file system allocates with (unnamed small data).
+extern int D_004A2E78;
+
 INCLUDE_ASM("bx/bigfile", __8cBigFile);
 #ifdef SKIP_ASM
 cBigFile::cBigFile()
@@ -35,4 +38,20 @@ bool cBigFile::close()
 #endif
 
 INCLUDE_ASM("bx/bigfile", open__8cBigFilePCci);
+#ifdef SKIP_ASM
+// Mounts a .big file if it exists, with the file system's memory flags set for the call.
+bool cBigFile::open(const char* name, int memFlags)
+{
+    if (!FILESYS_existssync(name, 100)) {
+        return false;
+    }
+    int oldFlags = D_004A2E78;
+    D_004A2E78 = memFlags;
+    if (FILESYS_addbigsync(name, memFlags, 100, &Handle)) {
+        Mounted = true;
+    }
+    D_004A2E78 = oldFlags;
+    return Mounted;
+}
+#endif
 

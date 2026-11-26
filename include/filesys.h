@@ -29,7 +29,11 @@ int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, tFileInfo* info
 int BXFILE_exists(const char* name);
 
 // Opens a big file and stores its handle in *handle (the game passes 0 and 100 as the middle arguments).
-void FILESYS_addbigsync(const char* name, int arg1, int arg2, int* handle);
+// Returns non-zero on success.
+int FILESYS_addbigsync(const char* name, int arg1, int arg2, int* handle);
+
+// Whether a file exists (the game passes 100 as the second argument).
+int FILESYS_existssync(const char* name, int arg);
 
 // Closes a big file's handle (the game passes 100 as the second argument). Returns 0 on success.
 int FILESYS_delbigsync(int handle, int arg);
