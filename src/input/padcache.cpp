@@ -6,6 +6,18 @@ INCLUDE_ASM("input/padcache", purge__9cPadCache);
 INCLUDE_ASM("input/padcache", clearAllVibrations__9cPadCache);
 
 INCLUDE_ASM("input/padcache", nextInput__9cPadCache);
+#ifdef SKIP_ASM
+// Moves on to the next cached input, if there is one.
+bool cPadCache::nextInput()
+{
+    unsigned int next = (CacheReadPos + 1) % 30u;
+    if (next == CacheWritePos) {
+        return false;
+    }
+    CacheReadPos = next;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("input/padcache", cacheInput__9cPadCache);
 

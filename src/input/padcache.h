@@ -7,6 +7,7 @@
 class cPadCache {
 public:
     int flush() const;
+    bool nextInput();
 
     /* 0x0000 */ char Unknown0000[0x2EE0];
     /* 0x2EE0 */ mutable int CacheReadPos;
