@@ -178,6 +178,21 @@ int cBankInstance::OnAsyncMainMemSize()
 #endif
 
 INCLUDE_ASM("sound/bankmanager", OnEndAsyncLoad__13cBankInstancei17eAsyncSysEndStatePcPvi);
+#ifdef SKIP_ASM
+// The file name is copied even when the load failed.
+void cBankInstance::OnEndAsyncLoad(int bankHandle, eAsyncSysEndState endState, char* pFilename, void* pBuffer,
+                                   int size)
+{
+    gpBankManager->GetSoundManager()->RestoreSoundMemLoadLimits();
+    mBankHandle = bankHandle;
+    if (endState == keAsyncSysEndState_Complete) {
+        mBankStatus = 1;
+    } else {
+        mBankStatus = 0;
+    }
+    strcpy(mBankFilename, pFilename);
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", __12cBankManageri14eSOUNDDEF_MODE);
 
