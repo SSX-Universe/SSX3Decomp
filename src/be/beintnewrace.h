@@ -20,6 +20,7 @@ public:
     const char* getLocationFile(int location) const;
     const char* getLocationName(int location) const;
     const char* getLocationName() const;
+    const char* getPathName() const;
     eBEPeakID getLocationPeak(int location) const;
     eBEPeakID getLocationPeak() const;
     eBELocationType getLocationType(int location) const;

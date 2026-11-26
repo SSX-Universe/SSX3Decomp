@@ -181,6 +181,12 @@ struct tBEMissionInfoDB {
     /* 0x14 */ char Unknown14[0x10];
 };
 
+// One game path. Size 0x43 on PS2 (the PSP's has an 8-byte cModes, size 0x44).
+struct tBEPathDB {
+    /* 0x00 */ char cModes[7];
+    /* 0x07 */ char strPathName[60];
+};
+
 // The back end's static game data tables. Only the tables used by decompiled code are declared.
 // A location's map picture and its session count (same layout as the PSP build).
 struct tBEPictureDB {  // size 0x2C
@@ -243,6 +249,7 @@ public:
     static tBESectionDB sectionDB[60];
     static tBEMissionInfoDB missionInfo[88]; // 52 in the PSP build
     static tBEPictureDB pictureDB[22];
+    static tBEPathDB gamePathDB[3];
     // The most AI riders allowed, by game path and game mode (the PSP table has eight modes; its name is unknown).
     static unsigned int maxAIRiders[][7];
     // The collectibles on each location, one column per collectible kind (just one so far). The name is unknown.
