@@ -24,6 +24,14 @@ unsigned int cWScriptProcess::getRunningTaskId() const
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", dispatchTaskEvent__15cWScriptProcessRC13tWScriptEvent);
+#ifdef SKIP_ASM
+void cWScriptProcess::dispatchTaskEvent(const tWScriptEvent& event)
+{
+    if (RunningTask < NumTasks) {
+        Tasks[RunningTask].dispatchTaskEvent(event);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", eventOnCollide__15cWScriptProcess);
 #ifdef SKIP_ASM
