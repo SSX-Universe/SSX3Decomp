@@ -5062,4 +5062,5 @@ gFileSysOpts = 0x00519BF8;
 __thenan_df = 0x0052ADC0;
 _3cBE$aBEState = 0x005308A8;
 _10cBELibrary$characterDB = 0x00530970;
+_16cBEStatInterface$currentStat = 0x00535538; // size:0x8C
 _7cMemMan$m_mutex = 0x00538B00;
