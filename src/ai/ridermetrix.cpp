@@ -196,6 +196,48 @@ void cRiderMetrix::delayComboChainReset(float delay)
 INCLUDE_ASM("ai/ridermetrix", earnComboChain__12cRiderMetrix);
 
 INCLUDE_ASM("ai/ridermetrix", resetCurTrick__12cRiderMetrix);
+#ifdef SKIP_ASM
+void cRiderMetrix::resetCurTrick()
+{
+    CurTrickPower = 0.0f;
+    CurTrickPointMult = 1.0f;
+    CurTrickStylePower = 0.0f;
+    InitTrickIsFakie = false;
+    InitTrickIsPipe = false;
+    InitTrickIsLateSpin = false;
+    InitTrickRailslideMode = 0;
+    InitTrickPressMode = 0;
+    CurTrickRailslideMode = 0;
+    CurTrickRailslideDist = -1.0f;
+    CurTrickPressMode = 0;
+    CurTrickPressSec = -1.0f;
+    CurTrickAirSec = -1.0f;
+    CurTrickSpinAng = 0.0f;
+    CurTrickFlipAng = 0.0f;
+    CurGrabPowerPerTick = 0.0f;
+    CurGrabHoldSec = -1.0f;
+    CurTrickTotalGrabHoldSec = 0.0f;
+    CurTrickMaxGrabHoldSec = 0.0f;
+    CurTrickNumGrabs = 0;
+    CurTrickNumTweaks = 0;
+    CurTrickNumUbers = 0;
+    CurTrickNumSuperUbers = 0;
+    CurTrickIsUber = false;
+    CurTrickUberGrind = kUberGrind_None;
+    CurTrickUberGrindHoldSec = -1.0f;
+    CurTrickNumUberGrinds = 0;
+    CurTrickHandplantHoldSec = -1.0f;
+    CurTrickHandplant = kHandplant_None;
+    CurTrickNumHandplants = 0;
+    CurTrickBonusPoints = 0;
+    CurTrickBigAirBonusLevel = 0;
+    CurTrickLongGrabBonusLevel = 0;
+    CurTrickLongPressBonusLevel = 0;
+    CurTrickLongPlantBonusLevel = 0;
+    CurTrickLongRailBonusLevel = 0;
+    MEM_fill(CurTrickGrabList, 0, sizeof(CurTrickGrabList));
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", getCurTrickPower__C12cRiderMetrix);
 #ifdef SKIP_ASM
