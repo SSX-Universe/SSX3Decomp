@@ -1,5 +1,7 @@
 #include "common.h"
 #include "camera/cameracontroller.h"
+#include "camera/cameraalgolist.h"
+#include "camera/cameraalgorithms.h"
 
 INCLUDE_ASM("camera/cameracontroller", __17cCameraControllerP7cCamera);
 
@@ -54,6 +56,12 @@ void cManualCameraController::setCurrentAlgorithmType(eCamAlgoType type)
 INCLUDE_ASM("camera/cameracontroller", func_0015CFD0);
 
 INCLUDE_ASM("camera/cameracontroller", update__23cManualCameraController);
+#ifdef SKIP_ASM
+void cManualCameraController::update()
+{
+    getAlgorithmList()->begin()->getAlgorithm()->update();
+}
+#endif
 
 INCLUDE_ASM("camera/cameracontroller", shouldDoExtraGroundTest__22cChaseCameraController);
 #ifdef SKIP_ASM

@@ -112,6 +112,10 @@ enum eCamAlgoType {
 class cCameraAlgorithm {
 public:
     virtual ~cCameraAlgorithm();
+    virtual tPose getPose();
+    virtual void snap(int viewIndex);
+    virtual void snapCurrent();
+    virtual void update();
 
     /* 0x00 */ float View;
     /* 0x04 */ float Near;
