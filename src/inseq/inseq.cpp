@@ -178,6 +178,23 @@ cScriptPlayerEntity::cScriptPlayerEntity()
 INCLUDE_ASM("inseq/inseq", func_00273970);
 
 INCLUDE_ASM("inseq/inseq", Init__19cScriptPlayerEntityPCcP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+unsigned int cScriptPlayerEntity::Init(const char* pData, cScriptPlayerMain* owner)
+{
+    mpOwner = owner;
+    mpData = pData;
+    mpBlockHeader = reinterpret_cast<tInSeqScriptEntityBlockHeader*>(const_cast<char*>(pData));
+    mpVariationTable = &mpBlockHeader->varOffsetTableStart;
+    mCurrVariation = 0;
+    mpSystemHeader = reinterpret_cast<tInSeqEntityHeader*>(const_cast<char*>(mpData) + mpVariationTable[mCurrVariation]);
+    if (mpSystemHeader->headerSize >= 9) {
+        mpHeader = &mpSystemHeader->nextSectionStart;
+    } else {
+        mpHeader = 0;
+    }
+    return mpBlockHeader->blockSize;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", DeInit__19cScriptPlayerEntity);
 

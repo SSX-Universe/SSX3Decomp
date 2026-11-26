@@ -7,13 +7,19 @@
 class cScriptPlayerEntity;
 class cScriptPlayerChannel;
 class cInSeqCommEntity;
-struct tInSeqScriptEntityBlockHeader;
 
 // Something an in-game sequence can lock and release. Only a vtable.
 class cInSeqCommEntity {
 public:
     virtual void OnInSeqLock(cScriptPlayerEntity* entity, int arg);
     virtual void OnInSeqRelease(cScriptPlayerEntity* entity, int arg);
+};
+
+// The start of one entity's block of script data (names from the PSP build). Size 0xC.
+struct tInSeqScriptEntityBlockHeader {
+    /* 0x0 */ unsigned int blockSize;
+    /* 0x4 */ unsigned int numVariations;
+    /* 0x8 */ unsigned int varOffsetTableStart;
 };
 
 // One entity's header inside raw script data (names from the PSP build). Size 0xC.
@@ -30,6 +36,8 @@ struct tInSeqEntityHeader {
 class cScriptPlayerEntity {
 public:
     cScriptPlayerEntity();
+    // Returns the size of the entity's block.
+    unsigned int Init(const char* pData, cScriptPlayerMain* owner);
     void SetEntityComm(cInSeqCommEntity* comm);
     int GetCurrVariation();
     int GetScriptLength();
