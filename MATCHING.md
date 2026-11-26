@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,264 | 15.00% |
+| Matching | 2,267 | 15.02% |
 | Partial | 46 | 0.30% |
-| Not started | 12,782 | 84.69% |
+| Not started | 12,779 | 84.67% |
 | **Total** | **15,092** | |
 
-Code matched: 154,040 of 3,321,884 bytes (4.64%).
+Code matched: 154,280 of 3,321,884 bytes (4.64%).
 
 ## Per-file summary
 
@@ -36,8 +36,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintmission` | 34 | 0 | 18 | 52 |
 | `main/gamerender` | 33 | 0 | 61 | 94 |
 | `ai/rider` | 31 | 1 | 82 | 114 |
+| `replay/replay` | 24 | 2 | 29 | 55 |
 | `object/movenode` | 25 | 0 | 36 | 61 |
-| `replay/replay` | 23 | 2 | 30 | 55 |
 | `be/beintplayer` | 22 | 2 | 32 | 56 |
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
@@ -61,15 +61,16 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiscreen` | 15 | 0 | 23 | 38 |
 | `camera/trigger/cameratriggerman` | 14 | 0 | 16 | 30 |
 | `main/sectionman` | 14 | 0 | 17 | 31 |
+| `replay/frame` | 14 | 0 | 17 | 31 |
 | `sound/icepick/worldtriggermanager` | 14 | 0 | 24 | 38 |
 | `camera/script/scriptcontroller` | 13 | 0 | 85 | 98 |
-| `replay/frame` | 13 | 0 | 18 | 31 |
 | `sound/ssxAudio` | 13 | 0 | 70 | 83 |
 | `ui/uidef` | 12 | 1 | 2 | 15 |
 | `fe/ovstatepause` | 12 | 0 | 16 | 28 |
 | `main/loadscreens` | 12 | 0 | 25 | 37 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `object/instancenode` | 11 | 0 | 26 | 37 |
+| `object/particlenode` | 11 | 0 | 14 | 25 |
 | `util/objectinterface` | 11 | 0 | 11 | 22 |
 | `world/world` | 11 | 0 | 8 | 19 |
 | `ai/rideranim` | 10 | 0 | 24 | 34 |
@@ -77,7 +78,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamestate` | 10 | 0 | 10 | 20 |
 | `network/commsystem` | 10 | 0 | 10 | 20 |
 | `network/gamecomm` | 10 | 0 | 27 | 37 |
-| `object/particlenode` | 10 | 0 | 15 | 25 |
 | `object/splinemodifier` | 10 | 0 | 19 | 29 |
 | `replay/frameptr` | 10 | 0 | 5 | 15 |
 | `world/chunkresolve` | 10 | 0 | 15 | 25 |
@@ -7142,7 +7142,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/particlenode`
 
-10 matching, 0 partial, 15 not started (25 total)
+11 matching, 0 partial, 14 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7153,6 +7153,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cParticleNode::cParticleNode(int, tInstanceRecord *, tMakeParticleData *, cInstanceNode *)` | Matching | 99.64% | 112 |
 | `cMultiParticleMan::reset` | Matching | 95.45% | 88 |
 | `cMultiParticleMan::update` | Matching | 95.45% | 88 |
+| `cMultiParticleMan::render` | Matching | 95.45% | 88 |
 | `cMultiParticle::addInst(tResourceID)` | Matching | 92.86% | 56 |
 | `cMultiParticleMan::cMultiParticleMan(void)` | Matching | 92.79% | 56 |
 | `cParticleNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 87.50% | 32 |
@@ -7473,12 +7474,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/frame`
 
-13 matching, 0 partial, 18 not started (31 total)
+14 matching, 0 partial, 17 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cReplayFrame::clearFrame` | Matching | 100.00% | 80 |
 | `cReplayFrame::setRanking(int, int)` | Matching | 100.00% | 16 |
+| `cReplay::saveFrame(cReplayFrame *, tReplayFrameType)` | Matching | 100.00% | 72 |
 | `cReplayFrameList::reset` | Matching | 100.00% | 16 |
 | `cReplayFrameList::addFrame(cReplayFrame *)` | Matching | 100.00% | 56 |
 | `cReplayFrameList::remFrame(cReplayFrame *)` | Matching | 100.00% | 104 |
@@ -7524,7 +7526,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replay`
 
-23 matching, 2 partial, 30 not started (55 total)
+24 matching, 2 partial, 29 not started (55 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7538,6 +7540,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::startAutoReplay` | Matching | 100.00% | 56 |
 | `cReplay::stopAutoReplay` | Matching | 100.00% | 64 |
 | `cReplay::eventReset(int)` | Matching | 100.00% | 104 |
+| `cReplay::beginMarkHighlight(int, tRiderStats const *)` | Matching | 100.00% | 80 |
 | `cReplay::maxHighlights(bool) const` | Matching | 100.00% | 24 |
 | `cReplay::cancelMarkHighlight(int)` | Matching | 100.00% | 56 |
 | `cReplay::setupGameCamerasOnExitInstantReplay` | Matching | 99.93% | 56 |

@@ -26,11 +26,14 @@ enum tReplayState {
 // Records and plays back races. Only the members used by decompiled code are declared.
 class cReplayFrame;
 class cReplayFramePtr;
+struct tRiderStats;
 class cReplayCache;
 
 // One player's replay highlight. Size 0xB4 on PS2. Only what decompiled code uses is declared.
 class cReplayHighlight {
 public:
+    void begin(cReplayFrame* frame, const tRiderStats* stats);
+    bool isActive() const { return Frame != 0; }
     void end();
     void cancel();
 
@@ -69,6 +72,8 @@ public:
     void removeCache(cReplayCache* cache);
     cReplayFrame* findFrame(int tick);
     void saveFrame(cReplayFrame* frame, tReplayFrameType type);
+    void saveFrame(cReplayFramePtr* frame);
+    void beginMarkHighlight(int player, const tRiderStats* stats);
     void restoreFrame(cReplayFrame* frame);
     void addReplayFrame(cReplayFrame* frame);
     void restoreFrame(cReplayFramePtr* frame);

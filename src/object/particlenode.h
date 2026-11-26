@@ -26,6 +26,7 @@ class cMultiParticle {
 public:
     ~cMultiParticle();
     void update();
+    void render();
     void remInst(tResourceID resourceID);
     void addInst(tResourceID resourceID);
 
@@ -42,6 +43,7 @@ public:
     cMultiParticleMan();
     void reset();
     void update();
+    void render();
     void remInst(int index, tResourceID resourceID);
     void addInst(int index, tResourceID resourceID);
 

@@ -38,6 +38,14 @@ void cReplay::addReplayFrame(cReplayFrame* frame)
 INCLUDE_ASM("replay/frame", saveReplayFrame__7cReplayG16tReplayFrameType);
 
 INCLUDE_ASM("replay/frame", saveFrame__7cReplayP12cReplayFrameG16tReplayFrameType);
+#ifdef SKIP_ASM
+void cReplay::saveFrame(cReplayFrame* frame, tReplayFrameType type)
+{
+    frame->FrameType = type;
+    saveFrame(static_cast<cReplayFramePtr*>(frame));
+    frame->FrameStartTick = RecordTick;
+}
+#endif
 
 INCLUDE_ASM("replay/frame", saveFrame__7cReplayP15cReplayFramePtr);
 

@@ -96,6 +96,16 @@ void cMultiParticleMan::update()
 #endif
 
 INCLUDE_ASM("object/particlenode", render__17cMultiParticleMan);
+#ifdef SKIP_ASM
+void cMultiParticleMan::render()
+{
+    for (int i = 0; i < 4; i++) {
+        if (Particles[i] != 0) {
+            Particles[i]->render();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", writeToReplayFrame__17cMultiParticleManP14cBxReplayFrame);
 

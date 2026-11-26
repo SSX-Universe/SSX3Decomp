@@ -341,6 +341,14 @@ INCLUDE_ASM("replay/replay", eventWScript__7cReplayii);
 INCLUDE_ASM("replay/replay", eventChapter__7cReplayii);
 
 INCLUDE_ASM("replay/replay", beginMarkHighlight__7cReplayiPC11tRiderStats);
+#ifdef SKIP_ASM
+void cReplay::beginMarkHighlight(int player, const tRiderStats* stats)
+{
+    if (isRecording() && !Highlight[player].isActive()) {
+        Highlight[player].begin(FrameList.getHead(), stats);
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", countHighlights__C7cReplayib);
 
