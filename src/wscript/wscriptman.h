@@ -89,6 +89,10 @@ struct tInstanceRecord;
 
 class cWScriptMan {
 public:
+    static cWScriptMan* TheWScriptMan;
+
+    bool hasOnExpireScript(tInstanceRecord* instance) const;
+    void doOnExpireScript(tInstanceRecord* instance);
     void updateMissionPoints(int points, int goal);
     int getBeing() const { return Being; }
     void purgeGlobalTables();
