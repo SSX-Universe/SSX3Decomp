@@ -72,4 +72,7 @@ INCLUDE_ASM("main/gamestate", func_00243EB8);
 INCLUDE_ASM("main/gamestate", func_00243EE8);
 
 INCLUDE_ASM("main/gamestate", _$_18cGFTrackStartState);
+#ifdef SKIP_ASM
+cGFTrackStartState::~cGFTrackStartState() {}
+#endif
 

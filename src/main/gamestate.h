@@ -31,4 +31,10 @@ public:
     virtual ~cGFGateState();
 };
 
+// The state at the start of a track.
+class cGFTrackStartState : public cGameState {
+public:
+    virtual ~cGFTrackStartState();
+};
+
 #endif /* MAIN_GAMESTATE_H */
