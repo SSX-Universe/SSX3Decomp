@@ -15,11 +15,13 @@ public:
     void PauseObjScript();
     void ResumeObjScript();
     void SetCameraManager(cScriptObjCameraManager* manager);
+    void SetCameraWeight(float weight);
 
     cCameraAlgorithm* GetCameraAlgorithm() const { return mpCameraAlgorithm; }
 
     /* 0x10 */ cScriptObjCameraManager* mpCameraManager;
-    /* 0x14 */ char Unknown14[0x8];
+    /* 0x14 */ char Unknown14[0x4];
+    /* 0x18 */ float mWeight;
     /* 0x1C */ cCameraAlgorithm* mpCameraAlgorithm;
 };
 
