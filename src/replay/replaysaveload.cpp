@@ -10,6 +10,13 @@ INCLUDE_ASM("replay/replaysaveload", getSaveData__7cReplayPP19tReplayMemCardBloc
 INCLUDE_ASM("replay/replaysaveload", writeHeaderStart__7cReplay);
 
 INCLUDE_ASM("replay/replaysaveload", writeHeader__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::writeHeader()
+{
+    writeSetup(WriteTmp, 0x28);
+    WriteState++;
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", writeFrameCount__7cReplay);
 
