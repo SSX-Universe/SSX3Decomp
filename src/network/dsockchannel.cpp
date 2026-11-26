@@ -1,6 +1,17 @@
 #include "common.h"
+#include "network/dsockchannel.h"
 
 INCLUDE_ASM("network/dsockchannel", __13cDSockChannel);
+#ifdef SKIP_ASM
+cDSockChannel::cDSockChannel()
+{
+    mState = 0;
+    mGameUtil = 0;
+    mGameLink = 0;
+    mLatency = 0.1f;
+    mPacketError = false;
+}
+#endif
 
 INCLUDE_ASM("network/dsockchannel", func_002566E8);
 

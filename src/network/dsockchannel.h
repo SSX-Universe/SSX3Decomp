@@ -1,0 +1,23 @@
+#ifndef NETWORK_DSOCKCHANNEL_H
+#define NETWORK_DSOCKCHANNEL_H
+
+#include "common.h"
+#include "network/commchannel.h"
+
+struct NetGameUtilRefT;
+struct NetGameLinkRefT;
+
+// A channel over DirtySock. Names from the PSP build. Size 0x20.
+class cDSockChannel : public cCommChannel {
+public:
+    cDSockChannel();
+    virtual ~cDSockChannel();
+
+    /* 0x0C */ int mState;
+    /* 0x10 */ float mLatency;
+    /* 0x14 */ bool mPacketError;
+    /* 0x18 */ NetGameUtilRefT* mGameUtil;
+    /* 0x1C */ NetGameLinkRefT* mGameLink;
+};
+
+#endif /* NETWORK_DSOCKCHANNEL_H */
