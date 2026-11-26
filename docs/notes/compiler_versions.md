@@ -36,6 +36,16 @@ empty loop is gone. `strings -a cc1plus.exe | grep 'SN BUILD'` gives the version
 
 | Sony PS2 SDK 3.0.3 (July 2005, "DEVKITUPDATE152") | user's ISO (Z:\Handoff) | not extracted | no SN build: per its Wise install script the EE toolchain is Sony's 3.2-ee-040921 plus a 3.2-ee-030926 update patch, with 2.9-ee-991111-01 and 2.96-ee-001003-1 support files (all GCC versions listed above) |
 
+| ee-gcc 2.96-ee-001003 (Linux, Sony) | ps2_sdks.zip: SCE Tool-Libs 2.4.2 DTL-S2324 | 27816b2e | no (Sony 2.96, not SN) |
+| ee-gcc 2.9-ee-991111-01 (DTL-S2324) | ps2_sdks.zip: SCE Tool-Libs 2.4.2 DTL-S2324 | 22fa0bac | no |
+| ee-gcc 2.9-ee-991111 / 2.95.2 SN v2.73a | sn_sys_consoles_2.zip: PS2/ProDGPs2usrLocalSceFiles.zip | eddcfb3c / 89661e80 | no (same builds as above) |
+| ps2cc.exe driver, dated 2001-03-29 | sn_sys_consoles_2.zip: PS2/ProDG for PlayStation2ProgramFiles.zip | n/a | no compiler; the driver predates ProDG 3.01 |
+| ee-gcc 2.95.3 SN BUILD v1.76 **for Nintendo GameCube** | sn_sys_consoles_2.zip: NGC/ProDGforNGCv393.zip | 3f515df9 | not an EE compiler; shows SN kept numbering 2.95.3 builds past 1.36 |
+
+Also in those archives but not opened: ProDG 3.01 and 2.0 installers (same versions as the AngheloAlf repos),
+SN NDK 1.02 (network kit), Sony toolchain archives (`.rar`/`.7z`/`.tgz`: DTL-S13010 2.0, ee001003 2.96, iop281;
+Sony GCC, not SN) and the CodeWarrior releases (Metrowerks).
+
 As of 2026-11-26, every PS2 compiler in decomp.me's compilers release is in this table.
 
 ## Can a flag turn it on in v1.36? No (checked 2026-11-26)
