@@ -41,6 +41,7 @@ public:
     void StopRiderSound(cRider* rider);
     int BEAudioModeToAudioMode(unsigned char mode);
     float GetCurrSetVolume(eVolumeControl control);
+    int GetSFXVolume();
     bool NeedWPAmbience();
     const t4Vector& GetCameraPos(int view);
 

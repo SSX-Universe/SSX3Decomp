@@ -82,6 +82,13 @@ INCLUDE_ASM("sound/ssxAudio", SetArcadeSFX__9cSSXAudiob);
 INCLUDE_ASM("sound/ssxAudio", func_00287670);
 
 INCLUDE_ASM("sound/ssxAudio", GetSFXVolume__9cSSXAudio);
+#ifdef SKIP_ASM
+// The sound effects volume as a menu slider step (0..11).
+int cSSXAudio::GetSFXVolume()
+{
+    return (int)(GetCurrSetVolume(keVolumeControl_SFX) * 11.0f);
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", func_002876D0);
 
