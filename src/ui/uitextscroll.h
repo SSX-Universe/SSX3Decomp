@@ -10,10 +10,13 @@ class cUITextScroll : public cUIThing {
 public:
     void addUnicodeStringByID(unsigned int stringID);
     void clearBuffer();
+    unsigned short allocLine();
+    void addUnicodeString(const unsigned short* text);
     void setUnicodeStringWrap(const unsigned short* text);
     void addUnicodeStringWrap(const unsigned short* text);
 
-    /* 0x74 */ char Unknown74[0x4C];
+    /* 0x74 */ char Unknown74[0x48];
+    /* 0xBC */ unsigned short** mpLineOffset; // 0xD4 in the PSP build
     /* 0xC0 */ unsigned int mStringID; // 0xD8 in the PSP build
 };
 
