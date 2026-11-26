@@ -2,6 +2,8 @@
 #include "render/font.h"
 #include "ui/uiengine.h"
 #include "ui/uitext.h"
+#include "filesys.h"
+#include <stdio.h>
 
 INCLUDE_ASM("ui/uiengine", UIAsciiToUnicode__FPUsPCc);
 #ifdef SKIP_ASM
@@ -33,6 +35,18 @@ cUIEngine::cUIEngine()
 INCLUDE_ASM("ui/uiengine", func_00397B70);
 
 INCLUDE_ASM("ui/uiengine", loadFile__9cUIEnginePCc);
+#ifdef SKIP_ASM
+// Loads name.lui and hands its blocks to the animation and texture banks.
+bool cUIEngine::loadFile(const char* pName)
+{
+    char path[100];
+    sprintf(path, "%s.lui", pName);
+    mpData = FILE_load(path, 0);
+    mAnimBank.setData(getAnimBlock());
+    mTextureBank.setData(pName, getTextureBlock());
+    return true;
+}
+#endif
 
 INCLUDE_ASM("ui/uiengine", addScreenByHashName__9cUIEngineP8cUIStateUiP9cUIScreen);
 

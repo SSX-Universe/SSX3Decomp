@@ -74,6 +74,14 @@ public:
 };
 
 struct tUITextureTableHeader;
+
+// The start of a loaded .lui file: where its blocks are, from the start of the file.
+struct tUIHeaderBlock {
+    /* 0x00 */ char Unknown00[0x8];
+    /* 0x08 */ int mAnimBlockOffset;
+    /* 0x0C */ char Unknown0C[0x4];
+    /* 0x10 */ int mTextureBlockOffset;
+};
 class cUIInput;
 class cUISoundInterface;
 
@@ -81,6 +89,7 @@ class cUISoundInterface;
 class cUITextureBank {
 public:
     cTextureElement* getElementByHashname(unsigned int hash);
+    void setData(const char* pFileName, char* pData);
 
     /* 0x00 */ tUITextureTableHeader* mpTextureTableHeader;
     /* 0x04 */ int* mpTexturesIDs;
@@ -107,6 +116,10 @@ public:
 class cUIEngine {
 public:
     cUIEngine();
+    bool loadFile(const char* pName);
+    const tUIHeaderBlock* getHeaderBlock() const { return reinterpret_cast<const tUIHeaderBlock*>(mpData); }
+    char* getAnimBlock() const { return mpData + getHeaderBlock()->mAnimBlockOffset; }
+    char* getTextureBlock() const { return mpData + getHeaderBlock()->mTextureBlockOffset; }
     cUIFontInterface* getFontInterface() { return mpFontInterface; }
     cUILocaleInterface* getLocaleInterface() { return mpLocaleInterface; }
     cUIScreen* addScreenByHashName(cUIState* state, unsigned int hashName, cUIScreen* screen);
