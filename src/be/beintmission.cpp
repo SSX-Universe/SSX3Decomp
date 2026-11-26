@@ -120,6 +120,13 @@ int cBEMissionInterface::getLocationID(unsigned int missionID) const
 INCLUDE_ASM("be/beintmission", func_00153F68);
 
 INCLUDE_ASM("be/beintmission", getDiffLevel__C19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+int cBEMissionInterface::getDiffLevel(unsigned int missionID) const
+{
+    int idx = getMissionIdx(missionID);
+    return cBELibrary::missionInfo[idx].iDiffLevel;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getNextMissionID__C19cBEMissionInterfaceUi);
 

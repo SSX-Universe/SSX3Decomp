@@ -4783,6 +4783,7 @@ __tfQ24RCMP11RCMP_SYSTEM = 0x0042E4C8; //type:func
 Update__Q24RCMP11AV_MS_TIMER = 0x0042E508; //type:func
 _10cBELibrary$locationDB = 0x0043D950;
 _10cBELibrary$gamePathDB = 0x0043E700;
+_10cBELibrary$missionInfo = 0x0043EE10; // size:0xC60
 _10cBELibrary$pictureDB = 0x00440770;
 _11cSectionMan$mStreamBandWidthRates = 0x00442150;
 _11cSectionMan$mSectionMap = 0x00442168;

@@ -178,7 +178,9 @@ struct tBEMissionInfoDB {
     /* 0x08 */ unsigned int uiMissionShortDescHash;
     /* 0x0C */ unsigned int uiMissionLongDescHash;
     /* 0x10 */ int iLocationID;
-    /* 0x14 */ char Unknown14[0x10];
+    /* 0x14 */ int iPoints;
+    /* 0x18 */ short iDiffLevel;
+    /* 0x1A */ char Unknown1A[0xA];
 };
 
 // One game path. Size 0x43 on PS2 (the PSP's has an 8-byte cModes, size 0x44).
