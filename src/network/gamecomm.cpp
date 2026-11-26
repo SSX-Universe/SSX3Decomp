@@ -107,6 +107,15 @@ INCLUDE_ASM("network/gamecomm", func_00258870);
 INCLUDE_ASM("network/gamecomm", setUnPauseTimer__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", setFinishRaceAlone__9cGameComm);
+#ifdef SKIP_ASM
+// Carries on with the race alone: no waiting message, and the other player's pause menu is closed.
+void cGameComm::setFinishRaceAlone()
+{
+    mAlone = true;
+    mWaitingMessage = false;
+    mPauseMenu[1] = false;
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", gameStartGate__9cGameComm);
 
