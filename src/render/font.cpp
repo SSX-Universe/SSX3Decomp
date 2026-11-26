@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/font.h"
+#include "bx/bxstring.h"
 #include "stdio.h"
 
 INCLUDE_ASM("render/font", __5cFontPCci);
@@ -42,11 +43,19 @@ INCLUDE_ASM("render/font", func_00392430);
 
 INCLUDE_ASM("render/font", func_00392680);
 
-INCLUDE_ASM("render/font", func_00392908);
+INCLUDE_ASM("render/font", centertext__5cFontffPCc);
 
 INCLUDE_ASM("render/font", func_00392980);
 
 INCLUDE_ASM("render/font", vcentertextf__5cFontffPCcPc);
+#ifdef SKIP_ASM
+void cFont::vcentertextf(float x, float y, const char* format, char* args)
+{
+    cBXString buffer;
+    buffer.vprintf(format, args);
+    centertext(x, y, buffer);
+}
+#endif
 
 INCLUDE_ASM("render/font", func_00392A60);
 
