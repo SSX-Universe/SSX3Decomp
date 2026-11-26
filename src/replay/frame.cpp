@@ -220,4 +220,14 @@ void cReplayHighlight::end()
 #endif
 
 INCLUDE_ASM("replay/frame", cancel__16cReplayHighlight);
+#ifdef SKIP_ASM
+// Takes this player's highlight mark off its frame.
+void cReplayHighlight::cancel()
+{
+    if (Frame) {
+        Frame->resetHighlight(PlayerId);
+        Frame = 0;
+    }
+}
+#endif
 

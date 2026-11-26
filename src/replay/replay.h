@@ -34,8 +34,9 @@ public:
     void end();
     void cancel();
 
-    /* 0x00 */ char Unknown00[0xB0];
-    /* 0xB0 */ cReplayFrame* Frame; // PSP 0xB4
+    /* 0x00 */ int PlayerId;
+    /* 0x04 */ char Unknown04[0xAC]; // Stats
+    /* 0xB0 */ cReplayFrame* Frame;  // PSP 0xB4
 };
 
 class cReplay {
