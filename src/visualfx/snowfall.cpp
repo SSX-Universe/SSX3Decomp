@@ -15,6 +15,11 @@ void cSnowBox::resetWind()
 #endif
 
 INCLUDE_ASM("visualfx/snowfall", _$_8cSnowBox);
+#ifdef SKIP_ASM
+cSnowBox::~cSnowBox()
+{
+}
+#endif
 
 INCLUDE_ASM("visualfx/snowfall", update__8cSnowBoxRC31tWorldPainterSnowfallParameters);
 
