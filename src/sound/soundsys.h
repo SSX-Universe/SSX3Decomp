@@ -11,7 +11,7 @@ public:
     virtual int SetMode();
     virtual void Shutdown();
     virtual int AllocSoundMem();
-    virtual void DeallocSoundMem();
+    virtual void DeallocSoundMem(int soundMemHandle);
     virtual void SetSoundMemLoadLimits(int soundMemHandle);
     // vtable pointer at 0x0
 };
@@ -23,6 +23,8 @@ extern "C" void SNDSYS_add100hzclient(void (*callback)());
 // Size 0x8 in the PSP build, with its vtable pointer at 0x4; its virtual functions aren't declared yet.
 class cSoundSys {
 public:
+    cSoundManager* GetSoundManager() { return pManager; }
+
     /* 0x0 */ cSoundManager* pManager;
 };
 
