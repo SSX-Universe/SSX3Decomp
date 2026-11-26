@@ -40,6 +40,7 @@ class cReplay {
 public:
     cReplayCache* addCache();
     void restoreFrame(cReplayFrame* frame);
+    void addReplayFrame(cReplayFrame* frame);
     void restoreFrame(cReplayFramePtr* frame);
     bool isActive() const
     {
