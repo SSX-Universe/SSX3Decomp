@@ -31,6 +31,12 @@ INCLUDE_ASM("ai/computer", getSpinCmd__9cComputerR8tSpinCmd);
 INCLUDE_ASM("ai/computer", getNaturalAirCmd__9cComputerR14tNaturalAirCmd);
 
 INCLUDE_ASM("ai/computer", getWipeoutCmd__9cComputerR11tWipeoutCmd);
+#ifdef SKIP_ASM
+void cComputer::getWipeoutCmd(tWipeoutCmd& cmd)
+{
+    cmd.Reset = checkForReset();
+}
+#endif
 
 INCLUDE_ASM("ai/computer", getGateCmd__9cComputerR8tGateCmd);
 
