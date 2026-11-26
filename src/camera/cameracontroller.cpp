@@ -26,6 +26,13 @@ INCLUDE_ASM("camera/cameracontroller", func_0015CE10);
 INCLUDE_ASM("camera/cameracontroller", snap__23cManualCameraControlleri);
 
 INCLUDE_ASM("camera/cameracontroller", snapCurrent__23cManualCameraController);
+#ifdef SKIP_ASM
+void cManualCameraController::snapCurrent()
+{
+    cCameraController::snapCurrent();
+    ManualAlgo->snapCurrent();
+}
+#endif
 
 INCLUDE_ASM("camera/cameracontroller", addAlgorithm__23cManualCameraControllerP16cCameraAlgorithmb);
 #ifdef SKIP_ASM
