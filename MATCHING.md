@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,306 | 15.28% |
+| Matching | 2,307 | 15.29% |
 | Partial | 47 | 0.31% |
-| Not started | 12,739 | 84.41% |
+| Not started | 12,738 | 84.40% |
 | **Total** | **15,092** | |
 
-Code matched: 158,536 of 3,321,884 bytes (4.77%).
+Code matched: 158,664 of 3,321,884 bytes (4.78%).
 
 ## Per-file summary
 
@@ -59,11 +59,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frame` | 15 | 1 | 15 | 31 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
 | `wscript/wscriptprocess` | 16 | 0 | 9 | 25 |
+| `main/sectionman` | 15 | 0 | 16 | 31 |
 | `object/instancenode` | 15 | 0 | 22 | 37 |
 | `path/pathsys` | 15 | 0 | 16 | 31 |
 | `ui/uiscreen` | 15 | 0 | 23 | 38 |
 | `camera/trigger/cameratriggerman` | 14 | 0 | 16 | 30 |
-| `main/sectionman` | 14 | 0 | 17 | 31 |
 | `sound/icepick/worldtriggermanager` | 14 | 0 | 24 | 38 |
 | `camera/script/scriptcontroller` | 13 | 0 | 85 | 98 |
 | `sound/ssxAudio` | 13 | 0 | 70 | 83 |
@@ -6823,7 +6823,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/sectionman`
 
-14 matching, 0 partial, 17 not started (31 total)
+15 matching, 0 partial, 16 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6835,6 +6835,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSectionMan::freeEvent(tSectionManEvent *)` | Matching | 100.00% | 16 |
 | `cSectionMan::getNextActiveEvent(tSectionManEvent *)` | Matching | 100.00% | 24 |
 | `cSectionMan::getWorldSectionIDFromBELocationID(eBELocationID)` | Matching | 99.17% | 48 |
+| `cSectionMan::preLoadMode` | Matching | 96.84% | 128 |
 | `cSectionMan::removeActiveEvent(tSectionManEvent *, tSectionManEvent *)` | Matching | 95.45% | 88 |
 | `cSectionMan::initEventPool` | Matching | 95.00% | 80 |
 | `cSectionMan::cSectionMan(cGame *)` | Matching | 91.67% | 48 |

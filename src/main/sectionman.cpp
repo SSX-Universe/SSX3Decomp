@@ -1,4 +1,6 @@
 #include "common.h"
+#include "be/beintnewrace.h"
+#include "be/be.h"
 #include "main/game.h"
 #include "main/sectionman.h"
 
@@ -72,6 +74,16 @@ void cSectionMan::skyLoadComplete(eBESectionID id)
 INCLUDE_ASM("main/sectionman", skySwap__11cSectionMan);
 
 INCLUDE_ASM("main/sectionman", preLoadMode__11cSectionMan);
+#ifdef SKIP_ASM
+void cSectionMan::preLoadMode()
+{
+    mpGame->setState(11, 0, true);
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    newRace->setLocationID(mBELocationID);
+    newRace->submit();
+    mpGame->setPreloadState(10);
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", isPreLoadModeDone__11cSectionMan);
 #ifdef SKIP_ASM

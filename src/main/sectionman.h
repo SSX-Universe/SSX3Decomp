@@ -54,6 +54,7 @@ enum eSectionManMode {
 
 class cSectionMan {
 public:
+    void preLoadMode();
     static tLocationMap mLocationMap[23];
     static tSectionMap mSectionMap[];
 
@@ -85,5 +86,6 @@ public:
     /* 0x1B0 */ cGame* mpGame; // PSP 0x2F0
     /* 0x1B4 */ eSectionModeState mModeState; // PSP 0x2F4
     /* 0x1B8 */ eSectionManMode mMode; // PSP 0x2F8
+    /* 0x1BC */ eBELocationID mBELocationID;
 };
 #endif /* MAIN_SECTIONMAN_H */

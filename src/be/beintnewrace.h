@@ -12,6 +12,7 @@ public:
     virtual void discard();
     cBENewRaceInterface() : cBEInterface(kNoInit) {}
     static cBENewRaceInterface* getThis();
+    void setLocationID(int location) { newRace.iLocationIdx = location; bIsBamLocation = true; }
     void assignPlayer(int player, int rider);
     void setNumberHumans(int number);
     bool setNumberAI(unsigned int number);
@@ -31,6 +32,7 @@ public:
 
     static cBENewRaceInterface* instance;
     static cBERaceDB newRace;
+    static bool bIsBamLocation;
 };
 
 #endif /* BE_BEINTNEWRACE_H */
