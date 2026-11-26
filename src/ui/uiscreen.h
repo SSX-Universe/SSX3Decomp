@@ -30,7 +30,17 @@ struct tUIObjectBlock {
 class cUIThing;
 class cUIInput;
 
-struct tUIKCPBase;
+// The header of one keyframe packet (names from the PSP build). Size 0x4.
+struct tUIKCPBase {
+    /* 0x0 */ unsigned char mTag;
+    /* 0x1 */ unsigned char mPad1_tUIKCPBase;
+    /* 0x2 */ unsigned short mPacketSize;
+};
+
+// Size 0x8.
+struct tUIKCPKeyframeJump : public tUIKCPBase {
+    /* 0x4 */ unsigned int mFrameHashName;
+};
 
 class cUIScreen : public cListNode {
 public:
@@ -44,6 +54,7 @@ public:
     cUIThing* getObjectByHashName(unsigned int hashname);
     cUIThread* playFrame(unsigned short frame, cUIThread::tType type);
     void jumpToFrame(unsigned short frame);
+    void parseKeyframeJump(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     void parseKeyframePause(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     void parseScreenFocusGain(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     void parseScreenFocusLose(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
