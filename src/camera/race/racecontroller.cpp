@@ -21,6 +21,16 @@ void cChaseCameraController::switchCamera_HardReset(int viewIndex)
 #endif
 
 INCLUDE_ASM("camera/race/racecontroller", __22cChaseCameraControlleriP7cCamera);
+#ifdef SKIP_ASM
+cChaseCameraController::cChaseCameraController(int viewIndex, cCamera* camera)
+    : cCameraController(camera)
+{
+    Type = CAMERA_CONTROLLER_CHASE;
+    BlendType = CAMERA_BLEND_LOCK_ON_TARGET;
+    Target = 0;
+    switchCamera_HardReset(viewIndex);
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", func_00161A10);
 

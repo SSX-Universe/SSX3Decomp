@@ -5,12 +5,20 @@
 #include "camera/cameratarget.h"
 #include "camera/cameraalgorithms.h"
 #include "camera/cameraalgolist.h"
+#include "camera/camera.h"
 
 class cCamera;
+
+// Names from the PSP build.
+enum eCamBlendType {
+    CAMERA_BLEND_NORMAL = 0,
+    CAMERA_BLEND_LOCK_ON_TARGET = 1,
+};
 
 // Base of the camera controllers. Only the members used by decompiled code are declared.
 class cCameraController {
 public:
+    cCameraController(cCamera* camera);
     virtual ~cCameraController();
     virtual void update();
     virtual void snap(int);
@@ -19,7 +27,8 @@ public:
     cCameraAlgoList* getAlgorithmList() const { return AlgorithmList; }
     void clearAlgorithms();
 
-    /* 0x00 */ char Unknown00[0x8];
+    /* 0x00 */ eCamControllerType Type;
+    /* 0x04 */ eCamBlendType BlendType;
     /* 0x08 */ cCameraAlgoList* AlgorithmList;
     /* 0x0C */ char Unknown0C[0x4];
     /* 0x10 */ cCamera* Camera;
@@ -43,6 +52,7 @@ struct tCameraSwitchRecord {
 // Controller for the freely moved (manual and editor) camera. Size 0x20.
 class cManualCameraController : public cCameraController {
 public:
+    cManualCameraController(cCamera* camera);
     void addAlgorithm(cCameraAlgorithm* algorithm, bool replace);
     void setCurrentAlgorithmType(eCamAlgoType type);
     virtual void update();
@@ -58,6 +68,7 @@ class cScriptObjCamera;
 // Controller for the cameras run by scripts. Size 0x20; only the members used by decompiled code are declared.
 class cScriptCameraController : public cCameraController {
 public:
+    cScriptCameraController(int viewIndex, cCamera* camera);
     void addAlgorithm(cCameraAlgorithm* algorithm, bool replace);
     void removeCamera(cScriptObjCamera* scriptCamera);
 
@@ -66,6 +77,8 @@ public:
 
 class cChaseCameraController : public cCameraController {
 public:
+    cChaseCameraController(int viewIndex, cCamera* camera);
+    virtual ~cChaseCameraController();
     static eCamAlgoType getPreferredChaseAlgorithm() { return CAMERA_ALGORITHM_CHASE_DEFAULT_3; }
     // The player's own choice of algorithm for each view (small data).
     static eCamAlgoType persistentPlayerChoiceType[2];
