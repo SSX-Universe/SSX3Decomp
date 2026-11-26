@@ -7,6 +7,12 @@
 #include "world/worldview.h"
 #include "world/streamman.h"
 
+// A loaded surface patch. Only the member decompiled code uses is declared (PSP _tPSPPatch name).
+struct tPatchRecord {
+    /* 0x0 */ char Unknown0[0xA];
+    /* 0xA */ short m_sSurfaceFlags;
+};
+
 // Streams the world's chunks. Only the members used by decompiled code are declared.
 class tStreamDataHeader;
 class cChunkResolve;
@@ -59,6 +65,7 @@ public:
 
 // The kinds of streamed data (PSP names); only the ones used by decompiled code are declared.
 enum eBxStreamDataType {
+    kBxStreamData_Patch = 1,
     kBxStreamData_Model = 2,
     kBxStreamData_Num = 28,
 };
@@ -126,6 +133,10 @@ public:
             return 0;
         }
         return static_cast<tModelRecord*>(table->get(kBxStreamData_Model, id.m_Index));
+    }
+    unsigned int getNumPatches(unsigned int section) const
+    {
+        return mp_DataHeader->m_pSection[section].m_iTable[kBxStreamData_Patch];
     }
     void activateSectionPatches(unsigned int section);
     void touchPage(unsigned int page, float priority);
