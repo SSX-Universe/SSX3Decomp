@@ -53,6 +53,7 @@ public:
     void StopAllTriggers();
     void ResetStates();
     bool AdvancedTriggerToString(int type, char* text);
+    bool SyncToAnimationTrigger(int type);
     void SwapTriggerToString(int type, char* text);
 
     /* 0x000 */ cWorldTriggerInstance* m_aWorldTriggerInstances;
