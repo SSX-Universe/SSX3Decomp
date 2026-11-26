@@ -175,6 +175,7 @@ public:
 // later and the device fields 0xFC later. Only the members used by decompiled code are declared.
 class cMCOverlayManager {
 public:
+    void GetMessage(unsigned short* message, int length);
     typedef void (*tCallback)();
     typedef bool (*tQueryCallback)();
 

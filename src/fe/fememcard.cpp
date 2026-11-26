@@ -224,6 +224,18 @@ void cFEMemCard::exitSave()
 INCLUDE_ASM("fe/fememcard", onInputBegin__10cFEMemCardP8cUIInput);
 
 INCLUDE_ASM("fe/fememcard", displayStatusPopup__10cFEMemCard);
+#ifdef SKIP_ASM
+// Opens the popup that shows the memory card manager's current message.
+void cFEMemCard::displayStatusPopup()
+{
+    unsigned short message[800];
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    mPopupType = 22;
+    manager->GetMessage(message, 800);
+    getPopup(message, true, true, 0, false, true);
+    mIsStatusPopupOn = true;
+}
+#endif
 
 INCLUDE_RODATA("fe/fememcard", D_00467940);
 
