@@ -116,6 +116,12 @@ INCLUDE_ASM("sound/bankmanager", func_0028BB10);
 INCLUDE_ASM("sound/bankmanager", BANK_SyncLoad__12cBankManageriPci);
 
 INCLUDE_ASM("sound/bankmanager", BANK_UnLoad__12cBankManageri);
+#ifdef SKIP_ASM
+void cBankManager::BANK_UnLoad(int Bank)
+{
+    mBank[Bank].Unload();
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", func_0028BD10);
 

@@ -43,6 +43,7 @@ public:
     void* ASYNCSYS_OnAsyncMainMemAlloc(int userHandle, int size, int memflags);
     void BANK_AllocMem(int Bank, int mainMemSize, int soundMemSize, int memflags);
     void BANK_UnAttach(int Bank);
+    void BANK_UnLoad(int Bank);
 
     /* 0xAC8 */ int mMaxBanks;
     /* 0xACC */ cBankInstance* mBank;
