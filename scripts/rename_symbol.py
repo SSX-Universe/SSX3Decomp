@@ -54,14 +54,24 @@ def main():
                 olds.append(old)
                 lines[idx] = lines[idx].replace(old, new, 1)
         else:
-            added.append(f"{new} = 0x{addr:08X}; //type:func")
+            added.append((addr, f"{new} = 0x{addr:08X}; //type:func"))
         for old in olds:
             if old != new:
                 renames[old] = new
-    if added:
+    if added and section:
         k = lines.index(MARKER)
-        block = ([section] if section else []) + added + [""]
-        lines[k:k] = block
+        lines[k:k] = [section] + [line for _, line in added] + [""]
+    elif added:
+        # Each new entry goes right after the function entry with the next lower address, so two unrelated
+        # additions (two workers each naming a callee) touch different lines and merge cleanly. Before, every
+        # addition went above MARKER, and any two in one review batch conflicted.
+        funcs = sorted((a, idx) for a, v in by_addr.items() for idx, _ in v if "type:func" in lines[idx])
+        inserts = []
+        for addr, line in added:
+            below = [(a, idx) for a, idx in funcs if a < addr]
+            inserts.append(((max(below)[1] + 1) if below else lines.index(MARKER), addr, line))
+        for k, _addr, line in sorted(inserts, key=lambda t: (t[0], t[1]), reverse=True):
+            lines.insert(k, line)
     open(SYMS, "w", encoding="utf-8", newline="").write(nl.join(lines))
 
     changed = 0
