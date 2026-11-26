@@ -17,7 +17,7 @@ struct tStringData {
 // string points at EmptyString.
 class cBXString {
 public:
-    cBXString() { Str = (char*)EmptyString; }
+    cBXString() { Str = const_cast<char*>(EmptyString); }
     cBXString(const cBXString& other);
     cBXString(const char* str);
     ~cBXString();
@@ -31,13 +31,13 @@ public:
     void vprintf(const char* format, va_list args);
 
     operator const char*() const { return Str; }
-    void init() { Str = (char*)EmptyString; }
+    void init() { Str = const_cast<char*>(EmptyString); }
     tStringData* getData() const { return (tStringData*)Str - 1; }
     // Indexes instead of using getData(): only this form folds into one load.
-    int getAllocLength() const { return ((tStringData*)Str)[-1].AllocLength; }
+    int getAllocLength() const { return reinterpret_cast<tStringData*>(Str)[-1].AllocLength; }
     // Header fields of the characters at address str. Only int arithmetic makes copyBeforeWrite match.
-    static int getNumRefsAt(int str) { return *(int*)(str - 0xC); }
-    static int getDataLengthAt(int str) { return *(int*)(str - 0x8); }
+    static int getNumRefsAt(int str) { return *reinterpret_cast<int*>(str - 0xC); }
+    static int getDataLengthAt(int str) { return *reinterpret_cast<int*>(str - 0x8); }
     void copyBeforeWrite();
     void allocBeforeWrite(int length);
     void release();
