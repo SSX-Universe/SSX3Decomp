@@ -8,6 +8,8 @@
 #include "luno/lunotable.h"
 #include "object/instancenode.h"
 #include "realmem.h"
+#include "ai/ai.h"
+#include "ai/rider.h"
 #include "bx/memman.h"
 #include "be/beintmission.h"
 #include "be/be.h"
@@ -584,6 +586,19 @@ INCLUDE_ASM("wscript/wscriptman", func_0030B590);
 INCLUDE_ASM("wscript/wscriptman", func_0030B608);
 
 INCLUDE_ASM("wscript/wscriptman", cancelLocalMission__11cWScriptMan);
+#ifdef SKIP_ASM
+void cWScriptMan::cancelLocalMission()
+{
+    SSXApp->getGame()->getPlaybackMan()->stop();
+    SSXApp->getGame()->getPlaybackMan()->reset();
+    SSXApp->getGame()->getReplay()->reset();
+    SSXApp->getGame()->getReplay()->startRace();
+    SSXApp->getGame()->getAI()->getRider(Being)->resetForMission();
+    LocalMissionCmd = 3;
+    LocalMissionCmdId = LocalMissionId;
+    LocalMissionId = 0xFFFFFFFF;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", restartLocalMission__11cWScriptMan);
 #ifdef SKIP_ASM
@@ -598,8 +613,41 @@ void cWScriptMan::restartLocalMission()
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", quitLocalMission__11cWScriptMan);
+#ifdef SKIP_ASM
+void cWScriptMan::quitLocalMission()
+{
+    SSXApp->getGame()->getPlaybackMan()->stop();
+    SSXApp->getGame()->getPlaybackMan()->reset();
+    SSXApp->getGame()->getReplay()->reset();
+    SSXApp->getGame()->getReplay()->startRace();
+    SSXApp->getGame()->getAI()->getRider(Being)->resetForMission();
+    LocalMissionCmd = 4;
+    LocalMissionCmdId = LocalMissionId;
+    LocalMissionId = 0xFFFFFFFF;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", failActiveLocalMission__11cWScriptMan);
+#ifdef SKIP_ASM
+void cWScriptMan::failActiveLocalMission()
+{
+    if (LocalMissionId != 0xFFFFFFFF) {
+        cWScriptMission* mission = ActiveList.findMission(LocalMissionId);
+        if (mission) {
+            mission->end();
+        }
+        LocalMissionCmd = 0;
+        LocalMissionCmdId = 0xFFFFFFFF;
+        LocalMissionId = 0xFFFFFFFF;
+    }
+    cWScriptProcess* process;
+    while ((process = ActiveList.removeHead()) != 0) {
+        process->State = 0;
+        IdleList.addProcess(process);
+    }
+    MissionMenuQueue.empty();
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", isProcessActive__C11cWScriptManP15cWScriptProcess);
 #ifdef SKIP_ASM

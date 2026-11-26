@@ -131,6 +131,9 @@ public:
     bool isLocalMissionActive() const;
     void startLocalMission();
     void restartLocalMission();
+    void cancelLocalMission();
+    void quitLocalMission();
+    void failActiveLocalMission();
     bool hasOnExpireScript(tInstanceRecord* instance) const;
     void doOnExpireScript(tInstanceRecord* instance);
     void updateMissionPoints(int points, int goal);
@@ -160,7 +163,8 @@ public:
     /* 0x028 */ bool MissionHeightEnable;
     /* 0x02C */ tResourceID MissionHeightInstId;
     /* 0x030 */ int MissionHeight;
-    /* 0x034 */ char Unknown034[0x258];
+    /* 0x034 */ char Unknown034[0x190];
+    /* 0x1C4 */ tMissionMenuQueue MissionMenuQueue;
     /* 0x28C */ cWorld* World;
     /* 0x290 */ tInstanceRecord* Inst;
     /* 0x294 */ const tCollideInfo* CollideInfo;

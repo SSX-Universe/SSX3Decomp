@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,154 | 14.27% |
+| Matching | 2,157 | 14.29% |
 | Partial | 45 | 0.30% |
-| Not started | 12,893 | 85.43% |
+| Not started | 12,890 | 85.41% |
 | **Total** | **15,092** | |
 
-Code matched: 145,048 of 3,321,884 bytes (4.37%).
+Code matched: 145,528 of 3,321,884 bytes (4.38%).
 
 ## Per-file summary
 
@@ -28,8 +28,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/memcard` | 85 | 7 | 28 | 120 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
 | `scripter/ssxscriptengine` | 60 | 2 | 110 | 172 |
+| `wscript/wscriptman` | 59 | 1 | 49 | 109 |
 | `ai/ridermetrix` | 58 | 0 | 7 | 65 |
-| `wscript/wscriptman` | 56 | 1 | 52 | 109 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 41 | 3 | 1 | 45 |
@@ -8792,7 +8792,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptman`
 
-56 matching, 1 partial, 52 not started (109 total)
+59 matching, 1 partial, 49 not started (109 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8826,6 +8826,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tMissionMenuQueue::addEntry(unsigned int, int, int)` | Matching | 100.00% | 96 |
 | `cWScriptMan::startLocalMission` | Matching | 99.90% | 80 |
 | `cWScriptMan::restartLocalMission` | Matching | 99.88% | 96 |
+| `cWScriptMan::failActiveLocalMission` | Matching | 97.50% | 160 |
+| `cWScriptMan::cancelLocalMission` | Matching | 97.38% | 160 |
+| `cWScriptMan::quitLocalMission` | Matching | 97.38% | 160 |
 | `cWScriptMan::activeSection(unsigned int)` | Matching | 96.88% | 128 |
 | `cProcessList::~cProcessList(void)` | Matching | 96.88% | 128 |
 | `cWScriptMan::processPass(cWScriptProcess *)` | Matching | 96.43% | 112 |

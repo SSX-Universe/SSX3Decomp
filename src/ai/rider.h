@@ -68,6 +68,7 @@ public:
 
 class cRider : public cRiderState, public cBeing {
 public:
+    void resetForMission();
     void setUbersAllowed(int allowed);
     int getViewIndex() const { return ViewIndex; }
     cAnimModel* getAnimModel() { return AnimModel; }
