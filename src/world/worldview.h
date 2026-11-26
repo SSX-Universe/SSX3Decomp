@@ -47,6 +47,8 @@ enum eStreamFocusID {
 
 // One stream focus: where the world is loaded around. Size 0x50 (bool is 4 bytes on PS2).
 struct tStreamFocusInfo {
+    tStreamFocusInfo() {}
+
     /* 0x00 */ bool m_bActive;
     /* 0x04 */ bool m_bFocusUpdate;
     /* 0x08 */ int m_iFocusTick;
