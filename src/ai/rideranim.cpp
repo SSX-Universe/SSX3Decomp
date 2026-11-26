@@ -20,6 +20,15 @@ INCLUDE_ASM("ai/rideranim", onUpdateASYNC_CRUISE5__10cRiderAnimP14cAnimSequencer
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_RAIL__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BRAKE__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+#ifdef SKIP_ASM
+// The brake slider is negated unless the rider is riding fakie.
+void cRiderAnim::onUpdateASYNC_BRAKE(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+{
+    float brake = Rider->IsRidingFakie ? Rider->Brake.Value : -Rider->Brake.Value;
+    update3Cycle(sequencer, sequence, time, kGAD_R_BRAKE_HS2_CYC, kGAD_R_BRAKE_FWD_CYC, kGAD_R_BRAKE_TS2_CYC,
+                 brake);
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_UBERGRIND__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
