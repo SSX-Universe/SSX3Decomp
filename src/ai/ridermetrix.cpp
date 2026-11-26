@@ -565,6 +565,49 @@ void cRiderMetrix::addGrab(eTrickNameGrab grab)
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", addToHistory__12cRiderMetrixPC13tTrickNameDef);
+#ifdef SKIP_ASM
+// gIsSameTrick in the PSP build; inlined on PS2.
+static inline bool gIsSameTrick(const tTrickNameDef* a, const tTrickNameDef* b)
+{
+    const unsigned char* bytesA = reinterpret_cast<const unsigned char*>(a);
+    const unsigned char* bytesB = reinterpret_cast<const unsigned char*>(b);
+    int size = sizeof(tTrickNameDef);
+    while (size--)
+    {
+        if (*bytesA != *bytesB)
+        {
+            return false;
+        }
+        bytesA++;
+        bytesB++;
+    }
+    return true;
+}
+
+// Returns how many of the last ten tricks were the same. Rail, press and handplant tricks aren't recorded.
+int cRiderMetrix::addToHistory(const tTrickNameDef* trick)
+{
+    if (InitTrickIsLateSpin || CurTrickRailslideMode || CurTrickUberGrind || CurTrickHandplant || CurTrickPressMode)
+    {
+        return 0;
+    }
+    int count = 0;
+    if (trick->lateGrab != 1 && trick->special != 1)
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            if (gIsSameTrick(trick, &TrickHistory[i]))
+            {
+                count++;
+            }
+        }
+    }
+    TrickHistory[TrickHistoryPtr] = *trick;
+    TrickHistoryPtr++;
+    TrickHistoryPtr %= 10;
+    return count;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", updateBonusLevelAndCalcPoints__12cRiderMetrixRifPC12tHoldBonusDB8eHUDFXID);
 #ifdef SKIP_ASM
