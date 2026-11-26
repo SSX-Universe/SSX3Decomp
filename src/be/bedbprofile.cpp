@@ -1,4 +1,5 @@
 #include "common.h"
+#include "be/bedbprofile.h"
 
 INCLUDE_ASM("be/bedbprofile", func_001513B8);
 
@@ -29,4 +30,11 @@ INCLUDE_ASM("be/bedbprofile", func_00152340);
 INCLUDE_ASM("be/bedbprofile", func_00152368);
 
 INCLUDE_ASM("be/bedbprofile", getScoreStats__16cBECharProfileDB13eBELocationID12eBEGameEvent);
+#ifdef SKIP_ASM
+tBETrackScore* cBECharProfileDB::getScoreStats(eBELocationID location, eBEGameEvent event)
+{
+    int type = cBELibrary::getScoreType(location, event);
+    return type != 26 ? &mScoreStats[type] : 0;
+}
+#endif
 
