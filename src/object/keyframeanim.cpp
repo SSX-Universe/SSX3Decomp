@@ -6,6 +6,12 @@
 #include "object/keyframeanim.h"
 
 INCLUDE_ASM("object/keyframeanim", __10cAnimFrame);
+#ifdef SKIP_ASM
+cAnimFrame::cAnimFrame()
+{
+    init();
+}
+#endif
 
 INCLUDE_ASM("object/keyframeanim", _$_10cAnimFrame);
 #ifdef SKIP_ASM

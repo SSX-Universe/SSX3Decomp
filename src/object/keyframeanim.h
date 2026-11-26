@@ -11,7 +11,9 @@ struct tAnimRecord;
 // at 0x00490AF0.
 class cAnimFrame {
 public:
+    cAnimFrame();
     virtual ~cAnimFrame() {}
+    void init();
 
     /* 0x00 */ char Unknown00[0x40]; // cAnimFrameState base
     /* 0x40 */ const tAnimRecord* AnimRecord;
