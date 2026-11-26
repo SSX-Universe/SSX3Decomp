@@ -3,6 +3,7 @@ import argparse
 import os
 import re
 import shutil
+import subprocess
 import sys
 import json
 from pathlib import Path
@@ -27,7 +28,14 @@ PRE_ELF_PATH = f"{OUTDIR}/{BASENAME}.elf"
 COMMON_INCLUDES = "-Iinclude -Isrc -isystem include/sdk/ee -isystem include/gcc"
 
 
-CC_DIR = f"{TOOLS_DIR}/cc/eegcc-2.95.3-V1.36"
+# The compiler is SN V1.36 with its dormant `vec_mark` insn switched on (scripts/patch_vecmark.py). Retail shows
+# EA's compiler removed empty array-constructor loops; stock V1.36 can't (no flag reaches gen_vec_mark, see
+# docs/notes/compiler_versions.md). The patched copy is made from the stock download on first configure.
+STOCK_CC_DIR = f"{TOOLS_DIR}/cc/eegcc-2.95.3-V1.36"
+CC_DIR = f"{TOOLS_DIR}/cc/eegcc-2.95.3-V1.36-vecmark"
+if not os.path.isdir(CC_DIR) and os.path.isdir(STOCK_CC_DIR):
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts", "patch_vecmark.py"),
+                    STOCK_CC_DIR, CC_DIR], check=True)
 DRIVER_PATH_FLAG = f"-B{CC_DIR}/lib/gcc-lib/ee/2.95.3/"
 
 # See tools/cc/README.md for how these were gathered
@@ -74,7 +82,7 @@ compiler_type = "gcc"
 [preserve_macros]
 
 [decompme.compilers]
-"tools/cc/eegcc-2.95.3-V1.36/bin/gcc" = "eegcc-2.95.3-V1.36"
+"tools/cc/eegcc-2.95.3-V1.36-vecmark/bin/gcc" = "eegcc-2.95.3-V1.36"
 """)
 
 def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_only=False, dual_objects=False):

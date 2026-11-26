@@ -7,8 +7,9 @@
 struct tPose;
 
 // One collision sphere: its centre in bone space, radius and bone. Size 0x20.
-// The PSP build's t4Vector has an empty constructor, so tSphereList has one too; the retail
-// cRiderSphereTree constructor keeps the (empty) array-constructor loop it produces.
+// The PSP build's t4Vector has an empty constructor, so tSphereList has one too. The cRiderSphereTree
+// constructor's empty array-constructor loop is removed by the vec_mark peephole (scripts/patch_vecmark.py),
+// leaving only its counter setup, as in retail.
 struct tSphereList {
     tSphereList() {}
 

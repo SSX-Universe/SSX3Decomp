@@ -231,6 +231,10 @@ example, when you replace a stub header they included).
 - **EA math helpers are inline asm.** `fSqrt`, `fAbs`, `fMin`, `fMax` and the float truncation in `fFloor`/
   `fCeil` compile to single FPU instructions (`sqrt.s`, `abs.s`, `min.s`, `max.s`, `cvt.w.s`+`cvt.s.w`). See
   `include/eamath.h`; plain C (`sqrtf`, ternaries, `(float)(int)x`) produces different code.
+- **Empty array-constructor loops** (an array member or `new T[n]` of a class with an empty constructor):
+  the build compiler is SN V1.36 patched to fire its `vec_mark` peephole (scripts/patch_vecmark.py), as
+  EA's compiler did. Retail then keeps only the loop's `li N; li -1` setup. decomp.me's compiler isn't
+  patched, so its scratches still show the loop; trust `check_func.py`. See docs/notes/compiler_versions.md.
 - **`bool` is 4 bytes** with this compiler (loads and stores of `bool` members are `lw`/`sw`).
 - **Inline virtual functions are emitted at the end of the translation unit** that emits the vtable. That's
   why some small methods, such as `cMenuItem::zeroValue`, sit after the rest of a file's code.

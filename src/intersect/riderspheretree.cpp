@@ -3,8 +3,6 @@
 
 INCLUDE_ASM("intersect/riderspheretree", __16cRiderSphereTree);
 #ifdef SKIP_ASM
-// 0% (same behaviour): see docs/problematic_functions.md. Retail keeps only the setup of the dead
-// sphList constructor loop; this build keeps the whole empty loop.
 cRiderSphereTree::cRiderSphereTree()
 {
     boundBone = -1;

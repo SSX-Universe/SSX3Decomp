@@ -15,8 +15,8 @@ Add new entries at the bottom of the table, and put details in a section below i
 | Unit | Symbol | Best | Status | What differs |
 |---|---|---|---|---|
 | util/menu | `render__13cEnumMenuItemRC5tRect` | 78.47% | equivalent | Loop layout: retail enters the loop through a jump to the test and hoists `%hi` of the "-- Invalid --" string above the loop |
-| util/menu | `__15cExpandMenuItem` | 69.17% | equivalent | Embedded cExpandMenuItemMenu construction: extra saved register for `&ExpandMenu`; retail stores its vtable relative to `this` |
-| util/menu | `__15cExpandMenuItemiP9cMenuItem` | 50.43% | equivalent | Same as above, and retail has no `ItemRect` constructor loop in this constructor while the default constructor does |
+| util/menu | `__15cExpandMenuItem` | 81.17% | equivalent | Embedded cExpandMenuItemMenu construction: extra saved register for `&ExpandMenu`; retail stores its vtable relative to `this` |
+| util/menu | `__15cExpandMenuItemiP9cMenuItem` | 80.43% | equivalent | Same as above |
 | input/inputparse | `lookupButtonName__15cInputMapParserPCc` | 95.09% | equivalent | Register numbering only (the number is in a2 in retail, a0 here) |
 | input/inputparse | `lookupConfigName__15cInputMapParserPCc` | 89.99% | equivalent | Same number-parsing pattern as lookupButtonName, used twice |
 | input/inputparse | `parseSum__15cInputMapParser` | 97.33% | equivalent | Copy of the new node pointer: retail builds the node in v0 and moves it to s1; the compiled code goes through v1 |
@@ -64,13 +64,12 @@ Template for the details section of an entry:
 
 ## util/menu: __15cExpandMenuItem and __15cExpandMenuItemiP9cMenuItem
 
-- **Best:** 69.17% and 50.43%. Parked after 3 attempts (fewer than the usual 10) to keep moving; the C++
+- **Best:** 81.17% and 80.43% (69.17% and 50.43% before the vec_mark compiler patch fixed the
+  `ItemRect` constructor loops). Parked after 3 attempts (fewer than the usual 10) to keep moving; the C++
   behaves the same as the original.
 - **Differs:** the compiled versions keep `this + 0x18` (the embedded `ExpandMenu`) in its own saved
   register and store the `cExpandMenuItemMenu` vtable at `0x12C(s0)`; retail passes `this + 0x18` only
-  in `a0` and stores the vtable at `0x144(this)`. Retail's default constructor runs an empty 70-iteration
-  loop (the `ItemRect[70]` elements' empty `tRect()` constructor), but the `(int, cMenuItem*)`
-  constructor has no loop at all.
+  in `a0` and stores the vtable at `0x144(this)`.
 - **Tried:** `cExpandMenuItemMenu` with an inline empty constructor and with an implicit one (no change);
   `tRect` without a default constructor (doesn't compile: `tRect rect;` is used elsewhere).
 - **Ideas:** `ItemRect` may have been a different element type, or the arrays may differ between builds;
@@ -201,14 +200,6 @@ Tried the bits as int/unsigned char/char locals and reading mAttr.mPivot each ti
 Returns (640 - mvCurSize.x) / 2 - mvPosTitle.x unless mbCenterText, else 0. Retail branches over the
 computation to a shared `return 0`; the closest so far keeps the result in a local initialised to 0. A plain
 if/return was 52%.
-
-## intersect/riderspheretree: __16cRiderSphereTree (0%)
-
-Sets boundBone to -1 and sphMask to 0xFFFFFFFF. Retail starts with `li v0, 0x13; li v1, -1` (the counter of
-the sphList[20] constructor loop, whose elements have an empty constructor from t4Vector) and then drops the
-loop; this build keeps the whole empty loop (`bnel` back to nops), so it is 72 bytes against 40. Tried: an
-empty `tSphereList()` constructor (as now), and a placement `new (sphList) tSphereListInit[20]` of a derived
-type with an empty constructor (the DevvyDont structure, same result here). Same behaviour.
 
 ## replay/replay: cancelMarkInstantReplay__7cReplay (97.83%)
 

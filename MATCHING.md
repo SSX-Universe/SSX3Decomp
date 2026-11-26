@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,947 | 12.90% |
-| Partial | 57 | 0.38% |
+| Matching | 1,948 | 12.91% |
+| Partial | 56 | 0.37% |
 | Not started | 13,088 | 86.72% |
 | **Total** | **15,092** | |
 
-Code matched: 125,312 of 3,321,884 bytes (3.77%).
+Code matched: 125,352 of 3,321,884 bytes (3.77%).
 
 ## Per-file summary
 
@@ -130,7 +130,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/memman` | 4 | 0 | 2 | 6 |
 | `fe/felocale` | 4 | 0 | 4 | 8 |
 | `fe/festatetitle` | 4 | 0 | 3 | 7 |
-| `intersect/riderspheretree` | 3 | 1 | 5 | 9 |
+| `intersect/riderspheretree` | 4 | 0 | 5 | 9 |
 | `main/gamemode` | 4 | 0 | 6 | 10 |
 | `object/keyframeanim` | 4 | 0 | 1 | 5 |
 | `replay/replaycache` | 4 | 0 | 7 | 11 |
@@ -6409,14 +6409,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/riderspheretree`
 
-3 matching, 1 partial, 5 not started (9 total)
+4 matching, 0 partial, 5 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRiderSphereTree::Init(float)` | Matching | 100.00% | 48 |
 | `cRiderSphereTree::Init(tPose const *, int, int const *, float const *, int, float)` | Matching | 95.83% | 96 |
 | `cRiderSphereTree::ApplyOffset(t4Vector const &)` | Matching | 95.00% | 80 |
-| `cRiderSphereTree::cRiderSphereTree(void)` | Partial | 0.00% | 40 |
+| `cRiderSphereTree::cRiderSphereTree(void)` | Matching | 90.00% | 40 |
 
 ### `intersect/tree`
 
@@ -8258,13 +8258,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cExpandMenuItem::addItem(cMenuItem *, int)` | Matching | 87.50% | 32 |
 | `cExpandMenuItem::remItem(int)` | Matching | 87.50% | 32 |
 | `cARGBMenuItem::input` | Matching | 87.50% | 32 |
+| `cExpandMenuItem::cExpandMenuItem(void)` | Partial | 81.17% | 120 |
+| `cExpandMenuItem::cExpandMenuItem(int, cMenuItem *)` | Partial | 80.43% | 120 |
 | `cEnumMenuItem::render(tRect const &)` | Partial | 78.47% | 144 |
 | `cMenuItem::isActive` | Matching | 75.00% | 16 |
 | `cMenuItem::isLocked` | Matching | 75.00% | 16 |
 | `cMenu::remAllItems` | Matching | 75.00% | 16 |
 | `cCallbackMenuItem::init(char const *, void (*)(void))` | Matching | 75.00% | 16 |
-| `cExpandMenuItem::cExpandMenuItem(void)` | Partial | 69.17% | 120 |
-| `cExpandMenuItem::cExpandMenuItem(int, cMenuItem *)` | Partial | 50.43% | 120 |
 
 ### `util/objectinterface`
 
