@@ -7,6 +7,12 @@
 INCLUDE_ASM("ui/uithing", __8cUIThingP9cUIScreenP8cUIThing);
 
 INCLUDE_ASM("ui/uithing", _$_8cUIThing);
+#ifdef SKIP_ASM
+cUIThing::~cUIThing()
+{
+    delete mpAnim;
+}
+#endif
 
 INCLUDE_ASM("ui/uithing", playAnimation__8cUIThingP12cUIAnimationUcUsb);
 #ifdef SKIP_ASM

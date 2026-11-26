@@ -36,7 +36,8 @@ public:
     void removeFromList();
     bool isSentinel();
 
-    virtual ~cListNode();
+    void destroyListNode();
+    virtual ~cListNode() { destroyListNode(); }
     virtual void* traverseFlat(cListOperator* op);
     virtual void* traverseRecurse(cListOperator* op);
 
