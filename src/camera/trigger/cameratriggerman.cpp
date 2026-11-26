@@ -117,6 +117,18 @@ int cCameraTriggerMan::loadTriggers(const char* fileName)
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", streamIn__17cCameraTriggerManPc);
+#ifdef SKIP_ASM
+// Replaces the triggers with a streamed-in file's; the new ones aren't in the spatial tree yet.
+void cCameraTriggerMan::streamIn(char* fileBuffer)
+{
+    cleanupOnExit();
+    TriggerList.loadFromBuffer(fileBuffer);
+    for (int i = 0; i < TriggerList.NumTriggers; i++) {
+        TriggerList.Triggers[i]->SpaceNode.Trigger = 0;
+    }
+    setInGameTriggers();
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CEA8);
 
