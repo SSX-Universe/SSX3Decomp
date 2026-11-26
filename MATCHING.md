@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,315 | 15.34% |
+| Matching | 2,316 | 15.35% |
 | Partial | 46 | 0.30% |
-| Not started | 12,731 | 84.36% |
+| Not started | 12,730 | 84.35% |
 | **Total** | **15,092** | |
 
-Code matched: 160,024 of 3,321,884 bytes (4.82%).
+Code matched: 160,136 of 3,321,884 bytes (4.82%).
 
 ## Per-file summary
 
@@ -58,11 +58,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/pathsys` | 16 | 0 | 15 | 31 |
 | `render/particle` | 16 | 0 | 30 | 46 |
 | `replay/frame` | 15 | 1 | 15 | 31 |
+| `ui/uiscreen` | 16 | 0 | 22 | 38 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
 | `wscript/wscriptprocess` | 16 | 0 | 9 | 25 |
 | `main/sectionman` | 15 | 0 | 16 | 31 |
 | `object/instancenode` | 15 | 0 | 22 | 37 |
-| `ui/uiscreen` | 15 | 0 | 23 | 38 |
 | `camera/trigger/cameratriggerman` | 14 | 0 | 16 | 30 |
 | `sound/icepick/worldtriggermanager` | 14 | 0 | 24 | 38 |
 | `camera/script/scriptcontroller` | 13 | 0 | 85 | 98 |
@@ -8252,7 +8252,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uiscreen`
 
-15 matching, 0 partial, 23 not started (38 total)
+16 matching, 0 partial, 22 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8264,6 +8264,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIScreen::parseScreenEnd(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 100.00% | 56 |
 | `cUIScreen::playFrame(unsigned short, cUIThread::tType)` | Matching | 99.62% | 264 |
 | `cUIScreen::update` | Matching | 98.28% | 232 |
+| `cUIScreen::parseKeyframeSpawn(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 96.43% | 112 |
 | `cUIScreen::getObjectByHashName(unsigned int)` | Matching | 95.83% | 96 |
 | `cUIScreen::parseKeyframeJump(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 95.45% | 88 |
 | `cUIScreen::getFrameByIndex(unsigned short)` | Matching | 95.00% | 80 |

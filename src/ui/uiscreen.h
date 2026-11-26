@@ -42,6 +42,11 @@ struct tUIKCPKeyframeJump : public tUIKCPBase {
     /* 0x4 */ unsigned int mFrameHashName;
 };
 
+// Not in the PSP debug info; the field is named after tUIKCPKeyframeJump's.
+struct tUIKCPKeyframeSpawn : public tUIKCPBase {
+    /* 0x4 */ unsigned int mFrameHashName;
+};
+
 class cUIScreen : public cListNode {
 public:
     unsigned short getFrameByLabel(unsigned int hashname);
@@ -53,6 +58,7 @@ public:
     bool onInput(const cUIInput* input);
     cUIThing* getObjectByHashName(unsigned int hashname);
     cUIThread* playFrame(unsigned short frame, cUIThread::tType type);
+    void parseKeyframeSpawn(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     void jumpToFrame(unsigned short frame);
     void parseKeyframeJump(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     void parseKeyframePause(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
