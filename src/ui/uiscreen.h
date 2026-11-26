@@ -47,6 +47,13 @@ struct tUIKCPEventTrigger : public tUIKCPBase {
     /* 0x4 */ unsigned int mEvent;
 };
 
+// Plays an animation on an object. Field names after the sibling packets (not in the PSP debug info).
+struct tUIKCPObjectAnim : public tUIKCPBase {
+    /* 0x4 */ unsigned int mAnimHashID;
+    /* 0x8 */ unsigned int mObjectHashID;
+    /* 0xC */ unsigned int mPlayback;
+};
+
 // Moves an object; the channel data follows. Size 0xC.
 struct tUIKCPObjectSetPos : public tUIKCPBase {
     /* 0x4 */ unsigned int mObjectHashID;
@@ -64,6 +71,7 @@ public:
     tUIFrameHeader* getFrameByIndex(unsigned short frameNumber);
     cUIEngine* getEngine() { return mpState->getEngine(); }
     cUIState* getParentState() { return mpState; }
+    void parseObjectAnim(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     void parseEventTrigger(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     cUIThread* getPrimaryThread();
     void playFrameByThread(cUIThread* thread);

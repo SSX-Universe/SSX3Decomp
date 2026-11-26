@@ -124,6 +124,7 @@ public:
     cUILocaleInterface* getLocaleInterface() { return mpLocaleInterface; }
     cUIScreen* addScreenByHashName(cUIState* state, unsigned int hashName, cUIScreen* screen);
     cUICustomInterface* getCustomInterface() { return mpCustomInterface; }
+    cUIAnimationBank* getAnimBank() { return &mAnimBank; }
 
     /* 0x00 */ cUICustomInterface* mpCustomInterface;
     /* 0x04 */ char* mpData;
