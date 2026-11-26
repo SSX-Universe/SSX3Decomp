@@ -45,6 +45,7 @@ public:
     bool onLoseTransition();
     void exit();
     void exitSave();
+    void cancel();
     int checkNextAvailableDevice(cMCOverlayManager* manager, int device, bool previous);
     void SetLoadPressed(bool pressed);
     static void exitDelete();
@@ -56,12 +57,17 @@ public:
     /* 0x0DC */ char Unknown0DC[0xC8];
     /* 0x1A4 */ cKeyboardPopup* mpKeyboard; // PSP 0x118
     /* 0x1A8 */ bool mIsProcessing;
-    /* 0x1AC */ char Unknown1AC[0x14];
+    /* 0x1AC */ char Unknown1AC[0x4];
+    /* 0x1B0 */ bool mIsLoadWait;
+    /* 0x1B4 */ char Unknown1B4[0xC];
     /* 0x1C0 */ int mState;
     /* 0x1C4 */ char Unknown1C4[0x18];
     /* 0x1DC */ bool mIsSavePressed;
     /* 0x1E0 */ bool mIsDeletePressed;
-    /* 0x1E4 */ char Unknown1E4[0x10];
+    /* 0x1E4 */ bool mIsCancelPressed;
+    /* 0x1E8 */ bool mIsFormatPressed;
+    /* 0x1EC */ bool mIsRetryPressed;
+    /* 0x1F0 */ bool mIsOverwriteOK;
     /* 0x1F4 */ bool mIsLoadPressed;
     /* 0x1F8 */ char Unknown1F8[0x1C];
     /* 0x214 */ int mScreenStatus;
