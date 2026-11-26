@@ -15,6 +15,7 @@ class cBankInstance {
 public:
     int IsBankLoaded(char* pFilename); // bool in the PSP build; PS2 returns the status word
     void UnAttach();
+    void DeallocMem();
     void Attach(char* pMainMemData, int iMainMemSize);
     void* OnAsyncMainMemAlloc(int size, int memflags);
     void AllocMem(int mainMemSize, int soundMemSize, int memflags);
@@ -44,6 +45,7 @@ public:
     void BANK_AllocMem(int Bank, int mainMemSize, int soundMemSize, int memflags);
     void BANK_UnAttach(int Bank);
     void BANK_UnLoad(int Bank);
+    void BANK_DeallocMem(int Bank);
 
     /* 0xAC8 */ int mMaxBanks;
     /* 0xACC */ cBankInstance* mBank;
