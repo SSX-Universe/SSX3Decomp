@@ -24,6 +24,7 @@ struct tModifierBlock {
     void setBoundBox(const tBoundBox& boundbox);
     void setRadius(float radius);
     float getRadius() const;
+    const tBoundBox* getBoundBox() const;
     void remTransformModifier();
     bool findRail(tResourceID splineId);
     void remUVScrollModifier();

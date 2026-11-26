@@ -193,6 +193,15 @@ INCLUDE_ASM("object/movenode", updateOverlapSystem__9cMoveNode);
 INCLUDE_ASM("object/movenode", hasBoundBox__9cMoveNode);
 
 INCLUDE_ASM("object/movenode", getBoundBox__C9cMoveNode);
+#ifdef SKIP_ASM
+const tBoundBox* cMoveNode::getBoundBox() const
+{
+    if (ModifierBlock != 0) {
+        return ModifierBlock->getBoundBox();
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", hasIntersect__C9cMoveNode);
 
