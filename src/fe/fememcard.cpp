@@ -132,6 +132,15 @@ void cFEMemCard::exit()
 #endif
 
 INCLUDE_ASM("fe/fememcard", startLoad__10cFEMemCard);
+#ifdef SKIP_ASM
+void cFEMemCard::startLoad()
+{
+    SetLoadPressed(true);
+    mIsProcessing = true;
+    mState = 5;
+    displayStatusPopup();
+}
+#endif
 
 INCLUDE_RODATA("fe/fememcard", D_004677A8);
 
