@@ -92,4 +92,18 @@ void cUIGroup::render2D(float x, float y)
 #endif
 
 INCLUDE_ASM("ui/uigroup", update__8cUIGroupUs);
+#ifdef SKIP_ASM
+// Updates the children, then the group itself.
+void cUIGroup::update(unsigned short frame)
+{
+    cUIThing* child = static_cast<cUIThing*>(mList.first());
+    if (child != 0) {
+        while (!child->isSentinel()) {
+            child->update(frame);
+            child = static_cast<cUIThing*>(child->next());
+        }
+    }
+    cUIThing::update(frame);
+}
+#endif
 
