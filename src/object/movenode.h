@@ -53,6 +53,7 @@ public:
 
     virtual void signal(int signal, float value);
     virtual void update();
+    virtual bool hasBoundBox();
     virtual const tBoundBox* getBoundBox() const;
     virtual void updateAnimState();
     virtual void setupOverlapSystem();
