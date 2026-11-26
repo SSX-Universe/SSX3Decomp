@@ -72,6 +72,7 @@ public:
     void setTarget(cRiderCameraTarget* target);
     void switchCamera_Restart();
     void switchCamera_SoftReset();
+    void switchCamera_EndReplay();
     bool shouldDoExtraGroundTest();
     void createChaseAlgorithmCut(eCamAlgoType type, cCTAction* action);
     void createChaseAlgorithmBlend(eCamAlgoType type, cCTAction* action, float blendTime);

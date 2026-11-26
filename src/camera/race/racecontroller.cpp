@@ -51,6 +51,16 @@ INCLUDE_ASM("camera/race/racecontroller", addAlgorithm__22cChaseCameraController
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_UserChange__22cChaseCameraController12eCamAlgoType);
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_EndReplay__22cChaseCameraController);
+#ifdef SKIP_ASM
+// Leaves the replay: back to the spoke camera if the slow flag is set, else the player's own choice.
+void cChaseCameraController::switchCamera_EndReplay()
+{
+    CamSwitchRecord.IsInReplay = 0;
+    CamSwitchRecord.IsInVolume = 0;
+    eCamAlgoType type = CamSwitchRecord.IsSlow ? CAMERA_ALGORITHM_CHASE_SPOKE : CamSwitchRecord.PlayerChoiceType;
+    createChaseAlgorithmCut(type, CamSwitchRecord.TriggerAction);
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_ReplayToggle__22cChaseCameraController12eCamAlgoType);
 
