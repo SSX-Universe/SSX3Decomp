@@ -1542,6 +1542,12 @@ INCLUDE_ASM("main/memcard", func_00241000);
 INCLUDE_ASM("main/memcard", func_00241050);
 
 INCLUDE_ASM("main/memcard", cleanUp__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::cleanUp()
+{
+    mpMemCard->CleanUp();
+}
+#endif
 
 INCLUDE_ASM("main/memcard", func_002410D0);
 
