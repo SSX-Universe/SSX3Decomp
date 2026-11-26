@@ -49,6 +49,20 @@ void cGameComm::localDisconnected(bool force)
 INCLUDE_ASM("network/gamecomm", setCommError__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", updateTimeout__9cGameComm);
+#ifdef SKIP_ASM
+// Counts the overlay and pause timeouts down. The overlay one waits while both players are in the pause menu.
+void cGameComm::updateTimeout()
+{
+    if (!mDisplayError && !mAlone && !(mError && mRaceInProgress)) {
+        if (mOverlayTimeout > 0 && !(mPauseMenu[0] && mPauseMenu[1])) {
+            mOverlayTimeout--;
+        }
+        if (mPauseTimeout > 0) {
+            mPauseTimeout--;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", checkErrors__9cGameComm);
 
