@@ -89,6 +89,31 @@ def check(task, quiet=False):
     return matched, percent, out
 
 
+def resolve_symbols_conflict(ident):
+    """During submit's rebase: when config/symbol_addrs.txt is the only conflicted file, merge it the way
+    review_queue.py accept-batch does (union, sorted, main's name wins unless it's a placeholder) and
+    continue the rebase. True if the rebase then completed."""
+    conflicted = git("diff", "--name-only", "--diff-filter=U", check=False).split()
+    if conflicted != ["config/symbol_addrs.txt"]:
+        return False
+    import review_queue
+    try:
+        # in a rebase, stage 2 is the upstream (main) side and stage 3 the commit being replayed
+        text, renames = review_queue.resolve_symbols(git("show", ":2:config/symbol_addrs.txt"),
+                                                     git("show", ":3:config/symbol_addrs.txt"))
+    except ValueError as e:
+        print(f"symbol_addrs.txt conflict not resolvable: {e}")
+        return False
+    open(os.path.join(ROOT, "config", "symbol_addrs.txt"), "w", encoding="utf-8").write(text)
+    if renames:
+        review_queue.rename_include_asm(renames)
+        print("rebase: names in symbol_addrs.txt: " + ", ".join(f"{a} -> {b}" for a, b in renames.items()))
+    git("add", "-A", "config", "src")
+    r = subprocess.run(["git", *ident, "-c", "core.editor=true", "rebase", "--continue"], cwd=ROOT,
+                       capture_output=True, text=True, env={**os.environ, "GIT_EDITOR": "true"})
+    return r.returncode == 0
+
+
 # ------------------------------------------------------------------ commands
 
 def cmd_setup(args):
@@ -193,6 +218,9 @@ def cmd_submit(args):
     if git("rev-parse", "--verify", "-q", "main", check=False):
         before = git("rev-parse", "HEAD~1")
         r = subprocess.run(["git", *ident, "rebase", "-q", "main"], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode != 0 and resolve_symbols_conflict(ident):
+            r = subprocess.CompletedProcess(r.args, 0, "", "")
+            print("rebase: resolved a config/symbol_addrs.txt conflict (both sides' entries kept, re-sorted)")
         if r.returncode != 0:
             subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, capture_output=True)
             # Leave the work as one commit on this worktree's own branch: rebasing that is per-worktree, unlike

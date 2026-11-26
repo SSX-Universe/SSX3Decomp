@@ -278,7 +278,7 @@ def merge_submission(sub):
         (ROOT_PATH / SYMS_PATH).write_text(text, encoding="utf-8")
         if renames:
             rename_include_asm(renames)
-            print(f"#{sub['id']}: kept main's names for " + ", ".join(f"{a} -> {b}" for a, b in renames.items()))
+            print(f"#{sub['id']}: names settled (old -> kept): " + ", ".join(f"{a} -> {b}" for a, b in renames.items()))
         sh("git add -A src config", check=False)
         sh(f"{ident} commit -q --no-verify -m '{msg} (symbol_addrs.txt merged and re-sorted)'")
         print(f"#{sub['id']}: resolved the symbol_addrs.txt conflict")
