@@ -18,6 +18,7 @@ class cMissionRider;
 // From the PSP debug build's DWARF.
 enum tAIState {
     AIS_Null = 0,
+    AIS_PreRace = 3,
 };
 
 // How riders are ranked during a race (PSP values).
@@ -37,6 +38,10 @@ public:
     bool isAILoadedAndReady();
     bool isReadyToPurgeComputerRiders();
     virtual ~cAI();
+    virtual void init();
+    virtual void update();
+    virtual void render();
+    virtual void restart(tAIState mode);
     void shutdown();
     bool isRaceFinished();
     unsigned int syncCheckSum();
@@ -46,7 +51,6 @@ public:
     cFocusMan* getFocusMan() { return FocusMan; }
     void initAIActors(int numberOfActors);
     void initComputerActors();
-    void restart(tAIState mode);
     void setAIState(tAIState state);
     void forceAIState(tAIState state);
     void commonInit(bool shouldInitHuman);

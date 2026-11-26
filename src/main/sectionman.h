@@ -55,6 +55,8 @@ enum eSectionManMode {
 class cSectionMan {
 public:
     void preLoadMode();
+    void changeMode();
+    void setSky(eBELocationID location);
     static tLocationMap mLocationMap[23];
     static tSectionMap mSectionMap[];
 
@@ -88,5 +90,7 @@ public:
     /* 0x1B4 */ eSectionModeState mModeState; // PSP 0x2F4
     /* 0x1B8 */ eSectionManMode mMode; // PSP 0x2F8
     /* 0x1BC */ eBELocationID mBELocationID;
+    /* 0x1C0 */ char Unknown1C0[0xC]; // mbLocationIsActivated, mStreamRate, mWaitTransport
+    /* 0x1CC */ bool mModeReset; // PSP 0x309
 };
 #endif /* MAIN_SECTIONMAN_H */
