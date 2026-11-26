@@ -55,6 +55,7 @@ public:
     void frameSync();
     void setReplayState(tReplayState state);
     void stopReplay();
+    void endReplay();
     void stopAutoReplay();
     void cancelMarkInstantReplay();
     void startInstantReplay();
