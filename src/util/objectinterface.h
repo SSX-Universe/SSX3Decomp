@@ -20,6 +20,7 @@ public:
     static cBXNash* getNash();
     static void makeDead(tInstanceRecord* instance, const tMakeDeadData* data);
     static int getAITick();
+    static void addToFocusBox(tInstanceRecord* instance);
     static float getUpdateTime();
     static cInstanceMan* getInstanceMan();
     static cFlagManager* getFlagManager();

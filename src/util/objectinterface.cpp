@@ -14,6 +14,12 @@ cBXNash* cObjectInterface::getNash()
 #endif
 
 INCLUDE_ASM("util/objectinterface", addToFocusBox__16cObjectInterfaceP15tInstanceRecord);
+#ifdef SKIP_ASM
+void cObjectInterface::addToFocusBox(tInstanceRecord* instance)
+{
+    SSXApp->getGame()->getAI()->getFocusMan()->addfocusinstance(instance);
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", getCameraPosition__16cObjectInterfacei);
 #ifdef SKIP_ASM

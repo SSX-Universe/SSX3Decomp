@@ -27,6 +27,7 @@ public:
     int getNumPlayers() { return NumberOfPlayersAllocated; }
     int getAITick() { return AITick; }
     cRider* getRider(int index) { return Riders[index]; }
+    cFocusMan* getFocusMan() { return FocusMan; }
     void initAIActors(int numberOfActors);
     void initComputerActors();
     void restart(tAIState mode);

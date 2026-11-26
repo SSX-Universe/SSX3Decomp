@@ -25,6 +25,7 @@ public:
     void reset();
     void addbox(cFocusBox* box);
     void purgesection(unsigned int section);
+    void addfocusinstance(tInstanceRecord* instance);
     void forceupdate() { LastUpdateTick = -1; }
 
     /* 0x000 */ int NumBoxes;

@@ -2,6 +2,7 @@ _main = 0x00100008; //type:func
 __10cDangerManP3cAI = 0x00101310; //type:func
 Update__10cDangerMan = 0x001013A8; //type:func
 Reset__10cDangerMan = 0x00101688; //type:func
+addfocusinstance__9cFocusManP15tInstanceRecord = 0x001032C0; //type:func
 purgesection__9cFocusManUi = 0x00103308; //type:func
 reset__9cFocusMan = 0x00103358; //type:func
 addbox__9cFocusManP9cFocusBox = 0x001033B0; //type:func
