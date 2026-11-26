@@ -27,10 +27,4 @@ public:
     /* 0x1C */ cCameraAlgorithm* mpCameraAlgorithm;
 };
 
-// The script object that runs the camera scripts.
-class cScriptObjCameraManager : public cScriptObject {
-public:
-    cScriptObjCameraManager();
-};
-
 #endif /* SCRIPTER_SCRIPTOBJCAM_H */
