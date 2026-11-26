@@ -20,10 +20,12 @@ enum eMapSelectableEvent {
 // The overlay world map screen. Size 0x124 in the PSP build; only the members and methods used by
 // decompiled code are declared. PS2 bools are 4 bytes.
 class cUIInput;
+class cUIMenu;
 
 class cUITemplate_MAP {
 public:
     bool onInputBegin(cUIInput* input);
+    int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
     bool onGainTransition(bool gained);
     void setupMenus();
     void setupMenuFocus(eMapState state);
