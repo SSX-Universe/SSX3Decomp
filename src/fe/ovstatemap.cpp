@@ -4,6 +4,7 @@
 #include "fe/feasyncfile.h"
 #include "main/ssxapp.h"
 #include "ui/uitext.h"
+#include "ui/uiinput.h"
 #include "ui/uiicon.h"
 
 INCLUDE_ASM("fe/ovstatemap", func_00200388);
@@ -198,6 +199,14 @@ INCLUDE_ASM("fe/ovstatemap", setupMapPic__12cOVState_MAP);
 INCLUDE_ASM("fe/ovstatemap", setupPopup__12cOVState_MAP);
 
 INCLUDE_ASM("fe/ovstatemap", onInputAlways__12cOVState_MAPP8cUIInput);
+#ifdef SKIP_ASM
+void cOVState_MAP::onInputAlways(cUIInput* input)
+{
+    if (input->isUp() || input->isDown()) {
+        showIndicators();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onUpdate__12cOVState_MAP);
 
