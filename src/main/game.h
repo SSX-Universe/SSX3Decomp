@@ -23,6 +23,8 @@ class cGameViewMan {
 public:
     bool isStreamReady();
     unsigned int getNumView() const { return m_uiNumView; }
+    void snapAll();
+    void updateStreamFocus();
     cCamera* getCurrentView() const { return PlayerCamera[m_uiCurrentView]; }
     unsigned int getCurrentViewNum() const { return m_uiCurrentView; }
 

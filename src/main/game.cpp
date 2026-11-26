@@ -1,4 +1,5 @@
 #include "common.h"
+#include "camera/cameracontroller.h"
 #include "scripter/ssxscriptengine.h"
 #include "main/game.h"
 #include "main/gamestate.h"
@@ -11,10 +12,26 @@ INCLUDE_ASM("main/game", updateViewState__12cGameViewMan);
 INCLUDE_ASM("main/game", _$_12cGameViewMan);
 
 INCLUDE_ASM("main/game", snapAll__12cGameViewMan);
+#ifdef SKIP_ASM
+void cGameViewMan::snapAll()
+{
+    for (unsigned int i = 0; i < m_uiNumView; i++) {
+        PlayerCamera[i]->Controller->snapCurrent();
+    }
+}
+#endif
 
 INCLUDE_ASM("main/game", updateAll__12cGameViewMan);
 
 INCLUDE_ASM("main/game", updateStreamFocus__12cGameViewMan);
+#ifdef SKIP_ASM
+void cGameViewMan::updateStreamFocus()
+{
+    for (unsigned int i = 0; i < m_uiNumView; i++) {
+        PlayerCamera[i]->updateStreamFocus();
+    }
+}
+#endif
 
 INCLUDE_ASM("main/game", isStreamReady__12cGameViewMan);
 #ifdef SKIP_ASM

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,291 | 15.18% |
+| Matching | 2,293 | 15.19% |
 | Partial | 47 | 0.31% |
-| Not started | 12,754 | 84.51% |
+| Not started | 12,752 | 84.50% |
 | **Total** | **15,092** | |
 
-Code matched: 156,760 of 3,321,884 bytes (4.72%).
+Code matched: 156,984 of 3,321,884 bytes (4.73%).
 
 ## Per-file summary
 
@@ -77,6 +77,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/world` | 11 | 0 | 8 | 19 |
 | `ai/rideranim` | 10 | 0 | 24 | 34 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
+| `main/game` | 10 | 0 | 27 | 37 |
 | `main/gamestate` | 10 | 0 | 10 | 20 |
 | `network/gamecomm` | 10 | 0 | 27 | 37 |
 | `object/splinemodifier` | 10 | 0 | 19 | 29 |
@@ -91,7 +92,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uithing` | 8 | 1 | 9 | 18 |
 | `be/beintreward` | 8 | 0 | 24 | 32 |
 | `camera/race/racecontroller` | 8 | 0 | 9 | 17 |
-| `main/game` | 8 | 0 | 29 | 37 |
 | `replay/replaysaveload` | 8 | 0 | 7 | 15 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobjcammgr` | 8 | 0 | 9 | 17 |
@@ -6599,10 +6599,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/game`
 
-8 matching, 0 partial, 29 not started (37 total)
+10 matching, 0 partial, 27 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cGameViewMan::snapAll` | Matching | 100.00% | 120 |
 | `cGame::getTransitionMan(int)` | Matching | 100.00% | 16 |
 | `cGame::getSplashManager(int)` | Matching | 100.00% | 16 |
 | `func_00230E90()` | Matching | 100.00% | 8 |
@@ -6610,6 +6611,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::setPreloadState(int)` | Matching | 100.00% | 8 |
 | `cGame::isPreloadedStateReady` | Matching | 100.00% | 72 |
 | `cGame::canUserActivatePauseMenu` | Matching | 99.95% | 152 |
+| `cGameViewMan::updateStreamFocus` | Matching | 96.15% | 104 |
 | `cGameViewMan::isStreamReady` | Matching | 94.44% | 72 |
 
 ### `main/gamemode`

@@ -50,6 +50,7 @@ public:
     void updateCamMat();
     void switchChaseControllerTargetRider(cRider* rider);
     void snapResultAlgorithm();
+    void updateStreamFocus();
     bool isStreamReady() { return bStreamIsReady; }
 
     /* 0x00 */ char Unknown00[0x20];
