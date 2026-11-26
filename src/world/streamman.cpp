@@ -7,6 +7,17 @@
 INCLUDE_ASM("world/streamman", __10cStreamMan);
 
 INCLUDE_ASM("world/streamman", _$_10cStreamMan);
+#ifdef SKIP_ASM
+cStreamMan::~cStreamMan()
+{
+    // A half-read chunk of the shared section (0xFF) is freed here.
+    if (m_pBxChunkMemHandle && m_uiBxChunkSizeLeft && m_BxChunkResourceID.m_Section == 0xFF) {
+        delete[] m_pBxChunkMemHandle;
+    }
+    reset();
+    purge();
+}
+#endif
 
 INCLUDE_ASM("world/streamman", init__10cStreamManPCcP11cWorldCache);
 #ifdef SKIP_ASM

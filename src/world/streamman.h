@@ -2,6 +2,7 @@
 #define WORLD_STREAMMAN_H
 
 #include "common.h"
+#include "wscript/wscriptman.h"
 
 class cWorldCache;
 
@@ -41,7 +42,7 @@ public:
     /* 0xB0 */ int m_iDecompressSizeLeft;
     /* 0xB4 */ char* m_pDecompressDataLeft;
     /* 0xB8 */ int m_BxChunkDataType;
-    /* 0xBC */ int m_BxChunkResourceID;
+    /* 0xBC */ tResourceID m_BxChunkResourceID;
     /* 0xC0 */ unsigned int m_uiBxChunkSizeLeft;
     /* 0xC4 */ bool m_bBxNullChunk;
     /* 0xC8 */ bool m_bBxChunkWriteEnable;
