@@ -2855,6 +2855,7 @@ getThis__21cBENewPlayerInterface = 0x00145970; //type:func
 getThis__18cBEOptionInterface = 0x0014F250; //type:func
 cBESaveInterface_getThis = 0x00152638; //type:func
 cBEBAGTInterface_getThis = 0x0014F900; //type:func
+copyProfileCharBlocks__Fi = 0x0014FC40; //type:func
 getThis__19cBENetworkInterface = 0x0014E0E0; //type:func
 cBEScoreInterface_getThis = 0x00154948; //type:func
 getThis__19cBEMissionInterface = 0x001532A0; //type:func

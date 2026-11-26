@@ -1,5 +1,6 @@
 #include "common.h"
 #include "be/be.h"
+#include "be/belibrary.h"
 
 INCLUDE_ASM("be/be", getBE__3cBE);
 
@@ -16,6 +17,16 @@ cBEInterface* cBE::getInterface(eBE_Interface kind)
 INCLUDE_ASM("be/be", purgeBE__3cBE);
 
 INCLUDE_ASM("be/be", newProfile__3cBEc);
+#ifdef SKIP_ASM
+// Resets a player profile: in the library, then the back end's copy of each character's block.
+void cBE::newProfile(char profile)
+{
+    if (library != 0) {
+        library->newProfile(profile);
+    }
+    copyProfileCharBlocks(profile);
+}
+#endif
 
 INCLUDE_ASM("be/be", cBE_setState);
 

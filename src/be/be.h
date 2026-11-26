@@ -35,6 +35,10 @@ enum eBE_Interface {
 };
 
 class cBEInterface;
+class cBELibrary;
+
+// Copies a 0x1FE-byte block of each of a profile's ten characters out of the profile library (0x14FC40).
+void copyProfileCharBlocks(int profile);
 
 // One state of the back end's game flow. Only getInterface is declared of its virtual functions.
 class cBEState {
@@ -50,6 +54,9 @@ public:
     static cBE* getBE();
     cBEInterface* getInterface(eBE_Interface kind);
     unsigned int getDataSize();
+    void newProfile(char profile);
+
+    static cBELibrary* library;
 
     static cBEState* aBEState[3];
     static int currentState;

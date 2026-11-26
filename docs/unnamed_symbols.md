@@ -57,3 +57,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 | 34 | `-0x3FEC($gp)` | 0x0049F104 | `input__13cCharMenuItem` | Float constant 0.1: stick dead zone. |
 | 35 | `-0x3FE8($gp)` | 0x0049F108 | `input__13cCharMenuItem` | Float constant 0.1: acceleration step. |
 | 36 | `D_004A3970` | 0x004A3970 | `cCharMenuItem::render`, `cIntMenuItem::render` | `"%d"` format string for `sprintf`. |
+
+- `0x0014FC40` `copyProfileCharBlocks(int)` (made-up name): for each of 10 characters copies 0x1FE bytes from
+  the profile library (source D_004A788E, stride 0xF88 per character) to D_00530EC0[profile][character].
+  Called by `cBE::newProfile`. Real name and block type unknown.
