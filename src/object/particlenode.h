@@ -28,7 +28,10 @@ public:
     void remInst(tResourceID resourceID);
     void addInst(tResourceID resourceID);
 
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ int MaxInst;
+    /* 0x04 */ int NumInst;
+    /* 0x08 */ char Unknown08[0x4]; // tParticleData*
+    /* 0x0C */ tResourceID* InstIds;
     /* 0x10 */ cStaticEmitter* Emitter;
 };
 

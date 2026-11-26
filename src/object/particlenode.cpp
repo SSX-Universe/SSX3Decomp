@@ -90,6 +90,14 @@ void cMultiParticle::update()
 INCLUDE_ASM("object/particlenode", unloadSection__14cMultiParticleUi);
 
 INCLUDE_ASM("object/particlenode", addInst__14cMultiParticleG11tResourceID);
+#ifdef SKIP_ASM
+void cMultiParticle::addInst(tResourceID resourceID)
+{
+    if (NumInst < MaxInst) {
+        InstIds[NumInst++] = resourceID;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", remInst__14cMultiParticleG11tResourceID);
 
