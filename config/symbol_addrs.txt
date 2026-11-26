@@ -4835,6 +4835,7 @@ _vt$16cBEPostRaceState = 0x0045ABB8;
 _vt$16cBEBAGTInterface = 0x0045ACD8; // size:0x30
 gEarningsMedalLevel = 0x0045B048;
 _vt$22cEditorCameraAlgorithm = 0x0045BCA8;
+_vt$8cOVSound = 0x00469318;
 _vt$10cAppModule = 0x0046D970;
 _vt$10cGameState = 0x0047D6E8;
 _vt$11cFadeScreen = 0x0047D980;
