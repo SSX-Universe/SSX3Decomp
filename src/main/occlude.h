@@ -16,6 +16,7 @@ public:
     cOcclusionMan();
 
     void addVisCurtain(tVisCurtainRecord* pRecord);
+    void removeVisCurtain(tVisCurtainRecord* pRecord);
 
     /* 0x000 */ tVisCurtainRecord* m_pPlanes;
     /* 0x004 */ int m_iNumPlanes;
