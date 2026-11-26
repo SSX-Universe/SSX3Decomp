@@ -133,6 +133,15 @@ void cUIScreen::parseScreenFocusGain(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, 
 #endif
 
 INCLUDE_ASM("ui/uiscreen", parseScreenFocusLose__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
+#ifdef SKIP_ASM
+void cUIScreen::parseScreenFocusLose(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+{
+    mRootGroup.setFocus(false);
+    if (mpState) {
+        mpState->setMode(6);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", func_0039CE90__Fv);
 
