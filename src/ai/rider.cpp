@@ -1,4 +1,7 @@
 #include "common.h"
+#include "be/beintstat.h"
+#include "be/beintplayer.h"
+#include "be/be.h"
 #include "realmem.h"
 #include "animation/animmodel.h"
 #include "ai/rideranim.h"
@@ -224,8 +227,29 @@ INCLUDE_ASM("ai/rider", func_0011FF70);
 INCLUDE_ASM("ai/rider", getMass__C6cRider);
 
 INCLUDE_ASM("ai/rider", getGrabAnimSpeedScale__C6cRider);
+#ifdef SKIP_ASM
+// The PSP build reads the scale from a tweak variable; here it is a constant.
+float cRider::getGrabAnimSpeedScale() const
+{
+    cBEStatInterface* stat = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
+    return stat->getTrickAttrib(AIIndex, mForcedAttribLevel) * 0.29988325f + 1.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateTimeWarp__6cRiderf);
+#ifdef SKIP_ASM
+// Moves TimeWarp toward the target by at most 1/1200 per call.
+void cRider::updateTimeWarp(float target)
+{
+    const float step = 0.00083333341f;
+    if (target + step < TimeWarp) {
+        target = TimeWarp - step;
+    } else if (TimeWarp < target - step) {
+        target = TimeWarp + step;
+    }
+    TimeWarp = target;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateBoost__6cRider);
 
@@ -270,6 +294,16 @@ INCLUDE_ASM("ai/rider", updateSplitMiscFX__6cRider);
 INCLUDE_ASM("ai/rider", func_00120EB8);
 
 INCLUDE_ASM("ai/rider", updateSplitPaused__6cRider);
+#ifdef SKIP_ASM
+void cRider::updateSplitPaused()
+{
+    updateOrientationImplicit();
+    if (!mPlayingNIS) {
+        updateAnimation(1.0f);
+        updateSkeleton();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateSplit1__6cRider);
 
@@ -408,6 +442,13 @@ INCLUDE_ASM("ai/rider", estimateFinishScore__6cRider);
 INCLUDE_ASM("ai/rider", getMissionInt__C6cRider13eMissionQuery);
 
 INCLUDE_ASM("ai/rider", getIdentity__C6cRider);
+#ifdef SKIP_ASM
+int cRider::getIdentity() const
+{
+    cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    return player->getRiderCharID(AIIndex);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_00123168);
 

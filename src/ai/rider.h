@@ -72,6 +72,11 @@ public:
 
 class cRider : public cRiderState, public cBeing {
 public:
+    int getIdentity() const;
+    float getGrabAnimSpeedScale() const;
+    void updateSplitPaused();
+    void updateOrientationImplicit();
+    void updateTimeWarp(float target);
     void updateSplit6();
     void updateSplit7();
     void updateSplit9();
@@ -116,7 +121,8 @@ public:
     /* 0x794 */ tLightRecord* ActiveLights[8]; // PSP 0x13A4
     /* 0x7B4 */ char Unknown7B4[0xAC];
     /* 0x860 */ cOverlapList* OverlapList;
-    /* 0x864 */ char Unknown864[0xC];
+    /* 0x864 */ char Unknown864[0x8];
+    /* 0x86C */ int AIIndex; // PSP 0x1414
     /* 0x870 */ int ViewIndex; // PSP 0x1418
     /* 0x874 */ char Unknown874[0xC];
     /* 0x880 */ int LoadingState; // eLoadState in the PSP build (0x1424); 7 = loaded
@@ -131,6 +137,8 @@ public:
     /* 0xB24 */ float mInitialBoostPower;
     /* 0xB28 */ int mAllowedBoostPowerSources;
     /* 0xB2C */ int UbersAllowed; // PSP 0x1644
+    /* 0xB30 */ int mLaunchDelaySecs;
+    /* 0xB34 */ int mForcedAttribLevel;
 };
 
 #endif /* AI_RIDER_H */

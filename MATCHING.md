@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,188 | 14.50% |
+| Matching | 2,192 | 14.52% |
 | Partial | 46 | 0.30% |
-| Not started | 12,858 | 85.20% |
+| Not started | 12,854 | 85.17% |
 | **Total** | **15,092** | |
 
-Code matched: 147,928 of 3,321,884 bytes (4.45%).
+Code matched: 148,216 of 3,321,884 bytes (4.46%).
 
 ## Per-file summary
 
@@ -33,7 +33,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 41 | 3 | 1 | 45 |
-| `ai/rider` | 27 | 1 | 86 | 114 |
+| `ai/rider` | 31 | 1 | 82 | 114 |
 | `be/beintmission` | 25 | 0 | 27 | 52 |
 | `be/beintplayer` | 22 | 2 | 32 | 56 |
 | `main/gamerender` | 24 | 0 | 70 | 94 |
@@ -5201,7 +5201,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-27 matching, 1 partial, 86 not started (114 total)
+31 matching, 1 partial, 82 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5209,6 +5209,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderMetrix::evMissionSuccess(int, int)` | Matching | 100.00% | 88 |
 | `cRider::isLoaded` | Matching | 100.00% | 32 |
 | `cRider::initBoost` | Matching | 100.00% | 56 |
+| `cRider::updateSplitPaused` | Matching | 100.00% | 72 |
 | `cRider::updateSplit6` | Matching | 100.00% | 40 |
 | `cRider::updateSplit7` | Matching | 100.00% | 40 |
 | `cRider::renderShadow` | Matching | 100.00% | 40 |
@@ -5216,8 +5217,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00125AD0()` | Matching | 100.00% | 8 |
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
 | `cRiderMetrix::losePoints` | Matching | 98.61% | 288 |
+| `cRider::getGrabAnimSpeedScale(void) const` | Matching | 95.41% | 88 |
 | `cRider::addFocusBox` | Matching | 94.95% | 88 |
 | `cRider::updateActiveLights` | Matching | 94.95% | 80 |
+| `cRider::getIdentity(void) const` | Matching | 93.75% | 64 |
+| `cRider::updateTimeWarp(float)` | Matching | 93.69% | 64 |
 | `cRider::updateAnimation(float)` | Matching | 92.86% | 56 |
 | `cRider::updateOverlapList` | Matching | 92.86% | 56 |
 | `cRider::getHipPosition(void) const` | Matching | 90.00% | 40 |
