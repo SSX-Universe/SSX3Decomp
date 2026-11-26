@@ -45,6 +45,7 @@ class cManualCameraController : public cCameraController {
 public:
     void addAlgorithm(cCameraAlgorithm* algorithm, bool replace);
     void setCurrentAlgorithmType(eCamAlgoType type);
+    virtual void update();
 
     /* 0x18 */ cManualCameraAlgorithm* ManualAlgo;
     /* 0x1C */ cEditorCameraAlgorithm* EditorAlgo;
