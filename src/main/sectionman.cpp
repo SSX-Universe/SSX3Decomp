@@ -49,6 +49,30 @@ void cSectionMan::loadMode(eSectionManMode mode)
 #endif
 
 INCLUDE_ASM("main/sectionman", activateMode__11cSectionMan15eSectionManMode);
+#ifdef SKIP_ASM
+// Marks the preloaded (or still preloading) mode as the one to switch to.
+void cSectionMan::activateMode(eSectionManMode mode)
+{
+    if (mode == kSMMode_None) {
+        return;
+    }
+    switch (mModeState) {
+    case kSectionM_Idle:
+        mModeState = kSectionM_PreLoadQueueWait;
+        mMode = mode;
+        break;
+    case kSectionM_PreLoadQueue:
+        mModeState = kSectionM_PreLoadQueueWait;
+        break;
+    case kSectionM_PreLoading:
+        mModeState = kSectionM_PreLoadingWait;
+        break;
+    case kSectionM_PreLoadQueueWait:
+    case kSectionM_PreLoadingWait:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", eventbegin__11cSectionMan15eSectionManMode);
 
