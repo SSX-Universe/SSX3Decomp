@@ -41,6 +41,7 @@ public:
     cReplayCache* addCache();
     cReplayFrame* findFrame(int tick);
     void restoreFrame(cReplayFrame* frame);
+    void addReplayFrame(cReplayFrame* frame);
     void restoreFrame(cReplayFramePtr* frame);
     bool isActive() const
     {
