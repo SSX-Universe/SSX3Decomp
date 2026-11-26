@@ -35,6 +35,10 @@ GP_RAW_IMM = re.compile(r"\bgp, -?0x[0-9a-fA-F]+\b")
 GP_SECTION_IMM = re.compile(r"\bgp, (\[\.[a-z0-9]+\](\+0x[0-9a-fA-F]+)?|%gp_rel\([^)]*\))")
 
 
+OWN_SECTION_REF = re.compile(r"%(?:hi|lo)\(\[\.[a-z0-9.]+\]")
+RETAIL_NAMED_DATA = re.compile(r"%(?:hi|lo)\(([A-Za-z_$][\w$]*)(?:[+-]0x[0-9a-fA-F]+)?\)")
+
+
 def _strip_syms(text):
     # $gp-relative operands: retail shows a raw offset, the C++ a section reference or %gp_rel(symbol).
     text = GP_SECTION.sub("gpsym(gp)", text)
@@ -56,10 +60,15 @@ def compare(left, right):
         if i >= len(lr) or i >= len(rr):
             return False
         a, b = lr[i][0], rr[i][0]
-        if a == b or not (DATA_SYM.search(a) or GP_RAW.search(a) or GP_RAW_IMM.search(a)) \
+        # retail names an object the C++ defines itself (or points inside a sized named object, splat's
+        # name+0xNN) while the C++ refers to a section of its own object: a data rename like D_
+        own_data = bool(OWN_SECTION_REF.search(b)) and bool(RETAIL_NAMED_DATA.search(a))
+        if a == b or not (DATA_SYM.search(a) or GP_RAW.search(a) or GP_RAW_IMM.search(a) or own_data) \
                 or _strip_syms(a) != _strip_syms(b):
             return False
-        if DATA_SYM.search(a):
+        if own_data and not DATA_SYM.search(a):
+            data_renames.add((RETAIL_NAMED_DATA.search(a).group(0), OWN_SECTION_REF.search(b).group(0) + "]"))
+        elif DATA_SYM.search(a):
             m = re.search(r"%(?:hi|lo|gp_rel)\(([^)]*)\)", b)
             data_renames.add((DATA_SYM.search(a).group(0), m.group(1) if m else "?"))
         elif GP_RAW.search(a):
