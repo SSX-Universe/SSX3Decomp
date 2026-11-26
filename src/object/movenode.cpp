@@ -228,6 +228,15 @@ void cMoveNode::updateIntersectInfo(tIntersectInfo& info)
 #endif
 
 INCLUDE_ASM("object/movenode", signal__9cMoveNodeif);
+#ifdef SKIP_ASM
+// Passes the signal on to the modifiers (the PSP build also calls cInstanceNode::signal).
+void cMoveNode::signal(int signal, float value)
+{
+    if (ModifierBlock != 0) {
+        ModifierBlock->signal(signal, value);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/movenode", writeToReplayFrame__9cMoveNodeP14cBxReplayFrame);
 

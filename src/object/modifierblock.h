@@ -25,6 +25,7 @@ struct tModifierBlock {
     void applyForce(const tIntersectInfo& info, const t4Vector& force);
     void postUpdate();
     bool isComplete();
+    void signal(int signal, float value);
     void clearComplete();
     void updateIntersectInfo(tIntersectInfo& info);
     void setBoundBox(const tBoundBox& boundbox);
