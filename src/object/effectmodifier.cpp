@@ -43,6 +43,14 @@ INCLUDE_ASM("object/effectmodifier", func_00345AD0);
 INCLUDE_ASM("object/effectmodifier", update__17cParticleModifier);
 
 INCLUDE_ASM("object/effectmodifier", render__17cParticleModifier);
+#ifdef SKIP_ASM
+void cParticleModifier::render()
+{
+    if (!Complete) {
+        Emitter.render();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/effectmodifier", writeToReplayFrame__17cParticleModifierP14cBxReplayFrame);
 

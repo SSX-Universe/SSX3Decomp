@@ -2,6 +2,7 @@
 #define OBJECT_EFFECTMODIFIER_H
 
 #include "common.h"
+#include "render/particle.h"
 
 struct tInstanceRecord;
 class cBxReplayFrame;
@@ -28,6 +29,21 @@ public:
     static int EffectCount;
 
     /* 0xC */ tInstanceRecord* Instance;
+};
+
+struct tParticleData;
+
+// A particle effect attached to an instance. Size 0x1F0 in the PSP build.
+class cParticleModifier : public cEffectModifier {
+public:
+    cParticleModifier(tInstanceRecord* instance);
+    ~cParticleModifier();
+    void render();
+
+    /* 0x010 */ t4Matrix Transform;
+    /* 0x050 */ cStaticEmitter Emitter;
+    /* 0x1E0 */ tParticleData* ParticleData;
+    /* 0x1E4 */ bool Complete;
 };
 
 #endif /* OBJECT_EFFECTMODIFIER_H */
