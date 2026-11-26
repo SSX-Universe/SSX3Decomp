@@ -38,11 +38,14 @@ public:
 // The multi-particle effects in play. Size 0x10.
 class cMultiParticleMan {
 public:
+    cMultiParticleMan();
     void reset();
     void remInst(int index, tResourceID resourceID);
     void addInst(int index, tResourceID resourceID);
 
     /* 0x0 */ cMultiParticle* Particles[4];
+
+    static cMultiParticleMan* TheMultiParticleMan;
 };
 
 #endif /* OBJECT_PARTICLENODE_H */
