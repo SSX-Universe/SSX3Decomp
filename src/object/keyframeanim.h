@@ -14,6 +14,7 @@ public:
     cAnimFrame();
     virtual ~cAnimFrame() {}
     void init();
+    void getAngles(t4Vector& angles) const;
 
     /* 0x00 */ char Unknown00[0x40]; // cAnimFrameState base
     /* 0x40 */ const tAnimRecord* AnimRecord;
