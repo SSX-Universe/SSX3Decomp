@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/replay.h"
 
 INCLUDE_ASM("replay/replaysaveload", writeBuffered__7cReplay);
 
@@ -25,6 +26,14 @@ INCLUDE_ASM("replay/replaysaveload", writePadStart__7cReplay);
 INCLUDE_ASM("replay/replaysaveload", writePad__7cReplay);
 
 INCLUDE_ASM("replay/replaysaveload", writeCheckSumStart__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::writeCheckSumStart()
+{
+    WriteSrc = 0;
+    WriteSrcSize = 0;
+    WriteState++;
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", writeCheckSum__7cReplay);
 

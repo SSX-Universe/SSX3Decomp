@@ -63,6 +63,7 @@ public:
     bool isRecording() const { return State == kGameRecording; }
     bool isPauseAI() const;
     int maxHighlights(bool allPlayers) const;
+    void writeCheckSumStart();
     void eventReset(int index);
 
     /* 0x000 */ tReplayState State;
@@ -95,6 +96,11 @@ public:
     /* 0x61C */ bool AutoReplay;
     /* 0x620 */ bool InstantReplay;
     /* 0x624 */ bool StartInstantReplay; // PSP 0x89A
+    /* 0x628 */ char Unknown628[0x10]; // PauseRecord, PauseRecordTick and the two replay camera indices
+    /* 0x638 */ int WriteState;
+    /* 0x63C */ char Unknown63C[0x8]; // WriteBlock, WriteTmp
+    /* 0x644 */ char* WriteSrc;
+    /* 0x648 */ int WriteSrcSize;
 };
 
 int findPlayerId(int index);
