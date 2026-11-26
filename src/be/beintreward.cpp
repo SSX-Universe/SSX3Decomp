@@ -1,5 +1,6 @@
 #include "common.h"
 #include "be/beintreward.h"
+#include "be/belibrary.h"
 
 INCLUDE_ASM("be/beintreward", countOwnedRewards__C18cBERewardInterfaceiPCc);
 
@@ -31,6 +32,12 @@ INCLUDE_ASM("be/beintreward", getNumOwnedToys__C18cBERewardInterfaceii);
 INCLUDE_ASM("be/beintreward", getNumOwnedVideos__C18cBERewardInterfaceii);
 
 INCLUDE_ASM("be/beintreward", getNumOwnedCheatChars__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+int cBERewardInterface::getNumOwnedCheatChars(int profile, int character) const
+{
+    return countOwnedRewards(20, cBELibrary::profileLib[profile][character].bCheatChars);
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", isMountainConquered__C18cBERewardInterfaceii);
 

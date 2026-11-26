@@ -7,6 +7,8 @@
 class cBERewardInterface {
 public:
     void markRewardOwned(int index, char* pOwnedBits) const;
+    int countOwnedRewards(int count, const char* pOwnedBits) const;
+    int getNumOwnedCheatChars(int profile, int character) const;
 };
 
 #endif /* BE_BEINTREWARD_H */
