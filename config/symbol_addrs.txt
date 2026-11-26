@@ -4065,6 +4065,7 @@ __13cDSockChannel = 0x00256698; //type:func
 listen__13cDSockChannelPcUs = 0x00256860; //type:func
 connect__13cDSockChannelPcUs = 0x002568F8; //type:func
 __9cGameCommii = 0x00256C78; //type:func
+_$_9cGameComm = 0x00256EE0; //type:func
 setState__9cGameComm9tGameComm = 0x00257038; //type:func
 gameStartGate__9cGameComm = 0x00258968; //type:func
 initPath__5cPathPc = 0x0026A180; //type:func

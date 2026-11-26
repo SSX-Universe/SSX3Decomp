@@ -11,10 +11,19 @@ void cGameComm::construct(int playerID, int numPlayers)
 #endif
 
 INCLUDE_ASM("network/gamecomm", destroy__9cGameComm);
+#ifdef SKIP_ASM
+void cGameComm::destroy()
+{
+    if (instance) {
+        delete instance;
+        instance = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", __9cGameCommii);
 
-INCLUDE_ASM("network/gamecomm", func_00256EE0);
+INCLUDE_ASM("network/gamecomm", _$_9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", setState__9cGameComm9tGameComm);
 

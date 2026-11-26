@@ -14,6 +14,8 @@ class cGameComm {
 public:
     cGameComm(int playerID, int numPlayers);
     static void construct(int playerID, int numPlayers);
+    ~cGameComm();
+    static void destroy();
     void setFinishRaceAlone();
     void freePacket(tGameCommPacket* pPacket);
     bool asyncReadComplete() const;
