@@ -11,7 +11,7 @@ struct tAnimRecord;
 // at 0x00490AF0.
 class cAnimFrame {
 public:
-    cAnimFrame();
+    cAnimFrame() { init(); }
     virtual ~cAnimFrame() {}
     void init();
     void getAngles(t4Vector& angles) const;
@@ -25,6 +25,8 @@ public:
 // A keyframed animation that also builds a transform matrix for a mesh.
 class cMeshAnimFrame : public cAnimFrame {
 public:
+    cMeshAnimFrame();
+    void init();
     virtual ~cMeshAnimFrame();
 
     /* 0x90 */ t4Matrix FrameMatrix;
