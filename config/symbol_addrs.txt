@@ -1879,6 +1879,7 @@ RpcAlloc = 0x00256BB0; //type:func
 construct__9cGameCommii = 0x00256BF8; //type:func
 destroy__9cGameComm = 0x00256C50; //type:func
 __9cGameCommii = 0x00256C78; //type:func
+_$_9cGameComm = 0x00256EE0; //type:func
 setState__9cGameComm9tGameComm = 0x00257038; //type:func
 update__9cGameComm = 0x002570D8; //type:func
 localDisconnected__9cGameCommb = 0x00257610; //type:func
