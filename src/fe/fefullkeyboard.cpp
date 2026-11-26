@@ -219,6 +219,15 @@ void cKeyboardPopup::setIncludeKey(eScreenFullKeyboard key, bool include, eKeySt
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", setDisableShiftNumbers__14cKeyboardPopupb);
+#ifdef SKIP_ASM
+// Takes the number row out of the shifted layout, or puts it back.
+void cKeyboardPopup::setDisableShiftNumbers(bool disable)
+{
+    for (int key = eKeyboard_1; key <= eKeyboard_0; key++) {
+        setIncludeKey((eScreenFullKeyboard)key, !disable, eKeyStateType_Alt);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", setIncludeQuickKeyRow__14cKeyboardPopupb);
 
