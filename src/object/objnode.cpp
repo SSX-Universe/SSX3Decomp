@@ -97,6 +97,14 @@ cObjNode* cBucketMan::addfirst(int bucket)
 #endif
 
 INCLUDE_ASM("object/objnode", addnext__10cBucketManP8cObjNodei);
+#ifdef SKIP_ASM
+// The node after node in the bucket's add list, or 0 at the AddTail sentinel.
+cObjNode* cBucketMan::addnext(cObjNode* node, const int bucket)
+{
+    cObjNode* next = node->Next;
+    return next == &Buckets[bucket].AddTail ? 0 : next;
+}
+#endif
 
 INCLUDE_ASM("object/objnode", updateBucket__10cBucketMani);
 
