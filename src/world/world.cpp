@@ -79,6 +79,12 @@ INCLUDE_RODATA("world/world", D_00494D68);
 INCLUDE_RODATA("world/world", D_00494D78);
 
 INCLUDE_ASM("world/world", getNumMissionScripts__C6cWorldUi);
+#ifdef SKIP_ASM
+int cWorld::getNumMissionScripts(unsigned int section) const
+{
+    return m_pWScriptCache->mpCache[section].getNumMissionScripts();
+}
+#endif
 
 INCLUDE_ASM("world/world", getMissionScripts__C6cWorldUi);
 
