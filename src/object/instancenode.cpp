@@ -69,6 +69,12 @@ INCLUDE_ASM("object/instancenode", func_00350BE0);
 INCLUDE_ASM("object/instancenode", update__13cDeadFadeNode);
 
 INCLUDE_ASM("object/instancenode", loseFocus__13cDeadFadeNode);
+#ifdef SKIP_ASM
+void cDeadFadeNode::loseFocus()
+{
+    cObjectInterface::makeDead(Instance, &Data);
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", render__13cDeadFadeNode);
 
