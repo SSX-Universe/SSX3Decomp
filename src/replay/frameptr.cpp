@@ -2,6 +2,7 @@
 #include "bx/memman.h"
 #include "replay/frameptr.h"
 #include "realmem.h"
+#include "huff.h"
 
 INCLUDE_ASM("replay/frameptr", initBlock__15cReplayFramePtri);
 #ifdef SKIP_ASM
@@ -92,6 +93,23 @@ tObjNodeType cReplayFramePtr::peekObjNodeType()
 #endif
 
 INCLUDE_ASM("replay/frameptr", loadBlock__15cReplayFramePtrPPcP13tFramePtrSave);
+#ifdef SKIP_ASM
+// Unpacks a saved block into this one and moves *data past it. The save's first word is only checked by an
+// assert (compiled out).
+bool cReplayFramePtr::loadBlock(char** data, tFramePtrSave* save)
+{
+    int type;
+    MEM_copy(&type, save, sizeof(type));
+    int packedSize;
+    MEM_copy(&packedSize, *data, sizeof(packedSize));
+    *data += sizeof(packedSize);
+    int size = HUFF_decode(*data, 0, Block);
+    *data += packedSize;
+    WriteData = Block + size;
+    readRewind();
+    return true;
+}
+#endif
 
 INCLUDE_ASM("replay/frameptr", func_0026EB48);
 

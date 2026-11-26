@@ -1,0 +1,17 @@
+#ifndef HUFF_H
+#define HUFF_H
+
+// Stand-in for EA's C Huffman decompression library, until its real header is reconstructed.
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// Decompresses source into dest and returns the decompressed size (the game passes 0 in the middle).
+int HUFF_decode(const void* source, int unknown, void* dest);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* HUFF_H */
