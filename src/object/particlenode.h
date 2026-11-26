@@ -14,6 +14,7 @@ class cParticleNode : public cMoveNode {
 public:
     cParticleNode(const int id, tInstanceRecord* instance, tMakeParticleData* data, cInstanceNode* oldNode);
     virtual ~cParticleNode();
+    virtual void update();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
 
