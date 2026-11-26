@@ -90,6 +90,7 @@ public:
     virtual ~cGame();
     cCamera* getCurrentRenderView();
     void sectionLoaded(unsigned int section);
+    void renderBuckets();
     unsigned int getCurrentRenderViewNum() { return ViewMan->getCurrentViewNum(); }
     cCamera* getGameView(unsigned int view) { return ViewMan->PlayerCamera[view]; }
     unsigned int getNumGameView() { return ViewMan->getNumView(); }
