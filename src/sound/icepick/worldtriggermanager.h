@@ -18,6 +18,7 @@ public:
     bool InUse() const { return m_bInUse; }
     void SetInUse(bool inUse) { m_bInUse = inUse; }
     void Stop();
+    void SwapTriggerToString(int type, char* text);
 
     /* 0x00 */ bool m_bInUse;
     /* 0x04 */ char Unknown04[0x6C];
@@ -34,6 +35,7 @@ public:
     void StopAllTriggers();
     void ResetStates();
     bool AdvancedTriggerToString(int type, char* text);
+    void SwapTriggerToString(int type, char* text);
 
     /* 0x000 */ cWorldTriggerInstance* m_aWorldTriggerInstances;
     /* 0x004 */ char Unknown004[0x320]; // mHitObjects[200]
