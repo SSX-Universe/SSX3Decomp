@@ -33,6 +33,18 @@ INCLUDE_ASM("network/gamecomm", setState__9cGameComm9tGameComm);
 INCLUDE_ASM("network/gamecomm", update__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", localDisconnected__9cGameCommb);
+#ifdef SKIP_ASM
+void cGameComm::localDisconnected(bool force)
+{
+    if ((force || (!mError && mState < kGameComm_GameOver)) && LocalEndSec == 0) {
+        LocalEndSec = SSXApp->TimerTick / SSXApp->TimerHz;
+    }
+    mConnected = false;
+    mRaceInProgress = false;
+    mPauseMenu[1] = false;
+    mLocalDisconnected = true;
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", setCommError__9cGameComm);
 
