@@ -123,6 +123,21 @@ void cUIScreen::parseKeyframePause(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cU
 #endif
 
 INCLUDE_ASM("ui/uiscreen", parseKeyframeJump__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
+#ifdef SKIP_ASM
+// A jump keyframe sends the thread to the frame with the packet's label.
+void cUIScreen::parseKeyframeJump(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+{
+    tUIKCPKeyframeJump* jump = static_cast<tUIKCPKeyframeJump*>(pKCP);
+    tUIFrameHeader* frame = reinterpret_cast<tUIFrameHeader*>(mpKeyframeBlock + 1);
+    for (unsigned int i = 0; i < mpKeyframeBlock->mNumFrames; i++) {
+        if (frame->mHashID == jump->mFrameHashName) {
+            pThread->setCurrentFrameNumber(frame->mFrameNumber);
+            return;
+        }
+        frame = reinterpret_cast<tUIFrameHeader*>(reinterpret_cast<char*>(frame) + frame->mByteSize);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", parseKeyframeSpawn__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
