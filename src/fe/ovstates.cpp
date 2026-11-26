@@ -2,6 +2,7 @@
 #include "bx/hashname.h"
 #include "bx/memman.h"
 #include "ui/uiengine.h"
+#include "ui/uiscreen.h"
 #include "visualfx/cutscenetransitionman.h"
 #include "fe/ovstates.h"
 #include "main/game.h"
@@ -71,6 +72,19 @@ void cOVState::onWidgetEvent(cUIThing* widget, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/ovstates", triggerTextFade__8cOVStatePcT1);
+#ifdef SKIP_ASM
+// Plays the named animation once on the named screen object.
+void cOVState::triggerTextFade(char* pTextName, char* pAnimName)
+{
+    cUIThing* pThing = mpScreen->getObjectByHashName(GetHashValue32(pTextName));
+    if (pThing) {
+        cUIAnimation* pAnim = getEngine()->getAnimBank()->getAnimationByHashName(GetHashValue32(pAnimName));
+        if (pAnim) {
+            pThing->playAnimation(pAnim, 3, 0, false);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", onCreateScreen__12cPDATemplate);
 
