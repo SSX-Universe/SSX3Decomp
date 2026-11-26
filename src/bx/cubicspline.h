@@ -19,6 +19,7 @@ class cCubicSplineInterpolant {
 public:
     void initCommon(int numSplines);
     void initAsNatural(int numSplines);
+    void initAsClamped(int numSplines, float minX, float maxX);
     void purge();
 
     /* 0x0 */ unsigned int Type : 1; // 0 natural, 1 clamped

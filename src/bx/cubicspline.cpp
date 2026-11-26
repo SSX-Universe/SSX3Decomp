@@ -13,6 +13,15 @@ void cCubicSplineInterpolant::initAsNatural(int numSplines)
 #endif
 
 INCLUDE_ASM("bx/cubicspline", initAsClamped__23cCubicSplineInterpolantiff);
+#ifdef SKIP_ASM
+void cCubicSplineInterpolant::initAsClamped(int numSplines, float minX, float maxX)
+{
+    initCommon(numSplines);
+    Type = 1;
+    CubicSplines[0].X0 = minX;
+    MaxX = maxX;
+}
+#endif
 
 INCLUDE_ASM("bx/cubicspline", purge__23cCubicSplineInterpolant);
 #ifdef SKIP_ASM
