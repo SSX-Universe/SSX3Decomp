@@ -132,7 +132,9 @@ public:
     /* 0x48 */ char Unknown48[0x18];
     /* 0x60 */ int miMaxCharacters;
     /* 0x64 */ int miMinCharacters;
-    /* 0x68 */ char Unknown68[0x8C];
+    /* 0x68 */ bool mbCapsOn; // PSP 0x60
+    /* 0x6C */ bool mbShiftOn;
+    /* 0x70 */ char Unknown70[0x84];
     /* 0xF4 */ char mszPasswordString[64];
     /* 0x134 */ int miCursorPos;
     /* 0x138 */ char Unknown138[0x8];
