@@ -43,6 +43,12 @@ void tParticleEmitter::setTime(float time)
 #endif
 
 INCLUDE_ASM("render/particle", step__16tParticleEmitterf);
+#ifdef SKIP_ASM
+void tParticleEmitter::step(float time)
+{
+    EndTime += time * Damp;
+}
+#endif
 
 INCLUDE_ASM("render/particle", func_0036D400);
 
