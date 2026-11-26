@@ -1,15 +1,50 @@
 #include "common.h"
+#include "bx/memman.h"
+#include "visualfx/splashfx.h"
+#include "camera/camera.h"
 #include "camera/cameracontroller.h"
 #include "camera/cameraalgolist.h"
 #include "camera/cameraalgorithms.h"
 
 INCLUDE_ASM("camera/cameracontroller", __17cCameraControllerP7cCamera);
+#ifdef SKIP_ASM
+cCameraController::cCameraController(cCamera* camera)
+{
+    AlgorithmList = new ("Algorithm List", 0x20000000, 0) cCameraAlgoList;
+    Camera = camera;
+    Input = 0;
+    Type = CAMERA_CONTROLLER_GENERIC;
+    BlendType = CAMERA_BLEND_NORMAL;
+}
+#endif
 
 INCLUDE_ASM("camera/cameracontroller", func_0015CC10);
 
 INCLUDE_ASM("camera/cameracontroller", snap__17cCameraControlleri);
+#ifdef SKIP_ASM
+// Snaps every algorithm in the list, then the camera's result.
+void cCameraController::snap(int viewIndex)
+{
+    for (cCameraAlgoListNode* node = getAlgorithmList()->begin(); node; node = node->getNext()) {
+        node->getAlgorithm()->snap(viewIndex);
+    }
+    Camera->snapResultAlgorithm();
+    cSplashManager::CameraSnapped(Camera);
+}
+#endif
 
 INCLUDE_ASM("camera/cameracontroller", snapCurrent__17cCameraController);
+#ifdef SKIP_ASM
+// Snaps every algorithm in the list, then the camera's result.
+void cCameraController::snapCurrent()
+{
+    for (cCameraAlgoListNode* node = getAlgorithmList()->begin(); node; node = node->getNext()) {
+        node->getAlgorithm()->snapCurrent();
+    }
+    Camera->snapResultAlgorithm();
+    cSplashManager::CameraSnapped(Camera);
+}
+#endif
 
 INCLUDE_ASM("camera/cameracontroller", clearAlgorithms__17cCameraController);
 #ifdef SKIP_ASM

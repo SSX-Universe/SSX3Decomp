@@ -16,6 +16,8 @@ enum eCamBlendType {
 };
 
 // Base of the camera controllers. Only the members used by decompiled code are declared.
+class cInput;
+
 class cCameraController {
 public:
     cCameraController(cCamera* camera);
@@ -30,7 +32,7 @@ public:
     /* 0x00 */ eCamControllerType Type;
     /* 0x04 */ eCamBlendType BlendType;
     /* 0x08 */ cCameraAlgoList* AlgorithmList;
-    /* 0x0C */ char Unknown0C[0x4];
+    /* 0x0C */ cInput* Input;
     /* 0x10 */ cCamera* Camera;
     /* 0x14 */ // vtable pointer
 };

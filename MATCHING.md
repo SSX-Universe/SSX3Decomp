@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,288 | 15.16% |
+| Matching | 2,291 | 15.18% |
 | Partial | 47 | 0.31% |
-| Not started | 12,757 | 84.53% |
+| Not started | 12,754 | 84.51% |
 | **Total** | **15,092** | |
 
-Code matched: 156,408 of 3,321,884 bytes (4.71%).
+Code matched: 156,760 of 3,321,884 bytes (4.72%).
 
 ## Per-file summary
 
@@ -71,6 +71,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/loadscreens` | 12 | 0 | 25 | 37 |
 | `object/instancenode` | 12 | 0 | 25 | 37 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
+| `camera/cameracontroller` | 11 | 0 | 5 | 16 |
 | `network/commsystem` | 11 | 0 | 9 | 20 |
 | `util/objectinterface` | 11 | 0 | 11 | 22 |
 | `world/world` | 11 | 0 | 8 | 19 |
@@ -89,7 +90,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uitext` | 9 | 0 | 6 | 15 |
 | `ui/uithing` | 8 | 1 | 9 | 18 |
 | `be/beintreward` | 8 | 0 | 24 | 32 |
-| `camera/cameracontroller` | 8 | 0 | 8 | 16 |
 | `camera/race/racecontroller` | 8 | 0 | 9 | 17 |
 | `main/game` | 8 | 0 | 29 | 37 |
 | `replay/replaysaveload` | 8 | 0 | 7 | 15 |
@@ -5892,11 +5892,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/cameracontroller`
 
-8 matching, 0 partial, 8 not started (16 total)
+11 matching, 0 partial, 5 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cManualCameraController::setCurrentAlgorithmType(eCamAlgoType)` | Matching | 100.00% | 80 |
+| `cCameraController::cCameraController(cCamera *)` | Matching | 99.29% | 112 |
+| `cCameraController::snap(int)` | Matching | 96.88% | 128 |
+| `cCameraController::snapCurrent` | Matching | 96.43% | 112 |
 | `cManualCameraController::addAlgorithm(cCameraAlgorithm *, bool)` | Matching | 95.45% | 88 |
 | `cManualCameraController::snap(int)` | Matching | 95.00% | 80 |
 | `cManualCameraController::snapCurrent` | Matching | 93.75% | 64 |

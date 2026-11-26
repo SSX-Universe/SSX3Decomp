@@ -21,6 +21,8 @@ struct tDrop {
 };
 
 // Snow and water drops and ice crystals splashed onto the screen (camera lens). Size 0x1030.
+class cCamera;
+
 class cSplashManager : public cObjNode {
 public:
     virtual ~cSplashManager();
@@ -28,6 +30,7 @@ public:
     virtual void render();
     virtual void reset();
     void AddDrop(const t2Vector& position, const t2Vector& velocity);
+    static void CameraSnapped(cCamera* camera);
 
     /* 0x0010 */ unsigned int mViewIndex;
     /* 0x0014 */ int mNumActiveDrops;

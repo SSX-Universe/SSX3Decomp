@@ -3092,6 +3092,7 @@ AddSplashes__14cSplashManager = 0x002F3810; //type:func
 reset__14cSplashManager = 0x002F39C8; //type:func
 update__14cSplashManager = 0x002F39E0; //type:func
 render__14cSplashManager = 0x002F3E28; //type:func
+CameraSnapped__14cSplashManagerP7cCamera = 0x002F41A8; //type:func
 __14cWorldLightManP7cBXNash = 0x002F5180; //type:func
 _$_14cWorldLightMan = 0x002F5230; //type:func
 initLightCache__14cWorldLightMan = 0x002F5298; //type:func
