@@ -15,6 +15,7 @@ class cWorld;
 class cCamera;
 class cInstanceMan;
 class cSurfPropCache;
+class cWorldSound;
 
 // Owns the cameras of the player views. Layout from the PSP debug info, checked against PS2 code (the PS2
 // build has two player cameras, the PSP one four). Only the members used by decompiled code are declared.
@@ -93,6 +94,7 @@ public:
     cWorld* getWorld() { return World; }
     cMultiParticleMan* getMultiParticleMan() const;
     cInstanceMan* getInstanceMan() { return InstanceMan; }
+    cWorldSound* getWorldSound() { return WorldSound; }
     cFlagManager* getFlagManager() { return FlagManager; }
     void setPreloadState(int iNextState);
     bool canUserActivatePauseMenu();
@@ -113,7 +115,8 @@ public:
     /* 0x40 */ cMultiParticleMan* MultiParticleMan;
     /* 0x44 */ cSurfPropCache* SurfPropCache;
     /* 0x48 */ cUIEngine* UI; // the PSP build has its Apt in-game UI after it
-    /* 0x4C */ char Unknown4C[0x10];
+    /* 0x4C */ cWorldSound* WorldSound; // PSP 0x50
+    /* 0x50 */ char Unknown50[0xC];
     /* 0x5C */ cTransitionMan* TransitionMan[2]; // one per player
     /* 0x64 */ cCutSceneTransitionMan* CutSceneTransitionMan;
     /* 0x68 */ char Unknown68[0x8];

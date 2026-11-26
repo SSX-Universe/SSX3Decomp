@@ -100,6 +100,9 @@ INCLUDE_ASM("main/gamerender", getSurfPropCache__5cGame);
 #endif
 
 INCLUDE_ASM("main/gamerender", getWorldSound__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", func_002442E0);
 
