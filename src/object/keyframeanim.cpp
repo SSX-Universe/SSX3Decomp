@@ -1,3 +1,7 @@
+#ifdef SKIP_ASM
+#pragma implementation "keyframeanim.h"
+#endif
+
 #include "common.h"
 #include "object/keyframeanim.h"
 
@@ -5,9 +9,7 @@ INCLUDE_ASM("object/keyframeanim", __10cAnimFrame);
 
 INCLUDE_ASM("object/keyframeanim", _$_10cAnimFrame);
 #ifdef SKIP_ASM
-cAnimFrame::~cAnimFrame()
-{
-}
+// Inline in keyframeanim.h; emitted here by the #pragma implementation.
 #endif
 
 INCLUDE_ASM("object/keyframeanim", getAngles__C10cAnimFrameR8t4Vector);
@@ -15,4 +17,9 @@ INCLUDE_ASM("object/keyframeanim", getAngles__C10cAnimFrameR8t4Vector);
 INCLUDE_ASM("object/keyframeanim", __14cMeshAnimFrame);
 
 INCLUDE_ASM("object/keyframeanim", _$_14cMeshAnimFrame);
+#ifdef SKIP_ASM
+cMeshAnimFrame::~cMeshAnimFrame()
+{
+}
+#endif
 
