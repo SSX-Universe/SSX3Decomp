@@ -406,6 +406,17 @@ INCLUDE_ASM("object/movenode", incFocusCount__9cMoveNodeP15tInstanceRecord);
 INCLUDE_ASM("object/movenode", decFocusCount__9cMoveNodeP15tInstanceRecord);
 
 INCLUDE_ASM("object/movenode", getFocusCount__C9cMoveNode);
+#ifdef SKIP_ASM
+// The focus count of a multi-spline modifier, or 0 for any other node.
+int cMoveNode::getFocusCount() const
+{
+    if (ModifierBlock && ModifierBlock->getTransformModifier()
+        && ModifierBlock->getTransformModifier()->getTransformType() == 2) {
+        return static_cast<cMultiSplineModifier*>(ModifierBlock->getTransformModifier())->getFocusCount();
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", func_00356DB0);
 

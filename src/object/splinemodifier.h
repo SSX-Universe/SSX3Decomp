@@ -36,6 +36,7 @@ public:
     const t4Matrix* getRootTransform(tInstanceRecord* instance);
     void incFocusCount(tInstanceRecord* instance);
     void decFocusCount(tInstanceRecord* instance);
+    int getFocusCount() const { return FocusCount; }
     virtual void updateRootTransform();
     void update();
     void updateNodes();

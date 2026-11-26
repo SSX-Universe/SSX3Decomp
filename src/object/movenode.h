@@ -62,6 +62,7 @@ public:
     void transferEffectModifier(cMoveNode* node);
     bool shouldRebound();
     bool hasFocusCount() const;
+    int getFocusCount() const;
     void postUpdateModifierBlock();
     void updateIntersectInfo(tIntersectInfo& info);
     void setDebounce(float time);
