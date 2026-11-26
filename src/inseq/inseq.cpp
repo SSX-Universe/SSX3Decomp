@@ -325,6 +325,15 @@ INCLUDE_ASM("inseq/inseq", GetScriptLength__17cScriptPlayerMain);
 INCLUDE_ASM("inseq/inseq", GetNumUpdatesToEndLeft__17cScriptPlayerMain);
 
 INCLUDE_ASM("inseq/inseq", GetInSeqCommInterface__17cScriptPlayerMain);
+#ifdef SKIP_ASM
+cInSeqComm* cScriptPlayerMain::GetInSeqCommInterface()
+{
+    if (mpPreviewCommInterface) {
+        return mpPreviewCommInterface;
+    }
+    return mpManager->GetInSeqCommInterface();
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00274D90);
 

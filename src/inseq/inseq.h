@@ -33,6 +33,7 @@ public:
     void Play(int playerID, bool loopScript);
     void Stop(int playerID);
     cScriptPlayerMain* GetPlayer(int playerID);
+    cInSeqComm* GetInSeqCommInterface() { return mpCommInterface; }
 
     /* 0x00 */ cInSeqComm* mpCommInterface;
     /* 0x04 */ unsigned int mMaxScripts;
