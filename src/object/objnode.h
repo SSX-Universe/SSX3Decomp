@@ -61,7 +61,7 @@ class cSortObjNode : public cTypeObjNode {
 public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x14 */ char Unknown14[0x4]; // cSortObjNodeState base
+    /* 0x14 */ unsigned int SortIndex; // the cSortObjNodeState base
 };
 
 // Keeps the objects in buckets. Each bucket has a main list (Head..Tail) and a list of nodes waiting
@@ -86,6 +86,9 @@ public:
     cObjNode* prev(cObjNode* node, const int bucket);
     void add(cObjNode* node, const int bucket);
     void purgeBucket(int bucket);
+    void applyBucket(int bucket);
+    void renderBucket(int bucket);
+    void updateBucket(int bucket);
     void remove(cObjNode* node);
     void purge();
 

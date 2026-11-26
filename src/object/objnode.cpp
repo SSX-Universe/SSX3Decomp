@@ -49,6 +49,13 @@ void cTypeObjNode::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/objnode", writeToReplayFrame__12cSortObjNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cSortObjNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cTypeObjNode::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(&SortIndex), 4);
+}
+#endif
 
 INCLUDE_ASM("object/objnode", __10cBucketMan);
 #ifdef SKIP_ASM
@@ -160,10 +167,40 @@ cObjNode* cBucketMan::addnext(cObjNode* node, const int bucket)
 #endif
 
 INCLUDE_ASM("object/objnode", updateBucket__10cBucketMani);
+#ifdef SKIP_ASM
+// Each node may remove itself while updating, so the next node is fetched first. Retail calls first()
+// once more at the end and ignores the result.
+void cBucketMan::updateBucket(int bucket)
+{
+    cObjNode* node = first(bucket);
+    while (node) {
+        cObjNode* nextNode = next(node, bucket);
+        node->update();
+        node = nextNode;
+    }
+    first(bucket);
+}
+#endif
 
 INCLUDE_ASM("object/objnode", applyBucket__10cBucketMani);
+#ifdef SKIP_ASM
+void cBucketMan::applyBucket(int bucket)
+{
+    for (cObjNode* node = first(bucket); node; node = next(node, bucket)) {
+        node->apply();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/objnode", renderBucket__10cBucketMani);
+#ifdef SKIP_ASM
+void cBucketMan::renderBucket(int bucket)
+{
+    for (cObjNode* node = first(bucket); node; node = next(node, bucket)) {
+        node->render();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/objnode", purgeBucket__10cBucketMani);
 

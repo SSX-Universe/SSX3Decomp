@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,237 | 14.82% |
+| Matching | 2,241 | 14.85% |
 | Partial | 47 | 0.31% |
-| Not started | 12,808 | 84.87% |
+| Not started | 12,804 | 84.84% |
 | **Total** | **15,092** | |
 
-Code matched: 152,032 of 3,321,884 bytes (4.58%).
+Code matched: 152,496 of 3,321,884 bytes (4.59%).
 
 ## Per-file summary
 
@@ -47,6 +47,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldcache` | 18 | 0 | 22 | 40 |
 | `be/beintnewrace` | 16 | 1 | 13 | 30 |
 | `be/beintstat` | 17 | 0 | 22 | 39 |
+| `object/objnode` | 17 | 0 | 12 | 29 |
 | `sound/bankmanager` | 17 | 0 | 12 | 29 |
 | `world/worldview` | 15 | 2 | 11 | 28 |
 | `ai/ai` | 16 | 0 | 44 | 60 |
@@ -61,7 +62,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/sectionman` | 14 | 0 | 17 | 31 |
 | `sound/icepick/worldtriggermanager` | 14 | 0 | 24 | 38 |
 | `camera/script/scriptcontroller` | 13 | 0 | 85 | 98 |
-| `object/objnode` | 13 | 0 | 16 | 29 |
 | `replay/frame` | 13 | 0 | 18 | 31 |
 | `sound/ssxAudio` | 13 | 0 | 70 | 83 |
 | `ui/uidef` | 12 | 1 | 2 | 15 |
@@ -7103,16 +7103,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/objnode`
 
-13 matching, 0 partial, 16 not started (29 total)
+17 matching, 0 partial, 12 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBucketMan::cBucketMan(void)` | Matching | 100.00% | 16 |
 | `cBucketMan::remove(cObjNode *)` | Matching | 100.00% | 48 |
+| `cBucketMan::updateBucket(int)` | Matching | 100.00% | 144 |
 | `cObjNode::~cObjNode(void)` | Matching | 99.95% | 88 |
 | `cObjNode::cObjNode(int)` | Matching | 99.94% | 64 |
 | `cObjNode::cObjNode(int, cBxReplayFrame *)` | Matching | 99.94% | 64 |
 | `cBucketMan::purge` | Matching | 98.08% | 208 |
+| `cBucketMan::applyBucket(int)` | Matching | 96.67% | 120 |
+| `cBucketMan::renderBucket(int)` | Matching | 96.67% | 120 |
+| `cSortObjNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
 | `cTypeObjNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 92.86% | 56 |
 | `cBucketMan::first(int)` | Matching | 90.00% | 40 |
 | `cBucketMan::last(int)` | Matching | 90.00% | 40 |
