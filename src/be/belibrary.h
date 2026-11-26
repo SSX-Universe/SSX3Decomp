@@ -262,6 +262,12 @@ struct tBEMissionFlags {
     unsigned int bIsShowIcon : 1;
 };
 
+// What one career has collected of one kind at one location (PSP names). Size 0xC.
+struct tBEProfileCollectBits {
+    /* 0x0 */ char cTotalCollected;
+    /* 0x4 */ unsigned int uiCollectedBits[2];
+};
+
 // A character's saved career in one profile. Size 0xF88 on the PS2 (the PSP's cBECharProfileDB is 0xF98, where
 // mMissions is at 0x130, mTotalMoneyEarned at 0x2E0 and mCareerHighlights at 0x458). Only the members used by
 // decompiled code are declared.
@@ -271,7 +277,7 @@ public:
     void copy(const cBEProfileLib* source);
 
     /* 0x000 */ int bFirstTimeWorldCircuit; // PSP 0x19 (cBECharProfileDB), a bool there
-    /* 0x004 */ char Unknown004[0x114];
+    /* 0x004 */ tBEProfileCollectBits mCollectibles[23][1]; // by location; there is one kind
     /* 0x118 */ tBEMissionFlags mMissions[88];
     /* 0x278 */ char Unknown278[0x4];
     /* 0x27C */ eBELocationID locLastHub;
