@@ -296,4 +296,24 @@ void cKeyboardPopup::checkAndFixConflict()
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", allowSelection__14cKeyboardPopupiPb);
+#ifdef SKIP_ASM
+// Caps lock and shift swap the two key sets; the number row only follows shift.
+bool cKeyboardPopup::allowSelection(int iKey, bool* bOtherState)
+{
+    bool regular = mbCapsOn ^ mbShiftOn;
+    if (iKey >= eKeyboard_1 && iKey <= eKeyboard_EQUALS) {
+        regular = !mbShiftOn;
+    }
+    if (regular) {
+        if (bOtherState) {
+            *bOtherState = mbAlternate[iKey];
+        }
+        return mbRegular[iKey];
+    }
+    if (bOtherState) {
+        *bOtherState = mbRegular[iKey];
+    }
+    return mbAlternate[iKey];
+}
+#endif
 
