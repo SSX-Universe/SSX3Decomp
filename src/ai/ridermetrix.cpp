@@ -610,6 +610,22 @@ float cRiderMetrix::evPressStart(int pressMode)
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", evPressEnd__12cRiderMetrix);
+#ifdef SKIP_ASM
+// Scores the trick, then carries the air time and rail state into the next one.
+float cRiderMetrix::evPressEnd()
+{
+    float railslideDist = CurTrickRailslideDist;
+    float airSec = CurTrickAirSec;
+    int railslideMode = CurTrickRailslideMode;
+    float result = earnNameAndPoints(false, false, railslideMode, 0, airSec >= 0.0f);
+    resetCurTrick();
+    InitTrickRailslideMode = railslideMode;
+    CurTrickRailslideMode = railslideMode;
+    CurTrickRailslideDist = railslideDist;
+    CurTrickAirSec = airSec;
+    return result;
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", evPressPivot__12cRiderMetrixi);
 
