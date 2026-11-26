@@ -68,6 +68,12 @@ cTransitionMan* cGame::getTransitionMan(int viewIndex)
 #endif
 
 INCLUDE_ASM("main/game", getSplashManager__5cGamei);
+#ifdef SKIP_ASM
+cSplashManager* cGame::getSplashManager(int player)
+{
+    return SplashManager[player];
+}
+#endif
 
 INCLUDE_ASM("main/game", update__5cGame);
 

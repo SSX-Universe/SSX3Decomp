@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/frameptr.h"
 #include <stdio.h>
 #include "ai/ridermetrix.h"
 #include "eamath.h"
@@ -218,8 +219,20 @@ bool cRiderMetrix::hasActiveHUDfx(eHUDFXID id)
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", writeToReplayFrame__12cRiderMetrixP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cRiderMetrix::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    frame->write(reinterpret_cast<const char*>(this), sizeof(cRiderMetrixState));
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", readFromReplayFrame__12cRiderMetrixP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cRiderMetrix::readFromReplayFrame(cBxReplayFrame* frame)
+{
+    frame->read(reinterpret_cast<char*>(this), sizeof(cRiderMetrixState));
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", setInitialPointsTotal__12cRiderMetrixi);
 #ifdef SKIP_ASM

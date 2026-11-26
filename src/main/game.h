@@ -37,6 +37,7 @@ public:
 class cTransitionMan;
 class cReplay;
 class cFXLoader;
+class cSplashManager;
 class cSkyBox;
 class cInputSync;
 class cOcclusionMan;
@@ -95,6 +96,7 @@ public:
     cSectionMan* getSectionMan() { return SectionMan; }
     cUIEngine* getUI() { return UI; }
     cReplay* getReplay() { return Replay; }
+    cSplashManager* getSplashManager(int player);
     cPlaybackMan* getPlaybackMan() { return PlaybackMan; }
     cSurfPropCache* getSurfPropCache() { return SurfPropCache; }
     cFont* getDebugFont() { return DebugFont; }
@@ -142,7 +144,7 @@ public:
     /* 0x50 */ char Unknown50[0xC];
     /* 0x5C */ cTransitionMan* TransitionMan[2]; // one per player
     /* 0x64 */ cCutSceneTransitionMan* CutSceneTransitionMan;
-    /* 0x68 */ char Unknown68[0x8];
+    /* 0x68 */ cSplashManager* SplashManager[2]; // PSP 0x6C
     /* 0x70 */ cFlagManager* FlagManager;
     /* 0x74 */ char Unknown74[0x4];
     /* 0x78 */ cSectionMan* SectionMan; // PSP 0x7C

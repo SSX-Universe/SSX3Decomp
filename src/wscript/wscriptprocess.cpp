@@ -1,4 +1,5 @@
 #include "common.h"
+#include "wscript/wscripttask.h"
 #include "wscript/wscriptprocess.h"
 
 INCLUDE_ASM("wscript/wscriptprocess", __15cWScriptProcessP11cWScriptManUiPC19tWScriptProcessData);
@@ -10,6 +11,15 @@ INCLUDE_ASM("wscript/wscriptprocess", update__15cWScriptProcess);
 INCLUDE_ASM("wscript/wscriptprocess", dispatchProcessEvent__15cWScriptProcessRC13tWScriptEvent);
 
 INCLUDE_ASM("wscript/wscriptprocess", getRunningTaskId__C15cWScriptProcess);
+#ifdef SKIP_ASM
+unsigned int cWScriptProcess::getRunningTaskId() const
+{
+    if (RunningTask < NumTasks) {
+        return Tasks[RunningTask].getTaskId();
+    }
+    return 0xFFFFFFFF;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", dispatchTaskEvent__15cWScriptProcessRC13tWScriptEvent);
 
@@ -104,10 +114,26 @@ void cWScriptProcess::eventOnEvent2()
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", eventOnEvent3__15cWScriptProcess);
+#ifdef SKIP_ASM
+void cWScriptProcess::eventOnEvent3()
+{
+    if (EventScriptCode[9] != 0) {
+        Manager->runScriptCode(this, EventScriptCode[9]);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", processStart__15cWScriptProcess);
 
 INCLUDE_ASM("wscript/wscriptprocess", processUpdate__15cWScriptProcess);
+#ifdef SKIP_ASM
+void cWScriptProcess::processUpdate()
+{
+    if (ProcessScriptCode[1] != 0) {
+        Manager->runScriptCode(this, ProcessScriptCode[1]);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", processEnd__15cWScriptProcess);
 

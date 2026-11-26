@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ai/ridermetrix.h"
 #include "ai/computer.h"
 #include "ai/rider.h"
 #include "main/ssxapp.h"
@@ -207,6 +208,12 @@ INCLUDE_ASM("ai/computer", func_0010F1C0);
 INCLUDE_ASM("ai/computer", func_0010F280);
 
 INCLUDE_ASM("ai/computer", flagEventMissionStart__6cRider);
+#ifdef SKIP_ASM
+void cRider::flagEventMissionStart()
+{
+    RiderMetrix->evMissionStart();
+}
+#endif
 
 INCLUDE_ASM("ai/computer", func_0010F2D8);
 
