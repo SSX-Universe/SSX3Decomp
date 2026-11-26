@@ -20,6 +20,7 @@ class cObjNode {
 public:
     cObjNode() { Next = 0; Prev = 0; }
     cObjNode(const int id);
+    cObjNode(const int id, cBxReplayFrame* data);
 
     virtual ~cObjNode();
     virtual void update();

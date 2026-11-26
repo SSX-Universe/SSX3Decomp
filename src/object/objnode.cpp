@@ -10,7 +10,14 @@ cObjNode::cObjNode(const int id)
 }
 #endif
 
-INCLUDE_ASM("object/objnode", cObjNode_cObjNode);
+INCLUDE_ASM("object/objnode", __8cObjNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// Used when a node is rebuilt from a replay; the base node reads nothing.
+cObjNode::cObjNode(const int id, cBxReplayFrame* data)
+{
+    TheBucketMan.add(this, id);
+}
+#endif
 
 INCLUDE_ASM("object/objnode", _$_8cObjNode);
 
