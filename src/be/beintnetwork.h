@@ -13,6 +13,7 @@ public:
 
     static cBENetworkInterface* instance;
     int getSyncDataSize() const;
+    void copyProfile(int source, int destination);
 };
 
 #endif /* BE_BEINTNETWORK_H */

@@ -224,6 +224,9 @@ struct tBEMissionFlags {
 // decompiled code are declared.
 class cBEProfileLib {
 public:
+    // On the PS2 this copies all ten characters of a profile row, starting at this record.
+    void copy(const cBEProfileLib* source);
+
     /* 0x000 */ char Unknown000[0x118];
     /* 0x118 */ tBEMissionFlags mMissions[88];
     /* 0x278 */ char Unknown278[0x4];

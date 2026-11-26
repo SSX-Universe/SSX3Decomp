@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "be/beintnetwork.h"
+#include "be/belibrary.h"
 
 INCLUDE_ASM("be/beintnetwork", getThis__19cBENetworkInterface);
 #ifdef SKIP_ASM
@@ -32,6 +33,14 @@ INCLUDE_ASM("be/beintnetwork", getSyncData__C19cBENetworkInterfaceiPv);
 INCLUDE_ASM("be/beintnetwork", setSyncData__19cBENetworkInterfaceiPv);
 
 INCLUDE_ASM("be/beintnetwork", copyProfile__19cBENetworkInterfaceii);
+#ifdef SKIP_ASM
+void cBENetworkInterface::copyProfile(int source, int destination)
+{
+    cBEProfileLib* from = &cBELibrary::profileLib[source][0];
+    cBEProfileLib* to = &cBELibrary::profileLib[destination][0];
+    to->copy(from);
+}
+#endif
 
 INCLUDE_ASM("be/beintnetwork", preInitBE__19cBENetworkInterface);
 
