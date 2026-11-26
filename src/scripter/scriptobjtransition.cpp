@@ -18,6 +18,18 @@ cScriptObjTransition::cScriptObjTransition()
 #endif
 
 INCLUDE_ASM("scripter/scriptobjtransition", Update__20cScriptObjTransitionf);
+#ifdef SKIP_ASM
+// Advances the running transition (dt is in 60ths of a second) and clears it once it has played out.
+void cScriptObjTransition::Update(float dt)
+{
+    if (mPlayerID >= 0) {
+        mInfo.currTime += dt * (1.0f / 60.0f);
+        if (mInfo.currTime >= mInfo.inTime + mInfo.holdTime + mInfo.outTime - 0.01f) {
+            SetTransition(mPlayerID, keScriptTransition_Num, 0.0f, 0.0f, 0.0f, 0.0f);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjtransition", SetCameraManager__20cScriptObjTransitionP23cScriptObjCameraManager);
 #ifdef SKIP_ASM
@@ -27,7 +39,7 @@ void cScriptObjTransition::SetCameraManager(cScriptObjCameraManager* pManager)
 }
 #endif
 
-INCLUDE_ASM("scripter/scriptobjtransition", func_00282DB0);
+INCLUDE_ASM("scripter/scriptobjtransition", SetTransition__20cScriptObjTransitioni17eScriptTransitionffff);
 
 INCLUDE_RODATA("scripter/scriptobjtransition", D_00482060);
 

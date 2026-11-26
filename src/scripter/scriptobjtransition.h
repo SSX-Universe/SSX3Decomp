@@ -37,6 +37,9 @@ public:
     virtual ~cScriptObjTransition();
     virtual void PauseObjScript();
     virtual void ResumeObjScript();
+    void Update(float dt);
+    void SetTransition(int playerID, eScriptTransition transition, float inTime, float holdTime, float outTime,
+                       float currTime);
     void SetCameraManager(cScriptObjCameraManager* pManager);
 
     /* 0x10 */ cScriptObjCameraManager* mpCameraManager;

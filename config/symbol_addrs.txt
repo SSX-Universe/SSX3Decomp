@@ -2357,6 +2357,7 @@ GetRequest__15cBXScriptEnginei = 0x00282CB0; //type:func
 __20cScriptObjTransition = 0x00282CD0; //type:func
 Update__20cScriptObjTransitionf = 0x00282D30; //type:func
 SetCameraManager__20cScriptObjTransitionP23cScriptObjCameraManager = 0x00282DA8; //type:func
+SetTransition__20cScriptObjTransitioni17eScriptTransitionffff = 0x00282DB0; //type:func
 __13cScriptEntity = 0x00282F60; //type:func
 IsPlaying__13cScriptEntity = 0x00282F80; //type:func
 DetachEntity__13cScriptEntity = 0x00282F90; //type:func
