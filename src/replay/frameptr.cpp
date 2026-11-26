@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "replay/frameptr.h"
+#include "realmem.h"
 
 INCLUDE_ASM("replay/frameptr", initBlock__15cReplayFramePtri);
 #ifdef SKIP_ASM
@@ -61,6 +62,13 @@ void cReplayFramePtr::writeRewind()
 INCLUDE_ASM("replay/frameptr", write__15cReplayFramePtrPCci);
 
 INCLUDE_ASM("replay/frameptr", read__15cReplayFramePtrPci);
+#ifdef SKIP_ASM
+void cReplayFramePtr::read(char* data, int size)
+{
+    MEM_copy(data, ReadData, size);
+    ReadData += size;
+}
+#endif
 
 INCLUDE_ASM("replay/frameptr", peekObjNodeType__15cReplayFramePtr);
 #ifdef SKIP_ASM
