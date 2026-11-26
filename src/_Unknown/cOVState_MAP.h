@@ -7,11 +7,13 @@
 class cUIGroup;
 class cUIThing;
 class cUIMenu;
+class cUIText;
 
 class cOVState_MAP : public cOVState {
 public:
     void onDestroyScreen();
     void cleanupIndicators();
+    void setWidgetHiliteColor(cUIText* text, bool hilite);
     void onMenuGainFocus(cUIGroup *);
     void onWidgetCreate(cUIThing *);
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);

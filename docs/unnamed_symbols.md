@@ -62,3 +62,4 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
   the profile library (source D_004A788E, stride 0xF88 per character) to D_00530EC0[profile][character].
   Called by `cBE::newProfile`. Real name and block type unknown.
 - `0x00310120` `cAnimModel::func_00310120(int, tPose*)`: per-bone step of `buildSkelMatrices` (builds the bone's skeleton matrices; the PSP build inlines it).
+- `D_004C8B28` / `D_004C8B38` (tARGB, bss): the world map's normal and highlighted text colours (used by `cOVState_MAP::setWidgetHiliteColor` and `func_002083D8`). Real names unknown.

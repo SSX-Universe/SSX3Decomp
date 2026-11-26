@@ -3,6 +3,7 @@
 #include "fe/ovstatemap.h"
 #include "fe/feasyncfile.h"
 #include "main/ssxapp.h"
+#include "ui/uitext.h"
 
 INCLUDE_ASM("fe/ovstatemap", func_00200388);
 
@@ -170,6 +171,20 @@ INCLUDE_ASM("fe/ovstatemap", onInputAlways__12cOVState_MAPP8cUIInput);
 INCLUDE_ASM("fe/ovstatemap", onUpdate__12cOVState_MAP);
 
 INCLUDE_ASM("fe/ovstatemap", setWidgetHiliteColor__12cOVState_MAPP7cUITextb);
+#ifdef SKIP_ASM
+// The map screen's text colours; the real names aren't known.
+extern const tARGB D_004C8B28;
+extern const tARGB D_004C8B38;
+
+void cOVState_MAP::setWidgetHiliteColor(cUIText* text, bool hilite)
+{
+    if (hilite) {
+        text->setColour(D_004C8B38);
+    } else {
+        text->setColour(D_004C8B28);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setWidgetUnHiliteColor__12cOVState_MAPP7cUITextb);
 
