@@ -84,6 +84,14 @@ void cWScriptProcess::eventOnCollect()
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", eventOnEvent1__15cWScriptProcess);
+#ifdef SKIP_ASM
+void cWScriptProcess::eventOnEvent1()
+{
+    if (EventScriptCode[7] != 0) {
+        Manager->runScriptCode(this, EventScriptCode[7]);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", eventOnEvent2__15cWScriptProcess);
 
