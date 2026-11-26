@@ -10,6 +10,7 @@ class cUIMenu;
 class cOVState_ENTERLODGE : public cOVState {
 public:
     void onCreateScreen();
+    void onGainFocus(cUIState* pPrevState);
     int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
 };
 

@@ -19,6 +19,20 @@ void cOVState_ENTERLODGE::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", onGainFocus__19cOVState_ENTERLODGEP8cUIState);
+#ifdef SKIP_ASM
+void cOVState_ENTERLODGE::onGainFocus(cUIState* pPrevState)
+{
+    cUIThing* pThing = mpScreen->getObjectByHashName(GetHashValue32("yes"));
+    if (pThing) {
+        pThing->setMiscData(0);
+    }
+    pThing = mpScreen->getObjectByHashName(GetHashValue32("no"));
+    if (pThing) {
+        pThing->setMiscData(1);
+    }
+    cUIState::onGainFocus(pPrevState);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onDestroyScreen__19cOVState_ENTERLODGE);
 
