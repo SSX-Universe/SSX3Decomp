@@ -77,4 +77,18 @@ int cBEEconInterface::getCollectableCash(eBEPeakID peak) const
 #endif
 
 INCLUDE_ASM("be/beintecon", getMissionCash__C16cBEEconInterfacei);
+#ifdef SKIP_ASM
+int cBEEconInterface::getMissionCash(int level) const
+{
+    switch (level) {
+    case 1:
+    default:
+        return 2000;
+    case 2:
+        return 4000;
+    case 3:
+        return 6000;
+    }
+}
+#endif
 
