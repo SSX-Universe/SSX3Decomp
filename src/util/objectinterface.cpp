@@ -60,6 +60,12 @@ cFlagManager* cObjectInterface::getFlagManager()
 #endif
 
 INCLUDE_ASM("util/objectinterface", makeDead__16cObjectInterfaceP15tInstanceRecordPC13tMakeDeadData);
+#ifdef SKIP_ASM
+void cObjectInterface::makeDead(tInstanceRecord* instance, const tMakeDeadData* data)
+{
+    ::makeDead(instance, data);
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", getInstanceMan__16cObjectInterface);
 #ifdef SKIP_ASM

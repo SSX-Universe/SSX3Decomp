@@ -3084,6 +3084,7 @@ writeToReplayFrame__9cSnowFallP14cBxReplayFrame = 0x002F8168; //type:func
 func_002F8FF8__Fv = 0x002F8FF8; //type:func
 func_002FA5F8__Fv = 0x002FA5F8; //type:func
 checkActiveNode = 0x002FAE38; //type:func
+makeDead__FP15tInstanceRecordPC13tMakeDeadData = 0x002FC2C0; //type:func
 MakeDeadFadeFunc__FiPQ24luno9cLunoCArg = 0x002FC5D8; //type:func
 MakeDebounceFunc__FiPQ24luno9cLunoCArg = 0x002FC7D0; //type:func
 MakeFlagFunc__FiPQ24luno9cLunoCArg = 0x002FC9C8; //type:func
