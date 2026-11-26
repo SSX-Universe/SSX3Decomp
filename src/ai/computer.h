@@ -19,14 +19,28 @@ public:
     /* 0x08C */ int GrabHistoryCounter[15];
     /* 0x0C8 */ int UberHistoryCounter[15];
     /* 0x104 */ int TweakHistoryCounter[15];
-    /* 0x140 */ char Unknown140[0x10];
+    /* 0x140 */ char Unknown140[0x8];
+    /* 0x148 */ short mCruiseLogicID; // PSP 0xC6
+    /* 0x14A */ char Unknown14A[0x6];
 };
+
+class cInput;
+class cComputer;
+
+// A cruise behaviour. Its parameters aren't known.
+typedef void (cComputer::*tCruiseLogic)();
 
 // A computer-controlled rider; cComputerState is at 0xDF0. Only the members used by decompiled code are
 // declared.
 class cComputer : public cRiderHandler, public cComputerState {
 public:
     void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
+    void setCruiseLogic(int id)
+    {
+        cruiseLogic = mCruiseLogic[id];
+        mCruiseLogicID = id;
+    }
     void initRiderDifficulty();
     void updateRiderDifficulty();
     void resetCounters();
@@ -37,6 +51,11 @@ public:
     cRider* getRival();
     bool isFarBehind();
     bool isFarAhead();
+
+    static tCruiseLogic mCruiseLogic[];
+
+    /* 0xF40 */ cInput* Input;
+    /* 0xF44 */ tCruiseLogic cruiseLogic;
 };
 
 #endif /* AI_COMPUTER_H */

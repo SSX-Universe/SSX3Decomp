@@ -28,6 +28,15 @@ void cComputer::writeToReplayFrame(cReplayFramePtr* frame)
 #endif
 
 INCLUDE_ASM("ai/computer", readFromReplayFrame__9cComputerP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cComputer::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    cRiderHandler::readFromReplayFrame(frame);
+    cComputerState* state = this;
+    frame->read(reinterpret_cast<char*>(state), sizeof(cComputerState));
+    setCruiseLogic(mCruiseLogicID);
+}
+#endif
 
 INCLUDE_ASM("ai/computer", getCruiseCmd__9cComputerR10tCruiseCmd);
 
