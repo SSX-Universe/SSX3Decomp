@@ -12,6 +12,7 @@ class cEffectLink {
 public:
     cEffectLink() {}
     virtual ~cEffectLink() { unlink(); }
+    cEffectLink* getNext() const { return Next; }
     void add(cEffectLink* link);
     void append(cEffectLink* link);
     void unlink();

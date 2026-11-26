@@ -1,5 +1,6 @@
 #include "common.h"
 #include "object/particlenode.h"
+#include "object/modifierblock.h"
 #include "render/particle.h"
 #include "wscript/wscriptman.h"
 
@@ -18,6 +19,17 @@ cParticleNode::cParticleNode(const int id, tInstanceRecord* instance, tMakeParti
 INCLUDE_ASM("object/particlenode", func_00357918);
 
 INCLUDE_ASM("object/particlenode", update__13cParticleNode);
+#ifdef SKIP_ASM
+// The node goes away once it has no effects left.
+void cParticleNode::update()
+{
+    cMoveNode::update();
+    if (ModifierBlock != 0 && ModifierBlock->Effect.getNext() != 0) {
+        return;
+    }
+    delete this;
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", writeToReplayFrame__13cParticleNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
