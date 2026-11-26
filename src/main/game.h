@@ -66,6 +66,7 @@ public:
 };
 
 class cMultiParticleMan;
+class cMenuSys;
 
 class cGame : public cAppModule {
 public:
@@ -79,6 +80,7 @@ public:
     void updateState();
     cAI* getAI() { return AI; }
     cFont* getDebugFont() { return DebugFont; }
+    cMenuSys* getMenuSys() { return MenuSys; }
     int getCurrentState();
     cGameState* getCurrentStateInstance() { return mCurrentState; }
     cBXNash* getNash() { return BXNash; }
@@ -116,7 +118,9 @@ public:
     /* 0x88 */ cInstanceMan* InstanceMan; // PSP 0x8C
     /* 0x8C */ char Unknown8C[0x4];
     /* 0x90 */ cWorldLightMan* WorldLightMan; // PSP 0x94
-    /* 0x94 */ char Unknown94[0x16C];
+    /* 0x94 */ char Unknown94[0x10];
+    /* 0xA4 */ cMenuSys* MenuSys; // PSP 0xAC
+    /* 0xA8 */ char UnknownA8[0x158];
     /* 0x200 */ cGameState* mCurrentState;
     /* 0x204 */ cGameState* mPreloadingState;
     /* 0x208 */ int mPendingPreloadStateID;
