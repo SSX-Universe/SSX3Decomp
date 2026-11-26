@@ -39,6 +39,7 @@ public:
     virtual ~cAI();
     void shutdown();
     bool isRaceFinished();
+    unsigned int syncCheckSum();
     int getNumPlayers() { return NumberOfPlayersAllocated; }
     int getAITick() { return AITick; }
     cRider* getRider(int index) { return Riders[index]; }

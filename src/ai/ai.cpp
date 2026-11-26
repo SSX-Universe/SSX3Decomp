@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/bxutil.h"
 #include "animation/animmodel.h"
 #include "ai/computer.h"
 #include "ai/ridermetrix.h"
@@ -303,6 +304,16 @@ INCLUDE_ASM("ai/ai", loadAnims__3cAI);
 INCLUDE_ASM("ai/ai", finishRemotePlayer__3cAI);
 
 INCLUDE_ASM("ai/ai", syncCheckSum__3cAI);
+#ifdef SKIP_ASM
+unsigned int cAI::syncCheckSum()
+{
+    unsigned int checkSum = AIrand();
+    for (int i = 0; i < NumberOfRidersAllocated; i++) {
+        checkSum += Riders[i]->syncCheckSum();
+    }
+    return checkSum;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", applyPlayerRulesCustom__3cAIP7cPlayeri);
 
