@@ -33,6 +33,8 @@ public:
     void asyncUpdate();
     void asyncPause();
     void asyncResume();
+    void asyncRender(bool skip);
+    bool isAsyncPaused() const { return mbPaused; }
     void SetSSXREALDefaults();
 
     /* 0x00 */ bool mbMovieFinished;

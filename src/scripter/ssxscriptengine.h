@@ -133,7 +133,7 @@ public:
     // The PSP build packs the bools into one word each of 1 byte; the PS2 ones are 4 bytes.
     /* 0x00 */ cMoviePlayer* mpPlayer;
     /* 0x04 */ int mIsPlaying;
-    /* 0x08 */ int mFrameUpdated;
+    /* 0x08 */ bool mFrameUpdated;
     /* 0x0C */ int mNumPause;
     // Not in the PSP build: PlayVideo saves the graphics manager display mode here and ResetVideoEngine
     // restores it; the flag makes ResetVideoEngine switch back to cut-scene mode.

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,304 | 15.27% |
+| Matching | 2,305 | 15.27% |
 | Partial | 47 | 0.31% |
-| Not started | 12,741 | 84.42% |
+| Not started | 12,740 | 84.42% |
 | **Total** | **15,092** | |
 
-Code matched: 158,288 of 3,321,884 bytes (4.77%).
+Code matched: 158,416 of 3,321,884 bytes (4.77%).
 
 ## Per-file summary
 
@@ -141,6 +141,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/padcache` | 4 | 0 | 1 | 5 |
 | `replay/replaycache` | 4 | 0 | 7 | 11 |
 | `scripter/scsndmgr` | 4 | 0 | 4 | 8 |
+| `scripter/videngine` | 4 | 0 | 3 | 7 |
 | `sound/audiointerface` | 4 | 0 | 5 | 9 |
 | `sound/streamsys` | 4 | 0 | 25 | 29 |
 | `ui/uianimation` | 4 | 0 | 8 | 12 |
@@ -166,7 +167,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `scripter/scanimmgr` | 3 | 0 | 5 | 8 |
 | `scripter/scriptobjtransition` | 3 | 0 | 1 | 4 |
-| `scripter/videngine` | 3 | 0 | 4 | 7 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
 | `visualfx/cutscenetransitionman` | 3 | 0 | 5 | 8 |
 | `visualfx/lensfx` | 2 | 1 | 2 | 5 |
@@ -7902,10 +7902,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/videngine`
 
-3 matching, 0 partial, 4 not started (7 total)
+4 matching, 0 partial, 3 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cVidEngine::RenderVideo` | Matching | 100.00% | 128 |
 | `cVidEngine::~cVidEngine(void)` | Matching | 99.50% | 80 |
 | `cVidEngine::UpdateVideo` | Matching | 95.45% | 88 |
 | `cVidEngine::cVidEngine(void)` | Matching | 90.83% | 48 |

@@ -8,7 +8,7 @@ cVidEngine::cVidEngine()
 {
     mpPlayer = 0;
     mIsPlaying = 0;
-    mFrameUpdated = 0;
+    mFrameUpdated = false;
     mNumPause = 0;
     mSavedDisplayMode = 0;
     mRestoreCutSceneMode = 0;
@@ -36,10 +36,29 @@ void cVidEngine::UpdateVideo()
 {
     if (mpPlayer != 0 && mIsPlaying != 0 && mNumPause == 0) {
         mpPlayer->asyncUpdate();
-        mFrameUpdated = 1;
+        mFrameUpdated = true;
     }
 }
 #endif
 
 INCLUDE_ASM("scripter/videngine", RenderVideo__10cVidEngine);
+#ifdef SKIP_ASM
+// Keeps the movie paused while no new frame has been decoded, and draws it.
+void cVidEngine::RenderVideo()
+{
+    if (mpPlayer && mIsPlaying) {
+        if (mFrameUpdated) {
+            if (mpPlayer->isAsyncPaused()) {
+                mpPlayer->asyncResume();
+            }
+        } else {
+            if (!mpPlayer->isAsyncPaused()) {
+                mpPlayer->asyncPause();
+            }
+        }
+        mpPlayer->asyncRender(!mFrameUpdated);
+        mFrameUpdated = false;
+    }
+}
+#endif
 
