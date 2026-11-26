@@ -40,6 +40,7 @@ public:
 class cBankManager : public cAsyncSys, public cBankMonitor, virtual public cSoundSys {
 public:
     void BANK_Attach(int Bank, char* pMainMemData, int iMainMemSize);
+    void ASYNCSYS_OnBeginAsyncLoad(int userHandle);
     void* ASYNCSYS_OnAsyncMainMemAlloc(int userHandle, int size, int memflags);
     void BANK_AllocMem(int Bank, int mainMemSize, int soundMemSize, int memflags);
     void BANK_UnAttach(int Bank);
