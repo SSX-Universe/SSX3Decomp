@@ -8,9 +8,10 @@ class tCollideInfo;
 class tIntersectInfo;
 class cWorldIntersectType;
 struct tInstanceRecord;
+class cMoveNode;
 
 // The abstract base of every root-transform modifier a cMoveNode owns. Size 0x4 (vptr only). Virtual order
-// from the retail vtable (27 slots, the same order as the PSP build); only the first 22 are declared.
+// from the retail vtable (27 slots, the same order as the PSP build); the 27th, writeToReplayFrame, isn't declared.
 class cTransformModifier {
 public:
     virtual ~cTransformModifier() {}
@@ -35,7 +36,10 @@ public:
     virtual bool hasIntersect() const;
     virtual int intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags);
     virtual void updateIntersectInfo(tIntersectInfo &);
-    void updateOverlapSystem();
+    virtual const t4Matrix* getAnimMats(tInstanceRecord* instance);
+    virtual void updateOverlapSystem();
+    virtual cMoveNode* getParent() const;
+    virtual int getTransformType() const;
 };
 
 #endif /* OBJECT_TRANSFORMMODIFIER_H */

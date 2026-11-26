@@ -60,6 +60,7 @@ public:
     int intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags);
     void transferEffectModifier(cMoveNode* node);
     bool shouldRebound();
+    bool hasFocusCount() const;
     void postUpdateModifierBlock();
     void updateIntersectInfo(tIntersectInfo& info);
     void setDebounce(float time);
