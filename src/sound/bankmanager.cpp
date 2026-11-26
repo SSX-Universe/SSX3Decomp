@@ -4,6 +4,20 @@
 #include "sound/bankmanager.h"
 
 INCLUDE_ASM("sound/bankmanager", __13cBankInstance);
+#ifdef SKIP_ASM
+cBankInstance::cBankInstance()
+{
+    mBankStatus = 0;
+    mBankHandle = -1;
+    mAllocLocation = 0;
+    mSoundMemHandle = -1;
+    mpMainMemData = 0;
+    mMainMemDataSize = 0;
+    mpNext = 0;
+    mpPrev = 0;
+    mBankFilename[0] = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", func_0028B278);
 
