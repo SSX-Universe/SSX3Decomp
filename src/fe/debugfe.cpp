@@ -116,6 +116,29 @@ INCLUDE_RODATA("fe/debugfe", D_0045D018);
 INCLUDE_RODATA("fe/debugfe", D_0045D028);
 
 INCLUDE_ASM("fe/debugfe", getMaxAIRiders__16cDebugMenuScreen11eBEGamePath11eBEGameMode12eBEGameEvent);
+#ifdef SKIP_ASM
+int cDebugMenuScreen::getMaxAIRiders(eBEGamePath path, eBEGameMode mode, eBEGameEvent event)
+{
+    int maxRiders = 5;
+    if (path == kGAMEPATH_MULTIPLAYER) {
+        maxRiders = 4;
+    }
+    switch (mode) {
+    case kGAMEMODE_RACE:
+    case kGAMEMODE_HALFPIPE:
+    case kGAMEMODE_FREERIDE:
+    case kGAMEMODE_TIMECHALLENGE:
+        maxRiders = 0;
+        break;
+    case kGAMEMODE_SLOPESTYLE:
+    case kGAMEMODE_BIGAIR:
+    case kGAMEMODE_TIMETRIAL:
+        maxRiders = 1;
+        break;
+    }
+    return maxRiders;
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017D200);
 
