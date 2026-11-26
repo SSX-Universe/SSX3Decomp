@@ -14,6 +14,8 @@
 #include "ai/ai.h"
 #include "ai/focusbox.h"
 #include "ai/riderhandler.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("ai/rider", evDangerLevelChange__12cRiderMetrixi);
 #ifdef SKIP_ASM
@@ -46,6 +48,24 @@ float cRiderMetrix::evMissionSuccess(int points, int cash)
 #endif
 
 INCLUDE_ASM("ai/rider", earnName__12cRiderMetrixbT1ii);
+#ifdef SKIP_ASM
+// Names the trick so far; a monster trick also earns its points.
+void cRiderMetrix::earnName(bool isFakie, bool isPipe, int railslideMode, int pressMode)
+{
+    tTrickNameDef trick;
+    if (buildTrickName(trick, isFakie, isPipe, railslideMode, pressMode))
+    {
+        int points = checkForMonsterTrick(trick);
+        if (points > 0)
+        {
+            CurTrickPower += points * (1.0f / 10000.0f);
+            addHUDfx(kHFX_EarnMonsterTrick, points, 1.5f, 0);
+            cAudioInterface::bxAudio()->func_0029B7E0(Rider);
+        }
+        addTrick(&trick, addToHistory(&trick) > 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", earnNameAndPoints__12cRiderMetrixbT1iiT1);
 
