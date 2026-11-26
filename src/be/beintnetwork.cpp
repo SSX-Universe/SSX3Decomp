@@ -2,6 +2,7 @@
 #include "bx/memman.h"
 #include "be/beintnetwork.h"
 #include "be/belibrary.h"
+#include "be/be.h"
 
 INCLUDE_ASM("be/beintnetwork", getThis__19cBENetworkInterface);
 #ifdef SKIP_ASM
@@ -46,6 +47,14 @@ void cBENetworkInterface::copyProfile(int source, int destination)
 INCLUDE_ASM("be/beintnetwork", preInitBE__19cBENetworkInterface);
 
 INCLUDE_ASM("be/beintnetwork", postInitBE__19cBENetworkInterface);
+#ifdef SKIP_ASM
+void cBENetworkInterface::postInitBE()
+{
+    cBE::getBE()->getInterface(kInt_Stat)->discard();
+    cBE::getBE()->getInterface(kInt_Aggression)->discard();
+    func_0014EB08();
+}
+#endif
 
-INCLUDE_ASM("be/beintnetwork", func_0014EB08);
+INCLUDE_ASM("be/beintnetwork", func_0014EB08__19cBENetworkInterface);
 

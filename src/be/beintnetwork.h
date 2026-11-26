@@ -15,6 +15,9 @@ public:
     static cBENetworkInterface* instance;
     int getSyncDataSize() const;
     void copyProfile(int source, int destination);
+    void postInitBE();
+    // Unnamed; see docs/unnamed_symbols.md.
+    void func_0014EB08();
 };
 
 #endif /* BE_BEINTNETWORK_H */
