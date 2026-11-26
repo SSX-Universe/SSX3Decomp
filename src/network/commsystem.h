@@ -22,6 +22,7 @@ public:
     void netConnConnect(int netConn);
     void netConnDisconnect();
     void netConnFailed(int error);
+    void closeChannel(int channel);
     bool getError(int channel) const;
     bool isChannelConnected(int channel) const;
     float getLatency(int channel) const;

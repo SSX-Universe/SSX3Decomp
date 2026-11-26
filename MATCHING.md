@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,293 | 15.19% |
+| Matching | 2,296 | 15.21% |
 | Partial | 47 | 0.31% |
-| Not started | 12,752 | 84.50% |
+| Not started | 12,749 | 84.48% |
 | **Total** | **15,092** | |
 
-Code matched: 156,984 of 3,321,884 bytes (4.73%).
+Code matched: 157,328 of 3,321,884 bytes (4.74%).
 
 ## Per-file summary
 
@@ -69,10 +69,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uidef` | 12 | 1 | 2 | 15 |
 | `fe/ovstatepause` | 12 | 0 | 16 | 28 |
 | `main/loadscreens` | 12 | 0 | 25 | 37 |
+| `network/commsystem` | 12 | 0 | 8 | 20 |
 | `object/instancenode` | 12 | 0 | 25 | 37 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `camera/cameracontroller` | 11 | 0 | 5 | 16 |
-| `network/commsystem` | 11 | 0 | 9 | 20 |
 | `util/objectinterface` | 11 | 0 | 11 | 22 |
 | `world/world` | 11 | 0 | 8 | 19 |
 | `ai/rideranim` | 10 | 0 | 24 | 34 |
@@ -92,6 +92,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uithing` | 8 | 1 | 9 | 18 |
 | `be/beintreward` | 8 | 0 | 24 | 32 |
 | `camera/race/racecontroller` | 8 | 0 | 9 | 17 |
+| `render/font` | 8 | 0 | 13 | 21 |
 | `replay/replaysaveload` | 8 | 0 | 7 | 15 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobjcammgr` | 8 | 0 | 9 | 17 |
@@ -112,7 +113,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/debugfe` | 6 | 0 | 47 | 53 |
 | `movie/movieplayer` | 6 | 0 | 8 | 14 |
 | `object/flagnode` | 6 | 0 | 21 | 27 |
-| `render/font` | 6 | 0 | 15 | 21 |
 | `ui/uistatestack` | 5 | 1 | 9 | 15 |
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `world/streamman` | 6 | 0 | 5 | 11 |
@@ -6915,7 +6915,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `network/commsystem`
 
-11 matching, 0 partial, 9 not started (20 total)
+12 matching, 0 partial, 8 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6924,6 +6924,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCommSystem::netConnFailed(int)` | Matching | 100.00% | 80 |
 | `cCommSystem::destroy` | Matching | 99.80% | 40 |
 | `cCommSystem::construct` | Matching | 99.21% | 56 |
+| `cCommSystem::closeChannel(int)` | Matching | 96.43% | 112 |
 | `cCommSystem::netConnDisconnect` | Matching | 94.44% | 72 |
 | `cCommSystem::readPacket(int, void *, int)` | Matching | 93.75% | 64 |
 | `cCommSystem::writePacket(int, void const *, int)` | Matching | 93.75% | 64 |
@@ -7354,14 +7355,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/font`
 
-6 matching, 0 partial, 15 not started (21 total)
+8 matching, 0 partial, 13 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFont::centertext(float, float, char const *)` | Matching | 100.00% | 120 |
 | `cFont::vcentertextf(float, float, char const *, char *)` | Matching | 99.96% | 104 |
 | `cFont::vrighttextf(float, float, char const *, char *)` | Matching | 99.96% | 104 |
 | `cFont::charAdvance(char) const` | Matching | 97.83% | 184 |
 | `cFont::charAdvance(unsigned short) const` | Matching | 97.83% | 184 |
+| `cFont::righttext(float, float, char const *)` | Matching | 96.43% | 112 |
 | `cFont::vtextf(float, float, char const *, char *)` | Matching | 95.77% | 104 |
 | `cFont::~cFont(void)` | Matching | 94.44% | 72 |
 

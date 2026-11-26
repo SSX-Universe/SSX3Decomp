@@ -20,6 +20,7 @@ public:
     virtual int writePacket(const void* data, int size);
     void channelOpen();
     bool getError() const { return mError; }
+    bool isChannelOpen() const { return mChannelOpen; }
 
     /* 0x0 */ bool mChannelOpen;
     /* 0x4 */ bool mError;

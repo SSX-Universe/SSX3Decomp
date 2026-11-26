@@ -44,6 +44,12 @@ INCLUDE_ASM("render/font", func_00392430);
 INCLUDE_ASM("render/font", func_00392680);
 
 INCLUDE_ASM("render/font", centertext__5cFontffPCc);
+#ifdef SKIP_ASM
+void cFont::centertext(float x, float y, const char* str)
+{
+    text(x - textExtent(str, 0, false) * 0.5f, y, str);
+}
+#endif
 
 INCLUDE_ASM("render/font", func_00392980);
 
@@ -58,6 +64,12 @@ void cFont::vcentertextf(float x, float y, const char* format, char* args)
 #endif
 
 INCLUDE_ASM("render/font", righttext__5cFontffPCc);
+#ifdef SKIP_ASM
+void cFont::righttext(float x, float y, const char* str)
+{
+    text(x - textExtent(str, 0, false), y, str);
+}
+#endif
 
 INCLUDE_ASM("render/font", func_00392AD0);
 

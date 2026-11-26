@@ -1,4 +1,5 @@
 #include "common.h"
+#include "network/commchannel.h"
 #include "network/commsystem.h"
 #include "bx/memman.h"
 #include "netconn.h"
@@ -42,6 +43,16 @@ INCLUDE_ASM("network/commsystem", update__11cCommSystem);
 INCLUDE_ASM("network/commsystem", openDSockChannel__11cCommSystemPCcUsbi);
 
 INCLUDE_ASM("network/commsystem", closeChannel__11cCommSystemi);
+#ifdef SKIP_ASM
+void cCommSystem::closeChannel(int channel)
+{
+    if (mChannels[channel]->isChannelOpen()) {
+        mChannels[channel]->disconnect();
+    }
+    delete mChannels[channel];
+    mChannels[channel] = 0;
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", func_00255D38);
 
