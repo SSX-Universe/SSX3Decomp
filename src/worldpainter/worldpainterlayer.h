@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+class cQuadTree;
+
 // One painted region (names from the PSP build). Size 0x8.
 struct tWPRegion {
     /* 0x0 */ int m_iRegionType;
@@ -17,7 +19,8 @@ public:
     int getQuadTreeContents(float x, float y) const;
     tWPRegion* getRegion(int index) { return &m_pRegions[index]; }
 
-    /* 0x0 */ char Unknown0[0x8]; // the quad tree and the number of regions
+    /* 0x0 */ cQuadTree* m_pQuadTree;
+    /* 0x4 */ int m_iNumRegions;
     /* 0x8 */ tWPRegion* m_pRegions;
 };
 
