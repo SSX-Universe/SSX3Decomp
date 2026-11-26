@@ -8,11 +8,19 @@ class cGameComm {
 public:
     cGameComm(int playerID, int numPlayers);
     static void construct(int playerID, int numPlayers);
+    void setFinishRaceAlone();
     bool asyncReadComplete() const;
     bool asyncWriteComplete() const;
     void asyncRead(int playerID, void* pData, int size);
 
-    /* 0x000 */ char Unknown000[0x124];
+    // PS2 names are placed by the PSP member order: bools are 4 bytes and the player arrays have 2 entries.
+    /* 0x000 */ char Unknown000[0x48];
+    /* 0x048 */ bool mAlone;
+    /* 0x04C */ char Unknown04C[0x28];
+    /* 0x074 */ bool mPauseMenu[2];
+    /* 0x07C */ char Unknown07C[0x8]; // mGameStartGate, mRaceInProgress
+    /* 0x084 */ bool mWaitingMessage;
+    /* 0x088 */ char Unknown088[0x9C];
     /* 0x124 */ int Unknown124; // 0 once the asynchronous read is done
     /* 0x128 */ void* mAsyncReadData;
     /* 0x12C */ int Unknown12C; // 0 once the asynchronous write is done
