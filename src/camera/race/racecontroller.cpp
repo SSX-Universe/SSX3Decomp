@@ -88,6 +88,18 @@ INCLUDE_ASM("camera/race/racecontroller", switchCamera_ReplayToggle__22cChaseCam
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_Volume__22cChaseCameraController12eCamAlgoTypeP9cCTActionf);
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_Chapter__22cChaseCameraController);
+#ifdef SKIP_ASM
+// Blends back to the latest replay camera at a replay chapter, or to the player's choice if that is the webcam.
+void cChaseCameraController::switchCamera_Chapter()
+{
+    CamSwitchRecord.IsInVolume = 0;
+    eCamAlgoType type = CamSwitchRecord.LatestReplayType == CAMERA_ALGORITHM_WEBCAM
+        ? CamSwitchRecord.PlayerChoiceType
+        : CamSwitchRecord.LatestReplayType;
+    cCamera::invalidateSafePosition();
+    createChaseAlgorithmBlend(type, 0, 1.0f);
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_SoftReset__22cChaseCameraController);
 #ifdef SKIP_ASM
