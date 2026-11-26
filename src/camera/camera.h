@@ -4,6 +4,7 @@
 #include "common.h"
 #include "vector.h"
 #include "animation/animmodel.h"
+#include "camera/race/fromfrontchasealgo.h"
 
 class cRider;
 class cCameraController;
@@ -48,6 +49,7 @@ public:
     void update();
     void updateCamMat();
     void switchChaseControllerTargetRider(cRider* rider);
+    void snapResultAlgorithm();
 
     /* 0x00 */ char Unknown00[0x20];
     /* 0x20 */ t4Vector Position;
@@ -56,7 +58,9 @@ public:
     /* 0xA4 */ cManualCameraController* ManualController;
     /* 0xA8 */ cChaseCameraController* ChaseController;
     /* 0xAC */ cScriptCameraController* ScriptController;
-    /* 0xB0 */ char Unknown0B0[0x3F4];
+    /* 0xB0 */ char Unknown0B0[0x10];
+    /* 0xC0 */ cDEFAULT_3ChaseAlgorithm ResultAlgorithm;
+    /* 0x140 */ char Unknown140[0x364]; // includes the rest of ResultAlgorithm
     /* 0x4A4 */ bool LastSafePositionInvalid; // PSP 0x481
 };
 

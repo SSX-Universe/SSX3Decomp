@@ -165,6 +165,7 @@ public:
     cLookAtChaseAlgorithm();
     void updateCamTarget(const cChaseSetup& setup);
     tPose getPose();
+    virtual void snapCurrent();
 
     /* 0x40 */ char Unknown40[0x20];
     /* 0x60 */ tPose CalculatedPose;
