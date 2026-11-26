@@ -23,6 +23,19 @@ void cTransitionMan::StartTransitionScreenGrab(eTransitionInitiator initiator, c
 INCLUDE_ASM("visualfx/transitionman", EndTransition__14cTransitionMan);
 
 INCLUDE_ASM("visualfx/transitionman", PauseTransition__14cTransitionManb);
+#ifdef SKIP_ASM
+// Pauses nest; there is nothing to pause when no transition is playing.
+void cTransitionMan::PauseTransition(bool pause)
+{
+    if (!mbPlayingTransition) {
+        mNumPause = 0;
+    } else if (pause) {
+        mNumPause++;
+    } else if (mNumPause) {
+        mNumPause--;
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", GetTransitionTimeLeft__14cTransitionMan);
 #ifdef SKIP_ASM
