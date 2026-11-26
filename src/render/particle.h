@@ -96,7 +96,9 @@ public:
     /* 0x180 */ char Unknown180[0x20]; // m_boundBox
     /* 0x1A0 */ t4Vector* m_positions;
     /* 0x1A4 */ t4Vector* m_velocities;
-    /* 0x1A8 */ char Unknown1A8[0x4C];
+    /* 0x1A8 */ char Unknown1A8[0x38]; // m_currPosition, m_currVelocity, m_currColour
+    /* 0x1E0 */ int m_enabledCount;
+    /* 0x1E4 */ char Unknown1E4[0x10]; // mDrawState
     /* 0x1F4 */ bool m_useLargeParticles;
     /* 0x1F8 */ // vtable pointer
     // Size 0x200: tParticleEmitter holds a t4Vector, so the class is 16-byte aligned and padded to 0x200.
