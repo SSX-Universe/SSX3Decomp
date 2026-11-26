@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/frameptr.h"
 #include "bx/hashname.h"
 #include "wscript/wscriptman.h"
 #include "wscript/wscriptmission.h"
@@ -471,6 +472,12 @@ INCLUDE_ASM("wscript/wscriptman", collectCount__12cCollectPool);
 INCLUDE_ASM("wscript/wscriptman", collectInst__12cCollectPoolP11tResourceIDi);
 
 INCLUDE_ASM("wscript/wscriptman", writeToReplayFrame__12cCollectPoolP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cCollectPool::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(this), sizeof(cCollectPool));
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", readFromReplayFrame__12cCollectPoolP15cReplayFramePtr);
 
