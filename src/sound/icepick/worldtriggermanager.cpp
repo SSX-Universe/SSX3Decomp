@@ -36,6 +36,12 @@ bool cWorldTriggerInstance::TriggerToPatch(int trigger, int& patch, int& instanc
 INCLUDE_ASM("sound/icepick/worldtriggermanager", CrowdTrigger__21cWorldTriggerInstancei);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTriggerToString__21cWorldTriggerInstanceiPc);
+#ifdef SKIP_ASM
+void cWorldTriggerInstance::SwapTriggerToString(int type, char* text)
+{
+    gWorldTriggerManager->SwapTriggerToString(type, text);
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Reset__21cWorldTriggerInstance);
 
