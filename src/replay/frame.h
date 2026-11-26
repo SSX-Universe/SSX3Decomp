@@ -19,6 +19,7 @@ public:
     void clearFrame();
     void setRanking(int rider, int ranking);
     void resetInstantReplay() {}
+    void resetHighlight(int player) { FrameType.Highlights &= ~(1 << player); }
 
     /* 0x14 */ cReplayFrame* Next;
     /* 0x18 */ cReplayFrame* Prev;
