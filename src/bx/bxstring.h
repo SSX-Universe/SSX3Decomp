@@ -39,6 +39,7 @@ public:
     static int getNumRefsAt(int str) { return *reinterpret_cast<int*>(str - 0xC); }
     static int getDataLengthAt(int str) { return *reinterpret_cast<int*>(str - 0x8); }
     void copyBeforeWrite();
+    void makeUpper();
     void allocBeforeWrite(int length);
     void release();
     void allocBuffer(int length);
