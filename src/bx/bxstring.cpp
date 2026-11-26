@@ -68,6 +68,18 @@ INCLUDE_ASM("bx/bxstring", cBXString_cBXString2);
 INCLUDE_ASM("bx/bxstring", func_00318350);
 
 INCLUDE_ASM("bx/bxstring", assignCopy__9cBXStringiPCc);
+#ifdef SKIP_ASM
+// Replaces the characters with the first length characters of str. Retail tests against the empty literal.
+void cBXString::assignCopy(int length, const char* str)
+{
+    allocBeforeWrite(length);
+    if (Str != "") {
+        memcpy(Str, str, length);
+        getData()->DataLength = length;
+        Str[length] = '\0';
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", cBXString_operatorE);
 
