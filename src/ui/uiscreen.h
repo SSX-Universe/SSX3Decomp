@@ -42,6 +42,11 @@ struct tUIKCPKeyframeJump : public tUIKCPBase {
     /* 0x4 */ unsigned int mFrameHashName;
 };
 
+// Sends an event to the screen's state. Size 0x8.
+struct tUIKCPEventTrigger : public tUIKCPBase {
+    /* 0x4 */ unsigned int mEvent;
+};
+
 // Moves an object; the channel data follows. Size 0xC.
 struct tUIKCPObjectSetPos : public tUIKCPBase {
     /* 0x4 */ unsigned int mObjectHashID;
@@ -58,6 +63,8 @@ public:
     unsigned short getFrameByLabel(unsigned int hashname);
     tUIFrameHeader* getFrameByIndex(unsigned short frameNumber);
     cUIEngine* getEngine() { return mpState->getEngine(); }
+    cUIState* getParentState() { return mpState; }
+    void parseEventTrigger(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     cUIThread* getPrimaryThread();
     void playFrameByThread(cUIThread* thread);
     void update();

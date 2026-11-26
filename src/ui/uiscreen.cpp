@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ui/uiengine.h"
 #include "bx/memman.h"
 #include "ui/uithing.h"
 #include "ui/uiscreen.h"
@@ -176,6 +177,19 @@ INCLUDE_ASM("ui/uiscreen", func_0039CD90__Fv);
 INCLUDE_ASM("ui/uiscreen", func_0039CD98__Fv);
 
 INCLUDE_ASM("ui/uiscreen", parseEventTrigger__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
+#ifdef SKIP_ASM
+// Offers the event to the parent state first, then to the game's custom interface.
+void cUIScreen::parseEventTrigger(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+{
+    tUIKCPEventTrigger* trigger = static_cast<tUIKCPEventTrigger*>(pKCP);
+    if (!getParentState()->onScreenEvent(this, trigger->mEvent)) {
+        cUICustomInterface* custom = getEngine()->getCustomInterface();
+        if (custom) {
+            custom->onScreenEvent(this, trigger->mEvent);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", parseScreenFocusGain__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
