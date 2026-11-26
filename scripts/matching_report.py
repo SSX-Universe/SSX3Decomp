@@ -257,24 +257,70 @@ def data_progress():
     return done, DATA_END - DATA_START
 
 
+# Data sections of the retail ELF (from its section headers): real variables live in these.
+DATA_SECTIONS = [(0x0043CE00, 0x0043CE00 + 0x19A0C),   # .data
+                 (0x004A0E80, 0x004A0E80 + 0x3D74),    # .sdata
+                 (0x004A4C00, 0x004A4C00 + 0xFBC),     # .sbss
+                 (0x004A5C00, 0x004A5C00 + 0x98EDC)]   # .bss
+RODATA = (0x00456900, 0x00456900 + 0x44718)
+GP = 0x004A30F0
+
+
 def name_progress(final):
-    """Functions and data symbols with real names (not func_/D_/jtbl_/lit_ placeholders)."""
+    """Functions with real names, and data objects with real names.
+
+    Data objects: every address in .data/.sdata/.sbss/.bss that the code refers to (a gp-relative offset or a
+    %hi/%lo/%gp_rel symbol in asm/), plus the data entries of config/symbol_addrs.txt there, plus the named
+    .rodata objects there (vtables, named tables). Literal pools (.lit4), string literals and jump tables
+    aren't counted: they never get names. A reference inside an object of known size (size: in
+    symbol_addrs.txt) counts as that object. Named = has a non-placeholder name in symbol_addrs.txt, so a
+    variable named only in C++ counts once its data entry is added there."""
     import re
     placeholder_func = re.compile(r"^func_[0-9A-Fa-f]{8}")
     funcs_total = len(final)
     funcs_named = sum(1 for r in final if not placeholder_func.match(r[1]))
-    placeholder_data = re.compile(r"^(D|jtbl|lit|literal)_[0-9A-Fa-f]{8}$")
-    data_total = data_named = 0
-    # data symbols: the shared data files, plus the constants units now own (dlabel in their
-    # asm/nonmatchings files: INCLUDE_RODATA files and jump tables migrated into functions)
-    paths = sorted((ROOT / "asm" / "data").glob("*.s")) + sorted((ROOT / "asm" / "nonmatchings").rglob("*.s"))
-    for path in paths:
-        for line in path.read_text(errors="replace").splitlines():
-            m = re.match(r"\s*dlabel\s+(\S+)", line) if "nonmatchings" in path.parts else                 re.match(r"\s*(?:glabel|dlabel)\s+(\S+)", line)
-            if m:
-                data_total += 1
-                if not placeholder_data.match(m.group(1)):
-                    data_named += 1
+    placeholder = re.compile(r"^(D|jtbl|lit|literal)_[0-9A-Fa-f]{8}$")
+
+    def in_data(a):
+        return any(lo <= a < hi for lo, hi in DATA_SECTIONS)
+
+    names, sized = {}, []                       # addr -> name; (start, end, name) for sized objects
+    by_name = {}
+    for line in (ROOT / "config" / "symbol_addrs.txt").read_text(errors="replace").splitlines():
+        m = re.match(r"\s*(\S+)\s*=\s*0x([0-9A-Fa-f]+)\s*;(.*)", line)
+        if not m or "type:func" in m.group(3):
+            continue
+        a = int(m.group(2), 16)
+        by_name[m.group(1)] = a
+        names[a] = m.group(1)
+        sz = re.search(r"size:0x([0-9A-Fa-f]+)", m.group(3))
+        if sz:
+            sized.append((a, a + int(sz.group(1), 16)))
+
+    refs = set()
+    sym = re.compile(r"%(?:hi|lo|gp_rel)\(([^)+]+)\)")
+    gp_off = re.compile(r"(-?0x[0-9A-Fa-f]+)\(\$gp\)|\$gp, (-?0x[0-9A-Fa-f]+)")
+    for path in list((ROOT / "asm").rglob("*.s")):
+        if "data" in path.parts and path.parent.name == "data":
+            continue                            # the data files themselves (labels, not references)
+        text = path.read_text(errors="replace")
+        for m in sym.finditer(text):
+            n = m.group(1)
+            a = int(n[2:], 16) if re.match(r"D_[0-9A-Fa-f]{8}$", n) else by_name.get(n)
+            if a is not None:
+                refs.add(a)
+        for m in gp_off.finditer(text):
+            refs.add((GP + int(m.group(1) or m.group(2), 16)) & 0xFFFFFFFF)
+
+    objects = set()
+    for a in refs | set(names):
+        if in_data(a):
+            owner = next((lo for lo, hi in sized if lo <= a < hi), a)
+            objects.add(owner)
+        elif RODATA[0] <= a < RODATA[1] and a in names and not placeholder.match(names[a]):
+            objects.add(a)                      # named rodata: vtables, tables
+    data_total = len(objects)
+    data_named = sum(1 for a in objects if a in names and not placeholder.match(names[a]))
     return funcs_named, funcs_total, data_named, data_total
 
 
@@ -318,7 +364,7 @@ def write_graphic(final, snapshot_date):
   </style>
   <rect width="{width}" height="{height}" rx="10" class="bg"/>
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
-  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(84, "Total matching", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes of code matched")}{bar(158, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(232, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of initialised data in C++ (.data, .rodata, .lit4, .sdata)")}{bar(306, "Function names", funcs_named, 0, funcs_total, f"{funcs_named:,} of {funcs_total:,} functions have real names (not func_ placeholders)")}{bar(380, "Variable names", vars_named, 0, vars_total, f"{vars_named:,} of {vars_total:,} data symbols have real names (not D_/jtbl_ placeholders)")}
+  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(84, "Total matching", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes of code matched")}{bar(158, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(232, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of initialised data in C++ (.data, .rodata, .lit4, .sdata)")}{bar(306, "Function names", funcs_named, 0, funcs_total, f"{funcs_named:,} of {funcs_total:,} functions have real names (not func_ placeholders)")}{bar(380, "Variable names", vars_named, 0, vars_total, f"{vars_named:,} of {vars_total:,} variables have real names (globals the code uses, named in symbol_addrs.txt)")}
 </svg>
 """
     GRAPHIC.parent.mkdir(exist_ok=True)
