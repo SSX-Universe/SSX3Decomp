@@ -48,6 +48,14 @@ INCLUDE_ASM("be/beintecon", func_00150A90);
 INCLUDE_ASM("be/beintecon", func_00150AE0);
 
 INCLUDE_ASM("be/beintecon", reduceMoney__16cBEEconInterfacei13eBECharactersUi);
+#ifdef SKIP_ASM
+// Same behaviour, partial: only the operand order of the final add differs. See docs/problematic_functions.md.
+// Only the two human profiles have money.
+int cBEEconInterface::reduceMoney(int profile, eBECharacters character, unsigned int amount)
+{
+    return profile < 2 ? cBELibrary::getCareer(profile, character).mMoney -= amount : 0;
+}
+#endif
 
 INCLUDE_ASM("be/beintecon", func_00150B88);
 

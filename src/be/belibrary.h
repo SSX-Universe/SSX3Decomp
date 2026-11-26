@@ -233,7 +233,8 @@ public:
     /* 0x118 */ tBEMissionFlags mMissions[88];
     /* 0x278 */ char Unknown278[0x4];
     /* 0x27C */ eBELocationID locLastHub;
-    /* 0x280 */ char Unknown280[0x848];
+    /* 0x280 */ char Unknown280[0x844];
+    /* 0xAC4 */ int mMoney;
     /* 0xAC8 */ unsigned int mTotalMoneyEarned;
     /* 0xACC */ char UnknownACC[0xEC];
     /* 0xBB8 */ char mCareerHighlights[8];
@@ -246,6 +247,7 @@ class cBELibrary {
 public:
     static cBEProfileLib profileLib[][10]; // [profile][character] on the PS2 (cBEProfileLib[4] in the PSP)
     void newProfile(char profile);
+    static cBEProfileLib& getCareer(int profile, int character) { return profileLib[profile][character]; }
     static int getCharacterID(int rider);
     static int getCheatCharacterID(int rider);
     static int getProfileIndex(int rider);

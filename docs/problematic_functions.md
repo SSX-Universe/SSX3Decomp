@@ -265,6 +265,9 @@ the same table with profile 0 and a mission slot, matches. getLastHub
 (`profileLib[profile][playerDB[getPlayerID(rider)].cCharacterID].locLastHub`) has the same single swapped add.
 The (int, eBECharacters) overload, getTotalMoneyEarned__C16cBEEconInterfacei13eBECharacters (97.86% while profileLib
 has no data symbol, 98.57% with it), is the same: retail adds table to the summed indices as `addu v1, v1, v0`.
+reduceMoney__16cBEEconInterfacei13eBECharactersUi (98.12%) is the same swapped add. Tried: a reference accessor
+(, 98.12%), the direct subscript or pointer expression (86%), a local reference in an
+ (69%), and a nested ten-character row type (88%).
 
 ## ui/uistatestack: pop__13cUIStateStacki (85%)
 
