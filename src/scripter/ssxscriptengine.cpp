@@ -263,6 +263,12 @@ bool tNISList::IsPauseMenuAllowed()
 INCLUDE_ASM("scripter/ssxscriptengine", func_00277100);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsListFull__8tNISList);
+#ifdef SKIP_ASM
+bool tNISList::IsListFull()
+{
+    return mList.IsFull();
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsPlayingScriptOwner__8tNISListP17cScriptPlayerMain);
 #ifdef SKIP_ASM

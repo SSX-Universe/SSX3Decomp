@@ -189,6 +189,7 @@ public:
     int GetNumEntries();
     T& operator[](int index);
     bool IsEmpty();
+    bool IsFull();
 
     T mBuffer[N];
     int mHeadIndex;
@@ -199,6 +200,7 @@ public:
 // A queue of scripted sequences (NIS). Size 0xCC; the PSP layout up to mState.
 struct tNISList {
     bool IsPauseMenuAllowed();
+    bool IsListFull();
     void Pause(bool pauseList);
     void DoPause(bool pauseList, bool isPauseOnLoading);
     int GetLength();
