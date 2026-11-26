@@ -22,6 +22,7 @@ public:
     void purge();
     void reset();
     void cancelStreamRequest(unsigned int hull);
+    int decompressChunk(char* dst, int dstSize, const char* src);
     void setBandWidthLimit(int bytesPerSecond);
     void limitBandWidth(bool limit) { m_bLimitBandWidth = limit; }
 
