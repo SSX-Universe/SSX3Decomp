@@ -196,6 +196,12 @@ void func_001D93D0() {}
 #endif
 
 INCLUDE_ASM("fe/fememcard", onLoseTransition__10cFEMemCard);
+#ifdef SKIP_ASM
+bool cFEMemCard::onLoseTransition()
+{
+    return mState == 6;
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", triggerArrowPulse__10cFEMemCardPCcT1);
 

@@ -10,6 +10,7 @@ class cMCOverlayManager;
 class cFEMemCard {
 public:
     void updateSkip();
+    bool onLoseTransition();
     void exit();
     void exitSave();
     int checkNextAvailableDevice(cMCOverlayManager* manager, int device, bool previous);
