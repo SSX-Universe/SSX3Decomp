@@ -19,6 +19,8 @@ struct tBEStatDB {
 // The back end's statistics interface. Size 0x10. Only what decompiled code uses is declared.
 class cBEStatInterface : public cBEInterface {
 public:
+    int getStatLevel(int rider) const;
+    void setStatLevel(int rider, int level);
     void setSpeed(int rider, int value);
     void setAccel(int rider, int value);
     void setTrick(int rider, int value);

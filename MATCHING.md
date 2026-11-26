@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,235 | 14.81% |
+| Matching | 2,237 | 14.82% |
 | Partial | 47 | 0.31% |
-| Not started | 12,810 | 84.88% |
+| Not started | 12,808 | 84.87% |
 | **Total** | **15,092** | |
 
-Code matched: 151,520 of 3,321,884 bytes (4.56%).
+Code matched: 152,032 of 3,321,884 bytes (4.58%).
 
 ## Per-file summary
 
@@ -46,6 +46,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fememcard` | 17 | 1 | 48 | 66 |
 | `world/worldcache` | 18 | 0 | 22 | 40 |
 | `be/beintnewrace` | 16 | 1 | 13 | 30 |
+| `be/beintstat` | 17 | 0 | 22 | 39 |
 | `sound/bankmanager` | 17 | 0 | 12 | 29 |
 | `world/worldview` | 15 | 2 | 11 | 28 |
 | `ai/ai` | 16 | 0 | 44 | 60 |
@@ -53,7 +54,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fefullkeyboard` | 16 | 0 | 32 | 48 |
 | `render/particle` | 16 | 0 | 30 | 46 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
-| `be/beintstat` | 15 | 0 | 24 | 39 |
 | `object/modifierblock` | 15 | 0 | 13 | 28 |
 | `path/pathsys` | 15 | 0 | 16 | 31 |
 | `ui/uiscreen` | 15 | 0 | 23 | 38 |
@@ -5645,7 +5645,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintstat`
 
-15 matching, 0 partial, 24 not started (39 total)
+17 matching, 0 partial, 22 not started (39 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5656,6 +5656,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEStatInterface::getSpin(int) const` | Matching | 100.00% | 96 |
 | `cBEStatInterface::getToughness(int) const` | Matching | 100.00% | 96 |
 | `cBEStatInterface::getStability(int) const` | Matching | 100.00% | 96 |
+| `cBEStatInterface::getStatLevel(int) const` | Matching | 98.84% | 344 |
+| `cBEStatInterface::setStatLevel(int, int)` | Matching | 97.62% | 168 |
 | `cBEStatInterface::setSpeed(int, int)` | Matching | 96.43% | 112 |
 | `cBEStatInterface::setAccel(int, int)` | Matching | 96.43% | 112 |
 | `cBEStatInterface::setTrick(int, int)` | Matching | 96.43% | 112 |

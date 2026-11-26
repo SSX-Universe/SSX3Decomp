@@ -169,8 +169,39 @@ int cBEStatInterface::getStability(int rider) const
 #endif
 
 INCLUDE_ASM("be/beintstat", getStatLevel__C16cBEStatInterfacei);
+#ifdef SKIP_ASM
+// The average of the seven attributes, each counted in steps of 5; at least 1.
+int cBEStatInterface::getStatLevel(int rider) const
+{
+    int total = getAccel(rider) / 5;
+    total += getEdging(rider) / 5;
+    total += getSpeed(rider) / 5;
+    total += getSpin(rider) / 5;
+    total += getToughness(rider) / 5;
+    total += getStability(rider) / 5;
+    total += getTrick(rider) / 5;
+    int level = total / 7;
+    if (level <= 0) {
+        level = 1;
+    }
+    return level;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", setStatLevel__16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+void cBEStatInterface::setStatLevel(int rider, int level)
+{
+    int value = level * 5;
+    setAccel(rider, value);
+    setEdging(rider, value);
+    setSpeed(rider, value);
+    setSpin(rider, value);
+    setToughness(rider, value);
+    setStability(rider, value);
+    setTrick(rider, value);
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", func_00148B50);
 
