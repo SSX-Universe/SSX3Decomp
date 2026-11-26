@@ -79,6 +79,7 @@ public:
     void setState(int state, int startupFlag, bool update);
     void updateState();
     cAI* getAI() { return AI; }
+    cUIEngine* getUI() { return UI; }
     cFont* getDebugFont() { return DebugFont; }
     cMenuSys* getMenuSys() { return MenuSys; }
     int getCurrentState();
