@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "object/movenode.h"
+#include "object/instancenode.h"
 
 // What a particle node is made from; the same layout as tAddParticleData.
 struct tMakeParticleData : public tAddParticleData {
@@ -23,6 +24,7 @@ class cMultiParticle {
 public:
     ~cMultiParticle();
     void update();
+    void remInst(tResourceID resourceID);
     void addInst(tResourceID resourceID);
 
     /* 0x00 */ char Unknown00[0x10];
@@ -33,6 +35,7 @@ public:
 class cMultiParticleMan {
 public:
     void reset();
+    void remInst(int index, tResourceID resourceID);
     void addInst(int index, tResourceID resourceID);
 
     /* 0x0 */ cMultiParticle* Particles[4];
