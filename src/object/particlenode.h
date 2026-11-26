@@ -49,6 +49,7 @@ public:
 class cMultiParticleMan {
 public:
     cMultiParticleMan();
+    ~cMultiParticleMan();
     void reset();
     void update();
     void render();

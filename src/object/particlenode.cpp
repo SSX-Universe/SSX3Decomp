@@ -53,6 +53,15 @@ cMultiParticleMan::cMultiParticleMan()
 #endif
 
 INCLUDE_ASM("object/particlenode", _$_17cMultiParticleMan);
+#ifdef SKIP_ASM
+cMultiParticleMan::~cMultiParticleMan()
+{
+    for (int i = 0; i < 4; i++) {
+        delete Particles[i];
+    }
+    TheMultiParticleMan = 0;
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", addParticle__17cMultiParticleManiP13tParticleDatai);
 #ifdef SKIP_ASM
