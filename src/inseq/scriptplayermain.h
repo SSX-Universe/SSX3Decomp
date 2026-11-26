@@ -33,6 +33,7 @@ public:
     bool IsPlaying() { return mPlayState != 0; }
     bool IsPaused() { return mNumPaused > 0; }
     int GetNumUpdatesToEndLeft();
+    int GetScriptLength();
     void UpdateFrame();
     void Play(bool loopScript);
     void Stop();

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "eamath.h"
 #include "inseq/inseq.h"
 #include "scripter/scriptentity.h"
 #include "inseq/scriptplayermain.h"
@@ -427,6 +428,13 @@ int cScriptPlayerMain::GetNumEntities(const char* pData)
 INCLUDE_ASM("inseq/inseq", GetScriptLength__17cScriptPlayerMain);
 
 INCLUDE_ASM("inseq/inseq", GetNumUpdatesToEndLeft__17cScriptPlayerMain);
+#ifdef SKIP_ASM
+// The updates left before the script's last frame, at the current play speed (rounded up).
+int cScriptPlayerMain::GetNumUpdatesToEndLeft()
+{
+    return (int)EA::Math::fCeil((GetScriptLength() - mCurrFrame) / mPlaySpeed);
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetInSeqCommInterface__17cScriptPlayerMain);
 #ifdef SKIP_ASM

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,324 | 15.39% |
+| Matching | 2,325 | 15.39% |
 | Partial | 46 | 0.30% |
-| Not started | 12,735 | 84.31% |
+| Not started | 12,734 | 84.30% |
 | **Total** | **15,105** | |
 
-Code matched: 161,120 of 3,321,880 bytes (4.85%).
+Code matched: 161,224 of 3,321,880 bytes (4.85%).
 
 ## Per-file summary
 
@@ -39,7 +39,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replay` | 27 | 2 | 26 | 55 |
 | `object/movenode` | 28 | 0 | 33 | 61 |
 | `be/beintplayer` | 23 | 2 | 31 | 56 |
-| `inseq/inseq` | 23 | 0 | 88 | 111 |
+| `inseq/inseq` | 24 | 0 | 87 | 111 |
 | `ai/ai` | 21 | 0 | 39 | 60 |
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
@@ -6490,7 +6490,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-23 matching, 0 partial, 88 not started (111 total)
+24 matching, 0 partial, 87 not started (111 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6508,6 +6508,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerMain::GetHeader(char const *)` | Matching | 100.00% | 32 |
 | `cScriptPlayerMain::GetNumEntities(char const *)` | Matching | 100.00% | 8 |
 | `cScriptPlayerMain::GetInSeqCommInterface` | Matching | 100.00% | 32 |
+| `cScriptPlayerMain::GetNumUpdatesToEndLeft` | Matching | 96.15% | 104 |
 | `cScriptPlayerEntity::SetEntityVariation(int)` | Matching | 94.44% | 72 |
 | `cInSeq::UpdateFrame` | Matching | 93.75% | 64 |
 | `cScriptPlayerEntity::cScriptPlayerEntity(void)` | Matching | 92.86% | 56 |
