@@ -62,6 +62,7 @@ public:
     void setReplayState(tReplayState state);
     void stopReplay();
     void endReplay();
+    void startAutoReplay();
     void stopAutoReplay();
     void cancelMarkInstantReplay();
     void startInstantReplay();

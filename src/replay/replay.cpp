@@ -221,6 +221,14 @@ void cReplay::startInstantReplay()
 INCLUDE_ASM("replay/replay", func_00270670);
 
 INCLUDE_ASM("replay/replay", startAutoReplay__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::startAutoReplay()
+{
+    if (!AutoReplay && State != kStartAutoReplay) {
+        setReplayState(kStartAutoReplay);
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", stopAutoReplay__7cReplay);
 #ifdef SKIP_ASM
