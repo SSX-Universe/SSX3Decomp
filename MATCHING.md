@@ -12,11 +12,11 @@ Snapshot as of 2026-11-27.
 | | Count | % of total |
 |---|---|---|
 | Matching | 2,321 | 15.37% |
-| Partial | 46 | 0.30% |
-| Not started | 12,738 | 84.33% |
+| Partial | 47 | 0.31% |
+| Not started | 12,737 | 84.32% |
 | **Total** | **15,105** | |
 
-Code matched: 160,736 of 3,321,880 bytes (4.84%).
+Code matched: 160,784 of 3,321,880 bytes (4.84%).
 
 ## Per-file summary
 
@@ -43,10 +43,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ai` | 21 | 0 | 39 | 60 |
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
+| `fe/fememcard` | 18 | 1 | 47 | 66 |
 | `object/objnode` | 19 | 0 | 10 | 29 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `world/worldcache` | 19 | 0 | 21 | 40 |
-| `fe/fememcard` | 17 | 1 | 48 | 66 |
 | `be/beintnewrace` | 17 | 0 | 13 | 30 |
 | `be/beintstat` | 17 | 0 | 22 | 39 |
 | `fe/fefullkeyboard` | 17 | 0 | 31 | 48 |
@@ -552,7 +552,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharequip` | 1 | 0 | 46 | 47 |
 | `fe/festatedebug` | 1 | 0 | 1 | 2 |
 | `fe/ovstatelodge` | 1 | 0 | 4 | 5 |
-| `fe/ovstateprofile` | 1 | 0 | 12 | 13 |
+| `fe/ovstateprofile` | 0 | 1 | 12 | 13 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `intersect/tree` | 1 | 0 | 20 | 21 |
@@ -6109,7 +6109,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fememcard`
 
-17 matching, 1 partial, 48 not started (66 total)
+18 matching, 1 partial, 47 not started (66 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6120,6 +6120,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001D93D0()` | Matching | 100.00% | 8 |
 | `cFEMemCard::onLoseTransition` | Matching | 100.00% | 16 |
 | `func_001D9878()` | Matching | 100.00% | 8 |
+| `cFEMemCard::createReadBuffer(int)` | Matching | 96.56% | 128 |
 | `cFEMemCard::SetLoadPressed(bool)` | Matching | 95.79% | 96 |
 | `cFEMemCard::cancel` | Matching | 95.45% | 88 |
 | `cFEMemCard::onGainFocus(cUIState *)` | Matching | 95.42% | 96 |
@@ -6364,11 +6365,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstateprofile`
 
-1 matching, 0 partial, 12 not started (13 total)
+0 matching, 1 partial, 12 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cOVState_PROFILE::displayStatus` | Matching | 95.00% | 80 |
+| `cOVState_PROFILE::displayStatus` | Partial | 94.95% | 80 |
 
 ### `fe/ovstaterewardslist`
 

@@ -11,6 +11,7 @@ class cKeyboardPopup;
 // apart than in the PSP build. Only the members used by decompiled code are declared.
 class cFEMemCard : public cUIState {
 public:
+    void createReadBuffer(int size);
     virtual ~cFEMemCard();
     virtual void onDestroyScreen();
     virtual void onGainFocus(cUIState* pPrevState);
@@ -62,7 +63,10 @@ public:
     /* 0x1B0 */ bool mIsLoadWait;
     /* 0x1B4 */ char Unknown1B4[0xC];
     /* 0x1C0 */ int mState;
-    /* 0x1C4 */ char Unknown1C4[0x18];
+    /* 0x1C4 */ char Unknown1C4[0xC];
+    /* 0x1D0 */ char* mpReadBuffer; // PSP 0x138
+    /* 0x1D4 */ char* mpStartReadBuffer;
+    /* 0x1D8 */ char Unknown1D8[0x4];
     /* 0x1DC */ bool mIsSavePressed;
     /* 0x1E0 */ bool mIsDeletePressed;
     /* 0x1E4 */ bool mIsCancelPressed;
@@ -72,6 +76,8 @@ public:
     /* 0x1F4 */ bool mIsLoadPressed;
     /* 0x1F8 */ char Unknown1F8[0x1C];
     /* 0x214 */ int mScreenStatus;
+    /* 0x218 */ char Unknown218[0x10];
+    /* 0x228 */ int mBufferState; // eBufferState: 1 = a buffer is allocated
 };
 
 #endif /* FE_FEMEMCARD_H */

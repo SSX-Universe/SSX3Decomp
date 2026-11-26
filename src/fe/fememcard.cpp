@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "main/ssxapp.h"
 #include "main/memcard.h"
 #include "fe/fememcard.h"
@@ -301,6 +302,21 @@ void func_001D9878() {}
 INCLUDE_ASM("fe/fememcard", displayFileOK__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", createReadBuffer__10cFEMemCardi);
+#ifdef SKIP_ASM
+// Replaces the read buffer with a new one of size bytes.
+void cFEMemCard::createReadBuffer(int size)
+{
+    if (mBufferState == 1) {
+        delete[] mpStartReadBuffer;
+        mpStartReadBuffer = 0;
+        mBufferState = 0;
+    }
+    char* buffer = new ("read buffer", 0x100, 0) char[size];
+    mBufferState = 1;
+    mpReadBuffer = buffer;
+    mpStartReadBuffer = buffer;
+}
+#endif
 
 INCLUDE_RODATA("fe/fememcard", D_00467980);
 
