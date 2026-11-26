@@ -1,0 +1,532 @@
+#!/usr/bin/env python3
+"""Port the NTSC-U splat config and symbols to a PAL executable.
+
+The PAL builds (SLES_516.97 v1.00 and v2.00) are the same code as NTSC-U, built with the same compiler, with a
+few functions changed and everything after them shifted. This script finds where each NTSC function and data
+symbol landed in a PAL executable and writes that version's splat config and symbol file:
+
+    python3 scripts/pal_port.py eu100      writes config/eu100/ssx3_eu100.yaml and config/eu100/symbol_addrs.txt
+    python3 scripts/pal_port.py eu200      the same for v2.00
+
+How addresses are mapped:
+  - Code: each NTSC function (from the NTSC link, out/SLUS_207.72.elf, so run a full NTSC link first) is looked
+    up in the PAL .text by its instruction words with addresses masked out (jal targets and 16-bit immediates).
+    A function that isn't found word for word is placed between its neighbours and reported: those are the
+    functions PAL changed.
+  - Data: the matched function pairs give address pairs, from lui/%lo pairs, $gp offsets and jal targets.
+    A data address with no direct reference takes the shift of the closest referenced address below it.
+The NTSC config stays the source of truth: rerun this after changing config/ssx3_us.yaml or symbol_addrs.txt.
+"""
+import bisect, difflib, os, re, struct, subprocess, sys
+from collections import Counter, defaultdict
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NTSC_EXE = os.path.join(ROOT, "disc", "SLUS_207.72")
+NTSC_ELF = os.path.join(ROOT, "out", "SLUS_207.72.elf")
+VERSIONS = {
+    "eu100": ("disc_pal_v100/SLES_516.97", "SSX 3 (2003) (Europe) (v1.00)", "5cdfcd1c0265f438b8f89f7551fdfa718ea84525"),
+    "eu200": ("disc_pal_v200/SLES_516.97", "SSX 3 (2003) (Europe) (v2.00)", "fa2abfc5acbf3a10094901f0908b5e64e2960485"),
+}
+
+
+class Exe:
+    def __init__(self, path):
+        self.data = open(path, "rb").read()
+        self.sections = []                     # (name, vaddr, offset, size, type)
+        out = subprocess.check_output(["mips-linux-gnu-readelf", "-SW", path], text=True)
+        for line in out.splitlines():
+            m = re.match(r"\s*\[\s*\d+\]\s+(\S+)\s+(\S+)\s+([0-9a-f]{8})\s+([0-9a-f]{6})\s+([0-9a-f]{6})", line)
+            if m and m.group(1) != "NULL":
+                self.sections.append((m.group(1), int(m.group(3), 16), int(m.group(4), 16), int(m.group(5), 16),
+                                      m.group(2)))
+        self.by_name = {s[0]: s for s in self.sections}
+
+    def section_of(self, vaddr):
+        for s in self.sections:
+            if s[1] and s[1] <= vaddr < s[1] + max(s[3], 1):
+                return s
+        return None
+
+    def words(self, name):
+        _n, va, off, size, _t = self.by_name[name]
+        return va, list(struct.unpack_from(f"<{size // 4}I", self.data, off))
+
+    def vram_to_rom(self, vaddr):
+        s = self.section_of(vaddr)
+        if s is None or s[4] == "NOBITS":
+            return None
+        return s[2] + vaddr - s[1]
+
+
+def mask(w):
+    op = w >> 26
+    if op in (2, 3):                           # j / jal
+        return w & 0xFC000000
+    if op in (0, 0x1C, 0x10, 0x11, 0x12, 0x13):  # special, mmi, cop0-2: no address fields
+        return w
+    if op in (4, 5, 6, 7, 1, 0x14, 0x15, 0x16, 0x17):  # branches: relative offsets stay the same
+        return w
+    return w & 0xFFFF0000
+
+
+def sext(x):
+    return x - 0x10000 if x & 0x8000 else x
+
+
+def ntsc_symbols():
+    out = subprocess.check_output(["mips-linux-gnu-nm", "-n", NTSC_ELF], text=True)
+    syms = []
+    for line in out.splitlines():
+        p = line.split()
+        if len(p) == 3 and p[1] in "TDB":       # local symbols are only the compilers' gcc2_compiled. markers
+            syms.append((int(p[0], 16), p[2]))
+    return syms
+
+
+def gp_value(exe):
+    va, words = exe.words(".text")
+    i = (0x100148 - va) // 4
+    hi, lo = words[i] & 0xFFFF, words[i + 5] & 0xFFFF
+    return (hi << 16) + sext(lo)
+
+
+def map_code(ntsc, pal, funcs):
+    """funcs: sorted NTSC function start addresses in .text. Returns {ntsc_addr: pal_addr} for matched ones."""
+    nva, nw = ntsc.words(".text")
+    pva, pw = pal.words(".text")
+    nm = [mask(w) for w in nw]
+    pm = [mask(w) for w in pw]
+    index = defaultdict(list)                  # first 4 masked words -> PAL word indices
+    for i in range(len(pm) - 3):
+        index[tuple(pm[i:i + 4])].append(i)
+    ends = funcs[1:] + [nva + len(nw) * 4]
+    WINDOW = 0x8000                            # PAL code never moves further than this from NTSC
+
+    def same(i, j, k):
+        return 0 <= j and j + k <= len(pm) and pm[j:j + k] == nm[i:i + k]
+
+    # Pass 1: functions of 8+ words, searched near the running shift. Small functions are too common (stubs,
+    # thunks) to place on their own.
+    matched, delta = {}, 0
+    for start, end in zip(funcs, ends):
+        i, k = (start - nva) // 4, (end - start) // 4
+        if k < 8:
+            continue
+        for j in sorted((j for j in index.get(tuple(nm[i:i + 4]), []) if abs((j - i) * 4) <= WINDOW),
+                        key=lambda j: abs((j - i) * 4 - delta)):
+            if same(i, j, k):
+                delta = (j - i) * 4
+                matched[start] = pva + j * 4
+                break
+    # Functions keep their order in PAL, so drop matches that break it (a duplicate body found elsewhere):
+    # keep the longest run of matches whose PAL addresses increase with the NTSC ones.
+    size = dict(zip(funcs, (e - s for s, e in zip(funcs, ends))))
+    order = sorted(matched)
+    tails, tail_idx, parent = [], [], [None] * len(order)   # tails[L]: least PAL end of a chain of length L+1
+    for n, s in enumerate(order):
+        p = matched[s]
+        t = bisect.bisect_right(tails, p)                  # chains whose last match ends at or before p
+        parent[n] = tail_idx[t - 1] if t else None
+        e = p + size[s]
+        if t == len(tails):
+            tails.append(e), tail_idx.append(n)
+        elif e < tails[t]:
+            tails[t], tail_idx[t] = e, n
+    keep, n = set(), tail_idx[-1] if tail_idx else None
+    while n is not None:
+        keep.add(order[n])
+        n = parent[n]
+    matched = {s: p for s, p in matched.items() if s in keep}
+    # Pass 2: small functions, at the shift of the closest matched function before or after them, as long as
+    # that fits between the two.
+    big = sorted(matched)
+    unmatched, placed_end = [], pva
+    for start, end in zip(funcs, ends):
+        if start in matched:
+            placed_end = matched[start] + size[start]
+            continue
+        i, k = (start - nva) // 4, (end - start) // 4
+        if k <= 0:
+            continue
+        b = bisect.bisect_left(big, start)
+        lo = max(placed_end, matched[big[b - 1]] + size[big[b - 1]] if b > 0 else pva)
+        hi = matched[big[b]] if b < len(big) else pva + len(pw) * 4
+        shifts = []
+        if b > 0:
+            shifts.append(matched[big[b - 1]] - big[b - 1])
+        if b < len(big):
+            shifts.append(matched[big[b]] - big[b])
+        for d in shifts:
+            if lo <= start + d and start + d + k * 4 <= hi and same(i, i + d // 4, k):
+                matched[start] = start + d
+                placed_end = start + d + k * 4
+                break
+        else:
+            unmatched.append((start, end))
+    return matched, unmatched
+
+
+def address_pairs(ntsc, pal, matched, funcs, gp_n, gp_p):
+    nva, nw = ntsc.words(".text")
+    pva, pw = pal.words(".text")
+    votes = defaultdict(Counter)
+    ends = dict(zip(funcs, funcs[1:] + [nva + len(nw) * 4]))
+    for start, pstart in matched.items():
+        i, j, k = (start - nva) // 4, (pstart - pva) // 4, (ends[start] - start) // 4
+        hin, hip = {}, {}
+        for a, b in zip(nw[i:i + k], pw[j:j + k]):
+            op, rs, rt = a >> 26, (a >> 21) & 31, (a >> 16) & 31
+            if op == 3:
+                votes[((a & 0x3FFFFFF) << 2)][((b & 0x3FFFFFF) << 2)] += 1
+            elif op == 0x0F:                    # lui
+                hin[rt], hip[rt] = (a & 0xFFFF) << 16, (b & 0xFFFF) << 16
+            elif op in (0x09, 0x20, 0x21, 0x23, 0x24, 0x25, 0x27, 0x28, 0x29, 0x2B, 0x31, 0x35, 0x37, 0x39,
+                        0x3D, 0x3F, 0x1E, 0x1F):
+                if rs == 28:
+                    votes[gp_n + sext(a & 0xFFFF)][gp_p + sext(b & 0xFFFF)] += 1
+                elif rs in hin:
+                    votes[hin[rs] + sext(a & 0xFFFF)][hip[rs] + sext(b & 0xFFFF)] += 1
+                if op == 0x09 or op in (0x20, 0x21, 0x23, 0x24, 0x25, 0x27, 0x37):
+                    hin.pop(rt, None), hip.pop(rt, None)
+    pairs = {}
+    for n, c in votes.items():
+        p, cnt = c.most_common(1)[0]
+        pairs[n] = p
+    return pairs
+
+
+def section_words(exe, name):
+    _n, va, off, size, _t = exe.by_name[name]
+    return va, list(struct.unpack_from(f"<{size // 4}I", exe.data, off))
+
+
+def content_blocks(ntsc, pal, name, code_ptr):
+    """Align a data section of the two builds by content. Pointers into code are compared through the code
+    map (so two vtables with the same layout still differ); other pointers are masked, since all data moved.
+    Returns [(ntsc_addr, pal_addr, length)] of the matching runs."""
+    nva, nw = section_words(ntsc, name)
+    pva, pw = section_words(pal, name)
+    text = ntsc.by_name[".text"]
+    ptext = pal.by_name[".text"]
+    MASK = 0xDEADBEEF
+
+    def norm(w, is_ntsc):
+        lo, size = (text[1], text[3]) if is_ntsc else (ptext[1], ptext[3])
+        if lo <= w < lo + size:
+            return (code_ptr(w) or MASK - 1) if is_ntsc else w
+        return MASK if 0x100000 <= w < 0x02000000 else w
+
+    a = [norm(w, True) for w in nw]
+    b = [norm(w, False) for w in pw]
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    return [(nva + i * 4, pva + j * 4, n * 4) for i, j, n in sm.get_matching_blocks() if n]
+
+
+class Mapper:
+    CONTENT = (".data", ".rodata", ".lit4", ".sdata", ".gcc_except_table")
+
+    def __init__(self, ntsc, pal, code, pairs, code_ptr):
+        self.ntsc, self.pal = ntsc, pal
+        text = ntsc.by_name[".text"]
+        in_text = lambda a: text[1] <= a < text[1] + text[3]
+        import hashlib, json
+        key = hashlib.sha1(ntsc.data + pal.data + b"v2").hexdigest()[:16]
+        cache = os.path.join(ROOT, "build", f"pal_port_blocks_{key}.json")
+        if os.path.exists(cache):
+            self.blocks = [tuple(b) for b in json.load(open(cache))]
+        else:                                  # the diff takes a few minutes, so it is kept in build/
+            self.blocks = []
+            for name in self.CONTENT:
+                if name in ntsc.by_name and name in pal.by_name:
+                    self.blocks += content_blocks(ntsc, pal, name, code_ptr)
+            os.makedirs(os.path.dirname(cache), exist_ok=True)
+            json.dump(self.blocks, open(cache, "w"))
+        self.blocks.sort()
+        self.unsure = set()
+        self.block_keys = [b[0] for b in self.blocks]
+        # Code is mapped from matched functions only, initialised data by content; the lui/%lo pairs are left
+        # for .sbss/.bss, which have no content.
+        data = sorted((n, p) for n, p in pairs.items() if not in_text(n) and ntsc.section_of(n)
+                      and pal.section_of(p) and ntsc.section_of(n)[0] == pal.section_of(p)[0]
+                      and ntsc.section_of(n)[0] not in self.CONTENT)
+        self.points = sorted(self.monotonic(data) + list(code.items()))
+        self.keys = [p[0] for p in self.points]
+
+    REMOVED = object()
+
+    def content(self, addr):
+        """PAL address of NTSC data, REMOVED when PAL deleted it, None when there's nothing to go on."""
+        i = bisect.bisect_right(self.block_keys, addr) - 1
+        if i < 0:
+            return None
+        n, p, length = self.blocks[i]
+        sec = self.ntsc.section_of(addr)
+        if self.ntsc.section_of(n) != sec:
+            return None
+        if addr < n + length:
+            return p + (addr - n)
+        # Between two matching runs: data PAL changed. If PAL's side of the gap is empty, it was deleted; if
+        # both sides are the same size, it was changed in place; otherwise keep it at the start of the gap
+        # only if it starts the gap, and report the rest.
+        if i + 1 < len(self.blocks) and self.ntsc.section_of(self.blocks[i + 1][0]) == sec:
+            gap_n, gap_p = self.blocks[i + 1][0] - (n + length), self.blocks[i + 1][1] - (p + length)
+        else:
+            gap_n = gap_p = None
+        if gap_p == 0:
+            return self.REMOVED
+        if gap_n == gap_p or addr == n + length:
+            return p + length + (addr - n - length)
+        self.unsure.add(addr)
+        return p + length + min(addr - n - length, max(gap_p - 4, 0))
+
+    @staticmethod
+    def monotonic(points):
+        """The longest run of (ntsc, pal) pairs in which both addresses increase. Data keeps its order between
+        versions, so a pair out of line comes from a misread lui/%lo pair."""
+        tails, idx, parent = [], [], [None] * len(points)
+        for n, (_a, p) in enumerate(points):
+            t = bisect.bisect_left(tails, p)
+            parent[n] = idx[t - 1] if t else None
+            if t == len(tails):
+                tails.append(p), idx.append(n)
+            else:
+                tails[t], idx[t] = p, n
+        keep, n = [], idx[-1] if idx else None
+        while n is not None:
+            keep.append(points[n])
+            n = parent[n]
+        return keep[::-1]
+
+    def __call__(self, addr):
+        sec = self.ntsc.section_of(addr)
+        if sec is not None and sec[0] in self.CONTENT:
+            p = self.content(addr)
+            if p is self.REMOVED:
+                return None
+            if p is not None:
+                return p
+        i = bisect.bisect_right(self.keys, addr) - 1
+        while i >= 0:
+            n, p = self.points[i]
+            if self.ntsc.section_of(n) == sec:
+                return p + (addr - n)
+            if sec is not None and n < sec[1]:
+                break
+            i -= 1
+        if sec is not None:                    # nothing referenced yet in this section: map by section start
+            psec = self.pal.by_name.get(sec[0])
+            if psec:
+                return psec[1] + addr - sec[1]
+        return addr
+
+
+MARKER = re.compile(r"_(ROM_START|ROM_END|VRAM|VRAM_END|DATA_START|DATA_END|DATA_SIZE|TEXT_START|TEXT_END|TEXT_SIZE|"
+                    r"RODATA_START|RODATA_END|RODATA_SIZE|BSS_START|BSS_END|BSS_SIZE|s)$")
+
+
+def read_overrides(ver):
+    """config/<ver>/port_overrides.txt: `name = 0xADDR` places an NTSC function (or adds a PAL-only one),
+    `name = removed` drops one. Used for the changed code the automatic mapping can't place."""
+    path = os.path.join(ROOT, "config", ver, "port_overrides.txt")
+    out = {}
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            line = line.split("//")[0].strip()
+            if line:
+                name, val = (x.strip() for x in line.split("=", 1))
+                out[name] = None if val == "removed" else int(val, 16)
+    return out
+
+
+def place_changed(funcs, code, unmatched, names, overrides, ends):
+    """Give each unmatched NTSC function a PAL address (or None if PAL removed it). A gap holding one NTSC
+    function is that function, changed in place; a gap PAL emptied is removed code; anything else must be
+    in the overrides file. Returns ({ntsc_addr: pal_addr or None}, [problems])."""
+    placed, problems = {}, []
+    um = {s for s, _e in unmatched}
+    size = dict(zip(funcs, (e - s for s, e in zip(funcs, ends))))
+    i = 0
+    while i < len(funcs):
+        if funcs[i] not in um:
+            i += 1
+            continue
+        j = i
+        while j < len(funcs) and funcs[j] in um:
+            j += 1
+        group = funcs[i:j]
+        prev = funcs[i - 1]
+        pstart = code[prev] + size[prev]
+        pend = code[funcs[j]] if j < len(funcs) else None
+        for f in group:
+            if names[f] in overrides:
+                placed[f] = overrides[names[f]]
+        rest = [f for f in group if f not in placed]
+        if rest:
+            if pend == pstart:
+                for f in rest:
+                    placed[f] = None
+            elif len(group) == 1:
+                placed[group[0]] = pstart
+            else:
+                problems.append(f"PAL {pstart:08X}-{pend:08X}: place " + ", ".join(names[f] for f in rest))
+        i = j
+    return placed, problems
+
+
+def pal_only_gaps(funcs, code, placed, ends, pal):
+    """PAL code that no NTSC function was mapped to (new functions or padding), as (start, end) ranges."""
+    size = dict(zip(funcs, (e - s for s, e in zip(funcs, ends))))
+    starts = sorted([(p, s) for s, p in code.items()] + [(p, s) for s, p in placed.items() if p is not None])
+    gaps = []
+    for (p, s), (q, _t) in zip(starts, starts[1:]):
+        end = p + size[s] if s in code else None
+        if end is not None and end < q:
+            gaps.append((end, q))
+    return gaps
+
+
+def main():
+    ver = sys.argv[1] if len(sys.argv) > 1 else "eu100"
+    write = "--write" in sys.argv
+    pal_path, title, sha = VERSIONS[ver]
+    ntsc, pal = Exe(NTSC_EXE), Exe(os.path.join(ROOT, pal_path))
+    syms = ntsc_symbols()
+    names = {}
+    for a, n in syms:
+        names.setdefault(a, n)
+    tva, tw = ntsc.words(".text")
+    tend = tva + len(tw) * 4
+    funcs = sorted({a for a, n in syms if tva <= a < tend})
+    ends = funcs[1:] + [tend]
+    code, unmatched = map_code(ntsc, pal, funcs)
+    gp_n, gp_p = gp_value(ntsc), gp_value(pal)
+    pairs = address_pairs(ntsc, pal, code, funcs, gp_n, gp_p)
+    overrides = read_overrides(ver)
+    placed, problems = place_changed(funcs, code, unmatched, names, overrides, ends)
+
+    def code_ptr(a):
+        f = funcs[bisect.bisect_right(funcs, a) - 1]
+        base = code.get(f, placed.get(f))
+        return None if base is None else base + (a - f)
+
+    mapper = Mapper(ntsc, pal, code, pairs, code_ptr)
+    print(f"{ver}: {len(code)}/{len(funcs)} code symbols matched word for word, {len(unmatched)} changed "
+          f"({sum(1 for v in placed.values() if v is None)} removed in PAL); gp {gp_n:#x} -> {gp_p:#x}")
+    for s, _e in unmatched:
+        p = placed.get(s, "?")
+        print(f"  changed: {s:08X} {names[s]:<50} -> " + ("removed" if p is None else p if p == "?" else f"{p:08X}"))
+    pal_only = {n: a for n, a in overrides.items() if a is not None and n not in set(names.values())}
+    for start, end in pal_only_gaps(funcs, code, placed, ends, pal):
+        known = [n for n, a in pal_only.items() if start <= a < end]
+        print(f"  PAL-only code {start:08X}-{end:08X} ({end - start:#x})" + (f": {', '.join(known)}" if known else ""))
+    for p in problems:
+        print("  NEEDS OVERRIDE:", p)
+
+    def map_addr(a):
+        if tva <= a < tend:
+            f = funcs[bisect.bisect_right(funcs, a) - 1]
+            base = code.get(f, placed.get(f))
+            return None if base is None else base + (a - f)
+        return mapper(a)
+
+    removed_data = [n for a, n in syms if not tva <= a < tend and not MARKER.search(n) and mapper(a) is None]
+    used = set()
+    for root, _d, files in os.walk(os.path.join(ROOT, "src")):
+        for f in files:
+            if f.endswith((".cpp", ".c")):
+                prev = ""
+                for line in open(os.path.join(root, f), encoding="utf-8", errors="replace"):
+                    m = re.match(r"\s*INCLUDE_(?:ASM|RODATA)\([^,]+,\s*(\w+)\)", line)
+                    if m and not prev.startswith("#ifdef VERSION_US"):   # guarded ones are already handled
+                        used.add(m.group(1))
+                    if line.strip():
+                        prev = line.strip()
+    removed_funcs = [names[s] for s, p in placed.items() if p is None]
+    print(f"  removed data: {len(removed_data)} symbols; changed-size data symbols: {len(mapper.unsure)}")
+    for n in removed_data + removed_funcs:
+        if n in used:
+            print(f"  NEEDS #if VERSION_US: {n} is removed in PAL but the source includes it")
+    for a in sorted(mapper.unsure):
+        print(f"  unsure data placement: {names.get(a, hex(a))}")
+
+    if not write:
+        return ver, title, sha, ntsc, pal, mapper, code, unmatched
+    if problems:
+        sys.exit("not writing: add the overrides above first")
+    outdir = os.path.join(ROOT, "config", ver)
+    os.makedirs(outdir, exist_ok=True)
+
+    # Symbols: every NTSC symbol (named or splat's auto names, which the source refers to) at its PAL address.
+    attrs = {}
+    for line in open(os.path.join(ROOT, "config", "symbol_addrs.txt"), encoding="utf-8"):
+        m = re.match(r"\s*(\S+)\s*=\s*0x[0-9A-Fa-f]+\s*;(.*)$", line)
+        if m:
+            attrs[m.group(1)] = m.group(2).strip()
+    changed = {names[s] for s, _e in unmatched}
+    out, seen, seen_addr = [], set(), set()
+    for a, n in syms:
+        if MARKER.search(n) or n in seen or n.startswith("."):
+            continue
+        p = map_addr(a)
+        if p is None or p in seen_addr:
+            continue
+        seen.add(n), seen_addr.add(p)
+        extra = attrs.get(n, "//type:func" if tva <= a < tend and a in set(funcs) else "")
+        if n in changed:
+            extra = re.sub(r"\s*size:0x[0-9A-Fa-f]+", "", extra)
+        out.append((p, f"{n} = 0x{p:08X}; {extra}".rstrip()))
+    for n, a in pal_only.items():
+        out.append((a, f"{n} = 0x{a:08X}; //type:func"))
+    out.sort()
+    with open(os.path.join(outdir, "symbol_addrs.txt"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(line for _a, line in out) + "\n")
+
+    # Splat config: the NTSC one with every file offset moved to the PAL address of the same place.
+    def map_rom(rom):
+        s = next((s for s in ntsc.sections if s[4] != "NOBITS" and s[1] and s[2] <= rom < s[2] + s[3]), None)
+        if s is None:
+            return None
+        p = map_addr(s[1] + rom - s[2])
+        return None if p is None else pal.vram_to_rom(p)
+
+    yaml = open(os.path.join(ROOT, "config", "ssx3_us.yaml"), encoding="utf-8").read()
+    yaml = yaml.replace("name: SSX 3 (2003) (USA)", f"name: {title}")
+    yaml = re.sub(r"sha1: \w+", f"sha1: {sha}", yaml, count=1)
+    b = f"build/{ver}"
+    for key, val in (("basename", "SLES_516.97"), ("target_path", pal_path), ("elf_path", f"{b}/SLES_516.97"),
+                     ("base_path", "../../"), ("asm_path", f"{b}/asm"), ("build_path", f"{b}/obj"),
+                     ("undefined_funcs_auto_path", f"{b}/undefined_funcs_auto.txt"),
+                     ("undefined_syms_auto_path", f"{b}/undefined_syms_auto.txt"),
+                     ("symbol_addrs_path", f"[ config/{ver}/symbol_addrs.txt, config/lib_symbol_addrs.txt ]")):
+        yaml, n = re.subn(rf"^(\s+){key}: .*$", rf"\g<1>{key}: {val}", yaml, count=1, flags=re.M)
+        assert n, key
+    # Splat's own names for PAL addresses get a prefix, so they can't clash with the NTSC names the source uses.
+    yaml = yaml.replace("  extensions_path:", f"  ld_script_path: {b}/SLES_516.97.ld\n  cache_path: {b}/.splache\n"
+                                                f"  symbol_name_format: {ver.upper()}_$VRAM\n"
+                                                f"  symbol_name_format_no_rom: {ver.upper()}_$VRAM_$SEG\n"
+                                                f"  extensions_path:", 1)
+    lines, prev_rom, dropped = [], -1, []
+    for line in yaml.split("\n"):
+        m = re.match(r"^(\s*- \[)0x([0-9A-Fa-f]+)(.*)$", line)
+        if m:
+            rom = int(m.group(2), 16)
+            if m.group(3) == "]":                          # end of the file
+                line = f"{m.group(1)}0x{len(pal.data):X}]"
+            elif rom >= 0x1000:
+                new = map_rom(rom)
+                if new is None or new <= prev_rom and not line.rstrip().endswith("bss]"):
+                    dropped.append(line.strip())
+                    continue
+                line = f"{m.group(1)}0x{new:x}{m.group(3)}"
+                prev_rom = new
+        lines.append(line)
+    with open(os.path.join(outdir, f"ssx3_{ver}.yaml"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"# Generated by scripts/pal_port.py {ver} --write from config/ssx3_us.yaml. Don't edit by hand.\n"
+                 + "\n".join(lines))
+    print(f"wrote config/{ver}/ssx3_{ver}.yaml ({len(dropped)} subsegments dropped) and symbol_addrs.txt ({len(out)})")
+    for d in dropped:
+        print("  dropped:", d)
+
+
+if __name__ == "__main__":
+    main()

@@ -103,7 +103,9 @@ INCLUDE_RODATA("main/gamemode", D_0047C878);
 
 INCLUDE_RODATA("main/gamemode", D_0047C948);
 
+#ifdef VERSION_US // vtable of the progressive-scan front-end state, which PAL removed
 INCLUDE_RODATA("main/gamemode", D_0047CA18);
+#endif
 
 INCLUDE_RODATA("main/gamemode", D_0047CAE8);
 

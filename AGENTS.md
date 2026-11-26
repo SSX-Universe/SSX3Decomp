@@ -45,6 +45,18 @@ python3 configure.py -c && ninja        # full link: out/SLUS_207.72 must match 
 
 After a full link, re-run `python3 configure.py -c -o && ninja` to get back to the objdiff setup.
 
+**PAL builds (set up, not part of the regular work yet).** Agents keep working on NTSC-U only and don't touch
+`config/eu100/`, `config/eu200/` or the `VERSION_*` guards. For reference:
+
+```sh
+python3 configure.py -c --version eu100 && ninja -f build/eu100/build.ninja   # out: build/eu100/out/SLES_516.97
+```
+
+Each PAL version builds from the same source into `build/<version>/`, with `-DVERSION_EU100` / `-DVERSION_EU200`
+(NTSC-U gets `-DVERSION_US`). Its splat config and symbols in `config/<version>/` are generated from the NTSC
+ones by `scripts/pal_port.py <version> --write` (after a full NTSC link). Code that only one version has goes
+under `#ifdef VERSION_US` and similar. PAL v1.00 links byte-identical; PAL v2.00 still needs its port overrides.
+
 ## Rules that keep the build matching
 
 - Keep each `INCLUDE_ASM` line when adding C++. The linked build uses the asm, objdiff compares the C++.
@@ -91,7 +103,8 @@ or another agent, will review everything listed there.
   `disc_koreademo`, `disc_SSX3PS2Demo`) still contain assert strings. They have already given file names
   and splits. The next pass will go through the remaining asserts to recover more variable, member and
   parameter names, then add them to `symbol_addrs.txt`, the headers and `docs/notes/`.
-- **PAL builds.** After NTSC-U, support the PAL 1.0 and PAL 2.0 executables from the same source tree.
+- **PAL builds.** After NTSC-U, support the PAL 1.0 and PAL 2.0 executables from the same source tree. The
+  build setup is in place (see Building); PAL v1.00 already links byte-identical.
   Each version will be selected with a compile/configure flag (a version define plus its own splat
   config and symbol file), and each will be checked for a byte-identical build the same way NTSC-U is.
 - **Review build debug menu.** After the PAL builds, the review build will be added, but only for its debug

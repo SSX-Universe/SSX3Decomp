@@ -107,6 +107,8 @@ scripts/verify_build.sh                 # does the full link and prints IDENTICA
 
 After a full link, run `python3 configure.py -c -o && ninja` again to get back to the objdiff setup.
 
+The PAL versions build from the same source with `--version eu100` or `--version eu200` (see [AGENTS.md](AGENTS.md)).
+
 ## Contributing
 
 - [docs/decomp_workflow.md](docs/decomp_workflow.md): picking functions, recovering names and layouts, checking

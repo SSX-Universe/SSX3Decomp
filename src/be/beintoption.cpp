@@ -38,6 +38,11 @@ void cBEOptionInterface::revert()
 
 INCLUDE_ASM("be/beintoption", defaultSound__18cBEOptionInterface);
 
+#ifndef VERSION_US
+// PAL's defaultGame has a jump table, which comes out with its asm. Its string D_0045A6B0 comes first in
+// retail .rodata, so it has to be included before the function.
+INCLUDE_RODATA("be/beintoption", D_0045A6B0);
+#endif
 INCLUDE_ASM("be/beintoption", defaultGame__18cBEOptionInterface);
 
 INCLUDE_ASM("be/beintoption", defaultHUD__18cBEOptionInterface);
@@ -92,7 +97,9 @@ INCLUDE_ASM("be/beintoption", func_0014F810);
 
 INCLUDE_ASM("be/beintoption", func_0014F870);
 
+#ifdef VERSION_US
 INCLUDE_RODATA("be/beintoption", D_0045A6B0);
+#endif
 
 INCLUDE_RODATA("be/beintoption", D_0045A6C0);
 

@@ -1,6 +1,15 @@
 #ifndef INCLUDE_ASM_H
 #define INCLUDE_ASM_H
 
+/* Where splat writes the retail asm of each version (configure.py --version). */
+#if defined(VERSION_EU100)
+#define ASM_ROOT "build/eu100/asm"
+#elif defined(VERSION_EU200)
+#define ASM_ROOT "build/eu200/asm"
+#else
+#define ASM_ROOT "asm"
+#endif
+
 #if !defined(SPLAT) && !defined(M2CTX) && !defined(PERMUTER) && !defined(SKIP_ASM)
 #ifndef INCLUDE_ASM
 #define INCLUDE_ASM(FOLDER, NAME)                                       \
@@ -10,7 +19,7 @@
         "   .set noreorder\n"                                           \
         "   .globl\t" #NAME "\n"                                        \
         "   .ent\t" #NAME "\n"                                          \
-        "   .include \"asm/nonmatchings/" FOLDER "/" #NAME ".s\"\n"     \
+        "   .include \"" ASM_ROOT "/nonmatchings/" FOLDER "/" #NAME ".s\"\n"     \
         "   .set reorder\n"                                             \
         "   .set at\n"                                                  \
         "   .end\t" #NAME                                               \
@@ -20,7 +29,7 @@
 #define INCLUDE_RODATA(FOLDER, NAME)                                    \
     __asm__(                                                            \
         ".section .rodata\n"                                            \
-        "    .include \"asm/nonmatchings/" FOLDER "/" #NAME ".s\"\n"    \
+        "    .include \"" ASM_ROOT "/nonmatchings/" FOLDER "/" #NAME ".s\"\n"    \
         ".section .text"                                                \
     )
 #endif

@@ -515,9 +515,13 @@ INCLUDE_RODATA("main/ssxapp", D_0047AA78);
 
 INCLUDE_RODATA("main/ssxapp", D_0047AA90);
 
+#ifdef VERSION_US // PAL has no SPD dial-up modem support
 INCLUDE_RODATA("main/ssxapp", D_0047AAA0);
+#endif
 
+#ifdef VERSION_US // PAL has no SPD dial-up modem support
 INCLUDE_RODATA("main/ssxapp", D_0047AAC8);
+#endif
 
 INCLUDE_RODATA("main/ssxapp", D_0047AAD8);
 
