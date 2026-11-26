@@ -20,6 +20,7 @@ public:
     tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const;
     void resetMap();
     int getNumGlobalScripts(unsigned int section) const;
+    int getNumMissionScripts(unsigned int section) const;
     const tWScriptGlobalData* getGlobalScripts(unsigned int section) const;
     int getNumProcessScripts(unsigned int section) const;
     const tWScriptProcessData* getProcessScripts(unsigned int section) const;

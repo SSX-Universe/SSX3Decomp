@@ -17,6 +17,7 @@ public:
     const char* getWScriptScript(unsigned int index) const;
     int getNumProcessScripts() const;
     int getNumGlobalScripts() const;
+    int getNumMissionScripts() const;
     const tWScriptGlobalData* getGlobalScripts() const;
     tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const;
     const tWScriptProcessData* getProcessScripts() const;
