@@ -69,6 +69,14 @@ INCLUDE_ASM("animation/rideranimbase", func_00311D88);
 INCLUDE_ASM("animation/rideranimbase", func_00311E38);
 
 INCLUDE_ASM("animation/rideranimbase", blendOutAll__14cRiderAnimBase18tAIAnimSequencerIDf);
+#ifdef SKIP_ASM
+void cRiderAnimBase::blendOutAll(tAIAnimSequencerID sequencer, float blendTime)
+{
+    Sequencer[sequencer].removeAllEndTriggers(0x3F);
+    Sequencer[sequencer].fadeOutAndExpireAll(blendTime);
+    CurrentAnimID[sequencer] = kAID_Invalid;
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", onInput__14cRiderAnimBaseP14cAnimSequencer9tAIAnimIDG7tAnimIDbfi);
 

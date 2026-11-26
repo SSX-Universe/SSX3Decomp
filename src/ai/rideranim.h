@@ -67,6 +67,7 @@ class cRiderAnimBase {
 public:
     void updateAnimation(float timeWarp, bool minimalOnly);
     void expireAnimation();
+    void blendOutAll(tAIAnimSequencerID sequencer, float blendTime);
     static void initAIAnimEventMap();
     cAnimSequence* getCurrentAnimSequence(tAIAnimSequencerID sequencer);
     void playInto(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
