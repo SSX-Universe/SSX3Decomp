@@ -36,6 +36,14 @@ void cRenderStateMan::resolveIrradianceName(tWPNameField& name)
 INCLUDE_ASM("visualfx/renderstateman", Irradiance__15cRenderStateManRC12tWPNameField);
 
 INCLUDE_ASM("visualfx/renderstateman", SunPitchOffset__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SunPitchOffset(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[5]->m_data;
+    return data->SunPitchOffset();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SunYawOffset__15cRenderStateMan19eRenderStateQueryId);
 
