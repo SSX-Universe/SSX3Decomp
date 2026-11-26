@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,296 | 15.21% |
+| Matching | 2,297 | 15.22% |
 | Partial | 47 | 0.31% |
-| Not started | 12,749 | 84.48% |
+| Not started | 12,748 | 84.47% |
 | **Total** | **15,092** | |
 
-Code matched: 157,328 of 3,321,884 bytes (4.74%).
+Code matched: 157,448 of 3,321,884 bytes (4.74%).
 
 ## Per-file summary
 
@@ -138,6 +138,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/memman` | 4 | 0 | 2 | 6 |
 | `fe/festatetitle` | 4 | 0 | 3 | 7 |
 | `fe/ovstaterewardslist` | 4 | 0 | 4 | 8 |
+| `input/padcache` | 4 | 0 | 1 | 5 |
 | `replay/replaycache` | 4 | 0 | 7 | 11 |
 | `scripter/scsndmgr` | 4 | 0 | 4 | 8 |
 | `sound/audiointerface` | 4 | 0 | 5 | 9 |
@@ -158,7 +159,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateprofile` | 3 | 0 | 15 | 18 |
 | `fe/ovstatemission` | 3 | 0 | 3 | 6 |
 | `input/inputmap` | 3 | 0 | 4 | 7 |
-| `input/padcache` | 3 | 0 | 2 | 5 |
 | `main/occlude` | 3 | 0 | 1 | 4 |
 | `main/ssxapp` | 3 | 0 | 14 | 17 |
 | `network/commchannel` | 3 | 0 | 0 | 3 |
@@ -6465,12 +6465,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/padcache`
 
-3 matching, 0 partial, 2 not started (5 total)
+4 matching, 0 partial, 1 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPadCache::nextInput` | Matching | 100.00% | 64 |
 | `cPadCache::flush(void) const` | Matching | 100.00% | 64 |
+| `cPadCache::purge` | Matching | 96.67% | 120 |
 | `cPadCache::clearAllVibrations` | Matching | 96.15% | 104 |
 
 ### `input/ps2pad`

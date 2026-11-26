@@ -6,6 +6,7 @@
 // One game pad. Only what decompiled code uses is declared.
 class cPadDevice {
 public:
+    virtual ~cPadDevice();
     void clearAllVibrations();
 };
 
@@ -16,6 +17,7 @@ public:
     bool nextInput();
     int numPads() const { return NumPadDevices; }
     void clearAllVibrations();
+    void purge();
 
     /* 0x0000 */ char Unknown0000[0x2EE0];
     /* 0x2EE0 */ mutable int CacheReadPos;
