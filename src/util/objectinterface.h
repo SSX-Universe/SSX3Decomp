@@ -6,6 +6,9 @@
 class cBXNash;
 class cInstanceMan;
 class cFlagManager;
+class cBeing;
+class tCollideInfo;
+class tIntersectInfo;
 struct tInstanceRecord;
 struct t4Vector;
 struct tInstanceRecord;
@@ -27,6 +30,7 @@ public:
     static int getCurrentCameraNum();
     static void runExpireScript(tInstanceRecord* instance);
     static void runOnLoseFocusScript(tInstanceRecord* instance);
+    static void runCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
     static const t4Vector& getCameraPosition(int view);
 };
 

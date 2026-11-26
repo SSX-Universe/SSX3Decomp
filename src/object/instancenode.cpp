@@ -51,6 +51,12 @@ INCLUDE_ASM("object/instancenode", expire__13cInstanceNodeb);
 INCLUDE_ASM("object/instancenode", loseFocus__13cInstanceNode);
 
 INCLUDE_ASM("object/instancenode", runCollideScript__13cInstanceNodePC12tCollideInfoPC14tIntersectInfoP6cBeing);
+#ifdef SKIP_ASM
+void cInstanceNode::runCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being)
+{
+    cObjectInterface::runCollideScript(collide, intersect, being);
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", makeThisDead__13cInstanceNode);
 
