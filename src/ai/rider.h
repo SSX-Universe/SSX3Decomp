@@ -78,7 +78,9 @@ public:
     /* 0x308 */ char Unknown308[0x18];
     /* 0x320 */ bool IsRidingFakie; // PSP 0xF40
     /* 0x324 */ bool IsGoofyStance; // PSP 0xF41
-    /* 0x328 */ char Unknown328[0xD8];
+    /* 0x328 */ char Unknown328[0x3C];
+    /* 0x364 */ unsigned int mAnimFilter;
+    /* 0x368 */ char Unknown368[0x98];
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
     /* 0x420 */ char Unknown420[0x50];
     /* 0x470 */ float PostFinishSec; // negative until the rider has finished (PSP 0x1080)
@@ -115,6 +117,7 @@ public:
     void setUbersAllowed(int allowed);
     int getViewIndex() const { return ViewIndex; }
     t4Vector getUp() const { return Up; }
+    unsigned int getAnimFilter() const { return mAnimFilter; }
     cAnimModel* getAnimModel() { return AnimModel; }
     void setMotionState(eMotionState state);
     eMotionState getMotionState() const;
