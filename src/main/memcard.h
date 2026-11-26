@@ -92,6 +92,7 @@ enum tMCOverlayManagerAction {
 class cMemCard {
 public:
     static cMemCard* CreateInstance();
+    static void DeleteInstance(cMemCard* pMemCard);
 
     virtual ~cMemCard();
     virtual void Init();
@@ -233,6 +234,7 @@ public:
     void GetDeviceFreeString(int device, unsigned short* string);
     void GetDeviceTotalString(int device, unsigned short* string);
     bool hasCardStatusCriticalError();
+    void ManagerLoseState();
     void UpdateLoadClosing();
     void UpdateSaveClosing();
     void UpdateCreateFile();
