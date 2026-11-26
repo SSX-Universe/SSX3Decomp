@@ -11,6 +11,7 @@ class cFELocale : public cUILocaleInterface {
 public:
     cFELocale();
     void deleteFile(char file);
+    void deleteAllFiles();
 
     /* 0x08 */ cLocaleFile* mpLocaleFile[20]; // 6 in the PSP build
     /* 0x58 */ char Unknown58; // cleared by the constructor
