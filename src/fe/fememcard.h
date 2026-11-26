@@ -13,6 +13,7 @@ class cFEMemCard : public cUIState {
 public:
     virtual ~cFEMemCard();
     virtual void onDestroyScreen();
+    virtual void onGainFocus(cUIState* pPrevState);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 
     // Slots 25-47 of the retail vtable (0x46C980). Slots whose signature isn't needed yet are placeholders;
