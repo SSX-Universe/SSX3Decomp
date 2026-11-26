@@ -15,6 +15,16 @@ public:
     /* 0x4 */ bool ending;
 };
 
+// The loading screen shown before the front end.
+class cPreFELoadScreen : public cAppModule {
+public:
+    cPreFELoadScreen();
+    virtual ~cPreFELoadScreen();
+
+    // vtable pointer at 0x0
+    /* 0x4 */ bool ending;
+};
+
 // The first loading screen, shown while the application loads. Only the members used by decompiled code
 // are declared.
 class cInitLoadScreen : public cAppModule {

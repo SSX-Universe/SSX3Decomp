@@ -65,6 +65,12 @@ cPreGameLoadScreen::cPreGameLoadScreen()
 #endif
 
 INCLUDE_ASM("main/loadscreens", __16cPreFELoadScreen);
+#ifdef SKIP_ASM
+cPreFELoadScreen::cPreFELoadScreen()
+{
+    ending = false;
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", func_00232750);
 
