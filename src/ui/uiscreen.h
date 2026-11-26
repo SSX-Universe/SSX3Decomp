@@ -42,6 +42,12 @@ struct tUIKCPKeyframeJump : public tUIKCPBase {
     /* 0x4 */ unsigned int mFrameHashName;
 };
 
+// Moves an object; the channel data follows. Size 0xC.
+struct tUIKCPObjectSetPos : public tUIKCPBase {
+    /* 0x4 */ unsigned int mObjectHashID;
+    /* 0x8 */ unsigned int mNumChannels;
+};
+
 // Not in the PSP debug info; the field is named after tUIKCPKeyframeJump's.
 struct tUIKCPKeyframeSpawn : public tUIKCPBase {
     /* 0x4 */ unsigned int mFrameHashName;
@@ -64,6 +70,7 @@ public:
     void parseKeyframePause(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     void parseScreenFocusGain(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     void parseScreenFocusLose(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseObjectSetPos(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     void parseScreenEnd(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
 
     /* 0x0C */ char Unknown0C[0xC];
