@@ -40,6 +40,8 @@ class cReplay {
 public:
     cReplayCache* addCache();
     void writeInputStart();
+    void writeSetup(char* src, int size);
+    void writeHeader();
     void setupReplayCameras();
     void setupGameCamerasOnExitInstantReplay();
     void setCurrentReplayCamera();
@@ -107,7 +109,8 @@ public:
     /* 0x624 */ bool StartInstantReplay; // PSP 0x89A
     /* 0x628 */ char Unknown628[0x10]; // PauseRecord, PauseRecordTick and the two replay camera indices
     /* 0x638 */ int WriteState;
-    /* 0x63C */ char Unknown63C[0x8]; // WriteBlock, WriteTmp
+    /* 0x63C */ char Unknown63C[0x4]; // WriteBlock
+    /* 0x640 */ char* WriteTmp;
     /* 0x644 */ char* WriteSrc;
     /* 0x648 */ int WriteSrcSize;
     /* 0x64C */ char Unknown64C[0x8]; // WriteSize, WriteData
