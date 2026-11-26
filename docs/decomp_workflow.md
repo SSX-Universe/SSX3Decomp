@@ -90,8 +90,8 @@ class's methods with sizes, which usually identifies them.
 ### 3. Name the functions
 
 Give every function you write, and every function it calls, its real mangled name in
-`config/symbol_addrs.txt`. Add the names above the `// Spreadsheet Auto Generation` line, under a comment
-naming the unit. A call to a function that is still named `func_XXXXXXXX` will not match, because objdiff
+`config/symbol_addrs.txt`, with `python3 scripts/rename_symbol.py <address> <name>` (it places each new entry
+next to the one with the nearest lower address). A call to a function that is still named `func_XXXXXXXX` will not match, because objdiff
 compares relocation symbol names.
 
 GCC 2.95 mangling, in short:

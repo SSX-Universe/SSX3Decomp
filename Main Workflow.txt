@@ -12,8 +12,7 @@ float func_00317890(float param_1, float param_2)
 
 
 5. build using ninja and check objdiff
-6. Correct and add the func name back to config\symbol_addrs.txt above the below line if not already there
-// Spreadsheet Auto Generation
+6. Correct and add the func name to config\symbol_addrs.txt (python3 scripts/rename_symbol.py <address> <name>)
 7. run python3 configure.py -c -o
 8. ninja build again and confirm line is correct
 9. Confirm with objdiff
