@@ -34,6 +34,7 @@ public:
     virtual void update(unsigned short frame);
     virtual void render3D(cUIRenderContext* context);
     virtual bool onInput(const cUIInput* input);
+    virtual void setFocus(bool focus);
 
     /* 0x74 */ cList mList;
 };
