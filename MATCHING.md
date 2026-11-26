@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,065 | 13.68% |
+| Matching | 2,069 | 13.71% |
 | Partial | 45 | 0.30% |
-| Not started | 12,982 | 86.02% |
+| Not started | 12,978 | 85.99% |
 | **Total** | **15,092** | |
 
-Code matched: 137,720 of 3,321,884 bytes (4.15%).
+Code matched: 138,288 of 3,321,884 bytes (4.16%).
 
 ## Per-file summary
 
@@ -27,7 +27,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 138 | 7 | 28 | 173 |
 | `main/memcard` | 85 | 7 | 28 | 120 |
 | `scripter/ssxscriptengine` | 60 | 2 | 110 | 172 |
-| `ai/ridermetrix` | 55 | 0 | 10 | 65 |
+| `ai/ridermetrix` | 58 | 0 | 7 | 65 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 41 | 3 | 1 | 45 |
@@ -38,8 +38,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
 | `inseq/inseq` | 20 | 0 | 91 | 111 |
+| `ai/rider` | 19 | 0 | 95 | 114 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
-| `ai/rider` | 18 | 0 | 96 | 114 |
 | `fe/fememcard` | 17 | 1 | 48 | 66 |
 | `replay/replay` | 17 | 1 | 37 | 55 |
 | `world/worldcache` | 18 | 0 | 22 | 40 |
@@ -5200,7 +5200,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-18 matching, 0 partial, 96 not started (114 total)
+19 matching, 0 partial, 95 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5219,6 +5219,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::setControlState(eControlState)` | Matching | 87.50% | 32 |
 | `cRider::getControlStateName(void) const` | Matching | 87.50% | 32 |
 | `cRider::updateFocus` | Matching | 87.50% | 32 |
+| `cRider::updateSplit5` | Matching | 87.50% | 32 |
 | `cRiderMetrix::evDangerLevelChange(int)` | Matching | 75.00% | 16 |
 | `cRider::getMotionState(void) const` | Matching | 75.00% | 16 |
 | `cRider::getControlState(void) const` | Matching | 75.00% | 16 |
@@ -5256,7 +5257,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridermetrix`
 
-55 matching, 0 partial, 10 not started (65 total)
+58 matching, 0 partial, 7 not started (65 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5280,12 +5281,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderMetrix::evHandplantEnd` | Matching | 100.00% | 96 |
 | `cRiderMetrix::earnComboChain` | Matching | 99.99% | 288 |
 | `cRiderMetrix::evLand(bool, bool, int, int)` | Matching | 99.98% | 248 |
+| `cRiderMetrix::evGrabHold(eTrickNameGrab)` | Matching | 99.96% | 208 |
 | `cHUDFX::update` | Matching | 99.95% | 80 |
 | `cRiderMetrix::evWipeoutRecover(bool)` | Matching | 99.94% | 64 |
 | `cRiderMetrix::evReset(bool)` | Matching | 99.93% | 120 |
 | `cHUDFX::set(eHUDFXID, int, float, int)` | Matching | 99.44% | 144 |
 | `cRiderMetrix::updateBonusLevelAndCalcPoints(int &, float, tHoldBonusDB const *, eHUDFXID)` | Matching | 98.44% | 256 |
 | `cRiderMetrix::evAddPoints(int)` | Matching | 98.42% | 256 |
+| `cRiderMetrix::linkToRider(cRider *)` | Matching | 97.96% | 216 |
 | `cRiderMetrix::evReleaseGrab(eTrickNameGrab)` | Matching | 97.92% | 192 |
 | `cRiderMetrix::evTakeoff(bool, bool)` | Matching | 97.92% | 192 |
 | `cRiderMetrix::addToComboChain(int)` | Matching | 97.90% | 192 |
@@ -5300,6 +5303,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cHUDFX::setAsync(eHUDFXID, int, float, int)` | Matching | 97.00% | 160 |
 | `cRiderMetrix::evCollectMultiplier(float)` | Matching | 96.67% | 120 |
 | `cHUDFX::setAsync(eHUDFXID, char const *, float, int)` | Matching | 96.43% | 112 |
+| `cRiderMetrix::addTrick(tTrickNameDef const *, bool)` | Matching | 96.39% | 112 |
 | `cRiderMetrix::calcTrickLevel(int) const` | Matching | 95.45% | 88 |
 | `cRiderMetrix::getCurTrickPointsWithMult(void) const` | Matching | 94.95% | 80 |
 | `cRiderMetrix::cRiderMetrix(void)` | Matching | 94.44% | 72 |
