@@ -267,6 +267,14 @@ void cScriptPlayerMain::Resume()
 INCLUDE_ASM("inseq/inseq", UpdateFrame__17cScriptPlayerMain);
 
 INCLUDE_ASM("inseq/inseq", SetUserData__17cScriptPlayerMainPv);
+#ifdef SKIP_ASM
+void* cScriptPlayerMain::SetUserData(void* userData)
+{
+    void* previous = mpUserData;
+    mpUserData = userData;
+    return previous;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetEntity__17cScriptPlayerMaini);
 

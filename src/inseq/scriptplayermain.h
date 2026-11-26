@@ -36,6 +36,8 @@ public:
     void UpdateFrame();
     void Play(bool loopScript);
     void Stop();
+    // Replaces the user data and returns the previous one.
+    void* SetUserData(void* userData);
 
     /* 0x00 */ int mID;
     /* 0x04 */ const char* mpData;
