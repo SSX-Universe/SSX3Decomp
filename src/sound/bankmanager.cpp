@@ -162,6 +162,12 @@ void cBankManager::BANK_UnAttach(int Bank)
 #endif
 
 INCLUDE_ASM("sound/bankmanager", ASYNCSYS_OnBeginAsyncLoad__12cBankManageri);
+#ifdef SKIP_ASM
+void cBankManager::ASYNCSYS_OnBeginAsyncLoad(int userHandle)
+{
+    mBank[userHandle].OnBeginAsyncLoad();
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", ASYNCSYS_OnAsyncMainMemAlloc__12cBankManageriii);
 #ifdef SKIP_ASM
