@@ -105,6 +105,22 @@ INCLUDE_ASM("fe/ovstatemap", setupLocationInfo__15cUITemplate_MAP);
 INCLUDE_ASM("fe/ovstatemap", func_002083D8);
 
 INCLUDE_ASM("fe/ovstatemap", setWidgetUnHiliteColor__15cUITemplate_MAPP7cUITextb);
+#ifdef SKIP_ASM
+// The unhighlighted pair of the map screen's text colours (shared with cOVState_MAP); the real names aren't known.
+extern const tARGB D_004C8B48;
+extern const tARGB D_004C8B58;
+
+void cUITemplate_MAP::setWidgetUnHiliteColor(cUIText* text, bool hilite)
+{
+    if (text) {
+        if (hilite) {
+            text->setColour(D_004C8B58);
+        } else {
+            text->setColour(D_004C8B48);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", func_00208498);
 
