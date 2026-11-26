@@ -43,6 +43,7 @@ public:
     cParticleModifier(tInstanceRecord* instance);
     cParticleModifier(tParticleData* data, tInstanceRecord* instance);
     ~cParticleModifier();
+    void update();
     void render();
 
     /* 0x010 */ t4Matrix Transform;
