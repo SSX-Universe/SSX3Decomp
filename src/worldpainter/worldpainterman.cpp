@@ -1,9 +1,17 @@
 #include "common.h"
 #include "worldpainter/worldpainterman.h"
+#include "worldpainter/worldpainterlayer.h"
+#include "worldpainter/quadtree.h"
 
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BAF08);
 
 INCLUDE_ASM("worldpainter/worldpainterman", getQuadTreeContents__C18cWorldPainterLayerff);
+#ifdef SKIP_ASM
+int cWorldPainterLayer::getQuadTreeContents(float x, float y) const
+{
+    return m_pQuadTree->getLeaf(x, y)->getKey();
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BAFB0);
 
