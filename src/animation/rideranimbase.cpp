@@ -106,10 +106,10 @@ INCLUDE_ASM("animation/rideranimbase", playInto__14cRiderAnimBaseP14cAnimSequenc
 
 INCLUDE_ASM("animation/rideranimbase", playBlendIn__14cRiderAnimBaseP14cAnimSequencerP13cAnimSequence9tAIAnimID);
 #ifdef SKIP_ASM
-void cRiderAnimBase::playBlendIn(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim)
+tAIAnimID cRiderAnimBase::playBlendIn(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim)
 {
     sequence->clearEvent(63);
-    play(anim, false, -1.0f);
+    return play(anim, false, -1.0f);
 }
 #endif
 

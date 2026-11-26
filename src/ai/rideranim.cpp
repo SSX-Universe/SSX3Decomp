@@ -62,6 +62,15 @@ void cRiderAnim::onExpireINTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequ
 INCLUDE_ASM("ai/rideranim", onExpireINTO_SPIN_CYC__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 
 INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_AIR__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
+#ifdef SKIP_ASM
+tAIAnimID cRiderAnim::onExpireBLENDTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence)
+{
+    if (FERider != 0) {
+        return playBlendIn(sequencer, sequence, kAID_FEAirCycle);
+    }
+    return playBlendIn(sequencer, sequence, kAID_AirCycle);
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onExpireINTO_CRUISE__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM
