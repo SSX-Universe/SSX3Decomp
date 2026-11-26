@@ -1,6 +1,10 @@
 #include "common.h"
 #include "fe/ovstateprofile.h"
 
+INCLUDE_ASM("fe/ovstateprofile", __16cOVState_PROFILEP9cUIEngineUc12tOVStateEnum);
+
+INCLUDE_ASM("fe/ovstateprofile", onCreateScreen__16cOVState_PROFILE);
+
 INCLUDE_ASM("fe/ovstateprofile", displayStatus__16cOVState_PROFILE);
 #ifdef SKIP_ASM
 void cOVState_PROFILE::displayStatus()

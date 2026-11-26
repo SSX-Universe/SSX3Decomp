@@ -3,6 +3,18 @@
 #include "ui/uithing.h"
 #include "ui/uiscreen.h"
 
+INCLUDE_ASM("ui/uiscreen", func_0039C240);
+
+INCLUDE_ASM("ui/uiscreen", func_0039C2C8);
+
+INCLUDE_ASM("ui/uiscreen", func_0039C300);
+
+INCLUDE_ASM("ui/uiscreen", func_0039C398);
+
+INCLUDE_ASM("ui/uiscreen", func_0039C428);
+
+INCLUDE_ASM("ui/uiscreen", deleteThread__9cUIThread);
+
 INCLUDE_ASM("ui/uiscreen", func_0039C558);
 
 INCLUDE_ASM("ui/uiscreen", setData__9cUIScreenP15tUIScreenHeader);

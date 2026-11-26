@@ -44,3 +44,27 @@ INCLUDE_ASM("main/gamestate", onWidgetEvent__10cGameStateP8cUIThingUi);
 void cGameState::onWidgetEvent(cUIThing *, unsigned int) {}
 #endif
 
+INCLUDE_ASM("main/gamestate", func_00243CF0);
+
+INCLUDE_ASM("main/gamestate", func_00243D20);
+
+INCLUDE_ASM("main/gamestate", func_00243D58);
+
+INCLUDE_ASM("main/gamestate", func_00243D88);
+
+INCLUDE_ASM("main/gamestate", func_00243DB8);
+
+INCLUDE_ASM("main/gamestate", func_00243DE8);
+
+INCLUDE_ASM("main/gamestate", func_00243E20);
+
+INCLUDE_ASM("main/gamestate", _$_12cGFGateState);
+
+INCLUDE_ASM("main/gamestate", func_00243E80);
+
+INCLUDE_ASM("main/gamestate", func_00243EB8);
+
+INCLUDE_ASM("main/gamestate", func_00243EE8);
+
+INCLUDE_ASM("main/gamestate", _$_18cGFTrackStartState);
+

@@ -20,3 +20,105 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_cCTVolumeBox);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001731C0);
 
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00173208);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001732B8);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001732E8);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00173678);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001736E0);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00173E40);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00174190);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001741D8);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00174200);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001744B0);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001747A0);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00174808);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00174848);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00175A20);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176270);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001762A0__Fv);
+#ifdef SKIP_ASM
+void func_001762A0() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001762A8__Fv);
+#ifdef SKIP_ASM
+void func_001762A8() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001762B0__Fv);
+#ifdef SKIP_ASM
+void func_001762B0() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001762B8);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001762C8);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001762E0__Fv);
+#ifdef SKIP_ASM
+void func_001762E0() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001762E8__Fv);
+#ifdef SKIP_ASM
+void func_001762E8() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001762F0);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176318__Fv);
+#ifdef SKIP_ASM
+void func_00176318() {}
+#endif
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176320);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176328);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176358);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176368);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176398);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001763C8);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001763F8);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176428);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176430);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176438);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176440);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176448);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176450);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176458);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176460);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", __9cCTVolume);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", __16cCTVolumeEllipse);
+
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", __12cCTVolumeBox);
+

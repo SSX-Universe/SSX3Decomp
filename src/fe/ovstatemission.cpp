@@ -3,6 +3,10 @@
 #include "bx/hashname.h"
 #include "ui/uithing.h"
 
+INCLUDE_ASM("fe/ovstatemission", onCreateScreen__27cOVState_BIGCHALLENGE_START);
+
+INCLUDE_ASM("fe/ovstatemission", onGainTransition__27cOVState_BIGCHALLENGE_STARTb);
+
 INCLUDE_ASM("fe/ovstatemission", onWidgetCreate__27cOVState_BIGCHALLENGE_STARTP8cUIThing);
 #ifdef SKIP_ASM
 // Tags the yes and no buttons so the menu can tell them apart.

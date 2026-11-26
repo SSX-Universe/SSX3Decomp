@@ -16,7 +16,7 @@ Snapshot as of 2026-11-26.
 | Not started | 13,380 | 88.66% |
 | **Total** | **15,092** | |
 
-Code matched: 108,376 of 3,321,416 bytes (3.26%).
+Code matched: 108,376 of 3,321,740 bytes (3.26%).
 
 ## Per-file summary
 
@@ -49,7 +49,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmanager` | 13 | 0 | 16 | 29 |
 | `world/worldcache` | 13 | 0 | 26 | 39 |
 | `ai/rider` | 12 | 0 | 102 | 114 |
-| `camera/trigger/cameratriggerman` | 12 | 0 | 8 | 20 |
+| `camera/trigger/cameratriggerman` | 12 | 0 | 16 | 28 |
 | `fe/fememcard` | 11 | 1 | 54 | 66 |
 | `inseq/inseq` | 12 | 0 | 99 | 111 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
@@ -62,12 +62,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frame` | 10 | 0 | 18 | 28 |
 | `world/chunkresolve` | 10 | 0 | 15 | 25 |
 | `object/modifierblock` | 9 | 0 | 19 | 28 |
-| `object/objnode` | 9 | 0 | 12 | 21 |
+| `object/objnode` | 9 | 0 | 20 | 29 |
 | `replay/frameptr` | 9 | 0 | 6 | 15 |
-| `ui/uiscreen` | 9 | 0 | 23 | 32 |
+| `ui/uiscreen` | 9 | 0 | 29 | 38 |
 | `ui/uitext` | 9 | 0 | 6 | 15 |
 | `ui/uithing` | 8 | 1 | 9 | 18 |
-| `main/gamestate` | 8 | 0 | 0 | 8 |
+| `main/gamestate` | 8 | 0 | 12 | 20 |
 | `object/splinemodifier` | 8 | 0 | 21 | 29 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `sound/icepick/worldtriggermanager` | 8 | 0 | 30 | 38 |
@@ -77,7 +77,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerlist` | 7 | 0 | 9 | 16 |
 | `fe/ovstatepause` | 7 | 0 | 21 | 28 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
-| `sound/bankmonitor` | 7 | 0 | 12 | 19 |
+| `sound/bankmonitor` | 7 | 0 | 21 | 28 |
+| `camera/trigger/cameratriggervolumes` | 6 | 0 | 46 | 52 |
 | `main/game` | 6 | 0 | 31 | 37 |
 | `network/gamecomm` | 6 | 0 | 31 | 37 |
 | `scripter/scriptobjcammgr` | 6 | 0 | 11 | 17 |
@@ -91,7 +92,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintecon` | 2 | 3 | 11 | 16 |
 | `be/beintoption` | 5 | 0 | 11 | 16 |
 | `be/belibrary` | 5 | 0 | 9 | 14 |
-| `bx/appman` | 5 | 0 | 4 | 9 |
+| `bx/appman` | 5 | 0 | 13 | 18 |
 | `bx/dlmall` | 5 | 0 | 26 | 31 |
 | `camera/race/racecontroller` | 5 | 0 | 10 | 15 |
 | `fe/feasyncfile` | 5 | 0 | 9 | 14 |
@@ -114,7 +115,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamemode` | 4 | 0 | 6 | 10 |
 | `movie/movieplayer` | 4 | 0 | 10 | 14 |
 | `network/commsystem` | 4 | 0 | 16 | 20 |
-| `object/effectmodifier` | 4 | 0 | 10 | 14 |
+| `object/effectmodifier` | 4 | 0 | 13 | 17 |
 | `object/flagnode` | 4 | 0 | 23 | 27 |
 | `object/particlenode` | 4 | 0 | 21 | 25 |
 | `replay/replaycache` | 4 | 0 | 7 | 11 |
@@ -138,7 +139,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commchannel` | 3 | 0 | 0 | 3 |
 | `render/font` | 3 | 0 | 18 | 21 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
-| `sound/streamsys` | 3 | 0 | 21 | 24 |
+| `sound/streamsys` | 3 | 0 | 26 | 29 |
 | `ui/uiengine` | 3 | 0 | 12 | 15 |
 | `ui/uilistbox` | 2 | 1 | 14 | 17 |
 | `ui/uimenu` | 3 | 0 | 11 | 14 |
@@ -152,7 +153,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 2 | 0 | 118 | 120 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
 | `fe/ovstatemap` | 2 | 0 | 57 | 59 |
-| `fe/ovstatemission` | 2 | 0 | 2 | 4 |
+| `fe/ovstatemission` | 2 | 0 | 4 | 6 |
 | `input/inputmap` | 2 | 0 | 5 | 7 |
 | `intersect/intersect` | 2 | 0 | 9 | 11 |
 | `main/loadscreens` | 2 | 0 | 35 | 37 |
@@ -235,12 +236,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0015C7D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015C7D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015FD48` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001762A0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001762A8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001762B0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001762E0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_001762E8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00176318` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001765F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00177E28` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00179730` | 1 | 0 | 0 | 1 |
@@ -519,7 +514,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/riderhandler` | 1 | 0 | 3 | 4 |
 | `animation/gameanimmap` | 1 | 0 | 0 | 1 |
 | `animation/mdfarchive` | 1 | 0 | 5 | 6 |
-| `animation/rideranimbase` | 1 | 0 | 26 | 27 |
+| `animation/rideranimbase` | 1 | 0 | 31 | 32 |
 | `be/beintreward` | 1 | 0 | 31 | 32 |
 | `be/beintstat` | 1 | 0 | 38 | 39 |
 | `bx/bx` | 1 | 0 | 1 | 2 |
@@ -531,8 +526,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatedebug` | 1 | 0 | 1 | 2 |
 | `fe/festateoptions` | 1 | 0 | 59 | 60 |
 | `fe/ovstatelodge` | 1 | 0 | 3 | 4 |
-| `fe/ovstateprofile` | 1 | 0 | 10 | 11 |
-| `fe/ovstaterewardslist` | 1 | 0 | 0 | 1 |
+| `fe/ovstateprofile` | 1 | 0 | 12 | 13 |
+| `fe/ovstaterewardslist` | 1 | 0 | 7 | 8 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/padcache` | 1 | 0 | 4 | 5 |
@@ -580,7 +575,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `10F9A0`
 
-0 matching, 0 partial, 24 not started (24 total)
+0 matching, 0 partial, 22 not started (22 total)
 
 ### `113138`
 
@@ -678,9 +673,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 12 not started (12 total)
 
-### `144CF0`
+### `144F50`
 
-0 matching, 0 partial, 27 not started (27 total)
+0 matching, 0 partial, 15 not started (15 total)
 
 ### `1459F8`
 
@@ -785,10 +780,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `157258`
 
 0 matching, 0 partial, 2 not started (2 total)
-
-### `157698`
-
-0 matching, 0 partial, 6 not started (6 total)
 
 ### `157A00`
 
@@ -976,15 +967,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `1AA350`
 
-0 matching, 0 partial, 8 not started (8 total)
+0 matching, 0 partial, 3 not started (3 total)
 
 ### `1AB7F0`
 
-0 matching, 0 partial, 37 not started (37 total)
+0 matching, 0 partial, 35 not started (35 total)
 
-### `1ADB30`
+### `1AE300`
 
-0 matching, 0 partial, 19 not started (19 total)
+0 matching, 0 partial, 12 not started (12 total)
 
 ### `1AEC10`
 
@@ -1242,13 +1233,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 2 not started (2 total)
 
-### `2125C8`
+### `213BD0`
 
-0 matching, 0 partial, 1 not started (1 total)
-
-### `213AA0`
-
-0 matching, 0 partial, 6 not started (6 total)
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `215978`
 
@@ -1269,10 +1256,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `217C00`
 
 0 matching, 0 partial, 2 not started (2 total)
-
-### `218458`
-
-0 matching, 0 partial, 9 not started (9 total)
 
 ### `218AE8`
 
@@ -1404,7 +1387,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `246048`
 
-0 matching, 0 partial, 12 not started (12 total)
+0 matching, 0 partial, 5 not started (5 total)
+
+### `246638`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `246F90`
 
@@ -1444,7 +1431,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `254FC0`
 
-0 matching, 0 partial, 10 not started (10 total)
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `256260`
 
@@ -1556,7 +1543,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `261DD0`
 
-0 matching, 0 partial, 45 not started (45 total)
+0 matching, 0 partial, 27 not started (27 total)
+
+### `2622C0`
+
+0 matching, 0 partial, 13 not started (13 total)
 
 ### `2624D0`
 
@@ -1752,7 +1743,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `29CAB0`
 
-0 matching, 0 partial, 17 not started (17 total)
+0 matching, 0 partial, 11 not started (11 total)
 
 ### `29EFB0`
 
@@ -2012,7 +2003,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `50898`
 
-0 matching, 0 partial, 20 not started (20 total)
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `51540`
 
@@ -2022,9 +2013,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 2 not started (2 total)
 
-### `52BD0`
+### `533E8`
 
-0 matching, 0 partial, 14 not started (14 total)
+0 matching, 0 partial, 4 not started (4 total)
 
 ### `54088`
 
@@ -2064,7 +2055,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `5D7E0`
 
-0 matching, 0 partial, 11 not started (11 total)
+0 matching, 0 partial, 3 not started (3 total)
+
+### `5D8F0`
+
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `5D940`
 
@@ -2092,31 +2087,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `6D5D0`
 
-0 matching, 0 partial, 9 not started (9 total)
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `6E210`
 
 0 matching, 0 partial, 21 not started (21 total)
 
-### `74208`
+### `77710`
 
 0 matching, 0 partial, 15 not started (15 total)
-
-### `772B8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `772F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `77320`
-
-0 matching, 0 partial, 18 not started (18 total)
-
-### `77600`
-
-0 matching, 0 partial, 17 not started (17 total)
 
 ### `77DD0`
 
@@ -2330,21 +2309,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 17 not started (17 total)
 
-### `F83A8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
 ### `F86B8`
 
 0 matching, 0 partial, 11 not started (11 total)
 
 ### `FC180`
 
-0 matching, 0 partial, 7 not started (7 total)
+0 matching, 0 partial, 6 not started (6 total)
 
-### `FD878`
+### `FEB78`
 
-0 matching, 0 partial, 36 not started (36 total)
+0 matching, 0 partial, 21 not started (21 total)
 
 ### `_Unknown/cAppModule_gainFocus`
 
@@ -2913,54 +2888,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cManualCameraAlgorithm::snap(int)` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001762A0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001762A0()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001762A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001762A8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001762B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001762B0()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001762E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001762E0()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_001762E8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_001762E8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00176318`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00176318()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001765F8`
 
@@ -5382,7 +5309,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/rideranimbase`
 
-1 matching, 0 partial, 26 not started (27 total)
+1 matching, 0 partial, 31 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5407,7 +5334,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bedbprofile`
 
-0 matching, 0 partial, 5 not started (5 total)
+0 matching, 0 partial, 15 not started (15 total)
 
 ### `be/bedbreward`
 
@@ -5415,7 +5342,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintbagt`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 20 not started (20 total)
 
 ### `be/beintbolt`
 
@@ -5591,9 +5518,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBELibrary::getCheatCharacterID(int)` | Matching | 98.33% | 48 |
 | `cBELibrary::getProfileIndex(int)` | Matching | 94.00% | 80 |
 
+### `be/bestatepost`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `be/bestatepre`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `be/bestaterace`
+
+0 matching, 0 partial, 2 not started (2 total)
+
 ### `bx/appman`
 
-5 matching, 0 partial, 4 not started (9 total)
+5 matching, 0 partial, 13 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5816,6 +5755,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptCameraController::removeCamera(cScriptObjCamera *)` | Matching | 100.00% | 104 |
 | `cScriptCameraController::addAlgorithm(cCameraAlgorithm *, bool)` | Matching | 90.00% | 40 |
 
+### `camera/trigger/cameratriggeractions`
+
+0 matching, 0 partial, 2 not started (2 total)
+
 ### `camera/trigger/cameratriggerlist`
 
 7 matching, 0 partial, 9 not started (16 total)
@@ -5832,7 +5775,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggerman`
 
-12 matching, 0 partial, 8 not started (20 total)
+12 matching, 0 partial, 16 not started (28 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5851,7 +5794,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggervolumes`
 
-0 matching, 0 partial, 10 not started (10 total)
+6 matching, 0 partial, 46 not started (52 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_001762A0()` | Matching | 100.00% | 8 |
+| `func_001762A8()` | Matching | 100.00% | 8 |
+| `func_001762B0()` | Matching | 100.00% | 8 |
+| `func_001762E0()` | Matching | 100.00% | 8 |
+| `func_001762E8()` | Matching | 100.00% | 8 |
+| `func_00176318()` | Matching | 100.00% | 8 |
 
 ### `dirtysock/tags`
 
@@ -6119,7 +6071,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatemission`
 
-2 matching, 0 partial, 2 not started (4 total)
+2 matching, 0 partial, 4 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6128,7 +6080,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatenewrecord`
 
-0 matching, 0 partial, 5 not started (5 total)
+0 matching, 0 partial, 14 not started (14 total)
 
 ### `fe/ovstatepause`
 
@@ -6146,7 +6098,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstateprofile`
 
-1 matching, 0 partial, 10 not started (11 total)
+1 matching, 0 partial, 12 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6154,7 +6106,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstaterewardslist`
 
-1 matching, 0 partial, 0 not started (1 total)
+1 matching, 0 partial, 7 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6409,7 +6361,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamestate`
 
-8 matching, 0 partial, 0 not started (8 total)
+8 matching, 0 partial, 12 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6640,7 +6592,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `network/dsockchannel`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 7 not started (7 total)
 
 ### `network/gamecomm`
 
@@ -6673,7 +6625,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/effectmodifier`
 
-4 matching, 0 partial, 10 not started (14 total)
+4 matching, 0 partial, 13 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6721,6 +6673,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInstanceMan::copyInstance(tInstanceRecord *, tInstanceRecord *)` | Matching | 95.00% | 80 |
 | `cInstanceNode::clearActiveNode(tInstanceRecord *)` | Matching | 87.50% | 32 |
 
+### `object/keyframeanim`
+
+0 matching, 0 partial, 5 not started (5 total)
+
 ### `object/meshanimnode`
 
 0 matching, 0 partial, 4 not started (4 total)
@@ -6760,7 +6716,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/objnode`
 
-9 matching, 0 partial, 12 not started (21 total)
+9 matching, 0 partial, 20 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6831,6 +6787,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSkyBox::cSkyBox(void)` | Matching | 99.00% | 40 |
+
+### `object/spline3d`
+
+0 matching, 0 partial, 3 not started (3 total)
 
 ### `object/splinemodifier`
 
@@ -7425,7 +7385,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/bankmonitor`
 
-7 matching, 0 partial, 12 not started (19 total)
+7 matching, 0 partial, 21 not started (28 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7580,7 +7540,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/streamsys`
 
-3 matching, 0 partial, 21 not started (24 total)
+3 matching, 0 partial, 26 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7686,7 +7646,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uiscreen`
 
-9 matching, 0 partial, 23 not started (32 total)
+9 matching, 0 partial, 29 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

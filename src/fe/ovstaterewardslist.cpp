@@ -4,6 +4,20 @@
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
 
+INCLUDE_ASM("fe/ovstaterewardslist", onCreateScreen__16cOVState_REWARDS);
+
+INCLUDE_ASM("fe/ovstaterewardslist", onGainFocus__16cOVState_REWARDSP8cUIState);
+
+INCLUDE_ASM("fe/ovstaterewardslist", onWidgetEvent__16cOVState_REWARDSP8cUIThingUi);
+
+INCLUDE_ASM("fe/ovstaterewardslist", onWidgetMenu__16cOVState_REWARDSP7cUIMenuUiUi);
+
+INCLUDE_ASM("fe/ovstaterewardslist", checkRewardList__16cOVState_REWARDSPUsi);
+
+INCLUDE_ASM("fe/ovstaterewardslist", updateMenu__16cOVState_REWARDSi);
+
+INCLUDE_ASM("fe/ovstaterewardslist", onGainTransition__16cOVState_REWARDSb);
+
 INCLUDE_ASM("fe/ovstaterewardslist", onCreateScreen__19cOVStateRewardsList);
 #ifdef SKIP_ASM
 void cOVStateRewardsList::onCreateScreen()

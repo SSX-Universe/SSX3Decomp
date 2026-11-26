@@ -2,6 +2,8 @@
 #include "ai/rideranim.h"
 #include "animation/animsequencer.h"
 
+INCLUDE_ASM("animation/rideranimbase", cAIAnimEventMap_getBlendInTime);
+
 INCLUDE_ASM("animation/rideranimbase", func_003115E0);
 
 INCLUDE_ASM("animation/rideranimbase", func_00311710);
@@ -70,4 +72,12 @@ INCLUDE_RODATA("animation/rideranimbase", D_0048A4C0);
 INCLUDE_RODATA("animation/rideranimbase", D_0048A4D0);
 
 INCLUDE_RODATA("animation/rideranimbase", D_0048A4E0);
+
+INCLUDE_ASM("animation/rideranimbase", func_00312AA0);
+
+INCLUDE_ASM("animation/rideranimbase", func_00312AB0);
+
+INCLUDE_ASM("animation/rideranimbase", func_00312AE8);
+
+INCLUDE_ASM("animation/rideranimbase", playInto__14cRiderAnimBaseP14cAnimSequencerP13cAnimSequence9tAIAnimID);
 

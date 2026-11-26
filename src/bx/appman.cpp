@@ -61,3 +61,21 @@ void cAppMan::loadexecpurge()
 }
 #endif
 
+INCLUDE_ASM("bx/appman", cExecutionMan_halt);
+
+INCLUDE_ASM("bx/appman", func_00317478);
+
+INCLUDE_ASM("bx/appman", checkHalt__13cExecutionManb);
+
+INCLUDE_ASM("bx/appman", func_00317500);
+
+INCLUDE_ASM("bx/appman", func_00317520);
+
+INCLUDE_ASM("bx/appman", func_00317530);
+
+INCLUDE_ASM("bx/appman", func_00317550);
+
+INCLUDE_ASM("bx/appman", func_003175A0);
+
+INCLUDE_ASM("bx/appman", func_00317600);
+

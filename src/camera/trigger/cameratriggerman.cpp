@@ -2,6 +2,22 @@
 #include "camera/camera.h"
 #include "camera/trigger/cameratriggerman.h"
 
+INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C5E0);
+
+INCLUDE_ASM("camera/trigger/cameratriggerman", purge__18cActiveTriggerList);
+
+INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C678);
+
+INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C6B0);
+
+INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C6E0);
+
+INCLUDE_ASM("camera/trigger/cameratriggerman", add__18cActiveTriggerListP14tCameraTrigger);
+
+INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C778);
+
+INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C800);
+
 INCLUDE_ASM("camera/trigger/cameratriggerman", _$_17cCameraTriggerMan);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", init__17cCameraTriggerMan);

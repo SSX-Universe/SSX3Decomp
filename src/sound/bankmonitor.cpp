@@ -2,6 +2,10 @@
 #include "eamath.h"
 #include "sound/bankmonitor.h"
 
+INCLUDE_ASM("sound/bankmonitor", func_002AB9E0);
+
+INCLUDE_ASM("sound/bankmonitor", func_002ABA18);
+
 INCLUDE_ASM("sound/bankmonitor", DonePlaying__20cBankMonitorInstance);
 
 INCLUDE_ASM("sound/bankmonitor", Reset__20cBankMonitorInstance);
@@ -120,4 +124,18 @@ void cBankMonitorInstance::Pause()
     }
 }
 #endif
+
+INCLUDE_ASM("sound/bankmonitor", func_002ACB30);
+
+INCLUDE_ASM("sound/bankmonitor", func_002ACB80);
+
+INCLUDE_ASM("sound/bankmonitor", __12cBankMonitor14eSOUNDDEF_MODE);
+
+INCLUDE_ASM("sound/bankmonitor", func_002ACE40);
+
+INCLUDE_ASM("sound/bankmonitor", FindFreeInstance__12cBankMonitori);
+
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Create__12cBankMonitorii12eMonitorType);
+
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Pause__12cBankMonitor);
 

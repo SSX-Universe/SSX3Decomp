@@ -1,1 +1,12 @@
-//Known file in project
+#include "common.h"
+
+INCLUDE_ASM("object/keyframeanim", __10cAnimFrame);
+
+INCLUDE_ASM("object/keyframeanim", _$_10cAnimFrame);
+
+INCLUDE_ASM("object/keyframeanim", getAngles__C10cAnimFrameR8t4Vector);
+
+INCLUDE_ASM("object/keyframeanim", __14cMeshAnimFrame);
+
+INCLUDE_ASM("object/keyframeanim", _$_14cMeshAnimFrame);
+

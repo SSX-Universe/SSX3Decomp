@@ -1,6 +1,22 @@
 #include "common.h"
 #include "object/objnode.h"
 
+INCLUDE_ASM("object/objnode", __8cObjNodei);
+
+INCLUDE_ASM("object/objnode", cObjNode_cObjNode);
+
+INCLUDE_ASM("object/objnode", _$_8cObjNode);
+
+INCLUDE_ASM("object/objnode", __12cTypeObjNodei12tObjNodeType);
+
+INCLUDE_ASM("object/objnode", cTypeObjNode_cTypeObjNode);
+
+INCLUDE_ASM("object/objnode", func_00354808);
+
+INCLUDE_ASM("object/objnode", __12cSortObjNodei12tObjNodeType);
+
+INCLUDE_ASM("object/objnode", cSortObjNode_cSortObjNode);
+
 INCLUDE_ASM("object/objnode", func_00354920);
 
 INCLUDE_ASM("object/objnode", writeToReplayFrame__12cTypeObjNodeP14cBxReplayFrame);

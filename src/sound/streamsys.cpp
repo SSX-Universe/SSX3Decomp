@@ -1,6 +1,16 @@
 #include "common.h"
 #include "sound/streamsys.h"
 
+INCLUDE_ASM("sound/streamsys", cStreamInstance_cStreamInstance);
+
+INCLUDE_ASM("sound/streamsys", func_002A9C00);
+
+INCLUDE_ASM("sound/streamsys", func_002A9DD8);
+
+INCLUDE_ASM("sound/streamsys", func_002A9DF0);
+
+INCLUDE_ASM("sound/streamsys", func_002A9E78);
+
 INCLUDE_ASM("sound/streamsys", Set3DPosition__15cStreamInstanceii);
 #ifdef SKIP_ASM
 void cStreamInstance::Set3DPosition(int azimuth, int elevation)
