@@ -32,10 +32,11 @@ struct tPageEntry {
     /* 0x2 */ unsigned short m_uiGUID;
 };
 
-// A BSP hull of the world data. Size 0x44; only the chunk count is used so far.
+// A BSP hull of the world data. Size 0x44.
 struct tBxBSPHull {
     /* 0x00 */ unsigned short m_uiNumChunk;
-    /* 0x02 */ char Unknown02[0x42];
+    /* 0x02 */ unsigned short m_uiHullIndex;
+    /* 0x04 */ char Unknown04[0x40];
 };
 
 // The pages of streamed data that one hull needs. Size 0x14 in the PSP build.

@@ -93,6 +93,20 @@ void cWorldView::reset()
 INCLUDE_ASM("world/worldview", update__10cWorldView);
 
 INCLUDE_ASM("world/worldview", recursiveFlushPages__10cWorldViewP10tBxBSPNode);
+#ifdef SKIP_ASM
+void cWorldView::recursiveFlushPages(tBxBSPNode* node)
+{
+    if (node->m_pHull) {
+        mp_WorldCache->flushPage(node->m_pHull->m_uiHullIndex);
+    }
+    if (node->m_pFront) {
+        recursiveFlushPages(node->m_pFront);
+    }
+    if (node->m_pBack) {
+        recursiveFlushPages(node->m_pBack);
+    }
+}
+#endif
 
 INCLUDE_ASM("world/worldview", recursiveIsEmptyPages__10cWorldViewP10tBxBSPNodeRb);
 

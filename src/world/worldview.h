@@ -79,6 +79,7 @@ public:
         kSection_Active = 6,
     };
 
+    void recursiveFlushPages(tBxBSPNode* node);
     bool init(tStreamDataHeader* pHeader, cWorldCache* pWorldCache);
     void reset();
     void setFocus(eStreamFocusID id, const t4Vector& pos, float radius);
