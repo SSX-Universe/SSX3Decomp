@@ -59,6 +59,8 @@ public:
 // adds no slots.
 class cSortObjNode : public cTypeObjNode {
 public:
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
+
     /* 0x14 */ char Unknown14[0x4]; // cSortObjNodeState base
 };
 

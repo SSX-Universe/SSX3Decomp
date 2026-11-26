@@ -2,6 +2,7 @@
 #include "object/instancenode.h"
 #include "realmem.h"
 #include "util/objectinterface.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("object/instancenode", __13cInstanceNodei12tObjNodeTypeP15tInstanceRecord);
 
@@ -61,6 +62,13 @@ void cInstanceNode::runCollideScript(const tCollideInfo* collide, const tInterse
 INCLUDE_ASM("object/instancenode", makeThisDead__13cInstanceNode);
 
 INCLUDE_ASM("object/instancenode", writeToReplayFrame__13cInstanceNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cInstanceNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cSortObjNode::writeToReplayFrame(data);
+    data->writeReplayInstance(this);
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", buildMeshMat__13cInstanceNodePC15tInstanceRecordiR8t4Matrix);
 
