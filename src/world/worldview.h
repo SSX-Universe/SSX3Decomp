@@ -93,6 +93,7 @@ public:
     ~cWorldView();
     void purge();
     bool isSectionUnLoaded(unsigned int section);
+    bool activateSection(unsigned int section);
     unsigned int getNumSections();
     void refreshStreamFocus(eStreamFocusID id);
     void recursiveTreeFocus(tBxBSPNode* node, eStreamFocusID id, const bool active);
