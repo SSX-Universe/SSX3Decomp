@@ -2,6 +2,7 @@
 #define PATH_PATHSYS_H
 
 #include "common.h"
+#include "vector.h"
 
 enum tPathStartType {
     kPATH_START_Null = 0,
@@ -44,6 +45,8 @@ public:
     void purgePaths();
     cAIPath* getAIPath(int index);
     cTrackPath* getTrackPath(int index);
+    int getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxPaths, bool resetOnly) const;
+    int getNearResetPaths(const t4Vector& position, cAIPath** paths, int maxPaths) const;
 
     /* 0x00 */ int NumStartpoints;
     /* 0x04 */ tPathStartpoint* Startpoints;
