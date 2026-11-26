@@ -12,6 +12,17 @@ INCLUDE_ASM("scripter/scanimmgr", func_00275650);
 INCLUDE_ASM("scripter/scanimmgr", UnlinkBanksAll__22cScriptAnimBankManager);
 
 INCLUDE_ASM("scripter/scanimmgr", GetBankInfo__22cScriptAnimBankManageri);
+#ifdef SKIP_ASM
+tScriptAnimBankInfo* cScriptAnimBankManager::GetBankInfo(int bankID)
+{
+    for (int i = 0; i < mMaxBanks; i++) {
+        if (mpBankInfo[i].pData != 0 && mpBankInfo[i].userID == bankID) {
+            return &mpBankInfo[i];
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/scanimmgr", func_00275760);
 
