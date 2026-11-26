@@ -7,6 +7,13 @@
 INCLUDE_ASM("fe/ovstaterewardslist", onCreateScreen__16cOVState_REWARDS);
 
 INCLUDE_ASM("fe/ovstaterewardslist", onGainFocus__16cOVState_REWARDSP8cUIState);
+#ifdef SKIP_ASM
+void cOVState_REWARDS::onGainFocus(cUIState* previous)
+{
+    cUIState::onGainFocus(previous);
+    updateMenu(0);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstaterewardslist", onWidgetEvent__16cOVState_REWARDSP8cUIThingUi);
 

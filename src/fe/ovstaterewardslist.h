@@ -10,4 +10,11 @@ public:
     void onCreateScreen();
 };
 
+// The rewards list screen. Only what decompiled code uses is declared.
+class cOVState_REWARDS : public cOVState {
+public:
+    virtual void onGainFocus(cUIState* previous);
+    void updateMenu(int selection);
+};
+
 #endif /* FE_OVSTATEREWARDSLIST_H */
