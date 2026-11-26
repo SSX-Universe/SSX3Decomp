@@ -7,6 +7,14 @@ INCLUDE_ASM("render/particle", init__16tParticleEmitteriiffRC8t4Vectorf);
 INCLUDE_ASM("render/particle", randomize__16tParticleEmitter);
 
 INCLUDE_ASM("render/particle", setSize__16tParticleEmitterfff);
+#ifdef SKIP_ASM
+void tParticleEmitter::setSize(float size, float finalSize, float sizeRandom)
+{
+    SizeR = sizeRandom;
+    Size0 = size - sizeRandom * 1.5f;
+    SizeFinalDelta = finalSize - size;
+}
+#endif
 
 INCLUDE_ASM("render/particle", setLife__16tParticleEmitterff);
 #ifdef SKIP_ASM
