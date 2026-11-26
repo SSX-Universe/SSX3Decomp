@@ -113,7 +113,6 @@ void cInputMapParser::freeParseNode(tParseNode* node)
 
 INCLUDE_ASM("input/inputparse", lookupButtonName__15cInputMapParserPCc);
 #ifdef SKIP_ASM
-// 95.09%: same behaviour, register numbering differs; see docs/problematic_functions.md.
 // Parses "button<number>"; returns the button number, or -1.
 int cInputMapParser::lookupButtonName(const char* name)
 {
@@ -125,7 +124,7 @@ int cInputMapParser::lookupButtonName(const char* name)
     if (isDigit(*p)) {
         int button = *p++ - '0';
         while (isDigit(*p)) {
-            button = button * 10 - '0' + *p++;
+            button = button * 10 + (*p++ - '0');
         }
         if (!isAlpha(*p) && *p != '_' && button < 924) {
             return button;
