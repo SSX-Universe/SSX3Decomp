@@ -220,6 +220,20 @@ INCLUDE_ASM("object/modifierblock", remHaloModifier__14tModifierBlock);
 INCLUDE_ASM("object/modifierblock", remRailModifier__14tModifierBlockG11tResourceID);
 
 INCLUDE_ASM("object/modifierblock", transferEffectModifier__14tModifierBlockR11cEffectLink);
+#ifdef SKIP_ASM
+// Moves every effect on the other list onto this block, fading each one, and empties the list head.
+void tModifierBlock::transferEffectModifier(cEffectLink& effect)
+{
+    cEffectLink* link = effect.getNext();
+    while (link) {
+        cEffectLink* next = link->getNext();
+        link->fadeEffect();
+        Effect.append(link);
+        link = next;
+    }
+    effect.clear();
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", findRail__14tModifierBlockG11tResourceID);
 #ifdef SKIP_ASM

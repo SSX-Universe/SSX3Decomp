@@ -16,6 +16,11 @@ public:
     virtual void fadeEffect();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     cEffectLink* getNext() const { return Next; }
+    void clear()
+    {
+        Next = 0;
+        Prev = 0;
+    }
     void add(cEffectLink* link);
     void append(cEffectLink* link);
     void unlink();
