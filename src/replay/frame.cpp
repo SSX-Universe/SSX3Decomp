@@ -37,7 +37,7 @@ void cReplay::addReplayFrame(cReplayFrame* frame)
 
 INCLUDE_ASM("replay/frame", saveReplayFrame__7cReplayG16tReplayFrameType);
 
-INCLUDE_ASM("replay/frame", func_0026D7D0);
+INCLUDE_ASM("replay/frame", saveFrame__7cReplayP12cReplayFrameG16tReplayFrameType);
 
 INCLUDE_ASM("replay/frame", saveFrame__7cReplayP15cReplayFramePtr);
 

@@ -41,6 +41,7 @@ public:
     cReplayCache* addCache();
     void writeInputStart();
     cReplayFrame* findFrame(int tick);
+    void saveFrame(cReplayFrame* frame, tReplayFrameType type);
     void restoreFrame(cReplayFrame* frame);
     void addReplayFrame(cReplayFrame* frame);
     void restoreFrame(cReplayFramePtr* frame);
