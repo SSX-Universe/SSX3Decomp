@@ -108,6 +108,7 @@ class cUIEngine {
 public:
     cUIEngine();
     cUIFontInterface* getFontInterface() { return mpFontInterface; }
+    cUILocaleInterface* getLocaleInterface() { return mpLocaleInterface; }
     cUIScreen* addScreenByHashName(cUIState* state, unsigned int hashName, cUIScreen* screen);
 
     /* 0x00 */ cUICustomInterface* mpCustomInterface;
