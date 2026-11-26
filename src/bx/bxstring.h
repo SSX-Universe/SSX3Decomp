@@ -10,6 +10,8 @@ struct tStringData {
     /* 0x0 */ int NumRefs;
     /* 0x4 */ int DataLength;
     /* 0x8 */ int AllocLength;
+
+    char* data() { return reinterpret_cast<char*>(this + 1); }
 };
 
 // Heap-allocated string class. Size 0x4. Only the parts used by decompiled code are declared so far.
