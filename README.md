@@ -1,93 +1,122 @@
-# SSX 3 (2003)
+# SSX 3 (2003) decompilation
 
 ![Decompilation progress](docs/progress.svg)
 
-Per-function status is in [MATCHING.md](MATCHING.md).
+A work-in-progress **matching decompilation** of SSX 3 for the PlayStation 2: C++ source that compiles, with the
+original toolchain, into a byte-identical copy of the game's executable. The target is the NTSC-U release
+(`SLUS_207.72`, SHA-1 `77114dfd1205eaccf1ccc18c5f9650097fa78bd8`). PAL versions may follow once NTSC-U is done.
 
-This is a work-in-progress decompilation of SSX 3 (2003) for the PlayStation 2. This project builds the NTSC-U version of the game (`SLUS_207.72`, sha1 `77114dfd1205eaccf1ccc18c5f9650097fa78bd8`). Other regions and versions may be considered once NTSC-U has been completed and matched.
+The game was written in C++, so the decompiled code is C++ too: classes, member functions, constructors and
+destructors with the original names wherever they can be recovered. This repository contains no game assets and
+no original code; you need your own copy of the game to build it.
 
-The main goal of this project is to decompile the game code to matching source code. This project doesn't contain any game assets or original code from the game's executable. It requires your own copy of the game to build and run this project.
+- Per-function status: [MATCHING.md](MATCHING.md)
+- How faithful the decomp is (names, file splits, code style, compared with other work):
+  [docs/accuracy_report.md](docs/accuracy_report.md)
 
-## Setup
+## How it works
 
-You will need:
+- **Splitting.** [splat](https://github.com/ethteck/splat) splits the executable into code and data segments
+  (`config/ssx3_us.yaml`), one C++ file per original translation unit.
+- **Stubs.** Every function starts as an `INCLUDE_ASM(...)` stub that pulls in its original assembly. Decompiled
+  C++ goes directly below the stub under `#ifdef SKIP_ASM`, so the linked build always uses the asm and stays
+  byte-identical while the C++ is compared function by function with [objdiff](https://github.com/encounter/objdiff).
+  A function counts as done when `scripts/check_func.py` reports `MATCH`.
+- **Compiler.** The game was built with SN Systems' `ee-gcc` 2.95.3. The build uses SN BUILD v1.36 (ProDG for
+  PS2 3.01) with one patch: v1.36 contains a `vec_mark` peephole that removes empty array-constructor loops but
+  never triggers it, while EA's (later) compiler did. `configure.py` makes the patched copy automatically; why and
+  what was checked is in [docs/notes/compiler_versions.md](docs/notes/compiler_versions.md).
 
-- a Linux system that can run 32 bit applications. WSL2 should work as well.
-- a copy of binutils for the `mips-linux-gnu` target
-- A NTSC-U disc image (obtained legally)
+## Where the names come from
 
-### Setup on Windows from Scratch (Ubuntu WSL2)
+The goal is the original source, not just matching instructions, so names and file layout are only taken from
+evidence. Nothing is invented: a function, variable or field with no known name keeps a placeholder.
 
-1. Install Ubuntu WSL2.
-2. Open a Ubuntu WSL terminal and `cd` into a path inside the Linux filesystem (not `/mnt/c/...`), e.g. `cd ~`.
-3. Clone the repo:
+| Source | What it gives |
+|---|---|
+| **SSX On Tour (PSP), debug build** (`USRDIR/old/ssxd_dvd.*`) | The main source. Its link map and DWARF debug info give class names, member function signatures, member variables and their types, enums, static data names and the class-to-source-file table. SSX On Tour shares most of SSX 3's engine; PS2 layouts differ in places (4-byte bools, removed or added members), and the PS2 asm always decides. Signatures become GCC 2.95 mangled names (`scripts/psp_align_names.py`, `scripts/placeholder_names.py`). |
+| **PS2 prototype builds** (July 17 and September 11 2003, the Korean demo, the PS2 demo) | Builds with asserts left in. Their assert strings name the source files (and so the file splits) and many variables and parameters. |
+| **Library knowledge** | Real names for the C libraries linked into the game: GCC's libgcc, the Sony SDK, SN's runtime, and EA's DirtySock networking library (from the public DirtySDK). |
+| **[SSX-Library](https://github.com/GlitcherOG/SSX-Library)** | The SSX games' file formats, for naming loaders, parsers and file record structs. |
+| **DevvyDont's SSX 3 decomp** | A separate, C-style decompilation. Used only as a hint (it is a useful cross-check of what a function does); its invented `Class_method` names aren't adopted unless the PSP build confirms them. |
+
+**Placeholders:**
+
+- `func_XXXXXXXX`: a function with no known name. Functions that exist only on the PS2 (not in the PSP build)
+  keep this until some evidence names them.
+- `D_XXXXXXXX`: unnamed data.
+- `UnknownXX[...]`: struct padding for members that aren't known yet.
+- `_Unknown/...`: translation units whose original file isn't known yet.
+
+Open questions about names are tracked in [docs/unnamed_symbols.md](docs/unnamed_symbols.md), and functions
+that don't match yet in [docs/problematic_functions.md](docs/problematic_functions.md).
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `src/` | C++ sources and headers, one `.cpp` per original translation unit |
+| `include/` | Shared headers (vector maths, EA maths helpers, C library declarations) |
+| `config/ssx3_us.yaml` | The splat config: file splits and data sections |
+| `config/symbol_addrs.txt` | Symbol names and addresses, mostly GCC 2.95 mangled names |
+| `scripts/` | Build, checking and naming tools ([docs/decomp_workflow.md](docs/decomp_workflow.md) explains them) |
+| `docs/` | Workflow, style guide, notes, reports |
+| `tools/` | The compiler, objdiff and the task server for contributors |
+
+## Building
+
+You need Linux (WSL2 works), wine, binutils for `mips-linux-gnu`, and the files from an NTSC-U disc.
+
+### Setup (Ubuntu or WSL2)
+
+1. Clone the repository somewhere on the Linux filesystem (not under `/mnt/c` on WSL):
    ```bash
-   git clone https://github.com/ssxdecomp/ssx3
-   cd ssx3
+   git clone https://github.com/GlitcherOG/SSX3Decomp
+   cd SSX3Decomp
    ```
-4. Install dependencies:
+2. Install the dependencies:
    ```bash
    sudo dpkg --add-architecture i386
    sudo apt-get update
-   sudo apt install -y binutils-mips-linux-gnu ninja-build wine python3.12-venv cpp
+   sudo apt install -y binutils-mips-linux-gnu ninja-build wine python3-venv cpp
    ```
-5. Run the setup script:
+3. Download the compiler (it goes into `tools/cc/`):
    ```bash
    chmod +x ./scripts/setup.sh
    ./scripts/setup.sh
    ```
-6. Place the game files into the newly made `disc` directory.
-7. Set up the Python virtual environment:
+4. Copy the files from your NTSC-U disc into the `disc` directory the script made.
+5. Set up the Python environment:
    ```bash
    python3 -m venv venv
    . venv/bin/activate
    pip install -r requirements.txt
    ```
-8. Run the first build:
-   ```bash
-   python3 configure.py -o -c
-   ninja
-   ```
 
-#### Rebuilding after closing and reopening WSL
+Use binutils 2.42 or older: binutils 2.45 assembles some MIPS EABI register names wrongly. If your
+distribution ships 2.45, build 2.42 and put it first on `PATH` inside the venv.
 
-Once set up, you don't need to repeat the steps above. Just:
+### Build
 
 ```bash
-cd ssx3
 . venv/bin/activate
-python3 configure.py -o -c
-ninja
+python3 configure.py -c -o && ninja     # objects for objdiff: obj/target (retail asm) and obj/current (C++)
+python3 configure.py -c && ninja        # full link: out/SLUS_207.72 must match the SHA-1 above
+scripts/verify_build.sh                 # does the full link and prints IDENTICAL when it matches
 ```
 
-### Debian/Ubuntu
+After a full link, run `python3 configure.py -c -o && ninja` again to get back to the objdiff setup.
 
-Install required packages:
+## Contributing
 
-```bash
-sudo apt install -y binutils-mips-linux-gnu ninja-build wine
-```
+- [docs/decomp_workflow.md](docs/decomp_workflow.md): picking functions, recovering names and layouts, checking
+  matches.
+- [docs/style_guide.md](docs/style_guide.md): how the C++ is written and named.
+- [AGENTS.md](AGENTS.md): the rules that keep the build matching, for people and AI agents alike.
+- [docs/task_server.md](docs/task_server.md): the task queue used to share out functions.
 
-Download required tools:
-
-```bash
-./scripts/setup.sh
-```
-
-Make a `disc` directory in the root of this repository, and copy the files from the NTSC-U game disc into it.
-
-Set up a venv for splat:
+Enable the pre-commit hook once per clone, so `MATCHING.md` and the progress graph stay current:
 
 ```bash
-python -m venv venv
-. venv/bin/activate
-pip install -r requirements.txt
-```
-
-`./configure.py` ultimately does the setup.
-
-#### Building
-
-```bash
-ninja
+git config core.hooksPath scripts/hooks
 ```
