@@ -28,7 +28,8 @@ public:
     virtual void OnEndObjectUse(int playerId);
     void EndTransition();
     void PauseTransition(bool pause);
-    void StartTransition(eTransitionInitiator initiator, cTransitionObj* transitionIn, cTransitionObj* transitionOut,
+    bool StartTransitionOut(eTransitionInitiator initiator, cTransitionObj* transition, float time);
+    bool StartTransition(eTransitionInitiator initiator, cTransitionObj* transitionIn, cTransitionObj* transitionOut,
                          float inTime, float holdTime, float outTime, bool screenGrab, float* pTimePercentage);
     void StartTransitionScreenGrab(eTransitionInitiator initiator, cTransitionObj* transition, float time, float* pTimePercentage);
     float GetTransitionTimeLeft();
@@ -39,7 +40,8 @@ public:
     /* 0x40 */ int mNumPause;
     /* 0x44 */ bool mbPlayingTransition; // PSP 0x40
     /* 0x48 */ float mfCurrentTime;
-    /* 0x4C */ char Unknown4C[0x8]; // mTransitionIn, mTransitionOut
+    /* 0x4C */ cTransitionObj* mTransitionIn;
+    /* 0x50 */ cTransitionObj* mTransitionOut;
     /* 0x54 */ float mfInTime;
     /* 0x58 */ float mfHoldTime;
     /* 0x5C */ float mfOutTime;
