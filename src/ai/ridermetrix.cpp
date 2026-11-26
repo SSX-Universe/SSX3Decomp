@@ -4,6 +4,8 @@
 #include "eamath.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
+#include "ai/rider.h"
+#include "bx/memman.h"
 
 #ifdef SKIP_ASM
 // gDoCashAward and gPointsToCash in the PSP build; inlined on PS2. In game mode 4 on path 0, points pay cash.
@@ -140,6 +142,23 @@ cRiderMetrix::~cRiderMetrix()
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", linkToRider__12cRiderMetrixP6cRider);
+#ifdef SKIP_ASM
+// Only riders with a view get HUD effects.
+void cRiderMetrix::linkToRider(cRider* rider)
+{
+    Rider = rider;
+    if (rider->getViewIndex() >= 0)
+    {
+        NumHUDfx = 44;
+        cHUDFX*& list = HUDfx;
+        list = new ("cHUDFX", 0, 0) cHUDFX[NumHUDfx];
+        for (int i = 0; i < NumHUDfx; i++)
+        {
+            HUDfx[i].setSlotID(i);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", resetHUDfx__12cRiderMetrix);
 #ifdef SKIP_ASM
