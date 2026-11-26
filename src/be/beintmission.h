@@ -26,6 +26,7 @@ public:
     /* 0x10 */ unsigned int Unknown10;
     int getNumberSessionsOnTrack(eBELocationID location) const;
     int getCurrentCollectByType(int type, unsigned int poolId) const;
+    void setBit(int type, int bit, unsigned int poolId);
     bool isSessionPoint(int index, eBELocationID location) const;
     int getMissionIdx(unsigned int missionID) const;
     unsigned int getNextMissionID(unsigned int missionID) const;

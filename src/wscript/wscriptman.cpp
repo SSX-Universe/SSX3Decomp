@@ -8,6 +8,7 @@
 #include "luno/lunotable.h"
 #include "object/instancenode.h"
 #include "realmem.h"
+#include "bx/memman.h"
 #include "be/beintmission.h"
 #include "be/be.h"
 #include "replay/replay.h"
@@ -47,6 +48,15 @@ void cWScriptMan::loadSection(unsigned int sectionId)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", allocateGlobalTable__11cWScriptManUi);
+#ifdef SKIP_ASM
+void cWScriptMan::allocateGlobalTable(unsigned int sectionId)
+{
+    if (GlobalTables[sectionId]) {
+        delete GlobalTables[sectionId];
+    }
+    GlobalTables[sectionId] = new ("cLunoTable", 0x20000000, 0) luno::cLunoTable(0x40);
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", activeSection__11cWScriptManUi);
 #ifdef SKIP_ASM
@@ -614,6 +624,23 @@ bool cWScriptMan::isLocalMissionActive() const
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", collectPool__11cWScriptManUii);
+#ifdef SKIP_ASM
+void cWScriptMan::collectPool(unsigned int poolId, int size)
+{
+    cCollectPool* pool = CollectPools;
+    for (int i = 0; i < 1; i++, pool++) {
+        if (pool->PoolId == poolId) {
+            return;
+        }
+        if (pool->PoolId == 0xFFFFFFFF) {
+            pool->init();
+            pool->PoolId = poolId;
+            pool->Size = size;
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", collect__11cWScriptManiUiG11tResourceID);
 
@@ -632,6 +659,18 @@ int cWScriptMan::collectCount(unsigned int poolId)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", collectInst__11cWScriptManUiP11tResourceIDi);
+#ifdef SKIP_ASM
+void cWScriptMan::collectInst(unsigned int poolId, tResourceID* instIds, int count)
+{
+    cCollectPool* pool = CollectPools;
+    for (int i = 0; i < 1; i++, pool++) {
+        if (pool->PoolId == poolId) {
+            pool->collectInst(instIds, count);
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", writeToReplayFrame__11cWScriptManP15cReplayFramePtr);
 
@@ -658,6 +697,18 @@ void cCollectPool::init()
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", collect__12cCollectPoolG11tResourceID);
+#ifdef SKIP_ASM
+void cCollectPool::collect(tResourceID instId)
+{
+    for (int i = 0; i < NumInstIds; i++) {
+        if (InstIds[i] == instId) {
+            cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+            mission->setBit(0, i, PoolId);
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", collectCount__12cCollectPool);
 #ifdef SKIP_ASM
@@ -679,6 +730,12 @@ void cCollectPool::writeToReplayFrame(cReplayFramePtr* frame)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", readFromReplayFrame__12cCollectPoolP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cCollectPool::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(this), sizeof(cCollectPool));
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", __17tMissionMenuQueue);
 #ifdef SKIP_ASM
@@ -709,4 +766,13 @@ void tMissionMenuQueue::empty()
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", addEntry__17tMissionMenuQueueUiii);
+#ifdef SKIP_ASM
+void tMissionMenuQueue::addEntry(unsigned int missionId, int cmd, int being)
+{
+    Queue[Next].MissionId = missionId;
+    Queue[Next].Cmd = cmd;
+    Queue[Next].Being = being;
+    Next = (Next + 1) % 16;
+}
+#endif
 

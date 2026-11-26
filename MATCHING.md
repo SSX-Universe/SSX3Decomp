@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,148 | 14.23% |
+| Matching | 2,154 | 14.27% |
 | Partial | 45 | 0.30% |
-| Not started | 12,899 | 85.47% |
+| Not started | 12,893 | 85.43% |
 | **Total** | **15,092** | |
 
-Code matched: 144,464 of 3,321,884 bytes (4.35%).
+Code matched: 145,048 of 3,321,884 bytes (4.37%).
 
 ## Per-file summary
 
@@ -29,7 +29,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
 | `scripter/ssxscriptengine` | 60 | 2 | 110 | 172 |
 | `ai/ridermetrix` | 58 | 0 | 7 | 65 |
-| `wscript/wscriptman` | 50 | 1 | 58 | 109 |
+| `wscript/wscriptman` | 56 | 1 | 52 | 109 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 41 | 3 | 1 | 45 |
@@ -8792,7 +8792,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptman`
 
-50 matching, 1 partial, 58 not started (109 total)
+56 matching, 1 partial, 52 not started (109 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8817,10 +8817,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cProcessList::findProcess(cWScriptProcess *) const` | Matching | 100.00% | 48 |
 | `cWScriptMan::updateMissionHeight(int, tInstanceRecord *)` | Matching | 100.00% | 24 |
 | `cWScriptMan::isLocalMissionActive(void) const` | Matching | 100.00% | 104 |
+| `cWScriptMan::collectPool(unsigned int, int)` | Matching | 100.00% | 120 |
+| `cCollectPool::collect(tResourceID)` | Matching | 100.00% | 136 |
 | `cCollectPool::collectCount` | Matching | 100.00% | 64 |
 | `tMissionMenuQueue::tMissionMenuQueue(void)` | Matching | 100.00% | 40 |
 | `tMissionMenuQueue::init` | Matching | 100.00% | 48 |
 | `tMissionMenuQueue::empty` | Matching | 100.00% | 48 |
+| `tMissionMenuQueue::addEntry(unsigned int, int, int)` | Matching | 100.00% | 96 |
 | `cWScriptMan::startLocalMission` | Matching | 99.90% | 80 |
 | `cWScriptMan::restartLocalMission` | Matching | 99.88% | 96 |
 | `cWScriptMan::activeSection(unsigned int)` | Matching | 96.88% | 128 |
@@ -8828,17 +8831,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptMan::processPass(cWScriptProcess *)` | Matching | 96.43% | 112 |
 | `cProcessList::findMission(unsigned int) const` | Matching | 96.15% | 104 |
 | `cWScriptMan::processEnd(cWScriptProcess *)` | Matching | 95.83% | 96 |
+| `cWScriptMan::allocateGlobalTable(unsigned int)` | Matching | 95.58% | 104 |
 | `cWScriptMan::purgeGlobalTables` | Matching | 95.45% | 88 |
 | `cWScriptMan::unloadSection(unsigned int)` | Matching | 95.00% | 80 |
 | `cWScriptMan::getCurrentMission` | Matching | 95.00% | 80 |
 | `cProcessList::appendProcess(cWScriptProcess *)` | Matching | 95.00% | 80 |
 | `cProcessList::removeProcess(cWScriptProcess *)` | Matching | 95.00% | 80 |
 | `cWScriptMan::collectCount(unsigned int)` | Matching | 94.44% | 72 |
+| `cWScriptMan::collectInst(unsigned int, tResourceID *, int)` | Matching | 94.44% | 72 |
 | `cWScriptMan::getScriptCode(tResourceID) const` | Matching | 92.86% | 56 |
 | `cProcessList::getCount(void) const` | Matching | 92.86% | 56 |
 | `cProcessList::findProcess(char const *) const` | Matching | 92.86% | 56 |
 | `cProcessList::findMission(char const *) const` | Matching | 92.86% | 56 |
 | `cCollectPool::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cCollectPool::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cWScriptMan::isProcessActive(cWScriptProcess *) const` | Matching | 90.00% | 40 |
 | `cWScriptMan::loadSection(unsigned int)` | Matching | 87.50% | 32 |
 | `cProcessList::removeHead` | Matching | 87.50% | 32 |

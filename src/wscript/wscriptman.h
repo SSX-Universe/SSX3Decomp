@@ -16,6 +16,7 @@ struct tResourceID {
         id.m_ID = 0xFFFFFFFF;
         return id;
     }
+    bool operator==(const tResourceID& other) const { return m_ID == other.m_ID; }
     bool operator!=(const tResourceID& other) const { return m_ID != other.m_ID; }
 
     union {
@@ -34,7 +35,10 @@ class cCollectPool {
 public:
     void init();
     int collectCount();
+    void collectInst(tResourceID* instIds, int count);
+    void collect(tResourceID instId);
     void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 
     /* 0x000 */ unsigned int PoolId;
     /* 0x004 */ int Size;
@@ -80,6 +84,7 @@ struct tMissionMenuQueue {
     tMissionMenuQueue();
     void init();
     void empty();
+    void addEntry(unsigned int missionId, int cmd, int being);
 
     /* 0x00 */ int Current;
     /* 0x04 */ int Next;
@@ -113,6 +118,8 @@ public:
     void allocateGlobalTable(unsigned int sectionId);
     bool isProcessActive(cWScriptProcess* process) const;
     int collectCount(unsigned int poolId);
+    void collectInst(unsigned int poolId, tResourceID* instIds, int count);
+    void collectPool(unsigned int poolId, int size);
     void processStart(cWScriptProcess* process);
     void processEnd(cWScriptProcess* process);
     void processPass(cWScriptProcess* process);
