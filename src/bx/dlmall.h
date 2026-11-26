@@ -3,6 +3,15 @@
 
 #include "common.h"
 
+// A heap chunk header (Doug Lea malloc). The low bits of size are flags.
+struct malloc_chunk {
+    /* 0x0 */ unsigned int prev_size;
+    /* 0x4 */ unsigned int size;
+};
+
+#define PREV_INUSE 0x1
+#define IS_MMAPPED 0x2
+
 // The game's Doug Lea malloc wrapper (names from the PSP debug info). Only the members decompiled so far are
 // declared.
 class cDynamicMemMan {
