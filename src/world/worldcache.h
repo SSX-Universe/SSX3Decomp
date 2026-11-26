@@ -34,9 +34,18 @@ public:
     /* 0x10 */ tWorldMemBlock* m_pFreeBlocks;
 };
 
+// The block sizes the world memory comes in (PSP names).
+enum eWorldBlockMemType {
+    kWBlockMem_16k = 0,
+    kWBlockMem_32k = 1,
+    kWBlockMem_128k = 2,
+    kWBlockMem_Num = 3,
+};
+
 // The allocator for one loaded section's memory. Only the members used by decompiled code are declared.
 class cSectionBlockAllocator {
 public:
+    cSectionBlockAllocator(cWorldBlockAllocator* blockAllocator, unsigned int section);
     ~cSectionBlockAllocator();
     void releaseBlocks();
 
@@ -51,6 +60,7 @@ public:
 class cWorldMemoryMan {
 public:
     ~cWorldMemoryMan();
+    void activateSectionMem(unsigned int section, eWorldBlockMemType type);
     void deactivateSectionMem(unsigned int section);
 
     /* 0x00 */ cWorldBlockAllocator m_BlockAllocator[3];

@@ -21,7 +21,7 @@ void cWorldBlockAllocator::releaseBlock(tWorldMemBlock* block)
 }
 #endif
 
-INCLUDE_ASM("world/worldcache", func_003A77B0);
+INCLUDE_ASM("world/worldcache", __22cSectionBlockAllocatorP20cWorldBlockAllocatorUi);
 
 INCLUDE_ASM("world/worldcache", _$_22cSectionBlockAllocator);
 #ifdef SKIP_ASM
@@ -58,6 +58,13 @@ cWorldMemoryMan::~cWorldMemoryMan()
 #endif
 
 INCLUDE_ASM("world/worldcache", activateSectionMem__15cWorldMemoryManUi18eWorldBlockMemType);
+#ifdef SKIP_ASM
+void cWorldMemoryMan::activateSectionMem(unsigned int section, eWorldBlockMemType type)
+{
+    m_pSectionAllocator[section] =
+        new ("Section Allocator", 0x20000000, 0) cSectionBlockAllocator(&m_BlockAllocator[type], section);
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", deactivateSectionMem__15cWorldMemoryManUi);
 #ifdef SKIP_ASM
