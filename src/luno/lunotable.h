@@ -29,6 +29,7 @@ class cLunoTable {
 public:
     cLunoTable(int size);
     ~cLunoTable();
+    cLunoTable& operator=(const cLunoTable& other);
     void constructTable(int size);
     void destroyTable();
 

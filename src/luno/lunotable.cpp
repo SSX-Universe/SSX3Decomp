@@ -55,6 +55,20 @@ void luno::cLunoTable::destroyTable()
 INCLUDE_ASM("luno/lunotable", func_00224F68);
 
 INCLUDE_ASM("luno/lunotable", __as__Q24luno10cLunoTableRCQ24luno10cLunoTable);
+#ifdef SKIP_ASM
+// Tables share their data by reference count; the old data goes when its last table lets go.
+luno::cLunoTable& luno::cLunoTable::operator=(const luno::cLunoTable& other)
+{
+    if (Data != other.Data) {
+        if (Data && --Data->RefCount == 0) {
+            destroyTable();
+        }
+        Data = other.Data;
+        Data->RefCount++;
+    }
+    return *this;
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", func_002250E0);
 

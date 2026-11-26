@@ -245,6 +245,21 @@ INCLUDE_ASM("inseq/inseq", Update__19cScriptPlayerEntityfffb);
 INCLUDE_ASM("inseq/inseq", func_00274230);
 
 INCLUDE_ASM("inseq/inseq", SetEntityComm__19cScriptPlayerEntityP16cInSeqCommEntity);
+#ifdef SKIP_ASM
+// Hands the entity to a new comm object: the old one is released, the new one locked. Returns the old one.
+cInSeqCommEntity* cScriptPlayerEntity::SetEntityComm(cInSeqCommEntity* comm)
+{
+    cInSeqCommEntity* old = mpEntityComm;
+    if (old) {
+        old->OnInSeqRelease(this, mpSystemHeader->type);
+    }
+    mpEntityComm = comm;
+    if (comm) {
+        comm->OnInSeqLock(this, mpSystemHeader->type);
+    }
+    return old;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetChannel__19cScriptPlayerEntityi);
 #ifdef SKIP_ASM

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,322 | 15.37% |
+| Matching | 2,324 | 15.39% |
 | Partial | 46 | 0.30% |
-| Not started | 12,737 | 84.32% |
+| Not started | 12,735 | 84.31% |
 | **Total** | **15,105** | |
 
-Code matched: 160,864 of 3,321,880 bytes (4.84%).
+Code matched: 161,120 of 3,321,880 bytes (4.85%).
 
 ## Per-file summary
 
@@ -39,7 +39,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replay` | 27 | 2 | 26 | 55 |
 | `object/movenode` | 28 | 0 | 33 | 61 |
 | `be/beintplayer` | 23 | 2 | 31 | 56 |
-| `inseq/inseq` | 22 | 0 | 89 | 111 |
+| `inseq/inseq` | 23 | 0 | 88 | 111 |
 | `ai/ai` | 21 | 0 | 39 | 60 |
 | `scripter/bxscriptengine` | 21 | 0 | 19 | 40 |
 | `fe/fepopup` | 18 | 2 | 62 | 82 |
@@ -111,6 +111,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racealgorithms` | 5 | 1 | 41 | 47 |
 | `camera/trigger/cameratriggervolumes` | 6 | 0 | 46 | 52 |
 | `fe/debugfe` | 6 | 0 | 47 | 53 |
+| `luno/lunotable` | 5 | 1 | 19 | 25 |
 | `movie/movieplayer` | 6 | 0 | 8 | 14 |
 | `object/flagnode` | 6 | 0 | 21 | 27 |
 | `ui/uiengine` | 6 | 0 | 11 | 17 |
@@ -125,7 +126,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feasyncfile` | 5 | 0 | 9 | 14 |
 | `fe/felocale` | 5 | 0 | 3 | 8 |
 | `fe/festatebigradio` | 5 | 0 | 29 | 34 |
-| `luno/lunotable` | 4 | 1 | 20 | 25 |
 | `main/gamemode` | 5 | 0 | 5 | 10 |
 | `object/keyframeanim` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
@@ -6490,7 +6490,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-22 matching, 0 partial, 89 not started (111 total)
+23 matching, 0 partial, 88 not started (111 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6498,6 +6498,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInSeq::GetPlayer(int)` | Matching | 100.00% | 32 |
 | `cScriptPlayerEntity::Init(char const *, cScriptPlayerMain *)` | Matching | 100.00% | 72 |
 | `cScriptPlayerEntity::DeInit` | Matching | 100.00% | 96 |
+| `cScriptPlayerEntity::SetEntityComm(cInSeqCommEntity *)` | Matching | 100.00% | 136 |
 | `cScriptPlayerEntity::GetCurrVariation` | Matching | 100.00% | 8 |
 | `cScriptPlayerEntity::GetProjectID` | Matching | 100.00% | 16 |
 | `cScriptPlayerMain::SetPlaySpeed(float)` | Matching | 100.00% | 8 |
@@ -6586,11 +6587,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `luno/lunotable`
 
-4 matching, 1 partial, 20 not started (25 total)
+5 matching, 1 partial, 19 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `luno::cLunoTable::destroyTable` | Matching | 100.00% | 56 |
+| `luno::cLunoTable::operator=(luno::cLunoTable const &)` | Matching | 96.67% | 120 |
 | `luno::cLunoTable::~cLunoTable(void)` | Matching | 95.83% | 96 |
 | `luno::cLunoVar::~cLunoVar(void)` | Matching | 95.45% | 88 |
 | `luno::cLunoTable::constructTable(int)` | Partial | 93.21% | 224 |

@@ -38,7 +38,7 @@ public:
     cScriptPlayerEntity();
     // Returns the size of the entity's block.
     unsigned int Init(const char* pData, cScriptPlayerMain* owner);
-    void SetEntityComm(cInSeqCommEntity* comm);
+    cInSeqCommEntity* SetEntityComm(cInSeqCommEntity* comm);
     int GetCurrVariation();
     int GetScriptLength();
     unsigned int GetProjectID();
