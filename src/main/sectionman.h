@@ -63,6 +63,7 @@ public:
     bool isSectionLoaded(eBESectionID id);
     cSectionMan(cGame* game);
     void init();
+    void initEventPool();
     tSectionManEvent* allocEvent();
     tSectionManEvent* getNextActiveEvent(tSectionManEvent* event);
     void freeEvent(tSectionManEvent* event);
@@ -76,7 +77,8 @@ public:
     /* 0x000 */ tSectionManEvent m_EventPool[51];
     /* 0x198 */ tSectionManEvent* m_pFreeEventList;
     /* 0x19C */ tSectionManEvent* m_pActiveEventList;
-    /* 0x1A0 */ char Unknown1A0[0x8]; // m_iNumActiveEvent, m_bTriggerSkySwap
+    /* 0x1A0 */ int m_iNumActiveEvent;
+    /* 0x1A4 */ char Unknown1A4[0x4]; // m_bTriggerSkySwap
     /* 0x1A8 */ bool m_bSkySwapPending; // PSP 0x2E9
     /* 0x1AC */ int m_iNextSkySectionID; // eBESectionID; PSP 0x2EC
     /* 0x1B0 */ cGame* mpGame; // PSP 0x2F0
