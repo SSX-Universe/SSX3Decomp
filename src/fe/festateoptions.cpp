@@ -8,7 +8,18 @@ INCLUDE_ASM("fe/festateoptions", func_00187D38);
 
 INCLUDE_ASM("fe/festateoptions", func_001887A0);
 
-INCLUDE_ASM("fe/festateoptions", cFEStateOptions_onCreateScreen);
+INCLUDE_ASM("fe/festateoptions", onCreateScreen__15cFEStateOptions);
+#ifdef SKIP_ASM
+void cFEStateOptions::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("18options"), 0);
+    if (mpScreen != 0) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    mbToSaveOptionScreen = false;
+    mbLetFrameGo = true;
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", func_00188870);
 
