@@ -23,6 +23,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - `0x002A3CE8` `cSSXAudio::func_002A3CE8(cRider*, int)` (sound/ssxSpeech): called by `cRiderMetrix::evCheckpoint` with 1 for a local human rider after the checkpoint HUD effect (checkpoint speech or sound; the PSP calls a cSSXAudio virtual with 0x8A instead).
 - `0x001E3760` `func_001E3760(int, int)` (fe unit): takes the rider's AI index and the cash earned; called by `cRiderMetrix::evAddCash` before the cash is added. Probably the earnings-goal notice (docs/notes/functions/fe.md).
 - `0x001597B0` `cBERewardInterface::func_001597B0(int, int)`: takes the AI index and cash; called by `cRiderMetrix::evAddCash` where the PSP calls `awardUserCash`.
+- `D_0043D608` (ai/rider, `checkForMonsterTrick__12cRiderMetrixR13tTrickNameDef`): monster trick table, 24 entries of 0x10 bytes (monster id, points, then the orient, spin, reps, flip, postSpin, grab and lateGrab bytes).
 
 ## Data
 
