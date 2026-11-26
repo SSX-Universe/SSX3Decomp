@@ -16,15 +16,15 @@
   <text x="24" y="84" class="label">Total matching</text>
   <text x="616" y="84" class="pct" text-anchor="end">3.15%</text>
   <rect x="24" y="94" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="94" width="18.6" height="18" rx="4" class="done"/>
-  <rect x="42.6" y="94" width="2.3" height="18" class="partial"/>
-  <text x="24" y="130" class="detail">104,600 of 3,321,120 bytes of code matched</text>
+  <rect x="24" y="94" width="18.7" height="18" rx="4" class="done"/>
+  <rect x="42.7" y="94" width="2.3" height="18" class="partial"/>
+  <text x="24" y="130" class="detail">104,744 of 3,321,120 bytes of code matched</text>
   <text x="24" y="158" class="label">Functions</text>
-  <text x="616" y="158" class="pct" text-anchor="end">10.38%</text>
+  <text x="616" y="158" class="pct" text-anchor="end">10.39%</text>
   <rect x="24" y="168" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="168" width="61.4" height="18" rx="4" class="done"/>
-  <rect x="85.4" y="168" width="2.1" height="18" class="partial"/>
-  <text x="24" y="204" class="detail">1,566 of 15,092 functions matched · 54 partial</text>
+  <rect x="24" y="168" width="61.5" height="18" rx="4" class="done"/>
+  <rect x="85.5" y="168" width="2.0" height="18" class="partial"/>
+  <text x="24" y="204" class="detail">1,568 of 15,092 functions matched · 52 partial</text>
   <text x="24" y="232" class="label">Data</text>
   <text x="616" y="232" class="pct" text-anchor="end">17.19%</text>
   <rect x="24" y="242" width="592" height="18" rx="4" class="track"/>

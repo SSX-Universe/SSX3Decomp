@@ -11,12 +11,12 @@ Snapshot as of 2026-11-26.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,566 | 10.38% |
-| Partial | 54 | 0.36% |
+| Matching | 1,568 | 10.39% |
+| Partial | 52 | 0.34% |
 | Not started | 13,472 | 89.27% |
 | **Total** | **15,092** | |
 
-Code matched: 104,600 of 3,321,120 bytes (3.15%).
+Code matched: 104,744 of 3,321,120 bytes (3.15%).
 
 ## Per-file summary
 
@@ -50,7 +50,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldcache` | 12 | 0 | 27 | 39 |
 | `camera/trigger/cameratriggerman` | 11 | 0 | 9 | 20 |
 | `fe/fememcard` | 10 | 1 | 55 | 66 |
-| `render/particle` | 9 | 2 | 35 | 46 |
+| `render/particle` | 11 | 0 | 35 | 46 |
 | `sound/bankmanager` | 11 | 0 | 18 | 29 |
 | `ai/ai` | 10 | 0 | 50 | 60 |
 | `ai/rider` | 10 | 0 | 104 | 114 |
@@ -6992,7 +6992,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/particle`
 
-9 matching, 2 partial, 35 not started (46 total)
+11 matching, 0 partial, 35 not started (46 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7003,9 +7003,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStaticEmitter::readFromReplayFrame(cBxReplayFrame *)` | Matching | 96.15% | 104 |
 | `cBaseClass_DynamicEmitter::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.83% | 96 |
 | `cBaseClass_DynamicEmitter::~cBaseClass_DynamicEmitter(void)` | Matching | 95.00% | 88 |
-| `cDynamicColourEmitter::purge(bool)` | Partial | 94.90% | 80 |
+| `cDynamicColourEmitter::purge(bool)` | Matching | 95.00% | 80 |
 | `cDynamicColourEmitter::~cDynamicColourEmitter(void)` | Matching | 94.50% | 80 |
-| `cDynamicColourEmitter::cDynamicColourEmitter(void)` | Partial | 93.00% | 64 |
+| `cDynamicColourEmitter::cDynamicColourEmitter(void)` | Matching | 93.12% | 64 |
 | `tParticleEmitter::stopMotion` | Matching | 83.33% | 24 |
 
 ### `render/ps2bezierman`
