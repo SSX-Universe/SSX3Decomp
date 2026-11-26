@@ -67,6 +67,27 @@ void cStreamMan::purge()
 #endif
 
 INCLUDE_ASM("world/streamman", addStreamRequest__10cStreamManUiUiUi);
+#ifdef SKIP_ASM
+// Queues a hull's chunks to be streamed in, unless a request is already running.
+bool cStreamMan::addStreamRequest(unsigned int hull, unsigned int numHullChunk, unsigned int offset)
+{
+    if (m_bActive) {
+        return false;
+    }
+    m_streamRequest = STREAM_queuefile(m_streamHandle, m_filename, offset, 'DNEC');
+    if (m_streamRequest == 0) {
+        return false;
+    }
+    m_bActive = true;
+    m_ActiveHull = hull;
+    m_uiNumHullChunk = numHullChunk;
+    m_iCarrySize = 0;
+    m_bBxNullChunk = false;
+    m_iLastTimerTick = 0;
+    m_fTicksLeft = 0.0f;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/streamman", cancelStreamRequest__10cStreamManUi);
 #ifdef SKIP_ASM

@@ -8,6 +8,7 @@ class cWorldCache;
 
 extern "C" {
 void STREAM_destroy(int handle);
+int STREAM_queuefile(int handle, const char* fileName, int offset, int id);
 void STREAM_cancelrequest(int handle, int request);
 }
 
@@ -23,6 +24,7 @@ public:
     void purge();
     void reset();
     void cancelStreamRequest(unsigned int hull);
+    bool addStreamRequest(unsigned int hull, unsigned int numHullChunk, unsigned int offset);
     int decompressChunk(char* dst, int dstSize, const char* src);
     void setBandWidthLimit(int bytesPerSecond);
     void limitBandWidth(bool limit) { m_bLimitBandWidth = limit; }
@@ -51,6 +53,8 @@ public:
     /* 0xD4 */ bool m_bLimitBandWidth;
     /* 0xD8 */ int m_iDataRatePerSecond;
     /* 0xDC */ float m_fTicksPerChunk;
+    /* 0xE0 */ float m_fTicksLeft;
+    /* 0xE4 */ int m_iLastTimerTick;
 };
 
 #endif /* WORLD_STREAMMAN_H */
