@@ -43,6 +43,8 @@ public:
     tPathStartpoint* getStartpoint(tPathStartType type, int arg) const;
     bool isStartpoint(tPathStartType type, int arg) const;
     void purgePaths();
+    bool loadInjectedPaths(char* data);
+    void resolvePaths();
     cAIPath* getAIPath(int index);
     cTrackPath* getTrackPath(int index);
     int getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxPaths, bool resetOnly) const;

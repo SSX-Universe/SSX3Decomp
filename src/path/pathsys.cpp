@@ -16,6 +16,16 @@ INCLUDE_ASM("path/pathsys", func_0026AC88);
 INCLUDE_ASM("path/pathsys", func_0026AD00);
 
 INCLUDE_ASM("path/pathsys", loadInjectedPaths__8cPathSysPc);
+#ifdef SKIP_ASM
+// Uses path data that is already in memory.
+bool cPathSys::loadInjectedPaths(char* data)
+{
+    Data = data;
+    m_bIsFileLoaded = true;
+    resolvePaths();
+    return true;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", func_0026ADA0__Fv);
 #ifdef SKIP_ASM
