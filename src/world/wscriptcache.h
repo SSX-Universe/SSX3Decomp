@@ -8,6 +8,7 @@
 class cWorld;
 struct tWScriptHeader;
 struct tWScriptProcessData;
+struct tWScriptGlobalData; // a global script's entry in the world data; not declared yet
 
 // The world scripts of one section. Size 0xC. Only the members used by decompiled code are declared.
 class cWScriptCacheEntry {
@@ -16,6 +17,7 @@ public:
     const char* getWScriptScript(unsigned int index) const;
     int getNumProcessScripts() const;
     int getNumGlobalScripts() const;
+    const tWScriptGlobalData* getGlobalScripts() const;
     tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const;
     const tWScriptProcessData* getProcessScripts() const;
     void unload();

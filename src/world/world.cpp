@@ -49,6 +49,12 @@ int cWorld::getNumGlobalScripts(unsigned int section) const
 #endif
 
 INCLUDE_ASM("world/world", getGlobalScripts__C6cWorldUi);
+#ifdef SKIP_ASM
+const tWScriptGlobalData* cWorld::getGlobalScripts(unsigned int section) const
+{
+    return m_pWScriptCache->mpCache[section].getGlobalScripts();
+}
+#endif
 
 INCLUDE_ASM("world/world", getNumProcessScripts__C6cWorldUi);
 #ifdef SKIP_ASM
