@@ -1,8 +1,18 @@
 #include "common.h"
+#include "be/beintreward.h"
 
 INCLUDE_ASM("be/beintreward", countOwnedRewards__C18cBERewardInterfaceiPCc);
 
 INCLUDE_ASM("be/beintreward", markRewardOwned__C18cBERewardInterfaceiPc);
+#ifdef SKIP_ASM
+// Sets reward index's bit in an owned-rewards bit array.
+void cBERewardInterface::markRewardOwned(int index, char* pOwnedBits) const
+{
+    unsigned int byteIndex = (unsigned int)index >> 3;
+    int bit = index % 8;
+    pOwnedBits[byteIndex] |= 1 << bit;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", func_00157430);
 
