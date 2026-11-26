@@ -299,3 +299,20 @@ surrounding code is decompiled and matched, and drop any that turn out not to be
 
 Left out: **0x003CCA38** (DevvyDont's `func_003CCA38`). The instructions before it are ordinary loads, not a
 return or jump, so it may be a second entry point into the previous function rather than a function of its own.
+
+## Hand-typed float literals to review later
+
+Float constants in retail usually come from folded expressions in the original source (see the float rule in
+docs/style_guide.md). A 2026-11-27 sweep of main converted the literals that have an obvious natural form
+(`EA::Math::kPi`, `180.0f / EA::Math::kPi`, `1.0f / 60.0f`, `1.0f / 2560.0f`, `1.0f / 8000.0f`). These are left as
+exact literals: they compile to the right bits, but the expression behind them hasn't been identified. check_func
+doesn't compare .lit4 constants, so any rewrite must be checked against the retail word shown.
+
+| Location | Literal | Retail word | Notes |
+|---|---|---|---|
+| ai/rider.cpp:235 | `0.29988325f` | 0x3E998A4C | no small-integer ratio or pi multiple found |
+| ai/rider.cpp:244 | `0.00083333341f` | 0x3A5A740F | one bit above `1.0f / 1200.0f` (0x3A5A740E), so not that |
+| visualfx/renderstateman.cpp:41 | `0.600117564f` | 0x3F19A14E | an exponent; no simple form found |
+| util/menu.cpp:1413 | `4.3431621e-5f` | 0x38362A59 | added to log(value) / log(10); close to but not 1e-4 / ln(10) |
+| util/menu.cpp:1369, 1481 | `0.00005f` | 0x3851B717 | looks like a typed tunable (step size) |
+| main/memcard.cpp:154, 168 | `0.01667f` | 0x3C888F86 | typed tunable; NOT `1.0f / 60.0f` (0x3C888889) |

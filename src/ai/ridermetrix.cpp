@@ -773,7 +773,7 @@ INCLUDE_ASM("ai/ridermetrix", evSpin__12cRiderMetrixf);
 // A full half turn is worth 500 points; the power for the previous angle is replaced by the new one.
 float cRiderMetrix::evSpin(float angle)
 {
-    const float powerPerRadian = 500.0f / 10000.0f / 3.14159265f;
+    const float powerPerRadian = 500.0f / 10000.0f / EA::Math::kPi;
     CurTrickPower -= EA::Math::fAbs(CurTrickSpinAng) * powerPerRadian;
     CurTrickSpinAng = angle;
     CurTrickPower += EA::Math::fAbs(angle) * powerPerRadian;
@@ -787,7 +787,7 @@ INCLUDE_ASM("ai/ridermetrix", evFlip__12cRiderMetrixf);
 // A full half turn is worth 900 points; the power for the previous angle is replaced by the new one.
 float cRiderMetrix::evFlip(float angle)
 {
-    const float powerPerRadian = 900.0f / 10000.0f / 3.14159265f;
+    const float powerPerRadian = 900.0f / 10000.0f / EA::Math::kPi;
     CurTrickPower -= EA::Math::fAbs(CurTrickFlipAng) * powerPerRadian;
     CurTrickFlipAng = angle;
     CurTrickPower += EA::Math::fAbs(angle) * powerPerRadian;
@@ -873,7 +873,7 @@ INCLUDE_ASM("ai/ridermetrix", evPressPivot__12cRiderMetrixi);
 float cRiderMetrix::evPressPivot(int pressMode)
 {
     CurTrickPressMode = pressMode;
-    return evSpin(CurTrickSpinAng + 3.14159265f);
+    return evSpin(CurTrickSpinAng + EA::Math::kPi);
 }
 #endif
 
