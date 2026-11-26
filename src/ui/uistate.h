@@ -14,6 +14,12 @@ class cUIScreen;
 class cUIThing;
 class cUIEngine;
 
+// cUIState::onWidgetMenu's body (inline in the original header; its callers only match through an inline).
+static inline int defaultWidgetMenuResult()
+{
+    return 0x101;
+}
+
 // A front-end state. Virtual order from the retail vtable: slots 2 and 3 are cListNode's traverseFlat and
 // traverseRecurse. Only the members used by decompiled code are declared.
 class cUIState : public cListNode {
