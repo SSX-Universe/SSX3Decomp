@@ -5,6 +5,13 @@
 
 class cAnimModel;
 class cAnimSequencer;
+class cAnimSequence;
+
+// A rider animation's data slot (names from the PSP build). Only the values used by decompiled code are listed.
+enum tGameAnimDataID {
+    kGAD_A_CYC_1 = 137,
+    kGAD_A_CYC_2 = 138,
+};
 class cFERider;
 class cRider;
 
@@ -22,6 +29,9 @@ public:
 class cRiderAnim : public cRiderAnimBase {
 public:
     void linkToRider(cRider* rider);
+    void updateIntoCycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
+                         tGameAnimDataID second);
+    void onUpdateASYNC_AIR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
 
     /* 0x60 */ cRider* Rider;
     /* 0x64 */ cFERider* FERider;
