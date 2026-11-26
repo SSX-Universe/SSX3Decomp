@@ -62,7 +62,9 @@ public:
     /* 0x0F8 */ int PissedAIIndex; // the rider this one is angry with
     /* 0x0FC */ char Unknown0FC[0x14];
     /* 0x110 */ t4Vector Position;
-    /* 0x120 */ char Unknown120[0xC0];
+    /* 0x120 */ char Unknown120[0xA0];
+    /* 0x1C0 */ t4Vector Up; // read by cRider::getUp() in the PSP build
+    /* 0x1D0 */ char Unknown1D0[0x10];
     /* 0x1E0 */ t4Vector Velocity;
     /* 0x1F0 */ char Unknown1F0[0x24];
     /* 0x214 */ cSlider Brake; // PSP 0xE38
@@ -112,6 +114,7 @@ public:
     void resetForMission();
     void setUbersAllowed(int allowed);
     int getViewIndex() const { return ViewIndex; }
+    t4Vector getUp() const { return Up; }
     cAnimModel* getAnimModel() { return AnimModel; }
     void setMotionState(eMotionState state);
     eMotionState getMotionState() const;

@@ -98,6 +98,26 @@ inline t4Vector& operator-=(t4Vector& a, const t4Vector& b)
     return a;
 }
 
+// The length of the vector (t4vect::operator~ in the PSP build).
+inline float operator~(const t4Vector& a)
+{
+    float result;
+    int bits;
+    asm("lqc2 $vf3, %2\n"
+                 "vaddw.x $vf6, $vf0, $vf0w\n"
+                 "vmul.xyzw $vf4, $vf3, $vf3\n"
+                 "vadday.x ACC, $vf4, $vf4y\n"
+                 "vmaddaz.x ACC, $vf6, $vf4z\n"
+                 "vmaddw.x $vf4, $vf6, $vf4w\n"
+                 "vsqrt Q, $vf4x\n"
+                 "vwaitq\n"
+                 "cfc2.ni %1, $vi22\n"
+                 "mtc1 %1, %0"
+                 : "=f"(result), "=r"(bits)
+                 : "m"(a));
+    return result;
+}
+
 // An axis-aligned bounding box (names from the PSP debug info). Size 0x20.
 struct tBoundBox {
     tBoundBox() {}
