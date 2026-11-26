@@ -295,6 +295,16 @@ INCLUDE_ASM("ai/rider", quitEvent__6cRider);
 INCLUDE_ASM("ai/rider", DoInSeqSoundUpdate__6cRiderP14tSSXFrameActorffi);
 
 INCLUDE_ASM("ai/rider", setUbersAllowed__6cRideri);
+#ifdef SKIP_ASM
+void cRider::setUbersAllowed(int allowed)
+{
+    UbersAllowed = allowed;
+    if (!allowed) {
+        UberState = eUS_None;
+        UberStateSec = 0.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateWind__6cRider);
 

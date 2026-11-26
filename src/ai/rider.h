@@ -16,8 +16,25 @@ struct tLightRecord;
 class cRiderMetrix;
 class cFocusBox;
 
+enum eUberState {
+    eUS_None = 0,
+    eUS_UberCapable = 1,
+    eUS_Uber = 2,
+    eUS_UberTwo = 3,
+    eUS_UberThree = 4,
+    eUS_SuperUberCapable = 5,
+    eUS_SuperUber = 6,
+    eUS_SuperUberTwo = 7,
+    eUS_SuperUberThree = 8,
+    eUS_SuperUberFour = 9,
+    eUS_SuperUberMax = 10,
+    eUS_UltraUber = 11,
+    eAS_Num = 12
+};
+
 class cRider {
 public:
+    void setUbersAllowed(int allowed);
     cAnimModel* getAnimModel() { return AnimModel; }
     eMotionState getMotionState() const;
     eControlState getControlState() const;
@@ -37,7 +54,10 @@ public:
     /* 0x110 */ t4Vector Position;
     /* 0x120 */ char Unknown120[0xC0];
     /* 0x1E0 */ t4Vector Velocity;
-    /* 0x1F0 */ char Unknown1F0[0x210];
+    /* 0x1F0 */ char Unknown1F0[0x100];
+    /* 0x2F0 */ float UberStateSec;
+    /* 0x2F4 */ eUberState UberState;
+    /* 0x2F8 */ char Unknown2F8[0x108];
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
     /* 0x420 */ char Unknown420[0x35C];
     /* 0x77C */ cRiderHandler* RiderHandler; // PSP 0x138C
@@ -53,6 +73,8 @@ public:
     /* 0x880 */ int LoadingState; // eLoadState in the PSP build (0x1424); 7 = loaded
     /* 0x884 */ char Unknown884[0x18];
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
+    /* 0x8A0 */ char Unknown8A0[0x28C];
+    /* 0xB2C */ int UbersAllowed; // PSP 0x1644
 };
 
 #endif /* AI_RIDER_H */
