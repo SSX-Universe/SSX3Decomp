@@ -46,6 +46,14 @@ float cRenderStateMan::SunPitchOffset(eRenderStateQueryId id)
 #endif
 
 INCLUDE_ASM("visualfx/renderstateman", SunYawOffset__15cRenderStateMan19eRenderStateQueryId);
+#ifdef SKIP_ASM
+float cRenderStateMan::SunYawOffset(eRenderStateQueryId id)
+{
+    tRenderState& state = m_state[id];
+    tWPInGameData* data = state.m_query[5]->m_data;
+    return data->SunYawOffset();
+}
+#endif
 
 INCLUDE_ASM("visualfx/renderstateman", SunColorR__15cRenderStateMan19eRenderStateQueryId);
 

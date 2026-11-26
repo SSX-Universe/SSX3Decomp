@@ -113,6 +113,7 @@ class cRenderStateMan {
 public:
     static float SnowFlakeColourR(eRenderStateQueryId id);
     static float SunPitchOffset(eRenderStateQueryId id);
+    static float SunYawOffset(eRenderStateQueryId id);
     static cIrradiance& getIrradiance(eRenderStateQueryId id);
     static const tWPNameField& LightIrradianceName(eRenderStateQueryId id);
     static cIrradiance& Irradiance(const tWPNameField& name);
