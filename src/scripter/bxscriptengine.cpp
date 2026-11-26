@@ -235,6 +235,19 @@ cScriptPlayerMain* cBXScriptEngine::GetRequestPlayerByPlayerID(int playerID)
 INCLUDE_ASM("scripter/bxscriptengine", CreateNewRequest__15cBXScriptEngine18eScriptRequestType);
 
 INCLUDE_ASM("scripter/bxscriptengine", ResetRequest__15cBXScriptEngineP18tScriptRequestInfo);
+#ifdef SKIP_ASM
+void cBXScriptEngine::ResetRequest(tScriptRequestInfo* request)
+{
+    request->pPlayer = 0;
+    request->state = keScriptRequestState_Invalid;
+    request->requestType = 0;
+    request->purgeAfterPlay = 0;
+    request->loadPending = 0;
+    request->playSpeedRequest = 0.0f;
+    request->loadingScriptIndex = -1;
+    request->pUserData = 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", GetRequest__15cBXScriptEnginei);
 #ifdef SKIP_ASM
