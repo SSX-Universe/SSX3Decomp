@@ -73,6 +73,7 @@ public:
 
     void setActiveNode(tInstanceRecord* instance);
     void clearActiveNode(tInstanceRecord* instance);
+    void runExpireScript();
     void getBoundBoxInfo(tBoundBox& box, float& radius) const;
 
     virtual bool updateNode();
