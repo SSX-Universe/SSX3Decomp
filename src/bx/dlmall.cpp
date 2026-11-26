@@ -1,5 +1,6 @@
 #include "common.h"
 #include "bx/dlmall.h"
+#include "realmem.h"
 
 INCLUDE_ASM("bx/dlmall", func_0031E1D8);
 
@@ -79,6 +80,19 @@ cDynamicMemMan::cDynamicMemMan()
 INCLUDE_ASM("bx/dlmall", func_0031FF38);
 
 INCLUDE_ASM("bx/dlmall", init__14cDynamicMemManPvUi);
+#ifdef SKIP_ASM
+// Puts the allocator state at the start of the (16-byte aligned) heap, in 0x380 bytes, and the heap after it.
+void cDynamicMemMan::init(void* heap, unsigned int size)
+{
+    Heap = reinterpret_cast<char*>((reinterpret_cast<unsigned int>(heap) + 15) & ~15);
+    HeapSize = (size - (Heap - static_cast<char*>(heap))) & ~15;
+    MallocState = Heap;
+    MEM_fill(Heap, 0, 0x378); // the size of malloc_state
+    Heap += 0x380;
+    HeapSize -= 0x380;
+    CoreTop = Heap;
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", dlmorecore__14cDynamicMemManl);
 #ifdef SKIP_ASM
