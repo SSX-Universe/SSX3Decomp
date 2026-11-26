@@ -11,6 +11,13 @@ int SNDbankadd(int* pHandle, void* pData);
 }
 
 // One loaded sound bank. Size 0x60. Only the members used by decompiled code are declared.
+// From the PSP debug build's DWARF.
+enum eAsyncSysEndState {
+    keAsyncSysEndState_Complete = 0,
+    keAsyncSysEndState_Cancelled = 1,
+    keAsyncSysEndState_Error = 2,
+};
+
 class cBankInstance {
 public:
     cBankInstance();
@@ -25,6 +32,7 @@ public:
     void UnshareBank();
     void OnBeginAsyncLoad();
     int OnAsyncMainMemSize();
+    void OnEndAsyncLoad(int bankHandle, eAsyncSysEndState endState, char* pFilename, void* pBuffer, int size);
 
     /* 0x00 */ int mBankStatus; // eBankStatus
     /* 0x04 */ int mBankHandle;

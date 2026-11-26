@@ -13,6 +13,7 @@ public:
     virtual int AllocSoundMem();
     virtual void DeallocSoundMem(int soundMemHandle);
     virtual void SetSoundMemLoadLimits(int soundMemHandle);
+    virtual void RestoreSoundMemLoadLimits();
     // vtable pointer at 0x0
 };
 
