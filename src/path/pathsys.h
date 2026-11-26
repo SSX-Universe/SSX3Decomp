@@ -50,6 +50,7 @@ public:
     cAIPath* getAIPath(int index);
     cTrackPath* getTrackPath(int index);
     int getTrackPathIndex(const cTrackPath* path) const;
+    int getAIPathIndex(const cAIPath* path) const;
     int getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxPaths, bool resetOnly) const;
     int getNearResetPaths(const t4Vector& position, cAIPath** paths, int maxPaths) const;
 

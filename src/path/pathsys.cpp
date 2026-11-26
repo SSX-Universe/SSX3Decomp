@@ -115,6 +115,20 @@ int cPathSys::getTrackPathIndex(const cTrackPath* path) const
 #endif
 
 INCLUDE_ASM("path/pathsys", getAIPathIndex__C8cPathSysPC7cAIPath);
+#ifdef SKIP_ASM
+// Returns the index of an AI path, or -1 if it isn't one of them.
+int cPathSys::getAIPathIndex(const cAIPath* path) const
+{
+    if (path) {
+        for (int i = 0; i < NumAIPaths; i++) {
+            if (&AIPaths[i] == path) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", isStartpoint__C8cPathSys14tPathStartTypei);
 #ifdef SKIP_ASM
