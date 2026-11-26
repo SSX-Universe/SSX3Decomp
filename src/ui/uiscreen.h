@@ -2,6 +2,7 @@
 #define UI_UISCREEN_H
 
 #include "common.h"
+#include "ui/uithing.h"
 #include "ui/uithread.h"
 #include "ui/uimenu.h"
 
@@ -51,6 +52,12 @@ public:
     /* 0x3C */ cUIThing** mppObjectList;
     /* 0x40 */ cUIGroup mRootGroup;
     /* 0xD0 */ cUIState* mpState; // 0xE0 in the PSP build
+};
+
+// A scroll bar. Only the overrides used by decompiled code are declared.
+class cUIScrollBar : public cUIThing {
+public:
+    virtual void setUIData(tUIBaseObject* data);
 };
 
 #endif /* UI_UISCREEN_H */

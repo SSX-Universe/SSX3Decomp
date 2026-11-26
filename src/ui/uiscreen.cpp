@@ -178,6 +178,12 @@ cUIThing* cUIScreen::getObjectByHashName(unsigned int hashname)
 INCLUDE_ASM("ui/uiscreen", func_0039D8C0);
 
 INCLUDE_ASM("ui/uiscreen", setUIData__12cUIScrollBarP13tUIBaseObject);
+#ifdef SKIP_ASM
+void cUIScrollBar::setUIData(tUIBaseObject* data)
+{
+    cUIThing::setUIData(data);
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", render2D__12cUIScrollBarff);
 
