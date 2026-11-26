@@ -2,15 +2,35 @@
 #define VISUALFX_AVALANCHE_H
 
 #include "common.h"
+#include "object/instancenode.h"
+#include "render/particle.h"
 
 struct tAvalanche;
 
 // One node of an avalanche. Size 0x120; only what decompiled code uses is declared.
+struct tActiveAvalancheNode;
+
 struct tAvalancheNode {
     void calculate(tAvalanche* avalanche);
+    unsigned short getBaseType() const { return m_baseType; }
 
-    /* 0x000 */ char Unknown000[0xF4];
+    /* 0x000 */ char Unknown000[0xF0]; // m_data, m_start
+    /* 0x0F0 */ unsigned short m_baseType;
+    /* 0x0F2 */ char Unknown0F2[0x2];
     /* 0x0F4 */ tAvalancheNode* m_next;
+    /* 0x0F8 */ tInstanceRecord* m_instance;
+    /* 0x0FC */ char Unknown0FC[0x18];
+    /* 0x114 */ tActiveAvalancheNode* m_activeNode;
+    /* 0x118 */ char Unknown118[0x8];
+};
+
+// The moving, emitting state of a node while it plays. Only the members used by decompiled code are declared.
+struct tActiveAvalancheNode {
+    void end(bool force);
+
+    /* 0x000 */ char Unknown000[0xD0];
+    /* 0x0D0 */ cDynamicColourEmitter m_emitter;
+    /* 0x2E0 */ tAvalancheNode* m_node;
 };
 
 // A node hitting the ground (names from the PSP build). Size 0x4.

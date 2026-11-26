@@ -30,6 +30,21 @@ INCLUDE_ASM("visualfx/avalanche", tActiveAvalancheNode_calculateScale);
 INCLUDE_ASM("visualfx/avalanche", update__20tActiveAvalancheNodef);
 
 INCLUDE_ASM("visualfx/avalanche", end__20tActiveAvalancheNodeb);
+#ifdef SKIP_ASM
+// Detaches from the node, deleting the node of its instance. Nodes of base type 2 only end when forced.
+void tActiveAvalancheNode::end(bool force)
+{
+    if (m_node && (force || m_node->getBaseType() != 2)) {
+        tInstanceRecord* instance = m_node->m_instance;
+        if (instance && instance->m_pActiveNode) {
+            delete instance->m_pActiveNode;
+        }
+        m_node->m_activeNode = 0;
+        m_node = 0;
+        m_emitter.reset();
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", tActiveAvalanche_buildArray);
 
