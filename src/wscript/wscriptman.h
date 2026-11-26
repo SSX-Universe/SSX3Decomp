@@ -93,6 +93,7 @@ public:
     void activeSection(unsigned int sectionId);
     void purgeMissions();
     void updateMissionCount(int count, int max);
+    void updateMissionTicks(int ticks, int direction);
     cWScriptProcess* addProcess(unsigned int sectionId, const tWScriptProcessData* data, bool start);
     const char* getScriptCode(tResourceID scriptId) const;
     void purgeSection(unsigned int sectionId);
@@ -104,7 +105,10 @@ public:
     /* 0x010 */ bool MissionCountEnable;
     /* 0x014 */ int MissionCount;
     /* 0x018 */ int MissionCountMax;
-    /* 0x01C */ char Unknown01C[0x270];
+    /* 0x01C */ bool MissionTicksEnable;
+    /* 0x020 */ int MissionTicks;
+    /* 0x024 */ int MissionTicksDir;
+    /* 0x028 */ char Unknown028[0x264];
     /* 0x28C */ cWorld* World;
     /* 0x290 */ char Unknown290[0x24];
     /* 0x2B4 */ cProcessList IdleList;

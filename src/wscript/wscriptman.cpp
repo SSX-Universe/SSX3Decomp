@@ -392,6 +392,14 @@ void cWScriptMan::updateMissionCount(int count, int max)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", updateMissionTicks__11cWScriptManii);
+#ifdef SKIP_ASM
+void cWScriptMan::updateMissionTicks(int ticks, int direction)
+{
+    MissionTicksEnable = true;
+    MissionTicks = ticks;
+    MissionTicksDir = direction;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", updateMissionHeight__11cWScriptManiP15tInstanceRecord);
 
