@@ -20,6 +20,7 @@ class cTexFlipModifier {
 // code are declared.
 struct tModifierBlock {
     tModifierBlock();
+    void postUpdate();
     void setBoundBox(const tBoundBox& boundbox);
     void setRadius(float radius);
     float getRadius() const;
