@@ -9,6 +9,26 @@ struct tGameCommPacket {
     /* 0x04 */ unsigned char mData[236];
 };
 
+// From the PSP debug build's DWARF.
+enum tGameComm {
+    kGameComm_Init = 0,
+    kGameComm_SendSettings = 1,
+    kGameComm_SendSettingsWait = 2,
+    kGameComm_RecvSettings = 3,
+    kGameComm_RecvSettingsWait = 4,
+    kGameComm_SendBE = 5,
+    kGameComm_SendBEWait = 6,
+    kGameComm_RecvBE = 7,
+    kGameComm_RecvBEWait = 8,
+    kGameComm_SendLatency = 9,
+    kGameComm_SendLatencyWait = 10,
+    kGameComm_RecvLatency = 11,
+    kGameComm_RecvLatencyWait = 12,
+    kGameComm_InitGameActive = 13,
+    kGameComm_GameActive = 14,
+    kGameComm_GameOver = 15,
+};
+
 // The in-race network session. Size 0x5F0 on the PS2 (0x101C in the PSP build). Only the members used by decompiled code are declared.
 class cGameComm {
 public:
@@ -17,6 +37,7 @@ public:
     ~cGameComm();
     static void destroy();
     void setFinishRaceAlone();
+    void localDisconnected(bool force);
     void freePacket(tGameCommPacket* pPacket);
     bool asyncReadComplete() const;
     bool asyncWriteComplete() const;
@@ -26,13 +47,20 @@ public:
     float getLatency();
 
     // PS2 names are placed by the PSP member order: bools are 4 bytes and the player arrays have 2 entries.
-    /* 0x000 */ char Unknown000[0x48];
+    /* 0x000 */ bool mConnected;
+    /* 0x004 */ bool mError;
+    /* 0x008 */ char Unknown008[0x8];
+    /* 0x010 */ bool mLocalDisconnected;
+    /* 0x014 */ char Unknown014[0x24];
+    /* 0x038 */ int LocalEndSec; // when this machine disconnected, in seconds (descriptive name)
+    /* 0x03C */ char Unknown03C[0xC];
     /* 0x048 */ bool mAlone;
     /* 0x04C */ char Unknown04C[0x20];
     /* 0x06C */ int mChannel; // the comm system channel (descriptive name)
-    /* 0x070 */ char Unknown070[0x4];
+    /* 0x070 */ tGameComm mState;
     /* 0x074 */ bool mPauseMenu[2];
-    /* 0x07C */ char Unknown07C[0x8]; // mGameStartGate, mRaceInProgress
+    /* 0x07C */ bool mGameStartGate;
+    /* 0x080 */ bool mRaceInProgress;
     /* 0x084 */ bool mWaitingMessage;
     /* 0x088 */ char Unknown088[0x8C];
     /* 0x114 */ float mNetLatency[2];
