@@ -13,6 +13,8 @@ int MEM_initadr(char* mem, int size);
 void MEM_clear(void* dest, int count);
 // Allocates a named block of main memory.
 void* MEM_alloc(const char* name, int size, int flags);
+// Allocates a named block whose address plus offset is a multiple of align.
+void* MEM_allocalign(const char* name, int size, int align, int offset, int flags);
 int MEM_free(void* ptr);
 void MEM_fill(void* dest, unsigned int val, int count);
 void MEM_move(void* d, const void* s, int c);

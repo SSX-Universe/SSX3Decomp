@@ -50,6 +50,16 @@ void cMoviePlayer::asyncResume()
 INCLUDE_ASM("movie/movieplayer", SetSSXREALDefaults__12cMoviePlayer);
 
 INCLUDE_ASM("movie/movieplayer", SSXAllocMemFunc__12cMoviePlayerPCciiii);
+#ifdef SKIP_ASM
+// The movie library's allocation callback. Blocks are aligned to at least 64 bytes.
+void* cMoviePlayer::SSXAllocMemFunc(const char* name, int size, int align, int offset, int flags)
+{
+    if (align < 64) {
+        align = 64;
+    }
+    return MEM_allocalign(name, size, align, offset, flags);
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", SSXFreeMemFunc__12cMoviePlayerPv);
 #ifdef SKIP_ASM

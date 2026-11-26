@@ -1836,6 +1836,7 @@ MEM_print = 0x00251FF0; //type:func
 MEM_printclassf = 0x00252010; //type:func
 MEM_free = 0x002523A8; //type:func
 MEM_allocaligna__FPCciiiib = 0x00252980; //type:func
+MEM_allocalign = 0x00252F60; //type:func
 MEM_alloc = 0x00252FA0; //type:func
 purge__12cMoviePlayer = 0x002535F8; //type:func
 startPlay__12cMoviePlayer = 0x002536C8; //type:func
