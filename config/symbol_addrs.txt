@@ -2267,6 +2267,7 @@ IsMatchingEntity__12cScriptObjGSP19cScriptPlayerEntityi = 0x0027C040; //type:fun
 OnInSeqKeyEvent__12cScriptObjGSP19cScriptPlayerEntityifi = 0x0027C050; //type:func
 GetSSXScriptHeader__FP17cScriptPlayerMain = 0x0027C070; //type:func
 GetSSXScriptHeader__FPCc = 0x0027C078; //type:func
+GetSSXGameStateManagerFrame__FP19cScriptPlayerEntityP25tSSXFrameGameStateManager = 0x0027CBB0; //type:func
 __21cScriptDatabaseObject = 0x0027CDD0; //type:func
 _$_21cScriptDatabaseObject = 0x0027CE58; //type:func
 AddObject__21cScriptDatabaseObjectP13cScriptObject = 0x0027CEA8; //type:func

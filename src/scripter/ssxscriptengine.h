@@ -324,4 +324,15 @@ public:
 // The script engine (small data, PSP name).
 extern cSSXScriptEngine* ScriptEngine;
 
+struct tGameState;
+class cScriptPlayerEntity;
+
+// The game state manager's frame data (PSP debug info).
+struct tSSXFrameGameStateManager {
+    /* 0x0 */ int numGameState;
+    /* 0x4 */ tGameState* pGameStateList;
+};
+
+void GetSSXGameStateManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameGameStateManager* frame);
+
 #endif /* SCRIPTER_SSXSCRIPTENGINE_H */
