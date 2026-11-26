@@ -5,6 +5,10 @@
 #include "object/instancenode.h"
 #include "bx/replayframe.h"
 
+namespace nash {
+class Node;
+}
+
 // A flex rail's saved state (PSP layout). Size 0x30.
 class cFlexRailNodeState {
 public:
@@ -23,7 +27,12 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void updateNodes();
     virtual void updateMats();
+    virtual int getMesh(int index);
+    virtual void updateBoundBox();
     void updateSpaceHash();
+
+    /* 0x50 */ t4Matrix* Mats;
+    /* 0x54 */ nash::Node* Node; // the rail's node in the collision octree (cFlexRailSpaceNode in the PSP build)
 };
 
 #endif /* OBJECT_FLEXRAILNODE_H */

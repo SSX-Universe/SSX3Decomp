@@ -1,5 +1,7 @@
 #include "common.h"
 #include "object/flexrailnode.h"
+#include "util/objectinterface.h"
+#include "intersect/bxnash.h"
 
 INCLUDE_ASM("object/flexrailnode", func_00347D90);
 
@@ -18,6 +20,16 @@ void cFlexRailNode::update()
 #endif
 
 INCLUDE_ASM("object/flexrailnode", updateSpaceHash__13cFlexRailNode);
+#ifdef SKIP_ASM
+// Recomputes the bounds and moves the rail's node in the collision octree to match.
+void cFlexRailNode::updateSpaceHash()
+{
+    tBoundBox oldBox = BoundBox;
+    const tBoundBox& box = BoundBox;
+    updateBoundBox();
+    cObjectInterface::getNash()->movenode(nash::kNodeType2, Node, box, oldBox);
+}
+#endif
 
 INCLUDE_ASM("object/flexrailnode", render__13cFlexRailNode);
 
