@@ -2381,6 +2381,7 @@ GetBankInfo__23cScriptSoundBankManageri = 0x002836D8; //type:func
 UnlinkBank__23cScriptSoundBankManagerP20tScriptSoundBankInfo = 0x00283720; //type:func
 GetEmptyBankInfo__23cScriptSoundBankManager = 0x00283760; //type:func
 __10cVidEngine = 0x00283798; //type:func
+_$_10cVidEngine = 0x002837C8; //type:func
 ResetVideoEngine__10cVidEngine = 0x00283818; //type:func
 ReadyVideo__10cVidEnginePCc = 0x002838E8; //type:func
 PlayVideo__10cVidEngine = 0x002839A8; //type:func

@@ -3,8 +3,25 @@
 #include "movie/movieplayer.h"
 
 INCLUDE_ASM("scripter/videngine", __10cVidEngine);
+#ifdef SKIP_ASM
+cVidEngine::cVidEngine()
+{
+    mpPlayer = 0;
+    mIsPlaying = 0;
+    mFrameUpdated = 0;
+    mNumPause = 0;
+    mSavedDisplayMode = 0;
+    mRestoreCutSceneMode = 0;
+}
+#endif
 
-INCLUDE_ASM("scripter/videngine", func_002837C8);
+INCLUDE_ASM("scripter/videngine", _$_10cVidEngine);
+#ifdef SKIP_ASM
+cVidEngine::~cVidEngine()
+{
+    ResetVideoEngine();
+}
+#endif
 
 INCLUDE_ASM("scripter/videngine", ResetVideoEngine__10cVidEngine);
 

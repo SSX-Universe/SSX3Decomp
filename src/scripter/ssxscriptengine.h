@@ -121,6 +121,8 @@ class cMoviePlayer;
 
 class cVidEngine {
 public:
+    cVidEngine();
+    virtual ~cVidEngine();
     void RenderVideo();
     void PlayVideo();
     void UpdateVideo();
@@ -131,6 +133,11 @@ public:
     /* 0x04 */ int mIsPlaying;
     /* 0x08 */ int mFrameUpdated;
     /* 0x0C */ int mNumPause;
+    // Not in the PSP build: PlayVideo saves the graphics manager display mode here and ResetVideoEngine
+    // restores it; the flag makes ResetVideoEngine switch back to cut-scene mode.
+    /* 0x10 */ int mSavedDisplayMode;
+    /* 0x14 */ int mRestoreCutSceneMode;
+    /* 0x18 */ // vtable pointer (size 0x1C, 0xC more than the PSP build)
 };
 
 struct tSSXScriptSetupInfo {
@@ -266,7 +273,7 @@ struct tSSXScriptSetupInfoLinked : public tSSXScriptSetupInfo {
 };
 
 // SSX's script engine. Bases as in the PSP build: cBXScriptEngine at 0x0, cVidEngine at 0x500 (cDataManager
-// follows at 0x510, not declared yet). PS2 members sit 0xC later than the PSP ones. Only the members used by
+// follows at 0x51C, not declared yet). PS2 members sit 0xC later than the PSP ones (cVidEngine is 0xC bigger). Only the members used by
 // decompiled code are declared.
 class cSSXScriptEngine : public cBXScriptEngine, public cVidEngine {
 public:
@@ -305,7 +312,7 @@ public:
     tScriptAnimBankInfo* GetAnimationBankInfo(int bankID);
     tScriptSoundBankInfo* GetSoundBankInfo(int userID);
 
-    /* 0x510 */ char Unknown510[0x28];
+    /* 0x51C */ char Unknown51C[0x1C];
     /* 0x538 */ int mFilterTableAsyncHandle;
     /* 0x53C */ tSSXHiveScriptFilterTableHeader* mpFilterTableHeader;
     /* 0x540 */ tSSXHiveScriptFilterCategory* mpCategoryFilterTable;
