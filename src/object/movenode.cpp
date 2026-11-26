@@ -108,6 +108,14 @@ INCLUDE_ASM("object/movenode", addRailModifier__9cMoveNodeP13cRailModifier);
 INCLUDE_ASM("object/movenode", preUpdateModifierBlock__9cMoveNode);
 
 INCLUDE_ASM("object/movenode", postUpdateModifierBlock__9cMoveNode);
+#ifdef SKIP_ASM
+void cMoveNode::postUpdateModifierBlock()
+{
+    if (ModifierBlock != 0) {
+        ModifierBlock->postUpdate();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/movenode", onCollide__9cMoveNodePC12tCollideInfoPC14tIntersectInfoP6cBeing);
 
