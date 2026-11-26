@@ -14,6 +14,20 @@ INCLUDE_ASM("animation/animsequencer", checkTriggers__13cAnimSequenceff);
 INCLUDE_ASM("animation/animsequencer", checkTriggersAtTime__13cAnimSequencef);
 
 INCLUDE_ASM("animation/animsequencer", setEndTriggers__13cAnimSequence);
+#ifdef SKIP_ASM
+// Marks the sequence as ended and fires its end triggers.
+void cAnimSequence::setEndTriggers()
+{
+    EndEvent = true;
+    for (tTrigger* t = Triggers; t != 0; t = t->Next) {
+        if (t->IsEndTrigger) {
+            unsigned long bit = static_cast<unsigned long>(1) << t->ID;
+            EventFlags.IsJustChanged |= bit & ~EventFlags.IsSet;
+            EventFlags.IsSet |= bit;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", fadeWeight__13cAnimSequenceff);
 #ifdef SKIP_ASM
