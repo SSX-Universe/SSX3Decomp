@@ -6,6 +6,7 @@
 #include "vector.h"
 
 struct tInstanceRecord;
+class cBxReplayFrame;
 namespace nash {
 class Node;
 }
@@ -33,6 +34,7 @@ class cRailModifier : public cRailLink, public cRailModifierState {
 public:
     void update();
     void updateBoundBox();
+    void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x40 */ tInstanceRecord* Instance;
     /* 0x44 */ nash::Node* Node; // the rail's node in the collision octree
