@@ -1,10 +1,21 @@
 #include "common.h"
 #include "object/railmodifier.h"
+#include "object/instancenode.h"
 #include "util/objectinterface.h"
 #include "intersect/bxnash.h"
 #include "replay/frameptr.h"
 
 INCLUDE_ASM("object/railmodifier", updateBoundBox__13cRailModifier);
+#ifdef SKIP_ASM
+// Takes the instance node's bounds, grown by 100 on every side.
+void cRailModifier::updateBoundBox()
+{
+    if (Instance->m_pActiveNode->hasBoundBox()) {
+        BoundBox = *Instance->m_pActiveNode->getBoundBox();
+        BoundBox.expand(100.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmodifier", buildXform__13cRailModifier);
 
