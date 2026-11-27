@@ -183,6 +183,28 @@ extern "C" int TagFieldSetToken(char* record, int reclen, char* name, int value)
 INCLUDE_ASM("dirtysock/tags", TagFieldSetString);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetBinary);
+#ifdef SKIP_ASM
+// The high and low hex digit of every byte value (unnamed; see docs/unnamed_symbols.md).
+extern "C" const unsigned char D_00495FC0[256];
+extern "C" const unsigned char D_004960C0[256];
+
+// Sets a field to '$' followed by two hex digits per byte of value.
+extern "C" int TagFieldSetBinary(char* record, int reclen, char* name, const void* value, int length)
+{
+    char data[0x1100];
+    const unsigned char* bytes = static_cast<const unsigned char*>(value);
+    char* end = _TagFieldNametag(record, data, name);
+    *end++ = '$';
+    while (length > 0) {
+        *end++ = D_00495FC0[*bytes];
+        *end++ = D_004960C0[*bytes];
+        bytes++;
+        length--;
+    }
+    *end = 0;
+    return _TagFieldInsert(record, reclen, data);
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetStructure);
 
