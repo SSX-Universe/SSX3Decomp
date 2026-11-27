@@ -145,6 +145,18 @@ const cBXString& cBXString::operator=(const char* str)
 #endif
 
 INCLUDE_ASM("bx/bxstring", concatCopy__9cBXStringiPCciT2);
+#ifdef SKIP_ASM
+// Builds a new buffer from length1 characters of str1 followed by length2 characters of str2.
+void cBXString::concatCopy(int length1, const char* str1, int length2, const char* str2)
+{
+    int length = length1 + length2;
+    if (length != 0) {
+        allocBuffer(length);
+        memcpy(Str, str1, length1);
+        memcpy(Str + length1, str2, length2);
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", func_003185C8);
 

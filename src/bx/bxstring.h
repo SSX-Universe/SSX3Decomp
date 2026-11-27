@@ -28,6 +28,7 @@ public:
     void assignCopy(int length, const char* str);
     const cBXString& operator+=(const char* str);
     void concatInPlace(int length, const char* str);
+    void concatCopy(int length1, const char* str1, int length2, const char* str2);
     int find(char ch, int start) const;
     cBXString left(int count) const;
     cBXString right(int count) const;
