@@ -91,6 +91,25 @@ unsigned char cUIListBox::addEntryByAsciiString(const char* ascii, void* data)
 INCLUDE_ASM("ui/uilistbox", func_0039A4B0);
 
 INCLUDE_ASM("ui/uilistbox", addEntryByStringID__10cUIListBoxUiPv);
+#ifdef SKIP_ASM
+// Adds an entry with a copy of the localised string. The entry slot is used up even when there is no string.
+unsigned char cUIListBox::addEntryByStringID(unsigned int stringID, void* data)
+{
+    cUILocaleInterface* locale = mpScreen->getEngine()->getLocaleInterface();
+    if (locale) {
+        const unsigned short* string = locale->getStringByHash(stringID);
+        if (string) {
+            unsigned short* copy = new ("UILBStrID", 0x100, 0) unsigned short[USTR_length(string) + 1];
+            USTR_copy(copy, string);
+            mpEntries[mNumEntries].mpAsciiString = 0;
+            mpEntries[mNumEntries].mpString = copy;
+            mpEntries[mNumEntries].mpData = data;
+            mpEntries[mNumEntries].mStringID = stringID;
+        }
+    }
+    return mNumEntries++;
+}
+#endif
 
 INCLUDE_ASM("ui/uilistbox", deleteAllEntries__10cUIListBox);
 #ifdef SKIP_ASM
