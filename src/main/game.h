@@ -108,6 +108,8 @@ public:
     void doNextState();
     void resetWorld();
     void stopReplay();
+    void partialRestart();
+    void restart();
     cAI* getAI() { return AI; }
     cSectionMan* getSectionMan() { return SectionMan; }
     cUIEngine* getUI() { return UI; }

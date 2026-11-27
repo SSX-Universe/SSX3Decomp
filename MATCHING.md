@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,729 | 18.06% |
+| Matching | 2,730 | 18.07% |
 | Partial | 51 | 0.34% |
-| Not started | 12,327 | 81.60% |
+| Not started | 12,326 | 81.59% |
 | **Total** | **15,107** | |
 
-Code matched: 224,320 of 3,321,832 bytes (6.75%).
+Code matched: 224,464 of 3,321,832 bytes (6.76%).
 
 ## Per-file summary
 
@@ -57,11 +57,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/icepick/worldtriggermanager` | 20 | 0 | 18 | 38 |
 | `wscript/wscriptprocess` | 20 | 0 | 5 | 25 |
 | `be/beintnewrace` | 19 | 0 | 11 | 30 |
+| `main/game` | 19 | 0 | 18 | 37 |
 | `main/sectionman` | 19 | 0 | 12 | 31 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `be/beintstat` | 18 | 0 | 21 | 39 |
 | `bx/bxstring` | 18 | 0 | 30 | 48 |
-| `main/game` | 18 | 0 | 19 | 37 |
 | `render/particle` | 18 | 0 | 28 | 46 |
 | `replay/frame` | 17 | 1 | 13 | 31 |
 | `ai/rideranim` | 17 | 0 | 17 | 34 |
@@ -6898,7 +6898,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/game`
 
-18 matching, 0 partial, 19 not started (37 total)
+19 matching, 0 partial, 18 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6910,6 +6910,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::setPreloadState(int)` | Matching | 100.00% | 8 |
 | `cGame::isPreloadedStateReady` | Matching | 100.00% | 72 |
 | `cGame::doNextState` | Matching | 100.00% | 40 |
+| `cGame::restart` | Matching | 99.97% | 144 |
 | `cGame::renderBuckets` | Matching | 99.95% | 88 |
 | `cGame::canUserActivatePauseMenu` | Matching | 99.95% | 152 |
 | `cGameViewMan::~cGameViewMan(void)` | Matching | 97.37% | 152 |
