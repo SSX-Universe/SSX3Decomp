@@ -119,6 +119,15 @@ bool cComputer::shouldRiderWipeout()
 INCLUDE_ASM("ai/computer", shouldRiderUber__9cComputer);
 
 INCLUDE_ASM("ai/computer", shouldRiderTweak__9cComputer);
+#ifdef SKIP_ASM
+// Tweaks with a 30% to 100% chance, rising with the trick difficulty.
+bool cComputer::shouldRiderTweak()
+{
+    unsigned int roll = AIrand();
+    float chance = mTrickDifficulty * 70.0f + 30.0f;
+    return roll % 100 < chance;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", shouldRiderGrab__9cComputer);
 

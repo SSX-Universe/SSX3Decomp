@@ -53,6 +53,7 @@ public:
     void updateRiderDifficulty();
     void resetCounters();
     bool checkForReset();
+    bool shouldRiderTweak();
     bool shouldRiderWipeout();
     void getWipeoutCmd(tWipeoutCmd& cmd);
     bool checkForAttack(int aiIndex);
