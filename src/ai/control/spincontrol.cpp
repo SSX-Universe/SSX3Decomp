@@ -10,6 +10,51 @@ INCLUDE_ASM("ai/control/spincontrol", gainFocus__12cSpinControl13eControlState);
 INCLUDE_ASM("ai/control/spincontrol", update__12cSpinControlRC8tSpinCmd);
 
 INCLUDE_ASM("ai/control/spincontrol", loseFocus__12cSpinControl13eControlState);
+#ifdef SKIP_ASM
+void cSpinControl::loseFocus(eControlState next)
+{
+    RiderAnim->blendOutAll(static_cast<tAIAnimSequencerID>(1), 0.33f);
+    {
+        cRider* rider = this;
+        rider->PrewindSpin.Terminus = 0.0f;
+        rider->PrewindSpin.Value = 0.0f;
+        rider->PrewindSpin.Rate = 0.0f;
+    }
+    {
+        cRider* rider = this;
+        rider->PrewindFlip.Terminus = 0.0f;
+        rider->PrewindFlip.Value = 0.0f;
+        rider->PrewindFlip.Rate = 0.0f;
+    }
+    {
+        cRider* rider = this;
+        rider->AirAdjRotFB.Terminus = 0.0f;
+        rider->AirAdjRotFB.Rate = 1.0f / 60.0f;
+    }
+    {
+        cRider* rider = this;
+        rider->AirAdjRotLR.Terminus = 0.0f;
+        rider->AirAdjRotLR.Rate = 1.0f / 60.0f;
+    }
+    cRider* rider = this;
+    applyFlipSpinAngle(rider->Orientation);
+    updateOrientationImplicit();
+    SpinAngVel *= 0.750038f;
+    if (SpinAngVel > deg2rad(270.0f)) {
+        SpinAngVel = deg2rad(450.0f);
+    } else if (SpinAngVel > deg2rad(180.0f)) {
+        SpinAngVel = deg2rad(270.0f);
+    } else if (SpinAngVel > 0.0f) {
+        SpinAngVel = deg2rad(90.0f);
+    } else {
+        SpinAngVel = 0.0f;
+    }
+    FlipAngVel = 0.0f;
+    if (CurSpin > DesSpin) {
+        SpinAngVel = -SpinAngVel;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/spincontrol", applyFlipSpinAngle__12cSpinControlR5tPose);
 
