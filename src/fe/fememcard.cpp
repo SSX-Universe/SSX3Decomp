@@ -4,6 +4,7 @@
 #include "main/memcard.h"
 #include "fe/fememcard.h"
 #include "fe/fepopup.h"
+#include "fe/felocale.h"
 #include "bx/hashname.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
@@ -102,7 +103,25 @@ INCLUDE_ASM("fe/fememcard", readDone__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", setSoundMode__10cFEMemCardUi);
 
-INCLUDE_ASM("fe/fememcard", cFEMemCard_callbackSaveSuccess);
+INCLUDE_ASM("fe/fememcard", callbackSaveSuccess__10cFEMemCard);
+#ifdef SKIP_ASM
+// 95.60%: the getStringByHash register pattern (see docs/problematic_functions.md).
+// After a save: says it's done and offers to continue, or just leaves during an auto save.
+void cFEMemCard::callbackSaveSuccess()
+{
+    mInstance->exitSave();
+    mInstance->mIsOverwriteOK = false;
+    if (!mInstance->mAutoSaveOn) {
+        unsigned short* message = SSXApp->getFELocale()->getString("kT_MEMOVSaveDone");
+        mInstance->mPopupType = 5;
+        mInstance->getPopup(message, true, false, 0, false, false);
+        unsigned short* button = SSXApp->getFELocale()->getString("kT_CMNContinue");
+        mInstance->mStatusPopup->setButtonText(button, 0);
+    } else {
+        mInstance->exit();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", cFEMemCard_callbackReadSuccess);
 

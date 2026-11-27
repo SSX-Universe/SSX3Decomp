@@ -52,6 +52,7 @@ public:
     virtual void displayStatusPopup();
 
     static void callbackDisplayNoFiles();
+    static void callbackSaveSuccess();
     static void callbackCardsChecked();
     static void callbackFileNotFound();
     static void callbackFileExists();
@@ -95,7 +96,7 @@ public:
     /* 0x20C */ char Unknown20C[0x4]; // mFirstCheck
     /* 0x210 */ bool mIsStatusPopupOn; // PSP 0x14E
     /* 0x214 */ int mScreenStatus;
-    /* 0x218 */ cFEPopupConfirm* mStatusPopup;
+    /* 0x218 */ cFEPopupConfirm* mStatusPopup; // PSP 0x154
     /* 0x21C */ char Unknown21C[0x4]; // mLastSelectedDevice
     /* 0x220 */ bool mDeleteButtonActive; // PSP 0x15C
     /* 0x224 */ bool mMainButtonActive; // PSP 0x15D
