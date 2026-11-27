@@ -21,12 +21,20 @@ struct tAnimID {
     /* 0x0 */ unsigned int AnimID : 24;
 };
 
-// One animation frame to blend into a model's pose (PSP layout, size 0x50). Only the members used so far are
-// declared.
+// A frame of one animation (PSP layout). Size 0x8.
+struct tAnimSourceFrame {
+    /* 0x0 */ tAnimID AnimID;
+    /* 0x4 */ float Time;
+};
+
+// One animation frame to blend into a model's pose (PSP layout, size 0x50).
 struct tAnimBlendFrame {
     tAnimBlendFrame() {} // empty: retail keeps the array constructor loop's counter
 
-    /* 0x00 */ char Unknown00[0x20]; // SourceFrame, Priority, Weight, Mask
+    /* 0x00 */ tAnimSourceFrame SourceFrame;
+    /* 0x08 */ int Priority;
+    /* 0x0C */ float Weight;
+    /* 0x10 */ unsigned long Mask; // 64-bit on the EE
     /* 0x20 */ tPose OrientationOffset;
     /* 0x40 */ bool IsFlipped;
 };

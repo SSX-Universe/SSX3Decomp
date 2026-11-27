@@ -302,6 +302,29 @@ void cAnimSequencer::appendSequence(cAnimSequence* sequence)
 INCLUDE_ASM("animation/animsequencer", func_003143C8);
 
 INCLUDE_ASM("animation/animsequencer", getAnimBlendFrames__14cAnimSequencerP15tAnimBlendFramei);
+#ifdef SKIP_ASM
+// maxFrames isn't checked on the PS2.
+int cAnimSequencer::getAnimBlendFrames(tAnimBlendFrame* frames, int maxFrames)
+{
+    int numFrames = 0;
+    for (cAnimSequence* sequence = PlayList; sequence != 0; sequence = sequence->Next) {
+        for (int i = 0; i < 3; i++) {
+            if (sequence->SubAnims[i].IsActive) {
+                tAnimBlendFrame& frame = frames[numFrames];
+                frame.SourceFrame.AnimID = sequence->SubAnims[i].AnimID;
+                frame.SourceFrame.Time = sequence->SubAnims[i].Time;
+                frame.OrientationOffset = sequence->OrientationOffset;
+                frame.IsFlipped = sequence->IsFlipped;
+                frame.Priority = sequence->Priority;
+                frame.Weight = sequence->getNetWeight(i);
+                frame.Mask = sequence->Mask;
+                numFrames++;
+            }
+        }
+    }
+    return numFrames;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", playAndHold__14cAnimSequenceriG7tAnimIDf);
 #ifdef SKIP_ASM
