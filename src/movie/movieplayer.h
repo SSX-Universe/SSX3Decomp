@@ -3,7 +3,18 @@
 
 #include "common.h"
 
-struct VIDEO_DRIVER;
+// The movie library's video driver. Only the slot decompiled code calls is needed; the others aren't
+// identified.
+struct VIDEO_DRIVER {
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ // vtable pointer
+    virtual void unknownSlot1();
+    virtual void unknownSlot2();
+    virtual void unknownSlot3();
+    virtual void unknownSlot4();
+    virtual void unknownSlot5();
+    virtual void unknownSlot6();
+};
 class cGraphicsMan;
 
 // The graphics manager's draw layers (PSP values; only passed through here).
@@ -60,8 +71,14 @@ public:
     DECODER* GetDecoder() const { return mDecoder; }
     int Pause();
     int UnPause();
+    bool IsTimeForDecode();
+    bool IsAudioFinished();
+    float GetGoalFrame() const { return mGoalFrame; }
+    FRAME* GetFrame(float frame);
 
-    /* 0x00 */ char Unknown00[0x64];
+    /* 0x00 */ char Unknown00[0x48];
+    /* 0x48 */ float mGoalFrame;
+    /* 0x4C */ char Unknown4C[0x18];
     /* 0x64 */ DECODER* mDecoder;
 };
 

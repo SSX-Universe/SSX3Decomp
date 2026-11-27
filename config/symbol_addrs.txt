@@ -4637,6 +4637,7 @@ getProcessScripts__C18cWScriptCacheEntry = 0x003ADD10; //type:func
 getNumMissionScripts__C18cWScriptCacheEntry = 0x003ADD40; //type:func
 getMissionScripts__C18cWScriptCacheEntry = 0x003ADD70; //type:func
 GetFirstFrame__Q24RCMP11PspAvPlayerUii = 0x003AE450; //type:func
+GetFrame__Q24RCMP11PspAvPlayerf = 0x003AE6C8; //type:func
 IsTimeForDecode__Q24RCMP11PspAvPlayer = 0x003AE780; //type:func
 IsAudioFinished__Q24RCMP11PspAvPlayer = 0x003AE860; //type:func
 Pause__Q24RCMP11PspAvPlayer = 0x003AE938; //type:func

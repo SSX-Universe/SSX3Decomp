@@ -41,6 +41,25 @@ bool cMoviePlayer::asyncPlay()
 INCLUDE_ASM("movie/movieplayer", asyncRender__12cMoviePlayerb);
 
 INCLUDE_ASM("movie/movieplayer", asyncUpdate__12cMoviePlayer);
+#ifdef SKIP_ASM
+// Decodes the next frame when it's due. With no frame left, the movie ends once the audio has.
+void cMoviePlayer::asyncUpdate()
+{
+    if (!mbNewFrame && m_pPlayer->IsTimeForDecode()) {
+        m_pVd->unknownSlot6();
+        mpCurrFrame = m_pPlayer->GetFrame(m_pPlayer->GetGoalFrame());
+        mbNewFrame = true;
+        mbReDraw = false;
+    } else {
+        mbReDraw = true;
+    }
+    if (mpCurrFrame == 0 && !mbMovieFinished) {
+        mbNewFrame = false;
+        mbReDraw = true;
+        mbMovieFinished = m_pPlayer->IsAudioFinished();
+    }
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", asyncPause__12cMoviePlayer);
 #ifdef SKIP_ASM
