@@ -1913,9 +1913,41 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 76 not started (76 total)
 
-### `2FE910`
+### `2FF678`
 
-0 matching, 0 partial, 366 not started (366 total)
+0 matching, 0 partial, 28 not started (28 total)
+
+### `300390`
+
+0 matching, 0 partial, 53 not started (53 total)
+
+### `303268`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `303450`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `303708`
+
+0 matching, 0 partial, 26 not started (26 total)
+
+### `303E10`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `304E00`
+
+0 matching, 0 partial, 70 not started (70 total)
+
+### `30A940`
+
+0 matching, 0 partial, 28 not started (28 total)
+
+### `30D028`
+
+0 matching, 0 partial, 54 not started (54 total)
 
 ### `311410`
 
@@ -1923,11 +1955,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `311C18`
 
-0 matching, 0 partial, 655 not started (655 total)
+0 matching, 0 partial, 79 not started (79 total)
+
+### `315818`
+
+0 matching, 0 partial, 71 not started (71 total)
+
+### `31705C`
+
+0 matching, 0 partial, 133 not started (133 total)
 
 ### `32598`
 
 0 matching, 0 partial, 10 not started (10 total)
+
+### `327408`
+
+0 matching, 0 partial, 63 not started (63 total)
+
+### `32E320`
+
+0 matching, 0 partial, 5 not started (5 total)
 
 ### `32F0B8`
 
@@ -6750,6 +6798,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldSphTree::GetIdealParam(void) const` | Matching | 100.00% | 56 |
 | `cWorldSphTree::Transform(t4Matrix const &, float)` | Matching | 96.15% | 104 |
 
+### `libc/ctime`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `libc/memcmp`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `luno/lunotable`
 
 8 matching, 1 partial, 16 not started (25 total)
@@ -7899,6 +7955,154 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `sce/crt0`
 
 0 matching, 0 partial, 4 not started (4 total)
+
+### `sce/libcdvd/cdvd005`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libcdvd/cdvd009`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libcdvd/cdvd015`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libcdvd/cdvd035`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libcdvd/cdvd039`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libcdvd/cdvd046`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libdev/devvif0`
+
+0 matching, 0 partial, 8 not started (8 total)
+
+### `sce/libdma/libdma`
+
+0 matching, 0 partial, 19 not started (19 total)
+
+### `sce/libgraph/graph001`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `sce/libgraph/graph002`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libgraph/graph012`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libipu/ipuinit`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `sce/libipu/libipu`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `sce/libkernl/alarm`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `sce/libkernl/cache`
+
+0 matching, 0 partial, 6 not started (6 total)
+
+### `sce/libkernl/deci2`
+
+0 matching, 0 partial, 10 not started (10 total)
+
+### `sce/libkernl/diei`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `sce/libkernl/eeloadfile`
+
+0 matching, 0 partial, 18 not started (18 total)
+
+### `sce/libkernl/exit`
+
+0 matching, 0 partial, 9 not started (9 total)
+
+### `sce/libkernl/glue`
+
+0 matching, 0 partial, 16 not started (16 total)
+
+### `sce/libkernl/initsys`
+
+0 matching, 0 partial, 9 not started (9 total)
+
+### `sce/libkernl/intr`
+
+0 matching, 0 partial, 9 not started (9 total)
+
+### `sce/libkernl/iopheap`
+
+0 matching, 0 partial, 11 not started (11 total)
+
+### `sce/libkernl/iopreset`
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `sce/libkernl/klib`
+
+0 matching, 0 partial, 138 not started (138 total)
+
+### `sce/libkernl/kprintf`
+
+0 matching, 0 partial, 8 not started (8 total)
+
+### `sce/libkernl/libosd`
+
+0 matching, 0 partial, 6 not started (6 total)
+
+### `sce/libkernl/sifcmd`
+
+0 matching, 0 partial, 17 not started (17 total)
+
+### `sce/libkernl/thread`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `sce/libkernl/tlbfunc`
+
+0 matching, 0 partial, 19 not started (19 total)
+
+### `sce/libkernl/tlbtrap`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `sce/libkernl/tty`
+
+0 matching, 0 partial, 7 not started (7 total)
+
+### `sce/libmpeg/alalc`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `sce/libmpeg/defhandler`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `sce/libmpeg/init`
+
+0 matching, 0 partial, 19 not started (19 total)
+
+### `sce/libmrpc/msifrpc`
+
+0 matching, 0 partial, 9 not started (9 total)
+
+### `sce/libscf/libscf`
+
+0 matching, 0 partial, 21 not started (21 total)
 
 ### `scripter/bxscriptengine`
 
