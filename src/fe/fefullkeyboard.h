@@ -125,6 +125,7 @@ public:
     void setMinCharacters(int iMinCharacters);
     bool allowSelection(int iKey, bool* bOtherState);
     void kbMoveDown(bool wrap);
+    bool handleMovementDownFromQuickKeyRow(bool wrap);
     void checkAndFixConflict();
     void moveUpRows();
     void moveDownRows();
