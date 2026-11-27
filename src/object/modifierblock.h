@@ -18,6 +18,7 @@ struct tInstanceRecord;
 class cUVScrollModifier {
 public:
     cUVScrollModifier(const tAddUVScrollData& data);
+    cUVScrollModifier(class cBxReplayFrame* frame);
     void update();
     void signal(int signal, float value);
 
