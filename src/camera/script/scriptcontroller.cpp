@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "camera/cameracontroller.h"
 #include "camera/cameraalgolist.h"
 #include "scripter/scriptobjcam.h"
@@ -221,6 +222,19 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_00168D80);
 INCLUDE_ASM("camera/script/scriptcontroller", func_00168F60);
 
 INCLUDE_ASM("camera/script/scriptcontroller", __23cScriptCameraControlleriP7cCamera);
+#ifdef SKIP_ASM
+cScriptCameraController::cScriptCameraController(int viewIndex, cCamera* camera)
+    : cCameraController(camera)
+{
+    Type = CAMERA_CONTROLLER_SCRIPT;
+    ScriptObj = new ("ScriptObjCamArray", 0, 0) cScriptObjCamera*[2];
+    for (int i = 0; i < 2; i++) {
+        ScriptObj[i] = new ("ScriptObjCam", 0, 0) cScriptObjCamera(viewIndex);
+        ScriptObj[i]->InitScriptObject();
+    }
+    IsActive = false;
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_001690D0);
 
