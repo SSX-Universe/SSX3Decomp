@@ -30,6 +30,7 @@ struct tScreenGrabHandle {
         mMemory = 0;
         mTextureId = -1;
     }
+    bool initialized() { return mTextureId != -1; }
 
     /* 0x0 */ char* mMemory;
     /* 0x4 */ int mTextureId;

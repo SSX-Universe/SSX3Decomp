@@ -1,5 +1,6 @@
 #include "common.h"
 #include "visualfx/transitionman.h"
+#include "render/graphicsman.h"
 
 INCLUDE_ASM("visualfx/transitionman", __14cTransitionManii);
 #ifdef SKIP_ASM
@@ -52,6 +53,28 @@ void cTransitionMan::StartTransitionScreenGrab(eTransitionInitiator initiator, c
 #endif
 
 INCLUDE_ASM("visualfx/transitionman", EndTransition__14cTransitionMan);
+#ifdef SKIP_ASM
+// Frees the transitions and, if the screen was grabbed, asks for the grab to be deleted.
+void cTransitionMan::EndTransition()
+{
+    if (mbPlayingTransition) {
+        mbPlayingTransition = false;
+        mNumPause = 0;
+        delete mTransitionIn;
+        mTransitionIn = 0;
+        delete mTransitionOut;
+        mTransitionOut = 0;
+        mExternalTimePercentage = 0;
+        if (mScreenGrabHandle.initialized()) {
+            mRequestingDelete = true;
+            mRequestDeleteFrame = D_004A5B80->getCurrentFrameCount();
+            mRequestingScreenGrab = false;
+            mUsingScreenGrab = false;
+        }
+        mCurrentInitiator = eTransitionInitiator_Invalid;
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", PauseTransition__14cTransitionManb);
 #ifdef SKIP_ASM

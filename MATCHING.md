@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,730 | 18.07% |
+| Matching | 2,731 | 18.08% |
 | Partial | 51 | 0.34% |
-| Not started | 12,326 | 81.59% |
+| Not started | 12,325 | 81.58% |
 | **Total** | **15,107** | |
 
-Code matched: 224,464 of 3,321,832 bytes (6.76%).
+Code matched: 224,656 of 3,321,832 bytes (6.76%).
 
 ## Per-file summary
 
@@ -111,6 +111,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/effectmodifier` | 9 | 0 | 8 | 17 |
 | `render/font` | 9 | 0 | 12 | 21 |
 | `replay/replaysaveload` | 9 | 0 | 6 | 15 |
+| `visualfx/transitionman` | 9 | 0 | 6 | 15 |
 | `ai/riderhandler` | 8 | 0 | 4 | 12 |
 | `be/be` | 8 | 0 | 2 | 10 |
 | `be/beintoption` | 8 | 0 | 8 | 16 |
@@ -121,7 +122,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobjcam` | 8 | 0 | 2 | 10 |
 | `ui/uiengine` | 8 | 0 | 9 | 17 |
-| `visualfx/transitionman` | 8 | 0 | 7 | 15 |
 | `world/streamman` | 8 | 0 | 3 | 11 |
 | `animation/animmodel` | 7 | 0 | 16 | 23 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
@@ -9412,13 +9412,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/transitionman`
 
-8 matching, 0 partial, 7 not started (15 total)
+9 matching, 0 partial, 6 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cTransitionMan::StartTransitionScreenGrab(eTransitionInitiator, cTransitionObj *, float, float *)` | Matching | 100.00% | 56 |
 | `cTransitionMan::GetTransitionTimeLeft` | Matching | 100.00% | 80 |
 | `cTransitionMan::OnEndObjectUse(int)` | Matching | 100.00% | 48 |
+| `cTransitionMan::EndTransition` | Matching | 97.90% | 192 |
 | `cTransitionMan::cTransitionMan(int, int)` | Matching | 97.14% | 168 |
 | `cTransitionMan::StartTransitionOut(eTransitionInitiator, cTransitionObj *, float)` | Matching | 95.00% | 80 |
 | `cTransitionMan::PauseTransition(bool)` | Matching | 93.75% | 64 |
