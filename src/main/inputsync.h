@@ -1,1 +1,40 @@
-//Known file in project
+#ifndef MAIN_INPUTSYNC_H
+#define MAIN_INPUTSYNC_H
+
+#include "common.h"
+
+class cInput;
+class cInputPad;
+
+// Keeps the pads of the machines in a game in step. Members from the PSP debug info; the PS2 build has no
+// mDisabled in front and no sendpos in SyncedPad. Only what decompiled code uses is declared.
+class cInputSync {
+public:
+    // One tick of a pad's button values. Size 0x64.
+    struct PadSample {
+        /* 0x00 */ int NumButtons;
+        /* 0x04 */ float Buttons[24];
+    };
+
+    // A pad whose input goes through the sample queue. Size 0x18.
+    struct SyncedPad {
+        /* 0x00 */ PadSample* samples;
+        /* 0x04 */ int readpos;
+        /* 0x08 */ int writepos;
+        /* 0x0C */ cInputPad* sourcepad;
+        /* 0x10 */ cInputPad* destinationpad;
+        /* 0x14 */ cInput* input;
+    };
+
+    // Queues a local pad and returns the input the game should read in its place.
+    cInput* createlocalinput(cInput* input);
+
+    /* 0x00 */ int sendlimit;
+    /* 0x04 */ int latency;
+    /* 0x08 */ int numsamples;
+    /* 0x0C */ int tick;
+    /* 0x10 */ int numsyncedpads;
+    /* 0x14 */ SyncedPad syncedpads[4];
+};
+
+#endif /* MAIN_INPUTSYNC_H */

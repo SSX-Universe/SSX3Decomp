@@ -226,6 +226,15 @@ enum eInputStates {
 
 class cInput {
 public:
+    cInput() {}
+    cInput(cInputPad* pad, cInputMap* map)
+    {
+        func_00244400(pad);
+        func_00244408(map);
+    }
+    // The pad and map setters (out of line in main/gamerender); see docs/unnamed_symbols.md.
+    void func_00244400(cInputPad* pad);
+    void func_00244408(cInputMap* map);
     float getValue(eInputStates state);
     bool getState(eInputStates state);
 

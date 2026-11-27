@@ -211,9 +211,9 @@ INCLUDE_ASM("main/gamerender", func_002443F0);
 
 INCLUDE_ASM("main/gamerender", func_002443F8);
 
-INCLUDE_ASM("main/gamerender", func_00244400);
+INCLUDE_ASM("main/gamerender", func_00244400__6cInputP9cInputPad);
 
-INCLUDE_ASM("main/gamerender", func_00244408);
+INCLUDE_ASM("main/gamerender", func_00244408__6cInputP9cInputMap);
 
 INCLUDE_ASM("main/gamerender", func_00244410);
 
