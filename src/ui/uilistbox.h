@@ -13,6 +13,7 @@ public:
     cFont* getFont();
     void setCurrentEntryByIndex(unsigned char index);
     void* getCurrentEntryData() const;
+    void deleteAllEntries();
     bool getEntryByData(void* data, unsigned char* index);
 
     struct tAttrListBox {

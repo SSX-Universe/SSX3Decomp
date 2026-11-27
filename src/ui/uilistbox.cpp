@@ -33,6 +33,20 @@ INCLUDE_ASM("ui/uilistbox", func_0039A4B0);
 INCLUDE_ASM("ui/uilistbox", addEntryByStringID__10cUIListBoxUiPv);
 
 INCLUDE_ASM("ui/uilistbox", deleteAllEntries__10cUIListBox);
+#ifdef SKIP_ASM
+void cUIListBox::deleteAllEntries()
+{
+    if (mAttrListBox.mCallback) {
+        delete[] mpEntries[0].mpString;
+    } else {
+        for (int i = 0; i < mNumEntries; i++) {
+            delete[] mpEntries[i].mpString;
+        }
+    }
+    mCurrentEntry = 0;
+    mNumEntries = 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uilistbox", func_0039A708);
 
