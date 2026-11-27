@@ -84,7 +84,9 @@ public:
     /* 0x1FC */ cSlider AnimLean; // PSP 0xE20
     /* 0x208 */ cSlider TiltBwd;  // PSP 0xE2C
     /* 0x214 */ cSlider Brake; // PSP 0xE38
-    /* 0x220 */ char Unknown220[0x24];
+    /* 0x220 */ cSlider Crouch;          // PSP 0xE44
+    /* 0x22C */ cSlider RailBalance;     // PSP 0xE50
+    /* 0x238 */ cSlider AnimRailBalance; // PSP 0xE5C
     /* 0x244 */ cSlider HandplantBalance; // PSP 0xE68
     /* 0x250 */ cSlider HandplantTilt;     // PSP 0xE74
     /* 0x25C */ cSlider RailBoardTolScale; // PSP 0xE80

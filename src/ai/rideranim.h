@@ -135,6 +135,7 @@ public:
                       tGameAnimDataID second, tGameAnimDataID third, float value);
     void onUpdateASYNC_CRUISE3(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     void onUpdateASYNC_BRAKE(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
+    void onUpdateASYNC_RAIL(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     void onUpdateASYNC_AIR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
 
     /* 0x60 */ cRider* Rider;
