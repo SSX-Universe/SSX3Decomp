@@ -411,6 +411,19 @@ void cAnimSequencer::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("animation/animsequencer", readFromReplayFrame__14cAnimSequencerP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cAnimSequencer::readFromReplayFrame(cBxReplayFrame* data)
+{
+    int numPlaying;
+    data->read(reinterpret_cast<char*>(&numPlaying), sizeof(int));
+    NumPlaying = 0;
+    for (int i = 0; i < numPlaying; i++) {
+        cAnimSequence* sequence = new ("AnimSequence", 0x20000000, 0) cAnimSequence;
+        sequence->readFromReplayFrame(data);
+        appendSequence(sequence);
+    }
+}
+#endif
 
 INCLUDE_RODATA("animation/animsequencer", D_0048A5B0);
 
