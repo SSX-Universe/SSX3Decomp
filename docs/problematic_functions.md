@@ -395,4 +395,10 @@ the loop and again at its end, with `EndTime - TimeStep` computed on both edges.
 single test at the bottom. Tried: `while` and `for (;;)` forms, `if` plus `do`/`while` with the comparison
 written three ways in each place (up to 85.65% with different spellings, still reloading the members in the
 loop), the operands swapped, an explicit float cast and a local for the new time.
+## cBXString::concatInPlace (bx/bxstring, 97.77%)
+
+`concatInPlace__9cBXStringiPCc`, same behaviour (228 bytes, retail 224). Retail reads DataLength and AllocLength
+at -8 and -4 from `Str` in the test, keeps the header address for the copy branch and loads DataLength through
+it there. Ours does the reverse. Tried about 55 combinations of `getData()`, a header local, `length()`,
+`getAllocLength()` and `Str`-indexed header access in the test, the copy and the length update.
 
