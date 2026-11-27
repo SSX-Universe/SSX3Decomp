@@ -31,11 +31,19 @@ struct sTextureState {
     /* 0x0 */ short m_texid[2];
 };
 
-// One entry of the graphics manager's draw state stack. Size 0x14; the packed GS settings aren't decoded yet.
-struct sDrawState {
-    sDrawState() { memset(this, 0, sizeof(Words)); }
+class cFont;
+struct tARGB;
 
-    unsigned int Words[4];
+// One entry of the graphics manager's draw state stack. Size 0x14; of the packed GS settings only the draw
+// layer is decoded.
+struct sDrawState {
+    sDrawState() { memset(this, 0, 0x10); }
+    int getDrawLayer() const { return static_cast<unsigned int>(Unknown8 & 0x3E0) >> 5; }
+    void setDrawLayer(int layer) { Unknown8 = (Unknown8 & ~0x3E0) | ((layer << 5) & 0x3E0); }
+
+    /* 0x0 */ unsigned int Unknown0[2];
+    /* 0x8 */ int Unknown8; // bits 5-9: the draw layer
+    /* 0xC */ unsigned int UnknownC;
     /* 0x10 */ sTextureState m_textureState;
 };
 
@@ -205,7 +213,9 @@ public:
     virtual void DeleteGridMesh(cGridMesh* mesh);
     virtual void UnknownVirtual78();
     virtual void UnknownVirtual79();
-    virtual void UnknownVirtual80();
+    // slot 80 (PSP name): draws str with font at a screen position
+    virtual void DrawString3D(cFont& font, float x, float y, const char* str, float scaleX, float scaleY,
+                              float uScale, float vScale, const tARGB& colour, float z);
     virtual void UnknownVirtual81();
     virtual void UnknownVirtual82();
     virtual void UnknownVirtual83();
