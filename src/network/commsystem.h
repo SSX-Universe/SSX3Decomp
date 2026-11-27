@@ -24,6 +24,8 @@ public:
     void netConnDisconnect();
     void netConnFailed(int error);
     void closeChannel(int channel);
+    // Puts a new DirtySock channel in a free slot and connects it or listens; returns the slot, or -1.
+    int openDSockChannel(const char* host, unsigned short port, bool isClient, int unused);
     bool getError(int channel) const;
     bool isChannelConnected(int channel) const;
     float getLatency(int channel) const;
