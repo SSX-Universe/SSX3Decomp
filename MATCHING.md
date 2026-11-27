@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,979 | 19.72% |
+| Matching | 2,981 | 19.73% |
 | Partial | 62 | 0.41% |
-| Not started | 12,066 | 79.87% |
+| Not started | 12,064 | 79.86% |
 | **Total** | **15,107** | |
 
-Code matched: 273,992 of 3,322,348 bytes (8.25%).
+Code matched: 274,480 of 3,322,348 bytes (8.26%).
 
 ## Per-file summary
 
@@ -97,6 +97,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uitext` | 12 | 0 | 3 | 15 |
 | `util/objectinterface` | 12 | 0 | 11 | 23 |
 | `camera/camera` | 11 | 0 | 12 | 23 |
+| `camera/trigger/cameratriggervolumes` | 11 | 0 | 41 | 52 |
 | `fe/feasyncfile` | 11 | 0 | 3 | 14 |
 | `fe/ovstates` | 10 | 1 | 26 | 37 |
 | `luno/lunotable` | 10 | 1 | 14 | 25 |
@@ -109,7 +110,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `camera/race/racealgorithms` | 9 | 1 | 37 | 47 |
 | `camera/trigger/cameratriggerlist` | 10 | 0 | 7 | 17 |
-| `camera/trigger/cameratriggervolumes` | 10 | 0 | 42 | 52 |
 | `main/gamestate` | 10 | 0 | 10 | 20 |
 | `object/effectmodifier` | 10 | 0 | 14 | 24 |
 | `render/font` | 10 | 0 | 11 | 21 |
@@ -124,13 +124,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/be` | 8 | 0 | 2 | 10 |
 | `bx/appman` | 8 | 0 | 10 | 18 |
 | `fe/felocale` | 7 | 1 | 3 | 11 |
+| `fe/festateprofile` | 8 | 0 | 10 | 18 |
 | `fe/festaterewards` | 8 | 0 | 112 | 120 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `ui/uianimation` | 8 | 0 | 4 | 12 |
 | `ui/uiengine` | 8 | 0 | 9 | 17 |
 | `animation/animmodel` | 7 | 0 | 16 | 23 |
 | `be/belibrary` | 7 | 0 | 7 | 14 |
-| `fe/festateprofile` | 7 | 0 | 11 | 18 |
 | `fe/festatetitle` | 7 | 0 | 0 | 7 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
@@ -6318,7 +6318,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggervolumes`
 
-10 matching, 0 partial, 42 not started (52 total)
+11 matching, 0 partial, 41 not started (52 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6330,6 +6330,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001762E8()` | Matching | 100.00% | 8 |
 | `func_00176318()` | Matching | 100.00% | 8 |
 | `cCTVolumeBox::cCTVolumeBox(void)` | Matching | 100.00% | 136 |
+| `get_cCTVolumeEllipse(char**, cCTVolumeEllipse&)` | Matching | 98.33% | 240 |
 | `cCTVolumeEllipse::cCTVolumeEllipse(void)` | Matching | 97.06% | 136 |
 | `cCTVolume::cCTVolume(void)` | Matching | 0.00% | 128 |
 
@@ -6663,12 +6664,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festateprofile`
 
-7 matching, 0 partial, 11 not started (18 total)
+8 matching, 0 partial, 10 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateProfileLoad::onDestroyScreen` | Matching | 100.00% | 40 |
 | `cFEStateProfileLoad::onCreateScreen` | Matching | 99.79% | 208 |
+| `cFEStateProfileLoad::startSave` | Matching | 98.19% | 248 |
 | `cFEStateProfileLoad::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 97.78% | 184 |
 | `cFEStateProfileLoad::initSaveScreen` | Matching | 97.67% | 240 |
 | `cFEStateProfileLoad::hideDeleteButton(bool)` | Matching | 97.25% | 176 |

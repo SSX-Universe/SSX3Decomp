@@ -120,6 +120,8 @@ def main():
     # INCLUDE_ASM lines follow the rename, but C++ that calls or defines the function under its old placeholder
     # (func_XXXXXXXX, cClass_method) doesn't: that silently stops it matching. List those uses.
     olds = {re.split(r"__", old)[0] for old in renames} | {f"func_{a:08X}" for a, _n in pairs}
+    # A placeholder that only gains its mangling (func_X -> func_X__FPvUi) keeps its C++ name: not stale.
+    olds -= {re.split(r"__", new)[0] for _a, new in pairs}
     stale = []
     for dirpath, _, files in os.walk(os.path.join(ROOT, "src")):
         for fn in files:
