@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ui/uistate.h"
+#include "movie/movieplayer.h"
 
 class cUIText;
 
@@ -60,7 +61,12 @@ public:
 
     /* 0x048 */ char mVideoFileName[256];
     /* 0x148 */ char mAudioFileName[256]; // empty when there is no separate audio
-    /* 0x248 */ char Unknown248[0x38];
+    /* 0x248 */ cMoviePlayer* mpMoviePlayer;
+    /* 0x24C */ tMoviePlayOptions mOptions;
+    /* 0x270 */ bool mInterruptible;
+    /* 0x274 */ bool mUpdatedOnce;
+    /* 0x278 */ bool mRenderOnce;
+    /* 0x27C */ bool mStopPending;
 };
 
 // One reward icon (PSP layout). Size 0xC.

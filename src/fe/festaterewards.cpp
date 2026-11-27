@@ -359,6 +359,27 @@ INCLUDE_ASM("fe/festaterewards", func_001D2150);
 INCLUDE_ASM("fe/festaterewards", func_001D2198);
 
 INCLUDE_ASM("fe/festaterewards", __19cFEStateVideoPlayerP9cUIEngineP8cUIStatec);
+#ifdef SKIP_ASM
+cFEStateVideoPlayer::cFEStateVideoPlayer(cUIEngine* engine, cUIState* parentState, char userNum)
+    : cUIState(engine, parentState)
+{
+    mUserNum = userNum;
+    mVideoFileName[0] = 0;
+    mAudioFileName[0] = 0;
+    mUpdatedOnce = false;
+    mRenderOnce = false;
+    mStopPending = false;
+    mpMoviePlayer = 0;
+    setHashName(6); // retail stores the number 6, not a hash
+    mInterruptible = true;
+    // Retail forms both buffer addresses before the call.
+    const char* videoFileName = mVideoFileName;
+    const char* audioFileName = mAudioFileName;
+    mOptions.SetDefaults();
+    mOptions.sVideoFileName = videoFileName;
+    mOptions.sAudioFileName = audioFileName;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D2380);
 
