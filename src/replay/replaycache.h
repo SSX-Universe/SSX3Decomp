@@ -37,6 +37,7 @@ public:
     ~cReplayCache();
     void reset();
     bool moveTo(unsigned int frame);
+    bool load(char** data);
     void purge();
     void addCmdFrame(const tControlCmd& cmd);
 
