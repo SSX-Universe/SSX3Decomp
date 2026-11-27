@@ -2802,6 +2802,7 @@ MUSIC_GetStreamHandle__9cMusicSys = 0x002BAC38; //type:func
 MUSIC_SongName__9cMusicSys = 0x002BAC78; //type:func
 MUSIC_SetDelay__9cMusicSys = 0x002BAC98; //type:func
 CROWD_GetData__9cCrowdSys15eCrowdIntensity = 0x002BAD18; //type:func
+resolve__18cWorldPainterLayer = 0x002BAF08; //type:func
 getQuadTreeContents__C18cWorldPainterLayerff = 0x002BAF90; //type:func
 __16cWorldPainterMan = 0x002BB130; //type:func
 _$_16cWorldPainterMan = 0x002BB140; //type:func

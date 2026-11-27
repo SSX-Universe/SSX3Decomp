@@ -3,7 +3,7 @@
 #include "worldpainter/worldpainterlayer.h"
 #include "worldpainter/quadtree.h"
 
-INCLUDE_ASM("worldpainter/worldpainterman", func_002BAF08);
+INCLUDE_ASM("worldpainter/worldpainterman", resolve__18cWorldPainterLayer);
 
 INCLUDE_ASM("worldpainter/worldpainterman", getQuadTreeContents__C18cWorldPainterLayerff);
 #ifdef SKIP_ASM
@@ -86,4 +86,30 @@ void cWorldPainterSection::unload()
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterman", resolve__20cWorldPainterSection);
+#ifdef SKIP_ASM
+// Throws away data of the wrong version, then turns the layer offsets (from the header) into pointers.
+void cWorldPainterSection::resolve()
+{
+    if (m_pWPHeader != 0 && m_pWPHeader->m_iVersion != 16) {
+        if (m_iStreamed == 0) {
+            delete[] m_pWPHeader;
+        }
+        m_pWPHeader = 0;
+    }
+    if (m_pWPHeader == 0) {
+        m_iState = 3;
+        return;
+    }
+    cWorldPainterLayer** layer = getWPLayers();
+    for (int i = 0; i < getNumWPLayers(); i++, layer++) {
+        if (reinterpret_cast<int>(*layer) == -1) {
+            *layer = 0;
+        } else {
+            *layer = reinterpret_cast<cWorldPainterLayer*>(reinterpret_cast<char*>(m_pWPHeader) + reinterpret_cast<int>(*layer));
+            (*layer)->resolve();
+        }
+    }
+    m_iState = 3;
+}
+#endif
 
