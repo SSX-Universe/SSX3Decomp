@@ -29,6 +29,39 @@ INCLUDE_ASM("network/gamecomm", __9cGameCommii);
 INCLUDE_ASM("network/gamecomm", _$_9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", setState__9cGameComm9tGameComm);
+#ifdef SKIP_ASM
+void cGameComm::setState(tGameComm state)
+{
+    switch (state) {
+    case kGameComm_GameActive:
+        calcLatency();
+        func_00258870(3600, 0);
+        func_0031AD18();
+        break;
+    case kGameComm_GameOver:
+        mWaitingMessage = false;
+        mPauseMenu[1] = false;
+        break;
+    case kGameComm_SendSettings:
+    case kGameComm_RecvSettings:
+    case kGameComm_SendBE:
+    case kGameComm_RecvBE:
+    case kGameComm_SendLatency:
+    case kGameComm_RecvLatency:
+    case kGameComm_InitGameActive:
+        func_00258870(1800, 0);
+        break;
+    case kGameComm_SendSettingsWait:
+    case kGameComm_RecvSettingsWait:
+    case kGameComm_SendBEWait:
+    case kGameComm_RecvBEWait:
+    case kGameComm_SendLatencyWait:
+    case kGameComm_RecvLatencyWait:
+        break;
+    }
+    mState = state;
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", update__9cGameComm);
 
@@ -201,7 +234,7 @@ INCLUDE_ASM("network/gamecomm", syncWait__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", sendPauseCmd__9cGameCommb);
 
-INCLUDE_ASM("network/gamecomm", func_00258870);
+INCLUDE_ASM("network/gamecomm", func_00258870__9cGameCommii);
 
 INCLUDE_ASM("network/gamecomm", setUnPauseTimer__9cGameComm);
 

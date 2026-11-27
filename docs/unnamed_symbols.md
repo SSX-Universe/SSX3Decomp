@@ -101,3 +101,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `D_004A5598` (gp+0x24A8): the tWorldPainterRegionType cWorldLightMan asks cWorldPainterMan::getQuery about.
 - `func_0031BE50` (bx): the shared sine and cosine routine, `(float* sine, float* cosine, float angle)`; used by the inline `tquat::setAxisAngle`. No name known.
 - `D_004A15E8` (fe/festateprofile): an int; `cFEStateProfileLoad::hideDeleteButton` leaves the delete button alone when it is 2. No name known.
+- func_00258870 (network/gamecomm, cGameComm member (int ticks, int flags)): arms the link timeout; cGameComm::setState passes 1800 or 3600 frames.
+- func_0031AD18: called when the game comm becomes active (GameActive); clears a flag (D_004A3ED0 per another decomp, unverified).
