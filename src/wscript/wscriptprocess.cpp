@@ -7,7 +7,7 @@
 
 INCLUDE_ASM("wscript/wscriptprocess", __15cWScriptProcessP11cWScriptManUiPC19tWScriptProcessData);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00307738);
+INCLUDE_ASM("wscript/wscriptprocess", _$_15cWScriptProcess);
 
 INCLUDE_ASM("wscript/wscriptprocess", update__15cWScriptProcess);
 #ifdef SKIP_ASM

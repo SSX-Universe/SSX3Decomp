@@ -20,6 +20,11 @@ cWScriptMission::cWScriptMission(cWScriptMan* manager, unsigned int processId, c
 #endif
 
 INCLUDE_ASM("wscript/wscriptmission", _$_15cWScriptMission);
+#ifdef SKIP_ASM
+cWScriptMission::~cWScriptMission()
+{
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptmission", processStart__15cWScriptMission);
 #ifdef SKIP_ASM
@@ -30,7 +35,7 @@ void cWScriptMission::processStart()
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptmission", func_00307240);
+INCLUDE_ASM("wscript/wscriptmission", processComplete__15cWScriptMission);
 
 INCLUDE_ASM("wscript/wscriptmission", missionRestart__15cWScriptMission);
 #ifdef SKIP_ASM

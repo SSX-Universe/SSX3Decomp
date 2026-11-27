@@ -1,6 +1,10 @@
 #ifndef WSCRIPT_WSCRIPTMISSION_H
 #define WSCRIPT_WSCRIPTMISSION_H
 
+// Keeps cWScriptMission's vtable out of the objects that include this header: retail's copy is the
+// INCLUDE_RODATA in wscript/wscriptmission, and a compiled one would not diff clean against it.
+#pragma interface
+
 #include "common.h"
 #include "be/be.h"
 #include "wscript/wscriptprocess.h"
@@ -22,7 +26,11 @@ public:
     bool isScopeLocal() const { return Scope == 2; }
 
     void processComplete(eBEMedalID medal);
-    void missionRestart();
+    // Virtual order from the PS2 vtable (0x00489A30): missionRestart, then three slots not matched to names yet.
+    virtual void missionRestart();
+    virtual void func_00307308();
+    virtual void func_003074C0();
+    virtual void func_00307568();
     void missionPass();
     void missionFail();
     void missionUpdateWorld();
