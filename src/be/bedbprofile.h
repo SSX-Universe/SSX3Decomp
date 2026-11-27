@@ -19,6 +19,8 @@ public:
 
     /* 0x000 */ char Unknown000[0xAD0];
     /* 0xAD0 */ tBETrackScore mScoreStats[26];
+    /* 0xBA0 */ char UnknownBA0[0x18];
+    /* 0xBB8 */ char mCareerHighlights[8];
 };
 
 #endif /* BE_BEDBPROFILE_H */

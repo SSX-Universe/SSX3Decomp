@@ -2,6 +2,7 @@
 #include "bx/memman.h"
 #include "be/beintscore.h"
 #include "be/belibrary.h"
+#include "be/bedbprofile.h"
 #include "realmem.h"
 
 INCLUDE_ASM("be/beintscore", getThis__17cBEScoreInterface);
@@ -121,6 +122,26 @@ void cBEScoreInterface::readFromReplayFrame(cReplayFramePtr *) {}
 #endif
 
 INCLUDE_ASM("be/beintscore", processHighlight__17cBEScoreInterfaceP16cBECharProfileDB16eBEChallengeTypei);
+#ifdef SKIP_ASM
+// The three value thresholds of each career highlight; see docs/unnamed_symbols.md.
+extern short D_00440ED0[kMaxChallenges][3];
+
+// Raises the highlight's level to the number of thresholds the value has reached, if that's higher.
+void cBEScoreInterface::processHighlight(cBECharProfileDB* profile, eBEChallengeType type, int value)
+{
+    int current = profile->mCareerHighlights[type];
+    int level = 0;
+    for (int i = 2; i >= 0; i--) {
+        if (value >= D_00440ED0[type][i]) {
+            level = i + 1;
+            break;
+        }
+    }
+    if (current < level) {
+        profile->mCareerHighlights[type] = level;
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintscore", processRiderBest__17cBEScoreInterfaceiPC11tRiderStatsii);
 

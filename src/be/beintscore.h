@@ -6,6 +6,20 @@
 
 class cReplayFramePtr;
 struct tRiderStats;
+class cBECharProfileDB;
+
+// The categories of career highlight (PSP values).
+enum eBEChallengeType {
+    kRailHighlight = 0,
+    kHandplantHighlight = 1,
+    kAirtimeHighlight = 2,
+    kKOHighlight = 3,
+    kUberGrindHighlight = 4,
+    kSuperUberHighlight = 5,
+    kPointHighlight = 6,
+    kComboHighlight = 7,
+    kMaxChallenges = 8,
+};
 
 // A rider's result in the last event. Size 0xB0 on PS2 (0xB4 on PSP).
 struct tLastEventRiderStats {
@@ -27,6 +41,7 @@ public:
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
     int getCurrentHighlightLevel(int highlight);
     int convertRankToMedal(int rank);
+    static void processHighlight(cBECharProfileDB* profile, eBEChallengeType type, int value);
 
     static cBEScoreInterface* instance;
 
