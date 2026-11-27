@@ -12,6 +12,7 @@
 #include "be/beintreward.h"
 #include "sound/ssxaudio.h"
 #include "sound/audiointerface.h"
+#include "fe/fepopup.h"
 INCLUDE_ASM("fe/festatebigradio", __20cFEStateAudioOptionsP9cUIEnginecb);
 
 INCLUDE_ASM("fe/festatebigradio", onCreateScreen__20cFEStateAudioOptions);
@@ -172,6 +173,35 @@ INCLUDE_ASM("fe/festatebigradio", onWidgetEvent__19cFEStateRequestLineP8cUIThing
 INCLUDE_ASM("fe/festatebigradio", onWidgetMenu__19cFEStateRequestLineP7cUIMenuUiUi);
 
 INCLUDE_ASM("fe/festatebigradio", onPopupEvent__19cFEStateRequestLineP8cUIStateUi);
+#ifdef SKIP_ASM
+// Hides behind other popups. When the buy popup (hash 7) closes with a yes, buys the selected song. The event
+// numbers have no PSP names.
+void cFEStateRequestLine::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    switch (event) {
+    case 0x15:
+        if (popup->getHashName() != 7) {
+            setVisible(false);
+        }
+        break;
+    case 0x16:
+        if (!isVisible()) {
+            setVisible(true);
+        }
+        if (popup->getHashName() == 7 && static_cast<cUIStateBuyPopup*>(popup)->mAccept) {
+            int song = mSongOrder[mFirstVisibleSong + mpRadioMenu->getSelected()->getMiscData()];
+            buySong(song);
+            updatePlayList();
+            updateHilightedSongInfo(song);
+            updateCash();
+            updateFreeSongMarkers();
+            updateButtonsText(song);
+            updateHelpText(song);
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", generatePlayList__19cFEStateRequestLine);
 #ifdef SKIP_ASM
