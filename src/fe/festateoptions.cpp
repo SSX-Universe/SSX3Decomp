@@ -3,6 +3,7 @@
 #include "fe/festateoptions.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
+#include "ui/uithing.h"
 
 INCLUDE_ASM("fe/festateoptions", func_00187D38);
 
@@ -208,7 +209,26 @@ void cFEStateOptionsSaveLoad::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/festateoptions", cFEStateOptionsSaveLoad_onWidgetCreate);
+INCLUDE_ASM("fe/festateoptions", onWidgetCreate__23cFEStateOptionsSaveLoadP8cUIThing);
+#ifdef SKIP_ASM
+// Tags each menu item with what it does.
+void cFEStateOptionsSaveLoad::onWidgetCreate(cUIThing* widget)
+{
+    if (widget->getHashName() == GetHashValue32("1saveoptions")) {
+        widget->setMiscData(0);
+    } else if (widget->getHashName() == GetHashValue32("2loadoptions")) {
+        widget->setMiscData(2);
+    } else if (widget->getHashName() == GetHashValue32("3loadreplay")) {
+        widget->setMiscData(1);
+    } else if (widget->getHashName() == GetHashValue32("4new game")) {
+        widget->setMiscData(3);
+    } else if (widget->getHashName() == GetHashValue32("3")) {
+        widget->setMiscData(0x300);
+    } else if (widget->getHashName() == GetHashValue32("2")) {
+        widget->setMiscData(0x200);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", func_0018D3C0);
 
