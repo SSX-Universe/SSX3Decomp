@@ -11,6 +11,26 @@ INCLUDE_ASM("animation/animdatabase", func_00311088);
 INCLUDE_ASM("animation/animdatabase", func_003110D0);
 
 INCLUDE_ASM("animation/animdatabase", purgeChanCache__13cAnimDataBase);
+#ifdef SKIP_ASM
+void cAnimDataBase::purgeChanCache()
+{
+    for (int i = 0; i < kNumChanCaches; i++) {
+        if (gChanCache[i]) {
+            for (int slot = 0; slot < kNumChanCacheSlots; slot++) {
+                if (gChanCache[i][slot].animChunk) {
+                    gChanCache[i][slot].animChunk->mCacheSlot = 0xFF;
+                }
+                if (gChanCache[i][slot].cmpAccess.mChannels) {
+                    delete[] gChanCache[i][slot].cmpAccess.mChannels;
+                }
+            }
+            delete[] gChanCache[i];
+            gChanCache[i] = 0;
+            gChanCacheLRU[i] = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animdatabase", __14cAdfDataSourcePv);
 #ifdef SKIP_ASM
