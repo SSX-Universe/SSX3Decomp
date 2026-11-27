@@ -67,6 +67,7 @@ public:
     void updateTimeout();
     float getLatency();
     void setUnPauseTimer();
+    void updateDisplayError();
     bool isOverlayTimeout() const { return mOverlayTimeout == 0; }
     bool isPauseTimeout() const
     {
@@ -96,7 +97,9 @@ public:
     /* 0x07C */ bool mGameStartGate;
     /* 0x080 */ bool mRaceInProgress;
     /* 0x084 */ bool mWaitingMessage;
-    /* 0x088 */ char Unknown088[0x8C];
+    /* 0x088 */ char Unknown088[0x24];
+    /* 0x0AC */ bool Unknown0AC; // when set, updateDisplayError does nothing
+    /* 0x0B0 */ char Unknown0B0[0x64];
     /* 0x114 */ float mNetLatency[2];
     /* 0x11C */ float mLatency;
     /* 0x120 */ int mNumSamples;
