@@ -37,6 +37,7 @@ public:
     ~cEffectModifier();
     virtual void update();
     virtual void render();
+    virtual void signal(int signal, float value);
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     static int EffectCount;

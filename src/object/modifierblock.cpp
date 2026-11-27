@@ -163,6 +163,34 @@ void tModifierBlock::clearComplete()
 #endif
 
 INCLUDE_ASM("object/modifierblock", signal__14tModifierBlockif);
+#ifdef SKIP_ASM
+// Passes the signal to every modifier; the next effect is read first in case one unlinks itself.
+void tModifierBlock::signal(int signal, float value)
+{
+    if (RootTransform) {
+        RootTransform->signal(signal, value);
+    }
+    if (UVScroll) {
+        UVScroll->signal(signal, value);
+    }
+    if (TexFlip) {
+        TexFlip->signal(signal, value);
+    }
+    if (Physics) {
+        Physics->signal(signal, value);
+    }
+    cEffectLink* head = Effect.getNext();
+    if (head) {
+        cEffectLink* link = head;
+        cEffectLink* next;
+        do {
+            next = link->getNext();
+            static_cast<cEffectModifier*>(link)->signal(signal, value);
+            link = next;
+        } while (link);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", applyForce__14tModifierBlockRC14tIntersectInfoRC8t4Vector);
 #ifdef SKIP_ASM
