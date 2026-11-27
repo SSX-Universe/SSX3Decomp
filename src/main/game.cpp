@@ -2,6 +2,11 @@
 #include "camera/cameracontroller.h"
 #include "scripter/ssxscriptengine.h"
 #include "main/game.h"
+#include "main/ssxapp.h"
+#include "main/gamemodeman.h"
+#include "ai/rider.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 #include "object/objnode.h"
 #include "ai/ai.h"
 #include "ai/focusbox.h"
@@ -107,6 +112,19 @@ void cGame::resetWorld()
 INCLUDE_ASM("main/game", partialRestart__5cGame);
 
 INCLUDE_ASM("main/game", restart__5cGame);
+#ifdef SKIP_ASM
+// Restarts the heat: the riders start again with no boost.
+void cGame::restart()
+{
+    partialRestart();
+    SSXApp->getGameManager()->restartHeat();
+    for (int i = 0; i < getAI()->getNumRiders(); i++) {
+        getAI()->getRider(i)->BoostPowerBar = 0.0f;
+    }
+    setState(1, 2, true);
+    cAudioInterface::bxAudio()->RestartEvent();
+}
+#endif
 
 INCLUDE_ASM("main/game", sectionLoaded__5cGameUi);
 #ifdef SKIP_ASM
