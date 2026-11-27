@@ -125,6 +125,29 @@ INCLUDE_ASM("fe/fememcard", cFEMemCard_callbackDeleteDone);
 INCLUDE_ASM("fe/fememcard", callbackDeleteFailed__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", callbackCardsChecked__10cFEMemCard);
+#ifdef SKIP_ASM
+// Checks the next memory card device; after the last one, goes back to the first.
+void cFEMemCard::callbackCardsChecked()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    if (manager->mSelectedDevice + 1 < manager->mMaxDevices) {
+        manager->selectDevice(manager->mSelectedDevice + 1);
+        manager->SetState(kMCOverlay_InitCardsCheck);
+    } else {
+        manager->selectDevice(0);
+        if (!manager->mpMemCard->IsAvailable(0)) {
+            if (mInstance->mAutoSaveOn) {
+                mInstance->mState = 6;
+                manager->SetState(kMCOverlay_CheckCardsWait);
+                return;
+            }
+            manager->OnHighlightNextDevice();
+        }
+        manager->setSelectedDevice();
+        manager->SetState(kMCOverlay_InitFileCheckDevice);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackDisplayNoCards__10cFEMemCard);
 
