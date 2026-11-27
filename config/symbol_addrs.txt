@@ -125,6 +125,7 @@ reset__13cAirPredictor = 0x00113198; //type:func
 simStep__13cAirPredictor = 0x00113200; //type:func
 startLaunchIntoAir__13cAirPredictorRC8t4VectorT1f = 0x001135B8; //type:func
 initLaunch__13cAirPredictorRC8t4VectorT1 = 0x00113618; //type:func
+updateFlightPath__13cAirPredictorfR8t4VectorT2 = 0x00113648; //type:func
 func_00113A98__Fv = 0x00113A98; //type:func
 setAIState__3cAI8tAIState = 0x00113B10; //type:func
 forceAIState__3cAI8tAIState = 0x00113B48; //type:func
