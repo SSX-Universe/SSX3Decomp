@@ -59,6 +59,25 @@ void cUIStateStack::pushPopup(cUIState* state)
 #endif
 
 INCLUDE_ASM("ui/uistatestack", pushSpecial__13cUIStateStackP8cUIStatebT2);
+#ifdef SKIP_ASM
+// Pushes a state over the current one, closing (mode 7) a current state in mode 5. With nothing current, the
+// new state starts enabled in mode 2.
+void cUIStateStack::pushSpecial(cUIState* state, bool enabled, bool pendingDelete)
+{
+    cUIState* current = getCurrentState();
+    if (current != 0) {
+        if (current->isEnabled() && current->getMode() == 5) {
+            current->setMode(7);
+            current->setPendingDelete(pendingDelete);
+        }
+    } else {
+        state->setMode(2);
+        enabled = true;
+    }
+    mStack.addToFront(state);
+    state->setEnabled(enabled);
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", push__13cUIStateStackP8cUIState);
 #ifdef SKIP_ASM
