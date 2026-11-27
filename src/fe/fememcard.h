@@ -42,7 +42,7 @@ public:
     virtual void unknownSlot39();
     virtual void exit();
     virtual void cancel();
-    virtual void unknownSlot42(); // displayFileOK
+    virtual bool unknownSlot42(); // displayFileOK
     virtual void setMenuHighlight();
     virtual void unknownSlot44();
     virtual void startLoad();
