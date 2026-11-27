@@ -11,7 +11,7 @@ struct FRAME;
 struct VIDEO_DRIVER {
     /* 0x0 */ int Unknown0;
     /* 0x4 */ // vtable pointer
-    virtual void unknownSlot1();
+    virtual ~VIDEO_DRIVER();
     virtual void unknownSlot2();
     virtual void unknownSlot3();
     virtual void unknownSlot4(RCMP::FRAME* frame); // cMoviePlayer::asyncRender passes the new frame
@@ -65,11 +65,15 @@ enum eGMDrawLayer {
 
 // EA's movie library. The PS2 build keeps the PspAvPlayer name the PSP build uses.
 namespace RCMP {
-struct DECODER;
 struct FRAME;
+
+struct DECODER {
+    void ReleaseFrame(FRAME* frame);
+};
 
 class PspAvPlayer {
 public:
+    ~PspAvPlayer();
     FRAME* GetFirstFrame(unsigned int flags, int timeout);
     DECODER* GetDecoder() const { return mDecoder; }
     int Pause();
@@ -119,6 +123,7 @@ public:
     ~cMoviePlayer();
     // Opens the movie; false if it can't be played.
     bool init(tMoviePlayOptions& options);
+    void purge();
     static void* SSXAllocMemFunc(const char* name, int size, int align, int offset, int flags);
     static void SSXFreeMemFunc(void* ptr);
     void startPlay();
