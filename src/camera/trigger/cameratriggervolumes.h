@@ -76,4 +76,7 @@ public:
 // docs/unnamed_symbols.md).
 int func_00172FE0(char** buffer, cCTVolumeEllipse& volume);
 
+// Reads a box volume from a trigger file buffer and returns the bytes read.
+int get_cCTVolumeBox(char** buffer, cCTVolumeBox& volume);
+
 #endif /* CAMERA_TRIGGER_CAMERATRIGGERVOLUMES_H */
