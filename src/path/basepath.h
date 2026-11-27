@@ -62,7 +62,14 @@ public:
     virtual void unknownSlot3();
     virtual void unknownSlot4();
 
-    /* 0x00 */ char Unknown00[0x34];
+    // The sum of the segments' lengths.
+    float getLength() const;
+
+    /* 0x00 */ char Unknown00[0x8];
+    /* 0x08 */ int NumNodes;
+    /* 0x0C */ char Unknown0C[0xC];
+    /* 0x18 */ tPathNode* Nodes;
+    /* 0x1C */ char Unknown1C[0x18];
     /* 0x34 */ // vtable pointer
 };
 
