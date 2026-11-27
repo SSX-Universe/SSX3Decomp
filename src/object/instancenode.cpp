@@ -191,7 +191,22 @@ INCLUDE_ASM("object/instancenode", func_00350FD8);
 
 INCLUDE_ASM("object/instancenode", func_00351010);
 
-INCLUDE_ASM("object/instancenode", cWScriptCompile_parseKeywords);
+INCLUDE_ASM("object/instancenode", __12cInstanceManii);
+#ifdef SKIP_ASM
+// Allocates the records and threads them all onto the free list.
+cInstanceMan::cInstanceMan(int instanceSectionId, int numInstances)
+{
+    InstanceSectionId = instanceSectionId;
+    NumInstances = numInstances;
+    tInstanceManRecord*& instances = Instances;
+    instances = new ("Instance", 0x20000000, 0) tInstanceManRecord[numInstances];
+    FreeInstances = 0;
+    for (int i = 0; i < NumInstances; i++) {
+        reinterpret_cast<tInstanceList*>(&Instances[i])->Next = FreeInstances;
+        FreeInstances = reinterpret_cast<tInstanceList*>(&Instances[i]);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", _$_12cInstanceMan);
 #ifdef SKIP_ASM

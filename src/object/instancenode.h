@@ -46,7 +46,10 @@ struct tInstanceRecord {
     /* 0x10 */ t4Matrix m_fmTransform;
     /* 0x50 */ char Unknown50[0x28];
     /* 0x78 */ tResourceID m_RID;
-    /* 0x7C */ char Unknown7C[0x4];
+    // 0x7C-0x7F are reset to 0, 0xFF and -1 when the instance manager creates its records.
+    /* 0x7C */ unsigned char Unknown7C;
+    /* 0x7D */ unsigned char Unknown7D;
+    /* 0x7E */ short Unknown7E;
     // The model's resource ID in the file; a pointer once the chunk is resolved.
     union {
         /* 0x80 */ tModelRecord* m_pModel;
@@ -67,6 +70,14 @@ struct tInstanceList {
 
 // One entry of the instance manager's array. Size 0xB0: a tInstanceRecord plus 0x10 unknown bytes.
 struct tInstanceManRecord {
+    tInstanceManRecord()
+    {
+        Record.m_RID.m_ID = 0xFFFFFFFF;
+        Record.Unknown7C = 0;
+        Record.Unknown7D = 0xFF;
+        Record.Unknown7E = -1;
+    }
+
     tInstanceRecord Record;
     char UnknownA0[0x10];
 };
@@ -74,6 +85,7 @@ struct tInstanceManRecord {
 // Owns the array of placed world instances. Size 0x10.
 class cInstanceMan {
 public:
+    cInstanceMan(int instanceSectionId, int numInstances);
     ~cInstanceMan();
     void copyInstance(tInstanceRecord* dst, tInstanceRecord* src);
     void freeInstance(tInstanceRecord* instance);
