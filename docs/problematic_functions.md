@@ -471,3 +471,11 @@ cRider pointer; with the inline `cSlider::RateSlide` calls this build adds the s
 (two extra instructions). Tried: RateSlide with the rate in a local or through slider references, and the stores
 in other flag orders (96.34%), RateSlide through a `cRider*` local (88.90%), direct field stores through that local
 (84.5%), direct field stores on the members or through a cast (74-81%).
+## cFEMemCard::callbackFileExists (fe/fememcard, `callbackFileExists__10cFEMemCard`): 89.00%
+
+Same behaviour. At both virtual calls with `getString` in their arguments, retail keeps the vtable pointer across
+the inner call (`lw vt,8(obj)` ... `lw fn,0x124(vt)`); ours keeps the slot's address (`addiu vt,0x120`; `lw fn,4(vt)`),
+as in cMoveNode::onCollide. The saved registers are then assigned differently. Tried: the plain nested calls,
+getStringByHash written out, SSXApp->FELocale, a card pointer or reference, a popup local, locale locals
+(89.36%), message locals and hash-first locals (both much worse).
+

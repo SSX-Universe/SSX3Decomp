@@ -192,6 +192,9 @@ public:
     virtual ~cFEPopupConfirm();
     void initPopup(unsigned short* message, bool a, bool b, int c, bool d, bool e);
     static void setUsePreFE(bool use) { mUsePreFE = use; }
+    // Slots 25 and 26; setButtonText is placed by the PSP method order (setDefaultButton comes first).
+    virtual void unknownSlot25();
+    virtual void setButtonText(unsigned short* text, unsigned int button);
 
     static bool mUsePreFE;
 };
