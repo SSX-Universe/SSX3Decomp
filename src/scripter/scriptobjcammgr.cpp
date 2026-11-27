@@ -1,6 +1,7 @@
 #include "common.h"
 #include "scripter/scriptobjcammgr.h"
 #include "scripter/scriptobjcam.h"
+#include "scripter/scriptobjtransition.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "camera/camera.h"
@@ -69,6 +70,26 @@ bool cScriptObjCameraManager::AddCameraObject(cScriptObjCamera* pCameraObject)
 INCLUDE_ASM("scripter/scriptobjcammgr", RemoveCameraObject__23cScriptObjCameraManagerP16cScriptObjCamera);
 
 INCLUDE_ASM("scripter/scriptobjcammgr", SetTransitionObject__23cScriptObjCameraManagerP20cScriptObjTransition);
+#ifdef SKIP_ASM
+bool cScriptObjCameraManager::SetTransitionObject(cScriptObjTransition* pTransition)
+{
+    if (pTransition == 0) {
+        if (mpTransitionObject->IsInUse()) {
+            mpTransitionObject->SetTransition(-1, keScriptTransition_Num, 0.0f, 0.0f, 0.0f, 0.0f);
+            mInTransition = false;
+        }
+        mpTransitionObject->SetCameraManager(0);
+        mpTransitionObject = 0;
+        return true;
+    }
+    if (mpTransitionObject) {
+        return false;
+    }
+    mpTransitionObject = pTransition;
+    pTransition->SetCameraManager(this);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", OnStartObjectUse__23cScriptObjCameraManageri);
 
