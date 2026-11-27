@@ -76,6 +76,25 @@ INCLUDE_ASM("object/splinemodifier", __20cMultiSplineModifierRC19tAddMultiSpline
 INCLUDE_ASM("object/splinemodifier", __20cMultiSplineModifierP14cBxReplayFrame);
 
 INCLUDE_ASM("object/splinemodifier", _$_20cMultiSplineModifier);
+#ifdef SKIP_ASM
+// Takes the copies out of the collision octree, then frees their instances and the per-copy arrays.
+cMultiSplineModifier::~cMultiSplineModifier()
+{
+    restoreOverlapSystem();
+    if (AnimMats) {
+        delete[] AnimMats;
+    }
+    if (Nodes) {
+        delete[] Nodes;
+    }
+    for (int i = 0; i < NumModels; i++) {
+        cObjectInterface::getInstanceMan()->freeInstance(NodeInst[i]);
+    }
+    if (NodeInst) {
+        delete[] NodeInst;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", allocNodes__20cMultiSplineModifier);
 #ifdef SKIP_ASM

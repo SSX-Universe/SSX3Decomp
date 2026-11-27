@@ -50,6 +50,7 @@ public:
     int getFocusCount() const { return FocusCount; }
     void writeToReplayFrame(cBxReplayFrame* data);
     virtual void updateRootTransform();
+    void restoreOverlapSystem();
     void update();
     void updateNodes();
     void postUpdate();
