@@ -18,6 +18,15 @@ INCLUDE_ASM("visualfx/avalanche", tActiveAvalancheNode_getFrameData);
 INCLUDE_ASM("visualfx/avalanche", func_002D6290);
 
 INCLUDE_ASM("visualfx/avalanche", _$_10cAvalanche);
+#ifdef SKIP_ASM
+cAvalanche::~cAvalanche()
+{
+    reset();
+    for (int i = 0; i < 64; i++) {
+        m_activeNodes[i].m_emitter.purge(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", init__10cAvalanche);
 

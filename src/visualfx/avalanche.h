@@ -4,6 +4,7 @@
 #include "common.h"
 #include "object/instancenode.h"
 #include "render/particle.h"
+#include "_Unknown/cVisualEffect.h"
 
 struct tAvalanche;
 
@@ -53,16 +54,16 @@ struct tAvalanche {
     /* 0x110 */ tAvalancheGroundCollision m_groundCollisions[64];
 };
 
-// The avalanche effect. Size 0x4, vtable pointer at 0x0 (retail vtable 0x488648; the PSP build derives it from
-// cVisualEffect, which slot 4, deferredRender, comes from). Only what decompiled code uses is declared.
-class cAvalanche {
+// The avalanche effect. Size 0x4, vtable pointer at 0x0 (retail vtable 0x488648; slot 4, deferredRender, is
+// cVisualEffect's). Only what decompiled code uses is declared.
+class cAvalanche : public cVisualEffect {
 public:
     cAvalanche() { init(); }
     virtual ~cAvalanche();
     virtual void update();
     virtual void render();
-    virtual void deferredRender();
     virtual void init();
+    static tActiveAvalancheNode m_activeNodes[64];
     static tAvalanche* m_avalancheList;
     static void calculate();
     static void reset();
