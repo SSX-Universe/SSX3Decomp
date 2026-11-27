@@ -151,6 +151,8 @@ class cScriptObjCamera;
 class cScriptAlgorithm : public cCameraAlgorithm {
 public:
     cScriptObjCamera* getScriptObj();
+
+    /* 0x14 */ cScriptObjCamera* ScriptObj;
 };
 
 // A camera with a position, pitch and heading. Size 0x40.

@@ -283,6 +283,12 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_00169418);
 INCLUDE_ASM("camera/script/scriptcontroller", func_001694A8);
 
 INCLUDE_ASM("camera/script/scriptcontroller", getScriptObj__16cScriptAlgorithm);
+#ifdef SKIP_ASM
+cScriptObjCamera* cScriptAlgorithm::getScriptObj()
+{
+    return ScriptObj;
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_001694B8);
 
