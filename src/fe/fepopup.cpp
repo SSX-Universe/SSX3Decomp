@@ -261,6 +261,28 @@ void cScreenPopup::getStringSize(cUIText* text, tRect* rect)
 #endif
 
 INCLUDE_ASM("fe/fepopup", createTitleBar__12cScreenPopupP10cPopupInfo);
+#ifdef SKIP_ASM
+// Shows the title and widens the box to fit it, or hides the title text when there is no title.
+void cScreenPopup::createTitleBar(cPopupInfo* pInfo)
+{
+    if (mpTitleText) {
+        tPopupElement* title = pInfo->getPopupTitle();
+        if (title->eType) {
+            setTextString(mpTitleText, title);
+            mpTitleText->setVisible(true);
+            tRect rect;
+            getStringSize(mpTitleText, title, &rect);
+            increaseBoxSize(mvCurSize, rect);
+            mvCurSize.y += 5.0f;
+            if (mbCenterText) {
+                changePivot(mpTitleText, 0x11, 0.0f);
+            }
+        } else {
+            mpTitleText->setVisible(false);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", adjustMenuPosition__12cScreenPopup);
 
