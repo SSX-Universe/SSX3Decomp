@@ -457,3 +457,10 @@ check_func reports four rows (apart from the trailing nop), but the instruction 
 case reuses the `lui` of `mSectionMap` from a register, splat leaves the low half as the number 0x2168, while
 ours is `%lo(_11cSectionMan$mSectionMap)` (0x00442168), so objdiff compares an immediate with a relocation.
 
+## ui/uianimation: updateThing__12cUIAnimationP8cUIThingUcUs (98.71%)
+
+Same behaviour. At the `pThing->setChannelData(...)` call retail keeps the vtable pointer in s1 across
+`getAnimChanType()` and loads the function at 0x64(s1); this build adds 0x60 to s1 first and loads 0x4(s1) (one
+extra instruction). Tried: a value local (98.71%), a thing reference, a cast on the type, pointer arithmetic for
+the channel, an int loop counter (all 98.71%), assigning the type inside the argument (97.94%), a channel
+reference or pointer (94.71%), a static inline helper (94.77%), both calls as arguments (82.77%).
