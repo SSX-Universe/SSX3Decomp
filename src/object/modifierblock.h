@@ -52,6 +52,8 @@ public:
     void update();
     void signal(int signal, float value);
     void setupTexFlip();
+    void setTexIndex(int index);
+    int getNumTextures() { return NumTexFlipMaterials; }
 
     /* 0x18 */ tInstanceRecord* Instance;
     /* 0x1C */ int NumMaterials;
