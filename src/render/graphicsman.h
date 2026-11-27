@@ -44,6 +44,21 @@ class cGridMesh;
 // The graphics manager. Same layout as the PSP build up to m_ScreenTintOffsetB; the PS2 build has no
 // m_SmallTextureId[8], so mFarPlane, mNumViews and mViewIndex are 0x20 lower. Only the members used by
 // decompiled code are declared.
+// How the picture is fitted to the TV (PSP names).
+enum GMDisplayFormat {
+    GM_FULLSCREEN = 0,
+    GM_WIDESCREEN = 1,
+    GM_ANIMORPHIC = 2,
+};
+
+struct tTVDisplayFormat { // size 0x14
+    /* 0x00 */ GMDisplayFormat mDisplayFormat;
+    /* 0x04 */ float mfTVYOffset;
+    /* 0x08 */ float mfTVYScale;
+    /* 0x0C */ float mfXAspectAdjust;
+    /* 0x10 */ float mfYAspectAdjust;
+};
+
 class cGraphicsMan {
 public:
     void SetScreenOffset(int x, int y);
@@ -140,7 +155,7 @@ public:
     virtual void UnknownVirtual39();
     virtual void UnknownVirtual40();
     virtual void UnknownVirtual41();
-    virtual void UnknownVirtual42();
+    virtual const tTVDisplayFormat& UnknownVirtual42(); // slot 42: the TV format in use
     virtual void UnknownVirtual43();
     virtual void UnknownVirtual44();
     virtual void UnknownVirtual45();

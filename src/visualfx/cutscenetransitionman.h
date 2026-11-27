@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "object/objnode.h"
+#include "render/graphicsman.h"
 
 // Switches the screen between the in-game and the cut-scene TV format. The PS2 members are 4 bytes
 // further on than the PSP build's. Only the members used by decompiled code
@@ -27,6 +28,8 @@ public:
     /* 0x14 */ float mfCurrentTime;
     /* 0x18 */ float mfLengthOfTime;
     /* 0x1C */ int mNumPause;
+    /* 0x20 */ tTVDisplayFormat mRegularTVFormat;
+    /* 0x34 */ tTVDisplayFormat mCutSceneTVFormat;
 };
 
 #endif /* VISUALFX_CUTSCENETRANSITIONMAN_H */
