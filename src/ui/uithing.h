@@ -116,6 +116,7 @@ public:
     void setDrawLayer(unsigned char layer) { mAttr.mLayer = layer; }
     void setOrientation(int orientation) { mAttr.mOrientation = orientation; }
     void setWrap(bool wrap) { mAttr.mWrap = wrap; }
+    unsigned char getPivot() const { return mAttr.mPivot; }
     void setPivot(unsigned char pivot) { mAttr.mPivot = pivot; }
     void setMiscData(int data) { mMiscData = data; }
     int getMiscData() const { return mMiscData; }

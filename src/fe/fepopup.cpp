@@ -301,6 +301,34 @@ void cScreenPopup::adjustButtonPosition()
 #endif
 
 INCLUDE_ASM("fe/fepopup", changePivot__12cScreenPopupP7cUITextUcf);
+#ifdef SKIP_ASM
+// Changes a text's pivot, moving it sideways by offset (half its width when 0) to match.
+void cScreenPopup::changePivot(cUIText* text, unsigned char pivot, float offset)
+{
+    if (text->getPivot() == pivot) {
+        return;
+    }
+    t3Vector size;
+    t3Vector position;
+    text->getSize(size);
+    text->getPosition(position);
+    text->setPivot(pivot);
+    if (offset == 0.0f) {
+        offset = size.x * 0.5f;
+    }
+    switch (pivot) {
+    case 17:
+    case 18:
+        position.x += offset;
+        break;
+    case 9:
+    case 10:
+        position.x -= offset;
+        break;
+    }
+    text->setPosition(position);
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", restoreElements__12cScreenPopup);
 
