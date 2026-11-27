@@ -50,6 +50,37 @@ void cPlaybackMan::update()
 INCLUDE_ASM("replay/playbackman", initLocation__12cPlaybackManPCc);
 
 INCLUDE_ASM("replay/playbackman", purgeLocation__12cPlaybackMan);
+#ifdef SKIP_ASM
+// Frees what the location loaded: the playback files, the saved frame data and the current recording.
+void cPlaybackMan::purgeLocation()
+{
+    if (AsyncHandle != -1) {
+        ASYNCFILE_cancel(AsyncHandle);
+        AsyncHandle = -1;
+    }
+    if (PlaybackFiles) {
+        for (int i = 0; i < NumPlaybackFiles; i++) {
+            if (PlaybackFiles[i].PackData) {
+                delete[] PlaybackFiles[i].PackData;
+                PlaybackFiles[i].PackData = 0;
+            }
+            PlaybackFiles[i].Size = 0;
+        }
+        delete[] PlaybackFiles;
+        PlaybackFiles = 0;
+    }
+    if (SaveFrameData) {
+        delete[] SaveFrameData;
+        SaveFrameData = 0;
+    }
+    SaveFrame = false;
+    if (CurrentFrame) {
+        delete CurrentFrame;
+        CurrentFrame = 0;
+    }
+    State = 0;
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", func_0026C998);
 
