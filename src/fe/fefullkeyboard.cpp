@@ -81,6 +81,33 @@ int cKeyboardPopup::handleEvent(int msg, void* pParam)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", setInputText__14cKeyboardPopupPCc);
+#ifdef SKIP_ASM
+// Fills the edit field, leaving the cursor at the end with the whole text in view.
+void cKeyboardPopup::setInputText(const char* szText)
+{
+    mbSetInputText = true;
+    strcpy(mszEditString, szText);
+    miCursorPos = strlen(mszEditString);
+    miViewableStartIndex = 0;
+    miViewableEndIndex = strlen(mszEditString);
+    if (mbDisableForFirst) {
+        bool hasText = false;
+        if (strlen(mszEditString)) {
+            hasText = true;
+        }
+        setIncludeKey(eKeyboard_SPACE, hasText, eKeyStateType_Both);
+    }
+    if (static_cast<int>(strlen(mszEditString)) < miMinCharacters) {
+        setIncludeKey(eKeyboard_ENTER, false, eKeyStateType_Both);
+    } else {
+        setIncludeKey(eKeyboard_ENTER, true, eKeyStateType_Both);
+    }
+    redrawScreen();
+    if (mbTransistionDone) {
+        updateEdit(false);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", kbMoveLeft__14cKeyboardPopupb);
 
