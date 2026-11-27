@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,102 | 20.53% |
+| Matching | 3,105 | 20.55% |
 | Partial | 66 | 0.44% |
-| Not started | 11,939 | 79.03% |
+| Not started | 11,936 | 79.01% |
 | **Total** | **15,107** | |
 
-Code matched: 289,400 of 3,322,456 bytes (8.71%).
+Code matched: 290,984 of 3,322,456 bytes (8.76%).
 
 ## Per-file summary
 
@@ -117,6 +117,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/playbackman` | 10 | 0 | 10 | 20 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ai/control/wipeoutcontrol` | 9 | 0 | 7 | 16 |
+| `bx/math3d` | 7 | 2 | 6 | 15 |
 | `fe/festateprofile` | 9 | 0 | 9 | 18 |
 | `fe/festaterewards` | 9 | 0 | 111 | 120 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
@@ -147,7 +148,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/splashfx` | 7 | 0 | 12 | 19 |
 | `ai/control/boardpresscontrol` | 6 | 0 | 11 | 17 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
-| `bx/math3d` | 4 | 2 | 9 | 15 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
 | `input/padcache` | 6 | 0 | 1 | 7 |
 | `main/ssxapp` | 6 | 0 | 11 | 17 |
@@ -6196,13 +6196,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/math3d`
 
-4 matching, 2 partial, 9 not started (15 total)
+7 matching, 2 partial, 6 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `det2x2(float, float, float, float)` | Matching | 100.00% | 16 |
+| `det3x3(float, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 224 |
 | `EA::Math::fSinCos(float, float &, float &)` | Matching | 99.91% | 272 |
 | `EA::Math::fSin(float)` | Matching | 99.84% | 224 |
+| `adjoint(t4mat*)` | Matching | 99.58% | 952 |
+| `det4x4(t4mat*)` | Matching | 99.02% | 408 |
 | `EA::Math::fCos(float)` | Matching | 98.12% | 232 |
 | `EA::Math::fATan(float)` | Partial | 96.84% | 296 |
 | `EA::Math::fASin(float)` | Partial | 96.31% | 256 |
