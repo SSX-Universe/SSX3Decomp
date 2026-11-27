@@ -197,6 +197,23 @@ tPathStartpoint* cPathSys::getStartpointByIndex(int index)
 INCLUDE_ASM("path/pathsys", getNearestSessionPoint__C8cPathSysR8t3Vector);
 
 INCLUDE_ASM("path/pathsys", loadCheckpoints__8cPathSysPc);
+#ifdef SKIP_ASM
+// Reads a count, then each checkpoint's distance and time bonus; returns the bytes used.
+int cPathSys::loadCheckpoints(char* data)
+{
+    char* start = data;
+    int count;
+    pathREAD_tInt32(&count, data);
+    data += 4;
+    for (int i = 0; i < count; i++) {
+        pathREAD_float(&CheckpointList[i].DistanceLeft, data);
+        data += 4;
+        pathREAD_tInt32(&CheckpointList[i].TimeBonusSec, data);
+        data += 4;
+    }
+    return data - start;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", loadStartpoints__8cPathSysPc);
 
