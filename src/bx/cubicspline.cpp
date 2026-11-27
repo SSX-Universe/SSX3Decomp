@@ -1,7 +1,21 @@
 #include "common.h"
 #include "bx/cubicspline.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("bx/cubicspline", initCommon__23cCubicSplineInterpolanti);
+#ifdef SKIP_ASM
+// Allocates the splines between numSplines points.
+void cCubicSplineInterpolant::initCommon(int numSplines)
+{
+    if (CubicSplines) {
+        purge();
+    }
+    NumSplines = numSplines - 1;
+    CubicSplines = new ("cCSICubicSpline", 0, 0) cCSICubicSpline[NumSplines];
+    Initialized = 1;
+    LoadingIndex = 0;
+}
+#endif
 
 INCLUDE_ASM("bx/cubicspline", initAsNatural__23cCubicSplineInterpolanti);
 #ifdef SKIP_ASM
