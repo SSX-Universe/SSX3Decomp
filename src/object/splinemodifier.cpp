@@ -6,7 +6,24 @@
 
 INCLUDE_ASM("object/splinemodifier", func_00359460);
 
-INCLUDE_ASM("object/splinemodifier", cSplineModifier_cSplineModifier);
+INCLUDE_ASM("object/splinemodifier", __15cSplineModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cSplineModifier::cSplineModifier(cBxReplayFrame* data)
+{
+    Spline.SplineId.m_ID = 0xFFFFFFFF;
+    Spline.Seg = 0;
+    Spline.SegNum = 0;
+    Spline.Length = 0.0f;
+    cSpline* spline = &Spline;
+    data->read(reinterpret_cast<char*>(&State), sizeof(State));
+    spline->readFromReplayFrame(data);
+    Dir = t4Vector::Zero;
+    DDir = t4Vector::Zero;
+    X2 = 0.0f;
+    Y2 = 0.0f;
+    State.RootTransformDirty = true;
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", setSpeed__15cSplineModifierf);
 #ifdef SKIP_ASM
