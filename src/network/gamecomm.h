@@ -75,6 +75,8 @@ public:
     void calcLatency();
     void setState(tGameComm state);
     void func_00258870(int ticks, int flags); // see docs/unnamed_symbols.md
+    void update();
+    void syncWait();
     void updateTimeout();
     float getLatency();
     void setUnPauseTimer();
@@ -123,7 +125,8 @@ public:
     /* 0x088 */ bool mRemoteExitGame;
     /* 0x08C */ bool mRemoteEndGame;
     /* 0x090 */ int Unknown090; // bit 9 of mFlagsOnCommError
-    /* 0x094 */ char Unknown094[0xC];
+    /* 0x094 */ int Unknown094; // syncWait clears it after the wait
+    /* 0x098 */ char Unknown098[0x8];
     /* 0x0A0 */ bool mLocalFinishedRace;
     /* 0x0A4 */ bool mRemoteFinishedRace;
     /* 0x0A8 */ char Unknown0A8[0x4];
@@ -138,7 +141,8 @@ public:
     /* 0x130 */ int mAsyncWriteSize;
     /* 0x134 */ char Unknown134[0x230];
     /* 0x364 */ tGameCommQueue mWriteQueue;
-    /* 0x3EC */ char Unknown3EC[0xC];
+    /* 0x3EC */ char Unknown3EC[0x8];
+    /* 0x3F4 */ bool mSyncWaitComplete;
     /* 0x3F8 */ int mUnPauseFlag;
     /* 0x3FC */ int mUnPauseTimer; // PSP 0xC40
     /* 0x400 */ char Unknown400[0x1F0];

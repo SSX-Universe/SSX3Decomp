@@ -9,6 +9,9 @@
 #include "ui/uistate.h"
 #include "ai/ai.h"
 #include "eamath.h"
+#include "be/be.h"
+#include "be/beintnetwork.h"
+#include "thread.h"
 
 INCLUDE_ASM("network/gamecomm", construct__9cGameCommii);
 #ifdef SKIP_ASM
@@ -320,6 +323,32 @@ INCLUDE_ASM("network/gamecomm", func_002583A8);
 INCLUDE_ASM("network/gamecomm", syncGame__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", syncWait__9cGameComm);
+#ifdef SKIP_ASM
+// Waits for the other machine's sync command (3 in a packet of type 3). The host sends its command before
+// waiting, the other machine after.
+void cGameComm::syncWait()
+{
+    cBENetworkInterface* network =
+        static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+    if (network->getIsHost()) {
+        char packet[12];
+        packet[0] = 3;
+        writePacket(3, packet, sizeof(packet));
+    }
+    func_00258870(3600, 0);
+    while (!mSyncWaitComplete && !mError) {
+        update();
+        THREAD_yieldticks(1);
+    }
+    Unknown094 = 0;
+    if (!mError && !network->getIsHost()) {
+        char packet[12];
+        packet[0] = 3;
+        writePacket(3, packet, sizeof(packet));
+    }
+    mLoading = false;
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", sendPauseCmd__9cGameCommb);
 

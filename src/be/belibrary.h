@@ -351,7 +351,9 @@ struct tBEGrabPointsDB { // size 0x8
 // aren't laid out yet.
 struct tBENetworkDB {
     /* 0x000 */ bool bIsNetworkGame;
-    /* 0x004 */ int Unknown004[0x12B];
+    /* 0x004 */ int Unknown004;
+    /* 0x008 */ bool bIsHost; // cBENetworkInterface::getIsHost reads it
+    /* 0x00C */ int Unknown00C[0x129];
 };
 
 class cBELibrary {
