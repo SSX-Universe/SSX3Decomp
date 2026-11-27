@@ -4,6 +4,9 @@
 #include "ui/uithing.h"
 #include "ui/uimenu.h"
 #include "bx/hashname.h"
+#include "network/gamecomm.h"
+#include "ui/uiscreen.h"
+#include "ui/uiengine.h"
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVTemplate_PauseMenu);
 
@@ -138,6 +141,20 @@ INCLUDE_ASM("fe/ovstatepause", onPreRender2D__22cOVState_PAUSE_OPTIONS);
 INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__22cOVState_PAUSE_OPTIONSP8cUIThingUi);
 
 INCLUDE_ASM("fe/ovstatepause", onUpdate__22cOVState_PAUSE_OPTIONS);
+#ifdef SKIP_ASM
+// Leaves the options screen once the online pause has timed out.
+void cOVState_PAUSE_OPTIONS::onUpdate()
+{
+    cOVState::onUpdate();
+    if (cGameComm::instance && cGameComm::instance->isPauseTimeout()) {
+        int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
+        if (frame != 0xFFFF) {
+            mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+        }
+        getEngine()->mStateStack.pop(1);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetMenu__22cOVState_PAUSE_OPTIONSP7cUIMenuUiUi);
 #ifdef SKIP_ASM

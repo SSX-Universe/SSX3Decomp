@@ -50,6 +50,14 @@ public:
     void updateTimeout();
     float getLatency();
     bool isOverlayTimeout() const { return mOverlayTimeout == 0; }
+    bool isPauseTimeout() const
+    {
+        bool result = false;
+        if (mPauseTimeout == 0 || isOverlayTimeout()) {
+            result = true;
+        }
+        return result;
+    }
 
     // PS2 names are placed by the PSP member order: bools are 4 bytes and the player arrays have 2 entries.
     /* 0x000 */ bool mConnected;
