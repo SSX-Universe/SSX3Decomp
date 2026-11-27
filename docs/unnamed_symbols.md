@@ -96,3 +96,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x002F1A08` `func_002F1A08(void*)` (visualfx/attachedemitterfx): update on the object at cRider+0x88C, called by cRider::updateSplitMiscFX.
 - `0x002ECF78` `func_002ECF78(void*)`: update on the object at cRider+0x890, called by cRider::updateSplitMiscFX.
 - `D_00441258` (fe/feasyncfile): three `const char*` path prefixes (0x4613D8, 0x4613E8, 0x4613F8) of the single-peak pictures `cFEAsyncManager::Load1PeakPic` loads (".ssh" appended). Real name unknown.
+- `D_004C66C8` (ui/uitext): a `tARGB`, the static and disabled colour a new `cUIText` starts with. No name known.

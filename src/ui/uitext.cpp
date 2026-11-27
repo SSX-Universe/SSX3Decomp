@@ -5,6 +5,22 @@
 #include "ui/uiscreen.h"
 
 INCLUDE_ASM("ui/uitext", __7cUITextP9cUIScreenP8cUIThing);
+#ifdef SKIP_ASM
+// The colour new text widgets start with (static and disabled); see docs/unnamed_symbols.md.
+extern tARGB D_004C66C8;
+
+cUIText::cUIText(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
+{
+    mNumLines = 0;
+    mpLineOffset = 0;
+    mStringID = 0;
+    mpString = 0;
+    mStringSize = 0;
+    mLineSize = 0;
+    mStaticColour = D_004C66C8;
+    mDisabledColour = D_004C66C8;
+}
+#endif
 
 INCLUDE_ASM("ui/uitext", setUIData__7cUITextP13tUIBaseObject);
 

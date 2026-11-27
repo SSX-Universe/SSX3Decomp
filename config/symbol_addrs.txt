@@ -5525,6 +5525,7 @@ _vt$12cSortObjNode = 0x00491E00;
 _vt$12cTypeObjNode = 0x00491E80;
 _vt$8cObjNode = 0x00491F00; // size:0x80
 _vt$9cUIVector = 0x004941B8;
+_vt$7cUIText = 0x00494588;
 _vt$15cListOpSetFocus = 0x00494B98;
 _vt$8cUIThing = 0x00494BD8;
 _vt$9cListNode = 0x00494CC0;
