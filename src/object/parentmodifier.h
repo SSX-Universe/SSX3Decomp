@@ -36,6 +36,7 @@ class cParentModifier : public cPositionModifier, public cParentModifierState {
 public:
     cParentModifier(tInstanceRecord* parent, int mesh, const t4Vector& offset);
     virtual ~cParentModifier();
+    virtual void updateIntersectInfo(tIntersectInfo& info);
 
     /* 0xA0 */ tInstanceRecord* ParentInst; // PSP 0x94
     /* 0xA4 */ char UnknownA4[0xC];

@@ -2,6 +2,8 @@
 #include "object/parentmodifier.h"
 #include "replay/frameptr.h"
 #include "object/magnetmodifier.h"
+#include "object/instancenode.h"
+#include "intersect/intersectinfo.h"
 
 INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__17cPositionModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -27,6 +29,21 @@ INCLUDE_ASM("object/parentmodifier", __15cParentModifierP14cBxReplayFrame);
 INCLUDE_ASM("object/parentmodifier", updateRootTransform__15cParentModifier);
 
 INCLUDE_ASM("object/parentmodifier", updateIntersectInfo__15cParentModifierR14tIntersectInfo);
+#ifdef SKIP_ASM
+// Lets the parent's node fill in the hit, as a hit on the parent's mesh.
+void cParentModifier::updateIntersectInfo(tIntersectInfo& info)
+{
+    if (ParentInst != 0) {
+        cInstanceNode* node = ParentInst->m_pActiveNode;
+        if (node != 0) {
+            int mesh = info.Mesh;
+            info.Mesh = Mesh;
+            node->updateIntersectInfo(info);
+            info.Mesh = mesh;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__15cParentModifierP14cBxReplayFrame);
 
