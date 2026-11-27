@@ -48,6 +48,26 @@ public:
     virtual void* GetCustom();
 };
 
+struct tInSeqSplineChannelHeader;
+struct tInSeqSplineChannelKey;
+
+// A channel that follows a spline of keys (names from the PSP build; PS2 offsets). Play is declared first so
+// that no vtable is emitted here.
+class cScriptPlayerChannelSpline : public cScriptPlayerChannel {
+public:
+    virtual bool Play();
+    virtual void Stop();
+
+    /* 0x08 */ const char* mpData;
+    /* 0x0C */ cScriptPlayerEntity* mpOwner;
+    /* 0x10 */ tInSeqSplineChannelHeader* mpHeader;
+    /* 0x14 */ tInSeqSplineChannelKey* mpCurrKey;
+    /* 0x18 */ unsigned int mCurrKeyIndex;
+    /* 0x1C */ float mCurrKeyValue;
+    /* 0x20 */ const char* mpCurrKeyCustom;
+    /* 0x24 */ tInSeqSplineChannelKey* mpNextKey;
+};
+
 // Size 0x3C. Only the members used by decompiled code are declared.
 class cScriptPlayerEntity {
 public:
