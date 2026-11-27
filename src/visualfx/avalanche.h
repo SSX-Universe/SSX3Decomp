@@ -120,6 +120,9 @@ public:
     static void LoadData();
     static void SaveData();
     static void SaveData(bool, const char*);
+    // Writes count elements of size bytes, reversing each element's bytes unless nativeOrder is set. Returns the
+    // number of bytes.
+    static int writeData(bool nativeOrder, int handle, int offset, char* data, int size, int count);
 };
 
 #endif /* VISUALFX_AVALANCHE_H */
