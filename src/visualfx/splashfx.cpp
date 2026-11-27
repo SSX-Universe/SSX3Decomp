@@ -2,6 +2,12 @@
 #include "visualfx/splashfx.h"
 
 INCLUDE_ASM("visualfx/splashfx", __5tDrop);
+#ifdef SKIP_ASM
+tDrop::tDrop()
+{
+    mActive = false;
+}
+#endif
 
 INCLUDE_ASM("visualfx/splashfx", init__5tDropG8t2VectorRC8t2Vector);
 
