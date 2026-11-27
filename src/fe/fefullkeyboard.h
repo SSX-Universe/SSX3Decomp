@@ -106,6 +106,7 @@ enum eScreenFullKeyboard {
 // The on-screen full keyboard. Only the members used by decompiled code are declared.
 class cKeyboardPopup : public cUIState {
 public:
+    void setStatic(const unsigned short* string);
     void setStatic(unsigned int stringID);
     virtual ~cKeyboardPopup();
     virtual void onCreateScreen();
