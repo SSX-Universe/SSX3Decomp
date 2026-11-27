@@ -14,6 +14,7 @@ public:
     cUIListBox(cUIScreen* screen, cUIThing* parent);
     virtual void setUIData(tUIBaseObject* data);
     cFont* getFont();
+    unsigned char addEntryByAsciiString(const char* ascii, void* data);
     void setCurrentEntryByIndex(unsigned char index);
     void* getCurrentEntryData() const;
     void deleteAllEntries();
