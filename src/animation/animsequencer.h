@@ -53,6 +53,7 @@ public:
     void fadeWeight(float target, float time);
     void fadeOutAndExpire(float time);
     void setEndTriggers();
+    void checkTriggersAtTime(float time);
     void addTrigger(float time, int trigger);
     void addEndTrigger(int trigger);
     void removeEndTrigger(int trigger);

@@ -31,6 +31,19 @@ bool cAnimSequence::updateWeight(float timeStep)
 INCLUDE_ASM("animation/animsequencer", checkTriggers__13cAnimSequenceff);
 
 INCLUDE_ASM("animation/animsequencer", checkTriggersAtTime__13cAnimSequencef);
+#ifdef SKIP_ASM
+// Fires the non-end triggers set at exactly this time.
+void cAnimSequence::checkTriggersAtTime(float time)
+{
+    for (tTrigger* t = Triggers; t != 0; t = t->Next) {
+        if (!t->IsEndTrigger && t->TriggerTime == time) {
+            unsigned long bit = static_cast<unsigned long>(1) << t->ID;
+            EventFlags.IsJustChanged |= bit & ~EventFlags.IsSet;
+            EventFlags.IsSet |= bit;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", setEndTriggers__13cAnimSequence);
 #ifdef SKIP_ASM
