@@ -30,9 +30,9 @@ INCLUDE_ASM("dirtysock/tags", _TagFieldInsert);
 INCLUDE_ASM("dirtysock/tags", TagFieldDivider);
 #ifdef SKIP_ASM
 // DirtySock's TagFieldDivider: sets the character that separates tag fields and returns the previous one.
-extern "C" char D_004A4A70;
+extern char D_004A4A70;
 
-extern "C" char TagFieldDivider(char divider)
+char TagFieldDivider(char divider)
 {
     char old = D_004A4A70;
     D_004A4A70 = divider;
@@ -46,7 +46,7 @@ INCLUDE_ASM("dirtysock/tags", TagFieldFind);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldFind2);
 #ifdef SKIP_ASM
-extern "C" const char* TagFieldFind2(const char* record, const char* prefix, const char* name)
+const char* TagFieldFind2(const char* record, const char* prefix, const char* name)
 {
     char fullName[256];
 
@@ -68,7 +68,7 @@ INCLUDE_ASM("dirtysock/tags", TagFieldSkip);
 #ifdef SKIP_ASM
 const char* TagFieldSkip(const char* record)
 {
-    const unsigned char* value = reinterpret_cast<const unsigned char*>(TagFieldFind(record, "~~"));
+    const unsigned char* value = (const unsigned char*)(TagFieldFind(record, "~~"));
     if (value) {
         while (*value != 0 && *value <= 0x20) {
             value++;
@@ -77,7 +77,7 @@ const char* TagFieldSkip(const char* record)
             value = 0;
         }
     }
-    return reinterpret_cast<const char*>(value);
+    return (const char*)(value);
 }
 #endif
 
@@ -89,7 +89,7 @@ INCLUDE_ASM("dirtysock/tags", TagFieldDupl);
 #ifdef SKIP_ASM
 // DirtySock's TagFieldDupl: copies a string into a buffer of the given size, truncating it, and returns the
 // number of characters copied.
-extern "C" int TagFieldDupl(char* buffer, int size, const char* string)
+int TagFieldDupl(char* buffer, int size, const char* string)
 {
     int remaining = size;
     while (remaining > 1 && *string != 0) {
@@ -109,12 +109,13 @@ INCLUDE_ASM("dirtysock/tags", TagFieldSetBulk);
 #ifdef SKIP_ASM
 // Cuts the record at its first '=' or ':' that is followed by a control character (or at its end), then
 // appends value as a text block ("=\n" and the text, truncated to fit). Returns -1 when there is no room.
-extern "C" int TagFieldSetBulk(char* record, int reclen, const char* value)
+int TagFieldSetBulk(char* record, int reclen, const char* value)
 {
     char* cursor = record;
     unsigned char c;
+    char* end;
     while ((c = *cursor) != 0) {
-        if ((c == '=' || c == ':') && static_cast<unsigned char>(cursor[1]) < 0x20) {
+        if ((c == '=' || c == ':') && (unsigned char)(cursor[1]) < 0x20) {
             break;
         }
         cursor++;
@@ -123,7 +124,7 @@ extern "C" int TagFieldSetBulk(char* record, int reclen, const char* value)
     if (value == 0) {
         return 0;
     }
-    char* end = record + reclen - 1;
+    end = record + reclen - 1;
     if (end - cursor < 5) {
         return -1;
     }
@@ -144,7 +145,7 @@ INCLUDE_ASM("dirtysock/tags", TagFieldSetNumber);
 INCLUDE_ASM("dirtysock/tags", TagFieldSetFlags);
 #ifdef SKIP_ASM
 // The flag letters are indexed by bit number.
-extern "C" int TagFieldSetFlags(char* record, int reclen, char* name, int value)
+int TagFieldSetFlags(char* record, int reclen, char* name, int value)
 {
     char data[0x120];
     char* end = _TagFieldNametag(record, data, name);
@@ -165,7 +166,7 @@ INCLUDE_ASM("dirtysock/tags", TagFieldSetAddress);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetToken);
 #ifdef SKIP_ASM
-extern "C" int TagFieldSetToken(char* record, int reclen, char* name, int value)
+int TagFieldSetToken(char* record, int reclen, char* name, int value)
 {
     char data[0x120];
     char* end = _TagFieldNametag(record, data, name);
@@ -185,14 +186,14 @@ INCLUDE_ASM("dirtysock/tags", TagFieldSetString);
 INCLUDE_ASM("dirtysock/tags", TagFieldSetBinary);
 #ifdef SKIP_ASM
 // The high and low hex digit of every byte value (unnamed; see docs/unnamed_symbols.md).
-extern "C" const unsigned char D_00495FC0[256];
-extern "C" const unsigned char D_004960C0[256];
+extern const unsigned char D_00495FC0[256];
+extern const unsigned char D_004960C0[256];
 
 // Sets a field to '$' followed by two hex digits per byte of value.
-extern "C" int TagFieldSetBinary(char* record, int reclen, char* name, const void* value, int length)
+int TagFieldSetBinary(char* record, int reclen, char* name, const void* value, int length)
 {
     char data[0x1100];
-    const unsigned char* bytes = static_cast<const unsigned char*>(value);
+    const unsigned char* bytes = (const unsigned char*)(value);
     char* end = _TagFieldNametag(record, data, name);
     *end++ = '$';
     while (length > 0) {
@@ -218,14 +219,14 @@ INCLUDE_ASM("dirtysock/tags", TagFieldSetPackedDate);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetCopy);
 #ifdef SKIP_ASM
-extern "C" int TagFieldSetCopy(char* record, int reclen, const char* name, const char* source)
+int TagFieldSetCopy(char* record, int reclen, const char* name, const char* source)
 {
     const char* field = TagFieldFind(source, name);
     if (field == 0) {
         return 0;
     }
     // Back up to the start of the line, where the name begins.
-    while (field != source && static_cast<unsigned char>(field[-1]) >= 0x20) {
+    while (field != source && (unsigned char)(field[-1]) >= 0x20) {
         field--;
     }
     return _TagFieldInsert(record, reclen, field);
@@ -242,17 +243,19 @@ INCLUDE_ASM("dirtysock/tags", TagFieldGetNumber);
 #ifdef SKIP_ASM
 int TagFieldGetNumber(const char* data, int defval)
 {
+    int sign;
+    int value;
     if (!data) {
         return defval;
     }
-    int sign = 1;
+    sign = 1;
     if (*data == '+') {
         data++;
     } else if (*data == '-') {
         data++;
         sign = -1;
     }
-    int value = 0;
+    value = 0;
     while (*data >= '0' && *data <= '9') {
         value = value * 10 + (*data++ & 15);
     }
@@ -309,10 +312,10 @@ INCLUDE_ASM("dirtysock/tags", TagFieldGetToken);
 // defval if the value does not start with a printable character.
 int TagFieldGetToken(const char* data, int defval)
 {
+    int token;
     if (data == 0 || *data <= ' ' || *data >= 127) {
         return defval;
     }
-    int token;
     for (token = 0x20202020; token < 0x20FFFFFF && *data > ' ' && *data < 127; data++) {
         token = (token << 8) | *data;
     }

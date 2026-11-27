@@ -1148,7 +1148,7 @@ segments:
       - [0x2e7428, asm]
       - [0x2e8340, asm, dirtysock/protoping-e]
       - [0x2e86a8, asm]
-      - [0x2ec198, cpp, dirtysock/tags]
+      - [0x2ec198, c, dirtysock/tags]
       - [0x2eef50, asm]
       - [0x2ef778, asm, dirtysock/lobbyhasher]
       - [0x2f0088, asm]

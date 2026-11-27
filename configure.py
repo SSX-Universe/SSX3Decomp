@@ -299,8 +299,16 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         command=f"cpp {COMMON_INCLUDES} $in -o  - | {cross}as -no-pad-sections -EL -march=5900 -mabi=eabi -Iinclude -o $out",
     )
 
+    # C units (EA's C libraries) follow the C++ split: INCLUDE_ASM code assembled with binutils (see "cpp" below),
+    # compiled code with EE GCC's own assembler ("cc_ee_as").
     ninja.rule(
         "cc",
+        description="cc $in",
+        command=f"{COMPILE_C_RULE} $cflags -S -o $out.s && {cross}as -no-pad-sections -EL -march=5900 -mabi=eabi -Iinclude $out.s -o $out && {cross}strip $out -N dummy-symbol-name",
+    )
+
+    ninja.rule(
+        "cc_ee_as",
         description="cc $in",
         command=f"{COMPILE_C_RULE} $cflags -o $out && {cross}strip $out -N dummy-symbol-name",
     )
@@ -377,7 +385,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
             if dual_objects:
                 t = build(entry.object_path, entry.src_paths, "cc", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
-                build(entry.object_path, entry.src_paths, "cc", out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM")
+                build(entry.object_path, entry.src_paths, "cc_ee_as", out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM")
                 if link_too:
                     link_copy(entry, t)
             else:
