@@ -14,6 +14,8 @@ class cFont;
 struct cUIFontEntry {
     cFont* getFont() { return mpFont; }
     unsigned int getHashName() const { return mHashID; }
+    const char* getFileName() const { return mpFileName; }
+    void setFont(cFont* font) { mpFont = font; }
     void setHashName(unsigned int hashName) { mHashID = hashName; }
     void setFileName(const char* pFileName) { mpFileName = pFileName; }
 
@@ -28,6 +30,8 @@ public:
     void addFontEntry(int index, char* pFileName, unsigned int hashName);
     cFont* getFontByHashName(unsigned int hashName);
     void purgeFonts();
+    void loadFonts();
+    void setFont(char index, cFont* font) { mFontEntry[index].setFont(font); }
 
     /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ cUIFontEntry mFontEntry[4];

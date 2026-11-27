@@ -23,6 +23,7 @@ struct tGlyph {
 // A bitmap font. Size 0x90; layout from the PSP debug info, matching the PS2 code.
 class cFont {
 public:
+    cFont(const char* fileName, int memFlags);
     ~cFont();
     void purge();
     void loadFont(const char* fileName, int memFlags);
