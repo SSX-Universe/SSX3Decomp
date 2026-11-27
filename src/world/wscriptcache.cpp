@@ -1,7 +1,20 @@
 #include "common.h"
 #include "world/wscriptcache.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("world/wscriptcache", init__13cWScriptCachei);
+#ifdef SKIP_ASM
+void cWScriptCache::init(int numSections)
+{
+    if (mpCache) {
+        delete[] mpCache;
+    }
+    mNumSections = numSections;
+    cWScriptCacheEntry*& cache = mpCache; // retail takes the member's address before the allocation
+    cache = new ("tWScriptCache", 0x20000000, 0) cWScriptCacheEntry[numSections];
+    mNumLoading = 0;
+}
+#endif
 
 INCLUDE_ASM("world/wscriptcache", _$_13cWScriptCache);
 #ifdef SKIP_ASM
