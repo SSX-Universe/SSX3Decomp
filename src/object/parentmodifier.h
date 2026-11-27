@@ -4,11 +4,20 @@
 #include "common.h"
 #include "object/transformmodifier.h"
 
-// Only what decompiled code uses is declared. Names and bases from the PSP build.
-class cPositionModifier : public cTransformModifier {
+// Names, bases and layout from the PSP build. Size 0x40.
+class cPositionModifierState {
+public:
+    /* 0x00 */ tBoundBox BoundBox;
+    /* 0x20 */ t4Vector Offset;
+    /* 0x30 */ float Radius;
+    /* 0x34 */ bool RootTransformDirty;
+};
+
+// A modifier that places its object at a position. Only what decompiled code uses is declared. Size 0x90.
+class cPositionModifier : public cTransformModifier, public cPositionModifierState {
 public:
     cPositionModifier(const t4Vector& position);
-    /* 0x04 */ char Unknown04[0x8C];
+    /* 0x50 */ t4Matrix Transform;
 };
 
 class cParentModifierState {
@@ -22,7 +31,6 @@ public:
     cParentModifier(tInstanceRecord* parent, int mesh, const t4Vector& offset);
     virtual ~cParentModifier();
 
-    /* 0x94 */ char Unknown94[0xC];
     /* 0xA0 */ tInstanceRecord* ParentInst; // PSP 0x94
     /* 0xA4 */ char UnknownA4[0xC];
 };

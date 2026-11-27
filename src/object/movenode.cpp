@@ -499,6 +499,16 @@ INCLUDE_ASM("object/movenode", func_00356E60);
 INCLUDE_ASM("object/movenode", func_00356E98);
 
 INCLUDE_ASM("object/movenode", __17cPositionModifierRC8t4Vector);
+#ifdef SKIP_ASM
+cPositionModifier::cPositionModifier(const t4Vector& position)
+{
+    Offset = position;
+    Transform.setIdentity();
+    // t4mat::setOffset in the PSP build: the translation row. As a t4Matrix method it stops matching.
+    reinterpret_cast<t4Vector&>(Transform.Unknown00[3][0]) = Offset;
+    RootTransformDirty = true;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", func_00356F10);
 
