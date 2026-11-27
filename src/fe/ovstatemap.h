@@ -36,6 +36,7 @@ public:
     void setupMenuFocus(eMapState state);
     void setupLocationInfo();
     void setShowInfo(bool show);
+    void setupMapPic();
     void setupEventUnlock();
     // The localised name of a medal (1 gold, 2 silver, 3 bronze, otherwise platinum).
     unsigned short* getMedalStr(int medal);
@@ -46,12 +47,17 @@ public:
     }
 
     static eMapState mMapState; // gp-0xB54
+    static int mPeak; // gp-0xB4C
     static eMapSelectableEvent mSelectedEvent; // gp-0xB5C
 
     /* 0x00 */ bool mShowInfo;
     /* 0x04 */ bool mbPeakUnlocked[3];
     /* 0x10 */ bool mbEventUnlocked[4];
-    /* 0x020 */ char Unknown020[0x2C8];
+    /* 0x020 */ char Unknown020[0x2B4];
+    /* 0x2D4 */ int mMapPicType; // 1: the three peaks; peak + 2: one peak
+    /* 0x2D8 */ int mFEAsyncMapFileIndex;
+    /* 0x2DC */ bool mMapTextureSet;
+    /* 0x2E0 */ char Unknown2E0[0x8];
     /* 0x2E8 */ class cUIScreen* mpScreen; // PSP 0x118
 };
 

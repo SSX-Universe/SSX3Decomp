@@ -113,6 +113,32 @@ INCLUDE_ASM("fe/ovstatemap", setupLayout__15cUITemplate_MAP);
 INCLUDE_ASM("fe/ovstatemap", setupMenuFocus__15cUITemplate_MAP9eMapState);
 
 INCLUDE_ASM("fe/ovstatemap", setupMapPic__15cUITemplate_MAP);
+#ifdef SKIP_ASM
+// Loads the picture the map state needs, if it isn't the one loaded.
+void cUITemplate_MAP::setupMapPic()
+{
+    cFEAsyncManager* async = SSXApp->GetFEAsyncManager();
+    switch (mMapState) {
+    case kMAPSTATE_SELECTPEAK:
+        if (mMapPicType != 1) {
+            async->UnloadFEAsyncFile(mFEAsyncMapFileIndex);
+            async->Load3PeakPic(mFEAsyncMapFileIndex, true);
+            mMapPicType = 1;
+            mMapTextureSet = false;
+        }
+        break;
+    case kMAPSTATE_SELECTGOAL:
+    case kMAPSTATE_SELECTLOCATION:
+        if (mMapPicType != mPeak + 2) {
+            async->UnloadFEAsyncFile(mFEAsyncMapFileIndex);
+            async->Load1PeakPic(mPeak, mFEAsyncMapFileIndex, true);
+            mMapTextureSet = false;
+            mMapPicType = mPeak + 2;
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setupPopup__15cUITemplate_MAP);
 
