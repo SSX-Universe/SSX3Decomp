@@ -48,6 +48,35 @@ void cReplayCache::reset()
 INCLUDE_RODATA("replay/replaycache", D_004815A0);
 
 INCLUDE_ASM("replay/replaycache", updateControlCmd__12cReplayCacheR11tControlCmd);
+#ifdef SKIP_ASM
+bool cReplayCache::updateControlCmd(tControlCmd& cmd)
+{
+    if (CmdFrame == 0) {
+        return false;
+    }
+    bool result = true;
+    switch (SSXApp->getGame()->getReplay()->State) {
+    case kGameRecording:
+        if (SSXApp->getGame()->getReplay()->EndReplay || SSXApp->getGame()->getReplay()->Loaded
+            || SSXApp->getGame()->getReplay()->ReplayError) {
+            break;
+        }
+        addControlCmd(cmd);
+    case kPreRace:
+    case kStartRace:
+    case kStartRace1:
+    case kReplayPaused:
+        result = false;
+        break;
+    case kGamePlayback:
+    case kInstantPlayback:
+    case kPlaybackStep:
+        result = getControlCmd(cmd);
+        break;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("replay/replaycache", addCmdFrame__12cReplayCacheRC11tControlCmd);
 #ifdef SKIP_ASM
