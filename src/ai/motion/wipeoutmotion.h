@@ -7,6 +7,7 @@
 #include "ai/rider.h"
 
 class cRiderSphereTree;
+struct tPose;
 
 // The wipeout's saved state (PSP names, 4-byte bool). Size 0x40.
 class cWipeoutMotionState {
@@ -26,6 +27,8 @@ public:
     void step();
     void resolve();
     void throwRider(const t4Vector& velocity, const t4Vector& angVelocity);
+    // Throws the board off (where the PSP has throwItem); see docs/unnamed_symbols.md.
+    void func_00136D40(const t4Vector& velocity, const t4Vector& angVelocity, const tPose& orientation);
     const t4Vector& getRiderAngVel() { return RiderAngVelocity; }
     void func_00136F30(); // see docs/unnamed_symbols.md
     void func_00137138();

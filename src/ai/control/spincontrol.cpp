@@ -42,7 +42,22 @@ void cSpinControl::initDesSpin(float flipInput, float spinInput)
 }
 #endif
 
-INCLUDE_ASM("ai/control/spincontrol", func_00135BE0);
+INCLUDE_ASM("ai/control/spincontrol", checkChangeFakieAir__12cSpinControl);
+#ifdef SKIP_ASM
+bool cSpinControl::checkChangeFakieAir()
+{
+    if (isChangeFakieAir()) {
+        TrickSpin = minradian(TrickSpin + EA::Math::kPi);
+        TrickFlip = -TrickFlip;
+        AirAdjFlip = -AirAdjFlip;
+        CurFlip = -CurFlip;
+        DesFlip = -DesFlip;
+        RiderAnim->play((tAIAnimID)0x120, false, -1.0f);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/control/spincontrol", func_00135CB0);
 

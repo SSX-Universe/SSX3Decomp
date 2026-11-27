@@ -40,6 +40,7 @@ public:
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
     void initDesSpin(float flipInput, float spinInput);
+    bool checkChangeFakieAir();
     bool isGrabHeld() const;
     bool isTweakHeld() const;
     bool isUberHeld() const;

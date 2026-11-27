@@ -183,3 +183,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   PSP has playWipeoutAirRecoverAnim, playWipeoutGroundRecoverAnim, playWipeoutAirAnim, playWipeoutGroundAnim and
   playWipeoutGroundImpactAnim, but the PSP versions also pick board/no-board variants, so which is which is not
   settled. func_0012DD98 is the one that calls chooseTumbleAnimRate.
+- `cWipeoutMotion::func_00136D40(const t4Vector&, const t4Vector&, const tPose&)`: sets the rider's BoardOrientation
+  and UseBoardOrientation, the board's velocity and angular velocity, and removes the ground-normal part of the
+  velocity on the ground. The PSP has throwItem(const t4Vector&, const t4Vector&, int) here (a yardsale item
+  index), so the PS2 version is the board-only form under another name.

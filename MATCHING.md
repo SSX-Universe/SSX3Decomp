@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,026 | 20.03% |
+| Matching | 3,028 | 20.04% |
 | Partial | 66 | 0.44% |
-| Not started | 12,015 | 79.53% |
+| Not started | 12,013 | 79.52% |
 | **Total** | **15,107** | |
 
-Code matched: 281,048 of 3,322,348 bytes (8.46%).
+Code matched: 281,416 of 3,322,348 bytes (8.47%).
 
 ## Per-file summary
 
@@ -122,6 +122,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/streamman` | 9 | 0 | 2 | 11 |
 | `worldpainter/worldpainterman` | 9 | 0 | 9 | 18 |
 | `ai/control/gatecontrol` | 8 | 0 | 0 | 8 |
+| `ai/control/spincontrol` | 6 | 2 | 9 | 17 |
 | `ai/riderhandler` | 8 | 0 | 10 | 18 |
 | `be/be` | 8 | 0 | 2 | 10 |
 | `bx/appman` | 8 | 0 | 10 | 18 |
@@ -131,7 +132,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `ui/uianimation` | 8 | 0 | 4 | 12 |
 | `ui/uiengine` | 8 | 0 | 9 | 17 |
-| `ai/control/spincontrol` | 5 | 2 | 10 | 17 |
 | `animation/animmodel` | 7 | 0 | 16 | 23 |
 | `be/belibrary` | 7 | 0 | 7 | 14 |
 | `fe/festatetitle` | 7 | 0 | 0 | 7 |
@@ -155,6 +155,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/airpredictor` | 5 | 0 | 1 | 6 |
 | `ai/control/boardpresscontrol` | 5 | 0 | 12 | 17 |
 | `ai/control/railslidecontrol` | 5 | 0 | 2 | 7 |
+| `ai/motion/wipeoutmotion` | 4 | 1 | 9 | 14 |
 | `be/beintcharacter` | 5 | 0 | 3 | 8 |
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `fe/ovstateprofile` | 5 | 0 | 8 | 13 |
@@ -166,7 +167,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scanimmgr` | 5 | 0 | 3 | 8 |
 | `ui/uitextscroll` | 5 | 0 | 4 | 9 |
 | `worldpainter/worldpainterquery` | 5 | 0 | 106 | 111 |
-| `ai/motion/wipeoutmotion` | 3 | 1 | 10 | 14 |
 | `bx/bigfile` | 4 | 0 | 1 | 5 |
 | `bx/cubicspline` | 4 | 0 | 0 | 4 |
 | `bx/hashname` | 4 | 0 | 2 | 6 |
@@ -5322,13 +5322,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/spincontrol`
 
-5 matching, 2 partial, 10 not started (17 total)
+6 matching, 2 partial, 9 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSpinControl::isGrabHeld(void) const` | Matching | 100.00% | 64 |
 | `cSpinControl::isTweakHeld(void) const` | Matching | 100.00% | 64 |
 | `cSpinControl::isUberHeld(void) const` | Matching | 100.00% | 64 |
+| `cSpinControl::checkChangeFakieAir` | Matching | 99.94% | 208 |
 | `cSpinControl::getOffAxisScale(void) const` | Partial | 98.08% | 144 |
 | `cSpinControl::initDesSpin(float, float)` | Matching | 97.64% | 176 |
 | `cSpinControl::getInvertScale(void) const` | Partial | 93.92% | 104 |
@@ -5423,13 +5424,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/wipeoutmotion`
 
-3 matching, 1 partial, 10 not started (14 total)
+4 matching, 1 partial, 9 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWipeoutMotion::step` | Matching | 100.00% | 72 |
 | `cWipeoutMotion::resolve` | Matching | 100.00% | 72 |
 | `cWipeoutMotion::loseFocus(eMotionState)` | Matching | 100.00% | 8 |
+| `cWipeoutMotion::func_00136D40(t4Vector const &, t4Vector const &, tPose const &)` | Matching | 97.50% | 160 |
 | `cWipeoutMotion::throwRider(t4Vector const &, t4Vector const &)` | Partial | 96.83% | 184 |
 
 ### `ai/player`

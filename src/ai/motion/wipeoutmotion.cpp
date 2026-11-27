@@ -5,7 +5,19 @@
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", gainFocus__14cWipeoutMotion12eMotionState);
 
-INCLUDE_ASM("ai/motion/wipeoutmotion", func_00136D40);
+INCLUDE_ASM("ai/motion/wipeoutmotion", func_00136D40__14cWipeoutMotionRC8t4VectorT1RC5tPose);
+#ifdef SKIP_ASM
+void cWipeoutMotion::func_00136D40(const t4Vector& velocity, const t4Vector& angVelocity, const tPose& orientation)
+{
+    BoardOrientation = orientation;
+    UseBoardOrientation = true;
+    BoardAngVelocity = angVelocity;
+    BoardVelocity = velocity;
+    if (WipeoutMotionState == 0) {
+        BoardVelocity -= GroundNormal * (GroundNormal * velocity);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", throwRider__14cWipeoutMotionRC8t4VectorT1);
 #ifdef SKIP_ASM
