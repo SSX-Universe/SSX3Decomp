@@ -45,6 +45,8 @@ public:
     /* 0x00 */ bool mShowInfo;
     /* 0x04 */ bool mbPeakUnlocked[3];
     /* 0x10 */ bool mbEventUnlocked[4];
+    /* 0x020 */ char Unknown020[0x2C8];
+    /* 0x2E8 */ class cUIScreen* mpScreen; // PSP 0x118
 };
 
 #endif /* FE_OVSTATEMAP_H */
