@@ -125,3 +125,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 
 - `D_004A19CC` (small data): movie flags of cRealFE; the inline cRealFE::playAttractMovie sets bit 4. Probably
   cRealFE::mMovieList, not confirmed.
+
+- `cAnimModel::func_0030EA80(int partID, int lod)` (0x0030EA80, was mislabelled delbigsync__14Bigfile_Loaderii):
+  disables a part's level of detail (all four when lod < 0); the part leaves AllEnabledPartsMask once none is
+  enabled. Called by cRider::loadRider and OnStartObjectUse.

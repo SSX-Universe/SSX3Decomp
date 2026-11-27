@@ -46,7 +46,31 @@ INCLUDE_ASM("animation/animmodel", compile__10cAnimModelb);
 
 INCLUDE_ASM("animation/animmodel", func_0030E9E0);
 
-INCLUDE_ASM("animation/animmodel", delbigsync__14Bigfile_Loaderii);
+INCLUDE_ASM("animation/animmodel", func_0030EA80__10cAnimModelii);
+#ifdef SKIP_ASM
+void cAnimModel::func_0030EA80(int partID, int lod)
+{
+    int index;
+    if (partID > MaxPartID || PartModelOffset == 0 || (index = PartModelOffset[partID]) < 0) {
+        return;
+    }
+    tModelPartRef* ref = &ModelRefs[index];
+    AllEnabledPartsMask &= ~ref->PartMask;
+    if (lod < 0) {
+        for (int i = 0; i < 4; i++) {
+            ref->ModelLOD[i].IsEnabled = 0;
+        }
+        return;
+    }
+    ref->ModelLOD[lod].IsEnabled = 0;
+    for (int i = 0; i < 4; i++) {
+        if (ref->ModelLOD[i].IsEnabled) {
+            AllEnabledPartsMask |= ref->PartMask;
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", func_0030EB60);
 
