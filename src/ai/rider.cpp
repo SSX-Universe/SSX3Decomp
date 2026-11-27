@@ -935,6 +935,18 @@ int cRider::getIdentity() const
 INCLUDE_ASM("ai/rider", func_00123168);
 
 INCLUDE_ASM("ai/rider", isGroundNormalValid__C6cRider);
+#ifdef SKIP_ASM
+// True on the ground (motion state 0), or in motion state 2 (wipeout) while the wipeout motion's state is 0.
+bool cRider::isGroundNormalValid() const
+{
+    bool valid = false;
+    if (getMotionState() == MS_Ground ||
+        (getMotionState() == MS_Wipeout && RiderHandler->getWipeoutMotionState() == 0)) {
+        valid = true;
+    }
+    return valid;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", transport__6cRiderRC8t4Matrix);
 
