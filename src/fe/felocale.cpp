@@ -15,6 +15,12 @@ cFELocale::cFELocale()
 #endif
 
 INCLUDE_ASM("fe/felocale", _$_9cFELocale);
+#ifdef SKIP_ASM
+cFELocale::~cFELocale()
+{
+    deleteAllFiles();
+}
+#endif
 
 INCLUDE_ASM("fe/felocale", deleteAllFiles__9cFELocale);
 #ifdef SKIP_ASM

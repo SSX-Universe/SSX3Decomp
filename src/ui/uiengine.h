@@ -51,7 +51,7 @@ public:
     };
 
     cUILocaleInterface() : mDisplayMode(0), mLanguage(0), mNumLanguages(0) {}
-    virtual ~cUILocaleInterface();
+    virtual ~cUILocaleInterface() {}
     virtual void setDisplayMode(char mode);
     virtual void setLanguage(char language);
     virtual unsigned short* getStringByHash(unsigned int hash);
