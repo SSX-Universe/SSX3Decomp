@@ -5,6 +5,7 @@
 #include "vector.h"
 #include "scripter/scriptobj.h"
 #include "scripter/scriptentity.h"
+#include "ai/focusbox.h"
 
 class cScriptObjCamera;
 class cScriptObjTransition;
@@ -14,6 +15,7 @@ class cScriptObjCameraManager : public cScriptObject, public cScriptEntity {
 public:
     cScriptObjCameraManager();
     virtual ~cScriptObjCameraManager();
+    virtual void OnStartObjectUse(int playerId);
     virtual int GetNumScriptEntities();
     virtual cScriptEntity* GetScriptEntity(int index);
     bool AddCameraObject(cScriptObjCamera* pCameraObject);
@@ -36,7 +38,7 @@ public:
     /* 0x0F0 */ bool mBeatOccurred;
     /* 0x0F4 */ float mLastBeatTimeLeft;
     /* 0x0F8 */ int mViewIndex;
-    /* 0x100 */ t4Vector mFocusBox; // cFocusBox in the PSP build: the position the cameras look at
+    /* 0x100 */ cFocusBox mFocusBox; // the position the cameras look at
     /* 0x110 */ bool mUseFocusBox;
 };
 

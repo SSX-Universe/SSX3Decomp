@@ -6,6 +6,7 @@
 #include "main/game.h"
 #include "camera/camera.h"
 #include "scripter/ssxscriptengine.h"
+#include "ai/ai.h"
 
 INCLUDE_ASM("scripter/scriptobjcammgr", __23cScriptObjCameraManager);
 
@@ -15,7 +16,7 @@ INCLUDE_ASM("scripter/scriptobjcammgr", Update__23cScriptObjCameraManager);
 void cScriptObjCameraManager::Update()
 {
     if (IsInUse()) {
-        mFocusBox = SSXApp->getGame()->getGameView(mViewIndex)->getPosition();
+        mFocusBox.setPosition(SSXApp->getGame()->getGameView(mViewIndex)->getPosition());
         if (GetPlayer() == 0) {
             SetupCameraObject(0, 0);
         }
@@ -92,6 +93,20 @@ bool cScriptObjCameraManager::SetTransitionObject(cScriptObjTransition* pTransit
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", OnStartObjectUse__23cScriptObjCameraManageri);
+#ifdef SKIP_ASM
+// Reserves the manager for the player. While the player runs a queued script, the AI keeps the cameras' focus
+// box in focus.
+void cScriptObjCameraManager::OnStartObjectUse(int playerId)
+{
+    cScriptDatabaseObject::GetDatabaseObject()->MarkObjectAsReserved(mObjID, playerId);
+    ResetScriptManagementVars();
+    if (ScriptEngine->IsPlayingNISListPlayer(ScriptEngine->GetRequestPlayerByPlayerID(playerId))) {
+        SSXApp->getGame()->getAI()->getFocusMan()->addbox(&mFocusBox);
+        mUseFocusBox = true;
+    }
+    cScriptObject::OnStartObjectUse(playerId);
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", OnEndObjectUse__23cScriptObjCameraManageri);
 
@@ -129,7 +144,7 @@ void cScriptObjCameraManager::ResetScriptManagementVars()
     origin.y = 0.0f;
     origin.z = 0.0f;
     origin.w = 1.0f;
-    mFocusBox = origin;
+    mFocusBox.setPosition(origin);
     mUseFocusBox = false;
 }
 #endif
