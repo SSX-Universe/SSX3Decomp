@@ -7,6 +7,9 @@
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
 #include "fe/fecustom.h"
+#include "bx/memman.h"
+#include "util/bxustr.h"
+#include "ustr.h"
 
 INCLUDE_ASM("fe/fepopup", func_001C5780);
 
@@ -217,7 +220,27 @@ void cScreenPopup::setTextString(cUIText* text, const tPopupElement* element)
 
 INCLUDE_ASM("fe/fepopup", setTextString__12cScreenPopupR9cBXStringPC13tPopupElement);
 
-INCLUDE_ASM("fe/fepopup", cScreenPopup_setTextString);
+INCLUDE_ASM("fe/fepopup", setTextString__12cScreenPopupR9cBXStringP7cUIText);
+#ifdef SKIP_ASM
+// Reads the widget's text into the string, narrowing a Unicode text.
+void cScreenPopup::setTextString(cBXString& string, cUIText* text)
+{
+    const char* ascii = text->getAsciiString();
+    if (ascii) {
+        string = ascii;
+    } else {
+        const unsigned short* unicode = text->getUnicodeString();
+        if (unicode) {
+            char* buffer = new ("ScreenPopuponWidgetEvent", 0x100, 0) char[USTR_length(unicode) + 1];
+            strcpy(buffer, unicode);
+            string = buffer;
+            delete[] buffer;
+        } else {
+            string = "";
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", getStringSize__12cScreenPopupP7cUITextPC13tPopupElementP5tRect);
 
