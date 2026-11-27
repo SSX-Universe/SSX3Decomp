@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,948 | 19.51% |
-| Partial | 60 | 0.40% |
+| Matching | 2,949 | 19.52% |
+| Partial | 59 | 0.39% |
 | Not started | 12,099 | 80.09% |
 | **Total** | **15,107** | |
 
-Code matched: 267,784 of 3,322,348 bytes (8.06%).
+Code matched: 268,080 of 3,322,348 bytes (8.07%).
 
 ## Per-file summary
 
@@ -111,7 +111,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggervolumes` | 10 | 0 | 42 | 52 |
 | `fe/ovstates` | 9 | 1 | 27 | 37 |
 | `main/gamestate` | 10 | 0 | 10 | 20 |
-| `object/effectmodifier` | 9 | 1 | 14 | 24 |
+| `object/effectmodifier` | 10 | 0 | 14 | 24 |
 | `render/font` | 10 | 0 | 11 | 21 |
 | `replay/playbackman` | 10 | 0 | 10 | 20 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
@@ -7562,13 +7562,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/effectmodifier`
 
-9 matching, 1 partial, 14 not started (24 total)
+10 matching, 0 partial, 14 not started (24 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cEffectLink::add(cEffectLink *)` | Matching | 100.00% | 32 |
 | `cParticleModifier::render` | Matching | 100.00% | 40 |
-| `cParticleModifier::cParticleModifier(cBxReplayFrame *)` | Partial | 99.76% | 296 |
+| `cParticleModifier::cParticleModifier(cBxReplayFrame *)` | Matching | 99.82% | 296 |
 | `cEffectModifier::~cEffectModifier(void)` | Matching | 99.15% | 104 |
 | `cParticleModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 97.50% | 160 |
 | `cParticleModifier::update` | Matching | 97.00% | 136 |
