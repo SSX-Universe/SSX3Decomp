@@ -13,6 +13,11 @@ cOcclusionMan::cOcclusionMan()
 #endif
 
 INCLUDE_ASM("main/occlude", _$_13cOcclusionMan);
+#ifdef SKIP_ASM
+cOcclusionMan::~cOcclusionMan()
+{
+}
+#endif
 
 INCLUDE_ASM("main/occlude", addVisCurtain__13cOcclusionManP17tVisCurtainRecord);
 #ifdef SKIP_ASM
