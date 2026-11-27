@@ -29,6 +29,18 @@ cBENewPlayerInterface* cBENewPlayerInterface::getThis()
 #endif
 
 INCLUDE_ASM("be/beintplayer", submit__21cBENewPlayerInterface);
+#ifdef SKIP_ASM
+// Copies the working players back into the library; while the singleton is inactive only the in-game
+// settings are copied.
+void cBENewPlayerInterface::submit()
+{
+    if (instance->bIsActive) {
+        memcpy(cBELibrary::playerDB, tempPlayers, sizeof(cBEPlayerDB) * 6);
+    } else {
+        ingameSubmit();
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", ingameSubmit__21cBENewPlayerInterface);
 #ifdef SKIP_ASM
