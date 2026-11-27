@@ -33,6 +33,28 @@ void cScriptObjCamera::SetCameraManager(cScriptObjCameraManager* manager)
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcam", SetCameraEntity__16cScriptObjCameraP19cScriptEntityCamera);
+#ifdef SKIP_ASM
+void cScriptObjCamera::SetCameraEntity(cScriptEntityCamera* entity)
+{
+    if (entity) {
+        int playerId = cScriptDatabaseObject::GetDatabaseObject()->GetPlayerIDByEntity(entity);
+        if (mpCameraEntity) {
+            OnEndObjectUse(mPlayerID);
+        }
+        mpCameraEntity = entity;
+        mPlayerID = playerId;
+        OnStartObjectUse(playerId);
+    } else if (mpCameraEntity) {
+        mBaseTransform.setIdentity();
+        mBaseRotX = 0.0f;
+        mBaseRotY = 0.0f;
+        mBaseRotZ = 0.0f;
+        OnEndObjectUse(mPlayerID);
+        mpCameraEntity = 0;
+        mPlayerID = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcam", SetCameraWeight__16cScriptObjCameraf);
 #ifdef SKIP_ASM
