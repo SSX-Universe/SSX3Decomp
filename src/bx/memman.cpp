@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "bx/dlmall.h"
+#include "realmem.h"
 
 INCLUDE_ASM("bx/memman", initialize__7cMemManPvUi);
 #ifdef SKIP_ASM
@@ -16,6 +17,30 @@ void cMemMan::initialize(void* heap, unsigned int size)
 #endif
 
 INCLUDE_ASM("bx/memman", internalAlloc__7cMemManUiUiUiUi);
+#ifdef SKIP_ASM
+// Small blocks without a header come from the block allocator, everything else from the dynamic heap with at
+// least 16-byte alignment. The top bit of flags clears the memory.
+void* cMemMan::internalAlloc(unsigned int size, unsigned int align, unsigned int flags, unsigned int headerSize)
+{
+    void* ptr;
+    if (headerSize == 0 && size != 0 && size <= 0x200) {
+        ptr = cMemBlockMan::alloc(size, align);
+    } else {
+        if (align < 16) {
+            align = 16;
+        }
+        if (headerSize != 0) {
+            ptr = TheDynamicMemMan.allocAlignHdr(align, size, headerSize);
+        } else {
+            ptr = TheDynamicMemMan.allocAlign(align, size);
+        }
+    }
+    if (ptr && (flags & 0x80000000)) {
+        MEM_clear(ptr, size);
+    }
+    return ptr;
+}
+#endif
 
 INCLUDE_ASM("bx/memman", internalFree__7cMemManPv);
 #ifdef SKIP_ASM

@@ -7,6 +7,7 @@
 class cMemBlockMan {
 public:
     static void initialize();
+    static void* alloc(unsigned int size, unsigned int align);
     static bool isMemBlock(const void* ptr);
     static void free(void* ptr);
     static unsigned int blockSize(const void* ptr);
@@ -18,6 +19,7 @@ class cMemMan {
 public:
     static void initialize(void* heap, unsigned int size);
     static void internalFree(void* ptr);
+    static void* internalAlloc(unsigned int size, unsigned int align, unsigned int flags, unsigned int headerSize);
     static unsigned int internalBlockSize(const void* ptr);
     static void validate();
 
