@@ -126,6 +126,52 @@ void cUIAnimation::start(unsigned char mode, unsigned short FrameNum)
 INCLUDE_RODATA("ui/uianimation", D_00493D60);
 
 INCLUDE_ASM("ui/uianimation", updateFrame__12cUIAnimationUc);
+#ifdef SKIP_ASM
+// The low 3 playback bits pick the direction (1 forwards, 2 backwards, 3 there and back);
+// bit 3 loops forwards and backwards playback.
+void cUIAnimation::updateFrame(unsigned char playback)
+{
+    if (mpAnimHeader == 0 || (playback & 7) == 0) {
+        return;
+    }
+    switch (playback & 7) {
+    case 2:
+        mFrameNum--;
+        if (mFrameNum < 0) {
+            if (playback & 8) {
+                mFrameNum = mpAnimHeader->mNumFrames - 1;
+            } else {
+                mFrameNum = 0;
+            }
+        }
+        break;
+    case 1:
+        mFrameNum++;
+        if (mFrameNum >= mpAnimHeader->mNumFrames) {
+            if (!(playback & 8)) {
+                mFrameNum = mpAnimHeader->mNumFrames - 1;
+            } else {
+                mFrameNum = 0;
+            }
+        }
+        break;
+    case 3:
+        if (mFrameDirection == 0) {
+            mFrameNum++;
+        } else {
+            mFrameNum--;
+        }
+        if (mFrameDirection == 0 && mFrameNum >= mpAnimHeader->mNumFrames) {
+            mFrameDirection = 1;
+            mFrameNum = mpAnimHeader->mNumFrames - 1;
+        } else if (mFrameDirection == 1 && mFrameNum < 0) {
+            mFrameDirection = 0;
+            mFrameNum = 0;
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uianimation", updateThing__12cUIAnimationP8cUIThingUcUs);
 
