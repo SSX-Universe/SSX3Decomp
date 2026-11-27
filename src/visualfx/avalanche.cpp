@@ -8,6 +8,7 @@
 #include "main/ssxapp.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("visualfx/avalanche", func_002D5598);
 
@@ -255,6 +256,21 @@ void cAvalanche::getTransform(tInstanceRecord* instance, t4Matrix& matrix)
 #endif
 
 INCLUDE_ASM("visualfx/avalanche", writeToReplayFrame__10cAvalancheP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cAvalanche::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    // each playing avalanche's id (-1 when idle) and time
+    struct {
+        int id[16];
+        float currTime[16];
+    } state;
+    for (int i = 0; i < 16; i++) {
+        state.id[i] = m_activeAvalanches[i].isActive() ? m_activeAvalanches[i].m_avalanche->m_id : -1;
+        state.currTime[i] = m_activeAvalanches[i].isActive() ? m_activeAvalanches[i].m_currTime : 0.0f;
+    }
+    frame->write(reinterpret_cast<const char*>(&state), sizeof(state));
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", cAvalanche_readFromReplayFrame);
 
