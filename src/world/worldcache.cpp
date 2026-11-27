@@ -7,6 +7,16 @@
 INCLUDE_ASM("world/worldcache", init__20cWorldBlockAllocatorUiUi);
 
 INCLUDE_ASM("world/worldcache", _$_20cWorldBlockAllocator);
+#ifdef SKIP_ASM
+// Frees every block's memory and the block array.
+cWorldBlockAllocator::~cWorldBlockAllocator()
+{
+    for (unsigned int i = 0; i < m_uiTotalBlocks; i++) {
+        delete[] m_pBlockArray[i].pBaseMem;
+    }
+    delete[] m_pBlockArray;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", func_003A7768);
 
