@@ -4,6 +4,8 @@
 #include "common.h"
 #include "object/transformmodifier.h"
 
+class cBxReplayFrame;
+
 // Names, bases and layout from the PSP build. Size 0x40.
 class cPositionModifierState {
 public:
@@ -17,6 +19,8 @@ public:
 class cPositionModifier : public cTransformModifier, public cPositionModifierState {
 public:
     cPositionModifier(const t4Vector& position);
+    // The 27th slot, which cTransformModifier does not declare yet.
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
     /* 0x50 */ t4Matrix Transform;
 };
 
