@@ -7,6 +7,7 @@
 #include "_Unknown/cVisualEffect.h"
 
 struct tAvalanche;
+class cReplayFramePtr;
 
 // One node of an avalanche. Size 0x120; only what decompiled code uses is declared.
 struct tActiveAvalancheNode;
@@ -52,11 +53,12 @@ struct tActiveAvalanche {
     void buildArray();
     void update();
     void end();
+    bool isActive() { return m_avalanche != 0; }
 
-    /* 0x0 */ tAvalanche* m_avalanche;
-    /* 0x4 */ tActiveAvalancheNode* m_activeNodeList;
-    /* 0x8 */ tActiveAvalancheNode** m_activeNodeArray;
-    /* 0xC */ int m_frame;
+    /* 0x00 */ tAvalanche* m_avalanche;
+    /* 0x04 */ tActiveAvalancheNode* m_activeNodeList;
+    /* 0x08 */ tActiveAvalancheNode** m_activeNodeArray;
+    /* 0x0C */ int m_frame;
     /* 0x10 */ int m_nextCollision;
     /* 0x14 */ int m_nextGroundCollision;
     /* 0x18 */ float m_currTime;
@@ -91,6 +93,7 @@ public:
     virtual void update();
     virtual void render();
     virtual void init();
+    static void writeToReplayFrame(cReplayFramePtr* frame);
     static tActiveAvalancheNode m_activeNodes[64];
     static tAvalanche* m_avalancheList;
     static void calculate();
