@@ -54,6 +54,53 @@ int cTrackFileMan::getPrevWCBAMStartLocation(int location)
 #endif
 
 INCLUDE_ASM("fe/debugfe", legalTrackMode__13cTrackFileMani11eBEGameMode);
+#ifdef SKIP_ASM
+// Whether the location's track can be played in the game mode. Mode 3 takes the halfpipes and mode 4 any
+// course, so they are written as raw values (the header's TIMETRIAL = 3 and HALFPIPE = 4 are the PSP values).
+bool cTrackFileMan::legalTrackMode(int location, eBEGameMode mode)
+{
+    if (location >= 0 && location < NumLocations) {
+        eBELocationID id = LocationInfo[location].locationID;
+        switch (mode) {
+        case kGAMEMODE_RACE:
+            if (id >= kLOCATION_ARA1 && id <= kLOCATION_ERA5) {
+                return true;
+            }
+            break;
+        case kGAMEMODE_SLOPESTYLE:
+            if (id >= kLOCATION_ASS1 && id <= kLOCATION_ESS3) {
+                return true;
+            }
+            break;
+        case kGAMEMODE_BIGAIR:
+            if (id >= kLOCATION_ABA1 && id <= kLOCATION_EBA3) {
+                return true;
+            }
+            break;
+        case static_cast<eBEGameMode>(3):
+            if (id >= kLOCATION_BHP1 && id <= kLOCATION_EHP3) {
+                return true;
+            }
+            break;
+        case kGAMEMODE_FREERIDE:
+        case kGAMEMODE_TIMECHALLENGE:
+            if (id >= kLOCATION_ABC1 && id <= kLOCATION_EBC3) {
+                return true;
+            }
+            break;
+        case static_cast<eBEGameMode>(4): {
+            cBENewRaceInterface* newRace =
+                static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+            if (newRace->getLocationType(id) == kLOCATIONTYPE_COURSE) {
+                return true;
+            }
+            break;
+        }
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", getNextLocation__13cTrackFileMani11eBEGameMode);
 #ifdef SKIP_ASM
