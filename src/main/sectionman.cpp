@@ -35,6 +35,38 @@ INCLUDE_ASM("main/sectionman", isLoaded__11cSectionMan13eBELocationID);
 INCLUDE_ASM("main/sectionman", func_0022D390);
 
 INCLUDE_ASM("main/sectionman", loadSection__11cSectionMan12eBESectionID);
+#ifdef SKIP_ASM
+// Queues the section for loading. The PS2 state values have no PSP names (they differ from eSectionState):
+// 1 and 2 count as loaded, 5 is queued for unloading (which is cancelled), 0 and 7 aren't loaded and become
+// 3, queued for loading.
+void cSectionMan::loadSection(eBESectionID id)
+{
+    if (mSectionMap[id].iWorldSectionID >= 0) {
+        bool changed = false;
+        switch (mSectionMap[id].State) {
+        case 5:
+            mSectionMap[id].State = 1;
+            changed = true;
+            break;
+        case 0:
+        case 7:
+            mSectionMap[id].State = 3;
+            changed = true;
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 6:
+        case 8:
+            break;
+        }
+        if (changed) {
+            addActiveEvent(id);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", activateSection__11cSectionMan12eBESectionID);
 
