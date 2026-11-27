@@ -11,6 +11,7 @@
 #include "bx/hashname.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
+#include "be/beintplayer.h"
 
 INCLUDE_ASM("fe/ovstatemap", func_00200388);
 
@@ -60,6 +61,36 @@ void cUITemplate_MAP::setupEventUnlock()
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", setupPeakUnlock__15cUITemplate_MAP);
+#ifdef SKIP_ASM
+// Every peak starts unlocked. In the multiplayer game path a peak is locked only if it is locked for both
+// players' characters.
+void cUITemplate_MAP::setupPeakUnlock()
+{
+    cBENewRaceInterface* newRaceInterface =
+        static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBENewPlayerInterface* newPlayer =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+
+    mbPeakUnlocked[0] = true;
+    mbPeakUnlocked[1] = true;
+    mbPeakUnlocked[2] = true;
+
+    for (int peak = 1; peak < 3; peak++) {
+        if (newRaceInterface->getGamePath() == kGAMEPATH_MULTIPLAYER) {
+            if (newPlayer->isPeakLocked(0, static_cast<eBECharacters>(newPlayer->getPlayerCharID(0)),
+                                        static_cast<eBEPeakID>(peak)) &&
+                newPlayer->isPeakLocked(1, static_cast<eBECharacters>(newPlayer->getPlayerCharID(1)),
+                                        static_cast<eBEPeakID>(peak))) {
+                mbPeakUnlocked[peak] = false;
+            }
+        } else {
+            if (newPlayer->isPeakLocked(0, static_cast<eBEPeakID>(peak))) {
+                mbPeakUnlocked[peak] = false;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", func_00201868);
 
