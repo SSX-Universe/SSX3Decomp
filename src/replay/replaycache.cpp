@@ -69,6 +69,25 @@ INCLUDE_ASM("replay/replaycache", addControlCmd__12cReplayCacheRC11tControlCmd);
 INCLUDE_ASM("replay/replaycache", func_0026D390);
 
 INCLUDE_ASM("replay/replaycache", getControlCmd__12cReplayCacheR11tControlCmd);
+#ifdef SKIP_ASM
+// Gives the command that covers the next played frame; false once all of them have been played.
+bool cReplayCache::getControlCmd(tControlCmd& cmd)
+{
+    MEM_fill(&cmd, 0, sizeof(tControlCmd));
+    if (PlaybackCursor >= RecordCursor) {
+        return false;
+    }
+    if (PlaybackLeft <= 0) {
+        PlaybackLeft = CmdFrame[PlaybackCursor].VoidCmd.Count;
+    }
+    cmd = CmdFrame[PlaybackCursor];
+    PlaybackLeft--;
+    if (PlaybackLeft <= 0) {
+        PlaybackCursor++;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("replay/replaycache", moveTo__12cReplayCacheUi);
 #ifdef SKIP_ASM

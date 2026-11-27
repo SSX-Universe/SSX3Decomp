@@ -42,6 +42,7 @@ public:
     bool load(char** data);
     void purge();
     void addCmdFrame(const tControlCmd& cmd);
+    bool getControlCmd(tControlCmd& cmd);
 
     // cReplayCacheState
     /* 0x0 */ int RecordCursor;
