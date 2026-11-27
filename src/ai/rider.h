@@ -253,6 +253,7 @@ public:
     void flagEventReaction(eReactionType type, float delay);
     void setupBoostWarp(bool unknown1, bool unknown2);
     void setupCrouchBrake(float crouch, float brake);
+    void undoRailslideModeOrientation();
     void flagEventWipeoutRecover(bool forced);
     void checkForReset(bool force, eAutoReset reason);
     void flagEventBoostPowerUp(float amount, int source);

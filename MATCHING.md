@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,025 | 20.02% |
+| Matching | 3,026 | 20.03% |
 | Partial | 66 | 0.44% |
-| Not started | 12,016 | 79.54% |
+| Not started | 12,015 | 79.53% |
 | **Total** | **15,107** | |
 
-Code matched: 280,840 of 3,322,348 bytes (8.45%).
+Code matched: 281,048 of 3,322,348 bytes (8.46%).
 
 ## Per-file summary
 
@@ -154,6 +154,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/worldlightman` | 6 | 0 | 6 | 12 |
 | `ai/airpredictor` | 5 | 0 | 1 | 6 |
 | `ai/control/boardpresscontrol` | 5 | 0 | 12 | 17 |
+| `ai/control/railslidecontrol` | 5 | 0 | 2 | 7 |
 | `be/beintcharacter` | 5 | 0 | 3 | 8 |
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `fe/ovstateprofile` | 5 | 0 | 8 | 13 |
@@ -165,7 +166,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scanimmgr` | 5 | 0 | 3 | 8 |
 | `ui/uitextscroll` | 5 | 0 | 4 | 9 |
 | `worldpainter/worldpainterquery` | 5 | 0 | 106 | 111 |
-| `ai/control/railslidecontrol` | 4 | 0 | 3 | 7 |
 | `ai/motion/wipeoutmotion` | 3 | 1 | 10 | 14 |
 | `bx/bigfile` | 4 | 0 | 1 | 5 |
 | `bx/cubicspline` | 4 | 0 | 0 | 4 |
@@ -5306,10 +5306,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/railslidecontrol`
 
-4 matching, 0 partial, 3 not started (7 total)
+5 matching, 0 partial, 2 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cRailslideControl::checkAirMotion(tRailslideCmd const &)` | Matching | 99.98% | 208 |
 | `cRailslideControl::gainFocus(eControlState)` | Matching | 99.90% | 40 |
 | `cRailslideControl::checkForUberGrind(int)` | Matching | 97.62% | 168 |
 | `cRailslideControl::playGainFocusAnim(bool)` | Matching | 97.62% | 168 |

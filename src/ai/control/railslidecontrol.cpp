@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/control/railslidecontrol.h"
+#include "animation/animsequencer.h"
 #include "ai/riderhandler.h"
 #include "ai/rideranim.h"
 #include "sound/audiointerface.h"
@@ -77,5 +78,24 @@ void cRailslideControl::playGainFocusAnim(bool isFirst)
 }
 #endif
 
-INCLUDE_ASM("ai/control/railslidecontrol", func_00132770);
+INCLUDE_ASM("ai/control/railslidecontrol", checkAirMotion__17cRailslideControlRC13tRailslideCmd);
+#ifdef SKIP_ASM
+bool cRailslideControl::checkAirMotion(const tRailslideCmd& cmd)
+{
+    if (getMotionState() == MS_Air) {
+        if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_RailSpin &&
+            !RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(0)) {
+            return false;
+        }
+        undoRailslideModeOrientation();
+        if (cmd.getRailSpin() != 0.0f) {
+            setControlState(CS_Spin);
+        } else {
+            setControlState(CS_NaturalAir);
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 

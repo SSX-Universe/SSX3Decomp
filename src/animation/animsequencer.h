@@ -56,6 +56,7 @@ public:
     class tEventFlags {
     public:
         void clear(int event);
+        bool isSet(int event);
 
         /* 0x0 */ unsigned long IsSet; // 64-bit on the EE
         /* 0x8 */ unsigned long IsJustChanged; // 64-bit on the EE
@@ -65,6 +66,7 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
     ~cAnimSequence() { removeAllTriggers(); }
     void clearEvent(int event) { EventFlags.clear(event); }
+    bool isEventSet(int event) { return EventFlags.isSet(event); }
     void removeAllTriggers();
     void fadeWeight(float target, float time);
     void fadeOutAndExpire(float time);
