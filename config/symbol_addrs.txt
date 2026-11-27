@@ -601,6 +601,7 @@ setStatLevel__16cBEStatInterfaceii = 0x00148AA8; //type:func
 getBrakingAttrib__C16cBEStatInterfaceii = 0x00148D80; //type:func
 getEdgingAttrib__C16cBEStatInterfaceii = 0x00148E68; //type:func
 getCollisionAttrib__C16cBEStatInterfaceii = 0x00148F50; //type:func
+getSpinAttrib__C16cBEStatInterfaceii = 0x001495A8; //type:func
 getTrickAttrib__C16cBEStatInterfaceii = 0x00149690; //type:func
 __10cBELibrary = 0x00149860; //type:func
 _$_10cBELibrary = 0x001499A8; //type:func

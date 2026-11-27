@@ -2,6 +2,8 @@
 #include "eamath.h"
 #include "ai/control/spincontrol.h"
 #include "ai/rideranim.h"
+#include "be/be.h"
+#include "be/beintstat.h"
 
 INCLUDE_ASM("ai/control/spincontrol", gainFocus__12cSpinControl13eControlState);
 
@@ -60,6 +62,27 @@ bool cSpinControl::checkChangeFakieAir()
 #endif
 
 INCLUDE_ASM("ai/control/spincontrol", predictSpinSec__12cSpinControlRfT1);
+#ifdef SKIP_ASM
+// How long the rest of the current half spin takes (spinSec) and a whole half spin (halfSpinSec), shortened
+// by a trick boost and by the rider spin attribute.
+void cSpinControl::predictSpinSec(float& spinSec, float& halfSpinSec)
+{
+    float angle = EA::Math::fAbs(CurSpin - DesSpin);
+    if (angle > deg2rad(180.0f)) {
+        angle -= deg2rad(180.0f);
+    }
+    spinSec = angle / MaxSpinAngVel;
+    halfSpinSec = deg2rad(180.0f) / MaxSpinAngVel;
+    if (TrickBoostSec > 0.0f) {
+        halfSpinSec *= 0.50006247f;
+        spinSec *= 0.50006247f;
+    }
+    cBEStatInterface* stats = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
+    float scale = 1.0f / (stats->getSpinAttrib(AIIndex, mForcedAttribLevel) * 0.50025916f + 1.0f);
+    halfSpinSec *= scale;
+    spinSec *= scale;
+}
+#endif
 
 INCLUDE_ASM("ai/control/spincontrol", predictFlipSec__12cSpinControlRfT1);
 
