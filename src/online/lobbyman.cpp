@@ -1,4 +1,5 @@
 #include "common.h"
+#include "online/lobbyman.h"
 
 INCLUDE_ASM("online/lobbyman", func_00259400);
 
@@ -9,6 +10,12 @@ INCLUDE_ASM("online/lobbyman", func_002594D0);
 INCLUDE_ASM("online/lobbyman", func_00259628);
 
 INCLUDE_ASM("online/lobbyman", onincomingmsg__8LobbyManP12LobbyApiMsgT);
+#ifdef SKIP_ASM
+void LobbyMan::onincomingmsg(LobbyApiMsgT* msg)
+{
+    func_003E8FD0(LobbyApi, msg);
+}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onconnectionmsg__8LobbyManP12LobbyApiMsgT);
 
