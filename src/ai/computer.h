@@ -15,7 +15,8 @@ struct tWipeoutCmd {
 // members used by decompiled code are declared.
 class cComputerState {
 public:
-    /* 0x000 */ char Unknown000[0xC];
+    /* 0x000 */ char Unknown000[0x8];
+    /* 0x008 */ float mRiderDifficulty;
     /* 0x00C */ float mTrickDifficulty;
     /* 0x010 */ short mPathDifficulty;
     /* 0x012 */ char Unknown012[0x7A];
@@ -48,6 +49,7 @@ public:
     float calculateDifficultyScore(bool first, bool second, bool third);
     void initRiderDifficulty();
     void setupRecklessCrouch(tCruiseCmd& cmd);
+    void setupCrouch(tCruiseCmd& cmd);
     void updateRiderDifficulty();
     void resetCounters();
     bool checkForReset();

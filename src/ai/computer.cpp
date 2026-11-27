@@ -77,6 +77,20 @@ INCLUDE_ASM("ai/computer", checkForTargets__9cComputerRb);
 INCLUDE_ASM("ai/computer", setupPrewindState__9cComputerbN31);
 
 INCLUDE_ASM("ai/computer", setupCrouch__9cComputerR10tCruiseCmd);
+#ifdef SKIP_ASM
+// As setupRecklessCrouch, but without boost, and riders below difficulty 20 don't crouch.
+void cComputer::setupCrouch(tCruiseCmd& cmd)
+{
+    float crouch = 0.97f;
+    if (~Rider->Velocity < 833.33344f) {
+        crouch = 1.0f;
+    }
+    if (mRiderDifficulty < 20.0f) {
+        crouch = 0.0f;
+    }
+    cmd.setCruiseCrouch(crouch);
+}
+#endif
 
 INCLUDE_ASM("ai/computer", setupRecklessCrouch__9cComputerR10tCruiseCmd);
 #ifdef SKIP_ASM
