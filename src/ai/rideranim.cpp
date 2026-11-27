@@ -166,6 +166,12 @@ int cRiderAnim::onUpdateFWD(cAnimSequencer* sequencer, cAnimSequence* sequence, 
 #endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateHOLD_LAST__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+#ifdef SKIP_ASM
+int cRiderAnim::onUpdateHOLD_LAST(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+{
+    return sequencer->update(time * (1.0f / 60.0f), sequence);
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateCYCLE__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
