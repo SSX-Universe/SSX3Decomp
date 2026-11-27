@@ -14,4 +14,25 @@ void cPath::populateNode(char* data, tPathNode* node)
 #endif
 
 INCLUDE_ASM("path/basepath", populateEvent__5cPathPcP14tPathEventNode);
+#ifdef SKIP_ASM
+// Reads an event: its type's ID, argument, and the stretch of the path it covers.
+void cPath::populateEvent(char* data, tPathEventNode* node)
+{
+    int uid;
+    pathREAD_tInt32(&uid, data);
+    data += 4;
+    node->Type = PE_Null;
+    for (int i = 0; i < PE_Num; i++) {
+        if (kEventTypeToUID[i] == uid) {
+            node->Type = static_cast<tPathEventType>(i);
+            break;
+        }
+    }
+    pathREAD_tInt32(&node->Arg, data);
+    data += 4;
+    pathREAD_float(&node->ParamStart, data);
+    data += 4;
+    pathREAD_float(&node->ParamEnd, data);
+}
+#endif
 
