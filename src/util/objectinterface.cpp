@@ -1,5 +1,6 @@
 #include "common.h"
 #include "util/objectinterface.h"
+#include "ai/being.h"
 #include "ai/ai.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
@@ -53,6 +54,12 @@ INCLUDE_ASM("util/objectinterface", func_002D1AF0);
 INCLUDE_ASM("util/objectinterface", func_002D1B08);
 
 INCLUDE_ASM("util/objectinterface", getAIIndex__16cObjectInterfaceP6cBeing);
+#ifdef SKIP_ASM
+int cObjectInterface::getAIIndex(cBeing* being)
+{
+    return being->getAIIndex();
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", func_002D1B58);
 
