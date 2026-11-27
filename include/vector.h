@@ -160,6 +160,49 @@ struct __attribute__((aligned(16))) t4Matrix {
 
     static const t4Matrix Identity;
 
+    // VU0 copy of all four rows (t4Matrix::operator= in the PSP build).
+    t4Matrix& operator=(const t4Matrix& other)
+    {
+        asm volatile("lqc2 $vf1, 0x0(%1)\n"
+                     "lqc2 $vf2, 0x10(%1)\n"
+                     "lqc2 $vf3, 0x20(%1)\n"
+                     "lqc2 $vf4, 0x30(%1)\n"
+                     "sqc2 $vf1, 0x0(%0)\n"
+                     "sqc2 $vf2, 0x10(%0)\n"
+                     "sqc2 $vf3, 0x20(%0)\n"
+                     "sqc2 $vf4, 0x30(%0)"
+                     :
+                     : "r"(this), "r"(&other)
+                     : "memory");
+        return *this;
+    }
+
+    // VU0 scale of every row (t4mat::operator*= in the PSP build).
+    void operator*=(float scale)
+    {
+        int temp;
+        asm volatile("mfc1 %0, %2\n"
+                     "lqc2 $vf4, 0x0(%1)\n"
+                     "qmtc2.ni %0, $vf3\n"
+                     "lqc2 $vf5, 0x10(%1)\n"
+                     "lqc2 $vf6, 0x20(%1)\n"
+                     "lqc2 $vf7, 0x30(%1)\n"
+                     "vmulx.xyzw $vf8, $vf4, $vf3x\n"
+                     "vmulx.xyzw $vf9, $vf5, $vf3x\n"
+                     "vmulx.xyzw $vf10, $vf6, $vf3x\n"
+                     "vmulx.xyzw $vf11, $vf7, $vf3x\n"
+                     "sqc2 $vf8, 0x0(%1)\n"
+                     "sqc2 $vf9, 0x10(%1)\n"
+                     "sqc2 $vf10, 0x20(%1)\n"
+                     "sqc2 $vf11, 0x30(%1)"
+                     : "=&r"(temp)
+                     : "r"(this), "f"(scale)
+                     : "memory");
+    }
+
+    // Sets the translation row (t4mat::setOffset in the PSP build).
+    void setOffset(const t4Vector& offset) { *reinterpret_cast<t4Vector*>(Unknown00[3]) = offset; }
+
     // VU0 copy of the identity matrix (t4mat::setIdentity in the PSP build).
     void setIdentity()
     {
