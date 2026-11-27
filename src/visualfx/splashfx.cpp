@@ -1,5 +1,7 @@
 #include "common.h"
 #include "visualfx/splashfx.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
 
 INCLUDE_ASM("visualfx/splashfx", __5tDrop);
 #ifdef SKIP_ASM
@@ -90,6 +92,19 @@ INCLUDE_ASM("visualfx/splashfx", render__14cSplashManager);
 INCLUDE_ASM("visualfx/splashfx", func_002F4118);
 
 INCLUDE_ASM("visualfx/splashfx", CameraSnapped__14cSplashManagerP7cCamera);
+#ifdef SKIP_ASM
+// Clears the splashes of every view that shows the camera that snapped.
+void cSplashManager::CameraSnapped(cCamera* camera)
+{
+    for (unsigned int i = 0; i < SSXApp->getGame()->getNumGameView(); i++) {
+        if (camera == SSXApp->getGame()->getGameView(i)) {
+            if (SSXApp->getGame()->getSplashManager(i)) {
+                SSXApp->getGame()->getSplashManager(i)->reset();
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/splashfx", func_002F4260);
 
