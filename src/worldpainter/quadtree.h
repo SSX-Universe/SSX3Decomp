@@ -48,6 +48,8 @@ class cQuadTree {
 public:
     // Points the node pointers at the data after the header.
     void resolve();
+    // Takes a node off the free list, adding 1024 nodes when it is empty, and returns its index.
+    unsigned short func_002C17D0();
     const tQuadTreeLeafNode* getLeaf(float x, float y) const;
     int convertX(float x) const { return static_cast<int>((x - m_offsetX) * m_scale); }
     int convertY(float y) const { return static_cast<int>((y - m_offsetY) * m_scale); }

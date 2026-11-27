@@ -378,3 +378,11 @@ check_func reports 98.06%, but the code is byte-identical to retail. The one dif
 the second offset into a0 (we get the reverse). Tried: the offset sum in either order, array indexing, an int-typed
 address, a chunk header struct, locals for the table pointer, offset or header, unsigned offsets, a while loop, a signed
 loop counter and `+=` on the member.
+
+## cQuadTree::func_002C17D0 (worldpainter/quadtree, 92.97%)
+
+`func_002C17D0__9cQuadTree` takes a node off the quad tree's free list. Everything matches except the end of the
+growth block: retail forms `nodes + m_numNodes` and the last node's address separately (280 bytes; ours is 272),
+loads `m_nodes` before storing the terminator, and stores terminator, `m_freeNodes`, `m_numNodes` in that
+order. Tried: every order of the three statements, a local for the old node array, a local for the new block,
+`delete[]` through `char*`, and writing the terminator after the count update.
