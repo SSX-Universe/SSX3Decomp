@@ -62,7 +62,9 @@ public:
     /* 0x08 */ char Unknown08[0x8];
     /* 0x10 */ bool SaveFrame;
     /* 0x14 */ cReplayFrame SaveFramePtr; // the replay state to go back to after a playback
-    /* 0x4C */ char Unknown4C[0xC];
+    /* 0x4C */ char* SaveFrameData;  // PSP 0x74
+    /* 0x50 */ int NumPlaybackFiles; // PSP 0x78
+    /* 0x54 */ int MaxPlaybackFiles; // PSP 0x7C
     /* 0x58 */ tPlaybackFile* PlaybackFiles; // PSP 0x80
     /* 0x5C */ cGame* Game;
     /* 0x60 */ cAI* AI; // PSP 0x88
