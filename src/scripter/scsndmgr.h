@@ -13,6 +13,8 @@ struct tScriptSoundBankInfo {
 // The sound banks scripts have loaded. Size 0x10.
 class cScriptSoundBankManager {
 public:
+    // Room for maxBanks banks, numbered from firstBankNum.
+    cScriptSoundBankManager(int memFlags, int maxBanks, int firstBankNum);
     virtual ~cScriptSoundBankManager();
     virtual void UnlinkBank(tScriptSoundBankInfo* bankInfo);
     int LinkBank(int userID, char* pData, int size);

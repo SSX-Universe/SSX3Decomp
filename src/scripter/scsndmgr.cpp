@@ -1,10 +1,25 @@
 #include "common.h"
 #include "scripter/scsndmgr.h"
+#include "bx/memman.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 #include "sound/bankmanager.h"
 
 INCLUDE_ASM("scripter/scsndmgr", __23cScriptSoundBankManageriii);
+#ifdef SKIP_ASM
+cScriptSoundBankManager::cScriptSoundBankManager(int memFlags, int maxBanks, int firstBankNum)
+{
+    mMemFlags = memFlags;
+    mMaxBanks = maxBanks;
+    mpBankInfo = new ("tScriptSoundBankInfo", memFlags, 0) tScriptSoundBankInfo[maxBanks];
+    int bankNum = firstBankNum;
+    for (int i = 0; i < mMaxBanks; i++) {
+        mpBankInfo[i].userID = -1;
+        mpBankInfo[i].bankNum = bankNum++;
+        mpBankInfo[i].pData = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scsndmgr", func_00283518);
 
