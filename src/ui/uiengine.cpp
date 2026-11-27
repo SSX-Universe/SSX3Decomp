@@ -2,6 +2,8 @@
 #include "bx/memman.h"
 #include "render/font.h"
 #include "ui/uiengine.h"
+#include "ui/uiinput.h"
+#include "ui/uisound.h"
 #include "ui/uitext.h"
 #include "filesys.h"
 #include <stdio.h>
@@ -34,6 +36,16 @@ cUIEngine::cUIEngine()
 #endif
 
 INCLUDE_ASM("ui/uiengine", _$_9cUIEngine);
+#ifdef SKIP_ASM
+// The font and locale interfaces are not deleted here.
+cUIEngine::~cUIEngine()
+{
+    delete mpCustomInterface;
+    delete[] mpData;
+    delete mpInput;
+    delete mpSound;
+}
+#endif
 
 INCLUDE_ASM("ui/uiengine", loadFile__9cUIEnginePCc);
 #ifdef SKIP_ASM
@@ -57,7 +69,7 @@ INCLUDE_ASM("ui/uiengine", func_00398018);
 
 INCLUDE_ASM("ui/uiengine", update__9cUIEngine);
 
-INCLUDE_ASM("ui/uiengine", func_00398078);
+INCLUDE_ASM("ui/uiengine", _$_14cUITextureBank);
 
 INCLUDE_ASM("ui/uiengine", setData__14cUITextureBankPCcPc);
 
