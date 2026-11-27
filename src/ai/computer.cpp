@@ -1,4 +1,5 @@
 #include "common.h"
+#include "realmem.h"
 #include "replay/replaycache.h"
 #include "ai/ridermetrix.h"
 #include "ai/computer.h"
@@ -15,6 +16,41 @@
 INCLUDE_ASM("ai/computer", __9cComputerb);
 
 INCLUDE_ASM("ai/computer", Init__9cComputer);
+#ifdef SKIP_ASM
+void cComputer::Init()
+{
+    mGrabID = -1;
+    mIsSpinTrick = false;
+    mIsGonnaMessUp = false;
+    mIsNaturalAir = false;
+    mToRail = false;
+    mIsUber = false;
+    mIsTweak = false;
+    mToPipe = false;
+    mHoldToLandTime = 0.0f;
+    mSpinAxis = 0.0f;
+    mFlipAxis = 0.0f;
+    mGrabStartTime = 0.0f;
+    mGrabEndTime = 0.0f;
+    mDesiredSpeed = 0.0f;
+    mWanderTime = 0;
+    mBadHeadingTime = 0;
+    mCruiseLogicID = 0;
+    mBlockTimer = 0.0f;
+    mShouldIBlock = false;
+    mStartJumpPos = t4Vector::Origin;
+    mEndJumpPos = t4Vector::Origin;
+    mBoardPressTimer = 0;
+    initRiderDifficulty();
+    mAccuracy = 1.0f;
+    mTargetID = -1;
+    setCruiseLogic(1);
+    MEM_fill(GrabHistoryCounter, 0, sizeof(GrabHistoryCounter));
+    MEM_fill(UberHistoryCounter, 0, sizeof(UberHistoryCounter));
+    MEM_fill(TweakHistoryCounter, 0, sizeof(TweakHistoryCounter));
+    resetCounters();
+}
+#endif
 
 INCLUDE_ASM("ai/computer", func_00108F88);
 
