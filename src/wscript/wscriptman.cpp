@@ -4,6 +4,7 @@
 #include "replay/frameptr.h"
 #include "bx/hashname.h"
 #include "wscript/wscriptman.h"
+#include "wscript/wscriptprocess.h"
 #include "wscript/wscriptmission.h"
 #include "world/world.h"
 #include "world/wscriptcache.h"
@@ -122,6 +123,18 @@ INCLUDE_ASM("wscript/wscriptman", processLocalMissionCmd__11cWScriptMan);
 INCLUDE_ASM("wscript/wscriptman", update__11cWScriptMan);
 
 INCLUDE_ASM("wscript/wscriptman", addProcess__11cWScriptManUiPC19tWScriptProcessDatab);
+#ifdef SKIP_ASM
+cWScriptProcess* cWScriptMan::addProcess(unsigned int sectionId, const tWScriptProcessData* data, bool start)
+{
+    cWScriptProcess* process = new ("WScriptProcess", 0x20000000, 0) cWScriptProcess(this, sectionId, data);
+    if (start) {
+        AddList.addProcess(process);
+    } else {
+        IdleList.addProcess(process);
+    }
+    return process;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", cWScriptMan_addProcess1);
 
