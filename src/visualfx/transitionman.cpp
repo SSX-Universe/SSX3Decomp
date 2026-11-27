@@ -4,6 +4,8 @@
 #include "render/graphicsman.h"
 #include "scripter/ssxscriptengine.h"
 
+extern void* D_004A3B1C;
+
 INCLUDE_ASM("visualfx/transitionman", __14cTransitionManii);
 #ifdef SKIP_ASM
 cTransitionMan::cTransitionMan(const int id, int viewIndex)
@@ -192,6 +194,19 @@ INCLUDE_RODATA("visualfx/transitionman", D_00488100);
 INCLUDE_RODATA("visualfx/transitionman", D_00488158);
 
 INCLUDE_ASM("visualfx/transitionman", __nw__14cTransitionObjUi);
+#ifdef SKIP_ASM
+// Hands out the first free buffer. With none free, retail returns an unnamed small-data word.
+void* cTransitionObj::operator new(unsigned int size)
+{
+    for (int i = 0; i < 4; i++) {
+        if (!mbBufferUsed[i]) {
+            mbBufferUsed[i] = true;
+            return mBuffer[i];
+        }
+    }
+    return D_004A3B1C;
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", func_002E4D30);
 

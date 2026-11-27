@@ -19,7 +19,10 @@ public:
     cTransitionObj();
     virtual ~cTransitionObj();
     static void InitializeBuffers();
+    // Transitions are built in a fixed set of buffers.
+    void* operator new(unsigned int size);
 
+    static char mBuffer[4][100];
     static bool mbBufferUsed[4];
 };
 
