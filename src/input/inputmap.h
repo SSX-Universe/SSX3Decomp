@@ -13,6 +13,7 @@ public:
     void init(int maxMaps);
     void loadMapFile(const char* file, int length);
     void purgeMapFile();
+    void compileMap(int map, const char* code);
     float getValue(cInputPad* pad, int state);
 
     /* 0x00 */ int MaxMaps;
