@@ -2,6 +2,7 @@
 #include "filesys.h"
 #include "fe/feasyncfile.h"
 #include <string.h>
+#include <stdio.h>
 INCLUDE_ASM("fe/feasyncfile", __15cFEAsyncManager);
 #ifdef SKIP_ASM
 // Opens the map graphics big file when it exists.
@@ -43,6 +44,15 @@ void cFEAsyncManager::Init()
 INCLUDE_ASM("fe/feasyncfile", func_001A3698);
 
 INCLUDE_ASM("fe/feasyncfile", Load3PeakPic__15cFEAsyncManagerib);
+#ifdef SKIP_ASM
+// Asks for the picture of the three peaks.
+void cFEAsyncManager::Load3PeakPic(int fileNum, bool isAsync)
+{
+    sprintf(fileList[fileNum].fileName, "%s%s", D_004A19F0, ".ssh");
+    fileList[fileNum].useAsync = isAsync;
+    SetFileStatus(fileNum, 1);
+}
+#endif
 
 INCLUDE_ASM("fe/feasyncfile", Load1PeakPic__15cFEAsyncManageriib);
 

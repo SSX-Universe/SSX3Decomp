@@ -76,3 +76,5 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - `func_00320950`, `func_00320958` (_Unknown): empty functions; DevvyDont calls them `cExecutionMan::prepause`/`postpause`. Not in the PSP build.
 - `func_0028F140` (sound/ssxmusic): a `cSSXAudio` method that takes a state number (0-9), stores it at 0x6290 and does nothing if it is unchanged; the title screen calls it with 0. Probably sets the music state. `cFEStateRewardsRoom::onCreateScreen` calls it with 6.
 - `D_004428D8` (int[6]: 1, 5, 6, 2, 3, 4): the order `cGame::renderBuckets` draws the object buckets in. Real name unknown.
+- `func_0028F140` (sound/ssxmusic): a `cSSXAudio` method that takes a state number (0-9), stores it at 0x6290 and does nothing if it is unchanged; the title screen calls it with 0. Probably sets the music state.
+- `D_004A19F0` (fe/feasyncfile): a `const char*` in small data, pointing at the string "|map_mtn" (0x461408); `cFEAsyncManager::Load3PeakPic` adds ".ssh" to it to make the picture file name.
