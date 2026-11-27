@@ -4,7 +4,26 @@
 #include "common.h"
 #include "vector.h"
 
-class tInstanceAudio;
+// One audio volume record. The records vary in size by Type (0: 0x1C bytes, 1 and 2: 0x30, 3: 0x18).
+// No PSP name; only the leading words are known.
+struct tUnknownAudioVolume {
+    /* 0x0 */ int Type;
+    /* 0x4 */ int Unknown04; // the trigger number GetAudioVolumeTriggers returns
+};
+
+// The data tInstanceAudio points to: a header, NumUnknown00 words, then NumVolumes volume records. No PSP name.
+struct tUnknownAudioVolumeData {
+    /* 0x0 */ int NumUnknown00;
+    /* 0x4 */ int NumVolumes;
+    /* 0x8 */ char Unknown08[1]; // the words, then the volume records
+};
+
+// An instance record's audio (size 0x18 in the PSP build, whose member names are lost).
+struct tInstanceAudio {
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ tUnknownAudioVolumeData* Unknown10;
+    /* 0x14 */ char Unknown14[0x4];
+};
 
 // The audio instances overlapping a viewport. Size 0x120 (names from the PSP build).
 class cAudioOverlapList {
@@ -28,7 +47,7 @@ struct tInstanceRecord;
 class cWorldSound {
 public:
     cWorldSound(bool dynamicMode);
-    void GetAudioVolumeTriggers(tInstanceRecord* instance, int& a, int& b, int& c, int& d);
+    void GetAudioVolumeTriggers(tInstanceRecord* instance, int& trigger0, int& trigger1, int& trigger2, int& trigger3);
 
     /* 0x000 */ cAudioOverlapList m_OverlapLists[2];
 };
