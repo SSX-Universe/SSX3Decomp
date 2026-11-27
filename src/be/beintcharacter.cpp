@@ -43,7 +43,7 @@ const char* cBECharacterInterface::getShortName(int rider)
 }
 #endif
 
-INCLUDE_ASM("be/beintcharacter", func_0014EEC8);
+INCLUDE_ASM("be/beintcharacter", func_0014EEC8__21cBECharacterInterfaceii);
 
 INCLUDE_ASM("be/beintcharacter", func_0014EF00);
 

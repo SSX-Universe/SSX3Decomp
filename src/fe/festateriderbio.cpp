@@ -1,4 +1,11 @@
 #include "common.h"
+#include "fe/festateriderbio.h"
+#include "be/be.h"
+#include "be/beintcharacter.h"
+#include "bx/hashname.h"
+#include "ui/uiscreen.h"
+#include "ui/uitextscroll.h"
+#include <stdio.h>
 
 INCLUDE_ASM("fe/festateriderbio", cFEStateRiderBio_onCreateScreen);
 
@@ -12,7 +19,22 @@ INCLUDE_ASM("fe/festateriderbio", cFEStateRiderBio_fillFavesInfo);
 
 INCLUDE_ASM("fe/festateriderbio", cFEStateRiderBio_fillQnAInfo);
 
-INCLUDE_ASM("fe/festateriderbio", cFEStateRiderBio_fillBioInfo);
+INCLUDE_ASM("fe/festateriderbio", func_00191228__16cFEStateRiderBio);
+#ifdef SKIP_ASM
+void cFEStateRiderBio::func_00191228()
+{
+    cUITextScroll* bio = static_cast<cUITextScroll*>(
+        mpScreen->getObjectByHashName(GetHashValue32("BIOAutoScrollText")));
+    if (bio) {
+        cBECharacterInterface* character =
+            static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character));
+        char stringName[64];
+        sprintf(stringName, "kT_FULLBIO1%s", character->func_0014EEC8(mCharID, 0));
+        bio->clearBuffer();
+        bio->addUnicodeStringByID(GetHashValue32(stringName));
+    }
+}
+#endif
 
 INCLUDE_RODATA("fe/festateriderbio", D_0045E398);
 
