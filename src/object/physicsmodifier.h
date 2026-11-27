@@ -8,6 +8,10 @@ class cPhysicsModifier {
 public:
     cPhysicsModifier();
     virtual ~cPhysicsModifier();
+    // Slots 2-4, in the PSP declaration order.
+    virtual void update();
+    virtual void signal(int signal, float value);
+    virtual bool isActive() const;
 
     /* 0x0 */ bool Active;
     // vtable pointer at 0x4
