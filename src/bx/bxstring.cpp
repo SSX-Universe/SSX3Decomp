@@ -276,6 +276,20 @@ INCLUDE_ASM("bx/bxstring", func_00318F58);
 INCLUDE_ASM("bx/bxstring", func_00318F90);
 
 INCLUDE_ASM("bx/bxstring", right__C9cBXStringi);
+#ifdef SKIP_ASM
+// Returns the last count characters.
+cBXString cBXString::right(int count) const
+{
+    if (count < 0) {
+        count = 0;
+    } else if (count > length()) {
+        count = length();
+    }
+    cBXString result;
+    allocCopy(result, count, length() - count, 0);
+    return result;
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", left__C9cBXStringi);
 #ifdef SKIP_ASM
