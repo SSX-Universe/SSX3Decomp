@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ui/uimenu.h"
+#include "ui/uiscreen.h"
 
 INCLUDE_ASM("ui/uimenu", setFocus__7cUIMenub);
 
@@ -46,6 +47,24 @@ INCLUDE_ASM("ui/uimenu", onInputChangeItem__7cUIMenuUc);
 INCLUDE_ASM("ui/uimenu", onInput__7cUIMenuPC8cUIInput);
 
 INCLUDE_ASM("ui/uimenu", render2D__7cUIMenuff);
+#ifdef SKIP_ASM
+void cUIMenu::render2D(float x, float y)
+{
+    if (mpScrollBar) {
+        mpScrollBar->setValues(mScrollItemOffset, mScrollItemNumVisible, mScrollItemNum);
+    }
+    cListNode* node = mList.first();
+    if (node) {
+        do {
+            cUIThing* thing = static_cast<cUIThing*>(node);
+            if (thing->isVisible()) {
+                thing->render2D(mPosition.x + x, mPosition.y + y);
+            }
+            node = node->next();
+        } while (!node->isSentinel());
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uimenu", setScrollableMenu__7cUIMenuUc);
 #ifdef SKIP_ASM

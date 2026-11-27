@@ -118,6 +118,7 @@ public:
 class cUIScrollBar : public cUIThing {
 public:
     virtual void setUIData(tUIBaseObject* data);
+    void setValues(int offset, int numVisible, int num);
 };
 
 #endif /* UI_UISCREEN_H */
