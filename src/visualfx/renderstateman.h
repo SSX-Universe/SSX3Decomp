@@ -99,7 +99,7 @@ public:
 
 // The world painter's answer for one position. Size 0x8.
 struct tWorldPainterQuery {
-    virtual ~tWorldPainterQuery();
+    virtual ~tWorldPainterQuery() {}
 
     void writeToReplayFrame(cReplayFramePtr* frame) const { m_data->writeToReplayFrame(frame); }
     void readFromReplayFrame(cReplayFramePtr* frame) { m_data->readFromReplayFrame(frame); }

@@ -207,7 +207,7 @@ INCLUDE_ASM("worldpainter/worldpainterquery", reset__18cWorldPainterQuery);
 void cWorldPainterQuery::reset()
 {
     for (cWorldPainterQuery* query = m_queryListStart; query; query = query->m_next) {
-        *query->Result = -99999.0f;
+        query->m_data->m_wpTravelDistance = -99999.0f;
     }
 }
 #endif
@@ -251,6 +251,24 @@ INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483DA0);
 INCLUDE_ASM("worldpainter/worldpainterquery", __18cWorldPainterQueryG23tWorldPainterRegionType);
 
 INCLUDE_ASM("worldpainter/worldpainterquery", _$_18cWorldPainterQuery);
+#ifdef SKIP_ASM
+// Frees the result and takes the query out of the list.
+cWorldPainterQuery::~cWorldPainterQuery()
+{
+    delete m_data;
+    cWorldPainterQuery* query = m_queryListStart;
+    if (query == this) {
+        m_queryListStart = m_next;
+    } else {
+        while (query->m_next != this) {
+            query = query->m_next;
+        }
+        if (query) {
+            query->m_next = m_next;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", queryPosition__18cWorldPainterQueryfff);
 
