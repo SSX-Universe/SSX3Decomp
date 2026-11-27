@@ -148,7 +148,7 @@ public:
     /* 0x2C */ t3Vector mAngle;
     /* 0x38 */ unsigned int mHashName;
     /* 0x3C */ unsigned short* mpEvents;
-    /* 0x40 */ char Unknown40[0x4]; // mpParent
+    /* 0x40 */ cUIThing* mpParent;
     /* 0x44 */ t3Vector mPosition;
     /* 0x50 */ t3Vector mScale;
     /* 0x5C */ cUIScreen* mpScreen;
