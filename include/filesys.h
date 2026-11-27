@@ -44,6 +44,9 @@ int FILESYS_existssync(const char* name, int arg);
 // Closes a big file's handle (the game passes 100 as the second argument). Returns 0 on success.
 int FILESYS_delbigsync(int handle, int arg);
 
+// The size of a BIG archive header, or 0 when data is not one.
+int BIG_sizeofheader(const void* data);
+
 #ifdef __cplusplus
 }
 #endif

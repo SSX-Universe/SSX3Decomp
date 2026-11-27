@@ -18,6 +18,14 @@ class cDataManager {
 public:
     cDataManager(int memFlags, int maxDataInstances);
     virtual ~cDataManager();
+    // PSP names; the two out-values are the instance's user data.
+    virtual void OnAttachData(const char* name, void* data, int size, void*& userData1, void*& userData2);
+    virtual void OnDetachData(void* data, int size, void* userData1, void* userData2);
+    virtual void OnAttachDataBigFile(const char* name, void* data, int size, void*& userData1, void*& userData2);
+    virtual void OnDetachDataBigFile(void* data, int size, void* userData1, void* userData2);
+    void* AttachData(const char* name, void* data, int size);
+    tDataInstanceInfo* AttachDataFromBigfile(void* data, tDataInstanceInfo* instance);
+    tDataInstanceInfo* GetEmptyInstance();
     void* DetachData(void* data);
     void AddToEmptyInstanceList(tDataInstanceInfo* instance);
 
@@ -26,5 +34,8 @@ public:
     /* 0x8 */ tDataInstanceInfo* mpEmptyDataInstanceList;
     /* 0xC */ // vtable pointer
 };
+
+// Cleared while AttachData asks BIG_sizeofheader about the data (name unknown).
+extern int D_00450DD4[]; // in .data, not small data
 
 #endif /* SCRIPTER_DATAMANAGER_H */

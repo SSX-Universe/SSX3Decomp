@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "scripter/datamanager.h"
+#include "filesys.h"
 
 INCLUDE_ASM("scripter/datamanager", __12cDataManagerii);
 #ifdef SKIP_ASM
@@ -18,4 +19,25 @@ cDataManager::cDataManager(int memFlags, int maxDataInstances)
 INCLUDE_ASM("scripter/datamanager", func_002758C0);
 
 INCLUDE_ASM("scripter/datamanager", AttachData__12cDataManagerPCcPvi);
+#ifdef SKIP_ASM
+// A BIG file is attached whole and then its members are attached too.
+void* cDataManager::AttachData(const char* name, void* data, int size)
+{
+    tDataInstanceInfo* instance = GetEmptyInstance();
+    int saved = D_00450DD4[0];
+    instance->pData = data;
+    instance->dataSize = size;
+    instance->isRoot = true;
+    D_00450DD4[0] = 0;
+    int headerSize = BIG_sizeofheader(data);
+    D_00450DD4[0] = saved;
+    if (headerSize) {
+        OnAttachDataBigFile(name, data, size, instance->pUserData1, instance->pUserData2);
+        AttachDataFromBigfile(data, instance);
+    } else {
+        OnAttachData(name, data, size, instance->pUserData1, instance->pUserData2);
+    }
+    return instance;
+}
+#endif
 
