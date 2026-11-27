@@ -27,7 +27,7 @@ int cFEStateProfileLoad::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigne
     cMCOverlayManager* manager = SSXApp->getMCManager();
     switch (event) {
     case 6:
-        if (!manager->mpMemCard->IsActionable(manager->mSelectedDevice)) {
+        if (!manager->mpMemCard->unknownSlot54(manager->mSelectedDevice)) {
             return 0x100;
         }
         break;

@@ -5,8 +5,8 @@
 
 // How a time of day is printed (PSP enum name; the value names are descriptive).
 enum eConsoleTimeFormat {
-    kConsoleTime24Hour = 0,
-    kConsoleTime12Hour = 1,
+    kCTime_24HR = 0,
+    kCTime_12HR = 1,
 };
 
 // Console settings (language, time format...). Only what decompiled code uses is declared.
@@ -14,7 +14,7 @@ class cConsoleConfig {
 public:
     static cConsoleConfig* construct();
     // Prints a time of day into dest, at most size characters.
-    void setTimeString(unsigned short* dest, int size, int hour, int minute, int second,
+    void func_002C6F78(unsigned short* dest, int size, int hour, int minute, int second,
                        eConsoleTimeFormat format);
 
     /* 0x00 */ char Unknown00[0x38];

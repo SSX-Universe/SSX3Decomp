@@ -11,7 +11,7 @@ class cRealFE {
 public:
     static void playAttractMovie() { D_004A19CC |= 4; }
     // Loads the front end's character animations into the animation database and the game's map.
-    static void loadCharAnimations();
+    static void func_001A2B00();
     static void setStartState(int state) { mStartState = state; }
 
     static int mStartState;

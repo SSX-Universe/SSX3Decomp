@@ -10,7 +10,7 @@ class cFlexRailNode;
 
 // What a space node stands for. Only the values used by decompiled code are listed.
 enum eSpaceNodeType {
-    kSpaceNodeType3 = 3, // flex rails
+    kSNT_FlexRail = 3, // PSP name
 };
 
 // An octree node tagged with what it stands for (PSP layout). Size 0xC.
@@ -25,7 +25,7 @@ public:
     cFlexRailSpaceNode(cFlexRailNode* node)
     {
         FlexNode = node;
-        type = kSpaceNodeType3;
+        type = kSNT_FlexRail;
     }
 
     /* 0xC */ cFlexRailNode* FlexNode;

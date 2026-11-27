@@ -138,3 +138,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_00172FE0(char**, cCTVolumeEllipse&)` (0x00172FE0, was the placeholder get_cCTVolumeEllipse): reads an
   ellipse trigger volume (position, scale, heading, pitch, roll) and returns the bytes read.
 - `0x001FD190` `func_001FD190(int)` (fe/ovstatenewrecord): the localized name of peak event 6-11 (the kT_EventPk1Race... strings). It was wrongly labelled bxLogPrint.
+- `0x002C6F78` `cConsoleConfig::func_002C6F78(unsigned short* dest, int size, int hour, int minute, int second, eConsoleTimeFormat)`: PS2-only; writes a time of day as a wide string in 24- or 12-hour form. Was named setTimeString from an old placeholder, with no PSP name.
+- `0x001A2B00` `cRealFE::func_001A2B00()`: PS2-only; loads the front end's character animations into the animation database and the game's map. Was named loadCharAnimations from an old placeholder, with no PSP name.
+- cMemCard vtable slot 54 (`unknownSlot54(int device)`): cFEStateProfileLoad passes it a device. Was named IsActionable, which the PSP build doesn't have.

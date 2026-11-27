@@ -3,17 +3,17 @@
 #include "bx/memman.h"
 #include "util/bxustr.h"
 
-INCLUDE_ASM("util/consoleconfig", setTimeString__14cConsoleConfigPUsiiii18eConsoleTimeFormat);
+INCLUDE_ASM("util/consoleconfig", func_002C6F78__14cConsoleConfigPUsiiii18eConsoleTimeFormat);
 #ifdef SKIP_ASM
-void cConsoleConfig::setTimeString(unsigned short* dest, int size, int hour, int minute, int second,
+void cConsoleConfig::func_002C6F78(unsigned short* dest, int size, int hour, int minute, int second,
                                    eConsoleTimeFormat format)
 {
     unsigned short buffer[32];
     switch (format) {
-    case kConsoleTime24Hour:
+    case kCTime_24HR:
         sprintf(buffer, "%02d:%02d:%02d", hour, minute, second);
         break;
-    case kConsoleTime12Hour:
+    case kCTime_12HR:
         if (hour < 12) {
             sprintf(buffer, "%02d:%02d:%02d AM", hour, minute, second);
         } else {

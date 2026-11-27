@@ -6429,7 +6429,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cRealFE::loadCharAnimations` | Matching | 97.42% | 192 |
+| `cRealFE::func_001A2B00` | Matching | 97.42% | 192 |
 
 ### `fe/ferider`
 
@@ -9106,7 +9106,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cConsoleConfig::setTimeString(unsigned short *, int, int, int, int, eConsoleTimeFormat)` | Matching | 100.00% | 192 |
+| `cConsoleConfig::func_002C6F78(unsigned short *, int, int, int, int, eConsoleTimeFormat)` | Matching | 100.00% | 192 |
 | `cConsoleConfig::construct` | Matching | 92.14% | 56 |
 
 ### `util/huffread`
