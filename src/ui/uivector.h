@@ -43,6 +43,7 @@ public:
     ~cUIVector();
     void update(unsigned short ev);
     virtual void getSize(t3Vector& size);
+    virtual void setSize(const t3Vector& size);
 
     /* 0x74 */ tAttrVector mAttrVector;
     /* 0x78 */ unsigned char* mpTriangles;

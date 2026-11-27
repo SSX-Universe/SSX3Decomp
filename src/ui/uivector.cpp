@@ -88,4 +88,20 @@ void cUIVector::getSize(t3Vector& size)
 #endif
 
 INCLUDE_ASM("ui/uivector", setSize__9cUIVectorRC8t3Vector);
+#ifdef SKIP_ASM
+// A four-vertex shape is rebuilt as a rectangle of the new size, keeping vertex 0.
+void cUIVector::setSize(const t3Vector& size)
+{
+    if (mAttrVector.mNumVertices == 4) {
+        for (signed char i = 1; i < 4; i++) {
+            mpVertexPosition[i] = mpVertexPosition[0];
+        }
+        mpVertexPosition[1].x += size.x;
+        mpVertexPosition[3].y += size.y;
+        mpVertexPosition[2].x += size.x;
+        mpVertexPosition[2].y += size.y;
+    }
+    mSize = size;
+}
+#endif
 
