@@ -15,6 +15,7 @@ enum tGameAnimDataID {
     kGAD_R_BRAKE_HS2_CYC = 36,
     kGAD_A_CYC_1 = 137,
     kGAD_A_CYC_2 = 138,
+    kGAD_Invalid = 519, // 804 in the PSP build
 };
 class cRider;
 
@@ -92,6 +93,10 @@ public:
     /* 0x54 */ cAnimModel* AnimModel;
     /* 0x58 */ // vtable pointer (0x0048D7D8)
     virtual ~cRiderAnimBase();
+    virtual void unknownSlot2();
+    virtual void unknownSlot3();
+    virtual tGameAnimDataID mapAIDToGAD(tAIAnimID anim) const;
+    float getAIAnimDuration(tAIAnimID anim) const;
 
     // The one map from AI animations to events (small data).
     static cAIAnimEventMap* AIAnimEventMap;
