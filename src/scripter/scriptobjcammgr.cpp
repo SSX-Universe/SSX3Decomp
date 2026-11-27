@@ -9,6 +9,21 @@
 #include "ai/ai.h"
 
 INCLUDE_ASM("scripter/scriptobjcammgr", __23cScriptObjCameraManager);
+#ifdef SKIP_ASM
+cScriptObjCameraManager::cScriptObjCameraManager()
+    : cScriptObject(0)
+{
+    for (int i = 0; i < 2; i++) {
+        mpCameraObjects[i] = 0;
+    }
+    for (int j = 0; j < 9; j++) {
+        mEntityCameras[j].SetCameraManager(this);
+    }
+    mpTransitionObject = 0;
+    mViewIndex = -1;
+    ResetScriptManagementVars();
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", Update__23cScriptObjCameraManager);
 #ifdef SKIP_ASM

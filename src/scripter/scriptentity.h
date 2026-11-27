@@ -172,6 +172,7 @@ public:
     cScriptEntityCamera();
     void OnInSeqLock(cScriptPlayerEntity* pEntity, int type);
     void OnInSeqRelease(cScriptPlayerEntity* pEntity, int type);
+    void SetCameraManager(cScriptObjCameraManager* manager) { mpCamManager = manager; }
 
     /* 0x0C */ int mSubType;
     /* 0x10 */ cScriptObjCameraManager* mpCamManager;
