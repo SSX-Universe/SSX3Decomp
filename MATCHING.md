@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,767 | 18.32% |
+| Matching | 2,768 | 18.32% |
 | Partial | 51 | 0.34% |
-| Not started | 12,289 | 81.35% |
+| Not started | 12,288 | 81.34% |
 | **Total** | **15,107** | |
 
-Code matched: 231,016 of 3,321,832 bytes (6.95%).
+Code matched: 231,216 of 3,321,832 bytes (6.96%).
 
 ## Per-file summary
 
@@ -158,6 +158,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/hashname` | 4 | 0 | 2 | 6 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `camera/cameraalgorithms` | 4 | 0 | 2 | 6 |
+| `fe/ovstatelodge` | 4 | 0 | 1 | 5 |
 | `fe/ovstatemission` | 4 | 0 | 2 | 6 |
 | `fe/ovstaterewardslist` | 4 | 0 | 4 | 8 |
 | `input/inputmap` | 4 | 0 | 3 | 7 |
@@ -174,7 +175,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animdatabase` | 3 | 0 | 7 | 10 |
 | `be/beintbagt` | 3 | 0 | 19 | 22 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
-| `fe/ovstatelodge` | 3 | 0 | 2 | 5 |
 | `fe/ovstateprofile` | 3 | 0 | 10 | 13 |
 | `main/occlude` | 3 | 0 | 1 | 4 |
 | `network/commchannel` | 3 | 0 | 0 | 3 |
@@ -6564,10 +6564,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatelodge`
 
-3 matching, 0 partial, 2 not started (5 total)
+4 matching, 0 partial, 1 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cOVState_ENTERLODGE::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.94% | 200 |
 | `cOVState_ENTERLODGE::onGainFocus(cUIState *)` | Matching | 96.47% | 136 |
 | `cOVState_ENTERLODGE::onCreateScreen` | Matching | 96.33% | 120 |
 | `cOVState_ENTERLODGE::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |

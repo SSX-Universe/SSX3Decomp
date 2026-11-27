@@ -110,6 +110,7 @@ public:
     void stopReplay();
     void partialRestart();
     void restart();
+    void exit(bool restart);
     cAI* getAI() { return AI; }
     cSectionMan* getSectionMan() { return SectionMan; }
     cUIEngine* getUI() { return UI; }

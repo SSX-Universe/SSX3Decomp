@@ -5,12 +5,14 @@
 #include "fe/ovstates.h"
 
 class cUIMenu;
+class cUIThing;
 
 // The enter-lodge screen. Only what decompiled code uses is declared.
 class cOVState_ENTERLODGE : public cOVState {
 public:
     void onCreateScreen();
     void onGainFocus(cUIState* pPrevState);
+    void onWidgetEvent(cUIThing* widget, unsigned int event);
     int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
 };
 

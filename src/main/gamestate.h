@@ -12,6 +12,7 @@ class cGameState {
 public:
     virtual ~cGameState() {} // inline: derived destructors store the base vtable (0x0047D6E8)
     void gotoNextState();
+    void overlayDone() { mOverlayDone = true; }
     virtual void preloadInit();
     virtual void preloadUpdate();
     virtual void preloadCancel();
