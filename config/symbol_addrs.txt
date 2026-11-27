@@ -5946,6 +5946,7 @@ _vt$12cRailManNode = 0x0048EDE0;
 _vt$13cParticleNode = 0x0048EE60; // size:0xF0
 _vt$20cMultiSplineModifier = 0x0048F168;
 _vt$15cSplineModifier = 0x0048F250;
+_vt$15cMagnetModifier = 0x0048F420;
 _vt$15cParentModifier = 0x0048F508;
 _vt$12cFlagManager = 0x0048FB80;
 _vt$8cFlagSet = 0x0048FBF8;

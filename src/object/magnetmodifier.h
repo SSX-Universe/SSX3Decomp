@@ -4,13 +4,27 @@
 #include "common.h"
 #include "object/transformmodifier.h"
 
-// Only the constructor is declared. Size 0xB0.
-class cMagnetModifier : public cTransformModifier {
+// Names and layout from the PSP build; the PS2 bools are 4 bytes. Size 0x50.
+class cMagnetModifierState {
+public:
+    /* 0x00 */ t4Vector Offset;
+    /* 0x10 */ tBoundBox BoundBox;
+    /* 0x30 */ float Radius;
+    /* 0x34 */ int Being;
+    /* 0x38 */ float Speed;
+    /* 0x3C */ float Time;
+    /* 0x40 */ bool RootTransformDirty;
+    /* 0x44 */ bool AllowCollide; // PSP 0x41
+};
+
+// Pulls riders towards an instance. Only the constructor and destructor are declared. Size 0xB0.
+class cMagnetModifier : public cTransformModifier, public cMagnetModifierState {
 public:
     cMagnetModifier(tInstanceRecord* instance, const t4Matrix& transform, float radius, float strength);
     virtual ~cMagnetModifier();
 
-    /* 0x04 */ char Unknown04[0xAC];
+    /* 0x60 */ t4Matrix Transform;
+    /* 0xA0 */ tInstanceRecord* Instance;
 };
 
 #endif /* OBJECT_MAGNETMODIFIER_H */

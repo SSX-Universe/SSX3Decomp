@@ -1,6 +1,7 @@
 #include "common.h"
 #include "object/parentmodifier.h"
 #include "replay/frameptr.h"
+#include "object/magnetmodifier.h"
 
 INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__17cPositionModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -30,4 +31,21 @@ INCLUDE_ASM("object/parentmodifier", updateIntersectInfo__15cParentModifierR14tI
 INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__15cParentModifierP14cBxReplayFrame);
 
 INCLUDE_ASM("object/parentmodifier", __15cMagnetModifierP15tInstanceRecordRC8t4Matrixff);
+#ifdef SKIP_ASM
+cMagnetModifier::cMagnetModifier(tInstanceRecord* instance, const t4Matrix& transform, float radius,
+                                 float strength)
+{
+    Instance = instance;
+    Radius = radius;
+    Speed = strength * (100.0f / 3.6f); // km/h to cm/s
+    Being = -1;
+    Time = 0.0f;
+    AllowCollide = false;
+    Transform = transform;
+    // The translation row; getOffset() itself loads through a different base register here.
+    t4Vector offset = reinterpret_cast<const t4Vector&>(Transform.Unknown00[3]);
+    Offset = offset;
+    RootTransformDirty = true;
+}
+#endif
 
