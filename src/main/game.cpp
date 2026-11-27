@@ -30,6 +30,15 @@
 #include "visualfx/depthfog.h"
 #include "render/screentint.h"
 #include "visualfx/lightglow.h"
+#include "object/railmannode.h"
+#include "object/particlenode.h"
+
+// Unnamed section-unload functions of main/crowdman2d and object/crowdman3d, and the objects they take
+// (see docs/unnamed_symbols.md).
+extern void* D_004A2A00;
+extern void* D_004A3FF0;
+void func_00229408(void* crowd, unsigned int section);
+void func_00343C08(void* crowd, unsigned int section);
 
 INCLUDE_ASM("main/game", __12cGameViewManUi);
 
@@ -167,6 +176,25 @@ void cGame::sectionLoaded(unsigned int section)
 #endif
 
 INCLUDE_ASM("main/game", sectionUnloading__5cGameUi);
+#ifdef SKIP_ASM
+// Drops everything that belongs to a world section that is being unloaded.
+void cGame::sectionUnloading(unsigned int section)
+{
+    cRailManNode::unloadSection(section);
+    cBucketMan& buckets = TheBucketMan; // retail takes the address before the other calls
+    func_00229408(D_004A2A00, section);
+    func_00343C08(D_004A3FF0, section);
+    cMultiParticleMan::TheMultiParticleMan->unloadSection(section);
+    buckets.mergeBucket(1);
+    buckets.purgeBucket(1, section);
+    buckets.purgeBucket(8, section);
+    if (AI != 0 && AI->getFocusMan() != 0) {
+        AI->getFocusMan()->purgesection(section);
+        AI->getFocusMan()->purgesection(0x80);
+    }
+    WScriptMan->unloadSection(section);
+}
+#endif
 
 INCLUDE_ASM("main/game", loadWScriptManSection__5cGameUi);
 #ifdef SKIP_ASM

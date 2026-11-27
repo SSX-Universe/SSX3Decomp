@@ -163,3 +163,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_00294F78__9cSSXAudioi` (0x00294F78): cSSXAudio method taking an int; cOVStateHiScoreList::onCreateScreen calls it with 0xE.
 
 - `0x00190A08` `cFEStateRiderBio::func_00190A08()` and `0x00190CD8` `cFEStateRiderBio::func_00190CD8()` (fe/festateriderbio): called at the end of `onCreateScreen` to fill the screen.
+- `0x00229408` `func_00229408(void*, unsigned int)` (main/crowdman2d) and `0x00343C08` `func_00343C08(void*, unsigned int)` (object/crowdman3d): called by `cGame::sectionUnloading` with the objects in the small-data pointers `D_004A2A00` and `D_004A3FF0` and the section number. The PSP version has no such calls.
