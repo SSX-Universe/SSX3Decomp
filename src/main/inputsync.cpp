@@ -1,8 +1,30 @@
 #include "common.h"
+#include "main/inputsync.h"
+#include "input/input.h"
+#include "input/inputpad.h"
+#include "bx/memman.h"
+#include "realmem.h"
 
 INCLUDE_ASM("main/inputsync", func_002370A0);
 
 INCLUDE_ASM("main/inputsync", createlocalinput__10cInputSyncP6cInput);
+#ifdef SKIP_ASM
+cInput* cInputSync::createlocalinput(cInput* input)
+{
+    SyncedPad& pad = syncedpads[numsyncedpads++];
+    pad.samples = new ("InputSamples", 0, 0) PadSample[latency];
+    MEM_fill(pad.samples, 0, latency * sizeof(PadSample));
+    for (int i = 0; i < latency; i++) {
+        pad.samples[i].NumButtons = 24;
+    }
+    pad.readpos = 0;
+    pad.writepos = sendlimit;
+    pad.sourcepad = input->Pad;
+    pad.destinationpad = new ("SyncedPad", 0, 0) cInputPad;
+    pad.input = new ("SyncedInput", 0, 0) cInput(pad.destinationpad, input->Map);
+    return pad.input;
+}
+#endif
 
 INCLUDE_ASM("main/inputsync", createremoteinput__10cInputSyncP9cInputMap);
 
