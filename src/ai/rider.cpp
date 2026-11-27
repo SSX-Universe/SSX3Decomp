@@ -929,6 +929,16 @@ INCLUDE_ASM("ai/rider", transport__6cRiderRC8t4Matrix);
 INCLUDE_ASM("ai/rider", initForMission__6cRiderRC8t4Matrix);
 
 INCLUDE_ASM("ai/rider", resetForMission__6cRider);
+#ifdef SKIP_ASM
+// Puts the rider back at the start gate through an automatic reset.
+void cRider::resetForMission()
+{
+    RiderHandler->setIsAutoReset(true);
+    setControlState(CS_Reset);
+    setMotionState(MS_Static);
+    RiderHandler->setGateRock();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", OnStartObjectUse__6cRideri);
 
