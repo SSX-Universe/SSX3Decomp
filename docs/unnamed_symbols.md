@@ -177,11 +177,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `D_004A4C8C` (float, .sbss): cFinishLineControl::gainFocus goes straight into the finish stance only when the
   rider's speed is at most this value. Uninitialised, so it is set at runtime (the PSP compares with one of its
   cfm_sav tunables at the same point).
-- `cWipeoutControl::func_0012DA88`, `func_0012DCB0`, `func_0012DD98`, `func_0012DE80`, `func_0012DF48`, `func_0012E468`: switch on the body
-  sequencer's current animation and play a matching wipeout animation (recover and tumble sets). They sit where the
-  PSP has playWipeoutAirRecoverAnim, playWipeoutGroundRecoverAnim, playWipeoutAirAnim, playWipeoutGroundAnim and
-  playWipeoutGroundImpactAnim, but the PSP versions also pick board/no-board variants, so which is which is not
-  settled. func_0012DD98 is the one that calls chooseTumbleAnimRate.
 - `cWipeoutMotion::func_00136D40(const t4Vector&, const t4Vector&, const tPose&)`: sets the rider's BoardOrientation
   and UseBoardOrientation, the board's velocity and angular velocity, and removes the ground-normal part of the
   velocity on the ground. The PSP has throwItem(const t4Vector&, const t4Vector&, int) here (a yardsale item

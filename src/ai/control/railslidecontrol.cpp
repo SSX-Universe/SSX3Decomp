@@ -31,7 +31,7 @@ void cRailslideControl::loseFocus(eControlState next)
 }
 #endif
 
-INCLUDE_ASM("ai/control/railslidecontrol", func_00132060);
+INCLUDE_ASM("ai/control/railslidecontrol", chooseRailSpin__17cRailslideControlb);
 
 INCLUDE_ASM("ai/control/railslidecontrol", checkForUberGrind__17cRailslideControli);
 #ifdef SKIP_ASM

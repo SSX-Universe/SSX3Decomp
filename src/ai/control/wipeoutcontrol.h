@@ -29,14 +29,19 @@ class cWipeoutControl : public cWipeoutControlState, virtual public cRider {
 public:
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
+    void updateLaunch();
+    void updateGround();
+    void updateAir();
+    void updateRecover();
     void updateStuck();
-    void func_0012DA88(); // see docs/unnamed_symbols.md
-    void func_0012DCB0();
-    void func_0012DD98();
-    void func_0012DE80();
-    void func_0012DF48();
+    void playWipeoutStuckAnim();
+    void playWipeoutHitTransitionAnim();
+    void playWipeoutAirAnim();
+    void playWipeoutGroundAnim();
+    void playWipeoutAirRecoverAnim();
+    void playWipeoutGroundRecoverAnim();
     float chooseTumbleAnimRate();
-    void func_0012E468();
+    void playWipeoutGroundImpactAnim();
     bool canRecover() const { return RiderState != kRS_Recover; }
 };
 

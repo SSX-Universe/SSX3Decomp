@@ -81,6 +81,18 @@ enum eAutoReset {
 };
 
 // From the PSP debug build.
+enum eHandplantMode {
+    kHM_None = 0,
+    kHM_Enter = 1,
+    kHM_Balance = 2,
+    kHM_TransitionReflect = 3,
+    kHM_ExitBalanceThrough = 4,
+    kHM_ExitBalanceReflect = 5,
+    kHM_ExitBalanceCenter = 6,
+    kHM_Num = 7,
+};
+
+// From the PSP debug build.
 enum eRailslideMode {
     kRSM_None = 0,
     kRSM_Riding = 1,

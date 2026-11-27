@@ -12,13 +12,13 @@ INCLUDE_ASM("ai/control/wipeoutcontrol", gainFocus__15cWipeoutControl13eControlS
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", update__15cWipeoutControlRC11tWipeoutCmd);
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012CD20);
+INCLUDE_ASM("ai/control/wipeoutcontrol", updateLaunch__15cWipeoutControl);
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012D160);
+INCLUDE_ASM("ai/control/wipeoutcontrol", updateGround__15cWipeoutControl);
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012D4E8);
+INCLUDE_ASM("ai/control/wipeoutcontrol", updateAir__15cWipeoutControl);
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012D848);
+INCLUDE_ASM("ai/control/wipeoutcontrol", updateRecover__15cWipeoutControl);
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", updateStuck__15cWipeoutControl);
 #ifdef SKIP_ASM
@@ -32,9 +32,9 @@ void cWipeoutControl::updateStuck()
 }
 #endif
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012DA88__15cWipeoutControl);
+INCLUDE_ASM("ai/control/wipeoutcontrol", playWipeoutHitTransitionAnim__15cWipeoutControl);
 #ifdef SKIP_ASM
-void cWipeoutControl::func_0012DA88()
+void cWipeoutControl::playWipeoutHitTransitionAnim()
 {
     bool inAir = RiderState == kRS_Air;
     tAIAnimID current = RiderAnim->getCurrentAnimID(kSEQR_Body);
@@ -150,9 +150,9 @@ void cWipeoutControl::func_0012DA88()
 }
 #endif
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012DCB0__15cWipeoutControl);
+INCLUDE_ASM("ai/control/wipeoutcontrol", playWipeoutAirAnim__15cWipeoutControl);
 #ifdef SKIP_ASM
-void cWipeoutControl::func_0012DCB0()
+void cWipeoutControl::playWipeoutAirAnim()
 {
     tAIAnimID current = RiderAnim->getCurrentAnimID(kSEQR_Body);
     tAIAnimID anim = current;
@@ -212,9 +212,9 @@ void cWipeoutControl::func_0012DCB0()
 }
 #endif
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012DD98__15cWipeoutControl);
+INCLUDE_ASM("ai/control/wipeoutcontrol", playWipeoutGroundAnim__15cWipeoutControl);
 #ifdef SKIP_ASM
-void cWipeoutControl::func_0012DD98()
+void cWipeoutControl::playWipeoutGroundAnim()
 {
     tAIAnimID current = RiderAnim->getCurrentAnimID(kSEQR_Body);
     tAIAnimID anim = current;
@@ -274,9 +274,9 @@ void cWipeoutControl::func_0012DD98()
 }
 #endif
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012DE80__15cWipeoutControl);
+INCLUDE_ASM("ai/control/wipeoutcontrol", playWipeoutAirRecoverAnim__15cWipeoutControl);
 #ifdef SKIP_ASM
-void cWipeoutControl::func_0012DE80()
+void cWipeoutControl::playWipeoutAirRecoverAnim()
 {
     tAIAnimID current = RiderAnim->getCurrentAnimID(kSEQR_Body);
     tAIAnimID anim = current;
@@ -318,9 +318,9 @@ void cWipeoutControl::func_0012DE80()
 }
 #endif
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012DF48__15cWipeoutControl);
+INCLUDE_ASM("ai/control/wipeoutcontrol", playWipeoutGroundRecoverAnim__15cWipeoutControl);
 #ifdef SKIP_ASM
-void cWipeoutControl::func_0012DF48()
+void cWipeoutControl::playWipeoutGroundRecoverAnim()
 {
     tAIAnimID current = RiderAnim->getCurrentAnimID(kSEQR_Body);
     tAIAnimID anim = current;
@@ -374,11 +374,11 @@ void cWipeoutControl::func_0012DF48()
 }
 #endif
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012E010);
+INCLUDE_ASM("ai/control/wipeoutcontrol", playWipeoutStuckAnim__15cWipeoutControl);
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012E468__15cWipeoutControl);
+INCLUDE_ASM("ai/control/wipeoutcontrol", playWipeoutGroundImpactAnim__15cWipeoutControl);
 #ifdef SKIP_ASM
-void cWipeoutControl::func_0012E468()
+void cWipeoutControl::playWipeoutGroundImpactAnim()
 {
     switch (RiderAnim->getCurrentAnimID(kSEQR_Body)) {
     case 0x17B:

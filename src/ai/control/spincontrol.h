@@ -5,6 +5,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+struct tPose;
+
 // The spin control's saved state (PSP names). The PS2 has no CurrentUberVar (PSP 0x0C): gainFocus sets
 // CurrentGrab to -1 at 0x08 and MaxSpinAngVel/MaxFlipAngVel at 0x38/0x3C. Size 0x58.
 class cSpinControlState {
@@ -39,6 +41,11 @@ class cSpinControl : public cSpinControlState, virtual public cRider {
 public:
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
+    void applyFlipSpinAngle(tPose& pose);
+    float calcFlipAxisWeight() const;
+    bool isGrabPlaying(int grab, bool unknown);
+    void predictSpinSec(float& unknown1, float& unknown2); // two times, through references
+    void predictFlipSec(float& unknown1, float& unknown2);
     void initDesSpin(float flipInput, float spinInput);
     bool checkChangeFakieAir();
     bool isGrabHeld() const;

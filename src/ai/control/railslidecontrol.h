@@ -34,6 +34,7 @@ class cRailslideControl : public cRailslideControlState, virtual public cRider {
 public:
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
+    void chooseRailSpin(bool unknown);
     bool checkForUberGrind(int grind);
     bool checkAirMotion(const tRailslideCmd& cmd);
     void playGainFocusAnim(bool isFirst);

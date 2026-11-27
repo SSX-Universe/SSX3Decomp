@@ -9,11 +9,11 @@ INCLUDE_ASM("ai/control/spincontrol", update__12cSpinControlRC8tSpinCmd);
 
 INCLUDE_ASM("ai/control/spincontrol", loseFocus__12cSpinControl13eControlState);
 
-INCLUDE_ASM("ai/control/spincontrol", func_00134DD0);
+INCLUDE_ASM("ai/control/spincontrol", applyFlipSpinAngle__12cSpinControlR5tPose);
 
-INCLUDE_ASM("ai/control/spincontrol", func_00135180);
+INCLUDE_ASM("ai/control/spincontrol", calcFlipAxisWeight__C12cSpinControl);
 
-INCLUDE_ASM("ai/control/spincontrol", func_001352A8);
+INCLUDE_ASM("ai/control/spincontrol", isGrabPlaying__12cSpinControlib);
 
 INCLUDE_ASM("ai/control/spincontrol", initDesSpin__12cSpinControlff);
 #ifdef SKIP_ASM
@@ -59,9 +59,9 @@ bool cSpinControl::checkChangeFakieAir()
 }
 #endif
 
-INCLUDE_ASM("ai/control/spincontrol", func_00135CB0);
+INCLUDE_ASM("ai/control/spincontrol", predictSpinSec__12cSpinControlRfT1);
 
-INCLUDE_ASM("ai/control/spincontrol", func_00135DB0);
+INCLUDE_ASM("ai/control/spincontrol", predictFlipSec__12cSpinControlRfT1);
 
 INCLUDE_ASM("ai/control/spincontrol", isGrabHeld__C12cSpinControl);
 #ifdef SKIP_ASM

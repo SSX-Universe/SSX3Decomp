@@ -30,6 +30,7 @@ public:
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
     void init(float enterSec, const tIntersectInfo& info, bool isToeside);
+    void playHandplantAnim(eHandplantMode mode, cHandplantControlState::eHandplantType type);
 };
 
 #endif /* AI_CONTROL_HANDPLANTCONTROL_H */

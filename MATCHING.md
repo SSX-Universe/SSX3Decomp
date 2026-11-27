@@ -5342,14 +5342,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWipeoutControl::loseFocus(eControlState)` | Matching | 100.00% | 120 |
-| `cWipeoutControl::func_0012DCB0` | Matching | 99.83% | 232 |
-| `cWipeoutControl::func_0012DD98` | Matching | 99.83% | 232 |
-| `cWipeoutControl::func_0012DE80` | Matching | 99.80% | 200 |
-| `cWipeoutControl::func_0012DF48` | Matching | 99.80% | 200 |
-| `cWipeoutControl::func_0012DA88` | Matching | 99.20% | 552 |
+| `cWipeoutControl::playWipeoutAirAnim` | Matching | 99.83% | 232 |
+| `cWipeoutControl::playWipeoutGroundAnim` | Matching | 99.83% | 232 |
+| `cWipeoutControl::playWipeoutAirRecoverAnim` | Matching | 99.80% | 200 |
+| `cWipeoutControl::playWipeoutGroundRecoverAnim` | Matching | 99.80% | 200 |
+| `cWipeoutControl::playWipeoutHitTransitionAnim` | Matching | 99.20% | 552 |
 | `cWipeoutControl::chooseTumbleAnimRate` | Matching | 98.88% | 360 |
 | `cWipeoutControl::updateStuck` | Matching | 97.73% | 176 |
-| `cWipeoutControl::func_0012E468` | Matching | 97.71% | 192 |
+| `cWipeoutControl::playWipeoutGroundImpactAnim` | Matching | 97.71% | 192 |
 
 ### `ai/dangerman`
 

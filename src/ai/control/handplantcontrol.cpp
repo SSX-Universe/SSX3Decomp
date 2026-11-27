@@ -29,5 +29,5 @@ void cHandplantControl::loseFocus(eControlState next)
 }
 #endif
 
-INCLUDE_ASM("ai/control/handplantcontrol", func_00132FB8);
+INCLUDE_ASM("ai/control/handplantcontrol", playHandplantAnim__17cHandplantControl14eHandplantModeQ222cHandplantControlState14eHandplantType);
 
