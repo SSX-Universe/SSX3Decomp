@@ -5593,6 +5593,7 @@ _vt$15cScriptObjRider = 0x00481FD8;
 _vt$15cScriptObjRider$13cScriptObject = 0x00482018;
 _vt$16cScriptObjCamera = 0x004820B8;
 _vt$12cDataManager = 0x004825A0;
+_vt$9cAsyncSys = 0x00483B10;
 _vt$9cSnowFall = 0x00487FD8;
 _vt$10cFade_TObj = 0x004880C0;
 _vt$10cAvalanche = 0x00488648;
