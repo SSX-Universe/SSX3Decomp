@@ -89,6 +89,7 @@ public:
     // A volume setting from 0 to 11 as a level from 0 to 1.
     float Volume2Float(int volume);
     float GetCurrSetVolume(eVolumeControl control);
+    void SetArcadeSFX(bool arcade);
     int GetSFXVolume();
     void SetSFXVolume(int volume);
     void SetCurrVolume(eVolumeControl control, float volume);
