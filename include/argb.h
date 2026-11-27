@@ -7,6 +7,8 @@ struct tRGB;
 // known yet. Only the members used by decompiled code are declared.
 struct tARGB {
     tARGB() {}
+    // By reference: retail takes the address of the second temporary (cResetControl::gainFocus).
+    tARGB(const float& a, const float& r, const float& g, const float& b) : A(a), R(r), G(g), B(b) {}
     inline tARGB(const tRGB& rgb); // alpha 1
     float& operator[](int channel) { return (&A)[channel]; }  // 0 alpha, 1 red, 2 green, 3 blue
     float getIntensity() const { return R * 0.299f + G * 0.587f + B * 0.114f; }
