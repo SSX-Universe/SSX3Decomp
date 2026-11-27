@@ -16,11 +16,12 @@ enum eCTActionType {
     eCTActionNum = 4,
 };
 
-// What a camera trigger does. Size 0x8; only the type is known.
+// What a camera trigger does. Size 0x8.
 class cCTAction {
 public:
     /* 0x0 */ eCTActionType Type;
-    /* 0x4 */ char Unknown4[0x4];
+    /* 0x4 */ // vtable pointer
+    virtual void purge(); // slot 1, by the PSP call in cCameraTriggerList::reset
 };
 
 // Only the members used by decompiled code are declared.

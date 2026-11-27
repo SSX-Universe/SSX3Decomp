@@ -2,6 +2,7 @@
 #include "filesys.h"
 #include "bx/memman.h"
 #include "camera/trigger/cameratriggerlist.h"
+#include "camera/trigger/cameratriggervolumes.h"
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", _$_18cCameraTriggerList);
 #ifdef SKIP_ASM
@@ -20,6 +21,30 @@ void cCameraTriggerList::init()
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", reset__18cCameraTriggerList);
+#ifdef SKIP_ASM
+void cCameraTriggerList::reset()
+{
+    for (int i = 0; i < NumTriggers; i++) {
+        if (Triggers[i]->Volume) {
+            delete Triggers[i]->Volume;
+            Triggers[i]->Volume = 0;
+        }
+        if (Triggers[i]->EnterAction) {
+            Triggers[i]->EnterAction->purge();
+            delete Triggers[i]->EnterAction;
+            Triggers[i]->EnterAction = 0;
+        }
+        if (Triggers[i]->ExitAction) {
+            Triggers[i]->ExitAction->purge();
+            delete Triggers[i]->ExitAction;
+            Triggers[i]->ExitAction = 0;
+        }
+        delete Triggers[i];
+        Triggers[i] = 0;
+    }
+    initHeader();
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", purge__18cCameraTriggerList);
 #ifdef SKIP_ASM
