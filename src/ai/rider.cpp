@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ai/airpredictor.h"
 #include "render/graphicsman.h"
 #include "eamath.h"
 #include "be/beintstat.h"
@@ -970,6 +971,17 @@ INCLUDE_ASM("ai/rider", DoInSeqAnimUpdate__6cRiderP14tSSXFrameActorffi);
 INCLUDE_ASM("ai/rider", cancelRiderTransitions__6cRider);
 
 INCLUDE_ASM("ai/rider", applyBoost__6cRiderRC8t4Vector);
+#ifdef SKIP_ASM
+// Adds a boost to the velocity. A rider launching into the air has the flight predicted again, with a
+// terminal velocity of 120 km/h (kph2cps in the PSP build).
+void cRider::applyBoost(const t4Vector& boost)
+{
+    Velocity += boost;
+    if (getMotionState() == MS_Air) {
+        AirPredictor->startLaunchIntoAir(Orientation.P, Velocity, 120.0f * (100000.0f / 3600.0f));
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", doFinishEvent__6cRider);
 
