@@ -53,4 +53,35 @@ INCLUDE_ASM("intersect/tree", func_0032DB40);
 INCLUDE_ASM("intersect/tree", initCache__10SphereTreeiiii);
 
 INCLUDE_ASM("intersect/tree", purgeCache__10SphereTree);
+#ifdef SKIP_ASM
+void SphereTree::purgeCache()
+{
+    if (buffers) {
+        for (int i = 0; i < bufNum; i++) {
+            if (buffers[i]) {
+                delete[] buffers[i];
+            }
+        }
+        delete[] buffers;
+        buffers = 0;
+    }
+    if (bufID) {
+        delete[] bufID;
+        bufID = 0;
+    }
+    if (bigBuffers) {
+        for (int i = 0; i < bigBufNum; i++) {
+            if (bigBuffers[i]) {
+                delete[] bigBuffers[i];
+            }
+        }
+        delete[] bigBuffers;
+        bigBuffers = 0;
+    }
+    if (bigBufID) {
+        delete[] bigBufID;
+        bigBufID = 0;
+    }
+}
+#endif
 
