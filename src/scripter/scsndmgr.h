@@ -15,6 +15,7 @@ class cScriptSoundBankManager {
 public:
     virtual ~cScriptSoundBankManager();
     virtual void UnlinkBank(tScriptSoundBankInfo* bankInfo);
+    int LinkBank(int userID, char* pData, int size);
     void UnlinkBank(int userID);
     tScriptSoundBankInfo* GetBankInfo(int userID);
     tScriptSoundBankInfo* GetEmptyBankInfo();

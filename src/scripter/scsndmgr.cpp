@@ -1,11 +1,28 @@
 #include "common.h"
 #include "scripter/scsndmgr.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
+#include "sound/bankmanager.h"
 
 INCLUDE_ASM("scripter/scsndmgr", __23cScriptSoundBankManageriii);
 
 INCLUDE_ASM("scripter/scsndmgr", func_00283518);
 
 INCLUDE_ASM("scripter/scsndmgr", LinkBank__23cScriptSoundBankManageriPci);
+#ifdef SKIP_ASM
+// The bank loaded for the user ID; a new one takes a free slot and attaches the data to its bank.
+int cScriptSoundBankManager::LinkBank(int userID, char* pData, int size)
+{
+    tScriptSoundBankInfo* bankInfo = GetBankInfo(userID);
+    if (!bankInfo) {
+        bankInfo = GetEmptyBankInfo();
+        bankInfo->userID = userID;
+        bankInfo->pData = pData;
+        (*cAudioInterface::bxAudio()->mppBankManager)->BANK_Attach(bankInfo->bankNum, pData, size);
+    }
+    return bankInfo->bankNum;
+}
+#endif
 
 INCLUDE_ASM("scripter/scsndmgr", UnlinkBank__23cScriptSoundBankManageri);
 #ifdef SKIP_ASM
