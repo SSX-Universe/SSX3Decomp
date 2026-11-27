@@ -79,6 +79,8 @@ public:
     void setScreenTintOffsetB(float value, eRenderStateQueryId id);
     float getScreenTintOffsetB(eRenderStateQueryId id) const;
     void PopDrawState() { m_currentDrawState--; }
+    int getEffectTexMap(int effect) const { return m_EffectTexMap[effect]; }
+    void setEffectTexMap(int effect, int textureId) { m_EffectTexMap[effect] = textureId; }
 
     // Retail vtable 0x00493260. Only the slots decompiled code calls are named; the others hold their place.
     virtual void UnknownVirtual01();
@@ -187,7 +189,9 @@ public:
     /* 0x274 */ int mViewIndex;
     /* 0x278 */ char Unknown278[0xC0C];
     /* 0xE84 */ sDrawState* m_currentDrawState; // the top of the draw state stack
-    /* 0xE88 */ char UnknownE88[0x250];
+    /* 0xE88 */ char UnknownE88[0xC8];
+    /* 0xF50 */ int m_EffectTexMap[81]; // 82 in the PSP build
+    /* 0x1094 */ char Unknown1094[0x44];
     // vtable pointer at 0x10D8
 };
 
