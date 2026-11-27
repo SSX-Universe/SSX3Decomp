@@ -7,6 +7,8 @@
 #include "main/memcard.h"
 #include "main/ssxapp.h"
 #include "bx/memman.h"
+#include "ui/uitext.h"
+#include <stdio.h>
 
 INCLUDE_ASM("fe/festateprofile", __19cFEStateProfileLoadP9cUIEngineiUc);
 
@@ -113,6 +115,25 @@ void cFEStateProfileLoad::displayStatus()
 INCLUDE_ASM("fe/festateprofile", displayOn__19cFEStateProfileLoad);
 
 INCLUDE_ASM("fe/festateprofile", displayOff__19cFEStateProfileLoad);
+#ifdef SKIP_ASM
+// Goes back to the file view when the card still has one; otherwise greys out the six player rows.
+void cFEStateProfileLoad::displayOff()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    if (displayFileOK() && manager->mpMemCard->IsAvailable()) {
+        triggerDisplayState(3);
+        displayOn();
+    } else {
+        for (int i = 1; i < 7; i++) {
+            char name[64];
+            sprintf(name, "player%d", i);
+            cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+            text->setUseStaticColour(false);
+            text->setStatic(true);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", updateDone__19cFEStateProfileLoad);
 
