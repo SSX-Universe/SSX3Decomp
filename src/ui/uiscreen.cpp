@@ -335,6 +335,21 @@ void cUIScrollBar::setUIData(tUIBaseObject* data)
 #endif
 
 INCLUDE_ASM("ui/uiscreen", render2D__12cUIScrollBarff);
+#ifdef SKIP_ASM
+void cUIScrollBar::render2D(float x, float y)
+{
+    if (mpObjBackground != 0 && mpObjKnob != 0) {
+        float xPos = x + mPosition.x;
+        float yPos = y + mPosition.y;
+        if (mpObjBackground->isVisible()) {
+            mpObjBackground->render2D(xPos, yPos);
+        }
+        if (mpObjKnob->isVisible()) {
+            mpObjKnob->render2D(xPos, yPos);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", setValues__12cUIScrollBariii);
 
