@@ -3,6 +3,8 @@
 #include "ui/uiscreen.h"
 #include "ui/uistate.h"
 #include <string.h>
+#include "bx/memman.h"
+#include "ustr.h"
 #include "fe/fefullkeyboard.h"
 #include "ui/uiengine.h"
 #include "ui/uitext.h"
@@ -275,7 +277,26 @@ void cKeyboardPopup::setPasswordText(char* szText)
 
 INCLUDE_ASM("fe/fefullkeyboard", func_001CCF00);
 
-INCLUDE_ASM("fe/fefullkeyboard", cKeyboardPopup_setStatic);
+INCLUDE_ASM("fe/fefullkeyboard", setStatic__14cKeyboardPopupPCUs);
+#ifdef SKIP_ASM
+// Shows a string above the keyboard; before the screen exists, a copy is kept for later.
+void cKeyboardPopup::setStatic(const unsigned short* string)
+{
+    if (!mpScreen) {
+        if (mpustrStatic) {
+            delete[] mpustrStatic;
+            mpustrStatic = 0;
+        }
+        mpustrStatic = new ("cKeyboardPopup_setStatic", 0x100, 0) unsigned short[USTR_length(string) + 1];
+        USTR_copy(mpustrStatic, string);
+        return;
+    }
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("StaticValue")));
+    if (text) {
+        text->setUnicodeString(string);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", setStatic__14cKeyboardPopupUi);
 #ifdef SKIP_ASM
