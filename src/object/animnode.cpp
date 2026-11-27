@@ -25,6 +25,14 @@ cAnimNode::cAnimNode(const int id, cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/animnode", _$_9cAnimNode);
+#ifdef SKIP_ASM
+cAnimNode::~cAnimNode()
+{
+    delete[] AnimMats;
+    delete[] AnimFrames;
+    delete[] MeshVelocity;
+}
+#endif
 
 INCLUDE_ASM("object/animnode", func_0034DC90);
 

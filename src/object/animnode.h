@@ -30,7 +30,7 @@ public:
     /* 0x40 */ int NumAnimMeshes;
     /* 0x44 */ t4Matrix* AnimMats;
     /* 0x48 */ cMeshAnimFrame* AnimFrames;
-    /* 0x4C */ char Unknown4C[0x4]; // MeshVelocity
+    /* 0x4C */ char* MeshVelocity; // 0x20 bytes per mesh
 };
 
 #endif /* OBJECT_ANIMNODE_H */

@@ -41,7 +41,7 @@ cMoveNode::cMoveNode(const int id, tObjNodeType type, tInstanceRecord* instance)
 
 INCLUDE_ASM("object/movenode", __9cMoveNodeiP14cBxReplayFrame);
 
-INCLUDE_ASM("object/movenode", func_003553C0);
+INCLUDE_ASM("object/movenode", _$_9cMoveNode);
 
 INCLUDE_ASM("object/movenode", shouldRebound__9cMoveNode);
 #ifdef SKIP_ASM

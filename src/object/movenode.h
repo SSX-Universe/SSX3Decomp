@@ -47,6 +47,7 @@ class cMoveNode : public cInstanceNode {
 public:
     cMoveNode(const int id, tObjNodeType type, tInstanceRecord* instance);
     cMoveNode(const int id, cBxReplayFrame* data);
+    virtual ~cMoveNode();
 
     void addParticle(tAddParticleData* data);
     void addMagnet(const t4Matrix& transform, float radius, float strength);
