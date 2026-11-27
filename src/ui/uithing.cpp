@@ -5,6 +5,39 @@
 #include "ui/uithing.h"
 
 INCLUDE_ASM("ui/uithing", __8cUIThingP9cUIScreenP8cUIThing);
+#ifdef SKIP_ASM
+cUIThing::cUIThing(cUIScreen* screen, cUIThing* parent)
+    : mpAnim(0), mAnimPlaybackStatus(0)
+{
+    mAttr.mOrientation = 1;
+    mAttr.mWrap = false;
+    mAttr.mLayer = 0;
+    mAttr.mStatic = false;
+    mAttr.mFocused = false;
+    mAttr.mCached = false;
+    mAttr.mEnabled = true;
+    mAttr.mVisible = true;
+    mAttr.mActive = true;
+    mAttr.mPivot = 9;
+    mMiscData = 0;
+    mColour.A = 1.0f;
+    mColour.R = 1.0f;
+    mColour.G = 1.0f;
+    mColour.B = 1.0f;
+    mAngle = t3Vector::Zero;
+    mHashName = 0;
+    mpEvents = 0;
+    mpParent = parent;
+    mPosition = t3Vector::Zero;
+    mScale.x = 1.0f;
+    mScale.y = 1.0f;
+    mScale.z = 1.0f;
+    mpScreen = screen;
+    mSize = t3Vector::Zero;
+    mSound[0] = 4;
+    mSound[1] = 6;
+}
+#endif
 
 INCLUDE_ASM("ui/uithing", _$_8cUIThing);
 #ifdef SKIP_ASM
