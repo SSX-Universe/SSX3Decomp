@@ -40,11 +40,20 @@ public:
     // vtable pointer at 0x10
 };
 
+// One key of an animation channel: how many frames after the previous key it comes, and its value.
+struct tUIAnimKey {
+    /* 0x0 */ unsigned short mFrames;
+    /* 0x2 */ short mValue;
+};
+
 // A channel's data in the animation file. Only the members used by decompiled code are declared.
 class tUIAnimChannel {
 public:
     /* 0x0 */ char Unknown0[0x2];
     /* 0x2 */ unsigned short mType;
+    /* 0x4 */ char Unknown4[0x2];
+    /* 0x6 */ unsigned short mNumKeys;
+    /* 0x8 */ tUIAnimKey mKeys[1]; // mNumKeys of them
 };
 
 class cUIEngine;
@@ -62,6 +71,7 @@ public:
 class cUIAnimationChannel {
 public:
     unsigned short getAnimChanType() const;
+    float evalAtFrameFloat(int frame) const;
 
     /* 0x000 */ tUIAnimChannel* mpAnimChan;
     

@@ -27,6 +27,32 @@ cUIAnimation* cUIAnimationBank::getAnimationByHashName(unsigned int hashName)
 #endif
 
 INCLUDE_ASM("ui/uianimation", evalAtFrameFloat__C19cUIAnimationChanneli);
+#ifdef SKIP_ASM
+// The channel's value at a frame, linear between keys and held after the last one.
+float cUIAnimationChannel::evalAtFrameFloat(int frame) const
+{
+    if (!mpAnimChan) {
+        return 0.0f;
+    }
+    const tUIAnimKey* key = mpAnimChan->mKeys;
+    int previousFrame = 0;
+    int keyFrame = 0;
+    float value = 0.0f;
+    float previousValue = key->mValue;
+    key++;
+    for (unsigned int i = 1; i < mpAnimChan->mNumKeys; i++) {
+        value = key->mValue;
+        keyFrame += key->mFrames;
+        if (keyFrame >= frame) {
+            return (float)(frame - previousFrame) / (float)key->mFrames * (value - previousValue) + previousValue;
+        }
+        previousFrame = keyFrame;
+        previousValue = value;
+        key++;
+    }
+    return value;
+}
+#endif
 
 INCLUDE_ASM("ui/uianimation", getAnimChanType__C19cUIAnimationChannel);
 #ifdef SKIP_ASM
