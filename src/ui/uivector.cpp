@@ -16,6 +16,16 @@ cUIVector::cUIVector(cUIScreen* screen, cUIThing* parent)
 #endif
 
 INCLUDE_ASM("ui/uivector", _$_9cUIVector);
+#ifdef SKIP_ASM
+cUIVector::~cUIVector()
+{
+    delete[] mpVertexColour;
+    delete[] mpVertexPosition;
+    delete[] mpVertexPositionRender;
+    delete[] mpUV;
+    delete[] mpVertices;
+}
+#endif
 
 INCLUDE_ASM("ui/uivector", setColour__9cUIVectorRC5tARGB);
 
