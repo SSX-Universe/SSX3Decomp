@@ -84,7 +84,7 @@ public:
     void blendOutAll(tAIAnimSequencerID sequencer, float blendTime);
     static void initAIAnimEventMap();
     cAnimSequence* getCurrentAnimSequence(tAIAnimSequencerID sequencer);
-    void playInto(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
+    tAIAnimID playInto(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
     tAIAnimID play(tAIAnimID anim, bool restart, float blendTime);
     tAIAnimID playBlendIn(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
     tAIAnimCategoryID getCurrentAnimCategory(tAIAnimSequencerID sequencer) const;
