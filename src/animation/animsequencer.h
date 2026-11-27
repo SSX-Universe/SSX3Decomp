@@ -20,6 +20,16 @@ struct tAnimID {
     /* 0x0 */ unsigned int AnimID : 24;
 };
 
+// One animation frame to blend into a model's pose (PSP layout, size 0x50). Only the members used so far are
+// declared.
+struct tAnimBlendFrame {
+    tAnimBlendFrame() {} // empty: retail keeps the array constructor loop's counter
+
+    /* 0x00 */ char Unknown00[0x20]; // SourceFrame, Priority, Weight, Mask
+    /* 0x20 */ tPose OrientationOffset;
+    /* 0x40 */ bool IsFlipped;
+};
+
 // One playing animation (up to three blended sub-animations). Size 0xD0 on PSP.
 // Only the members used by decompiled code are declared so far; offsets are confirmed on PS2.
 class cAnimSequence {
@@ -94,6 +104,8 @@ public:
 class cAnimSequencer {
 public:
     void init();
+    // Writes up to maxFrames blend frames for the sequences; returns how many.
+    int getAnimBlendFrames(tAnimBlendFrame* frames, int maxFrames);
     cAnimSequence* playAndHold(int priority, tAnimID anim, float time);
     cAnimSequence* playAndLoop(int priority, tAnimID anim, float time);
     void expire(cAnimSequence* sequence);

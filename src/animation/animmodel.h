@@ -30,6 +30,7 @@ struct tPose {
 };
 
 struct tModelPartVariant;
+struct tAnimBlendFrame;
 
 // One level of detail of a model part. Size 0x8 (the PS2 bool is 4 bytes).
 struct tModelPartData {
@@ -72,6 +73,7 @@ public:
     void func_0030EA80(int partID, int lod);
     int getBoneSkelIndex(int partID, const char* boneName);
     void buildSkelMatrices();
+    void blend(int numFrames, const tAnimBlendFrame* frames, bool minimalOnly);
     // Builds one bone's skeleton matrices from its pose. Real name unknown (inline in the PSP build).
     void func_00310120(int bone, tPose* pose);
 
