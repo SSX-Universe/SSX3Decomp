@@ -1,5 +1,7 @@
 #include "common.h"
 #include "replay/replay.h"
+#include "sound/ssxaudio.h"
+#include "sound/audiointerface.h"
 #include "replay/frame.h"
 #include "replay/replaycache.h"
 #include "bx/memman.h"
@@ -186,6 +188,36 @@ void cReplay::setReplayPadNum(int padNum)
 INCLUDE_ASM("replay/replay", startReplay__7cReplayP12cReplayFramebT2);
 
 INCLUDE_ASM("replay/replay", stopReplay__7cReplay);
+#ifdef SKIP_ASM
+// Ends playback; a loaded replay stays where it is.
+void cReplay::stopReplay()
+{
+    if (!isActive()) {
+        return;
+    }
+    cancelMarkInstantReplay();
+    if (!AutoReplay && !InstantReplay) {
+        cAudioInterface::bxAudio()->func_0028F2C0();
+    }
+    AutoReplay = false;
+    InstantReplay = false;
+    StartInstantReplay = false;
+    if (Loaded) {
+        return;
+    }
+    popReplaySaveFrame();
+    if (InstantReplay) {
+        setupGameCamerasOnExitInstantReplay();
+    } else {
+        setupGameCamerasOnExitReplay();
+    }
+    if (EndReplay) {
+        setReplayState(kReplayEnd);
+    } else {
+        setReplayState(kGameRecording);
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", endReplay__7cReplay);
 #ifdef SKIP_ASM
