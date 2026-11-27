@@ -161,6 +161,14 @@ void cWScriptMan::eventCollide(tResourceID instId)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", eventJump__11cWScriptMan);
+#ifdef SKIP_ASM
+void cWScriptMan::eventJump()
+{
+    tWScriptEvent event;
+    event.EventId = 0x70001;
+    Events.add(event);
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", eventLand__11cWScriptMan);
 

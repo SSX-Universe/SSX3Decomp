@@ -124,6 +124,7 @@ class cWScriptMan {
 public:
     void eventTrick(const tTrickNameDef* trick);
     void eventCollide(tResourceID instId);
+    void eventJump();
 
     static cWScriptMan* TheWScriptMan;
 
