@@ -5,6 +5,8 @@
 #include "bx/hashname.h"
 #include "ui/uitext.h"
 #include "stdio.h"
+#include "main/ssxapp.h"
+#include "main/memcard.h"
 
 INCLUDE_ASM("fe/ovstateprofile", __16cOVState_PROFILEP9cUIEngineUc12tOVStateEnum);
 
@@ -39,6 +41,24 @@ void cOVState_PROFILE::displayStatus()
 #endif
 
 INCLUDE_ASM("fe/ovstateprofile", displayOff__16cOVState_PROFILE);
+#ifdef SKIP_ASM
+// Turns the display back on if the card is usable again; otherwise greys out the six player entries.
+void cOVState_PROFILE::displayOff()
+{
+    if (unknownSlot42() && SSXApp->getMCManager()->mpMemCard->IsAvailable()) {
+        triggerDisplayState(3);
+        displayOn();
+    } else {
+        char name[64];
+        for (int i = 1; i < 7; i++) {
+            sprintf(name, "player%d", i);
+            cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+            text->setUseStaticColour(false);
+            text->setStatic(true);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateprofile", displayOn__16cOVState_PROFILE);
 
