@@ -77,6 +77,7 @@ public:
     /* 0x38 */ int mSetupScriptInitialEventBits;
 
     cScriptPlayerMain* GetOwner() { return mpOwner; }
+    const char* GetHeader() { return mpHeader; }
     int GetType();
 };
 
