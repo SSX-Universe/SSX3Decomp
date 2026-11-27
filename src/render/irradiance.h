@@ -19,6 +19,7 @@ public:
     cIrradiance& Get(int id);
     cIrradiance& Get() { return Get(mDefaultId); }
     static cIrradianceDataBase& GetTheDataBase() { return TheDataBase; }
+    void SetDefaultIDByName(const char* name) { mDefaultId = GetIDByName(name); }
 
     /* 0x0 */ char* mData;
     /* 0x4 */ int mNumItem;
