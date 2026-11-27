@@ -27,6 +27,8 @@ public:
     void updateStreamFocus();
     void updateAll();
     cCamera* getCurrentView() const { return PlayerCamera[m_uiCurrentView]; }
+    int getNumPlayers() const { return m_uiNumPlayers; }
+    cCamera* getView(unsigned int view) const { return PlayerCamera[view]; }
     unsigned int getCurrentViewNum() const { return m_uiCurrentView; }
 
     /* 0x00 */ unsigned int m_uiNumPlayers;

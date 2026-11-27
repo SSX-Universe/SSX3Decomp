@@ -63,6 +63,7 @@ public:
     void snapResultAlgorithm();
     void updateStreamFocus();
     bool isStreamReady() { return bStreamIsReady; }
+    cChaseCameraController* getChaseController() { return ChaseController; }
 
     /* 0xA0 */ cCameraController* Controller;
     /* 0xA4 */ cManualCameraController* ManualController;

@@ -96,6 +96,7 @@ public:
     void switchCamera_Chapter();
     void switchCamera_Volume(eCamAlgoType type, cCTAction* action, float blendTime);
     void switchCamera_UserChange(eCamAlgoType type);
+    void switchCamera_ReplayToggle(eCamAlgoType type);
     bool shouldDoExtraGroundTest();
     void createChaseAlgorithmCut(eCamAlgoType type, cCTAction* action);
     void createChaseAlgorithmBlend(eCamAlgoType type, cCTAction* action, float blendTime);
