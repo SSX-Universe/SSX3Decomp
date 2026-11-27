@@ -20,6 +20,20 @@ bool cTrackFileMan::testWCBAMStartLocation(eBELocationID location)
 #endif
 
 INCLUDE_ASM("fe/debugfe", getNextWCBAMStartLocation__13cTrackFileMani);
+#ifdef SKIP_ASM
+// The next location (wrapping) that can start a world circuit or big mountain run, or -1.
+int cTrackFileMan::getNextWCBAMStartLocation(int location)
+{
+    if (NumWCBAMStartLocations == 0) {
+        return -1;
+    }
+    location = (location + 1) % NumLocations;
+    while (!LocationInfo[location].bIsWCBAMStart) {
+        location = (location + 1) % NumLocations;
+    }
+    return location;
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", getPrevWCBAMStartLocation__13cTrackFileMani);
 
