@@ -33,6 +33,7 @@ struct tResourceID;
 class cMultiParticle {
 public:
     cMultiParticle(tParticleData* data, int maxInst);
+    cMultiParticle(cBxReplayFrame* data);
     void setupMultiParticle();
     ~cMultiParticle();
     void unloadSection(unsigned int sectionId);
@@ -62,6 +63,7 @@ public:
     void remInst(int index, tResourceID resourceID);
     void unloadSection(unsigned int sectionId);
     void writeToReplayFrame(cBxReplayFrame* data);
+    void readFromReplayFrame(cBxReplayFrame* data);
     void addParticle(int index, tParticleData* data, int maxInst);
     void addInst(int index, tResourceID resourceID);
 
