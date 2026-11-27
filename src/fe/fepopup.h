@@ -131,6 +131,9 @@ public:
     virtual int handleEvent(int msg, void* pParam);
     void redrawPopup();
     void SetTextObjectsAlpha(float alpha);
+    void handlePostPending(cPopupInfo* pInfo);
+    void getTextBoxWrapSize(tPopupElement* element, t3Vector& size, float margin, bool flag);
+    void changePivot(cUIText* text, unsigned char pivot, float offset);
     void restoreElements();
     void initScreenPopup(cPopupInfo* pInfo);
     void scaleBackground(t3Vector size);
@@ -146,7 +149,9 @@ public:
     /* 0x048 */ char Unknown048[0x24];
     /* 0x06C */ cUIMenu* mpMenu;
     /* 0x070 */ cUIGroup* mpButtonGroup;
-    /* 0x074 */ char Unknown074[0x48];
+    /* 0x074 */ char Unknown074[0x4];
+    /* 0x078 */ cUIText* mpPostText;
+    /* 0x07C */ char Unknown07C[0x40];
     /* 0x0BC */ cPopupInfo info;
     /* 0x180 */ char Unknown180[0x2C];
     /* 0x1AC */ t3Vector mvPosButtons;
