@@ -1,6 +1,7 @@
 #include "common.h"
 #include "scripter/ssxscriptengine.h"
 #include "movie/movieplayer.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("scripter/videngine", __10cVidEngine);
 #ifdef SKIP_ASM
@@ -26,6 +27,30 @@ cVidEngine::~cVidEngine()
 INCLUDE_ASM("scripter/videngine", ResetVideoEngine__10cVidEngine);
 
 INCLUDE_ASM("scripter/videngine", ReadyVideo__10cVidEnginePCc);
+#ifdef SKIP_ASM
+// Opens a movie for playback; false if one is already open or it can't be played.
+bool cVidEngine::ReadyVideo(const char* fileName)
+{
+    if (mpPlayer) {
+        return false;
+    }
+    mpPlayer = new ("VidEnginePlayer", 0x100, 0) cMoviePlayer;
+    tMoviePlayOptions options;
+    options.SetDefaults();
+    options.sVideoFileName = fileName;
+    options.bFullScreen = false;
+    options.bSoundOn = true;
+    options.bPreLoad = false;
+    options.iMemType = 0x100;
+    options.iDrawLayer = GM_DRAWLAYER_GAME;
+    if (!mpPlayer->init(options)) {
+        delete mpPlayer;
+        mpPlayer = 0;
+        return false;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("scripter/videngine", PlayVideo__10cVidEngine);
 

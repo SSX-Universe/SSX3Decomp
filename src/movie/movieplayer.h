@@ -87,6 +87,8 @@ VIDEO_DRIVER* SSX_VD_create(DECODER* decoder, FRAME* frame, cGraphicsMan* graphi
 
 // How a movie is played (PSP layout; PS2 bools are 4 bytes). Size 0x24 on PS2.
 struct tMoviePlayOptions {
+    void SetDefaults();
+
     /* 0x00 */ const char* sVideoFileName;
     /* 0x04 */ const char* sAudioFileName;
     /* 0x08 */ bool bSoundOn;
@@ -110,6 +112,10 @@ extern tRealMemFuncs D_00509430; // the movie player's memory callbacks (name un
 // Plays an FMV. Only the members used by decompiled code are declared.
 class cMoviePlayer {
 public:
+    cMoviePlayer();
+    ~cMoviePlayer();
+    // Opens the movie; false if it can't be played.
+    bool init(tMoviePlayOptions& options);
     static void* SSXAllocMemFunc(const char* name, int size, int align, int offset, int flags);
     static void SSXFreeMemFunc(void* ptr);
     void startPlay();
