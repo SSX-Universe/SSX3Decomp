@@ -78,6 +78,7 @@ public:
     void copyInstance(tInstanceRecord* dst, tInstanceRecord* src);
     void freeInstance(tInstanceRecord* instance);
     tInstanceRecord* allocInstance();
+    tInstanceRecord* allocInstance(tResourceID id);
 
     /* 0x0 */ unsigned int InstanceSectionId;
     /* 0x4 */ int NumInstances;
