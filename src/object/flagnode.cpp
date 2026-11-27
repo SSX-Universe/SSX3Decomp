@@ -16,9 +16,24 @@ INCLUDE_ASM("object/flagnode", func_0034AEF8);
 
 INCLUDE_ASM("object/flagnode", func_0034AF18__Fv);
 
-INCLUDE_ASM("object/flagnode", func_0034AF20);
+INCLUDE_ASM("object/flagnode", __13tFlagSetState);
 
 INCLUDE_ASM("object/flagnode", __8cFlagSet);
+#ifdef SKIP_ASM
+cFlagSet::cFlagSet()
+{
+    mGridMesh = 0;
+    mVerts = 0;
+    for (int i = 0; i < 60; i++) {
+        mInstances[i] = 0;
+    }
+    mFrameToUpdateGrid = mgFrameToUpdateGridCounter;
+    mgFrameToUpdateGridCounter++;
+    if (mgFrameToUpdateGridCounter >= 2) {
+        mgFrameToUpdateGridCounter = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", func_0034AFB8);
 
