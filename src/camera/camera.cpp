@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "camera/camera.h"
@@ -114,6 +115,25 @@ void cCamera::resetChaseControllerSwitches()
 #endif
 
 INCLUDE_ASM("camera/camera", __7cCamerai);
+#ifdef SKIP_ASM
+cCamera::cCamera(int viewIndex)
+{
+    ManualController = new ("Manual Cam Controller", 0, 0) cManualCameraController(this);
+    ChaseController = new ("Chase Cam Controller", 0, 0) cChaseCameraController(viewIndex, this);
+    ScriptController = new ("Script Cam Controller", 0, 0) cScriptCameraController(viewIndex, this);
+    StreamFocusID = -1;
+    bStreamIsReady = false;
+    MaxShakeVariance = 0.0f;
+    DoingCamShake = false;
+    DoingCamShakeLastFrame = false;
+    DominantCamShakeType = eCST_Avalanche;
+    LastGroundMove = 0.0f;
+    LastGroundNormal = t4Vector::ZAxis;
+    LastSafePosition = t4Vector::Origin;
+    UsingSafePositionLastFrame = false;
+    LastSafePositionInvalid = true;
+}
+#endif
 
 INCLUDE_ASM("camera/camera", _$_7cCamera);
 #ifdef SKIP_ASM
