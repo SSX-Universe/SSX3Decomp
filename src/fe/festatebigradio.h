@@ -52,6 +52,14 @@ public:
     void updateCash();
     void updateFreeSongMarkers();
     void buySong(int song);
+    int getNumSongsInPlaylist() const
+    {
+        int num = 0;
+        for (int i = 0; i < 64; i++) {
+            num += (mPlaylist >> i) & 1;
+        }
+        return num;
+    }
     void generatePlayList();
     int isSongOwned(int song) const { return (mOwnedSong >> song) & 1; }
     void ownSong(int song) { mOwnedSong |= 1UL << song; }
