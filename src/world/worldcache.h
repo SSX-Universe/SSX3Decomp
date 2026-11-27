@@ -91,6 +91,7 @@ enum eBxStreamDataType {
     kBxStreamData_Material = 0,
     kBxStreamData_Patch = 1,
     kBxStreamData_Model = 2,
+    kBxStreamData_Instance = 3,
     kBxStreamData_Spline = 8,
     kBxStreamData_Num = 28,
 };
@@ -184,6 +185,19 @@ public:
         }
         return static_cast<tMaterialRecord*>(table->get(kBxStreamData_Material, id.m_Index));
     }
+    tInstanceRecord* getInstance(tResourceID id) const
+    {
+        cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
+        if (table == 0) {
+            return 0;
+        }
+        return static_cast<tInstanceRecord*>(table->get(kBxStreamData_Instance, id.m_Index));
+    }
+    int getNumInstances(unsigned int section) const
+    {
+        return mp_DataHeader->m_pSection[section].m_iTable[kBxStreamData_Instance];
+    }
+    bool isSectionLoaded(unsigned int section) { return m_WorldView.isSectionLoaded(section); }
     unsigned int getNumPatches(unsigned int section) const
     {
         return mp_DataHeader->m_pSection[section].m_iTable[kBxStreamData_Patch];
@@ -244,6 +258,26 @@ public:
 inline tModelRecord* cWorld::getModelResource(tResourceID id)
 {
     return m_pWorldCache->getModel(id);
+}
+
+inline tInstanceRecord* cWorld::getInstanceResource(tResourceID id)
+{
+    return m_pWorldCache->getInstance(id);
+}
+
+inline int cWorld::getNumInstances(unsigned int section) const
+{
+    return m_pWorldCache->getNumInstances(section);
+}
+
+inline unsigned int cWorld::getNumSections()
+{
+    return m_pWorldCache->getNumSections();
+}
+
+inline bool cWorld::isSectionLoaded(unsigned int section)
+{
+    return m_pWorldCache->isSectionLoaded(section);
 }
 
 inline tSplineRecord* cWorld::getSplineResource(tResourceID id)

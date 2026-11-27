@@ -32,6 +32,10 @@ public:
     tModelRecord* getModelResource(tResourceID id); // inline in world/worldcache.h
     tMaterialRecord* getMaterialResource(tResourceID id); // inline in world/worldcache.h
     tSplineRecord* getSplineResource(tResourceID id); // inline in world/worldcache.h
+    tInstanceRecord* getInstanceResource(tResourceID id); // inline in world/worldcache.h
+    int getNumInstances(unsigned int section) const; // inline in world/worldcache.h
+    unsigned int getNumSections(); // inline in world/worldcache.h
+    bool isSectionLoaded(unsigned int section); // inline in world/worldcache.h
     tPolyModelList* getPolyModelInfo(const tInstanceRecord* instance);
     void update();
     tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const;
