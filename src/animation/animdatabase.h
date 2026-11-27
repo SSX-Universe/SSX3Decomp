@@ -35,6 +35,8 @@ struct tAdfTag;
 class cAdfDataSource {
 public:
     cAdfDataSource(void* data);
+    // Loads a packed .adf file and reads it.
+    cAdfDataSource(const char* fileName);
     void populateFromData(void* data);
     // The animation's length in seconds (30 frames a second).
     float getLength(int anim) const { return (Anims[anim].mNumAnimFrames - 1) * (1.0f / 30.0f); }

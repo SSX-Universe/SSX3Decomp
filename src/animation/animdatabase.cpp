@@ -20,7 +20,7 @@ cAdfDataSource::cAdfDataSource(void* data)
 }
 #endif
 
-INCLUDE_ASM("animation/animdatabase", func_00311250);
+INCLUDE_ASM("animation/animdatabase", __14cAdfDataSourcePCc);
 
 INCLUDE_ASM("animation/animdatabase", populateFromData__14cAdfDataSourcePv);
 #ifdef SKIP_ASM
