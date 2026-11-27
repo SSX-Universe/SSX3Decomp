@@ -120,6 +120,16 @@ INCLUDE_ASM("be/beintmission", getCurrentCollectForPeakByChar__C19cBEMissionInte
 INCLUDE_ASM("be/beintmission", func_00153858);
 
 INCLUDE_ASM("be/beintmission", isBitSet__C19cBEMissionInterfaceiiUi);
+#ifdef SKIP_ASM
+// Whether the rider's career has the collectible bit at the current location.
+bool cBEMissionInterface::isBitSet(int rider, int bit, unsigned int poolId) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    return cBELibrary::profileLib[profile][character]
+        .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].isSet(bit);
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", func_001539A8);
 

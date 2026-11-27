@@ -299,6 +299,7 @@ extern int D_004A11E8;
 struct tBEProfileCollectBits {
     /* 0x0 */ char cTotalCollected;
     /* 0x4 */ unsigned int uiCollectedBits[2];
+    bool isSet(int bit) const { return (uiCollectedBits[bit / 32] & (1 << bit)) != 0; }
 };
 
 // A character's saved career in one profile. Size 0xF88 on the PS2 (the PSP's cBECharProfileDB is 0xF98, where

@@ -37,6 +37,7 @@ public:
     int getCurrentCollectForMnt(int rider, unsigned int kind) const;
     int getCurrentCollectByType(int rider, unsigned int kind) const;
     void setBit(int type, int bit, unsigned int poolId);
+    bool isBitSet(int rider, int bit, unsigned int poolId) const;
     bool isSessionPoint(int index, eBELocationID location) const;
     int getMissionIdx(unsigned int missionID) const;
     unsigned int getNextMissionID(unsigned int missionID) const;
