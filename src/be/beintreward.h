@@ -21,6 +21,7 @@ public:
     int countOwnedRewards(int count, const char* pOwnedBits) const;
     int getNumOwnedCheatChars(int profile, int character) const;
     void clearUserAwards() const;
+    int buySong(int profile, int character, int song, bool free) const;
     void func_001597B0(int aiIndex, int cash); // see docs/unnamed_symbols.md
 };
 
