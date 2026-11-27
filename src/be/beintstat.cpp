@@ -19,6 +19,17 @@ cBEStatInterface* cBEStatInterface::getThis()
 #endif
 
 INCLUDE_ASM("be/beintstat", submit__16cBEStatInterface);
+#ifdef SKIP_ASM
+// Saves the edited attribute levels into the profiles.
+void cBEStatInterface::submit()
+{
+    for (int character = 0; character < 10; character++) {
+        cBELibrary::profileLib[0][character].statDB = currentStat[0][character];
+        cBELibrary::profileLib[1][character].statDB = currentStat[1][character];
+        cBELibrary::profileLib[2][character].statDB = currentStat[2][character];
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", discard__16cBEStatInterface);
 

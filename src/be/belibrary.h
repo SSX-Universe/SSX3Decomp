@@ -262,6 +262,17 @@ struct tBEMissionFlags {
     unsigned int bIsShowIcon : 1;
 };
 
+// One rider set of attribute levels (PSP layout). Size 0x7.
+struct tBEStatDB {
+    /* 0x0 */ signed char cSpeed;
+    /* 0x1 */ signed char cAccel;
+    /* 0x2 */ signed char cTrick;
+    /* 0x3 */ signed char cEdging;
+    /* 0x4 */ signed char cSpin;
+    /* 0x5 */ signed char cToughness;
+    /* 0x6 */ signed char cStability;
+};
+
 // A character's saved career in one profile. Size 0xF88 on the PS2 (the PSP's cBECharProfileDB is 0xF98, where
 // mMissions is at 0x130, mTotalMoneyEarned at 0x2E0 and mCareerHighlights at 0x458). Only the members used by
 // decompiled code are declared.
@@ -282,7 +293,9 @@ public:
     /* 0xACC */ unsigned int mVisitLocFlags; // a bit per eBELocationID (PSP name, cBECharProfileDB)
     /* 0xAD0 */ char UnknownAD0[0xE8];
     /* 0xBB8 */ char mCareerHighlights[8];
-    /* 0xBC0 */ char UnknownBC0[0x370];
+    /* 0xBC0 */ char UnknownBC0[0x1F];
+    /* 0xBDF */ tBEStatDB statDB; // PSP 0x460
+    /* 0xBE6 */ char UnknownBE6[0x34A];
     /* 0xF30 */ char bPosters[6]; // owned bits
     /* 0xF36 */ char bTradingCards[15];
     /* 0xF45 */ char bConceptArts[13];
