@@ -8,6 +8,19 @@
 
 class cRider;
 class cCameraController;
+
+enum eCamShakeType {
+    eCST_Avalanche = 0,
+    eCST_MinBoost = 1,
+    eCST_MedBoost = 2,
+    eCST_MaxBoost = 3,
+    eCST_Wipeout = 4,
+    eCST_Num = 5,
+};
+
+// The settings of each shake type. The element type has no known name: of its four floats, [2] scales the
+// shake's strength and [3] is its duration.
+extern float kCamShakeValues[eCST_Num][4];
 class cManualCameraController;
 class cChaseCameraController;
 class cScriptCameraController;
@@ -65,6 +78,7 @@ public:
     void switchChaseControllerTargetRider(cRider* rider);
     void snapResultAlgorithm();
     void updateStreamFocus();
+    void shakeCamera(eCamShakeType type, float intensity, float time);
     bool isStreamReady() { return bStreamIsReady; }
     cChaseCameraController* getChaseController() { return ChaseController; }
 
@@ -76,7 +90,11 @@ public:
     /* 0xB4 */ bool bStreamIsReady;
     /* 0xB8 */ char Unknown0B8[0x8];
     /* 0xC0 */ cDEFAULT_3ChaseAlgorithm ResultAlgorithm;
-    /* 0x3C0 */ char Unknown3C0[0xA0]; // ResultAlgorithm is declared up to here
+    /* 0x3C0 */ char Unknown3C0[0x90]; // ResultAlgorithm is declared up to here
+    /* 0x450 */ eCamShakeType DominantCamShakeType; // PSP 0x440
+    /* 0x454 */ float MaxShakeVariance;             // PSP 0x444
+    /* 0x458 */ bool DoingCamShake;                 // PSP 0x448
+    /* 0x45C */ char Unknown45C[0x4];
     /* 0x460 */ float LastGroundMove; // PSP 0x44C
     /* 0x464 */ char Unknown464[0x40];
     /* 0x4A4 */ bool LastSafePositionInvalid; // PSP 0x481
