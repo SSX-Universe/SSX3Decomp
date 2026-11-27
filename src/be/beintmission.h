@@ -44,6 +44,7 @@ public:
     int getNumberMissionsOnTrack(eBELocationID location) const;
     int getNumberMissionsOnPeak(eBEPeakID peak) const;
     int getTotalCollectForSection(eBELocationID location) const;
+    int getCurrentCollectForSection(int rider, eBELocationID location) const;
     int getTotalCollectForPeak(eBEPeakID peak) const;
     // How many of a peak's collectibles one career has; see docs/unnamed_symbols.md.
     int func_00153688(int profile, eBECharacters character, eBEPeakID peak) const;
