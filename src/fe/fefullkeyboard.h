@@ -113,6 +113,8 @@ public:
     virtual void onUpdate();
 
     void updateCursor();
+    void updateViewable(bool flag);
+    void updateEdit(bool flag);
     void setScale(cUIText* pText);
     void AddCharacterEdit();
     void AddAsciiEdit(char ch);
@@ -140,7 +142,9 @@ public:
     /* 0x64 */ int miMinCharacters;
     /* 0x68 */ bool mbCapsOn; // PSP 0x60
     /* 0x6C */ bool mbShiftOn;
-    /* 0x70 */ char Unknown70[0x84];
+    /* 0x70 */ bool mbPassword;
+    /* 0x74 */ char mszEditString[64];
+    /* 0xB4 */ char mszViewableString[64];
     /* 0xF4 */ char mszPasswordString[64];
     /* 0x134 */ int miCursorPos;
     /* 0x138 */ char Unknown138[0x8];
