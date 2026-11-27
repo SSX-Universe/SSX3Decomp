@@ -245,6 +245,7 @@ public:
     void getDeviceNumberString(unsigned short* string, int device);
     void getFileName(tMCFileType type, unsigned short* name, int size);
     void writeSetFileType(tMCFileType type, int player);
+    void readSetFileType(tMCFileType type);
     void GetTitleString(int slot, unsigned short* title);
     void GetDeviceFreeString(int device, unsigned short* string);
     void GetDeviceTotalString(int device, unsigned short* string);
@@ -338,7 +339,7 @@ public:
     /* 0x0E0 */ bool mGetDir;
     /* 0x0E4 */ int mSavedSize;
     /* 0x0E8 */ int mLoadedSize;
-    /* 0x0EC */ char Unknown0EC[0x4];
+    /* 0x0EC */ int mMaxFiles;
     /* 0x0F0 */ int mSize;
     /* 0x0F4 */ char Unknown0F4[0x4];
     /* 0x0F8 */ int mFileCursor;
@@ -356,7 +357,9 @@ public:
     /* 0x128 */ bool mShowCardChangeNotify;
     /* 0x12C */ bool mRetryToInit;
     /* 0x130 */ tMCOverlayManagerState mState;
-    /* 0x134 */ char Unknown134[0x100];
+    /* 0x134 */ char Unknown134[0x80];
+    /* 0x1B4 */ unsigned short mMatch[32]; // the file name pattern a load looks for
+    /* 0x1F4 */ char Unknown1F4[0x40];
     /* 0x234 */ unsigned short mActiveTitleString[32]; // PSP 0x188
     /* 0x274 */ char Unknown274[0xC4];
     /* 0x338 */ bool mCheckCard; // PSP 0x248

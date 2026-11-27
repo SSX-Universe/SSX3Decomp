@@ -16,6 +16,7 @@ public:
     void releaseBuffer();
     void releaseReplayBuffer();
     static int getSaveGameSize();
+    static int getSaveProfileSize();
 
     static cBESaveInterface* instance;
     static bool bDoReplay;
