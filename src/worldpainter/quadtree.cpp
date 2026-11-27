@@ -1,4 +1,6 @@
 #include "common.h"
+#include <string.h>
+#include "bx/memman.h"
 #include "worldpainter/quadtree.h"
 
 INCLUDE_ASM("worldpainter/quadtree", func_002C16A8);
@@ -18,7 +20,36 @@ void cQuadTree::resolve()
 }
 #endif
 
-INCLUDE_ASM("worldpainter/quadtree", cQuadTree_getFreeNode);
+INCLUDE_ASM("worldpainter/quadtree", func_002C17D0__9cQuadTree);
+#ifdef SKIP_ASM
+// 92.97% (same behaviour): see docs/problematic_functions.md.
+// A free node's first word is the index of the next free one; node 0 ends the list.
+unsigned short cQuadTree::func_002C17D0()
+{
+    if (m_freeNodes == m_nodes) {
+        tQuadTreeNode* nodes = reinterpret_cast<tQuadTreeNode*>(
+            new ("QuadTreeNodeList", 0, 0) char[(m_numNodes + 0x400) * sizeof(tQuadTreeNode)]);
+        if (m_nodes) {
+            memcpy(nodes, m_nodes, m_numNodes * sizeof(tQuadTreeNode));
+        }
+        for (int i = m_numNodes; i < m_numNodes + 0x3FF; i++) {
+            nodes[i].m_subNode.m_children[0] = i + 1;
+        }
+        m_freeNodes = &nodes[m_numNodes];
+        nodes[m_numNodes + 0x3FF].m_subNode.m_children[0] = 0;
+        m_numNodes += 0x400;
+        if (m_nodes) {
+            delete[] m_nodes;
+        }
+        m_nodes = nodes;
+    }
+    unsigned short index = static_cast<unsigned int>(reinterpret_cast<char*>(m_freeNodes)
+                                                     - reinterpret_cast<char*>(m_nodes)) / sizeof(tQuadTreeNode);
+    m_freeNodes = &m_nodes[m_freeNodes->m_subNode.m_children[0]];
+    m_numUsedNodes++;
+    return index;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/quadtree", func_002C18E8);
 
