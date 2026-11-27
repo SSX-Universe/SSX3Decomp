@@ -28,6 +28,23 @@ cUIVector::~cUIVector()
 #endif
 
 INCLUDE_ASM("ui/uivector", setColour__9cUIVectorRC5tARGB);
+#ifdef SKIP_ASM
+// Gives every vertex the colour, with its channels truncated to whole steps of 0-255.
+void cUIVector::setColour(const tARGB& colour)
+{
+    tARGB vertexColour = colour;
+    mColour = colour;
+    if (mpVertexColour != 0) {
+        vertexColour.A = static_cast<int>(colour.A * 255.0f);
+        vertexColour.R = static_cast<int>(colour.R * 255.0f);
+        vertexColour.G = static_cast<int>(colour.G * 255.0f);
+        vertexColour.B = static_cast<int>(colour.B * 255.0f);
+        for (unsigned int i = 0; i < mAttrVector.mNumVertices; i++) {
+            mpVertexColour[i] = vertexColour;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uivector", setUIData__9cUIVectorP13tUIBaseObject);
 

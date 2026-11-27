@@ -42,6 +42,7 @@ public:
     cUIVector(cUIScreen* screen, cUIThing* parent);
     ~cUIVector();
     void update(unsigned short ev);
+    virtual void setColour(const tARGB& colour);
     virtual void getSize(t3Vector& size);
     virtual void setSize(const t3Vector& size);
 
