@@ -113,7 +113,7 @@ const luno::cLunoVar& luno::cLunoTable::get(const luno::cLunoVar& index) const
 
 INCLUDE_ASM("luno/lunotable", luno_cLunoTable_set);
 
-INCLUDE_ASM("luno/lunotable", func_002257E0);
+INCLUDE_ASM("luno/lunotable", writeToReplayFrame__CQ24luno10cLunoTableP14cBxReplayFramePCc);
 
 INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno10cLunoTableP14cBxReplayFramePCc);
 

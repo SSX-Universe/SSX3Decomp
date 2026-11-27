@@ -5,6 +5,7 @@
 
 class cWScriptProcess;
 struct tWScriptEvent;
+class cReplayFramePtr;
 
 // Names from the PSP build.
 enum tTaskState {
@@ -31,6 +32,7 @@ public:
     virtual void taskUpdate(); // slots 5 and 6 are in the PSP order
     virtual void taskEnd();
 
+    void writeToReplayFrame(cReplayFramePtr* frame);
     unsigned int getTaskId() const { return TaskId; }
     void abortTask() { State = kTaskState_End; }
 

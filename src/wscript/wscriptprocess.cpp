@@ -4,6 +4,9 @@
 #include "luno/lunotable.h"
 #include "wscript/wscripttask.h"
 #include "wscript/wscriptprocess.h"
+#include "replay/frameptr.h"
+#include "world/world.h"
+#include "world/wscriptcache.h"
 
 INCLUDE_ASM("wscript/wscriptprocess", __15cWScriptProcessP11cWScriptManUiPC19tWScriptProcessData);
 
@@ -321,6 +324,23 @@ const char* cWScriptProcess::getScriptCode(tResourceID scriptId) const
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", writeToReplayFrame__15cWScriptProcessP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Saves the state, the local table (its strings relative to the section's scripts) and each task.
+void cWScriptProcess::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    const cWScriptProcessState* state = this;
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cWScriptProcessState));
+    const tWScriptHeader* scriptBase = cWorld::getTheWorld()->getWScriptCache()->getScriptBase(SectionId);
+    int hasLocal = Local != 0;
+    frame->write(reinterpret_cast<const char*>(&hasLocal), sizeof(hasLocal));
+    if (hasLocal) {
+        Local->writeToReplayFrame(frame, reinterpret_cast<const char*>(scriptBase));
+    }
+    for (int i = 0; i < NumTasks; i++) {
+        Tasks[i].writeToReplayFrame(frame);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", readFromReplayFrame__15cWScriptProcessP15cReplayFramePtr);
 
@@ -358,7 +378,7 @@ INCLUDE_ASM("wscript/wscriptprocess", func_003086F0);
 
 INCLUDE_ASM("wscript/wscriptprocess", func_00308720);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00308760);
+INCLUDE_ASM("wscript/wscriptprocess", writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr);
 
 INCLUDE_ASM("wscript/wscriptprocess", func_00308798);
 
