@@ -16,6 +16,8 @@ public:
 
     void displayStatus();
     void hideDeleteButton(bool hide);
+    // One flag for the load screen, one for the others.
+    void hideMainButton(bool hideOnLoad, bool hideOtherwise);
     void displayOn();
     void displayOff();
     void initGeneral();
