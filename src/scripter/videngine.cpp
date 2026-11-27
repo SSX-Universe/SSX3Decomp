@@ -2,6 +2,12 @@
 #include "scripter/ssxscriptengine.h"
 #include "movie/movieplayer.h"
 #include "bx/memman.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
+#include "render/graphicsman.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
+#include "visualfx/cutscenetransitionman.h"
 
 INCLUDE_ASM("scripter/videngine", __10cVidEngine);
 #ifdef SKIP_ASM
@@ -25,6 +31,28 @@ cVidEngine::~cVidEngine()
 #endif
 
 INCLUDE_ASM("scripter/videngine", ResetVideoEngine__10cVidEngine);
+#ifdef SKIP_ASM
+// Closes the movie. If it was playing, undoes what PlayVideo did.
+void cVidEngine::ResetVideoEngine()
+{
+    if (mpPlayer != 0) {
+        delete mpPlayer;
+        if (mIsPlaying != 0) {
+            cPauseState::pop();
+            cAudioInterface::bxAudio()->ResumeSFX();
+            cGraphicsMan::TheGraphicsMan->unknownSlot40(mSavedDisplayMode);
+            if (mRestoreCutSceneMode != 0) {
+                mRestoreCutSceneMode = 0;
+                SSXApp->getGame()->getCutSceneTransitionman()->ForceToCutSceneMode();
+            }
+        }
+    }
+    mpPlayer = 0;
+    mIsPlaying = 0;
+    mFrameUpdated = false;
+    mNumPause = 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/videngine", ReadyVideo__10cVidEnginePCc);
 #ifdef SKIP_ASM
