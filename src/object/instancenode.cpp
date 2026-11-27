@@ -223,6 +223,27 @@ tInstanceRecord* cInstanceMan::allocInstance()
 #endif
 
 INCLUDE_ASM("object/instancenode", allocInstance__12cInstanceManG11tResourceID);
+#ifdef SKIP_ASM
+// Takes the free record at the ID's index, if it is on the free list, as allocInstance() does the first one.
+tInstanceRecord* cInstanceMan::allocInstance(tResourceID id)
+{
+    tInstanceList** link = &FreeInstances;
+    for (tInstanceList* node = *link; node != 0; node = node->Next) {
+        if (reinterpret_cast<tInstanceManRecord*>(node) - Instances == id.m_Index) {
+            *link = node->Next;
+
+            tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(node);
+            instance->m_RID.m_Section = InstanceSectionId;
+            int index = reinterpret_cast<tInstanceManRecord*>(instance) - Instances;
+            instance->m_RID.m_ID = instance->m_RID.m_Section | (index << 8);
+            instance->m_iFlags |= 0x2000;
+            return instance;
+        }
+        link = &node->Next;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", freeInstance__12cInstanceManP15tInstanceRecord);
 #ifdef SKIP_ASM
