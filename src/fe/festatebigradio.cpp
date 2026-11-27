@@ -12,6 +12,10 @@
 #include "be/beintreward.h"
 #include "sound/ssxaudio.h"
 #include "sound/audiointerface.h"
+#include "fe/felocale.h"
+#include "bx/memman.h"
+#include "ustr.h"
+#include "util/bxustr.h"
 INCLUDE_ASM("fe/festatebigradio", __20cFEStateAudioOptionsP9cUIEnginecb);
 
 INCLUDE_ASM("fe/festatebigradio", onCreateScreen__20cFEStateAudioOptions);
@@ -243,6 +247,20 @@ void cFEStateRequestLine::updatePlayListArrows()
 INCLUDE_ASM("fe/festatebigradio", updateCurrentlyPlaying__19cFEStateRequestLine);
 
 INCLUDE_ASM("fe/festatebigradio", updatePlayListCounter__19cFEStateRequestLine);
+#ifdef SKIP_ASM
+// 93.32%: the locale-call register pattern (see docs/problematic_functions.md).
+void cFEStateRequestLine::updatePlayListCounter()
+{
+    const unsigned short* format = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_OVRCMNSongsInList"));
+    unsigned short* text = new ("disconnected_from_serverErrorString", 0x100, 0)
+        unsigned short[USTR_length(format) + 5];
+    sprintf(text, format, getNumSongsInPlaylist());
+    mpNumSongs->setUnicodeString(text);
+    if (text != 0) {
+        delete[] text;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", updateHelpText__19cFEStateRequestLinei);
 
