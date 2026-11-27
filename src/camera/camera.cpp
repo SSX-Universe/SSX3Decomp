@@ -2,6 +2,7 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "camera/camera.h"
+#include "replay/replay.h"
 #include "camera/cameracontroller.h"
 #include "camera/trigger/cameratriggerman.h"
 
@@ -170,6 +171,31 @@ INCLUDE_ASM("camera/camera", func_0015E050);
 INCLUDE_ASM("camera/camera", func_0015E2A8);
 
 INCLUDE_ASM("camera/camera", shakeCamera__7cCamera13eCamShakeTypeff);
+#ifdef SKIP_ASM
+// Starts a shake unless a stronger one is running; during playback only the avalanche shakes. With a time
+// given, the strength fades from full at half the type's duration to nothing at all of it.
+void cCamera::shakeCamera(eCamShakeType type, float intensity, float time)
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback() &&
+        (type == eCST_MinBoost || type == eCST_MedBoost || type == eCST_MaxBoost || type == eCST_Wipeout)) {
+        return;
+    }
+    float duration = kCamShakeValues[type][3];
+    float scale;
+    if (time > 0.0f && duration > 0.0f) {
+        float fade = 2.0f - 2.0f * time / duration;
+        scale = (0.0f <= (fade <= 1.0f ? fade : 1.0f)) ? (fade <= 1.0f ? fade : 1.0f) : 0.0f;
+    } else {
+        scale = 1.0f;
+    }
+    float variance = intensity * scale * kCamShakeValues[type][2];
+    if (MaxShakeVariance < variance) {
+        DominantCamShakeType = type;
+        MaxShakeVariance = variance;
+    }
+    DoingCamShake = true;
+}
+#endif
 
 INCLUDE_ASM("camera/camera", applyCameraShake__7cCamera);
 
