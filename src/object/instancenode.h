@@ -44,7 +44,9 @@ struct tInstanceRecord {
     /* 0x8 */ int m_iFlags;
     /* 0xC */ cInstanceNode* m_pActiveNode;
     /* 0x10 */ t4Matrix m_fmTransform;
-    /* 0x50 */ char Unknown50[0x28];
+    /* 0x50 */ char Unknown50[0x10]; // m_fvBSphere in the PSP build
+    /* 0x60 */ t3Vector m_fvMin;
+    /* 0x6C */ t3Vector m_fvMax;
     /* 0x78 */ tResourceID m_RID;
     // 0x7C-0x7F are reset to 0, 0xFF and -1 when the instance manager creates its records.
     /* 0x7C */ unsigned char Unknown7C;

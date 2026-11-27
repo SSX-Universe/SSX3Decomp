@@ -171,6 +171,33 @@ inline float operator~(const t4Vector& a)
     return result;
 }
 
+// The dot product of all four components (t4vect::operator* in the PSP build).
+inline float operator*(const t4Vector& a, const t4Vector& b)
+{
+    float result;
+    int bits;
+    asm("lqc2 $vf3, %2
+"
+        "lqc2 $vf5, %3
+"
+        "vaddw.x $vf6, $vf0, $vf0w
+"
+        "vmul.xyzw $vf4, $vf3, $vf5
+"
+        "vadday.x ACC, $vf4, $vf4y
+"
+        "vmaddaz.x ACC, $vf6, $vf4z
+"
+        "vmaddw.x $vf4, $vf6, $vf4w
+"
+        "qmfc2.ni %1, $vf4
+"
+        "mtc1 %1, %0"
+        : "=f"(result), "=r"(bits)
+        : "m"(a), "m"(b));
+    return result;
+}
+
 // An axis-aligned bounding box (names from the PSP debug info). Size 0x20.
 struct tBoundBox {
     tBoundBox() {}
@@ -244,6 +271,9 @@ struct __attribute__((aligned(16))) t4Matrix {
                      : "r"(this), "f"(scale)
                      : "memory");
     }
+
+    // The translation row (t4mat::getOffset in the PSP build).
+    t4Vector getOffset() const { return *reinterpret_cast<const t4Vector*>(Unknown00[3]); }
 
     // Sets the translation row (t4mat::setOffset in the PSP build).
     void setOffset(const t4Vector& offset) { *reinterpret_cast<t4Vector*>(Unknown00[3]) = offset; }
