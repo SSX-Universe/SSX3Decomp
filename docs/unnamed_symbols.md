@@ -196,3 +196,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - intersect/tree: `D_004FF640`, eight t4Vectors that `SphereTree::init` copies into `axis`.
 - `0x001567B8` `cBEProfileLib::func_001567B8(int)`: calls func_00151600(record, index, argument) on each of the ten character records of a profile row (cBELibrary::newProfile passes 1; loadData calls it too).
 - `func_0028F2C0` (cSSXAudio member, sound/ssxmusic): cReplay::stopReplay calls it when leaving a normal (not auto or instant) replay.
+- replay/playbackman: `D_004A3410` (directory string pointer) and `D_004A3418` (path format pointer), used by the cPlaybackMan constructor to open playback.big.
