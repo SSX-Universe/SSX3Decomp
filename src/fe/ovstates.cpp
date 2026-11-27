@@ -155,6 +155,24 @@ INCLUDE_ASM("fe/ovstates", func_0020DBD0);
 INCLUDE_ASM("fe/ovstates", onCreateScreen__15cOVState_REPLAY);
 
 INCLUDE_ASM("fe/ovstates", onWidgetCreate__15cOVState_REPLAYP8cUIThing);
+#ifdef SKIP_ASM
+// Tags the three replay widgets; a loaded replay's first one is also turned off and hidden.
+void cOVState_REPLAY::onWidgetCreate(cUIThing* thing)
+{
+    if (thing->getHashName() == GetHashValue32("option_savereplay")) {
+        thing->setMiscData(0);
+        if (SSXApp->getGame()->getReplay()->Loaded) {
+            thing->setEnabled(false);
+            thing->setStatic(true);
+            thing->setVisible(false);
+        }
+    } else if (thing->getHashName() == GetHashValue32("option_exitreplay")) {
+        thing->setMiscData(1);
+    } else if (thing->getHashName() == GetHashValue32("option_continue")) {
+        thing->setMiscData(2);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", onWidgetMenu__15cOVState_REPLAYP7cUIMenuUiUi);
 #ifdef SKIP_ASM
