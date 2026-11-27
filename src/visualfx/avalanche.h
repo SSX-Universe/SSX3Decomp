@@ -20,7 +20,11 @@ struct tAvalancheNode {
     /* 0x0F2 */ char Unknown0F2[0x2];
     /* 0x0F4 */ tAvalancheNode* m_next;
     /* 0x0F8 */ tInstanceRecord* m_instance;
-    /* 0x0FC */ char Unknown0FC[0x18];
+    /* 0x0FC */ char Unknown0FC[0x4]; // m_history
+    /* 0x100 */ float m_life; // in frames, like the fade times
+    /* 0x104 */ float m_fadein;
+    /* 0x108 */ float m_fadeout;
+    /* 0x10C */ char Unknown10C[0x8]; // m_speed, m_radius
     /* 0x114 */ tActiveAvalancheNode* m_activeNode;
     /* 0x118 */ char Unknown118[0x8];
 };
@@ -29,7 +33,12 @@ struct tAvalancheNode {
 struct tActiveAvalancheNode {
     void end(bool force);
 
-    /* 0x000 */ char Unknown000[0xD0];
+    void calculateScale(float currTime);
+
+    /* 0x000 */ char Unknown000[0xB0];
+    /* 0x0B0 */ float m_objectScale;
+    /* 0x0B4 */ float m_emitterAlphaScale;
+    /* 0x0B8 */ char Unknown0B8[0x18];
     /* 0x0D0 */ cDynamicColourEmitter m_emitter;
     /* 0x2E0 */ tAvalancheNode* m_node;
     /* 0x2E4 */ tActiveAvalancheNode* m_next;
