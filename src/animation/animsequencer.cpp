@@ -6,6 +6,31 @@
 #include "eamath.h"
 
 INCLUDE_ASM("animation/animsequencer", __13cAnimSequencei);
+#ifdef SKIP_ASM
+cAnimSequence::cAnimSequence(int sequenceID)
+{
+    SequenceID = sequenceID;
+    for (int i = 0; i < 3; i++) {
+        SubAnims[i].IsActive = false;
+    }
+    OrientationOffset = tPose::Identity;
+    IsFlipped = false;
+    Priority = 0;
+    Mask = static_cast<unsigned long>(-1);
+    TimeScale = 1.0f;
+    WeightTimer = 0.0f;
+    CurrentWeight = 1.0f;
+    TargetWeight = 1.0f;
+    IsFadeOutExpire = false;
+    EndFadeTime = 0.0f;
+    StartFadeTime = 0.0f;
+    EventFlags.IsJustChanged = 0;
+    EventFlags.IsSet = 0;
+    Triggers = 0;
+    EndEvent = false;
+    CheckTriggersAtCurrentFrame = false;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", updateSubAnim__13cAnimSequenceif);
 

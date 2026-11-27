@@ -2,6 +2,7 @@
 #define ANIMATION_ANIMSEQUENCER_H
 
 #include "common.h"
+#include "animation/animmodel.h"
 
 class cBxReplayFrame;
 
@@ -30,6 +31,8 @@ public:
 
     // One of the sequence's blended animations. Size 0x1C.
     struct tSubAnim {
+        tSubAnim() {} // empty: retail keeps the array constructor loop setup
+
         /* 0x00 */ tAnimID AnimID;
         /* 0x04 */ float Time;
         /* 0x08 */ float TimeScale;
@@ -69,7 +72,11 @@ public:
 
     /* 0x00 */ int SequenceID;
     /* 0x04 */ tSubAnim SubAnims[3];
-    /* 0x58 */ char Unknown58[0x3C];  // OrientationOffset, IsFlipped, Priority, Mask, TimeScale
+    /* 0x60 */ tPose OrientationOffset;
+    /* 0x80 */ bool IsFlipped;
+    /* 0x84 */ int Priority;
+    /* 0x88 */ unsigned long Mask; // 64-bit on the EE
+    /* 0x90 */ float TimeScale;
     /* 0x94 */ float CurrentWeight;
     /* 0x98 */ float TargetWeight;
     /* 0x9C */ float WeightTimer;
