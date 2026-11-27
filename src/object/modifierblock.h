@@ -18,6 +18,7 @@ struct tInstanceRecord;
 class cUVScrollModifier {
 public:
     cUVScrollModifier(const tAddUVScrollData& data);
+    void update();
 
     /* 0x00 */ char Unknown00[0x50];
 };
@@ -26,6 +27,7 @@ public:
 class cTexFlipModifier {
 public:
     cTexFlipModifier(const tAddTexFlipData& data, tInstanceRecord* instance);
+    void update();
 
     /* 0x00 */ char Unknown00[0xE8];
 };

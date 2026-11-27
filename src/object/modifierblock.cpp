@@ -63,6 +63,27 @@ void tModifierBlock::setRadius(float radius)
 #endif
 
 INCLUDE_ASM("object/modifierblock", preUpdate__14tModifierBlock);
+#ifdef SKIP_ASM
+// Updates each modifier; a physics modifier that is no longer active is removed.
+void tModifierBlock::preUpdate()
+{
+    if (RootTransform) {
+        RootTransform->update();
+    }
+    if (UVScroll) {
+        UVScroll->update();
+    }
+    if (TexFlip) {
+        TexFlip->update();
+    }
+    if (Physics) {
+        Physics->update();
+        if (!Physics->isActive()) {
+            remPhysicsModifier();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", postUpdate__14tModifierBlock);
 
