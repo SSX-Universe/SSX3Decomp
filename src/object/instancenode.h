@@ -22,9 +22,13 @@ struct tCollideModelRecord {
     /* 0x8 */ tPolyModelList* m_pPolyModelList;
 };
 
-// An instance's collision record.
+// An instance's collision record (PSP layout). Size 0x10.
 struct tCollideRecord {
-    /* 0x0 */ char Unknown0[0xC];
+    tCollideRecord() { InstanceScriptId.m_ID = 0xFFFFFFFF; }
+
+    /* 0x0 */ int Method;
+    /* 0x4 */ int InitFlags;
+    /* 0x8 */ tResourceID InstanceScriptId;
     /* 0xC */ tCollideModelRecord* CollideModel;
 };
 

@@ -516,3 +516,13 @@ t2Vector local or from mPosition + offset, graphics manager pointers in locals.
 Tried: a ternary and an if-statement for the clamp, with and without a local for the scaled value (the
 ternary with a local is best), `value >= 0.0f` and `0.0f <= value`, `255.0f * x` operand order, an integer
 0 for the false arm, and a static inline clamp helper (worse, 80.7%).
+## cChunkResolve::cChunkResolve (world/chunkresolve, 0x003AA2F0) - 87.14%
+
+`__13cChunkResolve`. Same behaviour. Retail stores 0xFFFFFFFF to `dummy.Collide.InstanceScriptId` through the
+absolute symbol (lui/ori in $v0), then -1 to `CollideModel` through $s0 with a second register, and keeps a
+third -1 for `SurfaceType`. Our build stores both through $s0 in the other order or merges the constants.
+
+Tried (about 37 variants): `tResourceID::Invalid()`, `m_ID` with a literal, an unsigned local, and tResourceID
+locals (the trick from #1952 does not help here), each combined with a direct store, a store through
+`m_pDummyCollideRecord`, local record pointers and an int reference for `CollideModel`. The best variant reaches
+87.22% with a local record pointer, which reads worse.

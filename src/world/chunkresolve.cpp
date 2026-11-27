@@ -4,8 +4,34 @@
 #include "world/worldinterface.h"
 #include "world/worldcache.h"
 #include "bx/memman.h"
+#include "realmem.h"
 
 INCLUDE_ASM("world/chunkresolve", __13cChunkResolve);
+#ifdef SKIP_ASM
+// 87.14%, see docs/problematic_functions.md: the two all-ones stores are emitted differently.
+// Sets up the one shared collision record that instances without their own use.
+cChunkResolve::cChunkResolve()
+{
+    mp_World = 0;
+
+    static tInstCollideRecord dummy;
+    m_pDummyCollideRecord = &dummy.Collide;
+    MEM_fill(&dummy, 0, sizeof(dummy));
+    dummy.Collide.InstanceScriptId = tResourceID::Invalid();
+    dummy.Collide.CollideModel = reinterpret_cast<tCollideModelRecord*>(-1);
+    dummy.Collide.Method = 0;
+    for (int i = 0; i < 24; i++) {
+        dummy.Mesh[i].Mass = 1000.0f;
+        dummy.Mesh[i].Elasticity = 0.5f;
+        dummy.Mesh[i].Flags = 0;
+        dummy.Mesh[i].SurfaceType = -1;
+    }
+    dummy.Collide.InitFlags |= 1;
+    dummy.Collide.InitFlags &= ~4u;
+    dummy.Collide.InitFlags |= 2;
+    dummy.Collide.InitFlags <<= 16;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", resolveModel__13cChunkResolveP12tModelRecord);
 #ifdef SKIP_ASM
