@@ -360,5 +360,5 @@ bool tModifierBlock::findRail(tResourceID splineId)
 
 INCLUDE_ASM("object/modifierblock", writeToReplayFrame__14tModifierBlockP14cBxReplayFrame);
 
-INCLUDE_ASM("object/modifierblock", tModifierBlock_readFromReplayFrame);
+INCLUDE_ASM("object/modifierblock", readFromReplayFrame__14tModifierBlockP14cBxReplayFrame);
 
