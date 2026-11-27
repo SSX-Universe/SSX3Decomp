@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,936 | 19.43% |
+| Matching | 2,938 | 19.45% |
 | Partial | 58 | 0.38% |
-| Not started | 12,113 | 80.18% |
+| Not started | 12,111 | 80.17% |
 | **Total** | **15,107** | |
 
-Code matched: 264,616 of 3,322,348 bytes (7.96%).
+Code matched: 265,144 of 3,322,348 bytes (7.98%).
 
 ## Per-file summary
 
@@ -133,6 +133,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatetitle` | 7 | 0 | 0 | 7 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
+| `scripter/videngine` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `ui/uimenu` | 7 | 0 | 7 | 14 |
 | `visualfx/crowdrender2d` | 3 | 4 | 1 | 8 |
@@ -143,13 +144,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/memman` | 6 | 0 | 0 | 6 |
 | `main/ssxapp` | 6 | 0 | 11 | 17 |
 | `scripter/scsndmgr` | 6 | 0 | 2 | 8 |
-| `scripter/videngine` | 6 | 0 | 1 | 7 |
 | `sound/audiointerface` | 6 | 0 | 3 | 9 |
 | `ui/uivector` | 6 | 0 | 4 | 10 |
 | `visualfx/splashfx` | 6 | 0 | 13 | 19 |
 | `visualfx/worldlightman` | 6 | 0 | 6 | 12 |
 | `ai/airpredictor` | 5 | 0 | 1 | 6 |
 | `be/beintcharacter` | 5 | 0 | 3 | 8 |
+| `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `fe/ovstateprofile` | 5 | 0 | 8 | 13 |
 | `input/inputmap` | 5 | 0 | 2 | 7 |
 | `input/padcache` | 5 | 0 | 2 | 7 |
@@ -166,7 +167,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `camera/cameraalgorithms` | 4 | 0 | 2 | 6 |
 | `fe/ovstatelodge` | 4 | 0 | 1 | 5 |
-| `fe/ovstatemission` | 4 | 0 | 2 | 6 |
 | `fe/ovstaterewardslist` | 4 | 0 | 4 | 8 |
 | `object/flexrailnode` | 3 | 1 | 22 | 26 |
 | `object/railmannode` | 3 | 1 | 3 | 7 |
@@ -6758,11 +6758,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatemission`
 
-4 matching, 0 partial, 2 not started (6 total)
+5 matching, 0 partial, 1 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVState_BIGCHALLENGE_START::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
+| `cOVState_BIGCHALLENGE_START::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.81% | 280 |
 | `cOVState_BIGCHALLENGE_START::onGainTransition(bool)` | Matching | 99.50% | 200 |
 | `cOVState_BIGCHALLENGE_START::onCreateScreen` | Matching | 96.07% | 112 |
 | `cOVState_BIGCHALLENGE_START::onWidgetCreate(cUIThing *)` | Matching | 95.38% | 104 |
@@ -8763,12 +8764,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/videngine`
 
-6 matching, 0 partial, 1 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cVidEngine::RenderVideo` | Matching | 100.00% | 128 |
 | `cVidEngine::~cVidEngine(void)` | Matching | 99.50% | 80 |
+| `cVidEngine::PlayVideo` | Matching | 98.13% | 248 |
 | `cVidEngine::ResetVideoEngine` | Matching | 97.98% | 208 |
 | `cVidEngine::ReadyVideo(char const *)` | Matching | 97.71% | 192 |
 | `cVidEngine::UpdateVideo` | Matching | 95.45% | 88 |
