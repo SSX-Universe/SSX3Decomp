@@ -323,6 +323,23 @@ INCLUDE_ASM("be/beintstat", func_001493D8);
 INCLUDE_ASM("be/beintstat", func_001494C0);
 
 INCLUDE_ASM("be/beintstat", getSpinAttrib__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+float cBEStatInterface::getSpinAttrib(int rider, int level) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    if (cBENewPlayerInterface::isMissionMan(rider)) {
+        return 0.5f;
+    }
+    int value;
+    if (level > 0) {
+        value = level;
+    } else {
+        value = currentStat[profile][character].cSpin / 5;
+    }
+    return static_cast<float>(value) / cBELibrary::statDefault[character].cMaxSpin;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", getTrickAttrib__C16cBEStatInterfaceii);
 #ifdef SKIP_ASM
