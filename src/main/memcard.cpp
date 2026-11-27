@@ -1554,6 +1554,14 @@ void cMCOverlayManager::UpdateCardDamaged()
 INCLUDE_ASM("main/memcard", func_00240FB0);
 
 INCLUDE_ASM("main/memcard", WriteFile__17cMCOverlayManagerPCUsPci);
+#ifdef SKIP_ASM
+void cMCOverlayManager::WriteFile(const unsigned short* name, char* data, int size)
+{
+    mSaveInProgress = true;
+    mpMemCard->StartFileSlotWrite(name, data, size);
+    mSavedSize = size;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", func_00241050);
 
