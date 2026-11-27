@@ -86,6 +86,29 @@ void tModifierBlock::preUpdate()
 #endif
 
 INCLUDE_ASM("object/modifierblock", postUpdate__14tModifierBlock);
+#ifdef SKIP_ASM
+// Updates the effects and rails (each may unlink itself), then the root transform modifier's post-update.
+void tModifierBlock::postUpdate()
+{
+    if (Effect.getNext()) {
+        cEffectLink* next;
+        for (cEffectLink* link = Effect.getNext(); link; link = next) {
+            next = link->getNext();
+            static_cast<cEffectModifier*>(link)->update();
+        }
+    }
+    if (Rail.Next) {
+        cRailLink* next;
+        for (cRailLink* link = Rail.Next; link; link = next) {
+            next = link->Next;
+            link->update();
+        }
+    }
+    if (RootTransform) {
+        RootTransform->postUpdate();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", render__14tModifierBlock);
 #ifdef SKIP_ASM
