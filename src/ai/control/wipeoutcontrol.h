@@ -5,6 +5,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+struct tWipeoutCmd;
+
 // Getting up after a wipeout: its saved state. Only the members used by decompiled code are declared.
 class cWipeoutControlState {
 public:
@@ -27,6 +29,7 @@ public:
 // virtually; its pointer to the shared cRider comes after its own state (0x80). Size 0x90 on the PS2 (without cRider).
 class cWipeoutControl : public cWipeoutControlState, virtual public cRider {
 public:
+    void update(const tWipeoutCmd& cmd);
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
     void updateLaunch();

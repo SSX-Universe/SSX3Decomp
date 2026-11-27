@@ -5,6 +5,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+struct tFinishLineCmd;
+
 // The finish line control's saved state (PSP name). Size 0x4.
 class cFinishLineControlState {
 public:
@@ -24,6 +26,7 @@ public:
 // virtually; its pointer to the shared cRider comes after its own state (0x4). Size 0x10 on the PS2 (without cRider).
 class cFinishLineControl : public cFinishLineControlState, virtual public cRider {
 public:
+    void update(const tFinishLineCmd& cmd);
     void gainFocus(eControlState prev);
 };
 

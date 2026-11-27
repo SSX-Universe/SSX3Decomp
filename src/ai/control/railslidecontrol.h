@@ -32,6 +32,7 @@ public:
 // virtually; its pointer to the shared cRider comes after its own state. Size 0x10 on the PS2 (without cRider).
 class cRailslideControl : public cRailslideControlState, virtual public cRider {
 public:
+    void update(const tRailslideCmd& cmd);
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
     void chooseRailSpin(bool unknown);

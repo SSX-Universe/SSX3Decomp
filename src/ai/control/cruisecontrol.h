@@ -5,10 +5,13 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+struct tCruiseCmd;
+
 // One of cRiderHandler's control states (PSP name). Like every motion and control class it derives from cRider
 // virtually; its pointer to the shared cRider comes after its own state. Size 0x10 on the PS2 (without cRider).
 class cCruiseControl : virtual public cRider {
 public:
+    void update(const tCruiseCmd& cmd);
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
     bool func_00131CC0(); // see docs/unnamed_symbols.md

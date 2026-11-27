@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/riderhandler.h"
+#include "replay/replaycache.h"
 
 INCLUDE_ASM("ai/riderhandler", __13cRiderHandler);
 
@@ -212,6 +213,56 @@ void cRiderHandler::gainControlState(eControlState state)
 #endif
 
 INCLUDE_ASM("ai/riderhandler", updateControl__13cRiderHandlerRC11tControlCmd);
+#ifdef SKIP_ASM
+// tControlCmd only declares the cruise and void variants so far; the others are viewed through casts.
+void cRiderHandler::updateControl(const tControlCmd& cmd)
+{
+    switch (ControlState) {
+    case CS_Cruise:
+        cCruiseControl::update(cmd.CruiseCmd);
+        break;
+    case CS_BoardPress:
+        cBoardPressControl::update(reinterpret_cast<const tBoardPressCmd&>(cmd));
+        break;
+    case CS_Prewind:
+        cPrewindControl::update(reinterpret_cast<const tPrewindCmd&>(cmd));
+        break;
+    case CS_Bump:
+        cBumpControl::update(reinterpret_cast<const tBumpCmd&>(cmd));
+        break;
+    case CS_NaturalAir:
+        cNaturalAirControl::update(reinterpret_cast<const tNaturalAirCmd&>(cmd));
+        break;
+    case CS_Spin:
+        cSpinControl::update(reinterpret_cast<const tSpinCmd&>(cmd));
+        break;
+    case CS_Gate:
+        cGateControl::update(reinterpret_cast<const tGateCmd&>(cmd));
+        break;
+    case CS_Railslide:
+        cRailslideControl::update(reinterpret_cast<const tRailslideCmd&>(cmd));
+        break;
+    case CS_Wipeout:
+        cWipeoutControl::update(reinterpret_cast<const tWipeoutCmd&>(cmd));
+        break;
+    case CS_Reset:
+        cResetControl::update(reinterpret_cast<const tResetCmd&>(cmd));
+        break;
+    case CS_FinishLine:
+        cFinishLineControl::update(reinterpret_cast<const tFinishLineCmd&>(cmd));
+        break;
+    case CS_Handplant:
+        cHandplantControl::update(reinterpret_cast<const tHandplantCmd&>(cmd));
+        break;
+    case CS_UberGrind:
+        cUberGrindControl::update(reinterpret_cast<const tUberGrindCmd&>(cmd));
+        break;
+    case CS_Void:
+        cVoidControl::update(cmd.VoidCmd);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/riderhandler", func_00111830);
 
