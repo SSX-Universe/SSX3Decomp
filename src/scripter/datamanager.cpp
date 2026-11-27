@@ -49,4 +49,26 @@ void* cDataManager::AttachData(const char* name, void* data, int size)
 #endif
 
 INCLUDE_ASM("scripter/datamanager", DetachData__12cDataManagerPv);
+#ifdef SKIP_ASM
+// data is the instance AttachData returned. A BIG file detaches its members first. Returns the data block.
+void* cDataManager::DetachData(void* data)
+{
+    tDataInstanceInfo* instance = static_cast<tDataInstanceInfo*>(data);
+    if (instance->pNext) {
+        tDataInstanceInfo* member = instance->pNext;
+        while (member) {
+            tDataInstanceInfo* next = member->pNext;
+            OnDetachData(member->pData, member->dataSize, member->pUserData1, member->pUserData2);
+            AddToEmptyInstanceList(member);
+            member = next;
+        }
+        OnDetachDataBigFile(instance->pData, instance->dataSize, instance->pUserData1, instance->pUserData2);
+    } else {
+        OnDetachData(instance->pData, instance->dataSize, instance->pUserData1, instance->pUserData2);
+    }
+    void* block = instance->pData;
+    AddToEmptyInstanceList(instance);
+    return block;
+}
+#endif
 
