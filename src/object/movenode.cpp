@@ -450,6 +450,19 @@ bool cMoveNode::hasFocusCount() const
 #endif
 
 INCLUDE_ASM("object/movenode", incFocusCount__9cMoveNodeP15tInstanceRecord);
+#ifdef SKIP_ASM
+// Only a node moved along several splines counts focus.
+int cMoveNode::incFocusCount(tInstanceRecord* instance)
+{
+    if (ModifierBlock) {
+        cTransformModifier* transform = ModifierBlock->getTransformModifier();
+        if (transform && transform->getTransformType() == 2) { // a multi-spline modifier
+            return static_cast<cMultiSplineModifier*>(ModifierBlock->getTransformModifier())->incFocusCount(instance);
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", decFocusCount__9cMoveNodeP15tInstanceRecord);
 
