@@ -76,6 +76,7 @@ public:
     void setCash(int cash) { mMoney = cash; }
     void setCreditsLeft(int credits) { mCreditsLeft = credits; }
     void initBuySongByCredit(const char* name, int credits);
+    void initBuySong(const char* name, int cost, int cash);
     // Element type 2 is a literal string, 3 a string ID.
     void setItemType(unsigned int stringID)
     {

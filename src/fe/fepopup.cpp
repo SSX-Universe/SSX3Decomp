@@ -394,6 +394,17 @@ void cBuyPopupInfo::initBuySongByCredit(const char* name, int credits)
 #endif
 
 INCLUDE_ASM("fe/fepopup", initBuySong__13cBuyPopupInfoPCcii);
+#ifdef SKIP_ASM
+void cBuyPopupInfo::initBuySong(const char* name, int cost, int cash)
+{
+    setItemType(GetHashValue32("kT_OVRSong"));
+    setItemName(name);
+    setQuestion(GetHashValue32("kT_16BuyMusicTrack"));
+    setCreditsLeft(-1);
+    setCost(cost);
+    setCash(cash);
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", func_001CAA18);
 
