@@ -111,7 +111,7 @@ compiler_type = "gcc"
 """)
 
 _INCLUDE_RE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
-_ASM_RE = re.compile(r'INCLUDE_(?:ASM|RODATA)\("([^"]+)",\s*(\w+)\)')
+_ASM_RE = re.compile(r'INCLUDE_(?:ASM|RODATA)\("([^"]+)",\s*([^)\s]+)\s*\)')
 _dep_cache: Dict[str, Set[str]] = {}
 
 
@@ -156,7 +156,8 @@ def source_deps(path: str) -> List[str]:
         pass
     if os.path.isfile("include/macro.inc"):
         deps.add("include/macro.inc")
-    return sorted(deps)
+    # ninja reads $ as a variable: destructor, vtable and static-member names (_$_..., _vt$...) need $$
+    return sorted(d.replace("$", "$$") for d in deps)
 
 
 def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_only=False, dual_objects=False,
