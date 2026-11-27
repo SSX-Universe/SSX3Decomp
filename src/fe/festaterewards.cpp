@@ -348,7 +348,30 @@ INCLUDE_ASM("fe/festaterewards", cFEStateMountainRoom_cFEStateMountainRoom);
 
 INCLUDE_ASM("fe/festaterewards", func_001D28F8);
 
-INCLUDE_ASM("fe/festaterewards", cFEStateMountainRoom_onCreateScreen);
+INCLUDE_ASM("fe/festaterewards", onCreateScreen__20cFEStateMountainRoom);
+#ifdef SKIP_ASM
+// Numbers the three peaks. func_0028F140(7) changes the music state.
+void cFEStateMountainRoom::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("125mountainroom"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cUIText* number1 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Numb 1")));
+    if (number1) {
+        number1->setAsciiString("1");
+    }
+    cUIText* number2 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Numb 2")));
+    if (number2) {
+        number2->setAsciiString("2");
+    }
+    cUIText* number3 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Numb 3")));
+    if (number3) {
+        number3->setAsciiString("3");
+    }
+    cAudioInterface::bxAudio()->func_0028F140(7);
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D2A90);
 
