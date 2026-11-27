@@ -148,7 +148,7 @@ void cAI::restart(tAIState mode)
 
 INCLUDE_ASM("ai/ai", commonInit__3cAIb);
 
-INCLUDE_ASM("ai/ai", func_001298C8__Fv);
+INCLUDE_ASM("ai/ai", AITick__Fv);
 
 INCLUDE_ASM("ai/ai", InitPlayers__3cAI);
 

@@ -108,6 +108,23 @@ inline t4Vector& operator-=(t4Vector& a, const t4Vector& b)
     return a;
 }
 
+inline t4Vector& operator*=(t4Vector& a, float scale)
+{
+    int bits;
+    asm("mfc1 %1, %3
+"
+        "lqc2 $vf4, %2
+"
+        "qmtc2.ni %1, $vf3
+"
+        "vmulx.xyzw $vf5, $vf4, $vf3x
+"
+        "sqc2 $vf5, %0"
+        : "=m"(a), "=&r"(bits)
+        : "m"(a), "f"(scale));
+    return a;
+}
+
 // The length of the vector (t4vect::operator~ in the PSP build).
 inline float operator~(const t4Vector& a)
 {

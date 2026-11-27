@@ -1,6 +1,7 @@
 #ifndef AI_RIDER_H
 #define AI_RIDER_H
 
+#include "util/surfprop.h"
 #include "common.h"
 #include "ai/being.h"
 #include "ai/riderstates.h"
@@ -104,9 +105,15 @@ public:
     /* 0x330 */ ePressMode PressMode; // PSP 0xF4C
     /* 0x334 */ char Unknown334[0x30];
     /* 0x364 */ unsigned int mAnimFilter;
-    /* 0x368 */ char Unknown368[0x98];
+    /* 0x368 */ char Unknown368[0x8];
+    /* 0x370 */ t4Vector GroundNormal; // PSP 0xF80
+    /* 0x380 */ t4Vector LastGroundNormal;
+    /* 0x390 */ t4Vector DampGroundNormal;
+    /* 0x3A0 */ char Unknown3A0[0x60];
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
-    /* 0x420 */ char Unknown420[0x50];
+    /* 0x420 */ char Unknown420[0x18];
+    /* 0x438 */ eSurfaceType SurfaceType; // PSP 0x1048
+    /* 0x43C */ char Unknown43C[0x34];
     /* 0x470 */ float PostFinishSec; // negative until the rider has finished (PSP 0x1080)
     /* 0x474 */ char Unknown474[0x5C];
     /* 0x4D0 */ float DistanceLeft; // PSP 0x10E0
