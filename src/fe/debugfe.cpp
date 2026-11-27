@@ -54,6 +54,20 @@ int cTrackFileMan::getPrevWCBAMStartLocation(int location)
 INCLUDE_ASM("fe/debugfe", legalTrackMode__13cTrackFileMani11eBEGameMode);
 
 INCLUDE_ASM("fe/debugfe", getNextLocation__13cTrackFileMani11eBEGameMode);
+#ifdef SKIP_ASM
+// The next location (wrapping around) that's legal for the game mode, or -1.
+int cTrackFileMan::getNextLocation(int location, eBEGameMode mode)
+{
+    int next = (location + 1) % NumLocations;
+    for (int i = 0; i < NumLocations; i++) {
+        if (legalTrackMode(next, mode)) {
+            return next;
+        }
+        next = (next + 1) % NumLocations;
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", getPrevLocation__13cTrackFileMani11eBEGameMode);
 
