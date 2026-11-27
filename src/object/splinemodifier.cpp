@@ -75,6 +75,32 @@ void cSplineModifier::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/splinemodifier", __20cMultiSplineModifierRC19tAddMultiSplineDataP15tInstanceRecord);
 
 INCLUDE_ASM("object/splinemodifier", __20cMultiSplineModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// Rebuilds the modifier from a replay, allocating the copies under their saved IDs.
+cMultiSplineModifier::cMultiSplineModifier(cBxReplayFrame* data)
+{
+    Spline.SplineId.m_ID = 0xFFFFFFFF;
+    Spline.Seg = 0;
+    Spline.SegNum = 0;
+    Spline.Length = 0.0f;
+    cSpline* spline = &Spline;
+    data->read(reinterpret_cast<char*>(&NumModels), 0x34); // the saved state: NumModels to FocusCount's start
+    spline->readFromReplayFrame(data);
+    Instance = data->readReplayInstance();
+    allocNodes();
+    // Through an unsigned local, retail's one lui/ori constant serves this and SplineId.
+    unsigned int invalid = 0xFFFFFFFF;
+    tResourceID id;
+    id.m_ID = invalid;
+    for (int i = 0; i < NumModels; i++) {
+        data->read(reinterpret_cast<char*>(&id), sizeof(id));
+        NodeInst[i] = cObjectInterface::getInstanceMan()->allocInstance(id);
+    }
+    setupNodes();
+    setupOverlapSystem();
+    RootTransformDirty = true;
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", _$_20cMultiSplineModifier);
 #ifdef SKIP_ASM
