@@ -42,6 +42,27 @@ INCLUDE_ASM("ai/control/boardpresscontrol", checkAirMotion__18cBoardPressControl
 INCLUDE_ASM("ai/control/boardpresscontrol", handleIntoState__18cBoardPressControlRC14tBoardPressCmd);
 
 INCLUDE_ASM("ai/control/boardpresscontrol", handleBalanceState__18cBoardPressControlRC14tBoardPressCmd);
+#ifdef SKIP_ASM
+void cBoardPressControl::handleBalanceState(const tBoardPressCmd& cmd)
+{
+    if (checkForFakie() || checkForOllie(cmd) || checkForPivot(cmd) || checkForWipeout(cmd)) {
+        return;
+    }
+    if (checkForExit(cmd)) {
+        {
+            cRider* rider = this;
+            rider->BoardPressInto.Rate = 2.0f * rider->TimeWarp * (1.0f / 60.0f);
+            rider->BoardPressInto.Terminus = 0.0f;
+        }
+        if (PressMode == kPM_Tail) {
+            RiderAnim->play(static_cast<tAIAnimID>(0x21), false, -1.0f);
+        } else {
+            RiderAnim->play(static_cast<tAIAnimID>(0x19), false, -1.0f);
+        }
+        State = 3; // kBP_Exit
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", handleIntoAirState__18cBoardPressControlRC14tBoardPressCmd);
 #ifdef SKIP_ASM

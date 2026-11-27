@@ -4,6 +4,7 @@
 #include "common.h"
 #include "ai/riderstates.h"
 #include "ai/rider.h"
+#include "ai/rideranim.h"
 
 // A board press command from the controller (PSP names).
 struct tBoardPressCmd {
@@ -43,11 +44,11 @@ public:
     void handleBalanceState(const tBoardPressCmd& cmd);
     void handleIntoAirState(const tBoardPressCmd& cmd);
     void handleExitState(const tBoardPressCmd& cmd);
-    void checkForFakie();
-    void checkForOllie(const tBoardPressCmd& cmd);
-    void checkForPivot(const tBoardPressCmd& cmd);
-    void checkForWipeout(const tBoardPressCmd& cmd);
-    void checkForExit(const tBoardPressCmd& cmd);
+    bool checkForFakie();
+    bool checkForOllie(const tBoardPressCmd& cmd);
+    bool checkForPivot(const tBoardPressCmd& cmd);
+    bool checkForWipeout(const tBoardPressCmd& cmd);
+    bool checkForExit(const tBoardPressCmd& cmd);
     void forceExit();
     void autoCompletePivot();
     void blendOutOfPivot(); // sets State to 1; see docs/unnamed_symbols.md
