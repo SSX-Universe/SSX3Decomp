@@ -46,6 +46,9 @@ int TagFieldGetToken(const char* data, int defval);
 // Sets a field to the printable characters of a four-character token.
 int TagFieldSetToken(char* record, int reclen, char* name, int value);
 
+// Replaces the record's first text block with value (appended as "=\n" text).
+int TagFieldSetBulk(char* record, int reclen, const char* value);
+
 #ifdef __cplusplus
 }
 #endif

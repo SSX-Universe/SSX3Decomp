@@ -106,6 +106,36 @@ extern "C" int TagFieldDupl(char* buffer, int size, const char* string)
 INCLUDE_ASM("dirtysock/tags", TagFieldFirst);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetBulk);
+#ifdef SKIP_ASM
+// Cuts the record at its first '=' or ':' that is followed by a control character (or at its end), then
+// appends value as a text block ("=\n" and the text, truncated to fit). Returns -1 when there is no room.
+extern "C" int TagFieldSetBulk(char* record, int reclen, const char* value)
+{
+    char* cursor = record;
+    unsigned char c;
+    while ((c = *cursor) != 0) {
+        if ((c == '=' || c == ':') && static_cast<unsigned char>(cursor[1]) < 0x20) {
+            break;
+        }
+        cursor++;
+    }
+    *cursor = 0;
+    if (value == 0) {
+        return 0;
+    }
+    char* end = record + reclen - 1;
+    if (end - cursor < 5) {
+        return -1;
+    }
+    *cursor++ = '=';
+    *cursor++ = '\n';
+    while (*value != 0 && cursor != end) {
+        *cursor++ = *value++;
+    }
+    *cursor = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetRecord);
 
