@@ -139,10 +139,41 @@ struct tSplineRecord;
 struct tCollideModelRecord;
 class cWorld;
 
+// A mesh, animation or matrix reference of a particle mesh node: an offset from the start of the model until
+// it is resolved (union names descriptive; member names from the PSP build).
+union tParticleMeshID {
+    int m_iParticleMesh;
+    tParticleMeshRecord* m_pParticleMesh;
+};
+
+union tMeshAnimID {
+    int m_iAnim;
+    tAnimRecord* m_pAnim;
+};
+
+union tParticleMeshMatrixID {
+    unsigned int m_uiMatrix; // 0xFFFFFFFF for none
+    const t4Matrix* m_pMatrix;
+};
+
+// One node of the mesh hierarchy of a particle model (PSP names). Size 0x10.
+struct tParticleMeshHeirarchyRecord {
+    /* 0x0 */ int m_iParentID;
+    /* 0x4 */ tParticleMeshID m_ParticleMesh;
+    /* 0x8 */ tMeshAnimID m_ParticleMeshAnim;
+    /* 0xC */ tParticleMeshMatrixID m_ParticleMeshMatrix;
+};
+
+union tParticleMeshHeirarchyID {
+    int m_iMeshHeirarchy;
+    tParticleMeshHeirarchyRecord* m_pMeshHeirarchy;
+};
+
 // The PS2 particle model record. Only the members used by decompiled code are declared.
 struct tParticleModelRecord {
-    /* 0x00 */ char Unknown00[0x8];
-    /* 0x08 */ char* m_pParticleMeshes; // stored as an offset from the record until resolved
+    /* 0x00 */ char Unknown00[0x4];
+    /* 0x04 */ int m_iNumParticleMeshes;
+    /* 0x08 */ tParticleMeshHeirarchyID m_ParticleMeshHeirarchy; // an offset from the record until resolved
 };
 
 // Turns the offsets in loaded world chunks into pointers. The virtual order is the PSP build's declaration
