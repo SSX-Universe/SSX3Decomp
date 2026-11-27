@@ -1,1 +1,13 @@
-//Known file in project
+#ifndef FE_OVSTATEHISCORELIST_H
+#define FE_OVSTATEHISCORELIST_H
+
+#include "common.h"
+#include "fe/ovstates.h"
+
+// The high score list overlay. Only what decompiled code uses is declared.
+class cOVStateHiScoreList : public cOVState {
+public:
+    virtual void onCreateScreen();
+};
+
+#endif /* FE_OVSTATEHISCORELIST_H */
