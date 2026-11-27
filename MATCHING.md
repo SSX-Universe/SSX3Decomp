@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,768 | 18.32% |
+| Matching | 2,771 | 18.34% |
 | Partial | 51 | 0.34% |
-| Not started | 12,288 | 81.34% |
+| Not started | 12,285 | 81.32% |
 | **Total** | **15,107** | |
 
-Code matched: 231,216 of 3,321,832 bytes (6.96%).
+Code matched: 231,840 of 3,321,832 bytes (6.98%).
 
 ## Per-file summary
 
@@ -126,6 +126,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterman` | 8 | 0 | 10 | 18 |
 | `animation/animmodel` | 7 | 0 | 16 | 23 |
 | `fe/felocale` | 7 | 0 | 1 | 8 |
+| `fe/festatetitle` | 7 | 0 | 0 | 7 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
@@ -134,25 +135,24 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintecon` | 3 | 3 | 10 | 16 |
 | `be/belibrary` | 6 | 0 | 8 | 14 |
 | `fe/festaterewards` | 6 | 0 | 114 | 120 |
-| `fe/festatetitle` | 6 | 0 | 1 | 7 |
 | `scripter/scsndmgr` | 6 | 0 | 2 | 8 |
+| `scripter/videngine` | 6 | 0 | 1 | 7 |
 | `ui/uianimation` | 6 | 0 | 6 | 12 |
 | `ai/airpredictor` | 5 | 0 | 1 | 6 |
 | `be/beintcharacter` | 5 | 0 | 3 | 8 |
+| `be/beintnetwork` | 5 | 0 | 5 | 10 |
 | `bx/memman` | 5 | 0 | 1 | 6 |
 | `fe/festateprofile` | 5 | 0 | 13 | 18 |
 | `main/gamemode` | 5 | 0 | 5 | 10 |
 | `main/ssxapp` | 5 | 0 | 12 | 17 |
 | `object/keyframeanim` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
-| `scripter/videngine` | 5 | 0 | 2 | 7 |
 | `ui/uimenu` | 5 | 0 | 9 | 14 |
 | `ui/uitextscroll` | 5 | 0 | 4 | 9 |
 | `visualfx/cutscenetransitionman` | 5 | 0 | 3 | 8 |
 | `visualfx/worldlightman` | 5 | 0 | 7 | 12 |
 | `worldpainter/worldpainterquery` | 5 | 0 | 106 | 111 |
 | `ai/focusbox` | 4 | 0 | 2 | 6 |
-| `be/beintnetwork` | 4 | 0 | 6 | 10 |
 | `bx/bigfile` | 4 | 0 | 1 | 5 |
 | `bx/cubicspline` | 4 | 0 | 0 | 4 |
 | `bx/hashname` | 4 | 0 | 2 | 6 |
@@ -5680,11 +5680,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintnetwork`
 
-4 matching, 0 partial, 6 not started (10 total)
+5 matching, 0 partial, 5 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBENetworkInterface::getSyncDataSize(void) const` | Matching | 100.00% | 8 |
+| `cBENetworkInterface::submit` | Matching | 98.00% | 200 |
 | `cBENetworkInterface::postInitBE` | Matching | 96.67% | 120 |
 | `cBENetworkInterface::getThis` | Matching | 94.35% | 80 |
 | `cBENetworkInterface::copyProfile(int, int)` | Matching | 92.86% | 56 |
@@ -6530,11 +6531,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatetitle`
 
-6 matching, 0 partial, 1 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateTitle::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 8 |
+| `cFEStateTitle::onUpdate` | Matching | 99.94% | 216 |
 | `cFEStateTitle::onGainTransition(bool)` | Matching | 99.50% | 176 |
 | `cFEStateTitle::onCreateScreen` | Matching | 96.56% | 128 |
 | `cFEStateTitle::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 96.15% | 104 |
@@ -8518,12 +8520,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/videngine`
 
-5 matching, 0 partial, 2 not started (7 total)
+6 matching, 0 partial, 1 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cVidEngine::RenderVideo` | Matching | 100.00% | 128 |
 | `cVidEngine::~cVidEngine(void)` | Matching | 99.50% | 80 |
+| `cVidEngine::ResetVideoEngine` | Matching | 97.98% | 208 |
 | `cVidEngine::ReadyVideo(char const *)` | Matching | 97.71% | 192 |
 | `cVidEngine::UpdateVideo` | Matching | 95.45% | 88 |
 | `cVidEngine::cVidEngine(void)` | Matching | 90.83% | 48 |
