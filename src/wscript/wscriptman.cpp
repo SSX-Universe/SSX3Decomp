@@ -310,6 +310,21 @@ bool cWScriptMan::hasOnLoseFocusScript(tInstanceRecord* instance) const
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", isFocusInstance__C11cWScriptManP15tInstanceRecord);
+#ifdef SKIP_ASM
+// Whether an instance needs focus: it has a node already, or its loaded section gives it a focus script.
+bool cWScriptMan::isFocusInstance(tInstanceRecord* instance) const
+{
+    if (instance->m_pActiveNode) {
+        return true;
+    }
+    if (World->getWScriptCache()->isResolved(instance->m_RID.m_Section)) {
+        if (hasOnFocusScript(instance) || hasOnLoseFocusScript(instance)) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", upFocusScript__11cWScriptManP15tInstanceRecord);
 
