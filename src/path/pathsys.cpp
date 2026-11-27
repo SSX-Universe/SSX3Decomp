@@ -1,5 +1,6 @@
 #include "common.h"
 #include "path/pathsys.h"
+#include "bx/memman.h"
 #include "bx/bxutil.h"
 #include "filesys.h"
 #include "vector.h"
@@ -115,6 +116,22 @@ INCLUDE_ASM("path/pathsys", getNearTrackPaths__C8cPathSysRC8t4VectorPP10cTrackPa
 INCLUDE_ASM("path/pathsys", loadTrackPaths__8cPathSysPc);
 
 INCLUDE_ASM("path/pathsys", loadAIPaths__8cPathSysPc);
+#ifdef SKIP_ASM
+int cPathSys::loadAIPaths(char* data)
+{
+    char* start = data;
+    cAIPath*& paths = AIPaths;
+    int count;
+    pathREAD_tInt32(&count, data);
+    data += 4;
+    NumAIPaths = count;
+    paths = new ("AIPaths", 0, 0) cAIPath[count];
+    for (int i = 0; i < NumAIPaths; i++) {
+        data += AIPaths[i].initPath(data);
+    }
+    return data - start;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", getTrackPathIndex__C8cPathSysPC10cTrackPath);
 #ifdef SKIP_ASM
@@ -202,6 +219,7 @@ INCLUDE_ASM("path/pathsys", loadCheckpoints__8cPathSysPc);
 int cPathSys::loadCheckpoints(char* data)
 {
     char* start = data;
+    cAIPath*& paths = AIPaths;
     int count;
     pathREAD_tInt32(&count, data);
     data += 4;
