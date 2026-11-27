@@ -15,6 +15,7 @@ struct tScriptAnimBankInfo {
 // Size 0x10 in the PSP build.
 class cScriptAnimBankManager {
 public:
+    cScriptAnimBankManager(int memFlags, int maxBanks, int firstBankNum);
     virtual ~cScriptAnimBankManager();
     virtual void UnlinkBank(tScriptAnimBankInfo* info); // slot 1 (UnlinkBanksAll calls it)
     tScriptAnimBankInfo* GetEmptyBankInfo();

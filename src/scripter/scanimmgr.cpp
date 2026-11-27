@@ -1,7 +1,24 @@
 #include "common.h"
 #include "scripter/scanimmgr.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("scripter/scanimmgr", __22cScriptAnimBankManageriii);
+#ifdef SKIP_ASM
+cScriptAnimBankManager::cScriptAnimBankManager(int memFlags, int maxBanks, int firstBankNum)
+{
+    mMemFlags = memFlags;
+    mMaxBanks = maxBanks;
+    mpBankInfo = new ("tScriptAnimBankInfo", mMemFlags, 0) tScriptAnimBankInfo[maxBanks];
+    int bankNum = firstBankNum;
+    for (int i = 0; i < mMaxBanks; i++) {
+        mpBankInfo[i].userID = -1;
+        mpBankInfo[i].bankNum = bankNum++;
+        mpBankInfo[i].pData = 0;
+        mpBankInfo[i].numAnims = 0;
+        mpBankInfo[i].pTableAnimID = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scanimmgr", func_00275498);
 
