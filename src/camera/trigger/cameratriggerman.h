@@ -42,6 +42,7 @@ public:
     void purge();
     void add(tCameraTrigger* trigger);
     cActiveTriggerNode* find(tCameraTrigger* trigger);
+    tCameraTrigger* find(unsigned int triggerID);
 
     /* 0x0 */ cActiveTriggerNode* Head;
 };
