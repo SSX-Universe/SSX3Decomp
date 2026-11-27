@@ -218,6 +218,28 @@ void cBENewRaceInterface::setGamePath(eBEGamePath path)
 #endif
 
 INCLUDE_ASM("be/beintnewrace", setGameEvent__19cBENewRaceInterface12eBEGameEvent);
+#ifdef SKIP_ASM
+// The game event table (see docs/unnamed_symbols.md).
+extern tBEEventDB D_0043E978[];
+
+bool cBENewRaceInterface::setGameEvent(eBEGameEvent gameEvent)
+{
+    tBEEventDB event = D_0043E978[gameEvent];
+    newRace.cGameEvent = gameEvent;
+    // 4 and 5 are rival time and rival points on the PS2 (the PSP's enum has one more value before them).
+    switch (static_cast<int>(gameEvent)) {
+    case 4:
+    case 5:
+        if (newRace.cGamePath == 2) {
+            setNumberAI(0);
+        } else {
+            setNumberAI(1);
+        }
+        break;
+    }
+    return event.iValidMode == newRace.cGameMode;
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", func_00145340);
 

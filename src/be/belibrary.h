@@ -170,6 +170,12 @@ struct tBELocationDB {
     /* 0x60 */ int difficulty; // eLocationDifficulty
 };
 
+// One game event (PSP name). Size 0x54.
+struct tBEEventDB {
+    /* 0x00 */ int iValidMode;
+    /* 0x04 */ char strEventName[80];
+};
+
 // One world section. Size 0x18.
 struct tBESectionDB {
     /* 0x00 */ int sectionID; // eBESectionID
@@ -191,6 +197,7 @@ public:
     /* 0x44 */ int iRaceTime;
     /* 0x48 */ char cGameMode;
     /* 0x49 */ char cGamePath; // 0x3D in the PSP build
+    /* 0x4A */ char cGameEvent;
 };
 
 // A player's settings. The PS2 record is much smaller than the PSP build's (0x3C): a 12-character name, and
