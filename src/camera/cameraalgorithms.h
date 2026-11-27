@@ -152,8 +152,38 @@ class cScriptObjCamera;
 class cScriptAlgorithm : public cCameraAlgorithm {
 public:
     cScriptObjCamera* getScriptObj();
+    void setScriptObj(cScriptObjCamera* scriptCamera);
 
     /* 0x14 */ cScriptObjCamera* ScriptObj;
+};
+
+// The algorithms a script camera can run (PSP names). Only their sizes are declared.
+class cScriptManualAlgorithm : public cScriptAlgorithm {
+public:
+    cScriptManualAlgorithm();
+
+    /* 0x18 */ char Unknown18[0x98]; // size 0xB0
+};
+
+class cScriptPointAlgorithm : public cScriptAlgorithm {
+public:
+    cScriptPointAlgorithm();
+
+    /* 0x18 */ char Unknown18[0x98]; // size 0xB0
+};
+
+class cScriptTargetAlgorithm : public cScriptAlgorithm {
+public:
+    cScriptTargetAlgorithm();
+
+    /* 0x18 */ char Unknown18[0x88]; // size 0xA0
+};
+
+class cScriptRelativeAlgorithm : public cScriptAlgorithm {
+public:
+    cScriptRelativeAlgorithm();
+
+    /* 0x18 */ char Unknown18[0x88]; // size 0xA0
 };
 
 // A camera with a position, pitch and heading. Size 0x40.

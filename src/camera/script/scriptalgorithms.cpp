@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("camera/script/scriptalgorithms", func_00169CF8);
+INCLUDE_ASM("camera/script/scriptalgorithms", __21cScriptPointAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptalgorithms", func_00169D58);
 
@@ -10,7 +10,7 @@ INCLUDE_ASM("camera/script/scriptalgorithms", func_00169DB0);
 
 INCLUDE_ASM("camera/script/scriptalgorithms", func_00169F88);
 
-INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A458);
+INCLUDE_ASM("camera/script/scriptalgorithms", __22cScriptTargetAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A4B8);
 
@@ -20,7 +20,7 @@ INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A510);
 
 INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A868);
 
-INCLUDE_ASM("camera/script/scriptalgorithms", func_0016AD38);
+INCLUDE_ASM("camera/script/scriptalgorithms", __24cScriptRelativeAlgorithm);
 
 INCLUDE_RODATA("camera/script/scriptalgorithms", D_0045C718);
 
