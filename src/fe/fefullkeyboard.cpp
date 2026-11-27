@@ -193,6 +193,47 @@ bool cKeyboardPopup::handleMovementUpFromLast(bool wrap)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementDownToLast__14cKeyboardPopupb);
+#ifdef SKIP_ASM
+// Down into the bottom row goes to the space bar or the left arrow.
+bool cKeyboardPopup::handleMovementDownToLast(bool wrap)
+{
+    bool otherState;
+    if (miCurrentKey == eKeyboard_Z) {
+        if (allowSelection(eKeyboard_SPACE, &otherState)) {
+            miCurrentKey = eKeyboard_SPACE;
+        } else {
+            if (otherState) {
+                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            }
+            skipRowToTop();
+        }
+        return true;
+    }
+    if (miCurrentKey >= eKeyboard_X && miCurrentKey <= eKeyboard_PERIOD) {
+        if (allowSelection(eKeyboard_SPACE, &otherState)) {
+            miCurrentKey = eKeyboard_SPACE;
+        } else {
+            if (otherState) {
+                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            }
+            skipRowToTop();
+        }
+        return true;
+    }
+    if (miCurrentKey == eKeyboard_FORWARDSLASH) {
+        if (allowSelection(eKeyboard_LARROW, &otherState)) {
+            miCurrentKey = eKeyboard_LARROW;
+        } else {
+            if (otherState) {
+                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            }
+            skipRowToTop();
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", skipRowToTop__14cKeyboardPopup);
 #ifdef SKIP_ASM
