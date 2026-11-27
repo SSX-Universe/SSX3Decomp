@@ -8,6 +8,17 @@
 #include "replay/replay.h"
 
 INCLUDE_ASM("sound/ssxAudio", StreamToDuckVolumeControl__Fi);
+#ifdef SKIP_ASM
+// The PSP build asserts on any stream other than 0.
+int StreamToDuckVolumeControl(int stream)
+{
+    int volumeControl = 0;
+    if (stream == 0) {
+        volumeControl = 0x173; // the volume control id; no name known
+    }
+    return volumeControl;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", SSXAUDIO_Init);
 
