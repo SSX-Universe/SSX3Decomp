@@ -265,6 +265,31 @@ bool cWorldView::loadSection(unsigned int section, float priority)
 #endif
 
 INCLUDE_ASM("world/worldview", unloadSection__10cWorldViewUi);
+#ifdef SKIP_ASM
+// Queues a section for unloading (or cancels a queued load). Fails only while it's loading.
+bool cWorldView::unloadSection(unsigned int section)
+{
+    if (mp_Hdr && section < mp_Hdr->m_uiNumSections) {
+        switch (mp_SectionState[section].state) {
+        case kSection_Empty:
+            break;
+        case kSection_Loading:
+            return false;
+        case kSection_Loaded:
+        case kSection_Active:
+            mp_SectionState[section].state = kSection_UnLoadQueue;
+            break;
+        case kSection_LoadQueue:
+            mp_SectionState[section].state = kSection_Empty;
+            break;
+        case kSection_UnLoadQueue:
+        case kSection_UnLoading:
+            break;
+        }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/worldview", activateSection__10cWorldViewUi);
 #ifdef SKIP_ASM

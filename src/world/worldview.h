@@ -91,6 +91,7 @@ public:
     void setFocus(eStreamFocusID id, const t4Vector& pos, float radius);
     void update();
     bool loadSection(unsigned int section, float priority);
+    bool unloadSection(unsigned int section);
     bool isSectionLoaded(unsigned int section);
     unsigned int getNumHull() const;
     const tBxBSPHull* getHull(unsigned int index) const;
