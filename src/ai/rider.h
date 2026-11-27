@@ -207,6 +207,7 @@ public:
     void setVelocity(const t4Vector& velocity) { Velocity = velocity; }
     int getLaunchDelaySecs() { return mLaunchDelaySecs; }
     bool isLocal() const { return Local; }
+    bool isUberGrabAllowed() { return (UbersAllowed & 1) != 0; }
     bool isUberRailAllowed() { return (UbersAllowed & 2) != 0; }
     bool isSafeToDelete();
     cAIPath* getAIPath() { return AIPath; }
