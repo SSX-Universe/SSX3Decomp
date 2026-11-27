@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,472 | 16.37% |
+| Matching | 2,477 | 16.40% |
 | Partial | 47 | 0.31% |
-| Not started | 12,586 | 83.32% |
+| Not started | 12,581 | 83.29% |
 | **Total** | **15,105** | |
 
-Code matched: 180,944 of 3,321,880 bytes (5.45%).
+Code matched: 181,776 of 3,321,880 bytes (5.47%).
 
 ## Per-file summary
 
@@ -33,8 +33,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 41 | 3 | 1 | 45 |
+| `ai/rider` | 34 | 1 | 79 | 114 |
 | `be/beintmission` | 34 | 0 | 18 | 52 |
-| `ai/rider` | 32 | 1 | 81 | 114 |
 | `main/gamerender` | 33 | 0 | 61 | 94 |
 | `object/movenode` | 33 | 0 | 28 | 61 |
 | `replay/replay` | 28 | 2 | 25 | 55 |
@@ -65,8 +65,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 16 | 0 | 3 | 19 |
 | `camera/trigger/cameratriggerman` | 15 | 0 | 15 | 30 |
 | `main/game` | 15 | 0 | 22 | 37 |
+| `sound/icepick/worldtriggermanager` | 15 | 0 | 23 | 38 |
 | `camera/script/scriptcontroller` | 14 | 0 | 84 | 98 |
-| `sound/icepick/worldtriggermanager` | 14 | 0 | 24 | 38 |
 | `ai/rideranim` | 13 | 0 | 21 | 34 |
 | `bx/bxstring` | 13 | 0 | 35 | 48 |
 | `fe/ovstatepause` | 13 | 0 | 15 | 28 |
@@ -122,6 +122,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/belibrary` | 6 | 0 | 8 | 14 |
 | `dirtysock/tags` | 6 | 0 | 34 | 40 |
 | `fe/debugfe` | 6 | 0 | 47 | 53 |
+| `fe/feasyncfile` | 6 | 0 | 8 | 14 |
 | `object/flagnode` | 6 | 0 | 21 | 27 |
 | `replay/replaycache` | 6 | 0 | 5 | 11 |
 | `scripter/scriptobjcam` | 6 | 0 | 4 | 10 |
@@ -129,7 +130,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/crowdrender2d` | 2 | 4 | 2 | 8 |
 | `ai/airpredictor` | 5 | 0 | 1 | 6 |
 | `be/beintcharacter` | 5 | 0 | 3 | 8 |
-| `fe/feasyncfile` | 5 | 0 | 9 | 14 |
 | `fe/felocale` | 5 | 0 | 3 | 8 |
 | `fe/festatetitle` | 5 | 0 | 2 | 7 |
 | `main/gamemode` | 5 | 0 | 5 | 10 |
@@ -139,6 +139,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/focusbox` | 4 | 0 | 2 | 6 |
 | `be/be` | 4 | 0 | 6 | 10 |
 | `be/beintnetwork` | 4 | 0 | 6 | 10 |
+| `bx/bigfile` | 4 | 0 | 1 | 5 |
 | `bx/hashname` | 4 | 0 | 2 | 6 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `bx/memman` | 4 | 0 | 2 | 6 |
@@ -157,7 +158,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterman` | 4 | 0 | 14 | 18 |
 | `ai/riderhandler` | 3 | 0 | 9 | 12 |
 | `be/beintbagt` | 3 | 0 | 19 | 22 |
-| `bx/bigfile` | 3 | 0 | 2 | 5 |
 | `bx/cubicspline` | 3 | 0 | 1 | 4 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `fe/festateprofile` | 3 | 0 | 15 | 18 |
@@ -5219,12 +5219,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-32 matching, 1 partial, 81 not started (114 total)
+34 matching, 1 partial, 79 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRiderMetrix::evMissionStart` | Matching | 100.00% | 48 |
 | `cRiderMetrix::evMissionSuccess(int, int)` | Matching | 100.00% | 88 |
+| `cRiderMetrix::checkForMonsterTrick(tTrickNameDef &)` | Matching | 100.00% | 280 |
 | `cRider::isLoaded` | Matching | 100.00% | 32 |
 | `cRider::initBoost` | Matching | 100.00% | 56 |
 | `cRider::updateSplitPaused` | Matching | 100.00% | 72 |
@@ -5236,6 +5237,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderMetrix::buildTrickName(tTrickNameDef &, bool, bool, int, int)` | Matching | 99.82% | 2272 |
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
 | `cRiderMetrix::losePoints` | Matching | 98.61% | 288 |
+| `cRiderMetrix::earnName(bool, bool, int, int)` | Matching | 97.90% | 192 |
 | `cRider::getGrabAnimSpeedScale(void) const` | Matching | 95.41% | 88 |
 | `cRider::addFocusBox` | Matching | 94.95% | 88 |
 | `cRider::updateActiveLights` | Matching | 94.95% | 80 |
@@ -5776,10 +5778,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/bigfile`
 
-3 matching, 0 partial, 2 not started (5 total)
+4 matching, 0 partial, 1 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBigFile::open(char const *, int)` | Matching | 99.91% | 136 |
 | `cBigFile::~cBigFile(void)` | Matching | 94.44% | 72 |
 | `cBigFile::close` | Matching | 94.44% | 72 |
 | `cBigFile::cBigFile(void)` | Matching | 83.33% | 24 |
@@ -6110,12 +6113,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/feasyncfile`
 
-5 matching, 0 partial, 9 not started (14 total)
+6 matching, 0 partial, 8 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEAsyncManager::~cFEAsyncManager(void)` | Matching | 99.58% | 96 |
 | `cFEAsyncManager::Init` | Matching | 99.25% | 80 |
+| `cFEAsyncManager::Load3PeakPic(int, bool)` | Matching | 96.22% | 128 |
 | `cFEAsyncManager::GetFreeAsyncFile` | Matching | 95.83% | 96 |
 | `cFEAsyncManager::cFEAsyncManager(void)` | Matching | 95.00% | 88 |
 | `cFEAsyncManager::SetFileStatus(int, int)` | Matching | 83.33% | 24 |
@@ -8155,13 +8159,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/icepick/worldtriggermanager`
 
-14 matching, 0 partial, 24 not started (38 total)
+15 matching, 0 partial, 23 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldTriggerInstance::SameTriggerInstance(int, int, int)` | Matching | 100.00% | 48 |
 | `cWorldTriggerManager::GetFreeInstance` | Matching | 100.00% | 48 |
 | `cWorldTriggerManager::StopAllTriggers` | Matching | 100.00% | 112 |
+| `cWorldTriggerManager::AdvancedTriggerToPatch(int, int &, int &, bool &, int)` | Matching | 100.00% | 96 |
 | `cWorldTriggerManager::AdvancedTriggerToString(int, char *)` | Matching | 100.00% | 8 |
 | `cWorldTriggerManager::PlayingTriggerInstance(int, int, cWorldTriggerInstance *)` | Matching | 100.00% | 88 |
 | `cWorldTriggerManager::AfterCollisionTrigger(int)` | Matching | 100.00% | 48 |
