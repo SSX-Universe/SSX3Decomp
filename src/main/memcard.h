@@ -189,6 +189,7 @@ public:
     bool isManagerDone();
     tMCOverlayManagerState GetState() { return mState; }
     bool isInSaveOperation() { return mSave; }
+    void PollForFullCard(bool poll) { mPollForFullCard = poll; }
     bool isInDeleteOperation() { return mDelete; }
     bool isInLoadOperation() { return callbackIsLoadPressed(); }
     bool updateDeviceStateMonitor();
