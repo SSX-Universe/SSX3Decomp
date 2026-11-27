@@ -94,3 +94,4 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - `func_003E8FD0` (DirtySock lobby API, 0x3E8FD0): takes the lobby API reference and a `LobbyApiMsgT*`; `LobbyMan::onincomingmsg` forwards to it with the reference at +0x54. Real name unknown (declared `void` in dirtysock/lobbyapi.h).
 - `0x002F1A08` `func_002F1A08(void*)` (visualfx/attachedemitterfx): update on the object at cRider+0x88C, called by cRider::updateSplitMiscFX.
 - `0x002ECF78` `func_002ECF78(void*)`: update on the object at cRider+0x890, called by cRider::updateSplitMiscFX.
+- `D_00441258` (fe/feasyncfile): three `const char*` path prefixes (0x4613D8, 0x4613E8, 0x4613F8) of the single-peak pictures `cFEAsyncManager::Load1PeakPic` loads (".ssh" appended). Real name unknown.

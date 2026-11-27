@@ -56,6 +56,15 @@ void cFEAsyncManager::Load3PeakPic(int fileNum, bool isAsync)
 #endif
 
 INCLUDE_ASM("fe/feasyncfile", Load1PeakPic__15cFEAsyncManageriib);
+#ifdef SKIP_ASM
+// Asks for the picture of one peak.
+void cFEAsyncManager::Load1PeakPic(int peak, int fileNum, bool isAsync)
+{
+    sprintf(fileList[fileNum].fileName, "%s%s", D_00441258[peak], ".ssh");
+    fileList[fileNum].useAsync = isAsync;
+    SetFileStatus(fileNum, 1);
+}
+#endif
 
 INCLUDE_ASM("fe/feasyncfile", LoadLocationPic__15cFEAsyncManager13eBELocationIDib);
 
