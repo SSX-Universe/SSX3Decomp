@@ -407,6 +407,41 @@ void cWorldCache::signalPageLoadComplete(unsigned int uiPage)
 INCLUDE_ASM("world/worldcache", updatePages__11cWorldCache);
 
 INCLUDE_ASM("world/worldcache", flushInActivePages__11cWorldCache);
+#ifdef SKIP_ASM
+// Drops every unlocked page that hasn't been touched this tick: queued ones are forgotten, loaded ones purged.
+void cWorldCache::flushInActivePages()
+{
+    int tick = cAppMan::getAppMan()->getTick();
+    for (unsigned int i = 0; i < m_uiNumHullPage; i++) {
+        if (m_HullPages[i].m_State != kHullPage_Empty) {
+            bool stale = false;
+            if (!m_HullPages[i].m_bLock && m_HullPages[i].m_iTouchTick < tick) {
+                stale = true;
+            }
+            switch (m_HullPages[i].m_State) {
+            case kHullPage_Queued:
+                if (stale) {
+                    m_HullPages[i].m_State = kHullPage_Empty;
+                }
+                break;
+            case kHullPage_Loading:
+                break;
+            case kHullPage_Active:
+                if (stale) {
+                    m_HullPages[i].m_State = kHullPage_InActive;
+                    purgePage(i);
+                    m_HullPages[i].m_State = kHullPage_Empty;
+                }
+                break;
+            case kHullPage_InActive:
+                purgePage(i);
+                m_HullPages[i].m_State = kHullPage_Empty;
+                break;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", func_003A89C8);
 

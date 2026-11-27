@@ -243,6 +243,7 @@ public:
     void setPageLock(unsigned int page, bool lock);
     void update();
     void updatePages();
+    void flushInActivePages();
     cWorldCache();
     ~cWorldCache();
     void purge();
