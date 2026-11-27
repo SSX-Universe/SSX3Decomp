@@ -32,6 +32,21 @@ void cInputMap::loadMapFile(const char* file, int length)
 INCLUDE_ASM("input/inputmap", compileMap__9cInputMapiPCc);
 
 INCLUDE_ASM("input/inputmap", purgeMapFile__9cInputMap);
+#ifdef SKIP_ASM
+// Drops the parser and trims the compiled code to the part in use.
+void cInputMap::purgeMapFile()
+{
+    if (Parser) {
+        delete Parser;
+    }
+    Parser = 0;
+    tInputOpCode* code = new ("InputOpCodes", 0, 0) tInputOpCode[OpCodeTop];
+    MEM_copy(code, OpCodeBuf, OpCodeTop * sizeof(tInputOpCode));
+    delete[] OpCodeBuf;
+    OpCodeBuf = code;
+    OpCodeLen = OpCodeTop;
+}
+#endif
 
 INCLUDE_RODATA("input/inputmap", D_0048DD00);
 
