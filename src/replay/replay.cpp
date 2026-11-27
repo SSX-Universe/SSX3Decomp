@@ -303,9 +303,12 @@ INCLUDE_ASM("replay/replay", stepFrame__7cReplayb);
 
 INCLUDE_ASM("replay/replay", func_00270538);
 
-INCLUDE_ASM("replay/replay", func_002705A8__Fv);
+INCLUDE_ASM("replay/replay", beginMarkInstantReplay__7cReplayPC11tRiderStats);
 #ifdef SKIP_ASM
-void func_002705A8() {}
+// Empty on both PSP and PS2.
+void cReplay::beginMarkInstantReplay(const tRiderStats* stats)
+{
+}
 #endif
 
 INCLUDE_ASM("replay/replay", endMarkInstantReplay__7cReplayPC11tRiderStatsb);
@@ -390,6 +393,19 @@ void cReplay::stopAutoReplay()
 INCLUDE_ASM("replay/replay", findPlayerId__Fi);
 
 INCLUDE_ASM("replay/replay", eventJump__7cReplayiRC11tRiderStats);
+#ifdef SKIP_ASM
+// A jump starts marking a highlight and an instant replay.
+void cReplay::eventJump(int index, const tRiderStats& stats)
+{
+    if (!AutoReplay && !InstantReplay && !ReplayError && !EndReplay && isRecording()) {
+        int player = findPlayerId(index);
+        if (player >= 0) {
+            beginMarkHighlight(player, &stats);
+            beginMarkInstantReplay(&stats);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", eventLand__7cReplayiRC11tRiderStats);
 #ifdef SKIP_ASM
