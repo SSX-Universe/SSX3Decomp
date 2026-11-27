@@ -849,6 +849,19 @@ void cWScriptMan::collectInst(unsigned int poolId, tResourceID* instIds, int cou
 INCLUDE_ASM("wscript/wscriptman", writeToReplayFrame__11cWScriptManP15cReplayFramePtr);
 
 INCLUDE_ASM("wscript/wscriptman", writeReplayProcessList__11cWScriptManRC12cProcessListP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Writes the number of processes, then each one ID and saved state.
+void cWScriptMan::writeReplayProcessList(const cProcessList& list, cReplayFramePtr* frame)
+{
+    int count = list.getCount();
+    frame->write(reinterpret_cast<const char*>(&count), sizeof(count));
+    for (cWScriptProcess* process = list.getHead(); process != 0; process = process->getNext()) {
+        unsigned int processId = process->getProcessId();
+        frame->write(reinterpret_cast<const char*>(&processId), sizeof(processId));
+        process->writeToReplayFrame(frame);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", readFromReplayFrame__11cWScriptManP15cReplayFramePtr);
 
