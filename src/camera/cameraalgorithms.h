@@ -191,16 +191,19 @@ public:
     cLookAtChaseAlgorithm();
     void verify();
     void updateDebugCam();
-    void doRaceCamFinalPhase(bool snap);
     void calcPitchHeading(bool snap);
     void updatePitchBlending(float maxAngleUp, float maxAngleDown, float smoothnessUp, float smoothnessDown);
     void calcPose();
     void updateCamTarget(const cChaseSetup& setup);
     tPose getPose();
     virtual void snapCurrent();
+    virtual void doRaceCamFinalPhase(bool ignoreCollisions);
+    virtual void updateAlgorithm(bool ignoreCollisions);
 
     /* 0x40 */ char Unknown40[0x20];
     /* 0x60 */ tPose CalculatedPose;
+    /* 0x80 */ char Unknown80[0x270];
+    /* 0x2F0 */ bool DoSnap; // PSP 0x2D8
 };
 
 #endif /* CAMERA_CAMERAALGORITHMS_H */

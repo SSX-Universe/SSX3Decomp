@@ -72,7 +72,7 @@ public:
     /* 0xB4 */ bool bStreamIsReady;
     /* 0xB8 */ char Unknown0B8[0x8];
     /* 0xC0 */ cDEFAULT_3ChaseAlgorithm ResultAlgorithm;
-    /* 0x140 */ char Unknown140[0x364]; // includes the rest of ResultAlgorithm
+    /* 0x3C0 */ char Unknown3C0[0xE4]; // ResultAlgorithm is declared up to here
     /* 0x4A4 */ bool LastSafePositionInvalid; // PSP 0x481
 };
 
