@@ -7,7 +7,24 @@
 struct malloc_chunk {
     /* 0x0 */ unsigned int prev_size;
     /* 0x4 */ unsigned int size;
+    /* 0x8 */ malloc_chunk* fd; // used only while the chunk is free
+    /* 0xC */ malloc_chunk* bk;
 };
+
+// The allocator's state (dlmalloc 2.7). Only what decompiled code uses is declared; size 0x378.
+struct malloc_state {
+    /* 0x00 */ unsigned int max_fast; // bit 1 is set while fast chunks exist
+    /* 0x04 */ malloc_chunk* fastbins[11];
+    /* 0x30 */ malloc_chunk* top;
+    /* 0x34 */ malloc_chunk* last_remainder;
+    /* 0x38 */ malloc_chunk* bins[2]; // the first of the bins; the unsorted chunks are listed here
+};
+
+// Sets up an empty allocator state (unnamed; dlmalloc's malloc_init_state).
+void func_0031E260(malloc_state* av);
+
+#define FASTCHUNKS_BIT 0x2
+#define SIZE_BITS (PREV_INUSE | IS_MMAPPED)
 
 #define PREV_INUSE 0x1
 #define IS_MMAPPED 0x2
@@ -21,6 +38,7 @@ public:
     void init(void* heap, unsigned int size);
     void free(void* ptr);
     void dlfree(void* ptr);
+    void malloc_consolidate(malloc_state* av);
     // Moves the top of the used heap, like sbrk.
     void* dlmorecore(long increment);
     void* dlmemalign(unsigned int alignment, unsigned int size);

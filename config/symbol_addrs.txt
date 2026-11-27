@@ -3723,6 +3723,7 @@ initCommon__23cCubicSplineInterpolanti = 0x0031D660; //type:func
 initAsNatural__23cCubicSplineInterpolanti = 0x0031D700; //type:func
 initAsClamped__23cCubicSplineInterpolantiff = 0x0031D738; //type:func
 purge__23cCubicSplineInterpolant = 0x0031D790; //type:func
+func_0031E260__FP12malloc_state = 0x0031E260; //type:func
 sYSMALLOc__14cDynamicMemManUiP12malloc_state = 0x0031E2D8; //type:func
 sYSTRIm__14cDynamicMemManUiP12malloc_state = 0x0031E6D8; //type:func
 dlmalloc__14cDynamicMemManUi = 0x0031E818; //type:func

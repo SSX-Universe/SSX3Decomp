@@ -4,7 +4,7 @@
 
 INCLUDE_ASM("bx/dlmall", func_0031E1D8);
 
-INCLUDE_ASM("bx/dlmall", func_0031E260);
+INCLUDE_ASM("bx/dlmall", func_0031E260__FP12malloc_state);
 
 INCLUDE_ASM("bx/dlmall", sYSMALLOc__14cDynamicMemManUiP12malloc_state);
 
@@ -15,6 +15,78 @@ INCLUDE_ASM("bx/dlmall", dlmalloc__14cDynamicMemManUi);
 INCLUDE_ASM("bx/dlmall", dlfree__14cDynamicMemManPv);
 
 INCLUDE_ASM("bx/dlmall", malloc_consolidate__14cDynamicMemManP12malloc_state);
+#ifdef SKIP_ASM
+// Empties the fast bins: each chunk is merged with its free neighbours and goes to the unsorted bin or the
+// top chunk (dlmalloc's malloc_consolidate). An uninitialised state is set up instead.
+void cDynamicMemMan::malloc_consolidate(malloc_state* av)
+{
+    malloc_chunk** fb;
+    malloc_chunk** maxfb;
+    malloc_chunk* p;
+    malloc_chunk* nextp;
+    malloc_chunk* unsortedBin;
+    malloc_chunk* firstUnsorted;
+    malloc_chunk* nextChunk;
+    unsigned int size;
+    unsigned int nextSize;
+    unsigned int prevSize;
+    int nextInUse;
+    malloc_chunk* bck;
+    malloc_chunk* fwd;
+
+    if (av->max_fast != 0) {
+        av->max_fast &= ~FASTCHUNKS_BIT;
+        unsortedBin = reinterpret_cast<malloc_chunk*>(&av->bins[0]);
+        maxfb = &av->fastbins[(av->max_fast >> 3) - 2];
+        fb = &av->fastbins[0];
+        do {
+            if ((p = *fb) != 0) {
+                *fb = 0;
+                do {
+                    nextp = p->fd;
+                    size = p->size & ~PREV_INUSE;
+                    nextChunk = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(p) + size);
+                    nextSize = nextChunk->size & ~SIZE_BITS;
+                    if (!(p->size & PREV_INUSE)) {
+                        prevSize = p->prev_size;
+                        size += prevSize;
+                        p = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(p) - prevSize);
+                        fwd = p->fd;
+                        bck = p->bk;
+                        fwd->bk = bck;
+                        bck->fd = fwd;
+                    }
+                    if (nextChunk != av->top) {
+                        nextInUse = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(nextChunk) + nextSize)->size
+                            & PREV_INUSE;
+                        nextChunk->size = nextSize;
+                        if (!nextInUse) {
+                            size += nextSize;
+                            fwd = nextChunk->fd;
+                            bck = nextChunk->bk;
+                            fwd->bk = bck;
+                            bck->fd = fwd;
+                        }
+                        firstUnsorted = unsortedBin->fd;
+                        unsortedBin->fd = p;
+                        firstUnsorted->bk = p;
+                        p->size = size | PREV_INUSE;
+                        p->bk = unsortedBin;
+                        p->fd = firstUnsorted;
+                        reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(p) + size)->prev_size = size;
+                    } else {
+                        size += nextSize;
+                        p->size = size | PREV_INUSE;
+                        av->top = p;
+                    }
+                } while ((p = nextp) != 0);
+            }
+        } while (fb++ != maxfb);
+    } else {
+        func_0031E260(av);
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", func_0031F018);
 
@@ -44,7 +116,7 @@ unsigned int cDynamicMemMan::dlmalloc_usable_size(void* ptr)
 {
     if (ptr != 0) {
         unsigned int size = static_cast<unsigned int*>(ptr)[-1]; // the chunk header is just before the memory
-        char* chunk = static_cast<char*>(ptr) - sizeof(malloc_chunk);
+        char* chunk = static_cast<char*>(ptr) - 2 * sizeof(unsigned int); // prev_size and size
         if (size & IS_MMAPPED) {
             return (size & ~(PREV_INUSE | IS_MMAPPED)) - 8;
         }
