@@ -7,6 +7,8 @@
 class cWorldCache;
 
 extern "C" {
+int STREAM_overhead(int, int, int);
+int STREAM_create(int, int, int, void* buffer, int bufferSize);
 void STREAM_destroy(int handle);
 int STREAM_queuefile(int handle, const char* fileName, int offset, int id);
 void STREAM_cancelrequest(int handle, int request);

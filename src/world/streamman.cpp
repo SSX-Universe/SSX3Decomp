@@ -2,9 +2,24 @@
 #include "refpack.h"
 #include "bx/appman.h"
 #include "world/streamman.h"
+#include "bx/memman.h"
 #include <stdio.h>
 
 INCLUDE_ASM("world/streamman", __10cStreamMan);
+#ifdef SKIP_ASM
+cStreamMan::cStreamMan()
+{
+    m_BxChunkResourceID.m_ID = 0xFFFFFFFF;
+    int needed = STREAM_overhead(2, 1, 1) + 0x18000;
+    needed += 0x50000;
+    int size = needed <? 0x80000;
+    m_streamBuffer = new ("cStreamMan CDBUFFER", 0, 0) char[size];
+    m_streamHandle = STREAM_create(2, 1, 1, m_streamBuffer, size);
+    m_streamRequest = 0;
+    m_pDecompressBuffer = new ("cStreamMan DECOMPRESS", 0, 0) char[0x14000];
+    reset();
+}
+#endif
 
 INCLUDE_ASM("world/streamman", _$_10cStreamMan);
 #ifdef SKIP_ASM
