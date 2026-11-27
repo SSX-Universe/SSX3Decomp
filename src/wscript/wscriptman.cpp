@@ -193,6 +193,14 @@ void cWScriptMan::eventWipeout()
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", eventReset__11cWScriptMan);
+#ifdef SKIP_ASM
+void cWScriptMan::eventReset()
+{
+    tWScriptEvent event;
+    event.EventId = 0x70005;
+    Events.add(event);
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", processStart__11cWScriptManP15cWScriptProcess);
 #ifdef SKIP_ASM
