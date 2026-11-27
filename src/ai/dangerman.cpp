@@ -38,6 +38,26 @@ void cDangerMan::Reset()
 INCLUDE_ASM("ai/dangerman", AddDangerElem__10cDangerManRC11tResourceIDff);
 
 INCLUDE_ASM("ai/dangerman", RemoveDangerElem__10cDangerManRC11tResourceID);
+#ifdef SKIP_ASM
+// Stops once every tracked element has been looked at.
+void cDangerMan::RemoveDangerElem(const tResourceID& rID)
+{
+    if (mTrackedDangerElemNum == 0) {
+        return;
+    }
+    int remaining = mTrackedDangerElemNum;
+    for (int i = 0; i < 64 && remaining; i++) {
+        tDangerElemInfo* elem = &mTrackedDangerElems[i];
+        if (elem->state != keDangerElemState_Dead) {
+            remaining--;
+            if (elem->rID == rID) {
+                DeleteTrackedDangerElemRecord(elem);
+                return;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/dangerman", AddDangerVolume__10cDangerManR11tResourceIDi);
 #ifdef SKIP_ASM
