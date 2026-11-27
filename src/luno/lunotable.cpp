@@ -126,6 +126,12 @@ INCLUDE_ASM("luno/lunotable", func_00226610);
 INCLUDE_ASM("luno/lunotable", func_00226618);
 
 INCLUDE_ASM("luno/lunotable", castIndex__CQ24luno8cLunoVar);
+#ifdef SKIP_ASM
+unsigned int* luno::cLunoVar::castIndex() const
+{
+    return reinterpret_cast<unsigned int*>(const_cast<luno::cLunoVar*>(this));
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", func_00226628);
 
