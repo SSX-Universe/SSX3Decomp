@@ -5,6 +5,7 @@
 #include "util/objectinterface.h"
 #include "bx/memman.h"
 #include "object/instancenode.h"
+#include "realmem.h"
 
 INCLUDE_ASM("object/splinemodifier", func_00359460);
 
@@ -119,6 +120,20 @@ void cMultiSplineModifier::allocInstances()
 #endif
 
 INCLUDE_ASM("object/splinemodifier", setupNodes__20cMultiSplineModifier);
+#ifdef SKIP_ASM
+// Makes every model a copy of the source instance. The first record keeps its own resource ID.
+void cMultiSplineModifier::setupNodes()
+{
+    tResourceID id = NodeInst[0]->m_RID;
+    MEM_copy(NodeInst[0], Instance, sizeof(tInstanceRecord));
+    NodeInst[0]->m_RID = id;
+    for (int i = 1; i < NumModels; i++) {
+        cObjectInterface::getInstanceMan()->copyInstance(NodeInst[i], Instance);
+        NodeInst[i]->m_iFlags = (NodeInst[i]->m_iFlags & ~0x40u) | 0x20;
+        NodeInst[i]->m_iFlags &= ~0x100u;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", setSpeed__20cMultiSplineModifierf);
 #ifdef SKIP_ASM
