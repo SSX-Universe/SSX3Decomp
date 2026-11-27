@@ -13,7 +13,8 @@ struct tChunkHeader;
 class cLunoFunc {
 public:
     cLunoFunc() {}
-    cLunoFunc(const char* chunk, int funcNum);
+    cLunoFunc(const char* chunk, int funcNum) { init(chunk, funcNum); }
+    void init(const char* chunk, int funcNum);
     // The chunk is saved as its offset from base.
     void readFromReplayFrame(cBxReplayFrame* frame, const char* base);
 

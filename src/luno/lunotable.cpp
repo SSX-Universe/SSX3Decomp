@@ -135,7 +135,14 @@ INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno8cLunoVarP14cBxReplayF
 
 INCLUDE_ASM("luno/lunotable", func_00225DE8);
 
-INCLUDE_ASM("luno/lunotable", __Q24luno9cLunoFuncPCci);
+INCLUDE_ASM("luno/lunotable", init__Q24luno9cLunoFuncPCci);
+#ifdef SKIP_ASM
+void luno::cLunoFunc::init(const char* chunk, int funcNum)
+{
+    Chunk = reinterpret_cast<const tChunkHeader*>(chunk);
+    FuncNum = funcNum;
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", func_00226610);
 
