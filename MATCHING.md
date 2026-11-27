@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,990 | 19.79% |
-| Partial | 63 | 0.42% |
-| Not started | 12,054 | 79.79% |
+| Matching | 3,001 | 19.86% |
+| Partial | 65 | 0.43% |
+| Not started | 12,041 | 79.70% |
 | **Total** | **15,107** | |
 
-Code matched: 274,760 of 3,322,348 bytes (8.27%).
+Code matched: 275,552 of 3,322,348 bytes (8.29%).
 
 ## Per-file summary
 
@@ -138,6 +138,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `ui/uimenu` | 7 | 0 | 7 | 14 |
 | `visualfx/crowdrender2d` | 3 | 4 | 1 | 8 |
+| `ai/control/spincontrol` | 4 | 2 | 11 | 17 |
 | `ai/focusbox` | 6 | 0 | 1 | 7 |
 | `be/beintecon` | 4 | 2 | 10 | 16 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
@@ -178,7 +179,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/snowfall` | 4 | 0 | 7 | 11 |
 | `world/wscriptcache` | 4 | 0 | 4 | 8 |
 | `ai/control/boardpresscontrol` | 3 | 0 | 14 | 17 |
+| `ai/control/gatecontrol` | 3 | 0 | 5 | 8 |
 | `ai/motion/handplantmotion` | 2 | 1 | 3 | 6 |
+| `ai/motion/wipeoutmotion` | 3 | 0 | 11 | 14 |
 | `animation/animdatabase` | 3 | 0 | 7 | 10 |
 | `be/beintbagt` | 3 | 0 | 19 | 22 |
 | `bx/memblockman` | 3 | 0 | 3 | 6 |
@@ -197,9 +200,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/lensfx` | 2 | 1 | 2 | 5 |
 | `worldpainter/quadtree` | 2 | 1 | 8 | 11 |
 | `wscript/wscriptmission` | 3 | 0 | 2 | 5 |
+| `ai/control/cruisecontrol` | 2 | 0 | 2 | 4 |
 | `ai/control/railslidecontrol` | 2 | 0 | 5 | 7 |
 | `ai/dangerman` | 2 | 0 | 1 | 3 |
 | `ai/motion/airmotion` | 2 | 0 | 1 | 3 |
+| `ai/motion/railslidemotion` | 2 | 0 | 5 | 7 |
 | `ai/ridercontrol` | 2 | 0 | 9 | 11 |
 | `animation/mdfarchive` | 2 | 0 | 4 | 6 |
 | `camera/trigger/cameratriggeractions` | 2 | 0 | 0 | 2 |
@@ -557,13 +562,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0042E318` | 1 | 0 | 0 | 1 |
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
 | `ai/aistate` | 1 | 0 | 1 | 2 |
-| `ai/control/cruisecontrol` | 1 | 0 | 3 | 4 |
 | `ai/control/handplantcontrol` | 1 | 0 | 4 | 5 |
 | `ai/control/prewindcontrol` | 1 | 0 | 4 | 5 |
 | `ai/motion/groundmotion` | 1 | 0 | 9 | 10 |
-| `ai/motion/railslidemotion` | 1 | 0 | 6 | 7 |
 | `ai/motion/staticmotion` | 1 | 0 | 0 | 1 |
-| `ai/motion/wipeoutmotion` | 1 | 0 | 13 | 14 |
 | `animation/gameanimmap` | 1 | 0 | 6 | 7 |
 | `be/bedbprofile` | 1 | 0 | 14 | 15 |
 | `be/bedbreward` | 1 | 0 | 4 | 5 |
@@ -5241,10 +5243,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/cruisecontrol`
 
-1 matching, 0 partial, 3 not started (4 total)
+2 matching, 0 partial, 2 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cCruiseControl::func_00131CC0` | Matching | 94.44% | 72 |
 | `cCruiseControl::gainFocus(eControlState)` | Matching | 83.33% | 24 |
 
 ### `ai/control/finishlinecontrol`
@@ -5253,7 +5256,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/gatecontrol`
 
-0 matching, 0 partial, 8 not started (8 total)
+3 matching, 0 partial, 5 not started (8 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGateControl::doSit(tGateCmd const &)` | Matching | 99.96% | 112 |
+| `cGateControl::isForceLaunch` | Matching | 99.94% | 72 |
+| `cGateControl::isLaunchAllowed` | Matching | 99.90% | 80 |
 
 ### `ai/control/handplantcontrol`
 
@@ -5290,7 +5299,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/spincontrol`
 
-0 matching, 0 partial, 17 not started (17 total)
+4 matching, 2 partial, 11 not started (17 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSpinControl::isGrabHeld(void) const` | Matching | 100.00% | 64 |
+| `cSpinControl::isTweakHeld(void) const` | Matching | 100.00% | 64 |
+| `cSpinControl::isUberHeld(void) const` | Matching | 100.00% | 64 |
+| `cSpinControl::getOffAxisScale(void) const` | Partial | 98.08% | 144 |
+| `cSpinControl::getInvertScale(void) const` | Partial | 93.92% | 104 |
+| `cSpinControl::getFlipSpinInputAng(bool &) const` | Matching | 92.79% | 56 |
 
 ### `ai/control/ubergrindcontrol`
 
@@ -5351,11 +5369,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/railslidemotion`
 
-1 matching, 0 partial, 6 not started (7 total)
+2 matching, 0 partial, 5 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRailslideMotion::gainFocus(eMotionState)` | Matching | 99.97% | 160 |
+| `cRailslideMotion::loseFocus(eMotionState)` | Matching | 93.69% | 64 |
 
 ### `ai/motion/staticmotion`
 
@@ -5367,10 +5386,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/wipeoutmotion`
 
-1 matching, 0 partial, 13 not started (14 total)
+3 matching, 0 partial, 11 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cWipeoutMotion::step` | Matching | 100.00% | 72 |
+| `cWipeoutMotion::resolve` | Matching | 100.00% | 72 |
 | `cWipeoutMotion::loseFocus(eMotionState)` | Matching | 100.00% | 8 |
 
 ### `ai/player`

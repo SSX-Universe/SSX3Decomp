@@ -11,7 +11,7 @@ class cPrewindControl : virtual public cRider {
 public:
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
-    float func_0012F118(bool& noInput); // see docs/unnamed_symbols.md
+    float getFlipSpinInputAng(bool& noInput) const;
 };
 
 #endif /* AI_CONTROL_PREWINDCONTROL_H */

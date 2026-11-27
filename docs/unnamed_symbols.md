@@ -29,7 +29,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - `0x0029B7E0` `cSSXAudio::func_0029B7E0(cRider*)`: called by `cRiderMetrix::earnName` after a monster trick, where the PSP calls `cSSXAudio::LandedMonsterCombo(cRider*)`.
 - `0x0029B7E0` `cSSXAudio::func_0029B7E0(cRider*)`: called by `cRiderMetrix::earnName` after a monster trick, where the PSP calls `cSSXAudio::LandedMonsterCombo(cRider*)`.
 - `0x0029B430` `cSSXAudio::func_0029B430(cRider*, int, int)`: called by `cRiderMetrix::earnNameAndPoints` after uber tricks, where the PSP calls `cSSXAudio::LandedUberTrick(cRider*, int, int)`.
-- Callees of `cRiderMetrix::updateStaticHUD`, with the PSP call each one stands in for: `0x001298C8` (`AITick`, now named AITick__Fv), `0x0012F118` (`cPrewindControl::getFlipSpinInputAng`), `0x001360C8` (`cSpinControl::getFlipSpinInputAng`), `0x00135F70` (`cSpinControl::getFlipSpinAng`), `0x00136100` (`getInvertScale`), `0x00136168` (`getOffAxisScale`), `0x0029A7D8` (`cSSXAudio::PointsEvent`), `0x0029B0E0` (`StartUberSpin`), `0x0029B3C0` (`EndUberSpin`), `0x00299638` (`MaxPowerEvent`), `0x002997B8` (`LoseMaxPowerEvent`), `0x00150960` (`cBEEconInterface::getMoney`).
+- Callees of `cRiderMetrix::updateStaticHUD`, with the PSP call each one stands in for: `0x001298C8` (`AITick`, now named AITick__Fv), `0x0029A7D8` (`cSSXAudio::PointsEvent`), `0x0029B0E0` (`StartUberSpin`), `0x0029B3C0` (`EndUberSpin`), `0x00299638` (`MaxPowerEvent`), `0x002997B8` (`LoseMaxPowerEvent`), `0x00150960` (`cBEEconInterface::getMoney`).
 
 - `0x001D0180` and `0x001CFE60` `cFEStateRewardGalleryBase` members (fe/festaterewards): called by its onCreateScreen; the second only when bit 3 of mLoadingState is clear. They look like the PSP's loadRewards and loadIcons (not confirmed).
 
@@ -170,3 +170,8 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x00258CB0` `cGameComm::func_00258CB0()`: called by displayError before it drops the connection.
 - D_004A11C8 and D_004A1264: small-data instance pointers of two unnamed back end interfaces (by their place in cBELibrary::~cBELibrary, slots 9 and 13 of eBE_Interface).
 - `0x00229408` `func_00229408(void*, unsigned int)` (main/crowdman2d) and `0x00343C08` `func_00343C08(void*, unsigned int)` (object/crowdman3d): called by `cGame::sectionUnloading` with the objects in the small-data pointers `D_004A2A00` and `D_004A3FF0` and the section number. The PSP version has no such calls.
+- `func_00136F30__14cWipeoutMotion`, `func_00137138__14cWipeoutMotion`: called first by cWipeoutMotion::step and
+  ::resolve. The PSP inlines a loop over the yardsale items there (cYardsaleItem::stepMotion / resolveMotion), so
+  these are likely the PS2's out-of-line versions of that loop; no PSP name.
+- `func_00131CC0__14cCruiseControl`: returns true after switching to CS_NaturalAir when the motion state is
+  MS_Air. No PSP counterpart found.

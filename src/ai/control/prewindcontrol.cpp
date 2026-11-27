@@ -14,5 +14,5 @@ INCLUDE_ASM("ai/control/prewindcontrol", update__15cPrewindControlRC11tPrewindCm
 
 INCLUDE_ASM("ai/control/prewindcontrol", func_0012EE30);
 
-INCLUDE_ASM("ai/control/prewindcontrol", func_0012F118__15cPrewindControlRb);
+INCLUDE_ASM("ai/control/prewindcontrol", getFlipSpinInputAng__C15cPrewindControlRb);
 

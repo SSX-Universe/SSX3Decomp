@@ -685,11 +685,11 @@ void cRiderMetrix::updateStaticHUD()
         float inputAngle;
         if (Rider->getControlState() == CS_Prewind)
         {
-            inputAngle = Rider->RiderHandler->func_0012F118(noInput);
+            inputAngle = Rider->RiderHandler->cPrewindControl::getFlipSpinInputAng(noInput);
         }
         else
         {
-            inputAngle = Rider->RiderHandler->func_001360C8(noInput);
+            inputAngle = Rider->RiderHandler->cSpinControl::getFlipSpinInputAng(noInput);
         }
         if (noInput)
         {
@@ -744,7 +744,7 @@ void cRiderMetrix::updateStaticHUD()
         else
         {
             bool noSpin = false;
-            float spinAngle = Rider->RiderHandler->func_00135F70(noSpin);
+            float spinAngle = Rider->RiderHandler->getFlipSpinAng(noSpin);
             if (noSpin)
             {
                 removeHUDfx(kHFX_StyleMeter);
@@ -808,8 +808,8 @@ void cRiderMetrix::updateStaticHUD()
                 {
                     zone = kHFX_StyleZoneL;
                 }
-                float invertScale = Rider->RiderHandler->func_00136100();
-                float offAxisScale = Rider->RiderHandler->func_00136168();
+                float invertScale = Rider->RiderHandler->getInvertScale();
+                float offAxisScale = Rider->RiderHandler->getOffAxisScale();
                 HUDfx[zone].setAsync(zone, 0, 1.0f, 0);
                 if (invertZone1 != kHFX_Null)
                 {

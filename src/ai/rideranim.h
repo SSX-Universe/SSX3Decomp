@@ -52,6 +52,10 @@ enum tAIAnimID {
 
 enum tAIAnimCategoryID {
     kANCAT_None = 0,
+    // PS2 values: three lower than the PSP ones (cSpinControl::isGrabHeld and the next two)
+    kANCAT_Grab = 0x12,
+    kANCAT_Tweak = 0x13,
+    kANCAT_Uber = 0x14,
 };
 
 // How one rider animation plays. Size 0x1C.

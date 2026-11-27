@@ -16,6 +16,8 @@ enum tAIState {
     AIS_Null = 0,
     AIS_PreRace = 3,
     AIS_Countdown = 4,
+    AIS_Race = 5,
+    AIS_EndRace = 6,
 };
 
 // How riders are ranked during a race (PSP values).
@@ -34,6 +36,7 @@ class cAI {
 public:
     tAIState getAIState() const { return CurrentAIState; }
     int getEndOfRaceTimer() const { return EndOfRaceTimer; }
+    int getRaceTimeElapsed() const { return (int)(EventTimerTick * (1.0f / 60.0f)); }
     int getCountdownTicksLeft() const { return CountdownTicksLeft; }
 
 private:

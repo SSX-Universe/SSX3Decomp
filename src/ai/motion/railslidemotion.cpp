@@ -53,4 +53,22 @@ INCLUDE_ASM("ai/motion/railslidemotion", func_0013BFA8);
 INCLUDE_ASM("ai/motion/railslidemotion", func_0013C140);
 
 INCLUDE_ASM("ai/motion/railslidemotion", loseFocus__16cRailslideMotion12eMotionState);
+#ifdef SKIP_ASM
+void cRailslideMotion::loseFocus(eMotionState next)
+{
+    {
+        cRider* rider = this;
+        float value = -0.25f;
+        rider->RailBoardTolScale.Terminus = value;
+        rider->RailBoardTolScale.Value = value;
+        rider->RailBoardTolScale.Rate = 0.0f;
+    }
+    {
+        cRider* rider = this;
+        rider->RailBoardTolScale.Terminus = 1.0f;
+        rider->RailBoardTolScale.Rate = 2.0f * (1.0f / 60.0f);
+    }
+    RidingFlexRail = false;
+}
+#endif
 

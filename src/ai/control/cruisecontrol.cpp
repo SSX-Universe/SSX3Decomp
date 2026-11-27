@@ -14,5 +14,15 @@ INCLUDE_ASM("ai/control/cruisecontrol", update__14cCruiseControlRC10tCruiseCmd);
 
 INCLUDE_ASM("ai/control/cruisecontrol", loseFocus__14cCruiseControl13eControlState);
 
-INCLUDE_ASM("ai/control/cruisecontrol", func_00131CC0);
+INCLUDE_ASM("ai/control/cruisecontrol", func_00131CC0__14cCruiseControl);
+#ifdef SKIP_ASM
+bool cCruiseControl::func_00131CC0()
+{
+    if (getMotionState() == MS_Air) {
+        setControlState(CS_NaturalAir);
+        return true;
+    }
+    return false;
+}
+#endif
 

@@ -1,4 +1,7 @@
 #include "common.h"
+#include "eamath.h"
+#include "ai/control/spincontrol.h"
+#include "ai/rideranim.h"
 
 INCLUDE_ASM("ai/control/spincontrol", gainFocus__12cSpinControl13eControlState);
 
@@ -20,17 +23,61 @@ INCLUDE_ASM("ai/control/spincontrol", func_00135CB0);
 
 INCLUDE_ASM("ai/control/spincontrol", func_00135DB0);
 
-INCLUDE_ASM("ai/control/spincontrol", func_00135EB0);
+INCLUDE_ASM("ai/control/spincontrol", isGrabHeld__C12cSpinControl);
+#ifdef SKIP_ASM
+bool cSpinControl::isGrabHeld() const
+{
+    return GrabState == 2 && RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab;
+}
+#endif
 
-INCLUDE_ASM("ai/control/spincontrol", func_00135EF0);
+INCLUDE_ASM("ai/control/spincontrol", isTweakHeld__C12cSpinControl);
+#ifdef SKIP_ASM
+bool cSpinControl::isTweakHeld() const
+{
+    return GrabState == 4 && RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak;
+}
+#endif
 
-INCLUDE_ASM("ai/control/spincontrol", func_00135F30);
+INCLUDE_ASM("ai/control/spincontrol", isUberHeld__C12cSpinControl);
+#ifdef SKIP_ASM
+bool cSpinControl::isUberHeld() const
+{
+    return GrabState == 4 && RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber;
+}
+#endif
 
-INCLUDE_ASM("ai/control/spincontrol", func_00135F70__12cSpinControlRb);
+INCLUDE_ASM("ai/control/spincontrol", getFlipSpinAng__C12cSpinControlRb);
 
-INCLUDE_ASM("ai/control/spincontrol", func_001360C8__12cSpinControlRb);
+INCLUDE_ASM("ai/control/spincontrol", getFlipSpinInputAng__C12cSpinControlRb);
+#ifdef SKIP_ASM
+float cSpinControl::getFlipSpinInputAng(bool& noInput) const
+{
+    noInput = FlipSpinInputAng == 1e30f;
+    return noInput ? 0.0f : FlipSpinInputAng;
+}
+#endif
 
-INCLUDE_ASM("ai/control/spincontrol", func_00136100__12cSpinControl);
+INCLUDE_ASM("ai/control/spincontrol", getInvertScale__C12cSpinControl);
+#ifdef SKIP_ASM
+// 93.92%: float register allocation differs (docs/problematic_functions.md)
+float cSpinControl::getInvertScale() const
+{
+    float scale = EA::Math::fAbs(minradian(CurFlip)) * (1.0f / EA::Math::kPi);
+    return EA::Math::fMax(scale - 0.5f, 0.0f) * 2.0f;
+}
+#endif
 
-INCLUDE_ASM("ai/control/spincontrol", func_00136168__12cSpinControl);
+INCLUDE_ASM("ai/control/spincontrol", getOffAxisScale__C12cSpinControl);
+#ifdef SKIP_ASM
+// 98.08%: float register allocation differs (docs/problematic_functions.md)
+float cSpinControl::getOffAxisScale() const
+{
+    float scale = EA::Math::fAbs(minradian(CurSpin)) * (2.0f / EA::Math::kPi);
+    if (scale > 1.0f) {
+        scale = 2.0f - scale;
+    }
+    return EA::Math::fMax(scale - 0.25f, 0.0f) * (1.0f / 0.75f);
+}
+#endif
 

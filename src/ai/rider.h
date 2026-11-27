@@ -140,7 +140,9 @@ public:
     /* 0x4C4 */ float Unknown4C4; // the computer looks for path events up to 50 past this
     /* 0x4C8 */ char Unknown4C8[0x8];
     /* 0x4D0 */ float DistanceLeft; // PSP 0x10E0
-    /* 0x4D4 */ char Unknown4D4[0xE0];
+    /* 0x4D4 */ char Unknown4D4[0xD8];
+    /* 0x5AC */ bool RidingFlexRail; // PSP 0x11B9
+    /* 0x5B0 */ char Unknown5B0[0x4];
     /* 0x5B4 */ float VertAngle; // PSP 0x11C0
     /* 0x5B8 */ char Unknown5B8[0x108];
 };
@@ -151,6 +153,7 @@ public:
     void updateTestSurface(); // empty on the PS2
     void updateBoundBox(t4Vector* box);
     void setVelocity(const t4Vector& velocity) { Velocity = velocity; }
+    int getLaunchDelaySecs() { return mLaunchDelaySecs; }
     bool isSafeToDelete();
     cAIPath* getAIPath() { return AIPath; }
     float getStartGateKneeOffset();

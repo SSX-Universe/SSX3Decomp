@@ -24,6 +24,13 @@ public:
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();
+    void resolve();
+    void func_00136F30(); // see docs/unnamed_symbols.md
+    void func_00137138();
+    void stepAirMotion();
+    void resolveAirMotion();
+    void stepGroundMotion();
+    void resolveGroundMotion();
 
     /* 0x44 */ cRiderSphereTree* BoardSphereTree;
     /* 0x48 */ char Unknown48[0x28]; // BoardIntersectBox (tBoundBox) in the PSP build

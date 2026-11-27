@@ -5,7 +5,15 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
-// Mostly not mapped; sized so that cGateControl is 0x20 bytes on the PS2.
+// A gate command from the controller (PSP names).
+struct tGateCmd {
+    float getAnticipate() const { return Anticipate * (1.0f / 31.0f); }
+
+    /* 0x0 */ unsigned int Count : 12;
+    /* 0x0 */ int Anticipate : 6;
+};
+
+// The gate control's saved state (PSP layout). Size 0x14.
 class cGateControlState {
 public:
     void loseFocus(eControlState next) {} // empty on the PS2: no out-of-line copy
@@ -18,14 +26,20 @@ public:
     };
 
     /* 0x00 */ eGateState GateState;
-    /* 0x04 */ char Unknown04[0x18];
+    /* 0x04 */ float HeldAtExtremeSec;
+    /* 0x08 */ float CurThrustMin;
+    /* 0x0C */ float CurThrustMax;
+    /* 0x10 */ float GateAnticipate;
 };
 
 // One of cRiderHandler's control states (PSP name). Like every motion and control class it derives from cRider
-// virtually; its pointer to the shared cRider comes after its own state. Size 0x20 on the PS2 (without cRider).
+// virtually; its pointer to the shared cRider comes after its own state (0x14). Size 0x20 on the PS2 (without cRider).
 class cGateControl : public cGateControlState, virtual public cRider {
 public:
     void gainFocus(eControlState prev);
+    bool isLaunchAllowed();
+    bool isForceLaunch();
+    void doSit(const tGateCmd& cmd);
     void setGateRock() { GateState = GS_GateRock; }
 };
 
