@@ -12,6 +12,7 @@ class cDSockChannel : public cCommChannel {
 public:
     cDSockChannel();
     virtual ~cDSockChannel();
+    void listen(char* host, unsigned short port);
 
     /* 0x0C */ int mState;
     /* 0x10 */ float mLatency;
