@@ -2,6 +2,7 @@
 #include "ai/rideranim.h"
 #include "animation/animsequencer.h"
 #include "ai/rider.h"
+#include "eamath.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 
@@ -131,6 +132,26 @@ int cRiderAnim::onUpdateASYNC_HANDPLANT(cAnimSequencer* sequencer, cAnimSequence
 #endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BP_BAL__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+#ifdef SKIP_ASM
+// The board press balance slider runs from -1 to 1 (the sequence and animation IDs are unnamed).
+void cRiderAnim::onUpdateASYNC_BP_BAL(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+{
+    float balance = bracket(-1.0f, Rider->BoardPressBal.Value * 2.0f - 1.0f, 1.0f);
+    tGameAnimDataID first;
+    tGameAnimDataID second;
+    tGameAnimDataID third;
+    if (sequence->SequenceID != 0x1C) {
+        first = static_cast<tGameAnimDataID>(0x3C);
+        second = static_cast<tGameAnimDataID>(0x3A);
+        third = static_cast<tGameAnimDataID>(0x3B);
+    } else {
+        first = static_cast<tGameAnimDataID>(0x31);
+        second = static_cast<tGameAnimDataID>(0x30);
+        third = static_cast<tGameAnimDataID>(0x32);
+    }
+    update3Cycle(sequencer, sequence, time, first, second, third, balance);
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BP_INTO__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 

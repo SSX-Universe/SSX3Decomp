@@ -92,7 +92,10 @@ public:
     /* 0x244 */ cSlider HandplantBalance; // PSP 0xE68
     /* 0x250 */ cSlider HandplantTilt;     // PSP 0xE74
     /* 0x25C */ cSlider RailBoardTolScale; // PSP 0xE80
-    /* 0x268 */ char Unknown268[0x74];
+    /* 0x268 */ cSlider BoardPressInto;  // PSP 0xE8C
+    /* 0x274 */ cSlider BoardPressBal;   // PSP 0xE98
+    /* 0x280 */ cSlider BoardPressPivot; // PSP 0xEA4
+    /* 0x28C */ char Unknown28C[0x50];
     /* 0x2DC */ float SpinAngVel; // PSP 0xEFC
     /* 0x2E0 */ char Unknown2E0[0x10];
     /* 0x2F0 */ float UberStateSec;
