@@ -9,7 +9,15 @@ class cUIEngine;
 
 class cUIAnimation;
 class cUIRenderContext;
-struct tUIBaseObject;
+
+// The data a cUIThing is built from. Size 0x20.
+struct tUIBaseObject {
+    /* 0x00 */ unsigned short mTag;
+    /* 0x02 */ unsigned short mByteSize;
+    /* 0x04 */ unsigned int mHashID;
+    /* 0x08 */ int mBaseFlags;
+    /* 0x0C */ unsigned short mEventAnims[10];
+};
 struct tARGB;
 class cUIInput;
 class cListNode;
@@ -103,6 +111,10 @@ public:
     void setSound(char index, int soundId);
     int getSound(char index) const;
     unsigned int getHashName() const { return mHashName; }
+    void setHashName(unsigned int hashName) { mHashName = hashName; }
+    void setDrawLayer(unsigned char layer) { mAttr.mLayer = layer; }
+    void setOrientation(int orientation) { mAttr.mOrientation = orientation; }
+    void setWrap(bool wrap) { mAttr.mWrap = wrap; }
     void setMiscData(int data) { mMiscData = data; }
     int getMiscData() const { return mMiscData; }
     void deleteAnimation();
