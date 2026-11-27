@@ -43,6 +43,7 @@ public:
     void SetTransition(int playerID, eScriptTransition transition, int transitionColour, float inTime,
                        float holdTime, float outTime, float currTime);
     void SetCameraManager(cScriptObjCameraManager* pManager);
+    bool IsInUseByPlayer(int playerID);
 
     /* 0x10 */ cScriptObjCameraManager* mpCameraManager;
     /* 0x14 */ int mPlayerID;
