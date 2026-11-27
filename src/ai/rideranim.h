@@ -52,6 +52,8 @@ enum tAIAnimID {
 
 enum tAIAnimCategoryID {
     kANCAT_None = 0,
+    kANCAT_Block = 3,
+    kANCAT_Punch = 0xD, // PSP 16: the PS2 has three fewer categories between these
     // PS2 values: three lower than the PSP ones (cSpinControl::isGrabHeld and the next two)
     kANCAT_Grab = 0x12,
     kANCAT_Tweak = 0x13,

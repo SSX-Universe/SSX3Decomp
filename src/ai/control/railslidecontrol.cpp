@@ -1,5 +1,9 @@
 #include "common.h"
 #include "ai/control/railslidecontrol.h"
+#include "ai/riderhandler.h"
+#include "ai/rideranim.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("ai/control/railslidecontrol", gainFocus__17cRailslideControl13eControlState);
 #ifdef SKIP_ASM
@@ -28,9 +32,50 @@ void cRailslideControl::loseFocus(eControlState next)
 
 INCLUDE_ASM("ai/control/railslidecontrol", func_00132060);
 
-INCLUDE_ASM("ai/control/railslidecontrol", func_00132620);
+INCLUDE_ASM("ai/control/railslidecontrol", checkForUberGrind__17cRailslideControli);
+#ifdef SKIP_ASM
+bool cRailslideControl::checkForUberGrind(int grind)
+{
+    if (grind != -1) {
+        if (UberStateSec > 0.0f && isUberRailAllowed()) {
+            RiderHandler->setCurrentGrind(grind);
+            setControlState(CS_UberGrind);
+            return true;
+        }
+        if (grind != PrevGrindHeld) {
+            cAudioInterface::bxAudio()->UberRailDeny(this);
+        }
+    }
+    PrevGrindHeld = grind;
+    return false;
+}
+#endif
 
-INCLUDE_ASM("ai/control/railslidecontrol", func_001326C8);
+INCLUDE_ASM("ai/control/railslidecontrol", playGainFocusAnim__17cRailslideControlb);
+#ifdef SKIP_ASM
+void cRailslideControl::playGainFocusAnim(bool isFirst)
+{
+    if (RailslideMode == kRSM_BS) {
+        if (isFirst) {
+            RiderAnim->play((tAIAnimID)0x45, false, -1.0f);
+        } else {
+            RiderAnim->play((tAIAnimID)0x14, false, -1.0f);
+        }
+    } else if (RailslideMode == kRSM_FS) {
+        if (isFirst) {
+            RiderAnim->play((tAIAnimID)0x46, false, -1.0f);
+        } else {
+            RiderAnim->play((tAIAnimID)0x13, false, -1.0f);
+        }
+    } else {
+        if (isFirst) {
+            RiderAnim->play((tAIAnimID)0x44, false, -1.0f);
+        } else {
+            RiderAnim->play((tAIAnimID)0x12, false, -1.0f);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/railslidecontrol", func_00132770);
 

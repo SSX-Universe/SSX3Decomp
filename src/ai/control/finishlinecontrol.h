@@ -5,15 +5,23 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
-// Not mapped yet; sized so that cFinishLineControl is 0x10 bytes on the PS2.
+// The finish line control's saved state (PSP name). Size 0x4.
 class cFinishLineControlState {
 public:
     void loseFocus(eControlState next) {} // empty on the PS2: no out-of-line copy
-    /* 0x00 */ char Unknown00[0xC];
+    // PSP names.
+    enum eFinishState {
+        kFINISH_Brake = 0,
+        kFINISH_IntoStance = 1,
+        kFINISH_Reaction = 2,
+        kFINISH_Done = 3,
+    };
+
+    /* 0x00 */ eFinishState FinishState;
 };
 
 // One of cRiderHandler's control states (PSP name). Like every motion and control class it derives from cRider
-// virtually; its pointer to the shared cRider comes after its own state. Size 0x10 on the PS2 (without cRider).
+// virtually; its pointer to the shared cRider comes after its own state (0x4). Size 0x10 on the PS2 (without cRider).
 class cFinishLineControl : public cFinishLineControlState, virtual public cRider {
 public:
     void gainFocus(eControlState prev);

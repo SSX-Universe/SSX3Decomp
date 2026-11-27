@@ -71,6 +71,16 @@ enum eReactionType {
     kREACT_UberOff = 6,
 };
 
+// From the PSP debug build.
+enum eRailslideMode {
+    kRSM_None = 0,
+    kRSM_Riding = 1,
+    kRSM_Fakie = 2,
+    kRSM_FS = 3,
+    kRSM_BS = 4,
+    kRSM_Num = 5,
+};
+
 enum ePressMode {
     kPM_None = 0,
     kPM_Nose = 1,
@@ -172,6 +182,7 @@ public:
     void updateBoundBox(t4Vector* box);
     void setVelocity(const t4Vector& velocity) { Velocity = velocity; }
     int getLaunchDelaySecs() { return mLaunchDelaySecs; }
+    bool isUberRailAllowed() { return (UbersAllowed & 2) != 0; }
     bool isSafeToDelete();
     cAIPath* getAIPath() { return AIPath; }
     float getStartGateKneeOffset();

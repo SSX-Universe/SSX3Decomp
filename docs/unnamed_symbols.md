@@ -175,3 +175,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   these are likely the PS2's out-of-line versions of that loop; no PSP name.
 - `func_00131CC0__14cCruiseControl`: returns true after switching to CS_NaturalAir when the motion state is
   MS_Air. No PSP counterpart found.
+- `D_004A4C8C` (float, .sbss): cFinishLineControl::gainFocus goes straight into the finish stance only when the
+  rider's speed is at most this value. Uninitialised, so it is set at runtime (the PSP compares with one of its
+  cfm_sav tunables at the same point).

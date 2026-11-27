@@ -46,6 +46,7 @@ public:
     // Unnamed; see docs/unnamed_symbols.md.
     int func_002A4040();
     void func_002A02D8(cRider* rider); // called by cWipeoutControl::loseFocus
+    void UberRailDeny(cRider* rider);
     int func_00295028(int unknown1, int unknown2);
     void func_00295628(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5);
     void ResumeSFX();

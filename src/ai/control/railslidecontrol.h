@@ -18,6 +18,8 @@ class cRailslideControl : public cRailslideControlState, virtual public cRider {
 public:
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
+    bool checkForUberGrind(int grind);
+    void playGainFocusAnim(bool isFirst);
 };
 
 #endif /* AI_CONTROL_RAILSLIDECONTROL_H */
