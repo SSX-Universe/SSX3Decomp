@@ -4,6 +4,23 @@
 #include "worldpainter/quadtree.h"
 
 INCLUDE_ASM("worldpainter/worldpainterman", resolve__18cWorldPainterLayer);
+#ifdef SKIP_ASM
+// Turns the saved offsets (from the layer) into pointers.
+void cWorldPainterLayer::resolve()
+{
+    m_pQuadTree = reinterpret_cast<cQuadTree*>(reinterpret_cast<char*>(this) + reinterpret_cast<int>(m_pQuadTree));
+    m_pQuadTree->resolve();
+    m_pRegions = reinterpret_cast<tWPRegion*>(reinterpret_cast<char*>(this) + reinterpret_cast<int>(m_pRegions));
+    tWPRegion* region = m_pRegions;
+    for (int i = 0; i < m_iNumRegions; i++, region++) {
+        if (reinterpret_cast<int>(region->Unknown4) != -1) {
+            region->Unknown4 = reinterpret_cast<char*>(this) + reinterpret_cast<int>(region->Unknown4);
+        } else {
+            region->Unknown4 = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterman", getQuadTreeContents__C18cWorldPainterLayerff);
 #ifdef SKIP_ASM
