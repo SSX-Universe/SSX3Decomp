@@ -71,6 +71,7 @@ public:
 class cOVState_REPLAY : public cOVState {
 public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+    void setupTicker();
 
     /* 0x9C */ bool mShowPopupMenu; // PSP 0x90
 };

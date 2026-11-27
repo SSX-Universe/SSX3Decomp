@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,766 | 18.31% |
+| Matching | 2,767 | 18.32% |
 | Partial | 51 | 0.34% |
-| Not started | 12,290 | 81.35% |
+| Not started | 12,289 | 81.35% |
 | **Total** | **15,107** | |
 
-Code matched: 230,816 of 3,321,832 bytes (6.95%).
+Code matched: 231,016 of 3,321,832 bytes (6.95%).
 
 ## Per-file summary
 
@@ -97,6 +97,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/tags` | 10 | 0 | 30 | 40 |
 | `fe/debugfe` | 10 | 0 | 43 | 53 |
 | `fe/festatebigradio` | 10 | 0 | 24 | 34 |
+| `fe/ovstates` | 9 | 1 | 27 | 37 |
 | `main/gamestate` | 10 | 0 | 10 | 20 |
 | `movie/movieplayer` | 10 | 0 | 4 | 14 |
 | `object/flagnode` | 10 | 0 | 17 | 27 |
@@ -108,7 +109,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/camera` | 9 | 0 | 14 | 23 |
 | `camera/trigger/cameratriggervolumes` | 9 | 0 | 43 | 52 |
 | `fe/feasyncfile` | 9 | 0 | 5 | 14 |
-| `fe/ovstates` | 8 | 1 | 28 | 37 |
 | `luno/lunotable` | 8 | 1 | 16 | 25 |
 | `object/effectmodifier` | 9 | 0 | 8 | 17 |
 | `replay/replaycache` | 9 | 0 | 2 | 11 |
@@ -6656,7 +6656,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstates`
 
-8 matching, 1 partial, 28 not started (37 total)
+9 matching, 1 partial, 27 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6664,6 +6664,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState::onUpdate` | Matching | 99.93% | 56 |
 | `cOVStateManager::removePDATemplate` | Matching | 99.83% | 72 |
 | `cOVState::onCreateScreen` | Matching | 99.75% | 176 |
+| `cOVState_REPLAY::setupTicker` | Matching | 97.76% | 200 |
 | `cOVState::onDestroyScreen` | Matching | 97.48% | 176 |
 | `cOVStateManager::addPDATemplate` | Matching | 96.47% | 128 |
 | `cOVState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 94.39% | 72 |

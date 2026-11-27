@@ -122,6 +122,7 @@ public:
     void playAnimation(cUIAnimation* anim, unsigned char status, unsigned short frame, bool loop);
     void applyPivot(t3Vector* pos, const t3Vector& size);
     void setPosition(const t3Vector& pos) { mPosition = pos; }
+    void getPosition(t3Vector& pos) const { pos = mPosition; }
 
     // The PSP build has mHashName at 0x3C.
     // Size 4.
