@@ -126,6 +126,7 @@ public:
     bool allowSelection(int iKey, bool* bOtherState);
     void kbMoveDown(bool wrap);
     bool handleMovementDownFromQuickKeyRow(bool wrap);
+    bool handleMovementUpFromLast(bool wrap);
     void checkAndFixConflict();
     void moveUpRows();
     void moveDownRows();

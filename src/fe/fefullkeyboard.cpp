@@ -127,6 +127,35 @@ INCLUDE_ASM("fe/fefullkeyboard", handleMovementDownFromLast__14cKeyboardPopupb);
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementUpFromNumberRow__14cKeyboardPopupb);
 
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementUpFromLast__14cKeyboardPopupb);
+#ifdef SKIP_ASM
+bool cKeyboardPopup::handleMovementUpFromLast(bool wrap)
+{
+    bool otherState;
+    if (miCurrentKey == eKeyboard_LARROW) {
+        if (allowSelection(eKeyboard_FORWARDSLASH, &otherState)) {
+            miCurrentKey = eKeyboard_FORWARDSLASH;
+        } else {
+            if (otherState) {
+                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            }
+            moveUpRows();
+        }
+        return true;
+    }
+    if (miCurrentKey == eKeyboard_DARROW) {
+        if (allowSelection(eKeyboard_FORWARDSLASH, &otherState)) {
+            miCurrentKey = eKeyboard_FORWARDSLASH;
+        } else {
+            if (otherState) {
+                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            }
+            moveUpRows();
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementDownToLast__14cKeyboardPopupb);
 
