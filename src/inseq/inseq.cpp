@@ -403,6 +403,12 @@ int cScriptPlayerEntity::GetCurrVariation()
 #endif
 
 INCLUDE_ASM("inseq/inseq", GetNumVariations__19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+int cScriptPlayerEntity::GetNumVariations()
+{
+    return mpBlockHeader->numVariations;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00274398);
 
