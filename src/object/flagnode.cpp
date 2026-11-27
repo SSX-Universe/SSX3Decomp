@@ -63,6 +63,30 @@ bool cFlagSet::SameKind(tFlagState* state, tInstanceRecord* instance)
 INCLUDE_ASM("object/flagnode", AddFlag__8cFlagSetP10tFlagStateP15tInstanceRecord);
 
 INCLUDE_ASM("object/flagnode", RemoveFlag__8cFlagSetP15tInstanceRecord);
+#ifdef SKIP_ASM
+// Removes the flag, moving the last one into its place; the mesh goes with the last flag.
+bool cFlagSet::RemoveFlag(tInstanceRecord* instance)
+{
+    if (Empty()) {
+        return false;
+    }
+    if (instance->m_pModel->m_RID.m_ID != mModelID.m_ID) {
+        return false;
+    }
+    for (int i = 0; i < mCurrentNumInstances; i++) {
+        if (mInstances[i]->m_RID.m_ID == instance->m_RID.m_ID) {
+            mInstances[i] = mInstances[mCurrentNumInstances - 1];
+            mInstances[mCurrentNumInstances - 1] = 0;
+            mCurrentNumInstances--;
+            if (Empty()) {
+                PurgeMesh();
+            }
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", CreateMesh__8cFlagSetP15tInstanceRecord);
 
