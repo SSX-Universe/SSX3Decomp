@@ -1,6 +1,8 @@
 #include "common.h"
 #include "main/gamemode.h"
 #include "main/gamemodeman.h"
+#include "be/beintnewrace.h"
+#include "be/be.h"
 #include "bx/bxutil.h"
 
 INCLUDE_ASM("main/gamemode", GMsrand__FUi);
@@ -38,6 +40,77 @@ INCLUDE_RODATA("main/gamemode", D_0047C0A8);
 INCLUDE_RODATA("main/gamemode", D_0047C0B8);
 
 INCLUDE_ASM("main/gamemode", initGameMode__12cGameModeMani);
+#ifdef SKIP_ASM
+// Game path 2 has its own handlers.
+void cGameModeMan::initGameMode(int gameEvent)
+{
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    aHandler[iCurrModeHandler]->purge();
+    iCurrentGameEvent = gameEvent;
+    iCurrentGamePath = newRace->getGamePath();
+    if (iCurrentGamePath == 2) {
+        switch (gameEvent) {
+        case 0:
+            iCurrModeHandler = 8;
+            break;
+        case 1:
+            iCurrModeHandler = 9;
+            break;
+        case 3:
+            iCurrModeHandler = 9;
+            break;
+        case 2:
+            iCurrModeHandler = 9;
+            break;
+        case 4:
+            iCurrModeHandler = 5;
+            break;
+        case 5:
+            iCurrModeHandler = 6;
+            break;
+        default:
+            iCurrModeHandler = 8;
+            break;
+        }
+    } else {
+        switch (gameEvent) {
+        case 1:
+        case 2:
+        case 3:
+            iCurrModeHandler = 0;
+            break;
+        case 0:
+            iCurrModeHandler = 1;
+            break;
+        case 12:
+            iCurrModeHandler = 2;
+            break;
+        case 4:
+            iCurrModeHandler = 5;
+            break;
+        case 6:
+            iCurrModeHandler = 4;
+            break;
+        case 7:
+            iCurrModeHandler = 4;
+            break;
+        case 8:
+            iCurrModeHandler = 4;
+            break;
+        case 5:
+            iCurrModeHandler = 6;
+            break;
+        case 9:
+        case 10:
+        case 11:
+            iCurrModeHandler = 7;
+            break;
+        }
+    }
+    Unknown84 = 1;
+    restartHeat();
+}
+#endif
 
 INCLUDE_ASM("main/gamemode", func_002382B8);
 
