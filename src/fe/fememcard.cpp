@@ -5,6 +5,7 @@
 #include "fe/fememcard.h"
 #include "bx/hashname.h"
 #include "ui/uiscreen.h"
+#include "ui/uiengine.h"
 #include "main/game.h"
 #include "replay/replay.h"
 
@@ -307,6 +308,19 @@ bool cFEMemCard::onLoseTransition()
 #endif
 
 INCLUDE_ASM("fe/fememcard", triggerArrowPulse__10cFEMemCardPCcT1);
+#ifdef SKIP_ASM
+// Plays the named animation on the named widget of the screen.
+void cFEMemCard::triggerArrowPulse(const char* pName, const char* pTarget)
+{
+    cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(pName));
+    if (thing) {
+        cUIAnimation* anim = getEngine()->getAnimBank()->getAnimationByHashName(GetHashValue32(pTarget));
+        if (anim) {
+            thing->playAnimation(anim, 3, 0, true);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", triggerDisplayState__10cFEMemCardi);
 
