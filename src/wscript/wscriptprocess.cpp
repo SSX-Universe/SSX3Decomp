@@ -350,6 +350,25 @@ void cWScriptProcess::writeToReplayFrame(cReplayFramePtr* frame)
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", readFromReplayFrame__15cWScriptProcessP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cWScriptProcess::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    cWScriptProcessState* state = this;
+    frame->read(reinterpret_cast<char*>(state), sizeof(cWScriptProcessState));
+    const tWScriptHeader* scriptBase = cWorld::getTheWorld()->getWScriptCache()->getScriptBase(SectionId);
+    delete Local;
+    Local = 0;
+    int hasLocal;
+    frame->read(reinterpret_cast<char*>(&hasLocal), sizeof(hasLocal));
+    if (hasLocal) {
+        Local = new ("ProcessLocalTable", 0x20000000, 0) luno::cLunoTable(8);
+        Local->readFromReplayFrame(frame, reinterpret_cast<const char*>(scriptBase));
+    }
+    for (int i = 0; i < NumTasks; i++) {
+        Tasks[i].readFromReplayFrame(frame);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", func_00308228);
 
@@ -394,5 +413,5 @@ void cWScriptTask::writeToReplayFrame(cReplayFramePtr* frame)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00308798);
+INCLUDE_ASM("wscript/wscriptprocess", readFromReplayFrame__12cWScriptTaskP15cReplayFramePtr);
 
