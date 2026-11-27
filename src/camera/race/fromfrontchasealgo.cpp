@@ -10,4 +10,9 @@ cDEFAULT_3ChaseAlgorithm::cDEFAULT_3ChaseAlgorithm()
 #endif
 
 INCLUDE_ASM("camera/race/fromfrontchasealgo", _$_24cDEFAULT_3ChaseAlgorithm);
+#ifdef SKIP_ASM
+cDEFAULT_3ChaseAlgorithm::~cDEFAULT_3ChaseAlgorithm()
+{
+}
+#endif
 

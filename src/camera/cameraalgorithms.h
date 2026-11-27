@@ -209,6 +209,7 @@ struct cChaseSetup {
 class cLookAtChaseAlgorithm : public cChaseAlgorithm {
 public:
     cLookAtChaseAlgorithm();
+    virtual ~cLookAtChaseAlgorithm();
     void verify();
     void updateDebugCam();
     void calcPitchHeading(bool snap);
