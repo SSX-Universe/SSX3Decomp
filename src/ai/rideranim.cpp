@@ -116,6 +116,25 @@ void cRiderAnim::onExpireBLENDTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence
 #endif
 
 INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_RAIL__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
+#ifdef SKIP_ASM
+// Picks the rail animation that follows the blend that just ended (the IDs are unnamed).
+void cRiderAnim::onExpireBLENDTO_RAIL(cAnimSequencer* sequencer, cAnimSequence* sequence)
+{
+    tAIAnimID anim;
+    switch (sequence->SequenceID) {
+    case 0x45:
+        anim = static_cast<tAIAnimID>(0x14);
+        break;
+    case 0x46:
+        anim = static_cast<tAIAnimID>(0x13);
+        break;
+    default:
+        anim = static_cast<tAIAnimID>(0x12);
+        break;
+    }
+    playBlendIn(sequencer, sequence, anim);
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_GEAR_CYC__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM

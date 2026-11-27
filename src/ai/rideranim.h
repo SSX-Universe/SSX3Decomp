@@ -109,6 +109,7 @@ public:
     tAIAnimID onExpireBLENDTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireBLENDTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireBLENDTO_GEAR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence);
+    void onExpireBLENDTO_RAIL(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void onExpireINTO_RSFS(cAnimSequencer* sequencer, cAnimSequence* sequence);
     tAIAnimID onExpireNOP(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void updateIntoCycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
