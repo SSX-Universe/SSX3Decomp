@@ -26,12 +26,54 @@ struct CellKey {
     /* 0xC */ int z;
 };
 
-class Cell;
+// A singly linked list of nodes (PSP layout). Size 0x4.
+class NodeList {
+public:
+    bool empty() const
+    {
+        return head == 0;
+    }
+
+    /* 0x0 */ Node* head;
+};
+
+// A cell of the octree (PSP layout). Size 0x2C.
+class Cell {
+public:
+    void remnode(NodeType type, Node* node, const CellKey& key, const CellKey& cellKey);
+
+    bool empty()
+    {
+        if (children[0][0][0] || children[0][0][1] || children[0][1][0] || children[0][1][1]
+            || children[1][0][0] || children[1][0][1] || children[1][1][0] || children[1][1][1]) {
+            return false;
+        }
+        for (int i = 0; i < 3; i++) {
+            if (!nodesinside[i].empty()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /* 0x00 */ Cell* children[2][2][2];
+    /* 0x20 */ NodeList nodesinside[3];
+};
 
 // One of the eight trees around the origin. Size 0x14.
 class Octant {
 public:
     void addnode(NodeType type, Node* node, const CellKey& key);
+
+    // Takes a node out of the tree, freeing the root cell once nothing is left in it.
+    void remnode(NodeType type, Node* node, const CellKey& key)
+    {
+        rootcell->remnode(type, node, key, rootkey);
+        if (rootcell->empty()) {
+            delete rootcell;
+            rootcell = 0;
+        }
+    }
 
     /* 0x00 */ CellKey rootkey;
     /* 0x10 */ Cell* rootcell;
@@ -51,6 +93,15 @@ public:
         CellKey key;
         findkey(key, box);
         octant[key.x < 0][key.y < 0][key.z < 0].addnode(type, node, key);
+    }
+
+    // Removes a node from the octant on the box's side of the origin.
+    void remnode(NodeType type, Node* node, const tBoundBox& box)
+    {
+        deletecount++;
+        CellKey key;
+        findkey(key, box);
+        octant[key.x < 0][key.y < 0][key.z < 0].remnode(type, node, key);
     }
 
     /* 0x00 */ Octant octant[2][2][2];

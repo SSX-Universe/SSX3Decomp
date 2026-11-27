@@ -53,6 +53,7 @@ public:
     virtual void updateBoundBox();
     void updateSpaceHash();
     void addSpaceHash();
+    void remSpaceHash();
 
     /* 0x50 */ t4Matrix* Mats;
     /* 0x54 */ cFlexRailSpaceNode* Node; // the rail's node in the collision octree

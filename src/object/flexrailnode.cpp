@@ -57,6 +57,14 @@ void cFlexRailNode::addSpaceHash()
 #endif
 
 INCLUDE_ASM("object/flexrailnode", remSpaceHash__13cFlexRailNode);
+#ifdef SKIP_ASM
+void cFlexRailNode::remSpaceHash()
+{
+    cObjectInterface::getNash()->remnode(nash::kNodeType2, Node, BoundBox);
+    delete Node;
+    Node = 0;
+}
+#endif
 
 INCLUDE_ASM("object/flexrailnode", func_00348D98);
 
