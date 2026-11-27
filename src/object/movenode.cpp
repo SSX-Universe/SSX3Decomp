@@ -486,7 +486,7 @@ INCLUDE_RODATA("object/movenode", _vt$14cAnimDeltaNode);
 
 INCLUDE_RODATA("object/movenode", D_0048EC28);
 
-INCLUDE_RODATA("object/movenode", D_0048EDE0);
+INCLUDE_RODATA("object/movenode", _vt$12cRailManNode);
 
 INCLUDE_RODATA("object/movenode", D_0048EE60);
 

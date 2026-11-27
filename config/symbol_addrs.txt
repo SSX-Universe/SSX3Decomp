@@ -5136,6 +5136,7 @@ _vt$9cSnowFall = 0x00487FD8;
 _vt$10cFade_TObj = 0x004880C0;
 InitSeed = 0x0048DCB0; // cRandom default state (PSP name)
 _vt$14cAnimDeltaNode = 0x0048EA70;
+_vt$12cRailManNode = 0x0048EDE0;
 _vt$13cDebounceNode = 0x004906F0;
 _vt$15cAnimTeeterNode = 0x004908F8;
 _vt$14cMeshAnimFrame = 0x00490AD0; // size:0x20

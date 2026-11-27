@@ -7,6 +7,8 @@
 
 // One rail the rail manager tracks (PSP layout). Size 0x4.
 struct tRailInfo {
+    tRailInfo() { RailRID.m_ID = 0xFFFFFFFF; }
+
     /* 0x0 */ tResourceID RailRID;
 };
 

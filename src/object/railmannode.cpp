@@ -2,6 +2,15 @@
 #include "object/railmannode.h"
 
 INCLUDE_ASM("object/railmannode", __12cRailManNodei);
+#ifdef SKIP_ASM
+cRailManNode::cRailManNode(const int id) : cSortObjNode(id, ATYPE_RAILMAN)
+{
+    ActiveNode = this;
+    for (int i = 0; i < 128; i++) {
+        RailInfo[i].RailRID.m_ID = 0xFFFFFFFF;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", __12cRailManNodeiP14cBxReplayFrame);
 
