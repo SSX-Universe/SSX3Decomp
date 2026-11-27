@@ -30,6 +30,25 @@ void cInputMap::loadMapFile(const char* file, int length)
 #endif
 
 INCLUDE_ASM("input/inputmap", compileMap__9cInputMapiPCc);
+#ifdef SKIP_ASM
+// Appends the map's code to the op code buffer, growing the buffer when it gets short.
+void cInputMap::compileMap(int map, const char* code)
+{
+    if (OpCodeLen - OpCodeTop < 0x100) {
+        int newLen = OpCodeLen + 0x400;
+        tInputOpCode* temp = new ("TempOpCodes", 0x100, 0) tInputOpCode[newLen];
+        if (OpCodeBuf != 0) {
+            MEM_copy(temp, OpCodeBuf, OpCodeLen * sizeof(tInputOpCode));
+            delete[] OpCodeBuf;
+        }
+        OpCodeBuf = temp;
+        OpCodeLen = newLen;
+    }
+    MapOffset[map] = OpCodeTop;
+    OpCodeTop += Parser->compileStatement(code, &OpCodeBuf[OpCodeTop], OpCodeLen - OpCodeTop,
+                                          kButtonModifier_Default);
+}
+#endif
 
 INCLUDE_ASM("input/inputmap", purgeMapFile__9cInputMap);
 #ifdef SKIP_ASM
