@@ -110,3 +110,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source)` (0x00314F30): for each animation in
   the source, maps its hash to a tAnimID with that source ID (calls func_00314EF0). DevvyDont calls it addSource.
 - `D_004A19C0`: small data, one path pointer: the front end's character animation list file.
+- `func_00195BE0__9cFELocale`, `func_00195DE0__9cFELocale` (fe/felocale): called by cFELocale::setLanguage after the common table is reloaded, the first when the byte at 0x58 is 1.
