@@ -216,6 +216,21 @@ void tModifierBlock::fadeEffectModifier()
 #endif
 
 INCLUDE_ASM("object/modifierblock", remHaloModifier__14tModifierBlock);
+#ifdef SKIP_ASM
+void tModifierBlock::remHaloModifier()
+{
+    if (Effect.getNext()) {
+        cEffectLink* link = Effect.getNext();
+        while (link) {
+            cEffectLink* next = link->getNext();
+            if (link->getType() == 3) { // cHaloModifier::getType()
+                delete link;
+            }
+            link = next;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", remRailModifier__14tModifierBlockG11tResourceID);
 

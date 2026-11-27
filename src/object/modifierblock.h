@@ -65,6 +65,7 @@ struct tModifierBlock {
     void fadeEffectModifier();
     void transferEffectModifier(cEffectLink& effect);
     void remEffectModifier();
+    void remHaloModifier();
 
     /* 0x00 */ cTransformModifier* RootTransform;
     /* 0x04 */ cUVScrollModifier* UVScroll;
