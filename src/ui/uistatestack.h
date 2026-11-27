@@ -16,6 +16,7 @@ public:
     cUIState* findState(unsigned int hashName);
     void setVisibleToChain(cUIState* state, bool visible, bool includeLast);
     void push(cUIState* state);
+    void pushSpecial(cUIState* state, bool enabled, bool pendingDelete);
     void pushCheck(cUIState* state);
     void pushExplicit(cUIState* state);
     void pushPopup(cUIState* state);
