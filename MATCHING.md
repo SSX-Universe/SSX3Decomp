@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,699 | 17.87% |
+| Matching | 2,700 | 17.87% |
 | Partial | 51 | 0.34% |
-| Not started | 12,357 | 81.80% |
+| Not started | 12,356 | 81.79% |
 | **Total** | **15,107** | |
 
-Code matched: 219,352 of 3,321,832 bytes (6.60%).
+Code matched: 219,544 of 3,321,832 bytes (6.61%).
 
 ## Per-file summary
 
@@ -162,6 +162,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjtransition` | 4 | 0 | 0 | 4 |
 | `sound/audiointerface` | 4 | 0 | 5 | 9 |
 | `sound/streamsys` | 4 | 0 | 25 | 29 |
+| `ui/uimenu` | 4 | 0 | 10 | 14 |
 | `visualfx/aivisualeffectsman` | 4 | 0 | 1 | 5 |
 | `visualfx/cutscenetransitionman` | 4 | 0 | 4 | 8 |
 | `visualfx/snowfall` | 4 | 0 | 7 | 11 |
@@ -179,7 +180,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `scripter/scanimmgr` | 3 | 0 | 5 | 8 |
 | `scripter/scriptentitycam` | 3 | 0 | 0 | 3 |
-| `ui/uimenu` | 3 | 0 | 11 | 14 |
 | `ui/uivector` | 3 | 0 | 7 | 10 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `visualfx/lensfx` | 2 | 1 | 2 | 5 |
@@ -8814,12 +8814,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uimenu`
 
-3 matching, 0 partial, 11 not started (14 total)
+4 matching, 0 partial, 10 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIMenu::setUIData(tUIBaseObject *)` | Matching | 100.00% | 64 |
 | `cUIMenu::setInputMap(char)` | Matching | 100.00% | 80 |
+| `cUIMenu::render2D(float, float)` | Matching | 97.92% | 192 |
 | `cUIMenu::setScrollableMenu(unsigned char)` | Matching | 94.44% | 72 |
 
 ### `ui/uipair`

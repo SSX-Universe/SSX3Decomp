@@ -4,6 +4,8 @@
 #include "common.h"
 #include "ui/uithing.h"
 
+class cUIScrollBar;
+
 // A linked list of UI things. Size 0x1C.
 class cList {
 public:
@@ -43,6 +45,7 @@ public:
 class cUIMenu : public cUIGroup {
 public:
     void setUIData(tUIBaseObject* data);
+    virtual void render2D(float x, float y);
     void setInputMap(char map);
     void setScrollableMenu(unsigned char numItems);
     void setSelectedByIndex(unsigned char index);
@@ -60,7 +63,8 @@ public:
     /* 0x96 */ unsigned char mScrollItemNum;
     /* 0x97 */ unsigned char mScrollItemNumVisible;
     /* 0x98 */ unsigned char mScrollItemOffset;
-    /* 0x99 */ char Unknown99[0x7];
+    /* 0x99 */ char Unknown99[0x3];
+    /* 0x9C */ cUIScrollBar* mpScrollBar;
     /* 0xA0 */ cUIThing* mpSelected; // PSP 0xB0
 };
 

@@ -122,6 +122,7 @@ public:
 
     /* 0x74 */ cUIThing* mpObjBackground;
     /* 0x78 */ cUIThing* mpObjKnob;
+    void setValues(int offset, int numVisible, int num);
 };
 
 #endif /* UI_UISCREEN_H */
