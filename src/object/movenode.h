@@ -59,6 +59,7 @@ public:
     void addRail(const tAddRailData& data);
     void addRoller(const tAddRollerData& data, const tIntersectInfo* intersect, const tCollideInfo* collide);
     void transferFromOld(cInstanceNode* oldNode);
+    void onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
     virtual int incFocusCount(tInstanceRecord* instance);
     virtual int decFocusCount(tInstanceRecord* instance);
     void addFade(const tAddFadeData& data);

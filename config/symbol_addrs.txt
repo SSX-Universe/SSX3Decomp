@@ -3256,6 +3256,7 @@ input__15cVectorMenuItem = 0x002D06E8; //type:func
 runCollideScript__16cObjectInterfacePC12tCollideInfoPC14tIntersectInfoP6cBeing = 0x002D19B8; //type:func
 runExpireScript__16cObjectInterfaceP15tInstanceRecord = 0x002D19E8; //type:func
 runOnLoseFocusScript__16cObjectInterfaceP15tInstanceRecord = 0x002D1A30; //type:func
+getAIIndex__16cObjectInterfaceP6cBeing = 0x002D1B30; //type:func
 getWorld__16cObjectInterface = 0x002D1BD8; //type:func
 getNash__16cObjectInterface = 0x002D1BE0; //type:func
 addToFocusBox__16cObjectInterfaceP15tInstanceRecord = 0x002D1BF0; //type:func
