@@ -71,6 +71,37 @@ void cSectionMan::loadSection(eBESectionID id)
 INCLUDE_ASM("main/sectionman", activateSection__11cSectionMan12eBESectionID);
 
 INCLUDE_ASM("main/sectionman", unloadSection__11cSectionMan12eBESectionID);
+#ifdef SKIP_ASM
+// Queues the section for unloading: one still queued for loading (3) is just dropped (0), and a loaded or
+// loading one (1, 2, 6) becomes 5, queued for unloading.
+void cSectionMan::unloadSection(eBESectionID id)
+{
+    if (mSectionMap[id].iWorldSectionID >= 0) {
+        bool changed = false;
+        switch (mSectionMap[id].State) {
+        case 3:
+            mSectionMap[id].State = 0;
+            changed = true;
+            break;
+        case 1:
+        case 2:
+        case 6:
+            mSectionMap[id].State = 5;
+            changed = true;
+            break;
+        case 0:
+        case 4:
+        case 5:
+        case 7:
+        case 8:
+            break;
+        }
+        if (changed) {
+            addActiveEvent(id);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", loadMode__11cSectionMan15eSectionManMode);
 #ifdef SKIP_ASM
