@@ -47,6 +47,21 @@ Template for the details section of an entry:
 - **Ideas:** anything not yet tried.
 -->
 
+## Inline asm in the shared math headers (unconfirmed)
+
+Decided 2026-11-27: VU0 and EE FPU inline asm is allowed in `include/vector.h` and `include/eamath.h` only
+(style_guide.md), because GCC 2.95 can't generate those instructions and retail has them inlined in ordinary
+compiled code (about 250 still-undecompiled game functions use VU0 sequences; the PSP names operators such as
+t4Matrix::operator=). **That the original source wrote them this way is a reasoned guess, not a confirmed
+fact.** Review these when more evidence turns up (another EA game's source or headers, a debug build):
+- eamath.h: fAbs (`abs.s`), fSqrt (`sqrt.s`), the float truncation in fFloor/fCeil (`cvt.w.s`+`cvt.s.w`),
+  fMin (`min.s`), fMax (`max.s`).
+- vector.h: the existing VU0 t4Vector operators, and #1544's t4Matrix operator=, operator*=(float) (its
+  float goes through a temp register to match retail's registers) and setOffset, and #1563's t4Vector
+  operator+ and operator*(float) (not volatile, so constant loads can move above it, as in retail).
+- The constraint details (register temps, volatile or not, hard-coded $vf registers) are reconstructions
+  tuned to match; the instruction sequences themselves are retail's.
+
 ## util/menu: render__13cEnumMenuItemRC5tRect
 
 - **Best:** 78.47%, from a `while (i != NumTags)` loop that takes `&Tags[i++]` (`scripts/check_func.py util/menu render__13cEnumMenuItemRC5tRect`).

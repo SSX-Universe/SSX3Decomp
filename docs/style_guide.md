@@ -118,6 +118,13 @@ tMIR cBoolMenuItem::input()
 - String literals are byte-for-byte the retail string: `scripts/check_strings.py` and `check_func.py` compare
   them, since objdiff doesn't. Write control characters as escapes (`"\n"`), never as a raw line break inside
   the literal.
+- Inline asm is allowed **only in the shared math headers** (`include/eamath.h`, `include/vector.h`), for
+  EE FPU instructions (`sqrt.s`, `min.s`, ...) and VU0 macro instructions (`lqc2`, `vmulx`, ...) that GCC 2.95
+  can't generate, when retail shows that exact sequence inlined in compiled code (and, where possible, the PSP
+  has the operator's name). Each change needs the full dependent rebuild with no lost matches, and goes in
+  the "Inline asm in the shared math headers" entry of docs/problematic_functions.md: that it is how the
+  original was written is a reasoned guess, not confirmed. Nowhere else: no inline asm to force code
+  generation in game code.
 - Use C++ casts in new code: `static_cast` between related classes (`static_cast<cUIThread*>(node->next())`),
   `reinterpret_cast` for pointer/integer reinterpretation. Avoid C-style casts.
 - Keep the statement order needed for a match, but otherwise write the most natural form. Split long
