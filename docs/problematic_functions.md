@@ -448,3 +448,10 @@ plain expression, `!(a && b)`, `!(state >= GameOver)`, `state <= GameActive`, `?
 ternaries over the whole condition, if/else forms, a local `bool` flag and an inline helper (all 79-90%, or
 no better than 93.98%).
 
+## ui/uianimation: updateThing__12cUIAnimationP8cUIThingUcUs (98.71%)
+
+Same behaviour. At the `pThing->setChannelData(...)` call retail keeps the vtable pointer in s1 across
+`getAnimChanType()` and loads the function at 0x64(s1); this build adds 0x60 to s1 first and loads 0x4(s1) (one
+extra instruction). Tried: a value local (98.71%), a thing reference, a cast on the type, pointer arithmetic for
+the channel, an int loop counter (all 98.71%), assigning the type inside the argument (97.94%), a channel
+reference or pointer (94.71%), a static inline helper (94.77%), both calls as arguments (82.77%).

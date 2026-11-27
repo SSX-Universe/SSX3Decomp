@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ui/uianimation.h"
+#include "ui/uithing.h"
 #include "bx/memman.h"
 
 INCLUDE_ASM("ui/uianimation", setData__16cUIAnimationBankPc);
@@ -174,4 +175,33 @@ void cUIAnimation::updateFrame(unsigned char playback)
 #endif
 
 INCLUDE_ASM("ui/uianimation", updateThing__12cUIAnimationP8cUIThingUcUs);
+#ifdef SKIP_ASM
+// Same behaviour, partial (98.71%): the virtual call forms its vtable address differently. See
+// docs/problematic_functions.md.
+// Applies the current frame to the thing. With no playback bits set, the frame follows the screen's frame
+// number from the start frame on.
+void cUIAnimation::updateThing(cUIThing* pThing, unsigned char playback, unsigned short FrameNum)
+{
+    unsigned short frame = mFrameNum;
+    if ((playback & 7) == 0 && mScreenStartFrame != 0xFFFF) {
+        if (FrameNum < mScreenStartFrame) {
+            return;
+        }
+        frame = FrameNum - mScreenStartFrame;
+        if (mFrameNum == frame) {
+            return;
+        }
+        mFrameNum = frame;
+    }
+    if (mLastFrameEval != frame) {
+        if (frame < mpAnimHeader->mNumFrames) {
+            for (unsigned int i = 0; i < mpAnimHeader->mNumChannels; i++) {
+                float value = mpAnimChannels[i].evalAtFrameFloat(frame);
+                pThing->setChannelData(mpAnimChannels[i].getAnimChanType(), value);
+            }
+        }
+        mLastFrameEval = frame;
+    }
+}
+#endif
 
