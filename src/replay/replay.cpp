@@ -85,6 +85,20 @@ INCLUDE_ASM("replay/replay", __7cReplay);
 INCLUDE_ASM("replay/replay", _$_7cReplay);
 
 INCLUDE_ASM("replay/replay", init__7cReplay);
+#ifdef SKIP_ASM
+// Allocates the frame blocks (as many as fit in 0xC9800 bytes) and starts in the pre-race state.
+void cReplay::init()
+{
+    FrameBlockSize = 0x14000;
+    MaxFrames = 0xC9800 / FrameBlockSize;
+    SaveFrameTicks = 0;
+    for (int i = 0; i < MaxFrames; i++) {
+        Frames[i].initBlock(FrameBlockSize);
+    }
+    setReplayState(kPreRace);
+    reset();
+}
+#endif
 
 INCLUDE_ASM("replay/replay", reset__7cReplay);
 
