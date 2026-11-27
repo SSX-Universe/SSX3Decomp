@@ -276,6 +276,21 @@ inline int cWorld::getNumInstances(unsigned int section) const
     return m_pWorldCache->getNumInstances(section);
 }
 
+inline void cWorld::enableStreamFocus(eStreamFocusID id, bool active)
+{
+    m_pWorldCache->m_WorldView.m_StreamFocus[id].m_bActive = active;
+}
+
+inline void cWorld::setStreamFocus(eStreamFocusID id, const t4Vector& position, float radius)
+{
+    m_pWorldCache->m_WorldView.setFocus(id, position, radius);
+}
+
+inline bool cWorld::getStreamFocus(eStreamFocusID id, t4Vector& position, float& radius)
+{
+    return m_pWorldCache->m_WorldView.getFocus(id, position, radius);
+}
+
 inline unsigned int cWorld::getNumSections()
 {
     return m_pWorldCache->getNumSections();

@@ -12,6 +12,8 @@ namespace nash {
 class Nash;
 }
 #include "wscript/wscriptman.h"
+#include "vector.h"
+#include "world/worldview.h"
 
 struct tModelRecord;
 struct tMaterialRecord;
@@ -49,6 +51,9 @@ public:
     const tWScriptMissionData* getMissionScripts(unsigned int section) const;
     const char* getWScriptScript(const tResourceID& scriptId);
     cWScriptCache* getWScriptCache() const { return m_pWScriptCache; }
+    void enableStreamFocus(eStreamFocusID id, bool active); // inline in world/worldcache.h
+    void setStreamFocus(eStreamFocusID id, const t4Vector& position, float radius); // inline in world/worldcache.h
+    bool getStreamFocus(eStreamFocusID id, t4Vector& position, float& radius); // inline in world/worldcache.h
 
     /* 0x0 */ cWorldCache* m_pWorldCache;
     /* 0x4 */ cWScriptCache* m_pWScriptCache;
