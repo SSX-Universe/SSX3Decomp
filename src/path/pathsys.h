@@ -48,6 +48,7 @@ public:
     void purgePaths();
     void loadPaths(const char* fileName);
     void removeInjectedPathFile();
+    bool isPathfileLoaded();
     tPathStartpoint* getStartpointByIndex(int index);
     bool loadInjectedPaths(char* data);
     void resolvePaths();
