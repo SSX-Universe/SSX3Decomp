@@ -85,6 +85,23 @@ void cGameComm::localDisconnected(bool force)
 #endif
 
 INCLUDE_ASM("network/gamecomm", setCommError__9cGameComm);
+#ifdef SKIP_ASM
+// Records the session's state at the first communication error.
+// 93.98%: only the mState test differs. See docs/problematic_functions.md.
+void cGameComm::setCommError()
+{
+    if (!mCommError) {
+        mCommError = true;
+        // A reference gives retail's early address of the member.
+        bool& significant = mCommErrorWasSignificant;
+        significant = (!mLocalFinishedRace || !mRemoteFinishedRace) && mState < kGameComm_GameOver;
+        mStateOnCommError = mState;
+        mFlagsOnCommError = mLocalFinishedRace | (mRemoteFinishedRace << 1) | (mLocalDisconnected << 2)
+            | (mRemoteDisconnected << 3) | (mGameStartGate << 4) | (mRaceInProgress << 5) | (mAlone << 6)
+            | (mRemoteExitGame << 7) | (mRemoteEndGame << 8) | (Unknown090 << 9) | (mLoading << 10);
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", updateTimeout__9cGameComm);
 #ifdef SKIP_ASM
@@ -114,7 +131,7 @@ void cGameComm::displayError()
     mUnPauseFlag = 0;
     mUnPauseTimer = 0;
     if (!mError) {
-        if (!mDesync && !mCheating[0] && (!b_preGameDisconnect || mRemoteExitGame) && !mRemoteFinishedRace
+        if (!mDesync && !mCheating[0] && (!mCommError || mRemoteExitGame) && !mLocalFinishedRace
             && mRaceInProgress) {
             if (SSXApp->getGame()->ControllerUnplugged) {
                 mCheating[0] = 4;
@@ -138,7 +155,7 @@ INCLUDE_ASM("network/gamecomm", updateDisplayError__9cGameComm);
 // Counts down to the network error overlay. It waits while a UI state of another mode than 5 is current.
 void cGameComm::updateDisplayError()
 {
-    if (Unknown0AC || mDisplayError <= 0) {
+    if (mLoading || mDisplayError <= 0) {
         return;
     }
     cUIEngine* ui = SSXApp->getGame()->getUI();
