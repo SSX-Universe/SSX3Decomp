@@ -6,6 +6,7 @@
 #include "object/movenode.h"
 #include "object/modifierblock.h"
 #include "object/splinemodifier.h"
+#include "object/magnetmodifier.h"
 #include "object/parentmodifier.h"
 #include "bx/memman.h"
 #include "bx/appman.h"
@@ -205,6 +206,12 @@ void cMoveNode::addParent(tInstanceRecord* parent, int mesh, const t4Vector& off
 #endif
 
 INCLUDE_ASM("object/movenode", addMagnet__9cMoveNodeRC8t4Matrixff);
+#ifdef SKIP_ASM
+void cMoveNode::addMagnet(const t4Matrix& transform, float radius, float strength)
+{
+    addTransformModifier(new ("MagnetModifier", 0x20000000, 0) cMagnetModifier(Instance, transform, radius, strength));
+}
+#endif
 
 INCLUDE_ASM("object/movenode", func_00355A78);
 
