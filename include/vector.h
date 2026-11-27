@@ -303,4 +303,32 @@ struct __attribute__((aligned(16))) t4Matrix {
     }
 };
 
+// Transforms a vector by a matrix, on VU0 (t4mat::operator*(const t4vect&) in the PSP build).
+inline t4Vector operator*(const t4Matrix& m, const t4Vector& v)
+{
+    t4Vector result;
+    asm("lqc2 $vf8, %2
+"
+                 "lqc2 $vf4, 0x0(%1)
+"
+                 "lqc2 $vf5, 0x10(%1)
+"
+                 "lqc2 $vf6, 0x20(%1)
+"
+                 "lqc2 $vf7, 0x30(%1)
+"
+                 "vmulax.xyzw ACC, $vf4, $vf8x
+"
+                 "vmadday.xyzw ACC, $vf5, $vf8y
+"
+                 "vmaddaz.xyzw ACC, $vf6, $vf8z
+"
+                 "vmaddw.xyzw $vf12, $vf7, $vf8w
+"
+                 "sqc2 $vf12, %0"
+                 : "=m"(result)
+                 : "r"(&m), "m"(v));
+    return result;
+}
+
 #endif /* VECTOR_H */
