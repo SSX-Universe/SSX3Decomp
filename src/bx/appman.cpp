@@ -51,6 +51,20 @@ void cAppMan::checkHalt()
 #endif
 
 INCLUDE_ASM("bx/appman", timerFunction__7cAppMan);
+#ifdef SKIP_ASM
+void cAppMan::timerFunction()
+{
+    TimerTick++;
+    int lastTick = static_cast<int>(FracTick);
+    FracTick += GameRate;
+    int ticks = static_cast<int>(FracTick) - lastTick;
+    FracTick -= ticks;
+    while (ticks--) {
+        timerCallback();
+    }
+    ExecutionMan->sync();
+}
+#endif
 
 INCLUDE_ASM("bx/appman", loadexecpurge__7cAppMan);
 #ifdef SKIP_ASM
