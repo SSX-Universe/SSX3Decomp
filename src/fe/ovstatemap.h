@@ -26,6 +26,10 @@ class cUIText;
 class cUITemplate_MAP {
 public:
     bool onInputBegin(cUIInput* input);
+    void onInputAlways(cUIInput* input);
+    void setupPeakInfo();
+    void setupPeakGoals();
+    void setupLayout();
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
     bool onGainTransition(bool gained);
     void setupMenus();
