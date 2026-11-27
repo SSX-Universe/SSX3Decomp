@@ -50,11 +50,16 @@ struct tActiveAvalancheNode {
 // A playing avalanche (PSP layout). Only the members used by decompiled code are declared.
 struct tActiveAvalanche {
     void buildArray();
+    void update();
     void end();
 
     /* 0x0 */ tAvalanche* m_avalanche;
     /* 0x4 */ tActiveAvalancheNode* m_activeNodeList;
     /* 0x8 */ tActiveAvalancheNode** m_activeNodeArray;
+    /* 0xC */ int m_frame;
+    /* 0x10 */ int m_nextCollision;
+    /* 0x14 */ int m_nextGroundCollision;
+    /* 0x18 */ float m_currTime;
 };
 
 // A node hitting the ground (names from the PSP build). Size 0x4.
@@ -96,6 +101,14 @@ public:
     static void* m_filedata;
     static bool m_fileDataDeleteable;
     static bool m_badCookie;
+    static bool m_resolved;
+    static int m_Enable;
+    static int m_Recalc;
+    static int m_Trigger;
+    static int m_Update;
+    static int m_AvalancheId;
+    static tActiveAvalanche m_activeAvalanches[16];
+    static int triggerAvalanche(int id);
     static void end();
     static void LoadData();
     static void SaveData();
