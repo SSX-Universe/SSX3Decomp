@@ -133,7 +133,24 @@ void cBXString::assignCopy(int length, const char* str)
 }
 #endif
 
-INCLUDE_ASM("bx/bxstring", cBXString_operatorE);
+INCLUDE_ASM("bx/bxstring", __as__9cBXStringRC9cBXString);
+#ifdef SKIP_ASM
+// Shares the other buffer, or copies the characters when either buffer must not be shared. Retail tests
+// against the empty literal.
+const cBXString& cBXString::operator=(const cBXString& other)
+{
+    if (Str != other.Str) {
+        if ((getData()->NumRefs < 0 && Str != "") || other.getData()->NumRefs < 0) {
+            assignCopy(other.length(), other.Str);
+        } else {
+            release();
+            Str = other.Str;
+            getData()->NumRefs++;
+        }
+    }
+    return *this;
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", __as__9cBXStringPCc);
 #ifdef SKIP_ASM

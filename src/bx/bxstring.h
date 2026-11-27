@@ -24,6 +24,7 @@ public:
     cBXString(const char* str);
     ~cBXString();
 
+    const cBXString& operator=(const cBXString& other);
     const cBXString& operator=(const char* str);
     void assignCopy(int length, const char* str);
     const cBXString& operator+=(const char* str);
