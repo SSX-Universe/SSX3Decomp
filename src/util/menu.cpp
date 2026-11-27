@@ -174,6 +174,20 @@ INCLUDE_ASM("util/menu", textPreRender__9cMenuItemPCcN21);
 INCLUDE_ASM("util/menu", textRender__9cMenuItemRC5tRectPCcN22RC5tARGBT5);
 
 INCLUDE_ASM("util/menu", textRender__9cMenuItemRC5tRectPCcN22);
+#ifdef SKIP_ASM
+// The text colours of a focused and an unfocused item (unnamed; see docs/unnamed_symbols.md).
+extern const tARGB D_004D5380;
+extern const tARGB D_004D5390;
+extern const tRGB D_004D53A0;
+extern const tRGB D_004D53B0;
+
+void cMenuItem::textRender(const tRect& rect, const char* caption, const char* value, const char* widest)
+{
+    bool focused = this == Menu->getFocusItem();
+    textRender(rect, caption, value, widest, focused ? D_004D5380 : D_004D5390,
+               focused ? D_004D53A0 : D_004D53B0);
+}
+#endif
 
 INCLUDE_ASM("util/menu", __5cMenu);
 #ifdef SKIP_ASM
