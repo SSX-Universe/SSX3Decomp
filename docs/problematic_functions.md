@@ -77,6 +77,8 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   cInstanceNode::getBoundBoxInfo.
 - vector.h: `operator*(const t4Matrix&, const t4Vector&)` (VU0 vmulax/vmadday/vmaddaz/vmaddw into vf12), added for
   SphereTree::TransformRel.
+- vector.h: `t4Vector::normalizeInPlace()` (PSP name; `operator~`, then vdiv/vmulq in place), added for
+  cLookAtChaseAlgorithm::setupHalfPipeCam.
 - The constraint details (register temps, volatile or not, hard-coded $vf registers) are reconstructions
   tuned to match; the instruction sequences themselves are retail's.
 

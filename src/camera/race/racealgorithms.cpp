@@ -3,6 +3,7 @@
 #include "camera/cameraalgorithms.h"
 #include "camera/cameratarget.h"
 #include "ai/rider.h"
+#include "ai/ai.h"
 
 INCLUDE_ASM("camera/race/racealgorithms", __21cLookAtChaseAlgorithm);
 
@@ -60,6 +61,38 @@ void cLookAtChaseAlgorithm::setupHandplantBlend(cChaseSetup& setup)
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setupHalfPipeCam__21cLookAtChaseAlgorithmR11cChaseSetup);
+#ifdef SKIP_ASM
+// Notes the start of a jump; a fast, steep take-off from a wall starts the half pipe camera.
+void cLookAtChaseAlgorithm::setupHalfPipeCam(cChaseSetup& setup)
+{
+    if (setup.Airborne && !AirborneLastFrame) {
+        t4Vector velocity = setup.TVel;
+        if (setup.TargetSpeed > 0.0f) {
+            velocity.normalizeInPlace();
+            if (velocity.z > 0.85f) {
+                t4Vector groundNormal = Target->getLastGroundNormal();
+                if (groundNormal.z < 0.1f) {
+                    HalfPipeInitWait = 0.0f;
+                    DoingHalfPipeCam = true;
+                }
+            }
+        }
+        AirborneLastFrame = true;
+        const int kMinGroundFrames = 30;
+        bool longEnough = AITick() - LastAirFrame > kMinGroundFrames;
+        if (!ApplyingAirFunc && longEnough) {
+            AirCamSetupCountdown = 15;
+        }
+    } else if (!setup.Airborne && AirborneLastFrame) {
+        AirborneLastFrame = false;
+        DoingHalfPipeCam = false;
+        HalfPipeCamInitialized = false;
+    }
+    if (setup.Airborne) {
+        LastAirFrame = AITick();
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateCamTarget__21cLookAtChaseAlgorithmRC11cChaseSetup);
 #ifdef SKIP_ASM
