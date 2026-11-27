@@ -47,6 +47,8 @@ public:
     // The animation's length in seconds (30 frames a second).
     float getLength(int anim) const { return (Anims[anim].mNumAnimFrames - 1) * (1.0f / 30.0f); }
 
+    int getNumAnims() const { return Archive->NumAnims; }
+    unsigned int getHashName(int anim) const { return Anims[anim].mHashName; }
     int getNumTags(int anim) const { return Anims[anim].mNumTags; }
     // The time of one of the animation's tags in seconds.
     float getTagTime(int anim, int tag) const

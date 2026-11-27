@@ -31,6 +31,38 @@ cScriptAnimBankManager::~cScriptAnimBankManager()
 #endif
 
 INCLUDE_ASM("scripter/scanimmgr", LinkBank__22cScriptAnimBankManageriPc);
+#ifdef SKIP_ASM
+// The table lists the animations of the file that have a name.
+int cScriptAnimBankManager::LinkBank(int bankID, char* data)
+{
+    tScriptAnimBankInfo* info = GetBankInfo(bankID);
+    if (info != 0) {
+        return info->bankNum;
+    }
+    info = GetEmptyBankInfo();
+    info->userID = bankID;
+    info->pData = data;
+    cAdfDataSource* source = new ("cAdfDataSource", mMemFlags, 0) cAdfDataSource(static_cast<void*>(info->pData));
+    int numAnims = source->getNumAnims();
+    info->numAnims = 0;
+    for (int i = 0; i < numAnims; i++) {
+        if (source->getHashName(i) != 0) {
+            info->numAnims++;
+        }
+    }
+    if (info->numAnims != 0) {
+        info->pTableAnimID = new ("pTableAnimID", mMemFlags, 0) int[info->numAnims];
+        int num = 0;
+        for (int i = 0; i < numAnims; i++) {
+            if (source->getHashName(i) != 0) {
+                info->pTableAnimID[num++] = i;
+            }
+        }
+    }
+    cAnimDataBase::getAnimDataBase()->addSource(info->bankNum, source);
+    return info->bankNum;
+}
+#endif
 
 INCLUDE_ASM("scripter/scanimmgr", UnlinkBank__22cScriptAnimBankManageri);
 #ifdef SKIP_ASM
