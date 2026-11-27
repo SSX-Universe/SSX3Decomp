@@ -10,19 +10,48 @@
 #include "object/physicsmodifier.h"
 
 // Texture-scrolling and texture-flipping modifiers: no virtual functions or destructors in retail.
-struct tAddUVScrollData;
 struct tAddTexFlipData;
 struct tInstanceRecord;
 
-// Scrolls an instance's texture coordinates. Size 0x50; only the constructor is declared.
-class cUVScrollModifier {
+// What a script asks for to scroll an object's texture (PSP layout; its last member is a null placeholder).
+struct tAddUVScrollData {
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Type;
+    /* 0x08 */ float UStart;
+    /* 0x0C */ float VStart;
+    /* 0x10 */ float UScroll;
+    /* 0x14 */ float VScroll;
+    /* 0x18 */ float TimeOn;
+    /* 0x1C */ float TimeOff;
+    /* 0x20 */ float AngVel; // per second
+    /* 0x24 */ float AxisX;
+    /* 0x28 */ float AxisY;
+    /* 0x2C */ float AxisZ;
+    /* 0x30 */ int Unknown30;
+};
+
+// The saved state of a texture scroll (PSP layout). Size 0x50.
+class cUVScrollModifierState {
+public:
+    /* 0x00 */ int Type;
+    /* 0x04 */ float Time;
+    /* 0x08 */ float TimeOn;
+    /* 0x0C */ float TimeOff;
+    /* 0x10 */ float Angle;
+    /* 0x14 */ float AngVel; // per tick
+    /* 0x20 */ t4Vector Axis;
+    /* 0x30 */ t2Vector UV;
+    /* 0x38 */ t2Vector UVScroll;
+    /* 0x40 */ bool On;
+};
+
+// Scrolls an instance's texture coordinates. Size 0x50.
+class cUVScrollModifier : public cUVScrollModifierState {
 public:
     cUVScrollModifier(const tAddUVScrollData& data);
     cUVScrollModifier(class cBxReplayFrame* frame);
     void update();
     void signal(int signal, float value);
-
-    /* 0x00 */ char Unknown00[0x50];
 };
 
 // What a script asks for to flip an object's textures (PSP layout).
