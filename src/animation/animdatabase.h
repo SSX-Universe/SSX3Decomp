@@ -28,7 +28,12 @@ struct tAdfAnimHeader {
 };
 
 struct tAdfAnimChunk;
-struct tAdfTag;
+
+// A tagged frame of an animation (PSP layout). Size 0x4.
+struct tAdfTag {
+    /* 0x0 */ unsigned short mTagFrame;
+    /* 0x2 */ unsigned short mTagID;
+};
 
 // One loaded animation file (.adf). Names from the PSP build. Only the members used by decompiled code
 // are declared.
@@ -40,6 +45,13 @@ public:
     void populateFromData(void* data);
     // The animation's length in seconds (30 frames a second).
     float getLength(int anim) const { return (Anims[anim].mNumAnimFrames - 1) * (1.0f / 30.0f); }
+
+    int getNumTags(int anim) const { return Anims[anim].mNumTags; }
+    // The time of one of the animation's tags in seconds.
+    float getTagTime(int anim, int tag) const
+    {
+        return Tags[Anims[anim].mTagIndex + tag].mTagFrame * (1.0f / 30.0f);
+    }
 
     /* 0x00 */ void* Data;
     /* 0x04 */ tAdfArchive* Archive;
@@ -55,6 +67,12 @@ public:
     float getLength(tAnimID anim) const { return DataSources[anim.SourceID]->getLength(anim.AnimID); }
     void addSource(unsigned char sourceID, cAdfDataSource* source) { DataSources[sourceID] = source; }
     static cAnimDataBase* getAnimDataBase() { return TheAnimDataBase; }
+
+    int getNumTags(tAnimID anim) const { return DataSources[anim.SourceID]->getNumTags(anim.AnimID); }
+    float getTagTime(tAnimID anim, int tag) const
+    {
+        return DataSources[anim.SourceID]->getTagTime(anim.AnimID, tag);
+    }
 
     /* 0x000 */ cAdfDataSource* DataSources[255];
 
