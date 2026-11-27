@@ -4,6 +4,21 @@
 #include "ustr.h"
 
 INCLUDE_ASM("ui/uitextscroll", clearBuffer__13cUITextScroll);
+#ifdef SKIP_ASM
+// Frees every line and the line table.
+void cUITextScroll::clearBuffer()
+{
+    if (mpLineOffset) {
+        for (unsigned short i = 0; i < mLineSize; i++) {
+            delete[] mpLineOffset[i];
+        }
+        delete[] mpLineOffset;
+        mpLineOffset = 0;
+    }
+    mLinesOffset = 0;
+    mLineSize = 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uitextscroll", allocLine__13cUITextScroll);
 
