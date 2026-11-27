@@ -6,6 +6,18 @@
 #include "replay/frameptr.h"
 
 INCLUDE_ASM("object/railmodifier", add__9cRailLinkP9cRailLink);
+#ifdef SKIP_ASM
+// Inserts the link directly after this one.
+void cRailLink::add(cRailLink* link)
+{
+    if (Next) {
+        Next->Prev = link;
+    }
+    link->Prev = this;
+    link->Next = Next;
+    Next = link;
+}
+#endif
 
 INCLUDE_ASM("object/railmodifier", append__9cRailLinkP9cRailLink);
 
