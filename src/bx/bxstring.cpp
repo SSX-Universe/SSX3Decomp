@@ -208,6 +208,22 @@ INCLUDE_ASM("bx/bxstring", func_00318968);
 INCLUDE_ASM("bx/bxstring", func_003189A0);
 
 INCLUDE_ASM("bx/bxstring", getBuffer__9cBXStringi);
+#ifdef SKIP_ASM
+// A writable buffer for at least length characters that this string doesn't share.
+char* cBXString::getBuffer(int length)
+{
+    if (getData()->NumRefs > 1 || getAllocLength() < length) {
+        cBXString old(*this);
+        int oldLength = old.length();
+        release();
+        allocBuffer(oldLength >? length);
+        memcpy(Str, old.Str, oldLength);
+        getData()->DataLength = oldLength;
+        Str[oldLength] = 0;
+    }
+    return Str;
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", releaseBuffer__9cBXStringi);
 #ifdef SKIP_ASM

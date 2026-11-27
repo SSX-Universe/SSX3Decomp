@@ -50,6 +50,7 @@ public:
     void release();
     void allocBuffer(int length);
     void allocCopy(cBXString& dest, int copyLength, int copyIndex, int extraLength) const;
+    char* getBuffer(int length);
     void releaseBuffer(int length);
 
     /* 0x0 */ char* Str;
