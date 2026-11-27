@@ -8,6 +8,6 @@ INCLUDE_ASM("ai/motion/airmotion", gainFocus__10cAirMotion12eMotionState);
 void cAirMotion::gainFocus(eMotionState prev)
 {
     IsLandVelAlign = prev == MS_Handplant;
-    Rider->AirPredictor->startLaunchIntoAir(Rider->Position, Rider->Velocity, 3333.3335f);
+    Rider->AirPredictor->startLaunchIntoAir(Rider->Orientation.P, Rider->Velocity, 3333.3335f);
 }
 #endif

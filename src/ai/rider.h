@@ -73,14 +73,21 @@ public:
     /* 0x0F4 */ int LastPunchTick;
     /* 0x0F8 */ int PissedAIIndex; // the rider this one is angry with
     /* 0x0FC */ char Unknown0FC[0x14];
-    /* 0x110 */ t4Vector Position;
-    /* 0x120 */ char Unknown120[0xA0];
+    /* 0x110 */ tPose Orientation; // P is the rider position (PSP 0xB0)
+    /* 0x130 */ char Unknown130[0x90];
     /* 0x1C0 */ t4Vector Up; // read by cRider::getUp() in the PSP build
     /* 0x1D0 */ char Unknown1D0[0x10];
     /* 0x1E0 */ t4Vector Velocity;
-    /* 0x1F0 */ char Unknown1F0[0x24];
+    /* 0x1F0 */ cSlider Lean;     // PSP 0xE14
+    /* 0x1FC */ cSlider AnimLean; // PSP 0xE20
+    /* 0x208 */ cSlider TiltBwd;  // PSP 0xE2C
     /* 0x214 */ cSlider Brake; // PSP 0xE38
-    /* 0x220 */ char Unknown220[0xD0];
+    /* 0x220 */ char Unknown220[0x30];
+    /* 0x250 */ cSlider HandplantTilt;     // PSP 0xE74
+    /* 0x25C */ cSlider RailBoardTolScale; // PSP 0xE80
+    /* 0x268 */ char Unknown268[0x74];
+    /* 0x2DC */ float SpinAngVel; // PSP 0xEFC
+    /* 0x2E0 */ char Unknown2E0[0x10];
     /* 0x2F0 */ float UberStateSec;
     /* 0x2F4 */ eUberState UberState;
     /* 0x2F8 */ float BoostPowerBar; // PSP 0xF18
@@ -113,6 +120,7 @@ public:
     float getGrabAnimSpeedScale() const;
     void updateSplitPaused();
     void updateOrientationImplicit();
+    void doLeanPoseAdjust(tPose& pose);
     void updateTimeWarp(float target);
     void updateSplitMiscFX();
     void updateSplit6();

@@ -6,7 +6,7 @@ INCLUDE_ASM("ai/motion/handplantmotion", gainFocus__16cHandplantMotion12eMotionS
 // Sets the rider's velocity to reach the spline point in the time taken to enter the handplant.
 void cHandplantMotion::gainFocus(eMotionState prev)
 {
-    Rider->Velocity = (SplinePos - Rider->Position) / EnterSec;
+    Rider->Velocity = (SplinePos - Rider->Orientation.P) / EnterSec;
 }
 #endif
 

@@ -719,7 +719,7 @@ INCLUDE_ASM("ai/rider", updateFocus__6cRider);
 void cRider::updateFocus()
 {
     if (FocusBox != 0) {
-        FocusBox->setPosition(Position);
+        FocusBox->setPosition(Orientation.P);
     }
 }
 #endif

@@ -1,0 +1,31 @@
+#ifndef AI_MOTION_RAILSLIDEMOTION_H
+#define AI_MOTION_RAILSLIDEMOTION_H
+
+#include "common.h"
+#include "vector.h"
+#include "ai/rider.h"
+#include "ai/riderhandler.h"
+#include "wscript/wscriptman.h"
+
+// The rail slide saved state (PSP layout with a 4-byte bool). Size 0x50.
+struct cRailslideMotionState {
+    /* 0x00 */ t4Vector RailNorm;
+    /* 0x10 */ float RailLeanAngle;
+    /* 0x14 */ float RailTime;
+    /* 0x18 */ float RailOffCenter;
+    /* 0x1C */ float CrookedSlideAngle;
+    /* 0x20 */ bool ForceNaturalAir;
+    /* 0x24 */ tResourceID SplineID;
+    /* 0x30 */ t4Vector PrevPos;
+    /* 0x40 */ float StuckSec;
+};
+
+// The rider motion used while sliding on a rail. Only the members used by decompiled code are declared.
+class cRailslideMotion : public cRailslideMotionState {
+public:
+    void gainFocus(eMotionState prev);
+
+    /* 0x50 */ cRider* Rider;
+};
+
+#endif /* AI_MOTION_RAILSLIDEMOTION_H */
