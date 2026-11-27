@@ -17,6 +17,25 @@ cBXScriptEngine::~cBXScriptEngine()
 INCLUDE_ASM("scripter/bxscriptengine", SetupBXEngine__15cBXScriptEngineiii);
 
 INCLUDE_ASM("scripter/bxscriptengine", PurgeBXEngine__15cBXScriptEngine);
+#ifdef SKIP_ASM
+// Stops and releases everything and frees the script database and the InSeq player.
+void cBXScriptEngine::PurgeBXEngine()
+{
+    if (mpScriptDatabase) {
+        StopScriptAll();
+        ReleaseRequestAll();
+        RemoveObjectAll();
+        delete[] mpScriptDatabase;
+        mpScriptDatabase = 0;
+        mScriptDatabaseSize = 0;
+        delete mpInSeq;
+        mpInSeq = 0;
+        delete[] mpInSeqHeap;
+        mpInSeqHeap = 0;
+        ResetInstVars();
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", Update__15cBXScriptEngine);
 

@@ -2176,6 +2176,7 @@ __11cScriptHeapPci = 0x002722E0; //type:func
 AllocMem__11cScriptHeapUi = 0x00272308; //type:func
 FreeMem__11cScriptHeapPc = 0x002723A8; //type:func
 __6cInSeqPcUiiP10cInSeqComm = 0x00272788; //type:func
+_$_6cInSeq = 0x002728D0; //type:func
 UpdateFrame__6cInSeq = 0x002728F8; //type:func
 ReadyPlayer__6cInSeqPCc = 0x00272938; //type:func
 RecyclePlayer__6cInSeqi = 0x002729A8; //type:func

@@ -44,7 +44,7 @@ INCLUDE_ASM("inseq/inseq", func_002726A8);
 
 INCLUDE_ASM("inseq/inseq", __6cInSeqPcUiiP10cInSeqComm);
 
-INCLUDE_ASM("inseq/inseq", func_002728D0);
+INCLUDE_ASM("inseq/inseq", _$_6cInSeq);
 
 INCLUDE_ASM("inseq/inseq", UpdateFrame__6cInSeq);
 #ifdef SKIP_ASM
