@@ -56,6 +56,7 @@ public:
     void postUpdate();
     void allocInstances();
     void allocNodes();
+    void setupNodes();
     void setSpeed(float speed);
 
     /* 0x04 */ int NumModels;
