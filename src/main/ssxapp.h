@@ -18,6 +18,7 @@ class cInputPad;
 // decompiled code are declared.
 class cBE;
 class cInput;
+class cConsoleConfig;
 
 class cSSXApp : public cAppMan {
 public:
@@ -39,6 +40,7 @@ public:
         m_pAptFE = 0;
         DebugFE = 0;
     }
+    cConsoleConfig* getConsoleConfig() { return ConsoleConfig; }
     cGame* getGame() { return Game; }
     bool InGame() { return Game != 0; }
     cLoadIndicator* getLoadIndicator() { return LoadIndicator; }
@@ -55,7 +57,9 @@ public:
     /* 0x84 */ cGame* Game;
     /* 0x88 */ char Unknown88[0x4];
     /* 0x8C */ cFELocale* FELocale; // PSP 0x90
-    /* 0x90 */ char Unknown90[0x14];
+    /* 0x90 */ char Unknown90[0xC];
+    /* 0x9C */ cConsoleConfig* ConsoleConfig; // PSP name from its accessor
+    /* 0xA0 */ char UnknownA0[0x4];
     /* 0xA4 */ cLoadIndicator* LoadIndicator; // PSP name from its accessor
     /* 0xA8 */ cInputPad* InputPads[2]; // PSP 0xAC has one
     /* 0xB0 */ cInput* Inputs[2]; // PSP 0xB0, which has 1

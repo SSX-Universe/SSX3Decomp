@@ -1,6 +1,8 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "be/beintoption.h"
+#include "main/ssxapp.h"
+#include "util/consoleconfig.h"
 #include "bx/hashname.h"
 #include <stdio.h>
 #include <string.h>
@@ -71,6 +73,32 @@ void cBEOptionInterface::defaultSound()
 INCLUDE_RODATA("be/beintoption", D_0045A6B0);
 #endif
 INCLUDE_ASM("be/beintoption", defaultGame__18cBEOptionInterface);
+#ifdef SKIP_ASM
+void cBEOptionInterface::defaultGame()
+{
+    switch (SSXApp->getConsoleConfig()->mTVAspect) {
+    case 0:
+        mOption.iUseWidescreen = 0;
+        break;
+    case 1:
+        mOption.iUseWidescreen = 2;
+        break;
+    case 2:
+        mOption.iUseWidescreen = 1;
+        break;
+    default:
+        mOption.iUseWidescreen = 0;
+        break;
+    }
+    mOption.iLanguage = 0;
+    mOption.iUseMetricUnits = 0;
+    mOption.iReplayOption = 0;
+    mOption.iBrightness = 9;
+    mOption.iVtDelta = 0;
+    mOption.iHzDelta = 0;
+    instance->submit();
+}
+#endif
 
 INCLUDE_ASM("be/beintoption", defaultHUD__18cBEOptionInterface);
 #ifdef SKIP_ASM
