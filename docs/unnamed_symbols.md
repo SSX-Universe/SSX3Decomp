@@ -187,3 +187,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   copies to name them from.
 - ai/control/prewindcontrol: `D_0043D788` is a table of tAIAnimID (rows of 5 ids, 9 rows) that cPrewindControl::setupPrewind takes on
   the PS2; update and gainFocus pass it.
+- intersect/tree: `D_004FF640`, eight t4Vectors that `SphereTree::init` copies into `axis`.

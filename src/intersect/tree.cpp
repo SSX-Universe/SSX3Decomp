@@ -11,6 +11,19 @@ SphereTree::SphereTree()
 #endif
 
 INCLUDE_ASM("intersect/tree", init__10SphereTree);
+#ifdef SKIP_ASM
+// The eight starting axes (unnamed; see docs/unnamed_symbols.md).
+extern const t4Vector D_004FF640[8];
+
+void SphereTree::init()
+{
+    for (int i = 0; i < 8; i++) {
+        axis[i] = D_004FF640[i];
+    }
+    transCenter = t4Vector::Origin;
+    scale = 1.0f;
+}
+#endif
 
 INCLUDE_ASM("intersect/tree", GetRadius__C10SphereTree);
 #ifdef SKIP_ASM
