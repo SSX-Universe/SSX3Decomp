@@ -15,12 +15,15 @@ class cDebugFE;
 
 // The application. The PSP build has Game at 0x88; on PS2 it's at 0x84. Only the members used by
 // decompiled code are declared.
+class cBE;
+
 class cSSXApp : public cAppMan {
 public:
     virtual ~cSSXApp();
     void startGameLoad();
     void initload();
     void startFELoad();
+    cBE* getBE() { return BE; }
     cGame* getGame() { return Game; }
     cLoadIndicator* getLoadIndicator() { return LoadIndicator; }
     cGameModeMan* getGameManager() { return GameModeMan; }
@@ -30,7 +33,8 @@ public:
     int flush() const;
 
     /* 0x60 */ bool UseRealFE; // PSP 0x62
-    /* 0x64 */ char Unknown64[0x18];
+    /* 0x64 */ char Unknown64[0x14];
+    /* 0x78 */ cBE* BE; // PSP 0x70
     /* 0x7C */ cAptFE* m_pAptFE;  // PSP 0x80
     /* 0x80 */ cDebugFE* DebugFE; // PSP 0x84
     /* 0x84 */ cGame* Game;

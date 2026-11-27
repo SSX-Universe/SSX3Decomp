@@ -12,6 +12,10 @@ public:
     virtual void discard();
     cBENewRaceInterface() : cBEInterface(kNoInit) {}
     static cBENewRaceInterface* getThis();
+    eBEGameMode getGameMode() const { return static_cast<eBEGameMode>(newRace.cGameMode); }
+    eBEGamePath getGamePath() const { return static_cast<eBEGamePath>(newRace.cGamePath); }
+    bool setGameMode(eBEGameMode mode);
+    void setGamePath(eBEGamePath path);
     void setLocationID(int location) { newRace.iLocationIdx = location; bIsBamLocation = true; }
     void assignPlayer(int player, int rider);
     void setNumberHumans(int number);
