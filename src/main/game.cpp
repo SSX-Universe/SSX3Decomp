@@ -2,6 +2,9 @@
 #include "camera/cameracontroller.h"
 #include "scripter/ssxscriptengine.h"
 #include "main/game.h"
+#include "main/loadscreens.h"
+#include "network/gamecomm.h"
+#include "bx/memman.h"
 #include "main/ssxapp.h"
 #include "main/gamemodeman.h"
 #include "ai/rider.h"
@@ -208,6 +211,25 @@ void cGame::loadWScriptManSection(unsigned int section)
 #endif
 
 INCLUDE_ASM("main/game", exit__5cGameb);
+#ifdef SKIP_ASM
+// Leaves the race, loading either the race again or the front end.
+void cGame::exit(bool restart)
+{
+    getReplay()->stopAutoReplay();
+    setState(6, 0, false);
+    if (cGameComm::instance) {
+        cGameComm::instance->gameExit();
+    }
+    if (D_004A33F4) {
+        func_00266DF8(D_004A33F4);
+    }
+    if (restart) {
+        SSXApp->setNextModule(new ("PreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
+    } else {
+        SSXApp->setNextModule(new ("PreFELoad", 0x100, 0) cPreFELoadScreen);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/game", func_00230558);
 

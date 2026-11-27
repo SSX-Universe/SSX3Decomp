@@ -50,6 +50,7 @@ public:
     static void construct(int playerID, int numPlayers);
     ~cGameComm();
     static void destroy();
+    void gameExit();
     void setFinishRaceAlone();
     void localDisconnected(bool force);
     void freePacket(tGameCommPacket* pPacket);
