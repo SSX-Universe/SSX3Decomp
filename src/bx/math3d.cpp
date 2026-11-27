@@ -23,6 +23,13 @@ float det2x2(float a, float b, float c, float d)
 #endif
 
 INCLUDE_ASM("bx/math3d", det3x3__Ffffffffff);
+#ifdef SKIP_ASM
+// The 3x3 determinant, row by row, expanded along the first column.
+float det3x3(float m00, float m01, float m02, float m10, float m11, float m12, float m20, float m21, float m22)
+{
+    return m00 * det2x2(m11, m12, m21, m22) - m10 * det2x2(m01, m02, m21, m22) + m20 * det2x2(m01, m02, m11, m12);
+}
+#endif
 
 INCLUDE_ASM("bx/math3d", det4x4__FP5t4mat);
 
