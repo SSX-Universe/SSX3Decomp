@@ -29,12 +29,14 @@ public:
     const cBXString& operator+=(const char* str);
     void concatInPlace(int length, const char* str);
     int find(char ch, int start) const;
+    cBXString left(int count) const;
     void printf(const char* format, ...);
     void vprintf(const char* format, va_list args);
 
     operator const char*() const { return Str; }
     void init() { Str = const_cast<char*>(EmptyString); }
     tStringData* getData() const { return (tStringData*)Str - 1; }
+    int length() const { return getData()->DataLength; }
     // Indexes instead of using getData(): only this form folds into one load.
     int getAllocLength() const { return reinterpret_cast<tStringData*>(Str)[-1].AllocLength; }
     // Header fields of the characters at address str. Only int arithmetic makes copyBeforeWrite match.

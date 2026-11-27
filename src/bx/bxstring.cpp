@@ -277,7 +277,21 @@ INCLUDE_ASM("bx/bxstring", func_00318F90);
 
 INCLUDE_ASM("bx/bxstring", right__C9cBXStringi);
 
-INCLUDE_ASM("bx/bxstring", cBXString_cBXString5);
+INCLUDE_ASM("bx/bxstring", left__C9cBXStringi);
+#ifdef SKIP_ASM
+// The first count characters (all of them if there are fewer).
+cBXString cBXString::left(int count) const
+{
+    if (count < 0) {
+        count = 0;
+    } else if (count > length()) {
+        count = length();
+    }
+    cBXString result;
+    allocCopy(result, count, 0, 0);
+    return result;
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", func_00319120);
 
