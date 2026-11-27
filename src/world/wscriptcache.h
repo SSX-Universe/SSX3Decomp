@@ -38,6 +38,7 @@ public:
 class cWScriptCache {
 public:
     ~cWScriptCache();
+    void init(int numSections);
     void unload(unsigned int section) { mpCache[section].unload(); }
     bool hasScriptData(unsigned int section) const { return mpCache[section].hasScriptData(); }
     const tWScriptHeader* getScriptBase(unsigned int section) const;

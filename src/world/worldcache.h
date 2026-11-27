@@ -161,6 +161,8 @@ public:
         return mp_DataHeader->m_pSection[section].m_iTable[kBxStreamData_Patch];
     }
     void activateSectionPatches(unsigned int section);
+    void init(const char* name, nash::Nash* nash);
+    unsigned int getNumSections() { return m_WorldView.getNumSections(); }
     void touchPage(unsigned int page, float priority);
 
     enum eHullPageState {
