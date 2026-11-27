@@ -164,6 +164,18 @@ INCLUDE_ASM("object/effectmodifier", func_00346070);
 INCLUDE_ASM("object/effectmodifier", func_003460A0);
 
 INCLUDE_ASM("object/effectmodifier", __13cHaloModifierRC12tAddHaloDataP15tInstanceRecord);
+#ifdef SKIP_ASM
+cHaloModifier::cHaloModifier(const tAddHaloData& data, tInstanceRecord* instance) : cEffectModifier(instance)
+{
+    Type = data.Type;
+    Mesh = data.Mesh;
+    Color = t4Vector(data.ColourR, data.ColourG, data.ColourB, data.ColourA);
+    Radius = data.Radius;
+    Speed = data.Speed;
+    Angle = 0.0f;
+    HaloCount++;
+}
+#endif
 
 INCLUDE_ASM("object/effectmodifier", func_003461C0);
 

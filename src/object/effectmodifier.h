@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "render/particle.h"
+#include "wscript/wscriptman.h"
 
 struct tInstanceRecord;
 class cBxReplayFrame;
@@ -66,14 +67,37 @@ public:
     /* 0x1E4 */ bool Complete;
 };
 
-struct tAddHaloData;
+// What it takes to add a halo (PSP layout). Size 0x28.
+struct tAddHaloData {
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Type;
+    /* 0x08 */ int Mesh;
+    /* 0x0C */ float ColourA;
+    /* 0x10 */ float ColourR;
+    /* 0x14 */ float ColourG;
+    /* 0x18 */ float ColourB;
+    /* 0x1C */ float Radius;
+    /* 0x20 */ int Speed;
+    /* 0x24 */ char Unknown24[0x4]; // a script null in the PSP build
+};
 
-// A halo effect. Size 0x40; only the constructor is declared.
-class cHaloModifier : public cEffectModifier {
+// The part of a halo effect that describes how it looks (PSP layout). Size 0x30.
+struct cHaloModifierState {
+    /* 0x00 */ t4Vector Color;
+    /* 0x10 */ float Radius;
+    /* 0x14 */ int Type;
+    /* 0x18 */ int Mesh;
+    /* 0x1C */ int Speed;
+    /* 0x20 */ float Angle;
+};
+
+// A halo effect. Size 0x40.
+class cHaloModifier : public cEffectModifier, public cHaloModifierState {
 public:
     cHaloModifier(const tAddHaloData& data, tInstanceRecord* instance);
+    ~cHaloModifier();
 
-    /* 0x10 */ char Unknown10[0x30];
+    static int HaloCount;
 };
 
 #endif /* OBJECT_EFFECTMODIFIER_H */
