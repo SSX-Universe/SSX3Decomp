@@ -6,6 +6,12 @@
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C5D0);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", _$_18cActiveTriggerList);
+#ifdef SKIP_ASM
+cActiveTriggerList::~cActiveTriggerList()
+{
+    purge();
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", purge__18cActiveTriggerList);
 #ifdef SKIP_ASM
