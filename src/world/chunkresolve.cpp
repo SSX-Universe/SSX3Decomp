@@ -1,5 +1,6 @@
 #include "common.h"
 #include "world/chunkresolve.h"
+#include "object/spline3d.h"
 #include "world/worldinterface.h"
 #include "world/worldcache.h"
 #include "bx/memman.h"
@@ -102,6 +103,38 @@ bool cChunkResolve::resolveInstance(tInstanceRecord* instance)
 #endif
 
 INCLUDE_ASM("world/chunkresolve", resolveSpline__13cChunkResolveP13tSplineRecord);
+#ifdef SKIP_ASM
+// The segments follow the record. A link that isn't -1 becomes the neighbouring segment (wrapping at both ends).
+bool cChunkResolve::resolveSpline(tSplineRecord* spline)
+{
+    cSplineSegment* segments = reinterpret_cast<cSplineSegment*>(spline + 1);
+    spline->mpStartSegment = segments;
+    int previous = spline->mNumSegments - 1;
+    int next = 1;
+    for (int i = 0; i < spline->mNumSegments; i++) {
+        if (reinterpret_cast<int>(segments[i].mpPrevious) != -1) {
+            segments[i].mpPrevious = &segments[previous];
+        } else {
+            segments[i].mpPrevious = 0;
+        }
+        if (reinterpret_cast<int>(segments[i].mpNext) != -1) {
+            segments[i].mpNext = &segments[next];
+        } else {
+            segments[i].mpNext = 0;
+        }
+        previous++;
+        if (previous >= spline->mNumSegments) {
+            previous = 0;
+        }
+        next++;
+        if (next >= spline->mNumSegments) {
+            next = 0;
+        }
+        segments[i].mpSpline = spline;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", resolveCollideModel__13cChunkResolveG11tResourceIDP19tCollideModelRecord);
 
