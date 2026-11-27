@@ -52,6 +52,7 @@ struct tModifierBlock {
     }
     void applyForce(const tIntersectInfo& info, const t4Vector& force);
     void postUpdate();
+    void writeToReplayFrame(class cBxReplayFrame* data);
     bool isComplete();
     void signal(int signal, float value);
     void clearComplete();
