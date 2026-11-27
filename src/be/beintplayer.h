@@ -41,6 +41,7 @@ public:
     eBELocationID getLastHub(int rider) const;
     void setLastHub(int rider, eBELocationID hub);
     int isFirstTimeWC(int rider) const;
+    int isFirstTimeOnTrack(int rider, eBELocationID location) const;
     void setIsFirstTimeWC(int rider, bool value);
     bool isPeakLocked(int rider, eBEPeakID peak) const;
     bool isPeakLocked(int profile, eBECharacters character, eBEPeakID peak) const;

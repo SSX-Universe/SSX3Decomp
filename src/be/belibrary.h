@@ -269,6 +269,7 @@ class cBEProfileLib {
 public:
     // On the PS2 this copies all ten characters of a profile row, starting at this record.
     void copy(const cBEProfileLib* source);
+    bool hasVisitedLocation(eBELocationID location) { return (mVisitLocFlags & (1 << location)) != 0; }
 
     /* 0x000 */ int bFirstTimeWorldCircuit; // PSP 0x19 (cBECharProfileDB), a bool there
     /* 0x004 */ char Unknown004[0x114];
@@ -278,7 +279,8 @@ public:
     /* 0x280 */ char Unknown280[0x844];
     /* 0xAC4 */ int mMoney;
     /* 0xAC8 */ unsigned int mTotalMoneyEarned;
-    /* 0xACC */ char UnknownACC[0xEC];
+    /* 0xACC */ unsigned int mVisitLocFlags; // a bit per eBELocationID (PSP name, cBECharProfileDB)
+    /* 0xAD0 */ char UnknownAD0[0xE8];
     /* 0xBB8 */ char mCareerHighlights[8];
     /* 0xBC0 */ char UnknownBC0[0x370];
     /* 0xF30 */ char bPosters[6]; // owned bits
