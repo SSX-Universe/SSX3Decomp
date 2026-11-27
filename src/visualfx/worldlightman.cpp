@@ -1,6 +1,8 @@
 #include "common.h"
 #include "visualfx/renderstateman.h"
 #include "visualfx/worldlightman.h"
+#include "eamath.h"
+#include "world/chunkresolve.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "world/world.h"
@@ -67,4 +69,33 @@ INCLUDE_ASM("visualfx/worldlightman", IntersectLights__14cWorldLightManRC8t4Vect
 INCLUDE_ASM("visualfx/worldlightman", GetIntensity__14cWorldLightManRC8t4VectorRC12tLightRecord);
 
 INCLUDE_ASM("visualfx/worldlightman", CalcLightDist__14cWorldLightManPC8t4VectorPC12tLightRecordPfN23);
+#ifdef SKIP_ASM
+bool cWorldLightMan::CalcLightDist(const t4Vector* position, const tLightRecord* light, float* distance,
+                                   float* invDistance, float* cosAngle)
+{
+    float x = light->m_fvWorldPos.x - position->x;
+    float y = light->m_fvWorldPos.y - position->y;
+    float z = light->m_fvWorldPos.z - position->z;
+    float distanceSquared = x * x + y * y + z * z;
+    if (distanceSquared > light->m_fMaxDistance * light->m_fMaxDistance) {
+        return false;
+    }
+    float length;
+    float invLength;
+    if (distanceSquared != 0.0f) {
+        length = EA::Math::fSqrt(distanceSquared);
+        invLength = 1.0f / length;
+    } else {
+        length = 1.0f;
+        invLength = 1.0f;
+    }
+    if (cosAngle != 0) {
+        *cosAngle = -(x * light->m_fvDirection.x + y * light->m_fvDirection.y + z * light->m_fvDirection.z)
+                    * invLength;
+    }
+    *distance = length;
+    *invDistance = invLength;
+    return true;
+}
+#endif
 

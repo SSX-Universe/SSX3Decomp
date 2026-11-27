@@ -76,6 +76,9 @@ struct tLightRecord {
     /* 0x14 */ float m_fIntensity;
     /* 0x18 */ float m_fRGBIntensity;
     /* 0x1C */ float m_fMaxDistance;
+    /* 0x20 */ t3Vector m_fvColor;
+    /* 0x2C */ t3Vector m_fvDirection;
+    /* 0x38 */ t3Vector m_fvWorldPos;
 };
 
 // Turns the offsets in a loaded world chunk into pointers. Only the members used by decompiled code are
