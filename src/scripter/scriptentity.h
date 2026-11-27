@@ -56,6 +56,7 @@ public:
     unsigned int Init(const char* pData, cScriptPlayerMain* owner);
     cInSeqCommEntity* SetEntityComm(cInSeqCommEntity* comm);
     int GetCurrVariation();
+    int GetNumVariations();
     int GetScriptLength();
     unsigned int GetProjectID();
     cScriptPlayerChannel* GetChannel(int index);
