@@ -31,8 +31,19 @@ INCLUDE_ASM("object/texflipmodifier", func_0035F1A8);
 INCLUDE_ASM("object/texflipmodifier", setupTexFlip__16cTexFlipModifier);
 
 INCLUDE_ASM("object/texflipmodifier", setTexIndex__16cTexFlipModifieri);
+#ifdef SKIP_ASM
+// Picks a texture; an index past the end gives the last one.
+void cTexFlipModifier::setTexIndex(int index)
+{
+    if (index >= getNumTextures()) {
+        index = getNumTextures() - 1;
+    }
+    TexIndex = index;
+    setupMaterialRecords();
+}
+#endif
 
-INCLUDE_ASM("object/texflipmodifier", func_0035F3A8);
+INCLUDE_ASM("object/texflipmodifier", setupMaterialRecords__16cTexFlipModifier);
 
 INCLUDE_ASM("object/texflipmodifier", update__16cTexFlipModifier);
 

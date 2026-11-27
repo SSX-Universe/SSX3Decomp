@@ -4315,6 +4315,7 @@ collide__15cRollerModifier = 0x0035EDC8; //type:func
 __16cTexFlipModifierRC15tAddTexFlipDataP15tInstanceRecord = 0x0035F0B8; //type:func
 setupTexFlip__16cTexFlipModifier = 0x0035F218; //type:func
 setTexIndex__16cTexFlipModifieri = 0x0035F378; //type:func
+setupMaterialRecords__16cTexFlipModifier = 0x0035F3A8; //type:func
 update__16cTexFlipModifier = 0x0035F410; //type:func
 signal__16cTexFlipModifierif = 0x0035F598; //type:func
 __17cUVScrollModifierRC16tAddUVScrollData = 0x0035F6E8; //type:func
