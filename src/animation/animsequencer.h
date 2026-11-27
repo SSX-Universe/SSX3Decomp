@@ -91,6 +91,7 @@ public:
     void setSubAnimWeight(int index, float weight);
     void setSubAnimTime(int index, float time);
     void setSubAnimType(int index, eSequenceType type);
+    bool isEndEventSet() { return EndEvent; }
     void setTimeScale(float scale) { TimeScale = scale; }
     float getTotalTime(int index) { return SubAnims[index].TotalTime; }
 

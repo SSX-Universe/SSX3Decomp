@@ -205,6 +205,12 @@ INCLUDE_ASM("animation/rideranimbase", getCurrentAnimID__C14cRiderAnimBase18tAIA
 INCLUDE_ASM("animation/rideranimbase", getCurrentAnimFramePercent__C14cRiderAnimBase18tAIAnimSequencerID);
 
 INCLUDE_ASM("animation/rideranimbase", isCurrentAnimEndFlag__C14cRiderAnimBase18tAIAnimSequencerID);
+#ifdef SKIP_ASM
+bool cRiderAnimBase::isCurrentAnimEndFlag(tAIAnimSequencerID sequencer) const
+{
+    return Sequencer[sequencer].getSequence(0)->isEndEventSet();
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", playInto__14cRiderAnimBaseP14cAnimSequencerP13cAnimSequence9tAIAnimID);
 #ifdef SKIP_ASM
