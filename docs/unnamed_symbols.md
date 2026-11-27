@@ -86,3 +86,4 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - `D_004A2E78` (bx/bigfile): an int `cBigFile::open` sets to its `memFlags` argument around `FILESYS_addbigsync` and then restores; probably the file system's allocation flags.
 - `0x00259288` `func_00259288`: game-side wrapper that copies a string and sets two DirtySock tag fields with `TagFieldSetString`. Was `cDirtysock_tag_TagFieldSetUnk` (an invented name).
 - `0x00259310` `func_00259310`: the matching getter, reading a field with `TagFieldGetString` and copying the results out. Was `cDirtysock_tag_TagFieldGetUnk`.
+- `0x0028F768` `cSSXAudio::func_0028F768()`: starts the load screen's looping sound (bank 13, patch 0); called by `cGameLoadScreen::gainFocus`. Real name unknown.

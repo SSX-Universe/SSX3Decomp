@@ -25,6 +25,12 @@ public:
     /* 0x4 */ bool ending;
 };
 
+// The loading screen shown while the game loads. Only the members used by decompiled code are declared.
+class cGameLoadScreen : public cAppModule {
+public:
+    void gainFocus();
+};
+
 // The "loading" text that fades in and out. Only the members used by decompiled code are declared.
 class cLoadIndicator {
 public:
