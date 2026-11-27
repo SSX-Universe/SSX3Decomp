@@ -14,6 +14,30 @@ INCLUDE_ASM("ai/rideranim", update5Cycle__10cRiderAnimP14cAnimSequencerP13cAnimS
 INCLUDE_ASM("ai/rideranim", updateIntoCycle__10cRiderAnimP14cAnimSequencerP13cAnimSequencef15tGameAnimDataIDT4);
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_CRUISE3__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+#ifdef SKIP_ASM
+// The lean slider is negated when the rider is riding fakie.
+void cRiderAnim::onUpdateASYNC_CRUISE3(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+{
+    float lean = Rider->IsRidingFakie ? -Rider->AnimLean.Value : Rider->AnimLean.Value;
+    tGameAnimDataID first;
+    tGameAnimDataID second;
+    tGameAnimDataID third;
+    if (sequence->SequenceID == 7) {
+        first = static_cast<tGameAnimDataID>(0x11);
+        second = static_cast<tGameAnimDataID>(0xF);
+        third = static_cast<tGameAnimDataID>(0x10);
+    } else if (sequence->SequenceID != 10) {
+        first = static_cast<tGameAnimDataID>(0x1A);
+        second = static_cast<tGameAnimDataID>(0x18);
+        third = static_cast<tGameAnimDataID>(0x19);
+    } else {
+        first = static_cast<tGameAnimDataID>(0x1A);
+        second = static_cast<tGameAnimDataID>(0x17);
+        third = static_cast<tGameAnimDataID>(0x19);
+    }
+    update3Cycle(sequencer, sequence, time, first, second, third, lean);
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_CRUISE5__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
