@@ -25,6 +25,12 @@ struct tGameCommQueue {
     /* 0x08 */ tGameCommPacket* mQueue[32];
 };
 
+// The data of a pause packet (type 3). Size 0xC; only the first byte is set. No source name.
+struct tUnknownPauseCmd {
+    /* 0x0 */ unsigned char mUnPause;
+    /* 0x1 */ char Unknown1[0xB];
+};
+
 // From the PSP debug build's DWARF.
 enum tGameComm {
     kGameComm_Init = 0,
@@ -75,6 +81,8 @@ public:
     void calcLatency();
     void setState(tGameComm state);
     void func_00258870(int ticks, int flags); // see docs/unnamed_symbols.md
+    // Pauses the race or starts the unpause, and tells the other machine.
+    void sendPauseCmd(bool pause);
     void update();
     void syncWait();
     void updateTimeout();
@@ -113,7 +121,11 @@ public:
     /* 0x040 */ bool m_bInGame;
     /* 0x044 */ char Unknown044[0x4];
     /* 0x048 */ bool mAlone;
-    /* 0x04C */ char Unknown04C[0x18];
+    // The next three are placed by the PSP statement order in sendPauseCmd (PSP per-player arrays).
+    /* 0x04C */ int mPauseCount;
+    /* 0x050 */ char Unknown050[0xC];
+    /* 0x05C */ int mSyncInputDelay;
+    /* 0x060 */ int mWaitingTimer;
     /* 0x064 */ int mOverlayTimeout; // PSP 0x9C
     /* 0x068 */ int mPauseTimeout;
     /* 0x06C */ int mChannel; // the comm system channel (descriptive name)
