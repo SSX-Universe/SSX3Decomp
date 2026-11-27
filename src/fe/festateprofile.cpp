@@ -6,6 +6,7 @@
 #include "ui/uiengine.h"
 #include "main/memcard.h"
 #include "main/ssxapp.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("fe/festateprofile", __19cFEStateProfileLoadP9cUIEngineiUc);
 
@@ -108,6 +109,25 @@ void cFEStateProfileLoad::onDestroyScreen()
 #endif
 
 INCLUDE_ASM("fe/festateprofile", startSave__19cFEStateProfileLoad);
+#ifdef SKIP_ASM
+void cFEStateProfileLoad::startSave()
+{
+    if (mMainButtonActive) {
+        SSXApp->getMCManager()->writeSetFileType(kMCFileType_Profile, mPlayerIdx);
+        mIsProcessing = true;
+        mIsSavePressed = true;
+        mState = 3;
+        if (!mIsStatusPopupOn && !mAutoLoadOn) {
+            mPopupType = 0x16;
+            unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[0x320];
+            SSXApp->getMCManager()->GetMessage(message, 0x320);
+            getPopup(message, true, true, 0, false, true);
+            mIsStatusPopupOn = true;
+            delete[] message;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", onWidgetEvent__19cFEStateProfileLoadP8cUIThingUi);
 

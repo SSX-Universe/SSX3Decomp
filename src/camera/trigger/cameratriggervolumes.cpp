@@ -21,9 +21,9 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001728F8);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_camvolume);
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_cCTVolumeEllipse);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_cCTVolumeEllipse__FPPcR16cCTVolumeEllipse);
 #ifdef SKIP_ASM
-int func_00172FE0(char** buffer, cCTVolumeEllipse& volume)
+int get_cCTVolumeEllipse(char** buffer, cCTVolumeEllipse& volume)
 {
     volume.Type = eCTVolumeEllipse;
     int size = get_t3Vector(buffer, volume.pos());

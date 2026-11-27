@@ -22,6 +22,7 @@ public:
     void initCreateScreen();
     void initLoadScreen();
     void initSaveScreen();
+    void startSave();
 
     static int mScreenAction; // 1 create, 2 load, 3 save
 };

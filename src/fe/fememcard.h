@@ -86,7 +86,8 @@ public:
     /* 0x1EC */ bool mIsRetryPressed;
     /* 0x1F0 */ bool mIsOverwriteOK;
     /* 0x1F4 */ bool mIsLoadPressed;
-    /* 0x1F8 */ char Unknown1F8[0x10];
+    /* 0x1F8 */ char Unknown1F8[0xC];
+    /* 0x204 */ bool mAutoLoadOn; // PSP 0x14B
     /* 0x208 */ bool mAutoSaveOn; // PSP 0x14C
     /* 0x20C */ char Unknown20C[0x4]; // mFirstCheck
     /* 0x210 */ bool mIsStatusPopupOn; // PSP 0x14E
