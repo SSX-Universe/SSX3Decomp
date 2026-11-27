@@ -328,3 +328,14 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | util/menu.cpp:1413 | `4.3431621e-5f` | 0x38362A59 | added to log(value) / log(10); close to but not 1e-4 / ln(10) |
 | util/menu.cpp:1369, 1481 | `0.00005f` | 0x3851B717 | looks like a typed tunable (step size) |
 | main/memcard.cpp:154, 168 | `0.01667f` | 0x3C888F86 | typed tunable; NOT `1.0f / 60.0f` (0x3C888889) |
+
+## ai/ai: purgeComputerRiders__3cAI, purgeComputerActors__3cAI, purgeMissionRiders__3cAI (87.74%)
+
+Each loops over an array (`Computers` 0x48, `Actors` 0x5C, `MissionRiders` 0x70) and, for a non-null entry,
+runs the virtual deleting destructor (flags 3) of the cRider at entry+0x18. Retail tests only the entry; the
+compiler's `delete` always adds its own null check on the rider, which is the only difference (8 bytes).
+Tried on purgeComputerRiders: `delete p` (87.74%), through a pointer local (87.74%), through a cBeing* local
+(84%), `delete &*p` (92%, longer), an inline `delete this` member (87.74%), `p->~cRider(); operator delete(p)`
+(92% on current main, longer; through a local 83%). An explicit destructor call through a reference
+(`cRider& r = *p; r.~cRider();`) reaches 99.97% but passes flags 2, so it would not free the rider. The PSP
+build deletes the array entry itself (cComputer has a vtable there), so the PS2 class relationship may differ.

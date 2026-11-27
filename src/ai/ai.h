@@ -79,7 +79,8 @@ public:
     /* 0x08 */ int AITick;
     /* 0x0C */ int EventTimerTick;
     /* 0x10 */ bool IsAIReadyToRace;
-    /* 0x14 */ char Unknown14[0xC]; // ComputerRidersActive, EndOfRaceTimer, CountdownTicksLeft
+    /* 0x14 */ bool ComputerRidersActive;
+    /* 0x18 */ char Unknown18[0x8]; // EndOfRaceTimer, CountdownTicksLeft
     /* 0x20 */ eBECharacters PodiumActorList[2]; // PS2 only
     // The PS2 build has 3 more pointers than the PSP build between 0x28 and 0x70 (PSP: Riders[4],
     // Players[4], Computers[3], Actors[3], MissionRiders[1]). Players starts at 0x40 (InitPlayers,
