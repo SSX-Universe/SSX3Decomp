@@ -114,6 +114,22 @@ INCLUDE_ASM("path/pathsys", getNearAIPaths__C8cPathSysRC8t4VectorPP7cAIPathib);
 INCLUDE_ASM("path/pathsys", getNearTrackPaths__C8cPathSysRC8t4VectorPP10cTrackPathi);
 
 INCLUDE_ASM("path/pathsys", loadTrackPaths__8cPathSysPc);
+#ifdef SKIP_ASM
+int cPathSys::loadTrackPaths(char* data)
+{
+    char* start = data;
+    cTrackPath*& paths = TrackPaths;
+    int count;
+    pathREAD_tInt32(&count, data);
+    data += 4;
+    NumTrackPaths = count;
+    paths = new ("TrackPaths", 0, 0) cTrackPath[count];
+    for (int i = 0; i < NumTrackPaths; i++) {
+        data += TrackPaths[i].initPath(data);
+    }
+    return data - start;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", loadAIPaths__8cPathSysPc);
 #ifdef SKIP_ASM
@@ -237,7 +253,7 @@ INCLUDE_ASM("path/pathsys", loadStartpoints__8cPathSysPc);
 
 INCLUDE_RODATA("path/pathsys", D_00481438);
 
-INCLUDE_RODATA("path/pathsys", D_00481448);
+INCLUDE_RODATA("path/pathsys", _vt$10cTrackPath);
 
 INCLUDE_RODATA("path/pathsys", D_00481478);
 
