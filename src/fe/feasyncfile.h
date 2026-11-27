@@ -6,6 +6,8 @@
 
 // The path prefix of the map pictures (unnamed small data; points at "|map_mtn").
 extern const char* D_004A19F0;
+// The path prefixes of the three single-peak pictures.
+extern const char* D_00441258[];
 
 struct tFEAsyncFile {
     /* 0x000 */ char fileName[256];
@@ -30,6 +32,7 @@ public:
     int GetFreeAsyncFile();
     void SetFileStatus(int fileNum, int status);
     void Load3PeakPic(int fileNum, bool isAsync);
+    void Load1PeakPic(int peak, int fileNum, bool isAsync);
     void LoadLocationPic(eBELocationID location, int fileNum, bool isAsync);
     void FlushFEAsyncTextures();
 };
