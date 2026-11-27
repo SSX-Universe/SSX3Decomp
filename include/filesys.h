@@ -44,6 +44,9 @@ int FILESYS_existssync(const char* name, int arg);
 // Closes a big file's handle (the game passes 100 as the second argument). Returns 0 on success.
 int FILESYS_delbigsync(int handle, int arg);
 
+// Loads a (possibly compressed) file into address; returns the number of bytes loaded.
+int FILE_loadatz(const char* name, void* address, int maxsize);
+
 #ifdef __cplusplus
 }
 #endif

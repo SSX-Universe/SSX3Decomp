@@ -1,5 +1,7 @@
 #include "common.h"
 #include "filesys.h"
+#include "asyncfile.h"
+#include "bx/memman.h"
 #include "fe/feasyncfile.h"
 #include "be/beintmission.h"
 #include "be/be.h"
@@ -128,4 +130,21 @@ void cFEAsyncManager::FlushFEAsyncTextures()
 #endif
 
 INCLUDE_ASM("fe/feasyncfile", LoadDataFile__15cFEAsyncManageri);
+#ifdef SKIP_ASM
+// Allocates a buffer for the picture and starts loading it, in the background if the file asked for that.
+void cFEAsyncManager::LoadDataFile(int fileNum)
+{
+    fileList[fileNum].fileSize = 0x109A0;
+    fileList[fileNum].dataPtr = new ("FE Async Texture", 0x25000000, 0) char[0x109A0];
+    SetFileStatus(fileNum, 2);
+    if (fileList[fileNum].useAsync) {
+        SetFileStatus(fileNum, 2);
+        fileList[fileNum].asyncFileHandle =
+            ASYNCFILE_loadat(fileList[fileNum].fileName, fileList[fileNum].dataPtr, fileList[fileNum].fileSize);
+    } else {
+        FILE_loadatz(fileList[fileNum].fileName, fileList[fileNum].dataPtr, fileList[fileNum].fileSize);
+        SetFileStatus(fileNum, 3);
+    }
+}
+#endif
 
