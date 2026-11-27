@@ -1,4 +1,6 @@
 #include "common.h"
+#include "huff.h"
+#include "realmem.h"
 #include "bx/memman.h"
 #include "replay/replaycache.h"
 #include "replay/replay.h"
@@ -93,4 +95,21 @@ bool cReplayCache::moveTo(unsigned int frame)
 #endif
 
 INCLUDE_ASM("replay/replaycache", load__12cReplayCachePPc);
+#ifdef SKIP_ASM
+// Reads a saved command cache: two header words (a signature, then the record cursor), the compressed size
+// and the Huffman-coded commands, moving *data past them.
+bool cReplayCache::load(char** data)
+{
+    int header[2];
+    MEM_copy(header, *data, sizeof(header));
+    *data += sizeof(header);
+    RecordCursor = header[1];
+    int size;
+    MEM_copy(&size, *data, sizeof(size));
+    *data += sizeof(size);
+    HUFF_decode(*data, 0, CmdFrame);
+    *data += size;
+    return true;
+}
+#endif
 
