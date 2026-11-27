@@ -48,6 +48,7 @@ public:
     /* 0x00C */ tResourceID InstIds[64];
 };
 class cWScriptMission;
+struct tWScriptMissionData;
 struct tTrickNameDef;
 
 // Singly linked list of script processes, chained through cWScriptProcess::Next. Size 0x4.
@@ -181,6 +182,7 @@ public:
     void updateMissionHeight(int height, tInstanceRecord* instance);
     void updateMissionTrick(const tTrickNameDef& trick);
     cWScriptProcess* addProcess(unsigned int sectionId, const tWScriptProcessData* data, bool start);
+    cWScriptMission* addProcess(unsigned int sectionId, const tWScriptMissionData* data, int sortKey, bool start);
     const char* getScriptCode(tResourceID scriptId) const;
     void purgeSection(unsigned int sectionId);
 

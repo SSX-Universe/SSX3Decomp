@@ -15,7 +15,8 @@ struct tWScriptMissionData : public tWScriptProcessData {
     /* 0x50 */ int MissionScope;
 };
 
-// A script process that is a mission: it can be passed or failed and awards a medal. Size 0x7C.
+// A script process that is a mission: it can be passed or failed and awards a medal. Size 0x78 (the PS2
+// allocates that much, so the PSP build's MedalLevel at 0x78 isn't here).
 class cWScriptMission : public cWScriptProcess {
 public:
     cWScriptMission(cWScriptMan* manager, unsigned int processId, const tWScriptMissionData* data, int sortKey);
@@ -39,7 +40,6 @@ public:
     /* 0x60 */ int Scope;
     /* 0x64 */ int SortKey;
     /* 0x68 */ const char* MissionScriptCode[4];
-    /* 0x78 */ eBEMedalID MedalLevel;
 };
 
 #endif /* WSCRIPT_WSCRIPTMISSION_H */
