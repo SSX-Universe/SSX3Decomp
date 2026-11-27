@@ -393,6 +393,7 @@ update__12cBumpControlRC8tBumpCmd = 0x0012E778; //type:func
 gainFocus__15cPrewindControl13eControlState = 0x0012E980; //type:func
 loseFocus__15cPrewindControl13eControlState = 0x0012E9B0; //type:func
 update__15cPrewindControlRC11tPrewindCmd = 0x0012E9B8; //type:func
+setupPrewind__15cPrewindControlPC9tAIAnimID = 0x0012EE30; //type:func
 getFlipSpinInputAng__C15cPrewindControlRb = 0x0012F118; //type:func
 gainFocus__13cResetControl13eControlState = 0x0012F230; //type:func
 update__13cResetControlRC9tResetCmd = 0x0012F398; //type:func

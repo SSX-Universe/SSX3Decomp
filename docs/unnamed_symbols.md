@@ -185,3 +185,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   `func_0031B7A8` (pose/matrix conversion; B748 copies row 3 and calls B7A8), `func_0031B9B0` and `func_0031BB30`
   (quaternion slerps: fASin + fSinCos), `func_0031BCB0` (a slerp using fASin and fSin). The PSP has no out-of-line
   copies to name them from.
+- ai/control/prewindcontrol: `D_0043D788` is a table of tAIAnimID (rows of 5 ids, 9 rows) that cPrewindControl::setupPrewind takes on
+  the PS2; update and gainFocus pass it.
