@@ -5,6 +5,9 @@
 #include "vector.h"
 #include "path/basepath.h"
 
+class cTrackPath;
+class cAIPath;
+
 enum tPathStartType {
     kPATH_START_Null = 0,
     kPATH_START_Default = 1,
@@ -16,7 +19,10 @@ enum tPathStartType {
 struct tPathStartpoint {
     /* 0x00 */ int Arg;
     /* 0x04 */ tPathStartType Type;
-    /* 0x08 */ char Unknown08[0x20];
+    /* 0x08 */ t3Vector Pos;
+    /* 0x14 */ t3Vector Dir;
+    /* 0x20 */ cTrackPath* InitTrackPath;
+    /* 0x24 */ cAIPath* InitAIPath;
 };
 
 // An AI rider's path. Size 0x40 (the PS2 build frees the array without destructors).
@@ -50,6 +56,8 @@ public:
     void removeInjectedPathFile();
     bool isPathfileLoaded();
     tPathStartpoint* getStartpointByIndex(int index);
+    // The nearest session start point offered at the current location: its argument, or -1.
+    int getNearestSessionPoint(t3Vector& position) const;
     bool loadInjectedPaths(char* data);
     void resolvePaths();
     int loadStartpoints(char* data);
