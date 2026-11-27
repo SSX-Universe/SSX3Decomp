@@ -84,7 +84,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `D_004C8B48` / `D_004C8B58` (tARGB, bss): the two colours `cOVState_MAP::setWidgetUnHiliteColor` picks between. Real names unknown.
 - `func_002EE2F8`, `func_002EE340`, `func_002EE390`, `func_002EE6F0`, `func_002EEFA8`, `func_002EF140`, `func_002EF1F0` (visualfx/renderstateman): PS2-only cRenderStateMan getters with no PSP counterpart. `func_002EE6F0` returns the in-game query's `Temperature()` (slot 48), `func_002EEFA8` `RimLightIntensityOffset()` (slot 42); `func_002EF140`/`func_002EF1F0` return `ShadowIrradianceName()`/`ObjectIrradianceName()` (or `m_customIrradiance`), and `func_002EE340`/`func_002EE390` look those names up with `Irradiance()`; `func_002EE2F8` is `Irradiance(m_customIrradiance)`. Real names unknown.
 - `func_002DB6D8`, `func_002DB700`, `func_002DB748`, `func_002DB890`, `func_002DB980`, `func_002DB9C8` (visualfx/crowdrender2d): 2D crowd rendering. DevvyDont names them cCrowdRender2D's constructor, destructor, `init`, `purge`, `constructCrowdAnim2D` and cCrowdAnim2D's constructor; the PSP build has no such classes (only `Crowd2dFunc` and `tCrowd2dData`), so the class and the signatures are unconfirmed.
-- `func_003150B0` (animation/gameanimmap): an empty function; DevvyDont calls it `cGameAnimMap::testResolve`. Not in the PSP build.
+- `cGameAnimMap::func_003150B0` (animation/gameanimmap): an empty member function (cRealFE::loadCharAnimations passes the map); DevvyDont calls it `cGameAnimMap::testResolve`. Not in the PSP build.
 - `func_00320950`, `func_00320958` (_Unknown): empty functions; DevvyDont calls them `cExecutionMan::prepause`/`postpause`. Not in the PSP build.
 - `func_0028F140` (sound/ssxmusic): a `cSSXAudio` method that takes a state number (0-9), stores it at 0x6290 and does nothing if it is unchanged; the title screen calls it with 0. Probably sets the music state. `cFEStateRewardsRoom::onCreateScreen` calls it with 6.
 - `D_004428D8` (int[6]: 1, 5, 6, 2, 3, 4): the order `cGame::renderBuckets` draws the object buckets in. Real name unknown.
@@ -107,3 +107,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `D_004A15E8` (fe/festateprofile): an int; `cFEStateProfileLoad::hideDeleteButton` leaves the delete button alone when it is 2. No name known.
 
 - `func_002C25B8(unsigned short* dest, const unsigned short* src, int size)` (0x002C25B8, used by cConsoleConfig::setTimeString): copies a 16-bit string with a size limit.
+- `cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source)` (0x00314F30): for each animation in
+  the source, maps its hash to a tAnimID with that source ID (calls func_00314EF0). DevvyDont calls it addSource.
+- `D_004A19C0`: small data, one path pointer: the front end's character animation list file.

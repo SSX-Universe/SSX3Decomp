@@ -1,4 +1,9 @@
 #include "common.h"
+#include "fe/fereal.h"
+#include "animation/animdatabase.h"
+#include "animation/gameanimmap.h"
+#include "bx/memman.h"
+#include "filesys.h"
 
 INCLUDE_ASM("fe/fereal", func_001A1D50);
 
@@ -14,7 +19,24 @@ INCLUDE_ASM("fe/fereal", func_001A2208);
 
 INCLUDE_ASM("fe/fereal", func_001A27A0);
 
-INCLUDE_ASM("fe/fereal", cRealFE_loadCharAnimations);
+INCLUDE_ASM("fe/fereal", loadCharAnimations__7cRealFE);
+#ifdef SKIP_ASM
+// Small data (unnamed; see docs/unnamed_symbols.md).
+extern const char* D_004A19C0[1];
+
+void cRealFE::loadCharAnimations()
+{
+    int handle;
+    FILESYS_addbigsync("data/char/anm.big", 0, 100, &handle);
+    for (int i = 0; i < 1; i++) {
+        cAdfDataSource* source = new ("AdfDataSourceFE", 0, 0) cAdfDataSource(D_004A19C0[i]);
+        cAnimDataBase::TheAnimDataBase->DataSources[static_cast<unsigned char>(i)] = source;
+        cGameAnimMap::TheGameAnimMap->func_00314F30(i, source);
+    }
+    cGameAnimMap::TheGameAnimMap->func_003150B0();
+    FILESYS_delbigsync(handle, 100);
+}
+#endif
 
 INCLUDE_ASM("fe/fereal", func_001A2BC0);
 
