@@ -28,6 +28,7 @@ public:
     virtual void update();
     void add(cRailLink* link);
     void unlink();
+    void append(cRailLink* link);
 
     /* 0x0 */ cRailLink* Next;
     /* 0x4 */ cRailLink* Prev;
