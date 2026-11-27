@@ -53,6 +53,8 @@ public:
 class cAnimDataBase {
 public:
     float getLength(tAnimID anim) const { return DataSources[anim.SourceID]->getLength(anim.AnimID); }
+    void addSource(unsigned char sourceID, cAdfDataSource* source) { DataSources[sourceID] = source; }
+    static cAnimDataBase* getAnimDataBase() { return TheAnimDataBase; }
 
     /* 0x000 */ cAdfDataSource* DataSources[255];
 

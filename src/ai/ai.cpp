@@ -15,6 +15,10 @@
 #include "path/pathsys.h"
 #include "render/graphicsman.h"
 #include "be/belibrary.h"
+#include "animation/animdatabase.h"
+#include "animation/gameanimmap.h"
+#include "bx/memman.h"
+#include "filesys.h"
 
 INCLUDE_ASM("ai/ai", __3cAI);
 
@@ -343,6 +347,22 @@ void cAI::resetRidersStatTotals()
 INCLUDE_ASM("ai/ai", purgeAnims__3cAI);
 
 INCLUDE_ASM("ai/ai", loadAnims__3cAI);
+#ifdef SKIP_ASM
+// Loads the riders' basic animations.
+void cAI::loadAnims()
+{
+    static const char* animFiles[1] = { "data/char/anm.big|data/char/basic.afl" };
+    int handle;
+    FILESYS_addbigsync("data/char/anm.big", 0, 100, &handle);
+    for (int i = 0; i < 1; i++) {
+        cAdfDataSource* source = new ("AdfDataSource", 0, 0) cAdfDataSource(animFiles[i]);
+        cAnimDataBase::getAnimDataBase()->addSource(i, source);
+        cGameAnimMap::TheGameAnimMap->func_00314F30(i, source);
+    }
+    cGameAnimMap::TheGameAnimMap->func_003150B0();
+    FILESYS_delbigsync(handle, 100);
+}
+#endif
 
 INCLUDE_ASM("ai/ai", finishRemotePlayer__3cAI);
 
