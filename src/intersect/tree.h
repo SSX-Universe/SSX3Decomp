@@ -23,6 +23,7 @@ struct tSphTreeInfo {
 class SphereTree {
 public:
     float GetRadius() const;
+    static void initCache(int, int, int, int);
     static void purgeCache();
     void TransformRel(const t4Matrix& matrix, float scale);
 

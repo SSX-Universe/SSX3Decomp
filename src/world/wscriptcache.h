@@ -37,6 +37,7 @@ public:
 // The world scripts of the loaded sections. Size 0x10.
 class cWScriptCache {
 public:
+    cWScriptCache(cWorld* world);
     ~cWScriptCache();
     void init(int numSections);
     void unload(unsigned int section) { mpCache[section].unload(); }

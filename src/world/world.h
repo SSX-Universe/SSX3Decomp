@@ -23,6 +23,7 @@ class cWorld {
 public:
     static cWorld* getTheWorld() { return m_pTheWorld; }
     static cWorld* m_pTheWorld;
+    cWorld();
     ~cWorld();
     void init();
     void load(const char* name, nash::Nash* nash);
@@ -43,6 +44,9 @@ public:
     /* 0x0 */ cWorldCache* m_pWorldCache;
     /* 0x4 */ cWScriptCache* m_pWScriptCache;
     /* 0x8 */ cWorldPainterMan* m_pWorldPainterMan;
+    /* 0xC */ char Unknown00C[0x4];
+    /* 0x10 */ int Unknown010; // cleared by the constructor
+    /* 0x14 */ int Unknown014; // cleared by the constructor
 };
 
 #endif /* WORLD_WORLD_H */
