@@ -129,9 +129,9 @@ INCLUDE_ASM("object/splinemodifier", updateOverlapSystem__20cMultiSplineModifier
 
 INCLUDE_ASM("object/splinemodifier", incFocusCount__20cMultiSplineModifierP15tInstanceRecord);
 #ifdef SKIP_ASM
-void cMultiSplineModifier::incFocusCount(tInstanceRecord* instance)
+int cMultiSplineModifier::incFocusCount(tInstanceRecord* instance)
 {
-    FocusCount++;
+    return ++FocusCount;
 }
 #endif
 

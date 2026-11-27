@@ -35,7 +35,7 @@ public:
     virtual ~cMultiSplineModifier();
     const t4Matrix* getRootTransform(tInstanceRecord* instance);
     const t4Matrix* getAnimMats(tInstanceRecord* instance);
-    void incFocusCount(tInstanceRecord* instance);
+    int incFocusCount(tInstanceRecord* instance); // the new count
     void decFocusCount(tInstanceRecord* instance);
     int getFocusCount() const { return FocusCount; }
     virtual void updateRootTransform();
