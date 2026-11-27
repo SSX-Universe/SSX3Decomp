@@ -20,12 +20,23 @@ struct tModelPartData {
     /* 0x4 */ tModelPartVariant* Variants;
 };
 
-// One part of a model, with four levels of detail. Size 0x58; only the levels are declared.
+// One bone of a model part (PSP debug layout; only the name is declared). Size 0x50.
+struct tMdfBone {
+    /* 0x00 */ char mName[16];
+    /* 0x10 */ char Unknown10[0x40];
+};
+
+// One part of a model, with four levels of detail. Size 0x58; PSP names.
 struct tModelPartRef {
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ int PartID;
+    /* 0x04 */ int PartBoneOffset;
+    /* 0x08 */ char Unknown08[0x8];
     /* 0x10 */ unsigned long PartMask; // 64-bit
     /* 0x18 */ tModelPartData ModelLOD[4];
-    /* 0x38 */ char Unknown38[0x20];
+    /* 0x38 */ tMdfBone* Bones;
+    /* 0x3C */ char Unknown3C[0x8];
+    /* 0x44 */ int NumBones;
+    /* 0x48 */ char Unknown48[0x10];
 };
 
 // An animated skeletal model. Same offsets as the PSP build so far. Only the members used by decompiled code
@@ -39,6 +50,7 @@ public:
     bool isPartEnabled(int partID, int lod) const;
     void addTextureFile(const void* pFile);
     void addAnimMinPart(int partID);
+    int getBoneSkelIndex(int partID, const char* boneName);
     void buildSkelMatrices();
     // Builds one bone's skeleton matrices from its pose. Real name unknown (inline in the PSP build).
     void func_00310120(int bone, tPose* pose);
