@@ -3695,6 +3695,7 @@ __as__12bxSphereTreeRC12bxSphereTree = 0x00327CC8; //type:func
 addnode__Q24nash4CellQ24nash8NodeTypePQ24nash4NodeRCQ24nash7CellKeyT3 = 0x00328660; //type:func
 movenode__Q24nash4CellQ24nash8NodeTypePQ24nash4NodeRCQ24nash7CellKeyN23 = 0x00328808; //type:func
 addnode__Q24nash6OctantQ24nash8NodeTypePQ24nash4NodeRCQ24nash7CellKey = 0x00328C20; //type:func
+findkey__Q24nash4NashRQ24nash7CellKeyRC9tBoundBox = 0x00328F28; //type:func
 movenode__Q24nash4NashQ24nash8NodeTypePQ24nash4NodeRC9tBoundBoxT3 = 0x003291E0; //type:func
 __16cRiderSphereTree = 0x00329910; //type:func
 __16cRiderSphereTreeRC16cRiderSphereTree = 0x00329938; //type:func

@@ -347,3 +347,8 @@ s1 across GetHashValue32 and loads the slot afterwards (`lw v1, 0x24(s1)`); this
 register. Tried: the call inline in each case, through getFELocale(), a dereferenced pointer, a base-class cast,
 cFELocale::getString as an inline (PSP name; const, local result, qualified, virtual), and a switch that only
 picks the string or hash (worse). The switch needs `case 0: default:` first to get retail's branch tree.
+## addSpaceHash__13cFlexRailNode (object/flexrailnode, 0x00348B90), 97%
+Only the order of three stores differs. Retail: FlexNode (0xC of the new node), type (0x8), then Node
+(0x54 of the rail, in the delay slot of the getNash call). Ours: type, Node, FlexNode. Tried: base-class
+versus body assignment of type, either statement order, member initialiser, assigning the fields after
+`new`, a local pointer, int/void* member types, a ctor that links itself, setter by reference.

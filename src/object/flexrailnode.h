@@ -4,10 +4,32 @@
 #include "common.h"
 #include "object/instancenode.h"
 #include "bx/replayframe.h"
+#include "intersect/nash.h"
 
-namespace nash {
-class Node;
-}
+class cFlexRailNode;
+
+// What a space node stands for. Only the values used by decompiled code are listed.
+enum eSpaceNodeType {
+    kSpaceNodeType3 = 3, // flex rails
+};
+
+// An octree node tagged with what it stands for (PSP layout). Size 0xC.
+class cTypedSpaceNode : public nash::Node {
+public:
+    /* 0x8 */ eSpaceNodeType type;
+};
+
+// A flex rail's node in the collision octree. Size 0x10.
+class cFlexRailSpaceNode : public cTypedSpaceNode {
+public:
+    cFlexRailSpaceNode(cFlexRailNode* node)
+    {
+        FlexNode = node;
+        type = kSpaceNodeType3;
+    }
+
+    /* 0xC */ cFlexRailNode* FlexNode;
+};
 
 // A flex rail's saved state (PSP layout). Size 0x30.
 class cFlexRailNodeState {
@@ -30,9 +52,10 @@ public:
     virtual int getMesh(int index);
     virtual void updateBoundBox();
     void updateSpaceHash();
+    void addSpaceHash();
 
     /* 0x50 */ t4Matrix* Mats;
-    /* 0x54 */ nash::Node* Node; // the rail's node in the collision octree (cFlexRailSpaceNode in the PSP build)
+    /* 0x54 */ cFlexRailSpaceNode* Node; // the rail's node in the collision octree
 };
 
 #endif /* OBJECT_FLEXRAILNODE_H */
