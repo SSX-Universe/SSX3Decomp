@@ -120,6 +120,21 @@ void cStaticEmitter::readFromReplayFrame(cBxReplayFrame* frame)
 #endif
 
 INCLUDE_ASM("render/particle", __25cBaseClass_DynamicEmitter);
+#ifdef SKIP_ASM
+cBaseClass_DynamicEmitter::cBaseClass_DynamicEmitter()
+    : mNumFlipTextures(0),
+      mCurrentFlipTexture(0.0f),
+      mFlipTextureRate(0.0f),
+      m_initialized(false),
+      m_enabled(true),
+      m_numSubEmitters(-1),
+      m_subEmitterId(0),
+      m_positions(0),
+      m_velocities(0),
+      m_enabledCount(0)
+{
+}
+#endif
 
 INCLUDE_ASM("render/particle", _$_25cBaseClass_DynamicEmitter);
 #ifdef SKIP_ASM
