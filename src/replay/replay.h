@@ -131,6 +131,7 @@ public:
         return active;
     }
     void startRace();
+    void init();
     void reset();
     void frameSync();
     void setReplayState(tReplayState state);
@@ -163,7 +164,8 @@ public:
     // PSP names; the PS2 bools are 4 bytes and cReplayFrame is 0x38, so from Frames on the offsets differ.
     /* 0x008 */ int MaxFrames;
     /* 0x00C */ int MaxPlayerHighlights;
-    /* 0x010 */ char Unknown010[0x8];
+    /* 0x010 */ char Unknown010[0x4];
+    /* 0x014 */ int FrameBlockSize;
     /* 0x018 */ int SaveFrameTicks;
     /* 0x01C */ char Unknown01C[0xC];
     /* 0x028 */ int PadNum; // PSP 0x24
