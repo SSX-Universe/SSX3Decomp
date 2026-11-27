@@ -1,5 +1,9 @@
 #include "common.h"
 #include "fe/festatetitle.h"
+#include "fe/fereal.h"
+#include "input/inputpad.h"
+#include "input/input.h"
+#include "main/ssxapp.h"
 #include "bx/hashname.h"
 #include "ui/uithing.h"
 #include "ui/uiengine.h"
@@ -46,6 +50,34 @@ bool cFEStateTitle::onGainTransition(bool gained)
 #endif
 
 INCLUDE_ASM("fe/festatetitle", onUpdate__13cFEStateTitle);
+#ifdef SKIP_ASM
+// After 30 seconds without a button held, the attract movie plays.
+void cFEStateTitle::onUpdate()
+{
+    cUIState::onUpdate();
+    if (++mNumTicksIdle > 1800) {
+        mNumTicksIdle = 0;
+        cRealFE::playAttractMovie();
+        return;
+    }
+    bool held = false;
+    for (int i = 0; i < SSXApp->getNumInputs(); i++) {
+        cInputPad* pad = SSXApp->getInput(i)->Pad;
+        int numButtons = pad->getNumButtons();
+        if (numButtons != 0) {
+            for (int button = 0; button < numButtons; button++) {
+                if (pad->isButtonHeld(button)) {
+                    held = true;
+                    break;
+                }
+            }
+            if (held) {
+                mNumTicksIdle = 0;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatetitle", onPopupEvent__13cFEStateTitleP8cUIStateUi);
 #ifdef SKIP_ASM
