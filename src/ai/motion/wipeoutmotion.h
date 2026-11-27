@@ -22,6 +22,7 @@ public:
 // The rider motion used during a wipeout. Size 0x70 on the PS2 (without cRider); its cRider pointer is at 0x40.
 class cWipeoutMotion : public cWipeoutMotionState, virtual public cRider {
 public:
+    int getWipeoutMotionState() const { return WipeoutMotionState; }
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();
