@@ -233,6 +233,49 @@ INCLUDE_ASM("scripter/bxscriptengine", func_00282500);
 INCLUDE_ASM("scripter/bxscriptengine", func_00282510);
 
 INCLUDE_ASM("scripter/bxscriptengine", ReleaseRequest__15cBXScriptEnginei);
+#ifdef SKIP_ASM
+// Stops a request and gives its script player and database slot back.
+int cBXScriptEngine::ReleaseRequest(int requestHandle)
+{
+    tScriptRequestInfo* request = GetRequest(requestHandle);
+    if (request != 0 && request->requestType != keScriptRequestType_Unused) {
+        request->purgeAfterPlay = 0;
+        switch (request->state) {
+        case keScriptRequestState_Invalid:
+            break;
+        case keScriptRequestState_DataPending: {
+            tBXScriptState* pScriptState = &mpScriptDatabase[request->loadingScriptIndex];
+            if (pScriptState->pScriptData == 0) {
+                OnPendingDataCancelled(request->loadingScriptIndex);
+            }
+            break;
+        }
+        case keScriptRequestState_PlayPending:
+        case keScriptRequestState_Playing:
+        case keScriptRequestState_Paused:
+            StopScript(requestHandle);
+            break;
+        case keScriptRequestState_Released:
+            break;
+        }
+        OnReleaseRequest(requestHandle, request->pUserData);
+        if (request->pPlayer != 0) {
+            request->pPlayer->SetUserData(0);
+            mpInSeq->RecyclePlayer(request->pPlayer->GetID());
+        }
+        if (request->data.animFields.animScriptIndex >= 0) {
+            tBXScriptState* pScriptState = &mpScriptDatabase[request->data.animFields.animScriptIndex];
+            if (--pScriptState->numLocks == 0) {
+                OnScriptDataReleased(request->data.animFields.animScriptIndex);
+            }
+        }
+        request->state = keScriptRequestState_Reset;
+        ResetRequest(request);
+        return keScriptRequestState_Released;
+    }
+    return keScriptRequestState_Released;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", func_00282698);
 
