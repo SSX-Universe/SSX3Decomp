@@ -19,6 +19,9 @@ public:
     ~cReplayFrame() {}
     void clearFrame();
     void setRanking(int rider, int ranking);
+    int getRanking(int rider) const { return Ranking[rider]; }
+    bool isPlayerHighlight(int player) const { return (FrameType.Highlights >> player) & 1; }
+    bool isChapter() const { return FrameType.Chapter != 0; }
     void resetInstantReplay() {}
     int getFrameStartTick() const { return FrameStartTick; }
     void resetHighlight(int player) { FrameType.Highlights &= ~(1 << player); }

@@ -52,6 +52,7 @@ struct tReplayMemCardBlock;
 
 class cReplay {
 public:
+    cReplayFrame* compareHighlights(int player, cReplayFrame* best, bool positive) const;
     // The next block of the replay to save; false when there is none left.
     bool getSaveData(tReplayMemCardBlock** block, int& size);
     cReplayCache* addCache();
