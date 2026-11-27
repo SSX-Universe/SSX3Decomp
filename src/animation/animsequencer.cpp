@@ -239,6 +239,17 @@ cAnimSequence* cAnimSequencer::playAndHold(int priority, tAnimID anim, float tim
 #endif
 
 INCLUDE_ASM("animation/animsequencer", playAndLoop__14cAnimSequenceriG7tAnimIDf);
+#ifdef SKIP_ASM
+// Starts a new sequence that loops an animation from the given time.
+cAnimSequence* cAnimSequencer::playAndLoop(int priority, tAnimID anim, float time)
+{
+    cAnimSequence* sequence = newSequence(priority);
+    sequence->setSubAnim(0, anim);
+    sequence->setSubAnimTime(0, time);
+    sequence->setSubAnimType(0, cAnimSequence::kSequenceLoop);
+    return sequence;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", expire__14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM
