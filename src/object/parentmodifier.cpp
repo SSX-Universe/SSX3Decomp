@@ -1,7 +1,15 @@
 #include "common.h"
 #include "object/parentmodifier.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__17cPositionModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cPositionModifier::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<cPositionModifierState*>(this)),
+                 sizeof(cPositionModifierState));
+}
+#endif
 
 INCLUDE_ASM("object/parentmodifier", __15cParentModifierP15tInstanceRecordiRC8t4Vector);
 #ifdef SKIP_ASM
