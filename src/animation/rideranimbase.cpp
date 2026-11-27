@@ -209,6 +209,13 @@ tAIAnimID cRiderAnimBase::getCurrentAnimID(tAIAnimSequencerID sequencer) const
 #endif
 
 INCLUDE_ASM("animation/rideranimbase", getCurrentAnimFramePercent__C14cRiderAnimBase18tAIAnimSequencerID);
+#ifdef SKIP_ASM
+float cRiderAnimBase::getCurrentAnimFramePercent(tAIAnimSequencerID sequencer) const
+{
+    cAnimSequence* sequence = Sequencer[sequencer].getSequence(0);
+    return sequence->getTime(0) / sequence->getTotalTime(0);
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", isCurrentAnimEndFlag__C14cRiderAnimBase18tAIAnimSequencerID);
 
