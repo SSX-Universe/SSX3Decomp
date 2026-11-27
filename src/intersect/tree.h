@@ -22,6 +22,7 @@ struct tSphTreeInfo {
 // A tree of bounding spheres. Only the members used by decompiled code are declared.
 class SphereTree {
 public:
+    SphereTree();
     float GetRadius() const;
     static void initCache(int, int, int, int);
     static void purgeCache();
@@ -38,6 +39,8 @@ public:
 class bxSphereTree : public SphereTree {
 public:
     bxSphereTree& operator=(const bxSphereTree& other);
+
+    /* 0xA0 */ char Unknown0A0[0xA0]; // staticInfo and padding; the class is 0x140 bytes
 };
 
 #endif /* INTERSECT_TREE_H */

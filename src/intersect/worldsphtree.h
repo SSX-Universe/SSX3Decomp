@@ -8,6 +8,7 @@
 // A sphere tree used as a world object's intersection shape. Size 0x70.
 class cWorldSphTree : public cWorldIntersectType {
 public:
+    cWorldSphTree(bxSphereTree* tree, bool isLow);
     float GetIdealParam() const;
     void Transform(const t4Matrix& matrix, float scale);
 
