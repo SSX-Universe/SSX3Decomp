@@ -80,6 +80,16 @@ void cBXString::allocBeforeWrite(int length)
 INCLUDE_ASM("bx/bxstring", allocCopy__C9cBXStringR9cBXStringiii);
 
 INCLUDE_ASM("bx/bxstring", _$_9cBXString);
+#ifdef SKIP_ASM
+cBXString::~cBXString()
+{
+    if (Str != "") {
+        if (--getData()->NumRefs <= 0) {
+            delete[] reinterpret_cast<char*>(getData());
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", cBXString_cBXString2);
 
