@@ -28,6 +28,7 @@ public:
 };
 
 class cInput;
+struct tCruiseCmd;
 class cComputer;
 
 // A cruise behaviour. Its parameters aren't known.
@@ -46,6 +47,7 @@ public:
     }
     float calculateDifficultyScore(bool first, bool second, bool third);
     void initRiderDifficulty();
+    void setupRecklessCrouch(tCruiseCmd& cmd);
     void updateRiderDifficulty();
     void resetCounters();
     bool checkForReset();
