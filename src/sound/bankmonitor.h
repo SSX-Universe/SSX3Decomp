@@ -3,7 +3,18 @@
 
 #include "common.h"
 
+// A stream request's state (PSP layout). Size 0x10.
+struct SNDREQUESTSTATUS {
+    /* 0x0 */ int state;
+    /* 0x4 */ int currenttime;
+    /* 0x8 */ int timetoend;
+    /* 0xC */ int timebuffered;
+};
+
 extern "C" {
+int SNDover(int handle);
+int SNDseqstatus(int handle);
+int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status);
 void SNDseqpause(int handle);
 void SNDseqresume(int handle);
 void SNDSYS_entercritical();

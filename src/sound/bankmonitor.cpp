@@ -8,6 +8,37 @@ INCLUDE_ASM("sound/bankmonitor", func_002AB9E0);
 INCLUDE_ASM("sound/bankmonitor", func_002ABA18);
 
 INCLUDE_ASM("sound/bankmonitor", DonePlaying__20cBankMonitorInstance);
+#ifdef SKIP_ASM
+// Whether the sound has finished, asked of the library that plays this kind of sound.
+bool cBankMonitorInstance::DonePlaying()
+{
+    switch (mMonitorType) {
+    case MONITOR_BANK: {
+        SNDSYS_entercritical();
+        bool over = SNDover(mHandle) != 0;
+        SNDSYS_leavecritical();
+        return over;
+    }
+    case MONITOR_MIDI: {
+        SNDSYS_entercritical();
+        int status = SNDseqstatus(mHandle);
+        SNDSYS_leavecritical();
+        return status == 2 || status < 0;
+    }
+    case MONITOR_STREAM: {
+        SNDREQUESTSTATUS status;
+        SNDSYS_entercritical();
+        if (SNDSTRM_requeststatus(mHandle, &status) >= 0) {
+            SNDSYS_leavecritical();
+            return status.state == 3;
+        }
+        SNDSYS_leavecritical();
+        return true;
+    }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", Reset__20cBankMonitorInstance);
 #ifdef SKIP_ASM
