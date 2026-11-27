@@ -1,4 +1,5 @@
 #include "common.h"
+#include "render/graphicsman.h"
 #include "eamath.h"
 #include "be/beintstat.h"
 #include "be/beintplayer.h"
@@ -565,6 +566,16 @@ INCLUDE_ASM("ai/rider", func_0011BD60);
 INCLUDE_ASM("ai/rider", func_0011BE88);
 
 INCLUDE_ASM("ai/rider", isSafeToDelete__6cRider);
+#ifdef SKIP_ASM
+// True once the frames that may still draw the rider are over.
+bool cRider::isSafeToDelete()
+{
+    if (SafeRenderTick != -1) {
+        return SafeRenderTick < cGraphicsMan::TheGraphicsMan->getCurrentFrameCount();
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", parsePartsFromBuf__6cRiderPv);
 
