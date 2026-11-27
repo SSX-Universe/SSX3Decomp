@@ -2,6 +2,7 @@
 #define OBJECT_SPLINE3D_H
 
 #include "common.h"
+#include "wscript/wscriptman.h"
 
 struct tSplineRecord;
 class cBxReplayFrame;
@@ -43,8 +44,11 @@ public:
     int getNumSegments() { return Seg->getNumSegments(); }
     float calcLength();
     void writeToReplayFrame(cBxReplayFrame* data);
+    void readFromReplayFrame(cBxReplayFrame* data);
 
-    /* 0x00 */ char Unknown00[0x8]; // the saved state (cSplineState in the PSP build)
+    // The saved state (cSplineState in the PSP build).
+    /* 0x00 */ tResourceID SplineId;
+    /* 0x04 */ int SegNum;
     /* 0x08 */ cSplineSegment* Seg;
     /* 0x0C */ float Length;
 };

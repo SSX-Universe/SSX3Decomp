@@ -63,6 +63,7 @@ public:
 // also derives it from cSplineModifierState.
 class cSplineModifier : public cTransformModifier {
 public:
+    cSplineModifier(cBxReplayFrame* data);
     virtual ~cSplineModifier();
     void signal(int signal, float value);
     void setSpeed(float speed);
@@ -70,7 +71,12 @@ public:
 
     /* 0x04 */ char Unknown04[0xC];
     /* 0x10 */ cSplineModifierState State;
-    /* 0x60 */ char Unknown60[0x78]; // Transform, Pos, Dir, DDir, X2, Y2
+    /* 0x60 */ t4Matrix Transform;
+    /* 0xA0 */ t4Vector Pos;
+    /* 0xB0 */ t4Vector Dir;
+    /* 0xC0 */ t4Vector DDir;
+    /* 0xD0 */ float X2;
+    /* 0xD4 */ float Y2;
     /* 0xD8 */ cSpline Spline;
 };
 
