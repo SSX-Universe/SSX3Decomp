@@ -44,6 +44,16 @@ class cReplayFramePtr;
 // Copies a 0x1FE-byte block of each of a profile's ten characters out of the profile library (0x14FC40).
 void func_0014FC40(int profile); // copies each character's 0x1FE-byte block; see docs/unnamed_symbols.md
 
+enum eBE_State {
+    kBESTATE_PRERACE = 0,
+    kBESTATE_RACE = 1,
+    kBESTATE_POSTRACE = 2,
+    kBESTATE_NUM = 3,
+    kBESTATE_NULL = 4,
+};
+
+class cBE;
+
 // One state of the back end's game flow. Virtual order from the retail vtables (e.g. _vt$16cBEPostRaceState).
 class cBEState {
 public:
@@ -53,6 +63,9 @@ public:
     virtual void func_0015C8B0();
     virtual void onExit();
     virtual void onEnter();
+
+    static void setBE(cBE* be) { pBE = be; }
+    static cBE* pBE;
 };
 
 // The back end (career, unlocks, stats). Only the methods decompiled so far are declared.
@@ -73,6 +86,8 @@ public:
 
     static cBEState* aBEState[3];
     static int currentState;
+
+    /* 0x0 */ char Unknown000[0x4];
 };
 
 #endif /* BE_BE_H */

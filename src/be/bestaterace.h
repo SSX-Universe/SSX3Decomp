@@ -8,6 +8,7 @@
 class cBERaceState : public cBEState {
 public:
     cBERaceState();
+    static cBEState* getState(eBE_State state);
     virtual cBEInterface* getInterface(eBE_Interface kind);
 };
 
