@@ -129,6 +129,9 @@ public:
     static cWScriptMan* TheWScriptMan;
 
     bool hasOnFocusScript(tInstanceRecord* instance) const;
+    void initMissions();
+    void runGlobalScripts();
+    void setupMissions();
     void doOnFocusScript(tInstanceRecord* instance);
     void eventLand();
     bool hasOnLoseFocusScript(tInstanceRecord* instance) const;

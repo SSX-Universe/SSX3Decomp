@@ -12,6 +12,8 @@
 #include "camera/camera.h"
 #include "util/menu.h"
 #include "replay/replay.h"
+#include "replay/playbackman.h"
+#include "visualfx/avalanche.h"
 
 INCLUDE_ASM("main/game", __12cGameViewManUi);
 
@@ -73,6 +75,23 @@ INCLUDE_ASM("main/game", purge__5cGame);
 INCLUDE_ASM("main/game", gainFocus__5cGame);
 
 INCLUDE_ASM("main/game", resetWorld__5cGame);
+#ifdef SKIP_ASM
+// Puts the world back to its starting state for a new run.
+void cGame::resetWorld()
+{
+    getPlaybackMan()->restart();
+    WScriptMan->initMissions();
+    cBucketMan& buckets = TheBucketMan;
+    buckets.mergeBucket(1);
+    buckets.purgeBucket(1);
+    buckets.purgeBucket(8);
+    getAI()->getFocusMan()->reset();
+    cAvalanche::reset();
+    getWorld()->resetMap();
+    cWScriptMan::TheWScriptMan->runGlobalScripts();
+    WScriptMan->setupMissions();
+}
+#endif
 
 INCLUDE_ASM("main/game", partialRestart__5cGame);
 
