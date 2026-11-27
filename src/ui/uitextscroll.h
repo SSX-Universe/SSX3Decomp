@@ -18,6 +18,9 @@ public:
     /* 0x74 */ char Unknown74[0x48];
     /* 0xBC */ unsigned short** mpLineOffset; // 0xD4 in the PSP build
     /* 0xC0 */ unsigned int mStringID; // 0xD8 in the PSP build
+    /* 0xC4 */ unsigned short mSelectedIndex;
+    /* 0xC6 */ unsigned short mLinesOffset;
+    /* 0xC8 */ unsigned short mLineSize;
 };
 
 #endif /* UI_UITEXTSCROLL_H */
