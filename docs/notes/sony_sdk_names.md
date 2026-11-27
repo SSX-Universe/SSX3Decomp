@@ -12,6 +12,11 @@ names must be unique here.
 
 The SDK files themselves are not part of this repository and must never be added to it. Only the names are.
 
+**Second pass (SDK 3.0.3):** the July 2005 SDK's libraries, read straight out of its installer data without
+running it, named 33 more by the same whole-object rule: libmpeg's allocator and DMA handlers, libipu's DMA
+calls, libscf (system configuration, dates) and libc's `ctime`. Its SSL/crypto objects matched only tiny
+game functions by chance and were ignored: an object of a few short functions isn't evidence on its own.
+
 Not matched yet: libmpeg and libsdr objects whose version differs from 2.5.x (Burnout 3's debug symbols
 suggest about 80 more libmpeg functions), and libraries outside that SDK (network config, keyboard).
 A newer SDK release might match them.
