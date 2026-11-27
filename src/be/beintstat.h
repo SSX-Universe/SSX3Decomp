@@ -24,6 +24,7 @@ public:
     // The Attrib getters return a level (the rider's own when level is 0) as a fraction of the character's best.
     float getBrakingAttrib(int rider, int level) const;
     float getEdgingAttrib(int rider, int level) const;
+    float getCollisionAttrib(int rider, int level) const; // from the toughness level
     virtual void submit();
     virtual void discard();
 
