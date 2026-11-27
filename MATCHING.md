@@ -13,10 +13,10 @@ Snapshot as of 2026-11-27.
 |---|---|---|
 | Matching | 2,512 | 16.63% |
 | Partial | 48 | 0.32% |
-| Not started | 12,545 | 83.05% |
-| **Total** | **15,105** | |
+| Not started | 12,547 | 83.05% |
+| **Total** | **15,107** | |
 
-Code matched: 187,600 of 3,321,880 bytes (5.65%).
+Code matched: 187,600 of 3,321,832 bytes (5.65%).
 
 ## Per-file summary
 
@@ -1917,7 +1917,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `311C18`
 
-0 matching, 0 partial, 653 not started (653 total)
+0 matching, 0 partial, 655 not started (655 total)
 
 ### `32598`
 

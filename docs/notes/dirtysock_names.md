@@ -13,11 +13,13 @@ in roughly Burnout 3's library order.
 
 Named: lobbycheat, protoping, lobbytagfield (`dirtysock/tags`), the displist object (`DispList*`),
 lobbyhasher, lobbyutf8, cryptmd5, cryptssc2, protoname, netconn (part), dirtylibps2 (part), rpc (part),
-protoaries, dirtynet (part).
+protoaries.
 
 **Left unnamed** (the sizes don't settle it; SSX 3's DirtySock is an older version):
 - rpc: `_RpcCall`, `RpcDone`, `RpcCall` (0x3F4528-0x3F4D68 doesn't line up).
-- dirtynet: `SocketNtohl`, `SocketInAddrGetText` (an extra SSX 3 function between 0x3FE2B8 and 0x3FE410).
+- dirtynet: not placed. Its size-only match at 0x3FE268 was wrong: those four functions are Sony's libdma
+  (`sceDmaGetEnv` and others), proven by an exact code match (see docs/notes/sony_sdk_names.md). Size-only
+  matches of only a few functions are not enough.
 - lobbytagfield: `_ParseNumber`, `_EncodeBinary7`, `_DecodeBinary7` (0x3EAE68, 0x3EB190 don't match).
 - displist: SSX 3 has one function (0x3EE480, 0xD0) where Burnout 3 has `DispListDelByIndex` and
   `DispListDel`.
