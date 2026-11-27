@@ -458,7 +458,7 @@ INCLUDE_ASM("object/movenode", func_00356E60);
 
 INCLUDE_ASM("object/movenode", func_00356E98);
 
-INCLUDE_ASM("object/movenode", func_00356EB8);
+INCLUDE_ASM("object/movenode", __17cPositionModifierRC8t4Vector);
 
 INCLUDE_ASM("object/movenode", func_00356F10);
 
@@ -502,7 +502,7 @@ INCLUDE_RODATA("object/movenode", D_0048F338);
 
 INCLUDE_RODATA("object/movenode", D_0048F420);
 
-INCLUDE_RODATA("object/movenode", D_0048F508);
+INCLUDE_RODATA("object/movenode", _vt$15cParentModifier);
 
 INCLUDE_RODATA("object/movenode", D_0048F5F0);
 
