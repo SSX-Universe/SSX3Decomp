@@ -38,9 +38,17 @@ class cAppMan {
 public:
     cAppMan();
     virtual ~cAppMan();
+    virtual void loadexecpurge();
+    // The game's side of the application (PSP names; cSSXApp's vtable gives the order).
+    virtual void init(int argc, char** argv) = 0;
+    virtual void purge() = 0;
+    virtual int flush() const = 0;
+    virtual bool preUpdate() = 0;
+    virtual void timerCallback() = 0;
+    // Runs the timer callbacks that are due, then wakes the main thread.
+    void timerFunction();
     void setNextModule(cAppModule* module);
     void checkHalt();
-    void loadexecpurge();
     static cAppMan* getAppMan();
     int getTick() { return Tick; }
 

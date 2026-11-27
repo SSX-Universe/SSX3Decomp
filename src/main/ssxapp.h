@@ -20,6 +20,12 @@ class cBE;
 class cSSXApp : public cAppMan {
 public:
     virtual ~cSSXApp();
+    virtual void loadexecpurge();
+    virtual void init(int argc, char** argv);
+    virtual void purge();
+    virtual int flush() const;
+    virtual bool preUpdate();
+    virtual void timerCallback();
     void startGameLoad();
     void initload();
     void startFELoad();
@@ -30,7 +36,6 @@ public:
     cMCOverlayManager* getMCManager();
     cFELocale* getFELocale() { return FELocale; }
     cFEAsyncManager* GetFEAsyncManager() { return FEAsyncManager; }
-    int flush() const;
 
     /* 0x60 */ bool UseRealFE; // PSP 0x62
     /* 0x64 */ char Unknown64[0x14];
