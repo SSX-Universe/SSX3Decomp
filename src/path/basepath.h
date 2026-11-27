@@ -56,7 +56,8 @@ public:
     void populateEvent(char* data, tPathEventNode* node);
 
     // cAIPath's vtable (0x00481478) has four slots; their functions aren't named yet.
-    virtual void unknownSlot1();
+    // Collects the events between two distances along the path; returns how many.
+    virtual int getEventsInRange(float start, float end, tPathEventNode* events, int maxEvents);
     virtual void unknownSlot2();
     virtual void unknownSlot3();
     virtual void unknownSlot4();
