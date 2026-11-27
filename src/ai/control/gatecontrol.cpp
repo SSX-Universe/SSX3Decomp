@@ -6,6 +6,11 @@
 #include "ai/ai.h"
 #include "ai/rideranim.h"
 
+// Gate anticipation tuning (doGateRock and doGateLaunch; the PSP has them as file constants too).
+static const float kMaxAnticipate = 0.62f;
+static const float kMinAnticipateDiff = 0.2f;
+static const float kAnticipateRateScale = 4.5f;
+
 INCLUDE_ASM("ai/control/gatecontrol", gainFocus__12cGateControl13eControlState);
 
 INCLUDE_ASM("ai/control/gatecontrol", update__12cGateControlRC8tGateCmd);
@@ -93,8 +98,6 @@ INCLUDE_ASM("ai/control/gatecontrol", doGateRock__12cGateControlRC8tGateCmd);
 #ifdef SKIP_ASM
 void cGateControl::doGateRock(const tGateCmd& cmd)
 {
-    const float kMaxAnticipate = 0.62f;
-    const float kMinAnticipateRate = 0.2f;
     float prevAnticipate = GateAnticipate;
     float target;
     if (cmd.getAnticipate() > 0.0f) {
@@ -114,7 +117,7 @@ void cGateControl::doGateRock(const tGateCmd& cmd)
         rider->KneeOffset.Rate = 0.0f;
     }
     float diff = EA::Math::fAbs(target - GateAnticipate);
-    float rate = 4.5f * (kMinAnticipateRate <= diff ? diff : kMinAnticipateRate);
+    float rate = kAnticipateRateScale * (kMinAnticipateDiff <= diff ? diff : kMinAnticipateDiff);
     GateAnticipate = rateslide(GateAnticipate, target, rate * (1.0f / 60.0f));
     HeldAtExtremeSec += 1.0f / 60.0f;
     if (prevAnticipate != GateAnticipate) {
@@ -141,4 +144,32 @@ void cGateControl::doGateRock(const tGateCmd& cmd)
 #endif
 
 INCLUDE_ASM("ai/control/gatecontrol", doGateLaunch__12cGateControlRC8tGateCmd);
+#ifdef SKIP_ASM
+void cGateControl::doGateLaunch(const tGateCmd& cmd)
+{
+    {
+        cRider* rider = this;
+        float knee = rider->getStartGateKneeOffset();
+        rider = this;
+        // KneeOffset.Set(knee) in the PSP build (see doGateRock)
+        rider->KneeOffset.Terminus = knee;
+        rider->KneeOffset.Value = knee;
+        rider->KneeOffset.Rate = 0.0f;
+    }
+    GateAnticipate = rateslide(GateAnticipate, 1.0f, kAnticipateRateScale * kMinAnticipateDiff * (1.0f / 60.0f));
+    setupCrouchBrake(1.0f, 0.0f);
+    if (getMotionState() == MS_Static && GateAnticipate >= kMaxAnticipate) {
+        Velocity = getFront() * CurThrustMax;
+        setMotionState(MS_Ground);
+    }
+    if (GateAnticipate == 1.0f) {
+        RiderAnim->play((tAIAnimID)6, false, -1.0f);
+        if (getMotionState() == MS_Air) {
+            setControlState(CS_NaturalAir);
+        } else {
+            setControlState(CS_Cruise);
+        }
+    }
+}
+#endif
 

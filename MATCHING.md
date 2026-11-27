@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,015 | 19.96% |
+| Matching | 3,016 | 19.96% |
 | Partial | 66 | 0.44% |
-| Not started | 12,026 | 79.61% |
+| Not started | 12,025 | 79.60% |
 | **Total** | **15,107** | |
 
-Code matched: 278,080 of 3,322,348 bytes (8.37%).
+Code matched: 278,416 of 3,322,348 bytes (8.38%).
 
 ## Per-file summary
 
@@ -129,6 +129,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `ui/uianimation` | 8 | 0 | 4 | 12 |
 | `ui/uiengine` | 8 | 0 | 9 | 17 |
+| `ai/control/gatecontrol` | 7 | 0 | 1 | 8 |
 | `ai/control/spincontrol` | 5 | 2 | 10 | 17 |
 | `animation/animmodel` | 7 | 0 | 16 | 23 |
 | `be/belibrary` | 7 | 0 | 7 | 14 |
@@ -139,7 +140,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `ui/uimenu` | 7 | 0 | 7 | 14 |
 | `visualfx/crowdrender2d` | 3 | 4 | 1 | 8 |
-| `ai/control/gatecontrol` | 6 | 0 | 2 | 8 |
 | `ai/focusbox` | 6 | 0 | 1 | 7 |
 | `be/beintecon` | 4 | 2 | 10 | 16 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
@@ -5266,7 +5266,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/gatecontrol`
 
-6 matching, 0 partial, 2 not started (8 total)
+7 matching, 0 partial, 1 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5275,6 +5275,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGateControl::isForceLaunch` | Matching | 99.94% | 72 |
 | `cGateControl::isLaunchAllowed` | Matching | 99.90% | 80 |
 | `cGateControl::doGateRock(tGateCmd const &)` | Matching | 99.07% | 472 |
+| `cGateControl::doGateLaunch(tGateCmd const &)` | Matching | 98.76% | 336 |
 | `cGateControl::update(tGateCmd const &)` | Matching | 97.92% | 192 |
 
 ### `ai/control/handplantcontrol`
