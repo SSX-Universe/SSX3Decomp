@@ -93,6 +93,16 @@ void cBXString::allocCopy(cBXString& dest, int copyLength, int copyIndex, int ex
 #endif
 
 INCLUDE_ASM("bx/bxstring", _$_9cBXString);
+#ifdef SKIP_ASM
+cBXString::~cBXString()
+{
+    if (Str != "") {
+        if (--getData()->NumRefs <= 0) {
+            delete[] reinterpret_cast<char*>(getData());
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", cBXString_cBXString2);
 
