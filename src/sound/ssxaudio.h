@@ -58,6 +58,7 @@ public:
     // Unnamed; see docs/unnamed_symbols.md.
     bool func_002A34D0(cRider* rider, bool flag, int viewPort);
     void func_0028F768(); // starts the load screen's looping sound
+    void func_00294F78(int unknown); // see docs/unnamed_symbols.md
     // A level from 0 to 100 as a fraction. A negative value gives the current (or target) level of the control.
     float MixIntToFloat(int control, int value);
     // Sets the target level of a control; with step set, the level moves there over time seconds.

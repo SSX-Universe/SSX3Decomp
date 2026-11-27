@@ -48,6 +48,9 @@ public:
     void setPushCheck(bool pushCheck) { mPushCheck = pushCheck; }
     void setPendingDelete(bool pendingDelete) { mPendingDelete = pendingDelete; }
 
+    // Show or hide the named screen object, if there is one.
+    void showObjSafe(char* name);
+    void hideObjSafe(char* name);
     virtual ~cUIState();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
