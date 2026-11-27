@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,765 | 18.30% |
+| Matching | 2,766 | 18.31% |
 | Partial | 51 | 0.34% |
-| Not started | 12,291 | 81.36% |
+| Not started | 12,290 | 81.35% |
 | **Total** | **15,107** | |
 
-Code matched: 230,664 of 3,321,832 bytes (6.94%).
+Code matched: 230,816 of 3,321,832 bytes (6.95%).
 
 ## Per-file summary
 
@@ -51,12 +51,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/modifierblock` | 23 | 0 | 5 | 28 |
 | `ui/uiscreen` | 22 | 0 | 16 | 38 |
 | `sound/bankmanager` | 21 | 0 | 8 | 29 |
+| `sound/icepick/worldtriggermanager` | 21 | 0 | 17 | 38 |
 | `world/worldview` | 19 | 2 | 7 | 28 |
 | `wscript/wscriptprocess` | 21 | 0 | 4 | 25 |
 | `be/beintnewrace` | 20 | 0 | 10 | 30 |
 | `object/instancenode` | 20 | 0 | 17 | 37 |
 | `object/particlenode` | 20 | 0 | 5 | 25 |
-| `sound/icepick/worldtriggermanager` | 20 | 0 | 18 | 38 |
 | `main/game` | 19 | 0 | 18 | 37 |
 | `main/sectionman` | 19 | 0 | 12 | 31 |
 | `render/particle` | 19 | 0 | 27 | 46 |
@@ -8620,7 +8620,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/icepick/worldtriggermanager`
 
-20 matching, 0 partial, 18 not started (38 total)
+21 matching, 0 partial, 17 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8630,6 +8630,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldTriggerManager::AdvancedTriggerToPatch(int, int &, int &, bool &, int)` | Matching | 100.00% | 96 |
 | `cWorldTriggerManager::AdvancedTriggerToString(int, char *)` | Matching | 100.00% | 8 |
 | `cWorldTriggerManager::PlayingTriggerInstance(int, int, cWorldTriggerInstance *)` | Matching | 100.00% | 88 |
+| `cWorldTriggerManager::HasAfterCollisionTrigger(int)` | Matching | 100.00% | 152 |
 | `cWorldTriggerManager::AfterCollisionTrigger(int)` | Matching | 100.00% | 48 |
 | `cWorldTriggerManager::ObjectHit(int)` | Matching | 100.00% | 96 |
 | `cWorldTriggerManager::ResetStates` | Matching | 100.00% | 24 |

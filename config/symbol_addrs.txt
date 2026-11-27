@@ -2759,6 +2759,7 @@ ResetStates__20cWorldTriggerManager = 0x002B6900; //type:func
 SyncToAnimationTrigger__20cWorldTriggerManageri = 0x002B6988; //type:func
 ObjectRefFirstFrame__20cWorldTriggerManageriP21cWorldTriggerInstance = 0x002B69B8; //type:func
 __11cWorldSoundb = 0x002B6AA0; //type:func
+GetAudioVolumeTriggers__11cWorldSoundP15tInstanceRecordRiN32 = 0x002B8190; //type:func
 bxLogPrint = 0x002B9100; //type:func
 OPTS_Current__12cSndPlayOpts = 0x002B9150; //type:func
 OPTS_GetPos__12cSndPlayOpts = 0x002B9168; //type:func

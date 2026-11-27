@@ -23,9 +23,12 @@ public:
 
 // The world's audio emitters. On the PS2 the overlap lists start at offset 0 (the PSP build puts 0xF0 bytes of
 // file names first). Only the members used by decompiled code are declared.
+struct tInstanceRecord;
+
 class cWorldSound {
 public:
     cWorldSound(bool dynamicMode);
+    void GetAudioVolumeTriggers(tInstanceRecord* instance, int& a, int& b, int& c, int& d);
 
     /* 0x000 */ cAudioOverlapList m_OverlapLists[2];
 };
