@@ -1,4 +1,5 @@
 #include "common.h"
+#include "eamath.h"
 #include "camera/cameraalgorithms.h"
 #include "camera/cameratarget.h"
 #include "ai/rider.h"
@@ -74,6 +75,24 @@ INCLUDE_ASM("camera/race/racealgorithms", updateLateralShift__21cLookAtChaseAlgo
 INCLUDE_ASM("camera/race/racealgorithms", updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff);
 
 INCLUDE_ASM("camera/race/racealgorithms", updateFOVWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupffff);
+#ifdef SKIP_ASM
+// Widens the view with speed and boost, smoothed: not at all in the air, and heavily in states other than
+// riding on the ground.
+void cLookAtChaseAlgorithm::updateFOVWithSpeed(const cChaseSetup& setup, float speedScalar, float defaultViewScalar,
+                                               float boostScalar, float smoothness)
+{
+    float viewScalar = speedScalar * (setup.TargetSpeed * 1.0e-7f) * setup.TargetSpeed + 1.0f
+        + (boostScalar - 1.0f) * setup.Boost;
+    if (setup.MotionState == MS_Air) {
+        smoothness = 1.0f;
+    } else if (setup.MotionState != MS_Ground) {
+        smoothness = 0.999f;
+    }
+    LastViewScalar = smoothness * LastViewScalar + (1.0f - smoothness) * viewScalar;
+    View = defaultViewScalar * (EA::Math::kPi / 4.0f) * LastViewScalar;
+    verify();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateHandplant__21cLookAtChaseAlgorithmRC11cChaseSetupffffffff);
 
