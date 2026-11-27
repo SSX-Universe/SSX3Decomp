@@ -196,4 +196,9 @@ INCLUDE_ASM("visualfx/transitionman", __nw__14cTransitionObjUi);
 INCLUDE_ASM("visualfx/transitionman", func_002E4D30);
 
 INCLUDE_ASM("visualfx/transitionman", __14cTransitionObj);
+#ifdef SKIP_ASM
+cTransitionObj::cTransitionObj()
+{
+}
+#endif
 
