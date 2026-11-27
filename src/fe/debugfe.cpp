@@ -72,6 +72,20 @@ int cTrackFileMan::getNextLocation(int location, eBEGameMode mode)
 #endif
 
 INCLUDE_ASM("fe/debugfe", getPrevLocation__13cTrackFileMani11eBEGameMode);
+#ifdef SKIP_ASM
+// The previous location (wrapping around) legal for the game mode, or -1.
+int cTrackFileMan::getPrevLocation(int location, eBEGameMode mode)
+{
+    int prev = (location + NumLocations - 1) % NumLocations;
+    for (int i = 0; i < NumLocations; i++) {
+        if (legalTrackMode(prev, mode)) {
+            return prev;
+        }
+        prev = (prev + NumLocations - 1) % NumLocations;
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", scanTrackIndex__13cTrackFileManPCc);
 
