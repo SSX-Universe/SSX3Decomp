@@ -59,6 +59,8 @@ public:
     int GetSFXVolume();
     float* GetCurrAppliedVolumePtr(eVolumeControl control, int channel);
     bool NeedWPAmbience();
+    void DuckVolume(unsigned int duck, float level, float time);
+    void DuckByRMS(float level);
     int GetNumViews();
     const t4Vector& GetCameraPos(int view);
 
@@ -77,6 +79,8 @@ public:
     /* 0x6440 */ float mMixFinalValue[11];
     /* 0x646C */ char Unknown646C[0x8];
     /* 0x6474 */ eUpdateState mUpdateState;
+    /* 0x6478 */ char Unknown6478[0x7E4];
+    /* 0x6C5C */ float mLastRMSDuckLevel;
     void func_00290F58(class cRider* rider, float power); // see docs/unnamed_symbols.md
     void func_0029B430(class cRider* rider, int numUbers, int totalUbers); // see docs/unnamed_symbols.md
     void func_0029A7D8(class cRider* rider, int points); // see docs/unnamed_symbols.md
