@@ -179,6 +179,21 @@ void cFEStateRequestLine::updatePlayList()
 #endif
 
 INCLUDE_ASM("fe/festatebigradio", updatePlayListSongTitles__19cFEStateRequestLine);
+#ifdef SKIP_ASM
+// Fills the eight visible rows; rows past the end of the song list are hidden.
+void cFEStateRequestLine::updatePlayListSongTitles()
+{
+    for (int i = 0; i < 8; i++) {
+        if (mFirstVisibleSong + i < mNumSongs) {
+            int song = mSongOrder[mFirstVisibleSong + i];
+            mpSongTitles[i]->setVisible(true);
+            mpSongTitles[i]->setAsciiString(getSongTitle(song));
+        } else {
+            mpSongTitles[i]->setVisible(false);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", updatePlayListCheckMarks__19cFEStateRequestLine);
 
