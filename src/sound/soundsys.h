@@ -10,7 +10,7 @@ public:
     virtual void Init();
     virtual int SetMode();
     virtual void Shutdown();
-    virtual int AllocSoundMem();
+    virtual int AllocSoundMem(int size);
     virtual void DeallocSoundMem(int soundMemHandle);
     virtual void SetSoundMemLoadLimits(int soundMemHandle);
     virtual void RestoreSoundMemLoadLimits();

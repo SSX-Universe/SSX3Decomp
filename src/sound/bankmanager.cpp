@@ -56,6 +56,28 @@ void cBankInstance::Unload()
 #endif
 
 INCLUDE_ASM("sound/bankmanager", AllocMem__13cBankInstanceiii);
+#ifdef SKIP_ASM
+// Allocates the bank's sound memory and main memory. If the sound manager returns -3, the sound part is
+// added to the main memory block instead.
+void cBankInstance::AllocMem(int mainMemSize, int soundMemSize, int memflags)
+{
+    if (mainMemSize == 0 && soundMemSize == 0) {
+        return;
+    }
+    mAllocLocation = 1;
+    if (soundMemSize != 0) {
+        int handle = gpBankManager->GetSoundManager()->AllocSoundMem(soundMemSize);
+        if (handle >= 0) {
+            mSoundMemHandle = handle;
+            mAllocLocation = 2;
+        } else if (handle == -3) {
+            mainMemSize += soundMemSize;
+        }
+    }
+    mMainMemDataSize = mainMemSize;
+    mpMainMemData = (char*)MEM_alloc("StaticSoundMem", mainMemSize, memflags);
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", DeallocMem__13cBankInstance);
 #ifdef SKIP_ASM
