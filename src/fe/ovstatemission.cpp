@@ -4,6 +4,9 @@
 #include "ui/uithing.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
+#include "ui/uitext.h"
+#include "be/be.h"
+#include "be/beintmission.h"
 
 INCLUDE_ASM("fe/ovstatemission", onCreateScreen__27cOVState_BIGCHALLENGE_START);
 #ifdef SKIP_ASM
@@ -18,6 +21,24 @@ void cOVState_BIGCHALLENGE_START::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/ovstatemission", onGainTransition__27cOVState_BIGCHALLENGE_STARTb);
+#ifdef SKIP_ASM
+bool cOVState_BIGCHALLENGE_START::onGainTransition(bool bFirstTime)
+{
+    if (bFirstTime) {
+        cBEMissionInterface* missionInterface =
+            static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("chalname")));
+        if (text) {
+            text->setUnicodeString(missionInterface->getMissionName(mMissionId));
+        }
+        text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("ObjText")));
+        if (text) {
+            text->setUnicodeStringWrap(missionInterface->getMissionLongDesc(mMissionId));
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemission", onWidgetCreate__27cOVState_BIGCHALLENGE_STARTP8cUIThing);
 #ifdef SKIP_ASM

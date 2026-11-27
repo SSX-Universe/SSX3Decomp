@@ -13,6 +13,9 @@ public:
     void onCreateScreen();
     void onWidgetCreate(cUIThing* thing);
     int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
+    virtual bool onGainTransition(bool bFirstTime);
+
+    /* 0x9C */ unsigned int mMissionId; // PSP 0x90
 };
 
 #endif /* FE_OVSTATEMISSION_H */
