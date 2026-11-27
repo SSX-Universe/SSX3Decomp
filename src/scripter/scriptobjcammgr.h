@@ -16,6 +16,7 @@ public:
     cScriptObjCameraManager();
     virtual ~cScriptObjCameraManager();
     virtual void OnStartObjectUse(int playerId);
+    virtual void OnEndObjectUse(int playerId);
     virtual int GetNumScriptEntities();
     virtual cScriptEntity* GetScriptEntity(int index);
     bool AddCameraObject(cScriptObjCamera* pCameraObject);
