@@ -1,4 +1,6 @@
 #include "common.h"
+#include "sound/ssxaudio.h"
+#include "sound/audiointerface.h"
 #include "wscript/wscriptmission.h"
 #include "wscript/wscriptman.h"
 #include "main/ssxapp.h"
@@ -36,6 +38,16 @@ void cWScriptMission::processStart()
 #endif
 
 INCLUDE_ASM("wscript/wscriptmission", processComplete__15cWScriptMission);
+#ifdef SKIP_ASM
+void cWScriptMission::processComplete()
+{
+    if (Manager->isProcessActive(this)) {
+        processEnd();
+        func_00307308();
+        cAudioInterface::bxAudio()->func_0029D8E0();
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptmission", missionRestart__15cWScriptMission);
 #ifdef SKIP_ASM
