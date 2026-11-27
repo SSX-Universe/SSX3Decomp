@@ -12,11 +12,18 @@ struct tMdfModelHeader {
     /* 0x18 */ char Unknown18[0x48];
 };
 
-struct tMdfArchive;
+// The start of an MDF archive (PSP debug layout). Size 0xC.
+struct tMdfArchive {
+    /* 0x0 */ int mCookie;
+    /* 0x4 */ short mNumModels;
+    /* 0x6 */ short mHeaderOffset;
+    /* 0x8 */ int mBodyOffset;
+};
 
 // A loaded MDF model archive: model headers plus packed model data. Same layout as the PSP build.
 class cMdfArchive {
 public:
+    tMdfModelHeader* getModelPart(const char* name) const;
     tMdfModelHeader* getModelPartByIndex(int index) const;
 
     /* 0x0 */ void* Archive;

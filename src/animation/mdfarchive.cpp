@@ -3,6 +3,7 @@
 #include "bx/memman.h"
 #include "refpack.h"
 #include "realmem.h"
+#include <string.h>
 #include <stdio.h>
 
 INCLUDE_ASM("animation/mdfarchive", func_00314AC0);
@@ -12,6 +13,18 @@ INCLUDE_ASM("animation/mdfarchive", func_00314AE0);
 INCLUDE_ASM("animation/mdfarchive", func_00314B70);
 
 INCLUDE_ASM("animation/mdfarchive", getModelPart__C11cMdfArchivePCc);
+#ifdef SKIP_ASM
+// A new copy of the model with the given name (case ignored), or 0.
+tMdfModelHeader* cMdfArchive::getModelPart(const char* name) const
+{
+    for (int i = 0; i < ArchiveHeader->mNumModels; i++) {
+        if (strcasecmp(name, ModelHeaders[i].mName) == 0) {
+            return getModelPartByIndex(i);
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("animation/mdfarchive", func_00314C98);
 
