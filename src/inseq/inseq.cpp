@@ -120,6 +120,36 @@ int cInSeq::ReadyPlayer(const char* script)
 #endif
 
 INCLUDE_ASM("inseq/inseq", RecyclePlayer__6cInSeqi);
+#ifdef SKIP_ASM
+// Stops a script slot and moves it from the used list back to the free list.
+void cInSeq::RecyclePlayer(int playerID)
+{
+    Stop(playerID);
+    tScriptMainNode* node = &mpScriptHeap[playerID];
+    node->script.DeInit();
+
+    if (node->pPrev == 0) {
+        mpScriptUsed = node->pNext;
+        node->pNext = 0;
+        if (mpScriptUsed != 0) {
+            mpScriptUsed->pPrev = 0;
+        }
+    } else {
+        node->pPrev->pNext = node->pNext;
+        if (node->pNext != 0) {
+            node->pNext->pPrev = node->pPrev;
+        }
+        node->pNext = 0;
+        node->pPrev = 0;
+    }
+
+    node->pNext = mpScriptUnused;
+    if (mpScriptUnused != 0) {
+        mpScriptUnused->pPrev = node;
+    }
+    mpScriptUnused = node;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00272A50);
 
