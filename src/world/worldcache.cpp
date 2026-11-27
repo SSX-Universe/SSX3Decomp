@@ -58,6 +58,20 @@ void cSectionBlockAllocator::releaseBlocks()
 INCLUDE_ASM("world/worldcache", func_003A7878);
 
 INCLUDE_ASM("world/worldcache", __15cWorldMemoryMan);
+#ifdef SKIP_ASM
+cWorldMemoryMan::cWorldMemoryMan()
+{
+    m_BlockAllocator[kWBlockMem_16k].init(m_BlockMemType[kWBlockMem_16k].uiNumBlock,
+                                          m_BlockMemType[kWBlockMem_16k].uiBlockSize);
+    m_BlockAllocator[kWBlockMem_32k].init(m_BlockMemType[kWBlockMem_32k].uiNumBlock,
+                                          m_BlockMemType[kWBlockMem_32k].uiBlockSize);
+    m_BlockAllocator[kWBlockMem_128k].init(m_BlockMemType[kWBlockMem_128k].uiNumBlock,
+                                           m_BlockMemType[kWBlockMem_128k].uiBlockSize);
+    for (int i = 0; i < 64; i++) {
+        m_pSectionAllocator[i] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", _$_15cWorldMemoryMan);
 #ifdef SKIP_ASM

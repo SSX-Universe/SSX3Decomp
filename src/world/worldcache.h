@@ -31,6 +31,7 @@ struct tWorldMemBlock {
 class cWorldBlockAllocator {
 public:
     ~cWorldBlockAllocator();
+    void init(unsigned int numBlock, unsigned int blockSize);
     void releaseBlock(tWorldMemBlock* block);
 
     /* 0x00 */ unsigned int m_uiBlockSize;
@@ -46,6 +47,13 @@ enum eWorldBlockMemType {
     kWBlockMem_32k = 1,
     kWBlockMem_128k = 2,
     kWBlockMem_Num = 3,
+};
+
+// How many blocks of one size the world memory has (PSP layout).
+struct tWorldBlockMemType {
+    /* 0x0 */ eWorldBlockMemType type;
+    /* 0x4 */ unsigned int uiNumBlock;
+    /* 0x8 */ unsigned int uiBlockSize;
 };
 
 // The allocator for one loaded section's memory. Only the members used by decompiled code are declared.
@@ -65,12 +73,15 @@ public:
 // The world's memory blocks. Only the destructor is needed so far.
 class cWorldMemoryMan {
 public:
+    cWorldMemoryMan();
     ~cWorldMemoryMan();
     void activateSectionMem(unsigned int section, eWorldBlockMemType type);
     void deactivateSectionMem(unsigned int section);
 
     /* 0x00 */ cWorldBlockAllocator m_BlockAllocator[3];
     /* 0x3C */ cSectionBlockAllocator* m_pSectionAllocator[64];
+
+    static tWorldBlockMemType m_BlockMemType[kWBlockMem_Num];
 };
 
 // The kinds of streamed data (PSP names); only the ones used by decompiled code are declared.
