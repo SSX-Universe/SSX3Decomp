@@ -119,7 +119,7 @@ INCLUDE_ASM("render/particle", setupEmitter__14cStaticEmitterRC8t4MatrixPC13tPar
 
 INCLUDE_ASM("render/particle", func_00370708);
 
-INCLUDE_ASM("render/particle", func_00370758);
+INCLUDE_ASM("render/particle", _$_14cStaticEmitter);
 
 INCLUDE_ASM("render/particle", update__14cStaticEmitterf);
 #ifdef SKIP_ASM
