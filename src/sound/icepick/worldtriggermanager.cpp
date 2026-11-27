@@ -20,6 +20,13 @@ void WORLDTRIGGERMANAGER_Init()
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", WORLDTRIGGERMANAGER_DeInit__Fv);
+#ifdef SKIP_ASM
+void WORLDTRIGGERMANAGER_DeInit()
+{
+    delete gWorldTriggerManager;
+    gWorldTriggerManager = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", __21cWorldTriggerInstance);
 #ifdef SKIP_ASM
@@ -141,7 +148,7 @@ cWorldTriggerManager::cWorldTriggerManager()
 }
 #endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B5988);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", _$_20cWorldTriggerManager);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", LoadTriggerInfo__20cWorldTriggerManager);
 
