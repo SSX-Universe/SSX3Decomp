@@ -12,6 +12,7 @@ public:
     // Unnamed; see docs/unnamed_symbols.md.
     void func_00190A08();
     void func_00190CD8();
+    void fillQnAInfo();
     // Fills the biography text.
     void func_00191228();
 

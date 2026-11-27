@@ -9,6 +9,7 @@
 #include "ui/uilistbox.h"
 #include "be/beintplayer.h"
 #include <stdio.h>
+#include "ui/uitext.h"
 
 INCLUDE_ASM("fe/festateriderbio", onCreateScreen__16cFEStateRiderBio);
 #ifdef SKIP_ASM
@@ -44,7 +45,33 @@ INCLUDE_ASM("fe/festateriderbio", cFEStateRiderBio_fillDNAInfo);
 
 INCLUDE_ASM("fe/festateriderbio", cFEStateRiderBio_fillFavesInfo);
 
-INCLUDE_ASM("fe/festateriderbio", cFEStateRiderBio_fillQnAInfo);
+INCLUDE_ASM("fe/festateriderbio", fillQnAInfo__16cFEStateRiderBio);
+#ifdef SKIP_ASM
+// Fills the four lines of the question and answer page for the chosen rider.
+void cFEStateRiderBio::fillQnAInfo()
+{
+    const char* stringIDs[10][4] = {
+        {"kT_QNA1Moby", "kT_QNA2Moby", "kT_QNA3Moby", "kT_QNA4Moby"},
+        {"kT_QNA1Kaori", "kT_QNA2Kaori", "kT_QNA3Kaori", "kT_QNA4Kaori"},
+        {"kT_QNA1Allegra", "kT_QNA2Allegra", "kT_QNA3Allegra", "kT_QNA4Allegra"},
+        {"kT_QNA1Mac", "kT_QNA2Mac", "kT_QNA3Mac", "kT_QNA4Mac"},
+        {"kT_QNA1Zoe", "kT_QNA2Zoe", "kT_QNA3Zoe", "kT_QNA4Zoe"},
+        {"kT_QNA1Griff", "kT_QNA2Griff", "kT_QNA3Griff", "kT_QNA4Griff"},
+        {"kT_QNA1Elise", "kT_QNA2Elise", "kT_QNA3Elise", "kT_QNA4Elise"},
+        {"kT_QNA1Nate", "kT_QNA2Nate", "kT_QNA3Nate", "kT_QNA4Nate"},
+        {"kT_QNA1Psymon", "kT_QNA2Psymon", "kT_QNA3Psymon", "kT_QNA4Psymon"},
+        {"kT_QNA1Viggo", "kT_QNA2Viggo", "kT_QNA3Viggo", "kT_QNA4Viggo"},
+    };
+    for (int i = 0; i < 4; i++) {
+        char textName[16];
+        sprintf(textName, "QNA%d", i + 1);
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(textName)));
+        if (text) {
+            text->setUnicodeStringByID(GetHashValue32(stringIDs[mCharID][i]));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateriderbio", func_00191228__16cFEStateRiderBio);
 #ifdef SKIP_ASM
