@@ -136,6 +136,18 @@ INCLUDE_ASM("fe/festateprofile", initGeneral__19cFEStateProfileLoad);
 INCLUDE_ASM("fe/festateprofile", initCreateScreen__19cFEStateProfileLoad);
 
 INCLUDE_ASM("fe/festateprofile", initLoadScreen__19cFEStateProfileLoad);
+#ifdef SKIP_ASM
+void cFEStateProfileLoad::initLoadScreen()
+{
+    mpScreen->getObjectByHashName(GetHashValue32("Title_LoadProfile"))->setVisible(true);
+    mpScreen->getObjectByHashName(GetHashValue32("helptext_load"))->setVisible(true);
+    mpScreen->getObjectByHashName(GetHashValue32("btext3a"))->setVisible(true);
+    mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(false);
+    mDeleteButtonActive = false;
+    mMainButtonActive = true;
+    SSXApp->getMCManager()->PollForFullCard(false);
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", initSaveScreen__19cFEStateProfileLoad);
 #ifdef SKIP_ASM
