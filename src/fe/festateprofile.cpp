@@ -118,4 +118,15 @@ INCLUDE_ASM("fe/festateprofile", initCreateScreen__19cFEStateProfileLoad);
 INCLUDE_ASM("fe/festateprofile", initLoadScreen__19cFEStateProfileLoad);
 
 INCLUDE_ASM("fe/festateprofile", initSaveScreen__19cFEStateProfileLoad);
+#ifdef SKIP_ASM
+void cFEStateProfileLoad::initSaveScreen()
+{
+    mpScreen->getObjectByHashName(GetHashValue32("Title_SaveProfile"))->setVisible(true);
+    mpScreen->getObjectByHashName(GetHashValue32("helptext_save"))->setVisible(true);
+    mpScreen->getObjectByHashName(GetHashValue32("btext3"))->setVisible(true);
+    mpScreen->getObjectByHashName(GetHashValue32("btext5"))->setVisible(true);
+    mDeleteButtonActive = true;
+    mMainButtonActive = true;
+}
+#endif
 
