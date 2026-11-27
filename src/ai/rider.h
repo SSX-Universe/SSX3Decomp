@@ -251,6 +251,7 @@ public:
     cAnimModel* getAnimModel() { return AnimModel; }
     void setMotionState(eMotionState state);
     eMotionState getMotionState() const;
+    bool isChangeFakieGround();
     eControlState getControlState() const;
     const char* getControlStateName() const;
     void setControlState(eControlState state);
