@@ -43,7 +43,7 @@ public:
     virtual void exit();
     virtual void cancel();
     virtual void unknownSlot42(); // displayFileOK
-    virtual void unknownSlot43(); // setMenuHighlight
+    virtual void setMenuHighlight();
     virtual void unknownSlot44();
     virtual void startLoad();
     virtual void unknownSlot46(); // exitDelete
@@ -71,7 +71,8 @@ public:
     /* 0x1B4 */ char Unknown1B4[0x8];
     /* 0x1BC */ int mType; // PSP 0x124
     /* 0x1C0 */ int mState;
-    /* 0x1C4 */ char Unknown1C4[0xC];
+    /* 0x1C4 */ int mSlot; // PSP 0x12C: the highlighted menu item
+    /* 0x1C8 */ char Unknown1C8[0x8];
     /* 0x1D0 */ char* mpReadBuffer; // PSP 0x138
     /* 0x1D4 */ char* mpStartReadBuffer;
     /* 0x1D8 */ char Unknown1D8[0x4];

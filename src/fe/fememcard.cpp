@@ -251,6 +251,26 @@ INCLUDE_RODATA("fe/fememcard", D_00467950);
 INCLUDE_ASM("fe/fememcard", onUpdate__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", setMenuHighlight__10cFEMemCard);
+#ifdef SKIP_ASM
+// Highlights the "onmenu" menu's selected item, or its first usable one.
+void cFEMemCard::setMenuHighlight()
+{
+    cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("onmenu")));
+    if (menu) {
+        int index = menu->mScrollItemCurrent;
+        if (menu->getSelected() == 0 || menu->getSelected()->isStatic()) {
+            index = menu->findFirstHighlightable(0);
+        }
+        if (index != 0xFF) {
+            menu->setSelectedByIndex(index);
+            mSlot = index;
+        } else {
+            menu->setSelectedByIndex(0);
+            mSlot = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", SetLoadPressed__10cFEMemCardb);
 #ifdef SKIP_ASM
