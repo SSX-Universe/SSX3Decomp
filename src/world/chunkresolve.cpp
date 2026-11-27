@@ -64,6 +64,20 @@ bool cChunkResolve::resolveMaterial(tMaterialRecord* material)
 INCLUDE_ASM("world/chunkresolve", resolveMaterialBlocks__13cChunkResolveiP20tMaterialBlockRecord);
 
 INCLUDE_ASM("world/chunkresolve", resolveAnimation__13cChunkResolveP11tAnimRecordPv);
+#ifdef SKIP_ASM
+// The channel list and each of its channels are stored as offsets from the start of the chunk.
+bool cChunkResolve::resolveAnimation(tAnimRecord* anim, void* base)
+{
+    anim->m_iChannels += reinterpret_cast<int>(base);
+    tChannelID* channel = anim->m_pChannels;
+    for (int i = 0; i < anim->m_NumChannels; i++) {
+        channel->m_iChannel += reinterpret_cast<int>(base);
+        resolveChannel(channel->m_pChannel, base);
+        channel++;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", resolveChannel__13cChunkResolveP14tChannelRecordPv);
 #ifdef SKIP_ASM
