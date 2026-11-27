@@ -4,13 +4,9 @@
 #include "common.h"
 #include "be/be.h"
 #include "ai/focusbox.h"
+#include "ai/dangerman.h"
 
 // The AI manager. Only the members used by decompiled code are declared.
-class cDangerMan {
-public:
-    void Reset();
-};
-
 class cAIStateHandler;
 class cRider;
 class cMissionRider;
