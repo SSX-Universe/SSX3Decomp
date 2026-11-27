@@ -137,6 +137,7 @@ public:
     bool handleMovementDownToLast(bool wrap);
     bool handleMovementDownFromLast(bool wrap);
     bool handleMovementUpFromLast(bool wrap);
+    bool handleMovementUpFromQuickKeyRow(bool wrap);
     void checkAndFixConflict();
     void moveUpRows();
     void moveDownRows();

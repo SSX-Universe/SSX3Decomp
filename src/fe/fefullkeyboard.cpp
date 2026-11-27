@@ -91,6 +91,47 @@ INCLUDE_ASM("fe/fefullkeyboard", kbMoveUp__14cKeyboardPopupb);
 INCLUDE_ASM("fe/fefullkeyboard", kbMoveDown__14cKeyboardPopupb);
 
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementUpFromQuickKeyRow__14cKeyboardPopupb);
+#ifdef SKIP_ASM
+// Up from a quick key goes to one of the bottom row's wide keys.
+bool cKeyboardPopup::handleMovementUpFromQuickKeyRow(bool wrap)
+{
+    bool otherState;
+    if (miCurrentKey >= eKeyboard_Q2 && miCurrentKey <= eKeyboard_Q5) {
+        if (allowSelection(eKeyboard_SPACE, &otherState)) {
+            miCurrentKey = eKeyboard_SPACE;
+        } else {
+            if (otherState) {
+                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            }
+            skipRowToBottom(-1);
+        }
+        return true;
+    }
+    if (miCurrentKey >= eKeyboard_Q6 && miCurrentKey <= eKeyboard_Q7) {
+        if (allowSelection(eKeyboard_LARROW, &otherState)) {
+            miCurrentKey = eKeyboard_LARROW;
+        } else {
+            if (otherState) {
+                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            }
+            skipRowToBottom(-1);
+        }
+        return true;
+    }
+    if (miCurrentKey >= eKeyboard_Q8 && miCurrentKey <= eKeyboard_Q9) {
+        if (allowSelection(eKeyboard_DARROW, &otherState)) {
+            miCurrentKey = eKeyboard_DARROW;
+        } else {
+            if (otherState) {
+                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            }
+            skipRowToBottom(-1);
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementDownFromQuickKeyRow__14cKeyboardPopupb);
 #ifdef SKIP_ASM
