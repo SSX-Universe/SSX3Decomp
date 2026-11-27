@@ -118,6 +118,37 @@ void cMCOverlayManager::readSetSize(int size)
 #endif
 
 INCLUDE_ASM("main/memcard", writeSetFileType__17cMCOverlayManager11tMCFileTypei);
+#ifdef SKIP_ASM
+// Prepares a save of the given type: the card's data size and the pattern that matches its files.
+void cMCOverlayManager::writeSetFileType(tMCFileType type, int player)
+{
+    mFileType = type;
+    SetAction(kMCOVAction_DeviceSelect);
+    mSave = true;
+    mSaveProfileID = player;
+    if (mFileType == kMCFileType_Replay) {
+        mMaxFiles = 4;
+        mpMemCard->SetDataSize(0x80000);
+    } else if (mFileType == kMCFileType_Profile) {
+        mMaxFiles = 6;
+        cBESaveInterface* save = static_cast<cBESaveInterface*>(cBE::getBE()->getInterface(kInt_Save));
+        int size = save->getSaveProfileSize();
+        mpMemCard->SetDataSize(size);
+    } else {
+        mMaxFiles = 1;
+        cBESaveInterface* save = static_cast<cBESaveInterface*>(cBE::getBE()->getInterface(kInt_Save));
+        int size = save->getSaveGameSize();
+        mpMemCard->SetDataSize(size);
+    }
+    unsigned short prefix[256];
+    unsigned short fileName[256];
+    unsigned short format[256];
+    strcpy(format, "%s-%s*");
+    func_00241AA0(prefix, sizeof(prefix));
+    getFileName(mFileType, fileName, 256);
+    sprintf(mMatch, format, prefix, fileName);
+}
+#endif
 
 INCLUDE_ASM("main/memcard", writeClose__17cMCOverlayManager);
 #ifdef SKIP_ASM
