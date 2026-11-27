@@ -81,6 +81,33 @@ bool cVidEngine::ReadyVideo(const char* fileName)
 #endif
 
 INCLUDE_ASM("scripter/videngine", PlayVideo__10cVidEngine);
+#ifdef SKIP_ASM
+// Starts the movie: pauses the game and the sound effects and puts the screen in its regular format, saving
+// what ResetVideoEngine puts back.
+bool cVidEngine::PlayVideo()
+{
+    if (mpPlayer == 0) {
+        return false;
+    }
+    if (mIsPlaying != 0) {
+        return true;
+    }
+    mpPlayer->asyncPlay();
+    mIsPlaying = 1;
+    cPauseState::push(kPauseState_NIS);
+    cCutSceneTransitionMan* transition = SSXApp->getGame()->getCutSceneTransitionman();
+    mRestoreCutSceneMode = 0;
+    if (transition->mCurrentState != cCutSceneTransitionMan::kRegularMode
+        && transition->mCurrentState != cCutSceneTransitionMan::kTransitionToRegularMode) {
+        mRestoreCutSceneMode = 1;
+    }
+    transition->ForceToRegularMode();
+    mSavedDisplayMode = cGraphicsMan::TheGraphicsMan->UnknownVirtual42().mDisplayFormat;
+    cGraphicsMan::TheGraphicsMan->unknownSlot40(0);
+    cAudioInterface::bxAudio()->PauseSFX();
+    return true;
+}
+#endif
 
 INCLUDE_ASM("scripter/videngine", UpdateVideo__10cVidEngine);
 #ifdef SKIP_ASM
