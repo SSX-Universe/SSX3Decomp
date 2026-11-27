@@ -115,6 +115,23 @@ void cBucketMan::purge()
 #endif
 
 INCLUDE_ASM("object/objnode", add__10cBucketManP8cObjNodei);
+#ifdef SKIP_ASM
+// Links a node in at the front of the main list of a bucket, or of its waiting list while flag 1 is set.
+void cBucketMan::add(cObjNode* node, const int bucket)
+{
+    if (Buckets[bucket].Flags & 1) {
+        node->Next = Buckets[bucket].AddHead.Next;
+        Buckets[bucket].AddHead.Next->Prev = node;
+        node->Prev = &Buckets[bucket].AddHead;
+        Buckets[bucket].AddHead.Next = node;
+    } else {
+        node->Next = Buckets[bucket].Head.Next;
+        Buckets[bucket].Head.Next->Prev = node;
+        node->Prev = &Buckets[bucket].Head;
+        Buckets[bucket].Head.Next = node;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/objnode", mergeBucket__10cBucketMani);
 
