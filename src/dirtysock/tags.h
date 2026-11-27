@@ -34,6 +34,9 @@ char* _TagFieldNametag(char* message, char* buffer, char* key);
 // Writes the finished "key=value" text in data into the record.
 int _TagFieldInsert(char* record, int reclen, const char* data);
 
+// Copies the whole "name=value" line of a field from source into record. Returns 0 when source has none.
+int TagFieldSetCopy(char* record, int reclen, const char* name, const char* source);
+
 // Sets a field to the printable characters of a four-character token.
 int TagFieldSetToken(char* record, int reclen, char* name, int value);
 
