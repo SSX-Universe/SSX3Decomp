@@ -17,6 +17,7 @@ struct tFlagState {
 // One set of flags of the same kind. Size 0x188. Only the members used by decompiled code are declared.
 class cFlagSet {
 public:
+    cFlagSet();
     void render();
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
@@ -38,6 +39,7 @@ public:
 // Keeps all the flags of the world. Only the members used by decompiled code are declared.
 class cFlagManager : public cObjNode {
 public:
+    cFlagManager(int id);
     ~cFlagManager();
     virtual void render();
     virtual void writeToReplayFrame(cBxReplayFrame* frame);

@@ -18,7 +18,7 @@ INCLUDE_ASM("object/flagnode", func_0034AF18__Fv);
 
 INCLUDE_ASM("object/flagnode", func_0034AF20);
 
-INCLUDE_ASM("object/flagnode", __vec_new);
+INCLUDE_ASM("object/flagnode", __8cFlagSet);
 
 INCLUDE_ASM("object/flagnode", func_0034AFB8);
 
@@ -69,6 +69,16 @@ INCLUDE_ASM("object/flagnode", writeToReplayFrame__8cFlagSetP14cBxReplayFrame);
 INCLUDE_ASM("object/flagnode", readFromReplayFrame__8cFlagSetP14cBxReplayFrame);
 
 INCLUDE_ASM("object/flagnode", __12cFlagManageri);
+#ifdef SKIP_ASM
+cFlagManager::cFlagManager(int id)
+    : cObjNode(id)
+{
+    mWindBase = 0.5f;
+    mWindDelta = 0.25f;
+    mWindTime = 0.0f;
+    mCurrentWindFactor = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", _$_12cFlagManager);
 
