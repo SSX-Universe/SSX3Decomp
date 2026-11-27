@@ -64,6 +64,32 @@ inline t4Vector operator-(const t4Vector& a, const t4Vector& b)
     return result;
 }
 
+inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
+{
+    t4Vector result;
+    asm("lqc2 $vf3, %1\n"
+        "lqc2 $vf4, %2\n"
+        "vadd.xyzw $vf5, $vf3, $vf4\n"
+        "sqc2 $vf5, %0"
+        : "=m"(result)
+        : "m"(a), "m"(b));
+    return result;
+}
+
+inline t4Vector operator*(const t4Vector& a, float scale)
+{
+    t4Vector result;
+    int bits;
+    asm("mfc1 %1, %3\n"
+        "lqc2 $vf4, %2\n"
+        "qmtc2.ni %1, $vf3\n"
+        "vmulx.xyzw $vf5, $vf4, $vf3x\n"
+        "sqc2 $vf5, %0"
+        : "=m"(result), "=&r"(bits)
+        : "m"(a), "f"(scale));
+    return result;
+}
+
 inline t4Vector operator/(const t4Vector& a, float divisor)
 {
     t4Vector result;
