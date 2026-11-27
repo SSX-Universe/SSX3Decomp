@@ -60,9 +60,9 @@ void cRiderAnimBase::reset()
         Sequencer[i].expireAll();
         CurrentAnimID[i] = kAID_Invalid;
     }
-    Unknown18 = 0;
-    Unknown1C = 1.0f;
-    Unknown30 = tPose::Identity;
+    IsFlipped = false;
+    FrameRateFactor = 1.0f;
+    OrientationOffset = tPose::Identity;
     clearGraftingMask();
 }
 #endif

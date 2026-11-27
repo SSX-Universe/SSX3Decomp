@@ -91,6 +91,14 @@ public:
     cRiderAnimBase();
     void reset();
     void clearGraftingMask() { GraftingMask = ~0ul; }
+    void setIsFlipped(bool flipped) { IsFlipped = flipped; }
+    void setHeadingOffset(float heading)
+    {
+        OrientationOffset.P = t4Vector::Origin;
+        tquat rotation;
+        rotation.setAxisAngle(t4Vector::ZAxis, -heading);
+        OrientationOffset.Q = rotation;
+    }
     void updateAnimation(float timeWarp, bool minimalOnly);
     void setupAnimation(bool minimalOnly);
     void expireAnimation();
@@ -110,11 +118,11 @@ public:
     tAIAnimCategoryID getCurrentAnimCategory(tAIAnimSequencerID sequencer) const;
 
     /* 0x00 */ tAIAnimID CurrentAnimID[kSEQR_Num];
-    /* 0x18 */ int Unknown18;
-    /* 0x1C */ float Unknown1C;
+    /* 0x18 */ bool IsFlipped;
+    /* 0x1C */ float FrameRateFactor;
     /* 0x20 */ unsigned long GraftingMask; // 64 bits, all set when nothing is grafted
     /* 0x28 */ char Unknown28[0x8];
-    /* 0x30 */ tPose Unknown30;
+    /* 0x30 */ tPose OrientationOffset;
     /* 0x50 */ cAnimSequencer* Sequencer;
     /* 0x54 */ cAnimModel* AnimModel;
     /* 0x58 */ // vtable pointer (0x0048D7D8)

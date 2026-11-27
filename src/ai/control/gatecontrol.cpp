@@ -12,6 +12,25 @@ static const float kMinAnticipateDiff = 0.2f;
 static const float kAnticipateRateScale = 4.5f;
 
 INCLUDE_ASM("ai/control/gatecontrol", gainFocus__12cGateControl13eControlState);
+#ifdef SKIP_ASM
+void cGateControl::gainFocus(eControlState prev)
+{
+    IsRidingFakie = IsGoofyStance;
+    RiderAnim->reset();
+    RiderAnim->setIsFlipped(IsRidingFakie);
+    RiderAnim->setHeadingOffset(IsRidingFakie ? EA::Math::kPi : 0.0f);
+    if (GateState == GS_Sit) {
+        RiderAnim->play((tAIAnimID)1, false, -1.0f);
+    } else {
+        RiderAnim->play((tAIAnimID)0, false, -1.0f);
+        GateState = GS_GateRock;
+    }
+    GateAnticipate = 0.0f;
+    HeldAtExtremeSec = 0.0f;
+    CurThrustMin = 0.0f;
+    CurThrustMax = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/control/gatecontrol", update__12cGateControlRC8tGateCmd);
 #ifdef SKIP_ASM

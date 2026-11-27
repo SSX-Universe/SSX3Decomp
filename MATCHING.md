@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,016 | 19.96% |
+| Matching | 3,017 | 19.97% |
 | Partial | 66 | 0.44% |
-| Not started | 12,025 | 79.60% |
+| Not started | 12,024 | 79.59% |
 | **Total** | **15,107** | |
 
-Code matched: 278,416 of 3,322,348 bytes (8.38%).
+Code matched: 278,744 of 3,322,348 bytes (8.39%).
 
 ## Per-file summary
 
@@ -120,6 +120,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uilistbox` | 9 | 0 | 8 | 17 |
 | `world/streamman` | 9 | 0 | 2 | 11 |
 | `worldpainter/worldpainterman` | 9 | 0 | 9 | 18 |
+| `ai/control/gatecontrol` | 8 | 0 | 0 | 8 |
 | `ai/riderhandler` | 8 | 0 | 10 | 18 |
 | `be/be` | 8 | 0 | 2 | 10 |
 | `bx/appman` | 8 | 0 | 10 | 18 |
@@ -129,7 +130,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `ui/uianimation` | 8 | 0 | 4 | 12 |
 | `ui/uiengine` | 8 | 0 | 9 | 17 |
-| `ai/control/gatecontrol` | 7 | 0 | 1 | 8 |
 | `ai/control/spincontrol` | 5 | 2 | 10 | 17 |
 | `animation/animmodel` | 7 | 0 | 16 | 23 |
 | `be/belibrary` | 7 | 0 | 7 | 14 |
@@ -5266,7 +5266,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/gatecontrol`
 
-7 matching, 0 partial, 1 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5275,6 +5275,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGateControl::isForceLaunch` | Matching | 99.94% | 72 |
 | `cGateControl::isLaunchAllowed` | Matching | 99.90% | 80 |
 | `cGateControl::doGateRock(tGateCmd const &)` | Matching | 99.07% | 472 |
+| `cGateControl::gainFocus(eControlState)` | Matching | 98.77% | 328 |
 | `cGateControl::doGateLaunch(tGateCmd const &)` | Matching | 98.76% | 336 |
 | `cGateControl::update(tGateCmd const &)` | Matching | 97.92% | 192 |
 
