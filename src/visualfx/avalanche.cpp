@@ -1,4 +1,5 @@
 #include "common.h"
+#include <string.h>
 #include "visualfx/avalanche.h"
 #include "eamath.h"
 #include "bx/memman.h"
@@ -259,6 +260,34 @@ void cAvalanche::end()
 #endif
 
 INCLUDE_ASM("visualfx/avalanche", reset__10cAvalanche);
+#ifdef SKIP_ASM
+// Frees every avalanche and its nodes, and the file data if it is owned.
+void cAvalanche::reset()
+{
+    end();
+    tAvalanche* avalanche = m_avalancheList;
+    while (avalanche) {
+        tAvalanche* done = avalanche;
+        tAvalancheNode* node = avalanche->m_nodeList;
+        while (node) {
+            tAvalancheNode* current = node;
+            node = node->m_next;
+            delete current;
+        }
+        avalanche = avalanche->m_next;
+        delete done;
+    }
+    m_avalancheList = 0;
+    m_numNodes = 0;
+    memset(m_nodeList, 0, sizeof(m_nodeList));
+    if (m_filedata && m_fileDataDeleteable) {
+        delete[] static_cast<char*>(m_filedata);
+        m_filedata = 0;
+        m_fileDataDeleteable = false;
+    }
+    m_resolved = false;
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", getTransform__10cAvalancheP15tInstanceRecordR8t4Matrix);
 #ifdef SKIP_ASM
