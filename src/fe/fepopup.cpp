@@ -119,6 +119,21 @@ INCLUDE_ASM("fe/fepopup", initScreenPopup__12cScreenPopupP10cPopupInfo);
 INCLUDE_ASM("fe/fepopup", handleEntryBox__12cScreenPopupP10cPopupInfo);
 
 INCLUDE_ASM("fe/fepopup", handlePostPending__12cScreenPopupP10cPopupInfo);
+#ifdef SKIP_ASM
+// Puts the post-pending line under the popup, sized and wrapped.
+void cScreenPopup::handlePostPending(cPopupInfo* pInfo)
+{
+    if (mpPostText && pInfo->mtPostPending.eType) {
+        t3Vector position = mvPosTitle;
+        position.y += mvCurSize.y;
+        mpPostText->setPosition(position);
+        getTextBoxWrapSize(&pInfo->mtPostPending, mvCurSize, 10.0f, false);
+        if (mbCenterText) {
+            changePivot(mpPostText, 0x11, 0.0f);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", setTextObjectSize__12cScreenPopupR8t3Vector);
 
