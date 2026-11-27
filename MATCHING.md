@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,010 | 19.92% |
-| Partial | 65 | 0.43% |
-| Not started | 12,032 | 79.65% |
+| Matching | 3,012 | 19.94% |
+| Partial | 66 | 0.44% |
+| Not started | 12,029 | 79.63% |
 | **Total** | **15,107** | |
 
-Code matched: 276,808 of 3,322,348 bytes (8.33%).
+Code matched: 277,176 of 3,322,348 bytes (8.34%).
 
 ## Per-file summary
 
@@ -129,6 +129,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `ui/uianimation` | 8 | 0 | 4 | 12 |
 | `ui/uiengine` | 8 | 0 | 9 | 17 |
+| `ai/control/spincontrol` | 5 | 2 | 10 | 17 |
 | `animation/animmodel` | 7 | 0 | 16 | 23 |
 | `be/belibrary` | 7 | 0 | 7 | 14 |
 | `fe/festatetitle` | 7 | 0 | 0 | 7 |
@@ -138,7 +139,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `ui/uimenu` | 7 | 0 | 7 | 14 |
 | `visualfx/crowdrender2d` | 3 | 4 | 1 | 8 |
-| `ai/control/spincontrol` | 4 | 2 | 11 | 17 |
 | `ai/focusbox` | 6 | 0 | 1 | 7 |
 | `be/beintecon` | 4 | 2 | 10 | 16 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
@@ -163,7 +163,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scanimmgr` | 5 | 0 | 3 | 8 |
 | `ui/uitextscroll` | 5 | 0 | 4 | 9 |
 | `worldpainter/worldpainterquery` | 5 | 0 | 106 | 111 |
+| `ai/control/gatecontrol` | 4 | 0 | 4 | 8 |
 | `ai/control/railslidecontrol` | 4 | 0 | 3 | 7 |
+| `ai/motion/wipeoutmotion` | 3 | 1 | 10 | 14 |
 | `bx/bigfile` | 4 | 0 | 1 | 5 |
 | `bx/cubicspline` | 4 | 0 | 0 | 4 |
 | `bx/hashname` | 4 | 0 | 2 | 6 |
@@ -181,9 +183,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/snowfall` | 4 | 0 | 7 | 11 |
 | `world/wscriptcache` | 4 | 0 | 4 | 8 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
-| `ai/control/gatecontrol` | 3 | 0 | 5 | 8 |
 | `ai/motion/handplantmotion` | 2 | 1 | 3 | 6 |
-| `ai/motion/wipeoutmotion` | 3 | 0 | 11 | 14 |
 | `animation/animdatabase` | 3 | 0 | 7 | 10 |
 | `be/beintbagt` | 3 | 0 | 19 | 22 |
 | `bx/memblockman` | 3 | 0 | 3 | 6 |
@@ -5266,13 +5266,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/gatecontrol`
 
-3 matching, 0 partial, 5 not started (8 total)
+4 matching, 0 partial, 4 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGateControl::doSit(tGateCmd const &)` | Matching | 99.96% | 112 |
 | `cGateControl::isForceLaunch` | Matching | 99.94% | 72 |
 | `cGateControl::isLaunchAllowed` | Matching | 99.90% | 80 |
+| `cGateControl::update(tGateCmd const &)` | Matching | 97.92% | 192 |
 
 ### `ai/control/handplantcontrol`
 
@@ -5315,7 +5316,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/spincontrol`
 
-4 matching, 2 partial, 11 not started (17 total)
+5 matching, 2 partial, 10 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5323,6 +5324,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpinControl::isTweakHeld(void) const` | Matching | 100.00% | 64 |
 | `cSpinControl::isUberHeld(void) const` | Matching | 100.00% | 64 |
 | `cSpinControl::getOffAxisScale(void) const` | Partial | 98.08% | 144 |
+| `cSpinControl::initDesSpin(float, float)` | Matching | 97.64% | 176 |
 | `cSpinControl::getInvertScale(void) const` | Partial | 93.92% | 104 |
 | `cSpinControl::getFlipSpinInputAng(bool &) const` | Matching | 92.79% | 56 |
 
@@ -5407,13 +5409,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/wipeoutmotion`
 
-3 matching, 0 partial, 11 not started (14 total)
+3 matching, 1 partial, 10 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWipeoutMotion::step` | Matching | 100.00% | 72 |
 | `cWipeoutMotion::resolve` | Matching | 100.00% | 72 |
 | `cWipeoutMotion::loseFocus(eMotionState)` | Matching | 100.00% | 8 |
+| `cWipeoutMotion::throwRider(t4Vector const &, t4Vector const &)` | Partial | 96.83% | 184 |
 
 ### `ai/player`
 

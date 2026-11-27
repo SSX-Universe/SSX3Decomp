@@ -1,11 +1,27 @@
 #include "common.h"
 #include "ai/motion/wipeoutmotion.h"
+#include "ai/airpredictor.h"
+#include "animation/animmodel.h"
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", gainFocus__14cWipeoutMotion12eMotionState);
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", func_00136D40);
 
-INCLUDE_ASM("ai/motion/wipeoutmotion", func_00136DE0);
+INCLUDE_ASM("ai/motion/wipeoutmotion", throwRider__14cWipeoutMotionRC8t4VectorT1);
+#ifdef SKIP_ASM
+// 96.83%: retail reloads the cRider pointer after the VU0 scale (docs/problematic_functions.md)
+void cWipeoutMotion::throwRider(const t4Vector& velocity, const t4Vector& angVelocity)
+{
+    RiderAngVelocity = angVelocity;
+    Velocity = velocity;
+    if (WipeoutMotionState == 0) {
+        Velocity -= GroundNormal * (GroundNormal * velocity);
+    } else {
+        AirPredictor->startLaunchIntoAir(Orientation.P, Velocity, 3333.3335f); // kph2cps(120) in the PSP build
+    }
+    ForceNaturalAir = false;
+}
+#endif
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", step__14cWipeoutMotion);
 #ifdef SKIP_ASM

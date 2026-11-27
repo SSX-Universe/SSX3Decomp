@@ -15,7 +15,32 @@ INCLUDE_ASM("ai/control/spincontrol", func_00135180);
 
 INCLUDE_ASM("ai/control/spincontrol", func_001352A8);
 
-INCLUDE_ASM("ai/control/spincontrol", func_00135B30);
+INCLUDE_ASM("ai/control/spincontrol", initDesSpin__12cSpinControlff);
+#ifdef SKIP_ASM
+void cSpinControl::initDesSpin(float flipInput, float spinInput)
+{
+    if (spinInput > 0.0f) {
+        DesSpin = deg2rad(180.0f);
+    } else if (spinInput < 0.0f) {
+        DesSpin = -deg2rad(180.0f);
+    } else {
+        DesSpin = 0.0f;
+    }
+    if (flipInput > 0.0f) {
+        DesFlip = deg2rad(360.0f);
+    } else if (flipInput < 0.0f) {
+        DesFlip = -deg2rad(360.0f);
+    } else {
+        DesFlip = 0.0f;
+    }
+    CurSpin += AirAdjSpin;
+    CurFlip += AirAdjFlip;
+    TrickSpin += AirAdjSpin;
+    TrickFlip += AirAdjFlip;
+    AirAdjSpin = 0.0f;
+    AirAdjFlip = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/control/spincontrol", func_00135BE0);
 

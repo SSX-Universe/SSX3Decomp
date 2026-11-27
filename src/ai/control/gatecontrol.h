@@ -37,6 +37,10 @@ public:
 class cGateControl : public cGateControlState, virtual public cRider {
 public:
     void gainFocus(eControlState prev);
+    void update(const tGateCmd& cmd);
+    void doGateRock(const tGateCmd& cmd);
+    void doGateLaunch(const tGateCmd& cmd);
+    void doGetupFromSit(const tGateCmd& cmd);
     bool isLaunchAllowed();
     bool isForceLaunch();
     void doSit(const tGateCmd& cmd);

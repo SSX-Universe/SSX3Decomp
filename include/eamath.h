@@ -99,6 +99,10 @@ inline float fATan2(float y, float x)
 } // namespace Math
 } // namespace EA
 
+// Degrees to radians (a global helper in the PSP build). Its pi has six digits, not kPi: retail's factor is
+// 0x3C8EFA36 (36 copies in .lit4) and deg2rad(180) is 0x40490FDC, one ulp above kPi.
+inline float deg2rad(float degrees) { return degrees * (3.141593f / 180.0f); }
+
 // Wraps an angle in radians into [-pi, pi).
 inline float minradian(float angle)
 {

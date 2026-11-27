@@ -443,3 +443,10 @@ the fFloor temp of the inlined minradian in fv1 (getInvertScale) and reuses the 
 scaled value (getOffAxisScale). Tried: kStart constants, `/ kPi` and `/ 0.5f` forms, an angle local, a CurSpin
 local, a separate `scale -= 0.25f`, `1.0f < scale`. minradian (include/eamath.h) may be written differently in
 retail; check again once another minradian user matches.
+
+## ai/motion/wipeoutmotion: throwRider__14cWipeoutMotionRC8t4VectorT1 (96.83%)
+
+Same behaviour (PSP cWipeoutMotion::throwRider without the assert). Retail reloads the cRider pointer (`lw 0x40(s0)`)
+after the VU0 `operator*(t4Vector, float)` before the `-=`, and the registers shift by one; ours keeps the pointer.
+This is the same symptom as initSpringNodes above: retail's VU0 operators look like they invalidate memory. Tried:
+a named temp, a separate float dot, two cRider* locals.

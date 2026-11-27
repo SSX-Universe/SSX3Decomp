@@ -25,6 +25,7 @@ public:
     void loseFocus(eMotionState next);
     void step();
     void resolve();
+    void throwRider(const t4Vector& velocity, const t4Vector& angVelocity);
     void func_00136F30(); // see docs/unnamed_symbols.md
     void func_00137138();
     void stepAirMotion();

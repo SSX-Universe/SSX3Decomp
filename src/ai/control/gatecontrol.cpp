@@ -8,6 +8,26 @@
 INCLUDE_ASM("ai/control/gatecontrol", gainFocus__12cGateControl13eControlState);
 
 INCLUDE_ASM("ai/control/gatecontrol", update__12cGateControlRC8tGateCmd);
+#ifdef SKIP_ASM
+void cGateControl::update(const tGateCmd& cmd)
+{
+    setupBoostWarp(false, false);
+    switch (GateState) {
+    case GS_GateRock:
+        doGateRock(cmd);
+        break;
+    case GS_GateLaunch:
+        doGateLaunch(cmd);
+        break;
+    case GS_Sit:
+        doSit(cmd);
+        break;
+    case GS_GetupFromSit:
+        doGetupFromSit(cmd);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/gatecontrol", isLaunchAllowed__12cGateControl);
 #ifdef SKIP_ASM
@@ -47,9 +67,9 @@ void cGateControl::doSit(const tGateCmd& cmd)
 }
 #endif
 
-INCLUDE_ASM("ai/control/gatecontrol", func_0012C130);
+INCLUDE_ASM("ai/control/gatecontrol", doGetupFromSit__12cGateControlRC8tGateCmd);
 
-INCLUDE_ASM("ai/control/gatecontrol", func_0012C230);
+INCLUDE_ASM("ai/control/gatecontrol", doGateRock__12cGateControlRC8tGateCmd);
 
-INCLUDE_ASM("ai/control/gatecontrol", func_0012C408);
+INCLUDE_ASM("ai/control/gatecontrol", doGateLaunch__12cGateControlRC8tGateCmd);
 

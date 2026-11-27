@@ -238,6 +238,7 @@ public:
     void addRiderMetrix();
     void flagEventMissionStart();
     void flagEventReaction(eReactionType type, float delay);
+    void setupBoostWarp(bool unknown1, bool unknown2);
     void flagEventBoostPowerUp(float amount, int source);
     void updateActiveLights();
     float getDistanceLeft() const;
