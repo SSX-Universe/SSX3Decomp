@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,031 | 20.06% |
+| Matching | 3,032 | 20.07% |
 | Partial | 66 | 0.44% |
-| Not started | 12,010 | 79.50% |
+| Not started | 12,009 | 79.49% |
 | **Total** | **15,107** | |
 
-Code matched: 282,136 of 3,322,456 bytes (8.49%).
+Code matched: 282,232 of 3,322,456 bytes (8.49%).
 
 ## Per-file summary
 
@@ -133,6 +133,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uianimation` | 8 | 0 | 4 | 12 |
 | `ui/uiengine` | 8 | 0 | 9 | 17 |
 | `animation/animmodel` | 7 | 0 | 16 | 23 |
+| `be/beintecon` | 5 | 2 | 9 | 16 |
 | `be/belibrary` | 7 | 0 | 7 | 14 |
 | `fe/festatetitle` | 7 | 0 | 0 | 7 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
@@ -142,7 +143,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uimenu` | 7 | 0 | 7 | 14 |
 | `visualfx/crowdrender2d` | 3 | 4 | 1 | 8 |
 | `ai/focusbox` | 6 | 0 | 1 | 7 |
-| `be/beintecon` | 4 | 2 | 10 | 16 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
 | `main/ssxapp` | 6 | 0 | 11 | 17 |
@@ -5782,13 +5782,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintecon`
 
-4 matching, 2 partial, 10 not started (16 total)
+5 matching, 2 partial, 9 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBEEconInterface::getMoney(int) const` | Matching | 100.00% | 96 |
 | `cBEEconInterface::getTotalMoneyEarned(int) const` | Matching | 100.00% | 96 |
+| `cBEEconInterface::getTotalMoneyEarned(int, eBECharacters) const` | Partial | 98.21% | 56 |
 | `cBEEconInterface::reduceMoney(int, eBECharacters, unsigned int)` | Partial | 98.12% | 64 |
-| `cBEEconInterface::getTotalMoneyEarned(int, eBECharacters) const` | Partial | 95.71% | 56 |
 | `cBEEconInterface::getThis` | Matching | 94.35% | 80 |
 | `cBEEconInterface::getCollectableCash(eBEPeakID) const` | Matching | 92.86% | 56 |
 | `cBEEconInterface::getMissionCash(int) const` | Matching | 92.86% | 56 |
