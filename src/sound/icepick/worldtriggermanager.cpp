@@ -148,6 +148,18 @@ cWorldTriggerInstance* cWorldTriggerManager::GetFreeInstance()
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", GetTriggerInstance__20cWorldTriggerManageriii);
+#ifdef SKIP_ASM
+cWorldTriggerInstance* cWorldTriggerManager::GetTriggerInstance(int objectRef, int volNum, int viewPort)
+{
+    for (int i = 0; i < 40; i++) {
+        if (m_aWorldTriggerInstances[i].InUse() &&
+            m_aWorldTriggerInstances[i].SameTriggerInstance(objectRef, volNum, viewPort)) {
+            return &m_aWorldTriggerInstances[i];
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleTrigger__20cWorldTriggerManageriiiifbG8t3Vector);
 
