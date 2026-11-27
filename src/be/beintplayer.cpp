@@ -149,7 +149,6 @@ INCLUDE_ASM("be/beintplayer", func_00146C10);
 
 INCLUDE_ASM("be/beintplayer", getLastHub__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-// 98.67%: the final add takes its operands the other way round. See docs/problematic_functions.md.
 // The hub the rider's character was last at, from their profile.
 eBELocationID cBENewPlayerInterface::getLastHub(int rider) const
 {
@@ -161,7 +160,6 @@ eBELocationID cBENewPlayerInterface::getLastHub(int rider) const
 
 INCLUDE_ASM("be/beintplayer", setLastHub__21cBENewPlayerInterfacei13eBELocationID);
 #ifdef SKIP_ASM
-// 96.47%: the final add takes its operands the other way round. See docs/problematic_functions.md.
 // Remembers the hub the rider's character was last at, in their profile.
 void cBENewPlayerInterface::setLastHub(int rider, eBELocationID hub)
 {

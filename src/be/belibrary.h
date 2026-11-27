@@ -356,7 +356,8 @@ public:
     cBELibrary();
     static tBENetworkDB networkDB;
     ~cBELibrary();
-    static cBEProfileLib profileLib[][10]; // [profile][character] on the PS2 (cBEProfileLib[4] in the PSP)
+    // [profile][character] on the PS2 (cBEProfileLib[4] in the PSP). Sized: GCC adds the indices in retail order.
+    static cBEProfileLib profileLib[3][10];
     void newProfile(char profile);
     static cBEProfileLib& getCareer(int profile, int character) { return profileLib[profile][character]; }
     static int getCharacterID(int rider);
