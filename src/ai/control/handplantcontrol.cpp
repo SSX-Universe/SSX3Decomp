@@ -8,12 +8,13 @@
 
 INCLUDE_ASM("ai/control/handplantcontrol", gainFocus__17cHandplantControl13eControlState);
 #ifdef SKIP_ASM
-// D_00459FC8: the animation each handplant mode starts with, by handplant type.
-struct tHandplantAnimEntry {
+// D_00459FC8: the animation each handplant mode starts with, by handplant type. Placeholder struct name (no PSP
+// struct for this table).
+struct tUnknownHandplantAnim {
     /* 0x0 */ tAIAnimID Anim;
     /* 0x4 */ int Unknown4;
 };
-extern const tHandplantAnimEntry D_00459FC8[][2];
+extern const tUnknownHandplantAnim D_00459FC8[][2];
 
 void cHandplantControl::gainFocus(eControlState prev)
 {
