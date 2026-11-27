@@ -22,6 +22,19 @@ void cRailLink::add(cRailLink* link)
 INCLUDE_ASM("object/railmodifier", append__9cRailLinkP9cRailLink);
 
 INCLUDE_ASM("object/railmodifier", unlink__9cRailLink);
+#ifdef SKIP_ASM
+void cRailLink::unlink()
+{
+    if (Next) {
+        Next->Prev = Prev;
+    }
+    if (Prev) {
+        Prev->Next = Next;
+    }
+    Next = 0;
+    Prev = 0;
+}
+#endif
 
 INCLUDE_ASM("object/railmodifier", __13cRailModifierRC12tAddRailDataP15tInstanceRecord);
 
