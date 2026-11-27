@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "be/beintmission.h"
+#include "replay/frameptr.h"
 #include "fe/felocale.h"
 #include "main/ssxapp.h"
 
@@ -466,6 +467,18 @@ void func_001547E0() {}
 #endif
 
 INCLUDE_ASM("be/beintmission", writeToReplayFrame__19cBEMissionInterfaceP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Saves the first profile's collectibles and missions for the first player's character.
+void cBEMissionInterface::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    int character = cBELibrary::getCharacterID(0);
+    frame->write(reinterpret_cast<const char*>(cBELibrary::profileLib[0][character].mCollectibles),
+                 sizeof(cBELibrary::profileLib[0][character].mCollectibles));
+    frame->write(reinterpret_cast<const char*>(cBELibrary::profileLib[0][character].mMissions),
+                 sizeof(cBELibrary::profileLib[0][character].mMissions));
+    frame->write(reinterpret_cast<const char*>(&bIsActive), sizeof(bIsActive));
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", readFromReplayFrame__19cBEMissionInterfaceP15cReplayFramePtr);
 
