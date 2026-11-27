@@ -256,12 +256,33 @@ void cScriptCameraController::addAlgorithm(cCameraAlgorithm* algorithm, bool rep
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", update__23cScriptCameraController);
+#ifdef SKIP_ASM
+// 3t^2 - 2t^3, held at 1.
+static inline float smoothStep_0_to_1(const float t)
+{
+    float s = 3.0f * (t * t) - 2.0f * (t * t) * t;
+    if (s > 1.0f) {
+        s = 1.0f;
+    }
+    return s;
+}
+
+// Reads each scripted camera's weight and updates its algorithm.
+void cScriptCameraController::update()
+{
+    for (cCameraAlgoListNode* node = getAlgorithmList()->begin(); node; node = node->getNext()) {
+        node->Weight = static_cast<cScriptAlgorithm*>(node->getAlgorithm())->getScriptObj()->GetCameraWeight();
+        node->SmoothWeight = smoothStep_0_to_1(node->Weight);
+        node->getAlgorithm()->update();
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00169418);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_001694A8);
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_001694B0);
+INCLUDE_ASM("camera/script/scriptcontroller", getScriptObj__16cScriptAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_001694B8);
 

@@ -74,6 +74,7 @@ public:
     void addAlgorithm(cCameraAlgorithm* algorithm, bool replace);
     void addCamera(cScriptObjCamera* scriptCamera);
     void removeCamera(cScriptObjCamera* scriptCamera);
+    virtual void update();
     bool IsControllerActive() const { return IsActive; }
 
     /* 0x18 */ bool IsActive;

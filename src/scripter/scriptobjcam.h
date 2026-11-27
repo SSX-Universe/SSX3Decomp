@@ -23,6 +23,7 @@ public:
     bool IsInUseByPlayer(int playerID);
 
     cCameraAlgorithm* GetCameraAlgorithm() const { return mpCameraAlgorithm; }
+    float GetCameraWeight() const { return mWeight; }
 
     /* 0x10 */ cScriptObjCameraManager* mpCameraManager;
     /* 0x14 */ cScriptEntityCamera* mpCameraEntity;

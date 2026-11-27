@@ -12,7 +12,10 @@ public:
     cCameraAlgoListNode* getNext() const { return Next; }
 
     /* 0x00 */ cCameraAlgorithm* Algorithm;
-    /* 0x04 */ char Unknown04[0x10];
+    /* 0x04 */ float Weight;
+    /* 0x08 */ float BlendRate;
+    /* 0x0C */ float SmoothWeight;
+    /* 0x10 */ cCameraAlgoListNode* Prev;
     /* 0x14 */ cCameraAlgoListNode* Next;
 };
 
