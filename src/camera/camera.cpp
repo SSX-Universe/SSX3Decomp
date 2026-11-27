@@ -115,6 +115,17 @@ void cCamera::resetChaseControllerSwitches()
 INCLUDE_ASM("camera/camera", __7cCamerai);
 
 INCLUDE_ASM("camera/camera", _$_7cCamera);
+#ifdef SKIP_ASM
+cCamera::~cCamera()
+{
+    ManualController->clearAlgorithms();
+    ChaseController->clearAlgorithms();
+    ScriptController->clearAlgorithms();
+    delete ManualController;
+    delete ChaseController;
+    delete ScriptController;
+}
+#endif
 
 INCLUDE_ASM("camera/camera", init__7cCamerafffi);
 

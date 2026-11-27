@@ -9,5 +9,5 @@ cDEFAULT_3ChaseAlgorithm::cDEFAULT_3ChaseAlgorithm()
 }
 #endif
 
-INCLUDE_ASM("camera/race/fromfrontchasealgo", func_00176DA8);
+INCLUDE_ASM("camera/race/fromfrontchasealgo", _$_24cDEFAULT_3ChaseAlgorithm);
 
