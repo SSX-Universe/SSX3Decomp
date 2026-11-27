@@ -26,6 +26,16 @@ struct cSplineModifierState {
 
 struct tAddMultiSplineData;
 
+// One copy's place on a multi-spline modifier's spline (PSP layout). Size 0x60.
+struct tMultiNode {
+    /* 0x00 */ t4Vector Pos;
+    /* 0x10 */ t4Vector Dir;
+    /* 0x20 */ t4Vector DDir;
+    /* 0x30 */ tBoundBox BoundBox;
+    /* 0x50 */ float X2;
+    /* 0x54 */ float Y2;
+};
+
 // The PSP build derives cMultiSplineModifier from cTransformModifier (0x0) and cMultiSplineModifierState
 // (0x10, which holds FocusCount); only the first base is declared. Size 0x58; only the members used by decompiled
 // code are declared.
@@ -43,6 +53,7 @@ public:
     void updateNodes();
     void postUpdate();
     void allocInstances();
+    void allocNodes();
     void setSpeed(float speed);
 
     /* 0x04 */ int NumModels;
@@ -53,7 +64,7 @@ public:
     /* 0x30 */ bool RootTransformDirty;
     /* 0x34 */ int FocusCount;
     /* 0x38 */ t4Matrix* AnimMats;  // PSP 0x50
-    /* 0x3C */ char Unknown3C[0x4];  // Nodes (PSP 0x54)
+    /* 0x3C */ tMultiNode* Nodes;   // PSP 0x54
     /* 0x40 */ tInstanceRecord* Instance; // PSP 0x58
     /* 0x44 */ tInstanceRecord** NodeInst; // PSP 0x5C
     /* 0x48 */ cSpline Spline; // PSP 0x60
