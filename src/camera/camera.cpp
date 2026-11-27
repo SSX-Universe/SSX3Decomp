@@ -3,6 +3,9 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "camera/camera.h"
+#include "world/world.h"
+#include "world/worldcache.h"
+#include "eamath.h"
 #include "replay/replay.h"
 #include "camera/cameracontroller.h"
 #include "camera/trigger/cameratriggerman.h"
@@ -222,6 +225,34 @@ INCLUDE_ASM("camera/camera", applyCameraShake__7cCamera);
 INCLUDE_ASM("camera/camera", updateCamMat__7cCamera);
 
 INCLUDE_ASM("camera/camera", updateStreamFocus__7cCamera);
+#ifdef SKIP_ASM
+// Keeps the world loaded around the camera and records whether enough of it is in.
+void cCamera::updateStreamFocus()
+{
+    float distance;
+    if (SSXApp->getGame()->getViewMan()->getNumView() == 1) {
+        distance = Far;
+    } else {
+        float clamped = bracket(0.0f, Far, 15000.0f);
+        distance = clamped;
+    }
+    float radius = distance * 1.5f;
+    float safeDistance = bracket(15000.0f, distance * (2.0f / 3.0f), 30000.0f);
+
+    cWorld* world = cWorld::getTheWorld();
+    world->enableStreamFocus(static_cast<eStreamFocusID>(StreamFocusID), true);
+    world->setStreamFocus(static_cast<eStreamFocusID>(StreamFocusID), getPosition(), radius);
+    bStreamIsReady = false;
+
+    t4Vector focusPosition;
+    float focusRadius;
+    if (world->getStreamFocus(static_cast<eStreamFocusID>(StreamFocusID), focusPosition, focusRadius)) {
+        if (safeDistance <= focusRadius || distance <= focusRadius) {
+            bStreamIsReady = true;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/camera", switchChaseControllerTargetRider__7cCameraP6cRider);
 #ifdef SKIP_ASM
