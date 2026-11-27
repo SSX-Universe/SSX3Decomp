@@ -46,6 +46,7 @@ extern void* D_004A2A00;
 extern void* D_004A3FF0;
 void func_00229408(void* crowd, unsigned int section);
 void func_00343C08(void* crowd, unsigned int section);
+// Their restart functions, called by cGame::partialRestart with the same crowd objects (Unknown38/Unknown3C).
 void func_00229498(void* crowd);
 void func_00343BC0(void* crowd);
 
@@ -168,7 +169,7 @@ void cGame::partialRestart()
     buckets->mergeBucket(1);
     buckets->purgeBucket(1);
     buckets->purgeBucket(8);
-    AI->restart(static_cast<tAIState>(3));
+    AI->restart(AIS_PreRace);
     cAvalanche::reset();
     ViewMan->snapAll();
     World->resetMap();
