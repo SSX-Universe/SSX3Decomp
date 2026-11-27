@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,808 | 18.59% |
+| Matching | 2,810 | 18.60% |
 | Partial | 54 | 0.36% |
-| Not started | 12,245 | 81.06% |
+| Not started | 12,243 | 81.04% |
 | **Total** | **15,107** | |
 
-Code matched: 238,656 of 3,321,832 bytes (7.18%).
+Code matched: 239,104 of 3,321,832 bytes (7.20%).
 
 ## Per-file summary
 
@@ -88,6 +88,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uitext` | 12 | 0 | 3 | 15 |
 | `dirtysock/tags` | 11 | 0 | 29 | 40 |
+| `fe/debugfe` | 11 | 0 | 42 | 53 |
 | `fe/festatebigradio` | 11 | 0 | 23 | 34 |
 | `object/flagnode` | 11 | 0 | 16 | 27 |
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
@@ -102,7 +103,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racealgorithms` | 9 | 1 | 37 | 47 |
 | `camera/trigger/cameratriggerlist` | 10 | 0 | 6 | 16 |
 | `camera/trigger/cameratriggervolumes` | 10 | 0 | 42 | 52 |
-| `fe/debugfe` | 10 | 0 | 43 | 53 |
 | `fe/ovstates` | 9 | 1 | 27 | 37 |
 | `main/gamestate` | 10 | 0 | 10 | 20 |
 | `movie/movieplayer` | 10 | 0 | 4 | 14 |
@@ -177,6 +177,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `fe/festateoptions` | 3 | 0 | 57 | 60 |
 | `fe/ovstateprofile` | 3 | 0 | 10 | 13 |
+| `intersect/worldsphtree` | 3 | 0 | 2 | 5 |
 | `main/occlude` | 3 | 0 | 1 | 4 |
 | `network/commchannel` | 3 | 0 | 0 | 3 |
 | `network/dsockchannel` | 3 | 0 | 4 | 7 |
@@ -200,7 +201,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
 | `intersect/intersect` | 2 | 0 | 9 | 11 |
-| `intersect/worldsphtree` | 2 | 0 | 3 | 5 |
 | `object/animnode` | 2 | 0 | 1 | 3 |
 | `path/basepath` | 2 | 0 | 1 | 3 |
 | `render/bxps2tex` | 2 | 0 | 46 | 48 |
@@ -6273,7 +6273,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-10 matching, 0 partial, 43 not started (53 total)
+11 matching, 0 partial, 42 not started (53 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6284,6 +6284,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDebugFE::loseFocus` | Matching | 100.00% | 32 |
 | `cDebugMenuScreen::setGamePath(int)` | Matching | 99.97% | 160 |
 | `cDebugMenuScreen::getMaxAIRiders(eBEGamePath, eBEGameMode, eBEGameEvent)` | Matching | 99.44% | 72 |
+| `cDebugFE::purge` | Matching | 97.94% | 200 |
 | `cTrackFileMan::getPrevWCBAMStartLocation(int)` | Matching | 97.50% | 160 |
 | `cTrackFileMan::testWCBAMStartLocation(eBELocationID)` | Matching | 95.83% | 96 |
 | `cDebugFE::update` | Matching | 95.41% | 88 |
@@ -6908,11 +6909,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/worldsphtree`
 
-2 matching, 0 partial, 3 not started (5 total)
+3 matching, 0 partial, 2 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldSphTree::GetIdealParam(void) const` | Matching | 100.00% | 56 |
+| `cWorldSphTree::cWorldSphTree(bxSphereTree *, bool)` | Matching | 99.84% | 248 |
 | `cWorldSphTree::Transform(t4Matrix const &, float)` | Matching | 96.15% | 104 |
 
 ### `libc/ctime`
