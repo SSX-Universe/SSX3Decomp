@@ -131,7 +131,8 @@ public:
     /* 0x54 */ cAnimModel* AnimModel;
     /* 0x58 */ // vtable pointer (0x0048D7D8)
     virtual ~cRiderAnimBase();
-    virtual void unknownSlot2();
+    // Advances one playing sequence by time (the PSP name and signature; cRiderAnim overrides it).
+    virtual void updateRule(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     virtual void unknownSlot3();
     virtual tGameAnimDataID mapAIDToGAD(tAIAnimID anim) const;
     float getAIAnimDuration(tAIAnimID anim) const;

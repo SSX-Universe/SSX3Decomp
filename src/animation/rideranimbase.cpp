@@ -120,6 +120,21 @@ void cRiderAnimBase::blendOutAll(tAIAnimSequencerID sequencer, float blendTime)
 INCLUDE_ASM("animation/rideranimbase", onInput__14cRiderAnimBaseP14cAnimSequencer9tAIAnimIDG7tAnimIDbfi);
 
 INCLUDE_ASM("animation/rideranimbase", updateAnimation__14cRiderAnimBasefb);
+#ifdef SKIP_ASM
+void cRiderAnimBase::updateAnimation(float timeWarp, bool minimalOnly)
+{
+    for (int i = 0; i < kSEQR_Num; i++) {
+        cAnimSequence* sequence = Sequencer[i].getSequence(0);
+        while (sequence) {
+            // Read first: the rule may expire the sequence.
+            cAnimSequence* next = sequence->Next;
+            updateRule(&Sequencer[i], sequence, timeWarp);
+            sequence = next;
+        }
+    }
+    setupAnimation(minimalOnly);
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", expireAnimation__14cRiderAnimBase);
 
