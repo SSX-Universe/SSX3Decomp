@@ -10,6 +10,8 @@ class cGameModeMan;
 class cMCOverlayManager;
 class cFEAsyncManager;
 class cFELocale;
+class cAptFE;
+class cDebugFE;
 
 // The application. The PSP build has Game at 0x88; on PS2 it's at 0x84. Only the members used by
 // decompiled code are declared.
@@ -18,6 +20,7 @@ public:
     virtual ~cSSXApp();
     void startGameLoad();
     void initload();
+    void startFELoad();
     cGame* getGame() { return Game; }
     cLoadIndicator* getLoadIndicator() { return LoadIndicator; }
     cGameModeMan* getGameManager() { return GameModeMan; }
@@ -26,7 +29,10 @@ public:
     cFEAsyncManager* GetFEAsyncManager() { return FEAsyncManager; }
     int flush() const;
 
-    /* 0x60 */ char Unknown60[0x24];
+    /* 0x60 */ bool UseRealFE; // PSP 0x62
+    /* 0x64 */ char Unknown64[0x18];
+    /* 0x7C */ cAptFE* m_pAptFE;  // PSP 0x80
+    /* 0x80 */ cDebugFE* DebugFE; // PSP 0x84
     /* 0x84 */ cGame* Game;
     /* 0x88 */ char Unknown88[0x4];
     /* 0x8C */ cFELocale* FELocale; // PSP 0x90

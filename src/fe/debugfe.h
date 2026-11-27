@@ -61,6 +61,7 @@ public:
 // The debug front end. Only the members used by decompiled code are declared.
 class cDebugFE : public cFadeScreen {
 public:
+    cDebugFE();
     ~cDebugFE();
     bool loseFocus();
     void update();

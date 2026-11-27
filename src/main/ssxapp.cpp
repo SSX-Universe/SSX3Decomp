@@ -3,6 +3,9 @@
 #include "main/game.h"
 #include "main/gamemodeman.h"
 #include "bx/memman.h"
+#include "apt/aptfe.h"
+#include "fe/debugfe.h"
+#include "fe/fepopup.h"
 #include "main/memcard.h"
 #include "input/padcache.h"
 
@@ -54,6 +57,20 @@ void cSSXApp::startGameLoad()
 #endif
 
 INCLUDE_ASM("main/ssxapp", startFELoad__7cSSXApp);
+#ifdef SKIP_ASM
+// Creates the front end (the real one, or the debug menu) and makes it the next module to run.
+void cSSXApp::startFELoad()
+{
+    cFEPopupConfirm::setUsePreFE(false);
+    if (UseRealFE) {
+        m_pAptFE = new ("FEModule", 0, 0) cAptFE;
+        setNextModule(m_pAptFE);
+    } else {
+        DebugFE = new ("FEModule", 0, 0) cDebugFE;
+        setNextModule(DebugFE);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/ssxapp", initload__7cSSXApp);
 
