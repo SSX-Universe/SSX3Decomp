@@ -187,6 +187,20 @@ INCLUDE_ASM("be/beintreward", func_00157EE0);
 INCLUDE_ASM("be/beintreward", func_00157F20);
 
 INCLUDE_ASM("be/beintreward", buyPoster__C18cBERewardInterfaceiiib);
+#ifdef SKIP_ASM
+int cBERewardInterface::buyPoster(int profile, int character, int poster, bool charge) const
+{
+    cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    markRewardOwned(poster, cBELibrary::getCareer(profile, character).bPosters);
+    if (charge) {
+        econ->reduceMoney(profile, static_cast<eBECharacters>(character), getDB()->getPoster(poster)->getCost());
+    }
+    if (getNumOwnedPosters(profile, character) == getTotalNumPosters()) {
+        buyCheatChar(profile, character, 20, false);
+    }
+    return econ->getMoney(profile, static_cast<eBECharacters>(character));
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", buyTradingCard__C18cBERewardInterfaceiiib);
 

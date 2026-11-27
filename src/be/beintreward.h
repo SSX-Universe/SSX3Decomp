@@ -26,6 +26,11 @@ public:
     void clearUserAwards() const;
     // Marks the song bought, charging for it if charge is set; returns the money left.
     int buySong(int profile, int character, int song, bool charge) const;
+    int getTotalNumPosters() const;
+    int buyCheatChar(int profile, int character, int cheatChar, bool charge) const;
+    // Marks the poster owned, charging for it if charge is set; returns the money left. Owning every poster
+    // also gives cheat character 20.
+    int buyPoster(int profile, int character, int poster, bool charge) const;
     void func_001597B0(int aiIndex, int cash); // see docs/unnamed_symbols.md
 };
 

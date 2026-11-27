@@ -6,10 +6,29 @@
 struct tTrophyInfo;
 struct tMedalInfo;
 struct tPeakPassInfo;
-struct tPosterInfo;
 struct tTradingCardInfo;
 struct tConceptArtInfo;
 struct tToyInfo;
+
+// One unlockable poster (PSP layout). Size 0x10.
+struct tPosterInfo {
+    // Costs are stored in tens.
+    int getCost() const
+    {
+        int cost = mCost;
+        if (cost > 0) {
+            cost *= 10;
+        }
+        return cost;
+    }
+
+    /* 0x0 */ char* mNameStringID;
+    /* 0x4 */ char* mpTextureFileName;
+    /* 0x8 */ char* mpIconName;
+    /* 0xC */ short mCost;
+    /* 0xE */ char mStoreNum;
+    /* 0xF */ char _mPad;
+};
 
 // One unlockable video (PSP layout). Size 0x10.
 struct tVideoInfo {
@@ -26,6 +45,7 @@ struct tVideoInfo {
 class cBERewardDB {
 public:
     cBERewardDB();
+    tPosterInfo* getPoster(int index) const { return &mpPosters[index]; }
 
     /* 0x00 */ int mRewardFileIndex;
     /* 0x04 */ char* mpRewardsFile;
