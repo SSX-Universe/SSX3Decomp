@@ -115,6 +115,16 @@ eBELocationID cBENewPlayerInterface::getLastHub(int rider) const
 #endif
 
 INCLUDE_ASM("be/beintplayer", setLastHub__21cBENewPlayerInterfacei13eBELocationID);
+#ifdef SKIP_ASM
+// 96.47%: the final add takes its operands the other way round. See docs/problematic_functions.md.
+// Remembers the hub the rider's character was last at, in their profile.
+void cBENewPlayerInterface::setLastHub(int rider, eBELocationID hub)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int player = getPlayerID(rider);
+    cBELibrary::profileLib[profile][cBELibrary::playerDB[player].cCharacterID].locLastHub = hub;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", getHumanRider__21cBENewPlayerInterfaceb);
 #ifdef SKIP_ASM
