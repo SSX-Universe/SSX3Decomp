@@ -1,5 +1,6 @@
 #include "common.h"
 #include "visualfx/cutscenetransitionman.h"
+#include "bx/appman.h"
 
 INCLUDE_ASM("visualfx/cutscenetransitionman", __22cCutSceneTransitionMani);
 #ifdef SKIP_ASM
@@ -90,6 +91,41 @@ void cCutSceneTransitionMan::Pause(bool pause)
 #endif
 
 INCLUDE_ASM("visualfx/cutscenetransitionman", update__22cCutSceneTransitionMan);
+#ifdef SKIP_ASM
+// Advances a transition and gives the renderer the TV format part way between the regular and cut-scene ones.
+void cCutSceneTransitionMan::update()
+{
+    if (mNumPause != 0) {
+        return;
+    }
+    if (mCurrentState == kTransitionToRegularMode || mCurrentState == kTransitionToCutSceneMode) {
+        mfCurrentTime += 1.0f / static_cast<float>(cAppMan::getAppMan()->getTimerHz());
+        if (mfCurrentTime > mfLengthOfTime) {
+            if (mCurrentState == kTransitionToRegularMode) {
+                ForceToRegularMode();
+            } else {
+                ForceToCutSceneMode();
+            }
+            return;
+        }
+        float t = mfCurrentTime / mfLengthOfTime;
+        if (mCurrentState == kTransitionToRegularMode) {
+            t = 1.0f - t;
+        }
+        tTVDisplayFormat format;
+        format.mDisplayFormat = mRegularTVFormat.mDisplayFormat;
+        format.mfXAspectAdjust = mRegularTVFormat.mfXAspectAdjust
+            + (mCutSceneTVFormat.mfXAspectAdjust - mRegularTVFormat.mfXAspectAdjust) * t;
+        format.mfYAspectAdjust = mRegularTVFormat.mfYAspectAdjust
+            + (mCutSceneTVFormat.mfYAspectAdjust - mRegularTVFormat.mfYAspectAdjust) * t;
+        format.mfTVYOffset = mRegularTVFormat.mfTVYOffset
+            + (mCutSceneTVFormat.mfTVYOffset - mRegularTVFormat.mfTVYOffset) * t;
+        format.mfTVYScale = mRegularTVFormat.mfTVYScale
+            + (mCutSceneTVFormat.mfTVYScale - mRegularTVFormat.mfTVYScale) * t;
+        D_004A5B80->UnknownVirtual41(format);
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/cutscenetransitionman", FindTVParameters__22cCutSceneTransitionMan);
 #ifdef SKIP_ASM
