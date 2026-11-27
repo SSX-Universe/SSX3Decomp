@@ -7,6 +7,7 @@
 // Only what decompiled code uses is declared. Names and bases from the PSP build.
 class cPositionModifier : public cTransformModifier {
 public:
+    cPositionModifier(const t4Vector& position);
     /* 0x04 */ char Unknown04[0x8C];
 };
 
