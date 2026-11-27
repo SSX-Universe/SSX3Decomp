@@ -3576,6 +3576,7 @@ getScriptCode__C15cWScriptProcessG11tResourceID = 0x00308018; //type:func
 writeToReplayFrame__15cWScriptProcessP15cReplayFramePtr = 0x00308038; //type:func
 readFromReplayFrame__15cWScriptProcessP15cReplayFramePtr = 0x00308118; //type:func
 writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr = 0x00308760; //type:func
+readFromReplayFrame__12cWScriptTaskP15cReplayFramePtr = 0x00308798; //type:func
 __11cWScriptMan = 0x003087D0; //type:func
 _$_11cWScriptMan = 0x003088D8; //type:func
 init__11cWScriptMan = 0x00308988; //type:func

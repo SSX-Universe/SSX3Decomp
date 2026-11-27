@@ -33,6 +33,7 @@ public:
     virtual void taskEnd();
 
     void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
     unsigned int getTaskId() const { return TaskId; }
     void abortTask() { State = kTaskState_End; }
 
