@@ -5826,6 +5826,7 @@ _17cMCOverlayManager$instance = 0x004A2C74;
 _17cMCOverlayManager$mSaveInProgress = 0x004A2C78;
 _12cMoviePlayer$m_isPlaying = 0x004A2E9C;
 _11cCommSystem$mCommSystem = 0x004A2EB8;
+_11cCommSystem$mNumNetConn = 0x004A2EBC;
 _9cGameComm$instance = 0x004A2EEC;
 gSSXAudio = 0x004A3500;
 gpBankManager = 0x004A3614;

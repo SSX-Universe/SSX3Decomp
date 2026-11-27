@@ -4,6 +4,7 @@
 #include "network/dsockchannel.h"
 #include "bx/memman.h"
 #include "netconn.h"
+#include "realmem.h"
 
 INCLUDE_ASM("network/commsystem", construct__11cCommSystem);
 #ifdef SKIP_ASM
@@ -25,6 +26,30 @@ void cCommSystem::destroy()
 #endif
 
 INCLUDE_ASM("network/commsystem", __11cCommSystem);
+#ifdef SKIP_ASM
+cCommSystem::cCommSystem()
+{
+    MUTEX_create(&mCommMsgAllocMutex);
+    MEM_fill(mChannels, 0, sizeof(mChannels));
+    mPool = reinterpret_cast<tCommMsgElem*>(new ("Comm pool", 0x20000000, 0) char[0xFC00]);
+    MEM_fill(mPool, 0, 0xFC00);
+    mFree = mPool;
+    for (int i = 0; i < 255; i++) {
+        mPool[i].link = &mPool[i + 1];
+    }
+    for (int j = 0; j < 1; j++) {
+        mChannels[j] = 0;
+    }
+    mNumNetConn = 0;
+    mActiveNetConn = -1;
+    mNetConnTimeOut = 0;
+    mNetConnError = 0;
+    mBroadBand = false;
+    mInterfaceType = 1;
+    mNetConnState = 1;
+    func_003F3B18("www.ea.com");
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", _$_11cCommSystem);
 #ifdef SKIP_ASM
