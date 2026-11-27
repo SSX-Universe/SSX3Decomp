@@ -408,7 +408,18 @@ void cBuyPopupInfo::initBuySong(const char* name, int cost, int cash)
 
 INCLUDE_ASM("fe/fepopup", func_001CAA18);
 
-INCLUDE_ASM("fe/fepopup", cBuyPopupInfo_initBuyBolt);
+INCLUDE_ASM("fe/fepopup", func_001CAB10__13cBuyPopupInfoPCcii);
+#ifdef SKIP_ASM
+void cBuyPopupInfo::func_001CAB10(const char* name, int cost, int cash)
+{
+    setItemType(GetHashValue32("kT_CMNItemColon"));
+    setItemName(name);
+    setQuestion(GetHashValue32("kT_OVRCMNBuyItem"));
+    setCreditsLeft(-1);
+    setCost(cost);
+    setCash(cash);
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", __16cUIStateBuyPopupP9cUIEngineP8cUIStatec);
 #ifdef SKIP_ASM

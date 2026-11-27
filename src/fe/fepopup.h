@@ -79,6 +79,7 @@ public:
     void setCreditsLeft(int credits) { mCreditsLeft = credits; }
     void initBuySongByCredit(const char* name, int credits);
     void initBuySong(const char* name, int cost, int cash);
+    void func_001CAB10(const char* name, int cost, int cash); // buying an equipment item
     // Element type 2 is a literal string, 3 a string ID.
     void setItemType(unsigned int stringID)
     {
