@@ -430,6 +430,39 @@ INCLUDE_ASM("fe/ovstatemap", setupPlayerIndicator__12cOVState_MAP);
 INCLUDE_ASM("fe/ovstatemap", setupLocalSessionList__12cOVState_MAP);
 
 INCLUDE_ASM("fe/ovstatemap", showIndicators__12cOVState_MAP);
+#ifdef SKIP_ASM
+// Shows the player marker and the session points; the point picked in the menu shows its highlight instead
+// of its icon.
+void cOVState_MAP::showIndicators()
+{
+    if (mpPlayerIcon) {
+        mpPlayerIcon->setVisible(true);
+    }
+    cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("SessionViewPoints")));
+    int selected = 1;
+    if (menu->getSelected()) {
+        selected = menu->getSelected()->getMiscData();
+    }
+    for (int i = 0; i < mSessionPointsOnPic; i++) {
+        int index = selected - 1;
+        if (i == index) {
+            if (mpSessionIcons[i]) {
+                mpSessionIcons[i]->setVisible(false);
+            }
+            if (mpSessionHighlights[i]) {
+                mpSessionHighlights[i]->setVisible(true);
+            }
+        } else {
+            if (mpSessionIcons[i]) {
+                mpSessionIcons[i]->setVisible(true);
+            }
+            if (mpSessionHighlights[i]) {
+                mpSessionHighlights[i]->setVisible(false);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", func_00209FD0);
 
