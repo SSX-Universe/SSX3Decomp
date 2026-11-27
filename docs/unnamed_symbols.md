@@ -92,3 +92,5 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - `0x0028F768` `cSSXAudio::func_0028F768()`: starts the load screen's looping sound (bank 13, patch 0); called by `cGameLoadScreen::gainFocus`. Real name unknown.
 - `D_00440ED0` (be/beintscore): `short [8][3]`, the career highlight thresholds per eBEChallengeType, read by `cBEScoreInterface::processHighlight` (see docs/notes/data.md). No name known.
 - `func_003E8FD0` (DirtySock lobby API, 0x3E8FD0): takes the lobby API reference and a `LobbyApiMsgT*`; `LobbyMan::onincomingmsg` forwards to it with the reference at +0x54. Real name unknown (declared `void` in dirtysock/lobbyapi.h).
+- `0x002F1A08` `func_002F1A08(void*)` (visualfx/attachedemitterfx): update on the object at cRider+0x88C, called by cRider::updateSplitMiscFX.
+- `0x002ECF78` `func_002ECF78(void*)`: update on the object at cRider+0x890, called by cRider::updateSplitMiscFX.
