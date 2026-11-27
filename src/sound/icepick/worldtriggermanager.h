@@ -68,6 +68,7 @@ public:
     cWorldTriggerInstance* GetFreeInstance();
     bool PlayingTriggerInstance(int objectRef, int volNum, cWorldTriggerInstance* skip);
     bool AfterCollisionTrigger(int trigger);
+    bool ObjectHit(int objectRef);
     void Reset();
     void StopAllTriggers();
     void ResetStates();
@@ -76,7 +77,7 @@ public:
     void SwapTriggerToString(int type, char* text);
 
     /* 0x000 */ cWorldTriggerInstance* m_aWorldTriggerInstances;
-    /* 0x004 */ char Unknown004[0x320]; // mHitObjects[200]
+    /* 0x004 */ int mHitObjects[200];
     /* 0x324 */ int mNumHitObjects;
     /* 0x328 */ int mLastHitObject;
     /* 0x32C */ int mLastHitObjectChecked;
