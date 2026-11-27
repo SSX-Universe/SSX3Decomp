@@ -313,6 +313,7 @@ struct tBEGrabPointsDB { // size 0x8
 
 class cBELibrary {
 public:
+    cBELibrary();
     ~cBELibrary();
     static cBEProfileLib profileLib[][10]; // [profile][character] on the PS2 (cBEProfileLib[4] in the PSP)
     void newProfile(char profile);

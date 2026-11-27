@@ -1,10 +1,32 @@
 #include "common.h"
 #include "be/be.h"
 #include "be/belibrary.h"
+#include "be/bestatepre.h"
+#include "be/bestaterace.h"
+#include "be/bestatepost.h"
+#include "bx/memman.h"
 #include "be/beintplayer.h"
 #include "replay/frameptr.h"
 
 INCLUDE_ASM("be/be", getBE__3cBE);
+#ifdef SKIP_ASM
+// Creates the back end, its library and its three states on first use.
+cBE* cBE::getBE()
+{
+    if (instance == 0) {
+        instance = new ("BE", 0, 0) cBE;
+        library = new ("BELibrary", 0, 0) cBELibrary;
+        aBEState[kBESTATE_PRERACE] = cBEPreRaceState::getState(kBESTATE_PRERACE);
+        aBEState[kBESTATE_RACE] = cBERaceState::getState(kBESTATE_RACE);
+        aBEState[kBESTATE_POSTRACE] = cBEPostRaceState::getState(kBESTATE_POSTRACE);
+        currentState = kBESTATE_PRERACE;
+        aBEState[kBESTATE_PRERACE]->onEnter();
+        cBEState::setBE(instance);
+        BEInitialized = true;
+    }
+    return instance;
+}
+#endif
 
 INCLUDE_ASM("be/be", func_0014DD48);
 

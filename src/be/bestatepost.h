@@ -8,6 +8,7 @@
 class cBEPostRaceState : public cBEState {
 public:
     cBEPostRaceState();
+    static cBEState* getState(eBE_State state);
     virtual cBEInterface* getInterface(eBE_Interface kind);
 };
 
