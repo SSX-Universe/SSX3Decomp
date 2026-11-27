@@ -37,6 +37,7 @@ public:
     ~cEffectModifier();
     virtual void update();
     virtual void render();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     static int EffectCount;
 
@@ -53,6 +54,7 @@ public:
     ~cParticleModifier();
     void update();
     void render();
+    void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x010 */ t4Matrix Transform;
     /* 0x050 */ cStaticEmitter Emitter;

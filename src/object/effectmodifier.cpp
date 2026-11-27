@@ -1,4 +1,5 @@
 #include "common.h"
+#include "object/particlenode.h"
 #include "object/effectmodifier.h"
 #include "replay/frameptr.h"
 
@@ -114,6 +115,19 @@ void cParticleModifier::render()
 #endif
 
 INCLUDE_ASM("object/effectmodifier", writeToReplayFrame__17cParticleModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// A finished effect saves only that it is complete.
+void cParticleModifier::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cEffectModifier::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(&Complete), sizeof(Complete));
+    if (!Complete) {
+        data->write(reinterpret_cast<const char*>(ParticleData), sizeof(tParticleData));
+        data->write(reinterpret_cast<const char*>(&Transform), sizeof(Transform));
+        Emitter.writeToReplayFrame(data);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/effectmodifier", func_00345C90);
 
