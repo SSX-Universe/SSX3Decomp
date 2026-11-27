@@ -44,7 +44,13 @@ void cPathSys::loadPaths(const char* fileName)
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", saveFilename__8cPathSysPCc);
+INCLUDE_ASM("path/pathsys", isPathfileLoaded__8cPathSys);
+#ifdef SKIP_ASM
+bool cPathSys::isPathfileLoaded()
+{
+    return m_bIsFileLoaded;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", resolvePaths__8cPathSys);
 #ifdef SKIP_ASM
