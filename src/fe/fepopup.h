@@ -2,6 +2,7 @@
 #define FE_FEPOPUP_H
 
 #include "common.h"
+#include "bx/bxstring.h"
 #include "ui/uistate.h"
 #include "vector.h"
 #include "ui/uimenu.h"
@@ -53,6 +54,7 @@ enum ePopupBackground {
 // What a popup shows. Only the members used by decompiled code are declared.
 class cPopupInfo {
 public:
+    virtual ~cPopupInfo(); // retail's out-of-line copy is in fe/festatenetmainmenu
     tPopupElement* getPopupOptionNames(int index);
     tConfirmElement* getPopupConfirmation(int index);
 
@@ -67,6 +69,8 @@ public:
     /* 0x90 */ int miLayerOffset;
     /* 0x94 */ char Unknown94[0x2C];
     /* 0xC0 */ ePopupBackground meBackgroundType; // PSP 0xB8
+    /* 0xC4 */ int miMaxChars;                    // PSP 0xBC
+    /* 0xC8 */ // vtable pointer
 };
 
 // What the buy popup shows (PSP layout). Size 0x24.
@@ -153,7 +157,7 @@ public:
     /* 0x078 */ cUIText* mpPostText;
     /* 0x07C */ char Unknown07C[0x40];
     /* 0x0BC */ cPopupInfo info;
-    /* 0x180 */ char Unknown180[0x2C];
+    /* 0x188 */ char Unknown188[0x24];
     /* 0x1AC */ t3Vector mvPosButtons;
     /* 0x1B8 */ t3Vector mvPosTitle;
     /* 0x1C4 */ char Unknown1C4[0x9C];
@@ -162,7 +166,9 @@ public:
     /* 0x278 */ t3Vector mvCurrentScale; // PSP 0x270
     /* 0x284 */ char Unknown284[0xC];
     /* 0x290 */ t3Vector mvButtonOffset;
-    /* 0x29C */ char Unknown29C[0x1C];
+    /* 0x29C */ char Unknown29C[0x14];
+    /* 0x2B0 */ cBXString mszInputText;
+    /* 0x2B4 */ cBXString mszStaticText;
     /* 0x2B8 */ bool mbShowing;
     /* 0x2BC */ bool mbFirstGainTran;
     /* 0x2C0 */ bool mbPassUpdate;

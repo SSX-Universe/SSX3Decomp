@@ -382,7 +382,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001C55F8);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C5630);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C5750);
+INCLUDE_ASM("fe/festatenetmainmenu", _$_10cPopupInfo);
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_00465E58);
 
