@@ -41,6 +41,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and their language numbers (`char[]`), indexed by file number in `cFELocale::addFile`.
 
 - `D_004A4A70` (char, dirtysock/tags): the tag field separator that TagFieldDivider swaps.
+- `D_00495FC0`, `D_004960C0` (unsigned char[256] each, dirtysock/tags): the high and low hex digit of every byte value; TagFieldSetBinary uses them.
 
 | # | Symbol | Address | Seen in | Note |
 |---|---|---|---|---|
