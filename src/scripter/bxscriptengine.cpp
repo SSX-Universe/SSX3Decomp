@@ -38,6 +38,43 @@ void cBXScriptEngine::PurgeBXEngine()
 #endif
 
 INCLUDE_ASM("scripter/bxscriptengine", Update__15cBXScriptEngine);
+#ifdef SKIP_ASM
+// Advances the sequencer and the requests still waiting for their script data.
+void cBXScriptEngine::Update()
+{
+    mpInSeq->UpdateFrame();
+    for (int i = 0; i < 16; i++) {
+        tScriptRequestInfo* request = &mScriptRequests[i];
+        switch (request->requestType) {
+        case keScriptRequestType_Unused:
+            break;
+        case keScriptRequestType_Animation:
+            switch (request->state) {
+            case keScriptRequestState_DataPending:
+                UpdatePendingRequestState(request);
+                break;
+            case keScriptRequestState_Ready:
+            case keScriptRequestState_Playing:
+            case keScriptRequestState_Paused:
+                // The PSP build asserts that no load is pending here. The assert compiles to nothing in retail,
+                // but retail only keeps its jump table with the test in the source.
+                if (request->loadPending != 0) {
+                }
+                break;
+            // The PSP build rejects these two, like every other state.
+            case keScriptRequestState_Invalid:
+            case keScriptRequestState_PlayPending:
+                break;
+            default:
+                break;
+            }
+            break;
+        default:
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", AttachScript__15cBXScriptEnginePvi);
 #ifdef SKIP_ASM
