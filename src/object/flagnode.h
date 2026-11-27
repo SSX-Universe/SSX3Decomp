@@ -35,6 +35,7 @@ public:
     void PurgeMesh();
 
     bool SameKind(tFlagState* state, tInstanceRecord* instance);
+    void AddFlag(tFlagState* state, tInstanceRecord* instance);
 
     // The sets take turns updating their grids, over two frames.
     static int mgFrameToUpdateGridCounter;
@@ -57,6 +58,7 @@ public:
     virtual void render();
     virtual void writeToReplayFrame(cBxReplayFrame* frame);
     virtual void readFromReplayFrame(cBxReplayFrame* frame);
+    void AddFlag(tInstanceRecord* instance, tFlagState* state);
     void RemoveFlag(tInstanceRecord* instance);
 
     /* 0x10 */ float mCurrentWindFactor;
