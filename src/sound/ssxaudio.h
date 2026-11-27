@@ -42,6 +42,11 @@ public:
     void Avalanche(bool active);
     bool ReplayMode();
     void RestartEvent();
+    void ResetAudioVariables();
+    // Unnamed; see docs/unnamed_symbols.md.
+    int func_002A4040();
+    int func_00295028(int unknown1, int unknown2);
+    void func_00295628(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5);
     void ResumeSFX();
     void ResumeAudio();
     void func_002A4550(); // clears the speech state at 0x5740-0x5788; see docs/unnamed_symbols.md
