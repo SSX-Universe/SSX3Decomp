@@ -49,6 +49,9 @@ public:
     cFont* getFont();
     void deleteText();
     char getNumTextLines();
+    void updateLocale();
+    bool isEllipses() const { return mAttrText.mEllipses; }
+    void setUnicodeStringWrap(const unsigned short* string);
     void setAsciiStringPrivate(const char* string);
     void setUnicodeStringPrivate(const unsigned short* string);
     const char* getAsciiString() const;
