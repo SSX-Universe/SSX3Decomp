@@ -129,7 +129,7 @@ public:
     virtual void UnknownVirtual47();
     virtual void UnknownVirtual48();
     virtual void UnknownVirtual49();
-    virtual void UnknownVirtual50();
+    virtual void RemoveTexture(int textureId);
     virtual void UnknownVirtual51();
     virtual void UnknownVirtual52();
     virtual void UnknownVirtual53();
