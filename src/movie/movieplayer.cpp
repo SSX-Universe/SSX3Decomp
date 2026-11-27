@@ -4,6 +4,32 @@
 #include "render/graphicsman.h"
 
 INCLUDE_ASM("movie/movieplayer", purge__12cMoviePlayer);
+#ifdef SKIP_ASM
+// Closes the movie: hands back the frame, then frees the video driver and the AV player.
+void cMoviePlayer::purge()
+{
+    if (m_pPlayer != 0 && m_pVd != 0) {
+        D_004A5B80->UnknownVirtual19();
+    }
+    if (mbNewFrame && mpCurrFrame != 0) {
+        m_pPlayer->GetDecoder()->ReleaseFrame(mpCurrFrame);
+    }
+    if (m_pVd != 0) {
+        delete m_pVd;
+        m_pVd = 0;
+        m_isPlaying--;
+    }
+    if (m_pPlayer != 0) {
+        delete m_pPlayer;
+        m_pPlayer = 0;
+    }
+    mbMovieFinished = false;
+    mbReDraw = false;
+    mbPaused = false;
+    mpCurrFrame = 0;
+    mbNewFrame = false;
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", startPlay__12cMoviePlayer);
 #ifdef SKIP_ASM
