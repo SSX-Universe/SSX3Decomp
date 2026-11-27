@@ -54,6 +54,7 @@ public:
 // What the buy popup shows (PSP layout). Size 0x24.
 class cBuyPopupInfo {
 public:
+    cBuyPopupInfo() { clear(); }
     void clear();
     void setCost(int cost) { mCost = cost; }
     void setCash(int cash) { mMoney = cash; }
@@ -86,6 +87,7 @@ public:
 
 class cUIStateBuyPopup : public cUIState {
 public:
+    cUIStateBuyPopup(cUIEngine* engine, cUIState* parentState, char userNum);
     virtual void onCreateScreen();
     void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event);

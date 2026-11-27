@@ -6,6 +6,7 @@
 #include "bx/hashname.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
+#include "fe/fecustom.h"
 
 INCLUDE_ASM("fe/fepopup", func_001C5780);
 
@@ -379,6 +380,19 @@ INCLUDE_ASM("fe/fepopup", func_001CAA18);
 INCLUDE_ASM("fe/fepopup", cBuyPopupInfo_initBuyBolt);
 
 INCLUDE_ASM("fe/fepopup", __16cUIStateBuyPopupP9cUIEngineP8cUIStatec);
+#ifdef SKIP_ASM
+cUIStateBuyPopup::cUIStateBuyPopup(cUIEngine* engine, cUIState* parentState, char userNum)
+    : cUIState(engine, parentState)
+{
+    mHashName = 7;
+    mUserNum = userNum;
+    cFECustom* custom = static_cast<cFECustom*>(getEngine()->getCustomInterface());
+    if (custom) {
+        mCtrlBits = custom->getPlayerCtrlMask(userNum);
+    }
+    mInfo.clear();
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", onCreateScreen__16cUIStateBuyPopup);
 #ifdef SKIP_ASM
