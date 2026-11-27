@@ -35,6 +35,7 @@ public:
     static cBENewPlayerInterface* getThis();
 
     static cBENewPlayerInterface* instance;
+    static cBEPlayerDB tempPlayers[]; // the players being edited; discard() copies cBELibrary::playerDB back in
     static int getPlayerID(int rider);
     eBELocationID getLastHub(int rider) const;
     void setLastHub(int rider, eBELocationID hub);

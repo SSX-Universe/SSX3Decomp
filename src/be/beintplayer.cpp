@@ -53,7 +53,7 @@ int cBENewPlayerInterface::isFirstTimeWC(int rider) const
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int player = getPlayerID(rider);
-    return cBELibrary::profileLib[profile][cBELibrary::playerDB[player].cCharacterID].bFirstTimeWorldCircuit;
+    return cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID].bFirstTimeWorldCircuit;
 }
 #endif
 
@@ -63,7 +63,7 @@ void cBENewPlayerInterface::setIsFirstTimeWC(int rider, bool value)
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int player = getPlayerID(rider);
-    cBELibrary::profileLib[profile][cBELibrary::playerDB[player].cCharacterID].bFirstTimeWorldCircuit = value;
+    cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID].bFirstTimeWorldCircuit = value;
 }
 #endif
 
@@ -110,7 +110,7 @@ eBELocationID cBENewPlayerInterface::getLastHub(int rider) const
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int player = getPlayerID(rider);
-    return cBELibrary::profileLib[profile][cBELibrary::playerDB[player].cCharacterID].locLastHub;
+    return cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID].locLastHub;
 }
 #endif
 
@@ -122,7 +122,7 @@ void cBENewPlayerInterface::setLastHub(int rider, eBELocationID hub)
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int player = getPlayerID(rider);
-    cBELibrary::profileLib[profile][cBELibrary::playerDB[player].cCharacterID].locLastHub = hub;
+    cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID].locLastHub = hub;
 }
 #endif
 
@@ -134,7 +134,7 @@ int cBENewPlayerInterface::getHumanRider(bool second)
     int found = 0;
     for (int rider = 0; rider < 6; rider++)
     {
-        if (cBELibrary::playerDB[getPlayerID(rider)].iControllerID >= 0)
+        if (tempPlayers[getPlayerID(rider)].iControllerID >= 0)
         {
             if (!second || found == 1)
             {
@@ -155,7 +155,7 @@ INCLUDE_ASM("be/beintplayer", setPlayerName__21cBENewPlayerInterfaceiPCc);
 #ifdef SKIP_ASM
 void cBENewPlayerInterface::setPlayerName(int player, const char* name)
 {
-    strncpy(cBELibrary::playerDB[player].strUserName, name, 12);
+    strncpy(tempPlayers[player].strUserName, name, 12);
 }
 #endif
 
@@ -165,7 +165,7 @@ INCLUDE_ASM("be/beintplayer", getPlayerName__C21cBENewPlayerInterfacei);
 // The player's name; an empty one is replaced with the localised default ("Player N").
 const char* cBENewPlayerInterface::getPlayerName(int player) const
 {
-    char* name = cBELibrary::playerDB[player].strUserName;
+    char* name = tempPlayers[player].strUserName;
     if (strlen(name) == 0)
     {
         unsigned short text[104];
@@ -181,11 +181,11 @@ INCLUDE_ASM("be/beintplayer", setRiderCtrlID__21cBENewPlayerInterfaceii);
 void cBENewPlayerInterface::setRiderCtrlID(int rider, int ctrlID)
 {
     int player = getPlayerID(rider);
-    cBELibrary::playerDB[player].iControllerID = ctrlID;
+    tempPlayers[player].iControllerID = ctrlID;
     if (ctrlID >= 0)
     {
-        cBELibrary::playerDB[player].iHumanID = player;
-        cBELibrary::playerDB[player].iIsMissionMan = false;
+        tempPlayers[player].iHumanID = player;
+        tempPlayers[player].iIsMissionMan = false;
     }
 }
 #endif
@@ -195,7 +195,7 @@ INCLUDE_ASM("be/beintplayer", getRiderCtrlID__C21cBENewPlayerInterfacei);
 int cBENewPlayerInterface::getRiderCtrlID(int rider) const
 {
     int player = getPlayerID(rider);
-    return cBELibrary::playerDB[player].iControllerID;
+    return tempPlayers[player].iControllerID;
 }
 #endif
 
@@ -203,11 +203,11 @@ INCLUDE_ASM("be/beintplayer", setPlayerCtrlID__21cBENewPlayerInterfaceii);
 #ifdef SKIP_ASM
 void cBENewPlayerInterface::setPlayerCtrlID(int player, int ctrlID)
 {
-    cBELibrary::playerDB[player].iControllerID = ctrlID;
+    tempPlayers[player].iControllerID = ctrlID;
     if (ctrlID >= 0)
     {
-        cBELibrary::playerDB[player].iHumanID = player;
-        cBELibrary::playerDB[player].iIsMissionMan = false;
+        tempPlayers[player].iHumanID = player;
+        tempPlayers[player].iIsMissionMan = false;
     }
 }
 #endif
@@ -216,7 +216,7 @@ INCLUDE_ASM("be/beintplayer", getPlayerCtrlID__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
 int cBENewPlayerInterface::getPlayerCtrlID(int player) const
 {
-    return cBELibrary::playerDB[player].iControllerID;
+    return tempPlayers[player].iControllerID;
 }
 #endif
 
@@ -225,13 +225,13 @@ INCLUDE_ASM("be/beintplayer", setRiderCharID__21cBENewPlayerInterfaceii);
 void cBENewPlayerInterface::setRiderCharID(int rider, int charID)
 {
     int player = getPlayerID(rider);
-    if (cBELibrary::playerDB[player].iIsMissionMan == 1)
+    if (tempPlayers[player].iIsMissionMan == 1)
     {
-        cBELibrary::playerDB[player].cCharacterID = cBELibrary::playerDB[0].cCharacterID;
+        tempPlayers[player].cCharacterID = tempPlayers[0].cCharacterID;
     }
     else
     {
-        cBELibrary::playerDB[player].cCharacterID = charID;
+        tempPlayers[player].cCharacterID = charID;
     }
 }
 #endif
@@ -241,7 +241,7 @@ INCLUDE_ASM("be/beintplayer", getRiderCharID__C21cBENewPlayerInterfacei);
 int cBENewPlayerInterface::getRiderCharID(int rider) const
 {
     int player = getPlayerID(rider);
-    return cBELibrary::playerDB[player].cCharacterID;
+    return tempPlayers[player].cCharacterID;
 }
 #endif
 
@@ -249,7 +249,7 @@ INCLUDE_ASM("be/beintplayer", setRiderCheatCharID__21cBENewPlayerInterfaceii);
 #ifdef SKIP_ASM
 void cBENewPlayerInterface::setRiderCheatCharID(int rider, int cheatCharID)
 {
-    cBELibrary::playerDB[getPlayerID(rider)].cCheatCharacterID = cheatCharID;
+    tempPlayers[getPlayerID(rider)].cCheatCharacterID = cheatCharID;
 }
 #endif
 
@@ -258,7 +258,7 @@ INCLUDE_ASM("be/beintplayer", getRiderCheatCharID__C21cBENewPlayerInterfacei);
 int cBENewPlayerInterface::getRiderCheatCharID(int rider) const
 {
     int player = getPlayerID(rider);
-    return cBELibrary::playerDB[player].cCheatCharacterID;
+    return tempPlayers[player].cCheatCharacterID;
 }
 #endif
 
@@ -267,13 +267,13 @@ INCLUDE_ASM("be/beintplayer", setPlayerCharID__21cBENewPlayerInterfaceii);
 // A mission man always uses the first player's character.
 void cBENewPlayerInterface::setPlayerCharID(int player, int charID)
 {
-    if (cBELibrary::playerDB[player].iIsMissionMan == 1)
+    if (tempPlayers[player].iIsMissionMan == 1)
     {
-        cBELibrary::playerDB[player].cCharacterID = cBELibrary::playerDB[0].cCharacterID;
+        tempPlayers[player].cCharacterID = tempPlayers[0].cCharacterID;
     }
     else
     {
-        cBELibrary::playerDB[player].cCharacterID = charID;
+        tempPlayers[player].cCharacterID = charID;
     }
 }
 #endif
@@ -282,7 +282,7 @@ INCLUDE_ASM("be/beintplayer", getPlayerCharID__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
 int cBENewPlayerInterface::getPlayerCharID(int player) const
 {
-    return cBELibrary::playerDB[player].cCharacterID;
+    return tempPlayers[player].cCharacterID;
 }
 #endif
 
@@ -292,7 +292,7 @@ INCLUDE_ASM("be/beintplayer", getPlayerCheatCharID__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
 int cBENewPlayerInterface::getPlayerCheatCharID(int player) const
 {
-    return cBELibrary::playerDB[player].cCheatCharacterID;
+    return tempPlayers[player].cCheatCharacterID;
 }
 #endif
 
@@ -308,7 +308,7 @@ INCLUDE_ASM("be/beintplayer", getControllerMapping__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
 int cBENewPlayerInterface::getControllerMapping(int rider) const
 {
-    return cBELibrary::playerDB[getPlayerID(rider)].cControlMap;
+    return tempPlayers[getPlayerID(rider)].cControlMap;
 }
 #endif
 
@@ -316,7 +316,7 @@ INCLUDE_ASM("be/beintplayer", setControllerMapping__21cBENewPlayerInterfaceii);
 #ifdef SKIP_ASM
 void cBENewPlayerInterface::setControllerMapping(int rider, int controlMap)
 {
-    cBELibrary::playerDB[getPlayerID(rider)].cControlMap = controlMap;
+    tempPlayers[getPlayerID(rider)].cControlMap = controlMap;
 }
 #endif
 
@@ -343,7 +343,7 @@ INCLUDE_ASM("be/beintplayer", isMissionMan__21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
 bool cBENewPlayerInterface::isMissionMan(int rider)
 {
-    return cBELibrary::playerDB[getPlayerID(rider)].iIsMissionMan;
+    return tempPlayers[getPlayerID(rider)].iIsMissionMan;
 }
 #endif
 
@@ -352,8 +352,8 @@ INCLUDE_ASM("be/beintplayer", setToMissionMan__21cBENewPlayerInterfacei);
 // The mission character takes player 0's character.
 void cBENewPlayerInterface::setToMissionMan(int rider)
 {
-    cBELibrary::playerDB[getPlayerID(rider)].cCharacterID = cBELibrary::playerDB[0].cCharacterID;
-    cBELibrary::playerDB[getPlayerID(rider)].iIsMissionMan = true;
+    tempPlayers[getPlayerID(rider)].cCharacterID = tempPlayers[0].cCharacterID;
+    tempPlayers[getPlayerID(rider)].iIsMissionMan = true;
 }
 #endif
 
@@ -362,8 +362,8 @@ INCLUDE_ASM("be/beintplayer", resetFromMissionMan__21cBENewPlayerInterfacei);
 // Turns a mission rider back into a normal player.
 void cBENewPlayerInterface::resetFromMissionMan(int rider)
 {
-    cBELibrary::playerDB[getPlayerID(rider)].cCharacterID = 0;
-    cBELibrary::playerDB[getPlayerID(rider)].iIsMissionMan = 0;
+    tempPlayers[getPlayerID(rider)].cCharacterID = 0;
+    tempPlayers[getPlayerID(rider)].iIsMissionMan = 0;
 }
 #endif
 

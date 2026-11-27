@@ -5658,8 +5658,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::setLastHub(int, eBELocationID)` | Partial | 96.47% | 136 |
 | `cBENewPlayerInterface::setRiderCtrlID(int, int)` | Matching | 96.43% | 112 |
 | `cBENewPlayerInterface::setToMissionMan(int)` | Matching | 96.43% | 112 |
+| `cBENewPlayerInterface::defaultCtrl` | Matching | 95.83% | 96 |
 | `cBENewPlayerInterface::setRiderCharID(int, int)` | Matching | 95.83% | 96 |
-| `cBENewPlayerInterface::defaultCtrl` | Matching | 95.42% | 96 |
 | `cBENewPlayerInterface::setPlayerCtrlID(int, int)` | Matching | 95.00% | 80 |
 | `cBENewPlayerInterface::getPlayerName(int) const` | Partial | 94.27% | 176 |
 | `cBENewPlayerInterface::getControllerMapping(int) const` | Matching | 93.75% | 64 |
@@ -5747,10 +5747,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_0014A078()` | Matching | 100.00% | 8 |
 | `func_0014A180()` | Matching | 100.00% | 8 |
-| `cBELibrary::getRiderIndex(int)` | Matching | 99.00% | 80 |
-| `cBELibrary::getCheatCharacterID(int)` | Matching | 98.33% | 48 |
+| `cBELibrary::getRiderIndex(int)` | Matching | 99.50% | 80 |
+| `cBELibrary::getCheatCharacterID(int)` | Matching | 99.17% | 48 |
 | `cBELibrary::getScoreType(eBELocationID, eBEGameEvent)` | Matching | 96.67% | 120 |
-| `cBELibrary::getProfileIndex(int)` | Matching | 94.00% | 80 |
+| `cBELibrary::getProfileIndex(int)` | Matching | 94.50% | 80 |
 
 ### `be/beprofilelib`
 
