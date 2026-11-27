@@ -86,6 +86,7 @@ public:
     void reset();
     void clearGraftingMask() { GraftingMask = ~0ul; }
     void updateAnimation(float timeWarp, bool minimalOnly);
+    void setupAnimation(bool minimalOnly);
     void expireAnimation();
     void blendOutAll(tAIAnimSequencerID sequencer, float blendTime);
     static void initAIAnimEventMap();

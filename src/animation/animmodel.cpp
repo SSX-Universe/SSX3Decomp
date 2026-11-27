@@ -100,7 +100,7 @@ void cAnimModel::addAnimMinPart(int partID)
 
 INCLUDE_ASM("animation/animmodel", func_0030ECD8);
 
-INCLUDE_ASM("animation/animmodel", func_0030F2B0);
+INCLUDE_ASM("animation/animmodel", blend__10cAnimModeliPC15tAnimBlendFrameb);
 
 INCLUDE_ASM("animation/animmodel", func_00310120__10cAnimModeliP5tPose);
 

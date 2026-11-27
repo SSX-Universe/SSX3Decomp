@@ -124,6 +124,18 @@ INCLUDE_ASM("animation/rideranimbase", updateAnimation__14cRiderAnimBasefb);
 INCLUDE_ASM("animation/rideranimbase", expireAnimation__14cRiderAnimBase);
 
 INCLUDE_ASM("animation/rideranimbase", setupAnimation__14cRiderAnimBaseb);
+#ifdef SKIP_ASM
+// Gathers every sequencer's blend frames and poses the model with them.
+void cRiderAnimBase::setupAnimation(bool minimalOnly)
+{
+    int numFrames = 0;
+    tAnimBlendFrame frames[64];
+    for (int i = 0; i < kSEQR_Num; i++) {
+        numFrames += Sequencer[i].getAnimBlendFrames(&frames[numFrames], 64 - numFrames);
+    }
+    AnimModel->blend(numFrames, frames, minimalOnly);
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", getAIAnimFrame__14cRiderAnimBase9tAIAnimIDfG7tAnimID);
 
