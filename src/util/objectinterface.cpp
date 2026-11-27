@@ -5,6 +5,7 @@
 #include "main/ssxapp.h"
 #include "camera/camera.h"
 #include "wscript/wscriptman.h"
+#include "world/world.h"
 
 INCLUDE_ASM("util/objectinterface", runExpireScript__16cObjectInterfaceP15tInstanceRecord);
 #ifdef SKIP_ASM
@@ -49,6 +50,12 @@ INCLUDE_ASM("util/objectinterface", func_002D1B58);
 INCLUDE_ASM("util/objectinterface", func_002D1BA0);
 
 INCLUDE_ASM("util/objectinterface", getWorld__16cObjectInterface);
+#ifdef SKIP_ASM
+cWorld* cObjectInterface::getWorld()
+{
+    return cWorld::getTheWorld();
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", getNash__16cObjectInterface);
 #ifdef SKIP_ASM
