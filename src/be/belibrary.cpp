@@ -1,9 +1,58 @@
 #include "common.h"
 #include "be/belibrary.h"
+#include "be/beintnewrace.h"
+#include "be/beintplayer.h"
+#include "be/beintcharacter.h"
+#include "be/beintstat.h"
+#include "be/beintoption.h"
+#include "be/beintsavefile.h"
+#include "be/beintbagt.h"
+#include "be/beintnetwork.h"
+#include "be/beintscore.h"
+#include "be/beintmission.h"
+#include "be/beintecon.h"
+#include "be/beintaggression.h"
+
+// The instances of the interfaces at slots 9 and 13 (see docs/unnamed_symbols.md).
+extern cBEInterface* D_004A11C8;
+extern cBEInterface* D_004A1264;
 
 INCLUDE_ASM("be/belibrary", __10cBELibrary);
 
 INCLUDE_ASM("be/belibrary", _$_10cBELibrary);
+#ifdef SKIP_ASM
+// Frees the back end interfaces.
+cBELibrary::~cBELibrary()
+{
+    delete cBENewRaceInterface::instance;
+    cBENewRaceInterface::instance = 0;
+    delete cBENewPlayerInterface::instance;
+    cBENewPlayerInterface::instance = 0;
+    delete cBECharacterInterface::instance;
+    cBECharacterInterface::instance = 0;
+    delete cBEStatInterface::instance;
+    cBEStatInterface::instance = 0;
+    delete cBEOptionInterface::instance;
+    cBEOptionInterface::instance = 0;
+    cBESaveInterface::purgeInterface();
+    delete cBEBAGTInterface::instance;
+    cBEBAGTInterface::instance = 0;
+    delete cBENetworkInterface::instance;
+    cBENetworkInterface::instance = 0;
+    delete cBEScoreInterface::instance;
+    cBEScoreInterface::instance = 0;
+    delete D_004A11C8;
+    D_004A11C8 = 0;
+    delete cBEMissionInterface::instance;
+    cBEMissionInterface::instance = 0;
+    delete cBEEconInterface::instance;
+    cBEEconInterface::instance = 0;
+    delete cBEAggressionInterface::instance;
+    cBEAggressionInterface::instance = 0;
+    delete D_004A1264;
+    D_004A1264 = 0;
+}
+#endif
 
 INCLUDE_ASM("be/belibrary", newProfile__10cBELibraryc);
 

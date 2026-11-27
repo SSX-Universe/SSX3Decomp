@@ -11,6 +11,7 @@ public:
     virtual void submit();
     virtual void discard();
     static cBESaveInterface* getThis();
+    static void purgeInterface();
     char* generateSaveGame();
     static int getSaveGameSize();
 

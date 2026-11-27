@@ -163,3 +163,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_00294F78__9cSSXAudioi` (0x00294F78): cSSXAudio method taking an int; cOVStateHiScoreList::onCreateScreen calls it with 0xE.
 
 - `0x00190A08` `cFEStateRiderBio::func_00190A08()` and `0x00190CD8` `cFEStateRiderBio::func_00190CD8()` (fe/festateriderbio): called at the end of `onCreateScreen` to fill the screen.
+- D_004A11C8 and D_004A1264: small-data instance pointers of two unnamed back end interfaces (by their place in cBELibrary::~cBELibrary, slots 9 and 13 of eBE_Interface).
