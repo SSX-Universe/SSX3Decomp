@@ -60,9 +60,23 @@ INCLUDE_ASM("be/beintmission", getCurrentCollectByType__C19cBEMissionInterfaceiU
 
 INCLUDE_ASM("be/beintmission", getCurrentCollectForSection__C19cBEMissionInterfacei13eBELocationID);
 
-INCLUDE_ASM("be/beintmission", cBEMissionInterface_getCurrentCollectForPeak);
-
 INCLUDE_ASM("be/beintmission", getCurrentCollectForPeak__C19cBEMissionInterfacei9eBEPeakID);
+
+INCLUDE_ASM("be/beintmission", func_00153688__C19cBEMissionInterfacei13eBECharacters9eBEPeakID);
+#ifdef SKIP_ASM
+int cBEMissionInterface::func_00153688(int profile, eBECharacters character, eBEPeakID peak) const
+{
+    int total = 0;
+    for (int kind = 0; kind < 1; kind++) {
+        for (int i = 0; i < 22; i++) {
+            if (cBELibrary::locationDB[i].segmentID == peak) {
+                total += cBELibrary::profileLib[profile][character].mCollectibles[i][kind].cTotalCollected;
+            }
+        }
+    }
+    return total;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getCurrentCollectForPeakByChar__C19cBEMissionInterfacei13eBECharacters9eBEPeakID);
 
