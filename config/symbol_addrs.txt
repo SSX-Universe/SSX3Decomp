@@ -4000,6 +4000,7 @@ __15cAIFwdDiffCache = 0x00327810; //type:func
 _$_15cAIFwdDiffCache = 0x00327828; //type:func
 Init__15cAIFwdDiffCachei = 0x00327890; //type:func
 __as__12bxSphereTreeRC12bxSphereTree = 0x00327CC8; //type:func
+remnode__Q24nash4CellQ24nash8NodeTypePQ24nash4NodeRCQ24nash7CellKeyT3 = 0x003284B8; //type:func
 addnode__Q24nash4CellQ24nash8NodeTypePQ24nash4NodeRCQ24nash7CellKeyT3 = 0x00328660; //type:func
 movenode__Q24nash4CellQ24nash8NodeTypePQ24nash4NodeRCQ24nash7CellKeyN23 = 0x00328808; //type:func
 addnode__Q24nash6OctantQ24nash8NodeTypePQ24nash4NodeRCQ24nash7CellKey = 0x00328C20; //type:func
