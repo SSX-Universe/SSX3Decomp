@@ -52,6 +52,17 @@ enum GMDisplayFormat {
     GM_ANIMORPHIC = 2,
 };
 
+struct SHAPE;
+
+// How a texture added to the graphics manager is held (PSP names).
+enum eGMTexLockType {
+    GM_TEXTYPE_DYNAMIC = 0,
+    GM_TEXTYPE_LOCKED = 1,
+    GM_TEXTYPE_LOCKED8H = 2,
+    GM_TEXTYPE_WINDOW = 3,
+    GM_TEXTYPE_VRAM = 4,
+};
+
 struct tTVDisplayFormat { // size 0x14
     /* 0x00 */ GMDisplayFormat mDisplayFormat;
     /* 0x04 */ float mfTVYOffset;
@@ -160,7 +171,7 @@ public:
     virtual void UnknownVirtual43();
     virtual void UnknownVirtual44();
     virtual void UnknownVirtual45();
-    virtual void UnknownVirtual46();
+    virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType, bool flag, int index); // slot 46 (PSP name)
     virtual void UnknownVirtual47();
     virtual void UnknownVirtual48();
     virtual void UnknownVirtual49();
