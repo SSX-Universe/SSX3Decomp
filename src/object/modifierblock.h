@@ -8,6 +8,7 @@
 #include "object/railmodifier.h"
 
 #include "object/physicsmodifier.h"
+#include "world/chunkresolve.h"
 
 // Texture-scrolling and texture-flipping modifiers: no virtual functions or destructors in retail.
 struct tAddTexFlipData;
@@ -88,7 +89,7 @@ public:
     /* 0x18 */ tInstanceRecord* Instance;
     /* 0x1C */ int NumMaterials;
     /* 0x20 */ int NumTexFlipMaterials;
-    /* 0x24 */ char Unknown24[0xC4]; // MaterialBlock
+    /* 0x24 */ tTexFlipMaterialBlockRecord MaterialBlock;
 };
 
 // The modifiers attached to a moving object. Names from the PSP build. Only the members used by decompiled

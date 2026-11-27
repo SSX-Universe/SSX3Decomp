@@ -44,6 +44,19 @@ void cTexFlipModifier::setTexIndex(int index)
 #endif
 
 INCLUDE_ASM("object/texflipmodifier", setupMaterialRecords__16cTexFlipModifier);
+#ifdef SKIP_ASM
+// Gives each animated material copy the current texture of its flip.
+void cTexFlipModifier::setupMaterialRecords()
+{
+    for (int i = 0; i < NumMaterials; i++) {
+        tMaterialBlockRecord* block = reinterpret_cast<tMaterialBlockRecord*>(Instance->m_MaterialBlock);
+        tTextureFlipRecord* flip = block->m_Materials[i].m_pMaterial->m_TextureFlip.m_pTextureFlip;
+        if (flip) {
+            MaterialBlock.MaterialRecords[i].m_sTexture = flip->GetTextureTable()[TexIndex];
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/texflipmodifier", update__16cTexFlipModifier);
 

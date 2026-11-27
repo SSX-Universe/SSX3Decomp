@@ -42,8 +42,23 @@ union tTextureFlipID {
 
 // A material. The flip data follows the record. Only the members used by decompiled code are declared.
 struct tMaterialRecord {
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ short m_sTexture;
+    /* 0x02 */ char Unknown02[0xE];
     /* 0x10 */ tTextureFlipID m_TextureFlip;
+};
+
+// The textures of an animated material (PSP name); the texture table follows the record.
+struct tTextureFlipRecord {
+    int* GetTextureTable() { return reinterpret_cast<int*>(this + 1); }
+
+    /* 0x0 */ int m_iNumTextures;
+};
+
+// A texture flip modifier's own copy of an instance's materials (PSP names). Size 0xC4.
+struct tTexFlipMaterialBlockRecord {
+    /* 0x00 */ int m_iNumMaterials;
+    /* 0x04 */ tMaterialRecord* Materials[8];
+    /* 0x24 */ tMaterialRecord MaterialRecords[8];
 };
 
 // A light halo. Names from the PSP build (the PS2 offsets differ). Only the members used by decompiled code
