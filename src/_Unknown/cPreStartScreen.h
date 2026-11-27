@@ -13,6 +13,7 @@ public:
     virtual ~cPreStartScreen();
     bool render();
     void load();
+    void update();
 
     /* 0x4 */ float progressivetimer;
     /* 0x8 */ cInitLoadScreen* nextscreen;

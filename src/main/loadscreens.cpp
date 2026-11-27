@@ -9,6 +9,7 @@
 #include "visualfx/depthfog.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "input/padcache.h"
 
 INCLUDE_ASM("main/loadscreens", func_00231C70);
 
@@ -73,6 +74,28 @@ cPreStartScreen::cPreStartScreen()
 #endif
 
 INCLUDE_ASM("main/loadscreens", update__15cPreStartScreen);
+#ifdef SKIP_ASM
+// Fades in the load indicator and brings up the initial loading screen once nothing else is loading. Holding
+// buttons 8 and 10 on the first pad asks that screen for a progressive-scan display.
+void cPreStartScreen::update()
+{
+    SSXApp->getLoadIndicator()->update();
+    SSXApp->getLoadIndicator()->fadein();
+    if (!SSXApp->isLoading()) {
+        nextscreen = new ("InitLoadScreen", 0x100, 0) cInitLoadScreen;
+        SSXApp->setNextModule(nextscreen);
+    }
+    progressivetimer += 1.0f / 60.0f;
+    if (PadCache->numPads() > 0) {
+        progressivetimer += 0.15f;
+        if (PadCache->numButtons(0) >= 11) {
+            if (PadCache->buttonValues(0)[8] != 0.0f && PadCache->buttonValues(0)[10] != 0.0f) {
+                nextscreen->progressive = true;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", render__15cPreStartScreen);
 #ifdef SKIP_ASM
