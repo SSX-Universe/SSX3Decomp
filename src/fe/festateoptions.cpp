@@ -52,7 +52,33 @@ INCLUDE_ASM("fe/festateoptions", func_00189D60);
 
 INCLUDE_ASM("fe/festateoptions", func_0018A258);
 
-INCLUDE_ASM("fe/festateoptions", cFEStateOptionsSound_onCreateScreen);
+INCLUDE_ASM("fe/festateoptions", onCreateScreen__20cFEStateOptionsSound);
+#ifdef SKIP_ASM
+// The in-game widgets (and item 7) are only there when D_004A1A70 is 1; otherwise the front-end ones.
+void cFEStateOptionsSound::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("141advsettings"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    updateWidget();
+
+    bool inGame = D_004A1A70 == 1;
+    cUIThing* onGroup = mpScreen->getObjectByHashName(GetHashValue32("ongroup"));
+    if (onGroup) {
+        onGroup->setVisible(inGame);
+    }
+    cUIThing* feGroup = mpScreen->getObjectByHashName(GetHashValue32("fegroup"));
+    if (feGroup) {
+        feGroup->setVisible(!inGame);
+    }
+    cUIThing* item = mpScreen->getObjectByHashName(GetHashValue32("7"));
+    if (item) {
+        item->setVisible(inGame);
+        item->setStatic(!inGame);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", func_0018A3D8);
 
@@ -64,7 +90,7 @@ INCLUDE_ASM("fe/festateoptions", func_0018A8C0);
 
 INCLUDE_ASM("fe/festateoptions", func_0018A8D0);
 
-INCLUDE_ASM("fe/festateoptions", cFEStateOptionsSound_updateWidget);
+INCLUDE_ASM("fe/festateoptions", updateWidget__20cFEStateOptionsSound);
 
 INCLUDE_ASM("fe/festateoptions", func_0018BEF8);
 
