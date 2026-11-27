@@ -16,6 +16,12 @@ int TagFieldGetFlags(const char* data, int defval);
 // Parses a dotted address ("a.b.c.d") into a packed value; returns defval when the field is missing.
 int TagFieldGetAddress(const char* data, int defval);
 
+// Returns the value text of the named field, or null.
+const char* TagFieldFind(const char* record, const char* name);
+
+// Skips the white space at the start of the "~~" field value; returns null when nothing is left.
+const char* TagFieldSkip(const char* record);
+
 // Sets the field separator and returns the previous one.
 char TagFieldDivider(char divider);
 
