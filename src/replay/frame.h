@@ -41,6 +41,7 @@ public:
     bool isChapter() const { return FrameType.Chapter != 0; }
     void resetInstantReplay() {}
     int getFrameStartTick() const { return FrameStartTick; }
+    void setHighlight(int player) { FrameType.Highlights |= 1 << player; }
     void resetHighlight(int player) { FrameType.Highlights &= ~(1 << player); }
 
     /* 0x14 */ cReplayFrame* Next;

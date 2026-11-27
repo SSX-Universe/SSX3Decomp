@@ -280,6 +280,16 @@ cReplayFrame* cReplayFrameList::findFrame(int tick) const
 INCLUDE_RODATA("replay/frame", D_00481720);
 
 INCLUDE_ASM("replay/frame", begin__16cReplayHighlightP12cReplayFramePC11tRiderStats);
+#ifdef SKIP_ASM
+// Marks the frame as this player's highlight and keeps the stats it started with.
+void cReplayHighlight::begin(cReplayFrame* frame, const tRiderStats* stats)
+{
+    frame->setHighlight(PlayerId);
+    frame->setRanking(PlayerId, 0);
+    Frame = frame;
+    Stats = *stats;
+}
+#endif
 
 INCLUDE_ASM("replay/frame", end__16cReplayHighlight);
 #ifdef SKIP_ASM
