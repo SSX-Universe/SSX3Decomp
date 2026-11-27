@@ -28,6 +28,18 @@ cTransitionMan::cTransitionMan(const int id, int viewIndex)
 #endif
 
 INCLUDE_ASM("visualfx/transitionman", _$_14cTransitionMan);
+#ifdef SKIP_ASM
+cTransitionMan::~cTransitionMan()
+{
+    EndTransition();
+    cScriptObject* script = this; // retail holds the script object base across the grab removal
+    if (mRequestingDelete) {
+        D_004A5B80->RemoveScreenGrabTexture(mScreenGrabHandle);
+        mRequestingDelete = false;
+    }
+    script->DeInitScriptObject();
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", StartTransition__14cTransitionMan20eTransitionInitiatorP14cTransitionObjT2fffbPf);
 

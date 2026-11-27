@@ -34,7 +34,7 @@ struct tScriptObjTransitionInfo {
 class cScriptObjTransition : public cScriptObject {
 public:
     cScriptObjTransition();
-    virtual ~cScriptObjTransition();
+    // No declared destructor: retail has no out-of-line copy and derived destructors call ~cScriptObject directly.
     virtual void PauseObjScript();
     virtual void ResumeObjScript();
     void Update(float dt);
