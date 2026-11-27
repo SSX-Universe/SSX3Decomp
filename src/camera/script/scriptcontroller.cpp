@@ -3,6 +3,7 @@
 #include "camera/cameracontroller.h"
 #include "camera/cameraalgolist.h"
 #include "scripter/scriptobjcam.h"
+#include "scripter/scriptentity.h"
 #include "camera/cameraalgorithms.h"
 #include "eamath.h"
 
@@ -239,6 +240,33 @@ cScriptCameraController::cScriptCameraController(int viewIndex, cCamera* camera)
 INCLUDE_ASM("camera/script/scriptcontroller", func_001690D0);
 
 INCLUDE_ASM("camera/script/scriptcontroller", addCamera__23cScriptCameraControllerP16cScriptObjCamera);
+#ifdef SKIP_ASM
+// Makes the algorithm for the script camera's type of entity and adds it to the list.
+void cScriptCameraController::addCamera(cScriptObjCamera* scriptCamera)
+{
+    cScriptAlgorithm* algorithm;
+    switch (scriptCamera->GetCameraEntity()->GetPlayer()->GetType()) {
+    case 0:
+        algorithm = new ("Manual Script Camera Algo", 0x20000000, 0) cScriptManualAlgorithm;
+        break;
+    case 1:
+        algorithm = new ("Target Script Camera Algo", 0x20000000, 0) cScriptPointAlgorithm;
+        break;
+    case 2:
+        algorithm = new ("Subject Script Camera Algo", 0x20000000, 0) cScriptTargetAlgorithm;
+        break;
+    case 3:
+        algorithm = new ("Algorithmic Script Camera Algo", 0x20000000, 0) cScriptRelativeAlgorithm;
+        break;
+    default:
+        return;
+    }
+    algorithm->setScriptObj(scriptCamera);
+    scriptCamera->SetCameraAlgorithm(algorithm);
+    addAlgorithm(algorithm, true);
+    IsActive = true;
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", removeCamera__23cScriptCameraControllerP16cScriptObjCamera);
 #ifdef SKIP_ASM
@@ -294,7 +322,7 @@ void cScriptCameraController::update()
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00169418);
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_001694A8);
+INCLUDE_ASM("camera/script/scriptcontroller", setScriptObj__16cScriptAlgorithmP16cScriptObjCamera);
 
 INCLUDE_ASM("camera/script/scriptcontroller", getScriptObj__16cScriptAlgorithm);
 #ifdef SKIP_ASM
@@ -304,5 +332,5 @@ cScriptObjCamera* cScriptAlgorithm::getScriptObj()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_001694B8);
+INCLUDE_ASM("camera/script/scriptcontroller", __22cScriptManualAlgorithm);
 
