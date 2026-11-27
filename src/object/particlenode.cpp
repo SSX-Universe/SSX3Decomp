@@ -20,6 +20,11 @@ cParticleNode::cParticleNode(const int id, tInstanceRecord* instance, tMakeParti
 #endif
 
 INCLUDE_ASM("object/particlenode", __13cParticleNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cParticleNode::cParticleNode(const int id, cBxReplayFrame* data) : cMoveNode(id, data)
+{
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", update__13cParticleNode);
 #ifdef SKIP_ASM
