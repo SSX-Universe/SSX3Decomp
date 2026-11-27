@@ -11,6 +11,7 @@ class cLocaleFile;
 class cFELocale : public cUILocaleInterface {
 public:
     cFELocale();
+    virtual ~cFELocale();
     virtual void setLanguage(char language);
     // Not in the PSP build; setLanguage calls one or the other, by Unknown58.
     void func_00195BE0();
