@@ -1,5 +1,6 @@
 #include "common.h"
 #include "object/flagnode.h"
+#include "replay/frameptr.h"
 #include "render/graphicsman.h"
 #include "object/instancenode.h"
 #include "string.h"
@@ -80,6 +81,15 @@ INCLUDE_ASM("object/flagnode", render__8cFlagSet);
 INCLUDE_ASM("object/flagnode", updateGrid__8cFlagSetP8t3Vector);
 
 INCLUDE_ASM("object/flagnode", writeToReplayFrame__8cFlagSetP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cFlagSet::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<tFlagSetState*>(this)), sizeof(tFlagSetState));
+    for (int i = 0; i < mCurrentNumInstances; i++) {
+        frame->writeReplayInstance(mInstances[i]);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", readFromReplayFrame__8cFlagSetP14cBxReplayFrame);
 
