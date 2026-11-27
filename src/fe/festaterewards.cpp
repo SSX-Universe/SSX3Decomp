@@ -1,4 +1,5 @@
 #include "common.h"
+#include <string.h>
 #include "bx/hashname.h"
 #include "bx/memman.h"
 #include "be/bedbreward.h"
@@ -372,6 +373,17 @@ INCLUDE_ASM("fe/festaterewards", func_001D24A8);
 INCLUDE_ASM("fe/festaterewards", func_001D2518);
 
 INCLUDE_ASM("fe/festaterewards", setVideoSourceFiles__19cFEStateVideoPlayerPCcT1);
+#ifdef SKIP_ASM
+void cFEStateVideoPlayer::setVideoSourceFiles(const char* videoFileName, const char* audioFileName)
+{
+    strcpy(mVideoFileName, videoFileName);
+    if (audioFileName) {
+        strcpy(mAudioFileName, audioFileName);
+    } else {
+        mAudioFileName[0] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D25E8);
 
