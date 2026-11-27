@@ -36,6 +36,7 @@ class cLoadIndicator {
 public:
     bool istransparent() const { return alpha == 0.0f; }
     void update();
+    void render();
 
     /* 0x0 */ float phase;
     /* 0x4 */ float alpha;
@@ -47,6 +48,7 @@ class cInitLoadScreen : public cAppModule {
 public:
     virtual ~cInitLoadScreen();
     void load();
+    bool render();
     bool loseFocus();
 
     // vtable pointer at 0x0

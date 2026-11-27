@@ -34,7 +34,6 @@ public:
     void UploadTextures();
     int GetScreenXOffset();
     int GetScreenYOffset();
-    bool IsRenderReady();
     bool IsRenderIdle();
     void SetNumViews(int numViews);
     int GetNumViews() const;
@@ -98,10 +97,10 @@ public:
     virtual void UnknownVirtual14();
     virtual void SetScreenClearColour(const tRGB& colour);
     virtual void UnknownVirtual16();
-    virtual void UnknownVirtual17();
+    virtual bool IsRenderReady(); // slot 17
     virtual void UnknownVirtual18();
     virtual void UnknownVirtual19();
-    virtual void UnknownVirtual20();
+    virtual void DrawFrame(); // slot 20 (PSP name)
     virtual void UnknownVirtual21(); // PushViewport
     virtual void PopViewport();
     virtual void UnknownVirtual23();

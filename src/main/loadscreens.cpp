@@ -91,6 +91,22 @@ void cInitLoadScreen::load()
 INCLUDE_ASM("main/loadscreens", update__15cInitLoadScreen);
 
 INCLUDE_ASM("main/loadscreens", render__15cInitLoadScreen);
+#ifdef SKIP_ASM
+// Draws the load indicator over a black screen once the renderer is ready.
+bool cInitLoadScreen::render()
+{
+    bool drawn;
+    if (cGraphicsMan::TheGraphicsMan->IsRenderReady()) {
+        cGraphicsMan::TheGraphicsMan->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
+        SSXApp->getLoadIndicator()->render();
+        cGraphicsMan::TheGraphicsMan->DrawFrame();
+        drawn = true;
+    } else {
+        drawn = false;
+    }
+    return drawn;
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", loseFocus__15cInitLoadScreen);
 #ifdef SKIP_ASM
