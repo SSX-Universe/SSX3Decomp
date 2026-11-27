@@ -6,9 +6,11 @@
 #include "object/movenode.h"
 #include "object/instancenode.h"
 
-// A particle effect's parameters. Only the first PSP member is declared; the PS2 size isn't confirmed.
+// A particle effect's parameters. Only the first PSP member is declared. Size 0xD8 (the size
+// cParticleModifier saves to a replay).
 struct tParticleData {
     /* 0x0 */ int NumParticles;
+    /* 0x4 */ char Unknown4[0xD4];
 };
 
 // What a particle node is made from; the same layout as tAddParticleData.
