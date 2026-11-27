@@ -16,7 +16,7 @@ Snapshot as of 2026-11-27.
 | Not started | 12,179 | 80.62% |
 | **Total** | **15,107** | |
 
-Code matched: 250,856 of 3,322,332 bytes (7.55%).
+Code matched: 250,856 of 3,322,348 bytes (7.55%).
 
 ## Per-file summary
 
@@ -66,7 +66,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frame` | 18 | 1 | 12 | 31 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `fe/ovstatemap` | 17 | 1 | 41 | 59 |
-| `main/loadscreens` | 18 | 0 | 19 | 37 |
+| `main/loadscreens` | 18 | 0 | 27 | 45 |
 | `path/pathsys` | 18 | 0 | 13 | 31 |
 | `ai/computer` | 17 | 0 | 58 | 75 |
 | `camera/script/scriptcontroller` | 17 | 0 | 81 | 98 |
@@ -667,11 +667,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `132B50`
 
-0 matching, 0 partial, 3 not started (3 total)
+0 matching, 0 partial, 1 not started (1 total)
 
-### `1342C8`
+### `1348C8`
 
-0 matching, 0 partial, 15 not started (15 total)
+0 matching, 0 partial, 9 not started (9 total)
 
 ### `134B90`
 
@@ -7163,7 +7163,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/loadscreens`
 
-18 matching, 0 partial, 19 not started (37 total)
+18 matching, 0 partial, 27 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

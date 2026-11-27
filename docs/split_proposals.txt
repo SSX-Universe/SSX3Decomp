@@ -1,4 +1,4 @@
-# File placement plan (scripts/propose_splits.py): 0 of 5212 asm/_Unknown game functions placed
+# File placement plan (scripts/propose_splits.py): 0 of 5204 asm/_Unknown game functions placed
 # why: class = class name, constants = uses that file's constants, callers = only called from that
 # file, july17 = July 17 prototype alignment (--july17), between = lies between functions of that file
 

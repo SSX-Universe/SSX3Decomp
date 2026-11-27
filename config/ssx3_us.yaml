@@ -401,8 +401,8 @@ segments:
       - [0x12dce8, cpp, main/sectionman]
       - [0x12f3b8, cpp, main/game]
       - [0x132b50, asm]
-      - [0x132cd0, cpp, main/loadscreens]
-      - [0x1342c8, asm]
+      - [0x132c70, cpp, main/loadscreens]
+      - [0x1348c8, asm]
       - [0x134b88, cpp, _Unknown/func_00233B88]  # needs to be sorted
       - [0x134b90, asm]
       - [0x137af0, cpp, _Unknown/func_00236AF0]  # needs to be sorted

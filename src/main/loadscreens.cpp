@@ -10,6 +10,10 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 
+INCLUDE_ASM("main/loadscreens", func_00231C70);
+
+INCLUDE_ASM("main/loadscreens", func_00231CB0);
+
 INCLUDE_ASM("main/loadscreens", __11cFadeScreen);
 #ifdef SKIP_ASM
 cFadeScreen::cFadeScreen()
@@ -247,3 +251,16 @@ void cGameLoadScreen::gainFocus()
     cAudioInterface::bxAudio()->func_0028F768();
 }
 #endif
+
+INCLUDE_ASM("main/loadscreens", func_002332C8);
+
+INCLUDE_ASM("main/loadscreens", func_002332E8);
+
+INCLUDE_ASM("main/loadscreens", func_00233390);
+
+INCLUDE_ASM("main/loadscreens", func_00233408);
+
+INCLUDE_ASM("main/loadscreens", cFELoadScreen_load);
+
+INCLUDE_ASM("main/loadscreens", func_00233640);
+
