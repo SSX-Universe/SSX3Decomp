@@ -17,6 +17,41 @@ cScriptHeap::cScriptHeap(char* heap, int heapSize)
 #endif
 
 INCLUDE_ASM("inseq/inseq", AllocMem__11cScriptHeapUi);
+#ifdef SKIP_ASM
+// First fit: takes the first free block that is large enough, splitting off the rest when it is big enough.
+char* cScriptHeap::AllocMem(unsigned int size)
+{
+    size = (size + 3) & ~3u;
+    unsigned int splitSize = size + 0x10;
+    tFreeBlock* prev = 0;
+    tFreeBlock* block = mpTopFreeBlock;
+    tFreeBlock* found = 0;
+    if (block != 0) {
+        do {
+            if (block->size >= size) {
+            if (block->size > splitSize) {
+                tFreeBlock* rest = reinterpret_cast<tFreeBlock*>(&block->blockStart + size);
+                rest->size = block->size - size - 8;
+                rest->pNext = block->pNext;
+                block->pNext = rest;
+                block->size = size;
+            }
+            found = block;
+            if (prev == 0) {
+                mpTopFreeBlock = found->pNext;
+            } else {
+                prev->pNext = found->pNext;
+            }
+            block->pNext = 0;
+            break;
+            }
+            prev = block;
+            block = block->pNext;
+        } while (block != 0);
+    }
+    return &found->blockStart;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", FreeMem__11cScriptHeapPc);
 
