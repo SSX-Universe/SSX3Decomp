@@ -8,7 +8,7 @@ INCLUDE_ASM("main/crowdman2d", func_002292E0);
 
 INCLUDE_ASM("main/crowdman2d", func_00229398);
 
-INCLUDE_ASM("main/crowdman2d", func_00229408);
+INCLUDE_ASM("main/crowdman2d", func_00229408__FPvUi);
 
 INCLUDE_ASM("main/crowdman2d", func_00229498);
 
