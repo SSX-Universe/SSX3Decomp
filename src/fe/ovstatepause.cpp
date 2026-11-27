@@ -1,4 +1,6 @@
 #include "common.h"
+#include <stdio.h>
+#include "ui/uithread.h"
 #include "_Unknown/cOVTemplate_PauseMenu.h"
 #include "fe/ovstatepause.h"
 #include "ui/uithing.h"
@@ -58,6 +60,32 @@ bool cOVTemplate_PauseMenu::onInputBegin(cUIInput* pInput)
 #endif
 
 INCLUDE_ASM("fe/ovstatepause", setPDAIconColor__21cOVTemplate_PauseMenuib);
+#ifdef SKIP_ASM
+// The pause menu icons' names (see docs/unnamed_symbols.md).
+extern const char* D_00441C30[];
+
+// Plays an icon's selected frame, or puts the playing thread back on its resting frame.
+void cOVTemplate_PauseMenu::setPDAIconColor(int icon, bool selected)
+{
+    if (selected) {
+        char label[64];
+        sprintf(label, "%s_S", D_00441C30[icon]);
+        unsigned short frame = UnknownC0->getFrameByLabel(GetHashValue32(label));
+        if (frame != 0xFFFF && mpThread == 0) {
+            mpThread = UnknownC0->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+        }
+    } else {
+        char label[64];
+        sprintf(label, "%s_R", D_00441C30[icon]);
+        unsigned short frame = UnknownC0->getFrameByLabel(GetHashValue32(label));
+        if (frame != 0xFFFF) {
+            mpThread->setCurrentFrameNumber(frame);
+            mpThread->setLastFrameNumber(0xFFFF);
+            mpThread = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__22cOVState_PAUSE_COMPETE);
 #ifdef SKIP_ASM
