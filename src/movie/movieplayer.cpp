@@ -23,6 +23,12 @@ void tMoviePlayOptions::SetDefaults()
 INCLUDE_ASM("movie/movieplayer", __12cMoviePlayer);
 
 INCLUDE_ASM("movie/movieplayer", _$_12cMoviePlayer);
+#ifdef SKIP_ASM
+cMoviePlayer::~cMoviePlayer()
+{
+    purge();
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", func_00253460);
 
