@@ -7,7 +7,15 @@
 class cPadDevice {
 public:
     virtual ~cPadDevice();
+    // Fills buttons with up to maxButtons values and returns how many.
+    virtual int sampleButtons(float* buttons, int maxButtons);
     void clearAllVibrations();
+};
+
+// One pad's buttons for one frame (PSP name). Size 0x64.
+struct CacheLine {
+    /* 0x00 */ int NumButtons;
+    /* 0x04 */ float Buttons[24];
 };
 
 // Buffers pad input between frames. Only the members used by decompiled code are declared.
@@ -21,7 +29,9 @@ public:
     void clearAllVibrations();
     void purge();
 
-    /* 0x0000 */ char Unknown0000[0x2EE0];
+    void cacheInput();
+
+    /* 0x0000 */ CacheLine InputCache[30][4]; // [frame][pad]
     /* 0x2EE0 */ mutable int CacheReadPos;
     /* 0x2EE4 */ volatile int CacheWritePos;
     /* 0x2EE8 */ int NumPadDevices;
