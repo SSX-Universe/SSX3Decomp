@@ -103,6 +103,8 @@ public:
     virtual void unknownSlot3();
     virtual tGameAnimDataID mapAIDToGAD(tAIAnimID anim) const;
     float getAIAnimDuration(tAIAnimID anim) const;
+    void changeHeadingOffset(float heading);
+    void changeOrientationOffset(const tPose& offset);
 
     // The one map from AI animations to events (small data).
     static cAIAnimEventMap* AIAnimEventMap;

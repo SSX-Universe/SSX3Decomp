@@ -4,6 +4,23 @@
 #include "common.h"
 #include "vector.h"
 
+// The shared sine and cosine routine (no name known; see docs/unnamed_symbols.md).
+void func_0031BE50(float* sine, float* cosine, float angle);
+
+// A quaternion (PSP name). Only what decompiled code uses is declared.
+struct tquat : public t4Vector {
+    void setAxisAngle(const t4Vector& axis, float angle)
+    {
+        float s;
+        float c;
+        func_0031BE50(&s, &c, angle * 0.5f);
+        x = s * axis.x;
+        y = s * axis.y;
+        z = s * axis.z;
+        w = c;
+    }
+};
+
 // A bone's pose: position, then rotation (a quaternion, not declared yet). Size 0x20.
 struct tPose {
     /* 0x00 */ t4Vector P;
