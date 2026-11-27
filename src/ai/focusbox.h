@@ -32,11 +32,12 @@ public:
     void addfocusinstance(tInstanceRecord* instance);
     void forceupdate() { LastUpdateTick = -1; }
     void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 
     /* 0x000 */ int NumBoxes;
     /* 0x010 */ FocusRecord Boxes[6];
     /* 0x0D0 */ int LastUpdateTick;
-    /* 0x0D4 */ char Unknown0D4[4];
+    /* 0x0D4 */ bool IsEven;
     /* 0x0D8 */ int NumFocusInstances;
     /* 0x0DC */ tInstanceRecord* FocusInstances[512];
 };

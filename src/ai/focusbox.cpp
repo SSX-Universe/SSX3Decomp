@@ -80,4 +80,22 @@ void cFocusMan::writeToReplayFrame(cReplayFramePtr* frame)
 #endif
 
 INCLUDE_ASM("ai/focusbox", readFromReplayFrame__9cFocusManP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Restores what writeToReplayFrame saved and marks the focus instances again (as reset, 0x100; 0x200 is
+// cleared).
+void cFocusMan::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(&LastUpdateTick), sizeof(LastUpdateTick));
+    for (int i = 0; i < NumBoxes; i++) {
+        frame->read(reinterpret_cast<char*>(&Boxes[i].Position), sizeof(Boxes[i].Position));
+    }
+    IsEven = true;
+    frame->read(reinterpret_cast<char*>(&NumFocusInstances), sizeof(NumFocusInstances));
+    for (int j = 0; j < NumFocusInstances; j++) {
+        tInstanceRecord* instance = frame->readReplayInstance();
+        instance->m_iFlags = (instance->m_iFlags | 0x100) & 0xFFFFFDFF;
+        FocusInstances[j] = instance;
+    }
+}
+#endif
 
