@@ -44,4 +44,10 @@ INCLUDE_ASM("ai/dangerman", AddDangerVolume__10cDangerManR11tResourceIDi);
 INCLUDE_ASM("ai/dangerman", RemoveDangerVolume__10cDangerManR11tResourceID);
 
 INCLUDE_ASM("ai/dangerman", GetRiderDangerLevel__C10cDangerMani);
+#ifdef SKIP_ASM
+int cDangerMan::GetRiderDangerLevel(int riderIndex) const
+{
+    return mRiderDangerTrack[riderIndex].appliedLevel;
+}
+#endif
 
