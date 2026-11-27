@@ -73,6 +73,17 @@ struct tAIAnimPlayAttr {
     /* 0x14 */ char Unknown14[0x8];
 };
 
+// The run of probability variants that belongs to one AI animation (PSP names). Size 0x4.
+struct tAnimVariantIndex {
+    /* 0x0 */ short StartIndex;
+    /* 0x2 */ short NumVar;
+};
+
+// The AI animation of each probability variant, in order (see docs/unnamed_symbols.md). No source name.
+struct tUnknownAnimVariantList {
+    int AIDs[472];
+};
+
 // The table of every rider animation's play attributes.
 class cAIAnimEventMap {
 public:
@@ -85,7 +96,7 @@ public:
 
     static tAIAnimPlayAttr AnimPlayAttr[];
 
-    /* 0x000 */ char Unknown000[0x6D4]; // 0xA74 in the PSP build
+    /* 0x000 */ tAnimVariantIndex AIDProbVarIndex[437]; // 669 entries and two more arrays in the PSP build
 };
 
 // Names from the SSX On Tour (PSP) debug info. The PS2 members sit 0x10 lower than the PSP build's.
