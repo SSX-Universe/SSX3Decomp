@@ -429,6 +429,35 @@ cProcessList::~cProcessList()
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", unloadSection__12cProcessListUi);
+#ifdef SKIP_ASM
+// Deletes the section's processes at the head of the list, then the run of them after the new head (retail
+// stops at the first other process and doesn't relink the list).
+void cProcessList::unloadSection(unsigned int sectionId)
+{
+    if (List == 0) {
+        return;
+    }
+    cWScriptProcess* next;
+    while (next = List->getNext(), List->SectionId == sectionId) {
+        delete List;
+        List = next;
+        if (List == 0) {
+            return;
+        }
+    }
+    if (List) {
+        next = List->getNext();
+        while (next) {
+            cWScriptProcess* process = next;
+            next = process->getNext();
+            if (process->SectionId != sectionId) {
+                break;
+            }
+            delete process;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", deleteAll__12cProcessList);
 #ifdef SKIP_ASM
