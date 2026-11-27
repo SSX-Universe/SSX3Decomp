@@ -88,7 +88,7 @@ public:
     /* 0x214 */ int mScreenStatus;
     /* 0x218 */ char Unknown218[0x8];
     /* 0x220 */ bool mDeleteButtonActive; // PSP 0x15C
-    /* 0x224 */ char Unknown224[0x4];
+    /* 0x224 */ bool mMainButtonActive; // PSP 0x15D
     /* 0x228 */ int mBufferState; // eBufferState: 1 = a buffer is allocated
 };
 
