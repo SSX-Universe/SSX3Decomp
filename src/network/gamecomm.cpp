@@ -351,6 +351,39 @@ void cGameComm::syncWait()
 #endif
 
 INCLUDE_ASM("network/gamecomm", sendPauseCmd__9cGameCommb);
+#ifdef SKIP_ASM
+void cGameComm::sendPauseCmd(bool pause)
+{
+    if (!mError && mConnected) {
+        tUnknownPauseCmd cmd;
+        if (pause) {
+            if (!mGameStartGate) {
+                func_00258870(0xE4C, 1);
+            } else {
+                mUnPauseFlag = 1;
+            }
+            mPauseMenu[0] = true;
+            cmd.mUnPause = 0;
+            mPauseCount++;
+            mUnPauseTimer = 0;
+            mSyncInputDelay = 0;
+        } else {
+            mPauseMenu[0] = false;
+            cmd.mUnPause = 1;
+            mUnPauseFlag = 0;
+            mWaitingTimer = 0;
+            mWaitingMessage = false;
+            mSyncInputDelay = 0;
+            if (!mGameStartGate) {
+                func_00258870(0x708, 0);
+            } else {
+                setUnPauseTimer();
+            }
+        }
+        writePacket(3, &cmd, sizeof(cmd));
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", func_00258870__9cGameCommii);
 
