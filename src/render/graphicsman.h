@@ -176,6 +176,43 @@ public:
     virtual void UnknownVirtual75();
     virtual void UnknownVirtual76();
     virtual void DeleteGridMesh(cGridMesh* mesh);
+    virtual void UnknownVirtual78();
+    virtual void UnknownVirtual79();
+    virtual void UnknownVirtual80();
+    virtual void UnknownVirtual81();
+    virtual void UnknownVirtual82();
+    virtual void UnknownVirtual83();
+    virtual void UnknownVirtual84();
+    virtual void UnknownVirtual85();
+    virtual void UnknownVirtual86();
+    virtual void UnknownVirtual87();
+    virtual void UnknownVirtual88();
+    virtual void UnknownVirtual89();
+    virtual void UnknownVirtual90();
+    virtual void UnknownVirtual91();
+    virtual void UnknownVirtual92();
+    virtual void UnknownVirtual93();
+    virtual void UnknownVirtual94();
+    virtual void UnknownVirtual95();
+    virtual void UnknownVirtual96();
+    virtual void UnknownVirtual97();
+    virtual void UnknownVirtual98();
+    virtual void UnknownVirtual99();
+    virtual void UnknownVirtual100();
+    virtual void UnknownVirtual101();
+    virtual void UnknownVirtual102();
+    virtual void UnknownVirtual103();
+    virtual void UnknownVirtual104();
+    virtual void UnknownVirtual105();
+    virtual void UnknownVirtual106();
+    virtual void UnknownVirtual107();
+    virtual void UnknownVirtual108();
+    virtual void UnknownVirtual109();
+    virtual void UnknownVirtual110();
+    virtual void UnknownVirtual111();
+    virtual void UnknownVirtual112();
+    virtual void UnknownVirtual113();
+    virtual int getCurrentFrameCount(); // slot 114 (PSP name)
 
     static cGraphicsMan* TheGraphicsMan;
 

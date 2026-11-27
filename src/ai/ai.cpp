@@ -13,6 +13,7 @@
 #include "main/game.h"
 #include "main/sectionman.h"
 #include "path/pathsys.h"
+#include "render/graphicsman.h"
 #include "be/belibrary.h"
 
 INCLUDE_ASM("ai/ai", __3cAI);
@@ -221,6 +222,19 @@ INCLUDE_ASM("ai/ai", func_0012A998);
 INCLUDE_ASM("ai/ai", func_0012AA78);
 
 INCLUDE_ASM("ai/ai", prepareToPurgeComputerRiders__3cAI);
+#ifdef SKIP_ASM
+// Hides the computer riders; they are safe to delete a few frames later.
+void cAI::prepareToPurgeComputerRiders()
+{
+    ComputerRidersActive = false;
+    for (int i = 0; i < NumberOfComputersAllocated; i++) {
+        if (Computers[i]->Rider->getRenderFlag()) {
+            Computers[i]->Rider->setRenderFlag(false);
+            Computers[i]->Rider->setSafeRenderTick(cGraphicsMan::TheGraphicsMan->getCurrentFrameCount() + 4);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", isReadyToPurgeComputerRiders__3cAI);
 #ifdef SKIP_ASM

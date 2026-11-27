@@ -120,6 +120,13 @@ public:
     float getGrabAnimSpeedScale() const;
     void updateSplitPaused();
     void updateOrientationImplicit();
+    bool getRenderFlag() const { return RenderRider; }
+    void setRenderFlag(bool render)
+    {
+        RenderRider = render;
+        SafeRenderTick = -1;
+    }
+    void setSafeRenderTick(int tick) { SafeRenderTick = tick; }
     void doLeanPoseAdjust(tPose& pose);
     void updateTimeWarp(float target);
     void updateSplitMiscFX();
@@ -177,7 +184,8 @@ public:
     /* 0x878 */ bool Actor;
     /* 0x87C */ bool Local;
     /* 0x880 */ int LoadingState; // eLoadState in the PSP build (0x1424); 7 = loaded
-    /* 0x884 */ char Unknown884[0x8];
+    /* 0x884 */ bool RenderRider;   // PSP 0x1428
+    /* 0x888 */ int SafeRenderTick; // PSP 0x142C
     /* 0x88C */ void* Unknown88C; // passed to func_002F1A08 in updateSplitMiscFX
     /* 0x890 */ void* Unknown890; // passed to func_002ECF78 in updateSplitMiscFX
     /* 0x894 */ char Unknown894[0x8];
