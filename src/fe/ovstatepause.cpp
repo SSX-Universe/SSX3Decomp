@@ -11,6 +11,9 @@
 #include "ui/uiengine.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
+#include "be/be.h"
+#include "be/beintnewrace.h"
+#include "be/beintnetwork.h"
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVTemplate_PauseMenu);
 
@@ -186,6 +189,39 @@ void cOVState_PAUSE_ONLINE::onCreateScreen()
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__22cOVState_PAUSE_OPTIONS);
 
 INCLUDE_ASM("fe/ovstatepause", onPreRender2D__22cOVState_PAUSE_OPTIONS);
+#ifdef SKIP_ASM
+// Outside a local multiplayer game the second camera setting is turned off, and "save" is only left on in the
+// halfpipe mode.
+void cOVState_PAUSE_OPTIONS::onPreRender2D()
+{
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cBENetworkInterface* network =
+        static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+    // Retail only matches when both comparisons are kept as bools before they are tested.
+    bool isMultiplayer;
+    if (network->networkOpt.bIsNetworkGame || !(isMultiplayer = newRace->getGamePath() == kGAMEPATH_MULTIPLAYER)) {
+        cUIThing* camera = mpScreen->getObjectByHashName(GetHashValue32("2"));
+        if (camera) {
+            camera->setStatic(true);
+        }
+        cUIThing* select = mpScreen->getObjectByHashName(GetHashValue32("camera 2 select"));
+        if (select) {
+            DisableTextWidget(select);
+        }
+        cUIThing* label = mpScreen->getObjectByHashName(GetHashValue32("2lb"));
+        if (label) {
+            DisableTextWidget(label);
+        }
+    }
+    bool isHalfpipe = newRace->getGameMode() == kGAMEMODE_HALFPIPE;
+    if (!isHalfpipe) {
+        cUIThing* widget = mpScreen->getObjectByHashName(GetHashValue32("save"));
+        if (widget) {
+            DisableTextWidget(widget);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__22cOVState_PAUSE_OPTIONSP8cUIThingUi);
 

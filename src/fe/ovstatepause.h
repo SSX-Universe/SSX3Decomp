@@ -37,6 +37,7 @@ class cUIListBox;
 class cOVState_PAUSE_OPTIONS : public cOVTemplate_PauseMenu {
 public:
     virtual void onUpdate();
+    void onPreRender2D();
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     int onWidgetPair(cUIPair* pair, unsigned int event);
     int onWidgetListBox(cUIListBox* listBox, unsigned int event);
@@ -56,5 +57,8 @@ public:
     void onCreateScreen();
 };
 
+
+// Greys out a text widget (the body is still asm).
+void DisableTextWidget(cUIThing* widget);
 
 #endif /* FE_OVSTATEPAUSE_H */
