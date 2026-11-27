@@ -86,6 +86,25 @@ bool cUITemplate_MAP::onInputBegin(cUIInput* input)
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", onInputAlways__15cUITemplate_MAPP8cUIInput);
+#ifdef SKIP_ASM
+// Up or down redraws whichever page of the map is showing.
+void cUITemplate_MAP::onInputAlways(cUIInput* input)
+{
+    if (input->isUp() || input->isDown()) {
+        if (mMapState == kMAPSTATE_SELECTPEAK) {
+            setupPeakInfo();
+            setupLayout();
+        }
+        if (mMapState == kMAPSTATE_SELECTGOAL) {
+            setupPeakGoals();
+            setupLayout();
+        }
+        if (mMapState == kMAPSTATE_SELECTLOCATION) {
+            setupLocationInfo();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onUpdate__15cUITemplate_MAP);
 
