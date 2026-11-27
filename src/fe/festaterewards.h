@@ -21,6 +21,12 @@ public:
     /* 0x0E0 */ int mPeakNum;
 };
 
+// The mountain room screen (peak passes), derived from cFEState in the PSP build.
+class cFEStateMountainRoom : public cUIState {
+public:
+    virtual void onCreateScreen();
+};
+
 // The rewards room screen (class name from the July 17 prototype's sections).
 class cFEStateRewardsRoom : public cUIState {
 public:
