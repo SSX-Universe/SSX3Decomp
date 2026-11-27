@@ -24,6 +24,13 @@
 INCLUDE_ASM("wscript/wscriptman", __11cWScriptMan);
 
 INCLUDE_ASM("wscript/wscriptman", _$_11cWScriptMan);
+#ifdef SKIP_ASM
+cWScriptMan::~cWScriptMan()
+{
+    purgeGlobalTables();
+    TheWScriptMan = 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", init__11cWScriptMan);
 

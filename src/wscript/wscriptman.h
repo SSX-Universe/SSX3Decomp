@@ -35,6 +35,7 @@ class cReplayFramePtr;
 
 class cCollectPool {
 public:
+    ~cCollectPool() {} // empty: retail keeps the array destructor loop
     void init();
     int collectCount();
     void collectInst(tResourceID* instIds, int count);
@@ -124,6 +125,7 @@ struct tInstanceRecord;
 
 class cWScriptMan {
 public:
+    virtual ~cWScriptMan();
     void writeReplayProcessList(const cProcessList& list, cReplayFramePtr* frame);
     void eventTrick(const tTrickNameDef* trick);
     void eventCollide(tResourceID instId);
@@ -216,6 +218,7 @@ public:
     /* 0x2BC */ cProcessList AddList;
     /* 0x2C0 */ cCollectPool CollectPools[1];
     /* 0x3CC */ luno::cLunoTable* GlobalTables[50];
+    // vtable pointer at 0x494
 };
 
 #endif /* WSCRIPT_WSCRIPTMAN_H */
