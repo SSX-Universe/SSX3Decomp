@@ -582,6 +582,15 @@ cPositionModifier::cPositionModifier(const t4Matrix& transform)
 #endif
 
 INCLUDE_ASM("object/movenode", __17cPositionModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// Only the state is saved: the matrix starts from the identity and is rebuilt.
+cPositionModifier::cPositionModifier(cBxReplayFrame* data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cPositionModifierState*>(this)), sizeof(cPositionModifierState));
+    Transform = t4Matrix::Identity;
+    RootTransformDirty = true;
+}
+#endif
 
 INCLUDE_RODATA("object/movenode", D_0048E9D8);
 

@@ -20,6 +20,7 @@ class cPositionModifier : public cTransformModifier, public cPositionModifierSta
 public:
     cPositionModifier(const t4Vector& position);
     cPositionModifier(const t4Matrix& transform);
+    cPositionModifier(cBxReplayFrame* data);
     // The 27th slot, which cTransformModifier does not declare yet.
     virtual void writeToReplayFrame(cBxReplayFrame* frame);
     /* 0x50 */ t4Matrix Transform;
