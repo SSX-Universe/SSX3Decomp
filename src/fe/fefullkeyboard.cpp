@@ -251,6 +251,26 @@ void cKeyboardPopup::moveDownRows()
 INCLUDE_ASM("fe/fefullkeyboard", pressKey__14cKeyboardPopupb);
 
 INCLUDE_ASM("fe/fefullkeyboard", AddAsciiEdit__14cKeyboardPopupc);
+#ifdef SKIP_ASM
+// Writes a character at the cursor and moves on. Typing at the end of the string also terminates it there.
+void cKeyboardPopup::AddAsciiEdit(char ch)
+{
+    bool atEnd = miCursorPos == strlen(mszEditString);
+    mszEditString[miCursorPos] = ch;
+    if (atEnd) {
+        if (miCursorPos == miMaxCharacters - 1) {
+            mszEditString[miCursorPos + 1] = 0;
+            miViewableEndIndex = miCursorPos + 1;
+        } else {
+            cursorRight();
+            mszEditString[miCursorPos] = 0;
+            miViewableEndIndex++;
+        }
+    } else {
+        cursorRight();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", func_001CC6E8);
 
