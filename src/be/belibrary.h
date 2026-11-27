@@ -273,6 +273,19 @@ struct tBEStatDB {
     /* 0x6 */ signed char cStability;
 };
 
+// A character's starting attribute levels and the highest level of each. Size 0xF, same as the PSP build.
+struct tBEStatDefault {
+    /* 0x0 */ signed char eCharacterID;
+    /* 0x1 */ tBEStatDB start;
+    /* 0x8 */ signed char cMaxSpeed;
+    /* 0x9 */ signed char cMaxAccel;
+    /* 0xA */ signed char cMaxTrick;
+    /* 0xB */ signed char cMaxEdging;
+    /* 0xC */ signed char cMaxSpin;
+    /* 0xD */ signed char cMaxToughness;
+    /* 0xE */ signed char cMaxStability;
+};
+
 // One entry of the profile's 525-slot table.
 struct tBEProfileSlot {
     /* 0x0 */ short Unknown0; // an ID, -1 for none
@@ -354,6 +367,7 @@ public:
     static int getRiderIndex(int profile);
 
     static tBECharacterDB characterDB[];
+    static tBEStatDefault statDefault[10]; // one on PSP
     static cBERaceDB raceDB;
     static cBEPlayerDB playerDB[];
     static tBELocationDB locationDB[kMAX_LOCATIONS];

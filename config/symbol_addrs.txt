@@ -6097,6 +6097,7 @@ __thenan_df = 0x0052ADC0;
 _10cBELibrary$raceDB = 0x005305B0; // size:0x4C
 _10cBELibrary$grabPointsDB = 0x00530600; // size:0x288
 _3cBE$aBEState = 0x005308A8; // size:0xC
+_10cBELibrary$statDefault = 0x005308D8; // size:0x96
 _10cBELibrary$characterDB = 0x00530970;
 _19cBENetworkInterface$networkOpt = 0x00534B30; // size:0x4B0
 _21cBENewPlayerInterface$tempPlayers = 0x00534FE0; // PSP name tempPlayers (discard copies playerDB into it)
