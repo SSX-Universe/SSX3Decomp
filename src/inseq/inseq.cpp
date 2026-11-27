@@ -476,6 +476,12 @@ void cScriptPlayerMain::SetPlaySpeed(float speed)
 #endif
 
 INCLUDE_ASM("inseq/inseq", Play__17cScriptPlayerMain);
+#ifdef SKIP_ASM
+void cScriptPlayerMain::Play()
+{
+    Play(mLoopScript);
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Play__17cScriptPlayerMainb);
 #ifdef SKIP_ASM
