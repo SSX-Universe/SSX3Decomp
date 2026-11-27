@@ -1,6 +1,8 @@
 #include "common.h"
 #include "be/be.h"
 #include "be/belibrary.h"
+#include "be/beintplayer.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("be/be", getBE__3cBE);
 
@@ -55,6 +57,18 @@ void cBE::setState(int state)
 INCLUDE_ASM("be/be", func_0014DEE8);
 
 INCLUDE_ASM("be/be", writeToReplayFrame__3cBEP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Saves the current state number, then every interface the state has.
+void cBE::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(&currentState), sizeof(currentState));
+    for (int i = 0; i < kNum_Interfaces; i++) {
+        if (getInterface(static_cast<eBE_Interface>(i))) {
+            getInterface(static_cast<eBE_Interface>(i))->writeToReplayFrame(frame);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("be/be", readFromReplayFrame__3cBEP15cReplayFramePtr);
 
