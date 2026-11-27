@@ -212,4 +212,13 @@ void cChaseCameraController::switchCamera_Restart()
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_Slow__22cChaseCameraController);
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_EndSlow__22cChaseCameraController);
+#ifdef SKIP_ASM
+void cChaseCameraController::switchCamera_EndSlow()
+{
+    CamSwitchRecord.IsSlow = 0;
+    if (!CamSwitchRecord.IsInVolume && !CamSwitchRecord.IsInReplay) {
+        createChaseAlgorithmBlend(CamSwitchRecord.PlayerChoiceType, 0, 0.4f * (1.0f / 60.0f));
+    }
+}
+#endif
 
