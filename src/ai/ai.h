@@ -15,6 +15,7 @@ class cMissionRider;
 enum tAIState {
     AIS_Null = 0,
     AIS_PreRace = 3,
+    AIS_Countdown = 4,
 };
 
 // How riders are ranked during a race (PSP values).
@@ -30,6 +31,12 @@ class cComputer;
 int AITick(); // the AI tick count
 
 class cAI {
+public:
+    tAIState getAIState() const { return CurrentAIState; }
+    int getEndOfRaceTimer() const { return EndOfRaceTimer; }
+    int getCountdownTicksLeft() const { return CountdownTicksLeft; }
+
+private:
 public:
     void updateAnimation();
     bool isReadyToPurgeComputerActors();
@@ -82,7 +89,8 @@ public:
     /* 0x0C */ int EventTimerTick;
     /* 0x10 */ bool IsAIReadyToRace;
     /* 0x14 */ bool ComputerRidersActive;
-    /* 0x18 */ char Unknown18[0x8]; // EndOfRaceTimer, CountdownTicksLeft
+    /* 0x18 */ int EndOfRaceTimer;
+    /* 0x1C */ int CountdownTicksLeft;
     /* 0x20 */ eBECharacters PodiumActorList[2]; // PS2 only
     // The PS2 build has 3 more pointers than the PSP build between 0x28 and 0x70 (PSP: Riders[4],
     // Players[4], Computers[3], Actors[3], MissionRiders[1]). Players starts at 0x40 (InitPlayers,
