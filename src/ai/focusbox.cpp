@@ -3,6 +3,19 @@
 #include "replay/frameptr.h"
 
 INCLUDE_ASM("ai/focusbox", addfocusinstance__9cFocusManP15tInstanceRecord);
+#ifdef SKIP_ASM
+// Marks the instance as a focus instance (0x100); 0x200 is cleared on even updates and set otherwise.
+void cFocusMan::addfocusinstance(tInstanceRecord* instance)
+{
+    instance->m_iFlags |= 0x100;
+    if (IsEven) {
+        instance->m_iFlags &= ~0x200u;
+    } else {
+        instance->m_iFlags |= 0x200;
+    }
+    FocusInstances[NumFocusInstances++] = instance;
+}
+#endif
 
 INCLUDE_ASM("ai/focusbox", purgesection__9cFocusManUi);
 #ifdef SKIP_ASM
