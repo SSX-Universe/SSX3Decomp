@@ -29,6 +29,12 @@ void cBEOptionInterface::submit()
 #endif
 
 INCLUDE_ASM("be/beintoption", discard__18cBEOptionInterface);
+#ifdef SKIP_ASM
+void cBEOptionInterface::discard()
+{
+    mOption = D_00535898;
+}
+#endif
 
 INCLUDE_ASM("be/beintoption", revert__18cBEOptionInterface);
 #ifdef SKIP_ASM
