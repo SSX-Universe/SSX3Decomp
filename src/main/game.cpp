@@ -10,6 +10,8 @@
 #include "world/wscriptcache.h"
 #include "wscript/wscriptman.h"
 #include "camera/camera.h"
+#include "util/menu.h"
+#include "replay/replay.h"
 
 INCLUDE_ASM("main/game", __12cGameViewManUi);
 
@@ -104,6 +106,15 @@ INCLUDE_ASM("main/game", exit__5cGameb);
 INCLUDE_ASM("main/game", func_00230558);
 
 INCLUDE_ASM("main/game", stopReplay__5cGame);
+#ifdef SKIP_ASM
+void cGame::stopReplay()
+{
+    getReplay()->stopReplay();
+    getMenuSys()->activate(1);
+    getMenuSys()->popMenu();
+    cPauseState::pop();
+}
+#endif
 
 INCLUDE_ASM("main/game", renderBuckets__5cGame);
 #ifdef SKIP_ASM

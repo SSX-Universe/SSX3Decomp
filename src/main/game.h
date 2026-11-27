@@ -74,6 +74,11 @@ enum tPauseState {
 class cPauseState {
 public:
     static void set(tPauseState state);
+    static void pop()
+    {
+        StackIdx--;
+        Flags = FlagsTable[Stack[StackIdx]];
+    }
 
     static unsigned int FlagsTable[kPauseState_Num];
     static unsigned int Flags;
@@ -98,6 +103,7 @@ public:
     void setState(int state, int startupFlag, bool update);
     void updateState();
     void doNextState();
+    void stopReplay();
     cAI* getAI() { return AI; }
     cSectionMan* getSectionMan() { return SectionMan; }
     cUIEngine* getUI() { return UI; }
