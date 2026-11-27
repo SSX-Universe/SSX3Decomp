@@ -11,6 +11,8 @@ public:
     static cBERewardDB* getDB();
     int getNumOwnedPosters(int profile, int character) const;
     bool isPeakCompleted(int profile, int character, int peak) const;
+    bool isPeakConquered(int profile, int character, int peak) const;
+    bool isMountainConquered(int profile, int character) const;
     bool isTrophyOwned(int profile, int character, int peak, int trophy) const;
     bool isMountainCompleted(int profile, int character) const;
     int getNumOwnedTradingCards(int profile, int character) const;

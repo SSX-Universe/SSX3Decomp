@@ -1,6 +1,8 @@
 #include "common.h"
 #include "be/beintreward.h"
 #include "be/belibrary.h"
+#include "be/be.h"
+#include "be/beintscore.h"
 
 INCLUDE_ASM("be/beintreward", countOwnedRewards__C18cBERewardInterfaceiPCc);
 #ifdef SKIP_ASM
@@ -91,6 +93,23 @@ int cBERewardInterface::getNumOwnedCheatChars(int profile, int character) const
 #endif
 
 INCLUDE_ASM("be/beintreward", isMountainConquered__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+// All three peaks conquered, and at least 24 highlight levels reached over the 8 challenge types.
+bool cBERewardInterface::isMountainConquered(int profile, int character) const
+{
+    for (int peak = 0; peak < 3; peak++) {
+        if (!isPeakConquered(profile, character, peak)) {
+            return false;
+        }
+    }
+    cBEScoreInterface* score = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
+    int levels = 0;
+    for (int challenge = 0; challenge < 8; challenge++) {
+        levels += score->getCurrentHighlightLevel(challenge);
+    }
+    return levels >= 24;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", isMountainCompleted__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
