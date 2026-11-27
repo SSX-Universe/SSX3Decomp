@@ -183,6 +183,22 @@ cMultiParticle::cMultiParticle(tParticleData* data, int maxInst)
 #endif
 
 INCLUDE_ASM("object/particlenode", __14cMultiParticleP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cMultiParticle::cMultiParticle(cBxReplayFrame* data)
+{
+    data->read(reinterpret_cast<char*>(&MaxInst), 4);
+    data->read(reinterpret_cast<char*>(&NumInst), 4);
+    Particle = new ("Particle", 0x20000000, 0) tParticleData;
+    data->read(reinterpret_cast<char*>(Particle), sizeof(tParticleData));
+    setupMultiParticle();
+    Emitter->readFromReplayFrame(data);
+    data->read(reinterpret_cast<char*>(&Offset), sizeof(Offset));
+    data->read(reinterpret_cast<char*>(&BoundBox), sizeof(BoundBox));
+    if (NumInst > 0) {
+        data->read(reinterpret_cast<char*>(InstIds), NumInst * 4);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", _$_14cMultiParticle);
 #ifdef SKIP_ASM
