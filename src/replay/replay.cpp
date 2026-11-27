@@ -498,6 +498,30 @@ int cReplay::maxHighlights(bool allPlayers) const
 #endif
 
 INCLUDE_ASM("replay/replay", compareHighlights__C7cReplayiP12cReplayFrameb);
+#ifdef SKIP_ASM
+// Finds the player's best highlight that isn't a chapter start, starting from best. With positive set, positive
+// rankings count and lower is better; otherwise negative rankings count and higher is better.
+cReplayFrame* cReplay::compareHighlights(int player, cReplayFrame* best, bool positive) const
+{
+    cReplayFrame* result = best;
+    for (cReplayFrame* frame = FrameList.getTail(); frame != 0; frame = frame->Next) {
+        if (frame->isPlayerHighlight(player) && !frame->isChapter()) {
+            if (positive) {
+                if (frame->getRanking(player) > 0 && frame->getRanking(player) <= best->getRanking(player)) {
+                    result = frame;
+                    best = result;
+                }
+            } else {
+                if (frame->getRanking(player) < 0 && frame->getRanking(player) >= best->getRanking(player)) {
+                    result = frame;
+                    best = result;
+                }
+            }
+        }
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", endMarkHighlight__7cReplayiPC11tRiderStatsb);
 
