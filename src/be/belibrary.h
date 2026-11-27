@@ -301,6 +301,11 @@ struct tBEProfileCollectBits {
     /* 0x4 */ unsigned int uiCollectedBits[2];
 };
 
+// One career's trick table choices; its fields aren't known. Size 0x1FE.
+struct tUnknownBAGTData {
+    short Unknown00[0xFF];
+};
+
 // A character's saved career in one profile. Size 0xF88 on the PS2 (the PSP's cBECharProfileDB is 0xF98, where
 // mMissions is at 0x130, mTotalMoneyEarned at 0x2E0 and mCareerHighlights at 0x458). Only the members used by
 // decompiled code are declared.
@@ -329,7 +334,8 @@ public:
     /* 0xBB8 */ char mCareerHighlights[8];
     /* 0xBC0 */ char UnknownBC0[0x1F];
     /* 0xBDF */ tBEStatDB statDB; // PSP 0x460
-    /* 0xBE6 */ char UnknownBE6[0x34A];
+    /* 0xBE6 */ tUnknownBAGTData UnknownBE6; // cBEBAGTInterface::submit stores it
+    /* 0xDE4 */ char UnknownDE4[0x14C];
     /* 0xF30 */ char bPosters[6]; // owned bits
     /* 0xF36 */ char bTradingCards[15];
     /* 0xF45 */ char bConceptArts[13];
