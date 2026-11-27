@@ -8,6 +8,8 @@
 // cFEMemCard::displayStatus (vtable offset 0xD4); the virtual functions are not declared yet.
 class cOVState_PROFILE : public cFEMemCard {
 public:
+    cOVState_PROFILE(cUIEngine* engine, unsigned char ctrlBits, tOVStateEnum parentOV);
+    virtual ~cOVState_PROFILE();
     void onCreateScreen();
     void initGeneral();
     void displayStatus();
@@ -15,6 +17,9 @@ public:
     void displayOff();
 
     /* 0x22C */ bool mIsOn;
+    /* 0x230 */ bool mIsHidden;
+    /* 0x234 */ char Unknown234[0x44]; // the PSP has mTitle[32] here
+    /* 0x278 */ tOVStateEnum mParentOV;
 };
 
 #endif /* FE_OVSTATEPROFILE_H */
