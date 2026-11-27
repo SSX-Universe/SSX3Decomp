@@ -22,6 +22,8 @@ struct tCruiseCmd { // size 0x8
     int CruiseCrouch : 6;
     int CruiseBrake : 6;
     int BoardPress : 6;
+
+    void setCruiseCrouch(float crouch) { CruiseCrouch = static_cast<int>(crouch * 31.0f); }
 };
 
 // One recorded control command. Size 0x8; only the variants decompiled code uses are declared.

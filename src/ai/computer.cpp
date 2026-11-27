@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/replaycache.h"
 #include "ai/ridermetrix.h"
 #include "ai/computer.h"
 #include "ai/rider.h"
@@ -78,6 +79,19 @@ INCLUDE_ASM("ai/computer", setupPrewindState__9cComputerbN31);
 INCLUDE_ASM("ai/computer", setupCrouch__9cComputerR10tCruiseCmd);
 
 INCLUDE_ASM("ai/computer", setupRecklessCrouch__9cComputerR10tCruiseCmd);
+#ifdef SKIP_ASM
+// Crouches (fully when slow) with boost held.
+void cComputer::setupRecklessCrouch(tCruiseCmd& cmd)
+{
+    float crouch = 0.97f;
+    if (~Rider->Velocity < 833.33344f) {
+        crouch = 1.0f;
+    }
+    cmd.setCruiseCrouch(crouch);
+    cmd.BoostPressed = 1;
+    cmd.BoostHeld = 1;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", shouldRiderWipeout__9cComputer);
 #ifdef SKIP_ASM
