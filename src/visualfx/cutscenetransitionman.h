@@ -20,6 +20,7 @@ public:
     cCutSceneTransitionMan(const int id);
     void FindTVParameters();
     void Pause(bool pause);
+    void StartCutScene(float time);
     void EndCutScene(float time);
     void ForceToRegularMode();
     void ForceToCutSceneMode();
