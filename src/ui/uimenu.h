@@ -47,6 +47,8 @@ public:
     void setScrollableMenu(unsigned char numItems);
     void setSelectedByIndex(unsigned char index);
     char getSelectedIndex() const { return mScrollItemCurrent; }
+    cUIThing* getSelected() const { return mpSelected; }
+    unsigned char findFirstHighlightable(unsigned char start);
 
     // mAttrMenu (tAttrMenu in the PSP build); declared inline so the chars after it share its word, as on PS2.
     /* 0x90 */ unsigned int mCreateThread : 1;
@@ -58,6 +60,8 @@ public:
     /* 0x96 */ unsigned char mScrollItemNum;
     /* 0x97 */ unsigned char mScrollItemNumVisible;
     /* 0x98 */ unsigned char mScrollItemOffset;
+    /* 0x99 */ char Unknown99[0x7];
+    /* 0xA0 */ cUIThing* mpSelected; // PSP 0xB0
 };
 
 #endif /* UI_UIMENU_H */
