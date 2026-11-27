@@ -1,5 +1,6 @@
 #include "common.h"
 #include "animation/animdatabase.h"
+#include "filesys.h"
 
 INCLUDE_ASM("animation/animdatabase", gGenCacheBucket__Fii);
 
@@ -21,6 +22,13 @@ cAdfDataSource::cAdfDataSource(void* data)
 #endif
 
 INCLUDE_ASM("animation/animdatabase", __14cAdfDataSourcePCc);
+#ifdef SKIP_ASM
+cAdfDataSource::cAdfDataSource(const char* fileName)
+{
+    Data = FILE_loadpack(fileName, 0);
+    populateFromData(Data);
+}
+#endif
 
 INCLUDE_ASM("animation/animdatabase", populateFromData__14cAdfDataSourcePv);
 #ifdef SKIP_ASM
