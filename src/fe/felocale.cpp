@@ -130,6 +130,24 @@ INCLUDE_RODATA("fe/felocale", D_004603F0);
 INCLUDE_ASM("fe/felocale", func_00195BE0__9cFELocale);
 
 INCLUDE_ASM("fe/felocale", unloadFE__9cFELocale);
+#ifdef SKIP_ASM
+// Frees the front end's string files unless the display option bit keeps them.
+void cFELocale::unloadFE()
+{
+    char flags = mAttrLocale.mFlags;
+    if (flags & 1) {
+        return;
+    }
+    deleteFile(4);
+    deleteFile(5);
+    deleteFile(6);
+    deleteFile(7);
+    deleteFile(16);
+    deleteFile(17);
+    deleteFile(18);
+    deleteFile(19);
+}
+#endif
 
 INCLUDE_ASM("fe/felocale", func_00195DE0__9cFELocale);
 
