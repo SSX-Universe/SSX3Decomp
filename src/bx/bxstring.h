@@ -60,5 +60,6 @@ public:
 };
 
 cBXString operator+(const char* str, const cBXString& string);
+cBXString operator+(const cBXString& string, const char* str);
 
 #endif /* BX_BXSTRING_H */

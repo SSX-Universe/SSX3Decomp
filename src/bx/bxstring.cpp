@@ -178,6 +178,22 @@ void cBXString::concatCopy(int length1, const char* str1, int length2, const cha
 INCLUDE_ASM("bx/bxstring", func_003185C8);
 
 INCLUDE_ASM("bx/bxstring", __pl__FRC9cBXStringPCc);
+#ifdef SKIP_ASM
+// A null C string counts as empty.
+cBXString operator+(const cBXString& string, const char* str)
+{
+    cBXString result;
+    int length;
+    const int& count = string.getData()->DataLength; // bound before strlen, as in retail
+    if (str != 0) {
+        length = strlen(str);
+    } else {
+        length = 0;
+    }
+    result.concatCopy(count, string, length, str);
+    return result;
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", __pl__FPCcRC9cBXString);
 #ifdef SKIP_ASM
