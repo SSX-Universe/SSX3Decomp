@@ -13,6 +13,11 @@ public:
     void reset();
     void startLaunchIntoAir(const t4Vector& launchPos, const t4Vector& launchVel, float terminalVel);
     void initLaunch(const t4Vector& launchPos, const t4Vector& launchVel);
+    void updateFlightPath(float timeStep, t4Vector& position, t4Vector& velocity);
+    bool isSimDone() const { return SimState == 1 || SimState == 3; }
+    float getAirTimeLeft() const { return TotalAirTime - CurAirTime; }
+    const t4Vector& getLandNormal() const { return GuessLandNormal; }
+    const t4Vector& getLandVelocity() const { return GuessLandVelocity; }
 
     /* 0x00 */ t4Vector GuessLandPosition;
     /* 0x10 */ t4Vector GuessLandVelocity;
