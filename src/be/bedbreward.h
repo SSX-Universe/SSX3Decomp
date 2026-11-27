@@ -10,7 +10,16 @@ struct tPosterInfo;
 struct tTradingCardInfo;
 struct tConceptArtInfo;
 struct tToyInfo;
-struct tVideoInfo;
+
+// One unlockable video (PSP layout). Size 0x10.
+struct tVideoInfo {
+    /* 0x0 */ char* mNameStringID;
+    /* 0x4 */ char* mpVideoFileName;
+    /* 0x8 */ char* mpIconName;
+    /* 0xC */ short mCost;
+    /* 0xE */ char mStoreNum;
+    /* 0xF */ char _mPad;
+};
 
 // The reward database loaded from the rewards file. Names from the PSP build; its mpCheatChars and
 // mNumCheatChars are not placed on the PS2 yet.

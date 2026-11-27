@@ -40,9 +40,25 @@ public:
 };
 
 // The screen that previews one unlocked reward. Only what decompiled code uses is declared.
+// The PS2 object is 0x78.
 class cFEStatePreviewReward : public cUIState {
 public:
+    cFEStatePreviewReward(cUIEngine* engine, cUIState* parentState, char userNum);
     virtual void onCreateScreen();
+    void setReward(int rewardType, const void* reward);
+
+    /* 0x48 */ char Unknown048[0x30];
+};
+
+// The screen that plays one unlocked video. Only what decompiled code uses is declared; the PS2 object is
+// 0x280.
+class cFEStateVideoPlayer : public cUIState {
+public:
+    cFEStateVideoPlayer(cUIEngine* engine, cUIState* parentState, char userNum);
+    virtual ~cFEStateVideoPlayer();
+    void setVideoSourceFiles(const char* videoFileName, const char* audioFileName);
+
+    /* 0x48 */ char Unknown048[0x238];
 };
 
 // One reward icon (PSP layout). Size 0xC.
@@ -55,12 +71,25 @@ struct tIconInfo {
 class cFEStateRewardGalleryBase : public cUIState {
 public:
     virtual void onCreateScreen();
+    // Slots 25-30 and 32-34 of the retail vtable (0x00469AC8) are not identified yet.
+    virtual void unknownSlot25();
+    virtual void unknownSlot26();
+    virtual void unknownSlot27();
+    virtual void unknownSlot28();
+    virtual void unknownSlot29();
+    virtual void unknownSlot30();
+    virtual void showReward();
+    virtual void unknownSlot32();
+    virtual void unknownSlot33();
+    // The selected reward data (func_001DFF98 here; probably the PSP getReward).
+    virtual const void* unknownSlot34();
     // Unnamed; see docs/unnamed_symbols.md.
     void func_001D0180();
     void func_001CFE60();
 
     /* 0x048 */ int mLoadingState;
-    /* 0x04C */ char Unknown04C[0x2C];
+    /* 0x04C */ int mRewardType; // 3-5 and 7 are pictures, 6 is a video
+    /* 0x050 */ char Unknown050[0x28];
     /* 0x078 */ int mNumIcons;
     /* 0x07C */ tIconInfo mIcons[180];
 };

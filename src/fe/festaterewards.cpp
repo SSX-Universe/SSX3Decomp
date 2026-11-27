@@ -1,5 +1,8 @@
 #include "common.h"
 #include "bx/hashname.h"
+#include "bx/memman.h"
+#include "be/bedbreward.h"
+#include "ui/uistatestack.h"
 #include "fe/festaterewards.h"
 #include "be/beintreward.h"
 #include "be/be.h"
@@ -160,7 +163,37 @@ INCLUDE_ASM("fe/festaterewards", func_001D0238);
 
 INCLUDE_ASM("fe/festaterewards", func_001D0320);
 
-INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_showReward);
+INCLUDE_ASM("fe/festaterewards", showReward__25cFEStateRewardGalleryBase);
+#ifdef SKIP_ASM
+// Opens the selected reward in a popup: a picture preview, or a player for a video.
+void cFEStateRewardGalleryBase::showReward()
+{
+    cUIState* popup = 0;
+    const void* reward = unknownSlot34();
+    switch (mRewardType) {
+    case 3:
+    case 4:
+    case 5:
+    case 7: {
+        cFEStatePreviewReward* preview =
+            new ("cFEStatePreviewReward", 0, 0) cFEStatePreviewReward(getEngine(), this, mUserNum);
+        popup = preview;
+        preview->setReward(mRewardType, reward);
+        break;
+    }
+    case 6: {
+        cFEStateVideoPlayer* player =
+            new ("cFEStateVideoPlayer", 0, 0) cFEStateVideoPlayer(getEngine(), this, mUserNum);
+        popup = player;
+        player->setVideoSourceFiles(static_cast<const tVideoInfo*>(reward)->mpVideoFileName, 0);
+        break;
+    }
+    }
+    if (popup) {
+        getEngine()->getStateStack()->pushPopup(popup);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D0510);
 
@@ -242,7 +275,7 @@ INCLUDE_ASM("fe/festaterewards", func_001D1A28);
 
 INCLUDE_ASM("fe/festaterewards", func_001D1A60);
 
-INCLUDE_ASM("fe/festaterewards", func_001D1AA0);
+INCLUDE_ASM("fe/festaterewards", __21cFEStatePreviewRewardP9cUIEngineP8cUIStatec);
 
 INCLUDE_ASM("fe/festaterewards", func_001D1B68);
 
@@ -318,13 +351,13 @@ INCLUDE_ASM("fe/festaterewards", func_001D1FB0);
 
 INCLUDE_ASM("fe/festaterewards", func_001D1FF0);
 
-INCLUDE_ASM("fe/festaterewards", func_001D20D8);
+INCLUDE_ASM("fe/festaterewards", setReward__21cFEStatePreviewRewardiPCv);
 
 INCLUDE_ASM("fe/festaterewards", func_001D2150);
 
 INCLUDE_ASM("fe/festaterewards", func_001D2198);
 
-INCLUDE_ASM("fe/festaterewards", func_001D22F0);
+INCLUDE_ASM("fe/festaterewards", __19cFEStateVideoPlayerP9cUIEngineP8cUIStatec);
 
 INCLUDE_ASM("fe/festaterewards", func_001D2380);
 
@@ -338,7 +371,7 @@ INCLUDE_ASM("fe/festaterewards", func_001D24A8);
 
 INCLUDE_ASM("fe/festaterewards", func_001D2518);
 
-INCLUDE_ASM("fe/festaterewards", func_001D2598);
+INCLUDE_ASM("fe/festaterewards", setVideoSourceFiles__19cFEStateVideoPlayerPCcT1);
 
 INCLUDE_ASM("fe/festaterewards", func_001D25E8);
 
