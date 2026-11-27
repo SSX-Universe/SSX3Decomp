@@ -507,3 +507,12 @@ differently (retail loads D_004A5B80 after the position loads and before the sto
 degrees-to-radians factor in the call delay slot), so registers shift (4 bytes shorter). Tried: fade in its
 own variable or reused, rotation in a local or inline in the call, t4Vector built in a local, from a
 t2Vector local or from mPosition + offset, graphics manager pointers in locals.
+
+## cDynamicColourEmitter::update (render/particle, 0x003717C0) - 97.43%
+
+`update__21cDynamicColourEmitterPC8t4VectorN21bf`. Same behaviour; the only difference is that retail loads
+255.0f into $f1 and 0.0f into $f2, and our build uses them the other way round in all four colour clamps.
+
+Tried: a ternary and an if-statement for the clamp, with and without a local for the scaled value (the
+ternary with a local is best), `value >= 0.0f` and `0.0f <= value`, `255.0f * x` operand order, an integer
+0 for the false arm, and a static inline clamp helper (worse, 80.7%).

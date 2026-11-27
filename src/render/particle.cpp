@@ -1,4 +1,5 @@
 #include "common.h"
+#include "eamath.h"
 #include "bx/appman.h"
 #include "render/particle.h"
 #include "object/particlenode.h"
@@ -271,7 +272,7 @@ void cBaseClass_DynamicEmitter::reset()
 
 INCLUDE_ASM("render/particle", setupEmitter__25cBaseClass_DynamicEmitterPC13tParticleDataf);
 
-INCLUDE_ASM("render/particle", func_003710D0);
+INCLUDE_ASM("render/particle", updateBASE__25cBaseClass_DynamicEmitterPC8t4VectorT1bf);
 
 INCLUDE_ASM("render/particle", func_00371268);
 
@@ -342,4 +343,30 @@ INCLUDE_ASM("render/particle", reset__21cDynamicColourEmitter);
 INCLUDE_ASM("render/particle", render__21cDynamicColourEmitter12eGMDrawLayer);
 
 INCLUDE_ASM("render/particle", update__21cDynamicColourEmitterPC8t4VectorN21bf);
+#ifdef SKIP_ASM
+// 97.43%, see docs/problematic_functions.md: the 255.0f and 0.0f constants sit in swapped FPU registers.
+// Stores the next particle's colour as clamped bytes, then runs the base update.
+void cDynamicColourEmitter::update(const t4Vector* position, const t4Vector* velocity, const t4Vector* colour,
+                                   bool enabled, float time)
+{
+    if (colour != 0) {
+        m_currColour = *colour;
+    } else {
+        colour = &m_currColour;
+    }
+    float alphaScaled = colour->w * 255.0f;
+    float alpha = alphaScaled >= 0.0f ? EA::Math::fMin(alphaScaled, 255.0f) : 0.0f;
+    m_colours[m_subEmitterId][3] = static_cast<int>(alpha);
+    float redScaled = colour->x * 255.0f;
+    float red = redScaled >= 0.0f ? EA::Math::fMin(redScaled, 255.0f) : 0.0f;
+    m_colours[m_subEmitterId][0] = static_cast<int>(red);
+    float greenScaled = colour->y * 255.0f;
+    float green = greenScaled >= 0.0f ? EA::Math::fMin(greenScaled, 255.0f) : 0.0f;
+    m_colours[m_subEmitterId][1] = static_cast<int>(green);
+    float blueScaled = colour->z * 255.0f;
+    float blue = blueScaled >= 0.0f ? EA::Math::fMin(blueScaled, 255.0f) : 0.0f;
+    m_colours[m_subEmitterId][2] = static_cast<int>(blue);
+    updateBASE(position, velocity, enabled, time);
+}
+#endif
 

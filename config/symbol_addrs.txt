@@ -4493,6 +4493,7 @@ Allocate__25cBaseClass_DynamicEmitter = 0x00370C60; //type:func
 purge__25cBaseClass_DynamicEmitterb = 0x00370CF8; //type:func
 reset__25cBaseClass_DynamicEmitter = 0x00370D60; //type:func
 setupEmitter__25cBaseClass_DynamicEmitterPC13tParticleDataf = 0x00370DC8; //type:func
+updateBASE__25cBaseClass_DynamicEmitterPC8t4VectorT1bf = 0x003710D0; //type:func
 writeToReplayFrame__25cBaseClass_DynamicEmitterP14cBxReplayFrame = 0x003712B8; //type:func
 readFromReplayFrame__25cBaseClass_DynamicEmitterP14cBxReplayFrame = 0x00371318; //type:func
 render__15cDynamicEmitter12eGMDrawLayer = 0x00371380; //type:func
