@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "worldpainter/worldpainterman.h"
 #include "worldpainter/worldpainterlayer.h"
 #include "worldpainter/quadtree.h"
@@ -53,6 +54,15 @@ cWorldPainterMan::~cWorldPainterMan()
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterman", init__16cWorldPainterMani);
+#ifdef SKIP_ASM
+void cWorldPainterMan::init(int numSections)
+{
+    delete[] m_pCache;
+    m_uiNumSections = numSections;
+    cWorldPainterSection*& cache = m_pCache;
+    cache = new ("cWorldPainterMan", 0x20000000, 0) cWorldPainterSection[numSections];
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BB2B8);
 
