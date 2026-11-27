@@ -5654,6 +5654,7 @@ _19cBEMissionInterface$instance = 0x004A1238;
 _17cBEScoreInterface$instance = 0x004A1248;
 _22cBEAggressionInterface$instance = 0x004A124C;
 _8cBEState$pBE = 0x004A1250; // size:0x4
+_19cFEStateProfileLoad$mScreenAction = 0x004A15E8;
 _10cFEMemCard$mInstance = 0x004A2028;
 _15cFEPopupConfirm$mUsePreFE = 0x004A203C; // size:0x4
 _15cUITemplate_MAP$mSelectedEvent = 0x004A2594;

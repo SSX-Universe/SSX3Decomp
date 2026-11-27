@@ -3,12 +3,34 @@
 #include "ui/uiscreen.h"
 #include "bx/hashname.h"
 #include "fe/festateprofile.h"
+#include "ui/uiengine.h"
 #include "main/memcard.h"
 #include "main/ssxapp.h"
 
 INCLUDE_ASM("fe/festateprofile", __19cFEStateProfileLoadP9cUIEngineiUc);
 
 INCLUDE_ASM("fe/festateprofile", onCreateScreen__19cFEStateProfileLoad);
+#ifdef SKIP_ASM
+void cFEStateProfileLoad::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("93profile_load"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+    initGeneral();
+    switch (mScreenAction) {
+    case 1:
+        initCreateScreen();
+        break;
+    case 2:
+        initLoadScreen();
+        break;
+    case 3:
+        initSaveScreen();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", onRender2D__19cFEStateProfileLoad);
 #ifdef SKIP_ASM
@@ -20,8 +42,6 @@ void cFEStateProfileLoad::onRender2D()
 
 INCLUDE_ASM("fe/festateprofile", onWidgetMenu__19cFEStateProfileLoadP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-extern int D_004A15E8;
-
 int cFEStateProfileLoad::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
     cMCOverlayManager* manager = SSXApp->getMCManager();
@@ -32,7 +52,7 @@ int cFEStateProfileLoad::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigne
         }
         break;
     case 8:
-        if (D_004A15E8 == 2 || !mDeleteButtonActive) {
+        if (mScreenAction == 2 || !mDeleteButtonActive) {
             return 0x100;
         }
         break;
@@ -48,11 +68,9 @@ INCLUDE_ASM("fe/festateprofile", hideActionButtons__19cFEStateProfileLoadb);
 INCLUDE_ASM("fe/festateprofile", hideDeleteButton__19cFEStateProfileLoadb);
 #ifdef SKIP_ASM
 // When it's 2, the screen has no delete button to show or hide (see docs/unnamed_symbols.md).
-extern int D_004A15E8;
-
 void cFEStateProfileLoad::hideDeleteButton(bool hide)
 {
-    if (D_004A15E8 != 2) {
+    if (mScreenAction != 2) {
         mpScreen->getObjectByHashName(GetHashValue32("btext5"))->setVisible(!hide);
         mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(!hide);
     }
