@@ -9,6 +9,15 @@ struct tGameCommPacket {
     /* 0x04 */ unsigned char mData[236];
 };
 
+// A ring of packets waiting to be sent or read. Size 0x88.
+struct tGameCommQueue {
+    bool empty() const { return mTail == mHead; }
+
+    /* 0x00 */ int mHead;
+    /* 0x04 */ int mTail;
+    /* 0x08 */ tGameCommPacket* mQueue[32];
+};
+
 // From the PSP debug build's DWARF.
 enum tGameComm {
     kGameComm_Init = 0,
@@ -46,6 +55,9 @@ public:
     // Takes the next received packet of this type; false if there is none. (No player ID on the PS2.)
     bool readPacket(int type, void* pData, int size);
     void asyncWrite(void* pData, int size);
+    void asyncWriteUpdate();
+    // Sends a packet, or queues it; false when it could not be taken. (No player IDs on the PS2.)
+    bool writePacket(int type, const void* pData, int size);
     void calcLatency();
     void updateTimeout();
     float getLatency();
@@ -76,9 +88,11 @@ public:
     /* 0x120 */ int mNumSamples;
     /* 0x124 */ char* mAsyncReadData; // 0 once the asynchronous read is done
     /* 0x128 */ int mAsyncReadSize;
-    /* 0x12C */ void* mAsyncWriteData; // 0 once the asynchronous write is done
+    /* 0x12C */ char* mAsyncWriteData; // 0 once the asynchronous write is done
     /* 0x130 */ int mAsyncWriteSize;
-    /* 0x134 */ char Unknown134[0x4BC];
+    /* 0x134 */ char Unknown134[0x230];
+    /* 0x364 */ tGameCommQueue mWriteQueue;
+    /* 0x3EC */ char Unknown3EC[0x204];
 
     static cGameComm* instance;
 };
