@@ -19,6 +19,12 @@ cCameraController::cCameraController(cCamera* camera)
 #endif
 
 INCLUDE_ASM("camera/cameracontroller", _$_17cCameraController);
+#ifdef SKIP_ASM
+cCameraController::~cCameraController()
+{
+    delete AlgorithmList;
+}
+#endif
 
 INCLUDE_ASM("camera/cameracontroller", snap__17cCameraControlleri);
 #ifdef SKIP_ASM
