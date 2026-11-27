@@ -1,9 +1,13 @@
 #ifndef ARGB_H
 #define ARGB_H
 
+struct tRGB;
+
 // A colour with float channels in 0..1. Layout from the PSP debug info; the original header's name isn't
 // known yet. Only the members used by decompiled code are declared.
 struct tARGB {
+    tARGB() {}
+    inline tARGB(const tRGB& rgb); // alpha 1
     float& operator[](int channel) { return (&A)[channel]; }  // 0 alpha, 1 red, 2 green, 3 blue
     float getIntensity() const { return R * 0.299f + G * 0.587f + B * 0.114f; }
 
@@ -21,5 +25,13 @@ struct tRGB {
     /* 0x4 */ float G;
     /* 0x8 */ float B;
 };
+
+inline tARGB::tARGB(const tRGB& rgb)
+{
+    A = 1.0f;
+    R = rgb.R;
+    G = rgb.G;
+    B = rgb.B;
+}
 
 #endif /* ARGB_H */
