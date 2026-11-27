@@ -23,12 +23,30 @@ public:
     static unsigned int internalBlockSize(const void* ptr);
     static void validate();
 
+    // internalBlockSize and internalFree with the mutex held (PSP names).
+    static unsigned int blockSize(const void* ptr)
+    {
+        MUTEX_lock(&m_mutex);
+        unsigned int size = internalBlockSize(ptr);
+        MUTEX_unlock(&m_mutex);
+        return size;
+    }
+    static void free(void* ptr)
+    {
+        MUTEX_lock(&m_mutex);
+        internalFree(ptr);
+        MUTEX_unlock(&m_mutex);
+    }
+
     static MUTEX m_mutex;
     // Small data. Set by initialize.
     static int m_initialized;
     static void* m_heap;
     static unsigned int m_heapSize;
 };
+
+// Moves a block to a new one of size bytes (0x00319BD8; no known name).
+void* func_00319BD8(void* ptr, unsigned int size);
 
 // new with a debug name for the memory tracker (cMemMan). flags and align as for the array form below.
 void* operator new(unsigned int size, const char* name, int flags, int align);

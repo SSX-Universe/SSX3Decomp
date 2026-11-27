@@ -110,3 +110,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source)` (0x00314F30): for each animation in
   the source, maps its hash to a tAnimID with that source ID (calls func_00314EF0). DevvyDont calls it addSource.
 - `D_004A19C0`: small data, one path pointer: the front end's character animation list file.
+- `0x00319BD8` `func_00319BD8(void*, unsigned int)` (bx/memman): resizes a block (new, copy, free; allocation tag "resizeBlock"). DevvyDont calls it cMemMan::internalResizeBlock; the PSP build has no such function.
