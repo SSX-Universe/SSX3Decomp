@@ -26,3 +26,15 @@ protoaries, dirtynet (part).
 
 A newer DirtySDK (Dead Space 2's 8.5.1.7) renamed some functions (e.g. `_TagFieldSetupAppend`), so the
 Burnout 3 names are the ones to use for SSX 3.
+
+## The game's LobbyMan / BuddyMan callbacks (from the July 17 prototype)
+
+The July 17 prototype has no DirtySock strings, but its `.gnu.linkonce.t.invoke__...` section names give
+the callback thunks that `LobbyMan` and `BuddyMan` (src/online/lobbyman.cpp) register with DirtySock's
+LobbyApi and BuddyApi. Each thunk's template name carries the method it calls (`onchatmsg__8LobbyManP12LobbyApiMsgT`
+and so on). The thunks are identical apart from that call, so they were paired with retail's by order:
+the prototype's thunks run in the reverse order of retail's, and the methods they call keep the same order
+in both builds (only onroomselected and onroomlistupdate swapped). The direct code matches for
+onroomlistupdate and onBuddyAdd agree. Named: 26 LobbyMan and 6 BuddyMan methods and their 32 thunks.
+Retail has three more lobby callbacks the prototype doesn't (0x25F8A0, 0x25FC20, 0x260C68); they stay
+unnamed.

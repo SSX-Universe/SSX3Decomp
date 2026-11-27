@@ -8,17 +8,17 @@ INCLUDE_ASM("online/lobbyman", func_002594D0);
 
 INCLUDE_ASM("online/lobbyman", func_00259628);
 
-INCLUDE_ASM("online/lobbyman", func_002598A8);
+INCLUDE_ASM("online/lobbyman", onincomingmsg__8LobbyManP12LobbyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_002598C8);
+INCLUDE_ASM("online/lobbyman", onconnectionmsg__8LobbyManP12LobbyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_002599B0);
+INCLUDE_ASM("online/lobbyman", onuserlistupdate__8LobbyManP12LobbyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_00259A60);
+INCLUDE_ASM("online/lobbyman", onranklistupdate__8LobbyManP12LobbyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_00259B10);
+INCLUDE_ASM("online/lobbyman", onchatmsg__8LobbyManP12LobbyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_0025A1D0);
+INCLUDE_ASM("online/lobbyman", onplaymsg__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025A650);
 
@@ -52,51 +52,51 @@ INCLUDE_ASM("online/lobbyman", func_0025B6D8);
 
 INCLUDE_ASM("online/lobbyman", func_0025B800);
 
-INCLUDE_ASM("online/lobbyman", func_0025B848);
+INCLUDE_ASM("online/lobbyman", onlobbyconnect__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025B9C8);
 
 INCLUDE_ASM("online/lobbyman", func_0025BC48);
 
-INCLUDE_ASM("online/lobbyman", func_0025BD30);
+INCLUDE_ASM("online/lobbyman", onaccountcreated__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025BF18);
 
-INCLUDE_ASM("online/lobbyman", func_0025C0C0);
+INCLUDE_ASM("online/lobbyman", onaccountedited__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025C1E0);
 
-INCLUDE_ASM("online/lobbyman", func_0025C2D8);
+INCLUDE_ASM("online/lobbyman", onlostaccountrequestsent__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025C3F8);
 
-INCLUDE_ASM("online/lobbyman", func_0025C4F0);
+INCLUDE_ASM("online/lobbyman", onlostpasswordrequestsent__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025C610);
 
 INCLUDE_ASM("online/lobbyman", func_0025C878);
 
-INCLUDE_ASM("online/lobbyman", func_0025C8A8);
+INCLUDE_ASM("online/lobbyman", onauthentication__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025CD28);
 
 INCLUDE_ASM("online/lobbyman", func_0025CD50);
 
-INCLUDE_ASM("online/lobbyman", func_0025CEB0);
+INCLUDE_ASM("online/lobbyman", onpersonaselected__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025CFE0);
 
-INCLUDE_ASM("online/lobbyman", func_0025D048);
+INCLUDE_ASM("online/lobbyman", onpersonacreated__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025D1B8);
 
-INCLUDE_ASM("online/lobbyman", func_0025D2D8);
+INCLUDE_ASM("online/lobbyman", onpersonadeleted__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025D428);
 
-INCLUDE_ASM("online/lobbyman", func_0025D538);
+INCLUDE_ASM("online/lobbyman", onroomselected__8LobbyManP12LobbyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_0025D6C0);
+INCLUDE_ASM("online/lobbyman", onroomlistupdate__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025D770);
 
@@ -104,47 +104,47 @@ INCLUDE_ASM("online/lobbyman", func_0025D800);
 
 INCLUDE_ASM("online/lobbyman", func_0025D860);
 
-INCLUDE_ASM("online/lobbyman", func_0025D8F8);
+INCLUDE_ASM("online/lobbyman", onRoomCreated__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025DA90);
 
 INCLUDE_ASM("online/lobbyman", func_0025DAC0);
 
-INCLUDE_ASM("online/lobbyman", func_0025DB80);
+INCLUDE_ASM("online/lobbyman", onPingReceived__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025DD08);
 
 INCLUDE_ASM("online/lobbyman", func_0025DD68);
 
-INCLUDE_ASM("online/lobbyman", func_0025DDE0);
+INCLUDE_ASM("online/lobbyman", onAbuseReportReceived__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025DF00);
 
-INCLUDE_ASM("online/lobbyman", func_0025DF98);
+INCLUDE_ASM("online/lobbyman", onNewsRetrieved__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025E0C8);
 
-INCLUDE_ASM("online/lobbyman", func_0025E138);
+INCLUDE_ASM("online/lobbyman", onRanklistRetrieved__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025E348);
 
 INCLUDE_ASM("online/lobbyman", func_0025E420);
 
-INCLUDE_ASM("online/lobbyman", func_0025E590);
+INCLUDE_ASM("online/lobbyman", onPlayerFound__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025E6D0);
 
-INCLUDE_ASM("online/lobbyman", func_0025E7F0);
+INCLUDE_ASM("online/lobbyman", onQuickMatchResponse__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025EAA0);
 
-INCLUDE_ASM("online/lobbyman", func_0025EB00);
+INCLUDE_ASM("online/lobbyman", onchallengeresponse__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025EE20);
 
 INCLUDE_ASM("online/lobbyman", func_0025EED8);
 
-INCLUDE_ASM("online/lobbyman", func_0025F030);
+INCLUDE_ASM("online/lobbyman", onresultsreportresponse__8LobbyManP12LobbyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_0025F120);
 
@@ -231,17 +231,17 @@ INCLUDE_ASM("online/lobbyman", func_002614E8);
 
 INCLUDE_ASM("online/lobbyman", func_00261530);
 
-INCLUDE_ASM("online/lobbyman", func_002615C8);
+INCLUDE_ASM("online/lobbyman", onconnect__8BuddyManP12BuddyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_00261770);
+INCLUDE_ASM("online/lobbyman", onrosterupdate__8BuddyManP12BuddyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_002618C0);
+INCLUDE_ASM("online/lobbyman", onBuddyAdd__8BuddyManP12BuddyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_00261970);
+INCLUDE_ASM("online/lobbyman", onBuddyDelete__8BuddyManP12BuddyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_00261A20__Fv);
+INCLUDE_ASM("online/lobbyman", onBuddySend__8BuddyManP12BuddyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_00261A28);
+INCLUDE_ASM("online/lobbyman", onReceiveMessage__8BuddyManP12BuddyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", func_00261CD0);
 
