@@ -14,7 +14,6 @@ public:
 
     /* 0x04 */ float FadeTimer;
     /* 0x08 */ int IsEnding; // bool in the PSP build
-    /* 0x0C */ char Unknown0C[4];
 };
 
 #endif /* FE_FADESCREEN_H */

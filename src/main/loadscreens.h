@@ -66,6 +66,7 @@ class cStartScreen : public cFadeScreen {
 public:
     cStartScreen(eStartScreenType type);
 
+    /* 0x0C */ char Unknown0C[0x4]; // the ctor zeroes it
     /* 0x10 */ int SplashTexID;
     /* 0x14 */ int DisplayTicks;
     /* 0x18 */ eStartScreenType meStartScreen_type;

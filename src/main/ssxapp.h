@@ -34,6 +34,11 @@ public:
     cBE* getBE() { return BE; }
     cInput* getInput(int index) { return Inputs[index]; }
     int getNumInputs() const { return 2; }
+    void endFE()
+    {
+        m_pAptFE = 0;
+        DebugFE = 0;
+    }
     cGame* getGame() { return Game; }
     cLoadIndicator* getLoadIndicator() { return LoadIndicator; }
     cGameModeMan* getGameManager() { return GameModeMan; }
