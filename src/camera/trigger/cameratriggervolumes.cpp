@@ -5,6 +5,7 @@
 
 #include "common.h"
 #include "camera/trigger/cameratriggervolumes.h"
+#include "util/comm/commendian.h"
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_camspline__FPPcRP9cCTSpline);
 
@@ -20,7 +21,19 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001728F8);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_camvolume);
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_cCTVolumeEllipse);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00172FE0__FPPcR16cCTVolumeEllipse);
+#ifdef SKIP_ASM
+int func_00172FE0(char** buffer, cCTVolumeEllipse& volume)
+{
+    volume.Type = eCTVolumeEllipse;
+    int size = get_t3Vector(buffer, volume.pos());
+    size += get_t3Vector(buffer, volume.scale());
+    size += get_float(buffer, volume.heading());
+    size += get_float(buffer, volume.pitch());
+    size += get_float(buffer, volume.roll());
+    return size;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_cCTVolumeBox);
 

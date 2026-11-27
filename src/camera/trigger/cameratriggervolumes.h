@@ -72,4 +72,8 @@ public:
     virtual bool containsPoint(const t4Vector& point);
 };
 
+// Reads an ellipse volume from a trigger file buffer and returns the bytes read (unnamed; see
+// docs/unnamed_symbols.md).
+int func_00172FE0(char** buffer, cCTVolumeEllipse& volume);
+
 #endif /* CAMERA_TRIGGER_CAMERATRIGGERVOLUMES_H */
