@@ -18,6 +18,13 @@ INCLUDE_ASM("object/flagnode", func_0034AEF8);
 INCLUDE_ASM("object/flagnode", func_0034AF18__Fv);
 
 INCLUDE_ASM("object/flagnode", __13tFlagSetState);
+#ifdef SKIP_ASM
+tFlagSetState::tFlagSetState()
+{
+    mModelID.m_ID = 0xFFFFFFFF;
+    mCurrentNumInstances = 0;
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", __8cFlagSet);
 #ifdef SKIP_ASM
