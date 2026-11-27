@@ -82,6 +82,19 @@ int cBEMissionInterface::getCurrentCollectByType(int rider, unsigned int kind) c
 #endif
 
 INCLUDE_ASM("be/beintmission", getCurrentCollectForSection__C19cBEMissionInterfacei13eBELocationID);
+#ifdef SKIP_ASM
+// How many of the location's collectibles the rider's career has.
+int cBEMissionInterface::getCurrentCollectForSection(int rider, eBELocationID location) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    int total = 0;
+    for (int kind = 0; kind < 1; kind++) {
+        total += cBELibrary::profileLib[profile][character].mCollectibles[location][kind].cTotalCollected;
+    }
+    return total;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getCurrentCollectForPeak__C19cBEMissionInterfacei9eBEPeakID);
 
