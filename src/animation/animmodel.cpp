@@ -2,6 +2,7 @@
 #include "animation/animmodel.h"
 #include "bx/memman.h"
 #include "realmem.h"
+#include <string.h>
 
 INCLUDE_ASM("animation/animmodel", init__10cAnimModelii);
 #ifdef SKIP_ASM
@@ -100,6 +101,20 @@ INCLUDE_ASM("animation/animmodel", render__10cAnimModelibT2);
 INCLUDE_ASM("animation/animmodel", func_00310948);
 
 INCLUDE_ASM("animation/animmodel", getBoneSkelIndex__10cAnimModeliPCc);
+#ifdef SKIP_ASM
+// The skeleton index of the part's bone with this name, or -1.
+int cAnimModel::getBoneSkelIndex(int partID, const char* boneName)
+{
+    tModelPartRef& part = ModelRefs[PartModelOffset[partID]];
+    const tMdfBone* bones = part.Bones;
+    for (int i = 0; i < part.NumBones; i++) {
+        if (strcmp(bones[i].mName, boneName) == 0) {
+            return part.PartBoneOffset + i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", getGraftMask__10cAnimModeliPCc);
 
