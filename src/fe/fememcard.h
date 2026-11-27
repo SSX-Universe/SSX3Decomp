@@ -15,6 +15,7 @@ protected:
     cFEMemCard() {} // for the derived classes whose constructors aren't declared yet
 
 public:
+    cFEMemCard(cUIEngine* engine, int type);
     cFEMemCard(cUIEngine* engine, int type, tOVStateEnum state);
     void initFEMemCard(int type);
     void createReadBuffer(int size);
@@ -72,7 +73,8 @@ public:
     /* 0x1BC */ int mType; // PSP 0x124
     /* 0x1C0 */ int mState;
     /* 0x1C4 */ int mSlot; // PSP 0x12C: the highlighted menu item
-    /* 0x1C8 */ char Unknown1C8[0x8];
+    /* 0x1C8 */ char Unknown1C8[0x4];
+    /* 0x1CC */ unsigned int mPlayerIdx; // PSP 0x134
     /* 0x1D0 */ char* mpReadBuffer; // PSP 0x138
     /* 0x1D4 */ char* mpStartReadBuffer;
     /* 0x1D8 */ char Unknown1D8[0x4];

@@ -1,5 +1,8 @@
 #include "common.h"
 #include "fe/ovstateprofile.h"
+#include "be/be.h"
+#include "be/beintplayer.h"
+#include "be/beintnewrace.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
 #include "bx/hashname.h"
@@ -9,6 +12,40 @@
 #include "main/memcard.h"
 
 INCLUDE_ASM("fe/ovstateprofile", __16cOVState_PROFILEP9cUIEngineUc12tOVStateEnum);
+#ifdef SKIP_ASM
+// The player whose controller is the first one set in ctrlBits owns the screen.
+cOVState_PROFILE::cOVState_PROFILE(cUIEngine* engine, unsigned char ctrlBits, tOVStateEnum parentOV)
+    : cFEMemCard(engine, 0)
+{
+    setHashName(0x24);
+    mPlayerIdx = 0;
+    mIsOn = false;
+    mIsHidden = false;
+    mParentOV = parentOV;
+
+    int ctrlID = 0;
+    for (int i = 1; i < 9; i++) {
+        ctrlBits >>= i;
+        if (!ctrlBits) {
+            ctrlID = i - 1;
+            break;
+        }
+    }
+
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    int numPlayers = 1;
+    if (race->getGamePath() == 2) {
+        numPlayers = 2;
+    }
+    for (int i = 0; i < numPlayers; i++) {
+        if (players->getPlayerCtrlID(i) == ctrlID) {
+            mPlayerIdx = i;
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateprofile", onCreateScreen__16cOVState_PROFILE);
 #ifdef SKIP_ASM

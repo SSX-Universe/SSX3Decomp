@@ -33,6 +33,7 @@ public:
     cUIEngine* getEngine() { return mpEngine; }
     cUIState* getParentState();
     unsigned int getHashName() const { return mHashName; }
+    void setHashName(unsigned int hashName) { mHashName = hashName; }
     void setEnabled(bool enabled) { mEnabled = enabled; }
     void setVisible(bool visible) { mVisible = visible; }
     void setExplicit(bool isExplicit) { mExplicit = isExplicit; }

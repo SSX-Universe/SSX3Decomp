@@ -5741,6 +5741,7 @@ _vt$14cKeyboardPopup = 0x0046BEC8;
 _vt$10cFEMemCard = 0x0046C980;
 _vt$16cUIStateBuyPopup = 0x0046CB08;
 _vt$10cAppModule = 0x0046D970;
+_vt$16cOVState_PROFILE = 0x00472928;
 _vt$12cPDATemplate = 0x004743F0;
 _vt$8cOVState = 0x00474E08;
 _vt$Q24luno15cLunoTableEntry = 0x00479890;
