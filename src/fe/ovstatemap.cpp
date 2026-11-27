@@ -401,4 +401,27 @@ INCLUDE_ASM("fe/ovstatemap", showIndicators__12cOVState_MAP);
 INCLUDE_ASM("fe/ovstatemap", func_00209FD0);
 
 INCLUDE_ASM("fe/ovstatemap", cleanupIndicators__12cOVState_MAP);
+#ifdef SKIP_ASM
+// Hides and deletes the player marker and the session point icons.
+void cOVState_MAP::cleanupIndicators()
+{
+    if (mpPlayerIcon) {
+        mpPlayerIcon->setVisible(false);
+        delete mpPlayerIcon;
+        mpPlayerIcon = 0;
+    }
+    for (int i = 0; i < 8; i++) {
+        if (mpSessionIcons[i]) {
+            mpSessionIcons[i]->setVisible(false);
+            delete mpSessionIcons[i];
+            mpSessionIcons[i] = 0;
+        }
+        if (mpSessionHighlights[i]) {
+            mpSessionHighlights[i]->setVisible(false);
+            delete mpSessionHighlights[i];
+            mpSessionHighlights[i] = 0;
+        }
+    }
+}
+#endif
 
