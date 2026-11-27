@@ -100,6 +100,7 @@ public:
     virtual void OnScriptDataReleased(int dataIdentifier);
     virtual void OnStartScript(cScriptPlayerMain* pPlayer, int scriptIndex, void* pUserData);
     virtual void OnStopScript(cScriptPlayerMain* pPlayer, int scriptIndex, void* pUserData);
+    virtual void OnReleaseRequest(int requestHandle, void* pUserData); // slot 12
     void StopScriptAll();
     bool AttachScript(void* scriptData, int index);
     void* DetachScript(int scriptIndex);
@@ -120,7 +121,7 @@ public:
     tScriptRequestInfo* GetRequest(int requestHandle);
     int PlayScript(int requestHandle, bool autoRecycle, bool loop); // eScriptRequestState
     bool IsRequestPlaybackEnding(int requestHandle);
-    void ReleaseRequest(int requestHandle);
+    int ReleaseRequest(int requestHandle); // keScriptRequestState_Released
     void ReleaseRequestAll();
     void UpdatePendingRequestState(tScriptRequestInfo* request);
     void PauseScript(int requestHandle);
