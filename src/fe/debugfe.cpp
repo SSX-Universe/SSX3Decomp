@@ -1,4 +1,7 @@
 #include "common.h"
+#include "filesys.h"
+#include "shape.h"
+#include "bx/memman.h"
 #include "fe/debugfe.h"
 #include "main/ssxapp.h"
 #include "render/font.h"
@@ -157,6 +160,29 @@ INCLUDE_ASM("fe/debugfe", func_0017ABE0);
 INCLUDE_ASM("fe/debugfe", func_0017AC98);
 
 INCLUDE_ASM("fe/debugfe", loadImages__14cBackgroundMan);
+#ifdef SKIP_ASM
+// Adds every shape of the backgrounds file to the graphics manager.
+bool cBackgroundMan::loadImages()
+{
+    void* file = FILE_loadz("data/textures/backs.ssh", 0x100);
+    if (file == 0) {
+        return false;
+    }
+    miNumImage = INLINESHAPE_count(file);
+    mpiImageTID = new ("BackTID", 0, 0) int[miNumImage];
+    for (int i = 0; i < miNumImage; i++) {
+        void* shape = INLINESHAPE_pointer(file, i);
+        void* image = SHAPE_unpack(shape);
+        mpiImageTID[i] = cGraphicsMan::TheGraphicsMan->AddTexture(reinterpret_cast<const SHAPE*>(image), "back",
+                                                                  GM_TEXTYPE_DYNAMIC, true, -1);
+        if (image != shape) {
+            delete[] static_cast<char*>(image);
+        }
+    }
+    delete[] static_cast<char*>(file);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", renderImage__14cBackgroundMan);
 

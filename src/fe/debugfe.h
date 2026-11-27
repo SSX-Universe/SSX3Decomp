@@ -36,6 +36,7 @@ public:
 class cBackgroundMan {
 public:
     cBackgroundMan();
+    bool loadImages();
 
     /* 0x00 */ int* mpiImageTID;
     /* 0x04 */ int miNumImage;
