@@ -4133,6 +4133,7 @@ __12cTypeObjNodei12tObjNodeType = 0x00354720; //type:func
 __12cTypeObjNodeiP14cBxReplayFrame = 0x00354788; //type:func
 __12cSortObjNodei12tObjNodeType = 0x00354850; //type:func
 __12cSortObjNodeiP14cBxReplayFrame = 0x003548C0; //type:func
+_$_12cSortObjNode = 0x00354920; //type:func
 writeToReplayFrame__12cTypeObjNodeP14cBxReplayFrame = 0x00354948; //type:func
 writeToReplayFrame__12cSortObjNodeP14cBxReplayFrame = 0x00354980; //type:func
 __10cBucketMan = 0x003549D0; //type:func

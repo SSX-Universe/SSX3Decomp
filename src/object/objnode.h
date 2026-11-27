@@ -65,6 +65,7 @@ class cSortObjNode : public cTypeObjNode {
 public:
     cSortObjNode(const int id, tObjNodeType type);
     cSortObjNode(const int id, cBxReplayFrame* data);
+    virtual ~cSortObjNode();
     static unsigned int nextSortIndex() { return ObjNodeSortIndex++; }
     static unsigned int nextNoSortIndex() { return ObjNodeNoSortIndex++; }
     virtual void writeToReplayFrame(cBxReplayFrame* data);
