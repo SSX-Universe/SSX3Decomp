@@ -67,6 +67,9 @@ public:
     bool isPartEnabled(int partID, int lod) const;
     void addTextureFile(const void* pFile);
     void addAnimMinPart(int partID);
+    // Turns off one level of detail of a part, or all of them when lod is negative (unnamed; see
+    // docs/unnamed_symbols.md).
+    void func_0030EA80(int partID, int lod);
     int getBoneSkelIndex(int partID, const char* boneName);
     void buildSkelMatrices();
     // Builds one bone's skeleton matrices from its pose. Real name unknown (inline in the PSP build).
