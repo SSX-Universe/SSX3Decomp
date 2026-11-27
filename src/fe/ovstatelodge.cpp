@@ -1,5 +1,10 @@
 #include "common.h"
 #include "fe/ovstatelodge.h"
+#include "ui/uistatestack.h"
+#include "fe/fereal.h"
+#include "main/gamestate.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
 #include "bx/hashname.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
@@ -53,4 +58,32 @@ int cOVState_ENTERLODGE::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsign
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__19cOVState_ENTERLODGEP8cUIThingUi);
+#ifdef SKIP_ASM
+void cOVState_ENTERLODGE::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case 5:
+        SSXApp->getGame()->getCurrentStateInstance()->overlayDone();
+        switch (widget->getMiscData()) {
+        case 0:
+            cRealFE::setStartState(0x27);
+            SSXApp->getGame()->exit(false);
+            break;
+        case 1:
+            mRemovePDA = true;
+            getEngine()->getStateStack()->pop(1);
+            break;
+        }
+        break;
+    case 6:
+        mRemovePDA = true;
+        SSXApp->getGame()->getCurrentStateInstance()->overlayDone();
+        getEngine()->getStateStack()->pop(1);
+        break;
+    }
+}
+#endif
 

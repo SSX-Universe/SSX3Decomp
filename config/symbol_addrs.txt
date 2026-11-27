@@ -5627,6 +5627,7 @@ _16cBESaveInterface$bDoReplay = 0x004A1228;
 _19cBEMissionInterface$instance = 0x004A1238;
 _17cBEScoreInterface$instance = 0x004A1248;
 _22cBEAggressionInterface$instance = 0x004A124C;
+_7cRealFE$mStartState = 0x004A19C4;
 _10cFEMemCard$mInstance = 0x004A2028;
 _15cFEPopupConfirm$mUsePreFE = 0x004A203C; // size:0x4
 _15cUITemplate_MAP$mSelectedEvent = 0x004A2594;
