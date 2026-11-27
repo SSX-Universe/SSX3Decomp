@@ -19,6 +19,7 @@ enum tGameAnimDataID {
 };
 #include "animation/animmodel.h"
 class cRider;
+struct tAnimID;
 
 // A front-end rider. Only what decompiled code uses is declared.
 class cFERider {
@@ -56,7 +57,10 @@ enum tAIAnimCategoryID {
 // How one rider animation plays. Size 0x1C.
 struct tAIAnimPlayAttr {
     /* 0x00 */ tAIAnimCategoryID AnimCategory;
-    /* 0x04 */ char Unknown04[0x18];
+    /* 0x04 */ char Unknown04[0x8];
+    /* 0x0C */ tAIAnimSequencerID SequencerID;
+    /* 0x10 */ float BlendInTime;
+    /* 0x14 */ char Unknown14[0x8];
 };
 
 // The table of every rider animation's play attributes.
@@ -64,6 +68,8 @@ class cAIAnimEventMap {
 public:
     static tAIAnimPlayAttr* getAnimPlayAttr(tAIAnimID anim);
     static tAIAnimCategoryID getCategory(tAIAnimID anim) { return getAnimPlayAttr(anim)->AnimCategory; }
+    static tAIAnimSequencerID getSequencerID(tAIAnimID anim) { return getAnimPlayAttr(anim)->SequencerID; }
+    static float getBlendInTime(tAIAnimID anim) { return getAnimPlayAttr(anim)->BlendInTime; }
     void initMaps();
     tGameAnimDataID mapAIDToGAD(tAIAnimID anim, unsigned int filter) const;
 
@@ -86,6 +92,10 @@ public:
     cAnimSequence* getCurrentAnimSequence(tAIAnimSequencerID sequencer);
     tAIAnimID playInto(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
     tAIAnimID play(tAIAnimID anim, bool restart, float blendTime);
+    void playFromAnimID(tAIAnimID anim, tAnimID animID, float blendIn);
+    // Starts anim on sequencer; returns the AI anim now playing there.
+    tAIAnimID onInput(cAnimSequencer* sequencer, tAIAnimID anim, tAnimID animID, bool restart, float blendIn,
+                      int priority);
     tAIAnimID playBlendIn(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
     tAIAnimCategoryID getCurrentAnimCategory(tAIAnimSequencerID sequencer) const;
 
