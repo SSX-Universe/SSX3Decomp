@@ -13,4 +13,25 @@ cDangerMan::cDangerMan(cAI* ai)
 INCLUDE_ASM("ai/dangerman", Update__10cDangerMan);
 
 INCLUDE_ASM("ai/dangerman", Reset__10cDangerMan);
+#ifdef SKIP_ASM
+void cDangerMan::Reset()
+{
+    mTrackedDangerElemNum = 0;
+    for (int i = 0; i < 64; i++) {
+        mTrackedDangerElems[i].state = keDangerElemState_Dead;
+    }
+    for (int j = 0; j < 6; j++) {
+        mRiderDangerTrack[j].baseLevel = 0;
+        mRiderDangerTrack[j].appliedLevel = 0;
+    }
+    for (int k = 0; k < 63; k++) {
+        mDangerZoneTrackHeap[k].pNext = &mDangerZoneTrackHeap[k + 1];
+    }
+    mDangerZoneTrackHeap[63].pNext = 0;
+    mpActiveList = 0;
+    mpInactiveList = mDangerZoneTrackHeap;
+    mRiderIndexDangerZoneCheck = 0;
+    mNumActiveAvalanche = 0;
+}
+#endif
 
