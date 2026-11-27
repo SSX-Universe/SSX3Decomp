@@ -249,7 +249,7 @@ All screens are `FE.LUI` screens driven by the FE state code. What the code reli
 | Controller | 22control | `0A65D25Ch` | `cFEStateOptionsController` | Vibration 1P/2P, Controller 1P/2P (Default / Pro) |
 | HUD Options | 21hud_opt | `0FBA4C94h` | `cFEStateOptionsHUD` | Full / Minimal / None |
 | Sound | 141advsettings | `0255B2C3h` | `cFEStateOptionsSound` | (audio.md) |
-| Credits | 26credits | `0A8BDB33h` | `0x00185AAC` in `cFEStateCredits_onCreateScreen` | credits roll |
+| Credits | 26credits | `0A8BDB33h` | `0x00185AAC` in `onCreateScreen__15cFEStateCredits` | credits roll |
 | Screen position | 24screen_position | `0746461Eh` | `cFEPopupScreenPos` `0x001DEE10`, vtable `0x0046B230` | popup over Game Options |
 | Rewards | 128rewardsroom / 129 rewardgallery / 130rewardposter | `034B045Dh` / `0C495039h` / `046FCA42h` | `cFEStateRewardsRoom` | categories, gallery pages, one reward |
 | Main menu | 07main_men | `08065FDEh` | | Single Event, Conquer The Mountain, Previews, Online, Multi Play |

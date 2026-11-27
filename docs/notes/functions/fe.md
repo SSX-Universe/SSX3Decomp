@@ -67,7 +67,7 @@ Segment `0x00184668`-`0x00185A98`.
 
 Segment `0x00185A98`-`0x00186658`.
 
-- **`0x00185A98`** `cFEStateCredits_onCreateScreen` - Sets up the credits screen (`26credits`, cFEOptionsCredits): the kT_CREDITS roll from CRAMER.LOC. *[static]*
+- **`0x00185A98`** `onCreateScreen__15cFEStateCredits` - Sets up the credits screen (`26credits`, cFEOptionsCredits): the kT_CREDITS roll from CRAMER.LOC. *[static]*
 - **`0x00185BA0`** `cFEStateCredits_onGainFocus` - Builds the credits roll: the 160 kT_CREDITS lines in a fixed order, scrolling up 1 px per frame inside the TextScroll box, with the Dolby bitmaps after the text. *[static]*
   - `0x00185C54`: Start of the credits text list (`0x00185C54`..`0x00185F04`) giving the order of the 160 kT_CREDITS lines; a backslash breaks a line, '^' marks a heading. *[static]*
 - **`0x00186478`** - Credits input query: Triangle plays sound 3 only. *[static]*
