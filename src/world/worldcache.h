@@ -106,6 +106,7 @@ struct tWorldCacheDataTable {
 // The table of cached world data. Only the members used by decompiled code are declared.
 class cWorldCacheTable {
 public:
+    cWorldCacheTable(short* table);
     ~cWorldCacheTable();
 
     static void* TAG24toADD32(int tag) { return reinterpret_cast<void*>(tag << 2); }
@@ -185,6 +186,7 @@ public:
     bool isPageLoaded(unsigned int page);
     void resetPageMap();
     void deactivateSectionMem(unsigned int section);
+    void activateSectionMem(unsigned int section, eWorldBlockMemType type);
     void purgePage(unsigned int page);
     void flushPage(unsigned int page);
     void signalPageLoadComplete(unsigned int uiPage);

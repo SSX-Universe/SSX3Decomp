@@ -183,6 +183,14 @@ void cWorldCache::reset()
 INCLUDE_ASM("world/worldcache", cWorldCache_init);
 
 INCLUDE_ASM("world/worldcache", activateSectionMem__11cWorldCacheUi18eWorldBlockMemType);
+#ifdef SKIP_ASM
+void cWorldCache::activateSectionMem(unsigned int section, eWorldBlockMemType type)
+{
+    m_pWorldMemMan->activateSectionMem(section, type);
+    m_pSectionCacheTable[section] =
+        new ("SectionTable", 0, 0) cWorldCacheTable(mp_DataHeader->m_pSection[section].m_iTable);
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", deactivateSectionMem__11cWorldCacheUi);
 #ifdef SKIP_ASM
