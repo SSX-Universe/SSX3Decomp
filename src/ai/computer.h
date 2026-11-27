@@ -2,6 +2,7 @@
 #define AI_COMPUTER_H
 
 #include "common.h"
+#include "vector.h"
 #include "ai/riderhandler.h"
 
 // The computer rider's command while wiped out (PSP layout).
@@ -15,15 +16,38 @@ struct tWipeoutCmd {
 // members used by decompiled code are declared.
 class cComputerState {
 public:
-    /* 0x000 */ char Unknown000[0x8];
+    /* 0x000 */ float mDesiredSpeed;
+    /* 0x004 */ float mAccuracy;
     /* 0x008 */ float mRiderDifficulty;
     /* 0x00C */ float mTrickDifficulty;
     /* 0x010 */ short mPathDifficulty;
-    /* 0x012 */ char Unknown012[0x7A];
+    /* 0x012 */ char Unknown012[0x2];
+    /* 0x014 */ bool mShouldTakeShortcuts;
+    /* 0x018 */ bool mShouldBeRandom;
+    /* 0x01C */ int mGrabID;
+    /* 0x020 */ bool mIsSpinTrick;
+    /* 0x024 */ bool mIsGonnaMessUp;
+    /* 0x028 */ bool mIsNaturalAir;
+    /* 0x02C */ bool mToPipe;
+    /* 0x030 */ bool mToRail;
+    /* 0x034 */ bool mIsUber;
+    /* 0x038 */ bool mIsTweak;
+    /* 0x03C */ float mHoldToLandTime;
+    /* 0x040 */ float mGrabStartTime;
+    /* 0x044 */ float mGrabEndTime;
+    /* 0x048 */ float mSpinAxis;
+    /* 0x04C */ float mFlipAxis;
+    /* 0x050 */ int mBoardPressTimer;
+    /* 0x060 */ t4Vector mStartJumpPos;
+    /* 0x070 */ t4Vector mEndJumpPos;
+    /* 0x080 */ int mTargetID;
+    /* 0x084 */ int mWanderTime;
+    /* 0x088 */ int mBadHeadingTime;
     /* 0x08C */ int GrabHistoryCounter[15];
     /* 0x0C8 */ int UberHistoryCounter[15];
     /* 0x104 */ int TweakHistoryCounter[15];
-    /* 0x140 */ char Unknown140[0x8];
+    /* 0x140 */ float mBlockTimer;
+    /* 0x144 */ bool mShouldIBlock;
     /* 0x148 */ short mCruiseLogicID; // PSP 0xC6
     /* 0x14A */ char Unknown14A[0x6];
 };
@@ -48,6 +72,7 @@ public:
         mCruiseLogicID = id;
     }
     float calculateDifficultyScore(bool first, bool second, bool third);
+    void Init();
     void initRiderDifficulty();
     void setupRecklessCrouch(tCruiseCmd& cmd);
     void setupCrouch(tCruiseCmd& cmd);
