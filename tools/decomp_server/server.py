@@ -105,6 +105,23 @@ def problematic_symbols():
     return set(re.findall(r"\|\s*[\w/]+\s*\|\s*`([^`]+)`", open(path, encoding="utf-8").read()))
 
 
+def asm_code_addresses(path):
+    """Addresses of a stub's instructions: only the lines after its glabel. A function whose asm file starts with
+    a jump table (.rodata) would otherwise take the table's address and count its entries as instructions."""
+    insn = re.compile(r"\s*/\* [0-9A-F]+ ([0-9A-F]+) [0-9A-F]{8} \*/")
+    out, in_code = [], False
+    for line in open(path, encoding="utf-8", errors="replace"):
+        if line.startswith("glabel "):
+            in_code = True
+        elif line.startswith(".section") and in_code and ".text" not in line:
+            in_code = False
+        elif in_code:
+            mm = insn.match(line)
+            if mm:
+                out.append(mm.group(1))
+    return out
+
+
 def scan_candidates():
     """Every INCLUDE_ASM stub in src/ with no C++ yet, with its size and address."""
     out = []
@@ -123,13 +140,8 @@ def scan_candidates():
                 s = os.path.join(ROOT, "asm", "nonmatchings", folder, name + ".s")
                 if not os.path.exists(s):
                     continue
-                count, address = 0, None
-                for line in open(s, encoding="utf-8", errors="replace"):
-                    mm = insn.match(line)
-                    if mm:
-                        count += 1
-                        address = address or mm.group(1)
-                out.append((unit, name, address, count))
+                addrs = asm_code_addresses(s)
+                out.append((unit, name, addrs[0] if addrs else None, len(addrs)))
     return out
 
 
@@ -174,7 +186,7 @@ def init_queue():
             partials.add(sym)
             spath = os.path.join(ROOT, "asm", "nonmatchings", unit, sym + ".s")
             if os.path.exists(spath):
-                addrs = [mm.group(1) for mm in map(insn.match, open(spath, encoding="utf-8", errors="replace")) if mm]
+                addrs = asm_code_addresses(spath)
                 if addrs:
                     partial_addr[addrs[0]] = (unit, sym)   # tasks renamed since keep their address
                     partial_size[sym] = len(addrs)
