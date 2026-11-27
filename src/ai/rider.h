@@ -107,7 +107,9 @@ public:
     /* 0x470 */ float PostFinishSec; // negative until the rider has finished (PSP 0x1080)
     /* 0x474 */ char Unknown474[0x5C];
     /* 0x4D0 */ float DistanceLeft; // PSP 0x10E0
-    /* 0x4D4 */ char Unknown4D4[0x1EC];
+    /* 0x4D4 */ char Unknown4D4[0xE0];
+    /* 0x5B4 */ float VertAngle; // PSP 0x11C0
+    /* 0x5B8 */ char Unknown5B8[0x108];
 };
 
 class cRider : public cRiderState, public cBeing {
@@ -130,6 +132,7 @@ public:
     void updateSkeleton();
     bool isGroundNormalValid() const;
     bool isVertZoneApplicable();
+    bool isInVertZone();
     void renderShadow();
     void RenderShadow();
     bool renderLights();
