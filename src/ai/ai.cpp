@@ -153,6 +153,12 @@ void cAI::restart(tAIState mode)
 INCLUDE_ASM("ai/ai", commonInit__3cAIb);
 
 INCLUDE_ASM("ai/ai", AITick__Fv);
+#ifdef SKIP_ASM
+int AITick()
+{
+    return SSXApp->getGame()->getAI()->getAITick();
+}
+#endif
 
 INCLUDE_ASM("ai/ai", InitPlayers__3cAI);
 
