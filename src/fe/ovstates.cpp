@@ -9,6 +9,10 @@
 #include "main/game.h"
 #include "main/gamestate.h"
 #include "main/ssxapp.h"
+#include "fe/felocale.h"
+#include "ui/uitext.h"
+#include "ui/uithread.h"
+#include "util/bxustr.h"
 
 INCLUDE_ASM("fe/ovstates", func_0020A1A8);
 
@@ -88,6 +92,30 @@ void cOVState::triggerTextFade(char* pTextName, char* pAnimName)
 #endif
 
 INCLUDE_ASM("fe/ovstates", onCreateScreen__12cPDATemplate);
+#ifdef SKIP_ASM
+void cPDATemplate::onCreateScreen()
+{
+    setHashName(0x29);
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("PDATemplate"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cUIScreen* background = getEngine()->addScreenByHashName(this, GetHashValue32("bganim1"), 0);
+    if (background) {
+        background->playFrame(0, cUIThread::kTHREAD_NORMAL);
+    }
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("temperature")));
+    if (text) {
+        unsigned short* format = SSXApp->getFELocale()->getStringByHash(text->mStringID);
+        if (format) {
+            // The made-up temperature drops by a degree each minute, from -10 to -24 Celsius.
+            unsigned short temperature[24];
+            sprintf(temperature, format, -10 - (SSXApp->getTick() / 3600) % 15, 'C');
+            text->setUnicodeString(temperature);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", func_0020A8B0);
 
