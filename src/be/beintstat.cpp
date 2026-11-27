@@ -32,6 +32,17 @@ void cBEStatInterface::submit()
 #endif
 
 INCLUDE_ASM("be/beintstat", discard__16cBEStatInterface);
+#ifdef SKIP_ASM
+// Restores the edited attribute levels from the profiles.
+void cBEStatInterface::discard()
+{
+    for (int character = 0; character < 10; character++) {
+        currentStat[0][character] = cBELibrary::profileLib[0][character].statDB;
+        currentStat[1][character] = cBELibrary::profileLib[1][character].statDB;
+        currentStat[2][character] = cBELibrary::profileLib[2][character].statDB;
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", func_00148158);
 
