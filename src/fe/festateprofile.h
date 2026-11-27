@@ -9,6 +9,7 @@
 class cFEStateProfileLoad : public cFEMemCard {
 public:
     virtual ~cFEStateProfileLoad();
+    virtual void onCreateScreen();
     virtual void onDestroyScreen();
     virtual void onRender2D();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
@@ -17,6 +18,12 @@ public:
     void hideDeleteButton(bool hide);
     void displayOn();
     void displayOff();
+    void initGeneral();
+    void initCreateScreen();
+    void initLoadScreen();
+    void initSaveScreen();
+
+    static int mScreenAction; // 1 create, 2 load, 3 save
 };
 
 #endif /* FE_FESTATEPROFILE_H */

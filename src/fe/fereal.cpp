@@ -19,7 +19,7 @@ INCLUDE_ASM("fe/fereal", func_001A2208);
 
 INCLUDE_ASM("fe/fereal", func_001A27A0);
 
-INCLUDE_ASM("fe/fereal", func_001A2B00__7cRealFE);
+INCLUDE_ASM("fe/fereal", loadCharAnimations__7cRealFE);
 #ifdef SKIP_ASM
 // Small data (unnamed; see docs/unnamed_symbols.md).
 extern const char* D_004A19C0[1];

@@ -25,7 +25,7 @@ INCLUDE_ASM("fe/ovstatenewrecord", func_001FD118);
 
 INCLUDE_ASM("fe/ovstatenewrecord", func_001FD150);
 
-INCLUDE_ASM("fe/ovstatenewrecord", func_001FD190__Fi);
+INCLUDE_ASM("fe/ovstatenewrecord", bxLogPrint__FPCce);
 #ifdef SKIP_ASM
 // The localized name of a peak event (6-11; the enum isn't named yet). 0 for any other value.
 // 95.98%: the getStringByHash register pattern (see docs/problematic_functions.md).
