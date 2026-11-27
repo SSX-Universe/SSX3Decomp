@@ -97,6 +97,19 @@ INCLUDE_ASM("fe/ovstatemap", setupMapPic__15cUITemplate_MAP);
 INCLUDE_ASM("fe/ovstatemap", setupPopup__15cUITemplate_MAP);
 
 INCLUDE_ASM("fe/ovstatemap", setShowInfo__15cUITemplate_MAPb);
+#ifdef SKIP_ASM
+// The tab button offers the map while the info is shown, and the info otherwise.
+void cUITemplate_MAP::setShowInfo(bool show)
+{
+    mShowInfo = show;
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("maptab text")));
+    if (mShowInfo) {
+        text->setUnicodeStringByID(GetHashValue32("kT_BTNShowMap"));
+    } else {
+        text->setUnicodeStringByID(GetHashValue32("kT_BTNShowInfo"));
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setupPeakInfo__15cUITemplate_MAP);
 
