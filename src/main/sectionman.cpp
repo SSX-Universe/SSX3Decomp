@@ -7,6 +7,7 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "ai/ai.h"
+#include "render/irradiance.h"
 
 INCLUDE_ASM("main/sectionman", __11cSectionManP5cGame);
 #ifdef SKIP_ASM
@@ -266,6 +267,49 @@ int cSectionMan::getBESectionIDFromWorldSectionID(int worldSectionID)
 INCLUDE_ASM("main/sectionman", func_0022E118);
 
 INCLUDE_ASM("main/sectionman", setSky__11cSectionMan13eBELocationID);
+#ifdef SKIP_ASM
+// Lights the world with the irradiance set of the location's peak.
+void cSectionMan::setSky(eBELocationID location)
+{
+    switch (location) {
+    case kLOCATION_ARA1:
+    case kLOCATION_ASS1:
+    case kLOCATION_ABA1:
+    case kLOCATION_ABC1:
+    case kLOCATION_HUB_A:
+        cIrradianceDataBase::GetTheDataBase().SetDefaultIDByName("APBR1");
+        break;
+    case kLOCATION_BRA2:
+    case kLOCATION_BHP1:
+    case kLOCATION_HUB_B:
+        cIrradianceDataBase::GetTheDataBase().SetDefaultIDByName("BPBR1");
+        break;
+    case kLOCATION_CRA3:
+    case kLOCATION_CBA2:
+    case kLOCATION_CHP2:
+    case kLOCATION_HUB_C:
+        cIrradianceDataBase::GetTheDataBase().SetDefaultIDByName("CPBR1");
+        break;
+    case kLOCATION_DRA4:
+    case kLOCATION_DSS2:
+    case kLOCATION_DBC2:
+    case kLOCATION_HUB_D:
+        cIrradianceDataBase::GetTheDataBase().SetDefaultIDByName("DPBR1");
+        break;
+    case kLOCATION_ERA5:
+    case kLOCATION_ESS3:
+    case kLOCATION_EBA3:
+    case kLOCATION_EHP3:
+    case kLOCATION_EBC3:
+    case kLOCATION_HUB_E:
+        cIrradianceDataBase::GetTheDataBase().SetDefaultIDByName("EPBR1");
+        break;
+    default:
+        cIrradianceDataBase::GetTheDataBase().SetDefaultIDByName("APBR1");
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", initEventPool__11cSectionMan);
 #ifdef SKIP_ASM
