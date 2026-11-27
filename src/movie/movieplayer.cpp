@@ -5,6 +5,20 @@
 #include "synctask.h"
 
 INCLUDE_ASM("movie/movieplayer", SetDefaults__17tMoviePlayOptions);
+#ifdef SKIP_ASM
+void tMoviePlayOptions::SetDefaults()
+{
+    sVideoFileName = 0;
+    sAudioFileName = 0;
+    bFullScreen = false;
+    bSoundOn = false;
+    bPreLoad = false;
+    bSoftware = false;
+    fPlaySpeed = 1.0f;
+    iDrawLayer = GM_DRAWLAYER_OVERLAY16;
+    iMemType = 0;
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", __12cMoviePlayer);
 
