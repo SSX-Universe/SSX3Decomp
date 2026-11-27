@@ -26,6 +26,10 @@
 #include "fe/ovstates.h"
 #include "main/bxloadindicator.h"
 #include "main/streampause.h"
+#include "ui/uiengine.h"
+#include "ui/uistate.h"
+#include "ui/uistatestack.h"
+#include "bx/hashname.h"
 #include "argb.h"
 #include "render/bezierman.h"
 #include "render/graphicsman.h"
@@ -42,6 +46,8 @@ extern void* D_004A2A00;
 extern void* D_004A3FF0;
 void func_00229408(void* crowd, unsigned int section);
 void func_00343C08(void* crowd, unsigned int section);
+void func_00229498(void* crowd);
+void func_00343BC0(void* crowd);
 
 INCLUDE_ASM("main/game", __12cGameViewManUi);
 
@@ -152,6 +158,35 @@ void cGame::resetWorld()
 #endif
 
 INCLUDE_ASM("main/game", partialRestart__5cGame);
+#ifdef SKIP_ASM
+// Restarts the run in place, keeping the loaded world.
+void cGame::partialRestart()
+{
+    cBucketMan* buckets = &TheBucketMan;
+    PlaybackMan->restart();
+    WScriptMan->initMissions();
+    buckets->mergeBucket(1);
+    buckets->purgeBucket(1);
+    buckets->purgeBucket(8);
+    AI->restart(static_cast<tAIState>(3));
+    cAvalanche::reset();
+    ViewMan->snapAll();
+    World->resetMap();
+    Replay->reset();
+    ScriptEngine->Restart();
+    cCamera::onRestart();
+    func_00229498(Unknown38);
+    func_00343BC0(Unknown3C);
+    MultiParticleMan->reset();
+    cUIState* hud = UI->getStateStack()->findState(GetHashValue32("hud"));
+    if (hud) {
+        hud->handleEvent(7, 0);
+    }
+    cWScriptMan::TheWScriptMan->runGlobalScripts();
+    WScriptMan->setupMissions();
+    cAudioInterface::bxAudio()->PartialRestart();
+}
+#endif
 
 INCLUDE_ASM("main/game", restart__5cGame);
 #ifdef SKIP_ASM

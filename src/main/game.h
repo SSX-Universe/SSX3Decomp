@@ -166,7 +166,8 @@ public:
     /* 0x2C */ cFXLoader* FXLoader; // PSP 0x34
     /* 0x30 */ cWScriptMan* WScriptMan;
     /* 0x34 */ cPlaybackMan* PlaybackMan;
-    /* 0x38 */ char Unknown38[0x8];
+    /* 0x38 */ void* Unknown38; // restarted by func_00229498
+    /* 0x3C */ void* Unknown3C; // restarted by func_00343BC0
     /* 0x40 */ cMultiParticleMan* MultiParticleMan;
     /* 0x44 */ cSurfPropCache* SurfPropCache;
     /* 0x48 */ cUIEngine* UI; // the PSP build has its Apt in-game UI after it

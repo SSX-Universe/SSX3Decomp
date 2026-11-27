@@ -42,6 +42,7 @@ public:
     void Avalanche(bool active);
     bool ReplayMode();
     void RestartEvent();
+    void PartialRestart();
     void ResetAudioVariables();
     // Unnamed; see docs/unnamed_symbols.md.
     int func_002A4040();

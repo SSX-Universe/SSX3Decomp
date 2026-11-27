@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("object/crowdman3d", func_00343B28);
 
-INCLUDE_ASM("object/crowdman3d", func_00343BC0);
+INCLUDE_ASM("object/crowdman3d", func_00343BC0__FPv);
 
 INCLUDE_ASM("object/crowdman3d", func_00343C08__FPvUi);
 
