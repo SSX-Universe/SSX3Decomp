@@ -17,6 +17,7 @@ public:
     virtual void discard();
     cBEMissionInterface() : cBEInterface(kNoInit) {}
     static cBEMissionInterface* getThis();
+    void writeToReplayFrame(cReplayFramePtr* frame);
 
     static cBEMissionInterface* instance;
 
