@@ -373,6 +373,13 @@ INCLUDE_ASM("ai/computer", func_0010EB30);
 INCLUDE_ASM("ai/computer", func_0010F1C0);
 
 INCLUDE_ASM("ai/computer", flagEventWipeoutRecover__6cRiderb);
+#ifdef SKIP_ASM
+// The boost the metrics award for the recovery goes in as a power-up from source 1.
+void cRider::flagEventWipeoutRecover(bool forced)
+{
+    flagEventBoostPowerUp(RiderMetrix->evWipeoutRecover(forced), 1);
+}
+#endif
 
 INCLUDE_ASM("ai/computer", flagEventMissionStart__6cRider);
 #ifdef SKIP_ASM
