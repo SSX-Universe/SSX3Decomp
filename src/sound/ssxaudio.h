@@ -39,6 +39,7 @@ public:
     bool ReplayMode();
     void RestartEvent();
     void ResumeSFX();
+    void func_0029D6D0(); // see docs/unnamed_symbols.md
     void func_0029B7E0(class cRider* rider); // see docs/unnamed_symbols.md
     void func_002A3CE8(class cRider* rider, int unknown); // plays checkpoint speech; see docs/unnamed_symbols.md
     void func_002A72D8(int handle, float fadeTime); // stops a crowd sound (sound/crowdsys)

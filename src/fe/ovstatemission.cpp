@@ -7,6 +7,10 @@
 #include "ui/uitext.h"
 #include "be/be.h"
 #include "be/beintmission.h"
+#include "wscript/wscriptman.h"
+#include "main/game.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("fe/ovstatemission", onCreateScreen__27cOVState_BIGCHALLENGE_START);
 #ifdef SKIP_ASM
@@ -67,4 +71,33 @@ int cOVState_BIGCHALLENGE_START::onWidgetMenu(cUIMenu* pMenu, unsigned int Event
 #endif
 
 INCLUDE_ASM("fe/ovstatemission", onWidgetEvent__27cOVState_BIGCHALLENGE_STARTP8cUIThingUi);
+#ifdef SKIP_ASM
+// Yes (misc data 0) starts or restarts the challenge; no, or backing out, cancels it. Both leave the menu.
+void cOVState_BIGCHALLENGE_START::onWidgetEvent(cUIThing* thing, unsigned int event)
+{
+    if (thing) {
+        switch (event) {
+        case 5:
+            if (thing->getMiscData() == 0) {
+                if (cWScriptMan::TheWScriptMan->isLocalMissionActive()) {
+                    cWScriptMan::TheWScriptMan->restartLocalMission();
+                } else {
+                    cWScriptMan::TheWScriptMan->setLocalMissionId(mMissionId);
+                    cWScriptMan::TheWScriptMan->startLocalMission();
+                }
+                cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
+                cPauseState::pop();
+                cAudioInterface::bxAudio()->func_0029D6D0();
+                break;
+            }
+        case 6:
+            cWScriptMan::TheWScriptMan->setLocalMissionId(mMissionId);
+            cWScriptMan::TheWScriptMan->cancelLocalMission();
+            cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
+            cPauseState::pop();
+            break;
+        }
+    }
+}
+#endif
 

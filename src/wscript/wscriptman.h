@@ -159,6 +159,7 @@ public:
     void startLocalMission();
     void restartLocalMission();
     void cancelLocalMission();
+    void setLocalMissionId(unsigned int id) { LocalMissionId = id; }
     void quitLocalMission();
     void failActiveLocalMission();
     bool hasOnExpireScript(tInstanceRecord* instance) const;
