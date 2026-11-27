@@ -365,6 +365,40 @@ bool cRiderMetrix::buildTrickName(tTrickNameDef& trick, bool isFakie, bool isPip
 #endif
 
 INCLUDE_ASM("ai/rider", checkForMonsterTrick__12cRiderMetrixR13tTrickNameDef);
+#ifdef SKIP_ASM
+// A named "monster" trick: the parts a trick needs to count as it, and its points. Size 0x10.
+struct tMonsterTrick {
+    /* 0x0 */ int monster;
+    /* 0x4 */ int points;
+    /* 0x8 */ unsigned char orient;
+    /* 0x9 */ unsigned char spin;
+    /* 0xA */ unsigned char reps;
+    /* 0xB */ unsigned char flip;
+    /* 0xC */ unsigned char postSpin;
+    /* 0xD */ unsigned char grab;
+    /* 0xE */ unsigned char lateGrab;
+};
+
+extern tMonsterTrick D_0043D608[24]; // see docs/unnamed_symbols.md
+
+// A trick that is a monster trick is renamed to it; returns its points, or 0.
+int cRiderMetrix::checkForMonsterTrick(tTrickNameDef& trick)
+{
+    for (int i = 0; i < 24; i++)
+    {
+        if (trick.orient == D_0043D608[i].orient && trick.spin == D_0043D608[i].spin
+            && trick.reps == D_0043D608[i].reps && trick.flip == D_0043D608[i].flip
+            && trick.postSpin == D_0043D608[i].postSpin && trick.grab == D_0043D608[i].grab
+            && trick.lateGrab == D_0043D608[i].lateGrab)
+        {
+            MEM_fill(&trick, 0, sizeof(trick));
+            trick.monster = D_0043D608[i].monster;
+            return D_0043D608[i].points;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_0011B2C0);
 
