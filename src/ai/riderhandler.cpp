@@ -211,7 +211,7 @@ void cRiderHandler::gainControlState(eControlState state)
 }
 #endif
 
-INCLUDE_ASM("ai/riderhandler", func_00111728);
+INCLUDE_ASM("ai/riderhandler", updateControl__13cRiderHandlerRC11tControlCmd);
 
 INCLUDE_ASM("ai/riderhandler", func_00111830);
 

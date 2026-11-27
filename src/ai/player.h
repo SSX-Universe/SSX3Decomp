@@ -6,6 +6,8 @@
 
 // A human-controlled rider. Only what decompiled code uses is declared.
 class cPlayer : public cRiderHandler {
+public:
+    virtual void getControlCmd(tControlCmd& cmd);
 };
 
 // A rider run by a mission (PSP name); no members of its own are declared.

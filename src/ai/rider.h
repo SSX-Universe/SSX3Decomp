@@ -131,6 +131,7 @@ public:
     int getIdentity() const;
     float getGrabAnimSpeedScale() const;
     void updateSplitPaused();
+    void updateSplit2();
     void updateOrientationImplicit();
     bool getRenderFlag() const { return RenderRider; }
     void setRenderFlag(bool render)

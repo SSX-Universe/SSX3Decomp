@@ -12,6 +12,7 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "ai/rider.h"
+#include "replay/replaycache.h"
 #include "ai/ai.h"
 #include "ai/focusbox.h"
 #include "ai/riderhandler.h"
@@ -760,6 +761,14 @@ void cRider::updateSplitPaused()
 INCLUDE_ASM("ai/rider", updateSplit1__6cRider);
 
 INCLUDE_ASM("ai/rider", updateSplit2__6cRider);
+#ifdef SKIP_ASM
+void cRider::updateSplit2()
+{
+    tControlCmd cmd;
+    RiderHandler->getControlCmd(cmd);
+    RiderHandler->updateControl(cmd);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateSplit3__6cRider);
 

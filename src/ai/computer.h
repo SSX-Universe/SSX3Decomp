@@ -39,6 +39,7 @@ typedef void (cComputer::*tCruiseLogic)();
 // declared.
 class cComputer : public cRiderHandler, public cComputerState {
 public:
+    virtual void getControlCmd(tControlCmd& cmd);
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
     void setCruiseLogic(int id)
