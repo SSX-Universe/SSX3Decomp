@@ -120,6 +120,24 @@ cFlagManager::~cFlagManager()
 #endif
 
 INCLUDE_ASM("object/flagnode", AddFlag__12cFlagManagerP15tInstanceRecordP10tFlagState);
+#ifdef SKIP_ASM
+// Puts the instance's flag in a set of its kind, or starts a new set in an empty one.
+void cFlagManager::AddFlag(tInstanceRecord* instance, tFlagState* state)
+{
+    for (int i = 0; i < 15; i++) {
+        if (!mFlagSets[i].Empty() && mFlagSets[i].SameKind(state, instance)) {
+            mFlagSets[i].AddFlag(state, instance);
+            return;
+        }
+    }
+    for (int i = 0; i < 15; i++) {
+        if (mFlagSets[i].Empty()) {
+            mFlagSets[i].AddFlag(state, instance);
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", RemoveFlag__12cFlagManagerP15tInstanceRecord);
 #ifdef SKIP_ASM
