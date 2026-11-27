@@ -457,3 +457,10 @@ check_func reports four rows (apart from the trailing nop), but the instruction 
 case reuses the `lui` of `mSectionMap` from a register, splat leaves the low half as the number 0x2168, while
 ours is `%lo(_11cSectionMan$mSectionMap)` (0x00442168), so objdiff compares an immediate with a relocation.
 
+## ai/control/naturalaircontrol: gainFocus__18cNaturalAirControl13eControlState (96.34%)
+
+Same behaviour. Retail stores each prewind slider's Rate and Terminus at 0x2A8/0x2AC and 0x2B4/0x2B8 off the
+cRider pointer; with the inline `cSlider::RateSlide` calls this build adds the slider offset to the pointer first
+(two extra instructions). Tried: RateSlide with the rate in a local or through slider references, and the stores
+in other flag orders (96.34%), RateSlide through a `cRider*` local (88.90%), direct field stores through that local
+(84.5%), direct field stores on the members or through a cast (74-81%).
