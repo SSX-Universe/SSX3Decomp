@@ -23,6 +23,24 @@ cUIText::cUIText(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
 #endif
 
 INCLUDE_ASM("ui/uitext", setUIData__7cUITextP13tUIBaseObject);
+#ifdef SKIP_ASM
+void cUIText::setUIData(tUIBaseObject* data)
+{
+    cUIThing::setUIData(data);
+    tUIText* textData = static_cast<tUIText*>(data);
+    setFontIndex(textData->mFontID);
+    setShadow(textData->mBools1 & 1);
+    setUnicodeStringByID(textData->mStringID);
+    if (hasShadow()) {
+        tARGB colour;
+        colour.A = textData->mSColour.a * (1.0f / 255.0f);
+        colour.R = textData->mSColour.r * (1.0f / 255.0f);
+        colour.G = textData->mSColour.g * (1.0f / 255.0f);
+        colour.B = textData->mSColour.b * (1.0f / 255.0f);
+        setShadowColour(&colour);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uitext", getFont__7cUIText);
 #ifdef SKIP_ASM
