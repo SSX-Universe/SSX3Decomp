@@ -43,6 +43,7 @@ public:
     bool isAILoadedAndReady();
     bool isReadyToPurgeComputerRiders();
     void prepareToPurgeComputerRiders();
+    void prepareToPurgeComputerActors();
     virtual ~cAI();
     virtual void init();
     virtual void update();
