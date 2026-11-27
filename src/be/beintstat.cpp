@@ -292,6 +292,23 @@ float cBEStatInterface::getEdgingAttrib(int rider, int level) const
 #endif
 
 INCLUDE_ASM("be/beintstat", getCollisionAttrib__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+float cBEStatInterface::getCollisionAttrib(int rider, int level) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    if (cBENewPlayerInterface::isMissionMan(rider)) {
+        return 0.5f;
+    }
+    int value;
+    if (level > 0) {
+        value = level;
+    } else {
+        value = currentStat[profile][character].cToughness / 5;
+    }
+    return static_cast<float>(value) / cBELibrary::statDefault[character].cMaxToughness;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", func_00149038);
 
