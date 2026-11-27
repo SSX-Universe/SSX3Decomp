@@ -70,6 +70,8 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   the add; all dependent units were rechecked with no lost matches).
 - vector.h: the t4Vector dot product `operator*(const t4Vector&, const t4Vector&)`, added for
   cInstanceNode::getBoundBoxInfo.
+- vector.h: `operator*(const t4Matrix&, const t4Vector&)` (VU0 vmulax/vmadday/vmaddaz/vmaddw into vf12), added for
+  SphereTree::TransformRel.
 - The constraint details (register temps, volatile or not, hard-coded $vf registers) are reconstructions
   tuned to match; the instruction sequences themselves are retail's.
 
@@ -478,4 +480,12 @@ the inner call (`lw vt,8(obj)` ... `lw fn,0x124(vt)`); ours keeps the slot's add
 as in cMoveNode::onCollide. The saved registers are then assigned differently. Tried: the plain nested calls,
 getStringByHash written out, SSXApp->FELocale, a card pointer or reference, a popup local, locale locals
 (89.36%), message locals and hash-first locals (both much worse).
+## intersect/tree: TransformRel__10SphereTreeRC8t4Matrixf
+
+- **Best:** 99.32% (`scripts/check_func.py intersect/tree TransformRel__10SphereTreeRC8t4Matrixf`).
+- **Differs:** only f0/f1 swapped after the loop: retail loads the 1.0f of the scale vector into f1 and center.x
+  into f0.
+- **Tried (about 20):** t4Vector constructor and a component-wise `t4Vector::scale` member (stack grows or the
+  vector is read back from memory), nested blocks and local order (these fixed the stack slots), store order of
+  the factor's components, `scale *= s` before and after.
 

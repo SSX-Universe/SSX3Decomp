@@ -43,6 +43,32 @@ INCLUDE_ASM("intersect/tree", func_0032C630);
 INCLUDE_ASM("intersect/tree", func_0032C648);
 
 INCLUDE_ASM("intersect/tree", TransformRel__10SphereTreeRC8t4Matrixf);
+#ifdef SKIP_ASM
+// 99.32%: f0/f1 swapped in the tail (docs/problematic_functions.md).
+// Rotates the first four axes by the matrix, mirrors them into the other four, then moves the centre.
+void SphereTree::TransformRel(const t4Matrix& matrix, float s)
+{
+    for (int i = 0; i < 4; i++) {
+        axis[i] = (matrix * axis[i]) * s;
+        axis[7 - i] = axis[i] * -1.0f;
+    }
+    t4Vector result;
+    {
+        t4Vector center = matrix * transCenter;
+        t4Vector factor;
+        factor.x = s;
+        factor.y = s;
+        factor.z = s;
+        factor.w = 1.0f;
+        result.x = center.x * factor.x;
+        result.y = center.y * factor.y;
+        result.z = center.z * factor.z;
+        result.w = center.w;
+    }
+    transCenter = result;
+    scale *= s;
+}
+#endif
 
 INCLUDE_ASM("intersect/tree", func_0032C898);
 
