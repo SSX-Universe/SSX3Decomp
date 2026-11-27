@@ -46,6 +46,32 @@ void cWorld::init()
 #endif
 
 INCLUDE_ASM("world/world", resetMap__6cWorld);
+#ifdef SKIP_ASM
+// Sets every instance of the loaded sections back to its starting flags (the high half) and marks it.
+void cWorld::resetMap()
+{
+    tResourceID id;
+    // The PSP build constructs the ID as invalid. tResourceID can't have a constructor here (it sits in unions),
+    // and setting it through a reference gives the same code as one.
+    unsigned int& raw = id.m_ID;
+    raw = 0xFFFFFFFF;
+    for (unsigned int section = 0; section < getNumSections(); section++) {
+        if (isSectionLoaded(section)) {
+            int numInstances = getNumInstances(section);
+            id.m_Section = section;
+            for (int i = 0; i < numInstances; i++) {
+                id.m_Index = i;
+                tInstanceRecord* instance = getInstanceResource(id);
+                if (instance) {
+                    instance->m_iFlags &= 0xFFFF0000;
+                    instance->m_iFlags |= instance->m_iFlags >> 16;
+                    instance->m_iFlags |= 2;
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("world/world", update__6cWorld);
 #ifdef SKIP_ASM
