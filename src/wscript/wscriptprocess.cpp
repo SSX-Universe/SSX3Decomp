@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "wscript/wscriptman.h"
 #include "luno/lunotable.h"
 #include "wscript/wscripttask.h"
@@ -134,6 +135,25 @@ void cWScriptProcess::eventOnEvent3()
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", processStart__15cWScriptProcess);
+#ifdef SKIP_ASM
+// Gives the process a fresh local table, runs its start script and starts the first task.
+void cWScriptProcess::processStart()
+{
+    if (Local) {
+        delete Local;
+    }
+    Local = new ("ProcessLocalTable", 0x20000000, 0) luno::cLunoTable(8);
+    State = 1;
+    RunningTask = 0;
+    if (ProcessScriptCode[0]) {
+        Manager->runScriptCode(this, ProcessScriptCode[0]);
+    }
+    Manager->processStart(this);
+    if (RunningTask < NumTasks) {
+        Tasks[RunningTask].taskStart();
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", processUpdate__15cWScriptProcess);
 #ifdef SKIP_ASM
