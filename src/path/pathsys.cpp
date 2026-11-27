@@ -12,6 +12,16 @@ INCLUDE_ASM("path/pathsys", func_0026AA80);
 INCLUDE_ASM("path/pathsys", func_0026AB20);
 
 INCLUDE_ASM("path/pathsys", getLength__C5cPath);
+#ifdef SKIP_ASM
+float cPath::getLength() const
+{
+    float length = 0.0f;
+    for (int i = 0; i < NumNodes; i++) {
+        length += Nodes[i].Len;
+    }
+    return length;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", func_0026AC88);
 
