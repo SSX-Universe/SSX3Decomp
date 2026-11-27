@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "animation/animsequencer.h"
+#include "animation/animdatabase.h"
 #include "eamath.h"
 
 INCLUDE_ASM("animation/animsequencer", __13cAnimSequencei);
@@ -144,6 +145,22 @@ void cAnimSequence::removeAllTriggers()
 #endif
 
 INCLUDE_ASM("animation/animsequencer", setSubAnim__13cAnimSequenceiG7tAnimID);
+#ifdef SKIP_ASM
+// Puts an animation in a sub-animation slot; a slot that wasn't playing starts from the beginning.
+void cAnimSequence::setSubAnim(int index, tAnimID anim)
+{
+    SubAnims[index].AnimID = anim;
+    SubAnims[index].TotalTime = cAnimDataBase::TheAnimDataBase->getLength(anim);
+    if (!SubAnims[index].IsActive) {
+        SubAnims[index].Time = 0.0f;
+        SubAnims[index].TimeScale = 1.0f;
+        SubAnims[index].Weight = 1.0f;
+        SubAnims[index].IsActive = true;
+        SubAnims[index].Type = kSequenceHold;
+        CheckTriggersAtCurrentFrame = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", setSubAnimTime__13cAnimSequenceif);
 #ifdef SKIP_ASM
