@@ -9,6 +9,8 @@
 #include "ui/uiengine.h"
 #include "main/game.h"
 #include "replay/replay.h"
+#include "be/be.h"
+#include "be/beintsavefile.h"
 
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei12tOVStateEnum);
 #ifdef SKIP_ASM
@@ -38,6 +40,33 @@ int cFEMemCard::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int ite
 INCLUDE_ASM("fe/fememcard", initFEMemCard__10cFEMemCardi);
 
 INCLUDE_ASM("fe/fememcard", onDestroyScreen__10cFEMemCard);
+#ifdef SKIP_ASM
+// Releases the save buffers and shuts down the memory card overlay.
+void cFEMemCard::onDestroyScreen()
+{
+    cBESaveInterface* save = static_cast<cBESaveInterface*>(cBE::getBE()->getInterface(kInt_Save));
+    if (mType == 1 && mBufferState == 2 && !mIsLoadDoneOK) {
+        save->releaseReplayBuffer();
+        mpStartReadBuffer = 0;
+        mpReadBuffer = 0;
+        mBufferState = 0;
+    }
+    save->releaseBuffer();
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    if (manager->mpMemCard) {
+        manager->cleanUp();
+        manager->ManagerLoseState();
+        manager->purge();
+    }
+    if (mBufferState == 1) {
+        mBufferState = 0;
+        delete[] mpStartReadBuffer;
+        mpStartReadBuffer = 0;
+        mpReadBuffer = 0;
+    }
+    cOVState::onDestroyScreen();
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", writeStart__10cFEMemCard);
 
