@@ -11,6 +11,8 @@ void SND3dpos(int handle, int azimuth, int elevation);
 void SNDMIDI_azimuth(int handle, int azimuth);
 void SNDautovol(int handle, int fadeTime, int volume);
 void SNDseqautovol(int handle, int fadeTime, int volume);
+void SNDpitchmult(int handle, int pitch);
+void SNDMIDI_pitchmult(int handle, int pitch);
 }
 #include "sound/monitor.h"
 

@@ -133,6 +133,33 @@ void cBankMonitorInstance::PosUpdate(int azimuth, int elevation)
 #endif
 
 INCLUDE_ASM("sound/bankmonitor", PitchUpdate__20cBankMonitorInstancei);
+#ifdef SKIP_ASM
+// Sets the pitch, skipping changes smaller than 256.
+void cBankMonitorInstance::PitchUpdate(int Pitch)
+{
+    Pitch = (Pitch <? 0x3FFF) >? 0;
+    int delta = Pitch - mLastPitch;
+    if (delta > -256 && delta < 256) {
+        return;
+    }
+    mLastPitch = Pitch;
+    switch (mMonitorType) {
+    case 1:
+        SNDSYS_entercritical();
+        SNDpitchmult(mHandle, Pitch);
+        SNDSYS_leavecritical();
+        break;
+    case 2:
+        SNDSYS_entercritical();
+        SNDMIDI_pitchmult(mHandle, Pitch);
+        SNDSYS_leavecritical();
+        break;
+    case 3:
+        mStream->SetPitch(Pitch);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", VolUpdate__20cBankMonitorInstancei);
 
