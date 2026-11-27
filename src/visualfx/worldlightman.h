@@ -36,6 +36,10 @@ public:
     void initLightCache();
     void purgeLightCache();
     void flushOverlapCache();
+    // False when position is out of the light's range. cosAngle, if wanted, is the cosine between the
+    // light's direction and the direction from the light to position.
+    bool CalcLightDist(const t4Vector* position, const tLightRecord* light, float* distance,
+                       float* invDistance, float* cosAngle);
     void IntersectLights(const t4Vector& position, cOverlapList* overlapList, tLightRecord** lights, int maxLights);
 
     /* 0x00 */ cBXNash* m_pNash;
