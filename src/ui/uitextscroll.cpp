@@ -2,6 +2,7 @@
 #include "ui/uitextscroll.h"
 #include "bx/memman.h"
 #include "ustr.h"
+#include <string.h>
 
 INCLUDE_ASM("ui/uitextscroll", clearBuffer__13cUITextScroll);
 #ifdef SKIP_ASM
@@ -21,6 +22,22 @@ void cUITextScroll::clearBuffer()
 #endif
 
 INCLUDE_ASM("ui/uitextscroll", allocLine__13cUITextScroll);
+#ifdef SKIP_ASM
+// Grows the line table by one and returns the new line's index.
+unsigned short cUITextScroll::allocLine()
+{
+    unsigned short line = mLineSize;
+    mLineSize++;
+    unsigned short** lines = new ("UITEXTSCBUF", 0x100, 0) unsigned short*[mLineSize];
+    if (mpLineOffset) {
+        memcpy(lines, mpLineOffset, line * sizeof(unsigned short*));
+        lines[line] = 0;
+        delete[] mpLineOffset;
+    }
+    mpLineOffset = lines;
+    return line;
+}
+#endif
 
 INCLUDE_ASM("ui/uitextscroll", func_003A19F8);
 
