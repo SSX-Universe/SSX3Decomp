@@ -10,6 +10,7 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 #include "replay/frameptr.h"
+#include "filesys.h"
 
 INCLUDE_ASM("visualfx/avalanche", func_002D5598);
 
@@ -142,6 +143,26 @@ void cAvalanche::SaveData()
 #endif
 
 INCLUDE_ASM("visualfx/avalanche", writeData__10cAvalanchebiiPcii);
+#ifdef SKIP_ASM
+int cAvalanche::writeData(bool nativeOrder, int handle, int offset, char* data, int size, int count)
+{
+    if (nativeOrder) {
+        FILESYS_writesync(handle, offset, data, size * count, 100);
+    } else {
+        char* buffer = new ("buffer", 0, 0) char[size * count];
+        char* out = buffer;
+        for (int i = 0; i < count; i++) {
+            for (char* in = data + size; data != in;) {
+                *out++ = *--in;
+            }
+            data += size;
+        }
+        FILESYS_writesync(handle, offset, buffer, size * count, 100);
+        delete[] buffer;
+    }
+    return size * count;
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", SaveData__10cAvalanchebPCc);
 
