@@ -78,7 +78,7 @@ INCLUDE_ASM("network/gamecomm", func_00257CD8);
 
 INCLUDE_ASM("network/gamecomm", updateWriteQueue__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", writePacket__9cGameCommiiiPCvi);
+INCLUDE_ASM("network/gamecomm", writePacket__9cGameCommiPCvi);
 
 INCLUDE_ASM("network/gamecomm", updateCmdQueue__9cGameComm);
 
@@ -145,12 +145,32 @@ INCLUDE_ASM("network/gamecomm", asyncWrite__9cGameCommPvi);
 // Starts an asynchronous write. asyncWriteComplete tests mAsyncWriteData.
 void cGameComm::asyncWrite(void* pData, int size)
 {
-    mAsyncWriteData = pData;
+    mAsyncWriteData = static_cast<char*>(pData);
     mAsyncWriteSize = size;
 }
 #endif
 
 INCLUDE_ASM("network/gamecomm", asyncWriteUpdate__9cGameComm);
+#ifdef SKIP_ASM
+// Sends the next piece of the asynchronous write once nothing is waiting to go out.
+void cGameComm::asyncWriteUpdate()
+{
+    if (mAsyncWriteData && mWriteQueue.empty()) {
+        int size = mAsyncWriteSize;
+        if (size > 236) { // sizeof(tGameCommPacket::mData)
+            size = 236;
+        }
+        if (writePacket(2, mAsyncWriteData, size)) { // packet type 2: asynchronous data
+            mAsyncWriteData += size;
+            mAsyncWriteSize -= size;
+            if (mAsyncWriteSize <= 0) {
+                mAsyncWriteData = 0;
+                mAsyncWriteSize = 0;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", calcLatency__9cGameComm);
 #ifdef SKIP_ASM
