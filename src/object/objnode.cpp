@@ -70,7 +70,7 @@ cSortObjNode::cSortObjNode(const int id, cBxReplayFrame* data) : cTypeObjNode(id
 }
 #endif
 
-INCLUDE_ASM("object/objnode", func_00354920);
+INCLUDE_ASM("object/objnode", _$_12cSortObjNode);
 
 INCLUDE_ASM("object/objnode", writeToReplayFrame__12cTypeObjNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM

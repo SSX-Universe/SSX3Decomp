@@ -32,6 +32,16 @@ cInstanceNode::cInstanceNode(const int id, cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/instancenode", _$_13cInstanceNode);
+#ifdef SKIP_ASM
+// Detaches the instance, then puts back the flags its upper half saved.
+cInstanceNode::~cInstanceNode()
+{
+    clearActiveNode(Instance);
+    Instance->m_iFlags &= 0xFFFF0300;
+    Instance->m_iFlags |= Instance->m_iFlags >> 16;
+    Instance->m_iFlags |= 2;
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", setActiveNode__13cInstanceNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
