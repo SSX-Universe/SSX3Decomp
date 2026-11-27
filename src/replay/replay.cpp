@@ -8,6 +8,10 @@
 #include "main/ssxapp.h"
 #include "camera/trigger/cameratriggerman.h"
 #include "camera/camera.h"
+#include "camera/cameracontroller.h"
+
+// The chase camera algorithms a replay cycles through.
+extern eCamAlgoType camSubset[9];
 
 INCLUDE_ASM("replay/replay", cycleReplayCameraAlgorithm__7cReplay);
 #ifdef SKIP_ASM
@@ -19,6 +23,17 @@ void cReplay::cycleReplayCameraAlgorithm()
 #endif
 
 INCLUDE_ASM("replay/replay", setCurrentReplayCamera__7cReplay);
+#ifdef SKIP_ASM
+// Switches every player's chase camera to the replay's current camera.
+void cReplay::setCurrentReplayCamera()
+{
+    cGameViewMan* viewMan = SSXApp->getGame()->getViewMan();
+    int numPlayers = viewMan->getNumPlayers();
+    for (int i = 0; i < numPlayers; i++) {
+        viewMan->getView(i)->getChaseController()->switchCamera_ReplayToggle(camSubset[CurrentReplayCamIndex]);
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", setupReplayCameras__7cReplay);
 #ifdef SKIP_ASM
