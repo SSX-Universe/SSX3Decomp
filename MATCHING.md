@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,017 | 19.97% |
+| Matching | 3,018 | 19.98% |
 | Partial | 66 | 0.44% |
-| Not started | 12,024 | 79.59% |
+| Not started | 12,023 | 79.59% |
 | **Total** | **15,107** | |
 
-Code matched: 278,744 of 3,322,348 bytes (8.39%).
+Code matched: 278,872 of 3,322,348 bytes (8.39%).
 
 ## Per-file summary
 
@@ -202,6 +202,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/lensfx` | 2 | 1 | 2 | 5 |
 | `worldpainter/quadtree` | 2 | 1 | 8 | 11 |
 | `wscript/wscriptmission` | 3 | 0 | 2 | 5 |
+| `ai/control/handplantcontrol` | 2 | 0 | 3 | 5 |
 | `ai/control/wipeoutcontrol` | 2 | 0 | 14 | 16 |
 | `ai/dangerman` | 2 | 0 | 1 | 3 |
 | `ai/motion/airmotion` | 2 | 0 | 1 | 3 |
@@ -565,7 +566,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
 | `ai/aistate` | 1 | 0 | 1 | 2 |
 | `ai/control/finishlinecontrol` | 1 | 0 | 0 | 1 |
-| `ai/control/handplantcontrol` | 1 | 0 | 4 | 5 |
 | `ai/control/naturalaircontrol` | 1 | 0 | 2 | 3 |
 | `ai/control/prewindcontrol` | 1 | 0 | 4 | 5 |
 | `ai/motion/staticmotion` | 1 | 0 | 0 | 1 |
@@ -5281,10 +5281,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/handplantcontrol`
 
-1 matching, 0 partial, 4 not started (5 total)
+2 matching, 0 partial, 3 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cHandplantControl::init(float, tIntersectInfo const &, bool)` | Matching | 99.97% | 128 |
 | `cHandplantControl::loseFocus(eControlState)` | Matching | 87.38% | 32 |
 
 ### `ai/control/naturalaircontrol`

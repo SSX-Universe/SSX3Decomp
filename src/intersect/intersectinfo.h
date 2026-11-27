@@ -1,1 +1,33 @@
-//Known file in project
+#ifndef INTERSECT_INTERSECTINFO_H
+#define INTERSECT_INTERSECTINFO_H
+
+#include "common.h"
+#include "vector.h"
+
+struct bxSphereTree;
+struct tInstanceRecord;
+struct tPatchRecord;
+struct tSplineRecord;
+
+// Where and how something hit the world (PSP names and layout). Size 0x80.
+struct tIntersectInfo {
+    /* 0x00 */ t4Vector Ipos;
+    /* 0x10 */ t4Vector Inorm;
+    /* 0x20 */ t4Vector Ivel;
+    /* 0x30 */ t4Vector Iangvel;
+    /* 0x40 */ float Iparam;
+    /* 0x44 */ int HitType; // tHitType in the PSP build
+    /* 0x48 */ bxSphereTree* SphTree;
+    /* 0x4C */ int Stype; // eSurfaceType
+    /* 0x50 */ tInstanceRecord* Inst;
+    /* 0x54 */ tPatchRecord* Patch;
+    /* 0x58 */ tSplineRecord* Spline;
+    /* 0x5C */ int Mesh;
+    /* 0x60 */ int Face;
+    /* 0x64 */ int Seg;
+    /* 0x68 */ float T;
+    /* 0x6C */ float u;
+    /* 0x70 */ float v;
+};
+
+#endif /* INTERSECT_INTERSECTINFO_H */

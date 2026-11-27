@@ -31,7 +31,8 @@ public:
 
 // A spline in the world data.
 struct tSplineRecord {
-    /* 0x00 */ char Unknown00[0x20];
+    /* 0x00 */ char Unknown00[0x1C];
+    /* 0x1C */ int m_iFlags; // bit 0: a rail you can handplant on (cHandplantControl::init); PSP name
     /* 0x20 */ int mNumSegments;
     /* 0x24 */ cSplineSegment* mpStartSegment;
     /* 0x28 */ char Unknown28[0x8]; // size 0x30; the segments follow

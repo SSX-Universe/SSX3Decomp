@@ -400,6 +400,7 @@ loseFocus__17cRailslideControl13eControlState = 0x00132048; //type:func
 checkForUberGrind__17cRailslideControli = 0x00132620; //type:func
 playGainFocusAnim__17cRailslideControlb = 0x001326C8; //type:func
 gainFocus__17cHandplantControl13eControlState = 0x001328B0; //type:func
+init__17cHandplantControlfRC14tIntersectInfob = 0x001329B0; //type:func
 update__17cHandplantControlRC13tHandplantCmd = 0x00132A30; //type:func
 loseFocus__17cHandplantControl13eControlState = 0x00132F98; //type:func
 gainFocus__12cSpinControl13eControlState = 0x00133128; //type:func
