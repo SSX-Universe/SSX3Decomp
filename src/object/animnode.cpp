@@ -1,8 +1,21 @@
 #include "common.h"
 #include "object/animnode.h"
+#include "object/keyframeanim.h"
 #include "bx/replayframe.h"
 
 INCLUDE_ASM("object/animnode", cacheFrame__9cAnimNode);
+#ifdef SKIP_ASM
+// Evaluates every mesh's animation at the cached time.
+void cAnimNode::cacheFrame()
+{
+    if (AnimFrames) {
+        for (int i = 0; i < NumAnimMeshes; i++) {
+            AnimFrames[i].update(CacheTime);
+        }
+    }
+    MeshVelocityDirty = true;
+}
+#endif
 
 INCLUDE_ASM("object/animnode", writeToReplayFrame__9cAnimNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM

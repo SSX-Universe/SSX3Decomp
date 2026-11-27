@@ -13,6 +13,7 @@ class cAnimFrame {
 public:
     cAnimFrame() { init(); }
     virtual ~cAnimFrame() {}
+    virtual void update(float time); // slot 2 (0x351538 in cAnimFrame's vtable)
     void init();
     void getAngles(t4Vector& angles) const;
 

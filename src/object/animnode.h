@@ -4,10 +4,16 @@
 #include "common.h"
 #include "object/movenode.h"
 
-// The saved state of an animated node (PSP base class). Only its size is declared.
+class cMeshAnimFrame;
+
+// The saved state of an animated node (PSP base class and names; the PS2 bool is 4 bytes).
 class cAnimNodeState {
 public:
-    /* 0x00 */ char Unknown00[0x14];
+    /* 0x00 */ float CurrTime;
+    /* 0x04 */ float CacheTime;
+    /* 0x08 */ float FrameStart;
+    /* 0x0C */ float FrameEnd;
+    /* 0x10 */ bool MeshVelocityDirty;
 };
 
 // An animated moving object. Size 0x50 on the PS2; only the members used by decompiled code are declared.
@@ -17,7 +23,12 @@ public:
     virtual ~cAnimNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x40 */ char Unknown40[0x10];
+    void cacheFrame();
+
+    /* 0x40 */ int NumAnimMeshes;
+    /* 0x44 */ char Unknown44[0x4]; // AnimMats
+    /* 0x48 */ cMeshAnimFrame* AnimFrames;
+    /* 0x4C */ char Unknown4C[0x4]; // MeshVelocity
 };
 
 #endif /* OBJECT_ANIMNODE_H */
