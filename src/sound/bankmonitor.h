@@ -48,6 +48,7 @@ public:
     static float Doppler(float delta, float time);
     void PosUpdate(int azimuth, int elevation);
     void SetLastDistance(cBankMonitor* monitor);
+    void Fade(float time, int volume, bool stopAtEnd);
 
     /* 0x00 */ int mMonitorType; // eMonitorType
     /* 0x04 */ int mHandle;
@@ -88,6 +89,7 @@ public:
     void BANKMONITOR_Pause();
     void BANKMONITOR_StopHandle(int handle, float fadeTime, eMonitorType type);
     int FindFreeInstance(int which);
+    cBankMonitorInstance* BANKMONITOR_GetHandle(int handle, eMonitorType type);
 
     /* 0x8DC */ volatile int mReEntry;
     /* 0x8E0 */ bool mDopplerEnable;
