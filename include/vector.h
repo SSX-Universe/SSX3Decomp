@@ -51,6 +51,56 @@ struct __attribute__((aligned(16))) t4Vector {
     static const t4Vector ZAxis;  // (0, 0, 1, 0)
 };
 
+// A quaternion (PSP name). setAxisAngle is defined in animation/animmodel.h.
+struct tquat : public t4Vector {
+    tquat() {}
+    tquat(float w_, const t4Vector& v)
+    {
+        t3Vector axis;
+        axis.x = v.x;
+        axis.y = v.y;
+        axis.z = v.z;
+        x = axis.x;
+        y = axis.y;
+        z = axis.z;
+        w = w_;
+    }
+    void setAxisAngle(const t4Vector& axis, float angle);
+    tquat operator*(const t4Vector& q) const;
+};
+
+// The quaternion product, in VU0 macro code.
+inline tquat tquat::operator*(const t4Vector& q) const
+{
+    tquat result;
+    asm volatile("lqc2 $vf4, %1
+"
+                 "lqc2 $vf5, %2
+"
+                 "vmul.xyzw $vf7, $vf4, $vf5
+"
+                 "vopmula.xyz ACC, $vf4, $vf5
+"
+                 "vopmsub.xyz $vf6, $vf5, $vf4
+"
+                 "vmulaw.xyz ACC, $vf4, $vf5w
+"
+                 "vmaddaw.xyz ACC, $vf5, $vf4w
+"
+                 "vsubax.w ACC, $vf7, $vf7x
+"
+                 "vmsubay.w ACC, $vf0, $vf7y
+"
+                 "vmsubz.w $vf8, $vf0, $vf7z
+"
+                 "vmaddw.xyz $vf8, $vf6, $vf0w
+"
+                 "sqc2 $vf8, %0"
+                 : "=m"(result)
+                 : "m"(*this), "m"(q));
+    return result;
+}
+
 // VU0 vector math: like the EA::Math helpers, these are inline asm in the original.
 inline t4Vector operator-(const t4Vector& a, const t4Vector& b)
 {

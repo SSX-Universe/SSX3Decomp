@@ -16,6 +16,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 |---|---|---|---|---|
 | ai/rider | `renderLights__6cRider` | 74.58% | equivalent | Retail returns the loaded mIsRiderOnScreen (0) on the false path with `ld ra` in the delay slot, and sets v0 = 1 after the call; every form tried materialises the 0 or keeps the result in another register |
 | replay/replay | `allocReplayFrame__7cReplay` | 90.50% | equivalent | Scheduling only: retail loads FreeFrameList.NumFrames from 0x3C4(a0) and computes &FreeFrameList in the branch delay slot; the compiled code computes &FreeFrameList first (tried the inline getter, the field, `< 1`, a negated test, a separate declaration) |
+| ai/control/handplantcontrol | `playHandplantAnim__17cHandplantControl14eHandplantModeQ222cHandplantControlState14eHandplantType` | 96.56% | equivalent | Retail stores the quaternion product to a second, never-read stack slot (0x0) before copying it to Orientation.Q (frame 0x90, ours 0x80); every other instruction matches. Tried a named local (init, assigned, chained, reference), a separate halfTurn local, a t3Vector axis local, a t4Vector or tPose temporary |
 | replay/frame | `applyBucket__7cReplayi` | 90.31% | equivalent | Same loop as cBucketMan::applyBucket over TheBucketMan; retail computes &TheBucketMan into a0 and copies it to s2 in the call's delay slot, the compiled code builds it in s2 and copies to a0 (also 16 bytes less stack). Tried a pointer, a reference and a while loop |
 | object/railmannode | `unloadSection__12cRailManNodeUi` | 95.84% | equivalent | Retail computes the rail entry's address twice (i*4 + node, then node + i*4) and uses beq with the second addu in the delay slot; the compiled code shares one address and uses beql. Tried nesting, continue, a local node, a tResourceID copy and an entry pointer |
 | ai/motion/wipeoutmotion | `stepAirMotion__14cWipeoutMotion` | 94.43% | equivalent | The blend rate clamped to one tick: retail shares the TimeWarp load, divides in one arm and multiplies by 59.999996 (1/(1/60)) in the other. `TimeWarp / (cond ? left : 1/60)` reaches 97.60% but divides in that arm (may differ by rounding). Tried: if/else, ternaries with and without a timeLeft local, a reciprocal form, >?, fMax, the expression inside the call |
@@ -63,6 +64,7 @@ t4Matrix::operator=). **That the original source wrote them this way is a reason
 fact.** Review these when more evidence turns up (another EA game's source or headers, a debug build):
 - eamath.h: fAbs (`abs.s`), fSqrt (`sqrt.s`), the float truncation in fFloor/fCeil (`cvt.w.s`+`cvt.s.w`),
   fMin (`min.s`), fMax (`max.s`).
+- vector.h: tquat::operator* (the quaternion product, `vopmula`/`vmaddaw` sequence from cHandplantControl::playHandplantAnim).
 - vector.h: the existing VU0 t4Vector operators, and #1544's t4Matrix operator=, operator*=(float) (its
   float goes through a temp register to match retail's registers) and setOffset, and #1563's t4Vector
   operator+ and operator*(float) (not volatile, so constant loads can move above it, as in retail).
