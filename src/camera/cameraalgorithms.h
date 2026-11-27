@@ -1,6 +1,7 @@
 #ifndef CAMERA_CAMERAALGORITHMS_H
 #define CAMERA_CAMERAALGORITHMS_H
 
+#include "bx/cubicspline.h"
 #include "animation/animmodel.h"
 #include "common.h"
 
@@ -130,7 +131,7 @@ public:
     }
     float getDefaultView();
     eCamAlgoType getType() const { return AlgorithmType; }
-    virtual ~cCameraAlgorithm();
+    virtual ~cCameraAlgorithm() {}
     virtual tPose getPose();
     virtual void snap(int viewIndex);
     virtual void snapCurrent();
@@ -232,6 +233,12 @@ public:
     /* 0x2C0 */ int FramesSinceHandplant;
     /* 0x2C4 */ char Unknown2C4[0x2C];
     /* 0x2F0 */ bool DoSnap; // PSP 0x2D8
+    /* 0x2F4 */ char Unknown2F4[0x10];
+    /* 0x304 */ cCubicSplineInterpolant AirTargetSpline; // PSP 0x2EC
+    /* 0x310 */ cCubicSplineInterpolant AirPositionSpline;
+    /* 0x31C */ cCubicSplineInterpolant FullAirTargetSpline;
+    /* 0x328 */ cCubicSplineInterpolant FullAirPositionSpline;
+    /* 0x334 */ cCubicSplineInterpolant HalfPipeAngleSpline;
 };
 
 #endif /* CAMERA_CAMERAALGORITHMS_H */
