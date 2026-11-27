@@ -16,6 +16,9 @@ int TagFieldGetFlags(const char* data, int defval);
 // Parses a dotted address ("a.b.c.d") into a packed value; returns defval when the field is missing.
 int TagFieldGetAddress(const char* data, int defval);
 
+// Sets the field separator and returns the previous one.
+char TagFieldDivider(char divider);
+
 // Appends "key=" to buffer and returns the end; with no key it empties message.
 char* _TagFieldNametag(char* message, char* buffer, char* key);
 
