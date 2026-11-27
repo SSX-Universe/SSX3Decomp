@@ -2,8 +2,43 @@
 #include "ai/control/handplantcontrol.h"
 #include "intersect/intersectinfo.h"
 #include "object/spline3d.h"
+#include "ai/rideranim.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("ai/control/handplantcontrol", gainFocus__17cHandplantControl13eControlState);
+#ifdef SKIP_ASM
+// D_00459FC8: the animation each handplant mode starts with, by handplant type.
+struct tHandplantAnimEntry {
+    /* 0x0 */ tAIAnimID Anim;
+    /* 0x4 */ int Unknown4;
+};
+extern const tHandplantAnimEntry D_00459FC8[][2];
+
+void cHandplantControl::gainFocus(eControlState prev)
+{
+    {
+        cRider* rider = this;
+        rider->AnimLean.Rate = 3.0f * (1.0f / 60.0f);
+        rider->AnimLean.Terminus = 0.0f;
+    }
+    {
+        cRider* rider = this;
+        rider->Lean.Rate = 3.0f * (1.0f / 60.0f);
+        rider->Lean.Terminus = 0.0f;
+    }
+    HandplantMode = kHM_Enter;
+    cAudioInterface::bxAudio()->HandPlantSound(this);
+    // The entry animation is stretched to take EnterSec.
+    RiderAnim->FrameRateFactor =
+        RiderAnim->getAIAnimDuration(D_00459FC8[HandplantMode][HandplantType].Anim) / EnterSec;
+    playHandplantAnim(static_cast<eHandplantMode>(HandplantMode), HandplantType);
+    RiderAnim->FrameRateFactor = 1.0f;
+    CurBalance = 0.0f;
+    RiderAnim->blendOutAll(kSEQR_Graft, 0.33f);
+    RiderAnim->blendOutAll(kSEQR_GraftCycle, 0.33f);
+}
+#endif
 
 INCLUDE_ASM("ai/control/handplantcontrol", init__17cHandplantControlfRC14tIntersectInfob);
 #ifdef SKIP_ASM

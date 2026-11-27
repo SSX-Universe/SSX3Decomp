@@ -2894,6 +2894,7 @@ PauseSFX__9cSSXAudio = 0x0029CE28; //type:func
 ResumeSFX__9cSSXAudio = 0x0029CE70; //type:func
 func_0029D6D0__9cSSXAudio = 0x0029D6D0; //type:func
 func_0029D8E0__9cSSXAudio = 0x0029D8E0; //type:func
+HandPlantSound__9cSSXAudioP6cRider = 0x0029DC48; //type:func
 Avalanche__9cSSXAudiob = 0x0029DEF0; //type:func
 func_0029E560__Fv = 0x0029E560; //type:func
 func_0029E568__Fv = 0x0029E568; //type:func
