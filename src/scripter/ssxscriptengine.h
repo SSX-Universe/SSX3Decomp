@@ -240,6 +240,7 @@ struct tNISListEntry {
 template <int N, class T>
 class cCircularBuffer {
 public:
+    cCircularBuffer();
     void Reset();
     int GetNumEntries();
     T& operator[](int index);
@@ -260,6 +261,7 @@ struct tNISList {
         kePlayOnReady_YesWithNoTransition = 2,
     };
 
+    tNISList();
     int AddByScriptCategory(eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2);
     int AddByScriptIndex(int scriptIndex, int arg0, int arg1, int arg2, int arg3);
     void ReadyList(ePlayOnReady playOnReady);
