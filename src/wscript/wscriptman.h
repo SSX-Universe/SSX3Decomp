@@ -124,6 +124,7 @@ struct tInstanceRecord;
 
 class cWScriptMan {
 public:
+    void writeReplayProcessList(const cProcessList& list, cReplayFramePtr* frame);
     void eventTrick(const tTrickNameDef* trick);
     void eventCollide(tResourceID instId);
     void eventJump();
