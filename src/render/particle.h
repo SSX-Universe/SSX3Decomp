@@ -86,6 +86,8 @@ public:
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
     void render();
+    // Draws with the bounding box and position replaced.
+    void render(const tBoundBox& box, const t4Vector& position);
 
     /* 0x000 */ float Duration;
     /* 0x004 */ int TextureId;

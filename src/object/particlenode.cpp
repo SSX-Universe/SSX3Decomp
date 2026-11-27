@@ -6,6 +6,8 @@
 #include "object/modifierblock.h"
 #include "render/particle.h"
 #include "wscript/wscriptman.h"
+#include "util/objectinterface.h"
+#include "world/worldcache.h"
 
 INCLUDE_ASM("object/particlenode", __13cParticleNodeiP15tInstanceRecordP17tMakeParticleDataP13cInstanceNode);
 #ifdef SKIP_ASM
@@ -274,6 +276,23 @@ void cMultiParticle::remInst(tResourceID resourceID)
 #endif
 
 INCLUDE_ASM("object/particlenode", render__14cMultiParticle);
+#ifdef SKIP_ASM
+// Draws the effect's emitter once at each instance, with the bounding box moved to the instance.
+// Each translation row is read in place and copied: t4Matrix::getOffset (by value) computes the matrix address
+// first, and a reference-returning getOffset breaks other matches.
+void cMultiParticle::render()
+{
+    for (int i = 0; i < NumInst; i++) {
+        tInstanceRecord* instance = cObjectInterface::getWorld()->getInstanceResource(InstIds[i]);
+        if (instance != 0) {
+            tBoundBox box = BoundBox;
+            box.MinPoint += t4Vector(*reinterpret_cast<const t4Vector*>(instance->m_fmTransform.Unknown00[3]));
+            box.MaxPoint += t4Vector(*reinterpret_cast<const t4Vector*>(instance->m_fmTransform.Unknown00[3]));
+            Emitter->render(box, t4Vector(*reinterpret_cast<const t4Vector*>(instance->m_fmTransform.Unknown00[3])) + Offset);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", writeToReplayFrame__14cMultiParticleP14cBxReplayFrame);
 #ifdef SKIP_ASM

@@ -162,7 +162,7 @@ void cStaticEmitter::update(float elapsed)
 }
 #endif
 
-INCLUDE_ASM("render/particle", func_00370888);
+INCLUDE_ASM("render/particle", render__14cStaticEmitterRC9tBoundBoxRC8t4Vector);
 
 INCLUDE_ASM("render/particle", render__14cStaticEmitter);
 
