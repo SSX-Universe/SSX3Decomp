@@ -13,6 +13,7 @@ class cUIThing;
 // The audio options screen. Only what decompiled code uses is declared.
 class cFEStateAudioOptions : public cFEState {
 public:
+    virtual void onCreateScreen();
     virtual void onDestroyScreen();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
     bool onGainTransition(bool bFirstTime);

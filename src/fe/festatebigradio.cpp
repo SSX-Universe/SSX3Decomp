@@ -10,9 +10,34 @@
 #include "main/ssxapp.h"
 #include "be/be.h"
 #include "be/beintreward.h"
+#include "sound/ssxaudio.h"
+#include "sound/audiointerface.h"
 INCLUDE_ASM("fe/festatebigradio", __20cFEStateAudioOptionsP9cUIEnginecb);
 
 INCLUDE_ASM("fe/festatebigradio", onCreateScreen__20cFEStateAudioOptions);
+#ifdef SKIP_ASM
+// In game, sends the HUD event 3 and uses the PDA version of the screen; in the front end it changes the
+// music state instead.
+void cFEStateAudioOptions::onCreateScreen()
+{
+    const char* screenName;
+    if (SSXApp->getGame() != 0) {
+        screenName = "142audio_pda";
+        cUIState* hud = getEngine()->mStateStack.findState(GetHashValue32("hud"));
+        if (hud != 0) {
+            hud->handleEvent(3, 0);
+        }
+    } else {
+        screenName = "140audio";
+        cAudioInterface::bxAudio()->func_0028F140(4);
+    }
+    cUIScreen* screen = getEngine()->addScreenByHashName(this, GetHashValue32(screenName), 0);
+    mpScreen = screen;
+    if (screen != 0) {
+        screen->playFrame(0, cUIThread::tType(0));
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", onDestroyScreen__20cFEStateAudioOptions);
 #ifdef SKIP_ASM
