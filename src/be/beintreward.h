@@ -28,6 +28,10 @@ public:
     int buySong(int profile, int character, int song, bool charge) const;
     int getTotalNumPosters() const;
     int getTotalNumTradingCards() const;
+    int getTotalNumConceptArts() const;
+    // Marks the concept art owned, charging for it if charge is set; returns the money left. Owning all of
+    // them also gives cheat character 22.
+    int buyConceptArt(int profile, int character, int art, bool charge) const;
     // Marks the trading card owned, charging for it if charge is set; returns the money left. Owning every
     // card also gives cheat character 17.
     int buyTradingCard(int profile, int character, int card, bool charge) const;

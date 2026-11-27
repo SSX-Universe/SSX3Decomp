@@ -220,6 +220,21 @@ int cBERewardInterface::buyTradingCard(int profile, int character, int card, boo
 #endif
 
 INCLUDE_ASM("be/beintreward", buyConceptArt__C18cBERewardInterfaceiiib);
+#ifdef SKIP_ASM
+int cBERewardInterface::buyConceptArt(int profile, int character, int art, bool charge) const
+{
+    cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    markRewardOwned(art, cBELibrary::getCareer(profile, character).bConceptArts);
+    if (charge) {
+        econ->reduceMoney(profile, static_cast<eBECharacters>(character),
+            getDB()->getConceptArt(art)->getCost());
+    }
+    if (getNumOwnedConceptArts(profile, character) == getTotalNumConceptArts()) {
+        buyCheatChar(profile, character, 22, false);
+    }
+    return econ->getMoney(profile, static_cast<eBECharacters>(character));
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", buyToy__C18cBERewardInterfaceiiib);
 
