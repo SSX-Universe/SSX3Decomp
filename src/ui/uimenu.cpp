@@ -164,4 +164,26 @@ unsigned char cUIMenu::findFirstHighlightable(unsigned char start)
 INCLUDE_ASM("ui/uimenu", func_0039B878);
 
 INCLUDE_ASM("ui/uimenu", setSelectedByIndex__7cUIMenuUc);
+#ifdef SKIP_ASM
+// Selects an item, scrolling it into view; the state is told about the new offset (widget events 2 or 3, then
+// 4). Without the focus, or with the state disabled, the index is only remembered.
+void cUIMenu::setSelectedByIndex(unsigned char index)
+{
+    if (!isFocused() || !getScreen()->getParentState()->isEnabled()) {
+        mStoredIndex = index;
+        return;
+    }
+    mScrollItemCurrent = index;
+    if (index >= mScrollItemOffset + mScrollItemNumVisible) {
+        mScrollItemOffset = index - mScrollItemNumVisible + 1;
+        getScreen()->getParentState()->onWidgetMenu(this, 3, mScrollItemOffset);
+        getScreen()->getParentState()->onWidgetMenu(this, 4, mScrollItemOffset);
+    } else if (index < mScrollItemOffset) {
+        mScrollItemOffset = index;
+        getScreen()->getParentState()->onWidgetMenu(this, 2, mScrollItemOffset);
+        getScreen()->getParentState()->onWidgetMenu(this, 4, mScrollItemOffset);
+    }
+    setSelected(static_cast<cUIThing*>(mList.getByIndex(index - mScrollItemOffset)), true);
+}
+#endif
 
