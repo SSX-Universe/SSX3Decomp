@@ -82,6 +82,24 @@ INCLUDE_ASM("object/effectmodifier", writeToReplayFrame__15cEffectModifierP14cBx
 INCLUDE_ASM("object/effectmodifier", __17cParticleModifierP13tParticleDataP15tInstanceRecord);
 
 INCLUDE_ASM("object/effectmodifier", __17cParticleModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// Restores a particle effect. A finished one saved only that it is complete.
+cParticleModifier::cParticleModifier(cBxReplayFrame* data) : cEffectModifier(data)
+{
+    data->read(reinterpret_cast<char*>(&Complete), sizeof(Complete));
+    if (!Complete) {
+        ParticleData = new tParticleData;
+        data->read(reinterpret_cast<char*>(ParticleData), sizeof(tParticleData));
+        data->read(reinterpret_cast<char*>(&Transform), sizeof(Transform));
+        Emitter.setupEmitter(Transform, ParticleData);
+        Emitter.readFromReplayFrame(data);
+    } else {
+        Transform = t4Matrix::Identity;
+        ParticleData = 0;
+    }
+    ParticleCount++;
+}
+#endif
 
 INCLUDE_ASM("object/effectmodifier", _$_17cParticleModifier);
 

@@ -80,6 +80,7 @@ public:
     cStaticEmitter();
     void update(float elapsed);
     virtual ~cStaticEmitter();
+    void setupEmitter(const t4Matrix& transform, const tParticleData* data);
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
     void render();

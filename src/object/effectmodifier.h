@@ -52,10 +52,13 @@ class cParticleModifier : public cEffectModifier {
 public:
     cParticleModifier(tInstanceRecord* instance);
     cParticleModifier(tParticleData* data, tInstanceRecord* instance);
+    cParticleModifier(cBxReplayFrame* data);
     ~cParticleModifier();
     void update();
     void render();
     void writeToReplayFrame(cBxReplayFrame* data);
+
+    static int ParticleCount;
 
     /* 0x010 */ t4Matrix Transform;
     /* 0x050 */ cStaticEmitter Emitter;
