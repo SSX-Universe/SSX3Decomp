@@ -152,6 +152,21 @@ void cMultiParticleMan::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/particlenode", readFromReplayFrame__17cMultiParticleManP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cMultiParticleMan::readFromReplayFrame(cBxReplayFrame* data)
+{
+    reset();
+    for (int i = 0; i < 4; i++) {
+        int present;
+        data->read(reinterpret_cast<char*>(&present), 4);
+        if (present) {
+            Particles[i] = new ("MultiParticle", 0x20000000, 0) cMultiParticle(data);
+        } else {
+            Particles[i] = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", __14cMultiParticleP13tParticleDatai);
 #ifdef SKIP_ASM
