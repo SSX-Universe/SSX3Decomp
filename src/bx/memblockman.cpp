@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memblockman.h"
 
 INCLUDE_ASM("bx/memblockman", initialize__12cMemBlockMan);
 
@@ -7,6 +8,30 @@ INCLUDE_ASM("bx/memblockman", alloc__12cMemBlockManUiUi);
 INCLUDE_ASM("bx/memblockman", free__12cMemBlockManPv);
 
 INCLUDE_ASM("bx/memblockman", isMemBlock__12cMemBlockManPCv);
+#ifdef SKIP_ASM
+bool cMemBlockMan::isMemBlock(const void* p)
+{
+    if (m_container8->isIn(p)) {
+        return true;
+    }
+    if (m_container16->isIn(p)) {
+        return true;
+    }
+    if (m_container32->isIn(p)) {
+        return true;
+    }
+    if (m_container64->isIn(p)) {
+        return true;
+    }
+    if (m_container128->isIn(p)) {
+        return true;
+    }
+    if (m_container256->isIn(p)) {
+        return true;
+    }
+    return m_container512->isIn(p);
+}
+#endif
 
 INCLUDE_ASM("bx/memblockman", blockSize__12cMemBlockManPCv);
 

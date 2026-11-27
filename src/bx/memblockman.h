@@ -1,1 +1,39 @@
-//Known file in project
+#ifndef BX_MEMBLOCKMAN_H
+#define BX_MEMBLOCKMAN_H
+
+#include "common.h"
+
+// One fixed-size block (PSP template; its alignment argument isn't needed yet).
+template <int Size>
+struct TMemBlock {
+    char mData[Size];
+};
+
+// A pool of equal blocks (PSP template names). Only the blocks, at offset 0, are declared.
+template <class TBlock, int Count>
+class TMemContainer {
+public:
+    bool isIn(const void* p) const
+    {
+        return static_cast<unsigned int>(static_cast<const char*>(p) - mBlocks[0].mData) < sizeof(mBlocks);
+    }
+
+    TBlock mBlocks[Count];
+};
+
+// The small-block allocator: one pool per block size (all static, as in the PSP build; the PS2 has no
+// 1024-byte pool and its block counts differ).
+class cMemBlockMan {
+public:
+    static bool isMemBlock(const void* p);
+
+    static TMemContainer<TMemBlock<8>, 256>* m_container8;
+    static TMemContainer<TMemBlock<16>, 512>* m_container16;
+    static TMemContainer<TMemBlock<32>, 768>* m_container32;
+    static TMemContainer<TMemBlock<64>, 3200>* m_container64;
+    static TMemContainer<TMemBlock<128>, 1200>* m_container128;
+    static TMemContainer<TMemBlock<256>, 512>* m_container256;
+    static TMemContainer<TMemBlock<512>, 256>* m_container512;
+};
+
+#endif /* BX_MEMBLOCKMAN_H */
