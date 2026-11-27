@@ -55,6 +55,7 @@ struct tCameraSwitchRecord {
 class cManualCameraController : public cCameraController {
 public:
     cManualCameraController(cCamera* camera);
+    virtual ~cManualCameraController();
     void addAlgorithm(cCameraAlgorithm* algorithm, bool replace);
     void setCurrentAlgorithmType(eCamAlgoType type);
     virtual void update();

@@ -73,6 +73,13 @@ cManualCameraController::cManualCameraController(cCamera* camera)
 #endif
 
 INCLUDE_ASM("camera/cameracontroller", _$_23cManualCameraController);
+#ifdef SKIP_ASM
+cManualCameraController::~cManualCameraController()
+{
+    delete ManualAlgo;
+    delete EditorAlgo;
+}
+#endif
 
 INCLUDE_ASM("camera/cameracontroller", snap__23cManualCameraControlleri);
 #ifdef SKIP_ASM
