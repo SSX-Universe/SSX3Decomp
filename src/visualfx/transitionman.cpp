@@ -1,5 +1,6 @@
 #include "common.h"
 #include "visualfx/transitionman.h"
+#include "bx/appman.h"
 #include "render/graphicsman.h"
 #include "scripter/ssxscriptengine.h"
 
@@ -109,6 +110,32 @@ float cTransitionMan::GetTransitionTimeLeft()
 #endif
 
 INCLUDE_ASM("visualfx/transitionman", update__14cTransitionMan);
+#ifdef SKIP_ASM
+// Deletes an old screen grab once it is a few frames old, and advances the playing transition: by the script
+// driving it, by the caller's percentage, or by one tick.
+void cTransitionMan::update()
+{
+    cGraphicsMan* graphicsMan = D_004A5B80;
+    if (mRequestingDelete) {
+        if (graphicsMan->getCurrentFrameCount() - mRequestDeleteFrame >= 3) {
+            graphicsMan->RemoveScreenGrabTexture(mScreenGrabHandle);
+            mRequestingDelete = false;
+        }
+    }
+    if (mbPlayingTransition && !mNumPause) {
+        if (IsInUse()) {
+            mfCurrentTime = GetTransitionInfo()->currTime;
+        } else if (mExternalTimePercentage) {
+            mfCurrentTime = *mExternalTimePercentage * (mfInTime + mfHoldTime + mfOutTime);
+        } else {
+            mfCurrentTime += 1.0f / cAppMan::getAppMan()->getTimerHz();
+        }
+        if (mfInTime + mfHoldTime + mfOutTime <= mfCurrentTime) {
+            EndTransition();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", render__14cTransitionMan);
 
