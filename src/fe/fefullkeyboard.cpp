@@ -125,6 +125,39 @@ bool cKeyboardPopup::handleMovementDownFromQuickKeyRow(bool wrap)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementDownFromLast__14cKeyboardPopupb);
+#ifdef SKIP_ASM
+// Down from the bottom row wraps to the top.
+bool cKeyboardPopup::handleMovementDownFromLast(bool wrap)
+{
+    if (miCurrentKey == eKeyboard_LARROW) {
+        bool otherState;
+        if (allowSelection(eKeyboard_ESC, &otherState)) {
+            miCurrentKey = eKeyboard_Q6;
+        } else if (allowSelection(eKeyboard_9, &otherState)) {
+            miCurrentKey = eKeyboard_9;
+        } else {
+            if (otherState) {
+                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            }
+            skipRowToTop();
+        }
+        return true;
+    }
+    if (miCurrentKey == eKeyboard_SPACE) {
+        bool otherState;
+        if (allowSelection(eKeyboard_5, &otherState)) {
+            miCurrentKey = eKeyboard_5;
+        } else {
+            if (otherState) {
+                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            }
+            skipRowToTop();
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementUpFromNumberRow__14cKeyboardPopupb);
 
