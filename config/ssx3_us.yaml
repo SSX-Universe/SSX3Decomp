@@ -1145,8 +1145,22 @@ segments:
       - [0x2df670, asm]
       - [0x2e6288, cpp, _Unknown/func_003E5288]  # needs to be sorted
       - [0x2e6290, asm]
+      - [0x2e7240, asm, dirtysock/lobbycheat]
+      - [0x2e7428, asm]
+      - [0x2e8340, asm, dirtysock/protoping-e]
+      - [0x2e86a8, asm]
       - [0x2ec198, cpp, dirtysock/tags]
       - [0x2eef50, asm]
+      - [0x2ef778, asm, dirtysock/lobbyhasher]
+      - [0x2f0088, asm]
+      - [0x2f0600, asm, dirtysock/lobbyutf8]
+      - [0x2f0c68, asm]
+      - [0x2f3220, asm, dirtysock/cryptmd5]
+      - [0x2f43b0, asm, dirtysock/cryptssc2]
+      - [0x2f4860, asm, dirtysock/protoname-e]
+      - [0x2f4b18, asm]
+      - [0x2f5410, asm, dirtysock/rpc-e]
+      - [0x2f6478, asm]
       - [0x2f6908, cpp, _Unknown/func_003F5908]  # needs to be sorted
       - [0x2f6910, asm]
       - [0x2fc2f8, cpp, _Unknown/func_003FB2F8]  # needs to be sorted

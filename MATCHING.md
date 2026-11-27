@@ -1899,11 +1899,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `2E6290`
 
-0 matching, 0 partial, 109 not started (109 total)
+0 matching, 0 partial, 37 not started (37 total)
+
+### `2E7428`
+
+0 matching, 0 partial, 24 not started (24 total)
+
+### `2E86A8`
+
+0 matching, 0 partial, 39 not started (39 total)
 
 ### `2EEF50`
 
-0 matching, 0 partial, 133 not started (133 total)
+0 matching, 0 partial, 20 not started (20 total)
+
+### `2F0088`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `2F0C68`
+
+0 matching, 0 partial, 33 not started (33 total)
+
+### `2F4B18`
+
+0 matching, 0 partial, 15 not started (15 total)
+
+### `2F6478`
+
+0 matching, 0 partial, 5 not started (5 total)
 
 ### `2F6910`
 
@@ -6280,6 +6304,38 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCTVolumeBox::cCTVolumeBox(void)` | Matching | 100.00% | 136 |
 | `cCTVolumeEllipse::cCTVolumeEllipse(void)` | Matching | 97.06% | 136 |
 | `cCTVolume::cCTVolume(void)` | Matching | 0.00% | 128 |
+
+### `dirtysock/cryptmd5`
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `dirtysock/cryptssc2`
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `dirtysock/lobbycheat`
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `dirtysock/lobbyhasher`
+
+0 matching, 0 partial, 18 not started (18 total)
+
+### `dirtysock/lobbyutf8`
+
+0 matching, 0 partial, 11 not started (11 total)
+
+### `dirtysock/protoname-e`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `dirtysock/protoping-e`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `dirtysock/rpc-e`
+
+0 matching, 0 partial, 15 not started (15 total)
 
 ### `dirtysock/tags`
 
