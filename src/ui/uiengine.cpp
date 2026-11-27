@@ -2,6 +2,7 @@
 #include "bx/memman.h"
 #include "render/font.h"
 #include "ui/uiengine.h"
+#include "render/graphicsman.h"
 #include "ui/uiinput.h"
 #include "ui/uisound.h"
 #include "ui/uitext.h"
@@ -70,6 +71,16 @@ INCLUDE_ASM("ui/uiengine", func_00398018);
 INCLUDE_ASM("ui/uiengine", update__9cUIEngine);
 
 INCLUDE_ASM("ui/uiengine", _$_14cUITextureBank);
+#ifdef SKIP_ASM
+cUITextureBank::~cUITextureBank()
+{
+    for (int i = 0; i < mNumTextureIDs; i++) {
+        cGraphicsMan::TheGraphicsMan->RemoveTexture(mpTexturesIDs[i]);
+    }
+    delete[] mpTexturesIDs;
+    delete[] mpElements;
+}
+#endif
 
 INCLUDE_ASM("ui/uiengine", setData__14cUITextureBankPCcPc);
 
