@@ -234,6 +234,21 @@ int TagFieldGetAddress(const char* data, int defval)
 #endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetToken);
+#ifdef SKIP_ASM
+// Packs up to four printable characters of a field value into a four-character token, space padded. Returns
+// defval if the value does not start with a printable character.
+int TagFieldGetToken(const char* data, int defval)
+{
+    if (data == 0 || *data <= ' ' || *data >= 127) {
+        return defval;
+    }
+    int token;
+    for (token = 0x20202020; token < 0x20FFFFFF && *data > ' ' && *data < 127; data++) {
+        token = (token << 8) | *data;
+    }
+    return token;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetDelim);
 
