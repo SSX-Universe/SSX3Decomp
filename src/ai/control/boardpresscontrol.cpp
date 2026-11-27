@@ -75,6 +75,30 @@ void cBoardPressControl::handleIntoAirState(const tBoardPressCmd& cmd)
 INCLUDE_ASM("ai/control/boardpresscontrol", handleExitState__18cBoardPressControlRC14tBoardPressCmd);
 
 INCLUDE_ASM("ai/control/boardpresscontrol", checkForFakie__18cBoardPressControl);
+#ifdef SKIP_ASM
+// Swaps between the nose and tail press when the rider rides fakie. The raw animation IDs have no PSP name.
+bool cBoardPressControl::checkForFakie()
+{
+    tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
+    if (anim == 0x17 || anim == 0x1F) {
+        return true;
+    }
+    if (anim == 0x25 || anim == 0x26 || anim == 0x1D || anim == 0x1E) {
+        return false;
+    }
+    if (getMotionState() == MS_Ground && SpinAngVel == 0.0f && isChangeFakieGround()) {
+        if (PressMode == kPM_Nose) {
+            RiderAnim->play(static_cast<tAIAnimID>(0x17), false, -1.0f);
+            PressMode = kPM_Tail;
+        } else {
+            RiderAnim->play(static_cast<tAIAnimID>(0x1F), false, -1.0f);
+            PressMode = kPM_Nose;
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", checkForOllie__18cBoardPressControlRC14tBoardPressCmd);
 
