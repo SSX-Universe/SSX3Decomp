@@ -162,6 +162,7 @@ public:
                          tGameAnimDataID second);
     int updatePosNegSlider(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
                             tGameAnimDataID second, float slider);
+    int onUpdateASYNC_GATEROCK(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     int onUpdateFWD(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     int onUpdateHOLD_LAST(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     int onUpdateASYNC_HANDPLANT(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);

@@ -17,6 +17,7 @@ struct tGateCmd {
 class cGateControlState {
 public:
     void loseFocus(eControlState next) {} // empty on the PS2: no out-of-line copy
+    float getGateAnticipate() const { return GateAnticipate; }
     // PSP names.
     enum eGateState {
         GS_GateRock = 0,
