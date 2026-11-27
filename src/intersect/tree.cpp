@@ -2,8 +2,15 @@
 #include "intersect/tree.h"
 
 INCLUDE_ASM("intersect/tree", __10SphereTree);
+#ifdef SKIP_ASM
+SphereTree::SphereTree()
+{
+    treeInfo = 0;
+    init();
+}
+#endif
 
-INCLUDE_ASM("intersect/tree", func_0032C540);
+INCLUDE_ASM("intersect/tree", init__10SphereTree);
 
 INCLUDE_ASM("intersect/tree", GetRadius__C10SphereTree);
 #ifdef SKIP_ASM
