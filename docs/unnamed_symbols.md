@@ -34,6 +34,8 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - `0x001D0180` and `0x001CFE60` `cFEStateRewardGalleryBase` members (fe/festaterewards): called by its onCreateScreen; the second only when bit 3 of mLoadingState is clear. They look like the PSP's loadRewards and loadIcons (not confirmed).
 
 ## Data
+
+- `D_00535898` (tBEOptionDB, be/beintoption): the copy of cBEOptionInterface::mOption that submit fills.
 n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and their language numbers (`char[]`), indexed by file number in `cFELocale::addFile`.
 
 - `D_004A4A70` (char, dirtysock/tags): the tag field separator that TagFieldDivider swaps.
