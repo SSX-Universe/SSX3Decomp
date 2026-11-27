@@ -109,6 +109,18 @@ bool cBERewardInterface::isMountainCompleted(int profile, int character) const
 INCLUDE_ASM("be/beintreward", isPeakConquered__C18cBERewardInterfaceiii);
 
 INCLUDE_ASM("be/beintreward", isPeakCompleted__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+// A peak is completed once all four of its trophies are owned.
+bool cBERewardInterface::isPeakCompleted(int profile, int character, int peak) const
+{
+    for (int i = 0; i < 4; i++) {
+        if (!isTrophyOwned(profile, character, peak, i)) {
+            return false;
+        }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", func_00157B08);
 
