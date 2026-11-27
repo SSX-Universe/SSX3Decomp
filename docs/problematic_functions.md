@@ -198,24 +198,14 @@ instructions; only the loop's base pointer differs: retail walks a pointer to ea
 (+0x62C, reading asyncHandle at +4 and dataBankHandle at -4), this build walks the bank start (+0x628). Tried
 indexing and a pointer to the bank; the IsAvailable() test comes first in both.
 
-## be/beintecon, be/beintplayer: getTotalMoneyEarned__C16cBEEconInterfacei (98.75%), getLastHub__C21cBENewPlayerInterfacei (98.67%)
+## be/beintecon: getTotalMoneyEarned__C16cBEEconInterfacei13eBECharacters (98.21%), reduceMoney__16cBEEconInterfacei13eBECharactersUi (98.12%)
 
-`return cBELibrary::profileLib[getProfileIndex(rider)][getCharacterID(rider)].mTotalMoneyEarned;` Same behaviour
-and instruction count. Retail adds the two scaled indices first and then the table address (`addu v0, v0, v1`
-with v1 = profileLib); this build adds them the other way round, so the final load's base register differs.
-Tried: the character call inline in the subscript (63%), a pointer to the career (90%), a pointer to the
-profile's row (81%), a flattened `[0][character + profile * 10]` index (72%). isMissionCompleted, which indexes
-the same table with profile 0 and a mission slot, matches. getLastHub
-(`profileLib[profile][playerDB[getPlayerID(rider)].cCharacterID].locLastHub`) has the same single swapped add.
-The (int, eBECharacters) overload, getTotalMoneyEarned__C16cBEEconInterfacei13eBECharacters (97.86% while profileLib
-has no data symbol, 98.57% with it), is the same: retail adds table to the summed indices as `addu v1, v1, v0`.
-reduceMoney__16cBEEconInterfacei13eBECharactersUi (98.12%) is the same swapped add. Tried: a reference accessor
-(, 98.12%), the direct subscript or pointer expression (86%), a local reference in an
- (69%), and a nested ten-character row type (88%).
-
-setLastHub__21cBENewPlayerInterfacei13eBELocationID (96.47%, the setter of getLastHub) has the same swapped final add.
-Also tried there: getCareer() (96.47%, same code), operands reversed with pointer arithmetic (96.47%), a character
-local (84%), a row pointer (89%) and a flattened index (71%).
+The two `profile < 2 ? profileLib[profile][character]... : 0` functions. Same behaviour and instruction count;
+only the order and registers of the final adds differ. Declaring `profileLib[3][10]` with its size (instead of
+`[][10]`) fixed the same difference in getMoney, getTotalMoneyEarned(int), getLastHub and setLastHub, but not
+these two. Tried: the direct subscript (95.71% / 98.12%), `getCareer()` (98.21% / 98.12%), an if/return instead
+of the ternary (67% / 71%), `mMoney -= amount` on the subscript (96.25%), and before the size was declared: a
+local reference or pointer to the career (69-90%), a nested ten-character row type (88%).
 
 ## ui/uistatestack: pop__13cUIStateStacki (85%)
 
