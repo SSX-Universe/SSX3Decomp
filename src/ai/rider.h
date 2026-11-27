@@ -72,6 +72,15 @@ enum eReactionType {
 };
 
 // From the PSP debug build.
+enum eAutoReset {
+    eAR_None = 0,
+    eAR_ResetSurface = 1,
+    eAR_Stuck = 2,
+    eAR_UberWipeout = 3,
+    eAR_Scripted = 4,
+};
+
+// From the PSP debug build.
 enum eRailslideMode {
     kRSM_None = 0,
     kRSM_Riding = 1,
@@ -106,7 +115,8 @@ public:
     /* 0x0F8 */ int PissedAIIndex; // the rider this one is angry with
     /* 0x0FC */ char Unknown0FC[0x14];
     /* 0x110 */ tPose Orientation; // P is the rider position (PSP 0xB0)
-    /* 0x130 */ char Unknown130[0x90];
+    /* 0x130 */ char Unknown130[0x80];
+    /* 0x1B0 */ t4Vector Front; // the transform's Y axis: cRider::getFront() in the PSP build
     /* 0x1C0 */ t4Vector Up; // read by cRider::getUp() in the PSP build
     /* 0x1D0 */ char Unknown1D0[0x10];
     /* 0x1E0 */ t4Vector Velocity;
@@ -221,6 +231,7 @@ public:
     void setUbersAllowed(int allowed);
     int getViewIndex() const { return ViewIndex; }
     t4Vector getUp() const { return Up; }
+    t4Vector getFront() const { return Front; }
     unsigned int getAnimFilter() const { return mAnimFilter; }
     cAnimModel* getAnimModel() { return AnimModel; }
     void setMotionState(eMotionState state);
@@ -239,6 +250,9 @@ public:
     void flagEventMissionStart();
     void flagEventReaction(eReactionType type, float delay);
     void setupBoostWarp(bool unknown1, bool unknown2);
+    void setupCrouchBrake(float crouch, float brake);
+    void flagEventWipeoutRecover(bool forced);
+    void checkForReset(bool force, eAutoReset reason);
     void flagEventBoostPowerUp(float amount, int source);
     void updateActiveLights();
     float getDistanceLeft() const;

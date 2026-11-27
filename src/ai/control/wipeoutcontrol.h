@@ -20,6 +20,7 @@ class cWipeoutControl : public cWipeoutControlState, virtual public cRider {
 public:
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
+    void updateStuck();
     bool canRecover() const { return State != 3; }
 };
 

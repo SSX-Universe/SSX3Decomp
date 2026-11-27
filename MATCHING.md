@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,012 | 19.94% |
+| Matching | 3,014 | 19.95% |
 | Partial | 66 | 0.44% |
-| Not started | 12,029 | 79.63% |
+| Not started | 12,027 | 79.61% |
 | **Total** | **15,107** | |
 
-Code matched: 277,176 of 3,322,348 bytes (8.34%).
+Code matched: 277,608 of 3,322,348 bytes (8.36%).
 
 ## Per-file summary
 
@@ -152,6 +152,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/worldlightman` | 6 | 0 | 6 | 12 |
 | `ai/airpredictor` | 5 | 0 | 1 | 6 |
 | `ai/control/boardpresscontrol` | 5 | 0 | 12 | 17 |
+| `ai/control/gatecontrol` | 5 | 0 | 3 | 8 |
 | `be/beintcharacter` | 5 | 0 | 3 | 8 |
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `fe/ovstateprofile` | 5 | 0 | 8 | 13 |
@@ -163,7 +164,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scanimmgr` | 5 | 0 | 3 | 8 |
 | `ui/uitextscroll` | 5 | 0 | 4 | 9 |
 | `worldpainter/worldpainterquery` | 5 | 0 | 106 | 111 |
-| `ai/control/gatecontrol` | 4 | 0 | 4 | 8 |
 | `ai/control/railslidecontrol` | 4 | 0 | 3 | 7 |
 | `ai/motion/wipeoutmotion` | 3 | 1 | 10 | 14 |
 | `bx/bigfile` | 4 | 0 | 1 | 5 |
@@ -202,6 +202,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/lensfx` | 2 | 1 | 2 | 5 |
 | `worldpainter/quadtree` | 2 | 1 | 8 | 11 |
 | `wscript/wscriptmission` | 3 | 0 | 2 | 5 |
+| `ai/control/wipeoutcontrol` | 2 | 0 | 14 | 16 |
 | `ai/dangerman` | 2 | 0 | 1 | 3 |
 | `ai/motion/airmotion` | 2 | 0 | 1 | 3 |
 | `ai/motion/groundmotion` | 2 | 0 | 8 | 10 |
@@ -567,7 +568,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/handplantcontrol` | 1 | 0 | 4 | 5 |
 | `ai/control/naturalaircontrol` | 1 | 0 | 2 | 3 |
 | `ai/control/prewindcontrol` | 1 | 0 | 4 | 5 |
-| `ai/control/wipeoutcontrol` | 1 | 0 | 15 | 16 |
 | `ai/motion/staticmotion` | 1 | 0 | 0 | 1 |
 | `animation/gameanimmap` | 1 | 0 | 6 | 7 |
 | `be/bedbprofile` | 1 | 0 | 14 | 15 |
@@ -5266,10 +5266,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/gatecontrol`
 
-4 matching, 0 partial, 4 not started (8 total)
+5 matching, 0 partial, 3 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cGateControl::doGetupFromSit(tGateCmd const &)` | Matching | 99.98% | 256 |
 | `cGateControl::doSit(tGateCmd const &)` | Matching | 99.96% | 112 |
 | `cGateControl::isForceLaunch` | Matching | 99.94% | 72 |
 | `cGateControl::isLaunchAllowed` | Matching | 99.90% | 80 |
@@ -5334,11 +5335,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/wipeoutcontrol`
 
-1 matching, 0 partial, 15 not started (16 total)
+2 matching, 0 partial, 14 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWipeoutControl::loseFocus(eControlState)` | Matching | 100.00% | 120 |
+| `cWipeoutControl::updateStuck` | Matching | 97.73% | 176 |
 
 ### `ai/dangerman`
 

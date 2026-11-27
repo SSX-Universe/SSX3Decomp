@@ -200,11 +200,11 @@ INCLUDE_RODATA("animation/rideranimbase", D_0048A4D0);
 
 INCLUDE_RODATA("animation/rideranimbase", D_0048A4E0);
 
-INCLUDE_ASM("animation/rideranimbase", func_00312AA0);
+INCLUDE_ASM("animation/rideranimbase", getCurrentAnimID__C14cRiderAnimBase18tAIAnimSequencerID);
 
-INCLUDE_ASM("animation/rideranimbase", func_00312AB0);
+INCLUDE_ASM("animation/rideranimbase", getCurrentAnimFramePercent__C14cRiderAnimBase18tAIAnimSequencerID);
 
-INCLUDE_ASM("animation/rideranimbase", func_00312AE8);
+INCLUDE_ASM("animation/rideranimbase", isCurrentAnimEndFlag__C14cRiderAnimBase18tAIAnimSequencerID);
 
 INCLUDE_ASM("animation/rideranimbase", playInto__14cRiderAnimBaseP14cAnimSequencerP13cAnimSequence9tAIAnimID);
 #ifdef SKIP_ASM

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/control/wipeoutcontrol.h"
+#include "ai/rideranim.h"
 #include "ai/ai.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
@@ -16,7 +17,17 @@ INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012D4E8);
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012D848);
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012D9D8);
+INCLUDE_ASM("ai/control/wipeoutcontrol", updateStuck__15cWipeoutControl);
+#ifdef SKIP_ASM
+void cWipeoutControl::updateStuck()
+{
+    bool done = RecoverPercent >= 1.0f || isPastFinishLine();
+    if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body) || done) {
+        flagEventWipeoutRecover(done);
+        checkForReset(false, eAR_Stuck);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012DA88);
 

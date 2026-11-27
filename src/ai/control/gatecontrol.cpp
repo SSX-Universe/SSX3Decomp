@@ -68,6 +68,25 @@ void cGateControl::doSit(const tGateCmd& cmd)
 #endif
 
 INCLUDE_ASM("ai/control/gatecontrol", doGetupFromSit__12cGateControlRC8tGateCmd);
+#ifdef SKIP_ASM
+void cGateControl::doGetupFromSit(const tGateCmd& cmd)
+{
+    setupCrouchBrake(1.0f, 0.0f);
+    if (RiderAnim->getCurrentAnimID(kSEQR_Body) == (tAIAnimID)2) {
+        if (getMotionState() == MS_Static && RiderAnim->getCurrentAnimFramePercent(kSEQR_Body) > 0.5f) {
+            Velocity = getFront() * 555.55554f; // kph2cps(20) in the PSP build
+            setMotionState(MS_Ground);
+        }
+    } else {
+        if (getMotionState() == MS_Air) {
+            setControlState(CS_NaturalAir);
+        } else {
+            setControlState(CS_Cruise);
+        }
+        GateState = GS_GateRock;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/gatecontrol", doGateRock__12cGateControlRC8tGateCmd);
 

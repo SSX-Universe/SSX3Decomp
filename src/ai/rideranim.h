@@ -99,6 +99,9 @@ public:
     cAnimSequence* getCurrentAnimSequence(tAIAnimSequencerID sequencer);
     tAIAnimID playInto(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
     tAIAnimID play(tAIAnimID anim, bool restart, float blendTime);
+    bool isCurrentAnimEndFlag(tAIAnimSequencerID sequencer) const;
+    tAIAnimID getCurrentAnimID(tAIAnimSequencerID sequencer) const;
+    float getCurrentAnimFramePercent(tAIAnimSequencerID sequencer) const;
     void playFromAnimID(tAIAnimID anim, tAnimID animID, float blendIn);
     // Starts anim on sequencer; returns the AI anim now playing there.
     tAIAnimID onInput(cAnimSequencer* sequencer, tAIAnimID anim, tAnimID animID, bool restart, float blendIn,

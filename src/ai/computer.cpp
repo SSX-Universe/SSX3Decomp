@@ -372,7 +372,7 @@ INCLUDE_ASM("ai/computer", func_0010EB30);
 
 INCLUDE_ASM("ai/computer", func_0010F1C0);
 
-INCLUDE_ASM("ai/computer", func_0010F280);
+INCLUDE_ASM("ai/computer", flagEventWipeoutRecover__6cRiderb);
 
 INCLUDE_ASM("ai/computer", flagEventMissionStart__6cRider);
 #ifdef SKIP_ASM
