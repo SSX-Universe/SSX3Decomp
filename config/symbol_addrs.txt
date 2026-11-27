@@ -1655,6 +1655,7 @@ func_00232718__Fv = 0x00232718; //type:func
 __18cPreGameLoadScreen = 0x00232720; //type:func
 __16cPreFELoadScreen = 0x00232738; //type:func
 update__16cPreFELoadScreen = 0x00232A08; //type:func
+__12cStartScreen16eStartScreenType = 0x00232AE0; //type:func
 cGameLoadScreen_loadTexture = 0x00233048; //type:func
 gainFocus__15cGameLoadScreen = 0x00233260; //type:func
 cFELoadScreen_load = 0x00233438; //type:func

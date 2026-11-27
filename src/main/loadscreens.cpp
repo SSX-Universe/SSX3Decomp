@@ -2,6 +2,7 @@
 #include "eamath.h"
 #include "_Unknown/cPreStartScreen.h"
 #include "main/loadscreens.h"
+#include "bx/memman.h"
 #include "main/ssxapp.h"
 #include "fe/fadescreen.h"
 #include "render/graphicsman.h"
@@ -105,6 +106,23 @@ void cInitLoadScreen::load()
 #endif
 
 INCLUDE_ASM("main/loadscreens", update__15cInitLoadScreen);
+#ifdef SKIP_ASM
+// Fades the load indicator, and brings up the start screen once nothing else is loading.
+void cInitLoadScreen::update()
+{
+    SSXApp->getLoadIndicator()->update();
+    if (ending) {
+        SSXApp->getLoadIndicator()->fadeout();
+    } else {
+        SSXApp->getLoadIndicator()->fadein();
+    }
+    if (SSXApp->LoadingModule == 0) {
+        // Type 2 for a progressive-scan display, else 0.
+        SSXApp->setNextModule(new ("StartScreen", 0x100, 0)
+                                  cStartScreen(static_cast<eStartScreenType>(progressive ? 2 : 0)));
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", render__15cInitLoadScreen);
 #ifdef SKIP_ASM
@@ -176,7 +194,7 @@ INCLUDE_ASM("main/loadscreens", func_00232930);
 
 INCLUDE_ASM("main/loadscreens", update__16cPreFELoadScreen);
 
-INCLUDE_ASM("main/loadscreens", func_00232AE0);
+INCLUDE_ASM("main/loadscreens", __12cStartScreen16eStartScreenType);
 
 INCLUDE_ASM("main/loadscreens", func_00232B28);
 

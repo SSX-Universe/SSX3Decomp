@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "_Unknown/cAppModule.h"
+#include "fe/fadescreen.h"
 
 // The loading screen shown before a game (retail vtable D_0047D8A8). Only the members used by decompiled code
 // are declared.
@@ -37,9 +38,37 @@ public:
     bool istransparent() const { return alpha == 0.0f; }
     void update();
     void render();
+    void fadeout()
+    {
+        alpha -= 1.0f / 12.0f;
+        if (alpha < 0.0f) {
+            alpha = 0.0f;
+        }
+    }
+    void fadein()
+    {
+        alpha += 1.0f / 12.0f;
+        if (alpha > 1.0f) {
+            alpha = 1.0f;
+        }
+    }
 
     /* 0x0 */ float phase;
     /* 0x4 */ float alpha;
+};
+
+// Which start screen to show (PSP enum name; its values aren't declared yet).
+enum eStartScreenType {
+};
+
+// A start-up screen (PSP layout). Size 0x1C.
+class cStartScreen : public cFadeScreen {
+public:
+    cStartScreen(eStartScreenType type);
+
+    /* 0x10 */ int SplashTexID;
+    /* 0x14 */ int DisplayTicks;
+    /* 0x18 */ eStartScreenType meStartScreen_type;
 };
 
 // The first loading screen, shown while the application loads. Only the members used by decompiled code
@@ -48,6 +77,7 @@ class cInitLoadScreen : public cAppModule {
 public:
     virtual ~cInitLoadScreen();
     void load();
+    void update();
     bool render();
     bool loseFocus();
 
