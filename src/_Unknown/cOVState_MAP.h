@@ -15,6 +15,7 @@ class cUIInput;
 class cOVState_MAP : public cOVState {
 public:
     void onDestroyScreen();
+    void setupMapPic();
     void onGainFocus(cUIState* pPrevState);
     void onInputAlways(cUIInput* input);
     void showIndicators();
