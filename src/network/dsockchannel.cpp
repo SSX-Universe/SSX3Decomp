@@ -38,6 +38,21 @@ void cDSockChannel::listen(char* host, unsigned short port)
 #endif
 
 INCLUDE_ASM("network/dsockchannel", connect__13cDSockChannelPcUs);
+#ifdef SKIP_ASM
+void cDSockChannel::connect(char* host, unsigned short port)
+{
+    mError = false;
+    disconnect();
+    channelOpen();
+    mGameUtil = NetGameUtilCreate();
+    if (mGameUtil) {
+        char address[256];
+        sprintf(address, "%s:%d:%d", host, port, port);
+        NetGameUtilConnect(mGameUtil, 0x102, address);
+        mState = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("network/dsockchannel", func_00256998);
 
