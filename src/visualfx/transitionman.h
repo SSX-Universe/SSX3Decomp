@@ -23,9 +23,22 @@ public:
     static bool mbBufferUsed[4];
 };
 
+// A grabbed copy of the screen (PSP layout). Size 0x8.
+struct tScreenGrabHandle {
+    tScreenGrabHandle()
+    {
+        mMemory = 0;
+        mTextureId = -1;
+    }
+
+    /* 0x0 */ char* mMemory;
+    /* 0x4 */ int mTextureId;
+};
+
 // A view's screen transition manager. Only what decompiled code uses is declared.
 class cTransitionMan : public cObjNode, public cScriptObjTransition {
 public:
+    cTransitionMan(const int id, int viewIndex);
     virtual ~cTransitionMan();
     virtual void OnEndObjectUse(int playerId);
     void EndTransition();
@@ -49,6 +62,12 @@ public:
     /* 0x5C */ float mfOutTime;
     /* 0x60 */ bool mUsingScreenGrab;
     /* 0x64 */ bool mRequestingScreenGrab;
+    /* 0x68 */ tScreenGrabHandle mScreenGrabHandle;
+    /* 0x70 */ float* mExternalTimePercentage;
+    /* 0x74 */ int mViewIndex;
+    /* 0x78 */ eTransitionInitiator mCurrentInitiator;
+    /* 0x7C */ bool mRequestingDelete;
+    /* 0x80 */ int mRequestDeleteFrame;
 };
 
 #endif /* VISUALFX_TRANSITIONMAN_H */
