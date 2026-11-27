@@ -4,6 +4,22 @@
 #include "be/be.h"
 
 INCLUDE_ASM("replay/replaysaveload", writeBuffered__7cReplay);
+#ifdef SKIP_ASM
+// Copies as much of the queued data into the 16KB write buffer as still fits.
+void cReplay::writeBuffered()
+{
+    if (WriteSrc && WriteSrcSize > 0) {
+        int size = WriteSrcSize <? (0x4000 - WriteSize);
+        if (size > 0) {
+            MEM_copy(WriteData, WriteSrc, size);
+            WriteData += size;
+            WriteSrc += size;
+            WriteSrcSize -= size;
+            WriteSize += size;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", writeSetup__7cReplayPci);
 #ifdef SKIP_ASM
