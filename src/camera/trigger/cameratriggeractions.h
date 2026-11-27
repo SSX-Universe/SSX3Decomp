@@ -24,6 +24,12 @@ public:
     /* 0x28 */ eCTBoundObjType Type;
 };
 
+class cCTBoundObjEllipse : public cCTBoundObj {
+public:
+    cCTBoundObjEllipse();
+    virtual void unknownSlot6();
+};
+
 class cCTBoundObjBox : public cCTBoundObj {
 public:
     cCTBoundObjBox();
