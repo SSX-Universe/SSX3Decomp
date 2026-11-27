@@ -137,9 +137,9 @@ int cMultiSplineModifier::incFocusCount(tInstanceRecord* instance)
 
 INCLUDE_ASM("object/splinemodifier", decFocusCount__20cMultiSplineModifierP15tInstanceRecord);
 #ifdef SKIP_ASM
-void cMultiSplineModifier::decFocusCount(tInstanceRecord* instance)
+int cMultiSplineModifier::decFocusCount(tInstanceRecord* instance)
 {
-    FocusCount--;
+    return --FocusCount;
 }
 #endif
 
