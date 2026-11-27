@@ -81,6 +81,11 @@ Magic numbers that have a known meaning become named enumerators or are explaine
 - When you must name something yourself (a local variable, a parameter, a member the PSP build doesn't have),
   pick a plain descriptive name in the style above. For a member whose purpose is unknown, use its offset:
   `int Unknown94;` or `char Unknown04[0xA8];`, with a comment saying what is known.
+- PSP platform classes carry `PSP` in their name (`cPSPGraphicsMan`, `cPSPLensFxMan`, `PspAvPlayer` ...); the PS2
+  build's counterpart most likely has `PS2` in the same place (`cPS2GraphicsMan`, which the PS2's own type
+  names confirm). Name the PS2 function after the PSP one with `PSP` turned into `PS2`, never with `PSP` kept,
+  and say in a comment (or the commit) that the class name comes from this rule. A PS2 class name with direct
+  evidence (type-info strings, asserts) always wins.
 - A PS2-only function (one the PSP build doesn't have) keeps its `func_` name until something names it. In
   particular, a wrapper doesn't take the PSP name of the function it calls.
 - Record unnamed functions and globals in [unnamed_symbols.md](unnamed_symbols.md).

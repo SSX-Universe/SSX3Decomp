@@ -58,8 +58,13 @@ def split_top(s, sep=","):
     return [x.strip() for x in out]
 
 
+def ps2_class(name):
+    """PSP platform classes (cPSPGraphicsMan, cPSPLensFxMan, ...) are cPS2... in the PS2 build (style_guide.md)."""
+    return name.replace("PSP", "PS2")
+
+
 def mangle_name(qual):
-    parts = qual.split("::")
+    parts = [ps2_class(p) for p in qual.split("::")]
     for p in parts:
         if not re.match(r"[A-Za-z_]\w*$", p):
             raise Unsupported(qual)
