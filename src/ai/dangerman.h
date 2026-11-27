@@ -46,6 +46,7 @@ public:
     void Reset();
     int GetRiderDangerLevel(int riderIndex) const;
     void AddDangerVolume(tResourceID& rID, int level);
+    void RemoveDangerVolume(tResourceID& rID);
     void RemoveAvalancheElem()
     {
         if (mNumActiveAvalanche) {

@@ -61,6 +61,33 @@ void cDangerMan::AddDangerVolume(tResourceID& rID, int level)
 #endif
 
 INCLUDE_ASM("ai/dangerman", RemoveDangerVolume__10cDangerManR11tResourceID);
+#ifdef SKIP_ASM
+// Drops one use of the zone; the last one returns its track. With no zones left, the riders' levels are cleared.
+void cDangerMan::RemoveDangerVolume(tResourceID& rID)
+{
+    tDangerZoneTrack* prev = 0;
+    for (tDangerZoneTrack* track = mpActiveList; track; prev = track, track = track->pNext) {
+        if (track->rID.m_ID == rID.m_ID) {
+            if (--track->refCount == 0) {
+                if (prev) {
+                    prev->pNext = track->pNext;
+                } else {
+                    mpActiveList = track->pNext;
+                }
+                track->pNext = mpInactiveList;
+                mpInactiveList = track;
+                if (mpActiveList == 0) {
+                    for (int i = 0; i < 6; i++) {
+                        mRiderDangerTrack[i].baseLevel = 0;
+                        mRiderDangerTrack[i].appliedLevel = 0;
+                    }
+                }
+            }
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/dangerman", GetRiderDangerLevel__C10cDangerMani);
 #ifdef SKIP_ASM
