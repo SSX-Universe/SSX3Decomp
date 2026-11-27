@@ -32,6 +32,32 @@ INCLUDE_ASM("main/sectionman", load__11cSectionMan13eBELocationID15eSectionManMo
 INCLUDE_ASM("main/sectionman", activate__11cSectionMan13eBELocationID15eSectionManMode);
 
 INCLUDE_ASM("main/sectionman", isLoaded__11cSectionMan13eBELocationID);
+#ifdef SKIP_ASM
+// Whether every section of a location is loaded, including its sky and transport sections.
+bool cSectionMan::isLoaded(eBELocationID location)
+{
+    bool loaded = true;
+    for (int i = 0; i < mLocationMap[location].iNumSection; i++) {
+        if (!isSectionLoaded(static_cast<eBESectionID>(mLocationMap[location].iBESectionID[i]))) {
+            loaded = false;
+            break;
+        }
+    }
+    int skySection = mLocationMap[location].iBESkySectionID;
+    if (skySection >= 0 && mSectionMap[skySection].iWorldSectionID >= 0) {
+        if (!isSectionLoaded(static_cast<eBESectionID>(skySection))) {
+            loaded = false;
+        }
+    }
+    int transportSection = mLocationMap[location].iBETransportSectionID;
+    if (transportSection >= 0 && mSectionMap[transportSection].iWorldSectionID >= 0) {
+        if (!isSectionLoaded(static_cast<eBESectionID>(transportSection))) {
+            loaded = false;
+        }
+    }
+    return loaded;
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", func_0022D390);
 

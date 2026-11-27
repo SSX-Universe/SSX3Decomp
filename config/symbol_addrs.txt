@@ -5700,6 +5700,7 @@ _14cKeyboardPopup$m_KeyValues = 0x00441390; // size:0x54
 _14cKeyboardPopup$m_AltValues = 0x004413E8; // size:0x54
 _11cSectionMan$mStreamBandWidthRates = 0x00442150;
 _11cSectionMan$mSectionMap = 0x00442168;
+_11cSectionMan$mLocationMap = 0x00442488; // size:0x398
 _11cSectionMan$mLocationModeMap = 0x00442820;
 _11cPauseState$FlagsTable = 0x004428F0;
 kEventTypeToUID = 0x004453D0;
