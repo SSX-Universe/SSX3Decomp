@@ -30,11 +30,35 @@ INCLUDE_ASM("object/texflipmodifier", func_0035F1A8);
 
 INCLUDE_ASM("object/texflipmodifier", setupTexFlip__16cTexFlipModifier);
 
-INCLUDE_ASM("object/texflipmodifier", func_0035F378);
+INCLUDE_ASM("object/texflipmodifier", setTexIndex__16cTexFlipModifieri);
 
 INCLUDE_ASM("object/texflipmodifier", func_0035F3A8);
 
 INCLUDE_ASM("object/texflipmodifier", update__16cTexFlipModifier);
 
 INCLUDE_ASM("object/texflipmodifier", signal__16cTexFlipModifierif);
+#ifdef SKIP_ASM
+// The signal numbers have no names: 300 sets the speed, 301 picks a texture and 302 steps to the next one.
+void cTexFlipModifier::signal(int signal, float value)
+{
+    switch (signal) {
+    case 300:
+        Speed = value;
+        break;
+    case 301:
+        if (value >= 0.0f && value < 9.0f) {
+            TexIndex = static_cast<int>(EA::Math::fCeil(value));
+            setTexIndex(TexIndex);
+        }
+        break;
+    case 302:
+        TexIndex++;
+        if (TexIndex >= getNumTextures()) {
+            TexIndex = 1;
+        }
+        setTexIndex(TexIndex);
+        break;
+    }
+}
+#endif
 
