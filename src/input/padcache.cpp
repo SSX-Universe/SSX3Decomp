@@ -36,6 +36,17 @@ bool cPadCache::nextInput()
 #endif
 
 INCLUDE_ASM("input/padcache", cacheInput__9cPadCache);
+#ifdef SKIP_ASM
+// Samples every pad into the next frame of the ring.
+void cPadCache::cacheInput()
+{
+    for (int i = 0; i < numPads(); i++) {
+        InputCache[CacheWritePos][i].NumButtons =
+            PadDevices[i]->sampleButtons(InputCache[CacheWritePos][i].Buttons, 24);
+    }
+    CacheWritePos = (CacheWritePos + 1) % 30u;
+}
+#endif
 
 INCLUDE_ASM("input/padcache", flush__C9cPadCache);
 #ifdef SKIP_ASM
