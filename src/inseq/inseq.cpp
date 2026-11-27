@@ -302,9 +302,9 @@ void cScriptPlayerEntity::DeInit()
         mCurrVariation = 0;
         mpSystemHeader = 0;
         mpHeader = 0;
-        mInUpdate = false;
         mSetupScriptHasKeysLeft = false;
         mSetupScriptInitialEventBits = 0;
+        mWaitingPlayExec = false;
     }
 }
 #endif
@@ -327,6 +327,24 @@ void cScriptPlayerEntity::SetEntityVariation(int variation)
 INCLUDE_ASM("inseq/inseq", SetupPlay__19cScriptPlayerEntity);
 
 INCLUDE_ASM("inseq/inseq", ExecutePlay__19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+// Hands the comm object what SetupPlay prepared: the first key events and an update at frame 0. Returns
+// whether the script has keys left.
+bool cScriptPlayerEntity::ExecutePlay()
+{
+    bool hasKeysLeft = mSetupScriptHasKeysLeft;
+    if (mpEntityComm != 0) {
+        if (mSetupScriptInitialEventBits != 0) {
+            mpEntityComm->OnInSeqKeyEvent(this, mpSystemHeader->type, 0.0f, mSetupScriptInitialEventBits);
+        }
+        mpEntityComm->OnInSeqUpdate(this, mpSystemHeader->type, 0.0f, 0.0f, mSetupScriptInitialEventBits);
+    }
+    mSetupScriptHasKeysLeft = false;
+    mSetupScriptInitialEventBits = 0;
+    mWaitingPlayExec = false;
+    return hasKeysLeft;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Stop__19cScriptPlayerEntity);
 

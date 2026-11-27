@@ -13,6 +13,9 @@ class cInSeqCommEntity {
 public:
     virtual void OnInSeqLock(cScriptPlayerEntity* entity, int arg);
     virtual void OnInSeqRelease(cScriptPlayerEntity* entity, int arg);
+    // PS2 order, from cScriptPlayerEntity::ExecutePlay: the key event comes before the update.
+    virtual void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key);
+    virtual void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float time, float deltaTime, int frame);
 };
 
 // The start of one entity's block of script data (names from the PSP build). Size 0xC.
@@ -57,6 +60,7 @@ public:
     unsigned int GetProjectID();
     cScriptPlayerChannel* GetChannel(int index);
     void Stop();
+    bool ExecutePlay();
     void DeInit();
     void SetEntityVariation(int variation);
 
@@ -72,9 +76,9 @@ public:
     /* 0x24 */ cScriptPlayerChannel** mpChannelPlayers;
     /* 0x28 */ bool mIsPlaying;
     /* 0x2C */ cInSeqCommEntity* mpEntityComm;
-    /* 0x30 */ bool mInUpdate; // PSP 0x2C
-    /* 0x34 */ bool mSetupScriptHasKeysLeft;
-    /* 0x38 */ int mSetupScriptInitialEventBits;
+    /* 0x30 */ bool mSetupScriptHasKeysLeft; // PSP 0x2D
+    /* 0x34 */ int mSetupScriptInitialEventBits;
+    /* 0x38 */ bool mWaitingPlayExec;
 
     cScriptPlayerMain* GetOwner() { return mpOwner; }
     const char* GetHeader() { return mpHeader; }
@@ -91,9 +95,7 @@ public:
     void OnInSeqLock(cScriptPlayerEntity* pEntity, int type);
     void OnInSeqRelease(cScriptPlayerEntity* pEntity, int type);
     void ResumeEntityScript();
-    // The next vtable slots, in the PSP order; the bodies are out of line.
-    virtual void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float time, float deltaTime, int frame);
-    virtual void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key);
+    // The next vtable slot; the body is out of line.
     virtual bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     cScriptPlayerEntity* GetPlayer() { return mpEntity; }
     int GetDatabaseID() { return mDBID; }
