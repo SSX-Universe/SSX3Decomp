@@ -3,6 +3,18 @@
 #include "object/keyframeanim.h"
 #include "bx/replayframe.h"
 
+INCLUDE_ASM("object/animnode", func_0034D9B0);
+
+INCLUDE_ASM("object/animnode", func_0034DAC8);
+
+INCLUDE_ASM("object/animnode", _$_9cAnimNode);
+
+INCLUDE_ASM("object/animnode", func_0034DC90);
+
+INCLUDE_ASM("object/animnode", func_0034DD18);
+
+INCLUDE_ASM("object/animnode", func_0034E320);
+
 INCLUDE_ASM("object/animnode", cacheFrame__9cAnimNode);
 #ifdef SKIP_ASM
 // Evaluates every mesh's animation at the cached time.

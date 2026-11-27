@@ -11,3 +11,13 @@ void cAirMotion::gainFocus(eMotionState prev)
     AirPredictor->startLaunchIntoAir(Orientation.P, Velocity, 3333.3335f);
 }
 #endif
+
+INCLUDE_ASM("ai/motion/airmotion", loseFocus__10cAirMotion12eMotionState);
+#ifdef SKIP_ASM
+void cAirMotion::loseFocus(eMotionState next)
+{
+}
+#endif
+
+INCLUDE_ASM("ai/motion/airmotion", step__10cAirMotion);
+

@@ -1,1 +1,18 @@
-//Known file in project
+#include "common.h"
+#include "ai/control/prewindcontrol.h"
+
+INCLUDE_ASM("ai/control/prewindcontrol", gainFocus__15cPrewindControl13eControlState);
+
+INCLUDE_ASM("ai/control/prewindcontrol", loseFocus__15cPrewindControl13eControlState);
+#ifdef SKIP_ASM
+void cPrewindControl::loseFocus(eControlState next)
+{
+}
+#endif
+
+INCLUDE_ASM("ai/control/prewindcontrol", func_0012E9B8);
+
+INCLUDE_ASM("ai/control/prewindcontrol", func_0012EE30);
+
+INCLUDE_ASM("ai/control/prewindcontrol", func_0012F118__15cPrewindControlRb);
+

@@ -87,3 +87,9 @@ INCLUDE_ASM("visualfx/splashfx", update__14cSplashManager);
 
 INCLUDE_ASM("visualfx/splashfx", render__14cSplashManager);
 
+INCLUDE_ASM("visualfx/splashfx", func_002F4118);
+
+INCLUDE_ASM("visualfx/splashfx", CameraSnapped__14cSplashManagerP7cCamera);
+
+INCLUDE_ASM("visualfx/splashfx", func_002F4260);
+

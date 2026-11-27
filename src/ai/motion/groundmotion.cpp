@@ -31,3 +31,21 @@ void cGroundMotion::gainFocus(eMotionState prev)
 }
 #endif
 
+INCLUDE_ASM("ai/motion/groundmotion", func_0013C878);
+
+INCLUDE_ASM("ai/motion/groundmotion", func_0013C948);
+
+INCLUDE_ASM("ai/motion/groundmotion", func_0013CCF0);
+
+INCLUDE_ASM("ai/motion/groundmotion", func_0013D028);
+
+INCLUDE_ASM("ai/motion/groundmotion", func_0013D1B8);
+
+INCLUDE_ASM("ai/motion/groundmotion", step__13cGroundMotion);
+
+INCLUDE_ASM("ai/motion/groundmotion", func_0013F178);
+
+INCLUDE_ASM("ai/motion/groundmotion", loseFocus__13cGroundMotion12eMotionState);
+
+INCLUDE_ASM("ai/motion/groundmotion", func_0013F488);
+

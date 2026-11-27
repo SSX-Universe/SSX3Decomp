@@ -7,6 +7,8 @@
 #include "wscript/wscriptman.h"
 #include "world/world.h"
 
+INCLUDE_ASM("util/objectinterface", runCollideScript__16cObjectInterfacePC12tCollideInfoPC14tIntersectInfoP6cBeing);
+
 INCLUDE_ASM("util/objectinterface", runExpireScript__16cObjectInterfaceP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Runs the instance's on-expire script; returns false if it has none.

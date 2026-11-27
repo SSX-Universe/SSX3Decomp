@@ -1,6 +1,18 @@
 #include "common.h"
 #include "animation/gameanimmap.h"
 
+INCLUDE_ASM("animation/gameanimmap", func_00314DD8);
+
+INCLUDE_ASM("animation/gameanimmap", func_00314E88);
+
+INCLUDE_ASM("animation/gameanimmap", func_00314EF0);
+
+INCLUDE_ASM("animation/gameanimmap", func_00314F30__12cGameAnimMapiP14cAdfDataSource);
+
+INCLUDE_ASM("animation/gameanimmap", func_00314FE8);
+
+INCLUDE_ASM("animation/gameanimmap", func_00315070);
+
 INCLUDE_ASM("animation/gameanimmap", func_003150B0__12cGameAnimMap);
 #ifdef SKIP_ASM
 // No PSP counterpart; DevvyDont calls it cGameAnimMap::testResolve (see docs/unnamed_symbols.md).

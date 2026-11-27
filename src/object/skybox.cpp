@@ -12,3 +12,9 @@ cSkyBox::cSkyBox()
 
 INCLUDE_ASM("object/skybox", func_00353AE8);
 
+INCLUDE_ASM("object/skybox", func_00353B10);
+
+INCLUDE_ASM("object/skybox", setSection__7cSkyBoxi);
+
+INCLUDE_ASM("object/skybox", reset__7cSkyBox);
+

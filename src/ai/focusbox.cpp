@@ -2,6 +2,8 @@
 #include "ai/focusbox.h"
 #include "replay/frameptr.h"
 
+INCLUDE_ASM("ai/focusbox", addfocusinstance__9cFocusManP15tInstanceRecord);
+
 INCLUDE_ASM("ai/focusbox", purgesection__9cFocusManUi);
 #ifdef SKIP_ASM
 // Drops the focus instances that belong to a section being unloaded, compacting the list in place.

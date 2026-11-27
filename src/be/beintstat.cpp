@@ -259,3 +259,19 @@ INCLUDE_ASM("be/beintstat", getEdgingAttrib__C16cBEStatInterfaceii);
 
 INCLUDE_ASM("be/beintstat", getCollisionAttrib__C16cBEStatInterfaceii);
 
+INCLUDE_ASM("be/beintstat", func_00149038);
+
+INCLUDE_ASM("be/beintstat", func_00149120);
+
+INCLUDE_ASM("be/beintstat", func_00149208);
+
+INCLUDE_ASM("be/beintstat", func_001492F0);
+
+INCLUDE_ASM("be/beintstat", func_001493D8);
+
+INCLUDE_ASM("be/beintstat", func_001494C0);
+
+INCLUDE_ASM("be/beintstat", func_001495A8);
+
+INCLUDE_ASM("be/beintstat", getTrickAttrib__C16cBEStatInterfaceii);
+

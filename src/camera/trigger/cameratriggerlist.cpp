@@ -3,6 +3,8 @@
 #include "bx/memman.h"
 #include "camera/trigger/cameratriggerlist.h"
 
+INCLUDE_ASM("camera/trigger/cameratriggerlist", _$_18cCameraTriggerList);
+
 INCLUDE_ASM("camera/trigger/cameratriggerlist", init__18cCameraTriggerList);
 #ifdef SKIP_ASM
 void cCameraTriggerList::init()

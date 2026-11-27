@@ -121,3 +121,9 @@ void cFELocale::loadCommon()
 
 INCLUDE_RODATA("fe/felocale", D_004603F0);
 
+INCLUDE_ASM("fe/felocale", func_00195BE0__9cFELocale);
+
+INCLUDE_ASM("fe/felocale", unloadFE__9cFELocale);
+
+INCLUDE_ASM("fe/felocale", func_00195DE0__9cFELocale);
+

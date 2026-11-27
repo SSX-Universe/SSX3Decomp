@@ -137,3 +137,17 @@ INCLUDE_ASM("object/effectmodifier", func_00345E88);
 
 INCLUDE_ASM("object/effectmodifier", func_00345EF8);
 
+INCLUDE_ASM("object/effectmodifier", func_00345F90);
+
+INCLUDE_ASM("object/effectmodifier", func_00346060);
+
+INCLUDE_ASM("object/effectmodifier", func_00346070);
+
+INCLUDE_ASM("object/effectmodifier", func_003460A0);
+
+INCLUDE_ASM("object/effectmodifier", __13cHaloModifierRC12tAddHaloDataP15tInstanceRecord);
+
+INCLUDE_ASM("object/effectmodifier", func_003461C0);
+
+INCLUDE_ASM("object/effectmodifier", func_00346228);
+

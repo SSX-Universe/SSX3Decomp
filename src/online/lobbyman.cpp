@@ -1,6 +1,39 @@
 #include "common.h"
 #include "online/lobbyman.h"
 
+INCLUDE_ASM("online/lobbyman", func_00259098);
+
+INCLUDE_ASM("online/lobbyman", func_00259198);
+
+INCLUDE_ASM("online/lobbyman", func_002591A8);
+
+INCLUDE_ASM("online/lobbyman", func_002591B8);
+
+INCLUDE_ASM("online/lobbyman", func_002591D0);
+
+INCLUDE_ASM("online/lobbyman", func_002591E8);
+
+INCLUDE_ASM("online/lobbyman", func_00259210);
+
+INCLUDE_ASM("online/lobbyman", func_00259230);
+
+INCLUDE_ASM("online/lobbyman", func_00259288);
+
+INCLUDE_ASM("online/lobbyman", func_00259310);
+
+INCLUDE_ASM("online/lobbyman", func_00259390__Fv);
+#ifdef SKIP_ASM
+void func_00259390() {}
+#endif
+
+INCLUDE_ASM("online/lobbyman", func_00259398);
+
+INCLUDE_ASM("online/lobbyman", func_002593B8);
+
+INCLUDE_ASM("online/lobbyman", func_002593D8);
+
+INCLUDE_ASM("online/lobbyman", func_002593F0);
+
 INCLUDE_ASM("online/lobbyman", func_00259400);
 
 INCLUDE_ASM("online/lobbyman", func_00259468);

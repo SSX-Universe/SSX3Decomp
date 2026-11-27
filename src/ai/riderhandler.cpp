@@ -224,3 +224,15 @@ const char* cRiderHandler::_getControlStateName() const
 }
 #endif
 
+INCLUDE_ASM("ai/riderhandler", func_00111890);
+
+INCLUDE_ASM("ai/riderhandler", func_00111948);
+
+INCLUDE_ASM("ai/riderhandler", func_001119F8);
+
+INCLUDE_ASM("ai/riderhandler", func_00111AA0);
+
+INCLUDE_ASM("ai/riderhandler", writeToReplayFrame__13cRiderHandlerP15cReplayFramePtr);
+
+INCLUDE_ASM("ai/riderhandler", readFromReplayFrame__13cRiderHandlerP15cReplayFramePtr);
+

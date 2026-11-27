@@ -42,3 +42,15 @@ void cRailslideMotion::gainFocus(eMotionState prev)
 }
 #endif
 
+INCLUDE_ASM("ai/motion/railslidemotion", func_0013ADC0);
+
+INCLUDE_ASM("ai/motion/railslidemotion", step__16cRailslideMotion);
+
+INCLUDE_ASM("ai/motion/railslidemotion", func_0013BD80);
+
+INCLUDE_ASM("ai/motion/railslidemotion", func_0013BFA8);
+
+INCLUDE_ASM("ai/motion/railslidemotion", func_0013C140);
+
+INCLUDE_ASM("ai/motion/railslidemotion", loseFocus__16cRailslideMotion12eMotionState);
+

@@ -41,3 +41,5 @@ void* cDataManager::AttachData(const char* name, void* data, int size)
 }
 #endif
 
+INCLUDE_ASM("scripter/datamanager", DetachData__12cDataManagerPv);
+

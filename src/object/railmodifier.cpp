@@ -5,6 +5,18 @@
 #include "intersect/bxnash.h"
 #include "replay/frameptr.h"
 
+INCLUDE_ASM("object/railmodifier", add__9cRailLinkP9cRailLink);
+
+INCLUDE_ASM("object/railmodifier", func_0035B690);
+
+INCLUDE_ASM("object/railmodifier", func_0035B6D0);
+
+INCLUDE_ASM("object/railmodifier", __13cRailModifierRC12tAddRailDataP15tInstanceRecord);
+
+INCLUDE_ASM("object/railmodifier", func_0035BA88);
+
+INCLUDE_ASM("object/railmodifier", func_0035BD70);
+
 INCLUDE_ASM("object/railmodifier", updateBoundBox__13cRailModifier);
 #ifdef SKIP_ASM
 // Takes the instance node's bounds, grown by 100 on every side.

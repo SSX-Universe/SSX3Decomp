@@ -2,6 +2,8 @@
 #include "world/wscriptcache.h"
 #include "bx/memman.h"
 
+INCLUDE_ASM("world/wscriptcache", __13cWScriptCacheP6cWorld);
+
 INCLUDE_ASM("world/wscriptcache", init__13cWScriptCachei);
 #ifdef SKIP_ASM
 void cWScriptCache::init(int numSections)

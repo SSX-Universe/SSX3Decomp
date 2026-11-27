@@ -44,3 +44,5 @@ cMeshAnimFrame::~cMeshAnimFrame()
 }
 #endif
 
+INCLUDE_ASM("object/keyframeanim", init__14cMeshAnimFrame);
+

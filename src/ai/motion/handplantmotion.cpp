@@ -10,3 +10,13 @@ void cHandplantMotion::gainFocus(eMotionState prev)
 }
 #endif
 
+INCLUDE_ASM("ai/motion/handplantmotion", func_00138BA0);
+
+INCLUDE_ASM("ai/motion/handplantmotion", loseFocus__16cHandplantMotion12eMotionState);
+
+INCLUDE_ASM("ai/motion/handplantmotion", step__16cHandplantMotion);
+
+INCLUDE_ASM("ai/motion/handplantmotion", func_00139528);
+
+INCLUDE_ASM("ai/motion/handplantmotion", func_00139548);
+

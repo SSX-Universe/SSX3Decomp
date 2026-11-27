@@ -50,3 +50,7 @@ void cScriptObjTransition::SetTransition(int playerID, eScriptTransition transit
 
 INCLUDE_RODATA("scripter/scriptobjtransition", D_00482060);
 
+INCLUDE_ASM("scripter/scriptobjtransition", SetTransition__20cScriptObjTransitioni17eScriptTransitioniffff);
+
+INCLUDE_ASM("scripter/scriptobjtransition", IsInUseByPlayer__20cScriptObjTransitioni);
+

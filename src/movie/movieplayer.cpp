@@ -4,6 +4,16 @@
 #include "render/graphicsman.h"
 #include "synctask.h"
 
+INCLUDE_ASM("movie/movieplayer", SetDefaults__17tMoviePlayOptions);
+
+INCLUDE_ASM("movie/movieplayer", __12cMoviePlayer);
+
+INCLUDE_ASM("movie/movieplayer", _$_12cMoviePlayer);
+
+INCLUDE_ASM("movie/movieplayer", func_00253460);
+
+INCLUDE_ASM("movie/movieplayer", init__12cMoviePlayerR17tMoviePlayOptions);
+
 INCLUDE_ASM("movie/movieplayer", purge__12cMoviePlayer);
 #ifdef SKIP_ASM
 // Closes the movie: hands back the frame, then frees the video driver and the AV player.

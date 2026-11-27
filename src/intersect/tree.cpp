@@ -1,6 +1,10 @@
 #include "common.h"
 #include "intersect/tree.h"
 
+INCLUDE_ASM("intersect/tree", __10SphereTree);
+
+INCLUDE_ASM("intersect/tree", func_0032C540);
+
 INCLUDE_ASM("intersect/tree", GetRadius__C10SphereTree);
 #ifdef SKIP_ASM
 // The root sphere's radius, scaled.

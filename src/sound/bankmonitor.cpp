@@ -238,3 +238,19 @@ void cBankMonitor::BANKMONITOR_Pause()
 }
 #endif
 
+INCLUDE_ASM("sound/bankmonitor", func_002AD300);
+
+INCLUDE_ASM("sound/bankmonitor", func_002AD358);
+
+INCLUDE_ASM("sound/bankmonitor", func_002AD398);
+
+INCLUDE_ASM("sound/bankmonitor", func_002AD3C0);
+
+INCLUDE_ASM("sound/bankmonitor", func_002AD410);
+
+INCLUDE_ASM("sound/bankmonitor", func_002AD4D8);
+
+INCLUDE_ASM("sound/bankmonitor", func_002AD550);
+
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_StopHandle__12cBankMonitorif12eMonitorType);
+
