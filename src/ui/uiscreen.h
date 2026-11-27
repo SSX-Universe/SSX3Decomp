@@ -82,6 +82,9 @@ struct tAttrScreen {
 class cUIScreen : public cListNode {
 public:
     void setData(tUIScreenHeader* pHeader);
+    void createAllObjects();
+    cUIThing* createObjectByStruct(tUIBaseObject* data);
+    void rootGroupPushBack(cUIThing* thing) { mRootGroup.mList.addToEnd(thing); }
     unsigned short getFrameByLabel(unsigned int hashname);
     tUIFrameHeader* getFrameByIndex(unsigned short frameNumber);
     cUIEngine* getEngine() { return mpState->getEngine(); }

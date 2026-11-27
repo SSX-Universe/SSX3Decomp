@@ -4,6 +4,7 @@
 #include "ui/uithing.h"
 #include "ui/uiscreen.h"
 #include "refpack.h"
+#include "realmem.h"
 
 INCLUDE_ASM("ui/uiscreen", func_0039C240);
 
@@ -261,6 +262,34 @@ void cUIScreen::parseScreenEnd(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThr
 #endif
 
 INCLUDE_ASM("ui/uiscreen", createAllObjects__9cUIScreen);
+#ifdef SKIP_ASM
+// Makes the screen's objects from its object block (records of varying size), then tells the state about each.
+void cUIScreen::createAllObjects()
+{
+    tUIBaseObject* data = reinterpret_cast<tUIBaseObject*>(mpObjectBlock + 1);
+    if (mpObjectBlock->mNumObjects) {
+        mppObjectList = new ("UIScreenObjs", 0x20000000, 0) cUIThing*[mpObjectBlock->mNumObjects];
+        MEM_fill(mppObjectList, 0, mpObjectBlock->mNumObjects * sizeof(cUIThing*));
+    }
+
+    cUIThing** list = mppObjectList;
+    for (unsigned int i = 0; i < mpObjectBlock->mNumObjects; i++) {
+        cUIThing* thing = createObjectByStruct(data);
+        if (thing) {
+            *list++ = thing;
+            thing->setHashName(data->mHashID);
+            rootGroupPushBack(thing);
+        }
+        data = reinterpret_cast<tUIBaseObject*>(reinterpret_cast<char*>(data) + data->mByteSize);
+    }
+
+    for (unsigned int j = 0; j < mpObjectBlock->mNumObjects; j++) {
+        if (mppObjectList[j]) {
+            getParentState()->onWidgetCreate(mppObjectList[j]);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", func_0039D008);
 
