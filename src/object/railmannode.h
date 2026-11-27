@@ -20,6 +20,7 @@ public:
     cRailManNode(const int id, cBxReplayFrame* data);
     void enableRail(int index);
     void disableRail(int index);
+    static void addRail(tResourceID railRID, int enable);
     static void unloadSection(unsigned int sectionId);
 
     /* 0x18 */ tRailInfo RailInfo[128];

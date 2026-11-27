@@ -1,6 +1,7 @@
 #include "common.h"
 #include "object/railmannode.h"
 #include "replay/frameptr.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("object/railmannode", __12cRailManNodei);
 #ifdef SKIP_ASM
@@ -53,4 +54,43 @@ INCLUDE_ASM("object/railmannode", disableRail__12cRailManNodei);
 INCLUDE_ASM("object/railmannode", enableRail__12cRailManNodei);
 
 INCLUDE_ASM("object/railmannode", addRail__12cRailManNodeG11tResourceIDi);
+#ifdef SKIP_ASM
+// Adds a disabled rail to the list, or enables a listed one. The list keeps one slot per disabled rail.
+void cRailManNode::addRail(tResourceID railRID, int enable)
+{
+    if (ActiveNode == 0) {
+        new ("RailMan", 0x20000000, 0) cRailManNode(1);
+    }
+    int slot = -1;
+    for (int i = 0; i < 128; i++) {
+        if (slot == -1) {
+            // An empty slot (the value tRailInfo's constructor sets).
+            if (ActiveNode->RailInfo[i].RailRID == tRailInfo().RailRID) {
+                slot = i;
+            }
+        }
+        if (ActiveNode->RailInfo[i].RailRID == railRID) {
+            slot = i;
+            break;
+        }
+    }
+    if (slot != -1) {
+        if (ActiveNode->RailInfo[slot].RailRID == railRID) {
+            if (!enable) {
+                return;
+            }
+        } else {
+            if (enable) {
+                return;
+            }
+        }
+        ActiveNode->RailInfo[slot].RailRID = railRID;
+        if (enable) {
+            ActiveNode->enableRail(slot);
+        } else {
+            ActiveNode->disableRail(slot);
+        }
+    }
+}
+#endif
 
