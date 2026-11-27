@@ -17,6 +17,13 @@ cDataManager::cDataManager(int memFlags, int maxDataInstances)
 #endif
 
 INCLUDE_ASM("scripter/datamanager", _$_12cDataManager);
+#ifdef SKIP_ASM
+// The PSP build also logs any data still attached.
+cDataManager::~cDataManager()
+{
+    delete[] mpDataInstanceHeap;
+}
+#endif
 
 INCLUDE_ASM("scripter/datamanager", AttachData__12cDataManagerPCcPvi);
 #ifdef SKIP_ASM
