@@ -268,6 +268,7 @@ public:
     void setControlState(eControlState state);
     t4Vector getHipPosition() const;
     bool isLoaded();
+    void initOnce(bool async);
     void loadRider();
     void updateOverlapList();
     void updateSplit5();
