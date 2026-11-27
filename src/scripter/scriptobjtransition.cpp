@@ -53,4 +53,10 @@ INCLUDE_RODATA("scripter/scriptobjtransition", D_00482060);
 INCLUDE_ASM("scripter/scriptobjtransition", SetTransition__20cScriptObjTransitioni17eScriptTransitioniffff);
 
 INCLUDE_ASM("scripter/scriptobjtransition", IsInUseByPlayer__20cScriptObjTransitioni);
+#ifdef SKIP_ASM
+bool cScriptObjTransition::IsInUseByPlayer(int playerID)
+{
+    return mPlayerID == playerID;
+}
+#endif
 
