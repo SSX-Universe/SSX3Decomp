@@ -36,6 +36,8 @@ public:
     bool isActive() const { return Frame != 0; }
     void end();
     void cancel();
+    // Ranks the highlight's frame from the stats gained since it began; false when nothing changed.
+    bool setRanking(const tRiderStats* stats, bool landed);
 
     /* 0x00 */ int PlayerId;
     /* 0x04 */ tRiderStats Stats;

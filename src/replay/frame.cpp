@@ -312,4 +312,31 @@ void cReplayHighlight::cancel()
 #endif
 
 INCLUDE_ASM("replay/frame", setRanking__16cReplayHighlightPC11tRiderStatsb);
+#ifdef SKIP_ASM
+// A landing ranks by the points gained (1000 or more), else by a long air time; otherwise the points
+// lost to wipeouts rank it negatively.
+bool cReplayHighlight::setRanking(const tRiderStats* stats, bool landed)
+{
+    if (landed) {
+        int gained = stats->TotalPoints - Stats.TotalPoints;
+        if (gained == 0) {
+            return false;
+        }
+        if (gained >= 1000) {
+            Frame->setRanking(PlayerId, gained);
+            return true;
+        }
+        if (stats->AirTime >= 5.0f) {
+            Frame->setRanking(PlayerId, static_cast<int>(stats->AirTime * 1000.0f));
+            return true;
+        }
+    }
+    int lost = stats->TotalPointsLostToWipeouts - Stats.TotalPointsLostToWipeouts;
+    if (lost == 0) {
+        return false;
+    }
+    Frame->setRanking(PlayerId, -lost);
+    return true;
+}
+#endif
 
