@@ -1,5 +1,6 @@
 #include "common.h"
 #include "dirtysock/tags.h"
+#include <string.h>
 
 //100%
 //https://decomp.me/scratch/fZ4tu
@@ -44,6 +45,24 @@ INCLUDE_ASM("dirtysock/tags", TagFieldFormat);
 INCLUDE_ASM("dirtysock/tags", TagFieldFind);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldFind2);
+#ifdef SKIP_ASM
+extern "C" const char* TagFieldFind2(const char* record, const char* prefix, const char* name)
+{
+    char fullName[256];
+
+    const char* result;
+    if (prefix == 0) {
+        result = TagFieldFind(record, name);
+    } else if (name == 0) {
+        result = TagFieldFind(record, prefix);
+    } else {
+        strcpy(fullName, prefix);
+        strcat(fullName, name);
+        result = TagFieldFind(record, fullName);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSkip);
 #ifdef SKIP_ASM

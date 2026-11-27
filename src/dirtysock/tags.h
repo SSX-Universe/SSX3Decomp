@@ -19,6 +19,9 @@ int TagFieldGetAddress(const char* data, int defval);
 // Returns the value text of the named field, or null.
 const char* TagFieldFind(const char* record, const char* name);
 
+// TagFieldFind with the field name given in two parts, either of which may be null.
+const char* TagFieldFind2(const char* record, const char* prefix, const char* name);
+
 // Skips the white space at the start of the "~~" field value; returns null when nothing is left.
 const char* TagFieldSkip(const char* record);
 
