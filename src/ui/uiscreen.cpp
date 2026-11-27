@@ -3,6 +3,7 @@
 #include "bx/memman.h"
 #include "ui/uithing.h"
 #include "ui/uiscreen.h"
+#include "refpack.h"
 
 INCLUDE_ASM("ui/uiscreen", func_0039C240);
 
@@ -26,6 +27,26 @@ void cUIThread::deleteThread()
 INCLUDE_ASM("ui/uiscreen", func_0039C558);
 
 INCLUDE_ASM("ui/uiscreen", setData__9cUIScreenP15tUIScreenHeader);
+#ifdef SKIP_ASM
+// Takes the screen's data, unpacking it into a buffer of its own if it is packed.
+void cUIScreen::setData(tUIScreenHeader* pHeader)
+{
+    char* data;
+    int size = unpacksizez(pHeader);
+    if (size) {
+        mpBuffer = new ("UIScreenData", 0x100, 0) char[size];
+        data = mpBuffer;
+        unpack(pHeader, data);
+        mAttrScreen.mBufferAlloc = true;
+    } else {
+        data = reinterpret_cast<char*>(pHeader);
+        mAttrScreen.mBufferAlloc = false;
+    }
+    mpScreenHeader = reinterpret_cast<tUIScreenHeader*>(data);
+    mpKeyframeBlock = reinterpret_cast<tUIKeyframeBlock*>(data + mpScreenHeader->mFrameBlockOffset);
+    mpObjectBlock = reinterpret_cast<tUIObjectBlock*>(data + mpScreenHeader->mObjectBlockOffset);
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", getFrameByIndex__9cUIScreenUs);
 #ifdef SKIP_ASM

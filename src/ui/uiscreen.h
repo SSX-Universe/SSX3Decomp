@@ -65,8 +65,23 @@ struct tUIKCPKeyframeSpawn : public tUIKCPBase {
     /* 0x4 */ unsigned int mFrameHashName;
 };
 
+// The start of a screen's file data (PSP layout). Size 0x10.
+struct tUIScreenHeader {
+    /* 0x0 */ unsigned int mHashID;
+    /* 0x4 */ unsigned int mObjectBlockOffset;
+    /* 0x8 */ unsigned int mFrameBlockOffset;
+    /* 0xC */ unsigned int mAnimBlockOffset;
+};
+
+// PSP names; a whole word on the PS2.
+struct tAttrScreen {
+    unsigned int mFocused : 1;
+    unsigned int mBufferAlloc : 1; // mpBuffer holds the unpacked screen
+};
+
 class cUIScreen : public cListNode {
 public:
+    void setData(tUIScreenHeader* pHeader);
     unsigned short getFrameByLabel(unsigned int hashname);
     tUIFrameHeader* getFrameByIndex(unsigned short frameNumber);
     cUIEngine* getEngine() { return mpState->getEngine(); }
@@ -88,7 +103,9 @@ public:
     void parseObjectSetPos(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     void parseScreenEnd(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
 
-    /* 0x0C */ char Unknown0C[0xC];
+    /* 0x0C */ char* mpBuffer;
+    /* 0x10 */ tUIScreenHeader* mpScreenHeader;
+    /* 0x14 */ tAttrScreen mAttrScreen;
     /* 0x18 */ cList mThreads;
     /* 0x34 */ tUIKeyframeBlock* mpKeyframeBlock;
     /* 0x38 */ tUIObjectBlock* mpObjectBlock;
