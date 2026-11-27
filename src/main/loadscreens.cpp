@@ -195,6 +195,13 @@ INCLUDE_ASM("main/loadscreens", func_00232930);
 INCLUDE_ASM("main/loadscreens", update__16cPreFELoadScreen);
 
 INCLUDE_ASM("main/loadscreens", __12cStartScreen16eStartScreenType);
+#ifdef SKIP_ASM
+cStartScreen::cStartScreen(eStartScreenType type)
+{
+    meStartScreen_type = type;
+    Unknown0C = 0;
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", func_00232B28);
 
