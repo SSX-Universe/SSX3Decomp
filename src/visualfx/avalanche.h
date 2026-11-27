@@ -35,7 +35,9 @@ struct tActiveAvalancheNode {
 
     void calculateScale(float currTime);
 
-    /* 0x000 */ char Unknown000[0xB0];
+    /* 0x000 */ char Unknown000[0x60];
+    /* 0x060 */ t4Vector m_position;
+    /* 0x070 */ t4Matrix m_rotation;
     /* 0x0B0 */ float m_objectScale;
     /* 0x0B4 */ float m_emitterAlphaScale;
     /* 0x0B8 */ char Unknown0B8[0x18];
@@ -86,6 +88,7 @@ public:
     static tActiveAvalancheNode m_activeNodes[64];
     static tAvalanche* m_avalancheList;
     static void calculate();
+    static void getTransform(tInstanceRecord* instance, t4Matrix& matrix);
     static void reset();
     static void resolve(void* data);
     static void resolveDataPointers();

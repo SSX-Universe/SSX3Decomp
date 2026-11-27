@@ -186,6 +186,21 @@ INCLUDE_ASM("visualfx/avalanche", end__10cAvalanche);
 INCLUDE_ASM("visualfx/avalanche", reset__10cAvalanche);
 
 INCLUDE_ASM("visualfx/avalanche", getTransform__10cAvalancheP15tInstanceRecordR8t4Matrix);
+#ifdef SKIP_ASM
+// The transform of the playing avalanche node that moves instance.
+void cAvalanche::getTransform(tInstanceRecord* instance, t4Matrix& matrix)
+{
+    for (int i = 0; i < 64; i++) {
+        tActiveAvalancheNode* node = &m_activeNodes[i];
+        if (node->m_node && node->m_node->m_instance == instance) {
+            matrix = node->m_rotation;
+            matrix *= node->m_objectScale;
+            matrix.setOffset(node->m_position);
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", writeToReplayFrame__10cAvalancheP15cReplayFramePtr);
 
