@@ -11,6 +11,9 @@
 #include "input/padcache.h"
 #include "input/inputpad.h"
 #include "network/commsystem.h"
+#include "be/be.h"
+#include "be/beintoption.h"
+#include "fe/felocale.h"
 
 // The USB keyboard unit's object (created and destroyed in online/usbkeyboard; its class isn't named yet).
 extern void* D_004A33F0;
@@ -125,6 +128,20 @@ void cSSXApp::startFELoad()
 INCLUDE_ASM("main/ssxapp", initload__7cSSXApp);
 
 INCLUDE_ASM("main/ssxapp", initLocale__7cSSXApp);
+#ifdef SKIP_ASM
+// Same behaviour, partial (99.85%): the setLanguage call forms its vtable address differently. See
+// docs/problematic_functions.md.
+// Creates the string tables if needed and loads the common one in the saved language.
+void cSSXApp::initLocale()
+{
+    if (!FELocale) {
+        FELocale = new ("FELocale", 0, 0) cFELocale;
+    }
+    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    FELocale->setLanguage(options->getOptions().iLanguage);
+    FELocale->loadCommon();
+}
+#endif
 
 INCLUDE_ASM("main/ssxapp", loadexecpurge__7cSSXApp);
 

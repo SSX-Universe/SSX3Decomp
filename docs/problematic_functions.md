@@ -489,3 +489,10 @@ getStringByHash written out, SSXApp->FELocale, a card pointer or reference, a po
   vector is read back from memory), nested blocks and local order (these fixed the stack slots), store order of
   the factor's components, `scale *= s` before and after.
 
+## main/ssxapp: initLocale__7cSSXApp (99.85%)
+
+Same behaviour. At the `FELocale->setLanguage(...)` call retail adds 0x1C to the vtable pointer before the options
+copy and later loads 0(a4); this build adds 0x18 and loads 4(a4). Same quirk (in the other direction) as
+cUIAnimation::updateThing. Tried: a base-class cast, a char cast, a reference or pointer local for the locale,
+getFELocale(), a getLanguage() accessor returning char or unsigned int (all 99.85%), the interface without a
+local (60.55%), copying the options into a local first (0%).
