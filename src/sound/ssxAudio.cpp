@@ -120,6 +120,21 @@ float cSSXAudio::Volume2Float(int volume)
 INCLUDE_ASM("sound/ssxAudio", func_00287410);
 
 INCLUDE_ASM("sound/ssxAudio", SetSFXVolume__9cSSXAudioi);
+#ifdef SKIP_ASM
+// Applies a menu slider step to every effects control; the arcade ones only follow with arcade effects on.
+void cSSXAudio::SetSFXVolume(int volume)
+{
+    float level = Volume2Float(volume);
+    SetCurrVolume(keVolumeControl_SFX, level);
+    SetCurrVolume(keVolumeControl_PA, level);
+    SetCurrVolume(keVolumeControl_Board, level);
+    SetCurrVolume(keVolumeControl_Collision, level);
+    if (mArcadeSFX) {
+        SetCurrVolume(keVolumeControl_ArcadeSFX, level);
+        SetCurrVolume(keVolumeControl_ArcadeSpeech, level);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", func_00287520);
 
