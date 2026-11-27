@@ -9,6 +9,31 @@ INCLUDE_ASM("bx/dlmall", func_0031E260__FP12malloc_state);
 INCLUDE_ASM("bx/dlmall", sYSMALLOc__14cDynamicMemManUiP12malloc_state);
 
 INCLUDE_ASM("bx/dlmall", sYSTRIm__14cDynamicMemManUiP12malloc_state);
+#ifdef SKIP_ASM
+// dlmalloc 2.7's sYSTRIm, with dlmorecore as MORECORE.
+int cDynamicMemMan::sYSTRIm(unsigned int pad, malloc_state* av)
+{
+    unsigned int pagesz = av->pagesize;
+    long top_size = av->top->size & ~SIZE_BITS;
+    long extra = ((top_size - pad - 0x10 + (pagesz - 1)) / pagesz - 1) * pagesz; // 0x10 is MINSIZE
+    if (extra > 0) {
+        char* current_brk = static_cast<char*>(dlmorecore(0));
+        if (current_brk == reinterpret_cast<char*>(av->top) + top_size) {
+            dlmorecore(-extra);
+            char* new_brk = static_cast<char*>(dlmorecore(0));
+            if (new_brk != reinterpret_cast<char*>(0xFFFFFFFF)) { // MORECORE_FAILURE
+                long released = current_brk - new_brk;
+                if (released != 0) {
+                    av->sbrked_mem -= released;
+                    av->top->size = (top_size - released) | PREV_INUSE;
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", dlmalloc__14cDynamicMemManUi);
 

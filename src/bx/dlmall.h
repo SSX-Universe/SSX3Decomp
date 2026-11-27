@@ -18,6 +18,11 @@ struct malloc_state {
     /* 0x30 */ malloc_chunk* top;
     /* 0x34 */ malloc_chunk* last_remainder;
     /* 0x38 */ malloc_chunk* bins[2]; // the first of the bins; the unsorted chunks are listed here
+    /* 0x40 */ char Unknown40[0x31C];
+    /* 0x35C */ unsigned int pagesize;
+    /* 0x360 */ char Unknown360[0x8];
+    /* 0x368 */ int sbrked_mem;
+    /* 0x36C */ char Unknown36C[0xC];
 };
 
 // Sets up an empty allocator state (unnamed; dlmalloc's malloc_init_state).
@@ -39,6 +44,8 @@ public:
     void init(void* heap, unsigned int size);
     void free(void* ptr);
     void dlfree(void* ptr);
+    // Gives memory above the top chunk's first pad bytes back to the heap; returns 1 if any was released.
+    int sYSTRIm(unsigned int pad, malloc_state* av);
     void malloc_consolidate(malloc_state* av);
     // Moves the top of the used heap, like sbrk.
     void* dlmorecore(long increment);
