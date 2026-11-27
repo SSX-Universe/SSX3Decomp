@@ -28,6 +28,12 @@ cWorldPainterMan::cWorldPainterMan()
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterman", _$_16cWorldPainterMan);
+#ifdef SKIP_ASM
+cWorldPainterMan::~cWorldPainterMan()
+{
+    delete[] m_pCache;
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterman", init__16cWorldPainterMani);
 
@@ -48,7 +54,7 @@ cWorldPainterSection::cWorldPainterSection()
 }
 #endif
 
-INCLUDE_ASM("worldpainter/worldpainterman", func_002BB390);
+INCLUDE_ASM("worldpainter/worldpainterman", _$_20cWorldPainterSection);
 
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BB3F0);
 

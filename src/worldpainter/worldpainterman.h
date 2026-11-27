@@ -16,6 +16,7 @@ struct tWPHeader {
 class cWorldPainterSection {
 public:
     cWorldPainterSection();
+    ~cWorldPainterSection();
     void unload();
 
     /* 0x0 */ short m_iState;
@@ -28,6 +29,7 @@ public:
 class cWorldPainterMan {
 public:
     cWorldPainterMan();
+    ~cWorldPainterMan();
     static void reset();
     cWorldPainterQuery* getQuery(const tWorldPainterRegionType& regionType);
 

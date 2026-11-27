@@ -2678,6 +2678,7 @@ __16cWorldPainterMan = 0x002BB130; //type:func
 _$_16cWorldPainterMan = 0x002BB140; //type:func
 init__16cWorldPainterMani = 0x002BB1D0; //type:func
 __20cWorldPainterSection = 0x002BB370; //type:func
+_$_20cWorldPainterSection = 0x002BB390; //type:func
 unload__20cWorldPainterSection = 0x002BB5A8; //type:func
 resolve__20cWorldPainterSection = 0x002BB5F0; //type:func
 func_002BDA28__Fv = 0x002BDA28; //type:func
