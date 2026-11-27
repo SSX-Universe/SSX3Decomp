@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,031 | 20.06% |
+| Matching | 3,032 | 20.07% |
 | Partial | 66 | 0.44% |
-| Not started | 12,010 | 79.50% |
+| Not started | 12,009 | 79.49% |
 | **Total** | **15,107** | |
 
-Code matched: 282,104 of 3,322,456 bytes (8.49%).
+Code matched: 282,144 of 3,322,456 bytes (8.49%).
 
 ## Per-file summary
 
@@ -568,6 +568,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/finishlinecontrol` | 1 | 0 | 1 | 2 |
 | `ai/control/naturalaircontrol` | 1 | 0 | 2 | 3 |
 | `ai/control/prewindcontrol` | 1 | 0 | 4 | 5 |
+| `ai/control/resetcontrol` | 1 | 0 | 2 | 3 |
 | `ai/motion/staticmotion` | 1 | 0 | 0 | 1 |
 | `animation/gameanimmap` | 1 | 0 | 6 | 7 |
 | `be/bedbprofile` | 1 | 0 | 14 | 15 |
@@ -5314,7 +5315,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/resetcontrol`
 
-0 matching, 0 partial, 3 not started (3 total)
+1 matching, 0 partial, 2 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cResetControl::shouldTransition` | Matching | 90.00% | 40 |
 
 ### `ai/control/spincontrol`
 

@@ -194,6 +194,7 @@ public:
     void updateBoundBox(t4Vector* box);
     void setVelocity(const t4Vector& velocity) { Velocity = velocity; }
     int getLaunchDelaySecs() { return mLaunchDelaySecs; }
+    bool isLocal() const { return Local; }
     bool isUberRailAllowed() { return (UbersAllowed & 2) != 0; }
     bool isSafeToDelete();
     cAIPath* getAIPath() { return AIPath; }

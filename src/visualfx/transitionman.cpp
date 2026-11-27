@@ -191,7 +191,7 @@ INCLUDE_RODATA("visualfx/transitionman", D_00488100);
 
 INCLUDE_RODATA("visualfx/transitionman", D_00488158);
 
-INCLUDE_ASM("visualfx/transitionman", func_002E4CE8);
+INCLUDE_ASM("visualfx/transitionman", __nw__14cTransitionObjUi);
 
 INCLUDE_ASM("visualfx/transitionman", func_002E4D30);
 
