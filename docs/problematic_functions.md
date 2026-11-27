@@ -464,3 +464,10 @@ Same behaviour. At the `pThing->setChannelData(...)` call retail keeps the vtabl
 extra instruction). Tried: a value local (98.71%), a thing reference, a cast on the type, pointer arithmetic for
 the channel, an int loop counter (all 98.71%), assigning the type inside the argument (97.94%), a channel
 reference or pointer (94.71%), a static inline helper (94.77%), both calls as arguments (82.77%).
+## ai/control/naturalaircontrol: gainFocus__18cNaturalAirControl13eControlState (96.34%)
+
+Same behaviour. Retail stores each prewind slider's Rate and Terminus at 0x2A8/0x2AC and 0x2B4/0x2B8 off the
+cRider pointer; with the inline `cSlider::RateSlide` calls this build adds the slider offset to the pointer first
+(two extra instructions). Tried: RateSlide with the rate in a local or through slider references, and the stores
+in other flag orders (96.34%), RateSlide through a `cRider*` local (88.90%), direct field stores through that local
+(84.5%), direct field stores on the members or through a cast (74-81%).
