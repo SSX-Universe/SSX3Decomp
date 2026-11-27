@@ -5,12 +5,16 @@
 #include "be/be.h"
 #include "wscript/wscriptprocess.h"
 
-struct tWScriptMissionData;
+// A mission entry in the world data (PSP layout). Size 0x54.
+struct tWScriptMissionData : public tWScriptProcessData {
+    /* 0x40 */ tResourceID MissionScriptId[4];
+    /* 0x50 */ int MissionScope;
+};
 
 // A script process that is a mission: it can be passed or failed and awards a medal. Size 0x7C.
 class cWScriptMission : public cWScriptProcess {
 public:
-    cWScriptMission(cWScriptMan* manager, unsigned int processId, const tWScriptMissionData* data, int scope);
+    cWScriptMission(cWScriptMan* manager, unsigned int processId, const tWScriptMissionData* data, int sortKey);
     ~cWScriptMission();
     void processStart();
     void processComplete();

@@ -7,6 +7,17 @@
 #include "ai/rider.h"
 
 INCLUDE_ASM("wscript/wscriptmission", __15cWScriptMissionP11cWScriptManUiPC19tWScriptMissionDatai);
+#ifdef SKIP_ASM
+cWScriptMission::cWScriptMission(cWScriptMan* manager, unsigned int processId, const tWScriptMissionData* data, int sortKey)
+    : cWScriptProcess(manager, processId, data)
+{
+    Scope = data->MissionScope;
+    SortKey = sortKey;
+    for (int i = 0; i < 4; i++) {
+        MissionScriptCode[i] = Manager->getScriptCode(data->MissionScriptId[i]);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptmission", func_003071C8);
 
@@ -32,5 +43,5 @@ void cWScriptMission::missionRestart()
 }
 #endif
 
-INCLUDE_RODATA("wscript/wscriptmission", D_00489A30);
+INCLUDE_RODATA("wscript/wscriptmission", _vt$15cWScriptMission);
 
