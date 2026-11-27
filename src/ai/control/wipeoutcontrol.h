@@ -11,11 +11,11 @@ public:
     /* 0x00 */ int State;
     /* 0x04 */ char Unknown04[0x6C];
     /* 0x70 */ float RecoverPercent;
-    /* 0x74 */ char Unknown74[0x18];
+    /* 0x74 */ char Unknown74[0xC];
 };
 
 // One of cRiderHandler's control states (PSP name). Like every motion and control class it derives from cRider
-// virtually; its pointer to the shared cRider comes after its own state. Size 0x90 on the PS2 (without cRider).
+// virtually; its pointer to the shared cRider comes after its own state (0x80). Size 0x90 on the PS2 (without cRider).
 class cWipeoutControl : public cWipeoutControlState, virtual public cRider {
 public:
     void gainFocus(eControlState prev);

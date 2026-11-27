@@ -60,6 +60,17 @@ struct cSlider {
 };
 
 // How a rider is pressing on the board (PSP values).
+// From the PSP debug build.
+enum eReactionType {
+    kREACT_None = 0,
+    kREACT_Pos = 1,
+    kREACT_UberPos = 2,
+    kREACT_EarnComboPos = 3,
+    kREACT_Neg = 4,
+    kREACT_UberOn = 5,
+    kREACT_UberOff = 6,
+};
+
 enum ePressMode {
     kPM_None = 0,
     kPM_Nose = 1,
@@ -102,7 +113,14 @@ public:
     /* 0x268 */ cSlider BoardPressInto;  // PSP 0xE8C
     /* 0x274 */ cSlider BoardPressBal;   // PSP 0xE98
     /* 0x280 */ cSlider BoardPressPivot; // PSP 0xEA4
-    /* 0x28C */ char Unknown28C[0x50];
+    /* 0x28C */ cSlider AirAdjRotFB; // PSP 0xEB0
+    /* 0x298 */ cSlider AirAdjRotLR;
+    /* 0x2A4 */ cSlider PrewindSpin;
+    /* 0x2B0 */ cSlider PrewindFlip;
+    /* 0x2BC */ cSlider BoardAlign;
+    /* 0x2C8 */ cSlider KneeOffset; // PSP 0xEEC
+    /* 0x2D4 */ short SurfaceFlags;
+    /* 0x2D8 */ bool mWasFlipped; // PSP 0xEFA
     /* 0x2DC */ float SpinAngVel; // PSP 0xEFC
     /* 0x2E0 */ char Unknown2E0[0x10];
     /* 0x2F0 */ float UberStateSec;
@@ -208,6 +226,8 @@ public:
     void addFocusBox();
     void addRiderMetrix();
     void flagEventMissionStart();
+    void flagEventReaction(eReactionType type, float delay);
+    void flagEventBoostPowerUp(float amount, int source);
     void updateActiveLights();
     float getDistanceLeft() const;
     bool isPastFinishLine() const { return PostFinishSec >= 0.0f; }

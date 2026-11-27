@@ -342,9 +342,9 @@ cRider* cComputer::getRival()
 
 INCLUDE_ASM("ai/computer", setupWarp__9cComputer);
 
-INCLUDE_ASM("ai/computer", func_0010E028);
+INCLUDE_ASM("ai/computer", flagEventReaction__6cRider13eReactionTypef);
 
-INCLUDE_ASM("ai/computer", func_0010E098);
+INCLUDE_ASM("ai/computer", flagEventBoostPowerUp__6cRiderfi);
 
 INCLUDE_ASM("ai/computer", func_0010E228);
 

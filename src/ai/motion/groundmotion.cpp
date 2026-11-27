@@ -46,6 +46,31 @@ INCLUDE_ASM("ai/motion/groundmotion", step__13cGroundMotion);
 INCLUDE_ASM("ai/motion/groundmotion", resolve__13cGroundMotion);
 
 INCLUDE_ASM("ai/motion/groundmotion", loseFocus__13cGroundMotion12eMotionState);
+#ifdef SKIP_ASM
+void cGroundMotion::loseFocus(eMotionState next)
+{
+    {
+        cRider* rider = this;
+        rider->BoardAlign.Terminus = 0.0f;
+        rider->BoardAlign.Rate = 3.0f * (1.0f / 60.0f);
+    }
+    {
+        cRider* rider = this;
+        rider->TiltBwd.Terminus = 0.0f;
+        rider->TiltBwd.Rate = 3.0f * (1.0f / 60.0f);
+    }
+    {
+        cRider* rider = this;
+        rider->KneeOffset.Terminus = 0.0f;
+        rider->KneeOffset.Rate = 100.0f * (1.0f / 60.0f);
+    }
+    if (AITickOnLoseFocus == -1) {
+        AITickOnLoseFocus = AITick() - 500;
+    } else {
+        AITickOnLoseFocus = AITick();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/motion/groundmotion", func_0013F488);
 

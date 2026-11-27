@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,001 | 19.86% |
+| Matching | 3,005 | 19.89% |
 | Partial | 65 | 0.43% |
-| Not started | 12,041 | 79.70% |
+| Not started | 12,037 | 79.68% |
 | **Total** | **15,107** | |
 
-Code matched: 275,552 of 3,322,348 bytes (8.29%).
+Code matched: 276,016 of 3,322,348 bytes (8.31%).
 
 ## Per-file summary
 
@@ -151,6 +151,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/splashfx` | 6 | 0 | 13 | 19 |
 | `visualfx/worldlightman` | 6 | 0 | 6 | 12 |
 | `ai/airpredictor` | 5 | 0 | 1 | 6 |
+| `ai/control/boardpresscontrol` | 5 | 0 | 12 | 17 |
 | `be/beintcharacter` | 5 | 0 | 3 | 8 |
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `fe/ovstateprofile` | 5 | 0 | 8 | 13 |
@@ -178,7 +179,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/aivisualeffectsman` | 4 | 0 | 1 | 5 |
 | `visualfx/snowfall` | 4 | 0 | 7 | 11 |
 | `world/wscriptcache` | 4 | 0 | 4 | 8 |
-| `ai/control/boardpresscontrol` | 3 | 0 | 14 | 17 |
 | `ai/control/gatecontrol` | 3 | 0 | 5 | 8 |
 | `ai/motion/handplantmotion` | 2 | 1 | 3 | 6 |
 | `ai/motion/wipeoutmotion` | 3 | 0 | 11 | 14 |
@@ -204,6 +204,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/railslidecontrol` | 2 | 0 | 5 | 7 |
 | `ai/dangerman` | 2 | 0 | 1 | 3 |
 | `ai/motion/airmotion` | 2 | 0 | 1 | 3 |
+| `ai/motion/groundmotion` | 2 | 0 | 8 | 10 |
 | `ai/motion/railslidemotion` | 2 | 0 | 5 | 7 |
 | `ai/ridercontrol` | 2 | 0 | 9 | 11 |
 | `animation/mdfarchive` | 2 | 0 | 4 | 6 |
@@ -564,7 +565,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/aistate` | 1 | 0 | 1 | 2 |
 | `ai/control/handplantcontrol` | 1 | 0 | 4 | 5 |
 | `ai/control/prewindcontrol` | 1 | 0 | 4 | 5 |
-| `ai/motion/groundmotion` | 1 | 0 | 9 | 10 |
+| `ai/control/wipeoutcontrol` | 1 | 0 | 15 | 16 |
 | `ai/motion/staticmotion` | 1 | 0 | 0 | 1 |
 | `animation/gameanimmap` | 1 | 0 | 6 | 7 |
 | `be/bedbprofile` | 1 | 0 | 14 | 15 |
@@ -5233,11 +5234,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/boardpresscontrol`
 
-3 matching, 0 partial, 14 not started (17 total)
+5 matching, 0 partial, 12 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBoardPressControl::gainFocus(eControlState)` | Matching | 100.00% | 32 |
+| `cBoardPressControl::autoCompletePivot` | Matching | 96.78% | 128 |
+| `cBoardPressControl::forceExit` | Matching | 95.83% | 96 |
 | `cBoardPressControl::loseFocus(eControlState)` | Matching | 91.50% | 48 |
 | `cBoardPressControl::func_001304D0` | Matching | 75.00% | 16 |
 
@@ -5316,7 +5319,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/wipeoutcontrol`
 
-0 matching, 0 partial, 16 not started (16 total)
+1 matching, 0 partial, 15 not started (16 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWipeoutControl::loseFocus(eControlState)` | Matching | 100.00% | 120 |
 
 ### `ai/dangerman`
 
@@ -5351,10 +5358,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/groundmotion`
 
-1 matching, 0 partial, 9 not started (10 total)
+2 matching, 0 partial, 8 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cGroundMotion::loseFocus(eMotionState)` | Matching | 99.93% | 120 |
 | `cGroundMotion::gainFocus(eMotionState)` | Matching | 99.92% | 208 |
 
 ### `ai/motion/handplantmotion`

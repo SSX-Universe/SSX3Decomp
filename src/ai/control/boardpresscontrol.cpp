@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/control/boardpresscontrol.h"
+#include "ai/ridermetrix.h"
 
 INCLUDE_ASM("ai/control/boardpresscontrol", gainFocus__18cBoardPressControl13eControlState);
 #ifdef SKIP_ASM
@@ -62,9 +63,36 @@ INCLUDE_ASM("ai/control/boardpresscontrol", func_00130DD0);
 
 INCLUDE_ASM("ai/control/boardpresscontrol", func_00131200);
 
-INCLUDE_ASM("ai/control/boardpresscontrol", func_00131348);
+INCLUDE_ASM("ai/control/boardpresscontrol", forceExit__18cBoardPressControl);
+#ifdef SKIP_ASM
+void cBoardPressControl::forceExit()
+{
+    autoCompletePivot();
+    blendOutOfPivot();
+    cRider* rider = this;
+    if (rider->PressMode == kPM_Nose || rider->PressMode == kPM_Tail) {
+        flagEventBoostPowerUp(rider->RiderMetrix->evPressEnd(), 1);
+    }
+}
+#endif
 
-INCLUDE_ASM("ai/control/boardpresscontrol", func_001313A8);
+INCLUDE_ASM("ai/control/boardpresscontrol", autoCompletePivot__18cBoardPressControl);
+#ifdef SKIP_ASM
+void cBoardPressControl::autoCompletePivot()
+{
+    cRider* rider = this;
+    if (rider->BoardPressPivot.Value < -0.5f) {
+        rider->BoardPressPivot.Terminus = -1.0f;
+        rider->BoardPressPivot.Rate = rider->TimeWarp * (1.5f * (1.0f / 60.0f));
+    } else if (rider->BoardPressPivot.Value > 0.5f) {
+        rider->BoardPressPivot.Terminus = 1.0f;
+        rider->BoardPressPivot.Rate = rider->TimeWarp * (1.5f * (1.0f / 60.0f));
+    } else {
+        rider->BoardPressPivot.Terminus = 0.0f;
+        rider->BoardPressPivot.Rate = rider->TimeWarp * (1.5f * (1.0f / 60.0f));
+    }
+}
+#endif
 
-INCLUDE_ASM("ai/control/boardpresscontrol", func_00131428);
+INCLUDE_ASM("ai/control/boardpresscontrol", blendOutOfPivot__18cBoardPressControl);
 

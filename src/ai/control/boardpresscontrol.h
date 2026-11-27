@@ -21,7 +21,10 @@ class cBoardPressControl : public cBoardPressControlState, virtual public cRider
 public:
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
-    void func_001304D0(); // sets State to 1; see docs/unnamed_symbols.md
+    void func_001304D0();
+    void forceExit();
+    void autoCompletePivot();
+    void blendOutOfPivot(); // sets State to 1; see docs/unnamed_symbols.md
 };
 
 #endif /* AI_CONTROL_BOARDPRESSCONTROL_H */
