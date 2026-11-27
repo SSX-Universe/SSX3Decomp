@@ -55,6 +55,16 @@ void cCameraController::clearAlgorithms()
 #endif
 
 INCLUDE_ASM("camera/cameracontroller", __23cManualCameraControllerP7cCamera);
+#ifdef SKIP_ASM
+cManualCameraController::cManualCameraController(cCamera* camera)
+    : cCameraController(camera)
+{
+    Type = CAMERA_CONTROLLER_MANUAL;
+    ManualAlgo = new ("Manual Cam Algo", 0x20000000, 0) cManualCameraAlgorithm;
+    EditorAlgo = new ("Editor Cam Algo", 0x20000000, 0) cEditorCameraAlgorithm;
+    setCurrentAlgorithmType(CAMERA_ALGORITHM_MANUAL);
+}
+#endif
 
 INCLUDE_ASM("camera/cameracontroller", func_0015CE10);
 
