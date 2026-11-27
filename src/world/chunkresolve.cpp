@@ -21,6 +21,20 @@ bool cChunkResolve::resolveModel(tModelRecord* model)
 INCLUDE_ASM("world/chunkresolve", resolveModelHeirarchy__13cChunkResolveP12tModelRecord);
 
 INCLUDE_ASM("world/chunkresolve", resolveMesh__13cChunkResolveP11tMeshRecordP12tModelRecord);
+#ifdef SKIP_ASM
+// The context list and each of its contexts are stored as offsets from the start of the model.
+bool cChunkResolve::resolveMesh(tMeshRecord* mesh, tModelRecord* model)
+{
+    mesh->m_iContexts += reinterpret_cast<int>(model);
+    tMeshContextID* context = mesh->m_pContexts;
+    for (int i = 0; i < mesh->m_iNumContexts; i++) {
+        context->m_iContext += reinterpret_cast<int>(model);
+        resolveMeshContext(context->m_pContext, model);
+        context++;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", resolveParticleModel__13cChunkResolveP20tParticleModelRecord);
 #ifdef SKIP_ASM
