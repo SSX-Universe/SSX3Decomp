@@ -111,6 +111,23 @@ INCLUDE_ASM("fe/festatebigradio", onWidgetMenu__19cFEStateRequestLineP7cUIMenuUi
 INCLUDE_ASM("fe/festatebigradio", onPopupEvent__19cFEStateRequestLineP8cUIStateUi);
 
 INCLUDE_ASM("fe/festatebigradio", generatePlayList__19cFEStateRequestLine);
+#ifdef SKIP_ASM
+// Lists the owned songs first, then the others.
+void cFEStateRequestLine::generatePlayList()
+{
+    int num = 0;
+    for (int i = 0; i < mNumSongs; i++) {
+        if (isSongOwned(i)) {
+            mSongOrder[num++] = i;
+        }
+    }
+    for (int j = 0; j < mNumSongs; j++) {
+        if (!isSongOwned(j)) {
+            mSongOrder[num++] = j;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", updatePlayList__19cFEStateRequestLine);
 #ifdef SKIP_ASM

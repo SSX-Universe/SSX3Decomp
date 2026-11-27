@@ -40,6 +40,8 @@ public:
     void updateHelpText(int);
     void updateCash();
     void buySong(int song);
+    void generatePlayList();
+    int isSongOwned(int song) const { return (mOwnedSong >> song) & 1; }
     void ownSong(int song) { mOwnedSong |= 1UL << song; }
     void selectSong(int song) { mPlaylist |= 1UL << song; }
     int getNumOwnedSongs() const
