@@ -32,6 +32,7 @@ struct tReplayFrameSave : public tReplaySaveType {
 // HighlightEndTick array (the PSP build adds it), so the start and end ticks sit at 0x30 and 0x34.
 class cReplayFrame : public cReplayFramePtr {
 public:
+    cReplayFrame();
     ~cReplayFrame() {}
     void clearFrame();
     bool loadFrame(char** data);

@@ -81,6 +81,15 @@ void cReplay::setupGameCamerasOnExitInstantReplay()
 #endif
 
 INCLUDE_ASM("replay/replay", __7cReplay);
+#ifdef SKIP_ASM
+cReplay::cReplay()
+{
+    setReplayState(kReplayInit);
+    for (int i = 0; i < 2; i++) {
+        InputCache[i] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", _$_7cReplay);
 
