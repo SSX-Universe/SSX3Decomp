@@ -35,6 +35,13 @@ public:
     /* 0x94 */ float worstCase;
     /* 0x98 */ tSphTreeInfo* treeInfo;
     /* 0x9C */ int sortAxis[8]; // pads the class to 0xC0
+
+    static unsigned char** buffers;
+    static int* bufID;
+    static int bufNum;
+    static unsigned char** bigBuffers;
+    static int* bigBufID;
+    static int bigBufNum;
 };
 
 // The PSP build's bxSphereTree adds its info block after the base.
