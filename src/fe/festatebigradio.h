@@ -49,6 +49,7 @@ public:
     void updateButtonsText(int);
     void updateHelpText(int);
     void updateCash();
+    void updateFreeSongMarkers();
     void buySong(int song);
     void generatePlayList();
     int isSongOwned(int song) const { return (mOwnedSong >> song) & 1; }
@@ -71,10 +72,12 @@ public:
     /* 0x158 */ unsigned long mPlaylist;  // one bit per song (64-bit)
     /* 0x160 */ unsigned long mOwnedSong; // one bit per song (64-bit)
     /* 0x168 */ int mMoney;
-    /* 0x16C */ char Unknown16C[0x4]; // mInStore
+    /* 0x16C */ bool mInStore;
     /* 0x170 */ cUIMenu* mpRadioMenu;
     /* 0x174 */ cUIText* mpSongTitles[8];
-    /* 0x194 */ char Unknown194[0x4C];
+    /* 0x194 */ char Unknown194[0x28];
+    /* 0x1BC */ cUIThing* mpFreeSongMarker[6]; // cUIIcon in the PSP build
+    /* 0x1D4 */ char Unknown1D4[0xC];
     /* 0x1E0 */ cUIText* mpCash;
     /* 0x1E4 */ cUIText* mpNumSongs;
     /* 0x1E8 */ cUIText* mpHelpText;
