@@ -105,6 +105,7 @@ public:
     void setState(int state, int startupFlag, bool update);
     void updateState();
     void doNextState();
+    void resetWorld();
     void stopReplay();
     cAI* getAI() { return AI; }
     cSectionMan* getSectionMan() { return SectionMan; }
