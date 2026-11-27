@@ -168,6 +168,7 @@ public:
     void SetRiderLights();
     void flushActiveLights();
     void initBoost();
+    void applyBoost(const t4Vector& boost);
     void resetForMission();
     void setUbersAllowed(int allowed);
     int getViewIndex() const { return ViewIndex; }
