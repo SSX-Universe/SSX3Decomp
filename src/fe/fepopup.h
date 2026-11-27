@@ -13,6 +13,14 @@ class cUIThing;
 class cUIText;
 class cUIMenu;
 
+// The confirmation popup. Only what decompiled code uses is declared.
+class cFEPopupConfirm {
+public:
+    static void setUsePreFE(bool use) { mUsePreFE = use; }
+
+    static bool mUsePreFE;
+};
+
 // How many option buttons a popup has (-1 for an entry box).
 enum ePopupType {
     ePopupType_EntryBox = -1,
