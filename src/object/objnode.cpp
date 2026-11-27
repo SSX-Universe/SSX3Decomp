@@ -253,6 +253,18 @@ void cBucketMan::renderBucket(int bucket)
 #endif
 
 INCLUDE_ASM("object/objnode", purgeBucket__10cBucketMani);
+#ifdef SKIP_ASM
+// Deletes every object in the bucket.
+void cBucketMan::purgeBucket(int bucket)
+{
+    cObjNode* node = first(bucket);
+    while (node) {
+        cObjNode* nextNode = next(node, bucket);
+        delete node;
+        node = nextNode;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/objnode", purgeBucket__10cBucketManiUi);
 
