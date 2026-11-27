@@ -114,6 +114,20 @@ def main():
                 open(path, "w", encoding="utf-8", errors="surrogateescape", newline="").write(new_src)
                 changed += 1
     print(f"{len(pairs)} names: {len(pairs) - len(added)} renamed, {len(added)} added; {changed} source files updated")
+    # INCLUDE_ASM lines follow the rename, but C++ that calls or defines the function under its old placeholder
+    # (func_XXXXXXXX, cClass_method) doesn't: that silently stops it matching. List those uses.
+    olds = {re.split(r"__", old)[0] for old in renames} | {f"func_{a:08X}" for a, _n in pairs}
+    stale = []
+    for dirpath, _, files in os.walk(os.path.join(ROOT, "src")):
+        for fn in files:
+            if fn.endswith((".cpp", ".h", ".c")):
+                path = os.path.join(dirpath, fn)
+                text = re.sub(r'INCLUDE_(?:ASM|RODATA)\([^)]*\)', "", open(path, encoding="utf-8", errors="replace").read())
+                for old in olds:
+                    if (old.startswith("func_") or "_" in old) and re.search(r"\b" + re.escape(old) + r"\b", text):
+                        stale.append((os.path.relpath(path, ROOT), old))
+    for path, old in sorted(set(stale)):
+        print(f"  C++ still uses {old} in {path}: rename it there too")
     if pairs:
         print("Now run `python3 configure.py -c -o` (then ninja): until splat regenerates asm/nonmatchings under the")
         print("new names, the build and check_func.py can't find the renamed functions.")

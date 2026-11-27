@@ -20,7 +20,7 @@ cScriptAnimBankManager::cScriptAnimBankManager(int memFlags, int maxBanks, int f
 }
 #endif
 
-INCLUDE_ASM("scripter/scanimmgr", func_00275498);
+INCLUDE_ASM("scripter/scanimmgr", _$_22cScriptAnimBankManager);
 
 INCLUDE_ASM("scripter/scanimmgr", LinkBank__22cScriptAnimBankManageriPc);
 
@@ -60,7 +60,7 @@ tScriptAnimBankInfo* cScriptAnimBankManager::GetBankInfo(int bankID)
 }
 #endif
 
-INCLUDE_ASM("scripter/scanimmgr", func_00275760);
+INCLUDE_ASM("scripter/scanimmgr", UnlinkBank__22cScriptAnimBankManagerP19tScriptAnimBankInfo);
 
 INCLUDE_ASM("scripter/scanimmgr", GetEmptyBankInfo__22cScriptAnimBankManager);
 #ifdef SKIP_ASM

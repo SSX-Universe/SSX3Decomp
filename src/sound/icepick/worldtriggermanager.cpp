@@ -19,7 +19,7 @@ void WORLDTRIGGERMANAGER_Init()
 }
 #endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B4B48);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", WORLDTRIGGERMANAGER_DeInit__Fv);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", __21cWorldTriggerInstance);
 #ifdef SKIP_ASM

@@ -18,7 +18,7 @@ INCLUDE_ASM("fe/ovstatemap", func_002006B8);
 
 INCLUDE_ASM("fe/ovstatemap", onCreateScreen__15cUITemplate_MAPP9cUIScreenP8cUIState);
 
-INCLUDE_ASM("fe/ovstatemap", func_002009D0);
+INCLUDE_ASM("fe/ovstatemap", onWidgetCreate__15cUITemplate_MAPP8cUIThing);
 
 INCLUDE_ASM("fe/ovstatemap", onGainTransition__15cUITemplate_MAPb);
 #ifdef SKIP_ASM

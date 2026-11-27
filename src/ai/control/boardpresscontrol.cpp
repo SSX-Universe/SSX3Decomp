@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("ai/control/boardpresscontrol", gainFocus__18cBoardPressControl13eControlState);
 
-INCLUDE_ASM("ai/control/boardpresscontrol", func_0012FC80);
+INCLUDE_ASM("ai/control/boardpresscontrol", update__18cBoardPressControlRC14tBoardPressCmd);
 
 INCLUDE_ASM("ai/control/boardpresscontrol", loseFocus__18cBoardPressControl13eControlState);
 

@@ -3,7 +3,7 @@
 
 INCLUDE_ASM("object/animobject", __15cAnimObjectNodei12tObjNodeTypeP15tInstanceRecordPC19tMakeAnimObjectData);
 
-INCLUDE_ASM("object/animobject", func_00341C80);
+INCLUDE_ASM("object/animobject", __15cAnimObjectNodeiP14cBxReplayFrame);
 
 INCLUDE_ASM("object/animobject", _$_15cAnimObjectNode);
 #ifdef SKIP_ASM

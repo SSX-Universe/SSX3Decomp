@@ -19,7 +19,7 @@ cParticleNode::cParticleNode(const int id, tInstanceRecord* instance, tMakeParti
 }
 #endif
 
-INCLUDE_ASM("object/particlenode", func_00357918);
+INCLUDE_ASM("object/particlenode", __13cParticleNodeiP14cBxReplayFrame);
 
 INCLUDE_ASM("object/particlenode", update__13cParticleNode);
 #ifdef SKIP_ASM

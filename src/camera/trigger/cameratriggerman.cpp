@@ -27,11 +27,11 @@ void cActiveTriggerList::purge()
 }
 #endif
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C678);
+INCLUDE_ASM("camera/trigger/cameratriggerman", clearFlags__18cActiveTriggerList);
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C6B0);
+INCLUDE_ASM("camera/trigger/cameratriggerman", find__18cActiveTriggerListP14tCameraTrigger);
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C6E0);
+INCLUDE_ASM("camera/trigger/cameratriggerman", find__18cActiveTriggerListUi);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", add__18cActiveTriggerListP14tCameraTrigger);
 #ifdef SKIP_ASM

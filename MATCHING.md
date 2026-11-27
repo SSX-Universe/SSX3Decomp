@@ -12,8 +12,8 @@ Snapshot as of 2026-11-27.
 | | Count | % of total |
 |---|---|---|
 | Matching | 2,873 | 19.02% |
-| Partial | 55 | 0.36% |
-| Not started | 12,179 | 80.62% |
+| Partial | 57 | 0.38% |
+| Not started | 12,177 | 80.61% |
 | **Total** | **15,107** | |
 
 Code matched: 250,856 of 3,322,348 bytes (7.55%).
@@ -78,13 +78,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/chunkresolve` | 16 | 0 | 9 | 25 |
 | `object/splinemodifier` | 14 | 0 | 15 | 29 |
 | `world/world` | 14 | 0 | 5 | 19 |
+| `camera/cameracontroller` | 12 | 1 | 3 | 16 |
 | `camera/race/racecontroller` | 13 | 0 | 4 | 17 |
 | `network/commsystem` | 13 | 0 | 7 | 20 |
 | `sound/bankmonitor` | 13 | 0 | 23 | 36 |
 | `ui/uidef` | 12 | 1 | 2 | 15 |
 | `animation/rideranimbase` | 12 | 0 | 21 | 33 |
 | `be/beintreward` | 12 | 0 | 20 | 32 |
-| `camera/cameracontroller` | 12 | 0 | 4 | 16 |
 | `dirtysock/tags` | 12 | 0 | 28 | 40 |
 | `fe/debugfe` | 12 | 0 | 41 | 53 |
 | `object/flagnode` | 12 | 0 | 15 | 27 |
@@ -122,11 +122,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/be` | 8 | 0 | 2 | 10 |
 | `bx/appman` | 8 | 0 | 10 | 18 |
 | `bx/dlmall` | 8 | 0 | 23 | 31 |
+| `fe/felocale` | 7 | 1 | 3 | 11 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `ui/uiengine` | 8 | 0 | 9 | 17 |
 | `ui/uilistbox` | 8 | 0 | 9 | 17 |
 | `animation/animmodel` | 7 | 0 | 16 | 23 |
-| `fe/felocale` | 7 | 0 | 4 | 11 |
 | `fe/festaterewards` | 7 | 0 | 113 | 120 |
 | `fe/festatetitle` | 7 | 0 | 0 | 7 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
@@ -5358,7 +5358,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::renderShadow` | Matching | 100.00% | 40 |
 | `cRider::resetForMission` | Matching | 100.00% | 72 |
 | `cRider::setUbersAllowed(int)` | Matching | 100.00% | 24 |
-| `func_00125AD0()` | Matching | 100.00% | 8 |
+| `cRider::updateTestSurface` | Matching | 100.00% | 8 |
 | `cRiderMetrix::buildTrickName(tTrickNameDef &, bool, bool, int, int)` | Matching | 99.82% | 2272 |
 | `cRiderMetrix::earnNameAndPoints(bool, bool, int, int, bool)` | Matching | 99.70% | 1408 |
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
@@ -6149,7 +6149,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/cameracontroller`
 
-12 matching, 0 partial, 4 not started (16 total)
+12 matching, 1 partial, 3 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6165,6 +6165,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cChaseCameraController::shouldDoExtraGroundTest` | Matching | 91.67% | 48 |
 | `cChaseCameraController::createChaseAlgorithmCut(eCamAlgoType, cCTAction *)` | Matching | 90.00% | 40 |
 | `cCameraController::clearAlgorithms` | Matching | 87.50% | 32 |
+| `cManualCameraController::~cManualCameraController(void)` | Partial | 0.00% | 136 |
 
 ### `camera/race/fromfrontchasealgo`
 
@@ -6434,7 +6435,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/felocale`
 
-7 matching, 0 partial, 4 not started (11 total)
+7 matching, 1 partial, 3 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6445,6 +6446,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFELocale::deleteAllFiles` | Matching | 95.83% | 96 |
 | `cFELocale::cFELocale(void)` | Matching | 95.71% | 112 |
 | `cFELocale::deleteFile(char)` | Matching | 94.44% | 72 |
+| `cFELocale::~cFELocale(void)` | Partial | 0.00% | 88 |
 
 ### `fe/fememcard`
 

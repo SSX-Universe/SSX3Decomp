@@ -126,7 +126,8 @@ public:
 
 class cRider : public cRiderState, public cBeing {
 public:
-    unsigned int syncCheckSum(); // a checksum of the rider's pose for network games
+    unsigned int syncCheckSum();
+    void updateTestSurface(); // empty on the PS2 // a checksum of the rider's pose for network games
     bool isSafeToDelete();
     float getStartGateKneeOffset();
     float getStartGateHorizOffset();

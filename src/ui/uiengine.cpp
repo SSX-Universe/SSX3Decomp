@@ -33,7 +33,7 @@ cUIEngine::cUIEngine()
 }
 #endif
 
-INCLUDE_ASM("ui/uiengine", func_00397B70);
+INCLUDE_ASM("ui/uiengine", _$_9cUIEngine);
 
 INCLUDE_ASM("ui/uiengine", loadFile__9cUIEnginePCc);
 #ifdef SKIP_ASM

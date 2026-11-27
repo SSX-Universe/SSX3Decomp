@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", gainFocus__15cWipeoutControl13eControlState);
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012CB68);
+INCLUDE_ASM("ai/control/wipeoutcontrol", update__15cWipeoutControlRC11tWipeoutCmd);
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012CD20);
 

@@ -1339,21 +1339,21 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6C8);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6F8);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C888);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraManagerHeader__FP19cScriptPlayerEntity);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C890);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C8B0);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C8E0);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraManagerFrame__FP19cScriptPlayerEntityP22tSSXFrameCameraManager);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C958);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXActorHeader__FP19cScriptPlayerEntity);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C960);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXActorHeader__FP19cScriptPlayerEntityi);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C980);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C9B0);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXActorFrame__FP19cScriptPlayerEntityP14tSSXFrameActor);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXGameStateManagerFrame__FP19cScriptPlayerEntityP25tSSXFrameGameStateManager);
 #ifdef SKIP_ASM

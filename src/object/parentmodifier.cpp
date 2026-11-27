@@ -1,7 +1,7 @@
 #include "common.h"
 #include "object/parentmodifier.h"
 
-INCLUDE_ASM("object/parentmodifier", func_00357000);
+INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__17cPositionModifierP14cBxReplayFrame);
 
 INCLUDE_ASM("object/parentmodifier", __15cParentModifierP15tInstanceRecordiRC8t4Vector);
 #ifdef SKIP_ASM
@@ -13,13 +13,13 @@ cParentModifier::cParentModifier(tInstanceRecord* parent, int mesh, const t4Vect
 }
 #endif
 
-INCLUDE_ASM("object/parentmodifier", func_00357090);
+INCLUDE_ASM("object/parentmodifier", __15cParentModifierP14cBxReplayFrame);
 
-INCLUDE_ASM("object/parentmodifier", func_00357108);
+INCLUDE_ASM("object/parentmodifier", updateRootTransform__15cParentModifier);
 
-INCLUDE_ASM("object/parentmodifier", func_00357210);
+INCLUDE_ASM("object/parentmodifier", updateIntersectInfo__15cParentModifierR14tIntersectInfo);
 
-INCLUDE_ASM("object/parentmodifier", func_00357278);
+INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__15cParentModifierP14cBxReplayFrame);
 
 INCLUDE_ASM("object/parentmodifier", __15cMagnetModifierP15tInstanceRecordRC8t4Matrixff);
 

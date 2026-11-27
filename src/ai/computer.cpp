@@ -294,7 +294,7 @@ INCLUDE_ASM("ai/computer", func_0010E468);
 
 INCLUDE_ASM("ai/computer", func_0010E558);
 
-INCLUDE_ASM("ai/computer", func_0010E5D8);
+INCLUDE_ASM("ai/computer", flagEventPathEvent__6cRiderPC14tPathEventNodebT2);
 
 INCLUDE_ASM("ai/computer", func_0010E770);
 

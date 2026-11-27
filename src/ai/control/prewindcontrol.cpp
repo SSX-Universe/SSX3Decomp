@@ -10,7 +10,7 @@ void cPrewindControl::loseFocus(eControlState next)
 }
 #endif
 
-INCLUDE_ASM("ai/control/prewindcontrol", func_0012E9B8);
+INCLUDE_ASM("ai/control/prewindcontrol", update__15cPrewindControlRC11tPrewindCmd);
 
 INCLUDE_ASM("ai/control/prewindcontrol", func_0012EE30);
 

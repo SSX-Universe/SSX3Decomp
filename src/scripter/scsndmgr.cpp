@@ -21,7 +21,7 @@ cScriptSoundBankManager::cScriptSoundBankManager(int memFlags, int maxBanks, int
 }
 #endif
 
-INCLUDE_ASM("scripter/scsndmgr", func_00283518);
+INCLUDE_ASM("scripter/scsndmgr", _$_23cScriptSoundBankManager);
 
 INCLUDE_ASM("scripter/scsndmgr", LinkBank__23cScriptSoundBankManageriPci);
 #ifdef SKIP_ASM

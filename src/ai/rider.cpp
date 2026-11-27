@@ -993,8 +993,10 @@ void cRider::setUbersAllowed(int allowed)
 
 INCLUDE_ASM("ai/rider", updateWind__6cRider);
 
-INCLUDE_ASM("ai/rider", func_00125AD0__Fv);
+INCLUDE_ASM("ai/rider", updateTestSurface__6cRider);
 #ifdef SKIP_ASM
-void func_00125AD0() {}
+void cRider::updateTestSurface()
+{
+}
 #endif
 

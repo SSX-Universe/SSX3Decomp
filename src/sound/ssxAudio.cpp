@@ -7,11 +7,11 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("sound/ssxAudio", func_00284BA0);
+INCLUDE_ASM("sound/ssxAudio", StreamToDuckVolumeControl__Fi);
 
 INCLUDE_ASM("sound/ssxAudio", SSXAUDIO_Init);
 
-INCLUDE_ASM("sound/ssxAudio", func_00284C28);
+INCLUDE_ASM("sound/ssxAudio", SSXAUDIO_DeInit__Fv);
 
 INCLUDE_ASM("sound/ssxAudio", __9cSSXAudioii14eSOUNDDEF_MODE);
 

@@ -7,9 +7,9 @@
 
 INCLUDE_ASM("object/railmodifier", add__9cRailLinkP9cRailLink);
 
-INCLUDE_ASM("object/railmodifier", func_0035B690);
+INCLUDE_ASM("object/railmodifier", append__9cRailLinkP9cRailLink);
 
-INCLUDE_ASM("object/railmodifier", func_0035B6D0);
+INCLUDE_ASM("object/railmodifier", unlink__9cRailLink);
 
 INCLUDE_ASM("object/railmodifier", __13cRailModifierRC12tAddRailDataP15tInstanceRecord);
 

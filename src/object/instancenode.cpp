@@ -30,7 +30,7 @@ cInstanceNode::cInstanceNode(const int id, cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/instancenode", func_0034FBF0);
+INCLUDE_ASM("object/instancenode", _$_13cInstanceNode);
 
 INCLUDE_ASM("object/instancenode", setActiveNode__13cInstanceNodeP15tInstanceRecord);
 #ifdef SKIP_ASM

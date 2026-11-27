@@ -24,7 +24,7 @@ cTransitionMan::cTransitionMan(const int id, int viewIndex)
 }
 #endif
 
-INCLUDE_ASM("visualfx/transitionman", func_002E42D0);
+INCLUDE_ASM("visualfx/transitionman", _$_14cTransitionMan);
 
 INCLUDE_ASM("visualfx/transitionman", StartTransition__14cTransitionMan20eTransitionInitiatorP14cTransitionObjT2fffbPf);
 

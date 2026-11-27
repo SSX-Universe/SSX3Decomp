@@ -16,7 +16,7 @@ cDataManager::cDataManager(int memFlags, int maxDataInstances)
 }
 #endif
 
-INCLUDE_ASM("scripter/datamanager", func_002758C0);
+INCLUDE_ASM("scripter/datamanager", _$_12cDataManager);
 
 INCLUDE_ASM("scripter/datamanager", AttachData__12cDataManagerPCcPvi);
 #ifdef SKIP_ASM

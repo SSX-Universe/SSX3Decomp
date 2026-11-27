@@ -203,9 +203,9 @@ void cBankMonitorInstance::Pause()
 }
 #endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002ACB30);
+INCLUDE_ASM("sound/bankmonitor", Resume__20cBankMonitorInstance);
 
-INCLUDE_ASM("sound/bankmonitor", func_002ACB80);
+INCLUDE_ASM("sound/bankmonitor", Fade__20cBankMonitorInstancefib);
 
 INCLUDE_ASM("sound/bankmonitor", __12cBankMonitor14eSOUNDDEF_MODE);
 
@@ -250,7 +250,7 @@ INCLUDE_ASM("sound/bankmonitor", func_002AD410);
 
 INCLUDE_ASM("sound/bankmonitor", func_002AD4D8);
 
-INCLUDE_ASM("sound/bankmonitor", func_002AD550);
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_GetHandle__12cBankMonitori12eMonitorType);
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_StopHandle__12cBankMonitorif12eMonitorType);
 

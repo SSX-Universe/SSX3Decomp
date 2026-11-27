@@ -9,7 +9,7 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", func_00136DE0);
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", step__14cWipeoutMotion);
 
-INCLUDE_ASM("ai/motion/wipeoutmotion", func_00136EE0);
+INCLUDE_ASM("ai/motion/wipeoutmotion", resolve__14cWipeoutMotion);
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", loseFocus__14cWipeoutMotion12eMotionState);
 #ifdef SKIP_ASM

@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("ai/control/spincontrol", gainFocus__12cSpinControl13eControlState);
 
-INCLUDE_ASM("ai/control/spincontrol", func_00133308);
+INCLUDE_ASM("ai/control/spincontrol", update__12cSpinControlRC8tSpinCmd);
 
 INCLUDE_ASM("ai/control/spincontrol", loseFocus__12cSpinControl13eControlState);
 

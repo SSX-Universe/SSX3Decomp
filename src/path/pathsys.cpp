@@ -11,7 +11,7 @@ INCLUDE_ASM("path/pathsys", func_0026AA80);
 
 INCLUDE_ASM("path/pathsys", func_0026AB20);
 
-INCLUDE_ASM("path/pathsys", func_0026AC48);
+INCLUDE_ASM("path/pathsys", getLength__C5cPath);
 
 INCLUDE_ASM("path/pathsys", func_0026AC88);
 
@@ -44,7 +44,7 @@ void cPathSys::loadPaths(const char* fileName)
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_0026ADE8);
+INCLUDE_ASM("path/pathsys", saveFilename__8cPathSysPCc);
 
 INCLUDE_ASM("path/pathsys", resolvePaths__8cPathSys);
 #ifdef SKIP_ASM

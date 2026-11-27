@@ -19,7 +19,7 @@ cWScriptMission::cWScriptMission(cWScriptMan* manager, unsigned int processId, c
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptmission", func_003071C8);
+INCLUDE_ASM("wscript/wscriptmission", _$_15cWScriptMission);
 
 INCLUDE_ASM("wscript/wscriptmission", processStart__15cWScriptMission);
 #ifdef SKIP_ASM

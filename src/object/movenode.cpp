@@ -510,9 +510,9 @@ cPositionModifier::cPositionModifier(const t4Vector& position)
 }
 #endif
 
-INCLUDE_ASM("object/movenode", func_00356F10);
+INCLUDE_ASM("object/movenode", __17cPositionModifierRC8t4Matrix);
 
-INCLUDE_ASM("object/movenode", func_00356F68);
+INCLUDE_ASM("object/movenode", __17cPositionModifierP14cBxReplayFrame);
 
 INCLUDE_RODATA("object/movenode", D_0048E9D8);
 

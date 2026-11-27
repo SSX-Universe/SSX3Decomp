@@ -44,7 +44,7 @@ tConfirmElement* cPopupInfo::getPopupConfirmation(int index)
 
 INCLUDE_ASM("fe/fepopup", __12cScreenPopupP9cUIEngineP8cUIState);
 
-INCLUDE_ASM("fe/fepopup", func_001C5A90);
+INCLUDE_ASM("fe/fepopup", _$_12cScreenPopup);
 
 INCLUDE_ASM("fe/fepopup", onCreateScreen__12cScreenPopup);
 #ifdef SKIP_ASM

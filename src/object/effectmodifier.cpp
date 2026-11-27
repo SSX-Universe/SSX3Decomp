@@ -83,7 +83,7 @@ INCLUDE_ASM("object/effectmodifier", __17cParticleModifierP13tParticleDataP15tIn
 
 INCLUDE_ASM("object/effectmodifier", __17cParticleModifierP14cBxReplayFrame);
 
-INCLUDE_ASM("object/effectmodifier", func_00345AD0);
+INCLUDE_ASM("object/effectmodifier", _$_17cParticleModifier);
 
 INCLUDE_ASM("object/effectmodifier", update__17cParticleModifier);
 #ifdef SKIP_ASM

@@ -18,7 +18,7 @@ cCameraController::cCameraController(cCamera* camera)
 }
 #endif
 
-INCLUDE_ASM("camera/cameracontroller", func_0015CC10);
+INCLUDE_ASM("camera/cameracontroller", _$_17cCameraController);
 
 INCLUDE_ASM("camera/cameracontroller", snap__17cCameraControlleri);
 #ifdef SKIP_ASM
@@ -66,7 +66,7 @@ cManualCameraController::cManualCameraController(cCamera* camera)
 }
 #endif
 
-INCLUDE_ASM("camera/cameracontroller", func_0015CE10);
+INCLUDE_ASM("camera/cameracontroller", _$_23cManualCameraController);
 
 INCLUDE_ASM("camera/cameracontroller", snap__23cManualCameraControlleri);
 #ifdef SKIP_ASM

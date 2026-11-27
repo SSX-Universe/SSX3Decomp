@@ -980,7 +980,7 @@ void cRiderMetrix::updateStaticHUD()
     {
         if (!HUDfx[kHFX_AirUber].isFree())
         {
-            cAudioInterface::bxAudio()->func_0029B3C0(Rider);
+            cAudioInterface::bxAudio()->EndUberSpin(Rider);
         }
         removeHUDfx(kHFX_AirUber);
     }

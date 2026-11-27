@@ -77,7 +77,7 @@ cDynamicMemMan::cDynamicMemMan()
 }
 #endif
 
-INCLUDE_ASM("bx/dlmall", func_0031FF38);
+INCLUDE_ASM("bx/dlmall", _$_14cDynamicMemMan);
 
 INCLUDE_ASM("bx/dlmall", init__14cDynamicMemManPvUi);
 #ifdef SKIP_ASM

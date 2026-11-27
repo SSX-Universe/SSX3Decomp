@@ -11,9 +11,9 @@ tDrop::tDrop()
 
 INCLUDE_ASM("visualfx/splashfx", init__5tDropG8t2VectorRC8t2Vector);
 
-INCLUDE_ASM("visualfx/splashfx", func_002F2810);
+INCLUDE_ASM("visualfx/splashfx", update__5tDropf);
 
-INCLUDE_ASM("visualfx/splashfx", func_002F2C30);
+INCLUDE_ASM("visualfx/splashfx", render__5tDropR8t2Vector);
 
 INCLUDE_ASM("visualfx/splashfx", __8tCrystal);
 #ifdef SKIP_ASM
@@ -23,11 +23,11 @@ tCrystal::tCrystal()
 }
 #endif
 
-INCLUDE_ASM("visualfx/splashfx", func_002F2D70);
+INCLUDE_ASM("visualfx/splashfx", init__8tCrystalG8t2Vectori);
 
-INCLUDE_ASM("visualfx/splashfx", func_002F3030);
+INCLUDE_ASM("visualfx/splashfx", update__8tCrystalf);
 
-INCLUDE_ASM("visualfx/splashfx", func_002F3418);
+INCLUDE_ASM("visualfx/splashfx", render__8tCrystalR8t2Vector);
 
 INCLUDE_ASM("visualfx/splashfx", __14cSplashManagerii);
 #ifdef SKIP_ASM

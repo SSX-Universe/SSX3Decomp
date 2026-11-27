@@ -24,7 +24,7 @@ void cUIThread::deleteThread()
 }
 #endif
 
-INCLUDE_ASM("ui/uiscreen", func_0039C558);
+INCLUDE_ASM("ui/uiscreen", _$_9cUIScreen);
 
 INCLUDE_ASM("ui/uiscreen", setData__9cUIScreenP15tUIScreenHeader);
 #ifdef SKIP_ASM
