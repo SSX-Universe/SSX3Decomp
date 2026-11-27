@@ -52,6 +52,9 @@ public:
     void RiderDeleted(cRider* rider);
     void StopRiderSound(cRider* rider);
     void PlayAniTag(cRider* rider, int tag);
+    void BindingsOn(cRider* rider);
+    void BindingsOff(cRider* rider);
+    void UndoBindings(cRider* rider);
     int BEAudioModeToAudioMode(unsigned char mode);
     // A volume setting from 0 to 11 as a level from 0 to 1.
     float Volume2Float(int volume);

@@ -265,6 +265,19 @@ void cSSXAudio::RiderDeleted(cRider* rider)
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", PlayAniTag__9cSSXAudioP6cRideri);
+#ifdef SKIP_ASM
+// The sounds that animation tags 80-82 ask for.
+void cSSXAudio::PlayAniTag(cRider* rider, int tag)
+{
+    if (tag == 80) {
+        BindingsOff(rider);
+    } else if (tag == 81) {
+        BindingsOn(rider);
+    } else if (tag == 82) {
+        UndoBindings(rider);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", PauseAudio__9cSSXAudio);
 
