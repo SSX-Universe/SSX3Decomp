@@ -2427,6 +2427,7 @@ Restart__19cScriptPlayerEntity = 0x00273F68; //type:func
 Update__19cScriptPlayerEntityfffb = 0x00274100; //type:func
 SetEntityComm__19cScriptPlayerEntityP16cInSeqCommEntity = 0x00274240; //type:func
 GetChannel__19cScriptPlayerEntityi = 0x002742C8; //type:func
+GetHeader__19cScriptPlayerEntityi = 0x002742E0; //type:func
 GetScriptLength__19cScriptPlayerEntity = 0x00274348; //type:func
 GetCurrVariation__19cScriptPlayerEntity = 0x00274380; //type:func
 GetNumVariations__19cScriptPlayerEntity = 0x00274388; //type:func

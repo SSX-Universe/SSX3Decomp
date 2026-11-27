@@ -1390,6 +1390,12 @@ INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraManagerFrame__FP19cScriptPla
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXActorHeader__FP19cScriptPlayerEntity);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXActorHeader__FP19cScriptPlayerEntityi);
+#ifdef SKIP_ASM
+tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* entity, int variation)
+{
+    return reinterpret_cast<tSSXHeaderActor*>(const_cast<char*>(entity->GetHeader(variation)));
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C980);
 

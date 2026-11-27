@@ -380,7 +380,7 @@ cScriptPlayerChannel* cScriptPlayerEntity::GetChannel(int index)
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_002742E0);
+INCLUDE_ASM("inseq/inseq", GetHeader__19cScriptPlayerEntityi);
 
 INCLUDE_ASM("inseq/inseq", func_00274318);
 

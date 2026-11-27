@@ -83,6 +83,8 @@ public:
 
     cScriptPlayerMain* GetOwner() { return mpOwner; }
     const char* GetHeader() { return mpHeader; }
+    // The header of one variation, or 0 if its block is older than version 9.
+    const char* GetHeader(int variation);
     int GetType();
 };
 
@@ -175,6 +177,11 @@ struct tSSXHeaderCameraManager {
 };
 
 tSSXHeaderCameraManager* GetSSXCameraManagerHeader(cScriptPlayerEntity* entity);
+
+// The actor script header; its members aren't declared yet.
+struct tSSXHeaderActor;
+
+tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* entity, int variation);
 
 class cScriptObjCameraManager;
 
