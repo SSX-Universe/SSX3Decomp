@@ -119,6 +119,13 @@ public:
     void setScale(cUIText* pText);
     void AddCharacterEdit();
     void AddAsciiEdit(char ch);
+    // Moves the cursor right, staying within the character limit.
+    void cursorRight()
+    {
+        if (miCursorPos < miMaxCharacters - 1) {
+            miCursorPos++;
+        }
+    }
     // The character each key types: capitals and digits, and the other set (symbols and small letters).
     static char m_KeyValues[eKeyboard_Count];
     static char m_AltValues[eKeyboard_Count];
@@ -151,7 +158,8 @@ public:
     /* 0xB4 */ char mszViewableString[64];
     /* 0xF4 */ char mszPasswordString[64];
     /* 0x134 */ int miCursorPos;
-    /* 0x138 */ char Unknown138[0x8];
+    /* 0x138 */ int miViewableStartIndex; // PSP 0x128
+    /* 0x13C */ int miViewableEndIndex;
     /* 0x140 */ int miCurrentKey;
     /* 0x144 */ eKeyStateType meSkipState;
     /* 0x148 */ bool mbRegular[84];
