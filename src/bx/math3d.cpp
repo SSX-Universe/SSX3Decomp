@@ -1,5 +1,13 @@
 #include "common.h"
 #include "eamath.h"
+#include "animation/animmodel.h"
+
+// The arcsine/arctangent polynomial shared by fASin and fATan, in small data (unnamed; see
+// docs/unnamed_symbols.md).
+extern float D_004A3EE0;
+extern float D_004A3EE4;
+extern float D_004A3EE8;
+extern float D_004A3EEC;
 
 // bx/math3d.cpp (the July 17 prototype asserts name it): 3D math helpers and, on the PS2, the out-of-line
 // EA::Math functions (fSinCos, fSin, fCos, fASin, fATan).
@@ -25,6 +33,50 @@ INCLUDE_ASM("bx/math3d", func_0031BB30);
 INCLUDE_ASM("bx/math3d", func_0031BCB0);
 
 INCLUDE_ASM("bx/math3d", fSinCos__Q22EA4MathfRfT2);
+#ifdef SKIP_ASM
+// The quarter-turn reduction of fSin, then the sine polynomial once; the cosine is sqrt(1 - sine^2), and the
+// quadrant picks which is which and their signs.
+void EA::Math::fSinCos(float angle, float& sine, float& cosine)
+{
+    float turns = angle * (2.0f / kPi);
+    if (angle < 0.0f) {
+        turns -= 0.5f;
+    } else {
+        turns += 0.5f;
+    }
+    int quadrant;
+    asm("cvt.w.s %0, %0\n\t"
+        "mfc1 %1, %0\n\t"
+        "cvt.s.w %0, %0"
+        : "+f"(turns), "=r"(quadrant));
+    angle -= turns * (kPi / 2.0f);
+    float x2 = angle * angle;
+    float s = x2 * 2.7557323e-06f;
+    s = (s + -0.00019841273f) * x2;
+    s = (s + 1.0f / 120.0f) * x2;
+    s = (s + -1.0f / 6.0f) * x2;
+    s = (s + 1.0f) * angle;
+    float c = fSqrt(1.0f - s * s);
+    switch (quadrant & 3) {
+    case 0:
+        sine = s;
+        cosine = c;
+        break;
+    case 1:
+        sine = c;
+        cosine = -s;
+        break;
+    case 2:
+        sine = -s;
+        cosine = -c;
+        break;
+    case 3:
+        sine = -c;
+        cosine = s;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/math3d", fSin__Q22EA4Mathf);
 #ifdef SKIP_ASM
@@ -109,14 +161,41 @@ float EA::Math::fCos(float x)
 #endif
 
 INCLUDE_ASM("bx/math3d", fASin__Q22EA4Mathf);
+#ifdef SKIP_ASM
+// 96.31%: the first branch's coefficient load order differs, as in fATan (docs/problematic_functions.md).
+// The arcsine by polynomial (the same coefficients as fATan). Beyond 1/sqrt(2) in magnitude it works from
+// sqrt(1 - x*x) and measures from a quarter turn.
+float EA::Math::fASin(float x)
+{
+    if (x < -0.70710677f) {
+        float c0 = D_004A3EE0;
+        float c1 = D_004A3EE4;
+        float c2 = D_004A3EE8;
+        float c3 = D_004A3EEC;
+        float t = 1.0f - x * x;
+        x = fSqrt(t);
+        return x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
+    }
+    if (x > 0.70710677f) {
+        float c0 = D_004A3EE0;
+        float c1 = D_004A3EE4;
+        float c2 = D_004A3EE8;
+        float c3 = D_004A3EEC;
+        float t = 1.0f - x * x;
+        x = fSqrt(t);
+        return kPi / 2.0f - x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
+    }
+    float c0 = D_004A3EE0;
+    float c1 = D_004A3EE4;
+    float c2 = D_004A3EE8;
+    float c3 = D_004A3EEC;
+    float t = x * x;
+    return t * (c0 + t * (c1 + t * (c2 + t * c3))) * x + x;
+}
+#endif
 
 INCLUDE_ASM("bx/math3d", fATan__Q22EA4Mathf);
 #ifdef SKIP_ASM
-// The polynomial of fATan, in small data (unnamed; see docs/unnamed_symbols.md).
-extern float D_004A3EE0;
-extern float D_004A3EE4;
-extern float D_004A3EE8;
-extern float D_004A3EEC;
 
 // The arctangent as the arcsine of x / sqrt(1 + x*x), by polynomial. Beyond 1 in magnitude it works from the
 // complement, 1 / sqrt(1 + x*x), and measures from a quarter turn.

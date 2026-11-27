@@ -10,10 +10,10 @@ EA's math lives in `EA::Math` (names from the PSP debug map). On the PS2, five o
 
 | Function | PS2 address | State | Source of the name |
 |---|---|---|---|
-| `fSinCos(float, float&, float&)` | 0x0031BE50 | asm (named 2026-11-28) | PSP map; same registers on the EE ($f12, $a0, $a1) |
+| `fSinCos(float, float&, float&)` | 0x0031BE50 | **matches** (2026-11-28) | PSP map; same registers on the EE ($f12, $a0, $a1) |
 | `fSin(float)` | 0x0031BF60 | **matches** | PSP map |
 | `fCos(float)` | 0x0031C040 | **matches** (2026-11-28) | PSP map |
-| `fASin(float)` | 0x0031C128 | asm (named 2026-11-28) | PSP map; arcsine body (±1/√2 split, fATan's polynomial) |
+| `fASin(float)` | 0x0031C128 | 96.31%, same behaviour (fATan's delay-slot issue) | PSP map; arcsine body (±1/√2 split, fATan's polynomial) |
 | `fATan(float)` | 0x0031C228 | 96.84%, same behaviour | PSP map |
 
 Inline on the PS2 (in `eamath.h`): `fAbs`, `fSqrt`, `fTrunc`, `fFloor`, `fCeil`, `fMin`, `fMax`, `fExp`, `fLog`,
@@ -102,4 +102,4 @@ DevvyDont's decomp (`~/devvy-ssx3`, reference only) does the same thing in subst
 - getInvertScale (93.92%) and getOffAxisScale (98.08%): float register allocation.
 - The rest of math3d: the matrix inverse (0x31B6C8), 0x31B748/0x31B7A8, the two slerps (0x31B9B0, 0x31BB30) and
   0x31BCB0 are unnamed; the PSP keeps them inline.
-- fSinCos and fASin are named but not decompiled yet.
+- fASin at 96.31%: the same delay-slot load order as fATan, in its first branch. Solving one should solve both.

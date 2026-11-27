@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,030 | 20.06% |
-| Partial | 65 | 0.43% |
-| Not started | 12,012 | 79.51% |
+| Matching | 3,031 | 20.06% |
+| Partial | 66 | 0.44% |
+| Not started | 12,010 | 79.50% |
 | **Total** | **15,107** | |
 
-Code matched: 281,832 of 3,322,456 bytes (8.48%).
+Code matched: 282,104 of 3,322,456 bytes (8.49%).
 
 ## Per-file summary
 
@@ -157,6 +157,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/railslidecontrol` | 5 | 0 | 2 | 7 |
 | `ai/motion/wipeoutmotion` | 5 | 0 | 9 | 14 |
 | `be/beintcharacter` | 5 | 0 | 3 | 8 |
+| `bx/math3d` | 3 | 2 | 10 | 15 |
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `fe/ovstateprofile` | 5 | 0 | 8 | 13 |
 | `input/inputmap` | 5 | 0 | 2 | 7 |
@@ -187,7 +188,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/handplantmotion` | 2 | 1 | 3 | 6 |
 | `animation/animdatabase` | 3 | 0 | 7 | 10 |
 | `be/beintbagt` | 3 | 0 | 19 | 22 |
-| `bx/math3d` | 2 | 1 | 12 | 15 |
 | `bx/memblockman` | 3 | 0 | 3 | 6 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `intersect/worldsphtree` | 3 | 0 | 2 | 5 |
@@ -6179,13 +6179,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/math3d`
 
-2 matching, 1 partial, 12 not started (15 total)
+3 matching, 2 partial, 10 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `EA::Math::fSinCos(float, float &, float &)` | Matching | 99.91% | 272 |
 | `EA::Math::fSin(float)` | Matching | 99.84% | 224 |
 | `EA::Math::fCos(float)` | Matching | 98.12% | 232 |
 | `EA::Math::fATan(float)` | Partial | 96.84% | 296 |
+| `EA::Math::fASin(float)` | Partial | 96.31% | 256 |
 
 ### `bx/md5`
 
