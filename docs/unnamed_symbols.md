@@ -163,3 +163,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_00294F78__9cSSXAudioi` (0x00294F78): cSSXAudio method taking an int; cOVStateHiScoreList::onCreateScreen calls it with 0xE.
 
 - `0x00190A08` `cFEStateRiderBio::func_00190A08()` and `0x00190CD8` `cFEStateRiderBio::func_00190CD8()` (fe/festateriderbio): called at the end of `onCreateScreen` to fill the screen.
+- `0x00266DF8` `func_00266DF8(void*)` and `0x004A33F4` `D_004A33F4` (gp+0x304): cGameComm::displayError passes the global to the function when it is set (the PSP calls stopSyncInput at that point).
+- `0x00258CB0` `cGameComm::func_00258CB0()`: called by displayError before it drops the connection.

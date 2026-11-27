@@ -40,6 +40,8 @@ enum tGameComm {
 
 // Unnamed (see docs/unnamed_symbols.md).
 void func_0031AD18();
+void func_00266DF8(void* object);
+extern void* D_004A33F4;
 
 // The in-race network session. Size 0x5F0 on the PS2 (0x101C in the PSP build). Only the members used by decompiled code are declared.
 class cGameComm {
@@ -68,6 +70,8 @@ public:
     float getLatency();
     void setUnPauseTimer();
     void updateDisplayError();
+    void displayError();
+    void func_00258CB0(); // see docs/unnamed_symbols.md
     bool isOverlayTimeout() const { return mOverlayTimeout == 0; }
     bool isPauseTimeout() const
     {
@@ -82,11 +86,17 @@ public:
     /* 0x000 */ bool mConnected;
     /* 0x004 */ bool mError;
     /* 0x008 */ int mDisplayError;
-    /* 0x00C */ char Unknown00C[0x4];
+    /* 0x00C */ bool mDesync;
     /* 0x010 */ bool mLocalDisconnected;
-    /* 0x014 */ char Unknown014[0x24];
+    /* 0x014 */ char Unknown014[0x10];
+    /* 0x024 */ int mCheating[2];
+    /* 0x02C */ char Unknown02C[0x4];
+    /* 0x030 */ bool b_preGameDisconnect;
+    /* 0x034 */ char Unknown034[0x4];
     /* 0x038 */ int LocalEndSec; // when this machine disconnected, in seconds (descriptive name)
-    /* 0x03C */ char Unknown03C[0xC];
+    /* 0x03C */ char Unknown03C[0x4];
+    /* 0x040 */ bool m_bInGame;
+    /* 0x044 */ char Unknown044[0x4];
     /* 0x048 */ bool mAlone;
     /* 0x04C */ char Unknown04C[0x18];
     /* 0x064 */ int mOverlayTimeout; // PSP 0x9C
@@ -97,7 +107,10 @@ public:
     /* 0x07C */ bool mGameStartGate;
     /* 0x080 */ bool mRaceInProgress;
     /* 0x084 */ bool mWaitingMessage;
-    /* 0x088 */ char Unknown088[0x24];
+    /* 0x088 */ bool mRemoteExitGame;
+    /* 0x08C */ char Unknown08C[0x14];
+    /* 0x0A0 */ bool mRemoteFinishedRace;
+    /* 0x0A4 */ char Unknown0A4[0x8];
     /* 0x0AC */ bool Unknown0AC; // when set, updateDisplayError does nothing
     /* 0x0B0 */ char Unknown0B0[0x64];
     /* 0x114 */ float mNetLatency[2];
@@ -109,7 +122,8 @@ public:
     /* 0x130 */ int mAsyncWriteSize;
     /* 0x134 */ char Unknown134[0x230];
     /* 0x364 */ tGameCommQueue mWriteQueue;
-    /* 0x3EC */ char Unknown3EC[0x10];
+    /* 0x3EC */ char Unknown3EC[0xC];
+    /* 0x3F8 */ int mUnPauseFlag;
     /* 0x3FC */ int mUnPauseTimer; // PSP 0xC40
     /* 0x400 */ char Unknown400[0x1F0];
 
