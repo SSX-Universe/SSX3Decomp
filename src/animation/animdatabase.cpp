@@ -44,6 +44,14 @@ void cAdfDataSource::populateFromData(void* data)
 #endif
 
 INCLUDE_ASM("animation/animdatabase", _$_14cAdfDataSource);
+#ifdef SKIP_ASM
+cAdfDataSource::~cAdfDataSource()
+{
+    if (Data) {
+        delete[] static_cast<char*>(Data);
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animdatabase", getFramePartData__C14cAdfDataSourcePfPC16tAnimSourceFrameiii);
 
