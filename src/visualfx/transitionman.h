@@ -41,6 +41,7 @@ class cTransitionMan : public cObjNode, public cScriptObjTransition {
 public:
     cTransitionMan(const int id, int viewIndex);
     virtual ~cTransitionMan();
+    virtual void OnStartObjectUse(int playerId);
     virtual void OnEndObjectUse(int playerId);
     void EndTransition();
     void PauseTransition(bool pause);

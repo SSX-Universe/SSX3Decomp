@@ -1,6 +1,7 @@
 #include "common.h"
 #include "visualfx/transitionman.h"
 #include "render/graphicsman.h"
+#include "scripter/ssxscriptengine.h"
 
 INCLUDE_ASM("visualfx/transitionman", __14cTransitionManii);
 #ifdef SKIP_ASM
@@ -112,6 +113,25 @@ INCLUDE_ASM("visualfx/transitionman", update__14cTransitionMan);
 INCLUDE_ASM("visualfx/transitionman", render__14cTransitionMan);
 
 INCLUDE_ASM("visualfx/transitionman", OnStartObjectUse__14cTransitionMani);
+#ifdef SKIP_ASM
+// Starts the transition the script asked for.
+void cTransitionMan::OnStartObjectUse(int playerId)
+{
+    cScriptObjTransition::OnStartObjectUse(playerId);
+    tScriptObjTransitionInfo* info = GetTransitionInfo();
+    if (mInfo.transition != keScriptTransition_CrossFade) {
+        StartTransition(eTransitionInitiator_NIS,
+                        ScriptEngine->MakeTransitionObject(mInfo.transition, mInfo.transitionColour),
+                        ScriptEngine->MakeTransitionObject(mInfo.transition, mInfo.transitionColour),
+                        mInfo.outTime, mInfo.holdTime, mInfo.inTime, false, 0);
+    } else {
+        StartTransitionScreenGrab(eTransitionInitiator_NIS,
+                                  ScriptEngine->MakeTransitionObject(mInfo.transition, mInfo.transitionColour),
+                                  mInfo.outTime, 0);
+    }
+    mfCurrentTime = info->currTime;
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", OnEndObjectUse__14cTransitionMani);
 #ifdef SKIP_ASM
