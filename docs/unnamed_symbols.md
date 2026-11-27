@@ -148,3 +148,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - func_003E5398: unnamed C library function (asm/2E6290), called with 0 after SYNCTASK_run in cMoviePlayer::syncPlay, cGame::load and cGame::loadTrack; the PSP syncPlay calls sceKernelCheckCallback there. Declared in include/synctask.h.
 - `func_00153688` (be/beintmission): `cBEMissionInterface` method taking (profile, character, peak); adds up the collectibles that career has at the peak's locations. It carried the name of `getCurrentCollectForPeak(int, eBEPeakID)`, which belongs to 0x001535C0 (the one that looks up the profile and character itself). Not in the PSP build.
 - `D_00450DD4` (.data, int): cDataManager::AttachData saves it, zeroes it around BIG_sizeofheader and restores it. Name unknown.
+- `D_004A3EE0` to `D_004A3EEC` (small data): the four polynomial coefficients of EA::Math::fATan (0.1677023, 0.0676585, 0.052005, 0.0549847).
