@@ -57,6 +57,53 @@ INCLUDE_RODATA("ui/uivector", D_004940E8);
 INCLUDE_RODATA("ui/uivector", D_004940F8);
 
 INCLUDE_ASM("ui/uivector", setChannelData__9cUIVectorUsf);
+#ifdef SKIP_ASM
+// Channels from 21 up animate the vertices, nine per vertex: position, texture coordinates, then colour.
+void cUIVector::setChannelData(unsigned short channel, float value)
+{
+    if (mpVertexPosition == 0) {
+        return;
+    }
+    if (channel >= 21) {
+        channel -= 21;
+        unsigned short vertex = channel / 9u;
+        if (vertex < mAttrVector.mNumVertices) {
+            unsigned short component = channel % 9u;
+            switch (component) {
+            case 0:
+                mpVertexPosition[vertex].x = value;
+                break;
+            case 1:
+                mpVertexPosition[vertex].y = value;
+                break;
+            case 2:
+                mpVertexPosition[vertex].z = value;
+                break;
+            case 3:
+                mpUV[vertex].x = value;
+                break;
+            case 4:
+                mpUV[vertex].y = value;
+                break;
+            case 5:
+                mpVertexColour[vertex].A = value;
+                break;
+            case 6:
+                mpVertexColour[vertex].R = value;
+                break;
+            case 7:
+                mpVertexColour[vertex].G = value;
+                break;
+            case 8:
+                mpVertexColour[vertex].B = value;
+                break;
+            }
+        }
+    } else {
+        cUIThing::setChannelData(channel, value);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uivector", setChannelDataKCP__9cUIVectorUiPs);
 
