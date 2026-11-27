@@ -34,6 +34,7 @@ public:
     cMultiSplineModifier(const tAddMultiSplineData& data, tInstanceRecord* instance);
     virtual ~cMultiSplineModifier();
     const t4Matrix* getRootTransform(tInstanceRecord* instance);
+    const t4Matrix* getAnimMats(tInstanceRecord* instance);
     void incFocusCount(tInstanceRecord* instance);
     void decFocusCount(tInstanceRecord* instance);
     int getFocusCount() const { return FocusCount; }
@@ -51,7 +52,8 @@ public:
     /* 0x18 */ char Unknown18[0x18];
     /* 0x30 */ bool RootTransformDirty;
     /* 0x34 */ int FocusCount;
-    /* 0x38 */ char Unknown38[0x8];  // AnimMats, Nodes (PSP 0x50, 0x54)
+    /* 0x38 */ t4Matrix* AnimMats;  // PSP 0x50
+    /* 0x3C */ char Unknown3C[0x4];  // Nodes (PSP 0x54)
     /* 0x40 */ tInstanceRecord* Instance; // PSP 0x58
     /* 0x44 */ tInstanceRecord** NodeInst; // PSP 0x5C
     /* 0x48 */ cSpline Spline; // PSP 0x60
