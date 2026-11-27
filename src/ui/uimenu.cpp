@@ -39,6 +39,34 @@ void cUIMenu::setInputMap(char map)
 INCLUDE_ASM("ui/uimenu", getNext__7cUIMenu);
 
 INCLUDE_ASM("ui/uimenu", getPrev__7cUIMenu);
+#ifdef SKIP_ASM
+// The previous item that can take the highlight, wrapping to the last one if the menu wraps. Returns the
+// selected index if it reaches the top of a menu that doesn't wrap.
+unsigned char cUIMenu::getPrev()
+{
+    unsigned char count = mScrollItemNum;
+    unsigned char i = mScrollItemCurrent - 1;
+    do {
+        if (i != 0xFF) {
+            if (mScrollMenu) {
+                if (getScreen()->getParentState()->onWidgetMenu(this, 1, i)) {
+                    return i;
+                }
+            } else {
+                if (!static_cast<cUIThing*>(mList.getByIndex(i))->isStatic()) {
+                    return i;
+                }
+            }
+            i--;
+        } else if (isWrap()) {
+            i = mScrollItemNum - 1;
+        } else {
+            return mScrollItemCurrent;
+        }
+    } while (count-- != 0);
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uimenu", setSelected__7cUIMenuP8cUIThingb);
 
