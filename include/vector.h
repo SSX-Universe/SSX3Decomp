@@ -30,6 +30,8 @@ struct t3Vector {
 // anonymous union and has static Zero/Origin/XAxis/YAxis/ZAxis constants. Size 0x10, 16-byte aligned (the PS2
 // build copies it with lq/sq).
 struct __attribute__((aligned(16))) t4Vector {
+    t4Vector() {} // empty in the original too: arrays of vectors run a constructor loop
+
     /* 0x0 */ float x;
     /* 0x4 */ float y;
     /* 0x8 */ float z;
@@ -143,9 +145,10 @@ struct tBoundBox {
 };
 
 // Only the size is declared so far: the PSP build derives t4Matrix from t4mat, whose rows aren't in its debug
-// info. Size 0x40.
-struct t4Matrix {
-    /* 0x00 */ t4Vector Unknown00[4];
+// info. Size 0x40, 16-byte aligned. The rows are plain floats: retail constructs matrices without the loop
+// that four t4Vectors would need.
+struct __attribute__((aligned(16))) t4Matrix {
+    /* 0x00 */ float Unknown00[4][4];
 
     static const t4Matrix Identity;
 
