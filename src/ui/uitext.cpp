@@ -37,6 +37,28 @@ cFont* cUIText::getFont()
 #endif
 
 INCLUDE_ASM("ui/uitext", updateLocale__7cUIText);
+#ifdef SKIP_ASM
+// Looks the string up again in the current language.
+void cUIText::updateLocale()
+{
+    if (mStringID == 0) {
+        return;
+    }
+    cUILocaleInterface* locale = getScreen()->getEngine()->getLocaleInterface();
+    if (locale == 0) {
+        return;
+    }
+    unsigned short* string = locale->getStringByHash(mStringID);
+    if (string) {
+        if (isWrap() || isEllipses()) {
+            setUnicodeStringWrap(string);
+        } else {
+            setUnicodeStringPrivate(string);
+        }
+    }
+    setCached(true);
+}
+#endif
 
 INCLUDE_ASM("ui/uitext", render2D__7cUITextff);
 
