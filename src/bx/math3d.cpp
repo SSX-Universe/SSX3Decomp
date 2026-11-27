@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/math3d.h"
 #include "eamath.h"
 #include "animation/animmodel.h"
 
@@ -13,6 +14,13 @@ extern float D_004A3EEC;
 // EA::Math functions (fSinCos, fSin, fCos, fASin, fATan).
 
 INCLUDE_ASM("bx/math3d", det2x2__Fffff);
+#ifdef SKIP_ASM
+// The 2x2 determinant, row by row.
+float det2x2(float a, float b, float c, float d)
+{
+    return a * d - b * c;
+}
+#endif
 
 INCLUDE_ASM("bx/math3d", det3x3__Ffffffffff);
 
