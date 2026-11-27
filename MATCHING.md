@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,014 | 19.95% |
+| Matching | 3,015 | 19.96% |
 | Partial | 66 | 0.44% |
-| Not started | 12,027 | 79.61% |
+| Not started | 12,026 | 79.61% |
 | **Total** | **15,107** | |
 
-Code matched: 277,608 of 3,322,348 bytes (8.36%).
+Code matched: 278,080 of 3,322,348 bytes (8.37%).
 
 ## Per-file summary
 
@@ -139,6 +139,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `ui/uimenu` | 7 | 0 | 7 | 14 |
 | `visualfx/crowdrender2d` | 3 | 4 | 1 | 8 |
+| `ai/control/gatecontrol` | 6 | 0 | 2 | 8 |
 | `ai/focusbox` | 6 | 0 | 1 | 7 |
 | `be/beintecon` | 4 | 2 | 10 | 16 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
@@ -152,7 +153,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/worldlightman` | 6 | 0 | 6 | 12 |
 | `ai/airpredictor` | 5 | 0 | 1 | 6 |
 | `ai/control/boardpresscontrol` | 5 | 0 | 12 | 17 |
-| `ai/control/gatecontrol` | 5 | 0 | 3 | 8 |
 | `be/beintcharacter` | 5 | 0 | 3 | 8 |
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `fe/ovstateprofile` | 5 | 0 | 8 | 13 |
@@ -5266,7 +5266,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/gatecontrol`
 
-5 matching, 0 partial, 3 not started (8 total)
+6 matching, 0 partial, 2 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5274,6 +5274,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGateControl::doSit(tGateCmd const &)` | Matching | 99.96% | 112 |
 | `cGateControl::isForceLaunch` | Matching | 99.94% | 72 |
 | `cGateControl::isLaunchAllowed` | Matching | 99.90% | 80 |
+| `cGateControl::doGateRock(tGateCmd const &)` | Matching | 99.07% | 472 |
 | `cGateControl::update(tGateCmd const &)` | Matching | 97.92% | 192 |
 
 ### `ai/control/handplantcontrol`

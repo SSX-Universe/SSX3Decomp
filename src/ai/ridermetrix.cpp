@@ -603,35 +603,17 @@ INCLUDE_ASM("ai/ridermetrix", updateStaticHUD__12cRiderMetrix);
 #ifdef SKIP_ASM
 int AITick(); // the AI tick count
 
-// rateslide in the PSP build; inlined on PS2. Moves current towards target by at most step.
-static inline float rateslide(float target, float current, float step)
-{
-    float result;
-    if (target + step < current)
-    {
-        result = current - step;
-    }
-    else if (current < target - step)
-    {
-        result = current + step;
-    }
-    else
-    {
-        result = target;
-    }
-    return result;
-}
-
-static inline int rateslide(int target, int current, int step)
+// The PSP's rateslide(int, int, int): moves cur towards target by at most step (inline on the PS2).
+static inline int rateslide(int cur, int target, int step)
 {
     int result;
-    if (target + step < current)
+    if (target + step < cur)
     {
-        result = current - step;
+        result = cur - step;
     }
-    else if (current < target - step)
+    else if (cur < target - step)
     {
-        result = current + step;
+        result = cur + step;
     }
     else
     {
@@ -709,7 +691,7 @@ void cRiderMetrix::updateStaticHUD()
                 float delta = shown - dial;
                 if (delta > 0.5f)
                 {
-                    dial = rateslide(dial, shown - 1.0f, 2.0f / 60.0f);
+                    dial = rateslide(shown - 1.0f, dial, 2.0f / 60.0f);
                     if (dial < 0.0f)
                     {
                         dial += 1.0f;
@@ -717,7 +699,7 @@ void cRiderMetrix::updateStaticHUD()
                 }
                 else if (delta < -0.5f)
                 {
-                    dial = rateslide(dial, shown + 1.0f, 2.0f / 60.0f);
+                    dial = rateslide(shown + 1.0f, dial, 2.0f / 60.0f);
                     if (dial > 1.0f)
                     {
                         dial -= 1.0f;
@@ -725,7 +707,7 @@ void cRiderMetrix::updateStaticHUD()
                 }
                 else
                 {
-                    dial = rateslide(dial, shown, 2.0f / 60.0f);
+                    dial = rateslide(shown, dial, 2.0f / 60.0f);
                 }
             }
             HUDfx[kHFX_StylePointer].setAsync(kHFX_StylePointer, 0, dial, 0);
@@ -928,7 +910,7 @@ void cRiderMetrix::updateStaticHUD()
         {
             target = boost;
         }
-        potentialPower = rateslide(target <? 1.0f, HUDfx[kHFX_PotentialPower].CurDecay / HUDfx[kHFX_PotentialPower].MaxDecay, 1.0f / 60.0f);
+        potentialPower = rateslide(HUDfx[kHFX_PotentialPower].CurDecay / HUDfx[kHFX_PotentialPower].MaxDecay, target <? 1.0f, 1.0f / 60.0f);
     }
     float currentPower;
     if (HUDfx[kHFX_CurrentPower].isFree())
@@ -937,7 +919,7 @@ void cRiderMetrix::updateStaticHUD()
     }
     else
     {
-        currentPower = rateslide(Rider->BoostPowerBar, HUDfx[kHFX_CurrentPower].CurDecay / HUDfx[kHFX_CurrentPower].MaxDecay, 1.0f / 60.0f);
+        currentPower = rateslide(HUDfx[kHFX_CurrentPower].CurDecay / HUDfx[kHFX_CurrentPower].MaxDecay, Rider->BoostPowerBar, 1.0f / 60.0f);
     }
     HUDfx[kHFX_PotentialPower].setAsync(kHFX_PotentialPower, 0, potentialPower, 0);
     HUDfx[kHFX_CurrentPower].setAsync(kHFX_CurrentPower, 0, currentPower, 0);
@@ -953,7 +935,7 @@ void cRiderMetrix::updateStaticHUD()
         }
         int level = (Rider->UberState <? 10) - 1;
         float shown = HUDfx[kHFX_BuildUber].CurDecay / HUDfx[kHFX_BuildUber].MaxDecay;
-        float percent = rateslide((level * (1.0f / 9.0f)) <? 1.0f, shown,
+        float percent = rateslide(shown, (level * (1.0f / 9.0f)) <? 1.0f,
                                   0.4f * (1.0f / 60.0f));
         HUDfx[kHFX_BuildUber].setAsync(kHFX_BuildUber, 0, percent, level);
     }
@@ -972,7 +954,7 @@ void cRiderMetrix::updateStaticHUD()
             cAudioInterface::bxAudio()->func_0029B0E0(Rider);
         }
         float shown = HUDfx[kHFX_AirUber].CurDecay / HUDfx[kHFX_AirUber].MaxDecay;
-        float percent = rateslide((numUbers * (1.0f / 9.0f)) <? 1.0f, shown,
+        float percent = rateslide(shown, (numUbers * (1.0f / 9.0f)) <? 1.0f,
                                   1.0f / 60.0f);
         HUDfx[kHFX_AirUber].setAsync(kHFX_AirUber, 0, percent, numUbers);
     }
@@ -1003,7 +985,7 @@ void cRiderMetrix::updateStaticHUD()
         else
         {
             HUDfx[kHFX_UberState].setAsync(kHFX_UberState, 0,
-                                           rateslide(1.0f - Rider->UberStateSec * 0.05f, shown, 1.0f / 60.0f),
+                                           rateslide(shown, 1.0f - Rider->UberStateSec * 0.05f, 1.0f / 60.0f),
                                            Rider->UberState <? 11);
         }
     }
@@ -1014,9 +996,9 @@ void cRiderMetrix::updateStaticHUD()
         int comboPoints = ComboPoints;
         int shownPoints = HUDfx[kHFX_PotentialComboPoints].DisplayInt;
         float shown = HUDfx[kHFX_PotentialComboPoints].CurDecay / HUDfx[kHFX_PotentialComboPoints].MaxDecay;
-        int points = rateslide(comboPoints, shownPoints, 70);
+        int points = rateslide(shownPoints, comboPoints, 70);
         combo->setAsync(kHFX_PotentialComboPoints, points,
-                                                  rateslide(1.0f, shown, 1.0f / 60.0f), NumCombos);
+                                                  rateslide(shown, 1.0f, 1.0f / 60.0f), NumCombos);
         if (ComboResetDelay < 0.0f)
         {
             HUDfx[kHFX_PotentialComboPoints].AdditionalData = 4;
@@ -1035,7 +1017,7 @@ void cRiderMetrix::updateStaticHUD()
         float percent;
         if (HUDfx[kHFX_PotentialBonusPoints].DisplayInt - HUDfx[kHFX_PotentialBonusPoints].Data == CurTrickBonusPoints)
         {
-            percent = rateslide(1.0f, HUDfx[kHFX_PotentialBonusPoints].CurDecay / HUDfx[kHFX_PotentialBonusPoints].MaxDecay, 1.0f / 60.0f);
+            percent = rateslide(HUDfx[kHFX_PotentialBonusPoints].CurDecay / HUDfx[kHFX_PotentialBonusPoints].MaxDecay, 1.0f, 1.0f / 60.0f);
         }
         else
         {
@@ -1054,7 +1036,7 @@ void cRiderMetrix::updateStaticHUD()
     if (!trickMultiplier->isFree())
     {
         int multiplier = HUDfx[kHFX_TrickMultiplier].DisplayInt;
-        float percent = rateslide(1.0f, HUDfx[kHFX_TrickMultiplier].CurDecay / HUDfx[kHFX_TrickMultiplier].MaxDecay, 1.0f / 60.0f);
+        float percent = rateslide(HUDfx[kHFX_TrickMultiplier].CurDecay / HUDfx[kHFX_TrickMultiplier].MaxDecay, 1.0f, 1.0f / 60.0f);
         trickMultiplier->setAsync(kHFX_TrickMultiplier, multiplier, percent, 0);
     }
 }

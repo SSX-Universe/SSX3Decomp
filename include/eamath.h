@@ -109,6 +109,20 @@ inline float minradian(float angle)
     return angle - EA::Math::fFloor(angle * 0.15915494f + 0.5f) * 6.2831855f;
 }
 
+// Moves cur towards target by at most rate (a global helper in the PSP build).
+inline float rateslide(float cur, float target, float rate)
+{
+    float result;
+    if (target + rate < cur) {
+        result = cur - rate;
+    } else if (cur < target - rate) {
+        result = cur + rate;
+    } else {
+        result = target;
+    }
+    return result;
+}
+
 // Clamps x to [lo, hi] (a global helper in the PSP build). The upper clamp is the g++ minimum operator, which
 // compiles to min.s.
 inline float bracket(float lo, float x, float hi)
