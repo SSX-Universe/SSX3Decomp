@@ -6,11 +6,28 @@
 #include "object/movenode.h"
 #include "object/instancenode.h"
 
-// A particle effect's parameters. Only the first PSP member is declared. Size 0xD8 (the size
-// cParticleModifier saves to a replay).
+// A particle effect's parameters (PSP names; only the members used by decompiled code are declared). Size
+// 0xD8 (the size cParticleModifier saves to a replay).
 struct tParticleData {
-    /* 0x0 */ int NumParticles;
-    /* 0x4 */ char Unknown4[0xD4];
+    /* 0x00 */ int NumParticles;
+    /* 0x04 */ int NumBlur;
+    /* 0x08 */ float Duration; // negative plays forever
+    /* 0x0C */ float Damp;
+    /* 0x10 */ char Unknown10[0x4];
+    /* 0x14 */ float Life;
+    /* 0x18 */ char Unknown18[0x4];
+    /* 0x1C */ float LifeR;
+    /* 0x20 */ float BlurStep;
+    /* 0x24 */ char Unknown24[0x54];
+    /* 0x78 */ float ForceX;
+    /* 0x7C */ float ForceY;
+    /* 0x80 */ float ForceZ;
+    /* 0x84 */ char Unknown84[0x40];
+    /* 0xC4 */ int TextureId;
+    /* 0xC8 */ int BlendMode;
+    /* 0xCC */ char UnknownCC[0x4];
+    /* 0xD0 */ int NumFlipTextures;
+    /* 0xD4 */ float FlipTextureRate;
 };
 
 // What a particle node is made from; the same layout as tAddParticleData.
