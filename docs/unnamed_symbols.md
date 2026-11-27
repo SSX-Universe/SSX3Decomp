@@ -110,3 +110,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source)` (0x00314F30): for each animation in
   the source, maps its hash to a tAnimID with that source ID (calls func_00314EF0). DevvyDont calls it addSource.
 - `D_004A19C0`: small data, one path pointer: the front end's character animation list file.
+- `0x001FD190` `func_001FD190(int)` (fe/ovstatenewrecord): the localized name of peak event 6-11 (the kT_EventPk1Race... strings). It was wrongly labelled bxLogPrint.
