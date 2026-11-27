@@ -24,7 +24,8 @@ public:
     int countOwnedRewards(int count, const char* pOwnedBits) const;
     int getNumOwnedCheatChars(int profile, int character) const;
     void clearUserAwards() const;
-    int buySong(int profile, int character, int song, bool free) const;
+    // Marks the song bought, charging for it if charge is set; returns the money left.
+    int buySong(int profile, int character, int song, bool charge) const;
     void func_001597B0(int aiIndex, int cash); // see docs/unnamed_symbols.md
 };
 

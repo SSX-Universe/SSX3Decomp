@@ -1,4 +1,5 @@
 #include "common.h"
+#include "be/beintecon.h"
 #include "be/beintreward.h"
 #include "be/belibrary.h"
 #include "be/be.h"
@@ -196,4 +197,15 @@ INCLUDE_ASM("be/beintreward", buyToy__C18cBERewardInterfaceiiib);
 INCLUDE_ASM("be/beintreward", func_00158470);
 
 INCLUDE_ASM("be/beintreward", buySong__C18cBERewardInterfaceiiib);
+#ifdef SKIP_ASM
+int cBERewardInterface::buySong(int profile, int character, int song, bool charge) const
+{
+    cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    cBELibrary::getCareer(profile, character).UnknownF70 |= static_cast<unsigned long>(1) << song;
+    if (charge) {
+        econ->reduceMoney(profile, static_cast<eBECharacters>(character), 5000);
+    }
+    return econ->getMoney(profile, static_cast<eBECharacters>(character));
+}
+#endif
 
