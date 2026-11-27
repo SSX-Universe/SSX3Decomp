@@ -87,3 +87,5 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - `0x00259288` `func_00259288`: game-side wrapper that copies a string and sets two DirtySock tag fields with `TagFieldSetString`. Was `cDirtysock_tag_TagFieldSetUnk` (an invented name).
 - `0x00259310` `func_00259310`: the matching getter, reading a field with `TagFieldGetString` and copying the results out. Was `cDirtysock_tag_TagFieldGetUnk`.
 - `0x0028F768` `cSSXAudio::func_0028F768()`: starts the load screen's looping sound (bank 13, patch 0); called by `cGameLoadScreen::gainFocus`. Real name unknown.
+- `0x00191228` `cFEStateRiderBio::func_00191228()` (fe/festateriderbio): fills the "BIOAutoScrollText" box with the localised string "kT_FULLBIO1<name>". Was the placeholder `cFEStateRiderBio_fillBioInfo`; the PSP build has no method list for the class.
+- `0x0014EEC8` `cBECharacterInterface::func_0014EEC8(int character, int field)` (be/beintcharacter): returns a name string: for fields 10-29 an entry of `_10cBELibrary$missionInfo`+0xC28 (8 bytes each), otherwise `D_00530990` + 0x88 * character. The field's meaning beyond that is unknown (declared `const char*`).

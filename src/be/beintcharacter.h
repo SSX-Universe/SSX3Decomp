@@ -18,6 +18,8 @@ public:
     bool getIsGoofyFoot(int rider) const;
     const char* getShortName(int rider);
     const char* getName(int rider);
+    // One of the character's name strings; field 0 is the one string IDs are built from.
+    const char* func_0014EEC8(int character, int field);
 };
 
 #endif /* BE_BEINTCHARACTER_H */
