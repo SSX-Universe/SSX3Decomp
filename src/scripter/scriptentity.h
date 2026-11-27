@@ -168,6 +168,14 @@ struct tSSXHeaderCameraAlgorithmic {
 
 tSSXHeaderCameraAlgorithmic* GetSSXCameraAlgorithmicHeader(cScriptPlayerEntity* entity);
 
+// The camera manager script header (PSP layout).
+struct tSSXHeaderCameraManager {
+    /* 0x00 */ signed char musicSync;
+    /* 0x01 */ signed char padding[3];
+};
+
+tSSXHeaderCameraManager* GetSSXCameraManagerHeader(cScriptPlayerEntity* entity);
+
 class cScriptObjCameraManager;
 
 // A scripted camera entity. Size 0x14.
