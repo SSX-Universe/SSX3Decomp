@@ -33,6 +33,46 @@ void cWScriptProcess::update()
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", dispatchProcessEvent__15cWScriptProcessRC13tWScriptEvent);
+#ifdef SKIP_ASM
+// The low half of the event ID picks the handler. Trick events expose the trick to the scripts meanwhile.
+void cWScriptProcess::dispatchProcessEvent(const tWScriptEvent& event)
+{
+    switch (event.EventId & 0xFFFF) {
+    case 0:
+        eventOnCollide();
+        break;
+    case 1:
+        eventOnJump();
+        break;
+    case 2:
+        eventOnLand();
+        break;
+    case 3:
+        Manager->TrickDef = &event.Trick;
+        eventOnTrick();
+        Manager->TrickDef = 0;
+        break;
+    case 4:
+        eventOnWipeout();
+        break;
+    case 5:
+        eventOnReset();
+        break;
+    case 6:
+        eventOnCollect();
+        break;
+    case 7:
+        eventOnEvent1();
+        break;
+    case 8:
+        eventOnEvent2();
+        break;
+    case 9:
+        eventOnEvent3();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", getRunningTaskId__C15cWScriptProcess);
 #ifdef SKIP_ASM
