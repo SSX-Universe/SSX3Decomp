@@ -2,6 +2,7 @@
 #include "ai/rideranim.h"
 #include "animation/animsequencer.h"
 #include "ai/rider.h"
+#include "ai/riderhandler.h"
 #include "eamath.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
@@ -113,6 +114,18 @@ void cRiderAnim::onUpdateASYNC_AIR_CYC(cAnimSequencer* sequencer, cAnimSequence*
 #endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_GATEROCK__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+#ifdef SKIP_ASM
+// The rock animation follows how far the rider is pulled back; only its weight is advanced by time.
+int cRiderAnim::onUpdateASYNC_GATEROCK(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+{
+    sequence->setSubAnimTime(0, sequence->getTotalTime(0) * Rider->RiderHandler->getGateAnticipate());
+    if (sequence->updateWeight(time * (1.0f / 60.0f))) {
+        sequencer->expire(sequence);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_HANDPLANT__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 #ifdef SKIP_ASM
