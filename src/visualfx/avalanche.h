@@ -98,6 +98,8 @@ public:
     static void writeToReplayFrame(cReplayFramePtr* frame);
     static tActiveAvalancheNode m_activeNodes[64];
     static tAvalanche* m_avalancheList;
+    static tAvalancheNode* m_nodeList[256];
+    static int m_numNodes;
     static void calculate();
     static void getTransform(tInstanceRecord* instance, t4Matrix& matrix);
     static void reset();

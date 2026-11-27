@@ -9,6 +9,8 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 #include "replay/frameptr.h"
+#include "ui/uivector.h"
+#include <string.h>
 
 INCLUDE_ASM("visualfx/avalanche", func_002D5598);
 
@@ -38,6 +40,39 @@ cAvalanche::~cAvalanche()
 #endif
 
 INCLUDE_ASM("visualfx/avalanche", init__10cAvalanche);
+#ifdef SKIP_ASM
+// The debug line and marker vertices (unnamed; see docs/unnamed_symbols.md).
+extern tBxVertex D_004D5B70[2048];
+extern tBxVertex D_004EDB70[32];
+
+void cAvalanche::init()
+{
+    // Every other line vertex is black.
+    for (int i = 0; i < 2048; i++) {
+        D_004D5B70[i].a = 255;
+        int shade = (i & 1) ? 255 : 0;
+        D_004D5B70[i].r = shade;
+        D_004D5B70[i].g = shade;
+        D_004D5B70[i].b = shade;
+        D_004D5B70[i].one = 1.0f;
+        D_004D5B70[i].pad = 0.0f;
+        D_004D5B70[i].u = 0.0f;
+        D_004D5B70[i].v = 0.0f;
+    }
+    for (int j = 0; j < 32; j++) {
+        D_004EDB70[j].a = 255;
+        D_004EDB70[j].r = 255;
+        D_004EDB70[j].g = 255;
+        D_004EDB70[j].b = 0;
+        D_004EDB70[j].one = 1.0f;
+        D_004EDB70[j].pad = 0.0f;
+        D_004EDB70[j].u = 0.0f;
+        D_004EDB70[j].v = 0.0f;
+    }
+    m_numNodes = 0;
+    memset(m_nodeList, 0, sizeof(m_nodeList));
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", fixVelocity__14tAvalancheNodeR8t4Vector);
 

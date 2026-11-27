@@ -187,3 +187,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   copies to name them from.
 - ai/control/prewindcontrol: `D_0043D788` is a table of tAIAnimID (rows of 5 ids, 9 rows) that cPrewindControl::setupPrewind takes on
   the PS2; update and gainFocus pass it.
+- visualfx/avalanche: `D_004D5B70` (2048 tBxVertex, line vertices) and `D_004EDB70` (32 tBxVertex), set up by `cAvalanche::init`.
