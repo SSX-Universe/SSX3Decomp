@@ -23,7 +23,7 @@ cSSXApp* cAudioInterface::getApp()
 }
 #endif
 
-INCLUDE_ASM("sound/audiointerface", func_0028B1C8);
+INCLUDE_ASM("sound/audiointerface", getGame__15cAudioInterface);
 
 INCLUDE_ASM("sound/audiointerface", func_0028B1D8);
 

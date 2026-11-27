@@ -80,6 +80,7 @@ public:
     cWorldTriggerInstance* GetFreeInstance();
     bool PlayingTriggerInstance(int objectRef, int volNum, cWorldTriggerInstance* skip);
     bool AfterCollisionTrigger(int trigger);
+    bool HasAfterCollisionTrigger(int objectRef);
     bool ObjectHit(int objectRef);
     void AddHitObject(int objectRef);
     void Reset();

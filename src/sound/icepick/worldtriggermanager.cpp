@@ -5,6 +5,8 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 #include "object/instancenode.h"
+#include "sound/icepick/worldsound.h"
+#include "main/game.h"
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", WORLDTRIGGERMANAGER_Init__Fv);
 #ifdef SKIP_ASM
@@ -213,6 +215,28 @@ bool cWorldTriggerManager::PlayingTriggerInstance(int objectRef, int volNum, cWo
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HasAfterCollisionTrigger__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+// Whether any of the object's four volume triggers waits for the object to be hit.
+bool cWorldTriggerManager::HasAfterCollisionTrigger(int objectRef)
+{
+    int triggers[4];
+    cAudioInterface::getGame()->getWorldSound()->GetAudioVolumeTriggers(
+        reinterpret_cast<tInstanceRecord*>(objectRef), triggers[0], triggers[1], triggers[2], triggers[3]);
+    if (AfterCollisionTrigger(triggers[0])) {
+        return true;
+    }
+    if (AfterCollisionTrigger(triggers[1])) {
+        return true;
+    }
+    if (AfterCollisionTrigger(triggers[2])) {
+        return true;
+    }
+    if (AfterCollisionTrigger(triggers[3])) {
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", AfterCollisionTrigger__20cWorldTriggerManageri);
 #ifdef SKIP_ASM

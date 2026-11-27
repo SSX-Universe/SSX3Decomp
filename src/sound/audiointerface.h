@@ -11,11 +11,14 @@ class cSSXApp;
 extern cSSXAudio* gSSXAudio;
 
 // Static accessors the game uses to reach the audio system. Only the members decompiled so far are declared.
+class cGame;
+
 class cAudioInterface {
 public:
     static cSSXAudio* bxAudio();
     static cCamera* getGameView(unsigned int view);
     static cSSXApp* getApp();
+    static cGame* getGame();
     static int getNumGameView();
 };
 
