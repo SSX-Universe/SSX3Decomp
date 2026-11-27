@@ -56,6 +56,27 @@ bool cAnimSequence::updateWeight(float timeStep)
 #endif
 
 INCLUDE_ASM("animation/animsequencer", checkTriggers__13cAnimSequenceff);
+#ifdef SKIP_ASM
+// Fires the non-end triggers passed going from one time to the other: (from, to], or [to, from) when playing
+// backwards.
+void cAnimSequence::checkTriggers(float from, float to)
+{
+    if (from == to) {
+        return;
+    }
+    bool forward = from <= to;
+    for (tTrigger* t = Triggers; t != 0; t = t->Next) {
+        if (!t->IsEndTrigger) {
+            float time = t->TriggerTime;
+            if (forward ? (from < time && time <= to) : (to <= time && time < from)) {
+                unsigned long bit = static_cast<unsigned long>(1) << t->ID;
+                EventFlags.IsJustChanged |= bit & ~EventFlags.IsSet;
+                EventFlags.IsSet |= bit;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", checkTriggersAtTime__13cAnimSequencef);
 #ifdef SKIP_ASM
