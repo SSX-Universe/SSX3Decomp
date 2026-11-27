@@ -79,6 +79,25 @@ void cRiderAnim::onUpdateASYNC_BRAKE(cAnimSequencer* sequencer, cAnimSequence* s
 #endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_UBERGRIND__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+#ifdef SKIP_ASM
+// Each uber grind balances with its own animation pair (the IDs have no PSP names).
+int cRiderAnim::onUpdateASYNC_UBERGRIND(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+{
+    if (sequence->SequenceID == 0xDA) {
+        return updatePosNegSlider(sequencer, sequence, time, static_cast<tGameAnimDataID>(0x16A),
+                                  static_cast<tGameAnimDataID>(0x16B), Rider->AnimRailBalance.Value);
+    } else if (sequence->SequenceID == 0xE2) {
+        return updatePosNegSlider(sequencer, sequence, time, static_cast<tGameAnimDataID>(0x173),
+                                  static_cast<tGameAnimDataID>(0x174), Rider->AnimRailBalance.Value);
+    } else if (sequence->SequenceID == 0xEA) {
+        return updatePosNegSlider(sequencer, sequence, time, static_cast<tGameAnimDataID>(0x17C),
+                                  static_cast<tGameAnimDataID>(0x17D), Rider->AnimRailBalance.Value);
+    } else {
+        return updatePosNegSlider(sequencer, sequence, time, static_cast<tGameAnimDataID>(0x185),
+                                  static_cast<tGameAnimDataID>(0x186), Rider->AnimRailBalance.Value);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_PREWIND__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
