@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Append-mostly lists: merge both sides instead of conflicting (agent submissions add entries in parallel).
+docs/unnamed_symbols.md merge=union
+docs/problematic_functions.md merge=union
