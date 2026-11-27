@@ -255,4 +255,18 @@ void cMultiParticle::remInst(tResourceID resourceID)
 INCLUDE_ASM("object/particlenode", render__14cMultiParticle);
 
 INCLUDE_ASM("object/particlenode", writeToReplayFrame__14cMultiParticleP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cMultiParticle::writeToReplayFrame(cBxReplayFrame* data)
+{
+    data->write(reinterpret_cast<const char*>(&MaxInst), 4);
+    data->write(reinterpret_cast<const char*>(&NumInst), 4);
+    data->write(reinterpret_cast<const char*>(Particle), 0xD8);
+    Emitter->writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(&Offset), 0x10);
+    data->write(reinterpret_cast<const char*>(&BoundBox), 0x20);
+    if (NumInst > 0) {
+        data->write(reinterpret_cast<const char*>(InstIds), NumInst * 4);
+    }
+}
+#endif
 
