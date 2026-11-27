@@ -591,7 +591,7 @@ INCLUDE_RODATA("object/movenode", _vt$15cSplineModifier);
 
 INCLUDE_RODATA("object/movenode", D_0048F338);
 
-INCLUDE_RODATA("object/movenode", D_0048F420);
+INCLUDE_RODATA("object/movenode", _vt$15cMagnetModifier);
 
 INCLUDE_RODATA("object/movenode", _vt$15cParentModifier);
 
