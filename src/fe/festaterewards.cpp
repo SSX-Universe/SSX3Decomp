@@ -1,6 +1,9 @@
 #include "common.h"
 #include "bx/hashname.h"
 #include "fe/festaterewards.h"
+#include "be/beintreward.h"
+#include "be/be.h"
+#include "ui/uitext.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
 #include "ui/uimenu.h"
@@ -388,7 +391,21 @@ INCLUDE_ASM("fe/festaterewards", func_001D3C80);
 
 INCLUDE_ASM("fe/festaterewards", func_001D3E08);
 
-INCLUDE_ASM("fe/festaterewards", cFEStatePeakRoom_updateHelpText);
+INCLUDE_ASM("fe/festaterewards", func_001D3EC8__16cFEStatePeakRoomi);
+#ifdef SKIP_ASM
+void cFEStatePeakRoom::func_001D3EC8(int trophy)
+{
+    if (mpHelpText != 0) {
+        cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+        if (reward->isTrophyOwned(mUserNum, mCharID, mPeakNum, trophy)) {
+            mpHelpText->setUnicodeStringByID(GetHashValue32("kT_HELPSelectGoal"));
+        } else {
+            mpHelpText->setUnicodeStringByID(GetHashValue32("kT_HELP_LockedGoal"));
+        }
+        mpHelpText->setVisible(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D3F80);
 

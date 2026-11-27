@@ -4,11 +4,21 @@
 #include "common.h"
 #include "ui/uistate.h"
 
+class cUIText;
+
 // The peak room screen of the rewards menus. The PSP build derives it from cFEState; only what decompiled
 // code uses is declared.
 class cFEStatePeakRoom : public cUIState {
 public:
     virtual void onCreateScreen();
+    // Unnamed (see docs/unnamed_symbols.md).
+    void func_001D3EC8(int trophy);
+
+    /* 0x048 */ char Unknown048[0x88];
+    /* 0x0D0 */ cUIText* mpHelpText;
+    /* 0x0D4 */ char Unknown0D4[0x8];
+    /* 0x0DC */ int mCharID;
+    /* 0x0E0 */ int mPeakNum;
 };
 
 // The rewards room screen (class name from the July 17 prototype's sections).
