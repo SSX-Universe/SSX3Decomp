@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+class cBxReplayFrame;
+
 // A callback point in an animation. Size 0x10.
 struct tTrigger {
     /* 0x0 */ int ID;
@@ -47,6 +49,7 @@ public:
     };
 
     cAnimSequence(int sequenceID);
+    void writeToReplayFrame(cBxReplayFrame* data);
     ~cAnimSequence() { removeAllTriggers(); }
     void clearEvent(int event) { EventFlags.clear(event); }
     void removeAllTriggers();
@@ -93,6 +96,7 @@ public:
     cAnimSequence* getSequence(int index);
     void fadeOutAndExpireAll(float time);
     void removeAllEndTriggers(int trigger);
+    void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x0 */ int NumPlaying;
     /* 0x4 */ cAnimSequence* PlayList;

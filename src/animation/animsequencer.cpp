@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "animation/animsequencer.h"
+#include "replay/frameptr.h"
 #include "animation/animdatabase.h"
 #include "eamath.h"
 
@@ -351,6 +352,17 @@ INCLUDE_ASM("animation/animsequencer", func_00314788);
 INCLUDE_ASM("animation/animsequencer", func_003147B8);
 
 INCLUDE_ASM("animation/animsequencer", writeToReplayFrame__14cAnimSequencerP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cAnimSequencer::writeToReplayFrame(cBxReplayFrame* data)
+{
+    data->write(reinterpret_cast<const char*>(this), sizeof(int));
+    cAnimSequence* sequence = PlayList;
+    for (int i = 0; i < NumPlaying; i++) {
+        sequence->writeToReplayFrame(data);
+        sequence = sequence->Next;
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", readFromReplayFrame__14cAnimSequencerP14cBxReplayFrame);
 
