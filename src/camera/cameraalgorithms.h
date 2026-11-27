@@ -128,6 +128,7 @@ public:
         AlgorithmType = CAMERA_ALGORITHM_GENERIC;
     }
     float getDefaultView();
+    eCamAlgoType getType() const { return AlgorithmType; }
     virtual ~cCameraAlgorithm();
     virtual tPose getPose();
     virtual void snap(int viewIndex);
