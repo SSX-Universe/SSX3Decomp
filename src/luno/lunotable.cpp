@@ -22,6 +22,12 @@ void luno::cLunoFunc::readFromReplayFrame(cBxReplayFrame* frame, const char* bas
 #endif
 
 INCLUDE_ASM("luno/lunotable", _$_Q24luno14cLunoTableData);
+#ifdef SKIP_ASM
+luno::cLunoTableData::~cLunoTableData()
+{
+    delete[] Entries;
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", __Q24luno10cLunoTablei);
 #ifdef SKIP_ASM
