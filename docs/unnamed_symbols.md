@@ -98,3 +98,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `D_00441258` (fe/feasyncfile): three `const char*` path prefixes (0x4613D8, 0x4613E8, 0x4613F8) of the single-peak pictures `cFEAsyncManager::Load1PeakPic` loads (".ssh" appended). Real name unknown.
 - `D_004C66C8` (ui/uitext): a `tARGB`, the static and disabled colour a new `cUIText` starts with. No name known.
 - `D_004A17C0` (fe/festatetitle, small data int at 0x4A17C0): frames `cFEStateTitle::onGainTransition` counts down before it focuses "Menu0000" and shows "tReal". Real name unknown.
+- `D_004A5598` (gp+0x24A8): the tWorldPainterRegionType cWorldLightMan asks cWorldPainterMan::getQuery about.
