@@ -71,6 +71,7 @@ public:
     void setUnPauseTimer();
     void updateDisplayError();
     void displayError();
+    void setCommError();
     void func_00258CB0(); // see docs/unnamed_symbols.md
     bool isOverlayTimeout() const { return mOverlayTimeout == 0; }
     bool isPauseTimeout() const
@@ -88,10 +89,13 @@ public:
     /* 0x008 */ int mDisplayError;
     /* 0x00C */ bool mDesync;
     /* 0x010 */ bool mLocalDisconnected;
-    /* 0x014 */ char Unknown014[0x10];
+    /* 0x014 */ bool mRemoteDisconnected;
+    /* 0x018 */ bool mCommErrorWasSignificant;
+    /* 0x01C */ tGameComm mStateOnCommError;
+    /* 0x020 */ unsigned int mFlagsOnCommError; // setCommError packs the session flags into bits 0-10
     /* 0x024 */ int mCheating[2];
     /* 0x02C */ char Unknown02C[0x4];
-    /* 0x030 */ bool b_preGameDisconnect;
+    /* 0x030 */ bool mCommError;
     /* 0x034 */ char Unknown034[0x4];
     /* 0x038 */ int LocalEndSec; // when this machine disconnected, in seconds (descriptive name)
     /* 0x03C */ char Unknown03C[0x4];
@@ -108,10 +112,13 @@ public:
     /* 0x080 */ bool mRaceInProgress;
     /* 0x084 */ bool mWaitingMessage;
     /* 0x088 */ bool mRemoteExitGame;
-    /* 0x08C */ char Unknown08C[0x14];
-    /* 0x0A0 */ bool mRemoteFinishedRace;
-    /* 0x0A4 */ char Unknown0A4[0x8];
-    /* 0x0AC */ bool Unknown0AC; // when set, updateDisplayError does nothing
+    /* 0x08C */ bool mRemoteEndGame;
+    /* 0x090 */ int Unknown090; // bit 9 of mFlagsOnCommError
+    /* 0x094 */ char Unknown094[0xC];
+    /* 0x0A0 */ bool mLocalFinishedRace;
+    /* 0x0A4 */ bool mRemoteFinishedRace;
+    /* 0x0A8 */ char Unknown0A8[0x4];
+    /* 0x0AC */ bool mLoading; // when set, updateDisplayError does nothing
     /* 0x0B0 */ char Unknown0B0[0x64];
     /* 0x114 */ float mNetLatency[2];
     /* 0x11C */ float mLatency;
