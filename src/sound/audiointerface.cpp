@@ -30,6 +30,12 @@ cSSXApp* cAudioInterface::getApp()
 #endif
 
 INCLUDE_ASM("sound/audiointerface", getGame__15cAudioInterface);
+#ifdef SKIP_ASM
+cGame* cAudioInterface::getGame()
+{
+    return SSXApp->getGame();
+}
+#endif
 
 INCLUDE_ASM("sound/audiointerface", func_0028B1D8);
 
