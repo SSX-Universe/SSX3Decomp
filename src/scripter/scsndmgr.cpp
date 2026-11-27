@@ -18,7 +18,7 @@ int cScriptSoundBankManager::LinkBank(int userID, char* pData, int size)
         bankInfo = GetEmptyBankInfo();
         bankInfo->userID = userID;
         bankInfo->pData = pData;
-        (*cAudioInterface::bxAudio()->mppBankManager)->BANK_Attach(bankInfo->bankNum, pData, size);
+        (*cAudioInterface::bxAudio()->Unknown118)->BANK_Attach(bankInfo->bankNum, pData, size);
     }
     return bankInfo->bankNum;
 }

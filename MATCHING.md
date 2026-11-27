@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,587 | 17.12% |
+| Matching | 2,588 | 17.13% |
 | Partial | 48 | 0.32% |
-| Not started | 12,472 | 82.56% |
+| Not started | 12,471 | 82.55% |
 | **Total** | **15,107** | |
 
-Code matched: 201,728 of 3,321,832 bytes (6.07%).
+Code matched: 201,864 of 3,321,832 bytes (6.08%).
 
 ## Per-file summary
 
@@ -74,11 +74,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxAudio` | 14 | 0 | 69 | 83 |
 | `ai/computer` | 13 | 0 | 62 | 75 |
 | `fe/ovstatepause` | 13 | 0 | 15 | 28 |
+| `network/gamecomm` | 13 | 0 | 24 | 37 |
 | `ui/uidef` | 12 | 1 | 2 | 15 |
 | `world/chunkresolve` | 13 | 0 | 12 | 25 |
 | `camera/cameracontroller` | 12 | 0 | 4 | 16 |
 | `network/commsystem` | 12 | 0 | 8 | 20 |
-| `network/gamecomm` | 12 | 0 | 25 | 37 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `object/splinemodifier` | 12 | 0 | 17 | 29 |
 | `sound/bankmonitor` | 12 | 0 | 16 | 28 |
@@ -7121,7 +7121,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `network/gamecomm`
 
-12 matching, 0 partial, 25 not started (37 total)
+13 matching, 0 partial, 24 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7129,12 +7129,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameComm::calcLatency` | Matching | 99.92% | 48 |
 | `cGameComm::destroy` | Matching | 99.80% | 40 |
 | `cGameComm::construct(int, int)` | Matching | 99.50% | 88 |
+| `cGameComm::asyncReadUpdate` | Matching | 97.06% | 136 |
 | `cGameComm::updateTimeout` | Matching | 96.67% | 120 |
 | `cGameComm::getLatency` | Matching | 94.33% | 72 |
 | `cGameComm::freePacket(tGameCommPacket *)` | Matching | 87.50% | 32 |
 | `cGameComm::setFinishRaceAlone` | Matching | 83.33% | 24 |
 | `cGameComm::asyncReadComplete(void) const` | Matching | 75.00% | 16 |
-| `cGameComm::asyncRead(int, void *, int)` | Matching | 75.00% | 16 |
+| `cGameComm::asyncRead(void *, int)` | Matching | 75.00% | 16 |
 | `cGameComm::asyncWriteComplete(void) const` | Matching | 75.00% | 16 |
 | `cGameComm::asyncWrite(void *, int)` | Matching | 75.00% | 16 |
 

@@ -66,7 +66,7 @@ public:
 
     /* 0x0000 */ char Unknown0000[0x118];
     // Points at an object (unidentified) whose first member is the bank manager.
-    /* 0x0118 */ class cBankManager** mppBankManager;
+    /* 0x0118 */ class cBankManager** Unknown118; // retail loads [0x118][0] to get the bank manager; may be a virtual-base pointer rather than a member
     /* 0x011C */ char Unknown011C[0x5F70];
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
     /* 0x6090 */ char Unknown6090[0x22C];
