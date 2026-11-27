@@ -6,6 +6,20 @@
 #include "fe/feflowstate.h"
 
 INCLUDE_ASM("fe/festatedebug", onGainFocus__8cFEStateP8cUIState);
+#ifdef SKIP_ASM
+// Restores the selected item of the state's menu.
+void cFEState::onGainFocus(cUIState* state)
+{
+    cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
+    if (screen != 0) {
+        cUIMenu* menu = static_cast<cUIMenu*>(screen->getObjectByHashName(GetHashValue32("Menu")));
+        if (menu != 0) {
+            menu->setSelectedByIndex(gFlowState.getValue(getHashName()));
+        }
+    }
+    cUIState::onGainFocus(state);
+}
+#endif
 
 INCLUDE_ASM("fe/festatedebug", onLoseFocus__8cFEStateP8cUIState);
 #ifdef SKIP_ASM
