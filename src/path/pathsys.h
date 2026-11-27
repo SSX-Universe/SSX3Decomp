@@ -26,9 +26,11 @@ public:
 };
 
 // A track's main path. Size 0x3C; no members declared yet.
-class cTrackPath {
+class cTrackPath : public cPath {
 public:
-    char Unknown00[0x3C];
+    virtual void unknownSlot1(); // overrides cPath, so the vtable (0x00481448) lives elsewhere
+
+    /* 0x38 */ char Unknown38[0x4];
 };
 
 // A checkpoint along the track. Size 0x8.
