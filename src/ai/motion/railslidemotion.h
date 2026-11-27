@@ -27,6 +27,9 @@ public:
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();
+    t4Vector getRailUpNorm(const t4Vector& railNorm);
+    // Sets CrookedSlideAngle, the angle between the rider's front and the rail, held within 45 degrees.
+    void setCrookedAngle(const t4Vector& railNorm);
 };
 
 #endif /* AI_MOTION_RAILSLIDEMOTION_H */

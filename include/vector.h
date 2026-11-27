@@ -114,6 +114,22 @@ inline t4Vector operator/(const t4Vector& a, float divisor)
     return result;
 }
 
+// The cross product of the x, y and z components, with w set to 0 (t4vect::operator% in the PSP build).
+inline t4Vector operator%(const t4Vector& a, const t4Vector& b)
+{
+    t4Vector result;
+    asm("lqc2 $vf4, %1\n"
+        "lqc2 $vf5, %2\n"
+        "vopmula.xyz ACC, $vf4, $vf5\n"
+        "vopmsub.xyz $vf6, $vf5, $vf4\n"
+        "vsub.w $vf6, $vf6, $vf6\n"
+        "sqc2 $vf6, %0"
+        : "=m"(result)
+        : "m"(a), "m"(b)
+        : "memory");
+    return result;
+}
+
 inline t4Vector& operator+=(t4Vector& a, const t4Vector& b)
 {
     asm("lqc2 $vf3, %1

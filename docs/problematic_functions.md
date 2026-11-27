@@ -72,6 +72,8 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   cInstanceNode::getBoundBoxInfo.
 - vector.h: `operator*(const t4Matrix&, const t4Vector&)` (VU0 vmulax/vmadday/vmaddaz/vmaddw into vf12), added for
   SphereTree::TransformRel.
+- vector.h: the cross product `operator%` (VU0 vopmula/vopmsub, w cleared with vsub.w; PSP t4vect::operator%),
+  added for cRailslideMotion::setCrookedAngle. Its "memory" clobber is needed for retail's registers there.
 - The constraint details (register temps, volatile or not, hard-coded $vf registers) are reconstructions
   tuned to match; the instruction sequences themselves are retail's.
 
@@ -497,3 +499,12 @@ copy and later loads 0(a4); this build adds 0x18 and loads 4(a4). Same quirk (in
 cUIAnimation::updateThing. Tried: a base-class cast, a char cast, a reference or pointer local for the locale,
 getFELocale(), a getLanguage() accessor returning char or unsigned int (all 99.85%), the interface without a
 local (60.55%), copying the options into a local first (0%).
+
+## cRailslideMotion::setCrookedAngle (ai/motion/railslidemotion, 0x0013ADC0) - 98.11%
+
+`setCrookedAngle__16cRailslideMotionRC8t4Vector`. Same behaviour. Retail builds the result of the inlined
+`EA::Math::fATan2` in $f12 and clamps it from there; our build uses $f0 and copies it once.
+
+Tried: the shared `bracket` helper (95.94%, an extra branch), a ternary, a local for the angle, a chained
+assignment, the assignment inside the bracket call, a local for the first dot product. The best form writes
+the clamp out by hand.
