@@ -55,6 +55,7 @@ public:
     void resetCounters();
     bool checkForReset();
     bool shouldRiderTweak();
+    bool shouldRiderGrab();
     bool shouldRiderWipeout();
     void getWipeoutCmd(tWipeoutCmd& cmd);
     bool checkForAttack(int aiIndex);

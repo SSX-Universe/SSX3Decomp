@@ -130,6 +130,15 @@ bool cComputer::shouldRiderTweak()
 #endif
 
 INCLUDE_ASM("ai/computer", shouldRiderGrab__9cComputer);
+#ifdef SKIP_ASM
+// Grabs with a 60% to 100% chance, rising with the trick difficulty.
+bool cComputer::shouldRiderGrab()
+{
+    unsigned int roll = AIrand();
+    float chance = mTrickDifficulty * 40.0f + 60.0f;
+    return roll % 100 < chance;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", updateRiderPathDifficulty__9cComputerii);
 
