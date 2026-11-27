@@ -57,6 +57,7 @@ public:
     bool checkForReset();
     bool checkForBoardPress(bool& press);
     bool shouldRiderUber();
+    bool checkForSpeedZone(float& speed, bool& inZone);
     bool shouldRiderTweak();
     bool shouldRiderGrab();
     bool shouldRiderWipeout();

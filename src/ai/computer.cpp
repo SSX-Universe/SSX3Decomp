@@ -70,6 +70,28 @@ INCLUDE_ASM("ai/computer", getGateCmd__9cComputerR8tGateCmd);
 INCLUDE_ASM("ai/computer", checkForJumpEvent__9cComputerRfRbN42);
 
 INCLUDE_ASM("ai/computer", checkForSpeedZone__9cComputerRfRb);
+#ifdef SKIP_ASM
+// A speed zone event's argument is its speed in km/h (inline on the PS2).
+static inline void decodePathSpeed(int arg, float& speed)
+{
+    speed = arg * 27.77778f; // cm/s per km/h, one bit above 100/3.6
+}
+
+// Looks 600 cm ahead on the AI path for a speed zone; inZone is set once the rider has reached it.
+bool cComputer::checkForSpeedZone(float& speed, bool& inZone)
+{
+    tPathEventNode events[12];
+    int count = getAIPath()->getEventsInRange(Unknown4C0, Unknown4C4 + 600.0f, events, 12);
+    for (int i = 0; i < count; i++) {
+        if (events[i].Type == PE_SpeedZone) {
+            decodePathSpeed(events[i].Arg, speed);
+            inZone = events[i].ParamStart <= Unknown4C4;
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", checkForBoardPress__9cComputerRb);
 #ifdef SKIP_ASM
