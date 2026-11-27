@@ -30,6 +30,17 @@ void cActiveTriggerList::purge()
 INCLUDE_ASM("camera/trigger/cameratriggerman", clearFlags__18cActiveTriggerList);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", find__18cActiveTriggerListP14tCameraTrigger);
+#ifdef SKIP_ASM
+cActiveTriggerNode* cActiveTriggerList::find(tCameraTrigger* trigger)
+{
+    for (cActiveTriggerNode* node = Head; node != 0; node = node->getNext()) {
+        if (node->getTrigger() == trigger) {
+            return node;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", find__18cActiveTriggerListUi);
 
