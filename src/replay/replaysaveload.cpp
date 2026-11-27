@@ -2,6 +2,9 @@
 #include "realmem.h"
 #include "replay/replay.h"
 #include "be/be.h"
+#include "ai/ai.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
 
 INCLUDE_ASM("replay/replaysaveload", writeBuffered__7cReplay);
 #ifdef SKIP_ASM
@@ -39,6 +42,23 @@ void cReplay::writeSetup(char* src, int size)
 INCLUDE_ASM("replay/replaysaveload", getSaveData__7cReplayPP19tReplayMemCardBlockRi);
 
 INCLUDE_ASM("replay/replaysaveload", writeHeaderStart__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::writeHeaderStart()
+{
+    tReplayManSaveHeader* header = reinterpret_cast<tReplayManSaveHeader*>(WriteTmp);
+    header->NumSaveFrames = writeFrameCount();
+    header->SaveFrameTicks = SaveFrameTicks;
+    header->ReplayError = ReplayError;
+    header->RecordTick = RecordTick;
+    header->EndRecordTick = EndRecordTick;
+    header->Players = SSXApp->getGame()->getAI()->getNumPlayers();
+    header->Version = 0xABCD0002;
+    SSXApp->getGame()->getAI()->getPodiumActorList(header->PodiumActorList);
+    WriteSrc = 0;
+    WriteSrcSize = 0;
+    WriteState++;
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", writeHeader__7cReplay);
 #ifdef SKIP_ASM
