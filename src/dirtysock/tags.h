@@ -14,16 +14,16 @@ int TagFieldGetNumber(const char* data, int defval);
 int TagFieldGetFlags(const char* data, int defval);
 
 // Parses a dotted address ("a.b.c.d") into a packed value; returns defval when the field is missing.
-int TagFieldGetAddr(const char* data, int defval);
+int TagFieldGetAddress(const char* data, int defval);
 
 // Appends "key=" to buffer and returns the end; with no key it empties message.
-char* _TagFieldSetupAppend(char* message, char* buffer, char* key);
+char* _TagFieldNametag(char* message, char* buffer, char* key);
 
 // Writes the finished "key=value" text in data into the record.
-int cDirtysock_tag__TagFieldSetupTerm(char* record, int reclen, const char* data);
+int _TagFieldInsert(char* record, int reclen, const char* data);
 
-// Sets a field to the printable characters of a four-character code.
-int cDirtysock_tag_TagFieldSetFourCC(char* record, int reclen, char* name, int value);
+// Sets a field to the printable characters of a four-character token.
+int TagFieldSetToken(char* record, int reclen, char* name, int value);
 
 #ifdef __cplusplus
 }

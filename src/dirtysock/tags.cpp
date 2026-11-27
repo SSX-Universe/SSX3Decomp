@@ -3,10 +3,10 @@
 
 //100%
 //https://decomp.me/scratch/fZ4tu
-INCLUDE_ASM("dirtysock/tags", _TagFieldSetupAppend);
+INCLUDE_ASM("dirtysock/tags", _TagFieldNametag);
 #ifdef SKIP_ASM
-// DirtySDK's static helper _TagFieldSetupAppend (C).
-char* _TagFieldSetupAppend(char* message, char* buffer, char* key)
+// DirtySDK's static helper _TagFieldNametag (C).
+char* _TagFieldNametag(char* message, char* buffer, char* key)
 {
     if (key == (char*)0x0) {
         *message = 0;
@@ -24,21 +24,21 @@ char* _TagFieldSetupAppend(char* message, char* buffer, char* key)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag__TagFieldSetupTerm);
+INCLUDE_ASM("dirtysock/tags", _TagFieldInsert);
 
-INCLUDE_ASM("dirtysock/tags", func_003EB578);
+INCLUDE_ASM("dirtysock/tags", TagFieldDivider);
 
-INCLUDE_ASM("dirtysock/tags", func_003EB588);
+INCLUDE_ASM("dirtysock/tags", TagFieldFormat);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldFind);
+INCLUDE_ASM("dirtysock/tags", TagFieldFind);
 
-INCLUDE_ASM("dirtysock/tags", func_003EB840);
+INCLUDE_ASM("dirtysock/tags", TagFieldFind2);
 
-INCLUDE_ASM("dirtysock/tags", func_003EB8B8);
+INCLUDE_ASM("dirtysock/tags", TagFieldSkip);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldDelete);
+INCLUDE_ASM("dirtysock/tags", TagFieldDelete);
 
-INCLUDE_ASM("dirtysock/tags", func_003EB9E8);
+INCLUDE_ASM("dirtysock/tags", TagFieldRename);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldDupl);
 #ifdef SKIP_ASM
@@ -58,24 +58,24 @@ extern "C" int TagFieldDupl(char* buffer, int size, const char* string)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/tags", func_003EBBA8);
+INCLUDE_ASM("dirtysock/tags", TagFieldFirst);
 
-INCLUDE_ASM("dirtysock/tags", func_003EBCB0);
+INCLUDE_ASM("dirtysock/tags", TagFieldSetBulk);
 
-INCLUDE_ASM("dirtysock/tags", func_003EBD70);
+INCLUDE_ASM("dirtysock/tags", TagFieldSetRecord);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldSetNumber);
+INCLUDE_ASM("dirtysock/tags", TagFieldSetNumber);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldSetFlags);
+INCLUDE_ASM("dirtysock/tags", TagFieldSetFlags);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldSetAddress);
+INCLUDE_ASM("dirtysock/tags", TagFieldSetAddress);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldSetFourCC);
+INCLUDE_ASM("dirtysock/tags", TagFieldSetToken);
 #ifdef SKIP_ASM
-extern "C" int cDirtysock_tag_TagFieldSetFourCC(char* record, int reclen, char* name, int value)
+extern "C" int TagFieldSetToken(char* record, int reclen, char* name, int value)
 {
     char data[0x120];
-    char* end = _TagFieldSetupAppend(record, data, name);
+    char* end = _TagFieldNametag(record, data, name);
     while (value != 0) {
         if (value > 0x20FFFFFF) {
             *end++ = value >> 24;
@@ -83,31 +83,31 @@ extern "C" int cDirtysock_tag_TagFieldSetFourCC(char* record, int reclen, char* 
         value <<= 8;
     }
     *end = 0;
-    return cDirtysock_tag__TagFieldSetupTerm(record, reclen, data);
+    return _TagFieldInsert(record, reclen, data);
 }
 #endif
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldSetString);
+INCLUDE_ASM("dirtysock/tags", TagFieldSetString);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldSetBinary);
+INCLUDE_ASM("dirtysock/tags", TagFieldSetBinary);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldSetStructure);
+INCLUDE_ASM("dirtysock/tags", TagFieldSetStructure);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldSetCrypt);
+INCLUDE_ASM("dirtysock/tags", TagFieldSetCrypt);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldSetEpoch);
+INCLUDE_ASM("dirtysock/tags", TagFieldSetEpoch);
 
-INCLUDE_ASM("dirtysock/tags", func_003EC8B8);
+INCLUDE_ASM("dirtysock/tags", TagFieldSetDate);
 
-INCLUDE_ASM("dirtysock/tags", func_003EC9A0);
+INCLUDE_ASM("dirtysock/tags", TagFieldSetPackedDate);
 
-INCLUDE_ASM("dirtysock/tags", func_003ECA88);
+INCLUDE_ASM("dirtysock/tags", TagFieldSetCopy);
 
-INCLUDE_ASM("dirtysock/tags", func_003ECB00);
+INCLUDE_ASM("dirtysock/tags", TagFieldSetMerge);
 
-INCLUDE_ASM("dirtysock/tags", func_003ECBD8);
+INCLUDE_ASM("dirtysock/tags", TagFieldPrintf);
 
-INCLUDE_ASM("dirtysock/tags", func_003ECE38);
+INCLUDE_ASM("dirtysock/tags", TagFieldGetBulk);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetNumber);
 #ifdef SKIP_ASM
@@ -153,9 +153,9 @@ int TagFieldGetFlags(const char* data, int defval)
 
 //56.50%
 //https://decomp.me/scratch/98Kir
-INCLUDE_ASM("dirtysock/tags", TagFieldGetAddr);
+INCLUDE_ASM("dirtysock/tags", TagFieldGetAddress);
 #ifdef SKIP_ASM
-int TagFieldGetAddr(const char* data, int defval)
+int TagFieldGetAddress(const char* data, int defval)
 {
     unsigned int addr = 0;
     if (data == 0) {
@@ -174,23 +174,23 @@ int TagFieldGetAddr(const char* data, int defval)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldGetFourCC);
+INCLUDE_ASM("dirtysock/tags", TagFieldGetToken);
 
-INCLUDE_ASM("dirtysock/tags", func_003ED0F8);
+INCLUDE_ASM("dirtysock/tags", TagFieldGetDelim);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldGetString);
+INCLUDE_ASM("dirtysock/tags", TagFieldGetString);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldGetBinary);
+INCLUDE_ASM("dirtysock/tags", TagFieldGetBinary);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldGetStructure);
+INCLUDE_ASM("dirtysock/tags", TagFieldGetStructure);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldGetCrypt);
+INCLUDE_ASM("dirtysock/tags", TagFieldGetCrypt);
 
-INCLUDE_ASM("dirtysock/tags", cDirtysock_tag_TagFieldGetTime);
+INCLUDE_ASM("dirtysock/tags", TagFieldGetEpoch);
 
-INCLUDE_ASM("dirtysock/tags", func_003EDD70);
+INCLUDE_ASM("dirtysock/tags", TagFieldGetDate);
 
-INCLUDE_ASM("dirtysock/tags", func_003EDE80);
+INCLUDE_ASM("dirtysock/tags", TagFieldGetPackedDate);
 
 INCLUDE_RODATA("dirtysock/tags", D_00495FC0);
 

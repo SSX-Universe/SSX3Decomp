@@ -6087,11 +6087,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `_TagFieldSetupAppend` | Matching | 100.00% | 72 |
+| `_TagFieldNametag` | Matching | 100.00% | 72 |
 | `TagFieldDupl` | Matching | 100.00% | 72 |
-| `cDirtysock_tag_TagFieldSetFourCC` | Matching | 100.00% | 136 |
+| `TagFieldSetToken` | Matching | 100.00% | 136 |
 | `TagFieldGetFlags` | Matching | 100.00% | 72 |
-| `TagFieldGetAddr` | Matching | 100.00% | 120 |
+| `TagFieldGetAddress` | Matching | 100.00% | 120 |
 | `TagFieldGetNumber` | Matching | 96.88% | 128 |
 
 ### `fe/debugfe`

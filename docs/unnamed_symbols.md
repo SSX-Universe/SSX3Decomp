@@ -82,3 +82,5 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - `D_004A19F0` (fe/feasyncfile): a `const char*` in small data, pointing at the string "|map_mtn" (0x461408); `cFEAsyncManager::Load3PeakPic` adds ".ssh" to it to make the picture file name.
 - `0x002A34D0` `cSSXAudio::func_002A34D0(cRider*, bool flag, int viewPort)` (sound/ssxSpeech): plays a speech line for the rider, or for the view port's focus rider when it is null; `AdvancedTriggerToPatch` calls it for trigger 77. Real name and return type unknown (declared bool).
 - `D_004A2E78` (bx/bigfile): an int `cBigFile::open` sets to its `memFlags` argument around `FILESYS_addbigsync` and then restores; probably the file system's allocation flags.
+- `0x00259288` `func_00259288`: game-side wrapper that copies a string and sets two DirtySock tag fields with `TagFieldSetString`. Was `cDirtysock_tag_TagFieldSetUnk` (an invented name).
+- `0x00259310` `func_00259310`: the matching getter, reading a field with `TagFieldGetString` and copying the results out. Was `cDirtysock_tag_TagFieldGetUnk`.
