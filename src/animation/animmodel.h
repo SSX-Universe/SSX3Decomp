@@ -8,6 +8,8 @@
 struct tPose {
     /* 0x00 */ t4Vector P;
     /* 0x10 */ t4Vector Q;
+
+    static const tPose Identity;
 };
 
 struct tModelPartVariant;

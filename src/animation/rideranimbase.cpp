@@ -52,6 +52,19 @@ INCLUDE_ASM("animation/rideranimbase", func_003119F8);
 INCLUDE_ASM("animation/rideranimbase", func_00311A30);
 
 INCLUDE_ASM("animation/rideranimbase", reset__14cRiderAnimBase);
+#ifdef SKIP_ASM
+void cRiderAnimBase::reset()
+{
+    for (int i = 0; i < kSEQR_Num; i++) {
+        Sequencer[i].expireAll();
+        CurrentAnimID[i] = kAID_Invalid;
+    }
+    Unknown18 = 0;
+    Unknown1C = 1.0f;
+    Unknown30 = tPose::Identity;
+    clearGraftingMask();
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", getCurrentAnimCategory__C14cRiderAnimBase18tAIAnimSequencerID);
 #ifdef SKIP_ASM
