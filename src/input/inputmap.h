@@ -12,6 +12,7 @@ class cInputMap {
 public:
     void init(int maxMaps);
     void loadMapFile(const char* file, int length);
+    void purgeMapFile();
     float getValue(cInputPad* pad, int state);
 
     /* 0x00 */ int MaxMaps;
