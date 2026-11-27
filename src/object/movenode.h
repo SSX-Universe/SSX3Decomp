@@ -47,6 +47,7 @@ public:
     cMoveNode(const int id, cBxReplayFrame* data);
 
     void addParticle(tAddParticleData* data);
+    void addParent(tInstanceRecord* parent, int mesh, const t4Vector& offset);
     void addUVScroll(const tAddUVScrollData& data);
     void addTexFlip(const tAddTexFlipData& data);
     void addBoost(const tAddBoostData& data);

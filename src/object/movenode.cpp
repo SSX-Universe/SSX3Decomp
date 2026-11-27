@@ -6,6 +6,7 @@
 #include "object/movenode.h"
 #include "object/modifierblock.h"
 #include "object/splinemodifier.h"
+#include "object/parentmodifier.h"
 #include "bx/memman.h"
 #include "bx/appman.h"
 
@@ -196,6 +197,12 @@ INCLUDE_ASM("object/movenode", func_003558B8);
 INCLUDE_ASM("object/movenode", func_00355918);
 
 INCLUDE_ASM("object/movenode", addParent__9cMoveNodeP15tInstanceRecordiRC8t4Vector);
+#ifdef SKIP_ASM
+void cMoveNode::addParent(tInstanceRecord* parent, int mesh, const t4Vector& offset)
+{
+    addTransformModifier(new ("ParentModifier", 0x20000000, 0) cParentModifier(parent, mesh, offset));
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addMagnet__9cMoveNodeRC8t4Matrixff);
 

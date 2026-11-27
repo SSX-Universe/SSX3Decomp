@@ -3787,6 +3787,7 @@ hasFocusCount__C9cMoveNode = 0x00356BF0; //type:func
 incFocusCount__9cMoveNodeP15tInstanceRecord = 0x00356C48; //type:func
 decFocusCount__9cMoveNodeP15tInstanceRecord = 0x00356CC8; //type:func
 getFocusCount__C9cMoveNode = 0x00356D48; //type:func
+__15cParentModifierP15tInstanceRecordiRC8t4Vector = 0x00357038; //type:func
 __13cParticleNodeiP15tInstanceRecordP17tMakeParticleDataP13cInstanceNode = 0x003578A8; //type:func
 update__13cParticleNode = 0x00357950; //type:func
 writeToReplayFrame__13cParticleNodeP14cBxReplayFrame = 0x003579A8; //type:func
