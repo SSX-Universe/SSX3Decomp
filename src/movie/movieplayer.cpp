@@ -21,6 +21,19 @@ void tMoviePlayOptions::SetDefaults()
 #endif
 
 INCLUDE_ASM("movie/movieplayer", __12cMoviePlayer);
+#ifdef SKIP_ASM
+cMoviePlayer::cMoviePlayer()
+{
+    SetSSXREALDefaults();
+    m_PlayOp.SetDefaults();
+    m_pPlayer = 0;
+    m_pVd = 0;
+    m_fSpeed = m_PlayOp.fPlaySpeed;
+    mpCurrFrame = 0;
+    mbNewFrame = false;
+    mbPaused = false;
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", _$_12cMoviePlayer);
 
