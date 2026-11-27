@@ -50,6 +50,19 @@ struct tWriteCheckSum {
 
 struct tReplayMemCardBlock;
 
+// The header at the start of a saved replay. Size 0x28 (PSP layout).
+struct tReplayManSaveHeader {
+    /* 0x00 */ int Version;
+    /* 0x04 */ int NumSaveFrames;
+    /* 0x08 */ int SaveFrameTicks;
+    /* 0x0C */ int ReplayError;
+    /* 0x10 */ int RecordTick;
+    /* 0x14 */ int EndRecordTick;
+    /* 0x18 */ int Players;
+    /* 0x1C */ int Player;
+    /* 0x20 */ eBECharacters PodiumActorList[2];
+};
+
 class cReplay {
 public:
     cReplayFrame* compareHighlights(int player, cReplayFrame* best, bool positive) const;
@@ -65,6 +78,7 @@ public:
     void writeSetup(char* src, int size);
     int writeFrameCount();
     void writeCheckSum();
+    void writeHeaderStart();
     void writeHeader();
     void writeFramesStart();
     void setupReplayCameras();
@@ -149,7 +163,9 @@ public:
     // PSP names; the PS2 bools are 4 bytes and cReplayFrame is 0x38, so from Frames on the offsets differ.
     /* 0x008 */ int MaxFrames;
     /* 0x00C */ int MaxPlayerHighlights;
-    /* 0x010 */ char Unknown010[0x18];
+    /* 0x010 */ char Unknown010[0x8];
+    /* 0x018 */ int SaveFrameTicks;
+    /* 0x01C */ char Unknown01C[0xC];
     /* 0x028 */ int PadNum; // PSP 0x24
     /* 0x02C */ cReplayFrame Frames[16];
     /* 0x3AC */ cReplayFrame* NextCandidate;
