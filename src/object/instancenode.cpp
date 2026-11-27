@@ -6,6 +6,20 @@
 #include "replay/frameptr.h"
 
 INCLUDE_ASM("object/instancenode", __13cInstanceNodei12tObjNodeTypeP15tInstanceRecord);
+#ifdef SKIP_ASM
+cInstanceNode::cInstanceNode(const int id, tObjNodeType type, tInstanceRecord* instance)
+    : cSortObjNode(id, type)
+{
+    Instance = instance;
+    setActiveNode(instance);
+    // Instances with flag 0x100, and dead or hidden ones, don't go into a focus box.
+    if (!(instance->m_iFlags & 0x100)) {
+        if (type != ATYPE_DEAD && type != ATYPE_HIDE && type != ATYPE_DEADFADE) {
+            cObjectInterface::addToFocusBox(instance);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", __13cInstanceNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
