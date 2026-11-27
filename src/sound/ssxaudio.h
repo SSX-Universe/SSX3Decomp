@@ -33,12 +33,18 @@ struct tVolumeControlInfo {
 // The audio update mode (PSP name; its values are not known yet).
 enum eUpdateState { keUpdateState_Unknown = 0 };
 
+// Unnamed (sound/musicsys, sound/speechsys); see docs/unnamed_symbols.md.
+void func_002B3A98(void* music);
+void func_002B11B0(void* speech, int index);
+
 class cSSXAudio {
 public:
     void Avalanche(bool active);
     bool ReplayMode();
     void RestartEvent();
     void ResumeSFX();
+    void ResumeAudio();
+    void func_002A4550(); // clears the speech state at 0x5740-0x5788; see docs/unnamed_symbols.md
     void func_0029B7E0(class cRider* rider); // see docs/unnamed_symbols.md
     void func_002A3CE8(class cRider* rider, int unknown); // plays checkpoint speech; see docs/unnamed_symbols.md
     void func_002A72D8(int handle, float fadeTime); // stops a crowd sound (sound/crowdsys)
@@ -76,7 +82,12 @@ public:
     /* 0x0000 */ char Unknown0000[0x118];
     // Points at an object (unidentified) whose first member is the bank manager.
     /* 0x0118 */ class cBankManager** Unknown118; // retail loads [0x118][0] to get the bank manager; may be a virtual-base pointer rather than a member
-    /* 0x011C */ char Unknown011C[0x5F70];
+    /* 0x011C */ char Unknown011C[0x5444];
+    /* 0x5560 */ char Unknown5560[0x2C8]; // a sound/speechsys object (unidentified)
+    /* 0x5828 */ int Unknown5828; // while set, resuming audio also resets the speech state
+    /* 0x582C */ char Unknown582C[0x788];
+    /* 0x5FB4 */ bool mAudioPaused;
+    /* 0x5FB8 */ char Unknown5FB8[0xD4];
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
     /* 0x6090 */ char Unknown6090[0x22C];
     /* 0x62BC */ tVolumeControlInfo mVolumeControl[keVolumeControl_Num];

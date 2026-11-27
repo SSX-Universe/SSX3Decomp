@@ -62,7 +62,7 @@ INCLUDE_ASM("sound/speechsys", func_002B1058);
 
 INCLUDE_ASM("sound/speechsys", func_002B1128);
 
-INCLUDE_ASM("sound/speechsys", func_002B11B0);
+INCLUDE_ASM("sound/speechsys", func_002B11B0__FPvi);
 
 INCLUDE_ASM("sound/speechsys", func_002B11E8);
 
