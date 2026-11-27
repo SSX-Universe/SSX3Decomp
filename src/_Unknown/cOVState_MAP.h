@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "fe/ovstates.h"
+#include "vector.h"
 
 class cUIGroup;
 class cUIThing;
@@ -14,7 +15,11 @@ class cUIInput;
 
 class cOVState_MAP : public cOVState {
 public:
+    void onCreateScreen();
     void onDestroyScreen();
+    void setupPopup();
+    void setupPlayerIndicator();
+    void setupLocalSessionList();
     void setupMapPic();
     void onGainFocus(cUIState* pPrevState);
     void onInputAlways(cUIInput* input);
@@ -27,7 +32,9 @@ public:
     void onWidgetCreate(cUIThing *);
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
 
-    /* 0x9C */ char Unknown9C[0x28];
+    /* 0x9C */ bool mbSessionUnlocked[8];   // PSP 0x90
+    /* 0xBC */ bool mSessionPopupActive;    // PSP 0x98
+    /* 0xC0 */ int mSessionPointsOnPic;     // PSP 0x9C
     /* 0xC4 */ int mFEAsyncMapFileIndex; // PSP 0xA0
     /* 0xC8 */ bool mMapTextureSet;
     /* 0xCC */ float mMapPicAlpha;
@@ -38,6 +45,13 @@ public:
     /* 0xE0 */ cUIIcon* mpPlayerIcon;
     /* 0xE4 */ cUIIcon* mpSessionIcons[8];       // PSP 0xC0
     /* 0x104 */ cUIIcon* mpSessionHighlights[8]; // PSP 0xE0
+    /* 0x124 */ t3Vector mHighlightOriginalPos[8];
+    /* 0x184 */ cUIIcon* mpChallengeIcons[8];
+    /* 0x1A4 */ cUIIcon* mpChallengeHighlights[8];
+    /* 0x1C4 */ float mHighlightAlpha;
+    /* 0x1C8 */ float mHighlightDiff;
+    /* 0x1CC */ float mIndicatorSize;
+    /* 0x1D0 */ float mIndicatorSizeDiff;
 };
 
 #endif /* COVSTATE_MAP_H */

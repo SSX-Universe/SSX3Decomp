@@ -9,6 +9,7 @@
 #include "ui/uiicon.h"
 #include "ui/uiscreen.h"
 #include "ui/uimenu.h"
+#include "ui/uiengine.h"
 #include "bx/hashname.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
@@ -273,6 +274,38 @@ INCLUDE_ASM("fe/ovstatemap", func_00208658);
 INCLUDE_ASM("fe/ovstatemap", func_00208678);
 
 INCLUDE_ASM("fe/ovstatemap", onCreateScreen__12cOVState_MAP);
+#ifdef SKIP_ASM
+// Creates the session map screen, takes an async file slot for the map picture and sets up the screen's pieces.
+void cOVState_MAP::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("38session"), 0);
+    if (mpScreen != 0) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+    cOVState::onCreateScreen();
+    mFEAsyncMapFileIndex = SSXApp->GetFEAsyncManager()->GetFreeAsyncFile();
+    mScreenExiting = false;
+    mSessionPopupActive = false;
+    mIndicatorSize = 1.0f;
+    mIndicatorSizeDiff = 0.16f;
+    mpMap = static_cast<cUIIcon*>(mpScreen->getObjectByHashName(GetHashValue32("MapPic")));
+    if (mpMap != 0) {
+        mpMap->setVisible(false);
+    }
+    mSessionPointsOnPic = 0;
+    mpPlayerIcon = 0;
+    for (int i = 0; i < 8; i++) {
+        mpSessionIcons[i] = 0;
+        mpSessionHighlights[i] = 0;
+        mpChallengeIcons[i] = 0;
+        mpChallengeHighlights[i] = 0;
+    }
+    setupMapPic();
+    setupPopup();
+    setupPlayerIndicator();
+    setupLocalSessionList();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onWidgetCreate__12cOVState_MAPP8cUIThing);
 #ifdef SKIP_ASM
