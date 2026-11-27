@@ -7,6 +7,8 @@
 #include "ui/uiengine.h"
 #include "ui/uitext.h"
 #include "render/font.h"
+#include "network/gamecomm.h"
+#include "main/ssxapp.h"
 
 INCLUDE_ASM("fe/fefullkeyboard", __14cKeyboardPopupP9cUIEngineP8cUIStatebUc);
 
@@ -33,6 +35,19 @@ void cKeyboardPopup::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", onUpdate__14cKeyboardPopup);
+#ifdef SKIP_ASM
+// Closes the popup when the network overlay has timed out during a game.
+void cKeyboardPopup::onUpdate()
+{
+    cUIState::onUpdate();
+    if (cGameComm::instance && cGameComm::instance->isOverlayTimeout() && SSXApp->getGame()) {
+        getEngine()->getStateStack()->pop(1);
+    }
+    if (mbCallParentsUpdate && mpParentState) {
+        mpParentState->onUpdate();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", onWidgetEvent__14cKeyboardPopupP8cUIThingUi);
 #ifdef SKIP_ASM
