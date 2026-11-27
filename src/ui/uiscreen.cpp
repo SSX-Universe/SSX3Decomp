@@ -354,6 +354,23 @@ void cUIScrollBar::render2D(float x, float y)
 INCLUDE_ASM("ui/uiscreen", setValues__12cUIScrollBariii);
 
 INCLUDE_ASM("ui/uiscreen", setScrollVisibile__12cUIScrollBarb);
+#ifdef SKIP_ASM
+// The arrows and the hide-on-empty object are optional; the knob and background aren't.
+void cUIScrollBar::setScrollVisibile(bool visible)
+{
+    if (mpUpArrow != 0) {
+        mpUpArrow->setVisible(visible);
+    }
+    if (mpDownArrow != 0) {
+        mpDownArrow->setVisible(visible);
+    }
+    if (mpHideOnEmpty != 0) {
+        mpHideOnEmpty->setVisible(visible);
+    }
+    mpObjKnob->setVisible(visible);
+    mpObjBackground->setVisible(visible);
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", func_0039DF28);
 
