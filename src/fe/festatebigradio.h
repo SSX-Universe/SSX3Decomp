@@ -8,6 +8,7 @@
 class cUIMenu;
 class cUIState;
 class cUIText;
+class cUIThing;
 
 // The audio options screen. Only what decompiled code uses is declared.
 class cFEStateAudioOptions : public cFEState {
@@ -63,5 +64,9 @@ public:
     /* 0x168 */ int mMoney;
     /* 0x16C */ char Unknown16C[0x74];
     /* 0x1E0 */ cUIText* mpCash;
+    /* 0x1E4 */ cUIText* mpNumSongs;
+    /* 0x1E8 */ cUIText* mpHelpText;
+    /* 0x1EC */ cUIThing* mpArrowUp; // a cUIIcon in the PSP build
+    /* 0x1F0 */ cUIThing* mpArrowDown;
 };
 #endif

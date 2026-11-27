@@ -1,6 +1,7 @@
 #include "common.h"
 #include "fe/festatecharequip.h"
 #include "ui/uitext.h"
+#include "ui/uithing.h"
 #include "fe/festatebigradio.h"
 #include "bx/hashname.h"
 #include "ui/uiengine.h"
@@ -145,6 +146,22 @@ INCLUDE_ASM("fe/festatebigradio", updatePlayListSongTitles__19cFEStateRequestLin
 INCLUDE_ASM("fe/festatebigradio", updatePlayListCheckMarks__19cFEStateRequestLine);
 
 INCLUDE_ASM("fe/festatebigradio", updatePlayListArrows__19cFEStateRequestLine);
+#ifdef SKIP_ASM
+// Eight songs are shown at a time.
+void cFEStateRequestLine::updatePlayListArrows()
+{
+    if (mFirstVisibleSong == 0) {
+        mpArrowUp->setVisible(false);
+    } else {
+        mpArrowUp->setVisible(true);
+    }
+    if (mFirstVisibleSong + 8 >= mNumSongs) {
+        mpArrowDown->setVisible(false);
+    } else {
+        mpArrowDown->setVisible(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", updateCurrentlyPlaying__19cFEStateRequestLine);
 
