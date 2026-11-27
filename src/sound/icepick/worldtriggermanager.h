@@ -40,6 +40,7 @@ enum eTriggerToPatchCheck {
 class cWorldTriggerInstance {
 public:
     cWorldTriggerInstance();
+    ~cWorldTriggerInstance();
     bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
     bool InUse() const { return m_bInUse; }
     int GetObjectRef() const { return m_iObjectRef; }
@@ -76,6 +77,7 @@ class cWorldTriggerManager {
 public:
     bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
     cWorldTriggerManager();
+    bool LoadTriggerInfo();
     bool AdvancedTriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int viewPort);
     cWorldTriggerInstance* GetFreeInstance();
     cWorldTriggerInstance* GetTriggerInstance(int objectRef, int volNum, int viewPort);

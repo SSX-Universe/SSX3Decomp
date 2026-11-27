@@ -46,7 +46,7 @@ cWorldTriggerInstance::cWorldTriggerInstance()
 }
 #endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B4BE0);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", _$_21cWorldTriggerInstance);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SameTriggerInstance__21cWorldTriggerInstanceiii);
 #ifdef SKIP_ASM
@@ -127,6 +127,19 @@ void cWorldTriggerInstance::Reset()
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", __20cWorldTriggerManager);
+#ifdef SKIP_ASM
+cWorldTriggerManager::cWorldTriggerManager()
+{
+    mNumHitObjects = 0;
+    mLastHitObject = -1;
+    mLastHitObjectChecked = -1;
+    mLastHitObjectResult = false;
+    mMonitorTriggers = true;
+    m_aWorldTriggerInstances = new ("m_aWorldTriggerInstances", 0, 0) cWorldTriggerInstance[40];
+    m_pcTriggerInfoFile = 0;
+    LoadTriggerInfo();
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B5988);
 

@@ -2831,6 +2831,7 @@ func_002B4060__Fv = 0x002B4060; //type:func
 WORLDTRIGGERMANAGER_Init__Fv = 0x002B4B08; //type:func
 WORLDTRIGGERMANAGER_DeInit__Fv = 0x002B4B48; //type:func
 __21cWorldTriggerInstance = 0x002B4B70; //type:func
+_$_21cWorldTriggerInstance = 0x002B4BE0; //type:func
 SameTriggerInstance__21cWorldTriggerInstanceiii = 0x002B4C08; //type:func
 Update__21cWorldTriggerInstance = 0x002B4C38; //type:func
 Stop__21cWorldTriggerInstance = 0x002B5758; //type:func
