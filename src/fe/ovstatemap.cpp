@@ -6,6 +6,8 @@
 #include "ui/uitext.h"
 #include "ui/uiinput.h"
 #include "ui/uiicon.h"
+#include "ui/uiscreen.h"
+#include "bx/hashname.h"
 
 INCLUDE_ASM("fe/ovstatemap", func_00200388);
 
@@ -154,6 +156,17 @@ void cOVState_MAP::onWidgetCreate(cUIThing *) {}
 INCLUDE_ASM("fe/ovstatemap", onGainTransition__12cOVState_MAPb);
 
 INCLUDE_ASM("fe/ovstatemap", onGainFocus__12cOVState_MAPP8cUIState);
+#ifdef SKIP_ASM
+void cOVState_MAP::onGainFocus(cUIState* pPrevState)
+{
+    cUIState::onGainFocus(pPrevState);
+    cUIThing* pMenu = mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu"));
+    if (pMenu) {
+        pMenu->setFocus(false);
+        pMenu->setVisible(false);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onDestroyScreen__12cOVState_MAP);
 #ifdef SKIP_ASM
