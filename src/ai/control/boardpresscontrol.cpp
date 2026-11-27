@@ -1,6 +1,8 @@
 #include "common.h"
 #include "ai/control/boardpresscontrol.h"
 #include "ai/ridermetrix.h"
+#include "sound/ssxaudio.h"
+#include "eamath.h"
 
 INCLUDE_ASM("ai/control/boardpresscontrol", gainFocus__18cBoardPressControl13eControlState);
 #ifdef SKIP_ASM
@@ -101,6 +103,36 @@ bool cBoardPressControl::checkForFakie()
 #endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", checkForOllie__18cBoardPressControlRC14tBoardPressCmd);
+#ifdef SKIP_ASM
+// Releasing the ollie button pops the rider into the air. The raw animation IDs have no PSP name.
+bool cBoardPressControl::checkForOllie(const tBoardPressCmd& cmd)
+{
+    if (cmd.OllieHeld) {
+        IsOllieHeld = true;
+    }
+    bool released = IsOllieHeld && !cmd.OllieHeld;
+    cRider* rider = this;
+    float pivot = EA::Math::fAbs(rider->BoardPressPivot.Value);
+    if (released) {
+        blendOutOfPivot();
+        if (pivot > 0.5f) {
+            RiderAnim->play(static_cast<tAIAnimID>(0x23), false, -1.0f);
+        } else {
+            RiderAnim->play(static_cast<tAIAnimID>(0x1B), false, -1.0f);
+        }
+        if (RailslideMode != kRSM_None) {
+            RailslideMode = kRSM_None;
+            verifyRailslideModeDEBUG();
+        }
+        applyJumpPop(1.0f);
+        setMotionState(MS_Air);
+        setControlState(CS_Spin);
+        gSSXAudio->Lift(this);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", checkForPivot__18cBoardPressControlRC14tBoardPressCmd);
 
