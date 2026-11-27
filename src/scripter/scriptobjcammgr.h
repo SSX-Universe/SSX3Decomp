@@ -19,6 +19,7 @@ public:
     virtual int GetNumScriptEntities();
     virtual cScriptEntity* GetScriptEntity(int index);
     bool AddCameraObject(cScriptObjCamera* pCameraObject);
+    bool RemoveCameraObject(cScriptObjCamera* pCameraObject);
     void Update();
     // Attaches or (with 0) detaches the transition object; false when one is already attached.
     bool SetTransitionObject(cScriptObjTransition* pTransition);

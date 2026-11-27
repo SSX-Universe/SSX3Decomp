@@ -84,6 +84,30 @@ bool cScriptObjCameraManager::AddCameraObject(cScriptObjCamera* pCameraObject)
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", RemoveCameraObject__23cScriptObjCameraManagerP16cScriptObjCamera);
+#ifdef SKIP_ASM
+// Gives up the camera with this object ID: lets its entity go and clears the track attached to it.
+bool cScriptObjCameraManager::RemoveCameraObject(cScriptObjCamera* pCameraObject)
+{
+    int objectID = pCameraObject->GetObjectID();
+    for (int i = 0; i < 2; i++) {
+        if (mpCameraObjects[i] != 0 && mpCameraObjects[i]->GetObjectID() == objectID) {
+            if (IsInUse() && mpCameraObjects[i]->GetCameraEntity() != 0) {
+                mpCameraObjects[i]->SetCameraEntity(0);
+                for (int j = 0; j < 2; j++) {
+                    if (mAttachedCameraObject[j] == i) {
+                        mAttachedCameraObject[j] = -1;
+                        break;
+                    }
+                }
+            }
+            mpCameraObjects[i]->SetCameraManager(0);
+            mpCameraObjects[i] = 0;
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", SetTransitionObject__23cScriptObjCameraManagerP20cScriptObjTransition);
 #ifdef SKIP_ASM
