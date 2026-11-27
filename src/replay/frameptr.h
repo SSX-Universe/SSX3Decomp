@@ -7,7 +7,10 @@
 class cInstanceNode;
 struct tInstanceRecord;
 struct tFramePos;
-struct tFramePtrSave;
+// The saved form of a cReplayFramePtr's block (PSP layout). Size 0x4.
+struct tFramePtrSave {
+    /* 0x0 */ int Type;
+};
 
 
 // The first part of every saved object node state. Size 0x4.

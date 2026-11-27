@@ -5,11 +5,27 @@
 #include "replay/frameptr.h"
 
 struct tReplayFrameType {
+    tReplayFrameType() {}
     tReplayFrameType(unsigned char type) : Type(type), Highlights(0), Chapter(0) {}
 
     /* 0x0 */ unsigned short Type;
     /* 0x2 */ unsigned char Highlights;
     /* 0x3 */ unsigned char Chapter;
+};
+
+struct tReplaySaveType {
+    /* 0x0 */ int Type;
+};
+
+// The saved form of a replay frame (PSP names; the PS2 has four rankings and no HighlightEndTick).
+// Size 0x28.
+struct tReplayFrameSave : public tReplaySaveType {
+    /* 0x04 */ int Size;
+    /* 0x08 */ int FrameStartTick;
+    /* 0x0C */ int FrameEndTick;
+    /* 0x10 */ tReplayFrameType FrameType;
+    /* 0x14 */ int Ranking[4];
+    /* 0x24 */ tFramePtrSave Data;
 };
 
 // One recorded replay frame, kept in a doubly linked cReplayFrameList. The PS2 frame has no
@@ -18,6 +34,7 @@ class cReplayFrame : public cReplayFramePtr {
 public:
     ~cReplayFrame() {}
     void clearFrame();
+    bool loadFrame(char** data);
     void setRanking(int rider, int ranking);
     void resetInstantReplay() {}
     int getFrameStartTick() const { return FrameStartTick; }
