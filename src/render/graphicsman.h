@@ -206,6 +206,13 @@ public:
     virtual void UnknownVirtual105();
     virtual void UnknownVirtual106();
     virtual void UnknownVirtual107();
+    virtual void UnknownVirtual108();
+    virtual void UnknownVirtual109();
+    virtual void UnknownVirtual110();
+    virtual void UnknownVirtual111();
+    virtual void UnknownVirtual112();
+    virtual void UnknownVirtual113();
+    virtual int getCurrentFrameCount(); // PSP name
 
     static cGraphicsMan* TheGraphicsMan;
 
