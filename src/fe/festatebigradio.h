@@ -34,6 +34,7 @@ public:
 class cFEStateRequestLine : public cFEState {
 public:
     virtual ~cFEStateRequestLine();
+    virtual void onCreateScreen();
     virtual void onDestroyScreen();
     void onGainFocus(cUIState* state);
     void updatePlayList();
@@ -69,7 +70,9 @@ public:
     /* 0x158 */ unsigned long mPlaylist;  // one bit per song (64-bit)
     /* 0x160 */ unsigned long mOwnedSong; // one bit per song (64-bit)
     /* 0x168 */ int mMoney;
-    /* 0x16C */ char Unknown16C[0x74];
+    /* 0x16C */ char Unknown16C[0x4]; // mInStore
+    /* 0x170 */ cUIMenu* mpRadioMenu;
+    /* 0x174 */ char Unknown174[0x6C];
     /* 0x1E0 */ cUIText* mpCash;
     /* 0x1E4 */ cUIText* mpNumSongs;
     /* 0x1E8 */ cUIText* mpHelpText;
