@@ -56,6 +56,8 @@ public:
     const t4Vector& getPosition() const { return Pose.P; }
     void setCurrentController(eCamControllerType type);
     static void resetChaseControllerSwitches();
+    // Puts each player's chase camera back at its start when a run restarts.
+    static void onRestart();
     // Makes the first view's camera forget its last safe position.
     static void invalidateSafePosition();
     void updateCamMat();
@@ -73,7 +75,9 @@ public:
     /* 0xB4 */ bool bStreamIsReady;
     /* 0xB8 */ char Unknown0B8[0x8];
     /* 0xC0 */ cDEFAULT_3ChaseAlgorithm ResultAlgorithm;
-    /* 0x3C0 */ char Unknown3C0[0xE4]; // ResultAlgorithm is declared up to here
+    /* 0x3C0 */ char Unknown3C0[0xA0]; // ResultAlgorithm is declared up to here
+    /* 0x460 */ float LastGroundMove; // PSP 0x44C
+    /* 0x464 */ char Unknown464[0x40];
     /* 0x4A4 */ bool LastSafePositionInvalid; // PSP 0x481
 };
 
