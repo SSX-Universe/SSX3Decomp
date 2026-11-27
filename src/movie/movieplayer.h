@@ -3,15 +3,18 @@
 
 #include "common.h"
 
-// The movie library's video driver. Only the slot decompiled code calls is needed; the others aren't
-// identified.
+namespace RCMP {
+struct FRAME;
+}
+
+// The movie library's video driver. Only the slots decompiled code calls are described; none are identified.
 struct VIDEO_DRIVER {
     /* 0x0 */ int Unknown0;
     /* 0x4 */ // vtable pointer
     virtual void unknownSlot1();
     virtual void unknownSlot2();
     virtual void unknownSlot3();
-    virtual void unknownSlot4();
+    virtual void unknownSlot4(RCMP::FRAME* frame); // cMoviePlayer::asyncRender passes the new frame
     virtual void unknownSlot5();
     virtual void unknownSlot6();
 };
