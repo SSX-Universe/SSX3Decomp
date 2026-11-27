@@ -94,6 +94,22 @@ luno::cLunoTable& luno::cLunoTable::operator=(const luno::cLunoTable& other)
 INCLUDE_ASM("luno/lunotable", func_002250E0);
 
 INCLUDE_ASM("luno/lunotable", get__CQ24luno10cLunoTableRCQ24luno8cLunoVar);
+#ifdef SKIP_ASM
+// Looks the key up in its hash bucket's chain; nil if it isn't there.
+const luno::cLunoVar& luno::cLunoTable::get(const luno::cLunoVar& index) const
+{
+    const cLunoTableEntry* entry = &Data->Entries[static_cast<unsigned int>(index.Int) % Data->Modulus];
+    if (entry->Value.Type != kLunoVarNil) {
+        do {
+            if (entry->Index == index) {
+                return entry->Value;
+            }
+            entry = entry->Next;
+        } while (entry);
+    }
+    return D_004C9098;
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", luno_cLunoTable_set);
 
