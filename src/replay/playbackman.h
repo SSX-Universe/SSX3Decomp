@@ -36,6 +36,13 @@ struct tPlaybackFrame {
 
 class cAI;
 
+// One playback file in memory (PSP layout). Size 0xC.
+struct tPlaybackFile {
+    /* 0x0 */ unsigned int Id;
+    /* 0x4 */ char* PackData;
+    /* 0x8 */ int Size;
+};
+
 class cPlaybackMan {
 public:
     ~cPlaybackMan();
@@ -48,19 +55,23 @@ public:
     void restoreFrame();
     void startPreview();
     void saveFrame();
+    void update();
 
     /* 0x00 */ cBigFile* BigFile;
     /* 0x04 */ tPlaybackFrame* CurrentFrame;
     /* 0x08 */ char Unknown08[0x8];
     /* 0x10 */ bool SaveFrame;
     /* 0x14 */ cReplayFrame SaveFramePtr; // the replay state to go back to after a playback
-    /* 0x4C */ char Unknown4C[0x10];
+    /* 0x4C */ char Unknown4C[0xC];
+    /* 0x58 */ tPlaybackFile* PlaybackFiles; // PSP 0x80
     /* 0x5C */ cGame* Game;
     /* 0x60 */ cAI* AI; // PSP 0x88
     /* 0x64 */ char Unknown64[0x4];
     /* 0x68 */ cInputPad* InputPad; // PSP 0x90
     /* 0x6C */ cInput* Input; // PSP 0x94
     /* 0x70 */ int State;
+    /* 0x74 */ int AsyncFileNum;
+    /* 0x78 */ int AsyncHandle;
 };
 
 #endif /* REPLAY_PLAYBACKMAN_H */

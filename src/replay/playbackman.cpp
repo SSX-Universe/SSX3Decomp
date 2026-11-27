@@ -1,4 +1,6 @@
 #include "common.h"
+#include "bx/memman.h"
+#include "asyncfile.h"
 #include "camera/camera.h"
 #include "ai/ai.h"
 #include "replay/playbackman.h"
@@ -24,6 +26,26 @@ cPlaybackMan::~cPlaybackMan()
 #endif
 
 INCLUDE_ASM("replay/playbackman", update__12cPlaybackMan);
+#ifdef SKIP_ASM
+// Once the background load of a playback file is done, keeps a copy of it.
+void cPlaybackMan::update()
+{
+    if (AsyncHandle >= 0) {
+        if (ASYNCFILE_getstatus(AsyncHandle) == 1) {
+            void* data = 0;
+            int size = 0;
+            ASYNCFILE_release(AsyncHandle, &data, &size);
+            if (data && size > 0) {
+                PlaybackFiles[AsyncFileNum].PackData = new ("PlaybackFile", 0x20000000, 0) char[size];
+                PlaybackFiles[AsyncFileNum].Size = size;
+                MEM_copy(PlaybackFiles[AsyncFileNum].PackData, data, size);
+                MEM_free(data);
+            }
+            AsyncHandle = -1;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", initLocation__12cPlaybackManPCc);
 
