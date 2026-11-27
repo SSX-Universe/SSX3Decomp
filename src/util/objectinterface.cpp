@@ -52,7 +52,7 @@ INCLUDE_ASM("util/objectinterface", func_002D1AF0);
 
 INCLUDE_ASM("util/objectinterface", func_002D1B08);
 
-INCLUDE_ASM("util/objectinterface", func_002D1B30);
+INCLUDE_ASM("util/objectinterface", getAIIndex__16cObjectInterfaceP6cBeing);
 
 INCLUDE_ASM("util/objectinterface", func_002D1B58);
 
