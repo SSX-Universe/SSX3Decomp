@@ -5896,6 +5896,7 @@ _vt$9cFELocale = 0x0046BF98; // size:0x30
 _vt$10cFEMemCard = 0x0046C980;
 _vt$16cUIStateBuyPopup = 0x0046CB08;
 _vt$12cScreenPopup = 0x0046CBD8;
+_vt$10cPopupInfo = 0x0046CCA8; // size:0x10
 _vt$18cUILocaleInterface = 0x0046D848; // size:0x28
 _vt$10cAppModule = 0x0046D970;
 _vt$16cOVState_PROFILE = 0x00472928;
