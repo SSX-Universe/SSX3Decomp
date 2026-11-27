@@ -2950,6 +2950,7 @@ CrowdTrigger__21cWorldTriggerInstancei = 0x002B5838; //type:func
 SwapTriggerToString__21cWorldTriggerInstanceiPc = 0x002B5878; //type:func
 Reset__21cWorldTriggerInstance = 0x002B5898; //type:func
 __20cWorldTriggerManager = 0x002B58D0; //type:func
+_$_20cWorldTriggerManager = 0x002B5988; //type:func
 LoadTriggerInfo__20cWorldTriggerManager = 0x002B5A18; //type:func
 GetFreeInstance__20cWorldTriggerManager = 0x002B5B90; //type:func
 GetTriggerInstance__20cWorldTriggerManageriii = 0x002B5BC0; //type:func

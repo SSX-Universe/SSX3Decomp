@@ -77,6 +77,7 @@ class cWorldTriggerManager {
 public:
     bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
     cWorldTriggerManager();
+    ~cWorldTriggerManager();
     bool LoadTriggerInfo();
     bool AdvancedTriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int viewPort);
     cWorldTriggerInstance* GetFreeInstance();
@@ -109,6 +110,8 @@ public:
 
 // Creates the world trigger manager if it does not exist yet.
 void WORLDTRIGGERMANAGER_Init();
+// Deletes the world trigger manager.
+void WORLDTRIGGERMANAGER_DeInit();
 
 // The one world trigger manager.
 extern cWorldTriggerManager* gWorldTriggerManager;
