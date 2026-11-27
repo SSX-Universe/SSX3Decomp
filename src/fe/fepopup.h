@@ -138,6 +138,10 @@ public:
     void handlePostPending(cPopupInfo* pInfo);
     void getTextBoxWrapSize(tPopupElement* element, t3Vector& size, float margin, bool flag);
     void changePivot(cUIText* text, unsigned char pivot, float offset);
+    // Adds the wrapped size of a message to size.
+    void getMessageLineWrapSize(tPopupElement* element, t3Vector& size);
+    void getMessageLineWrapSize(cUIText* text, const unsigned short* string, t3Vector& size);
+    void getMessageLineWrapSize(cUIText* text, const char* string, t3Vector& size);
     void restoreElements();
     void initScreenPopup(cPopupInfo* pInfo);
     void scaleBackground(t3Vector size);
@@ -154,7 +158,7 @@ public:
     /* 0x048 */ char Unknown048[0x24];
     /* 0x06C */ cUIMenu* mpMenu;
     /* 0x070 */ cUIGroup* mpButtonGroup;
-    /* 0x074 */ char Unknown074[0x4];
+    /* 0x074 */ cUIText* mpMessageText;
     /* 0x078 */ cUIText* mpPostText;
     /* 0x07C */ char Unknown07C[0x40];
     /* 0x0BC */ cPopupInfo info;
