@@ -26,6 +26,7 @@ public:
 class cMemBlockMan {
 public:
     static bool isMemBlock(const void* p);
+    static unsigned int blockSize(const void* p); // 0 when no pool holds p
 
     static TMemContainer<TMemBlock<8>, 256>* m_container8;
     static TMemContainer<TMemBlock<16>, 512>* m_container16;
