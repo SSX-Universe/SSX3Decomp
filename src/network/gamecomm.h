@@ -66,8 +66,10 @@ public:
     bool asyncWriteComplete() const;
     void asyncRead(void* pData, int size);
     void asyncReadUpdate();
-    // Takes the next received packet of this type; false if there is none. (No player ID on the PS2.)
-    bool readPacket(int type, void* pData, int size);
+    // Takes the next received packet of this type and returns its data size; 0 if there is none. (No player ID
+    // on the PS2.)
+    int readPacket(int type, void* pData, int size);
+    void func_00257CD8(); // see docs/unnamed_symbols.md
     void asyncWrite(void* pData, int size);
     void asyncWriteUpdate();
     // Sends a packet, or queues it; false when it could not be taken. (No player IDs on the PS2.)
@@ -113,7 +115,9 @@ public:
     /* 0x040 */ bool m_bInGame;
     /* 0x044 */ char Unknown044[0x4];
     /* 0x048 */ bool mAlone;
-    /* 0x04C */ char Unknown04C[0x18];
+    /* 0x04C */ char Unknown04C[0x10];
+    /* 0x05C */ int Unknown05C; // readPacket clears it, Unknown060, Unknown0A8 and mWaitingMessage on type 0
+    /* 0x060 */ int Unknown060;
     /* 0x064 */ int mOverlayTimeout; // PSP 0x9C
     /* 0x068 */ int mPauseTimeout;
     /* 0x06C */ int mChannel; // the comm system channel (descriptive name)
@@ -129,7 +133,7 @@ public:
     /* 0x098 */ char Unknown098[0x8];
     /* 0x0A0 */ bool mLocalFinishedRace;
     /* 0x0A4 */ bool mRemoteFinishedRace;
-    /* 0x0A8 */ char Unknown0A8[0x4];
+    /* 0x0A8 */ int Unknown0A8;
     /* 0x0AC */ bool mLoading; // when set, updateDisplayError does nothing
     /* 0x0B0 */ char Unknown0B0[0x64];
     /* 0x114 */ float mNetLatency[2];
@@ -139,7 +143,8 @@ public:
     /* 0x128 */ int mAsyncReadSize;
     /* 0x12C */ char* mAsyncWriteData; // 0 once the asynchronous write is done
     /* 0x130 */ int mAsyncWriteSize;
-    /* 0x134 */ char Unknown134[0x230];
+    /* 0x134 */ char Unknown134[0x10];
+    /* 0x144 */ tGameCommQueue mReadQueue[4]; // by packet type (the PSP has a player dimension too)
     /* 0x364 */ tGameCommQueue mWriteQueue;
     /* 0x3EC */ char Unknown3EC[0x8];
     /* 0x3F4 */ bool mSyncWaitComplete;
