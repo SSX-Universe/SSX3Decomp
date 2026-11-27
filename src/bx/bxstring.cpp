@@ -104,7 +104,18 @@ cBXString::~cBXString()
 }
 #endif
 
-INCLUDE_ASM("bx/bxstring", cBXString_cBXString2);
+INCLUDE_ASM("bx/bxstring", __9cBXStringPCc);
+#ifdef SKIP_ASM
+cBXString::cBXString(const char* str)
+{
+    init();
+    int length = str ? strlen(str) : 0;
+    if (length) {
+        allocBuffer(length);
+        memcpy(Str, str, length);
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", func_00318350);
 
