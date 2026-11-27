@@ -27,6 +27,12 @@ void cBENetworkInterface::submit()
 #endif
 
 INCLUDE_ASM("be/beintnetwork", discard__19cBENetworkInterface);
+#ifdef SKIP_ASM
+void cBENetworkInterface::discard()
+{
+    networkOpt = cBELibrary::networkDB;
+}
+#endif
 
 INCLUDE_ASM("be/beintnetwork", getSyncDataSize__C19cBENetworkInterface);
 #ifdef SKIP_ASM
