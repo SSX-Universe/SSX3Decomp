@@ -61,6 +61,33 @@ void cUIStateStack::pushPopup(cUIState* state)
 INCLUDE_ASM("ui/uistatestack", pushSpecial__13cUIStateStackP8cUIStatebT2);
 
 INCLUDE_ASM("ui/uistatestack", push__13cUIStateStackP8cUIState);
+#ifdef SKIP_ASM
+// Pushes a state. If the top state can be covered it is suspended (mode 6) and the new state starts in
+// mode 1 disabled, otherwise in mode 2 enabled.
+void cUIStateStack::push(cUIState* state)
+{
+    bool covered = false;
+    cUIState* top = static_cast<cUIState*>(mStack.first());
+    if (top != 0) {
+        if (top->isEnabled() && !top->isExplicit()) {
+            int mode = top->getMode();
+            if (mode < 6) {
+                top->setMode(6);
+                top->setPendingDelete(true);
+                covered = true;
+            }
+        }
+    }
+    if (covered) {
+        state->setMode(1);
+        state->setEnabled(false);
+    } else {
+        state->setMode(2);
+        state->setEnabled(true);
+    }
+    mStack.addToFront(state);
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", pushCheck__13cUIStateStackP8cUIState);
 #ifdef SKIP_ASM
