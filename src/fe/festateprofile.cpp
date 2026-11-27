@@ -1,4 +1,7 @@
 #include "common.h"
+#include "ui/uithing.h"
+#include "ui/uiscreen.h"
+#include "bx/hashname.h"
 #include "fe/festateprofile.h"
 
 INCLUDE_ASM("fe/festateprofile", __19cFEStateProfileLoadP9cUIEngineiUc);
@@ -18,6 +21,19 @@ INCLUDE_ASM("fe/festateprofile", onWidgetMenu__19cFEStateProfileLoadP7cUIMenuUiU
 INCLUDE_ASM("fe/festateprofile", hideActionButtons__19cFEStateProfileLoadb);
 
 INCLUDE_ASM("fe/festateprofile", hideDeleteButton__19cFEStateProfileLoadb);
+#ifdef SKIP_ASM
+// When it's 2, the screen has no delete button to show or hide (see docs/unnamed_symbols.md).
+extern int D_004A15E8;
+
+void cFEStateProfileLoad::hideDeleteButton(bool hide)
+{
+    if (D_004A15E8 != 2) {
+        mpScreen->getObjectByHashName(GetHashValue32("btext5"))->setVisible(!hide);
+        mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(!hide);
+    }
+    mDeleteButtonActive = !hide;
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", hideMainButton__19cFEStateProfileLoadbT1);
 
