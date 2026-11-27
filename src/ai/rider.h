@@ -271,6 +271,7 @@ public:
     void updateFocus();
     void addFocusBox();
     void addRiderMetrix();
+    cRiderMetrix* getMetrix() { return RiderMetrix; }
     void flagEventMissionStart();
     void flagEventReaction(eReactionType type, float delay);
     void setupBoostWarp(bool unknown1, bool unknown2);

@@ -209,6 +209,7 @@ public:
     /* 0x0A8 */ tTrickNameDef TrickHistory[10];
     /* 0x0F8 */ int TrickHistoryPtr;
     /* 0x0FC */ tRiderStats Totals;
+    const tRiderStats& getTotals() const { return Totals; }
     /* 0x1A8 */ float CurAvgSpeedCPS;
 };
 

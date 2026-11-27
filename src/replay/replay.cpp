@@ -6,6 +6,8 @@
 #include "replay/replaycache.h"
 #include "bx/memman.h"
 #include "ai/ai.h"
+#include "ai/rider.h"
+#include "ai/ridermetrix.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "camera/trigger/cameratriggerman.h"
@@ -525,6 +527,26 @@ void cReplay::eventReset(int index)
 #endif
 
 INCLUDE_ASM("replay/replay", eventWScript__7cReplayii);
+#ifdef SKIP_ASM
+// A world script marks a highlight: type 0 for the instant replay, type 1 for the player's highlight.
+void cReplay::eventWScript(int index, int type)
+{
+    if (!AutoReplay && !InstantReplay && !ReplayError && !EndReplay && isRecording()) {
+        int player = findPlayerId(index);
+        if (player >= 0) {
+            cRider* rider = SSXApp->getGame()->getAI()->getRider(index);
+            switch (type) {
+            case 0:
+                beginMarkInstantReplay(&rider->getMetrix()->getTotals());
+                break;
+            case 1:
+                beginMarkHighlight(player, &rider->getMetrix()->getTotals());
+                break;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", eventChapter__7cReplayii);
 
