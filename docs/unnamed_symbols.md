@@ -35,6 +35,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 
 ## Data
 
+- `D_0048D808` (int[6], animation/rideranimbase): a priority per tAIAnimSequencerID, passed to `cRiderAnimBase::onInput` by `playFromAnimID` and `play` ({3, 2, 1, 0, 0, 0}).
 - `D_00535898` (tBEOptionDB, be/beintoption): the copy of cBEOptionInterface::mOption that submit fills.
 n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and their language numbers (`char[]`), indexed by file number in `cFELocale::addFile`.
 

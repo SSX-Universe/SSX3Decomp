@@ -147,6 +147,20 @@ INCLUDE_ASM("animation/rideranimbase", getAIAnimEventTime__C14cRiderAnimBase9tAI
 INCLUDE_ASM("animation/rideranimbase", play__14cRiderAnimBase9tAIAnimIDbf);
 
 INCLUDE_ASM("animation/rideranimbase", playFromAnimID__14cRiderAnimBase9tAIAnimIDG7tAnimIDf);
+#ifdef SKIP_ASM
+// Each sequencer's priority (see docs/unnamed_symbols.md).
+extern const int D_0048D808[];
+
+// Plays a particular animation under an AI anim ID. A negative blendIn uses the anim's own blend-in time.
+void cRiderAnimBase::playFromAnimID(tAIAnimID anim, tAnimID animID, float blendIn)
+{
+    tAIAnimSequencerID sequencer = cAIAnimEventMap::getSequencerID(anim);
+    if (blendIn < 0.0f) {
+        blendIn = cAIAnimEventMap::getBlendInTime(anim);
+    }
+    CurrentAnimID[sequencer] = onInput(&Sequencer[sequencer], anim, animID, true, blendIn, D_0048D808[sequencer]);
+}
+#endif
 
 INCLUDE_RODATA("animation/rideranimbase", D_00489D60);
 
