@@ -37,6 +37,7 @@ public:
 // The triggers a rider is currently inside. Only what decompiled code uses is declared.
 class cActiveTriggerList {
 public:
+    ~cActiveTriggerList();
     void purge();
     void add(tCameraTrigger* trigger);
 
@@ -45,6 +46,7 @@ public:
 
 class cCameraTriggerMan {
 public:
+    ~cCameraTriggerMan();
     int loadTriggers(const char* fileName);
     void streamIn(char* fileBuffer);
     void setTriggers(int type);

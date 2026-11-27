@@ -68,6 +68,7 @@ struct tCameraTrigger {
 // The camera triggers of a level, loaded from a file. Size 0x14.
 class cCameraTriggerList {
 public:
+    ~cCameraTriggerList();
     void init();
     void reset();
     void purge();
