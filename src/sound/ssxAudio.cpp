@@ -224,6 +224,16 @@ INCLUDE_ASM("sound/ssxAudio", func_00289680__Fv);
 INCLUDE_ASM("sound/ssxAudio", ApplyRMSData__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxAudio", DuckByRMS__9cSSXAudiof);
+#ifdef SKIP_ASM
+// Ducks by the level read from the voice's RMS data, when it changes.
+void cSSXAudio::DuckByRMS(float level)
+{
+    if (mLastRMSDuckLevel != level) {
+        DuckVolume(1, level, 0.0f);
+        mLastRMSDuckLevel = level;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", func_00289880);
 
