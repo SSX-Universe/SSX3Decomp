@@ -6,6 +6,9 @@
 #include "eamath.h"
 #include "main/game.h"
 #include "replay/replay.h"
+#include "ai/ai.h"
+#include "be/beintnewrace.h"
+#include "sound/icepick/worldtriggermanager.h"
 
 INCLUDE_ASM("sound/ssxAudio", StreamToDuckVolumeControl__Fi);
 #ifdef SKIP_ASM
@@ -71,6 +74,19 @@ INCLUDE_ASM("sound/ssxAudio", func_00286CA8);
 INCLUDE_ASM("sound/ssxAudio", UnAttachAudioBank__9cSSXAudioG11tResourceIDPc);
 
 INCLUDE_ASM("sound/ssxAudio", StartEvent__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::StartEvent()
+{
+    SetAudioUpdateState(static_cast<eUpdateState>(6));
+    gWorldTriggerManager->ResetStates();
+    BeginAllRiderSound();
+    Unknown582C = cAudioInterface::getGame()->getAI()->getAITick();
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (race->getGamePath() == kGAMEPATH_SINGLEEVENT || race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
+        func_002A39E0();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", OnFinishEvent__9cSSXAudioP6cRider);
 
