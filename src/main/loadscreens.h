@@ -98,6 +98,11 @@ public:
 // are declared.
 class cInitLoadScreen : public cAppModule {
 public:
+    cInitLoadScreen()
+    {
+        progressive = false;
+        ending = false;
+    }
     virtual ~cInitLoadScreen();
     void load();
     void update();
