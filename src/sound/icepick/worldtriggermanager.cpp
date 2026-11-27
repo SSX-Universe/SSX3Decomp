@@ -211,6 +211,24 @@ bool cWorldTriggerManager::AfterCollisionTrigger(int trigger)
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", ObjectHit__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+// Whether an object has been hit. The last answer is cached.
+bool cWorldTriggerManager::ObjectHit(int objectRef)
+{
+    if (objectRef == mLastHitObjectChecked) {
+        return mLastHitObjectResult;
+    }
+    mLastHitObjectChecked = objectRef;
+    for (int i = mNumHitObjects - 1; i >= 0; i--) {
+        if (mHitObjects[i] == objectRef) {
+            mLastHitObjectResult = true;
+            return true;
+        }
+    }
+    mLastHitObjectResult = false;
+    return false;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", AddHitObject__20cWorldTriggerManageri);
 
