@@ -8,6 +8,13 @@
 #include "world/world.h"
 
 INCLUDE_ASM("util/objectinterface", runCollideScript__16cObjectInterfacePC12tCollideInfoPC14tIntersectInfoP6cBeing);
+#ifdef SKIP_ASM
+void cObjectInterface::runCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect,
+    cBeing* being)
+{
+    cWScriptMan::TheWScriptMan->doOnCollideScript(collide, intersect, being);
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", runExpireScript__16cObjectInterfaceP15tInstanceRecord);
 #ifdef SKIP_ASM

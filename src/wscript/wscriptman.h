@@ -6,6 +6,7 @@
 
 class cWScriptProcess;
 class cWScriptTask;
+class cBeing;
 struct tCollideInfo;
 struct tIntersectInfo;
 
@@ -126,6 +127,7 @@ public:
     void eventTrick(const tTrickNameDef* trick);
     void eventCollide(tResourceID instId);
     void eventJump();
+    void doOnCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
 
     static cWScriptMan* TheWScriptMan;
 
