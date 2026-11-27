@@ -5507,6 +5507,7 @@ _vt$9cSnowFall = 0x00487FD8;
 _vt$10cFade_TObj = 0x004880C0;
 _vt$10cAvalanche = 0x00488648;
 _vt$13cVisualEffect = 0x00488680;
+_vt$15cWScriptMission = 0x00489A30;
 InitSeed = 0x0048DCB0; // cRandom default state (PSP name)
 _vt$14cAnimDeltaNode = 0x0048EA70;
 _vt$12cRailManNode = 0x0048EDE0;
