@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,028 | 20.04% |
+| Matching | 3,029 | 20.05% |
 | Partial | 66 | 0.44% |
-| Not started | 12,013 | 79.52% |
+| Not started | 12,012 | 79.51% |
 | **Total** | **15,107** | |
 
-Code matched: 281,416 of 3,322,436 bytes (8.47%).
+Code matched: 281,648 of 3,322,436 bytes (8.48%).
 
 ## Per-file summary
 
@@ -197,6 +197,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/spline3d` | 3 | 0 | 0 | 3 |
 | `render/irradiance` | 3 | 0 | 1 | 4 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
+| `scripter/nismenu` | 2 | 1 | 1 | 4 |
 | `scripter/scriptentitycam` | 3 | 0 | 0 | 3 |
 | `sound/asyncsys` | 3 | 0 | 5 | 8 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
@@ -221,7 +222,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/basepath` | 2 | 0 | 1 | 3 |
 | `render/bxps2tex` | 2 | 0 | 46 | 48 |
 | `scripter/datamanager` | 2 | 0 | 2 | 4 |
-| `scripter/nismenu` | 1 | 1 | 2 | 4 |
 | `scripter/scriptobjrider` | 2 | 0 | 1 | 3 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
 | `sound/monitor` | 2 | 0 | 10 | 12 |
@@ -8628,11 +8628,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/nismenu`
 
-1 matching, 1 partial, 2 not started (4 total)
+2 matching, 1 partial, 1 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `EA::Math::fSin(float)` | Matching | 99.84% | 224 |
+| `EA::Math::fCos(float)` | Matching | 98.12% | 232 |
 | `EA::Math::fATan(float)` | Partial | 96.84% | 296 |
 
 ### `scripter/scanimmgr`

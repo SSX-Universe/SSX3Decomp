@@ -44,6 +44,44 @@ float EA::Math::fSin(float x)
 #endif
 
 INCLUDE_ASM("scripter/nismenu", fCos__Q22EA4Mathf);
+#ifdef SKIP_ASM
+// The same quarter-turn reduction as fSin, one quadrant on: sine polynomial for odd quadrants, cosine for
+// even ones.
+float EA::Math::fCos(float x)
+{
+    float turns = x * (2.0f / kPi);
+    if (x < 0.0f) {
+        turns -= 0.5f;
+    } else {
+        turns += 0.5f;
+    }
+    int quadrant;
+    asm("cvt.w.s %0, %0\n\t"
+        "mfc1 %1, %0\n\t"
+        "cvt.s.w %0, %0"
+        : "+f"(turns), "=r"(quadrant));
+    x -= turns * (kPi / 2.0f);
+    float x2 = x * x;
+    float result;
+    if (quadrant & 1) {
+        result = x2 * 2.7557323e-06f;
+        result = (result + -0.00019841273f) * x2;
+        result = (result + 1.0f / 120.0f) * x2;
+        result = (result + -1.0f / 6.0f) * x2;
+        result = result * x + x;
+    } else {
+        result = x2 * 2.4801591e-05f;
+        result = (result + -0.001388889f) * x2;
+        result = (result + 1.0f / 24.0f) * x2;
+        result = (result + -0.5f) * x2;
+        result += 1.0f;
+    }
+    if ((quadrant + 1) & 2) {
+        result = -result;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("scripter/nismenu", func_0031C128);
 
