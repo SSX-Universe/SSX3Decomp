@@ -3,6 +3,7 @@
 #include "ai/ridermetrix.h"
 #include "ai/computer.h"
 #include "ai/rider.h"
+#include "path/pathsys.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "ai/ai.h"
@@ -69,6 +70,22 @@ INCLUDE_ASM("ai/computer", checkForJumpEvent__9cComputerRfRbN42);
 INCLUDE_ASM("ai/computer", checkForSpeedZone__9cComputerRfRb);
 
 INCLUDE_ASM("ai/computer", checkForBoardPress__9cComputerRb);
+#ifdef SKIP_ASM
+// Looks ahead on the AI path for a board press event; press is set from its argument.
+bool cComputer::checkForBoardPress(bool& press)
+{
+    tPathEventNode events[12];
+    int count = getAIPath()->getEventsInRange(Unknown4C0, Unknown4C4 + 50.0f, events, 12);
+    press = false;
+    for (int i = 0; i < count; i++) {
+        if (events[i].Type == PE_BoardPress) {
+            press = events[i].Arg > 0;
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", func_0010BC98);
 

@@ -14,6 +14,7 @@ class cRiderHandler;
 class cAirPredictor;
 class cRiderAnim;
 class cOverlapList;
+class cAIPath;
 struct tLightRecord;
 
 // A rider on the mountain (player or AI). Only the members decompiled so far are declared; the PS2 layout is
@@ -117,7 +118,10 @@ public:
     /* 0x438 */ eSurfaceType SurfaceType; // PSP 0x1048
     /* 0x43C */ char Unknown43C[0x34];
     /* 0x470 */ float PostFinishSec; // negative until the rider has finished (PSP 0x1080)
-    /* 0x474 */ char Unknown474[0x5C];
+    /* 0x474 */ char Unknown474[0x4C];
+    /* 0x4C0 */ float Unknown4C0; // distance along the AI path
+    /* 0x4C4 */ float Unknown4C4; // the computer looks for path events up to 50 past this
+    /* 0x4C8 */ char Unknown4C8[0x8];
     /* 0x4D0 */ float DistanceLeft; // PSP 0x10E0
     /* 0x4D4 */ char Unknown4D4[0xE0];
     /* 0x5B4 */ float VertAngle; // PSP 0x11C0
@@ -128,6 +132,7 @@ class cRider : public cRiderState, public cBeing {
 public:
     unsigned int syncCheckSum(); // a checksum of the rider's pose for network games
     bool isSafeToDelete();
+    cAIPath* getAIPath() { return AIPath; }
     float getStartGateKneeOffset();
     float getStartGateHorizOffset();
     int getIdentity() const;
@@ -206,7 +211,9 @@ public:
     /* 0x890 */ void* Unknown890; // passed to func_002ECF78 in updateSplitMiscFX
     /* 0x894 */ char Unknown894[0x8];
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
-    /* 0x8A0 */ char Unknown8A0[0x224];
+    /* 0x8A0 */ char Unknown8A0[0x218];
+    /* 0xAB8 */ cAIPath* AIPath; // PSP name from getAIPath
+    /* 0xABC */ char UnknownABC[0x8];
     /* 0xAC4 */ bool mPlayingNIS; // PSP 0x15F0
     /* 0xAC8 */ char UnknownAC8[0x50];
     /* 0xB18 */ bool mIsRiderOnScreen; // PSP 0x1634
