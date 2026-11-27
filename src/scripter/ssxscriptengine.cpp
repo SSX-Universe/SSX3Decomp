@@ -1359,6 +1359,13 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_0027C4E0);
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C510);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraAlgorithmicHeader__FP19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+// The camera script header is the start of the entity data.
+tSSXHeaderCameraAlgorithmic* GetSSXCameraAlgorithmicHeader(cScriptPlayerEntity* pEntity)
+{
+    return reinterpret_cast<tSSXHeaderCameraAlgorithmic*>(const_cast<char*>(pEntity->GetHeader()));
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6A8);
 
