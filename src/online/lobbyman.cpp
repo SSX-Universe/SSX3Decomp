@@ -247,6 +247,9 @@ INCLUDE_ASM("online/lobbyman", onBuddyAdd__8BuddyManP12BuddyApiMsgT);
 INCLUDE_ASM("online/lobbyman", onBuddyDelete__8BuddyManP12BuddyApiMsgT);
 
 INCLUDE_ASM("online/lobbyman", onBuddySend__8BuddyManP12BuddyApiMsgT);
+#ifdef SKIP_ASM
+void BuddyMan::onBuddySend(BuddyApiMsgT* msg) {}
+#endif
 
 INCLUDE_ASM("online/lobbyman", onReceiveMessage__8BuddyManP12BuddyApiMsgT);
 
