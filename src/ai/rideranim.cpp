@@ -106,6 +106,16 @@ void cRiderAnim::onExpireINTO_RSFS(cAnimSequencer* sequencer, cAnimSequence* seq
 #endif
 
 INCLUDE_ASM("ai/rideranim", onExpireINTO_PRESS__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
+#ifdef SKIP_ASM
+tAIAnimID cRiderAnim::onExpireINTO_PRESS(cAnimSequencer* sequencer, cAnimSequence* sequence)
+{
+    // The two press cycles have no PSP names.
+    if (Rider->PressMode == kPM_Nose) {
+        return playBlendIn(sequencer, sequence, static_cast<tAIAnimID>(0x1C));
+    }
+    return playBlendIn(sequencer, sequence, static_cast<tAIAnimID>(0x24));
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onExpireBLENDTO_CRUISE__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM
