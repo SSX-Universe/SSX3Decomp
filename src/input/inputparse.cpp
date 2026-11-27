@@ -8,6 +8,31 @@
 #include <string.h>
 
 INCLUDE_ASM("input/inputparse", __15cInputMapParserPCci);
+#ifdef SKIP_ASM
+// 98.06% by check_func only: byte-identical (splat shows the constant 0x108EC as D_108EC). See
+// docs/problematic_functions.md.
+cInputMapParser::cInputMapParser(const char* file, int length)
+{
+    File = file;
+    FileLength = length;
+    FilePointer = file;
+    NumIdentifiers = 0;
+    LineNumber = 1;
+    IsLineStart = true;
+    FileName[0] = 0;
+    ErrorFlag = false;
+    NumFreeRegisters = 0;
+    for (int reg = 63; reg > 0; reg--) {
+        FreeRegisters[NumFreeRegisters++] = reg;
+    }
+    FreeParseNodes = ParseNodes;
+    for (int i = 1; i < 2048; i++) {
+        ParseNodes[i - 1].Next = &ParseNodes[i];
+    }
+    ParseNodes[2047].Next = 0;
+    parseFile();
+}
+#endif
 
 INCLUDE_ASM("input/inputparse", error__15cInputMapParserPCce);
 #ifdef SKIP_ASM

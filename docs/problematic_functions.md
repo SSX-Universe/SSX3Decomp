@@ -352,3 +352,7 @@ Only the order of three stores differs. Retail: FlexNode (0xC of the new node), 
 (0x54 of the rail, in the delay slot of the getNash call). Ours: type, Node, FlexNode. Tried: base-class
 versus body assignment of type, either statement order, member initialiser, assigning the fields after
 `new`, a local pointer, int/void* member types, a ctor that links itself, setter by reference.
+
+## cInputMapParser::cInputMapParser (input/inputparse, 0x00321428)
+
+check_func reports 98.06%, but the code is byte-identical to retail. The one difference is false symbolization: splat reads the offset 0x108EC (lui 1, then addiu 0x8EC; word 0x24A608EC) as the address D_108EC (config/undefined_syms_auto.txt), so objdiff compares a relocation with an immediate.
