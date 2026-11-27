@@ -5613,6 +5613,7 @@ _vt$12cCTVolumeBox = 0x0045C300;
 _vt$16cCTVolumeEllipse = 0x0045C350;
 _vt$9cCTVolume = 0x0045C3A0;
 _vt$9cCTObject = 0x0045C3F0;
+_vt$23cScriptCameraController = 0x0045C428;
 _vt$8cOVSound = 0x00469318;
 _vt$14cKeyboardPopup = 0x0046BEC8;
 _vt$10cFEMemCard = 0x0046C980;

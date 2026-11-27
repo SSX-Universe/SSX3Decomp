@@ -78,6 +78,7 @@ public:
     bool IsControllerActive() const { return IsActive; }
 
     /* 0x18 */ bool IsActive;
+    /* 0x1C */ cScriptObjCamera** ScriptObj; // one per view
 };
 
 class cChaseCameraController : public cCameraController {
