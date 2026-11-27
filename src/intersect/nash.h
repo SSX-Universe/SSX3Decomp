@@ -9,6 +9,7 @@ namespace nash {
 
 // What a node in the octree belongs to. Only the values used by decompiled code are listed.
 enum NodeType {
+    instance = 0, // PSP name (nash::instance): a world instance
     kNodeType2 = 2, // what rail modifiers use
 };
 

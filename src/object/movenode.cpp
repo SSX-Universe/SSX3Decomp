@@ -12,6 +12,8 @@
 #include "bx/memman.h"
 #include "bx/appman.h"
 #include "replay/frameptr.h"
+#include "util/objectinterface.h"
+#include "intersect/bxnash.h"
 
 #ifdef SKIP_ASM
 // Inline in the PSP build (defined here because movenode.h only forward-declares tModifierBlock).
@@ -351,6 +353,30 @@ void cMoveNode::setupOverlapSystem()
 #endif
 
 INCLUDE_ASM("object/movenode", restoreOverlapSystem__9cMoveNode);
+#ifdef SKIP_ASM
+// With a transform modifier, gives the modifier block the instance's own bounding box again and moves the
+// instance to match in the collision octree.
+void cMoveNode::restoreOverlapSystem()
+{
+    if (getTransformModifier()) {
+        tBoundBox box;
+        tBoundBox oldBox = *ModifierBlock->getBoundBox();
+        t4Vector point;
+        point.x = Instance->m_fvMin.x;
+        point.y = Instance->m_fvMin.y;
+        point.z = Instance->m_fvMin.z;
+        point.w = 1.0f;
+        box.MinPoint = point;
+        point.x = Instance->m_fvMax.x;
+        point.y = Instance->m_fvMax.y;
+        point.z = Instance->m_fvMax.z;
+        box.MaxPoint = point;
+        ModifierBlock->setBoundBox(box);
+        nash::Node* node = reinterpret_cast<nash::Node*>(Instance); // starts with the node's links
+        cObjectInterface::getNash()->movenode(nash::instance, node, box, oldBox);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/movenode", updateOverlapSystem__9cMoveNode);
 
