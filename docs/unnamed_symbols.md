@@ -32,6 +32,8 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 
 ## Data
 
+- `D_004A4A70` (char, dirtysock/tags): the tag field separator that TagFieldDivider swaps.
+
 | # | Symbol | Address | Seen in | Note |
 |---|---|---|---|---|
 | 9 | `D_00445D38` | 0x00445D38 | `cCrowdRender2D_init__Fv` | crowdrender2d table: starts with 0, 0x10, then the strings "an00", "an01", "an02", ... (crowd animation names?). |

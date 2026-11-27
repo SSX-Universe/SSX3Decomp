@@ -27,6 +27,17 @@ char* _TagFieldNametag(char* message, char* buffer, char* key)
 INCLUDE_ASM("dirtysock/tags", _TagFieldInsert);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldDivider);
+#ifdef SKIP_ASM
+// DirtySock's TagFieldDivider: sets the character that separates tag fields and returns the previous one.
+extern "C" char D_004A4A70;
+
+extern "C" char TagFieldDivider(char divider)
+{
+    char old = D_004A4A70;
+    D_004A4A70 = divider;
+    return old;
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldFormat);
 
