@@ -45,6 +45,17 @@ INCLUDE_ASM("ui/uithing", func_0039FD80);
 INCLUDE_ASM("ui/uithing", func_0039FDD8);
 
 INCLUDE_ASM("ui/uithing", setUIData__8cUIThingP13tUIBaseObject);
+#ifdef SKIP_ASM
+void cUIThing::setUIData(tUIBaseObject* data)
+{
+    setHashName(data->mHashID);
+    setDrawLayer(data->mBaseFlags & 0x1F);
+    setOrientation((data->mBaseFlags & 0x40) != 0);
+    setVisible((data->mBaseFlags & 0x200) != 0);
+    setWrap((data->mBaseFlags & 0x80) != 0);
+    mpEvents = data->mEventAnims;
+}
+#endif
 
 INCLUDE_ASM("ui/uithing", applyPivot__8cUIThingP8t3VectorRC8t3Vector);
 #ifdef SKIP_ASM
