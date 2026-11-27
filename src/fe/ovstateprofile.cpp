@@ -3,6 +3,8 @@
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
 #include "bx/hashname.h"
+#include "ui/uitext.h"
+#include "stdio.h"
 
 INCLUDE_ASM("fe/ovstateprofile", __16cOVState_PROFILEP9cUIEngineUc12tOVStateEnum);
 
@@ -55,4 +57,17 @@ INCLUDE_ASM("fe/ovstateprofile", func_00211B38);
 INCLUDE_ASM("fe/ovstateprofile", func_00211BC8);
 
 INCLUDE_ASM("fe/ovstateprofile", initGeneral__16cOVState_PROFILE);
+#ifdef SKIP_ASM
+void cOVState_PROFILE::initGeneral()
+{
+    char name[16];
+    for (int i = 1; i < 7; i++) {
+        sprintf(name, "%d", i);
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        text->setAsciiString(name);
+        sprintf(name, "player%d", i);
+        mpScreen->getObjectByHashName(GetHashValue32(name))->setMiscData(i - 1);
+    }
+}
+#endif
 
