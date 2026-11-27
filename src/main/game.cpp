@@ -20,6 +20,17 @@ INCLUDE_ASM("main/game", __12cGameViewManUi);
 INCLUDE_ASM("main/game", updateViewState__12cGameViewMan);
 
 INCLUDE_ASM("main/game", _$_12cGameViewMan);
+#ifdef SKIP_ASM
+cGameViewMan::~cGameViewMan()
+{
+    for (unsigned int i = 0; i < m_uiNumPlayers; i++) {
+        if (PlayerCamera[i]) {
+            delete PlayerCamera[i];
+        }
+    }
+    m_uiNumView = 0;
+}
+#endif
 
 INCLUDE_ASM("main/game", snapAll__12cGameViewMan);
 #ifdef SKIP_ASM
