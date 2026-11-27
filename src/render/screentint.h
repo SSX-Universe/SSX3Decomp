@@ -18,6 +18,9 @@ public:
     static float LightningGreenColour();
     static float LightningBlueColour();
     static void Fill(float value);
+    static int& Enable() { return m_Enable; }
+
+    static int m_Enable;
 
     static float m_ColourR;
     static float m_ColourG;

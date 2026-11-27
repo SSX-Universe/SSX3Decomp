@@ -20,6 +20,7 @@ public:
     void addFile(char file);
     // Loads the common string file of the current language.
     void loadCommon();
+    void unloadFE(); // PSP name, from the call order in cGame::gainFocus
     // Inline on the PS2 (the PSP build has it out of line).
     unsigned short* getString(const char* name) { return getStringByHash(GetHashValue32(name)); }
 
