@@ -1296,6 +1296,12 @@ const tSSXScriptHeader* GetSSXScriptHeader(const char* pData)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraManualHeader__FP19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+tSSXHeaderCameraManual* GetSSXCameraManualHeader(cScriptPlayerEntity* entity)
+{
+    return reinterpret_cast<tSSXHeaderCameraManual*>(const_cast<char*>(entity->mpHeader));
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C0A0);
 
