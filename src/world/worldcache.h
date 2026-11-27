@@ -143,6 +143,14 @@ struct tBxBSPHull {
 class cHullPage {
 public:
     cHullPage(const tBxBSPHull* bspHull);
+    ~cHullPage();
+    unsigned int getNumEntry() const { return m_uiCurrentPageEntry; }
+    void getEntry(unsigned int index, eBxStreamDataType& type, tResourceID& id)
+    {
+        type = static_cast<eBxStreamDataType>(m_pPageEntries[index].m_uiType);
+        id.m_Section = m_pPageEntries[index].m_uiSectionID;
+        id.m_Index = m_pPageEntries[index].m_uiGUID;
+    }
 
     /* 0x00 */ const tBxBSPHull* m_pBSPHull;
     /* 0x04 */ unsigned int m_uiNumPageEntry;
@@ -210,6 +218,7 @@ public:
     void deactivateSectionMem(unsigned int section);
     void activateSectionMem(unsigned int section, eWorldBlockMemType type);
     void purgePage(unsigned int page);
+    void removeBxStreamData(unsigned int page, eBxStreamDataType type, tResourceID id);
     void flushPage(unsigned int page);
     void signalPageLoadComplete(unsigned int uiPage);
     void setPageLock(unsigned int page, bool lock);
