@@ -280,4 +280,18 @@ INCLUDE_ASM("sound/bankmonitor", func_002AD4D8);
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_GetHandle__12cBankMonitori12eMonitorType);
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_StopHandle__12cBankMonitorif12eMonitorType);
+#ifdef SKIP_ASM
+// A zero fade time stops the sound at once.
+void cBankMonitor::BANKMONITOR_StopHandle(int handle, float fadeTime, eMonitorType type)
+{
+    cBankMonitorInstance* instance = BANKMONITOR_GetHandle(handle, type);
+    if (instance) {
+        if (fadeTime != 0.0f) {
+            instance->Fade(fadeTime, -1, true);
+        } else {
+            instance->Reset();
+        }
+    }
+}
+#endif
 
