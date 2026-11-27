@@ -164,6 +164,23 @@ void cKeyboardPopup::AddCharacterEdit()
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", updateEdit__14cKeyboardPopupb);
+#ifdef SKIP_ASM
+// Redraws the entered text (as stars for a password) and the cursor.
+void cKeyboardPopup::updateEdit(bool flag)
+{
+    updateViewable(flag);
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterValue")));
+    if (text) {
+        if (mbPassword) {
+            setPasswordText(mszViewableString);
+            text->setAsciiString(mszPasswordString);
+        } else {
+            text->setAsciiString(mszViewableString);
+        }
+    }
+    updateCursor();
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", updateViewable__14cKeyboardPopupb);
 
