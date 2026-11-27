@@ -65,6 +65,7 @@ public:
     static void setState(int state);
     void purgeBE();
     void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 
     static cBELibrary* library;
     static cBE* instance;
