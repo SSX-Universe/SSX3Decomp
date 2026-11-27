@@ -43,6 +43,7 @@ public:
     ~cUIVector();
     void update(unsigned short ev);
     virtual void setColour(const tARGB& colour);
+    virtual void setChannelData(unsigned short channel, float value);
     virtual void getSize(t3Vector& size);
     virtual void setSize(const t3Vector& size);
 
