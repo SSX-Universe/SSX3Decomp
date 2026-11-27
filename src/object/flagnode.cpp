@@ -66,6 +66,19 @@ bool cFlagSet::SameKind(tFlagState* state, tInstanceRecord* instance)
 #endif
 
 INCLUDE_ASM("object/flagnode", AddFlag__8cFlagSetP10tFlagStateP15tInstanceRecord);
+#ifdef SKIP_ASM
+// The first flag of a set decides its kind and creates the mesh.
+void cFlagSet::AddFlag(tFlagState* state, tInstanceRecord* instance)
+{
+    if (Empty()) {
+        mFlagData = *state;
+        mModelID = instance->m_pModel->m_RID;
+        CreateMesh(instance);
+    }
+    mInstances[mCurrentNumInstances] = instance;
+    mCurrentNumInstances++;
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", RemoveFlag__8cFlagSetP15tInstanceRecord);
 #ifdef SKIP_ASM

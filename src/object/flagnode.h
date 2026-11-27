@@ -9,9 +9,20 @@
 struct tInstanceRecord;
 class cGridMesh;
 
-// How a kind of flag moves (members used so far; PSP size 0x58).
+// How a kind of flag moves (PSP layout). Size 0x58.
 struct tFlagState {
-    /* 0x00 */ char Unknown00[0x58];
+    /* 0x00 */ char mBaseSideHeld;
+    /* 0x01 */ char mOppositeSideHeld;
+    /* 0x02 */ char mPerpSideHeld;
+    /* 0x03 */ char mOverSaturate;
+    /* 0x04 */ float mSpeed[4];
+    /* 0x14 */ float mMagnitude[4];
+    /* 0x24 */ float mFrequency[4];
+    /* 0x34 */ t3Vector mLowWindMovement;
+    /* 0x40 */ t3Vector mHighWindMovement;
+    /* 0x4C */ float mMinWindFactor;
+    /* 0x50 */ float mUScrollRate;
+    /* 0x54 */ float mVScrollRate;
 };
 
 // What identifies a set's kind of flag and how many flags it holds. Size 0x60.
