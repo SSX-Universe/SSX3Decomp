@@ -12,6 +12,11 @@
 #include "be/beintmission.h"
 #include "be/beintecon.h"
 #include "be/beintaggression.h"
+#include "fe/felocale.h"
+#include "main/ssxapp.h"
+#include "util/bxustr.h"
+#include <string.h>
+#include <stdio.h>
 
 // The instances of the interfaces at slots 9 and 13 (see docs/unnamed_symbols.md).
 extern cBEInterface* D_004A11C8;
@@ -55,6 +60,24 @@ cBELibrary::~cBELibrary()
 #endif
 
 INCLUDE_ASM("be/belibrary", newProfile__10cBELibraryc);
+#ifdef SKIP_ASM
+// 97.18% (docs/problematic_functions.md).
+// Clears the player, gives it the localised default name and resets its careers and the interface copies.
+void cBELibrary::newProfile(char profile)
+{
+    cBEPlayerDB* player = &playerDB[profile];
+    memset(player, 0, sizeof(cBEPlayerDB));
+    player->iUseDualShock = 1;
+    player->cCharacterID = 4;
+    char format[64];
+    strcpy(format, SSXApp->FELocale->getString("kT_MEMPlayerName"));
+    sprintf(player->strUserName, format, profile + 1);
+    profileLib[profile][0].func_001567B8(1);
+    cBENewPlayerInterface::getThis()->discard();
+    cBEStatInterface::getThis()->discard();
+    cBEBAGTInterface::getThis()->discard();
+}
+#endif
 
 INCLUDE_ASM("be/belibrary", loadData__10cBELibrary);
 

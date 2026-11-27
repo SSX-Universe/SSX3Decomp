@@ -308,6 +308,8 @@ class cBEProfileLib {
 public:
     // On the PS2 this copies all ten characters of a profile row, starting at this record.
     void copy(const cBEProfileLib* source);
+    // Unnamed (see docs/unnamed_symbols.md): calls func_00151600 on all ten characters of a profile row.
+    void func_001567B8(int unknown);
     bool hasVisitedLocation(eBELocationID location) { return (mVisitLocFlags & (1 << location)) != 0; }
     void setLocationVisited(eBELocationID location, bool visited);
 

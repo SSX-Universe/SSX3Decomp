@@ -744,6 +744,7 @@ func_00155AA0__Fv = 0x00155AA0; //type:func
 func_00155AA8__Fv = 0x00155AA8; //type:func
 getState__16cBEPostRaceState9eBE_State = 0x00156338; //type:func
 getState__15cBEPreRaceState9eBE_State = 0x00156570; //type:func
+func_001567B8__13cBEProfileLibi = 0x001567B8; //type:func
 copy__13cBEProfileLibPC13cBEProfileLib = 0x00156858; //type:func
 cBERewardInterface_getThis = 0x001569C0; //type:func
 isBetterMedal__C18cBERewardInterface10eBEMedalIDT1 = 0x00156A60; //type:func
