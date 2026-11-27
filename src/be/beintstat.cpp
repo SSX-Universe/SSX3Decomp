@@ -273,6 +273,23 @@ float cBEStatInterface::getBrakingAttrib(int rider, int level) const
 #endif
 
 INCLUDE_ASM("be/beintstat", getEdgingAttrib__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+float cBEStatInterface::getEdgingAttrib(int rider, int level) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    if (cBENewPlayerInterface::isMissionMan(rider)) {
+        return 0.5f;
+    }
+    int value;
+    if (level > 0) {
+        value = level;
+    } else {
+        value = currentStat[profile][character].cEdging / 5;
+    }
+    return static_cast<float>(value) / cBELibrary::statDefault[character].cMaxEdging;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", getCollisionAttrib__C16cBEStatInterfaceii);
 
