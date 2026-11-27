@@ -189,6 +189,29 @@ cWorldTriggerInstance* cWorldTriggerManager::GetTriggerInstance(int objectRef, i
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleTrigger__20cWorldTriggerManageriiiifbG8t3Vector);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Update__20cWorldTriggerManager);
+#ifdef SKIP_ASM
+// Updates the triggers touched this frame; the others are released.
+void cWorldTriggerManager::Update()
+{
+    if (cAudioInterface::bxAudio()->GetSFXPaused()) {
+        return;
+    }
+    for (int i = 0; i < 40; i++) {
+        if (m_aWorldTriggerInstances[i].InUse() == true) {
+            if (!m_aWorldTriggerInstances[i].Touched()) {
+                if (strcmp(m_aWorldTriggerInstances[i].GetSwapString(), "") != 0) {
+                    cAudioInterface::bxAudio()->SwapBankStopped(m_aWorldTriggerInstances[i].GetSwapString());
+                }
+                m_aWorldTriggerInstances[i].SetInUse(false);
+                m_aWorldTriggerInstances[i].Stop();
+            } else {
+                m_aWorldTriggerInstances[i].Update();
+            }
+            m_aWorldTriggerInstances[i].Touch(false);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", StopAllTriggers__20cWorldTriggerManager);
 #ifdef SKIP_ASM

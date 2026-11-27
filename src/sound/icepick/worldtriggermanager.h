@@ -43,7 +43,9 @@ public:
     ~cWorldTriggerInstance();
     bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
     bool InUse() const { return m_bInUse; }
-    const char* GetSwapString() const { return m_iSwapString; }
+    char* GetSwapString() { return m_iSwapString; }
+    bool Touched() const { return m_bTouch; }
+    void Update();
     int GetAudioTrigger() const { return m_eAudioTrigger; }
     int GetObjectRef() const { return m_iObjectRef; }
     int GetVolNum() const { return m_iVolNum; }
@@ -90,6 +92,7 @@ public:
     bool ObjectHit(int objectRef);
     void AddHitObject(int objectRef);
     void Reset();
+    void Update();
     void StopAllTriggers();
     void ResetStates();
     bool AdvancedTriggerToString(int type, char* text);
