@@ -8,6 +8,18 @@ INCLUDE_ASM("camera/race/racealgorithms", __21cLookAtChaseAlgorithm);
 INCLUDE_ASM("camera/race/racealgorithms", func_00162458);
 
 INCLUDE_ASM("camera/race/racealgorithms", updateAlgorithm__21cLookAtChaseAlgorithmb);
+#ifdef SKIP_ASM
+// Runs the chase camera for a frame, snapping it into place first if asked to.
+void cLookAtChaseAlgorithm::updateAlgorithm(bool ignoreCollisions)
+{
+    if (DoSnap)
+    {
+        snapCurrent();
+    }
+    update();
+    doRaceCamFinalPhase(ignoreCollisions);
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", func_00162560__Fv);
 #ifdef SKIP_ASM
