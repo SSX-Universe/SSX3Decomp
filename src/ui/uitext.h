@@ -12,12 +12,31 @@ void UIAsciiToUnicode(unsigned short* dest, const char* src);
 
 class cFont;
 
+// A colour as the UI data stores it. PSP layout.
+struct tUIARGB {
+    /* 0x0 */ unsigned char a;
+    /* 0x1 */ unsigned char r;
+    /* 0x2 */ unsigned char g;
+    /* 0x3 */ unsigned char b;
+};
+
+// The data a cUIText is built from. PSP layout, size 0x2C.
+struct tUIText : public tUIBaseObject {
+    /* 0x20 */ unsigned char mFontID;
+    /* 0x21 */ unsigned char mTypeFlags;
+    /* 0x22 */ unsigned char mBools1; // bit 0: shadow
+    /* 0x23 */ unsigned char mPad1_tUIText;
+    /* 0x24 */ unsigned int mStringID;
+    /* 0x28 */ tUIARGB mSColour;
+};
+
 class cUIText : public cUIThing {
 protected:
     cUIText() {} // for the derived classes whose constructors aren't declared yet
 
 public:
     cUIText(cUIScreen* screen, cUIThing* parent);
+    virtual void setUIData(tUIBaseObject* data);
     virtual char getType();
     virtual void setShadow(bool shadow);
     virtual void setUnicode(bool unicode);
@@ -25,6 +44,9 @@ public:
     virtual void setUseDisabledColour(bool use);
 
     void setUnicodeStringByID(unsigned int stringID);
+    void setFontIndex(unsigned char font) { mAttrText.mFont = font; }
+    bool hasShadow() const { return mAttrText.mShadow; }
+    void setShadowColour(tARGB* colour) { mShadowColour = *colour; }
     // One byte of flags.
     struct tAttrText {
         tAttrText()
