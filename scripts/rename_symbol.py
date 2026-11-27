@@ -51,6 +51,10 @@ def main():
         if data and m and int(m.group(1)) == len(m.group(2)):
             sys.exit(f"{name} looks like a static member name without its $member part (the shell expanded "
                      f"$...?). Quote it: '{name}$member'")
+        # A vtable is _vt$<Class>; "_vt$14cOVState" unquoted reaches us as "_vt" or "_vtcOVState".
+        if name.startswith("_vt") and not name.startswith("_vt$"):
+            sys.exit(f"{name} looks like a vtable name without its $ (the shell expanded it?). "
+                     f"Quote it: '_vt$<len><Class>'")
 
     text = open(SYMS, encoding="utf-8").read()
     nl = "\r\n" if "\r\n" in text else "\n"
