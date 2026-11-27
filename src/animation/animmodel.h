@@ -77,6 +77,8 @@ public:
     void func_0030EA80(int partID, int lod);
     int getBoneSkelIndex(int partID, const char* boneName);
     void buildSkelMatrices();
+    // Moves every bone's pose and matrices.
+    void applyOffset(const t4Vector& offset);
     void blend(int numFrames, const tAnimBlendFrame* frames, bool minimalOnly);
     // Builds one bone's skeleton matrices from its pose. Real name unknown (inline in the PSP build).
     void func_00310120(int bone, tPose* pose);
@@ -91,7 +93,9 @@ public:
     /* 0x01C */ int* PartModelOffset;
     /* 0x020 */ char Unknown020[0xC];
     /* 0x02C */ tPose* SkelPoses;
-    /* 0x030 */ char Unknown030[0x30];
+    /* 0x030 */ t4Matrix* SkelMatrices;
+    /* 0x034 */ t4Matrix* SkelMatricesScaled;
+    /* 0x038 */ char Unknown038[0x28];
     /* 0x060 */ int NumTextureFiles; // PSP 0x6C0
     /* 0x064 */ const void* TextureFiles[1]; // the PS2 length isn't known
     /* 0x068 */ char Unknown068[0xD8];

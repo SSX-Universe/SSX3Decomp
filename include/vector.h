@@ -64,6 +64,8 @@ inline t4Vector operator-(const t4Vector& a, const t4Vector& b)
     return result;
 }
 
+// The "memory" clobber is retail's, as on operator*(t4Vector, float): cAnimModel::applyOffset reloads its matrix
+// pointer after the add.
 inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
 {
     t4Vector result;
@@ -72,7 +74,8 @@ inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
         "vadd.xyzw $vf5, $vf3, $vf4\n"
         "sqc2 $vf5, %0"
         : "=m"(result)
-        : "m"(a), "m"(b));
+        : "m"(a), "m"(b)
+        : "memory");
     return result;
 }
 

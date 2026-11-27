@@ -119,6 +119,19 @@ void cAnimModel::buildSkelMatrices()
 INCLUDE_ASM("animation/animmodel", func_00310458);
 
 INCLUDE_ASM("animation/animmodel", applyOffset__10cAnimModelRC8t4Vector);
+#ifdef SKIP_ASM
+void cAnimModel::applyOffset(const t4Vector& offset)
+{
+    for (int i = 0; i < NumModelParts; i++) {
+        for (int j = 0; j < ModelRefs[i].NumBones; j++) {
+            int bone = j + ModelRefs[i].PartBoneOffset;
+            SkelPoses[bone].P += offset;
+            SkelMatrices[bone].setOffset(SkelMatrices[bone].getOffset() + offset);
+            SkelMatricesScaled[bone].setOffset(SkelMatricesScaled[bone].getOffset() + offset);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animmodel", render__10cAnimModelibT2);
 
