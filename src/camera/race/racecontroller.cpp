@@ -99,6 +99,27 @@ void cChaseCameraController::switchCamera_EndReplay()
 #endif
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_ReplayToggle__22cChaseCameraController12eCamAlgoType);
+#ifdef SKIP_ASM
+void cChaseCameraController::switchCamera_ReplayToggle(eCamAlgoType type)
+{
+    CamSwitchRecord.IsInReplay = 1;
+    if (type == CAMERA_ALGORITHM_CHASE_PREFERRED) {
+        type = CamSwitchRecord.PlayerChoiceType;
+        createChaseAlgorithmCut(type, 0);
+    } else if (type == CAMERA_ALGORITHM_WEBCAM) {
+        if (CamSwitchRecord.IsInVolume) {
+            createChaseAlgorithmCut(CamSwitchRecord.VolumeType, CamSwitchRecord.TriggerAction);
+        } else if (CamSwitchRecord.IsSlow) {
+            createChaseAlgorithmCut(CAMERA_ALGORITHM_CHASE_SPOKE, 0);
+        } else {
+            createChaseAlgorithmCut(CamSwitchRecord.PlayerChoiceType, 0);
+        }
+    } else {
+        createChaseAlgorithmCut(type, 0);
+    }
+    CamSwitchRecord.LatestReplayType = type;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_Volume__22cChaseCameraController12eCamAlgoTypeP9cCTActionf);
 #ifdef SKIP_ASM
