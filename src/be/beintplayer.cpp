@@ -88,6 +88,14 @@ int cBENewPlayerInterface::isFirstTimeOnTrack(int rider, eBELocationID location)
 #endif
 
 INCLUDE_ASM("be/beintplayer", setFirstTimeOnTrack__C21cBENewPlayerInterfacebi13eBELocationID);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::setFirstTimeOnTrack(bool firstTime, int rider, eBELocationID location) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int player = getPlayerID(rider);
+    cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID].setLocationVisited(location, !firstTime);
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_00145E68);
 
