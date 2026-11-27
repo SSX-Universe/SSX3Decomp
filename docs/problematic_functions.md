@@ -405,14 +405,16 @@ at -8 and -4 from `Str` in the test, keeps the header address for the copy branc
 it there. Ours does the reverse. Tried about 55 combinations of `getData()`, a header local, `length()`,
 `getAllocLength()` and `Str`-indexed header access in the test, the copy and the length update.
 
-## object/flexbridgenode: initSpringNodes__15cFlexBridgeNode (80.98%)
+## object/flexbridgenode: initSpringNodes__15cFlexBridgeNode (83.17%)
 
 Same behaviour; retail reloads `this->Verts` (0x7C) after every VU0 operator (after the vmulx in the loop,
 and between the two vsubs in the tail), while this build keeps it in a register. Adding a `"memory"` clobber
 to vector.h operator- and operator*(float) as a local experiment brings the reloads back (82.9%; what is left
 is one register shifted, `this` in a2 instead of a1), so retail's VU0 operators look like they invalidate
 memory (a memory clobber, or volatile asm with no outputs). Not changed in vector.h because every user of
-those operators would need re-checking. Also tried: a named half-vector temp, `Mesh.Nodes[i]` indexing, a
+those operators would need re-checking. Update 2026-11-28: vector.h's operator*(float) now has the
+"memory" clobber (it fixed throwRider and lost nothing), which brings this function to 83.17%; the same clobber on
+operator- lowers it to 82.55%, so that one stays without. Also tried: a named half-vector temp, `Mesh.Nodes[i]` indexing, a
 reference to Verts[i], the state reached through a cFlexBridgeNodeState pointer, other declaration orders.
 
 ## cWScriptMan::runScript (wscript/wscriptman, 0x00309C88) - 91.58%
@@ -444,9 +446,3 @@ scaled value (getOffAxisScale). Tried: kStart constants, `/ kPi` and `/ 0.5f` fo
 local, a separate `scale -= 0.25f`, `1.0f < scale`. minradian (include/eamath.h) may be written differently in
 retail; check again once another minradian user matches.
 
-## ai/motion/wipeoutmotion: throwRider__14cWipeoutMotionRC8t4VectorT1 (96.83%)
-
-Same behaviour (PSP cWipeoutMotion::throwRider without the assert). Retail reloads the cRider pointer (`lw 0x40(s0)`)
-after the VU0 `operator*(t4Vector, float)` before the `-=`, and the registers shift by one; ours keeps the pointer.
-This is the same symptom as initSpringNodes above: retail's VU0 operators look like they invalidate memory. Tried:
-a named temp, a separate float dot, two cRider* locals.

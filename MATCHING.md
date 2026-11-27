@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-11-27.
+Snapshot as of 2026-11-28.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,029 | 20.05% |
-| Partial | 66 | 0.44% |
+| Matching | 3,030 | 20.06% |
+| Partial | 65 | 0.43% |
 | Not started | 12,012 | 79.51% |
 | **Total** | **15,107** | |
 
-Code matched: 281,648 of 3,322,436 bytes (8.48%).
+Code matched: 281,832 of 3,322,436 bytes (8.48%).
 
 ## Per-file summary
 
@@ -155,7 +155,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/airpredictor` | 5 | 0 | 1 | 6 |
 | `ai/control/boardpresscontrol` | 5 | 0 | 12 | 17 |
 | `ai/control/railslidecontrol` | 5 | 0 | 2 | 7 |
-| `ai/motion/wipeoutmotion` | 4 | 1 | 9 | 14 |
+| `ai/motion/wipeoutmotion` | 5 | 0 | 9 | 14 |
 | `be/beintcharacter` | 5 | 0 | 3 | 8 |
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `fe/ovstateprofile` | 5 | 0 | 8 | 13 |
@@ -5420,15 +5420,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/wipeoutmotion`
 
-4 matching, 1 partial, 9 not started (14 total)
+5 matching, 0 partial, 9 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWipeoutMotion::step` | Matching | 100.00% | 72 |
 | `cWipeoutMotion::resolve` | Matching | 100.00% | 72 |
 | `cWipeoutMotion::loseFocus(eMotionState)` | Matching | 100.00% | 8 |
+| `cWipeoutMotion::throwRider(t4Vector const &, t4Vector const &)` | Matching | 99.98% | 184 |
 | `cWipeoutMotion::func_00136D40(t4Vector const &, t4Vector const &, tPose const &)` | Matching | 97.50% | 160 |
-| `cWipeoutMotion::throwRider(t4Vector const &, t4Vector const &)` | Partial | 96.83% | 184 |
 
 ### `ai/player`
 
@@ -7714,7 +7714,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cFlexBridgeNode::initSpringNodes` | Partial | 80.98% | 256 |
+| `cFlexBridgeNode::initSpringNodes` | Partial | 83.17% | 256 |
 
 ### `object/flexrailnode`
 

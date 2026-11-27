@@ -21,7 +21,6 @@ void cWipeoutMotion::func_00136D40(const t4Vector& velocity, const t4Vector& ang
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", throwRider__14cWipeoutMotionRC8t4VectorT1);
 #ifdef SKIP_ASM
-// 96.83%: retail reloads the cRider pointer after the VU0 scale (docs/problematic_functions.md)
 void cWipeoutMotion::throwRider(const t4Vector& velocity, const t4Vector& angVelocity)
 {
     RiderAngVelocity = angVelocity;

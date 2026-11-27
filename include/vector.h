@@ -76,6 +76,10 @@ inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
     return result;
 }
 
+// The "memory" clobber is retail's: code after a scale re-reads memory it could have kept in a register
+// (cWipeoutMotion::throwRider reloads its cRider pointer). DevvyDont's decomp uses the same clobber. Adding it to
+// operator- as well changed nothing and made initSpringNodes worse, so it is on this operator only. Unconfirmed
+// like the rest of this file's asm (docs/problematic_functions.md).
 inline t4Vector operator*(const t4Vector& a, float scale)
 {
     t4Vector result;
@@ -86,7 +90,8 @@ inline t4Vector operator*(const t4Vector& a, float scale)
         "vmulx.xyzw $vf5, $vf4, $vf3x\n"
         "sqc2 $vf5, %0"
         : "=m"(result), "=&r"(bits)
-        : "m"(a), "f"(scale));
+        : "m"(a), "f"(scale)
+        : "memory");
     return result;
 }
 
