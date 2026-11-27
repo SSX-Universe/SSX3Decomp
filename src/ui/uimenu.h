@@ -52,6 +52,7 @@ public:
     char getSelectedIndex() const { return mScrollItemCurrent; }
     cUIThing* getSelected() const { return mpSelected; }
     unsigned char findFirstHighlightable(unsigned char start);
+    unsigned char getNext();
     unsigned char getPrev();
 
     // mAttrMenu (tAttrMenu in the PSP build); declared inline so the chars after it share its word, as on PS2.
