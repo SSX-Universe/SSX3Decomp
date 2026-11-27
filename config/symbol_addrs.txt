@@ -5069,6 +5069,7 @@ _9cComputer$mCruiseLogic = 0x0043CF20;
 gKickerSpecial = 0x0043D388; // size:0x13F
 gWallSpecial = 0x0043D4C8; // size:0x13F
 _10cBELibrary$locationDB = 0x0043D950;
+_10cBELibrary$sectionDB = 0x0043E250; // size:0x4B0
 _10cBELibrary$gamePathDB = 0x0043E700;
 _10cBELibrary$missionInfo = 0x0043EE10; // size:0xC60
 _10cBELibrary$locationCollectibles = 0x0043FA70; // size:0x16

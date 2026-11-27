@@ -19,6 +19,7 @@ public:
     void setNumberMission(int number);
     const tBELocationDB* getLocation() const;
     int getLocationID() const;
+    void setDebugLocationFile(const char* file);
     const char* getLocationFile(int location) const;
     const char* getLocationName(int location) const;
     const char* getLocationName() const;

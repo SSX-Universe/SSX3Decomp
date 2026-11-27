@@ -43,6 +43,16 @@ void cBENewRaceInterface::setNumberMission(int number)
 #endif
 
 INCLUDE_ASM("be/beintnewrace", setDebugLocationFile__19cBENewRaceInterfacePCc);
+#ifdef SKIP_ASM
+// Points the current location (and the last section) at a debug course file.
+void cBENewRaceInterface::setDebugLocationFile(const char* file)
+{
+    strcpy(cBELibrary::locationDB[newRace.iLocationIdx].fileName, file);
+    strcpy(cBELibrary::locationDB[newRace.iLocationIdx].bigfileName, file);
+    strcpy(cBELibrary::locationDB[newRace.iLocationIdx].locationName, file);
+    strcpy(cBELibrary::sectionDB[49].fileName, file);
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", getLocation__C19cBENewRaceInterface);
 #ifdef SKIP_ASM
