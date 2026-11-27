@@ -201,6 +201,12 @@ INCLUDE_RODATA("animation/rideranimbase", D_0048A4D0);
 INCLUDE_RODATA("animation/rideranimbase", D_0048A4E0);
 
 INCLUDE_ASM("animation/rideranimbase", getCurrentAnimID__C14cRiderAnimBase18tAIAnimSequencerID);
+#ifdef SKIP_ASM
+tAIAnimID cRiderAnimBase::getCurrentAnimID(tAIAnimSequencerID sequencer) const
+{
+    return CurrentAnimID[sequencer];
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", getCurrentAnimFramePercent__C14cRiderAnimBase18tAIAnimSequencerID);
 
