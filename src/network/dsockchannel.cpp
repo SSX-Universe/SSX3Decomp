@@ -1,5 +1,7 @@
 #include "common.h"
 #include "network/dsockchannel.h"
+#include "netgameutil.h"
+#include <stdio.h>
 
 INCLUDE_ASM("network/dsockchannel", __13cDSockChannel);
 #ifdef SKIP_ASM
@@ -20,6 +22,20 @@ INCLUDE_ASM("network/dsockchannel", func_00256730);
 INCLUDE_ASM("network/dsockchannel", func_002567E0);
 
 INCLUDE_ASM("network/dsockchannel", listen__13cDSockChannelPcUs);
+#ifdef SKIP_ASM
+void cDSockChannel::listen(char* host, unsigned short port)
+{
+    disconnect();
+    channelOpen();
+    mGameUtil = NetGameUtilCreate();
+    if (mGameUtil) {
+        char address[256];
+        sprintf(address, "%s:%d:%d", host, port, port);
+        NetGameUtilConnect(mGameUtil, 0x101, address);
+        mState = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("network/dsockchannel", connect__13cDSockChannelPcUs);
 
