@@ -195,6 +195,20 @@ struct tParticleModelRecord {
     /* 0x08 */ tParticleMeshHeirarchyID m_ParticleMeshHeirarchy; // an offset from the record until resolved
 };
 
+// The collision settings of one mesh (PSP layout). Size 0xC.
+struct tMeshCollideRecord {
+    /* 0x0 */ float Mass;
+    /* 0x4 */ float Elasticity;
+    /* 0x8 */ short Flags;
+    /* 0xA */ short SurfaceType;
+};
+
+// A collision record with room for its meshes (PSP layout). Size 0x130.
+struct tInstCollideRecord {
+    /* 0x00 */ tCollideRecord Collide;
+    /* 0x10 */ tMeshCollideRecord Mesh[24];
+};
+
 // Turns the offsets in loaded world chunks into pointers. The virtual order is the PSP build's declaration
 // order; the July 17 prototype's cPspChunkResolve vtable has 19 slots with resolveMeshContext at slot 8, and
 // resolveParticleModel calls slot 15. init/resolve/unresolve aren't in the PSP map: their parameters are
