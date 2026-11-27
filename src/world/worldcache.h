@@ -210,6 +210,7 @@ public:
     void activateSectionPatches(unsigned int section);
     void init(const char* name, nash::Nash* nash);
     unsigned int getNumSections() { return m_WorldView.getNumSections(); }
+    const char* getSectionName(unsigned int id) { return m_WorldView.getSectionName(id); }
     void touchPage(unsigned int page, float priority);
 
     enum eHullPageState {
@@ -273,6 +274,11 @@ inline tInstanceRecord* cWorld::getInstanceResource(tResourceID id)
 inline int cWorld::getNumInstances(unsigned int section) const
 {
     return m_pWorldCache->getNumInstances(section);
+}
+
+inline const char* cWorld::getSectionName(unsigned int section)
+{
+    return m_pWorldCache->getSectionName(section);
 }
 
 inline unsigned int cWorld::getNumSections()

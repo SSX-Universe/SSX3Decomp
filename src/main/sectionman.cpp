@@ -9,6 +9,7 @@
 #include "ai/ai.h"
 #include "render/irradiance.h"
 #include "world/worldcache.h"
+#include <string.h>
 
 INCLUDE_ASM("main/sectionman", __11cSectionManP5cGame);
 #ifdef SKIP_ASM
@@ -27,6 +28,37 @@ cSectionMan::~cSectionMan()
 #endif
 
 INCLUDE_ASM("main/sectionman", init__11cSectionMan);
+#ifdef SKIP_ASM
+// Maps each BE section to the world section with its file name.
+void cSectionMan::init()
+{
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    for (int i = 0; i < 50; i++) {
+        mSectionMap[i].iWorldSectionID = -1;
+        mSectionMap[i].State = 0;
+    }
+    mSectionMap[49].iWorldSectionID = 0;
+    for (int section = 0; section < 50; section++) {
+        for (unsigned int j = 0; j < mpGame->getWorld()->getNumSections(); j++) {
+            if (strcmp(newRace->getSectionFile(section), mpGame->getWorld()->getSectionName(j)) == 0) {
+                mSectionMap[section].iWorldSectionID = j;
+            }
+        }
+    }
+    mMode = kSMMode_None;
+    mModeState = kSectionM_Idle;
+    mBELocationID = static_cast<eBELocationID>(0x16);
+    mbLocationIsActivated = false;
+    mWaitTransport = false;
+    mModeReset = false;
+    setStreamReady(true);
+    initEventPool();
+    mStreamRate = 0;
+    m_bTriggerSkySwap = false;
+    m_bSkySwapPending = false;
+    m_iNextSkySectionID = -1;
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", load__11cSectionMan13eBELocationID15eSectionManMode);
 

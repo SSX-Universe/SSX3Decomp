@@ -35,6 +35,7 @@ public:
     tInstanceRecord* getInstanceResource(tResourceID id); // inline in world/worldcache.h
     int getNumInstances(unsigned int section) const; // inline in world/worldcache.h
     unsigned int getNumSections(); // inline in world/worldcache.h
+    const char* getSectionName(unsigned int section); // inline in world/worldcache.h
     bool isSectionLoaded(unsigned int section); // inline in world/worldcache.h
     void activateSection(unsigned int section); // inline in world/worldcache.h
     tPolyModelList* getPolyModelInfo(const tInstanceRecord* instance);

@@ -95,7 +95,11 @@ public:
     /* 0x1B4 */ eSectionModeState mModeState; // PSP 0x2F4
     /* 0x1B8 */ eSectionManMode mMode; // PSP 0x2F8
     /* 0x1BC */ eBELocationID mBELocationID;
-    /* 0x1C0 */ char Unknown1C0[0xC]; // mbLocationIsActivated, mStreamRate, mWaitTransport
-    /* 0x1CC */ bool mModeReset; // PSP 0x309
+    /* 0x1C0 */ bool mbLocationIsActivated; // PSP 0x300
+    /* 0x1C4 */ int mStreamRate;            // eStreamRate; PSP 0x304
+    /* 0x1C8 */ bool mWaitTransport;        // PSP 0x308
+    /* 0x1CC */ bool mModeReset;            // PSP 0x309
+    /* 0x1D0 */ bool m_bStreamReady;        // PSP 0x30A
+    void setStreamReady(bool ready) { m_bStreamReady = ready; }
 };
 #endif /* MAIN_SECTIONMAN_H */
