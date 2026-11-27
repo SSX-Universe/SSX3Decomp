@@ -2,6 +2,7 @@
 #include "object/flexrailnode.h"
 #include "util/objectinterface.h"
 #include "intersect/bxnash.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("object/flexrailnode", func_00347D90);
 
@@ -46,6 +47,14 @@ void cFlexRailNode::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/flexrailnode", addSpaceHash__13cFlexRailNode);
+#ifdef SKIP_ASM
+// 97%: retail orders the three stores differently (see docs/problematic_functions.md).
+void cFlexRailNode::addSpaceHash()
+{
+    Node = new ("FlexRailSpaceNode", 0x20000000, 0) cFlexRailSpaceNode(this);
+    cObjectInterface::getNash()->addnode(nash::kNodeType2, Node, BoundBox);
+}
+#endif
 
 INCLUDE_ASM("object/flexrailnode", remSpaceHash__13cFlexRailNode);
 

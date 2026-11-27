@@ -339,3 +339,9 @@ Tried on purgeComputerRiders: `delete p` (87.74%), through a pointer local (87.7
 (92% on current main, longer; through a local 83%). An explicit destructor call through a reference
 (`cRider& r = *p; r.~cRider();`) reaches 99.97% but passes flags 2, so it would not free the rider. The PSP
 build deletes the array entry itself (cComputer has a vtable there), so the PS2 class relationship may differ.
+
+## addSpaceHash__13cFlexRailNode (object/flexrailnode, 0x00348B90), 97%
+Only the order of three stores differs. Retail: FlexNode (0xC of the new node), type (0x8), then Node
+(0x54 of the rail, in the delay slot of the getNash call). Ours: type, Node, FlexNode. Tried: base-class
+versus body assignment of type, either statement order, member initialiser, assigning the fields after
+`new`, a local pointer, int/void* member types, a ctor that links itself, setter by reference.
