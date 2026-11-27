@@ -8,7 +8,7 @@ class cQuadTree;
 // One painted region (names from the PSP build). Size 0x8.
 struct tWPRegion {
     /* 0x0 */ int m_iRegionType;
-    /* 0x4 */ char Unknown4[0x4];
+    /* 0x4 */ void* Unknown4; // saved as an offset from the layer, -1 for none
 };
 
 // A layer of the world painter: a quad tree whose leaves hold region indices. Size 0xC. Only the members used
