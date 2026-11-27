@@ -7,6 +7,7 @@
 
 class cMCOverlayManager;
 class cKeyboardPopup;
+class cFEPopupConfirm;
 
 // The front end's memory card screen. Offsets are the PS2 ones: PS2 bool is 4 bytes, so they're further
 // apart than in the PSP build. Only the members used by decompiled code are declared.
@@ -51,6 +52,7 @@ public:
     virtual void displayStatusPopup();
 
     static void callbackDisplayNoFiles();
+    static void callbackSaveSuccess();
     static void callbackCardsChecked();
     static void callbackFileNotFound();
     static bool callbackWriteUpdate(int size);
@@ -93,7 +95,8 @@ public:
     /* 0x20C */ char Unknown20C[0x4]; // mFirstCheck
     /* 0x210 */ bool mIsStatusPopupOn; // PSP 0x14E
     /* 0x214 */ int mScreenStatus;
-    /* 0x218 */ char Unknown218[0x8];
+    /* 0x218 */ cFEPopupConfirm* mStatusPopup; // PSP 0x154
+    /* 0x21C */ char Unknown21C[0x4];
     /* 0x220 */ bool mDeleteButtonActive; // PSP 0x15C
     /* 0x224 */ bool mMainButtonActive; // PSP 0x15D
     /* 0x228 */ int mBufferState; // eBufferState: 1 = a buffer is allocated

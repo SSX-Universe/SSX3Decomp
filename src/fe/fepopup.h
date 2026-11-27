@@ -186,6 +186,10 @@ public:
     cFEPopupConfirm(cUIEngine* engine, cUIState* parentState, unsigned short* message, bool a, bool b, int c, bool d,
                     bool e);
     virtual ~cFEPopupConfirm();
+    // Retail vtable 0x0046C890 slots 25-27, in the PSP order (initPopup is slot 28).
+    virtual void setDefaultButton(unsigned int button);
+    virtual void setButtonText(unsigned short* text, unsigned int button);
+    virtual void setMessage(unsigned short* message);
     void initPopup(unsigned short* message, bool a, bool b, int c, bool d, bool e);
     static void setUsePreFE(bool use) { mUsePreFE = use; }
 
