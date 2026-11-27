@@ -259,6 +259,22 @@ void cFEStateRequestLine::updateCash()
 #endif
 
 INCLUDE_ASM("fe/festatebigradio", updateFreeSongMarkers__19cFEStateRequestLine);
+#ifdef SKIP_ASM
+// In the store, one marker shows for each of the first six songs still to be bought.
+void cFEStateRequestLine::updateFreeSongMarkers()
+{
+    int numOwned = getNumOwnedSongs();
+    for (int i = 0; i < 6; i++) {
+        if (mpFreeSongMarker[i]) {
+            if (mInStore && numOwned < 6 - i) {
+                mpFreeSongMarker[i]->setVisible(true);
+            } else {
+                mpFreeSongMarker[i]->setVisible(false);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", updateHilightedSongInfo__19cFEStateRequestLinei);
 
