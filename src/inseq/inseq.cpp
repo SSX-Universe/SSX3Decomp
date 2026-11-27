@@ -470,6 +470,26 @@ int cScriptPlayerMain::GetNumEntities(const char* pData)
 #endif
 
 INCLUDE_ASM("inseq/inseq", GetScriptLength__17cScriptPlayerMain);
+#ifdef SKIP_ASM
+// The longest of the entities' scripts, in frames; remembered once the script is playing.
+int cScriptPlayerMain::GetScriptLength()
+{
+    if (mScriptLength >= 0) {
+        return mScriptLength;
+    }
+    int length = 0;
+    for (int i = 0; i < mpSystemHeader->numEntities; i++) {
+        int entityLength = mpEntityPlayers[i].GetScriptLength();
+        if (length < entityLength) {
+            length = entityLength;
+        }
+    }
+    if (IsPlaying()) {
+        mScriptLength = length;
+    }
+    return length;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetNumUpdatesToEndLeft__17cScriptPlayerMain);
 #ifdef SKIP_ASM
