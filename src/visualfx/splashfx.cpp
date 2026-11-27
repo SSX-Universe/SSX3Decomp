@@ -1,7 +1,7 @@
 #include "common.h"
 #include "visualfx/splashfx.h"
 
-INCLUDE_ASM("visualfx/splashfx", func_002F2588);
+INCLUDE_ASM("visualfx/splashfx", __5tDrop);
 
 INCLUDE_ASM("visualfx/splashfx", init__5tDropG8t2VectorRC8t2Vector);
 
@@ -9,7 +9,7 @@ INCLUDE_ASM("visualfx/splashfx", func_002F2810);
 
 INCLUDE_ASM("visualfx/splashfx", func_002F2C30);
 
-INCLUDE_ASM("visualfx/splashfx", func_002F2D60);
+INCLUDE_ASM("visualfx/splashfx", __8tCrystal);
 
 INCLUDE_ASM("visualfx/splashfx", func_002F2D70);
 
@@ -18,6 +18,23 @@ INCLUDE_ASM("visualfx/splashfx", func_002F3030);
 INCLUDE_ASM("visualfx/splashfx", func_002F3418);
 
 INCLUDE_ASM("visualfx/splashfx", __14cSplashManagerii);
+#ifdef SKIP_ASM
+cSplashManager::cSplashManager(const int id, int viewIndex)
+    : cObjNode(id)
+    , mViewIndex(viewIndex)
+    , mNumActiveDrops(0)
+    , mNumActiveCrystals(0)
+{
+    mLastCameraPositionValid = false;
+    mLastCameraPosition.x = 0.0f;
+    mLastCameraPosition.y = 0.0f;
+    mLastCameraPosition.z = 0.0f;
+    mLastCameraPosition.w = 1.0f;
+    mLastCameraSpeed = 0.0f;
+    mNumSplashesToAdd = 0.0f;
+    reset();
+}
+#endif
 
 INCLUDE_ASM("visualfx/splashfx", _$_14cSplashManager);
 #ifdef SKIP_ASM

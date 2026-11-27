@@ -15,9 +15,20 @@ public:
 
 // One drop on the screen. Size 0x3C on the PS2 (0x50 in the PSP build); no members are declared yet.
 struct tDrop {
+    tDrop();
     void init(t2Vector position, const t2Vector& velocity);
 
-    /* 0x00 */ char Unknown00[0x3C];
+    /* 0x00 */ bool mActive;
+    /* 0x04 */ char Unknown04[0x38];
+};
+
+// One ice crystal on the screen. Size 0x4C on the PS2 (0x60 in the PSP build).
+struct tCrystal {
+    tCrystal();
+
+    /* 0x00 */ int mNumSpawned;
+    /* 0x04 */ bool mActive;
+    /* 0x08 */ char Unknown08[0x44];
 };
 
 // Snow and water drops and ice crystals splashed onto the screen (camera lens). Size 0x1030.
@@ -25,6 +36,7 @@ class cCamera;
 
 class cSplashManager : public cObjNode {
 public:
+    cSplashManager(const int id, int viewIndex);
     virtual ~cSplashManager();
     virtual void update();
     virtual void render();
@@ -36,7 +48,7 @@ public:
     /* 0x0014 */ int mNumActiveDrops;
     /* 0x0018 */ int mNumActiveCrystals;
     /* 0x001C */ tDrop mDropList[30];
-    /* 0x0724 */ char mCrystalList[30 * 0x4C];  // tCrystal[30]
+    /* 0x0724 */ tCrystal mCrystalList[30];
     /* 0x100C */ bool mLastCameraPositionValid;
     /* 0x1010 */ t4Vector mLastCameraPosition;
     /* 0x1020 */ float mLastCameraSpeed;
