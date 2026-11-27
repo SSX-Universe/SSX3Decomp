@@ -5,6 +5,8 @@
 #include "object/instancenode.h"
 #include "vector.h"
 
+class cReplayFramePtr;
+
 // A box the AI keeps in focus; one per rider.
 class cFocusBox {
 public:
@@ -29,6 +31,7 @@ public:
     void purgesection(unsigned int section);
     void addfocusinstance(tInstanceRecord* instance);
     void forceupdate() { LastUpdateTick = -1; }
+    void writeToReplayFrame(cReplayFramePtr* frame);
 
     /* 0x000 */ int NumBoxes;
     /* 0x010 */ FocusRecord Boxes[6];

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/focusbox.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("ai/focusbox", purgesection__9cFocusManUi);
 #ifdef SKIP_ASM
@@ -61,6 +62,20 @@ void cFocusMan::removebox(cFocusBox* box)
 #endif
 
 INCLUDE_ASM("ai/focusbox", writeToReplayFrame__9cFocusManP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// The box count isn't saved, only each box's position.
+void cFocusMan::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(&LastUpdateTick), sizeof(LastUpdateTick));
+    for (int i = 0; i < NumBoxes; i++) {
+        frame->write(reinterpret_cast<const char*>(&Boxes[i].Position), sizeof(Boxes[i].Position));
+    }
+    frame->write(reinterpret_cast<const char*>(&NumFocusInstances), sizeof(NumFocusInstances));
+    for (int j = 0; j < NumFocusInstances; j++) {
+        frame->writeReplayInstance(FocusInstances[j]);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/focusbox", readFromReplayFrame__9cFocusManP15cReplayFramePtr);
 
