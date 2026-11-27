@@ -42,6 +42,7 @@ public:
     cInSeq(char* heap, unsigned int heapSize, int maxScripts, cInSeqComm* comm);
     ~cInSeq();
     int ReadyPlayer(const char* script);
+    void RecyclePlayer(int playerID);
     void UpdateFrame();
     void Play(int playerID, bool loopScript);
     void Stop(int playerID);
