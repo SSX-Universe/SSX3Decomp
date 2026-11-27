@@ -41,6 +41,8 @@ struct tAddBoostData;
 struct tAddHaloData;
 struct tAddRailData;
 struct tAddMultiSplineData;
+struct tAddRollerData;
+struct tCollideInfo;
 class cMoveNode : public cInstanceNode {
 public:
     cMoveNode(const int id, tObjNodeType type, tInstanceRecord* instance);
@@ -55,6 +57,7 @@ public:
     void addHalo(const tAddHaloData& data);
     void addRailModifier(cRailModifier* modifier);
     void addRail(const tAddRailData& data);
+    void addRoller(const tAddRollerData& data, const tIntersectInfo* intersect, const tCollideInfo* collide);
     void transferFromOld(cInstanceNode* oldNode);
     void addFade(const tAddFadeData& data);
     void addDebounce(const tAddDebounceData& data);

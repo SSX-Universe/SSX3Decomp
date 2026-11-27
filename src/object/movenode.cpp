@@ -8,6 +8,7 @@
 #include "object/splinemodifier.h"
 #include "object/magnetmodifier.h"
 #include "object/parentmodifier.h"
+#include "object/rollermodifier.h"
 #include "bx/memman.h"
 #include "bx/appman.h"
 
@@ -261,6 +262,12 @@ void cMoveNode::addParticle(tAddParticleData* data)
 INCLUDE_ASM("object/movenode", cMoveNode_addDynamicParticle);
 
 INCLUDE_ASM("object/movenode", addRoller__9cMoveNodeRC14tAddRollerDataPC14tIntersectInfoPC12tCollideInfo);
+#ifdef SKIP_ASM
+void cMoveNode::addRoller(const tAddRollerData& data, const tIntersectInfo* intersect, const tCollideInfo* collide)
+{
+    addTransformModifier(new ("RollerModifier", 0x20000000, 0) cRollerModifier(data, intersect, collide));
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addRail__9cMoveNodeRC12tAddRailData);
 #ifdef SKIP_ASM
