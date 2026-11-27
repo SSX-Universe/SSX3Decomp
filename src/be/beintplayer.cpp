@@ -43,6 +43,13 @@ void cBENewPlayerInterface::ingameSubmit()
 #endif
 
 INCLUDE_ASM("be/beintplayer", discard__21cBENewPlayerInterface);
+#ifdef SKIP_ASM
+// Reloads the working copy of the players from the library.
+void cBENewPlayerInterface::discard()
+{
+    memcpy(tempPlayers, cBELibrary::playerDB, sizeof(cBEPlayerDB) * 6);
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", defaultCtrl__21cBENewPlayerInterface);
 #ifdef SKIP_ASM
