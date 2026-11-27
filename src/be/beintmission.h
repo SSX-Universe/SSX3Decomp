@@ -15,6 +15,7 @@ class cBEMissionInterface : public cBEInterface {
 public:
     virtual void submit();
     virtual void discard();
+    virtual void readFromReplayFrame(cReplayFramePtr* frame);
     cBEMissionInterface() : cBEInterface(kNoInit) {}
     static cBEMissionInterface* getThis();
     void writeToReplayFrame(cReplayFramePtr* frame);

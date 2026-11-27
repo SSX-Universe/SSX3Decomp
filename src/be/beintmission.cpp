@@ -4,6 +4,7 @@
 #include "replay/frameptr.h"
 #include "fe/felocale.h"
 #include "main/ssxapp.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("be/beintmission", func_00153200);
 
@@ -481,6 +482,18 @@ void cBEMissionInterface::writeToReplayFrame(cReplayFramePtr* frame)
 #endif
 
 INCLUDE_ASM("be/beintmission", readFromReplayFrame__19cBEMissionInterfaceP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Loads the first rider's career collectibles and mission flags, and whether the interface is active.
+void cBEMissionInterface::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    int character = cBELibrary::getCharacterID(0);
+    frame->read(reinterpret_cast<char*>(cBELibrary::profileLib[0][character].mCollectibles),
+                sizeof(cBELibrary::profileLib[0][character].mCollectibles));
+    frame->read(reinterpret_cast<char*>(cBELibrary::profileLib[0][character].mMissions),
+                sizeof(cBELibrary::profileLib[0][character].mMissions));
+    frame->read(reinterpret_cast<char*>(&bIsActive), sizeof(bIsActive));
+}
+#endif
 
 INCLUDE_RODATA("be/beintmission", D_0045A848);
 
