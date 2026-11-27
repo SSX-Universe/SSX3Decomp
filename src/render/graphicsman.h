@@ -185,7 +185,8 @@ public:
     virtual void UnknownVirtual56();
     virtual void UnknownVirtual57();
     virtual void UnknownVirtual58();
-    virtual void UnknownVirtual59();
+    virtual void CreateScreenGrabTexture(tScreenGrabHandle& handle, unsigned int width,
+                                         unsigned int height); // slot 59 (PSP name)
     virtual void RemoveScreenGrabTexture(tScreenGrabHandle& handle); // slot 60 (PSP name)
     virtual void UnknownVirtual61();
     virtual void UnknownVirtual62();
