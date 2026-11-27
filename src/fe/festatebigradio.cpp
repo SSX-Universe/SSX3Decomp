@@ -5,6 +5,8 @@
 #include "bx/hashname.h"
 #include "ui/uiengine.h"
 #include "main/ssxapp.h"
+#include "be/be.h"
+#include "be/beintreward.h"
 INCLUDE_ASM("fe/festatebigradio", __20cFEStateAudioOptionsP9cUIEnginecb);
 
 INCLUDE_ASM("fe/festatebigradio", onCreateScreen__20cFEStateAudioOptions);
@@ -150,6 +152,17 @@ INCLUDE_ASM("fe/festatebigradio", updateFreeSongMarkers__19cFEStateRequestLine);
 INCLUDE_ASM("fe/festatebigradio", updateHilightedSongInfo__19cFEStateRequestLinei);
 
 INCLUDE_ASM("fe/festatebigradio", buySong__19cFEStateRequestLinei);
+#ifdef SKIP_ASM
+// Buys the song: the first six songs owned are free.
+void cFEStateRequestLine::buySong(int song)
+{
+    bool free = getNumOwnedSongs() >= 6;
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    mMoney = reward->buySong(mUserNum, mCharID, song, free);
+    ownSong(song);
+    selectSong(song);
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", showBuyPopup__19cFEStateRequestLinei);
 

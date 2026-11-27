@@ -39,12 +39,25 @@ public:
     void updateButtonsText(int);
     void updateHelpText(int);
     void updateCash();
+    void buySong(int song);
+    void ownSong(int song) { mOwnedSong |= 1UL << song; }
+    void selectSong(int song) { mPlaylist |= 1UL << song; }
+    int getNumOwnedSongs() const
+    {
+        int num = 0;
+        for (int i = 0; i < 64; i++) {
+            num += (mOwnedSong >> i) & 1;
+        }
+        return num;
+    }
 
     /* 0x048 */ int mCharID;
     /* 0x04C */ int mSongOrder[64];
     /* 0x14C */ int mNumSongs;
     /* 0x150 */ int mFirstVisibleSong;
-    /* 0x154 */ char Unknown154[0x14];
+    /* 0x154 */ int mNumSongsInPlayList;
+    /* 0x158 */ unsigned long mPlaylist;  // one bit per song (64-bit)
+    /* 0x160 */ unsigned long mOwnedSong; // one bit per song (64-bit)
     /* 0x168 */ int mMoney;
     /* 0x16C */ char Unknown16C[0x74];
     /* 0x1E0 */ cUIText* mpCash;
