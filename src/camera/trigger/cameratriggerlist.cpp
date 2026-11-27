@@ -89,9 +89,24 @@ INCLUDE_ASM("camera/trigger/cameratriggerlist", readTrigger);
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", readVolume);
 
-INCLUDE_ASM("camera/trigger/cameratriggerlist", readBoundObj);
+INCLUDE_ASM("camera/trigger/cameratriggerlist", readBoundObj__FPPcRP11cCTBoundObji);
 
-INCLUDE_ASM("camera/trigger/cameratriggerlist", readAction);
+INCLUDE_ASM("camera/trigger/cameratriggerlist", readAction__FPPcRP9cCTActioni);
+#ifdef SKIP_ASM
+int readAction(char** buffer, cCTAction*& action, int version)
+{
+    if (!get_camaction(buffer, action)) {
+        return 6;
+    }
+    if (action->Type == eCTActionBoundedCam) {
+        return readBoundObj(buffer, static_cast<cCTActionBoundedCam*>(action)->BoundObj, version);
+    }
+    if (action->Type == eCTActionSpline) {
+        get_camspline(buffer, static_cast<cCTActionSpline*>(action)->Spline);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", _$_14tCameraTrigger);
 #ifdef SKIP_ASM

@@ -4,7 +4,41 @@
 #include "common.h"
 
 class cCTVolume;
-class cCTAction;
+class cCTBoundObj;
+class cCTSpline;
+
+// Names from the PSP build.
+enum eCTActionType {
+    eCTActionSwitchCam = 0,
+    eCTActionBoundedCam = 1,
+    eCTActionSpline = 2,
+    eCTActionNone = 3,
+    eCTActionNum = 4,
+};
+
+// What a camera trigger does. Size 0x8; only the type is known.
+class cCTAction {
+public:
+    /* 0x0 */ eCTActionType Type;
+    /* 0x4 */ char Unknown4[0x4];
+};
+
+// Only the members used by decompiled code are declared.
+class cCTActionBoundedCam : public cCTAction {
+public:
+    /* 0x8 */ cCTBoundObj* BoundObj;
+};
+
+class cCTActionSpline : public cCTAction {
+public:
+    /* 0x8 */ cCTSpline* Spline;
+};
+
+// Each reads one object from a buffer and advances it; readAction and readBoundObj return 0 on success.
+bool get_camaction(char** buffer, cCTAction*& action);
+void get_camspline(char** buffer, cCTSpline*& spline);
+int readBoundObj(char** buffer, cCTBoundObj*& boundObj, int version);
+int readAction(char** buffer, cCTAction*& action, int version);
 
 // Reads an unsigned int from a buffer and advances it.
 void get_uint(char** buffer, unsigned int& value);

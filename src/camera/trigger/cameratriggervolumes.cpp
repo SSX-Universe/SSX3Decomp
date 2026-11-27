@@ -6,7 +6,7 @@
 #include "common.h"
 #include "camera/trigger/cameratriggervolumes.h"
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_camspline);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_camspline__FPPcRP9cCTSpline);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00171FA8);
 
