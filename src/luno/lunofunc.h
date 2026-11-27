@@ -12,7 +12,11 @@ struct tChunkHeader;
 // A script function: a chunk and the function's number in it. Names from the PSP build. Size 0x8.
 class cLunoFunc {
 public:
-    cLunoFunc() {}
+    cLunoFunc()
+    {
+        Chunk = 0;
+        FuncNum = 0;
+    }
     cLunoFunc(const char* chunk, int funcNum) { init(chunk, funcNum); }
     void init(const char* chunk, int funcNum);
     // The chunk is saved as its offset from base.

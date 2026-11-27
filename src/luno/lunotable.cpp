@@ -132,6 +132,33 @@ luno::cLunoVar::~cLunoVar()
 INCLUDE_ASM("luno/lunotable", func_00225BE8);
 
 INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno8cLunoVarP14cBxReplayFramePCc);
+#ifdef SKIP_ASM
+// Reads a saved table into the value. It is a separate inline because retail puts the table in the same stack
+// slot as the function temporary of the other branch, which a local in the method itself does not do. The
+// original function name is not known.
+static inline void readFromReplayFrame(luno::cLunoVar& value, cBxReplayFrame* frame, const char* scriptBase)
+{
+    luno::cLunoTable table(0x20);
+    table.readFromReplayFrame(frame, scriptBase);
+    value = table;
+}
+
+void luno::cLunoVar::readFromReplayFrame(cBxReplayFrame* frame, const char* scriptBase)
+{
+    int type;
+    frame->read(reinterpret_cast<char*>(&type), sizeof(type));
+    if (type == kLunoVarFunc) {
+        cLunoFunc func;
+        func.readFromReplayFrame(frame, scriptBase);
+        *this = func;
+    } else if (type == kLunoVarTable) {
+        ::readFromReplayFrame(*this, frame, scriptBase);
+    } else {
+        Type = static_cast<eLunoVarType>(type);
+        frame->read(reinterpret_cast<char*>(this), 4);
+    }
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", func_00225DE8);
 
