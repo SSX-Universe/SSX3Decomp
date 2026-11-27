@@ -27,7 +27,46 @@ struct tAdfAnimHeader {
     /* 0x12 */ unsigned short mNumTags;
 };
 
-struct tAdfAnimChunk;
+// One chunk of an animation's channel data (PSP layout). Size 0x8.
+struct tAdfAnimChunk {
+    /* 0x0 */ unsigned int mChannelIndex;
+    /* 0x4 */ unsigned char mPartID;
+    /* 0x5 */ unsigned char mCacheSlot; // 0xFF when the chunk isn't cached
+    /* 0x6 */ unsigned short mNumChunkFrames;
+};
+
+// One compressed channel (PSP layout; the parameters are not declared). Size 0x14.
+struct tCmpChannel {
+    /* 0x00 */ int channelType;
+    /* 0x04 */ char Unknown04[0x10];
+};
+
+// Reads the frames of one compressed chunk (PSP layout). Size 0x18.
+struct tCmpFrameAccessor {
+    /* 0x00 */ tCmpChannel* mChannels;
+    /* 0x04 */ unsigned char* mDataQB;
+    /* 0x08 */ unsigned char* mDataQB2;
+    /* 0x0C */ unsigned short* mDataQS;
+    /* 0x10 */ float* mDataRaw;
+    /* 0x14 */ unsigned char mNumQB;
+    /* 0x15 */ unsigned char mNumQB2;
+    /* 0x16 */ unsigned char mNumQS;
+    /* 0x17 */ unsigned char mNumRaw;
+};
+
+// One slot of the channel cache (PSP layout). Size 0x24.
+struct tCmpChanCache {
+    /* 0x00 */ tAdfAnimChunk* animChunk;
+    /* 0x04 */ tCmpFrameAccessor cmpAccess;
+    /* 0x1C */ tCmpChanCache* prev;
+    /* 0x20 */ tCmpChanCache* next;
+};
+
+const int kNumChanCaches = 48;
+const int kNumChanCacheSlots = 20;
+
+extern tCmpChanCache* gChanCache[kNumChanCaches];
+extern tCmpChanCache* gChanCacheLRU[kNumChanCaches];
 
 // A tagged frame of an animation (PSP layout). Size 0x4.
 struct tAdfTag {
