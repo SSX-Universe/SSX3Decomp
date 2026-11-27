@@ -40,6 +40,7 @@ public:
     void onWidgetEvent(cUIThing* widget, unsigned int event);
     void onCreateScreen();
     void onDestroyScreen();
+    void triggerTextFade(char* pTextName, char* pAnimName);
     virtual void onRender2D();
     virtual void onUpdate();
 
