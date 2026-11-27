@@ -6,10 +6,19 @@
 
 class cBxReplayFrame;
 
+// What a script asks for to make a debounce node (PSP layout; only the members used so far).
+struct tMakeDebounceData {
+    /* 0x0 */ tResourceID InstId;
+    /* 0x4 */ float Time; // in seconds
+    /* 0x8 */ int Type;
+    /* 0xC */ int Visible;
+};
+
 // A node that ignores further collisions for a while. Retail vtable D_004906F0. Only the members used by
 // decompiled code are declared.
 class cDebounceNode : public cMoveNode {
 public:
+    cDebounceNode(const int id, tInstanceRecord* instance, const tMakeDebounceData* data, cInstanceNode* oldNode);
     cDebounceNode(const int id, cBxReplayFrame* data);
 
     virtual bool updateNode();
