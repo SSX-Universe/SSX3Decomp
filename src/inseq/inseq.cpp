@@ -370,6 +370,12 @@ INCLUDE_ASM("inseq/inseq", func_002743B0);
 INCLUDE_ASM("inseq/inseq", func_002743C0);
 
 INCLUDE_ASM("inseq/inseq", GetType__19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+int cScriptPlayerEntity::GetType()
+{
+    return mpSystemHeader->type;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_002743D8);
 
