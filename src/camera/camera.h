@@ -62,6 +62,7 @@ public:
 // declared.
 class cCamera : public cSimpleCamera {
 public:
+    cCamera(int viewIndex);
     virtual ~cCamera();
     // Virtual order from the retail vtable (0x0045B888).
     virtual void init(float view, float nearPlane, float farPlane);
@@ -94,9 +95,13 @@ public:
     /* 0x450 */ eCamShakeType DominantCamShakeType; // PSP 0x440
     /* 0x454 */ float MaxShakeVariance;             // PSP 0x444
     /* 0x458 */ bool DoingCamShake;                 // PSP 0x448
-    /* 0x45C */ char Unknown45C[0x4];
+    /* 0x45C */ bool DoingCamShakeLastFrame;        // PSP 0x449
     /* 0x460 */ float LastGroundMove; // PSP 0x44C
-    /* 0x464 */ char Unknown464[0x40];
+    /* 0x464 */ char Unknown464[0xC];
+    /* 0x470 */ t4Vector LastGroundNormal; // PSP 0x450
+    /* 0x480 */ char Unknown480[0x10];     // IntersectionHint in the PSP build
+    /* 0x490 */ t4Vector LastSafePosition; // PSP 0x470
+    /* 0x4A0 */ bool UsingSafePositionLastFrame; // PSP 0x480
     /* 0x4A4 */ bool LastSafePositionInvalid; // PSP 0x481
 };
 
