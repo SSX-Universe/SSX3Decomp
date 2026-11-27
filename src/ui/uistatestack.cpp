@@ -37,6 +37,26 @@ void cUIStateStack::pushExplicit(cUIState* state)
 #endif
 
 INCLUDE_ASM("ui/uistatestack", pushPopup__13cUIStateStackP8cUIState);
+#ifdef SKIP_ASM
+// Pushes a popup. The state it covers (its parent, else the top state) is disabled.
+void cUIStateStack::pushPopup(cUIState* state)
+{
+    cUIState* parent = state->mpParentState;
+    if (parent != 0) {
+        parent->setEnabled(false);
+        parent->incrementPopup();
+    } else {
+        cUIState* top = static_cast<cUIState*>(mStack.first());
+        if (top != 0) {
+            top->setEnabled(false);
+            top->incrementPopup();
+        }
+    }
+    state->setPopup(true);
+    state->setEnabled(true);
+    mStack.addToFront(state);
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", pushSpecial__13cUIStateStackP8cUIStatebT2);
 
