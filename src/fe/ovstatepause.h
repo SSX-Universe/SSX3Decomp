@@ -26,6 +26,11 @@ public:
     void onCreateScreen();
 };
 
+class cOVState_PAUSE_ONLINE : public cOVTemplate_PauseMenu {
+public:
+    void onCreateScreen();
+};
+
 class cUIPair;
 class cUIListBox;
 

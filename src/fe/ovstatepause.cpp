@@ -7,6 +7,8 @@
 #include "network/gamecomm.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVTemplate_PauseMenu);
 
@@ -133,6 +135,25 @@ void cOVState_PAUSE_QUICKPLAY::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVState_PAUSE_ONLINE);
+#ifdef SKIP_ASM
+void cOVState_PAUSE_ONLINE::onCreateScreen()
+{
+    static const int options[] = { 1, 3, 13 };
+    static const int lockedOptions[] = { 1, 13 }; // used while the user may not open the pause menu
+
+    const int* list = options;
+    mPauseMenuNumOptions = 3;
+    if (!SSXApp->getGame()->canUserActivatePauseMenu()) {
+        list = lockedOptions;
+        mPauseMenuNumOptions = 2;
+    }
+    for (int i = 0; i < mPauseMenuNumOptions; i++) {
+        mPauseMenuOptions[i] = list[i];
+    }
+    mPauseMenuType = 6;
+    cOVTemplate_PauseMenu::onCreateScreen();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__22cOVState_PAUSE_OPTIONS);
 
