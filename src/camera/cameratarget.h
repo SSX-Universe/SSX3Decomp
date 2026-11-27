@@ -13,6 +13,12 @@ public:
     virtual t4Vector getPosition();
     virtual void unknownSlot2(); // getRotation in the PSP build
     virtual t4Vector getVelocity();
+    virtual void unknownSlot4(); // getFront in the PSP build, and so on in its method order
+    virtual void unknownSlot5(); // getSide
+    virtual void unknownSlot6(); // getUp
+    virtual void unknownSlot7(); // getLean
+    virtual void unknownSlot8(); // getNormal
+    virtual t4Vector getLastGroundNormal();
     // vtable pointer at 0x0
 };
 

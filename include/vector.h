@@ -49,6 +49,8 @@ struct __attribute__((aligned(16))) t4Vector {
     static const t4Vector Zero;   // (0, 0, 0, 0)
     static const t4Vector XAxis;  // (1, 0, 0, 0)
     static const t4Vector ZAxis;  // (0, 0, 1, 0)
+
+    inline void normalizeInPlace(); // PSP name; defined with the VU0 operators below
 };
 
 // VU0 vector math: like the EA::Math helpers, these are inline asm in the original.
@@ -177,6 +179,22 @@ inline float operator~(const t4Vector& a)
                  : "=f"(result), "=r"(bits)
                  : "m"(a));
     return result;
+}
+
+// Divides all four components by the length.
+inline void t4Vector::normalizeInPlace()
+{
+    float length = ~*this;
+    int bits;
+    asm("mfc1 %1, %2\n"
+        "qmtc2.ni %1, $vf3\n"
+        "vdiv Q, $vf0w, $vf3x\n"
+        "lqc2 $vf4, %0\n"
+        "vwaitq\n"
+        "vmulq.xyzw $vf5, $vf4, Q\n"
+        "sqc2 $vf5, %0"
+        : "=m"(*this), "=&r"(bits)
+        : "f"(length), "m"(*this));
 }
 
 // The dot product of all four components (t4vect::operator* in the PSP build).

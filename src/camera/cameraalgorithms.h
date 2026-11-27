@@ -192,18 +192,20 @@ public:
     /* 0x34 */ char Unknown34[0xC];
 };
 
-// What a chase camera needs to know about its rider for one update. Size 0x60; PSP names, the PS2 bools are
+// What a chase camera needs to know about its rider for one update. At least 0x70 bytes; PSP names, the PS2 bools are
 // 4 bytes. Only the members used by decompiled code are declared.
 struct cChaseSetup {
     /* 0x00 */ t4Vector SavedPos;
     /* 0x10 */ t4Vector TPos;
-    /* 0x20 */ char Unknown20[0x20];
+    /* 0x20 */ t4Vector TVel;
+    /* 0x30 */ char Unknown30[0x10];
     /* 0x40 */ eMotionState MotionState;
     /* 0x44 */ float TargetSpeed;
     /* 0x48 */ float HandplantBlendOut;
     /* 0x4C */ float Boost;
     /* 0x50 */ char Unknown50[0xC];
     /* 0x5C */ bool Handplanting;
+    /* 0x60 */ bool Airborne;
 };
 
 // A chase camera that looks at the rider.
@@ -220,6 +222,7 @@ public:
     void updateFOVWithSpeed(const cChaseSetup& setup, float speedScalar, float defaultViewScalar, float boostScalar,
                             float smoothness);
     void setupHandplantBlend(cChaseSetup& setup);
+    void setupHalfPipeCam(cChaseSetup& setup);
     tPose getPose();
     virtual void snapCurrent();
     virtual void doRaceCamFinalPhase(bool ignoreCollisions);
@@ -229,9 +232,19 @@ public:
     /* 0x60 */ tPose CalculatedPose;
     /* 0x80 */ char Unknown80[0x15C];
     /* 0x1DC */ float LastViewScalar;
-    /* 0x1E0 */ char Unknown1E0[0xE0];
+    /* 0x1E0 */ char Unknown1E0[0x4C];
+    /* 0x22C */ float HalfPipeInitWait;
+    /* 0x230 */ char Unknown230[0x90];
     /* 0x2C0 */ int FramesSinceHandplant;
-    /* 0x2C4 */ char Unknown2C4[0x2C];
+    /* 0x2C4 */ int AirCamSetupCountdown;
+    /* 0x2C8 */ int JiggleFrameCount;
+    /* 0x2CC */ int LastAirFrame;
+    /* 0x2D0 */ bool DoingHalfPipeCam;
+    /* 0x2D4 */ bool AirborneLastFrame;
+    /* 0x2D8 */ bool HalfPipeCamInitialized;
+    /* 0x2DC */ bool BoostingLastFrame;
+    /* 0x2E0 */ bool ApplyingAirFunc;
+    /* 0x2E4 */ char Unknown2E4[0xC];
     /* 0x2F0 */ bool DoSnap; // PSP 0x2D8
     /* 0x2F4 */ char Unknown2F4[0x10];
     /* 0x304 */ cCubicSplineInterpolant AirTargetSpline; // PSP 0x2EC
