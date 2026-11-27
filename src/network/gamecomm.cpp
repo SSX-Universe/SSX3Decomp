@@ -4,6 +4,9 @@
 #include "network/commsystem.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
+#include "fe/ovstates.h"
+#include "ui/uiengine.h"
+#include "ui/uistate.h"
 #include "ai/ai.h"
 #include "eamath.h"
 
@@ -104,6 +107,28 @@ INCLUDE_ASM("network/gamecomm", checkErrors__9cGameComm);
 INCLUDE_ASM("network/gamecomm", displayError__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", updateDisplayError__9cGameComm);
+#ifdef SKIP_ASM
+// Counts down to the network error overlay. It waits while a UI state of another mode than 5 is current.
+void cGameComm::updateDisplayError()
+{
+    if (Unknown0AC || mDisplayError <= 0) {
+        return;
+    }
+    cUIEngine* ui = SSXApp->getGame()->getUI();
+    if (ui == 0 || ui->getStateStack() == 0) {
+        return;
+    }
+    cUIState* state = ui->getStateStack()->getCurrentState();
+    if (state != 0 && state->getMode() != 5) {
+        return;
+    }
+    if (--mDisplayError <= 0) {
+        cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x27));
+        // The PS2 network error state: one more than the PSP kPauseState_NetworkError.
+        cPauseState::push(static_cast<tPauseState>(13));
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", checkActive__9cGameComm);
 

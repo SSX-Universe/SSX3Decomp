@@ -77,6 +77,12 @@ enum tPauseState {
 class cPauseState {
 public:
     static void set(tPauseState state);
+    static void push(tPauseState state)
+    {
+        StackIdx++;
+        Stack[StackIdx] = state;
+        Flags = FlagsTable[state];
+    }
     static void pop()
     {
         StackIdx--;

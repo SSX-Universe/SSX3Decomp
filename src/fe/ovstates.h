@@ -23,20 +23,21 @@ enum tOVManagerStatus {
     kOVSTATUS_GOTOMAP = 4,
 };
 
+// Which overlay state to show. Only the PSP's null value is declared (the PS2 values aren't confirmed).
+enum tOVStateEnum {
+    kOVSTATE_NULL = 0,
+};
+
 // Manages the overlay states. Its unit isn't split yet; only what decompiled code uses is declared.
 class cOVStateManager {
 public:
     static void addPDATemplate();
     static void removePDATemplate();
+    static void triggerOverlay(tOVStateEnum state);
     static void setStatus(tOVManagerStatus status) { mStatus = status; }
 
     static cPDATemplate* mpPDATemplate;
     static tOVManagerStatus mStatus; // gp-0x9F4
-};
-
-// Which overlay state to show. Only the PSP's null value is declared (the PS2 values aren't confirmed).
-enum tOVStateEnum {
-    kOVSTATE_NULL = 0,
 };
 
 // An overlay (in-game menu) state. Members from the PSP build (bools are 4 bytes on the PS2). Only what
