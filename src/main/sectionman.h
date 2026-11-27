@@ -64,6 +64,7 @@ public:
     int getBESectionIDFromWorldSectionID(int worldSectionID);
     int getWorldSectionIDFromBESectionID(eBESectionID id);
     bool isSectionLoaded(eBESectionID id);
+    void loadSection(eBESectionID id);
     cSectionMan(cGame* game);
     void init();
     void initEventPool();
