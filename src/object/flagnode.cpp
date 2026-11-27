@@ -81,6 +81,11 @@ cFlagManager::cFlagManager(int id)
 #endif
 
 INCLUDE_ASM("object/flagnode", _$_12cFlagManager);
+#ifdef SKIP_ASM
+cFlagManager::~cFlagManager()
+{
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", AddFlag__12cFlagManagerP15tInstanceRecordP10tFlagState);
 
