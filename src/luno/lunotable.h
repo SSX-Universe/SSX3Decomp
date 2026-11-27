@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+class cBxReplayFrame;
+
 namespace luno {
 
 class cLunoVar;
@@ -34,6 +36,7 @@ public:
     cLunoTable& operator=(const cLunoTable& other);
     void constructTable(int size);
     void destroyTable();
+    void writeToReplayFrame(cBxReplayFrame* frame, const char* scriptBase) const;
     const cLunoVar& get(const cLunoVar& index) const;
 
     /* 0x0 */ cLunoTableData* Data;
