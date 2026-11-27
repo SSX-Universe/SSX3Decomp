@@ -31,6 +31,16 @@ cBENewPlayerInterface* cBENewPlayerInterface::getThis()
 INCLUDE_ASM("be/beintplayer", submit__21cBENewPlayerInterface);
 
 INCLUDE_ASM("be/beintplayer", ingameSubmit__21cBENewPlayerInterface);
+#ifdef SKIP_ASM
+// Copies the edited players' names and rumble settings into the library's players.
+void cBENewPlayerInterface::ingameSubmit()
+{
+    for (int i = 0; i < 6; i++) {
+        cBELibrary::playerDB[i].iUseDualShock = tempPlayers[i].iUseDualShock;
+        strncpy(cBELibrary::playerDB[i].strUserName, tempPlayers[i].strUserName, 12);
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", discard__21cBENewPlayerInterface);
 

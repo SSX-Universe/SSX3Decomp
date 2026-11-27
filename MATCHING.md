@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,622 | 17.36% |
+| Matching | 2,623 | 17.36% |
 | Partial | 49 | 0.32% |
-| Not started | 12,436 | 82.32% |
+| Not started | 12,435 | 82.31% |
 | **Total** | **15,107** | |
 
-Code matched: 207,024 of 3,321,832 bytes (6.23%).
+Code matched: 207,160 of 3,321,832 bytes (6.24%).
 
 ## Per-file summary
 
@@ -38,7 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintmission` | 34 | 0 | 18 | 52 |
 | `main/gamerender` | 33 | 0 | 61 | 94 |
 | `replay/replay` | 31 | 2 | 22 | 55 |
-| `be/beintplayer` | 25 | 3 | 28 | 56 |
+| `be/beintplayer` | 26 | 3 | 27 | 56 |
 | `inseq/inseq` | 27 | 0 | 84 | 111 |
 | `scripter/bxscriptengine` | 26 | 0 | 14 | 40 |
 | `world/worldcache` | 26 | 0 | 14 | 40 |
@@ -5659,7 +5659,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintplayer`
 
-25 matching, 3 partial, 28 not started (56 total)
+26 matching, 3 partial, 27 not started (56 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5673,6 +5673,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::cBENewPlayerInterface(void)` | Matching | 99.38% | 64 |
 | `cBENewPlayerInterface::getLastHub(int) const` | Partial | 99.33% | 120 |
 | `cBENewPlayerInterface::getPlayerID(int)` | Matching | 98.33% | 24 |
+| `cBENewPlayerInterface::ingameSubmit` | Matching | 97.06% | 136 |
 | `cBENewPlayerInterface::setIsFirstTimeWC(int, bool)` | Matching | 97.06% | 136 |
 | `cBENewPlayerInterface::setLastHub(int, eBELocationID)` | Partial | 96.47% | 136 |
 | `cBENewPlayerInterface::setRiderCtrlID(int, int)` | Matching | 96.43% | 112 |

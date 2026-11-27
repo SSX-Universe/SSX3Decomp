@@ -31,6 +31,7 @@ public:
     cBENewPlayerInterface();
     virtual void submit();
     virtual void discard();
+    void ingameSubmit();
     void defaultCtrl();
     static cBENewPlayerInterface* getThis();
 
