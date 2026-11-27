@@ -161,6 +161,26 @@ INCLUDE_ASM("fe/fepopup", centerPopup__12cScreenPopup);
 INCLUDE_ASM("fe/fepopup", FillTextEntryBox__12cScreenPopup);
 
 INCLUDE_ASM("fe/fepopup", setTextString__12cScreenPopupP7cUITextPC13tPopupElement);
+#ifdef SKIP_ASM
+// Puts the element's string in the widget; an invalid element clears it.
+void cScreenPopup::setTextString(cUIText* text, const tPopupElement* element)
+{
+    switch (element->eType) {
+    case ePopupStringType_Unicode:
+        text->setUnicodeString(reinterpret_cast<const unsigned short*>(element->Data));
+        break;
+    case ePopupStringType_Ascii:
+        text->setAsciiString(reinterpret_cast<const char*>(element->Data));
+        break;
+    case ePopupStringType_ID:
+        text->setUnicodeStringByID(element->Data);
+        break;
+    case ePopupStringType_Invalid:
+        text->setAsciiString("");
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", setTextString__12cScreenPopupR9cBXStringPC13tPopupElement);
 
