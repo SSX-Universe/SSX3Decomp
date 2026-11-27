@@ -33,7 +33,9 @@ public:
     /* 0x60 */ cGridMesh* mGridMesh;
     /* 0x64 */ char Unknown64[0x10];
     /* 0x74 */ t3Vector* mVerts;
-    /* 0x78 */ char Unknown78[0x110];
+    /* 0x78 */ char Unknown78[0x10C];
+    // vtable pointer at 0x184
+    virtual ~cFlagSet();
 };
 
 // Keeps all the flags of the world. Only the members used by decompiled code are declared.
