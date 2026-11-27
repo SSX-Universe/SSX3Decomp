@@ -126,6 +126,9 @@ public:
     tAIAnimID onExpireNOP(cAnimSequencer* sequencer, cAnimSequence* sequence);
     void updateIntoCycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
                          tGameAnimDataID second);
+    int updatePosNegSlider(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
+                            tGameAnimDataID second, float slider);
+    int onUpdateASYNC_HANDPLANT(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     void update3Cycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
                       tGameAnimDataID second, tGameAnimDataID third, float value);
     void onUpdateASYNC_BRAKE(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
