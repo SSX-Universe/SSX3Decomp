@@ -4,6 +4,8 @@
 #include "main/ssxapp.h"
 #include "camera/camera.h"
 #include "eamath.h"
+#include "main/game.h"
+#include "replay/replay.h"
 
 INCLUDE_ASM("sound/ssxAudio", func_00284BA0);
 
@@ -184,6 +186,16 @@ const t4Vector& cSSXAudio::GetCameraPos(int view)
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", ReplayMode__9cSSXAudio);
+#ifdef SKIP_ASM
+bool cSSXAudio::ReplayMode()
+{
+    if (cAudioInterface::isInGame() && cAudioInterface::getGame()->Replay &&
+        cAudioInterface::getGame()->Replay->isPlayback()) {
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", CameraInRange__9cSSXAudioRC8t4Vectorf);
 
