@@ -148,3 +148,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - func_003E5398: unnamed C library function (asm/2E6290), called with 0 after SYNCTASK_run in cMoviePlayer::syncPlay, cGame::load and cGame::loadTrack; the PSP syncPlay calls sceKernelCheckCallback there. Declared in include/synctask.h.
 - `func_00153688` (be/beintmission): `cBEMissionInterface` method taking (profile, character, peak); adds up the collectibles that career has at the peak's locations. It carried the name of `getCurrentCollectForPeak(int, eBEPeakID)`, which belongs to 0x001535C0 (the one that looks up the profile and character itself). Not in the PSP build.
 - `D_00450DD4` (.data, int): cDataManager::AttachData saves it, zeroes it around BIG_sizeofheader and restores it. Name unknown.
+- `0x002B3A98` `func_002B3A98(void*)` (sound/musicsys): given `&cSSXAudio::Unknown118`; resumes the music if the object has something at +0x408 (calls func_002B2070 on it). `cSSXAudio::ResumeAudio` calls it.
+- `0x002B11B0` `func_002B11B0(void*, int)` (sound/speechsys): given cSSXAudio+0x5560 and an index; calls func_002B0320 on that slot of the pointer array at +4. `cSSXAudio::ResumeAudio` calls it with 0.
+- `0x002A4550` `cSSXAudio::func_002A4550()` (sound/ssxSpeech): clears the speech words at 0x5740-0x5788.

@@ -294,6 +294,21 @@ void cSSXAudio::PlayAniTag(cRider* rider, int tag)
 INCLUDE_ASM("sound/ssxAudio", PauseAudio__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxAudio", ResumeAudio__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::ResumeAudio()
+{
+    if (mAudioPaused) {
+        func_002B3A98(&Unknown118);
+        ResumeSFX();
+        mAudioPaused = false;
+        if (Unknown5828) {
+            func_002B11B0(Unknown5560, 0);
+            func_002A4550();
+            Unknown5828 = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", func_00289C18);
 
