@@ -39,6 +39,7 @@ void func_002B11B0(void* speech, int index);
 
 class cSSXAudio {
 public:
+    void Lift(cRider* rider);
     void Avalanche(bool active);
     bool ReplayMode();
     void StartEvent();
@@ -126,5 +127,7 @@ public:
     void func_00299638(class cRider* rider);
     void func_002997B8(class cRider* rider);
 };
+
+extern cSSXAudio* gSSXAudio;
 
 #endif /* SOUND_SSXAUDIO_H */

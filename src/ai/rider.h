@@ -263,6 +263,8 @@ public:
     eControlState getControlState() const;
     const char* getControlStateName() const;
     void setControlState(eControlState state);
+    void applyJumpPop(float scale);
+    void verifyRailslideModeDEBUG();
     t4Vector getHipPosition() const;
     bool isLoaded();
     void loadRider();
