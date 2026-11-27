@@ -23,6 +23,7 @@ struct tSphTreeInfo {
 // A tree of bounding spheres. Only the members used by decompiled code are declared.
 class SphereTree {
 public:
+    SphereTree();
     float GetRadius() const;
     static void initCache(int, int, int, int);
     static void purgeCache();

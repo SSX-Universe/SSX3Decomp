@@ -1,7 +1,34 @@
 #include "common.h"
 #include "intersect/worldsphtree.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("intersect/worldsphtree", __13cWorldSphTreeP12bxSphereTreeb);
+#ifdef SKIP_ASM
+cWorldSphTree::cWorldSphTree(bxSphereTree* tree, bool isLow)
+{
+    if (isLow) {
+        mPrecision = kIntPrecision_Low;
+    } else {
+        mPrecision = kIntPrecision_Med;
+    }
+    st = origSt = tree;
+    t4Vector center = tree->transCenter;
+    float radius = tree->GetRadius();
+    t4Vector corner;
+    corner.x = center.x + radius;
+    corner.y = center.y + radius;
+    corner.z = center.z + radius;
+    corner.w = 1.0f;
+    boxCenter = center;
+    boxMax = corner;
+    corner.x = center.x - radius;
+    corner.y = center.y - radius;
+    corner.z = center.z - radius;
+    corner.w = 1.0f;
+    boxMin = corner;
+    localTree = new ("SphereTree", 0, 0) bxSphereTree;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldsphtree", func_003304E8);
 
