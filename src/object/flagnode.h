@@ -14,8 +14,17 @@ struct tFlagState {
     /* 0x00 */ char Unknown00[0x58];
 };
 
+// What identifies a set's kind of flag and how many flags it holds. Size 0x60.
+struct tFlagSetState {
+    tFlagSetState();
+
+    /* 0x00 */ tFlagState mFlagData;
+    /* 0x58 */ tResourceID mModelID;
+    /* 0x5C */ int mCurrentNumInstances;
+};
+
 // One set of flags of the same kind. Size 0x188. Only the members used by decompiled code are declared.
-class cFlagSet {
+class cFlagSet : public tFlagSetState {
 public:
     cFlagSet();
     void render();
@@ -27,13 +36,15 @@ public:
 
     bool SameKind(tFlagState* state, tInstanceRecord* instance);
 
-    /* 0x00 */ tFlagState mFlagData;
-    /* 0x58 */ tResourceID mModelID;
-    /* 0x5C */ int mCurrentNumInstances;
+    // The sets take turns updating their grids, over two frames.
+    static int mgFrameToUpdateGridCounter;
+
     /* 0x60 */ cGridMesh* mGridMesh;
     /* 0x64 */ char Unknown64[0x10];
     /* 0x74 */ t3Vector* mVerts;
-    /* 0x78 */ char Unknown78[0x10C];
+    /* 0x78 */ char Unknown78[0x18];
+    /* 0x90 */ int mFrameToUpdateGrid;
+    /* 0x94 */ tInstanceRecord* mInstances[60];
     // vtable pointer at 0x184
     virtual ~cFlagSet();
 };
