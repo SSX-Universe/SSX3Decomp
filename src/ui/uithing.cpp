@@ -136,6 +136,55 @@ void cUIThing::update(unsigned short FrameNum)
 #endif
 
 INCLUDE_ASM("ui/uithing", setChannelData__8cUIThingUsf);
+#ifdef SKIP_ASM
+void cUIThing::setChannelData(unsigned short channel, float value)
+{
+    switch (channel) {
+    case 0:
+        mPosition.x = value;
+        break;
+    case 1:
+        mPosition.y = value;
+        break;
+    case 9:
+        mScale.x = value * (1.0f / 100.0f);
+        break;
+    case 10:
+        mScale.y = value * (1.0f / 100.0f);
+        break;
+    case 3:
+        mAngle.x = value * (3.14f / 180.0f);
+        break;
+    case 4:
+        mAngle.y = value * (3.14f / 180.0f);
+        break;
+    case 5:
+        mAngle.z = value * (3.14f / 180.0f);
+        break;
+    case 12:
+        setPivot(static_cast<unsigned char>(value));
+        break;
+    case 13:
+        mColour.A = value * (1.0f / 255.0f);
+        break;
+    case 14:
+        mColour.R = value * (1.0f / 255.0f);
+        break;
+    case 15:
+        mColour.G = value * (1.0f / 255.0f);
+        break;
+    case 16:
+        mColour.B = value * (1.0f / 255.0f);
+        break;
+    case 6:
+        mSize.x = value;
+        break;
+    case 7:
+        mSize.y = value;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uithing", setChannelDataKCP__8cUIThingUiPs);
 
