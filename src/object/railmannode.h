@@ -17,6 +17,7 @@ struct tRailInfo {
 class cRailManNode : public cSortObjNode {
 public:
     cRailManNode(const int id);
+    cRailManNode(const int id, cBxReplayFrame* data);
     void enableRail(int index);
     void disableRail(int index);
     static void unloadSection(unsigned int sectionId);
