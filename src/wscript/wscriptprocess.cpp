@@ -379,6 +379,13 @@ INCLUDE_ASM("wscript/wscriptprocess", func_003086F0);
 INCLUDE_ASM("wscript/wscriptprocess", func_00308720);
 
 INCLUDE_ASM("wscript/wscriptprocess", writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cWScriptTask::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    const cWScriptTaskState* state = this;
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cWScriptTaskState));
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", func_00308798);
 
