@@ -57,6 +57,35 @@ void cUIVector::update(unsigned short ev)
 #endif
 
 INCLUDE_ASM("ui/uivector", getSize__9cUIVectorR8t3Vector);
+#ifdef SKIP_ASM
+// The width and height of the vertices' bounding box.
+void cUIVector::getSize(t3Vector& size)
+{
+    if (mpVertexPosition != 0) {
+        float minX = 1000.0f;
+        float maxX = -1000.0f;
+        float minY = 1000.0f;
+        float maxY = -1000.0f;
+        size = t3Vector::Zero;
+        for (unsigned int i = 0; i < mAttrVector.mNumVertices; i++) {
+            if (mpVertexPosition[i].x < minX) {
+                minX = mpVertexPosition[i].x;
+            }
+            if (mpVertexPosition[i].x > maxX) {
+                maxX = mpVertexPosition[i].x;
+            }
+            if (mpVertexPosition[i].y < minY) {
+                minY = mpVertexPosition[i].y;
+            }
+            if (mpVertexPosition[i].y > maxY) {
+                maxY = mpVertexPosition[i].y;
+            }
+        }
+        size.x = maxX - minX;
+        size.y = maxY - minY;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uivector", setSize__9cUIVectorRC8t3Vector);
 
