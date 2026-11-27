@@ -7,18 +7,39 @@
 #include "ai/dangerman.h"
 
 // The AI manager. Only the members used by decompiled code are declared.
-class cAIStateHandler;
 class cRider;
 class cMissionRider;
 
 // From the PSP debug build's DWARF.
 enum tAIState {
     AIS_Null = 0,
+    AIS_GameInit = 1,
+    AIS_Freeride = 2,
     AIS_PreRace = 3,
     AIS_Countdown = 4,
     AIS_Race = 5,
     AIS_EndRace = 6,
+    AIS_Shutdown = 7,
 };
+
+// The AI state handlers (PSP names). Only their sizes are known.
+class cAIStateHandler {
+public:
+    /* 0x0 */ char Unknown0[0x4];
+};
+
+class cGameInitHandler : public cAIStateHandler {};
+class cFreerideHandler : public cAIStateHandler {};
+
+class cPreRaceHandler : public cAIStateHandler {
+public:
+    /* 0x4 */ int mState; // tPreRaceState
+};
+
+class cCountdownHandler : public cAIStateHandler {};
+class cRaceHandler : public cAIStateHandler {};
+class cEndRaceHandler : public cAIStateHandler {};
+class cShutdownHandler : public cAIStateHandler {};
 
 // How riders are ranked during a race (PSP values).
 enum tRaceRankType {
@@ -116,10 +137,16 @@ public:
     /* 0x94 */ int NumberOfActorsRequired;
     /* 0x98 */ cAIStateHandler* CurrentAIStateHandler;
     /* 0x9C */ cAIStateHandler* PreviousAIStateHandler;
-    /* 0xA0 */ char UnknownA0[0x4];
+    /* 0xA0 */ const char* AIStateName;
     /* 0xA4 */ cFocusMan* FocusMan;
     /* 0xA8 */ cDangerMan* DangerMan;
-    /* 0xAC */ char UnknownAC[0x20];
+    /* 0xAC */ cGameInitHandler GameInitHandler;
+    /* 0xB0 */ cFreerideHandler FreerideHandler;
+    /* 0xB4 */ cPreRaceHandler PreRaceHandler;
+    /* 0xBC */ cCountdownHandler CountdownHandler;
+    /* 0xC0 */ cRaceHandler RaceHandler;
+    /* 0xC4 */ cEndRaceHandler EndRaceHandler;
+    /* 0xC8 */ cShutdownHandler ShutdownHandler;
     // vtable pointer at 0xCC
 };
 
