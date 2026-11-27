@@ -33,7 +33,7 @@ public:
     void setIsAvailable(unsigned int missionID, bool value);
     void setIsCompleted(unsigned int missionID, bool value);
     void setIsShowIcon(unsigned int missionID, bool value);
-    int getCurrentCollectByType(int type, unsigned int poolId) const;
+    int getCurrentCollectByType(int rider, unsigned int kind) const;
     void setBit(int type, int bit, unsigned int poolId);
     bool isSessionPoint(int index, eBELocationID location) const;
     int getMissionIdx(unsigned int missionID) const;
