@@ -21,6 +21,7 @@ class cPreFELoadScreen : public cAppModule {
 public:
     cPreFELoadScreen();
     virtual ~cPreFELoadScreen();
+    void update();
 
     // vtable pointer at 0x0
     /* 0x4 */ bool ending;
@@ -70,6 +71,22 @@ public:
     /* 0x10 */ int SplashTexID;
     /* 0x14 */ int DisplayTicks;
     /* 0x18 */ eStartScreenType meStartScreen_type;
+};
+
+// The front end's loading screen (retail vtable 0x0047D740). PSP names; size 0x1C.
+class cFELoadScreen : public cFadeScreen {
+public:
+    cFELoadScreen()
+    {
+        mTexID[0] = 0;
+        mTexID[1] = 0;
+        SplashTexID = 0;
+    }
+    virtual ~cFELoadScreen();
+
+    /* 0x0C */ int mTexID[2]; // 0x10 in the PSP build
+    /* 0x14 */ int SplashTexID;
+    /* 0x18 */ char Unknown18[0x4];
 };
 
 // The first loading screen, shown while the application loads. Only the members used by decompiled code

@@ -51,6 +51,7 @@ public:
     void checkHalt();
     static cAppMan* getAppMan();
     int getTick() { return Tick; }
+    bool isLoading() { return LoadingModule != 0; }
 
     /* 0x000 */ cAppModule* ActiveModule;
     /* 0x004 */ cAppModule* LoadingModule;
