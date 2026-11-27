@@ -3,6 +3,7 @@
 #include "realmem.h"
 #include "bx/memman.h"
 #include "replay/replaycache.h"
+#include <string.h>
 #include "replay/replay.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
@@ -94,6 +95,25 @@ void cReplayCache::addCmdFrame(const tControlCmd& cmd)
 #endif
 
 INCLUDE_ASM("replay/replaycache", addControlCmd__12cReplayCacheRC11tControlCmd);
+#ifdef SKIP_ASM
+// Lengthens the last command when this one repeats it, and records a new one otherwise.
+bool cReplayCache::addControlCmd(const tControlCmd& cmd)
+{
+    if (RecordCursor > 0) {
+        int last = RecordCursor - 1;
+        tControlCmd previous = CmdFrame[last];
+        previous.CruiseCmd.Count = 0;
+        if (memcmp(&previous, &cmd, sizeof(tControlCmd)) == 0 && static_cast<int>(CmdFrame[last].VoidCmd.Count) < 0xFFF) {
+            CmdFrame[last].VoidCmd.Count++;
+        } else {
+            addCmdFrame(cmd);
+        }
+    } else {
+        addCmdFrame(cmd);
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("replay/replaycache", func_0026D390);
 

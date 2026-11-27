@@ -45,7 +45,7 @@ public:
     bool getControlCmd(tControlCmd& cmd);
     // Records or plays back one frame's command, by what the replay is doing.
     bool updateControlCmd(tControlCmd& cmd);
-    void addControlCmd(const tControlCmd& cmd);
+    bool addControlCmd(const tControlCmd& cmd);
 
     // cReplayCacheState
     /* 0x0 */ int RecordCursor;
