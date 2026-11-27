@@ -6,7 +6,7 @@
 
 INCLUDE_ASM("camera/race/racealgorithms", __21cLookAtChaseAlgorithm);
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00162458);
+INCLUDE_ASM("camera/race/racealgorithms", _$_21cLookAtChaseAlgorithm);
 
 INCLUDE_ASM("camera/race/racealgorithms", updateAlgorithm__21cLookAtChaseAlgorithmb);
 #ifdef SKIP_ASM
