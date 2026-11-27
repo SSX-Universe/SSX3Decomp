@@ -5,6 +5,10 @@
 
 extern "C" {
 void SNDseqpause(int handle);
+void SNDSYS_entercritical();
+void SNDSYS_leavecritical();
+void SNDautovol(int handle, int fadeTime, int volume);
+void SNDseqautovol(int handle, int fadeTime, int volume);
 }
 #include "sound/monitor.h"
 
