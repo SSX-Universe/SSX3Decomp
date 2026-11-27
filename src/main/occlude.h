@@ -14,6 +14,7 @@ struct tVisCurtainRecord {
 class cOcclusionMan {
 public:
     cOcclusionMan();
+    ~cOcclusionMan();
 
     void addVisCurtain(tVisCurtainRecord* pRecord);
     void removeVisCurtain(tVisCurtainRecord* pRecord);
