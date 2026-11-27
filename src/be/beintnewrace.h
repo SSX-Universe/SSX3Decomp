@@ -16,6 +16,8 @@ public:
     eBEGamePath getGamePath() const { return static_cast<eBEGamePath>(newRace.cGamePath); }
     bool setGameMode(eBEGameMode mode);
     void setGamePath(eBEGamePath path);
+    // Returns whether the event belongs to the current game mode.
+    bool setGameEvent(eBEGameEvent gameEvent);
     int getAIRiders_Num() const { return newRace.iNumberAI; }
     void setLocationID(int location) { newRace.iLocationIdx = location; bIsBamLocation = true; }
     void assignPlayer(int player, int rider);
