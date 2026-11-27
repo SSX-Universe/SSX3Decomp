@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,869 | 18.99% |
+| Matching | 2,870 | 19.00% |
 | Partial | 55 | 0.36% |
-| Not started | 12,183 | 80.64% |
+| Not started | 12,182 | 80.64% |
 | **Total** | **15,107** | |
 
-Code matched: 250,520 of 3,321,832 bytes (7.54%).
+Code matched: 250,736 of 3,321,832 bytes (7.55%).
 
 ## Per-file summary
 
@@ -66,11 +66,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frame` | 18 | 1 | 12 | 31 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `fe/ovstatemap` | 17 | 1 | 41 | 59 |
+| `main/loadscreens` | 18 | 0 | 19 | 37 |
 | `path/pathsys` | 18 | 0 | 13 | 31 |
 | `ai/computer` | 17 | 0 | 58 | 75 |
 | `camera/script/scriptcontroller` | 17 | 0 | 81 | 98 |
 | `camera/trigger/cameratriggerman` | 17 | 0 | 13 | 30 |
-| `main/loadscreens` | 17 | 0 | 20 | 37 |
 | `fe/ovstatepause` | 16 | 0 | 12 | 28 |
 | `network/gamecomm` | 16 | 0 | 21 | 37 |
 | `sound/ssxAudio` | 16 | 0 | 67 | 83 |
@@ -7091,7 +7091,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/loadscreens`
 
-17 matching, 0 partial, 20 not started (37 total)
+18 matching, 0 partial, 19 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7103,6 +7103,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInitLoadScreen::render` | Matching | 99.88% | 136 |
 | `cFadeScreen::cFadeScreen(void)` | Matching | 99.88% | 32 |
 | `cInitLoadScreen::load` | Matching | 99.88% | 32 |
+| `cPreFELoadScreen::update` | Matching | 99.70% | 216 |
 | `cInitLoadScreen::update` | Matching | 99.68% | 200 |
 | `cStartScreen::cStartScreen(eStartScreenType)` | Matching | 99.44% | 72 |
 | `cPreGameLoadScreen::cPreGameLoadScreen(void)` | Matching | 98.33% | 24 |

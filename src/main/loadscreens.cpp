@@ -193,6 +193,21 @@ INCLUDE_ASM("main/loadscreens", func_002328A8);
 INCLUDE_ASM("main/loadscreens", func_00232930);
 
 INCLUDE_ASM("main/loadscreens", update__16cPreFELoadScreen);
+#ifdef SKIP_ASM
+// Fades the loading text, and moves on to the front end's loading screen once nothing is loading.
+void cPreFELoadScreen::update()
+{
+    SSXApp->getLoadIndicator()->update();
+    if (ending) {
+        SSXApp->getLoadIndicator()->fadeout();
+    } else {
+        SSXApp->getLoadIndicator()->fadein();
+    }
+    if (!SSXApp->isLoading()) {
+        SSXApp->setNextModule(new ("FELoad", 0x100, 0) cFELoadScreen);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", __12cStartScreen16eStartScreenType);
 #ifdef SKIP_ASM

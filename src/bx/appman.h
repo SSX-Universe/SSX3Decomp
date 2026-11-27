@@ -52,6 +52,7 @@ public:
     static cAppMan* getAppMan();
     int getTick() { return Tick; }
     int getTimerHz() { return TimerHz; }
+    bool isLoading() { return LoadingModule != 0; }
 
     /* 0x000 */ cAppModule* ActiveModule;
     /* 0x004 */ cAppModule* LoadingModule;
