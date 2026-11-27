@@ -93,6 +93,8 @@ public:
     void eventWipeout(int index, const tRiderStats& stats);
     int countHighlights(int player, bool ranked) const;
     void applyBucket(int bucket);
+    void restoreBucket(int bucket, cReplayFramePtr* data);
+    void restoreObject(int bucket, cReplayFramePtr* data);
     void writePadStart();
     void writePad();
     // Records that the replay failed and shows the error for a while.

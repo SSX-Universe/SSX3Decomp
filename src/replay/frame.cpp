@@ -1,4 +1,5 @@
 #include "common.h"
+#include "replay/frameptr.h"
 #include "object/objnode.h"
 #include "replay/replay.h"
 #include "replay/frame.h"
@@ -106,6 +107,17 @@ void cReplay::restoreFrame(cReplayFrame* frame)
 INCLUDE_ASM("replay/frame", restoreFrame__7cReplayP15cReplayFramePtr);
 
 INCLUDE_ASM("replay/frame", restoreBucket__7cReplayiP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cReplay::restoreBucket(int bucket, cReplayFramePtr* data)
+{
+    int header[2]; // the number of objects saved, then a word this function doesn't use
+    data->read(reinterpret_cast<char*>(header), 8);
+    for (int i = 0; i < header[0]; i++) {
+        restoreObject(bucket, data);
+    }
+    TheBucketMan.mergeBucket(bucket);
+}
+#endif
 
 INCLUDE_ASM("replay/frame", applyBucket__7cReplayi);
 #ifdef SKIP_ASM
