@@ -231,6 +231,17 @@ void cBankMonitorInstance::Pause()
 #endif
 
 INCLUDE_ASM("sound/bankmonitor", Resume__20cBankMonitorInstance);
+#ifdef SKIP_ASM
+void cBankMonitorInstance::Resume()
+{
+    if (!IsFree()) {
+        PitchUpdate(0x1000);
+        if (mMonitorType == MONITOR_MIDI) {
+            SNDseqresume(mHandle);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", Fade__20cBankMonitorInstancefib);
 

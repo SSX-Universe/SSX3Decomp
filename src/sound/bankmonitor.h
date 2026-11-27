@@ -5,6 +5,7 @@
 
 extern "C" {
 void SNDseqpause(int handle);
+void SNDseqresume(int handle);
 void SNDSYS_entercritical();
 void SNDSYS_leavecritical();
 void SND3dpos(int handle, int azimuth, int elevation);
@@ -42,6 +43,7 @@ public:
     void PitchUpdate(int Pitch);
     void VolUpdate(int Vol);
     void Pause();
+    void Resume();
     int Dist2Vol(int Vol, float Dist, float Vanish);
     static float Doppler(float delta, float time);
     void PosUpdate(int azimuth, int elevation);
