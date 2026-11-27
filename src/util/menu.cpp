@@ -1841,6 +1841,18 @@ tRect cRGBTitleMenuItem::preRender()
 INCLUDE_ASM("util/menu", render__17cRGBTitleMenuItemRC5tRect);
 
 INCLUDE_ASM("util/menu", __13cARGBMenuItemiPCcP5tARGB);
+#ifdef SKIP_ASM
+cARGBMenuItem::cARGBMenuItem(int id, const char* caption, tARGB* color)
+    : cExpandMenuItem(id, &Title), Color(color), Alpha(color, cColorMenuItem::CMI_Alpha),
+      Red(color, cColorMenuItem::CMI_Red), Green(color, cColorMenuItem::CMI_Green),
+      Blue(color, cColorMenuItem::CMI_Blue), Title(caption, color)
+{
+    addItem(&Alpha, -1);
+    addItem(&Red, -1);
+    addItem(&Green, -1);
+    addItem(&Blue, -1);
+}
+#endif
 
 INCLUDE_ASM("util/menu", input__13cARGBMenuItem);
 #ifdef SKIP_ASM
