@@ -142,6 +142,21 @@ const t4Matrix* cMultiSplineModifier::getRootTransform(tInstanceRecord* instance
 #endif
 
 INCLUDE_ASM("object/splinemodifier", getAnimMats__20cMultiSplineModifierP15tInstanceRecord);
+#ifdef SKIP_ASM
+// The modifier's own instance uses its node's animation matrices, if it has any; for the other instances the
+// node makes them from the instance's transform.
+const t4Matrix* cMultiSplineModifier::getAnimMats(tInstanceRecord* instance)
+{
+    if (instance == Instance) {
+        if (Instance->m_pActiveNode->hasAnimMats()) {
+            return Instance->m_pActiveNode->getAnimMats();
+        }
+        return 0;
+    }
+    Instance->m_pActiveNode->makeAnimMats(&instance->m_fmTransform, AnimMats);
+    return AnimMats;
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", postUpdate__20cMultiSplineModifier);
 #ifdef SKIP_ASM
