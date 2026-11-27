@@ -38,6 +38,7 @@ public:
     void setShowInfo(bool show);
     void setupMapPic();
     void setupEventUnlock();
+    void setupPeakUnlock();
     // The localised name of a medal (1 gold, 2 silver, 3 bronze, otherwise platinum).
     unsigned short* getMedalStr(int medal);
     void setWidgetUnHiliteColor(cUIText* text, bool hilite);
