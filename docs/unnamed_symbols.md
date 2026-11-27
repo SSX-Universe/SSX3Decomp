@@ -82,3 +82,4 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - `D_004A19F0` (fe/feasyncfile): a `const char*` in small data, pointing at the string "|map_mtn" (0x461408); `cFEAsyncManager::Load3PeakPic` adds ".ssh" to it to make the picture file name.
 - `0x002A34D0` `cSSXAudio::func_002A34D0(cRider*, bool flag, int viewPort)` (sound/ssxSpeech): plays a speech line for the rider, or for the view port's focus rider when it is null; `AdvancedTriggerToPatch` calls it for trigger 77. Real name and return type unknown (declared bool).
 - `D_004A2E78` (bx/bigfile): an int `cBigFile::open` sets to its `memFlags` argument around `FILESYS_addbigsync` and then restores; probably the file system's allocation flags.
+- `0x0028F768` `cSSXAudio::func_0028F768()`: starts the load screen's looping sound (bank 13, patch 0); called by `cGameLoadScreen::gainFocus`. Real name unknown.

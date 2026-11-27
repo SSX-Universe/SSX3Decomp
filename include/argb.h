@@ -13,4 +13,13 @@ struct tARGB {
     /* 0xC */ float B;
 };
 
+// A floating-point colour.
+struct tRGB {
+    tRGB(float r, float g, float b) : R(r), G(g), B(b) {}
+
+    /* 0x0 */ float R;
+    /* 0x4 */ float G;
+    /* 0x8 */ float B;
+};
+
 #endif /* ARGB_H */

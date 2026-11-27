@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "vector.h"
+#include "argb.h"
 
 // Which player view or camera a render setting applies to.
 enum eRenderStateQueryId {
@@ -30,6 +31,7 @@ class cGridMesh;
 class cGraphicsMan {
 public:
     void SetScreenOffset(int x, int y);
+    void UploadTextures();
     int GetScreenXOffset();
     int GetScreenYOffset();
     bool IsRenderReady();
@@ -94,7 +96,7 @@ public:
     virtual void UnknownVirtual12();
     virtual void UnknownVirtual13();
     virtual void UnknownVirtual14();
-    virtual void UnknownVirtual15();
+    virtual void SetScreenClearColour(const tRGB& colour);
     virtual void UnknownVirtual16();
     virtual void UnknownVirtual17();
     virtual void UnknownVirtual18();

@@ -4,6 +4,10 @@
 #include "main/loadscreens.h"
 #include "main/ssxapp.h"
 #include "fe/fadescreen.h"
+#include "render/graphicsman.h"
+#include "visualfx/depthfog.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("main/loadscreens", __11cFadeScreen);
 #ifdef SKIP_ASM
@@ -159,3 +163,15 @@ INCLUDE_ASM("main/loadscreens", func_00232E20);
 INCLUDE_ASM("main/loadscreens", cGameLoadScreen_loadTexture);
 
 INCLUDE_ASM("main/loadscreens", gainFocus__15cGameLoadScreen);
+#ifdef SKIP_ASM
+void cGameLoadScreen::gainFocus()
+{
+    cGraphicsMan::TheGraphicsMan->UploadTextures();
+    SSXApp->startGameLoad();
+    // Stored through a reference: retail stores the flag before it reloads the graphics manager.
+    int& fogEnable = cDepthFog::m_Enable;
+    fogEnable = false;
+    cGraphicsMan::TheGraphicsMan->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
+    cAudioInterface::bxAudio()->func_0028F768();
+}
+#endif
