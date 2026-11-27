@@ -655,10 +655,10 @@ void cRiderMetrix::updateStaticHUD()
         addHUDfx(kHFX_PotentialPoints, trickPoints, -1.0f, calcTrickLevel(trickPoints));
         cAudioInterface::bxAudio()->func_0029A7D8(Rider, trickPoints);
     }
-    if (Rider->getControlState() == CS_Wipeout && Rider->RiderHandler->WipeoutControl.canRecover())
+    if (Rider->getControlState() == CS_Wipeout && Rider->RiderHandler->canRecover())
     {
         HUDfx[kHFX_WipeoutRecover].setAsync(kHFX_WipeoutRecover, 0,
-                                            Rider->RiderHandler->WipeoutControl.RecoverPercent <? 1.0f, 0);
+                                            Rider->RiderHandler->RecoverPercent <? 1.0f, 0);
     }
     else
     {
@@ -685,11 +685,11 @@ void cRiderMetrix::updateStaticHUD()
         float inputAngle;
         if (Rider->getControlState() == CS_Prewind)
         {
-            inputAngle = Rider->RiderHandler->PrewindControl.func_0012F118(noInput);
+            inputAngle = Rider->RiderHandler->func_0012F118(noInput);
         }
         else
         {
-            inputAngle = Rider->RiderHandler->SpinControl.func_001360C8(noInput);
+            inputAngle = Rider->RiderHandler->func_001360C8(noInput);
         }
         if (noInput)
         {
@@ -744,7 +744,7 @@ void cRiderMetrix::updateStaticHUD()
         else
         {
             bool noSpin = false;
-            float spinAngle = Rider->RiderHandler->SpinControl.func_00135F70(noSpin);
+            float spinAngle = Rider->RiderHandler->func_00135F70(noSpin);
             if (noSpin)
             {
                 removeHUDfx(kHFX_StyleMeter);
@@ -808,8 +808,8 @@ void cRiderMetrix::updateStaticHUD()
                 {
                     zone = kHFX_StyleZoneL;
                 }
-                float invertScale = Rider->RiderHandler->SpinControl.func_00136100();
-                float offAxisScale = Rider->RiderHandler->SpinControl.func_00136168();
+                float invertScale = Rider->RiderHandler->func_00136100();
+                float offAxisScale = Rider->RiderHandler->func_00136168();
                 HUDfx[zone].setAsync(zone, 0, 1.0f, 0);
                 if (invertZone1 != kHFX_Null)
                 {

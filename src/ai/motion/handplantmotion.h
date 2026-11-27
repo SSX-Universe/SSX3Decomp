@@ -4,7 +4,8 @@
 #include "common.h"
 #include "vector.h"
 #include "ai/rider.h"
-#include "ai/riderhandler.h"
+#include "ai/riderstates.h"
+#include "ai/rider.h"
 
 // The handplant's saved state (names from the PSP build). Size 0xA0; only the members used by decompiled
 // code are declared.
@@ -17,11 +18,11 @@ struct cHandplantMotionState {
 };
 
 // The rider motion used during a handplant.
-class cHandplantMotion : public cHandplantMotionState {
+class cHandplantMotion : public cHandplantMotionState, virtual public cRider {
 public:
     void gainFocus(eMotionState prev);
-
-    /* 0xA0 */ cRider* Rider;
+    void loseFocus(eMotionState next);
+    void step();
 };
 
 #endif /* AI_MOTION_HANDPLANTMOTION_H */

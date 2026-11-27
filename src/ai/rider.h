@@ -3,10 +3,12 @@
 
 #include "common.h"
 #include "ai/being.h"
-#include "ai/riderhandler.h"
+#include "ai/riderstates.h"
 #include "vector.h"
 #include "animation/animmodel.h"
 #include "intersect/overlaplist.h"
+
+class cRiderHandler;
 
 class cAirPredictor;
 class cRiderAnim;

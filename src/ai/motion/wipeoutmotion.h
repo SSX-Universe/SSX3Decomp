@@ -1,0 +1,32 @@
+#ifndef AI_MOTION_WIPEOUTMOTION_H
+#define AI_MOTION_WIPEOUTMOTION_H
+
+#include "common.h"
+#include "vector.h"
+#include "ai/riderstates.h"
+#include "ai/rider.h"
+
+class cRiderSphereTree;
+
+// The wipeout's saved state (PSP names, 4-byte bool). Size 0x40.
+class cWipeoutMotionState {
+public:
+    /* 0x00 */ int WipeoutMotionState; // eWMotionState in the PSP build
+    /* 0x04 */ bool ForceNaturalAir;
+    /* 0x10 */ t4Vector BoardVelocity;
+    /* 0x20 */ t4Vector BoardAngVelocity;
+    /* 0x30 */ t4Vector RiderAngVelocity;
+};
+
+// The rider motion used during a wipeout. Size 0x70 on the PS2 (without cRider); its cRider pointer is at 0x40.
+class cWipeoutMotion : public cWipeoutMotionState, virtual public cRider {
+public:
+    void gainFocus(eMotionState prev);
+    void loseFocus(eMotionState next);
+    void step();
+
+    /* 0x44 */ cRiderSphereTree* BoardSphereTree;
+    /* 0x48 */ char Unknown48[0x28]; // BoardIntersectBox (tBoundBox) in the PSP build
+};
+
+#endif /* AI_MOTION_WIPEOUTMOTION_H */

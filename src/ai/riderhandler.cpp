@@ -16,10 +16,85 @@ void cRiderHandler::_setMotionState(eMotionState state)
 #endif
 
 INCLUDE_ASM("ai/riderhandler", loseMotionState__13cRiderHandler12eMotionState);
+#ifdef SKIP_ASM
+void cRiderHandler::loseMotionState(eMotionState state)
+{
+    switch (MotionState) {
+    case MS_Ground:
+        cGroundMotion::loseFocus(state);
+        break;
+    case MS_Air:
+        cAirMotion::loseFocus(state);
+        break;
+    case MS_Wipeout:
+        cWipeoutMotion::loseFocus(state);
+        break;
+    case MS_Static:
+        cStaticMotion::loseFocus(state);
+        break;
+    case MS_Railslide:
+        cRailslideMotion::loseFocus(state);
+        break;
+    case MS_Handplant:
+        cHandplantMotion::loseFocus(state);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/riderhandler", gainMotionState__13cRiderHandler12eMotionState);
+#ifdef SKIP_ASM
+void cRiderHandler::gainMotionState(eMotionState state)
+{
+    switch (MotionState) {
+    case MS_Ground:
+        cGroundMotion::gainFocus(state);
+        break;
+    case MS_Air:
+        cAirMotion::gainFocus(state);
+        break;
+    case MS_Wipeout:
+        cWipeoutMotion::gainFocus(state);
+        break;
+    case MS_Static:
+        cStaticMotion::gainFocus(state);
+        break;
+    case MS_Railslide:
+        cRailslideMotion::gainFocus(state);
+        break;
+    case MS_Handplant:
+        cHandplantMotion::gainFocus(state);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/riderhandler", stepMotion__13cRiderHandler);
+#ifdef SKIP_ASM
+void cRiderHandler::stepMotion()
+{
+    switch (MotionState) {
+    case MS_Ground:
+        cGroundMotion::step();
+        break;
+    case MS_Air:
+        cAirMotion::step();
+        break;
+    case MS_Wipeout:
+        cWipeoutMotion::step();
+        break;
+    case MS_Static:
+        cStaticMotion::step();
+        break;
+    case MS_Railslide:
+        cRailslideMotion::step();
+        break;
+    case MS_Handplant:
+        cHandplantMotion::step();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/riderhandler", func_001114A0);
 
@@ -35,8 +110,106 @@ void cRiderHandler::_setControlState(eControlState state)
 #endif
 
 INCLUDE_ASM("ai/riderhandler", loseControlState__13cRiderHandler13eControlState);
+#ifdef SKIP_ASM
+void cRiderHandler::loseControlState(eControlState state)
+{
+    switch (ControlState) {
+    case CS_Cruise:
+        cCruiseControl::loseFocus(state);
+        break;
+    case CS_BoardPress:
+        cBoardPressControl::loseFocus(state);
+        break;
+    case CS_Prewind:
+        cPrewindControl::loseFocus(state);
+        break;
+    case CS_Bump:
+        cBumpControl::loseFocus(state);
+        break;
+    case CS_NaturalAir:
+        cNaturalAirControl::loseFocus(state);
+        break;
+    case CS_Spin:
+        cSpinControl::loseFocus(state);
+        break;
+    case CS_Gate:
+        cGateControl::loseFocus(state);
+        break;
+    case CS_Railslide:
+        cRailslideControl::loseFocus(state);
+        break;
+    case CS_Wipeout:
+        cWipeoutControl::loseFocus(state);
+        break;
+    case CS_Reset:
+        cResetControl::loseFocus(state);
+        break;
+    case CS_FinishLine:
+        cFinishLineControl::loseFocus(state);
+        break;
+    case CS_Handplant:
+        cHandplantControl::loseFocus(state);
+        break;
+    case CS_UberGrind:
+        cUberGrindControl::loseFocus(state);
+        break;
+    case CS_Void:
+        cVoidControl::loseFocus(state);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/riderhandler", gainControlState__13cRiderHandler13eControlState);
+#ifdef SKIP_ASM
+void cRiderHandler::gainControlState(eControlState state)
+{
+    switch (ControlState) {
+    case CS_Cruise:
+        cCruiseControl::gainFocus(state);
+        break;
+    case CS_BoardPress:
+        cBoardPressControl::gainFocus(state);
+        break;
+    case CS_Prewind:
+        cPrewindControl::gainFocus(state);
+        break;
+    case CS_Bump:
+        cBumpControl::gainFocus(state);
+        break;
+    case CS_NaturalAir:
+        cNaturalAirControl::gainFocus(state);
+        break;
+    case CS_Spin:
+        cSpinControl::gainFocus(state);
+        break;
+    case CS_Gate:
+        cGateControl::gainFocus(state);
+        break;
+    case CS_Railslide:
+        cRailslideControl::gainFocus(state);
+        break;
+    case CS_Wipeout:
+        cWipeoutControl::gainFocus(state);
+        break;
+    case CS_Reset:
+        cResetControl::gainFocus(state);
+        break;
+    case CS_FinishLine:
+        cFinishLineControl::gainFocus(state);
+        break;
+    case CS_Handplant:
+        cHandplantControl::gainFocus(state);
+        break;
+    case CS_UberGrind:
+        cUberGrindControl::gainFocus(state);
+        break;
+    case CS_Void:
+        cVoidControl::gainFocus(state);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/riderhandler", func_00111728);
 

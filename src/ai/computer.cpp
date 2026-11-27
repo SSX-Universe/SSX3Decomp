@@ -82,7 +82,7 @@ INCLUDE_ASM("ai/computer", setupCrouch__9cComputerR10tCruiseCmd);
 void cComputer::setupCrouch(tCruiseCmd& cmd)
 {
     float crouch = 0.97f;
-    if (~Rider->Velocity < 833.33344f) {
+    if (~Velocity < 833.33344f) {
         crouch = 1.0f;
     }
     if (mRiderDifficulty < 20.0f) {
@@ -98,7 +98,7 @@ INCLUDE_ASM("ai/computer", setupRecklessCrouch__9cComputerR10tCruiseCmd);
 void cComputer::setupRecklessCrouch(tCruiseCmd& cmd)
 {
     float crouch = 0.97f;
-    if (~Rider->Velocity < 833.33344f) {
+    if (~Velocity < 833.33344f) {
         crouch = 1.0f;
     }
     cmd.setCruiseCrouch(crouch);
@@ -203,7 +203,7 @@ INCLUDE_ASM("ai/computer", myOpponentIndex__9cComputer);
 int cComputer::myOpponentIndex()
 {
     for (int i = 0; i < 6; i++) {
-        if (Rider->Opponents[i].IsValid && Rider->Opponents[i].IsHuman) {
+        if (Opponents[i].IsValid && Opponents[i].IsHuman) {
             return i;
         }
     }
@@ -216,7 +216,7 @@ INCLUDE_ASM("ai/computer", isFarBehind__9cComputer);
 bool cComputer::isFarBehind()
 {
     cRider* rival = getRival();
-    if (rival != 0 && rival->getDistanceLeft() - Rider->DistanceLeft < Rider->LoCheckOffset) {
+    if (rival != 0 && rival->getDistanceLeft() - DistanceLeft < LoCheckOffset) {
         return true;
     }
     return false;
@@ -228,7 +228,7 @@ INCLUDE_ASM("ai/computer", isFarAhead__9cComputer);
 bool cComputer::isFarAhead()
 {
     cRider* rival = getRival();
-    if (rival != 0 && rival->getDistanceLeft() - Rider->DistanceLeft > Rider->HiCheckOffset) {
+    if (rival != 0 && rival->getDistanceLeft() - DistanceLeft > HiCheckOffset) {
         return true;
     }
     return false;
@@ -240,7 +240,7 @@ INCLUDE_ASM("ai/computer", checkForAttack__9cComputeri);
 // Whether the rider is angry at the given AI.
 bool cComputer::checkForAttack(int aiIndex)
 {
-    return Rider->PissedOff && Rider->PissedAIIndex == aiIndex;
+    return PissedOff && PissedAIIndex == aiIndex;
 }
 #endif
 

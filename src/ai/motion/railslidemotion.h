@@ -4,7 +4,8 @@
 #include "common.h"
 #include "vector.h"
 #include "ai/rider.h"
-#include "ai/riderhandler.h"
+#include "ai/riderstates.h"
+#include "ai/rider.h"
 #include "wscript/wscriptman.h"
 
 // The rail slide saved state (PSP layout with a 4-byte bool). Size 0x50.
@@ -21,11 +22,11 @@ struct cRailslideMotionState {
 };
 
 // The rider motion used while sliding on a rail. Only the members used by decompiled code are declared.
-class cRailslideMotion : public cRailslideMotionState {
+class cRailslideMotion : public cRailslideMotionState, virtual public cRider {
 public:
     void gainFocus(eMotionState prev);
-
-    /* 0x50 */ cRider* Rider;
+    void loseFocus(eMotionState next);
+    void step();
 };
 
 #endif /* AI_MOTION_RAILSLIDEMOTION_H */

@@ -1,6 +1,9 @@
 #include "common.h"
+#include "ai/motion/wipeoutmotion.h"
 
-INCLUDE_ASM("_Unknown/func_00136F28", func_00136F28__Fv);
+INCLUDE_ASM("_Unknown/func_00136F28", loseFocus__14cWipeoutMotion12eMotionState);
 #ifdef SKIP_ASM
-void func_00136F28() {}
+void cWipeoutMotion::loseFocus(eMotionState next)
+{
+}
 #endif

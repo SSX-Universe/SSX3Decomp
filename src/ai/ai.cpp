@@ -180,7 +180,7 @@ INCLUDE_ASM("ai/ai", isRaceFinished__3cAI);
 bool cAI::isRaceFinished()
 {
     for (int i = 0; i < getNumPlayers(); i++) {
-        if (!Players[i]->Rider->isPastFinishLine()) {
+        if (!Players[i]->isPastFinishLine()) {
             return false;
         }
     }
@@ -228,7 +228,7 @@ bool cAI::isReadyToPurgeComputerRiders()
 {
     bool ready = true;
     for (int i = 0; i < NumberOfComputersAllocated; i++) {
-        if (!Computers[i]->Rider->isSafeToDelete()) {
+        if (!Computers[i]->isSafeToDelete()) {
             ready = false;
         }
     }
@@ -244,7 +244,7 @@ bool cAI::isReadyToPurgeComputerActors()
 {
     bool ready = true;
     for (int i = 0; i < NumberOfActorsAllocated; i++) {
-        if (!Actors[i]->Rider->isSafeToDelete()) {
+        if (!Actors[i]->isSafeToDelete()) {
             ready = false;
         }
     }
@@ -264,7 +264,7 @@ void cAI::purgeComputerRiders()
 {
     for (int i = 0; i < NumberOfComputersAllocated; i++) {
         if (Computers[i]) {
-            delete Computers[i]->Rider;
+            delete static_cast<cRider*>(Computers[i]);
         }
         Computers[i] = 0;
     }

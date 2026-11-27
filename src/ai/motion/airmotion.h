@@ -2,17 +2,21 @@
 #define AI_MOTION_AIRMOTION_H
 
 #include "common.h"
-#include "ai/riderhandler.h"
-
-class cRider;
+#include "ai/riderstates.h"
+#include "ai/rider.h"
 
 // The rider motion used while airborne. Only the members used by decompiled code are declared.
-class cAirMotion {
+class cAirMotionState {
+public:
+    /* 0x00 */ bool IsLandVelAlign; // set when the motion being left is MS_Handplant
+};
+
+// Derives from cRider virtually; its pointer to the shared cRider is at 0x04.
+class cAirMotion : public cAirMotionState, virtual public cRider {
 public:
     void gainFocus(eMotionState prev);
-
-    /* 0x00 */ bool IsLandVelAlign; // set when the motion being left is MS_Handplant
-    /* 0x04 */ cRider* Rider;
+    void loseFocus(eMotionState next);
+    void step();
 };
 
 #endif /* AI_MOTION_AIRMOTION_H */

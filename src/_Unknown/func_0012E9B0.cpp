@@ -1,6 +1,9 @@
 #include "common.h"
+#include "ai/control/prewindcontrol.h"
 
-INCLUDE_ASM("_Unknown/func_0012E9B0", func_0012E9B0__Fv);
+INCLUDE_ASM("_Unknown/func_0012E9B0", loseFocus__15cPrewindControl13eControlState);
 #ifdef SKIP_ASM
-void func_0012E9B0() {}
+void cPrewindControl::loseFocus(eControlState next)
+{
+}
 #endif

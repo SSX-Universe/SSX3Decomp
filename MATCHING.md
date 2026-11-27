@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,663 | 17.63% |
+| Matching | 2,668 | 17.66% |
 | Partial | 49 | 0.32% |
-| Not started | 12,395 | 82.05% |
+| Not started | 12,390 | 82.01% |
 | **Total** | **15,107** | |
 
-Code matched: 212,984 of 3,321,832 bytes (6.41%).
+Code matched: 213,840 of 3,321,832 bytes (6.44%).
 
 ## Per-file summary
 
@@ -109,6 +109,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replaysaveload` | 9 | 0 | 6 | 15 |
 | `ui/uistatestack` | 7 | 2 | 6 | 15 |
 | `visualfx/avalanche` | 9 | 0 | 31 | 40 |
+| `ai/riderhandler` | 8 | 0 | 4 | 12 |
 | `bx/dlmall` | 8 | 0 | 23 | 31 |
 | `camera/camera` | 8 | 0 | 15 | 23 |
 | `fe/feasyncfile` | 8 | 0 | 6 | 14 |
@@ -163,7 +164,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/aivisualeffectsman` | 4 | 0 | 1 | 5 |
 | `visualfx/snowfall` | 4 | 0 | 7 | 11 |
 | `visualfx/worldlightman` | 4 | 0 | 8 | 12 |
-| `ai/riderhandler` | 3 | 0 | 9 | 12 |
 | `be/beintbagt` | 3 | 0 | 19 | 22 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `fe/ovstatelodge` | 3 | 0 | 2 | 5 |
@@ -2720,7 +2720,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0012E9B0()` | Matching | 100.00% | 8 |
+| `cPrewindControl::loseFocus(eControlState)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00136978`
 
@@ -2736,7 +2736,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00136F28()` | Matching | 100.00% | 8 |
+| `cWipeoutMotion::loseFocus(eMotionState)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00139A18`
 
@@ -2744,7 +2744,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00139A18()` | Matching | 100.00% | 8 |
+| `cAirMotion::loseFocus(eMotionState)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001406C8`
 
@@ -5366,12 +5366,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/riderhandler`
 
-3 matching, 0 partial, 9 not started (12 total)
+8 matching, 0 partial, 4 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRiderHandler::_setMotionState(eMotionState)` | Matching | 100.00% | 64 |
+| `cRiderHandler::loseMotionState(eMotionState)` | Matching | 100.00% | 136 |
+| `cRiderHandler::gainMotionState(eMotionState)` | Matching | 100.00% | 136 |
 | `cRiderHandler::_setControlState(eControlState)` | Matching | 100.00% | 64 |
+| `cRiderHandler::gainControlState(eControlState)` | Matching | 99.84% | 248 |
+| `cRiderHandler::loseControlState(eControlState)` | Matching | 99.78% | 184 |
+| `cRiderHandler::stepMotion` | Matching | 99.74% | 152 |
 | `cRiderHandler::_getControlStateName(void) const` | Matching | 99.17% | 48 |
 
 ### `ai/ridermetrix`
