@@ -146,6 +146,35 @@ INCLUDE_ASM("visualfx/avalanche", SaveData__10cAvalanchebPCc);
 INCLUDE_ASM("visualfx/avalanche", LoadData__10cAvalanche);
 
 INCLUDE_ASM("visualfx/avalanche", update__10cAvalanche);
+#ifdef SKIP_ASM
+// Runs the debug requests (recalculate, trigger), then advances the playing avalanches. A negative trigger
+// or update setting acts once.
+void cAvalanche::update()
+{
+    if (m_Enable) {
+        if (m_Recalc) {
+            calculate();
+            m_Recalc = 0;
+            m_badCookie = false;
+        }
+        resolveDataPointers();
+        if (m_Trigger) {
+            triggerAvalanche(m_AvalancheId);
+            if (m_Trigger < 0) {
+                m_Trigger = 0;
+            }
+        }
+        if (m_Enable && m_resolved && m_Update) {
+            for (int i = 0; i < 16; i++) {
+                m_activeAvalanches[i].update();
+            }
+            if (m_Update < 0) {
+                m_Update = 0;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", renderLines__20tActiveAvalancheNode);
 
@@ -202,7 +231,7 @@ void tAvalanche::addGroundCollision(int time, tAvalancheNode* node)
 }
 #endif
 
-INCLUDE_ASM("visualfx/avalanche", cAvalanche_triggerAvalanche);
+INCLUDE_ASM("visualfx/avalanche", triggerAvalanche__10cAvalanchei);
 
 INCLUDE_ASM("visualfx/avalanche", end__10cAvalanche);
 
