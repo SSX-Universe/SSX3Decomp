@@ -1122,6 +1122,27 @@ INCLUDE_ASM("scripter/ssxscriptengine", GetScriptFromCategory__16cSSXScriptEngin
 INCLUDE_ASM("scripter/ssxscriptengine", SyncLoadScriptBank__16cSSXScriptEngineiPCciiPci);
 
 INCLUDE_ASM("scripter/ssxscriptengine", AsyncLoadScriptBank__16cSSXScriptEngineiPCciiPci);
+#ifdef SKIP_ASM
+// Starts loading a script bank: into pMem when given, otherwise into memory the file library allocates.
+void cSSXScriptEngine::AsyncLoadScriptBank(int bankNum, const char* pFilename, int memFlags, int dataIdentifier, char* pMem, int memSize)
+{
+    tSSXScriptBankInfo& bank = mScriptDataBanks[bankNum];
+    bank.dataIdentifier = dataIdentifier;
+    if (pMem) {
+        bank.asyncHandle = ASYNCFILE_loadat(pFilename, pMem, memSize);
+        bank.dynamicMem = false;
+    } else {
+        bank.asyncHandle = ASYNCFILE_load(pFilename, memFlags);
+        bank.dynamicMem = true;
+    }
+    if (bank.asyncHandle) {
+        mNumAsyncs++;
+    }
+    if (!bank.asyncHandle) {
+        bank.Clear();
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", PurgeScriptBank__16cSSXScriptEnginei);
 #ifdef SKIP_ASM
