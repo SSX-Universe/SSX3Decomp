@@ -55,6 +55,7 @@ enum eSectionManMode {
 class cSectionMan {
 public:
     void preLoadMode();
+    bool isLoaded(eBELocationID location);
     void changeMode();
     void setSky(eBELocationID location);
     static tLocationMap mLocationMap[23];
