@@ -3,7 +3,7 @@
 
 #include <math.h>
 
-// EA's shared float math helpers. fATan, fSin and fCos are real functions; the rest are inline
+// EA's shared float math helpers. fSin, fCos, fSinCos, fASin and fATan are real functions; the rest are inline
 // (on PS2 they compile to expf/logf calls or to inline instructions).
 namespace EA {
 namespace Math {
@@ -13,6 +13,7 @@ namespace Math {
 static const float kPi = 3.1415927f;
 
 float fATan(float x);
+float fASin(float x);
 float fSin(float x);
 float fCos(float x);
 

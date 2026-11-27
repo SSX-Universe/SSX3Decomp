@@ -3788,6 +3788,7 @@ main = 0x0031AF80; //type:func
 fSinCos__Q22EA4MathfRfT2 = 0x0031BE50; //type:func
 fSin__Q22EA4Mathf = 0x0031BF60; //type:func
 fCos__Q22EA4Mathf = 0x0031C040; //type:func
+fASin__Q22EA4Mathf = 0x0031C128; //type:func
 fATan__Q22EA4Mathf = 0x0031C228; //type:func
 md5_process = 0x0031C350; //type:func
 md5_init = 0x0031D368; //type:func

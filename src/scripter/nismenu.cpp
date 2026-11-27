@@ -83,7 +83,7 @@ float EA::Math::fCos(float x)
 }
 #endif
 
-INCLUDE_ASM("scripter/nismenu", func_0031C128);
+INCLUDE_ASM("scripter/nismenu", fASin__Q22EA4Mathf);
 
 INCLUDE_ASM("scripter/nismenu", fATan__Q22EA4Mathf);
 #ifdef SKIP_ASM
