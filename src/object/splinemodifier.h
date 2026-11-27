@@ -42,6 +42,7 @@ struct tMultiNode {
 class cMultiSplineModifier : public cTransformModifier {
 public:
     cMultiSplineModifier(const tAddMultiSplineData& data, tInstanceRecord* instance);
+    cMultiSplineModifier(cBxReplayFrame* data);
     virtual ~cMultiSplineModifier();
     const t4Matrix* getRootTransform(tInstanceRecord* instance);
     const t4Matrix* getAnimMats(tInstanceRecord* instance);
@@ -57,6 +58,7 @@ public:
     void allocInstances();
     void allocNodes();
     void setupNodes();
+    void setupOverlapSystem();
     void setSpeed(float speed);
 
     /* 0x04 */ int NumModels;
