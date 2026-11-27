@@ -15,6 +15,7 @@ struct tParticleEmitter {
     void setTime(float time);
     void stopMotion();
     void step(float time);
+    void stepContinous(float time);
     void setLife(float minLife, float maxLife);
     void setSize(float size, float finalSize, float sizeRandom);
     void setPlane(const t4Vector& center, const t4Vector& axis0, const t4Vector& axis1);
