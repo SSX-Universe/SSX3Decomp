@@ -129,3 +129,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cAnimModel::func_0030EA80(int partID, int lod)` (0x0030EA80, was mislabelled delbigsync__14Bigfile_Loaderii):
   disables a part's level of detail (all four when lod < 0); the part leaves AllEnabledPartsMask once none is
   enabled. Called by cRider::loadRider and OnStartObjectUse.
+- `func_003DB9D8` (library, used by util/localefile): `(table, 2)`, gives the string table entry count; `func_002C6DC0__11cLocaleFileUi` converts a hash entry ID through func_003DBB68 on the table data.

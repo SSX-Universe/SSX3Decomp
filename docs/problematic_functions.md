@@ -371,3 +371,9 @@ versus body assignment of type, either statement order, member initialiser, assi
 ## cInputMapParser::cInputMapParser (input/inputparse, 0x00321428)
 
 check_func reports 98.06%, but the code is byte-identical to retail. The one difference is false symbolization: splat reads the offset 0x108EC (lui 1, then addiu 0x8EC; word 0x24A608EC) as the address D_108EC (config/undefined_syms_auto.txt), so objdiff compares a relocation with an immediate.
+## InitLocale__11cLocaleFilePCcc (util/localefile)
+
+97.5%, same behaviour. Retail loads the first chunk offset into a0 (we get v1), and then loads mNumEntries into v1 and
+the second offset into a0 (we get the reverse). Tried: the offset sum in either order, array indexing, an int-typed
+address, a chunk header struct, locals for the table pointer, offset or header, unsigned offsets, a while loop, a signed
+loop counter and `+=` on the member.

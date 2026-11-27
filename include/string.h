@@ -22,6 +22,7 @@ char* strcat(char* dest, const char* src);
 char* strchr(const char* s, int c);
 char* strrchr(const char* s, int c);
 int strcmp(const char* a, const char* b);
+int strncmp(const char* a, const char* b, size_t n);
 int strcasecmp(const char* a, const char* b);
 int strncasecmp(const char* a, const char* b, size_t n);
 
