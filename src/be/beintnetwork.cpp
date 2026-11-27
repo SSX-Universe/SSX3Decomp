@@ -19,6 +19,12 @@ cBENetworkInterface* cBENetworkInterface::getThis()
 #endif
 
 INCLUDE_ASM("be/beintnetwork", submit__19cBENetworkInterface);
+#ifdef SKIP_ASM
+void cBENetworkInterface::submit()
+{
+    cBELibrary::networkDB = networkOpt;
+}
+#endif
 
 INCLUDE_ASM("be/beintnetwork", discard__19cBENetworkInterface);
 

@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "be/beintplayer.h"
+#include "be/belibrary.h"
 
 // Only the members used by decompiled code are declared.
 class cBENetworkInterface : public cBEInterface {
@@ -13,6 +14,7 @@ public:
     static cBENetworkInterface* getThis();
 
     static cBENetworkInterface* instance;
+    static tBENetworkDB networkOpt; // the settings being edited
     int getSyncDataSize() const;
     void copyProfile(int source, int destination);
     void postInitBE();
