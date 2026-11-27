@@ -30,6 +30,7 @@ public:
     void concatInPlace(int length, const char* str);
     int find(char ch, int start) const;
     cBXString left(int count) const;
+    cBXString right(int count) const;
     void printf(const char* format, ...);
     void vprintf(const char* format, va_list args);
 
