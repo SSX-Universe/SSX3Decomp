@@ -35,7 +35,19 @@ int func_00172FE0(char** buffer, cCTVolumeEllipse& volume)
 }
 #endif
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_cCTVolumeBox);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_cCTVolumeBox__FPPcR12cCTVolumeBox);
+#ifdef SKIP_ASM
+int get_cCTVolumeBox(char** buffer, cCTVolumeBox& volume)
+{
+    volume.Type = eCTVolumeBox;
+    int size = get_t3Vector(buffer, volume.pos());
+    size += get_t3Vector(buffer, volume.scale());
+    size += get_float(buffer, volume.heading());
+    size += get_float(buffer, volume.pitch());
+    size += get_float(buffer, volume.roll());
+    return size;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001731C0);
 
