@@ -8,6 +8,25 @@ INCLUDE_ASM("animation/animsequencer", __13cAnimSequencei);
 INCLUDE_ASM("animation/animsequencer", updateSubAnim__13cAnimSequenceif);
 
 INCLUDE_ASM("animation/animsequencer", updateWeight__13cAnimSequencef);
+#ifdef SKIP_ASM
+// Moves the sequence's weight towards its target. True once a fade-out that expires the sequence ends.
+bool cAnimSequence::updateWeight(float timeStep)
+{
+    if (WeightTimer != 0.0f) {
+        if (WeightTimer <= timeStep) {
+            CurrentWeight = TargetWeight;
+            WeightTimer = 0.0f;
+            if (IsFadeOutExpire) {
+                return true;
+            }
+        } else {
+            CurrentWeight += timeStep / WeightTimer * (TargetWeight - CurrentWeight);
+            WeightTimer -= timeStep;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", checkTriggers__13cAnimSequenceff);
 

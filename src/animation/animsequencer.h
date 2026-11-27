@@ -56,6 +56,7 @@ public:
     void addTrigger(float time, int trigger);
     void addEndTrigger(int trigger);
     void removeEndTrigger(int trigger);
+    bool updateWeight(float timeStep);
     float getNetWeight(int index);
     void setSubAnim(int index, tAnimID anim);
     void setSubAnimWeight(int index, float weight);
