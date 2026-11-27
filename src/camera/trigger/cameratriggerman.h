@@ -23,6 +23,7 @@ struct tCameraTrigger;
 class cActiveTriggerNode {
 public:
     void setTrigger(tCameraTrigger* trigger) { Trigger = trigger; }
+    tCameraTrigger* getTrigger() { return Trigger; }
     cActiveTriggerNode* getNext() { return Next; }
     void setNext(cActiveTriggerNode* next) { Next = next; }
     void flagActive(bool active) { IsActiveFlag = active; }
@@ -40,6 +41,7 @@ public:
     ~cActiveTriggerList();
     void purge();
     void add(tCameraTrigger* trigger);
+    cActiveTriggerNode* find(tCameraTrigger* trigger);
 
     /* 0x0 */ cActiveTriggerNode* Head;
 };
