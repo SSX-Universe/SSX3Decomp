@@ -67,6 +67,51 @@ float det4x4(t4mat* mat)
 #endif
 
 INCLUDE_ASM("bx/math3d", adjoint__FP5t4mat);
+#ifdef SKIP_ASM
+// Replaces mat with its adjugate (the transposed cofactors), column by column.
+void adjoint(t4mat* mat)
+{
+    // Declared column by column, loaded row by row.
+    float m00, m10, m20, m30;
+    float m01, m11, m21, m31;
+    float m02, m12, m22, m32;
+    float m03, m13, m23, m33;
+
+    m00 = mat->Rows[0][0];
+    m01 = mat->Rows[0][1];
+    m02 = mat->Rows[0][2];
+    m03 = mat->Rows[0][3];
+    m10 = mat->Rows[1][0];
+    m11 = mat->Rows[1][1];
+    m12 = mat->Rows[1][2];
+    m13 = mat->Rows[1][3];
+    m20 = mat->Rows[2][0];
+    m21 = mat->Rows[2][1];
+    m22 = mat->Rows[2][2];
+    m23 = mat->Rows[2][3];
+    m30 = mat->Rows[3][0];
+    m31 = mat->Rows[3][1];
+    m32 = mat->Rows[3][2];
+    m33 = mat->Rows[3][3];
+
+    mat->Rows[0][0] = det3x3(m11, m21, m31, m12, m22, m32, m13, m23, m33);
+    mat->Rows[1][0] = -det3x3(m10, m20, m30, m12, m22, m32, m13, m23, m33);
+    mat->Rows[2][0] = det3x3(m10, m20, m30, m11, m21, m31, m13, m23, m33);
+    mat->Rows[3][0] = -det3x3(m10, m20, m30, m11, m21, m31, m12, m22, m32);
+    mat->Rows[0][1] = -det3x3(m01, m21, m31, m02, m22, m32, m03, m23, m33);
+    mat->Rows[1][1] = det3x3(m00, m20, m30, m02, m22, m32, m03, m23, m33);
+    mat->Rows[2][1] = -det3x3(m00, m20, m30, m01, m21, m31, m03, m23, m33);
+    mat->Rows[3][1] = det3x3(m00, m20, m30, m01, m21, m31, m02, m22, m32);
+    mat->Rows[0][2] = det3x3(m01, m11, m31, m02, m12, m32, m03, m13, m33);
+    mat->Rows[1][2] = -det3x3(m00, m10, m30, m02, m12, m32, m03, m13, m33);
+    mat->Rows[2][2] = det3x3(m00, m10, m30, m01, m11, m31, m03, m13, m33);
+    mat->Rows[3][2] = -det3x3(m00, m10, m30, m01, m11, m31, m02, m12, m32);
+    mat->Rows[0][3] = -det3x3(m01, m11, m21, m02, m12, m22, m03, m13, m23);
+    mat->Rows[1][3] = det3x3(m00, m10, m20, m02, m12, m22, m03, m13, m23);
+    mat->Rows[2][3] = -det3x3(m00, m10, m20, m01, m11, m21, m03, m13, m23);
+    mat->Rows[3][3] = det3x3(m00, m10, m20, m01, m11, m21, m02, m12, m22);
+}
+#endif
 
 INCLUDE_ASM("bx/math3d", func_0031B6C8);
 

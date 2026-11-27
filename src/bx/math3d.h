@@ -11,5 +11,6 @@ struct t4mat {
 float det2x2(float a, float b, float c, float d);
 float det3x3(float m00, float m01, float m02, float m10, float m11, float m12, float m20, float m21, float m22);
 float det4x4(t4mat* mat);
+void adjoint(t4mat* mat);
 
 #endif /* BX_MATH3D_H */
