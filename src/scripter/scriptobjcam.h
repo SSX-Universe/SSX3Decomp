@@ -17,6 +17,7 @@ public:
     void PauseObjScript();
     void ResumeObjScript();
     virtual void OnStartObjectUse(int playerId);
+    virtual void OnEndObjectUse(int playerId);
     void CalculateBaseTransform(cScriptEntityCamera* entity);
     void SetCameraManager(cScriptObjCameraManager* manager);
     void SetCameraWeight(float weight);

@@ -88,6 +88,23 @@ void cScriptObjCamera::OnStartObjectUse(int playerId)
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcam", OnEndObjectUse__16cScriptObjCamerai);
+#ifdef SKIP_ASM
+// Takes the camera off its view's script controller, going back to the chase camera if none are left.
+void cScriptObjCamera::OnEndObjectUse(int playerId)
+{
+    cScriptObject::OnEndObjectUse(playerId);
+    if (SSXApp->Game != 0) {
+        mWeight = 0.0f;
+        cCamera* camera = SSXApp->Game->getGameView(mViewIndex);
+        camera->ScriptController->removeCamera(this);
+        if (!camera->ScriptController->IsControllerActive()) {
+            camera->setCurrentController(CAMERA_CONTROLLER_CHASE);
+            camera->getChaseController()->switchCamera_Restart();
+            camera->Controller->snapCurrent();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcam", CalculateBaseTransform__16cScriptObjCameraP19cScriptEntityCamera);
 
