@@ -77,6 +77,7 @@ public:
     /* 0x38 */ int mSetupScriptInitialEventBits;
 
     cScriptPlayerMain* GetOwner() { return mpOwner; }
+    int GetType();
 };
 
 // A scripted object in the world that a script player can drive. Size 0xC.
@@ -96,6 +97,68 @@ public:
     /* 0x4 */ int mDBID;
     /* 0x8 */ cScriptPlayerEntity* mpEntity;
 };
+
+// The manual camera script header (PSP layout).
+struct tSSXHeaderCameraManual {
+    /* 0x00 */ float nearPlane;
+    /* 0x04 */ float farPlane;
+    /* 0x08 */ float basePosX;
+    /* 0x0C */ float basePosY;
+    /* 0x10 */ float basePosZ;
+    /* 0x14 */ float baseRotZ;
+    /* 0x18 */ float baseRotY;
+    /* 0x1C */ float baseRotX;
+    /* 0x20 */ signed char anchorPos;
+    /* 0x21 */ signed char subType;
+};
+
+tSSXHeaderCameraManual* GetSSXCameraManualHeader(cScriptPlayerEntity* entity);
+
+// The target camera script header (PSP layout).
+struct tSSXHeaderCameraTarget {
+    /* 0x00 */ float nearPlane;
+    /* 0x04 */ float farPlane;
+    /* 0x08 */ float basePosX;
+    /* 0x0C */ float basePosY;
+    /* 0x10 */ float basePosZ;
+    /* 0x14 */ float baseRotZ;
+    /* 0x18 */ float baseRotY;
+    /* 0x1C */ float baseRotX;
+    /* 0x20 */ signed char anchorPos;
+    /* 0x21 */ signed char subType;
+};
+
+tSSXHeaderCameraTarget* GetSSXCameraTargetHeader(cScriptPlayerEntity* entity);
+
+// The subject camera script header (PSP layout).
+struct tSSXHeaderCameraSubject {
+    /* 0x00 */ float nearPlane;
+    /* 0x04 */ float farPlane;
+    /* 0x08 */ float basePosX;
+    /* 0x0C */ float basePosY;
+    /* 0x10 */ float basePosZ;
+    /* 0x14 */ float baseRotZ;
+    /* 0x18 */ float baseRotY;
+    /* 0x1C */ float baseRotX;
+    /* 0x20 */ signed char anchorPos;
+    /* 0x21 */ signed char subType;
+};
+
+tSSXHeaderCameraSubject* GetSSXCameraSubjectHeader(cScriptPlayerEntity* entity);
+
+// The algorithmic camera script header (PSP layout).
+struct tSSXHeaderCameraAlgorithmic {
+    /* 0x00 */ float nearPlane;
+    /* 0x04 */ float farPlane;
+    /* 0x08 */ float baseRotZ;
+    /* 0x0C */ float baseRotY;
+    /* 0x10 */ float baseRotX;
+    /* 0x14 */ float stickiness;
+    /* 0x18 */ float maxSpeed;
+    /* 0x1C */ signed char subType;
+};
+
+tSSXHeaderCameraAlgorithmic* GetSSXCameraAlgorithmicHeader(cScriptPlayerEntity* entity);
 
 class cScriptObjCameraManager;
 

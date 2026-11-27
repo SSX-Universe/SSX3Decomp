@@ -1295,7 +1295,7 @@ const tSSXScriptHeader* GetSSXScriptHeader(const char* pData)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C098);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraManualHeader__FP19cScriptPlayerEntity);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C0A0);
 
@@ -1303,7 +1303,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_0027C0C0);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C0F0);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C2A8);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraTargetHeader__FP19cScriptPlayerEntity);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C2B0);
 
@@ -1311,7 +1311,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_0027C2D0);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C300);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C4B8);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraSubjectHeader__FP19cScriptPlayerEntity);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C4C0);
 
@@ -1319,7 +1319,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_0027C4E0);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C510);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6A0);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraAlgorithmicHeader__FP19cScriptPlayerEntity);
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6A8);
 
