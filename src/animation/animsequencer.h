@@ -2,6 +2,7 @@
 #define ANIMATION_ANIMSEQUENCER_H
 
 #include "common.h"
+#include "realmem.h"
 #include "animation/animmodel.h"
 
 class cBxReplayFrame;
@@ -62,7 +63,10 @@ public:
         /* 0x8 */ unsigned long IsJustChanged; // 64-bit on the EE
     };
 
+    // Used when reading a replay: the saved state fills the cleared sequence.
+    cAnimSequence() { MEM_fill(this, 0, sizeof(cAnimSequence)); }
     cAnimSequence(int sequenceID);
+    void readFromReplayFrame(cBxReplayFrame* data);
     void writeToReplayFrame(cBxReplayFrame* data);
     ~cAnimSequence() { removeAllTriggers(); }
     void clearEvent(int event) { EventFlags.clear(event); }
@@ -139,6 +143,7 @@ public:
     void fadeOutAndExpireAll(float time);
     void removeAllEndTriggers(int trigger);
     void writeToReplayFrame(cBxReplayFrame* data);
+    void readFromReplayFrame(cBxReplayFrame* data);
 
     /* 0x0 */ int NumPlaying;
     /* 0x4 */ cAnimSequence* PlayList;
