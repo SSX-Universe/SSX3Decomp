@@ -130,6 +130,7 @@ public:
 
     bool hasOnFocusScript(tInstanceRecord* instance) const;
     void doOnFocusScript(tInstanceRecord* instance);
+    void eventLand();
     bool hasOnLoseFocusScript(tInstanceRecord* instance) const;
     void doOnLoseFocusScript(tInstanceRecord* instance);
     void doOnFrameUpdateScript(tInstanceRecord* instance);

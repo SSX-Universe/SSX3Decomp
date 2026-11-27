@@ -171,6 +171,14 @@ void cWScriptMan::eventJump()
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", eventLand__11cWScriptMan);
+#ifdef SKIP_ASM
+void cWScriptMan::eventLand()
+{
+    tWScriptEvent event;
+    event.EventId = 0x70002;
+    Events.add(event);
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", eventTrick__11cWScriptManPC13tTrickNameDef);
 
