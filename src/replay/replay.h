@@ -32,6 +32,7 @@ class cReplayCache;
 // One player's replay highlight. Size 0xB4 on PS2. Only what decompiled code uses is declared.
 class cReplayHighlight {
 public:
+    cReplayHighlight();
     void begin(cReplayFrame* frame, const tRiderStats* stats);
     bool isActive() const { return Frame != 0; }
     void end();
@@ -67,6 +68,7 @@ struct tReplayManSaveHeader {
 
 class cReplay {
 public:
+    cReplay();
     cReplayFrame* compareHighlights(int player, cReplayFrame* best, bool positive) const;
     // How far playback is through the recording, 0 to 1.
     float getPlaybackPercent() const
