@@ -7,12 +7,15 @@ extern "C" {
 void SNDseqpause(int handle);
 void SNDSYS_entercritical();
 void SNDSYS_leavecritical();
+void SND3dpos(int handle, int azimuth, int elevation);
+void SNDMIDI_azimuth(int handle, int azimuth);
 void SNDautovol(int handle, int fadeTime, int volume);
 void SNDseqautovol(int handle, int fadeTime, int volume);
 }
 #include "sound/monitor.h"
 
 class cBankMonitor;
+class cStreamInstance;
 
 // One sound a bank monitor is tracking. Names from the PSP build; the PS2 bools are 4 bytes, so the
 // members from mTwoPlayerPan on are 4 bytes further on. Size 0xC0; only the members used by decompiled
@@ -31,13 +34,17 @@ public:
     void Pause();
     int Dist2Vol(int Vol, float Dist, float Vanish);
     static float Doppler(float delta, float time);
+    void PosUpdate(int azimuth, int elevation);
     void SetLastDistance(cBankMonitor* monitor);
 
     /* 0x00 */ int mMonitorType; // eMonitorType
     /* 0x04 */ int mHandle;
     /* 0x08 */ bool mActive;
     // mRestartInfo in the PSP build, a union by monitor type; only a bank monitor's two words are declared.
-    /* 0x0C */ int mRestartBank;
+    union {
+        /* 0x0C */ int mRestartBank;
+        /* 0x0C */ cStreamInstance* mStream; // a stream monitor's
+    };
     /* 0x10 */ int mRestartPatch;
     /* 0x14 */ char Unknown14[0x40];
     /* 0x54 */ int mFading;
