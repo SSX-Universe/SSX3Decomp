@@ -7,7 +7,7 @@
 struct tSplineRecord;
 class cBxReplayFrame;
 
-// One cubic segment of a spline, as stored in the world data. Size 0x90 in the PSP build. Only the members
+// One cubic segment of a spline, as stored in the world data. Size 0x90. Only the members
 // used by decompiled code are declared.
 class cSplineSegment {
 public:
@@ -19,11 +19,14 @@ public:
 
     /* 0x00 */ char Unknown00[0xC];
     /* 0x0C */ float mLength;
-    /* 0x10 */ char Unknown10[0x54];
+    /* 0x10 */ char Unknown10[0x50];
+    // In the world data the links are -1 or not; the chunk resolver points them at the neighbours.
+    /* 0x60 */ cSplineSegment* mpPrevious;
     /* 0x64 */ cSplineSegment* mpNext;
     /* 0x68 */ tSplineRecord* mpSpline;
     /* 0x6C */ char Unknown6C[0x18];
     /* 0x84 */ float mDistance; // distance along the spline where this segment starts
+    /* 0x88 */ char Unknown88[0x8];
 };
 
 // A spline in the world data.
@@ -31,6 +34,7 @@ struct tSplineRecord {
     /* 0x00 */ char Unknown00[0x20];
     /* 0x20 */ int mNumSegments;
     /* 0x24 */ cSplineSegment* mpStartSegment;
+    /* 0x28 */ char Unknown28[0x8]; // size 0x30; the segments follow
 };
 
 inline cSplineSegment* cSplineSegment::getStartSegment() const { return mpSpline->mpStartSegment; }
