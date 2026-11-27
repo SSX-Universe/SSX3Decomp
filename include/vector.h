@@ -19,6 +19,15 @@ struct t2Vector {
 
 // Only the components are declared so far.
 struct t3Vector {
+    t3Vector() {}
+    t3Vector(float x_, float y_, float z_)
+    {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+    t3Vector operator-(const t3Vector& v) const { return t3Vector(x - v.x, y - v.y, z - v.z); }
+
     /* 0x0 */ float x;
     /* 0x4 */ float y;
     /* 0x8 */ float z;

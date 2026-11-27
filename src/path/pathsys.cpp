@@ -4,6 +4,12 @@
 #include "bx/bxutil.h"
 #include "filesys.h"
 #include "vector.h"
+#include "eamath.h"
+#include "be/be.h"
+#include "be/beintmission.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "main/sectionman.h"
 
 INCLUDE_ASM("path/pathsys", func_0026A9B0);
 
@@ -244,6 +250,30 @@ tPathStartpoint* cPathSys::getStartpointByIndex(int index)
 #endif
 
 INCLUDE_ASM("path/pathsys", getNearestSessionPoint__C8cPathSysR8t3Vector);
+#ifdef SKIP_ASM
+int cPathSys::getNearestSessionPoint(t3Vector& position) const
+{
+    float nearest = 10000000.0f;
+    int sessionPoint = -1;
+    for (int i = 0; i < NumStartpoints; i++) {
+        if (Startpoints[i].Type == kPATH_START_Session && Startpoints[i].Arg != 0) {
+            cBEMissionInterface* mission =
+                static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+            if (mission->isSessionPoint(Startpoints[i].Arg,
+                    SSXApp->getGame()->getSectionMan()->mBELocationID)) {
+                t3Vector difference = Startpoints[i].Pos - position;
+                float distance = EA::Math::fSqrt(difference.x * difference.x + difference.y * difference.y
+                    + difference.z * difference.z);
+                if (distance < nearest) {
+                    nearest = distance;
+                    sessionPoint = Startpoints[i].Arg;
+                }
+            }
+        }
+    }
+    return sessionPoint;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", loadCheckpoints__8cPathSysPc);
 #ifdef SKIP_ASM
