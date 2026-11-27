@@ -184,7 +184,7 @@ public:
     typedef bool (*tQueryCallback)();
 
     static cMCOverlayManager* getManager();
-    static void purge();
+    void purge(); // uses no members; retail calls it on the manager
     void cleanUp();
     bool isManagerDone();
     tMCOverlayManagerState GetState() { return mState; }

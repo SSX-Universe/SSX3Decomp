@@ -13,6 +13,8 @@ public:
     static cBESaveInterface* getThis();
     static void purgeInterface();
     char* generateSaveGame();
+    void releaseBuffer();
+    void releaseReplayBuffer();
     static int getSaveGameSize();
 
     static cBESaveInterface* instance;
