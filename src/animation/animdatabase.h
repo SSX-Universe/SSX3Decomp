@@ -62,11 +62,9 @@ struct tCmpChanCache {
     /* 0x20 */ tCmpChanCache* next;
 };
 
-const int kNumChanCaches = 48;
-const int kNumChanCacheSlots = 20;
 
-extern tCmpChanCache* gChanCache[kNumChanCaches];
-extern tCmpChanCache* gChanCacheLRU[kNumChanCaches];
+extern tCmpChanCache* gChanCache[48];
+extern tCmpChanCache* gChanCacheLRU[48];
 
 // A tagged frame of an animation (PSP layout). Size 0x4.
 struct tAdfTag {

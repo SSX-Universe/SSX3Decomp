@@ -466,6 +466,8 @@ struct tSSXFrameGameStateManager {
 struct tSSXHeaderActor;
 // The actor script header at the start of the entity's header data.
 const tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* pEntity);
+// The actor header of one variation (cScriptPlayerEntity::GetHeader(int)).
+tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* entity, int variation);
 
 void GetSSXGameStateManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameGameStateManager* frame);
 

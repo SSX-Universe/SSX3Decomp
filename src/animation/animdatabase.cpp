@@ -14,9 +14,9 @@ INCLUDE_ASM("animation/animdatabase", purgeChanCache__13cAnimDataBase);
 #ifdef SKIP_ASM
 void cAnimDataBase::purgeChanCache()
 {
-    for (int i = 0; i < kNumChanCaches; i++) {
+    for (int i = 0; i < 48; i++) {
         if (gChanCache[i]) {
-            for (int slot = 0; slot < kNumChanCacheSlots; slot++) {
+            for (int slot = 0; slot < 20; slot++) {
                 if (gChanCache[i][slot].animChunk) {
                     gChanCache[i][slot].animChunk->mCacheSlot = 0xFF;
                 }

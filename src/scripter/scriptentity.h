@@ -198,10 +198,6 @@ struct tSSXHeaderCameraManager {
 
 tSSXHeaderCameraManager* GetSSXCameraManagerHeader(cScriptPlayerEntity* entity);
 
-// The actor script header; its members aren't declared yet.
-struct tSSXHeaderActor;
-
-tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* entity, int variation);
 
 class cScriptObjCameraManager;
 
