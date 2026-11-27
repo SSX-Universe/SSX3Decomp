@@ -44,6 +44,7 @@ public:
 
     cDangerMan(cAI* ai);
     void Reset();
+    void AddDangerVolume(tResourceID& rID, int level);
     void RemoveAvalancheElem()
     {
         if (mNumActiveAvalanche) {
