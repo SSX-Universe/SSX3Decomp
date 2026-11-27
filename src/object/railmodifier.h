@@ -24,6 +24,8 @@ class cRailLink {
 public:
     cRailLink() {}
     virtual ~cRailLink();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void update();
     void add(cRailLink* link);
 
     /* 0x0 */ cRailLink* Next;
