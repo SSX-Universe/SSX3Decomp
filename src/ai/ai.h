@@ -78,6 +78,7 @@ public:
     bool isRaceFinished();
     unsigned int syncCheckSum();
     int getNumPlayers() { return NumberOfPlayersAllocated; }
+    cPlayer* getPlayer(int index) { return Players[index]; }
     int getAITick() { return AITick; }
     cDangerMan* getDangerMan() const { return DangerMan; }
     cRider* getRider(int index) { return Riders[index]; }

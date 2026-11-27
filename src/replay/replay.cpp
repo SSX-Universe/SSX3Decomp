@@ -8,6 +8,7 @@
 #include "ai/ai.h"
 #include "ai/rider.h"
 #include "ai/ridermetrix.h"
+#include "ai/player.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "camera/trigger/cameratriggerman.h"
@@ -467,6 +468,18 @@ void cReplay::stopAutoReplay()
 #endif
 
 INCLUDE_ASM("replay/replay", findPlayerId__Fi);
+#ifdef SKIP_ASM
+// The slot of the player whose rider has the AI index, or -1.
+int findPlayerId(int index)
+{
+    for (int i = 0; i < SSXApp->getGame()->getAI()->getNumPlayers(); i++) {
+        if (SSXApp->getGame()->getAI()->getPlayer(i)->getAIIndex() == index) {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", eventJump__7cReplayiRC11tRiderStats);
 #ifdef SKIP_ASM
