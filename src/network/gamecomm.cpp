@@ -72,7 +72,7 @@ INCLUDE_ASM("network/gamecomm", updateDisplayError__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", checkActive__9cGameComm);
 
-INCLUDE_ASM("network/gamecomm", readPacket__9cGameCommiiPvi);
+INCLUDE_ASM("network/gamecomm", readPacket__9cGameCommiPvi);
 
 INCLUDE_ASM("network/gamecomm", func_00257CD8);
 
@@ -98,21 +98,39 @@ INCLUDE_ASM("network/gamecomm", asyncReadComplete__C9cGameComm);
 #ifdef SKIP_ASM
 bool cGameComm::asyncReadComplete() const
 {
-    return Unknown124 == 0;
+    return mAsyncReadData == 0;
 }
 #endif
 
-INCLUDE_ASM("network/gamecomm", asyncRead__9cGameCommiPvi);
+INCLUDE_ASM("network/gamecomm", asyncRead__9cGameCommPvi);
 #ifdef SKIP_ASM
-// Starts an asynchronous read. The PS2 build ignores the size.
-void cGameComm::asyncRead(int playerID, void* pData, int size)
+// Starts an asynchronous read.
+void cGameComm::asyncRead(void* pData, int size)
 {
-    Unknown124 = playerID;
-    mAsyncReadData = pData;
+    mAsyncReadData = static_cast<char*>(pData);
+    mAsyncReadSize = size;
 }
 #endif
 
 INCLUDE_ASM("network/gamecomm", asyncReadUpdate__9cGameComm);
+#ifdef SKIP_ASM
+// Fills the asynchronous read from the packets of type 2, at most a packet's data at a time.
+void cGameComm::asyncReadUpdate()
+{
+    while (mAsyncReadData != 0) {
+        int size = mAsyncReadSize <? 236;
+        if (!readPacket(2, mAsyncReadData, size)) {
+            break;
+        }
+        mAsyncReadData += size;
+        mAsyncReadSize -= size;
+        if (mAsyncReadSize <= 0) {
+            mAsyncReadData = 0;
+            mAsyncReadSize = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", asyncWriteComplete__C9cGameComm);
 #ifdef SKIP_ASM

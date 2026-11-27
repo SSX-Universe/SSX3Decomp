@@ -41,7 +41,10 @@ public:
     void freePacket(tGameCommPacket* pPacket);
     bool asyncReadComplete() const;
     bool asyncWriteComplete() const;
-    void asyncRead(int playerID, void* pData, int size);
+    void asyncRead(void* pData, int size);
+    void asyncReadUpdate();
+    // Takes the next received packet of this type; false if there is none. (No player ID on the PS2.)
+    bool readPacket(int type, void* pData, int size);
     void asyncWrite(void* pData, int size);
     void calcLatency();
     void updateTimeout();
@@ -70,8 +73,8 @@ public:
     /* 0x114 */ float mNetLatency[2];
     /* 0x11C */ float mLatency;
     /* 0x120 */ int mNumSamples;
-    /* 0x124 */ int Unknown124; // 0 once the asynchronous read is done
-    /* 0x128 */ void* mAsyncReadData;
+    /* 0x124 */ char* mAsyncReadData; // 0 once the asynchronous read is done
+    /* 0x128 */ int mAsyncReadSize;
     /* 0x12C */ void* mAsyncWriteData; // 0 once the asynchronous write is done
     /* 0x130 */ int mAsyncWriteSize;
     /* 0x134 */ char Unknown134[0x4BC];
