@@ -2226,6 +2226,7 @@ DoUpdateFrame__17cScriptPlayerMain = 0x00274DE0; //type:func
 DoUpdate__17cScriptPlayerMainfff = 0x002751A0; //type:func
 __22cScriptAnimBankManageriii = 0x002753B8; //type:func
 LinkBank__22cScriptAnimBankManageriPc = 0x00275500; //type:func
+UnlinkBank__22cScriptAnimBankManageri = 0x00275650; //type:func
 UnlinkBanksAll__22cScriptAnimBankManager = 0x00275698; //type:func
 GetBankInfo__22cScriptAnimBankManageri = 0x00275718; //type:func
 GetEmptyBankInfo__22cScriptAnimBankManager = 0x002757F0; //type:func

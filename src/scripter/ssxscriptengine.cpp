@@ -937,6 +937,24 @@ void cSSXScriptEngine::OnScriptDataReleased(int dataIdentifier)
 INCLUDE_ASM("scripter/ssxscriptengine", OnAttachData__16cSSXScriptEnginePCcPviRPvT4);
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnDetachData__16cSSXScriptEnginePviT1T1);
+#ifdef SKIP_ASM
+// Releases attached data: a script (0), an animation bank (1) or a sound bank (2). The two user values OnAttachData
+// handed out carry the type and the bank ID.
+void cSSXScriptEngine::OnDetachData(void* pData, int size, void* dataType, void* dataID)
+{
+    switch (reinterpret_cast<int>(dataType)) {
+    case 0:
+        DetachScript(GetSSXScriptHeader(static_cast<char*>(pData))->scriptIndex);
+        break;
+    case 1:
+        mAnimationBankManager.UnlinkBank(reinterpret_cast<int>(dataID));
+        break;
+    case 2:
+        mSoundBankManager.UnlinkBank(reinterpret_cast<int>(dataID));
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnStartScript__16cSSXScriptEngineP17cScriptPlayerMainiPv);
 
