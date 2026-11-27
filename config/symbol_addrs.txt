@@ -4643,6 +4643,7 @@ _$_15cWorldMemoryMan = 0x003A7AA8; //type:func
 activateSectionMem__15cWorldMemoryManUi18eWorldBlockMemType = 0x003A7B18; //type:func
 deactivateSectionMem__15cWorldMemoryManUi = 0x003A7B98; //type:func
 __9cHullPagePC10tBxBSPHull = 0x003A7BD8; //type:func
+_$_9cHullPage = 0x003A7C30; //type:func
 __16cWorldCacheTablePs = 0x003A7C88; //type:func
 _$_16cWorldCacheTable = 0x003A7D80; //type:func
 __11cWorldCache = 0x003A7DD0; //type:func

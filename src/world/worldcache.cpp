@@ -120,7 +120,7 @@ cHullPage::cHullPage(const tBxBSPHull* bspHull)
 }
 #endif
 
-INCLUDE_ASM("world/worldcache", func_003A7C30);
+INCLUDE_ASM("world/worldcache", _$_9cHullPage);
 
 INCLUDE_ASM("world/worldcache", __16cWorldCacheTablePs);
 
@@ -328,6 +328,24 @@ void cWorldCache::setPageLock(unsigned int page, bool lock)
 INCLUDE_ASM("world/worldcache", func_003A8510);
 
 INCLUDE_ASM("world/worldcache", purgePage__11cWorldCacheUi);
+#ifdef SKIP_ASM
+// Removes a hull page's resources from the cache, last first, then frees the page.
+void cWorldCache::purgePage(unsigned int page)
+{
+    cHullPage* hullPage = m_HullPages[page].mp_Page;
+    tResourceID id;
+    unsigned int invalidID = 0xFFFFFFFF; // loaded unsigned, as retail does
+    id.m_ID = invalidID;
+    eBxStreamDataType type;
+    for (int i = hullPage->getNumEntry() - 1; i >= 0; i--) {
+        hullPage->getEntry(i, type, id);
+        removeBxStreamData(page, type, id);
+    }
+    delete m_HullPages[page].mp_Page;
+    m_HullPages[page].mp_Page = 0;
+    m_HullPages[page].m_State = kHullPage_Empty;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", isPageLoaded__11cWorldCacheUi);
 #ifdef SKIP_ASM
