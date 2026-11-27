@@ -12,6 +12,7 @@ class cOVState_BIGCHALLENGE_START : public cOVState {
 public:
     void onCreateScreen();
     void onWidgetCreate(cUIThing* thing);
+    void onWidgetEvent(cUIThing* thing, unsigned int event);
     int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
     virtual bool onGainTransition(bool bFirstTime);
 
