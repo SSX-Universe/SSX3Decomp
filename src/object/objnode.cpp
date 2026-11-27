@@ -47,7 +47,7 @@ cTypeObjNode::cTypeObjNode(const int id, cBxReplayFrame* data) : cObjNode(id, da
 }
 #endif
 
-INCLUDE_ASM("object/objnode", func_00354808);
+INCLUDE_ASM("object/objnode", _$_12cTypeObjNode);
 
 INCLUDE_ASM("object/objnode", __12cSortObjNodei12tObjNodeType);
 #ifdef SKIP_ASM
@@ -71,6 +71,11 @@ cSortObjNode::cSortObjNode(const int id, cBxReplayFrame* data) : cTypeObjNode(id
 #endif
 
 INCLUDE_ASM("object/objnode", _$_12cSortObjNode);
+#ifdef SKIP_ASM
+cSortObjNode::~cSortObjNode()
+{
+}
+#endif
 
 INCLUDE_ASM("object/objnode", writeToReplayFrame__12cTypeObjNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM

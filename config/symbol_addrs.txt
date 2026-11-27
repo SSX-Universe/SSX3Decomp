@@ -4145,6 +4145,7 @@ __8cObjNodeiP14cBxReplayFrame = 0x00354688; //type:func
 _$_8cObjNode = 0x003546C8; //type:func
 __12cTypeObjNodei12tObjNodeType = 0x00354720; //type:func
 __12cTypeObjNodeiP14cBxReplayFrame = 0x00354788; //type:func
+_$_12cTypeObjNode = 0x00354808; //type:func
 __12cSortObjNodei12tObjNodeType = 0x00354850; //type:func
 __12cSortObjNodeiP14cBxReplayFrame = 0x003548C0; //type:func
 _$_12cSortObjNode = 0x00354920; //type:func

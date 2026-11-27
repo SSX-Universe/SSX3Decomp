@@ -48,6 +48,7 @@ class cTypeObjNode : public cObjNode {
 public:
     cTypeObjNode(const int id, tObjNodeType type);
     cTypeObjNode(const int id, cBxReplayFrame* data);
+    virtual ~cTypeObjNode();
     virtual bool shouldRebound();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
