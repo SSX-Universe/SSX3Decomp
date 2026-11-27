@@ -38,10 +38,11 @@ public:
     virtual void PauseObjScript();
     virtual void ResumeObjScript();
     void Update(float dt);
-    void SetTransition(int playerID, eScriptTransition transition, float inTime, float holdTime, float outTime,
-                       float currTime);
-    void SetTransition(int playerID, eScriptTransition transition, int transitionColour, float inTime,
-                       float holdTime, float outTime, float currTime);
+    // The times are in 60ths of a second.
+    void SetTransition(int playerID, eScriptTransition transition, float currTime, float outTime, float inTime,
+                       float holdTime);
+    void SetTransition(int playerID, eScriptTransition transition, int transitionColour, float currTime,
+                       float outTime, float inTime, float holdTime);
     void SetCameraManager(cScriptObjCameraManager* pManager);
     bool IsInUseByPlayer(int playerID);
     tScriptObjTransitionInfo* GetTransitionInfo() { return &mInfo; }

@@ -41,16 +41,43 @@ void cScriptObjTransition::SetCameraManager(cScriptObjCameraManager* pManager)
 
 INCLUDE_ASM("scripter/scriptobjtransition", SetTransition__20cScriptObjTransitioni17eScriptTransitionffff);
 #ifdef SKIP_ASM
-void cScriptObjTransition::SetTransition(int playerID, eScriptTransition transition, float inTime, float holdTime,
-                                         float outTime, float currTime)
+void cScriptObjTransition::SetTransition(int playerID, eScriptTransition transition, float currTime, float outTime,
+                                         float inTime, float holdTime)
 {
-    SetTransition(playerID, transition, mInfo.transitionColour, inTime, holdTime, outTime, currTime);
+    SetTransition(playerID, transition, mInfo.transitionColour, currTime, outTime, inTime, holdTime);
 }
 #endif
 
 INCLUDE_RODATA("scripter/scriptobjtransition", D_00482060);
 
 INCLUDE_ASM("scripter/scriptobjtransition", SetTransition__20cScriptObjTransitioni17eScriptTransitioniffff);
+#ifdef SKIP_ASM
+// Ends the running transition, then starts the new one unless it has already played out.
+void cScriptObjTransition::SetTransition(int playerID, eScriptTransition transition, int transitionColour,
+                                         float currTime, float outTime, float inTime, float holdTime)
+{
+    if (mInfo.transition != keScriptTransition_Num) {
+        OnEndObjectUse(mPlayerID);
+    }
+    if (transition == keScriptTransition_Num || inTime + holdTime + outTime <= currTime) {
+        mInfo.currTime = 0.0f;
+        mInfo.inTime = 0.0f;
+        mInfo.holdTime = 0.0f;
+        mInfo.outTime = 0.0f;
+        mInfo.transition = keScriptTransition_Num;
+        mPlayerID = -1;
+    } else {
+        mInfo.currTime = 0.0f;
+        mInfo.inTime = inTime * (1.0f / 60.0f);
+        mInfo.holdTime = holdTime * (1.0f / 60.0f);
+        mInfo.outTime = outTime * (1.0f / 60.0f);
+        mInfo.transition = transition;
+        mInfo.transitionColour = transitionColour;
+        mPlayerID = playerID;
+        OnStartObjectUse(mPlayerID);
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjtransition", IsInUseByPlayer__20cScriptObjTransitioni);
 #ifdef SKIP_ASM
