@@ -32,6 +32,14 @@ enum ePopupType {
     ePopupType_5Option = 5,
 };
 
+// What a popup element's data holds (PSP values).
+enum ePopupStringType {
+    ePopupStringType_Invalid = 0,
+    ePopupStringType_Unicode = 1,
+    ePopupStringType_Ascii = 2,
+    ePopupStringType_ID = 3,
+};
+
 // One piece of popup text (ePopupStringType plus its data). Size 0x8.
 struct tPopupElement {
     /* 0x0 */ int eType;
@@ -125,6 +133,7 @@ public:
     float centerOffset();
     void getStringSize(cUIText* text, tRect* rect);
     void setPrivateDefaultOption(cUIMenu* menu, int option, ePopupType type);
+    void setTextString(cUIText* text, const tPopupElement* element);
 
     /* 0x048 */ char Unknown048[0x28];
     /* 0x070 */ cUIGroup* mpButtonGroup;
