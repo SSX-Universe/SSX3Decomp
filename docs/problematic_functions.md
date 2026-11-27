@@ -414,3 +414,10 @@ is one register shifted, `this` in a2 instead of a1), so retail's VU0 operators 
 memory (a memory clobber, or volatile asm with no outputs). Not changed in vector.h because every user of
 those operators would need re-checking. Also tried: a named half-vector temp, `Mesh.Nodes[i]` indexing, a
 reference to Verts[i], the state reached through a cFlexBridgeNodeState pointer, other declaration orders.
+
+## cWScriptMan::runScript (wscript/wscriptman, 0x00309C88) - 91.58%
+
+Same instructions as retail except the section byte lands in v1 (retail v0) and `sw zero, 0x10(sp)` (the
+result's Int) is scheduled after the `sll` (retail before it). Tried: table as pointer, const pointer or
+reference, a getGlobalTable inline, the section through a local/getter/cast, the cLunoVar ctor store order
+and initialiser list, an empty inline cLunoVM ctor, and declaring the table before the result.
