@@ -135,7 +135,7 @@ INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno8cLunoVarP14cBxReplayF
 
 INCLUDE_ASM("luno/lunotable", func_00225DE8);
 
-INCLUDE_ASM("luno/lunotable", func_00226600);
+INCLUDE_ASM("luno/lunotable", __Q24luno9cLunoFuncPCci);
 
 INCLUDE_ASM("luno/lunotable", func_00226610);
 

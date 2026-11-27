@@ -1,4 +1,6 @@
 #include "common.h"
+#include "luno/lunofunc.h"
+#include "luno/lunovm.h"
 #include "replay/frameptr.h"
 #include "bx/hashname.h"
 #include "wscript/wscriptman.h"
@@ -258,6 +260,18 @@ const char* cWScriptMan::getScriptCode(tResourceID scriptId) const
 INCLUDE_ASM("wscript/wscriptman", getHeightCurr__11cWScriptMan);
 
 INCLUDE_ASM("wscript/wscriptman", runScript__11cWScriptManRC11tResourceID);
+#ifdef SKIP_ASM
+// 91.58%: one register (v1 for v0) and one store order differ. See docs/problematic_functions.md.
+// Runs the script on its section's global table.
+void cWScriptMan::runScript(const tResourceID& scriptId)
+{
+    luno::cLunoFunc func(World->getWScriptScript(scriptId), 0);
+    luno::cLunoVar result;
+    const luno::cLunoTable* table = GlobalTables[scriptId.m_Section];
+    luno::cLunoVM vm;
+    vm.run(func, *table, result);
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", func_00309D20);
 

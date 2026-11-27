@@ -405,3 +405,10 @@ at -8 and -4 from `Str` in the test, keeps the header address for the copy branc
 it there. Ours does the reverse. Tried about 55 combinations of `getData()`, a header local, `length()`,
 `getAllocLength()` and `Str`-indexed header access in the test, the copy and the length update.
 
+
+## cWScriptMan::runScript (wscript/wscriptman, 0x00309C88) - 91.58%
+
+Same instructions as retail except the section byte lands in v1 (retail v0) and `sw zero, 0x10(sp)` (the
+result's Int) is scheduled after the `sll` (retail before it). Tried: table as pointer, const pointer or
+reference, a getGlobalTable inline, the section through a local/getter/cast, the cLunoVar ctor store order
+and initialiser list, an empty inline cLunoVM ctor, and declaring the table before the result.
