@@ -120,3 +120,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 
 - `D_004D5380` / `D_004D5390` (tARGB) and `D_004D53A0` / `D_004D53B0` (tRGB): the caption and value colours
   `cMenuItem::textRender` uses for a focused / unfocused item.
+- `func_00195BE0__9cFELocale`, `func_00195DE0__9cFELocale` (fe/felocale): called by cFELocale::setLanguage after the common table is reloaded, the first when the byte at 0x58 is 1.
