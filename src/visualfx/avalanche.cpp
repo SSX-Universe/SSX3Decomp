@@ -1,5 +1,6 @@
 #include "common.h"
 #include "visualfx/avalanche.h"
+#include "eamath.h"
 #include "bx/memman.h"
 
 INCLUDE_ASM("visualfx/avalanche", func_002D5598);
@@ -35,7 +36,34 @@ INCLUDE_ASM("visualfx/avalanche", fixVelocity__14tAvalancheNodeR8t4Vector);
 
 INCLUDE_ASM("visualfx/avalanche", calculate__14tAvalancheNodeP10tAvalanche);
 
-INCLUDE_ASM("visualfx/avalanche", tActiveAvalancheNode_calculateScale);
+INCLUDE_ASM("visualfx/avalanche", calculateScale__20tActiveAvalancheNodef);
+#ifdef SKIP_ASM
+// Fades the node in and out over its life (30 frames a second). While fading out, the object shrinks with
+// the square root of the fade; base type 2 nodes keep their scales.
+void tActiveAvalancheNode::calculateScale(float currTime)
+{
+    tAvalancheNode* node = m_node;
+    float frame = currTime * 30.0f;
+    if (frame < node->m_fadein) {
+        m_objectScale = 1.0f;
+        m_emitterAlphaScale = frame / node->m_fadein;
+        return;
+    }
+    if (frame < node->m_life - node->m_fadeout) {
+        m_emitterAlphaScale = 1.0f;
+        m_objectScale = 1.0f;
+        return;
+    }
+    if (node->m_baseType != 2) {
+        float fade = (node->m_life - frame) / node->m_fadeout;
+        m_emitterAlphaScale = fade;
+        m_objectScale = fade;
+        if (fade > 0.0f) {
+            m_objectScale = EA::Math::fSqrt(fade);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", update__20tActiveAvalancheNodef);
 
