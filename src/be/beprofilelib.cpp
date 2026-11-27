@@ -1,4 +1,27 @@
 #include "common.h"
+#include "be/belibrary.h"
+#include "realmem.h"
 
 INCLUDE_ASM("be/beprofilelib", copy__13cBEProfileLibPC13cBEProfileLib);
+#ifdef SKIP_ASM
+void cBEProfileLib::copy(const cBEProfileLib* source)
+{
+    for (int i = 0; i < 10; i++) {
+        cBEProfileLib* record = &this[i];
+        short* map = record->Unknown288;
+        MEM_copy(record, &source[i], sizeof(cBEProfileLib));
+        record->Unknown288 = map;
+        for (int j = 0; j < D_004A11E8; j++) {
+            map[j] = -1;
+        }
+        const tBEProfileSlot* slots = this[i].Unknown290;
+        for (int slot = 0; slot < 525; slot++) {
+            short id = slots[slot].Unknown0;
+            if (id >= 0) {
+                map[id] = slot;
+            }
+        }
+    }
+}
+#endif
 
