@@ -71,6 +71,17 @@ void cBE::writeToReplayFrame(cReplayFramePtr* frame)
 #endif
 
 INCLUDE_ASM("be/be", readFromReplayFrame__3cBEP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cBE::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(&currentState), sizeof(currentState));
+    for (int i = 0; i < kNum_Interfaces; i++) {
+        if (getInterface(static_cast<eBE_Interface>(i))) {
+            getInterface(static_cast<eBE_Interface>(i))->readFromReplayFrame(frame);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("be/be", getDataSize__3cBE);
 #ifdef SKIP_ASM
