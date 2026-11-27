@@ -19,7 +19,17 @@ public:
     /* 0x008 */ float mRiderDifficulty;
     /* 0x00C */ float mTrickDifficulty;
     /* 0x010 */ short mPathDifficulty;
-    /* 0x012 */ char Unknown012[0x7A];
+    /* 0x012 */ char Unknown012[0xA];
+    /* 0x01C */ int mGrabID;         // PSP 0x14 (PS2 bools are 4 bytes)
+    /* 0x020 */ bool mIsSpinTrick;
+    /* 0x024 */ bool mIsGonnaMessUp;
+    /* 0x028 */ bool mIsNaturalAir;
+    /* 0x02C */ bool mToPipe;
+    /* 0x030 */ bool mToRail;
+    /* 0x034 */ char Unknown034[0x14];
+    /* 0x048 */ float mSpinAxis;
+    /* 0x04C */ float mFlipAxis;
+    /* 0x050 */ char Unknown050[0x3C];
     /* 0x08C */ int GrabHistoryCounter[15];
     /* 0x0C8 */ int UberHistoryCounter[15];
     /* 0x104 */ int TweakHistoryCounter[15];
@@ -61,6 +71,7 @@ public:
     bool shouldRiderTweak();
     bool shouldRiderGrab();
     bool shouldRiderWipeout();
+    void setupPrewindState(bool spin, bool flip, bool toRail, bool toPipe);
     void getWipeoutCmd(tWipeoutCmd& cmd);
     bool checkForAttack(int aiIndex);
     int myOpponentIndex();

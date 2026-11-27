@@ -116,6 +116,31 @@ INCLUDE_ASM("ai/computer", func_0010BC98);
 INCLUDE_ASM("ai/computer", checkForTargets__9cComputerRb);
 
 INCLUDE_ASM("ai/computer", setupPrewindState__9cComputerbN31);
+#ifdef SKIP_ASM
+// Sets up the trick the computer winds up for before a jump.
+void cComputer::setupPrewindState(bool spin, bool flip, bool toRail, bool toPipe)
+{
+    mGrabID = -1;
+    bool& isSpinTrick = mIsSpinTrick; // retail takes the address first
+    isSpinTrick = spin || flip;
+    mIsGonnaMessUp = shouldRiderWipeout();
+    mIsNaturalAir = false;
+    mToRail = toRail;
+    mToPipe = toPipe;
+
+    if (mIsSpinTrick) {
+        mSpinAxis = spin ? 1.0f : 0.0f;
+        mFlipAxis = flip ? 1.0f : 0.0f;
+        // Either direction, at random.
+        if (AIrand() & 1) {
+            mSpinAxis = -mSpinAxis;
+        }
+        if (AIrand() & 1) {
+            mFlipAxis = -mFlipAxis;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", setupCrouch__9cComputerR10tCruiseCmd);
 #ifdef SKIP_ASM
