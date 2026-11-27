@@ -55,6 +55,14 @@ cWorldPainterSection::cWorldPainterSection()
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterman", _$_20cWorldPainterSection);
+#ifdef SKIP_ASM
+cWorldPainterSection::~cWorldPainterSection()
+{
+    if (m_pWPHeader != 0 && m_iStreamed == 0) {
+        delete[] m_pWPHeader;
+    }
+}
+#endif
 
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BB3F0);
 
