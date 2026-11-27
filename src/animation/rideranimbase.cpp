@@ -163,6 +163,24 @@ INCLUDE_ASM("animation/rideranimbase", func_00312AB0);
 INCLUDE_ASM("animation/rideranimbase", func_00312AE8);
 
 INCLUDE_ASM("animation/rideranimbase", playInto__14cRiderAnimBaseP14cAnimSequencerP13cAnimSequence9tAIAnimID);
+#ifdef SKIP_ASM
+// Replaces the sequence with anim, which takes over its weight and any fade still running.
+tAIAnimID cRiderAnimBase::playInto(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim)
+{
+    float currentWeight = sequence->CurrentWeight;
+    float targetWeight = sequence->TargetWeight;
+    float weightTimer = sequence->WeightTimer;
+    sequencer->expire(sequence);
+    play(anim, false, -1.0f);
+    cAnimSequence* next = sequencer->getSequence(0);
+    next->TargetWeight = currentWeight;
+    next->CurrentWeight = currentWeight;
+    if (weightTimer != 0.0f) {
+        next->fadeWeight(targetWeight, weightTimer);
+    }
+    return anim;
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", playBlendIn__14cRiderAnimBaseP14cAnimSequencerP13cAnimSequence9tAIAnimID);
 #ifdef SKIP_ASM
