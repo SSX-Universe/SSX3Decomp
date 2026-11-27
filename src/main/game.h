@@ -94,6 +94,7 @@ class cMenuSys;
 
 class cGame : public cAppModule {
 public:
+    void gainFocus();
     cGame();
     virtual ~cGame();
     cCamera* getCurrentRenderView();

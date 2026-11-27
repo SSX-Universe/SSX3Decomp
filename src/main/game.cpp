@@ -19,6 +19,15 @@
 #include "replay/replay.h"
 #include "replay/playbackman.h"
 #include "visualfx/avalanche.h"
+#include "fe/felocale.h"
+#include "fe/ovstates.h"
+#include "main/bxloadindicator.h"
+#include "render/bezierman.h"
+#include "render/graphicsman.h"
+#include "sound/icepick/worldtriggermanager.h"
+#include "visualfx/depthfog.h"
+#include "render/screentint.h"
+#include "visualfx/lightglow.h"
 
 INCLUDE_ASM("main/game", __12cGameViewManUi);
 
@@ -89,6 +98,25 @@ INCLUDE_ASM("main/game", loadTrack__5cGame);
 INCLUDE_ASM("main/game", purge__5cGame);
 
 INCLUDE_ASM("main/game", gainFocus__5cGame);
+#ifdef SKIP_ASM
+// Brings the game back to the front: drops the front end's strings, then restarts the in-game systems.
+void cGame::gainFocus()
+{
+    SSXApp->getFELocale()->unloadFE();
+    cOVStateManager::mpPDATemplate = 0;
+    LoadIndicator->Init();
+    ScriptEngine->Init();
+    cBezierMan::getBezierMan()->unknownSlot17();
+    cBezierMan::getBezierMan()->unknownSlot4();
+    cGraphicsMan::TheGraphicsMan->UploadTextures();
+    World->init();
+    gWorldTriggerManager->Reset();
+    gSSXAudio->InGameInit();
+    cDepthFog::Enable() = true;
+    cScreenTint::Enable() = true;
+    cLightGlow::Enable() = true;
+}
+#endif
 
 INCLUDE_ASM("main/game", resetWorld__5cGame);
 #ifdef SKIP_ASM
