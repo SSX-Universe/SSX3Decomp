@@ -118,6 +118,10 @@ public:
 class cUIScrollBar : public cUIThing {
 public:
     virtual void setUIData(tUIBaseObject* data);
+    virtual void render2D(float x, float y);
+
+    /* 0x74 */ cUIThing* mpObjBackground;
+    /* 0x78 */ cUIThing* mpObjKnob;
 };
 
 #endif /* UI_UISCREEN_H */
