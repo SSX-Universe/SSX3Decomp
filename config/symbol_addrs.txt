@@ -552,6 +552,7 @@ func_0014FC40__Fi = 0x0014FC40; //type:func
 getGrabPoints__C16cBEBAGTInterface14eTrickNameGrab = 0x00150528; //type:func
 getGrabPointsPerSec__C16cBEBAGTInterface14eTrickNameGrab = 0x00150540; //type:func
 getThis__16cBEEconInterface = 0x001508D8; //type:func
+getMoney__C16cBEEconInterfacei13eBECharacters = 0x00150928; //type:func
 func_00150960__16cBEEconInterfacei = 0x00150960; //type:func
 getTotalMoneyEarned__C16cBEEconInterfacei13eBECharacters = 0x001509C0; //type:func
 getTotalMoneyEarned__C16cBEEconInterfacei = 0x001509F8; //type:func
