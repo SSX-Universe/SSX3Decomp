@@ -4,6 +4,11 @@
 #include "camera/trigger/cameratriggerlist.h"
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", _$_18cCameraTriggerList);
+#ifdef SKIP_ASM
+cCameraTriggerList::~cCameraTriggerList()
+{
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", init__18cCameraTriggerList);
 #ifdef SKIP_ASM
