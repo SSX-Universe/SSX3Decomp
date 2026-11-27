@@ -20,9 +20,12 @@ Inline on the PS2 (in `eamath.h`): `fAbs`, `fSqrt`, `fTrunc`, `fFloor`, `fCeil`,
 `fPow`, `fATan2`, plus the global helpers `minradian`, `deg2rad`, `rateslide` and `bracket`. The PSP has
 `fACos`, but no PS2 copy has been found.
 
-**Open item:** these five functions sit in the unit called `scripter/nismenu`, which holds nothing else. The name
-is almost certainly wrong; the unit is EA's math file. DevvyDont's decomp puts them at the end of `bx/ps2main`.
-Neither placement is proven.
+**File (settled 2026-11-28):** they are part of `bx/math3d.cpp`, 0x31B088-0x31C350. The July 17 prototype's
+assert strings for `math3d.cpp` and its `math3d.h` sit in the copies of 0x31B9B0, 0x31BB30 and 0x31BCB0, directly
+before the same five math functions in the same order. The PSP map has the same run in its bx object: `det2x2`,
+`det3x3`, `det4x4`, `adjoint`, then EA::Math. The unit was split as `scripter/nismenu` before (wrong) and starts
+after `bx/ps2main`'s last function (0x31B008, which calls LoadExecPS2). DevvyDont's decomp keeps these functions at
+the end of `bx/ps2main`.
 
 ## 2. Our inline asm
 
@@ -33,7 +36,7 @@ All of it is in the two shared math headers, as the 2026-11-27 ruling allows. It
 |---|---|---|
 | `include/eamath.h` | 5 | `fAbs` (abs.s), `fSqrt` (sqrt.s), `fTrunc` (cvt.w.s + cvt.s.w), `fMin` (min.s), `fMax` (max.s) |
 | `include/vector.h` | 13 | VU0 vector operators: `-`, `+`, `*` (scale), `/`, `+=`, `-=`, `*=`, length (`~`), dot (`*`), matrix copy and scale, and more |
-| `src/scripter/nismenu.cpp` | 2 | the truncation inside fSin/fCos (`cvt.w.s`, `mfc1`, `cvt.s.w` on one register) |
+| `src/bx/math3d.cpp` | 2 | the truncation inside fSin/fCos (`cvt.w.s`, `mfc1`, `cvt.s.w` on one register) |
 
 ### Evidence each one is real
 
@@ -97,5 +100,6 @@ DevvyDont's decomp (`~/devvy-ssx3`, reference only) does the same thing in subst
 - fATan at 96.84%: scheduling in the `x < -1` branch.
 - initSpringNodes at 83.17%: one register still shifted.
 - getInvertScale (93.92%) and getOffAxisScale (98.08%): float register allocation.
-- The real name of the `scripter/nismenu` unit.
+- The rest of math3d: the matrix inverse (0x31B6C8), 0x31B748/0x31B7A8, the two slerps (0x31B9B0, 0x31BB30) and
+  0x31BCB0 are unnamed; the PSP keeps them inline.
 - fSinCos and fASin are named but not decompiled yet.

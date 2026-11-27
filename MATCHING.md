@@ -16,7 +16,7 @@ Snapshot as of 2026-11-28.
 | Not started | 12,012 | 79.51% |
 | **Total** | **15,107** | |
 
-Code matched: 281,832 of 3,322,436 bytes (8.48%).
+Code matched: 281,832 of 3,322,456 bytes (8.48%).
 
 ## Per-file summary
 
@@ -187,6 +187,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/handplantmotion` | 2 | 1 | 3 | 6 |
 | `animation/animdatabase` | 3 | 0 | 7 | 10 |
 | `be/beintbagt` | 3 | 0 | 19 | 22 |
+| `bx/math3d` | 2 | 1 | 12 | 15 |
 | `bx/memblockman` | 3 | 0 | 3 | 6 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `intersect/worldsphtree` | 3 | 0 | 2 | 5 |
@@ -197,7 +198,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/spline3d` | 3 | 0 | 0 | 3 |
 | `render/irradiance` | 3 | 0 | 1 | 4 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
-| `scripter/nismenu` | 2 | 1 | 1 | 4 |
 | `scripter/scriptentitycam` | 3 | 0 | 0 | 3 |
 | `sound/asyncsys` | 3 | 0 | 5 | 8 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
@@ -1328,7 +1328,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `21BC60`
 
-0 matching, 0 partial, 19 not started (19 total)
+0 matching, 0 partial, 8 not started (8 total)
 
 ### `21E5A8`
 
@@ -6177,6 +6177,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tHashName64::getHashValue(char const *)` | Matching | 100.00% | 96 |
 | `GetHashValue64(const char*)` | Matching | 100.00% | 32 |
 
+### `bx/math3d`
+
+2 matching, 1 partial, 12 not started (15 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `EA::Math::fSin(float)` | Matching | 99.84% | 224 |
+| `EA::Math::fCos(float)` | Matching | 98.12% | 232 |
+| `EA::Math::fATan(float)` | Partial | 96.84% | 296 |
+
 ### `bx/md5`
 
 4 matching, 0 partial, 0 not started (4 total)
@@ -8625,16 +8635,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cDataManager::cDataManager(int, int)` | Matching | 99.74% | 152 |
 | `cDataManager::AttachData(char const *, void *, int)` | Matching | 98.44% | 256 |
-
-### `scripter/nismenu`
-
-2 matching, 1 partial, 1 not started (4 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `EA::Math::fSin(float)` | Matching | 99.84% | 224 |
-| `EA::Math::fCos(float)` | Matching | 98.12% | 232 |
-| `EA::Math::fATan(float)` | Partial | 96.84% | 296 |
 
 ### `scripter/scanimmgr`
 

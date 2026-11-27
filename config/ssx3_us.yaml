@@ -764,7 +764,7 @@ segments:
       - [0x21b268, asm]
       - [0x21bac8, cpp, bx/ps2main]
       - [0x21bc60, asm]
-      - [0x21cf60, cpp, scripter/nismenu]
+      - [0x21c088, cpp, bx/math3d]
       - [0x21d350, cpp, bx/md5]
       - [0x21e5a8, asm]
       - [0x21e660, cpp, bx/cubicspline]

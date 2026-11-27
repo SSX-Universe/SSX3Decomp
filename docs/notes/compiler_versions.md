@@ -111,7 +111,7 @@ that is understood, leave such functions as documented partials rather than work
 
 ## EA::Math across compilers (2026-11-28)
 
-Question: were EA's math functions (`fSin`, `fCos`, `fATan`, scripter/nismenu) built separately with another
+Question: were EA's math functions (`fSin`, `fCos`, `fATan`, bx/math3d) built separately with another
 compiler? Every decomp.me EE GCC (2.9-990721 through 3.2-040921, 15 builds) plus ours was run on them with -O1,
 -O2, -O3, -Os, -O2 -ffast-math, -O2 -fno-schedule-insns2 and -O2 -fschedule-insns, each assembled with SN's own
 `as -O2 -mabi=eabi` (what the driver runs) and compared word by word with retail.
