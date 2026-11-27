@@ -12,18 +12,16 @@ void fSinCos(float angle, float& sine, float& cosine);
 } // namespace EA
 
 // A quaternion (PSP name). Only what decompiled code uses is declared.
-struct tquat : public t4Vector {
-    void setAxisAngle(const t4Vector& axis, float angle)
-    {
-        float s;
-        float c;
-        EA::Math::fSinCos(angle * 0.5f, s, c);
-        x = s * axis.x;
-        y = s * axis.y;
-        z = s * axis.z;
-        w = c;
-    }
-};
+inline void tquat::setAxisAngle(const t4Vector& axis, float angle)
+{
+    float s;
+    float c;
+    EA::Math::fSinCos(angle * 0.5f, s, c);
+    x = s * axis.x;
+    y = s * axis.y;
+    z = s * axis.z;
+    w = c;
+}
 
 // A bone's pose: position, then rotation (a quaternion, not declared yet). Size 0x20.
 struct tPose {

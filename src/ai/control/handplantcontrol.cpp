@@ -2,6 +2,7 @@
 #include "ai/control/handplantcontrol.h"
 #include "intersect/intersectinfo.h"
 #include "object/spline3d.h"
+#include "eamath.h"
 #include "ai/rideranim.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
@@ -12,7 +13,7 @@ INCLUDE_ASM("ai/control/handplantcontrol", gainFocus__17cHandplantControl13eCont
 // struct for this table).
 struct tUnknownHandplantAnim {
     /* 0x0 */ tAIAnimID Anim;
-    /* 0x4 */ int Unknown4;
+    /* 0x4 */ bool TurnRound; // playHandplantAnim turns the rider round first
 };
 extern const tUnknownHandplantAnim D_00459FC8[][2];
 
@@ -66,4 +67,18 @@ void cHandplantControl::loseFocus(eControlState next)
 #endif
 
 INCLUDE_ASM("ai/control/handplantcontrol", playHandplantAnim__17cHandplantControl14eHandplantModeQ222cHandplantControlState14eHandplantType);
+#ifdef SKIP_ASM
+// 96.56% (same behaviour): see docs/problematic_functions.md.
+void cHandplantControl::playHandplantAnim(eHandplantMode mode, cHandplantControlState::eHandplantType type)
+{
+    if (D_00459FC8[mode][type].TurnRound) {
+        // Half a turn about the up axis.
+        tquat orientation = tquat(0.0f, getUp()) * Orientation.Q;
+        Orientation.Q = orientation;
+        updateOrientationImplicit();
+        RiderAnim->changeHeadingOffset(EA::Math::kPi);
+    }
+    RiderAnim->play(D_00459FC8[mode][type].Anim, false, -1.0f);
+}
+#endif
 
