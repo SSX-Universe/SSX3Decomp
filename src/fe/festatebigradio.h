@@ -15,9 +15,16 @@ class cFEStateAudioOptions : public cFEState {
 public:
     virtual void onDestroyScreen();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
+    bool onGainTransition(bool bFirstTime);
     bool isInStore() const { return mInStore; }
 
-    /* 0x48 */ char Unknown48[0x2C];
+    /* 0x48 */ cUIText* mpHelpText;
+    /* 0x4C */ cUIThing* mpChecks[4]; // cUIIcon in the PSP build
+    /* 0x5C */ char Unknown5C[0x8]; // mpCheckBox and mpEmptyBox
+    /* 0x64 */ cUIThing* mpEditRequestOption; // a cUIText in the PSP build
+    /* 0x68 */ cUIThing* mpRequestLineOption;
+    /* 0x6C */ cUIThing* mpPlaylistOption;
+    /* 0x70 */ int mCharID;
     /* 0x74 */ bool mInStore;
     /* 0x78 */ int mRadioMode; // eRadioModeID in the PSP build
     /* 0x7C */ bool mCreatedRequestList;
