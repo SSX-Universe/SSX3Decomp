@@ -163,6 +163,21 @@ INCLUDE_ASM("bx/bxstring", func_003185C8);
 INCLUDE_ASM("bx/bxstring", __pl__FRC9cBXStringPCc);
 
 INCLUDE_ASM("bx/bxstring", __pl__FPCcRC9cBXString);
+#ifdef SKIP_ASM
+// A null C string counts as empty.
+cBXString operator+(const char* str, const cBXString& string)
+{
+    cBXString result;
+    int length;
+    if (str != 0) {
+        length = strlen(str);
+    } else {
+        length = 0;
+    }
+    result.concatCopy(length, str, string.length(), string);
+    return result;
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", func_00318760);
 
