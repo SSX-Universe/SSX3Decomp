@@ -11,6 +11,7 @@ class cReplayFramePtr;
 
 // One node of an avalanche. Size 0x120; only what decompiled code uses is declared.
 struct tActiveAvalancheNode;
+struct tAvalanchePackedFrameData;
 
 struct tAvalancheNode {
     void calculate(tAvalanche* avalanche);
@@ -18,10 +19,11 @@ struct tAvalancheNode {
 
     /* 0x000 */ char Unknown000[0xF0]; // m_data, m_start
     /* 0x0F0 */ unsigned short m_baseType;
-    /* 0x0F2 */ char Unknown0F2[0x2];
+    /* 0x0F2 */ unsigned char m_hasEmitter;
+    /* 0x0F3 */ unsigned char m_historyDeleteable;
     /* 0x0F4 */ tAvalancheNode* m_next;
     /* 0x0F8 */ tInstanceRecord* m_instance;
-    /* 0x0FC */ char Unknown0FC[0x4]; // m_history
+    /* 0x0FC */ tAvalanchePackedFrameData* m_history;
     /* 0x100 */ float m_life; // in frames, like the fade times
     /* 0x104 */ float m_fadein;
     /* 0x108 */ float m_fadeout;

@@ -235,6 +235,28 @@ void tAvalanche::addGroundCollision(int time, tAvalancheNode* node)
 INCLUDE_ASM("visualfx/avalanche", triggerAvalanche__10cAvalanchei);
 
 INCLUDE_ASM("visualfx/avalanche", end__10cAvalanche);
+#ifdef SKIP_ASM
+// Ends every playing avalanche and frees the node histories that came with a deleteable data file.
+void cAvalanche::end()
+{
+    for (int i = 0; i < 16; i++) {
+        if (m_activeAvalanches[i].isActive()) {
+            m_activeAvalanches[i].end();
+        }
+    }
+    if (m_fileDataDeleteable) {
+        for (tAvalanche* avalanche = m_avalancheList; avalanche; avalanche = avalanche->m_next) {
+            for (tAvalancheNode* node = avalanche->m_nodeList; node; node = node->m_next) {
+                if (node->m_historyDeleteable && node->m_history) {
+                    operator delete[](node->m_history);
+                }
+                node->m_historyDeleteable = 0;
+                node->m_history = 0;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", reset__10cAvalanche);
 
