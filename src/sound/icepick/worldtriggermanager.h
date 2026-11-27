@@ -2,6 +2,7 @@
 #define SOUND_ICEPICK_WORLDTRIGGERMANAGER_H
 
 #include "common.h"
+#include "vector.h"
 
 // The settings of one trigger type (names from the PSP build). Size 0x10.
 struct tTriggerType {
@@ -26,6 +27,7 @@ enum eTriggerToPatchCheck {
 
 class cWorldTriggerInstance {
 public:
+    cWorldTriggerInstance();
     bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
     bool InUse() const { return m_bInUse; }
     int GetObjectRef() const { return m_iObjectRef; }
@@ -41,10 +43,13 @@ public:
     /* 0x00 */ bool m_bInUse;
     /* 0x04 */ int m_iObjectRef;
     /* 0x08 */ int m_iVolNum;
-    /* 0x0C */ char Unknown0C[0x24];
+    /* 0x0C */ int m_eAudioTrigger;
+    /* 0x10 */ float m_fVolume;
+    /* 0x14 */ bool m_bPositional;
+    /* 0x20 */ t4Vector m_vPosition;
     /* 0x30 */ int m_iAudioHandle;
     /* 0x34 */ bool m_bTouch;
-    /* 0x38 */ char Unknown38[0x4];
+    /* 0x38 */ bool m_bCrowdTrigger;
     /* 0x3C */ int m_iViewPort; // PSP 0x38
     /* 0x40 */ char m_iSwapString[31]; // PSP 0x3C
     /* 0x60 */ int m_iBankReference;

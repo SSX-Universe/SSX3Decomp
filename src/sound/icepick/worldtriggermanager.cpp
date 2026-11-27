@@ -16,6 +16,29 @@ void WORLDTRIGGERMANAGER_Init()
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B4B48);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", __21cWorldTriggerInstance);
+#ifdef SKIP_ASM
+cWorldTriggerInstance::cWorldTriggerInstance()
+{
+    m_bInUse = false;
+    m_iObjectRef = 0;
+    m_iVolNum = 0;
+    m_eAudioTrigger = 0;
+    m_fVolume = 0.0f;
+    m_bPositional = false;
+    m_vPosition.x = 0.0f;
+    m_vPosition.y = 0.0f;
+    m_vPosition.z = 0.0f;
+    m_vPosition.w = 1.0f;
+    m_iAudioHandle = -1;
+    m_bTouch = false;
+    m_bCrowdTrigger = false;
+    strcpy(m_iSwapString, "");
+    m_iBankReference = 0;
+    m_iPatchReference = 0;
+    m_iLastAnimFrame = -1.0f;
+    m_bLastAnimFrameDecrease = false;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B4BE0);
 
