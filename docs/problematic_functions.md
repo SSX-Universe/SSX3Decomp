@@ -339,3 +339,11 @@ Tried on purgeComputerRiders: `delete p` (87.74%), through a pointer local (87.7
 (92% on current main, longer; through a local 83%). An explicit destructor call through a reference
 (`cRider& r = *p; r.~cRider();`) reaches 99.97% but passes flags 2, so it would not free the rider. The PSP
 build deletes the array entry itself (cComputer has a vtable there), so the PS2 class relationship may differ.
+
+## fe/ovstatemap: getMedalStr__15cUITemplate_MAPi (93.21%)
+
+Same behaviour and size. Only the shared tail differs: retail keeps the locale in s0 and its vtable pointer in
+s1 across GetHashValue32 and loads the slot afterwards (`lw v1, 0x24(s1)`); this build keeps &vtable[4] in a
+register. Tried: the call inline in each case, through getFELocale(), a dereferenced pointer, a base-class cast,
+cFELocale::getString as an inline (PSP name; const, local result, qualified, virtual), and a switch that only
+picks the string or hash (worse). The switch needs `case 0: default:` first to get retail's branch tree.

@@ -3,6 +3,7 @@
 #include "fe/ovstatemap.h"
 #include "fe/feasyncfile.h"
 #include "main/ssxapp.h"
+#include "fe/felocale.h"
 #include "ui/uitext.h"
 #include "ui/uiinput.h"
 #include "ui/uiicon.h"
@@ -114,6 +115,23 @@ void cUITemplate_MAP::setShowInfo(bool show)
 INCLUDE_ASM("fe/ovstatemap", setupPeakInfo__15cUITemplate_MAP);
 
 INCLUDE_ASM("fe/ovstatemap", getMedalStr__15cUITemplate_MAPi);
+#ifdef SKIP_ASM
+// 93.21%: registers of the virtual call differ. See docs/problematic_functions.md.
+unsigned short* cUITemplate_MAP::getMedalStr(int medal)
+{
+    switch (medal) {
+    case 0:
+    default:
+        return SSXApp->FELocale->getString("kT_CMNPlatinum");
+    case 1:
+        return SSXApp->FELocale->getString("kT_CMNGold");
+    case 2:
+        return SSXApp->FELocale->getString("kT_CMNSilver");
+    case 3:
+        return SSXApp->FELocale->getString("kT_CMNBronze");
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setupPeakGoals__15cUITemplate_MAP);
 

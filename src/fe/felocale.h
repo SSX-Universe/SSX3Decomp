@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ui/uiengine.h"
+#include "bx/hashname.h"
 
 // The front end's string tables. Only the members used by decompiled code are declared.
 class cLocaleFile;
@@ -15,6 +16,8 @@ public:
     void addFile(char file);
     // Loads the common string file of the current language.
     void loadCommon();
+    // Inline on the PS2 (the PSP build has it out of line).
+    unsigned short* getString(const char* name) { return getStringByHash(GetHashValue32(name)); }
 
     /* 0x08 */ cLocaleFile* mpLocaleFile[20]; // 6 in the PSP build
     /* 0x58 */ char Unknown58; // cleared by the constructor
