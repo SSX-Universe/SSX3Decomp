@@ -147,6 +147,20 @@ INCLUDE_ASM("dirtysock/tags", TagFieldSetDate);
 INCLUDE_ASM("dirtysock/tags", TagFieldSetPackedDate);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetCopy);
+#ifdef SKIP_ASM
+extern "C" int TagFieldSetCopy(char* record, int reclen, const char* name, const char* source)
+{
+    const char* field = TagFieldFind(source, name);
+    if (field == 0) {
+        return 0;
+    }
+    // Back up to the start of the line, where the name begins.
+    while (field != source && static_cast<unsigned char>(field[-1]) >= 0x20) {
+        field--;
+    }
+    return _TagFieldInsert(record, reclen, field);
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetMerge);
 
