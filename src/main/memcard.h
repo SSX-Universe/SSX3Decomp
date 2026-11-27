@@ -63,6 +63,9 @@ enum tMCOverlayManagerState {
     kMCOverlay_CardChanged = 56,
 };
 
+// Copies a fixed string into the buffer (see docs/unnamed_symbols.md).
+void func_00241AA0(unsigned short* dest, int size);
+
 // A memory card device's status. Size 0xE0 (bool is 4 bytes on PS2; 0xD4 in the PSP build).
 struct sdevice {
     /* 0x00 */ bool bValid;
@@ -222,6 +225,8 @@ public:
     void UpdateSaveFailed();
     void UpdateLoadCorrupt();
     void writeClose();
+    void SettingsWriteStart();
+    void WriteFile(const unsigned short* name, char* data, int size);
     void readFile(int slot, char* data, int size);
     void readClose();
     void ReadData(char* data, int size);

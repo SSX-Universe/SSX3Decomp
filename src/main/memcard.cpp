@@ -6,6 +6,8 @@
 #include "bx/memman.h"
 #include "realmem.h"
 #include "util/bxustr.h"
+#include "be/be.h"
+#include "be/beintsavefile.h"
 
 INCLUDE_ASM("main/memcard", getManager__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -1551,7 +1553,7 @@ void cMCOverlayManager::UpdateCardDamaged()
 
 INCLUDE_ASM("main/memcard", func_00240FB0);
 
-INCLUDE_ASM("main/memcard", func_00241000);
+INCLUDE_ASM("main/memcard", WriteFile__17cMCOverlayManagerPCUsPci);
 
 INCLUDE_ASM("main/memcard", func_00241050);
 
@@ -1612,6 +1614,25 @@ void cMCOverlayManager::ReadFailed()
 #endif
 
 INCLUDE_ASM("main/memcard", SettingsWriteStart__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// Builds the save data and the settings file's name, then starts writing it.
+void cMCOverlayManager::SettingsWriteStart()
+{
+    unsigned short name[65];
+    unsigned short fileName[65];
+    unsigned short prefix[256];
+    unsigned short format[256];
+    mSaveInProgress = true;
+    cBESaveInterface* save = static_cast<cBESaveInterface*>(cBE::getBE()->getInterface(kInt_Save));
+    char* data = save->generateSaveGame();
+    int size = cBESaveInterface::getSaveGameSize();
+    strcpy(format, "%s-%s%04d");
+    getFileName(kMCFileType_Settings, fileName, sizeof(fileName));
+    func_00241AA0(prefix, sizeof(prefix));
+    sprintf(name, format, prefix, fileName, mFileCursor + 1);
+    WriteFile(name, data, size);
+}
+#endif
 
 INCLUDE_ASM("main/memcard", ManagerStart__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -1776,7 +1797,7 @@ void cMCOverlayManager::GetDeviceTotalString(int device, unsigned short* string)
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_00241AA0);
+INCLUDE_ASM("main/memcard", func_00241AA0__FPUsi);
 
 INCLUDE_ASM("main/memcard", getMaxDevicesSupported__17cMCOverlayManager);
 #ifdef SKIP_ASM
