@@ -75,6 +75,28 @@ void cUIAnimationChannel::setAnimChanData(tUIAnimChannel* pAnimChan)
 #endif
 
 INCLUDE_ASM("ui/uianimation", __12cUIAnimationP12tUIAnimation);
+#ifdef SKIP_ASM
+// Makes one channel object for each channel record that follows the header.
+cUIAnimation::cUIAnimation(tUIAnimation* header)
+{
+    mpAnimHeader = header;
+    mpAnimChannels = 0;
+    mLastFrameEval = -1;
+    mFrameNum = 0;
+    mScreenStartFrame = 0xFFFF;
+    unsigned int numChannels = header->mNumChannels;
+    cUIAnimationChannel*& channels = mpAnimChannels;
+    if (numChannels != 0) {
+        channels = new ("UIAnimChan", 0x100, 0) cUIAnimationChannel[numChannels];
+        char* data = reinterpret_cast<char*>(mpAnimHeader + 1);
+        for (unsigned int i = 0; i < mpAnimHeader->mNumChannels; i++) {
+            tUIAnimChannel* channel = reinterpret_cast<tUIAnimChannel*>(data);
+            mpAnimChannels[i].setAnimChanData(channel);
+            data += channel->mByteSize;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uianimation", func_003973A8);
 

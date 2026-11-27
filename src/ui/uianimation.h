@@ -51,7 +51,7 @@ class tUIAnimChannel {
 public:
     /* 0x0 */ char Unknown0[0x2];
     /* 0x2 */ unsigned short mType;
-    /* 0x4 */ char Unknown4[0x2];
+    /* 0x4 */ unsigned short mByteSize; // the next channel starts this far on
     /* 0x6 */ unsigned short mNumKeys;
     /* 0x8 */ tUIAnimKey mKeys[1]; // mNumKeys of them
 };
@@ -70,6 +70,8 @@ public:
 
 class cUIAnimationChannel {
 public:
+    cUIAnimationChannel() : mpAnimChan(0) {}
+    ~cUIAnimationChannel() {}
     unsigned short getAnimChanType() const;
     float evalAtFrameFloat(int frame) const;
 
