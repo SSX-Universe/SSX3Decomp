@@ -254,6 +254,20 @@ bool cWorldTriggerManager::AdvancedTriggerToString(int type, char* text)
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTriggerPlaying__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+int cWorldTriggerManager::SwapTriggerPlaying(int trigger)
+{
+    int count = 0;
+    for (int i = 0; i < 40; i++) {
+        if (m_aWorldTriggerInstances[i].InUse() == true
+            && strcmp(m_aWorldTriggerInstances[i].GetSwapString(), "") != 0
+            && m_aWorldTriggerInstances[i].GetAudioTrigger() != trigger) {
+            count++;
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", PlayingTriggerInstance__20cWorldTriggerManageriiP21cWorldTriggerInstance);
 #ifdef SKIP_ASM

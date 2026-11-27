@@ -43,6 +43,8 @@ public:
     ~cWorldTriggerInstance();
     bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
     bool InUse() const { return m_bInUse; }
+    const char* GetSwapString() const { return m_iSwapString; }
+    int GetAudioTrigger() const { return m_eAudioTrigger; }
     int GetObjectRef() const { return m_iObjectRef; }
     int GetVolNum() const { return m_iVolNum; }
     bool CrowdTrigger(int trigger);
@@ -93,6 +95,8 @@ public:
     bool AdvancedTriggerToString(int type, char* text);
     bool SyncToAnimationTrigger(int type);
     bool SwapTriggerToString(int type, char* text);
+    // How many playing swap sounds belong to another audio trigger.
+    int SwapTriggerPlaying(int trigger);
     // objectRef is the instance record's address. True when its animation stops running backwards.
     bool ObjectRefFirstFrame(int objectRef, cWorldTriggerInstance* instance);
 
