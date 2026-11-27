@@ -59,6 +59,7 @@ enum tAIAnimCategoryID {
     kANCAT_Grab = 0x12,
     kANCAT_Tweak = 0x13,
     kANCAT_Uber = 0x14,
+    kANCAT_WHitNoBoard = 0x16,
     kANCAT_WSlideNoBoard = 0x19,
     kANCAT_WSlide = 0x1D,
 };

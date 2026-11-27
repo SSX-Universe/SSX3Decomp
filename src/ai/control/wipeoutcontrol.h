@@ -4,6 +4,7 @@
 #include "common.h"
 #include "ai/riderstates.h"
 #include "ai/rider.h"
+#include "animation/animmodel.h"
 
 struct tWipeoutCmd;
 
@@ -20,7 +21,11 @@ public:
     };
 
     /* 0x00 */ eWRiderState RiderState;
-    /* 0x04 */ char Unknown04[0x6C];
+    /* 0x10 */ tPose RiderPrevPose;
+    /* 0x30 */ tPose BoardPrevPose; // the PSP build has two
+    /* 0x50 */ float PrevFramePercent;
+    /* 0x54 */ bool IsNewImpact;
+    /* 0x60 */ t4Vector LatestImpact;
     /* 0x70 */ float RecoverPercent;
     /* 0x74 */ char Unknown74[0xC];
 };

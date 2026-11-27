@@ -156,7 +156,8 @@ public:
     /* 0x2D4 */ short SurfaceFlags;
     /* 0x2D8 */ bool mWasFlipped; // PSP 0xEFA
     /* 0x2DC */ float SpinAngVel; // PSP 0xEFC
-    /* 0x2E0 */ char Unknown2E0[0xC];
+    /* 0x2E0 */ char Unknown2E0[0x8];
+    /* 0x2E8 */ float SpeedBoostSec; // PSP 0xF08
     /* 0x2EC */ float TrickBoostSec; // PSP 0xF0C
     /* 0x2F0 */ float UberStateSec;
     /* 0x2F4 */ eUberState UberState;
@@ -164,7 +165,9 @@ public:
     /* 0x2FC */ float BoostWarp;
     /* 0x300 */ float TimeWarp; // PSP 0xF20
     /* 0x304 */ int mBoostMode; // eBoostMode
-    /* 0x308 */ char Unknown308[0x18];
+    /* 0x308 */ char Unknown308[0x10];
+    /* 0x318 */ float LegIK; // PSP 0xF38
+    /* 0x31C */ char Unknown31C[0x4];
     /* 0x320 */ bool IsRidingFakie; // PSP 0xF40
     /* 0x324 */ bool IsGoofyStance; // PSP 0xF41
     /* 0x328 */ int RailslideMode; // eRailslideMode; PSP 0xF44
@@ -309,7 +312,11 @@ public:
     /* 0x890 */ void* Unknown890; // passed to func_002ECF78 in updateSplitMiscFX
     /* 0x894 */ char Unknown894[0x8];
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
-    /* 0x8A0 */ char Unknown8A0[0x218];
+    /* 0x8A0 */ char Unknown8A0[0x4];
+    /* 0x8A4 */ int BoardChildSkelIndex; // PSP 0x1440
+    /* 0x8A8 */ char Unknown8A8[0x128];
+    /* 0x9D0 */ t4Vector ResolveOffset; // PSP 0x14F0
+    /* 0x9E0 */ char Unknown9E0[0xD8];
     /* 0xAB8 */ cAIPath* AIPath; // PSP name from getAIPath
     /* 0xABC */ char UnknownABC[0x8];
     /* 0xAC4 */ bool mPlayingNIS; // PSP 0x15F0
