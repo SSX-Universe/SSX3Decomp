@@ -99,3 +99,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `D_004C66C8` (ui/uitext): a `tARGB`, the static and disabled colour a new `cUIText` starts with. No name known.
 - `D_004A17C0` (fe/festatetitle, small data int at 0x4A17C0): frames `cFEStateTitle::onGainTransition` counts down before it focuses "Menu0000" and shows "tReal". Real name unknown.
 - `D_004A5598` (gp+0x24A8): the tWorldPainterRegionType cWorldLightMan asks cWorldPainterMan::getQuery about.
+
+- `func_002C25B8(unsigned short* dest, const unsigned short* src, int size)` (0x002C25B8, used by cConsoleConfig::setTimeString): copies a 16-bit string with a size limit.
