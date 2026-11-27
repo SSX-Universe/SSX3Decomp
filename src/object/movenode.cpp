@@ -465,6 +465,19 @@ int cMoveNode::incFocusCount(tInstanceRecord* instance)
 #endif
 
 INCLUDE_ASM("object/movenode", decFocusCount__9cMoveNodeP15tInstanceRecord);
+#ifdef SKIP_ASM
+// The new count of a multi-spline modifier, or 0 for any other node.
+int cMoveNode::decFocusCount(tInstanceRecord* instance)
+{
+    if (ModifierBlock) {
+        cTransformModifier* transform = ModifierBlock->getTransformModifier();
+        if (transform && transform->getTransformType() == 2) { // a multi-spline modifier
+            return static_cast<cMultiSplineModifier*>(ModifierBlock->getTransformModifier())->decFocusCount(instance);
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", getFocusCount__C9cMoveNode);
 #ifdef SKIP_ASM

@@ -36,7 +36,7 @@ public:
     const t4Matrix* getRootTransform(tInstanceRecord* instance);
     const t4Matrix* getAnimMats(tInstanceRecord* instance);
     int incFocusCount(tInstanceRecord* instance); // the new count
-    void decFocusCount(tInstanceRecord* instance);
+    int decFocusCount(tInstanceRecord* instance); // the new count
     int getFocusCount() const { return FocusCount; }
     virtual void updateRootTransform();
     void update();
