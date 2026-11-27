@@ -45,6 +45,7 @@ struct tPlaybackFile {
 
 class cPlaybackMan {
 public:
+    cPlaybackMan(int maxPlaybackFiles);
     ~cPlaybackMan();
     void purgeLocation();
     void reset();
@@ -68,7 +69,7 @@ public:
     /* 0x58 */ tPlaybackFile* PlaybackFiles; // PSP 0x80
     /* 0x5C */ cGame* Game;
     /* 0x60 */ cAI* AI; // PSP 0x88
-    /* 0x64 */ char Unknown64[0x4];
+    /* 0x64 */ cInputPad* RealInputPad; // the first player's pad
     /* 0x68 */ cInputPad* InputPad; // PSP 0x90
     /* 0x6C */ cInput* Input; // PSP 0x94
     /* 0x70 */ int State;

@@ -198,3 +198,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_0028F2C0` (cSSXAudio member, sound/ssxmusic): cReplay::stopReplay calls it when leaving a normal (not auto or instant) replay.
 - ai/control/handplantcontrol: `D_00459FC8` is [eHandplantMode][eHandplantType] pairs of (tAIAnimID, int unknown); gainFocus reads
   the animation id.
+- replay/playbackman: `D_004A3410` (directory string pointer) and `D_004A3418` (path format pointer), used by the cPlaybackMan constructor to open playback.big.
