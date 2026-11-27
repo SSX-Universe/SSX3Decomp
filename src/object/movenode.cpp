@@ -11,6 +11,7 @@
 #include "object/rollermodifier.h"
 #include "bx/memman.h"
 #include "bx/appman.h"
+#include "replay/frameptr.h"
 
 #ifdef SKIP_ASM
 // Inline in the PSP build (defined here because movenode.h only forward-declares tModifierBlock).
@@ -435,6 +436,20 @@ void cMoveNode::signal(int signal, float value)
 #endif
 
 INCLUDE_ASM("object/movenode", writeToReplayFrame__9cMoveNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cMoveNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cInstanceNode::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(&Debounce), sizeof(Debounce));
+    data->write(reinterpret_cast<const char*>(&Fade), sizeof(Fade));
+    data->write(reinterpret_cast<const char*>(&TransferHack), sizeof(TransferHack));
+    bool hasModifierBlock = ModifierBlock != 0;
+    data->write(reinterpret_cast<const char*>(&hasModifierBlock), sizeof(hasModifierBlock));
+    if (ModifierBlock) {
+        ModifierBlock->writeToReplayFrame(data);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/movenode", hasFocusCount__C9cMoveNode);
 #ifdef SKIP_ASM
