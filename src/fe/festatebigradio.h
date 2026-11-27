@@ -42,6 +42,7 @@ public:
     int getSongCost(int songIndex);
     bool onGainTransition(bool bFirstTime);
     void updatePlayListSongTitles();
+    const char* getSongTitle(int song);
     void updatePlayListCheckMarks();
     void updatePlayListArrows();
     void updatePlayListCounter();
@@ -72,7 +73,8 @@ public:
     /* 0x168 */ int mMoney;
     /* 0x16C */ char Unknown16C[0x4]; // mInStore
     /* 0x170 */ cUIMenu* mpRadioMenu;
-    /* 0x174 */ char Unknown174[0x6C];
+    /* 0x174 */ cUIText* mpSongTitles[8];
+    /* 0x194 */ char Unknown194[0x4C];
     /* 0x1E0 */ cUIText* mpCash;
     /* 0x1E4 */ cUIText* mpNumSongs;
     /* 0x1E8 */ cUIText* mpHelpText;
