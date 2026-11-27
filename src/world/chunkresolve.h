@@ -102,7 +102,19 @@ struct tMeshRecord {
     };
 };
 
-struct tMaterialBlockRecord;
+struct tMaterialRecord;
+// A material reference: a resource ID until it's resolved into a pointer.
+union tMaterialID {
+    unsigned int m_uiID; // a tResourceID
+    tMaterialRecord* m_pMaterial;
+};
+
+// A block of material references; the next block follows the last one. The member names are descriptive.
+struct tMaterialBlockRecord {
+    /* 0x0 */ int m_iNumMaterials;
+    /* 0x4 */ tMaterialID m_Materials[1]; // m_iNumMaterials of them
+};
+
 // A channel reference in a loaded chunk: a file offset until it's resolved into a pointer.
 union tChannelID {
     int m_iChannel;

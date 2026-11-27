@@ -77,6 +77,21 @@ bool cChunkResolve::resolveMaterial(tMaterialRecord* material)
 #endif
 
 INCLUDE_ASM("world/chunkresolve", resolveMaterialBlocks__13cChunkResolveiP20tMaterialBlockRecord);
+#ifdef SKIP_ASM
+bool cChunkResolve::resolveMaterialBlocks(int count, tMaterialBlockRecord* blocks)
+{
+    for (int i = 0; i < count; i++) {
+        tMaterialID* material = blocks->m_Materials;
+        for (int j = 0; j < blocks->m_iNumMaterials; j++, material++) {
+            tResourceID id;
+            id.m_ID = material->m_uiID;
+            material->m_pMaterial = mp_World->getMaterialResource(id);
+        }
+        blocks = reinterpret_cast<tMaterialBlockRecord*>(&blocks->m_Materials[blocks->m_iNumMaterials]);
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", resolveAnimation__13cChunkResolveP11tAnimRecordPv);
 #ifdef SKIP_ASM
