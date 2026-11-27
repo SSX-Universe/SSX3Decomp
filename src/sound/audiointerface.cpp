@@ -14,6 +14,12 @@ cSSXAudio* cAudioInterface::bxAudio()
 INCLUDE_ASM("sound/audiointerface", func_0028B188);
 
 INCLUDE_ASM("sound/audiointerface", isInGame__15cAudioInterface);
+#ifdef SKIP_ASM
+bool cAudioInterface::isInGame()
+{
+    return SSXApp->InGame();
+}
+#endif
 
 INCLUDE_ASM("sound/audiointerface", getApp__15cAudioInterface);
 #ifdef SKIP_ASM

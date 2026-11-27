@@ -32,6 +32,7 @@ public:
     void startFELoad();
     cBE* getBE() { return BE; }
     cGame* getGame() { return Game; }
+    bool InGame() { return Game != 0; }
     cLoadIndicator* getLoadIndicator() { return LoadIndicator; }
     cGameModeMan* getGameManager() { return GameModeMan; }
     cMCOverlayManager* getMCManager();
