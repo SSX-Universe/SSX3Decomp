@@ -2,6 +2,7 @@
 #define RENDER_GRAPHICSMAN_H
 
 #include "common.h"
+#include <string.h>
 #include "vector.h"
 #include "argb.h"
 
@@ -18,9 +19,24 @@ enum eRenderStateQueryId {
     kNumRenderStateQueryIds = 8,
 };
 
+// The textures of a draw state (PSP name; the PS2 has two ids). Size 0x4.
+struct sTextureState {
+    sTextureState()
+    {
+        for (unsigned int i = 0; i < 2; i++) {
+            m_texid[i] = -1;
+        }
+    }
+
+    /* 0x0 */ short m_texid[2];
+};
+
 // One entry of the graphics manager's draw state stack. Size 0x14; the packed GS settings aren't decoded yet.
 struct sDrawState {
-    unsigned int Words[5];
+    sDrawState() { memset(this, 0, sizeof(Words)); }
+
+    unsigned int Words[4];
+    /* 0x10 */ sTextureState m_textureState;
 };
 
 class cGridMesh;
