@@ -26,7 +26,7 @@ public:
     void onWidgetCreate(cUIThing *);
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
 
-    /* 0x58 */ char Unknown58[0x6C];
+    /* 0x9C */ char Unknown9C[0x28];
     /* 0xC4 */ int mFEAsyncMapFileIndex; // PSP 0xA0
     /* 0xC8 */ bool mMapTextureSet;
     /* 0xCC */ float mMapPicAlpha;

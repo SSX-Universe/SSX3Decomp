@@ -18,7 +18,6 @@ public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
     void updateMenu(int selection);
 
-    /* 0x58 */ char Unknown58[0x44];
     /* 0x9C */ int mItemSize; // PSP 0x90
 };
 

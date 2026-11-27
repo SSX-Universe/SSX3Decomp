@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ui/uistate.h"
+#include <string.h>
 
 class cUIThing;
 
@@ -33,10 +34,24 @@ public:
     static tOVManagerStatus mStatus; // gp-0x9F4
 };
 
+// Which overlay state to show. Only the PSP's null value is declared (the PS2 values aren't confirmed).
+enum tOVStateEnum {
+    kOVSTATE_NULL = 0,
+};
+
 // An overlay (in-game menu) state. Members from the PSP build (bools are 4 bytes on the PS2). Only what
 // decompiled code uses is declared.
 class cOVState : public cUIState {
 public:
+    cOVState() {} // for the derived classes whose constructors aren't declared yet
+    cOVState(cUIEngine* engine, tOVStateEnum id) : cUIState(engine)
+    {
+        mOVID = id;
+        mDoneTransition = false;
+        mAllowPauseMenu = false;
+        mRemovePDA = false;
+        strcpy(mszChatBuff, " ");
+    }
     void onWidgetEvent(cUIThing* widget, unsigned int event);
     void onCreateScreen();
     void onDestroyScreen();
@@ -48,6 +63,8 @@ public:
     /* 0x4C */ bool mAllowPauseMenu;
     /* 0x50 */ bool mRestoreCutSceneMode;
     /* 0x54 */ bool mRemovePDA;
+    /* 0x58 */ char mszChatBuff[64]; // PSP 0x4C, 63 chars
+    /* 0x98 */ tOVStateEnum mOVID;   // PSP 0x8C
 };
 
 // The replay overlay. Only what decompiled code uses is declared.
@@ -55,7 +72,6 @@ class cOVState_REPLAY : public cOVState {
 public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
 
-    /* 0x58 */ char Unknown58[0x44];
     /* 0x9C */ bool mShowPopupMenu; // PSP 0x90
 };
 
