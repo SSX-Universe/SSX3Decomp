@@ -11,6 +11,7 @@ class cUIThing;
 class cFEStateTitle : public cUIState {
 public:
     virtual void onCreateScreen();
+    virtual bool onGainTransition(bool gained);
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
     void onWidgetCreate(cUIThing* thing);
     void onPopupEvent(cUIState *, unsigned int);

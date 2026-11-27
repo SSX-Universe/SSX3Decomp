@@ -21,6 +21,29 @@ void cFEStateTitle::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/festatetitle", onGainTransition__13cFEStateTitleb);
+#ifdef SKIP_ASM
+// The frames left before the title menu takes focus (small data; real name unknown).
+extern int D_004A17C0;
+
+bool cFEStateTitle::onGainTransition(bool gained)
+{
+    if (D_004A17C0 != 0) {
+        D_004A17C0--;
+    }
+    if (D_004A17C0 == 0) {
+        cUIThing* menu = mpScreen->getObjectByHashName(GetHashValue32("Menu0000"));
+        if (menu) {
+            menu->setFocus(true);
+        }
+        cUIThing* text = mpScreen->getObjectByHashName(GetHashValue32("tReal"));
+        if (text) {
+            text->setVisible(true);
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/festatetitle", onUpdate__13cFEStateTitle);
 
