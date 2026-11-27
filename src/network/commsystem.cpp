@@ -1,6 +1,7 @@
 #include "common.h"
 #include "network/commchannel.h"
 #include "network/commsystem.h"
+#include "network/dsockchannel.h"
 #include "bx/memman.h"
 #include "netconn.h"
 
@@ -41,6 +42,24 @@ INCLUDE_ASM("network/commsystem", cCommSystem_getSignature);
 INCLUDE_ASM("network/commsystem", update__11cCommSystem);
 
 INCLUDE_ASM("network/commsystem", openDSockChannel__11cCommSystemPCcUsbi);
+#ifdef SKIP_ASM
+int cCommSystem::openDSockChannel(const char* host, unsigned short port, bool isClient, int unused)
+{
+    for (int i = 0; i < 1; i++) {
+        if (mChannels[i] == 0) {
+            cDSockChannel* channel = new ("cDSockChannel", 0x20000000, 0) cDSockChannel;
+            if (isClient) {
+                channel->connect(const_cast<char*>(host), port);
+            } else {
+                channel->listen(const_cast<char*>(host), port);
+            }
+            mChannels[i] = channel;
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", closeChannel__11cCommSystemi);
 #ifdef SKIP_ASM
