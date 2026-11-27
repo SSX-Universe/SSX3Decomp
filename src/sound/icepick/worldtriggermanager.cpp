@@ -168,6 +168,21 @@ bool cWorldTriggerManager::AdvancedTriggerToPatch(int trigger, int& patch, int& 
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTriggerToString__20cWorldTriggerManageriPc);
+#ifdef SKIP_ASM
+// Writes the string a swap or advanced trigger stands for; false for other triggers.
+bool cWorldTriggerManager::SwapTriggerToString(int type, char* text)
+{
+    if (type < m_iNumTriggers) {
+        if (m_aTriggerInfo[type].m_TriggerType == eTRIGGERTYPE_Swap) {
+            strcpy(text, m_aTriggerInfo[type].m_pTriggerTypeStruct->getSwapString());
+            return true;
+        } else if (m_aTriggerInfo[type].m_TriggerType == eTRIGGERTYPE_Advanced) {
+            return AdvancedTriggerToString(type, text);
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", AdvancedTriggerToString__20cWorldTriggerManageriPc);
 #ifdef SKIP_ASM
