@@ -56,6 +56,10 @@ public:
 class cDebugMenuScreen : public cDebugScreen {
 public:
     int getMaxAIRiders(eBEGamePath path, eBEGameMode mode, eBEGameEvent event);
+    void setGamePath(int path);
+
+    /* 0x0004 */ char Unknown0004[0x8C34];
+    /* 0x8C38 */ int LastGamePathGameMode[3]; // PSP 0x8844
 };
 
 // The debug front end. Only the members used by decompiled code are declared.

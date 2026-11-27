@@ -84,6 +84,17 @@ INCLUDE_ASM("fe/debugfe", update__16cDebugMenuScreen);
 INCLUDE_ASM("fe/debugfe", draw__16cDebugMenuScreen);
 
 INCLUDE_ASM("fe/debugfe", setGamePath__16cDebugMenuScreeni);
+#ifdef SKIP_ASM
+// Switches the new race to a game path, remembering the game mode last used on each path.
+void cDebugMenuScreen::setGamePath(int path)
+{
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
+    LastGamePathGameMode[newRace->getGamePath()] = newRace->getGameMode();
+    newRace->setGamePath(static_cast<eBEGamePath>(path));
+    newRace->setGameMode(static_cast<eBEGameMode>(LastGamePathGameMode[path]));
+    newRace->submit();
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017D0A8);
 
