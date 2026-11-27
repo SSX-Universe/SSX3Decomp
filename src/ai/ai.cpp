@@ -337,6 +337,26 @@ void cAI::cleanupAfterRace()
 INCLUDE_ASM("ai/ai", func_0012B060);
 
 INCLUDE_ASM("ai/ai", shutdown__3cAI);
+#ifdef SKIP_ASM
+// Records the riders' stats, then frees every rider and the animations.
+void cAI::shutdown()
+{
+    for (int i = 0; i < NumberOfRidersAllocated; i++) {
+        cBEScoreInterface::processRiderStats(i, &Riders[i]->RiderMetrix->Totals);
+    }
+    for (int j = 0; j < NumberOfPlayersAllocated; j++) {
+        delete Players[j];
+        Players[j] = 0;
+    }
+    purgeMissionRiders();
+    purgeComputerRiders();
+    purgeComputerActors();
+    NumberOfPlayersAllocated = 0;
+    NumberOfRidersAllocated = 0;
+    purgeAnims();
+    RaceRankType = 0;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", resetRidersStatTotals__3cAI);
 #ifdef SKIP_ASM

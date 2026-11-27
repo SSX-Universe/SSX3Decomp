@@ -104,6 +104,7 @@ public:
     void purgeMissionRiders();
     void loadRiders();
     void loadAnims();
+    void purgeAnims();
     void updateOverlapList();
     void resetRidersStatTotals();
     void setPodiumActorList(eBECharacters* list);
