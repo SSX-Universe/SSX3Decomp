@@ -8,6 +8,8 @@
 extern "C" {
 #endif
 
+// The unpacked size of packed data, or 0 if it is not packed.
+int unpacksizez(const void* src);
 int unpack(const void* src, void* dst);
 
 #ifdef __cplusplus
