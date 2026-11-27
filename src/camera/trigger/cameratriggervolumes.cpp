@@ -128,6 +128,12 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", __9cCTVolume);
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", __16cCTVolumeEllipse);
+#ifdef SKIP_ASM
+cCTVolumeEllipse::cCTVolumeEllipse()
+{
+    Type = eCTVolumeEllipse;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", __12cCTVolumeBox);
 #ifdef SKIP_ASM

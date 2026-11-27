@@ -56,6 +56,14 @@ public:
     /* 0x28 */ eCTVolumeType Type;
 };
 
+// An ellipse-shaped trigger volume. Size 0x2C.
+class cCTVolumeEllipse : public cCTVolume {
+public:
+    cCTVolumeEllipse();
+    virtual void boundBox(tBoundBox& box);
+    virtual bool containsPoint(const t4Vector& point);
+};
+
 // A box-shaped trigger volume. Size 0x2C.
 class cCTVolumeBox : public cCTVolume {
 public:
