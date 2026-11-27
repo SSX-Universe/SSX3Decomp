@@ -69,6 +69,7 @@ public:
     bool PlayingTriggerInstance(int objectRef, int volNum, cWorldTriggerInstance* skip);
     bool AfterCollisionTrigger(int trigger);
     bool ObjectHit(int objectRef);
+    void AddHitObject(int objectRef);
     void Reset();
     void StopAllTriggers();
     void ResetStates();

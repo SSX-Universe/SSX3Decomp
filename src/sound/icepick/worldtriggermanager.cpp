@@ -231,6 +231,19 @@ bool cWorldTriggerManager::ObjectHit(int objectRef)
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", AddHitObject__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+// Remembers an object that has been hit (once; the list holds 200).
+void cWorldTriggerManager::AddHitObject(int objectRef)
+{
+    if (!ObjectHit(objectRef)) {
+        if (mNumHitObjects < 200) {
+            mHitObjects[mNumHitObjects] = objectRef;
+            mNumHitObjects++;
+        }
+        mLastHitObjectChecked = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Reset__20cWorldTriggerManager);
 #ifdef SKIP_ASM
