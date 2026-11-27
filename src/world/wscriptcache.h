@@ -43,6 +43,7 @@ public:
     void unload(unsigned int section) { mpCache[section].unload(); }
     bool hasScriptData(unsigned int section) const { return mpCache[section].hasScriptData(); }
     const tWScriptHeader* getScriptBase(unsigned int section) const;
+    bool isResolved(unsigned int section) const { return mpCache[section].mState == 3; }
     tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const
     {
         return mpCache[instance->m_RID.m_Section].getWScriptHeaderId(instance, index);

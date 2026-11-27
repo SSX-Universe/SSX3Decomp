@@ -130,6 +130,7 @@ public:
     static cWScriptMan* TheWScriptMan;
 
     bool hasOnFocusScript(tInstanceRecord* instance) const;
+    bool isFocusInstance(tInstanceRecord* instance) const;
     void initMissions();
     void runGlobalScripts();
     void setupMissions();
