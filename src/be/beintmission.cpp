@@ -55,6 +55,19 @@ int cBEMissionInterface::getTotalCollectForPeak(eBEPeakID peak) const
 #endif
 
 INCLUDE_ASM("be/beintmission", getCurrentCollectForMnt__C19cBEMissionInterfaceiUi);
+#ifdef SKIP_ASM
+// What the rider's career has collected in the first 17 locations.
+int cBEMissionInterface::getCurrentCollectForMnt(int rider, unsigned int kind) const
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    int total = 0;
+    for (int i = 0; i < 17; i++) {
+        total += cBELibrary::profileLib[profile][character].mCollectibles[i][kind].cTotalCollected;
+    }
+    return total;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getCurrentCollectByType__C19cBEMissionInterfaceiUi);
 #ifdef SKIP_ASM
