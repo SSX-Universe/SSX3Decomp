@@ -85,6 +85,24 @@ void cFEAsyncManager::LoadLocationPic(eBELocationID location, int fileNum, bool 
 #endif
 
 INCLUDE_ASM("fe/feasyncfile", UnloadFEAsyncFile__15cFEAsyncManageri);
+#ifdef SKIP_ASM
+// Drops a picture that is wanted, loading (releasing the read and its buffer) or loaded. A loaded one gets
+// the tick 14 frames from now in safeToDeleteTick.
+void cFEAsyncManager::UnloadFEAsyncFile(int fileNum)
+{
+    if (GetFileStatus(fileNum) == 1) {
+        SetFileStatus(fileNum, 0);
+    } else if (GetFileStatus(fileNum) == 2) {
+        ASYNCFILE_release(fileList[fileNum].asyncFileHandle, 0, 0);
+        delete[] static_cast<char*>(fileList[fileNum].dataPtr);
+        fileList[fileNum].dataPtr = 0;
+        SetFileStatus(fileNum, 0);
+    } else if (GetFileStatus(fileNum) == 3) {
+        fileList[fileNum].safeToDeleteTick = cGraphicsMan::TheGraphicsMan->getCurrentFrameCount() + 14;
+        SetFileStatus(fileNum, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/feasyncfile", GetFileStatus__15cFEAsyncManageri);
 
