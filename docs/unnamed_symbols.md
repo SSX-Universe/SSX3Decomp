@@ -189,3 +189,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   the PS2; update and gainFocus pass it.
 - visualfx/transitionman: `D_004A3B1C` is the small-data word cTransitionObj::operator new returns when all four buffers
   are in use (zero in the data; the PSP asserts there, then loads a global too).
+- `func_001D2150` (cFEStatePreviewReward member, fe/festaterewards): takes a reward picture's texture file name and stores
+  func_0019DA10's result in mTextureFileIndex (0x6C).
