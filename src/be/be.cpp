@@ -15,6 +15,18 @@ cBEInterface* cBE::getInterface(eBE_Interface kind)
 #endif
 
 INCLUDE_ASM("be/be", purgeBE__3cBE);
+#ifdef SKIP_ASM
+void cBE::purgeBE()
+{
+    delete library;
+    aBEState[0]->func_0015C8B0();
+    aBEState[1]->func_0015C8B0();
+    aBEState[2]->func_0015C8B0();
+    delete instance;
+    instance = 0;
+    BEInitialized = false;
+}
+#endif
 
 INCLUDE_ASM("be/be", newProfile__3cBEc);
 #ifdef SKIP_ASM
