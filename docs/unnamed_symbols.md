@@ -144,3 +144,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x0014EEC8` `cBECharacterInterface::func_0014EEC8(int character, int field)` (be/beintcharacter): returns a name string: for fields 10-29 an entry of `_10cBELibrary$missionInfo`+0xC28 (8 bytes each), otherwise `D_00530990` + 0x88 * character. The field's meaning beyond that is unknown (declared `const char*`).
 - `func_001CAB10__13cBuyPopupInfoPCcii` (fe/fepopup): cBuyPopupInfo initialiser for buying an equipment item (item name, cost, cash; no credits; strings kT_CMNItemColon / kT_OVRCMNBuyItem). Not in the PSP build.
 - `func_00241AA0__FPUsi` (main/memcard): copies a fixed string (D_0047C3A8) into a wide buffer, ignoring the size; the save file name's prefix.
+- `D_004A11E8` (be/beprofilelib): the entry count of each cBEProfileLib record's ID-to-slot map (0x288).

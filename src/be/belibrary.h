@@ -273,6 +273,15 @@ struct tBEStatDB {
     /* 0x6 */ signed char cStability;
 };
 
+// One entry of the profile's 525-slot table.
+struct tBEProfileSlot {
+    /* 0x0 */ short Unknown0; // an ID, -1 for none
+    /* 0x2 */ short Unknown2;
+};
+
+// How many entries Unknown288 has (see docs/unnamed_symbols.md).
+extern int D_004A11E8;
+
 // A character's saved career in one profile. Size 0xF88 on the PS2 (the PSP's cBECharProfileDB is 0xF98, where
 // mMissions is at 0x130, mTotalMoneyEarned at 0x2E0 and mCareerHighlights at 0x458). Only the members used by
 // decompiled code are declared.
@@ -288,7 +297,10 @@ public:
     /* 0x118 */ tBEMissionFlags mMissions[88];
     /* 0x278 */ char Unknown278[0x4];
     /* 0x27C */ eBELocationID locLastHub;
-    /* 0x280 */ char Unknown280[0x844];
+    /* 0x280 */ char Unknown280[0x8];
+    /* 0x288 */ short* Unknown288; // maps an ID back to its slot in Unknown290; each record keeps its own
+    /* 0x28C */ char Unknown28C[0x4];
+    /* 0x290 */ tBEProfileSlot Unknown290[525];
     /* 0xAC4 */ int mMoney;
     /* 0xAC8 */ unsigned int mTotalMoneyEarned;
     /* 0xACC */ unsigned int mVisitLocFlags; // a bit per eBELocationID (PSP name, cBECharProfileDB)
