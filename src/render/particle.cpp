@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/appman.h"
 #include "render/particle.h"
+#include "object/particlenode.h"
 #include "bx/memman.h"
 #include "replay/frameptr.h"
 
@@ -116,6 +117,21 @@ cStaticEmitter::cStaticEmitter()
 INCLUDE_ASM("render/particle", setupEmitter__16tParticleEmitterRC8t4MatrixPC13tParticleDataR9tBoundBoxf);
 
 INCLUDE_ASM("render/particle", setupEmitter__14cStaticEmitterRC8t4MatrixPC13tParticleData);
+#ifdef SKIP_ASM
+void cStaticEmitter::setupEmitter(const t4Matrix& transform, const tParticleData* data)
+{
+    mNumFlipTextures = data->NumFlipTextures;
+    mFlipTextureRate = data->FlipTextureRate;
+    TextureId = data->TextureId;
+    BlendMode = data->BlendMode;
+    // The emitter lasts until its last particle dies.
+    Duration = data->Duration < 0.0f ? data->Duration : data->Duration + data->Life + data->LifeR * 0.5f;
+    float endTime = data->Duration >= 0.0f ? data->Duration : data->Life + data->LifeR * 0.5f;
+    Emitter.init(data->NumParticles, data->NumBlur, endTime, data->BlurStep,
+                 t4Vector(data->ForceX, data->ForceY, data->ForceZ, 0.0f), data->Damp);
+    Emitter.setupEmitter(transform, data, BoundBox, -1.0f);
+}
+#endif
 
 INCLUDE_ASM("render/particle", func_00370708);
 

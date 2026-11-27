@@ -20,6 +20,8 @@ void func_0036D400(float& seed);
 // The parameters and seeds of one emitter. Size 0x150; only the constructor is used so far.
 struct tParticleEmitter {
     tParticleEmitter();
+    void init(int numParticles, int numBlur, float endTime, float blurStep, const t4Vector& force, float damp);
+    void setupEmitter(const t4Matrix& transform, const tParticleData* data, tBoundBox& box, float unknown);
     void calcBoundBox(tBoundBox& box);
     void setTime(float time);
     void stopMotion();
