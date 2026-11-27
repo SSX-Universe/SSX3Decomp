@@ -2,6 +2,8 @@
 #include "bx/memman.h"
 #include "be/belibrary.h"
 #include "be/beintcharacter.h"
+#include "be/beintnewrace.h"
+#include "be/be.h"
 
 INCLUDE_ASM("be/beintcharacter", getThis__21cBECharacterInterface);
 #ifdef SKIP_ASM
@@ -64,4 +66,48 @@ bool cBECharacterInterface::getIsGoofyFoot(int rider) const
 #endif
 
 INCLUDE_ASM("be/beintcharacter", getScale__C21cBECharacterInterfacei);
+#ifdef SKIP_ASM
+// The rider's model scale. Cheat characters have their own scales (for AI riders only on a game path);
+// mission characters are 0.8.
+float cBECharacterInterface::getScale(int rider) const
+{
+    int characterID = cBELibrary::getCharacterID(rider);
+    int cheatID = cBELibrary::getCheatCharacterID(rider);
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (cheatID != 0 && (race->getGamePath() || rider)) {
+        switch (cheatID) {
+        case 10:
+            return 0.98f;
+        case 11:
+        case 14:
+            return 0.85f;
+        case 29:
+            return 2.0f;
+        case 28:
+            return 0.7f;
+        case 26:
+            return 1.5f;
+        case 20:
+            return 1.2f;
+        case 22:
+        case 23:
+            return 1.3f;
+        case 15:
+        case 17:
+            return 0.75f;
+        case 13:
+        case 18:
+        case 19:
+        case 21:
+            return 1.0f;
+        default:
+            return 0.9f;
+        }
+    }
+    if (cBENewPlayerInterface::isMissionMan(rider)) {
+        return 0.8f;
+    }
+    return cBELibrary::characterDB[characterID].fScale * 0.01f;
+}
+#endif
 
