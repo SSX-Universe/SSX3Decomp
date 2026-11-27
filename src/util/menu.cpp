@@ -1902,6 +1902,17 @@ void cVectorTitleMenuItem::render(const tRect& rect)
 #endif
 
 INCLUDE_ASM("util/menu", __15cVectorMenuItemiP8t3VectorffPCc);
+#ifdef SKIP_ASM
+cVectorMenuItem::cVectorMenuItem(int id, t3Vector* vector, float min, float max, const char* caption)
+    : cExpandMenuItem(id, &Title), Vector(vector), X(0, &vector->x, min, max, "X"), Y(1, &vector->y, min, max, "Y"),
+      Z(2, &vector->z, min, max, "Z"), Title(caption, vector)
+{
+    addItem(&X, -1);
+    addItem(&Y, -1);
+    addItem(&Z, -1);
+    Normalize = false;
+}
+#endif
 
 INCLUDE_ASM("util/menu", input__15cVectorMenuItem);
 
