@@ -4,8 +4,12 @@
 #include "common.h"
 #include "vector.h"
 
-// The shared sine and cosine routine (no name known; see docs/unnamed_symbols.md).
-void func_0031BE50(float* sine, float* cosine, float angle);
+namespace EA {
+namespace Math {
+// Sine and cosine at once (PSP name and signature; out of line, next to fSin/fCos).
+void fSinCos(float angle, float& sine, float& cosine);
+} // namespace Math
+} // namespace EA
 
 // A quaternion (PSP name). Only what decompiled code uses is declared.
 struct tquat : public t4Vector {
@@ -13,7 +17,7 @@ struct tquat : public t4Vector {
     {
         float s;
         float c;
-        func_0031BE50(&s, &c, angle * 0.5f);
+        EA::Math::fSinCos(angle * 0.5f, s, c);
         x = s * axis.x;
         y = s * axis.y;
         z = s * axis.z;
