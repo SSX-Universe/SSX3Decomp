@@ -41,6 +41,27 @@ void* cMemBlockMan::alloc(unsigned int size, unsigned int align)
 #endif
 
 INCLUDE_ASM("bx/memblockman", free__12cMemBlockManPv);
+#ifdef SKIP_ASM
+// Returns a block to the pool that holds it; pointers outside every pool are ignored.
+void cMemBlockMan::free(void* ptr)
+{
+    if (m_container8->isIn(ptr)) {
+        m_container8->free(ptr);
+    } else if (m_container16->isIn(ptr)) {
+        m_container16->free(ptr);
+    } else if (m_container32->isIn(ptr)) {
+        m_container32->free(ptr);
+    } else if (m_container64->isIn(ptr)) {
+        m_container64->free(ptr);
+    } else if (m_container128->isIn(ptr)) {
+        m_container128->free(ptr);
+    } else if (m_container256->isIn(ptr)) {
+        m_container256->free(ptr);
+    } else if (m_container512->isIn(ptr)) {
+        m_container512->free(ptr);
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/memblockman", isMemBlock__12cMemBlockManPCv);
 #ifdef SKIP_ASM

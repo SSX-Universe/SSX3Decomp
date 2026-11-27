@@ -14,6 +14,7 @@ template <class TBlock, unsigned int Count>
 class TMemContainer {
 public:
     void* alloc(unsigned int align);
+    void free(void* p);
     bool isIn(const void* p) const
     {
         return static_cast<unsigned int>(static_cast<const char*>(p) - mBlocks[0].mData) < sizeof(mBlocks);
