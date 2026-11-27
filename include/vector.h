@@ -11,6 +11,8 @@ struct t2Vector {
         y = y_;
     }
 
+    t2Vector operator+(const t2Vector& v) const { return t2Vector(x + v.x, y + v.y); }
+
     /* 0x0 */ float x;
     /* 0x4 */ float y;
 
@@ -36,6 +38,14 @@ struct __attribute__((aligned(16))) t4Vector {
     /* 0x4 */ float y;
     /* 0x8 */ float z;
     /* 0xC */ float w;
+
+    t4Vector(const t2Vector& v, float z_, float w_)
+    {
+        x = v.x;
+        y = v.y;
+        z = z_;
+        w = w_;
+    }
 
     t4Vector(float x_, float y_, float z_, float w_)
     {

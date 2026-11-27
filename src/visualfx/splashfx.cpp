@@ -2,6 +2,8 @@
 #include "visualfx/splashfx.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
+#include "render/graphicsman.h"
+#include "eamath.h"
 
 INCLUDE_ASM("visualfx/splashfx", __5tDrop);
 #ifdef SKIP_ASM
@@ -16,6 +18,23 @@ INCLUDE_ASM("visualfx/splashfx", init__5tDropG8t2VectorRC8t2Vector);
 INCLUDE_ASM("visualfx/splashfx", update__5tDropf);
 
 INCLUDE_ASM("visualfx/splashfx", render__5tDropR8t2Vector);
+#ifdef SKIP_ASM
+// 76.47%: scheduling differs; see docs/problematic_functions.md.
+void tDrop::render(t2Vector& offset)
+{
+    static t2Vector zero(0.0f, 0.0f);
+    static t2Vector one(1.0f, 1.0f);
+
+    float time = mAge / mDeath;
+    tARGB colour = mColour;
+    colour.A *= 1.0f - time * time;
+
+    cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(0x42), 0);
+
+    D_004A5B80->UnknownVirtual79(t4Vector(mPosition + offset, 0.0f, 1.0f), mSize, zero, one, colour, 1,
+                                 deg2rad(mRotation + time * mRotationChangeOverLifetime));
+}
+#endif
 
 INCLUDE_ASM("visualfx/splashfx", __8tCrystal);
 #ifdef SKIP_ASM

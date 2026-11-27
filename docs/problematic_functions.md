@@ -457,3 +457,11 @@ check_func reports four rows (apart from the trailing nop), but the instruction 
 case reuses the `lui` of `mSectionMap` from a register, splat leaves the low half as the number 0x2168, while
 ours is `%lo(_11cSectionMan$mSectionMap)` (0x00442168), so objdiff compares an immediate with a relocation.
 
+
+## visualfx/splashfx: render__5tDropR8t2Vector (76.47%)
+
+Same behaviour as retail. What differs: the argument set-up for the cGraphicsMan slot 79 quad draw is scheduled
+differently (retail loads D_004A5B80 after the position loads and before the stores, and multiplies by the
+degrees-to-radians factor in the call delay slot), so registers shift (4 bytes shorter). Tried: fade in its
+own variable or reused, rotation in a local or inline in the call, t4Vector built in a local, from a
+t2Vector local or from mPosition + offset, graphics manager pointers in locals.
