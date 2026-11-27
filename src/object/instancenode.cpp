@@ -1,4 +1,5 @@
 #include "common.h"
+#include "eamath.h"
 #include "bx/memman.h"
 #include "object/instancenode.h"
 #include "realmem.h"
@@ -129,6 +130,44 @@ INCLUDE_ASM("object/instancenode", buildMeshMat__13cInstanceNodePC15tInstanceRec
 INCLUDE_ASM("object/instancenode", makeAnimMats__13cInstanceNodePC8t4MatrixP8t4Matrix);
 
 INCLUDE_ASM("object/instancenode", getBoundBoxInfo__C13cInstanceNodeR9tBoundBoxRf);
+#ifdef SKIP_ASM
+// Gives the instance's bounding box, and the distance from its position to the furthest corner of that box.
+void cInstanceNode::getBoundBoxInfo(tBoundBox& box, float& radius) const
+{
+    {
+        t4Vector point;
+        point.x = Instance->m_fvMin.x;
+        point.y = Instance->m_fvMin.y;
+        point.z = Instance->m_fvMin.z;
+        point.w = 1.0f;
+        box.MinPoint = point;
+        point.x = Instance->m_fvMax.x;
+        point.y = Instance->m_fvMax.y;
+        point.z = Instance->m_fvMax.z;
+        box.MaxPoint = point;
+    }
+    float maxDistSq = 0.0f;
+    const t4Vector& min = box.MinPoint;
+    const t4Vector& max = box.MaxPoint;
+    const t4Vector& position = Instance->m_fmTransform.getOffset();
+    for (int i = 0; i < 8; i++) {
+        float x = (i & 1) ? min.x : max.x;
+        float y = (i & 2) ? min.y : max.y;
+        float z = (i & 4) ? min.z : max.z;
+        t4Vector corner;
+        corner.x = x;
+        corner.y = y;
+        corner.z = z;
+        corner.w = 1.0f;
+        t4Vector offset = corner - position;
+        float distSq = offset * offset;
+        if (maxDistSq < distSq) {
+            maxDistSq = distSq;
+        }
+    }
+    radius = EA::Math::fSqrt(maxDistSq);
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", func_00350698);
 
