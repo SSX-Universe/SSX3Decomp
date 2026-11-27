@@ -3,6 +3,7 @@
 #include "main/ssxapp.h"
 #include "camera/camera.h"
 #include "camera/cameracontroller.h"
+#include "camera/trigger/cameratriggerman.h"
 
 INCLUDE_ASM("camera/camera", __13cSimpleCamera);
 #ifdef SKIP_ASM
@@ -76,6 +77,24 @@ void cCamera::invalidateSafePosition()
 INCLUDE_ASM("camera/camera", func_0015DAE0);
 
 INCLUDE_ASM("camera/camera", onRestart__7cCamera);
+#ifdef SKIP_ASM
+void cCamera::onRestart()
+{
+    gCamTriggerMan.initOnRestart();
+    gCamTriggerMan.setInGameTriggers();
+    cGameViewMan* viewMan = SSXApp->getGame()->getViewMan();
+    int numPlayers = viewMan->getNumPlayers();
+    viewMan->getView(0)->getChaseController()->switchCamera_Restart();
+    viewMan->getView(0)->getChaseController()->snapCurrent();
+    viewMan->getView(0)->LastGroundMove = 0.0f;
+    viewMan->getView(0)->LastSafePositionInvalid = true;
+    if (numPlayers > 1) {
+        viewMan->getView(1)->getChaseController()->switchCamera_Restart();
+        viewMan->getView(1)->getChaseController()->snapCurrent();
+        viewMan->getView(1)->LastGroundMove = 0.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/camera", resetChaseControllerSwitches__7cCamera);
 #ifdef SKIP_ASM
