@@ -48,6 +48,12 @@ cTypeObjNode::cTypeObjNode(const int id, cBxReplayFrame* data) : cObjNode(id, da
 #endif
 
 INCLUDE_ASM("object/objnode", _$_12cTypeObjNode);
+#ifdef SKIP_ASM
+cTypeObjNode::~cTypeObjNode()
+{
+    ObjNodeCount[ObjNodeType]--;
+}
+#endif
 
 INCLUDE_ASM("object/objnode", __12cSortObjNodei12tObjNodeType);
 #ifdef SKIP_ASM
