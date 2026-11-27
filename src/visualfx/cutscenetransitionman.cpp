@@ -67,4 +67,26 @@ void cCutSceneTransitionMan::Pause(bool pause)
 INCLUDE_ASM("visualfx/cutscenetransitionman", update__22cCutSceneTransitionMan);
 
 INCLUDE_ASM("visualfx/cutscenetransitionman", FindTVParameters__22cCutSceneTransitionMan);
+#ifdef SKIP_ASM
+// Takes the current TV format as the regular one, and makes the cut-scene one to match.
+void cCutSceneTransitionMan::FindTVParameters()
+{
+    mRegularTVFormat = D_004A5B80->UnknownVirtual42();
+    float xAspectAdjust = 0.75f;
+    float yAspectAdjust = 0.63f;
+    if (mRegularTVFormat.mDisplayFormat == GM_ANIMORPHIC) {
+        mCutSceneTVFormat.mDisplayFormat = GM_ANIMORPHIC;
+        mCutSceneTVFormat.mfTVYOffset = 0.0f;
+        mCutSceneTVFormat.mfTVYScale = 1.0f;
+        mCutSceneTVFormat.mfXAspectAdjust = xAspectAdjust;
+        mCutSceneTVFormat.mfYAspectAdjust = yAspectAdjust;
+    } else {
+        mCutSceneTVFormat.mDisplayFormat = GM_WIDESCREEN;
+        mCutSceneTVFormat.mfTVYOffset = 0.125f;
+        mCutSceneTVFormat.mfTVYScale = 0.75f;
+        mCutSceneTVFormat.mfXAspectAdjust = xAspectAdjust;
+        mCutSceneTVFormat.mfYAspectAdjust = yAspectAdjust;
+    }
+}
+#endif
 
