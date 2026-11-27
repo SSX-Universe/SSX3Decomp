@@ -3,9 +3,16 @@
 
 #include "common.h"
 
+// In front of every game packet (PSP layout). Size 0x4.
+struct tGameCommHeader {
+    /* 0x0 */ unsigned char mType;
+    /* 0x1 */ unsigned char mPlayerID;
+    /* 0x2 */ unsigned short mSize;
+};
+
 // A game packet. Size 0xF0 in the PSP build.
 struct tGameCommPacket {
-    /* 0x00 */ char Unknown00[0x4]; // tGameCommHeader
+    /* 0x00 */ tGameCommHeader mHeader;
     /* 0x04 */ unsigned char mData[236];
 };
 
@@ -54,6 +61,7 @@ public:
     void setFinishRaceAlone();
     void localDisconnected(bool force);
     void freePacket(tGameCommPacket* pPacket);
+    void updateWriteQueue();
     bool asyncReadComplete() const;
     bool asyncWriteComplete() const;
     void asyncRead(void* pData, int size);
