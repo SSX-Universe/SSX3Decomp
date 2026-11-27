@@ -3,6 +3,8 @@
 #include "network/gamecomm.h"
 #include "network/commsystem.h"
 #include "main/ssxapp.h"
+#include "main/game.h"
+#include "ai/ai.h"
 #include "eamath.h"
 
 INCLUDE_ASM("network/gamecomm", construct__9cGameCommii);
@@ -237,6 +239,21 @@ INCLUDE_ASM("network/gamecomm", sendPauseCmd__9cGameCommb);
 INCLUDE_ASM("network/gamecomm", func_00258870__9cGameCommii);
 
 INCLUDE_ASM("network/gamecomm", setUnPauseTimer__9cGameComm);
+#ifdef SKIP_ASM
+// Starts the three-second unpause countdown, unless the race can't be paused at this point.
+void cGameComm::setUnPauseTimer()
+{
+    mUnPauseTimer = 0;
+    cGame* game = SSXApp->getGame();
+    if (game->mCurrentStateID != 2 && !mError && !mAlone && mConnected && mState < kGameComm_GameOver) {
+        cAI* ai = game->getAI();
+        if ((ai->getAIState() != AIS_Countdown || ai->getCountdownTicksLeft() <= 150) &&
+            ai->getEndOfRaceTimer() <= 0 && !mPauseMenu[0] && !mPauseMenu[1]) {
+            mUnPauseTimer = 180;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", setFinishRaceAlone__9cGameComm);
 #ifdef SKIP_ASM

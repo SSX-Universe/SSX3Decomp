@@ -66,6 +66,7 @@ public:
     void func_00258870(int ticks, int flags); // see docs/unnamed_symbols.md
     void updateTimeout();
     float getLatency();
+    void setUnPauseTimer();
     bool isOverlayTimeout() const { return mOverlayTimeout == 0; }
     bool isPauseTimeout() const
     {
@@ -105,7 +106,9 @@ public:
     /* 0x130 */ int mAsyncWriteSize;
     /* 0x134 */ char Unknown134[0x230];
     /* 0x364 */ tGameCommQueue mWriteQueue;
-    /* 0x3EC */ char Unknown3EC[0x204];
+    /* 0x3EC */ char Unknown3EC[0x10];
+    /* 0x3FC */ int mUnPauseTimer; // PSP 0xC40
+    /* 0x400 */ char Unknown400[0x1F0];
 
     static cGameComm* instance;
 };
