@@ -75,6 +75,15 @@ public:
     void addEndTrigger(int trigger);
     void removeEndTrigger(int trigger);
     bool updateWeight(float timeStep);
+    bool updateSubAnim(int index, float timeStep);
+    // True when the sequence has finished and should expire.
+    bool update(float timeStep)
+    {
+        if (updateSubAnim(0, timeStep)) {
+            return true;
+        }
+        return updateWeight(timeStep);
+    }
     float getNetWeight(int index);
     void setSubAnim(int index, tAnimID anim);
     void setSubAnimWeight(int index, float weight);
@@ -110,6 +119,15 @@ public:
     cAnimSequence* playAndHold(int priority, tAnimID anim, float time);
     cAnimSequence* playAndLoop(int priority, tAnimID anim, float time);
     void expire(cAnimSequence* sequence);
+    // Advances one sequence, expiring it when it finishes.
+    bool update(float timeStep, cAnimSequence* sequence)
+    {
+        if (sequence->update(timeStep)) {
+            expire(sequence);
+            return true;
+        }
+        return false;
+    }
     void expireAll();
     cAnimSequence* newSequence(int sequenceID);
     void appendSequence(cAnimSequence* sequence);

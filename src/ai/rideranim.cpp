@@ -158,6 +158,12 @@ INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BP_INTO__10cRiderAnimP14cAnimSequencer
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BP_PIVOT__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
 INCLUDE_ASM("ai/rideranim", onUpdateFWD__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+#ifdef SKIP_ASM
+int cRiderAnim::onUpdateFWD(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+{
+    return sequencer->update(time * (1.0f / 60.0f), sequence);
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateHOLD_LAST__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 

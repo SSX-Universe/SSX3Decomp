@@ -141,6 +141,7 @@ public:
                          tGameAnimDataID second);
     int updatePosNegSlider(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
                             tGameAnimDataID second, float slider);
+    int onUpdateFWD(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     int onUpdateASYNC_HANDPLANT(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     void update3Cycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
                       tGameAnimDataID second, tGameAnimDataID third, float value);
