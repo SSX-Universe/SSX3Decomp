@@ -2,17 +2,7 @@
 #define BX_MEMMAN_H
 
 #include "mutex.h"
-
-// Small-block allocator that sits underneath cMemMan.
-class cMemBlockMan {
-public:
-    static void initialize();
-    static void* alloc(unsigned int size, unsigned int align);
-    static bool isMemBlock(const void* ptr);
-    static void free(void* ptr);
-    static unsigned int blockSize(const void* ptr);
-    static void validate();
-};
+#include "bx/memblockman.h"
 
 // The game's memory manager. Only the members used by decompiled code are declared.
 class cMemMan {
