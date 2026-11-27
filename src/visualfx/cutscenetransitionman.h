@@ -22,6 +22,7 @@ public:
     void Pause(bool pause);
     void StartCutScene(float time);
     void EndCutScene(float time);
+    void update();
     void ForceToRegularMode();
     void ForceToCutSceneMode();
 
