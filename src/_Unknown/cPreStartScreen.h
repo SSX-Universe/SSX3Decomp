@@ -11,6 +11,7 @@ class cPreStartScreen : public cAppModule {
 public:
     cPreStartScreen();
     virtual ~cPreStartScreen();
+    bool render();
     void load();
 
     /* 0x4 */ float progressivetimer;
