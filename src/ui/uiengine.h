@@ -92,6 +92,7 @@ class cUISoundInterface;
 // The UI's textures. Same layout as the PSP build. Only the members used by decompiled code are declared.
 class cUITextureBank {
 public:
+    ~cUITextureBank();
     cTextureElement* getElementByHashname(unsigned int hash);
     void setData(const char* pFileName, char* pData);
 
@@ -120,6 +121,7 @@ public:
 class cUIEngine {
 public:
     cUIEngine();
+    ~cUIEngine();
     bool loadFile(const char* pName);
     const tUIHeaderBlock* getHeaderBlock() const { return reinterpret_cast<const tUIHeaderBlock*>(mpData); }
     char* getAnimBlock() const { return mpData + getHeaderBlock()->mAnimBlockOffset; }
