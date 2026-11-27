@@ -22,6 +22,8 @@ public:
     tScriptAnimBankInfo* GetBankInfo(int bankID);
     void UnlinkBanksAll();
     void UnlinkBank(int bankID);
+    // Links a loaded .adf file as bank bankID, once; returns its source number.
+    int LinkBank(int bankID, char* data);
 
     /* 0x00 */ int mMemFlags;
     /* 0x04 */ int mMaxBanks;
