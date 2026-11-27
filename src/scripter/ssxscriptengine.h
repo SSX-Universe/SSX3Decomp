@@ -354,6 +354,8 @@ struct tSSXScriptSetupInfoLinked : public tSSXScriptSetupInfo {
 // SSX's script engine. Bases as in the PSP build: cBXScriptEngine at 0x0, cVidEngine at 0x500, cDataManager
 // at 0x51C. PS2 members sit 0xC later than the PSP ones (cVidEngine is 0xC bigger). Only the members used by
 // decompiled code are declared.
+class cTransitionObj;
+
 class cSSXScriptEngine : public cBXScriptEngine, public cVidEngine, public cDataManager {
 public:
     cSSXScriptEngine();
@@ -418,6 +420,7 @@ public:
     void PlayRequestScript(int viewIndex, int requestHandle, bool autoRecycle, bool loop);
     void PurgeTrack();
     void DisallowNISListSkip(int numFrames);
+    cTransitionObj* MakeTransitionObject(int transition, int colour);
     tScriptAnimBankInfo* GetAnimationBankInfo(int bankID);
     tScriptSoundBankInfo* GetSoundBankInfo(int userID);
 

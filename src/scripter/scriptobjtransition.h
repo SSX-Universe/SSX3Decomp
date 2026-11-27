@@ -44,6 +44,7 @@ public:
                        float holdTime, float outTime, float currTime);
     void SetCameraManager(cScriptObjCameraManager* pManager);
     bool IsInUseByPlayer(int playerID);
+    tScriptObjTransitionInfo* GetTransitionInfo() { return &mInfo; }
 
     /* 0x10 */ cScriptObjCameraManager* mpCameraManager;
     /* 0x14 */ int mPlayerID;
