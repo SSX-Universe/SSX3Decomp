@@ -7,6 +7,8 @@
 #include "visualfx/cutscenetransitionman.h"
 #include "visualfx/transitionman.h"
 #include "scripter/scriptobjgs.h"
+#include "scripter/scriptobjcam.h"
+#include "scripter/scriptobjtransition.h"
 #include "realmem.h"
 #include <stdio.h>
 #include "asyncfile.h"
@@ -952,6 +954,19 @@ INCLUDE_ASM("scripter/ssxscriptengine", AddObject__16cSSXScriptEngineP13cScriptO
 INCLUDE_ASM("scripter/ssxscriptengine", RemoveObject__16cSSXScriptEnginei);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsObjInUseByPlayer__16cSSXScriptEngineii);
+#ifdef SKIP_ASM
+// Cameras and transitions know their own player; other objects use the database's rule.
+bool cSSXScriptEngine::IsObjInUseByPlayer(int objID, int playerID)
+{
+    cScriptObject* object = GetObject(objID);
+    if (object->mObjType == 1) {
+        return static_cast<cScriptObjCamera*>(object)->IsInUseByPlayer(playerID);
+    } else if (object->mObjType == 2) {
+        return static_cast<cScriptObjTransition*>(object)->IsInUseByPlayer(playerID);
+    }
+    return cScriptDatabaseObject::IsObjInUseByPlayer(objID, playerID);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetAnimationBankInfo__16cSSXScriptEnginei);
 #ifdef SKIP_ASM
