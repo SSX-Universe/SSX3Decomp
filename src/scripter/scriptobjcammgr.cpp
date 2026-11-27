@@ -148,6 +148,29 @@ void cScriptObjCameraManager::OnStartObjectUse(int playerId)
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", OnEndObjectUse__23cScriptObjCameraManageri);
+#ifdef SKIP_ASM
+// Frees the manager's reservation, lets go of the cameras and the transition, and takes the focus box back.
+void cScriptObjCameraManager::OnEndObjectUse(int playerId)
+{
+    cScriptDatabaseObject::GetDatabaseObject()->MarkObjectAsUnreserved(mObjID);
+    for (int i = 0; i < 2; i++) {
+        int attached = mAttachedCameraObject[i];
+        if (attached >= 0) {
+            mpCameraObjects[attached]->SetCameraEntity(0);
+            mAttachedCameraObject[i] = -1;
+        }
+    }
+    if (mpTransitionObject) {
+        mpTransitionObject->SetTransition(-1, keScriptTransition_Num, 0.0f, 0.0f, 0.0f, 0.0f);
+    }
+    if (mUseFocusBox) {
+        SSXApp->getGame()->getAI()->getFocusMan()->removebox(&mFocusBox);
+        mUseFocusBox = false;
+    }
+    ResetScriptManagementVars();
+    cScriptObject::OnEndObjectUse(playerId);
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", OnInSeqKeyEvent__23cScriptObjCameraManagerP19cScriptPlayerEntityifi);
 
