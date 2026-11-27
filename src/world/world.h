@@ -23,6 +23,7 @@ class cWorld {
 public:
     static cWorld* getTheWorld() { return m_pTheWorld; }
     static cWorld* m_pTheWorld;
+    ~cWorld();
     void init();
     void load(const char* name, nash::Nash* nash);
     tModelRecord* getModelResource(tResourceID id); // inline in world/worldcache.h
