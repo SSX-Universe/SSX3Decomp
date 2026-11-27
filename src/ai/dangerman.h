@@ -45,6 +45,8 @@ public:
     cDangerMan(cAI* ai);
     void Reset();
     int GetRiderDangerLevel(int riderIndex) const;
+    void RemoveDangerElem(const tResourceID& rID);
+    void DeleteTrackedDangerElemRecord(tDangerElemInfo* elem);
     void RemoveAvalancheElem()
     {
         if (mNumActiveAvalanche) {
