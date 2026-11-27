@@ -1,4 +1,5 @@
 #include "common.h"
+#include "realmem.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "main/gamemodeman.h"
@@ -16,6 +17,30 @@ extern void* D_004A33F0;
 void func_002668E8(void* object);
 
 INCLUDE_ASM("main/ssxapp", __7cSSXApp);
+#ifdef SKIP_ASM
+cSSXApp::cSSXApp()
+{
+    UnknownD4 = 0;
+    UnknownD8 = 0;
+    UnknownDC = 0;
+    UnknownE0 = 0;
+    UnknownE4 = 0;
+    UnknownE8 = 0;
+    for (int i = 0; i < 11; i++) {
+        UnknownEC[i] = 0;
+    }
+    Unknown118 = 0;
+    Unknown74 = 0;
+    Unknown68 = 0;
+    Unknown6C = 0;
+    Unknown70 = 0;
+    UseRealFE = true;
+    Unknown64 = 1;
+    MEM_fill(InputPads, 0, 8);
+    MEM_fill(InputMaps, 0, 8);
+    MEM_fill(Inputs, 0, 8);
+}
+#endif
 
 INCLUDE_ASM("main/ssxapp", init__7cSSXAppiPPc);
 
