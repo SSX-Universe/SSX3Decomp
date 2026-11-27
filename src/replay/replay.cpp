@@ -231,6 +231,25 @@ cReplayFrame* cReplay::allocReplayFrame()
 #endif
 
 INCLUDE_ASM("replay/replay", freeOneReplayFrame__7cReplay);
+#ifdef SKIP_ASM
+// Frees the next frame that is neither a chapter start nor part of a highlight, skipping the oldest and newest
+// frames. The search resumes where it stopped last time and wraps to the oldest frame once.
+void cReplay::freeOneReplayFrame()
+{
+    for (int i = 0; i < 2; i++) {
+        while (NextCandidate != 0 && NextCandidate->Next != 0 && NextCandidate->Next->Next != 0) {
+            cReplayFrame* frame = NextCandidate->Next;
+            if (!frame->isChapter() && !frame->isHighlight()) {
+                NextCandidate = frame->Next;
+                freeReplayFrame(frame);
+                return;
+            }
+            NextCandidate = NextCandidate->Next;
+        }
+        NextCandidate = FrameList.getTail();
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", freeReplayFrame__7cReplayP12cReplayFrame);
 #ifdef SKIP_ASM
