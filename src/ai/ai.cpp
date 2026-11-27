@@ -251,6 +251,19 @@ bool cAI::isReadyToPurgeComputerRiders()
 #endif
 
 INCLUDE_ASM("ai/ai", prepareToPurgeComputerActors__3cAI);
+#ifdef SKIP_ASM
+// Hides the computer actors; they are safe to delete a few frames later.
+void cAI::prepareToPurgeComputerActors()
+{
+    ComputerActorsActive = false;
+    for (int i = 0; i < NumberOfActorsAllocated; i++) {
+        if (Actors[i]->getRenderFlag()) {
+            Actors[i]->setRenderFlag(false);
+            Actors[i]->setSafeRenderTick(cGraphicsMan::TheGraphicsMan->getCurrentFrameCount() + 4);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", isReadyToPurgeComputerActors__3cAI);
 #ifdef SKIP_ASM
