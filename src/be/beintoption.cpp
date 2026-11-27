@@ -37,6 +37,21 @@ void cBEOptionInterface::revert()
 #endif
 
 INCLUDE_ASM("be/beintoption", defaultSound__18cBEOptionInterface);
+#ifdef SKIP_ASM
+void cBEOptionInterface::defaultSound()
+{
+    mOption.iRadioBigVolume = 10;
+    mOption.iCharVolume = 10;
+    mOption.iSFXVolume = 10;
+    mOption.iSoundMode = 0;
+    mOption.iAudioMix = 0;
+    mOption.iUseArcadeSFX = 1;
+    mOption.iUseDJSpeech = 1;
+    mOption.iUseVOIP = 1;
+    mOption.Unknown04 = 1;
+    instance->submit();
+}
+#endif
 
 #ifndef VERSION_US
 // PAL's defaultGame has a jump table, which comes out with its asm. Its string D_0045A6B0 comes first in
