@@ -216,6 +216,33 @@ void cSectionMan::freeEvent(tSectionManEvent* event)
 #endif
 
 INCLUDE_ASM("main/sectionman", addActiveEvent__11cSectionMan12eBESectionID);
+#ifdef SKIP_ASM
+// Moves the section's event to the end of the active list, dropping any queued one for it.
+void cSectionMan::addActiveEvent(eBESectionID id)
+{
+    tSectionManEvent* event = m_pActiveEventList;
+    tSectionManEvent* previous = 0;
+    while (event) {
+        if (event->SectionID == id) {
+            tSectionManEvent* next = event->pNext;
+            removeActiveEvent(previous, event);
+            event = next;
+        } else {
+            previous = event;
+            event = event->pNext;
+        }
+    }
+    event = allocEvent();
+    event->SectionID = id;
+    event->pNext = 0;
+    if (previous) {
+        previous->pNext = event;
+    } else {
+        m_pActiveEventList = event;
+    }
+    m_iNumActiveEvent++;
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", getNextActiveEvent__11cSectionManP16tSectionManEvent);
 #ifdef SKIP_ASM

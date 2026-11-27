@@ -68,6 +68,7 @@ public:
     void init();
     void initEventPool();
     tSectionManEvent* allocEvent();
+    void addActiveEvent(eBESectionID id);
     tSectionManEvent* getNextActiveEvent(tSectionManEvent* event);
     void freeEvent(tSectionManEvent* event);
     void removeActiveEvent(tSectionManEvent* previous, tSectionManEvent* event);
