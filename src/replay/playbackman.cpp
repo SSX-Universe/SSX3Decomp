@@ -2,6 +2,8 @@
 #include "camera/camera.h"
 #include "ai/ai.h"
 #include "replay/playbackman.h"
+#include "bx/bxutil.h"
+#include "ai/player.h"
 #include "main/game.h"
 #include "replay/replay.h"
 #include "bx/bigfile.h"
@@ -79,6 +81,27 @@ void cPlaybackMan::restoreFrame()
 #endif
 
 INCLUDE_ASM("replay/playbackman", startPreview__12cPlaybackMan);
+#ifdef SKIP_ASM
+// Starts previewing the loaded recording: the mission riders start over, the replay pauses, and the first
+// view follows the first mission rider.
+void cPlaybackMan::startPreview()
+{
+    if (State == 0) {
+        if (CurrentFrame->Buffer.IndexMax > 0) {
+            AI->purgeMissionRiders();
+            AI->reinitMissionRiders();
+            Game->getReplay()->pauseReplay();
+            saveFrame();
+            CurrentFrame->Buffer.Index = 0;
+            AIsetseed(CurrentFrame->AISeed);
+            AI->AITick = CurrentFrame->AITick;
+            State = 1;
+            cRider* rider = AI->getMissionRider(0);
+            Game->getGameView(0)->switchChaseControllerTargetRider(rider);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", stopPreview__12cPlaybackMan);
 #ifdef SKIP_ASM

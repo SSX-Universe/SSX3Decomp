@@ -46,6 +46,7 @@ public:
     void stopPreview();
     void stopPerform();
     void restoreFrame();
+    void startPreview();
     void saveFrame();
 
     /* 0x00 */ cBigFile* BigFile;

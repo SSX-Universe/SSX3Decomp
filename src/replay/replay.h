@@ -113,6 +113,11 @@ public:
     void frameSync();
     void setReplayState(tReplayState state);
     void unpauseReplay() { setReplayState(SaveState); }
+    void pauseReplay()
+    {
+        SaveState = State;
+        setReplayState(kReplayPaused);
+    }
     void stopReplay();
     // Starts playback at this frame, or at the oldest one.
     void rewind(cReplayFrame* frame);
