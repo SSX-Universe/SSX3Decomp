@@ -29,6 +29,7 @@ protected:
 
 public:
     cUIState(cUIEngine* engine);
+    cUIState(cUIEngine* engine, cUIState* parentState);
     cUIEngine* getEngine() { return mpEngine; }
     cUIState* getParentState();
     unsigned int getHashName() const { return mHashName; }
@@ -69,7 +70,9 @@ public:
 
     /* 0x0C */ unsigned int mHashName;
     /* 0x10 */ cUIEngine* mpEngine;
-    /* 0x14 */ char Unknown14[0x8];
+    /* 0x14 */ char mCurrentCtrl;
+    /* 0x15 */ unsigned char mCtrlBits;
+    /* 0x16 */ char Unknown16[0x6];
     // tAttrState: bit fields from the least significant bit; a full int on PS2 (a short in the PSP build).
     /* 0x1C */ unsigned int mIsPopup : 1;
     /* 0x1C */ unsigned int mHasPopup : 2;

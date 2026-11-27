@@ -1,0 +1,15 @@
+#ifndef FE_FECUSTOM_H
+#define FE_FECUSTOM_H
+
+#include "ui/uiengine.h"
+
+// The game's implementation of the UI engine hooks (PSP layout). Only the members used by decompiled code
+// are declared.
+class cFECustom : public cUICustomInterface {
+public:
+    unsigned char getPlayerCtrlMask(char userNum) const;
+
+    /* 0x8 */ unsigned char mCtrlMask[2];
+};
+
+#endif /* FE_FECUSTOM_H */
