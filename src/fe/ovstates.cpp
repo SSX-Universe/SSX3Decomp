@@ -5,6 +5,7 @@
 #include "ui/uiscreen.h"
 #include "visualfx/cutscenetransitionman.h"
 #include "fe/ovstates.h"
+#include "replay/replay.h"
 #include "main/game.h"
 #include "main/gamestate.h"
 #include "main/ssxapp.h"
@@ -177,6 +178,19 @@ INCLUDE_ASM("fe/ovstates", onUpdate__15cOVState_REPLAY);
 INCLUDE_ASM("fe/ovstates", setupCameraName__15cOVState_REPLAY);
 
 INCLUDE_ASM("fe/ovstates", setupTicker__15cOVState_REPLAY);
+#ifdef SKIP_ASM
+// Slides the "percentcomplete" marker along with replay playback.
+void cOVState_REPLAY::setupTicker()
+{
+    cUIThing* ticker = mpScreen->getObjectByHashName(GetHashValue32("percentcomplete"));
+    if (ticker != 0) {
+        t3Vector pos;
+        ticker->getPosition(pos);
+        pos.x = SSXApp->getGame()->getReplay()->getPlaybackPercent() * 315.0f + 170.0f;
+        ticker->setPosition(pos);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", onRender2D__8cOVState);
 #ifdef SKIP_ASM

@@ -52,6 +52,11 @@ struct tReplayMemCardBlock;
 
 class cReplay {
 public:
+    // How far playback is through the recording, 0 to 1.
+    float getPlaybackPercent() const
+    {
+        return EndRecordTick > 0 ? static_cast<float>(PlaybackTick) / static_cast<float>(EndRecordTick) : 0.0f;
+    }
     // The next block of the replay to save; false when there is none left.
     bool getSaveData(tReplayMemCardBlock** block, int& size);
     cReplayCache* addCache();
