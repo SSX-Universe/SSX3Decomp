@@ -4,6 +4,7 @@
 #include "sound/icepick/worldtriggermanager.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "object/instancenode.h"
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", WORLDTRIGGERMANAGER_Init__Fv);
 #ifdef SKIP_ASM
@@ -296,4 +297,20 @@ bool cWorldTriggerManager::SyncToAnimationTrigger(int type)
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", ObjectRefFirstFrame__20cWorldTriggerManageriP21cWorldTriggerInstance);
+#ifdef SKIP_ASM
+bool cWorldTriggerManager::ObjectRefFirstFrame(int objectRef, cWorldTriggerInstance* instance)
+{
+    cInstanceNode* node = reinterpret_cast<tInstanceRecord*>(objectRef)->m_pActiveNode;
+    if (node == 0) {
+        return false;
+    }
+    float lastFrame = instance->m_iLastAnimFrame;
+    float frame = node->getAnimFrame();
+    bool decreasing = frame < lastFrame;
+    bool result = instance->m_bLastAnimFrameDecrease && !decreasing;
+    instance->m_iLastAnimFrame = frame;
+    instance->m_bLastAnimFrameDecrease = decreasing;
+    return result;
+}
+#endif
 
