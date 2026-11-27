@@ -99,6 +99,18 @@ void cFlagSet::writeToReplayFrame(cBxReplayFrame* frame)
 #endif
 
 INCLUDE_ASM("object/flagnode", readFromReplayFrame__8cFlagSetP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cFlagSet::readFromReplayFrame(cBxReplayFrame* frame)
+{
+    frame->read(reinterpret_cast<char*>(static_cast<tFlagSetState*>(this)), sizeof(tFlagSetState));
+    for (int i = 0; i < mCurrentNumInstances; i++) {
+        mInstances[i] = frame->readReplayInstance();
+    }
+    if (mCurrentNumInstances > 0) {
+        CreateMesh(mInstances[0]);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", __12cFlagManageri);
 #ifdef SKIP_ASM

@@ -30,6 +30,7 @@ public:
     void render();
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
+    void CreateMesh(tInstanceRecord* instance);
     bool Empty() { return mCurrentNumInstances == 0; }
     bool RemoveFlag(tInstanceRecord* instance);
     void PurgeMesh();
