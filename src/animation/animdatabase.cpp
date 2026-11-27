@@ -10,7 +10,7 @@ INCLUDE_ASM("animation/animdatabase", func_00311088);
 
 INCLUDE_ASM("animation/animdatabase", func_003110D0);
 
-INCLUDE_ASM("animation/animdatabase", func_00311110);
+INCLUDE_ASM("animation/animdatabase", purgeChanCache__13cAnimDataBase);
 
 INCLUDE_ASM("animation/animdatabase", __14cAdfDataSourcePv);
 #ifdef SKIP_ASM
@@ -43,7 +43,7 @@ void cAdfDataSource::populateFromData(void* data)
 }
 #endif
 
-INCLUDE_ASM("animation/animdatabase", func_003112C8);
+INCLUDE_ASM("animation/animdatabase", _$_14cAdfDataSource);
 
 INCLUDE_ASM("animation/animdatabase", getFramePartData__C14cAdfDataSourcePfPC16tAnimSourceFrameiii);
 
