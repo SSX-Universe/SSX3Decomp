@@ -5868,6 +5868,7 @@ TheDynamicMemMan = 0x004FF250;
 _19cIrradianceDataBase$TheDataBase = 0x005047F8; // size:0x10
 gFileSysOpts = 0x00519BF8;
 __thenan_df = 0x0052ADC0;
+_10cBELibrary$raceDB = 0x005305B0; // size:0x4C
 _10cBELibrary$grabPointsDB = 0x00530600; // size:0x288
 _3cBE$aBEState = 0x005308A8; // size:0xC
 _10cBELibrary$characterDB = 0x00530970;
