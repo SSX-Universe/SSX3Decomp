@@ -4181,6 +4181,7 @@ purgeBucket__10cBucketMani = 0x00355118; //type:func
 purgeBucket__10cBucketManiUi = 0x003551A8; //type:func
 __9cMoveNodei12tObjNodeTypeP15tInstanceRecord = 0x00355280; //type:func
 __9cMoveNodeiP14cBxReplayFrame = 0x003552D8; //type:func
+_$_9cMoveNode = 0x003553C0; //type:func
 shouldRebound__9cMoveNode = 0x00355420; //type:func
 addModifierBlock__9cMoveNode = 0x00355468; //type:func
 addTransformModifier__9cMoveNodeP18cTransformModifier = 0x003554B0; //type:func
