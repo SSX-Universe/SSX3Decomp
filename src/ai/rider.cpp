@@ -734,6 +734,14 @@ void cRider::updateOverlapList()
 #endif
 
 INCLUDE_ASM("ai/rider", updateSplitMiscFX__6cRider);
+#ifdef SKIP_ASM
+// PS2 only: empty in the PSP build.
+void cRider::updateSplitMiscFX()
+{
+    func_002F1A08(Unknown88C);
+    func_002ECF78(Unknown890);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_00120EB8);
 

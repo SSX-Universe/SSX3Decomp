@@ -20,7 +20,7 @@ INCLUDE_ASM("visualfx/attachedemitterfx", func_002F19F0);
 
 INCLUDE_ASM("visualfx/attachedemitterfx", func_002F1A00);
 
-INCLUDE_ASM("visualfx/attachedemitterfx", func_002F1A08);
+INCLUDE_ASM("visualfx/attachedemitterfx", func_002F1A08__FPv);
 
 INCLUDE_ASM("visualfx/attachedemitterfx", func_002F2088);
 

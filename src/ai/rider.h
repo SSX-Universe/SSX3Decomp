@@ -58,6 +58,9 @@ enum ePressMode {
 };
 
 // The rider's state, cRider's first base. Size 0x6C0 (up to the cBeing base).
+void func_002F1A08(void* fx); // see docs/unnamed_symbols.md
+void func_002ECF78(void* fx); // see docs/unnamed_symbols.md
+
 class cRiderState {
 public:
     /* 0x000 */ tOpponentInfo Opponents[6]; // 4 in the PSP build
@@ -111,6 +114,7 @@ public:
     void updateSplitPaused();
     void updateOrientationImplicit();
     void updateTimeWarp(float target);
+    void updateSplitMiscFX();
     void updateSplit6();
     void updateSplit7();
     void updateSplit9();
@@ -165,7 +169,10 @@ public:
     /* 0x878 */ bool Actor;
     /* 0x87C */ bool Local;
     /* 0x880 */ int LoadingState; // eLoadState in the PSP build (0x1424); 7 = loaded
-    /* 0x884 */ char Unknown884[0x18];
+    /* 0x884 */ char Unknown884[0x8];
+    /* 0x88C */ void* Unknown88C; // passed to func_002F1A08 in updateSplitMiscFX
+    /* 0x890 */ void* Unknown890; // passed to func_002ECF78 in updateSplitMiscFX
+    /* 0x894 */ char Unknown894[0x8];
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
     /* 0x8A0 */ char Unknown8A0[0x224];
     /* 0xAC4 */ bool mPlayingNIS; // PSP 0x15F0
