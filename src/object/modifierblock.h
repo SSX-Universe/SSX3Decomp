@@ -30,7 +30,7 @@ struct tAddUVScrollData {
     /* 0x30 */ int Unknown30;
 };
 
-// The saved state of a texture scroll (PSP layout). Size 0x50.
+// The saved state of a texture scroll (PSP layout; the PS2 bool is 4 bytes). Size 0x50.
 class cUVScrollModifierState {
 public:
     /* 0x00 */ int Type;
