@@ -57,4 +57,6 @@ public:
     static const char* EmptyString;
 };
 
+cBXString operator+(const char* str, const cBXString& string);
+
 #endif /* BX_BXSTRING_H */
