@@ -23,4 +23,10 @@ public:
     virtual void onCreateScreen();
 };
 
+// The screen that previews one unlocked reward. Only what decompiled code uses is declared.
+class cFEStatePreviewReward : public cUIState {
+public:
+    virtual void onCreateScreen();
+};
+
 #endif /* FE_FESTATEREWARDS_H */
