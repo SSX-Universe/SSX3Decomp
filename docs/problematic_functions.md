@@ -387,3 +387,12 @@ growth block: retail forms `nodes + m_numNodes` and the last node's address sepa
 loads `m_nodes` before storing the terminator, and stores terminator, `m_freeNodes`, `m_numNodes` in that
 order. Tried: every order of the three statements, a local for the old node array, a local for the new block,
 `delete[]` through `char*`, and writing the terminator after the count update.
+
+## tParticleEmitter::stepContinous (render/particle, 75.56%)
+
+`stepContinous__16tParticleEmitterf`, same behaviour. Retail tests `NumParticles * TimeStep < EndTime` before
+the loop and again at its end, with `EndTime - TimeStep` computed on both edges. Ours jumps from the top to the
+single test at the bottom. Tried: `while` and `for (;;)` forms, `if` plus `do`/`while` with the comparison
+written three ways in each place (up to 85.65% with different spellings, still reloading the members in the
+loop), the operands swapped, an explicit float cast and a local for the new time.
+

@@ -8,6 +8,15 @@
 struct tParticleData;
 class cBxReplayFrame;
 
+// Unnamed (see docs/unnamed_symbols.md): advances a random seed with the VU0 R register.
+void func_0036D400(float& seed);
+
+// Unnamed (see docs/unnamed_symbols.md): advances a random seed with the VU0 R register.
+void func_0036D400(float& seed);
+
+// Unnamed (see docs/unnamed_symbols.md): advances a random seed with the VU0 R register.
+void func_0036D400(float& seed);
+
 // The parameters and seeds of one emitter. Size 0x150; only the constructor is used so far.
 struct tParticleEmitter {
     tParticleEmitter();
@@ -23,15 +32,24 @@ struct tParticleEmitter {
     /* 0x00 */ int NumParticles;
     /* 0x04 */ int NumBlur;
     /* 0x08 */ float EndTime;
-    /* 0x0C */ char Unknown0C[0x4];
+    /* 0x0C */ float TimeStep;
     /* 0x10 */ float SizeR;
     /* 0x14 */ float LifeR;
     /* 0x18 */ float Size0;
     /* 0x1C */ float Life0;
     /* 0x20 */ float SizeFinalDelta;
-    /* 0x24 */ char Unknown24[0x28];
+    /* 0x24 */ char Unknown24[0x14]; // Dummy1-3, BlurAlpha, BlurStep
+    /* 0x38 */ float SeedX0;
+    /* 0x3C */ float SeedX1;
+    /* 0x40 */ float SeedV0;
+    /* 0x44 */ float SeedV1;
+    /* 0x48 */ float SeedV2;
     /* 0x4C */ float Damp;
-    /* 0x50 */ char Unknown50[0x60];
+    /* 0x50 */ float SeedC0;
+    /* 0x54 */ float SeedC1;
+    /* 0x58 */ float SeedSize;
+    /* 0x5C */ float SeedLife;
+    /* 0x60 */ char Unknown60[0x50];
     /* 0xB0 */ t4Vector Position; // the emitter's position (cStaticEmitter::getPosition in the PSP build)
     /* 0xC0 */ t4Vector Xr0;
     /* 0xD0 */ t4Vector Xr1;

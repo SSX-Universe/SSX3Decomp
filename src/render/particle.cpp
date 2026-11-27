@@ -77,9 +77,30 @@ void tParticleEmitter::step(float time)
 }
 #endif
 
-INCLUDE_ASM("render/particle", func_0036D400);
+INCLUDE_ASM("render/particle", func_0036D400__FRf);
 
 INCLUDE_ASM("render/particle", stepContinous__16tParticleEmitterf);
+#ifdef SKIP_ASM
+// Steps time, then replaces each particle that ran out: moves the emitter on and re-seeds.
+// 75.56%: retail copies the loop test in front of the loop; see docs/problematic_functions.md.
+void tParticleEmitter::stepContinous(float time)
+{
+    step(time);
+    while (NumParticles * TimeStep < EndTime) {
+        EndTime -= TimeStep;
+        Position += Xi;
+        func_0036D400(SeedX0);
+        func_0036D400(SeedX1);
+        func_0036D400(SeedV0);
+        func_0036D400(SeedV1);
+        func_0036D400(SeedV2);
+        func_0036D400(SeedC0);
+        func_0036D400(SeedC1);
+        func_0036D400(SeedSize);
+        func_0036D400(SeedLife);
+    }
+}
+#endif
 
 INCLUDE_ASM("render/particle", calcBoundBox__16tParticleEmitterR9tBoundBox);
 
