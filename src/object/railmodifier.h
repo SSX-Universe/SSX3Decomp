@@ -27,6 +27,7 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void update();
     void add(cRailLink* link);
+    void append(cRailLink* link);
 
     /* 0x0 */ cRailLink* Next;
     /* 0x4 */ cRailLink* Prev;

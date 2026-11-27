@@ -20,6 +20,19 @@ void cRailLink::add(cRailLink* link)
 #endif
 
 INCLUDE_ASM("object/railmodifier", append__9cRailLinkP9cRailLink);
+#ifdef SKIP_ASM
+// Links link in at the end of this list.
+void cRailLink::append(cRailLink* link)
+{
+    cRailLink* last = this;
+    while (last->Next) {
+        last = last->Next;
+    }
+    link->Next = 0;
+    link->Prev = last;
+    last->Next = link;
+}
+#endif
 
 INCLUDE_ASM("object/railmodifier", unlink__9cRailLink);
 
