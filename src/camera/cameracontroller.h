@@ -99,6 +99,7 @@ public:
     void switchCamera_ReplayToggle(eCamAlgoType type);
     bool shouldDoExtraGroundTest();
     void createChaseAlgorithmCut(eCamAlgoType type, cCTAction* action);
+    void addAlgorithm(cCameraAlgorithm* algorithm, float blendTime);
     void createChaseAlgorithmBlend(eCamAlgoType type, cCTAction* action, float blendTime);
 
     /* 0x18 */ eCamAlgoType LatestAlgoType;

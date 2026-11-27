@@ -58,6 +58,21 @@ INCLUDE_ASM("camera/race/racecontroller", processInput__22cChaseCameraController
 INCLUDE_ASM("camera/race/racecontroller", update__22cChaseCameraController);
 
 INCLUDE_ASM("camera/race/racecontroller", addAlgorithm__22cChaseCameraControllerP16cCameraAlgorithmf);
+#ifdef SKIP_ASM
+// Blends the algorithm in; a full blend time first drops the others, and the only algorithm is cut to.
+void cChaseCameraController::addAlgorithm(cCameraAlgorithm* algorithm, float blendTime)
+{
+    LatestAlgoType = algorithm->getType();
+    if (getAlgorithmList()->length() == 0) {
+        getAlgorithmList()->insert(algorithm, 1.0f, true);
+    } else {
+        if (blendTime == 1.0f) {
+            getAlgorithmList()->removeAll();
+        }
+        getAlgorithmList()->insert(algorithm, blendTime, true);
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_UserChange__22cChaseCameraController12eCamAlgoType);
 #ifdef SKIP_ASM
