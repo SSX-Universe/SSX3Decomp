@@ -17,7 +17,8 @@ class cComputerState {
 public:
     /* 0x000 */ char Unknown000[0xC];
     /* 0x00C */ float mTrickDifficulty;
-    /* 0x010 */ char Unknown010[0x7C];
+    /* 0x010 */ short mPathDifficulty;
+    /* 0x012 */ char Unknown012[0x7A];
     /* 0x08C */ int GrabHistoryCounter[15];
     /* 0x0C8 */ int UberHistoryCounter[15];
     /* 0x104 */ int TweakHistoryCounter[15];
@@ -43,6 +44,7 @@ public:
         cruiseLogic = mCruiseLogic[id];
         mCruiseLogicID = id;
     }
+    float calculateDifficultyScore(bool first, bool second, bool third);
     void initRiderDifficulty();
     void updateRiderDifficulty();
     void resetCounters();

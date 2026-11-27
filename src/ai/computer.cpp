@@ -136,6 +136,38 @@ INCLUDE_ASM("ai/computer", checkForReset__9cComputer);
 INCLUDE_ASM("ai/computer", scorePath__9cComputerP7cAIPath);
 
 INCLUDE_ASM("ai/computer", calculateDifficultyScore__9cComputerbN21);
+#ifdef SKIP_ASM
+// 0 if the flags don't suit the path difficulty; otherwise 33.3 for each flag that's clear, plus one.
+float cComputer::calculateDifficultyScore(bool first, bool second, bool third)
+{
+    if (mPathDifficulty == 0) {
+        if (!first) {
+            return 0.0f;
+        }
+    } else if (mPathDifficulty == 1) {
+        if (!second) {
+            return 0.0f;
+        }
+    } else if (mPathDifficulty == 2) {
+        if (!third) {
+            return 0.0f;
+        }
+    } else if ((first == second) != third) {
+        return 0.0f;
+    }
+    int score = 4;
+    if (first) {
+        score--;
+    }
+    if (second) {
+        score--;
+    }
+    if (third) {
+        score--;
+    }
+    return score * 33.3f;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", myOpponentIndex__9cComputer);
 #ifdef SKIP_ASM
