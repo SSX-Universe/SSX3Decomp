@@ -17,4 +17,11 @@ INCLUDE_ASM("object/skybox", func_00353B10);
 INCLUDE_ASM("object/skybox", setSection__7cSkyBoxi);
 
 INCLUDE_ASM("object/skybox", reset__7cSkyBox);
+#ifdef SKIP_ASM
+void cSkyBox::reset()
+{
+    m_pInstanceSky = 0;
+    m_iSectionID = -1;
+}
+#endif
 
