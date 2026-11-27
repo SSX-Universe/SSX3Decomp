@@ -1,8 +1,30 @@
 #include "common.h"
 #include "util/consoleconfig.h"
 #include "bx/memman.h"
+#include "util/bxustr.h"
 
-INCLUDE_ASM("util/consoleconfig", cConsoleConfig_setTimeString);
+INCLUDE_ASM("util/consoleconfig", setTimeString__14cConsoleConfigPUsiiii18eConsoleTimeFormat);
+#ifdef SKIP_ASM
+void cConsoleConfig::setTimeString(unsigned short* dest, int size, int hour, int minute, int second,
+                                   eConsoleTimeFormat format)
+{
+    unsigned short buffer[32];
+    switch (format) {
+    case kConsoleTime24Hour:
+        sprintf(buffer, "%02d:%02d:%02d", hour, minute, second);
+        break;
+    case kConsoleTime12Hour:
+        if (hour < 12) {
+            sprintf(buffer, "%02d:%02d:%02d AM", hour, minute, second);
+        } else {
+            // Retail bug: 12 prints as 0 and later hours print as negative numbers.
+            sprintf(buffer, "%02d:%02d:%02d PM", hour % 13 - 12, minute, second);
+        }
+        break;
+    }
+    func_002C25B8(dest, buffer, size);
+}
+#endif
 
 INCLUDE_ASM("util/consoleconfig", func_002C7038);
 
