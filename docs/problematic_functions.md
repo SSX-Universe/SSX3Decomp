@@ -457,3 +457,10 @@ check_func reports four rows (apart from the trailing nop), but the instruction 
 case reuses the `lui` of `mSectionMap` from a register, splat leaves the low half as the number 0x2168, while
 ours is `%lo(_11cSectionMan$mSectionMap)` (0x00442168), so objdiff compares an immediate with a relocation.
 
+## main/ssxapp: initLocale__7cSSXApp (99.85%)
+
+Same behaviour. At the `FELocale->setLanguage(...)` call retail adds 0x1C to the vtable pointer before the options
+copy and later loads 0(a4); this build adds 0x18 and loads 4(a4). Same quirk (in the other direction) as
+cUIAnimation::updateThing. Tried: a base-class cast, a char cast, a reference or pointer local for the locale,
+getFELocale(), a getLanguage() accessor returning char or unsigned int (all 99.85%), the interface without a
+local (60.55%), copying the options into a local first (0%).

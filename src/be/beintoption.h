@@ -42,6 +42,7 @@ public:
     void defaultSound();
 
     static cBEOptionInterface* getThis();
+    tBEOptionDB getOptions() const { return mOption; }
 
     static cBEOptionInterface* instance;
     static tBEOptionDB mOption;
