@@ -45,7 +45,7 @@ INCLUDE_ASM("fe/ovstateprofile", displayOff__16cOVState_PROFILE);
 // Turns the display back on if the card is usable again; otherwise greys out the six player entries.
 void cOVState_PROFILE::displayOff()
 {
-    if (unknownSlot42() && SSXApp->getMCManager()->mpMemCard->IsAvailable()) {
+    if (displayFileOK() && SSXApp->getMCManager()->mpMemCard->IsAvailable()) {
         triggerDisplayState(3);
         displayOn();
     } else {
