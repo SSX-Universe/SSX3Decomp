@@ -46,6 +46,7 @@ public:
     void calcLatency();
     void updateTimeout();
     float getLatency();
+    bool isOverlayTimeout() const { return mOverlayTimeout == 0; }
 
     // PS2 names are placed by the PSP member order: bools are 4 bytes and the player arrays have 2 entries.
     /* 0x000 */ bool mConnected;
@@ -58,7 +59,7 @@ public:
     /* 0x03C */ char Unknown03C[0xC];
     /* 0x048 */ bool mAlone;
     /* 0x04C */ char Unknown04C[0x18];
-    /* 0x064 */ int mOverlayTimeout;
+    /* 0x064 */ int mOverlayTimeout; // PSP 0x9C
     /* 0x068 */ int mPauseTimeout;
     /* 0x06C */ int mChannel; // the comm system channel (descriptive name)
     /* 0x070 */ tGameComm mState;

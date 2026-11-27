@@ -110,6 +110,7 @@ public:
     virtual ~cKeyboardPopup();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);
+    virtual void onUpdate();
 
     void updateCursor();
     void setScale(cUIText* pText);
@@ -153,6 +154,8 @@ public:
     /* 0x42C */ unsigned int muiStatic;
     /* 0x430 */ char Unknown430[0x8];
     /* 0x438 */ bool mbReferEventsToParent;
+    /* 0x43C */ int meType; // eKeyboardType
+    /* 0x440 */ bool mbCallParentsUpdate;
 };
 
 #endif /* FE_FEFULLKEYBOARD_H */
