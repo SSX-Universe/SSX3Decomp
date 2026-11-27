@@ -2,6 +2,7 @@
 #include "ui/uilistbox.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
+#include "ui/uitext.h"
 #include "bx/memman.h"
 #include "ustr.h"
 #include <string.h>
@@ -55,6 +56,18 @@ INCLUDE_ASM("ui/uilistbox", updateLocale__10cUIListBox);
 INCLUDE_ASM("ui/uilistbox", render2D__10cUIListBoxff);
 
 INCLUDE_ASM("ui/uilistbox", addEntryByAsciiString__10cUIListBoxPCcPv);
+#ifdef SKIP_ASM
+// Adds an entry with a Unicode copy of the string. Nothing checks that the 32 entries aren't full.
+unsigned char cUIListBox::addEntryByAsciiString(const char* ascii, void* data)
+{
+    unsigned short* unicode = new ("UILBAscii", 0x100, 0) unsigned short[strlen(ascii) + 1];
+    UIAsciiToUnicode(unicode, ascii);
+    mpEntries[mNumEntries].mpAsciiString = ascii;
+    mpEntries[mNumEntries].mpString = unicode;
+    mpEntries[mNumEntries].mpData = data;
+    return mNumEntries++;
+}
+#endif
 
 INCLUDE_ASM("ui/uilistbox", func_0039A4B0);
 
