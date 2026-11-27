@@ -23,6 +23,17 @@ public:
 
 void BXsrand(unsigned int seed);
 unsigned int BXrand();
+// A random float in [0, range), from the mantissa of a BXrand value. The PSP build's inline is
+// frand(lo, hi); retail PS2 has no add of the low bound, so this takes only the range.
+inline float frand(float range)
+{
+    union {
+        unsigned int i;
+        float f;
+    } value;
+    value.i = (BXrand() & 0x7FFFFF) | 0x3F800000;
+    return (value.f - 1.0f) * range;
+}
 unsigned int AIrand();
 float AIfrand(float lo, float hi);
 float AIrangernd(float c, float r);
