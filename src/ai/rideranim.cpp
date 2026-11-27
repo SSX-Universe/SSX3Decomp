@@ -102,6 +102,21 @@ int cRiderAnim::onUpdateASYNC_UBERGRIND(cAnimSequencer* sequencer, cAnimSequence
 #endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_PREWIND__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+#ifdef SKIP_ASM
+// The wind-up animation follows the stronger of the two prewinds; only its weight is advanced by time.
+int cRiderAnim::onUpdateASYNC_PREWIND(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+{
+    float spin = EA::Math::fAbs(Rider->PrewindSpin.Value);
+    float flip = EA::Math::fAbs(Rider->PrewindFlip.Value);
+    float prewind = flip < spin ? spin : flip;
+    sequence->setSubAnimTime(0, prewind * sequence->getTotalTime(0));
+    if (sequence->updateWeight(time * (1.0f / 60.0f))) {
+        sequencer->expire(sequence);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_AIR_ADJ__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
