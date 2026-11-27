@@ -8,4 +8,8 @@
 class cPlayer : public cRiderHandler {
 };
 
+// A rider run by a mission (PSP name); no members of its own are declared.
+class cMissionRider : public cPlayer {
+};
+
 #endif /* AI_PLAYER_H */

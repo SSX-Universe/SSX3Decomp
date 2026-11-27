@@ -65,6 +65,7 @@ public:
     void initComputerRiders();
     void initMissionRiders();
     void reinitMissionRiders();
+    cMissionRider* getMissionRider(int index) { return MissionRiders[index]; }
     void purgeMissionRiders();
     void loadRiders();
     void updateOverlapList();
