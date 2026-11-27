@@ -46,6 +46,7 @@ public:
     unsigned int syncCheckSum();
     int getNumPlayers() { return NumberOfPlayersAllocated; }
     int getAITick() { return AITick; }
+    cDangerMan* getDangerMan() const { return DangerMan; }
     cRider* getRider(int index) { return Riders[index]; }
     int getNumRiders() const { return NumberOfRidersAllocated; }
     cFocusMan* getFocusMan() { return FocusMan; }

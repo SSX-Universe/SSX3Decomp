@@ -35,6 +35,7 @@ enum eUpdateState { keUpdateState_Unknown = 0 };
 
 class cSSXAudio {
 public:
+    void Avalanche(bool active);
     bool ReplayMode();
     void RestartEvent();
     void ResumeSFX();

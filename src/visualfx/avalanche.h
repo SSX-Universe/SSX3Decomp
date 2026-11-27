@@ -50,6 +50,7 @@ struct tActiveAvalancheNode {
 // A playing avalanche (PSP layout). Only the members used by decompiled code are declared.
 struct tActiveAvalanche {
     void buildArray();
+    void end();
 
     /* 0x0 */ tAvalanche* m_avalanche;
     /* 0x4 */ tActiveAvalancheNode* m_activeNodeList;
