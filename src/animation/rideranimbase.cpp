@@ -155,6 +155,24 @@ float cRiderAnimBase::getAIAnimDuration(tAIAnimID anim) const
 #endif
 
 INCLUDE_ASM("animation/rideranimbase", getAIAnimEventTime__C14cRiderAnimBase9tAIAnimIDi);
+#ifdef SKIP_ASM
+// The time of a tag of an AI anim's animation: 0 if the anim has no animation, -1 if it lacks the tag.
+float cRiderAnimBase::getAIAnimEventTime(tAIAnimID anim, int tag) const
+{
+    tGameAnimDataID id = mapAIDToGAD(anim);
+    if (id == kGAD_Invalid) {
+        return 0.0f;
+    }
+    tAnimID animID = cGameAnimMap::TheGameAnimMap->getMap(id);
+    float time;
+    if (tag < cAnimDataBase::TheAnimDataBase->getNumTags(animID)) {
+        time = cAnimDataBase::TheAnimDataBase->getTagTime(animID, tag);
+    } else {
+        time = -1.0f;
+    }
+    return time;
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", play__14cRiderAnimBase9tAIAnimIDbf);
 

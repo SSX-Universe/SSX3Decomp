@@ -114,6 +114,7 @@ public:
     virtual void unknownSlot3();
     virtual tGameAnimDataID mapAIDToGAD(tAIAnimID anim) const;
     float getAIAnimDuration(tAIAnimID anim) const;
+    float getAIAnimEventTime(tAIAnimID anim, int tag) const;
     void changeHeadingOffset(float heading);
     void changeOrientationOffset(const tPose& offset);
 
