@@ -40,13 +40,37 @@ INCLUDE_ASM("world/chunkresolve", resolveParticleModel__13cChunkResolveP20tParti
 #ifdef SKIP_ASM
 bool cChunkResolve::resolveParticleModel(tParticleModelRecord* model)
 {
-    model->m_pParticleMeshes += (int)model;
+    model->m_ParticleMeshHeirarchy.m_iMeshHeirarchy += (int)model;
     resolveParticleModelHeirarchy(model);
     return true;
 }
 #endif
 
 INCLUDE_ASM("world/chunkresolve", resolveParticleModelHeirarchy__13cChunkResolveP20tParticleModelRecord);
+#ifdef SKIP_ASM
+// Resolves each node of the hierarchy; a node without its own matrix gets the identity.
+bool cChunkResolve::resolveParticleModelHeirarchy(tParticleModelRecord* model)
+{
+    int numMeshes = model->m_iNumParticleMeshes;
+    tParticleMeshHeirarchyRecord* node = model->m_ParticleMeshHeirarchy.m_pMeshHeirarchy;
+    for (int i = 0; i < numMeshes; i++, node++) {
+        if (node->m_ParticleMesh.m_iParticleMesh != 0) {
+            node->m_ParticleMesh.m_iParticleMesh += reinterpret_cast<int>(model);
+            resolveParticleMesh(node->m_ParticleMesh.m_pParticleMesh);
+        }
+        if (node->m_ParticleMeshMatrix.m_uiMatrix == 0xFFFFFFFF) {
+            node->m_ParticleMeshMatrix.m_pMatrix = &t4Matrix::Identity;
+        } else {
+            node->m_ParticleMeshMatrix.m_uiMatrix += reinterpret_cast<int>(model);
+        }
+        if (node->m_ParticleMeshAnim.m_iAnim != 0) {
+            node->m_ParticleMeshAnim.m_iAnim += reinterpret_cast<int>(model);
+            resolveAnimation(node->m_ParticleMeshAnim.m_pAnim, 0);
+        }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", resolveParticleMesh__13cChunkResolveP19tParticleMeshRecord);
 #ifdef SKIP_ASM
