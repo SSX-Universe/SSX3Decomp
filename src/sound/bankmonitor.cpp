@@ -1,6 +1,7 @@
 #include "common.h"
 #include "eamath.h"
 #include "sound/bankmonitor.h"
+#include "sound/streamsys.h"
 
 INCLUDE_ASM("sound/bankmonitor", func_002AB9E0);
 
@@ -104,6 +105,32 @@ void cBankMonitorInstance::SetLastDistance(cBankMonitor* monitor)
 #endif
 
 INCLUDE_ASM("sound/bankmonitor", PosUpdate__20cBankMonitorInstanceii);
+#ifdef SKIP_ASM
+// Repositions the sound, skipping azimuth changes smaller than 512.
+void cBankMonitorInstance::PosUpdate(int azimuth, int elevation)
+{
+    int delta = azimuth - mLastAzimuth;
+    if (delta > -512 && delta < 512) {
+        return;
+    }
+    mLastAzimuth = azimuth;
+    switch (mMonitorType) {
+    case 1:
+        SNDSYS_entercritical();
+        SND3dpos(mHandle, azimuth, elevation);
+        SNDSYS_leavecritical();
+        break;
+    case 2:
+        SNDSYS_entercritical();
+        SNDMIDI_azimuth(mHandle, azimuth);
+        SNDSYS_leavecritical();
+        break;
+    case 3:
+        mStream->Set3DPosition(azimuth, elevation);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", PitchUpdate__20cBankMonitorInstancei);
 
