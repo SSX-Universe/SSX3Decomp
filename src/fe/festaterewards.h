@@ -29,4 +29,24 @@ public:
     virtual void onCreateScreen();
 };
 
+// One reward icon (PSP layout). Size 0xC.
+struct tIconInfo {
+    /* 0x0 */ char mName[5];
+    /* 0x8 */ int mID;
+};
+
+// The base of the reward gallery screens. Only what decompiled code uses is declared.
+class cFEStateRewardGalleryBase : public cUIState {
+public:
+    virtual void onCreateScreen();
+    // Unnamed; see docs/unnamed_symbols.md.
+    void func_001D0180();
+    void func_001CFE60();
+
+    /* 0x048 */ int mLoadingState;
+    /* 0x04C */ char Unknown04C[0x2C];
+    /* 0x078 */ int mNumIcons;
+    /* 0x07C */ tIconInfo mIcons[180];
+};
+
 #endif /* FE_FESTATEREWARDS_H */

@@ -63,7 +63,25 @@ INCLUDE_RODATA("fe/festaterewards", D_00466D50);
 
 INCLUDE_ASM("fe/festaterewards", func_001CEEA0);
 
-INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_onCreateScreen);
+INCLUDE_ASM("fe/festaterewards", onCreateScreen__25cFEStateRewardGalleryBase);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryBase::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("129 rewardgallery"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    for (int i = 0; i < 180; i++) {
+        mIcons[i].mName[0] = 0;
+        mIcons[i].mID = -1;
+    }
+    mNumIcons = 0;
+    func_001D0180();
+    if (((mLoadingState >> 3) & 1) == 0) {
+        func_001CFE60();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001CF168);
 
@@ -125,7 +143,7 @@ INCLUDE_ASM("fe/festaterewards", func_001CFD18);
 
 INCLUDE_ASM("fe/festaterewards", func_001CFDD0);
 
-INCLUDE_ASM("fe/festaterewards", func_001CFE60);
+INCLUDE_ASM("fe/festaterewards", func_001CFE60__25cFEStateRewardGalleryBase);
 
 INCLUDE_ASM("fe/festaterewards", func_001CFF10);
 
@@ -133,7 +151,7 @@ INCLUDE_ASM("fe/festaterewards", func_001CFFF8);
 
 INCLUDE_ASM("fe/festaterewards", func_001D00C0);
 
-INCLUDE_ASM("fe/festaterewards", func_001D0180);
+INCLUDE_ASM("fe/festaterewards", func_001D0180__25cFEStateRewardGalleryBase);
 
 INCLUDE_ASM("fe/festaterewards", func_001D0238);
 
