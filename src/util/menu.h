@@ -507,6 +507,22 @@ public:
     /* 0x640 */ cRGBTitleMenuItem Title;
 };
 
+// An expandable item editing a t3Vector through three cFloatMenuItems. Size 0x674.
+class cVectorMenuItem : public cExpandMenuItem {
+public:
+    cVectorMenuItem(int id, t3Vector* vector, float min, float max, const char* caption);
+    tMIR input();
+
+    /* 0x5AC */ t3Vector* Vector;
+    /* 0x5B0 */ float Min; // not set by the PS2 constructor
+    /* 0x5B4 */ float Max; // not set by the PS2 constructor
+    /* 0x5B8 */ cFloatMenuItem X;
+    /* 0x5EC */ cFloatMenuItem Y;
+    /* 0x620 */ cFloatMenuItem Z;
+    /* 0x654 */ cVectorTitleMenuItem Title;
+    /* 0x670 */ bool Normalize;
+};
+
 inline cFont& cMenuItem::getFont()
 {
     return *Menu->MenuSys->Font;
