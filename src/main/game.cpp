@@ -22,6 +22,8 @@
 #include "fe/felocale.h"
 #include "fe/ovstates.h"
 #include "main/bxloadindicator.h"
+#include "main/streampause.h"
+#include "argb.h"
 #include "render/bezierman.h"
 #include "render/graphicsman.h"
 #include "sound/icepick/worldtriggermanager.h"
@@ -230,6 +232,27 @@ void func_00230E90() {}
 #endif
 
 INCLUDE_ASM("main/game", loseFocus__5cGame);
+#ifdef SKIP_ASM
+// Once the streamer is flushed and the fade is over, clears the screen to black and shuts the in-game
+// systems down.
+bool cGame::loseFocus()
+{
+    if (!StreamPause->Flush()) {
+        return false;
+    }
+    if (!cFadeScreen::loseFocus()) {
+        return false;
+    }
+    cGraphicsMan::TheGraphicsMan->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
+    cGraphicsMan::TheGraphicsMan->mNumViews = 1;
+    cDepthFog::Enable() = false;
+    cScreenTint::Enable() = false;
+    cLightGlow::Enable() = false;
+    ScriptEngine->DeInit();
+    LoadIndicator->DeInit();
+    return true;
+}
+#endif
 
 INCLUDE_ASM("main/game", updateState__5cGame);
 
