@@ -1,6 +1,8 @@
 #include "common.h"
 #include "object/spline3d.h"
 #include "replay/frameptr.h"
+#include "util/objectinterface.h"
+#include "world/worldcache.h"
 
 INCLUDE_ASM("object/spline3d", calcLength__7cSpline);
 #ifdef SKIP_ASM
@@ -25,4 +27,16 @@ void cSpline::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/spline3d", readFromReplayFrame__7cSplineP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// Reads the spline ID and segment number back, then finds that segment again.
+void cSpline::readFromReplayFrame(cBxReplayFrame* data)
+{
+    data->read(reinterpret_cast<char*>(this), 8);
+    Seg = cObjectInterface::getWorld()->getSplineResource(SplineId)->mpStartSegment;
+    for (int i = 0; i < SegNum; i++) {
+        Seg = Seg->getNextSegment();
+    }
+    Length = calcLength();
+}
+#endif
 

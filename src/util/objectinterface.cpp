@@ -48,7 +48,7 @@ INCLUDE_ASM("util/objectinterface", func_002D1B58);
 
 INCLUDE_ASM("util/objectinterface", func_002D1BA0);
 
-INCLUDE_ASM("util/objectinterface", func_002D1BD8);
+INCLUDE_ASM("util/objectinterface", getWorld__16cObjectInterface);
 
 INCLUDE_ASM("util/objectinterface", getNash__16cObjectInterface);
 #ifdef SKIP_ASM

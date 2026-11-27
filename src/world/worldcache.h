@@ -16,6 +16,7 @@ struct tPatchRecord {
 // Streams the world's chunks. Only the members used by decompiled code are declared.
 class tStreamDataHeader;
 class cChunkResolve;
+struct tSplineRecord;
 
 // A block of world memory (PSP layout, bool is 4 bytes on the PS2).
 struct tWorldMemBlock {
@@ -88,6 +89,7 @@ public:
 enum eBxStreamDataType {
     kBxStreamData_Patch = 1,
     kBxStreamData_Model = 2,
+    kBxStreamData_Spline = 8,
     kBxStreamData_Num = 28,
 };
 
@@ -156,6 +158,14 @@ public:
         }
         return static_cast<tModelRecord*>(table->get(kBxStreamData_Model, id.m_Index));
     }
+    tSplineRecord* getSpline(tResourceID id) const
+    {
+        cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
+        if (table == 0) {
+            return 0;
+        }
+        return static_cast<tSplineRecord*>(table->get(kBxStreamData_Spline, id.m_Index));
+    }
     unsigned int getNumPatches(unsigned int section) const
     {
         return mp_DataHeader->m_pSection[section].m_iTable[kBxStreamData_Patch];
@@ -215,6 +225,11 @@ public:
 inline tModelRecord* cWorld::getModelResource(tResourceID id)
 {
     return m_pWorldCache->getModel(id);
+}
+
+inline tSplineRecord* cWorld::getSplineResource(tResourceID id)
+{
+    return m_pWorldCache->getSpline(id);
 }
 
 #endif /* WORLD_WORLDCACHE_H */
