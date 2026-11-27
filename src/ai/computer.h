@@ -56,6 +56,7 @@ public:
     void resetCounters();
     bool checkForReset();
     bool checkForBoardPress(bool& press);
+    bool shouldRiderUber();
     bool shouldRiderTweak();
     bool shouldRiderGrab();
     bool shouldRiderWipeout();

@@ -9,6 +9,8 @@
 #include "ai/ai.h"
 #include "bx/bxutil.h"
 #include "replay/frameptr.h"
+#include "be/beintnewrace.h"
+#include "be/be.h"
 
 INCLUDE_ASM("ai/computer", __9cComputerb);
 
@@ -134,6 +136,22 @@ bool cComputer::shouldRiderWipeout()
 #endif
 
 INCLUDE_ASM("ai/computer", shouldRiderUber__9cComputer);
+#ifdef SKIP_ASM
+// With uber grabs allowed (and not at location 14), the trick difficulty is the chance of one.
+bool cComputer::shouldRiderUber()
+{
+    if (!isUberGrabAllowed()) {
+        return false;
+    }
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (race->getLocationID() == 14) {
+        return false;
+    }
+    unsigned int roll = AIrand();
+    float chance = mTrickDifficulty * 100.0f;
+    return roll % 100 < chance;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", shouldRiderTweak__9cComputer);
 #ifdef SKIP_ASM
