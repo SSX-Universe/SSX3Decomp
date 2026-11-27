@@ -145,6 +145,14 @@ public:
     // vtable pointer at 0x10
 };
 
+class cScriptObjCamera;
+
+// An algorithm driven by a script camera. Only the methods used by decompiled code are declared.
+class cScriptAlgorithm : public cCameraAlgorithm {
+public:
+    cScriptObjCamera* getScriptObj();
+};
+
 // A camera with a position, pitch and heading. Size 0x40.
 class cBasicCameraAlgorithm : public cCameraAlgorithm {
 public:
