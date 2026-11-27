@@ -79,6 +79,7 @@ public:
     cMissionRider* getMissionRider(int index) { return MissionRiders[index]; }
     void purgeMissionRiders();
     void loadRiders();
+    void loadAnims();
     void updateOverlapList();
     void resetRidersStatTotals();
     void setPodiumActorList(eBECharacters* list);
