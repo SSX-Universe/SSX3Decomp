@@ -262,6 +262,17 @@ INCLUDE_ASM("wscript/wscriptman", runScript__11cWScriptManRC11tResourceID);
 INCLUDE_ASM("wscript/wscriptman", func_00309D20);
 
 INCLUDE_ASM("wscript/wscriptman", isFunc__C11cWScriptManUiUi);
+#ifdef SKIP_ASM
+// Whether the section's global script table holds a function at this index.
+bool cWScriptMan::isFunc(unsigned int sectionId, unsigned int funcId) const
+{
+    if (GlobalTables[sectionId]) {
+        luno::cLunoVar index(funcId);
+        return GlobalTables[sectionId]->get(index).isFunc();
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", runFunc__11cWScriptManUiUi);
 

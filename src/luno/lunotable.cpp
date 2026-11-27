@@ -93,7 +93,7 @@ luno::cLunoTable& luno::cLunoTable::operator=(const luno::cLunoTable& other)
 
 INCLUDE_ASM("luno/lunotable", func_002250E0);
 
-INCLUDE_ASM("luno/lunotable", func_00225248);
+INCLUDE_ASM("luno/lunotable", get__CQ24luno10cLunoTableRCQ24luno8cLunoVar);
 
 INCLUDE_ASM("luno/lunotable", luno_cLunoTable_set);
 
@@ -125,7 +125,7 @@ INCLUDE_ASM("luno/lunotable", func_00226610);
 
 INCLUDE_ASM("luno/lunotable", func_00226618);
 
-INCLUDE_ASM("luno/lunotable", func_00226620);
+INCLUDE_ASM("luno/lunotable", castIndex__CQ24luno8cLunoVar);
 
 INCLUDE_ASM("luno/lunotable", func_00226628);
 

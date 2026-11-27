@@ -165,6 +165,7 @@ public:
     void doOnExpireScript(tInstanceRecord* instance);
     void updateMissionPoints(int points, int goal);
     int getBeing() const { return Being; }
+    bool isFunc(unsigned int sectionId, unsigned int funcId) const;
     void purgeGlobalTables();
     void unloadSection(unsigned int sectionId);
     void activeSection(unsigned int sectionId);
