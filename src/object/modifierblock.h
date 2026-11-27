@@ -19,6 +19,7 @@ class cUVScrollModifier {
 public:
     cUVScrollModifier(const tAddUVScrollData& data);
     void update();
+    void signal(int signal, float value);
 
     /* 0x00 */ char Unknown00[0x50];
 };
@@ -28,6 +29,7 @@ class cTexFlipModifier {
 public:
     cTexFlipModifier(const tAddTexFlipData& data, tInstanceRecord* instance);
     void update();
+    void signal(int signal, float value);
 
     /* 0x00 */ char Unknown00[0xE8];
 };
