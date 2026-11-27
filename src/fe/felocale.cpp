@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "fe/felocale.h"
 #include "util/localefile.h"
 #include <string.h>
@@ -26,6 +27,20 @@ void cFELocale::deleteAllFiles()
 #endif
 
 INCLUDE_ASM("fe/felocale", addFile__9cFELocalec);
+#ifdef SKIP_ASM
+// The string table paths and their language numbers, by file number (the real names aren't known).
+extern const char* D_00441138[];
+extern char D_00441188[];
+
+// Loads a string table if it isn't loaded yet.
+void cFELocale::addFile(char file)
+{
+    if (file >= 0 && !mpLocaleFile[file]) {
+        mpLocaleFile[file] = new ("LocaleFile", 0, 0) cLocaleFile;
+        mpLocaleFile[file]->InitLocale(D_00441138[file], D_00441188[file]);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/felocale", deleteFile__9cFELocalec);
 #ifdef SKIP_ASM
