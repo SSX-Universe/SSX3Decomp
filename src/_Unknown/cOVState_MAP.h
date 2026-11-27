@@ -36,6 +36,8 @@ public:
     /* 0xD8 */ int mSelectedSessionPoint;
     /* 0xDC */ bool mScreenExiting;
     /* 0xE0 */ cUIIcon* mpPlayerIcon;
+    /* 0xE4 */ cUIIcon* mpSessionIcons[8];       // PSP 0xC0
+    /* 0x104 */ cUIIcon* mpSessionHighlights[8]; // PSP 0xE0
 };
 
 #endif /* COVSTATE_MAP_H */
