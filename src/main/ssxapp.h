@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "bx/appman.h"
+#include "bx/bxstring.h"
 
 class cGame;
 class cLoadIndicator;
@@ -22,6 +23,7 @@ class cConsoleConfig;
 
 class cSSXApp : public cAppMan {
 public:
+    cSSXApp();
     virtual ~cSSXApp();
     virtual void loadexecpurge();
     virtual void init(int argc, char** argv);
@@ -50,7 +52,11 @@ public:
     cFEAsyncManager* GetFEAsyncManager() { return FEAsyncManager; }
 
     /* 0x60 */ bool UseRealFE; // PSP 0x62
-    /* 0x64 */ char Unknown64[0x14];
+    /* 0x64 */ int Unknown64;
+    /* 0x68 */ int Unknown68;
+    /* 0x6C */ int Unknown6C;
+    /* 0x70 */ int Unknown70;
+    /* 0x74 */ int Unknown74;
     /* 0x78 */ cBE* BE; // PSP 0x70
     /* 0x7C */ cAptFE* m_pAptFE;  // PSP 0x80
     /* 0x80 */ cDebugFE* DebugFE; // PSP 0x84
@@ -63,9 +69,20 @@ public:
     /* 0xA4 */ cLoadIndicator* LoadIndicator; // PSP name from its accessor
     /* 0xA8 */ cInputPad* InputPads[2]; // PSP 0xAC has one
     /* 0xB0 */ cInput* Inputs[2]; // PSP 0xB0, which has 1
-    /* 0xB8 */ char UnknownB8[0x8];
+    /* 0xB8 */ void* InputMaps[2]; // cInputMap* in the PSP build
     /* 0xC0 */ cGameModeMan* GameModeMan; // PSP 0xBC
-    /* 0xC4 */ char UnknownC4[0x58];
+    /* 0xC4 */ cBXString UserName; // these three: PSP names
+    /* 0xC8 */ cBXString Password;
+    /* 0xCC */ cBXString CommandLineTrack;
+    /* 0xD0 */ int UnknownD0;
+    /* 0xD4 */ int UnknownD4;
+    /* 0xD8 */ int UnknownD8;
+    /* 0xDC */ int UnknownDC;
+    /* 0xE0 */ int UnknownE0;
+    /* 0xE4 */ int UnknownE4;
+    /* 0xE8 */ int UnknownE8;
+    /* 0xEC */ int UnknownEC[11];
+    /* 0x118 */ int Unknown118;
     /* 0x11C */ cFEAsyncManager* FEAsyncManager; // PSP name from its accessor
 };
 
