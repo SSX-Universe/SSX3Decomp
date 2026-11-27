@@ -2,6 +2,7 @@
 #define LUNO_LUNOTABLE_H
 
 #include "common.h"
+#include "luno/lunofunc.h"
 
 class cBxReplayFrame;
 
@@ -37,6 +38,7 @@ public:
     void constructTable(int size);
     void destroyTable();
     void writeToReplayFrame(cBxReplayFrame* frame, const char* scriptBase) const;
+    void readFromReplayFrame(cBxReplayFrame* frame, const char* scriptBase);
     const cLunoVar& get(const cLunoVar& index) const;
 
     /* 0x0 */ cLunoTableData* Data;
@@ -67,6 +69,33 @@ public:
     ~cLunoVar();
     unsigned int* castIndex() const; // the value's address; returns this
     bool isFunc() const { return Type == kLunoVarFunc; }
+    cLunoTable* castTable() { return reinterpret_cast<cLunoTable*>(this); }
+    cLunoFunc* castFunc() { return reinterpret_cast<cLunoFunc*>(this); }
+    // Releases a table value and leaves the value nil.
+    void remove()
+    {
+        if (Type == kLunoVarTable) {
+            castTable()->~cLunoTable();
+        }
+        Type = kLunoVarNil;
+        Int = 0;
+    }
+    const cLunoVar& operator=(const cLunoTable& table)
+    {
+        remove();
+        *castTable() = table;
+        Type = kLunoVarTable;
+        return *this;
+    }
+    const cLunoVar& operator=(const cLunoFunc& func)
+    {
+        remove();
+        *castFunc() = func;
+        Type = kLunoVarFunc;
+        return *this;
+    }
+    // Reads a saved value; a script function's chunk is saved as its offset from scriptBase.
+    void readFromReplayFrame(cBxReplayFrame* frame, const char* scriptBase);
 
     // Equality across the numeric types: an int compares with a float or an index by value.
     bool operator==(const cLunoVar& other) const
