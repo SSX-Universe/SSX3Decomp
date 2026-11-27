@@ -2,6 +2,8 @@
 #include "bx/memman.h"
 #include "ai/rideranim.h"
 #include "animation/animsequencer.h"
+#include "animation/animdatabase.h"
+#include "animation/gameanimmap.h"
 
 INCLUDE_ASM("animation/rideranimbase", getAnimPlayAttr__15cAIAnimEventMap9tAIAnimID);
 #ifdef SKIP_ASM
@@ -100,6 +102,19 @@ INCLUDE_ASM("animation/rideranimbase", setupAnimation__14cRiderAnimBaseb);
 INCLUDE_ASM("animation/rideranimbase", getAIAnimFrame__14cRiderAnimBase9tAIAnimIDfG7tAnimID);
 
 INCLUDE_ASM("animation/rideranimbase", getAIAnimDuration__C14cRiderAnimBase9tAIAnimID);
+#ifdef SKIP_ASM
+float cRiderAnimBase::getAIAnimDuration(tAIAnimID anim) const
+{
+    tGameAnimDataID id = mapAIDToGAD(anim);
+    float duration;
+    if (id != kGAD_Invalid) {
+        duration = cAnimDataBase::TheAnimDataBase->getLength(cGameAnimMap::TheGameAnimMap->getMap(id));
+    } else {
+        duration = 0.0f;
+    }
+    return duration;
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", getAIAnimEventTime__C14cRiderAnimBase9tAIAnimIDi);
 
