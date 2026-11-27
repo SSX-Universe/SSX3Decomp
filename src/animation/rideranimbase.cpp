@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "ai/rideranim.h"
+#include "animation/animmodel.h"
 #include "animation/animsequencer.h"
 #include "animation/animdatabase.h"
 #include "animation/gameanimmap.h"
@@ -87,6 +88,18 @@ cAnimSequence* cRiderAnimBase::getCurrentAnimSequence(tAIAnimSequencerID sequenc
 #endif
 
 INCLUDE_ASM("animation/rideranimbase", changeHeadingOffset__14cRiderAnimBasef);
+#ifdef SKIP_ASM
+// Turns the orientation offset about the vertical axis.
+void cRiderAnimBase::changeHeadingOffset(float heading)
+{
+    tPose offset;
+    offset.P = t4Vector::Origin;
+    tquat rotation;
+    rotation.setAxisAngle(t4Vector::ZAxis, -heading);
+    offset.Q = rotation;
+    changeOrientationOffset(offset);
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", changeOrientationOffset__14cRiderAnimBaseRC5tPose);
 
