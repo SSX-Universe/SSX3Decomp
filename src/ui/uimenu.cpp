@@ -81,6 +81,29 @@ void cUIMenu::setScrollableMenu(unsigned char numItems)
 INCLUDE_ASM("ui/uimenu", func_0039B7A8);
 
 INCLUDE_ASM("ui/uimenu", findFirstHighlightable__7cUIMenuUc);
+#ifdef SKIP_ASM
+// The first item from start (0xFF means the top) that can take the highlight, or 0xFF. In a scrolling menu the
+// screen's state is asked about each item (widget event 1); otherwise static items are skipped.
+unsigned char cUIMenu::findFirstHighlightable(unsigned char start)
+{
+    if (start == 0xFF) {
+        start = 0;
+    }
+    for (unsigned char i = start; i < mScrollItemNum; i++) {
+        cUIThing* item = static_cast<cUIThing*>(mList.getByIndex(i));
+        if (mScrollMenu) {
+            if (getScreen()->getParentState()->onWidgetMenu(this, 1, i)) {
+                return i;
+            }
+        } else {
+            if (!item->isStatic()) {
+                return i;
+            }
+        }
+    }
+    return 0xFF;
+}
+#endif
 
 INCLUDE_ASM("ui/uimenu", func_0039B878);
 
