@@ -140,7 +140,7 @@ public:
     virtual ~cVidEngine();
     bool ReadyVideo(const char* fileName);
     void RenderVideo();
-    void PlayVideo();
+    bool PlayVideo();
     void UpdateVideo();
     void ResetVideoEngine();
 
