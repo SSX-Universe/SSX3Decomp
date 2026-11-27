@@ -70,6 +70,22 @@ cPreStartScreen::cPreStartScreen()
 INCLUDE_ASM("main/loadscreens", update__15cPreStartScreen);
 
 INCLUDE_ASM("main/loadscreens", render__15cPreStartScreen);
+#ifdef SKIP_ASM
+// Draws the load indicator over a black screen once the renderer is ready. The PSP build clears to white.
+bool cPreStartScreen::render()
+{
+    bool drawn;
+    if (cGraphicsMan::TheGraphicsMan->IsRenderReady()) {
+        cGraphicsMan::TheGraphicsMan->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
+        SSXApp->getLoadIndicator()->render();
+        cGraphicsMan::TheGraphicsMan->DrawFrame();
+        drawn = true;
+    } else {
+        drawn = false;
+    }
+    return drawn;
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", func_00232510);
 
