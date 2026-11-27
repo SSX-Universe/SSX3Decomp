@@ -27,6 +27,10 @@ public:
     // Marks the song bought, charging for it if charge is set; returns the money left.
     int buySong(int profile, int character, int song, bool charge) const;
     int getTotalNumPosters() const;
+    int getTotalNumTradingCards() const;
+    // Marks the trading card owned, charging for it if charge is set; returns the money left. Owning every
+    // card also gives cheat character 17.
+    int buyTradingCard(int profile, int character, int card, bool charge) const;
     int buyCheatChar(int profile, int character, int cheatChar, bool charge) const;
     // Marks the poster owned, charging for it if charge is set; returns the money left. Owning every poster
     // also gives cheat character 20.
