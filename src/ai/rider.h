@@ -48,6 +48,15 @@ struct cSlider {
     /* 0x8 */ float Terminus;
 };
 
+// How a rider is pressing on the board (PSP values).
+enum ePressMode {
+    kPM_None = 0,
+    kPM_Nose = 1,
+    kPM_Tail = 2,
+    kPM_SkiPivot = 3,
+    kPM_Num = 4,
+};
+
 // The rider's state, cRider's first base. Size 0x6C0 (up to the cBeing base).
 class cRiderState {
 public:
@@ -78,7 +87,9 @@ public:
     /* 0x308 */ char Unknown308[0x18];
     /* 0x320 */ bool IsRidingFakie; // PSP 0xF40
     /* 0x324 */ bool IsGoofyStance; // PSP 0xF41
-    /* 0x328 */ char Unknown328[0x3C];
+    /* 0x328 */ char Unknown328[0x8];
+    /* 0x330 */ ePressMode PressMode; // PSP 0xF4C
+    /* 0x334 */ char Unknown334[0x30];
     /* 0x364 */ unsigned int mAnimFilter;
     /* 0x368 */ char Unknown368[0x98];
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
