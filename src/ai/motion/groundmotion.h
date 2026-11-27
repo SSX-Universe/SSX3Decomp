@@ -22,6 +22,8 @@ public:
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();
+    // The push of the snow at a depth (positive is above the surface). The last argument is unused.
+    float getSnowForce(const tSurfData* surfData, float depth, float depthSpeed, float arg3);
 };
 
 #endif /* AI_MOTION_GROUNDMOTION_H */

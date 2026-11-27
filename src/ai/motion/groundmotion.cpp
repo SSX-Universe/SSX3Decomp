@@ -32,6 +32,27 @@ void cGroundMotion::gainFocus(eMotionState prev)
 #endif
 
 INCLUDE_ASM("ai/motion/groundmotion", getSnowForce__13cGroundMotionPC9tSurfDatafff);
+#ifdef SKIP_ASM
+float cGroundMotion::getSnowForce(const tSurfData* surfData, float depth, float depthSpeed, float arg3)
+{
+    float force;
+    if (depth > 0.0f) {
+        force = surfData->Gravity * (depth * -0.033333f);
+        if (depthSpeed > 0.0f) {
+            force -= surfData->PowderDamping * depthSpeed;
+        }
+    } else if (depth > -PowderDepth1G) {
+        force = -surfData->Gravity * depth / PowderDepth1G;
+        force -= surfData->PowderDamping * depthSpeed;
+    } else {
+        depth = -PowderDepth3G >? depth;
+        force = surfData->Gravity * (1.0f - (depth + PowderDepth1G) * 2.0f / (PowderDepth3G - PowderDepth1G));
+        force -= surfData->PowderDamping * depthSpeed;
+    }
+    AudioPressure = (-depth / PowderDepth3G) >? 0.0f;
+    return force;
+}
+#endif
 
 INCLUDE_ASM("ai/motion/groundmotion", getBoostForce__13cGroundMotionPC9tSurfData);
 
