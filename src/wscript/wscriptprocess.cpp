@@ -234,6 +234,22 @@ void cWScriptProcess::gotoTask(unsigned int taskId)
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", advanceToTask__15cWScriptProcessUi);
+#ifdef SKIP_ASM
+// Like gotoTask, but the running task is ended properly first.
+void cWScriptProcess::advanceToTask(unsigned int taskId)
+{
+    for (int i = 0; i < NumTasks; i++) {
+        if (Tasks[i].getTaskId() == taskId) {
+            if (RunningTask < NumTasks) {
+                Tasks[RunningTask].taskEnd();
+            }
+            RunningTask = i;
+            Tasks[i].taskStart();
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", getScriptCode__C15cWScriptProcessG11tResourceID);
 #ifdef SKIP_ASM
