@@ -4183,6 +4183,7 @@ stopMotion__16tParticleEmitter = 0x0036D008; //type:func
 setColour__16tParticleEmitterRC8t4VectorN31f = 0x0036D318; //type:func
 setTime__16tParticleEmitterf = 0x0036D3D8; //type:func
 step__16tParticleEmitterf = 0x0036D3E8; //type:func
+func_0036D400__FRf = 0x0036D400; //type:func
 stepContinous__16tParticleEmitterf = 0x0036D428; //type:func
 calcBoundBox__16tParticleEmitterR9tBoundBox = 0x0036D500; //type:func
 __14cStaticEmitter = 0x00370018; //type:func
