@@ -9,6 +9,7 @@
 #include "network/gamecomm.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
+#include "ui/uitext.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "be/be.h"
@@ -20,6 +21,53 @@ INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVTemplate_PauseMenu);
 INCLUDE_ASM("fe/ovstatepause", onGainTransition__21cOVTemplate_PauseMenub);
 
 INCLUDE_ASM("fe/ovstatepause", onGainFocus__21cOVTemplate_PauseMenuP8cUIState);
+#ifdef SKIP_ASM
+// The pause menu's text colours and the byte holding the highlighted line; the real names aren't known.
+extern const tARGB D_004C8AE8;
+extern const tARGB D_004C8AF8;
+extern const tARGB D_004C8B08;
+extern const tARGB D_004C8B18;
+extern unsigned char D_004A2468;
+
+// PSP free functions, inline on the PS2.
+static inline void setWidgetHiliteColor(cUIText* text, bool second)
+{
+    if (second) {
+        text->setColour(D_004C8AF8);
+    } else {
+        text->setColour(D_004C8AE8);
+    }
+}
+
+static inline void setWidgetUnHiliteColor(cUIText* text, bool second)
+{
+    if (second) {
+        text->setColour(D_004C8B18);
+    } else {
+        text->setColour(D_004C8B08);
+    }
+}
+
+void cOVTemplate_PauseMenu::onGainFocus(cUIState* previous)
+{
+    for (int i = 0; i < 8; i++) {
+        char name[32];
+        sprintf(name, "%d", i);
+        cUIText* text = static_cast<cUIText*>(UnknownC0->getObjectByHashName(GetHashValue32(name)));
+        if (i >= mPauseMenuNumOptions) {
+            break;
+        }
+        if (text) {
+            if (i == D_004A2468) {
+                setWidgetHiliteColor(text, UnknownD8[mPauseMenuOptions[i]]);
+            } else {
+                setWidgetUnHiliteColor(text, UnknownD8[mPauseMenuOptions[i]]);
+            }
+        }
+    }
+    cUIState::onGainFocus(previous);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onLoseFocus__21cOVTemplate_PauseMenuP8cUIState);
 #ifdef SKIP_ASM
