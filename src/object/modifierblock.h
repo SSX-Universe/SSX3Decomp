@@ -25,14 +25,38 @@ public:
     /* 0x00 */ char Unknown00[0x50];
 };
 
-// Flips through an instance's textures. Size 0xE8; only the constructor is declared.
-class cTexFlipModifier {
+// What a script asks for to flip an object's textures (PSP layout).
+struct tAddTexFlipData {
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Type;
+    /* 0x08 */ int StartId; // a random first texture when negative
+    /* 0x0C */ int Dir;
+    /* 0x10 */ float Speed; // per second
+};
+
+// The saved state of a texture flip (PSP layout). Size 0x18.
+class cTexFlipModifierState {
+public:
+    /* 0x00 */ int Type;
+    /* 0x04 */ float Time;
+    /* 0x08 */ float Speed; // per tick
+    /* 0x0C */ float BaseSpeed;
+    /* 0x10 */ int Dir;
+    /* 0x14 */ int TexIndex;
+};
+
+// Flips through an instance's textures. Size 0xE8; only the members used by decompiled code are declared.
+class cTexFlipModifier : public cTexFlipModifierState {
 public:
     cTexFlipModifier(const tAddTexFlipData& data, tInstanceRecord* instance);
     void update();
     void signal(int signal, float value);
+    void setupTexFlip();
 
-    /* 0x00 */ char Unknown00[0xE8];
+    /* 0x18 */ tInstanceRecord* Instance;
+    /* 0x1C */ int NumMaterials;
+    /* 0x20 */ int NumTexFlipMaterials;
+    /* 0x24 */ char Unknown24[0xC4]; // MaterialBlock
 };
 
 // The modifiers attached to a moving object. Names from the PSP build. Only the members used by decompiled
