@@ -24,6 +24,12 @@ void cBENewRaceInterface::submit()
 #endif
 
 INCLUDE_ASM("be/beintnewrace", discard__19cBENewRaceInterface);
+#ifdef SKIP_ASM
+void cBENewRaceInterface::discard()
+{
+    newRace = cBELibrary::raceDB;
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", setNumberHumans__19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
