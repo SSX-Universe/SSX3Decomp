@@ -27,6 +27,8 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - `0x0014EB08` `cBENetworkInterface::func_0014EB08()` (be/beintnetwork): called by preInitBE and postInitBE; it appears to swap the two players' option records (DevvyDont's reading, not checked).
 - `D_0043D608` (ai/rider, `checkForMonsterTrick__12cRiderMetrixR13tTrickNameDef`): monster trick table, 24 entries of 0x10 bytes (monster id, points, then the orient, spin, reps, flip, postSpin, grab and lateGrab bytes).
 - `0x0029B7E0` `cSSXAudio::func_0029B7E0(cRider*)`: called by `cRiderMetrix::earnName` after a monster trick, where the PSP calls `cSSXAudio::LandedMonsterCombo(cRider*)`.
+- `0x0029B7E0` `cSSXAudio::func_0029B7E0(cRider*)`: called by `cRiderMetrix::earnName` after a monster trick, where the PSP calls `cSSXAudio::LandedMonsterCombo(cRider*)`.
+- `0x0029B430` `cSSXAudio::func_0029B430(cRider*, int, int)`: called by `cRiderMetrix::earnNameAndPoints` after uber tricks, where the PSP calls `cSSXAudio::LandedUberTrick(cRider*, int, int)`.
 
 ## Data
 

@@ -69,6 +69,130 @@ void cRiderMetrix::earnName(bool isFakie, bool isPipe, int railslideMode, int pr
 #endif
 
 INCLUDE_ASM("ai/rider", earnNameAndPoints__12cRiderMetrixbT1iiT1);
+#ifdef SKIP_ASM
+// gRound180 in the PSP build; inlined on PS2. Rounds an angle in degrees to a half turn.
+static inline int gRound180(int degrees)
+{
+    int rest = degrees % 180;
+    if (rest < -90)
+    {
+        return degrees - rest - 180;
+    }
+    if (rest > 90)
+    {
+        return degrees - rest + 180;
+    }
+    return degrees - rest;
+}
+
+// Banks the trick in progress into the totals and shows its points; returns the boost it earns.
+// Repeating a recent trick divides both.
+float cRiderMetrix::earnNameAndPoints(bool isFakie, bool isPipe, int railslideMode, int pressMode, bool isTakeoff)
+{
+    removeHUDfx(kHFX_PotentialPoints);
+    removeHUDfx(kHFX_PotentialBonusPoints);
+    removeHUDfx(kHFX_TrickMultiplier);
+    removeHUDfx(kHFX_EarnAirTimePoints);
+    removeHUDfx(kHFX_EarnLongRailPoints);
+    removeHUDfx(kHFX_EarnLongPressPoints);
+    removeHUDfx(kHFX_EarnLongHandplantPoints);
+    removeHUDfx(kHFX_EarnLongGrabPoints);
+    if (SSXApp->getGame()->getAI()->isRaceFinished())
+    {
+        return 0.0f;
+    }
+    tTrickNameDef trick;
+    bool named = buildTrickName(trick, isFakie, isPipe, railslideMode, pressMode);
+    float boost = 0.0f;
+    if (getCurTrickPoints() > 0)
+    {
+        int repeats = 0;
+        if (named)
+        {
+            int monsterPoints = checkForMonsterTrick(trick);
+            if (monsterPoints > 0)
+            {
+                CurTrickPower += monsterPoints * (1.0f / 10000.0f);
+                addHUDfx(kHFX_EarnMonsterTrick, monsterPoints, 1.5f, 0);
+                cAudioInterface::bxAudio()->func_0029B7E0(Rider);
+            }
+            repeats = addToHistory(&trick);
+            addTrick(&trick, repeats > 0);
+        }
+        int divisor = repeats + 1;
+        int trickPoints = getCurTrickPoints();
+        int points = getCurTrickPointsWithMult();
+        int level = calcTrickLevel(trickPoints);
+        int stylePoints = getCurTrickStyleSubPoints();
+        addToComboChain(trickPoints / divisor);
+        boost = getCurTrickPower() / divisor;
+        points /= divisor;
+        points -= points % 10;
+        Totals.TotalPoints += points + stylePoints;
+        Totals.TotalStylePoints += stylePoints;
+        Totals.NumTricksLanded++;
+        Totals.TricksAtLevel[level]++;
+        if (trickPoints > Totals.BestTrickPoints)
+        {
+            Totals.BestTrickPoints = trickPoints;
+            Totals.BestTrick = trick;
+        }
+        int spin = gRound180(static_cast<int>(CurTrickSpinAng * (180.0f / EA::Math::kPi)));
+        int flip = gRound180(static_cast<int>(CurTrickFlipAng * (180.0f / EA::Math::kPi)));
+        Totals.SpinDegs += abs(spin);
+        Totals.FlipDegs += abs(flip);
+        Totals.GrabTime += CurTrickTotalGrabHoldSec;
+        Totals.NumGrabs += CurTrickNumGrabs;
+        Totals.NumHandplants += CurTrickNumHandplants;
+        if (CurTrickNumUbers > 0)
+        {
+            cAudioInterface::bxAudio()->func_0029B430(Rider, CurTrickNumUbers, Totals.NumUberTricks);
+        }
+        Totals.NumUberTricks += CurTrickNumUbers;
+        Totals.NumSuperUberTricks += CurTrickNumSuperUbers;
+        Totals.NumUberGrindTricks += CurTrickNumUberGrinds;
+        Totals.BiggestAirTime = CurTrickAirSec >? Totals.BiggestAirTime;
+        Totals.BiggestGrabTime = CurTrickMaxGrabHoldSec >? Totals.BiggestGrabTime;
+        Totals.BiggestRailDist = CurTrickRailslideDist >? Totals.BiggestRailDist;
+        Totals.BiggestHandplantTime = CurTrickHandplantHoldSec >? Totals.BiggestHandplantTime;
+        Totals.TotalPoints += CurTrickBonusPoints;
+        int total = points + CurTrickBonusPoints + stylePoints;
+        if (!gDoCashAward())
+        {
+            if (repeats > 0)
+            {
+                addHUDfx(kHFX_EarnRepeatPoints, total, 2.5f, level);
+            }
+            else
+            {
+                addHUDfx(kHFX_EarnPoints, total, 2.5f, level);
+            }
+            addHUDfx(kHFX_CashOrPointsAdded, total, 0.7f, 0);
+        }
+        else
+        {
+            evAddCash(kCashSource_TrickPoints, gPointsToCash(total));
+        }
+    }
+    // A rail or press carries the combo on.
+    if (!isTakeoff)
+    {
+        if (railslideMode || pressMode)
+        {
+            return boost;
+        }
+    }
+    else if (CurTrickRailslideMode || CurTrickPressMode)
+    {
+        return boost;
+    }
+    if (CurTrickPower > 0.0f || ComboResetDelay < 0.0f)
+    {
+        delayComboChainReset(1.5f);
+    }
+    return boost;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", losePoints__12cRiderMetrix);
 #ifdef SKIP_ASM
@@ -104,21 +228,6 @@ int cRiderMetrix::losePoints()
 
 INCLUDE_ASM("ai/rider", buildTrickName__12cRiderMetrixR13tTrickNameDefbT2ii);
 #ifdef SKIP_ASM
-// gRound180 in the PSP build; inlined on PS2. Rounds an angle in degrees to a half turn.
-static inline int gRound180(int degrees)
-{
-    int rest = degrees % 180;
-    if (rest < -90)
-    {
-        return degrees - rest - 180;
-    }
-    if (rest > 90)
-    {
-        return degrees - rest + 180;
-    }
-    return degrees - rest;
-}
-
 // The special-trick id for each spin and flip count, off a kicker or in a pipe.
 extern unsigned char gKickerSpecial[29][11];
 extern unsigned char gWallSpecial[29][11];
