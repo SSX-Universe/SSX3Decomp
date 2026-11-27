@@ -34,6 +34,7 @@ void func_0031E260(malloc_state* av);
 class cDynamicMemMan {
 public:
     cDynamicMemMan();
+    ~cDynamicMemMan();
     unsigned int dlmalloc_usable_size(void* ptr);
     void init(void* heap, unsigned int size);
     void free(void* ptr);

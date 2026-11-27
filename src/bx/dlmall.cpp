@@ -150,6 +150,11 @@ cDynamicMemMan::cDynamicMemMan()
 #endif
 
 INCLUDE_ASM("bx/dlmall", _$_14cDynamicMemMan);
+#ifdef SKIP_ASM
+cDynamicMemMan::~cDynamicMemMan()
+{
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", init__14cDynamicMemManPvUi);
 #ifdef SKIP_ASM
