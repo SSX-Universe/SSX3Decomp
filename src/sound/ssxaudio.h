@@ -77,6 +77,7 @@ public:
     // Sets the target level of a control; with step set, the level moves there over time seconds.
     void ChangeMixFinalAndStepValues(int control, float value, float time, bool step);
     void RiderCreated(cRider* rider);
+    void HandPlantSound(cRider* rider);
     void RiderDeleted(cRider* rider);
     void StopRiderSound(cRider* rider);
     void PlayAniTag(cRider* rider, int tag);
