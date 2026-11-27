@@ -40,6 +40,25 @@ INCLUDE_ASM("ai/dangerman", AddDangerElem__10cDangerManRC11tResourceIDff);
 INCLUDE_ASM("ai/dangerman", RemoveDangerElem__10cDangerManRC11tResourceID);
 
 INCLUDE_ASM("ai/dangerman", AddDangerVolume__10cDangerManR11tResourceIDi);
+#ifdef SKIP_ASM
+// Counts another use of the zone, taking a free track for a new one.
+void cDangerMan::AddDangerVolume(tResourceID& rID, int level)
+{
+    for (tDangerZoneTrack* track = mpActiveList; track; track = track->pNext) {
+        if (track->rID.m_ID == rID.m_ID) {
+            track->refCount++;
+            return;
+        }
+    }
+    tDangerZoneTrack* track = mpInactiveList;
+    mpInactiveList = track->pNext;
+    track->rID = rID;
+    track->level = level;
+    track->refCount = 1;
+    track->pNext = mpActiveList;
+    mpActiveList = track;
+}
+#endif
 
 INCLUDE_ASM("ai/dangerman", RemoveDangerVolume__10cDangerManR11tResourceID);
 
