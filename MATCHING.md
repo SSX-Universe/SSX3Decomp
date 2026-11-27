@@ -5008,7 +5008,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003F5908()` | Matching | 100.00% | 8 |
+| `ProtoAriesUpdate` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003FB2F8`
 

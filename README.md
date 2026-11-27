@@ -36,7 +36,7 @@ evidence. Nothing is invented: a function, variable or field with no known name 
 |---|---|
 | **SSX On Tour (PSP), debug build** (`USRDIR/old/ssxd_dvd.*`) | The main source. Its link map and DWARF debug info give class names, member function signatures, member variables and their types, enums, static data names and the class-to-source-file table. SSX On Tour shares most of SSX 3's engine; PS2 layouts differ in places (4-byte bools, removed or added members), and the PS2 asm always decides. Signatures become GCC 2.95 mangled names (`scripts/psp_align_names.py`, `scripts/placeholder_names.py`). |
 | **PS2 prototype builds** (July 17 and September 11 2003, the Korean demo, the PS2 demo) | Builds with asserts left in. Their assert strings name the source files (and so the file splits) and many variables and parameters. |
-| **Library knowledge** | Real names for the C libraries linked into the game: GCC's libgcc, the Sony SDK, SN's runtime, and EA's DirtySock networking library (from the public DirtySDK). |
+| **Library knowledge** | Real names for the C libraries linked into the game: GCC's libgcc, the Sony SDK, SN's runtime, and EA's DirtySock networking library (named from Burnout 3's PS2 debug symbols, see [docs/notes/dirtysock_names.md](docs/notes/dirtysock_names.md)). |
 | **[SSX-Library](https://github.com/GlitcherOG/SSX-Library)** | The SSX games' file formats, for naming loaders, parsers and file record structs. |
 | **DevvyDont's SSX 3 decomp** | A separate, C-style decompilation. Used only as a hint (it is a useful cross-check of what a function does); its invented `Class_method` names aren't adopted unless the PSP build confirms them. |
 
