@@ -110,6 +110,28 @@ INCLUDE_ASM("ui/uistatestack", func_0039F600);
 INCLUDE_ASM("ui/uistatestack", func_0039F698);
 
 INCLUDE_ASM("ui/uistatestack", popToStateInclusive__13cUIStateStack);
+#ifdef SKIP_ASM
+// Closes (mode 7) the popups on top and the first state under them; returns the state below that.
+cUIState* cUIStateStack::popToStateInclusive()
+{
+    cUIState* state = static_cast<cUIState*>(mStack.first());
+    if (state != 0) {
+        while (state->isPopup()) {
+            if (state->getMode() < 6) {
+                state->setMode(7);
+                state->setPendingDelete(true);
+            }
+            state = static_cast<cUIState*>(state->next());
+        }
+        if (state->getMode() < 6) {
+            state->setMode(7);
+            state->setPendingDelete(true);
+        }
+        return static_cast<cUIState*>(state->next());
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", setVisibleToChain__13cUIStateStackP8cUIStatebT2);
 #ifdef SKIP_ASM
