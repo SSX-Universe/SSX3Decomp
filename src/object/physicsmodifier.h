@@ -1,12 +1,17 @@
 #ifndef OBJECT_PHYSICSMODIFIER_H
 #define OBJECT_PHYSICSMODIFIER_H
 
+#pragma interface
+
 #include "common.h"
+#include "vector.h"
+#include "wscript/wscriptman.h"
 
 // The base of an object's physics modifiers. Size 0x8. Only what decompiled code uses is declared.
 class cPhysicsModifier {
 public:
-    cPhysicsModifier();
+    // Inlined into derived constructors; the out-of-line copy is in object/physicsmodifier.
+    cPhysicsModifier() { Active = true; }
     virtual ~cPhysicsModifier();
     // Slots 2-4, in the PSP declaration order.
     virtual void update();
@@ -17,15 +22,38 @@ public:
     // vtable pointer at 0x4
 };
 
-struct tAddBoostData;
 struct tInstanceRecord;
 
+// The data of a script's add-boost command (PSP layout; its last member is a null placeholder). Size 0x24.
+struct tAddBoostData {
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Type;
+    /* 0x08 */ float BoostTime;
+    /* 0x0C */ float Drag;
+    /* 0x10 */ float MaxSpeed;
+    /* 0x14 */ float BoostX;
+    /* 0x18 */ float BoostY;
+    /* 0x1C */ float BoostZ;
+    /* 0x20 */ int Unknown20;
+};
+
+// A boost modifier's saved state (PSP layout). Size 0x30.
+class cBoostModifierState {
+public:
+    /* 0x00 */ t4Vector Boost;
+    /* 0x10 */ float MaxSpeed;
+    /* 0x14 */ float Drag;
+    /* 0x18 */ int BoostTime; // in ticks
+    /* 0x1C */ int Time;
+    /* 0x20 */ int Type;
+};
+
 // A boost pad. Size 0x50; only the constructor is declared.
-class cBoostModifier : public cPhysicsModifier {
+class cBoostModifier : public cPhysicsModifier, public cBoostModifierState {
 public:
     cBoostModifier(const tAddBoostData& data, tInstanceRecord* instance);
 
-    /* 0x08 */ char Unknown08[0x48];
+    /* 0x40 */ tInstanceRecord* Instance;
 };
 
 #endif /* OBJECT_PHYSICSMODIFIER_H */
