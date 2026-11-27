@@ -83,6 +83,7 @@ public:
 class cBXScriptEngine : public cScriptDatabaseObject, public cInSeqComm {
 public:
     virtual ~cBXScriptEngine();
+    void SetupBXEngine(int scriptDatabaseSize, int maxScripts, int heapSize);
     void PurgeBXEngine();
     void ResetInstVars();
     // The one engine (small data).
