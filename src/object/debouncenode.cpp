@@ -1,8 +1,28 @@
 #include "common.h"
+#include "bx/appman.h"
 #include "object/debouncenode.h"
 #include "replay/frameptr.h"
 
 INCLUDE_ASM("object/debouncenode", __13cDebounceNodeiP15tInstanceRecordPC17tMakeDebounceDataP13cInstanceNode);
+#ifdef SKIP_ASM
+cDebounceNode::cDebounceNode(const int id, tInstanceRecord* instance, const tMakeDebounceData* data,
+                             cInstanceNode* oldNode)
+    : cMoveNode(id, ATYPE_DEBOUNCE, instance)
+{
+    Life = static_cast<int>(data->Time * cAppMan::getAppMan()->getTimerHz());
+    Type = data->Type;
+    transferFromOld(oldNode);
+    // The instance's low four flag bits, by what the debounced instance should still do.
+    if (data->Visible == 0) {
+        Instance->m_iFlags &= ~0xFu;
+    } else if (data->Visible == 1) {
+        Instance->m_iFlags |= 1;
+        Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+    } else if ((Instance->m_iFlags & 3) == 3) {
+        Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/debouncenode", __13cDebounceNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
