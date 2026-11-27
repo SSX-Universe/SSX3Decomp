@@ -80,8 +80,25 @@ struct tLightRecord {
 
 // Turns the offsets in a loaded world chunk into pointers. Only the members used by decompiled code are
 // declared.
-struct tMeshRecord;
 struct tMeshContextRecord;
+
+// A mesh context reference: an offset from the start of its model until it's resolved.
+union tMeshContextID {
+    int m_iContext;
+    tMeshContextRecord* m_pContext;
+};
+
+// A mesh (PSP names). Only the members used by decompiled code are declared.
+struct tMeshRecord {
+    /* 0x00 */ char Unknown00[0x1C];
+    /* 0x1C */ int m_iNumContexts;
+    // An offset from the start of the model until the chunk is resolved.
+    union {
+        /* 0x20 */ int m_iContexts;
+        /* 0x20 */ tMeshContextID* m_pContexts;
+    };
+};
+
 struct tMaterialBlockRecord;
 // A channel reference in a loaded chunk: a file offset until it's resolved into a pointer.
 union tChannelID {
