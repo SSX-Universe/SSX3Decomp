@@ -5787,6 +5787,7 @@ _13cAnimDataBase$TheAnimDataBase = 0x004A3DF8;
 _14cRiderAnimBase$AIAnimEventMap = 0x004A3DFC;
 _12cGameAnimMap$TheGameAnimMap = 0x004A3E7C;
 _9cBXString$EmptyString = 0x004A3E90; // size:0x4
+_12cMemBlockMan$m_initialized = 0x004A3EC8; // size:0x1
 _8cFlagSet$mgFrameToUpdateGridCounter = 0x004A4010;
 _17cMultiParticleMan$TheMultiParticleMan = 0x004A4028;
 _12cRailManNode$ActiveNode = 0x004A4040; // size:0x4

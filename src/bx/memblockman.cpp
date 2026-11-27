@@ -1,9 +1,44 @@
 #include "common.h"
 #include "bx/memblockman.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("bx/memblockman", initialize__12cMemBlockMan);
 
 INCLUDE_ASM("bx/memblockman", alloc__12cMemBlockManUiUi);
+#ifdef SKIP_ASM
+// Allocates from the smallest pool that holds size (and align) bytes, or from the heap.
+void* cMemBlockMan::alloc(unsigned int size, unsigned int align)
+{
+    size = size > align ? size : align;
+    if (m_initialized) {
+        size += (4 - size % 4) % 4;
+        if (size <= 8) {
+            return m_container8->alloc(align);
+        }
+        if (size <= 16) {
+            return m_container16->alloc(align);
+        }
+        if (size <= 32) {
+            return m_container32->alloc(align);
+        }
+        if (size <= 64) {
+            return m_container64->alloc(align);
+        }
+        if (size <= 128) {
+            return m_container128->alloc(align);
+        }
+        if (size <= 256) {
+            return m_container256->alloc(align);
+        }
+        if (size <= 512) {
+            return m_container512->alloc(align);
+        }
+    } else {
+        size = 513;
+    }
+    return cMemMan::internalAlloc(size, align > 7 ? align : 8, 0, 0);
+}
+#endif
 
 INCLUDE_ASM("bx/memblockman", free__12cMemBlockManPv);
 
