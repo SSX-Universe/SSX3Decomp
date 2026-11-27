@@ -5,6 +5,33 @@
 #include "stdio.h"
 
 INCLUDE_ASM("render/font", __5cFontPCci);
+#ifdef SKIP_ASM
+cFont::cFont(const char* fileName, int memFlags)
+{
+    MissingGlyph = 0;
+    ShadowOffset = t2Vector(0.0f, 0.0f);
+    BaseScale = t2Vector(1.0f, 1.0f);
+    Scale = BaseScale;
+    {
+        tARGB colour;
+        colour.A = 1.0f;
+        colour.R = 1.0f;
+        colour.G = 1.0f;
+        colour.B = 1.0f;
+        Color = colour;
+    }
+    {
+        tARGB colour;
+        colour.A = 1.0f;
+        colour.R = 0.0f;
+        colour.G = 0.0f;
+        colour.B = 0.0f;
+        ShadowColor = colour;
+    }
+    FontName[0] = 0;
+    loadFont(fileName, memFlags);
+}
+#endif
 
 INCLUDE_ASM("render/font", _$_5cFont);
 #ifdef SKIP_ASM
