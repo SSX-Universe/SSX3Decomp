@@ -437,3 +437,9 @@ scaled value (getOffAxisScale). Tried: kStart constants, `/ kPi` and `/ 0.5f` fo
 local, a separate `scale -= 0.25f`, `1.0f < scale`. minradian (include/eamath.h) may be written differently in
 retail; check again once another minradian user matches.
 
+## cSectionMan::activateSection (main/sectionman, `activateSection__11cSectionMan12eBESectionID`): 98.56%
+
+check_func reports four rows (apart from the trailing nop), but the instruction words are the same: where a
+case reuses the `lui` of `mSectionMap` from a register, splat leaves the low half as the number 0x2168, while
+ours is `%lo(_11cSectionMan$mSectionMap)` (0x00442168), so objdiff compares an immediate with a relocation.
+
