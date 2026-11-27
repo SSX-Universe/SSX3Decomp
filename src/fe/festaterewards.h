@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ui/uistate.h"
+#include "be/bedbreward.h"
 
 class cUIText;
 
@@ -37,43 +38,6 @@ public:
 class cFEStateTrophyRoom : public cUIState {
 public:
     virtual void onCreateScreen();
-};
-
-// The unlockable pictures (PSP layouts). Size 0x10 each.
-struct tPosterInfo {
-    /* 0x0 */ char* mNameStringID;
-    /* 0x4 */ char* mpTextureFileName;
-    /* 0x8 */ char* mpIconName;
-    /* 0xC */ short mCost;
-    /* 0xE */ char mStoreNum;
-    /* 0xF */ char _mPad;
-};
-
-struct tTradingCardInfo {
-    /* 0x0 */ char* mNameStringID;
-    /* 0x4 */ char* mpTextureFileName;
-    /* 0x8 */ char* mpIconName;
-    /* 0xC */ short mCost;
-    /* 0xE */ char mStoreNum;
-    /* 0xF */ char _mPad;
-};
-
-struct tConceptArtInfo {
-    /* 0x0 */ char* mNameStringID;
-    /* 0x4 */ char* mpTextureFileName;
-    /* 0x8 */ char* mpIconName;
-    /* 0xC */ short mCost;
-    /* 0xE */ char mStoreNum;
-    /* 0xF */ char _mPad;
-};
-
-struct tToyInfo {
-    /* 0x0 */ char* mNameStringID;
-    /* 0x4 */ char* mpTextureFileName;
-    /* 0x8 */ char* mpIconName;
-    /* 0xC */ short mCost;
-    /* 0xE */ char mStoreNum;
-    /* 0xF */ char _mPad;
 };
 
 // The screen that previews one unlocked reward. Only what decompiled code uses is declared.

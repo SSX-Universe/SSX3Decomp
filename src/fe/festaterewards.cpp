@@ -354,7 +354,8 @@ INCLUDE_ASM("fe/festaterewards", func_001D1FF0);
 
 INCLUDE_ASM("fe/festaterewards", setReward__21cFEStatePreviewRewardiPCv);
 #ifdef SKIP_ASM
-// Reward types 3, 4, 5 and 7 are pictures.
+// Reward types 3, 4, 5 and 7 are pictures. Which picture struct goes with which type value is inferred from their
+// order (no PSP evidence); all four share one layout, so the code is the same either way.
 void cFEStatePreviewReward::setReward(int rewardType, const void* reward)
 {
     mRewardType = rewardType;
