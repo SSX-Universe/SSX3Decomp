@@ -8,8 +8,21 @@
 #include "bx/bxstring.h"
 #include "render/graphicsman.h"
 #include "intersect/tree.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("world/world", __6cWorld);
+#ifdef SKIP_ASM
+cWorld::cWorld()
+{
+    m_pTheWorld = this;
+    m_pWorldCache = new ("cWorldCache", 0, 0) cWorldCache;
+    m_pWScriptCache = new ("cWScriptCache", 0, 0) cWScriptCache(this);
+    m_pWorldPainterMan = new ("cWorldPainterMan", 0, 0) cWorldPainterMan;
+    Unknown010 = 0;
+    Unknown014 = 0;
+    SphereTree::initCache(10, 4, 2, 5);
+}
+#endif
 
 INCLUDE_ASM("world/world", _$_6cWorld);
 #ifdef SKIP_ASM
