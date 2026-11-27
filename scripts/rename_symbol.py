@@ -18,7 +18,7 @@ For each address:
     entry's previous name, or func_XXXXXXXX (with or without a __Fv suffix) for unnamed functions.
 Afterwards run `python3 configure.py -c -o` so splat regenerates asm/nonmatchings under the new names.
 """
-import os, re, sys
+import subprocess, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYMS = os.path.join(ROOT, "config", "symbol_addrs.txt")
@@ -100,6 +100,9 @@ def main():
         for k, _addr, line in sorted(inserts, key=lambda t: (t[0], t[1]), reverse=True):
             lines.insert(k, line)
     open(SYMS, "w", encoding="utf-8", newline="").write(nl.join(lines))
+    # keep the file sorted and comment-free (the pre-commit hook checks it): scripts/sort_symbols.py
+    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sort_symbols.py")], cwd=ROOT,
+                   stdout=subprocess.DEVNULL, check=False)
 
     changed = 0
     for dirpath, _, files in os.walk(os.path.join(ROOT, "src")):
