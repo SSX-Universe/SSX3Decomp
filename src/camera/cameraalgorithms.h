@@ -179,10 +179,15 @@ public:
     /* 0x34 */ char Unknown34[0xC];
 };
 
-// What a chase camera needs to know about its rider for one update. Size 0x60; only the start is declared.
+// What a chase camera needs to know about its rider for one update. Size 0x60; PSP names, the PS2 bools are
+// 4 bytes. Only the members used by decompiled code are declared.
 struct cChaseSetup {
     /* 0x00 */ t4Vector SavedPos;
     /* 0x10 */ t4Vector TPos;
+    /* 0x20 */ char Unknown20[0x28];
+    /* 0x48 */ float HandplantBlendOut;
+    /* 0x4C */ char Unknown4C[0x10];
+    /* 0x5C */ bool Handplanting;
 };
 
 // A chase camera that looks at the rider.
@@ -195,6 +200,7 @@ public:
     void updatePitchBlending(float maxAngleUp, float maxAngleDown, float smoothnessUp, float smoothnessDown);
     void calcPose();
     void updateCamTarget(const cChaseSetup& setup);
+    void setupHandplantBlend(cChaseSetup& setup);
     tPose getPose();
     virtual void snapCurrent();
     virtual void doRaceCamFinalPhase(bool ignoreCollisions);
@@ -202,7 +208,9 @@ public:
 
     /* 0x40 */ char Unknown40[0x20];
     /* 0x60 */ tPose CalculatedPose;
-    /* 0x80 */ char Unknown80[0x270];
+    /* 0x80 */ char Unknown80[0x240];
+    /* 0x2C0 */ int FramesSinceHandplant;
+    /* 0x2C4 */ char Unknown2C4[0x2C];
     /* 0x2F0 */ bool DoSnap; // PSP 0x2D8
 };
 

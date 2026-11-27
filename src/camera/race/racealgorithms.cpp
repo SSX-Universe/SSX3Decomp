@@ -29,6 +29,29 @@ void func_00162560() {}
 INCLUDE_ASM("camera/race/racealgorithms", setupChaseData__21cLookAtChaseAlgorithmR11cChaseSetupffffffff);
 
 INCLUDE_ASM("camera/race/racealgorithms", setupHandplantBlend__21cLookAtChaseAlgorithmR11cChaseSetup);
+#ifdef SKIP_ASM
+// Blends out the handplant camera: 1 while handplanting and for 120 frames after, then down to 0 over 700.
+void cLookAtChaseAlgorithm::setupHandplantBlend(cChaseSetup& setup)
+{
+    float blend;
+    if (!setup.Handplanting) {
+        if (FramesSinceHandplant < 820) {
+            FramesSinceHandplant++;
+        }
+        blend = 1.0f;
+        if (FramesSinceHandplant >= 120) {
+            blend -= (FramesSinceHandplant - 120.0f) * (1.0f / 700.0f);
+        }
+        if (blend < 0.0f) {
+            blend = 0.0f;
+        }
+    } else {
+        blend = 1.0f;
+        FramesSinceHandplant = 0;
+    }
+    setup.HandplantBlendOut = blend;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setupHalfPipeCam__21cLookAtChaseAlgorithmR11cChaseSetup);
 
