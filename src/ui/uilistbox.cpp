@@ -22,6 +22,24 @@ cUIListBox::cUIListBox(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, p
 #endif
 
 INCLUDE_ASM("ui/uilistbox", setUIData__10cUIListBoxP13tUIBaseObject);
+#ifdef SKIP_ASM
+void cUIListBox::setUIData(tUIBaseObject* data)
+{
+    cUIThing::setUIData(data);
+    tUIListBox* listData = static_cast<tUIListBox*>(data);
+    setFontIndex(listData->mFontID);
+    setShadow(listData->mFlags & 1);
+    if (hasShadow()) {
+        tARGB colour;
+        colour.A = listData->mSColour.a * (1.0f / 255.0f);
+        colour.R = listData->mSColour.r * (1.0f / 255.0f);
+        colour.G = listData->mSColour.g * (1.0f / 255.0f);
+        colour.B = listData->mSColour.b * (1.0f / 255.0f);
+        setShadowColour(&colour);
+    }
+    setWrap(true);
+}
+#endif
 
 INCLUDE_ASM("ui/uilistbox", getFont__10cUIListBox);
 #ifdef SKIP_ASM

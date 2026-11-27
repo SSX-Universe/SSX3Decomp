@@ -3,9 +3,18 @@
 
 #include "common.h"
 #include "ui/uithing.h"
+#include "ui/uitext.h"
 #include "argb.h"
 
 class cFont;
+
+// The data a list box is built from (PSP layout). Size 0x28.
+struct tUIListBox : public tUIBaseObject {
+    /* 0x20 */ unsigned char mFontID;
+    /* 0x21 */ unsigned char mNumEntries;
+    /* 0x22 */ unsigned short mFlags; // bit 0: shadow
+    /* 0x24 */ tUIARGB mSColour;
+};
 
 // A list of selectable text lines. Derives from cUIThing; only the members used by decompiled code are
 // declared.
@@ -14,6 +23,11 @@ public:
     cUIListBox(cUIScreen* screen, cUIThing* parent);
     virtual void setUIData(tUIBaseObject* data);
     virtual void updateLocale();
+    virtual char getType();
+    virtual void setShadow(bool shadow);
+    bool hasShadow() const { return mAttrListBox.mShadow; }
+    void setFontIndex(unsigned char font) { mAttrListBox.mFont = font; }
+    void setShadowColour(tARGB* colour) { mShadowColour = *colour; }
     cFont* getFont();
     unsigned char addEntryByAsciiString(const char* ascii, void* data);
     void setEntryByAsciiString(unsigned char index, const char* ascii, void* data);
