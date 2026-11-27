@@ -105,6 +105,33 @@ void cGameComm::updateTimeout()
 INCLUDE_ASM("network/gamecomm", checkErrors__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", displayError__9cGameComm);
+#ifdef SKIP_ASM
+// Starts the network error: closes the connection and counts down to the error overlay, once.
+void cGameComm::displayError()
+{
+    mWaitingMessage = false;
+    mPauseMenu[1] = false;
+    mUnPauseFlag = 0;
+    mUnPauseTimer = 0;
+    if (!mError) {
+        if (!mDesync && !mCheating[0] && (!b_preGameDisconnect || mRemoteExitGame) && !mRemoteFinishedRace
+            && mRaceInProgress) {
+            if (SSXApp->getGame()->ControllerUnplugged) {
+                mCheating[0] = 4;
+            }
+        }
+        if (D_004A33F4) {
+            func_00266DF8(D_004A33F4);
+        }
+        func_00258CB0();
+        m_bInGame = false;
+        mError = true;
+        mConnected = false;
+        mDisplayError = 1;
+        updateDisplayError();
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", updateDisplayError__9cGameComm);
 #ifdef SKIP_ASM
