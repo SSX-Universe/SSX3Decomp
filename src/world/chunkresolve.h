@@ -83,7 +83,25 @@ struct tLightRecord {
 struct tMeshRecord;
 struct tMeshContextRecord;
 struct tMaterialBlockRecord;
-struct tAnimRecord;
+// A channel reference in a loaded chunk: a file offset until it's resolved into a pointer.
+union tChannelID {
+    int m_iChannel;
+    tChannelRecord* m_pChannel;
+};
+
+// An animation (PSP names). Size 0x24.
+struct tAnimRecord {
+    /* 0x00 */ t3Vector m_fvTranslation;
+    /* 0x0C */ t3Vector m_fvRotation;
+    /* 0x18 */ int m_ChannelMask;
+    /* 0x1C */ int m_NumChannels;
+    // A file offset until the chunk is resolved.
+    union {
+        /* 0x20 */ int m_iChannels;
+        /* 0x20 */ tChannelID* m_pChannels;
+    };
+};
+
 struct tParticleInstanceRecord;
 struct tSplineRecord;
 struct tCollideModelRecord;
