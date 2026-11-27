@@ -48,6 +48,16 @@ struct tTradingCardInfo {
 };
 
 struct tConceptArtInfo {
+    // Costs are stored in tens.
+    int getCost() const
+    {
+        int cost = mCost;
+        if (cost > 0) {
+            cost *= 10;
+        }
+        return cost;
+    }
+
     /* 0x0 */ char* mNameStringID;
     /* 0x4 */ char* mpTextureFileName;
     /* 0x8 */ char* mpIconName;
@@ -82,6 +92,7 @@ public:
     cBERewardDB();
     tPosterInfo* getPoster(int index) const { return &mpPosters[index]; }
     tTradingCardInfo* getTradingCard(int index) const { return &mpTradingCards[index]; }
+    tConceptArtInfo* getConceptArt(int index) const { return &mpConceptArts[index]; }
 
     /* 0x00 */ int mRewardFileIndex;
     /* 0x04 */ char* mpRewardsFile;
