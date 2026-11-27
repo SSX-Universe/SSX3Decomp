@@ -39,6 +39,7 @@ enum eBE_Interface {
 
 class cBEInterface;
 class cBELibrary;
+class cReplayFramePtr;
 
 // Copies a 0x1FE-byte block of each of a profile's ten characters out of the profile library (0x14FC40).
 void func_0014FC40(int profile); // copies each character's 0x1FE-byte block; see docs/unnamed_symbols.md
@@ -63,6 +64,7 @@ public:
     void newProfile(char profile);
     static void setState(int state);
     void purgeBE();
+    void writeToReplayFrame(cReplayFramePtr* frame);
 
     static cBELibrary* library;
     static cBE* instance;
