@@ -1,6 +1,14 @@
 #include "common.h"
+#include "ai/control/cruisecontrol.h"
 
 INCLUDE_ASM("ai/control/cruisecontrol", gainFocus__14cCruiseControl13eControlState);
+#ifdef SKIP_ASM
+void cCruiseControl::gainFocus(eControlState prev)
+{
+    ProximityActionDelay = 0.0f;
+    JumpHeldSec = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/control/cruisecontrol", update__14cCruiseControlRC10tCruiseCmd);
 

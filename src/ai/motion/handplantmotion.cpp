@@ -13,10 +13,24 @@ void cHandplantMotion::gainFocus(eMotionState prev)
 INCLUDE_ASM("ai/motion/handplantmotion", func_00138BA0);
 
 INCLUDE_ASM("ai/motion/handplantmotion", loseFocus__16cHandplantMotion12eMotionState);
+#ifdef SKIP_ASM
+// 98.33%: v0/v1 swapped for the ExitVel copy; see docs/problematic_functions.md.
+void cHandplantMotion::loseFocus(eMotionState next)
+{
+    calcExitVel();
+    setVelocity(ExitVel);
+}
+#endif
 
 INCLUDE_ASM("ai/motion/handplantmotion", step__16cHandplantMotion);
 
-INCLUDE_ASM("ai/motion/handplantmotion", func_00139528);
+INCLUDE_ASM("ai/motion/handplantmotion", resolve__16cHandplantMotion);
+#ifdef SKIP_ASM
+void cHandplantMotion::resolve()
+{
+    updateBoundBox(0);
+}
+#endif
 
-INCLUDE_ASM("ai/motion/handplantmotion", func_00139548);
+INCLUDE_ASM("ai/motion/handplantmotion", calcExitVel__16cHandplantMotion);
 

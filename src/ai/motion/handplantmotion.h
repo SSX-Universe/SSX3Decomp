@@ -10,7 +10,9 @@
 // The handplant's saved state (names from the PSP build). Size 0xA0; only the members used by decompiled
 // code are declared.
 struct cHandplantMotionState {
-    /* 0x00 */ char Unknown00[0x30];
+    /* 0x00 */ t4Vector InitPos;
+    /* 0x10 */ t4Vector ExitVel;
+    /* 0x20 */ t4Vector SplineDir;
     /* 0x30 */ t4Vector SplinePos;
     /* 0x40 */ char Unknown40[0x44];
     /* 0x84 */ float EnterSec;
@@ -23,6 +25,8 @@ public:
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();
+    void resolve();
+    void calcExitVel();
 };
 
 #endif /* AI_MOTION_HANDPLANTMOTION_H */

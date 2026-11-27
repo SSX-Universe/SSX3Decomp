@@ -8,7 +8,11 @@
 // Not mapped yet; sized so that cHandplantControl is 0x20 bytes on the PS2.
 class cHandplantControlState {
 public:
-    /* 0x00 */ char Unknown00[0x1C];
+    /* 0x00 */ float EnterSec;
+    /* 0x04 */ float CurBalance;
+    /* 0x08 */ bool IsMissedHandplant;
+    /* 0x0C */ bool IsRailSpline;
+    /* 0x10 */ int HandplantType; // eHandplantType
 };
 
 // One of cRiderHandler's control states (PSP name). Like every motion and control class it derives from cRider

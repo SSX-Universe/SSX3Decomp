@@ -429,3 +429,9 @@ unresolve call, while our compiler puts it in a3 from the start (so `this` moves
 disappears), and the prologue's first two instructions swap. Tried: the tag as pointer/reference/index
 expression, a result variable, void* data, ternary calls, declaring data in the if, a copy of data, and
 id.m_Index inline.
+
+## ai/motion/handplantmotion: loseFocus__16cHandplantMotion12eMotionState (98.33%)
+
+Same behaviour: calcExitVel(), then Velocity = ExitVel through the cRider pointer. Retail loads ExitVel into v1
+and the cRider pointer into v0; ours swaps them. Tried: direct assignment, a local cRider*, a t4Vector local,
+a const reference, and the PSP's inline cRider::setVelocity (kept, as the PSP writes it).

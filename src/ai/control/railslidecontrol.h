@@ -8,7 +8,8 @@
 // Not mapped yet; sized so that cRailslideControl is 0x10 bytes on the PS2.
 class cRailslideControlState {
 public:
-    /* 0x00 */ char Unknown00[0xC];
+    /* 0x00 */ float RSpinAngle;
+    /* 0x04 */ int PrevGrindHeld;
 };
 
 // One of cRiderHandler's control states (PSP name). Like every motion and control class it derives from cRider

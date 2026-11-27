@@ -47,6 +47,13 @@ struct tOpponentInfo {
 
 // A value that moves toward a target (PSP layout). Size 0xC.
 struct cSlider {
+    // Slides towards terminus at rate (PSP cSlider::RateSlide(float, float); inline on the PS2).
+    void RateSlide(float terminus, float rate)
+    {
+        Terminus = terminus;
+        Rate = rate;
+    }
+
     /* 0x0 */ float Value;
     /* 0x4 */ float Rate;
     /* 0x8 */ float Terminus;
@@ -107,9 +114,16 @@ public:
     /* 0x308 */ char Unknown308[0x18];
     /* 0x320 */ bool IsRidingFakie; // PSP 0xF40
     /* 0x324 */ bool IsGoofyStance; // PSP 0xF41
-    /* 0x328 */ char Unknown328[0x8];
+    /* 0x328 */ int RailslideMode; // eRailslideMode; PSP 0xF44
+    /* 0x32C */ int HandplantMode; // eHandplantMode; PSP 0xF48
     /* 0x330 */ ePressMode PressMode; // PSP 0xF4C
-    /* 0x334 */ char Unknown334[0x30];
+    /* 0x334 */ char Unknown334[0xC];
+    /* 0x340 */ t4Vector PunchVect; // PSP 0xF50
+    /* 0x350 */ float PunchStrength;
+    /* 0x354 */ int ReactionEventTick;
+    /* 0x358 */ int ReactionEventType; // eReactionType
+    /* 0x35C */ float ProximityActionDelay;
+    /* 0x360 */ float JumpHeldSec;
     /* 0x364 */ unsigned int mAnimFilter;
     /* 0x368 */ char Unknown368[0x8];
     /* 0x370 */ t4Vector GroundNormal; // PSP 0xF80
@@ -133,8 +147,10 @@ public:
 
 class cRider : public cRiderState, public cBeing {
 public:
-    unsigned int syncCheckSum();
-    void updateTestSurface(); // empty on the PS2 // a checksum of the rider's pose for network games
+    unsigned int syncCheckSum(); // a checksum of the rider's pose for network games
+    void updateTestSurface(); // empty on the PS2
+    void updateBoundBox(t4Vector* box);
+    void setVelocity(const t4Vector& velocity) { Velocity = velocity; }
     bool isSafeToDelete();
     cAIPath* getAIPath() { return AIPath; }
     float getStartGateKneeOffset();

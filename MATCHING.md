@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,981 | 19.73% |
-| Partial | 62 | 0.41% |
-| Not started | 12,064 | 79.86% |
+| Matching | 2,990 | 19.79% |
+| Partial | 63 | 0.42% |
+| Not started | 12,054 | 79.79% |
 | **Total** | **15,107** | |
 
-Code matched: 274,480 of 3,322,348 bytes (8.26%).
+Code matched: 274,760 of 3,322,348 bytes (8.27%).
 
 ## Per-file summary
 
@@ -177,6 +177,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/aivisualeffectsman` | 4 | 0 | 1 | 5 |
 | `visualfx/snowfall` | 4 | 0 | 7 | 11 |
 | `world/wscriptcache` | 4 | 0 | 4 | 8 |
+| `ai/control/boardpresscontrol` | 3 | 0 | 14 | 17 |
+| `ai/motion/handplantmotion` | 2 | 1 | 3 | 6 |
 | `animation/animdatabase` | 3 | 0 | 7 | 10 |
 | `be/beintbagt` | 3 | 0 | 19 | 22 |
 | `bx/memblockman` | 3 | 0 | 3 | 6 |
@@ -195,6 +197,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/lensfx` | 2 | 1 | 2 | 5 |
 | `worldpainter/quadtree` | 2 | 1 | 8 | 11 |
 | `wscript/wscriptmission` | 3 | 0 | 2 | 5 |
+| `ai/control/railslidecontrol` | 2 | 0 | 5 | 7 |
 | `ai/dangerman` | 2 | 0 | 1 | 3 |
 | `ai/motion/airmotion` | 2 | 0 | 1 | 3 |
 | `ai/ridercontrol` | 2 | 0 | 9 | 11 |
@@ -554,10 +557,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0042E318` | 1 | 0 | 0 | 1 |
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
 | `ai/aistate` | 1 | 0 | 1 | 2 |
+| `ai/control/cruisecontrol` | 1 | 0 | 3 | 4 |
+| `ai/control/handplantcontrol` | 1 | 0 | 4 | 5 |
 | `ai/control/prewindcontrol` | 1 | 0 | 4 | 5 |
 | `ai/motion/groundmotion` | 1 | 0 | 9 | 10 |
-| `ai/motion/handplantmotion` | 1 | 0 | 5 | 6 |
 | `ai/motion/railslidemotion` | 1 | 0 | 6 | 7 |
+| `ai/motion/staticmotion` | 1 | 0 | 0 | 1 |
 | `ai/motion/wipeoutmotion` | 1 | 0 | 13 | 14 |
 | `animation/gameanimmap` | 1 | 0 | 6 | 7 |
 | `be/bedbprofile` | 1 | 0 | 14 | 15 |
@@ -5226,11 +5231,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/boardpresscontrol`
 
-0 matching, 0 partial, 17 not started (17 total)
+3 matching, 0 partial, 14 not started (17 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBoardPressControl::gainFocus(eControlState)` | Matching | 100.00% | 32 |
+| `cBoardPressControl::loseFocus(eControlState)` | Matching | 91.50% | 48 |
+| `cBoardPressControl::func_001304D0` | Matching | 75.00% | 16 |
 
 ### `ai/control/cruisecontrol`
 
-0 matching, 0 partial, 4 not started (4 total)
+1 matching, 0 partial, 3 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cCruiseControl::gainFocus(eControlState)` | Matching | 83.33% | 24 |
 
 ### `ai/control/finishlinecontrol`
 
@@ -5242,7 +5257,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/handplantcontrol`
 
-0 matching, 0 partial, 5 not started (5 total)
+1 matching, 0 partial, 4 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cHandplantControl::loseFocus(eControlState)` | Matching | 87.38% | 32 |
 
 ### `ai/control/naturalaircontrol`
 
@@ -5258,7 +5277,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/railslidecontrol`
 
-0 matching, 0 partial, 7 not started (7 total)
+2 matching, 0 partial, 5 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRailslideControl::gainFocus(eControlState)` | Matching | 99.90% | 40 |
+| `cRailslideControl::loseFocus(eControlState)` | Matching | 83.17% | 24 |
 
 ### `ai/control/resetcontrol`
 
@@ -5317,10 +5341,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/handplantmotion`
 
-1 matching, 0 partial, 5 not started (6 total)
+2 matching, 1 partial, 3 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cHandplantMotion::resolve` | Matching | 100.00% | 32 |
+| `cHandplantMotion::loseFocus(eMotionState)` | Partial | 98.33% | 48 |
 | `cHandplantMotion::gainFocus(eMotionState)` | Matching | 95.45% | 88 |
 
 ### `ai/motion/railslidemotion`
@@ -5333,7 +5359,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/staticmotion`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStaticMotion::step` | Matching | 87.50% | 32 |
 
 ### `ai/motion/wipeoutmotion`
 
