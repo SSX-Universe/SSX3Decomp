@@ -122,7 +122,11 @@ public:
 
     /* 0x74 */ cUIThing* mpObjBackground;
     /* 0x78 */ cUIThing* mpObjKnob;
+    /* 0x7C */ cUIThing* mpUpArrow; // PSP 0x88
+    /* 0x80 */ cUIThing* mpDownArrow;
+    /* 0x84 */ cUIThing* mpHideOnEmpty;
     void setValues(int offset, int numVisible, int num);
+    void setScrollVisibile(bool visible);
 };
 
 #endif /* UI_UISCREEN_H */
