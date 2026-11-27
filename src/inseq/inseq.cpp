@@ -3,6 +3,7 @@
 #include "inseq/inseq.h"
 #include "scripter/scriptentity.h"
 #include "inseq/scriptplayermain.h"
+#include "scripter/ssxscriptengine.h"
 
 INCLUDE_ASM("inseq/inseq", __11cScriptHeapPci);
 #ifdef SKIP_ASM
@@ -494,6 +495,32 @@ INCLUDE_ASM("inseq/inseq", func_002748F8);
 INCLUDE_ASM("inseq/inseq", func_00274908);
 
 INCLUDE_ASM("inseq/inseq", Stop__17cScriptPlayerMain);
+#ifdef SKIP_ASM
+// Stops the entities and rewinds. During an entity update the stop is only noted, to be done afterwards.
+void cScriptPlayerMain::Stop()
+{
+    if (!IsPlaying()) {
+        return;
+    }
+    if (mEntityUpdateInProgress) {
+        mDoStopInEntityUpdate = true;
+        return;
+    }
+    for (int i = 0; i < mpSystemHeader->numEntities; i++) {
+        mpEntityPlayers[i].Stop();
+    }
+    mPlayState = 0;
+    mCurrFrame = 0.0f;
+    mNumPaused = 0;
+    mScriptLength = -1;
+    mJumpFrame = -1;
+    mNumSteps = 0;
+    cInSeqComm* comm = GetInSeqCommInterface();
+    if (comm != 0) {
+        comm->OnInSeqStop(this);
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Pause__17cScriptPlayerMain);
 #ifdef SKIP_ASM

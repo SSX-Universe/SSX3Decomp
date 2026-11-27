@@ -76,6 +76,10 @@ enum eScriptRequestType {
 class cInSeqComm {
 public:
     virtual void OnInSeqPlay(cScriptPlayerMain* pPlayer);
+    // Slots 2-4 in the PSP order; cScriptPlayerMain::Stop calls OnInSeqStop at its slot.
+    virtual void OnInSeqUpdate(cScriptPlayerMain* pPlayer, float currFrame, float frameDelta);
+    virtual void OnInSeqPlayStopping(cScriptPlayerMain* pPlayer);
+    virtual void OnInSeqStop(cScriptPlayerMain* pPlayer);
 };
 
 // The script engine: the script database (cScriptDatabaseObject, vtable at 0x2A8) and the sequencer's
