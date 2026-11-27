@@ -122,12 +122,15 @@ public:
     cScreenPopup(cUIEngine* engine, cUIState* parentState);
     virtual ~cScreenPopup();
     virtual void onCreateScreen();
+    virtual void onGainFocus(cUIState* previous);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event);
     virtual bool onLoseTransition();
     virtual void onUpdate();
     virtual void onRender2D();
     virtual void onDestroyScreen();
     virtual int handleEvent(int msg, void* pParam);
     void redrawPopup();
+    void SetTextObjectsAlpha(float alpha);
     void restoreElements();
     void initScreenPopup(cPopupInfo* pInfo);
     void scaleBackground(t3Vector size);
@@ -140,7 +143,8 @@ public:
     void setPrivateDefaultOption(cUIMenu* menu, int option, ePopupType type);
     void setTextString(cUIText* text, const tPopupElement* element);
 
-    /* 0x048 */ char Unknown048[0x28];
+    /* 0x048 */ char Unknown048[0x24];
+    /* 0x06C */ cUIMenu* mpMenu;
     /* 0x070 */ cUIGroup* mpButtonGroup;
     /* 0x074 */ char Unknown074[0x48];
     /* 0x0BC */ cPopupInfo info;
@@ -157,8 +161,11 @@ public:
     /* 0x2B8 */ bool mbShowing;
     /* 0x2BC */ bool mbFirstGainTran;
     /* 0x2C0 */ bool mbPassUpdate;
-    /* 0x2C4 */ char Unknown2C4[0x8];
+    /* 0x2C4 */ int miDefaultOption;
+    /* 0x2C8 */ char Unknown2C8[0x4];
     /* 0x2CC */ bool mbCenterText;
+    /* 0x2D0 */ char Unknown2D0[0x3C];
+    /* 0x30C */ ePopupType meType;
 };
 
 // The confirmation popup. Only what decompiled code uses is declared.

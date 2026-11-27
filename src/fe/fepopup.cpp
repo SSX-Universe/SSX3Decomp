@@ -68,6 +68,19 @@ void cScreenPopup::onDestroyScreen()
 #endif
 
 INCLUDE_ASM("fe/fepopup", onGainFocus__12cScreenPopupP8cUIState);
+#ifdef SKIP_ASM
+// Shows the text and puts the focus back on the default button.
+void cScreenPopup::onGainFocus(cUIState* previous)
+{
+    if (mpMenu) {
+        SetTextObjectsAlpha(1.0f);
+        mpMenu->setStatic(false);
+        setPrivateDefaultOption(mpMenu, miDefaultOption, meType);
+        mpMenu->setFocus(true);
+        onWidgetMenu(mpMenu, 5, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", onGainTransition__12cScreenPopupb);
 
