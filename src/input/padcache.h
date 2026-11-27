@@ -15,6 +15,8 @@ class cPadCache {
 public:
     int flush() const;
     bool nextInput();
+    int numButtons(int pad) const;
+    const float* buttonValues(int pad) const;
     int numPads() const { return NumPadDevices; }
     void clearAllVibrations();
     void purge();

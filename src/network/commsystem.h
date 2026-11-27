@@ -16,6 +16,7 @@ class cCommSystem {
 public:
     cCommSystem();
     ~cCommSystem();
+    void update();
     static void construct();
     static void destroy();
     int getNetConnError() const { return mNetConnError; }
