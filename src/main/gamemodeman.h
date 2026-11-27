@@ -9,6 +9,7 @@ class cGameModeHandler {
 public:
     virtual ~cGameModeHandler();
     virtual void init();
+    virtual void purge();
 };
 
 // Runs the current game mode. Only the members used by decompiled code are declared.
@@ -19,6 +20,8 @@ public:
     // Deletes the mode handlers and the manager.
     static void purgeGM();
     void restartHeat();
+    // Switches to the mode handler for a game event.
+    void initGameMode(int gameEvent);
     bool riderCheckpointHit(int aiIndex, int checkpoint);
     void restorePreviousHeat();
 
@@ -28,9 +31,13 @@ public:
 
     /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ int iCurrModeHandler; // PSP 0x0
-    /* 0x08 */ char Unknown08[0x68];
+    /* 0x08 */ int iCurrentGameEvent;
+    /* 0x0C */ int iCurrentGamePath;
+    /* 0x10 */ char Unknown10[0x60];
     /* 0x70 */ int iNextHeat; // PSP 0x21C
     /* 0x74 */ int iRestoreHeat;
+    /* 0x78 */ char Unknown78[0xC];
+    /* 0x84 */ int Unknown84; // set to 1 by initGameMode
 };
 
 #endif /* MAIN_GAMEMODEMAN_H */
