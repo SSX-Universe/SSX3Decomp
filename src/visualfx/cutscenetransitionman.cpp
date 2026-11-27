@@ -12,6 +12,31 @@ cCutSceneTransitionMan::cCutSceneTransitionMan(const int id) : cObjNode(id)
 #endif
 
 INCLUDE_ASM("visualfx/cutscenetransitionman", StartCutScene__22cCutSceneTransitionManf);
+#ifdef SKIP_ASM
+// The reverse of EndCutScene: transitions to the cut-scene TV format over the given time.
+void cCutSceneTransitionMan::StartCutScene(float time)
+{
+    switch (mCurrentState)
+    {
+    case kRegularMode:
+        FindTVParameters();
+        mfCurrentTime = 0.0f;
+        mfLengthOfTime = time;
+        break;
+    case kCutSceneMode:
+        return;
+    case kTransitionToRegularMode:
+        mfCurrentTime = (1.0f - mfCurrentTime / mfLengthOfTime) * time;
+        mfLengthOfTime = time;
+        break;
+    case kTransitionToCutSceneMode:
+        mfCurrentTime = mfCurrentTime / mfLengthOfTime * time;
+        mfLengthOfTime = time;
+        break;
+    }
+    mCurrentState = kTransitionToCutSceneMode;
+}
+#endif
 
 INCLUDE_ASM("visualfx/cutscenetransitionman", EndCutScene__22cCutSceneTransitionManf);
 #ifdef SKIP_ASM
