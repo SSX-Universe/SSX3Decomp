@@ -10,6 +10,27 @@ INCLUDE_ASM("wscript/wscriptprocess", __15cWScriptProcessP11cWScriptManUiPC19tWS
 INCLUDE_ASM("wscript/wscriptprocess", func_00307738);
 
 INCLUDE_ASM("wscript/wscriptprocess", update__15cWScriptProcess);
+#ifdef SKIP_ASM
+void cWScriptProcess::update()
+{
+    switch (State) {
+    case 0:
+        break;
+    case 1:
+        State = 2;
+    case 2:
+        if (State == 2) {
+            if (RunningTask < NumTasks) {
+                Tasks[RunningTask].func_00308328();
+            }
+            if (State == 2) {
+                processUpdate();
+            }
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", dispatchProcessEvent__15cWScriptProcessRC13tWScriptEvent);
 
