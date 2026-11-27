@@ -63,6 +63,7 @@ public:
     void writeFramesStart();
     void setupReplayCameras();
     void setupGameCamerasOnExitInstantReplay();
+    void setupGameCamerasOnExitReplay();
     void setCurrentReplayCamera();
     void cycleReplayCameraAlgorithm();
     void setupInstantReplayCameras();

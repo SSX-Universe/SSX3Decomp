@@ -45,6 +45,22 @@ void cReplay::setupReplayCameras()
 #endif
 
 INCLUDE_ASM("replay/replay", setupGameCamerasOnExitReplay__7cReplay);
+#ifdef SKIP_ASM
+// Puts every player's view back on the chase camera.
+void cReplay::setupGameCamerasOnExitReplay()
+{
+    gCamTriggerMan.setInGameTriggers();
+    cGameViewMan* viewMan = SSXApp->getGame()->getViewMan();
+    int numPlayers = viewMan->getNumPlayers();
+    for (int i = 0; i < numPlayers; i++) {
+        cCamera* camera = viewMan->getView(i);
+        cChaseCameraController* chase = camera->getChaseController();
+        camera->setCurrentController(CAMERA_CONTROLLER_CHASE);
+        chase->switchCamera_EndReplay();
+    }
+    CurrentReplayCamIndex = 0;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", setupInstantReplayCameras__7cReplay);
 #ifdef SKIP_ASM
