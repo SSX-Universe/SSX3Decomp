@@ -13,6 +13,8 @@
 #include "ui/uimenu.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "fe/fecustom.h"
+#include "be/beintplayer.h"
 
 INCLUDE_ASM("fe/festaterewards", handleQuickKeyPress__14cKeyboardPopupi);
 
@@ -277,6 +279,26 @@ INCLUDE_ASM("fe/festaterewards", func_001D1A28);
 INCLUDE_ASM("fe/festaterewards", func_001D1A60);
 
 INCLUDE_ASM("fe/festaterewards", __21cFEStatePreviewRewardP9cUIEngineP8cUIStatec);
+#ifdef SKIP_ASM
+cFEStatePreviewReward::cFEStatePreviewReward(cUIEngine* engine, cUIState* parentState, char userNum)
+    : cUIState(engine, parentState)
+{
+    mHashName = 48;
+    mUserNum = userNum;
+    mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
+    for (int i = 0; i < 3; i++) {
+        mpIcon[i] = 0;
+        mpGroup[i] = 0;
+    }
+    mpReward = 0;
+    mCharID = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
+                  ->getPlayerCharID(mUserNum);
+    mRewardType = -1;
+    mTextureFileIndex = -1;
+    mTextureID = -1;
+    mOrientation = -1;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D1B68);
 

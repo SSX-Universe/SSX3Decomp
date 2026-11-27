@@ -7,6 +7,8 @@
 #include "movie/movieplayer.h"
 
 class cUIText;
+class cUIIcon;
+class cUIThing;
 
 // The peak room screen of the rewards menus. The PSP build derives it from cFEState; only what decompiled
 // code uses is declared.
@@ -51,12 +53,14 @@ public:
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001D2150(const char* textureFileName);
 
-    /* 0x48 */ char Unknown048[0x18];
+    /* 0x48 */ cUIIcon* mpIcon[3];
+    /* 0x54 */ cUIThing* mpGroup[3];
     /* 0x60 */ const void* mpReward;
     /* 0x64 */ int mCharID;
     /* 0x68 */ int mRewardType;
     /* 0x6C */ int mTextureFileIndex;
-    /* 0x70 */ char Unknown70[0x8];
+    /* 0x70 */ int mTextureID;
+    /* 0x74 */ int mOrientation;
 };
 
 // The screen that plays one unlocked video. Only what decompiled code uses is declared; the PS2 object is
