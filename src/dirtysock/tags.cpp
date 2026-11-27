@@ -46,6 +46,21 @@ INCLUDE_ASM("dirtysock/tags", TagFieldFind);
 INCLUDE_ASM("dirtysock/tags", TagFieldFind2);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSkip);
+#ifdef SKIP_ASM
+const char* TagFieldSkip(const char* record)
+{
+    const unsigned char* value = reinterpret_cast<const unsigned char*>(TagFieldFind(record, "~~"));
+    if (value) {
+        while (*value != 0 && *value <= 0x20) {
+            value++;
+        }
+        if (*value == 0) {
+            value = 0;
+        }
+    }
+    return reinterpret_cast<const char*>(value);
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldDelete);
 
