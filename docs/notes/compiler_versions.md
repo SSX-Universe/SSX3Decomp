@@ -108,3 +108,23 @@ that is understood, leave such functions as documented partials rather than work
   Late-2003 EA titles shipped with whatever SN released in 2003.
 - Places to try: other PS2 decomp projects' tools/ folders, archive.org copies of ProDG releases, SDK
   dumps that bundle SN tools, and leaked EA toolchains.
+
+## EA::Math across compilers (2026-11-28)
+
+Question: were EA's math functions (`fSin`, `fCos`, `fATan`, scripter/nismenu) built separately with another
+compiler? Every decomp.me EE GCC (2.9-990721 through 3.2-040921, 15 builds) plus ours was run on them with -O1,
+-O2, -O3, -Os, -O2 -ffast-math, -O2 -fno-schedule-insns2 and -O2 -fschedule-insns, each assembled with SN's own
+`as -O2 -mabi=eabi` (what the driver runs) and compared word by word with retail.
+
+- **fSin/fCos match with our V1.36 at -O2** (and -O3/-ffast-math/-fschedule-insns, which change nothing here).
+  Every GCC 2.9/2.95 build gives the same result, so these functions don't pick out a compiler.
+- **The fTrunc-style inline asm is genuine.** With a plain `(int)` cast instead, no compiler matches (23% at
+  best): GCC converts into a second register and round-trips through an integer register, while retail
+  converts in place (`cvt.w.s`, `mfc1`, `cvt.s.w` on one float register), which is what the inline asm emits.
+- **fATan** (96.84% in objdiff) scores the same on every GCC 2.9/2.95 build (93.24% by words); the 991111-01
+  builds are much worse. No compiler or flag closes the gap, so it is a source-form problem.
+- **GCC 3.2** (all three builds) generates completely different code (0-1%).
+- **Metrowerks (mwcps2, 23 builds)** wasn't run: it hangs under wine on its license manager, and the retail ELF
+  rules it out anyway (`.gnu.linkonce` sections, GCC 2.x mangling).
+
+Conclusion: no evidence of a separately compiled EA math library; the game's compiler fits.
