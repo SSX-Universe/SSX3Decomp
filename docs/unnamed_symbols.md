@@ -187,3 +187,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   copies to name them from.
 - ai/control/prewindcontrol: `D_0043D788` is a table of tAIAnimID (rows of 5 ids, 9 rows) that cPrewindControl::setupPrewind takes on
   the PS2; update and gainFocus pass it.
+- visualfx/transitionman: `D_004A3B1C` is the small-data word cTransitionObj::operator new returns when all four buffers
+  are in use (zero in the data; the PSP asserts there, then loads a global too).
