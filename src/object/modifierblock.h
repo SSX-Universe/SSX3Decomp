@@ -15,14 +15,27 @@ struct tAddTexFlipData;
 struct tInstanceRecord;
 
 // Scrolls an instance's texture coordinates. Size 0x50; only the constructor is declared.
-class cUVScrollModifier {
+// The saved state of a texture scroll (PSP layout; the PS2 bool is 4 bytes). Size 0x50.
+class cUVScrollModifierState {
+public:
+    /* 0x00 */ int Type;
+    /* 0x04 */ float Time;
+    /* 0x08 */ float TimeOn;
+    /* 0x0C */ float TimeOff;
+    /* 0x10 */ float Angle;
+    /* 0x14 */ float AngVel;
+    /* 0x20 */ t4Vector Axis;
+    /* 0x30 */ t2Vector UV;
+    /* 0x38 */ t2Vector UVScroll;
+    /* 0x40 */ bool On;
+};
+
+class cUVScrollModifier : public cUVScrollModifierState {
 public:
     cUVScrollModifier(const tAddUVScrollData& data);
     cUVScrollModifier(class cBxReplayFrame* frame);
     void update();
     void signal(int signal, float value);
-
-    /* 0x00 */ char Unknown00[0x50];
 };
 
 // What a script asks for to flip an object's textures (PSP layout).
