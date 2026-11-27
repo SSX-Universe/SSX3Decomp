@@ -65,6 +65,21 @@ public:
     unsigned int* castIndex() const; // the value's address; returns this
     bool isFunc() const { return Type == kLunoVarFunc; }
 
+    // Equality across the numeric types: an int compares with a float or an index by value.
+    bool operator==(const cLunoVar& other) const
+    {
+        if (other.Type == Type) {
+            return Int == other.Int;
+        } else if (Type == kLunoVarFloat && other.Type == kLunoVarInt) {
+            return Float == static_cast<float>(other.Int);
+        } else if (Type == kLunoVarInt && other.Type == kLunoVarFloat) {
+            return Int == static_cast<int>(other.Float);
+        } else if (Type == kLunoVarIndex && other.Type == kLunoVarInt) {
+            return Int == other.Int;
+        }
+        return false;
+    }
+
     // A value of type table is a cLunoTable stored in place (a class with a constructor can't be a union member).
     /* 0x0 */ union {
         int Int;
@@ -88,5 +103,8 @@ public:
 };
 
 } // namespace luno
+
+// The nil value that a failed table lookup returns.
+extern const luno::cLunoVar D_004C9098;
 
 #endif /* LUNO_LUNOTABLE_H */
