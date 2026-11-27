@@ -3,6 +3,7 @@
 #include "main/ssxapp.h"
 #include "main/memcard.h"
 #include "fe/fememcard.h"
+#include "fe/fepopup.h"
 #include "bx/hashname.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
@@ -403,6 +404,20 @@ INCLUDE_RODATA("fe/fememcard", D_00467980);
 INCLUDE_RODATA("fe/fememcard", D_00467990);
 
 INCLUDE_ASM("fe/fememcard", __15cFEPopupConfirmP9cUIEngineP8cUIStatePUsbT4iT4T4);
+#ifdef SKIP_ASM
+cFEPopupConfirm::cFEPopupConfirm(cUIEngine* engine, cUIState* parentState, unsigned short* message, bool a, bool b,
+                                 int c, bool d, bool e)
+    : cScreenPopup(engine, parentState)
+{
+    if (!mUsePreFE) {
+        info.meBackgroundType = ePopupBackground_Blue;
+    } else {
+        info.meBackgroundType = ePopupBackground_Black;
+        info.miLayerOffset = 4;
+    }
+    initPopup(message, a, b, c, d, e);
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", initPopup__15cFEPopupConfirmPUsbT2iT2T2);
 

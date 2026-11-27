@@ -13,14 +13,6 @@ class cUIThing;
 class cUIText;
 class cUIMenu;
 
-// The confirmation popup. Only what decompiled code uses is declared.
-class cFEPopupConfirm {
-public:
-    static void setUsePreFE(bool use) { mUsePreFE = use; }
-
-    static bool mUsePreFE;
-};
-
 // How many option buttons a popup has (-1 for an entry box).
 enum ePopupType {
     ePopupType_EntryBox = -1,
@@ -51,6 +43,13 @@ struct tConfirmElement : public tPopupElement {
     /* 0x8 */ int iDefaultOption;
 };
 
+// A popup's background art (PSP values).
+enum ePopupBackground {
+    ePopupBackground_Online = 0,
+    ePopupBackground_Blue = 1,
+    ePopupBackground_Black = 2,
+};
+
 // What a popup shows. Only the members used by decompiled code are declared.
 class cPopupInfo {
 public:
@@ -65,6 +64,9 @@ public:
     /* 0x24 */ tPopupElement mtOptionNames[5];
     /* 0x4C */ tPopupElement mtPostPending;
     /* 0x54 */ tConfirmElement mtConfirmation[5];
+    /* 0x90 */ int miLayerOffset;
+    /* 0x94 */ char Unknown94[0x2C];
+    /* 0xC0 */ ePopupBackground meBackgroundType; // PSP 0xB8
 };
 
 // What the buy popup shows (PSP layout). Size 0x24.
@@ -116,6 +118,7 @@ public:
 
 class cScreenPopup : public cUIState {
 public:
+    cScreenPopup(cUIEngine* engine, cUIState* parentState);
     virtual ~cScreenPopup();
     virtual void onCreateScreen();
     virtual bool onLoseTransition();
@@ -140,7 +143,7 @@ public:
     /* 0x070 */ cUIGroup* mpButtonGroup;
     /* 0x074 */ char Unknown074[0x48];
     /* 0x0BC */ cPopupInfo info;
-    /* 0x14C */ char Unknown14C[0x60];
+    /* 0x180 */ char Unknown180[0x2C];
     /* 0x1AC */ t3Vector mvPosButtons;
     /* 0x1B8 */ t3Vector mvPosTitle;
     /* 0x1C4 */ char Unknown1C4[0x9C];
@@ -155,6 +158,18 @@ public:
     /* 0x2C0 */ bool mbPassUpdate;
     /* 0x2C4 */ char Unknown2C4[0x8];
     /* 0x2CC */ bool mbCenterText;
+};
+
+// The confirmation popup. Only what decompiled code uses is declared.
+class cFEPopupConfirm : public cScreenPopup {
+public:
+    cFEPopupConfirm(cUIEngine* engine, cUIState* parentState, unsigned short* message, bool a, bool b, int c, bool d,
+                    bool e);
+    virtual ~cFEPopupConfirm();
+    void initPopup(unsigned short* message, bool a, bool b, int c, bool d, bool e);
+    static void setUsePreFE(bool use) { mUsePreFE = use; }
+
+    static bool mUsePreFE;
 };
 
 #endif /* FE_FEPOPUP_H */
