@@ -17,6 +17,7 @@ struct tLevel {
 struct tSphTreeInfo {
     /* 0x00 */ char Unknown00[0x20];
     /* 0x20 */ tLevel* levels;
+    /* 0x24 */ char Unknown24[0x5C];
 };
 
 // A tree of bounding spheres. Only the members used by decompiled code are declared.
@@ -31,12 +32,15 @@ public:
     /* 0x90 */ float scale;
     /* 0x94 */ float worstCase;
     /* 0x98 */ tSphTreeInfo* treeInfo;
+    /* 0x9C */ int sortAxis[8]; // pads the class to 0xC0
 };
 
 // The PSP build's bxSphereTree adds its info block after the base.
 class bxSphereTree : public SphereTree {
 public:
     bxSphereTree& operator=(const bxSphereTree& other);
+
+    /* 0xC0 */ tSphTreeInfo staticInfo;
 };
 
 #endif /* INTERSECT_TREE_H */
