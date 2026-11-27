@@ -47,6 +47,11 @@ cWorldTriggerInstance::cWorldTriggerInstance()
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", _$_21cWorldTriggerInstance);
+#ifdef SKIP_ASM
+cWorldTriggerInstance::~cWorldTriggerInstance()
+{
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SameTriggerInstance__21cWorldTriggerInstanceiii);
 #ifdef SKIP_ASM
