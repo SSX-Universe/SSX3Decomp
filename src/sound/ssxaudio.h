@@ -45,6 +45,7 @@ public:
     void BeginAllRiderSound(); // name from the PSP call order in StartEvent
     void func_002A39E0(); // see docs/unnamed_symbols.md
     void RestartEvent();
+    void PartialRestart();
     void ResetAudioVariables();
     // Unnamed; see docs/unnamed_symbols.md.
     int func_002A4040();
