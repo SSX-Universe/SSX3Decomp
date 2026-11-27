@@ -84,6 +84,7 @@ public:
     cReplayFrame* findFrame(int tick);
     void saveFrame(cReplayFrame* frame, tReplayFrameType type);
     void saveFrame(cReplayFramePtr* frame);
+    void writeBuffered();
     void beginMarkHighlight(int player, const tRiderStats* stats);
     void beginMarkInstantReplay(const tRiderStats* stats);
     void eventJump(int index, const tRiderStats& stats);
@@ -182,7 +183,8 @@ public:
     /* 0x640 */ char* WriteTmp;
     /* 0x644 */ char* WriteSrc;
     /* 0x648 */ int WriteSrcSize;
-    /* 0x64C */ char Unknown64C[0x8]; // WriteSize, WriteData
+    /* 0x64C */ int WriteSize; // bytes in the write buffer so far
+    /* 0x650 */ char* WriteData;
     /* 0x654 */ int WriteIndex;
     /* 0x658 */ int WriteIndexMax;
     /* 0x65C */ cReplayFrame* WriteFrame;
