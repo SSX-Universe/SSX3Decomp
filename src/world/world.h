@@ -14,6 +14,7 @@ class Nash;
 #include "wscript/wscriptman.h"
 
 struct tModelRecord;
+struct tSplineRecord;
 struct tWScriptMissionData;
 struct tWScriptProcessData;
 struct tWScriptGlobalData;
@@ -27,6 +28,7 @@ public:
     void init();
     void load(const char* name, nash::Nash* nash);
     tModelRecord* getModelResource(tResourceID id); // inline in world/worldcache.h
+    tSplineRecord* getSplineResource(tResourceID id); // inline in world/worldcache.h
     tPolyModelList* getPolyModelInfo(const tInstanceRecord* instance);
     void update();
     tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const;

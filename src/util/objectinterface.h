@@ -4,6 +4,7 @@
 #include "common.h"
 
 class cBXNash;
+class cWorld;
 class cInstanceMan;
 class cFlagManager;
 class cBeing;
@@ -21,6 +22,7 @@ void makeDead(tInstanceRecord* instance, const tMakeDeadData* data);
 class cObjectInterface {
 public:
     static cBXNash* getNash();
+    static cWorld* getWorld();
     static void makeDead(tInstanceRecord* instance, const tMakeDeadData* data);
     static int getAITick();
     static void addToFocusBox(tInstanceRecord* instance);
