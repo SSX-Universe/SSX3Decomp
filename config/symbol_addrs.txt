@@ -857,6 +857,7 @@ limitPoint__16cCTBoundObjPointR8t4Vector = 0x00176808; //type:func
 purge__19cCTActionBoundedCam = 0x00176840; //type:func
 purge__15cCTActionSpline = 0x00176868; //type:func
 __24cDEFAULT_3ChaseAlgorithm = 0x00176D68; //type:func
+_$_24cDEFAULT_3ChaseAlgorithm = 0x00176DA8; //type:func
 func_00177E28__Fv = 0x00177E28; //type:func
 func_00179730__Fv = 0x00179730; //type:func
 testWCBAMStartLocation__13cTrackFileMan13eBELocationID = 0x00179FC8; //type:func

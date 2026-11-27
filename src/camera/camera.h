@@ -42,13 +42,14 @@ public:
     /* 0x40 */ char Unknown40[0x40]; // CamMat
     /* 0x80 */ t4Vector Direction;
     /* 0x90 */ // vtable pointer
-    virtual ~cSimpleCamera();
+    virtual ~cSimpleCamera() {}
 };
 
 // A view's camera. Same offsets as the PSP build so far. Only the members used by decompiled code are
 // declared.
 class cCamera : public cSimpleCamera {
 public:
+    virtual ~cCamera();
     // Virtual order from the retail vtable (0x0045B888).
     virtual void init(float view, float nearPlane, float farPlane);
     virtual void update();
