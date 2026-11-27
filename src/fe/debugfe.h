@@ -5,11 +5,26 @@
 #include "fe/fadescreen.h"
 #include "be/belibrary.h"
 
+// One track in the debug menu's list (PSP names; PS2 bools are 4 bytes). Size 0x8C.
+struct tLocationInfo {
+    /* 0x00 */ char File[64];
+    /* 0x40 */ char BigFile[64];
+    /* 0x80 */ eBELocationID locationID;
+    /* 0x84 */ bool bIsBAM;
+    /* 0x88 */ bool bIsWCBAMStart;
+};
+
 // The debug menu's list of tracks. Only the members used by decompiled code are declared.
 class cTrackFileMan {
 public:
     // Whether a location can start a world circuit or big mountain run.
     bool testWCBAMStartLocation(eBELocationID location);
+    int getNextWCBAMStartLocation(int location);
+
+    /* 0x0000 */ int NumLocations;
+    /* 0x0004 */ tLocationInfo LocationInfo[256];
+    /* 0x8C04 */ int NumBAMLocations;
+    /* 0x8C08 */ int NumWCBAMStartLocations;
 };
 
 class cBackgroundMan {
