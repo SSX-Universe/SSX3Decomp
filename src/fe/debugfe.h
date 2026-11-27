@@ -21,6 +21,8 @@ public:
     bool testWCBAMStartLocation(eBELocationID location);
     int getNextWCBAMStartLocation(int location);
     int getPrevWCBAMStartLocation(int location);
+    bool legalTrackMode(int location, eBEGameMode mode);
+    int getNextLocation(int location, eBEGameMode mode);
 
     /* 0x0000 */ int NumLocations;
     /* 0x0004 */ tLocationInfo LocationInfo[256];
