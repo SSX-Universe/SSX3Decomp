@@ -1,6 +1,7 @@
 #include "common.h"
 #include "scripter/scanimmgr.h"
 #include "bx/memman.h"
+#include "animation/animdatabase.h"
 
 INCLUDE_ASM("scripter/scanimmgr", __22cScriptAnimBankManageriii);
 #ifdef SKIP_ASM
@@ -68,6 +69,22 @@ tScriptAnimBankInfo* cScriptAnimBankManager::GetBankInfo(int bankID)
 #endif
 
 INCLUDE_ASM("scripter/scanimmgr", UnlinkBank__22cScriptAnimBankManagerP19tScriptAnimBankInfo);
+#ifdef SKIP_ASM
+// Frees the bank's animation source and table and empties the slot.
+void cScriptAnimBankManager::UnlinkBank(tScriptAnimBankInfo* info)
+{
+    cAdfDataSource* source = cAnimDataBase::getAnimDataBase()->getSource(info->bankNum);
+    cAnimDataBase::getAnimDataBase()->removeSource(info->bankNum);
+    delete source;
+    if (info->numAnims) {
+        delete[] info->pTableAnimID;
+    }
+    info->pTableAnimID = 0;
+    info->numAnims = 0;
+    info->pData = 0;
+    info->userID = -1;
+}
+#endif
 
 INCLUDE_ASM("scripter/scanimmgr", GetEmptyBankInfo__22cScriptAnimBankManager);
 #ifdef SKIP_ASM

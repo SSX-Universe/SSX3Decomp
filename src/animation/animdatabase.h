@@ -40,6 +40,7 @@ struct tAdfTag {
 class cAdfDataSource {
 public:
     cAdfDataSource(void* data);
+    ~cAdfDataSource();
     // Loads a packed .adf file and reads it.
     cAdfDataSource(const char* fileName);
     void populateFromData(void* data);
@@ -67,6 +68,13 @@ public:
     float getLength(tAnimID anim) const { return DataSources[anim.SourceID]->getLength(anim.AnimID); }
     void addSource(unsigned char sourceID, cAdfDataSource* source) { DataSources[sourceID] = source; }
     static cAnimDataBase* getAnimDataBase() { return TheAnimDataBase; }
+    cAdfDataSource* getSource(unsigned char sourceID) const { return DataSources[sourceID]; }
+    void removeSource(unsigned char sourceID)
+    {
+        DataSources[sourceID] = 0;
+        purgeChanCache();
+    }
+    void purgeChanCache();
 
     int getNumTags(tAnimID anim) const { return DataSources[anim.SourceID]->getNumTags(anim.AnimID); }
     float getTagTime(tAnimID anim, int tag) const
