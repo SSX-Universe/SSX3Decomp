@@ -876,6 +876,15 @@ INCLUDE_ASM("ai/rider", getEventStartPos__6cRider);
 INCLUDE_ASM("ai/rider", func_00122C88);
 
 INCLUDE_ASM("ai/rider", isInVertZone__6cRider);
+#ifdef SKIP_ASM
+// Whether the vert angle is past the vert zone limit on either side.
+bool cRider::isInVertZone()
+{
+    // No natural expression gives retail's bits (about 53 degrees in radians).
+    float limit = 0.925081968f;
+    return VertAngle >= limit || VertAngle < -limit;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", isVertZoneApplicable__6cRider);
 #ifdef SKIP_ASM
