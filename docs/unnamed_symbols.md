@@ -110,3 +110,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source)` (0x00314F30): for each animation in
   the source, maps its hash to a tAnimID with that source ID (calls func_00314EF0). DevvyDont calls it addSource.
 - `D_004A19C0`: small data, one path pointer: the front end's character animation list file.
+- `func_003DB9D8` (library, used by util/localefile): `(table, 2)`, gives the string table entry count; `func_002C6DC0__11cLocaleFileUi` converts a hash entry ID through func_003DBB68 on the table data.

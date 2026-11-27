@@ -352,3 +352,10 @@ Only the order of three stores differs. Retail: FlexNode (0xC of the new node), 
 (0x54 of the rail, in the delay slot of the getNash call). Ours: type, Node, FlexNode. Tried: base-class
 versus body assignment of type, either statement order, member initialiser, assigning the fields after
 `new`, a local pointer, int/void* member types, a ctor that links itself, setter by reference.
+
+## InitLocale__11cLocaleFilePCcc (util/localefile)
+
+97.5%, same behaviour. Retail loads the first chunk offset into a0 (we get v1), and then loads mNumEntries into v1 and
+the second offset into a0 (we get the reverse). Tried: the offset sum in either order, array indexing, an int-typed
+address, a chunk header struct, locals for the table pointer, offset or header, unsigned offsets, a while loop, a signed
+loop counter and `+=` on the member.
