@@ -2,12 +2,12 @@
 #define CAMERA_CAMERAALGOLIST_H
 
 #include "common.h"
-
-class cCameraAlgorithm;
+#include "camera/cameraalgorithms.h"
 
 // One algorithm in a camera algorithm list. Only the members used by decompiled code are declared.
 class cCameraAlgoListNode {
 public:
+    ~cCameraAlgoListNode();
     cCameraAlgorithm* getAlgorithm() const { return Algorithm; }
     cCameraAlgoListNode* getNext() const { return Next; }
 
@@ -17,7 +17,17 @@ public:
     /* 0x0C */ float SmoothWeight;
     /* 0x10 */ cCameraAlgoListNode* Prev;
     /* 0x14 */ cCameraAlgoListNode* Next;
+    /* 0x18 */ bool m_deleteAlgorithmOnDestruction;
 };
+
+inline cCameraAlgoListNode::~cCameraAlgoListNode()
+{
+    if (Algorithm && m_deleteAlgorithmOnDestruction) {
+        delete Algorithm;
+    }
+    Algorithm = 0;
+    m_deleteAlgorithmOnDestruction = false;
+}
 
 // A linked list of camera algorithms. Size 0x8.
 class cCameraAlgoList {
@@ -26,7 +36,8 @@ public:
     ~cCameraAlgoList();
     cCameraAlgoListNode* begin() const { return Head; }
     int length() const { return Length; }
-    void remove(cCameraAlgoListNode* node);
+    // Unlinks and deletes the node; returns the one after it.
+    cCameraAlgoListNode* remove(cCameraAlgoListNode* node);
     void insert(cCameraAlgorithm* algorithm, float blendTime, bool replace);
     void removeAll();
 
