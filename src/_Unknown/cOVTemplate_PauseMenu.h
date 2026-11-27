@@ -12,6 +12,7 @@ class cUIScreen;
 
 class cOVTemplate_PauseMenu : public cOVState {
 public:
+    void onGainFocus(cUIState* previous);
     void onLoseFocus(cUIState *);
     bool onInputBegin(cUIInput* pInput);
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
@@ -24,7 +25,8 @@ public:
     /* 0x0BC */ int mPauseMenuNumOptions;
     /* 0x0C0 */ cUIScreen* UnknownC0; // mpScreen in the PSP build, which would hide cUIState::mpScreen
     /* 0x0C4 */ cUIThread* mpThread;
-    /* 0x0C8 */ char Unknown0C8[0x48];
+    /* 0x0C8 */ char Unknown0C8[0x10];
+    /* 0x0D8 */ bool UnknownD8[14]; // per option; a set one is drawn in the second pair of colours
     /* 0x110 */ int mPauseMenuType; // tOVStateEnum
 };
 
