@@ -88,6 +88,8 @@ public:
     float Volume2Float(int volume);
     float GetCurrSetVolume(eVolumeControl control);
     int GetSFXVolume();
+    void SetSFXVolume(int volume);
+    void SetCurrVolume(eVolumeControl control, float volume);
     float* GetCurrAppliedVolumePtr(eVolumeControl control, int channel);
     bool NeedWPAmbience();
     void DuckVolume(unsigned int duck, float level, float time);
@@ -106,7 +108,9 @@ public:
     /* 0x5FB4 */ bool mAudioPaused;
     /* 0x5FB8 */ char Unknown5FB8[0xD4];
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
-    /* 0x6090 */ char Unknown6090[0x22C];
+    /* 0x6090 */ char Unknown6090[0x224];
+    /* 0x62B4 */ bool mArcadeSFX;
+    /* 0x62B8 */ char Unknown62B8[0x4];
     /* 0x62BC */ tVolumeControlInfo mVolumeControl[keVolumeControl_Num];
     /* 0x636C */ float mCharacterAppliedVolume[10]; // PS2 only: one per character channel
     /* 0x6394 */ char Unknown6394[0x50];
