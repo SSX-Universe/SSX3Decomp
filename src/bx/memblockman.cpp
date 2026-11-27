@@ -3,6 +3,19 @@
 #include "bx/memman.h"
 
 INCLUDE_ASM("bx/memblockman", initialize__12cMemBlockMan);
+#ifdef SKIP_ASM
+void cMemBlockMan::initialize()
+{
+    m_container8 = new ("m_container8", 0x1000000, 0) TMemContainer<TMemBlock<8>, 256>;
+    m_container16 = new ("m_container16", 0x2000000, 0) TMemContainer<TMemBlock<16>, 512>;
+    m_container32 = new ("m_container32", 0x3000000, 0) TMemContainer<TMemBlock<32>, 768>;
+    m_container64 = new ("m_container64", 0x4000000, 0) TMemContainer<TMemBlock<64>, 3200>;
+    m_container128 = new ("m_container128", 0x5000000, 0) TMemContainer<TMemBlock<128>, 1200>;
+    m_container256 = new ("m_container256", 0x6000000, 0) TMemContainer<TMemBlock<256>, 512>;
+    m_container512 = new ("m_container512", 0x7000000, 0) TMemContainer<TMemBlock<512>, 256>;
+    m_initialized = true;
+}
+#endif
 
 INCLUDE_ASM("bx/memblockman", alloc__12cMemBlockManUiUi);
 #ifdef SKIP_ASM

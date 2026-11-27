@@ -13,6 +13,7 @@ struct TMemBlock {
 template <class TBlock, unsigned int Count>
 class TMemContainer {
 public:
+    TMemContainer(); // out of line, one copy per pool
     void* alloc(unsigned int align);
     void free(void* p);
     bool isIn(const void* p) const
@@ -21,6 +22,7 @@ public:
     }
 
     TBlock mBlocks[Count];
+    int UnknownAfterBlocks; // one word after the blocks
 };
 
 // The small-block allocator that sits underneath cMemMan: one pool per block size (all static, as in the PSP build; the PS2 has no
