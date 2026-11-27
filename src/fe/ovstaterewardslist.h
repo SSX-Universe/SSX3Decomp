@@ -13,9 +13,11 @@ public:
 // The rewards list screen. Only what decompiled code uses is declared.
 class cOVState_REWARDS : public cOVState {
 public:
+    virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+    void checkRewardList(unsigned short* rewards, int index);
     void updateMenu(int selection);
 
     /* 0x9C */ int mItemSize; // PSP 0x90

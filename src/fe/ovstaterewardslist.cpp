@@ -3,10 +3,39 @@
 #include "fe/ovstaterewardslist.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
+#include "ui/uimenu.h"
 #include "be/be.h"
 #include "be/beintreward.h"
 
 INCLUDE_ASM("fe/ovstaterewardslist", onCreateScreen__16cOVState_REWARDS);
+#ifdef SKIP_ASM
+void cOVState_REWARDS::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("62reward_list"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cUIScreen* background = getEngine()->addScreenByHashName(this, GetHashValue32("OV_darkblue"), 0);
+    if (background) {
+        background->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cOVState::onCreateScreen();
+
+    mItemSize = 0;
+    checkRewardList(0, -1);
+    cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("Menu0000")));
+    if (menu) {
+        menu->setWrap(false);
+        if (menu->mScrollItemNum < mItemSize) {
+            menu->setScrollableMenu(mItemSize);
+        } else {
+            menu->mDisableDirSound = true;
+        }
+    }
+    hideObjSafe("up");
+    hideObjSafe("down");
+}
+#endif
 
 INCLUDE_ASM("fe/ovstaterewardslist", onGainFocus__16cOVState_REWARDSP8cUIState);
 #ifdef SKIP_ASM
