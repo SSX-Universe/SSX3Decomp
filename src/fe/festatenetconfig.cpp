@@ -1,4 +1,7 @@
 #include "common.h"
+#include "fe/festatenetconfig.h"
+#include "bx/hashname.h"
+#include "ui/uitext.h"
 
 INCLUDE_ASM("fe/festatenetconfig", func_001ADE88);
 
@@ -222,7 +225,26 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B6368);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B63E8);
 
-INCLUDE_ASM("fe/festatenetconfig", Init__16cBXLoadIndicator);
+INCLUDE_ASM("fe/festatenetconfig", onWidgetCreate__16cFEStateAuthDNASP8cUIThing);
+#ifdef SKIP_ASM
+// "TextAuth" shows the loading message until authentication starts; the other widgets start hidden.
+void cFEStateAuthDNAS::onWidgetCreate(cUIThing* widget)
+{
+    if (widget->getHashName() == GetHashValue32("TextCancel")) {
+        mpTextCancel = widget;
+        widget->setVisible(false);
+    } else if (widget->getHashName() == GetHashValue32("TextAuth")) {
+        mpTextAuth = static_cast<cUIText*>(widget);
+        mpTextAuth->setUnicodeStringByID(GetHashValue32("kT_ovrcmnloading"));
+    } else if (widget->getHashName() == GetHashValue32("XButton")) {
+        mpXButton = widget;
+        widget->setVisible(false);
+    } else if (widget->getHashName() == GetHashValue32("submitrect")) {
+        mpSubmitRect = widget;
+        widget->setVisible(false);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B66B8);
 
