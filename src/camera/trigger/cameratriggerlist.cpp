@@ -85,9 +85,29 @@ int cCameraTriggerList::readHeader(char** buffer, int version)
 }
 #endif
 
-INCLUDE_ASM("camera/trigger/cameratriggerlist", readTrigger);
+INCLUDE_ASM("camera/trigger/cameratriggerlist", readTrigger__FPPcRP14tCameraTriggeri);
+#ifdef SKIP_ASM
+int readTrigger(char** buffer, tCameraTrigger*& trigger, int version)
+{
+    get_uint(buffer, trigger->TriggerID);
+    get_uint(buffer, trigger->GameMode);
+    int result = readVolume(buffer, trigger->Volume, version);
+    if (result) {
+        return result;
+    }
+    result = readAction(buffer, trigger->EnterAction, version);
+    if (result) {
+        return result;
+    }
+    result = readAction(buffer, trigger->ExitAction, version);
+    if (result) {
+        return result;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("camera/trigger/cameratriggerlist", readVolume);
+INCLUDE_ASM("camera/trigger/cameratriggerlist", readVolume__FPPcRP9cCTVolumei);
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", readBoundObj__FPPcRP11cCTBoundObji);
 
