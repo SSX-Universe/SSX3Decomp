@@ -5507,6 +5507,7 @@ _vt$10cAvalanche = 0x00488648;
 _vt$13cVisualEffect = 0x00488680;
 InitSeed = 0x0048DCB0; // cRandom default state (PSP name)
 _vt$14cAnimDeltaNode = 0x0048EA70;
+_vt$12cRailManNode = 0x0048EDE0;
 _vt$15cParentModifier = 0x0048F508;
 _vt$12cFlagManager = 0x0048FB80;
 _vt$13cDebounceNode = 0x004906F0;
