@@ -32,6 +32,8 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - Callees of `cRiderMetrix::updateStaticHUD`, with the PSP call each one stands in for: `0x001298C8` (`AITick`), `0x0012F118` (`cPrewindControl::getFlipSpinInputAng`), `0x001360C8` (`cSpinControl::getFlipSpinInputAng`), `0x00135F70` (`cSpinControl::getFlipSpinAng`), `0x00136100` (`getInvertScale`), `0x00136168` (`getOffAxisScale`), `0x0029A7D8` (`cSSXAudio::PointsEvent`), `0x0029B0E0` (`StartUberSpin`), `0x0029B3C0` (`EndUberSpin`), `0x00299638` (`MaxPowerEvent`), `0x002997B8` (`LoseMaxPowerEvent`), `0x00150960` (`cBEEconInterface::getMoney`).
 
 ## Data
+
+- `D_00535898` (tBEOptionDB, be/beintoption): the copy of cBEOptionInterface::mOption that submit fills.
 n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and their language numbers (`char[]`), indexed by file number in `cFELocale::addFile`.
 
 - `D_004A4A70` (char, dirtysock/tags): the tag field separator that TagFieldDivider swaps.
