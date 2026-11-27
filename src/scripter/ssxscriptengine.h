@@ -365,6 +365,7 @@ public:
     int GetBankNumberByDataIdentifier(int dataIdentifier, int startBankNum);
     void PurgeScriptBank(int bank);
     bool IsObjInUseByPlayer(int objID, int playerID);
+    void OnDetachData(void* pData, int size, void* dataType, void* dataID);
     const tSSXHiveScriptFilter* GetScriptFromCategory(eSSXScriptCategory category, int arg0, int arg1, int arg2);
     int SelectScriptFromCategory(eSSXScriptCategory category, int arg0, int arg1, int arg2);
     tSSXScriptSetupInfo* AllocScriptSetupInfo();

@@ -20,6 +20,7 @@ public:
     tScriptAnimBankInfo* GetEmptyBankInfo();
     tScriptAnimBankInfo* GetBankInfo(int bankID);
     void UnlinkBanksAll();
+    void UnlinkBank(int bankID);
 
     /* 0x00 */ int mMemFlags;
     /* 0x04 */ int mMaxBanks;
