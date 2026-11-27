@@ -47,6 +47,7 @@ public:
     cMoveNode(const int id, cBxReplayFrame* data);
 
     void addParticle(tAddParticleData* data);
+    void addMagnet(const t4Matrix& transform, float radius, float strength);
     void addParent(tInstanceRecord* parent, int mesh, const t4Vector& offset);
     void addUVScroll(const tAddUVScrollData& data);
     void addTexFlip(const tAddTexFlipData& data);
