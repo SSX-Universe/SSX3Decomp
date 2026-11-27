@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,870 | 19.00% |
+| Matching | 2,873 | 19.02% |
 | Partial | 55 | 0.36% |
-| Not started | 12,182 | 80.64% |
+| Not started | 12,179 | 80.62% |
 | **Total** | **15,107** | |
 
-Code matched: 250,736 of 3,321,832 bytes (7.55%).
+Code matched: 250,856 of 3,321,832 bytes (7.55%).
 
 ## Per-file summary
 
@@ -33,7 +33,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `input/inputparse` | 41 | 4 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
-| `ai/rider` | 39 | 1 | 74 | 114 |
+| `ai/rider` | 40 | 1 | 73 | 114 |
 | `object/movenode` | 39 | 0 | 22 | 61 |
 | `be/beintmission` | 35 | 0 | 17 | 52 |
 | `replay/replay` | 33 | 2 | 20 | 55 |
@@ -140,7 +140,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateprofile` | 6 | 0 | 12 | 18 |
 | `scripter/scsndmgr` | 6 | 0 | 2 | 8 |
 | `scripter/videngine` | 6 | 0 | 1 | 7 |
+| `sound/audiointerface` | 6 | 0 | 3 | 9 |
 | `ui/uimenu` | 6 | 0 | 8 | 14 |
+| `visualfx/splashfx` | 6 | 0 | 10 | 16 |
 | `visualfx/worldlightman` | 6 | 0 | 6 | 12 |
 | `ai/airpredictor` | 5 | 0 | 1 | 6 |
 | `ai/focusbox` | 5 | 0 | 1 | 6 |
@@ -153,11 +155,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/keyframeanim` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `scripter/scanimmgr` | 5 | 0 | 3 | 8 |
-| `sound/audiointerface` | 5 | 0 | 4 | 9 |
 | `ui/uitextscroll` | 5 | 0 | 4 | 9 |
 | `ui/uivector` | 5 | 0 | 5 | 10 |
 | `visualfx/cutscenetransitionman` | 5 | 0 | 3 | 8 |
-| `visualfx/splashfx` | 5 | 0 | 11 | 16 |
 | `worldpainter/worldpainterquery` | 5 | 0 | 106 | 111 |
 | `bx/bigfile` | 4 | 0 | 1 | 5 |
 | `bx/cubicspline` | 4 | 0 | 0 | 4 |
@@ -5306,7 +5306,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-39 matching, 1 partial, 74 not started (114 total)
+40 matching, 1 partial, 73 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5329,6 +5329,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
 | `cRiderMetrix::losePoints` | Matching | 98.61% | 288 |
 | `cRiderMetrix::earnName(bool, bool, int, int)` | Matching | 97.90% | 192 |
+| `cRider::isSafeToDelete` | Matching | 95.41% | 88 |
 | `cRider::getGrabAnimSpeedScale(void) const` | Matching | 95.41% | 88 |
 | `cRider::addFocusBox` | Matching | 94.95% | 88 |
 | `cRider::updateActiveLights` | Matching | 94.95% | 80 |
@@ -8651,7 +8652,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/audiointerface`
 
-5 matching, 0 partial, 4 not started (9 total)
+6 matching, 0 partial, 3 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8660,6 +8661,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAudioInterface::getApp` | Matching | 99.50% | 8 |
 | `cAudioInterface::getGameView(unsigned int)` | Matching | 87.38% | 32 |
 | `cAudioInterface::getNumGameView` | Matching | 83.17% | 24 |
+| `cAudioInterface::getGame` | Matching | 74.75% | 16 |
 
 ### `sound/bankmanager`
 
@@ -9557,7 +9559,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/splashfx`
 
-5 matching, 0 partial, 11 not started (16 total)
+6 matching, 0 partial, 10 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -9566,6 +9568,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSplashManager::reset` | Matching | 100.00% | 24 |
 | `cSplashManager::AddDrop(t2Vector const &, t2Vector const &)` | Matching | 99.96% | 104 |
 | `tDrop::tDrop(void)` | Matching | 75.00% | 16 |
+| `tCrystal::tCrystal(void)` | Matching | 75.00% | 16 |
 
 ### `visualfx/transitionman`
 
