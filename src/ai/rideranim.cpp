@@ -47,6 +47,21 @@ void cRiderAnim::onUpdateASYNC_AIR_CYC(cAnimSequencer* sequencer, cAnimSequence*
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_GATEROCK__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_HANDPLANT__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+#ifdef SKIP_ASM
+// Sequence 0x2D balances with its own animation pair (the IDs have no PSP names). Returning
+// updatePosNegSlider's result is what merges the two calls into one, as in retail.
+int cRiderAnim::onUpdateASYNC_HANDPLANT(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+{
+    float balance = Rider->HandplantBalance.Value;
+    if (sequence->SequenceID == 0x2D) {
+        return updatePosNegSlider(sequencer, sequence, time, static_cast<tGameAnimDataID>(0x161),
+                                  static_cast<tGameAnimDataID>(0x160), balance);
+    } else {
+        return updatePosNegSlider(sequencer, sequence, time, static_cast<tGameAnimDataID>(0x15B),
+                                  static_cast<tGameAnimDataID>(0x15A), balance);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BP_BAL__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
