@@ -4,6 +4,7 @@
 #include "common.h"
 #include "vector.h"
 #include "object/objnode.h"
+#include "argb.h"
 
 // Debug-menu settings of the screen splashes. Only the settings used by decompiled code are declared.
 class cSplashToggles {
@@ -13,13 +14,21 @@ public:
     static int m_NumDrops;
 };
 
-// One drop on the screen. Size 0x3C on the PS2 (0x50 in the PSP build); no members are declared yet.
+// One drop on the screen. Size 0x3C on the PS2 (0x50 in the PSP build); PSP member names.
 struct tDrop {
     tDrop();
     void init(t2Vector position, const t2Vector& velocity);
+    void render(t2Vector& offset);
 
     /* 0x00 */ bool mActive;
-    /* 0x04 */ char Unknown04[0x38];
+    /* 0x04 */ t2Vector mPosition;
+    /* 0x0C */ t2Vector mSize;
+    /* 0x14 */ t2Vector mVelocity;
+    /* 0x1C */ float mAge;
+    /* 0x20 */ float mDeath;
+    /* 0x24 */ tARGB mColour;
+    /* 0x34 */ float mRotation;
+    /* 0x38 */ float mRotationChangeOverLifetime;
 };
 
 // One ice crystal on the screen. Size 0x4C on the PS2 (0x60 in the PSP build).

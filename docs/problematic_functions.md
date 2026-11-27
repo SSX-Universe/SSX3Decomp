@@ -497,3 +497,11 @@ copy and later loads 0(a4); this build adds 0x18 and loads 4(a4). Same quirk (in
 cUIAnimation::updateThing. Tried: a base-class cast, a char cast, a reference or pointer local for the locale,
 getFELocale(), a getLanguage() accessor returning char or unsigned int (all 99.85%), the interface without a
 local (60.55%), copying the options into a local first (0%).
+
+## visualfx/splashfx: render__5tDropR8t2Vector (76.47%)
+
+Same behaviour as retail. What differs: the argument set-up for the cGraphicsMan slot 79 quad draw is scheduled
+differently (retail loads D_004A5B80 after the position loads and before the stores, and multiplies by the
+degrees-to-radians factor in the call delay slot), so registers shift (4 bytes shorter). Tried: fade in its
+own variable or reused, rotation in a local or inline in the call, t4Vector built in a local, from a
+t2Vector local or from mPosition + offset, graphics manager pointers in locals.

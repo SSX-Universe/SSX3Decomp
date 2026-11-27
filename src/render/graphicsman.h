@@ -122,6 +122,7 @@ public:
     void setScreenTintOffsetB(float value, eRenderStateQueryId id);
     float getScreenTintOffsetB(eRenderStateQueryId id) const;
     void PopDrawState() { m_currentDrawState--; }
+    void SetTexture(int textureId, unsigned int stage) { m_currentDrawState->m_textureState.m_texid[stage] = textureId; }
     int getEffectTexMap(int effect) const { return m_EffectTexMap[effect]; }
     void setEffectTexMap(int effect, int textureId) { m_EffectTexMap[effect] = textureId; }
 
@@ -204,7 +205,9 @@ public:
     virtual void UnknownVirtual76();
     virtual void DeleteGridMesh(cGridMesh* mesh);
     virtual void UnknownVirtual78();
-    virtual void UnknownVirtual79();
+    virtual void UnknownVirtual79(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
+                                  const t2Vector& uv1, const tARGB& colour, int unknown,
+                                  float rotation); // slot 79: draws a rotated textured quad
     virtual void UnknownVirtual80();
     virtual void UnknownVirtual81();
     virtual void UnknownVirtual82();
