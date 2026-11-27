@@ -34,7 +34,11 @@ public:
     /* 0x8 */ cCTSpline* Spline;
 };
 
-// Each reads one object from a buffer and advances it; readAction and readBoundObj return 0 on success.
+struct tCameraTrigger;
+
+// Each reads one object from a buffer and advances it; the read functions return 0 on success.
+int readTrigger(char** buffer, tCameraTrigger*& trigger, int version);
+int readVolume(char** buffer, cCTVolume*& volume, int version);
 bool get_camaction(char** buffer, cCTAction*& action);
 void get_camspline(char** buffer, cCTSpline*& spline);
 int readBoundObj(char** buffer, cCTBoundObj*& boundObj, int version);
@@ -42,8 +46,6 @@ int readAction(char** buffer, cCTAction*& action, int version);
 
 // Reads an unsigned int from a buffer and advances it.
 void get_uint(char** buffer, unsigned int& value);
-
-struct tCameraTrigger;
 
 // A trigger's node in the spatial tree (a cTypedSpaceNode in the PSP build). Size 0x10.
 class cCTNode {
