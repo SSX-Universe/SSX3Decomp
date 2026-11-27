@@ -113,6 +113,8 @@ public:
     virtual void onGainFocus(cUIState* previous);
     virtual void onUpdate();
 
+    void setInputText(const char* szText);
+    void redrawScreen();
     void updateCursor();
     void updateViewable(bool flag);
     void updateEdit(bool flag);
@@ -150,7 +152,9 @@ public:
     void onWidgetEvent(cUIThing* pWidget, unsigned int event);
     int handleEvent(int msg, void* pParam);
 
-    /* 0x48 */ char Unknown48[0x18];
+    /* 0x48 */ char Unknown48[0x10];
+    /* 0x58 */ bool mbDisableForFirst;
+    /* 0x5C */ char Unknown5C[0x4]; // mbAcceptText
     /* 0x60 */ int miMaxCharacters;
     /* 0x64 */ int miMinCharacters;
     /* 0x68 */ bool mbCapsOn; // PSP 0x60
@@ -166,7 +170,10 @@ public:
     /* 0x144 */ eKeyStateType meSkipState;
     /* 0x148 */ bool mbRegular[84];
     /* 0x298 */ bool mbAlternate[84];
-    /* 0x3E8 */ char Unknown3E8[0x3C];
+    /* 0x3E8 */ char Unknown3E8[0x30];
+    /* 0x418 */ bool mbSetInputText;
+    /* 0x41C */ bool mbTransistionDone; // PSP spelling
+    /* 0x420 */ char Unknown420[0x4];
     /* 0x424 */ cBXString mszStatic;
     /* 0x428 */ unsigned short* mpustrStatic;
     /* 0x42C */ unsigned int muiStatic;
