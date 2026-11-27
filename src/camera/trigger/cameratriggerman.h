@@ -40,6 +40,8 @@ class cActiveTriggerList {
 public:
     ~cActiveTriggerList();
     void purge();
+    void clearFlags();
+    cActiveTriggerNode* begin() { return Head; }
     void add(tCameraTrigger* trigger);
     cActiveTriggerNode* find(tCameraTrigger* trigger);
 
