@@ -275,7 +275,9 @@ public:
     float getDistanceLeft() const;
     bool isPastFinishLine() const { return PostFinishSec >= 0.0f; }
 
-    /* 0x6D0 */ char Unknown6D0[0xAC]; // the cScriptObjRider base starts here (after cBeing at 0x6C0, padded)
+    /* 0x6D0 */ char Unknown6D0[0x88]; // the cScriptObjRider base starts here (after cBeing at 0x6C0, padded)
+    /* 0x758 */ float AudioPressure; // PSP 0x1368
+    /* 0x75C */ char Unknown75C[0x20];
     /* 0x77C */ cRiderHandler* RiderHandler; // PSP 0x138C
     /* 0x780 */ cAnimModel* AnimModel;
     /* 0x784 */ cRiderAnim* RiderAnim; // PSP 0x1394
