@@ -63,6 +63,7 @@ public:
 private:
 public:
     void updateAnimation();
+    void finishRemotePlayer();
     bool isReadyToPurgeComputerActors();
     bool isAILoadedAndReady();
     bool isReadyToPurgeComputerRiders();

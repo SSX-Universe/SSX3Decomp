@@ -188,7 +188,9 @@ public:
     /* 0x438 */ eSurfaceType SurfaceType; // PSP 0x1048
     /* 0x43C */ char Unknown43C[0x34];
     /* 0x470 */ float PostFinishSec; // negative until the rider has finished (PSP 0x1080)
-    /* 0x474 */ char Unknown474[0x4C];
+    /* 0x474 */ char Unknown474[0xC];
+    /* 0x480 */ bool DidNotFinish;
+    /* 0x484 */ char Unknown484[0x3C];
     /* 0x4C0 */ float Unknown4C0; // distance along the AI path
     /* 0x4C4 */ float Unknown4C4; // the computer looks for path events up to 50 past this
     /* 0x4C8 */ char Unknown4C8[0x8];
@@ -209,6 +211,9 @@ public:
     int getLaunchDelaySecs() { return mLaunchDelaySecs; }
     bool isLocal() const { return Local; }
     bool isUberGrabAllowed() { return (UbersAllowed & 1) != 0; }
+    bool isFinishedRace() const { return PostFinishSec >= 10.0f; }
+    void setDidNotFinish(bool didNotFinish) { DidNotFinish = didNotFinish; }
+    void doFinishEvent();
     bool isUberRailAllowed() { return (UbersAllowed & 2) != 0; }
     bool isSafeToDelete();
     cAIPath* getAIPath() { return AIPath; }

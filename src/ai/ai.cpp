@@ -18,6 +18,8 @@
 #include "animation/animdatabase.h"
 #include "animation/gameanimmap.h"
 #include "bx/memman.h"
+#include "network/gamecomm.h"
+#include "replay/replay.h"
 #include "filesys.h"
 
 INCLUDE_ASM("ai/ai", __3cAI);
@@ -371,6 +373,26 @@ void cAI::loadAnims()
 #endif
 
 INCLUDE_ASM("ai/ai", finishRemotePlayer__3cAI);
+#ifdef SKIP_ASM
+// In a network race left alone, finishes the remote players' race without a result.
+void cAI::finishRemotePlayer()
+{
+    if (CurrentAIState == AIS_Race) {
+        cGameComm::instance->setFinishRaceAlone();
+        for (int i = 0; i < NumberOfPlayersAllocated; i++) {
+            cPlayer* player = Players[i];
+            if (!player->isLocal()) {
+                if (player->isFinishedRace()) {
+                    return;
+                }
+                SSXApp->getGame()->getReplay()->endReplay();
+                player->setDidNotFinish(true);
+                player->doFinishEvent();
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", syncCheckSum__3cAI);
 #ifdef SKIP_ASM
