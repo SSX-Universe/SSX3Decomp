@@ -5,6 +5,8 @@
 #include "fe/festatebigradio.h"
 #include "bx/hashname.h"
 #include "ui/uiengine.h"
+#include "ui/uiscreen.h"
+#include "ui/uimenu.h"
 #include "main/ssxapp.h"
 #include "be/be.h"
 #include "be/beintreward.h"
@@ -77,6 +79,25 @@ int cFEStateAudioOptions::onWidgetMenu(cUIMenu* menu, unsigned int event, unsign
 INCLUDE_ASM("fe/festatebigradio", func_00196B90);
 
 INCLUDE_ASM("fe/festatebigradio", onCreateScreen__19cFEStateRequestLine);
+#ifdef SKIP_ASM
+// In game, sends the HUD event 3 and uses the PDA version of the screen.
+void cFEStateRequestLine::onCreateScreen()
+{
+    const char* screenName = "16radio";
+    if (SSXApp->getGame() != 0) {
+        screenName = "143radio_pda";
+        cUIState* hud = getEngine()->mStateStack.findState(GetHashValue32("hud"));
+        if (hud != 0) {
+            hud->handleEvent(3, 0);
+        }
+    }
+    cUIScreen* screen = getEngine()->addScreenByHashName(this, GetHashValue32(screenName), 0);
+    if (screen != 0) {
+        screen->playFrame(0, cUIThread::tType(0));
+    }
+    mpRadioMenu->setScrollableMenu(mNumSongs);
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", onDestroyScreen__19cFEStateRequestLine);
 #ifdef SKIP_ASM
