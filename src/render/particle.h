@@ -17,6 +17,7 @@ struct tParticleEmitter {
     void step(float time);
     void setLife(float minLife, float maxLife);
     void setSize(float size, float finalSize, float sizeRandom);
+    void setPlane(const t4Vector& center, const t4Vector& axis0, const t4Vector& axis1);
 
     /* 0x00 */ int NumParticles;
     /* 0x04 */ int NumBlur;
@@ -31,7 +32,8 @@ struct tParticleEmitter {
     /* 0x4C */ float Damp;
     /* 0x50 */ char Unknown50[0x60];
     /* 0xB0 */ t4Vector Position; // the emitter's position (cStaticEmitter::getPosition in the PSP build)
-    /* 0xC0 */ char UnknownC0[0x20];
+    /* 0xC0 */ t4Vector Xr0;
+    /* 0xD0 */ t4Vector Xr1;
     /* 0xE0 */ t4Vector Xi;
     /* 0xF0 */ char UnknownF0[0x60];
 };

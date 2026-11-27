@@ -33,6 +33,16 @@ INCLUDE_ASM("render/particle", func_0036CE58);
 INCLUDE_ASM("render/particle", func_0036CE80);
 
 INCLUDE_ASM("render/particle", setPlane__16tParticleEmitterRC8t4VectorN21);
+#ifdef SKIP_ASM
+// Particles start on the plane around center spanned by the two axes.
+void tParticleEmitter::setPlane(const t4Vector& center, const t4Vector& axis0, const t4Vector& axis1)
+{
+    float scale = 2.0f;
+    Position = center - (axis0 + axis1) * 3.0f;
+    Xr0 = axis0 * scale;
+    Xr1 = axis1 * scale;
+}
+#endif
 
 INCLUDE_ASM("render/particle", func_0036CFA8);
 
