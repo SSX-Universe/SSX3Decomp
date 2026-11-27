@@ -199,6 +199,8 @@ struct tBoundBox {
 // info. Size 0x40, 16-byte aligned. The rows are plain floats: retail constructs matrices without the loop
 // that four t4Vectors would need.
 struct __attribute__((aligned(16))) t4Matrix {
+    t4Matrix() {} // empty, like t4Vector's: arrays of matrices run a constructor loop
+
     /* 0x00 */ float Unknown00[4][4];
 
     static const t4Matrix Identity;

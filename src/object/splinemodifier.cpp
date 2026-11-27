@@ -3,6 +3,7 @@
 #include "object/movenode.h"
 #include "replay/frameptr.h"
 #include "util/objectinterface.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("object/splinemodifier", func_00359460);
 
@@ -76,6 +77,16 @@ INCLUDE_ASM("object/splinemodifier", __20cMultiSplineModifierP14cBxReplayFrame);
 INCLUDE_ASM("object/splinemodifier", _$_20cMultiSplineModifier);
 
 INCLUDE_ASM("object/splinemodifier", allocNodes__20cMultiSplineModifier);
+#ifdef SKIP_ASM
+void cMultiSplineModifier::allocNodes()
+{
+    t4Matrix*& animMats = AnimMats; // retail takes the member's address before the allocation
+    animMats = new ("MultiAnimMats", 0x20000000, 0) t4Matrix[Instance->m_pModel->m_iNumMeshes];
+    tMultiNode*& nodes = Nodes;
+    nodes = new ("MultiNodes", 0xA0000000, 0) tMultiNode[NumModels];
+    NodeInst = new ("NodeInsts", 0x20000000, 0) tInstanceRecord*[NumModels];
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", allocInstances__20cMultiSplineModifier);
 #ifdef SKIP_ASM
