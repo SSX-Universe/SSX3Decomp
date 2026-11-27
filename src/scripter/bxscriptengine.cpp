@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "inseq/inseq.h"
 #include "inseq/scriptplayermain.h"
 #include "scripter/ssxscriptengine.h"
@@ -16,6 +17,20 @@ cBXScriptEngine::~cBXScriptEngine()
 #endif
 
 INCLUDE_ASM("scripter/bxscriptengine", SetupBXEngine__15cBXScriptEngineiii);
+#ifdef SKIP_ASM
+// Creates the sequencer (with its script heap) and the script database.
+void cBXScriptEngine::SetupBXEngine(int scriptDatabaseSize, int maxScripts, int heapSize)
+{
+    mpInSeqHeap = new ("InSeqHeap", 0, 0) char[heapSize];
+    mpInSeq = new ("InSeq", 0, 0) cInSeq(mpInSeqHeap, heapSize, maxScripts, this);
+    mScriptDatabaseSize = scriptDatabaseSize;
+    mpScriptDatabase = new ("BXScriptDatabase", 0, 0) tBXScriptState[scriptDatabaseSize];
+    for (int i = 0; i < mScriptDatabaseSize; i++) {
+        mpScriptDatabase[i].pScriptData = 0;
+        mpScriptDatabase[i].numLocks = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", PurgeBXEngine__15cBXScriptEngine);
 #ifdef SKIP_ASM
