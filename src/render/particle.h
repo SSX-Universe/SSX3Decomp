@@ -105,6 +105,7 @@ public:
 class cBaseClass_DynamicEmitter {
 public:
     cBaseClass_DynamicEmitter();
+    void updateBASE(const t4Vector* position, const t4Vector* velocity, bool enabled, float time);
     virtual void purge(bool full);
     virtual void reset();
     virtual void setupEmitter(const tParticleData* data, float time);
@@ -127,7 +128,8 @@ public:
     /* 0x180 */ char Unknown180[0x20]; // m_boundBox
     /* 0x1A0 */ t4Vector* m_positions;
     /* 0x1A4 */ t4Vector* m_velocities;
-    /* 0x1A8 */ char Unknown1A8[0x38]; // m_currPosition, m_currVelocity, m_currColour
+    /* 0x1A8 */ char Unknown1A8[0x28]; // m_currPosition, m_currVelocity
+    /* 0x1D0 */ t4Vector m_currColour;
     /* 0x1E0 */ int m_enabledCount;
     /* 0x1E4 */ sDrawState mDrawState;
     /* 0x1F8 */ // vtable pointer
@@ -143,8 +145,12 @@ public:
     virtual void reset();
     virtual void Allocate();
 
+    // colour defaults to m_currColour; a colour passed in replaces it.
+    void update(const t4Vector* position, const t4Vector* velocity, const t4Vector* colour, bool enabled,
+                float time);
+
     /* 0x200 */ bool m_IsAvalanche;
-    /* 0x204 */ t4Vector* m_colours;
+    /* 0x204 */ unsigned char (*m_colours)[4]; // red, green, blue, alpha bytes (t4Vector* in the PSP build)
 };
 
 #endif /* RENDER_PARTICLE_H */

@@ -457,3 +457,12 @@ check_func reports four rows (apart from the trailing nop), but the instruction 
 case reuses the `lui` of `mSectionMap` from a register, splat leaves the low half as the number 0x2168, while
 ours is `%lo(_11cSectionMan$mSectionMap)` (0x00442168), so objdiff compares an immediate with a relocation.
 
+
+## cDynamicColourEmitter::update (render/particle, 0x003717C0) - 97.43%
+
+`update__21cDynamicColourEmitterPC8t4VectorN21bf`. Same behaviour; the only difference is that retail loads
+255.0f into $f1 and 0.0f into $f2, and our build uses them the other way round in all four colour clamps.
+
+Tried: a ternary and an if-statement for the clamp, with and without a local for the scaled value (the
+ternary with a local is best), `value >= 0.0f` and `0.0f <= value`, `255.0f * x` operand order, an integer
+0 for the false arm, and a static inline clamp helper (worse, 80.7%).
