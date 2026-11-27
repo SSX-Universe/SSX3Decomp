@@ -36,7 +36,8 @@ public:
     ~cCameraAlgoList();
     cCameraAlgoListNode* begin() const { return Head; }
     int length() const { return Length; }
-    void remove(cCameraAlgoListNode* node);
+    // Unlinks and deletes the node; returns the one after it.
+    cCameraAlgoListNode* remove(cCameraAlgoListNode* node);
     void insert(cCameraAlgorithm* algorithm, float blendTime, bool replace);
     void removeAll();
 
