@@ -6,10 +6,23 @@
 #include "object/instancenode.h"
 #include "worldpainter/worldpainterman.h"
 #include "bx/bxstring.h"
+#include "render/graphicsman.h"
+#include "intersect/tree.h"
 
 INCLUDE_ASM("world/world", __6cWorld);
 
 INCLUDE_ASM("world/world", _$_6cWorld);
+#ifdef SKIP_ASM
+cWorld::~cWorld()
+{
+    D_004A5B80->UnknownVirtual107();
+    delete m_pWorldCache;
+    delete m_pWScriptCache;
+    delete m_pWorldPainterMan;
+    SphereTree::purgeCache();
+    m_pTheWorld = 0;
+}
+#endif
 
 INCLUDE_ASM("world/world", init__6cWorld);
 #ifdef SKIP_ASM
