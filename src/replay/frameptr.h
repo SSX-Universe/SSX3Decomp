@@ -13,6 +13,18 @@ struct tFramePtrSave {
 };
 
 
+// The header saved before a bucket's object nodes (PSP layout). Size 0x8.
+struct tNumObj {
+    void clear()
+    {
+        Count = 0;
+        Flags = 0;
+    }
+
+    /* 0x0 */ int Count;
+    /* 0x4 */ int Flags;
+};
+
 // The first part of every saved object node state. Size 0x4.
 class cTypeObjNodeState {
 public:

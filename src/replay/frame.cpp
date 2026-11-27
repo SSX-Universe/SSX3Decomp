@@ -84,6 +84,26 @@ void cReplay::saveFrame(cReplayFrame* frame, tReplayFrameType type)
 INCLUDE_ASM("replay/frame", saveFrame__7cReplayP15cReplayFramePtr);
 
 INCLUDE_ASM("replay/frame", saveBucket__7cReplayP15cReplayFramePtri);
+#ifdef SKIP_ASM
+// Saves how many object nodes the bucket holds, then each node's state.
+// 94.02% (same behaviour): see docs/problematic_functions.md.
+void cReplay::saveBucket(cReplayFramePtr* data, const int bucket)
+{
+    tNumObj num;
+    num.clear();
+    cObjNode* node = TheBucketMan.first(bucket);
+    cBucketMan& bucketMan = TheBucketMan;
+    for (; node; node = bucketMan.next(node, bucket)) {
+        num.Count++;
+    }
+    data->write(reinterpret_cast<const char*>(&num), sizeof(num));
+    if (num.Count > 0) {
+        for (node = bucketMan.first(bucket); node; node = bucketMan.next(node, bucket)) {
+            node->writeToReplayFrame(data);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/frame", saveDeadBucket__7cReplayP15cReplayFramePtr);
 
