@@ -32,9 +32,185 @@ void cWipeoutControl::updateStuck()
 }
 #endif
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012DA88);
+INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012DA88__15cWipeoutControl);
+#ifdef SKIP_ASM
+void cWipeoutControl::func_0012DA88()
+{
+    bool inAir = RiderState == kRS_Air;
+    tAIAnimID current = RiderAnim->getCurrentAnimID(kSEQR_Body);
+    tAIAnimID anim = current;
+    switch (current) {
+    case 0x148:
+        anim = inAir ? (tAIAnimID)0x175 : (tAIAnimID)0x16A;
+        break;
+    case 0x149:
+        anim = inAir ? (tAIAnimID)0x176 : (tAIAnimID)0x16B;
+        break;
+    case 0x14A:
+        anim = inAir ? (tAIAnimID)0x177 : (tAIAnimID)0x16C;
+        break;
+    case 0x14B:
+        anim = inAir ? (tAIAnimID)0x17B : (tAIAnimID)0x170;
+        break;
+    case 0x14C:
+        anim = inAir ? (tAIAnimID)0x179 : (tAIAnimID)0x16E;
+        break;
+    case 0x14D:
+        anim = inAir ? (tAIAnimID)0x17A : (tAIAnimID)0x16F;
+        break;
+    case 0x14E:
+        anim = inAir ? (tAIAnimID)0x17D : (tAIAnimID)0x172;
+        break;
+    case 0x14F:
+        anim = inAir ? (tAIAnimID)0x17E : (tAIAnimID)0x173;
+        break;
+    case 0x150:
+        anim = inAir ? (tAIAnimID)0x178 : (tAIAnimID)0x16D;
+        break;
+    case 0x151:
+        anim = inAir ? (tAIAnimID)0x17C : (tAIAnimID)0x171;
+        break;
+    case 0x152:
+        anim = inAir ? (tAIAnimID)0x175 : (tAIAnimID)0x16A;
+        break;
+    case 0x153:
+        anim = inAir ? (tAIAnimID)0x176 : (tAIAnimID)0x16B;
+        break;
+    case 0x154:
+        anim = inAir ? (tAIAnimID)0x177 : (tAIAnimID)0x16C;
+        break;
+    case 0x155:
+        anim = inAir ? (tAIAnimID)0x17B : (tAIAnimID)0x170;
+        break;
+    case 0x156:
+        anim = inAir ? (tAIAnimID)0x179 : (tAIAnimID)0x16E;
+        break;
+    case 0x157:
+        anim = inAir ? (tAIAnimID)0x17E : (tAIAnimID)0x173;
+        break;
+    case 0x158:
+        anim = inAir ? (tAIAnimID)0x17C : (tAIAnimID)0x171;
+        break;
+    case 0x159:
+        anim = inAir ? (tAIAnimID)0x178 : (tAIAnimID)0x16D;
+        break;
+    case 0x15A:
+        anim = inAir ? (tAIAnimID)0x17A : (tAIAnimID)0x16F;
+        break;
+    case 0x15B:
+        anim = inAir ? (tAIAnimID)0x17D : (tAIAnimID)0x172;
+        break;
+    case 0x15C:
+        anim = inAir ? (tAIAnimID)0x17B : (tAIAnimID)0x170;
+        break;
+    case 0x15D:
+        anim = inAir ? (tAIAnimID)0x17C : (tAIAnimID)0x171;
+        break;
+    case 0x15E:
+        anim = inAir ? (tAIAnimID)0x177 : (tAIAnimID)0x16C;
+        break;
+    case 0x15F:
+        anim = inAir ? (tAIAnimID)0x179 : (tAIAnimID)0x16E;
+        break;
+    case 0x160:
+        anim = inAir ? (tAIAnimID)0x17E : (tAIAnimID)0x173;
+        break;
+    case 0x161:
+        anim = inAir ? (tAIAnimID)0x17B : (tAIAnimID)0x170;
+        break;
+    case 0x162:
+        anim = inAir ? (tAIAnimID)0x17B : (tAIAnimID)0x170;
+        break;
+    case 0x163:
+        anim = inAir ? (tAIAnimID)0x17D : (tAIAnimID)0x172;
+        break;
+    case 0x164:
+        anim = inAir ? (tAIAnimID)0x176 : (tAIAnimID)0x16B;
+        break;
+    case 0x165:
+        anim = inAir ? (tAIAnimID)0x175 : (tAIAnimID)0x16A;
+        break;
+    case 0x166:
+        anim = inAir ? (tAIAnimID)0x17B : (tAIAnimID)0x170;
+        break;
+    case 0x167:
+        anim = inAir ? (tAIAnimID)0x17D : (tAIAnimID)0x172;
+        break;
+    case 0x168:
+        anim = inAir ? (tAIAnimID)0x17F : (tAIAnimID)0x174;
+        break;
+    case 0x169:
+        anim = inAir ? (tAIAnimID)0x17F : (tAIAnimID)0x174;
+        break;
+    }
+    if (anim != current) {
+        RiderAnim->play(anim, false, -1.0f);
+        chooseTumbleAnimRate();
+    }
+}
+#endif
 
-INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012DCB0);
+INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012DCB0__15cWipeoutControl);
+#ifdef SKIP_ASM
+void cWipeoutControl::func_0012DCB0()
+{
+    tAIAnimID current = RiderAnim->getCurrentAnimID(kSEQR_Body);
+    tAIAnimID anim = current;
+    bool riderOriented = !UseBoardOrientation;
+    if (riderOriented) {
+        switch (current) {
+        case 0x16A:
+            anim = (tAIAnimID)0x175;
+            break;
+        case 0x16B:
+            anim = (tAIAnimID)0x176;
+            break;
+        case 0x16C:
+            anim = (tAIAnimID)0x177;
+            break;
+        case 0x16D:
+            anim = (tAIAnimID)0x178;
+            break;
+        case 0x16E:
+            anim = (tAIAnimID)0x179;
+            break;
+        case 0x16F:
+            anim = (tAIAnimID)0x17A;
+            break;
+        case 0x170:
+            anim = (tAIAnimID)0x17B;
+            break;
+        case 0x171:
+            anim = (tAIAnimID)0x17C;
+            break;
+        case 0x172:
+            anim = (tAIAnimID)0x17D;
+            break;
+        case 0x173:
+            anim = (tAIAnimID)0x17E;
+            break;
+        case 0x180:
+            anim = (tAIAnimID)0x17B;
+            break;
+        case 0x181:
+            anim = (tAIAnimID)0x17C;
+            break;
+        case 0x182:
+            anim = (tAIAnimID)0x17D;
+            break;
+        case 0x183:
+            anim = (tAIAnimID)0x17E;
+            break;
+        }
+    } else {
+        anim = (tAIAnimID)0x17F;
+    }
+    if (anim != current) {
+        RiderAnim->play(anim, false, -1.0f);
+        chooseTumbleAnimRate();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012DD98__15cWipeoutControl);
 #ifdef SKIP_ASM

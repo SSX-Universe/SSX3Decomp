@@ -8,7 +8,16 @@
 // Getting up after a wipeout: its saved state. Only the members used by decompiled code are declared.
 class cWipeoutControlState {
 public:
-    /* 0x00 */ int State;
+    // PSP names.
+    enum eWRiderState {
+        kRS_Launch = 0,
+        kRS_Air = 1,
+        kRS_Ground = 2,
+        kRS_Recover = 3,
+        kRS_Stuck = 4,
+    };
+
+    /* 0x00 */ eWRiderState RiderState;
     /* 0x04 */ char Unknown04[0x6C];
     /* 0x70 */ float RecoverPercent;
     /* 0x74 */ char Unknown74[0xC];
@@ -21,12 +30,14 @@ public:
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
     void updateStuck();
-    void func_0012DD98(); // see docs/unnamed_symbols.md
+    void func_0012DA88(); // see docs/unnamed_symbols.md
+    void func_0012DCB0();
+    void func_0012DD98();
     void func_0012DE80();
     void func_0012DF48();
     float chooseTumbleAnimRate();
     void func_0012E468();
-    bool canRecover() const { return State != 3; }
+    bool canRecover() const { return RiderState != kRS_Recover; }
 };
 
 #endif /* AI_CONTROL_WIPEOUTCONTROL_H */

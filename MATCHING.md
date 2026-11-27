@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,023 | 20.01% |
+| Matching | 3,025 | 20.02% |
 | Partial | 66 | 0.44% |
-| Not started | 12,018 | 79.55% |
+| Not started | 12,016 | 79.54% |
 | **Total** | **15,107** | |
 
-Code matched: 280,056 of 3,322,348 bytes (8.43%).
+Code matched: 280,840 of 3,322,348 bytes (8.45%).
 
 ## Per-file summary
 
@@ -115,6 +115,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/font` | 10 | 0 | 11 | 21 |
 | `replay/playbackman` | 10 | 0 | 10 | 20 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
+| `ai/control/wipeoutcontrol` | 9 | 0 | 7 | 16 |
 | `bx/dlmall` | 9 | 0 | 22 | 31 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `ui/uilistbox` | 9 | 0 | 8 | 17 |
@@ -131,7 +132,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uianimation` | 8 | 0 | 4 | 12 |
 | `ui/uiengine` | 8 | 0 | 9 | 17 |
 | `ai/control/spincontrol` | 5 | 2 | 10 | 17 |
-| `ai/control/wipeoutcontrol` | 7 | 0 | 9 | 16 |
 | `animation/animmodel` | 7 | 0 | 16 | 23 |
 | `be/belibrary` | 7 | 0 | 7 | 14 |
 | `fe/festatetitle` | 7 | 0 | 0 | 7 |
@@ -5339,14 +5339,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/wipeoutcontrol`
 
-7 matching, 0 partial, 9 not started (16 total)
+9 matching, 0 partial, 7 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWipeoutControl::loseFocus(eControlState)` | Matching | 100.00% | 120 |
+| `cWipeoutControl::func_0012DCB0` | Matching | 99.83% | 232 |
 | `cWipeoutControl::func_0012DD98` | Matching | 99.83% | 232 |
 | `cWipeoutControl::func_0012DE80` | Matching | 99.80% | 200 |
 | `cWipeoutControl::func_0012DF48` | Matching | 99.80% | 200 |
+| `cWipeoutControl::func_0012DA88` | Matching | 99.20% | 552 |
 | `cWipeoutControl::chooseTumbleAnimRate` | Matching | 98.88% | 360 |
 | `cWipeoutControl::updateStuck` | Matching | 97.73% | 176 |
 | `cWipeoutControl::func_0012E468` | Matching | 97.71% | 192 |
