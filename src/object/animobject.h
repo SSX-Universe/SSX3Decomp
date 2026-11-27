@@ -16,6 +16,7 @@ struct tMakeAnimObjectData;
 class cAnimObjectNode : public cAnimObjectNodeState, public cAnimNode {
 public:
     cAnimObjectNode(int id, tObjNodeType type, tInstanceRecord* instance, const tMakeAnimObjectData* data);
+    cAnimObjectNode(const int id, cBxReplayFrame* data);
     virtual ~cAnimObjectNode();
 };
 

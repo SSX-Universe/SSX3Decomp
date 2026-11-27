@@ -5,7 +5,7 @@
 
 INCLUDE_ASM("object/animnode", func_0034D9B0);
 
-INCLUDE_ASM("object/animnode", func_0034DAC8);
+INCLUDE_ASM("object/animnode", __9cAnimNodeiP14cBxReplayFrame);
 
 INCLUDE_ASM("object/animnode", _$_9cAnimNode);
 

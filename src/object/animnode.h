@@ -20,6 +20,7 @@ public:
 class cAnimNode : public cAnimNodeState, public cMoveNode {
 public:
     cAnimNode(const int id, tObjNodeType type, tInstanceRecord* instance);
+    cAnimNode(const int id, cBxReplayFrame* data);
     virtual ~cAnimNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
