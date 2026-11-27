@@ -3,6 +3,14 @@
 #include "bx/memman.h"
 
 INCLUDE_ASM("world/wscriptcache", __13cWScriptCacheP6cWorld);
+#ifdef SKIP_ASM
+cWScriptCache::cWScriptCache(cWorld* world)
+{
+    mpWorld = world;
+    mpCache = 0;
+    init(1);
+}
+#endif
 
 INCLUDE_ASM("world/wscriptcache", init__13cWScriptCachei);
 #ifdef SKIP_ASM
