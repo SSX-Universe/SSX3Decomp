@@ -31,15 +31,15 @@ void cGroundMotion::gainFocus(eMotionState prev)
 }
 #endif
 
-INCLUDE_ASM("ai/motion/groundmotion", func_0013C878);
+INCLUDE_ASM("ai/motion/groundmotion", getSnowForce__13cGroundMotionPC9tSurfDatafff);
 
-INCLUDE_ASM("ai/motion/groundmotion", func_0013C948);
+INCLUDE_ASM("ai/motion/groundmotion", getBoostForce__13cGroundMotionPC9tSurfData);
 
-INCLUDE_ASM("ai/motion/groundmotion", func_0013CCF0);
+INCLUDE_ASM("ai/motion/groundmotion", getSlipForce__13cGroundMotionPC9tSurfDataff);
 
-INCLUDE_ASM("ai/motion/groundmotion", func_0013D028);
+INCLUDE_ASM("ai/motion/groundmotion", getDigForce__13cGroundMotionPC9tSurfDatafff);
 
-INCLUDE_ASM("ai/motion/groundmotion", func_0013D1B8);
+INCLUDE_ASM("ai/motion/groundmotion", setupGroundVectors__13cGroundMotionR14tIntersectInfoRf);
 
 INCLUDE_ASM("ai/motion/groundmotion", step__13cGroundMotion);
 
@@ -72,5 +72,5 @@ void cGroundMotion::loseFocus(eMotionState next)
 }
 #endif
 
-INCLUDE_ASM("ai/motion/groundmotion", func_0013F488);
+INCLUDE_ASM("ai/motion/groundmotion", checkWallCollisions__13cGroundMotion);
 
