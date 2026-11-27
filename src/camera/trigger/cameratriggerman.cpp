@@ -52,6 +52,18 @@ cActiveTriggerNode* cActiveTriggerList::find(tCameraTrigger* trigger)
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", find__18cActiveTriggerListUi);
+#ifdef SKIP_ASM
+tCameraTrigger* cActiveTriggerList::find(unsigned int triggerID)
+{
+    for (cActiveTriggerNode* node = Head; node; node = node->getNext()) {
+        tCameraTrigger* trigger = node->getTrigger();
+        if (trigger->TriggerID == triggerID) {
+            return trigger;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", add__18cActiveTriggerListP14tCameraTrigger);
 #ifdef SKIP_ASM
