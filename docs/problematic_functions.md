@@ -35,6 +35,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | fe/ovstatenewrecord | `func_001FD190__Fi` | 95.98% | equivalent | Same `getFELocale()->getStringByHash()` register pattern as cMCOverlayManager::GetTitleString. Tried a shared name variable, the inline getString, a local and a base-class pointer, and a result variable |
 | be/beintplayer | `getPlayerName__C21cBENewPlayerInterfacei` | 94.05% | equivalent | Same `getFELocale()->getStringByHash()` register pattern as cMCOverlayManager::GetTitleString. Also tried declaring getStringByHash as a cFELocale override (no change) |
 | fe/fememcard | `checkNextAvailableDevice__10cFEMemCardP17cMCOverlayManagerib` | 68.07% | equivalent | Retail: step = movn(1, -1, previous), then the -1/1 results in branch delay slots. Tried (6): step as ternary/variable/if, combined or separate range tests, a result variable, a ternary return |
+| fe/fememcard | `displayFileOK__10cFEMemCard` | 96.78% | equivalent | Only the last store differs: retail does li v1,1 and movn s2,v1,v0; GCC emits sltu s2,zero,v0. Tried (12): nested and combined ifs, bool locals for the two state tests (needed for the xori), a ternary, == true, int result, int slot return, declaration order. Another decomp matches it only by assigning from a local holding 1 |
 | ui/uidef | `__5cList` | 86.91% | equivalent | Store order and registers: retail stores every field off s0 with both vtable stores late; ours stores the cListNode vptr first and mEnd through its own &mEnd pointer |
 
 <!--

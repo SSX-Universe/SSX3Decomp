@@ -171,6 +171,7 @@ public:
     virtual bool HasCustomDeviceName();
     virtual bool DidErrorOccur();
     virtual bool FileExistsError();
+    virtual bool unknownSlot75(); // cFEMemCard::displayFileOK needs it true; no PSP name
 };
 
 // The memory card overlay. Size 0x74C, with the vtable pointer at the end (0x748). Most PS2 offsets differ
