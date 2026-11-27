@@ -14,6 +14,7 @@ public:
     void setCurrentEntryByIndex(unsigned char index);
     void* getCurrentEntryData() const;
     void deleteAllEntries();
+    void setUnicodePrivate(unsigned char index, const unsigned short* string);
     bool getEntryByData(void* data, unsigned char* index);
 
     struct tAttrListBox {

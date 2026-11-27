@@ -1,6 +1,9 @@
 #include "common.h"
 #include "ui/uilistbox.h"
 #include "ui/uiengine.h"
+#include "ui/uiscreen.h"
+#include "bx/memman.h"
+#include "ustr.h"
 
 INCLUDE_ASM("ui/uilistbox", __10cUIListBoxP9cUIScreenP8cUIThing);
 
@@ -21,6 +24,18 @@ cFont* cUIListBox::getFont()
 INCLUDE_ASM("ui/uilistbox", onInput__10cUIListBoxPC8cUIInput);
 
 INCLUDE_ASM("ui/uilistbox", setUnicodePrivate__10cUIListBoxUcPCUs);
+#ifdef SKIP_ASM
+// Gives the entry its own copy of the string.
+void cUIListBox::setUnicodePrivate(unsigned char index, const unsigned short* string)
+{
+    if (getScreen()->getEngine()->getLocaleInterface()) {
+        delete[] mpEntries[index].mpString;
+        unsigned short* copy = new ("UILISTBOXSTR", 0x100, 0) unsigned short[USTR_length(string) + 1];
+        USTR_copy(copy, string);
+        mpEntries[index].mpString = copy;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uilistbox", updateLocale__10cUIListBox);
 
