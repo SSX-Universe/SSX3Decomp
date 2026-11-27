@@ -16,6 +16,12 @@ INCLUDE_ASM("visualfx/splashfx", func_002F2810);
 INCLUDE_ASM("visualfx/splashfx", func_002F2C30);
 
 INCLUDE_ASM("visualfx/splashfx", __8tCrystal);
+#ifdef SKIP_ASM
+tCrystal::tCrystal()
+{
+    mActive = false;
+}
+#endif
 
 INCLUDE_ASM("visualfx/splashfx", func_002F2D70);
 
