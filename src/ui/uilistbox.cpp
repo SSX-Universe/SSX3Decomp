@@ -4,8 +4,21 @@
 #include "ui/uiscreen.h"
 #include "bx/memman.h"
 #include "ustr.h"
+#include <string.h>
+
+// Unnamed (see docs/unnamed_symbols.md).
+extern tARGB D_004C66C8;
 
 INCLUDE_ASM("ui/uilistbox", __10cUIListBoxP9cUIScreenP8cUIThing);
+#ifdef SKIP_ASM
+cUIListBox::cUIListBox(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
+{
+    mNumEntries = 0;
+    mCurrentEntry = 0;
+    memset(mpEntries, 0, sizeof(mpEntries));
+    mStaticColour = D_004C66C8;
+}
+#endif
 
 INCLUDE_ASM("ui/uilistbox", setUIData__10cUIListBoxP13tUIBaseObject);
 

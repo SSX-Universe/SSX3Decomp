@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "ui/uithing.h"
+#include "argb.h"
 
 class cFont;
 
@@ -10,6 +11,8 @@ class cFont;
 // declared.
 class cUIListBox : public cUIThing {
 public:
+    cUIListBox(cUIScreen* screen, cUIThing* parent);
+    virtual void setUIData(tUIBaseObject* data);
     cFont* getFont();
     void setCurrentEntryByIndex(unsigned char index);
     void* getCurrentEntryData() const;
@@ -18,6 +21,15 @@ public:
     bool getEntryByData(void* data, unsigned char* index);
 
     struct tAttrListBox {
+        tAttrListBox()
+        {
+            mFont = 0;
+            mShadow = 1;
+            mUnicode = 0;
+            mCallback = 0;
+            mStaticColour = 0;
+        }
+
         unsigned char mFont : 2;
         unsigned char mShadow : 1;
         unsigned char mUnicode : 1;
@@ -26,9 +38,19 @@ public:
     };
 
     /* 0x074 */ tAttrListBox mAttrListBox;
-    /* 0x075 */ char Unknown075[0x23];
+    /* 0x078 */ tARGB mShadowColour;
+    /* 0x088 */ tARGB mStaticColour;
 
     struct tListBoxEntry {
+        tListBoxEntry()
+        {
+            mStringID = 0;
+            mpString = 0;
+            mpAsciiString = 0;
+            mpData = 0;
+            mUnicodeBufferSize = 0;
+        }
+
         /* 0x00 */ unsigned int mStringID;
         /* 0x04 */ const unsigned short* mpString;
         /* 0x08 */ const char* mpAsciiString;
