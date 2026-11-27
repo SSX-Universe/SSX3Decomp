@@ -135,6 +135,7 @@ public:
     void doOnFocusScript(tInstanceRecord* instance);
     void eventLand();
     void eventWipeout();
+    void eventReset();
     bool hasOnLoseFocusScript(tInstanceRecord* instance) const;
     void doOnLoseFocusScript(tInstanceRecord* instance);
     void doOnFrameUpdateScript(tInstanceRecord* instance);
