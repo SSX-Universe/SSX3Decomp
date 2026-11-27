@@ -4896,6 +4896,7 @@ kPathStartToUID = 0x00445428;
 camSubset = 0x00445438;
 _15cAIAnimEventMap$AnimPlayAttr = 0x00446990; // size:0x2FE8
 _12cTypeObjNode$ObjNodeCount = 0x0044AFF0; // size:0x5C
+_15cWorldMemoryMan$m_BlockMemType = 0x0044C1E0; // size:0x24
 sync_priority = 0x00450C38; // size:0x4
 JIS_state_table = 0x00454948;
 JIS_action_table = 0x00454AF8;
