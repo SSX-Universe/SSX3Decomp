@@ -4,7 +4,7 @@
 #pragma interface
 
 #include "common.h"
-#include "_Unknown/cAppModule.h"
+#include "fe/fadescreen.h"
 
 class cFlagManager;
 class cFont;
@@ -53,6 +53,7 @@ class cPlaybackMan;
 class cUIEngine;
 class cGameState;
 class cSectionMan;
+class cStreamPause;
 class cWorldLightMan;
 
 enum tPauseState {
@@ -98,9 +99,10 @@ public:
 class cMultiParticleMan;
 class cMenuSys;
 
-class cGame : public cAppModule {
+class cGame : public cFadeScreen {
 public:
     void gainFocus();
+    bool loseFocus();
     cGame();
     virtual ~cGame();
     cCamera* getCurrentRenderView();
@@ -152,7 +154,7 @@ public:
     // The PSP build has AI at 0x14 and BXNash at 0x28 (8 bytes further on), the same managers up to
     // SectionMan (0x7C) and InputSync (0x80), then a cPauseState at 0x84 and ViewMan at 0x88; on PS2 ViewMan
     // is at 0x84.
-    /* 0x04 */ char Unknown04[0x8]; // the vtable pointer is at 0x0
+    // The cFadeScreen base ends at 0xC; the vtable pointer is at 0x0.
     /* 0x0C */ cAI* AI;
     /* 0x10 */ cWorld* World; // PSP 0x18
     /* 0x14 */ cSkyBox* SkyBox; // PSP 0x1C
@@ -182,7 +184,8 @@ public:
     /* 0x8C */ cOcclusionMan* OcclusionMan;
     /* 0x90 */ cWorldLightMan* WorldLightMan; // PSP 0x94
     /* 0x94 */ cBXLoadIndicator* LoadIndicator; // PSP 0x98
-    /* 0x98 */ char Unknown98[0xC];
+    /* 0x98 */ cStreamPause* StreamPause; // PSP 0x9C
+    /* 0x9C */ char Unknown9C[0x8];
     /* 0xA4 */ cMenuSys* MenuSys; // PSP 0xAC
     /* 0xA8 */ char UnknownA8[0x158];
     /* 0x200 */ cGameState* mCurrentState;
