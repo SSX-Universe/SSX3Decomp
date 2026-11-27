@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,855 | 18.90% |
+| Matching | 2,857 | 18.91% |
 | Partial | 54 | 0.36% |
-| Not started | 12,198 | 80.74% |
+| Not started | 12,196 | 80.73% |
 | **Total** | **15,107** | |
 
-Code matched: 248,296 of 3,321,832 bytes (7.47%).
+Code matched: 248,680 of 3,321,832 bytes (7.49%).
 
 ## Per-file summary
 
@@ -208,6 +208,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjrider` | 2 | 0 | 1 | 3 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
 | `sound/monitor` | 2 | 0 | 10 | 12 |
+| `util/consoleconfig` | 2 | 0 | 9 | 11 |
 | `util/localefile` | 1 | 1 | 2 | 4 |
 | `worldpainter/quadtree` | 2 | 0 | 9 | 11 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
@@ -569,6 +570,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `camera/cameraalgolist` | 1 | 0 | 0 | 1 |
 | `camera/race/fromfrontchasealgo` | 1 | 0 | 1 | 2 |
+| `fe/fereal` | 1 | 0 | 10 | 11 |
 | `fe/fesound` | 1 | 0 | 0 | 1 |
 | `fe/festatecharequip` | 1 | 0 | 46 | 47 |
 | `fe/festatecredits` | 1 | 0 | 1 | 2 |
@@ -604,7 +606,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
 | `ui/uipair` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
-| `util/consoleconfig` | 1 | 0 | 10 | 11 |
 | `util/surfprop` | 1 | 0 | 1 | 2 |
 | `visualfx/fxloader` | 1 | 0 | 1 | 2 |
 | `visualfx/transitions` | 1 | 0 | 0 | 1 |
@@ -6439,7 +6440,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fereal`
 
-0 matching, 0 partial, 11 not started (11 total)
+1 matching, 0 partial, 10 not started (11 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRealFE::func_001A2B00` | Matching | 97.42% | 192 |
 
 ### `fe/ferider`
 
@@ -9143,10 +9148,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/consoleconfig`
 
-1 matching, 0 partial, 10 not started (11 total)
+2 matching, 0 partial, 9 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cConsoleConfig::func_002C6F78(unsigned short *, int, int, int, int, eConsoleTimeFormat)` | Matching | 100.00% | 192 |
 | `cConsoleConfig::construct` | Matching | 92.14% | 56 |
 
 ### `util/huffread`

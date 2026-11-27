@@ -234,7 +234,11 @@ def resolve_symbols(ours_text, theirs_text, base_text=""):
         if addr in merged:
             ours_name = merged[addr][0]
             if ours_name != name:
-                if is_placeholder(ours_name) and not is_placeholder(name):
+                # The branch still has the name it started from: main renamed it since (for example a name
+                # without evidence turned back into a placeholder), so main's name stands.
+                if base.get(addr, (None,))[0] == name:
+                    renames[name] = ours_name
+                elif is_placeholder(ours_name) and not is_placeholder(name):
                     merged[addr] = (name, line)      # a real name beats main's placeholder
                     renames[ours_name] = name
                 else:

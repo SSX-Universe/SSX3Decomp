@@ -3,7 +3,7 @@
 #include "bx/memman.h"
 #include "util/bxustr.h"
 
-INCLUDE_ASM("util/consoleconfig", setTimeString__14cConsoleConfigPUsiiii18eConsoleTimeFormat);
+INCLUDE_ASM("util/consoleconfig", func_002C6F78__14cConsoleConfigPUsiiii18eConsoleTimeFormat);
 #ifdef SKIP_ASM
 void cConsoleConfig::func_002C6F78(unsigned short* dest, int size, int hour, int minute, int second,
                                    eConsoleTimeFormat format)
