@@ -86,6 +86,7 @@ public:
     virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts);
 
     void BANKMONITOR_Pause();
+    cBankMonitorInstance* BANKMONITOR_GetHandle(int handle, eMonitorType type);
     void BANKMONITOR_StopHandle(int handle, float fadeTime, eMonitorType type);
     int FindFreeInstance(int which);
 

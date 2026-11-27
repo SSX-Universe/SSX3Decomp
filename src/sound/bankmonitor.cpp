@@ -289,6 +289,19 @@ INCLUDE_ASM("sound/bankmonitor", func_002AD410);
 INCLUDE_ASM("sound/bankmonitor", func_002AD4D8);
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_GetHandle__12cBankMonitori12eMonitorType);
+#ifdef SKIP_ASM
+// The instance playing this handle, or 0.
+cBankMonitorInstance* cBankMonitor::BANKMONITOR_GetHandle(int handle, eMonitorType type)
+{
+    for (int i = 0; i < 64; i++) {
+        if (!mBankMonitorInstance[i].IsFree() && mBankMonitorInstance[i].mMonitorType == type &&
+            mBankMonitorInstance[i].mHandle == handle) {
+            return &mBankMonitorInstance[i];
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_StopHandle__12cBankMonitorif12eMonitorType);
 
