@@ -1,6 +1,8 @@
 #include "common.h"
 #include "filesys.h"
 #include "fe/feasyncfile.h"
+#include "be/beintmission.h"
+#include "be/be.h"
 #include "render/graphicsman.h"
 #include <string.h>
 #include <stdio.h>
@@ -67,6 +69,18 @@ void cFEAsyncManager::Load1PeakPic(int peak, int fileNum, bool isAsync)
 #endif
 
 INCLUDE_ASM("fe/feasyncfile", LoadLocationPic__15cFEAsyncManager13eBELocationIDib);
+#ifdef SKIP_ASM
+// Asks for the map picture of a location; a negative location does nothing.
+void cFEAsyncManager::LoadLocationPic(eBELocationID location, int fileNum, bool isAsync)
+{
+    if (location >= 0) {
+        cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+        sprintf(fileList[fileNum].fileName, "%s%s%s", "|", mission->getPictureFileName(location), ".ssh");
+        fileList[fileNum].useAsync = isAsync;
+        SetFileStatus(fileNum, 1);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/feasyncfile", UnloadFEAsyncFile__15cFEAsyncManageri);
 
