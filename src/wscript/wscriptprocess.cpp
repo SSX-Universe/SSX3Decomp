@@ -181,6 +181,22 @@ void cWScriptProcess::processComplete()
 INCLUDE_ASM("wscript/wscriptprocess", endTask__15cWScriptProcess);
 
 INCLUDE_ASM("wscript/wscriptprocess", gotoTask__15cWScriptProcessUi);
+#ifdef SKIP_ASM
+// Ends the running task and starts the one with this id.
+void cWScriptProcess::gotoTask(unsigned int taskId)
+{
+    for (int i = 0; i < NumTasks; i++) {
+        if (Tasks[i].getTaskId() == taskId) {
+            if (RunningTask < NumTasks) {
+                Tasks[RunningTask].abortTask();
+            }
+            RunningTask = i;
+            Tasks[i].taskStart();
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", advanceToTask__15cWScriptProcessUi);
 

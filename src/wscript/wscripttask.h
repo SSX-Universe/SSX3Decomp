@@ -6,6 +6,14 @@
 class cWScriptProcess;
 struct tWScriptEvent;
 
+// Names from the PSP build.
+enum tTaskState {
+    kTaskState_Init = 0,
+    kTaskState_Start = 1,
+    kTaskState_Update = 2,
+    kTaskState_End = 3,
+};
+
 // The part of a task's state that is saved into replays. Size 0x4.
 class cWScriptTaskState {
 public:
@@ -19,8 +27,10 @@ public:
     virtual ~cWScriptTask();
     virtual void func_00308328();
     virtual void dispatchTaskEvent(const tWScriptEvent& event);
+    virtual void taskStart(); // slot 4, by the PSP call at the same offset in cWScriptProcess::gotoTask
 
     unsigned int getTaskId() const { return TaskId; }
+    void abortTask() { State = kTaskState_End; }
 
     /* 0x04 */ unsigned int TaskId;
     /* 0x08 */ const char* TaskScriptCode[3];
