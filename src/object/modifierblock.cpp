@@ -233,6 +233,29 @@ void tModifierBlock::remHaloModifier()
 #endif
 
 INCLUDE_ASM("object/modifierblock", remRailModifier__14tModifierBlockG11tResourceID);
+#ifdef SKIP_ASM
+// Deletes the rail attached to splineId, or every rail when splineId is invalid.
+void tModifierBlock::remRailModifier(tResourceID splineId)
+{
+    if (Rail.Next) {
+        cRailLink* link = Rail.Next;
+        if (splineId != tResourceID::Invalid()) {
+            for (; link; link = link->Next) {
+                if (static_cast<cRailModifier*>(link)->SplineId == splineId) {
+                    delete link;
+                    break;
+                }
+            }
+        } else {
+            while (link) {
+                cRailLink* next = link->Next;
+                delete link;
+                link = next;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", transferEffectModifier__14tModifierBlockR11cEffectLink);
 #ifdef SKIP_ASM

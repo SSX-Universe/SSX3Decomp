@@ -59,6 +59,7 @@ struct tModifierBlock {
     bool isRootTransformDirty() const;
     void remTransformModifier();
     bool findRail(tResourceID splineId);
+    void remRailModifier(tResourceID splineId);
     void remUVScrollModifier();
     void remTexFlipModifier();
     void remPhysicsModifier();
