@@ -2,6 +2,7 @@
 #include "inseq/inseq.h"
 #include "inseq/scriptplayermain.h"
 #include "scripter/ssxscriptengine.h"
+#include "scripter/scriptentity.h"
 
 INCLUDE_ASM("scripter/bxscriptengine", __15cBXScriptEngine);
 
@@ -311,6 +312,23 @@ void cBXScriptEngine::OnInSeqStop(cScriptPlayerMain* pPlayer)
 #endif
 
 INCLUDE_ASM("scripter/bxscriptengine", OnInSeqRequestEntityCommInterface__15cBXScriptEngineP19cScriptPlayerEntityi);
+#ifdef SKIP_ASM
+// The first of the player's free entities that matches the scripted entity.
+cInSeqCommEntity* cBXScriptEngine::OnInSeqRequestEntityCommInterface(cScriptPlayerEntity* pEntity, int type)
+{
+    cScriptEntity* entities[30];
+    int numEntities = GetAvailableEntities(pEntity->GetOwner()->GetID(), entities, 30);
+    cScriptEntity* found = 0;
+    for (int i = 0; i < numEntities; i++) {
+        cScriptEntity* entity = entities[i];
+        if (entity->IsMatchingEntity(pEntity, type)) {
+            found = entity;
+            break;
+        }
+    }
+    return found;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", OnInSeqRemoteScriptPlayerReady__15cBXScriptEngineP17cScriptPlayerMain);
 #ifdef SKIP_ASM

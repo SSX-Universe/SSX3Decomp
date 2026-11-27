@@ -89,6 +89,10 @@ public:
     void OnInSeqLock(cScriptPlayerEntity* pEntity, int type);
     void OnInSeqRelease(cScriptPlayerEntity* pEntity, int type);
     void ResumeEntityScript();
+    // The next vtable slots, in the PSP order; the bodies are out of line.
+    virtual void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float time, float deltaTime, int frame);
+    virtual void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key);
+    virtual bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     cScriptPlayerEntity* GetPlayer() { return mpEntity; }
     int GetDatabaseID() { return mDBID; }
 
