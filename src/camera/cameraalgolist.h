@@ -7,6 +7,13 @@
 // One algorithm in a camera algorithm list. Only the members used by decompiled code are declared.
 class cCameraAlgoListNode {
 public:
+    cCameraAlgoListNode(bool deleteAlgorithmOnDestruction)
+    {
+        Prev = 0;
+        Next = 0;
+        Algorithm = 0;
+        m_deleteAlgorithmOnDestruction = deleteAlgorithmOnDestruction;
+    }
     ~cCameraAlgoListNode();
     cCameraAlgorithm* getAlgorithm() const { return Algorithm; }
     cCameraAlgoListNode* getNext() const { return Next; }

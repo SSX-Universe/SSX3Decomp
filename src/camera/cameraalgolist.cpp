@@ -1,5 +1,6 @@
 #include "common.h"
 #include "camera/cameraalgolist.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("camera/cameraalgolist", __15cCameraAlgoList);
 #ifdef SKIP_ASM
@@ -19,6 +20,26 @@ cCameraAlgoList::~cCameraAlgoList()
 #endif
 
 INCLUDE_ASM("camera/cameraalgolist", insert__15cCameraAlgoListP16cCameraAlgorithmfb);
+#ifdef SKIP_ASM
+void cCameraAlgoList::insert(cCameraAlgorithm* algorithm, float blendTime, bool replace)
+{
+    algorithm->snapCurrent();
+    cCameraAlgoListNode* node = new ("Algorithm List Node", 0x20000000, 0) cCameraAlgoListNode(replace);
+    node->Algorithm = algorithm;
+    if (blendTime == 1.0f) {
+        node->Weight = 1.0f;
+    } else {
+        node->Weight = 0.0f;
+    }
+    node->BlendRate = blendTime;
+    if (Head) {
+        Head->Prev = node;
+    }
+    node->Next = Head;
+    Head = node;
+    Length++;
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgolist", remove__15cCameraAlgoListP19cCameraAlgoListNode);
 
