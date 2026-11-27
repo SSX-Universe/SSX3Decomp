@@ -4,6 +4,7 @@
 #include "replay/frameptr.h"
 #include "util/objectinterface.h"
 #include "bx/memman.h"
+#include "object/instancenode.h"
 
 INCLUDE_ASM("object/splinemodifier", func_00359460);
 
@@ -202,4 +203,16 @@ INCLUDE_ASM("object/splinemodifier", updateIntersectInfo__20cMultiSplineModifier
 INCLUDE_ASM("object/splinemodifier", render__20cMultiSplineModifier);
 
 INCLUDE_ASM("object/splinemodifier", writeToReplayFrame__20cMultiSplineModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// Saves NumModels to FocusCount, the spline, the instance and each copy's instance ID.
+void cMultiSplineModifier::writeToReplayFrame(cBxReplayFrame* data)
+{
+    data->write(reinterpret_cast<const char*>(&NumModels), 0x34);
+    Spline.writeToReplayFrame(data);
+    data->writeReplayInstance(Instance);
+    for (int i = 0; i < NumModels; i++) {
+        data->write(reinterpret_cast<const char*>(&NodeInst[i]->m_RID), sizeof(tResourceID));
+    }
+}
+#endif
 

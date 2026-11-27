@@ -48,6 +48,7 @@ public:
     int incFocusCount(tInstanceRecord* instance); // the new count
     int decFocusCount(tInstanceRecord* instance); // the new count
     int getFocusCount() const { return FocusCount; }
+    void writeToReplayFrame(cBxReplayFrame* data);
     virtual void updateRootTransform();
     void update();
     void updateNodes();
