@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/particle.h"
+#include "bx/memman.h"
 #include "replay/frameptr.h"
 
 INCLUDE_ASM("render/particle", init__16tParticleEmitteriiffRC8t4Vectorf);
@@ -130,6 +131,15 @@ cBaseClass_DynamicEmitter::~cBaseClass_DynamicEmitter()
 #endif
 
 INCLUDE_ASM("render/particle", Allocate__25cBaseClass_DynamicEmitter);
+#ifdef SKIP_ASM
+void cBaseClass_DynamicEmitter::Allocate()
+{
+    t4Vector*& positions = m_positions;
+    positions = new ("DynEmitterData Positions", 0, 0) t4Vector[m_numSubEmitters];
+    t4Vector*& velocities = m_velocities;
+    velocities = new ("DynEmitterData Velocities", 0, 0) t4Vector[m_numSubEmitters];
+}
+#endif
 
 INCLUDE_ASM("render/particle", purge__25cBaseClass_DynamicEmitterb);
 #ifdef SKIP_ASM
