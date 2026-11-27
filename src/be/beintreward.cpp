@@ -38,6 +38,28 @@ INCLUDE_ASM("be/beintreward", func_00157430);
 INCLUDE_ASM("be/beintreward", func_00157468);
 
 INCLUDE_ASM("be/beintreward", getNumOwnedRewards__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+// The reward kinds have no PSP names: 3 posters, 4 trading cards, 5 concept arts, 6 videos, 7 toys,
+// 8 cheat characters.
+int cBERewardInterface::getNumOwnedRewards(int profile, int character, int kind) const
+{
+    switch (kind) {
+    case 3:
+        return getNumOwnedPosters(profile, character);
+    case 4:
+        return getNumOwnedTradingCards(profile, character);
+    case 5:
+        return getNumOwnedConceptArts(profile, character);
+    case 6:
+        return getNumOwnedVideos(profile, character);
+    case 7:
+        return getNumOwnedToys(profile, character);
+    case 8:
+        return getNumOwnedCheatChars(profile, character);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getNumOwnedPosters__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
