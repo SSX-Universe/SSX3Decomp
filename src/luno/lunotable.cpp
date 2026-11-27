@@ -124,4 +124,11 @@ INCLUDE_ASM("luno/lunotable", func_00226620);
 INCLUDE_ASM("luno/lunotable", func_00226628);
 
 INCLUDE_ASM("luno/lunotable", _$_Q24luno15cLunoTableEntry);
+#ifdef SKIP_ASM
+// Deleting an entry deletes the rest of its bucket chain.
+luno::cLunoTableEntry::~cLunoTableEntry()
+{
+    delete Next;
+}
+#endif
 
