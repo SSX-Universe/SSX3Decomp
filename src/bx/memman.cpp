@@ -2,6 +2,7 @@
 #include "bx/memman.h"
 #include "bx/dlmall.h"
 #include "realmem.h"
+#include <string.h>
 
 INCLUDE_ASM("bx/memman", initialize__7cMemManPvUi);
 #ifdef SKIP_ASM
@@ -69,7 +70,17 @@ unsigned int cMemMan::internalBlockSize(const void* ptr)
 }
 #endif
 
-INCLUDE_ASM("bx/memman", cMemMan_internalResizeBlock);
+INCLUDE_ASM("bx/memman", func_00319BD8__FPvUi);
+#ifdef SKIP_ASM
+// Allocates a new block, copies what fits and frees the old one.
+void* func_00319BD8(void* ptr, unsigned int size)
+{
+    void* newPtr = new ("resizeBlock", 0x100, 0) char[size];
+    memcpy(newPtr, ptr, size < cMemMan::blockSize(ptr) ? size : cMemMan::blockSize(ptr));
+    cMemMan::free(ptr);
+    return newPtr;
+}
+#endif
 
 INCLUDE_ASM("bx/memman", validate__7cMemMan);
 #ifdef SKIP_ASM
