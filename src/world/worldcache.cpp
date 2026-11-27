@@ -1,4 +1,5 @@
 #include "common.h"
+#include <string.h>
 #include "world/chunkresolve.h"
 #include "bx/memman.h"
 #include "world/worldcache.h"
@@ -130,6 +131,30 @@ cHullPage::~cHullPage()
 #endif
 
 INCLUDE_ASM("world/worldcache", __16cWorldCacheTablePs);
+#ifdef SKIP_ASM
+// table gives the number of tags of each data type; all the tags share one zeroed block.
+cWorldCacheTable::cWorldCacheTable(short* table)
+{
+    m_piTable = table;
+    memset(m_pCacheTable, 0, sizeof(m_pCacheTable));
+    unsigned int total = 0;
+    for (int i = 0; i < kBxStreamData_Num; i++) {
+        m_pCacheTable[i].m_uiNumTag = m_piTable[i];
+        total += m_pCacheTable[i].m_uiNumTag;
+    }
+    unsigned int size = total * sizeof(tWorldCacheDataTag);
+    m_pCacheTableMem = new ("WorldCacheTableMem", 0, 0) char[size];
+    memset(m_pCacheTableMem, 0, size);
+    tWorldCacheDataTag* tags = reinterpret_cast<tWorldCacheDataTag*>(m_pCacheTableMem);
+    unsigned int offset = 0;
+    for (int j = 0; j < kBxStreamData_Num; j++) {
+        if (m_pCacheTable[j].m_uiNumTag) {
+            m_pCacheTable[j].m_pDataTag = tags + offset;
+            offset += m_pCacheTable[j].m_uiNumTag;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", _$_16cWorldCacheTable);
 #ifdef SKIP_ASM
