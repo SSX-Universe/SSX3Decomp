@@ -9,6 +9,20 @@
 #include "scripter/scriptdbobject.h"
 
 INCLUDE_ASM("scripter/scriptobjcam", __16cScriptObjCamerai);
+#ifdef SKIP_ASM
+cScriptObjCamera::cScriptObjCamera(int viewIndex) : cScriptObject(1)
+{
+    mpCameraManager = 0;
+    mpCameraEntity = 0;
+    mPlayerID = -1;
+    mWeight = 0.0f;
+    mBaseTransform.setIdentity();
+    mBaseRotX = 0.0f;
+    mBaseRotY = 0.0f;
+    mBaseRotZ = 0.0f;
+    mViewIndex = viewIndex;
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcam", SetCameraManager__16cScriptObjCameraP23cScriptObjCameraManager);
 #ifdef SKIP_ASM

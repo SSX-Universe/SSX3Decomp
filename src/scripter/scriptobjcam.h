@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "scripter/scriptobj.h"
+#include "vector.h"
 
 class cScriptObjCameraManager;
 class cCameraAlgorithm;
@@ -28,7 +29,10 @@ public:
     /* 0x18 */ float mWeight;
     /* 0x1C */ cCameraAlgorithm* mpCameraAlgorithm;
     /* 0x20 */ int mPlayerID;
-    /* 0x24 */ char Unknown24[0x58]; // mBaseTransform, mBaseRotX/Y/Z
+    /* 0x30 */ t4Matrix mBaseTransform;
+    /* 0x70 */ float mBaseRotX;
+    /* 0x74 */ float mBaseRotY;
+    /* 0x78 */ float mBaseRotZ;
     /* 0x7C */ int mViewIndex;
 };
 
