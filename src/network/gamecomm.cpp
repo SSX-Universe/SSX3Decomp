@@ -181,6 +181,24 @@ INCLUDE_ASM("network/gamecomm", readPacket__9cGameCommiPvi);
 INCLUDE_ASM("network/gamecomm", func_00257CD8);
 
 INCLUDE_ASM("network/gamecomm", updateWriteQueue__9cGameComm);
+#ifdef SKIP_ASM
+// Sends the queued packets, oldest first, until the comm system refuses one or there is an error.
+void cGameComm::updateWriteQueue()
+{
+    while (mWriteQueue.mTail != mWriteQueue.mHead) {
+        if (mError) {
+            return;
+        }
+        tGameCommPacket* packet =
+            mWriteQueue.mTail < mWriteQueue.mHead ? mWriteQueue.mQueue[mWriteQueue.mTail % 32] : 0;
+        if (!cCommSystem::mCommSystem->writePacket(mChannel, packet, packet->mHeader.mSize)) {
+            break;
+        }
+        mWriteQueue.mTail++;
+        freePacket(packet);
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", writePacket__9cGameCommiPCvi);
 
