@@ -55,6 +55,7 @@ enum ePopupBackground {
 class cPopupInfo {
 public:
     virtual ~cPopupInfo(); // retail's out-of-line copy is in fe/festatenetmainmenu
+    tPopupElement* getPopupTitle() { return &mtTitle; }
     tPopupElement* getPopupOptionNames(int index);
     tConfirmElement* getPopupConfirmation(int index);
 
@@ -147,6 +148,8 @@ public:
     void increaseBoxSize(t3Vector& size, tRect& rect);
     float centerOffset();
     void getStringSize(cUIText* text, tRect* rect);
+    void getStringSize(cUIText* text, const tPopupElement* element, tRect* rect);
+    void createTitleBar(cPopupInfo* pInfo);
     void setPrivateDefaultOption(cUIMenu* menu, int option, ePopupType type);
     void setTextString(cUIText* text, const tPopupElement* element);
 
@@ -155,7 +158,8 @@ public:
     /* 0x070 */ cUIGroup* mpButtonGroup;
     /* 0x074 */ char Unknown074[0x4];
     /* 0x078 */ cUIText* mpPostText;
-    /* 0x07C */ char Unknown07C[0x40];
+    /* 0x07C */ cUIText* mpTitleText;
+    /* 0x080 */ char Unknown080[0x3C];
     /* 0x0BC */ cPopupInfo info;
     /* 0x188 */ char Unknown188[0x24];
     /* 0x1AC */ t3Vector mvPosButtons;
