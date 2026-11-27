@@ -1,4 +1,5 @@
 #include "common.h"
+#include "fe/fepopup.h"
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_004654E0);
 
@@ -383,6 +384,11 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001C55F8);
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C5630);
 
 INCLUDE_ASM("fe/festatenetmainmenu", _$_10cPopupInfo);
+#ifdef SKIP_ASM
+cPopupInfo::~cPopupInfo()
+{
+}
+#endif
 
 INCLUDE_RODATA("fe/festatenetmainmenu", D_00465E58);
 
