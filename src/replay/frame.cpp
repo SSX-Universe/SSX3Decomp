@@ -311,3 +311,5 @@ void cReplayHighlight::cancel()
 }
 #endif
 
+INCLUDE_ASM("replay/frame", setRanking__16cReplayHighlightPC11tRiderStatsb);
+

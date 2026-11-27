@@ -346,15 +346,15 @@ INCLUDE_ASM("ai/computer", flagEventReaction__6cRider13eReactionTypef);
 
 INCLUDE_ASM("ai/computer", flagEventBoostPowerUp__6cRiderfi);
 
-INCLUDE_ASM("ai/computer", func_0010E228);
+INCLUDE_ASM("ai/computer", flagEventBump__6cRiderP6cRider);
 
-INCLUDE_ASM("ai/computer", func_0010E2E8);
+INCLUDE_ASM("ai/computer", flagEventBumpKnockdown__6cRiderP6cRider);
 
 INCLUDE_ASM("ai/computer", func_0010E3A8);
 
 INCLUDE_ASM("ai/computer", func_0010E468);
 
-INCLUDE_ASM("ai/computer", func_0010E558);
+INCLUDE_ASM("ai/computer", flagEventPathCheckpoint__6cRiderPC15tPathCheckpoint);
 
 INCLUDE_ASM("ai/computer", flagEventPathEvent__6cRiderPC14tPathEventNodebT2);
 

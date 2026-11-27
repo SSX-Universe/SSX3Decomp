@@ -16,7 +16,7 @@ Snapshot as of 2026-11-27.
 | Not started | 12,013 | 79.52% |
 | **Total** | **15,107** | |
 
-Code matched: 281,416 of 3,322,348 bytes (8.47%).
+Code matched: 281,416 of 3,322,436 bytes (8.47%).
 
 ## Per-file summary
 
@@ -52,7 +52,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/icepick/worldtriggermanager` | 24 | 0 | 14 | 38 |
 | `bx/bxstring` | 22 | 1 | 25 | 48 |
 | `main/sectionman` | 21 | 2 | 8 | 31 |
-| `wscript/wscriptprocess` | 23 | 0 | 2 | 25 |
+| `wscript/wscriptprocess` | 23 | 0 | 23 | 46 |
 | `main/game` | 22 | 0 | 15 | 37 |
 | `object/instancenode` | 22 | 0 | 15 | 37 |
 | `object/particlenode` | 22 | 0 | 3 | 25 |
@@ -63,7 +63,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/particle` | 20 | 1 | 25 | 46 |
 | `sound/bankmanager` | 21 | 0 | 8 | 29 |
 | `world/worldview` | 19 | 2 | 7 | 28 |
-| `replay/frame` | 19 | 1 | 11 | 31 |
+| `replay/frame` | 19 | 1 | 12 | 32 |
 | `ai/computer` | 19 | 0 | 56 | 75 |
 | `fe/ovstatemap` | 18 | 1 | 40 | 59 |
 | `main/loadscreens` | 19 | 0 | 26 | 45 |
@@ -204,7 +204,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/quadtree` | 2 | 1 | 8 | 11 |
 | `wscript/wscriptmission` | 3 | 0 | 2 | 5 |
 | `ai/control/handplantcontrol` | 2 | 0 | 3 | 5 |
-| `ai/dangerman` | 2 | 0 | 1 | 3 |
+| `ai/dangerman` | 2 | 0 | 6 | 8 |
 | `ai/motion/airmotion` | 2 | 0 | 1 | 3 |
 | `ai/motion/groundmotion` | 2 | 0 | 8 | 10 |
 | `ai/motion/railslidemotion` | 2 | 0 | 5 | 7 |
@@ -565,7 +565,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0042E318` | 1 | 0 | 0 | 1 |
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
 | `ai/aistate` | 1 | 0 | 1 | 2 |
-| `ai/control/finishlinecontrol` | 1 | 0 | 0 | 1 |
+| `ai/control/finishlinecontrol` | 1 | 0 | 1 | 2 |
 | `ai/control/naturalaircontrol` | 1 | 0 | 2 | 3 |
 | `ai/control/prewindcontrol` | 1 | 0 | 4 | 5 |
 | `ai/motion/staticmotion` | 1 | 0 | 0 | 1 |
@@ -580,7 +580,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bestaterace` | 1 | 0 | 1 | 2 |
 | `bx/bx` | 1 | 0 | 1 | 2 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
-| `camera/cameraalgolist` | 1 | 0 | 0 | 1 |
+| `camera/cameraalgolist` | 1 | 0 | 4 | 5 |
 | `camera/race/fromfrontchasealgo` | 1 | 0 | 1 | 2 |
 | `fe/fereal` | 1 | 0 | 10 | 11 |
 | `fe/fesound` | 1 | 0 | 0 | 1 |
@@ -874,9 +874,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `16F838`
+### `16F8E0`
 
-0 matching, 0 partial, 2 not started (2 total)
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `171D0`
 
@@ -1261,10 +1261,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `208308`
 
 0 matching, 0 partial, 3 not started (3 total)
-
-### `209038`
-
-0 matching, 0 partial, 21 not started (21 total)
 
 ### `20D820`
 
@@ -1654,10 +1650,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 23 not started (23 total)
 
-### `2728`
-
-0 matching, 0 partial, 7 not started (7 total)
-
 ### `2728E8`
 
 0 matching, 0 partial, 7 not started (7 total)
@@ -1830,6 +1822,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 9 not started (9 total)
 
+### `2A28`
+
+0 matching, 0 partial, 2 not started (2 total)
+
 ### `2A3068`
 
 0 matching, 0 partial, 6 not started (6 total)
@@ -1898,9 +1894,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 2 not started (2 total)
 
-### `2D678`
+### `2D9C0`
 
-0 matching, 0 partial, 3 not started (3 total)
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `2DF4D0`
 
@@ -1948,7 +1944,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `2F708`
 
-0 matching, 0 partial, 3 not started (3 total)
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `2FC300`
 
@@ -1974,10 +1970,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 26 not started (26 total)
 
-### `30398`
-
-0 matching, 0 partial, 4 not started (4 total)
-
 ### `303E10`
 
 0 matching, 0 partial, 5 not started (5 total)
@@ -1985,6 +1977,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `304E00`
 
 0 matching, 0 partial, 70 not started (70 total)
+
+### `305B0`
+
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `30A940`
 
@@ -2193,10 +2189,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `5D8F0`
 
 0 matching, 0 partial, 2 not started (2 total)
-
-### `5D940`
-
-0 matching, 0 partial, 4 not started (4 total)
 
 ### `60568`
 
@@ -5246,6 +5238,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoardPressControl::loseFocus(eControlState)` | Matching | 91.50% | 48 |
 | `cBoardPressControl::func_001304D0` | Matching | 75.00% | 16 |
 
+### `ai/control/bumpcontrol`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `ai/control/cruisecontrol`
 
 3 matching, 0 partial, 1 not started (4 total)
@@ -5258,7 +5254,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/finishlinecontrol`
 
-1 matching, 0 partial, 0 not started (1 total)
+1 matching, 0 partial, 1 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5318,7 +5314,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/resetcontrol`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 0 partial, 3 not started (3 total)
 
 ### `ai/control/spincontrol`
 
@@ -5357,7 +5353,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/dangerman`
 
-2 matching, 0 partial, 1 not started (3 total)
+2 matching, 0 partial, 6 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6247,7 +6243,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/cameraalgolist`
 
-1 matching, 0 partial, 0 not started (1 total)
+1 matching, 0 partial, 4 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8293,7 +8289,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/frame`
 
-19 matching, 1 partial, 11 not started (31 total)
+19 matching, 1 partial, 12 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -10183,7 +10179,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptprocess`
 
-23 matching, 0 partial, 2 not started (25 total)
+23 matching, 0 partial, 23 not started (46 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

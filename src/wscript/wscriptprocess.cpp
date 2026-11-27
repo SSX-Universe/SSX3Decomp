@@ -320,3 +320,45 @@ const char* cWScriptProcess::getScriptCode(tResourceID scriptId) const
 }
 #endif
 
+INCLUDE_ASM("wscript/wscriptprocess", writeToReplayFrame__15cWScriptProcessP15cReplayFramePtr);
+
+INCLUDE_ASM("wscript/wscriptprocess", readFromReplayFrame__15cWScriptProcessP15cReplayFramePtr);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00308228);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00308278);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00308328);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_003083A0);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_003084D0);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00308500);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00308530);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00308560);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00308590);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_003085C0);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_003085F0);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00308620);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00308650);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00308680);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_003086B0);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_003086F0);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00308720);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00308760);
+
+INCLUDE_ASM("wscript/wscriptprocess", func_00308798);
+

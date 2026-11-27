@@ -15,7 +15,7 @@ public:
     static cBEEconInterface* getThis();
 
     static cBEEconInterface* instance;
-    int func_00150960(int aiIndex); // see docs/unnamed_symbols.md
+    int getMoney(int aiIndex) const;
     unsigned int getTotalMoneyEarned(int rider) const;
     int getMoney(int profile, eBECharacters character) const;
     int reduceMoney(int profile, eBECharacters character, unsigned int amount);

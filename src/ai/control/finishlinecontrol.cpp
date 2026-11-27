@@ -19,3 +19,5 @@ void cFinishLineControl::gainFocus(eControlState prev)
 }
 #endif
 
+INCLUDE_ASM("ai/control/finishlinecontrol", update__18cFinishLineControlRC14tFinishLineCmd);
+

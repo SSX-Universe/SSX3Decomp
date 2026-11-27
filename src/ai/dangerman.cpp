@@ -35,3 +35,13 @@ void cDangerMan::Reset()
 }
 #endif
 
+INCLUDE_ASM("ai/dangerman", AddDangerElem__10cDangerManRC11tResourceIDff);
+
+INCLUDE_ASM("ai/dangerman", RemoveDangerElem__10cDangerManRC11tResourceID);
+
+INCLUDE_ASM("ai/dangerman", AddDangerVolume__10cDangerManR11tResourceIDi);
+
+INCLUDE_ASM("ai/dangerman", RemoveDangerVolume__10cDangerManR11tResourceID);
+
+INCLUDE_ASM("ai/dangerman", GetRiderDangerLevel__C10cDangerMani);
+

@@ -1030,7 +1030,7 @@ void cRiderMetrix::updateStaticHUD()
         bonus->setAsync(kHFX_PotentialBonusPoints, bonusPoints, 0.0f, stylePoints);
     }
     cBEEconInterface* economy = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
-    int cash = economy->func_00150960(Rider->getAIIndex());
+    int cash = economy->getMoney(Rider->getAIIndex());
     HUDfx[kHFX_TotalCash].setAsync(kHFX_TotalCash, cash, 0.0f, 0);
     cHUDFX* trickMultiplier = &HUDfx[kHFX_TrickMultiplier];
     if (!trickMultiplier->isFree())

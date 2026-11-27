@@ -204,19 +204,19 @@ INCLUDE_ASM("inseq/inseq", func_00272D40);
 
 INCLUDE_ASM("inseq/inseq", __25cScriptPlayerChannelBlock);
 
-INCLUDE_ASM("inseq/inseq", func_00272DA0);
+INCLUDE_ASM("inseq/inseq", _$_25cScriptPlayerChannelBlock);
 
-INCLUDE_ASM("inseq/inseq", func_00272DF0);
+INCLUDE_ASM("inseq/inseq", Play__25cScriptPlayerChannelBlockPCcP19cScriptPlayerEntityRi);
 
-INCLUDE_ASM("inseq/inseq", func_00272EC0);
+INCLUDE_ASM("inseq/inseq", Stop__25cScriptPlayerChannelBlock);
 
-INCLUDE_ASM("inseq/inseq", func_00272F28);
+INCLUDE_ASM("inseq/inseq", Update__25cScriptPlayerChannelBlockffRi);
 
-INCLUDE_ASM("inseq/inseq", func_00273040);
+INCLUDE_ASM("inseq/inseq", GetNextKeyFrame__25cScriptPlayerChannelBlock);
 
-INCLUDE_ASM("inseq/inseq", func_002730C0);
+INCLUDE_ASM("inseq/inseq", AddActiveKey__25cScriptPlayerChannelBlockP21tInSeqBlockChannelKey);
 
-INCLUDE_ASM("inseq/inseq", func_00273140);
+INCLUDE_ASM("inseq/inseq", LoadNextScriptKey__25cScriptPlayerChannelBlock);
 
 INCLUDE_ASM("inseq/inseq", __25cScriptPlayerChannelEvent);
 

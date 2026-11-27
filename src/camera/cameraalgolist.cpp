@@ -10,3 +10,11 @@ cCameraAlgoList::cCameraAlgoList()
 }
 #endif
 
+INCLUDE_ASM("camera/cameraalgolist", _$_15cCameraAlgoList);
+
+INCLUDE_ASM("camera/cameraalgolist", insert__15cCameraAlgoListP16cCameraAlgorithmfb);
+
+INCLUDE_ASM("camera/cameraalgolist", remove__15cCameraAlgoListP19cCameraAlgoListNode);
+
+INCLUDE_ASM("camera/cameraalgolist", removeAll__15cCameraAlgoList);
+
