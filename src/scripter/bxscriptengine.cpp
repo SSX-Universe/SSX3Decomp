@@ -120,6 +120,33 @@ void* cBXScriptEngine::DetachScript(int scriptIndex)
 #endif
 
 INCLUDE_ASM("scripter/bxscriptengine", RequestAnimationScript__15cBXScriptEngineiPv);
+#ifdef SKIP_ASM
+// Creates an animation request for a script slot. If the script data isn't attached yet, the request waits for
+// it. Returns the request handle, or -1 if the data can't be loaded.
+int cBXScriptEngine::RequestAnimationScript(int scriptIndex, void* pUserData)
+{
+    tBXScriptState* pScriptState = &mpScriptDatabase[scriptIndex];
+    tScriptRequestInfo* pRequest = CreateNewRequest(keScriptRequestType_Animation);
+    if (pScriptState->pScriptData == 0) {
+        pRequest->state = keScriptRequestState_DataPending;
+        pRequest->loadPending = 1;
+        pRequest->loadingScriptIndex = scriptIndex;
+        if (!OnDataUnavailable(scriptIndex)) {
+            pRequest->state = keScriptRequestState_Reset;
+            ResetRequest(pRequest);
+            return -1;
+        }
+    } else {
+        pRequest->state = keScriptRequestState_Ready;
+        pRequest->data.animFields.animScriptIndex = scriptIndex;
+        pRequest->pPlayer = mpInSeq->GetPlayer(mpInSeq->ReadyPlayer(pScriptState->pScriptData));
+        pRequest->pPlayer->SetUserData(pRequest);
+        pScriptState->numLocks++;
+    }
+    pRequest->pUserData = pUserData;
+    return pRequest->requestHandle;
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", PlayScript__15cBXScriptEngineibT2);
 #ifdef SKIP_ASM
