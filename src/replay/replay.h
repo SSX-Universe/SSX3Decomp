@@ -110,6 +110,8 @@ public:
     void setReplayState(tReplayState state);
     void unpauseReplay() { setReplayState(SaveState); }
     void stopReplay();
+    // Starts playback at this frame, or at the oldest one.
+    void rewind(cReplayFrame* frame);
     void endReplay();
     void startAutoReplay();
     void stopAutoReplay();
@@ -142,7 +144,7 @@ public:
     /* 0x3D4 */ cReplayFrame* InstantReplayFrame;
     /* 0x3D8 */ tRiderStats InstantReplayStats;
     /* 0x484 */ int PlaybackTick;
-    /* 0x488 */ char Unknown488[4]; // PlaybackFrame
+    /* 0x488 */ cReplayFrame* PlaybackFrame;
     /* 0x48C */ cReplayCache* InputCache[2]; // PSP 0x58C, which has 4
     /* 0x494 */ cReplayHighlight Highlight[2]; // PSP 0x59C, which has 4
     /* 0x5FC */ int Chapters[2];

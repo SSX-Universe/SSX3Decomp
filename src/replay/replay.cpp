@@ -248,6 +248,23 @@ bool cReplay::isPauseAI() const
 #endif
 
 INCLUDE_ASM("replay/replay", rewind__7cReplayP12cReplayFrame);
+#ifdef SKIP_ASM
+void cReplay::rewind(cReplayFrame* frame)
+{
+    NextFrame = false;
+    if (frame) {
+        PlaybackFrame = frame;
+    } else {
+        PlaybackFrame = FrameList.getTail();
+    }
+    PlaybackTick = PlaybackFrame->getFrameStartTick();
+    for (int i = 0; i < 2; i++) {
+        if (InputCache[i]) {
+            InputCache[i]->moveTo(PlaybackTick);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00270378);
 
