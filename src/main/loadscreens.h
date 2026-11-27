@@ -57,14 +57,19 @@ public:
     /* 0x4 */ float alpha;
 };
 
-// Which start screen to show (PSP enum name; its values aren't declared yet).
+// Which start screen to show (PSP names).
 enum eStartScreenType {
+    eStartScreen_Legal = 0,
+    eStartScreen_LoadCtrl = 1,
+    eStartScreen_Progressive = 2,
+    eStartScreen_NUMS = 3,
 };
 
 // A start-up screen (PSP layout). Size 0x1C.
 class cStartScreen : public cFadeScreen {
 public:
     cStartScreen(eStartScreenType type);
+    virtual ~cStartScreen();
 
     /* 0x10 */ int SplashTexID;
     /* 0x14 */ int DisplayTicks;
