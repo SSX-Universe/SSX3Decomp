@@ -3,6 +3,8 @@
 #include "ui/uiscreen.h"
 #include "bx/hashname.h"
 #include "fe/festateprofile.h"
+#include "main/memcard.h"
+#include "main/ssxapp.h"
 
 INCLUDE_ASM("fe/festateprofile", __19cFEStateProfileLoadP9cUIEngineiUc);
 
@@ -17,6 +19,29 @@ void cFEStateProfileLoad::onRender2D()
 #endif
 
 INCLUDE_ASM("fe/festateprofile", onWidgetMenu__19cFEStateProfileLoadP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+extern int D_004A15E8;
+
+int cFEStateProfileLoad::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    switch (event) {
+    case 6:
+        if (!manager->mpMemCard->IsActionable(manager->mSelectedDevice)) {
+            return 0x100;
+        }
+        break;
+    case 8:
+        if (D_004A15E8 == 2 || !mDeleteButtonActive) {
+            return 0x100;
+        }
+        break;
+    case 9:
+        return 0x100;
+    }
+    return defaultWidgetMenuResult();
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", hideActionButtons__19cFEStateProfileLoadb);
 
