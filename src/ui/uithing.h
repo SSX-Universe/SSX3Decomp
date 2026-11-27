@@ -6,6 +6,7 @@
 class cUIScreen;
 class cUIEngine;
 #include "vector.h"
+#include "argb.h"
 
 class cUIAnimation;
 class cUIRenderContext;
@@ -18,7 +19,6 @@ struct tUIBaseObject {
     /* 0x08 */ int mBaseFlags;
     /* 0x0C */ unsigned short mEventAnims[10];
 };
-struct tARGB;
 class cUIInput;
 class cListNode;
 
@@ -116,6 +116,7 @@ public:
     void setDrawLayer(unsigned char layer) { mAttr.mLayer = layer; }
     void setOrientation(int orientation) { mAttr.mOrientation = orientation; }
     void setWrap(bool wrap) { mAttr.mWrap = wrap; }
+    void setPivot(unsigned char pivot) { mAttr.mPivot = pivot; }
     void setMiscData(int data) { mMiscData = data; }
     int getMiscData() const { return mMiscData; }
     void deleteAnimation();
@@ -143,7 +144,8 @@ public:
     /* 0x10 */ unsigned char mAnimPlaybackStatus;
     /* 0x14 */ tAttrThing mAttr;
     /* 0x18 */ int mMiscData;
-    /* 0x1C */ char Unknown1C[0x1C];
+    /* 0x1C */ tARGB mColour;
+    /* 0x2C */ t3Vector mAngle;
     /* 0x38 */ unsigned int mHashName;
     /* 0x3C */ unsigned short* mpEvents;
     /* 0x40 */ char Unknown40[0x4]; // mpParent
