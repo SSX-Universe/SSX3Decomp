@@ -8,6 +8,8 @@
 #include "ui/uiicon.h"
 #include "ui/uiscreen.h"
 #include "bx/hashname.h"
+#include "be/be.h"
+#include "be/beintnewrace.h"
 
 INCLUDE_ASM("fe/ovstatemap", func_00200388);
 
@@ -208,6 +210,17 @@ int cOVState_MAP::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int v
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", setupMapPic__12cOVState_MAP);
+#ifdef SKIP_ASM
+// Swaps the map picture for the one of the location now being raced.
+void cOVState_MAP::setupMapPic()
+{
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cFEAsyncManager* async = SSXApp->GetFEAsyncManager();
+    async->UnloadFEAsyncFile(mFEAsyncMapFileIndex);
+    async->LoadLocationPic(newRace->getLocation()->locationID, mFEAsyncMapFileIndex, true);
+    mMapTextureSet = false;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setupPopup__12cOVState_MAP);
 

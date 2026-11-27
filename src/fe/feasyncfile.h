@@ -2,6 +2,7 @@
 #define FE_FEASYNCFILE_H
 
 #include "common.h"
+#include "be/belibrary.h"
 
 // The path prefix of the map pictures (unnamed small data; points at "|map_mtn").
 extern const char* D_004A19F0;
@@ -29,6 +30,7 @@ public:
     int GetFreeAsyncFile();
     void SetFileStatus(int fileNum, int status);
     void Load3PeakPic(int fileNum, bool isAsync);
+    void LoadLocationPic(eBELocationID location, int fileNum, bool isAsync);
     void FlushFEAsyncTextures();
 };
 
