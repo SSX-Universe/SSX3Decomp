@@ -11,7 +11,12 @@ class cKeyboardPopup;
 // The front end's memory card screen. Offsets are the PS2 ones: PS2 bool is 4 bytes, so they're further
 // apart than in the PSP build. Only the members used by decompiled code are declared.
 class cFEMemCard : public cOVState {
+protected:
+    cFEMemCard() {} // for the derived classes whose constructors aren't declared yet
+
 public:
+    cFEMemCard(cUIEngine* engine, int type, tOVStateEnum state);
+    void initFEMemCard(int type);
     void createReadBuffer(int size);
     virtual ~cFEMemCard();
     virtual void onDestroyScreen();
@@ -55,7 +60,6 @@ public:
 
     static cFEMemCard* mInstance; // gp-0x10C8
 
-    /* 0x058 */ char Unknown058[0x44];
     /* 0x09C */ unsigned short mTitleString[32];
     /* 0x0DC */ char Unknown0DC[0xC0];
     /* 0x19C */ unsigned int mPopupType; // PSP 0x110

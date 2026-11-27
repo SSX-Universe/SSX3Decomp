@@ -18,7 +18,6 @@ public:
     void onDestroyScreen();
 
     // The PSP layout; the PS2 members are 0xC further on, and its bools are 4 bytes.
-    /* 0x058 */ char Unknown058[0x44];
     /* 0x09C */ int mPauseMenuOptions[8];
     /* 0x0BC */ int mPauseMenuNumOptions;
     /* 0x0C0 */ char Unknown0C0[0x4];

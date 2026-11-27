@@ -9,6 +9,12 @@
 #include "replay/replay.h"
 
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei12tOVStateEnum);
+#ifdef SKIP_ASM
+cFEMemCard::cFEMemCard(cUIEngine* engine, int type, tOVStateEnum state) : cOVState(engine, state)
+{
+    initFEMemCard(type);
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei);
 
