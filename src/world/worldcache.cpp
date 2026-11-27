@@ -121,6 +121,13 @@ cHullPage::cHullPage(const tBxBSPHull* bspHull)
 #endif
 
 INCLUDE_ASM("world/worldcache", _$_9cHullPage);
+#ifdef SKIP_ASM
+cHullPage::~cHullPage()
+{
+    m_uiNumPageEntry = 0;
+    delete[] m_pPageEntries;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", __16cWorldCacheTablePs);
 
