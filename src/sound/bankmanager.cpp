@@ -199,6 +199,16 @@ INCLUDE_ASM("sound/bankmanager", __12cBankManageri14eSOUNDDEF_MODE);
 INCLUDE_ASM("sound/bankmanager", func_0028BB10);
 
 INCLUDE_ASM("sound/bankmanager", BANK_SyncLoad__12cBankManageriPci);
+#ifdef SKIP_ASM
+// Loads the bank now, unless it's already loaded, cancelling any pending async load for it first.
+void cBankManager::BANK_SyncLoad(int Bank, char* pFilename, int memflags)
+{
+    if (!mBank[Bank].IsBankLoaded(pFilename)) {
+        ASYNCSYS_Cancel(Bank);
+        mBank[Bank].SyncLoad(pFilename, memflags);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", BANK_UnLoad__12cBankManageri);
 #ifdef SKIP_ASM
