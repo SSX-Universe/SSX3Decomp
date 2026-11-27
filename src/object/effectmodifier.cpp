@@ -102,6 +102,15 @@ cParticleModifier::cParticleModifier(cBxReplayFrame* data) : cEffectModifier(dat
 #endif
 
 INCLUDE_ASM("object/effectmodifier", _$_17cParticleModifier);
+#ifdef SKIP_ASM
+cParticleModifier::~cParticleModifier()
+{
+    if (ParticleData) {
+        delete ParticleData;
+    }
+    ParticleCount--;
+}
+#endif
 
 INCLUDE_ASM("object/effectmodifier", update__17cParticleModifier);
 #ifdef SKIP_ASM

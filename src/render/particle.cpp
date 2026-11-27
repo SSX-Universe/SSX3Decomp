@@ -135,7 +135,7 @@ void cStaticEmitter::setupEmitter(const t4Matrix& transform, const tParticleData
 
 INCLUDE_ASM("render/particle", func_00370708);
 
-INCLUDE_ASM("render/particle", func_00370758);
+INCLUDE_ASM("render/particle", _$_14cStaticEmitter);
 
 INCLUDE_ASM("render/particle", update__14cStaticEmitterf);
 #ifdef SKIP_ASM

@@ -4455,6 +4455,7 @@ calcBoundBox__16tParticleEmitterR9tBoundBox = 0x0036D500; //type:func
 __14cStaticEmitter = 0x00370018; //type:func
 setupEmitter__16tParticleEmitterRC8t4MatrixPC13tParticleDataR9tBoundBoxf = 0x00370058; //type:func
 setupEmitter__14cStaticEmitterRC8t4MatrixPC13tParticleData = 0x003705E0; //type:func
+_$_14cStaticEmitter = 0x00370758; //type:func
 update__14cStaticEmitterf = 0x00370788; //type:func
 render__14cStaticEmitter = 0x003708C0; //type:func
 writeToReplayFrame__14cStaticEmitterP14cBxReplayFrame = 0x00370AA8; //type:func
