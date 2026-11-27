@@ -3,7 +3,7 @@
 
 INCLUDE_ASM("be/belibrary", __10cBELibrary);
 
-INCLUDE_ASM("be/belibrary", func_001499A8);
+INCLUDE_ASM("be/belibrary", _$_10cBELibrary);
 
 INCLUDE_ASM("be/belibrary", newProfile__10cBELibraryc);
 

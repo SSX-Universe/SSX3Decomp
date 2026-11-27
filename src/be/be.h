@@ -62,8 +62,11 @@ public:
     unsigned int getDataSize();
     void newProfile(char profile);
     static void setState(int state);
+    void purgeBE();
 
     static cBELibrary* library;
+    static cBE* instance;
+    static bool BEInitialized;
 
     static cBEState* aBEState[3];
     static int currentState;
