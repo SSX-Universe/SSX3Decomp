@@ -17,6 +17,14 @@ void SNDseqautovol(int handle, int fadeTime, int volume);
 class cBankMonitor;
 class cStreamInstance;
 
+// What a monitored instance plays (PSP names).
+enum eMonitorType {
+    MONITOR_NONE = 0,
+    MONITOR_BANK = 1,
+    MONITOR_MIDI = 2,
+    MONITOR_STREAM = 3,
+};
+
 // One sound a bank monitor is tracking. Names from the PSP build; the PS2 bools are 4 bytes, so the
 // members from mTwoPlayerPan on are 4 bytes further on. Size 0xC0; only the members used by decompiled
 // code are declared.
@@ -74,6 +82,7 @@ public:
     virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts);
 
     void BANKMONITOR_Pause();
+    void BANKMONITOR_StopHandle(int handle, float fadeTime, eMonitorType type);
     int FindFreeInstance(int which);
 
     /* 0x8DC */ volatile int mReEntry;

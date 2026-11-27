@@ -4,6 +4,7 @@
 #include "sound/icepick/worldtriggermanager.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "sound/bankmanager.h"
 #include "object/instancenode.h"
 #include "sound/icepick/worldsound.h"
 #include "main/game.h"
@@ -61,6 +62,25 @@ bool cWorldTriggerInstance::SameTriggerInstance(int objectRef, int volNum, int v
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Update__21cWorldTriggerInstance);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Stop__21cWorldTriggerInstance);
+#ifdef SKIP_ASM
+// Fades the trigger's sound out (crowd sounds have their own stop) and forgets it.
+void cWorldTriggerInstance::Stop()
+{
+    if (m_bCrowdTrigger) {
+        if (m_iAudioHandle != -9999) {
+            cAudioInterface::bxAudio()->func_002A72D8(m_iAudioHandle, 0.25f);
+        }
+    } else if (m_iAudioHandle != -9999) {
+        (*cAudioInterface::bxAudio()->Unknown118)->BANKMONITOR_StopHandle(m_iAudioHandle, 0.25f, MONITOR_BANK);
+    }
+    m_iAudioHandle = -1;
+    strcpy(m_iSwapString, "");
+    m_iBankReference = 0;
+    m_iPatchReference = 0;
+    m_iLastAnimFrame = -1.0f;
+    m_bLastAnimFrameDecrease = false;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", TriggerToPatch__21cWorldTriggerInstanceiRiT2Rbi20eTriggerToPatchCheck);
 #ifdef SKIP_ASM
