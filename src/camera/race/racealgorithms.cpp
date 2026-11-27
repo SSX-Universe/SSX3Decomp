@@ -7,6 +7,11 @@
 INCLUDE_ASM("camera/race/racealgorithms", __21cLookAtChaseAlgorithm);
 
 INCLUDE_ASM("camera/race/racealgorithms", _$_21cLookAtChaseAlgorithm);
+#ifdef SKIP_ASM
+cLookAtChaseAlgorithm::~cLookAtChaseAlgorithm()
+{
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", updateAlgorithm__21cLookAtChaseAlgorithmb);
 #ifdef SKIP_ASM
