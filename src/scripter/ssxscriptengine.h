@@ -4,6 +4,7 @@
 #include "common.h"
 #include "scripter/scanimmgr.h"
 #include "scripter/scsndmgr.h"
+#include "scripter/datamanager.h"
 #include "scripter/scriptdbobject.h"
 
 // A loaded script data bank. Size 0x10 on PS2 (cSSXScriptEngine indexes mScriptDataBanks 0x10 apart); the PSP
@@ -349,22 +350,9 @@ struct tSSXScriptSetupInfoLinked : public tSSXScriptSetupInfo {
 // SSX's script engine. Bases as in the PSP build: cBXScriptEngine at 0x0, cVidEngine at 0x500, cDataManager
 // at 0x51C. PS2 members sit 0xC later than the PSP ones (cVidEngine is 0xC bigger). Only the members used by
 // decompiled code are declared.
-struct tDataInstanceInfo;
-
-// Keeps track of attached data blocks. Size 0x10 (PSP layout); only what decompiled code uses is declared.
-class cDataManager {
-public:
-    virtual ~cDataManager();
-    void* DetachData(void* data);
-
-    /* 0x0 */ int mMaxDataInstances;
-    /* 0x4 */ tDataInstanceInfo* mpDataInstanceHeap;
-    /* 0x8 */ tDataInstanceInfo* mpEmptyDataInstanceList;
-    /* 0xC */ // vtable pointer
-};
-
 class cSSXScriptEngine : public cBXScriptEngine, public cVidEngine, public cDataManager {
 public:
+    cSSXScriptEngine();
     virtual ~cSSXScriptEngine();
     void Init();
     void Render();

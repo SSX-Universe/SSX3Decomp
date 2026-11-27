@@ -1,1 +1,30 @@
-//Known file in project
+#ifndef SCRIPTER_DATAMANAGER_H
+#define SCRIPTER_DATAMANAGER_H
+
+#include "common.h"
+
+// One attached data block. Size 0x18 on the PS2 (the PSP build adds a 32-character dataName).
+struct tDataInstanceInfo {
+    /* 0x00 */ void* pUserData1;
+    /* 0x04 */ void* pUserData2;
+    /* 0x08 */ void* pData;
+    /* 0x0C */ int dataSize;
+    /* 0x10 */ bool isRoot;
+    /* 0x14 */ tDataInstanceInfo* pNext;
+};
+
+// Keeps track of attached data blocks. Size 0x10 (PSP layout); only what decompiled code uses is declared.
+class cDataManager {
+public:
+    cDataManager(int memFlags, int maxDataInstances);
+    virtual ~cDataManager();
+    void* DetachData(void* data);
+    void AddToEmptyInstanceList(tDataInstanceInfo* instance);
+
+    /* 0x0 */ int mMaxDataInstances;
+    /* 0x4 */ tDataInstanceInfo* mpDataInstanceHeap;
+    /* 0x8 */ tDataInstanceInfo* mpEmptyDataInstanceList;
+    /* 0xC */ // vtable pointer
+};
+
+#endif /* SCRIPTER_DATAMANAGER_H */
