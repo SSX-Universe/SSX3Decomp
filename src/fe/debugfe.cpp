@@ -36,6 +36,20 @@ int cTrackFileMan::getNextWCBAMStartLocation(int location)
 #endif
 
 INCLUDE_ASM("fe/debugfe", getPrevWCBAMStartLocation__13cTrackFileMani);
+#ifdef SKIP_ASM
+// The previous location (wrapping) that can start a world circuit or big mountain run, or -1.
+int cTrackFileMan::getPrevWCBAMStartLocation(int location)
+{
+    if (NumWCBAMStartLocations == 0) {
+        return -1;
+    }
+    location = (location + NumLocations - 1) % NumLocations;
+    while (!LocationInfo[location].bIsWCBAMStart) {
+        location = (location + NumLocations - 1) % NumLocations;
+    }
+    return location;
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", legalTrackMode__13cTrackFileMani11eBEGameMode);
 

@@ -20,6 +20,7 @@ public:
     // Whether a location can start a world circuit or big mountain run.
     bool testWCBAMStartLocation(eBELocationID location);
     int getNextWCBAMStartLocation(int location);
+    int getPrevWCBAMStartLocation(int location);
 
     /* 0x0000 */ int NumLocations;
     /* 0x0004 */ tLocationInfo LocationInfo[256];
