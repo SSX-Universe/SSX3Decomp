@@ -15,6 +15,7 @@ public:
     virtual void setUIData(tUIBaseObject* data);
     cFont* getFont();
     unsigned char addEntryByAsciiString(const char* ascii, void* data);
+    unsigned char addEntryByStringID(unsigned int stringID, void* data);
     void setCurrentEntryByIndex(unsigned char index);
     void* getCurrentEntryData() const;
     void deleteAllEntries();

@@ -5,13 +5,40 @@
 #include "bx/hashname.h"
 #include "ui/uiscreen.h"
 #include "ui/uitextscroll.h"
+#include "ui/uiengine.h"
+#include "ui/uilistbox.h"
+#include "be/beintplayer.h"
 #include <stdio.h>
 
-INCLUDE_ASM("fe/festateriderbio", cFEStateRiderBio_onCreateScreen);
+INCLUDE_ASM("fe/festateriderbio", onCreateScreen__16cFEStateRiderBio);
+#ifdef SKIP_ASM
+// The list box holds the four page headings.
+void cFEStateRiderBio::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("14rid_prof"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cUIListBox* headings = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("ListBox0000")));
+    if (headings) {
+        headings->addEntryByStringID(GetHashValue32("kT_14Heading1"), 0);
+        headings->addEntryByStringID(GetHashValue32("kT_14Heading2"), 0);
+        headings->addEntryByStringID(GetHashValue32("kT_14Heading3"), 0);
+        headings->addEntryByStringID(GetHashValue32("kT_14Heading4"), 0);
+    }
+    cBENewPlayerInterface* player =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    mCharID = player->getPlayerCharID(mUserNum);
+    player->discard();
+    mScreen = 0;
+    func_00190A08();
+    func_00190CD8();
+}
+#endif
 
-INCLUDE_ASM("fe/festateriderbio", func_00190A08);
+INCLUDE_ASM("fe/festateriderbio", func_00190A08__16cFEStateRiderBio);
 
-INCLUDE_ASM("fe/festateriderbio", func_00190CD8);
+INCLUDE_ASM("fe/festateriderbio", func_00190CD8__16cFEStateRiderBio);
 
 INCLUDE_ASM("fe/festateriderbio", cFEStateRiderBio_fillDNAInfo);
 
