@@ -38,6 +38,9 @@ enum tGameComm {
     kGameComm_GameOver = 15,
 };
 
+// Unnamed (see docs/unnamed_symbols.md).
+void func_0031AD18();
+
 // The in-race network session. Size 0x5F0 on the PS2 (0x101C in the PSP build). Only the members used by decompiled code are declared.
 class cGameComm {
 public:
@@ -59,6 +62,8 @@ public:
     // Sends a packet, or queues it; false when it could not be taken. (No player IDs on the PS2.)
     bool writePacket(int type, const void* pData, int size);
     void calcLatency();
+    void setState(tGameComm state);
+    void func_00258870(int ticks, int flags); // see docs/unnamed_symbols.md
     void updateTimeout();
     float getLatency();
     bool isOverlayTimeout() const { return mOverlayTimeout == 0; }

@@ -110,3 +110,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source)` (0x00314F30): for each animation in
   the source, maps its hash to a tAnimID with that source ID (calls func_00314EF0). DevvyDont calls it addSource.
 - `D_004A19C0`: small data, one path pointer: the front end's character animation list file.
+- func_00258870 (network/gamecomm, cGameComm member (int ticks, int flags)): arms the link timeout; cGameComm::setState passes 1800 or 3600 frames.
+- func_0031AD18: called when the game comm becomes active (GameActive); clears a flag (D_004A3ED0 per another decomp, unverified).
