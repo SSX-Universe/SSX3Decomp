@@ -112,6 +112,24 @@ INCLUDE_ASM("dirtysock/tags", TagFieldSetRecord);
 INCLUDE_ASM("dirtysock/tags", TagFieldSetNumber);
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetFlags);
+#ifdef SKIP_ASM
+// The flag letters are indexed by bit number.
+extern "C" int TagFieldSetFlags(char* record, int reclen, char* name, int value)
+{
+    char data[0x120];
+    char* end = _TagFieldNametag(record, data, name);
+    const char* letter = "@ABCDEFGHIJKLMNOPQRSTUVWXYZ0123";
+    while (value != 0 && *letter != 0) {
+        if (value & 1) {
+            *end++ = *letter;
+        }
+        value >>= 1;
+        letter++;
+    }
+    *end = 0;
+    return _TagFieldInsert(record, reclen, data);
+}
+#endif
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetAddress);
 
