@@ -11,6 +11,12 @@ cCameraAlgoList::cCameraAlgoList()
 #endif
 
 INCLUDE_ASM("camera/cameraalgolist", _$_15cCameraAlgoList);
+#ifdef SKIP_ASM
+cCameraAlgoList::~cCameraAlgoList()
+{
+    removeAll();
+}
+#endif
 
 INCLUDE_ASM("camera/cameraalgolist", insert__15cCameraAlgoListP16cCameraAlgorithmfb);
 

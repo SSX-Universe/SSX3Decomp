@@ -23,6 +23,7 @@ public:
 class cCameraAlgoList {
 public:
     cCameraAlgoList();
+    ~cCameraAlgoList();
     cCameraAlgoListNode* begin() const { return Head; }
     int length() const { return Length; }
     void remove(cCameraAlgoListNode* node);
