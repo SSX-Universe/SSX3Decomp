@@ -243,6 +243,7 @@ public:
     void setSelectedDevice();
     void getDeviceNumberString(unsigned short* string, int device);
     void getFileName(tMCFileType type, unsigned short* name, int size);
+    void writeSetFileType(tMCFileType type, int player);
     void GetTitleString(int slot, unsigned short* title);
     void GetDeviceFreeString(int device, unsigned short* string);
     void GetDeviceTotalString(int device, unsigned short* string);
