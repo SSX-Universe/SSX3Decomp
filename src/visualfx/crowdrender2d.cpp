@@ -67,7 +67,55 @@ INCLUDE_RODATA("visualfx/crowdrender2d", D_004875C0);
 
 INCLUDE_RODATA("visualfx/crowdrender2d", D_004875D8);
 
-INCLUDE_ASM("visualfx/crowdrender2d", cCrowdAnim2D_advanceFrame);
+INCLUDE_ASM("visualfx/crowdrender2d", func_002DBA08__FPviiP13eAnimPlayType);
+#ifdef SKIP_ASM
+// The next frame of a crowd animation. The two ping-pong types turn into each other at either end.
+// object is the cCrowdAnim2D; it isn't used.
+int func_002DBA08(void* object, int frame, int numFrames, eAnimPlayType* playType)
+{
+    switch (*playType) {
+    case kAT_Fwd:
+        frame++;
+        if (frame >= numFrames) {
+            frame = numFrames - 1;
+        }
+        break;
+    case kAT_Bck:
+        frame--;
+        if (frame < 0) {
+            frame = 0;
+        }
+        break;
+    case kAT_CycF:
+        if (numFrames != 1) {
+            frame++;
+            if (frame >= numFrames) {
+                frame = numFrames - 2;
+                *playType = kAT_CycB;
+            }
+        }
+        break;
+    case kAT_CycB:
+        if (numFrames != 1) {
+            frame--;
+            if (frame < 0) {
+                frame = 1;
+                *playType = kAT_CycF;
+            }
+        }
+        break;
+    case kAT_CycLoop:
+        if (numFrames != 1) {
+            frame++;
+            if (frame >= numFrames) {
+                frame = 0;
+            }
+        }
+        break;
+    }
+    return frame;
+}
+#endif
 
 INCLUDE_ASM("visualfx/crowdrender2d", cCrowdAnim2D_update);
 
