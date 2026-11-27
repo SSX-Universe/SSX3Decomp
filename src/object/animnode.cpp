@@ -1,11 +1,28 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "object/animnode.h"
+#include "object/instancenode.h"
 #include "object/keyframeanim.h"
 #include "bx/replayframe.h"
 
 INCLUDE_ASM("object/animnode", func_0034D9B0);
 
 INCLUDE_ASM("object/animnode", __9cAnimNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cAnimNode::cAnimNode(const int id, cBxReplayFrame* data)
+    : cMoveNode(id, data)
+{
+    cInstanceNode* node = this; // retail keeps the base pointer for the Instance read
+    t4Matrix*& animMats = AnimMats; // and takes the member's address before the allocation
+    animMats = new ("AnimMats", 0x20000000, 0) t4Matrix[node->Instance->m_pModel->m_iNumMeshes];
+    setAnimMeshCache();
+    data->read(static_cast<cAnimNodeState*>(this), sizeof(cAnimNodeState));
+    // The tag word that writeToReplayFrame writes.
+    int tag;
+    data->read(&tag, sizeof(tag));
+    cacheFrame();
+}
+#endif
 
 INCLUDE_ASM("object/animnode", _$_9cAnimNode);
 

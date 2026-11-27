@@ -5931,6 +5931,7 @@ _vt$13cDebounceNode = 0x004906F0;
 _vt$15cAnimTeeterNode = 0x004908F8;
 _vt$14cMeshAnimFrame = 0x00490AD0; // size:0x20
 _vt$10cAnimFrame = 0x00490AF0;
+_vt$9cAnimNode = 0x00490CC8;
 _vt$13cHaloModifier = 0x00491220;
 _vt$18cTransformModifier = 0x004913F8;
 _vt$13cInstanceNode = 0x00491C80;

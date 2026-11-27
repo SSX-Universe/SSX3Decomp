@@ -25,9 +25,10 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     void cacheFrame();
+    void setAnimMeshCache();
 
     /* 0x40 */ int NumAnimMeshes;
-    /* 0x44 */ char Unknown44[0x4]; // AnimMats
+    /* 0x44 */ t4Matrix* AnimMats;
     /* 0x48 */ cMeshAnimFrame* AnimFrames;
     /* 0x4C */ char Unknown4C[0x4]; // MeshVelocity
 };
