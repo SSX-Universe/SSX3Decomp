@@ -190,7 +190,7 @@ void cWorldCache::reset()
 }
 #endif
 
-INCLUDE_ASM("world/worldcache", cWorldCache_init);
+INCLUDE_ASM("world/worldcache", init__11cWorldCachePCcPQ24nash4Nash);
 
 INCLUDE_ASM("world/worldcache", activateSectionMem__11cWorldCacheUi18eWorldBlockMemType);
 #ifdef SKIP_ASM

@@ -7,6 +7,10 @@ class cWorldCache;
 struct tInstanceRecord;
 struct tPolyModelList;
 class cWScriptCache;
+class cWorldPainterMan;
+namespace nash {
+class Nash;
+}
 #include "wscript/wscriptman.h"
 
 struct tModelRecord;
@@ -20,6 +24,7 @@ public:
     static cWorld* getTheWorld() { return m_pTheWorld; }
     static cWorld* m_pTheWorld;
     void init();
+    void load(const char* name, nash::Nash* nash);
     tModelRecord* getModelResource(tResourceID id); // inline in world/worldcache.h
     tPolyModelList* getPolyModelInfo(const tInstanceRecord* instance);
     void update();
@@ -36,6 +41,7 @@ public:
 
     /* 0x0 */ cWorldCache* m_pWorldCache;
     /* 0x4 */ cWScriptCache* m_pWScriptCache;
+    /* 0x8 */ cWorldPainterMan* m_pWorldPainterMan;
 };
 
 #endif /* WORLD_WORLD_H */

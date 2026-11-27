@@ -30,6 +30,7 @@ class cWorldPainterMan {
 public:
     cWorldPainterMan();
     ~cWorldPainterMan();
+    void init(int numSections);
     static void reset();
     cWorldPainterQuery* getQuery(const tWorldPainterRegionType& regionType);
 

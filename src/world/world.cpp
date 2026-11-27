@@ -4,6 +4,8 @@
 #include "world/wscriptcache.h"
 #include "wscript/wscriptman.h"
 #include "object/instancenode.h"
+#include "worldpainter/worldpainterman.h"
+#include "bx/bxstring.h"
 
 INCLUDE_ASM("world/world", __6cWorld);
 
@@ -31,6 +33,17 @@ void cWorld::update()
 INCLUDE_ASM("world/world", func_003A6948);
 
 INCLUDE_ASM("world/world", load__6cWorldPCcPQ24nash4Nash);
+#ifdef SKIP_ASM
+void cWorld::load(const char* name, nash::Nash* nash)
+{
+    // Not used in the PS2 build (the PSP build goes on to make a hash map from it).
+    cBXString fileName(name);
+    m_pWorldCache->reset();
+    m_pWorldCache->init(name, nash);
+    m_pWScriptCache->init(m_pWorldCache->getNumSections());
+    m_pWorldPainterMan->init(m_pWorldCache->getNumSections());
+}
+#endif
 
 INCLUDE_ASM("world/world", getWScriptHeaderId__C6cWorldPC15tInstanceRecordi);
 #ifdef SKIP_ASM
