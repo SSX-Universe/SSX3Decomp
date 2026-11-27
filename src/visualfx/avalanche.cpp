@@ -1,5 +1,6 @@
 #include "common.h"
 #include "visualfx/avalanche.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("visualfx/avalanche", func_002D5598);
 
@@ -55,7 +56,23 @@ void tActiveAvalancheNode::end(bool force)
 }
 #endif
 
-INCLUDE_ASM("visualfx/avalanche", tActiveAvalanche_buildArray);
+INCLUDE_ASM("visualfx/avalanche", buildArray__16tActiveAvalanche);
+#ifdef SKIP_ASM
+// Collects the nodes of the active list into an array.
+void tActiveAvalanche::buildArray()
+{
+    int count = 0;
+    tActiveAvalancheNode* node;
+    for (node = m_activeNodeList; node; node = node->m_next) {
+        count++;
+    }
+    m_activeNodeArray = new ("ActiveNodeArray", 0, 0) tActiveAvalancheNode*[count];
+    count = 0;
+    for (node = m_activeNodeList; node; node = node->m_next) {
+        m_activeNodeArray[count++] = node;
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", update__16tActiveAvalanche);
 

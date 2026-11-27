@@ -32,6 +32,17 @@ struct tActiveAvalancheNode {
     /* 0x000 */ char Unknown000[0xD0];
     /* 0x0D0 */ cDynamicColourEmitter m_emitter;
     /* 0x2E0 */ tAvalancheNode* m_node;
+    /* 0x2E4 */ tActiveAvalancheNode* m_next;
+    /* 0x2E8 */ char Unknown2E8[0x8];
+};
+
+// A playing avalanche (PSP layout). Only the members used by decompiled code are declared.
+struct tActiveAvalanche {
+    void buildArray();
+
+    /* 0x0 */ tAvalanche* m_avalanche;
+    /* 0x4 */ tActiveAvalancheNode* m_activeNodeList;
+    /* 0x8 */ tActiveAvalancheNode** m_activeNodeArray;
 };
 
 // A node hitting the ground (names from the PSP build). Size 0x4.
