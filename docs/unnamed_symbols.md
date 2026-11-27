@@ -136,3 +136,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 
 - `func_00172FE0(char**, cCTVolumeEllipse&)` (0x00172FE0, was the placeholder get_cCTVolumeEllipse): reads an
   ellipse trigger volume (position, scale, heading, pitch, roll) and returns the bytes read.
+- `0x001FD190` `func_001FD190(int)` (fe/ovstatenewrecord): the localized name of peak event 6-11 (the kT_EventPk1Race... strings). It was wrongly labelled bxLogPrint.
