@@ -5,6 +5,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+struct tUberGrindCmd;
+
 // The uber grind control's saved state (PSP names). Size 0x8.
 class cUberGrindControlState {
 public:
@@ -19,6 +21,7 @@ public:
 // virtually; its pointer to the shared cRider comes after its own state (0x8). Size 0x10 on the PS2 (without cRider).
 class cUberGrindControl : public cUberGrindControlState, virtual public cRider {
 public:
+    void update(const tUberGrindCmd& cmd);
     void gainFocus(eControlState prev);
 };
 

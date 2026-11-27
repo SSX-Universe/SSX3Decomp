@@ -5,6 +5,8 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+struct tResetCmd;
+
 // The reset control's saved state (PSP layout, 4-byte bool). Size 0x8.
 class cResetControlState {
 public:
@@ -17,6 +19,7 @@ public:
 // virtually; its pointer to the shared cRider comes after its own state (0x8). Size 0x10 on the PS2 (without cRider).
 class cResetControl : public cResetControlState, virtual public cRider {
 public:
+    void update(const tResetCmd& cmd);
     void gainFocus(eControlState prev);
     void setIsAutoReset(bool isAutoReset) { IsAutoReset = isAutoReset; }
     bool shouldTransition();

@@ -7,6 +7,8 @@
 
 struct tPose;
 
+struct tSpinCmd;
+
 // The spin control's saved state (PSP names). The PS2 has no CurrentUberVar (PSP 0x0C): gainFocus sets
 // CurrentGrab to -1 at 0x08 and MaxSpinAngVel/MaxFlipAngVel at 0x38/0x3C. Size 0x58.
 class cSpinControlState {
@@ -39,6 +41,7 @@ public:
 // virtually; its pointer to the shared cRider comes after its own state (0x58). Size 0x60 on the PS2 (without cRider).
 class cSpinControl : public cSpinControlState, virtual public cRider {
 public:
+    void update(const tSpinCmd& cmd);
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
     void applyFlipSpinAngle(tPose& pose);

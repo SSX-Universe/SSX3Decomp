@@ -7,6 +7,8 @@
 
 struct tIntersectInfo;
 
+struct tHandplantCmd;
+
 // The handplant control's saved state (PSP names, 4-byte bool). Size 0x14.
 class cHandplantControlState {
 public:
@@ -27,6 +29,7 @@ public:
 // virtually; its pointer to the shared cRider comes after its own state. Size 0x20 on the PS2 (without cRider).
 class cHandplantControl : public cHandplantControlState, virtual public cRider {
 public:
+    void update(const tHandplantCmd& cmd);
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
     void init(float enterSec, const tIntersectInfo& info, bool isToeside);
