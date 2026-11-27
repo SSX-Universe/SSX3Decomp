@@ -28,7 +28,7 @@ public:
 
     // One of the sequence's blended animations. Size 0x1C.
     struct tSubAnim {
-        /* 0x00 */ int AnimID; // tAnimID
+        /* 0x00 */ tAnimID AnimID;
         /* 0x04 */ float Time;
         /* 0x08 */ float TimeScale;
         /* 0x0C */ float TotalTime;
