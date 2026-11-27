@@ -10,6 +10,7 @@
 class cFEStateOptionsSaveLoad : public cUIState {
 public:
     virtual void onCreateScreen();
+    virtual void onWidgetCreate(cUIThing* widget);
 };
 
 // The options screen (retail vtable D_0046C7C0). Only the members used by decompiled code are declared.
