@@ -44,6 +44,12 @@ public:
 
     cDangerMan(cAI* ai);
     void Reset();
+    void RemoveAvalancheElem()
+    {
+        if (mNumActiveAvalanche) {
+            mNumActiveAvalanche--;
+        }
+    }
 
     /* 0x000 */ cAI* mpAI;
     /* 0x004 */ tDangerElemInfo mTrackedDangerElems[64];

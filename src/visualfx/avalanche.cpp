@@ -2,6 +2,12 @@
 #include "visualfx/avalanche.h"
 #include "eamath.h"
 #include "bx/memman.h"
+#include "ai/ai.h"
+#include "ai/dangerman.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
 
 INCLUDE_ASM("visualfx/avalanche", func_002D5598);
 
@@ -105,6 +111,23 @@ void tActiveAvalanche::buildArray()
 INCLUDE_ASM("visualfx/avalanche", update__16tActiveAvalanche);
 
 INCLUDE_ASM("visualfx/avalanche", end__16tActiveAvalanche);
+#ifdef SKIP_ASM
+void tActiveAvalanche::end()
+{
+    if (m_activeNodeArray) {
+        delete[] m_activeNodeArray;
+        m_activeNodeArray = 0;
+    }
+    if (m_avalanche) {
+        for (tActiveAvalancheNode* node = m_activeNodeList; node; node = node->m_next) {
+            node->end(true);
+        }
+        m_avalanche = 0;
+        cAudioInterface::bxAudio()->Avalanche(false);
+        SSXApp->getGame()->getAI()->getDangerMan()->RemoveAvalancheElem();
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", SaveData__10cAvalanche);
 #ifdef SKIP_ASM
