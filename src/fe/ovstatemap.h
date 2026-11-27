@@ -22,11 +22,13 @@ enum eMapSelectableEvent {
 class cUIInput;
 class cUIMenu;
 class cUIText;
+class cUIThing;
 
 class cUITemplate_MAP {
 public:
     bool onInputBegin(cUIInput* input);
     void onInputAlways(cUIInput* input);
+    void onWidgetCreate(cUIThing* widget);
     void setupPeakInfo();
     void setupPeakGoals();
     void setupLayout();
