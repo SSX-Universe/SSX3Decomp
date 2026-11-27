@@ -44,6 +44,10 @@ public:
 
 class cOVState_PAUSE_ONLINE_ERROR : public cOVTemplate_PauseMenu {
 public:
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    void doContinueCancel(cUIThing* widget, unsigned int event);
+    void setContinueHighLight(bool highlight);
+    void setCancelHighLight(bool highlight);
     bool onGainTransition(bool bFirstTime);
 };
 

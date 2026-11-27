@@ -226,4 +226,26 @@ INCLUDE_ASM("fe/ovstatepause", func_001FAF10);
 INCLUDE_ASM("fe/ovstatepause", func_001FAFF8);
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__27cOVState_PAUSE_ONLINE_ERRORP8cUIThingUi);
+#ifdef SKIP_ASM
+// Focus highlights the Cancel or Continue text; event 5 acts on the choice.
+void cOVState_PAUSE_ONLINE_ERROR::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget) {
+        switch (event) {
+        case 5:
+            doContinueCancel(widget, event);
+            break;
+        case 1:
+            if (widget->getHashName() == GetHashValue32("Text_CancelGame")) {
+                setCancelHighLight(true);
+                setContinueHighLight(false);
+            } else if (widget->getHashName() == GetHashValue32("Text_ContinueGame")) {
+                setContinueHighLight(true);
+                setCancelHighLight(false);
+            }
+            break;
+        }
+    }
+}
+#endif
 
