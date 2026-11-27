@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,728 | 18.06% |
+| Matching | 2,729 | 18.06% |
 | Partial | 51 | 0.34% |
-| Not started | 12,328 | 81.60% |
+| Not started | 12,327 | 81.60% |
 | **Total** | **15,107** | |
 
-Code matched: 224,144 of 3,321,832 bytes (6.75%).
+Code matched: 224,320 of 3,321,832 bytes (6.75%).
 
 ## Per-file summary
 
@@ -101,6 +101,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flagnode` | 10 | 0 | 17 | 27 |
 | `scripter/scriptobjcammgr` | 10 | 0 | 7 | 17 |
 | `ui/uistatestack` | 8 | 2 | 5 | 15 |
+| `visualfx/avalanche` | 10 | 0 | 30 | 40 |
 | `camera/camera` | 9 | 0 | 14 | 23 |
 | `camera/trigger/cameratriggervolumes` | 9 | 0 | 43 | 52 |
 | `fe/feasyncfile` | 9 | 0 | 5 | 14 |
@@ -110,7 +111,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/effectmodifier` | 9 | 0 | 8 | 17 |
 | `render/font` | 9 | 0 | 12 | 21 |
 | `replay/replaysaveload` | 9 | 0 | 6 | 15 |
-| `visualfx/avalanche` | 9 | 0 | 31 | 40 |
 | `ai/riderhandler` | 8 | 0 | 4 | 12 |
 | `be/be` | 8 | 0 | 2 | 10 |
 | `be/beintoption` | 8 | 0 | 8 | 16 |
@@ -9241,7 +9241,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/avalanche`
 
-9 matching, 0 partial, 31 not started (40 total)
+10 matching, 0 partial, 30 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -9249,6 +9249,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tAvalanche::calculate` | Matching | 100.00% | 80 |
 | `tAvalanche::addGroundCollision(int, tAvalancheNode *)` | Matching | 100.00% | 112 |
 | `cAvalanche::resolve(void *)` | Matching | 99.71% | 112 |
+| `cAvalanche::getTransform(tInstanceRecord *, t4Matrix &)` | Matching | 97.73% | 176 |
 | `tActiveAvalancheNode::calculateScale(float)` | Matching | 97.62% | 168 |
 | `tActiveAvalanche::buildArray` | Matching | 97.11% | 152 |
 | `tActiveAvalancheNode::end(bool)` | Matching | 97.06% | 136 |
