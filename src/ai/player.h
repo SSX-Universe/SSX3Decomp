@@ -6,6 +6,8 @@
 
 // A human-controlled rider. Only what decompiled code uses is declared.
 class cPlayer : public cRiderHandler {
+public:
+    virtual void getControlCmd(tControlCmd& cmd);
 };
 
 #endif /* AI_PLAYER_H */

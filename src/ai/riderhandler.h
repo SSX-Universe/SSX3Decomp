@@ -28,6 +28,7 @@
 
 
 class cRider;
+union tControlCmd;
 class cReplayFramePtr;
 
 // Drives a rider's physics state machine. The PS2 offsets differ from the PSP build (MotionState is at 0x7F4
@@ -65,6 +66,9 @@ public:
     void stepMotion();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
+    // Overridden by cPlayer and cComputer (PSP name).
+    virtual void getControlCmd(tControlCmd& cmd) = 0;
+    void updateControl(const tControlCmd& cmd);
 
     // 0x000-0x1C0: the six motion bases, 0x1C0-0x3B0: the fourteen control bases (offsets from the
     // gain/loseMotionState and gain/loseControlState switches). Each reaches the shared cRider through its own
@@ -72,7 +76,7 @@ public:
     /* 0x3B0 */ char Unknown3B0[0xA30]; // the effect bases (cBoardWakeFX ... cPlayerLights in the PSP) aren't declared yet
     /* 0xDE0 */ eMotionState MotionState;
     /* 0xDE4 */ eControlState ControlState;
-    /* 0xDE8 */ char UnknownDE8[0x8];
+    // vtable pointer at 0xDE8
 };
 
 #endif /* AI_RIDERHANDLER_H */

@@ -98,6 +98,7 @@ stepMotion__13cRiderHandler = 0x00111408; //type:func
 _setControlState__13cRiderHandler13eControlState = 0x00111538; //type:func
 loseControlState__13cRiderHandler13eControlState = 0x00111578; //type:func
 gainControlState__13cRiderHandler13eControlState = 0x00111630; //type:func
+updateControl__13cRiderHandlerRC11tControlCmd = 0x00111728; //type:func
 _getControlStateName__C13cRiderHandler = 0x00111860; //type:func
 writeToReplayFrame__13cRiderHandlerP15cReplayFramePtr = 0x00111AC0; //type:func
 readFromReplayFrame__13cRiderHandlerP15cReplayFramePtr = 0x00111D98; //type:func
