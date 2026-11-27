@@ -180,7 +180,7 @@ def cmd_accept(args):
         sh(f"git -c user.name=GlitcherOG -c user.email=54088472+GlitcherOG@users.noreply.github.com "
            f"merge --no-ff -m 'Merge agent submission #{sub['id']}: {sub['symbol']}' {sub['commit_sha']}")
         print("merged; rebuilding ...")
-        sh(". venv/bin/activate && python3 configure.py -c -o > /dev/null")
+        sh(". venv/bin/activate && python3 configure.py -a > /dev/null")
         # Keep going past compile errors: a submission whose unit doesn't build just fails its check below and
         # is set aside, instead of sinking the whole batch.
         errs = sh(". venv/bin/activate && ninja -k 0 2>&1 | grep -E '^src/.*: |FAILED' | head -20", check=False)
@@ -190,7 +190,7 @@ def cmd_accept(args):
         print(out.strip())
         if "MATCH" not in out and "--allow-partial" not in args:
             raise RuntimeError("function does not match after merging")
-        out = sh(". venv/bin/activate && scripts/verify_build.sh", check=False)
+        out = sh(". venv/bin/activate && scripts/verify_build.sh --no-configure", check=False)
         if "IDENTICAL" not in out:
             raise RuntimeError("full ELF is no longer identical:\n" + out[-2000:])
     except RuntimeError as e:
@@ -339,7 +339,7 @@ def cmd_accept_batch(args):
 
     def build_and_check(batch):
         print(f"rebuilding once for {len(batch)} submission(s) ...")
-        sh(". venv/bin/activate && python3 configure.py -c -o > /dev/null")
+        sh(". venv/bin/activate && python3 configure.py -a > /dev/null")
         errs = sh(". venv/bin/activate && ninja -k 0 2>&1 | grep -E '^src/.*: |FAILED' | head -20", check=False)
         if errs.strip():
             print("build errors (those submissions will be set aside):\n" + errs.rstrip())
@@ -367,7 +367,7 @@ def cmd_accept_batch(args):
             sh(f"git reset -q --hard {before}")
             sys.exit("nothing left to accept")
         print("full-link verify ...")
-        out = sh(". venv/bin/activate && scripts/verify_build.sh", check=False)
+        out = sh(". venv/bin/activate && scripts/verify_build.sh --no-configure", check=False)
         if "IDENTICAL" not in out:
             raise RuntimeError("full ELF is no longer identical; accept these one at a time to find the culprit:\n"
                                + out[-1500:])

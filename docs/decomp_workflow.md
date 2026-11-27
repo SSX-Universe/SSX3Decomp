@@ -168,7 +168,7 @@ Style (the full rules are in [style_guide.md](style_guide.md)):
 ### 6. Check, then iterate
 
 ```sh
-python3 configure.py -c -o      # only after symbol or INCLUDE_ASM changes
+python3 configure.py -a         # after symbol or INCLUDE_ASM changes (incremental)
 python3 scripts/check_func.py util/menu onGainFocus__5cMenuP8cMenuSys
 ```
 
@@ -205,7 +205,7 @@ python3 scripts/check_func.py util/menu onGainFocus__5cMenuP8cMenuSys
 Before finishing a batch:
 
 ```sh
-scripts/verify_build.sh     # full link, compare with retail (prints IDENTICAL), then restore the dual-object build
+scripts/verify_build.sh     # incremental build of everything, then compare with retail (prints IDENTICAL)
 ```
 
 Re-run `check_func.py` on functions that already matched, if your header changes could affect them (for

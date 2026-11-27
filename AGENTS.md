@@ -39,11 +39,11 @@ Build inside WSL or Linux, from the repo root (setup steps are in [README.md](RE
 
 ```sh
 . venv/bin/activate
-python3 configure.py -c -o && ninja     # dual objects for objdiff (the normal working setup)
+python3 configure.py -a && ninja        # everything, incrementally: objdiff objects + the full link
 python3 configure.py -c && ninja        # full link: out/SLUS_207.72 must match the SHA-1 above
 ```
 
-After a full link, re-run `python3 configure.py -c -o && ninja` to get back to the objdiff setup.
+`-a` builds the objdiff objects (obj/target, obj/current) and the linked executable in one incremental build; only changed files (and those including a changed header) recompile. `-c` starts from scratch and is rarely needed. `-o` (objects only) still works.
 
 **PAL builds (set up, not part of the regular work yet).** Agents keep working on NTSC-U only and don't touch
 `config/eu100/`, `config/eu200/` or the `VERSION_*` guards. For reference:

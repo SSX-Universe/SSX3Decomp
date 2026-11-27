@@ -1,13 +1,22 @@
 #!/bin/bash
-# Full link of out/SLUS_207.72 and a byte-for-byte compare with disc/SLUS_207.72, then a rebuild of
-# the dual objects (obj/target + obj/current) used by objdiff and scripts/check_func.py.
+# Full link of out/SLUS_207.72 and a byte-for-byte compare with disc/SLUS_207.72. One incremental build
+# (configure.py --all) makes both the linked executable and the dual objects (obj/target + obj/current) used by
+# objdiff and scripts/check_func.py, so only what changed is recompiled.
+#     scripts/verify_build.sh             configure + build + compare
+#     scripts/verify_build.sh --clean     start from a clean tree (slow; for a suspected stale build)
+#     scripts/verify_build.sh --no-configure   build + compare only (the caller has just configured)
 # Exit status 0 only when the linked executable is identical to retail.
 cd "$(dirname "$0")/.." || exit 1
 . venv/bin/activate
+export WINEDEBUG=-all
 
 log=$(mktemp)
-python3 configure.py -c >"$log" 2>&1 && ninja >>"$log" 2>&1
-build=$?
+build=0
+case "$1" in
+    --no-configure) ninja >"$log" 2>&1 || build=$? ;;
+    --clean) { python3 configure.py -c -a && ninja; } >"$log" 2>&1 || build=$? ;;
+    *) { python3 configure.py -a && ninja; } >"$log" 2>&1 || build=$? ;;
+esac
 if [ $build -ne 0 ]; then
     grep -A12 "^FAILED" "$log" | head -40
     echo "FULL BUILD FAILED"
@@ -23,7 +32,5 @@ if [ $build -eq 0 ]; then
         echo "DIFFERENT: $(cmp -l disc/SLUS_207.72 out/SLUS_207.72 | wc -l) bytes differ"
     fi
 fi
-
-python3 configure.py -c -o >"$log" 2>&1 && ninja >>"$log" 2>&1 || { tail -20 "$log"; echo "dual-object rebuild failed"; }
 rm -f "$log"
 exit $result

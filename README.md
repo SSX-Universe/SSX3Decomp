@@ -100,12 +100,12 @@ distribution ships 2.45, build 2.42 and put it first on `PATH` inside the venv.
 
 ```bash
 . venv/bin/activate
-python3 configure.py -c -o && ninja     # objects for objdiff: obj/target (retail asm) and obj/current (C++)
+python3 configure.py -a && ninja        # incremental: objdiff objects (obj/target, obj/current) and the full link
 python3 configure.py -c && ninja        # full link: out/SLUS_207.72 must match the SHA-1 above
 scripts/verify_build.sh                 # does the full link and prints IDENTICAL when it matches
 ```
 
-After a full link, run `python3 configure.py -c -o && ninja` again to get back to the objdiff setup.
+Only files that changed (or include a changed header) are recompiled; add `-c` to start from scratch.
 
 The PAL versions build from the same source with `--version eu100` or `--version eu200` (see [AGENTS.md](AGENTS.md)).
 

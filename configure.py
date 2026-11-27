@@ -110,7 +110,57 @@ compiler_type = "gcc"
 "tools/cc/eegcc-2.95.3-V1.36-vecmark/bin/gcc" = "eegcc-2.95.3-V1.36"
 """)
 
-def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_only=False, dual_objects=False):
+_INCLUDE_RE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
+_ASM_RE = re.compile(r'INCLUDE_(?:ASM|RODATA)\("([^"]+)",\s*(\w+)\)')
+_dep_cache: Dict[str, Set[str]] = {}
+
+
+def source_deps(path: str) -> List[str]:
+    """Everything a source file's objects depend on besides itself: the headers it includes (transitively,
+    resolved like the compiler's -I list) and the asm files its INCLUDE_ASM/INCLUDE_RODATA lines pull in.
+    EE GCC 2.95 runs under wine, so ninja gets these from this scan instead of compiler depfiles."""
+    search = ["src", "include", "include/sdk/ee", "include/gcc"]
+    asm_root = f"{BUILD_DIR}asm" if BUILD_DIR else "asm"
+
+    def headers(f: str, seen: Set[str]):
+        if f in _dep_cache:
+            seen |= _dep_cache[f]
+            return
+        try:
+            text = open(f, encoding="utf-8", errors="replace").read()
+        except OSError:
+            return
+        mine: Set[str] = set()
+        for inc in _INCLUDE_RE.findall(text):
+            for base in [os.path.dirname(f)] + search:
+                cand = os.path.normpath(os.path.join(base, inc))
+                if os.path.isfile(cand):
+                    if cand not in mine and cand not in seen:
+                        mine.add(cand)
+                        sub: Set[str] = set()
+                        headers(cand, sub)
+                        mine |= sub
+                    break
+        _dep_cache[f] = mine
+        seen |= mine
+
+    deps: Set[str] = set()
+    headers(path, deps)
+    try:
+        text = open(path, encoding="utf-8", errors="replace").read()
+        for folder, name in _ASM_RE.findall(text):
+            s = f"{asm_root}/nonmatchings/{folder}/{name}.s"
+            if os.path.isfile(s):            # a version-guarded include may have no asm in this version
+                deps.add(s)
+    except OSError:
+        pass
+    if os.path.isfile("include/macro.inc"):
+        deps.add("include/macro.inc")
+    return sorted(deps)
+
+
+def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_only=False, dual_objects=False,
+                link_too=False):
     """
     Build the objects and the final ELF file.
     If objects_only is True, only build objects and skip linking/checksum.
@@ -173,10 +223,15 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
             build_vars = variables.copy()
             if extra_flags:
                 build_vars["cflags"] = extra_flags
+            implicit = []
+            for s in src_paths:
+                if str(s).endswith((".c", ".cpp")):
+                    implicit += source_deps(str(s))
             ninja.build(
                 outputs=[str(object_path)],
                 rule=task,
                 inputs=[str(s) for s in src_paths],
+                implicit=implicit,
                 variables=build_vars,
                 implicit_outputs=implicit_outputs,
             )
@@ -220,6 +275,15 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                         base_path = str(object_path).replace("target", "current")
                         unit["base_path"] = base_path
                     objdiff_units.append(unit)
+        return object_paths
+
+    link_objects: Set[Path] = set()
+
+    def link_copy(entry, target_objects):
+        # The link wants each unit's object at splat's path; it's the same compile as obj/target, so copy it.
+        obj = Path(entry.object_path)
+        ninja.build(outputs=[str(obj)], rule="copy", inputs=[str(target_objects[0])])
+        link_objects.add(obj)
 
     ninja = ninja_syntax.Writer(open(str(ROOT / NINJA_FILE), "w", encoding="utf-8"), width=9999)
 
@@ -269,6 +333,12 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     )
 
     ninja.rule(
+        "copy",
+        description="copy $out",
+        command="cp $in $out",
+    )
+
+    ninja.rule(
         "elf",
         description="elf $out",
         command=f"{cross}objcopy $in $out -O binary",
@@ -288,54 +358,67 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
             seg, splat.segtypes.common.data.CommonSegData
         ):
             if dual_objects:
-                build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
+                t = build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
                 build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM")
+                if link_too:
+                    link_copy(entry, t)
             else:
                 build(entry.object_path, entry.src_paths, "as")
         # CommonSegCpp subclasses CommonSegC, so it must be checked first
         elif isinstance(seg, splat.segtypes.common.cpp.CommonSegCpp):
             if dual_objects:
-                build(entry.object_path, entry.src_paths, "cpp", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
+                t = build(entry.object_path, entry.src_paths, "cpp", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
                 build(entry.object_path, entry.src_paths, "cpp_ee_as", out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM")
+                if link_too:
+                    link_copy(entry, t)
             else:
                 build(entry.object_path, entry.src_paths, "cpp")
         elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
             if dual_objects:
-                build(entry.object_path, entry.src_paths, "cc", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
+                t = build(entry.object_path, entry.src_paths, "cc", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
                 build(entry.object_path, entry.src_paths, "cc", out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM")
+                if link_too:
+                    link_copy(entry, t)
             else:
                 build(entry.object_path, entry.src_paths, "cc")
         elif isinstance(seg, splat.segtypes.common.databin.CommonSegDatabin):
             if dual_objects:
-                build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
+                t = build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
                 build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM")
+                if link_too:
+                    link_copy(entry, t)
             else:
                 build(entry.object_path, entry.src_paths, "as")
         elif isinstance(seg, splat.segtypes.common.rodatabin.CommonSegRodatabin):
             if dual_objects:
-                build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
+                t = build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
                 build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM")
+                if link_too:
+                    link_copy(entry, t)
             else:
                 build(entry.object_path, entry.src_paths, "as")
         elif isinstance(seg, splat.segtypes.common.textbin.CommonSegTextbin):
             if dual_objects:
-                build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
+                t = build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
                 build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM")
+                if link_too:
+                    link_copy(entry, t)
             else:
                 build(entry.object_path, entry.src_paths, "as")
         elif isinstance(seg, splat.segtypes.common.bin.CommonSegBin):
             if dual_objects:
-                build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
+                t = build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
                 build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM")
+                if link_too:
+                    link_copy(entry, t)
             else:
                 build(entry.object_path, entry.src_paths, "as")
         else:
             print(f"ERROR: Unsupported build segment type {seg.type}")
             sys.exit(1)
 
-    if objects_only:
-        # Write objdiff.json if dual_objects (i.e. --objects)
-        if dual_objects:
+    if dual_objects:
+        if True:  # objdiff.json for the dual objects (--objects or --all)
             objdiff = {
                 "$schema": "https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json",
                 "custom_make": "ninja",
@@ -365,13 +448,14 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
             }
             with open(f"{BUILD_DIR}objdiff.json" if BUILD_DIR else "objdiff.json", "w", encoding="utf-8") as f:
                 json.dump(objdiff, f, indent=2)
+    if objects_only:
         return
 
     ninja.build(
         PRE_ELF_PATH,
         "ld",
         LD_PATH,
-        implicit=[str(obj) for obj in built_objects],
+        implicit=[str(obj) for obj in (link_objects if link_too else built_objects)],
         variables={"mapfile": MAP_PATH},
     )
 
@@ -410,6 +494,31 @@ def fix_vu_acc_registers():
             path.write_text("\n".join(fixed), encoding="utf-8")
 
 
+def run_splat():
+    """Run splat without its cache (cached segments keep old symbol names after a rename), then give every asm
+    file whose content didn't change its old timestamp back, so ninja only rebuilds what really changed."""
+    import hashlib
+    asm_root = ROOT / BUILD_DIR / "asm"
+    before = {}
+    if asm_root.exists():
+        for path in asm_root.rglob("*.s"):
+            data = path.read_bytes()
+            st = path.stat()
+            before[path] = (hashlib.sha1(data).digest(), st.st_atime_ns, st.st_mtime_ns)
+    cache = ROOT / (BUILD_DIR + ".splache" if BUILD_DIR else ".splache")
+    if cache.exists():
+        cache.unlink()
+    split.main([YAML_FILE], modes="all", verbose=False)
+    fix_vu_acc_registers()
+    kept = 0
+    for path, (digest, atime, mtime) in before.items():
+        if path.exists() and hashlib.sha1(path.read_bytes()).digest() == digest:
+            os.utime(path, ns=(atime, mtime))
+            kept += 1
+    if before:
+        print(f"asm: {kept} of {len(before)} files unchanged")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Configure the project")
     parser.add_argument(
@@ -437,6 +546,12 @@ def main():
         action="store_true",
     )
     parser.add_argument(
+        "-a",
+        "--all",
+        help="One incremental build of everything: the objdiff objects (obj/target, obj/current) and the full link",
+        action="store_true",
+    )
+    parser.add_argument(
         "--version",
         help="Game version to configure: us (NTSC-U, default), eu100 (PAL v1.00) or eu200 (PAL v2.00)",
         default="us",
@@ -455,12 +570,13 @@ def main():
         if args.only_clean:
             return
 
-    split.main([YAML_FILE], modes="all", verbose=False)
-    fix_vu_acc_registers()
+    run_splat()
 
     linker_entries = split.linker_writer.entries
 
-    if do_objects:
+    if args.all:
+        build_stuff(linker_entries, do_skip_checksum, dual_objects=True, link_too=True)
+    elif do_objects:
         build_stuff(linker_entries, skip_checksum=True, objects_only=True, dual_objects=True)
     else:
         build_stuff(linker_entries, do_skip_checksum)
