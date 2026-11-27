@@ -1295,6 +1295,7 @@ __21cFEStatePreviewRewardP9cUIEngineP8cUIStatec = 0x001D1AA0; //type:func
 onCreateScreen__21cFEStatePreviewReward = 0x001D1C08; //type:func
 cFEStatePreviewReward_onWidgetCreate = 0x001D1C98; //type:func
 setReward__21cFEStatePreviewRewardiPCv = 0x001D20D8; //type:func
+func_001D2150__21cFEStatePreviewRewardPCc = 0x001D2150; //type:func
 __19cFEStateVideoPlayerP9cUIEngineP8cUIStatec = 0x001D22F0; //type:func
 setVideoSourceFiles__19cFEStateVideoPlayerPCcT1 = 0x001D2598; //type:func
 cFEStateMountainRoom_cFEStateMountainRoom = 0x001D2678; //type:func

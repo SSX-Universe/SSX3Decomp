@@ -39,6 +39,43 @@ public:
     virtual void onCreateScreen();
 };
 
+// The unlockable pictures (PSP layouts). Size 0x10 each.
+struct tPosterInfo {
+    /* 0x0 */ char* mNameStringID;
+    /* 0x4 */ char* mpTextureFileName;
+    /* 0x8 */ char* mpIconName;
+    /* 0xC */ short mCost;
+    /* 0xE */ char mStoreNum;
+    /* 0xF */ char _mPad;
+};
+
+struct tTradingCardInfo {
+    /* 0x0 */ char* mNameStringID;
+    /* 0x4 */ char* mpTextureFileName;
+    /* 0x8 */ char* mpIconName;
+    /* 0xC */ short mCost;
+    /* 0xE */ char mStoreNum;
+    /* 0xF */ char _mPad;
+};
+
+struct tConceptArtInfo {
+    /* 0x0 */ char* mNameStringID;
+    /* 0x4 */ char* mpTextureFileName;
+    /* 0x8 */ char* mpIconName;
+    /* 0xC */ short mCost;
+    /* 0xE */ char mStoreNum;
+    /* 0xF */ char _mPad;
+};
+
+struct tToyInfo {
+    /* 0x0 */ char* mNameStringID;
+    /* 0x4 */ char* mpTextureFileName;
+    /* 0x8 */ char* mpIconName;
+    /* 0xC */ short mCost;
+    /* 0xE */ char mStoreNum;
+    /* 0xF */ char _mPad;
+};
+
 // The screen that previews one unlocked reward. Only what decompiled code uses is declared.
 // The PS2 object is 0x78.
 class cFEStatePreviewReward : public cUIState {
@@ -46,8 +83,15 @@ public:
     cFEStatePreviewReward(cUIEngine* engine, cUIState* parentState, char userNum);
     virtual void onCreateScreen();
     void setReward(int rewardType, const void* reward);
+    // Unnamed (see docs/unnamed_symbols.md).
+    void func_001D2150(const char* textureFileName);
 
-    /* 0x48 */ char Unknown048[0x30];
+    /* 0x48 */ char Unknown048[0x18];
+    /* 0x60 */ const void* mpReward;
+    /* 0x64 */ int mCharID;
+    /* 0x68 */ int mRewardType;
+    /* 0x6C */ int mTextureFileIndex;
+    /* 0x70 */ char Unknown70[0x8];
 };
 
 // The screen that plays one unlocked video. Only what decompiled code uses is declared; the PS2 object is

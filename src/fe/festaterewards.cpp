@@ -353,8 +353,30 @@ INCLUDE_ASM("fe/festaterewards", func_001D1FB0);
 INCLUDE_ASM("fe/festaterewards", func_001D1FF0);
 
 INCLUDE_ASM("fe/festaterewards", setReward__21cFEStatePreviewRewardiPCv);
+#ifdef SKIP_ASM
+// Reward types 3, 4, 5 and 7 are pictures.
+void cFEStatePreviewReward::setReward(int rewardType, const void* reward)
+{
+    mRewardType = rewardType;
+    mpReward = reward;
+    switch (rewardType) {
+    case 3:
+        func_001D2150(static_cast<const tPosterInfo*>(reward)->mpTextureFileName);
+        break;
+    case 4:
+        func_001D2150(static_cast<const tTradingCardInfo*>(reward)->mpTextureFileName);
+        break;
+    case 5:
+        func_001D2150(static_cast<const tConceptArtInfo*>(reward)->mpTextureFileName);
+        break;
+    case 7:
+        func_001D2150(static_cast<const tToyInfo*>(reward)->mpTextureFileName);
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D2150);
+INCLUDE_ASM("fe/festaterewards", func_001D2150__21cFEStatePreviewRewardPCc);
 
 INCLUDE_ASM("fe/festaterewards", func_001D2198);
 

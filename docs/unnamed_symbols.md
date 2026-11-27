@@ -187,3 +187,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   copies to name them from.
 - ai/control/prewindcontrol: `D_0043D788` is a table of tAIAnimID (rows of 5 ids, 9 rows) that cPrewindControl::setupPrewind takes on
   the PS2; update and gainFocus pass it.
+- `func_001D2150` (cFEStatePreviewReward member, fe/festaterewards): takes a reward picture's texture file name and stores
+  func_0019DA10's result in mTextureFileIndex (0x6C).
