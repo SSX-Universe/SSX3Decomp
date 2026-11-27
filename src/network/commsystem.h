@@ -5,9 +5,12 @@
 #include "mutex.h"
 #include "network/commchannel.h"
 
-// One pooled network message (0xFC bytes in the PSP build); no members decompiled yet.
+// One pooled network message (0xFC bytes). The first word is the free-list link (PSP: base REALELEMENT).
 struct tCommMsgElem {
-    char Unknown00[0xFC];
+    /* 0x00 */ tCommMsgElem* link;
+    /* 0x04 */ int mSize;
+    /* 0x08 */ int mOffset;
+    /* 0x0C */ char mData[240];
 };
 
 // Network communication system (a singleton). Size 0x34 on the PS2. Only the members used by decompiled code
@@ -44,6 +47,7 @@ public:
     /* 0x30 */ int mInterfaceType;
 
     static cCommSystem* mCommSystem;
+    static int mNumNetConn;
 };
 
 #endif /* NETWORK_COMMSYSTEM_H */
