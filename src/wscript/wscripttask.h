@@ -28,6 +28,8 @@ public:
     virtual void func_00308328();
     virtual void dispatchTaskEvent(const tWScriptEvent& event);
     virtual void taskStart(); // slot 4, by the PSP call at the same offset in cWScriptProcess::gotoTask
+    virtual void taskUpdate(); // slots 5 and 6 are in the PSP order
+    virtual void taskEnd();
 
     unsigned int getTaskId() const { return TaskId; }
     void abortTask() { State = kTaskState_End; }

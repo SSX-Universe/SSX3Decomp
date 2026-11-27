@@ -179,6 +179,21 @@ void cWScriptProcess::processComplete()
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", endTask__15cWScriptProcess);
+#ifdef SKIP_ASM
+// Ends the running task and starts the next one, or completes the process after the last.
+void cWScriptProcess::endTask()
+{
+    if (State == 3) {
+        return;
+    }
+    Tasks[RunningTask].taskEnd();
+    if (RunningTask + 1 < NumTasks) {
+        Tasks[++RunningTask].taskStart();
+    } else {
+        processComplete();
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", gotoTask__15cWScriptProcessUi);
 #ifdef SKIP_ASM
