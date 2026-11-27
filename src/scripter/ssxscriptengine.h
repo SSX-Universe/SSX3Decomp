@@ -28,6 +28,8 @@ struct tBXScriptState {
 };
 
 class cScriptPlayerMain;
+class cScriptPlayerEntity;
+class cInSeqCommEntity;
 class cInSeq;
 
 // The data of an animation script request.
@@ -106,6 +108,7 @@ public:
     void OnInSeqRemoteScriptPlayerReady(cScriptPlayerMain* pPlayer);
     void OnInSeqRemoteScriptPlayerDiscard(cScriptPlayerMain* pPlayer);
     tScriptRequestInfo* CreateNewRequest(eScriptRequestType type);
+    cInSeqCommEntity* OnInSeqRequestEntityCommInterface(cScriptPlayerEntity* pEntity, int type);
     void ResetRequest(tScriptRequestInfo* request);
     int GetRequestState(int requestHandle); // eScriptRequestState
     tScriptRequestInfo* GetRequest(int requestHandle);
