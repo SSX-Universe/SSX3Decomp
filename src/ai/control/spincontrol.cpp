@@ -85,6 +85,27 @@ void cSpinControl::predictSpinSec(float& spinSec, float& halfSpinSec)
 #endif
 
 INCLUDE_ASM("ai/control/spincontrol", predictFlipSec__12cSpinControlRfT1);
+#ifdef SKIP_ASM
+// How long the rest of the current flip takes (flipSec) and a whole flip (fullFlipSec), shortened by a trick
+// boost and by the rider spin attribute.
+void cSpinControl::predictFlipSec(float& flipSec, float& fullFlipSec)
+{
+    float angle = EA::Math::fAbs(CurFlip - DesFlip);
+    if (angle > deg2rad(360.0f)) {
+        angle -= deg2rad(360.0f);
+    }
+    flipSec = angle / MaxFlipAngVel;
+    fullFlipSec = deg2rad(360.0f) / MaxFlipAngVel;
+    if (TrickBoostSec > 0.0f) {
+        fullFlipSec *= 0.50006247f;
+        flipSec *= 0.50006247f;
+    }
+    cBEStatInterface* stats = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
+    float scale = 1.0f / (stats->getSpinAttrib(AIIndex, mForcedAttribLevel) * 0.50025916f + 1.0f);
+    fullFlipSec *= scale;
+    flipSec *= scale;
+}
+#endif
 
 INCLUDE_ASM("ai/control/spincontrol", isGrabHeld__C12cSpinControl);
 #ifdef SKIP_ASM
