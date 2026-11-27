@@ -457,6 +457,16 @@ struct tGameState;
 class cScriptPlayerEntity;
 
 // The game state manager's frame data (PSP debug info).
+struct tActiveCamera;
+
+// One frame of a scripted camera manager (PSP layout). Size 0x8.
+struct tSSXFrameCameraManager {
+    /* 0x0 */ int numActiveCamera;
+    /* 0x4 */ tActiveCamera* pActiveCameraList;
+};
+
+void GetSSXCameraManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameCameraManager* frame);
+
 struct tSSXFrameGameStateManager {
     /* 0x0 */ int numGameState;
     /* 0x4 */ tGameState* pGameStateList;
