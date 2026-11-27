@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "vector.h"
+#include "path/basepath.h"
 
 enum tPathStartType {
     kPATH_START_Null = 0,
@@ -18,10 +19,10 @@ struct tPathStartpoint {
     /* 0x08 */ char Unknown08[0x20];
 };
 
-// An AI rider's path. Size 0x40; no members declared yet (the PS2 build frees the array without destructors).
-class cAIPath {
+// An AI rider's path. Size 0x40 (the PS2 build frees the array without destructors).
+class cAIPath : public cPath {
 public:
-    char Unknown00[0x40];
+    /* 0x38 */ char Unknown38[0x8]; // PathAttributes and IsResetPath in the PSP build
 };
 
 // A track's main path. Size 0x3C; no members declared yet.

@@ -50,8 +50,19 @@ public:
         /* 0x0C */ float Len;
     };
 
+    // Reads the path from its data; returns the bytes used.
+    int initPath(char* data);
     void populateNode(char* data, tPathNode* node);
     void populateEvent(char* data, tPathEventNode* node);
+
+    // cAIPath's vtable (0x00481478) has four slots; their functions aren't named yet.
+    virtual void unknownSlot1();
+    virtual void unknownSlot2();
+    virtual void unknownSlot3();
+    virtual void unknownSlot4();
+
+    /* 0x00 */ char Unknown00[0x34];
+    /* 0x34 */ // vtable pointer
 };
 
 #endif /* PATH_BASEPATH_H */
