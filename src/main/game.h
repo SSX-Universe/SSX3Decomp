@@ -21,6 +21,7 @@ class cWorldSound;
 // build has two player cameras, the PSP one four). Only the members used by decompiled code are declared.
 class cGameViewMan {
 public:
+    ~cGameViewMan();
     bool isStreamReady();
     unsigned int getNumView() const { return m_uiNumView; }
     void snapAll();
