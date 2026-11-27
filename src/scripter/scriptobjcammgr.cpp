@@ -212,6 +212,46 @@ void cScriptObjCameraManager::ResetScriptManagementVars()
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", SetupCameraObject__23cScriptObjCameraManagerii);
+#ifdef SKIP_ASM
+// Gives the track's camera object the playing camera entity of the given sub type; sub type 9 lets it go.
+// A track without a camera object takes the first one that isn't in use.
+void cScriptObjCameraManager::SetupCameraObject(int trackIndex, int subType)
+{
+    int cameraIndex = mAttachedCameraObject[trackIndex];
+    if (cameraIndex < 0) {
+        if (subType == 9) {
+            return;
+        }
+        for (int i = 0; i < 2; i++) {
+            if (mpCameraObjects[i] && !mpCameraObjects[i]->IsInUse()) {
+                cameraIndex = i;
+                break;
+            }
+        }
+        if (cameraIndex < 0) {
+            return;
+        }
+    }
+    if (subType == 9) {
+        mpCameraObjects[cameraIndex]->SetCameraEntity(0);
+        mAttachedCameraObject[trackIndex] = -1;
+    } else {
+        cScriptEntityCamera* current = mpCameraObjects[cameraIndex]->GetCameraEntity();
+        if (!current || current->mSubType != subType) {
+            for (int j = 0; ; j++) {
+                if (j >= 9) {
+                    return;
+                }
+                if (mEntityCameras[j].IsPlaying() && mEntityCameras[j].mSubType == subType) {
+                    mpCameraObjects[cameraIndex]->SetCameraEntity(&mEntityCameras[j]);
+                    break;
+                }
+            }
+        }
+        mAttachedCameraObject[trackIndex] = cameraIndex;
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", GetCameraObjectByTrack__23cScriptObjCameraManageri);
 #ifdef SKIP_ASM
