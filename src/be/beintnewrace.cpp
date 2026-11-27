@@ -190,6 +190,32 @@ bool cBENewRaceInterface::setNumberAI(unsigned int number)
 INCLUDE_ASM("be/beintnewrace", setGameMode__19cBENewRaceInterface11eBEGameMode);
 
 INCLUDE_ASM("be/beintnewrace", setGamePath__19cBENewRaceInterface11eBEGamePath);
+#ifdef SKIP_ASM
+// Sets the game path and the rider counts it allows.
+void cBENewRaceInterface::setGamePath(eBEGamePath path)
+{
+    newRace.cGamePath = path;
+    switch (path) {
+    case kGAMEPATH_WORLDCIRCUIT:
+        setNumberHumans(1);
+        setNumberAI(0);
+        break;
+    case kGAMEPATH_SINGLEEVENT:
+        setNumberHumans(1);
+        if (getAIRiders_Num() < 0) {
+            setNumberAI(0);
+        }
+        if (getAIRiders_Num() >= 6) {
+            setNumberAI(5);
+        }
+        break;
+    case kGAMEPATH_MULTIPLAYER:
+        setNumberHumans(2);
+        setNumberAI(0);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", setGameEvent__19cBENewRaceInterface12eBEGameEvent);
 
