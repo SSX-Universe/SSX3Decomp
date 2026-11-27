@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "render/font.h"
 #include "ui/uiengine.h"
 #include "ui/uitext.h"
@@ -126,4 +127,12 @@ INCLUDE_RODATA("ui/uiengine", D_00493DB0);
 INCLUDE_ASM("ui/uiengine", func_003984E8);
 
 INCLUDE_ASM("ui/uiengine", loadFonts__16cUIFontInterface);
+#ifdef SKIP_ASM
+void cUIFontInterface::loadFonts()
+{
+    for (int i = 0; i < mFontCount; i++) {
+        setFont(i, new ("UI Font", 0, 0) cFont(mFontEntry[i].getFileName(), 0));
+    }
+}
+#endif
 
