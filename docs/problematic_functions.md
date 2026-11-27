@@ -386,3 +386,11 @@ growth block: retail forms `nodes + m_numNodes` and the last node's address sepa
 loads `m_nodes` before storing the terminator, and stores terminator, `m_freeNodes`, `m_numNodes` in that
 order. Tried: every order of the three statements, a local for the old node array, a local for the new block,
 `delete[]` through `char*`, and writing the terminator after the count update.
+
+## cBXString::concatInPlace (bx/bxstring, 97.77%)
+
+`concatInPlace__9cBXStringiPCc`, same behaviour (228 bytes, retail 224). Retail reads DataLength and AllocLength
+at -8 and -4 from `Str` in the test, keeps the header address for the copy branch and loads DataLength through
+it there. Ours does the reverse. Tried about 55 combinations of `getData()`, a header local, `length()`,
+`getAllocLength()` and `Str`-indexed header access in the test, the copy and the length update.
+

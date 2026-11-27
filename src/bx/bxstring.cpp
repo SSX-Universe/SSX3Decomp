@@ -217,6 +217,24 @@ INCLUDE_ASM("bx/bxstring", func_00318760);
 INCLUDE_ASM("bx/bxstring", func_003187C8);
 
 INCLUDE_ASM("bx/bxstring", concatInPlace__9cBXStringiPCc);
+#ifdef SKIP_ASM
+// Appends count characters of str, moving to a new buffer when this one is shared or too small.
+// 97.77%: retail reads the header through Str in the test; see docs/problematic_functions.md.
+void cBXString::concatInPlace(int count, const char* str)
+{
+    tStringData* data = getData();
+    if (data->NumRefs > 1 || data->DataLength + count > data->AllocLength) {
+        cBXString old(*this);
+        int oldStr = (int)Str;
+        release();
+        concatCopy(getDataLengthAt(oldStr), reinterpret_cast<const char*>(oldStr), count, str);
+    } else {
+        memcpy(Str + reinterpret_cast<tStringData*>(Str)[-1].DataLength, str, count);
+        reinterpret_cast<tStringData*>(Str)[-1].DataLength += count;
+        Str[length()] = 0;
+    }
+}
+#endif
 
 //94.09%
 //https://decomp.me/scratch/4rHwX
