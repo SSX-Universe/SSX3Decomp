@@ -42,6 +42,30 @@ void cRiderAnim::onUpdateASYNC_CRUISE3(cAnimSequencer* sequencer, cAnimSequence*
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_CRUISE5__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_RAIL__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+#ifdef SKIP_ASM
+// The balance slider is negated when the rider is riding fakie (the sequence and animation IDs are unnamed).
+void cRiderAnim::onUpdateASYNC_RAIL(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+{
+    float balance = Rider->IsRidingFakie ? -Rider->AnimRailBalance.Value : Rider->AnimRailBalance.Value;
+    tGameAnimDataID first;
+    tGameAnimDataID second;
+    tGameAnimDataID third;
+    if (sequence->SequenceID == 0x12) {
+        first = static_cast<tGameAnimDataID>(0x41);
+        second = static_cast<tGameAnimDataID>(0x3F);
+        third = static_cast<tGameAnimDataID>(0x40);
+    } else if (sequence->SequenceID != 0x13) {
+        first = static_cast<tGameAnimDataID>(0x47);
+        second = static_cast<tGameAnimDataID>(0x45);
+        third = static_cast<tGameAnimDataID>(0x46);
+    } else {
+        first = static_cast<tGameAnimDataID>(0x44);
+        second = static_cast<tGameAnimDataID>(0x42);
+        third = static_cast<tGameAnimDataID>(0x43);
+    }
+    update3Cycle(sequencer, sequence, time, first, second, third, balance);
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BRAKE__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 #ifdef SKIP_ASM
