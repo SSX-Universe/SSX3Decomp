@@ -549,6 +549,21 @@ void cReplay::eventWScript(int index, int type)
 #endif
 
 INCLUDE_ASM("replay/replay", eventChapter__7cReplayii);
+#ifdef SKIP_ASM
+// Marks a chapter of the player's replay, once per chapter, on the newest frame.
+void cReplay::eventChapter(int index, int chapter)
+{
+    if (!AutoReplay && !InstantReplay && !ReplayError && !EndReplay && isRecording()) {
+        int player = findPlayerId(index);
+        if (player >= 0 && chapter >= 0 && chapter < MaxChapters) {
+            if (!((Chapters[player] >> chapter) & 1)) {
+                FrameList.getHead()->setChapter(player);
+                Chapters[player] |= 1 << chapter;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", beginMarkHighlight__7cReplayiPC11tRiderStats);
 #ifdef SKIP_ASM
