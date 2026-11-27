@@ -4,8 +4,20 @@
 #include "common.h"
 #include "vector.h"
 
+enum eTriggerType {
+    eTRIGGERTYPE_None = 0,
+    eTRIGGERTYPE_Banked = 1,
+    eTRIGGERTYPE_Random = 2,
+    eTRIGGERTYPE_Swap = 3,
+    eTRIGGERTYPE_Advanced = 4,
+    eTRIGGERTYPE_Max = 5,
+};
+
 // The settings of one trigger type (names from the PSP build). Size 0x10.
 struct tTriggerType {
+    // A swap trigger's string follows its settings.
+    const char* getSwapString() const { return reinterpret_cast<const char*>(this + 1); }
+
     /* 0x0 */ int m_TriggerType; // eTriggerType
     /* 0x4 */ int m_HitObjectTrigger;
     /* 0x8 */ int m_SyncToAnimation;
@@ -75,7 +87,7 @@ public:
     void ResetStates();
     bool AdvancedTriggerToString(int type, char* text);
     bool SyncToAnimationTrigger(int type);
-    void SwapTriggerToString(int type, char* text);
+    bool SwapTriggerToString(int type, char* text);
 
     /* 0x000 */ cWorldTriggerInstance* m_aWorldTriggerInstances;
     /* 0x004 */ int mHitObjects[200];
