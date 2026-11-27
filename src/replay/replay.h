@@ -106,6 +106,7 @@ public:
     void beginMarkHighlight(int player, const tRiderStats* stats);
     void beginMarkInstantReplay(const tRiderStats* stats);
     void eventJump(int index, const tRiderStats& stats);
+    void eventWScript(int index, int type);
     void endMarkHighlight(int player, const tRiderStats* stats, bool keep);
     void endMarkInstantReplay(const tRiderStats* stats, bool keep);
     void eventLand(int index, const tRiderStats& stats);
