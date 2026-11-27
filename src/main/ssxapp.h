@@ -17,6 +17,7 @@ class cInputPad;
 // The application. The PSP build has Game at 0x88; on PS2 it's at 0x84. Only the members used by
 // decompiled code are declared.
 class cBE;
+class cConsoleConfig;
 
 class cSSXApp : public cAppMan {
 public:
@@ -31,6 +32,7 @@ public:
     void initload();
     void startFELoad();
     cBE* getBE() { return BE; }
+    cConsoleConfig* getConsoleConfig() { return ConsoleConfig; }
     cGame* getGame() { return Game; }
     cLoadIndicator* getLoadIndicator() { return LoadIndicator; }
     cGameModeMan* getGameManager() { return GameModeMan; }
@@ -46,7 +48,9 @@ public:
     /* 0x84 */ cGame* Game;
     /* 0x88 */ char Unknown88[0x4];
     /* 0x8C */ cFELocale* FELocale; // PSP 0x90
-    /* 0x90 */ char Unknown90[0x14];
+    /* 0x90 */ char Unknown90[0xC];
+    /* 0x9C */ cConsoleConfig* ConsoleConfig; // PSP name from its accessor
+    /* 0xA0 */ char UnknownA0[0x4];
     /* 0xA4 */ cLoadIndicator* LoadIndicator; // PSP name from its accessor
     /* 0xA8 */ cInputPad* InputPads[2]; // PSP 0xAC has one
     /* 0xB0 */ char UnknownB0[0x10];

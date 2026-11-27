@@ -17,7 +17,9 @@ public:
     void setTimeString(unsigned short* dest, int size, int hour, int minute, int second,
                        eConsoleTimeFormat format);
 
-    /* 0x00 */ char Unknown00[0x38];
+    /* 0x00 */ char Unknown00[0x24];
+    /* 0x24 */ int mTVAspect; // eConsoleTVAspect
+    /* 0x28 */ char Unknown28[0x10];
 };
 
 // The PS2 console settings. Size 0x38.

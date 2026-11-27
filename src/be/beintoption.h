@@ -16,10 +16,15 @@ struct tBEOptionDB {
     /* 0x00 */ unsigned int iUseArcadeSFX : 1;
     /* 0x00 */ unsigned int iUseDJSpeech : 1;
     /* 0x00 */ unsigned int iUseVOIP : 1;
-    /* 0x00 */ unsigned int OtherSettings : 11;
+    /* 0x00 */ unsigned int iUseMetricUnits : 1;
+    /* 0x00 */ unsigned int iUseWidescreen : 2;
+    /* 0x00 */ unsigned int iLanguage : 3;
+    /* 0x00 */ unsigned int iBrightness : 4;
+    /* 0x00 */ unsigned int iReplayOption : 1;
     /* 0x00 */ unsigned int iHUDDetail : 2;
     /* 0x04 */ unsigned int Unknown04 : 2; // reset with the sound settings
-    /* 0x05 */ char Unknown05[0x2];
+    /* 0x05 */ signed char iVtDelta;
+    /* 0x06 */ signed char iHzDelta;
     /* 0x07 */ char QuickKeyMessage[10][64];
     /* 0x287 */ char Unknown287[0x1];
 };
