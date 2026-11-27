@@ -210,6 +210,17 @@ void cChaseCameraController::switchCamera_Restart()
 #endif
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_Slow__22cChaseCameraController);
+#ifdef SKIP_ASM
+// Blends to the spoke camera, unless in a volume or replay; slower on a handplant.
+void cChaseCameraController::switchCamera_Slow()
+{
+    CamSwitchRecord.IsSlow = 1;
+    if (!CamSwitchRecord.IsInVolume && !CamSwitchRecord.IsInReplay) {
+        float blendSec = Target->getRider()->getMotionState() == MS_Handplant ? 1.2f : 0.6f;
+        createChaseAlgorithmBlend(CAMERA_ALGORITHM_CHASE_SPOKE, 0, blendSec * (1.0f / 60.0f));
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_EndSlow__22cChaseCameraController);
 
