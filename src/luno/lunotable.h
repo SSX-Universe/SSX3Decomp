@@ -5,6 +5,8 @@
 
 namespace luno {
 
+class cLunoVar;
+
 // A Luno script table. Only what decompiled code uses is declared.
 // A table's shared, reference-counted storage. Only what decompiled code uses is declared.
 class cLunoTableEntry;
@@ -32,13 +34,18 @@ public:
     cLunoTable& operator=(const cLunoTable& other);
     void constructTable(int size);
     void destroyTable();
+    const cLunoVar& get(const cLunoVar& index) const;
 
     /* 0x0 */ cLunoTableData* Data;
 };
 
 enum eLunoVarType {
     kLunoVarNil = 0,
+    kLunoVarInt = 1,
+    kLunoVarFloat = 2,
+    kLunoVarIndex = 3,
     kLunoVarTable = 4,
+    kLunoVarFunc = 5,
 };
 
 // A Luno script value. Size 0xC: the value (a table reference when the type is 4) at 0x0 and its type at 0x8.
@@ -49,7 +56,14 @@ public:
         Type = kLunoVarNil;
         Int = 0;
     }
+    cLunoVar(unsigned int index)
+    {
+        Type = kLunoVarIndex;
+        *castIndex() = index;
+    }
     ~cLunoVar();
+    unsigned int* castIndex() const; // the value's address; returns this
+    bool isFunc() const { return Type == kLunoVarFunc; }
 
     // A value of type table is a cLunoTable stored in place (a class with a constructor can't be a union member).
     /* 0x0 */ union {
