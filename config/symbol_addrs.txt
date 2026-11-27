@@ -5823,6 +5823,7 @@ _3cBE$aBEState = 0x005308A8; // size:0xC
 _10cBELibrary$characterDB = 0x00530970;
 _21cBENewPlayerInterface$tempPlayers = 0x00534FE0; // PSP name tempPlayers (discard copies playerDB into it)
 _16cBEStatInterface$currentStat = 0x00535538; // size:0x8C
+_18cBEOptionInterface$mOption = 0x00535610; // size:0x288
 _10cBELibrary$playerDB = 0x00535B20;
 _19cBENewRaceInterface$newRace = 0x00535BC8; // size:0x4C
 _12cGameModeMan$aHandler = 0x00536668; // size:0x28

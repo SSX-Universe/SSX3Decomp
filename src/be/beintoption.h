@@ -7,9 +7,19 @@
 // The saved options. The PS2 record differs from the PSP build's (tBEOptionDB): its HUD detail is in the top
 // two bits of the first word, behind 30 bits of other settings. Only what decompiled code uses is declared.
 struct tBEOptionDB {
-    /* 0x00 */ unsigned int OtherSettings : 30;
+    // PSP names for the sound settings, which the PS2 keeps in the same order.
+    /* 0x00 */ unsigned int iRadioBigVolume : 4;
+    /* 0x00 */ unsigned int iCharVolume : 4;
+    /* 0x00 */ unsigned int iSFXVolume : 4;
+    /* 0x00 */ unsigned int iSoundMode : 2;
+    /* 0x00 */ unsigned int iAudioMix : 2;
+    /* 0x00 */ unsigned int iUseArcadeSFX : 1;
+    /* 0x00 */ unsigned int iUseDJSpeech : 1;
+    /* 0x00 */ unsigned int iUseVOIP : 1;
+    /* 0x00 */ unsigned int OtherSettings : 11;
     /* 0x00 */ unsigned int iHUDDetail : 2;
-    /* 0x04 */ char Unknown04[0x3];
+    /* 0x04 */ unsigned int Unknown04 : 2; // reset with the sound settings
+    /* 0x05 */ char Unknown05[0x2];
     /* 0x07 */ char QuickKeyMessage[10][64];
     /* 0x287 */ char Unknown287[0x1];
 };
