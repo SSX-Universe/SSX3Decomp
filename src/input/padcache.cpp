@@ -69,4 +69,10 @@ int cPadCache::numButtons(int pad) const
 #endif
 
 INCLUDE_ASM("input/padcache", buttonValues__C9cPadCachei);
+#ifdef SKIP_ASM
+const float* cPadCache::buttonValues(int pad) const
+{
+    return InputCache[CacheReadPos][pad].Buttons;
+}
+#endif
 
