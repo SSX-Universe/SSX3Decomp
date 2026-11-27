@@ -40,6 +40,24 @@ cMoveNode::cMoveNode(const int id, tObjNodeType type, tInstanceRecord* instance)
 #endif
 
 INCLUDE_ASM("object/movenode", __9cMoveNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cMoveNode::cMoveNode(const int id, cBxReplayFrame* data)
+    : cInstanceNode(id, data)
+{
+    ModifierBlock = 0;
+    data->read(reinterpret_cast<char*>(&Debounce), 4);
+    data->read(reinterpret_cast<char*>(&Fade), 4);
+    data->read(reinterpret_cast<char*>(&TransferHack), 4);
+    bool hasModifierBlock;
+    data->read(reinterpret_cast<char*>(&hasModifierBlock), 4);
+    if (hasModifierBlock) {
+        addModifierBlock();
+        ModifierBlock->readFromReplayFrame(data);
+    }
+    setupOverlapSystem();
+    setRootTransformDirty();
+}
+#endif
 
 INCLUDE_ASM("object/movenode", _$_9cMoveNode);
 
