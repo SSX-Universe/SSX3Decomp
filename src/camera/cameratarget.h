@@ -2,16 +2,26 @@
 #define CAMERA_CAMERATARGET_H
 
 #include "common.h"
+#include "vector.h"
 
 class cRider;
 
+// What a camera follows. The virtual order is the PSP build's; only the slots used by decompiled code are
+// named.
+class cCameraTarget {
+public:
+    virtual t4Vector getPosition();
+    virtual void unknownSlot2(); // getRotation in the PSP build
+    virtual t4Vector getVelocity();
+    // vtable pointer at 0x0
+};
+
 // What a rider camera follows. Only the members used by decompiled code are declared.
-class cRiderCameraTarget {
+class cRiderCameraTarget : public cCameraTarget {
 public:
     void setRider(cRider* rider) { Rider = rider; }
     cRider* getRider() { return Rider; }
 
-    /* 0x00 */ char Unknown00[4]; // cCameraTarget base
     /* 0x04 */ cRider* Rider;
 };
 

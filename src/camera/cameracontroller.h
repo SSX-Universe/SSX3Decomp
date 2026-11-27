@@ -94,6 +94,9 @@ public:
     void switchCamera_Restart();
     void switchCamera_SoftReset();
     void switchCamera_EndReplay();
+    void switchCamera_Slow();
+    void switchCamera_EndSlow();
+    void processInput();
     void switchCamera_Chapter();
     void switchCamera_Volume(eCamAlgoType type, cCTAction* action, float blendTime);
     void switchCamera_UserChange(eCamAlgoType type);
