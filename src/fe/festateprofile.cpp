@@ -80,6 +80,23 @@ void cFEStateProfileLoad::hideDeleteButton(bool hide)
 #endif
 
 INCLUDE_ASM("fe/festateprofile", hideMainButton__19cFEStateProfileLoadbT1);
+#ifdef SKIP_ASM
+void cFEStateProfileLoad::hideMainButton(bool hideOnLoad, bool hideOtherwise)
+{
+    cUIThing* icon = mpScreen->getObjectByHashName(GetHashValue32("ps2x"));
+    if (mScreenAction != 2) {
+        bool show = !hideOtherwise;
+        mpScreen->getObjectByHashName(GetHashValue32("btext3"))->setVisible(show);
+        mMainButtonActive = show;
+        icon->setVisible(show);
+    } else {
+        bool show = !hideOnLoad;
+        mpScreen->getObjectByHashName(GetHashValue32("btext3a"))->setVisible(show);
+        mMainButtonActive = show;
+        icon->setVisible(show);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", displayStatus__19cFEStateProfileLoad);
 #ifdef SKIP_ASM
