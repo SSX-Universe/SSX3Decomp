@@ -221,6 +221,35 @@ void cUIStateStack::purgeNormalStates()
 #endif
 
 INCLUDE_ASM("ui/uistatestack", destroyStates__13cUIStateStack);
+#ifdef SKIP_ASM
+// Destroys every state on both stacks that isn't marked explicit.
+void cUIStateStack::destroyStates()
+{
+    cUIState* state;
+    state = static_cast<cUIState*>(mStack.first());
+    if (state != 0) {
+        while (!state->isSentinel()) {
+            cUIState* next = static_cast<cUIState*>(state->next());
+            if (!state->isExplicit()) {
+                state->onDestroyScreen();
+                delete state;
+            }
+            state = next;
+        }
+    }
+    state = static_cast<cUIState*>(mExplicitStack.first());
+    if (state != 0) {
+        while (!state->isSentinel()) {
+            cUIState* next = static_cast<cUIState*>(state->next());
+            if (!state->isExplicit()) {
+                state->onDestroyScreen();
+                delete state;
+            }
+            state = next;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", findState__13cUIStateStackUi);
 #ifdef SKIP_ASM

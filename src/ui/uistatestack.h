@@ -12,6 +12,7 @@ public:
     cUIState* pop(int count);
     cUIState* popToStateInclusive();
     cUIState* getCurrentState();
+    void destroyStates();
     void purgeNormalStates();
     cUIState* findState(unsigned int hashName);
     void setVisibleToChain(cUIState* state, bool visible, bool includeLast);
