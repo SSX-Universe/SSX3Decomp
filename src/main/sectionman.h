@@ -75,6 +75,8 @@ public:
     bool isPreLoadModeDone();
     void activateSection(eBESectionID id);
     void skyLoadComplete(eBESectionID id);
+    void unloadSection(eBESectionID id);
+    void skySwap();
     void loadMode(eSectionManMode mode);
     void activateMode(eSectionManMode mode);
     ~cSectionMan(); // Add destructor declaration
@@ -84,7 +86,7 @@ public:
     /* 0x198 */ tSectionManEvent* m_pFreeEventList;
     /* 0x19C */ tSectionManEvent* m_pActiveEventList;
     /* 0x1A0 */ int m_iNumActiveEvent;
-    /* 0x1A4 */ char Unknown1A4[0x4]; // m_bTriggerSkySwap
+    /* 0x1A4 */ bool m_bTriggerSkySwap;  // PSP 0x2E8
     /* 0x1A8 */ bool m_bSkySwapPending; // PSP 0x2E9
     /* 0x1AC */ int m_iNextSkySectionID; // eBESectionID; PSP 0x2EC
     /* 0x1B0 */ cGame* mpGame; // PSP 0x2F0

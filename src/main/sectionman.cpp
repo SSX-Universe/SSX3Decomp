@@ -3,6 +3,8 @@
 #include "be/be.h"
 #include "main/game.h"
 #include "main/sectionman.h"
+#include "object/skybox.h"
+#include "main/game.h"
 #include "main/ssxapp.h"
 #include "ai/ai.h"
 
@@ -98,6 +100,30 @@ void cSectionMan::skyLoadComplete(eBESectionID id)
 #endif
 
 INCLUDE_ASM("main/sectionman", skySwap__11cSectionMan);
+#ifdef SKIP_ASM
+// Unloads the other sky sections (IDs 44 to 48), then moves the sky box to the new one.
+void cSectionMan::skySwap()
+{
+    if (!m_bSkySwapPending) {
+        return;
+    }
+    if (m_bTriggerSkySwap) {
+        for (int i = 44; i < 49; i++) {
+            if (i != m_iNextSkySectionID) {
+                unloadSection(static_cast<eBESectionID>(i));
+            }
+        }
+        int worldSectionId = mSectionMap[m_iNextSkySectionID].iWorldSectionID;
+        if (mpGame->getSkyBox()->getSection() != worldSectionId) {
+            mpGame->getSkyBox()->reset();
+            mpGame->getSkyBox()->setSection(worldSectionId);
+        }
+        m_iNextSkySectionID = -1;
+        m_bSkySwapPending = false;
+        m_bTriggerSkySwap = false;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", preLoadMode__11cSectionMan);
 #ifdef SKIP_ASM
