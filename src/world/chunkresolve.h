@@ -169,6 +169,24 @@ union tParticleMeshHeirarchyID {
     tParticleMeshHeirarchyRecord* m_pMeshHeirarchy;
 };
 
+union tMeshID {
+    int m_iMesh;
+    tMeshRecord* m_pMesh;
+};
+
+union tMeshMatrixID {
+    unsigned int m_uiMatrix; // 0xFFFFFFFF for none
+    const t4Matrix* m_pMatrix;
+};
+
+// One node of the mesh hierarchy of a model (PSP name; member names as in the particle hierarchy). Size 0x10.
+struct tMeshHeirarchyRecord {
+    /* 0x0 */ int m_iParentID;
+    /* 0x4 */ tMeshID m_Mesh;
+    /* 0x8 */ tMeshAnimID m_MeshAnim;
+    /* 0xC */ tMeshMatrixID m_MeshMatrix;
+};
+
 // The PS2 particle model record. Only the members used by decompiled code are declared.
 struct tParticleModelRecord {
     /* 0x00 */ char Unknown00[0x4];
