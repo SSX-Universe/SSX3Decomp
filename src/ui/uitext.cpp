@@ -1,5 +1,7 @@
 #include "common.h"
 #include <string.h>
+#include "bx/memman.h"
+#include "ustr.h"
 #include "ui/uitext.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
@@ -195,6 +197,48 @@ void cUIText::setUnicodeString(const unsigned short* string)
 #endif
 
 INCLUDE_ASM("ui/uitext", setUnicodeStringPrivate__7cUITextPCUs);
+#ifdef SKIP_ASM
+// Copies the string and splits it into lines at the line breaks.
+void cUIText::setUnicodeStringPrivate(const unsigned short* string)
+{
+    setCached(true);
+    setUnicode(true);
+    deleteText();
+
+    int length = USTR_length(string);
+    if (length > 800) {
+        return;
+    }
+    mStringSize = length + 1;
+    mpString = new ("UITextUStr", 0x100, 0) unsigned short[length + 1];
+    USTR_copy(mpString, string);
+
+    mNumLines = getNumTextLines();
+    if (mNumLines > 1) {
+        unsigned short** lines = new ("UITextLine", 0x100, 0) unsigned short*[mNumLines];
+        mLineSize = mNumLines;
+        mpLineOffset = lines;
+        lines[0] = mpString;
+        int line = 1;
+        unsigned short* c = mpString;
+        while (*c) {
+            unsigned short c0 = c[0];
+            unsigned short c1 = c[1];
+            if (c0 == D_004A47A8 && c1 == D_004A47A8) {
+                *c = 0;
+                c += 2;
+                lines[line++] = c;
+            } else if (c0 == '\r') {
+                *c = 0;
+                c++;
+                lines[line++] = c;
+            } else {
+                c++;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uitext", setUnicodeStringByID__7cUITextUi);
 #ifdef SKIP_ASM
