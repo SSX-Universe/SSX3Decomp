@@ -27,6 +27,8 @@ enum tRaceRankType {
 class cPlayer;
 class cComputer;
 
+int AITick(); // the AI tick count
+
 class cAI {
 public:
     void updateAnimation();

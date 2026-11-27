@@ -601,7 +601,7 @@ void cRiderMetrix::update()
 
 INCLUDE_ASM("ai/ridermetrix", updateStaticHUD__12cRiderMetrix);
 #ifdef SKIP_ASM
-int func_001298C8(); // see docs/unnamed_symbols.md
+int AITick(); // the AI tick count
 
 // rateslide in the PSP build; inlined on PS2. Moves current towards target by at most step.
 static inline float rateslide(float target, float current, float step)
@@ -697,7 +697,7 @@ void cRiderMetrix::updateStaticHUD()
         }
         else
         {
-            float wobble = EA::Math::fCos(func_001298C8() * (kPi / 30.0f));
+            float wobble = EA::Math::fCos(AITick() * (kPi / 30.0f));
             float dial = inputAngle * (1.0f / 6.2831855f) + wobble * 0.03f;
             if (dial < 0.0f)
             {

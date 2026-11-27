@@ -1,4 +1,33 @@
 #include "common.h"
+#include "ai/motion/groundmotion.h"
+#include "ai/ai.h"
+#include "animation/animmodel.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "_Unknown/cSurfPropCache.h"
 
 INCLUDE_ASM("ai/motion/groundmotion", gainFocus__13cGroundMotion12eMotionState);
+#ifdef SKIP_ASM
+// A quick re-landing (at most 40 ticks after leaving the ground) costs speed, easing to no loss at 70 ticks.
+void cGroundMotion::gainFocus(eMotionState prev)
+{
+    ChatterTime = 0.0f;
+    float lengthScale = AnimModel->ScaleVect.x;
+    const tSurfData* surfData = SSXApp->getGame()->getSurfPropCache()->getSurfData(SurfaceType);
+    PowderDepth1G = lengthScale * surfData->PowderDepth1G;
+    PowderDepth3G = lengthScale * surfData->PowderDepth3G;
+    DampGroundNormal = GroundNormal;
+    ForceNaturalAir = false;
+    int tick = AITick();
+    AITickOnGainFocus = tick;
+    int ticksOffGround = tick - AITickOnLoseFocus;
+    float speedFraction;
+    if (ticksOffGround > 40) {
+        speedFraction = (ticksOffGround - 40) * (0.3f / 30.0f) + 0.7f;
+    } else {
+        speedFraction = 0.7f;
+    }
+    Velocity *= speedFraction <? 1.0f;
+}
+#endif
 
