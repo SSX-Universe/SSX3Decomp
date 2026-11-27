@@ -270,6 +270,7 @@ public:
     // On the PS2 this copies all ten characters of a profile row, starting at this record.
     void copy(const cBEProfileLib* source);
     bool hasVisitedLocation(eBELocationID location) { return (mVisitLocFlags & (1 << location)) != 0; }
+    void setLocationVisited(eBELocationID location, bool visited);
 
     /* 0x000 */ int bFirstTimeWorldCircuit; // PSP 0x19 (cBECharProfileDB), a bool there
     /* 0x004 */ char Unknown004[0x114];
