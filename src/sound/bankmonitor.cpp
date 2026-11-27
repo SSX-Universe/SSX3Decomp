@@ -110,6 +110,29 @@ INCLUDE_ASM("sound/bankmonitor", PitchUpdate__20cBankMonitorInstancei);
 INCLUDE_ASM("sound/bankmonitor", VolUpdate__20cBankMonitorInstancei);
 
 INCLUDE_ASM("sound/bankmonitor", StopSound__20cBankMonitorInstance);
+#ifdef SKIP_ASM
+// Starts fading the sound out; a volume target of -1 stops it.
+void cBankMonitorInstance::StopSound()
+{
+    if (mFading) {
+        return;
+    }
+    mActive = false;
+    mFading = 1;
+    switch (mMonitorType) {
+    case 1: // bank
+        SNDSYS_entercritical();
+        SNDautovol(mHandle, 25, -1);
+        SNDSYS_leavecritical();
+        break;
+    case 2: // MIDI sequence
+        SNDSYS_entercritical();
+        SNDseqautovol(mHandle, 25, -1);
+        SNDSYS_leavecritical();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", RestartSound__20cBankMonitorInstanceP12cBankMonitor);
 
