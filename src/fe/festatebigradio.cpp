@@ -28,6 +28,22 @@ void cFEStateAudioOptions::onDestroyScreen()
 #endif
 
 INCLUDE_ASM("fe/festatebigradio", onGainTransition__20cFEStateAudioOptionsb);
+#ifdef SKIP_ASM
+// Without a request list, hides the options that need one (the last also in the store).
+bool cFEStateAudioOptions::onGainTransition(bool bFirstTime)
+{
+    if (bFirstTime && !mCreatedRequestList) {
+        mpRequestLineOption->setVisible(false);
+        mpPlaylistOption->setVisible(false);
+        mpChecks[1]->setVisible(false);
+        mpChecks[3]->setVisible(false);
+        if (!isInStore()) {
+            mpEditRequestOption->setVisible(false);
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", onGainFocus__20cFEStateAudioOptionsP8cUIState);
 
