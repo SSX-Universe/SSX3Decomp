@@ -157,3 +157,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x0036D400` `func_0036D400(float&)` (render/particle): advances a particle seed with the VU0 R register (vrinit, vrnext). Called nine times per step by `tParticleEmitter::stepContinous`, where the PSP calls the static `tParticleEmitter::moveSeed(float&, int)`.
 - `0x0036D400` `func_0036D400(float&)` (render/particle): advances a particle seed with the VU0 R register (vrinit, vrnext). Called nine times per step by `tParticleEmitter::stepContinous`, where the PSP calls the static `tParticleEmitter::moveSeed(float&, int)`.
 - `0x0029D6D0` `cSSXAudio::func_0029D6D0()`: called after the player accepts a big challenge, where the PSP calls `cSSXAudio::SetBigChallengeStarting()`.
+- `0x004A1A70` `D_004A1A70` (int, gp-0x1680): the sound options screen shows its in-game group and item 7 when it is 1, and the front-end group otherwise (cFEStateOptionsSound::onCreateScreen).

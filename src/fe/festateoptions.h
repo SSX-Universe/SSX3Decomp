@@ -13,6 +13,16 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
 };
 
+// The sound options screen (PSP class). Only what decompiled code uses is declared.
+class cFEStateOptionsSound : public cUIState {
+public:
+    virtual void onCreateScreen();
+    void updateWidget();
+};
+
+// 1 when the on-game group of the options is shown (unnamed; see docs/unnamed_symbols.md).
+extern int D_004A1A70;
+
 // The options screen (retail vtable D_0046C7C0). Only the members used by decompiled code are declared.
 class cFEStateOptions : public cFEState {
 public:
