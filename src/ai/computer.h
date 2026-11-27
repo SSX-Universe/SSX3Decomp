@@ -52,6 +52,7 @@ public:
     void setupRecklessCrouch(tCruiseCmd& cmd);
     void setupCrouch(tCruiseCmd& cmd);
     void updateRiderDifficulty();
+    int updateRiderPathDifficulty(int level, int index);
     void resetCounters();
     bool checkForReset();
     bool checkForBoardPress(bool& press);

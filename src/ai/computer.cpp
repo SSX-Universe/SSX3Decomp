@@ -158,6 +158,51 @@ bool cComputer::shouldRiderGrab()
 #endif
 
 INCLUDE_ASM("ai/computer", updateRiderPathDifficulty__9cComputerii);
+#ifdef SKIP_ASM
+// A path difficulty from two small codes whose meaning isn't known yet (level 1-5, index 1, 2 or other).
+int cComputer::updateRiderPathDifficulty(int level, int index)
+{
+    switch (level) {
+    case 1:
+        if (index == 1) {
+            return 1;
+        } else if (index == 2) {
+            return 1;
+        }
+        return 2;
+    case 2:
+        if (index == 1) {
+            return 1;
+        } else if (index == 2) {
+            return 1;
+        }
+        return 2;
+    case 3:
+        if (index == 1) {
+            return 0;
+        } else if (index == 2) {
+            return 1;
+        }
+        return 1;
+    case 4:
+        if (index == 1) {
+            return 0;
+        } else if (index == 2) {
+            return 0;
+        }
+        return 1;
+    case 5:
+        if (index == 1) {
+            return 0;
+        } else if (index == 2) {
+            return 0;
+        }
+        return 0;
+    default:
+        return 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", setIndividualRiderDifficulty__9cComputeri18eBEDifficultyLevel);
 
