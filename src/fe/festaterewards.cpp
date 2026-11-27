@@ -3,6 +3,7 @@
 #include "fe/festaterewards.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
+#include "ui/uimenu.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 
@@ -224,7 +225,21 @@ INCLUDE_ASM("fe/festaterewards", func_001D1AA0);
 
 INCLUDE_ASM("fe/festaterewards", func_001D1B68);
 
-INCLUDE_ASM("fe/festaterewards", cFEStatePreviewReward_onCreateScreen);
+INCLUDE_ASM("fe/festaterewards", onCreateScreen__21cFEStatePreviewReward);
+#ifdef SKIP_ASM
+// The menu on this screen has its direction sound turned off.
+void cFEStatePreviewReward::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("130rewardposter"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("Menu")));
+    if (menu) {
+        menu->mDisableDirSound = true;
+    }
+}
+#endif
 
 INCLUDE_RODATA("fe/festaterewards", D_00466F78);
 
