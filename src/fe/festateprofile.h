@@ -13,6 +13,7 @@ public:
     virtual void onRender2D();
 
     void displayStatus();
+    void hideDeleteButton(bool hide);
     void displayOn();
     void displayOff();
 };
