@@ -58,7 +58,9 @@ public:
     virtual ~cFEStateVideoPlayer();
     void setVideoSourceFiles(const char* videoFileName, const char* audioFileName);
 
-    /* 0x48 */ char Unknown048[0x238];
+    /* 0x048 */ char mVideoFileName[256];
+    /* 0x148 */ char mAudioFileName[256]; // empty when there is no separate audio
+    /* 0x248 */ char Unknown248[0x38];
 };
 
 // One reward icon (PSP layout). Size 0xC.
