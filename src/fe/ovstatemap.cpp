@@ -8,6 +8,7 @@
 #include "ui/uiinput.h"
 #include "ui/uiicon.h"
 #include "ui/uiscreen.h"
+#include "ui/uimenu.h"
 #include "bx/hashname.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
@@ -20,6 +21,22 @@ INCLUDE_ASM("fe/ovstatemap", func_002006B8);
 INCLUDE_ASM("fe/ovstatemap", onCreateScreen__15cUITemplate_MAPP9cUIScreenP8cUIState);
 
 INCLUDE_ASM("fe/ovstatemap", onWidgetCreate__15cUITemplate_MAPP8cUIThing);
+#ifdef SKIP_ASM
+// The peak list runs from the last peak to the first: for a peak event it starts on the first peak (entry 2),
+// otherwise on the current location's peak.
+void cUITemplate_MAP::onWidgetCreate(cUIThing* widget)
+{
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (widget->getHashName() == GetHashValue32("SP_PeakList")) {
+        cUIMenu* menu = static_cast<cUIMenu*>(widget);
+        if (isSelectPeakEvent()) {
+            menu->setSelectedByIndex(2);
+        } else {
+            menu->setSelectedByIndex(2 - newRace->getLocation()->segmentID);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onGainTransition__15cUITemplate_MAPb);
 #ifdef SKIP_ASM
