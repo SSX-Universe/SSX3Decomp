@@ -64,6 +64,17 @@ INCLUDE_ASM("sound/ssxAudio", StartEvent__9cSSXAudio);
 INCLUDE_ASM("sound/ssxAudio", OnFinishEvent__9cSSXAudioP6cRider);
 
 INCLUDE_ASM("sound/ssxAudio", RestartEvent__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::RestartEvent()
+{
+    ResetAudioVariables();
+    if (!func_002A4040()) {
+        if (!func_00295028(0, 0)) {
+            func_00295628(0, 0, -1, 0, 0);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", PartialRestart__9cSSXAudio);
 
