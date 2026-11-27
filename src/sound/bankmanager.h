@@ -31,6 +31,7 @@ public:
     void SharedUnload();
     void UnshareBank();
     void OnBeginAsyncLoad();
+    void SyncLoad(char* pFilename, int memflags);
     int OnAsyncMainMemSize();
     void OnEndAsyncLoad(int bankHandle, eAsyncSysEndState endState, char* pFilename, void* pBuffer, int size);
 
@@ -56,6 +57,7 @@ public:
     void BANK_AllocMem(int Bank, int mainMemSize, int soundMemSize, int memflags);
     void BANK_UnAttach(int Bank);
     void BANK_UnLoad(int Bank);
+    void BANK_SyncLoad(int Bank, char* pFilename, int memflags);
     void BANK_DeallocMem(int Bank);
 
     /* 0xAC8 */ int mMaxBanks;

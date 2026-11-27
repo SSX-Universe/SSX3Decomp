@@ -8,6 +8,7 @@ class cAsyncSys {
 public:
     void ASYNCSYS_Init(unsigned int bufferSize, int memFlags);
     void ASYNCSYS_DeInit();
+    void ASYNCSYS_Cancel(int userHandle);
     void ASYNCSYS_CancelAll() { DoCancel(true); }
     void DoCancel(bool bAll);
 
