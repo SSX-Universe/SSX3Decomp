@@ -1,5 +1,6 @@
 #include "common.h"
 #include "camera/cameracontroller.h"
+#include "camera/cameratarget.h"
 #include "ai/rider.h"
 
 INCLUDE_ASM("camera/race/racecontroller", switchCamera_HardReset__22cChaseCameraControlleri);
@@ -54,6 +55,35 @@ cRider* cChaseCameraController::getRider()
 #endif
 
 INCLUDE_ASM("camera/race/racecontroller", processInput__22cChaseCameraController);
+#ifdef SKIP_ASM
+// World units per second to kilometres per hour.
+static inline float cps2kph(float cps)
+{
+    return cps * 0.036f;
+}
+
+// Follows the player's preferred camera. A handplant switches to the slow camera until the rider is fast again.
+void cChaseCameraController::processInput()
+{
+    eCamAlgoType preferred = getPreferredChaseAlgorithm();
+    if (preferred != PreferredChaseAlgoLastFrame && LatestAlgoType != CAMERA_ALGORITHM_CHASE_REPLAY) {
+        switchCamera_UserChange(preferred);
+    }
+    PreferredChaseAlgoLastFrame = preferred;
+
+    float fastSpeed = 35.0f;
+    float speed = cps2kph(~Target->getVelocity());
+    bool handplanting = Target->getRider()->getMotionState() == MS_Handplant;
+
+    if (!GoingSlow && handplanting) {
+        GoingSlow = true;
+        switchCamera_Slow();
+    } else if (GoingSlow && fastSpeed < speed) {
+        GoingSlow = false;
+        switchCamera_EndSlow();
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", update__22cChaseCameraController);
 
@@ -179,7 +209,7 @@ void cChaseCameraController::switchCamera_Restart()
 }
 #endif
 
-INCLUDE_ASM("camera/race/racecontroller", func_001621A8);
+INCLUDE_ASM("camera/race/racecontroller", switchCamera_Slow__22cChaseCameraController);
 
-INCLUDE_ASM("camera/race/racecontroller", func_00162218);
+INCLUDE_ASM("camera/race/racecontroller", switchCamera_EndSlow__22cChaseCameraController);
 
