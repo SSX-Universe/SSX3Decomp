@@ -88,6 +88,8 @@ public:
     bool AdvancedTriggerToString(int type, char* text);
     bool SyncToAnimationTrigger(int type);
     bool SwapTriggerToString(int type, char* text);
+    // objectRef is the instance record's address. True when its animation stops running backwards.
+    bool ObjectRefFirstFrame(int objectRef, cWorldTriggerInstance* instance);
 
     /* 0x000 */ cWorldTriggerInstance* m_aWorldTriggerInstances;
     /* 0x004 */ int mHitObjects[200];
