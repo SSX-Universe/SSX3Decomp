@@ -14,6 +14,7 @@ public:
 // The loaded lighting sets, looked up by name. Size 0x10 (PSP names).
 class cIrradianceDataBase {
 public:
+    void Load();
     int GetIDByName(const char* name);
     cIrradiance& Get(int id);
     cIrradiance& Get() { return Get(mDefaultId); }
