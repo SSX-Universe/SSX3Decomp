@@ -408,8 +408,13 @@ def renamed_in_batch(lost, before):
     out = set()
     for name in lost:
         core = name.split("(")[0]
+        prefixes = [core + "__"]
+        if "::" in core:                       # a demangled member: also its GCC 2.95 prefix, method__<len>Class
+            cls, meth = core.rsplit("::", 1)
+            if "::" not in cls:
+                prefixes.append(f"{meth}__{len(cls)}{cls}")
         for n, a in old.items():
-            if (n == core or n.startswith(core + "__")) and new_at.get(a, n) != n:
+            if (n == core or any(n.startswith(p) for p in prefixes)) and new_at.get(a, n) != n:
                 out.add(name)
                 break
     return out
