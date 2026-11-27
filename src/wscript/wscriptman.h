@@ -104,6 +104,7 @@ struct tWScriptEvent {
     union {
         tResourceID InstId;
         int Data[2];
+        tTrickNameDef Trick;
     };
 };
 
