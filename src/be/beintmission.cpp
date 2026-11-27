@@ -238,7 +238,7 @@ INCLUDE_ASM("be/beintmission", getNumberMissions__C19cBEMissionInterface);
 #ifdef SKIP_ASM
 int cBEMissionInterface::getNumberMissions() const
 {
-    return getNumberMissionsOnTrack(D_005305F0[0]);
+    return getNumberMissionsOnTrack(static_cast<eBELocationID>(cBELibrary::raceDB.iLocationIdx));
 }
 #endif
 
@@ -328,7 +328,7 @@ INCLUDE_ASM("be/beintmission", getMissionID__C19cBEMissionInterfacei);
 #ifdef SKIP_ASM
 unsigned int cBEMissionInterface::getMissionID(int mission) const
 {
-    return getMissionIDOnTrack(mission, D_005305F0[0]);
+    return getMissionIDOnTrack(mission, static_cast<eBELocationID>(cBELibrary::raceDB.iLocationIdx));
 }
 #endif
 

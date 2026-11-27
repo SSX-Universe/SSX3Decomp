@@ -8,7 +8,6 @@
 
 // The location missions are looked up for (unnamed global; the PSP build reads it as a field of a larger
 // structure, which isn't identified yet). Reached by absolute address, so it's declared without a size.
-extern eBELocationID D_005305F0[];
 
 
 // Back-end interface to the mission lists. Only the members decompiled so far are declared.

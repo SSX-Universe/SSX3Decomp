@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,697 | 17.85% |
+| Matching | 2,698 | 17.86% |
 | Partial | 51 | 0.34% |
-| Not started | 12,359 | 81.81% |
+| Not started | 12,358 | 81.80% |
 | **Total** | **15,107** | |
 
-Code matched: 218,984 of 3,321,832 bytes (6.59%).
+Code matched: 219,176 of 3,321,832 bytes (6.60%).
 
 ## Per-file summary
 
@@ -55,9 +55,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmanager` | 20 | 0 | 9 | 29 |
 | `sound/icepick/worldtriggermanager` | 20 | 0 | 18 | 38 |
 | `wscript/wscriptprocess` | 20 | 0 | 5 | 25 |
+| `be/beintnewrace` | 19 | 0 | 11 | 30 |
 | `object/particlenode` | 19 | 0 | 6 | 25 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
-| `be/beintnewrace` | 18 | 0 | 12 | 30 |
 | `main/game` | 18 | 0 | 19 | 37 |
 | `main/sectionman` | 18 | 0 | 13 | 31 |
 | `render/particle` | 18 | 0 | 28 | 46 |
@@ -5685,7 +5685,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintnewrace`
 
-18 matching, 0 partial, 12 not started (30 total)
+19 matching, 0 partial, 11 not started (30 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5695,6 +5695,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewRaceInterface::getPathName(void) const` | Matching | 98.75% | 32 |
 | `cBENewRaceInterface::getLocationFile(int) const` | Matching | 98.33% | 24 |
 | `cBENewRaceInterface::getLocationName(int) const` | Matching | 98.33% | 24 |
+| `cBENewRaceInterface::submit` | Matching | 97.92% | 192 |
 | `cBENewRaceInterface::setDebugLocationFile(char const *)` | Matching | 97.25% | 160 |
 | `cBENewRaceInterface::setNumberHumans(int)` | Matching | 95.00% | 80 |
 | `cBENewRaceInterface::setNumberAI(unsigned int)` | Matching | 95.00% | 88 |
@@ -5734,11 +5735,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::setRiderCheatCharID(int, int)` | Matching | 100.00% | 64 |
 | `cBENewPlayerInterface::setPlayerCharID(int, int)` | Matching | 100.00% | 64 |
 | `cBENewPlayerInterface::setControllerMapping(int, int)` | Matching | 100.00% | 64 |
+| `cBENewPlayerInterface::getPlayerID(int)` | Matching | 100.00% | 24 |
 | `cBENewPlayerInterface::resetFromMissionMan(int)` | Matching | 100.00% | 112 |
 | `cBENewPlayerInterface::getHumanRider(bool)` | Matching | 99.76% | 168 |
 | `cBENewPlayerInterface::cBENewPlayerInterface(void)` | Matching | 99.38% | 64 |
 | `cBENewPlayerInterface::getLastHub(int) const` | Partial | 99.33% | 120 |
-| `cBENewPlayerInterface::getPlayerID(int)` | Matching | 98.33% | 24 |
 | `cBENewPlayerInterface::isFirstTimeOnTrack(int, eBELocationID) const` | Matching | 97.37% | 152 |
 | `cBENewPlayerInterface::ingameSubmit` | Matching | 97.06% | 136 |
 | `cBENewPlayerInterface::setIsFirstTimeWC(int, bool)` | Matching | 97.06% | 136 |
@@ -5792,9 +5793,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBEScoreInterface::submit` | Matching | 100.00% | 8 |
+| `cBEScoreInterface::processRiderStats(int, tRiderStats const *)` | Matching | 100.00% | 96 |
 | `cBEScoreInterface::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
 | `cBEScoreInterface::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
-| `cBEScoreInterface::processRiderStats(int, tRiderStats const *)` | Matching | 99.58% | 96 |
 | `cBEScoreInterface::processHighlight(cBECharProfileDB *, eBEChallengeType, int)` | Matching | 97.22% | 144 |
 | `cBEScoreInterface::discard` | Matching | 96.43% | 112 |
 | `cBEScoreInterface::convertRankToMedal(int)` | Matching | 95.45% | 88 |
@@ -5833,11 +5834,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0014A078()` | Matching | 100.00% | 8 |
+| `cBELibrary::getCheatCharacterID(int)` | Matching | 100.00% | 48 |
+| `cBELibrary::getRiderIndex(int)` | Matching | 100.00% | 80 |
 | `func_0014A180()` | Matching | 100.00% | 8 |
-| `cBELibrary::getRiderIndex(int)` | Matching | 99.50% | 80 |
-| `cBELibrary::getCheatCharacterID(int)` | Matching | 99.17% | 48 |
 | `cBELibrary::getScoreType(eBELocationID, eBEGameEvent)` | Matching | 96.67% | 120 |
-| `cBELibrary::getProfileIndex(int)` | Matching | 94.50% | 80 |
+| `cBELibrary::getProfileIndex(int)` | Matching | 95.00% | 80 |
 
 ### `be/beprofilelib`
 
