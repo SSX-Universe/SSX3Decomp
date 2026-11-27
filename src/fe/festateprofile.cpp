@@ -9,8 +9,48 @@
 #include "bx/memman.h"
 #include "ui/uitext.h"
 #include <stdio.h>
+#include "be/be.h"
+#include "be/beintnewrace.h"
+#include "be/beintplayer.h"
 
 INCLUDE_ASM("fe/festateprofile", __19cFEStateProfileLoadP9cUIEngineiUc);
+#ifdef SKIP_ASM
+cFEStateProfileLoad::cFEStateProfileLoad(cUIEngine* engine, int screenAction, unsigned char ctrlBits)
+    : cFEMemCard(engine, 0)
+{
+    setHashName(0x23);
+    mScreenAction = screenAction;
+    mPlayerIdx = 0;
+    mIsOn = false;
+    mIsHidden = false;
+    mTypeOfQuit = 0;
+    mCtrlBits = ctrlBits;
+
+    miCntrlID = 0;
+    for (int i = 0; i < 3; i++) {
+        if (ctrlBits & 1) {
+            break;
+        }
+        ctrlBits >>= 1;
+        miCntrlID++;
+    }
+
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    int numPlayers = 1;
+    if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
+        numPlayers = 2;
+    }
+    for (int j = 0; j < numPlayers; j++) {
+        if (players->getPlayerCtrlID(j) == miCntrlID) {
+            mPlayerIdx = j;
+            break;
+        }
+    }
+    signed char userNum = mPlayerIdx; // signed: retail loads the byte with lb
+    mUserNum = userNum;
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", onCreateScreen__19cFEStateProfileLoad);
 #ifdef SKIP_ASM

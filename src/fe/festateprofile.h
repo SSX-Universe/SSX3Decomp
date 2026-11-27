@@ -8,6 +8,7 @@
 // isn't declared yet.
 class cFEStateProfileLoad : public cFEMemCard {
 public:
+    cFEStateProfileLoad(cUIEngine* engine, int screenAction, unsigned char ctrlBits);
     virtual ~cFEStateProfileLoad();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
@@ -27,6 +28,13 @@ public:
     void startSave();
 
     static int mScreenAction; // 1 create, 2 load, 3 save
+
+    /* 0x22C */ int miCntrlID;  // PSP 0x168: the first controller named in the control bits
+    /* 0x230 */ bool mIsOn;     // PSP 0x16C
+    /* 0x234 */ bool mIsHidden; // PSP 0x16D
+    /* 0x238 */ unsigned short mTitle[32];
+    /* 0x278 */ char Unknown278[0x4];
+    /* 0x27C */ int mTypeOfQuit; // PSP 0x1B0
 };
 
 #endif /* FE_FESTATEPROFILE_H */
