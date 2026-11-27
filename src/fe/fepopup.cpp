@@ -9,6 +9,9 @@
 #include "fe/fecustom.h"
 #include "bx/memman.h"
 #include "util/bxustr.h"
+#include "main/ssxapp.h"
+#include "fe/felocale.h"
+#include <stdio.h>
 #include "ustr.h"
 
 INCLUDE_ASM("fe/fepopup", func_001C5780);
@@ -311,10 +314,40 @@ INCLUDE_ASM("fe/fepopup", func_001C9038);
 INCLUDE_ASM("fe/fepopup", func_001C9210);
 
 INCLUDE_ASM("fe/fepopup", getMessageLineWrapSize__12cScreenPopupP13tPopupElementR8t3Vector);
+#ifdef SKIP_ASM
+// A string ID with no string is shown as its number.
+void cScreenPopup::getMessageLineWrapSize(tPopupElement* element, t3Vector& size)
+{
+    if (mpMessageText == 0) {
+        return;
+    }
+    switch (element->eType) {
+    case ePopupStringType_Invalid:
+        break;
+    case ePopupStringType_Ascii:
+        getMessageLineWrapSize(mpMessageText, reinterpret_cast<const char*>(element->Data), size);
+        break;
+    case ePopupStringType_Unicode:
+        getMessageLineWrapSize(mpMessageText, reinterpret_cast<const unsigned short*>(element->Data), size);
+        break;
+    case ePopupStringType_ID: {
+        const unsigned short* string = SSXApp->getFELocale()->getStringByHash(element->Data);
+        if (string != 0) {
+            getMessageLineWrapSize(mpMessageText, string, size);
+        } else {
+            char number[64];
+            sprintf(number, "String %08x", element->Data);
+            getMessageLineWrapSize(mpMessageText, number, size);
+        }
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", getMessageLineWrapSize__12cScreenPopupP7cUITextPCUsR8t3Vector);
 
-INCLUDE_ASM("fe/fepopup", cScreenPopup_getMessageLineWrapSize);
+INCLUDE_ASM("fe/fepopup", getMessageLineWrapSize__12cScreenPopupP7cUITextPCcR8t3Vector);
 
 INCLUDE_ASM("fe/fepopup", getTextBoxWrapSize__12cScreenPopupP13tPopupElementR8t3Vectorfb);
 
