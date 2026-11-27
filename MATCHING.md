@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,162 | 20.93% |
+| Matching | 3,168 | 20.97% |
 | Partial | 68 | 0.45% |
-| Not started | 11,877 | 78.62% |
+| Not started | 11,871 | 78.58% |
 | **Total** | **15,107** | |
 
-Code matched: 300,384 of 3,322,456 bytes (9.04%).
+Code matched: 301,600 of 3,322,456 bytes (9.08%).
 
 ## Per-file summary
 
@@ -36,16 +36,16 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/movenode` | 42 | 1 | 18 | 61 |
 | `ai/rider` | 41 | 1 | 72 | 114 |
 | `be/beintmission` | 39 | 0 | 13 | 52 |
-| `replay/replay` | 36 | 2 | 17 | 55 |
+| `replay/replay` | 37 | 2 | 16 | 55 |
 | `inseq/inseq` | 35 | 0 | 76 | 111 |
 | `be/beintplayer` | 32 | 1 | 23 | 56 |
 | `main/gamerender` | 33 | 0 | 61 | 94 |
 | `fe/fepopup` | 28 | 2 | 52 | 82 |
 | `scripter/bxscriptengine` | 30 | 0 | 10 | 40 |
+| `ai/ai` | 28 | 1 | 31 | 60 |
 | `fe/fefullkeyboard` | 29 | 0 | 19 | 48 |
 | `fe/fememcard` | 27 | 2 | 37 | 66 |
 | `world/worldcache` | 28 | 1 | 11 | 40 |
-| `ai/ai` | 27 | 1 | 32 | 60 |
 | `animation/animsequencer` | 28 | 0 | 10 | 38 |
 | `sound/icepick/worldtriggermanager` | 26 | 0 | 12 | 38 |
 | `object/objnode` | 25 | 0 | 4 | 29 |
@@ -84,11 +84,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatebigradio` | 15 | 0 | 19 | 34 |
 | `visualfx/avalanche` | 15 | 0 | 25 | 40 |
 | `world/world` | 15 | 0 | 4 | 19 |
+| `be/beintreward` | 14 | 0 | 18 | 32 |
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
 | `network/commsystem` | 14 | 0 | 6 | 20 |
 | `util/objectinterface` | 14 | 0 | 9 | 23 |
-| `be/beintreward` | 13 | 0 | 19 | 32 |
 | `fe/debugfe` | 13 | 0 | 40 | 53 |
 | `movie/movieplayer` | 13 | 0 | 6 | 19 |
 | `scripter/scriptobjcammgr` | 13 | 0 | 4 | 17 |
@@ -119,6 +119,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/font` | 10 | 0 | 11 | 21 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ui/uilistbox` | 10 | 0 | 7 | 17 |
+| `ai/control/spincontrol` | 7 | 2 | 8 | 17 |
 | `ai/control/wipeoutcontrol` | 9 | 0 | 7 | 16 |
 | `ai/riderhandler` | 9 | 0 | 9 | 18 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
@@ -128,7 +129,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/streamman` | 9 | 0 | 2 | 11 |
 | `worldpainter/worldpainterman` | 9 | 0 | 9 | 18 |
 | `ai/control/gatecontrol` | 8 | 0 | 0 | 8 |
-| `ai/control/spincontrol` | 6 | 2 | 9 | 17 |
 | `animation/animmodel` | 8 | 0 | 15 | 23 |
 | `be/be` | 8 | 0 | 2 | 10 |
 | `be/belibrary` | 7 | 1 | 6 | 14 |
@@ -173,6 +173,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uitextscroll` | 5 | 0 | 4 | 9 |
 | `world/wscriptcache` | 5 | 0 | 3 | 8 |
 | `wscript/wscriptmission` | 5 | 0 | 0 | 5 |
+| `ai/dangerman` | 4 | 0 | 4 | 8 |
 | `bx/bigfile` | 4 | 0 | 1 | 5 |
 | `bx/cubicspline` | 4 | 0 | 0 | 4 |
 | `bx/hashname` | 4 | 0 | 2 | 6 |
@@ -191,7 +192,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/aivisualeffectsman` | 4 | 0 | 1 | 5 |
 | `visualfx/snowfall` | 4 | 0 | 7 | 11 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
-| `ai/dangerman` | 3 | 0 | 5 | 8 |
 | `ai/motion/groundmotion` | 3 | 0 | 7 | 10 |
 | `ai/motion/handplantmotion` | 2 | 1 | 3 | 6 |
 | `animation/animdatabase` | 3 | 0 | 7 | 10 |
@@ -202,6 +202,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/commchannel` | 3 | 0 | 0 | 3 |
 | `network/dsockchannel` | 3 | 0 | 4 | 7 |
 | `object/animnode` | 3 | 0 | 6 | 9 |
+| `object/parentmodifier` | 3 | 0 | 4 | 7 |
 | `object/skybox` | 3 | 0 | 2 | 5 |
 | `object/spline3d` | 3 | 0 | 0 | 3 |
 | `render/irradiance` | 3 | 0 | 1 | 4 |
@@ -227,7 +228,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `luno/lunovm` | 2 | 0 | 4 | 6 |
 | `object/animobject` | 2 | 0 | 1 | 3 |
 | `object/debouncenode` | 2 | 0 | 0 | 2 |
-| `object/parentmodifier` | 2 | 0 | 5 | 7 |
 | `object/texflipmodifier` | 2 | 0 | 5 | 7 |
 | `object/uvscrollmodifier` | 2 | 0 | 2 | 4 |
 | `path/basepath` | 2 | 0 | 1 | 3 |
@@ -5148,7 +5148,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-27 matching, 1 partial, 32 not started (60 total)
+28 matching, 1 partial, 31 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5162,6 +5162,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::syncCheckSum` | Matching | 100.00% | 120 |
 | `cAI::prepareToPurgeComputerRiders` | Matching | 99.98% | 176 |
 | `cAI::prepareToPurgeComputerActors` | Matching | 99.98% | 176 |
+| `cAI::finishRemotePlayer` | Matching | 99.96% | 224 |
 | `cAI::~cAI(void)` | Matching | 99.58% | 96 |
 | `cAI::loadAnims` | Matching | 97.42% | 192 |
 | `cAI::resetRidersStatTotals` | Matching | 96.88% | 128 |
@@ -5329,7 +5330,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/spincontrol`
 
-6 matching, 2 partial, 9 not started (17 total)
+7 matching, 2 partial, 8 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5337,6 +5338,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpinControl::isTweakHeld(void) const` | Matching | 100.00% | 64 |
 | `cSpinControl::isUberHeld(void) const` | Matching | 100.00% | 64 |
 | `cSpinControl::checkChangeFakieAir` | Matching | 99.94% | 208 |
+| `cSpinControl::predictSpinSec(float &, float &)` | Matching | 98.39% | 256 |
 | `cSpinControl::getOffAxisScale(void) const` | Partial | 98.08% | 144 |
 | `cSpinControl::initDesSpin(float, float)` | Matching | 97.64% | 176 |
 | `cSpinControl::getInvertScale(void) const` | Partial | 93.92% | 104 |
@@ -5364,12 +5366,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/dangerman`
 
-3 matching, 0 partial, 5 not started (8 total)
+4 matching, 0 partial, 4 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cDangerMan::Reset` | Matching | 97.50% | 160 |
 | `cDangerMan::cDangerMan(cAI *)` | Matching | 97.37% | 152 |
+| `cDangerMan::AddDangerVolume(tResourceID &, int)` | Matching | 96.43% | 112 |
 | `cDangerMan::GetRiderDangerLevel(int) const` | Matching | 83.33% | 24 |
 
 ### `ai/focusbox`
@@ -5962,13 +5965,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintreward`
 
-13 matching, 0 partial, 19 not started (32 total)
+14 matching, 0 partial, 18 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBERewardInterface::countOwnedRewards(int, char const *) const` | Matching | 100.00% | 96 |
 | `cBERewardInterface::getNumOwnedCheatChars(int, int) const` | Matching | 100.00% | 64 |
 | `cBERewardInterface::isMountainConquered(int, int) const` | Matching | 100.00% | 192 |
+| `cBERewardInterface::buyPoster(int, int, int, bool) const` | Matching | 98.65% | 296 |
 | `cBERewardInterface::buySong(int, int, int, bool) const` | Matching | 97.92% | 192 |
 | `cBERewardInterface::getNumOwnedRewards(int, int, int) const` | Matching | 97.38% | 168 |
 | `cBERewardInterface::isPeakCompleted(int, int, int) const` | Matching | 97.22% | 144 |
@@ -7997,11 +8001,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/parentmodifier`
 
-2 matching, 0 partial, 5 not started (7 total)
+3 matching, 0 partial, 4 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cParentModifier::cParentModifier(tInstanceRecord *, int, t4Vector const &)` | Matching | 100.00% | 88 |
+| `cMagnetModifier::cMagnetModifier(tInstanceRecord *, t4Matrix const &, float, float)` | Matching | 99.97% | 120 |
 | `cPositionModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 92.86% | 56 |
 
 ### `object/particlenode`
@@ -8479,7 +8484,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replay`
 
-36 matching, 2 partial, 17 not started (55 total)
+37 matching, 2 partial, 16 not started (55 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8507,6 +8512,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::endMarkInstantReplay(tRiderStats const *, bool)` | Matching | 99.97% | 120 |
 | `cReplay::setupGameCamerasOnExitInstantReplay` | Matching | 99.93% | 56 |
 | `cReplay::addCache` | Matching | 99.62% | 104 |
+| `cReplay::stopReplay` | Matching | 98.08% | 208 |
 | `cReplay::cancelMarkInstantReplay` | Partial | 97.83% | 48 |
 | `cReplay::init` | Matching | 97.62% | 168 |
 | `cReplay::freeOneReplayFrame` | Matching | 97.37% | 152 |
