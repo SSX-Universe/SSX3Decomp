@@ -147,7 +147,28 @@ void cUIListBox::setCurrentEntryByIndex(unsigned char index)
 
 INCLUDE_ASM("ui/uilistbox", func_0039A7C8);
 
-INCLUDE_ASM("ui/uilistbox", cUIListBox_setEntryByAsciiString);
+INCLUDE_ASM("ui/uilistbox", setEntryByAsciiString__10cUIListBoxUcPCcPv);
+#ifdef SKIP_ASM
+void cUIListBox::setEntryByAsciiString(unsigned char index, const char* ascii, void* data)
+{
+    int length = strlen(ascii) + 1;
+    unsigned short* unicode = const_cast<unsigned short*>(mpEntries[index].mpString);
+    if (unicode) {
+        // The buffer is dropped when the new length is below its size, and the size is never stored here.
+        if (length < mpEntries[index].mUnicodeBufferSize) {
+            delete[] unicode;
+            unicode = 0;
+        }
+    }
+    if (!unicode) {
+        unicode = new ("UIListBoxEntry", 0x100, 0) unsigned short[length];
+    }
+    UIAsciiToUnicode(unicode, ascii);
+    mpEntries[index].mpString = unicode;
+    mpEntries[index].mpAsciiString = ascii;
+    mpEntries[index].mpData = data;
+}
+#endif
 
 INCLUDE_RODATA("ui/uilistbox", D_00493DC0);
 
