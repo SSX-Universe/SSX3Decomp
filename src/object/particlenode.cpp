@@ -1,6 +1,7 @@
 #include "common.h"
 #include "replay/frameptr.h"
 #include "bx/memman.h"
+#include "realmem.h"
 #include "object/particlenode.h"
 #include "object/modifierblock.h"
 #include "render/particle.h"
@@ -153,6 +154,18 @@ void cMultiParticleMan::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/particlenode", readFromReplayFrame__17cMultiParticleManP14cBxReplayFrame);
 
 INCLUDE_ASM("object/particlenode", __14cMultiParticleP13tParticleDatai);
+#ifdef SKIP_ASM
+cMultiParticle::cMultiParticle(tParticleData* data, int maxInst)
+{
+    MaxInst = maxInst;
+    NumInst = 0;
+    Particle = new ("Particle", 0x20000000, 0) tParticleData;
+    MEM_copy(Particle, data, sizeof(tParticleData));
+    setupMultiParticle();
+    BoundBox = Emitter->BoundBox;
+    Offset = t4Vector(Emitter->Emitter.Position.x, Emitter->Emitter.Position.y, Emitter->Emitter.Position.z, 0.0f);
+}
+#endif
 
 INCLUDE_ASM("object/particlenode", __14cMultiParticleP14cBxReplayFrame);
 

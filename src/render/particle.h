@@ -29,7 +29,9 @@ struct tParticleEmitter {
     /* 0x20 */ float SizeFinalDelta;
     /* 0x24 */ char Unknown24[0x28];
     /* 0x4C */ float Damp;
-    /* 0x50 */ char Unknown50[0x90];
+    /* 0x50 */ char Unknown50[0x60];
+    /* 0xB0 */ t4Vector Position; // the emitter's position (cStaticEmitter::getPosition in the PSP build)
+    /* 0xC0 */ char UnknownC0[0x20];
     /* 0xE0 */ t4Vector Xi;
     /* 0xF0 */ char UnknownF0[0x60];
 };

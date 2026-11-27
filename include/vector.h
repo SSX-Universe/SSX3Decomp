@@ -37,6 +37,14 @@ struct __attribute__((aligned(16))) t4Vector {
     /* 0x8 */ float z;
     /* 0xC */ float w;
 
+    t4Vector(float x_, float y_, float z_, float w_)
+    {
+        x = x_;
+        y = y_;
+        z = z_;
+        w = w_;
+    }
+
     static const t4Vector Origin; // (0, 0, 0, 1); t4vect::Origin in the PSP build
     static const t4Vector Zero;   // (0, 0, 0, 0)
     static const t4Vector XAxis;  // (1, 0, 0, 0)
