@@ -2,6 +2,7 @@
 #include "object/objnode.h"
 #include "replay/replay.h"
 #include "replay/frame.h"
+#include "realmem.h"
 
 INCLUDE_ASM("replay/frame", clearFrame__12cReplayFrame);
 #ifdef SKIP_ASM
@@ -19,6 +20,26 @@ void cReplayFrame::clearFrame()
 #endif
 
 INCLUDE_ASM("replay/frame", loadFrame__12cReplayFramePPc);
+#ifdef SKIP_ASM
+bool cReplayFrame::loadFrame(char** data)
+{
+    tReplayFrameSave* src = reinterpret_cast<tReplayFrameSave*>(*data);
+    *data += sizeof(tReplayFrameSave);
+    tReplayFrameSave save;
+    MEM_copy(&save, src, sizeof(save));
+    Size = save.Size;
+    FrameStartTick = save.FrameStartTick;
+    FrameEndTick = save.FrameEndTick;
+    FrameType = save.FrameType;
+    Ranking[0] = save.Ranking[0];
+    Ranking[1] = save.Ranking[1];
+    Ranking[2] = save.Ranking[2];
+    Ranking[3] = save.Ranking[3];
+    loadBlock(data, &src->Data);
+    putFrameBlock(true);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("replay/frame", setRanking__12cReplayFrameii);
 #ifdef SKIP_ASM
