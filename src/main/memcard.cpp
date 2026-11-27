@@ -58,6 +58,38 @@ bool cMCOverlayManager::hasCardStatusCriticalError()
 #endif
 
 INCLUDE_ASM("main/memcard", readSetFileType__17cMCOverlayManager11tMCFileType);
+#ifdef SKIP_ASM
+// Sets up for loading a file of this type: how many files and how much data to expect, and the name pattern
+// to look for.
+void cMCOverlayManager::readSetFileType(tMCFileType type)
+{
+    unsigned short prefix[256];
+    unsigned short fileName[256];
+    unsigned short format[256];
+    mFileType = type;
+    SetAction(kMCOVAction_DeviceSelect);
+    mSaveProfileID = -1;
+    mSave = false;
+    if (mFileType == kMCFileType_Replay) {
+        mMaxFiles = 4;
+        mpMemCard->SetDataSize(0x80000);
+    } else if (mFileType == kMCFileType_Profile) {
+        mMaxFiles = 6;
+        cBESaveInterface* save = static_cast<cBESaveInterface*>(cBE::getBE()->getInterface(kInt_Save));
+        int size = save->getSaveProfileSize();
+        mpMemCard->SetDataSize(size);
+    } else {
+        mMaxFiles = 1;
+        cBESaveInterface* save = static_cast<cBESaveInterface*>(cBE::getBE()->getInterface(kInt_Save));
+        int size = save->getSaveGameSize();
+        mpMemCard->SetDataSize(size);
+    }
+    strcpy(format, "%s-%s*");
+    func_00241AA0(prefix, sizeof(prefix));
+    getFileName(mFileType, fileName, 256);
+    sprintf(mMatch, format, prefix, fileName);
+}
+#endif
 
 INCLUDE_ASM("main/memcard", readFile__17cMCOverlayManageriPci);
 #ifdef SKIP_ASM
