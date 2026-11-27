@@ -193,3 +193,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_001D2150` (cFEStatePreviewReward member, fe/festaterewards): takes a reward picture's texture file name and stores
   func_0019DA10's result in mTextureFileIndex (0x6C).
 - `func_0029D8E0` (cSSXAudio member): called by cWScriptMission::processComplete after the mission ends.
+- intersect/tree: `D_004FF640`, eight t4Vectors that `SphereTree::init` copies into `axis`.
