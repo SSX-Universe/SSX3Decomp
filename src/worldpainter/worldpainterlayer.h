@@ -16,6 +16,7 @@ struct tWPRegion {
 class cWorldPainterLayer {
 public:
     // The region index at a position, or -1 for none.
+    void resolve();
     int getQuadTreeContents(float x, float y) const;
     tWPRegion* getRegion(int index) { return &m_pRegions[index]; }
 

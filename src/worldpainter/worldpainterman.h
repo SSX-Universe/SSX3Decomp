@@ -4,6 +4,7 @@
 #include "common.h"
 
 class cWorldPainterQuery;
+class cWorldPainterLayer;
 struct tWorldPainterRegionType;
 
 // The head of a section's world painter data. Size 0x8.
@@ -18,6 +19,9 @@ public:
     cWorldPainterSection();
     ~cWorldPainterSection();
     void unload();
+    void resolve();
+    cWorldPainterLayer** getWPLayers() { return reinterpret_cast<cWorldPainterLayer**>(m_pWPHeader + 1); }
+    int getNumWPLayers() const { return m_pWPHeader->m_iNumLayers; }
 
     /* 0x0 */ short m_iState;
     /* 0x2 */ short m_iStreamed;
