@@ -295,6 +295,26 @@ void cBXScriptEngine::ResetInstVars()
 #endif
 
 INCLUDE_ASM("scripter/bxscriptengine", UpdatePendingRequestState__15cBXScriptEngineP18tScriptRequestInfo);
+#ifdef SKIP_ASM
+// Once a waiting request's script data is there, readies a player for it and locks the script.
+void cBXScriptEngine::UpdatePendingRequestState(tScriptRequestInfo* request)
+{
+    tBXScriptState* script = &mpScriptDatabase[request->loadingScriptIndex];
+    if (script->pScriptData != 0) {
+        request->data.animFields.animScriptIndex = request->loadingScriptIndex;
+        request->loadPending = 0;
+        request->loadingScriptIndex = -1;
+        request->state = keScriptRequestState_Ready;
+        request->pPlayer = mpInSeq->GetPlayer(mpInSeq->ReadyPlayer(script->pScriptData));
+        request->pPlayer->SetUserData(request);
+        if (request->playSpeedRequest > 0.0f) {
+            request->pPlayer->SetPlaySpeed(request->playSpeedRequest);
+            request->playSpeedRequest = 0.0f;
+        }
+        script->numLocks++;
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/bxscriptengine", OnInSeqPlay__15cBXScriptEngineP17cScriptPlayerMain);
 
