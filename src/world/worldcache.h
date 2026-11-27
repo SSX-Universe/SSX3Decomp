@@ -86,16 +86,6 @@ public:
     static tWorldBlockMemType m_BlockMemType[kWBlockMem_Num];
 };
 
-// The kinds of streamed data (PSP names); only the ones used by decompiled code are declared.
-enum eBxStreamDataType {
-    kBxStreamData_Material = 0,
-    kBxStreamData_Patch = 1,
-    kBxStreamData_Model = 2,
-    kBxStreamData_Instance = 3,
-    kBxStreamData_Spline = 8,
-    kBxStreamData_Num = 28,
-};
-
 // One cached resource: a reference count and the resource's address divided by 4 (0 if not loaded).
 struct tWorldCacheDataTag {
     /* 0x0 */ unsigned int m_bfuiRefCnt : 8;
@@ -119,6 +109,20 @@ public:
     {
         int tag = m_pCacheTable[type].m_pDataTag[index].m_bfuiMemLoc;
         return tag ? TAG24toADD32(tag) : 0;
+    }
+
+    // Drops a reference; the last one returns the resource's address and (with clear) forgets it.
+    void* testDecrement(eBxStreamDataType type, unsigned int index, bool clear)
+    {
+        tWorldCacheDataTag* tag = &m_pCacheTable[type].m_pDataTag[index];
+        if (--tag->m_bfuiRefCnt == 0) {
+            int location = tag->m_bfuiMemLoc;
+            if (clear) {
+                tag->m_bfuiMemLoc = 0;
+            }
+            return TAG24toADD32(location);
+        }
+        return 0;
     }
 
     /* 0x00 */ char* m_pCacheTableMem;

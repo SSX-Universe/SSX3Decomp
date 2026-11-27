@@ -383,4 +383,32 @@ INCLUDE_ASM("world/worldcache", addBxStreamDataTest__11cWorldCacheUi17eBxStreamD
 INCLUDE_ASM("world/worldcache", addBxStreamDataSubmit__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDPc);
 
 INCLUDE_ASM("world/worldcache", removeBxStreamData__11cWorldCacheUi17eBxStreamDataTypeG11tResourceID);
+#ifdef SKIP_ASM
+// 92.48%: the resource address lands in a3 instead of a0. See docs/problematic_functions.md.
+// Releases one of a page's references to a resource; the last one unresolves it, and the memory it hands
+// back is freed if the resource is a shared one (section 0xFF).
+void cWorldCache::removeBxStreamData(unsigned int page, eBxStreamDataType type, tResourceID id)
+{
+    unsigned int section = id.m_Section;
+    unsigned int index = id.m_Index;
+    cWorldCacheTable* table;
+    if (section == 0xFF) {
+        table = m_pSharedCacheTable;
+    } else {
+        table = m_pSectionCacheTable[section];
+    }
+    char* data = static_cast<char*>(table->testDecrement(type, index, true));
+    if (data) {
+        char* memory;
+        if (data == cStreamMan::NULLCHUNK()) {
+            memory = mp_ChunkResolve->unresolve(type, id, 0);
+        } else {
+            memory = mp_ChunkResolve->unresolve(type, id, data);
+        }
+        if (memory && section == 0xFF) {
+            delete[] memory;
+        }
+    }
+}
+#endif
 

@@ -4,6 +4,7 @@
 #include "common.h"
 #include "vector.h"
 #include "object/instancenode.h"
+#include "world/streamman.h"
 
 struct tParticleVolumeRecord;
 struct tTextureFlipRecord;
@@ -206,7 +207,7 @@ public:
     virtual ~cChunkResolve() {}
     virtual void init();
     virtual char* resolve();
-    virtual char* unresolve();
+    virtual char* unresolve(eBxStreamDataType type, tResourceID id, char* data);
     virtual bool resolveModel(tModelRecord* model);
     virtual bool resolveModelHeirarchy(tModelRecord* model);
     virtual bool resolveMesh(tMeshRecord* mesh, tModelRecord* model);

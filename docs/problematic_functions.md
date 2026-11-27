@@ -421,3 +421,11 @@ Same instructions as retail except the section byte lands in v1 (retail v0) and 
 result's Int) is scheduled after the `sll` (retail before it). Tried: table as pointer, const pointer or
 reference, a getGlobalTable inline, the section through a local/getter/cast, the cLunoVar ctor store order
 and initialiser list, an empty inline cLunoVM ctor, and declaring the table before the result.
+
+## cWorldCache::removeBxStreamData (world/worldcache, 0x003A8E20) - 92.48%
+
+Same logic and instructions; retail keeps the testDecrement result in a0 and copies it to a3 for the second
+unresolve call, while our compiler puts it in a3 from the start (so `this` moves to t0 and one move
+disappears), and the prologue's first two instructions swap. Tried: the tag as pointer/reference/index
+expression, a result variable, void* data, ternary calls, declaring data in the if, a copy of data, and
+id.m_Index inline.
