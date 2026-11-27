@@ -40,6 +40,8 @@ public:
     void setUserNum(char userNum);
     unsigned char getMode() const { return mMode; }
     bool isPopup() const { return mIsPopup; }
+    void setPopup(bool isPopup) { mIsPopup = isPopup; }
+    void incrementPopup() { mHasPopup++; }
     bool isEnabled() const { return mEnabled; }
     bool isExplicit() const { return mExplicit; }
     void setPushCheck(bool pushCheck) { mPushCheck = pushCheck; }

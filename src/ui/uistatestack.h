@@ -17,6 +17,7 @@ public:
     void push(cUIState* state);
     void pushCheck(cUIState* state);
     void pushExplicit(cUIState* state);
+    void pushPopup(cUIState* state);
 
     /* 0x00 */ cList mStack;
     /* 0x1C */ cList mExplicitStack;
