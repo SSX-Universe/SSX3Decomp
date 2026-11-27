@@ -85,6 +85,7 @@ public:
     };
 
     void recursiveFlushPages(tBxBSPNode* node);
+    void recursiveIsEmptyPages(tBxBSPNode* node, bool& isEmpty);
     bool init(tStreamDataHeader* pHeader, cWorldCache* pWorldCache);
     void reset();
     void setFocus(eStreamFocusID id, const t4Vector& pos, float radius);

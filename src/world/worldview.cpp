@@ -125,6 +125,27 @@ void cWorldView::recursiveFlushPages(tBxBSPNode* node)
 #endif
 
 INCLUDE_ASM("world/worldview", recursiveIsEmptyPages__10cWorldViewP10tBxBSPNodeRb);
+#ifdef SKIP_ASM
+// Clears isEmpty if any page under node still holds data.
+void cWorldView::recursiveIsEmptyPages(tBxBSPNode* node, bool& isEmpty)
+{
+    if (!isEmpty) {
+        return;
+    }
+    if (node->m_pHull) {
+        if (!mp_WorldCache->isPageEmpty(node->m_pHull->m_uiHullIndex)) {
+            isEmpty = false;
+            return;
+        }
+    }
+    if (node->m_pFront) {
+        recursiveIsEmptyPages(node->m_pFront, isEmpty);
+    }
+    if (node->m_pBack && isEmpty) {
+        recursiveIsEmptyPages(node->m_pBack, isEmpty);
+    }
+}
+#endif
 
 INCLUDE_ASM("world/worldview", setFocus__10cWorldView14eStreamFocusIDRC8t4Vectorf);
 #ifdef SKIP_ASM
