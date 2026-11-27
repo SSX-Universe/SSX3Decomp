@@ -31,6 +31,7 @@ public:
     int GetFileStatus(int fileNum);
     int GetFreeAsyncFile();
     void SetFileStatus(int fileNum, int status);
+    void LoadDataFile(int fileNum);
     void Load3PeakPic(int fileNum, bool isAsync);
     void Load1PeakPic(int peak, int fileNum, bool isAsync);
     void LoadLocationPic(eBELocationID location, int fileNum, bool isAsync);
