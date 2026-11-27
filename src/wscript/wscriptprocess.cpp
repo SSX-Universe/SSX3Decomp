@@ -11,6 +11,13 @@
 INCLUDE_ASM("wscript/wscriptprocess", __15cWScriptProcessP11cWScriptManUiPC19tWScriptProcessData);
 
 INCLUDE_ASM("wscript/wscriptprocess", _$_15cWScriptProcess);
+#ifdef SKIP_ASM
+cWScriptProcess::~cWScriptProcess()
+{
+    delete[] Tasks;
+    delete Local;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", update__15cWScriptProcess);
 #ifdef SKIP_ASM
