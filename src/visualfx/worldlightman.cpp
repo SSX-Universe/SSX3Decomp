@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "visualfx/renderstateman.h"
 #include "visualfx/worldlightman.h"
 #include "eamath.h"
@@ -33,6 +34,32 @@ cWorldLightMan::~cWorldLightMan()
 #endif
 
 INCLUDE_ASM("visualfx/worldlightman", initLightCache__14cWorldLightMan);
+#ifdef SKIP_ASM
+void cWorldLightMan::initLightCache()
+{
+    unsigned int i;
+    for (i = 0; i < 8; i++)
+    {
+        OverlapNodeList[i].RID = 0xFFFFFFFF;
+        OverlapNodeList[i].iTick = 0;
+        OverlapNodeList[i].pOverlapList = new ("RTLOverlapList", 0x20000000, 0) cOverlapList(m_pNash);
+    }
+    for (i = 0; i < 32; i++)
+    {
+        LightCacheArray[i].iTick = 0;
+        LightCacheArray[i].RID = 0xFFFFFFFF;
+        LightCacheArray[i].pos = t4Vector::Zero;
+        LightCacheArray[i].pOverlapNode = 0;
+        LightCacheArray[i].pNext = 0;
+        LightCacheArray[i].pPrev = 0;
+    }
+    m_uiNumLightCacheEntry = 0;
+    for (i = 0; i < 32; i++)
+    {
+        LightCacheHashTable[i] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/worldlightman", purgeLightCache__14cWorldLightMan);
 #ifdef SKIP_ASM

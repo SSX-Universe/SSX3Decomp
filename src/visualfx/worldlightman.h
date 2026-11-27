@@ -19,12 +19,18 @@ struct tOverlapListNode {
     /* 0x30 */ cOverlapList* pOverlapList;
 };
 
-// A cached light result. Size 0x180 on the PS2 (0x90 in the PSP build); only the ID is declared.
+// A cached light result. Size 0x180 on the PS2 (0x90 in the PSP build, whose member names these are).
 struct tLightCacheEntry {
     tLightCacheEntry() { RID = 0xFFFFFFFF; }
 
     /* 0x000 */ unsigned int RID; // tResourceID::m_ID
-    /* 0x004 */ char Unknown004[0x17C];
+    /* 0x004 */ int iTick;
+    /* 0x008 */ char Unknown008[0xA8]; // includes RTlightInfo (PSP)
+    /* 0x0B0 */ t4Vector pos;
+    /* 0x0C0 */ tOverlapListNode* pOverlapNode;
+    /* 0x0C4 */ char Unknown0C4[0xAC]; // includes ObjIrradiance (PSP)
+    /* 0x170 */ tLightCacheEntry* pNext;
+    /* 0x174 */ tLightCacheEntry* pPrev;
 };
 
 // Lights the world's instances. Same offsets as the PSP build so far. Only the members used by decompiled code
@@ -47,6 +53,8 @@ public:
     /* 0x08 */ char Unknown08[0x8];
     /* 0x10 */ tOverlapListNode OverlapNodeList[8];
     /* 0x210 */ tLightCacheEntry LightCacheArray[32];
+    /* 0x3210 */ tLightCacheEntry* LightCacheHashTable[32];
+    /* 0x3290 */ unsigned int m_uiNumLightCacheEntry;
 };
 
 #endif /* VISUALFX_WORLDLIGHTMAN_H */
