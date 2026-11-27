@@ -202,6 +202,7 @@ public:
         return mp_DataHeader->m_pSection[section].m_iTable[kBxStreamData_Instance];
     }
     bool isSectionLoaded(unsigned int section) { return m_WorldView.isSectionLoaded(section); }
+    void activateSection(unsigned int section) { m_WorldView.activateSection(section); }
     unsigned int getNumPatches(unsigned int section) const
     {
         return mp_DataHeader->m_pSection[section].m_iTable[kBxStreamData_Patch];
@@ -277,6 +278,11 @@ inline int cWorld::getNumInstances(unsigned int section) const
 inline unsigned int cWorld::getNumSections()
 {
     return m_pWorldCache->getNumSections();
+}
+
+inline void cWorld::activateSection(unsigned int section)
+{
+    m_pWorldCache->activateSection(section);
 }
 
 inline bool cWorld::isSectionLoaded(unsigned int section)

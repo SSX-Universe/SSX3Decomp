@@ -8,6 +8,7 @@
 #include "main/ssxapp.h"
 #include "ai/ai.h"
 #include "render/irradiance.h"
+#include "world/worldcache.h"
 
 INCLUDE_ASM("main/sectionman", __11cSectionManP5cGame);
 #ifdef SKIP_ASM
@@ -96,6 +97,48 @@ void cSectionMan::loadSection(eBESectionID id)
 #endif
 
 INCLUDE_ASM("main/sectionman", activateSection__11cSectionMan12eBESectionID);
+#ifdef SKIP_ASM
+// Activates a loaded section (1 or 5 becomes 2). 0, 7 and 3 become 4 and 6 becomes 8, which activate once
+// the section has loaded.
+// 98.56%: byte-identical apart from splat symbolization. See docs/problematic_functions.md.
+void cSectionMan::activateSection(eBESectionID id)
+{
+    if (mSectionMap[id].iWorldSectionID >= 0) {
+        bool changed = false;
+        switch (mSectionMap[id].State) {
+        case 0:
+            mSectionMap[id].State = 4;
+            changed = true;
+            break;
+        case 7:
+            mSectionMap[id].State = 4;
+            changed = true;
+            break;
+        case 3:
+            mSectionMap[id].State = 4;
+            changed = true;
+            break;
+        case 6:
+            mSectionMap[id].State = 8;
+            changed = true;
+            break;
+        case 1:
+        case 5:
+            mSectionMap[id].State = 2;
+            mpGame->getWorld()->activateSection(mSectionMap[id].iWorldSectionID);
+            changed = true;
+            break;
+        case 2:
+        case 4:
+        case 8:
+            break;
+        }
+        if (changed) {
+            addActiveEvent(id);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", unloadSection__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM

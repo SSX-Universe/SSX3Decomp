@@ -447,4 +447,9 @@ Same behaviour. Only the `mState < kGameComm_GameOver` part differs: retail clea
 plain expression, `!(a && b)`, `!(state >= GameOver)`, `state <= GameActive`, `? true : false`, `!= false`,
 ternaries over the whole condition, if/else forms, a local `bool` flag and an inline helper (all 79-90%, or
 no better than 93.98%).
+## cSectionMan::activateSection (main/sectionman, `activateSection__11cSectionMan12eBESectionID`): 98.56%
+
+check_func reports four rows (apart from the trailing nop), but the instruction words are the same: where a
+case reuses the `lui` of `mSectionMap` from a register, splat leaves the low half as the number 0x2168, while
+ours is `%lo(_11cSectionMan$mSectionMap)` (0x00442168), so objdiff compares an immediate with a relocation.
 
