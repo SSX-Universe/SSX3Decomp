@@ -149,6 +149,7 @@ public:
     void getStringSize(cUIText* text, tRect* rect);
     void setPrivateDefaultOption(cUIMenu* menu, int option, ePopupType type);
     void setTextString(cUIText* text, const tPopupElement* element);
+    void setTextString(cBXString& string, cUIText* text);
 
     /* 0x048 */ char Unknown048[0x24];
     /* 0x06C */ cUIMenu* mpMenu;
