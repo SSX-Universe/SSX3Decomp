@@ -17,6 +17,8 @@
 #include "main/game.h"
 #include "be/beintreward.h"
 #include "string.h"
+#include "ai/riderhandler.h"
+#include "be/beintecon.h"
 
 INCLUDE_ASM("ai/ridermetrix", __6cHUDFX);
 #ifdef SKIP_ASM
@@ -598,6 +600,465 @@ void cRiderMetrix::update()
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", updateStaticHUD__12cRiderMetrix);
+#ifdef SKIP_ASM
+int func_001298C8(); // see docs/unnamed_symbols.md
+
+// rateslide in the PSP build; inlined on PS2. Moves current towards target by at most step.
+static inline float rateslide(float target, float current, float step)
+{
+    float result;
+    if (target + step < current)
+    {
+        result = current - step;
+    }
+    else if (current < target - step)
+    {
+        result = current + step;
+    }
+    else
+    {
+        result = target;
+    }
+    return result;
+}
+
+static inline int rateslide(int target, int current, int step)
+{
+    int result;
+    if (target + step < current)
+    {
+        result = current - step;
+    }
+    else if (current < target - step)
+    {
+        result = current + step;
+    }
+    else
+    {
+        result = target;
+    }
+    return result;
+}
+
+// Refreshes the effects that stay on screen: the trick in progress, the spin dial and zones, the boost and uber
+// meters, the combo, the points and the cash.
+void cRiderMetrix::updateStaticHUD()
+{
+    const float kPi = 3.141593f;
+    if (!HUDfx)
+    {
+        return;
+    }
+    int trickPoints = getCurTrickPoints();
+    if (trickPoints > 0)
+    {
+        addHUDfx(kHFX_PotentialPoints, trickPoints, -1.0f, calcTrickLevel(trickPoints));
+        cAudioInterface::bxAudio()->func_0029A7D8(Rider, trickPoints);
+    }
+    if (Rider->getControlState() == CS_Wipeout && Rider->RiderHandler->WipeoutControl.canRecover())
+    {
+        HUDfx[kHFX_WipeoutRecover].setAsync(kHFX_WipeoutRecover, 0,
+                                            Rider->RiderHandler->WipeoutControl.RecoverPercent <? 1.0f, 0);
+    }
+    else
+    {
+        removeHUDfx(kHFX_WipeoutRecover);
+    }
+    removeHUDfx(kHFX_StyleZoneR);
+    removeHUDfx(kHFX_StyleZoneUR);
+    removeHUDfx(kHFX_StyleZoneU);
+    removeHUDfx(kHFX_StyleZoneUL);
+    removeHUDfx(kHFX_StyleZoneL);
+    removeHUDfx(kHFX_StyleZoneDL);
+    removeHUDfx(kHFX_StyleZoneD);
+    removeHUDfx(kHFX_StyleZoneDR);
+    if (Rider->getControlState() != CS_Prewind && Rider->getControlState() != CS_Spin)
+    {
+        removeHUDfx(kHFX_StyleMeter);
+        removeHUDfx(kHFX_StylePointer);
+        removeHUDfx(kHFX_StyleMultiplier);
+        removeHUDfx(kHFX_StyleLabel);
+    }
+    else
+    {
+        bool noInput = false;
+        float inputAngle;
+        if (Rider->getControlState() == CS_Prewind)
+        {
+            inputAngle = Rider->RiderHandler->PrewindControl.func_0012F118(noInput);
+        }
+        else
+        {
+            inputAngle = Rider->RiderHandler->SpinControl.func_001360C8(noInput);
+        }
+        if (noInput)
+        {
+            removeHUDfx(kHFX_StylePointer);
+        }
+        else
+        {
+            float wobble = EA::Math::fCos(func_001298C8() * (kPi / 30.0f));
+            float dial = inputAngle * (1.0f / 6.2831855f) + wobble * 0.03f;
+            if (dial < 0.0f)
+            {
+                dial += 1.0f;
+            }
+            if (!HUDfx[kHFX_StylePointer].isFree())
+            {
+                float shown = HUDfx[kHFX_StylePointer].CurDecay / HUDfx[kHFX_StylePointer].MaxDecay;
+                float delta = shown - dial;
+                if (delta > 0.5f)
+                {
+                    dial = rateslide(dial, shown - 1.0f, 2.0f / 60.0f);
+                    if (dial < 0.0f)
+                    {
+                        dial += 1.0f;
+                    }
+                }
+                else if (delta < -0.5f)
+                {
+                    dial = rateslide(dial, shown + 1.0f, 2.0f / 60.0f);
+                    if (dial > 1.0f)
+                    {
+                        dial -= 1.0f;
+                    }
+                }
+                else
+                {
+                    dial = rateslide(dial, shown, 2.0f / 60.0f);
+                }
+            }
+            HUDfx[kHFX_StylePointer].setAsync(kHFX_StylePointer, 0, dial, 0);
+        }
+        if (Rider->getControlState() == CS_Prewind)
+        {
+            if (noInput)
+            {
+                removeHUDfx(kHFX_StyleMeter);
+            }
+            else
+            {
+                addHUDfx(kHFX_StyleMeter, 0, -1.0f, 0);
+            }
+        }
+        else
+        {
+            bool noSpin = false;
+            float spinAngle = Rider->RiderHandler->SpinControl.func_00135F70(noSpin);
+            if (noSpin)
+            {
+                removeHUDfx(kHFX_StyleMeter);
+                removeHUDfx(kHFX_StylePointer);
+                removeHUDfx(kHFX_StyleMultiplier);
+                removeHUDfx(kHFX_StyleLabel);
+            }
+            else
+            {
+                addHUDfx(kHFX_StyleMeter, 0, -1.0f, 0);
+                eHUDFXID invertZone1 = kHFX_Null;
+                eHUDFXID invertZone2 = kHFX_Null;
+                eHUDFXID offAxisZone1 = kHFX_Null;
+                eHUDFXID offAxisZone2 = kHFX_Null;
+                eHUDFXID zone;
+                if (EA::Math::fAbs(spinAngle) > kPi * 0.875f)
+                {
+                    zone = kHFX_StyleZoneR;
+                }
+                else if (spinAngle > kPi * 0.625f)
+                {
+                    zone = kHFX_StyleZoneDR;
+                    invertZone1 = kHFX_StyleZoneDL;
+                    invertZone2 = kHFX_StyleZoneD;
+                    offAxisZone1 = kHFX_StyleZoneUR;
+                    offAxisZone2 = kHFX_StyleZoneR;
+                }
+                else if (spinAngle > kPi * 0.375f)
+                {
+                    zone = kHFX_StyleZoneD;
+                }
+                else if (spinAngle > kPi * 0.125f)
+                {
+                    zone = kHFX_StyleZoneDL;
+                    invertZone1 = kHFX_StyleZoneDR;
+                    invertZone2 = kHFX_StyleZoneD;
+                    offAxisZone1 = kHFX_StyleZoneUL;
+                    offAxisZone2 = kHFX_StyleZoneL;
+                }
+                else if (spinAngle < -(kPi * 0.625f))
+                {
+                    zone = kHFX_StyleZoneUR;
+                    invertZone1 = kHFX_StyleZoneUL;
+                    invertZone2 = kHFX_StyleZoneU;
+                    offAxisZone1 = kHFX_StyleZoneDR;
+                    offAxisZone2 = kHFX_StyleZoneR;
+                }
+                else if (spinAngle < -(kPi * 0.375f))
+                {
+                    zone = kHFX_StyleZoneU;
+                }
+                else if (spinAngle < -(kPi * 0.125f))
+                {
+                    zone = kHFX_StyleZoneUL;
+                    invertZone1 = kHFX_StyleZoneUR;
+                    invertZone2 = kHFX_StyleZoneU;
+                    offAxisZone1 = kHFX_StyleZoneDL;
+                    offAxisZone2 = kHFX_StyleZoneL;
+                }
+                else
+                {
+                    zone = kHFX_StyleZoneL;
+                }
+                float invertScale = Rider->RiderHandler->SpinControl.func_00136100();
+                float offAxisScale = Rider->RiderHandler->SpinControl.func_00136168();
+                HUDfx[zone].setAsync(zone, 0, 1.0f, 0);
+                if (invertZone1 != kHFX_Null)
+                {
+                    HUDfx[invertZone1].setAsync(invertZone1, 0, invertScale, 1);
+                }
+                if (invertZone2 != kHFX_Null)
+                {
+                    HUDfx[invertZone2].setAsync(invertZone2, 0, invertScale, 1);
+                }
+                if (offAxisZone1 != kHFX_Null)
+                {
+                    HUDfx[offAxisZone1].setAsync(offAxisZone1, 0, offAxisScale, 2);
+                }
+                if (offAxisZone2 != kHFX_Null)
+                {
+                    HUDfx[offAxisZone2].setAsync(offAxisZone2, 0, offAxisScale, 2);
+                }
+                int shownLabel = 0;
+                if (!HUDfx[kHFX_StyleLabel].isFree())
+                {
+                    shownLabel = HUDfx[kHFX_StyleLabel].Data;
+                }
+                int label = 0;
+                if (!noInput)
+                {
+                    float diff = minradian(spinAngle - inputAngle);
+                    float styleMult = 0.0f;
+                    float absDiff = EA::Math::fAbs(diff);
+                    if (absDiff > kPi * 0.875f)
+                    {
+                        addHUDfx(kHFX_StyleLabel, "STALLED!", -1.0f, 1);
+                        label = 1;
+                        if (EA::Math::fAbs(spinAngle) > kPi * 0.875f || EA::Math::fAbs(spinAngle) < kPi * 0.125f)
+                        {
+                            styleMult = 1.0f;
+                        }
+                        else
+                        {
+                            styleMult = 2.0f;
+                            if (EA::Math::fAbs(spinAngle) > kPi * 0.375f && EA::Math::fAbs(spinAngle) < kPi * 0.625f)
+                            {
+                                styleMult = 5.0f;
+                            }
+                        }
+                    }
+                    else if (absDiff > kPi * 0.375f)
+                    {
+                        float side = diff * spinAngle;
+                        if ((side > 0.0f && EA::Math::fAbs(spinAngle) > kPi * 0.5f) || (side < 0.0f && EA::Math::fAbs(spinAngle) < kPi * 0.5f))
+                        {
+                            if (offAxisScale > 0.1f)
+                            {
+                                addHUDfx(kHFX_StyleLabel, "OFF-AXIS!", -1.0f, 2);
+                                styleMult = 3.0f;
+                                label = 2;
+                            }
+                        }
+                        else if (invertScale > 0.1f)
+                        {
+                            addHUDfx(kHFX_StyleLabel, "INVERTED!", -1.0f, 3);
+                            styleMult = 2.0f;
+                            label = 3;
+                        }
+                    }
+                    else if (absDiff > kPi * 0.125f)
+                    {
+                        float absInput = EA::Math::fAbs(inputAngle);
+                        if (absInput < kPi * 0.25f || absInput > kPi * 0.75f)
+                        {
+                            addHUDfx(kHFX_StyleLabel, "LATE SPIN!", -1.0f, 4);
+                            styleMult = 1.0f;
+                            label = 4;
+                        }
+                        else
+                        {
+                            styleMult = 2.0f;
+                            addHUDfx(kHFX_StyleLabel, "LATE FLIP!", -1.0f, 5);
+                            label = 5;
+                        }
+                    }
+                    if (styleMult == 0.0f)
+                    {
+                        removeHUDfx(kHFX_StyleMultiplier);
+                        removeHUDfx(kHFX_StyleLabel);
+                    }
+                    else
+                    {
+                        addHUDfx(kHFX_StyleMultiplier, static_cast<int>(styleMult), -1.0f, 0);
+                        CurTrickStylePower += styleMult * (0.05f / 60.0f);
+                        if (label != shownLabel)
+                        {
+                            int stylePoints = getCurTrickStyleSubPoints();
+                            int bonusPoints = CurTrickBonusPoints + stylePoints;
+                            HUDfx[kHFX_PotentialBonusPoints].setAsync(kHFX_PotentialBonusPoints, bonusPoints, 0.0f,
+                                                                      stylePoints);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    float potentialPower;
+    if (HUDfx[kHFX_PotentialPower].isFree())
+    {
+        potentialPower = Rider->BoostPowerBar;
+    }
+    else
+    {
+        float boost = Rider->BoostPowerBar;
+        float target;
+        if (Rider->mBoostMode != 3)
+        {
+            target = boost + CurTrickPower;
+        }
+        else
+        {
+            target = boost;
+        }
+        potentialPower = rateslide(target <? 1.0f, HUDfx[kHFX_PotentialPower].CurDecay / HUDfx[kHFX_PotentialPower].MaxDecay, 1.0f / 60.0f);
+    }
+    float currentPower;
+    if (HUDfx[kHFX_CurrentPower].isFree())
+    {
+        currentPower = Rider->BoostPowerBar;
+    }
+    else
+    {
+        currentPower = rateslide(Rider->BoostPowerBar, HUDfx[kHFX_CurrentPower].CurDecay / HUDfx[kHFX_CurrentPower].MaxDecay, 1.0f / 60.0f);
+    }
+    HUDfx[kHFX_PotentialPower].setAsync(kHFX_PotentialPower, 0, potentialPower, 0);
+    HUDfx[kHFX_CurrentPower].setAsync(kHFX_CurrentPower, 0, currentPower, 0);
+    if (!Rider->UberState)
+    {
+        removeHUDfx(kHFX_BuildUber);
+    }
+    else
+    {
+        if (HUDfx[kHFX_BuildUber].isFree())
+        {
+            HUDfx[kHFX_BuildUber].setAsync(kHFX_BuildUber, 0, 0.0f, 0);
+        }
+        int level = (Rider->UberState <? 10) - 1;
+        float shown = HUDfx[kHFX_BuildUber].CurDecay / HUDfx[kHFX_BuildUber].MaxDecay;
+        float percent = rateslide((level * (1.0f / 9.0f)) <? 1.0f, shown,
+                                  0.4f * (1.0f / 60.0f));
+        HUDfx[kHFX_BuildUber].setAsync(kHFX_BuildUber, 0, percent, level);
+    }
+    int ubersLeft = 10 - (Rider->UberState <? 10);
+    if ((CurTrickIsUber || CurTrickNumUbers) && ubersLeft > 0)
+    {
+        int numUbers = CurTrickNumUbers;
+        if (CurTrickIsUber)
+        {
+            numUbers++;
+        }
+        numUbers = numUbers <? ubersLeft;
+        if (HUDfx[kHFX_AirUber].isFree())
+        {
+            HUDfx[kHFX_AirUber].setAsync(kHFX_AirUber, 0, 0.0f, 0);
+            cAudioInterface::bxAudio()->func_0029B0E0(Rider);
+        }
+        float shown = HUDfx[kHFX_AirUber].CurDecay / HUDfx[kHFX_AirUber].MaxDecay;
+        float percent = rateslide((numUbers * (1.0f / 9.0f)) <? 1.0f, shown,
+                                  1.0f / 60.0f);
+        HUDfx[kHFX_AirUber].setAsync(kHFX_AirUber, 0, percent, numUbers);
+    }
+    else
+    {
+        if (!HUDfx[kHFX_AirUber].isFree())
+        {
+            cAudioInterface::bxAudio()->func_0029B3C0(Rider);
+        }
+        removeHUDfx(kHFX_AirUber);
+    }
+    if (HUDfx[kHFX_UberState].isFree())
+    {
+        if (Rider->UberStateSec > 0.0f)
+        {
+            HUDfx[kHFX_UberState].setAsync(kHFX_UberState, 0, 0.0f, 0);
+            cAudioInterface::bxAudio()->func_00299638(Rider);
+        }
+    }
+    else
+    {
+        float shown = HUDfx[kHFX_UberState].CurDecay / HUDfx[kHFX_UberState].MaxDecay;
+        if (shown == 1.0f && Rider->UberStateSec == 0.0f)
+        {
+            removeHUDfx(kHFX_UberState);
+            cAudioInterface::bxAudio()->func_002997B8(Rider);
+        }
+        else
+        {
+            HUDfx[kHFX_UberState].setAsync(kHFX_UberState, 0,
+                                           rateslide(1.0f - Rider->UberStateSec * 0.05f, shown, 1.0f / 60.0f),
+                                           Rider->UberState <? 11);
+        }
+    }
+    HUDfx[kHFX_TotalPoints].setAsync(kHFX_TotalPoints, Totals.TotalPoints, 0.0f, 0);
+    cHUDFX* combo = &HUDfx[kHFX_PotentialComboPoints];
+    if (!combo->isFree())
+    {
+        int comboPoints = ComboPoints;
+        int shownPoints = HUDfx[kHFX_PotentialComboPoints].DisplayInt;
+        float shown = HUDfx[kHFX_PotentialComboPoints].CurDecay / HUDfx[kHFX_PotentialComboPoints].MaxDecay;
+        int points = rateslide(comboPoints, shownPoints, 70);
+        combo->setAsync(kHFX_PotentialComboPoints, points,
+                                                  rateslide(1.0f, shown, 1.0f / 60.0f), NumCombos);
+        if (ComboResetDelay < 0.0f)
+        {
+            HUDfx[kHFX_PotentialComboPoints].AdditionalData = 4;
+        }
+        else
+        {
+            HUDfx[kHFX_PotentialComboPoints].AdditionalData =
+                static_cast<int>(ComboResetDelay * (196.0f * (1.0f / 60.0f)));
+        }
+    }
+    int stylePoints = getCurTrickStyleSubPoints();
+    cHUDFX* bonus = &HUDfx[kHFX_PotentialBonusPoints];
+    int bonusPoints = CurTrickBonusPoints + stylePoints;
+    if (!bonus->isFree())
+    {
+        float percent;
+        if (HUDfx[kHFX_PotentialBonusPoints].DisplayInt - HUDfx[kHFX_PotentialBonusPoints].Data == CurTrickBonusPoints)
+        {
+            percent = rateslide(1.0f, HUDfx[kHFX_PotentialBonusPoints].CurDecay / HUDfx[kHFX_PotentialBonusPoints].MaxDecay, 1.0f / 60.0f);
+        }
+        else
+        {
+            percent = 0.0f;
+        }
+        bonus->setAsync(kHFX_PotentialBonusPoints, bonusPoints, percent, stylePoints);
+    }
+    else if (bonusPoints > 0)
+    {
+        bonus->setAsync(kHFX_PotentialBonusPoints, bonusPoints, 0.0f, stylePoints);
+    }
+    cBEEconInterface* economy = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    int cash = economy->func_00150960(Rider->getAIIndex());
+    HUDfx[kHFX_TotalCash].setAsync(kHFX_TotalCash, cash, 0.0f, 0);
+    cHUDFX* trickMultiplier = &HUDfx[kHFX_TrickMultiplier];
+    if (!trickMultiplier->isFree())
+    {
+        int multiplier = HUDfx[kHFX_TrickMultiplier].DisplayInt;
+        float percent = rateslide(1.0f, HUDfx[kHFX_TrickMultiplier].CurDecay / HUDfx[kHFX_TrickMultiplier].MaxDecay, 1.0f / 60.0f);
+        trickMultiplier->setAsync(kHFX_TrickMultiplier, multiplier, percent, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ridermetrix", addTrick__12cRiderMetrixPC13tTrickNameDefb);
 #ifdef SKIP_ASM

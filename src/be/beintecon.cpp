@@ -18,7 +18,7 @@ cBEEconInterface* cBEEconInterface::getThis()
 
 INCLUDE_ASM("be/beintecon", func_00150928);
 
-INCLUDE_ASM("be/beintecon", func_00150960);
+INCLUDE_ASM("be/beintecon", func_00150960__16cBEEconInterfacei);
 
 INCLUDE_ASM("be/beintecon", getTotalMoneyEarned__C16cBEEconInterfacei13eBECharacters);
 #ifdef SKIP_ASM

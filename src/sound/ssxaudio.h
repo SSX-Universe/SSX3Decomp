@@ -76,6 +76,11 @@ public:
     /* 0x6474 */ eUpdateState mUpdateState;
     void func_00290F58(class cRider* rider, float power); // see docs/unnamed_symbols.md
     void func_0029B430(class cRider* rider, int numUbers, int totalUbers); // see docs/unnamed_symbols.md
+    void func_0029A7D8(class cRider* rider, int points); // see docs/unnamed_symbols.md
+    void func_0029B0E0(class cRider* rider);
+    void func_0029B3C0(class cRider* rider);
+    void func_00299638(class cRider* rider);
+    void func_002997B8(class cRider* rider);
 };
 
 #endif /* SOUND_SSXAUDIO_H */

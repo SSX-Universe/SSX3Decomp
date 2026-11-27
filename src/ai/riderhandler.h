@@ -37,6 +37,35 @@ extern const char* ControlStateNames[];
 class cRider;
 class cReplayFramePtr;
 
+// The wind-up before a jump. Only the members used by decompiled code are declared. Size 0x40.
+class cPrewindControl {
+public:
+    float func_0012F118(bool& noInput); // see docs/unnamed_symbols.md
+
+    /* 0x00 */ char Unknown00[0x40];
+};
+
+// Spins and flips in the air. Only the members used by decompiled code are declared. Size 0x90.
+class cSpinControl {
+public:
+    float func_00135F70(bool& noInput); // see docs/unnamed_symbols.md
+    float func_001360C8(bool& noInput);
+    float func_00136100();
+    float func_00136168();
+
+    /* 0x00 */ char Unknown00[0x90];
+};
+
+// Getting up after a wipeout. Only the members used by decompiled code are declared.
+class cWipeoutControl {
+public:
+    bool canRecover() const { return State != 3; }
+
+    /* 0x00 */ int State;
+    /* 0x04 */ char Unknown04[0x6C];
+    /* 0x70 */ float RecoverPercent;
+};
+
 // Drives a rider's physics state machine. The PS2 offsets differ from the PSP build (MotionState is at 0x7F4
 // there). Only the members used by decompiled code are declared.
 class cRiderHandler {
@@ -56,7 +85,11 @@ public:
 
     /* 0x000 */ char Unknown000[0x18];
     /* 0x018 */ cRider* Rider;
-    /* 0x01C */ char Unknown01C[0xDC4];
+    /* 0x01C */ char Unknown01C[0x1D4];
+    /* 0x1F0 */ cPrewindControl PrewindControl;
+    /* 0x230 */ cSpinControl SpinControl;
+    /* 0x2C0 */ cWipeoutControl WipeoutControl;
+    /* 0x334 */ char Unknown334[0xAAC];
     /* 0xDE0 */ eMotionState MotionState;
     /* 0xDE4 */ eControlState ControlState;
     /* 0xDE8 */ char UnknownDE8[0x8];
