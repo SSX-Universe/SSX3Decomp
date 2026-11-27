@@ -15,6 +15,7 @@ public:
 
     static cBENetworkInterface* instance;
     static tBENetworkDB networkOpt; // the settings being edited
+    bool getIsHost() const { return networkOpt.bIsHost; }
     int getSyncDataSize() const;
     void copyProfile(int source, int destination);
     void postInitBE();

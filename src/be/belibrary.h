@@ -350,7 +350,9 @@ struct tBEGrabPointsDB { // size 0x8
 // The network game's settings (PSP name; the PSP's is 0x330 bytes). Size 0x4B0 on the PS2; its members
 // aren't laid out yet.
 struct tBENetworkDB {
-    /* 0x000 */ int Unknown000[0x12C];
+    /* 0x000 */ int Unknown000[2];
+    /* 0x008 */ bool bIsHost; // cBENetworkInterface::getIsHost reads it
+    /* 0x00C */ int Unknown00C[0x129];
 };
 
 class cBELibrary {
