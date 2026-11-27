@@ -33,6 +33,27 @@ INCLUDE_ASM("fe/festatebigradio", onWidgetCreate__20cFEStateAudioOptionsP8cUIThi
 INCLUDE_ASM("fe/festatebigradio", onWidgetEvent__20cFEStateAudioOptionsP8cUIThingUi);
 
 INCLUDE_ASM("fe/festatebigradio", onWidgetMenu__20cFEStateAudioOptionsP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// Menu events 6 on entries 2 to 4 return 0x10 while no request list has been made (entry 4 is allowed in
+// the store); events 8 and 9 return 0.
+int cFEStateAudioOptions::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
+{
+    if (event == 6 && (index == 2 || index == 3 || index == 4)) {
+        if (index == 2 && !mCreatedRequestList) {
+            return 0x10;
+        }
+        if (index == 3 && !mCreatedRequestList) {
+            return 0x10;
+        }
+        if (index == 4 && !isInStore() && !mCreatedRequestList) {
+            return 0x10;
+        }
+    } else if (event == 8 || event == 9) {
+        return 0;
+    }
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", func_00196B90);
 
