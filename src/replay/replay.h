@@ -102,6 +102,7 @@ public:
     cReplayFrame* findFrame(int tick);
     void saveFrame(cReplayFrame* frame, tReplayFrameType type);
     void saveFrame(cReplayFramePtr* frame);
+    void saveBucket(cReplayFramePtr* data, const int bucket);
     void writeBuffered();
     void beginMarkHighlight(int player, const tRiderStats* stats);
     void beginMarkInstantReplay(const tRiderStats* stats);
