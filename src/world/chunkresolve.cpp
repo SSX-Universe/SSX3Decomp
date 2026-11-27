@@ -19,6 +19,30 @@ bool cChunkResolve::resolveModel(tModelRecord* model)
 #endif
 
 INCLUDE_ASM("world/chunkresolve", resolveModelHeirarchy__13cChunkResolveP12tModelRecord);
+#ifdef SKIP_ASM
+// Resolves each node's mesh, animation and matrix; the meshes are offsets from the start of the model.
+bool cChunkResolve::resolveModelHeirarchy(tModelRecord* model)
+{
+    int numMeshes = model->m_iNumMeshes;
+    tMeshHeirarchyRecord* node = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+    for (int i = 0; i < numMeshes; i++, node++) {
+        if (node->m_Mesh.m_iMesh != 0) {
+            node->m_Mesh.m_iMesh += reinterpret_cast<int>(model);
+            resolveMesh(node->m_Mesh.m_pMesh, model);
+        }
+        if (node->m_MeshMatrix.m_uiMatrix == 0xFFFFFFFF) {
+            node->m_MeshMatrix.m_pMatrix = &t4Matrix::Identity;
+        } else {
+            node->m_MeshMatrix.m_uiMatrix += reinterpret_cast<int>(model);
+        }
+        if (node->m_MeshAnim.m_iAnim != 0) {
+            node->m_MeshAnim.m_iAnim += reinterpret_cast<int>(model);
+            resolveAnimation(node->m_MeshAnim.m_pAnim, model);
+        }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", resolveMesh__13cChunkResolveP11tMeshRecordP12tModelRecord);
 #ifdef SKIP_ASM
