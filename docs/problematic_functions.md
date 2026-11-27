@@ -457,3 +457,11 @@ check_func reports four rows (apart from the trailing nop), but the instruction 
 case reuses the `lui` of `mSectionMap` from a register, splat leaves the low half as the number 0x2168, while
 ours is `%lo(_11cSectionMan$mSectionMap)` (0x00442168), so objdiff compares an immediate with a relocation.
 
+## cFEMemCard::callbackFileExists (fe/fememcard, `callbackFileExists__10cFEMemCard`): 89.00%
+
+Same behaviour. At both virtual calls with `getString` in their arguments, retail keeps the vtable pointer across
+the inner call (`lw vt,8(obj)` ... `lw fn,0x124(vt)`); ours keeps the slot's address (`addiu vt,0x120`; `lw fn,4(vt)`),
+as in cMoveNode::onCollide. The saved registers are then assigned differently. Tried: the plain nested calls,
+getStringByHash written out, SSXApp->FELocale, a card pointer or reference, a popup local, locale locals
+(89.36%), message locals and hash-first locals (both much worse).
+

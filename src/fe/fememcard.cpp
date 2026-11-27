@@ -11,6 +11,7 @@
 #include "replay/replay.h"
 #include "be/be.h"
 #include "be/beintsavefile.h"
+#include "fe/felocale.h"
 
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei12tOVStateEnum);
 #ifdef SKIP_ASM
@@ -145,7 +146,18 @@ INCLUDE_ASM("fe/fememcard", callbackConfirmSaveTooBig__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmNoFreeBlocks__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", cFEMemCard_callbackFileExists);
+INCLUDE_ASM("fe/fememcard", callbackFileExists__10cFEMemCard);
+#ifdef SKIP_ASM
+// Shows the "name already exists" message with a single continue button.
+// 89.00%: only how the two virtual calls hold their vtables differs. See docs/problematic_functions.md.
+void cFEMemCard::callbackFileExists()
+{
+    mInstance->mPopupType = 23;
+    mInstance->getPopup(SSXApp->getFELocale()->getString("kT_FENameAlreadyExists"), true, false, 0, false, false);
+    mInstance->mStatusPopup->setButtonText(SSXApp->getFELocale()->getString("kT_CMNContinue"), 0);
+    mInstance->mState = 1;
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackCardChanged__10cFEMemCard);
 
