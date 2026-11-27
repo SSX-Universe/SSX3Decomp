@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/appman.h"
 #include "render/particle.h"
 #include "bx/memman.h"
 #include "replay/frameptr.h"
@@ -100,6 +101,29 @@ INCLUDE_ASM("render/particle", func_00370708);
 INCLUDE_ASM("render/particle", func_00370758);
 
 INCLUDE_ASM("render/particle", update__14cStaticEmitterf);
+#ifdef SKIP_ASM
+// Moves the particles on a tick (a negative duration never runs out) and advances the flipbook texture.
+void cStaticEmitter::update(float elapsed)
+{
+    if (Duration == 0.0f) {
+        return;
+    }
+    if (Duration < 0.0f) {
+        Emitter.stepContinous(1.0f / cAppMan::getAppMan()->getTimerHz());
+    } else {
+        Emitter.step(1.0f / cAppMan::getAppMan()->getTimerHz());
+        Duration -= 1.0f / cAppMan::getAppMan()->getTimerHz();
+        if (Duration < 0.0f) {
+            Duration = 0.0f;
+        }
+    }
+    mCurrentFlipTexture += mFlipTextureRate * elapsed;
+    if (static_cast<int>(mCurrentFlipTexture) >= mNumFlipTextures) {
+        mCurrentFlipTexture = 0.0f;
+    }
+    m_initialized = true;
+}
+#endif
 
 INCLUDE_ASM("render/particle", func_00370888);
 

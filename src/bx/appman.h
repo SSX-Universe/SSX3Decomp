@@ -51,6 +51,7 @@ public:
     void checkHalt();
     static cAppMan* getAppMan();
     int getTick() { return Tick; }
+    int getTimerHz() { return TimerHz; }
 
     /* 0x000 */ cAppModule* ActiveModule;
     /* 0x004 */ cAppModule* LoadingModule;
