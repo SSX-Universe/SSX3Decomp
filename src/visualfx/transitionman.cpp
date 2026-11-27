@@ -42,6 +42,46 @@ cTransitionMan::~cTransitionMan()
 #endif
 
 INCLUDE_ASM("visualfx/transitionman", StartTransition__14cTransitionMan20eTransitionInitiatorP14cTransitionObjT2fffbPf);
+#ifdef SKIP_ASM
+// 97.34%: how the screen grab handle is addressed (see docs/problematic_functions.md).
+// Ends any playing transition and starts a new one. When it needs a screen grab and no grab texture can be
+// made, the transitions are deleted and nothing starts.
+bool cTransitionMan::StartTransition(eTransitionInitiator initiator, cTransitionObj* transitionIn,
+                                     cTransitionObj* transitionOut, float inTime, float holdTime, float outTime,
+                                     bool screenGrab, float* pTimePercentage)
+{
+    if (mbPlayingTransition) {
+        EndTransition();
+    }
+    mCurrentInitiator = initiator;
+    mExternalTimePercentage = pTimePercentage;
+    if (screenGrab) {
+        if (mRequestingDelete) {
+            mRequestingDelete = false;
+        }
+        if (!mScreenGrabHandle.initialized()) {
+            D_004A5B80->CreateScreenGrabTexture(mScreenGrabHandle, 256, 256);
+            if (!mScreenGrabHandle.initialized()) {
+                delete transitionIn;
+                delete transitionOut;
+                return false;
+            }
+        }
+    }
+    mTransitionIn = transitionIn;
+    mTransitionOut = transitionOut;
+    mfInTime = inTime;
+    mfHoldTime = holdTime;
+    mfOutTime = outTime;
+    mbPlayingTransition = true;
+    mfCurrentTime = 0.0f;
+    mUsingScreenGrab = screenGrab;
+    if (screenGrab) {
+        mRequestingScreenGrab = true;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", func_002E44C8);
 
