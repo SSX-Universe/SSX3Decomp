@@ -156,7 +156,8 @@ public:
     /* 0x2D4 */ short SurfaceFlags;
     /* 0x2D8 */ bool mWasFlipped; // PSP 0xEFA
     /* 0x2DC */ float SpinAngVel; // PSP 0xEFC
-    /* 0x2E0 */ char Unknown2E0[0x10];
+    /* 0x2E0 */ char Unknown2E0[0xC];
+    /* 0x2EC */ float TrickBoostSec; // PSP 0xF0C
     /* 0x2F0 */ float UberStateSec;
     /* 0x2F4 */ eUberState UberState;
     /* 0x2F8 */ float BoostPowerBar; // PSP 0xF18

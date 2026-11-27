@@ -25,6 +25,7 @@ public:
     float getBrakingAttrib(int rider, int level) const;
     float getEdgingAttrib(int rider, int level) const;
     float getCollisionAttrib(int rider, int level) const; // from the toughness level
+    float getSpinAttrib(int rider, int level) const;
     virtual void submit();
     virtual void discard();
 
