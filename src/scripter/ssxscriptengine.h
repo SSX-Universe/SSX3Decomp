@@ -136,6 +136,7 @@ class cVidEngine {
 public:
     cVidEngine();
     virtual ~cVidEngine();
+    bool ReadyVideo(const char* fileName);
     void RenderVideo();
     void PlayVideo();
     void UpdateVideo();
