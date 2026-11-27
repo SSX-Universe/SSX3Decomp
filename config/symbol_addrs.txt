@@ -3526,6 +3526,7 @@ __builtin_delete = 0x00317E50; //type:func
 __builtin_vec_delete = 0x00317E98; //type:func
 BXFILE_exists = 0x00317F38; //type:func
 BXFILE_sizez__FPCc = 0x00317F60; //type:func
+BXFILE_size = 0x00317F98; //type:func
 func_00317FC0__Fv = 0x00317FC0; //type:func
 __9cBXStringRC9cBXString = 0x00317fe8; //type:func
 allocBuffer__9cBXStringi = 0x00318040; //type:func

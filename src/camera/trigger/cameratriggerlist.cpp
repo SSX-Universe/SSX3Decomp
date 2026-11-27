@@ -1,4 +1,6 @@
 #include "common.h"
+#include "filesys.h"
+#include "bx/memman.h"
 #include "camera/trigger/cameratriggerlist.h"
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", init__18cCameraTriggerList);
@@ -50,6 +52,26 @@ bool cCameraTriggerList::insert(tCameraTrigger* trigger, int index)
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", loadFromFile__18cCameraTriggerListPCc);
+#ifdef SKIP_ASM
+// 0 on success, 1 if there is no such file, 2 if the read buffer can't be allocated, otherwise
+// loadFromBuffer's result.
+int cCameraTriggerList::loadFromFile(const char* fileName)
+{
+    if (!BXFILE_exists(fileName)) {
+        return 1;
+    }
+    reset();
+    int size = BXFILE_size(fileName);
+    char* buffer = new ("Read Buffer", 0x100, 0) char[size];
+    FILE_loadpackat(fileName, buffer, size);
+    if (!buffer) {
+        return 2;
+    }
+    int result = loadFromBuffer(buffer);
+    delete[] buffer;
+    return result;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", loadFromBuffer__18cCameraTriggerListPc);
 
