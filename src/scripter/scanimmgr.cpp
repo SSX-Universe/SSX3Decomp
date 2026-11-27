@@ -21,6 +21,13 @@ cScriptAnimBankManager::cScriptAnimBankManager(int memFlags, int maxBanks, int f
 #endif
 
 INCLUDE_ASM("scripter/scanimmgr", _$_22cScriptAnimBankManager);
+#ifdef SKIP_ASM
+cScriptAnimBankManager::~cScriptAnimBankManager()
+{
+    UnlinkBanksAll();
+    delete[] mpBankInfo;
+}
+#endif
 
 INCLUDE_ASM("scripter/scanimmgr", LinkBank__22cScriptAnimBankManageriPc);
 
