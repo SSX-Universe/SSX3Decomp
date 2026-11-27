@@ -44,6 +44,11 @@ cFlagSet::cFlagSet()
 #endif
 
 INCLUDE_ASM("object/flagnode", _$_8cFlagSet);
+#ifdef SKIP_ASM
+cFlagSet::~cFlagSet()
+{
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", SameKind__8cFlagSetP10tFlagStateP15tInstanceRecord);
 #ifdef SKIP_ASM
