@@ -5,6 +5,21 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
+// A board press command from the controller (PSP names).
+struct tBoardPressCmd {
+    /* 0x0 */ unsigned int Count : 12;
+    /* 0x0 */ unsigned int Reset : 1;
+    /* 0x0 */ unsigned int BoostPressed : 1;
+    /* 0x0 */ unsigned int BoostHeld : 1;
+    /* 0x0 */ unsigned int JumpHeld : 1;
+    /* 0x0 */ unsigned int JumpPressed : 1;
+    /* 0x0 */ unsigned int OllieHeld : 1;
+    /* 0x0 */ int CruiseTurn : 6;
+    /* 0x0 */ int RailBalance : 6;
+    /* 0x4 */ int BoardPress : 6;
+    /* 0x4 */ int BoardPivot : 6;
+};
+
 // Not mapped yet; sized so that cBoardPressControl is 0x20 bytes on the PS2.
 class cBoardPressControlState {
 public:
@@ -21,7 +36,18 @@ class cBoardPressControl : public cBoardPressControlState, virtual public cRider
 public:
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
-    void func_001304D0();
+    void update(const tBoardPressCmd& cmd);
+    void changeFakieBoardPress();
+    void checkAirMotion(); // return type not checked yet: take it from the asm when decompiling
+    void handleIntoState(const tBoardPressCmd& cmd);
+    void handleBalanceState(const tBoardPressCmd& cmd);
+    void handleIntoAirState(const tBoardPressCmd& cmd);
+    void handleExitState(const tBoardPressCmd& cmd);
+    void checkForFakie();
+    void checkForOllie(const tBoardPressCmd& cmd);
+    void checkForPivot(const tBoardPressCmd& cmd);
+    void checkForWipeout(const tBoardPressCmd& cmd);
+    void checkForExit(const tBoardPressCmd& cmd);
     void forceExit();
     void autoCompletePivot();
     void blendOutOfPivot(); // sets State to 1; see docs/unnamed_symbols.md

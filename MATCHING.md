@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,032 | 20.07% |
+| Matching | 3,031 | 20.06% |
 | Partial | 66 | 0.44% |
-| Not started | 12,009 | 79.49% |
+| Not started | 12,010 | 79.50% |
 | **Total** | **15,107** | |
 
-Code matched: 282,144 of 3,322,456 bytes (8.49%).
+Code matched: 282,136 of 3,322,456 bytes (8.49%).
 
 ## Per-file summary
 
@@ -264,7 +264,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00113E48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E78` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00116930` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00136978` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001406C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140708` | 1 | 0 | 0 | 1 |
@@ -2749,11 +2748,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00116930`
 
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00116930()` | Matching | 100.00% | 8 |
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00136978`
 
@@ -5237,7 +5232,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoardPressControl::autoCompletePivot` | Matching | 96.78% | 128 |
 | `cBoardPressControl::forceExit` | Matching | 95.83% | 96 |
 | `cBoardPressControl::loseFocus(eControlState)` | Matching | 91.50% | 48 |
-| `cBoardPressControl::func_001304D0` | Matching | 75.00% | 16 |
+| `cBoardPressControl::handleIntoAirState(tBoardPressCmd const &)` | Matching | 75.00% | 16 |
 
 ### `ai/control/bumpcontrol`
 
