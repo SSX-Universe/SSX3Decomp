@@ -168,3 +168,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - func_002A4040, func_00295028(int, int), func_00295628(int, int, int, int, int) (cSSXAudio members, sound unit): called in that order by cSSXAudio::RestartEvent after ResetAudioVariables; each of the first two returning nonzero skips the rest.
 - `0x00266DF8` `func_00266DF8(void*)` and `0x004A33F4` `D_004A33F4` (gp+0x304): cGameComm::displayError passes the global to the function when it is set (the PSP calls stopSyncInput at that point).
 - `0x00258CB0` `cGameComm::func_00258CB0()`: called by displayError before it drops the connection.
+- D_004A11C8 and D_004A1264: small-data instance pointers of two unnamed back end interfaces (by their place in cBELibrary::~cBELibrary, slots 9 and 13 of eBE_Interface).
