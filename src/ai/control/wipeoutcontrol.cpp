@@ -7,8 +7,38 @@
 #include "ai/ai.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "replay/replay.h"
+#include "ai/ridermetrix.h"
+#include "wscript/wscriptman.h"
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", gainFocus__15cWipeoutControl13eControlState);
+#ifdef SKIP_ASM
+void cWipeoutControl::gainFocus(eControlState prev)
+{
+    TrickBoostSec = 0.0f;
+    SpeedBoostSec = 0.0f;
+    IsNewImpact = false;
+    RecoverPercent = 0.0f;
+    cAudioInterface::bxAudio()->ResetWipeoutRecoverHit(this);
+
+    RiderPrevPose = AnimModel->getSkelPose()[HipSkelIndex];
+    BoardPrevPose = AnimModel->getSkelPose()[BoardChildSkelIndex];
+    RiderPrevPose.P += ResolveOffset;
+    BoardPrevPose.P += ResolveOffset;
+    RiderState = kRS_Launch;
+
+    // Knocked off the board, the board is thrown clear.
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WHitNoBoard) {
+        RiderHandler->func_00136D40(Velocity, t4Vector::Zero, BoardPrevPose);
+        LegIK = 0.0f;
+    }
+
+    SSXApp->getGame()->getReplay()->eventWipeout(AIIndex, RiderMetrix->Totals);
+    cWScriptMan::TheWScriptMan->eventWipeout();
+}
+#endif
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", update__15cWipeoutControlRC11tWipeoutCmd);
 
