@@ -6,6 +6,16 @@
 
 class cWorldCache;
 
+// The kinds of streamed data (PSP names); only the ones used by decompiled code are declared.
+enum eBxStreamDataType {
+    kBxStreamData_Material = 0,
+    kBxStreamData_Patch = 1,
+    kBxStreamData_Model = 2,
+    kBxStreamData_Instance = 3,
+    kBxStreamData_Spline = 8,
+    kBxStreamData_Num = 28,
+};
+
 extern "C" {
 int STREAM_overhead(int, int, int);
 int STREAM_create(int, int, int, void* buffer, int bufferSize);
@@ -30,6 +40,10 @@ public:
     int decompressChunk(char* dst, int dstSize, const char* src);
     void setBandWidthLimit(int bytesPerSecond);
     void limitBandWidth(bool limit) { m_bLimitBandWidth = limit; }
+    // The marker that stands for a resource without data.
+    static char* NULLCHUNK() { return reinterpret_cast<char*>(&_NULLCHUNK); }
+
+    static int _NULLCHUNK;
 
     /* 0x00 */ cWorldCache* mp_WorldCache;
     /* 0x04 */ char m_filename[128];

@@ -405,3 +405,11 @@ at -8 and -4 from `Str` in the test, keeps the header address for the copy branc
 it there. Ours does the reverse. Tried about 55 combinations of `getData()`, a header local, `length()`,
 `getAllocLength()` and `Str`-indexed header access in the test, the copy and the length update.
 
+
+## cWorldCache::removeBxStreamData (world/worldcache, 0x003A8E20) - 92.48%
+
+Same logic and instructions; retail keeps the testDecrement result in a0 and copies it to a3 for the second
+unresolve call, while our compiler puts it in a3 from the start (so `this` moves to t0 and one move
+disappears), and the prologue's first two instructions swap. Tried: the tag as pointer/reference/index
+expression, a result variable, void* data, ternary calls, declaring data in the if, a copy of data, and
+id.m_Index inline.
