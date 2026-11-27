@@ -29,6 +29,7 @@ public:
     int GetFreeAsyncFile();
     void SetFileStatus(int fileNum, int status);
     void Load3PeakPic(int fileNum, bool isAsync);
+    void FlushFEAsyncTextures();
 };
 
 #endif

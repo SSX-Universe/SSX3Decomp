@@ -1,6 +1,7 @@
 #include "common.h"
 #include "filesys.h"
 #include "fe/feasyncfile.h"
+#include "render/graphicsman.h"
 #include <string.h>
 #include <stdio.h>
 INCLUDE_ASM("fe/feasyncfile", __15cFEAsyncManager);
@@ -87,6 +88,21 @@ int cFEAsyncManager::GetFreeAsyncFile()
 #endif
 
 INCLUDE_ASM("fe/feasyncfile", FlushFEAsyncTextures__15cFEAsyncManager);
+#ifdef SKIP_ASM
+// Frees every loaded picture and its texture.
+void cFEAsyncManager::FlushFEAsyncTextures()
+{
+    for (int i = 0; i < 5; i++) {
+        if (fileList[i].dataPtr) {
+            cGraphicsMan::TheGraphicsMan->RemoveTexture(fileList[i].texID);
+            delete[] static_cast<char*>(fileList[i].dataPtr);
+            fileList[i].dataPtr = 0;
+            fileList[i].safeToDeleteTick = 0;
+            fileList[i].texID = -1;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/feasyncfile", LoadDataFile__15cFEAsyncManageri);
 
