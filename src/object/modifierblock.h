@@ -97,6 +97,7 @@ class tIntersectInfo;
 
 struct tModifierBlock {
     tModifierBlock();
+    ~tModifierBlock();
     void preUpdate();
     void render();
     cTransformModifier* getTransformModifier() { return RootTransform; }

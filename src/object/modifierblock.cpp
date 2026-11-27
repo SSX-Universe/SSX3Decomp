@@ -18,7 +18,7 @@ tModifierBlock::tModifierBlock()
 }
 #endif
 
-INCLUDE_ASM("object/modifierblock", func_00352AE8);
+INCLUDE_ASM("object/modifierblock", _$_14tModifierBlock);
 
 INCLUDE_ASM("object/modifierblock", getBoundBox__C14tModifierBlock);
 #ifdef SKIP_ASM
