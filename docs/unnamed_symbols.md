@@ -116,3 +116,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 
 - `cFEStatePeakRoom::func_001D3EC8(int trophy)` (0x001D3EC8): sets the help text for a peak trophy, "select
   goal" when it's owned, "locked goal" otherwise.
+- `0x002668E8` `func_002668E8(void*)` and `D_004A33F0`: the object of the online/usbkeyboard unit (destroyed by func_002667C0); `cSSXApp::preUpdate` calls func_002668E8 on it each frame. Class not named yet.

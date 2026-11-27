@@ -17,6 +17,7 @@ struct tButton {
 // The state of a controller's buttons. Only the members used by decompiled code are declared so far.
 class cInputPad {
 public:
+    void update(int numButtons, const float* values);
     int getNumButtons() const { return NumButtons; }
 
     float getButtonValue(int button) const

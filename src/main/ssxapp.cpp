@@ -8,6 +8,12 @@
 #include "fe/fepopup.h"
 #include "main/memcard.h"
 #include "input/padcache.h"
+#include "input/inputpad.h"
+#include "network/commsystem.h"
+
+// The USB keyboard unit's object (created and destroyed in online/usbkeyboard; its class isn't named yet).
+extern void* D_004A33F0;
+void func_002668E8(void* object);
 
 INCLUDE_ASM("main/ssxapp", __7cSSXApp);
 
@@ -30,6 +36,25 @@ int cSSXApp::flush() const
 #endif
 
 INCLUDE_ASM("main/ssxapp", preUpdate__7cSSXApp);
+#ifdef SKIP_ASM
+// Feeds the next frame of buffered pad input to both pads (updateInput is inline on PS2).
+bool cSSXApp::preUpdate()
+{
+    if (PadCache && PadCache->nextInput()) {
+        if (cCommSystem::mCommSystem) {
+            cCommSystem::mCommSystem->update();
+        }
+        if (D_004A33F0) {
+            func_002668E8(D_004A33F0);
+        }
+        for (int i = 0; i < 2; i++) {
+            InputPads[i]->update(PadCache->numButtons(i), PadCache->buttonValues(i));
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("main/ssxapp", timerCallback__7cSSXApp);
 
