@@ -52,6 +52,25 @@ void cUIListBox::setUnicodePrivate(unsigned char index, const unsigned short* st
 #endif
 
 INCLUDE_ASM("ui/uilistbox", updateLocale__10cUIListBox);
+#ifdef SKIP_ASM
+// Fetches the strings of the entries added by ID again, for the current language.
+void cUIListBox::updateLocale()
+{
+    cUILocaleInterface* locale = mpScreen->getEngine()->getLocaleInterface();
+    if (locale == 0) {
+        return;
+    }
+    for (unsigned char i = 0; i < mNumEntries; i++) {
+        if (mpEntries[i].mStringID != 0) {
+            const unsigned short* string = locale->getStringByHash(mpEntries[i].mStringID);
+            if (string != 0) {
+                setUnicodePrivate(i, string);
+            }
+        }
+    }
+    setCached(true);
+}
+#endif
 
 INCLUDE_ASM("ui/uilistbox", render2D__10cUIListBoxff);
 
