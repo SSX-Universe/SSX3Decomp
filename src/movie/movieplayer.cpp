@@ -39,6 +39,20 @@ bool cMoviePlayer::asyncPlay()
 #endif
 
 INCLUDE_ASM("movie/movieplayer", asyncRender__12cMoviePlayerb);
+#ifdef SKIP_ASM
+// Draws the current frame if there is a new one to show; otherwise redraws.
+void cMoviePlayer::asyncRender(bool skip)
+{
+    if (m_pPlayer != 0 && m_pVd != 0) {
+        if (skip || mbPaused || (!mbNewFrame && mbReDraw) || mbMovieFinished) {
+            m_pVd->unknownSlot5();
+        } else {
+            m_pVd->unknownSlot4(mpCurrFrame);
+            mbNewFrame = false;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", asyncUpdate__12cMoviePlayer);
 #ifdef SKIP_ASM
