@@ -90,6 +90,7 @@ public:
     void setSubAnimTime(int index, float time);
     void setSubAnimType(int index, eSequenceType type);
     void setTimeScale(float scale) { TimeScale = scale; }
+    float getTotalTime(int index) { return SubAnims[index].TotalTime; }
 
     /* 0x00 */ int SequenceID;
     /* 0x04 */ tSubAnim SubAnims[3];

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-27.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,018 | 19.98% |
+| Matching | 3,023 | 20.01% |
 | Partial | 66 | 0.44% |
-| Not started | 12,023 | 79.59% |
+| Not started | 12,018 | 79.55% |
 | **Total** | **15,107** | |
 
-Code matched: 278,872 of 3,322,348 bytes (8.39%).
+Code matched: 280,056 of 3,322,348 bytes (8.43%).
 
 ## Per-file summary
 
@@ -131,6 +131,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uianimation` | 8 | 0 | 4 | 12 |
 | `ui/uiengine` | 8 | 0 | 9 | 17 |
 | `ai/control/spincontrol` | 5 | 2 | 10 | 17 |
+| `ai/control/wipeoutcontrol` | 7 | 0 | 9 | 16 |
 | `animation/animmodel` | 7 | 0 | 16 | 23 |
 | `be/belibrary` | 7 | 0 | 7 | 14 |
 | `fe/festatetitle` | 7 | 0 | 0 | 7 |
@@ -203,7 +204,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/quadtree` | 2 | 1 | 8 | 11 |
 | `wscript/wscriptmission` | 3 | 0 | 2 | 5 |
 | `ai/control/handplantcontrol` | 2 | 0 | 3 | 5 |
-| `ai/control/wipeoutcontrol` | 2 | 0 | 14 | 16 |
 | `ai/dangerman` | 2 | 0 | 1 | 3 |
 | `ai/motion/airmotion` | 2 | 0 | 1 | 3 |
 | `ai/motion/groundmotion` | 2 | 0 | 8 | 10 |
@@ -5339,12 +5339,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/wipeoutcontrol`
 
-2 matching, 0 partial, 14 not started (16 total)
+7 matching, 0 partial, 9 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWipeoutControl::loseFocus(eControlState)` | Matching | 100.00% | 120 |
+| `cWipeoutControl::func_0012DD98` | Matching | 99.83% | 232 |
+| `cWipeoutControl::func_0012DE80` | Matching | 99.80% | 200 |
+| `cWipeoutControl::func_0012DF48` | Matching | 99.80% | 200 |
+| `cWipeoutControl::chooseTumbleAnimRate` | Matching | 98.88% | 360 |
 | `cWipeoutControl::updateStuck` | Matching | 97.73% | 176 |
+| `cWipeoutControl::func_0012E468` | Matching | 97.71% | 192 |
 
 ### `ai/dangerman`
 

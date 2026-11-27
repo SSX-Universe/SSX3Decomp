@@ -26,6 +26,7 @@ public:
     void step();
     void resolve();
     void throwRider(const t4Vector& velocity, const t4Vector& angVelocity);
+    const t4Vector& getRiderAngVel() { return RiderAngVelocity; }
     void func_00136F30(); // see docs/unnamed_symbols.md
     void func_00137138();
     void stepAirMotion();

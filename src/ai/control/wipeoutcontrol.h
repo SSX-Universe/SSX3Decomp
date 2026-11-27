@@ -21,6 +21,11 @@ public:
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
     void updateStuck();
+    void func_0012DD98(); // see docs/unnamed_symbols.md
+    void func_0012DE80();
+    void func_0012DF48();
+    float chooseTumbleAnimRate();
+    void func_0012E468();
     bool canRecover() const { return State != 3; }
 };
 

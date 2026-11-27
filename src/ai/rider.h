@@ -115,7 +115,9 @@ public:
     /* 0x0F8 */ int PissedAIIndex; // the rider this one is angry with
     /* 0x0FC */ char Unknown0FC[0x14];
     /* 0x110 */ tPose Orientation; // P is the rider position (PSP 0xB0)
-    /* 0x130 */ char Unknown130[0x80];
+    /* 0x130 */ tPose BoardOrientation; // PSP 0xD0
+    /* 0x150 */ bool UseBoardOrientation;
+    /* 0x154 */ char Unknown154[0x5C];
     /* 0x1B0 */ t4Vector Front; // the transform's Y axis: cRider::getFront() in the PSP build
     /* 0x1C0 */ t4Vector Up; // read by cRider::getUp() in the PSP build
     /* 0x1D0 */ char Unknown1D0[0x10];
