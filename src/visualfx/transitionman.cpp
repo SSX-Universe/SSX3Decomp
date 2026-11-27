@@ -2,6 +2,25 @@
 #include "visualfx/transitionman.h"
 
 INCLUDE_ASM("visualfx/transitionman", __14cTransitionManii);
+#ifdef SKIP_ASM
+cTransitionMan::cTransitionMan(const int id, int viewIndex)
+    : cObjNode(id),
+      mNumPause(0),
+      mbPlayingTransition(false),
+      mTransitionIn(0),
+      mTransitionOut(0),
+      mUsingScreenGrab(false),
+      mRequestingScreenGrab(false)
+{
+    mExternalTimePercentage = 0;
+    mViewIndex = viewIndex;
+    mCurrentInitiator = eTransitionInitiator_Invalid;
+    mRequestingDelete = false;
+    mRequestDeleteFrame = 0;
+    cTransitionObj::InitializeBuffers();
+    InitScriptObject();
+}
+#endif
 
 INCLUDE_ASM("visualfx/transitionman", func_002E42D0);
 
