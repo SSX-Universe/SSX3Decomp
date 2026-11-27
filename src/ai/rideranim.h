@@ -17,6 +17,7 @@ enum tGameAnimDataID {
     kGAD_A_CYC_2 = 138,
     kGAD_Invalid = 519, // 804 in the PSP build
 };
+#include "animation/animmodel.h"
 class cRider;
 
 // A front-end rider. Only what decompiled code uses is declared.
@@ -77,6 +78,7 @@ class cRiderAnimBase {
 public:
     cRiderAnimBase();
     void reset();
+    void clearGraftingMask() { GraftingMask = ~0ul; }
     void updateAnimation(float timeWarp, bool minimalOnly);
     void expireAnimation();
     void blendOutAll(tAIAnimSequencerID sequencer, float blendTime);
@@ -88,7 +90,11 @@ public:
     tAIAnimCategoryID getCurrentAnimCategory(tAIAnimSequencerID sequencer) const;
 
     /* 0x00 */ tAIAnimID CurrentAnimID[kSEQR_Num];
-    /* 0x18 */ char Unknown18[0x38];
+    /* 0x18 */ int Unknown18;
+    /* 0x1C */ float Unknown1C;
+    /* 0x20 */ unsigned long GraftingMask; // 64 bits, all set when nothing is grafted
+    /* 0x28 */ char Unknown28[0x8];
+    /* 0x30 */ tPose Unknown30;
     /* 0x50 */ cAnimSequencer* Sequencer;
     /* 0x54 */ cAnimModel* AnimModel;
     /* 0x58 */ // vtable pointer (0x0048D7D8)
@@ -124,7 +130,6 @@ public:
     void onUpdateASYNC_BRAKE(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     void onUpdateASYNC_AIR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
 
-    /* 0x5C */ char Unknown5C[0x4];
     /* 0x60 */ cRider* Rider;
     /* 0x64 */ cFERider* FERider;
 };
