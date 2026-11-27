@@ -97,6 +97,7 @@ public:
     cObjNode* prev(cObjNode* node, const int bucket);
     void add(cObjNode* node, const int bucket);
     void purgeBucket(int bucket);
+    void purgeBucket(int bucket, unsigned int sectionId);
     void mergeBucket(int bucket);
     void applyBucket(int bucket);
     void renderBucket(int bucket);

@@ -267,4 +267,18 @@ void cBucketMan::purgeBucket(int bucket)
 #endif
 
 INCLUDE_ASM("object/objnode", purgeBucket__10cBucketManiUi);
+#ifdef SKIP_ASM
+// Deletes every object in the bucket that belongs to the section.
+void cBucketMan::purgeBucket(int bucket, unsigned int sectionId)
+{
+    cObjNode* node = first(bucket);
+    while (node) {
+        cObjNode* nextNode = next(node, bucket);
+        if (node->getSectionId() == sectionId) {
+            delete node;
+        }
+        node = nextNode;
+    }
+}
+#endif
 
