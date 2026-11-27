@@ -13,6 +13,7 @@ class cUIListBox : public cUIThing {
 public:
     cUIListBox(cUIScreen* screen, cUIThing* parent);
     virtual void setUIData(tUIBaseObject* data);
+    virtual void updateLocale();
     cFont* getFont();
     unsigned char addEntryByAsciiString(const char* ascii, void* data);
     void setCurrentEntryByIndex(unsigned char index);
