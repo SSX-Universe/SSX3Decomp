@@ -40,6 +40,7 @@ struct sDrawState {
 };
 
 class cGridMesh;
+struct tScreenGrabHandle;
 
 // The graphics manager. Same layout as the PSP build up to m_ScreenTintOffsetB; the PS2 build has no
 // m_SmallTextureId[8], so mFarPlane, mNumViews and mViewIndex are 0x20 lower. Only the members used by
@@ -173,7 +174,7 @@ public:
     virtual void UnknownVirtual57();
     virtual void UnknownVirtual58();
     virtual void UnknownVirtual59();
-    virtual void UnknownVirtual60();
+    virtual void RemoveScreenGrabTexture(tScreenGrabHandle& handle); // slot 60 (PSP name)
     virtual void UnknownVirtual61();
     virtual void UnknownVirtual62();
     virtual void UnknownVirtual63();

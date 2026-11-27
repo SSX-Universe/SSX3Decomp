@@ -44,6 +44,7 @@ public:
     virtual void OnStartObjectUse(int playerId);
     virtual void OnEndObjectUse(int playerId);
     void EndTransition();
+    void update();
     void PauseTransition(bool pause);
     bool StartTransitionOut(eTransitionInitiator initiator, cTransitionObj* transition, float time);
     bool StartTransition(eTransitionInitiator initiator, cTransitionObj* transitionIn, cTransitionObj* transitionOut,
