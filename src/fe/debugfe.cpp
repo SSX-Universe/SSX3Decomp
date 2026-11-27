@@ -1,6 +1,8 @@
 #include "common.h"
 #include "fe/debugfe.h"
 #include "main/ssxapp.h"
+#include "render/font.h"
+#include "render/graphicsman.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
 
@@ -311,6 +313,22 @@ bool cDebugFE::loseFocus()
 #endif
 
 INCLUDE_ASM("fe/debugfe", purge__8cDebugFE);
+#ifdef SKIP_ASM
+void cDebugFE::purge()
+{
+    for (int i = 0; i < 2; i++) {
+        delete Screens[i];
+    }
+    SSXApp->endFE();
+    if (BoxTID >= 0) {
+        cGraphicsMan::TheGraphicsMan->RemoveTexture(BoxTID);
+    }
+    if (ParticleTID >= 0) {
+        cGraphicsMan::TheGraphicsMan->RemoveTexture(ParticleTID);
+    }
+    delete Font;
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", update__8cDebugFE);
 #ifdef SKIP_ASM

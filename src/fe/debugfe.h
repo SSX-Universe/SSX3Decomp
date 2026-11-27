@@ -5,6 +5,8 @@
 #include "fe/fadescreen.h"
 #include "be/belibrary.h"
 
+class cFont;
+
 // One track in the debug menu's list (PSP names; PS2 bools are 4 bytes). Size 0x8C.
 struct tLocationInfo {
     /* 0x00 */ char File[64];
@@ -70,13 +72,16 @@ class cDebugFE : public cFadeScreen {
 public:
     cDebugFE();
     ~cDebugFE();
+    void purge();
     bool loseFocus();
     void update();
 
-    // The PSP layout (members at 0xC there), 4 bytes further on.
-    /* 0x10 */ cDebugScreen* Screens[1];
+    // PSP names; the PSP build has one screen.
+    /* 0x0C */ cDebugScreen* Screens[2];
     /* 0x14 */ cDebugScreen* ActiveScreen;
-    /* 0x18 */ char Unknown18[0xC];
+    /* 0x18 */ cFont* Font;
+    /* 0x1C */ int ParticleTID;
+    /* 0x20 */ int BoxTID;
     /* 0x24 */ cHeartBeat HeartBeat;
 };
 

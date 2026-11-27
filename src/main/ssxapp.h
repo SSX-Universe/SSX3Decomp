@@ -30,6 +30,11 @@ public:
     void initload();
     void startFELoad();
     cBE* getBE() { return BE; }
+    void endFE()
+    {
+        m_pAptFE = 0;
+        DebugFE = 0;
+    }
     cGame* getGame() { return Game; }
     cLoadIndicator* getLoadIndicator() { return LoadIndicator; }
     cGameModeMan* getGameManager() { return GameModeMan; }
