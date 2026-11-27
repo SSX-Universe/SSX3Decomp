@@ -127,6 +127,7 @@ public:
     static void* SSXAllocMemFunc(const char* name, int size, int align, int offset, int flags);
     static void SSXFreeMemFunc(void* ptr);
     void startPlay();
+    void syncPlay();
     bool asyncPlay();
     void asyncUpdate();
     void asyncPause();

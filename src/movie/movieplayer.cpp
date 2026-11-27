@@ -2,6 +2,7 @@
 #include "movie/movieplayer.h"
 #include "realmem.h"
 #include "render/graphicsman.h"
+#include "synctask.h"
 
 INCLUDE_ASM("movie/movieplayer", purge__12cMoviePlayer);
 #ifdef SKIP_ASM
@@ -50,6 +51,38 @@ void cMoviePlayer::startPlay()
 #endif
 
 INCLUDE_ASM("movie/movieplayer", syncPlay__12cMoviePlayer);
+#ifdef SKIP_ASM
+// Plays the whole movie, returning once it has finished.
+void cMoviePlayer::syncPlay()
+{
+    if (m_pPlayer == 0) {
+        return;
+    }
+    startPlay();
+    do {
+        if (mbReDraw) {
+            m_pVd->unknownSlot5();
+        } else {
+            m_pVd->unknownSlot4(mpCurrFrame);
+        }
+        D_004A5B80->DrawFrame();
+        SYNCTASK_run(0);
+        func_003E5398(0);
+        if (m_pPlayer->IsTimeForDecode()) {
+            m_pVd->unknownSlot6();
+            mpCurrFrame = m_pPlayer->GetFrame(m_pPlayer->GetGoalFrame());
+            mbReDraw = false;
+        } else {
+            mbReDraw = true;
+        }
+        if (mpCurrFrame == 0) {
+            mbReDraw = true;
+            mbMovieFinished = m_pPlayer->IsAudioFinished();
+        }
+    } while (!mbMovieFinished);
+    mbNewFrame = false;
+}
+#endif
 
 INCLUDE_ASM("movie/movieplayer", asyncPlay__12cMoviePlayer);
 #ifdef SKIP_ASM

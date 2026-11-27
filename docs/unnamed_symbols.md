@@ -125,3 +125,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 
 - `D_004A19CC` (small data): movie flags of cRealFE; the inline cRealFE::playAttractMovie sets bit 4. Probably
   cRealFE::mMovieList, not confirmed.
+- func_003E5398: unnamed C library function (asm/2E6290), called with 0 after SYNCTASK_run in cMoviePlayer::syncPlay, cGame::load and cGame::loadTrack; the PSP syncPlay calls sceKernelCheckCallback there. Declared in include/synctask.h.
