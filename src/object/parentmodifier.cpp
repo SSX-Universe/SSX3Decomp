@@ -25,6 +25,14 @@ cParentModifier::cParentModifier(tInstanceRecord* parent, int mesh, const t4Vect
 #endif
 
 INCLUDE_ASM("object/parentmodifier", __15cParentModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cParentModifier::cParentModifier(cBxReplayFrame* data)
+    : cPositionModifier(data)
+{
+    data->read(reinterpret_cast<char*>(&Mesh), 4);
+    ParentInst = data->readReplayInstance();
+}
+#endif
 
 INCLUDE_ASM("object/parentmodifier", updateRootTransform__15cParentModifier);
 
