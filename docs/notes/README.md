@@ -25,6 +25,7 @@ the assembly.
 | Path | Contents |
 |---|---|
 | [`functions/`](functions/) | Function-by-function notes: 2,163 functions and 588 notable addresses inside them. There is one file per `src/` directory, grouped by translation unit. |
+| [`unconfirmed_file_names.md`](unconfirmed_file_names.md) | Files the game probably had whose name or split placement is not settled yet (for example visualfx/cheatfx). |
 | [`data.md`](data.md) | 499 globals, tables, vtables, strings and constants, grouped by ELF section. |
 | [`structs/`](structs/) | Partial layouts of the main objects: the rider, its components, cameras and render objects, game-flow, front-end and audio objects. |
 | [`subsystems/`](subsystems/) | 19 longer notes, one per subsystem, listed below. |
