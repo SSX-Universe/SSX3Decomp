@@ -36,4 +36,10 @@ public:
     virtual void unknownSlot6();
 };
 
+class cCTBoundObjPoint : public cCTBoundObj {
+public:
+    // In slot 6 of the retail vtable 0x0045C1E8, so cCTBoundObj::unknownSlot6 is limitPoint.
+    void limitPoint(t4Vector& point);
+};
+
 #endif /* CAMERA_TRIGGER_CAMERATRIGGERACTIONS_H */
