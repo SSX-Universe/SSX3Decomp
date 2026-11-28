@@ -61,6 +61,10 @@ public:
     void BeginAllRiderSound(); // name from the PSP call order in StartEvent
     void StopAllRiderSounds();
     void BeginRiderSound(cRider* rider);
+    int Surface(cRider* rider);
+    void BeginChatter(cRider* rider);
+    void BeginGlide(cRider* rider, int surface);
+    void BeginCarve(cRider* rider, int surface);
     void func_002A39E0(); // see docs/unnamed_symbols.md
     void RestartEvent();
     void PartialRestart();
