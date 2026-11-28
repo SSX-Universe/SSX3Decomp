@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,752 | 24.84% |
+| Matching | 3,775 | 24.99% |
 | Partial | 79 | 0.52% |
-| Not started | 11,276 | 74.64% |
+| Not started | 11,253 | 74.49% |
 | **Total** | **15,107** | |
 
-Code matched: 432,304 of 3,330,556 bytes (12.98%).
+Code matched: 432,520 of 3,330,556 bytes (12.99%).
 
 ## Per-file summary
 
@@ -258,6 +258,29 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_postpause` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_prepause` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_decFocusCount` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_frameUpdateEvent` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_getAnimDir` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_getAnimFrame` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_getAnimMat` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_getAnimMats` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_getBoundBox` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_getFocusCount` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_getInstAnimMats` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_getNodeState` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_getRootTransform` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_getRootTransform_00360980` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_getSectionId` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_hasAnimMats` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_hasBoundBox` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_hasFocusCount` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_hasIntersect` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_incFocusCount` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_intersect` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_isComplete` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_isFlexRail` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_isMoveNode` | 1 | 0 | 0 | 1 |
+| `_Unknown/cInstanceNode_updateNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMenuItem_zeroValue` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_MAP_onMenuGainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_onMenuGainFocus` | 1 | 0 | 0 | 1 |
@@ -1851,91 +1874,179 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cInstanceNode_decFocusCount`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::decFocusCount(tInstanceRecord *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_frameUpdateEvent`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::frameUpdateEvent(float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_getAnimDir`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::getAnimDir(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_getAnimFrame`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::getAnimFrame(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/cInstanceNode_getAnimMat`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::getAnimMat(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_getAnimMats`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::getAnimMats` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_getBoundBox`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::getBoundBox(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_getFocusCount`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::getFocusCount(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_getInstAnimMats`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::getInstAnimMats(tInstanceRecord *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_getNodeState`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::getNodeState` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_getRootTransform`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::getRootTransform` | Matching | 75.00% | 16 |
 
 ### `_Unknown/cInstanceNode_getRootTransform_00360980`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::getRootTransform(tInstanceRecord *)` | Matching | 75.00% | 16 |
 
 ### `_Unknown/cInstanceNode_getSectionId`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::getSectionId` | Matching | 75.00% | 16 |
 
 ### `_Unknown/cInstanceNode_hasAnimMats`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::hasAnimMats(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_hasBoundBox`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::hasBoundBox` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_hasFocusCount`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::hasFocusCount(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_hasIntersect`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::hasIntersect(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_incFocusCount`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::incFocusCount(tInstanceRecord *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_intersect`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::intersect(cWorldIntersectType &, tIntersectInfo *, int, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_isComplete`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::isComplete` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_isFlexRail`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::isFlexRail(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_isMoveNode`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::isMoveNode` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cInstanceNode_update`
 
@@ -1943,7 +2054,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cInstanceNode_updateNode`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInstanceNode::updateNode` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cKeyboardPopup_onLoseTransition`
 
