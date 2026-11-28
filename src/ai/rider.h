@@ -11,6 +11,7 @@
 #include "animation/animmodel.h"
 #include "intersect/overlaplist.h"
 #include "wscript/wscriptman.h"
+#include "scripter/scriptobjrider.h"
 
 class cRiderHandler;
 
@@ -219,9 +220,13 @@ public:
     /* 0x5B8 */ char Unknown5B8[0x108];
 };
 
-class cRider : public cRiderState, public cBeing {
+// cBeing (at 0x6C0) carries the primary vtable; the cScriptObjRider base follows at 0x6D0, with its
+// cScriptEntity vtable at 0x6D0 and its cScriptObject one at 0x6E8.
+class cRider : public cRiderState, public cBeing, public cScriptObjRider {
 public:
-    // cRider's own virtual slots, 9 to 18 of its vtable (0x459C18). 9 to 16 aren't declared with their real
+    cRider();
+    virtual ~cRider(); // slot 1 of the rider and cScriptObject vtables (0x11B978)
+    // cRider's own virtual slots, 9 to 20 of its vtable (0x459C18). 9 to 16 aren't declared with their real
     // signatures yet; the base versions of 17 and 18 are empty (see docs/unnamed_symbols.md).
     virtual void unknownSlot9();
     virtual void unknownSlot10();
@@ -233,6 +238,8 @@ public:
     virtual void unknownSlot16();
     virtual void func_00140C70(float speed);  // a wipeout hit the ground at this speed
     virtual void func_00140C78(float amount); // called while getting up, from 2 down to 0
+    virtual void unknownSlot19(); // 0x140C80
+    virtual void unknownSlot20(); // the vtable's last slot (0x411530)
     unsigned int syncCheckSum(); // a checksum of the rider's pose for network games
     void updateTestSurface(); // empty on the PS2
     void initPath(bool unknown);
@@ -286,7 +293,10 @@ public:
     int estimateFinishScore();
     int estimateFinishTick();
     float getMass() const;
+    void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key);
     void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int channel, float currFrame, float frameDelta, int flags);
+    void OnStartObjectUse(int playerId);
+    void OnEndObjectUse(int playerId);
     void DoInSeqAnimUpdate(tSSXFrameActor* frame, float currFrame, float frameDelta, int flags);
     void DoInSeqSoundUpdate(tSSXFrameActor* frame, float currFrame, float frameDelta, int flags);
     bool isInVertZone();
@@ -349,7 +359,7 @@ public:
     float getDistanceLeft() const;
     bool isPastFinishLine() const { return PostFinishSec >= 0.0f; }
 
-    /* 0x6D0 */ char Unknown6D0[0x88]; // the cScriptObjRider base starts here (after cBeing at 0x6C0, padded)
+    /* 0x750 */ char Unknown750[0x8];
     /* 0x758 */ float AudioPressure; // PSP 0x1368
     /* 0x75C */ char Unknown75C[0x20];
     /* 0x77C */ cRiderHandler* RiderHandler; // PSP 0x138C

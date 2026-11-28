@@ -549,7 +549,7 @@ INCLUDE_ASM("ai/rider", func_0011B678);
 
 INCLUDE_ASM("ai/rider", __6cRider);
 
-INCLUDE_ASM("ai/rider", func_0011B978);
+INCLUDE_ASM("ai/rider", _$_6cRider);
 
 INCLUDE_ASM("ai/rider", addFocusBox__6cRider);
 #ifdef SKIP_ASM
