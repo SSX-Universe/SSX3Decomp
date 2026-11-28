@@ -8,12 +8,20 @@
 
 struct tParticleVolumeRecord;
 struct tTextureFlipRecord;
+
 struct tSegmentRecord;
 
 // A segment reference in a loaded chunk: a file offset until it's resolved into a pointer.
 union tSegmentID {
     int m_iSegment;
     tSegmentRecord* m_pSegment;
+};
+
+// One segment of a channel (PSP names). Size 0x18.
+struct tSegmentRecord {
+    /* 0x00 */ t4Vector m_fvInv;
+    /* 0x10 */ float m_fStart;
+    /* 0x14 */ float m_fEnd;
 };
 
 // Size 0x8.
