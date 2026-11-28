@@ -52,6 +52,7 @@ public:
     // Show or hide the named screen object, if there is one.
     void showObjSafe(char* name);
     void hideObjSafe(char* name);
+    void addScreen(cUIScreen* screen);
     virtual ~cUIState();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
