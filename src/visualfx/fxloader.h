@@ -6,7 +6,7 @@
 // Loads the textures of the visual effects.
 class cFXLoader {
 public:
-    cFXLoader(bool flag);
+    cFXLoader(bool particlesOnly);
     ~cFXLoader();
 };
 

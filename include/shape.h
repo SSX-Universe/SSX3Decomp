@@ -37,6 +37,8 @@ extern "C" {
 
 // Returns the shape unpacked: a new buffer if it was packed, otherwise the shape itself.
 void* SHAPE_unpack(void* shape);
+// Finds a shape in a loaded shape file by its name; 0 when it isn't there (unnamed; see docs/unnamed_symbols.md).
+SHAPE* func_003B3900(void* file, const char* name);
 
 #ifdef __cplusplus
 }
