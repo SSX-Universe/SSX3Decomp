@@ -1,4 +1,5 @@
 #include "common.h"
+#include "scripter/scriptdbobject.h"
 #include "scripter/scriptobjcammgr.h"
 #include "scripter/scriptentity.h"
 #include "scripter/scriptobjcam.h"
@@ -318,4 +319,55 @@ cScriptObjCamera* cScriptObjCameraManager::GetCameraObjectByTrack(int trackIndex
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", DoCameraTransition__23cScriptObjCameraManagerP22tSSXFrameCameraManagerf);
+#ifdef SKIP_ASM
+// Cuts to the frame's active camera, releasing the other track's. Unless the transition is a cut or has no
+// overlap, the transition object runs it (blends need none).
+void cScriptObjCameraManager::DoCameraTransition(tSSXFrameCameraManager* pFrame, float time)
+{
+    tActiveCamera* active = pFrame->pActiveCameraList;
+    int track = active->data.track;
+    for (int i = 0; i < 2; i++) {
+        if (i != track) {
+            if (active->pCustom->transitionIn >= keScriptTransition_CrossFade) {
+                SetupCameraObject(i, 9);
+            } else {
+                cScriptObjCamera* camera = GetCameraObjectByTrack(i);
+                if (camera) {
+                    camera->SetCameraWeight(0.0f);
+                }
+            }
+        }
+    }
+    SetupCameraObject(track, active->data.value);
+    mInTransition = false;
+    if (active->pCustom->transitionIn != keScriptTransition_Cut && active->data.overlapInFrames) {
+        mInTransition = true;
+        if (active->pCustom->transitionIn >= keScriptTransition_CrossFade) {
+            cScriptObjTransition*& transition = mpTransitionObject;
+            if (!transition) {
+                mInTransition = false;
+                return;
+            }
+            int playerID = cScriptDatabaseObject::GetDatabaseObject()->GetPlayerIDByEntity(this);
+            transition->SetTransition(playerID,
+                                              static_cast<eScriptTransition>(active->pCustom->transitionIn),
+                                              time - active->data.scriptStartFrame,
+                                              active->data.overlapInFrames, 0.0f, 0.0f);
+        } else if (active->pCustom->transitionIn > keScriptTransition_CameraBlend) {
+            cScriptObjTransition*& transition = mpTransitionObject;
+            if (!transition) {
+                mInTransition = false;
+                return;
+            }
+            int playerID = cScriptDatabaseObject::GetDatabaseObject()->GetPlayerIDByEntity(this);
+            transition->SetTransition(playerID,
+                                              static_cast<eScriptTransition>(active->pCustom->transitionIn),
+                                              active->pCustom->transitionColour,
+                                              time - active->data.scriptStartFrame,
+                                              active->pCustom->transitionOutFrames, active->data.overlapInFrames,
+                                              active->pCustom->transitionHoldFrames);
+        }
+    }
+}
+#endif
 
