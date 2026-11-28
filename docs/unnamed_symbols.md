@@ -249,3 +249,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x004C3EF0` `D_004C3EF0` (cBEUserAwards, 0x174 bytes): the user awards that cBERewardInterface::clearUserAwards clears.
 - `0x004A1260` `D_004A1260` (int, gp-0x1E90), `0x00440F48` `D_00440F48` and `0x00440F58` `D_00440F58` (int[3] each): the next earnings, collectibles and big challenge medal levels that clearUserAwards works out (statics in the PSP build too, unnamed there).
 - util/bxps2memcard: `func_002C53E0__11cPS2MemCardiPUs` (int device, unsigned short* text), a cPS2MemCard member that writes a device's status line (card state at this + 0x184 + device * 0x14). cPS2MemCard::GetStatus(unsigned short*) calls it with the current device (0x0C).
+- `0x00246278` and `0x002464E8` (cGameLoadState methods taking the widget): onWidgetCreate calls 0x00246278 for game path 2 (a multiplayer match) and 0x002464E8 otherwise.
