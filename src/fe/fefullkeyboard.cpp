@@ -222,6 +222,52 @@ void cKeyboardPopup::kbMoveLeft(bool user)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", kbMoveRight__14cKeyboardPopupb);
+#ifdef SKIP_ASM
+// kbMoveLeft to the right. Going back to the key a left move came from also needs the skip state to allow it.
+void cKeyboardPopup::kbMoveRight(bool user)
+{
+    bool upper = (mbCapsOn != false) ^ (mbShiftOn != false);
+    if (miCurrentKey >= eKeyboard_1 && miCurrentKey <= eKeyboard_EQUALS) {
+        upper = !mbShiftOn;
+    }
+
+    int lastKey = miLastKey;
+    int lastDirection = meLastDirection;
+    if (user) {
+        miLastKey = miCurrentKey;
+        meLastDirection = 3;
+        // Both sides of the upper test check for eKeyStateType_Reg, as retail does.
+        if (lastDirection == 2
+            && (meSkipState == eKeyStateType_Both || (upper && meSkipState == eKeyStateType_Reg)
+                || (!upper && meSkipState == eKeyStateType_Reg))
+            && allowSelection(lastKey, 0)) {
+            miCurrentKey = lastKey;
+            return;
+        }
+    }
+
+    if (miCurrentKey == eKeyboard_Q10 || miCurrentKey == eKeyboard_BACKSPACE || miCurrentKey == eKeyboard_BACKSLASH
+        || miCurrentKey == eKeyboard_ENTER || miCurrentKey == eKeyboard_UARROW
+        || miCurrentKey == eKeyboard_RARROW) {
+        miCurrentKey -= 13;
+    } else {
+        miCurrentKey++;
+    }
+    while (m_KeyValues[miCurrentKey] == '*') {
+        miCurrentKey++;
+    }
+
+    bool otherState;
+    if (allowSelection(miCurrentKey, &otherState)) {
+        meSkipState = eKeyStateType_Both;
+    } else {
+        kbMoveRight(false);
+        if (otherState) {
+            meSkipState = upper ? eKeyStateType_Reg : eKeyStateType_Alt;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", kbMoveUp__14cKeyboardPopupb);
 
