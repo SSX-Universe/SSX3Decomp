@@ -295,6 +295,6 @@ COMMANDS = {"setup": cmd_setup, "next": cmd_next, "check": cmd_check, "submit": 
             "giveup": lambda a: release(a, True), "release": lambda a: release(a, False), "status": cmd_status}
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:
+    if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS or any(a in ("-h", "--help") for a in sys.argv[2:]):
         sys.exit(__doc__)
     COMMANDS[sys.argv[1]](sys.argv[2:])
