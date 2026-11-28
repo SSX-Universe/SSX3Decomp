@@ -329,6 +329,8 @@ public:
     void updateSplit5();
     void updateFocus();
     void addFocusBox();
+    void setAIIndex(int index) { AIIndex = index; }
+    void setViewIndex(int index) { ViewIndex = index; }
     void addRiderMetrix();
     cRiderMetrix* getMetrix() { return RiderMetrix; }
     void flagEventMissionStart();
