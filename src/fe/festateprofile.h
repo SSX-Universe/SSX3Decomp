@@ -16,6 +16,7 @@ public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 
     void displayStatus();
+    void hideActionButtons(bool hide);
     void hideDeleteButton(bool hide);
     // One flag for the load screen, one for the others.
     void hideMainButton(bool hideOnLoad, bool hideOtherwise);
