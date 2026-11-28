@@ -21,6 +21,7 @@ public:
     virtual void onDestroyScreen();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
     void onWidgetCreate(cUIThing* widget);
+    void onGainFocus(cUIState* state);
     bool onGainTransition(bool bFirstTime);
     bool isInStore() const { return mInStore; }
 
