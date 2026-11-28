@@ -248,6 +248,63 @@ float cScreenPopup::centerOffset()
 #endif
 
 INCLUDE_ASM("fe/fepopup", centerPopup__12cScreenPopup);
+#ifdef SKIP_ASM
+// Sizes the background and moves the popup's widgets to their place.
+void cScreenPopup::centerPopup()
+{
+    float xOffset = centerOffset() + mvOffset.x;
+    float yOffset = mvOffset.y;
+    determineAndSetScaling(mvCurSize);
+    resizeBackground(mvCurSize, mvOffset.x, yOffset);
+    if (mpMenu != 0) {
+        t3Vector pos;
+        mpMenu->getPosition(pos);
+        pos.x += mvOffset.x;
+        pos.y += yOffset;
+        mpMenu->setPosition(pos);
+    }
+    if (mpButtonGroup != 0) {
+        t3Vector pos;
+        mpButtonGroup->getPosition(pos);
+        pos.x += mvOffset.x;
+        pos.y += yOffset;
+        mpButtonGroup->setPosition(pos);
+    }
+    if (mpMessageText != 0) {
+        t3Vector pos;
+        mpMessageText->getPosition(pos);
+        if (mbCenterText) {
+            pos.x = xOffset + 320.0f;
+        } else {
+            pos.x += xOffset;
+        }
+        pos.y += yOffset;
+        mpMessageText->setPosition(pos);
+    }
+    if (mpTitleText != 0) {
+        t3Vector pos;
+        mpTitleText->getPosition(pos);
+        if (mbCenterText) {
+            pos.x = xOffset + 320.0f;
+        } else {
+            pos.x += xOffset;
+        }
+        pos.y += yOffset;
+        mpTitleText->setPosition(pos);
+    }
+    if (mpPostText != 0) {
+        t3Vector pos;
+        mpPostText->getPosition(pos);
+        if (mbCenterText) {
+            pos.x = xOffset + 320.0f;
+        } else {
+            pos.x += xOffset;
+        }
+        pos.y += yOffset;
+        mpPostText->setPosition(pos);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", FillTextEntryBox__12cScreenPopup);
 

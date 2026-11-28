@@ -178,6 +178,8 @@ public:
     void adjustButtonPosition();
     void increaseBoxSize(t3Vector& size, tRect& rect);
     float centerOffset();
+    void centerPopup();
+    void resizeBackground(t3Vector size, float x, float y);
     void getStringSize(cUIText* text, tRect* rect);
     void getStringSize(cUIText* text, const tPopupElement* element, tRect* rect);
     void createTitleBar(cPopupInfo* pInfo);
@@ -206,7 +208,7 @@ public:
     /* 0x218 */ t3Vector mvSizeBackSmall; // PSP 0x210
     /* 0x224 */ char Unknown224[0x3C];
     /* 0x260 */ t3Vector mvCurSize;
-    /* 0x26C */ char Unknown26C[0xC];
+    /* 0x26C */ t3Vector mvOffset; // PSP 0x264
     /* 0x278 */ t3Vector mvCurrentScale; // PSP 0x270
     /* 0x284 */ t3Vector mvMenuSize; // PSP 0x27C
     /* 0x290 */ t3Vector mvButtonOffset;
