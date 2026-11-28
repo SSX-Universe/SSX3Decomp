@@ -137,7 +137,10 @@ INCLUDE_ASM("path/pathsys", getNearTrackPaths__C8cPathSysRC8t4VectorPP10cTrackPa
 #ifdef SKIP_ASM
 int cPathSys::getNearTrackPaths(const t4Vector& position, cTrackPath** paths, int maxPaths) const
 {
-    int numWanted = NumTrackPaths < maxPaths ? NumTrackPaths : maxPaths;
+    int numWanted = maxPaths;
+    if (NumTrackPaths < maxPaths) {
+        numWanted = NumTrackPaths;
+    }
     float distances[50];
     int count = 0;
     int i;

@@ -62,7 +62,8 @@ DRIVER_PATH_FLAG = f"-B{CC_DIR}/lib/gcc-lib/ee/2.95.3/"
 
 # See tools/cc/README.md for how these were gathered
 COMMON_CFLAGS = f"-O2 {VERSION_DEFINE}"
-COMMON_CXXFLAGS = "-fno-exceptions"
+# -fforce-addr: retail C++ was built with it (found by ssx3-opus-2; +27 matches). C units are built without it.
+COMMON_CXXFLAGS = "-fno-exceptions -fforce-addr"
 
 COMPILE_C_RULE = f"{CC_DIR}/bin/ee-gcc2953.exe -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} $in"
 COMPILE_CXX_RULE = f"{CC_DIR}/bin/ee-gcc2953.exe -xc++ -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} {COMMON_CXXFLAGS} $in"
