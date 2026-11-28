@@ -1,4 +1,5 @@
 #include "common.h"
+#include "main/aivisualeffectsmenu.h"
 
 INCLUDE_ASM("main/aivisualeffectsmenu", __14cAvalancheMenu);
 
@@ -17,6 +18,12 @@ INCLUDE_ASM("main/aivisualeffectsmenu", func_00250CB0);
 INCLUDE_ASM("main/aivisualeffectsmenu", onGainFocus__14cAvalancheMenuP8cMenuSys);
 
 INCLUDE_ASM("main/aivisualeffectsmenu", onLoseFocus__14cAvalancheMenu);
+#ifdef SKIP_ASM
+void cAvalancheMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", func_00251630);
 
