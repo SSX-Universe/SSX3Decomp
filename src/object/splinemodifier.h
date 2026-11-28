@@ -4,6 +4,7 @@
 #include "common.h"
 #include "object/transformmodifier.h"
 #include "object/spline3d.h"
+#include "argb.h"
 
 struct tInstanceRecord;
 class cBxReplayFrame;
@@ -24,7 +25,22 @@ struct cSplineModifierState {
     /* 0x48 */ bool RootTransformDirty;
 };
 
-struct tAddMultiSplineData;
+// What a script asks for to move copies of a model along a spline (PSP layout). Size 0x34.
+struct tAddMultiSplineData {
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ tResourceID SplineId;
+    /* 0x08 */ int Orient;
+    /* 0x0C */ float Speed;
+    /* 0x10 */ float Heading; // degrees
+    /* 0x14 */ float StartDistance;
+    /* 0x18 */ float ColourA;
+    /* 0x1C */ float ColourR;
+    /* 0x20 */ float ColourG;
+    /* 0x24 */ float ColourB;
+    /* 0x28 */ int DrawSpline;
+    /* 0x2C */ int NumModels;
+    /* 0x30 */ char Unknown30[0x4]; // WScriptNullType
+};
 
 // One copy's place on a multi-spline modifier's spline (PSP layout). Size 0x60.
 struct tMultiNode {
@@ -41,11 +57,13 @@ struct tMultiNode {
 class cMultiSplineModifierState {
 public:
     /* 0x04 */ int NumModels;
-    /* 0x08 */ char Unknown08[0x8]; // OrientType, HeadTweak
+    /* 0x08 */ int OrientType;
+    /* 0x0C */ float HeadTweak;
     /* 0x10 */ float OffsetDistance; // how far along the spline the first model is
     /* 0x14 */ float Velocity;
     /* 0x18 */ float Radius; // of the model, from its bounding box
-    /* 0x1C */ char Unknown1C[0x14];
+    /* 0x1C */ bool DrawPath;
+    /* 0x20 */ tARGB Colour;
     /* 0x30 */ bool RootTransformDirty;
     /* 0x34 */ int FocusCount;
 };
