@@ -12,6 +12,7 @@ class cUIScreen;
 
 class cOVTemplate_PauseMenu : public cOVState {
 public:
+    virtual ~cOVTemplate_PauseMenu();
     void onGainFocus(cUIState* previous);
     void onLoseFocus(cUIState *);
     bool onInputBegin(cUIInput* pInput);
