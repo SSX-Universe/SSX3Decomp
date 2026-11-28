@@ -10,6 +10,7 @@
 #include "vector.h"
 #include "animation/animmodel.h"
 #include "intersect/overlaplist.h"
+#include "wscript/wscriptman.h"
 
 class cRiderHandler;
 
@@ -118,6 +119,7 @@ enum ePressMode {
 // The rider's state, cRider's first base. Size 0x6C0 (up to the cBeing base).
 void func_002F1A08(void* fx); // see docs/unnamed_symbols.md
 void func_002ECF78(void* fx); // see docs/unnamed_symbols.md
+void func_00392D18(void* lights); // see docs/unnamed_symbols.md
 
 class cRiderState {
 public:
@@ -194,9 +196,12 @@ public:
     /* 0x390 */ t4Vector DampGroundNormal;
     /* 0x3A0 */ char Unknown3A0[0x60];
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
-    /* 0x420 */ char Unknown420[0x18];
+    /* 0x420 */ char Unknown420[0x10];
+    /* 0x430 */ tResourceID PatchRID; // the ground patch under the rider (PSP 0x1040)
+    /* 0x434 */ int SectionID; // eBESectionID of that patch (PSP 0x1044)
     /* 0x438 */ eSurfaceType SurfaceType; // PSP 0x1048
-    /* 0x43C */ char Unknown43C[0x34];
+    /* 0x43C */ char Unknown43C[0x24];
+    /* 0x460 */ t4Vector SurfacePos; // PSP 0x1070
     /* 0x470 */ float PostFinishSec; // negative until the rider has finished (PSP 0x1080)
     /* 0x474 */ char Unknown474[0xC];
     /* 0x480 */ bool DidNotFinish;
@@ -263,6 +268,7 @@ public:
     void updateSplit6();
     void updateSplit7();
     void updateSplit9();
+    void updateSplit11();
     void updateAnimation(float timeWarp);
     void updateSkeleton();
     bool isGroundNormalValid() const;

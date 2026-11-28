@@ -27,6 +27,8 @@
 #include "sound/ssxaudio.h"
 #include "thread.h"
 #include "visualfx/transitionman.h"
+#include "visualfx/renderstateman.h"
+#include "main/sectionman.h"
 
 INCLUDE_ASM("ai/rider", evDangerLevelChange__12cRiderMetrixi);
 #ifdef SKIP_ASM
@@ -903,6 +905,18 @@ void cRider::updateSplit9()
 INCLUDE_ASM("ai/rider", updateSplit10__6cRider);
 
 INCLUDE_ASM("ai/rider", updateSplit11__6cRider);
+#ifdef SKIP_ASM
+// Looks up the BE section of the ground patch, updates the rider's render state at its surface position and
+// clears the handler's player lights.
+void cRider::updateSplit11()
+{
+    if (PatchRID != tResourceID::Invalid()) {
+        SectionID = SSXApp->getGame()->getSectionMan()->getBESectionIDFromWorldSectionID(PatchRID.m_Section);
+    }
+    cRenderStateMan::update(static_cast<eRenderStateQueryId>(getAIIndex()), SurfacePos.x, SurfacePos.y, -99999.0f);
+    func_00392D18(RiderHandler ? RiderHandler->PlayerLights : 0);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateSplit12__6cRider);
 

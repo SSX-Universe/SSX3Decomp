@@ -225,3 +225,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - render/particle: `D_0044B420` (int[4] = {7, 5, 9, 0}) is the sDrawState blend mode for each emitter BlendMode; the three particle render functions index it.
 
 - `func_002A4168__9cSSXAudio`, `func_002A41D8__9cSSXAudio` (sound/ssxAudio): tests used by cSSXAudio::PartialRestart; either one passing lets it replay the restart sound.
+- ai/rider: `func_00392D18(void* lights)` is called by `cRider::updateSplit11` on the handler's cPlayerLights (0xD30, or null); probably `cPlayerLights::Clear` (the PSP's updateSplit11 doesn't call it).
