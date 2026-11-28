@@ -59,6 +59,56 @@ void cBoardPressControl::changeFakieBoardPress()
 INCLUDE_ASM("ai/control/boardpresscontrol", checkAirMotion__18cBoardPressControl);
 
 INCLUDE_ASM("ai/control/boardpresscontrol", handleIntoState__18cBoardPressControlRC14tBoardPressCmd);
+#ifdef SKIP_ASM
+// Pushes the press into the board, or backs out if the stick is let go. The raw animation IDs have no PSP name.
+void cBoardPressControl::handleIntoState(const tBoardPressCmd& cmd)
+{
+    float press = cmd.getBoardPress();
+    float pivot = cmd.getBoardPivot();
+
+    if (press == 0.0f && EA::Math::fAbs(pivot) < 0.5f) {
+        {
+            cRider* rider = this;
+            rider->BoardPressInto.Rate = 2.0f * rider->TimeWarp * (1.0f / 60.0f);
+            rider->BoardPressInto.Terminus = 0.0f;
+        }
+        State = 3; // kBP_Exit
+        if (PressMode == kPM_Tail) {
+            RiderAnim->play(static_cast<tAIAnimID>(0x21), false, -1.0f);
+        } else {
+            RiderAnim->play(static_cast<tAIAnimID>(0x19), false, -1.0f);
+        }
+    } else {
+        {
+            cRider* rider = this;
+            rider->BoardPressBal.Rate = rider->TimeWarp * (1.0f / 60.0f);
+            rider->BoardPressBal.Terminus = 0.5f;
+        }
+        {
+            cRider* rider = this;
+            rider->BoardPressInto.Rate = 2.0f * rider->TimeWarp * (1.0f / 60.0f);
+            rider->BoardPressInto.Terminus = 1.0f;
+        }
+        if (BoardPressInto.Value == 1.0f) {
+            flagEventBoostPowerUp(RiderMetrix->evPressStart(PressMode), 1);
+            State = 1; // kBP_Balance
+            if (PressMode == kPM_Tail) {
+                RiderAnim->play(static_cast<tAIAnimID>(0x24), false, -1.0f);
+                cRider* rider = this;
+                rider->BoardPressPivot.Terminus = 1.0f;
+                rider->BoardPressPivot.Value = 1.0f;
+                rider->BoardPressPivot.Rate = 0.0f;
+            } else {
+                RiderAnim->play(static_cast<tAIAnimID>(0x1C), false, -1.0f);
+                cRider* rider = this;
+                rider->BoardPressPivot.Terminus = 0.0f;
+                rider->BoardPressPivot.Value = 0.0f;
+                rider->BoardPressPivot.Rate = 0.0f;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", handleBalanceState__18cBoardPressControlRC14tBoardPressCmd);
 #ifdef SKIP_ASM
