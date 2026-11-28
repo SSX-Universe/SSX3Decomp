@@ -399,4 +399,10 @@ INCLUDE_ASM("be/beintreward", func_00158750);
 INCLUDE_ASM("be/beintreward", func_00158778);
 
 INCLUDE_ASM("be/beintreward", getNumSongsInPlayList__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+int cBERewardInterface::getNumSongsInPlayList(int profile, int character) const
+{
+    return countOwnedRewards(64, cBELibrary::profileLib[profile][character].UnknownF78);
+}
+#endif
 
