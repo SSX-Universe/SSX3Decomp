@@ -41,6 +41,8 @@ class cSSXAudio {
 public:
     void Lift(cRider* rider);
     void Avalanche(bool active);
+    bool GetSFXPaused() const { return mSFXPaused; }
+    void SwapBankStopped(char* swapString); // does nothing on the PS2
     bool ReplayMode();
     void StartEvent();
     void BeginAllRiderSound(); // name from the PSP call order in StartEvent
@@ -108,7 +110,8 @@ public:
     /* 0x5560 */ char Unknown5560[0x2C8]; // a sound/speechsys object (unidentified)
     /* 0x5828 */ int Unknown5828; // while set, resuming audio also resets the speech state
     /* 0x582C */ int Unknown582C; // the AI tick at the start of the event
-    /* 0x5830 */ char Unknown5830[0x784];
+    /* 0x5830 */ char Unknown5830[0x780];
+    /* 0x5FB0 */ bool mSFXPaused;
     /* 0x5FB4 */ bool mAudioPaused;
     /* 0x5FB8 */ char Unknown5FB8[0xD4];
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
