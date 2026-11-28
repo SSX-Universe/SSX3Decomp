@@ -3,6 +3,7 @@
 #include "bx/memman.h"
 #include "render/font.h"
 #include "ustr.h"
+#include "ui/uiinput.h"
 #include <string.h>
 
 INCLUDE_ASM("ui/uitextscroll", getFont__13cUITextScroll);
@@ -12,6 +13,50 @@ INCLUDE_ASM("ui/uitextscroll", setInputMap__13cUITextScrollc);
 INCLUDE_ASM("ui/uitextscroll", updateLocale__13cUITextScroll);
 
 INCLUDE_ASM("ui/uitextscroll", onInput__13cUITextScrollPC8cUIInput);
+#ifdef SKIP_ASM
+// In chat window mode the keys move the selected line and the view follows it; otherwise they scroll the view.
+bool cUITextScroll::onInput(const cUIInput* input)
+{
+    cFont* font = getFont();
+    if (!font) {
+        return false;
+    }
+    signed char visibleLines = static_cast<int>(mSize.y / (mScale.y * font->getMaxCharHeight() + 3.0f));
+    if (isChatWindowMode()) {
+        if (input->getState(mInputMap[0])) {
+            if (mSelectedIndex) {
+                mSelectedIndex--;
+            }
+            return true;
+        } else if (input->getState(mInputMap[1])) {
+            if (mSelectedIndex < mLineSize - 1) {
+                mSelectedIndex++;
+            }
+            return true;
+        } else {
+            short line = mSelectedIndex - mLinesOffset;
+            if (line < 0) {
+                mLinesOffset = mSelectedIndex;
+            } else if (line >= visibleLines) {
+                mLinesOffset = mSelectedIndex - visibleLines + 1;
+            }
+        }
+    } else {
+        if (input->getState(mInputMap[0])) {
+            if (mLinesOffset) {
+                mLinesOffset--;
+            }
+            return true;
+        } else if (input->getState(mInputMap[1])) {
+            if (mLinesOffset < mLineSize - visibleLines) {
+                mLinesOffset++;
+            }
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ui/uitextscroll", render2D__13cUITextScrollff);
 
