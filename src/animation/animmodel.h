@@ -50,7 +50,8 @@ struct tMdfBone {
 struct tModelPartRef {
     /* 0x00 */ int PartID;
     /* 0x04 */ int PartBoneOffset;
-    /* 0x08 */ char Unknown08[0x8];
+    /* 0x08 */ char Unknown08[0x4];
+    /* 0x0C */ int Unknown0C; // the part's morph bit above TotalBones, or negative (see getGraftMask)
     /* 0x10 */ unsigned long PartMask; // 64-bit
     /* 0x18 */ tModelPartData ModelLOD[4];
     /* 0x38 */ tMdfBone* Bones;
@@ -74,6 +75,7 @@ public:
     // docs/unnamed_symbols.md).
     void func_0030EA80(int partID, int lod);
     int getBoneSkelIndex(int partID, const char* boneName);
+    unsigned long getGraftMask(int partID, const char* names);
     void buildSkelMatrices();
     // Moves every bone's pose and matrices.
     void applyOffset(const t4Vector& offset);

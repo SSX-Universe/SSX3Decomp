@@ -154,6 +154,39 @@ int cAnimModel::getBoneSkelIndex(int partID, const char* boneName)
 #endif
 
 INCLUDE_ASM("animation/animmodel", getGraftMask__10cAnimModeliPCc);
+#ifdef SKIP_ASM
+// A bit for each bone of the part named in the comma-separated list. A name that starts "morph" instead sets
+// the part's morph bit, above the skeleton's bones, if the part has one.
+unsigned long cAnimModel::getGraftMask(int partID, const char* names)
+{
+    if (partID > MaxPartID || PartModelOffset == 0 || PartModelOffset[partID] < 0) {
+        return 0;
+    }
+    const char* token = names;
+    tModelPartRef* part = &ModelRefs[PartModelOffset[partID]];
+    unsigned long mask = 0;
+    while (*token) {
+        const char* end = token;
+        while (*end && *end != ',') {
+            end++;
+        }
+        int length = end - token;
+        if (part->Unknown0C >= 0 && strncmp(token, "morph", length) == 0) {
+            mask |= 1UL << (part->Unknown0C + TotalBones);
+        } else {
+            const tMdfBone* bones = part->Bones;
+            for (int i = 0; i < part->NumBones; i++) {
+                if (strncmp(bones[i].mName, token, length) == 0 && bones[i].mName[length] == 0) {
+                    mask |= 1UL << (part->PartBoneOffset + i);
+                    break;
+                }
+            }
+        }
+        token = end + (*end == ',');
+    }
+    return mask;
+}
+#endif
 
 INCLUDE_RODATA("animation/animmodel", D_00489C70);
 
