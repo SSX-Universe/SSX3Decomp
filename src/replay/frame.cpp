@@ -94,19 +94,17 @@ INCLUDE_ASM("replay/frame", saveFrame__7cReplayP15cReplayFramePtr);
 INCLUDE_ASM("replay/frame", saveBucket__7cReplayP15cReplayFramePtri);
 #ifdef SKIP_ASM
 // Saves how many object nodes the bucket holds, then each node's state.
-// 92.03% under -fforce-addr (same behaviour): see docs/problematic_functions.md.
 void cReplay::saveBucket(cReplayFramePtr* data, const int bucket)
 {
     tNumObj num;
     num.clear();
     cObjNode* node = TheBucketMan.first(bucket);
-    cBucketMan& bucketMan = TheBucketMan;
-    for (; node; node = bucketMan.next(node, bucket)) {
+    for (; node; node = TheBucketMan.next(node, bucket)) {
         num.Count++;
     }
     data->write(reinterpret_cast<const char*>(&num), sizeof(num));
     if (num.Count > 0) {
-        for (node = bucketMan.first(bucket); node; node = bucketMan.next(node, bucket)) {
+        for (node = TheBucketMan.first(bucket); node; node = TheBucketMan.next(node, bucket)) {
             node->writeToReplayFrame(data);
         }
     }
@@ -149,11 +147,9 @@ void cReplay::restoreBucket(int bucket, cReplayFramePtr* data)
 
 INCLUDE_ASM("replay/frame", applyBucket__7cReplayi);
 #ifdef SKIP_ASM
-// 90.31% (same behaviour): see docs/problematic_functions.md.
 void cReplay::applyBucket(int bucket)
 {
-    cBucketMan& bucketMan = TheBucketMan;
-    for (cObjNode* node = bucketMan.first(bucket); node; node = bucketMan.next(node, bucket)) {
+    for (cObjNode* node = TheBucketMan.first(bucket); node; node = TheBucketMan.next(node, bucket)) {
         node->apply();
     }
 }
