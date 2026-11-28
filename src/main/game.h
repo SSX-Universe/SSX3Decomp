@@ -29,6 +29,8 @@ public:
     void snapAll();
     void updateStreamFocus();
     void updateAll();
+    // Splits or joins the views when the game state changes.
+    void updateViewState();
     cCamera* getCurrentView() const { return PlayerCamera[m_uiCurrentView]; }
     int getNumPlayers() const { return m_uiNumPlayers; }
     cCamera* getView(unsigned int view) const { return PlayerCamera[view]; }
@@ -134,7 +136,7 @@ public:
     cSurfPropCache* getSurfPropCache() { return SurfPropCache; }
     cFont* getDebugFont() { return DebugFont; }
     cMenuSys* getMenuSys() { return MenuSys; }
-    int getCurrentState();
+    int getCurrentState() { return mCurrentStateID; }
     cGameState* getCurrentStateInstance() { return mCurrentState; }
     cBXNash* getNash() { return BXNash; }
     cWorld* getWorld() { return World; }

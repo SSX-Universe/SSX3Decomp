@@ -41,6 +41,7 @@ public:
     void init(float view, float nearPlane, float farPlane, int viewIndex);
     void updateCamMat();
 
+    void setMaxFar(float maxFar) { MaxFar = maxFar; }
     void setPosition(const t4Vector& position) { Pose.P = position; }
     void setOrientation(const t4Vector& orientation) { Pose.Q = orientation; }
 

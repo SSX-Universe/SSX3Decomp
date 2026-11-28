@@ -16,6 +16,7 @@
 #include "ai/focusbox.h"
 #include "main/gamestate.h"
 #include "world/world.h"
+#include "world/worldcache.h"
 #include "world/wscriptcache.h"
 #include "wscript/wscriptman.h"
 #include "camera/camera.h"
@@ -83,6 +84,58 @@ cGameViewMan::cGameViewMan(unsigned int numPlayers)
 #endif
 
 INCLUDE_ASM("main/game", updateViewState__12cGameViewMan);
+#ifdef SKIP_ASM
+// Two players get side by side views while the game is in states 3 to 5 (not during a replay's playback).
+void cGameViewMan::updateViewState()
+{
+    int state = SSXApp->getGame()->getCurrentState();
+    if (m_GFState == state || SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    m_GFState = state;
+    if (m_uiNumPlayers == 1) {
+        return;
+    }
+    float width = cGraphicsMan::TheGraphicsMan->GetScreenWidth();
+    float height = cGraphicsMan::TheGraphicsMan->GetScreenHeight();
+    switch (m_GFState) {
+    case 3:
+    case 4:
+    case 5: {
+        float halfWidth = width * 0.5f;
+        m_uiNumView = 2;
+        m_uiCurrentView = 0;
+        m_ViewRect[0].X = 0.0f;
+        m_ViewRect[0].Y = 0.0f;
+        m_ViewRect[0].W = halfWidth;
+        m_ViewRect[0].H = height;
+        m_ViewRect[1].X = halfWidth;
+        m_ViewRect[1].Y = 0.0f;
+        m_ViewRect[1].W = halfWidth;
+        m_ViewRect[1].H = height;
+        PlayerCamera[0]->setMaxFar(20000.0f);
+        PlayerCamera[1]->setMaxFar(20000.0f);
+        break;
+    }
+    default:
+        m_uiNumView = 1;
+        m_uiCurrentView = 0;
+        m_ViewRect[0].X = 0.0f;
+        m_ViewRect[0].Y = 0.0f;
+        m_ViewRect[0].W = width;
+        m_ViewRect[0].H = height;
+        PlayerCamera[0]->setMaxFar(30000.0f);
+        break;
+    }
+    if (m_uiNumView == 1) {
+        SSXApp->getGame()->getWorld()->enableStreamFocus(
+            static_cast<eStreamFocusID>(PlayerCamera[1]->StreamFocusID), false);
+    } else {
+        SSXApp->getGame()->getWorld()->enableStreamFocus(kStreamFocus_0, false);
+        SSXApp->getGame()->getWorld()->enableStreamFocus(kStreamFocus_1, false);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/game", _$_12cGameViewMan);
 #ifdef SKIP_ASM
