@@ -1,4 +1,8 @@
 #include "common.h"
+#include "fe/festatecharsetup.h"
+#include "bx/hashname.h"
+#include "ui/uimenu.h"
+#include "ui/uitext.h"
 
 INCLUDE_ASM("fe/festatecharsetup", func_001817E8);
 
@@ -10,7 +14,52 @@ INCLUDE_ASM("fe/festatecharsetup", func_00182220);
 
 INCLUDE_ASM("fe/festatecharsetup", func_00182420);
 
-INCLUDE_ASM("fe/festatecharsetup", cFEStateCheatCharSelect_onWidgetCreate);
+INCLUDE_ASM("fe/festatecharsetup", onWidgetCreate__23cFEStateCheatCharSelectP8cUIThing);
+#ifdef SKIP_ASM
+// The names of the six character picture widgets and the first picture's size (see docs/unnamed_symbols.md).
+extern const char* D_00440FA0[6];
+extern t3Vector D_004C66B8;
+
+// Collects the screen's widgets. Pictures beyond the number of characters are hidden, and the arrows only
+// show with more than six characters.
+void cFEStateCheatCharSelect::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int hashName = widget->getHashName();
+    if (hashName == GetHashValue32("6pics")) {
+        mpMenu = static_cast<cUIMenu*>(widget);
+        widget->setMiscData(0);
+        mpMenu->setOrientation(0);
+        if (mNumCharacters >= 6) {
+            mpMenu->setScrollableMenu(mNumCharacters);
+        }
+    } else if (hashName == GetHashValue32("arrowleft")) {
+        mpArrowPrev = widget;
+        widget->setVisible(mNumCharacters > 6);
+    } else if (hashName == GetHashValue32("arrowright")) {
+        mpArrowNext = widget;
+        widget->setVisible(mNumCharacters > 6);
+    } else if (hashName == GetHashValue32("nametext")) {
+        mpNameWidget = static_cast<cUIText*>(widget);
+        mpNameWidget->setAsciiString("");
+    } else {
+        for (int i = 0; i < 6; i++) {
+            if (hashName == GetHashValue32(D_00440FA0[i])) {
+                mpCharWidget[i] = static_cast<cUIIcon*>(widget);
+                widget->setMiscData(i);
+                if (i == 0) {
+                    mpCharWidget[0]->setSize(D_004C66B8);
+                }
+                if (i >= mNumCharacters) {
+                    mpCharWidget[i]->setVisible(false);
+                    mpCharWidget[i]->setStatic(true);
+                } else {
+                    mpCharWidget[i]->setElement(mpCharElem[i]);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharsetup", func_00182690);
 
