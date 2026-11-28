@@ -31,6 +31,10 @@ public:
 class cGameLoadScreen : public cAppModule {
 public:
     void gainFocus();
+    void loadTexture();
+
+    /* 0x04 */ char Unknown04[0xC];
+    /* 0x10 */ int mTexID[2];
 };
 
 // The "loading" text that fades in and out. Only the members used by decompiled code are declared.

@@ -24,6 +24,7 @@ void* FILE_loadz(const char* name, int memFlags);
 
 // Loads a whole packed file into a newly allocated buffer and returns it.
 char* FILE_loadpack(const char* name, int memFlags);
+char* FILE_loadpackz(const char* name, int memFlags);
 
 // Fills in *info for a file without going through the async queue. Returns 1 when the file was found.
 int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, tFileInfo* info);
