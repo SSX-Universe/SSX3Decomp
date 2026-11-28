@@ -28,6 +28,16 @@ public:
 class LobbyMan {
 public:
     void onincomingmsg(LobbyApiMsgT* msg);
+    void onuserlistupdate(LobbyApiMsgT* msg);
+
+    // Adapts a member function to a DirtySock lobby callback; userData is the LobbyMan.
+    template <void (LobbyMan::*Func)(LobbyApiMsgT*)>
+    struct LobbyFunctor {
+        static void invoke(LobbyApiRefT* ref, LobbyApiMsgT* msg, void* userData)
+        {
+            (static_cast<LobbyMan*>(userData)->*Func)(msg);
+        }
+    };
 
     /* 0x00 */ char Unknown00[0x54];
     /* 0x54 */ LobbyApiRefT* LobbyApi;
