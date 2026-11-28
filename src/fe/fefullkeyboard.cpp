@@ -11,8 +11,50 @@
 #include "render/font.h"
 #include "network/gamecomm.h"
 #include "main/ssxapp.h"
+#include "online/usbkeyboard.h"
 
 INCLUDE_ASM("fe/fefullkeyboard", __14cKeyboardPopupP9cUIEngineP8cUIStatebUc);
+#ifdef SKIP_ASM
+extern tUnknown004A33F0* D_004A33F0;
+
+cKeyboardPopup::cKeyboardPopup(cUIEngine* engine, cUIState* parentState, bool password, unsigned char ctrlBits)
+    : cUIState(engine, parentState)
+{
+    mCtrlBits = ctrlBits;
+    mbSetInputText = false;
+    mbTransistionDone = false;
+    mbPopOnEnd = true;
+    miMaxCharacters = 63;
+    miMinCharacters = 0;
+    mbShiftOn = false;
+    mbCapsOn = true;
+    mszEditString[0] = 0;
+    miCursorPos = 0;
+    miViewableStartIndex = 0;
+    miViewableEndIndex = 0;
+    miCurrentKey = eKeyboard_Q;
+    mbClearOnFirst = false;
+    mbDisableForFirst = false;
+    mbPassword = password;
+    mszStatic.release();
+    mpustrStatic = 0;
+    muiStatic = 0;
+    meSkipState = eKeyStateType_Both;
+    meLastDirection = 0;
+    miLastKey = eKeyboard_A;
+    meType = 1;
+    mbReferEventsToParent = false;
+    mpBackCompact = 0;
+    mpBackRegular = 0;
+    mpBackExpand = 0;
+    if (D_004A33F0) {
+        mbCapsOn = (D_004A33F0->Unknown88 >> 1) & 1;
+    }
+    fillSelectableKeys();
+    mbCallParentsUpdate = false;
+    mbAcceptText = false;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", _$_14cKeyboardPopup);
 #ifdef SKIP_ASM

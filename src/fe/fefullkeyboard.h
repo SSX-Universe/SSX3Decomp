@@ -7,6 +7,7 @@
 
 class cUIThing;
 class cUIText;
+class cUIVector;
 class cUIEngine;
 
 enum eKeyStateType {
@@ -106,6 +107,8 @@ enum eScreenFullKeyboard {
 // The on-screen full keyboard. Only the members used by decompiled code are declared.
 class cKeyboardPopup : public cUIState {
 public:
+    cKeyboardPopup(cUIEngine* engine, cUIState* parentState, bool password, unsigned char ctrlBits);
+    void fillSelectableKeys();
     void setStatic(const unsigned short* string);
     void setStatic(unsigned int stringID);
     void setStatic(const char* string);
@@ -153,9 +156,12 @@ public:
     void onWidgetEvent(cUIThing* pWidget, unsigned int event);
     int handleEvent(int msg, void* pParam);
 
-    /* 0x48 */ char Unknown48[0x10];
+    /* 0x48 */ cUIVector* mpBackCompact;
+    /* 0x4C */ cUIVector* mpBackRegular;
+    /* 0x50 */ cUIVector* mpBackExpand;
+    /* 0x54 */ bool mbClearOnFirst;
     /* 0x58 */ bool mbDisableForFirst;
-    /* 0x5C */ char Unknown5C[0x4]; // mbAcceptText
+    /* 0x5C */ bool mbAcceptText;
     /* 0x60 */ int miMaxCharacters;
     /* 0x64 */ int miMinCharacters;
     /* 0x68 */ bool mbCapsOn; // PSP 0x60
@@ -171,14 +177,15 @@ public:
     /* 0x144 */ eKeyStateType meSkipState;
     /* 0x148 */ bool mbRegular[84];
     /* 0x298 */ bool mbAlternate[84];
-    /* 0x3E8 */ char Unknown3E8[0x30];
+    /* 0x3E8 */ char Unknown3E8[0x30]; // four t3Vector positions and sizes (mvPosEnter... in the PSP build)
     /* 0x418 */ bool mbSetInputText;
-    /* 0x41C */ bool mbTransistionDone; // PSP spelling
-    /* 0x420 */ char Unknown420[0x4];
+    /* 0x41C */ bool mbTransistionDone;
+    /* 0x420 */ bool mbPopOnEnd;
     /* 0x424 */ cBXString mszStatic;
     /* 0x428 */ unsigned short* mpustrStatic;
     /* 0x42C */ unsigned int muiStatic;
-    /* 0x430 */ char Unknown430[0x8];
+    /* 0x430 */ int meLastDirection; // eMovementDirection
+    /* 0x434 */ int miLastKey;
     /* 0x438 */ bool mbReferEventsToParent;
     /* 0x43C */ int meType; // eKeyboardType
     /* 0x440 */ bool mbCallParentsUpdate;
