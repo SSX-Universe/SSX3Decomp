@@ -4,6 +4,7 @@
 #include "replay/replay.h"
 #include "replay/frame.h"
 #include "realmem.h"
+#include "object/instancenode.h"
 
 INCLUDE_ASM("replay/frame", __12cReplayFrame);
 #ifdef SKIP_ASM
@@ -114,6 +115,25 @@ void cReplay::saveBucket(cReplayFramePtr* data, const int bucket)
 #endif
 
 INCLUDE_ASM("replay/frame", saveDeadBucket__7cReplayP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Saves which instances are dead (bucket 8): their count, then each one's resource ID.
+void cReplay::saveDeadBucket(cReplayFramePtr* data)
+{
+    tNumObj num;
+    num.clear();
+    cObjNode* node;
+    for (node = TheBucketMan.first(8); node; node = TheBucketMan.next(node, 8)) {
+        num.Count++;
+    }
+    data->write(reinterpret_cast<const char*>(&num), sizeof(num));
+    if (num.Count > 0) {
+        for (node = TheBucketMan.first(8); node; node = TheBucketMan.next(node, 8)) {
+            tResourceID id = static_cast<cInstanceNode*>(node)->Instance->m_RID;
+            data->write(reinterpret_cast<const char*>(&id), sizeof(id));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/frame", restoreReplayFrame__7cReplayP12cReplayFrame);
 #ifdef SKIP_ASM
