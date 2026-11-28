@@ -190,6 +190,17 @@ bool cSpinControl::isUberHeld() const
 #endif
 
 INCLUDE_ASM("ai/control/spincontrol", getFlipSpinAng__C12cSpinControlRb);
+#ifdef SKIP_ASM
+// The direction of the current flip and spin as an angle, taking only the sign of each. noInput is set when
+// there is neither.
+float cSpinControl::getFlipSpinAng(bool& noInput) const
+{
+    float flip = CurFlip >= 0.0f ? (CurFlip > 0.0f ? 1.0f : 0.0f) : -1.0f;
+    float spin = CurSpin >= 0.0f ? (CurSpin > 0.0f ? 1.0f : 0.0f) : -1.0f;
+    noInput = flip == 0.0f && spin == 0.0f;
+    return noInput ? 0.0f : EA::Math::fATan2(flip, spin);
+}
+#endif
 
 INCLUDE_ASM("ai/control/spincontrol", getFlipSpinInputAng__C12cSpinControlRb);
 #ifdef SKIP_ASM
