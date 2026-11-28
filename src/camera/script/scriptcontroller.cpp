@@ -5,6 +5,8 @@
 #include "scripter/scriptobjcam.h"
 #include "scripter/scriptentity.h"
 #include "camera/cameraalgorithms.h"
+#include "ai/rider.h"
+#include "camera/cameratarget.h"
 #include "eamath.h"
 #include "camera/camera.h"
 #include "main/game.h"
@@ -174,6 +176,23 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_00168140);
 INCLUDE_ASM("camera/script/scriptcontroller", func_00168148);
 
 INCLUDE_ASM("camera/script/scriptcontroller", verify__21cLookAtChaseAlgorithm);
+#ifdef SKIP_ASM
+// Snaps the camera behind and above its rider when it is too close to the target or far off.
+// 85.95%: only constant and DoSnap set-up scheduling around the VU0 scales differs (see docs/problematic_functions.md).
+void cLookAtChaseAlgorithm::verify()
+{
+    t4Vector delta = CamTargetPos - Position;
+    float distance = ~delta;
+    if (distance < 20.0f || distance > 1.0e20f) {
+        t4Vector front = Target->getRider()->getFront();
+        t4Vector targetPos = Target->getPosition();
+        t4Vector position = targetPos - front * 200.0f + t4Vector::ZAxis * 50.0f;
+        Position = position;
+        CamTargetPos = targetPos;
+        DoSnap = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00168298);
 
