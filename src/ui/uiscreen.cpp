@@ -26,6 +26,15 @@ void cUIThread::deleteThread()
 #endif
 
 INCLUDE_ASM("ui/uiscreen", _$_9cUIScreen);
+#ifdef SKIP_ASM
+cUIScreen::~cUIScreen()
+{
+    delete[] mppObjectList;
+    if (mpBuffer && mAttrScreen.mBufferAlloc) {
+        delete[] mpBuffer;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", setData__9cUIScreenP15tUIScreenHeader);
 #ifdef SKIP_ASM
