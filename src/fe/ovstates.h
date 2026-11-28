@@ -45,6 +45,7 @@ public:
 class cOVState : public cUIState {
 public:
     cOVState() {} // for the derived classes whose constructors aren't declared yet
+    virtual ~cOVState() {}
     cOVState(cUIEngine* engine, tOVStateEnum id) : cUIState(engine)
     {
         mOVID = id;
