@@ -106,6 +106,34 @@ int cCameraTriggerList::loadFromFile(const char* fileName)
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", loadFromBuffer__18cCameraTriggerListPc);
+#ifdef SKIP_ASM
+// Reads the file's header and triggers. 0 on success, 3 for the wrong file version, otherwise the read error.
+int cCameraTriggerList::loadFromBuffer(char* buffer)
+{
+    initHeader();
+    readCookie(&buffer);
+    if (Cookie != 7) {
+        Cookie = 7;
+        return 3;
+    }
+    int result = readHeader(&buffer, Cookie);
+    if (result) {
+        return result;
+    }
+    Triggers = new ("Camera Trigger Array", 0, 0) tCameraTrigger*[NumTriggers];
+    for (int i = 0; i < NumTriggers; i++) {
+        tCameraTrigger* trigger = new ("Camera Trigger", 0, 0) tCameraTrigger;
+        result = readTrigger(&buffer, trigger, Cookie);
+        if (result) {
+            delete trigger;
+            return result;
+        }
+        insert(trigger, i);
+    }
+    Cookie = 7;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", func_0016C388);
 
