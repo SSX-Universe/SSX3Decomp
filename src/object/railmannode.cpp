@@ -54,6 +54,28 @@ void cRailManNode::unloadSection(unsigned int sectionId)
 #endif
 
 INCLUDE_ASM("object/railmannode", disableRail__12cRailManNodei);
+#ifdef SKIP_ASM
+// Takes every segment of the rail out of the collision tree.
+void cRailManNode::disableRail(int index)
+{
+    tResourceID railRID = RailInfo[index].RailRID;
+    tSplineRecord* spline = cObjectInterface::getWorld()->getSplineResource(railRID);
+    cSplineSegment* segment = spline->mpStartSegment;
+    for (int i = 0; i < spline->mNumSegments; i++) {
+        tBoundBox box;
+        box.MinPoint.x = segment->mBoxMin.x;
+        box.MinPoint.y = segment->mBoxMin.y;
+        box.MinPoint.z = segment->mBoxMin.z;
+        box.MinPoint.w = 1.0f;
+        box.MaxPoint.x = segment->mBoxMax.x;
+        box.MaxPoint.y = segment->mBoxMax.y;
+        box.MaxPoint.z = segment->mBoxMax.z;
+        box.MaxPoint.w = 1.0f;
+        cObjectInterface::getNash()->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(segment), box);
+        segment = segment->mpNext;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", enableRail__12cRailManNodei);
 #ifdef SKIP_ASM
