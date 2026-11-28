@@ -6024,6 +6024,7 @@ strchr = 0x00416404; //type:func
 strcmp = 0x004165A8; //type:func
 strcpy = 0x004166F4; //type:func
 strlen = 0x00416810; //type:func
+strncat = 0x00416958; //type:func
 strncmp = 0x00416B18; //type:func
 strncpy = 0x00416CE0; //type:func
 _cleanup_r = 0x00416FC0; //type:func
