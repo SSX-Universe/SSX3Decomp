@@ -12,7 +12,7 @@ protected:
 
 public:
     cFEState(cUIEngine* engine) : cUIState(engine) {}
-    virtual ~cFEState();
+    virtual ~cFEState() {}
     virtual void onGainFocus(cUIState* state);
     virtual void onLoseFocus(cUIState* state);
 };
