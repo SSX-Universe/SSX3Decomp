@@ -5,6 +5,7 @@
 #include "world/worldcache.h"
 #include "bx/memman.h"
 #include "realmem.h"
+#include "intersect/tree.h"
 
 INCLUDE_ASM("world/chunkresolve", __13cChunkResolve);
 #ifdef SKIP_ASM
@@ -240,6 +241,57 @@ bool cChunkResolve::resolveSpline(tSplineRecord* spline)
 #endif
 
 INCLUDE_ASM("world/chunkresolve", resolveCollideModel__13cChunkResolveG11tResourceIDP19tCollideModelRecord);
+#ifdef SKIP_ASM
+// Turns the record's offsets into pointers (-1 for none), then builds the mesh list of its collision method:
+// sphere trees are read from the data, polygon meshes are resolved in place.
+bool cChunkResolve::resolveCollideModel(tResourceID id, tCollideModelRecord* model)
+{
+    if (model->Unknown4Offset == -1) {
+        model->Unknown4Offset = 0;
+    } else {
+        model->Unknown4Offset = reinterpret_cast<int>(model) + model->Unknown4Offset;
+    }
+    if (model->Unknown8Offset == -1) {
+        model->Unknown8Offset = 0;
+    } else {
+        model->Unknown8Offset = reinterpret_cast<int>(model) + model->Unknown8Offset;
+    }
+    if (model->UnknownCOffset == -1) {
+        model->UnknownCOffset = 0;
+    } else {
+        model->UnknownCOffset = reinterpret_cast<int>(model) + model->UnknownCOffset;
+    }
+    if (model->m_usMethod == 3) {
+        tSphTreeList* list = model->m_pSphTreeList;
+        list->init();
+        list->NumMesh = model->m_usNumMesh;
+        list->MeshTree = static_cast<bxSphereTree*>(model->UnknownC);
+        for (int i = 0; i < list->NumMesh; i++) {
+            list->MeshTree[i].init();
+        }
+        unsigned char* data = model->Unknown4;
+        for (int j = 0; j < list->NumMesh; j++) {
+            data += list->MeshTree[j].Load(data, id.m_ID);
+        }
+    } else if (model->m_usMethod == 1) {
+        tPolyModelList* list = model->m_pPolyModelList;
+        list->init();
+        list->NumMesh = model->m_usNumMesh;
+        list->MeshPolyModel = static_cast<tPolyModelMesh**>(model->UnknownC);
+        tPolyModelMesh* mesh = reinterpret_cast<tPolyModelMesh*>(model->Unknown4);
+        for (int i = 0; i < list->NumMesh; i++) {
+            list->MeshPolyModel[i] = mesh;
+            char* base = reinterpret_cast<char*>(mesh);
+            mesh->Face = reinterpret_cast<unsigned char*>(base + reinterpret_cast<int>(mesh->Face));
+            mesh->Boxes = reinterpret_cast<tPolyBoundBox*>(base + reinterpret_cast<int>(mesh->Boxes));
+            mesh->Vertex = reinterpret_cast<t4Vector*>(base + reinterpret_cast<int>(mesh->Vertex));
+            mesh->Normal = reinterpret_cast<t4Vector*>(base + reinterpret_cast<int>(mesh->Normal));
+            mesh = reinterpret_cast<tPolyModelMesh*>(mesh->Normal + mesh->NumFaces);
+        }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("world/chunkresolve", resolveHalo__13cChunkResolveP11tHaloRecord);
 #ifdef SKIP_ASM
