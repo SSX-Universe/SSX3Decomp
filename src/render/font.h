@@ -29,6 +29,7 @@ public:
     void loadFont(const char* fileName, int memFlags);
     void linkFont(const char* data, int memFlags);
     void text(float x, float y, const char* str);
+    void text(float x, float y, const unsigned short* str);
     void vtextf(float x, float y, const char* format, char* args);
     void centertext(float x, float y, const char* str);
     void vcentertextf(float x, float y, const char* format, char* args);

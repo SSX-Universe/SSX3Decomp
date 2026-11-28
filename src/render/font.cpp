@@ -95,6 +95,28 @@ void cFont::text(float x, float y, const char* str)
 #endif
 
 INCLUDE_ASM("render/font", text__5cFontffPCUs);
+#ifdef SKIP_ASM
+void cFont::text(float x, float y, const unsigned short* str)
+{
+    cGraphicsMan* graphics = D_004A5B80;
+    graphics->m_currentDrawState->m_textureState.m_texid[0] = getTextureID();
+    t4Vector position(x + Offset.x * Scale.x, y + Offset.y * Scale.y, 0.0f, 0.0f);
+
+    if (ShadowOffset.x != 0.0f || ShadowOffset.y != 0.0f) {
+        int layer = graphics->m_currentDrawState->getDrawLayer();
+        int shadowLayer = layer - 1;
+        if (shadowLayer < 0) {
+            shadowLayer = 0;
+        }
+        graphics->m_currentDrawState->setDrawLayer(shadowLayer);
+        graphics->DrawString3D(*this, position.x + ShadowOffset.x, position.y + ShadowOffset.y, str, Scale.x,
+            Scale.y, UVScale.x, UVScale.y, ShadowColor, position.z);
+        graphics->m_currentDrawState->setDrawLayer(layer);
+    }
+    graphics->DrawString3D(*this, position.x, position.y, str, Scale.x, Scale.y, UVScale.x, UVScale.y, Color,
+        position.z);
+}
+#endif
 
 INCLUDE_ASM("render/font", textExtent__C5cFontffPCcP5tRectb);
 
