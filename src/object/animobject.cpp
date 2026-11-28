@@ -82,3 +82,7 @@ INCLUDE_ASM("object/animobject", func_00341F38);
 
 INCLUDE_ASM("object/animobject", expire__15cAnimObjectNodeb);
 
+INCLUDE_ASM("object/animobject", signal__15cAnimObjectNodeif);
+
+INCLUDE_ASM("object/animobject", writeToReplayFrame__15cAnimObjectNodeP14cBxReplayFrame);
+

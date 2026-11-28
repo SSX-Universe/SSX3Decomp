@@ -218,7 +218,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `network/commchannel` | 3 | 0 | 0 | 3 |
 | `network/dsockchannel` | 3 | 0 | 4 | 7 |
-| `object/animobject` | 3 | 0 | 5 | 8 |
+| `object/animobject` | 3 | 0 | 7 | 10 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `object/skybox` | 3 | 0 | 2 | 5 |
 | `object/uvscrollmodifier` | 3 | 0 | 2 | 5 |
@@ -17918,14 +17918,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00341FE8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00342150`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_003421A0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -18279,34 +18271,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003584B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00358EB8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00358F90`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00358FD0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00359030`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003590C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003590F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00359140`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -25869,7 +25833,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animcombo`
 
-0 matching, 0 partial, 3 not started (3 total)
+0 matching, 0 partial, 10 not started (10 total)
 
 ### `object/animdelta`
 
@@ -25896,7 +25860,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animobject`
 
-3 matching, 0 partial, 5 not started (8 total)
+3 matching, 0 partial, 7 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
