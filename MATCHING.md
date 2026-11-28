@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,637 | 24.07% |
+| Matching | 3,640 | 24.09% |
 | Partial | 78 | 0.52% |
-| Not started | 11,392 | 75.41% |
+| Not started | 11,389 | 75.39% |
 | **Total** | **15,107** | |
 
-Code matched: 410,232 of 3,322,600 bytes (12.35%).
+Code matched: 410,800 of 3,322,600 bytes (12.36%).
 
 ## Per-file summary
 
@@ -64,10 +64,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/instancenode` | 23 | 1 | 13 | 37 |
 | `object/modifierblock` | 24 | 0 | 4 | 28 |
 | `object/particlenode` | 24 | 0 | 1 | 25 |
+| `object/splinemodifier` | 22 | 2 | 5 | 29 |
 | `replay/frame` | 22 | 2 | 10 | 34 |
 | `ui/uiscreen` | 24 | 0 | 14 | 38 |
 | `animation/rideranimbase` | 23 | 0 | 10 | 33 |
-| `object/splinemodifier` | 22 | 1 | 6 | 29 |
 | `be/beintnewrace` | 22 | 0 | 8 | 30 |
 | `bx/dlmall` | 21 | 1 | 9 | 31 |
 | `fe/festatebigradio` | 21 | 1 | 12 | 34 |
@@ -135,6 +135,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/ssxapp` | 9 | 0 | 8 | 17 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `ui/uianimation` | 9 | 0 | 3 | 12 |
+| `ui/uitextscroll` | 9 | 0 | 5 | 14 |
 | `worldpainter/worldpainterman` | 9 | 0 | 9 | 18 |
 | `ai/control/gatecontrol` | 8 | 0 | 0 | 8 |
 | `be/be` | 8 | 0 | 2 | 10 |
@@ -157,7 +158,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `scripter/videngine` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
-| `ui/uitextscroll` | 7 | 0 | 7 | 14 |
 | `visualfx/crowdrender2d` | 3 | 4 | 1 | 8 |
 | `visualfx/worldlightman` | 7 | 0 | 5 | 12 |
 | `ai/motion/wipeoutmotion` | 5 | 1 | 8 | 14 |
@@ -166,7 +166,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
-| `fe/festateoptions` | 5 | 1 | 54 | 60 |
+| `fe/festateoptions` | 6 | 0 | 54 | 60 |
 | `intersect/tree` | 5 | 1 | 17 | 23 |
 | `object/animnode` | 6 | 0 | 8 | 14 |
 | `object/railmodifier` | 6 | 0 | 4 | 10 |
@@ -6952,12 +6952,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festateoptions`
 
-5 matching, 1 partial, 54 not started (60 total)
+6 matching, 0 partial, 54 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateOptions::onCreateScreen` | Matching | 100.00% | 112 |
-| `cFEStateOptionsSaveLoad::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 99.79% | 424 |
+| `cFEStateOptionsSaveLoad::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.80% | 424 |
 | `cFEStateOptionsSound::onCreateScreen` | Matching | 99.49% | 320 |
 | `cFEStateOptionsController::onCreateScreen` | Matching | 98.92% | 536 |
 | `cFEStateOptionsSaveLoad::onWidgetCreate(cUIThing *)` | Matching | 97.04% | 216 |
@@ -8370,7 +8370,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/splinemodifier`
 
-22 matching, 1 partial, 6 not started (29 total)
+22 matching, 2 partial, 5 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8396,6 +8396,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSplineModifier::signal(int, float)` | Matching | 96.67% | 120 |
 | `cMultiSplineModifier::getRootTransform(tInstanceRecord *)` | Matching | 96.43% | 112 |
 | `cSplineModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.45% | 88 |
+| `cMultiSplineModifier::updateOverlapSystem` | Partial | 94.55% | 440 |
 | `cMultiSplineModifier::updateRootTransform` | Matching | 87.50% | 32 |
 
 ### `object/spring`
@@ -9878,16 +9879,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uitextscroll`
 
-7 matching, 0 partial, 7 not started (14 total)
+9 matching, 0 partial, 5 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cUITextScroll::setInputMap(char)` | Matching | 100.00% | 80 |
 | `cUITextScroll::onInput(cUIInput const *)` | Matching | 100.00% | 424 |
 | `cUITextScroll::clearBuffer` | Matching | 100.00% | 152 |
 | `cUITextScroll::addUnicodeString(unsigned short const *)` | Matching | 100.00% | 136 |
 | `cUITextScroll::addUnicodeStringByID(unsigned int)` | Matching | 100.00% | 120 |
 | `cUITextScroll::addUnicodeStringWrap(unsigned short const *)` | Matching | 99.10% | 488 |
 | `cUITextScroll::allocLine` | Matching | 97.50% | 160 |
+| `cUITextScroll::getFont` | Matching | 93.75% | 64 |
 | `cUITextScroll::setUnicodeStringWrap(unsigned short const *)` | Matching | 93.75% | 64 |
 
 ### `ui/uithing`
