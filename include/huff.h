@@ -13,6 +13,9 @@ int HUFF_encode(const void* source, int size, void* dest, int* options);
 // Decompresses source into dest and returns the decompressed size (the game passes 0 in the middle).
 int HUFF_decode(const void* source, int unknown, void* dest);
 
+// The decoder HUFF_decode forwards to (util/huffread).
+int func_002C76C0(const void* source, void* dest);
+
 #ifdef __cplusplus
 }
 #endif
