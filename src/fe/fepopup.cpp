@@ -231,6 +231,44 @@ void cScreenPopup::determineAndSetScaling(t3Vector size)
 #endif
 
 INCLUDE_ASM("fe/fepopup", scaleBackground__12cScreenPopupG8t3Vector);
+#ifdef SKIP_ASM
+// Scales the art of the popup's kind of background.
+void cScreenPopup::scaleBackground(t3Vector size)
+{
+    switch (meBackgroundType) {
+    case ePopupBackground_Online:
+        if (mpBackGroundWhite != 0) {
+            mpBackGroundWhite->mScale = size;
+        }
+        if (mpBackGroundRed != 0) {
+            mpBackGroundRed->mScale = size;
+        }
+        break;
+    case ePopupBackground_Blue:
+        if (mpBackGroundSmall != 0) {
+            mpBackGroundSmall->mScale = size;
+        }
+        if (mpBackGroundSmallOutline != 0) {
+            mpBackGroundSmallOutline->mScale = size;
+        }
+        if (mpBackGroundLarge != 0) {
+            mpBackGroundLarge->mScale = size;
+        }
+        if (mpBackGroundLargeOutline != 0) {
+            mpBackGroundLargeOutline->mScale = size;
+        }
+        if (mpBackGroundShadow != 0) {
+            mpBackGroundShadow->mScale = size;
+        }
+        break;
+    case ePopupBackground_Black:
+        if (mpBackGroundBlack != 0) {
+            mpBackGroundBlack->mScale = size;
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", resizeBackground__12cScreenPopupG8t3Vectorff);
 
