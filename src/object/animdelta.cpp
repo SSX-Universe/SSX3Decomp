@@ -9,4 +9,10 @@ cAnimDeltaNode::~cAnimDeltaNode()
 #endif
 
 INCLUDE_ASM("object/animdelta", getNodeState__14cAnimDeltaNode);
+#ifdef SKIP_ASM
+void* cAnimDeltaNode::getNodeState()
+{
+    return static_cast<cAnimObjectNodeState*>(this);
+}
+#endif
 

@@ -81,6 +81,14 @@ INCLUDE_ASM("object/animobject", func_00341EC0);
 INCLUDE_ASM("object/animobject", func_00341F38);
 
 INCLUDE_ASM("object/animobject", expire__15cAnimObjectNodeb);
+#ifdef SKIP_ASM
+void cAnimObjectNode::expire(const bool runScript)
+{
+    if (runScript) {
+        runExpireScript();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/animobject", signal__15cAnimObjectNodeif);
 

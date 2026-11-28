@@ -9,6 +9,7 @@ class cAnimDeltaNode : public cAnimObjectNode {
 public:
     cAnimDeltaNode(int id, tObjNodeType type, tInstanceRecord* instance, const tMakeAnimObjectData* data);
     virtual ~cAnimDeltaNode();
+    virtual void* getNodeState();
 };
 
 #endif /* OBJECT_ANIMDELTA_H */

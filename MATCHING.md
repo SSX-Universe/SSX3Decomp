@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,895 | 25.78% |
+| Matching | 3,897 | 25.80% |
 | Partial | 82 | 0.54% |
-| Not started | 11,130 | 73.67% |
+| Not started | 11,128 | 73.66% |
 | **Total** | **15,107** | |
 
-Code matched: 435,328 of 3,330,556 bytes (13.07%).
+Code matched: 435,368 of 3,330,556 bytes (13.07%).
 
 ## Per-file summary
 
@@ -204,6 +204,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `intersect/worldsphtree` | 4 | 0 | 1 | 5 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
+| `object/animobject` | 4 | 0 | 6 | 10 |
 | `object/skybox` | 3 | 1 | 1 | 5 |
 | `online/lobbyman` | 4 | 0 | 208 | 212 |
 | `scripter/datamanager` | 4 | 0 | 0 | 4 |
@@ -219,7 +220,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `network/commchannel` | 3 | 0 | 0 | 3 |
 | `network/dsockchannel` | 3 | 0 | 4 | 7 |
-| `object/animobject` | 3 | 0 | 7 | 10 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `object/uvscrollmodifier` | 3 | 0 | 2 | 5 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
@@ -246,6 +246,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/intersect` | 2 | 0 | 9 | 11 |
 | `luno/lunovm` | 2 | 0 | 4 | 6 |
 | `main/inputsync` | 2 | 0 | 1 | 3 |
+| `object/animdelta` | 2 | 0 | 0 | 2 |
 | `object/flexbridgenode` | 0 | 2 | 2 | 4 |
 | `render/bxps2tex` | 2 | 0 | 46 | 48 |
 | `scripter/scriptobjrider` | 2 | 0 | 1 | 3 |
@@ -743,7 +744,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `movie/ps2/ps2videodriver` | 1 | 0 | 15 | 16 |
-| `object/animdelta` | 1 | 0 | 1 | 2 |
 | `object/boostmodifier` | 1 | 0 | 1 | 2 |
 | `object/floatingnode` | 1 | 0 | 0 | 1 |
 | `object/physicsmodifier` | 1 | 0 | 1 | 2 |
@@ -25765,11 +25765,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animdelta`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAnimDeltaNode::~cAnimDeltaNode(void)` | Matching | 100.00% | 40 |
+| `cAnimDeltaNode::getNodeState` | Matching | 100.00% | 8 |
 
 ### `object/animnode`
 
@@ -25789,11 +25790,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animobject`
 
-3 matching, 0 partial, 7 not started (10 total)
+4 matching, 0 partial, 6 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAnimObjectNode::~cAnimObjectNode(void)` | Matching | 100.00% | 88 |
+| `cAnimObjectNode::expire(bool)` | Matching | 100.00% | 32 |
 | `cAnimObjectNode::cAnimObjectNode(int, tObjNodeType, tInstanceRecord *, tMakeAnimObjectData const *)` | Matching | 99.11% | 480 |
 | `cAnimObjectNode::cAnimObjectNode(int, cBxReplayFrame *)` | Matching | 96.43% | 112 |
 
