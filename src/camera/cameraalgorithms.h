@@ -172,6 +172,7 @@ public:
 class cScriptAlgorithm : public cCameraAlgorithm {
 public:
     cScriptAlgorithm();
+    virtual ~cScriptAlgorithm();
     cScriptObjCamera* getScriptObj();
     void setScriptObj(cScriptObjCamera* scriptCamera);
 

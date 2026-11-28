@@ -5,6 +5,7 @@
 
 #include "common.h"
 #include "camera/trigger/cameratriggervolumes.h"
+#include "camera/cameraalgorithms.h"
 #include "util/comm/commendian.h"
 #include "bx/memman.h"
 
@@ -146,6 +147,9 @@ void func_00176318() {}
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176320);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", _$_16cScriptAlgorithm);
+#ifdef SKIP_ASM
+cScriptAlgorithm::~cScriptAlgorithm() {}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", getTargetPos__16cScriptAlgorithm);
 
