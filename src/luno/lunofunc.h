@@ -21,6 +21,7 @@ public:
     void init(const char* chunk, int funcNum);
     // The chunk is saved as its offset from base.
     void readFromReplayFrame(cBxReplayFrame* frame, const char* base);
+    void writeToReplayFrame(cBxReplayFrame* frame, const char* base) const;
 
     /* 0x0 */ const tChunkHeader* Chunk;
     /* 0x4 */ int FuncNum;
