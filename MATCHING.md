@@ -16,7 +16,7 @@ Snapshot as of 2026-11-28.
 | Not started | 11,436 | 75.70% |
 | **Total** | **15,107** | |
 
-Code matched: 396,872 of 3,322,568 bytes (11.94%).
+Code matched: 396,872 of 3,322,600 bytes (11.94%).
 
 ## Per-file summary
 
@@ -249,6 +249,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/consoleconfig` | 2 | 0 | 9 | 11 |
 | `util/localefile` | 1 | 1 | 2 | 4 |
 | `visualfx/boardwakefx` | 2 | 0 | 6 | 8 |
+| `visualfx/cheatfx` | 2 | 0 | 11 | 13 |
 | `visualfx/fxloader` | 1 | 1 | 0 | 2 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
@@ -416,8 +417,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002D37C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D39E0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F64E8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F6908` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7A60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7AB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002F7AD8` | 1 | 0 | 0 | 1 |
@@ -1168,17 +1167,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 7 not started (7 total)
 
-### `1F7238`
+### `1F7B88`
 
 0 matching, 0 partial, 2 not started (2 total)
-
-### `1F74F0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `1F7910`
-
-0 matching, 0 partial, 9 not started (9 total)
 
 ### `1F8A68`
 
@@ -3771,22 +3762,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002D39E0()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F64E8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F64E8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F6908`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F6908()` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002F7A60`
 
@@ -10216,6 +10191,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `visualfx/boltonfx`
 
 0 matching, 0 partial, 7 not started (7 total)
+
+### `visualfx/cheatfx`
+
+2 matching, 0 partial, 11 not started (13 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002F64E8()` | Matching | 100.00% | 8 |
+| `func_002F6908()` | Matching | 100.00% | 8 |
 
 ### `visualfx/crowdrender2d`
 

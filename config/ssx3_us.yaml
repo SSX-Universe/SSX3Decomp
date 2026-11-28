@@ -668,11 +668,8 @@ segments:
       - [0x1f3588, cpp, visualfx/splashfx]
       - [0x1f5330, asm]
       - [0x1f6180, cpp, visualfx/worldlightman]
-      - [0x1f7238, asm]
-      - [0x1f74e8, cpp, _Unknown/func_002F64E8]  # needs to be sorted
-      - [0x1f74f0, asm]
-      - [0x1f7908, cpp, _Unknown/func_002F6908]  # needs to be sorted
-      - [0x1f7910, asm]
+      - [0x1f7238, cpp, visualfx/cheatfx]
+      - [0x1f7b88, asm]
       - [0x1f8a60, cpp, _Unknown/func_002F7A60]  # needs to be sorted
       - [0x1f8a68, asm]
       - [0x1f8ab0, cpp, _Unknown/func_002F7AB0]  # needs to be sorted
