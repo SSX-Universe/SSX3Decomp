@@ -33,6 +33,71 @@ cAnimSequence::cAnimSequence(int sequenceID)
 #endif
 
 INCLUDE_ASM("animation/animsequencer", updateSubAnim__13cAnimSequenceif);
+#ifdef SKIP_ASM
+// Advances one sub-animation, holding at its ends or wrapping round them. The first one drives the sequence's
+// triggers. Always returns false.
+bool cAnimSequence::updateSubAnim(int index, float timeStep)
+{
+    float oldTime = SubAnims[index].Time;
+    float totalTime = SubAnims[index].TotalTime;
+    float time = oldTime + SubAnims[index].TimeScale * TimeScale * timeStep;
+    if (index == 0) {
+        EventFlags.clearJustChanged();
+        EndEvent = false;
+        if (CheckTriggersAtCurrentFrame) {
+            checkTriggersAtTime(oldTime);
+            CheckTriggersAtCurrentFrame = false;
+        }
+    }
+    if (SubAnims[index].Type == kSequenceHold) {
+        if (time <= 0.0f) {
+            time = 0.0f;
+            if (index == 0) {
+                setEndTriggers();
+            }
+        } else if (totalTime <= time) {
+            time = totalTime;
+            if (index == 0) {
+                setEndTriggers();
+            }
+        }
+        if (index == 0) {
+            checkTriggers(oldTime, time);
+        }
+    } else if (time < 0.0f || totalTime <= time) {
+        int loops = static_cast<int>(EA::Math::fFloor(time / totalTime));
+        time -= totalTime * loops;
+        if (index == 0) {
+            setEndTriggers();
+            if (loops > 1) {
+                checkTriggers(0.0f, totalTime);
+            } else if (loops < -1) {
+                checkTriggers(totalTime, 0.0f);
+            } else if (loops == 1) {
+                if (oldTime <= time) {
+                    checkTriggers(0.0f, totalTime);
+                } else {
+                    checkTriggers(oldTime, totalTime);
+                    checkTriggers(0.0f, time);
+                }
+            } else if (loops == -1) {
+                if (time <= oldTime) {
+                    checkTriggers(totalTime, 0.0f);
+                } else {
+                    checkTriggers(oldTime, 0.0f);
+                    checkTriggers(totalTime, time);
+                }
+            }
+        }
+    } else {
+        if (index == 0) {
+            checkTriggers(oldTime, time);
+        }
+    }
+    SubAnims[index].Time = time;
+    return false;
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", updateWeight__13cAnimSequencef);
 #ifdef SKIP_ASM
