@@ -60,6 +60,8 @@ public:
     void func_0028F2C0();
     void func_002A02D8(cRider* rider); // called by cWipeoutControl::loseFocus
     void ResetWipeoutRecoverHit(cRider* rider);
+    void PlayWipeoutRecoverHit(cRider* rider, float percent);
+    void PlayWipeoutRecoverFull(cRider* rider);
     void UberRailDeny(cRider* rider);
     void PlayerResetEvent(cRider* rider);
     void RiderCollision(cRider* rider, cRider* other);
