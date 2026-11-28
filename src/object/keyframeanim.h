@@ -17,6 +17,7 @@ public:
     void init();
     void setAnimRecord(const tAnimRecord* record);
     void getAngles(t4Vector& angles) const;
+    float getStartTime() const;
 
     /* 0x00 */ char Unknown00[0x40]; // cAnimFrameState base
     /* 0x40 */ const tAnimRecord* AnimRecord;
