@@ -72,6 +72,19 @@ INCLUDE_ASM("inseq/inseq", func_00272550);
 INCLUDE_ASM("inseq/inseq", func_00272570);
 
 INCLUDE_ASM("inseq/inseq", __26cScriptPlayerChannelSpline);
+#ifdef SKIP_ASM
+cScriptPlayerChannelSpline::cScriptPlayerChannelSpline()
+{
+    mpData = 0;
+    mpOwner = 0;
+    mpHeader = 0;
+    mpCurrKey = 0;
+    mCurrKeyIndex = 0;
+    mCurrKeyValue = 0.0f;
+    mpCurrKeyCustom = 0;
+    mpNextKey = 0;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Play__26cScriptPlayerChannelSplinePCcP19cScriptPlayerEntityRi);
 

@@ -55,6 +55,7 @@ struct tInSeqSplineChannelKey;
 // that no vtable is emitted here.
 class cScriptPlayerChannelSpline : public cScriptPlayerChannel {
 public:
+    cScriptPlayerChannelSpline();
     virtual bool Play();
     virtual void Stop();
 
