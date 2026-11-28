@@ -115,6 +115,7 @@ public:
     virtual ~cKeyboardPopup();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);
+    void onWidgetCreate(cUIThing* widget);
     virtual void onUpdate();
 
     void setInputText(const char* szText);

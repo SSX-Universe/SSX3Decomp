@@ -1,4 +1,7 @@
 #include "common.h"
+#include "fe/festateoptions.h"
+#include "ui/uivector.h"
+#include "ui/uithing.h"
 #include "bx/hashname.h"
 #include "ui/uiscreen.h"
 #include "ui/uistate.h"
@@ -107,6 +110,28 @@ void cKeyboardPopup::onWidgetEvent(cUIThing* pWidget, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", onWidgetCreate__14cKeyboardPopupP8cUIThing);
+#ifdef SKIP_ASM
+// The help only shows when D_004A1A70 is 1 and no game is running; the three backgrounds are kept.
+void cKeyboardPopup::onWidgetCreate(cUIThing* widget)
+{
+    if (widget->getHashName() == GetHashValue32("HelpGroup")) {
+        widget->setVisible(false);
+        bool showHelp = D_004A1A70 == 1;
+        if (showHelp) {
+            widget->setVisible(true);
+        }
+        if (SSXApp->InGame()) {
+            widget->setVisible(false);
+        }
+    } else if (widget->getHashName() == GetHashValue32("back_com")) {
+        mpBackCompact = static_cast<cUIVector*>(widget);
+    } else if (widget->getHashName() == GetHashValue32("back_exp")) {
+        mpBackExpand = static_cast<cUIVector*>(widget);
+    } else if (widget->getHashName() == GetHashValue32("back_reg")) {
+        mpBackRegular = static_cast<cUIVector*>(widget);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", handleEvent__14cKeyboardPopupiPv);
 #ifdef SKIP_ASM
