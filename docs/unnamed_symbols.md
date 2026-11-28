@@ -114,7 +114,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `D_00489D60` (animation/rideranimbase): 472 AI animation IDs, one per probability variant; cAIAnimEventMap::initMaps copies it.
 - cRider virtual slots 17 and 18 (`func_00140C70(float)`, `func_00140C78(float)` in ai/rider.h; empty on cRider): cWipeoutControl::updateRecover passes the impact speed to 17, and to 18 twice the unplayed part of the get-up animation.
 - `D_0045AAD8` (be/beintreward): `tUnknownTrophyEvent[3][4][5]`, the events of each peak trophy (track, kind; a negative track ends a list).
-- `func_00146A70__21cBENewPlayerInterfaceiii` (be/beintplayer, cBENewPlayerInterface member): switches on the event kind over cBELibrary::profileLib. It carried the name getTrackMedal before, but the PSP getTrackMedal calls cBECharProfileDB::getScoreStats, as 0x158910 does, so that name moved to 0x158910.
 - `D_004A19C0`: small data, one path pointer: the front end's character animation list file.
 - func_00257CD8__9cGameComm (network/gamecomm, cGameComm member): moves received packets into mReadQueue by packet type; update and readPacket call it.
 - func_0028F200__9cSSXAudio (sound, cSSXAudio member): cReplay::startReplay calls it for a replay that is neither instant nor silent.
@@ -219,3 +218,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - sound/icepick/worldtriggermanager: `D_004A3858` (const char*) is the trigger settings path, "data/config/watrig.adl", read by `cWorldTriggerManager::LoadTriggerInfo`.
 - fe/festateprofile: `D_004A19D8` is cleared by `cFEStateProfileLoad::updateDone` before it pushes the title screen (the PSP clears a byte flag there).
 - `cSSXAudio::func_002A6F38()` (sound/crowdsys) and `cSSXAudio::func_0029F5E0()` (sound/ssxSpeech): the first and last calls of `cSSXAudio::InGamePurge`; taken as cSSXAudio members because they get `this`.
+- be/beintplayer: `0x00146A70` `cBENewPlayerInterface::func_00146A70(int rider, int character, int gameEvent)` (was misnamed getTrackMedal__C18cBERewardInterfaceiiii): a locked check for game events 6-11, called on the new-player interface by `cUITemplate_MAP::isMapEventCompleted` where the PSP calls isEventLocked.

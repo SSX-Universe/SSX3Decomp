@@ -17,6 +17,8 @@ class cBERewardInterface : public cBEInterface {
 public:
     static cBERewardDB* getDB();
     static cBERewardInterface* getThis();
+    // -1 when there is no medal.
+    int getTrackMedal(int rider, int character, int gameEvent, int location) const;
     int getNumOwnedRewards(int profile, int character, int kind) const;
     int getNumOwnedPosters(int profile, int character) const;
     bool isPeakCompleted(int profile, int character, int peak) const;
@@ -24,7 +26,6 @@ public:
     int getCollectiblesMedal(int profile, int character, int peak) const;
     int getBigChallengesMedal(int profile, int character, int peak) const;
     // Unnamed (see docs/unnamed_symbols.md): the medal won in one event.
-    int getTrackMedal(int profile, int character, int track, int kind) const;
     bool isBetterMedal(eBEMedalID medal, eBEMedalID other) const;
     bool isMountainConquered(int profile, int character) const;
     bool isTrophyOwned(int profile, int character, int peak, int trophy) const;
