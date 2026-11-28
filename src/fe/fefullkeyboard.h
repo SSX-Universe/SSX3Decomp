@@ -139,6 +139,8 @@ public:
     void setMaxCharacters(int iMaxCharacters);
     void setMinCharacters(int iMinCharacters);
     bool allowSelection(int iKey, bool* bOtherState);
+    // user is true for the player's own move, which remembers where it came from.
+    void kbMoveLeft(bool user);
     void kbMoveDown(bool wrap);
     bool handleMovementDownFromQuickKeyRow(bool wrap);
     bool handleMovementDownToLast(bool wrap);

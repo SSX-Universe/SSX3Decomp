@@ -177,6 +177,49 @@ void cKeyboardPopup::setInputText(const char* szText)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", kbMoveLeft__14cKeyboardPopupb);
+#ifdef SKIP_ASM
+// Moves to the key on the left, wrapping within the row and skipping keys that can't be selected. Pressing
+// left straight after the opposite move goes back to the key it came from.
+void cKeyboardPopup::kbMoveLeft(bool user)
+{
+    bool upper = (mbCapsOn != false) ^ (mbShiftOn != false);
+    if (miCurrentKey >= eKeyboard_1 && miCurrentKey <= eKeyboard_EQUALS) {
+        upper = !mbShiftOn;
+    }
+
+    int lastKey = miLastKey;
+    int lastDirection = meLastDirection;
+    if (user) {
+        miLastKey = miCurrentKey;
+        meLastDirection = 2;
+        if (lastDirection == 3) {
+            miCurrentKey = lastKey;
+            return;
+        }
+    }
+
+    if (miCurrentKey == eKeyboard_ESC || miCurrentKey == eKeyboard_TILDA || miCurrentKey == eKeyboard_TAB
+        || miCurrentKey == eKeyboard_CAPS || miCurrentKey == eKeyboard_LSHIFT
+        || miCurrentKey == eKeyboard_CLEAR) {
+        miCurrentKey += 13;
+    } else {
+        miCurrentKey--;
+    }
+    while (m_KeyValues[miCurrentKey] == '*') {
+        miCurrentKey--;
+    }
+
+    bool otherState;
+    if (allowSelection(miCurrentKey, &otherState)) {
+        meSkipState = eKeyStateType_Both;
+    } else {
+        kbMoveLeft(false);
+        if (otherState) {
+            meSkipState = upper ? eKeyStateType_Reg : eKeyStateType_Alt;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", kbMoveRight__14cKeyboardPopupb);
 
