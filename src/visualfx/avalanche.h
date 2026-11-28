@@ -13,6 +13,13 @@ class cReplayFramePtr;
 struct tActiveAvalancheNode;
 struct tAvalanchePackedFrameData;
 
+// What a node's history gives for one moment. No PSP name.
+struct tUnknownAvalancheFrameData {
+    /* 0x00 */ t4Vector position;
+    /* 0x10 */ t4Vector colour;
+    /* 0x20 */ t4Matrix rotation;
+};
+
 struct tAvalancheNode {
     void calculate(tAvalanche* avalanche);
     unsigned short getBaseType() const { return m_baseType; }
@@ -27,7 +34,8 @@ struct tAvalancheNode {
     /* 0x100 */ float m_life; // in frames, like the fade times
     /* 0x104 */ float m_fadein;
     /* 0x108 */ float m_fadeout;
-    /* 0x10C */ char Unknown10C[0x8]; // m_speed, m_radius
+    /* 0x10C */ float m_speed;
+    /* 0x110 */ float m_radius;
     /* 0x114 */ tActiveAvalancheNode* m_activeNode;
     /* 0x118 */ char Unknown118[0x8];
 };
@@ -37,13 +45,17 @@ struct tActiveAvalancheNode {
     void end(bool force);
 
     void calculateScale(float currTime);
+    tUnknownAvalancheFrameData getFrameData(float currTime);
+    // Moves the node to currTime; false when it's no longer playing.
+    bool update(float currTime);
 
     /* 0x000 */ char Unknown000[0x60];
     /* 0x060 */ t4Vector m_position;
     /* 0x070 */ t4Matrix m_rotation;
     /* 0x0B0 */ float m_objectScale;
     /* 0x0B4 */ float m_emitterAlphaScale;
-    /* 0x0B8 */ char Unknown0B8[0x18];
+    /* 0x0B8 */ char Unknown0B8[0x8];
+    /* 0x0C0 */ t4Vector m_colour;
     /* 0x0D0 */ cDynamicColourEmitter m_emitter;
     /* 0x2E0 */ tAvalancheNode* m_node;
     /* 0x2E4 */ tActiveAvalancheNode* m_next;
