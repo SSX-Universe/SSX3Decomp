@@ -1,4 +1,5 @@
 #include "common.h"
+#include "path/basepath.h"
 #include "path/pathsys.h"
 #include "bx/memman.h"
 #include "bx/bxutil.h"
@@ -460,6 +461,15 @@ INCLUDE_ASM("path/pathsys", func_0026BAA8);
 INCLUDE_ASM("path/pathsys", func_0026BAE8);
 
 INCLUDE_ASM("path/pathsys", getStart__C5cPath);
+#ifdef SKIP_ASM
+t4Vector cPath::getStart() const return pos
+{
+    pos.x = Start.x;
+    pos.y = Start.y;
+    pos.z = Start.z;
+    pos.w = 1.0f;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", func_0026C400);
 
