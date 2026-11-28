@@ -45,6 +45,7 @@ public:
 class cUIMenu : public cUIGroup {
 public:
     void setUIData(tUIBaseObject* data);
+    virtual void setFocus(bool focus);
     virtual void render2D(float x, float y);
     void setInputMap(char map);
     void setScrollableMenu(unsigned char numItems);

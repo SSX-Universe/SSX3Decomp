@@ -86,7 +86,8 @@ public:
     virtual void setActive(bool active);
     virtual void setCached(bool cached);
     virtual void setEnabled(bool enabled);
-    virtual void setFocus(bool focus);
+    // Inline: cUIMenu::setFocus expands it, and retail keeps an out-of-line copy with the other inlines.
+    virtual void setFocus(bool focus) { mAttr.mFocused = focus != 0; }
     virtual void setStatic(bool isStatic);
     virtual void setVisible(bool visible);
     virtual void setUIData(tUIBaseObject* data);

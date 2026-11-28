@@ -3,6 +3,39 @@
 #include "ui/uiscreen.h"
 
 INCLUDE_ASM("ui/uimenu", setFocus__7cUIMenub);
+#ifdef SKIP_ASM
+// Gaining the focus restores a remembered selection, or selects the first item that can take the highlight;
+// otherwise the selected item gains or loses the focus along with the menu, playing its animation.
+void cUIMenu::setFocus(bool focus)
+{
+    cUIThing::setFocus(focus);
+    if (focus) {
+        if (mStoredIndex != 0xFF) {
+            setSelectedByIndex(mStoredIndex);
+        } else if (mpSelected == 0) {
+            unsigned char index = findFirstHighlightable(0);
+            if (index == 0xFF) {
+                index = 0;
+            }
+            setSelectedByIndex(index);
+        } else if (!mpSelected->isFocused()) {
+            unsigned short frame = mpSelected->getKeyframerEvent(0);
+            if (frame != 0xFFFF && mpSelected->getScreen() != 0) {
+                mpSelected->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+            }
+            mpSelected->setFocus(true);
+            getScreen()->getParentState()->onWidgetEvent(mpSelected, 1);
+        }
+    } else if (mpSelected != 0) {
+        unsigned short frame = mpSelected->getKeyframerEvent(1);
+        if (frame != 0xFFFF && mpSelected->getScreen() != 0) {
+            mpSelected->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+        }
+        mpSelected->setFocus(false);
+        getScreen()->getParentState()->onWidgetEvent(mpSelected, 2);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uimenu", setUIData__7cUIMenuP13tUIBaseObject);
 #ifdef SKIP_ASM
