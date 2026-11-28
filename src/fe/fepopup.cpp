@@ -21,6 +21,13 @@ INCLUDE_ASM("fe/fepopup", func_001C5780);
 INCLUDE_ASM("fe/fepopup", func_001C57A0);
 
 INCLUDE_ASM("fe/fepopup", setPopupOptionNames__10cPopupInfoiUi);
+#ifdef SKIP_ASM
+void cPopupInfo::setPopupOptionNames(int index, unsigned int stringID)
+{
+    mtOptionNames[index].Data = stringID;
+    mtOptionNames[index].eType = ePopupStringType_ID;
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", func_001C57E0);
 
