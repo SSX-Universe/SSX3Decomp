@@ -34,7 +34,7 @@ inline float frand(float range)
     value.i = (BXrand() & 0x7FFFFF) | 0x3F800000;
     return (value.f - 1.0f) * range;
 }
-// The two-bound form (the PSP build's frand(lo, hi)).
+// A random float in [lo, hi) (the PSP build's two-argument frand).
 inline float frand(float lo, float hi)
 {
     union {
