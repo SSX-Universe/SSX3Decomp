@@ -542,3 +542,13 @@ first, either zero-init form, a t2Vector pair, no offset local, a separate resul
 Same behaviour. Retail tests the game mode as `lb v0; xori v0,v0,4; bnel v0,zero`; ours loads the constant 4 and
 uses `bne`. Tried: the cast getter and the raw char, `!(mode == 4)`, a halfPipe bool local, a negated && chain,
 a flag set by an if, a direct if, and isBackCountry() (PSP name) written two ways.
+
+## cLookAtChaseAlgorithm::verify (camera/script/scriptcontroller, `verify__21cLookAtChaseAlgorithm`) - 85.95%
+
+Same behaviour. The frame and stack slots match once the distance vector is a named local (`t4Vector delta`), and the
+final position goes through a named local (retail stores it to a dead stack slot). What differs is scheduling around the
+VU0 asm in include/vector.h: retail loads 20.0f before the subtraction, and the 50.0f constant and the `li a0, 1` for
+DoSnap before the first operator*(t4Vector, float). Ours keeps them after (that operator has a "memory" clobber). Tried
+under -fforce-addr: the expression inline in the test, a named delta, the test written twice with ~delta. Earlier
+tries (worker notes): named or temporary front, const ref, position declared first, last or uninitialised, +=, a
+pre-scaled offset, direct assignment.
