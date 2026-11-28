@@ -65,6 +65,8 @@ public:
     // The direction of travel at a distance along the path.
     t4Vector getPathHeading(float distance);
 
+    t4Vector getStart() const;
+
     // The sum of the segments' lengths.
     float getLength() const;
 
