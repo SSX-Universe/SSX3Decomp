@@ -1,4 +1,5 @@
 #include "common.h"
+#include "main/visualeffectsmenu.h"
 
 INCLUDE_ASM("main/visualeffectsmenu", __18cRenderTogglesMenu);
 
@@ -141,6 +142,12 @@ INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__21cPowerUpFXTogglesMenu);
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__20cSnowfallTogglesMenuP8cMenuSys);
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__20cSnowfallTogglesMenu);
+#ifdef SKIP_ASM
+void cSnowfallTogglesMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__18cSplashTogglesMenuP8cMenuSys);
 
