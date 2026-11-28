@@ -16,6 +16,7 @@ struct tUnknownTrophyEvent {
 class cBERewardInterface : public cBEInterface {
 public:
     static cBERewardDB* getDB();
+    static cBERewardInterface* getThis();
     int getNumOwnedRewards(int profile, int character, int kind) const;
     int getNumOwnedPosters(int profile, int character) const;
     bool isPeakCompleted(int profile, int character, int peak) const;

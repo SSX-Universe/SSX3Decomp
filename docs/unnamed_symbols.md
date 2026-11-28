@@ -212,3 +212,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_003E1530(handle)` (EA STREAM library, declared in world/streamman.h): cStreamMan::update treats nonzero as the queued file being finished.
 - path/pathsys: `func_0026A9B0__C5cPathRC8t4Vector` (cPath member) returns how far a position is from the path bounds (0 inside); cPathSys::getNearTrackPaths ranks the track paths by it.
 - `D_004A1140` (gp-0x1FB0): pointer to the four-point t2Vector speed curve (km/h) that cGroundMotion::getDigForce evaluates with cfmGraphEval.
+- `func_0014ABE0` (called by the cBELibrary constructor between the score and mission interfaces' getThis): creates a back-end interface the PSP build doesn't have (probably the extra eBE_Interface entry 9).
