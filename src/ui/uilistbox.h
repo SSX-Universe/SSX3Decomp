@@ -26,6 +26,7 @@ public:
     virtual char getType();
     virtual void setShadow(bool shadow);
     bool hasShadow() const { return mAttrListBox.mShadow; }
+    bool isWrapping() const;
     void setFontIndex(unsigned char font) { mAttrListBox.mFont = font; }
     void setShadowColour(tARGB* colour) { mShadowColour = *colour; }
     cFont* getFont();
