@@ -27,9 +27,24 @@ struct malloc_state {
     /* 0x358 */ int max_n_mmaps;
     /* 0x35C */ unsigned int pagesize;
     /* 0x360 */ unsigned int morecore_properties; // bit 0: MORECORE isn't contiguous
-    /* 0x364 */ char Unknown364[0x4];
+    /* 0x364 */ int mmapped_mem;
     /* 0x368 */ int sbrked_mem;
-    /* 0x36C */ char Unknown36C[0xC];
+    /* 0x36C */ char Unknown36C[0x8];
+    /* 0x374 */ int max_total_mem;
+};
+
+// dlmalloc's usage summary (its own names). Size 0x28.
+struct mallinfo {
+    /* 0x00 */ int arena;
+    /* 0x04 */ int ordblks;
+    /* 0x08 */ int smblks;
+    /* 0x0C */ int hblks;
+    /* 0x10 */ int hblkhd;
+    /* 0x14 */ int usmblks;
+    /* 0x18 */ int fsmblks;
+    /* 0x1C */ int uordblks;
+    /* 0x20 */ int fordblks;
+    /* 0x24 */ int keepcost;
 };
 
 // Sets up an empty allocator state (dlmalloc's malloc_init_state).
@@ -69,6 +84,7 @@ public:
     void* dlvalloc(unsigned int bytes);
     void* dlpvalloc(unsigned int bytes);
     int dlmalloc_trim(unsigned int pad);
+    struct mallinfo dlmallinfo();
     int dlmallopt(int param, int value);
     void* allocAlign(unsigned int alignment, unsigned int size);
     void* dlmemalignhdr(unsigned int alignment, unsigned int size, unsigned int headerSize);
