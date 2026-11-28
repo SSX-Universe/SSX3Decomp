@@ -1,0 +1,51 @@
+#ifndef VISUALFX_BOARDWAKEFX_H
+#define VISUALFX_BOARDWAKEFX_H
+
+#include "common.h"
+#include "vector.h"
+#include "argb.h"
+#include "ai/rider.h"
+
+// One vertex of a wake strip. The PSP's tBoardWakeVertex is 0x20; the PS2 one is 0x30. The member names are
+// the PSP's; their PS2 meaning is only known from the offsets written by reset.
+struct tBoardWakeVertex {
+    /* 0x00 */ unsigned int colour; // four bytes a, r, g, b on the PSP
+    /* 0x04 */ float u;
+    /* 0x08 */ float v;
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ char Unknown10[0x20];
+};
+
+struct tWakeLine;
+
+// The snow spray behind a board (PSP names). The PS2 has five vertex strips (four on the PSP). Its pointer to
+// the shared cRider is at 0x0. Only the members used by decompiled code are declared.
+class cBoardWakeFX : virtual public cRider {
+public:
+    class cWakeParams {
+    public:
+        void Clear();
+
+        /* 0x00 */ char Unknown00[0x40]; // mUp, mSide, mForward, mSpeed, mAlpha, mVeryTightTurn
+    };
+
+    void reset();
+
+    /* 0x04 */ int mNumWakeLines;
+    /* 0x08 */ int mCurrentWakeLine;
+    /* 0x0C */ tWakeLine* mWakeLines;
+    /* 0x10 */ tBoardWakeVertex* mWakeVerts[5];
+    /* 0x24 */ float mPreCalculatedGravityMultiplier[5];
+    /* 0x38 */ float mWakeRandomnessSeed;
+    /* 0x3C */ bool mWasSpraying;
+    /* 0x40 */ int mWakeLength;
+    /* 0x50 */ t4Vector mLastWakePos;
+    /* 0x60 */ cWakeParams mWakeParams;
+    /* 0xA0 */ tARGB mGroundColour;
+    /* 0xB0 */ bool mLeanPositive;
+    /* 0xB4 */ int mWakeLineSegs;
+    /* 0xB8 */ int mWakeMaxNumLines;
+    /* 0xBC */ float mWakeLife;
+};
+
+#endif /* VISUALFX_BOARDWAKEFX_H */

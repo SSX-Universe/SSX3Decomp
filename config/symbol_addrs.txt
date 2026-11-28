@@ -3372,6 +3372,7 @@ update__12cBoardWakeFX = 0x002DD0B8; //type:func
 render__12cBoardWakeFX = 0x002DDAB8; //type:func
 fillCurrentSeg__12cBoardWakeFXRC8t4VectorT1f = 0x002DDD30; //type:func
 createSeg__12cBoardWakeFXPC9tSurfDataRC8t4Vector = 0x002DE058; //type:func
+Clear__Q212cBoardWakeFX11cWakeParams = 0x002DE368; //type:func
 __10cLensFxMan = 0x002E2E18; //type:func
 Reset__10cLensFxMani = 0x002E2F98; //type:func
 AddHalo__10cLensFxManP11tHaloRecordi = 0x002E2FA8; //type:func
