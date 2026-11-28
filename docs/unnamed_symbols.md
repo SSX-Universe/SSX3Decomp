@@ -112,6 +112,8 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source)` (0x00314F30): for each animation in
   the source, maps its hash to a tAnimID with that source ID (calls func_00314EF0). DevvyDont calls it addSource.
 - `D_00489D60` (animation/rideranimbase): 472 AI animation IDs, one per probability variant; cAIAnimEventMap::initMaps copies it.
+- `D_0045AAD8` (be/beintreward): `tUnknownTrophyEvent[3][4][5]`, the events of each peak trophy (track, kind; a negative track ends a list).
+- `func_00158910` (cBERewardInterface member (profile, character, track, kind)): the medal won in one event; cBERewardInterface::isPeakConquered calls it.
 - `D_004A19C0`: small data, one path pointer: the front end's character animation list file.
 - func_00257CD8__9cGameComm (network/gamecomm, cGameComm member): moves received packets into mReadQueue by packet type; update and readPacket call it.
 - func_00258870 (network/gamecomm, cGameComm member (int ticks, int flags)): arms the link timeout; cGameComm::setState passes 1800 or 3600 frames.
