@@ -51,6 +51,7 @@ public:
 // declared.
 class cBankManager : public cAsyncSys, public cBankMonitor, virtual public cSoundSys {
 public:
+    cBankManager(int maxBanks, eSOUNDDEF_MODE mode);
     void BANK_Attach(int Bank, char* pMainMemData, int iMainMemSize);
     void ASYNCSYS_OnBeginAsyncLoad(int userHandle);
     void* ASYNCSYS_OnAsyncMainMemAlloc(int userHandle, int size, int memflags);

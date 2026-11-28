@@ -8,6 +8,7 @@
 // decompiled code are declared.
 class cBankSys : virtual public cBankManager {
 public:
+    cBankSys(int maxBanks, eSOUNDDEF_MODE mode);
     void SFX_Bank(int bank);
     void SFX_Patch(int patch);
 

@@ -322,7 +322,7 @@ void cBankMonitorInstance::Fade(float time, int volume, bool stopAtEnd)
 }
 #endif
 
-INCLUDE_ASM("sound/bankmonitor", __12cBankMonitor14eSOUNDDEF_MODE);
+INCLUDE_ASM("sound/bankmonitor", __12cBankMonitori14eSOUNDDEF_MODE);
 
 INCLUDE_ASM("sound/bankmonitor", func_002ACE40);
 

@@ -4,12 +4,31 @@
 #include "common.h"
 #include "sound/sndplayopts.h"
 
+// One periodic callback slot of cMonitor (PSP layout). Size 0x2C.
+class cMonitorInstance {
+public:
+    cMonitorInstance();
+    ~cMonitorInstance();
+
+    /* 0x00 */ int mEnabled;
+    /* 0x04 */ int mCountReset;
+    /* 0x08 */ int mCountdown;
+    /* 0x0C */ int (cController::*mCallback)(cController&, cMonitorInstance*);
+    /* 0x14 */ int mCounter;
+    /* 0x18 */ void* mPtr;
+    /* 0x1C */ int mData1;
+    /* 0x20 */ int mData2;
+    /* 0x24 */ int mData3;
+    /* 0x28 */ int mData4;
+};
+
 // Tracks the sounds started through it. 0x8DC bytes before its virtual cSoundSys base, as in the PSP
 // build. Only the members used by decompiled code are declared.
 class cMonitor : public cSndPlayOpts {
 public:
+    cMonitor(eSOUNDDEF_MODE mode);
     ~cMonitor();
-    virtual void MONITOR_Update(); // the vtable's one slot (0x483BA8)
+    virtual void MONITOR_Update(); // the vtable's one new slot (0x483BA8)
     void MONITOR_BeginMonitoring();
 
     // The PS2 vtable pointer sits at 0x8D8, after the instances, so the counters start 4 bytes earlier than in
@@ -18,7 +37,7 @@ public:
     /* 0x8C */ volatile int mLastCounter;
     /* 0x90 */ volatile int mReEntryCheck;
     /* 0x94 */ int mPaused;
-    /* 0x98 */ char Unknown98[0x840]; // cMonitorInstance mMonitorInstance[48], 0x2C each
+    /* 0x98 */ cMonitorInstance mMonitorInstance[48];
     // vtable pointer at 0x8D8
 };
 
