@@ -27,6 +27,7 @@ public:
 // Only the members used by decompiled code are declared.
 class cCTActionBoundedCam : public cCTAction {
 public:
+    virtual void purge();
     /* 0x8 */ cCTBoundObj* BoundObj;
 };
 
