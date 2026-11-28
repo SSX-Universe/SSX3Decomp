@@ -98,6 +98,8 @@ INCLUDE_ASM("ai/control/boardpresscontrol", checkForFakie__18cBoardPressControl)
 // Swaps between the nose and tail press when the rider rides fakie. The raw animation IDs have no PSP name.
 bool cBoardPressControl::checkForFakie()
 {
+    // The animation IDs have no PS2 names: 0x25 and 0x26, then 0x1D and 0x1E, are the two pivots; 0x1C and
+    // 0x24 are what plays after them.
     tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
     if (anim == 0x17 || anim == 0x1F) {
         return true;
@@ -189,4 +191,33 @@ void cBoardPressControl::autoCompletePivot()
 #endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", blendOutOfPivot__18cBoardPressControl);
+#ifdef SKIP_ASM
+// Finishes whichever pivot is playing: less than half way it goes back, otherwise it completes (turning
+// the rider round for the other direction).
+void cBoardPressControl::blendOutOfPivot()
+{
+    // The animation IDs have no PS2 names: 0x25 and 0x26, then 0x1D and 0x1E, are the two pivots; 0x1C and
+    // 0x24 are what plays after them.
+    tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
+    if (anim == 0x25 || anim == 0x26) {
+        if (EA::Math::fAbs(BoardPressPivot.Value) <= 0.5f) {
+            flagEventBoostPowerUp(RiderMetrix->evPressPivot(PressMode), 1);
+            RiderAnim->play(static_cast<tAIAnimID>(0x1C), false, -1.0f);
+            PressMode = kPM_Nose;
+        } else {
+            changeFakieBoardPress();
+            RiderAnim->play(static_cast<tAIAnimID>(0x24), false, -1.0f);
+        }
+    } else if (anim == 0x1D || anim == 0x1E) {
+        if (EA::Math::fAbs(BoardPressPivot.Value) >= 0.5f) {
+            flagEventBoostPowerUp(RiderMetrix->evPressPivot(PressMode), 1);
+            RiderAnim->play(static_cast<tAIAnimID>(0x24), false, -1.0f);
+            PressMode = kPM_Tail;
+        } else {
+            changeFakieBoardPress();
+            RiderAnim->play(static_cast<tAIAnimID>(0x1C), false, -1.0f);
+        }
+    }
+}
+#endif
 
