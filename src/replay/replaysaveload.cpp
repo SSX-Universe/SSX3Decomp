@@ -2,6 +2,7 @@
 #include "realmem.h"
 #include "replay/replay.h"
 #include "replay/replaycache.h"
+#include "replay/frame.h"
 #include "huff.h"
 #include "be/be.h"
 #include "ai/ai.h"
@@ -215,4 +216,38 @@ void cReplay::writeCheckSum()
 #endif
 
 INCLUDE_ASM("replay/replaysaveload", load__7cReplayPc);
+#ifdef SKIP_ASM
+// Loads a saved replay and starts loading it for playback. Fails if it was saved with a different number of
+// players.
+bool cReplay::load(char* data)
+{
+    char** cursor = &data;
+    tReplayManSaveHeader* header = reinterpret_cast<tReplayManSaveHeader*>(data);
+    if (header->Players != SSXApp->getGame()->getAI()->getNumPlayers()) {
+        return false;
+    }
+    Loaded = true;
+    SaveFrameTicks = header->SaveFrameTicks;
+    ReplayError = header->ReplayError != 0;
+    RecordTick = header->RecordTick;
+    EndRecordTick = header->EndRecordTick;
+    SaveFrame = 0;
+    PlaybackTick = 0;
+    FrameList.reset();
+    data = reinterpret_cast<char*>(header + 1);
+    for (int i = 0; i < header->NumSaveFrames; i++) {
+        cReplayFrame* frame = allocReplayFrame();
+        frame->loadFrame(cursor);
+        FrameList.addFrame(frame);
+    }
+    for (int j = 0; j < header->Players; j++) {
+        if (InputCache[j]) {
+            InputCache[j]->load(cursor);
+        }
+    }
+    State = kPlaybackLoad;
+    Cmd = 1;
+    return true;
+}
+#endif
 
