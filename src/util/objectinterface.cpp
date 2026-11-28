@@ -1,5 +1,7 @@
 #include "common.h"
 #include "util/objectinterface.h"
+#include "be/be.h"
+#include "be/beintnewrace.h"
 #include "ai/being.h"
 #include "ai/ai.h"
 #include "main/game.h"
@@ -64,6 +66,14 @@ int cObjectInterface::getAIIndex(cBeing* being)
 INCLUDE_ASM("util/objectinterface", func_002D1B58);
 
 INCLUDE_ASM("util/objectinterface", getPeakNumber__16cObjectInterface);
+#ifdef SKIP_ASM
+// The current peak, counted from 1.
+int cObjectInterface::getPeakNumber()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    return race->getLocationPeak() + 1;
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", getWorld__16cObjectInterface);
 #ifdef SKIP_ASM

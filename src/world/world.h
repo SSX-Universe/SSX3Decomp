@@ -5,6 +5,7 @@
 
 class cWorldCache;
 struct tInstanceRecord;
+struct tSphTreeInfo;
 struct tPolyModelList;
 class cWScriptCache;
 class cWorldPainterMan;
@@ -41,6 +42,7 @@ public:
     bool isSectionLoaded(unsigned int section); // inline in world/worldcache.h
     void activateSection(unsigned int section); // inline in world/worldcache.h
     tPolyModelList* getPolyModelInfo(const tInstanceRecord* instance);
+    tSphTreeInfo* getSphereTreeInfo(const tInstanceRecord* instance);
     void update();
     tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const;
     void resetMap();

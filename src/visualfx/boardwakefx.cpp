@@ -52,6 +52,16 @@ INCLUDE_ASM("visualfx/boardwakefx", fillCurrentSeg__12cBoardWakeFXRC8t4VectorT1f
 INCLUDE_ASM("visualfx/boardwakefx", createSeg__12cBoardWakeFXPC9tSurfDataRC8t4Vector);
 
 INCLUDE_ASM("visualfx/boardwakefx", Clear__Q212cBoardWakeFX11cWakeParams);
+#ifdef SKIP_ASM
+void cBoardWakeFX::cWakeParams::Clear()
+{
+    mAlpha = 0.0f;
+    mSpeed = 0.0f;
+    mUp = t4Vector::Zero;
+    mForward = t4Vector::Zero;
+    mSide = t4Vector::Zero;
+}
+#endif
 
 INCLUDE_RODATA("visualfx/boardwakefx", D_00487968);
 

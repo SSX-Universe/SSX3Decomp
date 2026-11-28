@@ -158,6 +158,20 @@ int cBERules::getAIStartDelaySecs()
 INCLUDE_ASM("be/beintoption", func_0014F810);
 
 INCLUDE_ASM("be/beintoption", getMaxDelaySecs__8cBERules);
+#ifdef SKIP_ASM
+// The longest head start: the AI's or either bragging-rights record's.
+int cBERules::getMaxDelaySecs()
+{
+    int delay = mRules.MyRules.AIHeadStartSecs;
+    if (delay < mRules.Bragging[0].HeadStartSecs) {
+        delay = mRules.Bragging[0].HeadStartSecs;
+    }
+    if (delay < mRules.Bragging[1].HeadStartSecs) {
+        delay = mRules.Bragging[1].HeadStartSecs;
+    }
+    return delay;
+}
+#endif
 
 #ifdef VERSION_US
 INCLUDE_RODATA("be/beintoption", D_0045A6B0);

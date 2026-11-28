@@ -160,6 +160,12 @@ const tWScriptMissionData* cWorld::getMissionScripts(unsigned int section) const
 #endif
 
 INCLUDE_ASM("world/world", getSphereTreeInfo__6cWorldPC15tInstanceRecord);
+#ifdef SKIP_ASM
+tSphTreeInfo* cWorld::getSphereTreeInfo(const tInstanceRecord* instance)
+{
+    return instance->m_pCollideRecord->CollideModel->m_pSphTreeInfo;
+}
+#endif
 
 INCLUDE_ASM("world/world", getPolyModelInfo__6cWorldPC15tInstanceRecord);
 #ifdef SKIP_ASM

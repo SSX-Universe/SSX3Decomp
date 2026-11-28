@@ -26,7 +26,13 @@ public:
     public:
         void Clear();
 
-        /* 0x00 */ char Unknown00[0x40]; // mUp, mSide, mForward, mSpeed, mAlpha, mVeryTightTurn
+        /* 0x00 */ t4Vector mUp;
+        /* 0x10 */ t4Vector mSide;
+        /* 0x20 */ t4Vector mForward;
+        /* 0x30 */ float mSpeed;
+        /* 0x34 */ float mAlpha;
+        /* 0x38 */ float mVeryTightTurn;
+        /* 0x3C */ char Unknown3C[0x4];
     };
 
     void reset();

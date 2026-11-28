@@ -78,6 +78,12 @@ cEffectModifier::~cEffectModifier()
 #endif
 
 INCLUDE_ASM("object/effectmodifier", writeToReplayFrame__15cEffectModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cEffectModifier::writeToReplayFrame(cBxReplayFrame* data)
+{
+    data->writeReplayInstance(Instance);
+}
+#endif
 
 INCLUDE_ASM("object/effectmodifier", __17cParticleModifierP13tParticleDataP15tInstanceRecord);
 

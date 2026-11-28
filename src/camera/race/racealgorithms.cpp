@@ -7,6 +7,12 @@
 #include "animation/animmodel.h"
 
 INCLUDE_ASM("camera/race/racealgorithms", setTarget__15cChaseAlgorithmP18cRiderCameraTarget);
+#ifdef SKIP_ASM
+void cChaseAlgorithm::setTarget(cRiderCameraTarget* target)
+{
+    Target = target;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", __21cLookAtChaseAlgorithm);
 

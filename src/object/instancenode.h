@@ -17,9 +17,15 @@ class tIntersectInfo;
 struct tPolyModelList;
 
 // A collision model. Only the member used by decompiled code is declared.
+struct tSphTreeInfo;
+
 struct tCollideModelRecord {
     /* 0x0 */ char Unknown0[0x8];
-    /* 0x8 */ tPolyModelList* m_pPolyModelList;
+    // Which one depends on the collision method (the PSP debug info leaves the member unnamed).
+    union {
+        /* 0x8 */ tPolyModelList* m_pPolyModelList;
+        /* 0x8 */ tSphTreeInfo* m_pSphTreeInfo;
+    };
 };
 
 // An instance's collision record (PSP layout). Size 0x10.

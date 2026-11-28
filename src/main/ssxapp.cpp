@@ -85,6 +85,14 @@ bool cSSXApp::preUpdate()
 #endif
 
 INCLUDE_ASM("main/ssxapp", timerCallback__7cSSXApp);
+#ifdef SKIP_ASM
+void cSSXApp::timerCallback()
+{
+    if (PadCache != 0) {
+        PadCache->cacheInput();
+    }
+}
+#endif
 
 INCLUDE_ASM("main/ssxapp", getMCManager__7cSSXApp);
 #ifdef SKIP_ASM
