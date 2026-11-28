@@ -19,6 +19,10 @@ struct tBoardPressCmd {
     /* 0x0 */ int RailBalance : 6;
     /* 0x4 */ int BoardPress : 6;
     /* 0x4 */ int BoardPivot : 6;
+
+    // The stick values, -1 to 1.
+    float getBoardPress() const { return BoardPress * (1.0f / 31.0f); }
+    float getBoardPivot() const { return BoardPivot * (1.0f / 31.0f); }
 };
 
 // Not mapped yet; sized so that cBoardPressControl is 0x20 bytes on the PS2.
