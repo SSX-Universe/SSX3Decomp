@@ -608,3 +608,10 @@ stride local, a cached loop bound, and the order of the statements before the lo
 - **Tried:** box as a reference, pointer or tMultiNode local; the arguments written inline; the manager as a
   local, const local, reference or the global at each use; a temporary matrix. A matrix local before the call
   is much worse (82% or less).
+
+## cFXLoader::cFXLoader (visualfx/fxloader, __9cFXLoaderb)
+
+99.72%. In the 81-effect loop, retail keeps effect * 4 in s2 and effect + 1 in s3; ours has them the other way
+round. Same instructions otherwise. Tried: ternary or if/else for the texture ID, a reference to the table entry,
+other loop counter types and increment forms, a map pointer local, a second graphics manager local, and the
+global in place of the local.

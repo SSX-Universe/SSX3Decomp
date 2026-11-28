@@ -308,7 +308,8 @@ public:
     /* 0xE84 */ sDrawState* m_currentDrawState; // the top of the draw state stack
     /* 0xE88 */ char UnknownE88[0xC8];
     /* 0xF50 */ int m_EffectTexMap[81]; // 82 in the PSP build
-    /* 0x1094 */ char Unknown1094[0x44];
+    /* 0x1094 */ char Unknown1094[0x1C];
+    /* 0x10B0 */ int Unknown10B0[10]; // cFXLoader copies m_EffectTexMap[71..80] here
     // vtable pointer at 0x10D8
 };
 
