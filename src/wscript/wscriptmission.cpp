@@ -2,6 +2,8 @@
 #include "sound/ssxaudio.h"
 #include "sound/audiointerface.h"
 #include "wscript/wscriptmission.h"
+#include "be/be.h"
+#include "be/beintmission.h"
 #include "wscript/wscriptman.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
@@ -43,7 +45,7 @@ void cWScriptMission::processComplete()
 {
     if (Manager->isProcessActive(this)) {
         processEnd();
-        func_00307308();
+        missionPass();
         cAudioInterface::bxAudio()->func_0029D8E0();
     }
 }
@@ -62,9 +64,35 @@ void cWScriptMission::missionRestart()
 
 INCLUDE_RODATA("wscript/wscriptmission", _vt$15cWScriptMission);
 
-INCLUDE_ASM("wscript/wscriptmission", func_00307308__15cWScriptMission);
+INCLUDE_ASM("wscript/wscriptmission", missionPass__15cWScriptMission);
 
-INCLUDE_ASM("wscript/wscriptmission", func_003074C0__15cWScriptMission);
+INCLUDE_ASM("wscript/wscriptmission", missionFail__15cWScriptMission);
+#ifdef SKIP_ASM
+// Makes the mission available again and runs its fail script (or the world update), then ends it.
+void cWScriptMission::missionFail()
+{
+    cBEMissionInterface* missions = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    if (!missions->isMissionAvailable(ProcessId)) {
+        missions->setIsAvailable(ProcessId, true);
+    }
+    if (MissionScriptCode[2] != 0) {
+        Manager->runScriptCode(this, MissionScriptCode[2]);
+    } else {
+        missionUpdateWorld();
+    }
+    if (State == 2) {
+        end();
+    }
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptmission", func_00307568__15cWScriptMission);
+INCLUDE_ASM("wscript/wscriptmission", missionUpdateWorld__15cWScriptMission);
+#ifdef SKIP_ASM
+void cWScriptMission::missionUpdateWorld()
+{
+    if (MissionScriptCode[3] != 0) {
+        Manager->runScriptCode(this, MissionScriptCode[3]);
+    }
+}
+#endif
 

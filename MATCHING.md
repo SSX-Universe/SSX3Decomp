@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,512 | 23.25% |
+| Matching | 3,514 | 23.26% |
 | Partial | 99 | 0.66% |
-| Not started | 11,496 | 76.10% |
+| Not started | 11,494 | 76.08% |
 | **Total** | **15,107** | |
 
-Code matched: 371,752 of 3,322,488 bytes (11.19%).
+Code matched: 371,968 of 3,322,488 bytes (11.20%).
 
 ## Per-file summary
 
@@ -156,6 +156,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `ui/uivector` | 7 | 0 | 3 | 10 |
 | `visualfx/crowdrender2d` | 3 | 4 | 1 | 8 |
+| `wscript/wscriptmission` | 7 | 0 | 1 | 8 |
 | `ai/motion/wipeoutmotion` | 5 | 1 | 8 | 14 |
 | `animation/animdatabase` | 6 | 0 | 4 | 10 |
 | `be/beintcharacter` | 6 | 0 | 2 | 8 |
@@ -191,7 +192,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uitextscroll` | 5 | 0 | 4 | 9 |
 | `visualfx/snowfall` | 5 | 0 | 6 | 11 |
 | `world/wscriptcache` | 5 | 0 | 3 | 8 |
-| `wscript/wscriptmission` | 5 | 0 | 3 | 8 |
 | `ai/control/handplantcontrol` | 3 | 1 | 1 | 5 |
 | `ai/motion/groundmotion` | 4 | 0 | 6 | 10 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
@@ -10665,15 +10665,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptmission`
 
-5 matching, 0 partial, 3 not started (8 total)
+7 matching, 0 partial, 1 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWScriptMission::cWScriptMission(cWScriptMan *, unsigned int, tWScriptMissionData const *, int)` | Matching | 100.00% | 160 |
 | `cWScriptMission::~cWScriptMission(void)` | Matching | 100.00% | 40 |
+| `cWScriptMission::missionFail` | Matching | 100.00% | 168 |
 | `cWScriptMission::processComplete` | Matching | 96.43% | 112 |
 | `cWScriptMission::missionRestart` | Matching | 95.45% | 88 |
 | `cWScriptMission::processStart` | Matching | 94.95% | 80 |
+| `cWScriptMission::missionUpdateWorld` | Matching | 91.67% | 48 |
 
 ### `wscript/wscriptprocess`
 

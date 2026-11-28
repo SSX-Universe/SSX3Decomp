@@ -27,14 +27,11 @@ public:
     bool isScopeLocal() const { return Scope == 2; }
 
     void processComplete(eBEMedalID medal);
-    // Virtual order from the PS2 vtable (0x00489A30): missionRestart, then three slots not matched to names yet.
+    // Virtual order from the PS2 vtable (0x00489A30), with the PSP map's order for the names.
     virtual void missionRestart();
-    virtual void func_00307308();
-    virtual void func_003074C0();
-    virtual void func_00307568();
-    void missionPass();
-    void missionFail();
-    void missionUpdateWorld();
+    virtual void missionPass();
+    virtual void missionFail();
+    virtual void missionUpdateWorld();
     void addLeaderBoardPoints(eBEMedalID medal);
 
     /* 0x60 */ int Scope;
