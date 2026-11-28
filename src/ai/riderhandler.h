@@ -63,6 +63,7 @@ public:
     void gainMotionState(eMotionState state);
     void loseControlState(eControlState state);
     void gainControlState(eControlState state);
+    void resolveMotion();
     void stepMotion();
     // Overridden by cPlayer and cComputer (PSP name).
     virtual void getControlCmd(tControlCmd& cmd) = 0;

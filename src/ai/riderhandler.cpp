@@ -97,7 +97,7 @@ void cRiderHandler::stepMotion()
 }
 #endif
 
-INCLUDE_ASM("ai/riderhandler", func_001114A0);
+INCLUDE_ASM("ai/riderhandler", resolveMotion__13cRiderHandler);
 
 INCLUDE_ASM("ai/riderhandler", _setControlState__13cRiderHandler13eControlState);
 #ifdef SKIP_ASM

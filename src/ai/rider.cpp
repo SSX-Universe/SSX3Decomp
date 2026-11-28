@@ -892,6 +892,16 @@ void cRider::updateSplit7()
 #endif
 
 INCLUDE_ASM("ai/rider", updateSplit8__6cRider);
+#ifdef SKIP_ASM
+// Resolves the motion, then moves the model by any offset the resolve left.
+void cRider::updateSplit8()
+{
+    RiderHandler->resolveMotion();
+    if (ResolveOffset != t4Vector::Zero) {
+        AnimModel->applyOffset(ResolveOffset);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateSplit9__6cRider);
 #ifdef SKIP_ASM
