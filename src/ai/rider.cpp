@@ -976,6 +976,23 @@ void cRider::updateDangerLevel()
 INCLUDE_ASM("ai/rider", estimateFinishTick__6cRider);
 
 INCLUDE_ASM("ai/rider", estimateFinishScore__6cRider);
+#ifdef SKIP_ASM
+// The points so far plus the same rate over the rest of the path (less its last 1000 units).
+int cRider::estimateFinishScore()
+{
+    int points = getMetrix()->getTotals().TotalPoints + 1;
+    float travelled = getTotalPathDistance() - DistanceLeft;
+    if (travelled < 1.0f) {
+        travelled = 1.0f;
+    }
+    float rate = points / travelled;
+    float remaining = DistanceLeft - 1000.0f;
+    if (remaining < 0.0f) {
+        remaining = 0.0f;
+    }
+    return points + static_cast<int>(remaining * rate);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", getMissionInt__C6cRider13eMissionQuery);
 

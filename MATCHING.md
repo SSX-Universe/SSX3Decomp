@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,436 | 22.74% |
+| Matching | 3,437 | 22.75% |
 | Partial | 98 | 0.65% |
-| Not started | 11,573 | 76.61% |
+| Not started | 11,572 | 76.60% |
 | **Total** | **15,107** | |
 
-Code matched: 363,424 of 3,322,488 bytes (10.94%).
+Code matched: 363,576 of 3,322,488 bytes (10.94%).
 
 ## Per-file summary
 
@@ -30,7 +30,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 76 | 1 | 32 | 109 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
-| `ai/rider` | 49 | 1 | 64 | 114 |
+| `ai/rider` | 50 | 1 | 63 | 114 |
 | `inseq/inseq` | 50 | 0 | 61 | 111 |
 | `object/movenode` | 48 | 1 | 12 | 61 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
@@ -5461,7 +5461,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-49 matching, 1 partial, 64 not started (114 total)
+50 matching, 1 partial, 63 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5490,6 +5490,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
 | `cRiderMetrix::losePoints` | Matching | 98.61% | 288 |
 | `cRiderMetrix::earnName(bool, bool, int, int)` | Matching | 97.90% | 192 |
+| `cRider::estimateFinishScore` | Matching | 97.37% | 152 |
 | `cRider::updateDangerLevel` | Matching | 97.03% | 136 |
 | `cRider::quitEvent` | Matching | 96.67% | 120 |
 | `cRider::isGroundNormalValid(void) const` | Matching | 96.15% | 104 |

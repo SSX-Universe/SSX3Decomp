@@ -120,6 +120,7 @@ updateAIPath__6cRider = 0x001125C0; //type:func
 checkTrackPathSwitch__6cRiderb = 0x001127F0; //type:func
 checkTrackPathEvents__6cRiderRfT1R8t4Vector = 0x00112FB0; //type:func
 getDistanceLeft__C6cRider = 0x00113128; //type:func
+getTotalPathDistance__C6cRider = 0x00113130; //type:func
 __13cAirPredictor = 0x00113138; //type:func
 _$_13cAirPredictor = 0x00113170; //type:func
 reset__13cAirPredictor = 0x00113198; //type:func
