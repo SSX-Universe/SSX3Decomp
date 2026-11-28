@@ -10,6 +10,7 @@ class cUIThing;
 // The title screen's front-end state. Only the methods decompiled so far are declared.
 class cFEStateTitle : public cUIState {
 public:
+    cFEStateTitle(cUIEngine* engine);
     virtual void onCreateScreen();
     virtual bool onGainTransition(bool gained);
     virtual void onUpdate();

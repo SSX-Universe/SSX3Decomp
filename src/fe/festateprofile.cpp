@@ -12,6 +12,9 @@
 #include "be/be.h"
 #include "be/beintnewrace.h"
 #include "be/beintplayer.h"
+#include "ui/uistatestack.h"
+#include "main/loadscreens.h"
+#include "fe/festatetitle.h"
 
 INCLUDE_ASM("fe/festateprofile", __19cFEStateProfileLoadP9cUIEngineiUc);
 #ifdef SKIP_ASM
@@ -176,6 +179,39 @@ void cFEStateProfileLoad::displayOff()
 #endif
 
 INCLUDE_ASM("fe/festateprofile", updateDone__19cFEStateProfileLoad);
+#ifdef SKIP_ASM
+// Set to 0 before going back to the title screen (see docs/unnamed_symbols.md).
+extern int D_004A19D8;
+
+// Leaves the screen, once, in the way mTypeOfQuit asks for: back through the menus, into a Peak 3 points run,
+// or to the title screen.
+void cFEStateProfileLoad::updateDone()
+{
+    if (!mIsDone) {
+        if (mTypeOfQuit == 0) {
+            cUIState* next = getEngine()->getCustomInterface()->getPrevState(this, mType);
+            if (next) {
+                getEngine()->getStateStack()->pushCheck(next);
+            }
+        } else if (mTypeOfQuit == 1) {
+            cBENewRaceInterface* race =
+                static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+            cBENewPlayerInterface* players =
+                static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+            race->setGameMode(static_cast<eBEGameMode>(4));
+            race->setGameEvent(static_cast<eBEGameEvent>(0xC));
+            race->setLocationID(players->getLastHub(0));
+            race->submit();
+            SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
+        } else if (mTypeOfQuit == 2) {
+            D_004A19D8 = 0;
+            cFEStateTitle* title = new ("cFEStateTitle", 0, 0) cFEStateTitle(getEngine());
+            getEngine()->getStateStack()->push(title);
+        }
+    }
+    mIsDone = true;
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", onDestroyScreen__19cFEStateProfileLoad);
 #ifdef SKIP_ASM

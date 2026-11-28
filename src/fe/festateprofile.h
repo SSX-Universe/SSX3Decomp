@@ -15,6 +15,7 @@ public:
     virtual void onRender2D();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 
+    void updateDone();
     void displayStatus();
     void hideDeleteButton(bool hide);
     // One flag for the load screen, one for the others.
