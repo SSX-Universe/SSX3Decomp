@@ -53,6 +53,7 @@ public:
     void updateScreens();
     void showObjSafe(char* name);
     void hideObjSafe(char* name);
+    void addScreen(cUIScreen* screen);
     virtual ~cUIState();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
