@@ -112,6 +112,7 @@ public:
     virtual void onUpdate();
     virtual bool onScreenEvent(cUIScreen* screen, unsigned int event);
     virtual cUIState* getNextState(cUIState* state, int id);
+    virtual cUIState* getPrevState(cUIState* state, int id);
 
     /* 0x0 */ cUIEngine* mpEngine;
     // vtable pointer at 0x4

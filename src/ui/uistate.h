@@ -79,7 +79,8 @@ public:
     /* 0x10 */ cUIEngine* mpEngine;
     /* 0x14 */ char mCurrentCtrl;
     /* 0x15 */ unsigned char mCtrlBits;
-    /* 0x16 */ char Unknown16[0x6];
+    /* 0x16 */ char Unknown16[0x2];
+    /* 0x18 */ unsigned int miMiscData;
     // tAttrState: bit fields from the least significant bit; a full int on PS2 (a short in the PSP build).
     /* 0x1C */ unsigned int mIsPopup : 1;
     /* 0x1C */ unsigned int mHasPopup : 2;
