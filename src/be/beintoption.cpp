@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/memman.h"
 #include "be/beintoption.h"
+#include "be/berules.h"
 #include "main/ssxapp.h"
 #include "util/consoleconfig.h"
 #include "bx/hashname.h"
@@ -147,10 +148,16 @@ INCLUDE_ASM("be/beintoption", func_0014F758);
 INCLUDE_ASM("be/beintoption", func_0014F7A8);
 
 INCLUDE_ASM("be/beintoption", getAIStartDelaySecs__8cBERules);
+#ifdef SKIP_ASM
+int cBERules::getAIStartDelaySecs()
+{
+    return getMaxDelaySecs() - mRules.MyRules.AIHeadStartSecs;
+}
+#endif
 
 INCLUDE_ASM("be/beintoption", func_0014F810);
 
-INCLUDE_ASM("be/beintoption", func_0014F870);
+INCLUDE_ASM("be/beintoption", getMaxDelaySecs__8cBERules);
 
 #ifdef VERSION_US
 INCLUDE_RODATA("be/beintoption", D_0045A6B0);
