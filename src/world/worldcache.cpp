@@ -6,6 +6,25 @@
 #include "bx/appman.h"
 
 INCLUDE_ASM("world/worldcache", init__20cWorldBlockAllocatorUiUi);
+#ifdef SKIP_ASM
+// Makes the blocks and their memory and chains them all into the free list.
+void cWorldBlockAllocator::init(unsigned int numBlock, unsigned int blockSize)
+{
+    m_uiTotalBlocks = numBlock;
+    m_uiBlockSize = blockSize;
+    m_uiNumFreeBlocks = numBlock;
+    m_pBlockArray = new ("WORLD BLOCK ARRAY", 0x20000000, 0) tWorldMemBlock[m_uiTotalBlocks];
+    for (unsigned int i = 0; i < m_uiTotalBlocks; i++) {
+        m_pBlockArray[i].bActive = false;
+        m_pBlockArray[i].iBaseSize = m_uiBlockSize;
+        m_pBlockArray[i].iOffset = 0;
+        m_pBlockArray[i].iPad = 0;
+        m_pBlockArray[i].pBaseMem = new ("WORLD MEMBLOCK", 0x25000000, 0) char[m_uiBlockSize];
+        m_pBlockArray[i].pNext = i < m_uiTotalBlocks - 1 ? &m_pBlockArray[i + 1] : 0;
+    }
+    m_pFreeBlocks = m_pBlockArray;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", _$_20cWorldBlockAllocator);
 #ifdef SKIP_ASM
