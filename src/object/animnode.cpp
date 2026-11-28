@@ -112,4 +112,23 @@ INCLUDE_ASM("object/animnode", func_0034E798);
 INCLUDE_ASM("object/animnode", func_0034EBA0);
 
 INCLUDE_ASM("object/animnode", frameUpdateEvent__9cAnimNodef);
+#ifdef SKIP_ASM
+// Whether the frame is inside the node's frame range, which wraps when the start is past the end. A start of
+// 1e10 means there is no range.
+int cAnimNode::frameUpdateEvent(float frame)
+{
+    if (FrameStart != 1e10f) {
+        if (FrameStart < FrameEnd) {
+            if (FrameStart <= frame && frame < FrameEnd) {
+                return 1;
+            }
+        } else {
+            if (FrameEnd <= frame && frame < FrameStart) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
