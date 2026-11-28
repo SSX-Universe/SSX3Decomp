@@ -123,6 +123,16 @@ INCLUDE_ASM("inseq/inseq", func_00272488);
 INCLUDE_ASM("inseq/inseq", func_002724C8);
 
 INCLUDE_ASM("inseq/inseq", __dl__12cScriptMemOpPv);
+#ifdef SKIP_ASM
+// The bytes kept in front of each block for its heap pointer (unnamed; see docs/unnamed_symbols.md).
+extern int D_004A3488;
+
+void cScriptMemOp::operator delete(void* memory)
+{
+    char* block = static_cast<char*>(memory) - D_004A3488;
+    (*reinterpret_cast<cScriptHeap**>(block))->FreeMem(block);
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00272510);
 
