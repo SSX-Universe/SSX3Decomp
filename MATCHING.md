@@ -12,8 +12,8 @@ Snapshot as of 2026-11-28.
 | | Count | % of total |
 |---|---|---|
 | Matching | 3,495 | 23.13% |
-| Partial | 98 | 0.65% |
-| Not started | 11,514 | 76.22% |
+| Partial | 99 | 0.66% |
+| Not started | 11,513 | 76.21% |
 | **Total** | **15,107** | |
 
 Code matched: 370,000 of 3,322,488 bytes (11.14%).
@@ -30,7 +30,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 77 | 1 | 31 | 109 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
-| `ai/rider` | 52 | 3 | 59 | 114 |
+| `ai/rider` | 52 | 4 | 58 | 114 |
 | `inseq/inseq` | 50 | 0 | 61 | 111 |
 | `object/movenode` | 48 | 1 | 12 | 61 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
@@ -5465,7 +5465,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-52 matching, 3 partial, 59 not started (114 total)
+52 matching, 4 partial, 58 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5509,6 +5509,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateAnimation(float)` | Matching | 92.86% | 56 |
 | `cRider::updateOverlapList` | Matching | 92.86% | 56 |
 | `cRider::isInVertZone` | Matching | 92.79% | 56 |
+| `cRider::EulerToQuat(tQuaternion &, float, float, float)` | Partial | 90.07% | 240 |
 | `cRider::getHipPosition(void) const` | Matching | 90.00% | 40 |
 | `cRider::flushActiveLights` | Matching | 90.00% | 40 |
 | `cRider::setMotionState(eMotionState)` | Matching | 87.50% | 32 |

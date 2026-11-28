@@ -121,6 +121,11 @@ struct tquat : public t4Vector {
     t4Vector xform(const t4Vector& v) const;
 };
 
+// A quaternion with its own constructors (PSP name; derives from tquat there too).
+struct tQuaternion : public tquat {
+    tQuaternion() {}
+};
+
 // The quaternion product, in VU0 macro code.
 inline tquat tquat::operator*(const t4Vector& q) const
 {

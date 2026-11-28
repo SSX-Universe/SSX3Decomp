@@ -1117,6 +1117,25 @@ INCLUDE_ASM("ai/rider", OnInSeqKeyEvent__6cRiderP19cScriptPlayerEntityifi);
 INCLUDE_ASM("ai/rider", GetNISEndPosition__6cRider);
 
 INCLUDE_ASM("ai/rider", EulerToQuat__6cRiderR11tQuaternionfff);
+#ifdef SKIP_ASM
+// 90.07%: same behaviour, float registers differ (see docs/problematic_functions.md).
+// Builds q from Euler angles (radians), z applied first.
+void cRider::EulerToQuat(tQuaternion& q, float x, float y, float z)
+{
+    float sz, cz, sy, cy, sx, cx;
+    EA::Math::fSinCos(z * 0.5f, sz, cz);
+    EA::Math::fSinCos(y * 0.5f, sy, cy);
+    EA::Math::fSinCos(x * 0.5f, sx, cx);
+    float cycx = cy * cx;
+    float sysx = sy * sx;
+    tQuaternion result;
+    result.x = sz * cycx - cz * sysx;
+    result.y = cz * sy * cx + sz * cy * sx;
+    result.z = cz * cy * sx - sz * sy * cx;
+    result.w = cz * cycx + sz * sysx;
+    q = result;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", SetNISGroundVectors__6cRiderP8t4Vector);
 
