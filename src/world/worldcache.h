@@ -210,6 +210,7 @@ public:
     void activateSectionPatches(unsigned int section);
     void init(const char* name, nash::Nash* nash);
     unsigned int getNumSections() { return m_WorldView.getNumSections(); }
+    const char* getSectionName(unsigned int id) { return m_WorldView.getSectionName(id); }
     void touchPage(unsigned int page, float priority);
 
     enum eHullPageState {
@@ -289,6 +290,11 @@ inline void cWorld::setStreamFocus(eStreamFocusID id, const t4Vector& position, 
 inline bool cWorld::getStreamFocus(eStreamFocusID id, t4Vector& position, float& radius)
 {
     return m_pWorldCache->m_WorldView.getFocus(id, position, radius);
+}
+
+inline const char* cWorld::getSectionName(unsigned int section)
+{
+    return m_pWorldCache->getSectionName(section);
 }
 
 inline unsigned int cWorld::getNumSections()
