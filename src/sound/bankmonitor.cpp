@@ -2,8 +2,21 @@
 #include "eamath.h"
 #include "sound/bankmonitor.h"
 #include "sound/streamsys.h"
+#include "bx/memman.h"
 
-INCLUDE_ASM("sound/bankmonitor", func_002AB9E0);
+INCLUDE_ASM("sound/bankmonitor", __20cBankMonitorInstance);
+#ifdef SKIP_ASM
+cBankMonitorInstance::cBankMonitorInstance()
+{
+    mMonitorType = MONITOR_NONE;
+    mFading = 0;
+    mCloseStateLocked = false;
+    mVolMultiplier = -1.0f;
+    mLastPitch = 0x8000;
+    mLastVolume = -1;
+    mLastAzimuth = -30000;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", func_002ABA18);
 
@@ -322,7 +335,16 @@ void cBankMonitorInstance::Fade(float time, int volume, bool stopAtEnd)
 }
 #endif
 
-INCLUDE_ASM("sound/bankmonitor", __12cBankMonitor14eSOUNDDEF_MODE);
+INCLUDE_ASM("sound/bankmonitor", __12cBankMonitori14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+cBankMonitor::cBankMonitor(eSOUNDDEF_MODE mode) : cSoundSys(mode), cMonitor(mode)
+{
+    mReEntry = 0;
+    mDopplerEnable = true;
+    mPositionalEnable = true;
+    mBankMonitorInstance = new ("mBankMonitorInstance", 0, 0) cBankMonitorInstance[64];
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", func_002ACE40);
 

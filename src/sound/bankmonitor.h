@@ -29,6 +29,7 @@ void SNDpitchmult(int handle, int pitch);
 void SNDMIDI_pitchmult(int handle, int pitch);
 }
 #include "sound/monitor.h"
+#include "vector.h"
 
 class cBankMonitor;
 class cStreamInstance;
@@ -46,6 +47,8 @@ enum eMonitorType {
 // code are declared.
 class cBankMonitorInstance {
 public:
+    cBankMonitorInstance();
+    ~cBankMonitorInstance() {}
     void StopSound();
     void RestartSound(cBankMonitor* monitor);
     bool CheckActive(cBankMonitor* monitor, float dist);
@@ -76,9 +79,12 @@ public:
     /* 0x54 */ int mFading;
     /* 0x58 */ bool mCloseStateLocked;
     /* 0x5C */ float mLastDist;
-    /* 0x60 */ char Unknown60[0x2C];
+    /* 0x60 */ char Unknown60[0x10];
+    /* 0x70 */ t4Vector mConstPos;
+    /* 0x80 */ char Unknown80[0xC];
     /* 0x8C */ float mRadius;
-    /* 0x90 */ char Unknown90[0xC];
+    /* 0x90 */ float mVolMultiplier;
+    /* 0x94 */ char Unknown94[0x8];
     /* 0x9C */ bool mCloseOnEnd;
     /* 0xA0 */ char UnknownA0[0x10];
     /* 0xB0 */ int mLastPitch;
