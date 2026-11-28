@@ -21,7 +21,10 @@ struct malloc_state {
     /* 0x40 */ char Unknown40[0x304];
     /* 0x344 */ unsigned int trim_threshold;
     /* 0x348 */ unsigned int top_pad;
-    /* 0x34C */ char Unknown34C[0x10];
+    /* 0x34C */ unsigned int mmap_threshold;
+    /* 0x350 */ int n_mmaps;
+    /* 0x354 */ int n_mmaps_max;
+    /* 0x358 */ int max_n_mmaps;
     /* 0x35C */ unsigned int pagesize;
     /* 0x360 */ char Unknown360[0x8];
     /* 0x368 */ int sbrked_mem;

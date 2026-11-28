@@ -320,6 +320,44 @@ void func_0031FE28() {}
 #endif
 
 INCLUDE_ASM("bx/dlmall", dlmallopt__14cDynamicMemManii);
+#ifdef SKIP_ASM
+// dlmalloc 2.7's mallopt. Memory mapping is not supported, so M_MMAP_MAX only accepts 0.
+int cDynamicMemMan::dlmallopt(int param, int value)
+{
+    malloc_state* av = static_cast<malloc_state*>(MallocState);
+    malloc_consolidate(av);
+    switch (param) {
+    case 1: // M_MXFAST
+        if (static_cast<unsigned int>(value) <= 80) {
+            // set_max_fast(av, value): request2size, keeping the fast-chunk flag bits.
+            av->max_fast = (value == 0 ? 8
+                                       : (static_cast<unsigned int>(value + 4 + 15) < 16
+                                              ? 16
+                                              : static_cast<unsigned int>(value + 4 + 15) & ~15u)) |
+                           (av->max_fast & (FASTCHUNKS_BIT | 1));
+            return 1;
+        }
+        return 0;
+    case -1: // M_TRIM_THRESHOLD
+        av->trim_threshold = value;
+        return 1;
+    case -2: // M_TOP_PAD
+        av->top_pad = value;
+        return 1;
+    case -3: // M_MMAP_THRESHOLD
+        av->mmap_threshold = value;
+        return 1;
+    case -4: // M_MMAP_MAX
+        if (value != 0) {
+            return 0;
+        }
+        av->n_mmaps_max = value;
+        return 1;
+    default:
+        return 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", __14cDynamicMemMan);
 #ifdef SKIP_ASM

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,480 | 23.04% |
+| Matching | 3,481 | 23.04% |
 | Partial | 98 | 0.65% |
-| Not started | 11,529 | 76.32% |
+| Not started | 11,528 | 76.31% |
 | **Total** | **15,107** | |
 
-Code matched: 367,256 of 3,322,488 bytes (11.05%).
+Code matched: 367,496 of 3,322,488 bytes (11.06%).
 
 ## Per-file summary
 
@@ -73,9 +73,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/splinemodifier` | 19 | 2 | 8 | 29 |
 | `sound/bankmanager` | 21 | 0 | 8 | 29 |
 | `world/worldview` | 19 | 2 | 7 | 28 |
+| `bx/dlmall` | 19 | 1 | 11 | 31 |
 | `camera/trigger/cameratriggerman` | 20 | 0 | 10 | 30 |
 | `fe/festatebigradio` | 18 | 2 | 14 | 34 |
-| `bx/dlmall` | 18 | 1 | 12 | 31 |
 | `main/loadscreens` | 19 | 0 | 26 | 45 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `sound/bankmonitor` | 19 | 0 | 17 | 36 |
@@ -6273,7 +6273,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/dlmall`
 
-18 matching, 1 partial, 12 not started (31 total)
+19 matching, 1 partial, 11 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6284,6 +6284,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicMemMan::dlmalloc_trim(unsigned int)` | Matching | 100.00% | 80 |
 | `cDynamicMemMan::dlmalloc_usable_size(void *)` | Matching | 100.00% | 104 |
 | `func_0031FE28()` | Matching | 100.00% | 8 |
+| `cDynamicMemMan::dlmallopt(int, int)` | Matching | 100.00% | 240 |
 | `cDynamicMemMan::cDynamicMemMan(void)` | Matching | 100.00% | 24 |
 | `cDynamicMemMan::dlmorecore(long)` | Matching | 100.00% | 96 |
 | `cDynamicMemMan::sYSTRIm(unsigned int, malloc_state *)` | Matching | 98.75% | 320 |
