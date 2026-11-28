@@ -119,6 +119,7 @@ public:
     bool runOnLoseFocusScript();
     void runCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
     void getBoundBoxInfo(tBoundBox& box, float& radius) const;
+    static void buildMeshMat(const tInstanceRecord* instance, int mesh, t4Matrix& transform);
 
     virtual bool updateNode();
     virtual bool isMoveNode();

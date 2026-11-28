@@ -37,6 +37,7 @@ public:
     cParentModifier(tInstanceRecord* parent, int mesh, const t4Vector& offset);
     cParentModifier(cBxReplayFrame* data);
     virtual ~cParentModifier();
+    void updateRootTransform();
     virtual void updateIntersectInfo(tIntersectInfo& info);
     virtual void writeToReplayFrame(cBxReplayFrame* frame);
 
