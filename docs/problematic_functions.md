@@ -80,6 +80,8 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   SphereTree::TransformRel.
 - vector.h: `t4Vector::normalizeInPlace()` (PSP name; `operator~`, then vdiv/vmulq in place), added for
   cLookAtChaseAlgorithm::setupHalfPipeCam.
+- vector.h: the cross product `operator%` (VU0 vopmula/vopmsub, w cleared with vsub.w; PSP t4vect::operator%),
+  added for cRailslideMotion::setCrookedAngle. Its "memory" clobber is needed for retail's registers there.
 - The constraint details (register temps, volatile or not, hard-coded $vf registers) are reconstructions
   tuned to match; the instruction sequences themselves are retail's.
 
@@ -532,3 +534,11 @@ Tried (about 37 variants): `tResourceID::Invalid()`, `m_ID` with a literal, an u
 locals (the trick from #1952 does not help here), each combined with a direct store, a store through
 `m_pDummyCollideRecord`, local record pointers and an int reference for `CollideModel`. The best variant reaches
 87.22% with a local record pointer, which reads worse.
+## cRailslideMotion::setCrookedAngle (ai/motion/railslidemotion, 0x0013ADC0) - 98.11%
+
+`setCrookedAngle__16cRailslideMotionRC8t4Vector`. Same behaviour. Retail builds the result of the inlined
+`EA::Math::fATan2` in $f12 and clamps it from there; our build uses $f0 and copies it once.
+
+Tried: the shared `bracket` helper (95.94%, an extra branch), a ternary, a local for the angle, a chained
+assignment, the assignment inside the bracket call, a local for the first dot product. The best form writes
+the clamp out by hand.
