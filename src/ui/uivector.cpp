@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "ui/uivector.h"
 
 INCLUDE_ASM("ui/uivector", __9cUIVectorP9cUIScreenP8cUIThing);
@@ -47,6 +48,33 @@ void cUIVector::setColour(const tARGB& colour)
 #endif
 
 INCLUDE_ASM("ui/uivector", setUIData__9cUIVectorP13tUIBaseObject);
+#ifdef SKIP_ASM
+// Sets up the shape from its record: the flags, the triangle list after it and the vertex arrays. An unfilled
+// shape also gets line vertices.
+void cUIVector::setUIData(tUIBaseObject* data)
+{
+    cUIThing::setUIData(data);
+    tUIVector* vector = static_cast<tUIVector*>(data);
+    mAttrVector.mFill = vector->mFlags & 1;
+    mAttrVector.mLoop = vector->mFlags & 2;
+    mAttrVector.mNumTriangles = vector->mNumTriangles;
+    if (mAttrVector.mNumTriangles) {
+        mpTriangles = reinterpret_cast<unsigned char*>(vector + 1);
+    }
+    mAttrVector.mNumVertices = vector->mNumVertices;
+    if (vector->mNumVertices) {
+        mpVertexColour = new ("UIVectorClr", 0x100, 0) tARGB[vector->mNumVertices];
+        mpVertexPosition = new ("UIVectorVtx", 0x100, 0) t3Vector[vector->mNumVertices];
+        mpVertexPositionRender = new ("UIVectorVtxRdr", 0x100, 0) t3Vector[vector->mNumVertices];
+        for (int i = 0; i < vector->mNumVertices; i++) {
+            mpVertexPosition[i] = t3Vector::Zero;
+        }
+    }
+    if (!mAttrVector.mFill) {
+        mpVertices = new ("UIVectorLine", 0x100, 0) tBxVertex[mAttrVector.mNumVertices];
+    }
+}
+#endif
 
 INCLUDE_RODATA("ui/uivector", D_004940C8);
 
