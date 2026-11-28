@@ -506,6 +506,18 @@ cScriptPlayerChannel* cScriptPlayerEntity::GetChannel(int index)
 #endif
 
 INCLUDE_ASM("inseq/inseq", GetHeader__19cScriptPlayerEntityi);
+#ifdef SKIP_ASM
+// The script's own header after this variation's entity header (headerSize above 8).
+const char* cScriptPlayerEntity::GetHeader(int variation)
+{
+    const tInSeqEntityHeader* header =
+        reinterpret_cast<const tInSeqEntityHeader*>(mpData + mpVariationTable[variation]);
+    if (header->headerSize > 8) {
+        return &header->nextSectionStart;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00274318);
 
