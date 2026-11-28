@@ -2303,6 +2303,7 @@ __13cDSockChannel = 0x00256698; //type:func
 _$_13cDSockChannel = 0x002566E8; //type:func
 listen__13cDSockChannelPcUs = 0x00256860; //type:func
 connect__13cDSockChannelPcUs = 0x002568F8; //type:func
+disconnect__13cDSockChannel = 0x00256998; //type:func
 RpcAlloc = 0x00256BB0; //type:func
 construct__9cGameCommii = 0x00256BF8; //type:func
 destroy__9cGameComm = 0x00256C50; //type:func

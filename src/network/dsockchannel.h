@@ -12,6 +12,7 @@ class cDSockChannel : public cCommChannel {
 public:
     cDSockChannel();
     virtual ~cDSockChannel();
+    virtual void disconnect();
     virtual bool isConnected() const;
     void listen(char* host, unsigned short port);
     void connect(char* host, unsigned short port);
