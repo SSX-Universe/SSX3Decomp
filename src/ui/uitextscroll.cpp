@@ -8,6 +8,22 @@
 INCLUDE_ASM("ui/uitextscroll", getFont__13cUITextScroll);
 
 INCLUDE_ASM("ui/uitextscroll", setInputMap__13cUITextScrollc);
+#ifdef SKIP_ASM
+void cUITextScroll::setInputMap(char map)
+{
+    if (map == 0) {
+        mInputMap[0] = 0;
+        mInputMap[1] = 1;
+        mInputMap[2] = 2;
+        mInputMap[3] = 3;
+    } else {
+        mInputMap[0] = 4;
+        mInputMap[1] = 5;
+        mInputMap[2] = 6;
+        mInputMap[3] = 7;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uitextscroll", updateLocale__13cUITextScroll);
 
