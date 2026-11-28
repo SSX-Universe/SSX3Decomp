@@ -87,7 +87,7 @@ INCLUDE_ASM("bx/dlmall", dlfree__14cDynamicMemManPv);
 #ifdef SKIP_ASM
 // dlmalloc 2.7's free: a small chunk goes to its fast bin; otherwise the chunk is merged with its free
 // neighbours, and a large result consolidates the fast bins and trims the top of the heap.
-// 95.03% (same behaviour): see docs/problematic_functions.md.
+// 95.15% (same behaviour): see docs/problematic_functions.md.
 void cDynamicMemMan::dlfree(void* ptr)
 {
     malloc_state* av = static_cast<malloc_state*>(MallocState);

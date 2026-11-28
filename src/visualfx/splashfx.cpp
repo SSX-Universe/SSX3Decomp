@@ -20,7 +20,7 @@ INCLUDE_ASM("visualfx/splashfx", update__5tDropf);
 
 INCLUDE_ASM("visualfx/splashfx", render__5tDropR8t2Vector);
 #ifdef SKIP_ASM
-// 76.47%: scheduling differs; see docs/problematic_functions.md.
+// 64.79% under -fforce-addr (76.47% before): scheduling differs; see docs/problematic_functions.md.
 void tDrop::render(t2Vector& offset)
 {
     static t2Vector zero(0.0f, 0.0f);
