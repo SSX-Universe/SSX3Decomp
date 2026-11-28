@@ -222,3 +222,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_0022D390__11cSectionMan13eBELocationID` (main/sectionman): isLoaded(location) && mbLocationIsActivated. PS2 only.
 - `func_0022E118__11cSectionMan13eBELocationID` (main/sectionman): when the race's game path is 0, activate(location, kSMMode_Freeride) and sets mModeReset. PS2 only.
 - `func_002A0A30__9cSSXAudioP6cRiderT1ii` (sound/ssxSpeech, cSSXAudio member): cRider::flagEventBump/flagEventBumpKnockdown call it with (bumper, bumped rider, 1, knockdown) and flagEventPunch/flagEventPunchKnockdown with (puncher, victim, 0, knockdown); no PSP counterpart.
+- ai/rider: `func_00392D18(void* lights)` is called by `cRider::updateSplit11` on the handler's cPlayerLights (0xD30, or null); probably `cPlayerLights::Clear` (the PSP's updateSplit11 doesn't call it).

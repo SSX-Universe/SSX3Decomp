@@ -189,6 +189,7 @@ public:
     static tRenderState m_state[kNumRenderStateQueryIds];
     static void setCustomIrradiance(const char* name);
     static void setInNIS(bool inNIS);
+    static void update(eRenderStateQueryId id, float x, float y, float z);
     static void purge();
     static float calculateIrradianceBlend(const tARGB& colour);
     static void writeToReplayFrame(cReplayFramePtr* frame);
