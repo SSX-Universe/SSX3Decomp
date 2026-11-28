@@ -51,6 +51,7 @@ public:
     // Unnamed; see docs/unnamed_symbols.md.
     int func_002A4040();
     void func_0029D8E0();
+    void func_0028F200(); // see docs/unnamed_symbols.md
     void func_0028F2C0();
     void func_002A02D8(cRider* rider); // called by cWipeoutControl::loseFocus
     void ResetWipeoutRecoverHit(cRider* rider);
