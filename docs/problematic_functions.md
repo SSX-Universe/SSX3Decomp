@@ -640,3 +640,11 @@ Tried (about 10): the palette as char, unsigned char, unsigned int or byte-quad 
 casts on both arguments, &palette[0], a palette size local, an image size local (much worse). UVScale needs
 a t2Vector local assigned member by member (matches).
 
+## object/splinemodifier: `updateOverlapSystem__20cMultiSplineModifier` (94.55%)
+
+Behaves like retail, same size. Only the order of three instructions at the top of the loop differs (the NodeInst
+load, the `i++` and the second oldBox store). Tried: Radius read before or after the oldBox copy, no radius local,
+chained assignment, t4Vector constructor, a box or matrix reference, an instance local, member-wise oldBox copy,
+copy assignment, ++i. The tail needed t3Vector::operator=(const t4Vector&) (the PSP calls
+t3Vector::operator=(const t3vect&) there).
+
