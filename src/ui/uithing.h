@@ -116,6 +116,7 @@ public:
     unsigned int getHashName() const { return mHashName; }
     void setHashName(unsigned int hashName) { mHashName = hashName; }
     void setDrawLayer(unsigned char layer) { mAttr.mLayer = layer; }
+    unsigned char getDrawLayer() const;
     void setOrientation(int orientation) { mAttr.mOrientation = orientation; }
     void setWrap(bool wrap) { mAttr.mWrap = wrap; }
     unsigned char getPivot() const { return mAttr.mPivot; }
