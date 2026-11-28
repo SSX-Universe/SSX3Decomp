@@ -37,6 +37,9 @@ public:
 class cGFTrackStartState : public cGameState {
 public:
     virtual ~cGFTrackStartState();
+    virtual bool isPreloadComplete();
+
+    /* 0x10 */ int mPreLoadState; // 5 when preloading is done
 };
 
 #endif /* MAIN_GAMESTATE_H */
