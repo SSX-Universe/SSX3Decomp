@@ -107,6 +107,7 @@ public:
     unsigned short getKeyframerEvent(char event);
     cUIEngine* getEngine();
     bool isFocused() const { return mAttr.mFocused; }
+    bool isHorizontal() const; // orientation 0
     bool isVisible() const { return mAttr.mVisible; }
     bool isStatic() const { return mAttr.mStatic; }
     bool isWrap() const { return mAttr.mWrap; }
