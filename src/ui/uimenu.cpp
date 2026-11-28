@@ -97,6 +97,31 @@ unsigned char cUIMenu::getPrev()
 #endif
 
 INCLUDE_ASM("ui/uimenu", setSelected__7cUIMenuP8cUIThingb);
+#ifdef SKIP_ASM
+void cUIMenu::setSelected(cUIThing* thing, bool playAnim)
+{
+    mStoredIndex = 0xFF;
+    if (mpSelected != 0 && mpSelected->isFocused()) {
+        unsigned short frame = mpSelected->getKeyframerEvent(1);
+        if (frame != 0xFFFF && mpSelected->getScreen() != 0) {
+            mpSelected->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+        }
+        mpSelected->setFocus(false);
+        getScreen()->getParentState()->onWidgetEvent(mpSelected, 2);
+    }
+    mpSelected = thing;
+    getScreen()->getParentState()->onWidgetEvent(thing, 1);
+    mpSelected->setFocus(true);
+    unsigned short frame = mpSelected->getKeyframerEvent(0);
+    if (frame != 0xFFFF && mpSelected->getScreen() != 0) {
+        if (playAnim) {
+            mpSelected->getScreen()->playFrame(frame, static_cast<cUIThread::tType>(1));
+        } else {
+            mpSelected->getScreen()->jumpToFrame(frame);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uimenu", onInputChangeItem__7cUIMenuUc);
 
