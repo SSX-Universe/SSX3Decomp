@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,607 | 23.88% |
+| Matching | 3,611 | 23.90% |
 | Partial | 77 | 0.51% |
-| Not started | 11,423 | 75.61% |
+| Not started | 11,419 | 75.59% |
 | **Total** | **15,107** | |
 
-Code matched: 402,424 of 3,322,600 bytes (12.11%).
+Code matched: 403,808 of 3,322,600 bytes (12.15%).
 
 ## Per-file summary
 
@@ -50,10 +50,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldcache` | 32 | 1 | 7 | 40 |
 | `sound/icepick/worldtriggermanager` | 32 | 0 | 6 | 38 |
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
+| `animation/animsequencer` | 30 | 0 | 8 | 38 |
 | `render/particle` | 28 | 2 | 16 | 46 |
-| `animation/animsequencer` | 29 | 0 | 9 | 38 |
 | `main/sectionman` | 27 | 2 | 2 | 31 |
-| `ai/rideranim` | 27 | 0 | 7 | 34 |
+| `ai/rideranim` | 28 | 0 | 6 | 34 |
 | `network/gamecomm` | 26 | 1 | 10 | 37 |
 | `object/objnode` | 27 | 0 | 2 | 29 |
 | `sound/ssxAudio` | 27 | 0 | 56 | 83 |
@@ -65,8 +65,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/particlenode` | 24 | 0 | 1 | 25 |
 | `path/pathsys` | 23 | 1 | 7 | 31 |
 | `ui/uiscreen` | 24 | 0 | 14 | 38 |
+| `animation/rideranimbase` | 23 | 0 | 10 | 33 |
 | `replay/frame` | 21 | 2 | 11 | 34 |
-| `animation/rideranimbase` | 22 | 0 | 11 | 33 |
 | `be/beintnewrace` | 22 | 0 | 8 | 30 |
 | `bx/dlmall` | 21 | 1 | 9 | 31 |
 | `object/splinemodifier` | 21 | 1 | 7 | 29 |
@@ -167,6 +167,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/memman` | 6 | 0 | 0 | 6 |
 | `fe/festateoptions` | 5 | 1 | 54 | 60 |
 | `intersect/tree` | 5 | 1 | 17 | 23 |
+| `object/animnode` | 6 | 0 | 8 | 14 |
 | `object/railmodifier` | 6 | 0 | 4 | 10 |
 | `object/texflipmodifier` | 5 | 1 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
@@ -187,7 +188,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstateprofile` | 5 | 0 | 8 | 13 |
 | `fe/ovstaterewardslist` | 5 | 0 | 3 | 8 |
 | `input/inputmap` | 5 | 0 | 2 | 7 |
-| `object/animnode` | 5 | 0 | 9 | 14 |
 | `object/flexrailnode` | 4 | 1 | 21 | 26 |
 | `object/keyframeanim` | 5 | 0 | 1 | 6 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
@@ -5479,7 +5479,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rideranim`
 
-27 matching, 0 partial, 7 not started (34 total)
+28 matching, 0 partial, 6 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5492,6 +5492,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderAnim::onUpdateASYNC_BP_BAL(cAnimSequencer *, cAnimSequence *, float)` | Matching | 100.00% | 120 |
 | `cRiderAnim::onExpireINTO_PRESS(cAnimSequencer *, cAnimSequence *)` | Matching | 100.00% | 64 |
 | `cRiderAnim::onExpireBLENDTO_RAIL(cAnimSequencer *, cAnimSequence *)` | Matching | 100.00% | 72 |
+| `cRiderAnim::onUpdateASYNC_BP_PIVOT(cAnimSequencer *, cAnimSequence *, float)` | Matching | 99.98% | 208 |
 | `cRiderAnim::onUpdateASYNC_BP_INTO(cAnimSequencer *, cAnimSequence *, float)` | Matching | 99.98% | 200 |
 | `cRiderAnim::onUpdateASYNC_PREWIND(cAnimSequencer *, cAnimSequence *, float)` | Matching | 99.97% | 160 |
 | `cRiderAnim::onUpdateASYNC_GATEROCK(cAnimSequencer *, cAnimSequence *, float)` | Matching | 97.03% | 136 |
@@ -5640,10 +5641,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animsequencer`
 
-29 matching, 0 partial, 9 not started (38 total)
+30 matching, 0 partial, 8 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cAnimSequence::updateSubAnim(int, float)` | Matching | 100.00% | 592 |
 | `cAnimSequence::updateWeight(float)` | Matching | 100.00% | 104 |
 | `cAnimSequence::checkTriggersAtTime(float)` | Matching | 100.00% | 112 |
 | `cAnimSequence::fadeWeight(float, float)` | Matching | 100.00% | 16 |
@@ -5697,7 +5699,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/rideranimbase`
 
-22 matching, 0 partial, 11 not started (33 total)
+23 matching, 0 partial, 10 not started (33 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5713,6 +5715,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderAnimBase::getAIAnimEventTime(tAIAnimID, int) const` | Matching | 99.94% | 200 |
 | `cRiderAnimBase::initAIAnimEventMap` | Matching | 99.21% | 56 |
 | `cAIAnimEventMap::initMaps` | Matching | 98.68% | 304 |
+| `cRiderAnimBase::getAIAnimFrame(tAIAnimID, float, tAnimID)` | Matching | 98.66% | 304 |
 | `cRiderAnimBase::expireAnimation` | Matching | 98.48% | 264 |
 | `cRiderAnimBase::play(tAIAnimID, bool, float)` | Matching | 98.35% | 248 |
 | `cRiderAnimBase::updateAnimation(float, bool)` | Matching | 98.08% | 208 |
@@ -7936,11 +7939,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animnode`
 
-5 matching, 0 partial, 9 not started (14 total)
+6 matching, 0 partial, 8 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAnimNode::setAnimMeshCache` | Matching | 99.82% | 440 |
+| `cAnimNode::cAnimNode(int, tObjNodeType, tInstanceRecord *, bool)` | Matching | 98.41% | 280 |
 | `cAnimNode::~cAnimNode(void)` | Matching | 98.28% | 232 |
 | `cAnimNode::cAnimNode(int, cBxReplayFrame *)` | Matching | 98.04% | 224 |
 | `cAnimNode::cacheFrame` | Matching | 97.22% | 144 |
