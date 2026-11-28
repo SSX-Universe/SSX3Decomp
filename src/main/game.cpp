@@ -1,4 +1,5 @@
 #include "common.h"
+#include "eamath.h"
 #include "camera/cameracontroller.h"
 #include "scripter/ssxscriptengine.h"
 #include "main/game.h"
@@ -51,6 +52,35 @@ void func_00229498(void* crowd);
 void func_00343BC0(void* crowd);
 
 INCLUDE_ASM("main/game", __12cGameViewManUi);
+#ifdef SKIP_ASM
+// Makes the players' cameras; split screen draws less far.
+cGameViewMan::cGameViewMan(unsigned int numPlayers)
+{
+    m_uiNumPlayers = numPlayers;
+    float farPlane = 30000.0f;
+    if (numPlayers >= 2) {
+        farPlane = 20000.0f;
+    }
+    for (unsigned int i = 0; i < 2; i++) {
+        if (i < m_uiNumPlayers) {
+            PlayerCamera[i] = new ("GameCamera", 0x20000000, 0) cCamera(i);
+            PlayerCamera[i]->init(EA::Math::kPi / 4.0f, 30.0f, farPlane, i);
+            PlayerCamera[i]->setCurrentController(CAMERA_CONTROLLER_CHASE);
+        } else {
+            PlayerCamera[i] = 0;
+        }
+    }
+    m_GFState = 0;
+    m_uiNumView = 1;
+    m_uiCurrentView = 0;
+    float width = cGraphicsMan::TheGraphicsMan->GetScreenWidth();
+    float height = cGraphicsMan::TheGraphicsMan->GetScreenHeight();
+    m_ViewRect[0].W = width;
+    m_ViewRect[0].H = height;
+    m_ViewRect[0].X = 0.0f;
+    m_ViewRect[0].Y = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("main/game", updateViewState__12cGameViewMan);
 
