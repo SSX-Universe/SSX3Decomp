@@ -672,7 +672,7 @@ void cRider::flagEventMissionStart()
 
 INCLUDE_ASM("ai/computer", flagEventMissionSuccess__6cRiderii);
 
-INCLUDE_ASM("ai/computer", func_0010F338);
+INCLUDE_ASM("ai/computer", flagEventAddCollectible__6cRiderii);
 
 INCLUDE_ASM("ai/computer", func_0010F398);
 
