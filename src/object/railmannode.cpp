@@ -143,3 +143,5 @@ void cRailManNode::addRail(tResourceID railRID, int enable)
 }
 #endif
 
+INCLUDE_ASM("object/railmannode", writeToReplayFrame__12cRailManNodeP14cBxReplayFrame);
+

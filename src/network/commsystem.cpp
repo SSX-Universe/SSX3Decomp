@@ -253,3 +253,5 @@ void cCommSystem::netConnFailed(int error)
 }
 #endif
 
+INCLUDE_ASM("network/commsystem", netConnLocalAddr__11cCommSystemPUi);
+

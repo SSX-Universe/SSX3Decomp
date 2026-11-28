@@ -5,6 +5,58 @@
 #include "be/be.h"
 #include "be/beintscore.h"
 
+INCLUDE_ASM("be/beintreward", getThis__18cBERewardInterface);
+
+INCLUDE_ASM("be/beintreward", func_00156A10);
+
+INCLUDE_ASM("be/beintreward", func_00156A38);
+
+INCLUDE_ASM("be/beintreward", isBetterMedal__C18cBERewardInterface10eBEMedalIDT1);
+
+INCLUDE_ASM("be/beintreward", func_00156A90);
+
+INCLUDE_ASM("be/beintreward", func_00156AE0);
+
+INCLUDE_ASM("be/beintreward", func_00156B28);
+
+INCLUDE_ASM("be/beintreward", func_00156B70);
+
+INCLUDE_ASM("be/beintreward", func_00156B90);
+
+INCLUDE_ASM("be/beintreward", func_00156BB0);
+
+INCLUDE_ASM("be/beintreward", func_00156BD0);
+
+INCLUDE_ASM("be/beintreward", func_00156BF0);
+
+INCLUDE_ASM("be/beintreward", func_00156C10);
+
+INCLUDE_ASM("be/beintreward", func_00156C30);
+
+INCLUDE_ASM("be/beintreward", func_00156C50);
+
+INCLUDE_ASM("be/beintreward", func_00156C70);
+
+INCLUDE_ASM("be/beintreward", func_00156EE0);
+
+INCLUDE_ASM("be/beintreward", func_00157080);
+
+INCLUDE_ASM("be/beintreward", func_00157210);
+
+INCLUDE_ASM("be/beintreward", getTotalNumPosters__C18cBERewardInterface);
+
+INCLUDE_ASM("be/beintreward", getTotalNumTradingCards__C18cBERewardInterface);
+
+INCLUDE_ASM("be/beintreward", getTotalNumConceptArts__C18cBERewardInterface);
+
+INCLUDE_ASM("be/beintreward", getTotalNumToys__C18cBERewardInterface);
+
+INCLUDE_ASM("be/beintreward", func_00157330);
+
+INCLUDE_ASM("be/beintreward", func_00157350);
+
+INCLUDE_ASM("be/beintreward", func_00157370);
+
 INCLUDE_ASM("be/beintreward", countOwnedRewards__C18cBERewardInterfaceiPCc);
 #ifdef SKIP_ASM
 // Counts the set bits among the first count bits of an owned-rewards bit array.
@@ -335,4 +387,16 @@ int cBERewardInterface::buySong(int profile, int character, int song, bool charg
     return econ->getMoney(profile, static_cast<eBECharacters>(character));
 }
 #endif
+
+INCLUDE_ASM("be/beintreward", buyCheatChar__C18cBERewardInterfaceiiib);
+
+INCLUDE_ASM("be/beintreward", getRadioMode__C18cBERewardInterfaceii);
+
+INCLUDE_ASM("be/beintreward", func_00158728);
+
+INCLUDE_ASM("be/beintreward", func_00158750);
+
+INCLUDE_ASM("be/beintreward", func_00158778);
+
+INCLUDE_ASM("be/beintreward", getNumSongsInPlayList__C18cBERewardInterfaceii);
 

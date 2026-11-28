@@ -1,62 +1,324 @@
-# File placement plan (scripts/propose_splits.py): 35 of 5204 asm/_Unknown game functions placed
+# File placement plan (scripts/propose_splits.py): 65 of 5138 asm/_Unknown game functions placed
 # why: class = class name, constants = uses that file's constants, callers = only called from that
 # file, july17 = July 17 prototype alignment (--july17), between = lies between functions of that file
 
-gap between ai/dangerman and ai/focusbox:
-    0x00101728 AddDangerElem__10cDangerManRC11tResourceIDff                 ai/dangerman  class
-    0x00101888 RemoveDangerElem__10cDangerManRC11tResourceID                ai/dangerman  class
-    0x00101900 AddDangerVolume__10cDangerManR11tResourceIDi                 ai/dangerman  class
-    0x00101970 RemoveDangerVolume__10cDangerManR11tResourceID               ai/dangerman  class
-    0x00101A10 GetRiderDangerLevel__C10cDangerMani                          ai/dangerman  class
-    0x00101A28 func_00101A28                                                -  
-    0x00101B60 func_00101B60                                                -  
+gap between be/beintaggression and be/beprofilelib:
+    0x00155AA0 func_00155AA0__Fv                                            be/beintaggression  between
+    0x00155AA8 func_00155AA8__Fv                                            be/beintaggression  between
+    0x00155AB0 func_00155AB0                                                be/beintaggression  between
+    0x00155B50 func_00155B50                                                be/beintaggression  between
+    0x00155BF0 applyAggression__22cBEAggressionInterfaceii15eBEAggBehaviors be/beintaggression  class
+    0x00155E58 func_00155E58                                                -  
+    0x001560A0 func_001560A0                                                -  
+    0x001561B0 func_001561B0                                                -  
+    0x001562B8 func_001562B8                                                -  
+    0x00156338 getState__16cBEPostRaceState9eBE_State                       -  
+    0x00156390 func_00156390                                                -  
+    0x001564B0 func_001564B0                                                -  
+    0x00156510 func_00156510                                                -  
+    0x00156570 getState__15cBEPreRaceState9eBE_State                        -  
+    0x001565C8 func_001565C8                                                -  
+    0x001566E8 func_001566E8                                                -  
+    0x00156750 func_00156750                                                -  
 
-gap between ai/control/finishlinecontrol and ai/control/wipeoutcontrol:
-    0x0012C678 update__18cFinishLineControlRC14tFinishLineCmd               ai/control/finishlinecontrol  class
-    0x0012C9C0 func_0012C9C0                                                -  
-    0x0012C9F8 func_0012C9F8                                                -  
+gap between be/beprofilelib and be/beintreward:
+    0x00156950 func_00156950                                                -  
+    0x00156988 func_00156988                                                -  
+    0x001569C0 getThis__18cBERewardInterface                                be/beintreward  class
+    0x00156A10 func_00156A10                                                be/beintreward  between
+    0x00156A38 func_00156A38                                                be/beintreward  between
+    0x00156A60 isBetterMedal__C18cBERewardInterface10eBEMedalIDT1           be/beintreward  class
+    0x00156A90 func_00156A90                                                be/beintreward  between
+    0x00156AE0 func_00156AE0                                                be/beintreward  between
+    0x00156B28 func_00156B28                                                be/beintreward  between
+    0x00156B70 func_00156B70                                                be/beintreward  between
+    0x00156B90 func_00156B90                                                be/beintreward  between
+    0x00156BB0 func_00156BB0                                                be/beintreward  between
+    0x00156BD0 func_00156BD0                                                be/beintreward  between
+    0x00156BF0 func_00156BF0                                                be/beintreward  between
+    0x00156C10 func_00156C10                                                be/beintreward  between
+    0x00156C30 func_00156C30                                                be/beintreward  between
+    0x00156C50 func_00156C50                                                be/beintreward  between
+    0x00156C70 func_00156C70                                                be/beintreward  between
+    0x00156EE0 func_00156EE0                                                be/beintreward  between
+    0x00157080 func_00157080                                                be/beintreward  constants
+    0x00157210 func_00157210                                                be/beintreward  constants
+    0x001572B0 getTotalNumPosters__C18cBERewardInterface                    be/beintreward  class
+    0x001572D0 getTotalNumTradingCards__C18cBERewardInterface               be/beintreward  class
+    0x001572F0 getTotalNumConceptArts__C18cBERewardInterface                be/beintreward  class
+    0x00157310 getTotalNumToys__C18cBERewardInterface                       be/beintreward  class
+    0x00157330 func_00157330                                                be/beintreward  between
+    0x00157350 func_00157350                                                be/beintreward  between
+    0x00157370 func_00157370                                                be/beintreward  between
 
-gap between ai/control/wipeoutcontrol and ai/control/prewindcontrol:
-    0x0012E708 func_0012E708                                                -  
-    0x0012E740 func_0012E740                                                -  
-    0x0012E778 update__12cBumpControlRC8tBumpCmd                            ai/control/bumpcontrol  class
+gap between be/beintreward and be/bedbreward:
+    0x00158618 buyCheatChar__C18cBERewardInterfaceiiib                      be/beintreward  class
+    0x00158700 getRadioMode__C18cBERewardInterfaceii                        be/beintreward  class
+    0x00158728 func_00158728                                                be/beintreward  between
+    0x00158750 func_00158750                                                be/beintreward  between
+    0x00158778 func_00158778                                                be/beintreward  between
+    0x001587B8 getNumSongsInPlayList__C18cBERewardInterfaceii               be/beintreward  class
+    0x001587F8 getUserNum__C8cUIState                                       -  
+    0x00158820 func_00158820                                                -  
+    0x00158848 func_00158848                                                -  
+    0x00158870 getCollectibleMedalTarget__18cBERewardInterfacei10eBEMedalID -  
+    0x00158890 getChallengesMedalTarget__18cBERewardInterfacei10eBEMedalID  -  
+    0x001588B0 getEarningsTarget__18cBERewardInterfacei                     -  
+    0x001588C8 func_001588C8                                                -  
+    0x00158910 getTrackMedal__C18cBERewardInterfaceiiii                     -  
+    0x00158960 func_00158960                                                -  
+    0x001589B0 getCollectiblesMedal__C18cBERewardInterfaceiii               -  
+    0x00158A50 getBigChallengesMedal__C18cBERewardInterfaceiii              -  
+    0x00158AF0 getEarningsMedal__C18cBERewardInterfaceiii                   -  
+    0x00158B70 func_00158B70                                                -  
+    0x00158BB8 func_00158BB8                                                -  
+    0x00158BE0 func_00158BE0                                                -  
+    0x00158C80 func_00158C80                                                -  
+    0x00158D58 func_00158D58                                                -  
+    0x00158E30 clearUserAwards__C18cBERewardInterface                       -  
+    0x00158F20 func_00158F20                                                -  
+    0x00158F30 func_00158F30                                                -  
+    0x00158F50 func_00158F50                                                -  
+    0x00158F60 func_00158F60                                                -  
+    0x00159080 func_00159080                                                -  
+    0x00159170 func_00159170                                                -  
+    0x001591E8 func_001591E8                                                -  
+    0x001597B0 func_001597B0__18cBERewardInterfaceii                        -  
+    0x00159818 func_00159818                                                -  
+    0x001599A0 func_001599A0                                                -  
+    0x00159B08 func_00159B08                                                -  
+    0x00159C68 func_00159C68                                                -  
+    0x00159CD0 func_00159CD0                                                -  
+    0x0015A2E0 func_0015A2E0                                                -  
+    0x0015A320 func_0015A320                                                -  
+    0x0015A358 func_0015A358                                                -  
+    0x0015A398 func_0015A398                                                -  
+    0x0015A3B8 func_0015A3B8                                                -  
+    0x0015A478 getDB__18cBERewardInterface                                  -  
+    0x0015A488 func_0015A488                                                -  
+    0x0015A510 func_0015A510                                                -  
+    0x0015A548 func_0015A548                                                -  
+    0x0015A5B0 func_0015A5B0                                                -  
+    0x0015A5F0 func_0015A5F0                                                -  
+    0x0015A628 func_0015A628                                                -  
+    0x0015A6F0 func_0015A6F0                                                -  
+    0x0015A750 func_0015A750                                                -  
+    0x0015A768 func_0015A768                                                -  
 
-gap between ai/control/resetcontrol and ai/control/naturalaircontrol:
-    0x0012F398 update__13cResetControlRC9tResetCmd                          ai/control/resetcontrol  class
-    0x0012F588 func_0012F588                                                ai/control/resetcontrol  callers
-    0x0012F5B0 func_0012F5B0                                                -  
-    0x0012F5E8 func_0012F5E8                                                -  
+gap between fe/festateruleselect and fe/festatetitle:
+    0x00194498 DisableTextWidget__FP8cUIThing                               -  
+    0x00194528 cFEStateBackground_onCreateScreen                            -  
+    0x00194588 cFEStateTransition_onCreateScreen                            -  
+    0x00194600 cFEStateTransition_onScreenEvent                             -  
+    0x001946A8 func_001946A8                                                -  
+    0x00194738 __13cFEStateTitleP9cUIEngine                                 fe/festatetitle  class
 
-gap between camera/cameraalgolist and camera/cameracontroller:
-    0x0015C940 _$_15cCameraAlgoList                                         camera/cameraalgolist  class
-    0x0015C988 insert__15cCameraAlgoListP16cCameraAlgorithmfb               camera/cameraalgolist  class
-    0x0015CA50 remove__15cCameraAlgoListP19cCameraAlgoListNode              camera/cameraalgolist  class
-    0x0015CB08 removeAll__15cCameraAlgoList                                 camera/cameraalgolist  class
+gap between network/commsystem and online/dnasman:
+    0x00256038 netConnLocalAddr__11cCommSystemPUi                           network/commsystem  class
+    0x00256088 func_00256088                                                -  
+    0x002560B0 func_002560B0                                                -  
+    0x00256188 func_00256188                                                -  
+    0x002561B8 func_002561B8                                                -  
+    0x002561E0 func_002561E0                                                -  
+    0x00256228 func_00256228                                                -  
+    0x00256250 func_00256250__Fv                                            -  
+    0x00256258 func_00256258                                                -  
+    0x002562D0 func_002562D0                                                -  
 
-gap between replay/frame and replay/frameptr:
-    0x0026E838 setRanking__16cReplayHighlightPC11tRiderStatsb               replay/frame  class
-    0x0026E8E0 func_0026E8E0                                                -  
+gap between sound/soundsys and sound/speechsys:
+    0x002ADF58 func_002ADF58__Fv                                            sound/soundsys  between
+    0x002ADF60 SndRand__9cSoundSys                                          sound/soundsys  class
+    0x002ADF80 SetMode__9cSoundSys14eSOUNDDEF_MODE                          sound/soundsys  class
+    0x002ADFB0 func_002ADFB0                                                -  
+    0x002ADFC8 func_002ADFC8                                                -  
+    0x002AE000 func_002AE000                                                -  
+    0x002AE020 func_002AE020                                                -  
+    0x002AE048 func_002AE048                                                -  
+    0x002AE100 func_002AE100                                                -  
+    0x002AE138 func_002AE138                                                -  
+    0x002AE188 func_002AE188                                                -  
+    0x002AE1B8 func_002AE1B8                                                -  
+    0x002AE1F0 func_002AE1F0                                                -  
+    0x002AE230 func_002AE230                                                -  
+    0x002AE290 func_002AE290                                                -  
+    0x002AE298 func_002AE298                                                -  
+    0x002AE328 func_002AE328                                                -  
+    0x002AE3A8 func_002AE3A8                                                -  
+    0x002AE478 func_002AE478                                                -  
+    0x002AE4C0 func_002AE4C0                                                -  
+    0x002AE690 func_002AE690                                                -  
+    0x002AE768 func_002AE768                                                -  
+    0x002AE7A8 func_002AE7A8                                                -  
+    0x002AE9F8 func_002AE9F8                                                -  
+    0x002AEA38 func_002AEA38                                                -  
+    0x002AEAA8 func_002AEAA8                                                -  
+    0x002AEB40 func_002AEB40                                                -  
+    0x002AEBD0 func_002AEBD0                                                -  
+    0x002AEC28 func_002AEC28                                                -  
+    0x002AEC58 func_002AEC58                                                -  
+    0x002AEFA8 func_002AEFA8                                                -  
+    0x002AF2F0 func_002AF2F0                                                -  
+    0x002AF370 func_002AF370                                                -  
+    0x002AF3B8 func_002AF3B8                                                -  
+    0x002AF3F0 func_002AF3F0                                                -  
+    0x002AF428 func_002AF428                                                -  
+    0x002AF480 func_002AF480                                                -  
+    0x002AF4B0 func_002AF4B0                                                -  
+    0x002AF4E0 func_002AF4E0                                                -  
+    0x002AF580 func_002AF580                                                -  
+    0x002AF608 func_002AF608                                                -  
+    0x002AF6C0 func_002AF6C0                                                -  
+    0x002AF7A0 func_002AF7A0                                                -  
+    0x002AF838 func_002AF838                                                -  
+    0x002AF8A8 func_002AF8A8                                                -  
 
-gap between wscript/wscriptprocess and wscript/wscriptman:
-    0x00308038 writeToReplayFrame__15cWScriptProcessP15cReplayFramePtr      wscript/wscriptprocess  class
-    0x00308118 readFromReplayFrame__15cWScriptProcessP15cReplayFramePtr     wscript/wscriptprocess  class
-    0x00308228 func_00308228                                                wscript/wscriptprocess  callers
-    0x00308278 func_00308278                                                wscript/wscriptprocess  callers
-    0x00308328 func_00308328                                                wscript/wscriptprocess  between
-    0x003083A0 func_003083A0                                                wscript/wscriptprocess  between
-    0x003084D0 func_003084D0                                                wscript/wscriptprocess  between
-    0x00308500 func_00308500                                                wscript/wscriptprocess  between
-    0x00308530 func_00308530                                                wscript/wscriptprocess  between
-    0x00308560 func_00308560                                                wscript/wscriptprocess  between
-    0x00308590 func_00308590                                                wscript/wscriptprocess  between
-    0x003085C0 func_003085C0                                                wscript/wscriptprocess  between
-    0x003085F0 func_003085F0                                                wscript/wscriptprocess  between
-    0x00308620 func_00308620                                                wscript/wscriptprocess  between
-    0x00308650 func_00308650                                                wscript/wscriptprocess  between
-    0x00308680 func_00308680                                                wscript/wscriptprocess  between
-    0x003086B0 func_003086B0                                                wscript/wscriptprocess  between
-    0x003086F0 func_003086F0                                                wscript/wscriptprocess  between
-    0x00308720 func_00308720                                                wscript/wscriptprocess  between
-    0x00308760 func_00308760                                                wscript/wscriptprocess  callers
-    0x00308798 func_00308798                                                wscript/wscriptprocess  callers
+gap between object/debouncenode and object/crowdman3d:
+    0x00342D88 updateNode__13cDebounceNode                                  object/debouncenode  class
+    0x00342DD8 loseFocus__13cDebounceNode                                   object/debouncenode  class
+    0x00342E78 signal__13cDebounceNodeif                                    object/debouncenode  class
+    0x00342E98 expire__13cDebounceNodeb                                     object/debouncenode  class
+    0x00342FA8 writeToReplayFrame__13cDebounceNodeP14cBxReplayFrame         object/debouncenode  class
+    0x00343010 func_00343010                                                -  
+    0x003430D0 func_003430D0                                                -  
+    0x00343130 func_00343130                                                -  
+    0x003434E8 func_003434E8                                                -  
+    0x00343588 func_00343588                                                -  
+    0x00343718 func_00343718                                                -  
+    0x00343768 func_00343768                                                -  
+    0x003437C0 func_003437C0                                                -  
+    0x00343820 func_00343820                                                -  
+    0x00343868 func_00343868                                                -  
+    0x00343A18 func_00343A18                                                -  
+    0x00343A68 func_00343A68                                                -  
+
+gap between object/crowdman3d and object/spline3d:
+    0x00345048 func_00345048                                                -  
+    0x003451C0 init__7cSplineG11tResourceID                                 object/spline3d  class
+    0x00345248 func_00345248                                                object/spline3d  between
+    0x00345320 func_00345320                                                object/spline3d  between
+    0x00345430 draw__7cSplineRC5tARGB                                       object/spline3d  class
+
+gap between object/spline3d and object/effectmodifier:
+    0x00345638 func_00345638                                                object/spline3d  callers
+
+gap between object/animnode and object/floatingnode:
+    0x0034E600 func_0034E600                                                object/animnode  callers
+    0x0034E698 updateIntersectInfo__9cAnimNodeR14tIntersectInfo             object/animnode  class
+    0x0034E798 func_0034E798                                                object/animnode  constants
+    0x0034EBA0 func_0034EBA0                                                object/animnode  between
+    0x0034EBE0 frameUpdateEvent__9cAnimNodef                                object/animnode  class
+    0x0034EC58 func_0034EC58                                                -  
+    0x0034ED88 func_0034ED88                                                -  
+    0x0034EE68 func_0034EE68                                                -  
+
+gap between object/railmannode and object/splinemodifier:
+    0x00358C30 writeToReplayFrame__12cRailManNodeP14cBxReplayFrame          object/railmannode  class
+    0x00358C80 func_00358C80                                                -  
+    0x00358DB0 func_00358DB0                                                -  
+    0x00358E50 func_00358E50                                                -  
+    0x00358EB8 func_00358EB8                                                -  
+    0x00358F90 func_00358F90                                                -  
+    0x00358FD0 func_00358FD0                                                -  
+    0x00359030 func_00359030                                                -  
+    0x003590C8 func_003590C8                                                -  
+    0x003590F0 func_003590F0                                                -  
+    0x00359140 func_00359140                                                -  
+    0x00359228 func_00359228                                                -  
+    0x00359270 func_00359270                                                -  
+    0x003592D0 func_003592D0                                                -  
+    0x003593D0 func_003593D0                                                -  
+    0x00359410 func_00359410                                                -  
+
+gap between object/animteeter and object/rollermodifier:
+    0x00361458 getNodeState__15cAnimTeeterNode                              object/animteeter  class
+    0x00361460 getAnimDir__C15cAnimTeeterNode                               object/animteeter  class
+    0x00361488 func_00361488                                                -  
+    0x003614B8 func_003614B8                                                -  
+    0x003614C0 func_003614C0__Fv                                            -  
+    0x003614C8 func_003614C8__Fv                                            -  
+    0x003614D0 _$_13cDebounceNode                                           -  
+    0x003614F8 onCollide__13cDebounceNodePC12tCollideInfoPC14tIntersectInfoP6cBeing -  
+    0x00361500 func_00361500                                                -  
+    0x00361528 func_00361528                                                -  
+    0x00361530 func_00361530                                                -  
+    0x00361558 func_00361558                                                -  
+    0x00361560 func_00361560                                                -  
+    0x00361568 func_00361568                                                -  
+    0x00361570 func_00361570                                                -  
+    0x00361578 func_00361578__Fv                                            -  
+    0x00361580 func_00361580__Fv                                            -  
+    0x00361588 func_00361588__Fv                                            -  
+    0x00361590 func_00361590__Fv                                            -  
+    0x00361598 func_00361598                                                -  
+    0x003615A0 func_003615A0                                                -  
+    0x003615A8 getMesh__14cFloatRailNodei                                   -  
+    0x003615C0 getMesh__15cSpringRailNodei                                  -  
+    0x003615D8 func_003615D8                                                -  
+    0x00361750 func_00361750                                                -  
+    0x00361760 func_00361760                                                -  
+    0x00361768 func_00361768                                                -  
+    0x00361770 func_00361770                                                -  
+    0x00361778 func_00361778                                                -  
+    0x003617B0 func_003617B0                                                -  
+    0x003617B8 func_003617B8                                                -  
+    0x00361800 func_00361800                                                -  
+    0x00361858 func_00361858                                                -  
+    0x003618C8 func_003618C8                                                -  
+    0x003618F8 func_003618F8__Fv                                            -  
+    0x00361900 func_00361900                                                -  
+    0x00361908 func_00361908                                                -  
+    0x00361910 func_00361910                                                -  
+    0x00361918 setBoundBox__17cPositionModifierRC9tBoundBox                 -  
+    0x00361930 func_00361930                                                -  
+    0x00361938 func_00361938                                                -  
+    0x00361940 getRootTransform__17cPositionModifier                        -  
+    0x00361988 func_00361988                                                -  
+    0x003619B8 func_003619B8                                                -  
+    0x003619C8 func_003619C8                                                -  
+    0x003619D0 func_003619D0                                                -  
+    0x003619D8 func_003619D8                                                -  
+    0x003619E0 func_003619E0                                                -  
+    0x00361A10 func_00361A10                                                -  
+    0x00361A20 func_00361A20                                                -  
+    0x00361A28 func_00361A28                                                -  
+    0x00361A30 func_00361A30                                                -  
+    0x00361A48 func_00361A48                                                -  
+    0x00361A50 func_00361A50__Fv                                            -  
+    0x00361A58 func_00361A58                                                -  
+    0x00361A60 getRootTransform__15cMagnetModifier                          -  
+    0x00361AA8 func_00361AA8                                                -  
+    0x00361AD8 func_00361AD8                                                -  
+    0x00361AE0 setBoundBox__18cAvaSplineModifierRC9tBoundBox                -  
+    0x00361AF8 func_00361AF8                                                -  
+    0x00361B00 func_00361B00                                                -  
+    0x00361B08 func_00361B08                                                -  
+    0x00361B10 func_00361B10                                                -  
+    0x00361B18 func_00361B18                                                -  
+    0x00361B48 func_00361B48                                                -  
+    0x00361B50 func_00361B50                                                -  
+    0x00361B58 func_00361B58                                                -  
+    0x00361B60 setBoundBox__15cSplineModifierRC9tBoundBox                   -  
+    0x00361B78 func_00361B78                                                -  
+    0x00361B80 func_00361B80                                                -  
+    0x00361B88 func_00361B88                                                -  
+    0x00361B90 getRootTransform__15cSplineModifier                          -  
+    0x00361BD8 func_00361BD8                                                -  
+    0x00361BE0 getBoundBox__C20cMultiSplineModifier                         -  
+    0x00361BF0 func_00361BF0                                                -  
+    0x00361C08 func_00361C08                                                -  
+    0x00361C10 getRadius__C20cMultiSplineModifier                           -  
+    0x00361C18 setRadius__20cMultiSplineModifierf                           -  
+    0x00361C20 getRootTransform__20cMultiSplineModifier                     -  
+    0x00361C70 getTransformType__C20cMultiSplineModifier                    -  
+
+gap between ui/uitext and ui/uitextscroll:
+    0x003A1030 func_003A1030                                                -  
+    0x003A10F0 func_003A10F0                                                -  
+    0x003A1148 func_003A1148                                                -  
+    0x003A11B8 func_003A11B8                                                -  
+    0x003A12D0 getFont__13cUITextScroll                                     ui/uitextscroll  class
+    0x003A1310 setInputMap__13cUITextScrollc                                ui/uitextscroll  class
+    0x003A1360 updateLocale__13cUITextScroll                                ui/uitextscroll  class
+    0x003A13E0 onInput__13cUITextScrollPC8cUIInput                          ui/uitextscroll  class
+    0x003A1588 render2D__13cUITextScrollff                                  ui/uitextscroll  class
 

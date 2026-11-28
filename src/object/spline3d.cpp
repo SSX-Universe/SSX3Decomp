@@ -4,6 +4,14 @@
 #include "util/objectinterface.h"
 #include "world/worldcache.h"
 
+INCLUDE_ASM("object/spline3d", init__7cSplineG11tResourceID);
+
+INCLUDE_ASM("object/spline3d", func_00345248);
+
+INCLUDE_ASM("object/spline3d", func_00345320);
+
+INCLUDE_ASM("object/spline3d", draw__7cSplineRC5tARGB);
+
 INCLUDE_ASM("object/spline3d", calcLength__7cSpline);
 #ifdef SKIP_ASM
 // The spline's length: where its last segment starts, plus that segment's length.
@@ -39,4 +47,6 @@ void cSpline::readFromReplayFrame(cBxReplayFrame* data)
     Length = calcLength();
 }
 #endif
+
+INCLUDE_ASM("object/spline3d", func_00345638);
 

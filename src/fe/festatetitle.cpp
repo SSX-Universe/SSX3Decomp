@@ -11,6 +11,8 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 
+INCLUDE_ASM("fe/festatetitle", __13cFEStateTitleP9cUIEngine);
+
 INCLUDE_ASM("fe/festatetitle", onCreateScreen__13cFEStateTitle);
 #ifdef SKIP_ASM
 void cFEStateTitle::onCreateScreen()

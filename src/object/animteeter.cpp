@@ -8,3 +8,7 @@ cAnimTeeterNode::~cAnimTeeterNode()
 }
 #endif
 
+INCLUDE_ASM("object/animteeter", getNodeState__15cAnimTeeterNode);
+
+INCLUDE_ASM("object/animteeter", getAnimDir__C15cAnimTeeterNode);
+

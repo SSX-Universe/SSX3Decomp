@@ -5,6 +5,16 @@
 #include "ustr.h"
 #include <string.h>
 
+INCLUDE_ASM("ui/uitextscroll", getFont__13cUITextScroll);
+
+INCLUDE_ASM("ui/uitextscroll", setInputMap__13cUITextScrollc);
+
+INCLUDE_ASM("ui/uitextscroll", updateLocale__13cUITextScroll);
+
+INCLUDE_ASM("ui/uitextscroll", onInput__13cUITextScrollPC8cUIInput);
+
+INCLUDE_ASM("ui/uitextscroll", render2D__13cUITextScrollff);
+
 INCLUDE_ASM("ui/uitextscroll", clearBuffer__13cUITextScroll);
 #ifdef SKIP_ASM
 // Frees every line and the line table.

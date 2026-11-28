@@ -33,3 +33,13 @@ cDebounceNode::cDebounceNode(const int id, cBxReplayFrame* data) : cMoveNode(id,
 }
 #endif
 
+INCLUDE_ASM("object/debouncenode", updateNode__13cDebounceNode);
+
+INCLUDE_ASM("object/debouncenode", loseFocus__13cDebounceNode);
+
+INCLUDE_ASM("object/debouncenode", signal__13cDebounceNodeif);
+
+INCLUDE_ASM("object/debouncenode", expire__13cDebounceNodeb);
+
+INCLUDE_ASM("object/debouncenode", writeToReplayFrame__13cDebounceNodeP14cBxReplayFrame);
+

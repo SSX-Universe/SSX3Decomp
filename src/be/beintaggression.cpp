@@ -14,3 +14,19 @@ cBEAggressionInterface* cBEAggressionInterface::getThis()
 }
 #endif
 
+INCLUDE_ASM("be/beintaggression", func_00155AA0__Fv);
+#ifdef SKIP_ASM
+void func_00155AA0() {}
+#endif
+
+INCLUDE_ASM("be/beintaggression", func_00155AA8__Fv);
+#ifdef SKIP_ASM
+void func_00155AA8() {}
+#endif
+
+INCLUDE_ASM("be/beintaggression", func_00155AB0);
+
+INCLUDE_ASM("be/beintaggression", func_00155B50);
+
+INCLUDE_ASM("be/beintaggression", applyAggression__22cBEAggressionInterfaceii15eBEAggBehaviors);
+
