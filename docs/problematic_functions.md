@@ -640,3 +640,10 @@ Tried (about 10): the palette as char, unsigned char, unsigned int or byte-quad 
 casts on both arguments, &palette[0], a palette size local, an image size local (much worse). UVScale needs
 a t2Vector local assigned member by member (matches).
 
+
+## luno::cLunoTable::writeToReplayFrame (luno/lunotable, 0x002257E0) - 98.86%
+
+- **Differs:** two callee-saved registers are swapped in the second loop: retail keeps the counter i in s5 and the
+  next entry pointer in s4; the compiled code has them the other way round. Everything else matches.
+- **Tried:** value as a reference or pointer local (needed to get from 88% to 98.86%), index and value locals in
+  either order, for and while forms, either increment order, one shared counter, indexing Entries by i.

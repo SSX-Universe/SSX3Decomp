@@ -1735,6 +1735,7 @@ luno_cLunoTable_set = 0x00225338; //type:func
 writeToReplayFrame__CQ24luno10cLunoTableP14cBxReplayFramePCc = 0x002257E0; //type:func
 readFromReplayFrame__Q24luno10cLunoTableP14cBxReplayFramePCc = 0x002259A8; //type:func
 _$_Q24luno8cLunoVar = 0x00225B90; //type:func
+writeToReplayFrame__CQ24luno8cLunoVarP14cBxReplayFramePCc = 0x00225BE8; //type:func
 readFromReplayFrame__Q24luno8cLunoVarP14cBxReplayFramePCc = 0x00225CA0; //type:func
 init__Q24luno9cLunoFuncPCci = 0x00226600; //type:func
 castIndex__CQ24luno8cLunoVar = 0x00226620; //type:func
