@@ -27,6 +27,10 @@ public:
     static int getAITick();
     static int getPeakNumber();
     static int getAIIndex(cBeing* being);
+    static int getNumBeings();
+    static cBeing* getBeing(int index);
+    static const t4Vector& getPosition(int index);
+    static void runFrameUpdateScript(tInstanceRecord* instance);
     static void addToFocusBox(tInstanceRecord* instance);
     static float getUpdateTime();
     static cInstanceMan* getInstanceMan();

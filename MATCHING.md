@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,467 | 22.95% |
+| Matching | 3,471 | 22.98% |
 | Partial | 98 | 0.65% |
-| Not started | 11,542 | 76.40% |
+| Not started | 11,538 | 76.38% |
 | **Total** | **15,107** | |
 
-Code matched: 366,392 of 3,322,488 bytes (11.03%).
+Code matched: 366,568 of 3,322,488 bytes (11.03%).
 
 ## Per-file summary
 
@@ -78,6 +78,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/loadscreens` | 19 | 0 | 26 | 45 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `sound/bankmonitor` | 19 | 0 | 17 | 36 |
+| `util/objectinterface` | 19 | 0 | 4 | 23 |
 | `visualfx/avalanche` | 19 | 0 | 21 | 40 |
 | `world/chunkresolve` | 18 | 1 | 6 | 25 |
 | `be/beintreward` | 18 | 0 | 14 | 32 |
@@ -87,7 +88,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racecontroller` | 15 | 0 | 2 | 17 |
 | `fe/festateprofile` | 15 | 0 | 3 | 18 |
 | `scripter/scriptobjcammgr` | 15 | 0 | 2 | 17 |
-| `util/objectinterface` | 15 | 0 | 8 | 23 |
 | `visualfx/transitionman` | 14 | 1 | 3 | 18 |
 | `camera/camera` | 14 | 0 | 9 | 23 |
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
@@ -10058,7 +10058,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/objectinterface`
 
-15 matching, 0 partial, 8 not started (23 total)
+19 matching, 0 partial, 4 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -10071,9 +10071,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cObjectInterface::getFlagManager` | Matching | 99.75% | 16 |
 | `cObjectInterface::getInstanceMan` | Matching | 99.75% | 16 |
 | `cObjectInterface::getWorld` | Matching | 99.50% | 8 |
+| `cObjectInterface::getPosition(int)` | Matching | 94.39% | 72 |
 | `cObjectInterface::getPeakNumber` | Matching | 92.86% | 56 |
 | `cObjectInterface::addToFocusBox(tInstanceRecord *)` | Matching | 91.58% | 48 |
+| `cObjectInterface::runFrameUpdateScript(tInstanceRecord *)` | Matching | 89.90% | 40 |
+| `cObjectInterface::getBeing(int)` | Matching | 89.90% | 40 |
 | `cObjectInterface::makeDead(tInstanceRecord *, tMakeDeadData const *)` | Matching | 87.50% | 32 |
+| `cObjectInterface::getNumBeings` | Matching | 83.17% | 24 |
 | `cObjectInterface::getCurrentCameraNum` | Matching | 83.17% | 24 |
 | `cObjectInterface::getAITick` | Matching | 83.17% | 24 |
 | `cObjectInterface::getUpdateTime` | Matching | 74.75% | 16 |

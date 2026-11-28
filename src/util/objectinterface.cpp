@@ -49,11 +49,29 @@ INCLUDE_ASM("util/objectinterface", func_002D1A78);
 
 INCLUDE_ASM("util/objectinterface", func_002D1AA0);
 
-INCLUDE_ASM("util/objectinterface", func_002D1AC8);
+INCLUDE_ASM("util/objectinterface", runFrameUpdateScript__16cObjectInterfaceP15tInstanceRecord);
+#ifdef SKIP_ASM
+void cObjectInterface::runFrameUpdateScript(tInstanceRecord* instance)
+{
+    cWScriptMan::TheWScriptMan->doOnFrameUpdateScript(instance);
+}
+#endif
 
-INCLUDE_ASM("util/objectinterface", func_002D1AF0);
+INCLUDE_ASM("util/objectinterface", getNumBeings__16cObjectInterface);
+#ifdef SKIP_ASM
+int cObjectInterface::getNumBeings()
+{
+    return SSXApp->getGame()->getAI()->NumberOfRidersAllocated;
+}
+#endif
 
-INCLUDE_ASM("util/objectinterface", func_002D1B08);
+INCLUDE_ASM("util/objectinterface", getBeing__16cObjectInterfacei);
+#ifdef SKIP_ASM
+cBeing* cObjectInterface::getBeing(int index)
+{
+    return SSXApp->getGame()->getAI()->getRider(index);
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", getAIIndex__16cObjectInterfaceP6cBeing);
 #ifdef SKIP_ASM
@@ -63,7 +81,13 @@ int cObjectInterface::getAIIndex(cBeing* being)
 }
 #endif
 
-INCLUDE_ASM("util/objectinterface", func_002D1B58);
+INCLUDE_ASM("util/objectinterface", getPosition__16cObjectInterfacei);
+#ifdef SKIP_ASM
+const t4Vector& cObjectInterface::getPosition(int index)
+{
+    return SSXApp->getGame()->getAI()->getRider(index)->getPosition();
+}
+#endif
 
 INCLUDE_ASM("util/objectinterface", getPeakNumber__16cObjectInterface);
 #ifdef SKIP_ASM
