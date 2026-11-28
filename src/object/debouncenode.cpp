@@ -2,6 +2,7 @@
 #include "bx/appman.h"
 #include "object/debouncenode.h"
 #include "replay/frameptr.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("object/debouncenode", __13cDebounceNodeiP15tInstanceRecordPC17tMakeDebounceDataP13cInstanceNode);
 #ifdef SKIP_ASM
@@ -36,6 +37,22 @@ cDebounceNode::cDebounceNode(const int id, cBxReplayFrame* data) : cMoveNode(id,
 INCLUDE_ASM("object/debouncenode", updateNode__13cDebounceNode);
 
 INCLUDE_ASM("object/debouncenode", loseFocus__13cDebounceNode);
+#ifdef SKIP_ASM
+// Once its time is up, a type-0 node leaves a dead node behind; any other type is just destroyed.
+void cDebounceNode::loseFocus()
+{
+    if (Life < 0) {
+        return;
+    }
+    if (Type == 0) {
+        tInstanceRecord* instance = Instance;
+        delete this;
+        new ("DeadNode", 0x20000000, 0) cDeadNode(instance);
+    } else {
+        delete this;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/debouncenode", signal__13cDebounceNodeif);
 #ifdef SKIP_ASM

@@ -22,6 +22,7 @@ public:
     cDebounceNode(const int id, cBxReplayFrame* data);
 
     virtual bool updateNode();
+    virtual void loseFocus();
     virtual void signal(int signal, float value);
     virtual void onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
 
