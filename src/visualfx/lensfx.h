@@ -21,6 +21,8 @@ struct cLightHalo {
 // Draws the lens halos. Only the members used by decompiled code are declared.
 class cLensFxMan {
 public:
+    static cLensFxMan* construct(); // the platform's lens effect manager
+
     void Reset(int view);
     void AddHalo(tHaloRecord* halo, int view);
     void AddLightHalos(const tHaloRecord** halos, int numHalos, GMClipCodes clipCodes, int view);
@@ -28,6 +30,14 @@ public:
     /* 0x00 */ char Unknown00[0x60]; // mViewInfo
     /* 0x60 */ int mNumHalo[2];      // halos queued per view; a single int in the PSP build
     /* 0x68 */ cLightHalo mLightHalo[2][256]; // [view][halo]
+};
+
+// The PS2 implementation (the PSP build's cPSPLensFxMan). Size 0x6820.
+class cPS2LensFxMan : public cLensFxMan {
+public:
+    cPS2LensFxMan();
+
+    char Unknown6068[0x7B8];
 };
 
 #endif /* VISUALFX_LENSFX_H */
