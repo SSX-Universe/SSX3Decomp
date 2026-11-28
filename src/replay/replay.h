@@ -33,6 +33,7 @@ class cReplayCache;
 class cReplayHighlight {
 public:
     cReplayHighlight();
+    ~cReplayHighlight() {} // empty but not trivial: retail keeps cReplay's destroy loop
     void begin(cReplayFrame* frame, const tRiderStats* stats);
     bool isActive() const { return Frame != 0; }
     void end();
@@ -69,6 +70,7 @@ struct tReplayManSaveHeader {
 class cReplay {
 public:
     cReplay();
+    ~cReplay();
     cReplayFrame* compareHighlights(int player, cReplayFrame* best, bool positive) const;
     // How far playback is through the recording, 0 to 1.
     float getPlaybackPercent() const

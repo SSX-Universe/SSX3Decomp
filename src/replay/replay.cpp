@@ -97,6 +97,16 @@ cReplay::cReplay()
 #endif
 
 INCLUDE_ASM("replay/replay", _$_7cReplay);
+#ifdef SKIP_ASM
+cReplay::~cReplay()
+{
+    if (isPlayback()) {
+        stopReplay();
+    }
+    frameSync();
+    purge();
+}
+#endif
 
 INCLUDE_ASM("replay/replay", init__7cReplay);
 #ifdef SKIP_ASM
