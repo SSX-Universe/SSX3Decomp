@@ -36,6 +36,7 @@ protected:
 
 public:
     cUIText(cUIScreen* screen, cUIThing* parent);
+    virtual ~cUIText();
     virtual void setUIData(tUIBaseObject* data);
     virtual char getType();
     virtual void setShadow(bool shadow);
