@@ -5,6 +5,7 @@
 #include "fe/fadescreen.h"
 #include "be/belibrary.h"
 #include "world/world.h"
+#include "util/menu.h"
 
 class cFont;
 
@@ -80,8 +81,23 @@ public:
 class cDebugLobbyScreen : public cDebugScreen {
 public:
     cDebugLobbyScreen();
+    void func_0017E228(int id); // closes every menu, then passes the chosen item's ID on
+
+    // What DeletePersonaMenu runs when an item is chosen (name from the mangled template argument).
+    struct OnDeletePersona {
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
 
     /* 0x0004 */ char Unknown0004[0x1C14];
+};
+
+// A menu of personas to delete (name from the mangled symbols). Only the callback is declared.
+template <class TCallback>
+class DeletePersonaMenu : public cMenu {
+public:
+    virtual tMIR onCommand(cMenuItem* item, int command);
+
+    /* 0x130 */ TCallback Callback;
 };
 
 // The debug front end. Only the members used by decompiled code are declared.
