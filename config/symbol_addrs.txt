@@ -6245,6 +6245,7 @@ _11cBoardTrail$m_TopBiasClear = 0x004A45A8; // size:0x4
 _11cBoardTrail$m_InnerPositionJitter = 0x004A45AC; // size:0x4
 _11cBoardTrail$m_BaseU = 0x004A45B0; // size:0x4
 _11cBoardTrail$m_InnerU = 0x004A45B4; // size:0x4
+_11cBoardTrail$m_OuterU = 0x004A45B8; // size:0x4
 _11cBoardTrail$m_OuterNormalOffset = 0x004A45BC; // size:0x4
 _11cBoardTrail$m_BaseNormalOffset = 0x004A45C4; // size:0x4
 _11cBoardTrail$m_NumFadeSegments = 0x004A45C8; // size:0x4
