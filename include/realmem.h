@@ -4,6 +4,9 @@
 // Memory helpers from EA's RealCore library (C code, so unmangled names).
 struct MEMCLASS;
 
+// The C++ worker behind MEM_allocalign, which passes true for the last argument (meaning unknown).
+void* MEM_allocaligna(const char* name, int size, int align, int offset, int flags, bool unknown);
+
 extern "C" {
 // Creates a memory class (a heap) over a block of memory.
 int MEMCLASS_create(int classID, const char* name, MEMCLASS* mem, int size, int minBlock, int alignment,
