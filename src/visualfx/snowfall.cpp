@@ -2,6 +2,22 @@
 #include "visualfx/snowfall.h"
 #include "bx/memman.h"
 
+#ifdef SKIP_ASM
+// Wraps x back into [-range/2, range/2] by keeping its remainder modulo range.
+inline void BringIntoRange(float& x, float range)
+{
+    if (x > range * 0.5f) {
+        float q = x / range;
+        q -= static_cast<float>(static_cast<int>(q));
+        x = q * range - range;
+    } else if (x < -(range * 0.5f)) {
+        float q = x / range;
+        q -= static_cast<float>(static_cast<int>(q));
+        x = q * range + range;
+    }
+}
+#endif
+
 INCLUDE_ASM("visualfx/snowfall", __8cSnowBoxi12eSnowBoxTypeffff);
 
 INCLUDE_ASM("visualfx/snowfall", resetWind__8cSnowBox);
@@ -24,6 +40,19 @@ cSnowBox::~cSnowBox()
 INCLUDE_ASM("visualfx/snowfall", update__8cSnowBoxRC31tWorldPainterSnowfallParameters);
 
 INCLUDE_ASM("visualfx/snowfall", updateForCameraPosition__8cSnowBoxRC8t4Vector);
+#ifdef SKIP_ASM
+void cSnowBox::updateForCameraPosition(const t4Vector& cameraPos)
+{
+    mOffset -= cameraPos;
+    float x = mOffset.x;
+    float y = mOffset.y;
+    float z = mOffset.z;
+    BringIntoRange(x, mBoxScale);
+    BringIntoRange(y, mBoxScale);
+    BringIntoRange(z, mBoxScale);
+    mOffset = t4Vector(x, y, z, 1.0f);
+}
+#endif
 
 INCLUDE_ASM("visualfx/snowfall", render__8cSnowBoxR8t4Matrixfff);
 
