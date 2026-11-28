@@ -4,6 +4,7 @@
 #include "scripter/scriptentity.h"
 #include "inseq/scriptplayermain.h"
 #include "inseq/scriptplayerchannelblock.h"
+#include "inseq/scriptplayerchannelevent.h"
 #include "scripter/ssxscriptengine.h"
 
 INCLUDE_ASM("inseq/inseq", __11cScriptHeapPci);
@@ -259,6 +260,19 @@ INCLUDE_ASM("inseq/inseq", AddActiveKey__25cScriptPlayerChannelBlockP21tInSeqBlo
 INCLUDE_ASM("inseq/inseq", LoadNextScriptKey__25cScriptPlayerChannelBlock);
 
 INCLUDE_ASM("inseq/inseq", __25cScriptPlayerChannelEvent);
+#ifdef SKIP_ASM
+cScriptPlayerChannelEvent::cScriptPlayerChannelEvent()
+{
+    mpData = 0;
+    mpOwner = 0;
+    mpHeader = 0;
+    mpNextKey = 0;
+    mNextKeyIndex = 0;
+    mpEventArray = 0;
+    mNumActiveEvents = 0;
+    mEventFrame = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", _$_25cScriptPlayerChannelEvent);
 
