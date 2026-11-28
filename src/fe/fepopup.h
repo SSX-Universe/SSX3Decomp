@@ -211,6 +211,8 @@ public:
     static void setUsePreFE(bool use) { mUsePreFE = use; }
 
     static bool mUsePreFE;
+
+    /* 0x310 */ char Unknown310[0x8EC];
 };
 
 #endif /* FE_FEPOPUP_H */

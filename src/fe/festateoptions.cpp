@@ -1,6 +1,10 @@
 #include "common.h"
 #include "bx/hashname.h"
+#include "bx/memman.h"
+#include "fe/felocale.h"
+#include "fe/fepopup.h"
 #include "fe/festateoptions.h"
+#include "main/ssxapp.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
 #include "ui/uithing.h"
@@ -262,7 +266,48 @@ INCLUDE_ASM("fe/festateoptions", func_0018D438);
 
 INCLUDE_ASM("fe/festateoptions", func_0018D460);
 
-INCLUDE_ASM("fe/festateoptions", cFEStateOptionsSaveLoad_onWidgetEvent);
+INCLUDE_ASM("fe/festateoptions", onWidgetEvent__23cFEStateOptionsSaveLoadP8cUIThingUi);
+#ifdef SKIP_ASM
+// 98.33%: the getStringByHash register pattern (see docs/problematic_functions.md).
+// Choosing "new game" asks for confirmation; anything else moves to the state the front end gives.
+void cFEStateOptionsSaveLoad::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case 5: {
+        unsigned int action = widget->getMiscData();
+        widget->setMiscData(3);
+        if (action == 3) {
+            mCurrentCtrl = cUIState::mCurrentCtrl;
+            unsigned short* message = SSXApp->getFELocale()->getString("kT_HELPCreateNewFilePrompt");
+            cFEPopupConfirm* popup = new ("cFEPopupConfirm", 0x100, 0)
+                cFEPopupConfirm(getEngine(), this, message, false, false, 0, false, false);
+            popup->setDefaultButton(1);
+            popup->miMiscData = 0;
+            getEngine()->getStateStack()->pushPopup(popup);
+        } else {
+            if (action > 3) {
+                action |= 1 << cUIState::mCurrentCtrl;
+            }
+            cUIState* next = getEngine()->getCustomInterface()->getNextState(this, action);
+            if (next != 0) {
+                getEngine()->getStateStack()->push(next);
+            }
+        }
+        break;
+    }
+    case 6: {
+        cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+        if (prev != 0) {
+            getEngine()->getStateStack()->push(prev);
+        }
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", func_0018D7F0);
 

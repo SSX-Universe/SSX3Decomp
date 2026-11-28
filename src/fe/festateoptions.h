@@ -11,6 +11,9 @@ class cFEStateOptionsSaveLoad : public cUIState {
 public:
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+
+    /* 0x48 */ char mCurrentCtrl; // PSP name (it hides cUIState's)
 };
 
 // The sound options screen (PSP class). Only what decompiled code uses is declared.
