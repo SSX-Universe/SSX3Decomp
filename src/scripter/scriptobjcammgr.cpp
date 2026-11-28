@@ -1,5 +1,6 @@
 #include "common.h"
 #include "scripter/scriptobjcammgr.h"
+#include "scripter/scriptentity.h"
 #include "scripter/scriptobjcam.h"
 #include "scripter/scriptobjtransition.h"
 #include "main/ssxapp.h"
@@ -173,6 +174,57 @@ void cScriptObjCameraManager::OnEndObjectUse(int playerId)
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", OnInSeqKeyEvent__23cScriptObjCameraManagerP19cScriptPlayerEntityifi);
+#ifdef SKIP_ASM
+// Key flag 4 starts the transition to the frame's cameras (a music-synced cut is put off
+// until the beat); flag 8 ends the blocks: with no camera left everything is let go.
+void cScriptObjCameraManager::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int flags)
+{
+    if ((flags & 0xC) == 0) {
+        return;
+    }
+    tSSXFrameCameraManager frame;
+    GetSSXCameraManagerFrame(pEntity, &frame);
+    if (flags & 4) {
+        bool doTransition = true;
+        tSSXHeaderCameraManager* header = GetSSXCameraManagerHeader(pEntity);
+        if (header->musicSync) {
+            tActiveCamera* first = frame.pActiveCameraList;
+            if (frame.numActiveCamera > 1 && !mBeatOccurred &&
+                first->pCustom->transitionIn == keScriptTransition_Cut) {
+                mCutOnBeat = true;
+                doTransition = false;
+            }
+        }
+        if (doTransition) {
+            DoCameraTransition(&frame, time);
+        }
+    }
+    if (flags & 8) {
+        if (frame.numActiveCamera == 0) {
+            if (mpTransitionObject) {
+                mpTransitionObject->SetTransition(-1, keScriptTransition_Num, 0.0f, 0.0f, 0.0f, 0.0f);
+            }
+            for (int i = 0; i < 2; i++) {
+                SetupCameraObject(i, 9);
+            }
+        } else {
+            if (mCutOnBeat) {
+                DoCameraTransition(&frame, time);
+                mCutOnBeat = false;
+            }
+            int tracks = 0;
+            for (tActiveCamera* camera = frame.pActiveCameraList; camera; camera = camera->pNext) {
+                tracks |= 1 << camera->data.track;
+            }
+            for (int i = 0; i < 2; i++) {
+                if (((tracks >> i) & 1) == 0) {
+                    SetupCameraObject(i, 9);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", OnInSeqUpdate__23cScriptObjCameraManagerP19cScriptPlayerEntityiffi);
 

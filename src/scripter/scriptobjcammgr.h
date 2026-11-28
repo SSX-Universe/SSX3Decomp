@@ -9,6 +9,7 @@
 
 class cScriptObjCamera;
 class cScriptObjTransition;
+struct tSSXFrameCameraManager;
 
 // Drives a view's script cameras. Only the members used by decompiled code are declared (PS2 offsets).
 class cScriptObjCameraManager : public cScriptObject, public cScriptEntity {
@@ -28,6 +29,8 @@ public:
     void SetViewIndex(int viewIndex);
     void SetupCameraObject(int trackIndex, int subType);
     void ResetScriptManagementVars();
+    virtual void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int flags);
+    void DoCameraTransition(tSSXFrameCameraManager* pFrame, float time);
     cScriptObjCamera* GetCameraObjectByTrack(int trackIndex);
 
     /* 0x01C */ cScriptEntityCamera mEntityCameras[9];
