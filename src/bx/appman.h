@@ -50,6 +50,7 @@ public:
     void timerFunction();
     void setNextModule(cAppModule* module);
     void checkHalt();
+    void wait();
     static cAppMan* getAppMan();
     int getTick() { return Tick; }
     int getTimerHz() { return TimerHz; }
