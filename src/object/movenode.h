@@ -77,6 +77,7 @@ public:
     bool hasMaterialBlock() const;
     const tMaterialBlockRecord* getMaterialBlock() const;
     cTransformModifier* getTransformModifier() const;
+    int getParentMesh() const;
     int intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags);
     void transferEffectModifier(cMoveNode* node);
     bool shouldRebound();
