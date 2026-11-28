@@ -65,6 +65,7 @@ public:
     static void callbackFileNotFound();
     static void callbackSaveFileCorrupt();
     static void callbackConfirmFormat();
+    static bool callbackDeleteDone();
     static void callbackFileExists();
     static void callbackConfirmFormatFail();
     static void callbackConfirmFormatDone();
