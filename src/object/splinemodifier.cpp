@@ -7,6 +7,7 @@
 #include "object/instancenode.h"
 #include "realmem.h"
 #include "intersect/bxnash.h"
+#include "render/graphicsman.h"
 
 INCLUDE_ASM("object/splinemodifier", func_00359460);
 
@@ -279,6 +280,33 @@ INCLUDE_ASM("object/splinemodifier", updateNodes__20cMultiSplineModifier);
 INCLUDE_ASM("object/splinemodifier", updateIntersectInfo__20cMultiSplineModifierR14tIntersectInfo);
 
 INCLUDE_ASM("object/splinemodifier", render__20cMultiSplineModifier);
+#ifdef SKIP_ASM
+// 97.08% (docs/problematic_functions.md): retail keeps the vtable pointer across the inner virtual call.
+// Draws every copy but the first (the instance itself) that the view can see.
+void cMultiSplineModifier::render()
+{
+    if (RootTransformDirty) {
+        updateRootTransform();
+    }
+    cInstanceNode* node = Instance->m_pActiveNode;
+    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    for (int i = 1; i < NumModels; i++) {
+        int clip = graphics->ClipBoundBox(Nodes[i].BoundBox.MinPoint, Nodes[i].BoundBox.MaxPoint,
+                                          graphics->GetNetMatrix());
+        if (clip != 1) {
+            node->makeAnimMats(&NodeInst[i]->m_fmTransform, AnimMats);
+            if (clip) {
+                node->renderModel(AnimMats, 0x420);
+            } else {
+                node->renderModel(AnimMats, 0x400);
+            }
+        }
+    }
+    if (DrawPath) {
+        Spline.draw(Colour);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", writeToReplayFrame__20cMultiSplineModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM

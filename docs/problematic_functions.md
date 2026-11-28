@@ -556,3 +556,12 @@ the clamp out by hand.
 Tried: `i++` and `++i`, the counter declared outside the loop, the bound read through the state pointer, the
 extent vector built by its constructor and member by member. The node pointer local before `getNash()` and the
 `const cMultiSplineModifierState*` local (retail keeps `this + 4` in a register) are both needed.
+
+## cMultiSplineModifier::render (object/splinemodifier, 0x0035B418) - 97.08%
+
+- **Differs:** the same pattern as cLookAtChaseAlgorithm::snapCurrent: across the inner GetNetMatrix call retail
+  keeps the graphics manager's vtable pointer in s1 and reloads ClipBoundBox's slot from it (`lw v0,0x2ec(s1)`);
+  the compiled code keeps the entry's address (an extra `addiu` and register renames). Everything else matches.
+- **Tried:** box as a reference, pointer or tMultiNode local; the arguments written inline; the manager as a
+  local, const local, reference or the global at each use; a temporary matrix. A matrix local before the call
+  is much worse (82% or less).

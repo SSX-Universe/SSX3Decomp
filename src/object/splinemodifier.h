@@ -4,6 +4,7 @@
 #include "common.h"
 #include "object/transformmodifier.h"
 #include "object/spline3d.h"
+#include "argb.h"
 
 struct tInstanceRecord;
 class cBxReplayFrame;
@@ -45,7 +46,8 @@ public:
     /* 0x10 */ float OffsetDistance; // how far along the spline the first model is
     /* 0x14 */ float Velocity;
     /* 0x18 */ float Radius; // of the model, from its bounding box
-    /* 0x1C */ char Unknown1C[0x14];
+    /* 0x1C */ bool DrawPath;
+    /* 0x20 */ tARGB Colour;
     /* 0x30 */ bool RootTransformDirty;
     /* 0x34 */ int FocusCount;
 };
@@ -65,6 +67,7 @@ public:
     virtual void updateRootTransform();
     void restoreOverlapSystem();
     void update();
+    void render();
     void updateNodes();
     void postUpdate();
     void allocInstances();
