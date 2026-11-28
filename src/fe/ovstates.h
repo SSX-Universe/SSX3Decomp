@@ -74,6 +74,7 @@ public:
     virtual void onWidgetCreate(cUIThing* thing);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
     void setupTicker();
+    void setupCameraName();
 
     /* 0x9C */ bool mShowPopupMenu; // PSP 0x90
 };

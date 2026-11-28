@@ -13,6 +13,8 @@
 #include "ui/uitext.h"
 #include "ui/uithread.h"
 #include "util/bxustr.h"
+#include <stdio.h>
+#include <string.h>
 
 INCLUDE_ASM("fe/ovstates", func_0020A1A8);
 
@@ -222,6 +224,49 @@ INCLUDE_ASM("fe/ovstates", onInputBegin__15cOVState_REPLAYP8cUIInput);
 INCLUDE_ASM("fe/ovstates", onUpdate__15cOVState_REPLAY);
 
 INCLUDE_ASM("fe/ovstates", setupCameraName__15cOVState_REPLAY);
+#ifdef SKIP_ASM
+// Labels the replay camera in use.
+void cOVState_REPLAY::setupCameraName()
+{
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("camera")));
+    if (text != 0) {
+        char name[16];
+        switch (SSXApp->getGame()->getReplay()->CurrentReplayCamIndex) {
+        case 0:
+            strcpy(name, "-  Web-cam");
+            break;
+        case 1:
+            strcpy(name, "-  Manual-cam");
+            break;
+        case 2:
+            strcpy(name, "-  Near-cam");
+            break;
+        case 3:
+            strcpy(name, "-  Mid-cam");
+            break;
+        case 4:
+            strcpy(name, "-  Far-cam");
+            break;
+        case 5:
+            strcpy(name, "-  2:00");
+            break;
+        case 6:
+            strcpy(name, "-  10:00");
+            break;
+        case 7:
+            strcpy(name, "-  4:00");
+            break;
+        case 8:
+            strcpy(name, "-  8:00");
+            break;
+        default:
+            sprintf(name, "%d", SSXApp->getGame()->getReplay()->CurrentReplayCamIndex + 1);
+            break;
+        }
+        text->setAsciiString(name);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", setupTicker__15cOVState_REPLAY);
 #ifdef SKIP_ASM
