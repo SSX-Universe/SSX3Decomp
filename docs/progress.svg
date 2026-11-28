@@ -17,14 +17,14 @@
   <text x="616" y="84" class="pct" text-anchor="end">11.95%</text>
   <rect x="24" y="94" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="94" width="70.7" height="18" rx="4" class="done"/>
-  <rect x="94.7" y="94" width="3.7" height="18" class="partial"/>
+  <rect x="94.7" y="94" width="3.8" height="18" class="partial"/>
   <text x="24" y="130" class="detail">396,872 of 3,322,488 bytes of code matched</text>
   <text x="24" y="158" class="label">Functions</text>
   <text x="616" y="158" class="pct" text-anchor="end">23.79%</text>
   <rect x="24" y="168" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="168" width="140.8" height="18" rx="4" class="done"/>
   <rect x="164.8" y="168" width="3.0" height="18" class="partial"/>
-  <text x="24" y="204" class="detail">3,594 of 15,107 functions matched · 76 partial</text>
+  <text x="24" y="204" class="detail">3,594 of 15,107 functions matched · 77 partial</text>
   <text x="24" y="232" class="label">Data</text>
   <text x="616" y="232" class="pct" text-anchor="end">17.19%</text>
   <rect x="24" y="242" width="592" height="18" rx="4" class="track"/>
@@ -32,11 +32,11 @@
   <rect x="125.8" y="242" width="0.0" height="18" class="partial"/>
   <text x="24" y="278" class="detail">73,128 of 425,472 bytes of initialised data in C++ (.data, .rodata, .lit4, .sdata)</text>
   <text x="24" y="306" class="label">Function names</text>
-  <text x="616" y="306" class="pct" text-anchor="end">36.71%</text>
+  <text x="616" y="306" class="pct" text-anchor="end">36.92%</text>
   <rect x="24" y="316" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="316" width="217.3" height="18" rx="4" class="done"/>
-  <rect x="241.3" y="316" width="0.0" height="18" class="partial"/>
-  <text x="24" y="352" class="detail">5,546 of 15,107 functions have real names (not func_ placeholders)</text>
+  <rect x="24" y="316" width="218.5" height="18" rx="4" class="done"/>
+  <rect x="242.5" y="316" width="0.0" height="18" class="partial"/>
+  <text x="24" y="352" class="detail">5,577 of 15,107 functions have real names (not func_ placeholders)</text>
   <text x="24" y="380" class="label">Variable names</text>
   <text x="616" y="380" class="pct" text-anchor="end">7.95%</text>
   <rect x="24" y="390" width="592" height="18" rx="4" class="track"/>

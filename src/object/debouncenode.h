@@ -22,6 +22,7 @@ public:
     cDebounceNode(const int id, cBxReplayFrame* data);
 
     virtual bool updateNode();
+    virtual void onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
 
     /* 0x2C */ int Life; // PSP 0x28
     /* 0x30 */ int Type;

@@ -35,9 +35,9 @@ cAnimNode::~cAnimNode()
 }
 #endif
 
-INCLUDE_ASM("object/animnode", func_0034DC90);
+INCLUDE_ASM("object/animnode", updateRootTransform__9cAnimNode);
 
-INCLUDE_ASM("object/animnode", func_0034DD18);
+INCLUDE_ASM("object/animnode", makeAnimMats__9cAnimNodePC8t4MatrixP8t4Matrix);
 
 INCLUDE_ASM("object/animnode", func_0034E320);
 

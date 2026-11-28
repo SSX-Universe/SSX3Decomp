@@ -12,8 +12,8 @@ Snapshot as of 2026-11-28.
 | | Count | % of total |
 |---|---|---|
 | Matching | 3,594 | 23.79% |
-| Partial | 76 | 0.50% |
-| Not started | 11,437 | 75.71% |
+| Partial | 77 | 0.51% |
+| Not started | 11,436 | 75.70% |
 | **Total** | **15,107** | |
 
 Code matched: 396,872 of 3,322,488 bytes (11.95%).
@@ -153,6 +153,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
 | `main/gamemode` | 7 | 0 | 3 | 10 |
 | `object/parentmodifier` | 7 | 0 | 0 | 7 |
+| `object/railmannode` | 5 | 2 | 0 | 7 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `scripter/videngine` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
@@ -164,7 +165,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
-| `object/railmannode` | 5 | 1 | 1 | 7 |
 | `object/railmodifier` | 6 | 0 | 4 | 10 |
 | `object/texflipmodifier` | 5 | 1 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
@@ -4416,7 +4416,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003614F8()` | Matching | 100.00% | 8 |
+| `cDebounceNode::onCollide(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361578`
 
@@ -8319,7 +8319,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/railmannode`
 
-5 matching, 1 partial, 1 not started (7 total)
+5 matching, 2 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8329,6 +8329,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRailManNode::addRail(tResourceID, int)` | Matching | 98.30% | 264 |
 | `cRailManNode::cRailManNode(int, cBxReplayFrame *)` | Matching | 98.20% | 224 |
 | `cRailManNode::unloadSection(unsigned int)` | Partial | 95.84% | 128 |
+| `cRailManNode::~cRailManNode(void)` | Partial | 0.00% | 152 |
 
 ### `object/railmodifier`
 

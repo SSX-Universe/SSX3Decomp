@@ -33,7 +33,7 @@ cRailManNode::cRailManNode(const int id, cBxReplayFrame* data) : cSortObjNode(id
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00358668);
+INCLUDE_ASM("object/railmannode", _$_12cRailManNode);
 
 INCLUDE_ASM("object/railmannode", unloadSection__12cRailManNodeUi);
 #ifdef SKIP_ASM
