@@ -557,3 +557,13 @@ the clamp out by hand.
 Tried: `i++` and `++i`, the counter declared outside the loop, the bound read through the state pointer, the
 extent vector built by its constructor and member by member. The node pointer local before `getNash()` and the
 `const cMultiSplineModifierState*` local (retail keeps `this + 4` in a register) are both needed.
+
+## cWipeoutControl::updateRecover (ai/control/wipeoutcontrol, 0x0012D848) - 98.99%
+
+`updateRecover__15cWipeoutControl`. Same behaviour. For the second cRider virtual call (slot 18), whose
+argument is itself a call, retail keeps the vtable pointer across `getCurrentAnimFramePercent` and loads
+`0x94` from it; our build keeps the entry's address (an extra `addiu s1, s1, 0x90`). The same difference
+as the racealgorithms partial.
+
+Tried: a `cRider*` local (with and without reading RiderAnim through it), the argument in a local (much
+worse, 81.6%), and `2.0f * (...)` operand order.

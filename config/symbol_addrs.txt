@@ -2880,6 +2880,7 @@ BeginAllRiderSound__9cSSXAudio = 0x002929D8; //type:func
 StopRiderSound__9cSSXAudioP6cRider = 0x00292AE8; //type:func
 Lift__9cSSXAudioP6cRider = 0x00294170; //type:func
 ResetLift__9cSSXAudio = 0x002948A0; //type:func
+Land__9cSSXAudioP6cRiderf = 0x002948D0; //type:func
 func_00294F78__9cSSXAudioi = 0x00294F78; //type:func
 func_00295028__9cSSXAudioii = 0x00295028; //type:func
 func_00295628__9cSSXAudioiiiii = 0x00295628; //type:func

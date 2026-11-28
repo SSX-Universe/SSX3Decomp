@@ -43,6 +43,7 @@ public:
     void Avalanche(bool active);
     bool GetSFXPaused() const { return mSFXPaused; }
     void SwapBankStopped(char* swapString); // does nothing on the PS2
+    void Land(cRider* rider, float speed);
     bool ReplayMode();
     void StartEvent();
     void BeginAllRiderSound(); // name from the PSP call order in StartEvent
