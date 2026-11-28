@@ -42,4 +42,12 @@ INCLUDE_ASM("object/debouncenode", signal__13cDebounceNodeif);
 INCLUDE_ASM("object/debouncenode", expire__13cDebounceNodeb);
 
 INCLUDE_ASM("object/debouncenode", writeToReplayFrame__13cDebounceNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cDebounceNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cMoveNode::writeToReplayFrame(data);
+    data->write(reinterpret_cast<char*>(&Life), 4);
+    data->write(reinterpret_cast<char*>(&Type), 4);
+}
+#endif
 
