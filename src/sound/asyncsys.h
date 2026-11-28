@@ -11,6 +11,15 @@ public:
     /* 0x4 */ int* Array;
     /* 0x8 */ int Head;
     /* 0xC */ int Tail;
+
+    // PSP inline: the oldest entry, or -1 when empty.
+    int Peek() const
+    {
+        if (Head == Tail) {
+            return -1;
+        }
+        return Array[Tail];
+    }
 };
 
 // Asynchronous sound file loading. Size 0x1D8. Only the members used by decompiled code are declared.
@@ -35,6 +44,7 @@ public:
     void ASYNCSYS_DeInit();
     void ASYNCSYS_Cancel(int userHandle);
     void ASYNCSYS_CancelAll() { DoCancel(true); }
+    int ASYNCSYS_GetCurrOperationUserHandle();
     void DoCancel(bool bAll);
 
     /* 0x000 */ int mHandle;
