@@ -7,6 +7,8 @@ extern "C" {
 void PRINT_string(int channel, const char* text);
 // printf to print channel 2.
 void DEBUG_trace(const char* format, ...);
+// bx library log output; compiled out in retail.
+void bxLogPrint(const char* format, ...);
 }
 
 #endif /* DEBUG_H */
