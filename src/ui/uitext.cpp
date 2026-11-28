@@ -5,6 +5,7 @@
 #include "ui/uitext.h"
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
+#include "render/font.h"
 
 INCLUDE_ASM("ui/uitext", __7cUITextP9cUIScreenP8cUIThing);
 #ifdef SKIP_ASM
@@ -186,6 +187,43 @@ void cUIText::setAsciiStringPrivate(const char* string)
 #endif
 
 INCLUDE_ASM("ui/uitext", setUnicodeStringWrap__7cUITextPCUs);
+#ifdef SKIP_ASM
+// Breaks the string at spaces so each line fits the widget's width. Two backslashes already end a line.
+void cUIText::setUnicodeStringWrap(const unsigned short* string)
+{
+    setCached(true);
+    cFont* font = getFont();
+    if (font) {
+        int length = USTR_length(string);
+        int lastSpace = -1;
+        float width = 0.0f;
+        int i = 0;
+        unsigned short* text = new ("UITEXTTEMP", 0x100, 0) unsigned short[length + 1];
+        USTR_copy(text, string);
+        while (i < length) {
+            if (text[i] == D_004A47A8 && text[i + 1] == D_004A47A8) {
+                lastSpace = -1;
+                width = 0.0f;
+                i += 2;
+            } else {
+                width += font->charAdvance(text[i]) * mScale.x;
+                if (text[i] == ' ') {
+                    lastSpace = i;
+                }
+                if (mSize.x < width && lastSpace >= 0) {
+                    text[lastSpace] = '\r';
+                    i = lastSpace;
+                    width = 0.0f;
+                    lastSpace = -1;
+                }
+                i++;
+            }
+        }
+        setUnicodeStringPrivate(text);
+        delete[] text;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uitext", setUnicodeString__7cUITextPCUs);
 #ifdef SKIP_ASM
