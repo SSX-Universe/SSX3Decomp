@@ -195,4 +195,10 @@ cHaloModifier::cHaloModifier(const tAddHaloData& data, tInstanceRecord* instance
 INCLUDE_ASM("object/effectmodifier", __13cHaloModifierP14cBxReplayFrame);
 
 INCLUDE_ASM("object/effectmodifier", _$_13cHaloModifier);
+#ifdef SKIP_ASM
+cHaloModifier::~cHaloModifier()
+{
+    HaloCount--;
+}
+#endif
 
