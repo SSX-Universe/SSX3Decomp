@@ -130,7 +130,6 @@ void cFEMemCard::callbackSaveSuccess()
 
 INCLUDE_ASM("fe/fememcard", callbackReadSuccess__10cFEMemCard);
 #ifdef SKIP_ASM
-// 95.86%: the getStringByHash register pattern (see docs/problematic_functions.md).
 // After a load: says it is done and offers to continue, or just leaves during an auto load.
 void cFEMemCard::callbackReadSuccess()
 {
