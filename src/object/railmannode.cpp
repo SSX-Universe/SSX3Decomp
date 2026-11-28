@@ -2,6 +2,10 @@
 #include "object/railmannode.h"
 #include "replay/frameptr.h"
 #include "bx/memman.h"
+#include "util/objectinterface.h"
+#include "world/worldcache.h"
+#include "object/spline3d.h"
+#include "intersect/bxnash.h"
 
 INCLUDE_ASM("object/railmannode", __12cRailManNodei);
 #ifdef SKIP_ASM
@@ -52,6 +56,29 @@ void cRailManNode::unloadSection(unsigned int sectionId)
 INCLUDE_ASM("object/railmannode", disableRail__12cRailManNodei);
 
 INCLUDE_ASM("object/railmannode", enableRail__12cRailManNodei);
+#ifdef SKIP_ASM
+// Puts every segment of the rail back into the collision tree and stops tracking it.
+void cRailManNode::enableRail(int index)
+{
+    tResourceID railRID = RailInfo[index].RailRID;
+    tSplineRecord* spline = cObjectInterface::getWorld()->getSplineResource(railRID);
+    cSplineSegment* segment = spline->mpStartSegment;
+    for (int i = 0; i < spline->mNumSegments; i++) {
+        tBoundBox box;
+        box.MinPoint.x = segment->mBoxMin.x;
+        box.MinPoint.y = segment->mBoxMin.y;
+        box.MinPoint.z = segment->mBoxMin.z;
+        box.MinPoint.w = 1.0f;
+        box.MaxPoint.x = segment->mBoxMax.x;
+        box.MaxPoint.y = segment->mBoxMax.y;
+        box.MaxPoint.z = segment->mBoxMax.z;
+        box.MaxPoint.w = 1.0f;
+        cObjectInterface::getNash()->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(segment), box);
+        segment = segment->mpNext;
+    }
+    RailInfo[index] = tRailInfo();
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", addRail__12cRailManNodeG11tResourceIDi);
 #ifdef SKIP_ASM
