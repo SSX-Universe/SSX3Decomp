@@ -236,3 +236,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `D_004A377C` (sound/soundsys): `cSoundSys*`, the one sound system: the constructor stores `this`, the destructor clears it. musicsys functions read it too.
 
 - `D_004A3488`: 4, the bytes cScriptMemOp keeps in front of each block for its cScriptHeap pointer.
+- be/beintreward: `func_00159B08__18cBERewardInterfaceii(rider, peak)` (cBERewardInterface member), called by cRider::flagEventMissionSuccess after the metrics event.

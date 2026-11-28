@@ -804,6 +804,7 @@ getBigChallengesMedal__C18cBERewardInterfaceiii = 0x00158A50; //type:func
 getEarningsMedal__C18cBERewardInterfaceiii = 0x00158AF0; //type:func
 clearUserAwards__C18cBERewardInterface = 0x00158E30; //type:func
 func_001597B0__18cBERewardInterfaceii = 0x001597B0; //type:func
+func_00159B08__18cBERewardInterfaceii = 0x00159B08; //type:func
 getDB__18cBERewardInterface = 0x0015A478; //type:func
 __11cBERewardDB = 0x0015A778; //type:func
 initRewards__11cBERewardDBPc = 0x0015A818; //type:func

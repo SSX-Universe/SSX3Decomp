@@ -16,6 +16,7 @@
 #include "replay/frameptr.h"
 #include "be/beintnewrace.h"
 #include "be/be.h"
+#include "be/beintreward.h"
 
 INCLUDE_ASM("ai/computer", __9cComputerib);
 
@@ -671,6 +672,13 @@ void cRider::flagEventMissionStart()
 #endif
 
 INCLUDE_ASM("ai/computer", flagEventMissionSuccess__6cRiderii);
+#ifdef SKIP_ASM
+void cRider::flagEventMissionSuccess(int peak, int cash)
+{
+    RiderMetrix->evMissionSuccess(cash, cash);
+    static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))->func_00159B08(AIIndex, peak);
+}
+#endif
 
 INCLUDE_ASM("ai/computer", func_0010F338);
 
