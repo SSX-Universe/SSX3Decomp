@@ -1,5 +1,6 @@
 #include "common.h"
 #include "object/meshanimnode.h"
+#include "bx/replayframe.h"
 
 INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP15tInstanceRecordP17tMakeMeshAnimDataPC12tCollideInfoP13cInstanceNode);
 
@@ -23,4 +24,12 @@ INCLUDE_ASM("object/meshanimnode", loseFocus__13cMeshAnimNode);
 INCLUDE_ASM("object/meshanimnode", render__13cMeshAnimNode);
 
 INCLUDE_ASM("object/meshanimnode", writeToReplayFrame__13cMeshAnimNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cMeshAnimNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cInstanceNode::writeToReplayFrame(data);
+    const cMeshAnimNodeState* state = this;
+    data->write(reinterpret_cast<const char*>(state), sizeof(cMeshAnimNodeState));
+}
+#endif
 

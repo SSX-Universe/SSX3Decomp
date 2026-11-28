@@ -4,10 +4,17 @@
 #include "common.h"
 #include "object/instancenode.h"
 
-// An instance whose meshes fly apart. Its members (PSP: cMeshAnimNodeState and the per-mesh arrays) aren't
-// declared yet.
-class cMeshAnimNode : public cInstanceNode {
+// The part of a mesh anim node saved in replays (PSP names). Size 0xC.
+struct cMeshAnimNodeState {
+    /* 0x0 */ float Life;
+    /* 0x4 */ float AngVel;
+    /* 0x8 */ float FadeTime;
+};
+
+// An instance whose meshes fly apart. The per-mesh arrays aren't declared yet.
+class cMeshAnimNode : public cInstanceNode, public cMeshAnimNodeState {
 public:
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
     cMeshAnimNode(const int id, tInstanceRecord* instance, struct tMakeMeshAnimData* data, const tCollideInfo* collide,
                   cInstanceNode* parent);
     virtual ~cMeshAnimNode();
