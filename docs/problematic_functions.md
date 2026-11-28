@@ -520,3 +520,8 @@ chained assignment, t4Vector constructor, a box or matrix reference, an instance
 copy assignment, ++i. The tail needed t3Vector::operator=(const t4Vector&) (the PSP calls
 t3Vector::operator=(const t3vect&) there).
 
+## cSectionMan::eventbegin (main/sectionman, `eventbegin__11cSectionMan15eSectionManMode`): 96.11%
+
+Same behaviour. Retail tests the game mode as `lb v0; xori v0,v0,4; bnel v0,zero`; ours loads the constant 4 and
+uses `bne`. Tried: the cast getter and the raw char, `!(mode == 4)`, a halfPipe bool local, a negated && chain,
+a flag set by an if, a direct if, and isBackCountry() (PSP name) written two ways.

@@ -6,6 +6,7 @@
 #include "object/skybox.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
+#include "main/gamemodeman.h"
 #include "ai/ai.h"
 #include "render/irradiance.h"
 #include "world/worldcache.h"
@@ -334,6 +335,59 @@ void cSectionMan::activateMode(eSectionManMode mode)
 #endif
 
 INCLUDE_ASM("main/sectionman", eventbegin__11cSectionMan15eSectionManMode);
+#ifdef SKIP_ASM
+// Sets up the back end's game mode and event for the section mode and starts the game.
+// 96.11%: only the game mode test in the first condition. See docs/problematic_functions.md.
+void cSectionMan::eventbegin(eSectionManMode mode)
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    bool skip = race->getGamePath() != 0 || race->getGameMode() != kGAMEMODE_HALFPIPE || isBackCountry()
+        || mode == kSMMode_Freeride;
+    if (skip) {
+        return;
+    }
+    cBE::setState(0);
+    if (SSXApp->getGame()->mCurrentStateID != 4) {
+        return;
+    }
+    SSXApp->getGame()->getAI()->resetRidersStatTotals();
+    SSXApp->getGame()->getAI()->EventTimerTick = 0;
+    // The mode and event values are raw: the PS2 numbering isn't confirmed against the PSP's.
+    if (SSXApp->getGame()->getSectionMan()->isBackCountry()) {
+        race->setGameMode(static_cast<eBEGameMode>(4));
+        race->setGameEvent(static_cast<eBEGameEvent>(12));
+    } else {
+        switch (mode) {
+        case kSMMode_None:
+        case kSMMode_Freeride:
+            break;
+        case kSMMode_Race:
+            race->setGameMode(static_cast<eBEGameMode>(0));
+            race->setGameEvent(static_cast<eBEGameEvent>(0));
+            break;
+        case kSMMode_SlopeStype:
+            race->setGameMode(static_cast<eBEGameMode>(1));
+            race->setGameEvent(static_cast<eBEGameEvent>(1));
+            break;
+        case kSMMode_BigAir:
+            race->setGameMode(static_cast<eBEGameMode>(2));
+            race->setGameEvent(static_cast<eBEGameEvent>(3));
+            break;
+        case kSMMode_HalfPipe:
+            race->setGameMode(static_cast<eBEGameMode>(3));
+            race->setGameEvent(static_cast<eBEGameEvent>(2));
+            break;
+        case kSMMode_TimeChallenge:
+            race->setGameMode(static_cast<eBEGameMode>(5));
+            race->setGameEvent(static_cast<eBEGameEvent>(4));
+            break;
+        }
+    }
+    race->submit();
+    SSXApp->getGameManager()->initGameMode(race->getGameEvent());
+    mpGame->setState(1, 1, false);
+}
+#endif
 
 INCLUDE_RODATA("main/sectionman", D_0047B470);
 

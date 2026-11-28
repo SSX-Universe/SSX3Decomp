@@ -60,7 +60,12 @@ struct tLocationModeMap {
 
 class cSectionMan {
 public:
+    bool isBackCountry() const
+    {
+        return mBELocationID == kLOCATION_ABC1 || mBELocationID == kLOCATION_DBC2 || mBELocationID == kLOCATION_EBC3;
+    }
     void preLoadMode();
+    void eventbegin(eSectionManMode mode);
     bool isLoaded(eBELocationID location);
     void load(eBELocationID location, eSectionManMode mode);
     void activate(eBELocationID location, eSectionManMode mode);
