@@ -7,7 +7,7 @@
 class cUISoundInterface {
 public:
     cUISoundInterface();
-    virtual ~cUISoundInterface();
+    virtual ~cUISoundInterface() {}
     virtual void playSound(int sound);
     virtual void soundInitialize();
     virtual void soundShutdown();
