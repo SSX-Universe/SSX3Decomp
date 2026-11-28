@@ -17,6 +17,8 @@ class cBERewardInterface : public cBEInterface {
 public:
     static cBERewardDB* getDB();
     static cBERewardInterface* getThis();
+    // Unnamed (see docs/unnamed_symbols.md).
+    void func_00159B08(int rider, int peak);
     // -1 when there is no medal.
     int getTrackMedal(int rider, int character, int gameEvent, int location) const;
     int getNumOwnedRewards(int profile, int character, int kind) const;
