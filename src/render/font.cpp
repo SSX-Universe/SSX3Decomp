@@ -7,6 +7,7 @@
 #include "realmem.h"
 #include "shape.h"
 #include "render/graphicsman.h"
+#include "util/menu.h"
 
 INCLUDE_ASM("render/font", __5cFontPCci);
 #ifdef SKIP_ASM
@@ -171,6 +172,54 @@ void cFont::text(float x, float y, const unsigned short* str)
 INCLUDE_ASM("render/font", textExtent__C5cFontffPCcP5tRectb);
 
 INCLUDE_ASM("render/font", textExtent__C5cFontffPCUsP5tRectb);
+#ifdef SKIP_ASM
+// The bounds of str at the given scale, including the shadow offset; returns the width. With shadow set, a
+// character reaches its advance rather than its glyph width.
+float cFont::textExtent(float scaleX, float scaleY, const unsigned short* str, tRect* rect, bool shadow) const
+{
+    tRect bounds;
+    tRect* box = rect ? rect : &bounds;
+    box->X = 0.0f;
+    box->Y = 0.0f;
+    box->W = 0.0f;
+    box->H = 0.0f;
+    float x = 0.0f;
+    float y = 0.0f;
+    for (; *str; str++) {
+        const tGlyph* glyph = findChar(*str);
+        if (glyph) {
+            float advance = glyph->advance * scaleX;
+            box->X = x + glyph->xoffset * scaleX <? box->X;
+            box->Y = y + glyph->yoffset * scaleY <? box->Y;
+            box->H = y + (glyph->yoffset + glyph->height) * scaleY >? box->H;
+            float next;
+            if (!shadow) {
+                next = x + advance;
+                box->W = x + (glyph->xoffset + glyph->width) * scaleX >? box->W;
+            } else {
+                box->W = x + advance >? box->W;
+                next = x + advance;
+            }
+            x = next;
+        }
+    }
+    box->W += box->X;
+    box->H += box->Y;
+    if (ShadowOffset.x < 0.0f) {
+        box->X -= ShadowOffset.x;
+        box->W -= ShadowOffset.x;
+    } else {
+        box->W += ShadowOffset.x;
+    }
+    if (ShadowOffset.y < 0.0f) {
+        box->Y -= ShadowOffset.y;
+        box->H -= ShadowOffset.y;
+    } else {
+        box->H += ShadowOffset.y;
+    }
+    return box->W;
+}
+#endif
 
 INCLUDE_ASM("render/font", func_00392430);
 
