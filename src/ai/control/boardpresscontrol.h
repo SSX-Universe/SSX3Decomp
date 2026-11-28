@@ -55,7 +55,7 @@ public:
     bool checkForExit(const tBoardPressCmd& cmd);
     void forceExit();
     void autoCompletePivot();
-    void blendOutOfPivot(); // sets State to 1; see docs/unnamed_symbols.md
+    void blendOutOfPivot();
 };
 
 #endif /* AI_CONTROL_BOARDPRESSCONTROL_H */
