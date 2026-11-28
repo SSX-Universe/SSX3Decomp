@@ -12,6 +12,10 @@
 #include "be/beintmission.h"
 #include "be/beintecon.h"
 #include "be/beintaggression.h"
+#include "be/beintreward.h"
+
+// Creates an unnamed interface (see docs/unnamed_symbols.md).
+void func_0014ABE0();
 #include "fe/felocale.h"
 #include "main/ssxapp.h"
 #include "util/bxustr.h"
@@ -23,6 +27,29 @@ extern cBEInterface* D_004A11C8;
 extern cBEInterface* D_004A1264;
 
 INCLUDE_ASM("be/belibrary", __10cBELibrary);
+#ifdef SKIP_ASM
+// Loads the game data, sets up the default high scores and creates every back-end interface.
+cBELibrary::cBELibrary()
+{
+    loadData();
+    memcpy(highScores, kHighScoresDefault, sizeof(highScores));
+
+    cBENewRaceInterface::getThis();
+    cBENewPlayerInterface::getThis();
+    cBECharacterInterface::getThis();
+    cBEStatInterface::getThis();
+    cBEOptionInterface::getThis();
+    cBESaveInterface::getThis();
+    cBEBAGTInterface::getThis();
+    cBENetworkInterface::getThis();
+    cBEScoreInterface::getThis();
+    func_0014ABE0(); // one more interface that the PSP build doesn't have
+    cBEMissionInterface::getThis();
+    cBEEconInterface::getThis();
+    cBEAggressionInterface::getThis();
+    cBERewardInterface::getThis();
+}
+#endif
 
 INCLUDE_ASM("be/belibrary", _$_10cBELibrary);
 #ifdef SKIP_ASM

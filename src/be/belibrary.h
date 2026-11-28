@@ -371,9 +371,21 @@ struct tBENetworkDB {
     /* 0x00C */ int Unknown00C[0x129];
 };
 
+// One entry of a high score table (PSP names; the PS2 name field is 12 bytes, 24 on the PSP). Size 0x14.
+struct tBEHighScore {
+    /* 0x00 */ unsigned int uiHighScore;
+    /* 0x04 */ int cCharacter;
+    /* 0x08 */ char strUserName[12];
+};
+
+// The high score tables a new game starts with (PSP name).
+extern tBEHighScore kHighScoresDefault[26][5];
+
 class cBELibrary {
 public:
     cBELibrary();
+    static void loadData();
+    static tBEHighScore highScores[26][5];
     static tBENetworkDB networkDB;
     ~cBELibrary();
     // [profile][character] on the PS2 (cBEProfileLib[4] in the PSP). Sized: GCC adds the indices in retail order.
