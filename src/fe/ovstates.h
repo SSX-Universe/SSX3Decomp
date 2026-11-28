@@ -68,6 +68,14 @@ public:
     /* 0x98 */ tOVStateEnum mOVID;   // PSP 0x8C
 };
 
+// The yes/no dialog overlay. Only what decompiled code uses is declared.
+class cOVTemplate_Dialog : public cOVState {
+public:
+    virtual void onCreateScreen();
+
+    /* 0x9C */ int mDialogType; // PSP 0x90
+};
+
 // The replay overlay. Only what decompiled code uses is declared.
 class cOVState_REPLAY : public cOVState {
 public:

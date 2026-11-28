@@ -174,6 +174,48 @@ INCLUDE_ASM("fe/ovstates", func_0020D308);
 INCLUDE_ASM("fe/ovstates", func_0020D318);
 
 INCLUDE_ASM("fe/ovstates", onCreateScreen__18cOVTemplate_Dialog);
+#ifdef SKIP_ASM
+// Builds the yes/no dialog and picks its question from the dialog type.
+void cOVTemplate_Dialog::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("87yndialog"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cOVState::onCreateScreen();
+    mpScreen->getObjectByHashName(GetHashValue32("yes"))->setMiscData(0);
+    mpScreen->getObjectByHashName(GetHashValue32("no"))->setMiscData(1);
+    cUIText* title = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title_quit")));
+    switch (mDialogType) {
+    case 1:
+        title->setUnicodeStringByID(GetHashValue32("kT_OVRCMNQuitGame"));
+        mpScreen->getObjectByHashName(GetHashValue32("title_quitchallenge"))->setVisible(false);
+        break;
+    case 0:
+        title->setUnicodeStringByID(GetHashValue32("kT_OVRCMNRestartEvent"));
+        break;
+    case 3:
+        title->setUnicodeStringByID(GetHashValue32("kT_OVRCMNQuitChal"));
+        break;
+    case 2:
+        title->setUnicodeStringByID(GetHashValue32("kT_OVRCMNRestartChal"));
+        break;
+    case 4:
+        title->setUnicodeStringByID(GetHashValue32("kT_CMNQuitEventQues"));
+        break;
+    case 5:
+        title->setUnicodeStringByID(GetHashValue32("kT_CMNGiveUp"));
+        break;
+    case 6:
+        title->setUnicodeStringByID(GetHashValue32("kT_CMNSaveBeforeQuit"));
+        mpScreen->getObjectByHashName(GetHashValue32("title_quitchallenge"))->setVisible(false);
+        break;
+    default:
+        title->setUnicodeStringByID(GetHashValue32("kT_OVRCMNQuitComp"));
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", func_0020D4F0);
 
