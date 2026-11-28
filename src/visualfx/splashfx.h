@@ -13,11 +13,19 @@ public:
     static int& NumIceCrystals() { return m_NumIceCrystals; }
     static float& CrystalGroupSpacingX() { return m_CrystalGroupSpacingX; }
     static float& CrystalGroupSpacingY() { return m_CrystalGroupSpacingY; }
+    static float& PercentageIceCrystal() { return m_PercentageIceCrystal; }
+    static int& IceCrystalMinGrouping() { return m_IceCrystalMinGrouping; }
+    static int& IceCrystalMaxGrouping() { return m_IceCrystalMaxGrouping; }
+    static float& DropMaxSize() { return m_DropMaxSize; }
 
     static int m_NumDrops;
     static int m_NumIceCrystals;
     static float m_CrystalGroupSpacingX;
     static float m_CrystalGroupSpacingY;
+    static float m_PercentageIceCrystal;
+    static int m_IceCrystalMinGrouping;
+    static int m_IceCrystalMaxGrouping;
+    static float m_DropMaxSize;
 };
 
 // The effects' own random stream: its state is the bits of the last float it made, in [1, 2).
@@ -28,6 +36,13 @@ inline float FXRand(float lo, float hi)
 {
     D_004A3AFC = ((D_004A3AFC * 0x18FCD + 0xE9507C) & 0x7FFFFF) | 0x3F800000;
     return lo + (hi - lo) * (*reinterpret_cast<float*>(&D_004A3AFC) - 1.0f);
+}
+
+// The same in [0, range). Like frand in bx/bxutil.h, retail adds no low bound here.
+inline float FXRand(float range)
+{
+    D_004A3AFC = ((D_004A3AFC * 0x18FCD + 0xE9507C) & 0x7FFFFF) | 0x3F800000;
+    return (*reinterpret_cast<float*>(&D_004A3AFC) - 1.0f) * range;
 }
 
 // One drop on the screen. Size 0x3C on the PS2 (0x50 in the PSP build); PSP member names.
@@ -69,6 +84,8 @@ public:
     virtual void reset();
     void AddDrop(const t2Vector& position, const t2Vector& velocity);
     void AddCrystal(const t2Vector& position, int count);
+    // Turns the whole part of mNumSplashesToAdd into drops and ice crystals at random screen positions.
+    void AddSplashes();
     static void CameraSnapped(cCamera* camera);
 
     /* 0x0010 */ unsigned int mViewIndex;
