@@ -113,7 +113,9 @@ struct tWorldPainterQuery {
 struct tRenderState {
     /* 0x00 */ tWorldPainterQuery* m_query[9];
     /* 0x24 */ float m_inTunnel;
-    /* 0x28 */ char Unknown28[0x28];
+    /* 0x28 */ tARGB m_colour;         // PSP 0x30
+    /* 0x38 */ tARGB m_lightMapColour; // PSP 0x40
+    /* 0x48 */ char Unknown48[0x8];
     /* 0x50 */ cIrradiance m_irradiance;
 };
 
@@ -190,6 +192,7 @@ public:
     static void setCustomIrradiance(const char* name);
     static void setInNIS(bool inNIS);
     static void update(eRenderStateQueryId id, float x, float y, float z);
+    static void init();
     static void purge();
     static float calculateIrradianceBlend(const tARGB& colour);
     static void writeToReplayFrame(cReplayFramePtr* frame);
