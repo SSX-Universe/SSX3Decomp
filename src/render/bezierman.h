@@ -8,6 +8,8 @@
 class cBezierMan {
 public:
     static cBezierMan* getBezierMan() { return TheBezierMan; }
+    // Creates the platform's patch manager.
+    static cBezierMan* construct();
 
     /* 0x0 */ char Unknown0[0x4];
     // vtable pointer at 0x4
@@ -30,6 +32,14 @@ public:
     virtual void unknownSlot17();
 
     static cBezierMan* TheBezierMan;
+};
+
+// The PS2 patch manager (the PSP build's cPSPBezierMan). Size 0x9C90.
+class cPS2BezierMan : public cBezierMan {
+public:
+    cPS2BezierMan();
+
+    /* 0x0008 */ char Unknown0008[0x9C88];
 };
 
 #endif /* RENDER_BEZIERMAN_H */
