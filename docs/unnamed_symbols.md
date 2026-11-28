@@ -231,3 +231,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe/festateoptions: `func_0018D108__25cFEStateOptionsControlleriff` (cFEStateOptionsController member, called per player as (0 or 1, 0.0f, 0.0f)) and `func_0018CDC0__25cFEStateOptionsController`, the last calls of its onCreateScreen.
 - `D_00440FA0` (fe/festatecharsetup): const char*[6] {"pic1".."pic6"}, the character picture widget names of cFEStateCheatCharSelect::onWidgetCreate.
 - `D_004C66B8` (fe/festatecharsetup): a t3Vector set at start-up to (130, 166, 0), given to the first cheat character picture with setSize.
+
+- `D_004A5950`: a tAnimID that means no animation (cRiderAnimBase::getAIAnimFrame compares it as a word).

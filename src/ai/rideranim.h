@@ -147,6 +147,8 @@ public:
     // Starts anim on sequencer; returns the AI anim now playing there.
     tAIAnimID onInput(cAnimSequencer* sequencer, tAIAnimID anim, tAnimID animID, bool restart, float blendIn,
                       int priority);
+    // The first blend frame of anim at the given time (animID invalid: the game's map picks the animation).
+    tAnimBlendFrame getAIAnimFrame(tAIAnimID anim, float time, tAnimID animID);
     tAIAnimID playBlendIn(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
     tAIAnimCategoryID getCurrentAnimCategory(tAIAnimSequencerID sequencer) const;
 
