@@ -2324,6 +2324,7 @@ begin__16cReplayHighlightP12cReplayFramePC11tRiderStats = 0x0026E6E0; //type:fun
 end__16cReplayHighlight = 0x0026E7F8; //type:func
 cancel__16cReplayHighlight = 0x0026E800; //type:func
 setRanking__16cReplayHighlightPC11tRiderStatsb = 0x0026E838; //type:func
+__15cReplayFramePtr = 0x0026E8E0; //type:func
 initBlock__15cReplayFramePtri = 0x0026E908; //type:func
 setBlock__15cReplayFramePtrPci = 0x0026E950; //type:func
 purgeBlock__15cReplayFramePtr = 0x0026E968; //type:func
