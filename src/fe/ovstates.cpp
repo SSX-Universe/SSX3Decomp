@@ -11,6 +11,7 @@
 #include "main/ssxapp.h"
 #include "fe/felocale.h"
 #include "ui/uitext.h"
+#include "ui/uimenu.h"
 #include "ui/uithing.h"
 #include "ui/uithread.h"
 #include "util/bxustr.h"
@@ -226,6 +227,51 @@ INCLUDE_ASM("fe/ovstates", onWidgetEvent__18cOVTemplate_DialogP8cUIThingUi);
 INCLUDE_ASM("fe/ovstates", func_0020DBD0);
 
 INCLUDE_ASM("fe/ovstates", onCreateScreen__15cOVState_REPLAY);
+#ifdef SKIP_ASM
+// Builds the replay overlay. A loaded replay starts on the third menu entry and has no save option.
+void cOVState_REPLAY::onCreateScreen()
+{
+    setHashName(GetHashValue32("64replay"));
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("64replay"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cOVState::onCreateScreen();
+    mTimeLineHidden = false;
+    mShowPopupMenu = false;
+    hideObjSafe("ReplayMenuPopup");
+    hideObjSafe("showhelp");
+    if (mTimeLineHidden) {
+        hideObjSafe("hidetimeline");
+        showObjSafe("showtimeline");
+    } else {
+        showObjSafe("hidetimeline");
+        hideObjSafe("showtimeline");
+    }
+    mBottom_y = 245;
+    mMinBottom_y = 245;
+    mMaxBottom_y = 480;
+    mBottom_ydiff = 0;
+    setupCameraName();
+    if (SSXApp->getGame()->getReplay()->Loaded) {
+        mLoaded = true;
+    } else {
+        mLoaded = false;
+    }
+    cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("ReplayMenu")));
+    menu->mDisableDirSound = 1;
+    if (mLoaded) {
+        if (menu) {
+            menu->setSelectedByIndex(2);
+        }
+        cUIThing* save = mpScreen->getObjectByHashName(GetHashValue32("option_savereplay"));
+        if (save) {
+            save->setVisible(false);
+            save->setStatic(false);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", onWidgetCreate__15cOVState_REPLAYP8cUIThing);
 #ifdef SKIP_ASM
