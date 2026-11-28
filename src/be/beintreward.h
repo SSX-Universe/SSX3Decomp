@@ -29,6 +29,10 @@ public:
     int getTotalNumPosters() const;
     int getTotalNumTradingCards() const;
     int getTotalNumConceptArts() const;
+    int getTotalNumToys() const;
+    // Marks the toy owned, charging for it if charge is set; returns the money left. Owning every toy also
+    // gives cheat character 19.
+    int buyToy(int profile, int character, int toy, bool charge) const;
     // Marks the concept art owned, charging for it if charge is set; returns the money left. Owning all of
     // them also gives cheat character 22.
     int buyConceptArt(int profile, int character, int art, bool charge) const;

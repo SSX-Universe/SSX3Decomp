@@ -753,6 +753,7 @@ isBetterMedal__C18cBERewardInterface10eBEMedalIDT1 = 0x00156A60; //type:func
 getTotalNumPosters__C18cBERewardInterface = 0x001572B0; //type:func
 getTotalNumTradingCards__C18cBERewardInterface = 0x001572D0; //type:func
 getTotalNumConceptArts__C18cBERewardInterface = 0x001572F0; //type:func
+getTotalNumToys__C18cBERewardInterface = 0x00157310; //type:func
 countOwnedRewards__C18cBERewardInterfaceiPCc = 0x00157390; //type:func
 markRewardOwned__C18cBERewardInterfaceiPc = 0x001573F0; //type:func
 getNumOwnedRewards__C18cBERewardInterfaceiii = 0x00157518; //type:func
