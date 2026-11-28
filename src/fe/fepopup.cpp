@@ -1,4 +1,5 @@
 #include "common.h"
+#include "render/font.h"
 #include "realmem.h"
 #include "ui/uithing.h"
 #include "ui/uitext.h"
@@ -426,6 +427,50 @@ void cScreenPopup::getMessageLineWrapSize(tPopupElement* element, t3Vector& size
 #endif
 
 INCLUDE_ASM("fe/fepopup", getMessageLineWrapSize__12cScreenPopupP7cUITextPCUsR8t3Vector);
+#ifdef SKIP_ASM
+// The break character: two in a row end a line (unnamed small data).
+extern char D_004A1C38;
+
+// Sets size.x to the width of the string's first line: up to the character that passes the widget's width.
+void cScreenPopup::getMessageLineWrapSize(cUIText* text, const unsigned short* string, t3Vector& size)
+{
+    text->setWrap(true);
+    cFont* font = text->getFont();
+    if (font != 0) {
+        int i = 0;
+        int length = USTR_length(string);
+        float width = 0.0f;
+        bool wrapped = false;
+        unsigned short* copy = new ("UITEXTTEMP", 0x100, 0) unsigned short[length + 1];
+        USTR_copy(copy, string);
+        t3Vector scale;
+        t3Vector textSize;
+        text->getSize(textSize);
+        text->getScale(scale);
+        while (i < length) {
+            if (copy[i] == D_004A1C38 && copy[i + 1] == copy[i]) {
+                width = 0.0f;
+                i += 2;
+            } else {
+                float advance = font->charAdvance(copy[i]) * scale.x;
+                width += advance;
+                if (width > textSize.x) {
+                    size.x = width - advance;
+                    wrapped = true;
+                    break;
+                }
+                i++;
+            }
+        }
+        if (!wrapped) {
+            size.x = width;
+        }
+        if (copy != 0) {
+            delete[] copy;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", getMessageLineWrapSize__12cScreenPopupP7cUITextPCcR8t3Vector);
 
