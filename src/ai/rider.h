@@ -214,7 +214,9 @@ public:
     /* 0x4C4 */ float Unknown4C4; // the computer looks for path events up to 50 past this
     /* 0x4C8 */ char Unknown4C8[0x8];
     /* 0x4D0 */ float DistanceLeft; // PSP 0x10E0
-    /* 0x4D4 */ char Unknown4D4[0xD8];
+    /* 0x4D4 */ char Unknown4D4[0x4];
+    /* 0x4D8 */ float TotalPathDistance;
+    /* 0x4DC */ char Unknown4DC[0xD0];
     /* 0x5AC */ bool RidingFlexRail; // PSP 0x11B9
     /* 0x5B0 */ int DangerLevel; // PSP 0x11BC
     /* 0x5B4 */ float VertAngle; // PSP 0x11C0

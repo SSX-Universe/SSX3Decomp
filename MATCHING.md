@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,788 | 25.07% |
+| Matching | 3,795 | 25.12% |
 | Partial | 79 | 0.52% |
-| Not started | 11,240 | 74.40% |
+| Not started | 11,233 | 74.36% |
 | **Total** | **15,107** | |
 
-Code matched: 432,632 of 3,330,556 bytes (12.99%).
+Code matched: 432,752 of 3,330,556 bytes (12.99%).
 
 ## Per-file summary
 
@@ -256,8 +256,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/fxloader` | 1 | 1 | 0 | 2 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
+| `_Unknown/cBERewardInterface_getDB` | 1 | 0 | 0 | 1 |
+| `_Unknown/cBXLoadIndicator_DeInit` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_postpause` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_prepause` | 1 | 0 | 0 | 1 |
+| `_Unknown/cFEFlowState_getValue` | 1 | 0 | 0 | 1 |
+| `_Unknown/cFEFlowState_setValue` | 1 | 0 | 0 | 1 |
 | `_Unknown/cInstanceNode_decFocusCount` | 1 | 0 | 0 | 1 |
 | `_Unknown/cInstanceNode_frameUpdateEvent` | 1 | 0 | 0 | 1 |
 | `_Unknown/cInstanceNode_getAnimDir` | 1 | 0 | 0 | 1 |
@@ -295,6 +299,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cObjNode_renderModel` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_writeToReplayFrame` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPreStartScreen_load` | 1 | 0 | 0 | 1 |
+| `_Unknown/cRider_getDistanceLeft` | 1 | 0 | 0 | 1 |
+| `_Unknown/cRider_getTotalPathDistance` | 1 | 0 | 0 | 1 |
+| `_Unknown/cRider_isComputer` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRollerModifier_updateRootTransform` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_CountdownStart` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSnowFall_writeToReplayFrame` | 1 | 0 | 0 | 1 |
@@ -1319,7 +1326,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cBERewardInterface_getDB`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBERewardInterface::getDB` | Matching | 75.00% | 16 |
 
 ### `_Unknown/cBERewardInterface_getEarningsMedal`
 
@@ -1339,7 +1350,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cBXLoadIndicator_DeInit`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBXLoadIndicator::DeInit` | Matching | 83.33% | 24 |
 
 ### `_Unknown/cBXLoadIndicator_Init`
 
@@ -1491,7 +1506,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cFEFlowState_getValue`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEFlowState::getValue(char)` | Matching | 100.00% | 24 |
 
 ### `_Unknown/cFEFlowState_setNumStates`
 
@@ -1499,7 +1518,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cFEFlowState_setValue`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEFlowState::setValue(char, char)` | Matching | 100.00% | 24 |
 
 ### `_Unknown/cFELoadHintState_onCreateScreen`
 
@@ -2687,7 +2710,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cRider_getDistanceLeft`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRider::getDistanceLeft(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cRider_getFront`
 
@@ -2707,7 +2734,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cRider_getTotalPathDistance`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRider::getTotalPathDistance(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cRider_getUp`
 
@@ -2719,7 +2750,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cRider_isComputer`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRider::isComputer(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/cRider_setupBoostWarp`
 
