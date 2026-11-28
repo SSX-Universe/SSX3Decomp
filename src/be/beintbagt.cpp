@@ -59,7 +59,7 @@ INCLUDE_ASM("be/beintbagt", func_0014FFB8);
 
 INCLUDE_ASM("be/beintbagt", func_00150048);
 
-INCLUDE_ASM("be/beintbagt", func_001500D8);
+INCLUDE_ASM("be/beintbagt", getGrabAnim__C16cBEBAGTInterfaceii);
 
 INCLUDE_ASM("be/beintbagt", func_001500F8);
 

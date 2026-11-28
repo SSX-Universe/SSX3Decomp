@@ -4,6 +4,7 @@
 #include "common.h"
 #include "be/beintplayer.h"
 #include "ai/ridermetrix.h"
+#include "ai/rideranim.h"
 
 // Back-end interface to the BAGT trick tables. Only the members decompiled so far are declared.
 class cBEBAGTInterface : public cBEInterface {
@@ -12,6 +13,7 @@ public:
     virtual void submit();
     virtual void discard();
     static cBEBAGTInterface* getThis();
+    tAIAnimID getGrabAnim(int aiIndex, int grab) const;
     int getGrabPoints(eTrickNameGrab grab) const;
     int getGrabPointsPerSec(eTrickNameGrab grab) const;
 

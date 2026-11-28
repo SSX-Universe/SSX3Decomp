@@ -680,6 +680,7 @@ getThis__16cBEBAGTInterface = 0x0014F900; //type:func
 submit__16cBEBAGTInterface = 0x0014F960; //type:func
 discard__16cBEBAGTInterface = 0x0014FAD0; //type:func
 func_0014FC40__Fi = 0x0014FC40; //type:func
+getGrabAnim__C16cBEBAGTInterfaceii = 0x001500D8; //type:func
 getGrabPoints__C16cBEBAGTInterface14eTrickNameGrab = 0x00150528; //type:func
 getGrabPointsPerSec__C16cBEBAGTInterface14eTrickNameGrab = 0x00150540; //type:func
 getThis__16cBEEconInterface = 0x001508D8; //type:func
