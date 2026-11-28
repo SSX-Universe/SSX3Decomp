@@ -34,6 +34,17 @@ cDebounceNode::cDebounceNode(const int id, cBxReplayFrame* data) : cMoveNode(id,
 #endif
 
 INCLUDE_ASM("object/debouncenode", updateNode__13cDebounceNode);
+#ifdef SKIP_ASM
+// Expires the node once its time has run out.
+bool cDebounceNode::updateNode()
+{
+    if (Life > 0 && --Life == 0) {
+        expire(true);
+        return false;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("object/debouncenode", loseFocus__13cDebounceNode);
 
