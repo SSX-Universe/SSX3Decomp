@@ -37,6 +37,25 @@ void cGameComm::destroy()
 INCLUDE_ASM("network/gamecomm", __9cGameCommii);
 
 INCLUDE_ASM("network/gamecomm", _$_9cGameComm);
+#ifdef SKIP_ASM
+// Returns every packet still held and closes the ping connection.
+cGameComm::~cGameComm()
+{
+    delete[] mBEBuffer;
+    if (mPacketCache) {
+        freePacket(mPacketCache);
+    }
+    for (int i = 0; i < 4; i++) {
+        while (mReadQueue[i].top()) {
+            freePacket(mReadQueue[i].pop());
+        }
+    }
+    if (mPing) {
+        ProtoPingDestroy(mPing);
+        mPing = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", setState__9cGameComm9tGameComm);
 #ifdef SKIP_ASM
