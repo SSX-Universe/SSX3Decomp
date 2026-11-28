@@ -374,7 +374,9 @@ public:
 
     /* 0x750 */ char Unknown750[0x8];
     /* 0x758 */ float AudioPressure; // PSP 0x1368
-    /* 0x75C */ char Unknown75C[0x20];
+    /* 0x75C */ char Unknown75C[0x18];
+    /* 0x774 */ int mWipeoutSlideHandle;  // PSP 0x1384
+    /* 0x778 */ int mWipeoutTumbleHandle; // PSP 0x1388
     /* 0x77C */ cRiderHandler* RiderHandler; // PSP 0x138C
     /* 0x780 */ cAnimModel* AnimModel;
     /* 0x784 */ cRiderAnim* RiderAnim; // PSP 0x1394

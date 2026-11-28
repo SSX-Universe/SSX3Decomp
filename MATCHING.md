@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,835 | 25.39% |
+| Matching | 3,838 | 25.41% |
 | Partial | 79 | 0.52% |
-| Not started | 11,193 | 74.09% |
+| Not started | 11,190 | 74.07% |
 | **Total** | **15,107** | |
 
-Code matched: 434,008 of 3,330,556 bytes (13.03%).
+Code matched: 434,328 of 3,330,556 bytes (13.04%).
 
 ## Per-file summary
 
@@ -264,6 +264,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cBERewardInterface_getChallengesMedalTarget` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERewardInterface_getCollectibleMedalTarget` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERewardInterface_getDB` | 1 | 0 | 0 | 1 |
+| `_Unknown/cBERewardInterface_getEarningsMedal` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERewardInterface_getEarningsTarget` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBXLoadIndicator_DeInit` | 1 | 0 | 0 | 1 |
 | `_Unknown/cDangerMan_DeleteTrackedDangerElemRecord` | 1 | 0 | 0 | 1 |
@@ -327,6 +328,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cRollerModifier_updateRootTransform` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_CountdownStart` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_ResetWipeoutRecoverHit` | 1 | 0 | 0 | 1 |
+| `_Unknown/cSSXAudio_WipeoutSlideEnd` | 1 | 0 | 0 | 1 |
+| `_Unknown/cSSXAudio_WipeoutTumbleEnd` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSnowFall_writeToReplayFrame` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSortObjNode_compare` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSortObjNode_equal` | 1 | 0 | 0 | 1 |
@@ -1402,7 +1405,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cBERewardInterface_getEarningsMedal`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBERewardInterface::getEarningsMedal(int, int, int) const` | Matching | 100.00% | 128 |
 
 ### `_Unknown/cBERewardInterface_getEarningsTarget`
 
@@ -3082,7 +3089,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cSSXAudio_WipeoutSlideEnd`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::WipeoutSlideEnd(cRider *)` | Matching | 95.83% | 96 |
 
 ### `_Unknown/cSSXAudio_WipeoutSlideStart`
 
@@ -3090,7 +3101,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cSSXAudio_WipeoutTumbleEnd`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::WipeoutTumbleEnd(cRider *)` | Matching | 95.83% | 96 |
 
 ### `_Unknown/cSSXAudio_WipeoutTumbleStart`
 
