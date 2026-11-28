@@ -97,6 +97,7 @@ public:
     void skyLoadComplete(eBESectionID id);
     void unloadSection(eBESectionID id);
     void skySwap();
+    void tiggerskyswap() { m_bTriggerSkySwap = true; } // PSP spelling
     void loadMode(eSectionManMode mode);
     void activateMode(eSectionManMode mode);
     ~cSectionMan(); // Add destructor declaration
