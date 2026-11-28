@@ -4,6 +4,7 @@
 #include "common.h"
 #include "mutex.h"
 #include "network/commchannel.h"
+#include "netconn.h"
 
 // One pooled network message (0xFC bytes). The first word is the free-list link (PSP: base REALELEMENT).
 struct tCommMsgElem {
@@ -25,6 +26,8 @@ public:
     int getNetConnError() const { return mNetConnError; }
     void netConnConnect(int netConn);
     void netConnDisconnect();
+    // Gets the local address, 0 while there is none yet.
+    void netConnLocalAddr(unsigned int* address);
     void netConnFailed(int error);
     void closeChannel(int channel);
     // Puts a new DirtySock channel in a free slot and connects it or listens; returns the slot, or -1.
@@ -48,6 +51,7 @@ public:
 
     static cCommSystem* mCommSystem;
     static int mNumNetConn;
+    static NetConfigRecT mNetConns[10];
 };
 
 #endif /* NETWORK_COMMSYSTEM_H */
