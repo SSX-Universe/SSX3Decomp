@@ -435,6 +435,28 @@ cScriptPlayerChannelEvent::~cScriptPlayerChannelEvent()
 #endif
 
 INCLUDE_ASM("inseq/inseq", Play__25cScriptPlayerChannelEventPCcP19cScriptPlayerEntityRi);
+#ifdef SKIP_ASM
+// Starts the channel on its data, firing the keys at frame 0; returns whether keys are left.
+bool cScriptPlayerChannelEvent::Play(const char* data, cScriptPlayerEntity* owner, int& eventBits)
+{
+    mpData = data;
+    mpOwner = owner;
+    mpHeader = reinterpret_cast<tInSeqEventChannelHeader*>(const_cast<char*>(data));
+    if (mpHeader->numKeys != 0) {
+        mpEventArray = reinterpret_cast<tEventEntry*>(owner->mpOwner->mpManager->mHeap.AllocMem(
+            mpHeader->maxSimultaneousEvents * sizeof(tEventEntry)));
+        mNextKeyIndex = 0;
+        mpNextKey = reinterpret_cast<tInSeqEventChannelKey*>(&mpHeader->keyStart);
+        while (mpNextKey && mpNextKey->frameNum == 0) {
+            eventBits |= 0x10;
+            AddActiveKey(mpNextKey);
+            LoadNextScriptKey();
+            mEventFrame = 0.0f;
+        }
+    }
+    return mpNextKey != 0;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Stop__25cScriptPlayerChannelEvent);
 #ifdef SKIP_ASM
