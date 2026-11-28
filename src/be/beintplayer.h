@@ -39,6 +39,7 @@ public:
     static cBEPlayerDB tempPlayers[]; // the players being edited; discard() copies cBELibrary::playerDB back in
     static int getPlayerID(int rider);
     eBELocationID getLastHub(int rider) const;
+    bool isRivalChallengePlayed(int rider, eBEPeakID peak, bool isTime) const;
     void setRivalChallengePlayed(int rider, eBEPeakID peak, bool isTime, bool played);
     void setLastHub(int rider, eBELocationID hub);
     int isFirstTimeWC(int rider) const;
