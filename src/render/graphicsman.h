@@ -31,6 +31,49 @@ struct sTextureState {
     /* 0x0 */ short m_texid[2];
 };
 
+// The graphics manager's draw layers (PSP values).
+enum eGMDrawLayer {
+    GM_DRAWLAYER_BACKGROUND = 0,
+    GM_DRAWLAYER_SHADOW = 1,
+    GM_DRAWLAYER_TRACK = 2,
+    GM_DRAWLAYER_TRACK_BASE_SETUP = 3,
+    GM_DRAWLAYER_TRACK_BASE_PATCHES = 4,
+    GM_DRAWLAYER_TRACK_HIDETAIL_PATCHES = 5,
+    GM_DRAWLAYER_TRACK_LODETAIL_PATCHES = 6,
+    GM_DRAWLAYER_TRACK_MODELS = 7,
+    GM_DRAWLAYER_TRAIL = 8,
+    GM_DRAWLAYER_GAME = 9,
+    GM_DRAWLAYER_VISIBILITY = 10,
+    GM_DRAWLAYER_POSTGAME = 11,
+    GM_DRAWLAYER_FX = 12,
+    GM_DRAWLAYER_SCREENFX = 13,
+    GM_DRAWLAYER_SCREENTINT = 14,
+    GM_DRAWLAYER_OVERLAY0 = 15,
+    GM_DRAWLAYER_OVERLAY1 = 16,
+    GM_DRAWLAYER_OVERLAY2 = 17,
+    GM_DRAWLAYER_OVERLAY3 = 18,
+    GM_DRAWLAYER_OVERLAY4 = 19,
+    GM_DRAWLAYER_OVERLAY5 = 20,
+    GM_DRAWLAYER_OVERLAY6 = 21,
+    GM_DRAWLAYER_OVERLAY7 = 22,
+    GM_DRAWLAYER_OVERLAY8 = 23,
+    GM_DRAWLAYER_OVERLAY9 = 24,
+    GM_DRAWLAYER_OVERLAY10 = 25,
+    GM_DRAWLAYER_OVERLAY11 = 26,
+    GM_DRAWLAYER_OVERLAY12 = 27,
+    GM_DRAWLAYER_OVERLAY13 = 28,
+    GM_DRAWLAYER_OVERLAY14 = 29,
+    GM_DRAWLAYER_OVERLAY15 = 30,
+    GM_DRAWLAYER_OVERLAY16 = 31,
+    GM_DRAWLAYER_OVERLAY17 = 32,
+    GM_DRAWLAYER_OVERLAY18 = 33,
+    GM_DRAWLAYER_OVERLAY19 = 34,
+    GM_DRAWLAYER_OVERLAY20 = 35,
+    GM_DRAWLAYER_OVERLAY21 = 36,
+    GM_DRAWLAYER_OVERLAY22 = 37,
+    GM_DRAWLAYER_MAX = 38,
+};
+
 class cFont;
 struct tARGB;
 
@@ -52,6 +95,7 @@ struct sDrawState {
     /* 0x10 */ sTextureState m_textureState;
 };
 
+class cDynamicColourEmitter;
 class cGridMesh;
 struct tScreenGrabHandle;
 
@@ -150,6 +194,7 @@ public:
     }
     void SetBlendMode(int mode) { CurrentDrawState()->blendMode(mode); }
     void SetTexture(int textureId, unsigned int stage) { m_currentDrawState->m_textureState.m_texid[stage] = textureId; }
+    void SetDrawState(const sDrawState& state) { *m_currentDrawState = state; }
     int getEffectTexMap(int effect) const { return m_EffectTexMap[effect]; }
     void setEffectTexMap(int effect, int textureId) { m_EffectTexMap[effect] = textureId; }
 
@@ -245,7 +290,8 @@ public:
                               float uScale, float vScale, const tARGB& colour, float z);
     virtual void UnknownVirtual82();
     virtual void UnknownVirtual83();
-    virtual void UnknownVirtual84();
+    // slot 84 (PSP name, cPSPGraphicsMan): from the PSP call in cDynamicColourEmitter::render
+    virtual void RenderDynamicParticleEmitter(const cDynamicColourEmitter* emitter);
     virtual void UnknownVirtual85();
     virtual void UnknownVirtual86();
     virtual void UnknownVirtual87();
