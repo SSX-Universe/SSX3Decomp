@@ -131,8 +131,6 @@ void cSectionMan::loadSection(eBESectionID id)
 
 INCLUDE_ASM("main/sectionman", activateSection__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM
-// Makes a section active, or queues it to be. Section states are numbers, as in loadSection. Retail keeps the
-// three cases that set 4 as separate blocks.
 // Makes a section active, or queues it to be (state numbers as in loadSection). Retail keeps the three
 // cases that set 4 as separate blocks, in this order. Byte-identical when linked (raw 0x2168, as loadSection).
 void cSectionMan::activateSection(eBESectionID id)
