@@ -145,6 +145,45 @@ void cBucketMan::add(cObjNode* node, const int bucket)
 #endif
 
 INCLUDE_ASM("object/objnode", mergeBucket__10cBucketMani);
+#ifdef SKIP_ASM
+// Moves the waiting nodes into the main list in sorted order; a node equal to one already there replaces it.
+void cBucketMan::mergeBucket(int bucket)
+{
+    cObjNode* node = addfirst(bucket);
+    while (node != 0) {
+        cObjNode* waiting = addnext(node, bucket);
+        node->Prev->Next = node->Next;
+        node->Next->Prev = node->Prev;
+        cObjNode* other;
+        for (other = last(bucket); other != 0; other = prev(other, bucket)) {
+            if (node->compare(other)) {
+                if (node->equal(other)) {
+                    node->Next = other->Next;
+                    other->Next->Prev = node;
+                    node->Prev = other->Prev;
+                    other->Prev->Next = node;
+                    other->Next = 0;
+                    other->Prev = 0;
+                    delete other;
+                } else {
+                    node->Next = other->Next;
+                    other->Next->Prev = node;
+                    node->Prev = other;
+                    other->Next = node;
+                }
+                break;
+            }
+        }
+        if (other == 0) {
+            node->Next = Buckets[bucket].Head.Next;
+            Buckets[bucket].Head.Next->Prev = node;
+            node->Prev = &Buckets[bucket].Head;
+            Buckets[bucket].Head.Next = node;
+        }
+        node = waiting;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/objnode", remove__10cBucketManP8cObjNode);
 #ifdef SKIP_ASM
