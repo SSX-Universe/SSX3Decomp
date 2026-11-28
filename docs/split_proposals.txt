@@ -1,21 +1,18 @@
-# File placement plan (scripts/propose_splits.py): 6 of 5050 asm/_Unknown game functions placed
+# File placement plan (scripts/propose_splits.py): 6 of 5044 asm/_Unknown game functions placed
 # why: class = class name, constants = uses that file's constants, callers = only called from that
 # file, july17 = July 17 prototype alignment (--july17), between = lies between functions of that file
 
-gap between main/gamemode and main/gamemodehandler:
-    0x00238550 riderGateHit__12cGameModeManii                               main/gamemode  class
-    0x00238590 getHeatScore__12cGameModeManii                               main/gamemode  class
-    0x002385D0 writeToReplayFrame__12cGameModeManP15cReplayFramePtr         main/gamemode  class
-    0x002388A0 readFromReplayFrame__12cGameModeManP15cReplayFramePtr        main/gamemode  class
-    0x00238B70 sortScores__12cGameModeMani                                  main/gamemode  class
-    0x00238BF8 sortTimes__12cGameModeMani                                   main/gamemode  class
-    0x00238C80 purge__16cGameModeHandler                                    -  
-    0x00238D30 func_00238D30                                                -  
-    0x00238DA8 func_00238DA8                                                -  
-    0x00238E20 init__19cGMFreestyleHandler                                  -  
-    0x00239230 raceFinish__19cGMFreestyleHandleri                           -  
-    0x002398E8 riderCheckpointHit__19cGMFreestyleHandlerii                  -  
-    0x00239938 func_00239938                                                -  
-    0x00239AA0 func_00239AA0                                                -  
-    0x00239CE0 getHeatScore__19cGMFreestyleHandlerii                        -  
+gap between ai/motion/staticmotion and ai/motion/wipeoutmotion:
+    0x00136978 resolve__13cStaticMotion                                     ai/motion/staticmotion  class
+    0x00136980 func_00136980                                                -  
+    0x00136AD0 func_00136AD0                                                -  
+
+gap between ai/motion/airmotion and ai/motion/railslidemotion:
+    0x00139C88 resolve__10cAirMotion                                        ai/motion/airmotion  class
+    0x0013A7B0 func_0013A7B0                                                ai/motion/airmotion  callers
+    0x0013A8F8 func_0013A8F8                                                ai/motion/airmotion  callers
+    0x0013A968 func_0013A968                                                ai/motion/airmotion  callers
+    0x0013AA48 func_0013AA48                                                ai/motion/airmotion  callers
+    0x0013ACB0 func_0013ACB0                                                -  
+    0x0013ACE8 func_0013ACE8                                                -  
 

@@ -193,7 +193,6 @@ segments:
       - [0x378e8, cpp, _Unknown/func_001368E8]  # needs to be sorted
       - [0x37920, cpp, _Unknown/func_00136920]  # needs to be sorted
       - [0x37958, cpp, ai/motion/staticmotion]
-      - [0x37978, cpp, _Unknown/func_00136978]  # needs to be sorted
       - [0x37980, cpp, _Unknown/func_00136980]  # needs to be sorted
       - [0x37ad0, cpp, _Unknown/func_00136AD0]  # needs to be sorted
       - [0x37c40, cpp, ai/motion/wipeoutmotion]
@@ -203,11 +202,6 @@ segments:
       - [0x3a970, cpp, _Unknown/func_00139970]  # needs to be sorted
       - [0x3a9a8, cpp, _Unknown/func_001399A8]  # needs to be sorted
       - [0x3a9e0, cpp, ai/motion/airmotion]
-      - [0x3ac88, cpp, _Unknown/func_00139C88]  # needs to be sorted
-      - [0x3b7b0, cpp, _Unknown/func_0013A7B0]  # needs to be sorted
-      - [0x3b8f8, cpp, _Unknown/func_0013A8F8]  # needs to be sorted
-      - [0x3b968, cpp, _Unknown/func_0013A968]  # needs to be sorted
-      - [0x3ba48, cpp, _Unknown/func_0013AA48]  # needs to be sorted
       - [0x3bcb0, cpp, _Unknown/func_0013ACB0]  # needs to be sorted
       - [0x3bce8, cpp, _Unknown/func_0013ACE8]  # needs to be sorted
       - [0x3bd20, cpp, ai/motion/railslidemotion]

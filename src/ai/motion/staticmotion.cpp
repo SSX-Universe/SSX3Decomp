@@ -9,3 +9,8 @@ void cStaticMotion::step()
 }
 #endif
 
+INCLUDE_ASM("ai/motion/staticmotion", resolve__13cStaticMotion);
+#ifdef SKIP_ASM
+void func_00136978() {}
+#endif
+

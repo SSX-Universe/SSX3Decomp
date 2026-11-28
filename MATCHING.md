@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,743 | 24.78% |
+| Matching | 3,742 | 24.77% |
 | Partial | 79 | 0.52% |
-| Not started | 11,285 | 74.70% |
+| Not started | 11,286 | 74.71% |
 | **Total** | **15,107** | |
 
-Code matched: 432,112 of 3,330,556 bytes (12.97%).
+Code matched: 432,104 of 3,330,556 bytes (12.97%).
 
 ## Per-file summary
 
@@ -234,7 +234,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/quadtree` | 2 | 1 | 8 | 11 |
 | `ai/aistate` | 2 | 0 | 0 | 2 |
 | `ai/control/naturalaircontrol` | 2 | 0 | 1 | 3 |
-| `ai/motion/airmotion` | 2 | 0 | 1 | 3 |
+| `ai/motion/airmotion` | 2 | 0 | 6 | 8 |
 | `animation/mdfarchive` | 2 | 0 | 4 | 6 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
@@ -291,7 +291,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00113E48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E78` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00136978` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001406C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140708` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140710` | 1 | 0 | 0 | 1 |
@@ -587,7 +586,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/iFILE_perror` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
 | `ai/control/finishlinecontrol` | 1 | 0 | 1 | 2 |
-| `ai/motion/staticmotion` | 1 | 0 | 0 | 1 |
+| `ai/motion/staticmotion` | 1 | 0 | 1 | 2 |
 | `animation/gameanimmap` | 1 | 0 | 6 | 7 |
 | `be/bedbprofile` | 1 | 0 | 14 | 15 |
 | `be/bedbreward` | 1 | 0 | 4 | 5 |
@@ -3780,14 +3779,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00136978`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00136978()` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_00136980`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -3809,26 +3800,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001399A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00139C88`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0013A7B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0013A8F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0013A968`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0013AA48`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -22669,7 +22640,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/airmotion`
 
-2 matching, 0 partial, 1 not started (3 total)
+2 matching, 0 partial, 6 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22710,7 +22681,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/staticmotion`
 
-1 matching, 0 partial, 0 not started (1 total)
+1 matching, 0 partial, 1 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

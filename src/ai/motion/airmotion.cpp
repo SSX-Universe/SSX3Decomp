@@ -21,3 +21,13 @@ void cAirMotion::loseFocus(eMotionState next)
 
 INCLUDE_ASM("ai/motion/airmotion", step__10cAirMotion);
 
+INCLUDE_ASM("ai/motion/airmotion", resolve__10cAirMotion);
+
+INCLUDE_ASM("ai/motion/airmotion", func_0013A7B0);
+
+INCLUDE_ASM("ai/motion/airmotion", func_0013A8F8);
+
+INCLUDE_ASM("ai/motion/airmotion", func_0013A968);
+
+INCLUDE_ASM("ai/motion/airmotion", func_0013AA48);
+
