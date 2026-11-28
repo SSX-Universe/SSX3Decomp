@@ -53,6 +53,8 @@ class cComputer;
 
 int AITick(); // the AI tick count
 
+class cReplayFramePtr;
+
 class cAI {
 public:
     tAIState getAIState() const { return CurrentAIState; }
@@ -91,6 +93,7 @@ public:
     void initComputerActors();
     void setAIState(tAIState state);
     void forceAIState(tAIState state);
+    void readFromReplayFrame(cReplayFramePtr* frame);
     void commonInit(bool shouldInitHuman);
     void removeInjectedFile(unsigned int worldSectionID);
     // Replaces the paths with a section's injected path file, if it is the right one for the race.

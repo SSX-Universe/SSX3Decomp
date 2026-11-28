@@ -22,6 +22,9 @@
 #include "network/gamecomm.h"
 #include "replay/replay.h"
 #include "filesys.h"
+#include "ai/riderhandler.h"
+#include "visualfx/renderstateman.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("ai/ai", __3cAI);
 
@@ -592,6 +595,27 @@ void cAI::updateOverlapList()
 INCLUDE_ASM("ai/ai", writeToReplayFrame__3cAIP15cReplayFramePtr);
 
 INCLUDE_ASM("ai/ai", readFromReplayFrame__3cAIP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cAI::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(this), 0x28); // the cAIState base
+    tAIState state = CurrentAIState;
+    forceAIState(PreviousAIState);
+    PreviousAIStateHandler = CurrentAIStateHandler;
+    forceAIState(state);
+
+    for (int i = 0; i < NumberOfPlayersAllocated; i++) {
+        Players[i]->getRiderHandler()->readFromReplayFrame(frame);
+    }
+    for (int i = 0; i < NumberOfComputersAllocated; i++) {
+        Computers[i]->getRiderHandler()->readFromReplayFrame(frame);
+    }
+    for (int i = 0; i < NumberOfActorsAllocated; i++) {
+        Actors[i]->getRiderHandler()->readFromReplayFrame(frame);
+    }
+    cRenderStateMan::readFromReplayFrame(frame);
+}
+#endif
 
 INCLUDE_ASM("ai/ai", setPodiumActorList__3cAIP13eBECharacters);
 #ifdef SKIP_ASM
