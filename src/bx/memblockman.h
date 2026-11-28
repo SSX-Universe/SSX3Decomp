@@ -22,7 +22,7 @@ public:
     }
 
     TBlock mBlocks[Count];
-    int UnknownAfterBlocks; // one word after the blocks
+    TBlock* m_freeList; // the next free block; each free block starts with a pointer to the one after it
 };
 
 // The small-block allocator that sits underneath cMemMan: one pool per block size (all static, as in the PSP build; the PS2 has no
@@ -45,5 +45,34 @@ public:
     static TMemContainer<TMemBlock<256>, 512>* m_container256;
     static TMemContainer<TMemBlock<512>, 256>* m_container512;
 };
+
+template <class TBlock, unsigned int Count>
+TMemContainer<TBlock, Count>::TMemContainer()
+{
+    m_freeList = mBlocks;
+    for (unsigned int i = 0; i < Count - 1; i++) {
+        *reinterpret_cast<TBlock**>(&mBlocks[i]) = &mBlocks[i + 1];
+    }
+    *reinterpret_cast<TBlock**>(&mBlocks[Count - 1]) = 0;
+}
+
+// Takes the first free block; when the pool is full, asks cMemBlockMan for a block 4 bytes bigger.
+template <class TBlock, unsigned int Count>
+void* TMemContainer<TBlock, Count>::alloc(unsigned int align)
+{
+    TBlock* block = m_freeList;
+    if (block == 0) {
+        return cMemBlockMan::alloc(sizeof(TBlock) + 4, align);
+    }
+    m_freeList = *reinterpret_cast<TBlock**>(block);
+    return block;
+}
+
+template <class TBlock, unsigned int Count>
+void TMemContainer<TBlock, Count>::free(void* p)
+{
+    *reinterpret_cast<TBlock**>(p) = m_freeList;
+    m_freeList = static_cast<TBlock*>(p);
+}
 
 #endif /* BX_MEMBLOCKMAN_H */
