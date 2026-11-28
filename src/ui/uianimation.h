@@ -26,6 +26,7 @@ class cUIAnimationChannel;
 class cUIAnimation {
 public:
     cUIAnimation(tUIAnimation* header);
+    cUIAnimation();
     virtual ~cUIAnimation();
     void start(unsigned char mode, unsigned short FrameNum);
     void updateThing(cUIThing* pThing, unsigned char playback, unsigned short FrameNum);
