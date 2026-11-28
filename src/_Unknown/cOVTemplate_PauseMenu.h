@@ -17,6 +17,7 @@ public:
     bool onInputBegin(cUIInput* pInput);
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     void onCreateScreen();
+    bool onGainTransition(bool gained);
     void onDestroyScreen();
     void setPDAIconColor(int icon, bool selected);
 
@@ -25,7 +26,9 @@ public:
     /* 0x0BC */ int mPauseMenuNumOptions;
     /* 0x0C0 */ cUIScreen* UnknownC0; // mpScreen in the PSP build, which would hide cUIState::mpScreen
     /* 0x0C4 */ cUIThread* mpThread;
-    /* 0x0C8 */ char Unknown0C8[0x10];
+    /* 0x0C8 */ char Unknown0C8[0x8]; // mNewMailAlpha and mNewMailAlphaDiff in the PSP build
+    /* 0x0D0 */ bool mScreenExiting;
+    /* 0x0D4 */ bool mMoveIcons; // the menu icons still have to be shown and stacked
     /* 0x0D8 */ bool UnknownD8[14]; // per option; a set one is drawn in the second pair of colours
     /* 0x110 */ int mPauseMenuType; // tOVStateEnum
 };

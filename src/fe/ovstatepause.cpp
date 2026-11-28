@@ -19,6 +19,40 @@
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVTemplate_PauseMenu);
 
 INCLUDE_ASM("fe/ovstatepause", onGainTransition__21cOVTemplate_PauseMenub);
+#ifdef SKIP_ASM
+extern const char* D_00441C30[]; // the pause menu icon names (see docs/unnamed_symbols.md)
+
+// Once per screen, shows only the icons of the menu's options and stacks them 40 units apart.
+bool cOVTemplate_PauseMenu::onGainTransition(bool gained)
+{
+    if (mMoveIcons) {
+        mMoveIcons = false;
+        char name[64];
+        for (int i = 0; i < 14; i++) {
+            sprintf(name, "%s group", D_00441C30[i]);
+            cUIThing* icon = UnknownC0->getObjectByHashName(GetHashValue32(name));
+            if (icon) {
+                icon->setVisible(false);
+            }
+        }
+        for (int i = 0; i < 8; i++) {
+            if (i < mPauseMenuNumOptions) {
+                sprintf(name, "%s group", D_00441C30[mPauseMenuOptions[i]]);
+                cUIThing* icon = UnknownC0->getObjectByHashName(GetHashValue32(name));
+                if (icon) {
+                    icon->setVisible(true);
+                    t3Vector position;
+                    position.x = 0.0f;
+                    position.y = i * 40.0f;
+                    position.z = 0.0f;
+                    icon->setPosition(position);
+                }
+            }
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onGainFocus__21cOVTemplate_PauseMenuP8cUIState);
 #ifdef SKIP_ASM
