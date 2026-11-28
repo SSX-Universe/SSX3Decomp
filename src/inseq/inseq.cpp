@@ -306,6 +306,12 @@ cScriptPlayerChannelBlock::cScriptPlayerChannelBlock()
 #endif
 
 INCLUDE_ASM("inseq/inseq", _$_25cScriptPlayerChannelBlock);
+#ifdef SKIP_ASM
+cScriptPlayerChannelBlock::~cScriptPlayerChannelBlock()
+{
+    Stop();
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Play__25cScriptPlayerChannelBlockPCcP19cScriptPlayerEntityRi);
 

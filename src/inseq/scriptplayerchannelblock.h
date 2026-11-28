@@ -47,6 +47,7 @@ public:
     void LoadNextScriptKey();
     virtual bool Play();
     virtual void Stop();
+    virtual ~cScriptPlayerChannelBlock();
     int GetNextKeyFrame();
     tBlockEntry* AddActiveKey(tInSeqBlockChannelKey* key);
 
