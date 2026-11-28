@@ -96,9 +96,10 @@ INCLUDE_ASM("main/sectionman", func_0022D390);
 
 INCLUDE_ASM("main/sectionman", loadSection__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM
-// Queues the section for loading. The PS2 state values have no PSP names (they differ from eSectionState):
-// 1 and 2 count as loaded, 5 is queued for unloading (which is cancelled), 0 and 7 aren't loaded and become
-// 3, queued for loading.
+// Queues a section to load. The PS2 has nine section states and the PSP names fit only seven, so the states
+// are numbers here: 5 goes back to 1 (an unload not started yet is cancelled), 0 and 7 go to 3.
+// Byte-identical when linked; check_func shows <100% only because the target object has the raw
+// %lo(mSectionMap) value 0x2168 in one addiu instead of a relocation.
 void cSectionMan::loadSection(eBESectionID id)
 {
     if (mSectionMap[id].iWorldSectionID >= 0) {
@@ -174,8 +175,9 @@ void cSectionMan::activateSection(eBESectionID id)
 
 INCLUDE_ASM("main/sectionman", unloadSection__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM
-// Queues the section for unloading: one still queued for loading (3) is just dropped (0), and a loaded or
-// loading one (1, 2, 6) becomes 5, queued for unloading.
+// Queues a section to unload: 3 (load not started) goes back to 0; 1, 2 and 6 go to 5. See loadSection.
+// Byte-identical when linked; check_func shows <100% only because the target object has the raw
+// %lo(mSectionMap) value 0x2168 in one addiu instead of a relocation.
 void cSectionMan::unloadSection(eBESectionID id)
 {
     if (mSectionMap[id].iWorldSectionID >= 0) {
