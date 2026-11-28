@@ -44,4 +44,7 @@ void* operator new(unsigned int size, const char* name, int flags, int align);
 // Array new with a debug name for the memory tracker. The game passes 0 or 0x100 as flags and 0 as align.
 void* operator new[](unsigned int size, const char* name, int flags, int align);
 
+// The flags the plain operator new passes (0x004A3E84, small data; 0 in the image).
+extern int D_004A3E84;
+
 #endif /* BX_MEMMAN_H */
