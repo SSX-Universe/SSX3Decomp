@@ -118,6 +118,8 @@ public:
     void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event);
     void initBuyTrick(const char* name, int cost, int cash);
+    void initBuySong(const char* name, int cost, int cash) { mInfo.initBuySong(name, cost, cash); }
+    void initBuySongByCredit(const char* name, int credits) { mInfo.initBuySongByCredit(name, credits); }
 
     /* 0x48 */ cBuyPopupInfo mInfo;
     /* 0x6C */ bool mAccept;
