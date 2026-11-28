@@ -105,6 +105,12 @@ void cFEAsyncManager::UnloadFEAsyncFile(int fileNum)
 #endif
 
 INCLUDE_ASM("fe/feasyncfile", GetFileStatus__15cFEAsyncManageri);
+#ifdef SKIP_ASM
+int cFEAsyncManager::GetFileStatus(int fileNum)
+{
+    return fileList[fileNum].fileStatus;
+}
+#endif
 
 INCLUDE_ASM("fe/feasyncfile", SetFileStatus__15cFEAsyncManagerii);
 #ifdef SKIP_ASM

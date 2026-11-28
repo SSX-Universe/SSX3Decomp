@@ -114,6 +114,12 @@ void func_0014A078() {}
 #endif
 
 INCLUDE_ASM("be/belibrary", getCharacterID__10cBELibraryi);
+#ifdef SKIP_ASM
+int cBELibrary::getCharacterID(int rider)
+{
+    return playerDB[raceDB.playerID[rider]].cCharacterID;
+}
+#endif
 
 INCLUDE_ASM("be/belibrary", getCheatCharacterID__10cBELibraryi);
 #ifdef SKIP_ASM

@@ -67,6 +67,7 @@ public:
     void setFinishRaceAlone();
     void localDisconnected(bool force);
     tGameCommPacket* allocPacket();
+    void gameStartGate();
     void freePacket(tGameCommPacket* pPacket);
     void updateWriteQueue();
     bool asyncReadComplete() const;

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,395 | 22.47% |
+| Matching | 3,407 | 22.55% |
 | Partial | 96 | 0.64% |
-| Not started | 11,616 | 76.89% |
+| Not started | 11,604 | 76.81% |
 | **Total** | **15,107** | |
 
-Code matched: 360,360 of 3,322,488 bytes (10.85%).
+Code matched: 360,824 of 3,322,488 bytes (10.86%).
 
 ## Per-file summary
 
@@ -53,11 +53,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/particle` | 25 | 2 | 19 | 46 |
 | `ai/computer` | 26 | 0 | 49 | 75 |
 | `ai/rideranim` | 26 | 0 | 8 | 34 |
+| `network/gamecomm` | 25 | 1 | 11 | 37 |
 | `main/game` | 25 | 0 | 12 | 37 |
 | `main/sectionman` | 22 | 3 | 6 | 31 |
 | `be/beintstat` | 24 | 0 | 23 | 47 |
 | `fe/ovstatemap` | 23 | 1 | 35 | 59 |
-| `network/gamecomm` | 23 | 1 | 13 | 37 |
 | `object/modifierblock` | 24 | 0 | 4 | 28 |
 | `object/particlenode` | 24 | 0 | 1 | 25 |
 | `bx/bxstring` | 22 | 1 | 25 | 48 |
@@ -107,6 +107,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uidef` | 12 | 1 | 2 | 15 |
 | `ui/uistatestack` | 11 | 2 | 9 | 22 |
 | `bx/dlmall` | 11 | 1 | 19 | 31 |
+| `fe/feasyncfile` | 12 | 0 | 2 | 14 |
 | `object/effectmodifier` | 12 | 0 | 12 | 24 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `render/font` | 12 | 0 | 9 | 21 |
@@ -115,10 +116,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/wipeoutcontrol` | 10 | 1 | 5 | 16 |
 | `be/beintoption` | 11 | 0 | 5 | 16 |
 | `camera/trigger/cameratriggervolumes` | 11 | 0 | 41 | 52 |
-| `fe/feasyncfile` | 11 | 0 | 3 | 14 |
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
 | `replay/replaysaveload` | 11 | 0 | 4 | 15 |
 | `be/beintscore` | 10 | 0 | 11 | 21 |
+| `be/belibrary` | 9 | 1 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `main/gamestate` | 10 | 0 | 10 | 20 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
@@ -127,7 +128,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/splashfx` | 9 | 1 | 9 | 19 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `ai/riderhandler` | 9 | 0 | 9 | 18 |
-| `be/belibrary` | 8 | 1 | 5 | 14 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
 | `fe/felocale` | 9 | 0 | 2 | 11 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
@@ -136,6 +136,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/gatecontrol` | 8 | 0 | 0 | 8 |
 | `animation/animmodel` | 8 | 0 | 15 | 23 |
 | `be/be` | 8 | 0 | 2 | 10 |
+| `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `bx/appman` | 8 | 0 | 10 | 18 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
@@ -174,6 +175,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
 | `fe/festateoptions` | 4 | 1 | 55 | 60 |
 | `fe/festateriderbio` | 5 | 0 | 2 | 7 |
+| `fe/ovstatelodge` | 5 | 0 | 0 | 5 |
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `fe/ovstateprofile` | 5 | 0 | 8 | 13 |
 | `fe/ovstaterewardslist` | 5 | 0 | 3 | 8 |
@@ -194,7 +196,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/hashname` | 4 | 0 | 2 | 6 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `camera/cameraalgorithms` | 4 | 0 | 3 | 7 |
-| `fe/ovstatelodge` | 4 | 0 | 1 | 5 |
 | `intersect/worldsphtree` | 4 | 0 | 1 | 5 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `online/lobbyman` | 4 | 0 | 208 | 212 |
@@ -585,7 +586,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bedbprofile` | 1 | 0 | 14 | 15 |
 | `be/bedbreward` | 1 | 0 | 4 | 5 |
 | `be/beintaggression` | 1 | 0 | 0 | 1 |
-| `be/beintsavefile` | 1 | 0 | 11 | 12 |
 | `be/beprofilelib` | 1 | 0 | 2 | 3 |
 | `be/bestatepost` | 1 | 0 | 1 | 2 |
 | `be/bestatepre` | 1 | 0 | 1 | 2 |
@@ -6018,11 +6018,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintsavefile`
 
-1 matching, 0 partial, 11 not started (12 total)
+8 matching, 0 partial, 4 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBESaveInterface::getSaveGameSize` | Matching | 100.00% | 8 |
+| `cBESaveInterface::getSaveProfileSize` | Matching | 100.00% | 8 |
+| `cBESaveInterface::releaseBuffer` | Matching | 99.80% | 40 |
+| `cBESaveInterface::purgeInterface` | Matching | 99.71% | 56 |
 | `cBESaveInterface::getThis` | Matching | 99.30% | 80 |
+| `cBESaveInterface::getReplayBuffer` | Matching | 93.67% | 72 |
+| `cBESaveInterface::getGameReplayBuffer` | Matching | 91.58% | 48 |
+| `cBESaveInterface::releaseReplayBuffer` | Matching | 91.42% | 48 |
 
 ### `be/beintscore`
 
@@ -6074,11 +6081,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/belibrary`
 
-8 matching, 1 partial, 5 not started (14 total)
+9 matching, 1 partial, 4 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0014A078()` | Matching | 100.00% | 8 |
+| `cBELibrary::getCharacterID(int)` | Matching | 100.00% | 48 |
 | `cBELibrary::getCheatCharacterID(int)` | Matching | 100.00% | 48 |
 | `cBELibrary::getRiderIndex(int)` | Matching | 100.00% | 80 |
 | `func_0014A180()` | Matching | 100.00% | 8 |
@@ -6624,7 +6632,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/feasyncfile`
 
-11 matching, 0 partial, 3 not started (14 total)
+12 matching, 0 partial, 2 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6638,6 +6646,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEAsyncManager::Load3PeakPic(int, bool)` | Matching | 96.22% | 128 |
 | `cFEAsyncManager::GetFreeAsyncFile` | Matching | 95.83% | 96 |
 | `cFEAsyncManager::cFEAsyncManager(void)` | Matching | 95.00% | 88 |
+| `cFEAsyncManager::GetFileStatus(int)` | Matching | 83.33% | 24 |
 | `cFEAsyncManager::SetFileStatus(int, int)` | Matching | 83.33% | 24 |
 
 ### `fe/feboltfilemanager`
@@ -7006,10 +7015,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatelodge`
 
-4 matching, 0 partial, 1 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cOVState_ENTERLODGE::onDestroyScreen` | Matching | 100.00% | 32 |
 | `cOVState_ENTERLODGE::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.94% | 200 |
 | `cOVState_ENTERLODGE::onGainFocus(cUIState *)` | Matching | 96.47% | 136 |
 | `cOVState_ENTERLODGE::onCreateScreen` | Matching | 96.33% | 120 |
@@ -7822,10 +7832,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `network/gamecomm`
 
-23 matching, 1 partial, 13 not started (37 total)
+25 matching, 1 partial, 11 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cGameComm::gameStartGate` | Matching | 100.00% | 32 |
 | `cGameComm::syncWait` | Matching | 99.98% | 224 |
 | `cGameComm::updateWriteQueue` | Matching | 99.98% | 216 |
 | `cGameComm::localDisconnected(bool)` | Matching | 99.96% | 104 |
@@ -7844,6 +7855,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameComm::updateTimeout` | Matching | 96.67% | 120 |
 | `cGameComm::getLatency` | Matching | 94.33% | 72 |
 | `cGameComm::setCommError` | Partial | 93.98% | 216 |
+| `cGameComm::allocPacket` | Matching | 90.83% | 48 |
 | `cGameComm::freePacket(tGameCommPacket *)` | Matching | 87.50% | 32 |
 | `cGameComm::setFinishRaceAlone` | Matching | 83.33% | 24 |
 | `cGameComm::asyncReadComplete(void) const` | Matching | 75.00% | 16 |

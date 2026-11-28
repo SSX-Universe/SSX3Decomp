@@ -40,6 +40,13 @@ void cOVState_ENTERLODGE::onGainFocus(cUIState* pPrevState)
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", onDestroyScreen__19cOVState_ENTERLODGE);
+#ifdef SKIP_ASM
+void cOVState_ENTERLODGE::onDestroyScreen()
+{
+    mRestoreCutSceneMode = false;
+    cOVState::onDestroyScreen();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatelodge", onWidgetMenu__19cOVState_ENTERLODGEP7cUIMenuUiUi);
 #ifdef SKIP_ASM

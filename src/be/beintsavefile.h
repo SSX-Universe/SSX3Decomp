@@ -15,10 +15,14 @@ public:
     char* generateSaveGame();
     void releaseBuffer();
     void releaseReplayBuffer();
+    char* getReplayBuffer();
+    char* getGameReplayBuffer();
     static int getSaveGameSize();
     static int getSaveProfileSize();
 
     static cBESaveInterface* instance;
+    static char* buffer;
+    static char* replayBuffer;
     static bool bDoReplay;
 };
 

@@ -262,6 +262,12 @@ INCLUDE_ASM("network/gamecomm", updateCmdQueue__9cGameComm);
 INCLUDE_ASM("network/gamecomm", func_00258160);
 
 INCLUDE_ASM("network/gamecomm", allocPacket__9cGameComm);
+#ifdef SKIP_ASM
+tGameCommPacket* cGameComm::allocPacket()
+{
+    return new ("tGameCommPacket", 0x20000000, 0) tGameCommPacket;
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", freePacket__9cGameCommP15tGameCommPacket);
 #ifdef SKIP_ASM
@@ -468,4 +474,14 @@ void cGameComm::setFinishRaceAlone()
 #endif
 
 INCLUDE_ASM("network/gamecomm", gameStartGate__9cGameComm);
+#ifdef SKIP_ASM
+// Opens the start gate unless the game is already over.
+void cGameComm::gameStartGate()
+{
+    if (mState < kGameComm_GameOver) {
+        Unknown094 = 0;
+        mGameStartGate = true;
+    }
+}
+#endif
 
