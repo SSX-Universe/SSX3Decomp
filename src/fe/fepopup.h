@@ -7,6 +7,7 @@
 #include "vector.h"
 #include "ui/uimenu.h"
 #include "util/menu.h"
+#include "argb.h"
 
 // A front-end message box with buttons. The PS2 positions are 8 bytes further on than the PSP build's, and the
 // PS2 bools are 4 bytes. Only the members used by decompiled code are declared.
@@ -131,7 +132,7 @@ public:
     virtual ~cScreenPopup();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
     virtual bool onLoseTransition();
     virtual void onUpdate();
     virtual void onRender2D();
@@ -168,7 +169,11 @@ public:
     /* 0x074 */ cUIText* mpMessageText;
     /* 0x078 */ cUIText* mpPostText;
     /* 0x07C */ cUIText* mpTitleText;
-    /* 0x080 */ char Unknown080[0x3C];
+    /* 0x080 */ char Unknown080[0x4];
+    /* 0x084 */ cUIThing* mpStaticBox;   // PSP cUIText
+    /* 0x088 */ cUIThing* mpTextBoxPair; // PSP cUIPair
+    /* 0x08C */ char Unknown08C[0x2C];
+    /* 0x0B8 */ bool mbNoEntryOnNext;
     /* 0x0BC */ cPopupInfo info;
     /* 0x188 */ char Unknown188[0x24];
     /* 0x1AC */ t3Vector mvPosButtons;
@@ -192,9 +197,13 @@ public:
     /* 0x2CC */ bool mbCenterText;
     /* 0x2D0 */ char Unknown2D0[0x3C];
     /* 0x30C */ ePopupType meType;
-    /* 0x310 */ char Unknown310[0x10];
+    /* 0x310 */ bool mbReceivePrev; // PSP 0x2FC
+    /* 0x314 */ char Unknown314[0xC];
     /* 0x320 */ int miConfimationReturnCode; // PSP 0x30C (the PSP spelling)
     /* 0x324 */ int miActiveConfirmation;    // PSP 0x310
+    /* 0x328 */ char Unknown328[0x4];
+    /* 0x32C */ tARGB mtHighlightedColor; // PSP 0x320
+    /* 0x33C */ tARGB mtUnhighlightColor; // PSP 0x330
 };
 
 // The confirmation popup. Only what decompiled code uses is declared.
@@ -212,7 +221,7 @@ public:
 
     static bool mUsePreFE;
 
-    /* 0x310 */ char Unknown310[0x8EC];
+    /* 0x34C */ char Unknown34C[0x8C8];
 };
 
 #endif /* FE_FEPOPUP_H */
