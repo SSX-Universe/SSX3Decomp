@@ -21,6 +21,10 @@
 #include "replay/playbackman.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
+#include "be/beintnewrace.h"
+#include "be/beintecon.h"
 
 INCLUDE_ASM("wscript/wscriptman", __11cWScriptMan);
 
@@ -924,6 +928,26 @@ void cWScriptMan::collectPool(unsigned int poolId, int size)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", collect__11cWScriptManiUiG11tResourceID);
+#ifdef SKIP_ASM
+// Takes the instance out of the pool and awards the rider the cash a collectible is worth at this peak.
+void cWScriptMan::collect(int riderIndex, unsigned int poolId, tResourceID instId)
+{
+    for (int i = 0; i < 1; i++) {
+        cCollectPool& pool = CollectPools[i];
+        if (pool.PoolId == poolId) {
+            pool.collect(instId);
+            cAudioInterface::bxAudio()->PlayIconSound(keIcon_Collectable, 0, 1.0f);
+            cBENewRaceInterface* race =
+                static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+            cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+            eBEPeakID peak = race->getLocationPeak();
+            int cash = econ->getCollectableCash(peak);
+            SSXApp->getGame()->getAI()->getRider(riderIndex)->flagEventAddCollectible(peak, cash);
+            return;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", collectCount__11cWScriptManUi);
 #ifdef SKIP_ASM

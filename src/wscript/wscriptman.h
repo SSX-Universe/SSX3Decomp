@@ -157,6 +157,7 @@ public:
     int collectCount(unsigned int poolId);
     void collectInst(unsigned int poolId, tResourceID* instIds, int count);
     void collectPool(unsigned int poolId, int size);
+    void collect(int riderIndex, unsigned int poolId, tResourceID instId);
     void processStart(cWScriptProcess* process);
     void processEnd(cWScriptProcess* process);
     void updateWorld();

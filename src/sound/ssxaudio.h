@@ -38,8 +38,19 @@ void func_002B3A98(void* music);
 void func_002B11B0(void* speech, int index);
 void SSXAUDIO_DeInit();
 
+// The in-game reward icons (PSP names).
+enum eIconType {
+    keIcon_SpeedBoost = 0,
+    keIcon_TrickBoost = 1,
+    keIcon_TrickMultiplier = 2,
+    keIcon_Points = 3,
+    keIcon_Mission = 4,
+    keIcon_Collectable = 5,
+};
+
 class cSSXAudio {
 public:
+    void PlayIconSound(eIconType type, cRider* rider, float volume);
     void Lift(cRider* rider);
     void Avalanche(bool active);
     bool GetSFXPaused() const { return mSFXPaused; }

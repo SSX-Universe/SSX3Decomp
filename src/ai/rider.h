@@ -364,6 +364,7 @@ public:
     void flagEventWipeoutRecover(bool forced);
     bool checkForReset(bool force, eAutoReset reason);
     void flagEventBoostPowerUp(float amount, int source);
+    void flagEventAddCollectible(int peak, int cash);
     void updateActiveLights();
     float getDistanceLeft() const;
     bool isPastFinishLine() const { return PostFinishSec >= 0.0f; }

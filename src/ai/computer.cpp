@@ -680,7 +680,7 @@ void cRider::flagEventMissionSuccess(int peak, int cash)
 }
 #endif
 
-INCLUDE_ASM("ai/computer", func_0010F338);
+INCLUDE_ASM("ai/computer", flagEventAddCollectible__6cRiderii);
 
 INCLUDE_ASM("ai/computer", InitGroupAI__3cAI);
 #ifdef SKIP_ASM
