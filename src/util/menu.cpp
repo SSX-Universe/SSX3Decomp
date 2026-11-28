@@ -1863,6 +1863,35 @@ void cExpandMenuItem::onChange(cMenuItem* item)
 #endif
 
 INCLUDE_ASM("util/menu", preRender__15cExpandMenuItem);
+#ifdef SKIP_ASM
+// Measures the child items: the height adds up all of them while this item has the focus and only the title
+// otherwise; the width is the widest, with the other children indented by 20.
+tRect cExpandMenuItem::preRender()
+{
+    tRect total;
+    total.X = total.Y = total.W = total.H = 0.0f;
+    ExpandMenu.MenuSys = getMenu().getMenuSys();
+
+    for (int i = 0; i < ExpandMenu.NumItems; i++) {
+        if (ExpandMenu.Items[i]->isActive()) {
+            ItemRect[i] = ExpandMenu.Items[i]->preRender();
+            if (this == getMenu().getFocusItem() || ExpandMenu.Items[i] == Title) {
+                total.H += ItemRect[i].H;
+            }
+            float width = ItemRect[i].W;
+            if (ExpandMenu.Items[i] != Title) {
+                width += 20.0f;
+            }
+            if (total.W < width) {
+                total.W = width;
+            }
+        } else {
+            ItemRect[i] = tRect(0.0f, 0.0f, 0.0f, 0.0f);
+        }
+    }
+    return total;
+}
+#endif
 
 INCLUDE_ASM("util/menu", render__15cExpandMenuItemRC5tRect);
 #ifdef SKIP_ASM
