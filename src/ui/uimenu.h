@@ -49,6 +49,7 @@ public:
     void setInputMap(char map);
     void setScrollableMenu(unsigned char numItems);
     void setSelectedByIndex(unsigned char index);
+    void setSelected(cUIThing* thing, bool flag);
     char getSelectedIndex() const { return mScrollItemCurrent; }
     cUIThing* getSelected() const { return mpSelected; }
     unsigned char findFirstHighlightable(unsigned char start);
@@ -68,6 +69,7 @@ public:
     /* 0x99 */ char Unknown99[0x3];
     /* 0x9C */ cUIScrollBar* mpScrollBar;
     /* 0xA0 */ cUIThing* mpSelected; // PSP 0xB0
+    /* 0xA4 */ unsigned char mStoredIndex; // PSP 0xB4: kept while the menu can't take a selection
 };
 
 #endif /* UI_UIMENU_H */

@@ -107,6 +107,7 @@ public:
     cUIEngine* getEngine();
     bool isVisible() const { return mAttr.mVisible; }
     bool isStatic() const { return mAttr.mStatic; }
+    bool isFocused() const { return mAttr.mFocused; }
     bool isWrap() const { return mAttr.mWrap; }
     cUIScreen* getScreen() { return mpScreen; }
     void setSound(char index, int soundId);
