@@ -327,6 +327,7 @@ public:
     void addRiderMetrix();
     cRiderMetrix* getMetrix() { return RiderMetrix; }
     void flagEventMissionStart();
+    void flagEventMissionSuccess(int peak, int cash);
     void flagEventReaction(eReactionType type, float delay);
     void flagEventPathCheckpoint(const tPathCheckpoint* checkpoint);
     void flagEventBump(cRider* other);

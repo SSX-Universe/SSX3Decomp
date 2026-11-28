@@ -158,6 +158,7 @@ public:
     void collectPool(unsigned int poolId, int size);
     void processStart(cWScriptProcess* process);
     void processEnd(cWScriptProcess* process);
+    void updateWorld();
     void processPass(cWScriptProcess* process);
     void startProcess(cWScriptProcess* process);
     void stopProcess(cWScriptProcess* process);

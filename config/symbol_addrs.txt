@@ -103,6 +103,7 @@ flagEventPathCheckpoint__6cRiderPC15tPathCheckpoint = 0x0010E558; //type:func
 flagEventPathEvent__6cRiderPC14tPathEventNodebT2 = 0x0010E5D8; //type:func
 flagEventWipeoutRecover__6cRiderb = 0x0010F280; //type:func
 flagEventMissionStart__6cRider = 0x0010F2B8; //type:func
+flagEventMissionSuccess__6cRiderii = 0x0010F2D8; //type:func
 RefreshGroupAI__3cAI = 0x0010F3B8; //type:func
 __13cRiderHandler = 0x0010FCD8; //type:func
 _setMotionState__13cRiderHandler12eMotionState = 0x001112B8; //type:func
