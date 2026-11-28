@@ -6,6 +6,8 @@
 // Flags of the front end's movies to play (small data; see docs/unnamed_symbols.md).
 extern unsigned int D_004A19CC;
 
+class cGameConnMan;
+
 // The front end's real-time scenes. Only what decompiled code uses is declared.
 class cRealFE {
 public:
@@ -13,8 +15,13 @@ public:
     // Loads the front end's character animations into the animation database and the game's map.
     static void func_001A2B00();
     static void setStartState(int state) { mStartState = state; }
+    cGameConnMan* getGameConnMan();
 
     static int mStartState;
+
+    /* 0x00000 */ char Unknown00000[0xB5ABC];
+    // The embedded game connection manager; its class isn't laid out yet.
+    /* 0xB5ABC */ char UnknownB5ABC[0x4];
 };
 
 #endif /* FE_FEREAL_H */
