@@ -88,6 +88,7 @@ struct tquat : public t4Vector {
     }
     void setAxisAngle(const t4Vector& axis, float angle);
     tquat operator*(const t4Vector& q) const;
+    t4Vector xform(const t4Vector& v) const;
 };
 
 // The quaternion product, in VU0 macro code.
@@ -119,6 +120,28 @@ inline tquat tquat::operator*(const t4Vector& q) const
                  "sqc2 $vf8, %0"
                  : "=m"(result)
                  : "m"(*this), "m"(q));
+    return result;
+}
+
+// Rotates a vector by the quaternion, in VU0 macro code (tquat::xform in the PSP build).
+inline t4Vector tquat::xform(const t4Vector& v) const
+{
+    t4Vector result;
+    asm volatile("lqc2 $vf4, %1\n"
+                 "lqc2 $vf5, %2\n"
+                 "vsub.w $vf8, $vf8, $vf8\n"
+                 "vopmula.xyz ACC, $vf4, $vf5\n"
+                 "vopmsub.xyz $vf6, $vf5, $vf4\n"
+                 "vopmula.xyz ACC, $vf4, $vf6\n"
+                 "vopmsub.xyz $vf7, $vf6, $vf4\n"
+                 "vmulaw.xyz ACC, $vf5, $vf0w\n"
+                 "vmaddaw.xyz ACC, $vf6, $vf4w\n"
+                 "vmaddaw.xyz ACC, $vf6, $vf4w\n"
+                 "vmaddaw.xyz ACC, $vf7, $vf0w\n"
+                 "vmaddw.xyz $vf8, $vf7, $vf0w\n"
+                 "sqc2 $vf8, %0"
+                 : "=m"(result)
+                 : "m"(*this), "m"(v));
     return result;
 }
 

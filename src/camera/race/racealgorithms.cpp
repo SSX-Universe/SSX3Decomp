@@ -4,6 +4,7 @@
 #include "camera/cameratarget.h"
 #include "ai/rider.h"
 #include "ai/ai.h"
+#include "animation/animmodel.h"
 
 INCLUDE_ASM("camera/race/racealgorithms", setTarget__15cChaseAlgorithmP18cRiderCameraTarget);
 
@@ -166,6 +167,32 @@ INCLUDE_ASM("camera/race/racealgorithms", func_00164870);
 INCLUDE_ASM("camera/race/racealgorithms", updateHalfPipeCam__21cLookAtChaseAlgorithmRC11cChaseSetupf);
 
 INCLUDE_ASM("camera/race/racealgorithms", updateRotation__21cLookAtChaseAlgorithmf);
+#ifdef SKIP_ASM
+// 98.48%: register choice in two 128-bit copies. See docs/problematic_functions.md.
+// Swings the camera around the target about the vertical axis, keeping its distance and height.
+void cLookAtChaseAlgorithm::updateRotation(float angle)
+{
+    const t4Vector& xAxis = t4Vector::XAxis;
+    t4Vector offset = CamTargetPos - Position;
+    t4Vector direction = xAxis;
+    float height = offset.z;
+    offset.z = 0.0f;
+    float distance = ~offset;
+    if (offset.z < distance) {
+        direction *= distance;
+        direction.z = height;
+        tquat rotation;
+        {
+            tquat turn;
+            turn.setAxisAngle(t4Vector::ZAxis, angle);
+            rotation = turn;
+        }
+        t4Vector rotated = rotation.xform(direction);
+        Position = CamTargetPos - rotated;
+    }
+    verify();
+}
+#endif
 
 INCLUDE_ASM("camera/race/racealgorithms", setupCameraShake__21cLookAtChaseAlgorithmfff);
 

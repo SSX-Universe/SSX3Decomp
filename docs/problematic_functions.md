@@ -87,6 +87,8 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   cLookAtChaseAlgorithm::setupHalfPipeCam.
 - vector.h: the cross product `operator%` (VU0 vopmula/vopmsub, w cleared with vsub.w; PSP t4vect::operator%),
   added for cRailslideMotion::setCrookedAngle. Its "memory" clobber is needed for retail's registers there.
+- vector.h: `tquat::xform` (PSP name; rotates a vector by a quaternion, VU0 vopmula/vmaddaw), added for
+  cLookAtChaseAlgorithm::updateRotation.
 - The constraint details (register temps, volatile or not, hard-coded $vf registers) are reconstructions
   tuned to match; the instruction sequences themselves are retail's.
 
@@ -556,3 +558,11 @@ the clamp out by hand.
 Tried: `i++` and `++i`, the counter declared outside the loop, the bound read through the state pointer, the
 extent vector built by its constructor and member by member. The node pointer local before `getNash()` and the
 `const cMultiSplineModifierState*` local (retail keeps `this + 4` in a register) are both needed.
+
+## cLookAtChaseAlgorithm::updateRotation (camera/race/racealgorithms, 0x00165540) - 98.48%
+
+- **Differs:** only registers in the 128-bit copies of the offset and of t4Vector::XAxis: retail holds the XAxis
+  address in v1 and copies through a0 (offset) and v0 (XAxis); the compiled code uses a1, v0 and v1.
+- **Tried:** XAxis as a reference, pointer or value local, declared before or after the subtraction; copy
+  construction and assignment; inline helpers for the two copies (much worse); height read before the copy.
+  The XAxis reference must be declared before the subtraction (otherwise its address isn't loaded early: 82%).
