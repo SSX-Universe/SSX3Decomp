@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,731 | 24.70% |
+| Matching | 3,733 | 24.71% |
 | Partial | 78 | 0.52% |
-| Not started | 11,298 | 74.79% |
+| Not started | 11,296 | 74.77% |
 | **Total** | **15,107** | |
 
-Code matched: 431,280 of 3,322,600 bytes (12.98%).
+Code matched: 431,360 of 3,322,600 bytes (12.98%).
 
 ## Per-file summary
 
@@ -33,7 +33,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 55 | 3 | 56 | 114 |
 | `inseq/inseq` | 58 | 0 | 53 | 111 |
 | `object/movenode` | 51 | 0 | 10 | 61 |
-| `render/graphicsman` | 48 | 0 | 1 | 49 |
+| `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `bx/bxstring` | 47 | 0 | 1 | 48 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 42 | 3 | 0 | 45 |
@@ -205,6 +205,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `online/lobbyman` | 4 | 0 | 208 | 212 |
 | `scripter/datamanager` | 4 | 0 | 0 | 4 |
+| `sound/soundsys` | 4 | 0 | 1 | 5 |
 | `visualfx/aivisualeffectsman` | 4 | 0 | 1 | 5 |
 | `visualfx/crowdrender2d` | 3 | 1 | 4 | 8 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
@@ -226,7 +227,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
 | `scripter/scriptentitycam` | 3 | 0 | 0 | 3 |
 | `sound/asyncsys` | 3 | 0 | 5 | 8 |
-| `sound/soundsys` | 3 | 0 | 2 | 5 |
 | `util/comm/commendian` | 3 | 0 | 0 | 3 |
 | `util/consoleconfig` | 3 | 0 | 8 | 11 |
 | `visualfx/cheatfx` | 3 | 0 | 10 | 13 |
@@ -8635,7 +8635,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/graphicsman`
 
-48 matching, 0 partial, 1 not started (49 total)
+49 matching, 0 partial, 0 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8684,6 +8684,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGraphicsMan::getScreenTintOffsetG(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
 | `cGraphicsMan::setScreenTintOffsetB(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
 | `cGraphicsMan::getScreenTintOffsetB(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
+| `cGraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Matching | 100.00% | 32 |
 | `cGraphicsMan::SetScreenOffset(int, int)` | Matching | 87.50% | 32 |
 | `cGraphicsMan::GetScreenXOffset` | Matching | 83.33% | 24 |
 | `cGraphicsMan::GetScreenYOffset` | Matching | 83.33% | 24 |
@@ -9663,12 +9664,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/soundsys`
 
-3 matching, 0 partial, 2 not started (5 total)
+4 matching, 0 partial, 1 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002ADF58()` | Matching | 100.00% | 8 |
 | `cSoundSys::~cSoundSys(void)` | Matching | 96.04% | 112 |
+| `cSoundSys::SetMode(eSOUNDDEF_MODE)` | Matching | 91.67% | 48 |
 | `cSoundSys::SndRand` | Matching | 87.50% | 32 |
 
 ### `sound/speechsys`

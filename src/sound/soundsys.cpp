@@ -30,4 +30,10 @@ int cSoundSys::SndRand()
 #endif
 
 INCLUDE_ASM("sound/soundsys", SetMode__9cSoundSys14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+eSOUNDMANAGER_SETMODE cSoundSys::SetMode(eSOUNDDEF_MODE mode)
+{
+    return pManager->SetMode(mode);
+}
+#endif
 

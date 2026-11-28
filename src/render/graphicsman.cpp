@@ -384,4 +384,11 @@ float cGraphicsMan::getScreenTintOffsetB(eRenderStateQueryId id) const
 #endif
 
 INCLUDE_ASM("render/graphicsman", GetTexel__12cGraphicsManUiff13eGMFilterMode);
+#ifdef SKIP_ASM
+// Not implemented here: always returns opaque magenta.
+tARGB cGraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilterMode filter)
+{
+    return tARGB(1.0f, 1.0f, 0.0f, 1.0f);
+}
+#endif
 

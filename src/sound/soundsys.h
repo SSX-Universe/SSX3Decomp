@@ -3,23 +3,6 @@
 
 #include "common.h"
 
-// The platform's sound memory manager. Virtual order from the PSP build; parameters and return types of the
-// slots no decompiled code calls are unknown.
-class cSoundManager {
-public:
-    virtual void Init();
-    virtual int SetMode();
-    virtual void Shutdown();
-    virtual int AllocSoundMem(int size);
-    virtual void DeallocSoundMem(int soundMemHandle);
-    virtual void SetSoundMemLoadLimits(int soundMemHandle);
-    virtual void RestoreSoundMemLoadLimits();
-    // vtable pointer at 0x0
-};
-
-// Registers a function the sound library calls at 100 Hz (EA sound library, C code).
-extern "C" void SNDSYS_add100hzclient(void (*callback)());
-
 // The speaker mode the sound system runs in (PSP enum).
 enum eSOUNDDEF_MODE {
     keSOUNDDEF_MODE_MONO = 0,
@@ -34,6 +17,23 @@ enum eSOUNDMANAGER_SETMODE {
     keSOUNDMANAGER_SETMODE_RESTART = 1,
     keSOUNDMANAGER_SETMODE_SUCCESS = 2,
 };
+
+// The platform's sound memory manager. Virtual order from the PSP build; parameters and return types of the
+// slots no decompiled code calls are unknown.
+class cSoundManager {
+public:
+    virtual void Init();
+    virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
+    virtual void Shutdown();
+    virtual int AllocSoundMem(int size);
+    virtual void DeallocSoundMem(int soundMemHandle);
+    virtual void SetSoundMemLoadLimits(int soundMemHandle);
+    virtual void RestoreSoundMemLoadLimits();
+    // vtable pointer at 0x0
+};
+
+// Registers a function the sound library calls at 100 Hz (EA sound library, C code).
+extern "C" void SNDSYS_add100hzclient(void (*callback)());
 
 // The base of every sound system class, always inherited virtually (cSndPlayOpts, cBankManager...).
 // Size 0x8 as in the PSP build: the vtable pointer follows pManager. Virtual order from the PS2 vtable

@@ -138,8 +138,15 @@ struct tTVDisplayFormat { // size 0x14
 struct tInstanceRecord;
 struct tMaterialBlockRecord;
 
+enum eGMFilterMode {
+    GM_FILTER_NONE = 0,
+    GM_FILTER_LINEAR = 1,
+    GM_FILTER_NUMSTATES = 2,
+};
+
 class cGraphicsMan {
 public:
+    tARGB GetTexel(unsigned int texture, float u, float v, eGMFilterMode filter);
     void SetScreenOffset(int x, int y);
     void UploadTextures();
     int GetScreenXOffset();
