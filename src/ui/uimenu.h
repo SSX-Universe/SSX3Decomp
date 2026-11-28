@@ -1,5 +1,6 @@
 #ifndef UI_UIMENU_H
 #define UI_UIMENU_H
+#pragma interface
 
 #include "common.h"
 #include "ui/uithing.h"
@@ -10,7 +11,7 @@ class cUIScrollBar;
 class cList {
 public:
     cList();
-    virtual ~cList();
+    virtual ~cList() { destroyList(); }
 
     int size();
     cListNode* first();
@@ -30,6 +31,7 @@ public:
 // 0x74 (PSP 0x80).
 class cUIGroup : public cUIThing {
 public:
+    virtual ~cUIGroup() {}
     virtual cUIThing* getObjectByHashName(unsigned int hashName);
     virtual void updateLocale();
     virtual void render2D(float x, float y);

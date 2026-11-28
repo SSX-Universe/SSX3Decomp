@@ -81,6 +81,7 @@ struct tAttrScreen {
 
 class cUIScreen : public cListNode {
 public:
+    virtual ~cUIScreen();
     void setData(tUIScreenHeader* pHeader);
     void createAllObjects();
     cUIThing* createObjectByStruct(tUIBaseObject* data);
