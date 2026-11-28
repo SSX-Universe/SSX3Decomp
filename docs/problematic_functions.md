@@ -556,3 +556,12 @@ the clamp out by hand.
 Tried: `i++` and `++i`, the counter declared outside the loop, the bound read through the state pointer, the
 extent vector built by its constructor and member by member. The node pointer local before `getNash()` and the
 `const cMultiSplineModifierState*` local (retail keeps `this + 4` in a register) are both needed.
+
+## intersect/bxtree: Load__12bxSphereTreePUci
+
+- **Best:** 98.04% (`scripts/check_func.py intersect/bxtree Load__12bxSphereTreePUci`).
+- **Differs:** register allocation only: retail keeps the levels/compressed-tree pointer in a1 and the 0xC stride
+  in a0; ours swaps them (and v0/v1 around the final additions).
+- **Tried (about 15):** levels and count locals, byte-offset and tLevel-pointer arithmetic, one running byte cursor
+  (from data+0x70, or advanced through every MEM_copy).
+
