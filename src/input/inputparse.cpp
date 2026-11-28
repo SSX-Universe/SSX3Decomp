@@ -9,8 +9,6 @@
 
 INCLUDE_ASM("input/inputparse", __15cInputMapParserPCci);
 #ifdef SKIP_ASM
-// 98.06% by check_func only: byte-identical (splat shows the constant 0x108EC as D_108EC). See
-// docs/problematic_functions.md.
 cInputMapParser::cInputMapParser(const char* file, int length)
 {
     File = file;

@@ -52,19 +52,23 @@ def _symbol_address(name):
     if _sym_addrs is None:
         import os
         _sym_addrs = {}
-        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "symbol_addrs.txt")
-        try:
-            for line in open(path):
-                m = re.match(r"\s*(\S+)\s*=\s*(0x[0-9A-Fa-f]+);", line)
-                if m:
-                    _sym_addrs[m.group(1)] = int(m.group(2), 16)
-        except OSError:
-            pass
+        cfg = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config")
+        for fname in ("symbol_addrs.txt", "undefined_syms_auto.txt"):
+            try:
+                for line in open(os.path.join(cfg, fname)):
+                    m = re.match(r"\s*(\S+)\s*=\s*(0x[0-9A-Fa-f]+);", line)
+                    if m:
+                        _sym_addrs.setdefault(m.group(1), int(m.group(2), 16))
+            except OSError:
+                pass
     return _sym_addrs.get(name)
 
 
 def _same_raw_lo(a, b):
-    """retail `op rd, rs, 0xNNNN` against C++ `op rd, rs, %lo(symbol[+off])` with the same low 16 bits."""
+    """`op rd, rs, 0xNNNN` on one side against `op rd, rs, %lo(symbol[+off])` on the other with the same low 16
+    bits (splat leaves some retail %lo raw, and names some retail constants as symbols, e.g. D_108EC)."""
+    if LO_SYM.search(a) and not LO_SYM.search(b):
+        a, b = b, a
     m = LO_SYM.search(b)
     r = RAW_IMM_END.search(a.strip())
     if not m or not r or a[:r.start()].strip() != b[:m.start()].strip():
@@ -99,7 +103,8 @@ def compare(left, right):
             return False
         a, b = lr[i][0], rr[i][0]
         if _same_raw_lo(a, b):
-            data_renames.add((RAW_IMM_END.search(a.strip()).group(1), LO_SYM.search(b).group(0)))
+            raw, sym = (a, b) if LO_SYM.search(b) else (b, a)
+            data_renames.add((RAW_IMM_END.search(raw.strip()).group(1), LO_SYM.search(sym).group(0)))
             return True
         # retail names an object the C++ defines itself (or points inside a sized named object, splat's
         # name+0xNN) while the C++ refers to a section of its own object: a data rename like D_

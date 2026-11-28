@@ -393,13 +393,12 @@ INCLUDE_ASM("ai/ai", func_0012ADC0);
 
 INCLUDE_ASM("ai/ai", purgeComputerRiders__3cAI);
 #ifdef SKIP_ASM
-// 87.74%: retail has no null check on the rider before delete. See docs/problematic_functions.md.
 // Deletes each computer rider's cRider and clears the computer slots.
 void cAI::purgeComputerRiders()
 {
     for (int i = 0; i < NumberOfComputersAllocated; i++) {
         if (Computers[i]) {
-            delete static_cast<cRider*>(Computers[i]);
+            delete Computers[i];
         }
         Computers[i] = 0;
     }

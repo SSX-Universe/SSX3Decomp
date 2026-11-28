@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,640 | 24.09% |
-| Partial | 78 | 0.52% |
-| Not started | 11,389 | 75.39% |
+| Matching | 3,643 | 24.11% |
+| Partial | 73 | 0.48% |
+| Not started | 11,391 | 75.40% |
 | **Total** | **15,107** | |
 
-Code matched: 410,800 of 3,322,600 bytes (12.36%).
+Code matched: 411,384 of 3,322,600 bytes (12.38%).
 
 ## Per-file summary
 
@@ -36,11 +36,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `bx/bxstring` | 47 | 0 | 1 | 48 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
-| `input/inputparse` | 41 | 4 | 0 | 45 |
+| `input/inputparse` | 42 | 3 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `replay/replay` | 43 | 1 | 11 | 55 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
-| `ai/ai` | 35 | 1 | 24 | 60 |
+| `ai/ai` | 36 | 0 | 24 | 60 |
 | `be/beintplayer` | 36 | 0 | 20 | 56 |
 | `fe/fememcard` | 33 | 3 | 30 | 66 |
 | `fe/fepopup` | 34 | 2 | 46 | 82 |
@@ -158,7 +158,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `scripter/videngine` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
-| `visualfx/crowdrender2d` | 3 | 4 | 1 | 8 |
 | `visualfx/worldlightman` | 7 | 0 | 5 | 12 |
 | `ai/motion/wipeoutmotion` | 5 | 1 | 8 | 14 |
 | `animation/animdatabase` | 6 | 0 | 4 | 10 |
@@ -205,6 +204,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/datamanager` | 4 | 0 | 0 | 4 |
 | `sound/streamsys` | 4 | 0 | 25 | 29 |
 | `visualfx/aivisualeffectsman` | 4 | 0 | 1 | 5 |
+| `visualfx/crowdrender2d` | 3 | 1 | 4 | 8 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `ai/control/resetcontrol` | 3 | 0 | 0 | 3 |
@@ -602,6 +602,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetconfig` | 1 | 0 | 143 | 144 |
 | `fe/festatenetmainmenu` | 1 | 0 | 87 | 88 |
 | `fe/ovstatehiscorelist` | 1 | 0 | 0 | 1 |
+| `fe/ovstatenewrecord` | 1 | 0 | 13 | 14 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
@@ -5063,7 +5064,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-35 matching, 1 partial, 24 not started (60 total)
+36 matching, 0 partial, 24 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5074,6 +5075,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::updateAnimation` | Matching | 100.00% | 128 |
 | `cAI::isAILoadedAndReady` | Matching | 100.00% | 112 |
 | `func_0012A558()` | Matching | 100.00% | 8 |
+| `cAI::purgeComputerRiders` | Matching | 100.00% | 152 |
 | `cAI::purgeComputerActors` | Matching | 100.00% | 152 |
 | `cAI::purgeMissionRiders` | Matching | 100.00% | 152 |
 | `cAI::cleanupAfterRace` | Matching | 100.00% | 48 |
@@ -5100,7 +5102,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::cleanupActors` | Matching | 91.67% | 48 |
 | `cAI::setPodiumActorList(eBECharacters *)` | Matching | 91.67% | 48 |
 | `cAI::getPodiumActorList(eBECharacters *)` | Matching | 91.67% | 48 |
-| `cAI::purgeComputerRiders` | Partial | 87.74% | 152 |
 | `cAI::resolveRace` | Matching | 87.50% | 32 |
 | `AITick()` | Matching | 83.17% | 24 |
 
@@ -7121,7 +7122,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatenewrecord`
 
-0 matching, 0 partial, 14 not started (14 total)
+1 matching, 0 partial, 13 not started (14 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_001FD190(int)` | Matching | 98.59% | 216 |
 
 ### `fe/ovstatepause`
 
@@ -7236,7 +7241,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/inputparse`
 
-41 matching, 4 partial, 0 not started (45 total)
+42 matching, 3 partial, 0 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7273,7 +7278,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputMapParser::parseTerm` | Partial | 98.10% | 1376 |
 | `cInputMapParser::compileStatement(char const *, tInputOpCode *, int, eButtonModifiers)` | Matching | 98.08% | 208 |
 | `cInputPreProcessor::writeChar(char)` | Matching | 98.08% | 208 |
-| `cInputMapParser::cInputMapParser(char const *, int)` | Partial | 98.06% | 216 |
+| `cInputMapParser::cInputMapParser(char const *, int)` | Matching | 98.06% | 216 |
 | `cInputPreProcessor::readFile(char const *, char const *)` | Matching | 97.96% | 216 |
 | `cInputMapParser::parseProduct` | Partial | 97.39% | 368 |
 | `cInputMapParser::parseSum` | Partial | 97.33% | 360 |
@@ -10257,7 +10262,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/crowdrender2d`
 
-3 matching, 4 partial, 1 not started (8 total)
+3 matching, 1 partial, 4 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -10265,9 +10270,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_002DBA08(void*, int, int, eAnimPlayType*)` | Matching | 99.78% | 184 |
 | `func_002DB700(void*, int)` | Matching | 94.44% | 72 |
 | `func_002DB980(void*)` | Partial | 94.17% | 72 |
-| `func_002DB9C8(void *, void *)` | Partial | 8.75% | 64 |
-| `func_002DB890(int*)` | Partial | 2.33% | 240 |
-| `func_002DB748()` | Partial | 1.71% | 328 |
 
 ### `visualfx/cutscenetransitionman`
 

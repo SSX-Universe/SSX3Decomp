@@ -688,7 +688,7 @@ INCLUDE_ASM("fe/fepopup", onWidgetCreate__16cUIStateBuyPopupP8cUIThing);
 
 INCLUDE_ASM("fe/fepopup", onWidgetMenu__16cUIStateBuyPopupP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-// 56.30%: same result; retail tests event < 10, then event < 7 with movn. Not recorded yet.
+// 56.30%: same result; retail tests event < 10, then event < 7 with movn (see docs/problematic_functions.md).
 int cUIStateBuyPopup::onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event)
 {
     switch (event)

@@ -14,6 +14,10 @@ Add new entries at the bottom of the table, and put details in a section below i
 
 | Unit | Symbol | Best | Status | What differs |
 |---|---|---|---|---|
+| camera/race/racealgorithms | `updateRotation__21cLookAtChaseAlgorithmf` | 98.48% | equivalent | Register choice in two 128-bit copies; everything else matches |
+| fe/fepopup | `onWidgetMenu__16cUIStateBuyPopupP7cUIMenuUiUi` | 56.30% | equivalent | Same result; retail tests event < 10 and then event < 7 with a movn, ours compiles the cases as separate branches |
+| luno/lunotable | `writeToReplayFrame__CQ24luno10cLunoTableP14cBxReplayFramePCc` | 98.86% | equivalent | s4 and s5 are swapped (#2303) |
+| visualfx/crowdrender2d | `func_002DB980__FPv` | 94.17% | equivalent | Allocates a 0x20-byte object and constructs it from data; written with an invented `cMemMan_alloc` declaration instead of the placement new, which changes the call setup |
 | ai/rider | `renderLights__6cRider` | 74.58% | equivalent | Retail returns the loaded mIsRiderOnScreen (0) on the false path with `ld ra` in the delay slot, and sets v0 = 1 after the call; every form tried materialises the 0 or keeps the result in another register |
 | ai/control/handplantcontrol | `playHandplantAnim__17cHandplantControl14eHandplantModeQ222cHandplantControlState14eHandplantType` | 96.56% | equivalent | Retail stores the quaternion product to a second, never-read stack slot (0x0) before copying it to Orientation.Q (frame 0x90, ours 0x80); every other instruction matches. Tried a named local (init, assigned, chained, reference), a separate halfTurn local, a t3Vector axis local, a t4Vector or tPose temporary |
 | object/texflipmodifier | `setupTexFlip__16cTexFlipModifier` | 99.75% | equivalent | The three-short clear of the first material record: retail walks up from record+2, ours down from record+6 (same three stores of -1). An explicit *p++ pointer walks up but starts from a base at record+2 instead of record+0 (97.35%). Tried indexed and pointer forms, a down-counting k, an unsigned k, a record pointer or reference, an inline clear() |
@@ -22,10 +26,10 @@ Add new entries at the bottom of the table, and put details in a section below i
 | replay/frame | `saveBucket__7cReplayP15cReplayFramePtri` | 92.03% (94.02% before -fforce-addr) | equivalent | Same &TheBucketMan difference as applyBucket: retail computes it into a0 and copies it to s3; the compiled code builds a0 and s3 separately (4 bytes shorter), with the prologue saves ordered differently. Tried a pointer or reference declared before/after num.clear(), the first call made directly on TheBucketMan, no local, a const pointer, while and for loops, a two-int array header |
 | object/railmannode | `unloadSection__12cRailManNodeUi` | 95.84% | equivalent | Retail computes the rail entry's address twice (i*4 + node, then node + i*4) and uses beq with the second addu in the delay slot; the compiled code shares one address and uses beql. Tried nesting, continue, a local node, a tResourceID copy and an entry pointer |
 | ai/motion/wipeoutmotion | `stepAirMotion__14cWipeoutMotion` | 94.43% | equivalent | The blend rate clamped to one tick: retail shares the TimeWarp load, divides in one arm and multiplies by 59.999996 (1/(1/60)) in the other. `TimeWarp / (cond ? left : 1/60)` reaches 97.60% but divides in that arm (may differ by rounding). Tried: if/else, ternaries with and without a timeLeft local, a reciprocal form, >?, fMax, the expression inside the call |
-| util/menu | `render__13cEnumMenuItemRC5tRect` | 78.47% | equivalent | Loop layout: retail enters the loop through a jump to the test and hoists `%hi` of the "-- Invalid --" string above the loop |
+| util/menu | `render__13cEnumMenuItemRC5tRect` | 78.61% | equivalent | Loop layout: retail enters the loop through a jump to the test and hoists `%hi` of the "-- Invalid --" string above the loop |
 | input/inputparse | `parseSum__15cInputMapParser` | 97.33% | equivalent | Copy of the new node pointer: retail builds the node in v0 and moves it to s1; the compiled code goes through v1 |
 | input/inputparse | `parseProduct__15cInputMapParser` | 97.39% | equivalent | Same new-node copy difference as parseSum |
-| input/inputparse | `parseTerm__15cInputMapParser` | 97.83% | equivalent | Which register carries node-type constants and the return value at the node-building returns |
+| input/inputparse | `parseTerm__15cInputMapParser` | 98.10% | equivalent | Which register carries node-type constants and the return value at the node-building returns |
 | util/menu | `input__14cAngleMenuItem` | 97.83% | equivalent | FPU register numbering in the step/clamp block; same family as cFloatMenuItem::input |
 | main/memcard | `managerDeviceSelectUpdate__17cMCOverlayManager` | 92.93% | equivalent | The "not initialising" test: retail compares the state with `xori`/`beqz` per value, ours with `li`/`beq` |
 | main/memcard | `UpdateLoad__17cMCOverlayManager` | 96.74% | equivalent | Retail reads mCurrDeviceStateLast into v0 then copies it to v1, and tests the Load state with `xori`; ours loads into v1 and uses `li`/`beq` |
@@ -33,7 +37,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | main/memcard | `UpdateReadingCard__17cMCOverlayManager` | 95.85% | equivalent | Same device-state register pattern as UpdateLoad |
 | main/memcard | `OnHighlightNextDevice__17cMCOverlayManager` | 97.44% | equivalent | The `mMaxDevices == -1` early return: retail branches to the shared epilogue, ours restores s0 in the delay slot. Tried for(;;)/while(true), operand order of the final compare |
 | main/memcard | `OnHighlightPrevDevice__17cMCOverlayManager` | 93.59% | equivalent | Loop entry: retail jumps into the loop with `s2 = 1` set in the branch delay slot; ours sets s2 before. Same attempts as OnHighlightNextDevice |
-| fe/ovstatenewrecord | `func_001FD190__Fi` | 95.98% | equivalent | Same `getFELocale()->getStringByHash()` register pattern as cMCOverlayManager::GetTitleString. Tried a shared name variable, the inline getString, a local and a base-class pointer, and a result variable |
 | fe/festatebigradio | `updatePlayListCheckMarks__19cFEStateRequestLine` | 88.76% | equivalent | Same size; only the row test block differs: ours schedules `li a1,1` and the loop increment above the branch and keeps the icon in a2 (retail a3). Tried: index local, the sum written twice, reversed compare, swapped operands, continue form, a song getter, unsigned song, setVisible before reading the song (worse) |
 | fe/fememcard | `callbackSaveFileCorrupt__10cFEMemCard` | 97.79% | equivalent | The locale-call pattern is gone since -fforce-addr. Only the three argument moves around the sprintf call are in a different order (retail a1, a2, a0 in the delay slot). Tried: a format local, getStringByHash written out, deviceName declared before message |
 | object/flexbridgenode | `updateIntersectInfo__15cFlexBridgeNodeR14tIntersectInfo` | 95.35% | equivalent | Same VU0 sequence; retail's frame is 0x10 smaller (it reuses the slot of the XAxis * W temporary for the arm vector and the position's slot for the velocity) and keeps the XAxis address in a register. Tried (10): an index and nodes local (needed for the load order), reusing the position or a named arm vector, uninitialised declarations, one declaration statement, const reference bindings, the whole cross term inline |
@@ -42,7 +45,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | render/font | `purge__5cFont` | 87.46% | equivalent | Retail tests Glyphs with a beql that loads TextureID in its delay slot and again after the delete, then stores 0x4 and 0x0 back to back; ours loads it once and puts the 0x0 store in the bltz delay slot. Tried (7): explicit null test or plain delete[], both store orders, TextureID in a local before or after the stores, getTextureID(), an early return, a graphics manager local |
 | ai/rider | `EulerToQuat__6cRiderR11tQuaternionfff` | 90.07% | equivalent | Same products and sums; only the float register assignment differs. Tried (1): the PS2 grouping (cy*cx and sy*sx shared) |
 | ai/rider | `rotateOrientation__6cRiderRC8t4Vectorf` | 85.39% | equivalent | Retail builds the rotation quaternion at sp+0x10 and swaps which saved register holds this/axis; the VU0 product and the call match. Tried (2): tquat local, t4Vector local cast to tquat |
-| ai/rider | `putAtStartpoint__6cRideri14tPathStartType` | 84.54% | equivalent | Retail rebuilds the direction vector's address (sp+0x10) at the putAt call; ours keeps it in a saved register, which grows the frame by 0x10. Tried (2): constructor form, assignment form |
 | main/sectionman | `activate__11cSectionMan13eBELocationID15eSectionManMode` | 98.23% | equivalent | Only the `sky != 49` test after setSky differs: retail does `xori v0,s6,0x31; beqz`, ours `li v0,0x31; beq` (one instruction shorter). Everything else matches with `int sky = 49; if (...)`, which may help load too. Tried: bool and int locals, inline predicates, `sky ^ 49`, `== false` forms and ternary sky declarations; separate locals get hoisted above the loop |
 | main/sectionman | `load__11cSectionMan13eBELocationID15eSectionManMode` | 92.90% | equivalent | Retail keeps the sky default (0x31) and the loop constants in s5-s7 and builds the -1 compare differently; ours shifts the saved registers by one. Tried (3): mode in place or a new variable, the sky default as if or ternary |
 | fe/fememcard | `checkNextAvailableDevice__10cFEMemCardP17cMCOverlayManagerib` | 68.07% | equivalent | Retail: step = movn(1, -1, previous), then the -1/1 results in branch delay slots. Tried (6): step as ternary/variable/if, combined or separate range tests, a result variable, a ternary return |
@@ -92,7 +94,7 @@ fact.** Review these when more evidence turns up (another EA game's source or he
 
 ## util/menu: render__13cEnumMenuItemRC5tRect
 
-- **Best:** 78.47%, from a `while (i != NumTags)` loop that takes `&Tags[i++]` (`scripts/check_func.py util/menu render__13cEnumMenuItemRC5tRect`).
+- **Best:** 78.61%, from a `while (i != NumTags)` loop that takes `&Tags[i++]` (`scripts/check_func.py util/menu render__13cEnumMenuItemRC5tRect`).
 - **Differs:** retail starts with `b <test>` and a `lui` of the "-- Invalid --" string in its delay slot, so the
   loop test isn't duplicated before the loop and the string's `%hi` is hoisted out of it. The compiled
   versions copy the test to the top (`lw NumTags; beqz`) and load the string after the loop. Register
@@ -117,7 +119,7 @@ fact.** Review these when more evidence turns up (another EA game's source or he
 
 ## input/inputparse: parseTerm__15cInputMapParser
 
-- **Best:** 97.83%. Behaves the same.
+- **Best:** 98.10%. Behaves the same.
 - **Found:** a `const char* name = TokenText` local, the unexpected-identifier error after an
   `if (identifier) { ... }` block, and one `node` variable for the whole function each moved it closer.
 - **Differs:** at the returns that build a node, retail puts the node-type constant in v0 and copies the node
@@ -241,12 +243,6 @@ array and returns how many. Same behaviour and structure; retail allocates the l
 (and keeps both a record pointer and its next value). Tried: indexing `mEntityDatabase[i]` (86%), walking a
 record pointer (88.4%).
 
-## scripter/ssxscriptengine: DoSkip__8tNISList (98.43%)
-
-Skips the playing NIS script when its entry allows it and drops the pending request or video for the next
-one. Same behaviour; the only difference is the register holding the -1 written to `entry->scriptHandle`
-(v1 in retail, v0 here). Tried: inverting the IsVideo branch (81.7%).
-
 ## fe/ovstates: onWidgetMenu__15cOVState_REPLAYP7cUIMenuUiUi (88.5%)
 
 Returns 0x101 (cUIState::onWidgetMenu's value, inlined) for events 2-5 while the popup menu is up, else 0.
@@ -311,26 +307,12 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | ai/computer.cpp:77 | `27.77778f` | 0x41DE38E5 | km/h to cm/s, one ulp above `100.0f / 3.6f` (0x41DE38E4, which object/parentmodifier.cpp matches); 250/9, 1000/36, 1/0.036f and 100*(1/3.6f) all give E4, so no shared kph2cps yet |
 | ai/rider.cpp (getMass) | `1.5003352f` | 0x3FC00AFC | collision toughness scale in cRider::getMass; not a round value or a simple ratio found yet |
 
-## ai/ai: purgeComputerRiders__3cAI, purgeComputerActors__3cAI, purgeMissionRiders__3cAI (87.74%)
-
-Each loops over an array (`Computers` 0x48, `Actors` 0x5C, `MissionRiders` 0x70) and, for a non-null entry,
-runs the virtual deleting destructor (flags 3) of the cRider at entry+0x18. Retail tests only the entry; the
-compiler's `delete` always adds its own null check on the rider, which is the only difference (8 bytes).
-Tried on purgeComputerRiders: `delete p` (87.74%), through a pointer local (87.74%), through a cBeing* local
-(84%), `delete &*p` (92%, longer), an inline `delete this` member (87.74%), `p->~cRider(); operator delete(p)`
-(92% on current main, longer; through a local 83%). An explicit destructor call through a reference
-(`cRider& r = *p; r.~cRider();`) reaches 99.97% but passes flags 2, so it would not free the rider. The PSP
-build deletes the array entry itself (cComputer has a vtable there), so the PS2 class relationship may differ.
-
 ## addSpaceHash__13cFlexRailNode (object/flexrailnode, 0x00348B90), 97%
 Only the order of three stores differs. Retail: FlexNode (0xC of the new node), type (0x8), then Node
 (0x54 of the rail, in the delay slot of the getNash call). Ours: type, Node, FlexNode. Tried: base-class
 versus body assignment of type, either statement order, member initialiser, assigning the fields after
 `new`, a local pointer, int/void* member types, a ctor that links itself, setter by reference.
 
-## cInputMapParser::cInputMapParser (input/inputparse, 0x00321428)
-
-check_func reports 98.06%, but the code is byte-identical to retail. The one difference is false symbolization: splat reads the offset 0x108EC (lui 1, then addiu 0x8EC; word 0x24A608EC) as the address D_108EC (config/undefined_syms_auto.txt), so objdiff compares a relocation with an immediate.
 ## InitLocale__11cLocaleFilePCcc (util/localefile)
 
 97.5%, same behaviour. Retail loads the first chunk offset into a0 (we get v1), and then loads mNumEntries into v1 and
@@ -402,12 +384,6 @@ Same behaviour. Only the `mState < kGameComm_GameOver` part differs: retail clea
 plain expression, `!(a && b)`, `!(state >= GameOver)`, `state <= GameActive`, `? true : false`, `!= false`,
 ternaries over the whole condition, if/else forms, a local `bool` flag and an inline helper (all 79-90%, or
 no better than 93.98%).
-## cSectionMan::activateSection (main/sectionman, `activateSection__11cSectionMan12eBESectionID`): 98.56%
-
-check_func reports four rows (apart from the trailing nop), but the instruction words are the same: where a
-case reuses the `lui` of `mSectionMap` from a register, splat leaves the low half as the number 0x2168, while
-ours is `%lo(_11cSectionMan$mSectionMap)` (0x00442168), so objdiff compares an immediate with a relocation.
-
 ## intersect/tree: TransformRel__10SphereTreeRC8t4Matrixf
 
 - **Best:** 99.32% (`scripts/check_func.py intersect/tree TransformRel__10SphereTreeRC8t4Matrixf`).

@@ -262,7 +262,6 @@ INCLUDE_ASM("scripter/ssxscriptengine", Update__8tNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", DoSkip__8tNISList);
 #ifdef SKIP_ASM
-// 98.43%: one register differs (the -1 stored to scriptHandle). See docs/problematic_functions.md.
 // Skips the playing script if its entry allows it (control bit 0): sets up the next script and drops the
 // request or video that was pending for it.
 void tNISList::DoSkip()
