@@ -15,6 +15,7 @@
 #include "sound/ssxaudio.h"
 #include "fe/fecustom.h"
 #include "be/beintplayer.h"
+#include "util/bxustr.h"
 
 INCLUDE_ASM("fe/festaterewards", handleQuickKeyPress__14cKeyboardPopupi);
 
@@ -208,7 +209,38 @@ INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_updateRow);
 
 INCLUDE_ASM("fe/festaterewards", func_001D0B00);
 
-INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_updatePageNumber);
+INCLUDE_ASM("fe/festaterewards", func_001D0BC8__25cFEStateRewardGalleryBase);
+#ifdef SKIP_ASM
+// Writes the "page x of y" line (blank without the localised format) and shows the shoulder button prompts
+// when there is more than one page.
+// 97.32%: the locale-call register pattern (see docs/problematic_functions.md).
+void cFEStateRewardGalleryBase::func_001D0BC8()
+{
+    if (mpPageNumberText) {
+        cUILocaleInterface* locale = mpScreen->getEngine()->getLocaleInterface();
+        if (locale) {
+            unsigned short* format = locale->getStringByHash(GetHashValue32("kT_OVRCMNPageOf"));
+            if (format) {
+                unsigned short text[104];
+                int numPages = (mNumRows + mMaxRewardRows - 1) / mMaxRewardRows;
+                int page = (mFirstVisibleRow + mMaxRewardRows - 1) / mMaxRewardRows + 1;
+                sprintf(text, format, page, numPages);
+                mpPageNumberText->setUnicodeString(text);
+                cUIThing* prompt = mpScreen->getObjectByHashName(GetHashValue32("R1_ps2"));
+                if (prompt) {
+                    prompt->setVisible(numPages >= 2);
+                }
+                prompt = mpScreen->getObjectByHashName(GetHashValue32("L1_ps2"));
+                if (prompt) {
+                    prompt->setVisible(numPages >= 2);
+                }
+                return;
+            }
+        }
+        mpPageNumberText->setAsciiString("");
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D0D30);
 
