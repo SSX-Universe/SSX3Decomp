@@ -359,6 +359,65 @@ unsigned int cDynamicMemMan::dlmalloc_usable_size(void* ptr)
 #endif
 
 INCLUDE_ASM("bx/dlmall", dlmallinfo__14cDynamicMemMan);
+#ifdef SKIP_ASM
+// dlmalloc 2.7's mALLINFo.
+struct mallinfo cDynamicMemMan::dlmallinfo()
+{
+    malloc_state* av = static_cast<malloc_state*>(MallocState);
+    struct mallinfo mi;
+    int i;
+    malloc_chunk* b;
+    malloc_chunk* p;
+    unsigned int avail;
+    unsigned int fastavail;
+    int nblocks;
+    int nfastblocks;
+
+    if (av->top == 0) {
+        malloc_consolidate(av);
+    }
+
+    // The top chunk always exists.
+    avail = av->top->size & ~SIZE_BITS;
+    nblocks = 1;
+
+    nfastblocks = 0;
+    fastavail = 0;
+    for (i = 0; i < 11u; ++i) {
+        for (p = av->fastbins[i]; p != 0; p = p->fd) {
+            ++nfastblocks;
+            fastavail += p->size & ~SIZE_BITS;
+        }
+    }
+    avail += fastavail;
+
+    for (i = 1; i < 96; ++i) {
+        b = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(&av->bins[i << 1]) - 8);
+        for (p = b->bk; p != b; p = p->bk) {
+            ++nblocks;
+            avail += p->size & ~SIZE_BITS;
+            if (p == p->bk->bk) {
+                break;
+            }
+            if (p == p->bk && p != b) {
+                break;
+            }
+        }
+    }
+
+    mi.smblks = nfastblocks;
+    mi.ordblks = nblocks;
+    mi.fordblks = avail;
+    mi.uordblks = av->sbrked_mem - avail;
+    mi.arena = av->sbrked_mem;
+    mi.hblks = av->n_mmaps;
+    mi.hblkhd = av->mmapped_mem;
+    mi.fsmblks = fastavail;
+    mi.keepcost = av->top->size & ~SIZE_BITS;
+    mi.usmblks = av->max_total_mem;
+    return mi;
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", func_0031FE28__Fv);
 #ifdef SKIP_ASM
