@@ -25,8 +25,14 @@ struct tAnimID;
 class cFERider {
 public:
     unsigned int getAnimFilter() const { return mAnimFilter; }
+    // Looks up the skeleton index of each bone the front end uses (parts 0 the rider, 1 the board).
+    void initBoneMap();
 
-    /* 0x000 */ char Unknown000[0xCD8];
+    /* 0x000 */ char Unknown000[0x8];
+    /* 0x008 */ cAnimModel* mpAnimModel;
+    /* 0x00C */ char Unknown00C[0xC70];
+    /* 0xC7C */ int mBoneMap[14];
+    /* 0xCB4 */ char UnknownCB4[0x24];
     /* 0xCD8 */ unsigned int mAnimFilter;
 };
 
