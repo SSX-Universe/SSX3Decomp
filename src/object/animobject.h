@@ -42,6 +42,7 @@ public:
     virtual void expire(const bool runScript);
     virtual bool isComplete();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void signal(int signal, float value);
 };
 
 #endif /* OBJECT_ANIMOBJECT_H */
