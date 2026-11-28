@@ -124,6 +124,7 @@ class cUIEngine {
 public:
     cUIEngine();
     ~cUIEngine();
+    void render2D();
     bool loadFile(const char* pName);
     const tUIHeaderBlock* getHeaderBlock() const { return reinterpret_cast<const tUIHeaderBlock*>(mpData); }
     char* getAnimBlock() const { return mpData + getHeaderBlock()->mAnimBlockOffset; }
