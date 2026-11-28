@@ -27,6 +27,7 @@ public:
     virtual void snapCurrent();
 
     cCameraAlgoList* getAlgorithmList() const { return AlgorithmList; }
+    void setInput(cInput* input) { Input = input; }
     void clearAlgorithms();
 
     /* 0x00 */ eCamControllerType Type;

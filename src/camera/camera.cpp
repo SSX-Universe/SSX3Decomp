@@ -8,6 +8,8 @@
 #include "eamath.h"
 #include "replay/replay.h"
 #include "camera/cameracontroller.h"
+#include "camera/cameratarget.h"
+#include "ai/ai.h"
 #include "camera/trigger/cameratriggerman.h"
 
 INCLUDE_ASM("camera/camera", __13cSimpleCamera);
@@ -152,6 +154,39 @@ cCamera::~cCamera()
 #endif
 
 INCLUDE_ASM("camera/camera", init__7cCamerafffi);
+#ifdef SKIP_ASM
+// Sets the view's limits and puts its chase camera on the view's rider.
+void cCamera::init(float view, float nearPlane, float farPlane, int viewIndex)
+{
+    MaxView = view;
+    MinNear = nearPlane;
+    MaxFar = farPlane;
+    ViewIndex = viewIndex;
+    LastGroundMove = 0.0f;
+    ManualController->setInput(SSXApp->getInput(0));
+    ManualController->setCurrentAlgorithmType(CAMERA_ALGORITHM_MANUAL);
+    ChaseController->setInput(SSXApp->getInput(viewIndex));
+    cRiderCameraTarget* target = new ("RiderCameraTarget", 0, 0) cRiderCameraTarget;
+    target->setRider(SSXApp->getGame()->getAI()->getRider(viewIndex));
+    ChaseController->setTarget(target);
+    ChaseController->switchCamera_Volume(CAMERA_ALGORITHM_CHASE_PREFERRED, 0, 1.0f);
+    ResultAlgorithm.setTarget(target);
+    snapResultAlgorithm();
+    MaxShakeVariance = 0.0f;
+    DoingCamShake = false;
+    DoingCamShakeLastFrame = false;
+    switch (viewIndex) {
+    case 0:
+        StreamFocusID = 0;
+        break;
+    case 1:
+        StreamFocusID = 1;
+        break;
+    }
+    bStreamIsReady = false;
+    ScriptController->setInput(SSXApp->getInput(0));
+}
+#endif
 
 INCLUDE_ASM("camera/camera", update__7cCamera);
 #ifdef SKIP_ASM
