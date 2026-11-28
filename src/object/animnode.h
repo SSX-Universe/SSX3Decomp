@@ -43,6 +43,7 @@ public:
     virtual void updateRootTransform();
     virtual void cacheFrame(); // vtable slot 52
     void setAnimMeshCache();
+    bool frameUpdate();
 
     /* 0x40 */ int NumAnimMeshes;
     /* 0x44 */ t4Matrix* AnimMats;

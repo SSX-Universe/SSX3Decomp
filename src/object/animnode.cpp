@@ -1,4 +1,5 @@
 #include "common.h"
+#include "util/objectinterface.h"
 #include "bx/memman.h"
 #include "object/animnode.h"
 #include "object/instancenode.h"
@@ -141,6 +142,14 @@ INCLUDE_ASM("object/animnode", updateIntersectInfo__9cAnimNodeR14tIntersectInfo)
 INCLUDE_ASM("object/animnode", func_0034E798);
 
 INCLUDE_ASM("object/animnode", frameUpdate__9cAnimNode);
+#ifdef SKIP_ASM
+// Runs the instance's frame update script; false once the script has replaced this node.
+bool cAnimNode::frameUpdate()
+{
+    cObjectInterface::runFrameUpdateScript(Instance);
+    return Instance->m_pActiveNode == this;
+}
+#endif
 
 INCLUDE_ASM("object/animnode", frameUpdateEvent__9cAnimNodef);
 #ifdef SKIP_ASM

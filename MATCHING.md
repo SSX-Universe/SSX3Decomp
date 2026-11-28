@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,894 | 25.78% |
+| Matching | 3,895 | 25.78% |
 | Partial | 82 | 0.54% |
-| Not started | 11,131 | 73.68% |
+| Not started | 11,130 | 73.67% |
 | **Total** | **15,107** | |
 
-Code matched: 435,264 of 3,330,556 bytes (13.07%).
+Code matched: 435,328 of 3,330,556 bytes (13.07%).
 
 ## Per-file summary
 
@@ -135,6 +135,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/appman` | 9 | 0 | 9 | 18 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
 | `main/ssxapp` | 9 | 0 | 8 | 17 |
+| `object/animnode` | 9 | 0 | 5 | 14 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `ui/uianimation` | 9 | 0 | 3 | 12 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
@@ -144,7 +145,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintecon` | 5 | 3 | 8 | 16 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
-| `object/animnode` | 8 | 0 | 6 | 14 |
 | `object/parentmodifier` | 8 | 0 | 5 | 13 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
@@ -25773,7 +25773,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animnode`
 
-8 matching, 0 partial, 6 not started (14 total)
+9 matching, 0 partial, 5 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25785,6 +25785,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimNode::updateRootTransform` | Matching | 97.06% | 136 |
 | `cAnimNode::frameUpdateEvent(float)` | Matching | 96.63% | 120 |
 | `cAnimNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 96.43% | 112 |
+| `cAnimNode::frameUpdate` | Matching | 93.75% | 64 |
 
 ### `object/animobject`
 
