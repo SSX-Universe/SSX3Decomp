@@ -187,27 +187,75 @@ void cDynamicMemMan::malloc_consolidate(malloc_state* av)
 }
 #endif
 
-INCLUDE_ASM("bx/dlmall", func_0031F018);
+INCLUDE_ASM("bx/dlmall", dlrealloc__14cDynamicMemManPvUi);
 
 INCLUDE_ASM("bx/dlmall", dlmemalign__14cDynamicMemManUiUi);
 
 INCLUDE_ASM("bx/dlmall", dlmemalignhdr__14cDynamicMemManUiUiUi);
 
-INCLUDE_ASM("bx/dlmall", func_0031F718);
+INCLUDE_ASM("bx/dlmall", dlcalloc__14cDynamicMemManUiUi);
 
-INCLUDE_ASM("bx/dlmall", func_0031F7F0);
+INCLUDE_ASM("bx/dlmall", dlcfree__14cDynamicMemManPv);
+#ifdef SKIP_ASM
+void cDynamicMemMan::dlcfree(void* mem)
+{
+    dlfree(mem);
+}
+#endif
 
-INCLUDE_ASM("bx/dlmall", func_0031F810);
+INCLUDE_ASM("bx/dlmall", dlindependent_calloc__14cDynamicMemManUiUiPPv);
+#ifdef SKIP_ASM
+void** cDynamicMemMan::dlindependent_calloc(unsigned int n, unsigned int elemSize, void** chunks)
+{
+    unsigned int size = elemSize;
+    return iCOMALLOc(n, &size, 3, chunks);
+}
+#endif
 
-INCLUDE_ASM("bx/dlmall", func_0031F838);
+INCLUDE_ASM("bx/dlmall", dlindependent_comalloc__14cDynamicMemManUiPUiPPv);
+#ifdef SKIP_ASM
+void** cDynamicMemMan::dlindependent_comalloc(unsigned int n, unsigned int* sizes, void** chunks)
+{
+    return iCOMALLOc(n, sizes, 0, chunks);
+}
+#endif
 
-INCLUDE_ASM("bx/dlmall", func_0031F858);
+INCLUDE_ASM("bx/dlmall", iCOMALLOc__14cDynamicMemManUiPUiiPPv);
 
-INCLUDE_ASM("bx/dlmall", func_0031FAA8);
+INCLUDE_ASM("bx/dlmall", dlvalloc__14cDynamicMemManUi);
+#ifdef SKIP_ASM
+void* cDynamicMemMan::dlvalloc(unsigned int bytes)
+{
+    malloc_state* av = static_cast<malloc_state*>(MallocState);
+    if (av->max_fast == 0) {
+        malloc_consolidate(av);
+    }
+    return dlmemalign(av->pagesize, bytes);
+}
+#endif
 
-INCLUDE_ASM("bx/dlmall", func_0031FB00);
+INCLUDE_ASM("bx/dlmall", dlpvalloc__14cDynamicMemManUi);
+#ifdef SKIP_ASM
+void* cDynamicMemMan::dlpvalloc(unsigned int bytes)
+{
+    malloc_state* av = static_cast<malloc_state*>(MallocState);
+    if (av->max_fast == 0) {
+        malloc_consolidate(av);
+    }
+    unsigned int pagesz = av->pagesize;
+    return dlmemalign(pagesz, (bytes + pagesz - 1) & ~(pagesz - 1));
+}
+#endif
 
-INCLUDE_ASM("bx/dlmall", func_0031FB68);
+INCLUDE_ASM("bx/dlmall", dlmalloc_trim__14cDynamicMemManUi);
+#ifdef SKIP_ASM
+int cDynamicMemMan::dlmalloc_trim(unsigned int pad)
+{
+    malloc_state* av = static_cast<malloc_state*>(MallocState);
+    malloc_consolidate(av);
+    return sYSTRIm(pad, av);
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", dlmalloc_usable_size__14cDynamicMemManPv);
 #ifdef SKIP_ASM
@@ -234,7 +282,7 @@ INCLUDE_ASM("bx/dlmall", func_0031FE28__Fv);
 void func_0031FE28() {}
 #endif
 
-INCLUDE_ASM("bx/dlmall", func_0031FE30);
+INCLUDE_ASM("bx/dlmall", dlmallopt__14cDynamicMemManii);
 
 INCLUDE_ASM("bx/dlmall", __14cDynamicMemMan);
 #ifdef SKIP_ASM

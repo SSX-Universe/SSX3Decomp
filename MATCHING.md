@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,473 | 22.99% |
+| Matching | 3,479 | 23.03% |
 | Partial | 98 | 0.65% |
-| Not started | 11,536 | 76.36% |
+| Not started | 11,530 | 76.32% |
 | **Total** | **15,107** | |
 
-Code matched: 366,664 of 3,322,488 bytes (11.04%).
+Code matched: 367,040 of 3,322,488 bytes (11.05%).
 
 ## Per-file summary
 
@@ -82,6 +82,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/avalanche` | 19 | 0 | 21 | 40 |
 | `world/chunkresolve` | 18 | 1 | 6 | 25 |
 | `be/beintreward` | 18 | 0 | 14 | 32 |
+| `bx/dlmall` | 17 | 1 | 13 | 31 |
 | `object/flagnode` | 18 | 0 | 9 | 27 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
 | `world/world` | 16 | 0 | 3 | 19 |
@@ -109,7 +110,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uidef` | 12 | 1 | 2 | 15 |
 | `ui/uistatestack` | 11 | 2 | 9 | 22 |
 | `be/beintoption` | 12 | 0 | 4 | 16 |
-| `bx/dlmall` | 11 | 1 | 19 | 31 |
 | `fe/feasyncfile` | 12 | 0 | 2 | 14 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
@@ -6273,19 +6273,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/dlmall`
 
-11 matching, 1 partial, 19 not started (31 total)
+17 matching, 1 partial, 13 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cDynamicMemMan::malloc_consolidate(malloc_state *)` | Matching | 100.00% | 304 |
+| `cDynamicMemMan::dlindependent_calloc(unsigned int, unsigned int, void **)` | Matching | 100.00% | 40 |
+| `cDynamicMemMan::dlindependent_comalloc(unsigned int, unsigned int *, void **)` | Matching | 100.00% | 32 |
+| `cDynamicMemMan::dlvalloc(unsigned int)` | Matching | 100.00% | 88 |
+| `cDynamicMemMan::dlmalloc_trim(unsigned int)` | Matching | 100.00% | 80 |
 | `cDynamicMemMan::dlmalloc_usable_size(void *)` | Matching | 100.00% | 104 |
 | `func_0031FE28()` | Matching | 100.00% | 8 |
 | `cDynamicMemMan::cDynamicMemMan(void)` | Matching | 100.00% | 24 |
 | `cDynamicMemMan::dlmorecore(long)` | Matching | 100.00% | 96 |
 | `cDynamicMemMan::sYSTRIm(unsigned int, malloc_state *)` | Matching | 98.75% | 320 |
 | `cDynamicMemMan::init(void *, unsigned int)` | Matching | 96.67% | 120 |
+| `cDynamicMemMan::dlpvalloc(unsigned int)` | Matching | 96.15% | 104 |
 | `cDynamicMemMan::dlfree(void *)` | Partial | 95.03% | 392 |
 | `cDynamicMemMan::~cDynamicMemMan(void)` | Matching | 90.00% | 40 |
+| `cDynamicMemMan::dlcfree(void *)` | Matching | 87.50% | 32 |
 | `cDynamicMemMan::allocAlign(unsigned int, unsigned int)` | Matching | 87.50% | 32 |
 | `cDynamicMemMan::allocAlignHdr(unsigned int, unsigned int, unsigned int)` | Matching | 87.50% | 32 |
 | `cDynamicMemMan::free(void *)` | Matching | 87.50% | 32 |
