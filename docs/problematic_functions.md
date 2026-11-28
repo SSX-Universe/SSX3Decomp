@@ -567,3 +567,8 @@ as the racealgorithms partial.
 
 Tried: a `cRider*` local (with and without reading RiderAnim through it), the argument in a local (much
 worse, 81.6%), and `2.0f * (...)` operand order.
+## cBlockMan::func_00316A48 (bx/blockman, 0x00316A48), 96.42%
+`func_00316A48__9cBlockManiPC21tUnknownBlockPoolDesci`: only the free-list loop differs. Retail keeps the block
+size in $t0 and copies it to $a1 as the loop's stride; ours uses $a1 directly, so it is one instruction shorter
+and the following registers shift. Tried: index, pointer-stepping and inline-helper loop forms, a separate
+stride local, a cached loop bound, and the order of the statements before the loop.
