@@ -164,13 +164,14 @@ public:
     int maxHighlights(bool allPlayers) const;
     void writeCheckSumStart();
     void eventReset(int index);
+    void eventChapter(int index, int chapter);
 
     /* 0x000 */ tReplayState State;
     /* 0x004 */ tReplayState SaveState;
     // PSP names; the PS2 bools are 4 bytes and cReplayFrame is 0x38, so from Frames on the offsets differ.
     /* 0x008 */ int MaxFrames;
     /* 0x00C */ int MaxPlayerHighlights;
-    /* 0x010 */ char Unknown010[0x4];
+    /* 0x010 */ int MaxChapters;
     /* 0x014 */ int FrameBlockSize;
     /* 0x018 */ int SaveFrameTicks;
     /* 0x01C */ char Unknown01C[0xC];

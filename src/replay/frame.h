@@ -45,6 +45,7 @@ public:
     int getFrameStartTick() const { return FrameStartTick; }
     void setHighlight(int player) { FrameType.Highlights |= 1 << player; }
     void resetHighlight(int player) { FrameType.Highlights &= ~(1 << player); }
+    void setChapter(int player) { FrameType.Chapter |= 1 << player; }
 
     /* 0x14 */ cReplayFrame* Next;
     /* 0x18 */ cReplayFrame* Prev;
