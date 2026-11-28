@@ -82,6 +82,7 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
     virtual void updateRootTransform();
     void restoreOverlapSystem();
+    virtual void updateOverlapSystem();
     void update();
     void render();
     void updateNodes();

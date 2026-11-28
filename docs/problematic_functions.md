@@ -657,3 +657,11 @@ reference local for ZAxis, locals for the scaled vector, the difference, the dot
   next entry pointer in s4; the compiled code has them the other way round. Everything else matches.
 - **Tried:** value as a reference or pointer local (needed to get from 88% to 98.86%), index and value locals in
   either order, for and while forms, either increment order, one shared counter, indexing Entries by i.
+## object/splinemodifier: `updateOverlapSystem__20cMultiSplineModifier` (94.55%)
+
+Behaves like retail, same size. Only the order of three instructions at the top of the loop differs (the NodeInst
+load, the `i++` and the second oldBox store). Tried: Radius read before or after the oldBox copy, no radius local,
+chained assignment, t4Vector constructor, a box or matrix reference, an instance local, member-wise oldBox copy,
+copy assignment, ++i. The tail needed t3Vector::operator=(const t4Vector&) (the PSP calls
+t3Vector::operator=(const t3vect&) there).
+

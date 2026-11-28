@@ -49,6 +49,8 @@ inline float cfmGraphEval(const t2Vector* points, float x)
     return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
 }
 
+struct t4Vector;
+
 // Only the components are declared so far.
 struct t3Vector {
     t3Vector() {}
@@ -61,6 +63,8 @@ struct t3Vector {
     t3Vector operator-(const t3Vector& v) const { return t3Vector(x - v.x, y - v.y, z - v.z); }
     float operator~() const; // length (t3vect::operator~ in the PSP build)
     t3Vector operator!() const; // unit vector, or the vector itself when its length is 0 (t3vect::operator!)
+    // Takes x, y and z from a four-component vector (operator=(const t3vect&) in the PSP build).
+    inline t3Vector& operator=(const t4Vector& v);
 
     /* 0x0 */ float x;
     /* 0x4 */ float y;
@@ -180,6 +184,14 @@ inline t4Vector tquat::xform(const t4Vector& v) const
                  : "=m"(result)
                  : "m"(*this), "m"(v));
     return result;
+}
+
+inline t3Vector& t3Vector::operator=(const t4Vector& v)
+{
+    x = v.x;
+    y = v.y;
+    z = v.z;
+    return *this;
 }
 
 // VU0 vector math: like the EA::Math helpers, these are inline asm in the original.

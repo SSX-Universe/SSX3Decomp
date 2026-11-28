@@ -318,6 +318,32 @@ void cMultiSplineModifier::restoreOverlapSystem()
 #endif
 
 INCLUDE_ASM("object/splinemodifier", updateOverlapSystem__20cMultiSplineModifier);
+#ifdef SKIP_ASM
+// Fits every copy but the first with a box of the model's radius around it, and moves it to match in the
+// collision tree.
+// 94.55%: three instructions are scheduled differently (docs/problematic_functions.md).
+void cMultiSplineModifier::updateOverlapSystem()
+{
+    if (RootTransformDirty) {
+        updateRootTransform();
+    }
+    for (int i = 1; i < NumModels; i++) {
+        tBoundBox oldBox = Nodes[i].BoundBox;
+        float radius = Radius;
+        t4Vector extent;
+        extent.x = radius;
+        extent.y = radius;
+        extent.z = radius;
+        extent.w = 0.0f;
+        Nodes[i].BoundBox.MinPoint = NodeInst[i]->m_fmTransform.getOffset() - extent;
+        Nodes[i].BoundBox.MaxPoint = NodeInst[i]->m_fmTransform.getOffset() + extent;
+        nash::Node* node = reinterpret_cast<nash::Node*>(NodeInst[i]); // starts with the node's links
+        cObjectInterface::getNash()->movenode(nash::instance, node, Nodes[i].BoundBox, oldBox);
+        NodeInst[i]->m_fvMin = Nodes[i].BoundBox.MinPoint;
+        NodeInst[i]->m_fvMax = Nodes[i].BoundBox.MaxPoint;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", incFocusCount__20cMultiSplineModifierP15tInstanceRecord);
 #ifdef SKIP_ASM
