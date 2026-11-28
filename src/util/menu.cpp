@@ -2,6 +2,7 @@
 #include "render/graphicsman.h"
 #include "util/menu.h"
 #include "input/input.h"
+#include "input/inputpad.h"
 #include "eamath.h"
 #include "argb.h"
 #include "render/font.h"
@@ -499,7 +500,78 @@ void cMenuSys::activate(int active)
 }
 #endif
 
+#ifdef SKIP_ASM
+// Inline in the PSP build: there is a pad with buttons to read.
+inline bool cInput::isActive() const
+{
+    return Pad && Pad->getNumButtons() != 0;
+}
+
+// The USB keyboard's object and reader (online/usbkeyboard, not decompiled).
+extern void* D_004A33F0;
+bool func_00266BA8(void* keyboard, int port, int* vkey, int* asciiKey);
+#endif
+
 INCLUDE_ASM("util/menu", input__8cMenuSys);
+#ifdef SKIP_ASM
+// Reads the pad's menu key, or failing that a keyboard key (Windows virtual-key codes), and lets the top
+// menu act on it.
+void cMenuSys::input()
+{
+    if (MenuDepth == 0 || !Input->isActive()) {
+        return;
+    }
+    int key = static_cast<int>(Input->getValue(kIS_MenuKey));
+    Key = static_cast<tMenuKeys>(key);
+    int* vkey = &VKey;
+    int* asciiKey = &AsciiKey;
+    *vkey = -1;
+    *asciiKey = -1;
+    if (key == -1) {
+        if (D_004A33F0 && func_00266BA8(D_004A33F0, 0, vkey, asciiKey)) {
+            if (AsciiKey < 0x20) {
+                AsciiKey = -1;
+            }
+            switch (VKey) {
+            case 38: // up
+                Key = kMenuKeyUp;
+                break;
+            case 40: // down
+                Key = kMenuKeyDown;
+                break;
+            case 37: // left
+                Key = kMenuKeyLeft;
+                break;
+            case 39: // right
+                Key = kMenuKeyRight;
+                break;
+            case 45: // insert
+                Key = kMenuKeyOpt1;
+                break;
+            case 46: // delete
+                Key = kMenuKeyOpt2;
+                break;
+            case 13: // return
+                Key = kMenuKeySelect;
+                break;
+            case 27: // escape
+                Key = kMenuKeyCancel;
+                break;
+            }
+        }
+    }
+    switch (MenuStack[MenuDepth - 1]->input()) {
+    case MIR_PopMenu:
+        popMenu();
+        break;
+    case MIR_ExitMenu:
+        while (MenuDepth != 0) {
+            popMenu();
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", getKey__8cMenuSys);
 #ifdef SKIP_ASM
