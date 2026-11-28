@@ -29,6 +29,7 @@ public:
     bool isWrapping() const;
     void setFontIndex(unsigned char font) { mAttrListBox.mFont = font; }
     void setShadowColour(tARGB* colour) { mShadowColour = *colour; }
+    void setWrapping(bool wrap);
     cFont* getFont();
     unsigned char addEntryByAsciiString(const char* ascii, void* data);
     void setEntryByAsciiString(unsigned char index, const char* ascii, void* data);
