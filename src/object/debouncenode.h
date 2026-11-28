@@ -18,6 +18,7 @@ struct tMakeDebounceData {
 // decompiled code are declared.
 class cDebounceNode : public cMoveNode {
 public:
+    virtual ~cDebounceNode();
     cDebounceNode(const int id, tInstanceRecord* instance, const tMakeDebounceData* data, cInstanceNode* oldNode);
     cDebounceNode(const int id, cBxReplayFrame* data);
 
