@@ -176,6 +176,7 @@ public:
     void updateMissionPoints(int points, int goal);
     int getBeing() const { return Being; }
     bool isFunc(unsigned int sectionId, unsigned int funcId) const;
+    void runFunc(unsigned int sectionId, unsigned int funcId);
     void purgeGlobalTables();
     void rebuildGlobalTables();
     void unloadSection(unsigned int sectionId);

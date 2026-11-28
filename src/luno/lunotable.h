@@ -70,7 +70,8 @@ public:
     unsigned int* castIndex() const; // the value's address; returns this
     bool isFunc() const { return Type == kLunoVarFunc; }
     cLunoTable* castTable() { return reinterpret_cast<cLunoTable*>(this); }
-    cLunoFunc* castFunc() { return reinterpret_cast<cLunoFunc*>(this); }
+    cLunoFunc* castFunc() const { return reinterpret_cast<cLunoFunc*>(const_cast<cLunoVar*>(this)); }
+    const cLunoFunc& asFunc() const { return *castFunc(); }
     // Releases a table value and leaves the value nil.
     void remove()
     {

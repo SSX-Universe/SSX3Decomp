@@ -370,6 +370,17 @@ bool cWScriptMan::isFunc(unsigned int sectionId, unsigned int funcId) const
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", runFunc__11cWScriptManUiUi);
+#ifdef SKIP_ASM
+// Runs the function at this index of the section's global script table.
+void cWScriptMan::runFunc(unsigned int sectionId, unsigned int funcId)
+{
+    luno::cLunoVar index(funcId);
+    luno::cLunoFunc func = GlobalTables[sectionId]->get(index).asFunc();
+    luno::cLunoVar result;
+    luno::cLunoVM vm;
+    vm.run(func, *GlobalTables[sectionId], result);
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", runGlobalScripts__11cWScriptMan);
 
