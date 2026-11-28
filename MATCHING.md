@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,318 | 21.96% |
-| Partial | 87 | 0.58% |
-| Not started | 11,702 | 77.46% |
+| Matching | 3,335 | 22.08% |
+| Partial | 88 | 0.58% |
+| Not started | 11,684 | 77.34% |
 | **Total** | **15,107** | |
 
-Code matched: 337,896 of 3,322,488 bytes (10.17%).
+Code matched: 343,264 of 3,322,488 bytes (10.33%).
 
 ## Per-file summary
 
@@ -25,63 +25,63 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 144 | 5 | 24 | 173 |
-| `scripter/ssxscriptengine` | 100 | 1 | 71 | 172 |
+| `scripter/ssxscriptengine` | 101 | 1 | 70 | 172 |
 | `main/memcard` | 91 | 8 | 21 | 120 |
 | `wscript/wscriptman` | 74 | 1 | 34 | 109 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
-| `object/movenode` | 45 | 1 | 15 | 61 |
+| `object/movenode` | 46 | 1 | 14 | 61 |
 | `input/inputparse` | 41 | 4 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `ai/rider` | 43 | 1 | 70 | 114 |
-| `replay/replay` | 40 | 2 | 13 | 55 |
+| `replay/replay` | 41 | 2 | 12 | 55 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
-| `inseq/inseq` | 38 | 0 | 73 | 111 |
+| `inseq/inseq` | 39 | 0 | 72 | 111 |
+| `fe/fepopup` | 32 | 2 | 48 | 82 |
 | `be/beintplayer` | 32 | 1 | 23 | 56 |
-| `fe/fepopup` | 31 | 2 | 49 | 82 |
+| `fe/fememcard` | 27 | 6 | 33 | 66 |
 | `main/gamerender` | 33 | 0 | 61 | 94 |
-| `fe/fememcard` | 27 | 5 | 34 | 66 |
+| `world/worldcache` | 32 | 1 | 7 | 40 |
 | `ai/ai` | 30 | 1 | 29 | 60 |
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
-| `world/worldcache` | 30 | 1 | 9 | 40 |
 | `fe/fefullkeyboard` | 30 | 0 | 18 | 48 |
 | `animation/animsequencer` | 29 | 0 | 9 | 38 |
 | `sound/icepick/worldtriggermanager` | 29 | 0 | 9 | 38 |
 | `wscript/wscriptprocess` | 28 | 0 | 18 | 46 |
 | `object/objnode` | 26 | 0 | 3 | 29 |
+| `ai/computer` | 25 | 0 | 50 | 75 |
 | `ai/rideranim` | 25 | 0 | 9 | 34 |
+| `main/game` | 25 | 0 | 12 | 37 |
 | `main/sectionman` | 22 | 3 | 6 | 31 |
 | `render/particle` | 23 | 2 | 21 | 46 |
-| `ai/computer` | 24 | 0 | 51 | 75 |
 | `be/beintstat` | 24 | 0 | 23 | 47 |
-| `main/game` | 24 | 0 | 13 | 37 |
 | `object/modifierblock` | 24 | 0 | 4 | 28 |
 | `object/particlenode` | 24 | 0 | 1 | 25 |
 | `bx/bxstring` | 22 | 1 | 25 | 48 |
 | `fe/ovstatemap` | 22 | 1 | 36 | 59 |
 | `network/gamecomm` | 22 | 1 | 14 | 37 |
 | `object/instancenode` | 23 | 0 | 14 | 37 |
+| `path/pathsys` | 23 | 0 | 8 | 31 |
 | `ui/uiscreen` | 23 | 0 | 15 | 38 |
 | `be/beintnewrace` | 22 | 0 | 8 | 30 |
-| `path/pathsys` | 22 | 0 | 9 | 31 |
 | `replay/frame` | 20 | 2 | 12 | 34 |
 | `sound/ssxAudio` | 22 | 0 | 61 | 83 |
 | `sound/bankmanager` | 21 | 0 | 8 | 29 |
 | `world/worldview` | 19 | 2 | 7 | 28 |
+| `animation/rideranimbase` | 20 | 0 | 13 | 33 |
 | `camera/trigger/cameratriggerman` | 20 | 0 | 10 | 30 |
 | `fe/ovstatepause` | 20 | 0 | 8 | 28 |
-| `animation/rideranimbase` | 19 | 0 | 14 | 33 |
 | `camera/script/scriptcontroller` | 19 | 0 | 79 | 98 |
+| `fe/festatebigradio` | 18 | 1 | 15 | 34 |
 | `main/loadscreens` | 19 | 0 | 26 | 45 |
 | `object/splinemodifier` | 18 | 1 | 10 | 29 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `sound/bankmonitor` | 19 | 0 | 17 | 36 |
 | `world/chunkresolve` | 18 | 1 | 6 | 25 |
-| `fe/festatebigradio` | 17 | 1 | 16 | 34 |
 | `visualfx/avalanche` | 18 | 0 | 22 | 40 |
 | `be/beintreward` | 17 | 0 | 15 | 32 |
-| `object/flagnode` | 16 | 0 | 11 | 27 |
+| `object/flagnode` | 17 | 0 | 10 | 27 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
 | `camera/race/racecontroller` | 15 | 0 | 2 | 17 |
 | `visualfx/transitionman` | 14 | 1 | 3 | 18 |
@@ -101,6 +101,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 12 | 1 | 107 | 120 |
 | `fe/ovstates` | 12 | 1 | 24 | 37 |
 | `luno/lunotable` | 12 | 1 | 12 | 25 |
+| `replay/playbackman` | 13 | 0 | 7 | 20 |
 | `ui/uidef` | 12 | 1 | 2 | 15 |
 | `ui/uistatestack` | 11 | 2 | 9 | 22 |
 | `ai/control/spincontrol` | 10 | 2 | 5 | 17 |
@@ -108,7 +109,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racealgorithms` | 11 | 1 | 36 | 48 |
 | `object/effectmodifier` | 12 | 0 | 12 | 24 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
-| `replay/playbackman` | 12 | 0 | 8 | 20 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
 | `camera/trigger/cameratriggervolumes` | 11 | 0 | 41 | 52 |
 | `fe/feasyncfile` | 11 | 0 | 3 | 14 |
@@ -184,6 +184,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/wscriptcache` | 5 | 0 | 3 | 8 |
 | `wscript/wscriptmission` | 5 | 0 | 3 | 8 |
 | `ai/control/handplantcontrol` | 3 | 1 | 1 | 5 |
+| `ai/motion/groundmotion` | 4 | 0 | 6 | 10 |
 | `be/beintbagt` | 4 | 0 | 18 | 22 |
 | `bx/bigfile` | 4 | 0 | 1 | 5 |
 | `bx/cubicspline` | 4 | 0 | 1 | 5 |
@@ -201,7 +202,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/snowfall` | 4 | 0 | 7 | 11 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
-| `ai/motion/groundmotion` | 3 | 0 | 7 | 10 |
 | `ai/motion/handplantmotion` | 2 | 1 | 3 | 6 |
 | `ai/motion/railslidemotion` | 2 | 1 | 4 | 7 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
@@ -599,6 +599,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatehiscorelist` | 1 | 0 | 0 | 1 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
 | `input/input` | 1 | 0 | 0 | 1 |
+| `input/inputpad` | 1 | 0 | 0 | 1 |
 | `intersect/aifwddiff` | 1 | 0 | 0 | 1 |
 | `intersect/bxtree` | 1 | 0 | 3 | 4 |
 | `main/inputsync` | 1 | 0 | 2 | 3 |
@@ -623,6 +624,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uipair` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
 | `util/surfprop` | 1 | 0 | 1 | 2 |
+| `visualfx/boardtrailfx` | 1 | 0 | 2 | 3 |
 | `visualfx/fxloader` | 1 | 0 | 1 | 2 |
 | `visualfx/transitions` | 1 | 0 | 0 | 1 |
 | `wscript/wscriptfunc` | 1 | 0 | 84 | 85 |
@@ -5180,7 +5182,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/computer`
 
-24 matching, 0 partial, 51 not started (75 total)
+25 matching, 0 partial, 50 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5189,6 +5191,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::checkForBoardPress(bool &)` | Matching | 100.00% | 160 |
 | `cComputer::shouldRiderWipeout` | Matching | 100.00% | 136 |
 | `cComputer::shouldRiderUber` | Matching | 100.00% | 200 |
+| `cComputer::chooseGrabMain(float)` | Matching | 100.00% | 264 |
 | `cComputer::isFarBehind` | Matching | 100.00% | 88 |
 | `cComputer::isFarAhead` | Matching | 100.00% | 88 |
 | `cRider::flagEventWipeoutRecover(bool)` | Matching | 100.00% | 56 |
@@ -5392,11 +5395,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/groundmotion`
 
-3 matching, 0 partial, 7 not started (10 total)
+4 matching, 0 partial, 6 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGroundMotion::getSnowForce(tSurfData const *, float, float, float)` | Matching | 99.98% | 208 |
+| `cGroundMotion::getDigForce(tSurfData const *, float, float, float)` | Matching | 99.97% | 400 |
 | `cGroundMotion::loseFocus(eMotionState)` | Matching | 99.93% | 120 |
 | `cGroundMotion::gainFocus(eMotionState)` | Matching | 99.92% | 208 |
 
@@ -5712,7 +5716,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/rideranimbase`
 
-19 matching, 0 partial, 14 not started (33 total)
+20 matching, 0 partial, 13 not started (33 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5727,6 +5731,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderAnimBase::getAIAnimEventTime(tAIAnimID, int) const` | Matching | 99.94% | 200 |
 | `cRiderAnimBase::initAIAnimEventMap` | Matching | 99.21% | 56 |
 | `cAIAnimEventMap::initMaps` | Matching | 98.68% | 304 |
+| `cRiderAnimBase::expireAnimation` | Matching | 98.48% | 264 |
 | `cRiderAnimBase::updateAnimation(float, bool)` | Matching | 98.08% | 208 |
 | `cRiderAnimBase::setupAnimation(bool)` | Matching | 98.00% | 200 |
 | `cRiderAnimBase::playFromAnimID(tAIAnimID, tAnimID, float)` | Matching | 97.92% | 192 |
@@ -6667,7 +6672,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fememcard`
 
-27 matching, 5 partial, 34 not started (66 total)
+27 matching, 6 partial, 33 not started (66 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6689,6 +6694,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEMemCard::displayStatusPopup` | Matching | 96.63% | 120 |
 | `cFEMemCard::createReadBuffer(int)` | Matching | 96.56% | 128 |
 | `cFEMemCard::callbackFileNotFound` | Matching | 96.32% | 112 |
+| `cFEMemCard::callbackDisplayNoCards` | Partial | 96.09% | 280 |
 | `cFEMemCard::SetLoadPressed(bool)` | Matching | 95.79% | 96 |
 | `cFEMemCard::callbackSaveFileCorrupt` | Partial | 95.77% | 280 |
 | `cFEMemCard::callbackSaveSuccess` | Partial | 95.60% | 280 |
@@ -6706,7 +6712,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fepopup`
 
-31 matching, 2 partial, 49 not started (82 total)
+32 matching, 2 partial, 48 not started (82 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6720,6 +6726,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIStateBuyPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.55% | 88 |
 | `cUIStateBuyPopup::initBuyTrick(char const *, int, int)` | Matching | 99.23% | 104 |
 | `cScreenPopup::changePivot(cUIText *, unsigned char, float)` | Matching | 98.48% | 264 |
+| `cScreenPopup::onPopupEvent(cUIState *, unsigned int)` | Matching | 98.33% | 264 |
 | `cScreenPopup::getMessageLineWrapSize(tPopupElement *, t3Vector &)` | Matching | 98.27% | 256 |
 | `cScreenPopup::createTitleBar(cPopupInfo *)` | Matching | 98.21% | 224 |
 | `cScreenPopup::handlePostPending(cPopupInfo *)` | Matching | 97.73% | 176 |
@@ -6770,7 +6777,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatebigradio`
 
-17 matching, 1 partial, 16 not started (34 total)
+18 matching, 1 partial, 15 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6781,6 +6788,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRequestLine::updateCash` | Matching | 100.00% | 64 |
 | `cFEStateRequestLine::buySong(int)` | Matching | 100.00% | 176 |
 | `cFEStateRequestLine::getSongCost(int)` | Matching | 100.00% | 8 |
+| `cFEStateRequestLine::showBuyPopup(int)` | Matching | 99.84% | 256 |
 | `cFEStateAudioOptions::onDestroyScreen` | Matching | 99.66% | 128 |
 | `cFEStateRequestLine::onDestroyScreen` | Matching | 99.66% | 128 |
 | `cFEStateAudioOptions::onCreateScreen` | Matching | 99.45% | 224 |
@@ -7120,7 +7128,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/inputpad`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cInputPad::update(int, float const *)` | Matching | 100.00% | 400 |
 
 ### `input/inputparse`
 
@@ -7194,10 +7206,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-38 matching, 0 partial, 73 not started (111 total)
+39 matching, 0 partial, 72 not started (111 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cScriptHeap::FreeMem(char *)` | Matching | 100.00% | 224 |
 | `cInSeq::ReadyPlayer(char const *)` | Matching | 100.00% | 112 |
 | `cInSeq::RecyclePlayer(int)` | Matching | 100.00% | 168 |
 | `cInSeq::Play(int, bool)` | Matching | 100.00% | 48 |
@@ -7361,7 +7374,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/game`
 
-24 matching, 0 partial, 13 not started (37 total)
+25 matching, 0 partial, 12 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7380,6 +7393,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::partialRestart` | Matching | 99.82% | 296 |
 | `cGame::gainFocus` | Matching | 99.72% | 160 |
 | `cGame::exit(bool)` | Matching | 99.52% | 208 |
+| `cGameViewMan::cGameViewMan(unsigned int)` | Matching | 98.87% | 408 |
 | `cGame::sectionUnloading(unsigned int)` | Matching | 98.00% | 208 |
 | `cGameViewMan::~cGameViewMan(void)` | Matching | 97.37% | 152 |
 | `cGame::resetWorld` | Matching | 97.17% | 144 |
@@ -7871,7 +7885,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/flagnode`
 
-16 matching, 0 partial, 11 not started (27 total)
+17 matching, 0 partial, 10 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7882,6 +7896,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFlagManager::~cFlagManager(void)` | Matching | 100.00% | 144 |
 | `cFlagManager::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
 | `cFlagManager::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
+| `cFlagManager::update` | Matching | 98.94% | 400 |
 | `cFlagSet::RemoveFlag(tInstanceRecord *)` | Matching | 97.92% | 192 |
 | `cFlagManager::AddFlag(tInstanceRecord *, tFlagState *)` | Matching | 97.83% | 184 |
 | `cFlagSet::readFromReplayFrame(cBxReplayFrame *)` | Matching | 97.73% | 176 |
@@ -7999,7 +8014,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/movenode`
 
-45 matching, 1 partial, 15 not started (61 total)
+46 matching, 1 partial, 14 not started (61 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8026,6 +8041,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMoveNode::addHalo(tAddHaloData const &)` | Matching | 99.58% | 96 |
 | `cMoveNode::cMoveNode(int, tObjNodeType, tInstanceRecord *)` | Matching | 99.55% | 88 |
 | `cPositionModifier::cPositionModifier(t4Vector const &)` | Matching | 99.55% | 88 |
+| `cMoveNode::update` | Matching | 98.44% | 256 |
 | `cMoveNode::restoreOverlapSystem` | Matching | 98.08% | 208 |
 | `cMoveNode::onCollide(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Partial | 97.55% | 232 |
 | `cMoveNode::addTransformModifier(cTransformModifier *)` | Matching | 97.50% | 160 |
@@ -8296,7 +8312,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/pathsys`
 
-22 matching, 0 partial, 9 not started (31 total)
+23 matching, 0 partial, 8 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8309,6 +8325,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `pathREAD_t3Vector(t3Vector*, const char*)` | Matching | 100.00% | 32 |
 | `pathREAD_tInt32(int*, const char*)` | Matching | 100.00% | 32 |
 | `pathREAD_float(float*, const char*)` | Matching | 100.00% | 32 |
+| `cPathSys::getNearTrackPaths(t4Vector const &, cTrackPath **, int) const` | Matching | 99.00% | 408 |
 | `cPathSys::getNearestSessionPoint(t3Vector &) const` | Matching | 98.81% | 344 |
 | `cPathSys::loadTrackPaths(char *)` | Matching | 98.44% | 256 |
 | `cPathSys::loadAIPaths(char *)` | Matching | 98.06% | 248 |
@@ -8566,7 +8583,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/playbackman`
 
-12 matching, 0 partial, 8 not started (20 total)
+13 matching, 0 partial, 7 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8577,6 +8594,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPlaybackMan::startPreview` | Matching | 100.00% | 216 |
 | `cPlaybackMan::stopPerform` | Matching | 100.00% | 40 |
 | `cPlaybackMan::stop` | Matching | 100.00% | 88 |
+| `cPlaybackMan::isPauseAI` | Matching | 99.98% | 408 |
 | `cPlaybackMan::purgeLocation` | Matching | 98.44% | 256 |
 | `cPlaybackMan::cPlaybackMan(int)` | Matching | 98.38% | 304 |
 | `cPlaybackMan::stopPreview` | Matching | 96.67% | 120 |
@@ -8585,7 +8603,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replay`
 
-40 matching, 2 partial, 13 not started (55 total)
+41 matching, 2 partial, 12 not started (55 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8615,6 +8633,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::endMarkInstantReplay(tRiderStats const *, bool)` | Matching | 99.97% | 120 |
 | `cReplay::setupGameCamerasOnExitInstantReplay` | Matching | 99.93% | 56 |
 | `cReplay::addCache` | Matching | 99.62% | 104 |
+| `cReplay::startReplay(cReplayFrame *, bool, bool)` | Matching | 98.21% | 224 |
 | `cReplay::stopReplay` | Matching | 98.08% | 208 |
 | `cReplay::cancelMarkInstantReplay` | Partial | 97.83% | 48 |
 | `findPlayerId(int)` | Matching | 97.68% | 176 |
@@ -9039,7 +9058,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-100 matching, 1 partial, 71 not started (172 total)
+101 matching, 1 partial, 70 not started (172 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -9069,6 +9088,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::OnInSeqUpdate(cScriptPlayerMain *, float, float)` | Matching | 100.00% | 120 |
 | `cSSXScriptEngine::OnInSeqPlayStopping(cScriptPlayerMain *)` | Matching | 100.00% | 88 |
 | `cSSXScriptEngine::OnInSeqStop(cScriptPlayerMain *)` | Matching | 100.00% | 112 |
+| `cSSXScriptEngine::ProcessAsyncLoadTrackTableComplete(int)` | Matching | 100.00% | 160 |
 | `cSSXScriptEngine::AllocScriptSetupInfo` | Matching | 100.00% | 24 |
 | `cSSXScriptEngine::IsBankLoading(int)` | Matching | 100.00% | 64 |
 | `cSSXScriptEngine::ClearNISPlayListState` | Matching | 100.00% | 64 |
@@ -9988,7 +10008,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/boardtrailfx`
 
-0 matching, 0 partial, 3 not started (3 total)
+1 matching, 0 partial, 2 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBoardTrailFX::reset` | Matching | 99.94% | 400 |
 
 ### `visualfx/boardwakefx`
 
@@ -10262,15 +10286,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldcache`
 
-30 matching, 1 partial, 9 not started (40 total)
+32 matching, 1 partial, 7 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldBlockAllocator::releaseBlock(tWorldMemBlock *)` | Matching | 100.00% | 32 |
 | `cWorldMemoryMan::~cWorldMemoryMan(void)` | Matching | 100.00% | 112 |
-| `cWorldMemoryMan::activateSectionMem(unsigned int, eWorldBlockMemType)` | Matching | 100.00% | 128 |
 | `cWorldMemoryMan::deactivateSectionMem(unsigned int)` | Matching | 100.00% | 64 |
-| `cWorldCacheTable::cWorldCacheTable(short *)` | Matching | 100.00% | 248 |
 | `cWorldCacheTable::~cWorldCacheTable(void)` | Matching | 100.00% | 80 |
 | `cWorldCache::reset` | Matching | 100.00% | 48 |
 | `cWorldCache::update` | Matching | 100.00% | 56 |
@@ -10279,6 +10301,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldCache::signalPageLoadComplete(unsigned int)` | Matching | 100.00% | 24 |
 | `cWorldCache::flushInActivePages` | Matching | 99.99% | 288 |
 | `cWorldCache::cWorldCache(void)` | Matching | 99.92% | 104 |
+| `cWorldCacheTable::cWorldCacheTable(short *)` | Matching | 99.84% | 248 |
+| `cWorldBlockAllocator::init(unsigned int, unsigned int)` | Matching | 99.73% | 296 |
+| `cWorldMemoryMan::activateSectionMem(unsigned int, eWorldBlockMemType)` | Matching | 99.69% | 128 |
+| `cWorldCache::addBxStreamDataSubmit(unsigned int, eBxStreamDataType, tResourceID, char *)` | Matching | 98.80% | 336 |
 | `cWorldCache::resetPageMap` | Matching | 98.43% | 280 |
 | `cWorldCache::purge` | Matching | 98.39% | 248 |
 | `cWorldBlockAllocator::~cWorldBlockAllocator(void)` | Matching | 97.62% | 168 |
@@ -10289,8 +10315,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSectionBlockAllocator::releaseBlocks` | Matching | 95.83% | 96 |
 | `cWorldCache::~cWorldCache(void)` | Matching | 95.83% | 96 |
 | `cWorldCache::deactivateSectionMem(unsigned int)` | Matching | 95.83% | 96 |
-| `cHullPage::cHullPage(tBxBSPHull const *)` | Matching | 95.45% | 88 |
 | `cHullPage::~cHullPage(void)` | Matching | 95.45% | 88 |
+| `cHullPage::cHullPage(tBxBSPHull const *)` | Matching | 95.00% | 88 |
 | `cSectionBlockAllocator::~cSectionBlockAllocator(void)` | Matching | 94.44% | 72 |
 | `cWorldCache::removeBxStreamData(unsigned int, eBxStreamDataType, tResourceID)` | Partial | 92.48% | 240 |
 | `cWorldCache::flushPage(unsigned int)` | Matching | 91.58% | 48 |
