@@ -77,6 +77,19 @@ struct sdevice {
     /* 0x18 */ unsigned short szName[100];
 };
 
+// The selected memory card's problems, one bit each (PSP name; the PSP debug info doesn't name the bits).
+union sDeviceState {
+    unsigned int stateReg;
+    struct {
+        unsigned int Invalid : 1;
+        unsigned int Damaged : 1; // damaged, or the wrong kind of device
+        unsigned int Full : 1;    // no files of ours, and too little free space
+        unsigned int Unavailable : 1;
+        unsigned int Unformatted : 1; // or its encoding is wrong
+        unsigned int Unknown5 : 4;    // always cleared
+    } bits;
+};
+
 enum tMCFileType {
     kMCFileType_Replay = 0,
     kMCFileType_Profile = 1,

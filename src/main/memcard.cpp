@@ -1922,6 +1922,25 @@ int cMCOverlayManager::getMaxDevicesSupported()
 #endif
 
 INCLUDE_ASM("main/memcard", getDeviceState__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// The state of the selected card; while another card is being checked, the last known one.
+int cMCOverlayManager::getDeviceState()
+{
+    if (mCurrCheckDevice != mSelectedDevice) {
+        return mCurrDeviceStateLast;
+    }
+    sDeviceState state;
+    state.stateReg = 0;
+    state.bits.Invalid = mpMemCard->IsInvalid();
+    state.bits.Damaged = mpMemCard->IsDamaged() || mpMemCard->IsWrongDevice();
+    state.bits.Full = mpMemCard->GetNumFiles() == 0 && mpMemCard->GetFreeSpace() < mpMemCard->SpaceRequired();
+    state.bits.Unavailable = !mpMemCard->IsAvailable();
+    state.bits.Unformatted = !mpMemCard->IsFormatted() || !mpMemCard->IsEncodingCorrect();
+    state.bits.Unknown5 = 0;
+    sDeviceState result = state; // retail needs the copy (it changes the register allocation)
+    return result.stateReg;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", updateDeviceStateMonitor__17cMCOverlayManager);
 #ifdef SKIP_ASM
