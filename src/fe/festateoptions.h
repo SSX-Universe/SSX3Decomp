@@ -23,6 +23,17 @@ public:
     void updateWidget();
 };
 
+// The controller options screen (PSP class). Only what decompiled code uses is declared.
+class cFEStateOptionsController : public cUIState {
+public:
+    virtual void onCreateScreen();
+    // Unnamed (see docs/unnamed_symbols.md).
+    void func_0018CDC0();
+    void func_0018D108(int player, float arg1, float arg2);
+
+    /* 0x48 */ int mTimer[2];
+};
+
 // 1 when the on-game group of the options is shown (unnamed; see docs/unnamed_symbols.md).
 extern int D_004A1A70;
 
