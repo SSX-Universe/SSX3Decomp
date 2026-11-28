@@ -326,6 +326,26 @@ inline float operator~(const t4Vector& a)
     return result;
 }
 
+// The vector scaled to unit length (t4vect::operator! in the PSP build).
+inline t4Vector operator!(const t4Vector& a)
+{
+    t4Vector result;
+    asm("lqc2 $vf3, %1\n"
+        "vaddw.x $vf6, $vf0, $vf0w\n"
+        "vmul.xyzw $vf4, $vf3, $vf3\n"
+        "vadday.x ACC, $vf4, $vf4y\n"
+        "vmaddaz.x ACC, $vf6, $vf4z\n"
+        "vmaddw.x $vf4, $vf6, $vf4w\n"
+        "vrsqrt Q, $vf0w, $vf4x\n"
+        "vwaitq\n"
+        "vmulq.xyzw $vf5, $vf3, Q\n"
+        "sqc2 $vf5, %0"
+        : "=m"(result)
+        : "m"(a)
+        : "memory");
+    return result;
+}
+
 // Divides all four components by the length.
 inline void t4Vector::normalizeInPlace()
 {

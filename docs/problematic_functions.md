@@ -100,6 +100,8 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   added for cRailslideMotion::setCrookedAngle. Its "memory" clobber is needed for retail's registers there.
 - vector.h: `tquat::xform` (PSP name; rotates a vector by a quaternion, VU0 vopmula/vmaddaw), added for
   cLookAtChaseAlgorithm::updateRotation.
+- vector.h: `operator!(const t4Vector&)` (PSP t4vect::operator!; VU0 vrsqrt/vmulq normalise), added for
+  cRailslideMotion::getRailUpNorm.
 - The constraint details (register temps, volatile or not, hard-coded $vf registers) are reconstructions
   tuned to match; the instruction sequences themselves are retail's.
 
@@ -640,3 +642,11 @@ Tried (about 10): the palette as char, unsigned char, unsigned int or byte-quad 
 casts on both arguments, &palette[0], a palette size local, an image size local (much worse). UVScale needs
 a t2Vector local assigned member by member (matches).
 
+## cRailslideMotion::getRailUpNorm (ai/motion/railslidemotion, 0x0013BD80), 97.34%
+`getRailUpNorm__16cRailslideMotionRC8t4Vector`. Same behaviour. Retail loads the address of t4Vector::ZAxis into a
+register (lui/addiu, then `lqc2 0(v0)`; ours folds `%lo` into the lqc2) and loads the 0.0f of the later compare
+above the vector subtract. It MATCHES when `operator-` in include/vector.h is non-volatile asm with an
+offsettable first operand (`"o"(a)`), but then cWorldSphTree::IsInBoxTransformed (intersect/worldsphtree) drops to
+97.74%: the non-volatile part causes that. `"o"` with volatile keeps IsInBoxTransformed matching and gets this
+function to 98.47% (only the 0.0f load position and one register differ). Also tried: -fforce-addr alone, a
+reference local for ZAxis, locals for the scaled vector, the difference, the dot product and the 0.0f.
