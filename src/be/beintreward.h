@@ -9,6 +9,8 @@
 class cBERewardInterface : public cBEInterface {
 public:
     static cBERewardDB* getDB();
+    // -1 when there is no medal.
+    int getTrackMedal(int rider, int character, int gameEvent, int location) const;
     int getNumOwnedRewards(int profile, int character, int kind) const;
     int getNumOwnedPosters(int profile, int character) const;
     bool isPeakCompleted(int profile, int character, int peak) const;

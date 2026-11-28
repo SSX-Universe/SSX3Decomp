@@ -143,7 +143,7 @@ INCLUDE_ASM("be/beintplayer", isRivalEventLocked__21cBENewPlayerInterfacei13eBEC
 
 INCLUDE_ASM("be/beintplayer", func_001468B0);
 
-INCLUDE_ASM("be/beintplayer", getTrackMedal__C18cBERewardInterfaceiiii);
+INCLUDE_ASM("be/beintplayer", func_00146A70__21cBENewPlayerInterfaceiii);
 
 INCLUDE_ASM("be/beintplayer", func_00146C10);
 

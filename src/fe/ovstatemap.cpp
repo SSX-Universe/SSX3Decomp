@@ -1,6 +1,7 @@
 #include "common.h"
 #include "_Unknown/cOVState_MAP.h"
 #include "fe/ovstatemap.h"
+#include "be/beintreward.h"
 #include "fe/feasyncfile.h"
 #include "main/ssxapp.h"
 #include "fe/felocale.h"
@@ -58,6 +59,41 @@ INCLUDE_ASM("fe/ovstatemap", onGainFocus__15cUITemplate_MAP);
 INCLUDE_ASM("fe/ovstatemap", func_00200AF0);
 
 INCLUDE_ASM("fe/ovstatemap", isMapEventCompleted__15cUITemplate_MAPG12tMapLocation9eBEPeakID);
+#ifdef SKIP_ASM
+// Game events 4 and 5 count as completed once the peak's event (6-8 or 9-11) is unlocked; the others need a
+// medal.
+bool cUITemplate_MAP::isMapEventCompleted(tMapLocation location, eBEPeakID peak)
+{
+    cBENewPlayerInterface* players =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBERewardInterface* rewards = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    int character = cBELibrary::getCharacterID(0);
+    if (location.location == 0x17) {
+        return false;
+    }
+    if (location.gameEvent == 4) {
+        int gameEvent = 6;
+        if (peak == 1) {
+            gameEvent = 7;
+        }
+        if (peak == 2) {
+            gameEvent = 8;
+        }
+        return !players->func_00146A70(0, cBELibrary::getCharacterID(0), gameEvent);
+    }
+    if (location.gameEvent == 5) {
+        int gameEvent = 9;
+        if (peak == 1) {
+            gameEvent = 10;
+        }
+        if (peak == 2) {
+            gameEvent = 11;
+        }
+        return !players->func_00146A70(0, cBELibrary::getCharacterID(0), gameEvent);
+    }
+    return rewards->getTrackMedal(0, character, location.gameEvent, location.location) != -1;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", isMapEventLocked__15cUITemplate_MAP12eBEGameEvent9eBEPeakID);
 

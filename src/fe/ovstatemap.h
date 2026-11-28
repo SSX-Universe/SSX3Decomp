@@ -2,6 +2,7 @@
 #define FE_OVSTATEMAP_H
 
 #include "common.h"
+#include "be/belibrary.h"
 
 enum eMapState {
     kMAPSTATE_SELECTPEAK = 0,
@@ -15,6 +16,18 @@ enum eMapSelectableEvent {
     kMAPEVENT_FREESTYLE = 1,
     kMAPEVENT_FREERIDE = 2,
     kMAPEVENT_EARNINGS = 3,
+};
+
+// One event on the world map (PSP names; PS2 bools are 4 bytes, so size 0x6C).
+struct tMapLocation {
+    /* 0x00 */ int location; // eBELocationID
+    /* 0x04 */ int gameMode; // eBEGameMode
+    /* 0x08 */ int gameEvent; // eBEGameEvent
+    /* 0x0C */ bool disableInSingleEvent;
+    /* 0x10 */ bool useLocationAsLabel;
+    /* 0x14 */ char labelName[30];
+    /* 0x32 */ char eventDescriptionStr[35];
+    /* 0x55 */ char pathName[20];
 };
 
 // The overlay world map screen. Size 0x124 in the PSP build; only the members and methods used by
@@ -41,6 +54,7 @@ public:
     void setupMapPic();
     void setupEventUnlock();
     void setupPeakUnlock();
+    bool isMapEventCompleted(tMapLocation location, eBEPeakID peak);
     // The localised name of a medal (1 gold, 2 silver, 3 bronze, otherwise platinum).
     unsigned short* getMedalStr(int medal);
     void setWidgetUnHiliteColor(cUIText* text, bool hilite);
