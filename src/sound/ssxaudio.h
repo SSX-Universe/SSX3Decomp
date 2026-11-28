@@ -150,7 +150,9 @@ public:
     /* 0x5FB8 */ char Unknown5FB8[0xBC];
     /* 0x6074 */ float Unknown6074; // the fade time it stops with
     /* 0x6078 */ int Unknown6078;
-    /* 0x607C */ char Unknown607C[0x10];
+    /* 0x607C */ char Unknown607C[0x4];
+    /* 0x6080 */ float mLastWipeoutRecoverPercent[2]; // PSP 0x860
+    /* 0x6088 */ char Unknown6088[0x4];
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
     /* 0x6090 */ char Unknown6090[0x224];
     /* 0x62B4 */ bool mArcadeSFX;

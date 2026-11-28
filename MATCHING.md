@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,826 | 25.33% |
+| Matching | 3,833 | 25.37% |
 | Partial | 79 | 0.52% |
-| Not started | 11,202 | 74.15% |
+| Not started | 11,195 | 74.10% |
 | **Total** | **15,107** | |
 
-Code matched: 433,624 of 3,330,556 bytes (13.02%).
+Code matched: 433,896 of 3,330,556 bytes (13.03%).
 
 ## Per-file summary
 
@@ -260,15 +260,18 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cAnimNode_updateNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
+| `_Unknown/cBEProfileLib_setLocationVisited` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERewardInterface_getChallengesMedalTarget` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERewardInterface_getCollectibleMedalTarget` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERewardInterface_getDB` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERewardInterface_getEarningsTarget` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBXLoadIndicator_DeInit` | 1 | 0 | 0 | 1 |
+| `_Unknown/cDangerMan_DeleteTrackedDangerElemRecord` | 1 | 0 | 0 | 1 |
 | `_Unknown/cDataManager_AddToEmptyInstanceList` | 1 | 0 | 0 | 1 |
 | `_Unknown/cDataManager_GetEmptyInstance` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_postpause` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_prepause` | 1 | 0 | 0 | 1 |
+| `_Unknown/cFECustom_getPlayerCtrlMask` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEFlowState_getValue` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEFlowState_setValue` | 1 | 0 | 0 | 1 |
 | `_Unknown/cInstanceNode_decFocusCount` | 1 | 0 | 0 | 1 |
@@ -294,6 +297,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cInstanceNode_isFlexRail` | 1 | 0 | 0 | 1 |
 | `_Unknown/cInstanceNode_isMoveNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cInstanceNode_updateNode` | 1 | 0 | 0 | 1 |
+| `_Unknown/cListOpOnInput_onListNode` | 1 | 0 | 0 | 1 |
+| `_Unknown/cListOpSetFocus_onListNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMenuItem_zeroValue` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMoveNode_getTransformModifier` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMoveNode_hasMaterialBlock` | 1 | 0 | 0 | 1 |
@@ -319,6 +324,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cRider_isComputer` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRollerModifier_updateRootTransform` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_CountdownStart` | 1 | 0 | 0 | 1 |
+| `_Unknown/cSSXAudio_ResetWipeoutRecoverHit` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSnowFall_writeToReplayFrame` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSortObjNode_compare` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSortObjNode_equal` | 1 | 0 | 0 | 1 |
@@ -344,6 +350,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cTypeObjNode_shouldRebound` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIListBox_getType` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIListBox_setShadow` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIState_onDestroyScreen` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIState_onInputAlways` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIText_getType` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIText_setShadow` | 1 | 0 | 0 | 1 |
@@ -1345,7 +1352,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cBEProfileLib_setLocationVisited`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEProfileLib::setLocationVisited(eBELocationID, bool)` | Matching | 100.00% | 48 |
 
 ### `_Unknown/cBERaceState_getState`
 
@@ -1493,7 +1504,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cDangerMan_DeleteTrackedDangerElemRecord`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cDangerMan::DeleteTrackedDangerElemRecord(cDangerMan::tDangerElemInfo *)` | Matching | 100.00% | 24 |
 
 ### `_Unknown/cDataManager_AddToEmptyInstanceList`
 
@@ -1569,7 +1584,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cFECustom_getPlayerCtrlMask`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFECustom::getPlayerCtrlMask(char) const` | Matching | 83.33% | 24 |
 
 ### `_Unknown/cFEFlowState_getValue`
 
@@ -2193,11 +2212,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cListOpOnInput_onListNode`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cListOpOnInput::onListNode(cListNode *)` | Matching | 100.00% | 64 |
 
 ### `_Unknown/cListOpSetFocus_onListNode`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cListOpSetFocus::onListNode(cListNode *)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/cList_dtor`
 
@@ -3009,7 +3036,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cSSXAudio_ResetWipeoutRecoverHit`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::ResetWipeoutRecoverHit(cRider *)` | Matching | 83.33% | 24 |
 
 ### `_Unknown/cSSXAudio_ResumeSFX`
 
@@ -3429,7 +3460,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIState_onDestroyScreen`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIState::onDestroyScreen` | Matching | 87.50% | 32 |
 
 ### `_Unknown/cUIState_onGainFocus`
 
