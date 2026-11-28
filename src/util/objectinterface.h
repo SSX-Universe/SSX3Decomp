@@ -25,6 +25,7 @@ public:
     static cWorld* getWorld();
     static void makeDead(tInstanceRecord* instance, const tMakeDeadData* data);
     static int getAITick();
+    static int getPeakNumber();
     static int getAIIndex(cBeing* being);
     static void addToFocusBox(tInstanceRecord* instance);
     static float getUpdateTime();

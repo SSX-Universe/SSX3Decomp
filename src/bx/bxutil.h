@@ -34,6 +34,16 @@ inline float frand(float range)
     value.i = (BXrand() & 0x7FFFFF) | 0x3F800000;
     return (value.f - 1.0f) * range;
 }
+// The two-bound form (the PSP build's frand(lo, hi)).
+inline float frand(float lo, float hi)
+{
+    union {
+        unsigned int i;
+        float f;
+    } value;
+    value.i = (BXrand() & 0x7FFFFF) | 0x3F800000;
+    return lo + (hi - lo) * (value.f - 1.0f);
+}
 unsigned int AIrand();
 float AIfrand(float lo, float hi);
 float AIrangernd(float c, float r);
