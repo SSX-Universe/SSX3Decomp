@@ -95,6 +95,11 @@ public:
     void setCommError();
     void func_00258CB0(); // see docs/unnamed_symbols.md
     bool isOverlayTimeout() const { return mOverlayTimeout == 0; }
+    void stopPauseTimeout()
+    {
+        mPauseTimeout = -1;
+        mOverlayTimeout = -1;
+    }
     bool isPauseTimeout() const
     {
         bool result = false;

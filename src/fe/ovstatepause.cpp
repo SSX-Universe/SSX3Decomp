@@ -10,6 +10,7 @@
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
 #include "ui/uitext.h"
+#include "ui/uistatestack.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "be/be.h"
@@ -109,6 +110,43 @@ void cOVTemplate_PauseMenu::onLoseFocus(cUIState *) {}
 #endif
 
 INCLUDE_ASM("fe/ovstatepause", onUpdate__21cOVTemplate_PauseMenu);
+#ifdef SKIP_ASM
+// Unnamed (see docs/unnamed_symbols.md); positive makes the new mail text pulse.
+int func_001E3408();
+
+void cOVTemplate_PauseMenu::onUpdate()
+{
+    if (mPauseMenuType == 1 || mPauseMenuType == 2 || mPauseMenuType == 4) {
+        if (func_001E3408() > 0) {
+            mNewMailAlpha += mNewMailAlphaDiff;
+            if (mNewMailAlpha >= 1.0f) {
+                mNewMailAlpha = 1.0f;
+                mNewMailAlphaDiff = -mNewMailAlphaDiff;
+            } else if (mNewMailAlpha < 0.0f) {
+                mNewMailAlpha = 0.0f;
+                mNewMailAlphaDiff = -mNewMailAlphaDiff;
+            }
+            cUIThing* newMail = UnknownC0->getObjectByHashName(GetHashValue32("NewMail"));
+            if (newMail != 0) {
+                tARGB colour = newMail->mColour;
+                colour.A = mNewMailAlpha;
+                newMail->setColour(colour);
+            }
+        }
+    }
+    cOVState::onUpdate();
+    if (cGameComm::instance != 0 && cGameComm::instance->isPauseTimeout()) {
+        cGameComm::instance->sendPauseCmd(false);
+        cGameComm::instance->stopPauseTimeout();
+        int frame = UnknownC0->getFrameByLabel(GetHashValue32("trans_out"));
+        UnknownC0->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+        mScreenExiting = true;
+        cOVStateManager::removePDATemplate();
+        getEngine()->getStateStack()->pop(1);
+        cPauseState::pop();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onDestroyScreen__21cOVTemplate_PauseMenu);
 #ifdef SKIP_ASM
