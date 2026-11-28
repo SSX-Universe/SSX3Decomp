@@ -1,6 +1,7 @@
 #include "common.h"
 #include "ai/control/boardpresscontrol.h"
 #include "ai/ridermetrix.h"
+#include "ai/riderhandler.h"
 #include "sound/ssxaudio.h"
 #include "eamath.h"
 
@@ -142,6 +143,43 @@ void cBoardPressControl::handleIntoAirState(const tBoardPressCmd& cmd)
 #endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", handleExitState__18cBoardPressControlRC14tBoardPressCmd);
+#ifdef SKIP_ASM
+// While the press is backing out, pushing the stick hard the same way again goes back into it. Otherwise the
+// press ends, returning to the rail or to normal control. The raw animation IDs have no PSP name.
+void cBoardPressControl::handleExitState(const tBoardPressCmd& cmd)
+{
+    tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
+    if ((anim == 0x21 || anim == 0x19) && BoardPressInto.Value > 0.0f) {
+        float press = cmd.getBoardPress();
+        if ((press < -0.5f && anim == 0x21) || (press > 0.5f && anim == 0x19)) {
+            if (press < 0.0f) {
+                RiderAnim->play(static_cast<tAIAnimID>(0x20), false, -1.0f);
+                PressMode = kPM_Tail;
+            } else {
+                RiderAnim->play(static_cast<tAIAnimID>(0x18), false, -1.0f);
+                PressMode = kPM_Nose;
+            }
+            {
+                cRider* rider = this;
+                rider->BoardPressInto.Rate = 2.0f * rider->TimeWarp * (1.0f / 60.0f);
+                rider->BoardPressInto.Terminus = 1.0f;
+            }
+            State = 0; // kBP_Into
+        }
+    } else {
+        if (PressMode == kPM_Nose || PressMode == kPM_Tail) {
+            flagEventBoostPowerUp(RiderMetrix->evPressEnd(), 1);
+        }
+        if (getMotionState() == MS_Railslide) {
+            RiderHandler->playGainFocusAnim(false);
+            setControlState(CS_Railslide);
+        } else {
+            undoRailslideModeOrientation();
+            setControlState(CS_Cruise);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", checkForFakie__18cBoardPressControl);
 #ifdef SKIP_ASM
