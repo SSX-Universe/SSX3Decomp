@@ -29,11 +29,22 @@ public:
     void initTask(cWScriptProcess* process, tWScriptTaskData* data);
     // Virtual order is from the PS2 vtable (0x00489AE0).
     virtual ~cWScriptTask();
-    virtual void func_00308328();
+    virtual void update();
     virtual void dispatchTaskEvent(const tWScriptEvent& event);
     virtual void taskStart(); // slot 4, by the PSP call at the same offset in cWScriptProcess::gotoTask
     virtual void taskUpdate(); // slots 5 and 6 are in the PSP order
     virtual void taskEnd();
+    // The event handlers come before taskStart in the PS2 build (by the script slot each one reads).
+    void eventOnCollide();
+    void eventOnJump();
+    void eventOnLand();
+    void eventOnTrick();
+    void eventOnWipeout();
+    void eventOnReset();
+    void eventOnCollect();
+    void eventOnEvent1();
+    void eventOnEvent2();
+    void eventOnEvent3();
 
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);

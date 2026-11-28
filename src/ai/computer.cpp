@@ -530,9 +530,9 @@ void cRider::flagEventBumpKnockdown(cRider* other)
 }
 #endif
 
-INCLUDE_ASM("ai/computer", func_0010E3A8);
+INCLUDE_ASM("ai/computer", flagEventPunch__6cRiderP6cRider);
 
-INCLUDE_ASM("ai/computer", func_0010E468);
+INCLUDE_ASM("ai/computer", flagEventPunchKnockdown__6cRiderP6cRider);
 
 INCLUDE_ASM("ai/computer", flagEventPathCheckpoint__6cRiderPC15tPathCheckpoint);
 #ifdef SKIP_ASM

@@ -182,6 +182,7 @@ public:
     void activeSection(unsigned int sectionId);
     void purgeMissions();
     void runScriptCode(cWScriptProcess* process, const char* code);
+    void runScriptCode(cWScriptTask* task, const char* code);
     void updateMissionCount(int count, int max);
     void updateMissionTicks(int ticks, int direction);
     void updateMissionHeight(int height, tInstanceRecord* instance);

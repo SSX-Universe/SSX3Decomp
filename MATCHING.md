@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,495 | 23.13% |
+| Matching | 3,506 | 23.21% |
 | Partial | 99 | 0.66% |
-| Not started | 11,513 | 76.21% |
+| Not started | 11,502 | 76.14% |
 | **Total** | **15,107** | |
 
-Code matched: 370,000 of 3,322,488 bytes (11.14%).
+Code matched: 370,640 of 3,322,488 bytes (11.16%).
 
 ## Per-file summary
 
@@ -38,6 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputparse` | 41 | 4 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `replay/replay` | 41 | 2 | 12 | 55 |
+| `wscript/wscriptprocess` | 42 | 0 | 4 | 46 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
 | `be/beintplayer` | 33 | 2 | 21 | 56 |
 | `ai/ai` | 33 | 1 | 26 | 60 |
@@ -51,7 +52,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/computer` | 30 | 0 | 45 | 75 |
 | `animation/animsequencer` | 29 | 0 | 9 | 38 |
 | `render/particle` | 27 | 2 | 17 | 46 |
-| `wscript/wscriptprocess` | 29 | 0 | 17 | 46 |
 | `main/sectionman` | 27 | 1 | 3 | 31 |
 | `object/objnode` | 27 | 0 | 2 | 29 |
 | `ai/rideranim` | 26 | 0 | 8 | 34 |
@@ -402,8 +402,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00284880` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00291430` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00296308` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00296E18` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00297430` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00297498` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029B960` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E560` | 1 | 0 | 0 | 1 |
@@ -3677,19 +3675,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00296E18`
 
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00296E18()` | Matching | 100.00% | 8 |
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00297430`
 
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00297430()` | Matching | 100.00% | 8 |
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00297498`
 
@@ -10685,7 +10675,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptprocess`
 
-29 matching, 0 partial, 17 not started (46 total)
+42 matching, 0 partial, 4 not started (46 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -10694,6 +10684,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptProcess::processComplete` | Matching | 100.00% | 72 |
 | `cWScriptProcess::endTask` | Matching | 100.00% | 176 |
 | `cWScriptProcess::gotoTask(unsigned int)` | Matching | 100.00% | 152 |
+| `cWScriptTask::taskStart` | Matching | 100.00% | 64 |
+| `cWScriptTask::taskEnd` | Matching | 100.00% | 64 |
 | `cWScriptProcess::writeToReplayFrame(cReplayFramePtr *)` | Matching | 99.98% | 224 |
 | `cWScriptProcess::readFromReplayFrame(cReplayFramePtr *)` | Matching | 99.84% | 272 |
 | `cWScriptProcess::cWScriptProcess(cWScriptMan *, unsigned int, tWScriptProcessData const *)` | Matching | 99.81% | 416 |
@@ -10717,6 +10709,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptProcess::eventOnEvent2` | Matching | 91.67% | 48 |
 | `cWScriptProcess::eventOnEvent3` | Matching | 91.67% | 48 |
 | `cWScriptProcess::processUpdate` | Matching | 91.67% | 48 |
+| `cWScriptTask::eventOnCollide` | Matching | 91.67% | 48 |
+| `cWScriptTask::eventOnJump` | Matching | 91.67% | 48 |
+| `cWScriptTask::eventOnLand` | Matching | 91.67% | 48 |
+| `cWScriptTask::eventOnTrick` | Matching | 91.67% | 48 |
+| `cWScriptTask::eventOnWipeout` | Matching | 91.67% | 48 |
+| `cWScriptTask::eventOnReset` | Matching | 91.67% | 48 |
+| `cWScriptTask::eventOnCollect` | Matching | 91.67% | 48 |
+| `cWScriptTask::eventOnEvent1` | Matching | 91.67% | 48 |
+| `cWScriptTask::eventOnEvent2` | Matching | 91.67% | 48 |
+| `cWScriptTask::eventOnEvent3` | Matching | 91.67% | 48 |
+| `cWScriptTask::taskUpdate` | Matching | 91.67% | 48 |
 | `cWScriptProcess::getScriptCode(tResourceID) const` | Matching | 87.50% | 32 |
 
 ### `wscript/wscripttask`

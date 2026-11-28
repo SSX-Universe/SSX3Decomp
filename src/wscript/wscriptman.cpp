@@ -517,7 +517,7 @@ INCLUDE_ASM("wscript/wscriptman", doMissionCmd__11cWScriptManUiii);
 
 INCLUDE_ASM("wscript/wscriptman", runScriptCode__11cWScriptManP15cWScriptProcessPCc);
 
-INCLUDE_ASM("wscript/wscriptman", func_0030ADA8);
+INCLUDE_ASM("wscript/wscriptman", runScriptCode__11cWScriptManP12cWScriptTaskPCc);
 
 INCLUDE_ASM("wscript/wscriptman", getCurrentMission__11cWScriptMan);
 #ifdef SKIP_ASM

@@ -59,7 +59,7 @@ void cWScriptProcess::update()
     case 2:
         if (State == 2) {
             if (RunningTask < NumTasks) {
-                Tasks[RunningTask].func_00308328();
+                Tasks[RunningTask].update();
             }
             if (State == 2) {
                 processUpdate();
@@ -402,35 +402,145 @@ INCLUDE_ASM("wscript/wscriptprocess", __12cWScriptTask);
 
 INCLUDE_ASM("wscript/wscriptprocess", initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00308328);
+INCLUDE_ASM("wscript/wscriptprocess", update__12cWScriptTask);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_003083A0);
+INCLUDE_ASM("wscript/wscriptprocess", dispatchTaskEvent__12cWScriptTaskRC13tWScriptEvent);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_003084D0);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnCollide__12cWScriptTask);
+#ifdef SKIP_ASM
+void cWScriptTask::eventOnCollide()
+{
+    if (EventScriptCode[0] != 0) {
+        Process->Manager->runScriptCode(this, EventScriptCode[0]);
+    }
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00308500);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnJump__12cWScriptTask);
+#ifdef SKIP_ASM
+void cWScriptTask::eventOnJump()
+{
+    if (EventScriptCode[1] != 0) {
+        Process->Manager->runScriptCode(this, EventScriptCode[1]);
+    }
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00308530);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnLand__12cWScriptTask);
+#ifdef SKIP_ASM
+void cWScriptTask::eventOnLand()
+{
+    if (EventScriptCode[2] != 0) {
+        Process->Manager->runScriptCode(this, EventScriptCode[2]);
+    }
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00308560);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnTrick__12cWScriptTask);
+#ifdef SKIP_ASM
+void cWScriptTask::eventOnTrick()
+{
+    if (EventScriptCode[3] != 0) {
+        Process->Manager->runScriptCode(this, EventScriptCode[3]);
+    }
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00308590);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnWipeout__12cWScriptTask);
+#ifdef SKIP_ASM
+void cWScriptTask::eventOnWipeout()
+{
+    if (EventScriptCode[4] != 0) {
+        Process->Manager->runScriptCode(this, EventScriptCode[4]);
+    }
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptprocess", func_003085C0);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnReset__12cWScriptTask);
+#ifdef SKIP_ASM
+void cWScriptTask::eventOnReset()
+{
+    if (EventScriptCode[5] != 0) {
+        Process->Manager->runScriptCode(this, EventScriptCode[5]);
+    }
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptprocess", func_003085F0);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnCollect__12cWScriptTask);
+#ifdef SKIP_ASM
+void cWScriptTask::eventOnCollect()
+{
+    if (EventScriptCode[6] != 0) {
+        Process->Manager->runScriptCode(this, EventScriptCode[6]);
+    }
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00308620);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnEvent1__12cWScriptTask);
+#ifdef SKIP_ASM
+void cWScriptTask::eventOnEvent1()
+{
+    if (EventScriptCode[7] != 0) {
+        Process->Manager->runScriptCode(this, EventScriptCode[7]);
+    }
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00308650);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnEvent2__12cWScriptTask);
+#ifdef SKIP_ASM
+void cWScriptTask::eventOnEvent2()
+{
+    if (EventScriptCode[8] != 0) {
+        Process->Manager->runScriptCode(this, EventScriptCode[8]);
+    }
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00308680);
+INCLUDE_ASM("wscript/wscriptprocess", eventOnEvent3__12cWScriptTask);
+#ifdef SKIP_ASM
+void cWScriptTask::eventOnEvent3()
+{
+    if (EventScriptCode[9] != 0) {
+        Process->Manager->runScriptCode(this, EventScriptCode[9]);
+    }
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptprocess", func_003086B0);
+INCLUDE_ASM("wscript/wscriptprocess", taskStart__12cWScriptTask);
+#ifdef SKIP_ASM
+void cWScriptTask::taskStart()
+{
+    if (State != kTaskState_Start) {
+        State = kTaskState_Start;
+        if (TaskScriptCode[0] != 0) {
+            Process->Manager->runScriptCode(this, TaskScriptCode[0]);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptprocess", func_003086F0);
+INCLUDE_ASM("wscript/wscriptprocess", taskUpdate__12cWScriptTask);
+#ifdef SKIP_ASM
+void cWScriptTask::taskUpdate()
+{
+    if (TaskScriptCode[1] != 0) {
+        Process->Manager->runScriptCode(this, TaskScriptCode[1]);
+    }
+}
+#endif
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00308720);
+INCLUDE_ASM("wscript/wscriptprocess", taskEnd__12cWScriptTask);
+#ifdef SKIP_ASM
+void cWScriptTask::taskEnd()
+{
+    if (State != kTaskState_End) {
+        State = kTaskState_End;
+        if (TaskScriptCode[2] != 0) {
+            Process->Manager->runScriptCode(this, TaskScriptCode[2]);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr);
 #ifdef SKIP_ASM
