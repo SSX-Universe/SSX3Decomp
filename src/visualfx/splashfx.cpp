@@ -77,6 +77,20 @@ cSplashManager::~cSplashManager()
 #endif
 
 INCLUDE_ASM("visualfx/splashfx", AddCrystal__14cSplashManagerRC8t2Vectori);
+#ifdef SKIP_ASM
+// Adds up to count crystals scattered around the position, while there is room.
+void cSplashManager::AddCrystal(const t2Vector& position, int count)
+{
+    for (int i = 0; i < count; i++) {
+        if (mNumActiveCrystals < cSplashToggles::NumIceCrystals()) {
+            t2Vector offset(FXRand(-cSplashToggles::CrystalGroupSpacingX(), cSplashToggles::CrystalGroupSpacingX()),
+                            FXRand(-cSplashToggles::CrystalGroupSpacingY(), cSplashToggles::CrystalGroupSpacingY()));
+            mCrystalList[mNumActiveCrystals].init(position + offset, i);
+            mNumActiveCrystals++;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/splashfx", AddDrop__14cSplashManagerRC8t2VectorT1);
 #ifdef SKIP_ASM

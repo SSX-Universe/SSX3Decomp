@@ -10,9 +10,25 @@
 class cSplashToggles {
 public:
     static int& NumDrops() { return m_NumDrops; }
+    static int& NumIceCrystals() { return m_NumIceCrystals; }
+    static float& CrystalGroupSpacingX() { return m_CrystalGroupSpacingX; }
+    static float& CrystalGroupSpacingY() { return m_CrystalGroupSpacingY; }
 
     static int m_NumDrops;
+    static int m_NumIceCrystals;
+    static float m_CrystalGroupSpacingX;
+    static float m_CrystalGroupSpacingY;
 };
+
+// The effects' own random stream: its state is the bits of the last float it made, in [1, 2).
+extern unsigned int D_004A3AFC;
+
+// A random float in [lo, hi) from the effects' stream (FXRand in the PSP build).
+inline float FXRand(float lo, float hi)
+{
+    D_004A3AFC = ((D_004A3AFC * 0x18FCD + 0xE9507C) & 0x7FFFFF) | 0x3F800000;
+    return lo + (hi - lo) * (*reinterpret_cast<float*>(&D_004A3AFC) - 1.0f);
+}
 
 // One drop on the screen. Size 0x3C on the PS2 (0x50 in the PSP build); PSP member names.
 struct tDrop {
@@ -34,6 +50,7 @@ struct tDrop {
 // One ice crystal on the screen. Size 0x4C on the PS2 (0x60 in the PSP build).
 struct tCrystal {
     tCrystal();
+    void init(t2Vector position, int index);
 
     /* 0x00 */ int mNumSpawned;
     /* 0x04 */ bool mActive;
@@ -51,6 +68,7 @@ public:
     virtual void render();
     virtual void reset();
     void AddDrop(const t2Vector& position, const t2Vector& velocity);
+    void AddCrystal(const t2Vector& position, int count);
     static void CameraSnapped(cCamera* camera);
 
     /* 0x0010 */ unsigned int mViewIndex;
