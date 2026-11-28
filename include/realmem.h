@@ -19,6 +19,8 @@ int MEM_free(void* ptr);
 void MEM_fill(void* dest, unsigned int val, int count);
 void MEM_move(void* d, const void* s, int c);
 void MEM_copy(void* dest, const void* source, int count);
+// Allocates a block for an RPC buffer.
+void* RpcAlloc(int size);
 }
 
 #endif /* REALMEM_H */
