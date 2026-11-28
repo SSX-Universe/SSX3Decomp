@@ -4217,6 +4217,7 @@ onCollide__9cMoveNodePC12tCollideInfoPC14tIntersectInfoP6cBeing = 0x00355770; //
 setDebounce__9cMoveNodef = 0x00355858; //type:func
 addFade__9cMoveNodeRC12tAddFadeData = 0x00355878; //type:func
 addDebounce__9cMoveNodeRC16tAddDebounceData = 0x00355888; //type:func
+addPosition__9cMoveNodeRC8t4Matrix = 0x00355918; //type:func
 addParent__9cMoveNodeP15tInstanceRecordiRC8t4Vector = 0x00355978; //type:func
 addMagnet__9cMoveNodeRC8t4Matrixff = 0x003559F8; //type:func
 addSpline__9cMoveNodeRC19tAddMultiSplineData = 0x00355B30; //type:func
