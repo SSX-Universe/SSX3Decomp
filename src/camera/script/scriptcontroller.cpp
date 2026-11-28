@@ -323,6 +323,12 @@ void cScriptCameraController::update()
 INCLUDE_ASM("camera/script/scriptcontroller", __16cScriptAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", setScriptObj__16cScriptAlgorithmP16cScriptObjCamera);
+#ifdef SKIP_ASM
+void cScriptAlgorithm::setScriptObj(cScriptObjCamera* scriptCamera)
+{
+    ScriptObj = scriptCamera;
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", getScriptObj__16cScriptAlgorithm);
 #ifdef SKIP_ASM
