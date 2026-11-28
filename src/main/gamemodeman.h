@@ -23,6 +23,25 @@ public:
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
+// Freestyle events (slopestyle, big air, superpipe). Size 0x7C.
+class cGMFreestyleHandler : public cGameModeHandler {
+public:
+    virtual void writeToReplayFrame(cReplayFramePtr* frame);
+    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+
+    /* 0x04 */ char ReplayState[0x78]; // the replay block saved is 0xA0 bytes from here, past the object
+};
+
+// Race events. Size 0xD0.
+class cGMRaceHandler : public cGameModeHandler {
+public:
+    virtual void riderGateHit(int aiIndex, int gate);
+    virtual void writeToReplayFrame(cReplayFramePtr* frame);
+    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+
+    /* 0x04 */ char Unknown04[0xCC];
+};
+
 // Runs the current game mode. Only the members used by decompiled code are declared.
 class cGameModeMan {
 public:

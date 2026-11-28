@@ -2,6 +2,7 @@
 #pragma implementation "game.h"
 #endif
 #include "common.h"
+#include "main/gamemodeman.h"
 #include "visualfx/aivisualeffectsman.h"
 #include "object/objnode.h"
 #include "main/game.h"
@@ -227,16 +228,48 @@ INCLUDE_ASM("main/gamerender", func_00244520);
 INCLUDE_ASM("main/gamerender", func_00244528__Fv);
 
 INCLUDE_ASM("main/gamerender", riderCheckpointHit__16cGameModeHandlerii);
+#ifdef SKIP_ASM
+bool cGameModeHandler::riderCheckpointHit(int aiIndex, int checkpoint)
+{
+    return true;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", riderGateHit__16cGameModeHandlerii);
+#ifdef SKIP_ASM
+void cGameModeHandler::riderGateHit(int aiIndex, int gate)
+{
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", raceFinish__16cGameModeHandleri);
+#ifdef SKIP_ASM
+void cGameModeHandler::raceFinish(int aiIndex)
+{
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", getHeatScore__16cGameModeHandlerii);
+#ifdef SKIP_ASM
+int cGameModeHandler::getHeatScore(int aiIndex, int heat)
+{
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", writeToReplayFrame__16cGameModeHandlerP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cGameModeHandler::writeToReplayFrame(cReplayFramePtr* frame)
+{
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", readFromReplayFrame__16cGameModeHandlerP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cGameModeHandler::readFromReplayFrame(cReplayFramePtr* frame)
+{
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", _$_19cGMFreestyleHandler);
 

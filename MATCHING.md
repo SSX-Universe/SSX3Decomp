@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,716 | 24.60% |
+| Matching | 3,727 | 24.67% |
 | Partial | 77 | 0.51% |
-| Not started | 11,314 | 74.89% |
+| Not started | 11,303 | 74.82% |
 | **Total** | **15,107** | |
 
-Code matched: 430,888 of 3,322,600 bytes (12.97%).
+Code matched: 431,168 of 3,322,600 bytes (12.98%).
 
 ## Per-file summary
 
@@ -41,13 +41,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replay` | 43 | 1 | 11 | 55 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
 | `fe/fememcard` | 34 | 5 | 27 | 66 |
+| `main/gamerender` | 39 | 0 | 55 | 94 |
 | `ai/ai` | 38 | 0 | 22 | 60 |
 | `fe/fepopup` | 36 | 2 | 44 | 82 |
 | `ai/computer` | 37 | 0 | 38 | 75 |
 | `be/beintplayer` | 37 | 0 | 19 | 56 |
 | `fe/fefullkeyboard` | 35 | 0 | 13 | 48 |
 | `world/worldcache` | 33 | 1 | 6 | 40 |
-| `main/gamerender` | 33 | 0 | 61 | 94 |
 | `render/particle` | 30 | 2 | 14 | 46 |
 | `sound/icepick/worldtriggermanager` | 32 | 0 | 6 | 38 |
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
@@ -188,6 +188,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstateprofile` | 5 | 0 | 8 | 13 |
 | `fe/ovstaterewardslist` | 5 | 0 | 3 | 8 |
 | `input/inputmap` | 5 | 0 | 2 | 7 |
+| `main/gamemodehandler` | 5 | 0 | 13 | 18 |
 | `object/flexrailnode` | 4 | 1 | 21 | 26 |
 | `object/keyframeanim` | 5 | 0 | 1 | 6 |
 | `object/spline3d` | 5 | 0 | 3 | 8 |
@@ -7580,16 +7581,30 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamemodehandler`
 
-0 matching, 0 partial, 18 not started (18 total)
+5 matching, 0 partial, 13 not started (18 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGMRaceHandler::riderGateHit(int, int)` | Matching | 100.00% | 8 |
+| `cGMFreestyleHandler::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cGMFreestyleHandler::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cGMRaceHandler::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
+| `cGMRaceHandler::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
 ### `main/gamerender`
 
-33 matching, 0 partial, 61 not started (94 total)
+39 matching, 0 partial, 55 not started (94 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGame::getMultiParticleMan(void) const` | Matching | 100.00% | 8 |
 | `cGame::getCurrentRenderView` | Matching | 100.00% | 24 |
+| `cGameModeHandler::riderCheckpointHit(int, int)` | Matching | 100.00% | 8 |
+| `cGameModeHandler::riderGateHit(int, int)` | Matching | 100.00% | 8 |
+| `cGameModeHandler::raceFinish(int)` | Matching | 100.00% | 8 |
+| `cGameModeHandler::getHeatScore(int, int)` | Matching | 100.00% | 8 |
+| `cGameModeHandler::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cGameModeHandler::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
 | `cAIVisualEffectsObjNode::~cAIVisualEffectsObjNode(void)` | Matching | 95.77% | 104 |
 | `cSSXStatsObjNode::~cSSXStatsObjNode(void)` | Matching | 94.50% | 80 |
 | `cPauseState::set(tPauseState)` | Matching | 92.71% | 56 |

@@ -1,8 +1,22 @@
 #include "common.h"
+#include "main/gamemodeman.h"
+#include "replay/frameptr.h"
 
 INCLUDE_ASM("main/gamemodehandler", writeToReplayFrame__19cGMFreestyleHandlerP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cGMFreestyleHandler::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(ReplayState, 0xA0);
+}
+#endif
 
 INCLUDE_ASM("main/gamemodehandler", readFromReplayFrame__19cGMFreestyleHandlerP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cGMFreestyleHandler::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(ReplayState, 0xA0);
+}
+#endif
 
 INCLUDE_ASM("main/gamemodehandler", func_00239D88);
 
@@ -19,10 +33,28 @@ INCLUDE_ASM("main/gamemodehandler", func_0023A668);
 INCLUDE_ASM("main/gamemodehandler", raceFinish__14cGMRaceHandleri);
 
 INCLUDE_ASM("main/gamemodehandler", riderGateHit__14cGMRaceHandlerii);
+#ifdef SKIP_ASM
+void cGMRaceHandler::riderGateHit(int aiIndex, int gate)
+{
+}
+#endif
 
 INCLUDE_ASM("main/gamemodehandler", writeToReplayFrame__14cGMRaceHandlerP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Saves the whole object, vtable pointer included.
+void cGMRaceHandler::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write((const char*)this, sizeof(cGMRaceHandler));
+}
+#endif
 
 INCLUDE_ASM("main/gamemodehandler", readFromReplayFrame__14cGMRaceHandlerP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cGMRaceHandler::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read((char*)this, sizeof(cGMRaceHandler));
+}
+#endif
 
 INCLUDE_ASM("main/gamemodehandler", func_0023AC88);
 
