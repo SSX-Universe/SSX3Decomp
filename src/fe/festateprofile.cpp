@@ -107,6 +107,24 @@ int cFEStateProfileLoad::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigne
 #endif
 
 INCLUDE_ASM("fe/festateprofile", hideActionButtons__19cFEStateProfileLoadb);
+#ifdef SKIP_ASM
+// Shows or hides the screen's button prompts; does nothing if that is already the state.
+void cFEStateProfileLoad::hideActionButtons(bool hide)
+{
+    if (mIsHidden != hide) {
+        bool show = !hide;
+        mpScreen->getObjectByHashName(GetHashValue32("ps2x"))->setVisible(show);
+        if (mScreenAction != 2) {
+            mpScreen->getObjectByHashName(GetHashValue32("btext3"))->setVisible(show);
+            mpScreen->getObjectByHashName(GetHashValue32("btext5"))->setVisible(show);
+            mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(show);
+        } else {
+            mpScreen->getObjectByHashName(GetHashValue32("btext3a"))->setVisible(show);
+        }
+        mIsHidden = hide;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", hideDeleteButton__19cFEStateProfileLoadb);
 #ifdef SKIP_ASM
