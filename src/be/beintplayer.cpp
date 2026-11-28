@@ -136,6 +136,31 @@ INCLUDE_ASM("be/beintplayer", func_00146070);
 INCLUDE_ASM("be/beintplayer", isRivalChallengePlayed__C21cBENewPlayerInterfacei9eBEPeakIDb);
 
 INCLUDE_ASM("be/beintplayer", setRivalChallengePlayed__21cBENewPlayerInterfacei9eBEPeakIDbT3);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::setRivalChallengePlayed(int rider, eBEPeakID peak, bool isTime, bool played)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int player = getPlayerID(rider);
+    char character = tempPlayers[player].cCharacterID;
+    if (isTime) {
+        if (peak == kPEAK_1) {
+            cBELibrary::profileLib[profile][character].bPeak1RivalTimeChallengePlayed = played;
+        } else if (peak == kPEAK_2) {
+            cBELibrary::profileLib[profile][character].bPeak2RivalTimeChallengePlayed = played;
+        } else if (peak == kPEAK_3) {
+            cBELibrary::profileLib[profile][character].bPeak3RivalTimeChallengePlayed = played;
+        }
+    } else {
+        if (peak == kPEAK_1) {
+            cBELibrary::profileLib[profile][character].bPeak1RivalPtsChallengePlayed = played;
+        } else if (peak == kPEAK_2) {
+            cBELibrary::profileLib[profile][character].bPeak2RivalPtsChallengePlayed = played;
+        } else if (peak == kPEAK_3) {
+            cBELibrary::profileLib[profile][character].bPeak3RivalPtsChallengePlayed = played;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", isEventLocked__21cBENewPlayerInterfacei13eBECharacters12eBEGameEvent);
 

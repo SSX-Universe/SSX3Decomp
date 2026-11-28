@@ -330,7 +330,12 @@ public:
     /* 0x000 */ int bFirstTimeWorldCircuit; // PSP 0x19 (cBECharProfileDB), a bool there
     /* 0x004 */ tBEProfileCollectBits mCollectibles[23][1]; // by location; there is one kind
     /* 0x118 */ tBEMissionFlags mMissions[88];
-    /* 0x278 */ char Unknown278[0x4];
+    /* 0x278 */ unsigned long bPeak1RivalPtsChallengePlayed : 1;
+    /* 0x278 */ unsigned long bPeak2RivalPtsChallengePlayed : 1;
+    /* 0x278 */ unsigned long bPeak3RivalPtsChallengePlayed : 1;
+    /* 0x278 */ unsigned long bPeak1RivalTimeChallengePlayed : 1;
+    /* 0x278 */ unsigned long bPeak2RivalTimeChallengePlayed : 1;
+    /* 0x278 */ unsigned long bPeak3RivalTimeChallengePlayed : 1;
     /* 0x27C */ eBELocationID locLastHub;
     /* 0x280 */ char Unknown280[0x8];
     /* 0x288 */ short* Unknown288; // maps an ID back to its slot in Unknown290; each record keeps its own
