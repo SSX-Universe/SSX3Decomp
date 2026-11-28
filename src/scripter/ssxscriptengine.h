@@ -457,8 +457,30 @@ extern cSSXScriptEngine* ScriptEngine;
 struct tGameState;
 class cScriptPlayerEntity;
 
-// The game state manager's frame data (PSP debug info).
-struct tActiveCamera;
+// One block of a sequence track (PSP layout). Size 0x14.
+struct tInSeqBlock {
+    /* 0x00 */ int value;
+    /* 0x04 */ int track;
+    /* 0x08 */ int scriptStartFrame;
+    /* 0x0C */ int scriptEndFrame;
+    /* 0x10 */ unsigned int overlapInFrames;
+};
+
+// A camera block's own data (PSP layout). Size 0x8.
+struct tTagCustomActiveCamera {
+    /* 0x0 */ signed char transitionIn;
+    /* 0x1 */ signed char transitionColour;
+    /* 0x2 */ short transitionHoldFrames;
+    /* 0x4 */ short transitionOutFrames;
+    /* 0x6 */ signed char padding[2];
+};
+
+// A camera block that is active in the frame (PSP layout). Size 0x1C.
+struct tActiveCamera {
+    /* 0x00 */ tInSeqBlock data;
+    /* 0x14 */ tTagCustomActiveCamera* pCustom;
+    /* 0x18 */ tActiveCamera* pNext;
+};
 
 // One frame of a scripted camera manager (PSP layout). Size 0x8.
 struct tSSXFrameCameraManager {
@@ -468,6 +490,7 @@ struct tSSXFrameCameraManager {
 
 void GetSSXCameraManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameCameraManager* frame);
 
+// The game state manager's frame data (PSP debug info).
 struct tSSXFrameGameStateManager {
     /* 0x0 */ int numGameState;
     /* 0x4 */ tGameState* pGameStateList;
