@@ -211,12 +211,30 @@ float cRiderAnimBase::getAIAnimEventTime(tAIAnimID anim, int tag) const
 #endif
 
 INCLUDE_ASM("animation/rideranimbase", play__14cRiderAnimBase9tAIAnimIDbf);
-
-INCLUDE_ASM("animation/rideranimbase", playFromAnimID__14cRiderAnimBase9tAIAnimIDG7tAnimIDf);
 #ifdef SKIP_ASM
 // Each sequencer's priority (see docs/unnamed_symbols.md).
 extern const int D_0048D808[];
 
+// Plays anim on its own sequencer; a negative blend time takes the animation's own.
+tAIAnimID cRiderAnimBase::play(tAIAnimID anim, bool restart, float blendTime)
+{
+    tGameAnimDataID data = mapAIDToGAD(anim);
+    if (data == kGAD_Invalid) {
+        return kAID_Invalid;
+    }
+    if (blendTime < 0.0f) {
+        blendTime = cAIAnimEventMap::getBlendInTime(anim);
+    }
+    tAnimID animID = cGameAnimMap::TheGameAnimMap->getMap(data);
+    tAIAnimSequencerID sequencer = cAIAnimEventMap::getSequencerID(anim);
+    CurrentAnimID[sequencer] =
+        onInput(&Sequencer[sequencer], anim, animID, restart, blendTime, D_0048D808[sequencer]);
+    return CurrentAnimID[sequencer];
+}
+#endif
+
+INCLUDE_ASM("animation/rideranimbase", playFromAnimID__14cRiderAnimBase9tAIAnimIDG7tAnimIDf);
+#ifdef SKIP_ASM
 // Plays a particular animation under an AI anim ID. A negative blendIn uses the anim's own blend-in time.
 void cRiderAnimBase::playFromAnimID(tAIAnimID anim, tAnimID animID, float blendIn)
 {
