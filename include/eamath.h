@@ -2,6 +2,7 @@
 #define EAMATH_H
 
 #include <math.h>
+#include "vector.h"
 
 // EA's shared float math helpers. fSin, fCos, fSinCos, fASin and fATan are real functions; the rest are inline
 // (on PS2 they compile to expf/logf calls or to inline instructions).
@@ -99,6 +100,27 @@ inline float fATan2(float y, float x)
 
 } // namespace Math
 } // namespace EA
+
+// t3Vector operators that need the math helpers (t3vect in the PSP build).
+inline float t3Vector::operator~() const
+{
+    return EA::Math::fSqrt(x * x + y * y + z * z);
+}
+
+inline t3Vector t3Vector::operator!() const return result
+{
+    float length = ~*this;
+    if (length != 0.0f) {
+        float inv = 1.0f / length;
+        result.x = x * inv;
+        result.y = y * inv;
+        result.z = z * inv;
+    } else {
+        result.x = x;
+        result.y = y;
+        result.z = z;
+    }
+}
 
 // Degrees to radians (a global helper in the PSP build). Its pi has six digits, not kPi: retail's factor is
 // 0x3C8EFA36 (36 copies in .lit4) and deg2rad(180) is 0x40490FDC, one ulp above kPi.
