@@ -480,6 +480,20 @@ void cKeyboardPopup::setPasswordText(char* szText)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", setStatic__14cKeyboardPopupPCc);
+#ifdef SKIP_ASM
+// Shows a string above the keyboard; before the screen exists, a copy is kept for later.
+void cKeyboardPopup::setStatic(const char* string)
+{
+    if (!mpScreen) {
+        mszStatic = string;
+        return;
+    }
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("StaticValue")));
+    if (text) {
+        text->setAsciiString(string);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", setStatic__14cKeyboardPopupPCUs);
 #ifdef SKIP_ASM
