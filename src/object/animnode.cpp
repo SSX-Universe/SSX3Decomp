@@ -6,7 +6,7 @@
 #include "world/chunkresolve.h"
 #include "bx/replayframe.h"
 
-INCLUDE_ASM("object/animnode", func_0034D9B0);
+INCLUDE_ASM("object/animnode", __9cAnimNodei12tObjNodeTypeP15tInstanceRecordb);
 
 INCLUDE_ASM("object/animnode", __9cAnimNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM

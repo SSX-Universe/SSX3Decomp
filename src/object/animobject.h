@@ -4,13 +4,31 @@
 #include "common.h"
 #include "object/animnode.h"
 
-// The saved state of an animated object node (PSP base class). Only its size is declared.
+// The saved state of an animated object node (PSP base class and names; the PS2 bools are 4 bytes).
 class cAnimObjectNodeState {
 public:
-    /* 0x00 */ char Unknown00[0x1C];
+    /* 0x00 */ short AnimType;
+    /* 0x04 */ bool AnimActive;
+    /* 0x08 */ bool AnimComplete;
+    /* 0x0C */ int Delay;
+    /* 0x10 */ float AnimSpeed;
+    /* 0x14 */ float FromTime;
+    /* 0x18 */ float ToTime;
 };
 
-struct tMakeAnimObjectData;
+// What a script asks for to animate an object (PSP layout). Times are in frames at 30 a second.
+struct tMakeAnimObjectData {
+    /* 0x00 */ tResourceID InstId;
+    /* 0x04 */ int Type;
+    /* 0x08 */ int Dir;
+    /* 0x0C */ float FromTime; // negative: the animation's start
+    /* 0x10 */ float ToTime;   // negative: the model's animation length
+    /* 0x14 */ float Speed;
+    /* 0x18 */ float SpeedRange; // non-zero: a random speed
+    /* 0x1C */ float StartTime;  // negative: FromTime
+    /* 0x20 */ int RandomStart;
+    /* 0x24 */ int ForceVisible;
+};
 
 // An animated node driven by an object animation. Only what decompiled code uses is declared.
 class cAnimObjectNode : public cAnimObjectNodeState, public cAnimNode {

@@ -25,7 +25,7 @@ public:
 // An animated moving object. Size 0x50 on the PS2; only the members used by decompiled code are declared.
 class cAnimNode : public cAnimNodeState, public cMoveNode {
 public:
-    cAnimNode(const int id, tObjNodeType type, tInstanceRecord* instance);
+    cAnimNode(const int id, tObjNodeType type, tInstanceRecord* instance, bool forceVisible);
     cAnimNode(const int id, cBxReplayFrame* data);
     virtual ~cAnimNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);

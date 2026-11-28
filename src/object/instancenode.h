@@ -59,6 +59,8 @@ struct tModelRecord {
     /* 0x4 */ int m_iNumMeshes;
     /* 0x8 */ int m_MeshHeirarchy;
     /* 0xC */ int m_MaterialBlock;
+    /* 0x10 */ char Unknown10[0x4];
+    /* 0x14 */ float m_fAnimTime; // the length of the model's animation (PSP 0x1C)
 };
 
 struct tInstanceAudio;
