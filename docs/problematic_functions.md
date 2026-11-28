@@ -593,3 +593,11 @@ stride local, a cached loop bound, and the order of the statements before the lo
 - **Tried:** XAxis as a reference, pointer or value local, declared before or after the subtraction; copy
   construction and assignment; inline helpers for the two copies (much worse); height read before the copy.
   The XAxis reference must be declared before the subtraction (otherwise its address isn't loaded early: 82%).
+## cMultiSplineModifier::render (object/splinemodifier, 0x0035B418) - 97.08%
+
+- **Differs:** the same pattern as cLookAtChaseAlgorithm::snapCurrent: across the inner GetNetMatrix call retail
+  keeps the graphics manager's vtable pointer in s1 and reloads ClipBoundBox's slot from it (`lw v0,0x2ec(s1)`);
+  the compiled code keeps the entry's address (an extra `addiu` and register renames). Everything else matches.
+- **Tried:** box as a reference, pointer or tMultiNode local; the arguments written inline; the manager as a
+  local, const local, reference or the global at each use; a temporary matrix. A matrix local before the call
+  is much worse (82% or less).

@@ -197,7 +197,7 @@ public:
     virtual void unknownSlot40(int displayMode); // cVidEngine restores its saved mode with it
     virtual void UnknownVirtual41(const tTVDisplayFormat& format); // slot 41: sets the TV format
     virtual const tTVDisplayFormat& UnknownVirtual42(); // slot 42: the TV format in use
-    virtual void UnknownVirtual43();
+    virtual t4Matrix GetNetMatrix(); // slot 43 (PSP name)
     virtual void UnknownVirtual44();
     virtual void UnknownVirtual45();
     virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType, bool flag, int index); // slot 46 (PSP name)
@@ -254,7 +254,8 @@ public:
     virtual void UnknownVirtual90();
     virtual void UnknownVirtual91();
     virtual void UnknownVirtual92();
-    virtual void UnknownVirtual93();
+    // slot 93 (PSP name): how a box under a transform is clipped; 1 means it is entirely outside the view.
+    virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform);
     virtual void UnknownVirtual94();
     virtual void UnknownVirtual95();
     virtual void UnknownVirtual96();

@@ -43,6 +43,8 @@ struct tSplineRecord {
 inline cSplineSegment* cSplineSegment::getStartSegment() const { return mpSpline->mpStartSegment; }
 inline int cSplineSegment::getNumSegments() const { return mpSpline->mNumSegments; }
 
+struct tARGB;
+
 // A spline placed in the world. Only the members used by decompiled code are declared.
 class cSpline {
 public:
@@ -53,6 +55,7 @@ public:
     float calcLength();
     void writeToReplayFrame(cBxReplayFrame* data);
     void readFromReplayFrame(cBxReplayFrame* data);
+    void draw(const tARGB& colour);
 
     // The saved state (cSplineState in the PSP build).
     /* 0x00 */ tResourceID SplineId;

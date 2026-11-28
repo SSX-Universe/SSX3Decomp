@@ -83,6 +83,7 @@ public:
     virtual void updateRootTransform();
     void restoreOverlapSystem();
     void update();
+    void render();
     void updateNodes();
     void postUpdate();
     void allocInstances();
