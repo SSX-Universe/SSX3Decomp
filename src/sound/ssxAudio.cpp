@@ -1,4 +1,5 @@
 #include "common.h"
+#include "main/gamemodeman.h"
 #include "sound/bankmanager.h"
 #include "sound/ssxaudio.h"
 #include "sound/audiointerface.h"
@@ -122,6 +123,19 @@ void cSSXAudio::RestartEvent()
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", PartialRestart__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::PartialRestart()
+{
+    ResetAudioVariables();
+    if (func_002A4168() || func_002A41D8()) {
+        if (!func_002A4040() && Unknown5824 >= SSXApp->getGameManager()->iNextHeat) {
+            if (!func_00295028(0, 0)) {
+                func_00295628(0, 0, -1, 0, 0);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", ResetAudioVariables__9cSSXAudio);
 

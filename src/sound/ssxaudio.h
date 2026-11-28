@@ -53,6 +53,8 @@ public:
     void ResetAudioVariables();
     // Unnamed; see docs/unnamed_symbols.md.
     int func_002A4040();
+    int func_002A4168(); // game mode tests used by PartialRestart; see docs/unnamed_symbols.md
+    int func_002A41D8();
     void func_0029D8E0();
     void func_0028F200(); // see docs/unnamed_symbols.md
     void func_0028F2C0();
@@ -118,7 +120,8 @@ public:
     // Points at an object (unidentified) whose first member is the bank manager.
     /* 0x0118 */ class cBankManager** Unknown118; // retail loads [0x118][0] to get the bank manager; may be a virtual-base pointer rather than a member
     /* 0x011C */ char Unknown011C[0x5444];
-    /* 0x5560 */ char Unknown5560[0x2C8]; // a sound/speechsys object (unidentified)
+    /* 0x5560 */ char Unknown5560[0x2C4]; // a sound/speechsys object (unidentified)
+    /* 0x5824 */ int Unknown5824; // compared with the game mode manager's next heat
     /* 0x5828 */ int Unknown5828; // while set, resuming audio also resets the speech state
     /* 0x582C */ int Unknown582C; // the AI tick at the start of the event
     /* 0x5830 */ char Unknown5830[0x780];
