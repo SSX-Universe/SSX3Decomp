@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "object/objnode.h"
+#include "vector.h"
 
 class cBxReplayFrame;
 
@@ -11,8 +12,13 @@ class cSnowBox {
 public:
     ~cSnowBox();
     void resetWind();
+    void updateForCameraPosition(const t4Vector& cameraPos);
 
-    /* 0x00 */ char Unknown00[0x90];
+    /* 0x00 */ char Unknown00[0x0C];
+    /* 0x0C */ float mBoxScale;
+    /* 0x10 */ char Unknown10[0x10];
+    /* 0x20 */ t4Vector mOffset;
+    /* 0x30 */ char Unknown30[0x60];
     /* 0x90 */ float mCurrentTimeToWindChange;
     /* 0x94 */ float mTotalTimeToWindChange;
     /* 0x98 */ char Unknown98[0x18];
