@@ -51,13 +51,24 @@ void get_uint(char** buffer, unsigned int& value);
 // A trigger's node in the spatial tree (a cTypedSpaceNode in the PSP build). Size 0x10.
 class cCTNode {
 public:
-    /* 0x0 */ char Unknown0[0xC];
+    cCTNode() { Unknown8 = 4; }
+
+    /* 0x0 */ char Unknown0[0x8];
+    /* 0x8 */ int Unknown8; // set to 4 by the constructor
     /* 0xC */ tCameraTrigger* Trigger;
 };
 
 // A camera trigger: a volume that switches camera actions when a rider enters or leaves it. Only the members
 // used by decompiled code are declared.
 struct tCameraTrigger {
+    tCameraTrigger()
+    {
+        Volume = 0;
+        EnterAction = 0;
+        ExitAction = 0;
+        TriggerID = 0;
+        GameMode = 3;
+    }
     ~tCameraTrigger();
 
     /* 0x00 */ unsigned int TriggerID;
