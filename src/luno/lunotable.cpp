@@ -4,7 +4,7 @@
 #include "luno/lunofunc.h"
 #include "replay/frameptr.h"
 
-INCLUDE_ASM("luno/lunotable", func_00224C00);
+INCLUDE_ASM("luno/lunotable", writeToReplayFrame__CQ24luno9cLunoFuncP14cBxReplayFramePCc);
 
 INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno9cLunoFuncP14cBxReplayFramePCc);
 #ifdef SKIP_ASM
@@ -168,6 +168,20 @@ luno::cLunoVar::~cLunoVar()
 #endif
 
 INCLUDE_ASM("luno/lunotable", writeToReplayFrame__CQ24luno8cLunoVarP14cBxReplayFramePCc);
+#ifdef SKIP_ASM
+// Saves the type, then the value in the form that type needs.
+void luno::cLunoVar::writeToReplayFrame(cBxReplayFrame* frame, const char* scriptBase) const
+{
+    frame->write(reinterpret_cast<const char*>(&Type), sizeof(Type));
+    if (Type == kLunoVarFunc) {
+        castFunc()->writeToReplayFrame(frame, scriptBase);
+    } else if (Type == kLunoVarTable) {
+        reinterpret_cast<const cLunoTable*>(this)->writeToReplayFrame(frame, scriptBase);
+    } else {
+        frame->write(reinterpret_cast<const char*>(this), sizeof(Int));
+    }
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno8cLunoVarP14cBxReplayFramePCc);
 #ifdef SKIP_ASM
