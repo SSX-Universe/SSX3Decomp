@@ -44,6 +44,7 @@ public:
     void onWidgetCreate(cUIThing* widget);
     void setupPeakInfo();
     void setupPeakGoals();
+    void setupPopup();
     void setupLayout();
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
     bool onGainTransition(bool gained);
@@ -70,12 +71,15 @@ public:
     /* 0x00 */ bool mShowInfo;
     /* 0x04 */ bool mbPeakUnlocked[3];
     /* 0x10 */ bool mbEventUnlocked[4];
-    /* 0x020 */ char Unknown020[0x2B4];
+    /* 0x020 */ char Unknown020[0x2AC];
+    /* 0x2CC */ int Unknown2CC; // nonzero while the transport popup is up
+    /* 0x2D0 */ int Unknown2D0; // 1: the popup only has an OK button
     /* 0x2D4 */ int mMapPicType; // 1: the three peaks; peak + 2: one peak
     /* 0x2D8 */ int mFEAsyncMapFileIndex;
     /* 0x2DC */ bool mMapTextureSet;
     /* 0x2E0 */ char Unknown2E0[0x8];
     /* 0x2E8 */ class cUIScreen* mpScreen; // PSP 0x118
+    /* 0x2EC */ class cUIState* mpState;
 };
 
 #endif /* FE_OVSTATEMAP_H */
