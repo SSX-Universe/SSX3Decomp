@@ -65,6 +65,7 @@ public:
     class tEventFlags {
     public:
         void clear(int event);
+        void clearJustChanged() { IsJustChanged = 0; }
         bool isSet(int event);
 
         /* 0x0 */ unsigned long IsSet; // 64-bit on the EE
