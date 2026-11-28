@@ -28,6 +28,29 @@ int largebin_index(unsigned int sz)
 #endif
 
 INCLUDE_ASM("bx/dlmall", malloc_init_state__FP12malloc_state);
+#ifdef SKIP_ASM
+// dlmalloc 2.7.2's malloc_init_state: every bin starts as an empty circular list.
+void malloc_init_state(malloc_state* av)
+{
+    int i;
+    malloc_chunk* bin;
+
+    for (i = 1; i < 96; ++i) { // NBINS
+        // bin_at(av, i): a chunk header whose fd and bk are the bin's two list pointers
+        bin = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(&av->bins[i << 1]) - 2 * sizeof(unsigned int));
+        bin->fd = bin->bk = bin;
+    }
+
+    av->top_pad = 0;
+    av->n_mmaps_max = 0;
+    av->mmap_threshold = 0x40000;
+    av->trim_threshold = 0x8000;
+    av->morecore_properties |= 0x1; // dlmalloc's set_noncontiguous
+    av->max_fast = 0x50 | (av->max_fast & (FASTCHUNKS_BIT | 0x1)); // set_max_fast(av, 72)
+    av->top = reinterpret_cast<malloc_chunk*>(&av->bins[0]); // initial_top: the unsorted bin
+    av->pagesize = 0x1000;
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", sYSMALLOc__14cDynamicMemManUiP12malloc_state);
 
