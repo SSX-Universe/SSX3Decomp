@@ -16,6 +16,7 @@ public:
     int size();
     cListNode* first();
     void* traverseFlat(cListOperator* op);
+    void* traverseRecurse(cListOperator* op);
     void clear();
     void destroyList();
     cListNode* getByIndex(int index);
@@ -33,6 +34,7 @@ class cUIGroup : public cUIThing {
 public:
     virtual ~cUIGroup() {}
     virtual cUIThing* getObjectByHashName(unsigned int hashName);
+    virtual void* traverseRecurse(cListOperator* op);
     virtual void updateLocale();
     virtual void render2D(float x, float y);
     virtual void update(unsigned short frame);
