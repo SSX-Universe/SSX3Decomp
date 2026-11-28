@@ -56,6 +56,7 @@ public:
     virtual void setChannelDataKCP(unsigned int numChannels, short* data);
     virtual void getSize(t3Vector& size);
     virtual void setSize(const t3Vector& size);
+    virtual char getType();
 
     /* 0x74 */ tAttrVector mAttrVector;
     /* 0x78 */ unsigned char* mpTriangles;
