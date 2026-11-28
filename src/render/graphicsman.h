@@ -198,7 +198,7 @@ public:
     virtual void UnknownVirtual41(const tTVDisplayFormat& format); // slot 41: sets the TV format (cCutSceneTransitionMan)
     virtual const tTVDisplayFormat& UnknownVirtual42(); // slot 42: the TV format in use
     virtual t4Matrix GetNetMatrix(); // slot 43 (PSP name)
-    virtual void UnknownVirtual44();
+    virtual void UnknownVirtual44(int unknown);
     virtual void UnknownVirtual45();
     virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType, bool flag, int index); // slot 46 (PSP name)
     virtual void UnknownVirtual47();
