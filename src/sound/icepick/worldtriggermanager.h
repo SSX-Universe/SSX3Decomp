@@ -24,6 +24,14 @@ struct tTriggerType {
     /* 0xC */ int m_DuckAmbientAudio;
 };
 
+// The start of the trigger settings file; the trigger types follow it (PSP name). Size 0xC.
+struct tTriggerTypeFileHeader {
+    /* 0x0 */ char m_cEndian; // 0 for a file this build can read
+    /* 0x1 */ char m_cPad[3];
+    /* 0x4 */ float m_fVersion;
+    /* 0x8 */ int m_iNumInstance;
+};
+
 // Size 0x8.
 struct tTriggerTypePointer {
     /* 0x0 */ int m_TriggerType; // eTriggerType

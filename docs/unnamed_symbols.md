@@ -206,3 +206,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x001D0BC8` `cFEStateRewardGalleryBase` member (fe/festaterewards): writes the "page x of y" text and shows the shoulder button prompts when there is more than one page. The PSP map has no method for it.
 - `D_004A3AFC` (visualfx/splashfx.h): state of the effects' random stream used by the inline `FXRand`.
 - `func_003E1530(handle)` (EA STREAM library, declared in world/streamman.h): cStreamMan::update treats nonzero as the queued file being finished.
+- sound/icepick/worldtriggermanager: `D_004A3858` (const char*) is the trigger settings path, "data/config/watrig.adl", read by `cWorldTriggerManager::LoadTriggerInfo`.
