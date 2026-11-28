@@ -60,10 +60,22 @@ def load_task():
     return json.load(open(TASK_FILE))
 
 
-def run_build():
-    print("regenerating and building (configure.py -c -o && ninja) ...")
-    r = subprocess.run("python3 configure.py -c -o > /tmp/agent_configure.log 2>&1 && ninja > /tmp/agent_ninja.log 2>&1",
-                       shell=True, cwd=ROOT)
+def task_objects(task):
+    """The objdiff objects check_func.py compares for this task's unit (named by the unit's basename)."""
+    base = os.path.basename(task["unit"])
+    return f"obj/target/{base}.o obj/current/{base}.o"
+
+
+def run_build(task):
+    """Incremental: configure.py -a reruns splat (renames and splits on main need it) but keeps what is built,
+    and only the task's two objects are built. A clean `configure.py -c -o && ninja` is about 5,500 targets
+    since the _Unknown carve, too slow to run on every claim."""
+    ninja_file = os.path.join(ROOT, "build.ninja")
+    inputs = [os.path.join(ROOT, "config", n) for n in ("ssx3_us.yaml", "symbol_addrs.txt")]
+    stale = not os.path.exists(ninja_file) or any(os.path.getmtime(f) > os.path.getmtime(ninja_file) for f in inputs)
+    conf = "python3 configure.py -a > /tmp/agent_configure.log 2>&1 && " if stale else ""
+    print(("reconfiguring (configure.py -a) and " if stale else "") + "building the task's objects ...")
+    r = subprocess.run(f"{conf}ninja {task_objects(task)} > /tmp/agent_ninja.log 2>&1", shell=True, cwd=ROOT)
     if r.returncode != 0:
         sys.exit("build failed; see /tmp/agent_configure.log and /tmp/agent_ninja.log")
 
@@ -167,10 +179,10 @@ def cmd_next(args):
     unit_src = os.path.join(ROOT, "src", task["unit"] + ".cpp")
     if os.path.exists(unit_src) and f", {here});" not in open(unit_src, encoding="utf-8", errors="replace").read():
         print(f"note: {task['unit']}.cpp in this checkout has no INCLUDE_ASM for {here}: the split that moved it "
-              f"there is newer than this main. Pull main, run `python3 configure.py -c` and rebuild, then work on "
+              f"there is newer than this main. Pull main, run `python3 configure.py -a` and rebuild, then work on "
               f"it. Do not give it up.")
     if "--no-build" not in args:
-        run_build()
+        run_build(task)
     print_brief(task)
 
 
@@ -246,7 +258,8 @@ def cmd_submit(args):
         if git("rev-parse", "HEAD~1") != before:
             # New commits may rename symbols: splat must regenerate asm/nonmatchings before the check can find them.
             if git("diff", "--name-only", before, "HEAD~1", "--", "config/symbol_addrs.txt", "config/ssx3_us.yaml"):
-                subprocess.run(". venv/bin/activate && python3 configure.py -c -o > /dev/null && ninja > /dev/null",
+                subprocess.run(f". venv/bin/activate && python3 configure.py -a > /dev/null && "
+                               f"ninja {task_objects(task)} > /dev/null",
                                shell=True, cwd=ROOT, executable="/bin/bash")
             matched2, percent2, out2 = check(task, quiet=True)
             print("after rebasing onto main: " + (out2.splitlines()[0] if out2 else "no output"))
