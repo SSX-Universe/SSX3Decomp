@@ -30,7 +30,7 @@ struct tEventEntry {
 class cScriptPlayerChannelEvent : public cScriptPlayerChannel {
 public:
     cScriptPlayerChannelEvent();
-    virtual bool Play();
+    virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
     virtual void Stop();
     int GetNextKeyFrame();
     tEventEntry* AddActiveKey(tInSeqEventChannelKey* key);

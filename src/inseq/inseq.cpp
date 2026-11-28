@@ -308,6 +308,27 @@ cScriptPlayerChannelBlock::cScriptPlayerChannelBlock()
 INCLUDE_ASM("inseq/inseq", _$_25cScriptPlayerChannelBlock);
 
 INCLUDE_ASM("inseq/inseq", Play__25cScriptPlayerChannelBlockPCcP19cScriptPlayerEntityRi);
+#ifdef SKIP_ASM
+// Starts the channel and activates the keys that begin at frame 0. False when there are no keys.
+bool cScriptPlayerChannelBlock::Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events)
+{
+    mpData = pScriptData;
+    mpOwner = pOwner;
+    mpHeader = reinterpret_cast<tInSeqBlockChannelHeader*>(const_cast<char*>(pScriptData));
+    if (mpHeader->numKeys) {
+        mpBlockArray = reinterpret_cast<tBlockEntry*>(
+            pOwner->mpOwner->mpManager->mHeap.AllocMem(mpHeader->numTracks * sizeof(tBlockEntry)));
+        mNextKeyIndex = 0;
+        mpNextKey = reinterpret_cast<tInSeqBlockChannelKey*>(&mpHeader->keyStart);
+        while (mpNextKey && mpNextKey->frameStart == 0) {
+            events |= 4;
+            AddActiveKey(mpNextKey);
+            LoadNextScriptKey();
+        }
+    }
+    return mpHeader->numKeys != 0;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Stop__25cScriptPlayerChannelBlock);
 #ifdef SKIP_ASM

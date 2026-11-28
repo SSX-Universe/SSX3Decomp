@@ -41,7 +41,7 @@ class cScriptPlayerChannel {
 public:
     /* 0x0 */ char Unknown0[0x4];
     // vtable pointer at 0x4
-    virtual bool Play();
+    virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
     virtual void Stop();
     virtual bool Update();
     virtual void* GetValue();
@@ -56,7 +56,7 @@ struct tInSeqSplineChannelKey;
 class cScriptPlayerChannelSpline : public cScriptPlayerChannel {
 public:
     cScriptPlayerChannelSpline();
-    virtual bool Play();
+    virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
     virtual void Stop();
 
     /* 0x08 */ const char* mpData;

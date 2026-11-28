@@ -45,7 +45,7 @@ class cScriptPlayerChannelBlock : public cScriptPlayerChannel {
 public:
     cScriptPlayerChannelBlock();
     void LoadNextScriptKey();
-    virtual bool Play();
+    virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
     virtual void Stop();
     int GetNextKeyFrame();
     tBlockEntry* AddActiveKey(tInSeqBlockChannelKey* key);
