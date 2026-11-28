@@ -50,4 +50,7 @@ public:
     // vtable pointer at 0x4
 };
 
+// The one cSoundSys (set by its constructor; see docs/unnamed_symbols.md).
+extern cSoundSys* D_004A377C;
+
 #endif /* SOUND_SOUNDSYS_H */
