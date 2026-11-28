@@ -10,6 +10,13 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 #include "input/padcache.h"
+#include "be/be.h"
+#include "be/beintnewrace.h"
+#include "be/beintplayer.h"
+#include "bx/bigfile.h"
+#include "filesys.h"
+#include "shape.h"
+#include "stdio.h"
 
 INCLUDE_ASM("main/loadscreens", func_00231C70);
 
@@ -259,7 +266,44 @@ INCLUDE_ASM("main/loadscreens", func_00232DA8);
 
 INCLUDE_ASM("main/loadscreens", func_00232E20);
 
-INCLUDE_ASM("main/loadscreens", cGameLoadScreen_loadTexture);
+INCLUDE_ASM("main/loadscreens", loadTexture__15cGameLoadScreen);
+#ifdef SKIP_ASM
+extern const char* D_00442928[10]; // character picture names, by character ID
+extern const char* D_00442950[17]; // course picture names, by location ID
+extern const char* D_004A2B3C;
+
+// Loads the loading screen's pictures: both riders for game path 2, otherwise the course.
+void cGameLoadScreen::loadTexture()
+{
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    char path[0x70];
+
+    if (race->getGamePath() == 2) {
+        cBigFile bigFile("data/ui/charpic.big", 0x100);
+        for (int i = 0; i < 2; i++) {
+            sprintf(path, "|%s%s.ssh", D_00442928[players->getPlayerCharID(i != 0)], D_004A2B3C);
+            char* file = FILE_loadpackz(path, 0x3000100);
+            mTexID[i] = cGraphicsMan::TheGraphicsMan->AddTexture(
+                static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "CharaPics",
+                static_cast<eGMTexLockType>(0), true, -1);
+            delete[] file;
+        }
+    } else {
+        cBigFile bigFile("data/ui/courspic.big", 0x100);
+        signed char location = race->getLocationID();
+        if (location >= 17) {
+            location = 0;
+        }
+        sprintf(path, "|%s.ssh", D_00442950[location]);
+        char* file = FILE_loadpackz(path, 0x3000100);
+        mTexID[0] = cGraphicsMan::TheGraphicsMan->AddTexture(
+            static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "coursePics",
+            static_cast<eGMTexLockType>(0), true, -1);
+        delete[] file;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", gainFocus__15cGameLoadScreen);
 #ifdef SKIP_ASM
