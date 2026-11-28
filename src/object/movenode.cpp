@@ -244,6 +244,12 @@ void cMoveNode::addDebounce(const tAddDebounceData& data)
 INCLUDE_ASM("object/movenode", func_003558B8);
 
 INCLUDE_ASM("object/movenode", addPosition__9cMoveNodeRC8t4Matrix);
+#ifdef SKIP_ASM
+void cMoveNode::addPosition(const t4Matrix& transform)
+{
+    addTransformModifier(new ("PositionModifier", 0x20000000, 0) cPositionModifier(transform));
+}
+#endif
 
 INCLUDE_ASM("object/movenode", addParent__9cMoveNodeP15tInstanceRecordiRC8t4Vector);
 #ifdef SKIP_ASM

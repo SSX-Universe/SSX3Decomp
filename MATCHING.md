@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,426 | 22.68% |
+| Matching | 3,429 | 22.70% |
 | Partial | 97 | 0.64% |
-| Not started | 11,584 | 76.68% |
+| Not started | 11,581 | 76.66% |
 | **Total** | **15,107** | |
 
-Code matched: 362,120 of 3,322,488 bytes (10.90%).
+Code matched: 362,472 of 3,322,488 bytes (10.91%).
 
 ## Per-file summary
 
@@ -31,9 +31,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
 | `inseq/inseq` | 50 | 0 | 61 | 111 |
-| `object/movenode` | 47 | 1 | 13 | 61 |
+| `object/movenode` | 48 | 1 | 12 | 61 |
+| `ai/rider` | 47 | 1 | 66 | 114 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
-| `ai/rider` | 45 | 1 | 68 | 114 |
 | `input/inputparse` | 41 | 4 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `replay/replay` | 41 | 2 | 12 | 55 |
@@ -5459,7 +5459,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-45 matching, 1 partial, 68 not started (114 total)
+47 matching, 1 partial, 66 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5486,6 +5486,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
 | `cRiderMetrix::losePoints` | Matching | 98.61% | 288 |
 | `cRiderMetrix::earnName(bool, bool, int, int)` | Matching | 97.90% | 192 |
+| `cRider::updateDangerLevel` | Matching | 97.03% | 136 |
+| `cRider::quitEvent` | Matching | 96.67% | 120 |
 | `cRider::isGroundNormalValid(void) const` | Matching | 96.15% | 104 |
 | `cRider::isSafeToDelete` | Matching | 95.41% | 88 |
 | `cRider::getGrabAnimSpeedScale(void) const` | Matching | 95.41% | 88 |
@@ -7474,10 +7476,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `GMrand()` | Matching | 100.00% | 32 |
+| `cGameModeMan::restartHeat` | Matching | 100.00% | 112 |
 | `cGameModeMan::riderCheckpointHit(int, int)` | Matching | 100.00% | 64 |
 | `cGameModeMan::purgeGM` | Matching | 99.93% | 120 |
 | `cGameModeMan::initGameMode(int)` | Matching | 99.77% | 344 |
-| `cGameModeMan::restartHeat` | Matching | 99.64% | 112 |
 | `GMsrand(unsigned int)` | Matching | 90.00% | 40 |
 | `cGameModeMan::restorePreviousHeat` | Matching | 75.00% | 16 |
 
@@ -8086,7 +8088,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/movenode`
 
-47 matching, 1 partial, 13 not started (61 total)
+48 matching, 1 partial, 12 not started (61 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8130,6 +8132,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMoveNode::addPhysicsModifier(cPhysicsModifier *)` | Matching | 95.45% | 88 |
 | `cMoveNode::hasFocusCount(void) const` | Matching | 95.45% | 88 |
 | `cMoveNode::~cMoveNode(void)` | Matching | 95.42% | 96 |
+| `cMoveNode::addPosition(t4Matrix const &)` | Matching | 95.42% | 96 |
 | `cMoveNode::addUVScroll(tAddUVScrollData const &)` | Matching | 95.42% | 96 |
 | `cMoveNode::addEffectModifier(cEffectModifier *)` | Matching | 95.00% | 80 |
 | `cMoveNode::addRailModifier(cRailModifier *)` | Matching | 95.00% | 80 |

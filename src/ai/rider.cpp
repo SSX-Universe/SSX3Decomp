@@ -17,6 +17,8 @@
 #include "path/pathsys.h"
 #include "replay/replaycache.h"
 #include "ai/ai.h"
+#include "ai/dangerman.h"
+#include "main/gamemodeman.h"
 #include "ai/focusbox.h"
 #include "ai/riderhandler.h"
 #include "sound/audiointerface.h"
@@ -945,6 +947,19 @@ bool cRider::isVertZoneApplicable()
 #endif
 
 INCLUDE_ASM("ai/rider", updateDangerLevel__6cRider);
+#ifdef SKIP_ASM
+void cRider::updateDangerLevel()
+{
+    int oldLevel = DangerLevel;
+    DangerLevel = SSXApp->getGame()->getAI()->getDangerMan()->GetRiderDangerLevel(AIIndex);
+    if (DangerLevel == 0 && isVertZoneApplicable() && isInVertZone()) {
+        DangerLevel = 1;
+    }
+    if (oldLevel != DangerLevel) {
+        RiderMetrix->evDangerLevelChange(DangerLevel);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", estimateFinishTick__6cRider);
 
@@ -1039,6 +1054,16 @@ INCLUDE_ASM("ai/rider", doFinishEvent__6cRider);
 INCLUDE_ASM("ai/rider", updateFinishTest__6cRider);
 
 INCLUDE_ASM("ai/rider", quitEvent__6cRider);
+#ifdef SKIP_ASM
+// Gives up the event, unless the rider has already crossed the finish line.
+void cRider::quitEvent()
+{
+    if (!isPastFinishLine()) {
+        setDidNotFinish(true);
+        cGameModeMan::bGiveUp[getAIIndex()] = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", DoInSeqSoundUpdate__6cRiderP14tSSXFrameActorffi);
 

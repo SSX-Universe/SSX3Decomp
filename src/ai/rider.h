@@ -201,7 +201,7 @@ public:
     /* 0x4D0 */ float DistanceLeft; // PSP 0x10E0
     /* 0x4D4 */ char Unknown4D4[0xD8];
     /* 0x5AC */ bool RidingFlexRail; // PSP 0x11B9
-    /* 0x5B0 */ char Unknown5B0[0x4];
+    /* 0x5B0 */ int DangerLevel; // PSP 0x11BC
     /* 0x5B4 */ float VertAngle; // PSP 0x11C0
     /* 0x5B8 */ char Unknown5B8[0x108];
 };
@@ -259,6 +259,8 @@ public:
     void updateSkeleton();
     bool isGroundNormalValid() const;
     bool isVertZoneApplicable();
+    void updateDangerLevel();
+    void quitEvent();
     bool isInVertZone();
     void renderShadow();
     void RenderShadow();

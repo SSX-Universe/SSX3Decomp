@@ -6378,6 +6378,7 @@ _10cBELibrary$playerDB = 0x00535B20;
 _19cBENewRaceInterface$newRace = 0x00535BC8; // size:0x4C
 _10cBELibrary$highScores = 0x00535C18; // size:0xA28
 _12cGameModeMan$aHandler = 0x00536668; // size:0x28
+_12cGameModeMan$bGiveUp = 0x005366D0; // size:0x18
 _11cPauseState$Stack = 0x005366E8; // size:0x20
 _14cTransitionObj$mBuffer = 0x005382C0; // size:0x190
 _10cAvalanche$m_nodeList = 0x00538450; // size:0x400
