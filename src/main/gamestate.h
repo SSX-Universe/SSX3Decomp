@@ -31,6 +31,8 @@ public:
 class cGFGateState : public cGameState {
 public:
     virtual ~cGFGateState();
+    // Runs the current location's world script function, if it has one.
+    void runScript(unsigned int funcId);
 };
 
 // The state at the start of a track.
