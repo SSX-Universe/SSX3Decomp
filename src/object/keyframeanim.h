@@ -35,4 +35,11 @@ public:
     /* 0x90 */ t4Matrix FrameMatrix;
 };
 
+// A keyframed camera animation. Only what decompiled code uses is declared.
+class cCamAnimFrame : public cAnimFrame {
+public:
+    virtual ~cCamAnimFrame();
+    void getPosition(t4Vector& position) const; // channels 0-2
+};
+
 #endif /* OBJECT_KEYFRAMEANIM_H */
