@@ -125,6 +125,7 @@ public:
     static int m_Recalc;
     static int m_Trigger;
     static int m_Update;
+    static int m_Load;
     static int m_AvalancheId;
     static tActiveAvalanche m_activeAvalanches[16];
     static int triggerAvalanche(int id);

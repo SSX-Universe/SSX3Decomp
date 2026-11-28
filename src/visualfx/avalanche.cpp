@@ -13,6 +13,9 @@
 #include "ui/uivector.h"
 #include <string.h>
 #include "filesys.h"
+#include "be/be.h"
+#include "be/beintnewrace.h"
+#include <stdio.h>
 
 INCLUDE_ASM("visualfx/avalanche", func_002D5598);
 
@@ -229,6 +232,42 @@ int cAvalanche::writeData(bool nativeOrder, int handle, int offset, char* data, 
 INCLUDE_ASM("visualfx/avalanche", SaveData__10cAvalanchebPCc);
 
 INCLUDE_ASM("visualfx/avalanche", LoadData__10cAvalanche);
+#ifdef SKIP_ASM
+// Reloads the current location's saved avalanche file, if there is one. The file starts with a cookie and
+// its size.
+void cAvalanche::LoadData()
+{
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    char path[256];
+    sprintf(path, "%s.%s", newRace->getLocationFile(newRace->getLocationID()), "sav");
+    m_resolved = false;
+    m_badCookie = true;
+    int handle;
+    if (FILESYS_opensync(path, 1, 100, &handle)) {
+        end();
+        if (m_filedata != 0 && m_fileDataDeleteable) {
+            delete[] static_cast<char*>(m_filedata);
+        }
+        int* header = reinterpret_cast<int*>(new (path, 0, 0) char[8]);
+        FILESYS_readsync(handle, 0, header, 8, 100);
+        if (header[0] != 0x2BEEF00) {
+            delete[] header;
+            m_filedata = 0;
+            m_fileDataDeleteable = false;
+        } else {
+            int size = header[1];
+            delete[] header;
+            m_filedata = new (path, 0, 0) char[size];
+            m_fileDataDeleteable = true;
+            FILESYS_readsync(handle, 0, m_filedata, size + 8, 100);
+            FILESYS_closesync(handle, 100);
+            m_badCookie = false;
+        }
+    }
+    m_Load = 0;
+    resolveDataPointers();
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", update__10cAvalanche);
 #ifdef SKIP_ASM
