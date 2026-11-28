@@ -30,6 +30,12 @@ public:
     virtual ~cAnimNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
+    // PSP inline.
+    void clearFrameEvent()
+    {
+        FrameStart = 1.0e10f;
+        FrameEnd = 1.0e10f;
+    }
     void cacheFrame();
     void setAnimMeshCache();
 

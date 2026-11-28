@@ -7,6 +7,29 @@
 #include "bx/replayframe.h"
 
 INCLUDE_ASM("object/animnode", __9cAnimNodei12tObjNodeTypeP15tInstanceRecordb);
+#ifdef SKIP_ASM
+// Starts the animation at the first mesh's start time.
+cAnimNode::cAnimNode(const int id, tObjNodeType type, tInstanceRecord* instance, bool forceVisible)
+    : cMoveNode(id, type, instance)
+{
+    cInstanceNode* node = this; // retail keeps the base pointer for the Instance reads
+    t4Matrix*& animMats = AnimMats;
+    animMats = new ("AnimMats", 0x20000000, 0) t4Matrix[node->Instance->m_pModel->m_iNumMeshes];
+    setAnimMeshCache();
+    float startTime = 0.0f;
+    if (AnimFrames) {
+        startTime = AnimFrames->getStartTime();
+    }
+    CurrTime = startTime;
+    CacheTime = startTime;
+    MeshVelocityDirty = true;
+    clearFrameEvent();
+    if (forceVisible || (Instance->m_iFlags & 1)) {
+        Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+    }
+    cacheFrame();
+}
+#endif
 
 INCLUDE_ASM("object/animnode", __9cAnimNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
