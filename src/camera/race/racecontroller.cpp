@@ -34,6 +34,12 @@ cChaseCameraController::cChaseCameraController(int viewIndex, cCamera* camera)
 #endif
 
 INCLUDE_ASM("camera/race/racecontroller", _$_22cChaseCameraController);
+#ifdef SKIP_ASM
+cChaseCameraController::~cChaseCameraController()
+{
+    delete Target;
+}
+#endif
 
 INCLUDE_ASM("camera/race/racecontroller", setTarget__22cChaseCameraControllerP18cRiderCameraTarget);
 #ifdef SKIP_ASM
