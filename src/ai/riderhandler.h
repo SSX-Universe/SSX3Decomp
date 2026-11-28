@@ -64,10 +64,11 @@ public:
     void loseControlState(eControlState state);
     void gainControlState(eControlState state);
     void stepMotion();
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
     // Overridden by cPlayer and cComputer (PSP name).
     virtual void getControlCmd(tControlCmd& cmd) = 0;
+    // Slots 2 and 3 of the retail vtable (cComputer's at 0x004585F0).
+    virtual void writeToReplayFrame(cReplayFramePtr* frame);
+    virtual void readFromReplayFrame(cReplayFramePtr* frame);
     void updateControl(const tControlCmd& cmd);
 
     // 0x000-0x1C0: the six motion bases, 0x1C0-0x3B0: the fourteen control bases (offsets from the

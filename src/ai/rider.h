@@ -308,6 +308,7 @@ public:
     int getViewIndex() const { return ViewIndex; }
     void cancelRiderTransitions();
     t4Vector getUp() const { return Up; }
+    cRiderHandler* getRiderHandler() { return RiderHandler; }
     t4Vector getFront() const { return Front; }
     // Where this rider starts the event (its default start point).
     t4Vector getEventStartPos();
