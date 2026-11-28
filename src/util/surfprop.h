@@ -30,7 +30,10 @@ enum eSurfaceType {
 // The properties of one surface type. Size 0xB0; only the members used by decompiled code are declared.
 struct tSurfData {
     /* 0x00 */ float Gravity;
-    /* 0x04 */ char Unknown04[0x10];
+    /* 0x04 */ float TerminalVelocity;
+    /* 0x08 */ float Dig;
+    /* 0x0C */ float MaxLeanAngle;
+    /* 0x10 */ float AirHeight;
     /* 0x14 */ float PowderDepth1G;
     /* 0x18 */ float PowderDepth3G;
     /* 0x1C */ float PowderDamping;
