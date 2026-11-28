@@ -1,18 +1,32 @@
-# PS2 functions named from the PSP map by order (scripts/psp_align_names.py): 15
+# PS2 functions named from the PSP map by order (scripts/psp_align_names.py): 24
 # address  old name  ->  new name   (PS2 size / PSP size)   between anchors
 
-0x0010E098 func_0010E098 -> flagEventBoostPowerUp__6cRiderfi   (0x18c/0x28c)   cRider::flagEventBoostPowerUp(float, int)   [flagEventReaction__6cRider13eReactionTypef .. flagEventPathEvent__6cRiderPC14tPathEventNodebT2]
-0x0010E228 func_0010E228 -> flagEventBump__6cRiderP6cRider   (0xbc/0xc0)   cRider::flagEventBump(cRider *)   [flagEventReaction__6cRider13eReactionTypef .. flagEventPathEvent__6cRiderPC14tPathEventNodebT2]
-0x0010E2E8 func_0010E2E8 -> flagEventBumpKnockdown__6cRiderP6cRider   (0xbc/0xc0)   cRider::flagEventBumpKnockdown(cRider *)   [flagEventReaction__6cRider13eReactionTypef .. flagEventPathEvent__6cRiderPC14tPathEventNodebT2]
-0x0010E3A8 func_0010E3A8 -> flagEventPunchKnockdown__6cRiderP6cRider   (0xbc/0x100)   cRider::flagEventPunchKnockdown(cRider *)   [flagEventReaction__6cRider13eReactionTypef .. flagEventPathEvent__6cRiderPC14tPathEventNodebT2]
-0x0010E468 func_0010E468 -> flagEventPunch__6cRiderP6cRider   (0xf0/0xc0)   cRider::flagEventPunch(cRider *)   [flagEventReaction__6cRider13eReactionTypef .. flagEventPathEvent__6cRiderPC14tPathEventNodebT2]
-0x0010E558 func_0010E558 -> flagEventPathCheckpoint__6cRiderPC15tPathCheckpoint   (0x7c/0xcc)   cRider::flagEventPathCheckpoint(const tPathCheckpoint *)   [flagEventReaction__6cRider13eReactionTypef .. flagEventPathEvent__6cRiderPC14tPathEventNodebT2]
-0x001360C8 func_001360C8__12cSpinControlRb -> getFlipSpinInputAng__C12cSpinControlRb   (0x34/0x70)   cSpinControl::getFlipSpinInputAng(bool &) const   [getFlipSpinAng__C12cSpinControlRb .. getInvertScale__C12cSpinControl]
-0x00150960 func_00150960__16cBEEconInterfacei -> getMoney__C16cBEEconInterfacei   (0x60/0x8c)   cBEEconInterface::getMoney(int) const   [getMoney__C16cBEEconInterfacei13eBECharacters .. getTotalMoneyEarned__C16cBEEconInterfacei13eBECharacters]
-0x00272DA0 func_00272DA0 -> _$_25cScriptPlayerChannelBlock   (0x50/0x5c)   cScriptPlayerChannelBlock::~cScriptPlayerChannelBlock(void)   [__25cScriptPlayerChannelBlock .. __25cScriptPlayerChannelEvent]
-0x00272DF0 func_00272DF0 -> Play__25cScriptPlayerChannelBlockPCcP19cScriptPlayerEntityRi   (0xcc/0x324)   cScriptPlayerChannelBlock::Play(const char *, cScriptPlayerEntity *, int &)   [__25cScriptPlayerChannelBlock .. __25cScriptPlayerChannelEvent]
-0x00272EC0 func_00272EC0 -> Stop__25cScriptPlayerChannelBlock   (0x68/0xd4)   cScriptPlayerChannelBlock::Stop(void)   [__25cScriptPlayerChannelBlock .. __25cScriptPlayerChannelEvent]
-0x00272F28 func_00272F28 -> Update__25cScriptPlayerChannelBlockffRi   (0x118/0x258)   cScriptPlayerChannelBlock::Update(float, float, int &)   [__25cScriptPlayerChannelBlock .. __25cScriptPlayerChannelEvent]
-0x00273040 func_00273040 -> GetNextKeyFrame__25cScriptPlayerChannelBlock   (0x7c/0xf8)   cScriptPlayerChannelBlock::GetNextKeyFrame(void)   [__25cScriptPlayerChannelBlock .. __25cScriptPlayerChannelEvent]
-0x002730C0 func_002730C0 -> AddActiveKey__25cScriptPlayerChannelBlockP21tInSeqBlockChannelKey   (0x80/0x210)   cScriptPlayerChannelBlock::AddActiveKey(tInSeqBlockChannelKey *)   [__25cScriptPlayerChannelBlock .. __25cScriptPlayerChannelEvent]
-0x00273140 func_00273140 -> LoadNextScriptKey__25cScriptPlayerChannelBlock   (0x3c/0x114)   cScriptPlayerChannelBlock::LoadNextScriptKey(void)   [__25cScriptPlayerChannelBlock .. __25cScriptPlayerChannelEvent]
+0x0010E3A8 func_0010E3A8 -> flagEventPunchKnockdown__6cRiderP6cRider   (0xbc/0x100)   cRider::flagEventPunchKnockdown(cRider *)   [flagEventBumpKnockdown__6cRiderP6cRider .. flagEventPathCheckpoint__6cRiderPC15tPathCheckpoint]
+0x0010E468 func_0010E468 -> flagEventPunch__6cRiderP6cRider   (0xf0/0xc0)   cRider::flagEventPunch(cRider *)   [flagEventBumpKnockdown__6cRiderP6cRider .. flagEventPathCheckpoint__6cRiderPC15tPathCheckpoint]
+0x001161D0 func_001161D0 -> checkForBoardPress__6cRiderf   (0xf8/0x254)   cRider::checkForBoardPress(float)   [checkForReset__6cRiderb10eAutoReset .. verifyRailslideModeDEBUG__6cRider]
+0x001162C8 func_001162C8 -> checkForPrewind__6cRiderbT1   (0xb0/0xf0)   cRider::checkForPrewind(bool, bool)   [checkForReset__6cRiderb10eAutoReset .. verifyRailslideModeDEBUG__6cRider]
+0x00116378 func_00116378 -> checkForFinishLine__6cRider   (0x38/0x54)   cRider::checkForFinishLine(void)   [checkForReset__6cRiderb10eAutoReset .. verifyRailslideModeDEBUG__6cRider]
+0x001163B0 func_001163B0 -> checkForPunch__6cRiderbT1   (0x57c/0xc18)   cRider::checkForPunch(bool, bool)   [checkForReset__6cRiderb10eAutoReset .. verifyRailslideModeDEBUG__6cRider]
+0x00292A50 func_00292A50 -> BeginRiderSound__9cSSXAudioP6cRider   (0x94/0xbc)   cSSXAudio::BeginRiderSound(cRider *)   [BeginAllRiderSound__9cSSXAudio .. StopRiderSound__9cSSXAudioP6cRider]
+0x00296E18 func_00296E18__Fv -> HandleWipeoutSlide__9cSSXAudioP20cBankMonitorInstancef   (0x8/0x18)   cSSXAudio::HandleWipeoutSlide(cBankMonitorInstance *, float)   [WipeoutSlideStart__9cSSXAudioP15cWipeoutControl .. WipeoutSlideEnd__9cSSXAudioP6cRider]
+0x00297430 func_00297430__Fv -> HandleWipeoutTumble__9cSSXAudioP20cBankMonitorInstancef   (0x8/0x18)   cSSXAudio::HandleWipeoutTumble(cBankMonitorInstance *, float)   [WipeoutTumbleStart__9cSSXAudioP15cWipeoutControl .. WipeoutTumbleEnd__9cSSXAudioP6cRider]
+0x00308328 func_00308328 -> update__12cWScriptTask   (0x78/0xfc)   cWScriptTask::update(void)   [initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData .. writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr]
+0x003083A0 func_003083A0 -> dispatchTaskEvent__12cWScriptTaskRC13tWScriptEvent   (0x12c/0x2f4)   cWScriptTask::dispatchTaskEvent(const tWScriptEvent &)   [initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData .. writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr]
+0x003084D0 func_003084D0 -> taskStart__12cWScriptTask   (0x2c/0x58)   cWScriptTask::taskStart(void)   [initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData .. writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr]
+0x00308500 func_00308500 -> taskUpdate__12cWScriptTask   (0x2c/0x3c)   cWScriptTask::taskUpdate(void)   [initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData .. writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr]
+0x00308530 func_00308530 -> taskEnd__12cWScriptTask   (0x2c/0x58)   cWScriptTask::taskEnd(void)   [initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData .. writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr]
+0x00308560 func_00308560 -> eventOnCollide__12cWScriptTask   (0x2c/0x3c)   cWScriptTask::eventOnCollide(void)   [initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData .. writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr]
+0x00308590 func_00308590 -> eventOnJump__12cWScriptTask   (0x2c/0x3c)   cWScriptTask::eventOnJump(void)   [initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData .. writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr]
+0x003085C0 func_003085C0 -> eventOnLand__12cWScriptTask   (0x2c/0x3c)   cWScriptTask::eventOnLand(void)   [initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData .. writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr]
+0x003085F0 func_003085F0 -> eventOnTrick__12cWScriptTask   (0x2c/0x3c)   cWScriptTask::eventOnTrick(void)   [initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData .. writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr]
+0x00308620 func_00308620 -> eventOnWipeout__12cWScriptTask   (0x2c/0x3c)   cWScriptTask::eventOnWipeout(void)   [initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData .. writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr]
+0x00308650 func_00308650 -> eventOnReset__12cWScriptTask   (0x2c/0x3c)   cWScriptTask::eventOnReset(void)   [initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData .. writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr]
+0x00308680 func_00308680 -> eventOnCollect__12cWScriptTask   (0x2c/0x3c)   cWScriptTask::eventOnCollect(void)   [initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData .. writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr]
+0x003086B0 func_003086B0 -> eventOnEvent1__12cWScriptTask   (0x40/0x3c)   cWScriptTask::eventOnEvent1(void)   [initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData .. writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr]
+0x003086F0 func_003086F0 -> eventOnEvent2__12cWScriptTask   (0x2c/0x3c)   cWScriptTask::eventOnEvent2(void)   [initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData .. writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr]
+0x00308720 func_00308720 -> eventOnEvent3__12cWScriptTask   (0x40/0x3c)   cWScriptTask::eventOnEvent3(void)   [initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData .. writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr]
+# Corrected by hand: the PS2 cWScriptTask keeps its ten event handlers before taskStart/taskUpdate/taskEnd
+# (each reads EventScriptCode[i] or TaskScriptCode[i]), so 0x3084D0-0x308680 are eventOnCollide..eventOnEvent3
+# and 0x3086B0/0x3086F0/0x308720 are taskStart/taskUpdate/taskEnd.
+# Also corrected: 0x10E3A8 is flagEventPunch (hard contact) and 0x10E468 flagEventPunchKnockdown (frag, Bertuzzi
+# aggression, boost power-up), the reverse of the order proposal.
