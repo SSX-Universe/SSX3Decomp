@@ -103,6 +103,43 @@ struct tLightRecord {
 // declared.
 struct tMeshContextRecord;
 
+class bxSphereTree;
+
+// One polygon collision mesh (PSP layout). The four pointers are offsets from the mesh until resolved, and the
+// next mesh follows the normals.
+struct tPolyModelMesh {
+    /* 0x00 */ unsigned short NumFaces;
+    /* 0x02 */ unsigned short NumVertices;
+    /* 0x04 */ unsigned char* Face; // three indices per face
+    /* 0x08 */ struct tPolyBoundBox* Boxes;
+    /* 0x0C */ t4Vector* Vertex;
+    /* 0x10 */ t4Vector* Normal;
+};
+
+// A collision model's polygon meshes (PSP layout).
+struct tPolyModelList {
+    void init()
+    {
+        NumMesh = 0;
+        MeshPolyModel = 0;
+    }
+
+    /* 0x0 */ tPolyModelMesh** MeshPolyModel;
+    /* 0x4 */ int NumMesh;
+};
+
+// A collision model's sphere trees (PSP layout).
+struct tSphTreeList {
+    void init()
+    {
+        NumMesh = 0;
+        MeshTree = 0;
+    }
+
+    /* 0x0 */ bxSphereTree* MeshTree;
+    /* 0x4 */ int NumMesh;
+};
+
 // A mesh context reference: an offset from the start of its model until it's resolved.
 union tMeshContextID {
     int m_iContext;

@@ -16,15 +16,29 @@ class tIntersectInfo;
 // 0x98 there). Only the members used by decompiled code are declared.
 struct tPolyModelList;
 
-// A collision model. Only the member used by decompiled code is declared.
+// A collision model (PSP names; the PSP leaves the last three members unnamed).
 struct tSphTreeInfo;
+struct tSphTreeList;
 
 struct tCollideModelRecord {
-    /* 0x0 */ char Unknown0[0x8];
+    /* 0x0 */ unsigned short m_usMethod; // 1 polygon meshes, 3 sphere trees
+    /* 0x2 */ unsigned short m_usNumMesh;
+    // The meshes' data: an offset from the record until the chunk is resolved.
+    union {
+        /* 0x4 */ int Unknown4Offset;
+        /* 0x4 */ unsigned char* Unknown4;
+    };
     // Which one depends on the collision method (the PSP debug info leaves the member unnamed).
     union {
         /* 0x8 */ tPolyModelList* m_pPolyModelList;
         /* 0x8 */ tSphTreeInfo* m_pSphTreeInfo;
+        /* 0x8 */ tSphTreeList* m_pSphTreeList;
+        /* 0x8 */ int Unknown8Offset;
+    };
+    // The array the list at 0x8 points at (mesh pointers or sphere trees); an offset until resolved.
+    union {
+        /* 0xC */ int UnknownCOffset;
+        /* 0xC */ void* UnknownC;
     };
 };
 
