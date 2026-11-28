@@ -40,6 +40,25 @@ void cFEStateRiderBio::onCreateScreen()
 INCLUDE_ASM("fe/festateriderbio", func_00190A08__16cFEStateRiderBio);
 
 INCLUDE_ASM("fe/festateriderbio", func_00190CD8__16cFEStateRiderBio);
+#ifdef SKIP_ASM
+// Shows the chosen rider's screen object and its "_s" partner, and hides the other riders'.
+void cFEStateRiderBio::func_00190CD8()
+{
+    char* riderNames[10] = {"moby", "kaori",   "aeriel", "mac",    "zoe",
+                            "grommet", "elise", "roco",   "psymon", "deiter"};
+    for (int i = 0; i < 10; i++) {
+        char otherName[32];
+        sprintf(otherName, "%s_s", riderNames[i]);
+        if (i == mCharID) {
+            showObjSafe(riderNames[i]);
+            showObjSafe(otherName);
+        } else {
+            hideObjSafe(riderNames[i]);
+            hideObjSafe(otherName);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateriderbio", fillDNAInfo__16cFEStateRiderBio);
 #ifdef SKIP_ASM
