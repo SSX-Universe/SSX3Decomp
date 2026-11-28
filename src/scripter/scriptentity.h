@@ -71,9 +71,10 @@ public:
 };
 
 // Size 0x3C. Only the members used by decompiled code are declared.
-class cScriptPlayerEntity {
+class cScriptPlayerEntity : public cScriptMemOp {
 public:
     cScriptPlayerEntity();
+    ~cScriptPlayerEntity();
     // Returns the size of the entity's block.
     unsigned int Init(const char* pData, cScriptPlayerMain* owner);
     cInSeqCommEntity* SetEntityComm(cInSeqCommEntity* comm);
@@ -87,7 +88,7 @@ public:
     void DeInit();
     void SetEntityVariation(int variation);
 
-    /* 0x0 */ char Unknown0[0x4];
+    // The empty base takes 4 bytes at 0x0.
     /* 0x4 */ const char* mpData;
     /* 0x8 */ cScriptPlayerMain* mpOwner;
     /* 0xC */ void* mpUserData;
