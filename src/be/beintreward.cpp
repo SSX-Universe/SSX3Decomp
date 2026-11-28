@@ -175,7 +175,7 @@ bool cBERewardInterface::isPeakConquered(int profile, int character, int peak) c
                     return false;
                 }
             } else {
-                int medal = func_00158910(profile, character, track, kind);
+                int medal = getTrackMedal(profile, character, track, kind);
                 if (track >= 4 && track <= 11) {
                     if (!isBetterMedal(kMEDAL_NONE, static_cast<eBEMedalID>(medal))) {
                         return false;

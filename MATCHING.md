@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,363 | 22.26% |
-| Partial | 90 | 0.60% |
-| Not started | 11,654 | 77.14% |
+| Matching | 3,365 | 22.27% |
+| Partial | 91 | 0.60% |
+| Not started | 11,651 | 77.12% |
 | **Total** | **15,107** | |
 
-Code matched: 351,568 of 3,322,488 bytes (10.58%).
+Code matched: 352,056 of 3,322,488 bytes (10.60%).
 
 ## Per-file summary
 
@@ -160,6 +160,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamemode` | 6 | 0 | 4 | 10 |
 | `object/parentmodifier` | 6 | 0 | 1 | 7 |
 | `object/railmodifier` | 6 | 0 | 4 | 10 |
+| `object/texflipmodifier` | 5 | 1 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `sound/audiointerface` | 6 | 0 | 3 | 9 |
 | `visualfx/cutscenetransitionman` | 6 | 0 | 2 | 8 |
@@ -179,7 +180,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flexrailnode` | 4 | 1 | 21 | 26 |
 | `object/keyframeanim` | 5 | 0 | 1 | 6 |
 | `object/railmannode` | 4 | 1 | 2 | 7 |
-| `object/texflipmodifier` | 4 | 1 | 2 | 7 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `ui/uitextscroll` | 5 | 0 | 4 | 9 |
 | `visualfx/snowfall` | 5 | 0 | 6 | 11 |
@@ -205,6 +205,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `ai/motion/handplantmotion` | 2 | 1 | 3 | 6 |
 | `ai/motion/railslidemotion` | 2 | 1 | 4 | 7 |
+| `camera/script/scriptalgorithms` | 3 | 0 | 8 | 11 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `network/commchannel` | 3 | 0 | 0 | 3 |
 | `network/dsockchannel` | 3 | 0 | 4 | 7 |
@@ -226,7 +227,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/mdfarchive` | 2 | 0 | 4 | 6 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `camera/race/fromfrontchasealgo` | 2 | 0 | 0 | 2 |
-| `camera/script/scriptalgorithms` | 2 | 0 | 9 | 11 |
 | `camera/trigger/cameratriggeractions` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
@@ -234,6 +234,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `luno/lunovm` | 2 | 0 | 4 | 6 |
 | `object/animobject` | 2 | 0 | 1 | 3 |
 | `object/debouncenode` | 2 | 0 | 0 | 2 |
+| `object/flexbridgenode` | 0 | 2 | 2 | 4 |
 | `path/basepath` | 2 | 0 | 1 | 3 |
 | `render/bxps2tex` | 2 | 0 | 46 | 48 |
 | `scripter/scriptobjrider` | 2 | 0 | 1 | 3 |
@@ -611,7 +612,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animdelta` | 1 | 0 | 0 | 1 |
 | `object/animteeter` | 1 | 0 | 0 | 1 |
 | `object/boostmodifier` | 1 | 0 | 1 | 2 |
-| `object/flexbridgenode` | 0 | 1 | 3 | 4 |
 | `object/floatingnode` | 1 | 0 | 0 | 1 |
 | `object/physicsmodifier` | 1 | 0 | 1 | 2 |
 | `object/spring` | 1 | 0 | 0 | 1 |
@@ -6427,12 +6427,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/script/scriptalgorithms`
 
-2 matching, 0 partial, 9 not started (11 total)
+3 matching, 0 partial, 8 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptPointAlgorithm::cScriptPointAlgorithm(void)` | Matching | 99.58% | 96 |
 | `cScriptTargetAlgorithm::cScriptTargetAlgorithm(void)` | Matching | 99.58% | 96 |
+| `cScriptRelativeAlgorithm::cScriptRelativeAlgorithm(void)` | Matching | 99.58% | 96 |
 
 ### `camera/script/scriptcontroller`
 
@@ -7932,10 +7933,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/flexbridgenode`
 
-0 matching, 1 partial, 3 not started (4 total)
+0 matching, 2 partial, 2 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFlexBridgeNode::updateIntersectInfo(tIntersectInfo &)` | Partial | 95.35% | 408 |
 | `cFlexBridgeNode::initSpringNodes` | Partial | 83.17% | 256 |
 
 ### `object/flexrailnode`
@@ -8275,12 +8277,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/texflipmodifier`
 
-4 matching, 1 partial, 2 not started (7 total)
+5 matching, 1 partial, 1 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cTexFlipModifier::setTexIndex(int)` | Matching | 100.00% | 48 |
 | `cTexFlipModifier::setupMaterialRecords` | Matching | 100.00% | 104 |
+| `cTexFlipModifier::update` | Matching | 99.99% | 392 |
 | `cTexFlipModifier::cTexFlipModifier(tAddTexFlipData const &, tInstanceRecord *)` | Matching | 99.98% | 240 |
 | `cTexFlipModifier::setupTexFlip` | Partial | 99.75% | 352 |
 | `cTexFlipModifier::signal(int, float)` | Matching | 98.33% | 240 |

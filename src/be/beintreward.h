@@ -24,7 +24,7 @@ public:
     int getCollectiblesMedal(int profile, int character, int peak) const;
     int getBigChallengesMedal(int profile, int character, int peak) const;
     // Unnamed (see docs/unnamed_symbols.md): the medal won in one event.
-    int func_00158910(int profile, int character, int track, int kind) const;
+    int getTrackMedal(int profile, int character, int track, int kind) const;
     bool isBetterMedal(eBEMedalID medal, eBEMedalID other) const;
     bool isMountainConquered(int profile, int character) const;
     bool isTrophyOwned(int profile, int character, int peak, int trophy) const;
