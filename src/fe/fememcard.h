@@ -60,6 +60,7 @@ public:
     static void callbackCardsChecked();
     static void callbackFileNotFound();
     static void callbackSaveFileCorrupt();
+    static void callbackConfirmFormat();
     static void callbackFileExists();
     static bool callbackWriteUpdate(int size);
     bool onLoseTransition();
