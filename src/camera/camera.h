@@ -53,7 +53,7 @@ public:
     /* 0x14 */ float MaxFar;
     /* 0x18 */ int ViewIndex;
     /* 0x20 */ tPose Pose;
-    /* 0x40 */ char Unknown40[0x40]; // CamMat
+    /* 0x40 */ t4Matrix CamMat;
     /* 0x80 */ t4Vector Direction;
     /* 0x90 */ // vtable pointer
     virtual ~cSimpleCamera() {}

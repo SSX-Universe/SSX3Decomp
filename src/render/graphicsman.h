@@ -81,6 +81,7 @@ struct tARGB;
 // layer is decoded.
 struct sDrawState {
     sDrawState() { memset(this, 0, 0x10); }
+    static sDrawState s_defaultDrawState;
     int getDrawLayer() const { return static_cast<unsigned int>(Unknown8 & 0x3E0) >> 5; }
     void setDrawLayer(int layer) { Unknown8 = (Unknown8 & ~0x3E0) | ((layer << 5) & 0x3E0); }
     // Packed GS settings in the second word (PSP method names).
@@ -97,6 +98,7 @@ struct sDrawState {
 
 class cDynamicColourEmitter;
 class cGridMesh;
+struct tRect;
 struct tScreenGrabHandle;
 
 // The graphics manager. Same layout as the PSP build up to m_ScreenTintOffsetB; the PS2 build has no
@@ -198,6 +200,7 @@ public:
     void SetBlendMode(int mode) { CurrentDrawState()->blendMode(mode); }
     void SetTexture(int textureId, unsigned int stage) { m_currentDrawState->m_textureState.m_texid[stage] = textureId; }
     void SetDrawState(const sDrawState& state) { *m_currentDrawState = state; }
+    void SetDefaultDrawState() { SetDrawState(sDrawState::s_defaultDrawState); }
     int getEffectTexMap(int effect) const { return m_EffectTexMap[effect]; }
     void setEffectTexMap(int effect, int textureId) { m_EffectTexMap[effect] = textureId; }
 
@@ -225,8 +228,9 @@ public:
     virtual void PushViewport(); // slot 21 (PSP name)
     virtual void PopViewport();
     virtual void UnknownVirtual23();
-    virtual void UnknownVirtual24();
-    virtual void UnknownVirtual25();
+    // slots 24 and 25 (PSP names, from the calls in cAvalanche::render)
+    virtual void SetViewportWindow(const tRect& rect, bool flag);
+    virtual void SetViewportPerspective(float fov, float nearPlane, float farPlane);
     virtual void SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ,
                                          float farZ, bool unknown1, bool unknown2); // slot 26 (PSP name)
     virtual void UnknownVirtual27();

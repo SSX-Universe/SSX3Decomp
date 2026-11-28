@@ -7,6 +7,7 @@
 #include "ai/dangerman.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
+#include "camera/camera.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 #include "replay/frameptr.h"
@@ -305,6 +306,32 @@ INCLUDE_ASM("visualfx/avalanche", renderLines__20tActiveAvalancheNode);
 INCLUDE_ASM("visualfx/avalanche", render__16tActiveAvalanche);
 
 INCLUDE_ASM("visualfx/avalanche", render__10cAvalanche);
+#ifdef SKIP_ASM
+// Draws the playing avalanches through the current view's camera.
+void cAvalanche::render()
+{
+    if ((m_Enable && m_resolved) || cPathArrow::m_Enable) {
+        cGraphicsMan* graphics = D_004A5B80;
+        cCamera* camera = SSXApp->getGame()->ViewMan->getCurrentView();
+        graphics->PushDrawState();
+        graphics->SetDefaultDrawState();
+        graphics->SetDrawLayer(7);
+        // SetTexture written through a plain short pointer: retail keeps the view manager loads below the store.
+        short* texid = &graphics->CurrentDrawState()->m_textureState.m_texid[0];
+        *texid = -1;
+        cGameViewMan* viewMan = SSXApp->getGame()->ViewMan;
+        graphics->SetViewportWindow(viewMan->m_ViewRect[viewMan->getCurrentViewNum()], true);
+        graphics->SetViewportPerspective(camera->View, camera->Near, camera->Far);
+        graphics->SetView(camera->CamMat);
+        if (m_Enable) {
+            for (int i = 0; i < 16; i++) {
+                m_activeAvalanches[i].render();
+            }
+        }
+        graphics->PopDrawState();
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", cAvalanche_addAvalancheNode);
 

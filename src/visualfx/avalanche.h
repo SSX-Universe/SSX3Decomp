@@ -75,10 +75,17 @@ struct tActiveAvalancheNode {
     /* 0x2E8 */ char Unknown2E8[0x8];
 };
 
+// The path arrow effect (PSP name). Only the switch cAvalanche::render reads is declared.
+class cPathArrow {
+public:
+    static int m_Enable;
+};
+
 // A playing avalanche (PSP layout). Only the members used by decompiled code are declared.
 struct tActiveAvalanche {
     void buildArray();
     void update();
+    void render();
     void end();
     bool isActive() { return m_avalanche != 0; }
 
