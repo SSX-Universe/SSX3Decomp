@@ -141,6 +141,20 @@ INCLUDE_ASM("sound/ssxAudio", func_00287520);
 INCLUDE_ASM("sound/ssxAudio", func_00287558);
 
 INCLUDE_ASM("sound/ssxAudio", SetArcadeSFX__9cSSXAudiob);
+#ifdef SKIP_ASM
+// With arcade effects on, the arcade controls follow the effects volume; otherwise they are muted.
+void cSSXAudio::SetArcadeSFX(bool arcade)
+{
+    if (arcade) {
+        SetCurrVolume(keVolumeControl_ArcadeSFX, GetCurrSetVolume(keVolumeControl_SFX));
+        SetCurrVolume(keVolumeControl_ArcadeSpeech, GetCurrSetVolume(keVolumeControl_SFX));
+    } else {
+        SetCurrVolume(keVolumeControl_ArcadeSFX, 0.0f);
+        SetCurrVolume(keVolumeControl_ArcadeSpeech, 0.0f);
+    }
+    mArcadeSFX = arcade;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", func_00287670);
 
