@@ -29,6 +29,14 @@ public:
 class cFEStateMountainRoom : public cUIState {
 public:
     virtual void onCreateScreen();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    // Unnamed (see docs/unnamed_symbols.md).
+    void func_001D32E0();
+
+    /* 0x048 */ char Unknown048[0xC];
+    /* 0x054 */ cUIText* mpHelpText;
+    /* 0x058 */ char Unknown058[0x5C];
+    /* 0x0B4 */ int mPeakNum;
 };
 
 // The rewards room screen (class name from the July 17 prototype's sections).

@@ -122,6 +122,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - func_0031AD18: called when the game comm becomes active (GameActive); clears a flag (D_004A3ED0 per another decomp, unverified).
 - `D_004C66C8` is also the static colour a new `cUIListBox` starts with.
 
+- `cFEStateMountainRoom::func_001D32E0()` (0x001D32E0): what accepting item 0 of the mountain room does.
 - `cFEStatePeakRoom::func_001D3EC8(int trophy)` (0x001D3EC8): sets the help text for a peak trophy, "select
   goal" when it's owned, "locked goal" otherwise.
 - `0x002668E8` `func_002668E8(void*)` and `D_004A33F0`: the object of the online/usbkeyboard unit (destroyed by func_002667C0); `cSSXApp::preUpdate` calls func_002668E8 on it each frame. Class not named yet.

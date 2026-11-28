@@ -524,7 +524,63 @@ INCLUDE_ASM("fe/festaterewards", func_001D2EA0);
 
 INCLUDE_ASM("fe/festaterewards", func_001D2F40);
 
-INCLUDE_ASM("fe/festaterewards", cFEStateMountainRoom_onWidgetEvent);
+INCLUDE_ASM("fe/festaterewards", onWidgetEvent__20cFEStateMountainRoomP8cUIThingUi);
+#ifdef SKIP_ASM
+// Accept moves to the state for the chosen item (item 0 is handled by func_001D32E0), back returns, and
+// event 1 shows the item's help line.
+void cFEStateMountainRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case 5:
+        if (widget->getMiscData() == 0) {
+            func_001D32E0();
+        } else {
+            cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData() - 1);
+            getEngine()->getStateStack()->push(next);
+        }
+        break;
+    case 6: {
+        cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+        if (prev != 0) {
+            getEngine()->getStateStack()->push(prev);
+        }
+        break;
+    }
+    case 1:
+        if (mpHelpText != 0) {
+            unsigned int hash = 0;
+            switch (widget->getMiscData()) {
+            case 0:
+                hash = GetHashValue32("kT_HELPViewPass");
+                break;
+            case 1:
+                hash = GetHashValue32("kT_HELPViewTrophies");
+                break;
+            case 2:
+                if (mPeakNum > 0) {
+                    hash = GetHashValue32("kT_HELPViewTrophies");
+                } else {
+                    hash = GetHashValue32("kT_MAPHELPLockedPeak2");
+                }
+                break;
+            case 3:
+                if (mPeakNum > 1) {
+                    hash = GetHashValue32("kT_HELPViewTrophies");
+                } else {
+                    hash = GetHashValue32("kT_MAPHELPLockedPeak3");
+                }
+                break;
+            }
+            mpHelpText->setVisible(true);
+            mpHelpText->setUnicodeStringByID(hash);
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D3120);
 
@@ -532,7 +588,7 @@ INCLUDE_ASM("fe/festaterewards", func_001D3160);
 
 INCLUDE_ASM("fe/festaterewards", func_001D31C0);
 
-INCLUDE_ASM("fe/festaterewards", func_001D32E0);
+INCLUDE_ASM("fe/festaterewards", func_001D32E0__20cFEStateMountainRoom);
 
 INCLUDE_ASM("fe/festaterewards", func_001D3340);
 
