@@ -180,6 +180,7 @@ public:
 // Drives a rider's animations, linked either to an in-game cRider or to a front-end cFERider.
 class cRiderAnim : public cRiderAnimBase {
 public:
+    cRiderAnim();
     void linkToRider(cRider* rider);
     tGameAnimDataID mapAIDToGAD(tAIAnimID anim) const;
     void triggerAnimSound(unsigned short tag);
