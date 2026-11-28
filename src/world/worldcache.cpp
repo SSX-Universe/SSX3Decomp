@@ -4,6 +4,8 @@
 #include "bx/memman.h"
 #include "world/worldcache.h"
 #include "bx/appman.h"
+#include "bx/bxstring.h"
+#include "filesys.h"
 
 INCLUDE_ASM("world/worldcache", init__20cWorldBlockAllocatorUiUi);
 #ifdef SKIP_ASM
@@ -242,6 +244,33 @@ void cWorldCache::reset()
 #endif
 
 INCLUDE_ASM("world/worldcache", init__11cWorldCachePCcPQ24nash4Nash);
+#ifdef SKIP_ASM
+// Loads the world's stream data header ("|name.sdb"), sets up the cache tables and the chunk resolver, then
+// starts the streaming and the world view.
+bool cWorldCache::init(const char* name, nash::Nash* nash)
+{
+    m_pWorldMemMan = new ("WORLD MEMMAN", 0, 0) cWorldMemoryMan;
+    mp_DataHeader = reinterpret_cast<tStreamDataHeader*>(FILE_load("|" + cBXString(name) + ".sdb", 0x2000000));
+    // The section array and the shared table's counts follow the header in the file.
+    mp_DataHeader->m_pSection = reinterpret_cast<tBxSection*>(reinterpret_cast<char*>(mp_DataHeader) + 0x50);
+    m_pSharedCacheTable = new ("SharedTable", 0, 0)
+        cWorldCacheTable(reinterpret_cast<short*>(mp_DataHeader->Unknown18));
+    m_pSectionCacheTable = new ("SectionTables", 0, 0) cWorldCacheTable*[mp_DataHeader->m_uiNumSections];
+    for (unsigned int i = 0; i < mp_DataHeader->m_uiNumSections; i++) {
+        m_pSectionCacheTable[i] = 0;
+    }
+    mp_ChunkResolve = cChunkResolve::construct();
+    mp_ChunkResolve->init(nash);
+    if (m_StreamMan.init(name, this)) {
+        bool result = m_WorldView.init(mp_DataHeader, this);
+        if (result) {
+            initPageMap();
+            return result;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", activateSectionMem__11cWorldCacheUi18eWorldBlockMemType);
 #ifdef SKIP_ASM
