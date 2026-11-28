@@ -2,6 +2,7 @@
 #define OBJECT_SPLINE3D_H
 
 #include "common.h"
+#include "vector.h"
 #include "wscript/wscriptman.h"
 
 struct tSplineRecord;
@@ -24,7 +25,8 @@ public:
     /* 0x60 */ cSplineSegment* mpPrevious;
     /* 0x64 */ cSplineSegment* mpNext;
     /* 0x68 */ tSplineRecord* mpSpline;
-    /* 0x6C */ char Unknown6C[0x18];
+    /* 0x6C */ t3Vector mBoxMin; // the segment's bounding box
+    /* 0x78 */ t3Vector mBoxMax;
     /* 0x84 */ float mDistance; // distance along the spline where this segment starts
     /* 0x88 */ char Unknown88[0x8];
 };
