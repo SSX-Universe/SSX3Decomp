@@ -95,7 +95,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/racecontroller` | 15 | 0 | 2 | 17 |
 | `camera/trigger/cameratriggerlist` | 15 | 0 | 2 | 17 |
 | `fe/festateprofile` | 15 | 0 | 3 | 18 |
-| `luno/lunotable` | 14 | 1 | 10 | 25 |
+| `luno/lunotable` | 14 | 1 | 12 | 27 |
 | `visualfx/transitionman` | 15 | 0 | 3 | 18 |
 | `ai/control/spincontrol` | 12 | 2 | 3 | 17 |
 | `camera/camera` | 14 | 0 | 9 | 23 |
@@ -176,7 +176,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/railmodifier` | 6 | 0 | 4 | 10 |
 | `object/texflipmodifier` | 5 | 1 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
-| `worldpainter/worldpainterquery` | 6 | 0 | 105 | 111 |
+| `worldpainter/worldpainterquery` | 6 | 0 | 169 | 175 |
 | `ai/airpredictor` | 5 | 0 | 4 | 9 |
 | `ai/control/railslidecontrol` | 5 | 0 | 2 | 7 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
@@ -218,6 +218,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintaggression` | 3 | 0 | 3 | 6 |
 | `camera/script/scriptalgorithms` | 3 | 0 | 8 | 11 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
+| `movie/ps2/ps2videodriver` | 3 | 0 | 22 | 25 |
 | `network/commchannel` | 3 | 0 | 0 | 3 |
 | `network/dsockchannel` | 3 | 0 | 4 | 7 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
@@ -486,8 +487,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00245E78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245EC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00251D00` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002557A8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002557B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00256250` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267DC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0026C410` | 1 | 0 | 0 | 1 |
@@ -743,7 +742,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/streampause` | 1 | 0 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
-| `movie/ps2/ps2videodriver` | 1 | 0 | 15 | 16 |
 | `object/boostmodifier` | 1 | 0 | 1 | 2 |
 | `object/floatingnode` | 1 | 0 | 0 | 1 |
 | `object/physicsmodifier` | 1 | 0 | 1 | 2 |
@@ -10792,14 +10790,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_002267F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00226810`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00229BA8`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -11921,50 +11911,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00253368`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002556F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00255720`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00255750`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00255778`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002557A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002557A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002557A8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002557B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002557B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002557B8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002557C0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -14449,262 +14395,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002BC6F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1490`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1498`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C14A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C14A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C14B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C14B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C14C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C14C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C14D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C14D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C14E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C14E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C14F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C14F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1500`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1508`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1510`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1518`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1520`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1528`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1530`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1538`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1540`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1548`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1550`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1558`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1560`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1568`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1570`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1578`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1580`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1588`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1590`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1598`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C15A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C15A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C15B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C15B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C15C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C15C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C15D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C15D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C15E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C15E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C15F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C15F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1600`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1608`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1610`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1618`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1620`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1628`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1630`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1638`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1640`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1648`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1650`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1658`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1660`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1668`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1670`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1678`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1680`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C1688`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -24887,7 +24577,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `luno/lunotable`
 
-14 matching, 1 partial, 10 not started (25 total)
+14 matching, 1 partial, 12 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25321,11 +25011,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `movie/ps2/ps2videodriver`
 
-1 matching, 0 partial, 15 not started (16 total)
+3 matching, 0 partial, 22 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00255668()` | Matching | 100.00% | 8 |
+| `func_002557A8()` | Matching | 100.00% | 8 |
+| `func_002557B8()` | Matching | 100.00% | 8 |
 
 ### `network/commchannel`
 
@@ -28155,7 +27847,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `worldpainter/worldpainterquery`
 
-6 matching, 0 partial, 105 not started (111 total)
+6 matching, 0 partial, 169 not started (175 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

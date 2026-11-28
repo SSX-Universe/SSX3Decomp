@@ -246,3 +246,6 @@ luno::cLunoTableEntry::~cLunoTableEntry()
 }
 #endif
 
+INCLUDE_ASM("luno/lunotable", func_002267F0);
+
+INCLUDE_ASM("luno/lunotable", func_00226810);

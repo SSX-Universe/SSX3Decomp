@@ -40,3 +40,27 @@ INCLUDE_RODATA("movie/ps2/ps2videodriver", D_00480258);
 INCLUDE_RODATA("movie/ps2/ps2videodriver", D_00480270);
 
 INCLUDE_RODATA("movie/ps2/ps2videodriver", D_004802B0);
+
+INCLUDE_ASM("movie/ps2/ps2videodriver", func_002556F0);
+
+INCLUDE_ASM("movie/ps2/ps2videodriver", func_00255720);
+
+INCLUDE_ASM("movie/ps2/ps2videodriver", func_00255750);
+
+INCLUDE_ASM("movie/ps2/ps2videodriver", func_00255778);
+
+INCLUDE_ASM("movie/ps2/ps2videodriver", func_002557A0);
+
+INCLUDE_ASM("movie/ps2/ps2videodriver", func_002557A8__Fv);
+#ifdef SKIP_ASM
+void func_002557A8() {}
+#endif
+
+INCLUDE_ASM("movie/ps2/ps2videodriver", func_002557B0);
+
+INCLUDE_ASM("movie/ps2/ps2videodriver", func_002557B8__Fv);
+#ifdef SKIP_ASM
+void func_002557B8() {}
+#endif
+
+INCLUDE_ASM("movie/ps2/ps2videodriver", func_002557C0);
