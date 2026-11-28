@@ -243,7 +243,7 @@ void cMoveNode::addDebounce(const tAddDebounceData& data)
 
 INCLUDE_ASM("object/movenode", func_003558B8);
 
-INCLUDE_ASM("object/movenode", func_00355918);
+INCLUDE_ASM("object/movenode", addPosition__9cMoveNodeRC8t4Matrix);
 
 INCLUDE_ASM("object/movenode", addParent__9cMoveNodeP15tInstanceRecordiRC8t4Vector);
 #ifdef SKIP_ASM
@@ -338,6 +338,31 @@ void cMoveNode::addHalo(const tAddHaloData& data)
 #endif
 
 INCLUDE_ASM("object/movenode", transferFromOld__9cMoveNodeP13cInstanceNode);
+#ifdef SKIP_ASM
+// Takes over from the instance's old node. Unless that node never moved the instance, its current transform
+// is kept as a fixed position. Deleting the old node must not change the instance's flags.
+void cMoveNode::transferFromOld(cInstanceNode* oldNode)
+{
+    if (oldNode) {
+        if (oldNode->isMoveNode()) {
+            transferEffectModifier(static_cast<cMoveNode*>(oldNode));
+        }
+        const t4Matrix* root = oldNode->getRootTransform();
+        if (root == &Instance->m_fmTransform) {
+            delete oldNode;
+            return;
+        }
+        t4Matrix transform;
+        transform = *root;
+        int flags = Instance->m_iFlags;
+        delete oldNode;
+        Instance->m_iFlags = flags;
+        addPosition(transform);
+        TransferHack = true;
+        updateOverlapSystem();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/movenode", transferEffectModifier__9cMoveNodeP9cMoveNode);
 #ifdef SKIP_ASM
