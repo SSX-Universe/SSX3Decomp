@@ -375,6 +375,21 @@ bool cWScriptMan::isFocusInstance(tInstanceRecord* instance) const
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", upFocusScript__11cWScriptManP15tInstanceRecord);
+#ifdef SKIP_ASM
+// An instance with a node counts its focus there; otherwise its section's focus script runs.
+void cWScriptMan::upFocusScript(tInstanceRecord* instance)
+{
+    if (instance->m_pActiveNode != 0) {
+        if (instance->m_pActiveNode->hasFocusCount()) {
+            instance->m_pActiveNode->incFocusCount(instance);
+        }
+    } else if (World->getWScriptCache()->isResolved(instance->m_RID.m_Section)) {
+        if (hasOnFocusScript(instance)) {
+            doOnFocusScript(instance);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", downFocusScript__11cWScriptManP15tInstanceRecord);
 
