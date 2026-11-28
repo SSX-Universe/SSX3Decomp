@@ -5,6 +5,7 @@
 #include "fe/fadescreen.h"
 #include "be/belibrary.h"
 #include "world/world.h"
+#include "util/menu.h"
 
 class cFont;
 
@@ -80,8 +81,23 @@ public:
 class cDebugLobbyScreen : public cDebugScreen {
 public:
     cDebugLobbyScreen();
+    void func_0017E558(); // closes every menu and opens the one at 0x1044
+
+    // What AbortMenu runs when its item is chosen (name from the mangled template argument).
+    struct OnAbortChallenge {
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
 
     /* 0x0004 */ char Unknown0004[0x1C14];
+};
+
+// A menu with one abort item (name from the mangled symbols). The item at 0x134 isn't declared.
+template <class TCallback>
+class AbortMenu : public cMenu {
+public:
+    virtual tMIR onCommand(cMenuItem* item, int command);
+
+    /* 0x130 */ TCallback Callback;
 };
 
 // The debug front end. Only the members used by decompiled code are declared.
