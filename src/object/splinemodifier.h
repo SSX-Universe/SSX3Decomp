@@ -86,6 +86,7 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
     virtual void updateRootTransform();
     virtual float getRadius() const;
+    virtual void setRadius(float radius);
     void restoreOverlapSystem();
     virtual void updateOverlapSystem();
     virtual const tBoundBox* getBoundBox() const; // the first copy's
