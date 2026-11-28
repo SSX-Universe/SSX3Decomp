@@ -68,6 +68,12 @@ int cBERewardInterface::getTotalNumConceptArts() const
 #endif
 
 INCLUDE_ASM("be/beintreward", getTotalNumToys__C18cBERewardInterface);
+#ifdef SKIP_ASM
+int cBERewardInterface::getTotalNumToys() const
+{
+    return getDB()->mNumToys;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", func_00157330);
 
