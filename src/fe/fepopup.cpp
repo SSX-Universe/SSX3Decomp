@@ -274,6 +274,45 @@ void cScreenPopup::setTextString(cUIText* text, const tPopupElement* element)
 #endif
 
 INCLUDE_ASM("fe/fepopup", setTextString__12cScreenPopupR9cBXStringPC13tPopupElement);
+#ifdef SKIP_ASM
+// The element's text as a narrow string; an invalid element gives an empty one.
+void cScreenPopup::setTextString(cBXString& string, const tPopupElement* element)
+{
+    switch (element->eType) {
+    case ePopupStringType_Unicode: {
+        char* buffer = new ("setTextString", 0x100, 0) char[USTR_length(reinterpret_cast<const unsigned short*>(element->Data)) + 1];
+        strcpy(buffer, reinterpret_cast<const unsigned short*>(element->Data));
+        string = buffer;
+        if (buffer != 0) {
+            delete[] buffer;
+        }
+        break;
+    }
+    case ePopupStringType_Ascii:
+        string = reinterpret_cast<const char*>(element->Data);
+        break;
+    case ePopupStringType_ID: {
+        const unsigned short* unicode = SSXApp->getFELocale()->getStringByHash(element->Data);
+        if (unicode != 0) {
+            char* buffer = new ("setTextString", 0x100, 0) char[USTR_length(unicode) + 1];
+            strcpy(buffer, unicode);
+            string = buffer;
+            if (buffer != 0) {
+                delete[] buffer;
+            }
+        } else {
+            char fallback[64];
+            sprintf(fallback, "String %08x", element->Data);
+            string = fallback;
+        }
+        break;
+    }
+    case ePopupStringType_Invalid:
+        string = "";
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", setTextString__12cScreenPopupR9cBXStringP7cUIText);
 #ifdef SKIP_ASM
