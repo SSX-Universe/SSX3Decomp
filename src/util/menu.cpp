@@ -793,6 +793,47 @@ void cEnumMenuItem::setEnumTagsNullTerm(const tCFMEnumTag* tags)
 #endif
 
 INCLUDE_ASM("util/menu", input__13cEnumMenuItem);
+#ifdef SKIP_ASM
+// Select runs the menu command; left/up and right/down cycle through the tags. A value that is not in the list
+// jumps to the first or last tag.
+tMIR cEnumMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
+
+    if (isLocked() || result != MIR_Null) {
+        return result;
+    }
+
+    if (getKey() == kMenuKeySelect) {
+        result = Menu->onCommand(this, 0);
+    } else {
+        int i = 0;
+        while (true) {
+            if (i == NumTags) {
+                if (getKey() == kMenuKeyLeft || getKey() == kMenuKeyUp) {
+                    *Enum = Tags[0].Value;
+                    Menu->onChange(this);
+                } else if (getKey() == kMenuKeyRight || getKey() == kMenuKeyDown) {
+                    *Enum = Tags[NumTags - 1].Value;
+                    Menu->onChange(this);
+                }
+                break;
+            } else if (*Enum == Tags[i].Value) {
+                if (getKey() == kMenuKeyLeft || getKey() == kMenuKeyUp) {
+                    *Enum = Tags[(i + NumTags - 1) % NumTags].Value;
+                    Menu->onChange(this);
+                } else if (getKey() == kMenuKeyRight || getKey() == kMenuKeyDown) {
+                    *Enum = Tags[(i + 1) % NumTags].Value;
+                    Menu->onChange(this);
+                }
+                break;
+            }
+            i++;
+        }
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("util/menu", preRender__13cEnumMenuItem);
 #ifdef SKIP_ASM
