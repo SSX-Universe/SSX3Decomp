@@ -36,11 +36,11 @@ INCLUDE_RODATA("render/lightman", D_00493068);
 
 INCLUDE_RODATA("render/lightman", D_004930A0);
 
-INCLUDE_RODATA("render/lightman", D_004930D0);
+INCLUDE_RODATA("render/lightman", _vt$21cDynamicColourEmitter);
 
-INCLUDE_RODATA("render/lightman", D_00493118);
+INCLUDE_RODATA("render/lightman", _vt$25cBaseClass_DynamicEmitter);
 
-INCLUDE_RODATA("render/lightman", D_00493160);
+INCLUDE_RODATA("render/lightman", _vt$14cStaticEmitter);
 
 INCLUDE_RODATA("render/lightman", D_00493178);
 

@@ -14,7 +14,7 @@ cSoundSys::~cSoundSys()
 }
 #endif
 
-INCLUDE_RODATA("sound/soundsys", D_00483C00);
+INCLUDE_RODATA("sound/soundsys", _vt$9cSoundSys);
 
 INCLUDE_ASM("sound/soundsys", func_002ADF58__Fv);
 #ifdef SKIP_ASM

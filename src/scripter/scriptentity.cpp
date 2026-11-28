@@ -70,5 +70,5 @@ void cScriptEntity::ResumeEntityScript()
 }
 #endif
 
-INCLUDE_RODATA("scripter/scriptentity", D_00482418);
+INCLUDE_RODATA("scripter/scriptentity", _vt$13cScriptEntity);
 

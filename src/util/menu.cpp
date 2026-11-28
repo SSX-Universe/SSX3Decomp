@@ -2148,49 +2148,49 @@ INCLUDE_RODATA("util/menu", D_004867B0);
 
 INCLUDE_RODATA("util/menu", D_00486808);
 
-INCLUDE_RODATA("util/menu", D_00486858);
+INCLUDE_RODATA("util/menu", _vt$15cVectorMenuItem);
 
-INCLUDE_RODATA("util/menu", D_004868B8);
+INCLUDE_RODATA("util/menu", _vt$20cVectorTitleMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486908);
+INCLUDE_RODATA("util/menu", _vt$13cARGBMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486968);
+INCLUDE_RODATA("util/menu", _vt$17cRGBTitleMenuItem);
 
 INCLUDE_RODATA("util/menu", D_004869B8);
 
 INCLUDE_RODATA("util/menu", D_00486A18);
 
-INCLUDE_RODATA("util/menu", D_00486A70);
+INCLUDE_RODATA("util/menu", _vt$14cColorMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486AC0);
+INCLUDE_RODATA("util/menu", _vt$13cTextMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486B10);
+INCLUDE_RODATA("util/menu", _vt$14cAngleMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486B60);
+INCLUDE_RODATA("util/menu", _vt$14cFloatMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486BB0);
+INCLUDE_RODATA("util/menu", _vt$12cIntMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486C00);
+INCLUDE_RODATA("util/menu", _vt$13cCharMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486C50);
+INCLUDE_RODATA("util/menu", _vt$14cSpaceMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486CA0);
+INCLUDE_RODATA("util/menu", _vt$13cNullMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486CF0);
+INCLUDE_RODATA("util/menu", _vt$17cCallbackMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486D40);
+INCLUDE_RODATA("util/menu", _vt$16cCommandMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486D90);
+INCLUDE_RODATA("util/menu", _vt$12cPopMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486DE0);
+INCLUDE_RODATA("util/menu", _vt$12cSubMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486E30);
+INCLUDE_RODATA("util/menu", _vt$13cEnumMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486E80);
+INCLUDE_RODATA("util/menu", _vt$13cBoolMenuItem);
 
-INCLUDE_RODATA("util/menu", D_00486ED0);
+INCLUDE_RODATA("util/menu", _vt$5cMenu);
 
-INCLUDE_RODATA("util/menu", D_00486F28);
+INCLUDE_RODATA("util/menu", _vt$9cMenuItem);
 
 INCLUDE_RODATA("util/menu", D_00486F78);
 

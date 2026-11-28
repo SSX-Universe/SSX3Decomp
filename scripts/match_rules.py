@@ -11,12 +11,15 @@ A function matches when objdiff reports 100%, or when the only differences are:
     small global), the C++ a section reference such as [.lit4](gp). The values are not compared, so
     check them by hand (the retail address is 0x004A30F0 plus the offset). The same goes for a $gp-relative
     immediate (`addiu v1, gp, 0x1ce0` vs. `addiu v1, gp, %gp_rel(symbol)`), the address of a small-data object.
+  - a vtable reference written the same on both sides (`%hi(_vt$7cCamera)`): retail's is a symbol of the
+    asm data, the C++'s its own vtable, which objdiff counts as different symbols.
   - a %lo immediate that splat left raw in the retail asm (it reuses an earlier %hi register, e.g.
     `addiu v0, a2, 0x2168`), where the C++ has `%lo(symbol)`: accepted only when the low 16 bits of the
     symbol's address in config/symbol_addrs.txt equal the immediate, so the linked code is identical.
 """
 import re
 
+VT_REF = re.compile(r"%(?:hi|lo)\(_vt\$[\w$]+\)")
 DATA_SYM = re.compile(r"\b(?:D|jtbl|lit|literal)_[0-9A-Fa-f]{8}\b")
 
 
@@ -105,6 +108,10 @@ def compare(left, right):
         if _same_raw_lo(a, b):
             raw, sym = (a, b) if LO_SYM.search(b) else (b, a)
             data_renames.add((RAW_IMM_END.search(raw.strip()).group(1), LO_SYM.search(sym).group(0)))
+            return True
+        # the same vtable name on both sides: retail's _vt$ is a symbol of the asm data, the C++'s its own
+        # (weak) vtable, so objdiff flags the row although the linked code is identical
+        if a == b and VT_REF.search(a):
             return True
         # retail names an object the C++ defines itself (or points inside a sized named object, splat's
         # name+0xNN) while the C++ refers to a section of its own object: a data rename like D_

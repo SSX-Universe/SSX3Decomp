@@ -764,7 +764,7 @@ INCLUDE_RODATA("object/movenode", _vt$12cRailManNode);
 
 INCLUDE_RODATA("object/movenode", _vt$13cParticleNode);
 
-INCLUDE_RODATA("object/movenode", D_0048F008);
+INCLUDE_RODATA("object/movenode", _vt$7cSkyBox);
 
 INCLUDE_RODATA("object/movenode", D_0048F080);
 

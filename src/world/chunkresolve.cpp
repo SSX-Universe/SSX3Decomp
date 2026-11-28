@@ -392,5 +392,5 @@ INCLUDE_RODATA("world/chunkresolve", D_00495070);
 
 INCLUDE_RODATA("world/chunkresolve", D_00495080);
 
-INCLUDE_RODATA("world/chunkresolve", D_00495090);
+INCLUDE_RODATA("world/chunkresolve", _vt$16cPspChunkResolve);
 

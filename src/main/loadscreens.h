@@ -5,7 +5,7 @@
 #include "_Unknown/cAppModule.h"
 #include "fe/fadescreen.h"
 
-// The loading screen shown before a game (retail vtable D_0047D8A8). Only the members used by decompiled code
+// The loading screen shown before a game (retail vtable _vt$18cPreGameLoadScreen). Only the members used by decompiled code
 // are declared.
 class cPreGameLoadScreen : public cAppModule {
 public:

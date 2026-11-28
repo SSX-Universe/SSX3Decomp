@@ -27,7 +27,7 @@ struct tLastEventRiderStats {
     /* 0xAC */ int rank;
 };
 
-// The back end's view of the current score. Retail vtable D_0045ACA8.
+// The back end's view of the current score. Retail vtable _vt$17cBEScoreInterface.
 // Only what decompiled code uses is declared.
 class cBEScoreInterface : public cBEInterface {
 public:

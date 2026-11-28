@@ -59,7 +59,7 @@ void cMonitor::MONITOR_BeginMonitoring()
 }
 #endif
 
-INCLUDE_RODATA("sound/monitor", D_00483BA8);
+INCLUDE_RODATA("sound/monitor", _vt$8cMonitor);
 
 INCLUDE_RODATA("sound/monitor", D_00483BC0);
 

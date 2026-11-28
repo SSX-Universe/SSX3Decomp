@@ -53,9 +53,9 @@ cScriptRelativeAlgorithm::cScriptRelativeAlgorithm()
 }
 #endif
 
-INCLUDE_RODATA("camera/script/scriptalgorithms", D_0045C718);
+INCLUDE_RODATA("camera/script/scriptalgorithms", _vt$24cScriptRelativeAlgorithm);
 
-INCLUDE_RODATA("camera/script/scriptalgorithms", D_0045C780);
+INCLUDE_RODATA("camera/script/scriptalgorithms", _vt$22cScriptTargetAlgorithm);
 
-INCLUDE_RODATA("camera/script/scriptalgorithms", D_0045C7E8);
+INCLUDE_RODATA("camera/script/scriptalgorithms", _vt$21cScriptPointAlgorithm);
 

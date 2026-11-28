@@ -48,7 +48,7 @@ void cScriptObjTransition::SetTransition(int playerID, eScriptTransition transit
 }
 #endif
 
-INCLUDE_RODATA("scripter/scriptobjtransition", D_00482060);
+INCLUDE_RODATA("scripter/scriptobjtransition", _vt$20cScriptObjTransition);
 
 INCLUDE_ASM("scripter/scriptobjtransition", SetTransition__20cScriptObjTransitioni17eScriptTransitioniffff);
 #ifdef SKIP_ASM

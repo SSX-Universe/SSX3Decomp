@@ -181,11 +181,11 @@ INCLUDE_RODATA("main/gamemode", D_0047C948);
 INCLUDE_RODATA("main/gamemode", D_0047CA18);
 #endif
 
-INCLUDE_RODATA("main/gamemode", D_0047CAE8);
+INCLUDE_RODATA("main/gamemode", _vt$16cSSXStatsObjNode);
 
-INCLUDE_RODATA("main/gamemode", D_0047CB60);
+INCLUDE_RODATA("main/gamemode", _vt$23cAIVisualEffectsObjNode);
 
-INCLUDE_RODATA("main/gamemode", D_0047CBD8);
+INCLUDE_RODATA("main/gamemode", _vt$17cMCOverlayManager);
 
 INCLUDE_RODATA("main/gamemode", _vt$15cGMPointHandler);
 

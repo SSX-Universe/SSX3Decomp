@@ -309,7 +309,7 @@ INCLUDE_ASM("worldpainter/worldpainterquery", func_002C1460);
 
 INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483DE8);
 
-INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483E00);
+INCLUDE_RODATA("worldpainter/worldpainterquery", _vt$18cWorldPainterQuery);
 
 INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483E20);
 

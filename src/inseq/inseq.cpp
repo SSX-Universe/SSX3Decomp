@@ -1043,11 +1043,11 @@ INCLUDE_ASM("inseq/inseq", DoUpdateFrame__17cScriptPlayerMain);
 
 INCLUDE_ASM("inseq/inseq", DoUpdate__17cScriptPlayerMainfff);
 
-INCLUDE_RODATA("inseq/inseq", D_004818F0);
+INCLUDE_RODATA("inseq/inseq", _vt$26cScriptPlayerChannelObject);
 
-INCLUDE_RODATA("inseq/inseq", D_00481950);
+INCLUDE_RODATA("inseq/inseq", _vt$25cScriptPlayerChannelEvent);
 
-INCLUDE_RODATA("inseq/inseq", D_004819B0);
+INCLUDE_RODATA("inseq/inseq", _vt$25cScriptPlayerChannelBlock);
 
-INCLUDE_RODATA("inseq/inseq", D_00481A10);
+INCLUDE_RODATA("inseq/inseq", _vt$26cScriptPlayerChannelSpline);
 

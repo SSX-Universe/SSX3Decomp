@@ -310,5 +310,5 @@ INCLUDE_RODATA("camera/camera", D_0045B790);
 
 INCLUDE_RODATA("camera/camera", D_0045B7A8);
 
-INCLUDE_RODATA("camera/camera", D_0045B888);
+INCLUDE_RODATA("camera/camera", _vt$7cCamera);
 
