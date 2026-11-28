@@ -44,9 +44,13 @@ public:
     // vtable pointer at 0x4
     virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
     virtual void Stop();
-    virtual bool Update();
+    virtual bool Update(float currFrame, float frameDelta, int& eventBits);
     virtual void* GetValue();
     virtual void* GetCustom();
+    virtual int GetNextKeyFrame();
+    virtual int GetType();
+    virtual cScriptPlayerEntity* GetOwner();
+    virtual bool IsPlaying();
 };
 
 // The start of a spline channel's data (PSP layout). The keys follow numKeys.
@@ -75,6 +79,12 @@ public:
     cScriptPlayerChannelSpline();
     virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
     virtual void Stop();
+    virtual void* GetValue();
+    virtual void* GetCustom();
+    virtual int GetNextKeyFrame();
+    virtual int GetType();
+    virtual cScriptPlayerEntity* GetOwner();
+    virtual bool IsPlaying();
 
     /* 0x08 */ const char* mpData;
     /* 0x0C */ cScriptPlayerEntity* mpOwner;

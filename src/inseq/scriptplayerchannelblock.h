@@ -48,6 +48,11 @@ public:
     virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
     virtual void Stop();
     virtual ~cScriptPlayerChannelBlock();
+    virtual void* GetValue();
+    virtual void* GetCustom();
+    virtual int GetType();
+    virtual cScriptPlayerEntity* GetOwner();
+    virtual bool IsPlaying();
     int GetNextKeyFrame();
     tBlockEntry* AddActiveKey(tInSeqBlockChannelKey* key);
 

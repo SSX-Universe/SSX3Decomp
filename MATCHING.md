@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,871 | 25.62% |
+| Matching | 3,887 | 25.73% |
 | Partial | 82 | 0.54% |
-| Not started | 11,154 | 73.83% |
+| Not started | 11,138 | 73.73% |
 | **Total** | **15,107** | |
 
-Code matched: 434,904 of 3,330,556 bytes (13.06%).
+Code matched: 435,056 of 3,330,556 bytes (13.06%).
 
 ## Per-file summary
 
@@ -28,9 +28,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/ssxscriptengine` | 104 | 1 | 67 | 172 |
 | `main/memcard` | 96 | 6 | 18 | 120 |
 | `wscript/wscriptman` | 82 | 1 | 26 | 109 |
+| `inseq/inseq` | 74 | 1 | 52 | 127 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
-| `inseq/inseq` | 58 | 1 | 68 | 127 |
 | `ai/rider` | 55 | 3 | 56 | 114 |
 | `object/movenode` | 51 | 0 | 10 | 61 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
@@ -25061,7 +25061,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-58 matching, 1 partial, 68 not started (127 total)
+74 matching, 1 partial, 52 not started (127 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25091,6 +25091,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerMain::GetNumEntities(char const *)` | Matching | 100.00% | 8 |
 | `cScriptPlayerMain::GetScriptLength` | Matching | 100.00% | 152 |
 | `cScriptPlayerMain::GetInSeqCommInterface` | Matching | 100.00% | 32 |
+| `cScriptPlayerChannelSpline::GetValue` | Matching | 100.00% | 8 |
+| `cScriptPlayerChannelSpline::GetCustom` | Matching | 100.00% | 8 |
+| `cScriptPlayerChannelSpline::GetNextKeyFrame` | Matching | 100.00% | 8 |
+| `cScriptPlayerChannelSpline::GetType` | Matching | 100.00% | 8 |
+| `cScriptPlayerChannelSpline::GetOwner` | Matching | 100.00% | 8 |
+| `cScriptPlayerChannelBlock::GetValue` | Matching | 100.00% | 8 |
+| `cScriptPlayerChannelBlock::GetCustom` | Matching | 100.00% | 8 |
+| `cScriptPlayerChannelBlock::GetType` | Matching | 100.00% | 8 |
+| `cScriptPlayerChannelBlock::GetOwner` | Matching | 100.00% | 8 |
+| `cScriptPlayerChannelEvent::GetValue` | Matching | 100.00% | 8 |
+| `cScriptPlayerChannelEvent::GetCustom` | Matching | 100.00% | 8 |
+| `cScriptPlayerChannelEvent::GetType` | Matching | 100.00% | 8 |
+| `cScriptPlayerChannelEvent::GetOwner` | Matching | 100.00% | 8 |
 | `cScriptPlayerChannelBlock::~cScriptPlayerChannelBlock(void)` | Matching | 99.50% | 80 |
 | `cScriptPlayerChannelEvent::~cScriptPlayerChannelEvent(void)` | Matching | 99.50% | 80 |
 | `cScriptPlayerChannelBlock::Play(char const *, cScriptPlayerEntity *, int &)` | Matching | 98.08% | 208 |
@@ -25124,6 +25137,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerEntity::GetNumVariations` | Matching | 75.00% | 16 |
 | `cScriptPlayerEntity::GetType` | Matching | 75.00% | 16 |
 | `cScriptPlayerMain::SetUserData(void *)` | Matching | 75.00% | 16 |
+| `cScriptPlayerChannelSpline::IsPlaying` | Matching | 75.00% | 16 |
+| `cScriptPlayerChannelBlock::IsPlaying` | Matching | 75.00% | 16 |
+| `cScriptPlayerChannelEvent::IsPlaying` | Matching | 75.00% | 16 |
 
 ### `intersect/aifwddiff`
 

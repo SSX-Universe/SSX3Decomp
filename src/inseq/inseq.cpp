@@ -1051,35 +1051,131 @@ INCLUDE_RODATA("inseq/inseq", _vt$25cScriptPlayerChannelBlock);
 
 INCLUDE_RODATA("inseq/inseq", _vt$26cScriptPlayerChannelSpline);
 
-INCLUDE_ASM("inseq/inseq", func_002752F0);
+INCLUDE_ASM("inseq/inseq", GetValue__26cScriptPlayerChannelSpline);
+#ifdef SKIP_ASM
+void* cScriptPlayerChannelSpline::GetValue()
+{
+    return &mCurrKeyValue;
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_002752F8);
+INCLUDE_ASM("inseq/inseq", GetCustom__26cScriptPlayerChannelSpline);
+#ifdef SKIP_ASM
+void* cScriptPlayerChannelSpline::GetCustom()
+{
+    return (void*)mpCurrKeyCustom;
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00275300);
+INCLUDE_ASM("inseq/inseq", GetNextKeyFrame__26cScriptPlayerChannelSpline);
+#ifdef SKIP_ASM
+int cScriptPlayerChannelSpline::GetNextKeyFrame()
+{
+    return -1;
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00275308);
+INCLUDE_ASM("inseq/inseq", GetType__26cScriptPlayerChannelSpline);
+#ifdef SKIP_ASM
+int cScriptPlayerChannelSpline::GetType()
+{
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00275310);
+INCLUDE_ASM("inseq/inseq", GetOwner__26cScriptPlayerChannelSpline);
+#ifdef SKIP_ASM
+cScriptPlayerEntity* cScriptPlayerChannelSpline::GetOwner()
+{
+    return mpOwner;
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00275318);
+INCLUDE_ASM("inseq/inseq", IsPlaying__26cScriptPlayerChannelSpline);
+#ifdef SKIP_ASM
+bool cScriptPlayerChannelSpline::IsPlaying()
+{
+    return mpData != 0;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetValue__25cScriptPlayerChannelBlock);
+#ifdef SKIP_ASM
+void* cScriptPlayerChannelBlock::GetValue()
+{
+    return &mNumActiveBlocks;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetCustom__25cScriptPlayerChannelBlock);
+#ifdef SKIP_ASM
+void* cScriptPlayerChannelBlock::GetCustom()
+{
+    return mpActiveBlockList;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetType__25cScriptPlayerChannelBlock);
+#ifdef SKIP_ASM
+int cScriptPlayerChannelBlock::GetType()
+{
+    return 2;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetOwner__25cScriptPlayerChannelBlock);
+#ifdef SKIP_ASM
+cScriptPlayerEntity* cScriptPlayerChannelBlock::GetOwner()
+{
+    return mpOwner;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", IsPlaying__25cScriptPlayerChannelBlock);
+#ifdef SKIP_ASM
+bool cScriptPlayerChannelBlock::IsPlaying()
+{
+    return mpData != 0;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetValue__25cScriptPlayerChannelEvent);
+#ifdef SKIP_ASM
+void* cScriptPlayerChannelEvent::GetValue()
+{
+    return &mNumActiveEvents;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetCustom__25cScriptPlayerChannelEvent);
+#ifdef SKIP_ASM
+void* cScriptPlayerChannelEvent::GetCustom()
+{
+    return mpEventArray;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetType__25cScriptPlayerChannelEvent);
+#ifdef SKIP_ASM
+int cScriptPlayerChannelEvent::GetType()
+{
+    return 3;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetOwner__25cScriptPlayerChannelEvent);
+#ifdef SKIP_ASM
+cScriptPlayerEntity* cScriptPlayerChannelEvent::GetOwner()
+{
+    return mpOwner;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", IsPlaying__25cScriptPlayerChannelEvent);
+#ifdef SKIP_ASM
+bool cScriptPlayerChannelEvent::IsPlaying()
+{
+    return mpData != 0;
+}
+#endif
 

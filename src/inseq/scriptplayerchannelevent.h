@@ -33,6 +33,11 @@ public:
     virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
     virtual void Stop();
     virtual ~cScriptPlayerChannelEvent();
+    virtual void* GetValue();
+    virtual void* GetCustom();
+    virtual int GetType();
+    virtual cScriptPlayerEntity* GetOwner();
+    virtual bool IsPlaying();
     // Fires the keys reached by currFrame; returns whether keys are left.
     bool Update(float currFrame, float frameDelta, int& eventBits);
     int GetNextKeyFrame();
