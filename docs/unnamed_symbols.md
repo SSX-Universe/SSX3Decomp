@@ -243,3 +243,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - main/gamemode: `D_00536708` and `D_00536730` (int[10]), the two orders cGameModeMan::sortScores/sortTimes fill with 0..9 and qsort (the first by cmpScores/cmpTimes, the second by cmpRanks, which compares `D_00536708[*a]`). The PSP calls its arrays iRanking and iCharRank (62 ints each); which is which isn't settled.
 - main/gamemode: `func_002382B8(int index)`, a cGameModeMan member (between initGameMode and restartHeat) that sets `D_00536730[index] = -1`.
 - be/beintreward: `D_004C3E98`, the cBERewardDB that cBERewardInterface::getDB returns.
+- be/beintreward: `D_0045B018` and `D_0045AFE8` (int[][4]), the per-location medal targets that cBERewardInterface::getChallengesMedalTarget and getCollectibleMedalTarget read (row = location, column = eBEMedalID).

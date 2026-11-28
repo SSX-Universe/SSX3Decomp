@@ -16,6 +16,9 @@ struct tUnknownTrophyEvent {
 class cBERewardInterface : public cBEInterface {
 public:
     static cBERewardDB* getDB();
+    int getEarningsTarget(int level);
+    int getChallengesMedalTarget(int location, eBEMedalID medal);
+    int getCollectibleMedalTarget(int location, eBEMedalID medal);
     static cBERewardInterface* getThis();
     // Unnamed (see docs/unnamed_symbols.md).
     void func_00159B08(int rider, int peak);

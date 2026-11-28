@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,808 | 25.21% |
+| Matching | 3,814 | 25.25% |
 | Partial | 79 | 0.52% |
-| Not started | 11,220 | 74.27% |
+| Not started | 11,214 | 74.23% |
 | **Total** | **15,107** | |
 
-Code matched: 433,168 of 3,330,556 bytes (13.01%).
+Code matched: 433,304 of 3,330,556 bytes (13.01%).
 
 ## Per-file summary
 
@@ -254,9 +254,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/localefile` | 1 | 1 | 2 | 4 |
 | `visualfx/boardwakefx` | 2 | 0 | 6 | 8 |
 | `visualfx/fxloader` | 1 | 1 | 0 | 2 |
+| `_Unknown/cAI_incrementEventTimerTick` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
+| `_Unknown/cBERewardInterface_getChallengesMedalTarget` | 1 | 0 | 0 | 1 |
+| `_Unknown/cBERewardInterface_getCollectibleMedalTarget` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERewardInterface_getDB` | 1 | 0 | 0 | 1 |
+| `_Unknown/cBERewardInterface_getEarningsTarget` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBXLoadIndicator_DeInit` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_postpause` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_prepause` | 1 | 0 | 0 | 1 |
@@ -301,6 +305,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cObjNode_readFromReplayFrame` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_renderModel` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_writeToReplayFrame` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPlaybackMan_isRecord` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPreStartScreen_load` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_getDistanceLeft` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_getTotalPathDistance` | 1 | 0 | 0 | 1 |
@@ -311,6 +316,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cSortObjNode_compare` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSortObjNode_equal` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSortObjNode_getSortIndex` | 1 | 0 | 0 | 1 |
+| `_Unknown/cSortObjNode_init` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_clearComplete` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_collide` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_getAnimMats` | 1 | 0 | 0 | 1 |
@@ -1195,7 +1201,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cAI_incrementEventTimerTick`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAI::incrementEventTimerTick` | Matching | 100.00% | 16 |
 
 ### `_Unknown/cARGBMenuItem_dtor`
 
@@ -1327,11 +1337,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cBERewardInterface_getChallengesMedalTarget`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBERewardInterface::getChallengesMedalTarget(int, eBEMedalID)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cBERewardInterface_getCollectibleMedalTarget`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBERewardInterface::getCollectibleMedalTarget(int, eBEMedalID)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cBERewardInterface_getCollectiblesMedal`
 
@@ -1351,7 +1369,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cBERewardInterface_getEarningsTarget`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBERewardInterface::getEarningsTarget(int)` | Matching | 100.00% | 24 |
 
 ### `_Unknown/cBERewardInterface_getTrackMedal`
 
@@ -2551,7 +2573,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cPlaybackMan_isRecord`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPlaybackMan::isRecord(void) const` | Matching | 100.00% | 16 |
 
 ### `_Unknown/cPopupInfo_getOffset`
 
@@ -3091,7 +3117,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cSortObjNode_init`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSortObjNode::init` | Matching | 99.50% | 16 |
 
 ### `_Unknown/cSortObjNode_nextNoSortIndex`
 

@@ -74,6 +74,7 @@ public:
     virtual bool compare(cObjNode* node) const;
     virtual bool equal(cObjNode* node) const;
     virtual unsigned int getSortIndex() const;
+    static void init();
     static unsigned int nextSortIndex() { return ObjNodeSortIndex++; }
     static unsigned int nextNoSortIndex() { return ObjNodeNoSortIndex++; }
     virtual void writeToReplayFrame(cBxReplayFrame* data);

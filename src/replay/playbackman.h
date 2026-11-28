@@ -57,6 +57,7 @@ public:
     void restoreFrame();
     void startPreview();
     void saveFrame();
+    bool isRecord() const;
     // Feeds or records this tick's pad input; true once the playback's input has run out or its buffer is full.
     bool isPauseAI();
     void update();
