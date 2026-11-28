@@ -109,6 +109,7 @@ public:
     bool isFocused() const { return mAttr.mFocused; }
     bool isVisible() const { return mAttr.mVisible; }
     bool isStatic() const { return mAttr.mStatic; }
+    bool isCached() const;
     bool isWrap() const { return mAttr.mWrap; }
     cUIScreen* getScreen() { return mpScreen; }
     void setSound(char index, int soundId);
