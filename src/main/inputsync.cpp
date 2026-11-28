@@ -5,7 +5,18 @@
 #include "bx/memman.h"
 #include "realmem.h"
 
-INCLUDE_ASM("main/inputsync", func_002370A0);
+INCLUDE_ASM("main/inputsync", _$_10cInputSync);
+#ifdef SKIP_ASM
+cInputSync::~cInputSync()
+{
+    for (int i = 0; i < numsyncedpads; i++) {
+        SyncedPad& pad = syncedpads[i];
+        delete[] pad.samples;
+        delete pad.destinationpad;
+        delete pad.input;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/inputsync", createlocalinput__10cInputSyncP6cInput);
 #ifdef SKIP_ASM

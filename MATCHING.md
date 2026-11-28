@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,487 | 23.08% |
+| Matching | 3,488 | 23.09% |
 | Partial | 96 | 0.64% |
-| Not started | 11,524 | 76.28% |
+| Not started | 11,523 | 76.28% |
 | **Total** | **15,107** | |
 
-Code matched: 368,424 of 3,322,488 bytes (11.09%).
+Code matched: 368,584 of 3,322,488 bytes (11.09%).
 
 ## Per-file summary
 
@@ -235,6 +235,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/bxtree` | 1 | 1 | 2 | 4 |
 | `intersect/intersect` | 2 | 0 | 9 | 11 |
 | `luno/lunovm` | 2 | 0 | 4 | 6 |
+| `main/inputsync` | 2 | 0 | 1 | 3 |
 | `object/animobject` | 2 | 0 | 1 | 3 |
 | `object/debouncenode` | 2 | 0 | 0 | 2 |
 | `object/flexbridgenode` | 0 | 2 | 2 | 4 |
@@ -605,7 +606,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
 | `intersect/aifwddiff` | 1 | 0 | 0 | 1 |
-| `main/inputsync` | 1 | 0 | 2 | 3 |
 | `main/streampause` | 1 | 0 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
@@ -7594,10 +7594,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/inputsync`
 
-1 matching, 0 partial, 2 not started (3 total)
+2 matching, 0 partial, 1 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cInputSync::~cInputSync(void)` | Matching | 100.00% | 160 |
 | `cInputSync::createlocalinput(cInput *)` | Matching | 100.00% | 320 |
 
 ### `main/loadscreens`

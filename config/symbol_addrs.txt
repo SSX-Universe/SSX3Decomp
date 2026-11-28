@@ -1848,6 +1848,7 @@ update__18cGFTrackStartState = 0x002357F8; //type:func
 loseFocus__18cGFTrackStartState = 0x00235868; //type:func
 func_00236AF0__Fv = 0x00236AF0; //type:func
 func_00237030__Fv = 0x00237030; //type:func
+_$_10cInputSync = 0x002370A0; //type:func
 createlocalinput__10cInputSyncP6cInput = 0x00237140; //type:func
 createremoteinput__10cInputSyncP9cInputMap = 0x00237280; //type:func
 func_00237948__Fv = 0x00237948; //type:func

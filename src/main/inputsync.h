@@ -27,6 +27,7 @@ public:
     };
 
     // Queues a local pad and returns the input the game should read in its place.
+    ~cInputSync();
     cInput* createlocalinput(cInput* input);
 
     /* 0x00 */ int sendlimit;
