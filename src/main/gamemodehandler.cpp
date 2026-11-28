@@ -6,7 +6,7 @@ INCLUDE_ASM("main/gamemodehandler", writeToReplayFrame__19cGMFreestyleHandlerP15
 #ifdef SKIP_ASM
 void cGMFreestyleHandler::writeToReplayFrame(cReplayFramePtr* frame)
 {
-    frame->write(ReplayState, 0xA0);
+    frame->write(reinterpret_cast<const char*>(uiScore), 0xA0);
 }
 #endif
 
@@ -14,7 +14,7 @@ INCLUDE_ASM("main/gamemodehandler", readFromReplayFrame__19cGMFreestyleHandlerP1
 #ifdef SKIP_ASM
 void cGMFreestyleHandler::readFromReplayFrame(cReplayFramePtr* frame)
 {
-    frame->read(ReplayState, 0xA0);
+    frame->read(reinterpret_cast<char*>(uiScore), 0xA0);
 }
 #endif
 

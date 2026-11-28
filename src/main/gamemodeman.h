@@ -29,7 +29,10 @@ public:
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
 
-    /* 0x04 */ char ReplayState[0x78]; // the replay block saved is 0xA0 bytes from here, past the object
+    virtual int getHeatScore(int aiIndex, int heat);
+
+    // [heat][rider] (PSP name, there [3][62]). The replay block saved is 0xA0 bytes from here, past the object.
+    /* 0x04 */ int uiScore[3][10];
 };
 
 // Race events. Size 0xD0.
@@ -41,6 +44,11 @@ public:
 
     /* 0x04 */ char Unknown04[0xCC];
 };
+
+class cGameModeMan;
+
+// A second pointer to the game mode manager, which getGM sets (see docs/unnamed_symbols.md).
+extern cGameModeMan* D_004A2C70;
 
 // Runs the current game mode. Only the members used by decompiled code are declared.
 class cGameModeMan {
@@ -67,7 +75,7 @@ public:
     static cGameModeHandler* aHandler[10];
     static bool bGiveUp[6]; // 4 in the PSP build
 
-    /* 0x00 */ char Unknown00[0x4];
+    /* 0x00 */ int iHeatNum; // PSP 0x218
     /* 0x04 */ int iCurrModeHandler; // PSP 0x0
     /* 0x08 */ int iCurrentGameEvent;
     /* 0x0C */ int iCurrentGamePath;
