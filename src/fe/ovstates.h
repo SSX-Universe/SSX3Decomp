@@ -79,6 +79,7 @@ public:
 // The replay overlay. Only what decompiled code uses is declared.
 class cOVState_REPLAY : public cOVState {
 public:
+    virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* thing);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
     virtual void onUpdate();
@@ -91,6 +92,7 @@ public:
     /* 0xA8 */ int mBottom_ydiff;    // PSP 0x98
     /* 0xAC */ int mMinBottom_y;     // PSP 0x9C
     /* 0xB0 */ int mMaxBottom_y;     // PSP 0xA0
+    /* 0xB4 */ bool mLoaded;         // PSP 0xA4
 };
 
 #endif /* FE_OVSTATES_H */
