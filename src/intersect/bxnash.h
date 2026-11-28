@@ -4,6 +4,8 @@
 #include "common.h"
 #include "intersect/nash.h"
 
+struct tAIFwdDiff;
+
 // Caches forward-difference data for the AI's terrain tests. Only what decompiled code uses is declared.
 class cAIFwdDiffCache {
 public:
@@ -11,7 +13,10 @@ public:
     ~cAIFwdDiffCache();
     void Init(int size);
 
-    /* 0x0 */ char Unknown0[0x10];
+    /* 0x0 */ tAIFwdDiff* mCache;
+    /* 0x4 */ tAIFwdDiff* mAgeQueue;
+    /* 0x8 */ tAIFwdDiff** mPatchHash;
+    /* 0xC */ unsigned int mHashSize;
 };
 
 // The world's collision octree (nash::Nash) plus the AI's forward-difference cache. Size 0xA8.
