@@ -1,6 +1,7 @@
 #include "common.h"
 #include "filesys.h"
 #include "asyncfile.h"
+#include "shape.h"
 #include "bx/memman.h"
 #include "fe/feasyncfile.h"
 #include "be/beintmission.h"
@@ -121,6 +122,39 @@ void cFEAsyncManager::SetFileStatus(int fileNum, int status)
 #endif
 
 INCLUDE_ASM("fe/feasyncfile", Update__15cFEAsyncManager);
+#ifdef SKIP_ASM
+// Frees dropped pictures once their tick has passed, starts wanted loads, and makes textures of finished ones.
+void cFEAsyncManager::Update()
+{
+    for (int i = 0; i < 5; i++) {
+        if (GetFileStatus(i) == 0 || GetFileStatus(i) == 1) {
+            if (fileList[i].safeToDeleteTick < cGraphicsMan::TheGraphicsMan->getCurrentFrameCount()) {
+                if (fileList[i].dataPtr) {
+                    cGraphicsMan::TheGraphicsMan->RemoveTexture(fileList[i].texID);
+                    delete[] static_cast<char*>(fileList[i].dataPtr);
+                    fileList[i].dataPtr = 0;
+                    fileList[i].safeToDeleteTick = 0;
+                    fileList[i].texID = -1;
+                }
+            }
+        }
+        if (GetFileStatus(i) == 1) {
+            if (fileList[i].safeToDeleteTick < cGraphicsMan::TheGraphicsMan->getCurrentFrameCount()) {
+                LoadDataFile(i);
+            }
+        }
+        if (GetFileStatus(i) == 2) {
+            if (ASYNCFILE_getstatus(fileList[i].asyncFileHandle) == 1) {
+                SetFileStatus(i, 3);
+                ASYNCFILE_release(fileList[i].asyncFileHandle, 0, 0);
+                fileList[i].texID = cGraphicsMan::TheGraphicsMan->AddTexture(
+                    static_cast<SHAPE*>(INLINESHAPE_pointer(fileList[i].dataPtr, 0)), "map",
+                    static_cast<eGMTexLockType>(0), false, -1);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/feasyncfile", GetFreeAsyncFile__15cFEAsyncManager);
 #ifdef SKIP_ASM
