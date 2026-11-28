@@ -18,13 +18,17 @@ public:
     void setUnicodeStringWrap(const unsigned short* text);
     void addUnicodeStringWrap(const unsigned short* text);
 
-    // The PSP build's tAttrTextScroll; only the first flag is used by decompiled code.
+    // PSP names; a word on the PS2.
     struct tAttrTextScroll {
-        unsigned int mChatWindowMode : 1;
+        unsigned int mMode : 1; // set for the chat window
+        unsigned int mFont : 2;
+        unsigned int mShadow : 1;
+        unsigned int mUnicode : 1;
+        unsigned int mStaticColour : 1;
     };
 
     // PSP inline.
-    bool isChatWindowMode() const { return mAttrTextScroll.mChatWindowMode; }
+    bool isChatWindowMode() const { return mAttrTextScroll.mMode; }
     virtual bool onInput(const cUIInput* input);
 
     /* 0x74 */ tAttrTextScroll mAttrTextScroll;
