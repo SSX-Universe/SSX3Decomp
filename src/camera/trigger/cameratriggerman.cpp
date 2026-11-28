@@ -2,6 +2,10 @@
 #include "bx/memman.h"
 #include "camera/camera.h"
 #include "camera/trigger/cameratriggerman.h"
+#include "camera/trigger/cameratriggervolumes.h"
+#include "intersect/bxnash.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016C5D0);
 
@@ -143,6 +147,25 @@ void func_0016CA10() {}
 INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CA18);
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", purge__17cCameraTriggerMan);
+#ifdef SKIP_ASM
+// Takes the triggers that are in the spatial tree out of it, then empties the lists and stacks.
+void cCameraTriggerMan::purge()
+{
+    for (int i = 0; i < TriggerList.NumTriggers; i++) {
+        tCameraTrigger* trigger = TriggerList.Triggers[i];
+        if (trigger->SpaceNode.Trigger) {
+            SSXApp->getGame()->getNash()->remnode(nash::kNodeType2,
+                reinterpret_cast<nash::Node*>(&trigger->SpaceNode), trigger->Volume->boundBox());
+        }
+    }
+    CameraTriggerStack[0].init();
+    CameraTriggerStack[1].init();
+    TriggerList.purge();
+    ActiveTriggerList[0].purge();
+    ActiveTriggerList[1].purge();
+    cCamera::resetChaseControllerSwitches();
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", loadTriggers__17cCameraTriggerManPCc);
 #ifdef SKIP_ASM
