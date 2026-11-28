@@ -306,6 +306,46 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B5ED8);
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleCollision__20cWorldTriggerManageriiPC6cRideri);
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", TriggerToPatch__20cWorldTriggerManageriRiT2Rbi20eTriggerToPatchCheck);
+#ifdef SKIP_ASM
+// Gives the patch and instance a trigger plays; false for an unknown trigger. Advanced (and other) triggers
+// are only resolved for the general check.
+bool cWorldTriggerManager::TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index,
+                                          eTriggerToPatchCheck check)
+{
+    flag = false;
+    if (trigger >= m_iNumTriggers) {
+        patch = 0;
+        instance = 0;
+        return false;
+    }
+    bool result = true;
+    if (m_aTriggerInfo[trigger].m_TriggerType == eTRIGGERTYPE_Swap) {
+        patch = 3;
+        instance = 0;
+    } else if (m_aTriggerInfo[trigger].m_TriggerType == eTRIGGERTYPE_Banked) {
+        patch = static_cast<tUnknownBankedTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Patch;
+        instance = static_cast<tUnknownBankedTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Instance;
+    } else if (m_aTriggerInfo[trigger].m_TriggerType == eTRIGGERTYPE_Random) {
+        patch = static_cast<tUnknownRandomTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Patch;
+        int random = (*cAudioInterface::bxAudio()->Unknown118)->SndRand() & 0x7FFF;
+        tUnknownRandomTriggerType* type =
+            static_cast<tUnknownRandomTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct);
+        int roll = random * type->WeightRange / 0x7FFFu;
+        if (roll < type->Weight[0]) {
+            instance = type->Instance[0];
+        } else if (roll < type->Weight[1] + type->Weight[0]) {
+            instance = type->Instance[1];
+        } else if (roll < type->Weight[2] + type->Weight[1] + type->Weight[0]) {
+            instance = type->Instance[2];
+        } else {
+            instance = type->Instance[3];
+        }
+    } else if (check == eTriggerToPatchCheck_General) {
+        result = AdvancedTriggerToPatch(trigger, patch, instance, flag, index);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", AdvancedTriggerToPatch__20cWorldTriggerManageriRiT2Rbi);
 #ifdef SKIP_ASM

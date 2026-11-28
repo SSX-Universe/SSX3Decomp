@@ -25,6 +25,7 @@ extern "C" void SNDSYS_add100hzclient(void (*callback)());
 class cSoundSys {
 public:
     cSoundManager* GetSoundManager() { return pManager; }
+    int SndRand();
 
     /* 0x0 */ cSoundManager* pManager;
 };
