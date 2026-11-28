@@ -351,4 +351,14 @@ cScriptObjCamera* cScriptAlgorithm::getScriptObj()
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", __22cScriptManualAlgorithm);
+#ifdef SKIP_ASM
+cScriptManualAlgorithm::cScriptManualAlgorithm()
+{
+    Position = t4Vector::Origin;
+    Heading = 0.0f;
+    Pitch = 0.0f;
+    Roll = 0.0f;
+    AlgorithmType = CAMERA_ALGORITHM_SCRIPT_MANUAL;
+}
+#endif
 

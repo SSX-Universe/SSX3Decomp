@@ -173,8 +173,14 @@ public:
 class cScriptManualAlgorithm : public cScriptAlgorithm {
 public:
     cScriptManualAlgorithm();
+    virtual tPose getPose(); // keeps the vtable out of other units
 
-    /* 0x30 */ char Unknown30[0x80]; // size 0xB0
+    /* 0x30 */ t4Vector Position;
+    /* 0x40 */ float Roll;
+    /* 0x44 */ float Heading;
+    /* 0x48 */ float Pitch;
+    /* 0x4C */ char Unknown4C[0x28]; // tSSXFrameCameraManual FrameInfo in the PSP build
+    /* 0x74 */ cCameraJitterer Jitterer; // size 0xB0
 };
 
 class cScriptPointAlgorithm : public cScriptAlgorithm {
