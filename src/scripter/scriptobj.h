@@ -20,6 +20,7 @@ public:
     void DeInitScriptObject();
     bool IsInUse() const { return mInUse > 0; }
     int GetObjectID() { return mObjID; }
+    int GetObjectType() const { return mObjType; }
 
     /* 0x0 */ int mObjType;
     /* 0x4 */ int mObjID;

@@ -7,6 +7,7 @@
 #include "scripter/scsndmgr.h"
 #include "scripter/datamanager.h"
 #include "scripter/scriptdbobject.h"
+#include "scripter/scriptobjcammgr.h"
 
 // A loaded script data bank. Size 0x10 on PS2 (cSSXScriptEngine indexes mScriptDataBanks 0x10 apart); the PSP
 // build also has bankMemSize and a 64-byte debug file name.
@@ -386,6 +387,7 @@ public:
     void ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info);
     tSSXScriptSetupInfo* GetScriptSetupInfo(cScriptPlayerMain* pPlayer);
     void OnReleaseRequest(int requestHandle, void* pData);
+    int AddObject(cScriptObject* pObject);
     void DeInit();
     void ResetNISList(eNISList list);
     void AddToNISListByScriptCategory(eNISList list, eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2);
@@ -447,7 +449,9 @@ public:
     /* 0x620 */ int mNumAsyncs;
     /* 0x624 */ tNISList* mpIdleLists;
     /* 0x628 */ tSSXScriptBankInfo mScriptDataBanks[10];
-    /* 0x6C8 */ char Unknown6C8[0x360]; // camera managers and script objects
+    /* 0x6C8 */ char Unknown6C8[0x8];
+    /* 0x6D0 */ cScriptObjCameraManager mObjectCameraManager[2]; // one per view (4 in the PSP build)
+    /* 0x910 */ char Unknown910[0x118]; // the game state and event script objects
     /* 0xA28 */ cScriptAnimBankManager mAnimationBankManager; // PSP 0xF24
     /* 0xA38 */ cScriptSoundBankManager mSoundBankManager;
 };
