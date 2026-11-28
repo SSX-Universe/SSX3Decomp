@@ -13,7 +13,7 @@ struct tObjectEntry;
 class cScriptPlayerChannelObject : public cScriptPlayerChannel {
 public:
     cScriptPlayerChannelObject();
-    virtual bool Play();
+    virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
 
     /* 0x08 */ const char* mpData;
     /* 0x0C */ cScriptPlayerEntity* mpOwner;
