@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,481 | 23.04% |
+| Matching | 3,482 | 23.05% |
 | Partial | 98 | 0.65% |
-| Not started | 11,528 | 76.31% |
+| Not started | 11,527 | 76.30% |
 | **Total** | **15,107** | |
 
-Code matched: 367,496 of 3,322,488 bytes (11.06%).
+Code matched: 367,632 of 3,322,488 bytes (11.06%).
 
 ## Per-file summary
 
@@ -68,12 +68,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiscreen` | 23 | 0 | 15 | 38 |
 | `be/beintnewrace` | 22 | 0 | 8 | 30 |
 | `animation/rideranimbase` | 21 | 0 | 12 | 33 |
+| `bx/dlmall` | 20 | 1 | 10 | 31 |
 | `camera/script/scriptcontroller` | 21 | 0 | 77 | 98 |
 | `fe/ovstatepause` | 21 | 0 | 7 | 28 |
 | `object/splinemodifier` | 19 | 2 | 8 | 29 |
 | `sound/bankmanager` | 21 | 0 | 8 | 29 |
 | `world/worldview` | 19 | 2 | 7 | 28 |
-| `bx/dlmall` | 19 | 1 | 11 | 31 |
 | `camera/trigger/cameratriggerman` | 20 | 0 | 10 | 30 |
 | `fe/festatebigradio` | 18 | 2 | 14 | 34 |
 | `main/loadscreens` | 19 | 0 | 26 | 45 |
@@ -6273,10 +6273,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/dlmall`
 
-19 matching, 1 partial, 11 not started (31 total)
+20 matching, 1 partial, 10 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `largebin_index(unsigned int)` | Matching | 100.00% | 136 |
 | `cDynamicMemMan::malloc_consolidate(malloc_state *)` | Matching | 100.00% | 304 |
 | `cDynamicMemMan::dlindependent_calloc(unsigned int, unsigned int, void **)` | Matching | 100.00% | 40 |
 | `cDynamicMemMan::dlindependent_comalloc(unsigned int, unsigned int *, void **)` | Matching | 100.00% | 32 |

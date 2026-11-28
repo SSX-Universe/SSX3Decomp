@@ -32,6 +32,7 @@ struct malloc_state {
 };
 
 // Sets up an empty allocator state (dlmalloc's malloc_init_state).
+int largebin_index(unsigned int sz);
 void malloc_init_state(malloc_state* av);
 
 #define FASTCHUNKS_BIT 0x2

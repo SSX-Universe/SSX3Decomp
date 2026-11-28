@@ -2,7 +2,30 @@
 #include "bx/dlmall.h"
 #include "realmem.h"
 
-INCLUDE_ASM("bx/dlmall", func_0031E1D8);
+INCLUDE_ASM("bx/dlmall", largebin_index__FUi);
+#ifdef SKIP_ASM
+// dlmalloc 2.7.2's large bin index for a chunk size (the portable "Hacker's Delight" bit search).
+int largebin_index(unsigned int sz)
+{
+    unsigned int x = sz >> 8;
+    unsigned int m;
+
+    if (x >= 0x10000) {
+        return 95; // NBINS - 1
+    }
+    unsigned int n = ((x - 0x100) >> 16) & 8;
+    x <<= n;
+    m = ((x - 0x1000) >> 16) & 4;
+    n += m;
+    x <<= m;
+    m = ((x - 0x4000) >> 16) & 2;
+    n += m;
+    x = (x << m) >> 14;
+    m = 13 - n + (x & ~(x >> 1));
+
+    return 32 + (m << 2) + ((sz >> (m + 6)) & 3); // NSMALLBINS + ...
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", malloc_init_state__FP12malloc_state);
 
