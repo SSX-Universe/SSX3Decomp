@@ -52,6 +52,45 @@ INCLUDE_ASM("scripter/ssxscriptengine", AddByScriptIndex__8tNISListiiiii);
 INCLUDE_ASM("scripter/ssxscriptengine", func_00276198);
 
 INCLUDE_ASM("scripter/ssxscriptengine", ReadyList__8tNISListQ28tNISList12ePlayOnReady);
+#ifdef SKIP_ASM
+// Gets an idle list ready to play: sets up the first script to run and drops the entries before it, then
+// waits for it to load (state 1) or marks the list ready (state 2). Returns the list state.
+int tNISList::ReadyList(ePlayOnReady playOnReady)
+{
+    if (mState == 1) {
+        CheckOnLoading();
+    }
+    if (mState != 0) {
+        return mState;
+    }
+    mPlayOnReady = playOnReady;
+    if (mList.GetNumEntries() == 0) {
+        return 0;
+    }
+    int next = SetupNextScript(0, false);
+    if (next < 0) {
+        Reset(true);
+        return mState;
+    }
+    RemoveFromHead(next);
+    tNISListEntry* entry = &mList[0];
+    if (!IsVideo(entry)) {
+        if (mpNISEngine->GetRequestState(entry->scriptHandle) == 1) {
+            mState = 1;
+        } else {
+            mState = 2;
+        }
+    } else {
+        if (entry->scriptHandle < 0) {
+            mState = 1;
+        } else {
+            mState = 2;
+        }
+    }
+    mNextPendingScriptIndex = SetupNextScript(next + 1, false);
+    return mState;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", Play__8tNISListbT1);
 
