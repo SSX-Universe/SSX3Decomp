@@ -33,6 +33,17 @@ void cBEBAGTInterface::submit()
 #endif
 
 INCLUDE_ASM("be/beintbagt", discard__16cBEBAGTInterface);
+#ifdef SKIP_ASM
+// Restores the working copy from the profiles.
+void cBEBAGTInterface::discard()
+{
+    for (int profile = 0; profile < 3; profile++) {
+        for (int character = 0; character < 10; character++) {
+            D_00530EC0[profile][character] = cBELibrary::profileLib[profile][character].UnknownBE6;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintbagt", func_0014FC40__Fi);
 
