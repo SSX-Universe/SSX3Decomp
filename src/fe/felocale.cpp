@@ -150,4 +150,27 @@ void cFELocale::unloadFE()
 #endif
 
 INCLUDE_ASM("fe/felocale", func_00195DE0__9cFELocale);
+#ifdef SKIP_ASM
+// Sets Unknown58 to 2 and loads the current language's string table from files 12-15.
+void cFELocale::func_00195DE0()
+{
+    Unknown58 = 2;
+    char file = -1;
+    switch (mLanguage) {
+    case 0:
+        file = 12;
+        break;
+    case 1:
+        file = 13;
+        break;
+    case 2:
+        file = 14;
+        break;
+    case 3:
+        file = 15;
+        break;
+    }
+    addFile(file);
+}
+#endif
 
