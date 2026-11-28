@@ -470,6 +470,28 @@ void cWScriptMan::upFocusScript(tInstanceRecord* instance)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", downFocusScript__11cWScriptManP15tInstanceRecord);
+#ifdef SKIP_ASM
+// An instance with a node drops its focus there. A node without a focus count (other than a dead one) runs
+// its instance's lose-focus script, or loses the focus itself.
+void cWScriptMan::downFocusScript(tInstanceRecord* instance)
+{
+    if (instance->m_pActiveNode != 0) {
+        if (instance->m_pActiveNode->hasFocusCount()) {
+            instance->m_pActiveNode->decFocusCount(instance);
+        } else if (instance->m_pActiveNode->ObjNodeType != ATYPE_DEAD) {
+            // From here on, the node's own instance.
+            instance = instance->m_pActiveNode->Instance;
+            if (hasOnLoseFocusScript(instance)) {
+                doOnLoseFocusScript(instance);
+            } else {
+                instance->m_pActiveNode->loseFocus();
+            }
+        }
+    } else if (hasOnLoseFocusScript(instance)) {
+        doOnLoseFocusScript(instance);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", doOnLoseFocusScript__11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
