@@ -37,6 +37,16 @@ int BXFILE_size(const char* name);
 // Loads a packed file into the caller's buffer of the given size.
 char* FILE_loadpackat(const char* name, void* buffer, int size);
 
+// Opens a file and stores its handle in *handle (the game passes 1 and 100 as the middle arguments).
+// Returns non-zero on success.
+int FILESYS_opensync(const char* name, int mode, int priority, int* handle);
+
+// Reads size bytes at offset in an open file and waits for them; the game passes priority 100.
+int FILESYS_readsync(int handle, int offset, void* data, int size, int priority);
+
+// Closes an open file's handle (the game passes 100 as the second argument).
+int FILESYS_closesync(int handle, int priority);
+
 // Writes size bytes at offset in an open file and waits for it; the game passes priority 100.
 int FILESYS_writesync(int handle, int offset, const void* data, int size, int priority);
 
