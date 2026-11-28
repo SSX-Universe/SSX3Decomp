@@ -82,7 +82,7 @@ INCLUDE_ASM("util/bxps2memcard", func_002C53B0);
 
 INCLUDE_ASM("util/bxps2memcard", func_002C53C8);
 
-INCLUDE_ASM("util/bxps2memcard", func_002C53E0);
+INCLUDE_ASM("util/bxps2memcard", func_002C53E0__11cPS2MemCardiPUs);
 
 INCLUDE_ASM("util/bxps2memcard", func_002C54D0);
 

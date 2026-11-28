@@ -173,7 +173,7 @@ public:
     virtual bool IsRemovable();
     virtual bool IsRemovable(int);
     virtual bool CardChanged();
-    virtual void GetStatus();
+    virtual void GetStatus(unsigned short* text); // the status line for the current device
     virtual bool IsFileSlotBroken(int slot);
     virtual bool IsFileSlotDisabled();
     virtual bool HasFileName(int slot);
