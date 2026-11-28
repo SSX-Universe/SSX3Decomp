@@ -47,6 +47,8 @@ public:
     void updatePlayListCheckMarks();
     void updatePlayListArrows();
     void updatePlayListCounter();
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    void updateHilightedSongInfo(int song);
     void updateButtonsText(int);
     void updateHelpText(int);
     void updateCash();
