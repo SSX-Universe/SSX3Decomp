@@ -43,6 +43,9 @@ public:
 class cFEStateRewardsRoom : public cUIState {
 public:
     virtual void onCreateScreen();
+    virtual void onWidgetCreate(cUIThing* widget);
+    // Unnamed (see docs/unnamed_symbols.md).
+    void func_001D4F90(int rewardType, cUIThing* widget);
 };
 
 // The trophy room screen of the rewards menus, derived from cFEState in the PSP build too.
