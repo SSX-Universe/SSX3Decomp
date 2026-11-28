@@ -108,6 +108,13 @@ INCLUDE_ASM("fe/ovstateprofile", hideMainButton__16cOVState_PROFILEbT1);
 INCLUDE_ASM("fe/ovstateprofile", updateDone__16cOVState_PROFILE);
 
 INCLUDE_ASM("fe/ovstateprofile", onDestroyScreen__16cOVState_PROFILE);
+#ifdef SKIP_ASM
+void cOVState_PROFILE::onDestroyScreen()
+{
+    cFEMemCard::onDestroyScreen();
+    mpKeyboard = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateprofile", onWidgetMenu__16cOVState_PROFILEP7cUIMenuUiUi);
 

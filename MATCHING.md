@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,897 | 25.80% |
+| Matching | 3,898 | 25.80% |
 | Partial | 82 | 0.54% |
-| Not started | 11,128 | 73.66% |
+| Not started | 11,127 | 73.65% |
 | **Total** | **15,107** | |
 
-Code matched: 435,368 of 3,330,556 bytes (13.07%).
+Code matched: 435,408 of 3,330,556 bytes (13.07%).
 
 ## Per-file summary
 
@@ -170,6 +170,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/memman` | 6 | 0 | 0 | 6 |
 | `fe/festateoptions` | 6 | 0 | 54 | 60 |
 | `fe/festateriderbio` | 6 | 0 | 1 | 7 |
+| `fe/ovstateprofile` | 6 | 0 | 7 | 13 |
 | `intersect/tree` | 5 | 1 | 17 | 23 |
 | `object/debouncenode` | 6 | 0 | 1 | 7 |
 | `object/railmodifier` | 6 | 0 | 4 | 10 |
@@ -185,7 +186,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/cameraalgorithms` | 5 | 0 | 2 | 7 |
 | `fe/ovstatelodge` | 5 | 0 | 0 | 5 |
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
-| `fe/ovstateprofile` | 5 | 0 | 8 | 13 |
 | `fe/ovstaterewardslist` | 5 | 0 | 3 | 8 |
 | `input/inputmap` | 5 | 0 | 2 | 7 |
 | `main/gamemodehandler` | 5 | 0 | 13 | 18 |
@@ -24923,11 +24923,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstateprofile`
 
-5 matching, 0 partial, 8 not started (13 total)
+6 matching, 0 partial, 7 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOVState_PROFILE::cOVState_PROFILE(cUIEngine *, unsigned char, tOVStateEnum)` | Matching | 100.00% | 280 |
+| `cOVState_PROFILE::onDestroyScreen` | Matching | 100.00% | 40 |
 | `cOVState_PROFILE::displayOff` | Matching | 99.84% | 272 |
 | `cOVState_PROFILE::initGeneral` | Matching | 97.39% | 184 |
 | `cOVState_PROFILE::onCreateScreen` | Matching | 96.56% | 128 |

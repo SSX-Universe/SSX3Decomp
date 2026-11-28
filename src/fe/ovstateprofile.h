@@ -11,6 +11,7 @@ public:
     cOVState_PROFILE(cUIEngine* engine, unsigned char ctrlBits, tOVStateEnum parentOV);
     virtual ~cOVState_PROFILE();
     void onCreateScreen();
+    virtual void onDestroyScreen();
     void initGeneral();
     void displayStatus();
     void displayOn();
