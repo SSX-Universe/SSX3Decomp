@@ -283,8 +283,38 @@ bool cSSXAudio::ReplayMode()
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", CameraInRange__9cSSXAudioRC8t4Vectorf);
+#ifdef SKIP_ASM
+// The first view whose camera is within range (in metres) of position, or -1.
+int cSSXAudio::CameraInRange(const t4Vector& position, float range)
+{
+    float rangeSq = range * 100.0f;
+    rangeSq *= rangeSq;
+    for (int view = 0; view < GetNumViews(); view++) {
+        t4Vector offset = GetCameraPos(view) - position;
+        if (offset * offset < rangeSq) {
+            return view;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", InCameraView__9cSSXAudioRC8t4Vectorf);
+#ifdef SKIP_ASM
+// Whether some view's camera is within range (in metres) of position with position below it.
+bool cSSXAudio::InCameraView(const t4Vector& position, float range)
+{
+    float rangeSq = range * 100.0f;
+    rangeSq *= rangeSq;
+    for (int view = 0; view < GetNumViews(); view++) {
+        t4Vector offset = GetCameraPos(view) - position;
+        if (offset * offset < rangeSq && offset.z > 0.0f) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", GetNumViews__9cSSXAudio);
 #ifdef SKIP_ASM

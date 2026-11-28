@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,492 | 23.12% |
+| Matching | 3,494 | 23.13% |
 | Partial | 97 | 0.64% |
-| Not started | 11,518 | 76.24% |
+| Not started | 11,516 | 76.23% |
 | **Total** | **15,107** | |
 
-Code matched: 369,376 of 3,322,488 bytes (11.12%).
+Code matched: 369,800 of 3,322,488 bytes (11.13%).
 
 ## Per-file summary
 
@@ -57,6 +57,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rideranim` | 26 | 0 | 8 | 34 |
 | `network/gamecomm` | 25 | 1 | 11 | 37 |
 | `main/game` | 25 | 0 | 12 | 37 |
+| `sound/ssxAudio` | 25 | 0 | 58 | 83 |
 | `be/beintstat` | 24 | 0 | 23 | 47 |
 | `fe/ovstatemap` | 23 | 1 | 35 | 59 |
 | `object/modifierblock` | 24 | 0 | 4 | 28 |
@@ -64,7 +65,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/instancenode` | 23 | 0 | 14 | 37 |
 | `path/pathsys` | 23 | 0 | 8 | 31 |
 | `replay/frame` | 21 | 2 | 11 | 34 |
-| `sound/ssxAudio` | 23 | 0 | 60 | 83 |
 | `ui/uiscreen` | 23 | 0 | 15 | 38 |
 | `be/beintnewrace` | 22 | 0 | 8 | 30 |
 | `animation/rideranimbase` | 21 | 0 | 12 | 33 |
@@ -9546,7 +9546,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxAudio`
 
-23 matching, 0 partial, 60 not started (83 total)
+25 matching, 0 partial, 58 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -9556,6 +9556,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::GetCurrSetVolume(eVolumeControl)` | Matching | 100.00% | 16 |
 | `cSSXAudio::GetCameraPos(int)` | Matching | 100.00% | 32 |
 | `cSSXAudio::ReplayMode` | Matching | 100.00% | 96 |
+| `cSSXAudio::InCameraView(t4Vector const &, float)` | Matching | 100.00% | 224 |
 | `cSSXAudio::GetNumViews` | Matching | 100.00% | 48 |
 | `cSSXAudio::DuckByRMS(float)` | Matching | 100.00% | 80 |
 | `cSSXAudio::NeedWPAmbience` | Matching | 100.00% | 16 |
@@ -9565,6 +9566,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::StartEvent` | Matching | 99.97% | 128 |
 | `cSSXAudio::ChangeMixFinalAndStepValues(int, float, float, bool)` | Matching | 99.95% | 80 |
 | `cSSXAudio::Volume2Float(int)` | Matching | 99.93% | 56 |
+| `cSSXAudio::CameraInRange(t4Vector const &, float)` | Matching | 98.00% | 200 |
 | `cSSXAudio::InGamePurge` | Matching | 97.62% | 168 |
 | `cSSXAudio::SetArcadeSFX(bool)` | Matching | 97.50% | 160 |
 | `cSSXAudio::BEAudioModeToAudioMode(unsigned char)` | Matching | 95.45% | 88 |

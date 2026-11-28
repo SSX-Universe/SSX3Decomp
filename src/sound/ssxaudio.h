@@ -108,6 +108,8 @@ public:
     void DuckByRMS(float level);
     int GetNumViews();
     const t4Vector& GetCameraPos(int view);
+    int CameraInRange(const t4Vector& position, float range);
+    bool InCameraView(const t4Vector& position, float range);
 
     /* 0x0000 */ char Unknown0000[0x118];
     // Points at an object (unidentified) whose first member is the bank manager.
