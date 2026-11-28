@@ -248,6 +248,27 @@ int cRiderAnim::onUpdateASYNC_BP_INTO(cAnimSequencer* sequencer, cAnimSequence* 
 #endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BP_PIVOT__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+#ifdef SKIP_ASM
+// The board press pivot animation follows the size of the pivot slider; sequences 0x25 and 0x26 (unnamed)
+// play it backwards. Only its weight is advanced by time.
+int cRiderAnim::onUpdateASYNC_BP_PIVOT(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+{
+    float pivot;
+    if (sequence->SequenceID == 0x25) {
+        pivot = 1.0f - EA::Math::fAbs(Rider->BoardPressPivot.Value);
+    } else if (sequence->SequenceID == 0x26) {
+        pivot = 1.0f - EA::Math::fAbs(Rider->BoardPressPivot.Value);
+    } else {
+        pivot = EA::Math::fAbs(Rider->BoardPressPivot.Value);
+    }
+    sequence->setSubAnimTime(0, bracket(0.0f, pivot, 1.0f) * sequence->getTotalTime(0));
+    if (sequence->updateWeight(time * (1.0f / 60.0f))) {
+        sequencer->expire(sequence);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateFWD__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 #ifdef SKIP_ASM
