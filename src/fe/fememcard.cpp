@@ -193,7 +193,23 @@ void cFEMemCard::callbackFileNotFound()
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmFormat__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", cFEMemCard_callbackConfirmFormatDone);
+INCLUDE_ASM("fe/fememcard", callbackConfirmFormatDone__10cFEMemCard);
+#ifdef SKIP_ASM
+// Tells the player the format worked.
+void cFEMemCard::callbackConfirmFormatDone()
+{
+    unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+    SSXApp->getMCManager();
+    strcpy(message, SSXApp->getFELocale()->getString("kT_MEMOVFormatComplete"));
+    mInstance->mPopupType = 16;
+    mInstance->getPopup(message, true, false, 0, false, false);
+    unsigned short* text = SSXApp->getFELocale()->getString("kT_CMNContinue");
+    mInstance->mStatusPopup->setButtonText(text, 0);
+    if (message != 0) {
+        delete[] message;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmFormatFail__10cFEMemCard);
 #ifdef SKIP_ASM
