@@ -32,6 +32,7 @@ public:
     cScriptPlayerChannelEvent();
     virtual bool Play();
     virtual void Stop();
+    virtual ~cScriptPlayerChannelEvent();
     int GetNextKeyFrame();
     tEventEntry* AddActiveKey(tInSeqEventChannelKey* key);
     void LoadNextScriptKey();

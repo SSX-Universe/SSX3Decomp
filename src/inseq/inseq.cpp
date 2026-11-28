@@ -122,7 +122,7 @@ INCLUDE_ASM("inseq/inseq", func_00272488);
 
 INCLUDE_ASM("inseq/inseq", func_002724C8);
 
-INCLUDE_ASM("inseq/inseq", func_002724E8);
+INCLUDE_ASM("inseq/inseq", __dl__12cScriptMemOpPv);
 
 INCLUDE_ASM("inseq/inseq", func_00272510);
 
@@ -406,6 +406,12 @@ cScriptPlayerChannelEvent::cScriptPlayerChannelEvent()
 #endif
 
 INCLUDE_ASM("inseq/inseq", _$_25cScriptPlayerChannelEvent);
+#ifdef SKIP_ASM
+cScriptPlayerChannelEvent::~cScriptPlayerChannelEvent()
+{
+    Stop();
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Play__25cScriptPlayerChannelEventPCcP19cScriptPlayerEntityRi);
 

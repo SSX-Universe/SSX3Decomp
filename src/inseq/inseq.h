@@ -27,6 +27,8 @@ public:
 
 // Allocated with the script heap.
 class cScriptMemOp {
+public:
+    static void operator delete(void* memory);
 };
 
 // One script slot. The empty base takes 4 bytes on the PS2 (the PSP lays index at 0x0, the player at 0x4).
