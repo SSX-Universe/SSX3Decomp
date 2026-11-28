@@ -44,6 +44,7 @@ public:
 // decompiled code uses is declared.
 class cOVState : public cUIState {
 public:
+    virtual ~cOVState() {} // inline: derived destructors expand it
     cOVState() {} // for the derived classes whose constructors aren't declared yet
     cOVState(cUIEngine* engine, tOVStateEnum id) : cUIState(engine)
     {
@@ -79,6 +80,7 @@ public:
 // The replay overlay. Only what decompiled code uses is declared.
 class cOVState_REPLAY : public cOVState {
 public:
+    virtual ~cOVState_REPLAY();
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* thing);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
