@@ -99,6 +99,48 @@ void cTexFlipModifier::setupMaterialRecords()
 #endif
 
 INCLUDE_ASM("object/texflipmodifier", update__16cTexFlipModifier);
+#ifdef SKIP_ASM
+// Type 0 steps through the textures in the direction of Dir. Types 1 and 2 alternate: a quick step, then a
+// slower one of random length.
+void cTexFlipModifier::update()
+{
+    if (Speed > 0.0f) {
+        Time += Speed;
+        if (Time >= 1.0f) {
+            Time -= 1.0f;
+            if (Type == 0) {
+                if (Dir == 0) {
+                    TexIndex++;
+                    if (TexIndex >= getNumTextures()) {
+                        TexIndex = 0;
+                    }
+                } else {
+                    TexIndex--;
+                    if (TexIndex < 0) {
+                        TexIndex = getNumTextures() - 1;
+                    }
+                }
+            } else if (Type == 1) {
+                Speed = 10.0f / cAppMan::getAppMan()->getTimerHz();
+                Type = 2;
+                TexIndex++;
+                if (TexIndex >= getNumTextures()) {
+                    TexIndex = 0;
+                }
+            } else if (Type == 2) {
+                float scale = frand(0.25f, 1.0f);
+                Speed = BaseSpeed * scale;
+                Type = 1;
+                TexIndex++;
+                if (TexIndex >= getNumTextures()) {
+                    TexIndex = 0;
+                }
+            }
+            setTexIndex(TexIndex);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/texflipmodifier", signal__16cTexFlipModifierif);
 #ifdef SKIP_ASM

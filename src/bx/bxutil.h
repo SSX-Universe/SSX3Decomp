@@ -34,6 +34,16 @@ inline float frand(float range)
     value.i = (BXrand() & 0x7FFFFF) | 0x3F800000;
     return (value.f - 1.0f) * range;
 }
+// A random float in [lo, hi) (the PSP build's two-argument frand).
+inline float frand(float lo, float hi)
+{
+    union {
+        unsigned int i;
+        float f;
+    } value;
+    value.i = (BXrand() & 0x7FFFFF) | 0x3F800000;
+    return (value.f - 1.0f) * (hi - lo) + lo;
+}
 unsigned int AIrand();
 float AIfrand(float lo, float hi);
 float AIrangernd(float c, float r);
