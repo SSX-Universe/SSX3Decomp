@@ -320,7 +320,7 @@ void cScriptCameraController::update()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00169418);
+INCLUDE_ASM("camera/script/scriptcontroller", __16cScriptAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", setScriptObj__16cScriptAlgorithmP16cScriptObjCamera);
 

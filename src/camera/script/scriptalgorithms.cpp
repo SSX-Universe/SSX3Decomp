@@ -1,6 +1,17 @@
 #include "common.h"
+#include "camera/cameraalgorithms.h"
 
 INCLUDE_ASM("camera/script/scriptalgorithms", __21cScriptPointAlgorithm);
+#ifdef SKIP_ASM
+cScriptPointAlgorithm::cScriptPointAlgorithm()
+{
+    Position = t4Vector::Origin;
+    Roll = 0.0f;
+    Heading = 0.0f;
+    Pitch = 0.0f;
+    AlgorithmType = CAMERA_ALGORITHM_SCRIPT_POINT;
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptalgorithms", func_00169D58);
 
