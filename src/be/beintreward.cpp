@@ -415,6 +415,12 @@ int cBERewardInterface::buySong(int profile, int character, int song, bool charg
 INCLUDE_ASM("be/beintreward", buyCheatChar__C18cBERewardInterfaceiiib);
 
 INCLUDE_ASM("be/beintreward", getRadioMode__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+int cBERewardInterface::getRadioMode(int profile, int character) const
+{
+    return cBELibrary::getCareer(profile, character).mRadioMode;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", func_00158728);
 

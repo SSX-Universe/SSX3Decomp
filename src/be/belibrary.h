@@ -366,7 +366,9 @@ public:
     /* 0xF57 */ char bCheatChars[3]; // owned bits, in tRewardBits in the PSP build
     /* 0xF5A */ char UnknownF5A[0x16];
     /* 0xF70 */ unsigned long UnknownF70; // a bit per song bought (64-bit on the EE)
-    /* 0xF78 */ char UnknownF78[0x10]; // starts with a bit per song in the playlist (64 bits)
+    /* 0xF78 */ char UnknownF78[0x8]; // starts with a bit per song in the playlist (64 bits)
+    /* 0xF80 */ int mRadioMode; // cBERewardInterface::getRadioMode
+    /* 0xF84 */ char UnknownF84[0x4];
 };
 
 // The points a grab trick earns.
