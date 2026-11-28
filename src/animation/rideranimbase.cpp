@@ -158,6 +158,33 @@ void cRiderAnimBase::updateAnimation(float timeWarp, bool minimalOnly)
 #endif
 
 INCLUDE_ASM("animation/rideranimbase", expireAnimation__14cRiderAnimBase);
+#ifdef SKIP_ASM
+// A finished sequence and the sequencer that plays it.
+struct tUnknownExpiredSequence {
+    cAnimSequence* Sequence;
+    cAnimSequencer* Sequencer;
+};
+
+void cRiderAnimBase::expireAnimation()
+{
+    int numExpired = 0;
+    tUnknownExpiredSequence expired[32];
+
+    // Collect first: the rules change the play lists.
+    for (int i = 0; i < kSEQR_Num; i++) {
+        for (cAnimSequence* sequence = Sequencer[i].getSequence(0); sequence; sequence = sequence->Next) {
+            if (sequence->isEventSet(0x3F)) { // the end event
+                expired[numExpired].Sequence = sequence;
+                expired[numExpired].Sequencer = &Sequencer[i];
+                numExpired++;
+            }
+        }
+    }
+    for (int j = 0; j < numExpired; j++) {
+        expireRule(expired[j].Sequencer, expired[j].Sequence);
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", setupAnimation__14cRiderAnimBaseb);
 #ifdef SKIP_ASM
