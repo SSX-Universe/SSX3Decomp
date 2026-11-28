@@ -88,7 +88,6 @@ cBELibrary::~cBELibrary()
 
 INCLUDE_ASM("be/belibrary", newProfile__10cBELibraryc);
 #ifdef SKIP_ASM
-// 97.18% (docs/problematic_functions.md).
 // Clears the player, gives it the localised default name and resets its careers and the interface copies.
 void cBELibrary::newProfile(char profile)
 {

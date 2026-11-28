@@ -1740,7 +1740,6 @@ void cExpandMenuItemMenu::onChange(cMenuItem* item)
 
 INCLUDE_ASM("util/menu", __15cExpandMenuItem);
 #ifdef SKIP_ASM
-// Not matching yet (same behaviour); see docs/problematic_functions.md.
 cExpandMenuItem::cExpandMenuItem() : cMenuItem(-1), Title(0)
 {
     ExpandMenu.Item = this;
@@ -1749,7 +1748,6 @@ cExpandMenuItem::cExpandMenuItem() : cMenuItem(-1), Title(0)
 
 INCLUDE_ASM("util/menu", __15cExpandMenuItemiP9cMenuItem);
 #ifdef SKIP_ASM
-// Not matching yet (same behaviour); see docs/problematic_functions.md.
 cExpandMenuItem::cExpandMenuItem(int id, cMenuItem* title) : cMenuItem(id), Title(title)
 {
     ExpandMenu.Item = this;

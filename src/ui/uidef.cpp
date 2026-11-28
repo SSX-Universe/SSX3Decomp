@@ -55,7 +55,6 @@ void* cListNode::traverseRecurse(cListOperator* op)
 
 INCLUDE_ASM("ui/uidef", __5cList);
 #ifdef SKIP_ASM
-// 86.91%: same behaviour, store order and registers differ (see docs/problematic_functions.md).
 cList::cList()
 {
     clear();

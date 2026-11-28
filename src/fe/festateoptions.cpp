@@ -268,7 +268,6 @@ INCLUDE_ASM("fe/festateoptions", func_0018D460);
 
 INCLUDE_ASM("fe/festateoptions", onWidgetEvent__23cFEStateOptionsSaveLoadP8cUIThingUi);
 #ifdef SKIP_ASM
-// 98.33%: the getStringByHash register pattern (see docs/problematic_functions.md).
 // Choosing "new game" asks for confirmation; anything else moves to the state the front end gives.
 void cFEStateOptionsSaveLoad::onWidgetEvent(cUIThing* widget, unsigned int event)
 {

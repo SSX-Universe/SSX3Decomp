@@ -43,7 +43,6 @@ cTransitionMan::~cTransitionMan()
 
 INCLUDE_ASM("visualfx/transitionman", StartTransition__14cTransitionMan20eTransitionInitiatorP14cTransitionObjT2fffbPf);
 #ifdef SKIP_ASM
-// 97.34%: how the screen grab handle is addressed (see docs/problematic_functions.md).
 // Ends any playing transition and starts a new one. When it needs a screen grab and no grab texture can be
 // made, the transitions are deleted and nothing starts.
 bool cTransitionMan::StartTransition(eTransitionInitiator initiator, cTransitionObj* transitionIn,

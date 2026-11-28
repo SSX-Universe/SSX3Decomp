@@ -242,7 +242,6 @@ void cBENewPlayerInterface::setPlayerName(int player, const char* name)
 
 INCLUDE_ASM("be/beintplayer", getPlayerName__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-// 94.05%: same locale-call register pattern as cMCOverlayManager::GetTitleString.
 // The player's name; an empty one is replaced with the localised default ("Player N").
 const char* cBENewPlayerInterface::getPlayerName(int player) const
 {

@@ -197,7 +197,6 @@ void cMoveNode::postUpdateModifierBlock()
 
 INCLUDE_ASM("object/movenode", onCollide__9cMoveNodePC12tCollideInfoPC14tIntersectInfoP6cBeing);
 #ifdef SKIP_ASM
-// 97.55% (docs/problematic_functions.md).
 // The transform modifier takes the hit first and can reject the rider; the script then runs at most once
 // per half second.
 void cMoveNode::onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being)

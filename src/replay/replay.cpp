@@ -307,7 +307,6 @@ void cReplay::removeCache(cReplayCache* cache)
 
 INCLUDE_ASM("replay/replay", allocReplayFrame__7cReplay);
 #ifdef SKIP_ASM
-// 90.50% (same behaviour): see docs/problematic_functions.md.
 cReplayFrame* cReplay::allocReplayFrame()
 {
     if (FreeFrameList.getNumFrames() <= 0) {

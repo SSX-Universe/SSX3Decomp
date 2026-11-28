@@ -259,7 +259,6 @@ cBXString operator+(char ch, const cBXString& string)
 INCLUDE_ASM("bx/bxstring", concatInPlace__9cBXStringiPCc);
 #ifdef SKIP_ASM
 // Appends count characters of str, moving to a new buffer when this one is shared or too small.
-// 97.77%: retail reads the header through Str in the test; see docs/problematic_functions.md.
 void cBXString::concatInPlace(int count, const char* str)
 {
     tStringData* data = getData();

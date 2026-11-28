@@ -228,7 +228,7 @@ public:
 
     static bool mUsePreFE;
 
-    /* 0x34C */ char Unknown34C[0x8C8];
+    /* 0x34C */ char Unknown34C[0x8B0]; // size 0xBFC (getPopup and cFEStateOptionsSaveLoad::onWidgetEvent allocate 0xBFC)
 };
 
 #endif /* FE_FEPOPUP_H */

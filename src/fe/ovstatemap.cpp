@@ -246,7 +246,6 @@ INCLUDE_ASM("fe/ovstatemap", setupPeakInfo__15cUITemplate_MAP);
 
 INCLUDE_ASM("fe/ovstatemap", getMedalStr__15cUITemplate_MAPi);
 #ifdef SKIP_ASM
-// 93.21%: registers of the virtual call differ. See docs/problematic_functions.md.
 unsigned short* cUITemplate_MAP::getMedalStr(int medal)
 {
     switch (medal) {

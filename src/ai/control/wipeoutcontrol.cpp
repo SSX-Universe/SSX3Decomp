@@ -98,7 +98,6 @@ INCLUDE_ASM("ai/control/wipeoutcontrol", updateAir__15cWipeoutControl);
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", updateRecover__15cWipeoutControl);
 #ifdef SKIP_ASM
-// 98.99%, see docs/problematic_functions.md: retail keeps the vtable pointer across the frame-percent call.
 // Waits for the getting-up animation, then hands the rider back to the ground controls or into the air.
 void cWipeoutControl::updateRecover()
 {

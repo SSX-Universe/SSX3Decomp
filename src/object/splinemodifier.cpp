@@ -332,7 +332,6 @@ INCLUDE_ASM("object/splinemodifier", updateIntersectInfo__20cMultiSplineModifier
 
 INCLUDE_ASM("object/splinemodifier", render__20cMultiSplineModifier);
 #ifdef SKIP_ASM
-// 97.08% (docs/problematic_functions.md): retail keeps the vtable pointer across the inner virtual call.
 // Draws every copy but the first (the instance itself) that the view can see.
 void cMultiSplineModifier::render()
 {

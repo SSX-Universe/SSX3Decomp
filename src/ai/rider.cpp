@@ -627,8 +627,7 @@ INCLUDE_ASM("ai/rider", func_0011DD98);
 
 INCLUDE_ASM("ai/rider", putAtStartpoint__6cRideri14tPathStartType);
 #ifdef SKIP_ASM
-// 84.54%: same behaviour; retail rebuilds &direction at the call, ours keeps it in s1 (see
-// docs/problematic_functions.md). Puts the rider on a path start point, facing along it, and resets its state.
+// Puts the rider on a path start point, facing along it, and resets its state.
 void cRider::putAtStartpoint(int index, tPathStartType type)
 {
     tPathStartpoint* start = D_004D33A0.getStartpoint(type, index);

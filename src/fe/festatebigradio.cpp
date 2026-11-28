@@ -332,7 +332,6 @@ INCLUDE_ASM("fe/festatebigradio", updateCurrentlyPlaying__19cFEStateRequestLine)
 
 INCLUDE_ASM("fe/festatebigradio", updatePlayListCounter__19cFEStateRequestLine);
 #ifdef SKIP_ASM
-// 93.32%: the locale-call register pattern (see docs/problematic_functions.md).
 void cFEStateRequestLine::updatePlayListCounter()
 {
     const unsigned short* format = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_OVRCMNSongsInList"));

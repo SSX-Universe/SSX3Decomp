@@ -110,7 +110,6 @@ INCLUDE_ASM("fe/fememcard", setSoundMode__10cFEMemCardUi);
 
 INCLUDE_ASM("fe/fememcard", callbackSaveSuccess__10cFEMemCard);
 #ifdef SKIP_ASM
-// 95.60%: the getStringByHash register pattern (see docs/problematic_functions.md).
 // After a save: says it's done and offers to continue, or just leaves during an auto save.
 void cFEMemCard::callbackSaveSuccess()
 {
@@ -163,7 +162,7 @@ INCLUDE_ASM("fe/fememcard", callbackFileCorrupt__10cFEMemCard);
 INCLUDE_ASM("fe/fememcard", callbackSaveFileCorrupt__10cFEMemCard);
 #ifdef SKIP_ASM
 // Shows the "corrupt save file" message, naming the memory card it is on.
-// 95.77%: the locale-call register pattern (see docs/problematic_functions.md).
+// 97.79%: only the sprintf argument moves are ordered differently (see docs/problematic_functions.md).
 void cFEMemCard::callbackSaveFileCorrupt()
 {
     cMCOverlayManager* manager = SSXApp->getMCManager();
@@ -209,7 +208,6 @@ INCLUDE_ASM("fe/fememcard", callbackConfirmNoFreeBlocks__10cFEMemCard);
 INCLUDE_ASM("fe/fememcard", callbackFileExists__10cFEMemCard);
 #ifdef SKIP_ASM
 // Shows the "name already exists" message with a single continue button.
-// 89.00%: only how the two virtual calls hold their vtables differs. See docs/problematic_functions.md.
 void cFEMemCard::callbackFileExists()
 {
     mInstance->mPopupType = 23;
@@ -252,7 +250,6 @@ void cFEMemCard::callbackCardsChecked()
 
 INCLUDE_ASM("fe/fememcard", callbackDisplayNoCards__10cFEMemCard);
 #ifdef SKIP_ASM
-// 96.09%: the string lookup register pattern (docs/problematic_functions.md).
 void cFEMemCard::callbackDisplayNoCards()
 {
     mInstance->mState = 1;
