@@ -55,6 +55,7 @@ public:
     cParticleModifier(tParticleData* data, tInstanceRecord* instance);
     cParticleModifier(cBxReplayFrame* data);
     ~cParticleModifier();
+    int getType();
     void update();
     void render();
     void writeToReplayFrame(cBxReplayFrame* data);
