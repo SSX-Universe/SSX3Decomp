@@ -1,0 +1,3 @@
+#include "common.h"
+
+INCLUDE_ASM("_Unknown/func_003619E0", func_003619E0);

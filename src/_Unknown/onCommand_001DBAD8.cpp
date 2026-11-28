@@ -1,0 +1,3 @@
+#include "common.h"
+
+INCLUDE_ASM("_Unknown/onCommand_001DBAD8", onCommand__t21ChallengeResponseMenu2ZQ217cDebugLobbyScreen17OnAcceptChallengeZQ217cDebugLobbyScreen18OnDeclineChallengeP9cMenuItemi);

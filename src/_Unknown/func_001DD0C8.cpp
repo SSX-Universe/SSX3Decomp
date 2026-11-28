@@ -1,0 +1,3 @@
+#include "common.h"
+
+INCLUDE_ASM("_Unknown/func_001DD0C8", _$_t11PersonaMenu3ZQ217cDebugLobbyScreen15OnSelectPersonaZQ217cDebugLobbyScreen15OnCreatePersonaZQ217cDebugLobbyScreen15OnDeletePersona);

@@ -1,0 +1,3 @@
+#include "common.h"
+
+INCLUDE_ASM("_Unknown/func_001DAF08", __t8RoomMenu2ZQ217cDebugLobbyScreen12OnSelectUserZQ217cDebugLobbyScreen6OnChatRCQ217cDebugLobbyScreen12OnSelectUserRCQ217cDebugLobbyScreen6OnChat);

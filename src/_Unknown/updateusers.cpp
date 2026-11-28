@@ -1,0 +1,3 @@
+#include "common.h"
+
+INCLUDE_ASM("_Unknown/updateusers", updateusers__t8RoomMenu2ZQ217cDebugLobbyScreen12OnSelectUserZQ217cDebugLobbyScreen6OnChatP8LobbyMan);

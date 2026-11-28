@@ -16,7 +16,7 @@ Snapshot as of 2026-11-29.
 | Not started | 11,292 | 74.75% |
 | **Total** | **15,107** | |
 
-Code matched: 431,504 of 3,322,600 bytes (12.99%).
+Code matched: 431,504 of 3,330,556 bytes (12.96%).
 
 ## Per-file summary
 
@@ -637,1206 +637,6 @@ Only files with at least one Matching or Partial function are listed here; files
 
 Every unit, including ones with no progress yet. Matching and Partial functions are listed individually with their match percentage; Not Started functions are only counted (there's nothing to report per-function until an implementation is attempted).
 
-### `101288`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `10F9A0`
-
-0 matching, 0 partial, 22 not started (22 total)
-
-### `113138`
-
-0 matching, 0 partial, 42 not started (42 total)
-
-### `11FD48`
-
-0 matching, 0 partial, 29 not started (29 total)
-
-### `1218`
-
-0 matching, 0 partial, 8 not started (8 total)
-
-### `1222C8`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `122408`
-
-0 matching, 0 partial, 29 not started (29 total)
-
-### `122D88`
-
-0 matching, 0 partial, 18 not started (18 total)
-
-### `1233C0`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `1277F0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `12ABA8`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `12AF88`
-
-0 matching, 0 partial, 21 not started (21 total)
-
-### `13180`
-
-0 matching, 0 partial, 12 not started (12 total)
-
-### `132B50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `1348C8`
-
-0 matching, 0 partial, 9 not started (9 total)
-
-### `134B90`
-
-0 matching, 0 partial, 52 not started (52 total)
-
-### `137AF8`
-
-0 matching, 0 partial, 22 not started (22 total)
-
-### `138038`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `1383B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `138950`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `139550`
-
-0 matching, 0 partial, 15 not started (15 total)
-
-### `13C268`
-
-0 matching, 0 partial, 12 not started (12 total)
-
-### `1435C0`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `143D50`
-
-0 matching, 0 partial, 7 not started (7 total)
-
-### `1448F0`
-
-0 matching, 0 partial, 26 not started (26 total)
-
-### `144AB8`
-
-0 matching, 0 partial, 12 not started (12 total)
-
-### `144F50`
-
-0 matching, 0 partial, 15 not started (15 total)
-
-### `1459F8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `145A40`
-
-0 matching, 0 partial, 17 not started (17 total)
-
-### `146698`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `1468B8`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `146B58`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `146DC0`
-
-0 matching, 0 partial, 109 not started (109 total)
-
-### `14AA0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `14C20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `14CC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `14CE8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `14D18`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `14D38`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `14E50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `14E80`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `1526F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `152998`
-
-0 matching, 0 partial, 9 not started (9 total)
-
-### `152D50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `152FC8`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `1533D0`
-
-0 matching, 0 partial, 27 not started (27 total)
-
-### `1566F0`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `1567B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `1567C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `156840`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `157088`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `157258`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `157A00`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `159988`
-
-0 matching, 0 partial, 8 not started (8 total)
-
-### `1678E8`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `167D58`
-
-0 matching, 0 partial, 20 not started (20 total)
-
-### `168DD0`
-
-0 matching, 0 partial, 108 not started (108 total)
-
-### `16B428`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `16CAA8`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `16D420`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `171D0`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `171E68`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `171F20`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `1728A8`
-
-0 matching, 0 partial, 14 not started (14 total)
-
-### `1762F0`
-
-0 matching, 0 partial, 21 not started (21 total)
-
-### `176B08`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `17938`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `181458`
-
-0 matching, 0 partial, 11 not started (11 total)
-
-### `183F00`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `1841B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `184B78`
-
-0 matching, 0 partial, 13 not started (13 total)
-
-### `1857C8`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `1857F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `185810`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `185850`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `185888`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `185940`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `1859B8`
-
-0 matching, 0 partial, 33 not started (33 total)
-
-### `18AD60`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `18BAF8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `18C230`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `18CF10`
-
-0 matching, 0 partial, 7 not started (7 total)
-
-### `190C38`
-
-0 matching, 0 partial, 15 not started (15 total)
-
-### `192438`
-
-0 matching, 0 partial, 35 not started (35 total)
-
-### `195F78`
-
-0 matching, 0 partial, 8 not started (8 total)
-
-### `197310`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `197E20`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `198438`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `1984A0`
-
-0 matching, 0 partial, 29 not started (29 total)
-
-### `19C968`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `19D420`
-
-0 matching, 0 partial, 18 not started (18 total)
-
-### `19F578`
-
-0 matching, 0 partial, 8 not started (8 total)
-
-### `1A5B68`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `1A87A8`
-
-0 matching, 0 partial, 21 not started (21 total)
-
-### `1A9450`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `1AA350`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `1AB7F0`
-
-0 matching, 0 partial, 35 not started (35 total)
-
-### `1AE650`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `1AEC10`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `1AEFB0`
-
-0 matching, 0 partial, 42 not started (42 total)
-
-### `1B2758`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `1B5AF0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `1B7A38`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `1B93B8`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `1BAD40`
-
-0 matching, 0 partial, 23 not started (23 total)
-
-### `1BAFF8`
-
-0 matching, 0 partial, 41 not started (41 total)
-
-### `1BC6B8`
-
-0 matching, 0 partial, 69 not started (69 total)
-
-### `1C2490`
-
-0 matching, 0 partial, 64 not started (64 total)
-
-### `1C3088`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `1C3210`
-
-0 matching, 0 partial, 37 not started (37 total)
-
-### `1C5198`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `1C9348`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `1D28B0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `1D2CF0`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `1D3148`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `1D31C0`
-
-0 matching, 0 partial, 10 not started (10 total)
-
-### `1D3628`
-
-0 matching, 0 partial, 10 not started (10 total)
-
-### `1D47D0`
-
-0 matching, 0 partial, 17 not started (17 total)
-
-### `1D49E8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `1D4A00`
-
-0 matching, 0 partial, 77 not started (77 total)
-
-### `1D5BE0`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `1DB1C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `1DBA78`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `1DCF80`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `1DF398`
-
-0 matching, 0 partial, 24 not started (24 total)
-
-### `1E40D0`
-
-0 matching, 0 partial, 12 not started (12 total)
-
-### `1E7640`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `1E96F0`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `1EBAE0`
-
-0 matching, 0 partial, 18 not started (18 total)
-
-### `1EDCB8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `1F06A0`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `1F10A0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `1F14B0`
-
-0 matching, 0 partial, 12 not started (12 total)
-
-### `1F5330`
-
-0 matching, 0 partial, 7 not started (7 total)
-
-### `1F7B88`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `1F8A68`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `1F8AB8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `1F8AE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `1F8B08`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `1F8B30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `1F8B58`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `1F8B80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `1F8BA8`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `1F8C38`
-
-0 matching, 0 partial, 36 not started (36 total)
-
-### `1F8EA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `1F8ED0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `1F8F00`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `1F8FD8`
-
-0 matching, 0 partial, 7 not started (7 total)
-
-### `1F90D8`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `1F9170`
-
-0 matching, 0 partial, 16 not started (16 total)
-
-### `1FA000`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `1FB600`
-
-0 matching, 0 partial, 22 not started (22 total)
-
-### `207CB0`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `20D820`
-
-0 matching, 0 partial, 48 not started (48 total)
-
-### `20E450`
-
-0 matching, 0 partial, 9 not started (9 total)
-
-### `211EA8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `213C20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `215978`
-
-0 matching, 0 partial, 7 not started (7 total)
-
-### `215D60`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `2160B8`
-
-0 matching, 0 partial, 17 not started (17 total)
-
-### `217A00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `217C00`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `218AE8`
-
-0 matching, 0 partial, 13 not started (13 total)
-
-### `218F98`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `218FC8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `21A610`
-
-0 matching, 0 partial, 12 not started (12 total)
-
-### `21AD18`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `21B258`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `21B268`
-
-0 matching, 0 partial, 10 not started (10 total)
-
-### `21BC60`
-
-0 matching, 0 partial, 8 not started (8 total)
-
-### `21E5A8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `21E7E0`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `2210E8`
-
-0 matching, 0 partial, 21 not started (21 total)
-
-### `221550`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `221960`
-
-0 matching, 0 partial, 23 not started (23 total)
-
-### `221C18`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `222010`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `227A28`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `227CF0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `228800`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `228810`
-
-0 matching, 0 partial, 9 not started (9 total)
-
-### `229170`
-
-0 matching, 0 partial, 10 not started (10 total)
-
-### `22ACE0`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `22C468`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `22EF28`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `22F688`
-
-0 matching, 0 partial, 21 not started (21 total)
-
-### `231128`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `231778`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `234EF8`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `2388C0`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `23FD60`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `241A10`
-
-0 matching, 0 partial, 18 not started (18 total)
-
-### `242D48`
-
-0 matching, 0 partial, 13 not started (13 total)
-
-### `243880`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `244010`
-
-0 matching, 0 partial, 12 not started (12 total)
-
-### `246048`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `247258`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `248268`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `24B568`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `24D8E8`
-
-0 matching, 0 partial, 13 not started (13 total)
-
-### `24FC58`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `24FF08`
-
-0 matching, 0 partial, 8 not started (8 total)
-
-### `2522C0`
-
-0 matching, 0 partial, 15 not started (15 total)
-
-### `253500`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `254DA8`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `254FC0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `256260`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `257FF0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `258358`
-
-0 matching, 0 partial, 10 not started (10 total)
-
-### `259468`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `259C80`
-
-0 matching, 0 partial, 15 not started (15 total)
-
-### `25D5A0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `25DFE8`
-
-0 matching, 0 partial, 15 not started (15 total)
-
-### `25FD90`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `260688`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `260C20`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `261740`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `261798`
-
-0 matching, 0 partial, 22 not started (22 total)
-
-### `261940`
-
-0 matching, 0 partial, 15 not started (15 total)
-
-### `2619E0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `261A10`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `261A70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `261AB8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `261B00`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `261B50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `261B60`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `261B80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `261B90`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `261BA8`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `261BE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `261BF0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `261C68`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `261D18`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `261D98`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `261DD0`
-
-0 matching, 0 partial, 27 not started (27 total)
-
-### `2622F8`
-
-0 matching, 0 partial, 7 not started (7 total)
-
-### `262488`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `2624D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `262500`
-
-0 matching, 0 partial, 7 not started (7 total)
-
-### `262598`
-
-0 matching, 0 partial, 15 not started (15 total)
-
-### `262900`
-
-0 matching, 0 partial, 18 not started (18 total)
-
-### `262A58`
-
-0 matching, 0 partial, 26 not started (26 total)
-
-### `262D48`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `262E08`
-
-0 matching, 0 partial, 7 not started (7 total)
-
-### `262F98`
-
-0 matching, 0 partial, 23 not started (23 total)
-
-### `2655B8`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `26A1B0`
-
-0 matching, 0 partial, 13 not started (13 total)
-
-### `26AD8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `26AFF8`
-
-0 matching, 0 partial, 23 not started (23 total)
-
-### `2728E8`
-
-0 matching, 0 partial, 7 not started (7 total)
-
-### `2730F0`
-
-0 matching, 0 partial, 11 not started (11 total)
-
-### `2757A0`
-
-0 matching, 0 partial, 9 not started (9 total)
-
-### `276918`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `276A08`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `286F0`
-
-0 matching, 0 partial, 9 not started (9 total)
-
-### `28BDB0`
-
-0 matching, 0 partial, 11 not started (11 total)
-
-### `28EC28`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `28EC70`
-
-0 matching, 0 partial, 21 not started (21 total)
-
-### `2906D0`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `290800`
-
-0 matching, 0 partial, 21 not started (21 total)
-
-### `293D18`
-
-0 matching, 0 partial, 10 not started (10 total)
-
-### `294FB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `2952D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `2952E8`
-
-0 matching, 0 partial, 16 not started (16 total)
-
-### `2955F0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `295678`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `295690`
-
-0 matching, 0 partial, 8 not started (8 total)
-
-### `2956F0`
-
-0 matching, 0 partial, 12 not started (12 total)
-
-### `295B70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `295B88`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `295BC0`
-
-0 matching, 0 partial, 15 not started (15 total)
-
-### `295C68`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `295D10`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `295D50`
-
-0 matching, 0 partial, 23 not started (23 total)
-
-### `296510`
-
-0 matching, 0 partial, 34 not started (34 total)
-
-### `296FA8`
-
-0 matching, 0 partial, 8 not started (8 total)
-
-### `2971A8`
-
-0 matching, 0 partial, 87 not started (87 total)
-
-### `2978D0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `297928`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `297960`
-
-0 matching, 0 partial, 71 not started (71 total)
-
-### `298078`
-
-0 matching, 0 partial, 10 not started (10 total)
-
-### `298A68`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `299618`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `299998`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `29B8D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `29CAB0`
-
-0 matching, 0 partial, 11 not started (11 total)
-
-### `29EFB0`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `29F2A0`
-
-0 matching, 0 partial, 7 not started (7 total)
-
-### `29F510`
-
-0 matching, 0 partial, 9 not started (9 total)
-
-### `2A0AE8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `2A2030`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `2A28`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `2A3068`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `2A4F08`
-
-0 matching, 0 partial, 48 not started (48 total)
-
-### `2A5BF8`
-
-0 matching, 0 partial, 14 not started (14 total)
-
-### `2A5DF0`
-
-0 matching, 0 partial, 51 not started (51 total)
-
-### `2A6528`
-
-0 matching, 0 partial, 51 not started (51 total)
-
-### `2A6B48`
-
-0 matching, 0 partial, 91 not started (91 total)
-
-### `2AB2D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `2ACE40`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `2ADA70`
 
 0 matching, 0 partial, 107 not started (107 total)
@@ -1868,14 +668,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `2D4018`
 
 0 matching, 0 partial, 209 not started (209 total)
-
-### `2D558`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `2D9C0`
-
-0 matching, 0 partial, 2 not started (2 total)
 
 ### `2DF4D0`
 
@@ -1921,10 +713,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 149 not started (149 total)
 
-### `2F708`
-
-0 matching, 0 partial, 2 not started (2 total)
-
 ### `2FC300`
 
 0 matching, 0 partial, 76 not started (76 total)
@@ -1957,17 +745,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 70 not started (70 total)
 
-### `305B0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
 ### `30A940`
 
 0 matching, 0 partial, 28 not started (28 total)
-
-### `30BF0`
-
-0 matching, 0 partial, 2 not started (2 total)
 
 ### `30D028`
 
@@ -1988,10 +768,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `31705C`
 
 0 matching, 0 partial, 133 not started (133 total)
-
-### `32598`
-
-0 matching, 0 partial, 2 not started (2 total)
 
 ### `327408`
 
@@ -2017,417 +793,409 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 11 not started (11 total)
 
-### `33840`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `340B8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `371F8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `378E8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `37980`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `39AD8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `3A970`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `3AC88`
-
-0 matching, 0 partial, 7 not started (7 total)
-
-### `3D5E0`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `40848`
-
-0 matching, 0 partial, 9 not started (9 total)
-
-### `416D0`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `41738`
-
-0 matching, 0 partial, 74 not started (74 total)
-
-### `41C88`
-
-0 matching, 0 partial, 54 not started (54 total)
-
-### `45070`
-
-0 matching, 0 partial, 41 not started (41 total)
-
-### `463D0`
-
-0 matching, 0 partial, 11 not started (11 total)
-
-### `46A0`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `48908`
-
-0 matching, 0 partial, 10 not started (10 total)
-
-### `4A778`
+### `DBCB8`
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `4BBE0`
-
-0 matching, 0 partial, 20 not started (20 total)
-
-### `4EC40`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `4F050`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `4FBB8`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `50108`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `50898`
+### `_Unknown/AddToTail`
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `521E8`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `533E8`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `54088`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `56848`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `56E58`
-
-0 matching, 0 partial, 12 not started (12 total)
-
-### `57950`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `597F8`
-
-0 matching, 0 partial, 46 not started (46 total)
-
-### `5BEC0`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `5CB20`
-
-0 matching, 0 partial, 21 not started (21 total)
-
-### `5CCD0`
-
-0 matching, 0 partial, 76 not started (76 total)
-
-### `5D50`
-
-0 matching, 0 partial, 19 not started (19 total)
-
-### `5D6E8`
-
-0 matching, 0 partial, 8 not started (8 total)
-
-### `5D7E0`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `5D8F0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `60568`
-
-0 matching, 0 partial, 26 not started (26 total)
-
-### `61028`
-
-0 matching, 0 partial, 34 not started (34 total)
-
-### `63258`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `6A518`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `6BD98`
-
-0 matching, 0 partial, 15 not started (15 total)
-
-### `6E238`
-
-0 matching, 0 partial, 20 not started (20 total)
-
-### `77710`
-
-0 matching, 0 partial, 15 not started (15 total)
-
-### `77DD0`
-
-0 matching, 0 partial, 18 not started (18 total)
-
-### `78E30`
-
-0 matching, 0 partial, 25 not started (25 total)
-
-### `7A738`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `80DF0`
-
-0 matching, 0 partial, 55 not started (55 total)
-
-### `869D8`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `86F40`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `87610`
-
-0 matching, 0 partial, 37 not started (37 total)
-
-### `8FA98`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `91858`
+### `_Unknown/BXFILE_size`
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `922D0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `95498`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `95A60`
-
-0 matching, 0 partial, 14 not started (14 total)
-
-### `96E58`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `A0138`
-
-0 matching, 0 partial, 44 not started (44 total)
-
-### `A3E58`
+### `_Unknown/BuddyMan_invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_35onconnect`
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `A3F70`
-
-0 matching, 0 partial, 7 not started (7 total)
-
-### `A4308`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `A44B0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `CBFC0`
+### `_Unknown/BuddyMan_invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_36onBuddyAdd`
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `D6038`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `DABD0`
-
-0 matching, 0 partial, 19 not started (19 total)
-
-### `DBAC8`
-
-0 matching, 0 partial, 27 not started (27 total)
-
-### `DD940`
-
-0 matching, 0 partial, 26 not started (26 total)
-
-### `DDCB0`
-
-0 matching, 0 partial, 49 not started (49 total)
-
-### `DE920`
-
-0 matching, 0 partial, 75 not started (75 total)
-
-### `DEE18`
-
-0 matching, 0 partial, 8 not started (8 total)
-
-### `DEFB0`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `DF018`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `DF080`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `DF0F0`
-
-0 matching, 0 partial, 39 not started (39 total)
-
-### `DF558`
-
-0 matching, 0 partial, 14 not started (14 total)
-
-### `DF870`
-
-0 matching, 0 partial, 8 not started (8 total)
-
-### `DF918`
+### `_Unknown/BuddyMan_invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_37onBuddySend`
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `DF950`
-
-0 matching, 0 partial, 26 not started (26 total)
-
-### `E0580`
+### `_Unknown/BuddyMan_invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_39onBuddyDelete`
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `E05C8`
-
-0 matching, 0 partial, 39 not started (39 total)
-
-### `E0AD0`
-
-0 matching, 0 partial, 87 not started (87 total)
-
-### `E1780`
+### `_Unknown/BuddyMan_invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_40onrosterupdate`
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `E17C0`
-
-0 matching, 0 partial, 9 not started (9 total)
-
-### `E1950`
-
-0 matching, 0 partial, 9 not started (9 total)
-
-### `E1BA8`
-
-0 matching, 0 partial, 4 not started (4 total)
-
-### `E1C28`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `E1C88`
-
-0 matching, 0 partial, 13 not started (13 total)
-
-### `E1E90`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `E1EC8`
-
-0 matching, 0 partial, 11 not started (11 total)
-
-### `E2090`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `E20F0`
-
-0 matching, 0 partial, 47 not started (47 total)
-
-### `E22B0`
-
-0 matching, 0 partial, 3 not started (3 total)
-
-### `E2458`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `E2550`
-
-0 matching, 0 partial, 43 not started (43 total)
-
-### `E4AC8`
-
-0 matching, 0 partial, 43 not started (43 total)
-
-### `E8928`
-
-0 matching, 0 partial, 21 not started (21 total)
-
-### `E9FC8`
+### `_Unknown/BuddyMan_invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_42onReceiveMessage`
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `EA130`
+### `_Unknown/ContinueMenu_dtor`
 
-0 matching, 0 partial, 62 not started (62 total)
+0 matching, 0 partial, 1 not started (1 total)
 
-### `F64B0`
+### `_Unknown/DisableTextWidget`
 
-0 matching, 0 partial, 16 not started (16 total)
+0 matching, 0 partial, 1 not started (1 total)
 
-### `F86B8`
+### `_Unknown/FocusCallback___cl`
 
-0 matching, 0 partial, 11 not started (11 total)
+0 matching, 0 partial, 1 not started (1 total)
 
-### `FC180`
+### `_Unknown/GetNumEntries`
 
-0 matching, 0 partial, 6 not started (6 total)
+0 matching, 0 partial, 1 not started (1 total)
 
-### `FEB78`
+### `_Unknown/HUFF_about`
 
-0 matching, 0 partial, 21 not started (21 total)
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/HUFF_decode`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/IncBufferIndex`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/IsEmpty`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/IsFull`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_35onchatmsg`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_35onplaymsg`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39onPlayerFound`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39onRoomCreated`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_39onincomingmsg`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_40onPingReceived`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_40onlobbyconnect`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_40onroomselected`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_41onNewsRetrieved`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_41onaccountedited`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_41onconnectionmsg`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onaccountcreated`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onauthentication`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onpersonacreated`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onpersonadeleted`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onranklistupdate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onroomlistupdate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onuserlistupdate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_43onpersonaselected`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_45onRanklistRetrieved`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_45onchallengeresponse`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_46onQuickMatchResponse`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_47onAbuseReportReceived`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_49onresultsreportresponse`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_50onlostaccountrequestsent`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_51onlostpasswordrequestsent`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/MEMCLASS_link`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/MEM_alloc`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/MEM_allocalign`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/MEM_allocaligna`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/MEM_print`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/MEM_printclass`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/MEM_printclassf`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/MakeDeadFadeFunc`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/MakeDeadFunc`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/MakeDebounceFunc`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/MakeFenceFunc`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/MakeFlagFunc`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/MakeFlexBridgeFunc`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/MakeMeshAnimFunc`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/RemoveFromHead`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/Reset`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/RpcAlloc`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/USTR_sprintf`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/___Q26online15AcctLockedEvent`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/___t18AccountDetailsMenu1ZQ217cDebugLobbyScreen7OnLogin`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/___t18AccountDetailsMenu1ZQ217cDebugLobbyScreen8OnCreate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/___t8ChatMenu1ZQ217cDebugLobbyScreen9OnMessage`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/___t9AbortMenu1ZQ217cDebugLobbyScreen16OnAbortChallenge`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/___t9LobbyMenu1ZQ217cDebugLobbyScreen12OnSelectRoom`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/addnode`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/addnode_00328C20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/alloc`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/alloc_003202F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/alloc_00320330`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/alloc_00320368`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/alloc_003203B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/alloc_00320408`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/alloc_00320448`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/bxLogPrint`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAIFwdDiffCache_Init`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAIFwdDiffCache_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAIFwdDiffCache_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAIVisualEffectsMainMenu_cAIVisualEffectsMainMenu`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAI_getRaceTimeElapsed`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAI_incrementEventTimerTick`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cARGBMenuItem_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAnimFrame_getStartTime`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAnimFrame_init`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAnimFrame_setAnimRecord`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAnimNode_clearFrameEvent`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAnimNode_getAnimFrame`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAnimNode_getAnimMat`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAnimNode_getAnimMats`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAnimNode_hasAnimMats`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAnimNode_updateNode`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAnimObjectNode_getAnimSpeed`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAnimTeeterNode_applyForce`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAnimTeeterNode_updateNode`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAnimTeeterNode_writeToReplayFrame`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAppMan_getCurrentThreadId`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAppMan_wait`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAppMan_wakeup`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cAppModule_gainFocus`
 
@@ -2445,6 +1213,210 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cAppModule::purge` | Matching | 100.00% | 8 |
 
+### `_Unknown/cAsyncSys_ASYNCSYS_GetCurrOperationUserHandle`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAvaSplineModifier_setBoundBox`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cAvalancheMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBENewRaceInterface_getCmdLineTrack`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBENewRaceInterface_setLocationID`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBEPostRaceState_getState`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBEPreRaceState_getState`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBEProfileLib_setLocationVisited`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBERaceState_getState`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBERewardInterface_clearUserAwards`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBERewardInterface_getBigChallengesMedal`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBERewardInterface_getChallengesMedalTarget`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBERewardInterface_getCollectibleMedalTarget`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBERewardInterface_getCollectiblesMedal`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBERewardInterface_getDB`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBERewardInterface_getEarningsMedal`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBERewardInterface_getEarningsTarget`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBERewardInterface_getTrackMedal`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBERules_reset`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBXLoadIndicator_DeInit`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBXLoadIndicator_Init`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBXLoadIndicator_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBXString_cBXString`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBankManager_ASYNCSYS_OnAsyncMainMemSize`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBankManager_ASYNCSYS_OnEndAsyncLoad`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBankMonitorInstance_Update`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBankSys_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBezierMan_construct`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBoardTrailMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBoardWakeFX_GetChunkySprayVelocity`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cBraggingRightsMenu_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cCTActionBoundedCam_purge`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cCTActionSpline_purge`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cCTBoundObjPoint_limitPoint`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cCamAnimFrame_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cCamAnimFrame_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cCamAnimFrame_getAngles`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cCamAnimFrame_getPosition`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cController_BANKMONITOR_Update`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cCrowdSys_CROWD_GetData`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cDSockChannel_isConnected`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cDangerMan_DeleteTrackedDangerElemRecord`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cDataManager_AddToEmptyInstanceList`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cDataManager_AttachDataFromBigfile`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cDataManager_GetEmptyInstance`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cDebounceNode_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cDebugMenuScreen_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cDepthFogMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cDetailSystemMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cDetailSystemMenu_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cExecutionMan_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/cExecutionMan_postpause`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2461,6 +1433,566 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00320950()` | Matching | 100.00% | 8 |
 
+### `_Unknown/cExpandMenuItem_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFECustom_cFECustom`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFECustom_getNextState`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFECustom_getPlayerCtrlMask`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEFlowState_getValue`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEFlowState_setNumStates`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEFlowState_setValue`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFELoadHintState_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFELoadStateInLodge_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFELoadState_InitwidgetMultiP`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFELoadState_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFELoadState_onWidgetCreate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFELoadState_widgetCreateQP`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEPopupScreenPos_onUpdate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEPopupSelectMultiplayerMode_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEPopupSelectMultiplayerMode_onWidgetCreate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEPopupVideoCalibration_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateAudioOptions_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateBackground_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateBonusMaterial_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateBuyAttrib_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateBuyAttrib_onWidgetCreate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateBuyAttrib_updateBank`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateBuyAttrib_updateCostPerLevel`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateBuyAttrib_updateExperienceDisplay`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateBuyAttrib_updateLevels`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateBuyAttrib_updateTotalCost`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateCareerStats_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateCareerStats_onInputBegin`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateCareerStats_setupHighlightsList`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateCareerStats_setupMenuFocus`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateCareerStats_setupRidersBest`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateEventSelect_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateLegal_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateLodgeRiderDetail_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateLodgeRiderDetail_onWidgetCreate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateLodge_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateLodge_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateLodge_onPopupEvent`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateLodge_onWidgetCreate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateLodge_onWidgetEvent`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateLodge_onWidgetMenu`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateMPCircuit_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateMainMenu_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateMainMenu_onWidgetCreate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateMainMenu_onWidgetEvent`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateMemCard_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateNetHelpPopup_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateNetHelpPopup_onWidgetCreate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateNet_fePathIsOnline`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateProfileSelect_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateRequestLine_countBits`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateRequestLine_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateRequestLine_getNumOwnedSongs`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateRequestLine_getNumSongsInPlaylist`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateRequestLine_isOnlySongInPlaylist`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateRequestLine_isSongOwned`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateRequestLine_isSongSelected`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateRequestLine_ownSong`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateRequestLine_selectSong`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateRequestLine_unselectSong`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateSelectMultiplayerMode_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateTitle_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateTransition_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFEStateTransition_onScreenEvent`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFlagsMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFlagsMenu_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFloatMenuItem_getValue`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cFloatRailNode_getMesh`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGFGateState_gainFocus`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGFGateState_runScript`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGFGateState_update`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGFTrackStartState_gainFocus`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGFTrackStartState_isPreloadComplete`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGFTrackStartState_loseFocus`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGFTrackStartState_preloadCancel`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGFTrackStartState_preloadInit`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGFTrackStartState_preloadUpdate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGFTrackStartState_update`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGMFreestyleHandler_getHeatScore`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGMFreestyleHandler_init`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGMFreestyleHandler_raceFinish`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGMFreestyleHandler_riderCheckpointHit`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGMPointHandler_init`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGMPointHandler_raceFinish`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGMPointHandler_riderCheckpointHit`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGMRivalPointHandler_init`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGMRivalPointHandler_raceFinish`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGMRivalTimeHandler_init`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGMRivalTimeHandler_raceFinish`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGMTimeHandler_init`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGMTimeHandler_raceFinish`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGMTimeHandler_riderCheckpointHit`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGameComm_gameExit`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGameLoadState_onWidgetCreate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGameModeHandler_purge`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGameState_gotoNextState`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGame_render`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGraphicsMan_AddBlendedMatrix`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGraphicsMan_GetTextureID`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cGraphicsMan_UploadTextures`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cHeightFogMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cHeightFogMenu_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_decFocusCount`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_frameUpdateEvent`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_getAnimDir`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_getAnimFrame`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_getAnimMat`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_getAnimMats`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_getBoundBox`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_getFocusCount`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_getInstAnimMats`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_getNodeState`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_getRootTransform`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_getRootTransform_00360980`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_getSectionId`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_hasAnimMats`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_hasBoundBox`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_hasFocusCount`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_hasIntersect`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_incFocusCount`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_intersect`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_isComplete`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_isFlexRail`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_isMoveNode`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_update`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cInstanceNode_updateNode`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cKeyboardPopup_onLoseTransition`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cLensFxMan_construct`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cLightGlowMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cLightGlowMenu_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cLightMan_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cListNode_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cListNode_destroyListNode`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cListOpOnInput_onListNode`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cListOpSetFocus_onListNode`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cList_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMagnetModifier_getRootTransform`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMemCard_CreateInstance`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMemCard_DeleteInstance`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/cMenuItem_zeroValue`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2468,6 +2000,114 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMenuItem::zeroValue` | Matching | 100.00% | 8 |
+
+### `_Unknown/cMoveNode_getMaterialBlock`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMoveNode_getParentMesh`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMoveNode_getTextureMat`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMoveNode_getTransformModifier`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMoveNode_hasMaterialBlock`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMoveNode_hasTextureMat`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMultiSplineModifier_getBoundBox`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMultiSplineModifier_getRadius`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMultiSplineModifier_getRootTransform`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMultiSplineModifier_getTransformType`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMultiSplineModifier_setRadius`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMusicSys_MUSIC_GetStreamHandle`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMusicSys_MUSIC_SetDelay`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cMusicSys_MUSIC_SongName`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVStateHUD1P_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVStateHUD1P_handleEvent`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVStateHUD1P_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVStateHUD1P_onRender2D`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVStateHUD1P_onUpdate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVStateHUD1P_renderTime`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_AUTOSAVE_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_AUTOSAVE_displayOn`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_AUTOSAVE_displayStatus`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_AUTOSAVE_onCreateScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_BIGCHALLENGE_START_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_ENTERLODGE_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_MAP_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cOVState_MAP_onMenuGainFocus`
 
@@ -2477,6 +2117,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cOVState_MAP::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
 
+### `_Unknown/cOVState_PAUSE_ONLINE_ERROR_displayPingReceived`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_PAUSE_ONLINE_ERROR_displayPingTimedOut`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_PAUSE_ONLINE_ERROR_doContinueCancel`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_PAUSE_ONLINE_ERROR_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/cOVState_PAUSE_ONLINE_ERROR_onMenuGainFocus`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2485,6 +2141,66 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cOVState_PAUSE_ONLINE_ERROR::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
 
+### `_Unknown/cOVState_PAUSE_ONLINE_ERROR_setCancelHighLight`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_PAUSE_ONLINE_ERROR_setContinueHighLight`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_PAUSE_ONLINE_ERROR_setContinueOptionVisible`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_PAUSE_OPTIONS_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_REPLAY_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_REWARDS_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_TOPTIMES_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_TOPTIMES_handleNext`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_TOPTIMES_onGainFocus`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_TOPTIMES_onWidgetCreate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_TOPTIMES_onWidgetEvent`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_TOPTIMES_onWidgetMenu`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_allowPauseMenu`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVState_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cOVTemplate_PauseMenu_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/cObjNode_apply`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2492,6 +2208,34 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cObjNode::apply` | Matching | 100.00% | 8 |
+
+### `_Unknown/cObjNode_compare`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cObjNode_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cObjNode_equal`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cObjNode_getSectionId`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cObjNode_getSortIndex`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cObjNode_hasParent`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cObjNode_isType`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cObjNode_readFromReplayFrame`
 
@@ -2517,6 +2261,202 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cObjNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 8 |
 
+### `_Unknown/cPS2BezierMan_GetVifCache`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPS2BezierMan_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPS2DeferManager_Find`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPS2GraphicsMan_GS_ID`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPS2GraphicsMan_GS_Revision`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPS2GraphicsMan_GetCurrentField`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPS2GraphicsMan_PageFlip`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPS2GraphicsMan_ResolveCharModel`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPS2GraphicsMan_WaitVSync`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPS2GridMesh_SetScale`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPS2LensFxMan_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPS2MemCard_GetStatus`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPS2MemCard_IsAvailable`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPS2VisualEffectsMan_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPadDevice_clearAllVibrations`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cParticleNode_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPathArrowMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPath_getPathHeading`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPath_getStart`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPlantsMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPlantsMenu_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPlaybackMan_isRecord`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_getOffset`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setOffset`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupEntryBoxInitial`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupEntryBoxInitial_001DDB30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupEntryBoxInitial_001DDB40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupEntryBoxInitial_001DDB50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupEntryBoxTitle`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupEntryBoxTitle_001DDAE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupEntryBoxTitle_001DDAF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupEntryBoxTitle_001DDB00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupMessage`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupMessage_001DDA40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupMessage_001DDA50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupMessage_001DDA60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupPostPending`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupPostPending_001DDB80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupPostPending_001DDB90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupPostPending_001DDBA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupTitle`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupTitle_001DDA90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupTitle_001DDAA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPopupInfo_setPopupTitle_001DDAB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPositionModifier_getRootTransform`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPositionModifier_setBoundBox`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPositionModifier_updateRootTransform`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPowerUpFXTogglesMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cPreStartScreen_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/cPreStartScreen_load`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2524,6 +2464,154 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPreStartScreen::load` | Matching | 100.00% | 8 |
+
+### `_Unknown/cRailManNode_getSectionId`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRealFE_getConnMan`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRealFE_getGameConnMan`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRenderTogglesMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cReplayFramePtr_clearBlock`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cReplayHighlight_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRiderAnimBase_setOrientationOffset`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRiderAnim_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_applyJumpPop`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_checkForBoardPress`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_checkForFinishLine`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_checkForPrewind`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_checkForPunch`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_checkRailBoardCollisions`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_checkTrackPathEvents`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_checkTrackPathSwitch`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_getDistanceLeft`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_getFront`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_getHeading`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_getRotation`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_getSide`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_getTotalPathDistance`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_getUp`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_initPath`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_isComputer`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_setupBoostWarp`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_setupCrouchBrake`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_setupLean`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_setupRailBalance`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_switchToResetPath`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_syncCheckSum`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_updateAIPath`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRider_updateTrackPath`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRollerModifier_Collision`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRollerModifier_collide`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRollerModifier_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cRollerModifier_update`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cRollerModifier_updateRootTransform`
 
@@ -2533,6 +2621,54 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cRollerModifier::updateRootTransform` | Matching | 100.00% | 8 |
 
+### `_Unknown/cRollerModifier_writeToReplayFrame`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXApp_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_AttachAudioBank`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_Avalanche`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_BeginAllRiderSound`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_BeginCarve`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_BeginChatter`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_BeginGlide`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_BeginRiderSound`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_BindingsOff`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_BindingsOn`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_CountdownBeep`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/cSSXAudio_CountdownStart`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2541,6 +2677,154 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cSSXAudio::CountdownStart` | Matching | 100.00% | 8 |
 
+### `_Unknown/cSSXAudio_EndUberSpin`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_HandPlantSound`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_KnockdownSFX`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_Land`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_Lift`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_PauseSFX`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_PlayIconSound`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_PlayWipeoutRecoverFull`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_PlayWipeoutRecoverHit`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_PlayerResetEvent`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_Punch`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_ResetLift`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_ResetWipeoutRecoverHit`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_ResumeSFX`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_RiderCollision`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_StopRiderSound`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_Surface`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_UberRailDeny`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_UndoBindings`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_WipeoutHit`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_WipeoutSlideEnd`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_WipeoutSlideStart`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_WipeoutTumbleEnd`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSSXAudio_WipeoutTumbleStart`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cScreenKeyboard_initScreenKeyboard`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cScreenTintMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cScriptObjCameraManager_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cScriptObjCamera_GetNumScriptEntities`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cScriptObjCamera_GetScriptEntity`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cScriptObjCamera_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cScriptObjEvent_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cScriptObjRider_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cShadowMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cShadowMenu_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cShellRendererMenu_cShellRendererMenu`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cShellRendererMenu_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSndPlayOpts_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/cSnowFall_writeToReplayFrame`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2548,6 +2832,70 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSnowFall::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 8 |
+
+### `_Unknown/cSnowSurfaceMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSnowSurfaceMenu_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSnowfallTogglesMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSnowfallTogglesMenu_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSortObjNode_compare`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSortObjNode_equal`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSortObjNode_getSortIndex`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSortObjNode_init`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSortObjNode_nextNoSortIndex`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSortObjNode_nextSortIndex`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSpeedBoostFX_reset`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSplashTogglesMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSplineModifier_getRootTransform`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSplineModifier_setBoundBox`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cSpringRailNode_getMesh`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cTextMenuItem_settext`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cTransformModifier_clearComplete`
 
@@ -2565,6 +2913,34 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cTransformModifier::collide(tCollideInfo const *, tIntersectInfo const *)` | Matching | 100.00% | 8 |
 
+### `_Unknown/cTransformModifier_getAnimMats`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cTransformModifier_getMesh`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cTransformModifier_getParent`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cTransformModifier_hasIntersect`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cTransformModifier_intersect`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cTransformModifier_isComplete`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cTransformModifier_isRootTransformDirty`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/cTransformModifier_postUpdate`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2580,6 +2956,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cTransformModifier::render` | Matching | 100.00% | 8 |
+
+### `_Unknown/cTransformModifier_runCollide`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cTransformModifier_shouldRebound`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cTransformModifier_signal`
 
@@ -2605,6 +2989,106 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cTransformModifier::updateOverlapSystem` | Matching | 100.00% | 8 |
 
+### `_Unknown/cTubeMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cTypeObjNode_isType`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cTypeObjNode_setRootTransformDirty`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cTypeObjNode_shouldRebound`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIAnimation_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIGroup_traverseFlat`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIGroup_traverseRecurse`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIListBox_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIListBox_getType`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIListBox_setShadow`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIListBox_setUseStaticColour`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIMenu_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIMenu_getType`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIScreen_isVisible`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIScreen_setFocus`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIScreen_setVisible`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIStateBuyPopup_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIState_addScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIState_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIState_ctor_0039E318`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIState_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIState_getUserNum`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIState_hideObjSafe`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIState_onDestroyScreen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIState_onGainFocus`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/cUIState_onInputAlways`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2612,6 +3096,114 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIState::onInputAlways(cUIInput *)` | Matching | 100.00% | 8 |
+
+### `_Unknown/cUIState_onMenuGainFocus`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIState_onRender2D`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIState_onUpdate`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIState_showObjSafe`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIState_updateScreens`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIText_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIText_getType`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIText_setEllipses`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIText_setShadow`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIText_setUnicode`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIText_setUseDisabledColour`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIText_setUseStaticColour`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_getColour`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_getDrawLayer`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_getPivot`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_getPosition`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_getScale`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_getSize`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_isActive`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_isCached`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_isEnabled`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_isFocused`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_isHorizontal`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_isStatic`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_isVisible`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_onInput`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cUIThing_render2D`
 
@@ -2629,6 +3221,58 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cUIThing::render3D(cUIRenderContext *)` | Matching | 100.00% | 8 |
 
+### `_Unknown/cUIThing_setActive`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_setCached`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_setColour`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_setDrawLayer`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_setEnabled`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_setFocus`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_setOrientation`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_setPivot`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_setPosition`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_setScale`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_setSize`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_setStatic`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUIThing_setVisible`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/cUIThing_updateLocale`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2636,6 +3280,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIThing::updateLocale` | Matching | 100.00% | 8 |
+
+### `_Unknown/cUIVector_getType`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cUVScrollModifier_getTextureMat`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cVectorMenuItem_dtor`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cVisualEffect_deferredRender`
 
@@ -2645,6 +3301,234 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cVisualEffect::deferredRender` | Matching | 100.00% | 8 |
 
+### `_Unknown/cVisualEffectsMainMenu_cVisualEffectsMainMenu`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cVisualEffectsMan_construct`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cVisualEffectsTestMenu_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptMission_isMission`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptMission_isScopeLocal`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/cWScriptProcess_isMission`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/checkActiveNode`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/clear`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/clone`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/clone_002681B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/clone_002685E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/descend`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/descend_00340FA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/descend_003410C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/findkey`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/free`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/free_00320498`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/free_003204A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/free_003204B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/free_003204D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/free_003204E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/free_00320500`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00100218`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00100250`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00100348`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00100610`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00100680`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001009E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00100B90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00100F88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00101A28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00101B60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001036A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00103918`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00103AA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00104D50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00104D68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00104DE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00104E70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00105398`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001057B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00105D98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00106538`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001065B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00106828`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00106F78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00107578`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00107888`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00107E70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00108388`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001086B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00108A48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00108C28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00112588`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001125A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001125B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00112A50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00113A98`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2652,6 +3536,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00113A98()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00113AA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00113AD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00113C20`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00113CB8`
 
@@ -2661,6 +3557,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00113CB8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00113CC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00113CE0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2669,6 +3569,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00113CE0()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00113CE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00113CF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00113D10`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2676,6 +3584,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00113D10()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00113D18`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00113D28`
 
@@ -2693,6 +3605,30 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00113D30()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00113D38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00113D48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00113D80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00113D88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00113DB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00113E18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00113E40`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2708,6 +3644,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00113E48()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00113E50`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00113E70`
 
@@ -2729,6 +3669,130 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
+### `_Unknown/func_00116938`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00125B18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001276F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00127848`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001278C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001278D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001278E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001278E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00127998`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00128660`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00128680`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0012C558`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0012C590`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0012C9C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0012C9F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0012E708`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0012E740`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0012F5B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0012F5E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0012FBF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0012FC28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00131598`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001315D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00132840`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00132878`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001330B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001330F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001361F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00136230`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001368E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00136920`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00136978`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2737,6 +3801,102 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00136978()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00136980`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00136AD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00138AD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00138B10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00139970`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001399A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00139C88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0013A7B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0013A8F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0013A968`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0013AA48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0013ACB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0013ACE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0013C5E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0013C618`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0013C650`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0013F848`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0013F880`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0013F8B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0013F8F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0013FB20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140680`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001406B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001406C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001406C8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2744,6 +3904,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001406C8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001406D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001406E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001406F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001406F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140700`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00140708`
 
@@ -2793,6 +3973,278 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00140730()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00140738`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140868`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140870`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140878`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140880`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140888`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140890`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140898`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001408A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001408A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001408B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001408B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001408F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001408F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140910`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140918`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140928`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140958`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140A28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140A30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140A38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140A40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140A48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140A50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140A60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140A70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140A78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140A80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140A88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140A90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140A98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140AA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140AA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140AB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140AB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140AC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140AD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140AF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140B18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140B40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140B48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140B50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140B58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140B60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140B68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140B70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140B78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140B80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140B88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140B90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140B98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140BA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140BB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140BC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140BD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140BE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140C00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140C08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140C18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140C20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140C28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140C30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140C38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140C40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140C48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140C50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140C58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140C60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00140C68`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2825,6 +4277,222 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00140C80()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00140C88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140C90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140C98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140CA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140CA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140CD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140CD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140CE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140CE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140CF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140D10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140D18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140D20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140D28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140D30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140D38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140D40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140D48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140D50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140D60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140D70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140D78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140D80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00140EE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141040`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001411A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001411A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001411B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001411B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001411C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141320`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141480`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001415C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141728`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141888`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001419E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141B48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141CA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141E08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00141F68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001420C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00142228`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00142388`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001424D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00142630`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00142790`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001428F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00142A50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00143FF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00143FF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144000`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144008`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144010`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144040`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00144068`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2833,6 +4501,334 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00144068()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00144070`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144078`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144080`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144088`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144090`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144098`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001440A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001440B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001440C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001440D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001440E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001440F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001440F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144100`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144108`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144110`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144118`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144130`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144158`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144160`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144168`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144170`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144180`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144190`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144198`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001441B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00144610`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001446D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001446E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001446E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001446F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001448B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001453D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001454F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001455D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00145600`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00145630`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00145668`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001456A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00145750`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00145818`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00145870`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001458C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00147908`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00147980`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00147A30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00147B20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00147BB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00147C40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00147CB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00147D20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00147E18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00147F10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00149778`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014ABE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014AC30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014AC50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014AC70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014ACB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014ACF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014AD28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014AD50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014ADA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014ADD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014AE28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014AE60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014AEA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014AF10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014AFB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014B0F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014B170`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014B1B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014B218`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014B290`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014DC40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014DC50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014E050`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014E0C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014EBB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014EBD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014EBF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014ECA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_0014F100`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2840,6 +4836,278 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0014F100()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_0014F108`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014F138`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014F170`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014F1B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014F1E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014F210`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0014F898`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001511E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00151368`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001523E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00152460`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00152528`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001530E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00155848`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001558F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001559A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00155E58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001560A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001561B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001562B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00156390`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001564B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00156510`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001565C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001566E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00156750`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00156950`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00156988`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00158820`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00158848`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001588C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00158960`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00158B70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00158BB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00158BE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00158C80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00158D58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00158F20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00158F30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00158F50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00158F60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00159080`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00159170`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001591E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001597B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00159818`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001599A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00159B08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00159C68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00159CD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015A2E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015A320`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015A358`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015A398`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015A3B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015A488`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015A510`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015A548`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015A5B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015A5F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015A628`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015A6F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015A750`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015A768`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015AEC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015AF40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015AFE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015B028`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_0015BB00`
 
@@ -2873,6 +5141,82 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_0015BB18()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_0015BB20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BB48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BB58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BB68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BB78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BB88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BB98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BBA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BBB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BBC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BBF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BBF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BC00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BC08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BC10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BC60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BC70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BC88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BCB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_0015BCC0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2888,6 +5232,306 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0015BCC8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_0015BCD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BCF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BD00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BD08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BD18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BD30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BD58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BE10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BEC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BEE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BF10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BF38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BF60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BF88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BF90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BFA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BFD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015BFF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C018`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C040`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C068`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C090`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C0B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C0E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C0F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C110`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C120`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C130`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C148`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C158`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C170`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C188`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C1B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C1E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C1F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C200`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C210`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C250`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C278`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C288`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C298`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C2A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C2B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C2C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C2D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C2E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C2F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C308`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C318`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C328`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C338`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C358`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C368`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C388`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C398`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C3B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C3C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C3D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C3E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C3F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C408`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C418`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C4D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C4E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C598`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C5A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C5B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C5C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C600`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C610`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C618`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C660`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C678`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C6A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C6B0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_0015C6C8`
 
@@ -2921,6 +5565,38 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_0015C6E0()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_0015C6E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C710`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C720`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C738`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C760`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C788`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C7B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C7C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_0015C7D0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2937,6 +5613,394 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_0015C7D8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_0015C7E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C808`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C818`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C8F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015C910`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F568`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F598`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F5B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F5F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F610`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F628`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F640`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F650`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F668`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F680`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F690`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F6A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F6B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F6C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F6E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F6F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F700`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F710`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F720`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F750`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F760`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F770`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F780`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F908`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F918`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0015F928`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00160028`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00160130`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00160228`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001603F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00160438`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00160478`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001604A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001604B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001604B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001606D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00160760`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001607A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001607C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001607D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001607E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00160AE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00160B70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00160BB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00160BE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00160BF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00160BF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00160FD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00161060`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00161370`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001613D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001613E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001613F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00161630`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001616A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001616E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00161710`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00161720`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00161728`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00161848`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00162258`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00162290`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001622B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00169518`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00169540`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00169570`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00169828`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016AD98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016B150`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016B180`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016B7B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016BC88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016BCB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016BCE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016BD30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016BDA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016BDE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016BE30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016BE60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016BE90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016BEC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016BEE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016D238`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016D260`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016D320`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016E1D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016E560`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016F068`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0016FBB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00170240`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001707B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00170D20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001765F8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2944,6 +6008,126 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001765F8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00176710`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001767F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00176800`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00176890`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00176A28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00176A48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00176A68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00176AA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00176AD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00176AE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00176B10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00176CE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00176DD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00176DE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00176E10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00176FE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00177068`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001770A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001770D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001770E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00177110`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001772E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00177368`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001774C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00177520`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00177548`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00177558`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00177588`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00177610`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00177650`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00177E28`
 
@@ -2953,6 +6137,106 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00177E28()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00177E30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00177E50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00177E90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00177EB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00177EC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00177EF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00177FC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00178208`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001783E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00178520`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00178588`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001785B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001785C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001785F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00178758`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001787E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00178938`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001789E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00178B70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00178B98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00178BA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00178BB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00178E90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00178F18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00178F58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00179730`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2961,6 +6245,650 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00179730()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00179738`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00179758`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00179798`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00179FA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0017FDF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0017FE80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0017FEA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0017FEC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0017FEE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0017FF00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0017FF20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0017FF40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0017FF60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0017FF80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0017FFA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0017FFC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0017FFE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180000`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180020`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180040`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180060`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180080`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001800A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001800C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001800E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180100`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180120`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180140`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180160`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180180`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001801A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001801C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001801E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180200`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180220`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180240`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180260`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180280`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001802A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001802C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001802E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180300`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180478`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180498`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001804B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180508`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001805D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180618`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180678`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001806D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180768`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001807C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001807D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180840`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001809B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180A90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00180EF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00181090`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001859D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00185A18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00185A70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00185F40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001863B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001863E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186478`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001864B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186610`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186708`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186728`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186748`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186778`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001867A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186950`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186978`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186998`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001869D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186A08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186B18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186B48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186BF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186C98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186D60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186F40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00186F90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00187148`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00187180`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001871A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00187230`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00187270`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00187318`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00187360`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001874E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00187580`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001876A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001877B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00187920`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00187A38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00187C10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00187C18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00187CB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0018EA98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0018EB40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00190858`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001912D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00191360`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001946A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00194A60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00194BF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00194DD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001952E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00195328`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00195498`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00195540`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001955B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001955E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00195600`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00195E58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00195EB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00195F70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F138`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F2D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F3E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F418`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F488`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F548`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F578`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F5E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F6A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F6C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F6F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F718`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F740`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F760`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F780`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019F878`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019FA78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019FBE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0019FF00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A0100`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A0358`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A03C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A0420`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A0498`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A04C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A0508`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A0538`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A0548`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A0558`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A0570`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A0598`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A0608`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A06B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A07C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A16C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A1CB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A2E58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A2F70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A3050`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A30F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A3160`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A3218`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001A3300`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2968,6 +6896,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001A3300()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001A3308`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A33A0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001A34A0`
 
@@ -2985,6 +6921,270 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001A34A8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001A34B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001A34B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001CAFC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001D5038`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001D5078`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001D50E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001D5138`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001D5240`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001D5280`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001D9BD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001D9CA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001D9D18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001D9D48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001D9E20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001D9E68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001D9F30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DA110`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DA238`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DA478`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DA4A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DA510`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DA528`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DA530`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DA540`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DA580`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DA5E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DAAC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DABD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DAE20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DAF08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DB028`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DB148`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DB2B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DB330`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DB418`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DB718`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DB778`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DB918`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DBC98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DC900`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DC940`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DC970`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DC978`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DC980`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DC990`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DC9D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCA40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCA80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCAC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCAF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCB60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCB68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCB70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCB90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCBB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCBB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCBC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCBC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCBD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCBD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCC08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCC38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCC40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCC58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCC60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCC78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001DCCA8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2993,6 +7193,166 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001DCCA8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001DCCB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCCB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCCC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCCC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCCF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCEA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DCFC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD060`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD0C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD2F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD440`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD508`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD530`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD560`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD568`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD570`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD578`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD580`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD598`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD5B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD648`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD650`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD658`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD660`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD668`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD670`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD690`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD6A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD6E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD718`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD750`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD778`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD800`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD840`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD868`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD890`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD898`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD8A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD8C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD8F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001DD918`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3000,6 +7360,214 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001DD918()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001DD920`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD928`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD930`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD938`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD940`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD948`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD9B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD9B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD9C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD9C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD9D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD9D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD9E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD9E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD9F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DD9F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDA00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDA08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDA10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDA18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDA20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDA28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDA78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDAC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDB18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDB68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDBB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDBC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDBC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDBD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDC20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDC28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDC30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDC38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDC40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDC48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDCB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDCC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDCC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDCE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDD08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDD28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDD38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDD48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDD58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDD68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDD78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDD88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDD98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDDA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDDB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDDC8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001DDDD8`
 
@@ -3065,6 +7633,38 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001DDE10()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001DDE18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDE78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDEB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDEE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDEE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDF20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDF48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDF80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001DDFA8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3072,6 +7672,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001DDFA8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001DDFB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DDFE8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001DE010`
 
@@ -3081,6 +7689,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001DE010()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001DE018`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE050`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001DE078`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3088,6 +7704,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001DE078()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001DE080`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE0C0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001DE0E8`
 
@@ -3097,6 +7721,158 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001DE0E8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001DE0F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE128`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE150`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE178`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE1B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE1F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE218`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE240`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE280`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE288`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE2E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE2E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE308`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE310`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE318`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE320`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE328`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE330`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE338`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE340`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE348`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE350`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE378`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE3A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE3C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE3F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE418`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE440`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE448`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE450`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE458`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE460`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE468`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE470`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE498`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE4B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE4E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE528`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001DE550`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3104,6 +7880,58 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001DE550()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001DE558`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE590`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE5C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE5F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE628`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE668`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE690`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE6F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE728`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE750`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE788`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE7B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE860`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001DE868`
 
@@ -3113,6 +7941,34 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001DE868()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001DE870`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE878`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE890`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE8A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE8A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE8C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE908`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001DE910`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3120,6 +7976,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001DE910()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001DE918`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001DE940`
 
@@ -3137,6 +7997,98 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001DE948()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001DE950`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE990`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE9C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE9F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DE9F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DEA20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DEA80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DEAA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DEB50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DEB58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DEB80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DEB88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DEC68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DEDE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DEE10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF028`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF378`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF380`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF3B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF3E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF418`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF470`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF4E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001DF578`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3145,6 +8097,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001DF578()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001DF580`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001DF5C0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3152,6 +8108,162 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001DF5C0()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001DF5C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF608`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF630`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF638`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF678`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF6A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF6A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF6E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF710`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF750`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF778`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF780`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF7C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF828`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF878`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF8E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF8E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF8F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF8F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF900`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF960`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF988`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF990`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF998`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF9A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF9A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF9B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF9C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF9C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF9D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DF9D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFA10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFA70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFA78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFA88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFA90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFAA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFAA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFAB0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001DFAC0`
 
@@ -3169,6 +8281,302 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001DFAC8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001DFAD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFAD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFAE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFAE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFAF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFB28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFB88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFB98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFBB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFBB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFBC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFBF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFC58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFC68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFC80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFC88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFC90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFCC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFD28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFD38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFD50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFD58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFD60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFD98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFDF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFE08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFE20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFE28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFE30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFE68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFEC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFED8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFEF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFEF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFF00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFF38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFF98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFFA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFFC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFFC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001DFFD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0008`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0010`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0018`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0020`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0028`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0030`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0038`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0040`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0048`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0098`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E00D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E00E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0110`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0130`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0178`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E01B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E01D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0210`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0268`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E02A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E02C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E02D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E03F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0470`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E04F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0500`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0508`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0510`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0570`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0578`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E05D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0648`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0740`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001E0770`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3184,6 +8592,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001E0778()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001E0780`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001E07B0`
 
@@ -3201,6 +8613,42 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001E07B8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001E07C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E07F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0820`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0858`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0880`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E08D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E08D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0918`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0940`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001E0948`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3208,6 +8656,42 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001E0948()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001E0950`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E09A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0A00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0A08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0A50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0AB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0AC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0B00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0B28`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001E0BA0`
 
@@ -3217,6 +8701,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001E0BA0()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001E0BA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0BB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0C10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0C18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001E0C20`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3224,6 +8724,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001E0C20()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001E0C28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0C30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0C78`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001E0C80`
 
@@ -3233,6 +8745,58 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001E0C80()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001E0C88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0C90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0C98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0CA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0CF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0D60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0D68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0DA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0DD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0DD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0E18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0E40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0E48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001E0E88`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3241,6 +8805,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001E0E88()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001E0E90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0E98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001E0EC0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3248,6 +8820,50 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001E0EC0()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001E0EC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0EF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0EF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0F30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0F58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0F60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0FB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0FC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E0FF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1040`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1048`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001E1078`
 
@@ -3273,6 +8889,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001E1088()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001E1090`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E10B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001E10E8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3280,6 +8904,194 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001E10E8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001E10F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E10F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1100`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1108`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1138`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1140`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1148`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1150`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1158`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1160`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1168`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1170`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1178`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1180`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1188`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1190`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1198`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E11A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E11A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E11B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E11B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E11C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E11C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E11D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E11D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E11E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E11E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E11F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E11F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1200`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1208`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1210`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1218`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1220`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1228`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1230`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1238`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1240`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1248`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1258`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1268`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1278`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1280`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1288`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1290`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1298`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E12A0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001E12A8`
 
@@ -3289,6 +9101,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001E12A8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001E12B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E12D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E12F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001E1450`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3296,6 +9120,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001E1450()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001E1458`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E14C0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001E1548`
 
@@ -3305,6 +9137,350 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001E1548()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001E1550`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1A30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1AD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1C10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1DD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E1EB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E20D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2220`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2370`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2428`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2518`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2578`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E25D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2648`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2828`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2A08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2B38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2BB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2C60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2C80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2D58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2D98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2DC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2E80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2EA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E2FE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3100`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E31B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3268`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E32C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3388`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E33E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3408`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3460`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E34D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3510`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3570`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E35F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3620`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3650`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3680`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3760`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E38B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3AC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3C00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3D58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3E30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E3EC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E4168`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E4200`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E4458`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E4578`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E4610`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E4658`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E4758`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E4840`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E4878`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E48B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E4B80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E4C78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E4F70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E50C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E5148`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E51D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E5248`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E52B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E52D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E52F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E5428`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E55D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E5638`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E5780`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E5800`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E58E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E5A18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E5AA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E5B80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E64A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E64C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E65B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E6630`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E6640`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E6668`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E6718`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E7558`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E75D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001E7920`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3312,6 +9488,90 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001E7920()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001E7928`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E7AA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E7B78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E7B88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E7BB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E8098`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E8160`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E81B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E81D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E8200`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E87B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E8880`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E88D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E88F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E8920`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E8E70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E8E90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E8E98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E8EA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E8ED0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E8F00`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001E8FC0`
 
@@ -3321,6 +9581,158 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001E8FC0()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_001E8FC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E9130`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E91A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E91D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E91F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E9220`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E9290`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E92A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001E95A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F10F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F1190`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F1338`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F14B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F16C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F1B30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F1E28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F22E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F25E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F2AA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F2DB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F3188`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F31E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F36C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F36D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F3700`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F3FF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F4108`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F4380`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F43D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F4400`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F4728`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F49D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F49F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F4A38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F4A60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F4A90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F4C30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F5300`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_001F54A8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3328,6 +9740,482 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001F54A8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_001F54B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F55C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F55E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F5618`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F5650`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F5A38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F60E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F6490`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F6840`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F6EE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F6F30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F76B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F7738`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F7770`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F77F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F7800`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001F7958`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FDB78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FDB88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FDBF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FDC30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FDE60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FDF00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FDF40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FE4A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FE5B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FE648`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FE6E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FE8F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FE968`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FE9A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FEC40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FEC60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FECA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FF170`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FF278`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FF310`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_001FF3B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00200288`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0020E9A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0020EB08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0020EB50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0020EC18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0020ED20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0020EDA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0020FB40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002105B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002105D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00210608`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00210618`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00210820`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002108F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00210940`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00210B58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00210BD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00210D20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00210DD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00210DF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00210F40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00210FA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00212208`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002122E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002124C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00212508`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00212680`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002126C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00212728`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00212788`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002127E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021C640`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021C678`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021C708`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021C730`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021C798`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021C7C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021C828`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021C848`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021C898`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021C900`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021C928`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021C950`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021C9C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021C9E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021CA10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021CA38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021CA60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021CA88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021CAA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021CAE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021CB08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021CB40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021CB68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021CB90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021CB98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021ED48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021F338`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021F660`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021F9B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0021FD38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002200C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002204A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00220AD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00220D38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00220D98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00220DD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00220DF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00220E30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00220E58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00220E90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00220EE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00220F48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00220FA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221040`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002210A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221110`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221160`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002211C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221228`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221298`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002212C0`
 
@@ -3337,6 +10225,226 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002212C0()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002212C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221350`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221408`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221468`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002214D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002214F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221558`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002215F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221658`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002216C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002216F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221758`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002217C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002217F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221858`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002218C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002218F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221958`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002219C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002219F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221A58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221AC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221AF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221B58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221BC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221C18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221C80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221CE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221D88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221DB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221DF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221E18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221E80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221EA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221F10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221F38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221FA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00221FC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00222030`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00222058`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00222098`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002220C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00222100`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00222160`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002221C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002223C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002223E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00222428`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00222448`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002267F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00226810`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00229BA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00229E20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00229E58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00229F30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00229F80`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3344,6 +10452,122 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00229F80()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00229F88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00229FC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022A128`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022A270`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022A368`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022A408`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022A4A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022A5A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022A698`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022A770`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022A830`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022ADD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022C078`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022C1B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022C3B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022C410`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022C620`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022C708`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022C790`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0022C830`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00231B50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002338C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00233930`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002339F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00233A70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00233AD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00233AF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00233B28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00233B60`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00233B88`
 
@@ -3353,6 +10577,174 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00233B88()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00233B90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00233BB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00233BD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00233BF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00233C10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00233C50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00233CD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00234008`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002340B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00234120`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00234188`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002341D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002343B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00234750`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00234910`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00234990`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00234A30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00234DE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00234E00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00234E20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00234EB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00234ED8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00234EF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00235990`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00235A18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00235AA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00235CC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00235F20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00235F48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00235FD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236058`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236198`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002361C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002361E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236208`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236250`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236418`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236728`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002367C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236868`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002368A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236960`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00236AF0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3360,6 +10752,94 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00236AF0()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00236AF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236B18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236B38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236B70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236B90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236BB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236C48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236C88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236CD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236D60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236D80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236DA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236E60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236EA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236EC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236EE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236F08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236F40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236F90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236FA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236FC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00236FE8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00237030`
 
@@ -3369,6 +10849,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00237030()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00237038`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00237060`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002373B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00237948`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3376,6 +10868,114 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00237948()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00237950`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002379C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00237A98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00237B28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00237BE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00238550`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00238590`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002385D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002388A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00238B70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00238BF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00238D30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00238DA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00239938`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00239AA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0023C618`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0023C770`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002425C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00242978`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002429B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00242D50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00242D90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00242DF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00242E58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00242EB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243838`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002438B0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002438E0`
 
@@ -3393,6 +10993,210 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002438E8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00243950`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243958`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243960`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243968`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243970`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243978`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243980`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243990`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002439A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002439A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002439B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002439B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002439C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002439C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002439D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002439D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002439E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002439E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002439F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243A00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243A10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243A38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243A40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243A70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243AB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243AD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243AE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243B18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243B50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243B80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243BB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243BF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243C00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243C30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243C70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243C80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243F50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243F80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243FC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00243FF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00244028`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00244058`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00244060`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00244090`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002440C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002440F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00244128`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00244160`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00244190`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002441C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002441F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00244230`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3409,6 +11213,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00244238()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002449F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00244A18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00244A38`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3416,6 +11228,70 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00244A38()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00244A40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00244B48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00244E60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245118`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245140`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245168`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002451B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245228`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245248`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002452D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002453E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002453F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245418`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002454F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245600`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245628`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00245690`
 
@@ -3425,6 +11301,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00245690()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00245698`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245708`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245730`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_002458B0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3432,6 +11320,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002458B0()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_002458B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245928`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245AE0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00245B50`
 
@@ -3441,6 +11341,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00245B50()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00245B58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245C60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245D28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00245DB8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3448,6 +11360,354 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00245DB8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00245DC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245E30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245E78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245EC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245F00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245F30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00245F50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00246098`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002461E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00246268`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00246278`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002464E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00246CF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00247E20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00247E40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024D690`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024D6B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024D6D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024D710`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024D998`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024DC68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024DD70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024DFA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024E0F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024E388`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024E7C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024E8D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024F6C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024F7E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024F800`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024F820`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024F840`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024F940`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024F960`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024F980`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024F9A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024F9C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024F9E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FA78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FA98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FB80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FBA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FC80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FCA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FCC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FCE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FDC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FDE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FEA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FEC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FEE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FF08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FF90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FFB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FFD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0024FFF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00250010`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00250030`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00250050`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00250070`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00250090`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00250128`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00250148`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00250168`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00250188`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002501A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002501C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00250A60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00250A80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00250AA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00250AE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00250CB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002515F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00251610`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00251630`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00251690`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002516B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002516F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00251998`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00251A08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00251A80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00251AC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00251B50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00251BB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00251C38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00251CF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00251CF8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00251D00`
 
@@ -3457,6 +11717,134 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00251D00()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00252248`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002522B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002523A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002523D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002525F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00252648`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00252650`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00252658`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00252660`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00252688`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002526B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00252718`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00252960`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00252A10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00252F80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00252FC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00252FF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00253018`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00253040`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00253070`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002530A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002530D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00253100`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00253170`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00253230`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002532B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00253368`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002556F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00255720`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00255750`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00255778`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002557A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_002557A8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3464,6 +11852,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002557A8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_002557B0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002557B8`
 
@@ -3473,6 +11865,38 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002557B8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002557C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00255840`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00256088`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002560B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00256188`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002561B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002561E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00256228`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00256250`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3481,6 +11905,154 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00256250()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00256258`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002562D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00256A00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00256A58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00256AA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00256BA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00256BD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00258988`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00258A48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00258BC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00258C00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00258C50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00258CB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00258F20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002668E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00266B80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00266BA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00266D58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00266DF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00266E30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00266E88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00266ED0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00266F08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00266F38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00266F58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00266F90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00266FC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267000`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267068`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002670C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267128`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002672C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267468`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267D88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267D90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267DA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267DA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00267DC8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3488,6 +12060,318 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00267DC8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00267DD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267DD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267DE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267DF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267DF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267E10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267E18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267E98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267EC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267F28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267F58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267FB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00267FE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268048`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002680A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268158`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268210`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268240`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268308`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268398`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002683F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268460`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002684C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268588`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268658`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268688`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002686F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268720`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268790`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002687C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002688E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268950`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002689B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268A80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268A88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268EA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268EC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00268EF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269008`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002690C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269188`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269240`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269300`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002693C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269478`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269538`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269608`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002696F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002697D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269890`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269948`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269A18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269AE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269B90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269C40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269CF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269DA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269DC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269E20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269E40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269EA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269EC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269ED8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00269F18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026A000`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026A068`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026A070`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026A090`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026A0B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026A138`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026A428`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026A638`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026A920`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026A970`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026BAA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026BAE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026C400`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026C408`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_0026C410`
 
@@ -3505,6 +12389,34 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_0026C418()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_0026C420`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026C428`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026C430`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0026C438`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00270E68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00270ED8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00270EF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00270F18`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3512,6 +12424,234 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00270F18()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00270F20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00270F78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002718A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002718E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002721D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00272210`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00272218`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00272228`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00272238`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00272240`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00272248`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00272250`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00272258`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002722C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002752F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002752F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275300`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275308`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275310`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275318`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275328`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275330`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275338`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275340`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275348`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275358`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275360`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275368`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275370`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275378`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275388`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275390`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275398`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002753A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002753A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275B08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275B78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00275B80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00280458`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00280520`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00280548`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00280560`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00280640`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00280730`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002807B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002808D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002808E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00281000`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00282F00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00282F30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002831B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00283B78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00283BB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00283BE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00283C30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00283D70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00283E60`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002847A8`
 
@@ -3545,6 +12685,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002847C0()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002847C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002847D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002847D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_002847E8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3561,6 +12713,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002847F0()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002847F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00284800`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3576,6 +12732,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00284808()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00284810`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284818`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284820`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00284828`
 
@@ -3617,6 +12785,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00284848()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00284850`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284858`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284860`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284868`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00284878`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3633,6 +12817,250 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00284880()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00284888`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284890`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284898`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002848D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284940`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284948`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002849B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002849C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002849C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002849D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002849E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002849F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002849F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284A48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284A50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284A58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284A60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284A68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284A70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284A78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284A80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284A98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284AA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284AA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284AC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284AD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284AD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284AE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284B50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284B58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284B60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284B68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284B70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284B78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00284B80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00289D60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00289DC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00289DE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0028AAF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0028B0F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0028B230`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0028B240`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0028BF78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0028C2D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0028C430`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0028C8C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0028C8C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0028FC38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0028FC58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0028FEA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00290018`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00290358`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002906B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00290B58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00290C10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00290C40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00290CC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00290F58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00290FD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002910E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002913D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00291430`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3640,6 +13068,138 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00291430()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00291438`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002917B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00292B48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00292CB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00292DA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00292EF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00293018`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00293168`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00293290`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00293350`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00293410`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002934D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00293538`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00293740`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00293948`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00293B50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00293B70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00293B90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00293BB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00293DC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00293FC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00294678`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002947B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00294860`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00294880`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00294F78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00295028`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00295208`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00295628`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00295950`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00295CC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00296088`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002961F0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00296308`
 
@@ -3665,6 +13225,94 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00297498()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002974A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00297950`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00297EB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00297F70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00297FA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002980B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002989A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00298D88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00298D90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002992D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00299368`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00299638`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002997B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00299E28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029A530`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029A7D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029AB08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029AB40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029B0E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029B430`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029B738`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029B7E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_0029B960`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3672,6 +13320,54 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSSXAudio::SwapBankStopped(char *)` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_0029C7B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029CCA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029D290`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029D370`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029D610`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029D678`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029D6D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029D6E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029D8E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029DBB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029E438`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029E4A0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_0029E560`
 
@@ -3697,6 +13393,1294 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_0029E570()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_0029ED18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029ED90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029EEE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029F000`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0029F088`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A4B68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A77A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A77C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A77F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A7890`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A78E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A78F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A79C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A7A20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A7A90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A7B08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A7BF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A7C68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A7CF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A7DA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A7E60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A7EA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A7EF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A7F90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A7FF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A8070`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A80D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A8450`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A86B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A8B28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A97C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002A9988`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AA7F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AA870`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AA910`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AAB98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AABD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AAC28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AAC98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AAD08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AAD78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AADC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AAE08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AAE40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AAE78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AAEC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AAF08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AAF40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AAF78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AAFD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AB028`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AB060`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AB098`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AB0D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AB0F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AB128`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AB150`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AB188`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AB1A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AB1C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AB200`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AB478`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AB828`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AB8E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AB958`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AD650`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AD730`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AD7A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AD810`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002ADC10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002ADC30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002ADCA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002ADD78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002ADDA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002ADDE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002ADFB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002ADFC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE000`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE020`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE048`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE100`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE138`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE188`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE1B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE1F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE230`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE290`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE298`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE328`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE3A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE478`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE4C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE690`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE768`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE7A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AE9F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AEA38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AEAA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AEB40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AEBD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AEC28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AEC58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AEFA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AF2F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AF370`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AF3B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AF3F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AF428`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AF480`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AF4B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AF4E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AF580`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AF608`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AF6C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AF7A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AF838`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002AF8A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B1758`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B1780`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B1A70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B4AF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B6A38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B6A68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B83B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B83F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B8818`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9138`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9140`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9D40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9D58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9D70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9D88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9D98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9DA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9DA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9DB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9DE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9DF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9E00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9E08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9E10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9E18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9E20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9E70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9E90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9EB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9EC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9EE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9F08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9F88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002B9FF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BA208`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BA448`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BA6B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BA920`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAC30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAC60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAC68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAC70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAC90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BACB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BACC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BACC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BACD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BACE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BACE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BACF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BACF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAD00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAD30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAD48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAD50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAD58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAD60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAD68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAD70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAD78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAD80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAD98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BADA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BADA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BADB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BADB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BADC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BADC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BADD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BAEE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BB6B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BB6E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BB928`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BBBF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BBC38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC4E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC500`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC508`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC510`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC518`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC520`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC528`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC530`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC538`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC540`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC548`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC550`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC558`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC560`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC568`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC570`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC578`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC580`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC588`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC590`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC598`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC5A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC5A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC5B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC5B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC5C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC5C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC5D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC5D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC5E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC5E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC5F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC5F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC600`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC608`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC610`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC618`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC620`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC628`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC630`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC638`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC640`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC648`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC650`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC658`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC660`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC668`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC670`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC678`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC680`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC688`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC690`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC698`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC6A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC6A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC6B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC6B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC6C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC6C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC6D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC6D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC6E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC6E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002BC6F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1490`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1498`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C14A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C14A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C14B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C14B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C14C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C14C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C14D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C14D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C14E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C14E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C14F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C14F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1500`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1508`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1510`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1518`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1520`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1528`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1530`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1538`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1540`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1548`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1550`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1558`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1560`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1568`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1570`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1578`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1580`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1588`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1590`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1598`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C15A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C15A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C15B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C15B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C15C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C15C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C15D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C15D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C15E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C15E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C15F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C15F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1600`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1608`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1610`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1618`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1620`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1628`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1630`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1638`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1640`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1648`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1650`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1658`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1660`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1668`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1670`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1678`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1680`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C1688`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2088`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2178`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_002C2200`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3712,6 +14696,166 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002C2208()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_002C2210`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2268`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2338`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2430`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C25B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C25F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2640`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2688`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2868`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C28A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C28C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C28F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2918`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2940`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C29D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2AA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2B08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2B28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2B68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2B98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2BB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2BD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2D30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2D68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2D88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2DB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2E40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C2E78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C4198`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C41D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C8468`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C84A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002C8550`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D18B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D1928`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D1CF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D1D10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D2058`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D20F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D2100`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002D2138`
 
@@ -3729,6 +14873,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002D2140()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002D2148`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D2160`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D2178`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D2190`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D21A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_002D21B0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3744,6 +14908,78 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002D21B8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_002D21C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D21D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D2210`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D2248`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D22A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D2308`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D2368`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D23C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D23E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D2478`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D2628`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D2690`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D26F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D2790`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D2948`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D2988`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3788`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D37B8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002D37C0`
 
@@ -3761,6 +14997,66 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002D37C8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002D37D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D37D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3810`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3840`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D38F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3920`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3928`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3930`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3970`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3978`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3980`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D39A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D39B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D39B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D39D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_002D39E0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3768,6 +15064,698 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002D39E0()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_002D39E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D39F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3A00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3A08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3A10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3A18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3A20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3A28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3A38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3A40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3A48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3A58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3A68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3A88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3A90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3A98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3AB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3AC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3AD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3AD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3AE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3B00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3B08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3B10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3B30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3B38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3B58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3B60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3B68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3B70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3B78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3B80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3BA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3BA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3BB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3BD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3BD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3BE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3C00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3C20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3C28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3C30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3C50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3C58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3C60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3C80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3C88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3C98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3CA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3CB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3CE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3D00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3D08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3D18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3D20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3D40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3D70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3D90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3DF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3E18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3EA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3EA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3EC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3F48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3F50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3F70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3F78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D3FD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D4008`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D4030`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D4060`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D4080`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D40C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D48D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D4BE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D4C08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002D5048`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DA1C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DAA78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DABC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DB478`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DBF80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DBF98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DC168`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DC190`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DC7B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DE398`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DE4A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DF1C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DF3B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DF448`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DF4D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DF920`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002DFE88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E02B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E0EE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E10B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E1120`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E1598`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E1A80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E1F70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E2260`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E23E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E24D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E2550`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E26B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E27E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E2860`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E2868`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E2B00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E30D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E3110`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E3130`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E3338`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E3478`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E3578`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E3668`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E3680`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E37D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E3930`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E39D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E3AF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E66B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E6C08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E7A10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E86F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E87E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002E8938`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EA480`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EA538`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EAAE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EAC60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EADC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EADD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EB198`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EB8F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EB938`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EBB10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EBBA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EBC40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EBD88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EBE20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EBF48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EC060`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EC450`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EC478`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002ECCB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002ECF78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EF6A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EF6D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EF950`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002EFF90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F00A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F0360`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F04B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F04E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F0820`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F0A98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F0CD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F0E88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F0FE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F1148`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F1150`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F1510`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F4330`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F4380`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F43E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F4690`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F4A08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F4DB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F5148`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F6B88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7A50`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002F7A60`
 
@@ -3777,6 +15765,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002F7A60()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002F7A70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_002F7AB0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3784,6 +15776,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002F7AB0()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_002F7AB8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002F7AD8`
 
@@ -3793,6 +15789,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002F7AD8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002F7AE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_002F7B00`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3800,6 +15800,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002F7B00()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_002F7B08`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002F7B28`
 
@@ -3809,6 +15813,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002F7B28()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002F7B30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_002F7B50`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3816,6 +15824,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002F7B50()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_002F7B58`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002F7B78`
 
@@ -3825,6 +15837,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002F7B78()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002F7B80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_002F7BA0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3832,6 +15848,30 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002F7BA0()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_002F7BA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7BC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7BD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7BD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7BE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7BF0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002F7C20`
 
@@ -3849,6 +15889,150 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002F7C28()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002F7C38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7C70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7C80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7C90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7CA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7CB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7CC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7CD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7CE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7CF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7D00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7D10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7D20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7D30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7D40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7D50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7D60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7D70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7D80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7D90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7DA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7DB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7DC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7DD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7DE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7DF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7E00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7E10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7E20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7E30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7E40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7E50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7E60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7E70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7E90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7E98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_002F7EA0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3857,6 +16041,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002F7EA0()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002F7EA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_002F7EC8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3864,6 +16052,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002F7EC8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_002F7ED0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002F7EF0`
 
@@ -3881,6 +16073,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002F7EF8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002F7F00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7F30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7F60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7F90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7FC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_002F7FC8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3897,6 +16109,110 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002F7FD0()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002F7FD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7FE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7FE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7FF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F7FF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F8000`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F8030`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F80D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F8108`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F8138`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F8170`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F8188`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F81B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F81D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F81E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F81F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F8220`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F8250`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F8280`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F82B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F82E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F8310`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F8340`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F8370`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F8390`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F83B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_002F8FF8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3904,6 +16220,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002F8FF8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_002F9000`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F9040`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F9818`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002F9838`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002FA5F8`
 
@@ -3913,6 +16245,414 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_002FA5F8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_002FA600`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002FA640`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002FAE18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002FB060`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002FB270`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002FB498`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002FB6B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002FB8D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002FBAB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002FBCB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002FBEC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002FC0D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_002FD250`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00306CB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00306E68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00307020`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030C820`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030C870`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030C898`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030C8D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D238`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D248`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D250`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D258`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D260`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D268`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D270`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D278`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D280`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D288`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D290`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D298`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D2A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D2A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D2B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D2B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D2C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D2C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D2D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D2D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D2E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D2E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D2F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D2F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D300`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D308`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D318`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D320`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D328`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D330`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D348`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D368`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D388`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D390`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D398`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D3A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D3A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D3B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D3B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D3C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D3D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D3E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D400`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D450`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D460`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D468`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D478`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D498`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D4B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0030D540`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00310EA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00310EE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00312C20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00314978`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00314988`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003149D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00314A18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00314A40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00314A60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00314AA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00314D60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00314D98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00314DB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003150B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003150F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003158B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003158C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003158C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003158D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003158D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003158E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003158E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003159A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003159A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003159B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003159E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00315A00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00315A20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00316878`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00316A00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00316C00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00316C60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00316CC8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3921,6 +16661,58 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00316CC8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00317AE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00317B50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00317C48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00317D10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00317D18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00317D20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00317D48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00317D70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00317E30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00317E50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00317E98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00317EE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00317F18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00317FC0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3928,6 +16720,58 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00317FC0()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00317FC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00319610`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00319660`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00319690`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00319718`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00319790`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003197D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00319800`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00319820`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003198A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00319910`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00319930`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003199D0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00319D08`
 
@@ -3945,6 +16789,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00319D10()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00319D18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031A258`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_0031A260`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3953,6 +16805,98 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_0031A260()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_0031A268`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031A308`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031A3C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031A490`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031A6B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031A6D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031A920`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031A9D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031AA18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031AA58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031AC60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031ACD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031AD00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031AD18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031AD20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031B008`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031D5A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031D5E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031D7E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031D8B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031DEE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031E0E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0031E190`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_003200E0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3960,6 +16904,34 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_003200E0()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_003200E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320120`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320158`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320190`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003201D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320220`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320270`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00320518`
 
@@ -4017,6 +16989,126 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00320548()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00320550`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320960`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320970`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320978`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320980`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320988`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320990`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320998`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003209A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003209A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003209B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003209B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320A60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320A90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320AC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320AC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320AD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320AD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320B08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320B28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320B48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320C18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320C48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00320C70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00321010`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00321108`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00321188`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00326A28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00326D60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00327800`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00327808`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4024,6 +17116,70 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00327808()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_003279D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00327AC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00327B30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00327BB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00327C00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00327C68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00328170`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003281D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00328360`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00329590`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00329CE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00329DC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00329F98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032A1C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032AA28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032B2B8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_0032B460`
 
@@ -4033,6 +17189,202 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_0032B460()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_0032B468`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032B620`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032B6A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032B6E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032C0F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032DF28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032E100`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032E288`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032E398`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032E4B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032E688`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032E690`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032E9A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032F650`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032F708`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032F760`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032F840`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032F8B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032F8C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032F8F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032F990`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032FA30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032FAC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032FB48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032FC08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032FD40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032FD98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032FDB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032FE40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032FE78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0032FFA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00330128`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00330250`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00330360`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00330778`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00330788`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00330828`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003308C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00330950`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003309D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00333EF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003342D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00334458`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00334680`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003378C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00337A48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003388E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0033ED60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003400D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00340A08`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4041,6 +17393,546 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00340A08()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00340A10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00340A18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00340B18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00340C20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00340DC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003411B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00341368`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00341388`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00341548`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003415A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003415D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00341770`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00341818`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00341A30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00341A50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00341D48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00341E48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00341EC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00341F38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00341FC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00341FE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00342150`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003421A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003422E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003424D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00342880`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003429E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00342A88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00342B80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00342BA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00343010`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003430D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00343130`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003434E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00343588`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00343718`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00343768`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003437C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00343820`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00343868`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00343A18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00343A68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00345048`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00346258`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003462A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00346300`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00346350`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003464E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00346568`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00347268`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003475A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003475D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00347B80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00347D38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034A568`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034A838`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034A8C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034AC10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034C8E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034CAB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034CB80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034CBE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034CC80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034CDE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034CE48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034CF98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034D1E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034D650`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034D6F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034D778`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034D960`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034EC58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034ED88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034EE68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034EF08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034EF40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034F048`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034F120`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034F600`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034F790`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034F930`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0034FA88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003512C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00351330`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00351410`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00351448`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00351480`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00351538`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00351660`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00351800`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00351948`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00351A10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00351A60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00351A80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00352500`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00352708`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00352780`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00352810`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00352A58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00353DA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00353DB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00353E08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00353E80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00353FC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003545D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00355260`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00357358`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003573F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00357528`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00357538`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00357660`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003576D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00357750`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00357798`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00357820`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00357848`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00358468`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003584B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00358C80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00358DB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00358E50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00358EB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00358F90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00358FD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00359030`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003590C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003590F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00359140`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00359228`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00359270`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003592D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003593D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00359410`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035C5A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035C698`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_0035CFE0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4048,6 +17940,70 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0035CFE0()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_0035CFE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035CFF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035D288`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035D340`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035D4A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035D908`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035DA00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035DA38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035DF70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035E248`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035E770`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035ED90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035F688`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035FD98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035FDD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0035FE10`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00360720`
 
@@ -4081,6 +18037,38 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cTypeObjNode::render` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_003607B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003607C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003607D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003607E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003608C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003608D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003608D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003608E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00360938`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4088,6 +18076,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cInstanceNode::throwMe(t4Vector const &)` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00360968`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003609D0`
 
@@ -4137,6 +18129,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cInstanceNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00360A28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00360A50`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4168,6 +18164,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00360A68()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00360A70`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00360A98`
 
@@ -4201,6 +18201,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00360AB0()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00360AB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00360AE0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4233,6 +18237,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00360AF8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00360B00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00360B30`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4249,6 +18257,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00360B38()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00360B80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00360B88`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4257,6 +18269,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00360B88()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00360B90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00360BA0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4264,6 +18280,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00360BA0()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00360BB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360BC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360BF8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00360C00`
 
@@ -4288,6 +18316,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00360C60()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00360C68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360C70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360C78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360C98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360CE8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00360CF0`
 
@@ -4329,6 +18377,30 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00360D10()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00360D18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360D20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360D28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360D30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360D38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360D40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00360D90`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4337,6 +18409,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00360D90()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00360D98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360DA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00360DC8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4344,6 +18424,82 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00360DC8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00360DD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360DD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360F20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360F48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360F70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360F98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360FC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00360FE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361010`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361038`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361080`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361150`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361170`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361198`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003612F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361370`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003613F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361488`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003614B8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003614C0`
 
@@ -4368,6 +18524,34 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cDebounceNode::onCollide(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00361500`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361528`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361530`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361558`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361560`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361568`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361570`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00361578`
 
@@ -4401,6 +18585,58 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00361590()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00361598`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003615A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003615D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361750`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361760`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361768`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361770`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361778`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003617B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003617B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361800`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361858`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003618C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_003618F8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4408,6 +18644,70 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_003618F8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00361900`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361908`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361910`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361930`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361938`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361988`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003619B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003619C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003619D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003619D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003619E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361A10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361A20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361A28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361A30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361A48`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00361A50`
 
@@ -4417,6 +18717,114 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00361A50()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00361A58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361AA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361AD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361AF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361B00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361B08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361B10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361B18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361B48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361B50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361B58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361B78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361B80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361B88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361BD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361BF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361C08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361D48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361D88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361D90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361E08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361E10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361E30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361E80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361EB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361F40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00361F60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00361F90`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4424,6 +18832,162 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00361F90()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00361F98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00362008`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00362058`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003620C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00362120`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00362230`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00362340`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003623A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003623D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00362448`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00362478`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003625C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00362660`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003626D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003627A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00362978`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003629B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00362CC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00362DE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00363490`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00363C20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00364050`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00364240`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003645B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00364B88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00364C90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00364CD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003691B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003691F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003695D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00369610`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00369690`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003696C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00369890`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003698A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00369A78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00369C28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00369CB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00369CF8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00369FF0`
 
@@ -4433,6 +18997,214 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00369FF0()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_0036A020`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036A048`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036A190`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036A1B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036A1C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036A1E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036A290`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036A2C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036A3B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036A3E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036A428`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036AA60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036ABA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036AC00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036AE20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036B158`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036B5E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036B9D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036C188`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036C398`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036C740`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0036C790`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003718E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00371940`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00371A58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00371B40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00371C28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00371D10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00371DD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003720F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00372198`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00372348`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00372500`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00372520`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003725B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00372660`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003726C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00372AA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00372B20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00372B30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003747A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00374A88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00374AE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00374B38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00374C90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00374CA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00374CE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00374D00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00375890`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00375918`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00375990`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003759E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00375A00`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4441,6 +19213,54 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00375A00()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00375A08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00375A40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00376268`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003762F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038ADB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038AE28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038AEB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038AF30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038B0F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038B158`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038B178`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038B190`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_0038DC20`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4448,6 +19268,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0038DC20()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_0038DC28`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_0038DC48`
 
@@ -4489,6 +19313,110 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_0038DC68()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_0038DC70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038DEE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038DF38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038DF98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038E008`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038E0A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038E118`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038E200`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038E2E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038E468`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038E5E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038E738`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038E880`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038EA60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038EC40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038ED90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038EE78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038F2A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038F300`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038F460`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038F4F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038F6D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038F708`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038F738`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038F768`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038F7B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_0038F7F8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4497,6 +19425,130 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_0038F7F8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_0038F800`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038F820`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038F930`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038F9C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038FC48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0038FED0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00390198`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00390458`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003904A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003905E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00390C20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00390C60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00390EC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00390EF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00390F20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003912A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00391360`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00391418`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00391480`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003914F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00391508`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00392D18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00392D58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00392D90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00392DE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00392DE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00392DF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00392E60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00392E98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00393008`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00393048`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00393FA8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4504,6 +19556,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00393FA8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00393FB0`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003942C0`
 
@@ -4529,6 +19585,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_003942D0()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_003942D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_003942E0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4536,6 +19596,70 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_003942E0()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_003942E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394328`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394358`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394360`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394368`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394398`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003943C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394418`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394470`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003944A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003944F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394530`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394558`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394570`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394588`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394598`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003945B8`
 
@@ -4592,6 +19716,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_003945E8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_003945F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003945F8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00394610`
 
@@ -4697,6 +19829,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00394670()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00394678`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00394680`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4713,6 +19849,38 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00394688()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00394690`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394698`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003946A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003946A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003946B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003946C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003946D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003946D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_003946E8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4721,6 +19889,54 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_003946E8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_003946F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394770`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394788`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003947C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003947D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003948B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003948C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003948D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003949A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394A20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394AD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394B38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00394B68`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4728,6 +19944,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00394B68()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00394B70`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00394B78`
 
@@ -4744,6 +19964,70 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00394B80()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00394B88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394B90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394BC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394BC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394BD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394BD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394BE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394BE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394BF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394BF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394C00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394C08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394C10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394C30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394C38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394C40`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00394C48`
 
@@ -4777,6 +20061,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00394C60()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00394C68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394D10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394D18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00394D30`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4809,6 +20105,94 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00394D48()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00394D50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00394ED0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003950C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395268`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395288`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395318`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395320`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395328`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395330`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395350`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395370`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003953B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003953B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395418`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395420`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395428`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395430`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395448`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395470`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395498`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003954D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395500`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00395508`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4817,6 +20201,134 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00395508()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00395510`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395518`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395520`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395528`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395530`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395538`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395540`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395548`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395550`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395558`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395560`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395568`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395578`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395580`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003955A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003955B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395658`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003956B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003956D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003956E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003956E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395730`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395750`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395C38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395C68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395C70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395CF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395D28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395D60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395ED8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395F60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00395F80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00395FA0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4824,6 +20336,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00395FA0()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00395FA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396108`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396128`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396160`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00396190`
 
@@ -4849,6 +20377,354 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_003961A0()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_003961A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003961D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003961E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003961F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396208`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396218`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396228`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396238`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396248`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396258`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396268`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396278`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396288`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396298`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003962A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003962B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003962C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003962D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003962E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003962F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396308`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396318`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396328`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396338`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396348`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396358`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396368`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396378`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396388`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396398`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003963A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003963B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003963C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003963D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003963E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003963F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396408`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396418`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396428`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396438`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396448`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396458`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396468`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396478`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396488`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396498`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003964A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003964B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003964C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003964F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396508`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396518`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396528`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396538`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396548`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396558`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396568`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396578`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396588`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396598`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003965A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003965B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003965C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003965C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003965D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003965E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003965E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003965F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003965F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396600`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396608`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396610`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396618`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396658`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396698`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003966D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396720`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396770`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003967D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396820`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396838`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396868`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396878`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396888`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396898`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003968A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003968B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_003968C8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4856,6 +20732,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_003968C8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_003968D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003968E8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00396918`
 
@@ -4873,6 +20757,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00396920()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_00396928`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_00396958`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4880,6 +20768,586 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00396958()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_00396960`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396970`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396980`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396990`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003969A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003969B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003969C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003969D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003969E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003969F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396A00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396A30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396A40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396A50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396A60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396A70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396A80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396A90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396AA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396AB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396AC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396AD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396AE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396AF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396B00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396B10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396B20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396B30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396B40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396C30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396D30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396D60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396D70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396D80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396D90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396DA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396DB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396DC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396DD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396DE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396DF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396E00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396E10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396E20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396E30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396E40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396E50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396E60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396E70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396E80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396E90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396EA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396EB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396EC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396ED0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396EE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396EF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396F00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396F10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396F20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396F30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396F40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396F50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396F60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396F70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396F80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396F90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396FA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396FB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396FC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00396FD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00397078`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00397088`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00397098`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003970A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003970B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003970C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003970D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003970E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003970F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00397118`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00397A68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00398618`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00398998`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00398A60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_00398A78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039A8D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039BAB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039BAD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039BB50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039BBD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039BD38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039BD68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039BE10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039BE70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039BED8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039C130`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039C1C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039DFB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039DFE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039E130`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039E438`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039E470`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039E778`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039E7F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039FAE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_0039FB08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A1030`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A10F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A1148`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A11B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A2068`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A20A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A2220`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A23B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A2A00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A2BC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A3F08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A3F48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4790`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A47A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A47A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A47F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4848`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4850`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4858`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4860`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4940`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4950`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4968`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A49D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4AA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4AC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4AD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4B20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4B50`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4B58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4BC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4BD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4BF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4C00`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4C88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4CD0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4D40`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4DA8`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003A4DD8`
 
@@ -4905,6 +21373,382 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_003A4DE8()` | Matching | 100.00% | 8 |
 
+### `_Unknown/func_003A4DF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4E38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4E80`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4EA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4EB0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4EC8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4ED8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4EF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4F08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4F28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4F38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4F58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4F60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4F70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4F78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4F88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4FA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4FB8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A4FE0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5028`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5068`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A50F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5100`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5120`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5140`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5160`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5180`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5230`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5338`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5350`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5360`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5380`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5390`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A53B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A53C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A53E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A53E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A53F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A53F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5400`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5408`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5410`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5418`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5420`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5468`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A54B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5500`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5528`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5530`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5580`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5588`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A55D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A56A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A56C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A56F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5728`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5738`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5758`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5780`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A57A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A57B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A57B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5800`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5808`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5810`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5818`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5820`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5828`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5830`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5838`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5840`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5848`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5858`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5878`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5888`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A58A8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A58B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A58D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A58E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5908`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5918`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5940`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5950`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5970`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5980`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A59A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A59B0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A59C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A59E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5A10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5A48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5A58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5A78`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5A88`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/func_003A5AA8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4912,6 +21756,334 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_003A5AA8()` | Matching | 100.00% | 8 |
+
+### `_Unknown/func_003A5B48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5B98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5C08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5C98`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5CA8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5CC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5CF0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5D10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5D48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5D58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5D60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5DF8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5E18`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5E28`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5E38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5E48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5E58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5F08`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5F30`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5F58`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5F60`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A5FA0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6000`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6008`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6010`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6018`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6020`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6028`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6030`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6038`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6088`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A60D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A60E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6120`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6168`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6170`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6178`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6180`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6188`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6190`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A61D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6220`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6228`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6230`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6238`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6240`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6248`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6250`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A62A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6330`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6338`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6358`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6368`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6378`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6398`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A63B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A63E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6400`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6420`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6440`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6460`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6480`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6490`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A64A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A64C8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A64D0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A64D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A64E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A64E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A64F0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A64F8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6548`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A65A0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A65B8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A65D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A65E8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6600`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6618`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6648`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003A6668`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003AA2D8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/func_003ABE40`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003B11E8`
 
@@ -5057,6 +22229,62 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_0042E318()` | Matching | 100.00% | 8 |
 
+### `_Unknown/gGenMonsterTrickReqName`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/gGenTrickName`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/get_cCTActionBoundedCam`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/get_cCTActionNone`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/get_cCTActionSpline`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/get_cCTActionSwitchCam`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/get_cCTBoundObjBox`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/get_cCTBoundObjEllipse`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/get_cCTBoundObjLine`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/get_cCTBoundObjPoint`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/get_camaction`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/get_camboundobj`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/get_data`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/get_string`
+
+0 matching, 0 partial, 1 not started (1 total)
+
 ### `_Unknown/iFILE_perror`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -5064,6 +22292,134 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `iFILE_perror(FILEOPERATION_def*)` | Matching | 100.00% | 8 |
+
+### `_Unknown/isJustChanged`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/isSet`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/main`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/makeDead`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/mergesort`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/movenode_00328808`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/movenode_003291E0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/onCommand`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/onCommand_001DBAD8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/onCommand_001DBB20`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/onCommand_001DBB48`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/onCommand_001DBB90`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/onCommand_001DBBC0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/onCommand_001DBBE8`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/onCommand_001DBC10`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/onCommand_001DBC38`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/onCommand_001DBC68`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/remnode`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/sprintf`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/sprintf_002C27C0`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/strcat`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/strcpy`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/strcpy_002C2540`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/strcpy_002C2580`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/strlen`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/systemInit`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/t2Vector_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/t2Vector_ctor_0021CB70`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/tParticleEmitter_ctor`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/updaterooms`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/updateusers`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/usprintf`
+
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `ai/ai`
 

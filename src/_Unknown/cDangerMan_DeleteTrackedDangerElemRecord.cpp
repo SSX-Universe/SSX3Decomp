@@ -1,0 +1,3 @@
+#include "common.h"
+
+INCLUDE_ASM("_Unknown/cDangerMan_DeleteTrackedDangerElemRecord", DeleteTrackedDangerElemRecord__10cDangerManPQ210cDangerMan15tDangerElemInfo);

@@ -1,0 +1,3 @@
+#include "common.h"
+
+INCLUDE_ASM("_Unknown/func_001DB148", __t21ChallengeResponseMenu2ZQ217cDebugLobbyScreen17OnAcceptChallengeZQ217cDebugLobbyScreen18OnDeclineChallengeRCQ217cDebugLobbyScreen17OnAcceptChallengeRCQ217cDebugLobbyScreen18OnDeclineChallenge);
