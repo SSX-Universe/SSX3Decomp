@@ -326,6 +326,7 @@ public:
     t4Vector getSide() const;
     cRiderHandler* getRiderHandler() { return RiderHandler; }
     t4Vector getFront() const { return Front; }
+    float getHeading(); // the angle of the front vector in the ground plane
     // Where this rider starts the event (its default start point).
     t4Vector getEventStartPos();
     unsigned int getAnimFilter() const { return mAnimFilter; }
