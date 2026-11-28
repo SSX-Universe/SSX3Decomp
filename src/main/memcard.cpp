@@ -1993,6 +1993,65 @@ void cMCOverlayManager::getDeviceNumberString(unsigned short* string, int device
 #endif
 
 INCLUDE_ASM("main/memcard", GetMessage__17cMCOverlayManagerPUsi);
+#ifdef SKIP_ASM
+// The message for the current state, naming the selected device where it says which. length is not used.
+void cMCOverlayManager::GetMessage(unsigned short* message, int length)
+{
+    strcpy(message, "");
+    unsigned short device[256];
+    getDeviceNumberString(device, mSelectedDevice);
+
+    switch (mState) {
+    case kMCOverlay_Idle:
+    case kMCOverlay_CheckCardsWait:
+    case kMCOverlay_CheckCards:
+    case kMCOverlay_ReadingCard:
+    case kMCOverlay_Save:
+    case kMCOverlay_PreSaveFile:
+    case kMCOverlay_Load:
+    case kMCOverlay_InitCardsCheck:
+    case kMCOverlay_InitCardsCheckDone:
+    case kMCOverlay_InitFileCheck:
+    case kMCOverlay_InitFileCheckDone:
+    case kMCOverlay_InitFileCheckWait:
+    case kMCOverlay_InitFileCheckDevice:
+        sprintf(message, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMFECheckingCardPS2")), device);
+        break;
+    case kMCOverlay_NoCardsError: {
+        unsigned short missingDevice[256];
+        getDeviceNumberString(missingDevice, mSelectedDevice);
+        sprintf(message, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVNotDetectedPS2")), missingDevice);
+        break;
+    }
+    case kMCOverlay_FormatConfirm:
+    case kMCOverlay_FormatProgress:
+    case kMCOverlay_InitFormatConfirm:
+    case kMCOverlay_InitFormatProgress:
+        sprintf(message, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMFormattingPS2")), device);
+        break;
+    case kMCOverlay_CreateFile:
+    case kMCOverlay_SaveFile:
+    case kMCOverlay_SaveProgress:
+    case kMCOverlay_SaveClosing:
+        sprintf(message, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVSaveSavingPS2NGC")), device);
+        break;
+    case kMCOverlay_LoadStart:
+    case kMCOverlay_LoadProgress:
+    case kMCOverlay_LoadClosing:
+    case kMCOverlay_LoadDoneWait:
+        sprintf(message, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVLoadingPS2NGC")), device);
+        break;
+    case kMCOverlay_DeleteProgress:
+    case kMCOverlay_DeleteDoneWait:
+    case kMCOverlay_InitDeleteProgress:
+        strcpy(message, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMDeletingPS2")));
+        break;
+    case kMCOverlay_FileExists:
+    default:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", GatherDeviceInfo__17cMCOverlayManager);
 #ifdef SKIP_ASM
