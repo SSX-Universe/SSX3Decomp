@@ -640,3 +640,8 @@ Tried (about 10): the palette as char, unsigned char, unsigned int or byte-quad 
 casts on both arguments, &palette[0], a palette size local, an image size local (much worse). UVScale needs
 a t2Vector local assigned member by member (matches).
 
+## cFEMemCard::callbackConfirmFormatFail (fe/fememcard, `callbackConfirmFormatFail__10cFEMemCard`): 97.94%
+
+Same behaviour. At the sprintf call retail moves the format (v0) to a1 first, then a2 (the device name) and a0
+(the message); ours sets a2, a0, a1. Tried: the nested call, a (const) format local, a locale local,
+getStringByHash written out, locals for each argument, &deviceName[0], the popup type set first (much worse).

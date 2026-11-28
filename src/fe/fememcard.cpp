@@ -197,6 +197,26 @@ INCLUDE_ASM("fe/fememcard", callbackConfirmFormat__10cFEMemCard);
 INCLUDE_ASM("fe/fememcard", cFEMemCard_callbackConfirmFormatDone);
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmFormatFail__10cFEMemCard);
+#ifdef SKIP_ASM
+// Reports that the format failed, naming the memory card.
+// 97.94%: only the order the sprintf arguments are set up in. See docs/problematic_functions.md.
+void cFEMemCard::callbackConfirmFormatFail()
+{
+    unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short deviceName[256];
+    manager->getDeviceNumberString(deviceName, manager->mSelectedDevice);
+    unsigned short* format = SSXApp->getFELocale()->getString("kT_MEMFEFormatFailed");
+    sprintf(message, format, deviceName);
+    mInstance->mPopupType = 17;
+    mInstance->getPopup(message, true, false, 0, false, false);
+    unsigned short* continueText = SSXApp->getFELocale()->getString("kT_CMNContinue");
+    mInstance->mStatusPopup->setButtonText(continueText, 0);
+    if (message != 0) {
+        delete[] message;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", cFEMemCard_callbackConfirmDelete);
 
