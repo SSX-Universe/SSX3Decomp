@@ -20,6 +20,7 @@
 #include "ai/riderhandler.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "thread.h"
 
 INCLUDE_ASM("ai/rider", evDangerLevelChange__12cRiderMetrixi);
 #ifdef SKIP_ASM
@@ -581,6 +582,20 @@ bool cRider::isSafeToDelete()
 INCLUDE_ASM("ai/rider", parsePartsFromBuf__6cRiderPv);
 
 INCLUDE_ASM("ai/rider", initOnce__6cRiderb);
+#ifdef SKIP_ASM
+// Starts loading the rider; unless asynchronous, waits until the load is complete (LoadingState 7).
+void cRider::initOnce(bool async)
+{
+    if (async) {
+        loadRider();
+    } else {
+        while (LoadingState != 7) {
+            loadRider();
+            THREAD_yieldticks(1);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", loadRider__6cRider);
 
