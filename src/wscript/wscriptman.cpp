@@ -143,7 +143,21 @@ cWScriptProcess* cWScriptMan::addProcess(unsigned int sectionId, const tWScriptP
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptman", cWScriptMan_addProcess1);
+INCLUDE_ASM("wscript/wscriptman", addProcess__11cWScriptManUiPC19tWScriptMissionDataib);
+#ifdef SKIP_ASM
+cWScriptMission* cWScriptMan::addProcess(unsigned int sectionId, const tWScriptMissionData* data, int sortKey,
+                                         bool start)
+{
+    cWScriptMission* mission =
+        new ("WScriptMission", 0x20000000, 0) cWScriptMission(this, sectionId, data, sortKey);
+    if (start) {
+        AddList.addProcess(mission);
+    } else {
+        IdleList.addProcess(mission);
+    }
+    return mission;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", func_00309618);
 
