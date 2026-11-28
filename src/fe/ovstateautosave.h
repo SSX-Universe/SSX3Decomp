@@ -9,6 +9,8 @@ class cOVState_AUTOSAVE : public cFEMemCard {
 public:
     virtual bool onInputBegin(cUIInput* input);
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+    virtual void displayStatus();
+    void displayOn();
     virtual void hideActionButtons(bool hide);
 };
 
