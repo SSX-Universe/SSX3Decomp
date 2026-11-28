@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,482 | 23.05% |
-| Partial | 98 | 0.65% |
+| Matching | 3,485 | 23.07% |
+| Partial | 95 | 0.63% |
 | Not started | 11,527 | 76.30% |
 | **Total** | **15,107** | |
 
-Code matched: 367,632 of 3,322,488 bytes (11.06%).
+Code matched: 368,248 of 3,322,488 bytes (11.08%).
 
 ## Per-file summary
 
@@ -56,7 +56,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rideranim` | 26 | 0 | 8 | 34 |
 | `network/gamecomm` | 25 | 1 | 11 | 37 |
 | `main/game` | 25 | 0 | 12 | 37 |
-| `main/sectionman` | 22 | 3 | 6 | 31 |
+| `main/sectionman` | 25 | 0 | 6 | 31 |
 | `be/beintstat` | 24 | 0 | 23 | 47 |
 | `fe/ovstatemap` | 23 | 1 | 35 | 59 |
 | `object/modifierblock` | 24 | 0 | 4 | 28 |
@@ -7745,7 +7745,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/sectionman`
 
-22 matching, 3 partial, 6 not started (31 total)
+25 matching, 0 partial, 6 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7760,11 +7760,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSectionMan::allocEvent` | Matching | 100.00% | 16 |
 | `cSectionMan::freeEvent(tSectionManEvent *)` | Matching | 100.00% | 16 |
 | `cSectionMan::getNextActiveEvent(tSectionManEvent *)` | Matching | 100.00% | 24 |
-| `cSectionMan::loadSection(eBESectionID)` | Partial | 99.97% | 160 |
+| `cSectionMan::loadSection(eBESectionID)` | Matching | 99.97% | 160 |
 | `cSectionMan::changeMode` | Matching | 99.97% | 136 |
-| `cSectionMan::activateSection(eBESectionID)` | Partial | 98.56% | 288 |
+| `cSectionMan::activateSection(eBESectionID)` | Matching | 98.56% | 288 |
 | `cSectionMan::addActiveEvent(eBESectionID)` | Matching | 97.73% | 176 |
-| `cSectionMan::unloadSection(eBESectionID)` | Partial | 97.60% | 168 |
+| `cSectionMan::unloadSection(eBESectionID)` | Matching | 97.60% | 168 |
 | `cSectionMan::preLoadMode` | Matching | 96.84% | 128 |
 | `cSectionMan::setSky(eBELocationID)` | Matching | 96.17% | 168 |
 | `cSectionMan::activateMode(eSectionManMode)` | Matching | 95.83% | 96 |

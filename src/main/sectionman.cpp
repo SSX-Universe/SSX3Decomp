@@ -98,8 +98,6 @@ INCLUDE_ASM("main/sectionman", loadSection__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM
 // Queues a section to load. The PS2 has nine section states and the PSP names fit only seven, so the states
 // are numbers here: 5 goes back to 1 (an unload not started yet is cancelled), 0 and 7 go to 3.
-// Byte-identical when linked; check_func shows <100% only because the target object has the raw
-// %lo(mSectionMap) value 0x2168 in one addiu instead of a relocation.
 void cSectionMan::loadSection(eBESectionID id)
 {
     if (mSectionMap[id].iWorldSectionID >= 0) {
@@ -132,7 +130,7 @@ void cSectionMan::loadSection(eBESectionID id)
 INCLUDE_ASM("main/sectionman", activateSection__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM
 // Makes a section active, or queues it to be (state numbers as in loadSection). Retail keeps the three
-// cases that set 4 as separate blocks, in this order. Byte-identical when linked (raw 0x2168, as loadSection).
+// cases that set 4 as separate blocks, in this order.
 void cSectionMan::activateSection(eBESectionID id)
 {
     if (mSectionMap[id].iWorldSectionID >= 0) {
@@ -175,8 +173,6 @@ void cSectionMan::activateSection(eBESectionID id)
 INCLUDE_ASM("main/sectionman", unloadSection__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM
 // Queues a section to unload: 3 (load not started) goes back to 0; 1, 2 and 6 go to 5. See loadSection.
-// Byte-identical when linked; check_func shows <100% only because the target object has the raw
-// %lo(mSectionMap) value 0x2168 in one addiu instead of a relocation.
 void cSectionMan::unloadSection(eBESectionID id)
 {
     if (mSectionMap[id].iWorldSectionID >= 0) {

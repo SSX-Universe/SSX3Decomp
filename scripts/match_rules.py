@@ -11,6 +11,9 @@ A function matches when objdiff reports 100%, or when the only differences are:
     small global), the C++ a section reference such as [.lit4](gp). The values are not compared, so
     check them by hand (the retail address is 0x004A30F0 plus the offset). The same goes for a $gp-relative
     immediate (`addiu v1, gp, 0x1ce0` vs. `addiu v1, gp, %gp_rel(symbol)`), the address of a small-data object.
+  - a %lo immediate that splat left raw in the retail asm (it reuses an earlier %hi register, e.g.
+    `addiu v0, a2, 0x2168`), where the C++ has `%lo(symbol)`: accepted only when the low 16 bits of the
+    symbol's address in config/symbol_addrs.txt equal the immediate, so the linked code is identical.
 """
 import re
 
@@ -39,6 +42,41 @@ OWN_SECTION_REF = re.compile(r"%(?:hi|lo)\(\[\.[a-z0-9.]+\]")
 RETAIL_NAMED_DATA = re.compile(r"%(?:hi|lo)\(([A-Za-z_$][\w$]*)(?:[+-]0x[0-9a-fA-F]+)?\)")
 
 
+LO_SYM = re.compile(r"%lo\(([A-Za-z_$][\w$]*)([+-]0x[0-9a-fA-F]+)?\)")
+RAW_IMM_END = re.compile(r"(-?0x[0-9a-fA-F]+)$")
+_sym_addrs = None
+
+
+def _symbol_address(name):
+    global _sym_addrs
+    if _sym_addrs is None:
+        import os
+        _sym_addrs = {}
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "symbol_addrs.txt")
+        try:
+            for line in open(path):
+                m = re.match(r"\s*(\S+)\s*=\s*(0x[0-9A-Fa-f]+);", line)
+                if m:
+                    _sym_addrs[m.group(1)] = int(m.group(2), 16)
+        except OSError:
+            pass
+    return _sym_addrs.get(name)
+
+
+def _same_raw_lo(a, b):
+    """retail `op rd, rs, 0xNNNN` against C++ `op rd, rs, %lo(symbol[+off])` with the same low 16 bits."""
+    m = LO_SYM.search(b)
+    r = RAW_IMM_END.search(a.strip())
+    if not m or not r or a[:r.start()].strip() != b[:m.start()].strip():
+        return False
+    addr = _symbol_address(m.group(1))
+    if addr is None:
+        return False
+    if m.group(2):
+        addr += int(m.group(2), 16)
+    return (int(r.group(1), 16) & 0xFFFF) == (addr & 0xFFFF)
+
+
 def _strip_syms(text):
     # $gp-relative operands: retail shows a raw offset, the C++ a section reference or %gp_rel(symbol).
     text = GP_SECTION.sub("gpsym(gp)", text)
@@ -60,6 +98,9 @@ def compare(left, right):
         if i >= len(lr) or i >= len(rr):
             return False
         a, b = lr[i][0], rr[i][0]
+        if _same_raw_lo(a, b):
+            data_renames.add((RAW_IMM_END.search(a.strip()).group(1), LO_SYM.search(b).group(0)))
+            return True
         # retail names an object the C++ defines itself (or points inside a sized named object, splat's
         # name+0xNN) while the C++ refers to a section of its own object: a data rename like D_
         own_data = bool(OWN_SECTION_REF.search(b)) and bool(RETAIL_NAMED_DATA.search(a))
