@@ -12,6 +12,19 @@ INCLUDE_ASM("be/beintreward", func_00156A10);
 INCLUDE_ASM("be/beintreward", func_00156A38);
 
 INCLUDE_ASM("be/beintreward", isBetterMedal__C18cBERewardInterface10eBEMedalIDT1);
+#ifdef SKIP_ASM
+// Gold is the lowest value, so a better medal compares lower; any medal beats none.
+bool cBERewardInterface::isBetterMedal(eBEMedalID medal, eBEMedalID other) const
+{
+    if (other == kMEDAL_NONE) {
+        return false;
+    }
+    if (medal == kMEDAL_NONE) {
+        return true;
+    }
+    return other < medal;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", func_00156A90);
 

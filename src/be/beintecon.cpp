@@ -17,6 +17,14 @@ cBEEconInterface* cBEEconInterface::getThis()
 #endif
 
 INCLUDE_ASM("be/beintecon", getMoney__C16cBEEconInterfacei13eBECharacters);
+#ifdef SKIP_ASM
+// 98.21%: only the final adds' order and registers differ. See docs/problematic_functions.md.
+// Only the two human profiles save a career.
+int cBEEconInterface::getMoney(int profile, eBECharacters character) const
+{
+    return profile < 2 ? cBELibrary::getCareer(profile, character).mMoney : 0;
+}
+#endif
 
 INCLUDE_ASM("be/beintecon", getMoney__C16cBEEconInterfacei);
 #ifdef SKIP_ASM

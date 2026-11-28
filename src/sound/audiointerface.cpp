@@ -38,8 +38,20 @@ cGame* cAudioInterface::getGame()
 #endif
 
 INCLUDE_ASM("sound/audiointerface", getAI__15cAudioInterface);
+#ifdef SKIP_ASM
+cAI* cAudioInterface::getAI()
+{
+    return SSXApp->getGame()->getAI();
+}
+#endif
 
-INCLUDE_ASM("sound/audiointerface", func_0028B1E8);
+INCLUDE_ASM("sound/audiointerface", getBE__15cAudioInterface);
+#ifdef SKIP_ASM
+cBE* cAudioInterface::getBE()
+{
+    return SSXApp->getBE();
+}
+#endif
 
 INCLUDE_ASM("sound/audiointerface", getNumGameView__15cAudioInterface);
 #ifdef SKIP_ASM

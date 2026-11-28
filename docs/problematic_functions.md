@@ -203,7 +203,7 @@ indexing and a pointer to the bank; the IsAvailable() test comes first in both.
 ## be/beintecon: getTotalMoneyEarned__C16cBEEconInterfacei13eBECharacters (98.21%), reduceMoney__16cBEEconInterfacei13eBECharactersUi (98.12%), getMoney__C16cBEEconInterfacei13eBECharacters (98.21%)
 
 The three `profile < 2 ? profileLib[profile][character]... : 0` functions (getMoney's (int, eBECharacters) overload
-was tried by a worker at 98.21% and handed back; it is still asm). Same behaviour and instruction count;
+is in the source at 98.21% with `getCareer()`). Same behaviour and instruction count;
 only the order and registers of the final adds differ. Declaring `profileLib[3][10]` with its size (instead of
 `[][10]`) fixed the same difference in getMoney, getTotalMoneyEarned(int), getLastHub and setLastHub, but not
 these two. Tried: the direct subscript (95.71% / 98.12%), `getCareer()` (98.21% / 98.12%), an if/return instead

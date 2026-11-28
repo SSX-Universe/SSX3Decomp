@@ -8,6 +8,7 @@ class cCamera;
 class cSSXApp;
 class cGame;
 class cAI;
+class cBE;
 
 // The audio system: every game-side audio call goes through bxAudio().
 extern cSSXAudio* gSSXAudio;
@@ -22,6 +23,7 @@ public:
     static cSSXApp* getApp();
     static cGame* getGame();
     static cAI* getAI();
+    static cBE* getBE();
     static int getNumGameView();
     static bool isInGame();
 };

@@ -60,6 +60,20 @@ INCLUDE_ASM("be/beintbagt", func_0014FFB8);
 INCLUDE_ASM("be/beintbagt", func_00150048);
 
 INCLUDE_ASM("be/beintbagt", getGrabAnim__C16cBEBAGTInterfaceii);
+#ifdef SKIP_ASM
+// One entry per grab slot (seven in the PSP build, which has a second table for the other stance). Only the
+// animation is known.
+struct tUnknownGrabAnimEntry {
+    /* 0x00 */ unsigned short Anim; // a tAIAnimID
+    /* 0x02 */ char Unknown02[0x12];
+};
+extern tUnknownGrabAnimEntry D_0045AEB8[];
+
+tAIAnimID cBEBAGTInterface::getGrabAnim(int aiIndex, int grab) const
+{
+    return (tAIAnimID)D_0045AEB8[grab].Anim;
+}
+#endif
 
 INCLUDE_ASM("be/beintbagt", func_001500F8);
 

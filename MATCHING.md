@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-11-28.
+Snapshot as of 2026-11-29.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,727 | 24.67% |
-| Partial | 77 | 0.51% |
-| Not started | 11,303 | 74.82% |
+| Matching | 3,731 | 24.70% |
+| Partial | 78 | 0.52% |
+| Not started | 11,298 | 74.79% |
 | **Total** | **15,107** | |
 
-Code matched: 431,168 of 3,322,600 bytes (12.98%).
+Code matched: 431,280 of 3,322,600 bytes (12.98%).
 
 ## Per-file summary
 
@@ -57,9 +57,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/gamecomm` | 28 | 1 | 8 | 37 |
 | `object/objnode` | 28 | 0 | 1 | 29 |
 | `sound/ssxAudio` | 28 | 0 | 55 | 83 |
+| `be/beintreward` | 26 | 0 | 38 | 64 |
 | `main/game` | 26 | 0 | 11 | 37 |
 | `replay/frame` | 26 | 0 | 8 | 34 |
-| `be/beintreward` | 25 | 0 | 39 | 64 |
 | `fe/ovstatemap` | 25 | 0 | 34 | 59 |
 | `object/splinemodifier` | 22 | 3 | 4 | 29 |
 | `path/pathsys` | 24 | 1 | 6 | 31 |
@@ -140,6 +140,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterman` | 9 | 0 | 9 | 18 |
 | `ai/control/gatecontrol` | 8 | 0 | 0 | 8 |
 | `be/be` | 8 | 0 | 2 | 10 |
+| `be/beintecon` | 5 | 3 | 8 | 16 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
 | `object/animnode` | 8 | 0 | 6 | 14 |
@@ -147,11 +148,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `scripter/scsndmgr` | 8 | 0 | 0 | 8 |
+| `sound/audiointerface` | 8 | 0 | 1 | 9 |
 | `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `ai/focusbox` | 7 | 0 | 0 | 7 |
-| `be/beintecon` | 5 | 2 | 9 | 16 |
 | `input/padcache` | 7 | 0 | 0 | 7 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
 | `main/gamemode` | 7 | 0 | 3 | 10 |
@@ -162,6 +163,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/worldlightman` | 7 | 0 | 5 | 12 |
 | `ai/motion/wipeoutmotion` | 5 | 1 | 8 | 14 |
 | `animation/animdatabase` | 6 | 0 | 4 | 10 |
+| `be/beintbagt` | 6 | 0 | 16 | 22 |
 | `be/beintcharacter` | 6 | 0 | 2 | 8 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
@@ -173,11 +175,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/railmodifier` | 6 | 0 | 4 | 10 |
 | `object/texflipmodifier` | 5 | 1 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
-| `sound/audiointerface` | 6 | 0 | 3 | 9 |
 | `worldpainter/worldpainterquery` | 6 | 0 | 105 | 111 |
 | `ai/airpredictor` | 5 | 0 | 4 | 9 |
 | `ai/control/railslidecontrol` | 5 | 0 | 2 | 7 |
-| `be/beintbagt` | 5 | 0 | 17 | 22 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `bx/cubicspline` | 5 | 0 | 0 | 5 |
 | `bx/memblockman` | 5 | 0 | 1 | 6 |
@@ -5792,7 +5792,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintbagt`
 
-5 matching, 0 partial, 17 not started (22 total)
+6 matching, 0 partial, 16 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5801,6 +5801,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEBAGTInterface::getThis` | Matching | 99.42% | 96 |
 | `cBEBAGTInterface::submit` | Matching | 98.80% | 368 |
 | `cBEBAGTInterface::discard` | Matching | 98.80% | 368 |
+| `cBEBAGTInterface::getGrabAnim(int, int) const` | Matching | 87.50% | 32 |
 
 ### `be/beintbolt`
 
@@ -5821,12 +5822,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintecon`
 
-5 matching, 2 partial, 9 not started (16 total)
+5 matching, 3 partial, 8 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBEEconInterface::getMoney(int) const` | Matching | 100.00% | 96 |
 | `cBEEconInterface::getTotalMoneyEarned(int) const` | Matching | 100.00% | 96 |
+| `cBEEconInterface::getMoney(int, eBECharacters) const` | Partial | 98.21% | 56 |
 | `cBEEconInterface::getTotalMoneyEarned(int, eBECharacters) const` | Partial | 98.21% | 56 |
 | `cBEEconInterface::reduceMoney(int, eBECharacters, unsigned int)` | Partial | 98.12% | 64 |
 | `cBEEconInterface::getThis` | Matching | 94.35% | 80 |
@@ -5988,7 +5990,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintreward`
 
-25 matching, 0 partial, 39 not started (64 total)
+26 matching, 0 partial, 38 not started (64 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6017,6 +6019,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBERewardInterface::getNumOwnedToys(int, int) const` | Matching | 95.83% | 96 |
 | `cBERewardInterface::getNumOwnedVideos(int, int) const` | Matching | 95.83% | 96 |
 | `cBERewardInterface::markRewardOwned(int, char *) const` | Matching | 93.75% | 64 |
+| `cBERewardInterface::isBetterMedal(eBEMedalID, eBEMedalID) const` | Matching | 91.67% | 48 |
 
 ### `be/beintsavefile`
 
@@ -9451,16 +9454,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/audiointerface`
 
-6 matching, 0 partial, 3 not started (9 total)
+8 matching, 0 partial, 1 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAudioInterface::isInGame` | Matching | 99.75% | 16 |
+| `cAudioInterface::getAI` | Matching | 99.75% | 16 |
 | `cAudioInterface::bxAudio` | Matching | 99.50% | 8 |
 | `cAudioInterface::getApp` | Matching | 99.50% | 8 |
 | `cAudioInterface::getGameView(unsigned int)` | Matching | 87.38% | 32 |
 | `cAudioInterface::getNumGameView` | Matching | 83.17% | 24 |
 | `cAudioInterface::getGame` | Matching | 74.75% | 16 |
+| `cAudioInterface::getBE` | Matching | 74.75% | 16 |
 
 ### `sound/bankmanager`
 
