@@ -33,6 +33,8 @@ public:
     virtual bool Play();
     virtual void Stop();
     virtual ~cScriptPlayerChannelEvent();
+    // Fires the keys reached by currFrame; returns whether keys are left.
+    bool Update(float currFrame, float frameDelta, int& eventBits);
     int GetNextKeyFrame();
     tEventEntry* AddActiveKey(tInSeqEventChannelKey* key);
     void LoadNextScriptKey();

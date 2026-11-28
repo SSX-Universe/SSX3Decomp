@@ -436,6 +436,25 @@ void cScriptPlayerChannelEvent::Stop()
 #endif
 
 INCLUDE_ASM("inseq/inseq", Update__25cScriptPlayerChannelEventffRi);
+#ifdef SKIP_ASM
+bool cScriptPlayerChannelEvent::Update(float currFrame, float frameDelta, int& eventBits)
+{
+    if (mEventFrame != currFrame) {
+        mNumActiveEvents = 0;
+    }
+    while (mpNextKey) {
+        float keyFrame = mpNextKey->frameNum;
+        if (currFrame < keyFrame) {
+            break;
+        }
+        eventBits |= 0x10;
+        AddActiveKey(mpNextKey);
+        mEventFrame = keyFrame;
+        LoadNextScriptKey();
+    }
+    return mpNextKey != 0;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetNextKeyFrame__25cScriptPlayerChannelEvent);
 #ifdef SKIP_ASM
