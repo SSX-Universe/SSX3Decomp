@@ -150,6 +150,12 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_001680B8);
 INCLUDE_ASM("camera/script/scriptcontroller", func_001680C8);
 
 INCLUDE_ASM("camera/script/scriptcontroller", setPose__13cSimpleCameraRC5tPose);
+#ifdef SKIP_ASM
+void cSimpleCamera::setPose(const tPose& pose)
+{
+    Pose = pose;
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_001680F0);
 
