@@ -67,6 +67,12 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_00167EE0);
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167EE8);
 
 INCLUDE_ASM("camera/script/scriptcontroller", getPosition__21cBasicCameraAlgorithm);
+#ifdef SKIP_ASM
+t4Vector cBasicCameraAlgorithm::getPosition()
+{
+    return Position;
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167F00);
 
