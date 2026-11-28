@@ -608,3 +608,12 @@ stride local, a cached loop bound, and the order of the statements before the lo
 - **Tried:** box as a reference, pointer or tMultiNode local; the arguments written inline; the manager as a
   local, const local, reference or the global at each use; a temporary matrix. A matrix local before the call
   is much worse (82% or less).
+
+## cFont::downloadTexture (render/font, 0x00391A48) - 98.90%
+
+`downloadTexture__5cFontPC5SHAPE`. Same behaviour. The only difference: before the second MEM_fill retail
+sets a0 (palette) before a1 (zero); ours sets a1 first.
+
+Tried (about 10): the palette as char, unsigned char, unsigned int or byte-quad array, a local clear inline,
+casts on both arguments, &palette[0], a palette size local, an image size local (much worse). UVScale needs
+a t2Vector local assigned member by member (matches).

@@ -3,6 +3,9 @@
 #include "filesys.h"
 #include "bx/bxstring.h"
 #include "stdio.h"
+#include "bx/memman.h"
+#include "realmem.h"
+#include "shape.h"
 #include "render/graphicsman.h"
 
 INCLUDE_ASM("render/font", __5cFontPCci);
@@ -70,6 +73,41 @@ void cFont::purge()
 #endif
 
 INCLUDE_ASM("render/font", downloadTexture__5cFontPC5SHAPE);
+#ifdef SKIP_ASM
+// 98.90%: two argument moves swapped before the second MEM_fill (see docs/problematic_functions.md).
+// Uploads the font's 4-bit image with a white palette whose alpha ramps from clear to solid.
+void cFont::downloadTexture(const SHAPE* shape)
+{
+    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    int height = 1;
+    do {
+        height <<= 1;
+    } while (!(shape->height < height));
+
+    t2Vector uvScale;
+    uvScale.x = 1.0f / shape->width;
+    uvScale.y = 1.0f / height;
+    UVScale = uvScale;
+
+    char* pixels = new ("FontTemp", 0x100, 0) char[shape->width * height >> 1];
+    char* palette = new ("FontPalTemp", 0x100, 0) char[16 * 4];
+    MEM_fill(pixels, 0, shape->width * height >> 1);
+    MEM_fill(palette, 0, 16 * 4);
+    MEM_copy(pixels, INLINESHAPE_data(shape), shape->width * shape->height >> 1);
+
+    for (int i = 0; i < 16; i++) {
+        palette[i * 4 + 0] = 0x80;
+        palette[i * 4 + 1] = 0x80;
+        palette[i * 4 + 2] = 0x80;
+        palette[i * 4 + 3] = (i << 7) / 15;
+    }
+
+    TextureID = graphics->AddTexture(pixels, FontName, shape->width, height, 0, 0xB, 1, palette,
+                                     static_cast<eGMTexLockType>(0), true, -1);
+    delete[] pixels;
+    delete[] palette;
+}
+#endif
 
 INCLUDE_ASM("render/font", vtextf__5cFontffPCcPc);
 #ifdef SKIP_ASM

@@ -3,7 +3,24 @@
 
 // Stand-in for EA's shape (texture) library, until its real header is reconstructed.
 
-struct SHAPE;
+// One image's header (EA's SHAPE). Only the members used by decompiled code are declared.
+struct SHAPE {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ short width;
+    /* 0x06 */ short height;
+    /* 0x08 */ char Unknown08[0x4];
+    /* 0x0C */ unsigned int Unknown0C; // bit 12: the pixels are at the offset stored at 0x10
+};
+
+// The image's pixels (inline in the PSP build).
+inline const void* INLINESHAPE_data(const SHAPE* shape)
+{
+    const char* data = reinterpret_cast<const char*>(shape + 1);
+    if (shape->Unknown0C & 0x1000) {
+        data = reinterpret_cast<const char*>(shape) + *reinterpret_cast<const int*>(shape + 1);
+    }
+    return data;
+}
 
 // An EA shape (texture) file: its header, then a directory of the images in it. Names from SSX-Library's
 // OldShapeHandler (MagicWord, FileSize, ImageCount, Format; ShapeImage's Shortname and Offset).
