@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,775 | 24.99% |
+| Matching | 3,788 | 25.07% |
 | Partial | 79 | 0.52% |
-| Not started | 11,253 | 74.49% |
+| Not started | 11,240 | 74.40% |
 | **Total** | **15,107** | |
 
-Code matched: 432,520 of 3,330,556 bytes (12.99%).
+Code matched: 432,632 of 3,330,556 bytes (12.99%).
 
 ## Per-file summary
 
@@ -303,13 +303,26 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cSortObjNode_getSortIndex` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_clearComplete` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_collide` | 1 | 0 | 0 | 1 |
+| `_Unknown/cTransformModifier_getAnimMats` | 1 | 0 | 0 | 1 |
+| `_Unknown/cTransformModifier_getMesh` | 1 | 0 | 0 | 1 |
+| `_Unknown/cTransformModifier_getParent` | 1 | 0 | 0 | 1 |
+| `_Unknown/cTransformModifier_hasIntersect` | 1 | 0 | 0 | 1 |
+| `_Unknown/cTransformModifier_intersect` | 1 | 0 | 0 | 1 |
+| `_Unknown/cTransformModifier_isComplete` | 1 | 0 | 0 | 1 |
+| `_Unknown/cTransformModifier_isRootTransformDirty` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_postUpdate` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_render` | 1 | 0 | 0 | 1 |
+| `_Unknown/cTransformModifier_runCollide` | 1 | 0 | 0 | 1 |
+| `_Unknown/cTransformModifier_shouldRebound` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_signal` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_updateIntersectInfo` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_updateOverlapSystem` | 1 | 0 | 0 | 1 |
+| `_Unknown/cTypeObjNode_isType` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTypeObjNode_shouldRebound` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIListBox_getType` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIState_onInputAlways` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIText_getType` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_onInput` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_render2D` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_render3D` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_updateLocale` | 1 | 0 | 0 | 1 |
@@ -3066,31 +3079,59 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cTransformModifier_getAnimMats`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTransformModifier::getAnimMats(tInstanceRecord *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cTransformModifier_getMesh`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTransformModifier::getMesh(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cTransformModifier_getParent`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTransformModifier::getParent(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cTransformModifier_hasIntersect`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTransformModifier::hasIntersect(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cTransformModifier_intersect`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTransformModifier::intersect(cWorldIntersectType &, tIntersectInfo *, int, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cTransformModifier_isComplete`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTransformModifier::isComplete` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cTransformModifier_isRootTransformDirty`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTransformModifier::isRootTransformDirty(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cTransformModifier_postUpdate`
 
@@ -3110,11 +3151,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cTransformModifier_runCollide`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTransformModifier::runCollide(int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cTransformModifier_shouldRebound`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTransformModifier::shouldRebound` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cTransformModifier_signal`
 
@@ -3146,7 +3195,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cTypeObjNode_isType`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTypeObjNode::isType(int) const` | Matching | 100.00% | 16 |
 
 ### `_Unknown/cTypeObjNode_setRootTransformDirty`
 
@@ -3178,7 +3231,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIListBox_getType`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIListBox::getType` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cUIListBox_setShadow`
 
@@ -3278,7 +3335,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIText_getType`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIText::getType` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cUIText_setEllipses`
 
@@ -3358,7 +3419,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIThing_onInput`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::onInput(cUIInput const *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cUIThing_render2D`
 

@@ -51,6 +51,7 @@ public:
     virtual ~cTypeObjNode();
     virtual void update();
     virtual void render();
+    virtual bool isType(int type) const;
     virtual bool shouldRebound();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
