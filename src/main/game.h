@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "common.h"
+#include "util/menu.h"
 #include "fe/fadescreen.h"
 
 class cFlagManager;
@@ -21,6 +22,7 @@ class cWorldSound;
 // build has two player cameras, the PSP one four). Only the members used by decompiled code are declared.
 class cGameViewMan {
 public:
+    cGameViewMan(unsigned int numPlayers);
     ~cGameViewMan();
     bool isStreamReady();
     unsigned int getNumView() const { return m_uiNumView; }
@@ -37,6 +39,7 @@ public:
     /* 0x0C */ int m_GFState; // eGFState
     /* 0x10 */ unsigned int m_uiNumView;
     /* 0x14 */ unsigned int m_uiCurrentView;
+    /* 0x18 */ tRect m_ViewRect[2]; // four in the PSP build
 };
 
 // The running game. Only the members used by decompiled code are declared.

@@ -136,8 +136,8 @@ public:
     virtual void UnknownVirtual07();
     virtual void UnknownVirtual08();
     virtual void UnknownVirtual09();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual11();
+    virtual unsigned int GetScreenWidth();  // slot 10 (PSP name)
+    virtual unsigned int GetScreenHeight(); // slot 11 (PSP name)
     virtual void UnknownVirtual12();
     virtual void UnknownVirtual13();
     virtual void UnknownVirtual14();
