@@ -12,7 +12,7 @@ class cPhysicsModifier {
 public:
     // Inlined into derived constructors; the out-of-line copy is in object/physicsmodifier.
     cPhysicsModifier() { Active = true; }
-    virtual ~cPhysicsModifier();
+    virtual ~cPhysicsModifier() {} // out-of-line copy in object/physicsmodifier
     // Slots 2-4, in the PSP declaration order.
     virtual void update();
     virtual void signal(int signal, float value);

@@ -10,4 +10,7 @@ INCLUDE_ASM("object/physicsmodifier", __16cPhysicsModifier);
 #endif
 
 INCLUDE_ASM("object/physicsmodifier", _$_16cPhysicsModifier);
+#ifdef SKIP_ASM
+// Emitted by #pragma implementation: cPhysicsModifier::~cPhysicsModifier() (inline in the header).
+#endif
 
