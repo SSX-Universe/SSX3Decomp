@@ -317,6 +317,18 @@ INCLUDE_ASM("inseq/inseq", GetNextKeyFrame__25cScriptPlayerChannelBlock);
 INCLUDE_ASM("inseq/inseq", AddActiveKey__25cScriptPlayerChannelBlockP21tInSeqBlockChannelKey);
 
 INCLUDE_ASM("inseq/inseq", LoadNextScriptKey__25cScriptPlayerChannelBlock);
+#ifdef SKIP_ASM
+// Moves on to the next key; there is none after the last.
+void cScriptPlayerChannelBlock::LoadNextScriptKey()
+{
+    if (mNextKeyIndex == mpHeader->numKeys - 1) {
+        mpNextKey = 0;
+    } else {
+        mpNextKey = reinterpret_cast<tInSeqBlockChannelKey*>(reinterpret_cast<char*>(mpNextKey) + mpNextKey->keySize);
+        mNextKeyIndex++;
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", __25cScriptPlayerChannelEvent);
 
