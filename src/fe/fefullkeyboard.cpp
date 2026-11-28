@@ -609,6 +609,30 @@ INCLUDE_ASM("fe/fefullkeyboard", SetNameForKey__14cKeyboardPopupP7cUITexti);
 INCLUDE_ASM("fe/fefullkeyboard", onInputBegin__14cKeyboardPopupP8cUIInput);
 
 INCLUDE_ASM("fe/fefullkeyboard", fillSelectableKeys__14cKeyboardPopup);
+#ifdef SKIP_ASM
+// Allows every key except the unused ones, tab, backslash and the up and down arrows; space only once there
+// is text, if it is disabled for the first character.
+void cKeyboardPopup::fillSelectableKeys()
+{
+    for (int i = 0; i < eKeyboard_Count; i++) {
+        if (m_KeyValues[i] == '*') {
+            setIncludeKey(static_cast<eScreenFullKeyboard>(i), false, eKeyStateType_Both);
+        } else if (i == eKeyboard_TAB || i == eKeyboard_UARROW || i == eKeyboard_DARROW
+                   || i == eKeyboard_BACKSLASH) {
+            setIncludeKey(static_cast<eScreenFullKeyboard>(i), false, eKeyStateType_Both);
+        } else if (i == eKeyboard_SPACE) {
+            if (strlen(mszEditString) && mbDisableForFirst) {
+                setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+            } else {
+                setIncludeKey(static_cast<eScreenFullKeyboard>(i), false, eKeyStateType_Both);
+            }
+        } else {
+            setIncludeKey(static_cast<eScreenFullKeyboard>(i), true, eKeyStateType_Both);
+        }
+    }
+    setIncludeQuickKeyRow(false);
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", setIncludeKey__14cKeyboardPopup19eScreenFullKeyboardb13eKeyStateType);
 #ifdef SKIP_ASM
