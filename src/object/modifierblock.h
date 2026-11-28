@@ -51,6 +51,8 @@ class cUVScrollModifier : public cUVScrollModifierState {
 public:
     cUVScrollModifier(const tAddUVScrollData& data);
     cUVScrollModifier(class cBxReplayFrame* frame);
+    // Builds the texture matrix in mat and returns it.
+    const t4Matrix* getTextureMat(t4Matrix& mat) const;
     void update();
     void signal(int signal, float value);
 };
@@ -85,6 +87,10 @@ public:
     void setTexIndex(int index);
     void setupMaterialRecords();
     int getNumTextures() { return NumTexFlipMaterials; }
+    const tMaterialBlockRecord* getMaterialBlock() const
+    {
+        return reinterpret_cast<const tMaterialBlockRecord*>(&MaterialBlock);
+    }
 
     /* 0x18 */ tInstanceRecord* Instance;
     /* 0x1C */ int NumMaterials;
@@ -102,6 +108,8 @@ struct tModifierBlock {
     void preUpdate();
     void render();
     cTransformModifier* getTransformModifier() { return RootTransform; }
+    const tMaterialBlockRecord* getMaterialBlock() const { return TexFlip ? TexFlip->getMaterialBlock() : 0; }
+    const t4Matrix* getTextureMat(t4Matrix& mat) const { return UVScroll ? UVScroll->getTextureMat(mat) : 0; }
     cMoveNode* getParent()
     {
         if (RootTransform != 0) {

@@ -6,6 +6,7 @@
 #include "wscript/wscriptman.h"
 
 struct tModifierBlock;
+struct tMaterialBlockRecord;
 
 // The settings of a particle burst. Size 0xE0 in the PSP build; the fields aren't needed yet.
 struct tAddParticleData {
@@ -69,6 +70,12 @@ public:
     void addModifierBlock();
     void preUpdateModifierBlock();
     bool hasIntersect() const;
+    virtual void renderModel(const t4Matrix* animMats, int flags);
+    // The modifier block's texture matrix and material block (PSP names).
+    bool hasTextureMat() const;
+    const t4Matrix* getTextureMat(t4Matrix& mat) const;
+    bool hasMaterialBlock() const;
+    const tMaterialBlockRecord* getMaterialBlock() const;
     cTransformModifier* getTransformModifier() const;
     int intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags);
     void transferEffectModifier(cMoveNode* node);
