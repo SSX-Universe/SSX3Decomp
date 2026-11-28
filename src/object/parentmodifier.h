@@ -23,6 +23,10 @@ public:
     cPositionModifier(cBxReplayFrame* data);
     virtual void updateRootTransform();
     virtual void setBoundBox(const tBoundBox& box);
+    virtual const tBoundBox* getBoundBox() const;
+    virtual float getRadius() const;
+    virtual void setRadius(float radius);
+    virtual bool isRootTransformDirty() const;
     virtual void writeToReplayFrame(cBxReplayFrame* frame);
     /* 0x50 */ t4Matrix Transform;
 };

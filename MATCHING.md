@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,840 | 25.42% |
+| Matching | 3,844 | 25.45% |
 | Partial | 79 | 0.52% |
-| Not started | 11,188 | 74.06% |
+| Not started | 11,184 | 74.03% |
 | **Total** | **15,107** | |
 
-Code matched: 434,560 of 3,330,556 bytes (13.05%).
+Code matched: 434,592 of 3,330,556 bytes (13.05%).
 
 ## Per-file summary
 
@@ -600,6 +600,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361588` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361590` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003618F8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361900` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361910` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361930` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361938` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361A50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361F90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369FF0` | 1 | 0 | 0 | 1 |
@@ -18687,7 +18691,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360B38()` | Matching | 100.00% | 8 |
+| `cTransformModifier::updateRootTransform` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360B80`
 
@@ -19079,7 +19083,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00361900`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPositionModifier::isRootTransformDirty(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361908`
 
@@ -19087,15 +19095,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00361910`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPositionModifier::getBoundBox(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361930`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPositionModifier::getRadius(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361938`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPositionModifier::setRadius(float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361988`
 
@@ -26021,6 +26041,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMoveNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 100.00% | 40 |
 | `cMoveNode::signal(int, float)` | Matching | 100.00% | 40 |
 | `cMoveNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 192 |
+| `cPositionModifier::cPositionModifier(t4Vector const &)` | Matching | 100.00% | 88 |
 | `cMoveNode::onCollide(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Matching | 99.98% | 232 |
 | `cMoveNode::setDebounce(float)` | Matching | 99.88% | 32 |
 | `cMoveNode::cMoveNode(int, cBxReplayFrame *)` | Matching | 99.83% | 232 |
@@ -26032,15 +26053,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMoveNode::addParticle(tAddParticleData *)` | Matching | 99.58% | 96 |
 | `cMoveNode::addHalo(tAddHaloData const &)` | Matching | 99.58% | 96 |
 | `cMoveNode::cMoveNode(int, tObjNodeType, tInstanceRecord *)` | Matching | 99.55% | 88 |
-| `cPositionModifier::cPositionModifier(t4Vector const &)` | Matching | 99.55% | 88 |
 | `cMoveNode::renderModel(t4Matrix const *, int)` | Matching | 98.91% | 376 |
 | `cMoveNode::transferFromOld(cInstanceNode *)` | Matching | 98.53% | 272 |
 | `cMoveNode::update` | Matching | 98.44% | 256 |
 | `cMoveNode::restoreOverlapSystem` | Matching | 98.08% | 208 |
 | `cMoveNode::addTransformModifier(cTransformModifier *)` | Matching | 97.50% | 160 |
+| `cPositionModifier::cPositionModifier(cBxReplayFrame *)` | Matching | 97.06% | 136 |
 | `cMoveNode::incFocusCount(tInstanceRecord *)` | Matching | 96.88% | 128 |
 | `cMoveNode::decFocusCount(tInstanceRecord *)` | Matching | 96.88% | 128 |
-| `cPositionModifier::cPositionModifier(cBxReplayFrame *)` | Matching | 96.76% | 136 |
 | `cMoveNode::addParent(tInstanceRecord *, int, t4Vector const &)` | Matching | 96.56% | 128 |
 | `cMoveNode::addRoller(tAddRollerData const &, tIntersectInfo const *, tCollideInfo const *)` | Matching | 96.56% | 128 |
 | `cMoveNode::getFocusCount(void) const` | Matching | 96.15% | 104 |
@@ -26049,12 +26069,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMoveNode::addTexFlipModifier(cTexFlipModifier *)` | Matching | 95.45% | 88 |
 | `cMoveNode::addPhysicsModifier(cPhysicsModifier *)` | Matching | 95.45% | 88 |
 | `cMoveNode::hasFocusCount(void) const` | Matching | 95.45% | 88 |
+| `cPositionModifier::cPositionModifier(t4Matrix const &)` | Matching | 95.45% | 88 |
 | `cMoveNode::~cMoveNode(void)` | Matching | 95.42% | 96 |
 | `cMoveNode::addPosition(t4Matrix const &)` | Matching | 95.42% | 96 |
 | `cMoveNode::addUVScroll(tAddUVScrollData const &)` | Matching | 95.42% | 96 |
 | `cMoveNode::addEffectModifier(cEffectModifier *)` | Matching | 95.00% | 80 |
 | `cMoveNode::addRailModifier(cRailModifier *)` | Matching | 95.00% | 80 |
-| `cPositionModifier::cPositionModifier(t4Matrix const &)` | Matching | 95.00% | 88 |
 | `cMoveNode::addModifierBlock` | Matching | 94.44% | 72 |
 | `cMoveNode::addDebounce(tAddDebounceData const &)` | Matching | 91.67% | 48 |
 | `cMoveNode::hasBoundBox` | Matching | 91.67% | 48 |
