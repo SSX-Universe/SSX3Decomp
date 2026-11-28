@@ -239,6 +239,11 @@ example, when you replace a stub header they included).
 - **`bool` is 4 bytes** with this compiler (loads and stores of `bool` members are `lw`/`sw`).
 - **Inline virtual functions are emitted at the end of the translation unit** that emits the vtable. That's
   why some small methods, such as `cMenuItem::zeroValue`, sit after the rest of a file's code.
+- **Implicit destructors can't be written by hand.** A destructor that only tail-calls the base's (`jal
+  _$_9cMenuItem` with `a0`/`a1` untouched, no vtable store) is the one the compiler generates for a class that
+  declares none. It's emitted in the unit that emits the class's vtable. Writing `~X() {}` adds a vtable
+  store, so leave such `_Unknown` stubs until the class's file is known, then let the class go without a
+  declared destructor.
 - **`for (;;)` and `while (true)` compile differently.** GCC 2.95 lays the loops out differently (one gets
   an entry jump to its test, the other doesn't). If a loop's blocks are in the wrong order, try the other
   form; this took `cInputMapParser::readToken` from 93% to 99.7%.
