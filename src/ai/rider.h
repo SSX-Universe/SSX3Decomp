@@ -210,6 +210,7 @@ class cRider : public cRiderState, public cBeing {
 public:
     unsigned int syncCheckSum(); // a checksum of the rider's pose for network games
     void updateTestSurface(); // empty on the PS2
+    void initPath(bool unknown);
     void updateBoundBox(t4Vector* box);
     void setVelocity(const t4Vector& velocity) { Velocity = velocity; }
     int getLaunchDelaySecs() { return mLaunchDelaySecs; }

@@ -205,6 +205,40 @@ bool cAI::isRaceFinished()
 INCLUDE_ASM("ai/ai", func_0012A2B0);
 
 INCLUDE_ASM("ai/ai", swaploadInjectedPathFile__3cAIUiUiPc);
+#ifdef SKIP_ASM
+bool cAI::swaploadInjectedPathFile(unsigned int worldSectionID, unsigned int fileType, char* data)
+{
+    int section = SSXApp->getGame()->getSectionMan()->getBESectionIDFromWorldSectionID(worldSectionID);
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    // Sections 17 to 21 have one file for free rides and event 11, another for game mode 6.
+    if (section >= 17 && section <= 21) {
+        if (race->getGameMode() == 5 || race->getGameEvent() == 11) {
+            if (fileType != 1) {
+                return false;
+            }
+        } else if (race->getGameMode() == 6) {
+            if (fileType != 2) {
+                return false;
+            }
+        } else if (fileType == 1 || fileType == 2) {
+            return false;
+        }
+    } else if (fileType == 1 || fileType == 2) {
+        return false;
+    }
+    if (section < kLOCATION_DEBUG) {
+        D_004D33A0.purgePaths();
+        D_004D33A0.loadInjectedPaths(data);
+        if (SSXApp->getGame()->getAI()) {
+            for (int i = 0; i < NumberOfRidersAllocated; i++) {
+                Riders[i]->initPath(false);
+            }
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", removeInjectedFile__3cAIUi);
 #ifdef SKIP_ASM
