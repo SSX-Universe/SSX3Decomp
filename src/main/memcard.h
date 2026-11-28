@@ -260,6 +260,7 @@ public:
     void writeSetFileType(tMCFileType type, int player);
     void readSetFileType(tMCFileType type);
     void GetTitleString(int slot, unsigned short* title);
+    void GetDeviceDisplayString(int device, unsigned short* string, int length);
     void GetDeviceFreeString(int device, unsigned short* string);
     void setTitleString(int slot);
     void GetDeviceTotalString(int device, unsigned short* string);

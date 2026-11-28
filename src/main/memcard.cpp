@@ -1864,6 +1864,33 @@ INCLUDE_ASM("main/memcard", func_00241678);
 INCLUDE_ASM("main/memcard", func_002416C0);
 
 INCLUDE_ASM("main/memcard", GetDeviceDisplayString__17cMCOverlayManageriPUsi);
+#ifdef SKIP_ASM
+// A device's name for the selection list, or why it can't be used. length is not used.
+void cMCOverlayManager::GetDeviceDisplayString(int device, unsigned short* string, int length)
+{
+    unsigned short number[256];
+
+    if (mpMemCard->IsAvailable(device)) {
+        if (mpMemCard->IsInvalid(device) || mpMemCard->IsDamaged(device) || mpMemCard->IsWrongDevice(device)) {
+            getDeviceNumberString(number, device);
+            sprintf(string, SSXApp->getFELocale()->getString("kT_MEMOVNotDetectedPS2"), number);
+        } else if (!mpMemCard->IsFormatted(device)) {
+            getDeviceNumberString(number, device);
+            sprintf(string, SSXApp->getFELocale()->getString("kT_MEMOVNotFormattedPS2"), number);
+        } else if (mpMemCard->IsEncodingCorrect(device)) {
+            getDeviceNumberString(number, device);
+            if (strlen(mDevices[device].szName) == 0) {
+                sprintf(string, SSXApp->getFELocale()->getString("kT_MEMMemDevicePS2"), number);
+            } else {
+                strcpy(string, mDevices[device].szName);
+            }
+        }
+    } else {
+        getDeviceNumberString(number, device);
+        sprintf(string, SSXApp->getFELocale()->getString("kT_MEMOVNotDetectedPS2"), number);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", GetDeviceFreeString__17cMCOverlayManageriPUs);
 #ifdef SKIP_ASM
