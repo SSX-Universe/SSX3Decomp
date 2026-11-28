@@ -64,6 +64,7 @@ public:
     ~cGameComm();
     static void destroy();
     void gameExit();
+    bool checkErrors();
     void setFinishRaceAlone();
     void localDisconnected(bool force);
     tGameCommPacket* allocPacket();
@@ -122,7 +123,7 @@ public:
     /* 0x01C */ tGameComm mStateOnCommError;
     /* 0x020 */ unsigned int mFlagsOnCommError; // setCommError packs the session flags into bits 0-10
     /* 0x024 */ int mCheating[2];
-    /* 0x02C */ char Unknown02C[0x4];
+    /* 0x02C */ int Unknown02C; // set when the Unknown094 countdown runs out
     /* 0x030 */ bool mCommError;
     /* 0x034 */ char Unknown034[0x4];
     /* 0x038 */ int LocalEndSec; // when this machine disconnected, in seconds (descriptive name)
@@ -131,8 +132,8 @@ public:
     /* 0x044 */ char Unknown044[0x4];
     /* 0x048 */ bool mAlone;
     // The next three are placed by the PSP statement order in sendPauseCmd (PSP per-player arrays).
-    /* 0x04C */ int mPauseCount;
-    /* 0x050 */ char Unknown050[0xC];
+    /* 0x04C */ int mPauseCount[2];
+    /* 0x054 */ int Unknown054[2]; // per player; checkErrors flags a player at 3
     /* 0x05C */ int mSyncInputDelay;
     /* 0x060 */ int mWaitingTimer;
     /* 0x064 */ int mOverlayTimeout; // PSP 0x9C
@@ -146,13 +147,14 @@ public:
     /* 0x088 */ bool mRemoteExitGame;
     /* 0x08C */ bool mRemoteEndGame;
     /* 0x090 */ int Unknown090; // bit 9 of mFlagsOnCommError
-    /* 0x094 */ int Unknown094; // syncWait clears it after the wait
+    /* 0x094 */ int Unknown094; // a countdown (see checkErrors); syncWait clears it after the wait
     /* 0x098 */ char Unknown098[0x8];
     /* 0x0A0 */ bool mLocalFinishedRace;
     /* 0x0A4 */ bool mRemoteFinishedRace;
     /* 0x0A8 */ int Unknown0A8;
     /* 0x0AC */ bool mLoading; // when set, updateDisplayError does nothing
-    /* 0x0B0 */ char Unknown0B0[0x64];
+    /* 0x0B0 */ float Unknown0B0; // checkErrors reports an error at 3600.0f
+    /* 0x0B4 */ char Unknown0B4[0x60];
     /* 0x114 */ float mNetLatency[2];
     /* 0x11C */ float mLatency;
     /* 0x120 */ int mNumSamples;

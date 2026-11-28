@@ -125,6 +125,61 @@ void cGameComm::updateTimeout()
 #endif
 
 INCLUDE_ASM("network/gamecomm", checkErrors__9cGameComm);
+#ifdef SKIP_ASM
+// Shows the pending error, or looks for a new one: a channel error, a player flagged by one of the counters,
+// a 3600.0f limit or a countdown running out. Returns true when there is an error to deal with.
+bool cGameComm::checkErrors()
+{
+    if (mDisplayError > 0) {
+        updateDisplayError();
+        return true;
+    }
+    if (mError) {
+        return true;
+    }
+    if (mRemoteEndGame) {
+        displayError();
+        return true;
+    }
+    if (cCommSystem::mCommSystem->getError(mChannel)) {
+        setCommError();
+        displayError();
+        return true;
+    }
+    if (Unknown054[0] >= 3) {
+        mCheating[0] = 3;
+        displayError();
+        return true;
+    }
+    if (mPauseCount[0] >= 6) {
+        mCheating[0] = 2;
+        displayError();
+        return true;
+    }
+    if (Unknown054[1] >= 3) {
+        mCheating[1] = 3;
+        displayError();
+        return true;
+    }
+    if (mPauseCount[1] >= 6) {
+        mCheating[1] = 2;
+        displayError();
+        return true;
+    }
+    if (Unknown0B0 >= 3600.0f) {
+        setCommError();
+        displayError();
+        return true;
+    }
+    if (Unknown094 > 0 && --Unknown094 <= 0) {
+        Unknown02C = 1;
+        setCommError();
+        displayError();
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", displayError__9cGameComm);
 #ifdef SKIP_ASM
@@ -422,7 +477,7 @@ void cGameComm::sendPauseCmd(bool pause)
             }
             mPauseMenu[0] = true;
             cmd.mUnPause = 0;
-            mPauseCount++;
+            mPauseCount[0]++;
             mUnPauseTimer = 0;
             mSyncInputDelay = 0;
         } else {
