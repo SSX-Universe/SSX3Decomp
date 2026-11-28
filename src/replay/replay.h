@@ -67,8 +67,15 @@ struct tReplayManSaveHeader {
     /* 0x20 */ eBECharacters PodiumActorList[2];
 };
 
+// Written before an input cache's commands in a saved replay (PSP layout: tReplaySaveType, then the cursor).
+struct tReplayCacheSave {
+    /* 0x0 */ int Type;
+    /* 0x4 */ int RecordCursor;
+};
+
 class cReplay {
 public:
+    void writeInput();
     cReplay();
     ~cReplay();
     cReplayFrame* compareHighlights(int player, cReplayFrame* best, bool positive) const;
@@ -224,7 +231,7 @@ public:
     /* 0x668 */ int WriteFrameCount;
     /* 0x66C */ void* WriteCmdFrame; // tControlCmd* in the PSP build
     /* 0x670 */ int WriteCmdFrameSize;
-    /* 0x674 */ void* WriteCacheSave; // tReplayCacheSave* in the PSP build
+    /* 0x674 */ tReplayCacheSave* WriteCacheSave;
     /* 0x678 */ int WriteSaveSize;
     /* 0x67C */ int WriteRemaining;
     /* 0x680 */ tWriteCheckSum WriteCheckSum;

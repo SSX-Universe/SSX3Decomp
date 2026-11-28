@@ -1,6 +1,8 @@
 #include "common.h"
 #include "realmem.h"
 #include "replay/replay.h"
+#include "replay/replaycache.h"
+#include "huff.h"
 #include "be/be.h"
 #include "ai/ai.h"
 #include "main/game.h"
@@ -125,6 +127,43 @@ void cReplay::writeInputStart()
 #endif
 
 INCLUDE_ASM("replay/replaysaveload", writeInput__7cReplay);
+#ifdef SKIP_ASM
+// Queues the next piece of the input caches: each cache's header, then its commands, Huffman-compressed.
+void cReplay::writeInput()
+{
+    if (WriteCacheSave) {
+        writeSetup(reinterpret_cast<char*>(WriteCacheSave), sizeof(tReplayCacheSave));
+        WriteCacheSave = 0;
+    } else if (WriteCmdFrame) {
+        int options = 0;
+        int size = HUFF_encode(WriteCmdFrame, WriteCmdFrameSize, WriteTmp + 4, &options);
+        *reinterpret_cast<int*>(WriteTmp) = size;
+        writeSetup(WriteTmp, size + 4);
+        WriteCmdFrame = 0;
+    } else if (WriteIndex < WriteIndexMax) {
+        WriteCmdFrame = 0;
+        WriteCacheSave = 0;
+        WriteCmdFrameSize = 0;
+        cReplayCache* cache = InputCache[WriteIndex];
+        if (cache) {
+            WriteCmdFrame = cache->CmdFrame;
+            WriteCmdFrameSize = 0x8000;
+            WriteCacheSave = reinterpret_cast<tReplayCacheSave*>(WriteTmp);
+            WriteCacheSave->Type = 0x11111112;
+            WriteCacheSave->RecordCursor = cache->RecordCursor;
+            WriteIndex++;
+        } else {
+            WriteSrcSize = 0;
+            WriteIndex++;
+            WriteSrc = 0;
+        }
+    } else {
+        WriteState++;
+        WriteSrcSize = 0;
+        WriteSrc = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", writePadStart__7cReplay);
 #ifdef SKIP_ASM
