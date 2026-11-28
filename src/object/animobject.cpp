@@ -93,4 +93,11 @@ void cAnimObjectNode::expire(const bool runScript)
 INCLUDE_ASM("object/animobject", signal__15cAnimObjectNodeif);
 
 INCLUDE_ASM("object/animobject", writeToReplayFrame__15cAnimObjectNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cAnimObjectNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cAnimNode::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(static_cast<cAnimObjectNodeState*>(this)), sizeof(cAnimObjectNodeState));
+}
+#endif
 

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,903 | 25.84% |
+| Matching | 3,904 | 25.84% |
 | Partial | 83 | 0.55% |
-| Not started | 11,121 | 73.61% |
+| Not started | 11,120 | 73.61% |
 | **Total** | **15,107** | |
 
-Code matched: 435,656 of 3,330,556 bytes (13.08%).
+Code matched: 435,736 of 3,330,556 bytes (13.08%).
 
 ## Per-file summary
 
@@ -189,6 +189,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstaterewardslist` | 5 | 0 | 3 | 8 |
 | `input/inputmap` | 5 | 0 | 2 | 7 |
 | `main/gamemodehandler` | 5 | 0 | 13 | 18 |
+| `object/animobject` | 5 | 0 | 5 | 10 |
 | `object/flexrailnode` | 4 | 1 | 21 | 26 |
 | `object/keyframeanim` | 5 | 0 | 1 | 6 |
 | `object/spline3d` | 5 | 0 | 4 | 9 |
@@ -204,7 +205,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `intersect/worldsphtree` | 4 | 0 | 1 | 5 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
-| `object/animobject` | 4 | 0 | 6 | 10 |
 | `object/skybox` | 3 | 1 | 1 | 5 |
 | `online/lobbyman` | 4 | 0 | 208 | 212 |
 | `scripter/datamanager` | 4 | 0 | 0 | 4 |
@@ -25797,12 +25797,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animobject`
 
-4 matching, 0 partial, 6 not started (10 total)
+5 matching, 0 partial, 5 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAnimObjectNode::~cAnimObjectNode(void)` | Matching | 100.00% | 88 |
 | `cAnimObjectNode::expire(bool)` | Matching | 100.00% | 32 |
+| `cAnimObjectNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
 | `cAnimObjectNode::cAnimObjectNode(int, tObjNodeType, tInstanceRecord *, tMakeAnimObjectData const *)` | Matching | 99.11% | 480 |
 | `cAnimObjectNode::cAnimObjectNode(int, cBxReplayFrame *)` | Matching | 96.43% | 112 |
 

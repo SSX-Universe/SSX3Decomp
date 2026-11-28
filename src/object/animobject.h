@@ -38,6 +38,7 @@ public:
     virtual ~cAnimObjectNode();
     virtual void* getNodeState();
     virtual void expire(const bool runScript);
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
 
 #endif /* OBJECT_ANIMOBJECT_H */
