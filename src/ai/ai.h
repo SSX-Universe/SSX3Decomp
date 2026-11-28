@@ -91,6 +91,8 @@ public:
     void forceAIState(tAIState state);
     void commonInit(bool shouldInitHuman);
     void removeInjectedFile(unsigned int worldSectionID);
+    // Replaces the paths with a section's injected path file, if it is the right one for the race.
+    bool swaploadInjectedPathFile(unsigned int worldSectionID, unsigned int fileType, char* data);
     void initFreeride();
     void setRaceRankType(tRaceRankType type);
     void initAIRiders();

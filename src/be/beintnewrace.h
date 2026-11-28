@@ -13,6 +13,7 @@ public:
     cBENewRaceInterface() : cBEInterface(kNoInit) {}
     static cBENewRaceInterface* getThis();
     eBEGameMode getGameMode() const { return static_cast<eBEGameMode>(newRace.cGameMode); }
+    int getGameEvent() const { return newRace.cGameEvent; }
     eBEGamePath getGamePath() const { return static_cast<eBEGamePath>(newRace.cGamePath); }
     bool setGameMode(eBEGameMode mode);
     void setGamePath(eBEGamePath path);
