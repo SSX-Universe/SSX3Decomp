@@ -14,17 +14,17 @@
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
   <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated 2026-11-28</text>
   <text x="24" y="84" class="label">Total matching</text>
-  <text x="616" y="84" class="pct" text-anchor="end">9.86%</text>
+  <text x="616" y="84" class="pct" text-anchor="end">10.00%</text>
   <rect x="24" y="94" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="94" width="58.4" height="18" rx="4" class="done"/>
-  <rect x="82.4" y="94" width="3.4" height="18" class="partial"/>
-  <text x="24" y="130" class="detail">327,632 of 3,322,456 bytes of code matched</text>
+  <rect x="24" y="94" width="59.2" height="18" rx="4" class="done"/>
+  <rect x="83.2" y="94" width="3.4" height="18" class="partial"/>
+  <text x="24" y="130" class="detail">332,360 of 3,322,456 bytes of code matched</text>
   <text x="24" y="158" class="label">Functions</text>
-  <text x="616" y="158" class="pct" text-anchor="end">21.71%</text>
+  <text x="616" y="158" class="pct" text-anchor="end">21.84%</text>
   <rect x="24" y="168" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="168" width="128.5" height="18" rx="4" class="done"/>
-  <rect x="152.5" y="168" width="3.2" height="18" class="partial"/>
-  <text x="24" y="204" class="detail">3,280 of 15,107 functions matched · 81 partial</text>
+  <rect x="24" y="168" width="129.3" height="18" rx="4" class="done"/>
+  <rect x="153.3" y="168" width="3.2" height="18" class="partial"/>
+  <text x="24" y="204" class="detail">3,299 of 15,107 functions matched · 82 partial</text>
   <text x="24" y="232" class="label">Data</text>
   <text x="616" y="232" class="pct" text-anchor="end">17.19%</text>
   <rect x="24" y="242" width="592" height="18" rx="4" class="track"/>
@@ -32,11 +32,11 @@
   <rect x="125.8" y="242" width="0.0" height="18" class="partial"/>
   <text x="24" y="278" class="detail">73,128 of 425,472 bytes of initialised data in C++ (.data, .rodata, .lit4, .sdata)</text>
   <text x="24" y="306" class="label">Function names</text>
-  <text x="616" y="306" class="pct" text-anchor="end">35.61%</text>
+  <text x="616" y="306" class="pct" text-anchor="end">35.65%</text>
   <rect x="24" y="316" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="316" width="210.8" height="18" rx="4" class="done"/>
-  <rect x="234.8" y="316" width="0.0" height="18" class="partial"/>
-  <text x="24" y="352" class="detail">5,380 of 15,107 functions have real names (not func_ placeholders)</text>
+  <rect x="24" y="316" width="211.0" height="18" rx="4" class="done"/>
+  <rect x="235.0" y="316" width="0.0" height="18" class="partial"/>
+  <text x="24" y="352" class="detail">5,385 of 15,107 functions have real names (not func_ placeholders)</text>
   <text x="24" y="380" class="label">Variable names</text>
   <text x="616" y="380" class="pct" text-anchor="end">7.79%</text>
   <rect x="24" y="390" width="592" height="18" rx="4" class="track"/>
