@@ -154,7 +154,7 @@ public:
     void setEffectTexMap(int effect, int textureId) { m_EffectTexMap[effect] = textureId; }
 
     // Retail vtable 0x00493260. Only the slots decompiled code calls are named; the others hold their place.
-    virtual void UnknownVirtual01();
+    virtual ~cGraphicsMan();
     virtual void UnknownVirtual02();
     virtual void UnknownVirtual03();
     virtual void UnknownVirtual04();

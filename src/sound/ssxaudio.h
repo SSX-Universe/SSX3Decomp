@@ -36,6 +36,7 @@ enum eUpdateState { keUpdateState_Unknown = 0 };
 // Unnamed (sound/musicsys, sound/speechsys); see docs/unnamed_symbols.md.
 void func_002B3A98(void* music);
 void func_002B11B0(void* speech, int index);
+void SSXAUDIO_DeInit();
 
 class cSSXAudio {
 public:

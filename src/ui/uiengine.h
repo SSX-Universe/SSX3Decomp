@@ -26,6 +26,7 @@ struct cUIFontEntry {
 
 class cUIFontInterface {
 public:
+    ~cUIFontInterface() { purgeFonts(); }
     cFont* getFont(unsigned char index) { return mFontEntry[index].getFont(); }
     void addFontEntry(int index, char* pFileName, unsigned int hashName);
     cFont* getFontByHashName(unsigned int hashName);

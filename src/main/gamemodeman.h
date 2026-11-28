@@ -21,7 +21,7 @@ public:
     ~cGameModeMan() {}
     static cGameModeMan* getGM();
     // Deletes the mode handlers and the manager.
-    static void purgeGM();
+    void purgeGM();
     void restartHeat();
     // Switches to the mode handler for a game event.
     void initGameMode(int gameEvent);
