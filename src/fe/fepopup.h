@@ -60,6 +60,18 @@ public:
     tPopupElement* getPopupTitle() { return &mtTitle; }
     tPopupElement* getPopupOptionNames(int index);
     tConfirmElement* getPopupConfirmation(int index);
+    void setPopupOptionNames(int index, unsigned int stringID);
+    void setPopupType(int type) { meType = type; }
+    void setDefaultOption(int option) { miDefaultOption = option; }
+    void setPassUpdate(bool passUpdate) { mbPassUpdate = passUpdate; }
+    void setReceivePrevCommand(bool receive) { mbReceivePrev = receive; }
+    void setLayerOffset(int offset) { miLayerOffset = offset; }
+    // Element type 1 is a wide string.
+    void setPopupMessage(const unsigned short* message)
+    {
+        mtMessage.eType = 1;
+        mtMessage.Data = reinterpret_cast<int>(message);
+    }
 
     /* 0x00 */ int meType;
     /* 0x04 */ tPopupElement mtMessage;
@@ -70,7 +82,12 @@ public:
     /* 0x4C */ tPopupElement mtPostPending;
     /* 0x54 */ tConfirmElement mtConfirmation[5];
     /* 0x90 */ int miLayerOffset;
-    /* 0x94 */ char Unknown94[0x2C];
+    /* 0x94 */ char Unknown94[0x4];
+    /* 0x98 */ bool mbPassUpdate;
+    /* 0x9C */ char Unknown9C[0xC];
+    /* 0xA8 */ bool mbReceivePrev;
+    /* 0xAC */ int miDefaultOption;
+    /* 0xB0 */ char UnknownB0[0x10];
     /* 0xC0 */ ePopupBackground meBackgroundType; // PSP 0xB8
     /* 0xC4 */ int miMaxChars;                    // PSP 0xBC
     /* 0xC8 */ // vtable pointer
@@ -221,7 +238,11 @@ public:
 
     static bool mUsePreFE;
 
-    /* 0x34C */ char Unknown34C[0x8C8];
+    /* 0x34C */ char Unknown34C[0x14];
+    /* 0x360 */ unsigned short mDisplayText[800];
+    /* 0x9A0 */ char Unknown9A0[0x258];
+    /* 0xBF8 */ int mNumButtons;
+    /* 0xBFC */ char UnknownBFC[0x18];
 };
 
 #endif /* FE_FEPOPUP_H */
