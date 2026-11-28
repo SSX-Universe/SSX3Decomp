@@ -42,7 +42,25 @@ INCLUDE_RODATA("intersect/worldsphtree", D_0048E590);
 
 INCLUDE_RODATA("intersect/worldsphtree", D_0048E5F0);
 
-INCLUDE_ASM("intersect/worldsphtree", IsInBoxTransformed__C13cWorldSphTreeRC6t3vectT1);
+INCLUDE_ASM("intersect/worldsphtree", IsInBoxTransformed__C13cWorldSphTreeRC8t3VectorT1);
+#ifdef SKIP_ASM
+bool cWorldSphTree::IsInBoxTransformed(const t3Vector& lo, const t3Vector& hi) const
+{
+    t4Vector extent(st->GetRadius(), st->GetRadius(), st->GetRadius(), 0.0f);
+    t4Vector max = st->transCenter + extent;
+    t4Vector min = st->transCenter - extent;
+    if ((lo.x > max.x && min.x < lo.x) || (hi.x < max.x && hi.x < min.x)) {
+        return false;
+    }
+    if ((lo.y > max.y && min.y < lo.y) || (hi.y < max.y && hi.y < min.y)) {
+        return false;
+    }
+    if ((lo.z > max.z && min.z < lo.z) || (hi.z < max.z && hi.z < min.z)) {
+        return false;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldsphtree", GetIdealParam__C13cWorldSphTree);
 #ifdef SKIP_ASM
