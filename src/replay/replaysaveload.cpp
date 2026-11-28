@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "realmem.h"
 #include "replay/replay.h"
 #include "replay/replaycache.h"
@@ -275,6 +276,14 @@ INCLUDE_ASM("replay/replaysaveload", func_00272250);
 
 INCLUDE_ASM("replay/replaysaveload", func_00272258);
 
-INCLUDE_ASM("replay/replaysaveload", __16cReplayHighlight);
+INCLUDE_ASM("replay/replaysaveload", reset__16cReplayHighlight);
+#ifdef SKIP_ASM
+void cReplayHighlight::reset()
+{
+    PlayerId = -1;
+    Frame = 0;
+    MEM_fill(&Stats, 0, sizeof(Stats));
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", func_002722C0);
