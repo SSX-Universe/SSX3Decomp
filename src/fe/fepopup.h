@@ -57,6 +57,7 @@ enum ePopupBackground {
 class cPopupInfo {
 public:
     virtual ~cPopupInfo(); // retail's out-of-line copy is in fe/festatenetmainmenu
+    t3Vector getOffset();
     tPopupElement* getPopupTitle() { return &mtTitle; }
     tPopupElement* getPopupOptionNames(int index);
     tConfirmElement* getPopupConfirmation(int index);
@@ -84,7 +85,7 @@ public:
     /* 0x90 */ int miLayerOffset;
     /* 0x94 */ char Unknown94[0x4];
     /* 0x98 */ bool mbPassUpdate;
-    /* 0x9C */ char Unknown9C[0xC];
+    /* 0x9C */ t3Vector mvOffset;
     /* 0xA8 */ bool mbReceivePrev;
     /* 0xAC */ int miDefaultOption;
     /* 0xB0 */ char UnknownB0[0x10];
