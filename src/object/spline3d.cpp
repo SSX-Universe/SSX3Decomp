@@ -5,6 +5,15 @@
 #include "world/worldcache.h"
 
 INCLUDE_ASM("object/spline3d", init__7cSplineG11tResourceID);
+#ifdef SKIP_ASM
+void cSpline::init(tResourceID splineId)
+{
+    SplineId = splineId;
+    Seg = cObjectInterface::getWorld()->getSplineResource(SplineId)->mpStartSegment;
+    SegNum = 0;
+    Length = calcLength();
+}
+#endif
 
 INCLUDE_ASM("object/spline3d", func_00345248);
 
