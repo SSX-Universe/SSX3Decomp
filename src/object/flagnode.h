@@ -39,6 +39,7 @@ class cFlagSet : public tFlagSetState {
 public:
     cFlagSet();
     void render();
+    void update();
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
     void CreateMesh(tInstanceRecord* instance);
@@ -70,6 +71,7 @@ public:
     virtual void render();
     virtual void writeToReplayFrame(cBxReplayFrame* frame);
     virtual void readFromReplayFrame(cBxReplayFrame* frame);
+    void update();
     void AddFlag(tInstanceRecord* instance, tFlagState* state);
     void RemoveFlag(tInstanceRecord* instance);
 

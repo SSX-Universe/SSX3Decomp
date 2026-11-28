@@ -4,6 +4,9 @@
 #include "render/graphicsman.h"
 #include "object/instancenode.h"
 #include "string.h"
+#include "bx/appman.h"
+#include "bx/bxutil.h"
+#include "util/objectinterface.h"
 
 INCLUDE_ASM("object/flagnode", func_0034AC88);
 
@@ -207,6 +210,42 @@ void cFlagManager::RemoveFlag(tInstanceRecord* instance)
 #endif
 
 INCLUDE_ASM("object/flagnode", update__12cFlagManager);
+#ifdef SKIP_ASM
+// Once a second the wind moves to a new base with a random change of up to the peak's gust strength, kept
+// within 0 to 1; the factor blends towards it. Then every set in use is updated.
+void cFlagManager::update()
+{
+    float gust = 0.15f;
+    switch (cObjectInterface::getPeakNumber()) {
+    case 1:
+        break;
+    case 2:
+        gust = 0.3f;
+        break;
+    case 3:
+        gust = 0.45f;
+        break;
+    }
+    mWindTime += 1.0f / cAppMan::getAppMan()->getTimerHz();
+    if (mWindTime >= 1.0f) {
+        mWindTime -= 1.0f;
+        mWindBase += mWindDelta;
+        mWindDelta = frand(-gust, gust);
+        if (mWindBase + mWindDelta < 0.0f) {
+            mWindDelta = -mWindBase;
+        }
+        if (mWindBase + mWindDelta > 1.0f) {
+            mWindDelta = 1.0f - mWindBase;
+        }
+    }
+    mCurrentWindFactor = mWindBase + mWindDelta * mWindTime;
+    for (int i = 0; i < 15; i++) {
+        if (!mFlagSets[i].Empty()) {
+            mFlagSets[i].update();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", render__12cFlagManager);
 #ifdef SKIP_ASM
