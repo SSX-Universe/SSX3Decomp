@@ -32,6 +32,7 @@ public:
     virtual int frameUpdateEvent(float frame);
     virtual bool updateNode();
     virtual bool hasAnimMats() const;
+    virtual const t4Matrix* getAnimMats();
     virtual float getAnimFrame() const;
 
     // PSP inline.
