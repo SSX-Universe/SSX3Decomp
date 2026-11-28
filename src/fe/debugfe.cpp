@@ -286,7 +286,7 @@ INCLUDE_ASM("fe/debugfe", func_0017D200);
 
 INCLUDE_ASM("fe/debugfe", func_0017D260);
 
-INCLUDE_ASM("fe/debugfe", func_0017D298);
+INCLUDE_ASM("fe/debugfe", __17cDebugLobbyScreen);
 
 INCLUDE_ASM("fe/debugfe", func_0017D3B0);
 
@@ -388,6 +388,40 @@ cDebugFE::~cDebugFE()
 #endif
 
 INCLUDE_ASM("fe/debugfe", load__8cDebugFE);
+#ifdef SKIP_ASM
+void cDebugFE::load()
+{
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual44(0);
+    Font = new ("DebugFont", 0, 0) cFont("data/fonts/debugfnt.sfn", 0);
+    Font->BaseScale = t2Vector(1.6f, 1.6f);
+    Font->Scale = Font->BaseScale;
+    ParticleTID = -1;
+    void* file = FILE_loadz("data/textures/dot.ssh", 0x100);
+    if (file) {
+        SHAPE* shape = static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0));
+        if (shape) {
+            ParticleTID = D_004A5B80->AddTexture(shape, "part", static_cast<eGMTexLockType>(0), true, -1);
+        }
+        delete[] static_cast<char*>(file);
+    }
+    char* menuFile = FILE_load("data/fonts/menu.ssh", 0x100);
+    BoxTID = cGraphicsMan::TheGraphicsMan->AddTexture(static_cast<SHAPE*>(INLINESHAPE_pointer(menuFile, 0)), "menu",
+                                                       static_cast<eGMTexLockType>(0), true, -1);
+    if (menuFile) {
+        delete[] menuFile;
+    }
+    for (int i = 0; i < 2; i++) {
+        Screens[i] = 0;
+    }
+    ActiveScreen = Screens[0] = new ("DebugMenu", 0, 0) cDebugMenuScreen;
+    Screens[1] = new ("LobbyMenu", 0, 0) cDebugLobbyScreen;
+    if (SSXApp->Unknown74) {
+        ActiveScreen = Screens[1];
+    } else {
+        ActiveScreen = Screens[0];
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", gainFocus__8cDebugFE);
 

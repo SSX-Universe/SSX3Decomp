@@ -62,11 +62,21 @@ public:
 // The debug menu's main page. Only the members used by decompiled code are declared.
 class cDebugMenuScreen : public cDebugScreen {
 public:
+    cDebugMenuScreen();
     int getMaxAIRiders(eBEGamePath path, eBEGameMode mode, eBEGameEvent event);
     void setGamePath(int path);
 
     /* 0x0004 */ char Unknown0004[0x8C34];
     /* 0x8C38 */ int LastGamePathGameMode[3]; // PSP 0x8844
+    /* 0x8C44 */ char Unknown8C44[0x4];
+};
+
+// The debug lobby page (class name from the PAL build's mangled template names).
+class cDebugLobbyScreen : public cDebugScreen {
+public:
+    cDebugLobbyScreen();
+
+    /* 0x0004 */ char Unknown0004[0x1C14];
 };
 
 // The debug front end. Only the members used by decompiled code are declared.
@@ -76,6 +86,7 @@ public:
     ~cDebugFE();
     void purge();
     bool loseFocus();
+    void load();
     void update();
 
     // PSP names; the PSP build has one screen.
