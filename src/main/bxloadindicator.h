@@ -6,6 +6,7 @@
 // The loading indicator. Only what decompiled code uses is declared.
 class cBXLoadIndicator {
 public:
+    cBXLoadIndicator();
     void Init(); // PSP name, from the call order in cGame::gainFocus
     void DeInit();
 
