@@ -9,6 +9,8 @@ extern "C" {
 
 int USTR_length(const unsigned short* str);
 void USTR_copy(unsigned short* dest, const unsigned short* src);
+// Copies a wide string into a byte string.
+void USTR_strcpyW(char* dest, const unsigned short* src);
 
 #ifdef __cplusplus
 }

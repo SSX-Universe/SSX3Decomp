@@ -124,6 +124,8 @@ public:
     void updateEdit(bool flag);
     void setScale(cUIText* pText);
     void AddCharacterEdit();
+    // Appends a quick message (the player's own or the default one), cut to the room left.
+    void handleQuickKeyPress(int key);
     void AddAsciiEdit(char ch);
     // Moves the cursor right, staying within the character limit.
     void cursorRight()
