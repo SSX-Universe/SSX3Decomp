@@ -11,7 +11,7 @@
 #include "main/game.h"
 #include "main/sectionman.h"
 
-INCLUDE_ASM("path/pathsys", func_0026A9B0);
+INCLUDE_ASM("path/pathsys", func_0026A9B0__C5cPathRC8t4Vector);
 
 INCLUDE_ASM("path/pathsys", func_0026AA80);
 
@@ -134,6 +134,41 @@ int cPathSys::getNearResetPaths(const t4Vector& position, cAIPath** paths, int m
 INCLUDE_ASM("path/pathsys", getNearAIPaths__C8cPathSysRC8t4VectorPP7cAIPathib);
 
 INCLUDE_ASM("path/pathsys", getNearTrackPaths__C8cPathSysRC8t4VectorPP10cTrackPathi);
+#ifdef SKIP_ASM
+int cPathSys::getNearTrackPaths(const t4Vector& position, cTrackPath** paths, int maxPaths) const
+{
+    int numWanted = NumTrackPaths < maxPaths ? NumTrackPaths : maxPaths;
+    float distances[50];
+    int count = 0;
+    int i;
+
+    for (i = 0; i < NumTrackPaths; i++) {
+        distances[i] = TrackPaths[i].func_0026A9B0(position);
+        if (distances[i] == 0.0f) {
+            distances[i] = 1.0e37f; // taken
+            paths[count] = &TrackPaths[i];
+            count++;
+            if (count == numWanted) {
+                break;
+            }
+        }
+    }
+
+    for (; count < numWanted; count++) {
+        float nearestDistance = distances[0];
+        int nearest = 0;
+        for (i = 1; i < NumTrackPaths; i++) {
+            if (distances[i] < nearestDistance) {
+                nearestDistance = distances[i];
+                nearest = i;
+            }
+        }
+        distances[nearest] = 1.0e37f;
+        paths[count] = &TrackPaths[nearest];
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", loadTrackPaths__8cPathSysPc);
 #ifdef SKIP_ASM

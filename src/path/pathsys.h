@@ -70,6 +70,8 @@ public:
     int getAIPathIndex(const cAIPath* path) const;
     int getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxPaths, bool resetOnly) const;
     int getNearResetPaths(const t4Vector& position, cAIPath** paths, int maxPaths) const;
+    // Fills paths with up to maxPaths track paths: first those position is within, then the nearest others.
+    int getNearTrackPaths(const t4Vector& position, cTrackPath** paths, int maxPaths) const;
 
     /* 0x00 */ int NumStartpoints;
     /* 0x04 */ tPathStartpoint* Startpoints;

@@ -201,3 +201,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   the animation id.
 - replay/playbackman: `D_004A3410` (directory string pointer) and `D_004A3418` (path format pointer), used by the cPlaybackMan constructor to open playback.big.
 - visualfx/avalanche: `D_004D5B70` (2048 tBxVertex, line vertices) and `D_004EDB70` (32 tBxVertex), set up by `cAvalanche::init`.
+- path/pathsys: `func_0026A9B0__C5cPathRC8t4Vector` (cPath member) returns how far a position is from the path bounds (0 inside); cPathSys::getNearTrackPaths ranks the track paths by it.
