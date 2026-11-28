@@ -2,6 +2,7 @@
 #include "refpack.h"
 #include "bx/appman.h"
 #include "world/streamman.h"
+#include "world/worldcache.h"
 #include "bx/memman.h"
 #include <stdio.h>
 
@@ -130,6 +131,53 @@ void cStreamMan::setBandWidthLimit(int bytesPerSecond)
 #endif
 
 INCLUDE_ASM("world/streamman", update__10cStreamMan);
+#ifdef SKIP_ASM
+// Unpacks and processes the chunks that have arrived: one per time slice while the bandwidth is limited.
+void cStreamMan::update()
+{
+    if (!m_bActive) {
+        return;
+    }
+    if (m_bAllocFailed) {
+        if (!processChunk(m_iDecompressSizeLeft, m_pDecompressDataLeft)) {
+            return;
+        }
+    }
+    if (m_bLimitBandWidth) {
+        int tick = TheAppMan->TimerTick;
+        if (m_iLastTimerTick != tick) {
+            m_fTicksLeft -= tick - m_iLastTimerTick;
+            m_iLastTimerTick = tick;
+        }
+        if (m_fTicksLeft > 0.0f) {
+            return;
+        }
+    }
+    unsigned char* chunk = STREAM_get(m_streamHandle);
+    while (chunk) {
+        m_fTicksLeft = m_fTicksPerChunk;
+        // The little-endian size after the chunk's tag counts the 8-byte header.
+        int size = (chunk[7] << 24) | (chunk[6] << 16) | (chunk[5] << 8) | chunk[4];
+        m_iDecompressSizeLeft =
+            decompressChunk(m_pDecompressBuffer, size - 8, reinterpret_cast<const char*>(chunk + 8));
+        STREAM_release(m_streamHandle, chunk);
+        m_pDecompressDataLeft = m_pDecompressBuffer;
+        if (!processChunk(m_iDecompressSizeLeft, m_pDecompressDataLeft)) {
+            m_bAllocFailed = true;
+            return;
+        }
+        if (m_bLimitBandWidth) {
+            break;
+        }
+        chunk = STREAM_get(m_streamHandle);
+    }
+    if (func_003E1530(m_streamHandle)) {
+        mp_WorldCache->signalPageLoadComplete(m_ActiveHull);
+        m_bActive = false;
+        m_ActiveHull = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("world/streamman", decompressChunk__10cStreamManPciPCc);
 #ifdef SKIP_ASM
