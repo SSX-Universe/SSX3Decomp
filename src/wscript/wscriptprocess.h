@@ -10,11 +10,18 @@ namespace luno {
 class cLunoTable;
 }
 class cReplayFramePtr;
+// A task's entry in the world data (PSP layout). Size 0x38.
+struct tWScriptTaskData {
+    /* 0x00 */ unsigned int TaskId;
+    /* 0x04 */ tResourceID TaskScriptId[3];
+    /* 0x10 */ tResourceID EventScriptId[10];
+};
+
 // A process script's entry in the world data. Size 0x40.
 struct tWScriptProcessData {
     /* 0x00 */ unsigned int ProcessId;
     /* 0x04 */ int NumTasks;
-    /* 0x08 */ int Unknown08;  // unnamed in the PSP DWARF
+    /* 0x08 */ tWScriptTaskData* Unknown08; // the NumTasks tasks (unnamed in the PSP DWARF)
     /* 0x0C */ tResourceID ProcessScriptId[3];
     /* 0x18 */ tResourceID EventScriptId[10];
 };
