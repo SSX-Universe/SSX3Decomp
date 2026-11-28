@@ -65,6 +65,9 @@ public:
     // The sum of the segments' lengths.
     float getLength() const;
 
+    // How far position is from the path's bounds, 0 inside them (unnamed; see docs/unnamed_symbols.md).
+    float func_0026A9B0(const t4Vector& position) const;
+
     /* 0x00 */ char Unknown00[0x8];
     /* 0x08 */ int NumNodes;
     /* 0x0C */ char Unknown0C[0xC];
