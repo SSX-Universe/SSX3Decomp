@@ -154,7 +154,7 @@ class cCameraJitterer {
 public:
     cCameraJitterer();
 
-    /* 0x00 */ char Unknown00[0x3C];
+    /* 0x00 */ char Unknown00[0x30]; // PSP size
 };
 
 // An algorithm driven by a script camera. Only the methods used by decompiled code are declared.
@@ -200,8 +200,14 @@ public:
 class cScriptRelativeAlgorithm : public cScriptAlgorithm {
 public:
     cScriptRelativeAlgorithm();
+    virtual tPose getPose(); // keeps the vtable out of other units
 
-    /* 0x30 */ char Unknown30[0x70]; // size 0xA0
+    /* 0x30 */ t4Vector Position;
+    /* 0x40 */ float Roll;
+    /* 0x44 */ float Heading;
+    /* 0x48 */ float Pitch;
+    /* 0x4C */ char Unknown4C[0x24]; // tSSXFrameCameraAlgorithmic FrameInfo in the PSP build
+    /* 0x70 */ cCameraJitterer Jitterer; // size 0xA0
 };
 
 // A camera with a position, pitch and heading. Size 0x40.
