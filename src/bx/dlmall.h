@@ -17,8 +17,8 @@ struct malloc_state {
     /* 0x04 */ malloc_chunk* fastbins[11];
     /* 0x30 */ malloc_chunk* top;
     /* 0x34 */ malloc_chunk* last_remainder;
-    /* 0x38 */ malloc_chunk* bins[2]; // the first of the bins; the unsorted chunks are listed here
-    /* 0x40 */ char Unknown40[0x304];
+    /* 0x38 */ malloc_chunk* bins[192]; // 96 fd/bk pairs; the unsorted chunks are listed in the first
+    /* 0x338 */ unsigned int binmap[3];
     /* 0x344 */ unsigned int trim_threshold;
     /* 0x348 */ unsigned int top_pad;
     /* 0x34C */ unsigned int mmap_threshold;
@@ -26,7 +26,8 @@ struct malloc_state {
     /* 0x354 */ int n_mmaps_max;
     /* 0x358 */ int max_n_mmaps;
     /* 0x35C */ unsigned int pagesize;
-    /* 0x360 */ char Unknown360[0x8];
+    /* 0x360 */ unsigned int morecore_properties; // bit 0: MORECORE isn't contiguous
+    /* 0x364 */ char Unknown364[0x4];
     /* 0x368 */ int sbrked_mem;
     /* 0x36C */ char Unknown36C[0xC];
 };
