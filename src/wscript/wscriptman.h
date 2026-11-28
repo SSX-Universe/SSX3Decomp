@@ -138,6 +138,7 @@ public:
     bool hasOnFocusScript(tInstanceRecord* instance) const;
     void upFocusScript(tInstanceRecord* instance);
     bool isFocusInstance(tInstanceRecord* instance) const;
+    void init();
     void initMissions();
     void runGlobalScripts();
     void setupMissions();

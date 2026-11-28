@@ -34,6 +34,39 @@ cWScriptMan::~cWScriptMan()
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", init__11cWScriptMan);
+#ifdef SKIP_ASM
+void cWScriptMan::init()
+{
+    Inst = 0;
+    Being = 0;
+    CollideInfo = 0;
+    IntersectInfo = 0;
+    CurrentProcess = 0;
+    CurrentTask = 0;
+    TrickDef = 0;
+    LocalMissionCmd = 0;
+    MissionPointsEnable = false;
+    MissionPoints = 0;
+    MissionCountEnable = false;
+    MissionCount = 0;
+    MissionCountMax = 0;
+    MissionTicksEnable = false;
+    MissionTicks = 0;
+    MissionHeightEnable = false;
+    MissionHeight = 0;
+    MissionTrickEnable = false;
+    LocalMissionId = 0xFFFFFFFF;
+    LocalMissionCmdId = 0xFFFFFFFF;
+    MissionPointsGoal = -1;
+    MissionTicksDir = -1;
+    MissionHeightInstId.m_ID = 0xFFFFFFFF;
+    MEM_fill(&MissionTrick, 0, sizeof(MissionTrick));
+    MissionMenuQueue.init();
+    Events.NumEvents = 0;
+    MEM_fill(Events.Events, 0, sizeof(Events.Events));
+    rebuildGlobalTables();
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", purgeGlobalTables__11cWScriptMan);
 #ifdef SKIP_ASM
