@@ -1,4 +1,81 @@
-# File placement plan (scripts/propose_splits.py): 0 of 5038 asm/_Unknown game functions placed
+# File placement plan (scripts/propose_splits.py): 15 of 5038 asm/_Unknown game functions placed
 # why: class = class name, constants = uses that file's constants, callers = only called from that
 # file, july17 = July 17 prototype alignment (--july17), between = lies between functions of that file
+
+gap between object/animobject and object/boostmodifier:
+    0x00341D48 func_00341D48                                                object/animobject  between
+    0x00341E48 func_00341E48                                                object/animobject  between
+    0x00341EC0 func_00341EC0                                                object/animobject  between
+    0x00341F38 func_00341F38                                                object/animobject  between
+    0x00341FC8 expire__15cAnimObjectNodeb                                   object/animobject  class
+    0x00341FE8 func_00341FE8                                                -  
+    0x00342150 func_00342150                                                -  
+    0x003421A0 func_003421A0                                                -  
+    0x003422E8 func_003422E8                                                -  
+    0x00342358 updateNode__15cAnimTeeterNode                                -  
+    0x003424D0 getAnimSpeed__15cAnimTeeterNode                              -  
+    0x00342538 applyForce__15cAnimTeeterNodeRC14tIntersectInfoRC8t4Vector   -  
+    0x00342718 writeToReplayFrame__15cAnimTeeterNodeP14cBxReplayFrame       -  
+
+gap between object/parentmodifier and object/particlenode:
+    0x00357358 func_00357358                                                object/parentmodifier  between
+    0x003573F8 update__15cMagnetModifier                                    object/parentmodifier  class
+    0x00357528 updateRootTransform__15cMagnetModifier                       object/parentmodifier  class
+    0x00357538 intersect__15cMagnetModifierR19cWorldIntersectTypeP14tIntersectInfoii object/parentmodifier  class
+    0x00357660 runCollide__15cMagnetModifieri                               object/parentmodifier  class
+    0x003576D0 writeToReplayFrame__15cMagnetModifierP14cBxReplayFrame       object/parentmodifier  class
+    0x00357750 func_00357750                                                -  
+    0x00357798 func_00357798                                                -  
+    0x00357820 func_00357820                                                -  
+    0x00357848 func_00357848                                                -  
+
+gap between object/railmannode and object/splinemodifier:
+    0x00358C80 __14cAnimComboNodeiP15tInstanceRecordPC18tMakeAnimComboData  object/animcombo  class
+    0x00358DB0 __14cAnimComboNodeiP14cBxReplayFrame                         object/animcombo  class
+    0x00358E50 _$_14cAnimComboNode                                          object/animcombo  class
+    0x00358EB8 func_00358EB8                                                -  
+    0x00358F90 func_00358F90                                                -  
+    0x00358FD0 func_00358FD0                                                -  
+    0x00359030 func_00359030                                                -  
+    0x003590C8 func_003590C8                                                -  
+    0x003590F0 func_003590F0                                                -  
+    0x00359140 func_00359140                                                -  
+    0x00359228 func_00359228                                                -  
+    0x00359270 func_00359270                                                -  
+    0x003592D0 updateNode__14cAnimDeltaNode                                 -  
+    0x003593D0 signal__14cAnimDeltaNodeif                                   -  
+    0x00359410 writeToReplayFrame__14cAnimDeltaNodeP14cBxReplayFrame        -  
+
+gap between object/animdelta and render/bxps2deferman:
+    0x00361E08 getNodeState__14cAnimDeltaNode                               object/animdelta  class
+    0x00361E10 func_00361E10                                                -  
+    0x00361E30 func_00361E30                                                -  
+    0x00361E80 func_00361E80                                                -  
+    0x00361EB8 func_00361EB8                                                -  
+    0x00361F40 func_00361F40                                                -  
+    0x00361F60 func_00361F60                                                -  
+    0x00361F90 func_00361F90__Fv                                            -  
+    0x00361F98 func_00361F98                                                -  
+    0x00362008 func_00362008                                                -  
+    0x00362058 func_00362058                                                -  
+    0x003620C8 func_003620C8                                                -  
+    0x00362120 func_00362120                                                -  
+    0x00362230 func_00362230                                                -  
+    0x00362340 func_00362340                                                -  
+    0x003623A8 func_003623A8                                                -  
+    0x003623D8 func_003623D8                                                -  
+    0x00362448 func_00362448                                                -  
+    0x00362478 func_00362478                                                -  
+    0x003625C0 func_003625C0                                                -  
+    0x00362660 func_00362660                                                -  
+    0x003626D8 func_003626D8                                                -  
+    0x003627A8 func_003627A8                                                -  
+    0x00362978 func_00362978                                                -  
+    0x003629B8 func_003629B8                                                -  
+    0x00362CC8 func_00362CC8                                                -  
+    0x00362DE8 func_00362DE8                                                -  
+    0x00363490 func_00363490                                                -  
+    0x00363C20 func_00363C20                                                -  
+    0x00364050 func_00364050                                                -  
+    0x00364240 func_00364240                                                -  
 

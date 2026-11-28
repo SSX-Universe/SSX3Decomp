@@ -8,3 +8,5 @@ cAnimDeltaNode::~cAnimDeltaNode()
 }
 #endif
 
+INCLUDE_ASM("object/animdelta", getNodeState__14cAnimDeltaNode);
+

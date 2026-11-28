@@ -4128,11 +4128,6 @@ segments:
       - [0x242a30, cpp, _Unknown/func_00341A30]  # needs to be sorted
       - [0x242a50, cpp, _Unknown/func_00341A50]  # needs to be sorted
       - [0x242aa0, cpp, object/animobject]
-      - [0x242d48, cpp, _Unknown/func_00341D48]  # needs to be sorted
-      - [0x242e48, cpp, _Unknown/func_00341E48]  # needs to be sorted
-      - [0x242ec0, cpp, _Unknown/func_00341EC0]  # needs to be sorted
-      - [0x242f38, cpp, _Unknown/func_00341F38]  # needs to be sorted
-      - [0x242fc8, cpp, _Unknown/func_00341FC8]  # needs to be sorted
       - [0x242fe8, cpp, _Unknown/func_00341FE8]  # needs to be sorted
       - [0x243150, cpp, _Unknown/func_00342150]  # needs to be sorted
       - [0x2431a0, cpp, _Unknown/func_003421A0]  # needs to be sorted
@@ -4243,12 +4238,6 @@ segments:
       - [0x256280, cpp, object/movenode]
       - [0x257ff0, cpp, _Unknown/cPositionModifier_updateRootTransform]  # needs to be sorted
       - [0x258000, cpp, object/parentmodifier]
-      - [0x258358, cpp, _Unknown/func_00357358]  # needs to be sorted
-      - [0x2583f8, cpp, _Unknown/func_003573F8]  # needs to be sorted
-      - [0x258528, cpp, _Unknown/func_00357528]  # needs to be sorted
-      - [0x258538, cpp, _Unknown/func_00357538]  # needs to be sorted
-      - [0x258660, cpp, _Unknown/func_00357660]  # needs to be sorted
-      - [0x2586d0, cpp, _Unknown/func_003576D0]  # needs to be sorted
       - [0x258750, cpp, _Unknown/func_00357750]  # needs to be sorted
       - [0x258798, cpp, _Unknown/func_00357798]  # needs to be sorted
       - [0x258820, cpp, _Unknown/func_00357820]  # needs to be sorted
@@ -4257,9 +4246,7 @@ segments:
       - [0x259468, cpp, _Unknown/func_00358468]  # needs to be sorted
       - [0x2594b8, cpp, _Unknown/func_003584B8]  # needs to be sorted
       - [0x2594f0, cpp, object/railmannode]
-      - [0x259c80, cpp, _Unknown/func_00358C80]  # needs to be sorted
-      - [0x259db0, cpp, _Unknown/func_00358DB0]  # needs to be sorted
-      - [0x259e50, cpp, _Unknown/func_00358E50]  # needs to be sorted
+      - [0x259c80, cpp, object/animcombo]
       - [0x259eb8, cpp, _Unknown/func_00358EB8]  # needs to be sorted
       - [0x259f90, cpp, _Unknown/func_00358F90]  # needs to be sorted
       - [0x259fd0, cpp, _Unknown/func_00358FD0]  # needs to be sorted
@@ -4551,7 +4538,6 @@ segments:
       - [0x262d88, cpp, _Unknown/func_00361D88]  # needs to be sorted
       - [0x262d90, cpp, _Unknown/func_00361D90]  # needs to be sorted
       - [0x262de0, cpp, object/animdelta]
-      - [0x262e08, cpp, _Unknown/func_00361E08]  # needs to be sorted
       - [0x262e10, cpp, _Unknown/func_00361E10]  # needs to be sorted
       - [0x262e30, cpp, _Unknown/func_00361E30]  # needs to be sorted
       - [0x262e80, cpp, _Unknown/func_00361E80]  # needs to be sorted

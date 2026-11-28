@@ -145,6 +145,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
 | `object/animnode` | 8 | 0 | 6 | 14 |
+| `object/parentmodifier` | 8 | 0 | 5 | 13 |
 | `object/railmannode` | 7 | 1 | 0 | 8 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
@@ -156,7 +157,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/focusbox` | 7 | 0 | 0 | 7 |
 | `input/padcache` | 7 | 0 | 0 | 7 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
-| `object/parentmodifier` | 7 | 0 | 0 | 7 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `scripter/videngine` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
@@ -218,7 +218,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `network/commchannel` | 3 | 0 | 0 | 3 |
 | `network/dsockchannel` | 3 | 0 | 4 | 7 |
-| `object/animobject` | 3 | 0 | 0 | 3 |
+| `object/animobject` | 3 | 0 | 5 | 8 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `object/skybox` | 3 | 0 | 2 | 5 |
 | `object/uvscrollmodifier` | 3 | 0 | 2 | 5 |
@@ -554,7 +554,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00327808` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00357528` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035CFE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360720` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360730` | 1 | 0 | 0 | 1 |
@@ -737,7 +736,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `movie/ps2/ps2videodriver` | 1 | 0 | 15 | 16 |
-| `object/animdelta` | 1 | 0 | 0 | 1 |
+| `object/animdelta` | 1 | 0 | 1 | 2 |
 | `object/boostmodifier` | 1 | 0 | 1 | 2 |
 | `object/floatingnode` | 1 | 0 | 0 | 1 |
 | `object/physicsmodifier` | 1 | 0 | 1 | 2 |
@@ -17914,26 +17913,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00341D48`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00341E48`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00341EC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00341F38`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00341FC8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00341FE8`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -18274,34 +18253,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00357358`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003573F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00357528`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cMagnetModifier::updateRootTransform` | Matching | 100.00% | 16 |
-
-### `_Unknown/func_00357538`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00357660`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003576D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00357750`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -18323,18 +18274,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_003584B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00358C80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00358DB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00358E50`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -19351,10 +19290,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00361D90`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00361E08`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -25907,9 +25842,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameComm::asyncWriteComplete(void) const` | Matching | 75.00% | 16 |
 | `cGameComm::asyncWrite(void *, int)` | Matching | 75.00% | 16 |
 
+### `object/animcombo`
+
+0 matching, 0 partial, 3 not started (3 total)
+
 ### `object/animdelta`
 
-1 matching, 0 partial, 0 not started (1 total)
+1 matching, 0 partial, 1 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25932,13 +25871,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animobject`
 
-3 matching, 0 partial, 0 not started (3 total)
+3 matching, 0 partial, 5 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cAnimObjectNode::~cAnimObjectNode(void)` | Matching | 99.55% | 88 |
-| `cAnimObjectNode::cAnimObjectNode(int, tObjNodeType, tInstanceRecord *, tMakeAnimObjectData const *)` | Matching | 99.03% | 480 |
-| `cAnimObjectNode::cAnimObjectNode(int, cBxReplayFrame *)` | Matching | 96.07% | 112 |
+| `cAnimObjectNode::~cAnimObjectNode(void)` | Matching | 100.00% | 88 |
+| `cAnimObjectNode::cAnimObjectNode(int, tObjNodeType, tInstanceRecord *, tMakeAnimObjectData const *)` | Matching | 99.11% | 480 |
+| `cAnimObjectNode::cAnimObjectNode(int, cBxReplayFrame *)` | Matching | 96.43% | 112 |
 
 ### `object/animteeter`
 
@@ -26222,11 +26161,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/parentmodifier`
 
-7 matching, 0 partial, 0 not started (7 total)
+8 matching, 0 partial, 5 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cParentModifier::cParentModifier(tInstanceRecord *, int, t4Vector const &)` | Matching | 100.00% | 88 |
+| `cMagnetModifier::updateRootTransform` | Matching | 100.00% | 16 |
 | `cMagnetModifier::cMagnetModifier(tInstanceRecord *, t4Matrix const &, float, float)` | Matching | 99.97% | 120 |
 | `cParentModifier::updateRootTransform` | Matching | 98.48% | 264 |
 | `cParentModifier::cParentModifier(cBxReplayFrame *)` | Matching | 96.67% | 120 |

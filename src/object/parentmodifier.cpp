@@ -100,3 +100,22 @@ cMagnetModifier::cMagnetModifier(tInstanceRecord* instance, const t4Matrix& tran
 }
 #endif
 
+INCLUDE_ASM("object/parentmodifier", func_00357358);
+
+INCLUDE_ASM("object/parentmodifier", update__15cMagnetModifier);
+
+INCLUDE_ASM("object/parentmodifier", updateRootTransform__15cMagnetModifier);
+#ifdef SKIP_ASM
+void cMagnetModifier::updateRootTransform()
+{
+    Transform.setOffset(Offset);
+    RootTransformDirty = false;
+}
+#endif
+
+INCLUDE_ASM("object/parentmodifier", intersect__15cMagnetModifierR19cWorldIntersectTypeP14tIntersectInfoii);
+
+INCLUDE_ASM("object/parentmodifier", runCollide__15cMagnetModifieri);
+
+INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__15cMagnetModifierP14cBxReplayFrame);
+
