@@ -6,6 +6,7 @@
 #include "common.h"
 #include "camera/trigger/cameratriggervolumes.h"
 #include "util/comm/commendian.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_camspline__FPPcRP9cCTSpline);
 
@@ -19,7 +20,32 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00172840);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001728F8);
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_camvolume);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_camvolume__FPPcRP9cCTVolume);
+#ifdef SKIP_ASM
+int get_camvolume(char** buffer, cCTVolume*& volume)
+{
+    unsigned int type;
+    int size = get_uint(buffer, type);
+    switch (type) {
+    case eCTVolumeEllipse: {
+        cCTVolumeEllipse* ellipse = new ("Camera Sphere Trigger", 0, 0) cCTVolumeEllipse;
+        size += get_cCTVolumeEllipse(buffer, *ellipse);
+        volume = ellipse;
+        break;
+    }
+    case eCTVolumeBox: {
+        cCTVolumeBox* box = new ("Camera Box Trigger", 0, 0) cCTVolumeBox;
+        size += get_cCTVolumeBox(buffer, *box);
+        volume = box;
+        break;
+    }
+    default:
+        *buffer -= size;
+        return 0;
+    }
+    return size;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_cCTVolumeEllipse__FPPcR16cCTVolumeEllipse);
 #ifdef SKIP_ASM
@@ -154,17 +180,11 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", __9cCTVolume);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", __16cCTVolumeEllipse);
 #ifdef SKIP_ASM
-cCTVolumeEllipse::cCTVolumeEllipse()
-{
-    Type = eCTVolumeEllipse;
-}
+// cCTVolumeEllipse::cCTVolumeEllipse() is inline in cameratriggervolumes.h; emitted here by the pragma.
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", __12cCTVolumeBox);
 #ifdef SKIP_ASM
-cCTVolumeBox::cCTVolumeBox()
-{
-    Type = eCTVolumeBox;
-}
+// cCTVolumeBox::cCTVolumeBox() is inline in cameratriggervolumes.h; emitted here by the pragma.
 #endif
 
