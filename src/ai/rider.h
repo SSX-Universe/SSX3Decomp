@@ -208,6 +208,18 @@ public:
 
 class cRider : public cRiderState, public cBeing {
 public:
+    // cRider's own virtual slots, 9 to 18 of its vtable (0x459C18). 9 to 16 aren't declared with their real
+    // signatures yet; the base versions of 17 and 18 are empty (see docs/unnamed_symbols.md).
+    virtual void unknownSlot9();
+    virtual void unknownSlot10();
+    virtual void unknownSlot11();
+    virtual void unknownSlot12();
+    virtual void unknownSlot13();
+    virtual void unknownSlot14();
+    virtual void unknownSlot15();
+    virtual void unknownSlot16();
+    virtual void func_00140C70(float speed);  // a wipeout hit the ground at this speed
+    virtual void func_00140C78(float amount); // called while getting up, from 2 down to 0
     unsigned int syncCheckSum(); // a checksum of the rider's pose for network games
     void updateTestSurface(); // empty on the PS2
     void updateBoundBox(t4Vector* box);

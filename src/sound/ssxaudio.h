@@ -41,6 +41,7 @@ class cSSXAudio {
 public:
     void Lift(cRider* rider);
     void Avalanche(bool active);
+    void Land(cRider* rider, float speed);
     bool ReplayMode();
     void StartEvent();
     void BeginAllRiderSound(); // name from the PSP call order in StartEvent

@@ -49,6 +49,33 @@ INCLUDE_ASM("ai/control/wipeoutcontrol", updateGround__15cWipeoutControl);
 INCLUDE_ASM("ai/control/wipeoutcontrol", updateAir__15cWipeoutControl);
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", updateRecover__15cWipeoutControl);
+#ifdef SKIP_ASM
+// 98.99%, see docs/problematic_functions.md: retail keeps the vtable pointer across the frame-percent call.
+// Waits for the getting-up animation, then hands the rider back to the ground controls or into the air.
+void cWipeoutControl::updateRecover()
+{
+    if (IsNewImpact) {
+        IsNewImpact = false;
+        func_00140C70(~LatestImpact);
+        cAudioInterface::bxAudio()->Land(this, 0.0f);
+    }
+    if (RiderHandler->getWipeoutMotionState() == 0) {
+        func_00140C78((1.0f - RiderAnim->getCurrentAnimFramePercent(kSEQR_Body)) * 2.0f);
+    }
+    if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)) {
+        if (RiderHandler->getWipeoutMotionState() == 0) {
+            RiderAnim->play(static_cast<tAIAnimID>(5), false, -1.0f);
+            setControlState(static_cast<eControlState>(0));
+            setMotionState(static_cast<eMotionState>(0));
+        } else {
+            RiderMetrix->evTakeoff(IsRidingFakie != IsGoofyStance, false);
+            RiderAnim->play(static_cast<tAIAnimID>(0x11F), false, -1.0f);
+            setControlState(static_cast<eControlState>(5));
+            setMotionState(static_cast<eMotionState>(1));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", updateStuck__15cWipeoutControl);
 #ifdef SKIP_ASM

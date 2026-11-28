@@ -532,3 +532,13 @@ Tried (about 37 variants): `tResourceID::Invalid()`, `m_ID` with a literal, an u
 locals (the trick from #1952 does not help here), each combined with a direct store, a store through
 `m_pDummyCollideRecord`, local record pointers and an int reference for `CollideModel`. The best variant reaches
 87.22% with a local record pointer, which reads worse.
+
+## cWipeoutControl::updateRecover (ai/control/wipeoutcontrol, 0x0012D848) - 98.99%
+
+`updateRecover__15cWipeoutControl`. Same behaviour. For the second cRider virtual call (slot 18), whose
+argument is itself a call, retail keeps the vtable pointer across `getCurrentAnimFramePercent` and loads
+`0x94` from it; our build keeps the entry's address (an extra `addiu s1, s1, 0x90`). The same difference
+as the racealgorithms partial.
+
+Tried: a `cRider*` local (with and without reading RiderAnim through it), the argument in a local (much
+worse, 81.6%), and `2.0f * (...)` operand order.
