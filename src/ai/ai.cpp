@@ -36,6 +36,40 @@ cAI::~cAI()
 #endif
 
 INCLUDE_ASM("ai/ai", init__3cAI);
+#ifdef SKIP_ASM
+void cAI::init()
+{
+    FocusMan->reset();
+    DangerMan->Reset();
+    IsAIReadyToRace = false;
+    ComputerRidersActive = false;
+    MissionRidersActive = false;
+    NumberOfRidersAllocated = 0;
+    NumberOfPlayersAllocated = 0;
+    NumberOfComputersAllocated = 0;
+    NumberOfActorsAllocated = 0;
+    NumberOfMissionRidersLoaded = 0;
+    CountdownTicksLeft = 0;
+    CurrentAIStateHandler = 0;
+    CurrentAIState = AIS_Null;
+    setAIState(AIS_GameInit);
+    for (int i = 0; i < 6; i++) {
+        Riders[i] = 0;
+    }
+    for (int i = 0; i < 1; i++) {
+        MissionRiders[i] = 0;
+    }
+    for (int i = 0; i < 5; i++) {
+        Computers[i] = 0;
+    }
+    loadAnims();
+    InitPlayers();
+    commonInit(true);
+    for (int i = 0; i < 2; i++) {
+        PodiumActorList[i] = static_cast<eBECharacters>(0);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", initAIRiders__3cAI);
 #ifdef SKIP_ASM

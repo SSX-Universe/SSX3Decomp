@@ -75,6 +75,7 @@ public:
     virtual void update();
     virtual void render();
     virtual void restart(tAIState mode);
+    virtual void InitPlayers();
     void shutdown();
     bool isRaceFinished();
     unsigned int syncCheckSum();
