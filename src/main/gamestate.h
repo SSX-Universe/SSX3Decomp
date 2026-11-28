@@ -31,6 +31,9 @@ public:
 class cGFGateState : public cGameState {
 public:
     virtual ~cGFGateState();
+    // The mangled name takes an argument the PS2 body doesn't use.
+    void gainFocus(int unused);
+    void runScript(unsigned int funcId);
 };
 
 // The state at the start of a track.

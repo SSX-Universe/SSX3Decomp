@@ -99,6 +99,7 @@ public:
     void func_0028F140(int state); // changes the music state (value at 0x6290); see docs/unnamed_symbols.md
     void SetAudioUpdateState(eUpdateState state);
     void CountdownStart();
+    void CountdownBeep(int count);
     void InGameInit();
     void func_0028E888(); // see docs/unnamed_symbols.md
     // Unnamed; see docs/unnamed_symbols.md.
