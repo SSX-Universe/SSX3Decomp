@@ -106,6 +106,9 @@ public:
     void parseScreenFocusLose(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     void parseObjectSetPos(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
     void parseScreenEnd(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseObjectVisible(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseEventAudio(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseScreenStart(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
 
     /* 0x0C */ char* mpBuffer;
     /* 0x10 */ tUIScreenHeader* mpScreenHeader;
