@@ -82,6 +82,7 @@ public:
     virtual ~cFEStateVideoPlayer();
     void setVideoSourceFiles(const char* videoFileName, const char* audioFileName);
     virtual void onDestroyScreen();
+    virtual bool onLoseTransition();
     virtual void onRender2D();
 
     /* 0x048 */ char mVideoFileName[256];
