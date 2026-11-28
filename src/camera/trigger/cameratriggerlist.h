@@ -24,6 +24,9 @@ public:
     virtual void purge(); // slot 1, by the PSP call in cCameraTriggerList::reset
 };
 
+class cCTActionNone : public cCTAction {
+};
+
 // Only the members used by decompiled code are declared.
 class cCTActionBoundedCam : public cCTAction {
 public:
@@ -38,6 +41,7 @@ public:
 struct tCameraTrigger;
 
 // Each reads one object from a buffer and advances it; the read functions return 0 on success.
+int get_cCTActionNone(char** buffer, cCTActionNone& action);
 int readTrigger(char** buffer, tCameraTrigger*& trigger, int version);
 int readVolume(char** buffer, cCTVolume*& volume, int version);
 bool get_camaction(char** buffer, cCTAction*& action);
