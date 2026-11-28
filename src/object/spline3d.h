@@ -49,6 +49,7 @@ public:
     float getLength() const { return Length; }
     cSplineSegment* getStartSegment() { return Seg->getStartSegment(); }
     int getNumSegments() { return Seg->getNumSegments(); }
+    void init(tResourceID splineId);
     float calcLength();
     void writeToReplayFrame(cBxReplayFrame* data);
     void readFromReplayFrame(cBxReplayFrame* data);

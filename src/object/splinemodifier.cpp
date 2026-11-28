@@ -7,6 +7,7 @@
 #include "object/instancenode.h"
 #include "realmem.h"
 #include "intersect/bxnash.h"
+#include "eamath.h"
 
 INCLUDE_ASM("object/splinemodifier", func_00359460);
 
@@ -74,6 +75,46 @@ void cSplineModifier::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/splinemodifier", __20cMultiSplineModifierRC19tAddMultiSplineDataP15tInstanceRecord);
+#ifdef SKIP_ASM
+cMultiSplineModifier::cMultiSplineModifier(const tAddMultiSplineData& data, tInstanceRecord* instance)
+{
+    Instance = instance;
+    Spline.SplineId.m_ID = 0xFFFFFFFF;
+    Spline.Seg = 0;
+    Spline.SegNum = 0;
+    Spline.Length = 0.0f;
+    Radius = 0.0f;
+    NumModels = data.NumModels;
+    OrientType = data.Orient;
+    HeadTweak = deg2rad(data.Heading);
+    Spline.init(data.SplineId);
+    setSpeed(data.Speed);
+    // Backwards movement starts at the far end.
+    if (data.Speed >= 0.0f) {
+        OffsetDistance = 0.0f;
+    } else {
+        OffsetDistance = Spline.Length;
+    }
+    DrawPath = data.DrawSpline != 0;
+    Colour = tARGB(data.ColourA, data.ColourR, data.ColourG, data.ColourB);
+    if (data.StartDistance != 0.0f) {
+        OffsetDistance = data.StartDistance;
+    }
+    if (OffsetDistance < 0.0f || OffsetDistance > Spline.Length) {
+        OffsetDistance = 0.0f;
+    }
+    allocNodes();
+    allocInstances();
+    setupNodes();
+    updateNodes();
+    setupOverlapSystem();
+    if (Instance->m_iFlags & 0x100) {
+        FocusCount = 1;
+    } else {
+        FocusCount = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", __20cMultiSplineModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
