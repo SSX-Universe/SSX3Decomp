@@ -391,13 +391,14 @@ no better than 93.98%).
   vector is read back from memory), nested blocks and local order (these fixed the stack slots), store order of
   the factor's components, `scale *= s` before and after.
 
-## visualfx/splashfx: render__5tDropR8t2Vector (64.79%; 76.47% before -fforce-addr)
+## visualfx/splashfx: render__5tDropR8t2Vector (71.87%; 76.47% before -fforce-addr)
 
 Same behaviour as retail. What differs: the argument set-up for the cGraphicsMan slot 79 quad draw is scheduled
 differently (retail loads D_004A5B80 after the position loads and before the stores, and multiplies by the
 degrees-to-radians factor in the call delay slot), so registers shift (4 bytes shorter). Tried: fade in its
 own variable or reused, rotation in a local or inline in the call, t4Vector built in a local, from a
 t2Vector local or from mPosition + offset, graphics manager pointers in locals.
+Under -fforce-addr (Opus 2): computing the rotation before the colour fade gives 71.87% (inline it was 64.79%). What is left: retail loads D_004A5B80 late (after the position loads), which leaves a7 free for this, and does the deg2rad multiply in the call delay slot. Ours loads D_004A5B80 early into a7 and keeps this in t4. Tried: a t2Vector or t4Vector position local, deg2rad in a local, offset + mPosition.
 
 ## cDynamicColourEmitter::update (render/particle, 0x003717C0) - 97.43%
 

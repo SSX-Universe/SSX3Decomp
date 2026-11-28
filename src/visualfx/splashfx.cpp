@@ -20,20 +20,20 @@ INCLUDE_ASM("visualfx/splashfx", update__5tDropf);
 
 INCLUDE_ASM("visualfx/splashfx", render__5tDropR8t2Vector);
 #ifdef SKIP_ASM
-// 64.79% under -fforce-addr (76.47% before): scheduling differs; see docs/problematic_functions.md.
+// 71.87% under -fforce-addr (76.47% before): scheduling differs; see docs/problematic_functions.md.
 void tDrop::render(t2Vector& offset)
 {
     static t2Vector zero(0.0f, 0.0f);
     static t2Vector one(1.0f, 1.0f);
 
     float time = mAge / mDeath;
+    float rotation = mRotation + time * mRotationChangeOverLifetime;
     tARGB colour = mColour;
     colour.A *= 1.0f - time * time;
 
     cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(0x42), 0);
 
-    D_004A5B80->UnknownVirtual79(t4Vector(mPosition + offset, 0.0f, 1.0f), mSize, zero, one, colour, 1,
-                                 deg2rad(mRotation + time * mRotationChangeOverLifetime));
+    D_004A5B80->UnknownVirtual79(t4Vector(mPosition + offset, 0.0f, 1.0f), mSize, zero, one, colour, 1, deg2rad(rotation));
 }
 #endif
 
