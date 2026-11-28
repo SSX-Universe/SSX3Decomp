@@ -175,6 +175,7 @@ public:
     int getBeing() const { return Being; }
     bool isFunc(unsigned int sectionId, unsigned int funcId) const;
     void purgeGlobalTables();
+    void rebuildGlobalTables();
     void unloadSection(unsigned int sectionId);
     void activeSection(unsigned int sectionId);
     void purgeMissions();
