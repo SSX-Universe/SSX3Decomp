@@ -85,6 +85,7 @@ public:
     void writeHeaderStart();
     void writeHeader();
     void writeFramesStart();
+    void updateCameraSelect();
     void setupReplayCameras();
     void setupGameCamerasOnExitInstantReplay();
     void setupGameCamerasOnExitReplay();

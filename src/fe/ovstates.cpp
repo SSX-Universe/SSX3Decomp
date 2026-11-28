@@ -11,6 +11,7 @@
 #include "main/ssxapp.h"
 #include "fe/felocale.h"
 #include "ui/uitext.h"
+#include "ui/uithing.h"
 #include "ui/uithread.h"
 #include "util/bxustr.h"
 #include <stdio.h>
@@ -222,6 +223,46 @@ int cOVState_REPLAY::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned in
 INCLUDE_ASM("fe/ovstates", onInputBegin__15cOVState_REPLAYP8cUIInput);
 
 INCLUDE_ASM("fe/ovstates", onUpdate__15cOVState_REPLAY);
+#ifdef SKIP_ASM
+// Slides the bottom bar between its limits and shows the help text that fits where it stops.
+void cOVState_REPLAY::onUpdate()
+{
+    cOVState::onUpdate();
+    mBottom_y += mBottom_ydiff;
+    if (mBottom_y <= mMinBottom_y) {
+        mBottom_y = mMinBottom_y;
+        mBottom_ydiff = 0;
+    } else if (mBottom_y >= mMaxBottom_y) {
+        mBottom_y = mMaxBottom_y;
+        mBottom_ydiff = 0;
+    }
+    if (mBottom_y == mMinBottom_y) {
+        showObjSafe("hidehelp");
+        hideObjSafe("showhelp");
+    } else if (mBottom_y == mMaxBottom_y) {
+        hideObjSafe("hidehelp");
+        showObjSafe("showhelp");
+    } else {
+        hideObjSafe("hidehelp");
+        hideObjSafe("showhelp");
+    }
+    cUIThing* bottom = mpScreen->getObjectByHashName(GetHashValue32("bottom"));
+    t3Vector position;
+    bottom->getPosition(position);
+    position.y = mBottom_y;
+    bottom->setPosition(position);
+    if (mShowPopupMenu) {
+        showObjSafe("ReplayMenuPopup");
+    } else {
+        hideObjSafe("ReplayMenuPopup");
+    }
+    if (!mShowPopupMenu) {
+        SSXApp->getGame()->getReplay()->updateCameraSelect();
+    }
+    setupCameraName();
+    setupTicker();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", setupCameraName__15cOVState_REPLAY);
 #ifdef SKIP_ASM

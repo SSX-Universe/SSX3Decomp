@@ -73,10 +73,16 @@ class cOVState_REPLAY : public cOVState {
 public:
     virtual void onWidgetCreate(cUIThing* thing);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+    virtual void onUpdate();
     void setupTicker();
     void setupCameraName();
 
-    /* 0x9C */ bool mShowPopupMenu; // PSP 0x90
+    /* 0x9C */ bool mShowPopupMenu;  // PSP 0x90
+    /* 0xA0 */ bool mTimeLineHidden; // PSP 0x91
+    /* 0xA4 */ int mBottom_y;        // PSP 0x94
+    /* 0xA8 */ int mBottom_ydiff;    // PSP 0x98
+    /* 0xAC */ int mMinBottom_y;     // PSP 0x9C
+    /* 0xB0 */ int mMaxBottom_y;     // PSP 0xA0
 };
 
 #endif /* FE_OVSTATES_H */
