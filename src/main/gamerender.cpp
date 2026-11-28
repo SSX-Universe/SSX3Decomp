@@ -226,21 +226,21 @@ INCLUDE_ASM("main/gamerender", func_00244520);
 
 INCLUDE_ASM("main/gamerender", func_00244528__Fv);
 
-INCLUDE_ASM("main/gamerender", func_00244530);
+INCLUDE_ASM("main/gamerender", riderCheckpointHit__16cGameModeHandlerii);
 
-INCLUDE_ASM("main/gamerender", func_00244538__Fv);
+INCLUDE_ASM("main/gamerender", riderGateHit__16cGameModeHandlerii);
 
-INCLUDE_ASM("main/gamerender", func_00244540__Fv);
+INCLUDE_ASM("main/gamerender", raceFinish__16cGameModeHandleri);
 
-INCLUDE_ASM("main/gamerender", func_00244548);
+INCLUDE_ASM("main/gamerender", getHeatScore__16cGameModeHandlerii);
 
-INCLUDE_ASM("main/gamerender", func_00244550__Fv);
+INCLUDE_ASM("main/gamerender", writeToReplayFrame__16cGameModeHandlerP15cReplayFramePtr);
 
-INCLUDE_ASM("main/gamerender", func_00244558__Fv);
+INCLUDE_ASM("main/gamerender", readFromReplayFrame__16cGameModeHandlerP15cReplayFramePtr);
 
-INCLUDE_ASM("main/gamerender", func_00244560);
+INCLUDE_ASM("main/gamerender", _$_19cGMFreestyleHandler);
 
-INCLUDE_ASM("main/gamerender", func_00244590);
+INCLUDE_ASM("main/gamerender", _$_14cGMRaceHandler);
 
 INCLUDE_ASM("main/gamerender", func_002445C0);
 
@@ -250,15 +250,15 @@ INCLUDE_ASM("main/gamerender", func_00244620__Fv);
 
 INCLUDE_ASM("main/gamerender", func_00244628__Fv);
 
-INCLUDE_ASM("main/gamerender", func_00244630);
+INCLUDE_ASM("main/gamerender", _$_18cGMFreerideHandler);
 
-INCLUDE_ASM("main/gamerender", func_00244660);
+INCLUDE_ASM("main/gamerender", _$_14cGMTimeHandler);
 
-INCLUDE_ASM("main/gamerender", func_00244690);
+INCLUDE_ASM("main/gamerender", _$_19cGMRivalTimeHandler);
 
-INCLUDE_ASM("main/gamerender", func_002446C0);
+INCLUDE_ASM("main/gamerender", _$_20cGMRivalPointHandler);
 
-INCLUDE_ASM("main/gamerender", func_002446F0);
+INCLUDE_ASM("main/gamerender", _$_15cGMPointHandler);
 
 INCLUDE_ASM("main/gamerender", func_00244720);
 

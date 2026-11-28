@@ -186,23 +186,23 @@ INCLUDE_RODATA("main/gamemode", D_0047CB60);
 
 INCLUDE_RODATA("main/gamemode", D_0047CBD8);
 
-INCLUDE_RODATA("main/gamemode", D_0047CC60);
+INCLUDE_RODATA("main/gamemode", _vt$15cGMPointHandler);
 
-INCLUDE_RODATA("main/gamemode", D_0047CCC8);
+INCLUDE_RODATA("main/gamemode", _vt$20cGMRivalPointHandler);
 
-INCLUDE_RODATA("main/gamemode", D_0047CD30);
+INCLUDE_RODATA("main/gamemode", _vt$19cGMRivalTimeHandler);
 
-INCLUDE_RODATA("main/gamemode", D_0047CD98);
+INCLUDE_RODATA("main/gamemode", _vt$14cGMTimeHandler);
 
-INCLUDE_RODATA("main/gamemode", D_0047CE00);
+INCLUDE_RODATA("main/gamemode", _vt$18cGMFreerideHandler);
 
 INCLUDE_RODATA("main/gamemode", D_0047CE68);
 
 INCLUDE_RODATA("main/gamemode", D_0047CED0);
 
-INCLUDE_RODATA("main/gamemode", D_0047CF38);
+INCLUDE_RODATA("main/gamemode", _vt$14cGMRaceHandler);
 
-INCLUDE_RODATA("main/gamemode", D_0047CFA0);
+INCLUDE_RODATA("main/gamemode", _vt$19cGMFreestyleHandler);
 
 INCLUDE_ASM("main/gamemode", restorePreviousHeat__12cGameModeMan);
 #ifdef SKIP_ASM

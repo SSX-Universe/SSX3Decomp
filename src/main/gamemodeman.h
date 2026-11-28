@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+class cReplayFramePtr;
+
 // The rules of one game mode. Only the virtuals used by decompiled code are declared; the vtable pointer is
 // at 0x0 on the PS2.
 class cGameModeHandler {
@@ -13,6 +15,12 @@ public:
     virtual void unknownSlot4();
     virtual void unknownSlot5();
     virtual bool riderCheckpointHit(int aiIndex, int checkpoint); // slot 6
+    // Slots 7-11 (PSP names and order; the PS2 has no getEventGoal and later slots).
+    virtual void riderGateHit(int aiIndex, int gate);
+    virtual void raceFinish(int aiIndex);
+    virtual int getHeatScore(int aiIndex, int heat);
+    virtual void writeToReplayFrame(cReplayFramePtr* frame);
+    virtual void readFromReplayFrame(cReplayFramePtr* frame);
 };
 
 // Runs the current game mode. Only the members used by decompiled code are declared.
