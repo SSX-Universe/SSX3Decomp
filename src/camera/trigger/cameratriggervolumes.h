@@ -49,7 +49,7 @@ enum eCTVolumeType {
 class cCTVolume : public cCTObject {
 public:
     cCTVolume() {}
-    virtual void boundBox(tBoundBox& box) = 0;
+    virtual tBoundBox boundBox() = 0; // by value: cCameraTriggerMan::purge
     virtual bool containsPoint(const t4Vector& point) = 0;
     virtual t4Vector getBoundaryPointClosestTo(const t4Vector& point, const float distance);
 
@@ -63,7 +63,7 @@ public:
     {
         Type = eCTVolumeEllipse;
     }
-    virtual void boundBox(tBoundBox& box);
+    virtual tBoundBox boundBox();
     virtual bool containsPoint(const t4Vector& point);
 };
 
@@ -74,7 +74,7 @@ public:
     {
         Type = eCTVolumeBox;
     }
-    virtual void boundBox(tBoundBox& box);
+    virtual tBoundBox boundBox();
     virtual bool containsPoint(const t4Vector& point);
 };
 
