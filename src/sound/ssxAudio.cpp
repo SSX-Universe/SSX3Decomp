@@ -1,4 +1,5 @@
 #include "common.h"
+#include "sound/bankmanager.h"
 #include "sound/ssxaudio.h"
 #include "sound/audiointerface.h"
 #include "main/ssxapp.h"
@@ -68,6 +69,23 @@ INCLUDE_ASM("sound/ssxAudio", InGameInit__9cSSXAudio);
 INCLUDE_ASM("sound/ssxAudio", InGameDeInit__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxAudio", InGamePurge__9cSSXAudio);
+#ifdef SKIP_ASM
+// Cancels pending loads and unloads every bank but 13.
+void cSSXAudio::InGamePurge()
+{
+    func_002A6F38();
+    (*Unknown118)->ASYNCSYS_CancelAll();
+    for (int i = 0; i < 17; i++) {
+        if (i != 13) {
+            (*Unknown118)->BANK_UnLoad(i);
+        }
+    }
+    (*Unknown118)->BANK_DeallocMem(3);
+    (*Unknown118)->BANK_DeallocMem(12);
+    (*Unknown118)->ASYNCSYS_DeInit();
+    func_0029F5E0();
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", func_00286CA8);
 
