@@ -52,10 +52,17 @@ enum eSectionManMode {
     kSMMode_Num = 8,
 };
 
+// A location's default section mode (PSP layout).
+struct tLocationModeMap {
+    /* 0x0 */ eBELocationID LocationID;
+    /* 0x4 */ eSectionManMode Mode;
+};
+
 class cSectionMan {
 public:
     void preLoadMode();
     bool isLoaded(eBELocationID location);
+    void load(eBELocationID location, eSectionManMode mode);
     void activate(eBELocationID location, eSectionManMode mode);
     // Whether the location is loaded and activated (PS2 only; no PSP name).
     bool func_0022D390(eBELocationID location);
@@ -64,6 +71,7 @@ public:
     void changeMode();
     void setSky(eBELocationID location);
     static tLocationMap mLocationMap[23];
+    static tLocationModeMap mLocationModeMap[];
     static tSectionMap mSectionMap[];
 
     int getWorldSectionIDFromBELocationID(eBELocationID location);

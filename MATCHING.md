@@ -12,8 +12,8 @@ Snapshot as of 2026-11-28.
 | | Count | % of total |
 |---|---|---|
 | Matching | 3,487 | 23.08% |
-| Partial | 95 | 0.63% |
-| Not started | 11,525 | 76.29% |
+| Partial | 96 | 0.64% |
+| Not started | 11,524 | 76.28% |
 | **Total** | **15,107** | |
 
 Code matched: 368,424 of 3,322,488 bytes (11.09%).
@@ -52,7 +52,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/particle` | 27 | 2 | 17 | 46 |
 | `wscript/wscriptprocess` | 29 | 0 | 17 | 46 |
 | `ai/computer` | 28 | 0 | 47 | 75 |
-| `main/sectionman` | 27 | 0 | 4 | 31 |
+| `main/sectionman` | 27 | 1 | 3 | 31 |
 | `object/objnode` | 27 | 0 | 2 | 29 |
 | `ai/rideranim` | 26 | 0 | 8 | 34 |
 | `network/gamecomm` | 25 | 1 | 11 | 37 |
@@ -7745,7 +7745,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/sectionman`
 
-27 matching, 0 partial, 4 not started (31 total)
+27 matching, 1 partial, 3 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7772,6 +7772,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSectionMan::removeActiveEvent(tSectionManEvent *, tSectionManEvent *)` | Matching | 95.45% | 88 |
 | `cSectionMan::initEventPool` | Matching | 95.00% | 80 |
 | `cSectionMan::func_0022D390(eBELocationID)` | Matching | 94.44% | 72 |
+| `cSectionMan::load(eBELocationID, eSectionManMode)` | Partial | 92.90% | 480 |
 | `cSectionMan::cSectionMan(cGame *)` | Matching | 91.67% | 48 |
 | `cSectionMan::~cSectionMan(void)` | Matching | 90.00% | 40 |
 | `cSectionMan::loadMode(eSectionManMode)` | Matching | 90.00% | 40 |

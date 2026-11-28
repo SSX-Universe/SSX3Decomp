@@ -61,6 +61,48 @@ void cSectionMan::init()
 #endif
 
 INCLUDE_ASM("main/sectionman", load__11cSectionMan13eBELocationID15eSectionManMode);
+#ifdef SKIP_ASM
+// Unloads every section the location does not use (the transport section 43 and the skies 44-48 stay),
+// then queues the location's sections, its sky (49, the first section past the loop, means none) and its
+// transport section, and loads the mode. The PS2 section IDs end before the PSP's, so they are numbers here.
+// 92.90%: same behaviour, register allocation differs (see docs/problematic_functions.md).
+void cSectionMan::load(eBELocationID location, eSectionManMode mode)
+{
+    eSectionManMode newMode = mode == kSMMode_Default ? mLocationModeMap[location].Mode : mode;
+    int sky = mLocationMap[location].iBESkySectionID < 0 ? 49 : mLocationMap[location].iBESkySectionID;
+    for (int id = 0; id < 50; id++) {
+        bool unload = true;
+        for (int i = 0; i < mLocationMap[location].iNumSection; i++) {
+            if (id == mLocationMap[location].iBESectionID[i]) {
+                unload = false;
+                break;
+            }
+        }
+        if (static_cast<unsigned int>(id - 44) <= 4) {
+            unload = false;
+        }
+        if (id == 43) {
+            unload = false;
+        }
+        if (unload) {
+            unloadSection(static_cast<eBESectionID>(id));
+        }
+    }
+    mBELocationID = location;
+    mbLocationIsActivated = false;
+    for (int i = 0; i < mLocationMap[location].iNumSection; i++) {
+        loadSection(static_cast<eBESectionID>(mLocationMap[location].iBESectionID[i]));
+    }
+    if (sky != 49) {
+        m_bTriggerSkySwap = false;
+        loadSection(static_cast<eBESectionID>(sky));
+    }
+    if (mLocationMap[location].iBETransportSectionID >= 0) {
+        loadSection(static_cast<eBESectionID>(mLocationMap[location].iBETransportSectionID));
+    }
+    loadMode(newMode);
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", activate__11cSectionMan13eBELocationID15eSectionManMode);
 
