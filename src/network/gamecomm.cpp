@@ -12,6 +12,7 @@
 #include "be/be.h"
 #include "be/beintnetwork.h"
 #include "thread.h"
+#include "realmem.h"
 
 INCLUDE_ASM("network/gamecomm", construct__9cGameCommii);
 #ifdef SKIP_ASM
@@ -180,8 +181,35 @@ void cGameComm::updateDisplayError()
 INCLUDE_ASM("network/gamecomm", checkActive__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", readPacket__9cGameCommiPvi);
+#ifdef SKIP_ASM
+int cGameComm::readPacket(int type, void* pData, int size)
+{
+    if (mError) {
+        return 0;
+    }
+    func_00257CD8();
+    tGameCommQueue& queue = mReadQueue[type];
+    if (!queue.empty()) {
+        tGameCommPacket* packet = queue.mQueue[queue.mTail++ % 32];
+        int dataSize = packet->mHeader.mSize - sizeof(tGameCommHeader);
+        MEM_copy(pData, packet->mData, dataSize);
+        freePacket(packet);
+        if (type == 0) {
+            mSyncInputDelay = 0;
+            mWaitingTimer = 0;
+            Unknown0A8 = 0;
+            mWaitingMessage = false;
+        }
+        if (Unknown094 > 0) {
+            func_00258870(0x708, 0);
+        }
+        return dataSize;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("network/gamecomm", func_00257CD8);
+INCLUDE_ASM("network/gamecomm", func_00257CD8__9cGameComm);
 
 INCLUDE_ASM("network/gamecomm", updateWriteQueue__9cGameComm);
 #ifdef SKIP_ASM

@@ -72,8 +72,10 @@ public:
     bool asyncWriteComplete() const;
     void asyncRead(void* pData, int size);
     void asyncReadUpdate();
-    // Takes the next received packet of this type; false if there is none. (No player ID on the PS2.)
-    bool readPacket(int type, void* pData, int size);
+    // Takes the next received packet of this type and returns its data size; 0 if there is none. (No player ID
+    // on the PS2.)
+    int readPacket(int type, void* pData, int size);
+    void func_00257CD8(); // see docs/unnamed_symbols.md
     void asyncWrite(void* pData, int size);
     void asyncWriteUpdate();
     // Sends a packet, or queues it; false when it could not be taken. (No player IDs on the PS2.)
@@ -141,7 +143,7 @@ public:
     /* 0x098 */ char Unknown098[0x8];
     /* 0x0A0 */ bool mLocalFinishedRace;
     /* 0x0A4 */ bool mRemoteFinishedRace;
-    /* 0x0A8 */ char Unknown0A8[0x4];
+    /* 0x0A8 */ int Unknown0A8;
     /* 0x0AC */ bool mLoading; // when set, updateDisplayError does nothing
     /* 0x0B0 */ char Unknown0B0[0x64];
     /* 0x114 */ float mNetLatency[2];
@@ -151,7 +153,8 @@ public:
     /* 0x128 */ int mAsyncReadSize;
     /* 0x12C */ char* mAsyncWriteData; // 0 once the asynchronous write is done
     /* 0x130 */ int mAsyncWriteSize;
-    /* 0x134 */ char Unknown134[0x230];
+    /* 0x134 */ char Unknown134[0x10];
+    /* 0x144 */ tGameCommQueue mReadQueue[4]; // by packet type (the PSP has a player dimension too)
     /* 0x364 */ tGameCommQueue mWriteQueue;
     /* 0x3EC */ char Unknown3EC[0x8];
     /* 0x3F4 */ bool mSyncWaitComplete;
