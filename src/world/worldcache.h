@@ -276,6 +276,19 @@ public:
     /* 0x1BF0 */ int m_iTouchStaleAge; // in ticks
 };
 
+// True when the instance's section is active and its hull page is loaded (PSP name).
+inline bool cWorld::isValid(tInstanceRecord* instance)
+{
+    cWorldCache* cache = m_pWorldCache;
+    if (instance->Unknown7D == 0xFF) { // no section
+        return true;
+    }
+    if (cache->m_WorldView.isSectionIDActive(instance->Unknown7D)) {
+        return cache->m_HullPages[instance->Unknown7E].m_State == cWorldCache::kHullPage_Active;
+    }
+    return false;
+}
+
 inline tModelRecord* cWorld::getModelResource(tResourceID id)
 {
     return m_pWorldCache->getModel(id);

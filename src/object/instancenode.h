@@ -186,12 +186,14 @@ public:
     virtual void loseFocus();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     void update();
+    virtual void render();
 
     /* 0x1C */ tMakeDeadData Data;
     /* 0x28 */ float Fade; // PSP 0x24
     /* 0x2C */ float FadeRate;
     /* 0x30 */ float Dist;
     /* 0x34 */ float DistRate;
+    /* 0x38 */ t4Matrix* AnimMats;
 };
 
 #endif /* OBJECT_INSTANCENODE_H */
