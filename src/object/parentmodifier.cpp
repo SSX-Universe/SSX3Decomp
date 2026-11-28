@@ -46,6 +46,14 @@ void cParentModifier::updateIntersectInfo(tIntersectInfo& info)
 #endif
 
 INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__15cParentModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cParentModifier::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    cPositionModifier::writeToReplayFrame(frame);
+    frame->write(reinterpret_cast<const char*>(&Mesh), sizeof(Mesh));
+    frame->writeReplayInstance(ParentInst);
+}
+#endif
 
 INCLUDE_ASM("object/parentmodifier", __15cMagnetModifierP15tInstanceRecordRC8t4Matrixff);
 #ifdef SKIP_ASM
