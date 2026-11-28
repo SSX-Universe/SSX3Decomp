@@ -112,6 +112,7 @@ public:
     bool isStatic() const { return mAttr.mStatic; }
     bool isCached() const;
     bool isWrap() const { return mAttr.mWrap; }
+    bool isEnabled() const;
     cUIScreen* getScreen() { return mpScreen; }
     void setSound(char index, int soundId);
     int getSound(char index) const;
