@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,416 | 22.61% |
+| Matching | 3,419 | 22.63% |
 | Partial | 97 | 0.64% |
-| Not started | 11,594 | 76.75% |
+| Not started | 11,591 | 76.73% |
 | **Total** | **15,107** | |
 
-Code matched: 361,232 of 3,322,488 bytes (10.87%).
+Code matched: 361,432 of 3,322,488 bytes (10.88%).
 
 ## Per-file summary
 
@@ -32,10 +32,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
 | `object/movenode` | 47 | 1 | 13 | 61 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
+| `inseq/inseq` | 46 | 0 | 65 | 111 |
 | `ai/rider` | 44 | 1 | 69 | 114 |
 | `input/inputparse` | 41 | 4 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
-| `inseq/inseq` | 43 | 0 | 68 | 111 |
 | `replay/replay` | 41 | 2 | 12 | 55 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
 | `be/beintplayer` | 33 | 1 | 22 | 56 |
@@ -7255,7 +7255,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-43 matching, 0 partial, 68 not started (111 total)
+46 matching, 0 partial, 65 not started (111 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7264,6 +7264,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInSeq::RecyclePlayer(int)` | Matching | 100.00% | 168 |
 | `cInSeq::Play(int, bool)` | Matching | 100.00% | 48 |
 | `cInSeq::GetPlayer(int)` | Matching | 100.00% | 32 |
+| `cScriptPlayerChannelEvent::GetNextKeyFrame` | Matching | 100.00% | 56 |
 | `cScriptPlayerEntity::Init(char const *, cScriptPlayerMain *)` | Matching | 100.00% | 72 |
 | `cScriptPlayerEntity::DeInit` | Matching | 100.00% | 96 |
 | `cScriptPlayerEntity::ExecutePlay` | Matching | 100.00% | 160 |
@@ -7283,9 +7284,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptHeap::AllocMem(unsigned int)` | Matching | 97.50% | 160 |
 | `cScriptPlayerMain::GetNumUpdatesToEndLeft` | Matching | 96.15% | 104 |
 | `cScriptPlayerMain::cScriptPlayerMain(void)` | Matching | 95.83% | 96 |
+| `cScriptPlayerChannelEvent::AddActiveKey(tInSeqEventChannelKey *)` | Matching | 95.00% | 80 |
 | `cScriptPlayerEntity::SetEntityVariation(int)` | Matching | 94.44% | 72 |
 | `cInSeq::UpdateFrame` | Matching | 93.75% | 64 |
 | `cScriptPlayerChannelBlock::LoadNextScriptKey` | Matching | 93.75% | 64 |
+| `cScriptPlayerChannelEvent::LoadNextScriptKey` | Matching | 93.75% | 64 |
 | `cScriptPlayerEntity::cScriptPlayerEntity(void)` | Matching | 92.86% | 56 |
 | `cScriptPlayerChannelSpline::cScriptPlayerChannelSpline(void)` | Matching | 92.14% | 56 |
 | `cScriptPlayerChannelBlock::cScriptPlayerChannelBlock(void)` | Matching | 92.14% | 56 |

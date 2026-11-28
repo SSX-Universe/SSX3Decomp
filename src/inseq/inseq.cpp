@@ -355,10 +355,50 @@ INCLUDE_ASM("inseq/inseq", Stop__25cScriptPlayerChannelEvent);
 INCLUDE_ASM("inseq/inseq", Update__25cScriptPlayerChannelEventffRi);
 
 INCLUDE_ASM("inseq/inseq", GetNextKeyFrame__25cScriptPlayerChannelEvent);
+#ifdef SKIP_ASM
+// The frame of the next key, or -1 when there is none.
+int cScriptPlayerChannelEvent::GetNextKeyFrame()
+{
+    if (mpData == 0) {
+        return -1;
+    }
+    if (mpHeader->numKeys == 0) {
+        return -1;
+    }
+    if (mpNextKey == 0) {
+        return -1;
+    }
+    return mpNextKey->frameNum;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", AddActiveKey__25cScriptPlayerChannelEventP21tInSeqEventChannelKey);
+#ifdef SKIP_ASM
+tEventEntry* cScriptPlayerChannelEvent::AddActiveKey(tInSeqEventChannelKey* key)
+{
+    tEventEntry* entry = &mpEventArray[mNumActiveEvents];
+    entry->eventID = key->enumVal;
+    entry->pCustom = 0;
+    if (key->keySize > 8) {
+        entry->pCustom = &key->customDataStart;
+    }
+    mNumActiveEvents++;
+    return entry;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", LoadNextScriptKey__25cScriptPlayerChannelEvent);
+#ifdef SKIP_ASM
+void cScriptPlayerChannelEvent::LoadNextScriptKey()
+{
+    if (mNextKeyIndex == mpHeader->numKeys - 1) {
+        mpNextKey = 0;
+    } else {
+        mpNextKey = reinterpret_cast<tInSeqEventChannelKey*>(reinterpret_cast<char*>(mpNextKey) + mpNextKey->keySize);
+        mNextKeyIndex++;
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", __26cScriptPlayerChannelObject);
 #ifdef SKIP_ASM
