@@ -204,6 +204,33 @@ INCLUDE_ASM("ai/ai", initMissionRiders__3cAI);
 INCLUDE_ASM("ai/ai", initComputerRiders__3cAI);
 
 INCLUDE_ASM("ai/ai", initComputerActors__3cAI);
+#ifdef SKIP_ASM
+// Makes computer riders for the actors still needed, using the podium characters.
+void cAI::initComputerActors()
+{
+    cBENewPlayerInterface* players =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(1)));
+    int count = NumberOfActorsRequired - NumberOfActorsAllocated;
+    int riderIndex = NumberOfRidersAllocated;
+    for (int i = 0; i < count; i++) {
+        eBECharacters character = PodiumActorList[NumberOfActorsAllocated];
+        cComputer* computer = new ("ComputerActorRider", 0x80000000, 0) cComputer(true);
+        Riders[riderIndex] = computer;
+        Riders[riderIndex]->setAIIndex(riderIndex);
+        players->setRiderCtrlID(riderIndex, -1);
+        players->setRiderCharID(riderIndex, character);
+        players->setRiderCheatCharID(riderIndex, 0);
+        players->submit();
+        Riders[riderIndex]->setViewIndex(-1);
+        computer->addRiderMetrix();
+        Actors[NumberOfActorsAllocated] = computer;
+        NumberOfActorsAllocated++;
+        riderIndex++;
+    }
+    players->submit();
+    NumberOfRidersAllocated = riderIndex;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", isAILoadedAndReady__3cAI);
 #ifdef SKIP_ASM
