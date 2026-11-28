@@ -192,6 +192,24 @@ void cFEMemCard::callbackFileNotFound()
 #endif
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmFormat__10cFEMemCard);
+#ifdef SKIP_ASM
+// Asks whether to format the memory card, naming it.
+// 99.18%: only the sprintf argument moves are ordered differently (see docs/problematic_functions.md).
+void cFEMemCard::callbackConfirmFormat()
+{
+    unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+    unsigned short deviceName[256];
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    manager->getDeviceNumberString(deviceName, manager->mSelectedDevice);
+    sprintf(message, SSXApp->getFELocale()->getString("kT_MEMFormatCardPS2"), deviceName);
+    mInstance->mPopupType = 14;
+    mInstance->getPopup(message, false, false, 0, true, false);
+    mInstance->mStatusPopup->setDefaultButton(1);
+    if (message != 0) {
+        delete[] message;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmFormatDone__10cFEMemCard);
 #ifdef SKIP_ASM
