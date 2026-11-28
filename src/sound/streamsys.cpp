@@ -83,7 +83,18 @@ INCLUDE_ASM("sound/streamsys", func_002AA428);
 
 INCLUDE_ASM("sound/streamsys", func_002AA448);
 
-INCLUDE_ASM("sound/streamsys", cStreamSys_cStreamSys);
+INCLUDE_ASM("sound/streamsys", __10cStreamSysiii14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+cStreamSys::cStreamSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
+    : cSoundSys(mode), cBankManager(maxBanks, mode)
+{
+    mNumStreams = numStreams;
+    mStreamInstance = new ("StreamArray", 0, 0) cStreamInstance*[numStreams];
+    for (int i = 0; i < mNumStreams; i++) {
+        mStreamInstance[i] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_002AA648);
+INCLUDE_ASM("sound/streamsys", _$_10cStreamSys);
 
