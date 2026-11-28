@@ -41,6 +41,7 @@ public:
     static bool getLooseAdrenalin(int player) { return mRules.Bragging[player].LooseAdrenalin; }
     static int getAIStartDelaySecs();
     static int getMaxDelaySecs();
+    static void reset();
 
     static tBERuleOptionDB mRules;
 };
