@@ -22,8 +22,16 @@ public:
     }
 
     TBlock mBlocks[Count];
-    int UnknownAfterBlocks; // one word after the blocks
+    void* FreeList; // head of the free blocks, each pointing to the next
 };
+
+// Pushes a block back on the free list.
+template <class TBlock, unsigned int Count>
+void TMemContainer<TBlock, Count>::free(void* p)
+{
+    *static_cast<void**>(p) = FreeList;
+    FreeList = p;
+}
 
 // The small-block allocator that sits underneath cMemMan: one pool per block size (all static, as in the PSP build; the PS2 has no
 // 1024-byte pool and its block counts differ).
