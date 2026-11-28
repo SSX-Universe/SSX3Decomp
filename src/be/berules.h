@@ -1,0 +1,44 @@
+#ifndef BE_BERULES_H
+#define BE_BERULES_H
+
+#include "common.h"
+
+// The rule options. Type and getter names are the PSP build's; the PSP debug info doesn't name the flag bits, so
+// they are named after the getters that read them. The PS2 keeps two bragging-rights records (four on the PSP).
+struct tBEBraggingRights {
+    /* 0x0 */ unsigned int UnknownBits0 : 3;
+    /* 0x0 */ unsigned int StartFullBoost : 1;
+    /* 0x0 */ unsigned int UnknownBits4 : 1;
+    /* 0x0 */ unsigned int LooseAdrenalin : 1;
+    /* 0x4 */ int StartingPoints;
+    /* 0x8 */ int HeadStartSecs;
+};
+
+struct tBEMyRules {
+    /* 0x0 */ unsigned int UnlimitedBoost : 1;
+    /* 0x0 */ unsigned int NoUberRails : 1;
+    /* 0x0 */ unsigned int UnknownBits2 : 1;
+    /* 0x0 */ unsigned int NoBoost : 1;
+    /* 0x0 */ unsigned int KOBoostOnly : 1;
+    /* 0x4 */ int AIHeadStartSecs;
+};
+
+struct tBERuleOptionDB {
+    /* 0x00 */ tBEBraggingRights Bragging[2];
+    /* 0x18 */ tBEMyRules MyRules;
+};
+
+class cBERules {
+public:
+    static bool getNoBoost() { return mRules.MyRules.NoBoost; }
+    static bool getUnlimitedBoost() { return mRules.MyRules.UnlimitedBoost; }
+    static bool getKOBoostOnly() { return mRules.MyRules.KOBoostOnly; }
+    static bool getNoUberRails() { return mRules.MyRules.NoUberRails; }
+    static bool getStartFullBoost(int player) { return mRules.Bragging[player].StartFullBoost; }
+    static bool getLooseAdrenalin(int player) { return mRules.Bragging[player].LooseAdrenalin; }
+    static int getAIStartDelaySecs();
+
+    static tBERuleOptionDB mRules;
+};
+
+#endif /* BE_BERULES_H */

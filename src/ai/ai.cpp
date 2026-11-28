@@ -1,4 +1,5 @@
 #include "common.h"
+#include "be/berules.h"
 #include "bx/bxutil.h"
 #include "animation/animmodel.h"
 #include "ai/computer.h"
@@ -429,6 +430,31 @@ unsigned int cAI::syncCheckSum()
 INCLUDE_ASM("ai/ai", applyPlayerRulesCustom__3cAIP7cPlayeri);
 
 INCLUDE_ASM("ai/ai", applyComputerRulesCustom__3cAIP9cComputer);
+#ifdef SKIP_ASM
+// The raw boost mode and power source values have no PSP names here.
+void cAI::applyComputerRulesCustom(cComputer* computer)
+{
+    int boostMode = 1;
+    if (cBERules::getNoBoost()) {
+        boostMode = 3;
+    } else if (cBERules::getUnlimitedBoost()) {
+        boostMode = 0;
+    } else if (cBERules::getLooseAdrenalin(0)) {
+        boostMode = 2;
+    }
+    computer->setBoostMode(boostMode);
+    if (cBERules::getStartFullBoost(0)) {
+        computer->mInitialBoostPower = 1.0f;
+    }
+    if (cBERules::getKOBoostOnly()) {
+        computer->mAllowedBoostPowerSources = 2;
+    }
+    if (cBERules::getNoUberRails()) {
+        computer->setUbersAllowed(1);
+    }
+    computer->mLaunchDelaySecs = cBERules::getAIStartDelaySecs();
+}
+#endif
 
 INCLUDE_ASM("ai/ai", updateOverlapList__3cAI);
 #ifdef SKIP_ASM

@@ -253,6 +253,11 @@ public:
     void SetRiderLights();
     void flushActiveLights();
     void initBoost();
+    void setBoostMode(int mode)
+    {
+        mBoostMode = mode;
+        initBoost();
+    }
     void applyBoost(const t4Vector& boost);
     void resetForMission();
     void setUbersAllowed(int allowed);

@@ -146,7 +146,7 @@ INCLUDE_ASM("be/beintoption", func_0014F758);
 
 INCLUDE_ASM("be/beintoption", func_0014F7A8);
 
-INCLUDE_ASM("be/beintoption", func_0014F7E8);
+INCLUDE_ASM("be/beintoption", getAIStartDelaySecs__8cBERules);
 
 INCLUDE_ASM("be/beintoption", func_0014F810);
 
