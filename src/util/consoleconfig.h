@@ -19,7 +19,9 @@ public:
 
     /* 0x00 */ char Unknown00[0x24];
     /* 0x24 */ int mTVAspect; // eConsoleTVAspect
-    /* 0x28 */ char Unknown28[0x10];
+    /* 0x28 */ char Unknown28[0xC];
+    /* 0x34 */ // vtable pointer
+    virtual ~cConsoleConfig();
 };
 
 // The PS2 console settings. Size 0x38.

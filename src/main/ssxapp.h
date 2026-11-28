@@ -14,6 +14,7 @@ class cFELocale;
 class cAptFE;
 class cDebugFE;
 class cInputPad;
+class cUIFontInterface;
 
 // The application. The PSP build has Game at 0x88; on PS2 it's at 0x84. Only the members used by
 // decompiled code are declared.
@@ -62,7 +63,7 @@ public:
     /* 0x7C */ cAptFE* m_pAptFE;  // PSP 0x80
     /* 0x80 */ cDebugFE* DebugFE; // PSP 0x84
     /* 0x84 */ cGame* Game;
-    /* 0x88 */ char Unknown88[0x4];
+    /* 0x88 */ cUIFontInterface* FontInterface; // PSP name from its destructor call
     /* 0x8C */ cFELocale* FELocale; // PSP 0x90
     /* 0x90 */ char Unknown90[0xC];
     /* 0x9C */ cConsoleConfig* ConsoleConfig; // PSP name from its accessor

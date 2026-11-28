@@ -14,6 +14,14 @@
 #include "be/be.h"
 #include "be/beintoption.h"
 #include "fe/felocale.h"
+#include "fe/feasyncfile.h"
+#include "ui/uiengine.h"
+#include "scripter/ssxscriptengine.h"
+#include "render/graphicsman.h"
+#include "util/consoleconfig.h"
+#include "sound/icepick/worldtriggermanager.h"
+#include "sound/ssxaudio.h"
+#include "filesys.h"
 
 // The USB keyboard unit's object (created and destroyed in online/usbkeyboard; its class isn't named yet).
 extern void* D_004A33F0;
@@ -105,6 +113,66 @@ cMCOverlayManager* cSSXApp::getMCManager()
 INCLUDE_ASM("main/ssxapp", func_00227FA0);
 
 INCLUDE_ASM("main/ssxapp", purge__7cSSXApp);
+#ifdef SKIP_ASM
+// Frees the application's managers and loaded big files.
+void cSSXApp::purge()
+{
+    for (int i = 0; i < 2; i++) {
+        if (InputMaps[i]) {
+            operator delete(InputMaps[i]);
+        }
+    }
+    delete FontInterface;
+    FontInterface = 0;
+    cPadCache* padCache = PadCache;
+    PadCache = 0;
+    padCache->purge();
+    delete padCache;
+    if (ScriptEngine) {
+        ScriptEngine->DeInitOnce();
+        delete ScriptEngine;
+        ScriptEngine = 0;
+    }
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual03();
+    delete cGraphicsMan::TheGraphicsMan;
+    cGraphicsMan::TheGraphicsMan = 0;
+    if (UnknownE4) {
+        FILESYS_delbigsync(UnknownE4, 100);
+    }
+    if (UnknownE8) {
+        FILESYS_delbigsync(UnknownE8, 100);
+    }
+    for (int i = 0; i < 11; i++) {
+        if (UnknownEC[i]) {
+            FILESYS_delbigsync(UnknownEC[i], 100);
+        }
+    }
+    if (Unknown118) {
+        FILESYS_delbigsync(Unknown118, 100);
+    }
+    WORLDTRIGGERMANAGER_DeInit();
+    SSXAUDIO_DeInit();
+    if (UnknownD4) {
+        FILESYS_delbigsync(UnknownD4, 100);
+    }
+    if (UnknownD8) {
+        FILESYS_delbigsync(UnknownD8, 100);
+    }
+    if (UnknownDC) {
+        FILESYS_delbigsync(UnknownDC, 100);
+    }
+    if (UnknownE0) {
+        FILESYS_delbigsync(UnknownE0, 100);
+    }
+    if (BE) {
+        BE->purgeBE();
+    }
+    GameModeMan->purgeGM();
+    delete FEAsyncManager;
+    delete ConsoleConfig;
+    SSXApp = 0;
+}
+#endif
 
 INCLUDE_ASM("main/ssxapp", startGameLoad__7cSSXApp);
 #ifdef SKIP_ASM
