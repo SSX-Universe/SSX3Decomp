@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,839 | 25.41% |
+| Matching | 3,840 | 25.42% |
 | Partial | 79 | 0.52% |
-| Not started | 11,189 | 74.07% |
+| Not started | 11,188 | 74.06% |
 | **Total** | **15,107** | |
 
-Code matched: 434,440 of 3,330,556 bytes (13.04%).
+Code matched: 434,560 of 3,330,556 bytes (13.05%).
 
 ## Per-file summary
 
@@ -326,6 +326,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cRider_getTotalPathDistance` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_isComputer` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRollerModifier_updateRootTransform` | 1 | 0 | 0 | 1 |
+| `_Unknown/cSSXAudio_BeginAllRiderSound` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_CountdownStart` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_EndUberSpin` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_ResetWipeoutRecoverHit` | 1 | 0 | 0 | 1 |
@@ -2966,7 +2967,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cSSXAudio_BeginAllRiderSound`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::BeginAllRiderSound` | Matching | 96.67% | 120 |
 
 ### `_Unknown/cSSXAudio_BeginCarve`
 

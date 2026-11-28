@@ -59,6 +59,8 @@ public:
     bool ReplayMode();
     void StartEvent();
     void BeginAllRiderSound(); // name from the PSP call order in StartEvent
+    void StopAllRiderSounds();
+    void BeginRiderSound(cRider* rider);
     void func_002A39E0(); // see docs/unnamed_symbols.md
     void RestartEvent();
     void PartialRestart();
@@ -141,7 +143,8 @@ public:
     /* 0x5824 */ int Unknown5824; // compared with the game mode manager's next heat
     /* 0x5828 */ int Unknown5828; // while set, resuming audio also resets the speech state
     /* 0x582C */ int Unknown582C; // the AI tick at the start of the event
-    /* 0x5830 */ char Unknown5830[0x1B0];
+    /* 0x5830 */ int Unknown5830; // cleared once every rider's sounds have started
+    /* 0x5834 */ char Unknown5834[0x1AC];
     /* 0x59E0 */ int Unknown59E0; // a sound bank handle
     /* 0x59E4 */ int Unknown59E4; // while above 0, ResetAudioVariables stops that sound
     /* 0x59E8 */ char Unknown59E8[0x5C8];
