@@ -2,6 +2,7 @@
 #define NETWORK_GAMECOMM_H
 
 #include "common.h"
+#include "dirtysock/protoping.h"
 
 // In front of every game packet (PSP layout). Size 0x4.
 struct tGameCommHeader {
@@ -19,6 +20,9 @@ struct tGameCommPacket {
 // A ring of packets waiting to be sent or read. Size 0x88.
 struct tGameCommQueue {
     bool empty() const { return mTail == mHead; }
+    // The oldest packet, or 0 when there is none.
+    tGameCommPacket* top() const { return mTail < mHead ? mQueue[mTail % 32] : 0; }
+    tGameCommPacket* pop() { return mQueue[mTail++ % 32]; }
 
     /* 0x00 */ int mHead;
     /* 0x04 */ int mTail;
@@ -162,10 +166,13 @@ public:
     /* 0x128 */ int mAsyncReadSize;
     /* 0x12C */ char* mAsyncWriteData; // 0 once the asynchronous write is done
     /* 0x130 */ int mAsyncWriteSize;
-    /* 0x134 */ char Unknown134[0x10];
+    /* 0x134 */ tGameCommPacket* mPacketCache; // placed by the PSP destructor order
+    /* 0x138 */ char Unknown138[0x8];
+    /* 0x140 */ ProtoPingRefT* mPing; // descriptive name
     /* 0x144 */ tGameCommQueue mReadQueue[4]; // by packet type (the PSP has a player dimension too)
     /* 0x364 */ tGameCommQueue mWriteQueue;
-    /* 0x3EC */ char Unknown3EC[0x8];
+    /* 0x3EC */ char* mBEBuffer; // placed by the PSP destructor order
+    /* 0x3F0 */ char Unknown3F0[0x4];
     /* 0x3F4 */ bool mSyncWaitComplete;
     /* 0x3F8 */ int mUnPauseFlag;
     /* 0x3FC */ int mUnPauseTimer; // PSP 0xC40
