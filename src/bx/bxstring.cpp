@@ -346,13 +346,53 @@ void cBXString::releaseBuffer(int length)
 }
 #endif
 
-INCLUDE_ASM("bx/bxstring", func_00318AF8);
+INCLUDE_ASM("bx/bxstring", getBufferSetLength__9cBXStringi);
+#ifdef SKIP_ASM
+char* cBXString::getBufferSetLength(int length)
+{
+    getBuffer(length);
+    getData()->DataLength = length;
+    Str[length] = 0;
+    return Str;
+}
+#endif
 
-INCLUDE_ASM("bx/bxstring", func_00318B40);
+INCLUDE_ASM("bx/bxstring", freeExtra__9cBXString);
+#ifdef SKIP_ASM
+// Shrinks the buffer to the string.
+// Shrinks the buffer to the string.
+void cBXString::freeExtra()
+{
+    if (length() != getAllocLength()) {
+        cBXString old(*this);
+        int length = old.length();
+        release();
+        allocBuffer(length);
+        memcpy(Str, old.Str, length);
+    }
+}
+#endif
 
-INCLUDE_ASM("bx/bxstring", func_00318BC0);
+INCLUDE_ASM("bx/bxstring", lockBuffer__9cBXString);
+#ifdef SKIP_ASM
+// A buffer that is never shared until unlockBuffer.
+char* cBXString::lockBuffer()
+{
+    char* buffer = getBuffer(0);
+    getData()->NumRefs = -1;
+    return buffer;
+}
+#endif
 
-INCLUDE_ASM("bx/bxstring", func_00318BF8);
+INCLUDE_ASM("bx/bxstring", unlockBuffer__9cBXString);
+#ifdef SKIP_ASM
+void cBXString::unlockBuffer()
+{
+    if (Str != "") {
+        getData()->NumRefs = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", find__C9cBXStringci);
 #ifdef SKIP_ASM
@@ -369,29 +409,35 @@ int cBXString::find(char ch, int start) const
 //94.17%
 //https://decomp.me/scratch/p8aRA
 
-INCLUDE_ASM("bx/bxstring", func_00318C60);
+INCLUDE_ASM("bx/bxstring", findOneOf__C9cBXStringPCc);
+#ifdef SKIP_ASM
+// The index of the first character that is in chars, or -1.
+int cBXString::findOneOf(const char* chars) const
+{
+    const char* found = strpbrk(Str, chars);
+    return found ? found - Str : -1;
+}
+#endif
 
 //100%
 //https://decomp.me/scratch/ETxUq
-INCLUDE_ASM("bx/bxstring", cBXString_FindFirstOf);
+INCLUDE_ASM("bx/bxstring", reverseFind__C9cBXStringc);
 #ifdef SKIP_ASM
-//int cBXString_FindFirstOf(cBXString* this, char needle)
-//{
-//    char* pcVar1;
-//    int iVar2;
-//
-//    pcVar1 = 0;//(char*)func_0041ACC0(this->pStrdata, needle);
-//    if (pcVar1) {
-//        iVar2 = (int)pcVar1 - (int)this->pStrdata;
-//    }
-//    else {
-//        iVar2 = -1;
-//    }
-//    return iVar2;
-//}
+int cBXString::reverseFind(char ch) const
+{
+    const char* found = strrchr(Str, ch);
+    return found ? found - Str : -1;
+}
 #endif
 
-INCLUDE_ASM("bx/bxstring", func_00318CE8);
+INCLUDE_ASM("bx/bxstring", find__C9cBXStringPCci);
+#ifdef SKIP_ASM
+int cBXString::find(const char* str, int start) const
+{
+    const char* found = strstr(Str + start, str);
+    return found ? found - Str : -1;
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", makeUpper__9cBXString);
 #ifdef SKIP_ASM

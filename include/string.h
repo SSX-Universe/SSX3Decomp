@@ -21,6 +21,8 @@ char* strcpy(char* dest, const char* src);
 char* strcat(char* dest, const char* src);
 char* strchr(const char* s, int c);
 char* strrchr(const char* s, int c);
+char* strpbrk(const char* s, const char* accept);
+char* strstr(const char* haystack, const char* needle);
 int strcmp(const char* a, const char* b);
 int strncmp(const char* a, const char* b, size_t n);
 int strcasecmp(const char* a, const char* b);

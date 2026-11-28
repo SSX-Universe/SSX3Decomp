@@ -34,6 +34,9 @@ public:
     void concatInPlace(int length, const char* str);
     void concatCopy(int length1, const char* str1, int length2, const char* str2);
     int find(char ch, int start) const;
+    int find(const char* str, int start) const;
+    int reverseFind(char ch) const;
+    int findOneOf(const char* chars) const;
     cBXString left(int count) const;
     cBXString right(int count) const;
     void printf(const char* format, ...);
@@ -56,6 +59,11 @@ public:
     void allocCopy(cBXString& dest, int copyLength, int copyIndex, int extraLength) const;
     char* getBuffer(int length);
     void releaseBuffer(int length);
+    // These four have no PSP symbols (unused there); the names are MFC CString's, which this class follows.
+    char* getBufferSetLength(int length);
+    void freeExtra();
+    char* lockBuffer();
+    void unlockBuffer();
 
     /* 0x0 */ char* Str;
 
