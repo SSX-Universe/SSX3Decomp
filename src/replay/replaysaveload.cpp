@@ -251,3 +251,30 @@ bool cReplay::load(char* data)
 }
 #endif
 
+INCLUDE_ASM("replay/replaysaveload", func_002718A8);
+
+INCLUDE_ASM("replay/replaysaveload", func_002718E8);
+
+INCLUDE_ASM("replay/replaysaveload", func_002721D0);
+
+INCLUDE_ASM("replay/replaysaveload", clearBlock__15cReplayFramePtr);
+
+INCLUDE_ASM("replay/replaysaveload", func_00272210);
+
+INCLUDE_ASM("replay/replaysaveload", func_00272218);
+
+INCLUDE_ASM("replay/replaysaveload", func_00272228);
+
+INCLUDE_ASM("replay/replaysaveload", func_00272238);
+
+INCLUDE_ASM("replay/replaysaveload", func_00272240);
+
+INCLUDE_ASM("replay/replaysaveload", func_00272248);
+
+INCLUDE_ASM("replay/replaysaveload", func_00272250);
+
+INCLUDE_ASM("replay/replaysaveload", func_00272258);
+
+INCLUDE_ASM("replay/replaysaveload", __16cReplayHighlight);
+
+INCLUDE_ASM("replay/replaysaveload", func_002722C0);

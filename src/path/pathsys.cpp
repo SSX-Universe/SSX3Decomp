@@ -455,3 +455,30 @@ void pathREAD_float(float* dest, const char* src)
 }
 #endif
 
+INCLUDE_ASM("path/pathsys", func_0026BAA8);
+
+INCLUDE_ASM("path/pathsys", func_0026BAE8);
+
+INCLUDE_ASM("path/pathsys", getStart__C5cPath);
+
+INCLUDE_ASM("path/pathsys", func_0026C400);
+
+INCLUDE_ASM("path/pathsys", func_0026C408);
+
+INCLUDE_ASM("path/pathsys", func_0026C410__Fv);
+#ifdef SKIP_ASM
+void func_0026C410() {}
+#endif
+
+INCLUDE_ASM("path/pathsys", func_0026C418__Fv);
+#ifdef SKIP_ASM
+void func_0026C418() {}
+#endif
+
+INCLUDE_ASM("path/pathsys", func_0026C420);
+
+INCLUDE_ASM("path/pathsys", func_0026C428);
+
+INCLUDE_ASM("path/pathsys", func_0026C430);
+
+INCLUDE_ASM("path/pathsys", func_0026C438);

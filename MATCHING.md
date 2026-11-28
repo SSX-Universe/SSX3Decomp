@@ -59,11 +59,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxAudio` | 28 | 0 | 55 | 83 |
 | `ui/uiscreen` | 28 | 0 | 10 | 38 |
 | `be/beintreward` | 26 | 1 | 37 | 64 |
+| `path/pathsys` | 26 | 1 | 15 | 42 |
 | `main/game` | 26 | 0 | 11 | 37 |
 | `replay/frame` | 26 | 0 | 8 | 34 |
 | `fe/ovstatemap` | 25 | 0 | 34 | 59 |
 | `object/splinemodifier` | 22 | 3 | 4 | 29 |
-| `path/pathsys` | 24 | 1 | 6 | 31 |
 | `be/beintstat` | 24 | 0 | 23 | 47 |
 | `fe/festatebigradio` | 23 | 1 | 10 | 34 |
 | `object/instancenode` | 23 | 1 | 13 | 37 |
@@ -110,7 +110,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/boardpresscontrol` | 13 | 0 | 4 | 17 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `object/effectmodifier` | 13 | 0 | 11 | 24 |
-| `replay/replaysaveload` | 13 | 0 | 2 | 15 |
+| `replay/replaysaveload` | 13 | 0 | 16 | 29 |
 | `ui/uidef` | 13 | 0 | 2 | 15 |
 | `ai/control/wipeoutcontrol` | 12 | 0 | 4 | 16 |
 | `be/beintoption` | 12 | 0 | 4 | 16 |
@@ -489,8 +489,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00251D00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00256250` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267DC8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0026C410` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0026C418` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002847A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002847B0` | 1 | 0 | 0 | 1 |
@@ -716,7 +714,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
 | `ai/control/finishlinecontrol` | 1 | 0 | 1 | 2 |
 | `ai/motion/staticmotion` | 1 | 0 | 1 | 2 |
-| `animation/gameanimmap` | 1 | 0 | 6 | 7 |
+| `animation/gameanimmap` | 1 | 0 | 21 | 22 |
 | `be/bedbprofile` | 1 | 0 | 14 | 15 |
 | `be/bedbreward` | 1 | 0 | 4 | 5 |
 | `be/beprofilelib` | 1 | 0 | 2 | 3 |
@@ -2614,10 +2612,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/cPath_getStart`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cPlaybackMan_isRecord`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2755,18 +2749,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cRealFE_getGameConnMan`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cReplayFramePtr_clearBlock`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cReplayHighlight_ctor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cRiderAnimBase_setOrientationOffset`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -12402,54 +12384,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_0026BAA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0026BAE8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0026C400`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0026C408`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0026C410`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0026C410()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0026C418`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0026C418()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0026C420`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0026C428`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0026C430`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0026C438`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00270E68`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -12475,54 +12409,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00270F78`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002718A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002718E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002721D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00272210`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00272218`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00272228`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00272238`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00272240`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00272248`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00272250`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00272258`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002722C0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -16299,62 +16185,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00314DB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003150B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003150F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003158B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003158C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003158C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003158D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003158D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003158E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003158E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003159A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003159A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003159B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003159E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00315A00`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -22746,7 +22576,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/gameanimmap`
 
-1 matching, 0 partial, 6 not started (7 total)
+1 matching, 0 partial, 21 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25649,7 +25479,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/pathsys`
 
-24 matching, 1 partial, 6 not started (31 total)
+26 matching, 1 partial, 15 not started (42 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25663,6 +25493,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `pathREAD_t3Vector(t3Vector*, const char*)` | Matching | 100.00% | 32 |
 | `pathREAD_tInt32(int*, const char*)` | Matching | 100.00% | 32 |
 | `pathREAD_float(float*, const char*)` | Matching | 100.00% | 32 |
+| `func_0026C410()` | Matching | 100.00% | 8 |
+| `func_0026C418()` | Matching | 100.00% | 8 |
 | `cPathSys::getNearTrackPaths(t4Vector const &, cTrackPath **, int) const` | Matching | 99.00% | 408 |
 | `cPathSys::getNearestSessionPoint(t3Vector &) const` | Matching | 98.81% | 344 |
 | `cPathSys::loadTrackPaths(char *)` | Matching | 98.44% | 256 |
@@ -26028,7 +25860,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replaysaveload`
 
-13 matching, 0 partial, 2 not started (15 total)
+13 matching, 0 partial, 16 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
