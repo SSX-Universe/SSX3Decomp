@@ -12,6 +12,13 @@
 #include "sound/ssxaudio.h"
 
 INCLUDE_ASM("fe/festatetitle", __13cFEStateTitleP9cUIEngine);
+#ifdef SKIP_ASM
+cFEStateTitle::cFEStateTitle(cUIEngine* engine) : cUIState(engine)
+{
+    mNumTicksIdle = 0;
+    mHashName = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festatetitle", onCreateScreen__13cFEStateTitle);
 #ifdef SKIP_ASM
