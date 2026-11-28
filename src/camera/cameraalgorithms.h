@@ -136,7 +136,7 @@ public:
     virtual void snap(int viewIndex);
     virtual void snapCurrent();
     virtual void update();
-    virtual void unknownSlot6();
+    virtual t4Vector getTargetPos(); // slot 6
     virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
 
     /* 0x00 */ float View;
@@ -265,6 +265,7 @@ class cRiderCameraTarget;
 // The base of the chase cameras that follow a rider. Size 0x40.
 class cChaseAlgorithm : public cCameraAlgorithm {
 public:
+    virtual t4Vector getTargetPos();
     void setTarget(cRiderCameraTarget* target);
     /* 0x14 */ char Unknown14[0xC];
     /* 0x20 */ t4Vector CamTargetPos;
