@@ -8,6 +8,7 @@
 #include "util/bxustr.h"
 #include "be/be.h"
 #include "be/beintsavefile.h"
+#include "be/beintplayer.h"
 
 INCLUDE_ASM("main/memcard", getManager__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -202,6 +203,40 @@ void cMCOverlayManager::GetTitleString(int slot, unsigned short* title)
 #endif
 
 INCLUDE_ASM("main/memcard", setTitleString__17cMCOverlayManageri);
+#ifdef SKIP_ASM
+// Gives the card the name the save in slot is listed under, and keeps it as the current title.
+// 96.80% (same behaviour): see docs/problematic_functions.md.
+void cMCOverlayManager::setTitleString(int slot)
+{
+    unsigned short fullTitle[256];
+    unsigned short title[256];
+    GetTitleString(slot, title);
+    unsigned short format[256];
+    strcpy(format, "SSX 3 %s");
+
+    switch (mFileType) {
+    case kMCFileType_Replay:
+        sprintf(title, format,
+            SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMFileNameReplay")));
+        sprintf(fullTitle, title, slot);
+        break;
+    case kMCFileType_Profile: {
+        cBENewPlayerInterface* player =
+            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+        unsigned short name[256];
+        strcpy(name, player->getPlayerName(mSaveProfileID));
+        sprintf(fullTitle, format, name);
+        break;
+    }
+    default:
+        strcpy(title, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_OVGameOptions")));
+        sprintf(fullTitle, format, title);
+        break;
+    }
+    mpMemCard->SetTitleString(fullTitle);
+    strcpy(mActiveTitleString, fullTitle);
+}
+#endif
 
 INCLUDE_ASM("main/memcard", SetState__17cMCOverlayManager22tMCOverlayManagerState);
 

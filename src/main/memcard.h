@@ -141,7 +141,7 @@ public:
     virtual int IsWriteWaiting();
     virtual void SetWriteClose();
     virtual void SetWriteFailed();
-    virtual void SetTitleString();
+    virtual void SetTitleString(const unsigned short* title);
     virtual void SetTitleString(int);
     virtual void ClearCardChanged();
     virtual bool IsInvalid(int device);
@@ -248,6 +248,7 @@ public:
     void readSetFileType(tMCFileType type);
     void GetTitleString(int slot, unsigned short* title);
     void GetDeviceFreeString(int device, unsigned short* string);
+    void setTitleString(int slot);
     void GetDeviceTotalString(int device, unsigned short* string);
     bool hasCardStatusCriticalError();
     void ManagerLoseState();
