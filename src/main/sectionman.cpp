@@ -92,7 +92,17 @@ bool cSectionMan::isLoaded(eBELocationID location)
 }
 #endif
 
-INCLUDE_ASM("main/sectionman", func_0022D390);
+INCLUDE_ASM("main/sectionman", func_0022D390__11cSectionMan13eBELocationID);
+#ifdef SKIP_ASM
+bool cSectionMan::func_0022D390(eBELocationID location)
+{
+    bool result = false;
+    if (isLoaded(location)) {
+        result = mbLocationIsActivated != 0;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", loadSection__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM
@@ -362,7 +372,17 @@ int cSectionMan::getBESectionIDFromWorldSectionID(int worldSectionID)
 }
 #endif
 
-INCLUDE_ASM("main/sectionman", func_0022E118);
+INCLUDE_ASM("main/sectionman", func_0022E118__11cSectionMan13eBELocationID);
+#ifdef SKIP_ASM
+void cSectionMan::func_0022E118(eBELocationID location)
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (race->getGamePath() == 0) {
+        activate(location, kSMMode_Freeride);
+        mModeReset = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", setSky__11cSectionMan13eBELocationID);
 #ifdef SKIP_ASM

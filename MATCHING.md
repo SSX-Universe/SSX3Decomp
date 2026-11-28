@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,485 | 23.07% |
+| Matching | 3,487 | 23.08% |
 | Partial | 95 | 0.63% |
-| Not started | 11,527 | 76.30% |
+| Not started | 11,525 | 76.29% |
 | **Total** | **15,107** | |
 
-Code matched: 368,248 of 3,322,488 bytes (11.08%).
+Code matched: 368,424 of 3,322,488 bytes (11.09%).
 
 ## Per-file summary
 
@@ -52,11 +52,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/particle` | 27 | 2 | 17 | 46 |
 | `wscript/wscriptprocess` | 29 | 0 | 17 | 46 |
 | `ai/computer` | 28 | 0 | 47 | 75 |
+| `main/sectionman` | 27 | 0 | 4 | 31 |
 | `object/objnode` | 27 | 0 | 2 | 29 |
 | `ai/rideranim` | 26 | 0 | 8 | 34 |
 | `network/gamecomm` | 25 | 1 | 11 | 37 |
 | `main/game` | 25 | 0 | 12 | 37 |
-| `main/sectionman` | 25 | 0 | 6 | 31 |
 | `be/beintstat` | 24 | 0 | 23 | 47 |
 | `fe/ovstatemap` | 23 | 1 | 35 | 59 |
 | `object/modifierblock` | 24 | 0 | 4 | 28 |
@@ -7745,7 +7745,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/sectionman`
 
-25 matching, 0 partial, 6 not started (31 total)
+27 matching, 0 partial, 4 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7767,9 +7767,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSectionMan::unloadSection(eBESectionID)` | Matching | 97.60% | 168 |
 | `cSectionMan::preLoadMode` | Matching | 96.84% | 128 |
 | `cSectionMan::setSky(eBELocationID)` | Matching | 96.17% | 168 |
+| `cSectionMan::func_0022E118(eBELocationID)` | Matching | 96.15% | 104 |
 | `cSectionMan::activateMode(eSectionManMode)` | Matching | 95.83% | 96 |
 | `cSectionMan::removeActiveEvent(tSectionManEvent *, tSectionManEvent *)` | Matching | 95.45% | 88 |
 | `cSectionMan::initEventPool` | Matching | 95.00% | 80 |
+| `cSectionMan::func_0022D390(eBELocationID)` | Matching | 94.44% | 72 |
 | `cSectionMan::cSectionMan(cGame *)` | Matching | 91.67% | 48 |
 | `cSectionMan::~cSectionMan(void)` | Matching | 90.00% | 40 |
 | `cSectionMan::loadMode(eSectionManMode)` | Matching | 90.00% | 40 |

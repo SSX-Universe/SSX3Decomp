@@ -219,3 +219,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe/festateprofile: `D_004A19D8` is cleared by `cFEStateProfileLoad::updateDone` before it pushes the title screen (the PSP clears a byte flag there).
 - `cSSXAudio::func_002A6F38()` (sound/crowdsys) and `cSSXAudio::func_0029F5E0()` (sound/ssxSpeech): the first and last calls of `cSSXAudio::InGamePurge`; taken as cSSXAudio members because they get `this`.
 - be/beintplayer: `0x00146A70` `cBENewPlayerInterface::func_00146A70(int rider, int character, int gameEvent)` (was misnamed getTrackMedal__C18cBERewardInterfaceiiii): a locked check for game events 6-11, called on the new-player interface by `cUITemplate_MAP::isMapEventCompleted` where the PSP calls isEventLocked.
+- `func_0022D390__11cSectionMan13eBELocationID` (main/sectionman): isLoaded(location) && mbLocationIsActivated. PS2 only.
+- `func_0022E118__11cSectionMan13eBELocationID` (main/sectionman): when the race's game path is 0, activate(location, kSMMode_Freeride) and sets mModeReset. PS2 only.
