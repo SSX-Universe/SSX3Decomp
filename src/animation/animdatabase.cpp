@@ -1,8 +1,25 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "animation/animdatabase.h"
 #include "filesys.h"
 
 INCLUDE_ASM("animation/animdatabase", gGenCacheBucket__Fii);
+#ifdef SKIP_ASM
+// The slots form a ring; the LRU pointer starts at the first.
+tCmpChanCache* gGenCacheBucket(int bucket, int numChannels)
+{
+    gChanCache[bucket] = new ("AnimChanCache", 0x20000000, 0) tCmpChanCache[20];
+    for (int i = 0; i < 20; i++) {
+        gChanCache[bucket][i].next = &gChanCache[bucket][i] + 1;
+        gChanCache[bucket][i].prev = &gChanCache[bucket][i] - 1;
+        gChanCache[bucket][i].animChunk = 0;
+        gChanCache[bucket][i].cmpAccess.mChannels = new ("AnimChanCache", 0x20000000, 0) tCmpChannel[numChannels];
+    }
+    gChanCache[bucket][0].prev = &gChanCache[bucket][19];
+    gChanCache[bucket][19].next = &gChanCache[bucket][0];
+    return gChanCacheLRU[bucket] = gChanCache[bucket];
+}
+#endif
 
 INCLUDE_ASM("animation/animdatabase", func_00311048);
 

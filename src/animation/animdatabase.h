@@ -63,6 +63,9 @@ struct tCmpChanCache {
 };
 
 
+// Allocates one bucket of 20 cache slots, each with room for numChannels channels.
+tCmpChanCache* gGenCacheBucket(int bucket, int numChannels); // the first slot
+
 extern tCmpChanCache* gChanCache[48];
 extern tCmpChanCache* gChanCacheLRU[48];
 
