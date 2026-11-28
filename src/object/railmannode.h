@@ -18,6 +18,7 @@ class cRailManNode : public cSortObjNode {
 public:
     cRailManNode(const int id);
     cRailManNode(const int id, cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
     void enableRail(int index);
     void disableRail(int index);
     static void addRail(tResourceID railRID, int enable);

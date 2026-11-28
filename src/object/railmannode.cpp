@@ -144,4 +144,11 @@ void cRailManNode::addRail(tResourceID railRID, int enable)
 #endif
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__12cRailManNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cRailManNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cSortObjNode::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(RailInfo), sizeof(RailInfo));
+}
+#endif
 
