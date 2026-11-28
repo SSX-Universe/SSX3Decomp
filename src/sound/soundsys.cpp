@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/bxutil.h"
 #include "sound/soundsys.h"
 
 INCLUDE_ASM("sound/soundsys", __9cSoundSys14eSOUNDDEF_MODE);
@@ -21,6 +22,12 @@ void func_002ADF58() {}
 #endif
 
 INCLUDE_ASM("sound/soundsys", SndRand__9cSoundSys);
+#ifdef SKIP_ASM
+int cSoundSys::SndRand()
+{
+    return BXrand();
+}
+#endif
 
 INCLUDE_ASM("sound/soundsys", SetMode__9cSoundSys14eSOUNDDEF_MODE);
 
