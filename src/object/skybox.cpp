@@ -14,6 +14,11 @@ cSkyBox::cSkyBox()
 #endif
 
 INCLUDE_ASM("object/skybox", _$_7cSkyBox);
+#ifdef SKIP_ASM
+cSkyBox::~cSkyBox()
+{
+}
+#endif
 
 INCLUDE_ASM("object/skybox", render__7cSkyBox);
 

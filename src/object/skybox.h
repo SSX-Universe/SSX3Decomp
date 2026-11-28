@@ -10,6 +10,7 @@ struct tInstanceRecord;
 class cSkyBox : public cObjNode {
 public:
     cSkyBox();
+    virtual ~cSkyBox();
     void setSection(int sectionId);
     void reset();
     int getSection() const { return m_iSectionID; }
