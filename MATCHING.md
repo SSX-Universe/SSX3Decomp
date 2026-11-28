@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,887 | 25.73% |
+| Matching | 3,891 | 25.76% |
 | Partial | 82 | 0.54% |
-| Not started | 11,138 | 73.73% |
+| Not started | 11,134 | 73.70% |
 | **Total** | **15,107** | |
 
-Code matched: 435,056 of 3,330,556 bytes (13.06%).
+Code matched: 435,120 of 3,330,556 bytes (13.06%).
 
 ## Per-file summary
 
@@ -57,13 +57,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/gamecomm` | 28 | 1 | 8 | 37 |
 | `object/objnode` | 28 | 0 | 1 | 29 |
 | `sound/ssxAudio` | 28 | 0 | 55 | 83 |
+| `ui/uiscreen` | 28 | 0 | 10 | 38 |
 | `be/beintreward` | 26 | 0 | 38 | 64 |
 | `main/game` | 26 | 0 | 11 | 37 |
 | `replay/frame` | 26 | 0 | 8 | 34 |
 | `fe/ovstatemap` | 25 | 0 | 34 | 59 |
 | `object/splinemodifier` | 22 | 3 | 4 | 29 |
 | `path/pathsys` | 24 | 1 | 6 | 31 |
-| `ui/uiscreen` | 25 | 0 | 13 | 38 |
 | `be/beintstat` | 24 | 0 | 23 | 47 |
 | `fe/festatebigradio` | 23 | 1 | 10 | 34 |
 | `object/instancenode` | 23 | 1 | 13 | 37 |
@@ -72,8 +72,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/rideranimbase` | 23 | 0 | 10 | 33 |
 | `bx/dlmall` | 22 | 1 | 8 | 31 |
 | `camera/script/scriptcontroller` | 21 | 2 | 75 | 98 |
+| `sound/bankmanager` | 23 | 0 | 8 | 31 |
 | `be/beintnewrace` | 22 | 0 | 8 | 30 |
-| `sound/bankmanager` | 22 | 0 | 9 | 31 |
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
 | `fe/ovstatepause` | 21 | 0 | 7 | 28 |
 | `sound/bankmonitor` | 21 | 0 | 15 | 36 |
@@ -27214,7 +27214,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/bankmanager`
 
-22 matching, 0 partial, 9 not started (31 total)
+23 matching, 0 partial, 8 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27230,6 +27230,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBankManager::BANK_UnAttach(int)` | Matching | 100.00% | 40 |
 | `cBankManager::ASYNCSYS_OnBeginAsyncLoad(int)` | Matching | 100.00% | 40 |
 | `cBankManager::ASYNCSYS_OnAsyncMainMemAlloc(int, int, int)` | Matching | 100.00% | 48 |
+| `cBankManager::ASYNCSYS_OnAsyncMainMemSize(int)` | Matching | 100.00% | 40 |
 | `cBankInstance::OnEndAsyncLoad(int, eAsyncSysEndState, char *, void *, int)` | Matching | 99.97% | 136 |
 | `cBankInstance::OnBeginAsyncLoad` | Matching | 99.96% | 96 |
 | `cBankManager::cBankManager(int, int, eSOUNDDEF_MODE)` | Matching | 98.30% | 344 |
@@ -27611,7 +27612,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uiscreen`
 
-25 matching, 0 partial, 13 not started (38 total)
+28 matching, 0 partial, 10 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27620,8 +27621,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIScreen::jumpToFrame(unsigned short)` | Matching | 100.00% | 80 |
 | `cUIScreen::parseKeyframePause(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 100.00% | 24 |
 | `cUIScreen::parseObjectSetPos(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 100.00% | 96 |
+| `cUIScreen::parseObjectVisible(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 100.00% | 8 |
+| `cUIScreen::parseEventAudio(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 100.00% | 8 |
 | `cUIScreen::parseEventTrigger(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 100.00% | 128 |
 | `cUIScreen::parseScreenFocusLose(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 100.00% | 72 |
+| `cUIScreen::parseScreenStart(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 100.00% | 8 |
 | `cUIScreen::parseScreenEnd(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 100.00% | 56 |
 | `cUIScrollBar::setScrollVisibile(bool)` | Matching | 100.00% | 192 |
 | `cUIScreen::createAllObjects` | Matching | 99.87% | 312 |

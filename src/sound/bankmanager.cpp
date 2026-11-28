@@ -304,6 +304,12 @@ void* cBankManager::ASYNCSYS_OnAsyncMainMemAlloc(int userHandle, int size, int m
 #endif
 
 INCLUDE_ASM("sound/bankmanager", ASYNCSYS_OnAsyncMainMemSize__12cBankManageri);
+#ifdef SKIP_ASM
+int cBankManager::ASYNCSYS_OnAsyncMainMemSize(int userHandle)
+{
+    return mBank[userHandle].OnAsyncMainMemSize();
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", ASYNCSYS_OnEndAsyncLoad__12cBankManagerii17eAsyncSysEndStatePcPvi);
 
