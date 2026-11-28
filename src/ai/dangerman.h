@@ -49,6 +49,7 @@ public:
     void RemoveDangerElem(const tResourceID& rID);
     void DeleteTrackedDangerElemRecord(tDangerElemInfo* elem);
     void RemoveDangerVolume(tResourceID& rID);
+    void AddDangerElem(const tResourceID& rID, float radius, float endDelaySecs);
     void RemoveAvalancheElem()
     {
         if (mNumActiveAvalanche) {
