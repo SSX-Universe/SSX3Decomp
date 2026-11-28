@@ -1,4 +1,5 @@
 #include "common.h"
+#include "realmem.h"
 #include "bx/memman.h"
 #include "network/gamecomm.h"
 #include "network/commsystem.h"
@@ -232,6 +233,29 @@ void cGameComm::updateWriteQueue()
 #endif
 
 INCLUDE_ASM("network/gamecomm", writePacket__9cGameCommiPCvi);
+#ifdef SKIP_ASM
+// Sends at once when nothing is queued; otherwise, or if the comm system refuses it, queues a copy.
+bool cGameComm::writePacket(int type, const void* pData, int size)
+{
+    if (mError) {
+        return false;
+    }
+    updateWriteQueue();
+    tGameCommPacket packet;
+    packet.mHeader.mType = type;
+    packet.mHeader.mPlayerID = 0;
+    packet.mHeader.mSize = size + sizeof(tGameCommHeader);
+    MEM_copy(packet.mData, pData, size);
+    if (mWriteQueue.empty()
+        && cCommSystem::mCommSystem->writePacket(mChannel, &packet, packet.mHeader.mSize)) {
+        return true;
+    }
+    tGameCommPacket* queued = allocPacket();
+    MEM_copy(queued, &packet, packet.mHeader.mSize);
+    mWriteQueue.mQueue[mWriteQueue.mHead++ % 32] = queued;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", updateCmdQueue__9cGameComm);
 
