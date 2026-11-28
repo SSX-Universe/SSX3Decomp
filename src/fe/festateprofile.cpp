@@ -212,6 +212,22 @@ INCLUDE_ASM("fe/festateprofile", onWidgetEvent__19cFEStateProfileLoadP8cUIThingU
 INCLUDE_ASM("fe/festateprofile", initGeneral__19cFEStateProfileLoad);
 
 INCLUDE_ASM("fe/festateprofile", initCreateScreen__19cFEStateProfileLoad);
+#ifdef SKIP_ASM
+// Sets up the screen's texts and buttons for saving a new profile.
+void cFEStateProfileLoad::initCreateScreen()
+{
+    cUIText* title = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Title_SaveProfile")));
+    title->setVisible(true);
+    title->setUnicodeStringByID(GetHashValue32("kT_FEProfileNew"));
+    cUIText* helpText = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext_save")));
+    helpText->setVisible(true);
+    helpText->setUnicodeStringByID(GetHashValue32("kT_HELPCreateSaveNewFile"));
+    mpScreen->getObjectByHashName(GetHashValue32("btext3"))->setVisible(true);
+    mpScreen->getObjectByHashName(GetHashValue32("btext5"))->setVisible(true);
+    mDeleteButtonActive = true;
+    mMainButtonActive = true;
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", initLoadScreen__19cFEStateProfileLoad);
 #ifdef SKIP_ASM
