@@ -71,6 +71,7 @@ public:
         }
         return num;
     }
+    int countBits(unsigned long bits);
     void generatePlayList();
     int isOnlySongInPlaylist(int song) const { return (mPlaylist & ~(1UL << song)) == 0; }
     int isSongSelected(int song) const { return (mPlaylist >> song) & 1; }
