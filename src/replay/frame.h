@@ -33,7 +33,7 @@ struct tReplayFrameSave : public tReplaySaveType {
 class cReplayFrame : public cReplayFramePtr {
 public:
     cReplayFrame();
-    ~cReplayFrame() {}
+    virtual ~cReplayFrame() {} // retail vtable slot 7
     void clearFrame();
     bool loadFrame(char** data);
     void setRanking(int rider, int ranking);
