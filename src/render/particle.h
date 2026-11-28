@@ -142,6 +142,12 @@ public:
     // Size 0x200: tParticleEmitter holds a t4Vector, so the class is 16-byte aligned and padded to 0x200.
 };
 
+// A dynamic emitter. Only what decompiled code uses is declared.
+class cDynamicEmitter : public cBaseClass_DynamicEmitter {
+public:
+    void render(eGMDrawLayer layer);
+};
+
 // A dynamic emitter whose particles each have a colour.
 // A particle colour as bytes (no source name; the PSP build keeps t4Vector colours). The empty constructor is
 // retail's: Allocate runs an empty constructor loop over the array.

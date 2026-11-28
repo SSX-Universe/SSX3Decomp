@@ -395,6 +395,26 @@ void cBaseClass_DynamicEmitter::readFromReplayFrame(cBxReplayFrame* frame)
 #endif
 
 INCLUDE_ASM("render/particle", render__15cDynamicEmitter12eGMDrawLayer);
+#ifdef SKIP_ASM
+// Draws the particles with the emitter's own draw state, if it has any and its texture is loaded.
+void cDynamicEmitter::render(eGMDrawLayer layer)
+{
+    if (m_enabled && m_enabledCount) {
+        cGraphicsMan* graphics = D_004A5B80;
+        int textureId = graphics->getEffectTexMap(TextureId + static_cast<int>(mCurrentFlipTexture));
+        if (textureId >= 0) {
+            // sDrawState::blendMode and setDrawLayer written out, as in cDynamicColourEmitter::render.
+            mDrawState.Unknown0[1] = (mDrawState.Unknown0[1] & ~0x7C) | ((D_0044B420[BlendMode] << 2) & 0x7C);
+            mDrawState.Unknown8 = (mDrawState.Unknown8 & ~0x3E0) | ((layer << 5) & 0x3E0);
+            mDrawState.m_textureState.m_texid[0] = textureId;
+            graphics->PushDrawState();
+            graphics->SetDrawState(mDrawState);
+            graphics->RenderDynamicParticleEmitter(this);
+            graphics->PopDrawState();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("render/particle", __21cDynamicColourEmitter);
 #ifdef SKIP_ASM
