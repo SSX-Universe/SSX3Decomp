@@ -15,6 +15,27 @@ tAIAnimPlayAttr* cAIAnimEventMap::getAnimPlayAttr(tAIAnimID anim)
 #endif
 
 INCLUDE_ASM("animation/rideranimbase", initMaps__15cAIAnimEventMap);
+#ifdef SKIP_ASM
+extern const tUnknownAnimVariantList D_00489D60;
+
+// Records where each AI animation's variants start and how many there are. The list keeps one animation's
+// variants together.
+void cAIAnimEventMap::initMaps()
+{
+    tUnknownAnimVariantList variants = D_00489D60;
+    for (int i = 0; i < 437; i++) {
+        AIDProbVarIndex[i].NumVar = 0;
+    }
+    int anim = 438; // not an animation
+    for (int i = 0; i < 472; i++) {
+        if (variants.AIDs[i] != anim) {
+            anim = variants.AIDs[i];
+            AIDProbVarIndex[anim].StartIndex = i;
+        }
+        AIDProbVarIndex[anim].NumVar++;
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", mapAIDToGAD__C15cAIAnimEventMap9tAIAnimIDUi);
 
