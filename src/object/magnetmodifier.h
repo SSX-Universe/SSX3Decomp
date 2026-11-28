@@ -23,6 +23,13 @@ public:
     cMagnetModifier(tInstanceRecord* instance, const t4Matrix& transform, float radius, float strength);
     virtual ~cMagnetModifier();
     virtual void setRadius(float radius);
+    virtual void updateRootTransform();
+    virtual bool isRootTransformDirty() const;
+    virtual bool hasIntersect() const;
+    virtual const tBoundBox* getBoundBox() const;
+    virtual void setBoundBox(const tBoundBox& box);
+    virtual float getRadius() const;
+    virtual int getTransformType() const;
 
     /* 0x60 */ t4Matrix Transform;
     /* 0xA0 */ tInstanceRecord* Instance;

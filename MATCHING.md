@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,844 | 25.45% |
+| Matching | 3,865 | 25.58% |
 | Partial | 79 | 0.52% |
-| Not started | 11,184 | 74.03% |
+| Not started | 11,163 | 73.89% |
 | **Total** | **15,107** | |
 
-Code matched: 434,592 of 3,330,556 bytes (13.05%).
+Code matched: 434,808 of 3,330,556 bytes (13.06%).
 
 ## Per-file summary
 
@@ -554,6 +554,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00327808` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00357528` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035CFE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360720` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360730` | 1 | 0 | 0 | 1 |
@@ -580,8 +581,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00360AF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360B30` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360B38` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00360B80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360B88` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00360B90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360BA0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00360BB8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00360BF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360C00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360C58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360C60` | 1 | 0 | 0 | 1 |
@@ -604,7 +609,23 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361910` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361930` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361938` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003619B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003619C8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003619D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361A10` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361A20` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361A28` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361A30` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361A48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361A50` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361A58` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361B48` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361B50` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361B58` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361B78` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361B80` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361B88` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361BD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361F90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369FF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00375A00` | 1 | 0 | 0 | 1 |
@@ -18263,7 +18284,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00357528`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMagnetModifier::updateRootTransform` | Matching | 100.00% | 16 |
 
 ### `_Unknown/func_00357538`
 
@@ -18695,7 +18720,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00360B80`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTransformModifier::getBoundBox(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360B88`
 
@@ -18707,7 +18736,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00360B90`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTransformModifier::getRadius(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_00360BA0`
 
@@ -18719,7 +18752,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00360BB8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTransformModifier::getRootTransform` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360BC0`
 
@@ -18727,7 +18764,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00360BF8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTransformModifier::getTransformType(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360C00`
 
@@ -19123,15 +19164,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003619B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cParentModifier::update` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_003619C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cParentModifier::getMesh(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003619D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cParentModifier::getTransformType(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003619D8`
 
@@ -19143,23 +19196,43 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00361A10`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMagnetModifier::isRootTransformDirty(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_00361A20`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMagnetModifier::hasIntersect(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361A28`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMagnetModifier::getBoundBox(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361A30`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMagnetModifier::setBoundBox(tBoundBox const &)` | Matching | 83.33% | 24 |
 
 ### `_Unknown/func_00361A48`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMagnetModifier::getRadius(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361A50`
 
@@ -19171,7 +19244,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00361A58`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMagnetModifier::getTransformType(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361AA8`
 
@@ -19203,31 +19280,59 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00361B48`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSplineModifier::isComplete` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361B50`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSplineModifier::clearComplete` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361B58`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSplineModifier::getBoundBox(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361B78`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSplineModifier::getRadius(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361B80`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSplineModifier::setRadius(float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361B88`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSplineModifier::isRootTransformDirty(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361BD8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSplineModifier::getTransformType(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361BF0`
 

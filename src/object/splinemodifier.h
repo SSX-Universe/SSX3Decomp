@@ -109,6 +109,13 @@ class cSplineModifier : public cTransformModifier {
 public:
     cSplineModifier(cBxReplayFrame* data);
     virtual ~cSplineModifier();
+    virtual bool isComplete();
+    virtual void clearComplete();
+    virtual const tBoundBox* getBoundBox() const;
+    virtual float getRadius() const;
+    virtual void setRadius(float radius);
+    virtual bool isRootTransformDirty() const;
+    virtual int getTransformType() const;
     void update();
     void signal(int signal, float value);
     void setSpeed(float speed);
