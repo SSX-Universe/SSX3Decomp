@@ -492,6 +492,13 @@ cFEStateVideoPlayer::cFEStateVideoPlayer(cUIEngine* engine, cUIState* parentStat
 INCLUDE_ASM("fe/festaterewards", _$_19cFEStateVideoPlayer);
 
 INCLUDE_ASM("fe/festaterewards", onCreateScreen__19cFEStateVideoPlayer);
+#ifdef SKIP_ASM
+void cFEStateVideoPlayer::onCreateScreen()
+{
+    mpMoviePlayer = new ("MoviePlayer", 0, 0) cMoviePlayer;
+    func_001D25E8();
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onDestroyScreen__19cFEStateVideoPlayer);
 #ifdef SKIP_ASM
@@ -533,7 +540,7 @@ void cFEStateVideoPlayer::setVideoSourceFiles(const char* videoFileName, const c
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D25E8);
+INCLUDE_ASM("fe/festaterewards", func_001D25E8__19cFEStateVideoPlayer);
 
 INCLUDE_ASM("fe/festaterewards", func_001D2638);
 
