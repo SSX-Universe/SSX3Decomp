@@ -8,6 +8,7 @@
 #include "object/instancenode.h"
 #include "sound/icepick/worldsound.h"
 #include "main/game.h"
+#include "filesys.h"
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", WORLDTRIGGERMANAGER_Init__Fv);
 #ifdef SKIP_ASM
@@ -162,6 +163,46 @@ cWorldTriggerManager::~cWorldTriggerManager()
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", LoadTriggerInfo__20cWorldTriggerManager);
+#ifdef SKIP_ASM
+// The trigger settings file's path (see docs/unnamed_symbols.md).
+extern const char* D_004A3858;
+
+bool cWorldTriggerManager::LoadTriggerInfo()
+{
+    if (BXFILE_exists(D_004A3858)) {
+        char* file = FILE_loadpack(D_004A3858, 0);
+        m_pcTriggerInfoFile = file;
+        tTriggerTypeFileHeader* header = reinterpret_cast<tTriggerTypeFileHeader*>(file);
+        if (header->m_cEndian != 0) {
+            return false;
+        }
+        // The first two entries have no settings in the file.
+        m_iNumTriggers = header->m_iNumInstance + 2;
+        m_aTriggerInfo = new ("m_aTriggerInfoInstances", 0, 0) tTriggerTypePointer[m_iNumTriggers];
+        char* data = file + sizeof(tTriggerTypeFileHeader);
+        for (int i = 2; i < m_iNumTriggers; i++) {
+            tTriggerType* type = reinterpret_cast<tTriggerType*>(data);
+            m_aTriggerInfo[i].m_TriggerType = type->m_TriggerType;
+            m_aTriggerInfo[i].m_pTriggerTypeStruct = type;
+            // Each type's settings have their own size.
+            if (type->m_TriggerType == eTRIGGERTYPE_Banked) {
+                data += 0x18;
+            } else if (type->m_TriggerType == eTRIGGERTYPE_Random) {
+                data += 0x38;
+            } else if (type->m_TriggerType == eTRIGGERTYPE_Swap) {
+                data += 0x30;
+            } else if (type->m_TriggerType == eTRIGGERTYPE_Advanced) {
+                data += 0x10;
+            }
+        }
+    } else {
+        m_pcTriggerInfoFile = 0;
+        m_iNumTriggers = 0;
+        m_aTriggerInfo = 0;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B5B40);
 

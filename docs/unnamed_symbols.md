@@ -216,3 +216,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_0014ABE0` (called by the cBELibrary constructor between the score and mission interfaces' getThis): creates a back-end interface the PSP build doesn't have (probably the extra eBE_Interface entry 9).
 - bx/blockman: `cBlockMan::func_00316A20(int)` rounds a size up to the alignment; `func_00316A48` (was cBlockMan_init) sets up the fixed-size block pools; `func_00316BE0` (still asm) checks whether a pointer lies inside a buffer given as {start, size}.
 - `0x001E3408` `func_001E3408()`: cOVTemplate_PauseMenu::onUpdate pulses the NewMail text while it returns more than 0.
+- sound/icepick/worldtriggermanager: `D_004A3858` (const char*) is the trigger settings path, "data/config/watrig.adl", read by `cWorldTriggerManager::LoadTriggerInfo`.
