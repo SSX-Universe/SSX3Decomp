@@ -9,6 +9,7 @@
 #include "ui/uiinput.h"
 #include "ui/uiicon.h"
 #include "ui/uiscreen.h"
+#include "ui/uistate.h"
 #include "ui/uimenu.h"
 #include "ui/uiengine.h"
 #include "bx/hashname.h"
@@ -226,6 +227,59 @@ void cUITemplate_MAP::setupMapPic()
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", setupPopup__15cUITemplate_MAP);
+#ifdef SKIP_ASM
+// Shows or hides the confirm popup for moving to another area or peak.
+void cUITemplate_MAP::setupPopup()
+{
+    if (Unknown2CC) {
+        mpState->showObjSafe("ConfirmPopup");
+        cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu")));
+        if (menu) {
+            menu->setSelectedByIndex(0);
+        }
+        if (Unknown2CC) {
+            mpState->hideObjSafe("Popup1");
+            mpState->showObjSafe("Popup2");
+            mpState->hideObjSafe("maptab");
+            cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("P2_TransportNow")));
+            if (!mMapState) {
+                if (text) {
+                    text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNGoPeakNow"));
+                }
+            } else {
+                if (text) {
+                    text->setUnicodeStringByID(GetHashValue32("kT_MAPTransArea"));
+                }
+            }
+        }
+        mpState->hideObjSafe("ConfirmMenu_No_x");
+        cUIText* yes = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_Yes")));
+        cUIText* no = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_No")));
+        if (Unknown2D0 == 1) {
+            if (yes) {
+                yes->setUnicodeStringByID(GetHashValue32("kT_BTNOK"));
+            }
+            if (no) {
+                no->setVisible(false);
+                no->setStatic(true);
+            }
+            mpState->hideObjSafe("ConfirmMenu_No");
+        } else {
+            if (yes) {
+                yes->setUnicodeStringByID(GetHashValue32("kT_CMNYes"));
+            }
+            if (no) {
+                no->setVisible(true);
+                no->setStatic(false);
+            }
+            mpState->showObjSafe("ConfirmMenu_No");
+        }
+    } else {
+        mpState->hideObjSafe("ConfirmPopup");
+        mpState->showObjSafe("maptab");
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setShowInfo__15cUITemplate_MAPb);
 #ifdef SKIP_ASM
