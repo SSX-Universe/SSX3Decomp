@@ -106,6 +106,84 @@ void cUIVector::setChannelData(unsigned short channel, float value)
 #endif
 
 INCLUDE_ASM("ui/uivector", setChannelDataKCP__9cUIVectorUiPs);
+#ifdef SKIP_ASM
+// setChannelData for a keyframe packet's (channel, value) pairs.
+void cUIVector::setChannelDataKCP(unsigned int numChannels, short* data)
+{
+    if (mpVertexPosition == 0) {
+        return;
+    }
+    for (unsigned int i = 0; i < numChannels; i++, data += 2) {
+        float value = data[1];
+        int channel = data[0];
+        if (channel >= 21) {
+            channel -= 21;
+            unsigned short vertex = channel / 9;
+            if (vertex < mAttrVector.mNumVertices) {
+                switch (channel % 9) {
+                case 0:
+                    mpVertexPosition[vertex].x = value;
+                    break;
+                case 1:
+                    mpVertexPosition[vertex].y = value;
+                    break;
+                case 2:
+                    mpVertexPosition[vertex].z = value;
+                    break;
+                case 5:
+                    mpVertexColour[vertex].A = value;
+                    break;
+                case 6:
+                    mpVertexColour[vertex].R = value;
+                    break;
+                case 7:
+                    mpVertexColour[vertex].G = value;
+                    break;
+                case 8:
+                    mpVertexColour[vertex].B = value;
+                    break;
+                }
+            }
+        } else {
+            switch (channel) {
+            case 0:
+                mPosition.x = value;
+                break;
+            case 1:
+                mPosition.y = value;
+                break;
+            case 9:
+                mScale.x = value * (1.0f / 100.0f);
+                break;
+            case 10:
+                mScale.y = value * (1.0f / 100.0f);
+                break;
+            case 12:
+                setPivot(static_cast<unsigned char>(value));
+                break;
+            case 13:
+                mColour.A = value * (1.0f / 255.0f);
+                break;
+            case 14:
+                mColour.R = value * (1.0f / 255.0f);
+                break;
+            case 15:
+                mColour.G = value * (1.0f / 255.0f);
+                break;
+            case 16:
+                mColour.B = value * (1.0f / 255.0f);
+                break;
+            case 6:
+                mSize.x = value;
+                break;
+            case 7:
+                mSize.y = value;
+                break;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uivector", render2D__9cUIVectorff);
 
