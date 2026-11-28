@@ -3,6 +3,7 @@
 #include "replay/frameptr.h"
 #include "util/objectinterface.h"
 #include "world/worldcache.h"
+#include "render/graphicsman.h"
 
 INCLUDE_ASM("object/spline3d", init__7cSplineG11tResourceID);
 #ifdef SKIP_ASM
@@ -20,6 +21,24 @@ INCLUDE_ASM("object/spline3d", func_00345248);
 INCLUDE_ASM("object/spline3d", func_00345320);
 
 INCLUDE_ASM("object/spline3d", draw__7cSplineRC5tARGB);
+#ifdef SKIP_ASM
+// Draws the visible segments, ten lines each.
+void cSpline::draw(const tARGB& colour)
+{
+    cSplineSegment* segment = getStartSegment();
+    int numSegments = getNumSegments();
+    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    graphics->SetTexture(-1, 0);
+    graphics->SetBlendMode(1);
+    for (int i = 0; i < numSegments; i++) {
+        if (segment->isVisible()) {
+            // the segment's cubic coefficients are at 0x10
+            graphics->RenderSplineFast(*reinterpret_cast<const t4Matrix*>(segment->Unknown10), colour, 10);
+        }
+        segment = segment->getNextSegment();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/spline3d", calcLength__7cSpline);
 #ifdef SKIP_ASM
@@ -57,5 +76,5 @@ void cSpline::readFromReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/spline3d", func_00345638);
+INCLUDE_ASM("object/spline3d", isVisible__C14cSplineSegment);
 

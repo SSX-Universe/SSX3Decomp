@@ -4197,6 +4197,7 @@ draw__7cSplineRC5tARGB = 0x00345430; //type:func
 calcLength__7cSpline = 0x003454E8; //type:func
 writeToReplayFrame__7cSplineP14cBxReplayFrame = 0x00345538; //type:func
 readFromReplayFrame__7cSplineP14cBxReplayFrame = 0x00345570; //type:func
+isVisible__C14cSplineSegment = 0x00345638; //type:func
 add__11cEffectLinkP11cEffectLink = 0x00345700; //type:func
 append__11cEffectLinkP11cEffectLink = 0x00345720; //type:func
 unlink__11cEffectLink = 0x00345760; //type:func
