@@ -99,6 +99,31 @@ unsigned char cUIMenu::getPrev()
 INCLUDE_ASM("ui/uimenu", setSelected__7cUIMenuP8cUIThingb);
 
 INCLUDE_ASM("ui/uimenu", onInputChangeItem__7cUIMenuUc);
+#ifdef SKIP_ASM
+// Scrolls so the selected item is visible and highlights it. Returns false if index is already selected.
+// The screen's state hears about scrolling (widget events 2 up, 3 down, then 4) and the new selection (5).
+bool cUIMenu::onInputChangeItem(unsigned char index)
+{
+    if (index != mScrollItemCurrent) {
+        short row = mScrollItemCurrent - mScrollItemOffset;
+        if (row < 0) {
+            mScrollItemOffset = mScrollItemCurrent;
+            row = 0;
+            getScreen()->getParentState()->onWidgetMenu(this, 2, mScrollItemOffset);
+            getScreen()->getParentState()->onWidgetMenu(this, 4, mScrollItemOffset);
+        } else if (row >= mScrollItemNumVisible) {
+            mScrollItemOffset = mScrollItemCurrent - mScrollItemNumVisible + 1;
+            row = mScrollItemNumVisible - 1;
+            getScreen()->getParentState()->onWidgetMenu(this, 3, mScrollItemOffset);
+            getScreen()->getParentState()->onWidgetMenu(this, 4, mScrollItemOffset);
+        }
+        setSelected(static_cast<cUIThing*>(mList.getByIndex(row)), mCreateThread);
+        getScreen()->getParentState()->onWidgetMenu(this, 5, mScrollItemOffset);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ui/uimenu", onInput__7cUIMenuPC8cUIInput);
 

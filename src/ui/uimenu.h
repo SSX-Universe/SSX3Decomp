@@ -50,6 +50,7 @@ public:
     void setScrollableMenu(unsigned char numItems);
     void setSelectedByIndex(unsigned char index);
     void setSelected(cUIThing* thing, bool flag);
+    bool onInputChangeItem(unsigned char index);
     char getSelectedIndex() const { return mScrollItemCurrent; }
     cUIThing* getSelected() const { return mpSelected; }
     unsigned char findFirstHighlightable(unsigned char start);
