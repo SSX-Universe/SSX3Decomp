@@ -49,7 +49,8 @@ public:
     void setInputMap(char map);
     void setScrollableMenu(unsigned char numItems);
     void setSelectedByIndex(unsigned char index);
-    void setSelected(cUIThing* thing, bool flag);
+    // Moves the selection to thing; playAnim plays its gain-focus animation instead of jumping to it.
+    void setSelected(cUIThing* thing, bool playAnim);
     char getSelectedIndex() const { return mScrollItemCurrent; }
     cUIThing* getSelected() const { return mpSelected; }
     unsigned char findFirstHighlightable(unsigned char start);
