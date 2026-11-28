@@ -437,7 +437,7 @@ void cKeyboardPopup::setPasswordText(char* szText)
 }
 #endif
 
-INCLUDE_ASM("fe/fefullkeyboard", func_001CCF00);
+INCLUDE_ASM("fe/fefullkeyboard", setStatic__14cKeyboardPopupPCc);
 
 INCLUDE_ASM("fe/fefullkeyboard", setStatic__14cKeyboardPopupPCUs);
 #ifdef SKIP_ASM
