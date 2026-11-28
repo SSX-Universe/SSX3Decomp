@@ -54,6 +54,13 @@ public:
     void initGameMode(int gameEvent);
     bool riderCheckpointHit(int aiIndex, int checkpoint);
     void restorePreviousHeat();
+    void riderGateHit(int aiIndex, int gate);
+    int getHeatScore(int aiIndex, int heat);
+    void sortScores(int count);
+    void sortTimes(int count);
+    static int cmpScores(const void* a, const void* b);
+    static int cmpTimes(const void* a, const void* b);
+    static int cmpRanks(const void* a, const void* b);
 
     static cGameModeMan* instance;
     static cGameModeHandler* aHandler[10];

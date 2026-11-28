@@ -1,147 +1,21 @@
-# File placement plan (scripts/propose_splits.py): 10 of 5060 asm/_Unknown game functions placed
+# File placement plan (scripts/propose_splits.py): 6 of 5050 asm/_Unknown game functions placed
 # why: class = class name, constants = uses that file's constants, callers = only called from that
 # file, july17 = July 17 prototype alignment (--july17), between = lies between functions of that file
 
-gap between sound/bankmanager and sound/ssxmusic:
-    0x0028BF10 ASYNCSYS_OnAsyncMainMemSize__12cBankManageri                 sound/bankmanager  class
-    0x0028BF38 ASYNCSYS_OnEndAsyncLoad__12cBankManagerii17eAsyncSysEndStatePcPvi sound/bankmanager  class
-    0x0028BF78 func_0028BF78                                                -  
-    0x0028C2D0 func_0028C2D0                                                -  
-    0x0028C430 func_0028C430                                                -  
-    0x0028C8C0 func_0028C8C0                                                -  
-    0x0028C8C8 func_0028C8C8                                                -  
-
-gap between visualfx/speedboostfx and visualfx/boardtrailfx:
-    0x002E6640 reset__13cSpeedBoostFX                                       visualfx/speedboostfx  class
-    0x002E66B8 func_002E66B8                                                -  
-    0x002E6C08 func_002E6C08                                                -  
-    0x002E7A10 func_002E7A10                                                -  
-
-gap between object/crowdman3d and object/spline3d:
-    0x00345048 func_00345048                                                object/spline3d  callers
-
-gap between object/uvscrollmodifier and object/physicsmodifier:
-    0x0035FC20 getTextureMat__C17cUVScrollModifierR8t4Matrix                object/uvscrollmodifier  class
-    0x0035FD98 func_0035FD98                                                -  
-    0x0035FDD0 func_0035FDD0                                                -  
-    0x0035FE10 func_0035FE10                                                -  
-    0x00360700 __8cObjNode                                                  -  
-    0x00360720 update__8cObjNode                                            -  
-    0x00360728 apply__8cObjNode                                             -  
-    0x00360730 render__8cObjNode                                            -  
-    0x00360738 renderModel__8cObjNodePC8t4Matrixi                           -  
-    0x00360740 compare__C8cObjNodeP8cObjNode                                -  
-    0x00360748 equal__C8cObjNodeP8cObjNode                                  -  
-    0x00360750 getSortIndex__C8cObjNode                                     -  
-    0x00360758 hasParent__C8cObjNode                                        -  
-    0x00360760 isType__C8cObjNodei                                          -  
-    0x00360768 getSectionId__8cObjNode                                      -  
-    0x00360778 writeToReplayFrame__8cObjNodeP14cBxReplayFrame               -  
-    0x00360780 readFromReplayFrame__8cObjNodeP14cBxReplayFrame              -  
-    0x00360788 update__12cTypeObjNode                                       -  
-    0x00360790 render__12cTypeObjNode                                       -  
-    0x00360798 shouldRebound__12cTypeObjNode                                -  
-    0x003607A0 isType__C12cTypeObjNodei                                     -  
-    0x003607B0 func_003607B0                                                -  
-    0x003607B8 setRootTransformDirty__12cTypeObjNode                        -  
-    0x003607C8 func_003607C8                                                -  
-    0x003607D8 func_003607D8                                                -  
-    0x003607E8 func_003607E8                                                -  
-    0x00360800 compare__C12cSortObjNodeP8cObjNode                           -  
-    0x00360840 equal__C12cSortObjNodeP8cObjNode                             -  
-    0x00360880 getSortIndex__C12cSortObjNode                                -  
-    0x00360888 init__12cSortObjNode                                         -  
-    0x00360898 nextSortIndex__12cSortObjNode                                -  
-    0x003608B0 nextNoSortIndex__12cSortObjNode                              -  
-    0x003608C8 func_003608C8                                                -  
-    0x003608D0 func_003608D0                                                -  
-    0x003608D8 func_003608D8                                                -  
-    0x003608E0 func_003608E0                                                -  
-    0x003608E8 update__13cInstanceNode                                      -  
-    0x00360910 updateNode__13cInstanceNode                                  -  
-    0x00360918 isMoveNode__13cInstanceNode                                  -  
-    0x00360920 getSectionId__13cInstanceNode                                -  
-    0x00360930 isComplete__13cInstanceNode                                  -  
-    0x00360938 throwMe__13cInstanceNodeRC8t4Vector                          -  
-    0x00360940 getNodeState__13cInstanceNode                                -  
-    0x00360948 hasFocusCount__C13cInstanceNode                              -  
-    0x00360950 incFocusCount__13cInstanceNodeP15tInstanceRecord             -  
-    0x00360958 decFocusCount__13cInstanceNodeP15tInstanceRecord             -  
-    0x00360960 getFocusCount__C13cInstanceNode                              -  
-    0x00360968 func_00360968                                                -  
-    0x00360970 getRootTransform__13cInstanceNode                            -  
-    0x00360980 getRootTransform__13cInstanceNodeP15tInstanceRecord          -  
-    0x00360990 hasAnimMats__C13cInstanceNode                                -  
-    0x00360998 getAnimMats__13cInstanceNode                                 -  
-    0x003609A0 getInstAnimMats__13cInstanceNodeP15tInstanceRecord           -  
-    0x003609A8 getAnimMat__13cInstanceNodei                                 -  
-    0x003609B0 getAnimFrame__C13cInstanceNode                               -  
-    0x003609C0 getAnimDir__C13cInstanceNode                                 -  
-    0x003609C8 frameUpdateEvent__13cInstanceNodef                           -  
-    0x003609D0 signal__13cInstanceNodeif                                    -  
-    0x003609D8 makeActive__13cInstanceNode                                  -  
-    0x003609E0 hasIntersect__C13cInstanceNode                               -  
-    0x003609E8 intersect__13cInstanceNodeR19cWorldIntersectTypeP14tIntersectInfoii -  
-    0x003609F0 onCollide__13cInstanceNodePC12tCollideInfoPC14tIntersectInfoP6cBeing -  
-    0x003609F8 setDebounce__13cInstanceNodef                                -  
-    0x00360A00 updateIntersectInfo__13cInstanceNodeR14tIntersectInfo        -  
-    0x00360A08 applyForce__13cInstanceNodeRC14tIntersectInfoRC8t4Vector     -  
-    0x00360A10 hasBoundBox__13cInstanceNode                                 -  
-    0x00360A18 getBoundBox__C13cInstanceNode                                -  
-    0x00360A20 isFlexRail__C13cInstanceNode                                 -  
-    0x00360A28 func_00360A28                                                -  
-    0x00360A50 func_00360A50__Fv                                            -  
-    0x00360A58 func_00360A58__Fv                                            -  
-    0x00360A60 func_00360A60__Fv                                            -  
-    0x00360A68 func_00360A68__Fv                                            -  
-    0x00360A70 func_00360A70                                                -  
-    0x00360A98 func_00360A98__Fv                                            -  
-    0x00360AA0 func_00360AA0__Fv                                            -  
-    0x00360AA8 func_00360AA8__Fv                                            -  
-    0x00360AB0 func_00360AB0__Fv                                            -  
-    0x00360AB8 func_00360AB8                                                -  
-    0x00360AE0 func_00360AE0__Fv                                            -  
-    0x00360AE8 func_00360AE8__Fv                                            -  
-    0x00360AF0 func_00360AF0__Fv                                            -  
-    0x00360AF8 func_00360AF8__Fv                                            -  
-    0x00360B00 func_00360B00                                                -  
-    0x00360B30 func_00360B30__Fv                                            -  
-    0x00360B38 func_00360B38__Fv                                            -  
-    0x00360B40 postUpdate__18cTransformModifier                             -  
-    0x00360B48 signal__18cTransformModifierif                               -  
-    0x00360B50 isComplete__18cTransformModifier                             -  
-    0x00360B58 clearComplete__18cTransformModifier                          -  
-    0x00360B60 shouldRebound__18cTransformModifier                          -  
-    0x00360B68 runCollide__18cTransformModifieri                            -  
-    0x00360B70 collide__18cTransformModifierPC12tCollideInfoPC14tIntersectInfo -  
-    0x00360B78 render__18cTransformModifier                                 -  
-    0x00360B80 func_00360B80                                                -  
-    0x00360B88 func_00360B88__Fv                                            -  
-    0x00360B90 func_00360B90                                                -  
-    0x00360BA0 func_00360BA0__Fv                                            -  
-    0x00360BA8 getMesh__C18cTransformModifier                               -  
-    0x00360BB0 isRootTransformDirty__C18cTransformModifier                  -  
-    0x00360BB8 func_00360BB8                                                -  
-    0x00360BC0 func_00360BC0                                                -  
-    0x00360BC8 hasIntersect__C18cTransformModifier                          -  
-    0x00360BD0 intersect__18cTransformModifierR19cWorldIntersectTypeP14tIntersectInfoii -  
-    0x00360BD8 updateIntersectInfo__18cTransformModifierR14tIntersectInfo   -  
-    0x00360BE0 getAnimMats__18cTransformModifierP15tInstanceRecord          -  
-    0x00360BE8 updateOverlapSystem__18cTransformModifier                    -  
-    0x00360BF0 getParent__C18cTransformModifier                             -  
-    0x00360BF8 func_00360BF8                                                -  
-    0x00360C00 func_00360C00__Fv                                            -  
-
-gap between render/irradiance and render/ps2bezierman:
-    0x0038ADB0 func_0038ADB0                                                -  
-    0x0038AE10 __9cLightMan                                                 -  
-    0x0038AE28 func_0038AE28                                                -  
-    0x0038AE60 __13cPS2BezierMan                                            -  
-    0x0038AEB0 func_0038AEB0                                                -  
-    0x0038AEF8 cBezierMan_construct                                         -  
-    0x0038AF30 func_0038AF30                                                render/ps2bezierman  callers
-    0x0038B0F8 func_0038B0F8                                                render/ps2bezierman  callers
-    0x0038B158 func_0038B158                                                render/ps2bezierman  between
-    0x0038B178 func_0038B178                                                render/ps2bezierman  between
-    0x0038B190 func_0038B190                                                render/ps2bezierman  between
+gap between main/gamemode and main/gamemodehandler:
+    0x00238550 riderGateHit__12cGameModeManii                               main/gamemode  class
+    0x00238590 getHeatScore__12cGameModeManii                               main/gamemode  class
+    0x002385D0 writeToReplayFrame__12cGameModeManP15cReplayFramePtr         main/gamemode  class
+    0x002388A0 readFromReplayFrame__12cGameModeManP15cReplayFramePtr        main/gamemode  class
+    0x00238B70 sortScores__12cGameModeMani                                  main/gamemode  class
+    0x00238BF8 sortTimes__12cGameModeMani                                   main/gamemode  class
+    0x00238C80 purge__16cGameModeHandler                                    -  
+    0x00238D30 func_00238D30                                                -  
+    0x00238DA8 func_00238DA8                                                -  
+    0x00238E20 init__19cGMFreestyleHandler                                  -  
+    0x00239230 raceFinish__19cGMFreestyleHandleri                           -  
+    0x002398E8 riderCheckpointHit__19cGMFreestyleHandlerii                  -  
+    0x00239938 func_00239938                                                -  
+    0x00239AA0 func_00239AA0                                                -  
+    0x00239CE0 getHeatScore__19cGMFreestyleHandlerii                        -  
 

@@ -1,4 +1,5 @@
 #include "common.h"
+#include <stdlib.h>
 #include "main/gamemode.h"
 #include "main/gamemodeman.h"
 #include "be/beintnewrace.h"
@@ -219,6 +220,56 @@ INCLUDE_ASM("main/gamemode", riderCheckpointHit__12cGameModeManii);
 bool cGameModeMan::riderCheckpointHit(int aiIndex, int checkpoint)
 {
     return aHandler[iCurrModeHandler]->riderCheckpointHit(aiIndex, checkpoint);
+}
+#endif
+
+INCLUDE_ASM("main/gamemode", riderGateHit__12cGameModeManii);
+#ifdef SKIP_ASM
+void cGameModeMan::riderGateHit(int aiIndex, int gate)
+{
+    aHandler[iCurrModeHandler]->riderGateHit(aiIndex, gate);
+}
+#endif
+
+INCLUDE_ASM("main/gamemode", getHeatScore__12cGameModeManii);
+#ifdef SKIP_ASM
+int cGameModeMan::getHeatScore(int aiIndex, int heat)
+{
+    return aHandler[iCurrModeHandler]->getHeatScore(aiIndex, heat);
+}
+#endif
+
+INCLUDE_ASM("main/gamemode", writeToReplayFrame__12cGameModeManP15cReplayFramePtr);
+
+INCLUDE_ASM("main/gamemode", readFromReplayFrame__12cGameModeManP15cReplayFramePtr);
+
+INCLUDE_ASM("main/gamemode", sortScores__12cGameModeMani);
+#ifdef SKIP_ASM
+// The two sort orders (PSP iRanking/iCharRank; which is which is unconfirmed). See docs/unnamed_symbols.md.
+extern int D_00536708[10];
+extern int D_00536730[10];
+
+void cGameModeMan::sortScores(int count)
+{
+    for (int i = 0; i < 10; i++) {
+        D_00536730[i] = i;
+        D_00536708[i] = i;
+    }
+    qsort(D_00536708, count, sizeof(int), cmpScores);
+    qsort(D_00536730, count, sizeof(int), cmpRanks);
+}
+#endif
+
+INCLUDE_ASM("main/gamemode", sortTimes__12cGameModeMani);
+#ifdef SKIP_ASM
+void cGameModeMan::sortTimes(int count)
+{
+    for (int i = 0; i < 10; i++) {
+        D_00536730[i] = i;
+        D_00536708[i] = i;
+    }
+    qsort(D_00536708, count, sizeof(int), cmpTimes);
+    qsort(D_00536730, count, sizeof(int), cmpRanks);
 }
 #endif
 

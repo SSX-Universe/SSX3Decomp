@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,736 | 24.73% |
+| Matching | 3,740 | 24.76% |
 | Partial | 79 | 0.52% |
-| Not started | 11,292 | 74.75% |
+| Not started | 11,288 | 74.72% |
 | **Total** | **15,107** | |
 
-Code matched: 431,504 of 3,330,556 bytes (12.96%).
+Code matched: 431,904 of 3,330,556 bytes (12.97%).
 
 ## Per-file summary
 
@@ -117,6 +117,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggervolumes` | 12 | 0 | 40 | 52 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
+| `main/gamemode` | 11 | 0 | 5 | 16 |
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
 | `ui/uiengine` | 11 | 0 | 6 | 17 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
@@ -155,7 +156,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/focusbox` | 7 | 0 | 0 | 7 |
 | `input/padcache` | 7 | 0 | 0 | 7 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
-| `main/gamemode` | 7 | 0 | 3 | 10 |
 | `object/parentmodifier` | 7 | 0 | 0 | 7 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `scripter/videngine` | 7 | 0 | 0 | 7 |
@@ -10870,30 +10870,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00237BE8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00238550`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00238590`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002385D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002388A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00238B70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00238BF8`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -24890,13 +24866,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamemode`
 
-7 matching, 0 partial, 3 not started (10 total)
+11 matching, 0 partial, 5 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `GMrand()` | Matching | 100.00% | 32 |
 | `cGameModeMan::restartHeat` | Matching | 100.00% | 112 |
 | `cGameModeMan::riderCheckpointHit(int, int)` | Matching | 100.00% | 64 |
+| `cGameModeMan::riderGateHit(int, int)` | Matching | 100.00% | 64 |
+| `cGameModeMan::getHeatScore(int, int)` | Matching | 100.00% | 64 |
+| `cGameModeMan::sortScores(int)` | Matching | 100.00% | 136 |
+| `cGameModeMan::sortTimes(int)` | Matching | 100.00% | 136 |
 | `cGameModeMan::purgeGM` | Matching | 99.93% | 120 |
 | `cGameModeMan::initGameMode(int)` | Matching | 99.77% | 344 |
 | `GMsrand(unsigned int)` | Matching | 90.00% | 40 |

@@ -240,3 +240,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - be/beintreward: `func_00159B08__18cBERewardInterfaceii(rider, peak)` (cBERewardInterface member), called by cRider::flagEventMissionSuccess after the metrics event.
 - network/gamecomm: `D_004A3ED0` (int) makes `cGameComm::checkActive` set mCheating[0] = 1 and show the network error.
 - be/beintbagt: `D_0045AEB8`, the grab table cBEBAGTInterface::getGrabAnim reads (0x14-byte entries, an unsigned short animation first); the PSP has two (one per stance), seven entries each.
+- main/gamemode: `D_00536708` and `D_00536730` (int[10]), the two orders cGameModeMan::sortScores/sortTimes fill with 0..9 and qsort (the first by cmpScores/cmpTimes, the second by cmpRanks, which compares `D_00536708[*a]`). The PSP calls its arrays iRanking and iCharRank (62 ints each); which is which isn't settled.
+- main/gamemode: `func_002382B8(int index)`, a cGameModeMan member (between initGameMode and restartHeat) that sets `D_00536730[index] = -1`.
