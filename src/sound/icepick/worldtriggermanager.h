@@ -87,6 +87,8 @@ public:
     cWorldTriggerInstance* GetFreeInstance();
     cWorldTriggerInstance* GetTriggerInstance(int objectRef, int volNum, int viewPort);
     bool PlayingTriggerInstance(int objectRef, int volNum, cWorldTriggerInstance* skip);
+    void HandleTrigger(int objectRef, int volNum, int viewPort, int audioTrigger, float volume, bool positional,
+                       t3Vector position);
     bool AfterCollisionTrigger(int trigger);
     bool HasAfterCollisionTrigger(int objectRef);
     bool ObjectHit(int objectRef);
