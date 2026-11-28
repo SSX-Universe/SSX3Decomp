@@ -354,6 +354,13 @@ public:
     virtual void UnknownVirtual112();
     virtual void UnknownVirtual113();
     virtual int getCurrentFrameCount(); // slot 114 (PSP name)
+    virtual void UnknownVirtual115();
+    virtual void UnknownVirtual116();
+    virtual void UnknownVirtual117();
+    virtual void UnknownVirtual118();
+    virtual void UnknownVirtual119();
+    virtual void UnknownVirtual120();
+    virtual void UnknownVirtual121(); // what UploadTextures calls
 
     static cGraphicsMan* TheGraphicsMan;
 
