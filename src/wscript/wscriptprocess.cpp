@@ -414,4 +414,11 @@ void cWScriptTask::writeToReplayFrame(cReplayFramePtr* frame)
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", readFromReplayFrame__12cWScriptTaskP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cWScriptTask::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    cWScriptTaskState* state = this;
+    frame->read(reinterpret_cast<char*>(state), sizeof(cWScriptTaskState));
+}
+#endif
 
