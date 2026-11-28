@@ -1386,6 +1386,14 @@ INCLUDE_ASM("scripter/ssxscriptengine", func_0027C890);
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C8B0);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXCameraManagerFrame__FP19cScriptPlayerEntityP22tSSXFrameCameraManager);
+#ifdef SKIP_ASM
+// Reads this frame's active cameras from the entity's first channel.
+void GetSSXCameraManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameCameraManager* frame)
+{
+    frame->numActiveCamera = *static_cast<int*>(pEntity->GetChannel(0)->GetValue());
+    frame->pActiveCameraList = static_cast<tActiveCamera*>(pEntity->GetChannel(0)->GetCustom());
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSSXActorHeader__FP19cScriptPlayerEntity);
 #ifdef SKIP_ASM
