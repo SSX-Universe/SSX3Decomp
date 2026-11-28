@@ -115,6 +115,7 @@ public:
     virtual ~cKeyboardPopup();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);
+    virtual bool onLoseTransition();
     void onWidgetCreate(cUIThing* widget);
     virtual void onUpdate();
 
