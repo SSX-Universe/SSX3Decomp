@@ -6,6 +6,12 @@
 
 class cMeshAnimFrame;
 
+// How fast one mesh of an animated node is moving (PSP name and layout). Size 0x20.
+struct tMeshVelocity {
+    /* 0x00 */ t4Vector Vel;
+    /* 0x10 */ t4Vector AngVel;
+};
+
 // The saved state of an animated node (PSP base class and names; the PS2 bool is 4 bytes).
 class cAnimNodeState {
 public:
@@ -30,7 +36,7 @@ public:
     /* 0x40 */ int NumAnimMeshes;
     /* 0x44 */ t4Matrix* AnimMats;
     /* 0x48 */ cMeshAnimFrame* AnimFrames;
-    /* 0x4C */ char* MeshVelocity; // 0x20 bytes per mesh
+    /* 0x4C */ tMeshVelocity* MeshVelocity; // one per mesh
 };
 
 #endif /* OBJECT_ANIMNODE_H */

@@ -31,10 +31,7 @@ void cAnimFrame::getAngles(t4Vector& angles) const
 
 INCLUDE_ASM("object/keyframeanim", __14cMeshAnimFrame);
 #ifdef SKIP_ASM
-cMeshAnimFrame::cMeshAnimFrame()
-{
-    init();
-}
+// Inline in keyframeanim.h; emitted here by the #pragma implementation.
 #endif
 
 INCLUDE_ASM("object/keyframeanim", _$_14cMeshAnimFrame);
