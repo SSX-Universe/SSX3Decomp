@@ -26,6 +26,12 @@ struct tWScriptGlobalData;
 // The loaded world. Only the members used by decompiled code are declared.
 class cWorld {
 public:
+    // One section looked up in the world's data (PSP layout). Size 0x8.
+    struct tWorldSectionScan {
+        /* 0x0 */ const char* sectionName;
+        /* 0x4 */ bool bFound;
+    };
+
     static cWorld* getTheWorld() { return m_pTheWorld; }
     static cWorld* m_pTheWorld;
     cWorld();

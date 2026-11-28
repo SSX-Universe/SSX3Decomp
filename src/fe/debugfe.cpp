@@ -1,4 +1,6 @@
 #include "common.h"
+#include "realmem.h"
+#include <string.h>
 #include "filesys.h"
 #include "shape.h"
 #include "bx/memman.h"
@@ -140,10 +142,41 @@ int cTrackFileMan::getPrevLocation(int location, eBEGameMode mode)
 INCLUDE_ASM("fe/debugfe", scanTrackIndex__13cTrackFileManPCc);
 
 INCLUDE_ASM("fe/debugfe", scanLocations__13cTrackFileMan);
+#ifdef SKIP_ASM
+// Lists every location found in the big mountain file.
+void cTrackFileMan::scanLocations()
+{
+    NumLocations = 0;
+    NumBAMLocations = 0;
+    NumWCBAMStartLocations = 0;
+    MEM_fill(LocationInfo, 0, sizeof(LocationInfo));
+    cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cWorld::tWorldSectionScan sections[23];
+    for (int i = 0; i < 22; i++) {
+        sections[i].sectionName = newRace->getLocationFile(i);
+    }
+    if (checkLocation(22, sections, "BAM")) {
+        for (int i = 0; i < 22 && NumLocations < 256; i++) {
+            if (sections[i].bFound) {
+                strcpy(LocationInfo[NumLocations].File, newRace->getLocationFile(i));
+                strcpy(LocationInfo[NumLocations].BigFile, "BAM");
+                LocationInfo[NumLocations].locationID = static_cast<eBELocationID>(i);
+                LocationInfo[NumLocations].bIsBAM = true;
+                NumBAMLocations++;
+                if (testWCBAMStartLocation(LocationInfo[NumLocations].locationID)) {
+                    LocationInfo[NumLocations].bIsWCBAMStart = true;
+                    NumWCBAMStartLocations++;
+                }
+                NumLocations++;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017A830);
 
-INCLUDE_ASM("fe/debugfe", func_0017A978);
+INCLUDE_ASM("fe/debugfe", checkLocation__13cTrackFileManiPQ26cWorld17tWorldSectionScanPCc);
 
 INCLUDE_ASM("fe/debugfe", __14cBackgroundMan);
 #ifdef SKIP_ASM
