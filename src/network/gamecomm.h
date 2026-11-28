@@ -53,6 +53,7 @@ enum tGameComm {
 
 // Unnamed (see docs/unnamed_symbols.md).
 void func_0031AD18();
+extern int D_004A3ED0;
 void func_00266DF8(void* object);
 extern void* D_004A33F4;
 
@@ -96,6 +97,8 @@ public:
     void updateDisplayError();
     void displayError();
     void setCommError();
+    // Per-tick watchdog for a stalled or lost session.
+    void checkActive();
     void func_00258CB0(); // see docs/unnamed_symbols.md
     bool isOverlayTimeout() const { return mOverlayTimeout == 0; }
     void stopPauseTimeout()
@@ -154,7 +157,8 @@ public:
     /* 0x0A8 */ int Unknown0A8;
     /* 0x0AC */ bool mLoading; // when set, updateDisplayError does nothing
     /* 0x0B0 */ float Unknown0B0; // checkErrors reports an error at 3600.0f
-    /* 0x0B4 */ char Unknown0B4[0x60];
+    /* 0x0B4 */ int Unknown0B4; // checkActive counts it each time Unknown0A8 reaches 10
+    /* 0x0B8 */ char Unknown0B8[0x5C];
     /* 0x114 */ float mNetLatency[2];
     /* 0x11C */ float mLatency;
     /* 0x120 */ int mNumSamples;

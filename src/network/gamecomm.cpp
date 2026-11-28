@@ -235,6 +235,55 @@ void cGameComm::updateDisplayError()
 #endif
 
 INCLUDE_ASM("network/gamecomm", checkActive__9cGameComm);
+#ifdef SKIP_ASM
+void cGameComm::checkActive()
+{
+    if (mCheating[0]) {
+        return;
+    }
+    if (!mPauseMenu[0]) {
+        if (mGameStartGate) {
+            if (!mPauseMenu[1] && mUnPauseTimer <= 0) {
+                Unknown0A8++;
+                mWaitingTimer++;
+                tAIState state = SSXApp->getGame()->getAI()->getAIState();
+                if (state == AIS_Countdown || state == AIS_Race) {
+                    if (Unknown0A8 >= 10) {
+                        Unknown0B0 += 1.0f;
+                    }
+                    if (Unknown0A8 == 10) {
+                        Unknown0B4++;
+                    }
+                }
+            }
+            if (mWaitingTimer == 60) {
+                mWaitingMessage = true;
+            }
+        }
+        if (mRaceInProgress) {
+            if (!mDesync) {
+                if (!mPauseMenu[1]) {
+                    mSyncInputDelay++;
+                }
+                if (mSyncInputDelay >= 1800) {
+                    Unknown02C = 1;
+                    setCommError();
+                    displayError();
+                    return;
+                }
+            } else {
+                setCommError();
+                displayError();
+                return;
+            }
+        }
+    }
+    if (D_004A3ED0) {
+        mCheating[0] = 1;
+        displayError();
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", readPacket__9cGameCommiPvi);
 #ifdef SKIP_ASM
