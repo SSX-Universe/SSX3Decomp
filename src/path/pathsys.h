@@ -28,7 +28,8 @@ struct tPathStartpoint {
 // An AI rider's path. Size 0x40 (the PS2 build frees the array without destructors).
 class cAIPath : public cPath {
 public:
-    /* 0x38 */ char Unknown38[0x8]; // PathAttributes and IsResetPath in the PSP build
+    /* 0x38 */ char Unknown38[0x4]; // PathAttributes in the PSP build
+    /* 0x3C */ bool IsResetPath;
 };
 
 // A track's main path. Size 0x3C; no members declared yet.

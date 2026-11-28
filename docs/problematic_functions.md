@@ -609,3 +609,11 @@ stride local, a cached loop bound, and the order of the statements before the lo
 - **Tried:** box as a reference, pointer or tMultiNode local; the arguments written inline; the manager as a
   local, const local, reference or the global at each use; a temporary matrix. A matrix local before the call
   is much worse (82% or less).
+
+## cPathSys::getNearAIPaths (path/pathsys, 0x0026AFB8) - 95.90%
+
+- **Differs:** only the setup of numWanted. Retail loads NumAIPaths into v0, compares it with maxPaths, copies it
+  to s6 and replaces it with `movz s6, a3`; the compiled code loads straight into s6 (so one callee save moves and
+  the code is one instruction different). The loops match.
+- **Tried:** `<?` both ways, ternaries in every operand order and comparison, if/else, if after assignment, a
+  local or const reference for NumAIPaths, and moving the declaration among the other locals.
