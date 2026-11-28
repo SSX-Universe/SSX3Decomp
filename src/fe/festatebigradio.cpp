@@ -373,7 +373,8 @@ void cFEStateRequestLine::updatePlayListSongTitles()
 
 INCLUDE_ASM("fe/festatebigradio", updatePlayListCheckMarks__19cFEStateRequestLine);
 #ifdef SKIP_ASM
-// 88.76%: scheduling around the row test (see docs/problematic_functions.md).
+// 88.76%: scheduling around the row test; matches when built with -g, which is on hold (see
+// docs/problematic_functions.md and docs/notes/compiler_versions.md).
 // Each visible row shows a ticked box for a song in the playlist, an empty one for an owned song, and a
 // dollar sign for one that still has to be bought.
 void cFEStateRequestLine::updatePlayListCheckMarks()

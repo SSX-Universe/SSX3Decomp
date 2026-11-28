@@ -102,6 +102,22 @@ that is understood, leave such functions as documented partials rather than work
   extra help string in v2.00), not a different compiler. So all three builds used the same compiler.
 - SSX On Tour (PSP) shows "SN Systems 1.1.03/1.1.04". That is the PSP toolchain, so it doesn't help here.
 
+## Compiler flags
+
+- **-fforce-addr: in use** (2026-11-28). Retail C++ was built with it: 27 partials matched with no losses
+  (found by ssx3-opus-2, confirmed by ssx3-opus-1). C units are built without it (dirtysock/tags regresses).
+- **-g: possible, on hold** (2026-11-28). With -g on the C++ rule, a whole-repo build goes from 3,643 to 3,644
+  matching with no regressions. The one new match is `cFEStateRequestLine::updatePlayListCheckMarks` (88.76% ->
+  100%); `tParticleEmitter::stepContinous` improves (75.56% -> 81.11%). GCC 2.95's debug line notes can change
+  scheduling, so a retail -g build, stripped afterwards, is plausible. The evidence is one function, though, so
+  the flag is not used. Adopt it if more partials turn out to need it. Both functions are marked in
+  docs/problematic_functions.md. It does not fix the sprintf argument-order partials.
+- **No effect or worse** on the sprintf-order partials (ssx3-opus-2): -fschedule-insns, -fsched-spec-load(-dangerous),
+  -mno-mad, -msplit-addresses, -fno-regmove, -fno-caller-saves, -fno-peephole, -mno-memcpy, -fno-defer-pop, -g1
+  (no change); -fno-schedule-insns2, -fno-delayed-branch, -fno-sched-interblock, -fno-sched-spec,
+  -fno-expensive-optimizations, -fno-strength-reduce, -fno-rerun-cse-after-loop, -fno-gcse, -O3, -Os,
+  -fno-omit-frame-pointer (worse).
+
 ## Still to find
 
 - **ProDG for PS2 3.02 or later**, or any ee-gcc 2.95.3 "SN BUILD" newer than 1.36 (1.37, 1.38, ...).
