@@ -1,5 +1,8 @@
 #include "common.h"
 #include "ai/dangerman.h"
+#include "object/instancenode.h"
+#include "world/world.h"
+#include "world/worldcache.h"
 
 INCLUDE_ASM("ai/dangerman", __10cDangerManP3cAI);
 #ifdef SKIP_ASM
@@ -36,6 +39,31 @@ void cDangerMan::Reset()
 #endif
 
 INCLUDE_ASM("ai/dangerman", AddDangerElem__10cDangerManRC11tResourceIDff);
+#ifdef SKIP_ASM
+// Tracks an instance as a danger, in the first free element, at the instance's current position.
+void cDangerMan::AddDangerElem(const tResourceID& rID, float radius, float endDelaySecs)
+{
+    cInstanceNode* node = cWorld::getTheWorld()->getInstanceResource(rID)->m_pActiveNode;
+    if (node != 0 && !node->isComplete()) {
+        RemoveDangerElem(rID);
+        for (int i = 0; i < 64; i++) {
+            tDangerElemInfo& elem = mTrackedDangerElems[i];
+            if (elem.state == keDangerElemState_Dead) {
+                elem.state = keDangerElemState_Active;
+                elem.rID = rID;
+                elem.radius = radius;
+                elem.endDelaySecsLeft = endDelaySecs;
+                t4Vector offset = node->getRootTransform()->getOffset();
+                elem.pos.x = offset.x;
+                elem.pos.y = offset.y;
+                elem.pos.z = offset.z;
+                mTrackedDangerElemNum++;
+                break;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/dangerman", RemoveDangerElem__10cDangerManRC11tResourceID);
 #ifdef SKIP_ASM
