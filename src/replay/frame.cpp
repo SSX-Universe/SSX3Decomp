@@ -4,6 +4,11 @@
 #include "replay/replay.h"
 #include "replay/frame.h"
 #include "realmem.h"
+#include "world/world.h"
+#include "bx/memman.h"
+#include "world/worldcache.h"
+#include "util/objectinterface.h"
+#include "object/instancenode.h"
 
 INCLUDE_ASM("replay/frame", __12cReplayFrame);
 #ifdef SKIP_ASM
@@ -188,6 +193,21 @@ INCLUDE_RODATA("replay/frame", D_004816B0);
 INCLUDE_ASM("replay/frame", restoreObject__7cReplayiP15cReplayFramePtr);
 
 INCLUDE_ASM("replay/frame", restoreDeadBucket__7cReplayP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Makes a dead node again for every instance saveDeadBucket recorded.
+void cReplay::restoreDeadBucket(cReplayFramePtr* data)
+{
+    tResourceID id;
+    unsigned int invalid = 0xFFFFFFFF; // retail builds this with lui/ori
+    id.m_ID = invalid;
+    tNumObj num;
+    data->read(reinterpret_cast<char*>(&num), sizeof(num));
+    for (int i = 0; i < num.Count; i++) {
+        data->read(reinterpret_cast<char*>(&id), sizeof(id));
+        new ("Dead Object", 0x20000000, 0) cDeadNode(cWorld::m_pTheWorld->getInstanceResource(id));
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/frame", findFrame__7cReplayi);
 #ifdef SKIP_ASM
