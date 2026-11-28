@@ -2,6 +2,7 @@
 #include "fe/festatecharequip.h"
 #include "ui/uitext.h"
 #include "ui/uithing.h"
+#include "ui/uiicon.h"
 #include "fe/festatebigradio.h"
 #include "bx/hashname.h"
 #include "ui/uiengine.h"
@@ -256,6 +257,29 @@ void cFEStateRequestLine::updatePlayListSongTitles()
 #endif
 
 INCLUDE_ASM("fe/festatebigradio", updatePlayListCheckMarks__19cFEStateRequestLine);
+#ifdef SKIP_ASM
+// 88.76%: scheduling around the row test (see docs/problematic_functions.md).
+// Each visible row shows a ticked box for a song in the playlist, an empty one for an owned song, and a
+// dollar sign for one that still has to be bought.
+void cFEStateRequestLine::updatePlayListCheckMarks()
+{
+    for (int i = 0; i < 8; i++) {
+        mpCheckMarks[i]->setVisible(false);
+        int index = mFirstVisibleSong + i;
+        if (index < mNumSongs) {
+            int song = mSongOrder[index];
+            mpCheckMarks[i]->setVisible(true);
+            if (isSongSelected(song)) {
+                mpCheckMarks[i]->setElement(mpCheckBox);
+            } else if (isSongOwned(song)) {
+                mpCheckMarks[i]->setElement(mpEmptyBox);
+            } else {
+                mpCheckMarks[i]->setElement(mpDollarSign);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", updatePlayListArrows__19cFEStateRequestLine);
 #ifdef SKIP_ASM

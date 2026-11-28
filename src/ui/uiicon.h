@@ -11,6 +11,11 @@ class cTextureElement;
 class cUIIcon : public cUIThing {
 public:
     void setTextureByHashValue(int hashValue);
+    void setElement(const cTextureElement* element)
+    {
+        mTextureID = -1;
+        mpTextureElem = element;
+    }
 
     /* 0x74 */ char Unknown74[0x4]; // tAttrIcon mAttrIcon
     /* 0x78 */ int mTextureID;
