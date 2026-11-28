@@ -172,6 +172,7 @@ public:
 class cScriptAlgorithm : public cCameraAlgorithm {
 public:
     cScriptAlgorithm();
+    t4Vector getTargetPos();
     cScriptObjCamera* getScriptObj();
     void setScriptObj(cScriptObjCamera* scriptCamera);
 
