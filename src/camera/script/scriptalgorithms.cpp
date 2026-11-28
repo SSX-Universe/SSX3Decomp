@@ -22,6 +22,16 @@ INCLUDE_ASM("camera/script/scriptalgorithms", func_00169DB0);
 INCLUDE_ASM("camera/script/scriptalgorithms", func_00169F88);
 
 INCLUDE_ASM("camera/script/scriptalgorithms", __22cScriptTargetAlgorithm);
+#ifdef SKIP_ASM
+cScriptTargetAlgorithm::cScriptTargetAlgorithm()
+{
+    Position = t4Vector::Origin;
+    Roll = 0.0f;
+    Heading = 0.0f;
+    Pitch = 0.0f;
+    AlgorithmType = CAMERA_ALGORITHM_SCRIPT_TARGET;
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A4B8);
 

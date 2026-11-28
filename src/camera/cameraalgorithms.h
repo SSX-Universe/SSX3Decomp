@@ -149,12 +149,13 @@ public:
 class cScriptObjCamera;
 class cScriptCameraController;
 
-// Shakes a camera. Only the constructor is declared (PSP name). Size 0x3C.
+// Shakes a camera. Only the constructor is declared (PSP name). Size 0x30 (the target algorithm is 0xA0
+// bytes with it at 0x70).
 class cCameraJitterer {
 public:
     cCameraJitterer();
 
-    /* 0x00 */ char Unknown00[0x3C];
+    /* 0x00 */ char Unknown00[0x30];
 };
 
 // An algorithm driven by a script camera. Only the methods used by decompiled code are declared.
@@ -193,14 +194,20 @@ public:
     /* 0x44 */ float Heading;
     /* 0x48 */ float Pitch;
     /* 0x4C */ char Unknown4C[0x28]; // tSSXFrameCameraTarget FrameInfo in the PSP build
-    /* 0x74 */ cCameraJitterer Jitterer; // size 0xB0
+    /* 0x74 */ cCameraJitterer Jitterer; // size 0xB0 with the alignment padding
 };
 
 class cScriptTargetAlgorithm : public cScriptAlgorithm {
 public:
     cScriptTargetAlgorithm();
 
-    /* 0x30 */ char Unknown30[0x70]; // size 0xA0
+    // Names from the PSP build. Size 0xA0.
+    /* 0x30 */ t4Vector Position;
+    /* 0x40 */ float Roll;
+    /* 0x44 */ float Heading;
+    /* 0x48 */ float Pitch;
+    /* 0x4C */ char Unknown4C[0x24]; // FrameInfo in the PSP build
+    /* 0x70 */ cCameraJitterer Jitterer;
 };
 
 class cScriptRelativeAlgorithm : public cScriptAlgorithm {
