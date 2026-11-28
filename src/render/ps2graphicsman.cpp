@@ -178,7 +178,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_00382740);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00382760);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00382AF0);
+INCLUDE_ASM("render/ps2graphicsman", func_00382AF0__15cPS2GraphicsManbT1);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00383770);
 

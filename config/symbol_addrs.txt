@@ -4975,6 +4975,7 @@ render__21cDynamicColourEmitter12eGMDrawLayer = 0x00371688; //type:func
 update__21cDynamicColourEmitterPC8t4VectorN21bf = 0x003717C0; //type:func
 __13cPlayerShadow = 0x003758F8; //type:func
 func_00375A00__Fv = 0x00375A00; //type:func
+func_00382AF0__15cPS2GraphicsManbT1 = 0x00382AF0; //type:func
 Get__19cIrradianceDataBasei = 0x0038ABF8; //type:func
 GetIDByName__19cIrradianceDataBasePCc = 0x0038AC50; //type:func
 Load__19cIrradianceDataBase = 0x0038ACD0; //type:func
