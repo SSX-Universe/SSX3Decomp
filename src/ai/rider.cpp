@@ -21,6 +21,7 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 #include "thread.h"
+#include "visualfx/transitionman.h"
 
 INCLUDE_ASM("ai/rider", evDangerLevelChange__12cRiderMetrixi);
 #ifdef SKIP_ASM
@@ -996,6 +997,16 @@ INCLUDE_ASM("ai/rider", SetNISGroundVectors__6cRiderP8t4Vector);
 INCLUDE_ASM("ai/rider", DoInSeqAnimUpdate__6cRiderP14tSSXFrameActorffi);
 
 INCLUDE_ASM("ai/rider", cancelRiderTransitions__6cRider);
+#ifdef SKIP_ASM
+// Ends a screen transition that a rider started on this rider's view.
+void cRider::cancelRiderTransitions()
+{
+    if (SSXApp->getGame()->getViewMan() != 0 && getViewIndex() >= 0 &&
+        SSXApp->getGame()->getTransitionMan(getViewIndex())->GetTransitionInitiator() == eTransitionInitiator_Rider) {
+        SSXApp->getGame()->getTransitionMan(getViewIndex())->EndTransition();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", applyBoost__6cRiderRC8t4Vector);
 #ifdef SKIP_ASM
