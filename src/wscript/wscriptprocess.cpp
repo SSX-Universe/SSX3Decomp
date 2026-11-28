@@ -422,6 +422,48 @@ void cWScriptTask::update()
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", dispatchTaskEvent__12cWScriptTaskRC13tWScriptEvent);
+#ifdef SKIP_ASM
+// While the task updates, the low half of the event ID picks the handler, as in cWScriptProcess.
+void cWScriptTask::dispatchTaskEvent(const tWScriptEvent& event)
+{
+    if (State == kTaskState_Update) {
+        switch (event.EventId & 0xFFFF) {
+        case 0:
+            eventOnCollide();
+            break;
+        case 1:
+            eventOnJump();
+            break;
+        case 2:
+            eventOnLand();
+            break;
+        case 3:
+            Process->Manager->TrickDef = &event.Trick;
+            eventOnTrick();
+            Process->Manager->TrickDef = 0;
+            break;
+        case 4:
+            eventOnWipeout();
+            break;
+        case 5:
+            eventOnReset();
+            break;
+        case 6:
+            eventOnCollect();
+            break;
+        case 7:
+            eventOnEvent1();
+            break;
+        case 8:
+            eventOnEvent2();
+            break;
+        case 9:
+            eventOnEvent3();
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", eventOnCollide__12cWScriptTask);
 #ifdef SKIP_ASM

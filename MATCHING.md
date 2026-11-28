@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,509 | 23.23% |
+| Matching | 3,510 | 23.23% |
 | Partial | 99 | 0.66% |
-| Not started | 11,499 | 76.12% |
+| Not started | 11,498 | 76.11% |
 | **Total** | **15,107** | |
 
-Code matched: 371,192 of 3,322,488 bytes (11.17%).
+Code matched: 371,496 of 3,322,488 bytes (11.18%).
 
 ## Per-file summary
 
@@ -37,8 +37,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxstring` | 46 | 1 | 1 | 48 |
 | `input/inputparse` | 41 | 4 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
+| `wscript/wscriptprocess` | 44 | 0 | 2 | 46 |
 | `replay/replay` | 41 | 2 | 12 | 55 |
-| `wscript/wscriptprocess` | 43 | 0 | 3 | 46 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
 | `be/beintplayer` | 33 | 2 | 21 | 56 |
 | `ai/ai` | 33 | 1 | 26 | 60 |
@@ -10677,7 +10677,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptprocess`
 
-43 matching, 0 partial, 3 not started (46 total)
+44 matching, 0 partial, 2 not started (46 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -10694,6 +10694,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptProcess::cWScriptProcess(cWScriptMan *, unsigned int, tWScriptProcessData const *)` | Matching | 99.81% | 416 |
 | `cWScriptProcess::~cWScriptProcess(void)` | Matching | 99.79% | 192 |
 | `cWScriptProcess::processStart` | Matching | 99.69% | 192 |
+| `cWScriptTask::dispatchTaskEvent(tWScriptEvent const &)` | Matching | 98.55% | 304 |
 | `cWScriptProcess::dispatchProcessEvent(tWScriptEvent const &)` | Matching | 98.43% | 280 |
 | `cWScriptProcess::update` | Matching | 98.00% | 200 |
 | `cWScriptProcess::advanceToTask(unsigned int)` | Matching | 97.92% | 192 |

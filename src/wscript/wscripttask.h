@@ -34,17 +34,17 @@ public:
     virtual void taskStart(); // slot 4, by the PSP call at the same offset in cWScriptProcess::gotoTask
     virtual void taskUpdate(); // slots 5 and 6 are in the PSP order
     virtual void taskEnd();
-    // The event handlers come before taskStart in the PS2 build (by the script slot each one reads).
-    void eventOnCollide();
-    void eventOnJump();
-    void eventOnLand();
-    void eventOnTrick();
-    void eventOnWipeout();
-    void eventOnReset();
-    void eventOnCollect();
-    void eventOnEvent1();
-    void eventOnEvent2();
-    void eventOnEvent3();
+    // Slots 7-16 (PS2 vtable order).
+    virtual void eventOnCollide();
+    virtual void eventOnJump();
+    virtual void eventOnLand();
+    virtual void eventOnTrick();
+    virtual void eventOnWipeout();
+    virtual void eventOnReset();
+    virtual void eventOnCollect();
+    virtual void eventOnEvent1();
+    virtual void eventOnEvent2();
+    virtual void eventOnEvent3();
 
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
