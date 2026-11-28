@@ -46,6 +46,8 @@ public:
     // light's direction and the direction from the light to position.
     bool CalcLightDist(const t4Vector* position, const tLightRecord* light, float* distance,
                        float* invDistance, float* cosAngle);
+    float GetIntensity(const t4Vector& position, const tLightRecord& light);
+    // Fills lights with the maxLights (at most 32) strongest lights at position, strongest first.
     void IntersectLights(const t4Vector& position, cOverlapList* overlapList, tLightRecord** lights, int maxLights);
 
     /* 0x00 */ cBXNash* m_pNash;

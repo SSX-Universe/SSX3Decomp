@@ -21,6 +21,8 @@ public:
         numtyped = 0xFFFFFFFF;
     }
     void geteverything(const tBoundBox& box);
+    unsigned int getNumTyped() { return numtyped; }
+    cTypedSpaceNode* getTyped(int index) { return typed[index]; }
 
     // Layout from the PSP debug info. Size 0xA14.
     /* 0x000 */ cBXNash* nash;
