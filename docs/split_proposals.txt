@@ -1,18 +1,4 @@
-# File placement plan (scripts/propose_splits.py): 6 of 5044 asm/_Unknown game functions placed
+# File placement plan (scripts/propose_splits.py): 0 of 5038 asm/_Unknown game functions placed
 # why: class = class name, constants = uses that file's constants, callers = only called from that
 # file, july17 = July 17 prototype alignment (--july17), between = lies between functions of that file
-
-gap between ai/motion/staticmotion and ai/motion/wipeoutmotion:
-    0x00136978 resolve__13cStaticMotion                                     ai/motion/staticmotion  class
-    0x00136980 func_00136980                                                -  
-    0x00136AD0 func_00136AD0                                                -  
-
-gap between ai/motion/airmotion and ai/motion/railslidemotion:
-    0x00139C88 resolve__10cAirMotion                                        ai/motion/airmotion  class
-    0x0013A7B0 func_0013A7B0                                                ai/motion/airmotion  callers
-    0x0013A8F8 func_0013A8F8                                                ai/motion/airmotion  callers
-    0x0013A968 func_0013A968                                                ai/motion/airmotion  callers
-    0x0013AA48 func_0013AA48                                                ai/motion/airmotion  callers
-    0x0013ACB0 func_0013ACB0                                                -  
-    0x0013ACE8 func_0013ACE8                                                -  
 

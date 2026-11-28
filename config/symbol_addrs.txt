@@ -2323,6 +2323,7 @@ invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_3
 initPath__5cPathPc = 0x0026A180; //type:func
 populateNode__5cPathPcPQ25cPath9tPathNode = 0x0026A338; //type:func
 populateEvent__5cPathPcP14tPathEventNode = 0x0026A378; //type:func
+intersectPath__C5cPathRC8t4VectorR8t4VectorRfR18tPathIntersectInfob = 0x0026A638; //type:func
 getPathHeading__5cPathf = 0x0026A8B8; //type:func
 func_0026A9B0__C5cPathRC8t4Vector = 0x0026A9B0; //type:func
 getLength__C5cPath = 0x0026AC48; //type:func
@@ -2967,6 +2968,7 @@ func_0028F2C0__9cSSXAudio = 0x0028F2C0; //type:func
 func_0028F768__9cSSXAudio = 0x0028F768; //type:func
 __8cBankSysii14eSOUNDDEF_MODE = 0x0028FD00; //type:func
 func_00290F58__9cSSXAudioP6cRiderf = 0x00290F58; //type:func
+EndWind__9cSSXAudio = 0x002913D8; //type:func
 func_00291430__Fv = 0x00291430; //type:func
 Surface__9cSSXAudioP6cRider = 0x00291710; //type:func
 BeginChatter__9cSSXAudioP6cRider = 0x002917D0; //type:func
