@@ -179,6 +179,26 @@ void cScreenPopup::setPrivateDefaultOption(cUIMenu* menu, int option, ePopupType
 #endif
 
 INCLUDE_ASM("fe/fepopup", determineAndSetScaling__12cScreenPopupG8t3Vector);
+#ifdef SKIP_ASM
+// 98.29%: only the double-math helper names differ (see docs/problematic_functions.md).
+void cScreenPopup::determineAndSetScaling(t3Vector size)
+{
+    switch (meBackgroundType) {
+    case ePopupBackground_Online:
+        mvCurrentScale.x = (size.x + 15.0f) / mvSizeBackWhite.x;
+        mvCurrentScale.y = (size.y + 10.0f) / mvSizeBackWhite.y;
+        break;
+    case ePopupBackground_Blue:
+        mvCurrentScale.x = (size.x + 20.0f) / mvSizeBackSmall.x * 1.05;
+        mvCurrentScale.y = (size.y + 15.0f) / mvSizeBackSmall.y;
+        break;
+    case ePopupBackground_Black:
+        mvCurrentScale.x = 1.0f;
+        mvCurrentScale.y = 1.0f;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", scaleBackground__12cScreenPopupG8t3Vector);
 

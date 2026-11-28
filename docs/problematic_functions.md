@@ -639,3 +639,10 @@ sets a0 (palette) before a1 (zero); ours sets a1 first.
 Tried (about 10): the palette as char, unsigned char, unsigned int or byte-quad array, a local clear inline,
 casts on both arguments, &palette[0], a palette size local, an image size local (much worse). UVScale needs
 a t2Vector local assigned member by member (matches).
+
+## cScreenPopup::determineAndSetScaling (fe/fepopup, 0x001C7620) - 98.29%
+
+`determineAndSetScaling__12cScreenPopupG8t3Vector`. The code is identical; only two call targets differ in
+name. Our compiler calls `dpmul` and `dptofp` where config/symbol_addrs.txt names the retail targets
+`__muldf3` (0x00411FD8) and `__truncdfsf2` (0x004127A8). `fptodp` already agrees. If those two library
+symbols are the same routines under GCC's generic names, renaming them makes this a match.
