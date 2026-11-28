@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,691 | 24.43% |
+| Matching | 3,695 | 24.46% |
 | Partial | 74 | 0.49% |
-| Not started | 11,342 | 75.08% |
+| Not started | 11,338 | 75.05% |
 | **Total** | **15,107** | |
 
-Code matched: 423,568 of 3,322,600 bytes (12.75%).
+Code matched: 424,944 of 3,322,600 bytes (12.79%).
 
 ## Per-file summary
 
@@ -41,8 +41,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replay` | 43 | 1 | 11 | 55 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
 | `ai/ai` | 38 | 0 | 22 | 60 |
+| `fe/fememcard` | 34 | 4 | 28 | 66 |
 | `fe/fepopup` | 36 | 2 | 44 | 82 |
-| `fe/fememcard` | 33 | 4 | 29 | 66 |
 | `ai/computer` | 36 | 0 | 39 | 75 |
 | `be/beintplayer` | 36 | 0 | 20 | 56 |
 | `fe/fefullkeyboard` | 34 | 0 | 14 | 48 |
@@ -63,13 +63,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/pathsys` | 24 | 1 | 6 | 31 |
 | `replay/frame` | 25 | 0 | 9 | 34 |
 | `be/beintstat` | 24 | 0 | 23 | 47 |
+| `fe/festatebigradio` | 23 | 1 | 10 | 34 |
 | `object/instancenode` | 23 | 1 | 13 | 37 |
 | `object/modifierblock` | 24 | 0 | 4 | 28 |
 | `object/particlenode` | 24 | 0 | 1 | 25 |
 | `ui/uiscreen` | 24 | 0 | 14 | 38 |
 | `animation/rideranimbase` | 23 | 0 | 10 | 33 |
 | `bx/dlmall` | 22 | 1 | 8 | 31 |
-| `fe/festatebigradio` | 22 | 1 | 11 | 34 |
 | `be/beintnewrace` | 22 | 0 | 8 | 30 |
 | `be/beintreward` | 22 | 0 | 42 | 64 |
 | `camera/script/scriptcontroller` | 21 | 0 | 77 | 98 |
@@ -118,13 +118,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replaysaveload` | 12 | 0 | 3 | 15 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
+| `ui/uiengine` | 11 | 0 | 6 | 17 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
 | `be/beintscore` | 10 | 0 | 11 | 21 |
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `main/gamestate` | 10 | 0 | 10 | 20 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
-| `ui/uiengine` | 10 | 0 | 7 | 17 |
 | `ui/uitextscroll` | 10 | 0 | 4 | 14 |
 | `visualfx/splashfx` | 9 | 1 | 9 | 19 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
@@ -143,6 +143,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
 | `object/animnode` | 8 | 0 | 6 | 14 |
+| `object/railmannode` | 7 | 1 | 0 | 8 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
 | `scripter/scsndmgr` | 8 | 0 | 0 | 8 |
@@ -155,7 +156,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
 | `main/gamemode` | 7 | 0 | 3 | 10 |
 | `object/parentmodifier` | 7 | 0 | 0 | 7 |
-| `object/railmannode` | 6 | 1 | 1 | 8 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `scripter/videngine` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
@@ -6755,7 +6755,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fememcard`
 
-33 matching, 4 partial, 29 not started (66 total)
+34 matching, 4 partial, 28 not started (66 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6772,6 +6772,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEMemCard::callbackReadSuccess` | Matching | 99.78% | 288 |
 | `cFEMemCard::cFEMemCard(cUIEngine *, int, tOVStateEnum)` | Matching | 99.69% | 128 |
 | `cFEMemCard::callbackSaveSuccess` | Matching | 99.63% | 280 |
+| `cFEMemCard::callbackConfirmFormatDone` | Matching | 99.53% | 296 |
 | `cFEPopupConfirm::initPopup(unsigned short *, bool, bool, int, bool, bool)` | Matching | 98.45% | 336 |
 | `cFEMemCard::onInputBegin(cUIInput *)` | Matching | 98.29% | 280 |
 | `cFEMemCard::onDestroyScreen` | Matching | 98.26% | 232 |
@@ -6868,10 +6869,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatebigradio`
 
-22 matching, 1 partial, 11 not started (34 total)
+23 matching, 1 partial, 10 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEStateAudioOptions::onGainFocus(cUIState *)` | Matching | 100.00% | 456 |
 | `cFEStateRequestLine::onGainFocus(cUIState *)` | Matching | 100.00% | 80 |
 | `cFEStateRequestLine::onGainTransition(bool)` | Matching | 100.00% | 72 |
 | `cFEStateRequestLine::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 256 |
@@ -8339,7 +8341,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/railmannode`
 
-6 matching, 1 partial, 1 not started (8 total)
+7 matching, 1 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8350,6 +8352,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRailManNode::cRailManNode(int, cBxReplayFrame *)` | Matching | 98.20% | 224 |
 | `cRailManNode::~cRailManNode(void)` | Matching | 97.34% | 152 |
 | `cRailManNode::unloadSection(unsigned int)` | Partial | 95.84% | 128 |
+| `cRailManNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
 
 ### `object/railmodifier`
 
@@ -9737,7 +9740,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uiengine`
 
-10 matching, 0 partial, 7 not started (17 total)
+11 matching, 0 partial, 6 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -9747,6 +9750,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIFontInterface::getFontByHashName(unsigned int)` | Matching | 100.00% | 72 |
 | `cUIFontInterface::addFontEntry(int, char *, unsigned int)` | Matching | 100.00% | 56 |
 | `cUIFontInterface::loadFonts` | Matching | 99.77% | 176 |
+| `cUIEngine::render2D` | Matching | 99.19% | 544 |
 | `cUIEngine::~cUIEngine(void)` | Matching | 98.08% | 208 |
 | `cUITextureBank::~cUITextureBank(void)` | Matching | 97.88% | 192 |
 | `cUIFontInterface::purgeFonts` | Matching | 96.67% | 120 |
