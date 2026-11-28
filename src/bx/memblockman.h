@@ -9,7 +9,7 @@ struct TMemBlock {
     char mData[Size];
 };
 
-// A pool of equal blocks (PSP template names). Only the blocks, at offset 0, are declared.
+// A pool of equal blocks (PSP template names). The counters after m_freeList aren't declared.
 template <class TBlock, unsigned int Count>
 class TMemContainer {
 public:
@@ -22,7 +22,7 @@ public:
     }
 
     TBlock mBlocks[Count];
-    int UnknownAfterBlocks; // one word after the blocks
+    TBlock* m_freeList; // the free blocks, linked through their first word
 };
 
 // The small-block allocator that sits underneath cMemMan: one pool per block size (all static, as in the PSP build; the PS2 has no
