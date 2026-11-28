@@ -30,6 +30,9 @@ public:
     virtual ~cAnimNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual int frameUpdateEvent(float frame);
+    virtual bool updateNode();
+    virtual bool hasAnimMats() const;
+    virtual float getAnimFrame() const;
 
     // PSP inline.
     void clearFrameEvent()

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,814 | 25.25% |
+| Matching | 3,819 | 25.28% |
 | Partial | 79 | 0.52% |
-| Not started | 11,214 | 74.23% |
+| Not started | 11,209 | 74.20% |
 | **Total** | **15,107** | |
 
-Code matched: 433,304 of 3,330,556 bytes (13.01%).
+Code matched: 433,384 of 3,330,556 bytes (13.01%).
 
 ## Per-file summary
 
@@ -255,6 +255,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/boardwakefx` | 2 | 0 | 6 | 8 |
 | `visualfx/fxloader` | 1 | 1 | 0 | 2 |
 | `_Unknown/cAI_incrementEventTimerTick` | 1 | 0 | 0 | 1 |
+| `_Unknown/cAnimNode_getAnimFrame` | 1 | 0 | 0 | 1 |
+| `_Unknown/cAnimNode_hasAnimMats` | 1 | 0 | 0 | 1 |
+| `_Unknown/cAnimNode_updateNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cAppModule_purge` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERewardInterface_getChallengesMedalTarget` | 1 | 0 | 0 | 1 |
@@ -306,6 +309,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cObjNode_renderModel` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_writeToReplayFrame` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPlaybackMan_isRecord` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPositionModifier_setBoundBox` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPositionModifier_updateRootTransform` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPreStartScreen_load` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_getDistanceLeft` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_getTotalPathDistance` | 1 | 0 | 0 | 1 |
@@ -1229,7 +1234,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cAnimNode_getAnimFrame`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimNode::getAnimFrame(void) const` | Matching | 83.33% | 24 |
 
 ### `_Unknown/cAnimNode_getAnimMat`
 
@@ -1241,11 +1250,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cAnimNode_hasAnimMats`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimNode::hasAnimMats(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cAnimNode_updateNode`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimNode::updateNode` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cAnimObjectNode_getAnimSpeed`
 
@@ -2673,11 +2690,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cPositionModifier_setBoundBox`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPositionModifier::setBoundBox(tBoundBox const &)` | Matching | 83.33% | 24 |
 
 ### `_Unknown/cPositionModifier_updateRootTransform`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPositionModifier::updateRootTransform` | Matching | 100.00% | 16 |
 
 ### `_Unknown/cPowerUpFXTogglesMenu_ctor`
 
