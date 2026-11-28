@@ -33,6 +33,7 @@ class cUIGroup : public cUIThing {
 public:
     virtual ~cUIGroup() {}
     virtual cUIThing* getObjectByHashName(unsigned int hashName);
+    virtual void* traverseFlat(cListOperator* op);
     virtual void updateLocale();
     virtual void render2D(float x, float y);
     virtual void update(unsigned short frame);
