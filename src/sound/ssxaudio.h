@@ -105,6 +105,7 @@ public:
     float* GetCurrAppliedVolumePtr(eVolumeControl control, int channel);
     bool NeedWPAmbience();
     void DuckVolume(unsigned int duck, float level, float time);
+    void DuckToStream(int stream, float time, float scale);
     void DuckByRMS(float level);
     int GetNumViews();
     const t4Vector& GetCameraPos(int view);
@@ -128,7 +129,16 @@ public:
     /* 0x62B8 */ char Unknown62B8[0x4];
     /* 0x62BC */ tVolumeControlInfo mVolumeControl[keVolumeControl_Num];
     /* 0x636C */ float mCharacterAppliedVolume[10]; // PS2 only: one per character channel
-    /* 0x6394 */ char Unknown6394[0x50];
+    /* 0x6394 */ float mDuckLevel[11]; // PSP 0x924 (the duck block is PSP + 0x5A70)
+    /* 0x63C0 */ bool mDucking;
+    /* 0x63C4 */ unsigned int mCurDuck;
+    /* 0x63C8 */ float mDuckStep;
+    /* 0x63CC */ float mDuckFinalValue;
+    /* 0x63D0 */ float mDuckCurValue;
+    /* 0x63D4 */ int mDuckStream;
+    /* 0x63D8 */ float mDuckScale;
+    /* 0x63DC */ bool mStreamIsDucked;
+    /* 0x63E0 */ bool mDuckedStreamHasStarted;
     /* 0x63E4 */ float mMixLevel[11];
     /* 0x6410 */ bool mMixing;
     /* 0x6414 */ float mMixStep[11];

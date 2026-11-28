@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,494 | 23.13% |
+| Matching | 3,495 | 23.13% |
 | Partial | 97 | 0.64% |
-| Not started | 11,516 | 76.23% |
+| Not started | 11,515 | 76.22% |
 | **Total** | **15,107** | |
 
-Code matched: 369,800 of 3,322,488 bytes (11.13%).
+Code matched: 370,000 of 3,322,488 bytes (11.14%).
 
 ## Per-file summary
 
@@ -56,8 +56,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/objnode` | 27 | 0 | 2 | 29 |
 | `ai/rideranim` | 26 | 0 | 8 | 34 |
 | `network/gamecomm` | 25 | 1 | 11 | 37 |
+| `sound/ssxAudio` | 26 | 0 | 57 | 83 |
 | `main/game` | 25 | 0 | 12 | 37 |
-| `sound/ssxAudio` | 25 | 0 | 58 | 83 |
 | `be/beintstat` | 24 | 0 | 23 | 47 |
 | `fe/ovstatemap` | 23 | 1 | 35 | 59 |
 | `object/modifierblock` | 24 | 0 | 4 | 28 |
@@ -9546,7 +9546,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxAudio`
 
-25 matching, 0 partial, 58 not started (83 total)
+26 matching, 0 partial, 57 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -9566,6 +9566,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::StartEvent` | Matching | 99.97% | 128 |
 | `cSSXAudio::ChangeMixFinalAndStepValues(int, float, float, bool)` | Matching | 99.95% | 80 |
 | `cSSXAudio::Volume2Float(int)` | Matching | 99.93% | 56 |
+| `cSSXAudio::DuckToStream(int, float, float)` | Matching | 98.00% | 200 |
 | `cSSXAudio::CameraInRange(t4Vector const &, float)` | Matching | 98.00% | 200 |
 | `cSSXAudio::InGamePurge` | Matching | 97.62% | 168 |
 | `cSSXAudio::SetArcadeSFX(bool)` | Matching | 97.50% | 160 |

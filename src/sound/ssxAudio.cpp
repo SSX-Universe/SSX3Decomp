@@ -222,6 +222,26 @@ INCLUDE_ASM("sound/ssxAudio", DuckVolume__9cSSXAudioUiff);
 INCLUDE_ASM("sound/ssxAudio", UpdateDuck__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxAudio", DuckToStream__9cSSXAudioiff);
+#ifdef SKIP_ASM
+// Ducks the other volumes under a stream, or (stream 3, none) brings them back up.
+void cSSXAudio::DuckToStream(int stream, float time, float scale)
+{
+    if (stream == 3) {
+        if (mStreamIsDucked) {
+            DuckVolume(StreamToDuckVolumeControl(mDuckStream), 1.0f, time);
+            mDuckScale = scale;
+            mDuckStream = stream;
+            mStreamIsDucked = false;
+        }
+    } else if (!mStreamIsDucked) {
+        DuckVolume(StreamToDuckVolumeControl(stream), scale, time);
+        mDuckStream = stream;
+        mStreamIsDucked = true;
+        mDuckScale = scale;
+        mDuckedStreamHasStarted = false;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", LoadMixes__9cSSXAudio);
 
