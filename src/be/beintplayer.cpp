@@ -121,6 +121,21 @@ INCLUDE_ASM("be/beintplayer", func_00145E68);
 INCLUDE_ASM("be/beintplayer", func_00145EF0);
 
 INCLUDE_ASM("be/beintplayer", isPeakLocked__C21cBENewPlayerInterfacei13eBECharacters9eBEPeakID);
+#ifdef SKIP_ASM
+// Peak 1 is never locked.
+// 78.67%: same behaviour, the bit is extracted differently (see docs/problematic_functions.md). Peak 1 is
+// never locked.
+bool cBENewPlayerInterface::isPeakLocked(int profile, eBECharacters character, eBEPeakID peak) const
+{
+    if (peak != kPEAK_1) {
+        if (peak == kPEAK_2) {
+            return cBELibrary::profileLib[profile][character].bPeak2Locked;
+        }
+        return cBELibrary::profileLib[profile][character].bPeak3Locked;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", isPeakLocked__C21cBENewPlayerInterfacei9eBEPeakID);
 #ifdef SKIP_ASM

@@ -20,6 +20,8 @@ struct tBEMyRules {
     /* 0x0 */ unsigned int UnknownBits2 : 1;
     /* 0x0 */ unsigned int NoBoost : 1;
     /* 0x0 */ unsigned int KOBoostOnly : 1;
+    /* 0x0 */ unsigned int UnknownBits5 : 4;
+    /* 0x0 */ unsigned int NoCheckPoints : 1;
     /* 0x4 */ int AIHeadStartSecs;
 };
 
@@ -34,6 +36,7 @@ public:
     static bool getUnlimitedBoost() { return mRules.MyRules.UnlimitedBoost; }
     static bool getKOBoostOnly() { return mRules.MyRules.KOBoostOnly; }
     static bool getNoUberRails() { return mRules.MyRules.NoUberRails; }
+    static bool getNoCheckPoints() { return mRules.MyRules.NoCheckPoints; }
     static bool getStartFullBoost(int player) { return mRules.Bragging[player].StartFullBoost; }
     static bool getLooseAdrenalin(int player) { return mRules.Bragging[player].LooseAdrenalin; }
     static int getAIStartDelaySecs();

@@ -336,6 +336,14 @@ public:
     /* 0x278 */ unsigned long bPeak1RivalTimeChallengePlayed : 1;
     /* 0x278 */ unsigned long bPeak2RivalTimeChallengePlayed : 1;
     /* 0x278 */ unsigned long bPeak3RivalTimeChallengePlayed : 1;
+    /* 0x278 */ unsigned long bPeak1TimeRCLocked : 1;
+    /* 0x278 */ unsigned long bPeak2TimeRCLocked : 1;
+    /* 0x278 */ unsigned long bPeak3TimeRCLocked : 1;
+    /* 0x278 */ unsigned long bPeak1FreeRCLocked : 1;
+    /* 0x278 */ unsigned long bPeak2FreeRCLocked : 1;
+    /* 0x278 */ unsigned long bPeak3FreeRCLocked : 1;
+    /* 0x278 */ unsigned long bPeak2Locked : 1;
+    /* 0x278 */ unsigned long bPeak3Locked : 1;
     /* 0x27C */ eBELocationID locLastHub;
     /* 0x280 */ char Unknown280[0x8];
     /* 0x288 */ short* Unknown288; // maps an ID back to its slot in Unknown290; each record keeps its own

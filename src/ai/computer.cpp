@@ -3,6 +3,7 @@
 #include "replay/replaycache.h"
 #include "ai/ridermetrix.h"
 #include "ai/computer.h"
+#include "be/berules.h"
 #include "ai/rider.h"
 #include "path/pathsys.h"
 #include "main/ssxapp.h"
@@ -487,6 +488,21 @@ cRider* cComputer::getRival()
 INCLUDE_ASM("ai/computer", setupWarp__9cComputer);
 
 INCLUDE_ASM("ai/computer", flagEventReaction__6cRider13eReactionTypef);
+#ifdef SKIP_ASM
+// Schedules a reaction delay seconds from now (60 ticks a second); none clears it.
+void cRider::flagEventReaction(eReactionType type, float delay)
+{
+    if (type == kREACT_None) {
+        ReactionEventType = kREACT_None;
+        ReactionEventTick = -1;
+    } else {
+        int ticks = static_cast<int>(delay * 60.0f);
+        int now = AITick();
+        ReactionEventType = type;
+        ReactionEventTick = now + ticks;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", flagEventBoostPowerUp__6cRiderfi);
 
@@ -499,6 +515,18 @@ INCLUDE_ASM("ai/computer", func_0010E3A8);
 INCLUDE_ASM("ai/computer", func_0010E468);
 
 INCLUDE_ASM("ai/computer", flagEventPathCheckpoint__6cRiderPC15tPathCheckpoint);
+#ifdef SKIP_ASM
+void cRider::flagEventPathCheckpoint(const tPathCheckpoint* checkpoint)
+{
+    PrevRanking = RaceRanking;
+    if (!cBERules::getNoCheckPoints()) {
+        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        if (race->getGameEvent() == kGAMEEVENT_SLOPESTYLE) {
+            RiderMetrix->evCheckpoint(checkpoint->TimeBonusSec);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", flagEventPathEvent__6cRiderPC14tPathEventNodebT2);
 

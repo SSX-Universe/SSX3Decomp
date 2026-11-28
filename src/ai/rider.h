@@ -20,6 +20,7 @@ struct tLightRecord;
 // A rider on the mountain (player or AI). Only the members decompiled so far are declared; the PS2 layout is
 // much smaller than the PSP build's, so offsets are the PS2 ones.
 class cRiderMetrix;
+struct tPathCheckpoint;
 class cFocusBox;
 
 enum eUberState {
@@ -120,7 +121,8 @@ public:
     /* 0x0D8 */ int CheckID;
     /* 0x0DC */ float LoCheckOffset; // PSP 0x84
     /* 0x0E0 */ float HiCheckOffset;
-    /* 0x0E4 */ char Unknown0E4[0x8]; // mGlueStrengthLevel, PrevRanking
+    /* 0x0E4 */ char Unknown0E4[0x4]; // mGlueStrengthLevel
+    /* 0x0E8 */ int PrevRanking;
     /* 0x0EC */ int RaceRanking;
     /* 0x0F0 */ bool PissedOff; // PSP 0x98
     /* 0x0F4 */ int LastPunchTick;
@@ -304,6 +306,7 @@ public:
     cRiderMetrix* getMetrix() { return RiderMetrix; }
     void flagEventMissionStart();
     void flagEventReaction(eReactionType type, float delay);
+    void flagEventPathCheckpoint(const tPathCheckpoint* checkpoint);
     void setupBoostWarp(bool unknown1, bool unknown2);
     void setupCrouchBrake(float crouch, float brake);
     void undoRailslideModeOrientation();

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,429 | 22.70% |
-| Partial | 97 | 0.64% |
-| Not started | 11,581 | 76.66% |
+| Matching | 3,431 | 22.71% |
+| Partial | 98 | 0.65% |
+| Not started | 11,578 | 76.64% |
 | **Total** | **15,107** | |
 
-Code matched: 362,472 of 3,322,488 bytes (10.91%).
+Code matched: 362,712 of 3,322,488 bytes (10.92%).
 
 ## Per-file summary
 
@@ -38,7 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `replay/replay` | 41 | 2 | 12 | 55 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
-| `be/beintplayer` | 33 | 1 | 22 | 56 |
+| `be/beintplayer` | 33 | 2 | 21 | 56 |
 | `fe/fememcard` | 28 | 6 | 32 | 66 |
 | `fe/fepopup` | 32 | 2 | 48 | 82 |
 | `main/gamerender` | 33 | 0 | 61 | 94 |
@@ -49,9 +49,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/icepick/worldtriggermanager` | 31 | 0 | 7 | 38 |
 | `animation/animsequencer` | 29 | 0 | 9 | 38 |
 | `wscript/wscriptprocess` | 29 | 0 | 17 | 46 |
+| `ai/computer` | 28 | 0 | 47 | 75 |
 | `object/objnode` | 27 | 0 | 2 | 29 |
 | `render/particle` | 25 | 2 | 19 | 46 |
-| `ai/computer` | 26 | 0 | 49 | 75 |
 | `ai/rideranim` | 26 | 0 | 8 | 34 |
 | `network/gamecomm` | 25 | 1 | 11 | 37 |
 | `main/game` | 25 | 0 | 12 | 37 |
@@ -5185,7 +5185,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/computer`
 
-26 matching, 0 partial, 49 not started (75 total)
+28 matching, 0 partial, 47 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5208,7 +5208,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::updateRiderPathDifficulty(int, int)` | Matching | 97.38% | 168 |
 | `cComputer::shouldRiderTweak` | Matching | 97.37% | 152 |
 | `cComputer::shouldRiderGrab` | Matching | 97.37% | 152 |
+| `cRider::flagEventPathCheckpoint(tPathCheckpoint const *)` | Matching | 96.88% | 128 |
 | `cComputer::readFromReplayFrame(cReplayFramePtr *)` | Matching | 96.67% | 120 |
+| `cRider::flagEventReaction(eReactionType, float)` | Matching | 96.43% | 112 |
 | `cComputer::writeToReplayFrame(cReplayFramePtr *)` | Matching | 95.00% | 80 |
 | `cComputer::myOpponentIndex` | Matching | 93.75% | 64 |
 | `cComputer::resetCounters` | Matching | 91.67% | 48 |
@@ -5956,7 +5958,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintplayer`
 
-33 matching, 1 partial, 22 not started (56 total)
+33 matching, 2 partial, 21 not started (56 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5994,6 +5996,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::getPlayerCtrlID(int) const` | Matching | 87.50% | 32 |
 | `cBENewPlayerInterface::getPlayerCharID(int) const` | Matching | 87.50% | 32 |
 | `cBENewPlayerInterface::getPlayerCheatCharID(int) const` | Matching | 87.50% | 32 |
+| `cBENewPlayerInterface::isPeakLocked(int, eBECharacters, eBEPeakID) const` | Partial | 78.67% | 120 |
 
 ### `be/beintreward`
 
