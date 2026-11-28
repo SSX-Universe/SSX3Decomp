@@ -36,6 +36,8 @@ public:
 
 class cCTActionSpline : public cCTAction {
 public:
+    virtual void purge();
+
     /* 0x8 */ cCTSpline* Spline;
 };
 
