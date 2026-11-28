@@ -30,6 +30,12 @@ cFEMemCard::cFEMemCard(cUIEngine* engine, int type, tOVStateEnum state) : cOVSta
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei);
 
 INCLUDE_ASM("fe/fememcard", _$_10cFEMemCard);
+#ifdef SKIP_ASM
+cFEMemCard::~cFEMemCard()
+{
+    mInstance = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", onWidgetMenu__10cFEMemCardP7cUIMenuUiUi);
 #ifdef SKIP_ASM
