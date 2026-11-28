@@ -63,6 +63,7 @@ public:
     static int cmpRanks(const void* a, const void* b);
 
     static cGameModeMan* instance;
+    static unsigned int uiFinalScores[10];
     static cGameModeHandler* aHandler[10];
     static bool bGiveUp[6]; // 4 in the PSP build
 

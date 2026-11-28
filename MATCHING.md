@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,740 | 24.76% |
+| Matching | 3,743 | 24.78% |
 | Partial | 79 | 0.52% |
-| Not started | 11,288 | 74.72% |
+| Not started | 11,285 | 74.70% |
 | **Total** | **15,107** | |
 
-Code matched: 431,904 of 3,330,556 bytes (12.97%).
+Code matched: 432,112 of 3,330,556 bytes (12.97%).
 
 ## Per-file summary
 
@@ -381,6 +381,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002458B0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245B50` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00245DB8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00245E30` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00245E78` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00245EC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00251D00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002557A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002557B8` | 1 | 0 | 0 | 1 |
@@ -11327,15 +11330,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00245E30`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGameModeMan::cmpScores(void const *, void const *)` | Matching | 94.44% | 72 |
 
 ### `_Unknown/func_00245E78`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGameModeMan::cmpTimes(void const *, void const *)` | Matching | 94.44% | 72 |
 
 ### `_Unknown/func_00245EC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGameModeMan::cmpRanks(void const *, void const *)` | Matching | 93.75% | 64 |
 
 ### `_Unknown/func_00245F00`
 
