@@ -34,6 +34,18 @@ cRailManNode::cRailManNode(const int id, cBxReplayFrame* data) : cSortObjNode(id
 #endif
 
 INCLUDE_ASM("object/railmannode", _$_12cRailManNode);
+#ifdef SKIP_ASM
+// Enables every tracked rail again.
+cRailManNode::~cRailManNode()
+{
+    for (int i = 0; i < 128; i++) {
+        if (RailInfo[i].RailRID.m_ID != 0xFFFFFFFF) {
+            enableRail(i);
+        }
+    }
+    ActiveNode = 0;
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", unloadSection__12cRailManNodeUi);
 #ifdef SKIP_ASM
