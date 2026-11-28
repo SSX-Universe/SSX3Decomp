@@ -8,6 +8,7 @@
 #include "wscript/wscriptmission.h"
 #include "world/world.h"
 #include "world/wscriptcache.h"
+#include "world/worldcache.h"
 #include "luno/lunotable.h"
 #include "object/instancenode.h"
 #include "realmem.h"
@@ -50,6 +51,19 @@ void cWScriptMan::purgeGlobalTables()
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", rebuildGlobalTables__11cWScriptMan);
+#ifdef SKIP_ASM
+// Makes the global tables again for every section whose scripts are loaded.
+void cWScriptMan::rebuildGlobalTables()
+{
+    purgeGlobalTables();
+    int numSections = World->getNumSections();
+    for (int i = 0; i < numSections; i++) {
+        if (World->getWScriptCache()->hasScriptData(i)) {
+            allocateGlobalTable(i);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", loadSection__11cWScriptManUi);
 #ifdef SKIP_ASM
