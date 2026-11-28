@@ -532,3 +532,12 @@ Tried (about 37 variants): `tResourceID::Invalid()`, `m_ID` with a literal, an u
 locals (the trick from #1952 does not help here), each combined with a direct store, a store through
 `m_pDummyCollideRecord`, local record pointers and an int reference for `CollideModel`. The best variant reaches
 87.22% with a local record pointer, which reads worse.
+
+## cMultiSplineModifier::setupOverlapSystem (object/splinemodifier, 0x0035A5F8) - 97.96%
+
+`setupOverlapSystem__20cMultiSplineModifier`. Same behaviour and size; the only difference is that retail's
+`i++` is scheduled one instruction earlier in the loop.
+
+Tried: `i++` and `++i`, the counter declared outside the loop, the bound read through the state pointer, the
+extent vector built by its constructor and member by member. The node pointer local before `getNash()` and the
+`const cMultiSplineModifierState*` local (retail keeps `this + 4` in a register) are both needed.

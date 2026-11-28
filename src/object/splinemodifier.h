@@ -36,10 +36,22 @@ struct tMultiNode {
     /* 0x54 */ float Y2;
 };
 
-// The PSP build derives cMultiSplineModifier from cTransformModifier (0x0) and cMultiSplineModifierState
-// (0x10, which holds FocusCount); only the first base is declared. Size 0x58; only the members used by decompiled
-// code are declared.
-class cMultiSplineModifier : public cTransformModifier {
+// The saved part of a multi-spline modifier (PSP name; the PSP build has it at 0x10). Only the members used by
+// decompiled code are declared. Offsets are from the start of cMultiSplineModifier.
+class cMultiSplineModifierState {
+public:
+    /* 0x04 */ int NumModels;
+    /* 0x08 */ char Unknown08[0x8]; // OrientType, HeadTweak
+    /* 0x10 */ float OffsetDistance; // how far along the spline the first model is
+    /* 0x14 */ float Velocity;
+    /* 0x18 */ float Radius; // of the model, from its bounding box
+    /* 0x1C */ char Unknown1C[0x14];
+    /* 0x30 */ bool RootTransformDirty;
+    /* 0x34 */ int FocusCount;
+};
+
+// Moves copies of a model along a spline. Size 0x58; only the members used by decompiled code are declared.
+class cMultiSplineModifier : public cTransformModifier, public cMultiSplineModifierState {
 public:
     cMultiSplineModifier(const tAddMultiSplineData& data, tInstanceRecord* instance);
     cMultiSplineModifier(cBxReplayFrame* data);
@@ -61,13 +73,6 @@ public:
     void setupOverlapSystem();
     void setSpeed(float speed);
 
-    /* 0x04 */ int NumModels;
-    /* 0x08 */ char Unknown08[0x8]; // OrientType, HeadTweak
-    /* 0x10 */ float OffsetDistance; // how far along the spline the first model is
-    /* 0x14 */ float Velocity;
-    /* 0x18 */ char Unknown18[0x18];
-    /* 0x30 */ bool RootTransformDirty;
-    /* 0x34 */ int FocusCount;
     /* 0x38 */ t4Matrix* AnimMats;  // PSP 0x50
     /* 0x3C */ tMultiNode* Nodes;   // PSP 0x54
     /* 0x40 */ tInstanceRecord* Instance; // PSP 0x58
