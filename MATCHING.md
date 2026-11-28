@@ -1248,10 +1248,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/cAIVisualEffectsMainMenu_cAIVisualEffectsMainMenu`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cAI_getRaceTimeElapsed`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -1365,10 +1361,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cAvaSplineModifier_setBoundBox`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cAvalancheMenu_ctor`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -1492,10 +1484,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/cBoardTrailMenu_ctor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cBoardWakeFX_GetChunkySprayVelocity`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -1577,18 +1565,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cDebugMenuScreen_dtor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cDepthFogMenu_ctor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cDetailSystemMenu_ctor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cDetailSystemMenu_dtor`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -1884,14 +1860,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/cFlagsMenu_ctor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cFlagsMenu_dtor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cFloatMenuItem_getValue`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -2029,14 +1997,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cGraphicsMan_UploadTextures`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cHeightFogMenu_ctor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cHeightFogMenu_dtor`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -2233,14 +2193,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cLensFxMan_construct`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cLightGlowMenu_ctor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cLightGlowMenu_dtor`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -2660,23 +2612,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/cPathArrowMenu_ctor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cPath_getPathHeading`
 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cPath_getStart`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cPlantsMenu_ctor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cPlantsMenu_dtor`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -2796,10 +2736,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cPositionModifier::updateRootTransform` | Matching | 100.00% | 16 |
 
-### `_Unknown/cPowerUpFXTogglesMenu_ctor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cPreStartScreen_dtor`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -2821,10 +2757,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cRealFE_getGameConnMan`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cRenderTogglesMenu_ctor`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -3164,10 +3096,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/cScreenTintMenu_ctor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cScriptObjCameraManager_dtor`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -3192,22 +3120,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/cShadowMenu_ctor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cShadowMenu_dtor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cShellRendererMenu_cShellRendererMenu`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cShellRendererMenu_dtor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cSndPlayOpts_ctor`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -3219,22 +3131,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSnowFall::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 8 |
-
-### `_Unknown/cSnowSurfaceMenu_ctor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cSnowSurfaceMenu_dtor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cSnowfallTogglesMenu_ctor`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cSnowfallTogglesMenu_dtor`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cSortObjNode_compare`
 
@@ -3273,10 +3169,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cSortObjNode_nextSortIndex`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cSplashTogglesMenu_ctor`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -3423,10 +3315,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cTransformModifier::updateOverlapSystem` | Matching | 100.00% | 8 |
-
-### `_Unknown/cTubeMenu_ctor`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cTypeObjNode_isType`
 
@@ -3820,15 +3708,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cVisualEffect::deferredRender` | Matching | 100.00% | 8 |
 
-### `_Unknown/cVisualEffectsMainMenu_cVisualEffectsMainMenu`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cVisualEffectsMan_construct`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cVisualEffectsTestMenu_ctor`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -11885,254 +11765,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00247E40`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024D690`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024D6B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024D6D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024D710`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024D998`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024DC68`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024DD70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024DFA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024E0F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024E388`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024E7C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024E8D8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024F6C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024F7E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024F800`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024F820`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024F840`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024F940`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024F960`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024F980`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024F9A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024F9C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024F9E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FA78`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FA98`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FB80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FBA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FC80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FCA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FCC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FCE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FDC0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FDE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FEA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FEC8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FEE8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FF08`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FF90`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FFB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FFD0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0024FFF0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00250010`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00250030`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00250050`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00250070`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00250090`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00250128`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00250148`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00250168`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00250188`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002501A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002501C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00250A60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00250A80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00250AA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00250AE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00250CB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002515F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00251610`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00251630`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00251690`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002516B0`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -25284,6 +24916,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `luno::cLunoVM::cLunoVM(void)` | Matching | 100.00% | 8 |
 | `func_002224B0()` | Matching | 100.00% | 8 |
 
+### `main/aivisualeffectsmenu`
+
+0 matching, 0 partial, 12 not started (12 total)
+
 ### `main/crowdman2d`
 
 0 matching, 0 partial, 14 not started (14 total)
@@ -25633,6 +25269,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cStreamPause::construct` | Matching | 92.50% | 64 |
+
+### `main/visualeffectsmenu`
+
+0 matching, 0 partial, 80 not started (80 total)
 
 ### `mem/memblock`
 
