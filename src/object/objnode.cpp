@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/replayframe.h"
 #include "object/objnode.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("object/objnode", __8cObjNodei);
 #ifdef SKIP_ASM
@@ -111,6 +112,24 @@ cBucketMan::cBucketMan()
 #endif
 
 INCLUDE_ASM("object/objnode", init__10cBucketMani);
+#ifdef SKIP_ASM
+void cBucketMan::init(int numBuckets)
+{
+    Buckets = new ("Buckets", 0, 0) tBucketHeader[numBuckets];
+    NumBuckets = numBuckets;
+    for (int i = 0; i < NumBuckets; i++) {
+        Buckets[i].Head.Next = &Buckets[i].Tail;
+        Buckets[i].Head.Prev = 0;
+        Buckets[i].Tail.Next = 0;
+        Buckets[i].Tail.Prev = &Buckets[i].Head;
+        Buckets[i].AddHead.Next = &Buckets[i].AddTail;
+        Buckets[i].AddHead.Prev = 0;
+        Buckets[i].AddTail.Next = 0;
+        Buckets[i].AddTail.Prev = &Buckets[i].AddHead;
+        Buckets[i].Flags = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/objnode", purge__10cBucketMan);
 #ifdef SKIP_ASM

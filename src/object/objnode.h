@@ -106,6 +106,7 @@ public:
     void applyBucket(int bucket);
     void renderBucket(int bucket);
     void updateBucket(int bucket);
+    void init(int numBuckets);
     void remove(cObjNode* node);
     void purge();
 
