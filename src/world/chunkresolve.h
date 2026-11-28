@@ -43,7 +43,9 @@ union tTextureFlipID {
 // A material. The flip data follows the record. Only the members used by decompiled code are declared.
 struct tMaterialRecord {
     /* 0x00 */ short m_sTexture;
-    /* 0x02 */ char Unknown02[0xE];
+    /* 0x02 */ short Unknown02[3];
+    /* 0x08 */ char Unknown08[0x4];
+    /* 0x0C */ int Unknown0C; // a texture flip modifier copies it with the record
     /* 0x10 */ tTextureFlipID m_TextureFlip;
 };
 
