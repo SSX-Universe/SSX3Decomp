@@ -35,7 +35,7 @@ public:
     SphereTree();
     void init();
     float GetRadius() const;
-    static void initCache(int, int, int, int);
+    static void initCache(int numBuffers, int depth, int numBigBuffers, int bigDepth);
     static void purgeCache();
     void TransformRel(const t4Matrix& matrix, float scale);
 
@@ -49,9 +49,12 @@ public:
     static unsigned char** buffers;
     static int* bufID;
     static int bufNum;
+    static int bufPtr;
     static unsigned char** bigBuffers;
     static int* bigBufID;
     static int bigBufNum;
+    static int bigBufPtr;
+    static int bigBufDepth;
 };
 
 // The PSP build's bxSphereTree adds its info block after the base.

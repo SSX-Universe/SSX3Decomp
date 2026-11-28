@@ -1,5 +1,6 @@
 #include "common.h"
 #include "intersect/tree.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("intersect/tree", __10SphereTree);
 #ifdef SKIP_ASM
@@ -97,6 +98,50 @@ INCLUDE_ASM("intersect/tree", func_0032DA40);
 INCLUDE_ASM("intersect/tree", func_0032DB40);
 
 INCLUDE_ASM("intersect/tree", initCache__10SphereTreeiiii);
+#ifdef SKIP_ASM
+// Allocates the node buffers shared by the trees: each holds every node of a tree down to the given depth.
+void SphereTree::initCache(int numBuffers, int depth, int numBigBuffers, int bigDepth)
+{
+    bigBufDepth = bigDepth;
+    int size = 0;
+    int bigSize = 0;
+    int i;
+    int levelSize = 1;
+    for (i = 0; i <= depth; i++) {
+        size += levelSize;
+        levelSize *= 8;
+    }
+    levelSize = 1;
+    for (i = 0; i <= bigBufDepth; i++) {
+        bigSize += levelSize;
+        levelSize *= 8;
+    }
+    buffers = 0;
+    bufID = 0;
+    bigBuffers = 0;
+    bigBufID = 0;
+    if (numBuffers != 0) {
+        buffers = new ("SphereTreeCache", 0, 0) unsigned char*[numBuffers];
+        bufID = new ("SphereTreeCache", 0, 0) int[numBuffers];
+    }
+    if (numBigBuffers != 0) {
+        bigBuffers = new ("SphereTreeCache", 0, 0) unsigned char*[numBigBuffers];
+        bigBufID = new ("SphereTreeCache", 0, 0) int[numBigBuffers];
+    }
+    for (i = 0; i < numBuffers; i++) {
+        buffers[i] = new ("SphereTreeCache", 0, 0) unsigned char[size];
+        bufID[i] = -1;
+    }
+    for (i = 0; i < numBigBuffers; i++) {
+        bigBuffers[i] = new ("SphereTreeCache", 0, 0) unsigned char[bigSize];
+        bigBufID[i] = -1;
+    }
+    bufNum = numBuffers;
+    bufPtr = 0;
+    bigBufNum = numBigBuffers;
+    bigBufPtr = 0;
+}
+#endif
 
 INCLUDE_ASM("intersect/tree", purgeCache__10SphereTree);
 #ifdef SKIP_ASM
