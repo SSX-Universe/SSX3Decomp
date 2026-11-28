@@ -21,6 +21,7 @@ enum eAsyncSysEndState {
 class cBankInstance {
 public:
     cBankInstance();
+    ~cBankInstance();
     int IsBankLoaded(char* pFilename); // bool in the PSP build; PS2 returns the status word
     void UnAttach();
     void DeallocMem();

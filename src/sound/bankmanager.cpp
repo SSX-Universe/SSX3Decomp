@@ -217,6 +217,14 @@ void cBankInstance::OnEndAsyncLoad(int bankHandle, eAsyncSysEndState endState, c
 #endif
 
 INCLUDE_ASM("sound/bankmanager", __12cBankManagerii14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+cBankManager::cBankManager(int maxBanks, eSOUNDDEF_MODE mode) : cSoundSys(mode), cBankMonitor(mode)
+{
+    mMaxBanks = maxBanks;
+    mBank = new ("BankInstances", 0, 0) cBankInstance[maxBanks];
+    gpBankManager = this;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", func_0028BB10);
 
