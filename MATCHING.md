@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,898 | 25.80% |
+| Matching | 3,900 | 25.82% |
 | Partial | 82 | 0.54% |
-| Not started | 11,127 | 73.65% |
+| Not started | 11,125 | 73.64% |
 | **Total** | **15,107** | |
 
-Code matched: 435,408 of 3,330,556 bytes (13.07%).
+Code matched: 435,528 of 3,330,556 bytes (13.08%).
 
 ## Per-file summary
 
@@ -83,10 +83,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `util/objectinterface` | 19 | 0 | 4 | 23 |
+| `fe/festaterewards` | 18 | 0 | 102 | 120 |
 | `object/flagnode` | 18 | 0 | 9 | 27 |
 | `fe/debugfe` | 16 | 1 | 36 | 53 |
 | `ui/uistate` | 17 | 0 | 3 | 20 |
-| `fe/festaterewards` | 16 | 0 | 104 | 120 |
 | `fe/ovstates` | 15 | 1 | 21 | 37 |
 | `network/commsystem` | 16 | 0 | 5 | 21 |
 | `render/font` | 14 | 2 | 5 | 21 |
@@ -24751,11 +24751,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festaterewards`
 
-16 matching, 0 partial, 104 not started (120 total)
+18 matching, 0 partial, 102 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateVideoPlayer::cFEStateVideoPlayer(cUIEngine *, cUIState *, char)` | Matching | 100.00% | 144 |
+| `cFEStateVideoPlayer::onDestroyScreen` | Matching | 100.00% | 56 |
+| `cFEStateVideoPlayer::onRender2D` | Matching | 100.00% | 64 |
 | `cFEStateVideoPlayer::setVideoSourceFiles(char const *, char const *)` | Matching | 100.00% | 80 |
 | `cFEStateRewardGalleryBase::onCreateScreen` | Matching | 99.78% | 184 |
 | `cFEStateRewardsRoom::onCreateScreen` | Matching | 99.67% | 120 |

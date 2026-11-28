@@ -81,6 +81,8 @@ public:
     cFEStateVideoPlayer(cUIEngine* engine, cUIState* parentState, char userNum);
     virtual ~cFEStateVideoPlayer();
     void setVideoSourceFiles(const char* videoFileName, const char* audioFileName);
+    virtual void onDestroyScreen();
+    virtual void onRender2D();
 
     /* 0x048 */ char mVideoFileName[256];
     /* 0x148 */ char mAudioFileName[256]; // empty when there is no separate audio

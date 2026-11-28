@@ -494,8 +494,27 @@ INCLUDE_ASM("fe/festaterewards", _$_19cFEStateVideoPlayer);
 INCLUDE_ASM("fe/festaterewards", onCreateScreen__19cFEStateVideoPlayer);
 
 INCLUDE_ASM("fe/festaterewards", onDestroyScreen__19cFEStateVideoPlayer);
+#ifdef SKIP_ASM
+void cFEStateVideoPlayer::onDestroyScreen()
+{
+    if (mpMoviePlayer != 0) {
+        delete mpMoviePlayer;
+    }
+    mpMoviePlayer = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onRender2D__19cFEStateVideoPlayer);
+#ifdef SKIP_ASM
+void cFEStateVideoPlayer::onRender2D()
+{
+    if (mpMoviePlayer != 0) {
+        mRenderOnce = true;
+        mpMoviePlayer->asyncRender(false);
+    }
+    cUIState::onRender2D();
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onUpdate__19cFEStateVideoPlayer);
 
