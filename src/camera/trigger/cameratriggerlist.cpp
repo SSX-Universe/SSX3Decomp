@@ -190,8 +190,28 @@ int readTrigger(char** buffer, tCameraTrigger*& trigger, int version)
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", readVolume__FPPcRP9cCTVolumei);
+#ifdef SKIP_ASM
+// Returns 0, or 4 when the volume fails to load.
+int readVolume(char** buffer, cCTVolume*& volume, int version)
+{
+    if (get_camvolume(buffer, volume)) {
+        return 0;
+    }
+    return 4;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", readBoundObj__FPPcRP11cCTBoundObji);
+#ifdef SKIP_ASM
+// Returns 0, or 5 when the bounding object fails to load.
+int readBoundObj(char** buffer, cCTBoundObj*& boundObj, int version)
+{
+    if (get_camboundobj(buffer, boundObj)) {
+        return 0;
+    }
+    return 5;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", readAction__FPPcRP9cCTActioni);
 #ifdef SKIP_ASM

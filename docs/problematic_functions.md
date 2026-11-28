@@ -552,3 +552,9 @@ DoSnap before the first operator*(t4Vector, float). Ours keeps them after (that 
 under -fforce-addr: the expression inline in the test, a named delta, the test written twice with ~delta. Earlier
 tries (worker notes): named or temporary front, const ref, position declared first, last or uninitialised, +=, a
 pre-scaled offset, direct assignment.
+
+## inseq/inseq: GetCubicSplineValue__FfPf (91.67%)
+
+Horner evaluation of a cubic. Same loads, multiplies and adds; retail gives each step's result a new float
+register (fv1, then fv0, ft0..ft2 for the loads), GCC here reuses fv0/fv1. Tried: the single Horner
+expression (91.67%), loading the four coefficients into locals first (91.67%), the expanded polynomial (53%).

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,733 | 24.71% |
-| Partial | 78 | 0.52% |
-| Not started | 11,296 | 74.77% |
+| Matching | 3,736 | 24.73% |
+| Partial | 79 | 0.52% |
+| Not started | 11,292 | 74.75% |
 | **Total** | **15,107** | |
 
-Code matched: 431,360 of 3,322,600 bytes (12.98%).
+Code matched: 431,504 of 3,322,600 bytes (12.99%).
 
 ## Per-file summary
 
@@ -30,8 +30,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 82 | 1 | 26 | 109 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
+| `inseq/inseq` | 58 | 1 | 52 | 111 |
 | `ai/rider` | 55 | 3 | 56 | 114 |
-| `inseq/inseq` | 58 | 0 | 53 | 111 |
 | `object/movenode` | 51 | 0 | 10 | 61 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `bx/bxstring` | 47 | 0 | 1 | 48 |
@@ -93,6 +93,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 16 | 0 | 3 | 19 |
 | `world/world` | 16 | 0 | 3 | 19 |
 | `camera/race/racecontroller` | 15 | 0 | 2 | 17 |
+| `camera/trigger/cameratriggerlist` | 15 | 0 | 2 | 17 |
 | `fe/festateprofile` | 15 | 0 | 3 | 18 |
 | `luno/lunotable` | 14 | 1 | 10 | 25 |
 | `visualfx/transitionman` | 15 | 0 | 3 | 18 |
@@ -107,7 +108,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uitext` | 14 | 0 | 1 | 15 |
 | `ui/uithing` | 13 | 1 | 4 | 18 |
 | `ai/control/boardpresscontrol` | 13 | 0 | 4 | 17 |
-| `camera/trigger/cameratriggerlist` | 13 | 0 | 4 | 17 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `object/effectmodifier` | 13 | 0 | 11 | 24 |
 | `replay/replaysaveload` | 13 | 0 | 2 | 15 |
@@ -626,6 +626,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
 | `ui/uipair` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
+| `util/huffwrite` | 1 | 0 | 12 | 13 |
 | `util/surfprop` | 1 | 0 | 1 | 2 |
 | `visualfx/boardtrailfx` | 1 | 0 | 2 | 3 |
 | `visualfx/speedboostfx` | 1 | 0 | 1 | 2 |
@@ -6537,13 +6538,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggerlist`
 
-13 matching, 0 partial, 4 not started (17 total)
+15 matching, 0 partial, 2 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCameraTriggerList::init` | Matching | 100.00% | 32 |
 | `cCameraTriggerList::insert(tCameraTrigger *, int)` | Matching | 100.00% | 80 |
 | `cCameraTriggerList::initHeader` | Matching | 100.00% | 24 |
+| `readVolume(char**, cCTVolume*&, int)` | Matching | 100.00% | 40 |
+| `readBoundObj(char**, cCTBoundObj*&, int)` | Matching | 100.00% | 40 |
 | `cCameraTriggerList::reset` | Matching | 98.84% | 344 |
 | `cCameraTriggerList::loadFromBuffer(char *)` | Matching | 98.64% | 352 |
 | `cCameraTriggerList::loadFromFile(char const *)` | Matching | 97.61% | 184 |
@@ -7345,7 +7348,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-58 matching, 0 partial, 53 not started (111 total)
+58 matching, 1 partial, 52 not started (111 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7395,6 +7398,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerChannelBlock::cScriptPlayerChannelBlock(void)` | Matching | 92.14% | 56 |
 | `cScriptPlayerChannelEvent::cScriptPlayerChannelEvent(void)` | Matching | 92.14% | 56 |
 | `cScriptPlayerChannelObject::cScriptPlayerChannelObject(void)` | Matching | 92.14% | 56 |
+| `GetCubicSplineValue(float, float*)` | Partial | 91.67% | 72 |
 | `cScriptHeap::cScriptHeap(char *, int)` | Matching | 90.00% | 40 |
 | `cScriptPlayerChannelSpline::Stop` | Matching | 90.00% | 40 |
 | `cInSeq::~cInSeq(void)` | Matching | 90.00% | 40 |
@@ -10058,7 +10062,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/huffwrite`
 
-0 matching, 0 partial, 13 not started (13 total)
+1 matching, 0 partial, 12 not started (13 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `HUFF_deltabytes(unsigned char *, unsigned char *, int)` | Matching | 100.00% | 64 |
 
 ### `util/localefile`
 

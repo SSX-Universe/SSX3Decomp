@@ -141,6 +141,17 @@ INCLUDE_ASM("inseq/inseq", func_00272530);
 INCLUDE_ASM("inseq/inseq", func_00272550);
 
 INCLUDE_ASM("inseq/inseq", GetCubicSplineValue__FfPf);
+#ifdef SKIP_ASM
+// 91.67%: only the float registers differ. See docs/problematic_functions.md.
+// Evaluates the cubic coeffs[0]*t^3 + coeffs[1]*t^2 + coeffs[2]*t + coeffs[3].
+float GetCubicSplineValue(float t, float* coeffs)
+{
+    if (t == 0.0f) {
+        return coeffs[3];
+    }
+    return ((coeffs[0] * t + coeffs[1]) * t + coeffs[2]) * t + coeffs[3];
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", __26cScriptPlayerChannelSpline);
 #ifdef SKIP_ASM
