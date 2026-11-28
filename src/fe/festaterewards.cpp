@@ -489,7 +489,7 @@ cFEStateVideoPlayer::cFEStateVideoPlayer(cUIEngine* engine, cUIState* parentStat
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D2380);
+INCLUDE_ASM("fe/festaterewards", _$_19cFEStateVideoPlayer);
 
 INCLUDE_ASM("fe/festaterewards", onCreateScreen__19cFEStateVideoPlayer);
 

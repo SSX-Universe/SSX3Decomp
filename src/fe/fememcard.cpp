@@ -29,7 +29,7 @@ cFEMemCard::cFEMemCard(cUIEngine* engine, int type, tOVStateEnum state) : cOVSta
 
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei);
 
-INCLUDE_ASM("fe/fememcard", func_001D5428);
+INCLUDE_ASM("fe/fememcard", _$_10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", onWidgetMenu__10cFEMemCardP7cUIMenuUiUi);
 #ifdef SKIP_ASM

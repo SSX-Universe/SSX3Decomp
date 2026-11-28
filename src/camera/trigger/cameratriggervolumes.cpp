@@ -145,17 +145,17 @@ void func_00176318() {}
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176320);
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176328);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", _$_16cScriptAlgorithm);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176358);
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176368);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", _$_22cScriptManualAlgorithm);
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176398);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", _$_21cScriptPointAlgorithm);
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001763C8);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", _$_22cScriptTargetAlgorithm);
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001763F8);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", _$_24cScriptRelativeAlgorithm);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176428);
 

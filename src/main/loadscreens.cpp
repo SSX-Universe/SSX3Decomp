@@ -212,9 +212,9 @@ cPreFELoadScreen::cPreFELoadScreen()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00232750);
+INCLUDE_ASM("main/loadscreens", _$_18cPreGameLoadScreen);
 
-INCLUDE_ASM("main/loadscreens", func_00232780);
+INCLUDE_ASM("main/loadscreens", _$_16cPreFELoadScreen);
 
 INCLUDE_ASM("main/loadscreens", func_002327B0);
 

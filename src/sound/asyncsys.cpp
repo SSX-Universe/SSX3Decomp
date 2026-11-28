@@ -33,7 +33,7 @@ cAsyncSys::cAsyncSys()
 }
 #endif
 
-INCLUDE_ASM("sound/asyncsys", func_0028A148);
+INCLUDE_ASM("sound/asyncsys", _$_9cAsyncSys);
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Init__9cAsyncSysUii);
 #ifdef SKIP_ASM

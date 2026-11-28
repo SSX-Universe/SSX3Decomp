@@ -15,7 +15,7 @@ cDSockChannel::cDSockChannel()
 }
 #endif
 
-INCLUDE_ASM("network/dsockchannel", func_002566E8);
+INCLUDE_ASM("network/dsockchannel", _$_13cDSockChannel);
 
 INCLUDE_ASM("network/dsockchannel", func_00256730);
 

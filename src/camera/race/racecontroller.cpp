@@ -33,7 +33,7 @@ cChaseCameraController::cChaseCameraController(int viewIndex, cCamera* camera)
 }
 #endif
 
-INCLUDE_ASM("camera/race/racecontroller", func_00161A10);
+INCLUDE_ASM("camera/race/racecontroller", _$_22cChaseCameraController);
 
 INCLUDE_ASM("camera/race/racecontroller", setTarget__22cChaseCameraControllerP18cRiderCameraTarget);
 #ifdef SKIP_ASM

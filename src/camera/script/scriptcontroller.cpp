@@ -58,7 +58,7 @@ void func_00167E90() {}
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167E98);
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167EA0);
+INCLUDE_ASM("camera/script/scriptcontroller", _$_21cBasicCameraAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167ED0);
 
@@ -72,9 +72,9 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_00167F00);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167F08);
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167F10);
+INCLUDE_ASM("camera/script/scriptcontroller", _$_22cManualCameraAlgorithm);
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167F40);
+INCLUDE_ASM("camera/script/scriptcontroller", _$_22cEditorCameraAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167F70);
 
@@ -127,7 +127,7 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_00168020);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00168028);
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00168030);
+INCLUDE_ASM("camera/script/scriptcontroller", _$_13cSimpleCamera);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00168060);
 
@@ -259,7 +259,7 @@ cScriptCameraController::cScriptCameraController(int viewIndex, cCamera* camera)
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_001690D0);
+INCLUDE_ASM("camera/script/scriptcontroller", _$_23cScriptCameraController);
 
 INCLUDE_ASM("camera/script/scriptcontroller", addCamera__23cScriptCameraControllerP16cScriptObjCamera);
 #ifdef SKIP_ASM

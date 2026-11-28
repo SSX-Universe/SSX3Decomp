@@ -12,8 +12,8 @@ Snapshot as of 2026-11-29.
 | | Count | % of total |
 |---|---|---|
 | Matching | 3,870 | 25.62% |
-| Partial | 79 | 0.52% |
-| Not started | 11,158 | 73.86% |
+| Partial | 82 | 0.54% |
+| Not started | 11,155 | 73.84% |
 | **Total** | **15,107** | |
 
 Code matched: 434,856 of 3,330,556 bytes (13.06%).
@@ -71,8 +71,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/particlenode` | 24 | 0 | 1 | 25 |
 | `animation/rideranimbase` | 23 | 0 | 10 | 33 |
 | `bx/dlmall` | 22 | 1 | 8 | 31 |
+| `camera/script/scriptcontroller` | 21 | 2 | 75 | 98 |
 | `be/beintnewrace` | 22 | 0 | 8 | 30 |
-| `camera/script/scriptcontroller` | 21 | 1 | 76 | 98 |
 | `sound/bankmanager` | 22 | 0 | 9 | 31 |
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
 | `fe/ovstatepause` | 21 | 0 | 7 | 28 |
@@ -195,6 +195,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `sound/monitor` | 5 | 0 | 7 | 12 |
 | `sound/streamsys` | 5 | 0 | 24 | 29 |
+| `visualfx/aivisualeffectsman` | 4 | 1 | 0 | 5 |
 | `visualfx/snowfall` | 5 | 0 | 6 | 11 |
 | `world/wscriptcache` | 5 | 0 | 3 | 8 |
 | `ai/control/handplantcontrol` | 3 | 1 | 1 | 5 |
@@ -203,10 +204,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `intersect/worldsphtree` | 4 | 0 | 1 | 5 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
+| `object/skybox` | 3 | 1 | 1 | 5 |
 | `online/lobbyman` | 4 | 0 | 208 | 212 |
 | `scripter/datamanager` | 4 | 0 | 0 | 4 |
 | `sound/soundsys` | 4 | 0 | 1 | 5 |
-| `visualfx/aivisualeffectsman` | 4 | 0 | 1 | 5 |
 | `visualfx/crowdrender2d` | 3 | 1 | 4 | 8 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
@@ -220,7 +221,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/dsockchannel` | 3 | 0 | 4 | 7 |
 | `object/animobject` | 3 | 0 | 7 | 10 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
-| `object/skybox` | 3 | 0 | 2 | 5 |
 | `object/uvscrollmodifier` | 3 | 0 | 2 | 5 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `render/irradiance` | 3 | 0 | 1 | 4 |
@@ -24289,7 +24289,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/script/scriptcontroller`
 
-21 matching, 1 partial, 76 not started (98 total)
+21 matching, 2 partial, 75 not started (98 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24315,6 +24315,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptCameraController::addAlgorithm(cCameraAlgorithm *, bool)` | Matching | 90.00% | 40 |
 | `cLookAtChaseAlgorithm::verify` | Partial | 85.95% | 328 |
 | `cCameraAlgorithm::getDefaultView` | Matching | 74.75% | 16 |
+| `cScriptCameraController::~cScriptCameraController(void)` | Partial | 0.00% | 192 |
 
 ### `camera/trigger/cameratriggeractions`
 
@@ -26223,13 +26224,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/skybox`
 
-3 matching, 0 partial, 2 not started (5 total)
+3 matching, 1 partial, 1 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSkyBox::cSkyBox(void)` | Matching | 100.00% | 40 |
 | `cSkyBox::reset` | Matching | 100.00% | 16 |
 | `cSkyBox::setSection(int)` | Matching | 97.62% | 168 |
+| `cSkyBox::~cSkyBox(void)` | Partial | 0.00% | 40 |
 
 ### `object/spline3d`
 
@@ -28080,7 +28082,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/aivisualeffectsman`
 
-4 matching, 0 partial, 1 not started (5 total)
+4 matching, 1 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28088,6 +28090,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2AIVisualEffectsMan::cPS2AIVisualEffectsMan(void)` | Matching | 99.64% | 112 |
 | `cAIVisualEffectsMan::construct` | Matching | 92.14% | 56 |
 | `cAIVisualEffectsMan::cAIVisualEffectsMan(void)` | Matching | 87.38% | 32 |
+| `cPS2AIVisualEffectsMan::~cPS2AIVisualEffectsMan(void)` | Partial | 0.00% | 120 |
 
 ### `visualfx/angerfx`
 

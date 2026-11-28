@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00243C80", func_00243C80);
+INCLUDE_ASM("_Unknown/func_00243C80", _$_10cGameState);

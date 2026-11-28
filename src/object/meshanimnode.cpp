@@ -4,7 +4,7 @@ INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP15tInstanceRecordP17tMakeM
 
 INCLUDE_ASM("object/meshanimnode", func_00352168);
 
-INCLUDE_ASM("object/meshanimnode", func_00352208);
+INCLUDE_ASM("object/meshanimnode", _$_13cMeshAnimNode);
 
 INCLUDE_ASM("object/meshanimnode", init__13cMeshAnimNode);
 

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_0021CA88", func_0021CA88);
+INCLUDE_ASM("_Unknown/func_0021CA88", _$_12cPDATemplate);

@@ -9,5 +9,5 @@ INCLUDE_ASM("object/physicsmodifier", __16cPhysicsModifier);
 // Emitted by #pragma implementation: cPhysicsModifier::cPhysicsModifier() (inline in the header).
 #endif
 
-INCLUDE_ASM("object/physicsmodifier", func_00360C28);
+INCLUDE_ASM("object/physicsmodifier", _$_16cPhysicsModifier);
 

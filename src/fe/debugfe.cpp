@@ -321,7 +321,7 @@ INCLUDE_ASM("fe/debugfe", func_0017D260);
 
 INCLUDE_ASM("fe/debugfe", __17cDebugLobbyScreen);
 
-INCLUDE_ASM("fe/debugfe", func_0017D3B0);
+INCLUDE_ASM("fe/debugfe", _$_17cDebugLobbyScreen);
 
 INCLUDE_ASM("fe/debugfe", func_0017D688);
 

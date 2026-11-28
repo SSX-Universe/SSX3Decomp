@@ -194,5 +194,5 @@ cHaloModifier::cHaloModifier(const tAddHaloData& data, tInstanceRecord* instance
 
 INCLUDE_ASM("object/effectmodifier", func_003461C0);
 
-INCLUDE_ASM("object/effectmodifier", func_00346228);
+INCLUDE_ASM("object/effectmodifier", _$_13cHaloModifier);
 

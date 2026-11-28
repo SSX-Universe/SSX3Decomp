@@ -13,7 +13,7 @@ cSkyBox::cSkyBox()
 }
 #endif
 
-INCLUDE_ASM("object/skybox", func_00353AE8);
+INCLUDE_ASM("object/skybox", _$_7cSkyBox);
 
 INCLUDE_ASM("object/skybox", render__7cSkyBox);
 

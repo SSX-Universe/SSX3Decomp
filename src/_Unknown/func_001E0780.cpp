@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_001E0780", func_001E0780);
+INCLUDE_ASM("_Unknown/func_001E0780", _$_8cOVSound);

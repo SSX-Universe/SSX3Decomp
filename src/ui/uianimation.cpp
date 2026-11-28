@@ -99,7 +99,7 @@ cUIAnimation::cUIAnimation(tUIAnimation* header)
 }
 #endif
 
-INCLUDE_ASM("ui/uianimation", func_003973A8);
+INCLUDE_ASM("ui/uianimation", _$_12cUIAnimation);
 
 INCLUDE_ASM("ui/uianimation", func_00397440);
 

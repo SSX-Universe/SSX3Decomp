@@ -33,5 +33,5 @@ cPS2AIVisualEffectsMan::cPS2AIVisualEffectsMan()
 }
 #endif
 
-INCLUDE_ASM("visualfx/aivisualeffectsman", func_002F0438);
+INCLUDE_ASM("visualfx/aivisualeffectsman", _$_22cPS2AIVisualEffectsMan);
 

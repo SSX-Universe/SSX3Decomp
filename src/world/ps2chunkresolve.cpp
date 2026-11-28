@@ -8,7 +8,7 @@ INCLUDE_ASM("world/ps2chunkresolve", func_003ABFC0);
 
 INCLUDE_ASM("world/ps2chunkresolve", func_003AC048);
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003AC2A8);
+INCLUDE_ASM("world/ps2chunkresolve", resolveInstance__16cPspChunkResolveP15tInstanceRecord);
 
 INCLUDE_ASM("world/ps2chunkresolve", func_003AC358);
 
