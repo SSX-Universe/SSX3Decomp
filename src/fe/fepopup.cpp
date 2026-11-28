@@ -20,7 +20,7 @@ INCLUDE_ASM("fe/fepopup", func_001C5780);
 
 INCLUDE_ASM("fe/fepopup", func_001C57A0);
 
-INCLUDE_ASM("fe/fepopup", func_001C57C0);
+INCLUDE_ASM("fe/fepopup", setPopupOptionNames__10cPopupInfoiUi);
 
 INCLUDE_ASM("fe/fepopup", func_001C57E0);
 

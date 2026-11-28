@@ -615,4 +615,42 @@ cFEPopupConfirm::cFEPopupConfirm(cUIEngine* engine, cUIState* parentState, unsig
 #endif
 
 INCLUDE_ASM("fe/fememcard", initPopup__15cFEPopupConfirmPUsbT2iT2T2);
+#ifdef SKIP_ASM
+// Sets up the popup's Yes and No options, text and buttons: none while the message stays up, one or two
+// otherwise. The sixth argument is not used.
+void cFEPopupConfirm::initPopup(unsigned short* message, bool singleButton, bool noButtons, int layerOffset,
+                                bool passUpdate, bool unused)
+{
+    cPopupInfo* pInfo = &info;
+    pInfo->setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
+    pInfo->setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
+    pInfo->setDefaultOption(0);
+    pInfo->setPopupType(2);
+    pInfo->setPassUpdate(false);
+    pInfo->setLayerOffset(layerOffset);
+    pInfo->setReceivePrevCommand(false);
+    if (message != 0) {
+        strcpy(mDisplayText, message);
+    } else {
+        strcpy(mDisplayText, "");
+    }
+    strcpy(mDisplayText, message);
+    if (noButtons) {
+        mNumButtons = 0;
+        pInfo->setPassUpdate(true);
+        pInfo->setPopupType(0);
+    } else if (singleButton) {
+        mNumButtons = 1;
+        pInfo->setPopupType(1);
+        pInfo->setPassUpdate(passUpdate);
+    } else {
+        mNumButtons = 2;
+        pInfo->setPassUpdate(passUpdate);
+    }
+    pInfo->setPopupMessage(mDisplayText);
+    if (mpScreen != 0) {
+        redrawPopup();
+    }
+}
+#endif
 
