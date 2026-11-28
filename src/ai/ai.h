@@ -105,6 +105,7 @@ public:
     void purgeComputerActors();
     void purgeComputerRiders();
     void cleanupAfterRace();
+    void InitGroupAI();
     void RefreshGroupAI();
     void resolveRace();
     void initComputerRiders();

@@ -17,6 +17,7 @@ public:
     virtual const t4Matrix& getTransform();
     virtual int getAIIndex();
     virtual bool isHuman();
+    virtual bool isComputer() const;
 };
 
 #endif /* AI_BEING_H */

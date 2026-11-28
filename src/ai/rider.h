@@ -229,7 +229,7 @@ public:
     virtual ~cRider(); // slot 1 of the rider and cScriptObject vtables (0x11B978)
     // cRider's own virtual slots, 9 to 20 of its vtable (0x459C18). 9 to 16 aren't declared with their real
     // signatures yet; the base versions of 17 and 18 are empty (see docs/unnamed_symbols.md).
-    virtual void unknownSlot9();
+    bool isComputer() const; // slot 9 (cBeing); true when Human is false
     virtual void unknownSlot10();
     virtual void unknownSlot11();
     virtual void unknownSlot12();
@@ -344,6 +344,7 @@ public:
     void setViewIndex(int index) { ViewIndex = index; }
     void addRiderMetrix();
     cRiderMetrix* getMetrix() { return RiderMetrix; }
+    void initAlways();
     void flagEventMissionStart();
     void flagEventMissionSuccess(int peak, int cash);
     void flagEventReaction(eReactionType type, float delay);

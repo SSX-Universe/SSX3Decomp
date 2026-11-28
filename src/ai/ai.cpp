@@ -191,6 +191,28 @@ void cAI::restart(tAIState mode)
 #endif
 
 INCLUDE_ASM("ai/ai", commonInit__3cAIb);
+#ifdef SKIP_ASM
+// Resets the race timers and runs each rider's always-init; human riders only when shouldInitHuman is set.
+void cAI::commonInit(bool shouldInitHuman)
+{
+    InitGroupAI();
+    AITick = 0;
+    if (shouldInitHuman) {
+        EventTimerTick = 0;
+    }
+    EndOfRaceTimer = -1;
+    CountdownTicksLeft = 0;
+    for (int i = 0; i < NumberOfRidersAllocated; i++) {
+        if (Riders[i]->isComputer() || shouldInitHuman) {
+            cBEScoreInterface::processRiderStats(i, &Riders[i]->getMetrix()->getTotals());
+            Riders[i]->initAlways();
+        }
+    }
+    for (int i = 0; i < NumberOfMissionRidersLoaded; i++) {
+        MissionRiders[i]->initAlways();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", AITick__Fv);
 #ifdef SKIP_ASM
