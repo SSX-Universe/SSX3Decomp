@@ -15,6 +15,9 @@ enum tPathStartType {
     kPATH_START_Num = 3,
 };
 
+// The ID each start point type has in the path data.
+extern int kPathStartToUID[kPATH_START_Num];
+
 // A place a rider can start from. Only the members used by decompiled code are declared. Size 0x28.
 struct tPathStartpoint {
     /* 0x00 */ int Arg;

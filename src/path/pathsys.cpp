@@ -377,6 +377,44 @@ int cPathSys::loadCheckpoints(char* data)
 #endif
 
 INCLUDE_ASM("path/pathsys", loadStartpoints__8cPathSysPc);
+#ifdef SKIP_ASM
+// Reads the start points, which stay in the file's data; returns the bytes used.
+int cPathSys::loadStartpoints(char* data)
+{
+    char* start = data;
+    int value;
+    pathREAD_tInt32(&value, data);
+    data += 4;
+    Startpoints = reinterpret_cast<tPathStartpoint*>(data);
+    NumStartpoints = value;
+    for (int i = 0; i < NumStartpoints; i++) {
+        pathREAD_tInt32(&Startpoints[i].Arg, data);
+        data += 4;
+        pathREAD_tInt32(&value, data);
+        data += 4;
+        pathREAD_t3Vector(&Startpoints[i].Pos, data);
+        data += 0xC;
+        pathREAD_t3Vector(&Startpoints[i].Dir, data);
+        data += 0xC;
+        int aiPathIndex;
+        int trackPathIndex;
+        pathREAD_tInt32(&aiPathIndex, data);
+        data += 4;
+        pathREAD_tInt32(&trackPathIndex, data);
+        data += 4;
+        Startpoints[i].Type = kPATH_START_Null;
+        for (int type = 0; type < kPATH_START_Num; type++) {
+            if (kPathStartToUID[type] == value) {
+                Startpoints[i].Type = static_cast<tPathStartType>(type);
+                break;
+            }
+        }
+        Startpoints[i].InitAIPath = &AIPaths[aiPathIndex];
+        Startpoints[i].InitTrackPath = &TrackPaths[trackPathIndex];
+    }
+    return data - start;
+}
+#endif
 
 INCLUDE_RODATA("path/pathsys", D_00481438);
 
