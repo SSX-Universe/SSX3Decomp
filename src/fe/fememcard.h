@@ -39,11 +39,11 @@ public:
     virtual void unknownSlot30();
     virtual void updateStart();
     virtual void updateSkip();
-    virtual void unknownSlot33();
+    virtual void updateDone(); // slot 33
     virtual void triggerArrowPulse(const char* pName, const char* pTarget);
     virtual void triggerDisplayState(int state);
     virtual void getPopup(unsigned short* message, bool a, bool b, int c, bool d, bool e);
-    virtual void unknownSlot37();
+    virtual void hideActionButtons(bool hide); // slot 37
     virtual void unknownSlot38();
     virtual void unknownSlot39();
     virtual void exit();

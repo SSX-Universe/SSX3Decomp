@@ -15,7 +15,7 @@ cSkyBox::cSkyBox()
 
 INCLUDE_ASM("object/skybox", func_00353AE8);
 
-INCLUDE_ASM("object/skybox", func_00353B10);
+INCLUDE_ASM("object/skybox", render__7cSkyBox);
 
 INCLUDE_ASM("object/skybox", setSection__7cSkyBoxi);
 #ifdef SKIP_ASM

@@ -491,15 +491,15 @@ cFEStateVideoPlayer::cFEStateVideoPlayer(cUIEngine* engine, cUIState* parentStat
 
 INCLUDE_ASM("fe/festaterewards", func_001D2380);
 
-INCLUDE_ASM("fe/festaterewards", func_001D23E0);
+INCLUDE_ASM("fe/festaterewards", onCreateScreen__19cFEStateVideoPlayer);
 
-INCLUDE_ASM("fe/festaterewards", func_001D2430);
+INCLUDE_ASM("fe/festaterewards", onDestroyScreen__19cFEStateVideoPlayer);
 
-INCLUDE_ASM("fe/festaterewards", func_001D2468);
+INCLUDE_ASM("fe/festaterewards", onRender2D__19cFEStateVideoPlayer);
 
-INCLUDE_ASM("fe/festaterewards", func_001D24A8);
+INCLUDE_ASM("fe/festaterewards", onUpdate__19cFEStateVideoPlayer);
 
-INCLUDE_ASM("fe/festaterewards", func_001D2518);
+INCLUDE_ASM("fe/festaterewards", onInputBegin__19cFEStateVideoPlayerP8cUIInput);
 
 INCLUDE_ASM("fe/festaterewards", setVideoSourceFiles__19cFEStateVideoPlayerPCcT1);
 #ifdef SKIP_ASM

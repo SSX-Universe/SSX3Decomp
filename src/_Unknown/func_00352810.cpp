@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00352810", func_00352810);
+INCLUDE_ASM("_Unknown/func_00352810", render__13cMeshAnimNode);

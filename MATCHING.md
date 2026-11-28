@@ -8084,7 +8084,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DDDF8()` | Matching | 100.00% | 8 |
+| `cFEMemCard::updateDone` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DDE00`
 
@@ -8092,7 +8092,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DDE00()` | Matching | 100.00% | 8 |
+| `cFEMemCard::hideActionButtons(bool)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DDE08`
 
@@ -24903,8 +24903,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002222A8()` | Matching | 100.00% | 8 |
-| `func_002222B0()` | Matching | 100.00% | 8 |
+| `cOVState_AUTOSAVE::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
+| `cOVState_AUTOSAVE::hideActionButtons(bool)` | Matching | 100.00% | 8 |
 
 ### `fe/ovstatehiscorelist`
 

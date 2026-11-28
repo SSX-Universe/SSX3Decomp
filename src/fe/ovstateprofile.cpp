@@ -99,13 +99,13 @@ void cOVState_PROFILE::displayOff()
 
 INCLUDE_ASM("fe/ovstateprofile", displayOn__16cOVState_PROFILE);
 
-INCLUDE_ASM("fe/ovstateprofile", func_00211850);
+INCLUDE_ASM("fe/ovstateprofile", hideActionButtons__16cOVState_PROFILEb);
 
-INCLUDE_ASM("fe/ovstateprofile", func_00211970);
+INCLUDE_ASM("fe/ovstateprofile", hideDeleteButton__16cOVState_PROFILEb);
 
-INCLUDE_ASM("fe/ovstateprofile", func_00211A08);
+INCLUDE_ASM("fe/ovstateprofile", hideMainButton__16cOVState_PROFILEbT1);
 
-INCLUDE_ASM("fe/ovstateprofile", func_00211AA8);
+INCLUDE_ASM("fe/ovstateprofile", updateDone__16cOVState_PROFILE);
 
 INCLUDE_ASM("fe/ovstateprofile", onDestroyScreen__16cOVState_PROFILE);
 
