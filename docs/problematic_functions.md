@@ -547,3 +547,12 @@ locals (the trick from #1952 does not help here), each combined with a direct st
 Tried: the shared `bracket` helper (95.94%, an extra branch), a ternary, a local for the angle, a chained
 assignment, the assignment inside the bracket call, a local for the first dot product. The best form writes
 the clamp out by hand.
+
+## cMultiSplineModifier::setupOverlapSystem (object/splinemodifier, 0x0035A5F8) - 97.96%
+
+`setupOverlapSystem__20cMultiSplineModifier`. Same behaviour and size; the only difference is that retail's
+`i++` is scheduled one instruction earlier in the loop.
+
+Tried: `i++` and `++i`, the counter declared outside the loop, the bound read through the state pointer, the
+extent vector built by its constructor and member by member. The node pointer local before `getNash()` and the
+`const cMultiSplineModifierState*` local (retail keeps `this + 4` in a register) are both needed.

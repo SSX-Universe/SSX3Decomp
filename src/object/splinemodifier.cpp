@@ -6,6 +6,7 @@
 #include "bx/memman.h"
 #include "object/instancenode.h"
 #include "realmem.h"
+#include "intersect/bxnash.h"
 
 INCLUDE_ASM("object/splinemodifier", func_00359460);
 
@@ -194,6 +195,23 @@ void cMultiSplineModifier::updateRootTransform()
 #endif
 
 INCLUDE_ASM("object/splinemodifier", setupOverlapSystem__20cMultiSplineModifier);
+#ifdef SKIP_ASM
+// 97.96%, see docs/problematic_functions.md: retail increments the loop counter one instruction earlier.
+// Adds every copy but the first to the collision tree, with a box of the model's radius around it.
+void cMultiSplineModifier::setupOverlapSystem()
+{
+    tBoundBox box;
+    Instance->m_pActiveNode->getBoundBoxInfo(box, Radius);
+    const cMultiSplineModifierState* state = this;
+    for (int i = 1; i < NumModels; i++) {
+        t4Vector extent(state->Radius, state->Radius, state->Radius, 0.0f);
+        Nodes[i].BoundBox.MinPoint = NodeInst[i]->m_fmTransform.getOffset() - extent;
+        Nodes[i].BoundBox.MaxPoint = NodeInst[i]->m_fmTransform.getOffset() + extent;
+        nash::Node* node = reinterpret_cast<nash::Node*>(NodeInst[i]);
+        cObjectInterface::getNash()->addnode(nash::instance, node, Nodes[i].BoundBox);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", restoreOverlapSystem__20cMultiSplineModifier);
 
