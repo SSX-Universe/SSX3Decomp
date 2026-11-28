@@ -110,6 +110,7 @@ public:
     bool isVisible() const { return mAttr.mVisible; }
     bool isStatic() const { return mAttr.mStatic; }
     bool isWrap() const { return mAttr.mWrap; }
+    bool isEnabled() const;
     cUIScreen* getScreen() { return mpScreen; }
     void setSound(char index, int soundId);
     int getSound(char index) const;
