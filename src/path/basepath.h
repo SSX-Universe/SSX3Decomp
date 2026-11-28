@@ -62,6 +62,9 @@ public:
     virtual void unknownSlot3();
     virtual void unknownSlot4();
 
+    // The direction of travel at a distance along the path.
+    t4Vector getPathHeading(float distance);
+
     // The sum of the segments' lengths.
     float getLength() const;
 

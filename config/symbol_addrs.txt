@@ -120,6 +120,7 @@ initPath__6cRiderb = 0x00112180; //type:func
 updateTrackPath__6cRider = 0x00112338; //type:func
 updateAIPath__6cRider = 0x001125C0; //type:func
 checkTrackPathSwitch__6cRiderb = 0x001127F0; //type:func
+switchToResetPath__6cRider = 0x00112D58; //type:func
 checkTrackPathEvents__6cRiderRfT1R8t4Vector = 0x00112FB0; //type:func
 getDistanceLeft__C6cRider = 0x00113128; //type:func
 getTotalPathDistance__C6cRider = 0x00113130; //type:func
@@ -2258,6 +2259,7 @@ invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_3
 initPath__5cPathPc = 0x0026A180; //type:func
 populateNode__5cPathPcPQ25cPath9tPathNode = 0x0026A338; //type:func
 populateEvent__5cPathPcP14tPathEventNode = 0x0026A378; //type:func
+getPathHeading__5cPathf = 0x0026A8B8; //type:func
 func_0026A9B0__C5cPathRC8t4Vector = 0x0026A9B0; //type:func
 getLength__C5cPath = 0x0026AC48; //type:func
 loadInjectedPaths__8cPathSysPc = 0x0026AD70; //type:func
