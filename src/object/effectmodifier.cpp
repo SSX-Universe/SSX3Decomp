@@ -192,7 +192,7 @@ cHaloModifier::cHaloModifier(const tAddHaloData& data, tInstanceRecord* instance
 }
 #endif
 
-INCLUDE_ASM("object/effectmodifier", func_003461C0);
+INCLUDE_ASM("object/effectmodifier", __13cHaloModifierP14cBxReplayFrame);
 
 INCLUDE_ASM("object/effectmodifier", _$_13cHaloModifier);
 

@@ -100,7 +100,7 @@ cMagnetModifier::cMagnetModifier(tInstanceRecord* instance, const t4Matrix& tran
 }
 #endif
 
-INCLUDE_ASM("object/parentmodifier", func_00357358);
+INCLUDE_ASM("object/parentmodifier", __15cMagnetModifierP14cBxReplayFrame);
 
 INCLUDE_ASM("object/parentmodifier", update__15cMagnetModifier);
 

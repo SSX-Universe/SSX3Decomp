@@ -10,9 +10,9 @@ cUIStateStack::~cUIStateStack()
 }
 #endif
 
-INCLUDE_ASM("ui/uistatestack", func_0039EA90);
+INCLUDE_ASM("ui/uistatestack", updateLoop__13cUIStateStack);
 
-INCLUDE_ASM("ui/uistatestack", func_0039EB60);
+INCLUDE_ASM("ui/uistatestack", update__13cUIStateStack);
 
 INCLUDE_ASM("ui/uistatestack", render2D__13cUIStateStack);
 

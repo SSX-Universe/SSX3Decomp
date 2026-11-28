@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP15tInstanceRecordP17tMakeMeshAnimDataPC12tCollideInfoP13cInstanceNode);
 
-INCLUDE_ASM("object/meshanimnode", func_00352168);
+INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP14cBxReplayFrame);
 
 INCLUDE_ASM("object/meshanimnode", _$_13cMeshAnimNode);
 

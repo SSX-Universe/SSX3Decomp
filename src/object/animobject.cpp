@@ -74,11 +74,11 @@ cAnimObjectNode::~cAnimObjectNode() {}
 
 INCLUDE_ASM("object/animobject", updateNode__15cAnimObjectNode);
 
-INCLUDE_ASM("object/animobject", func_00341E48);
+INCLUDE_ASM("object/animobject", updateCycle__15cAnimObjectNode);
 
-INCLUDE_ASM("object/animobject", func_00341EC0);
+INCLUDE_ASM("object/animobject", updateOscillate__15cAnimObjectNode);
 
-INCLUDE_ASM("object/animobject", func_00341F38);
+INCLUDE_ASM("object/animobject", updateOnce__15cAnimObjectNode);
 
 INCLUDE_ASM("object/animobject", expire__15cAnimObjectNodeb);
 #ifdef SKIP_ASM
