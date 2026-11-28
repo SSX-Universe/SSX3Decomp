@@ -42,6 +42,50 @@ void cRiderAnim::onUpdateASYNC_CRUISE3(cAnimSequencer* sequencer, cAnimSequence*
 #endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_CRUISE5__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+#ifdef SKIP_ASM
+// As onUpdateASYNC_CRUISE3, with a five-way blend.
+void cRiderAnim::onUpdateASYNC_CRUISE5(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+{
+    float lean = Rider->IsRidingFakie ? -Rider->AnimLean.Value : Rider->AnimLean.Value;
+    tGameAnimDataID first;
+    tGameAnimDataID second;
+    tGameAnimDataID third;
+    tGameAnimDataID fourth;
+    tGameAnimDataID fifth;
+    if (sequence->SequenceID == 6) {
+        first = static_cast<tGameAnimDataID>(0xE);
+        second = static_cast<tGameAnimDataID>(0xD);
+        third = static_cast<tGameAnimDataID>(0xA);
+        fourth = static_cast<tGameAnimDataID>(0xB);
+        fifth = static_cast<tGameAnimDataID>(0xC);
+    } else if (sequence->SequenceID == 8) {
+        first = static_cast<tGameAnimDataID>(0x16);
+        second = static_cast<tGameAnimDataID>(0x15);
+        third = static_cast<tGameAnimDataID>(0x12);
+        fourth = static_cast<tGameAnimDataID>(0x13);
+        fifth = static_cast<tGameAnimDataID>(0x14);
+    } else if (sequence->SequenceID == 14) {
+        first = static_cast<tGameAnimDataID>(0x20);
+        second = static_cast<tGameAnimDataID>(0x1F);
+        third = static_cast<tGameAnimDataID>(0x1B);
+        fourth = static_cast<tGameAnimDataID>(0x1D);
+        fifth = static_cast<tGameAnimDataID>(0x1E);
+    } else if (sequence->SequenceID != 15) {
+        first = static_cast<tGameAnimDataID>(0x9);
+        second = static_cast<tGameAnimDataID>(0x8);
+        third = static_cast<tGameAnimDataID>(0x5);
+        fourth = static_cast<tGameAnimDataID>(0x6);
+        fifth = static_cast<tGameAnimDataID>(0x7);
+    } else {
+        first = static_cast<tGameAnimDataID>(0x20);
+        second = static_cast<tGameAnimDataID>(0x1F);
+        third = static_cast<tGameAnimDataID>(0x1C);
+        fourth = static_cast<tGameAnimDataID>(0x1D);
+        fifth = static_cast<tGameAnimDataID>(0x1E);
+    }
+    update5Cycle(sequencer, sequence, time, first, second, third, fourth, fifth, lean);
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_RAIL__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 #ifdef SKIP_ASM
