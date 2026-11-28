@@ -70,6 +70,7 @@ public:
         return num;
     }
     void generatePlayList();
+    int isOnlySongInPlaylist(int song) const { return (mPlaylist & ~(1UL << song)) == 0; }
     int isSongSelected(int song) const { return (mPlaylist >> song) & 1; }
     int isSongOwned(int song) const { return (mOwnedSong >> song) & 1; }
     void ownSong(int song) { mOwnedSong |= 1UL << song; }
