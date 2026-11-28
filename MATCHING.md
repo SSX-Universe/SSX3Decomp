@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,833 | 25.37% |
+| Matching | 3,835 | 25.39% |
 | Partial | 79 | 0.52% |
-| Not started | 11,195 | 74.10% |
+| Not started | 11,193 | 74.09% |
 | **Total** | **15,107** | |
 
-Code matched: 433,896 of 3,330,556 bytes (13.03%).
+Code matched: 434,008 of 3,330,556 bytes (13.03%).
 
 ## Per-file summary
 
@@ -299,6 +299,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cInstanceNode_updateNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cListOpOnInput_onListNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cListOpSetFocus_onListNode` | 1 | 0 | 0 | 1 |
+| `_Unknown/cMemCard_DeleteInstance` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMenuItem_zeroValue` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMoveNode_getTransformModifier` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMoveNode_hasMaterialBlock` | 1 | 0 | 0 | 1 |
@@ -319,6 +320,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cPositionModifier_setBoundBox` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPositionModifier_updateRootTransform` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPreStartScreen_load` | 1 | 0 | 0 | 1 |
+| `_Unknown/cRider_checkForFinishLine` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_getDistanceLeft` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_getTotalPathDistance` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_isComputer` | 1 | 0 | 0 | 1 |
@@ -2240,7 +2242,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cMemCard_DeleteInstance`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMemCard::DeleteInstance(cMemCard *)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/cMenuItem_zeroValue`
 
@@ -2804,7 +2810,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cRider_checkForFinishLine`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRider::checkForFinishLine` | Matching | 100.00% | 56 |
 
 ### `_Unknown/cRider_checkForPrewind`
 
