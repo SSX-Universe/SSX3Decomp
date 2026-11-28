@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,466 | 22.94% |
+| Matching | 3,467 | 22.95% |
 | Partial | 98 | 0.65% |
-| Not started | 11,543 | 76.41% |
+| Not started | 11,542 | 76.40% |
 | **Total** | **15,107** | |
 
-Code matched: 366,376 of 3,322,488 bytes (11.03%).
+Code matched: 366,392 of 3,322,488 bytes (11.03%).
 
 ## Per-file summary
 
@@ -128,6 +128,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/splashfx` | 9 | 1 | 9 | 19 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `ai/riderhandler` | 9 | 0 | 9 | 18 |
+| `bx/appman` | 9 | 0 | 9 | 18 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
 | `fe/felocale` | 9 | 0 | 2 | 11 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
@@ -137,7 +138,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animmodel` | 8 | 0 | 15 | 23 |
 | `be/be` | 8 | 0 | 2 | 10 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
-| `bx/appman` | 8 | 0 | 10 | 18 |
 | `main/ssxapp` | 7 | 1 | 9 | 17 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
@@ -6144,7 +6144,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/appman`
 
-8 matching, 0 partial, 10 not started (18 total)
+9 matching, 0 partial, 9 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6156,6 +6156,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAppMan::cAppMan(void)` | Matching | 94.91% | 88 |
 | `cAppMan::~cAppMan(void)` | Matching | 92.07% | 56 |
 | `cExecutionMan::cExecutionMan(void)` | Matching | 86.25% | 32 |
+| `cExecutionMan::getTheExecutionMan` | Matching | 74.75% | 16 |
 
 ### `bx/bigfile`
 

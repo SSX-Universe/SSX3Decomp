@@ -3821,6 +3821,7 @@ timerFunction__7cAppMan = 0x00317348; //type:func
 loadexecpurge__7cAppMan = 0x00317400; //type:func
 __13cExecutionMan = 0x00317458; //type:func
 checkHalt__13cExecutionManb = 0x003174A8; //type:func
+getTheExecutionMan__13cExecutionMan = 0x00317520; //type:func
 getHashValue__11tHashName32PCc = 0x00317618; //type:func
 GetHashValue32__FPCc = 0x00317670; //type:func
 getHashValue__11tHashName64PCc = 0x00317690; //type:func

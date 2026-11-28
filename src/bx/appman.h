@@ -27,6 +27,7 @@ public:
     virtual void halt();
     virtual void signalHalt();
     void checkHalt(bool signal);
+    static cExecutionMan* getTheExecutionMan();
 
     /* 0x0 */ void (*HaltCallback)(void* data);
     /* 0x4 */ void* HaltData;
