@@ -5,11 +5,22 @@
 #include "dirtysock/lobbyapi.h"
 
 struct BuddyApiMsgT;
+struct BuddyApiRefT;
 
 // The buddy list (names from the July 17 prototype). Only the methods used by decompiled code are declared.
 class BuddyMan {
 public:
     void onBuddySend(BuddyApiMsgT* msg);
+    void onconnect(BuddyApiMsgT* msg);
+
+    // Adapts a member function to a DirtySock buddy callback; userData is the BuddyMan.
+    template <void (BuddyMan::*Func)(BuddyApiMsgT*)>
+    struct BuddyFunctor {
+        static void invoke(BuddyApiRefT* ref, BuddyApiMsgT* msg, void* userData)
+        {
+            (static_cast<BuddyMan*>(userData)->*Func)(msg);
+        }
+    };
 };
 
 // The online lobby (names from the July 17 prototype). Only the members and methods used by decompiled code
