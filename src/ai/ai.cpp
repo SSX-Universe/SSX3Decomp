@@ -349,8 +349,36 @@ void cAI::purgeComputerRiders()
 #endif
 
 INCLUDE_ASM("ai/ai", purgeComputerActors__3cAI);
+#ifdef SKIP_ASM
+void cAI::purgeComputerActors()
+{
+    for (int i = 0; i < NumberOfActorsAllocated; i++) {
+        if (Actors[i]) {
+            delete Actors[i];
+        }
+        Actors[i] = 0;
+    }
+    NumberOfRidersAllocated -= NumberOfActorsAllocated;
+    NumberOfActorsAllocated = 0;
+    ComputerActorsActive = false;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", purgeMissionRiders__3cAI);
+#ifdef SKIP_ASM
+void cAI::purgeMissionRiders()
+{
+    for (int i = 0; i < NumberOfMissionRidersLoaded; i++) {
+        if (MissionRiders[i]) {
+            delete MissionRiders[i];
+        }
+        MissionRiders[i] = 0;
+    }
+    NumberOfRidersAllocated -= NumberOfMissionRidersLoaded;
+    NumberOfMissionRidersLoaded = 0;
+    MissionRidersActive = false;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", cleanupActors__3cAI);
 #ifdef SKIP_ASM

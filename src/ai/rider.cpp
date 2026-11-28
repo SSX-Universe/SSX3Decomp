@@ -757,6 +757,20 @@ void cRider::initBoost()
 #endif
 
 INCLUDE_ASM("ai/rider", updateLegIK__6cRider);
+#ifdef SKIP_ASM
+// Fades the leg IK out during uber tricks and board-less wipeouts and back in otherwise (3 per second).
+void cRider::updateLegIK()
+{
+    tAIAnimCategoryID category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
+    if (category == kANCAT_Uber || category == kANCAT_UberGrind || category == kANCAT_WHitNoBoard ||
+        category == kANCAT_WHitLoseBoard || category == kANCAT_WTumbleNoBoard || category == kANCAT_WSlideNoBoard ||
+        category == kANCAT_WStuckNoBoard) {
+        LegIK = rateslide(LegIK, 0.0f, 3.0f * (1.0f / 60.0f));
+    } else {
+        LegIK = rateslide(LegIK, 1.0f, 3.0f * (1.0f / 60.0f));
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateFocus__6cRider);
 #ifdef SKIP_ASM

@@ -265,6 +265,7 @@ public:
     bool isVertZoneApplicable();
     void updateDangerLevel();
     void quitEvent();
+    void updateLegIK();
     float getTotalPathDistance() const;
     int estimateFinishScore();
     float getMass() const;

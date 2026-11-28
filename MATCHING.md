@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,437 | 22.75% |
+| Matching | 3,440 | 22.77% |
 | Partial | 98 | 0.65% |
-| Not started | 11,572 | 76.60% |
+| Not started | 11,569 | 76.58% |
 | **Total** | **15,107** | |
 
-Code matched: 363,576 of 3,322,488 bytes (10.94%).
+Code matched: 364,040 of 3,322,488 bytes (10.96%).
 
 ## Per-file summary
 
@@ -30,7 +30,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 76 | 1 | 32 | 109 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
-| `ai/rider` | 50 | 1 | 63 | 114 |
+| `ai/rider` | 51 | 1 | 62 | 114 |
 | `inseq/inseq` | 50 | 0 | 61 | 111 |
 | `object/movenode` | 48 | 1 | 12 | 61 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
@@ -39,11 +39,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replay` | 41 | 2 | 12 | 55 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
 | `be/beintplayer` | 33 | 2 | 21 | 56 |
+| `ai/ai` | 33 | 1 | 26 | 60 |
 | `fe/fememcard` | 28 | 6 | 32 | 66 |
 | `fe/fepopup` | 32 | 2 | 48 | 82 |
 | `main/gamerender` | 33 | 0 | 61 | 94 |
 | `world/worldcache` | 32 | 1 | 7 | 40 |
-| `ai/ai` | 31 | 1 | 28 | 60 |
 | `fe/fefullkeyboard` | 31 | 0 | 17 | 48 |
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
 | `sound/icepick/worldtriggermanager` | 31 | 0 | 7 | 38 |
@@ -5125,7 +5125,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-31 matching, 1 partial, 28 not started (60 total)
+33 matching, 1 partial, 26 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5135,6 +5135,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::updateAnimation` | Matching | 100.00% | 128 |
 | `cAI::isAILoadedAndReady` | Matching | 100.00% | 112 |
 | `func_0012A558()` | Matching | 100.00% | 8 |
+| `cAI::purgeComputerActors` | Matching | 100.00% | 152 |
+| `cAI::purgeMissionRiders` | Matching | 100.00% | 152 |
 | `cAI::cleanupAfterRace` | Matching | 100.00% | 48 |
 | `cAI::syncCheckSum` | Matching | 100.00% | 120 |
 | `cAI::applyComputerRulesCustom(cComputer *)` | Matching | 100.00% | 240 |
@@ -5461,7 +5463,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-50 matching, 1 partial, 63 not started (114 total)
+51 matching, 1 partial, 62 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5490,6 +5492,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
 | `cRiderMetrix::losePoints` | Matching | 98.61% | 288 |
 | `cRiderMetrix::earnName(bool, bool, int, int)` | Matching | 97.90% | 192 |
+| `cRider::updateLegIK` | Matching | 97.38% | 160 |
 | `cRider::estimateFinishScore` | Matching | 97.37% | 152 |
 | `cRider::updateDangerLevel` | Matching | 97.03% | 136 |
 | `cRider::quitEvent` | Matching | 96.67% | 120 |
