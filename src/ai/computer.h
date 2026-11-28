@@ -86,6 +86,7 @@ public:
     bool shouldRiderTweak();
     bool shouldRiderGrab();
     bool shouldRiderWipeout();
+    void setupPrewindState(bool spin, bool flip, bool toRail, bool toPipe);
     void getWipeoutCmd(tWipeoutCmd& cmd);
     bool checkForAttack(int aiIndex);
     int myOpponentIndex();
