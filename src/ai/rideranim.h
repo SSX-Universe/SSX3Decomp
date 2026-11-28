@@ -177,6 +177,7 @@ public:
                             tGameAnimDataID second, float slider);
     int onUpdateCYCLE(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     int onUpdateASYNC_GATEROCK(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
+    int onUpdateASYNC_PREWIND(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     int onUpdateFWD(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     int onUpdateHOLD_LAST(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
     int onUpdateASYNC_HANDPLANT(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
