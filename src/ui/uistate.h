@@ -50,6 +50,7 @@ public:
     void setPendingDelete(bool pendingDelete) { mPendingDelete = pendingDelete; }
 
     // Show or hide the named screen object, if there is one.
+    void updateScreens();
     void showObjSafe(char* name);
     void hideObjSafe(char* name);
     virtual ~cUIState();
