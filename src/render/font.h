@@ -40,6 +40,7 @@ public:
     {
         return textExtent(Scale.x, Scale.y, str, rect, shadow);
     }
+    int getTextureID() const { return TextureID; }
     float getMaxCharHeight() const { return MaxCharHeight * BaseScale.y; }
     float charAdvance(char ch) const;
     float charAdvance(unsigned short ch) const;
