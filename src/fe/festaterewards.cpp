@@ -822,11 +822,43 @@ void cFEStateRewardsRoom::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", cFEStateRewardsRoom_onWidgetCreate);
+INCLUDE_ASM("fe/festaterewards", onWidgetCreate__19cFEStateRewardsRoomP8cUIThing);
+#ifdef SKIP_ASM
+// Tags each reward category entry with its reward type, and fills the six category models.
+void cFEStateRewardsRoom::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int hashName = widget->getHashName();
+    if (hashName == GetHashValue32("art")) {
+        widget->setMiscData(5);
+    } else if (hashName == GetHashValue32("video")) {
+        widget->setMiscData(6);
+    } else if (hashName == GetHashValue32("poster")) {
+        widget->setMiscData(3);
+    } else if (hashName == GetHashValue32("toys")) {
+        widget->setMiscData(7);
+    } else if (hashName == GetHashValue32("trading cards")) {
+        widget->setMiscData(4);
+    } else if (hashName == GetHashValue32("cheat character")) {
+        widget->setMiscData(8);
+    } else if (hashName == GetHashValue32("txtmdl_0")) {
+        func_001D4F90(5, widget);
+    } else if (hashName == GetHashValue32("txtmdl_1")) {
+        func_001D4F90(3, widget);
+    } else if (hashName == GetHashValue32("txtmdl_2")) {
+        func_001D4F90(7, widget);
+    } else if (hashName == GetHashValue32("txtmdl_3")) {
+        func_001D4F90(4, widget);
+    } else if (hashName == GetHashValue32("txtmdl_4")) {
+        func_001D4F90(8, widget);
+    } else if (hashName == GetHashValue32("txtmdl_5")) {
+        func_001D4F90(6, widget);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D4EA8);
 
 INCLUDE_ASM("fe/festaterewards", func_001D4F68);
 
-INCLUDE_ASM("fe/festaterewards", func_001D4F90);
+INCLUDE_ASM("fe/festaterewards", func_001D4F90__19cFEStateRewardsRoomiP8cUIThing);
 
