@@ -143,6 +143,21 @@ public:
 };
 
 // A dynamic emitter whose particles each have a colour.
+// A particle colour as bytes (no source name; the PSP build keeps t4Vector colours). The empty constructor is
+// retail's: Allocate runs an empty constructor loop over the array.
+struct tUnknownByteColour {
+    tUnknownByteColour() {}
+    tUnknownByteColour(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha)
+        : r(red), g(green), b(blue), a(alpha)
+    {
+    }
+
+    /* 0x0 */ unsigned char r;
+    /* 0x1 */ unsigned char g;
+    /* 0x2 */ unsigned char b;
+    /* 0x3 */ unsigned char a;
+};
+
 class cDynamicColourEmitter : public cBaseClass_DynamicEmitter {
 public:
     cDynamicColourEmitter();
@@ -156,7 +171,7 @@ public:
                 float time);
 
     /* 0x200 */ bool m_IsAvalanche;
-    /* 0x204 */ unsigned char (*m_colours)[4]; // red, green, blue, alpha bytes (t4Vector* in the PSP build)
+    /* 0x204 */ tUnknownByteColour* m_colours; // t4Vector* in the PSP build
 };
 
 #endif /* RENDER_PARTICLE_H */

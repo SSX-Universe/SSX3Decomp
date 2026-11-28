@@ -21,6 +21,8 @@ struct tLightRecord;
 // much smaller than the PSP build's, so offsets are the PS2 ones.
 class cRiderMetrix;
 struct tPathCheckpoint;
+struct tSSXFrameActor;
+class cScriptPlayerEntity;
 class cFocusBox;
 
 enum eUberState {
@@ -263,6 +265,9 @@ public:
     bool isVertZoneApplicable();
     void updateDangerLevel();
     void quitEvent();
+    void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int channel, float currFrame, float frameDelta, int flags);
+    void DoInSeqAnimUpdate(tSSXFrameActor* frame, float currFrame, float frameDelta, int flags);
+    void DoInSeqSoundUpdate(tSSXFrameActor* frame, float currFrame, float frameDelta, int flags);
     bool isInVertZone();
     void renderShadow();
     void RenderShadow();

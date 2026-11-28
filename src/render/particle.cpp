@@ -389,6 +389,15 @@ cDynamicColourEmitter::~cDynamicColourEmitter()
 #endif
 
 INCLUDE_ASM("render/particle", Allocate__21cDynamicColourEmitter);
+#ifdef SKIP_ASM
+void cDynamicColourEmitter::Allocate()
+{
+    // Retail takes m_colours' address before the base call (it keeps this + 0x204 in a saved register).
+    tUnknownByteColour** colours = &m_colours;
+    cBaseClass_DynamicEmitter::Allocate();
+    *colours = new ("DynEmitterData Colours", 0, 0) tUnknownByteColour[m_numSubEmitters];
+}
+#endif
 
 INCLUDE_ASM("render/particle", purge__21cDynamicColourEmitterb);
 #ifdef SKIP_ASM
@@ -404,6 +413,16 @@ void cDynamicColourEmitter::purge(bool full)
 #endif
 
 INCLUDE_ASM("render/particle", reset__21cDynamicColourEmitter);
+#ifdef SKIP_ASM
+void cDynamicColourEmitter::reset()
+{
+    cBaseClass_DynamicEmitter::reset();
+    for (int i = 0; i < m_numSubEmitters; i++) {
+        static tUnknownByteColour clear(0, 0, 0, 0);
+        m_colours[i] = clear;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/particle", render__21cDynamicColourEmitter12eGMDrawLayer);
 
@@ -421,16 +440,16 @@ void cDynamicColourEmitter::update(const t4Vector* position, const t4Vector* vel
     }
     float alphaScaled = colour->w * 255.0f;
     float alpha = alphaScaled >= 0.0f ? EA::Math::fMin(alphaScaled, 255.0f) : 0.0f;
-    m_colours[m_subEmitterId][3] = static_cast<int>(alpha);
+    m_colours[m_subEmitterId].a = static_cast<int>(alpha);
     float redScaled = colour->x * 255.0f;
     float red = redScaled >= 0.0f ? EA::Math::fMin(redScaled, 255.0f) : 0.0f;
-    m_colours[m_subEmitterId][0] = static_cast<int>(red);
+    m_colours[m_subEmitterId].r = static_cast<int>(red);
     float greenScaled = colour->y * 255.0f;
     float green = greenScaled >= 0.0f ? EA::Math::fMin(greenScaled, 255.0f) : 0.0f;
-    m_colours[m_subEmitterId][1] = static_cast<int>(green);
+    m_colours[m_subEmitterId].g = static_cast<int>(green);
     float blueScaled = colour->z * 255.0f;
     float blue = blueScaled >= 0.0f ? EA::Math::fMin(blueScaled, 255.0f) : 0.0f;
-    m_colours[m_subEmitterId][2] = static_cast<int>(blue);
+    m_colours[m_subEmitterId].b = static_cast<int>(blue);
     updateBASE(position, velocity, enabled, time);
 }
 #endif

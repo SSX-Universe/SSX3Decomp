@@ -482,6 +482,28 @@ struct tSSXFrameCameraManager {
 
 void GetSSXCameraManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameCameraManager* frame);
 
+struct tMainAnim;
+struct tSound;
+struct tSpeechEvent;
+
+// An actor's frame data (PSP layout). Size 0x30.
+struct tSSXFrameActor {
+    /* 0x00 */ int numMainAnim;
+    /* 0x04 */ tMainAnim* pMainAnimList;
+    /* 0x08 */ int numSound;
+    /* 0x0C */ tSound* pSoundList;
+    /* 0x10 */ int numSpeechEvent;
+    /* 0x14 */ tSpeechEvent* pSpeechEventArray;
+    /* 0x18 */ float posX;
+    /* 0x1C */ float posY;
+    /* 0x20 */ float posZ;
+    /* 0x24 */ float rotX;
+    /* 0x28 */ float rotY;
+    /* 0x2C */ float rotZ;
+};
+
+void GetSSXActorFrame(cScriptPlayerEntity* pEntity, tSSXFrameActor* frame);
+
 // The game state manager's frame data (PSP debug info).
 struct tSSXFrameGameStateManager {
     /* 0x0 */ int numGameState;

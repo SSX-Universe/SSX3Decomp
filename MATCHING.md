@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,431 | 22.71% |
+| Matching | 3,434 | 22.73% |
 | Partial | 98 | 0.65% |
-| Not started | 11,578 | 76.64% |
+| Not started | 11,575 | 76.62% |
 | **Total** | **15,107** | |
 
-Code matched: 362,712 of 3,322,488 bytes (10.92%).
+Code matched: 363,088 of 3,322,488 bytes (10.93%).
 
 ## Per-file summary
 
@@ -31,8 +31,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
 | `inseq/inseq` | 50 | 0 | 61 | 111 |
+| `ai/rider` | 48 | 1 | 65 | 114 |
 | `object/movenode` | 48 | 1 | 12 | 61 |
-| `ai/rider` | 47 | 1 | 66 | 114 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `input/inputparse` | 41 | 4 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
@@ -48,10 +48,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
 | `sound/icepick/worldtriggermanager` | 31 | 0 | 7 | 38 |
 | `animation/animsequencer` | 29 | 0 | 9 | 38 |
+| `render/particle` | 27 | 2 | 17 | 46 |
 | `wscript/wscriptprocess` | 29 | 0 | 17 | 46 |
 | `ai/computer` | 28 | 0 | 47 | 75 |
 | `object/objnode` | 27 | 0 | 2 | 29 |
-| `render/particle` | 25 | 2 | 19 | 46 |
 | `ai/rideranim` | 26 | 0 | 8 | 34 |
 | `network/gamecomm` | 25 | 1 | 11 | 37 |
 | `main/game` | 25 | 0 | 12 | 37 |
@@ -5461,7 +5461,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-47 matching, 1 partial, 66 not started (114 total)
+48 matching, 1 partial, 65 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5479,6 +5479,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::renderShadow` | Matching | 100.00% | 40 |
 | `cRider::getEventStartPos` | Matching | 100.00% | 96 |
 | `cRider::resetForMission` | Matching | 100.00% | 72 |
+| `cRider::OnInSeqUpdate(cScriptPlayerEntity *, int, float, float, int)` | Matching | 100.00% | 136 |
 | `cRider::setUbersAllowed(int)` | Matching | 100.00% | 24 |
 | `cRider::updateTestSurface` | Matching | 100.00% | 8 |
 | `cRider::applyBoost(t4Vector const &)` | Matching | 99.96% | 96 |
@@ -8553,7 +8554,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/particle`
 
-25 matching, 2 partial, 19 not started (46 total)
+27 matching, 2 partial, 17 not started (46 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8564,6 +8565,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBaseClass_DynamicEmitter::purge(bool)` | Matching | 100.00% | 104 |
 | `cBaseClass_DynamicEmitter::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 104 |
 | `cStaticEmitter::update(float)` | Matching | 99.97% | 256 |
+| `cDynamicColourEmitter::reset` | Matching | 99.76% | 136 |
 | `cStaticEmitter::cStaticEmitter(void)` | Matching | 99.38% | 64 |
 | `cStaticEmitter::~cStaticEmitter(void)` | Matching | 99.17% | 48 |
 | `cBaseClass_DynamicEmitter::updateBASE(t4Vector const *, t4Vector const *, bool, float)` | Matching | 99.02% | 408 |
@@ -8575,6 +8577,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStaticEmitter::readFromReplayFrame(cBxReplayFrame *)` | Matching | 96.15% | 104 |
 | `cBaseClass_DynamicEmitter::reset` | Matching | 96.15% | 104 |
 | `cBaseClass_DynamicEmitter::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.83% | 96 |
+| `cDynamicColourEmitter::Allocate` | Matching | 95.77% | 104 |
 | `cStaticEmitter::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
 | `cBaseClass_DynamicEmitter::~cBaseClass_DynamicEmitter(void)` | Matching | 95.00% | 88 |
 | `cDynamicColourEmitter::purge(bool)` | Matching | 95.00% | 80 |

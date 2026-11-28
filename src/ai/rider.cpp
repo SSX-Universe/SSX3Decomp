@@ -14,6 +14,7 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "ai/rider.h"
+#include "scripter/ssxscriptengine.h"
 #include "path/pathsys.h"
 #include "replay/replaycache.h"
 #include "ai/ai.h"
@@ -1013,6 +1014,18 @@ INCLUDE_ASM("ai/rider", OnStartObjectUse__6cRideri);
 INCLUDE_ASM("ai/rider", OnEndObjectUse__6cRideri);
 
 INCLUDE_ASM("ai/rider", OnInSeqUpdate__6cRiderP19cScriptPlayerEntityiffi);
+#ifdef SKIP_ASM
+// While the rider plays in a cutscene, applies its animation and sound keys for the frame.
+void cRider::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int channel, float currFrame, float frameDelta, int flags)
+{
+    if (mPlayingNIS) {
+        tSSXFrameActor frame;
+        GetSSXActorFrame(pEntity, &frame);
+        DoInSeqAnimUpdate(&frame, currFrame, frameDelta, flags);
+        DoInSeqSoundUpdate(&frame, currFrame, frameDelta, flags);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", OnInSeqKeyEvent__6cRiderP19cScriptPlayerEntityifi);
 
