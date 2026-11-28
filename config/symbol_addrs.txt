@@ -6636,6 +6636,7 @@ _16cBEBAGTInterface$instance = 0x004A1210;
 _16cBEEconInterface$instance = 0x004A1214;
 _16cBESaveInterface$instance = 0x004A121C;
 _16cBESaveInterface$bDoReplay = 0x004A1228;
+_12cBERaceState$instance = 0x004A122C; // size:0x4
 _19cBEMissionInterface$instance = 0x004A1238;
 _17cBEScoreInterface$instance = 0x004A1248;
 _22cBEAggressionInterface$instance = 0x004A124C;
