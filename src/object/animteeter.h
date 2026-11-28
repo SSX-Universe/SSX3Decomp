@@ -27,6 +27,7 @@ public:
     cAnimTeeterNode(const int id, tObjNodeType type, tInstanceRecord* instance);
     virtual ~cAnimTeeterNode();
     virtual void* getNodeState();
+    int getAnimDir() const;
 };
 
 #endif /* OBJECT_ANIMTEETER_H */
