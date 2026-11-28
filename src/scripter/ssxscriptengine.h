@@ -260,6 +260,8 @@ public:
     T& operator[](int index);
     bool IsEmpty();
     bool IsFull();
+    bool RemoveFromHead(T* entry);
+    int IncBufferIndex(int index);
 
     T mBuffer[N];
     int mHeadIndex;
