@@ -58,6 +58,7 @@ class cPopupInfo {
 public:
     virtual ~cPopupInfo(); // retail's out-of-line copy is in fe/festatenetmainmenu
     t3Vector getOffset();
+    void setOffset(t3Vector offset);
     tPopupElement* getPopupTitle() { return &mtTitle; }
     tPopupElement* getPopupOptionNames(int index);
     tConfirmElement* getPopupConfirmation(int index);
