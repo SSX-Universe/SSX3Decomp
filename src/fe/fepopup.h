@@ -151,6 +151,8 @@ public:
     void restoreElements();
     void initScreenPopup(cPopupInfo* pInfo);
     void scaleBackground(t3Vector size);
+    // Sets mvCurrentScale so that the background art holds a box of this size.
+    void determineAndSetScaling(t3Vector size);
     void hideWidgetSafe(cUIThing* thing);
     void showWidgetSafe(cUIThing* thing);
     void adjustButtonPosition();
@@ -178,7 +180,11 @@ public:
     /* 0x188 */ char Unknown188[0x24];
     /* 0x1AC */ t3Vector mvPosButtons;
     /* 0x1B8 */ t3Vector mvPosTitle;
-    /* 0x1C4 */ char Unknown1C4[0x9C];
+    /* 0x1C4 */ char Unknown1C4[0x30];
+    /* 0x1F4 */ t3Vector mvSizeBackWhite; // PSP 0x1EC
+    /* 0x200 */ char Unknown200[0x18];
+    /* 0x218 */ t3Vector mvSizeBackSmall; // PSP 0x210
+    /* 0x224 */ char Unknown224[0x3C];
     /* 0x260 */ t3Vector mvCurSize;
     /* 0x26C */ char Unknown26C[0xC];
     /* 0x278 */ t3Vector mvCurrentScale; // PSP 0x270
@@ -198,7 +204,8 @@ public:
     /* 0x2D0 */ char Unknown2D0[0x3C];
     /* 0x30C */ ePopupType meType;
     /* 0x310 */ bool mbReceivePrev; // PSP 0x2FC
-    /* 0x314 */ char Unknown314[0xC];
+    /* 0x314 */ char Unknown314[0x8];
+    /* 0x31C */ ePopupBackground meBackgroundType; // PSP 0x308
     /* 0x320 */ int miConfimationReturnCode; // PSP 0x30C (the PSP spelling)
     /* 0x324 */ int miActiveConfirmation;    // PSP 0x310
     /* 0x328 */ char Unknown328[0x4];
