@@ -59,6 +59,7 @@ public:
     void triggerTextFade(char* pTextName, char* pAnimName);
     virtual void onRender2D();
     virtual void onUpdate();
+    virtual bool allowPauseMenu(); // slot 25
 
     /* 0x48 */ bool mDoneTransition;
     /* 0x4C */ bool mAllowPauseMenu;
