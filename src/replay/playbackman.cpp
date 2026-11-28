@@ -236,6 +236,42 @@ void cPlaybackMan::stop()
 #endif
 
 INCLUDE_ASM("replay/playbackman", isPauseAI__12cPlaybackMan);
+#ifdef SKIP_ASM
+bool cPlaybackMan::isPauseAI()
+{
+    if (State == 1) {
+        if (CurrentFrame->Buffer.Index < CurrentFrame->Buffer.IndexMax) {
+            unsigned char* data = &CurrentFrame->Buffer.Buffer[CurrentFrame->Buffer.Index];
+            int numButtons = *data++;
+            float values[24];
+            for (int i = 0; i < numButtons; i++) {
+                values[i] = *data++ * (1.0f / 255.0f);
+            }
+            CurrentFrame->Buffer.Index += numButtons + 1;
+            InputPad->update(numButtons, values);
+            return false;
+        }
+        return true;
+    } else if (State == 3) {
+        if (CurrentFrame->Buffer.Index < CurrentFrame->Buffer.Size - 24) {
+            int numButtons = RealInputPad->getNumButtons();
+            unsigned char* data = &CurrentFrame->Buffer.Buffer[CurrentFrame->Buffer.Index];
+            *data++ = numButtons;
+            float values[24];
+            for (int i = 0; i < numButtons; i++) {
+                *data = static_cast<unsigned char>(RealInputPad->getButtonValue(i) * 255.0f);
+                values[i] = *data++ * (1.0f / 255.0f);
+            }
+            CurrentFrame->Buffer.Index += numButtons + 1;
+            CurrentFrame->Buffer.IndexMax += numButtons + 1;
+            InputPad->update(numButtons, values);
+            return false;
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", func_0026CFE8);
 

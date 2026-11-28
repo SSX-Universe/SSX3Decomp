@@ -56,6 +56,8 @@ public:
     void restoreFrame();
     void startPreview();
     void saveFrame();
+    // Feeds or records this tick's pad input; true once the playback's input has run out or its buffer is full.
+    bool isPauseAI();
     void update();
 
     /* 0x00 */ cBigFile* BigFile;
