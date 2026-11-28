@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,592 | 23.78% |
+| Matching | 3,593 | 23.78% |
 | Partial | 76 | 0.50% |
-| Not started | 11,439 | 75.72% |
+| Not started | 11,438 | 75.71% |
 | **Total** | **15,107** | |
 
-Code matched: 396,104 of 3,322,488 bytes (11.92%).
+Code matched: 396,592 of 3,322,488 bytes (11.94%).
 
 ## Per-file summary
 
@@ -71,11 +71,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/dlmall` | 21 | 1 | 9 | 31 |
 | `object/splinemodifier` | 21 | 1 | 7 | 29 |
 | `camera/script/scriptcontroller` | 21 | 0 | 77 | 98 |
+| `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
 | `fe/festatebigradio` | 20 | 1 | 13 | 34 |
 | `fe/ovstatepause` | 21 | 0 | 7 | 28 |
 | `sound/bankmanager` | 21 | 0 | 8 | 29 |
 | `world/worldview` | 19 | 2 | 7 | 28 |
-| `camera/trigger/cameratriggerman` | 20 | 0 | 10 | 30 |
 | `visualfx/avalanche` | 20 | 0 | 20 | 40 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `be/beintreward` | 19 | 0 | 13 | 32 |
@@ -6574,7 +6574,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggerman`
 
-20 matching, 0 partial, 10 not started (30 total)
+21 matching, 0 partial, 9 not started (30 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6589,6 +6589,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCameraTriggerMan::streamIn(char *)` | Matching | 100.00% | 120 |
 | `gCamTriggerMan_resolve(tResourceID, char *)` | Matching | 100.00% | 40 |
 | `func_0016CF40()` | Matching | 100.00% | 8 |
+| `cCameraTriggerMan::purge` | Matching | 99.99% | 488 |
 | `cActiveTriggerList::add(tCameraTrigger *)` | Matching | 99.58% | 96 |
 | `cCameraTriggerMan::init` | Matching | 95.00% | 80 |
 | `cActiveTriggerList::~cActiveTriggerList(void)` | Matching | 94.44% | 72 |
