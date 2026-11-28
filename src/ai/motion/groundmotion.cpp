@@ -1,5 +1,9 @@
 #include "common.h"
 #include "ai/motion/groundmotion.h"
+#include "eamath.h"
+#include "vector.h"
+#include "be/be.h"
+#include "be/beintstat.h"
 #include "ai/ai.h"
 #include "animation/animmodel.h"
 #include "main/ssxapp.h"
@@ -59,6 +63,34 @@ INCLUDE_ASM("ai/motion/groundmotion", getBoostForce__13cGroundMotionPC9tSurfData
 INCLUDE_ASM("ai/motion/groundmotion", getSlipForce__13cGroundMotionPC9tSurfDataff);
 
 INCLUDE_ASM("ai/motion/groundmotion", getDigForce__13cGroundMotionPC9tSurfDatafff);
+#ifdef SKIP_ASM
+// The dig force's speed curve, in km/h (unnamed; see docs/unnamed_symbols.md).
+extern const t2Vector* D_004A1140;
+
+// The sideways push of a dug-in edge. Zero unless the edge and the lean have opposite signs.
+float cGroundMotion::getDigForce(const tSurfData* surfData, float edge, float speed, float lean)
+{
+    if (edge < 0.0f && lean > 0.0f) {
+        edge *= lean;
+    } else if (edge > 0.0f && lean < 0.0f) {
+        edge *= -lean;
+    } else {
+        return 0.0f;
+    }
+    float speedKph = EA::Math::fAbs(speed) * 0.036f;
+    edge *= cfmGraphEval(D_004A1140, speedKph);
+    edge *= -surfData->Dig;
+    // The result isn't used.
+    static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))
+        ->getEdgingAttrib(AIIndex, mForcedAttribLevel);
+    // Boost weakens the push. Retail loads the 1.0f before the test.
+    float one = 1.0f;
+    if (BoostWarp > 0.0f) {
+        edge *= one / (BoostWarp * 4.0086374f + one);
+    }
+    return edge;
+}
+#endif
 
 INCLUDE_ASM("ai/motion/groundmotion", setupGroundVectors__13cGroundMotionR14tIntersectInfoRf);
 

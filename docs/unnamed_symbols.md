@@ -201,3 +201,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   the animation id.
 - replay/playbackman: `D_004A3410` (directory string pointer) and `D_004A3418` (path format pointer), used by the cPlaybackMan constructor to open playback.big.
 - visualfx/avalanche: `D_004D5B70` (2048 tBxVertex, line vertices) and `D_004EDB70` (32 tBxVertex), set up by `cAvalanche::init`.
+- `D_004A1140` (gp-0x1FB0): pointer to the four-point t2Vector speed curve (km/h) that cGroundMotion::getDigForce evaluates with cfmGraphEval.

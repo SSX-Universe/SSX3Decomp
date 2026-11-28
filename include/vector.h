@@ -19,6 +19,36 @@ struct t2Vector {
     static const t2Vector Zero; // t2vect::Zero in the PSP build
 };
 
+// Evaluates a four-point piecewise linear graph at x, clamped to its end values (PSP name).
+inline float cfmGraphEval(const t2Vector* points, float x)
+{
+    if (x > points[1].x) {
+        if (x > points[2].x) {
+            if (x > points[3].x) {
+                return points[3].y;
+            }
+            float x0 = points[2].x;
+            float y0 = points[2].y;
+            float x1 = points[3].x;
+            float y1 = points[3].y;
+            return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+        }
+        float x0 = points[1].x;
+        float y0 = points[1].y;
+        float x1 = points[2].x;
+        float y1 = points[2].y;
+        return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+    }
+    if (x < points[0].x) {
+        return points[0].y;
+    }
+    float x0 = points[0].x;
+    float y0 = points[0].y;
+    float x1 = points[1].x;
+    float y1 = points[1].y;
+    return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+}
+
 // Only the components are declared so far.
 struct t3Vector {
     t3Vector() {}
