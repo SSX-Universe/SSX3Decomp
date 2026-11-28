@@ -60,6 +60,13 @@ cMoveNode::cMoveNode(const int id, cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/movenode", _$_9cMoveNode);
+#ifdef SKIP_ASM
+cMoveNode::~cMoveNode()
+{
+    restoreOverlapSystem();
+    delete ModifierBlock;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", shouldRebound__9cMoveNode);
 #ifdef SKIP_ASM

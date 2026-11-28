@@ -4135,6 +4135,7 @@ init__10cAnimFrame = 0x003513D0; //type:func
 __13cMeshAnimNodeiP15tInstanceRecordP17tMakeMeshAnimDataPC12tCollideInfoP13cInstanceNode = 0x00351B40; //type:func
 init__13cMeshAnimNode = 0x00352230; //type:func
 __14tModifierBlock = 0x00352AA8; //type:func
+_$_14tModifierBlock = 0x00352AE8; //type:func
 getBoundBox__C14tModifierBlock = 0x00352B88; //type:func
 setBoundBox__14tModifierBlockRC9tBoundBox = 0x00352BC0; //type:func
 getRadius__C14tModifierBlock = 0x00352BF8; //type:func
