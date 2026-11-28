@@ -3,6 +3,8 @@
 #include "main/ssxapp.h"
 #include "main/memcard.h"
 #include "fe/fememcard.h"
+#include "ui/uitext.h"
+#include "util/bxustr.h"
 #include "fe/fepopup.h"
 #include "fe/felocale.h"
 #include "bx/hashname.h"
@@ -229,6 +231,25 @@ void cFEMemCard::callbackCardsChecked()
 #endif
 
 INCLUDE_ASM("fe/fememcard", callbackDisplayNoCards__10cFEMemCard);
+#ifdef SKIP_ASM
+// 96.09%: the string lookup register pattern (docs/problematic_functions.md).
+void cFEMemCard::callbackDisplayNoCards()
+{
+    mInstance->mState = 1;
+    if (mInstance->mScreenStatus != 1) {
+        mInstance->mScreenStatus = 1;
+        mInstance->triggerDisplayState(1);
+    }
+    cUIText* text = static_cast<cUIText*>(mInstance->mpScreen->getObjectByHashName(GetHashValue32("text box message")));
+    if (text != 0) {
+        unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+        strcpy(message, SSXApp->getFELocale()->getString("kT_MEMNoCardsPS2"));
+        text->setUnicodeStringWrap(message);
+        text->setVisible(true);
+        delete[] message;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackDisplayNoFiles__10cFEMemCard);
 #ifdef SKIP_ASM
