@@ -24,6 +24,7 @@ public:
     virtual ~cMagnetModifier();
     virtual void setRadius(float radius);
     virtual void updateRootTransform();
+    virtual const t4Matrix* getRootTransform();
     virtual bool isRootTransformDirty() const;
     virtual bool hasIntersect() const;
     virtual const tBoundBox* getBoundBox() const;
