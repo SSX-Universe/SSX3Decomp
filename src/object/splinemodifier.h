@@ -86,6 +86,7 @@ public:
     virtual void updateRootTransform();
     void restoreOverlapSystem();
     virtual void updateOverlapSystem();
+    virtual const tBoundBox* getBoundBox() const; // the first copy's
     void update();
     void render();
     void updateNodes();
