@@ -164,6 +164,11 @@ def cmd_next(args):
         print(f"note: the server calls this function {task['symbol']}, but this main still has it as {here} "
               f"(same address {task['address']}): main is behind GitHub. Work on {here} as it is (its "
               f"INCLUDE_ASM stub is under that name), or ask for main to be pulled first. Do not give it up.")
+    unit_src = os.path.join(ROOT, "src", task["unit"] + ".cpp")
+    if os.path.exists(unit_src) and f", {here});" not in open(unit_src, encoding="utf-8", errors="replace").read():
+        print(f"note: {task['unit']}.cpp in this checkout has no INCLUDE_ASM for {here}: the split that moved it "
+              f"there is newer than this main. Pull main, run `python3 configure.py -c` and rebuild, then work on "
+              f"it. Do not give it up.")
     if "--no-build" not in args:
         run_build()
     print_brief(task)
