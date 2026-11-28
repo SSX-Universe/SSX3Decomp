@@ -7,7 +7,23 @@
 #include "wscript/wscriptman.h"
 
 struct tInstanceRecord;
-class cGridMesh;
+
+// The debug switches for flags. Only what decompiled code uses is declared.
+class cFlags {
+public:
+    static int EnableUpdate() { return m_EnableUpdate; }
+    static int m_EnableUpdate;
+};
+
+// A grid of vertices drawn by the graphics manager (PSP size 0x8). Vtable pointer at 0x4; the virtual order is
+// the PSP build's.
+class cGridMesh {
+public:
+    /* 0x0 */ char Unknown0[0x4];
+    virtual ~cGridMesh();
+    virtual bool IsOk();
+    virtual void Update(t3Vector* verts);
+};
 
 // How a kind of flag moves (PSP layout). Size 0x58.
 struct tFlagState {
@@ -38,8 +54,9 @@ struct tFlagSetState {
 class cFlagSet : public tFlagSetState {
 public:
     cFlagSet();
-    void render();
     void update();
+    void updateGrid(t3Vector* verts);
+    void render();
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
     void CreateMesh(tInstanceRecord* instance);
@@ -56,7 +73,9 @@ public:
     /* 0x60 */ cGridMesh* mGridMesh;
     /* 0x64 */ char Unknown64[0x10];
     /* 0x74 */ t3Vector* mVerts;
-    /* 0x78 */ char Unknown78[0x18];
+    /* 0x78 */ float mFlagTime[4];
+    /* 0x88 */ float mScrollU;
+    /* 0x8C */ float mScrollV;
     /* 0x90 */ int mFrameToUpdateGrid;
     /* 0x94 */ tInstanceRecord* mInstances[60];
     // vtable pointer at 0x184

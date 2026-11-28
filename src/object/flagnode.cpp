@@ -1,5 +1,6 @@
 #include "common.h"
 #include "object/flagnode.h"
+#include "util/objectinterface.h"
 #include "replay/frameptr.h"
 #include "render/graphicsman.h"
 #include "object/instancenode.h"
@@ -127,6 +128,38 @@ void cFlagSet::PurgeMesh()
 #endif
 
 INCLUDE_ASM("object/flagnode", update__8cFlagSet);
+#ifdef SKIP_ASM
+// Runs the wave clocks, rebuilds the grid on this set's turn and scrolls the texture.
+void cFlagSet::update()
+{
+    if (!cFlags::EnableUpdate() || Empty() || mGridMesh == 0) {
+        return;
+    }
+    float windFactor = cObjectInterface::getFlagManager()->mCurrentWindFactor;
+    float speed = mFlagData.mMinWindFactor + windFactor * (1.0f - mFlagData.mMinWindFactor);
+    for (int i = 0; i < 4; i++) {
+        mFlagTime[i] += mFlagData.mSpeed[i] * speed;
+        if (mFlagTime[i] >= 1.0f) {
+            mFlagTime[i] -= 1.0f;
+        }
+    }
+    if (cObjectInterface::getAITick() % 2 == mFrameToUpdateGrid) {
+        t3Vector verts[50];
+        updateGrid(verts);
+        mGridMesh->Update(verts);
+    }
+    if (mFlagData.mUScrollRate > 0.001f || mFlagData.mVScrollRate > 0.001f) {
+        mScrollU += mFlagData.mUScrollRate;
+        if (mScrollU > 1.0f) {
+            mScrollU -= 1.0f;
+        }
+        mScrollV += mFlagData.mVScrollRate;
+        if (mScrollV > 1.0f) {
+            mScrollV -= 1.0f;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/flagnode", render__8cFlagSet);
 
