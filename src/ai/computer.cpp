@@ -295,10 +295,33 @@ void cComputer::initRiderDifficulty()
 #endif
 
 INCLUDE_ASM("ai/computer", chooseGrabMain__9cComputerf);
+#ifdef SKIP_ASM
+int cComputer::chooseGrabMain(float airTime)
+{
+    int grab = -1;
+    // 100 means there is no predicted landing.
+    if (!isAboutToRail(airTime) && airTime > 0.75f && airTime != 100.0f) {
+        if (shouldRiderUber()) {
+            grab = chooseRandomUberGrab(airTime);
+        }
+        if (grab == -1) {
+            if (shouldRiderTweak()) {
+                grab = chooseRandomTweakGrab(airTime);
+            }
+            if (grab == -1) {
+                if (shouldRiderGrab()) {
+                    grab = chooseRandomGrab(airTime);
+                }
+            }
+        }
+    }
+    return grab;
+}
+#endif
 
-INCLUDE_ASM("ai/computer", chooseRandomGrab__9cComputerfb);
+INCLUDE_ASM("ai/computer", chooseRandomGrab__9cComputerf);
 
-INCLUDE_ASM("ai/computer", chooseRandomTweakGrab__9cComputerfb);
+INCLUDE_ASM("ai/computer", chooseRandomTweakGrab__9cComputerf);
 
 INCLUDE_ASM("ai/computer", chooseRandomUberGrab__9cComputerf);
 

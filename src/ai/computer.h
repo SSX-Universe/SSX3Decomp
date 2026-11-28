@@ -85,6 +85,12 @@ public:
     bool checkForSpeedZone(float& speed, bool& inZone);
     bool shouldRiderTweak();
     bool shouldRiderGrab();
+    bool isAboutToRail(float airTime) const { return mToRail && airTime < 1.0f; }
+    // The grab for a jump with this much air time (an uber, a tweak or a plain grab), or -1 for none.
+    int chooseGrabMain(float airTime);
+    int chooseRandomUberGrab(float airTime);
+    int chooseRandomTweakGrab(float airTime);
+    int chooseRandomGrab(float airTime);
     bool shouldRiderWipeout();
     void getWipeoutCmd(tWipeoutCmd& cmd);
     bool checkForAttack(int aiIndex);
