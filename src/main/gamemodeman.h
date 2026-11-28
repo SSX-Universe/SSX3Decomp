@@ -9,7 +9,7 @@ class cReplayFramePtr;
 // at 0x0 on the PS2.
 class cGameModeHandler {
 public:
-    virtual ~cGameModeHandler();
+    virtual ~cGameModeHandler() {}
     virtual void init();
     virtual void purge();
     virtual void unknownSlot4();
@@ -40,6 +40,12 @@ public:
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
 
     /* 0x04 */ char Unknown04[0xCC];
+};
+
+// Time challenge events. Members aren't needed yet.
+class cGMTimeHandler : public cGameModeHandler {
+public:
+    virtual ~cGMTimeHandler();
 };
 
 // Runs the current game mode. Only the members used by decompiled code are declared.
