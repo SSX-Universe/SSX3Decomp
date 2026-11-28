@@ -47,6 +47,7 @@ class cPlaybackMan {
 public:
     cPlaybackMan(int maxPlaybackFiles);
     ~cPlaybackMan();
+    void initLocation(const char* location);
     void purgeLocation();
     void reset();
     void restart();
@@ -62,7 +63,7 @@ public:
 
     /* 0x00 */ cBigFile* BigFile;
     /* 0x04 */ tPlaybackFrame* CurrentFrame;
-    /* 0x08 */ char Unknown08[0x8];
+    /* 0x08 */ char Location[8];      // PSP size 32
     /* 0x10 */ bool SaveFrame;
     /* 0x14 */ cReplayFrame SaveFramePtr; // the replay state to go back to after a playback
     /* 0x4C */ char* SaveFrameData;  // PSP 0x74

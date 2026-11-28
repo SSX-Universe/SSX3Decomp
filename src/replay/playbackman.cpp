@@ -12,6 +12,9 @@
 #include "input/input.h"
 #include "input/inputpad.h"
 #include "main/ssxapp.h"
+#include "be/be.h"
+#include "be/beintmission.h"
+#include <string.h>
 #include <stdio.h>
 
 INCLUDE_ASM("replay/playbackman", __12cPlaybackMani);
@@ -80,6 +83,32 @@ void cPlaybackMan::update()
 #endif
 
 INCLUDE_ASM("replay/playbackman", initLocation__12cPlaybackManPCc);
+#ifdef SKIP_ASM
+// Allocates the location's playback buffers and one file entry per mission slot.
+void cPlaybackMan::initLocation(const char* location)
+{
+    strcpy(Location, location);
+    SaveFrame = false;
+    AsyncFileNum = -1;
+    AsyncHandle = -1;
+    SaveFrameData = new ("SaveFrameData", 0, 0) char[0x14000];
+    SaveFramePtr.clearFrame();
+    SaveFramePtr.setBlock(SaveFrameData, 0);
+    CurrentFrame = new ("CurrentFrame", 0, 0) tPlaybackFrame;
+    CurrentFrame->reset();
+    PlaybackFiles = new ("tPlaybackFile", 0x20000000, 0) tPlaybackFile[MaxPlaybackFiles];
+    for (int i = 0; i < MaxPlaybackFiles; i++) {
+        PlaybackFiles[i].Id = 0xFFFFFFFF;
+        PlaybackFiles[i].PackData = 0;
+        PlaybackFiles[i].Size = 0;
+    }
+    cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    NumPlaybackFiles = mission->getNumberMissions();
+    for (int i = 0; i < NumPlaybackFiles; i++) {
+        PlaybackFiles[i].Id = mission->getMissionID(i);
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/playbackman", purgeLocation__12cPlaybackMan);
 #ifdef SKIP_ASM
