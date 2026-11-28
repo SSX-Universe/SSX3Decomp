@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,742 | 24.77% |
+| Matching | 3,752 | 24.84% |
 | Partial | 79 | 0.52% |
-| Not started | 11,286 | 74.71% |
+| Not started | 11,276 | 74.64% |
 | **Total** | **15,107** | |
 
-Code matched: 432,104 of 3,330,556 bytes (12.97%).
+Code matched: 432,304 of 3,330,556 bytes (12.98%).
 
 ## Per-file summary
 
@@ -262,6 +262,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cOVState_MAP_onMenuGainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_onMenuGainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_apply` | 1 | 0 | 0 | 1 |
+| `_Unknown/cObjNode_compare` | 1 | 0 | 0 | 1 |
+| `_Unknown/cObjNode_equal` | 1 | 0 | 0 | 1 |
+| `_Unknown/cObjNode_getSectionId` | 1 | 0 | 0 | 1 |
+| `_Unknown/cObjNode_getSortIndex` | 1 | 0 | 0 | 1 |
+| `_Unknown/cObjNode_hasParent` | 1 | 0 | 0 | 1 |
+| `_Unknown/cObjNode_isType` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_readFromReplayFrame` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_renderModel` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_writeToReplayFrame` | 1 | 0 | 0 | 1 |
@@ -269,6 +275,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cRollerModifier_updateRootTransform` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_CountdownStart` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSnowFall_writeToReplayFrame` | 1 | 0 | 0 | 1 |
+| `_Unknown/cSortObjNode_compare` | 1 | 0 | 0 | 1 |
+| `_Unknown/cSortObjNode_equal` | 1 | 0 | 0 | 1 |
+| `_Unknown/cSortObjNode_getSortIndex` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_clearComplete` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_collide` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_postUpdate` | 1 | 0 | 0 | 1 |
@@ -276,6 +285,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cTransformModifier_signal` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_updateIntersectInfo` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTransformModifier_updateOverlapSystem` | 1 | 0 | 0 | 1 |
+| `_Unknown/cTypeObjNode_shouldRebound` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIState_onInputAlways` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_render2D` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_render3D` | 1 | 0 | 0 | 1 |
@@ -2205,7 +2215,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cObjNode_compare`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cObjNode::compare(cObjNode *) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cObjNode_ctor`
 
@@ -2213,23 +2227,43 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cObjNode_equal`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cObjNode::equal(cObjNode *) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cObjNode_getSectionId`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cObjNode::getSectionId` | Matching | 75.00% | 16 |
 
 ### `_Unknown/cObjNode_getSortIndex`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cObjNode::getSortIndex(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cObjNode_hasParent`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cObjNode::hasParent(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cObjNode_isType`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cObjNode::isType(int) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cObjNode_readFromReplayFrame`
 
@@ -2845,15 +2879,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cSortObjNode_compare`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSortObjNode::compare(cObjNode *) const` | Matching | 100.00% | 64 |
 
 ### `_Unknown/cSortObjNode_equal`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSortObjNode::equal(cObjNode *) const` | Matching | 100.00% | 64 |
 
 ### `_Unknown/cSortObjNode_getSortIndex`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSortObjNode::getSortIndex(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cSortObjNode_init`
 
@@ -2993,7 +3039,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cTypeObjNode_shouldRebound`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTypeObjNode::shouldRebound` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cUIAnimation_ctor`
 

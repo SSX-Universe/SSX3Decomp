@@ -27,11 +27,11 @@ public:
     virtual void apply();
     virtual void render();
     virtual void renderModel(const t4Matrix* mat, int flags);
-    virtual bool compare(const cObjNode* node);
-    virtual bool equal(const cObjNode* node);
+    virtual bool compare(cObjNode* node) const;
+    virtual bool equal(cObjNode* node) const;
     virtual unsigned int getSortIndex() const;
     virtual bool hasParent() const;
-    virtual bool isType(int type);
+    virtual bool isType(int type) const;
     virtual unsigned int getSectionId();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
@@ -70,6 +70,9 @@ public:
     cSortObjNode(const int id, tObjNodeType type);
     cSortObjNode(const int id, cBxReplayFrame* data);
     virtual ~cSortObjNode();
+    virtual bool compare(cObjNode* node) const;
+    virtual bool equal(cObjNode* node) const;
+    virtual unsigned int getSortIndex() const;
     static unsigned int nextSortIndex() { return ObjNodeSortIndex++; }
     static unsigned int nextNoSortIndex() { return ObjNodeNoSortIndex++; }
     virtual void writeToReplayFrame(cBxReplayFrame* data);
