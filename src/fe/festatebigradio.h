@@ -9,6 +9,8 @@ class cUIMenu;
 class cUIState;
 class cUIText;
 class cUIThing;
+class cUIIcon;
+class cTextureElement;
 
 // The audio options screen. Only what decompiled code uses is declared.
 class cFEStateAudioOptions : public cFEState {
@@ -63,6 +65,7 @@ public:
         return num;
     }
     void generatePlayList();
+    int isSongSelected(int song) const { return (mPlaylist >> song) & 1; }
     int isSongOwned(int song) const { return (mOwnedSong >> song) & 1; }
     void ownSong(int song) { mOwnedSong |= 1UL << song; }
     void selectSong(int song) { mPlaylist |= 1UL << song; }
@@ -86,7 +89,8 @@ public:
     /* 0x16C */ bool mInStore;
     /* 0x170 */ cUIMenu* mpRadioMenu;
     /* 0x174 */ cUIText* mpSongTitles[8];
-    /* 0x194 */ char Unknown194[0x28];
+    /* 0x194 */ cUIIcon* mpCheckMarks[8];
+    /* 0x1B4 */ char Unknown1B4[0x8];
     /* 0x1BC */ cUIThing* mpFreeSongMarker[6]; // cUIIcon in the PSP build
     /* 0x1D4 */ char Unknown1D4[0xC];
     /* 0x1E0 */ cUIText* mpCash;
@@ -94,5 +98,9 @@ public:
     /* 0x1E8 */ cUIText* mpHelpText;
     /* 0x1EC */ cUIThing* mpArrowUp; // a cUIIcon in the PSP build
     /* 0x1F0 */ cUIThing* mpArrowDown;
+    /* 0x1F4 */ char Unknown1F4[0x10];
+    /* 0x204 */ cTextureElement* mpCheckBox;
+    /* 0x208 */ cTextureElement* mpEmptyBox;
+    /* 0x20C */ cTextureElement* mpDollarSign;
 };
 #endif
