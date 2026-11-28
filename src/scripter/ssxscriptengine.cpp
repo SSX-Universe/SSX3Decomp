@@ -1028,6 +1028,22 @@ void cSSXScriptEngine::OnReleaseRequest(int requestHandle, void* pData)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AddObject__16cSSXScriptEngineP13cScriptObject);
+#ifdef SKIP_ASM
+// Adds the object to the database, and hands camera and transition objects to their view's camera manager.
+// The object types have no source names: 1 is a camera, 2 a transition.
+int cSSXScriptEngine::AddObject(cScriptObject* pObject)
+{
+    int result = cScriptDatabaseObject::AddObject(pObject);
+    if (pObject->GetObjectType() == 1) {
+        cScriptObjCamera* camera = static_cast<cScriptObjCamera*>(pObject);
+        mObjectCameraManager[camera->GetViewIndex()].AddCameraObject(camera);
+    } else if (pObject->GetObjectType() == 2) {
+        cScriptObjTransition* transition = static_cast<cScriptObjTransition*>(pObject);
+        mObjectCameraManager[transition->GetViewIndex()].SetTransitionObject(transition);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", RemoveObject__16cSSXScriptEnginei);
 
