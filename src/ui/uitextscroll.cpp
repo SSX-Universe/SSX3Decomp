@@ -37,6 +37,22 @@ void cUITextScroll::setInputMap(char map)
 #endif
 
 INCLUDE_ASM("ui/uitextscroll", updateLocale__13cUITextScroll);
+#ifdef SKIP_ASM
+void cUITextScroll::updateLocale()
+{
+    if (mStringID == 0) {
+        return;
+    }
+    cUILocaleInterface* locale = getScreen()->getEngine()->getLocaleInterface();
+    if (locale) {
+        const unsigned short* text = locale->getStringByHash(mStringID);
+        if (text) {
+            setUnicodeStringWrap(text);
+        }
+        setCached(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uitextscroll", onInput__13cUITextScrollPC8cUIInput);
 #ifdef SKIP_ASM
