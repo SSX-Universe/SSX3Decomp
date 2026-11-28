@@ -293,6 +293,21 @@ inline float operator*(const t4Vector& a, const t4Vector& b)
     return result;
 }
 
+// The cross product of the first three components, w = 0 (t4vect::operator% in the PSP build).
+inline t4Vector operator%(const t4Vector& a, const t4Vector& b)
+{
+    t4Vector result;
+    asm("lqc2 $vf4, %1\n"
+        "lqc2 $vf5, %2\n"
+        "vopmula.xyz ACC, $vf4, $vf5\n"
+        "vopmsub.xyz $vf6, $vf5, $vf4\n"
+        "vsub.w $vf6, $vf6, $vf6\n"
+        "sqc2 $vf6, %0"
+        : "=m"(result)
+        : "m"(a), "m"(b));
+    return result;
+}
+
 // An axis-aligned bounding box (names from the PSP debug info). Size 0x20.
 struct tBoundBox {
     tBoundBox() {}

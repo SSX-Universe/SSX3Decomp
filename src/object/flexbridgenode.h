@@ -28,6 +28,7 @@ public:
 
     void setupGrid();
     void initSpringNodes();
+    virtual void updateIntersectInfo(tIntersectInfo& info);
 
     /* 0x50 */ cSpring Mesh;
     /* 0x78 */ cGridMesh* GridMesh;
