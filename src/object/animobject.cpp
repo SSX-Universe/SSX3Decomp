@@ -72,7 +72,7 @@ INCLUDE_ASM("object/animobject", _$_15cAnimObjectNode);
 cAnimObjectNode::~cAnimObjectNode() {}
 #endif
 
-INCLUDE_ASM("object/animobject", func_00341D48);
+INCLUDE_ASM("object/animobject", updateNode__15cAnimObjectNode);
 
 INCLUDE_ASM("object/animobject", func_00341E48);
 

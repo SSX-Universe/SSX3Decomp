@@ -102,6 +102,7 @@ public:
     virtual void restoreOverlapSystem();
     virtual void updateOverlapSystem();
     virtual void updateRootTransform();
+    virtual bool isMoveNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
 

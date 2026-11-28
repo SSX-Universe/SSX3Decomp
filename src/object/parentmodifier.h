@@ -21,7 +21,9 @@ public:
     cPositionModifier(const t4Vector& position);
     cPositionModifier(const t4Matrix& transform);
     cPositionModifier(cBxReplayFrame* data);
+    virtual void update();
     virtual void updateRootTransform();
+    virtual int getTransformType() const;
     virtual void setBoundBox(const tBoundBox& box);
     virtual const tBoundBox* getBoundBox() const;
     virtual float getRadius() const;

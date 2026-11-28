@@ -36,6 +36,7 @@ public:
     cAnimObjectNode(int id, tObjNodeType type, tInstanceRecord* instance, const tMakeAnimObjectData* data);
     cAnimObjectNode(const int id, cBxReplayFrame* data);
     virtual ~cAnimObjectNode();
+    virtual void* getNodeState();
 };
 
 #endif /* OBJECT_ANIMOBJECT_H */

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,865 | 25.58% |
+| Matching | 3,870 | 25.62% |
 | Partial | 79 | 0.52% |
-| Not started | 11,163 | 73.89% |
+| Not started | 11,158 | 73.86% |
 | **Total** | **15,107** | |
 
-Code matched: 434,808 of 3,330,556 bytes (13.06%).
+Code matched: 434,856 of 3,330,556 bytes (13.06%).
 
 ## Per-file summary
 
@@ -585,6 +585,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00360B90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360BA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360BB8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00360BC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360BF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360C00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360C58` | 1 | 0 | 0 | 1 |
@@ -596,6 +597,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00360D10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360D90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360DC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00360DD0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00360DD8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361150` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003614C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003614C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003614F8` | 1 | 0 | 0 | 1 |
@@ -605,6 +609,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361590` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003618F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361900` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361908` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361910` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361930` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361938` | 1 | 0 | 0 | 1 |
@@ -18699,7 +18704,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00360BC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cTransformModifier::getRootTransform(tInstanceRecord *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360BF8`
 
@@ -18843,11 +18852,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00360DD0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMoveNode::isMoveNode` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360DD8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMoveNode::updateRootTransform` | Matching | 100.00% | 16 |
 
 ### `_Unknown/func_00360F20`
 
@@ -18887,7 +18904,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00361150`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimObjectNode::getNodeState` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361170`
 
@@ -19059,7 +19080,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003618F8()` | Matching | 100.00% | 8 |
+| `cPositionModifier::update` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361900`
 
@@ -19071,7 +19092,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00361908`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPositionModifier::getTransformType(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361910`
 

@@ -408,7 +408,7 @@ void cMoveNode::transferEffectModifier(cMoveNode* node)
 }
 #endif
 
-INCLUDE_ASM("object/movenode", func_00356078);
+INCLUDE_ASM("object/movenode", getRootTransform__9cMoveNode);
 
 INCLUDE_ASM("object/movenode", getInstAnimMats__9cMoveNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
@@ -428,7 +428,7 @@ const t4Matrix* cMoveNode::getInstAnimMats(tInstanceRecord* instance)
 }
 #endif
 
-INCLUDE_ASM("object/movenode", func_00356128);
+INCLUDE_ASM("object/movenode", getRootTransform__9cMoveNodeP15tInstanceRecord);
 
 INCLUDE_ASM("object/movenode", update__9cMoveNode);
 #ifdef SKIP_ASM
