@@ -13,7 +13,7 @@ public:
     virtual ~cCommChannel();
     virtual void disconnect();
     virtual void update();
-    virtual bool isConnected();
+    virtual bool isConnected() const;
     virtual float getLatency();
     virtual int getChannelType();
     virtual int readPacket(void* data, int size);
