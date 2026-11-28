@@ -562,6 +562,12 @@ cScriptPlayerEntity::cScriptPlayerEntity()
 #endif
 
 INCLUDE_ASM("inseq/inseq", _$_19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+cScriptPlayerEntity::~cScriptPlayerEntity()
+{
+    DeInit();
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Init__19cScriptPlayerEntityPCcP17cScriptPlayerMain);
 #ifdef SKIP_ASM
