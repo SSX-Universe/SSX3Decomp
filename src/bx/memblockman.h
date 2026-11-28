@@ -25,6 +25,17 @@ public:
     void* FreeList; // head of the free blocks, each pointing to the next
 };
 
+// Links every block into the free list.
+template <class TBlock, unsigned int Count>
+TMemContainer<TBlock, Count>::TMemContainer()
+{
+    FreeList = mBlocks;
+    for (unsigned int i = 0; i < Count - 1; i++) {
+        *reinterpret_cast<void**>(&mBlocks[i]) = &mBlocks[i + 1];
+    }
+    *reinterpret_cast<void**>(&mBlocks[Count - 1]) = 0;
+}
+
 // Pushes a block back on the free list.
 template <class TBlock, unsigned int Count>
 void TMemContainer<TBlock, Count>::free(void* p)
