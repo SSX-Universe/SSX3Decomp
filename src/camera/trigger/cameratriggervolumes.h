@@ -59,7 +59,10 @@ public:
 // An ellipse-shaped trigger volume. Size 0x2C.
 class cCTVolumeEllipse : public cCTVolume {
 public:
-    cCTVolumeEllipse();
+    cCTVolumeEllipse()
+    {
+        Type = eCTVolumeEllipse;
+    }
     virtual void boundBox(tBoundBox& box);
     virtual bool containsPoint(const t4Vector& point);
 };
@@ -67,7 +70,10 @@ public:
 // A box-shaped trigger volume. Size 0x2C.
 class cCTVolumeBox : public cCTVolume {
 public:
-    cCTVolumeBox();
+    cCTVolumeBox()
+    {
+        Type = eCTVolumeBox;
+    }
     virtual void boundBox(tBoundBox& box);
     virtual bool containsPoint(const t4Vector& point);
 };
@@ -78,5 +84,9 @@ int get_cCTVolumeEllipse(char** buffer, cCTVolumeEllipse& volume);
 
 // Reads a box volume from a trigger file buffer and returns the bytes read.
 int get_cCTVolumeBox(char** buffer, cCTVolumeBox& volume);
+
+// Reads one volume (its type, then its data), allocating it, and returns the bytes read. An unknown type
+// puts the buffer back and returns 0.
+int get_camvolume(char** buffer, cCTVolume*& volume);
 
 #endif /* CAMERA_TRIGGER_CAMERATRIGGERVOLUMES_H */
