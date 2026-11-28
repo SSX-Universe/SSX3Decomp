@@ -228,3 +228,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - ai/rider: `func_00392D18(void* lights)` is called by `cRider::updateSplit11` on the handler's cPlayerLights (0xD30, or null); probably `cPlayerLights::Clear` (the PSP's updateSplit11 doesn't call it).
 - `D_00440F68` (fe/festatecharselect): char[10] {4,0,8,5,9,6,7,3,2,1}, the character ID at each place in the character select names menu (cFEStateCharSelect::onWidgetCreate).
 - `func_001D4F90__19cFEStateRewardsRoomiP8cUIThing` (fe/festaterewards): called by onWidgetCreate for the "txtmdl_0".."txtmdl_5" widgets with a reward type; reads the user's owned-reward count for that type from the reward interface and writes it as text.
+
+- `D_004A5950`: a tAnimID that means no animation (cRiderAnimBase::getAIAnimFrame compares it as a word).
