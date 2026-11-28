@@ -138,7 +138,8 @@ public:
     /* 0x110 */ tPose Orientation; // P is the rider position (PSP 0xB0)
     /* 0x130 */ tPose BoardOrientation; // PSP 0xD0
     /* 0x150 */ bool UseBoardOrientation;
-    /* 0x154 */ char Unknown154[0x5C];
+    /* 0x154 */ char Unknown154[0x4C];
+    /* 0x1A0 */ t4Vector Side; // read by cRider::getSide()
     /* 0x1B0 */ t4Vector Front; // the transform's Y axis: cRider::getFront() in the PSP build
     /* 0x1C0 */ t4Vector Up; // read by cRider::getUp() in the PSP build
     /* 0x1D0 */ char Unknown1D0[0x10];
@@ -322,6 +323,7 @@ public:
     int getViewIndex() const { return ViewIndex; }
     void cancelRiderTransitions();
     t4Vector getUp() const { return Up; }
+    t4Vector getSide() const;
     cRiderHandler* getRiderHandler() { return RiderHandler; }
     t4Vector getFront() const { return Front; }
     // Where this rider starts the event (its default start point).
