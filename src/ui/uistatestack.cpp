@@ -8,7 +8,7 @@ INCLUDE_ASM("ui/uistatestack", func_0039EA90);
 
 INCLUDE_ASM("ui/uistatestack", func_0039EB60);
 
-INCLUDE_ASM("ui/uistatestack", func_0039EBE0);
+INCLUDE_ASM("ui/uistatestack", render2D__13cUIStateStack);
 
 INCLUDE_ASM("ui/uistatestack", func_0039ECA8__Fv);
 #ifdef SKIP_ASM

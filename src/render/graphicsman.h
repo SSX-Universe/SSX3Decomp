@@ -88,6 +88,9 @@ struct sDrawState {
     void alphaTestMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x300000) | ((mode << 20) & 0x300000); }
     void alphaTestRef(int ref) { Unknown0[1] = (Unknown0[1] & ~0xFF000) | ((ref << 12) & 0xFF000); }
     void blendMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x7C) | ((mode << 2) & 0x7C); }
+    void depthMaskMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x400000) | ((mode << 22) & 0x400000); }
+    // The first word's bits 2-3.
+    void textureClampMode(int mode) { Unknown0[0] = (Unknown0[0] & ~0xC) | ((mode << 2) & 0xC); }
 
     /* 0x0 */ int Unknown0[2];
     /* 0x8 */ int Unknown8; // bits 5-9: the draw layer
@@ -196,6 +199,8 @@ public:
         CurrentDrawState()->alphaTestRef(alphaRef);
     }
     void SetBlendMode(int mode) { CurrentDrawState()->blendMode(mode); }
+    void SetDepthMask(int mode) { CurrentDrawState()->depthMaskMode(mode); }
+    void SetTextureClamp(int mode) { CurrentDrawState()->textureClampMode(mode); }
     void SetTexture(int textureId, unsigned int stage) { m_currentDrawState->m_textureState.m_texid[stage] = textureId; }
     void SetDrawState(const sDrawState& state) { *m_currentDrawState = state; }
     int getEffectTexMap(int effect) const { return m_EffectTexMap[effect]; }
