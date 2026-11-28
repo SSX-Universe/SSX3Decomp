@@ -112,6 +112,7 @@ public:
     virtual bool isComplete();
     virtual void clearComplete();
     virtual const tBoundBox* getBoundBox() const;
+    virtual void setBoundBox(const tBoundBox& box);
     virtual float getRadius() const;
     virtual void setRadius(float radius);
     virtual bool isRootTransformDirty() const;
