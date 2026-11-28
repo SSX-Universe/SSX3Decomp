@@ -1,4 +1,5 @@
 #include "common.h"
+#include "main/visualeffectsmenu.h"
 
 INCLUDE_ASM("main/visualeffectsmenu", __18cRenderTogglesMenu);
 
@@ -79,6 +80,12 @@ INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__22cVisualEffectsTestMenu);
 INCLUDE_ASM("main/visualeffectsmenu", _$_11cPlantsMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__11cPlantsMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cPlantsMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__11cPlantsMenu);
 
