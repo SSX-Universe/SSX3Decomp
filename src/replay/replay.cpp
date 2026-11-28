@@ -189,6 +189,31 @@ void cReplay::setReplayPadNum(int padNum)
 #endif
 
 INCLUDE_ASM("replay/replay", startReplay__7cReplayP12cReplayFramebT2);
+#ifdef SKIP_ASM
+void cReplay::startReplay(cReplayFrame* frame, bool instant, bool silent)
+{
+    if (!isActive()) {
+        return;
+    }
+    if (!Loaded) {
+        pushReplaySaveFrame();
+    }
+    setReplayState(kPlaybackStart);
+    Cmd = 0;
+    AutoReplay = false;
+    InstantReplay = instant;
+    rewind(frame);
+    stepFrame(true);
+    if (instant) {
+        setupInstantReplayCameras();
+    } else {
+        setupReplayCameras();
+    }
+    if (!instant && !silent) {
+        cAudioInterface::bxAudio()->func_0028F200();
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", stopReplay__7cReplay);
 #ifdef SKIP_ASM
