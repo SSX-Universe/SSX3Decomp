@@ -14,6 +14,7 @@
 #include "sound/audiointerface.h"
 #include "fe/felocale.h"
 #include "bx/memman.h"
+#include "fe/fepopup.h"
 #include "ustr.h"
 #include "util/bxustr.h"
 INCLUDE_ASM("fe/festatebigradio", __20cFEStateAudioOptionsP9cUIEnginecb);
@@ -310,6 +311,20 @@ void cFEStateRequestLine::buySong(int song)
 #endif
 
 INCLUDE_ASM("fe/festatebigradio", showBuyPopup__19cFEStateRequestLinei);
+#ifdef SKIP_ASM
+void cFEStateRequestLine::showBuyPopup(int song)
+{
+    cUIStateBuyPopup* popup = new ("cUIStateBuyPopup", 0, 0) cUIStateBuyPopup(getEngine(), this, mUserNum);
+    int numOwned = getNumOwnedSongs();
+    const char* title = getSongTitle(song);
+    if (numOwned >= 6) {
+        popup->initBuySong(title, getSongCost(song), mMoney);
+    } else {
+        popup->initBuySongByCredit(title, 6 - numOwned);
+    }
+    getEngine()->getStateStack()->pushPopup(popup);
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", getSongTitle__19cFEStateRequestLinei);
 

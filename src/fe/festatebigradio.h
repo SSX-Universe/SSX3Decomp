@@ -52,6 +52,8 @@ public:
     void updateCash();
     void updateFreeSongMarkers();
     void buySong(int song);
+    // Asks the player to buy the song: with a free credit while fewer than six songs are owned.
+    void showBuyPopup(int song);
     int getNumSongsInPlaylist() const
     {
         int num = 0;
