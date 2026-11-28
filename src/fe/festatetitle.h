@@ -15,6 +15,7 @@ public:
     virtual bool onGainTransition(bool gained);
     virtual void onUpdate();
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+    virtual ~cFEStateTitle();
     void onWidgetCreate(cUIThing* thing);
     void onPopupEvent(cUIState *, unsigned int);
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);

@@ -6462,6 +6462,7 @@ _vt$10cFEMemCard = 0x0046C980;
 _vt$16cUIStateBuyPopup = 0x0046CB08;
 _vt$12cScreenPopup = 0x0046CBD8;
 _vt$10cPopupInfo = 0x0046CCA8; // size:0x10
+_vt$13cFEStateTitle = 0x0046D0D0;
 _vt$17cDebugLobbyScreen = 0x0046D350;
 _vt$6cAptFE = 0x0046D7C0;
 _vt$18cUILocaleInterface = 0x0046D848; // size:0x28
