@@ -11,6 +11,7 @@
 #include "main/ssxapp.h"
 #include "be/be.h"
 #include "be/beintreward.h"
+#include "be/beintnewrace.h"
 #include "sound/ssxaudio.h"
 #include "sound/audiointerface.h"
 #include "fe/felocale.h"
@@ -347,6 +348,35 @@ void cFEStateRequestLine::updatePlayListCounter()
 #endif
 
 INCLUDE_ASM("fe/festatebigradio", updateHelpText__19cFEStateRequestLinei);
+#ifdef SKIP_ASM
+// Describes what the button does for the highlighted song.
+void cFEStateRequestLine::updateHelpText(int song)
+{
+    if (mpHelpText) {
+        if (isSongOwned(song)) {
+            if (isOnlySongInPlaylist(song)) {
+                mpHelpText->setUnicodeStringByID(GetHashValue32("kT_HELPAudio1SongMin"));
+            } else {
+                mpHelpText->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIOAddRem"));
+            }
+        } else if (mInStore) {
+            if (mMoney >= getSongCost(song) || getNumOwnedSongs() < 6) {
+                mpHelpText->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIOAvailBuy"));
+            } else {
+                mpHelpText->setUnicodeStringByID(GetHashValue32("kT_16SaveMoreCarsh"));
+            }
+        } else {
+            cBENewRaceInterface* race =
+                static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+            if (race->getGamePath() == 0) {
+                mpHelpText->setUnicodeStringByID(GetHashValue32("kT_FAQRADIOBA"));
+            } else {
+                mpHelpText->setUnicodeStringByID(GetHashValue32("kT_CMNHELPBuySongCTM"));
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", updateButtonsText__19cFEStateRequestLinei);
 
