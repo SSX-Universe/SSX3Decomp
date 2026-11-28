@@ -59,6 +59,14 @@ cAnimNode::~cAnimNode()
 #endif
 
 INCLUDE_ASM("object/animnode", updateRootTransform__9cAnimNode);
+#ifdef SKIP_ASM
+void cAnimNode::updateRootTransform()
+{
+    cacheFrame();
+    makeAnimMats(getRootTransform(), AnimMats);
+    resetRootTransformDirty();
+}
+#endif
 
 INCLUDE_ASM("object/animnode", makeAnimMats__9cAnimNodePC8t4MatrixP8t4Matrix);
 
