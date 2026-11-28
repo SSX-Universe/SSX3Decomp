@@ -105,6 +105,47 @@ void cSectionMan::load(eBELocationID location, eSectionManMode mode)
 #endif
 
 INCLUDE_ASM("main/sectionman", activate__11cSectionMan13eBELocationID15eSectionManMode);
+#ifdef SKIP_ASM
+void cSectionMan::activate(eBELocationID location, eSectionManMode mode)
+{
+    eSectionManMode newMode = mode == kSMMode_Default ? mLocationModeMap[location].Mode : mode;
+    int sky = 49;
+    if (mLocationMap[location].iBESkySectionID >= 0) {
+        sky = mLocationMap[location].iBESkySectionID;
+    }
+    for (int id = 0; id < 50; id++) {
+        bool unload = true;
+        for (int i = 0; i < mLocationMap[location].iNumSection; i++) {
+            if (id == mLocationMap[location].iBESectionID[i]) {
+                unload = false;
+                break;
+            }
+        }
+        if (static_cast<unsigned int>(id - 44) <= 4) {
+            unload = false;
+        }
+        if (id == 43) {
+            unload = false;
+        }
+        if (unload) {
+            unloadSection(static_cast<eBESectionID>(id));
+        }
+    }
+    mBELocationID = location;
+    mbLocationIsActivated = true;
+    for (int i = 0; i < mLocationMap[location].iNumSection; i++) {
+        activateSection(static_cast<eBESectionID>(mLocationMap[location].iBESectionID[i]));
+    }
+    setSky(location);
+    if (sky != 49) {
+        activateSection(static_cast<eBESectionID>(sky));
+    }
+    if (mLocationMap[location].iBETransportSectionID >= 0) {
+        activateSection(static_cast<eBESectionID>(mLocationMap[location].iBETransportSectionID));
+    }
+    activateMode(newMode);
+}
+#endif
 
 INCLUDE_ASM("main/sectionman", isLoaded__11cSectionMan13eBELocationID);
 #ifdef SKIP_ASM
