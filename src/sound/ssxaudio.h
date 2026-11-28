@@ -147,7 +147,8 @@ public:
     /* 0x5834 */ char Unknown5834[0x1AC];
     /* 0x59E0 */ int Unknown59E0; // a sound bank handle
     /* 0x59E4 */ int Unknown59E4; // while above 0, ResetAudioVariables stops that sound
-    /* 0x59E8 */ char Unknown59E8[0x5C8];
+    /* 0x59E8 */ bool mNeedLift[6]; // PSP 0x1D0
+    /* 0x5A00 */ char Unknown5A00[0x5B0];
     /* 0x5FB0 */ bool mSFXPaused;
     /* 0x5FB4 */ bool mAudioPaused;
     /* 0x5FB8 */ char Unknown5FB8[0x24];

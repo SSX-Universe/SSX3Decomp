@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,891 | 25.76% |
+| Matching | 3,894 | 25.78% |
 | Partial | 82 | 0.54% |
-| Not started | 11,134 | 73.70% |
+| Not started | 11,131 | 73.68% |
 | **Total** | **15,107** | |
 
-Code matched: 435,120 of 3,330,556 bytes (13.06%).
+Code matched: 435,264 of 3,330,556 bytes (13.07%).
 
 ## Per-file summary
 
@@ -275,6 +275,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFECustom_getPlayerCtrlMask` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEFlowState_getValue` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEFlowState_setValue` | 1 | 0 | 0 | 1 |
+| `_Unknown/cGameState_gotoNextState` | 1 | 0 | 0 | 1 |
 | `_Unknown/cInstanceNode_decFocusCount` | 1 | 0 | 0 | 1 |
 | `_Unknown/cInstanceNode_frameUpdateEvent` | 1 | 0 | 0 | 1 |
 | `_Unknown/cInstanceNode_getAnimDir` | 1 | 0 | 0 | 1 |
@@ -329,6 +330,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cSSXAudio_BeginAllRiderSound` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_CountdownStart` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_EndUberSpin` | 1 | 0 | 0 | 1 |
+| `_Unknown/cSSXAudio_ResetLift` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_ResetWipeoutRecoverHit` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_WipeoutSlideEnd` | 1 | 0 | 0 | 1 |
 | `_Unknown/cSSXAudio_WipeoutTumbleEnd` | 1 | 0 | 0 | 1 |
@@ -359,6 +361,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cUIListBox_setShadow` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIState_onDestroyScreen` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIState_onInputAlways` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIState_onMenuGainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIText_getType` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIText_setShadow` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIText_setUnicode` | 1 | 0 | 0 | 1 |
@@ -2007,7 +2010,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cGameState_gotoNextState`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGameState::gotoNextState` | Matching | 91.58% | 48 |
 
 ### `_Unknown/cGame_render`
 
@@ -3087,7 +3094,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cSSXAudio_ResetLift`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::ResetLift` | Matching | 91.67% | 48 |
 
 ### `_Unknown/cSSXAudio_ResetWipeoutRecoverHit`
 
@@ -3543,7 +3554,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIState_onMenuGainFocus`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIState::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 48 |
 
 ### `_Unknown/cUIState_onRender2D`
 
