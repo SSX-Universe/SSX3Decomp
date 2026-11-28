@@ -110,6 +110,34 @@ bool cFEStateAudioOptions::onGainTransition(bool bFirstTime)
 #endif
 
 INCLUDE_ASM("fe/festatebigradio", onGainFocus__20cFEStateAudioOptionsP8cUIState);
+#ifdef SKIP_ASM
+// The grey for the disabled mode boxes (unnamed).
+extern const tARGB D_004C66D8;
+
+// Without a request list yet, the request line and playlist options are greyed out, and outside the store the
+// list editor too.
+void cFEStateAudioOptions::onGainFocus(cUIState* state)
+{
+    if (!mCreatedRequestList) {
+        mpRequestLineOption->setVisible(true);
+        mpChecks[1]->setVisible(true);
+        mpEditRequestOption->setVisible(true);
+        mpPlaylistOption->setVisible(true);
+        mpChecks[3]->setVisible(true);
+        static_cast<cUIText*>(mpRequestLineOption)->setUseDisabledColour(true);
+        mpRequestLineOption->setEnabled(false);
+        mpChecks[1]->setColour(D_004C66D8);
+        static_cast<cUIText*>(mpPlaylistOption)->setUseDisabledColour(true);
+        mpPlaylistOption->setEnabled(false);
+        mpChecks[3]->setColour(D_004C66D8);
+        if (!mInStore) {
+            static_cast<cUIText*>(mpEditRequestOption)->setUseDisabledColour(true);
+            mpEditRequestOption->setEnabled(false);
+        }
+    }
+    cFEState::onGainFocus(state);
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", onWidgetCreate__20cFEStateAudioOptionsP8cUIThing);
 
