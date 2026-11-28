@@ -151,6 +151,30 @@ void cScreenPopup::handlePostPending(cPopupInfo* pInfo)
 INCLUDE_ASM("fe/fepopup", setTextObjectSize__12cScreenPopupR8t3Vector);
 
 INCLUDE_ASM("fe/fepopup", setPopupMessage__12cScreenPopupP10cPopupInfo);
+#ifdef SKIP_ASM
+// Places the popup's message and grows the box to hold it, widening the text object first for a centred
+// message that is wider than the box.
+void cScreenPopup::setPopupMessage(cPopupInfo* pInfo)
+{
+    if (mpMessageText) {
+        t3Vector position = mvPosTitle;
+        position.y += mvCurSize.y;
+        mpMessageText->setPosition(position);
+        if (mbCenterText) {
+            t3Vector size = t3Vector::Zero;
+            getMessageLineWrapSize(&pInfo->mtMessage, size);
+            if (size.x > mvCurSize.x) {
+                setTextObjectSize(size);
+            }
+        }
+        getTextBoxWrapSize(&pInfo->mtMessage, mvCurSize, 10.0f, true);
+        if (mbCenterText) {
+            changePivot(mpMessageText, 0x11, 0.0f);
+        }
+    }
+    mvMenuSize = mvCurSize;
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", FillOptions__12cScreenPopupP10cPopupInfo);
 

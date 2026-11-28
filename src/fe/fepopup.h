@@ -159,6 +159,8 @@ public:
     void redrawPopup();
     void SetTextObjectsAlpha(float alpha);
     void handlePostPending(cPopupInfo* pInfo);
+    void setPopupMessage(cPopupInfo* pInfo);
+    void setTextObjectSize(t3Vector& size);
     void getTextBoxWrapSize(tPopupElement* element, t3Vector& size, float margin, bool flag);
     void changePivot(cUIText* text, unsigned char pivot, float offset);
     // Adds the wrapped size of a message to size.
@@ -205,7 +207,7 @@ public:
     /* 0x260 */ t3Vector mvCurSize;
     /* 0x26C */ char Unknown26C[0xC];
     /* 0x278 */ t3Vector mvCurrentScale; // PSP 0x270
-    /* 0x284 */ char Unknown284[0xC];
+    /* 0x284 */ t3Vector mvMenuSize; // PSP 0x27C
     /* 0x290 */ t3Vector mvButtonOffset;
     /* 0x29C */ char Unknown29C[0xC];
     /* 0x2A8 */ cKeyboardPopup* mpKeyboard;   // PSP 0x2A0
