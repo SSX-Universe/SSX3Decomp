@@ -2,10 +2,63 @@
 #include "eamath.h"
 #include "ai/control/spincontrol.h"
 #include "ai/rideranim.h"
+#include "animation/animsequencer.h"
 #include "be/be.h"
 #include "be/beintstat.h"
 
 INCLUDE_ASM("ai/control/spincontrol", gainFocus__12cSpinControl13eControlState);
+#ifdef SKIP_ASM
+// Takes over from the prewind: without prewind there is no spin; otherwise the wound-up inputs set the top
+// speeds, the desired spin and how fast the current animation plays.
+void cSpinControl::gainFocus(eControlState prev)
+{
+    CurrentGrab = -1;
+    GrabState = 0;
+    CurFlip = 0.0f;
+    CurSpin = 0.0f;
+    DesFlip = 0.0f;
+    DesSpin = 0.0f;
+    TrickSpin = 0.0f;
+    TrickFlip = 0.0f;
+    AirAdjSpin = 0.0f;
+    AirAdjFlip = 0.0f;
+    TotalSpinAng = 0.0f;
+    TotalFlipAng = 0.0f;
+    MaxSpinAngVel = 4.4996614f;
+    MaxFlipAngVel = 4.4996614f;
+    FlipAxisWeight = 0.0f;
+    IsPartialLateSpin = false;
+    SpinAngVel = 0.0f;
+    FlipAngVel = 0.0f;
+    DesSpinInputSec = 0.0f;
+    FlipSpinInputAng = 1e30f; // no input
+    DesFlipInputSec = 0.0f;
+    NullFlipSpinInputSec = 0.0f;
+
+    if (PrewindSpin.Value != 0.0f || PrewindFlip.Value != 0.0f) {
+        SpinState = 0;
+        float absSpin = EA::Math::fAbs(PrewindSpin.Value);
+        float absFlip = EA::Math::fAbs(PrewindFlip.Value);
+        float prewind = absFlip < absSpin ? absSpin : absFlip;
+        if (PrewindSpin.Value != 0.0f) {
+            SpinAngVel = MaxSpinAngVel = EA::Math::fMax(prewind * 7.0003848f, 4.4996614f);
+        }
+        if (PrewindFlip.Value != 0.0f) {
+            FlipAngVel = MaxFlipAngVel = EA::Math::fMax(prewind * 7.0003848f, 4.4996614f) * (2.0f / 3.0f);
+        }
+        FlipAxisWeight = calcFlipAxisWeight();
+        initDesSpin(PrewindFlip.Value, PrewindSpin.Value);
+        float attrib = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))
+                           ->getSpinAttrib(AIIndex, mForcedAttribLevel);
+        float speed = (attrib * 0.50025916f + 1.0f) * (FlipAngVel >? SpinAngVel) * 0.1428493f;
+        RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2))->setTimeScale(speed);
+        AirAdjState = 1;
+    } else {
+        AirAdjState = 0;
+        SpinState = 3;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/spincontrol", update__12cSpinControlRC8tSpinCmd);
 
