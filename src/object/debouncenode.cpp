@@ -38,6 +38,12 @@ INCLUDE_ASM("object/debouncenode", updateNode__13cDebounceNode);
 INCLUDE_ASM("object/debouncenode", loseFocus__13cDebounceNode);
 
 INCLUDE_ASM("object/debouncenode", signal__13cDebounceNodeif);
+#ifdef SKIP_ASM
+void cDebounceNode::signal(int signal, float value)
+{
+    cMoveNode::signal(signal, value);
+}
+#endif
 
 INCLUDE_ASM("object/debouncenode", expire__13cDebounceNodeb);
 
