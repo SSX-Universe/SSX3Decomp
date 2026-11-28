@@ -36,6 +36,7 @@ class cUIListBox;
 
 class cOVState_PAUSE_OPTIONS : public cOVTemplate_PauseMenu {
 public:
+    virtual ~cOVState_PAUSE_OPTIONS();
     virtual void onUpdate();
     void onPreRender2D();
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
