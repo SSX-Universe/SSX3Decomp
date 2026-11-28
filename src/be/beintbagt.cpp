@@ -17,6 +17,20 @@ cBEBAGTInterface* cBEBAGTInterface::getThis()
 #endif
 
 INCLUDE_ASM("be/beintbagt", submit__16cBEBAGTInterface);
+#ifdef SKIP_ASM
+// The working copy of every career's trick table choices; the real name isn't known.
+extern tUnknownBAGTData D_00530EC0[3][10];
+
+// Writes the working copy back into the profiles.
+void cBEBAGTInterface::submit()
+{
+    for (int profile = 0; profile < 3; profile++) {
+        for (int character = 0; character < 10; character++) {
+            cBELibrary::profileLib[profile][character].UnknownBE6 = D_00530EC0[profile][character];
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintbagt", discard__16cBEBAGTInterface);
 
