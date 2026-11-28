@@ -144,6 +144,73 @@ cUIThread* cUIScreen::playFrame(unsigned short frame, cUIThread::tType type)
 #endif
 
 INCLUDE_ASM("ui/uiscreen", playFrameByThread__9cUIScreenP9cUIThread);
+#ifdef SKIP_ASM
+// Steps the thread towards its stop frame (or on, without one) and runs the packets of the frame it was on.
+void cUIScreen::playFrameByThread(cUIThread* thread)
+{
+    unsigned short frameNumber = thread->getCurrentFrameNumber();
+    thread->setLastFrameNumber(thread->getCurrentFrameNumber());
+    if (thread->getStopFrameNumber() != 0xFFFF) {
+        if (thread->getFrameIncrement() > 0) {
+            if (thread->getCurrentFrameNumber() < thread->getStopFrameNumber()) {
+                thread->setCurrentFrameNumber(thread->getCurrentFrameNumber() + thread->getFrameIncrement());
+            }
+        } else if (thread->getFrameIncrement() < 0) {
+            if (thread->getCurrentFrameNumber() > thread->getStopFrameNumber()) {
+                thread->setCurrentFrameNumber(thread->getCurrentFrameNumber() + thread->getFrameIncrement());
+            }
+        }
+    } else {
+        thread->setCurrentFrameNumber(thread->getCurrentFrameNumber() + thread->getFrameIncrement());
+    }
+    tUIFrameHeader* frame = getFrameByIndex(frameNumber);
+    if (frame) {
+        tUIKCPBase* packet = reinterpret_cast<tUIKCPBase*>(frame + 1);
+        for (unsigned int i = 0; i < frame->mNumKCP; i++) {
+            // The packet tags have no names in the PSP build; each is named by its parser.
+            switch (packet->mTag) {
+            case 0x10:
+                parseKeyframePause(frame, packet, thread);
+                break;
+            case 0x11:
+                parseKeyframeJump(frame, packet, thread);
+                break;
+            case 0x12:
+                parseKeyframeSpawn(frame, packet, thread);
+                break;
+            case 0x20:
+                parseObjectAnim(frame, packet, thread);
+                break;
+            case 0x21:
+                parseObjectSetPos(frame, packet, thread);
+                break;
+            case 0x22:
+                parseObjectVisible(frame, packet, thread);
+                break;
+            case 0x30:
+                parseEventTrigger(frame, packet, thread);
+                break;
+            case 0x31:
+                parseEventAudio(frame, packet, thread);
+                break;
+            case 0x40:
+                parseScreenStart(frame, packet, thread);
+                break;
+            case 0x41:
+                parseScreenEnd(frame, packet, thread);
+                break;
+            case 0x42:
+                parseScreenFocusGain(frame, packet, thread);
+                break;
+            case 0x43:
+                parseScreenFocusLose(frame, packet, thread);
+                break;
+            }
+            packet = reinterpret_cast<tUIKCPBase*>(reinterpret_cast<char*>(packet) + packet->mPacketSize);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uiscreen", parseKeyframePause__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
@@ -217,9 +284,9 @@ void cUIScreen::parseObjectSetPos(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUI
 }
 #endif
 
-INCLUDE_ASM("ui/uiscreen", func_0039CD90__Fv);
+INCLUDE_ASM("ui/uiscreen", parseObjectVisible__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
-INCLUDE_ASM("ui/uiscreen", func_0039CD98__Fv);
+INCLUDE_ASM("ui/uiscreen", parseEventAudio__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
 INCLUDE_ASM("ui/uiscreen", parseEventTrigger__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
@@ -257,7 +324,7 @@ void cUIScreen::parseScreenFocusLose(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, 
 }
 #endif
 
-INCLUDE_ASM("ui/uiscreen", func_0039CE90__Fv);
+INCLUDE_ASM("ui/uiscreen", parseScreenStart__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 
 INCLUDE_ASM("ui/uiscreen", parseScreenEnd__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM

@@ -32,6 +32,8 @@ public:
     bool isActive() const { return mIsActive; }
     unsigned short getCurrentFrameNumber() const { return mCurrentFrameNumber; }
     unsigned short getLastFrameNumber() const { return mLastFrameNumber; }
+    unsigned short getStopFrameNumber() const { return mStopFrameNumber; }
+    signed char getFrameIncrement() const { return mFrameIncrement; }
 
     /* 0x0C */ unsigned short mCurrentFrameNumber;
     /* 0x0E */ unsigned short mLastFrameNumber;
