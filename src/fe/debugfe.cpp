@@ -499,6 +499,29 @@ void cDebugFE::update()
 #endif
 
 INCLUDE_ASM("fe/debugfe", render__8cDebugFE);
+#ifdef SKIP_ASM
+// 91.24%, see docs/problematic_functions.md: the clear colour temporary is built differently.
+bool cDebugFE::render()
+{
+    if (!cGraphicsMan::TheGraphicsMan->IsRenderReady()) {
+        return false;
+    }
+    if (!drawFade()) {
+        cGraphicsMan::TheGraphicsMan->SetScreenClearColour(tRGB(tARGB(1.0f, 0.0f, 0.0f, 0.0f)));
+        cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, -1.0f, 1.0f, false,
+                                                              false);
+        cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
+        cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 3, 0xD);
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(5); // GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA
+        cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
+        HeartBeat.draw(ParticleTID);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(9);
+        ActiveScreen->draw();
+    }
+    cGraphicsMan::TheGraphicsMan->DrawFrame();
+    return true;
+}
+#endif
 
 INCLUDE_RODATA("fe/debugfe", D_0045D4B8);
 

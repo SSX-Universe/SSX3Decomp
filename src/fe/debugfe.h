@@ -51,6 +51,7 @@ public:
 class cHeartBeat {
 public:
     void update();
+    void draw(int textureId);
 
     /* 0x000 */ char Unknown000[0x214];
 };
@@ -92,6 +93,7 @@ public:
     bool loseFocus();
     void load();
     void update();
+    bool render();
 
     // PSP names; the PSP build has one screen.
     /* 0x0C */ cDebugScreen* Screens[2];

@@ -520,3 +520,10 @@ chained assignment, t4Vector constructor, a box or matrix reference, an instance
 copy assignment, ++i. The tail needed t3Vector::operator=(const t4Vector&) (the PSP calls
 t3Vector::operator=(const t3vect&) there).
 
+
+## cDebugFE::render (fe/debugfe, 0x0017FBF0), 91.24%
+`render__8cDebugFE`. Same behaviour. Only the clear colour differs: retail stores the tARGB temporary's zero channels
+with `sw zero`, reloads R into $f20 and uses it for all three tRGB channels and the later 0.0f arguments; ours keeps
+0.0f in a float register while building the temporaries. Tried: tRGB(tARGB(...)) with the by-reference tARGB
+constructor (the PSP's calls), an implicit conversion, tRGB(0, 0, 0) (82.59%), a named tARGB, assigning the four
+tARGB members in several orders (best 92.55%) and a separate tRGB local.
