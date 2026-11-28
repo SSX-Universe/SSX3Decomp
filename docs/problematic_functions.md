@@ -527,3 +527,8 @@ with `sw zero`, reloads R into $f20 and uses it for all three tRGB channels and 
 0.0f in a float register while building the temporaries. Tried: tRGB(tARGB(...)) with the by-reference tARGB
 constructor (the PSP's calls), an implicit conversion, tRGB(0, 0, 0) (82.59%), a named tARGB, assigning the four
 tARGB members in several orders (best 92.55%) and a separate tRGB local.
+## cFEMemCard::callbackConfirmFormatFail (fe/fememcard, `callbackConfirmFormatFail__10cFEMemCard`): 97.94%
+
+Same behaviour. At the sprintf call retail moves the format (v0) to a1 first, then a2 (the device name) and a0
+(the message); ours sets a2, a0, a1. Tried: the nested call, a (const) format local, a locale local,
+getStringByHash written out, locals for each argument, &deviceName[0], the popup type set first (much worse).
