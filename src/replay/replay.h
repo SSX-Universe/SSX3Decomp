@@ -76,6 +76,7 @@ struct tReplayCacheSave {
 class cReplay {
 public:
     void writeInput();
+    bool load(char* data);
     cReplay();
     ~cReplay();
     cReplayFrame* compareHighlights(int player, cReplayFrame* best, bool positive) const;
