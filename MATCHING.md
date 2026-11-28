@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,434 | 22.73% |
+| Matching | 3,435 | 22.74% |
 | Partial | 98 | 0.65% |
-| Not started | 11,575 | 76.62% |
+| Not started | 11,574 | 76.61% |
 | **Total** | **15,107** | |
 
-Code matched: 363,088 of 3,322,488 bytes (10.93%).
+Code matched: 363,248 of 3,322,488 bytes (10.93%).
 
 ## Per-file summary
 
@@ -30,8 +30,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 76 | 1 | 32 | 109 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
+| `ai/rider` | 49 | 1 | 64 | 114 |
 | `inseq/inseq` | 50 | 0 | 61 | 111 |
-| `ai/rider` | 48 | 1 | 65 | 114 |
 | `object/movenode` | 48 | 1 | 12 | 61 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `input/inputparse` | 41 | 4 | 0 | 45 |
@@ -5461,7 +5461,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-48 matching, 1 partial, 65 not started (114 total)
+49 matching, 1 partial, 64 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5482,6 +5482,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::OnInSeqUpdate(cScriptPlayerEntity *, int, float, float, int)` | Matching | 100.00% | 136 |
 | `cRider::setUbersAllowed(int)` | Matching | 100.00% | 24 |
 | `cRider::updateTestSurface` | Matching | 100.00% | 8 |
+| `cRider::getMass(void) const` | Matching | 99.97% | 160 |
 | `cRider::applyBoost(t4Vector const &)` | Matching | 99.96% | 96 |
 | `cRider::cancelRiderTransitions` | Matching | 99.93% | 112 |
 | `cRiderMetrix::buildTrickName(tTrickNameDef &, bool, bool, int, int)` | Matching | 99.82% | 2272 |

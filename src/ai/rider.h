@@ -265,6 +265,7 @@ public:
     bool isVertZoneApplicable();
     void updateDangerLevel();
     void quitEvent();
+    float getMass() const;
     void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int channel, float currFrame, float frameDelta, int flags);
     void DoInSeqAnimUpdate(tSSXFrameActor* frame, float currFrame, float frameDelta, int flags);
     void DoInSeqSoundUpdate(tSSXFrameActor* frame, float currFrame, float frameDelta, int flags);

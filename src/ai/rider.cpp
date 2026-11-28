@@ -14,6 +14,7 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "ai/rider.h"
+#include "be/beintcharacter.h"
 #include "scripter/ssxscriptengine.h"
 #include "path/pathsys.h"
 #include "replay/replaycache.h"
@@ -702,6 +703,16 @@ t4Vector cRider::getHipPosition() const
 INCLUDE_ASM("ai/rider", func_0011FF70);
 
 INCLUDE_ASM("ai/rider", getMass__C6cRider);
+#ifdef SKIP_ASM
+// The rider's weight, scaled up by its collision toughness and by the boost warp.
+float cRider::getMass() const
+{
+    int weight = static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character))->getWeight(AIIndex);
+    float collision = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))
+                          ->getCollisionAttrib(AIIndex, mForcedAttribLevel);
+    return weight * (collision * 1.5003352f + 1.0f) * (BoostWarp * 10.0f + 1.0f);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", getGrabAnimSpeedScale__C6cRider);
 #ifdef SKIP_ASM
