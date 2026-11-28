@@ -73,7 +73,7 @@ public:
     /* 0x1A0 */ char Unknown1A0[0x4];
     /* 0x1A4 */ cKeyboardPopup* mpKeyboard; // PSP 0x118
     /* 0x1A8 */ bool mIsProcessing;
-    /* 0x1AC */ char Unknown1AC[0x4];
+    /* 0x1AC */ bool mIsDone; // PSP 0x11D
     /* 0x1B0 */ bool mIsLoadWait;
     /* 0x1B4 */ bool mIsLoadDoneOK; // PSP 0x11F
     /* 0x1B8 */ char Unknown1B8[0x4];
