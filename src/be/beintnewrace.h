@@ -4,6 +4,7 @@
 #include "common.h"
 #include "be/belibrary.h"
 #include "be/beintplayer.h"
+#include "bx/bxstring.h"
 
 // Back-end interface for setting up a new race. Only the members decompiled so far are declared.
 class cBENewRaceInterface : public cBEInterface {
@@ -19,6 +20,7 @@ public:
     void setGamePath(eBEGamePath path);
     // Returns whether the event belongs to the current game mode.
     bool setGameEvent(eBEGameEvent gameEvent);
+    cBXString getCmdLineTrack() const;
     int getAIRiders_Num() const { return newRace.iNumberAI; }
     void setLocationID(int location) { newRace.iLocationIdx = location; bIsBamLocation = true; }
     void assignPlayer(int player, int rider);
@@ -42,6 +44,7 @@ public:
     static cBENewRaceInterface* instance;
     static cBERaceDB newRace;
     static bool bIsBamLocation;
+    static cBXString commandLineTrack;
 };
 
 #endif /* BE_BEINTNEWRACE_H */
