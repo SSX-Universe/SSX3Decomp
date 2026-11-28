@@ -52,6 +52,12 @@ int cBERewardInterface::getTotalNumPosters() const
 #endif
 
 INCLUDE_ASM("be/beintreward", getTotalNumTradingCards__C18cBERewardInterface);
+#ifdef SKIP_ASM
+int cBERewardInterface::getTotalNumTradingCards() const
+{
+    return getDB()->mNumTradingCards;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getTotalNumConceptArts__C18cBERewardInterface);
 
