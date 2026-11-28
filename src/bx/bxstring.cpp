@@ -1,3 +1,5 @@
+// File name: the July 17 prototype files cBXString's copy-constructor asserts under
+// d:/ssx/code/source/bx/bxstring.cpp (and the class header as ../source/bx/bxstring.h).
 #include "common.h"
 #include "bx/bxstring.h"
 #include "bx/memman.h"
@@ -576,9 +578,23 @@ cBXString cBXString::left(int count) const
 }
 #endif
 
-INCLUDE_ASM("bx/bxstring", func_00319120);
+INCLUDE_ASM("bx/bxstring", spanIncluding__C9cBXStringPCc);
+#ifdef SKIP_ASM
+// The leading characters that are all in chars.
+cBXString cBXString::spanIncluding(const char* chars) const
+{
+    return left(strspn(Str, chars));
+}
+#endif
 
-INCLUDE_ASM("bx/bxstring", func_00319170);
+INCLUDE_ASM("bx/bxstring", spanExcluding__C9cBXStringPCc);
+#ifdef SKIP_ASM
+// The leading characters that are all not in chars.
+cBXString cBXString::spanExcluding(const char* chars) const
+{
+    return left(strcspn(Str, chars));
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", vprintf__9cBXStringPCcPc);
 
@@ -593,7 +609,44 @@ void cBXString::printf(const char* format, ...)
 }
 #endif
 
-INCLUDE_ASM("bx/bxstring", func_003194F0);
+INCLUDE_ASM("bx/bxstring", trimRight__9cBXString);
+#ifdef SKIP_ASM
+// Removes trailing white space.
+void cBXString::trimRight()
+{
+    copyBeforeWrite();
+    char* ch = Str;
+    char* last = 0;
+    while (*ch != 0) {
+        if (isspace(*ch)) {
+            if (last == 0) {
+                last = ch;
+            }
+        } else {
+            last = 0;
+        }
+        ch++;
+    }
+    if (last != 0) {
+        *last = 0;
+        getData()->DataLength = last - Str;
+    }
+}
+#endif
 
-INCLUDE_ASM("bx/bxstring", func_00319578);
+INCLUDE_ASM("bx/bxstring", trimLeft__9cBXString);
+#ifdef SKIP_ASM
+// Removes leading white space.
+void cBXString::trimLeft()
+{
+    copyBeforeWrite();
+    const char* ch = Str;
+    while (isspace(*ch)) {
+        ch++;
+    }
+    int length = getData()->DataLength - (ch - Str);
+    memmove(Str, ch, length + 1);
+    getData()->DataLength = length;
+}
+#endif
 

@@ -42,6 +42,8 @@ public:
     cBXString left(int count) const;
     cBXString mid(int first) const;
     cBXString mid(int first, int count) const;
+    cBXString spanIncluding(const char* chars) const;
+    cBXString spanExcluding(const char* chars) const;
     cBXString right(int count) const;
     void printf(const char* format, ...);
     void vprintf(const char* format, va_list args);
@@ -60,6 +62,8 @@ public:
     void makeLower();
     void replace(char oldCh, char newCh);
     void setAt(int index, char ch);
+    void trimRight();
+    void trimLeft();
     void allocBeforeWrite(int length);
     void release();
     void allocBuffer(int length);
