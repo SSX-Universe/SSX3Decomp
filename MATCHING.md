@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,389 | 22.43% |
-| Partial | 95 | 0.63% |
-| Not started | 11,623 | 76.94% |
+| Matching | 3,395 | 22.47% |
+| Partial | 96 | 0.64% |
+| Not started | 11,616 | 76.89% |
 | **Total** | **15,107** | |
 
-Code matched: 358,560 of 3,322,488 bytes (10.79%).
+Code matched: 360,360 of 3,322,488 bytes (10.85%).
 
 ## Per-file summary
 
@@ -35,18 +35,18 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rider` | 44 | 1 | 69 | 114 |
 | `input/inputparse` | 41 | 4 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
+| `inseq/inseq` | 43 | 0 | 68 | 111 |
 | `replay/replay` | 41 | 2 | 12 | 55 |
-| `inseq/inseq` | 42 | 0 | 69 | 111 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
 | `be/beintplayer` | 33 | 1 | 22 | 56 |
+| `fe/fememcard` | 28 | 6 | 32 | 66 |
 | `fe/fepopup` | 32 | 2 | 48 | 82 |
-| `fe/fememcard` | 27 | 6 | 33 | 66 |
 | `main/gamerender` | 33 | 0 | 61 | 94 |
 | `world/worldcache` | 32 | 1 | 7 | 40 |
 | `ai/ai` | 31 | 1 | 28 | 60 |
+| `fe/fefullkeyboard` | 31 | 0 | 17 | 48 |
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
 | `sound/icepick/worldtriggermanager` | 31 | 0 | 7 | 38 |
-| `fe/fefullkeyboard` | 30 | 0 | 18 | 48 |
 | `animation/animsequencer` | 29 | 0 | 9 | 38 |
 | `wscript/wscriptprocess` | 29 | 0 | 17 | 46 |
 | `object/objnode` | 27 | 0 | 2 | 29 |
@@ -56,11 +56,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/game` | 25 | 0 | 12 | 37 |
 | `main/sectionman` | 22 | 3 | 6 | 31 |
 | `be/beintstat` | 24 | 0 | 23 | 47 |
+| `fe/ovstatemap` | 23 | 1 | 35 | 59 |
 | `network/gamecomm` | 23 | 1 | 13 | 37 |
 | `object/modifierblock` | 24 | 0 | 4 | 28 |
 | `object/particlenode` | 24 | 0 | 1 | 25 |
 | `bx/bxstring` | 22 | 1 | 25 | 48 |
-| `fe/ovstatemap` | 22 | 1 | 36 | 59 |
 | `object/instancenode` | 23 | 0 | 14 | 37 |
 | `path/pathsys` | 23 | 0 | 8 | 31 |
 | `replay/frame` | 21 | 2 | 11 | 34 |
@@ -70,18 +70,18 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/rideranimbase` | 21 | 0 | 12 | 33 |
 | `camera/script/scriptcontroller` | 21 | 0 | 77 | 98 |
 | `fe/ovstatepause` | 21 | 0 | 7 | 28 |
+| `object/splinemodifier` | 19 | 2 | 8 | 29 |
 | `sound/bankmanager` | 21 | 0 | 8 | 29 |
 | `world/worldview` | 19 | 2 | 7 | 28 |
 | `camera/trigger/cameratriggerman` | 20 | 0 | 10 | 30 |
 | `fe/festatebigradio` | 18 | 2 | 14 | 34 |
-| `object/splinemodifier` | 19 | 1 | 9 | 29 |
 | `main/loadscreens` | 19 | 0 | 26 | 45 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `sound/bankmonitor` | 19 | 0 | 17 | 36 |
 | `visualfx/avalanche` | 19 | 0 | 21 | 40 |
 | `world/chunkresolve` | 18 | 1 | 6 | 25 |
 | `be/beintreward` | 18 | 0 | 14 | 32 |
-| `object/flagnode` | 17 | 0 | 10 | 27 |
+| `object/flagnode` | 18 | 0 | 9 | 27 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
 | `camera/race/racecontroller` | 15 | 0 | 2 | 17 |
 | `fe/festateprofile` | 15 | 0 | 3 | 18 |
@@ -123,6 +123,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamestate` | 10 | 0 | 10 | 20 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ui/uiengine` | 10 | 0 | 7 | 17 |
+| `ui/uimenu` | 10 | 0 | 4 | 14 |
 | `visualfx/splashfx` | 9 | 1 | 9 | 19 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `ai/riderhandler` | 9 | 0 | 9 | 18 |
@@ -131,7 +132,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/felocale` | 9 | 0 | 2 | 11 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `ui/uianimation` | 8 | 1 | 3 | 12 |
-| `ui/uimenu` | 9 | 0 | 5 | 14 |
 | `worldpainter/worldpainterman` | 9 | 0 | 9 | 18 |
 | `ai/control/gatecontrol` | 8 | 0 | 0 | 8 |
 | `animation/animmodel` | 8 | 0 | 15 | 23 |
@@ -6646,7 +6646,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fefullkeyboard`
 
-30 matching, 0 partial, 18 not started (48 total)
+31 matching, 0 partial, 17 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6663,6 +6663,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cKeyboardPopup::setIncludeQuickKeyRow(bool)` | Matching | 100.00% | 96 |
 | `cKeyboardPopup::checkAndFixConflict` | Matching | 100.00% | 64 |
 | `cKeyboardPopup::allowSelection(int, bool *)` | Matching | 100.00% | 128 |
+| `cKeyboardPopup::cKeyboardPopup(cUIEngine *, cUIState *, bool, unsigned char)` | Matching | 99.97% | 264 |
 | `cKeyboardPopup::setStatic(unsigned short const *)` | Matching | 99.55% | 176 |
 | `cKeyboardPopup::setInputText(char const *)` | Matching | 98.28% | 232 |
 | `cKeyboardPopup::handleMovementUpFromQuickKeyRow(bool)` | Matching | 98.15% | 216 |
@@ -6699,7 +6700,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fememcard`
 
-27 matching, 6 partial, 33 not started (66 total)
+28 matching, 6 partial, 32 not started (66 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6714,6 +6715,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEMemCard::callbackCardsChecked` | Matching | 99.96% | 224 |
 | `cFEMemCard::callbackWriteUpdate(int)` | Matching | 99.90% | 120 |
 | `cFEMemCard::cFEMemCard(cUIEngine *, int, tOVStateEnum)` | Matching | 99.69% | 128 |
+| `cFEMemCard::onInputBegin(cUIInput *)` | Matching | 98.29% | 280 |
 | `cFEMemCard::onDestroyScreen` | Matching | 98.26% | 232 |
 | `cFEPopupConfirm::cFEPopupConfirm(cUIEngine *, cUIState *, unsigned short *, bool, bool, int, bool, bool)` | Matching | 97.59% | 184 |
 | `cFEMemCard::setMenuHighlight` | Matching | 97.50% | 176 |
@@ -7015,7 +7017,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatemap`
 
-22 matching, 1 partial, 36 not started (59 total)
+23 matching, 1 partial, 35 not started (59 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7026,6 +7028,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_MAP::onDestroyScreen` | Matching | 99.94% | 64 |
 | `cUITemplate_MAP::setupMapPic` | Matching | 99.90% | 200 |
 | `cUITemplate_MAP::setShowInfo(bool)` | Matching | 99.12% | 136 |
+| `cUITemplate_MAP::isMapEventCompleted(tMapLocation, eBEPeakID)` | Matching | 99.07% | 432 |
 | `cOVState_MAP::showIndicators` | Matching | 98.72% | 344 |
 | `cOVState_MAP::cleanupIndicators` | Matching | 98.61% | 288 |
 | `cUITemplate_MAP::setupPeakUnlock` | Matching | 98.57% | 280 |
@@ -7240,7 +7243,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-42 matching, 0 partial, 69 not started (111 total)
+43 matching, 0 partial, 68 not started (111 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7274,6 +7277,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerEntity::cScriptPlayerEntity(void)` | Matching | 92.86% | 56 |
 | `cScriptPlayerChannelSpline::cScriptPlayerChannelSpline(void)` | Matching | 92.14% | 56 |
 | `cScriptPlayerChannelBlock::cScriptPlayerChannelBlock(void)` | Matching | 92.14% | 56 |
+| `cScriptPlayerChannelEvent::cScriptPlayerChannelEvent(void)` | Matching | 92.14% | 56 |
 | `cScriptPlayerChannelObject::cScriptPlayerChannelObject(void)` | Matching | 92.14% | 56 |
 | `cScriptHeap::cScriptHeap(char *, int)` | Matching | 90.00% | 40 |
 | `cScriptPlayerChannelSpline::Stop` | Matching | 90.00% | 40 |
@@ -7926,7 +7930,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/flagnode`
 
-17 matching, 0 partial, 10 not started (27 total)
+18 matching, 0 partial, 9 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7937,6 +7941,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFlagManager::~cFlagManager(void)` | Matching | 100.00% | 144 |
 | `cFlagManager::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
 | `cFlagManager::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
+| `cFlagSet::update` | Matching | 99.98% | 408 |
 | `cFlagManager::update` | Matching | 98.94% | 400 |
 | `cFlagSet::RemoveFlag(tInstanceRecord *)` | Matching | 97.92% | 192 |
 | `cFlagManager::AddFlag(tInstanceRecord *, tFlagState *)` | Matching | 97.83% | 184 |
@@ -8262,7 +8267,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/splinemodifier`
 
-19 matching, 1 partial, 9 not started (29 total)
+19 matching, 2 partial, 8 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8282,6 +8287,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMultiSplineModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 98.00% | 200 |
 | `cMultiSplineModifier::setupOverlapSystem` | Partial | 97.96% | 392 |
 | `cMultiSplineModifier::allocNodes` | Matching | 97.40% | 200 |
+| `cMultiSplineModifier::render` | Partial | 97.08% | 400 |
 | `cSplineModifier::signal(int, float)` | Matching | 96.67% | 120 |
 | `cMultiSplineModifier::getRootTransform(tInstanceRecord *)` | Matching | 96.43% | 112 |
 | `cSplineModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.45% | 88 |
@@ -9607,7 +9613,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uimenu`
 
-9 matching, 0 partial, 5 not started (14 total)
+10 matching, 0 partial, 4 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -9615,6 +9621,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIMenu::setInputMap(char)` | Matching | 100.00% | 80 |
 | `cUIMenu::getNext` | Matching | 100.00% | 248 |
 | `cUIMenu::getPrev` | Matching | 100.00% | 240 |
+| `cUIMenu::onInputChangeItem(unsigned char)` | Matching | 100.00% | 360 |
 | `cUIMenu::findFirstHighlightable(unsigned char)` | Matching | 100.00% | 200 |
 | `cUIMenu::setSelected(cUIThing *, bool)` | Matching | 98.86% | 352 |
 | `cUIMenu::setSelectedByIndex(unsigned char)` | Matching | 98.81% | 336 |
