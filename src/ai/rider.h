@@ -278,6 +278,8 @@ public:
     void cancelRiderTransitions();
     t4Vector getUp() const { return Up; }
     t4Vector getFront() const { return Front; }
+    // Where this rider starts the event (its default start point).
+    t4Vector getEventStartPos();
     unsigned int getAnimFilter() const { return mAnimFilter; }
     cAnimModel* getAnimModel() { return AnimModel; }
     void setMotionState(eMotionState state);

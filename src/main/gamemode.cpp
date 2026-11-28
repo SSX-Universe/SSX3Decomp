@@ -215,4 +215,10 @@ void cGameModeMan::restorePreviousHeat()
 INCLUDE_ASM("main/gamemode", raceFinish__12cGameModeManiPC11tRiderStats);
 
 INCLUDE_ASM("main/gamemode", riderCheckpointHit__12cGameModeManii);
+#ifdef SKIP_ASM
+bool cGameModeMan::riderCheckpointHit(int aiIndex, int checkpoint)
+{
+    return aHandler[iCurrModeHandler]->riderCheckpointHit(aiIndex, checkpoint);
+}
+#endif
 

@@ -85,6 +85,14 @@ tScriptSoundBankInfo* cScriptSoundBankManager::GetBankInfo(int userID)
 #endif
 
 INCLUDE_ASM("scripter/scsndmgr", UnlinkBank__23cScriptSoundBankManagerP20tScriptSoundBankInfo);
+#ifdef SKIP_ASM
+void cScriptSoundBankManager::UnlinkBank(tScriptSoundBankInfo* bankInfo)
+{
+    (*cAudioInterface::bxAudio()->Unknown118)->BANK_UnAttach(bankInfo->bankNum);
+    bankInfo->pData = 0;
+    bankInfo->userID = -1;
+}
+#endif
 
 INCLUDE_ASM("scripter/scsndmgr", GetEmptyBankInfo__23cScriptSoundBankManager);
 #ifdef SKIP_ASM

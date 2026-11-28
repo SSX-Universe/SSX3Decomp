@@ -14,6 +14,7 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "ai/rider.h"
+#include "path/pathsys.h"
 #include "replay/replaycache.h"
 #include "ai/ai.h"
 #include "ai/focusbox.h"
@@ -909,6 +910,18 @@ INCLUDE_ASM("ai/rider", func_00122680);
 INCLUDE_ASM("ai/rider", RenderShadow__6cRider);
 
 INCLUDE_ASM("ai/rider", getEventStartPos__6cRider);
+#ifdef SKIP_ASM
+// GCC 2.x named return value ("return pos"): retail builds the vector straight into the caller's result, which
+// a local plus "return" doesn't reproduce (it builds on the stack and copies with lq/sq).
+t4Vector cRider::getEventStartPos() return pos
+{
+    tPathStartpoint* start = D_004D33A0.getStartpoint(kPATH_START_Default, AIIndex);
+    pos.x = start->Pos.x;
+    pos.y = start->Pos.y;
+    pos.z = start->Pos.z;
+    pos.w = 1.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", func_00122C88);
 

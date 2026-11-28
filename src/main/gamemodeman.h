@@ -10,6 +10,9 @@ public:
     virtual ~cGameModeHandler();
     virtual void init();
     virtual void purge();
+    virtual void unknownSlot4();
+    virtual void unknownSlot5();
+    virtual bool riderCheckpointHit(int aiIndex, int checkpoint); // slot 6
 };
 
 // Runs the current game mode. Only the members used by decompiled code are declared.

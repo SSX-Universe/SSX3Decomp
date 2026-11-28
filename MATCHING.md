@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,419 | 22.63% |
+| Matching | 3,422 | 22.65% |
 | Partial | 97 | 0.64% |
-| Not started | 11,591 | 76.73% |
+| Not started | 11,588 | 76.71% |
 | **Total** | **15,107** | |
 
-Code matched: 361,432 of 3,322,488 bytes (10.88%).
+Code matched: 361,656 of 3,322,488 bytes (10.89%).
 
 ## Per-file summary
 
@@ -32,8 +32,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
 | `object/movenode` | 47 | 1 | 13 | 61 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
+| `ai/rider` | 45 | 1 | 68 | 114 |
 | `inseq/inseq` | 46 | 0 | 65 | 111 |
-| `ai/rider` | 44 | 1 | 69 | 114 |
 | `input/inputparse` | 41 | 4 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `replay/replay` | 41 | 2 | 12 | 55 |
@@ -141,6 +141,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/ssxapp` | 7 | 1 | 9 | 17 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
+| `scripter/scsndmgr` | 8 | 0 | 0 | 8 |
 | `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `ai/focusbox` | 7 | 0 | 0 | 7 |
@@ -148,9 +149,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatetitle` | 7 | 0 | 0 | 7 |
 | `input/padcache` | 7 | 0 | 0 | 7 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
+| `main/gamemode` | 7 | 0 | 3 | 10 |
 | `object/parentmodifier` | 7 | 0 | 0 | 7 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
-| `scripter/scsndmgr` | 7 | 0 | 1 | 8 |
 | `scripter/videngine` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `ui/uivector` | 7 | 0 | 3 | 10 |
@@ -160,7 +161,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintcharacter` | 6 | 0 | 2 | 8 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
-| `main/gamemode` | 6 | 0 | 4 | 10 |
 | `object/railmodifier` | 6 | 0 | 4 | 10 |
 | `object/texflipmodifier` | 5 | 1 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
@@ -5459,7 +5459,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-44 matching, 1 partial, 69 not started (114 total)
+45 matching, 1 partial, 68 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5475,6 +5475,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateSplit6` | Matching | 100.00% | 40 |
 | `cRider::updateSplit7` | Matching | 100.00% | 40 |
 | `cRider::renderShadow` | Matching | 100.00% | 40 |
+| `cRider::getEventStartPos` | Matching | 100.00% | 96 |
 | `cRider::resetForMission` | Matching | 100.00% | 72 |
 | `cRider::setUbersAllowed(int)` | Matching | 100.00% | 24 |
 | `cRider::updateTestSurface` | Matching | 100.00% | 8 |
@@ -7464,11 +7465,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamemode`
 
-6 matching, 0 partial, 4 not started (10 total)
+7 matching, 0 partial, 3 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `GMrand()` | Matching | 100.00% | 32 |
+| `cGameModeMan::riderCheckpointHit(int, int)` | Matching | 100.00% | 64 |
 | `cGameModeMan::purgeGM` | Matching | 99.93% | 120 |
 | `cGameModeMan::initGameMode(int)` | Matching | 99.77% | 344 |
 | `cGameModeMan::restartHeat` | Matching | 99.64% | 112 |
@@ -9123,11 +9125,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scsndmgr`
 
-7 matching, 0 partial, 1 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptSoundBankManager::LinkBank(int, char *, int)` | Matching | 100.00% | 144 |
+| `cScriptSoundBankManager::UnlinkBank(tScriptSoundBankInfo *)` | Matching | 100.00% | 64 |
 | `cScriptSoundBankManager::GetEmptyBankInfo` | Matching | 100.00% | 56 |
 | `cScriptSoundBankManager::cScriptSoundBankManager(int, int, int)` | Matching | 97.80% | 200 |
 | `cScriptSoundBankManager::UnlinkBanksAll` | Matching | 96.88% | 128 |
