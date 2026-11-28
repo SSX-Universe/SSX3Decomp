@@ -1,1 +1,29 @@
-//Known file in project
+#ifndef OBJECT_ANIMCOMBO_H
+#define OBJECT_ANIMCOMBO_H
+
+#include "common.h"
+#include "object/animobject.h"
+
+// The saved state of a combo-animated node (PSP names). Size 0x18.
+class cAnimComboNodeState {
+public:
+    /* 0x00 */ float AnimSpeed2;
+    /* 0x04 */ float CurrTime2;
+    /* 0x08 */ float FromTime2;
+    /* 0x0C */ float ToTime2;
+    /* 0x10 */ float ComboTime;
+    /* 0x14 */ char AnimActive2;
+    /* 0x15 */ char AnimComplete2;
+    /* 0x16 */ char Stop;
+    /* 0x17 */ char StopInPlace;
+};
+
+// An animated object node that combines two animations. Only what decompiled code uses is declared.
+class cAnimComboNode : public cAnimComboNodeState, public cAnimObjectNode {
+public:
+    cAnimComboNode(const int id, cBxReplayFrame* data);
+    virtual ~cAnimComboNode();
+    virtual void loseFocus();
+};
+
+#endif /* OBJECT_ANIMCOMBO_H */
