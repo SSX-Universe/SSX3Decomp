@@ -16,6 +16,8 @@
 #include "replay/frameptr.h"
 #include "be/beintnewrace.h"
 #include "be/be.h"
+#include "be/beintbagt.h"
+#include "ai/rideranim.h"
 
 INCLUDE_ASM("ai/computer", __9cComputerib);
 
@@ -414,6 +416,32 @@ int cComputer::chooseGrabMain(float airTime)
 #endif
 
 INCLUDE_ASM("ai/computer", chooseRandomGrab__9cComputerf);
+#ifdef SKIP_ASM
+// A random plain grab, if there is air time left to hold it; notes when to start and end it.
+int cComputer::chooseRandomGrab(float airTime)
+{
+    mIsUber = false;
+    mIsTweak = false;
+    mGrabStartTime = airTime;
+
+    int grab = AIrand() % 15;
+    cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
+    tAIAnimID anim = bagt->getGrabAnim(getAIIndex(), grab);
+    float speed = getGrabAnimSpeedScale();
+    float grabTime = RiderAnim->getAIAnimEventTime(anim, 2) / speed;
+    float holdTime = RiderAnim->getAIAnimEventTime(anim, 1) / speed;
+
+    if (airTime < grabTime) {
+        return -1;
+    }
+    mGrabEndTime = airTime - grabTime;
+    mHoldToLandTime = grabTime - holdTime;
+    if (grab != -1 && grab < 15) {
+        GrabHistoryCounter[grab]++;
+    }
+    return grab;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", chooseRandomTweakGrab__9cComputerf);
 
