@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,471 | 22.98% |
+| Matching | 3,473 | 22.99% |
 | Partial | 98 | 0.65% |
-| Not started | 11,538 | 76.38% |
+| Not started | 11,536 | 76.36% |
 | **Total** | **15,107** | |
 
-Code matched: 366,568 of 3,322,488 bytes (11.03%).
+Code matched: 366,664 of 3,322,488 bytes (11.04%).
 
 ## Per-file summary
 
@@ -171,6 +171,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/airpredictor` | 5 | 0 | 4 | 9 |
 | `ai/control/railslidecontrol` | 5 | 0 | 2 | 7 |
 | `be/beintbagt` | 5 | 0 | 17 | 22 |
+| `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `bx/cubicspline` | 5 | 0 | 0 | 5 |
 | `bx/memblockman` | 5 | 0 | 1 | 6 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
@@ -193,7 +194,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptmission` | 5 | 0 | 3 | 8 |
 | `ai/control/handplantcontrol` | 3 | 1 | 1 | 5 |
 | `ai/motion/groundmotion` | 4 | 0 | 6 | 10 |
-| `bx/bigfile` | 4 | 0 | 1 | 5 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `camera/cameraalgorithms` | 4 | 0 | 3 | 7 |
 | `intersect/worldsphtree` | 4 | 0 | 1 | 5 |
@@ -227,6 +227,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/airmotion` | 2 | 0 | 1 | 3 |
 | `animation/mdfarchive` | 2 | 0 | 4 | 6 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
+| `bx/bx` | 2 | 0 | 0 | 2 |
 | `camera/race/fromfrontchasealgo` | 2 | 0 | 0 | 2 |
 | `camera/trigger/cameratriggeractions` | 2 | 0 | 0 | 2 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
@@ -591,7 +592,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bestatepost` | 1 | 0 | 1 | 2 |
 | `be/bestatepre` | 1 | 0 | 1 | 2 |
 | `be/bestaterace` | 1 | 0 | 1 | 2 |
-| `bx/bx` | 1 | 0 | 1 | 2 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `fe/fereal` | 1 | 0 | 10 | 11 |
 | `fe/ferider` | 1 | 0 | 12 | 13 |
@@ -6160,13 +6160,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/bigfile`
 
-4 matching, 0 partial, 1 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBigFile::open(char const *, int)` | Matching | 99.91% | 136 |
 | `cBigFile::~cBigFile(void)` | Matching | 94.44% | 72 |
 | `cBigFile::close` | Matching | 94.44% | 72 |
+| `cBigFile::cBigFile(char const *, int)` | Matching | 92.86% | 56 |
 | `cBigFile::cBigFile(void)` | Matching | 83.33% | 24 |
 
 ### `bx/blockman`
@@ -6180,10 +6181,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/bx`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `BXFILE_exists` | Matching | 100.00% | 40 |
 | `BXFILE_sizez(const char*)` | Matching | 92.86% | 56 |
 
 ### `bx/bxstring`

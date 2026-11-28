@@ -14,7 +14,15 @@ cBigFile::cBigFile()
 }
 #endif
 
-INCLUDE_ASM("bx/bigfile", cBigFile_cBigFile1);
+INCLUDE_ASM("bx/bigfile", __8cBigFilePCci);
+#ifdef SKIP_ASM
+cBigFile::cBigFile(const char* name, int memFlags)
+{
+    Handle = -1;
+    Mounted = false;
+    open(name, memFlags);
+}
+#endif
 
 INCLUDE_ASM("bx/bigfile", _$_8cBigFile);
 #ifdef SKIP_ASM

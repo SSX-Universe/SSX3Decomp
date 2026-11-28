@@ -7,6 +7,7 @@
 class cBigFile {
 public:
     cBigFile();
+    cBigFile(const char* name, int memFlags);
     ~cBigFile();
     bool close();
     bool open(const char* name, int memFlags);
