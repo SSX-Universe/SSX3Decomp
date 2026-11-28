@@ -194,7 +194,8 @@ public:
     /* 0x370 */ t4Vector GroundNormal; // PSP 0xF80
     /* 0x380 */ t4Vector LastGroundNormal;
     /* 0x390 */ t4Vector DampGroundNormal;
-    /* 0x3A0 */ char Unknown3A0[0x60];
+    /* 0x3A0 */ t4Vector SlipDir; // PSP 0xFB0
+    /* 0x3B0 */ char Unknown3B0[0x50];
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
     /* 0x420 */ char Unknown420[0x10];
     /* 0x430 */ tResourceID PatchRID; // the ground patch under the rider (PSP 0x1040)
@@ -341,6 +342,10 @@ public:
     void setupBoostWarp(bool unknown1, bool unknown2);
     void setupCrouchBrake(float crouch, float brake);
     void undoRailslideModeOrientation();
+    bool checkForFinishLine();
+    bool checkRailBoardCollisions();
+    void setupLean(float lean);
+    void setupRailBalance(float balance);
     bool isChangeFakieAir();
     void flagEventWipeoutRecover(bool forced);
     bool checkForReset(bool force, eAutoReset reason);
