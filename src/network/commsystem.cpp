@@ -65,6 +65,66 @@ cCommSystem::~cCommSystem()
 INCLUDE_ASM("network/commsystem", cCommSystem_getSignature);
 
 INCLUDE_ASM("network/commsystem", update__11cCommSystem);
+#ifdef SKIP_ASM
+// Runs the connection state machine (the states have no source names): 2 starts connecting, 3 waits until
+// online, 4 waits for a local address and 5 updates the channel. A time-out fails the connection.
+void cCommSystem::update()
+{
+    NetConnIdle();
+    switch (mNetConnState) {
+    case 0:
+    case 1:
+        break;
+    case 2:
+        if (NetConnStatus('onln', 0, 0) == 0) {
+            NetConnConnect(&mNetConns[mActiveNetConn], 0);
+            mNetConnState = 3;
+        }
+        break;
+    case 3: {
+        if (NetConnStatus('onln', 0, 0) && NetConnStatus('host', 0, 0)) {
+            mNetConnState = 4;
+            mNetConnTimeOut = 1800;
+            mInterfaceType = NetConnStatus('type', 0, 0);
+            if (NetConnStatus('bbnd', 0, 0) == 1) {
+                mBroadBand = true;
+            }
+        }
+        int status = NetConnStatus('conn', 0, 0);
+        // A status starting with '-' is an error code.
+        if ((status >> 24) == '-') {
+            netConnFailed(status);
+            mNetConnTimeOut = 0;
+        }
+        break;
+    }
+    case 4: {
+        unsigned int address;
+        netConnLocalAddr(&address);
+        if (address) {
+            mNetConnTimeOut = 0;
+            mNetConnState = 5;
+        }
+        break;
+    }
+    case 5:
+        for (int i = 0; i < 1; i++) {
+            if (mChannels[i]) {
+                mChannels[i]->update();
+            }
+        }
+        break;
+    case 6:
+        break;
+    }
+    if (mNetConnTimeOut > 0) {
+        if (--mNetConnTimeOut <= 0) {
+            netConnFailed('time');
+            mNetConnTimeOut = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("network/commsystem", openDSockChannel__11cCommSystemPCcUsbi);
 #ifdef SKIP_ASM
