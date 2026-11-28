@@ -1780,6 +1780,25 @@ void cExpandMenuItem::onChange(cMenuItem* item)
 INCLUDE_ASM("util/menu", preRender__15cExpandMenuItem);
 
 INCLUDE_ASM("util/menu", render__15cExpandMenuItemRC5tRect);
+#ifdef SKIP_ASM
+// Stacks the lines of the list: the title always, and all of them (indented) while the item has the focus.
+void cExpandMenuItem::render(const tRect& rect)
+{
+    tRect line = rect;
+    for (int i = 0; i < ExpandMenu.NumItems; i++) {
+        if (ExpandMenu.Items[i]->isActive()) {
+            if (this == getMenu().getFocusItem() || ExpandMenu.Items[i] == Title) {
+                int indent = ExpandMenu.Items[i] == Title ? 0 : 20;
+                ItemRect[i].X = line.X + indent;
+                ItemRect[i].Y = line.Y;
+                ItemRect[i].W = line.W - indent;
+                ExpandMenu.Items[i]->render(ItemRect[i]);
+                line.Y += ItemRect[i].H;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", gainFocus__15cExpandMenuItem12tMIGainFocus);
 #ifdef SKIP_ASM
