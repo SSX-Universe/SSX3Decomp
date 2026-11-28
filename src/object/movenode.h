@@ -93,6 +93,9 @@ public:
     void addEffectModifier(cEffectModifier* modifier);
     void addTransformModifier(cTransformModifier* modifier);
 
+    // cInstanceNode slots 24 and 25.
+    virtual const t4Matrix* getRootTransform();
+    virtual const t4Matrix* getRootTransform(tInstanceRecord* instance);
     virtual const t4Matrix* getInstAnimMats(tInstanceRecord* instance);
     virtual void signal(int signal, float value);
     virtual void update();
