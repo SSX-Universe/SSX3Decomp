@@ -268,6 +268,7 @@ public:
     void updateLegIK();
     float getTotalPathDistance() const;
     int estimateFinishScore();
+    int estimateFinishTick();
     float getMass() const;
     void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int channel, float currFrame, float frameDelta, int flags);
     void DoInSeqAnimUpdate(tSSXFrameActor* frame, float currFrame, float frameDelta, int flags);
@@ -316,6 +317,8 @@ public:
     void flagEventMissionStart();
     void flagEventReaction(eReactionType type, float delay);
     void flagEventPathCheckpoint(const tPathCheckpoint* checkpoint);
+    void flagEventBump(cRider* other);
+    void flagEventBumpKnockdown(cRider* other);
     void setupBoostWarp(bool unknown1, bool unknown2);
     void setupCrouchBrake(float crouch, float brake);
     void undoRailslideModeOrientation();

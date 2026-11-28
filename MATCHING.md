@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,488 | 23.09% |
+| Matching | 3,491 | 23.11% |
 | Partial | 96 | 0.64% |
-| Not started | 11,523 | 76.28% |
+| Not started | 11,520 | 76.26% |
 | **Total** | **15,107** | |
 
-Code matched: 368,584 of 3,322,488 bytes (11.09%).
+Code matched: 369,184 of 3,322,488 bytes (11.11%).
 
 ## Per-file summary
 
@@ -30,7 +30,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 76 | 1 | 32 | 109 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
-| `ai/rider` | 51 | 1 | 62 | 114 |
+| `ai/rider` | 52 | 1 | 61 | 114 |
 | `inseq/inseq` | 50 | 0 | 61 | 111 |
 | `object/movenode` | 48 | 1 | 12 | 61 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
@@ -48,10 +48,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fefullkeyboard` | 31 | 0 | 17 | 48 |
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
 | `sound/icepick/worldtriggermanager` | 31 | 0 | 7 | 38 |
+| `ai/computer` | 30 | 0 | 45 | 75 |
 | `animation/animsequencer` | 29 | 0 | 9 | 38 |
 | `render/particle` | 27 | 2 | 17 | 46 |
 | `wscript/wscriptprocess` | 29 | 0 | 17 | 46 |
-| `ai/computer` | 28 | 0 | 47 | 75 |
 | `main/sectionman` | 27 | 1 | 3 | 31 |
 | `object/objnode` | 27 | 0 | 2 | 29 |
 | `ai/rideranim` | 26 | 0 | 8 | 34 |
@@ -5187,7 +5187,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/computer`
 
-28 matching, 0 partial, 47 not started (75 total)
+30 matching, 0 partial, 45 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5207,6 +5207,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::setupRecklessCrouch(tCruiseCmd &)` | Matching | 99.94% | 144 |
 | `cComputer::getRival` | Matching | 99.94% | 64 |
 | `cComputer::setupPrewindState(bool, bool, bool, bool)` | Matching | 98.44% | 256 |
+| `cRider::flagEventBump(cRider *)` | Matching | 97.92% | 192 |
+| `cRider::flagEventBumpKnockdown(cRider *)` | Matching | 97.92% | 192 |
 | `cComputer::updateRiderPathDifficulty(int, int)` | Matching | 97.38% | 168 |
 | `cComputer::shouldRiderTweak` | Matching | 97.37% | 152 |
 | `cComputer::shouldRiderGrab` | Matching | 97.37% | 152 |
@@ -5463,7 +5465,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-51 matching, 1 partial, 62 not started (114 total)
+52 matching, 1 partial, 61 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5484,6 +5486,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::OnInSeqUpdate(cScriptPlayerEntity *, int, float, float, int)` | Matching | 100.00% | 136 |
 | `cRider::setUbersAllowed(int)` | Matching | 100.00% | 24 |
 | `cRider::updateTestSurface` | Matching | 100.00% | 8 |
+| `cRider::estimateFinishTick` | Matching | 99.98% | 216 |
 | `cRider::getMass(void) const` | Matching | 99.97% | 160 |
 | `cRider::applyBoost(t4Vector const &)` | Matching | 99.96% | 96 |
 | `cRider::cancelRiderTransitions` | Matching | 99.93% | 112 |

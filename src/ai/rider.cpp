@@ -988,6 +988,18 @@ void cRider::updateDangerLevel()
 #endif
 
 INCLUDE_ASM("ai/rider", estimateFinishTick__6cRider);
+#ifdef SKIP_ASM
+// The tick the rider should finish on at its average speed so far (at least 30 less its AI index per tick).
+int cRider::estimateFinishTick()
+{
+    int tick = SSXApp->getGame()->getAI()->getEventTimerTick();
+    float rate = (getTotalPathDistance() - DistanceLeft) / tick;
+    if (rate < 30.0f - getAIIndex()) {
+        rate = 30.0f - getAIIndex();
+    }
+    return tick + static_cast<int>(DistanceLeft / rate);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", estimateFinishScore__6cRider);
 #ifdef SKIP_ASM

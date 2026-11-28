@@ -57,6 +57,7 @@ class cAI {
 public:
     tAIState getAIState() const { return CurrentAIState; }
     int getEndOfRaceTimer() const { return EndOfRaceTimer; }
+    int getEventTimerTick() const { return EventTimerTick; }
     int getRaceTimeElapsed() const { return (int)(EventTimerTick * (1.0f / 60.0f)); }
     int getCountdownTicksLeft() const { return CountdownTicksLeft; }
 

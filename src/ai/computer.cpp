@@ -3,6 +3,9 @@
 #include "replay/replaycache.h"
 #include "ai/ridermetrix.h"
 #include "ai/computer.h"
+#include "sound/ssxaudio.h"
+#include "sound/audiointerface.h"
+#include "be/beintaggression.h"
 #include "be/berules.h"
 #include "ai/rider.h"
 #include "path/pathsys.h"
@@ -507,8 +510,25 @@ void cRider::flagEventReaction(eReactionType type, float delay)
 INCLUDE_ASM("ai/computer", flagEventBoostPowerUp__6cRiderfi);
 
 INCLUDE_ASM("ai/computer", flagEventBump__6cRiderP6cRider);
+#ifdef SKIP_ASM
+// This rider was bumped by other.
+void cRider::flagEventBump(cRider* other)
+{
+    cAudioInterface::bxAudio()->RiderCollision(this, other);
+    cAudioInterface::bxAudio()->func_002A0A30(other, this, 1, 0);
+    cBEAggressionInterface::getThis()->applyAggression(other->getAIIndex(), getAIIndex(), kAGG_MILDCONTACT);
+}
+#endif
 
 INCLUDE_ASM("ai/computer", flagEventBumpKnockdown__6cRiderP6cRider);
+#ifdef SKIP_ASM
+void cRider::flagEventBumpKnockdown(cRider* other)
+{
+    cAudioInterface::bxAudio()->RiderCollision(this, other);
+    cAudioInterface::bxAudio()->func_002A0A30(other, this, 1, 1);
+    cBEAggressionInterface::getThis()->applyAggression(other->getAIIndex(), getAIIndex(), kAGG_MODCONTACT);
+}
+#endif
 
 INCLUDE_ASM("ai/computer", func_0010E3A8);
 

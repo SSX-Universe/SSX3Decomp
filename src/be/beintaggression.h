@@ -6,12 +6,22 @@
 
 // Back-end interface for how riders feel about each other. Size 0x10: unlike the PSP build, the PS2 object has
 // no data of its own. Only the members decompiled so far are declared.
+// How hard one rider hit another (PSP names).
+enum eBEAggBehaviors {
+    kAGG_MILDCONTACT = 0,
+    kAGG_MODCONTACT = 1,
+    kAGG_HARDCONTACT = 2,
+    kAGG_BERTUZZI = 3,
+    kAGG_NUMBEHAVIORS = 4,
+};
+
 class cBEAggressionInterface : public cBEInterface {
 public:
     cBEAggressionInterface() : cBEInterface(kNoInit) {}
     virtual void submit();
     virtual void discard();
     static cBEAggressionInterface* getThis();
+    void applyAggression(int attacker, int victim, eBEAggBehaviors behavior);
 
     static cBEAggressionInterface* instance;
 };
