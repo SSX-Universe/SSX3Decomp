@@ -250,6 +250,7 @@ public:
     void setVelocity(const t4Vector& velocity) { Velocity = velocity; }
     int getLaunchDelaySecs() { return mLaunchDelaySecs; }
     bool isLocal() const { return Local; }
+    bool isLocalHuman() const { return Human && Local; } // PSP inline
     bool isUberGrabAllowed() { return (UbersAllowed & 1) != 0; }
     bool isFinishedRace() const { return PostFinishSec >= 10.0f; }
     void setDidNotFinish(bool didNotFinish) { DidNotFinish = didNotFinish; }

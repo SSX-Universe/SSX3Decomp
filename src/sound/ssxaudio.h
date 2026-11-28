@@ -147,7 +147,9 @@ public:
     /* 0x59E8 */ char Unknown59E8[0x5C8];
     /* 0x5FB0 */ bool mSFXPaused;
     /* 0x5FB4 */ bool mAudioPaused;
-    /* 0x5FB8 */ char Unknown5FB8[0xBC];
+    /* 0x5FB8 */ char Unknown5FB8[0x24];
+    /* 0x5FDC */ int mUberSpinHandle; // PSP 0x7B8
+    /* 0x5FE0 */ char Unknown5FE0[0x94];
     /* 0x6074 */ float Unknown6074; // the fade time it stops with
     /* 0x6078 */ int Unknown6078;
     /* 0x607C */ char Unknown607C[0x4];
