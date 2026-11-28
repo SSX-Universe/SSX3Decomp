@@ -60,3 +60,9 @@ void cAirPredictor::initLaunch(const t4Vector& launchPos, const t4Vector& launch
 }
 #endif
 
+INCLUDE_ASM("ai/airpredictor", updateFlightPath__13cAirPredictorfR8t4VectorT2);
+
+INCLUDE_ASM("ai/airpredictor", func_00113998);
+
+INCLUDE_ASM("ai/airpredictor", func_001139A0);
+

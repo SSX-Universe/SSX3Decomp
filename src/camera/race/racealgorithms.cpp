@@ -5,6 +5,8 @@
 #include "ai/rider.h"
 #include "ai/ai.h"
 
+INCLUDE_ASM("camera/race/racealgorithms", setTarget__15cChaseAlgorithmP18cRiderCameraTarget);
+
 INCLUDE_ASM("camera/race/racealgorithms", __21cLookAtChaseAlgorithm);
 
 INCLUDE_ASM("camera/race/racealgorithms", _$_21cLookAtChaseAlgorithm);

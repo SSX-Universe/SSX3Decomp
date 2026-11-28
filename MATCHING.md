@@ -16,7 +16,7 @@ Snapshot as of 2026-11-28.
 | Not started | 11,702 | 77.46% |
 | **Total** | **15,107** | |
 
-Code matched: 337,896 of 3,322,456 bytes (10.17%).
+Code matched: 337,896 of 3,322,488 bytes (10.17%).
 
 ## Per-file summary
 
@@ -65,7 +65,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiscreen` | 23 | 0 | 15 | 38 |
 | `be/beintnewrace` | 22 | 0 | 8 | 30 |
 | `path/pathsys` | 22 | 0 | 9 | 31 |
-| `replay/frame` | 20 | 2 | 10 | 32 |
+| `replay/frame` | 20 | 2 | 12 | 34 |
 | `sound/ssxAudio` | 22 | 0 | 61 | 83 |
 | `sound/bankmanager` | 21 | 0 | 8 | 29 |
 | `world/worldview` | 19 | 2 | 7 | 28 |
@@ -102,14 +102,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstates` | 12 | 1 | 24 | 37 |
 | `luno/lunotable` | 12 | 1 | 12 | 25 |
 | `ui/uidef` | 12 | 1 | 2 | 15 |
+| `ui/uistatestack` | 11 | 2 | 9 | 22 |
 | `ai/control/spincontrol` | 10 | 2 | 5 | 17 |
 | `bx/dlmall` | 11 | 1 | 19 | 31 |
-| `camera/race/racealgorithms` | 11 | 1 | 35 | 47 |
+| `camera/race/racealgorithms` | 11 | 1 | 36 | 48 |
 | `object/effectmodifier` | 12 | 0 | 12 | 24 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `replay/playbackman` | 12 | 0 | 8 | 20 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
-| `ui/uistatestack` | 10 | 2 | 3 | 15 |
 | `camera/trigger/cameratriggervolumes` | 11 | 0 | 41 | 52 |
 | `fe/feasyncfile` | 11 | 0 | 3 | 14 |
 | `render/font` | 11 | 0 | 10 | 21 |
@@ -164,7 +164,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/cutscenetransitionman` | 6 | 0 | 2 | 8 |
 | `visualfx/worldlightman` | 6 | 0 | 6 | 12 |
 | `worldpainter/worldpainterquery` | 6 | 0 | 105 | 111 |
-| `ai/airpredictor` | 5 | 0 | 1 | 6 |
+| `ai/airpredictor` | 5 | 0 | 4 | 9 |
 | `ai/control/railslidecontrol` | 5 | 0 | 2 | 7 |
 | `bx/memblockman` | 5 | 0 | 1 | 6 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
@@ -182,14 +182,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `ui/uitextscroll` | 5 | 0 | 4 | 9 |
 | `world/wscriptcache` | 5 | 0 | 3 | 8 |
-| `wscript/wscriptmission` | 5 | 0 | 0 | 5 |
+| `wscript/wscriptmission` | 5 | 0 | 3 | 8 |
 | `ai/control/handplantcontrol` | 3 | 1 | 1 | 5 |
 | `be/beintbagt` | 4 | 0 | 18 | 22 |
 | `bx/bigfile` | 4 | 0 | 1 | 5 |
-| `bx/cubicspline` | 4 | 0 | 0 | 4 |
+| `bx/cubicspline` | 4 | 0 | 1 | 5 |
 | `bx/hashname` | 4 | 0 | 2 | 6 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
-| `camera/cameraalgorithms` | 4 | 0 | 2 | 6 |
+| `camera/cameraalgorithms` | 4 | 0 | 3 | 7 |
 | `fe/festateoptions` | 4 | 0 | 56 | 60 |
 | `fe/ovstatelodge` | 4 | 0 | 1 | 5 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
@@ -552,7 +552,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00396918` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396920` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00396958` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0039ECA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE8` | 1 | 0 | 0 | 1 |
@@ -583,7 +582,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/bedbreward` | 1 | 0 | 4 | 5 |
 | `be/beintaggression` | 1 | 0 | 0 | 1 |
 | `be/beintsavefile` | 1 | 0 | 11 | 12 |
-| `be/beprofilelib` | 1 | 0 | 0 | 1 |
+| `be/beprofilelib` | 1 | 0 | 2 | 3 |
 | `be/bestatepost` | 1 | 0 | 1 | 2 |
 | `be/bestatepre` | 1 | 0 | 1 | 2 |
 | `be/bestaterace` | 1 | 0 | 1 | 2 |
@@ -748,10 +747,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 17 not started (17 total)
 
-### `14648`
-
-0 matching, 0 partial, 3 not started (3 total)
-
 ### `146698`
 
 0 matching, 0 partial, 3 not started (3 total)
@@ -875,14 +870,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 ### `16D420`
 
 0 matching, 0 partial, 4 not started (4 total)
-
-### `16E5E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `16F8E0`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `171D0`
 
@@ -1264,10 +1251,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 3 not started (3 total)
 
-### `208308`
-
-0 matching, 0 partial, 3 not started (3 total)
-
 ### `20D820`
 
 0 matching, 0 partial, 48 not started (48 total)
@@ -1338,7 +1321,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `21E5A8`
 
-0 matching, 0 partial, 3 not started (3 total)
+0 matching, 0 partial, 2 not started (2 total)
 
 ### `21E7E0`
 
@@ -1814,11 +1797,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `29F510`
 
-0 matching, 0 partial, 13 not started (13 total)
-
-### `29FCB0`
-
-0 matching, 0 partial, 2 not started (2 total)
+0 matching, 0 partial, 9 not started (9 total)
 
 ### `2A0AE8`
 
@@ -2158,7 +2137,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `56AB0`
 
-0 matching, 0 partial, 17 not started (17 total)
+0 matching, 0 partial, 15 not started (15 total)
 
 ### `57950`
 
@@ -2200,13 +2179,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 26 not started (26 total)
 
-### `60FF0`
+### `61028`
 
-0 matching, 0 partial, 35 not started (35 total)
+0 matching, 0 partial, 34 not started (34 total)
 
 ### `63258`
 
-0 matching, 0 partial, 4 not started (4 total)
+0 matching, 0 partial, 3 not started (3 total)
 
 ### `6A518`
 
@@ -4956,14 +4935,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00396958()` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_0039ECA8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0039ECA8()` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_003A4DD8`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -5188,7 +5159,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/airpredictor`
 
-5 matching, 0 partial, 1 not started (6 total)
+5 matching, 0 partial, 4 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6098,7 +6069,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beprofilelib`
 
-1 matching, 0 partial, 0 not started (1 total)
+1 matching, 0 partial, 2 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6215,7 +6186,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/cubicspline`
 
-4 matching, 0 partial, 0 not started (4 total)
+4 matching, 0 partial, 1 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6353,7 +6324,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/cameraalgorithms`
 
-4 matching, 0 partial, 2 not started (6 total)
+4 matching, 0 partial, 3 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6394,7 +6365,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/racealgorithms`
 
-11 matching, 1 partial, 35 not started (47 total)
+11 matching, 1 partial, 36 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8548,7 +8519,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/frame`
 
-20 matching, 2 partial, 10 not started (32 total)
+20 matching, 2 partial, 12 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -9644,10 +9615,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uistatestack`
 
-10 matching, 2 partial, 3 not started (15 total)
+11 matching, 2 partial, 9 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_0039ECA8()` | Matching | 100.00% | 8 |
 | `cUIStateStack::pushExplicit(cUIState *)` | Matching | 100.00% | 88 |
 | `cUIStateStack::pushPopup(cUIState *)` | Matching | 100.00% | 144 |
 | `cUIStateStack::push(cUIState *)` | Matching | 100.00% | 192 |
@@ -10497,7 +10469,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptmission`
 
-5 matching, 0 partial, 0 not started (5 total)
+5 matching, 0 partial, 3 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

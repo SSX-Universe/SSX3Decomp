@@ -2,6 +2,8 @@
 #include "bx/cubicspline.h"
 #include "bx/memman.h"
 
+INCLUDE_ASM("bx/cubicspline", _$_23cCubicSplineInterpolant);
+
 INCLUDE_ASM("bx/cubicspline", initCommon__23cCubicSplineInterpolanti);
 #ifdef SKIP_ASM
 // Allocates the splines between numSplines points.

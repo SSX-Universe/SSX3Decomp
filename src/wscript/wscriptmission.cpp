@@ -62,3 +62,9 @@ void cWScriptMission::missionRestart()
 
 INCLUDE_RODATA("wscript/wscriptmission", _vt$15cWScriptMission);
 
+INCLUDE_ASM("wscript/wscriptmission", func_00307308__15cWScriptMission);
+
+INCLUDE_ASM("wscript/wscriptmission", func_003074C0__15cWScriptMission);
+
+INCLUDE_ASM("wscript/wscriptmission", func_00307568__15cWScriptMission);
+

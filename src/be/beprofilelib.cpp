@@ -2,6 +2,10 @@
 #include "be/belibrary.h"
 #include "realmem.h"
 
+INCLUDE_ASM("be/beprofilelib", func_001567B8__13cBEProfileLibi);
+
+INCLUDE_ASM("be/beprofilelib", func_00156810);
+
 INCLUDE_ASM("be/beprofilelib", copy__13cBEProfileLibPC13cBEProfileLib);
 #ifdef SKIP_ASM
 void cBEProfileLib::copy(const cBEProfileLib* source)

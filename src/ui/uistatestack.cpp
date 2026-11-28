@@ -2,6 +2,23 @@
 #include "ui/uistatestack.h"
 #include "ui/uistate.h"
 
+INCLUDE_ASM("ui/uistatestack", _$_13cUIStateStack);
+
+INCLUDE_ASM("ui/uistatestack", func_0039EA90);
+
+INCLUDE_ASM("ui/uistatestack", func_0039EB60);
+
+INCLUDE_ASM("ui/uistatestack", func_0039EBE0);
+
+INCLUDE_ASM("ui/uistatestack", func_0039ECA8__Fv);
+#ifdef SKIP_ASM
+void func_0039ECA8() {}
+#endif
+
+INCLUDE_ASM("ui/uistatestack", func_0039ECB0);
+
+INCLUDE_ASM("ui/uistatestack", func_0039F100);
+
 INCLUDE_ASM("ui/uistatestack", pop__13cUIStateStacki);
 #ifdef SKIP_ASM
 // 85%: the two bit-field masks are loaded after the first null test instead of before the loop. See

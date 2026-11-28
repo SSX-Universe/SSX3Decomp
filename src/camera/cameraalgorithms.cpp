@@ -39,3 +39,5 @@ cEditorCameraAlgorithm::cEditorCameraAlgorithm()
 }
 #endif
 
+INCLUDE_ASM("camera/cameraalgorithms", __15cCameraJitterer);
+

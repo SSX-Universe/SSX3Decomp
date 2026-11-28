@@ -49,6 +49,8 @@ public:
 class bxSphereTree : public SphereTree {
 public:
     bxSphereTree& operator=(const bxSphereTree& other);
+    // Reads the tree from data; returns the number of bytes read (0 if data is null).
+    int Load(unsigned char* data, int size);
 
     /* 0xC0 */ tSphTreeInfo staticInfo;
 };

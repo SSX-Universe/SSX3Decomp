@@ -66,7 +66,6 @@ segments:
       - [0x10cd8, cpp, ai/riderhandler]
       - [0x13180, asm]
       - [0x14138, cpp, ai/airpredictor]
-      - [0x14648, asm]
       - [0x14a98, cpp, _Unknown/func_00113A98]  # needs to be sorted
       - [0x14aa0, asm]
       - [0x14b10, cpp, ai/aistate]
@@ -182,7 +181,7 @@ segments:
       - [0x56aa0, cpp, _Unknown/func_00155AA0]  # needs to be sorted
       - [0x56aa8, cpp, _Unknown/func_00155AA8]  # needs to be sorted
       - [0x56ab0, asm]
-      - [0x57858, cpp, be/beprofilelib]
+      - [0x577b8, cpp, be/beprofilelib]
       - [0x57950, asm]
       - [0x58390, cpp, be/beintreward]
       - [0x59618, asm]
@@ -213,10 +212,10 @@ segments:
       - [0x5e698, cpp, camera/camera]
       - [0x60568, asm]
       - [0x60938, cpp, camera/cameraalgorithms]
-      - [0x60ff0, asm]
+      - [0x61028, asm]
       - [0x62950, cpp, camera/race/racecontroller]
       - [0x63258, asm]
-      - [0x63318, cpp, camera/race/racealgorithms]
+      - [0x63310, cpp, camera/race/racealgorithms]
       - [0x68de8, cpp, camera/script/scriptcontroller]
       - [0x6a518, asm]
       - [0x6acf8, cpp, camera/script/scriptalgorithms]
@@ -489,9 +488,7 @@ segments:
       - [0x16d420, asm]
       - [0x16d458, cpp, replay/playbackman]
       - [0x16e0a0, cpp, replay/replaycache]
-      - [0x16e5e8, asm]
-      - [0x16e628, cpp, replay/frame]
-      - [0x16f8e0, asm]
+      - [0x16e5e8, cpp, replay/frame]
       - [0x16f908, cpp, replay/frameptr]
       - [0x16fd98, cpp, replay/replay]
       - [0x171e68, asm]
@@ -721,7 +718,6 @@ segments:
       - [0x1ffe98, cpp, wscript/wscriptfunc]
       - [0x207cb0, asm]
       - [0x208128, cpp, wscript/wscriptmission]
-      - [0x208308, asm]
       - [0x208598, cpp, wscript/wscriptprocess]
       - [0x2097d0, cpp, wscript/wscriptman]
       - [0x20d820, asm]
@@ -767,7 +763,7 @@ segments:
       - [0x21c088, cpp, bx/math3d]
       - [0x21d350, cpp, bx/md5]
       - [0x21e5a8, asm]
-      - [0x21e660, cpp, bx/cubicspline]
+      - [0x21e618, cpp, bx/cubicspline]
       - [0x21e7e0, asm]
       - [0x21f1d8, cpp, bx/dlmall]
       - [0x2210e0, cpp, _Unknown/func_003200E0]  # needs to be sorted
@@ -1090,9 +1086,7 @@ segments:
       - [0x29f2a0, asm]
       - [0x29f508, cpp, _Unknown/cUIState_onInputAlways]  # needs to be sorted
       - [0x29f510, asm]
-      - [0x29fca8, cpp, _Unknown/func_0039ECA8]  # needs to be sorted
-      - [0x29fcb0, asm]
-      - [0x2a0190, cpp, ui/uistatestack]
+      - [0x29f9d8, cpp, ui/uistatestack]
       - [0x2a0ae8, asm]
       - [0x2a0b30, cpp, ui/uithing]
       - [0x2a1348, cpp, ui/uitext]

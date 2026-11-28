@@ -5,6 +5,8 @@
 #include "replay/frame.h"
 #include "realmem.h"
 
+INCLUDE_ASM("replay/frame", __12cReplayFrame);
+
 INCLUDE_ASM("replay/frame", clearFrame__12cReplayFrame);
 #ifdef SKIP_ASM
 void cReplayFrame::clearFrame()
@@ -359,4 +361,6 @@ bool cReplayHighlight::setRanking(const tRiderStats* stats, bool landed)
     return true;
 }
 #endif
+
+INCLUDE_ASM("replay/frame", func_0026E8E0);
 

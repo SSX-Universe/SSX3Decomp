@@ -17,7 +17,7 @@ bxSphereTree& bxSphereTree::operator=(const bxSphereTree& other)
 }
 #endif
 
-INCLUDE_ASM("intersect/bxtree", func_00327DA8);
+INCLUDE_ASM("intersect/bxtree", Load__12bxSphereTreePUci);
 
 INCLUDE_ASM("intersect/bxtree", func_00327F18);
 
