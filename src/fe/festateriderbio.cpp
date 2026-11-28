@@ -9,6 +9,7 @@
 #include "ui/uilistbox.h"
 #include "be/beintplayer.h"
 #include <stdio.h>
+#include "ui/uitext.h"
 
 INCLUDE_ASM("fe/festateriderbio", onCreateScreen__16cFEStateRiderBio);
 #ifdef SKIP_ASM
@@ -40,7 +41,43 @@ INCLUDE_ASM("fe/festateriderbio", func_00190A08__16cFEStateRiderBio);
 
 INCLUDE_ASM("fe/festateriderbio", func_00190CD8__16cFEStateRiderBio);
 
-INCLUDE_ASM("fe/festateriderbio", cFEStateRiderBio_fillDNAInfo);
+INCLUDE_ASM("fe/festateriderbio", fillDNAInfo__16cFEStateRiderBio);
+#ifdef SKIP_ASM
+// Fills the eight lines of the DNA page for the chosen rider.
+void cFEStateRiderBio::fillDNAInfo()
+{
+    const char* stringIDs[10][8] = {
+        {"kT_DNA1Moby", "kT_DNA2Moby", "kT_DNA3Moby", "kT_DNA4Moby",
+         "kT_DNA5Moby", "kT_DNA6Moby", "kT_DNA7Moby", "kT_DNA8Moby"},
+        {"kT_DNA1Kaori", "kT_DNA2Kaori", "kT_DNA3Kaori", "kT_DNA4Kaori",
+         "kT_DNA5Kaori", "kT_DNA6Kaori", "kT_DNA7Kaori", "kT_DNA8Kaori"},
+        {"kT_DNA1Allegra", "kT_DNA2Allegra", "kT_DNA3Allegra", "kT_DNA4Allegra",
+         "kT_DNA5Allegra", "kT_DNA6Allegra", "kT_DNA7Allegra", "kT_DNA8Allegra"},
+        {"kT_DNA1Mac", "kT_DNA2Mac", "kT_DNA3Mac", "kT_DNA4Mac",
+         "kT_DNA5Mac", "kT_DNA6Mac", "kT_DNA7Mac", "kT_DNA8Mac"},
+        {"kT_DNA1Zoe", "kT_DNA2Zoe", "kT_DNA3Zoe", "kT_DNA4Zoe",
+         "kT_DNA5Zoe", "kT_DNA6Zoe", "kT_DNA7Zoe", "kT_DNA8Zoe"},
+        {"kT_DNA1Griff", "kT_DNA2Griff", "kT_DNA3Griff", "kT_DNA4Griff",
+         "kT_DNA5Griff", "kT_DNA6Griff", "kT_DNA7Griff", "kT_DNA8Griff"},
+        {"kT_DNA1Elise", "kT_DNA2Elise", "kT_DNA3Elise", "kT_DNA4Elise",
+         "kT_DNA5Elise", "kT_DNA6Elise", "kT_DNA7Elise", "kT_DNA8Elise"},
+        {"kT_DNA1Nate", "kT_DNA2Nate", "kT_DNA3Nate", "kT_DNA4Nate",
+         "kT_DNA5Nate", "kT_DNA6Nate", "kT_DNA7Nate", "kT_DNA8Nate"},
+        {"kT_DNA1Psymon", "kT_DNA2Psymon", "kT_DNA3Psymon", "kT_DNA4Psymon",
+         "kT_DNA5Psymon", "kT_DNA6Psymon", "kT_DNA7Psymon", "kT_DNA8Psymon"},
+        {"kT_DNA1Viggo", "kT_DNA2Viggo", "kT_DNA3Viggo", "kT_DNA4Viggo",
+         "kT_DNA5Viggo", "kT_DNA6Viggo", "kT_DNA7Viggo", "kT_DNA8Viggo"},
+    };
+    for (int i = 0; i < 8; i++) {
+        char textName[16];
+        sprintf(textName, "DNA%d", i + 1);
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(textName)));
+        if (text) {
+            text->setUnicodeStringByID(GetHashValue32(stringIDs[mCharID][i]));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateriderbio", cFEStateRiderBio_fillFavesInfo);
 
