@@ -67,6 +67,7 @@ public:
         void clear(int event);
         void clearJustChanged() { IsJustChanged = 0; }
         bool isSet(int event);
+        bool isJustChanged(int event);
 
         /* 0x0 */ unsigned long IsSet; // 64-bit on the EE
         /* 0x8 */ unsigned long IsJustChanged; // 64-bit on the EE
