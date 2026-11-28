@@ -17,7 +17,10 @@ class cBEUserAwards {
 public:
     void clear();
 
-    char Unknown000[0x174]; // clear() zeroes all of it
+    // clear() zeroes all of it (the PSP's tUserAwardsData).
+    /* 0x000 */ char Unknown000[0x4];
+    /* 0x004 */ short iCharBoltID; // -1 when cleared
+    /* 0x006 */ char Unknown006[0x16E];
 };
 
 // The user awards, and the next medal levels worked out from them (see docs/unnamed_symbols.md).
