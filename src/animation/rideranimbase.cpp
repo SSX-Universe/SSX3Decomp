@@ -1,5 +1,6 @@
 #include "common.h"
 #include "bx/memman.h"
+#include "bx/bxutil.h"
 #include "ai/rideranim.h"
 #include "animation/animmodel.h"
 #include "animation/animsequencer.h"
@@ -38,6 +39,34 @@ void cAIAnimEventMap::initMaps()
 #endif
 
 INCLUDE_ASM("animation/rideranimbase", mapAIDToGAD__C15cAIAnimEventMap9tAIAnimIDUi);
+#ifdef SKIP_ASM
+// Picks one of the AI animation's variants that passes the filter, weighted by probability.
+tGameAnimDataID cAIAnimEventMap::mapAIDToGAD(tAIAnimID anim, unsigned int filter) const
+{
+    int start = AIDProbVarIndex[anim].StartIndex;
+    int num = AIDProbVarIndex[anim].NumVar;
+    if (num == 1) {
+        return AnimProbVar[start].GameAnim;
+    }
+    int end = start + num;
+    int total = 0;
+    for (int i = start; i < end; i++) {
+        if ((AnimProbVar[i].Filter & filter) == filter) {
+            total += AnimProbVar[i].Prob;
+        }
+    }
+    int pick = AIrand() % total;
+    for (int i = start; i < end; i++) {
+        if ((AnimProbVar[i].Filter & filter) == filter) {
+            pick -= AnimProbVar[i].Prob;
+            if (pick <= 0) {
+                return AnimProbVar[i].GameAnim;
+            }
+        }
+    }
+    return AnimProbVar[end - 1].GameAnim;
+}
+#endif
 
 INCLUDE_ASM("animation/rideranimbase", func_00311860);
 
