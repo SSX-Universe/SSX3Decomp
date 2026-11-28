@@ -21,4 +21,8 @@ void MEM_move(void* d, const void* s, int c);
 void MEM_copy(void* dest, const void* source, int count);
 }
 
+// The common allocator behind MEM_alloc and MEM_allocalign (C++ linkage). MEM_alloc passes true
+// as the last argument.
+void* MEM_allocaligna(const char* name, int size, int align, int offset, int flags, bool unknownFlag);
+
 #endif /* REALMEM_H */
