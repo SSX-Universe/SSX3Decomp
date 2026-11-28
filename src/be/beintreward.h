@@ -12,6 +12,20 @@ struct tUnknownTrophyEvent {
     /* 0x1 */ signed char Kind;
 };
 
+// The awards a rider has won (PSP name). Only what decompiled code uses is declared.
+class cBEUserAwards {
+public:
+    void clear();
+
+    char Unknown000[0x174]; // clear() zeroes all of it
+};
+
+// The user awards, and the next medal levels worked out from them (see docs/unnamed_symbols.md).
+extern cBEUserAwards D_004C3EF0;
+extern int D_004A1260;
+extern int D_00440F48[3];
+extern int D_00440F58[3];
+
 // The reward queries and purchases. Only the members used by decompiled code are declared.
 class cBERewardInterface : public cBEInterface {
 public:
@@ -25,7 +39,8 @@ public:
 
     static cBERewardInterface* instance;
 
-    /* 0x10 */ char Unknown10[0x8]; // size 0x18 (getThis allocates that much)
+    /* 0x10 */ unsigned int mLastEventCashReward;
+    /* 0x14 */ eBEMedalID mLastEventMedal; // size 0x18 (getThis allocates that much)
     // Unnamed (see docs/unnamed_symbols.md).
     void func_00159B08(int rider, int peak);
     // -1 when there is no medal.
@@ -50,6 +65,10 @@ public:
     int countOwnedRewards(int count, const char* pOwnedBits) const;
     int getNumOwnedCheatChars(int profile, int character) const;
     void clearUserAwards() const;
+    // The first level (0-2) with no medal yet, from that kind's level table.
+    int calculateNextEarningsLevel(int profile, int character) const;
+    int calculateNextCollectiblesLevel(int profile, int character, int peak) const;
+    int calculateNextBigChallengesLevel(int profile, int character, int peak) const;
     // Marks the song bought, charging for it if charge is set; returns the money left.
     int buySong(int profile, int character, int song, bool charge) const;
     int getTotalNumPosters() const;
