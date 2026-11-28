@@ -631,3 +631,11 @@ const pointer, early local or the global at each use, and a local for the clip r
 round. Same instructions otherwise. Tried: ternary or if/else for the texture ID, a reference to the table entry,
 other loop counter types and increment forms, a map pointer local, a second graphics manager local, and the
 global in place of the local.
+## cFont::downloadTexture (render/font, 0x00391A48) - 98.90%
+
+`downloadTexture__5cFontPC5SHAPE`. Same behaviour. The only difference: before the second MEM_fill retail
+sets a0 (palette) before a1 (zero); ours sets a1 first.
+
+Tried (about 10): the palette as char, unsigned char, unsigned int or byte-quad array, a local clear inline,
+casts on both arguments, &palette[0], a palette size local, an image size local (much worse). UVScale needs
+a t2Vector local assigned member by member (matches).

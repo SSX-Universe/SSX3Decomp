@@ -249,7 +249,11 @@ public:
     virtual void UnknownVirtual44();
     virtual void UnknownVirtual45();
     virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType, bool flag, int index); // slot 46 (PSP name)
-    virtual void UnknownVirtual47();
+    // slot 47 (PSP name and signature): makes a texture from raw pixels and a palette. The formats are
+    // eGMTexelFormat and eGMClutFormat values.
+    virtual int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
+                           unsigned int unknown, int texelFormat, int clutFormat, const char* clut,
+                           eGMTexLockType lockType, bool flag, int index);
     virtual void UnknownVirtual48();
     virtual void UnknownVirtual49();
     virtual void RemoveTexture(int textureId);
