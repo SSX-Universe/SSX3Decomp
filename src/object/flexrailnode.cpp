@@ -42,7 +42,7 @@ void cFlexRailNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cInstanceNode::writeToReplayFrame(data);
     cFlexRailNodeState* state = this;
-    data->write(state, sizeof(cFlexRailNodeState));
+    data->write(reinterpret_cast<const char*>(state), sizeof(cFlexRailNodeState));
 }
 #endif
 

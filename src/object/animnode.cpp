@@ -17,10 +17,10 @@ cAnimNode::cAnimNode(const int id, cBxReplayFrame* data)
     t4Matrix*& animMats = AnimMats; // and takes the member's address before the allocation
     animMats = new ("AnimMats", 0x20000000, 0) t4Matrix[node->Instance->m_pModel->m_iNumMeshes];
     setAnimMeshCache();
-    data->read(static_cast<cAnimNodeState*>(this), sizeof(cAnimNodeState));
+    data->read(reinterpret_cast<char*>(static_cast<cAnimNodeState*>(this)), sizeof(cAnimNodeState));
     // The tag word that writeToReplayFrame writes.
     int tag;
-    data->read(&tag, sizeof(tag));
+    data->read(reinterpret_cast<char*>(&tag), sizeof(tag));
     cacheFrame();
 }
 #endif
@@ -60,10 +60,10 @@ INCLUDE_ASM("object/animnode", writeToReplayFrame__9cAnimNodeP14cBxReplayFrame);
 void cAnimNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cMoveNode::writeToReplayFrame(data);
-    data->write(static_cast<cAnimNodeState*>(this), sizeof(cAnimNodeState));
+    data->write(reinterpret_cast<const char*>(static_cast<cAnimNodeState*>(this)), sizeof(cAnimNodeState));
     // The PSP build writes a hashed section tag here; the PS2 build writes the word without setting it.
     int tag;
-    data->write(&tag, sizeof(tag));
+    data->write(reinterpret_cast<const char*>(&tag), sizeof(tag));
 }
 #endif
 

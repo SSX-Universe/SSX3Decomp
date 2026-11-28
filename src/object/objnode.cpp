@@ -42,7 +42,7 @@ INCLUDE_ASM("object/objnode", __12cTypeObjNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
 cTypeObjNode::cTypeObjNode(const int id, cBxReplayFrame* data) : cObjNode(id, data)
 {
-    data->read(&ObjNodeType, 4); // ObjNodeType and Flags
+    data->read(reinterpret_cast<char*>(&ObjNodeType), 4); // ObjNodeType and Flags
     ObjNodeCount[ObjNodeType]++;
 }
 #endif
@@ -72,7 +72,7 @@ INCLUDE_ASM("object/objnode", __12cSortObjNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
 cSortObjNode::cSortObjNode(const int id, cBxReplayFrame* data) : cTypeObjNode(id, data)
 {
-    data->read(&SortIndex, 4);
+    data->read(reinterpret_cast<char*>(&SortIndex), 4);
 }
 #endif
 
@@ -88,7 +88,7 @@ INCLUDE_ASM("object/objnode", writeToReplayFrame__12cTypeObjNodeP14cBxReplayFram
 // Saves the type and root-transform flags.
 void cTypeObjNode::writeToReplayFrame(cBxReplayFrame* data)
 {
-    data->write(&ObjNodeType, 4);
+    data->write(reinterpret_cast<const char*>(&ObjNodeType), 4);
 }
 #endif
 

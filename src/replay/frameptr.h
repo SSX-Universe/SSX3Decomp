@@ -2,6 +2,7 @@
 #define REPLAY_FRAMEPTR_H
 
 #include "common.h"
+#include "bx/replayframe.h"
 #include "object/objnode.h"
 
 class cInstanceNode;
@@ -36,16 +37,6 @@ public:
 // Virtual order follows the PSP debug info. cEffectModifier's replay constructor calls slot 3 with no
 // argument, so that is readReplayInstance(). Slot 5 is the record overload of writeReplayInstance
 // (cRailModifier::writeToReplayFrame passes it a record).
-class cBxReplayFrame {
-public:
-    virtual void write(const char* data, int size);
-    virtual void read(char* data, int size);
-    virtual tInstanceRecord* readReplayInstance();
-    virtual tInstanceRecord* readReplayInstance(cInstanceNode* node);
-    virtual void writeReplayInstance(const tInstanceRecord* record);
-    virtual void writeReplayInstance(cInstanceNode* node);
-};
-
 // A block of replay data with separate read and write cursors. Size 0x14.
 class cReplayFramePtr : public cBxReplayFrame {
 public:
