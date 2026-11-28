@@ -48,6 +48,8 @@ public:
     struct tAttrLocale {
         tAttrLocale();
 
+        // The PSP build declares bits 0-4 as bit fields: mLocaleTest, mObjPivot, mTextBox, mTextNumChar and
+        // mTextRefresh.
         char mFlags;
     };
 
