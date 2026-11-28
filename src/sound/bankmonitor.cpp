@@ -275,6 +275,52 @@ void cBankMonitorInstance::Resume()
 #endif
 
 INCLUDE_ASM("sound/bankmonitor", Fade__20cBankMonitorInstancefib);
+#ifdef SKIP_ASM
+// Fades to a volume (0 to 127) over time (100 library ticks per second); volume -1 fades the sound out.
+// Nothing happens once it is fading out.
+void cBankMonitorInstance::Fade(float time, int volume, bool stopAtEnd)
+{
+    if (stopAtEnd) {
+        mCloseStateLocked = true;
+        mCloseOnEnd = true;
+    }
+    if (mFading) {
+        return;
+    }
+    if (volume == -1) {
+        mFading = 1;
+    } else {
+        volume = (volume <? 127) >? 0;
+    }
+    switch (mMonitorType) {
+    case MONITOR_BANK:
+        SNDSYS_entercritical();
+        if (time != 0.0f) {
+            SNDautovol(mHandle, static_cast<int>(time * 100.0f), volume);
+        } else {
+            SNDvol(mHandle, volume);
+        }
+        SNDSYS_leavecritical();
+        break;
+    case MONITOR_MIDI:
+        SNDSYS_entercritical();
+        if (time != 0.0f) {
+            SNDseqautovol(mHandle, static_cast<int>(time * 100.0f), volume);
+        } else {
+            SNDseqvol(mHandle, volume);
+        }
+        SNDSYS_leavecritical();
+        break;
+    case MONITOR_STREAM:
+        if (mFading) {
+            mStream->Purge();
+        } else {
+            mStream->SetBaseVolume(volume);
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", __12cBankMonitor14eSOUNDDEF_MODE);
 
