@@ -11,6 +11,7 @@ class cFont;
 class cUITextScroll : public cUIThing {
 public:
     void addUnicodeStringByID(unsigned int stringID);
+    virtual void updateLocale();
     cFont* getFont();
     void setInputMap(char map);
     void clearBuffer();
