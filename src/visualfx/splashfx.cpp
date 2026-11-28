@@ -4,6 +4,7 @@
 #include "main/game.h"
 #include "render/graphicsman.h"
 #include "eamath.h"
+#include "bx/bxutil.h"
 
 INCLUDE_ASM("visualfx/splashfx", __5tDrop);
 #ifdef SKIP_ASM
@@ -104,6 +105,29 @@ void cSplashManager::AddDrop(const t2Vector& position, const t2Vector& velocity)
 #endif
 
 INCLUDE_ASM("visualfx/splashfx", AddSplashes__14cSplashManager);
+#ifdef SKIP_ASM
+void cSplashManager::AddSplashes()
+{
+    int count = static_cast<int>(mNumSplashesToAdd);
+    mNumSplashesToAdd -= count;
+    while (count > 0) {
+        t2Vector position(FXRand(640.0f), FXRand(480.0f));
+        if (FXRand(1.0f) < cSplashToggles::PercentageIceCrystal()) {
+            int grouping = cSplashToggles::IceCrystalMinGrouping() +
+                           BXrand() % (cSplashToggles::IceCrystalMaxGrouping() - cSplashToggles::IceCrystalMinGrouping());
+            if (grouping <= 0) {
+                grouping = 1;
+            }
+            AddCrystal(position, grouping);
+            count -= grouping;
+        } else {
+            t2Vector size(cSplashToggles::DropMaxSize(), cSplashToggles::DropMaxSize());
+            AddDrop(position, size);
+            count--;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/splashfx", reset__14cSplashManager);
 #ifdef SKIP_ASM
