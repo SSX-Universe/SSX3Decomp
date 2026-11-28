@@ -37,7 +37,7 @@ cGame* cAudioInterface::getGame()
 }
 #endif
 
-INCLUDE_ASM("sound/audiointerface", func_0028B1D8);
+INCLUDE_ASM("sound/audiointerface", getAI__15cAudioInterface);
 
 INCLUDE_ASM("sound/audiointerface", func_0028B1E8);
 
