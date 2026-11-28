@@ -105,6 +105,9 @@ struct __attribute__((aligned(16))) t4Vector {
     static const t4Vector XAxis;  // (1, 0, 0, 0)
     static const t4Vector ZAxis;  // (0, 0, 1, 0)
 
+    // PSP t4vect::operator!=
+    bool operator!=(const t4Vector& v) const { return x != v.x || y != v.y || z != v.z || w != v.w; }
+
     inline void normalizeInPlace(); // PSP name; defined with the VU0 operators below
 };
 

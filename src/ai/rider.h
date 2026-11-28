@@ -261,6 +261,7 @@ public:
     float getGrabAnimSpeedScale() const;
     void updateSplitPaused();
     void updateSplit2();
+    void updateSplit8();
     void updateOrientationImplicit();
     void rotateOrientation(const t4Vector& axis, float angle);
     void EulerToQuat(tQuaternion& q, float x, float y, float z);
