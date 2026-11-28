@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,624 | 23.99% |
-| Partial | 78 | 0.52% |
+| Matching | 3,625 | 24.00% |
+| Partial | 77 | 0.51% |
 | Not started | 11,405 | 75.49% |
 | **Total** | **15,107** | |
 
-Code matched: 407,360 of 3,322,600 bytes (12.26%).
+Code matched: 407,752 of 3,322,600 bytes (12.27%).
 
 ## Per-file summary
 
@@ -40,7 +40,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `replay/replay` | 43 | 1 | 11 | 55 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
-| `ai/ai` | 34 | 2 | 24 | 60 |
+| `ai/ai` | 35 | 1 | 24 | 60 |
 | `fe/fememcard` | 33 | 3 | 30 | 66 |
 | `fe/fepopup` | 34 | 2 | 46 | 82 |
 | `be/beintplayer` | 35 | 0 | 21 | 56 |
@@ -5063,7 +5063,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-34 matching, 2 partial, 24 not started (60 total)
+35 matching, 1 partial, 24 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5083,7 +5083,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::prepareToPurgeComputerActors` | Matching | 99.98% | 176 |
 | `cAI::swaploadInjectedPathFile(unsigned int, unsigned int, char *)` | Matching | 99.98% | 336 |
 | `cAI::finishRemotePlayer` | Matching | 99.96% | 224 |
-| `cAI::initComputerActors` | Partial | 99.85% | 392 |
+| `cAI::initComputerActors` | Matching | 99.90% | 392 |
 | `cAI::~cAI(void)` | Matching | 99.58% | 96 |
 | `cAI::shutdown` | Matching | 98.33% | 240 |
 | `cAI::loadAnims` | Matching | 97.42% | 192 |

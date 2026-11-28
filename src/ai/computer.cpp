@@ -17,7 +17,7 @@
 #include "be/beintnewrace.h"
 #include "be/be.h"
 
-INCLUDE_ASM("ai/computer", __9cComputerb);
+INCLUDE_ASM("ai/computer", __9cComputerib);
 
 INCLUDE_ASM("ai/computer", Init__9cComputer);
 #ifdef SKIP_ASM
