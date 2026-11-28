@@ -14,6 +14,8 @@
 #include "replay/frameptr.h"
 #include "util/objectinterface.h"
 #include "intersect/bxnash.h"
+#include "render/graphicsman.h"
+#include "world/worldcache.h"
 
 #ifdef SKIP_ASM
 // Inline in the PSP build (defined here because movenode.h only forward-declares tModifierBlock).
@@ -23,6 +25,29 @@ inline cTransformModifier* cMoveNode::getTransformModifier() const
         return ModifierBlock->getTransformModifier();
     }
     return 0;
+}
+#endif
+
+#ifdef SKIP_ASM
+inline bool cMoveNode::hasTextureMat() const
+{
+    return ModifierBlock && ModifierBlock->UVScroll;
+}
+
+inline const t4Matrix* cMoveNode::getTextureMat(t4Matrix& mat) const
+{
+    return hasTextureMat() ? ModifierBlock->getTextureMat(mat) : 0;
+}
+
+inline bool cMoveNode::hasMaterialBlock() const
+{
+    return ModifierBlock && ModifierBlock->TexFlip;
+}
+
+inline const tMaterialBlockRecord* cMoveNode::getMaterialBlock() const
+{
+    return hasMaterialBlock() ? ModifierBlock->getMaterialBlock()
+                              : reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_MaterialBlock);
 }
 #endif
 
@@ -432,6 +457,27 @@ void cMoveNode::update()
 INCLUDE_ASM("object/movenode", render__9cMoveNode);
 
 INCLUDE_ASM("object/movenode", renderModel__9cMoveNodePC8t4Matrixi);
+#ifdef SKIP_ASM
+// Draws the instance's model with the given animation matrices, using the modifiers' material block and
+// texture matrix when there are any (draw flag 2 for the matrix).
+void cMoveNode::renderModel(const t4Matrix* animMats, int flags)
+{
+    if (!cWorld::getTheWorld()->isValid(Instance)) {
+        return;
+    }
+    const t4Matrix* textureMat = 0;
+    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    t4Matrix mat;
+    if (hasTextureMat()) {
+        textureMat = getTextureMat(mat);
+        flags |= 2;
+    }
+    const tMaterialBlockRecord* materials = hasMaterialBlock()
+        ? getMaterialBlock()
+        : reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_MaterialBlock);
+    graphics->RenderModel(Instance, materials, t4Matrix::Identity, Fade, animMats, textureMat, flags);
+}
+#endif
 
 INCLUDE_ASM("object/movenode", setupOverlapSystem__9cMoveNode);
 #ifdef SKIP_ASM
