@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,508 | 23.22% |
+| Matching | 3,509 | 23.23% |
 | Partial | 99 | 0.66% |
-| Not started | 11,500 | 76.12% |
+| Not started | 11,499 | 76.12% |
 | **Total** | **15,107** | |
 
-Code matched: 371,072 of 3,322,488 bytes (11.17%).
+Code matched: 371,192 of 3,322,488 bytes (11.17%).
 
 ## Per-file summary
 
@@ -38,7 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputparse` | 41 | 4 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `replay/replay` | 41 | 2 | 12 | 55 |
-| `wscript/wscriptprocess` | 42 | 0 | 4 | 46 |
+| `wscript/wscriptprocess` | 43 | 0 | 3 | 46 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
 | `be/beintplayer` | 33 | 2 | 21 | 56 |
 | `ai/ai` | 33 | 1 | 26 | 60 |
@@ -10677,7 +10677,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptprocess`
 
-42 matching, 0 partial, 4 not started (46 total)
+43 matching, 0 partial, 3 not started (46 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -10686,6 +10686,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptProcess::processComplete` | Matching | 100.00% | 72 |
 | `cWScriptProcess::endTask` | Matching | 100.00% | 176 |
 | `cWScriptProcess::gotoTask(unsigned int)` | Matching | 100.00% | 152 |
+| `cWScriptTask::update` | Matching | 100.00% | 120 |
 | `cWScriptTask::taskStart` | Matching | 100.00% | 64 |
 | `cWScriptTask::taskEnd` | Matching | 100.00% | 64 |
 | `cWScriptProcess::writeToReplayFrame(cReplayFramePtr *)` | Matching | 99.98% | 224 |

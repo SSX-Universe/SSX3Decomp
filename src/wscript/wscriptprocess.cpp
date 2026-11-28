@@ -403,6 +403,23 @@ INCLUDE_ASM("wscript/wscriptprocess", __12cWScriptTask);
 INCLUDE_ASM("wscript/wscriptprocess", initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData);
 
 INCLUDE_ASM("wscript/wscriptprocess", update__12cWScriptTask);
+#ifdef SKIP_ASM
+// A started task moves to update; an updating task runs its update script.
+void cWScriptTask::update()
+{
+    switch (State) {
+    case kTaskState_Init:
+        break;
+    case kTaskState_Start:
+        State = kTaskState_Update;
+        taskUpdate();
+        break;
+    case kTaskState_Update:
+        taskUpdate();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", dispatchTaskEvent__12cWScriptTaskRC13tWScriptEvent);
 
