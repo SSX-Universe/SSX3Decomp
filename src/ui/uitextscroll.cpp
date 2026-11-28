@@ -6,6 +6,16 @@
 #include <string.h>
 
 INCLUDE_ASM("ui/uitextscroll", getFont__13cUITextScroll);
+#ifdef SKIP_ASM
+cFont* cUITextScroll::getFont()
+{
+    cUIEngine* engine = getScreen()->getEngine();
+    if (engine) {
+        return engine->getFontInterface()->getFont(mAttrTextScroll.mFont);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uitextscroll", setInputMap__13cUITextScrollc);
 

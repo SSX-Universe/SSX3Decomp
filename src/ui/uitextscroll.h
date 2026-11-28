@@ -18,7 +18,17 @@ public:
     void setUnicodeStringWrap(const unsigned short* text);
     void addUnicodeStringWrap(const unsigned short* text);
 
-    /* 0x74 */ char Unknown74[0x48];
+    // PSP names; a word on the PS2.
+    struct tAttrTextScroll {
+        unsigned int mMode : 1;
+        unsigned int mFont : 2;
+        unsigned int mShadow : 1;
+        unsigned int mUnicode : 1;
+        unsigned int mStaticColour : 1;
+    };
+
+    /* 0x74 */ tAttrTextScroll mAttrTextScroll;
+    /* 0x78 */ char Unknown78[0x44];
     /* 0xBC */ unsigned short** mpLineOffset; // 0xD4 in the PSP build
     /* 0xC0 */ unsigned int mStringID; // 0xD8 in the PSP build
     /* 0xC4 */ unsigned short mSelectedIndex;
