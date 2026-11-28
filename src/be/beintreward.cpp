@@ -209,6 +209,35 @@ INCLUDE_ASM("be/beintreward", func_00157B08);
 INCLUDE_ASM("be/beintreward", func_00157B70);
 
 INCLUDE_ASM("be/beintreward", isTrophyOwned__C18cBERewardInterfaceiiii);
+#ifdef SKIP_ASM
+// The first two trophies need a medal in each of their events, the third a collectibles and a big challenges
+// medal, and the fourth an earnings medal.
+bool cBERewardInterface::isTrophyOwned(int profile, int character, int peak, int trophy) const
+{
+    switch (trophy) {
+    case 0:
+    case 1:
+        for (int i = 0; i < 5; i++) {
+            int track = D_0045AAD8[peak][trophy][i].Track;
+            int kind = D_0045AAD8[peak][trophy][i].Kind;
+            if (track < 0) {
+                break;
+            }
+            if (!isBetterMedal(kMEDAL_NONE,
+                               static_cast<eBEMedalID>(getTrackMedal(profile, character, track, kind)))) {
+                return false;
+            }
+        }
+        return true;
+    case 2:
+        return isBetterMedal(kMEDAL_NONE, static_cast<eBEMedalID>(getCollectiblesMedal(profile, character, peak)))
+            && isBetterMedal(kMEDAL_NONE, static_cast<eBEMedalID>(getBigChallengesMedal(profile, character, peak)));
+    case 3:
+        return isBetterMedal(kMEDAL_NONE, static_cast<eBEMedalID>(getEarningsMedal(profile, character, peak)));
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", func_00157D60);
 

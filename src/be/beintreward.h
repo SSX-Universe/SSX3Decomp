@@ -25,6 +25,7 @@ public:
     bool isPeakConquered(int profile, int character, int peak) const;
     int getCollectiblesMedal(int profile, int character, int peak) const;
     int getBigChallengesMedal(int profile, int character, int peak) const;
+    int getEarningsMedal(int profile, int character, int peak) const;
     // Unnamed (see docs/unnamed_symbols.md): the medal won in one event.
     bool isBetterMedal(eBEMedalID medal, eBEMedalID other) const;
     bool isMountainConquered(int profile, int character) const;
