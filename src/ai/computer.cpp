@@ -61,6 +61,51 @@ INCLUDE_ASM("ai/computer", func_00108F88);
 INCLUDE_ASM("ai/computer", func_00108FA8);
 
 INCLUDE_ASM("ai/computer", getControlCmd__9cComputerR11tControlCmd);
+#ifdef SKIP_ASM
+// The AI's stand-in for reading a pad: builds the command for the current control state.
+void cComputer::getControlCmd(tControlCmd& cmd)
+{
+    MEM_fill(&cmd, 0, sizeof(tControlCmd));
+    updateTimeWarp(setupWarp());
+    int state = getControlState();
+    switch (state) {
+    case CS_Cruise:
+        getCruiseCmd(cmd.CruiseCmd);
+        break;
+    case CS_Prewind:
+        getPrewindCmd(reinterpret_cast<tPrewindCmd&>(cmd));
+        break;
+    case CS_Gate:
+        getGateCmd(reinterpret_cast<tGateCmd&>(cmd));
+        break;
+    case CS_NaturalAir:
+        getNaturalAirCmd(reinterpret_cast<tNaturalAirCmd&>(cmd));
+        break;
+    case CS_Railslide:
+        getRailslideCmd(reinterpret_cast<tRailslideCmd&>(cmd));
+        break;
+    case CS_Spin:
+        getSpinCmd(reinterpret_cast<tSpinCmd&>(cmd));
+        break;
+    case CS_Wipeout:
+        getWipeoutCmd(reinterpret_cast<tWipeoutCmd&>(cmd));
+        break;
+    case CS_BoardPress:
+        getBoardPressCmd(reinterpret_cast<tBoardPressCmd&>(cmd));
+        break;
+    case CS_Bump:
+    case CS_Reset:
+    case CS_FinishLine:
+    case CS_Handplant:
+    case CS_UberGrind:
+    case CS_Void:
+        break;
+    }
+    if (state != CS_Spin) {
+        mGrabEndTime = 0.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", writeToReplayFrame__9cComputerP15cReplayFramePtr);
 #ifdef SKIP_ASM

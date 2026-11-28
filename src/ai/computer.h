@@ -97,6 +97,13 @@ public:
     bool shouldRiderWipeout();
     void setupPrewindState(bool spin, bool flip, bool toRail, bool toPipe);
     void getWipeoutCmd(tWipeoutCmd& cmd);
+    void getPrewindCmd(tPrewindCmd& cmd);
+    void getBoardPressCmd(tBoardPressCmd& cmd);
+    void getRailslideCmd(tRailslideCmd& cmd);
+    void getSpinCmd(tSpinCmd& cmd);
+    void getNaturalAirCmd(tNaturalAirCmd& cmd);
+    void getGateCmd(tGateCmd& cmd);
+    float setupWarp();
     bool checkForAttack(int aiIndex);
     int myOpponentIndex();
     cRider* getRival();
