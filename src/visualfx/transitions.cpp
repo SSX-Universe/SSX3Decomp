@@ -1,11 +1,13 @@
 #include "common.h"
+
+#ifdef SKIP_ASM
+#pragma implementation "transitions.h"
+#endif
+
 #include "visualfx/transitions.h"
 
 INCLUDE_ASM("visualfx/transitions", __10cFade_TObjG5tARGB);
 #ifdef SKIP_ASM
-cFade_TObj::cFade_TObj(tARGB colour)
-    : mColour(colour)
-{
-}
+// Emitted by #pragma implementation: the inline cFade_TObj(tARGB) in transitions.h.
 #endif
 
