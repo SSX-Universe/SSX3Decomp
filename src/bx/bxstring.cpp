@@ -117,7 +117,21 @@ cBXString::cBXString(const char* str)
 }
 #endif
 
-INCLUDE_ASM("bx/bxstring", func_00318350);
+INCLUDE_ASM("bx/bxstring", __9cBXStringPCcUi);
+#ifdef SKIP_ASM
+// At most length characters of str.
+cBXString::cBXString(const char* str, unsigned int length)
+{
+    init();
+    if (!(length < strlen(str))) {
+        length = strlen(str);
+    }
+    if (length) {
+        allocBuffer(length);
+        memcpy(Str, str, length);
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", assignCopy__9cBXStringiPCc);
 #ifdef SKIP_ASM
@@ -175,7 +189,15 @@ void cBXString::concatCopy(int length1, const char* str1, int length2, const cha
 }
 #endif
 
-INCLUDE_ASM("bx/bxstring", func_003185C8);
+INCLUDE_ASM("bx/bxstring", __pl__FRC9cBXStringT0);
+#ifdef SKIP_ASM
+cBXString operator+(const cBXString& string1, const cBXString& string2)
+{
+    cBXString result;
+    result.concatCopy(string1.length(), string1, string2.length(), string2);
+    return result;
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", __pl__FRC9cBXStringPCc);
 #ifdef SKIP_ASM
@@ -212,9 +234,25 @@ cBXString operator+(const char* str, const cBXString& string)
 }
 #endif
 
-INCLUDE_ASM("bx/bxstring", func_00318760);
+INCLUDE_ASM("bx/bxstring", __pl__FRC9cBXStringc);
+#ifdef SKIP_ASM
+cBXString operator+(const cBXString& string, char ch)
+{
+    cBXString result;
+    result.concatCopy(string.length(), string, 1, &ch);
+    return result;
+}
+#endif
 
-INCLUDE_ASM("bx/bxstring", func_003187C8);
+INCLUDE_ASM("bx/bxstring", __pl__FcRC9cBXString);
+#ifdef SKIP_ASM
+cBXString operator+(char ch, const cBXString& string)
+{
+    cBXString result;
+    result.concatCopy(1, &ch, string.length(), string);
+    return result;
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", concatInPlace__9cBXStringiPCc);
 #ifdef SKIP_ASM
@@ -254,9 +292,23 @@ const cBXString& cBXString::operator+=(const char* str)
 }
 #endif
 
-INCLUDE_ASM("bx/bxstring", func_00318968);
+INCLUDE_ASM("bx/bxstring", __apl__9cBXStringc);
+#ifdef SKIP_ASM
+const cBXString& cBXString::operator+=(char ch)
+{
+    concatInPlace(1, &ch);
+    return *this;
+}
+#endif
 
-INCLUDE_ASM("bx/bxstring", func_003189A0);
+INCLUDE_ASM("bx/bxstring", __apl__9cBXStringRC9cBXString);
+#ifdef SKIP_ASM
+const cBXString& cBXString::operator+=(const cBXString& string)
+{
+    concatInPlace(string.length(), string);
+    return *this;
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", getBuffer__9cBXStringi);
 #ifdef SKIP_ASM

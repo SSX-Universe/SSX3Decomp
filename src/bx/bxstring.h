@@ -22,12 +22,15 @@ public:
     cBXString() { Str = const_cast<char*>(EmptyString); }
     cBXString(const cBXString& other);
     cBXString(const char* str);
+    cBXString(const char* str, unsigned int length);
     ~cBXString();
 
     const cBXString& operator=(const cBXString& other);
     const cBXString& operator=(const char* str);
     void assignCopy(int length, const char* str);
     const cBXString& operator+=(const char* str);
+    const cBXString& operator+=(char ch);
+    const cBXString& operator+=(const cBXString& string);
     void concatInPlace(int length, const char* str);
     void concatCopy(int length1, const char* str1, int length2, const char* str2);
     int find(char ch, int start) const;
@@ -61,5 +64,8 @@ public:
 
 cBXString operator+(const char* str, const cBXString& string);
 cBXString operator+(const cBXString& string, const char* str);
+cBXString operator+(const cBXString& string1, const cBXString& string2);
+cBXString operator+(const cBXString& string, char ch);
+cBXString operator+(char ch, const cBXString& string);
 
 #endif /* BX_BXSTRING_H */

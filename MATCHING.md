@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,440 | 22.77% |
+| Matching | 3,446 | 22.81% |
 | Partial | 98 | 0.65% |
-| Not started | 11,569 | 76.58% |
+| Not started | 11,563 | 76.54% |
 | **Total** | **15,107** | |
 
-Code matched: 364,040 of 3,322,488 bytes (10.96%).
+Code matched: 364,592 of 3,322,488 bytes (10.97%).
 
 ## Per-file summary
 
@@ -48,6 +48,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
 | `sound/icepick/worldtriggermanager` | 31 | 0 | 7 | 38 |
 | `animation/animsequencer` | 29 | 0 | 9 | 38 |
+| `bx/bxstring` | 28 | 1 | 19 | 48 |
 | `render/particle` | 27 | 2 | 17 | 46 |
 | `wscript/wscriptprocess` | 29 | 0 | 17 | 46 |
 | `ai/computer` | 28 | 0 | 47 | 75 |
@@ -60,7 +61,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatemap` | 23 | 1 | 35 | 59 |
 | `object/modifierblock` | 24 | 0 | 4 | 28 |
 | `object/particlenode` | 24 | 0 | 1 | 25 |
-| `bx/bxstring` | 22 | 1 | 25 | 48 |
 | `object/instancenode` | 23 | 0 | 14 | 37 |
 | `path/pathsys` | 23 | 0 | 8 | 31 |
 | `replay/frame` | 21 | 2 | 11 | 34 |
@@ -6187,13 +6187,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/bxstring`
 
-22 matching, 1 partial, 25 not started (48 total)
+28 matching, 1 partial, 19 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBXString::allocBeforeWrite(int)` | Matching | 100.00% | 96 |
 | `cBXString::operator=(char const *)` | Matching | 100.00% | 88 |
 | `cBXString::operator+=(char const *)` | Matching | 100.00% | 88 |
+| `cBXString::operator+=(cBXString const &)` | Matching | 100.00% | 48 |
 | `cBXString::getBuffer(int)` | Matching | 100.00% | 184 |
 | `cBXString::find(char, int) const` | Matching | 100.00% | 72 |
 | `cBXString::makeUpper` | Matching | 100.00% | 104 |
@@ -6206,14 +6207,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBXString::operator=(cBXString const &)` | Matching | 97.25% | 160 |
 | `operator+(const char*, const cBXString&)` | Matching | 97.19% | 144 |
 | `cBXString::concatCopy(int, char const *, int, char const *)` | Matching | 97.06% | 136 |
+| `cBXString::cBXString(char const *, unsigned int)` | Matching | 97.03% | 136 |
 | `cBXString::right(int) const` | Matching | 96.84% | 128 |
 | `cBXString::left(int) const` | Matching | 96.63% | 120 |
 | `cBXString::allocBuffer(int)` | Matching | 96.30% | 120 |
 | `cBXString::copyBeforeWrite` | Matching | 96.15% | 104 |
+| `operator+(cBXString const &, cBXString const &)` | Matching | 96.12% | 104 |
+| `operator+(const cBXString&, char)` | Matching | 96.12% | 104 |
+| `operator+(char, const cBXString&)` | Matching | 96.12% | 104 |
 | `cBXString::assignCopy(int, char const *)` | Matching | 96.07% | 112 |
 | `cBXString::releaseBuffer(int)` | Matching | 95.89% | 112 |
 | `cBXString::release` | Matching | 95.69% | 104 |
 | `cBXString::printf(char const *, ...)` | Matching | 94.44% | 72 |
+| `cBXString::operator+=(char)` | Matching | 92.86% | 56 |
 
 ### `bx/bxutil`
 
