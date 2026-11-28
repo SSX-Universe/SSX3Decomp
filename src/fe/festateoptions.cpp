@@ -8,6 +8,7 @@
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
 #include "ui/uithing.h"
+#include "ui/uilistbox.h"
 
 INCLUDE_ASM("fe/festateoptions", func_00187D38);
 
@@ -114,7 +115,42 @@ INCLUDE_ASM("fe/festateoptions", func_0018C478);
 
 INCLUDE_ASM("fe/festateoptions", func_0018C658);
 
-INCLUDE_ASM("fe/festateoptions", cFEStateOptionsController_onCreateScreen);
+INCLUDE_ASM("fe/festateoptions", onCreateScreen__25cFEStateOptionsController);
+#ifdef SKIP_ASM
+// Fills the two off/on lists and the two preset lists.
+void cFEStateOptionsController::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("22control"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    mTimer[1] = 0;
+    mTimer[0] = 0;
+    cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("1lb")));
+    if (list) {
+        list->addEntryByStringID(GetHashValue32("kT_CMNOff"), 0);
+        list->addEntryByStringID(GetHashValue32("kT_CMNOn"), reinterpret_cast<void*>(1));
+    }
+    list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("2lb")));
+    if (list) {
+        list->addEntryByStringID(GetHashValue32("kT_CMNOff"), 0);
+        list->addEntryByStringID(GetHashValue32("kT_CMNOn"), reinterpret_cast<void*>(1));
+    }
+    list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("3lb")));
+    if (list) {
+        list->addEntryByStringID(GetHashValue32("kT_20PresetDefault"), 0);
+        list->addEntryByStringID(GetHashValue32("kT_OVRCMNPro"), reinterpret_cast<void*>(1));
+    }
+    list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("4lb")));
+    if (list) {
+        list->addEntryByStringID(GetHashValue32("kT_20PresetDefault"), 0);
+        list->addEntryByStringID(GetHashValue32("kT_OVRCMNPro"), reinterpret_cast<void*>(1));
+    }
+    func_0018D108(0, 0.0f, 0.0f);
+    func_0018D108(1, 0.0f, 0.0f);
+    func_0018CDC0();
+}
+#endif
 
 INCLUDE_ASM("fe/festateoptions", func_0018C8B8);
 
@@ -126,13 +162,13 @@ INCLUDE_ASM("fe/festateoptions", func_0018CCE0);
 
 INCLUDE_ASM("fe/festateoptions", func_0018CDB0);
 
-INCLUDE_ASM("fe/festateoptions", func_0018CDC0);
+INCLUDE_ASM("fe/festateoptions", func_0018CDC0__25cFEStateOptionsController);
 
 INCLUDE_ASM("fe/festateoptions", func_0018CF50);
 
 INCLUDE_ASM("fe/festateoptions", func_0018D058);
 
-INCLUDE_ASM("fe/festateoptions", func_0018D108);
+INCLUDE_ASM("fe/festateoptions", func_0018D108__25cFEStateOptionsControlleriff);
 
 INCLUDE_RODATA("fe/festateoptions", D_0045DD30);
 
