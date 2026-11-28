@@ -4,8 +4,26 @@
 #include "common.h"
 #include "scripter/scriptentity.h"
 
-struct tInSeqBlockChannelHeader;
-struct tInSeqBlockChannelKey;
+// In front of a block channel's keys (PSP layout). Size 0x8.
+struct tInSeqBlockChannelHeader {
+    /* 0x0 */ unsigned short numKeys;
+    /* 0x2 */ unsigned short numTracks;
+    /* 0x4 */ char keyStart;
+    /* 0x5 */ char dummyPad[3];
+};
+
+// One key of a block channel; the next key starts keySize bytes on (PSP layout). Size 0x14.
+struct tInSeqBlockChannelKey {
+    /* 0x00 */ unsigned short keySize;
+    /* 0x02 */ unsigned short track;
+    /* 0x04 */ unsigned short frameStart;
+    /* 0x06 */ unsigned short frameEnd;
+    /* 0x08 */ int enumVal;
+    /* 0x0C */ unsigned int numOverlapFrames;
+    /* 0x10 */ char customDataStart;
+    /* 0x11 */ char dummyPad[3];
+};
+
 struct tInSeqBlock;
 struct tBlockEntry;
 
@@ -14,6 +32,7 @@ struct tBlockEntry;
 class cScriptPlayerChannelBlock : public cScriptPlayerChannel {
 public:
     cScriptPlayerChannelBlock();
+    void LoadNextScriptKey();
     virtual bool Play();
 
     /* 0x08 */ const char* mpData;
