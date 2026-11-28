@@ -5,6 +5,8 @@
 #include "common.h"
 #include "ai/being.h"
 #include "ai/riderstates.h"
+#include "path/pathsys.h"
+#include "ai/rideranim.h"
 #include "vector.h"
 #include "animation/animmodel.h"
 #include "intersect/overlaplist.h"
@@ -265,6 +267,8 @@ public:
     bool isVertZoneApplicable();
     void updateDangerLevel();
     void quitEvent();
+    void putAt(const t4Vector& position, const t4Vector& direction, float speed, tAIAnimID anim);
+    void putAtStartpoint(int index, tPathStartType type);
     void updateLegIK();
     float getTotalPathDistance() const;
     int estimateFinishScore();

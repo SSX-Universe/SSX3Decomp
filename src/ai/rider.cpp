@@ -624,6 +624,20 @@ INCLUDE_ASM("ai/rider", putAt__6cRiderRC8t4VectorT1f9tAIAnimID);
 INCLUDE_ASM("ai/rider", func_0011DD98);
 
 INCLUDE_ASM("ai/rider", putAtStartpoint__6cRideri14tPathStartType);
+#ifdef SKIP_ASM
+// 84.54%: same behaviour; retail rebuilds &direction at the call, ours keeps it in s1 (see
+// docs/problematic_functions.md). Puts the rider on a path start point, facing along it, and resets its state.
+void cRider::putAtStartpoint(int index, tPathStartType type)
+{
+    tPathStartpoint* start = D_004D33A0.getStartpoint(type, index);
+    t4Vector position(start->Pos.x, start->Pos.y, start->Pos.z, 1.0f);
+    t4Vector direction(start->Dir.x, start->Dir.y, start->Dir.z, 1.0f);
+    RiderMetrix->evReset(true);
+    setControlState(CS_Cruise);
+    setMotionState(MS_Ground);
+    putAt(position, direction, 0.0f, kAID_CruiseFwd);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", cleanupAfterPutAt__6cRiderb);
 

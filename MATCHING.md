@@ -12,8 +12,8 @@ Snapshot as of 2026-11-28.
 | | Count | % of total |
 |---|---|---|
 | Matching | 3,491 | 23.11% |
-| Partial | 96 | 0.64% |
-| Not started | 11,520 | 76.26% |
+| Partial | 97 | 0.64% |
+| Not started | 11,519 | 76.25% |
 | **Total** | **15,107** | |
 
 Code matched: 369,184 of 3,322,488 bytes (11.11%).
@@ -30,7 +30,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 76 | 1 | 32 | 109 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
-| `ai/rider` | 52 | 1 | 61 | 114 |
+| `ai/rider` | 52 | 2 | 60 | 114 |
 | `inseq/inseq` | 50 | 0 | 61 | 111 |
 | `object/movenode` | 48 | 1 | 12 | 61 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
@@ -5465,7 +5465,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-52 matching, 1 partial, 61 not started (114 total)
+52 matching, 2 partial, 60 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5518,6 +5518,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateSplit5` | Matching | 87.50% | 32 |
 | `cRider::updateSplit9` | Matching | 87.50% | 32 |
 | `cRider::isVertZoneApplicable` | Matching | 87.50% | 32 |
+| `cRider::putAtStartpoint(int, tPathStartType)` | Partial | 84.54% | 184 |
 | `cRiderMetrix::evDangerLevelChange(int)` | Matching | 75.00% | 16 |
 | `cRider::getMotionState(void) const` | Matching | 75.00% | 16 |
 | `cRider::getControlState(void) const` | Matching | 75.00% | 16 |
