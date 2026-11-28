@@ -11,6 +11,7 @@
 // A front-end message box with buttons. The PS2 positions are 8 bytes further on than the PSP build's, and the
 // PS2 bools are 4 bytes. Only the members used by decompiled code are declared.
 class cUIThing;
+class cKeyboardPopup;
 class cUIText;
 class cUIMenu;
 
@@ -134,6 +135,7 @@ public:
     virtual void onRender2D();
     virtual void onDestroyScreen();
     virtual int handleEvent(int msg, void* pParam);
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
     void redrawPopup();
     void SetTextObjectsAlpha(float alpha);
     void handlePostPending(cPopupInfo* pInfo);
@@ -175,7 +177,9 @@ public:
     /* 0x278 */ t3Vector mvCurrentScale; // PSP 0x270
     /* 0x284 */ char Unknown284[0xC];
     /* 0x290 */ t3Vector mvButtonOffset;
-    /* 0x29C */ char Unknown29C[0x14];
+    /* 0x29C */ char Unknown29C[0xC];
+    /* 0x2A8 */ cKeyboardPopup* mpKeyboard;   // PSP 0x2A0
+    /* 0x2AC */ cScreenPopup* mpConfirmPopup; // PSP 0x2A4
     /* 0x2B0 */ cBXString mszInputText;
     /* 0x2B4 */ cBXString mszStaticText;
     /* 0x2B8 */ bool mbShowing;
@@ -186,6 +190,9 @@ public:
     /* 0x2CC */ bool mbCenterText;
     /* 0x2D0 */ char Unknown2D0[0x3C];
     /* 0x30C */ ePopupType meType;
+    /* 0x310 */ char Unknown310[0x10];
+    /* 0x320 */ int miConfimationReturnCode; // PSP 0x30C (the PSP spelling)
+    /* 0x324 */ int miActiveConfirmation;    // PSP 0x310
 };
 
 // The confirmation popup. Only what decompiled code uses is declared.

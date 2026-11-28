@@ -108,6 +108,7 @@ class cKeyboardPopup : public cUIState {
 public:
     void setStatic(const unsigned short* string);
     void setStatic(unsigned int stringID);
+    void setStatic(const char* string);
     virtual ~cKeyboardPopup();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);

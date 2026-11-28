@@ -3,6 +3,8 @@
 #include "ui/uithing.h"
 #include "ui/uitext.h"
 #include "fe/fepopup.h"
+#include "fe/fefullkeyboard.h"
+#include "ui/uistatestack.h"
 #include "bx/hashname.h"
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
@@ -503,6 +505,45 @@ void cScreenPopup::onRender2D()
 #endif
 
 INCLUDE_ASM("fe/fepopup", onPopupEvent__12cScreenPopupP8cUIStateUi);
+#ifdef SKIP_ASM
+// The event numbers have no PSP names.
+void cScreenPopup::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    switch (event) {
+    case 0x15:
+        if (popup == mpKeyboard) {
+            static_cast<cKeyboardPopup*>(popup)->setInputText(mszInputText);
+            mpKeyboard->setStatic(mszStaticText);
+        }
+        break;
+    case 0xF:
+        getEngine()->getStateStack()->pop(1);
+        miConfimationReturnCode = miActiveConfirmation + 15;
+        break;
+    case 0x10:
+    case 0x14:
+        miConfimationReturnCode = -1;
+        getEngine()->getStateStack()->pop(1);
+        break;
+    case 0x11:
+    case 0x12:
+    case 0x13:
+        getEngine()->getStateStack()->pop(1);
+        break;
+    case 0x16:
+        if (popup == mpKeyboard) {
+            mpKeyboard = 0;
+        }
+        if (popup == mpConfirmPopup) {
+            mpConfirmPopup = 0;
+            if (miConfimationReturnCode != -1) {
+                mpParentState->onPopupEvent(this, miConfimationReturnCode);
+            }
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", checkAndFixTextEntry__12cScreenPopupP7cUITextPCc);
 
