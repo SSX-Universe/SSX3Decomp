@@ -44,6 +44,7 @@ public:
 // decompiled code uses is declared.
 class cOVState : public cUIState {
 public:
+    virtual ~cOVState() {} // inline: derived destructors expand it
     cOVState() {} // for the derived classes whose constructors aren't declared yet
     cOVState(cUIEngine* engine, tOVStateEnum id) : cUIState(engine)
     {

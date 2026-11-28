@@ -13,6 +13,7 @@ public:
 // The rewards list screen. Only what decompiled code uses is declared.
 class cOVState_REWARDS : public cOVState {
 public:
+    virtual ~cOVState_REWARDS();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
