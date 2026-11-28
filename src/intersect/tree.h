@@ -13,11 +13,20 @@ struct tLevel {
     /* 0x8 */ int indexOffset;
 };
 
-// A sphere tree's shared data. Only the members used by decompiled code are declared.
+// A sphere tree's shared data (PSP layout; the PSP's two t3Matrix members are float[9] here). Size 0x80.
 struct tSphTreeInfo {
-    /* 0x00 */ char Unknown00[0x20];
+    /* 0x00 */ int treeID;
+    /* 0x04 */ int lastBufID;
+    /* 0x08 */ int isCompressed;
+    /* 0x0C */ int depth;
+    /* 0x10 */ int refCount;
+    /* 0x14 */ t3Vector rootCenter;
     /* 0x20 */ tLevel* levels;
-    /* 0x24 */ char Unknown24[0x5C];
+    /* 0x24 */ unsigned char* cmpTree;
+    /* 0x28 */ unsigned char* bitTree;
+    /* 0x2C */ t3Vector centerOfMass;
+    /* 0x38 */ float momentOfInertia[9];
+    /* 0x5C */ float invMomentOfInertia[9];
 };
 
 // A tree of bounding spheres. Only the members used by decompiled code are declared.
@@ -50,7 +59,7 @@ class bxSphereTree : public SphereTree {
 public:
     bxSphereTree& operator=(const bxSphereTree& other);
     // Reads the tree from data; returns the number of bytes read (0 if data is null).
-    int Load(unsigned char* data, int size);
+    int Load(unsigned char* data, int treeID);
 
     /* 0xC0 */ tSphTreeInfo staticInfo;
 };
