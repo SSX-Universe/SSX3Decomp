@@ -3,6 +3,12 @@
 #include "bx/memman.h"
 
 INCLUDE_ASM("bx/cubicspline", _$_23cCubicSplineInterpolant);
+#ifdef SKIP_ASM
+cCubicSplineInterpolant::~cCubicSplineInterpolant()
+{
+    purge();
+}
+#endif
 
 INCLUDE_ASM("bx/cubicspline", initCommon__23cCubicSplineInterpolanti);
 #ifdef SKIP_ASM
