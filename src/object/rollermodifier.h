@@ -4,15 +4,40 @@
 #include "common.h"
 #include "vector.h"
 #include "object/transformmodifier.h"
+#include "animation/animmodel.h"
+#include "bx/replayframe.h"
 
 class tInstanceRecord;
 struct tCollideInfo;
 struct tIntersectInfo;
 struct tAddRollerData;
 
-// The PSP build derives cRollerModifier from cTransformModifier (0x0), cRollerNodeState (0x4) and
-// cRigidBody (0x30); only cTransformModifier is declared, the others are padding here. Size 0x2D0.
-class cRollerModifier : public cTransformModifier {
+// PSP names. Size 0x28.
+struct cRollerNodeState {
+    /* 0x00 */ char Unknown00[0x1C]; // PSP: kinetic energy, mass, elasticity, drag and contact values
+    /* 0x1C */ float Life;
+    /* 0x20 */ float Radius;
+    /* 0x24 */ float HitFrequency;
+};
+
+// PSP names. Size 0x50.
+struct cRigidBodyState {
+    /* 0x00 */ tPose Pose;
+    /* 0x20 */ t4Vector P;
+    /* 0x30 */ t4Vector L;
+    /* 0x40 */ float InvM;
+};
+
+// Only the members used by decompiled code are declared. Size 0xA0.
+class cRigidBody : public cRigidBodyState {
+public:
+    void writeToReplayFrame(cBxReplayFrame* data);
+
+    /* 0x50 */ char Unknown50[0x50]; // InvMOI, V and W
+};
+
+// Derives from cTransformModifier (0x0), cRollerNodeState (0x4) and cRigidBody (0x30). Size 0x2D0.
+class cRollerModifier : public cTransformModifier, public cRollerNodeState, public cRigidBody {
 public:
     cRollerModifier(const tAddRollerData& data, const tIntersectInfo* intersect, const tCollideInfo* collide);
     ~cRollerModifier();
@@ -29,11 +54,10 @@ public:
     const t4Matrix* getRootTransform();
     const t4Matrix* getRootTransform(tInstanceRecord*);
     int getTransformType() const;
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x004 */ char Unknown004[0x1C];
-    /* 0x020 */ float Life;             // cRollerNodeState::Life
-    /* 0x024 */ float Radius;           // cRollerNodeState::Radius (cRollerNodeState is at 0x4)
-    /* 0x028 */ char Unknown028[0x1F8]; // rest of cRollerNodeState, cRigidBody, m_pInstance (0xD0), SphTree (0xE0)
+    /* 0x0D0 */ tInstanceRecord* m_pInstance;
+    /* 0x0D4 */ char Unknown0D4[0x14C]; // SphTree (0xE0)
     /* 0x220 */ tBoundBox boundbox;
     /* 0x240 */ t4Matrix Transform;
     /* 0x280 */ char Unknown280[0x50];
