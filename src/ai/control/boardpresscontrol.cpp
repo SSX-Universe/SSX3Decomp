@@ -38,6 +38,23 @@ void cBoardPressControl::loseFocus(eControlState next)
 #endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", changeFakieBoardPress__18cBoardPressControl);
+#ifdef SKIP_ASM
+// Turns the rider round during a board press: fakie, the animation's facing, the press side and the pivot.
+void cBoardPressControl::changeFakieBoardPress()
+{
+    IsRidingFakie = !IsRidingFakie;
+    RiderAnim->setHeadingOffset(IsRidingFakie ? EA::Math::kPi : 0.0f);
+    RiderAnim->setIsFlipped(IsRidingFakie);
+    if (RailslideMode == 1) {
+        RailslideMode = 2;
+    } else if (RailslideMode == 2) {
+        RailslideMode = 1;
+    }
+    BoardPressPivot.Value = -BoardPressPivot.Value;
+    BoardPressPivot.Terminus = -BoardPressPivot.Terminus;
+    verifyRailslideModeDEBUG();
+}
+#endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", checkAirMotion__18cBoardPressControl);
 
