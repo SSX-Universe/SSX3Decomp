@@ -128,7 +128,26 @@ void cFEMemCard::callbackSaveSuccess()
 }
 #endif
 
-INCLUDE_ASM("fe/fememcard", cFEMemCard_callbackReadSuccess);
+INCLUDE_ASM("fe/fememcard", callbackReadSuccess__10cFEMemCard);
+#ifdef SKIP_ASM
+// 95.86%: the getStringByHash register pattern (see docs/problematic_functions.md).
+// After a load: says it is done and offers to continue, or just leaves during an auto load.
+void cFEMemCard::callbackReadSuccess()
+{
+    mInstance->SetLoadPressed(false);
+    mInstance->mIsLoadDoneOK = true;
+    mInstance->mIsProcessing = false;
+    if (!mInstance->mAutoLoadOn) {
+        unsigned short* message = SSXApp->getFELocale()->getString("kT_MEMOVLoadDone");
+        mInstance->mPopupType = 6;
+        mInstance->getPopup(message, true, false, 0, false, false);
+        unsigned short* button = SSXApp->getFELocale()->getString("kT_CMNContinue");
+        mInstance->mStatusPopup->setButtonText(button, 0);
+    } else {
+        mInstance->exit();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", func_001D68E8);
 

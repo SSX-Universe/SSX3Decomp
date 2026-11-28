@@ -56,6 +56,7 @@ public:
     static void callbackDisplayNoCards();
     static void callbackDisplayNoFiles();
     static void callbackSaveSuccess();
+    static void callbackReadSuccess();
     static void callbackCardsChecked();
     static void callbackFileNotFound();
     static void callbackSaveFileCorrupt();
