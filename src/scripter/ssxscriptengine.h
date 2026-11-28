@@ -382,6 +382,8 @@ public:
     void OnDetachData(void* pData, int size, void* dataType, void* dataID);
     const tSSXHiveScriptFilter* GetScriptFromCategory(eSSXScriptCategory category, int arg0, int arg1, int arg2);
     int SelectScriptFromCategory(eSSXScriptCategory category, int arg0, int arg1, int arg2);
+    int RequestScriptByCategory(eSSXScriptCategory category, int mainCharAIIndex, int supportChar0AIIndex,
+                                int supportChar1AIIndex);
     tSSXScriptSetupInfo* AllocScriptSetupInfo();
     void ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info);
     tSSXScriptSetupInfo* GetScriptSetupInfo(cScriptPlayerMain* pPlayer);

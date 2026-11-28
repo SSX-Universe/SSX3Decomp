@@ -913,6 +913,28 @@ void cSSXScriptEngine::ResetIdleListAll()
 INCLUDE_ASM("scripter/ssxscriptengine", func_002794E0);
 
 INCLUDE_ASM("scripter/ssxscriptengine", RequestScriptByCategory__16cSSXScriptEngine18eSSXScriptCategoryiii);
+#ifdef SKIP_ASM
+// Requests a script picked from the category, set up for the main and support characters. Returns the request
+// handle, or a negative value on failure (-1 when no script fits).
+int cSSXScriptEngine::RequestScriptByCategory(eSSXScriptCategory category, int mainCharAIIndex,
+                                              int supportChar0AIIndex, int supportChar1AIIndex)
+{
+    const tSSXHiveScriptFilter* filter =
+        GetScriptFromCategory(category, mainCharAIIndex, supportChar0AIIndex, supportChar1AIIndex);
+    if (filter == 0) {
+        return -1;
+    }
+    tSSXScriptSetupInfo* info = AllocScriptSetupInfo();
+    info->mainCharAIIndex = mainCharAIIndex;
+    info->supportChar0AIIndex = supportChar0AIIndex;
+    info->supportChar1AIIndex = supportChar1AIIndex;
+    int handle = RequestAnimationScript(filter->scriptIndex, info);
+    if (handle < 0) {
+        ReleaseScriptSetupInfo(info);
+    }
+    return handle;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", RequestScriptByIndex__16cSSXScriptEngineiiii);
 
