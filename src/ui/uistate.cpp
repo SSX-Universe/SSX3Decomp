@@ -1,6 +1,13 @@
 #include "common.h"
 #include "ui/uistate.h"
 
+INCLUDE_ASM("ui/uistate", onCreateScreen__8cUIState);
+#ifdef SKIP_ASM
+void cUIState::onCreateScreen()
+{
+}
+#endif
+
 INCLUDE_ASM("ui/uistate", onGainTransition__8cUIStateb);
 #ifdef SKIP_ASM
 bool cUIState::onGainTransition(bool)

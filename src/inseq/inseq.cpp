@@ -1051,3 +1051,35 @@ INCLUDE_RODATA("inseq/inseq", _vt$25cScriptPlayerChannelBlock);
 
 INCLUDE_RODATA("inseq/inseq", _vt$26cScriptPlayerChannelSpline);
 
+INCLUDE_ASM("inseq/inseq", func_002752F0);
+
+INCLUDE_ASM("inseq/inseq", func_002752F8);
+
+INCLUDE_ASM("inseq/inseq", func_00275300);
+
+INCLUDE_ASM("inseq/inseq", func_00275308);
+
+INCLUDE_ASM("inseq/inseq", func_00275310);
+
+INCLUDE_ASM("inseq/inseq", func_00275318);
+
+INCLUDE_ASM("inseq/inseq", GetValue__25cScriptPlayerChannelBlock);
+
+INCLUDE_ASM("inseq/inseq", GetCustom__25cScriptPlayerChannelBlock);
+
+INCLUDE_ASM("inseq/inseq", GetType__25cScriptPlayerChannelBlock);
+
+INCLUDE_ASM("inseq/inseq", GetOwner__25cScriptPlayerChannelBlock);
+
+INCLUDE_ASM("inseq/inseq", IsPlaying__25cScriptPlayerChannelBlock);
+
+INCLUDE_ASM("inseq/inseq", GetValue__25cScriptPlayerChannelEvent);
+
+INCLUDE_ASM("inseq/inseq", GetCustom__25cScriptPlayerChannelEvent);
+
+INCLUDE_ASM("inseq/inseq", GetType__25cScriptPlayerChannelEvent);
+
+INCLUDE_ASM("inseq/inseq", GetOwner__25cScriptPlayerChannelEvent);
+
+INCLUDE_ASM("inseq/inseq", IsPlaying__25cScriptPlayerChannelEvent);
+

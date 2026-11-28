@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,870 | 25.62% |
+| Matching | 3,871 | 25.62% |
 | Partial | 82 | 0.54% |
-| Not started | 11,155 | 73.84% |
+| Not started | 11,154 | 73.83% |
 | **Total** | **15,107** | |
 
-Code matched: 434,856 of 3,330,556 bytes (13.06%).
+Code matched: 434,904 of 3,330,556 bytes (13.06%).
 
 ## Per-file summary
 
@@ -30,7 +30,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 82 | 1 | 26 | 109 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
-| `inseq/inseq` | 58 | 1 | 52 | 111 |
+| `inseq/inseq` | 58 | 1 | 68 | 127 |
 | `ai/rider` | 55 | 3 | 56 | 114 |
 | `object/movenode` | 51 | 0 | 10 | 61 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
@@ -85,12 +85,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/objectinterface` | 19 | 0 | 4 | 23 |
 | `object/flagnode` | 18 | 0 | 9 | 27 |
 | `fe/debugfe` | 16 | 1 | 36 | 53 |
+| `ui/uistate` | 17 | 0 | 3 | 20 |
 | `fe/festaterewards` | 16 | 0 | 104 | 120 |
 | `fe/ovstates` | 15 | 1 | 21 | 37 |
 | `network/commsystem` | 16 | 0 | 5 | 21 |
 | `render/font` | 14 | 2 | 5 | 21 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
-| `ui/uistate` | 16 | 0 | 3 | 19 |
 | `world/world` | 16 | 0 | 3 | 19 |
 | `camera/race/racecontroller` | 15 | 0 | 2 | 17 |
 | `camera/trigger/cameratriggerlist` | 15 | 0 | 2 | 17 |
@@ -118,6 +118,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
 | `main/gamemode` | 11 | 0 | 5 | 16 |
+| `main/gamestate` | 11 | 0 | 10 | 21 |
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
 | `ui/uiengine` | 11 | 0 | 6 | 17 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
@@ -125,7 +126,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 1 | 11 |
-| `main/gamestate` | 10 | 0 | 10 | 20 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ui/uitextscroll` | 10 | 0 | 4 | 14 |
 | `visualfx/splashfx` | 9 | 1 | 9 | 19 |
@@ -691,7 +691,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003A4DD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003A4DE8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003A5AA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003B11E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003B5470` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003C2438` | 1 | 0 | 0 | 1 |
@@ -11586,10 +11585,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00243C80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00243F50`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -12935,70 +12930,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_002722C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002752F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002752F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275300`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275308`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275310`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275318`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275328`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275330`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275338`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275340`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275348`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275358`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275360`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275368`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275370`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275378`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -22182,14 +22113,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_003A5AA8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUIState::onCreateScreen` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_003A5B48`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -25138,7 +25061,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-58 matching, 1 partial, 52 not started (111 total)
+58 matching, 1 partial, 68 not started (127 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25440,7 +25363,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamestate`
 
-10 matching, 0 partial, 10 not started (20 total)
+11 matching, 0 partial, 10 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25454,6 +25377,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameState::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
 | `cGFGateState::~cGFGateState(void)` | Matching | 100.00% | 48 |
 | `cGFTrackStartState::~cGFTrackStartState(void)` | Matching | 100.00% | 48 |
+| `cGameState::~cGameState(void)` | Matching | 0.00% | 48 |
 
 ### `main/inputsync`
 
@@ -27711,10 +27635,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uistate`
 
-16 matching, 0 partial, 3 not started (19 total)
+17 matching, 0 partial, 3 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cUIState::onCreateScreen` | Matching | 100.00% | 8 |
 | `cUIState::onGainTransition(bool)` | Matching | 100.00% | 8 |
 | `cUIState::onInputBegin(cUIInput *)` | Matching | 100.00% | 8 |
 | `cUIState::onLoseTransition` | Matching | 100.00% | 8 |

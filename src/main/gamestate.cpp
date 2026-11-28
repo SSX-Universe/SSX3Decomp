@@ -1,6 +1,8 @@
 #include "common.h"
 #include "main/gamestate.h"
 
+INCLUDE_ASM("main/gamestate", _$_10cGameState);
+
 INCLUDE_ASM("main/gamestate", preloadInit__10cGameState);
 #ifdef SKIP_ASM
 void cGameState::preloadInit() {}
