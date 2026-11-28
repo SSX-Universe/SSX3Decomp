@@ -127,7 +127,7 @@ public:
     /* 0x0D8 */ int CheckID;
     /* 0x0DC */ float LoCheckOffset; // PSP 0x84
     /* 0x0E0 */ float HiCheckOffset;
-    /* 0x0E4 */ char Unknown0E4[0x4]; // mGlueStrengthLevel
+    /* 0x0E4 */ int mGlueStrengthLevel;
     /* 0x0E8 */ int PrevRanking;
     /* 0x0EC */ int RaceRanking;
     /* 0x0F0 */ bool PissedOff; // PSP 0x98
