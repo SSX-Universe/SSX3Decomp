@@ -57,6 +57,8 @@ public:
     // Marks the poster owned, charging for it if charge is set; returns the money left. Owning every poster
     // also gives cheat character 20.
     int buyPoster(int profile, int character, int poster, bool charge) const;
+    int getRadioMode(int profile, int character) const;
+    int getNumSongsInPlayList(int profile, int character) const;
     void func_001597B0(int aiIndex, int cash); // see docs/unnamed_symbols.md
 };
 

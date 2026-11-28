@@ -133,6 +133,7 @@ public:
     cUICustomInterface* getCustomInterface() { return mpCustomInterface; }
     cUIAnimationBank* getAnimBank() { return &mAnimBank; }
     cUIStateStack* getStateStack() { return &mStateStack; }
+    cTextureElement* getElement(unsigned int hash) { return mTextureBank.getElementByHashname(hash); }
 
     /* 0x00 */ cUICustomInterface* mpCustomInterface;
     /* 0x04 */ char* mpData;

@@ -15,6 +15,8 @@ class cTextureElement;
 // The audio options screen. Only what decompiled code uses is declared.
 class cFEStateAudioOptions : public cFEState {
 public:
+    cFEStateAudioOptions(cUIEngine* engine, char userNum, bool inStore);
+    virtual ~cFEStateAudioOptions();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
@@ -23,7 +25,8 @@ public:
 
     /* 0x48 */ cUIText* mpHelpText;
     /* 0x4C */ cUIThing* mpChecks[4]; // cUIIcon in the PSP build
-    /* 0x5C */ char Unknown5C[0x8]; // mpCheckBox and mpEmptyBox
+    /* 0x5C */ cTextureElement* mpCheckBox;
+    /* 0x60 */ cTextureElement* mpEmptyBox;
     /* 0x64 */ cUIThing* mpEditRequestOption; // a cUIText in the PSP build
     /* 0x68 */ cUIThing* mpRequestLineOption;
     /* 0x6C */ cUIThing* mpPlaylistOption;

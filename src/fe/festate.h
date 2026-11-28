@@ -6,7 +6,12 @@
 
 // Base class of the front-end states. Adds no members to cUIState (size 0x48).
 class cFEState : public cUIState {
+protected:
+    // For the derived classes whose constructors aren't declared yet.
+    cFEState() {}
+
 public:
+    cFEState(cUIEngine* engine) : cUIState(engine) {}
     virtual ~cFEState();
     virtual void onGainFocus(cUIState* state);
     virtual void onLoseFocus(cUIState* state);
