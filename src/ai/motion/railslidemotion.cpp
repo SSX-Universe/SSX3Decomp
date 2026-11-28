@@ -63,6 +63,29 @@ void cRailslideMotion::setCrookedAngle(const t4Vector& railNorm)
 INCLUDE_ASM("ai/motion/railslidemotion", step__16cRailslideMotion);
 
 INCLUDE_ASM("ai/motion/railslidemotion", getRailUpNorm__16cRailslideMotionRC8t4Vector);
+#ifdef SKIP_ASM
+// 97.34%, see docs/problematic_functions.md: the vector subtract loads ZAxis differently.
+t4Vector cRailslideMotion::getRailUpNorm(const t4Vector& railNorm)
+{
+    float sinLean;
+    float cosLean;
+    EA::Math::fSinCos(RailLeanAngle, sinLean, cosLean);
+
+    t4Vector upNorm;
+    bool isSteep = EA::Math::fAbs(railNorm.z) > 0.92f;
+    if (!isSteep) {
+        upNorm = !(t4Vector::ZAxis - railNorm * railNorm.z);
+        if (upNorm * getUp() < 0.0f) {
+            upNorm *= -1.0f;
+        }
+    } else {
+        t4Vector sideNorm = !(getUp() % railNorm);
+        t4Vector perpNorm = railNorm % sideNorm;
+        upNorm = perpNorm * cosLean - sideNorm * sinLean;
+    }
+    return upNorm;
+}
+#endif
 
 INCLUDE_ASM("ai/motion/railslidemotion", resolve__16cRailslideMotion);
 
