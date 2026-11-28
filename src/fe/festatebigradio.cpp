@@ -112,6 +112,63 @@ bool cFEStateAudioOptions::onGainTransition(bool bFirstTime)
 INCLUDE_ASM("fe/festatebigradio", onGainFocus__20cFEStateAudioOptionsP8cUIState);
 
 INCLUDE_ASM("fe/festatebigradio", onWidgetCreate__20cFEStateAudioOptionsP8cUIThing);
+#ifdef SKIP_ASM
+// The four radio mode boxes (ticked for the mode in use) and the menu options.
+void cFEStateAudioOptions::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int hash = widget->getHashName();
+    if (hash == GetHashValue32("0box")) {
+        mpChecks[0] = widget;
+        if (mRadioMode == 0) {
+            static_cast<cUIIcon*>(widget)->setElement(mpCheckBox);
+        } else {
+            static_cast<cUIIcon*>(widget)->setElement(mpEmptyBox);
+        }
+    } else if (hash == GetHashValue32("1box")) {
+        mpChecks[2] = widget;
+        if (mRadioMode == 2) {
+            static_cast<cUIIcon*>(widget)->setElement(mpCheckBox);
+        } else {
+            static_cast<cUIIcon*>(widget)->setElement(mpEmptyBox);
+        }
+    } else if (hash == GetHashValue32("2box")) {
+        mpChecks[1] = widget;
+        if (mRadioMode == 1) {
+            static_cast<cUIIcon*>(widget)->setElement(mpCheckBox);
+        } else {
+            static_cast<cUIIcon*>(widget)->setElement(mpEmptyBox);
+        }
+    } else if (hash == GetHashValue32("2box")) {
+        // retail tests "2box" twice; this branch never runs
+        mpChecks[1] = widget;
+        if (mRadioMode == 1) {
+            static_cast<cUIIcon*>(widget)->setElement(mpCheckBox);
+        } else {
+            static_cast<cUIIcon*>(widget)->setElement(mpEmptyBox);
+        }
+    } else if (hash == GetHashValue32("3box")) {
+        mpChecks[3] = widget;
+        if (mRadioMode == 3) {
+            static_cast<cUIIcon*>(widget)->setElement(mpCheckBox);
+        } else {
+            static_cast<cUIIcon*>(widget)->setElement(mpEmptyBox);
+        }
+    } else if (hash == GetHashValue32("radio big")) {
+        widget->mMiscData = 0;
+    } else if (hash == GetHashValue32("big mountain")) {
+        widget->mMiscData = 2;
+    } else if (hash == GetHashValue32("request line")) {
+        mpRequestLineOption = widget;
+        widget->mMiscData = 1;
+    } else if (hash == GetHashValue32("edit req")) {
+        mpEditRequestOption = widget;
+        widget->mMiscData = 4;
+    } else if (hash == GetHashValue32("playlist")) {
+        mpPlaylistOption = widget;
+        widget->mMiscData = 3;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", onWidgetEvent__20cFEStateAudioOptionsP8cUIThingUi);
 

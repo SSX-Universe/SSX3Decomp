@@ -20,6 +20,7 @@ public:
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
+    void onWidgetCreate(cUIThing* widget);
     bool onGainTransition(bool bFirstTime);
     bool isInStore() const { return mInStore; }
 
