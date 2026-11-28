@@ -56,6 +56,7 @@ public:
     float GetTransitionTimeLeft();
     bool IsTransitionPending();
     bool IsTransitionActive() { return mbPlayingTransition; }
+    eTransitionInitiator GetTransitionInitiator() { return mCurrentInitiator; }
 
     // cObjNode 0x0-0xF, cScriptObjTransition 0x10-0x3F
     /* 0x40 */ int mNumPause;

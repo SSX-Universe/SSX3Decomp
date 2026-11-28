@@ -262,6 +262,7 @@ public:
     void resetForMission();
     void setUbersAllowed(int allowed);
     int getViewIndex() const { return ViewIndex; }
+    void cancelRiderTransitions();
     t4Vector getUp() const { return Up; }
     t4Vector getFront() const { return Front; }
     unsigned int getAnimFilter() const { return mAnimFilter; }
