@@ -9,6 +9,7 @@
 #include "world/world.h"
 #include "worldpainter/worldpainterman.h"
 #include "worldpainter/worldpainterquery.h"
+#include "object/flexrailnode.h"
 
 extern tWorldPainterRegionType D_004A5598;
 
@@ -92,6 +93,48 @@ INCLUDE_ASM("visualfx/worldlightman", func_002F5A70);
 INCLUDE_ASM("visualfx/worldlightman", func_002F5AF0);
 
 INCLUDE_ASM("visualfx/worldlightman", IntersectLights__14cWorldLightManRC8t4VectorP12cOverlapListPP12tLightRecordi);
+#ifdef SKIP_ASM
+void cWorldLightMan::IntersectLights(const t4Vector& position, cOverlapList* overlapList, tLightRecord** lights,
+                                     int maxLights)
+{
+    float intensities[32];
+    int numLights = 0;
+    int i;
+
+    for (i = 0; i < maxLights; i++) {
+        lights[i] = 0;
+        intensities[i] = 0.0f;
+    }
+
+    float minIntensity = 0.0f;
+    unsigned int numTyped = overlapList->getNumTyped();
+    for (unsigned int n = 0; n < numTyped; n++) {
+        cTypedSpaceNode* node = overlapList->getTyped(n);
+        if (node->type == static_cast<eSpaceNodeType>(6)) { // a light
+            tLightRecord* light = reinterpret_cast<tLightRecord*>(node);
+            float intensity = GetIntensity(position, *light);
+            if (intensity > minIntensity) {
+                int slot = 0;
+                while (slot < numLights && intensity < intensities[slot]) {
+                    slot++;
+                }
+                if (slot < maxLights) {
+                    if (numLights < maxLights) {
+                        numLights++;
+                    }
+                    for (int k = numLights - 1; k > slot; k--) {
+                        lights[k] = lights[k - 1];
+                        intensities[k] = intensities[k - 1];
+                    }
+                    lights[slot] = light;
+                    intensities[slot] = intensity;
+                }
+                minIntensity = intensities[maxLights - 1];
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/worldlightman", GetIntensity__14cWorldLightManRC8t4VectorRC12tLightRecord);
 
