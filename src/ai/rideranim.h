@@ -94,6 +94,13 @@ struct tUnknownAnimVariantList {
     int AIDs[472];
 };
 
+// One weighted game animation an AI animation can map to (PSP name; the PSP filter is 64 bits). Size 0xC.
+struct tAnimProbVariant {
+    /* 0x0 */ tGameAnimDataID GameAnim;
+    /* 0x4 */ int Prob;
+    /* 0x8 */ unsigned int Filter;
+};
+
 // The table of every rider animation's play attributes.
 class cAIAnimEventMap {
 public:
@@ -105,6 +112,7 @@ public:
     tGameAnimDataID mapAIDToGAD(tAIAnimID anim, unsigned int filter) const;
 
     static tAIAnimPlayAttr AnimPlayAttr[];
+    static tAnimProbVariant AnimProbVar[];
 
     /* 0x000 */ tAnimVariantIndex AIDProbVarIndex[437]; // 669 entries and two more arrays in the PSP build
 };
