@@ -193,6 +193,13 @@ cHaloModifier::cHaloModifier(const tAddHaloData& data, tInstanceRecord* instance
 #endif
 
 INCLUDE_ASM("object/effectmodifier", __13cHaloModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cHaloModifier::cHaloModifier(cBxReplayFrame* data) : cEffectModifier(data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cHaloModifierState*>(this)), sizeof(cHaloModifierState));
+    HaloCount++;
+}
+#endif
 
 INCLUDE_ASM("object/effectmodifier", _$_13cHaloModifier);
 #ifdef SKIP_ASM
