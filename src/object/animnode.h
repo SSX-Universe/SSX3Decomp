@@ -42,6 +42,7 @@ public:
     }
     virtual void updateRootTransform();
     virtual void cacheFrame(); // vtable slot 52
+    virtual float getAnimSpeed(); // vtable slot 53
     void setAnimMeshCache();
     bool frameUpdate();
 
