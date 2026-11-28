@@ -193,6 +193,32 @@ cWorldTriggerInstance* cWorldTriggerManager::GetTriggerInstance(int objectRef, i
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleTrigger__20cWorldTriggerManageriiiifbG8t3Vector);
+#ifdef SKIP_ASM
+// Keeps the trigger's sound instance up to date, starting one for a new trigger.
+void cWorldTriggerManager::HandleTrigger(int objectRef, int volNum, int viewPort, int audioTrigger, float volume,
+                                         bool positional, t3Vector position)
+{
+    if (mMonitorTriggers) {
+        cWorldTriggerInstance* instance = GetTriggerInstance(objectRef, volNum, viewPort);
+        if (instance == 0) {
+            t4Vector start;
+            start = t4Vector(position.x, position.y, position.z, 1.0f);
+            instance = GetFreeInstance();
+            instance->m_bInUse = true;
+            instance->m_iObjectRef = objectRef;
+            instance->m_iVolNum = volNum;
+            instance->m_iViewPort = viewPort;
+            instance->m_eAudioTrigger = audioTrigger;
+            instance->m_fVolume = volume;
+            instance->m_bPositional = positional;
+            instance->m_vPosition = start;
+        } else {
+            instance->m_fVolume = volume;
+        }
+        instance->Touch(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Update__20cWorldTriggerManager);
 
