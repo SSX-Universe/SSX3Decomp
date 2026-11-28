@@ -98,6 +98,7 @@ struct sDrawState {
 };
 
 class cDynamicColourEmitter;
+struct tParticleEmitter;
 class cGridMesh;
 struct tRect;
 struct tScreenGrabHandle;
@@ -302,7 +303,8 @@ public:
     // slot 81: the same for a UTF-16 string (cFont::text's overload calls it)
     virtual void DrawString3D(cFont& font, float x, float y, const unsigned short* str, float scaleX, float scaleY,
                               float uScale, float vScale, const tARGB& colour, float z);
-    virtual void UnknownVirtual82();
+    // slot 82 (PSP name, from the PSP call in cStaticEmitter::render)
+    virtual void RenderParticleEmitter(const tParticleEmitter& emitter);
     virtual void UnknownVirtual83();
     // slot 84 (PSP name, cPSPGraphicsMan): from the PSP call in cDynamicColourEmitter::render
     virtual void RenderDynamicParticleEmitter(const cDynamicColourEmitter* emitter);

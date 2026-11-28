@@ -199,6 +199,28 @@ void cStaticEmitter::render(const tBoundBox& box, const t4Vector& position)
 #endif
 
 INCLUDE_ASM("render/particle", render__14cStaticEmitter);
+#ifdef SKIP_ASM
+// Draws the emitter with its own draw state unless its bounding box is entirely outside the view.
+void cStaticEmitter::render()
+{
+    cGraphicsMan* graphics = D_004A5B80;
+    if (graphics->ClipBoundBox(BoundBox.MinPoint, BoundBox.MaxPoint, graphics->GetNetMatrix()) == 1) {
+        return;
+    }
+    if (!m_initialized) {
+        return;
+    }
+    int blendMode = D_0044B420[BlendMode];
+    graphics->PushDrawState();
+    graphics->SetDrawLayer(7);
+    graphics->SetDepthMask(1);
+    graphics->SetPixelTest(0, 0, 0x14);
+    graphics->SetBlendMode(blendMode);
+    graphics->SetTexture(D_004A5B80->getEffectTexMap(TextureId + static_cast<int>(mCurrentFlipTexture)), 0);
+    graphics->RenderParticleEmitter(Emitter);
+    graphics->PopDrawState();
+}
+#endif
 
 INCLUDE_ASM("render/particle", writeToReplayFrame__14cStaticEmitterP14cBxReplayFrame);
 #ifdef SKIP_ASM
