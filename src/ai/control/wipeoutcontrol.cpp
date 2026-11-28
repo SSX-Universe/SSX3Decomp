@@ -12,6 +12,7 @@
 #include "replay/replay.h"
 #include "ai/ridermetrix.h"
 #include "wscript/wscriptman.h"
+#include "ai/computer.h"
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", gainFocus__15cWipeoutControl13eControlState);
 #ifdef SKIP_ASM
@@ -41,6 +42,53 @@ void cWipeoutControl::gainFocus(eControlState prev)
 #endif
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", update__15cWipeoutControlRC11tWipeoutCmd);
+#ifdef SKIP_ASM
+// Each press of the recover button fills the recovery meter, while the meter otherwise drains back to empty.
+void cWipeoutControl::update(const tWipeoutCmd& cmd)
+{
+    setupBoostWarp(false, false);
+    if (checkForReset(cmd.Reset, eAR_None)) {
+        return;
+    }
+    if (canRecover()) {
+        RecoverPercent = rateslide(RecoverPercent, 0.0f, 0.0041698627f);
+        if (cmd.Recover) {
+            float rate = 17.002617f;
+            switch (mWipeoutRecoveryMode) {
+            case 0:
+                rate = 8.001495f;
+                break;
+            case 2:
+                rate = 34.002766f;
+                break;
+            }
+            RecoverPercent += rate * (1.0f / 60.0f);
+            if (RecoverPercent >= 1.0f) {
+                cAudioInterface::bxAudio()->PlayWipeoutRecoverFull(this);
+            } else {
+                cAudioInterface::bxAudio()->PlayWipeoutRecoverHit(this, RecoverPercent);
+            }
+        }
+    }
+    switch (RiderState) {
+    case kRS_Launch:
+        updateLaunch();
+        break;
+    case kRS_Air:
+        updateAir();
+        break;
+    case kRS_Ground:
+        updateGround();
+        break;
+    case kRS_Recover:
+        updateRecover();
+        break;
+    case kRS_Stuck:
+        updateStuck();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", updateLaunch__15cWipeoutControl);
 
