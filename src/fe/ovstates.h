@@ -101,7 +101,11 @@ public:
 // The top times overlay. Only what decompiled code uses is declared.
 class cOVState_TOPTIMES : public cOVState {
 public:
+    void handleNext(cUIThing* thing);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+
+    /* 0x9C */ int mTopTimesFlow;          // PSP 0x90
+    /* 0xA0 */ bool mIsNextScreenPending;  // PSP 0x94
 };
 
 #endif /* FE_OVSTATES_H */
