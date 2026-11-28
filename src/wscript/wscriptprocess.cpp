@@ -399,8 +399,31 @@ void cWScriptProcess::readFromReplayFrame(cReplayFramePtr* frame)
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", __12cWScriptTask);
+#ifdef SKIP_ASM
+cWScriptTask::cWScriptTask()
+{
+    MEM_fill(TaskScriptCode, 0, sizeof(TaskScriptCode));
+    Process = 0;
+    TaskId = 0;
+    State = kTaskState_Init;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData);
+#ifdef SKIP_ASM
+// Looks up the task's and its events' script code in the process.
+void cWScriptTask::initTask(cWScriptProcess* process, tWScriptTaskData* data)
+{
+    Process = process;
+    TaskId = data->TaskId;
+    for (int i = 0; i < 3; i++) {
+        TaskScriptCode[i] = Process->getScriptCode(data->TaskScriptId[i]);
+    }
+    for (int i = 0; i < 10; i++) {
+        EventScriptCode[i] = Process->getScriptCode(data->EventScriptId[i]);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", update__12cWScriptTask);
 #ifdef SKIP_ASM

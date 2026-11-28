@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,510 | 23.23% |
+| Matching | 3,512 | 23.25% |
 | Partial | 99 | 0.66% |
-| Not started | 11,498 | 76.11% |
+| Not started | 11,496 | 76.10% |
 | **Total** | **15,107** | |
 
-Code matched: 371,496 of 3,322,488 bytes (11.18%).
+Code matched: 371,752 of 3,322,488 bytes (11.19%).
 
 ## Per-file summary
 
@@ -35,9 +35,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/movenode` | 48 | 1 | 12 | 61 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `bx/bxstring` | 46 | 1 | 1 | 48 |
+| `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 41 | 4 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
-| `wscript/wscriptprocess` | 44 | 0 | 2 | 46 |
 | `replay/replay` | 41 | 2 | 12 | 55 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
 | `be/beintplayer` | 33 | 2 | 21 | 56 |
@@ -10677,7 +10677,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptprocess`
 
-44 matching, 0 partial, 2 not started (46 total)
+46 matching, 0 partial, 0 not started (46 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -10686,6 +10686,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptProcess::processComplete` | Matching | 100.00% | 72 |
 | `cWScriptProcess::endTask` | Matching | 100.00% | 176 |
 | `cWScriptProcess::gotoTask(unsigned int)` | Matching | 100.00% | 152 |
+| `cWScriptTask::initTask(cWScriptProcess *, tWScriptTaskData *)` | Matching | 100.00% | 176 |
 | `cWScriptTask::update` | Matching | 100.00% | 120 |
 | `cWScriptTask::taskStart` | Matching | 100.00% | 64 |
 | `cWScriptTask::taskEnd` | Matching | 100.00% | 64 |
@@ -10699,6 +10700,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptProcess::update` | Matching | 98.00% | 200 |
 | `cWScriptProcess::advanceToTask(unsigned int)` | Matching | 97.92% | 192 |
 | `cWScriptProcess::end` | Matching | 95.00% | 80 |
+| `cWScriptTask::cWScriptTask(void)` | Matching | 94.50% | 80 |
 | `cWScriptProcess::getRunningTaskId(void) const` | Matching | 92.86% | 56 |
 | `cWScriptTask::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cWScriptTask::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
