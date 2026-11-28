@@ -176,8 +176,6 @@ void cUIAnimation::updateFrame(unsigned char playback)
 
 INCLUDE_ASM("ui/uianimation", updateThing__12cUIAnimationP8cUIThingUcUs);
 #ifdef SKIP_ASM
-// Same behaviour, partial (98.71%): the virtual call forms its vtable address differently. See
-// docs/problematic_functions.md.
 // Applies the current frame to the thing. With no playback bits set, the frame follows the screen's frame
 // number from the start frame on.
 void cUIAnimation::updateThing(cUIThing* pThing, unsigned char playback, unsigned short FrameNum)

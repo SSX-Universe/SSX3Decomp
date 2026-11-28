@@ -213,7 +213,6 @@ INCLUDE_ASM("fe/festaterewards", func_001D0BC8__25cFEStateRewardGalleryBase);
 #ifdef SKIP_ASM
 // Writes the "page x of y" line (blank without the localised format) and shows the shoulder button prompts
 // when there is more than one page.
-// 97.32%: the locale-call register pattern (see docs/problematic_functions.md).
 void cFEStateRewardGalleryBase::func_001D0BC8()
 {
     if (mpPageNumberText) {

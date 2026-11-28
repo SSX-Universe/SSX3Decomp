@@ -248,8 +248,7 @@ public:
     /* 0x34C */ char Unknown34C[0x14];
     /* 0x360 */ unsigned short mDisplayText[800];
     /* 0x9A0 */ char Unknown9A0[0x258];
-    /* 0xBF8 */ int mNumButtons;
-    /* 0xBFC */ char UnknownBFC[0x18];
+    /* 0xBF8 */ int mNumButtons; // size 0xBFC (getPopup and cFEStateOptionsSaveLoad::onWidgetEvent allocate 0xBFC)
 };
 
 #endif /* FE_FEPOPUP_H */

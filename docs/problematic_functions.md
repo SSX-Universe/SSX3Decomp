@@ -15,7 +15,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | Unit | Symbol | Best | Status | What differs |
 |---|---|---|---|---|
 | ai/rider | `renderLights__6cRider` | 74.58% | equivalent | Retail returns the loaded mIsRiderOnScreen (0) on the false path with `ld ra` in the delay slot, and sets v0 = 1 after the call; every form tried materialises the 0 or keeps the result in another register |
-| replay/replay | `allocReplayFrame__7cReplay` | 90.50% | equivalent | Scheduling only: retail loads FreeFrameList.NumFrames from 0x3C4(a0) and computes &FreeFrameList in the branch delay slot; the compiled code computes &FreeFrameList first (tried the inline getter, the field, `< 1`, a negated test, a separate declaration) |
 | ai/control/handplantcontrol | `playHandplantAnim__17cHandplantControl14eHandplantModeQ222cHandplantControlState14eHandplantType` | 96.56% | equivalent | Retail stores the quaternion product to a second, never-read stack slot (0x0) before copying it to Orientation.Q (frame 0x90, ours 0x80); every other instruction matches. Tried a named local (init, assigned, chained, reference), a separate halfTurn local, a t3Vector axis local, a t4Vector or tPose temporary |
 | object/texflipmodifier | `setupTexFlip__16cTexFlipModifier` | 99.75% | equivalent | The three-short clear of the first material record: retail walks up from record+2, ours down from record+6 (same three stores of -1). An explicit *p++ pointer walks up but starts from a base at record+2 instead of record+0 (97.35%). Tried indexed and pointer forms, a down-counting k, an unsigned k, a record pointer or reference, an inline clear() |
 | bx/dlmall | `dlfree__14cDynamicMemManPv` | 95.03% | equivalent | dlmalloc 2.7's free. Retail reads the chunk header and writes the fast chunk's fd through ptr (-4(ptr), 0(ptr)) while keeping the chunk pointer in a3; ours goes through the chunk pointer (one extra instruction). Reading ((unsigned*)ptr)[-1] and storing through ptr reaches 98.31% (an odd -0x8000 address split, 4 bytes long); a volatile header pointer reaches 97.96% with only a lui/lw swap (rejected as unnatural). Also tried dlmalloc's unlink/insert order and several declaration orders |
@@ -23,10 +22,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | replay/frame | `saveBucket__7cReplayP15cReplayFramePtri` | 94.02% | equivalent | Same &TheBucketMan difference as applyBucket: retail computes it into a0 and copies it to s3; the compiled code builds a0 and s3 separately (4 bytes shorter), with the prologue saves ordered differently. Tried a pointer or reference declared before/after num.clear(), the first call made directly on TheBucketMan, no local, a const pointer, while and for loops, a two-int array header |
 | object/railmannode | `unloadSection__12cRailManNodeUi` | 95.84% | equivalent | Retail computes the rail entry's address twice (i*4 + node, then node + i*4) and uses beq with the second addu in the delay slot; the compiled code shares one address and uses beql. Tried nesting, continue, a local node, a tResourceID copy and an entry pointer |
 | ai/motion/wipeoutmotion | `stepAirMotion__14cWipeoutMotion` | 94.43% | equivalent | The blend rate clamped to one tick: retail shares the TimeWarp load, divides in one arm and multiplies by 59.999996 (1/(1/60)) in the other. `TimeWarp / (cond ? left : 1/60)` reaches 97.60% but divides in that arm (may differ by rounding). Tried: if/else, ternaries with and without a timeLeft local, a reciprocal form, >?, fMax, the expression inside the call |
-| object/movenode | `onCollide__9cMoveNodePC12tCollideInfoPC14tIntersectInfoP6cBeing` | 97.55% | equivalent | At the runCollide virtual call retail keeps the vtable pointer in s1 across getAIIndex and loads slot 9 from 0x48/0x4C of it; ours keeps vtable+0x48 (one extra addiu) and swaps s0/s1. Tried: a local pointer or reference, the RootTransform field, a bool result, == false, != true, unsigned getAIIndex, int runCollide, nested ifs |
 | util/menu | `render__13cEnumMenuItemRC5tRect` | 78.47% | equivalent | Loop layout: retail enters the loop through a jump to the test and hoists `%hi` of the "-- Invalid --" string above the loop |
-| util/menu | `__15cExpandMenuItem` | 81.17% | equivalent | Embedded cExpandMenuItemMenu construction: extra saved register for `&ExpandMenu`; retail stores its vtable relative to `this` |
-| util/menu | `__15cExpandMenuItemiP9cMenuItem` | 80.43% | equivalent | Same as above |
 | input/inputparse | `parseSum__15cInputMapParser` | 97.33% | equivalent | Copy of the new node pointer: retail builds the node in v0 and moves it to s1; the compiled code goes through v1 |
 | input/inputparse | `parseProduct__15cInputMapParser` | 97.39% | equivalent | Same new-node copy difference as parseSum |
 | input/inputparse | `parseTerm__15cInputMapParser` | 97.83% | equivalent | Which register carries node-type constants and the return value at the node-building returns |
@@ -35,18 +31,11 @@ Add new entries at the bottom of the table, and put details in a section below i
 | main/memcard | `UpdateLoad__17cMCOverlayManager` | 96.74% | equivalent | Retail reads mCurrDeviceStateLast into v0 then copies it to v1, and tests the Load state with `xori`; ours loads into v1 and uses `li`/`beq` |
 | main/memcard | `UpdateCheckCards__17cMCOverlayManager` | 94.48% | equivalent | Same device-state register pattern as UpdateLoad, plus block order in the bit tests |
 | main/memcard | `UpdateReadingCard__17cMCOverlayManager` | 95.85% | equivalent | Same device-state register pattern as UpdateLoad |
-| main/memcard | `GetTitleString__17cMCOverlayManageriPUs` | 95.62% | equivalent | The settings case: retail keeps the locale object in s0 and its vtable in s1 and loads slot 4 with offset 0x24; ours swaps them and adds 0x20 first. Needed cases in the order Replay, Settings, Profile (two copies of the same body) and a 256-entry format buffer |
-| main/memcard | `setTitleString__17cMCOverlayManageri` | 96.80% | equivalent | Same `getFELocale()->getStringByHash()` register pattern as GetTitleString, at both lookups; everything else matches. Tried cFELocale and cUILocaleInterface locals, a cast, and a local for the hash (much worse) |
 | main/memcard | `OnHighlightNextDevice__17cMCOverlayManager` | 97.44% | equivalent | The `mMaxDevices == -1` early return: retail branches to the shared epilogue, ours restores s0 in the delay slot. Tried for(;;)/while(true), operand order of the final compare |
 | main/memcard | `OnHighlightPrevDevice__17cMCOverlayManager` | 93.59% | equivalent | Loop entry: retail jumps into the loop with `s2 = 1` set in the branch delay slot; ours sets s2 before. Same attempts as OnHighlightNextDevice |
 | fe/ovstatenewrecord | `func_001FD190__Fi` | 95.98% | equivalent | Same `getFELocale()->getStringByHash()` register pattern as cMCOverlayManager::GetTitleString. Tried a shared name variable, the inline getString, a local and a base-class pointer, and a result variable |
-| be/beintplayer | `getPlayerName__C21cBENewPlayerInterfacei` | 94.05% | equivalent | Same `getFELocale()->getStringByHash()` register pattern as cMCOverlayManager::GetTitleString. Also tried declaring getStringByHash as a cFELocale override (no change) |
-| be/belibrary | `newProfile__10cBELibraryc` | 97.18% | equivalent | The same `FELocale->getStringByHash()` register pattern as getPlayerName. Also tried: direct getStringByHash, a locale local, reference or base pointer, a name local, no player pointer, the buffer declared first |
-| fe/festatebigradio | `updatePlayListCounter__19cFEStateRequestLine` | 93.32% | equivalent | Same `getFELocale()->getStringByHash()` register pattern as cMCOverlayManager::GetTitleString (the extra instruction also moves a loop nop). Tried the inline getString, a member access, cFELocale and base pointer/reference locals, non-const result, a length local |
 | fe/festatebigradio | `updatePlayListCheckMarks__19cFEStateRequestLine` | 88.76% | equivalent | Same size; only the row test block differs: ours schedules `li a1,1` and the loop increment above the branch and keeps the icon in a2 (retail a3). Tried: index local, the sum written twice, reversed compare, swapped operands, continue form, a song getter, unsigned song, setVisible before reading the song (worse) |
-| visualfx/transitionman | `StartTransition__14cTransitionMan20eTransitionInitiatorP14cTransitionObjT2fffbPf` | 97.34% | equivalent | The two `mScreenGrabHandle.initialized()` tests: retail loads the id from 0x6C off `this` and builds the handle's address in the first branch's delay slot; ours keeps the address in s1. Testing `~mTextureId == 0` directly reaches 98.45-98.57%, with only that delay slot still different (predicted-taken fill). Tried (about 20): both forms in all pairs, `== -1`, a handle reference, a member accessor, a bool local, an empty-then branch |
-| fe/fememcard | `callbackSaveFileCorrupt__10cFEMemCard` | 95.77% | equivalent | Same `getFELocale()->getStringByHash()` register pattern as cMCOverlayManager::GetTitleString (it also shifts the sprintf argument moves). Not retried beyond the inline getString: see that entry and getPlayerName for what was tried |
-| fe/festaterewards | `func_001D0BC8__25cFEStateRewardGalleryBase` | 97.32% | equivalent | Same `getStringByHash(GetHashValue32())` register pattern as cMCOverlayManager::GetTitleString, here through the engine's cUILocaleInterface: ours adds 0x20 to the vtable pointer first. Everything else matches; not retried (see that entry) |
+| fe/fememcard | `callbackSaveFileCorrupt__10cFEMemCard` | 97.79% | equivalent | The locale-call pattern is gone since -fforce-addr. Only the three argument moves around the sprintf call are in a different order (retail a1, a2, a0 in the delay slot). Tried: a format local, getStringByHash written out, deviceName declared before message |
 | object/flexbridgenode | `updateIntersectInfo__15cFlexBridgeNodeR14tIntersectInfo` | 95.35% | equivalent | Same VU0 sequence; retail's frame is 0x10 smaller (it reuses the slot of the XAxis * W temporary for the arm vector and the position's slot for the velocity) and keeps the XAxis address in a register. Tried (10): an index and nodes local (needed for the load order), reusing the position or a named arm vector, uninitialised declarations, one declaration statement, const reference bindings, the whole cross term inline |
 | bx/math3d | `fATan__Q22EA4Mathf` | 96.84% | equivalent | Only the x < -1 branch differs, in scheduling: retail loads the first coefficient in the bc1f delay slot, the compiled code the last one. Tried: inline Horner forms, coefficient locals per branch and at the top, all 24 declaration orders, six forms of that return |
 | bx/math3d | `fASin__Q22EA4Mathf` | 96.31% | equivalent | The same delay-slot difference as fATan, in the x < -1/sqrt(2) branch: retail loads the first coefficient (D_004A3EE0) in the bc1f delay slot, ours the last. Tried: t first, an x*x local, no coefficient locals, a 1.0f local |
@@ -58,10 +47,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | main/sectionman | `load__11cSectionMan13eBELocationID15eSectionManMode` | 92.90% | equivalent | Retail keeps the sky default (0x31) and the loop constants in s5-s7 and builds the -1 compare differently; ours shifts the saved registers by one. Tried (3): mode in place or a new variable, the sky default as if or ternary |
 | fe/fememcard | `checkNextAvailableDevice__10cFEMemCardP17cMCOverlayManagerib` | 68.07% | equivalent | Retail: step = movn(1, -1, previous), then the -1/1 results in branch delay slots. Tried (6): step as ternary/variable/if, combined or separate range tests, a result variable, a ternary return |
 | fe/fememcard | `displayFileOK__10cFEMemCard` | 96.78% | equivalent | Only the last store differs: retail does li v1,1 and movn s2,v1,v0; GCC emits sltu s2,zero,v0. Tried (12): nested and combined ifs, bool locals for the two state tests (needed for the xori), a ternary, == true, int result, int slot return, declaration order. Another decomp matches it only by assigning from a local holding 1 |
-| fe/fememcard | `callbackSaveSuccess__10cFEMemCard` | 95.60% | equivalent | Same `getFELocale()->getStringByHash()` register pattern as cMCOverlayManager::GetTitleString (both lookups). Tried: the inline getString, direct getStringByHash, a base-class pointer local and cast, locals for both strings |
-| fe/fememcard | `callbackDisplayNoCards__10cFEMemCard` | 96.09% | equivalent | Same `getFELocale()->getStringByHash()` register pattern as cMCOverlayManager::GetTitleString. Tried the inline getString, a cFELocale or base-class pointer local, a base-class cast, a result local and a hash local |
-| fe/festateoptions | `onWidgetEvent__23cFEStateOptionsSaveLoadP8cUIThingUi` | 98.33% | equivalent | Same `getFELocale()->getStringByHash()` register pattern as cMCOverlayManager::GetTitleString; the rest matches. Tried: the inline getString, direct getStringByHash, a locale local |
-| ui/uidef | `__5cList` | 86.91% | equivalent | Store order and registers: retail stores every field off s0 with both vtable stores late; ours stores the cListNode vptr first and mEnd through its own &mEnd pointer |
 
 <!--
 Template for the details section of an entry:
@@ -119,20 +104,6 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   global pointer); try a static array, or a different `NumTags`/`Tags` access such as a local copy before
   the loop.
 
-## util/menu: __15cExpandMenuItem and __15cExpandMenuItemiP9cMenuItem
-
-- **Best:** 81.17% and 80.43% (69.17% and 50.43% before the vec_mark compiler patch fixed the
-  `ItemRect` constructor loops). Parked after 3 attempts (fewer than the usual 10) to keep moving; the C++
-  behaves the same as the original.
-- **Differs:** the compiled versions keep `this + 0x18` (the embedded `ExpandMenu`) in its own saved
-  register and store the `cExpandMenuItemMenu` vtable at `0x12C(s0)`; retail passes `this + 0x18` only
-  in `a0` and stores the vtable at `0x144(this)`.
-- **Tried:** `cExpandMenuItemMenu` with an inline empty constructor and with an implicit one (no change);
-  `tRect` without a default constructor (doesn't compile: `tRect rect;` is used elsewhere).
-- **Ideas:** `ItemRect` may have been a different element type, or the arrays may differ between builds;
-  try `Title` set in the body instead of the initializer list; try `ExpandMenu.Item = this` placed before
-  other statements; check the PSP debug versions with `psp_disasm.py "cExpandMenuItem::cExpandMenuItem(int, cMenuItem *)"`.
-
 ## input/inputparse: parseSum__15cInputMapParser
 
 - **Best:** 97.33%. Behaves the same.
@@ -186,13 +157,6 @@ matched best with the save branch written as `if (bad)` and the load branch as `
 UpdateReadingCard (95.85%) too: hoisting the in-operation bool and testing `!(state & 8)` first helped.
 - **Tried (3):** GetState() in the Load test (no change); the test through a local bool and unsigned state
   copies (both much worse).
-
-## util/menu: drawBox__5cMenuRC5tRectb (99.89%)
-
-`drawBox(rect, focused ? D_004D5380 : D_004D5390)` calls the virtual `drawBox(const tRect&, const tARGB&)`.
-The only difference: retail keeps the address of the vtable slot's function pointer (`vtbl + 0x44`) across
-the branch and loads it with offset 0, while ours keeps the slot start (`+ 0x40`) and loads with offset 4.
-Tried: the colour in a local reference (much worse), non-const colour globals (no change).
 
 ## wscript/wscriptman: init__12cCollectPool (77%)
 
@@ -262,14 +226,6 @@ bit field in `$t1`, this build in `$v1` (3 rows). Tried: `while`, `for`, `do`/`w
 bit-field stores (all 99.71%); a ternary store or a local copy of `visible` (96.2%); an `isDeleting()` getter
 (87%).
 
-## luno/lunotable: constructTable__Q24luno10cLunoTablei (93.21%)
-
-`Data = new cLunoTableData; Data->Entries = new cLunoTableEntry[size]; Data->Modulus = size - 1; Data->RefCount = 1;`
-with the inlined cLunoTableData, cLunoVar and cLunoTableEntry constructors. Same behaviour and instruction count.
-Retail stores `Data` before the inlined constructor's zero stores and keeps `&Data->Entries` in a saved register
-for the later store; this build keeps the new pointer itself and stores `Data` after the constructor. Tried: a
-pointer to `Data->Entries` (91.9%), an initialiser-list constructor (93.2%).
-
 ## world/worldview: init__10cWorldViewP17tStreamDataHeaderP11cWorldCache (94.41%)
 
 Sets the section, BSP node (16-byte aligned) and hull pointers after the stream data header, turns the file's
@@ -277,13 +233,6 @@ node and hull indices into pointers (-1 becomes null) and copies the root node's
 Same behaviour. Retail builds the alignment mask with lui/ori (an unsigned 0xFFFFFFF0) and allocates
 registers differently throughout; with an unsigned mask (`~15u`) the mask matches but the rest drops to 91%.
 Tried: `pHeader + 1` for the section start, swapping the first stores.
-
-## scripter/scriptdbobject: AddEntity__21cScriptDatabaseObjectiP13cScriptEntity (87.25%)
-
-Puts the entity in the first free entity record (objID, pEntity, then the entity's mDBID) and returns the
-index (30 when full). Same behaviour. GCC peels the first loop iteration in both builds; retail stores
-record 0's fields at fixed offsets from `this` (0x54, 0x50), this build goes through a pointer to the record.
-Tried: indexing `mEntityDatabase[i]` throughout (70.8%), the record pointer taken inside the `if` (71.6%).
 
 ## scripter/scriptdbobject: GetAvailableEntities__21cScriptDatabaseObjectiPP13cScriptEntityi (88.39%)
 
@@ -297,15 +246,6 @@ record pointer (88.4%).
 Skips the playing NIS script when its entry allows it and drops the pending request or video for the next
 one. Same behaviour; the only difference is the register holding the -1 written to `entry->scriptHandle`
 (v1 in retail, v0 here). Tried: inverting the IsVideo branch (81.7%).
-
-## ui/uidef: __5cList (86.91%)
-
-Behaves the same and has the same size. cList::cList constructs mStart and mEnd (inline cListNode
-constructors), stores the cList vtable (0x494C98) and calls clear(). Only the order of the stores and the
-registers differ.
-- **Tried (9, task 5948):** forms of the inline cListNode constructor (assignment order, chained
-  assignment, initializer list, setNext/setPrev, setting the fields in the cList constructor). Rechecked
-  with the current main's inline cListNode constructor: still 86.91%.
 
 ## fe/ovstates: onWidgetMenu__15cOVState_REPLAYP7cUIMenuUiUi (88.5%)
 
@@ -324,15 +264,6 @@ or reference local (best 75%), an inline init (81%, not kept: no real name), the
 line (42%), and init split into nested
 clearTest/reset/setAngle inlines in several orders (36-75%).
 
-
-## cLookAtChaseAlgorithm::snapCurrent (camera/race/racealgorithms, 0x00166F28)
-
-90.08%, same behaviour. `snap(Target->getRider()->getAIIndex());`: retail keeps the vtable pointer in s1
-and `this + delta` in s0, loading the function pointer with `lw 0x1C(s1)` after the rider's virtual call.
-Ours adds 0x18 to the vtable pointer first (keeping the entry's address) and swaps s0/s1.
-Tried: a local `cRider*`/`cBeing*`, calling through `cChaseAlgorithm*`, a pointer or reference to
-`cCameraAlgorithm`, a copy of `this`, an inline accessor on cRiderCameraTarget, a static inline helper,
-and a local for the index (worse, 64%: the vtable is then loaded after the call).
 
 ## Function boundaries added from DevvyDont's split (review later)
 
@@ -391,13 +322,6 @@ Tried on purgeComputerRiders: `delete p` (87.74%), through a pointer local (87.7
 (`cRider& r = *p; r.~cRider();`) reaches 99.97% but passes flags 2, so it would not free the rider. The PSP
 build deletes the array entry itself (cComputer has a vtable there), so the PS2 class relationship may differ.
 
-## fe/ovstatemap: getMedalStr__15cUITemplate_MAPi (93.21%)
-
-Same behaviour and size. Only the shared tail differs: retail keeps the locale in s0 and its vtable pointer in
-s1 across GetHashValue32 and loads the slot afterwards (`lw v1, 0x24(s1)`); this build keeps &vtable[4] in a
-register. Tried: the call inline in each case, through getFELocale(), a dereferenced pointer, a base-class cast,
-cFELocale::getString as an inline (PSP name; const, local result, qualified, virtual), and a switch that only
-picks the string or hash (worse). The switch needs `case 0: default:` first to get retail's branch tree.
 ## addSpaceHash__13cFlexRailNode (object/flexrailnode, 0x00348B90), 97%
 Only the order of three stores differs. Retail: FlexNode (0xC of the new node), type (0x8), then Node
 (0x54 of the rail, in the delay slot of the getNash call). Ours: type, Node, FlexNode. Tried: base-class
@@ -429,13 +353,6 @@ the loop and again at its end, with `EndTime - TimeStep` computed on both edges.
 single test at the bottom. Tried: `while` and `for (;;)` forms, `if` plus `do`/`while` with the comparison
 written three ways in each place (up to 85.65% with different spellings, still reloading the members in the
 loop), the operands swapped, an explicit float cast and a local for the new time.
-## cBXString::concatInPlace (bx/bxstring, 97.77%)
-
-`concatInPlace__9cBXStringiPCc`, same behaviour (228 bytes, retail 224). Retail reads DataLength and AllocLength
-at -8 and -4 from `Str` in the test, keeps the header address for the copy branch and loads DataLength through
-it there. Ours does the reverse. Tried about 55 combinations of `getData()`, a header local, `length()`,
-`getAllocLength()` and `Str`-indexed header access in the test, the copy and the length update.
-
 ## object/flexbridgenode: initSpringNodes__15cFlexBridgeNode (83.17%)
 
 Same behaviour; retail reloads `this->Verts` (0x7C) after every VU0 operator (after the vmulx in the loop,
@@ -491,27 +408,6 @@ check_func reports four rows (apart from the trailing nop), but the instruction 
 case reuses the `lui` of `mSectionMap` from a register, splat leaves the low half as the number 0x2168, while
 ours is `%lo(_11cSectionMan$mSectionMap)` (0x00442168), so objdiff compares an immediate with a relocation.
 
-## ui/uianimation: updateThing__12cUIAnimationP8cUIThingUcUs (98.71%)
-
-Same behaviour. At the `pThing->setChannelData(...)` call retail keeps the vtable pointer in s1 across
-`getAnimChanType()` and loads the function at 0x64(s1); this build adds 0x60 to s1 first and loads 0x4(s1) (one
-extra instruction). Tried: a value local (98.71%), a thing reference, a cast on the type, pointer arithmetic for
-the channel, an int loop counter (all 98.71%), assigning the type inside the argument (97.94%), a channel
-reference or pointer (94.71%), a static inline helper (94.77%), both calls as arguments (82.77%).
-## ai/control/naturalaircontrol: gainFocus__18cNaturalAirControl13eControlState (96.34%)
-
-Same behaviour. Retail stores each prewind slider's Rate and Terminus at 0x2A8/0x2AC and 0x2B4/0x2B8 off the
-cRider pointer; with the inline `cSlider::RateSlide` calls this build adds the slider offset to the pointer first
-(two extra instructions). Tried: RateSlide with the rate in a local or through slider references, and the stores
-in other flag orders (96.34%), RateSlide through a `cRider*` local (88.90%), direct field stores through that local
-(84.5%), direct field stores on the members or through a cast (74-81%).
-## cFEMemCard::callbackFileExists (fe/fememcard, `callbackFileExists__10cFEMemCard`): 89.00%
-
-Same behaviour. At both virtual calls with `getString` in their arguments, retail keeps the vtable pointer across
-the inner call (`lw vt,8(obj)` ... `lw fn,0x124(vt)`); ours keeps the slot's address (`addiu vt,0x120`; `lw fn,4(vt)`),
-as in cMoveNode::onCollide. The saved registers are then assigned differently. Tried: the plain nested calls,
-getStringByHash written out, SSXApp->FELocale, a card pointer or reference, a popup local, locale locals
-(89.36%), message locals and hash-first locals (both much worse).
 ## intersect/tree: TransformRel__10SphereTreeRC8t4Matrixf
 
 - **Best:** 99.32% (`scripts/check_func.py intersect/tree TransformRel__10SphereTreeRC8t4Matrixf`).
@@ -520,14 +416,6 @@ getStringByHash written out, SSXApp->FELocale, a card pointer or reference, a po
 - **Tried (about 20):** t4Vector constructor and a component-wise `t4Vector::scale` member (stack grows or the
   vector is read back from memory), nested blocks and local order (these fixed the stack slots), store order of
   the factor's components, `scale *= s` before and after.
-
-## main/ssxapp: initLocale__7cSSXApp (99.85%)
-
-Same behaviour. At the `FELocale->setLanguage(...)` call retail adds 0x1C to the vtable pointer before the options
-copy and later loads 0(a4); this build adds 0x18 and loads 4(a4). Same quirk (in the other direction) as
-cUIAnimation::updateThing. Tried: a base-class cast, a char cast, a reference or pointer local for the locale,
-getFELocale(), a getLanguage() accessor returning char or unsigned int (all 99.85%), the interface without a
-local (60.55%), copying the options into a local first (0%).
 
 ## visualfx/splashfx: render__5tDropR8t2Vector (76.47%)
 
@@ -573,15 +461,6 @@ Tried: `i++` and `++i`, the counter declared outside the loop, the bound read th
 extent vector built by its constructor and member by member. The node pointer local before `getNash()` and the
 `const cMultiSplineModifierState*` local (retail keeps `this + 4` in a register) are both needed.
 
-## cWipeoutControl::updateRecover (ai/control/wipeoutcontrol, 0x0012D848) - 98.99%
-
-`updateRecover__15cWipeoutControl`. Same behaviour. For the second cRider virtual call (slot 18), whose
-argument is itself a call, retail keeps the vtable pointer across `getCurrentAnimFramePercent` and loads
-`0x94` from it; our build keeps the entry's address (an extra `addiu s1, s1, 0x90`). The same difference
-as the racealgorithms partial.
-
-Tried: a `cRider*` local (with and without reading RiderAnim through it), the argument in a local (much
-worse, 81.6%), and `2.0f * (...)` operand order.
 ## cBlockMan::func_00316A48 (bx/blockman, 0x00316A48), 96.42%
 `func_00316A48__9cBlockManiPC21tUnknownBlockPoolDesci`: only the free-list loop differs. Retail keeps the block
 size in $t0 and copies it to $a1 as the loop's stride; ours uses $a1 directly, so it is one instruction shorter

@@ -172,7 +172,6 @@ void cMCOverlayManager::writeSetSize(int size)
 
 INCLUDE_ASM("main/memcard", GetTitleString__17cMCOverlayManageriPUs);
 #ifdef SKIP_ASM
-// 95.62%: register pair around the getStringByHash virtual call; see docs/problematic_functions.md.
 void cMCOverlayManager::GetTitleString(int slot, unsigned short* title)
 {
     switch (mFileType)
@@ -205,7 +204,6 @@ void cMCOverlayManager::GetTitleString(int slot, unsigned short* title)
 INCLUDE_ASM("main/memcard", setTitleString__17cMCOverlayManageri);
 #ifdef SKIP_ASM
 // Gives the card the name the save in slot is listed under, and keeps it as the current title.
-// 96.80% (same behaviour): see docs/problematic_functions.md.
 void cMCOverlayManager::setTitleString(int slot)
 {
     unsigned short fullTitle[256];

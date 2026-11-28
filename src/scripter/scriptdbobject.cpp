@@ -161,7 +161,6 @@ cScriptObject* cScriptDatabaseObject::GetObject(int objID)
 
 INCLUDE_ASM("scripter/scriptdbobject", AddEntity__21cScriptDatabaseObjectiP13cScriptEntity);
 #ifdef SKIP_ASM
-// 87.25%: the peeled first iteration addresses record 0 through a pointer. See docs/problematic_functions.md.
 // Files the entity under the object in the first free record and returns its database ID (30 when full).
 int cScriptDatabaseObject::AddEntity(int objID, cScriptEntity* pEntity)
 {

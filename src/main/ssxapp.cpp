@@ -205,8 +205,6 @@ INCLUDE_ASM("main/ssxapp", initload__7cSSXApp);
 
 INCLUDE_ASM("main/ssxapp", initLocale__7cSSXApp);
 #ifdef SKIP_ASM
-// Same behaviour, partial (99.85%): the setLanguage call forms its vtable address differently. See
-// docs/problematic_functions.md.
 // Creates the string tables if needed and loads the common one in the saved language.
 void cSSXApp::initLocale()
 {

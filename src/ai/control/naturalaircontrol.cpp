@@ -6,8 +6,6 @@
 
 INCLUDE_ASM("ai/control/naturalaircontrol", gainFocus__18cNaturalAirControl13eControlState);
 #ifdef SKIP_ASM
-// Same behaviour, partial (96.34%): the two slider stores form their addresses differently. See
-// docs/problematic_functions.md.
 // Remembers how far and which way the stick was held on take-off, and eases the prewind away.
 void cNaturalAirControl::gainFocus(eControlState prev)
 {

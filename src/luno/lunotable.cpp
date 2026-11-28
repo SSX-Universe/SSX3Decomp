@@ -53,7 +53,6 @@ luno::cLunoTable::~cLunoTable()
 
 INCLUDE_ASM("luno/lunotable", constructTable__Q24luno10cLunoTablei);
 #ifdef SKIP_ASM
-// 93.21%: register allocation and the base of the Entries store differ. See docs/problematic_functions.md.
 // Allocates the table's data and its entry array; the hash modulus is size - 1.
 void luno::cLunoTable::constructTable(int size)
 {
