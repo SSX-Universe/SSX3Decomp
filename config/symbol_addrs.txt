@@ -4709,6 +4709,7 @@ buildXform__13cRailModifier = 0x0035C0E8; //type:func
 update__13cRailModifier = 0x0035C4E0; //type:func
 writeToReplayFrame__13cRailModifierP14cBxReplayFrame = 0x0035C540; //type:func
 func_0035CFE0__Fv = 0x0035CFE0; //type:func
+writeToReplayFrame__10cRigidBodyP14cBxReplayFrame = 0x0035DA00; //type:func
 __15cRollerModifierRC14tAddRollerDataPC14tIntersectInfoPC12tCollideInfo = 0x0035DA70; //type:func
 Collision__15cRollerModifierPC12tCollideInfoPC14tIntersectInfo = 0x0035DDE8; //type:func
 writeToReplayFrame__15cRollerModifierP14cBxReplayFrame = 0x0035E1E0; //type:func
