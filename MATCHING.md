@@ -41,7 +41,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replay` | 43 | 1 | 11 | 55 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
 | `fe/fememcard` | 34 | 5 | 27 | 66 |
-| `main/gamerender` | 39 | 0 | 55 | 94 |
+| `main/gamerender` | 39 | 0 | 57 | 96 |
 | `ai/ai` | 38 | 0 | 22 | 60 |
 | `fe/fepopup` | 36 | 2 | 44 | 82 |
 | `ai/computer` | 37 | 0 | 38 | 75 |
@@ -11666,14 +11666,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_00244238()` | Matching | 100.00% | 8 |
 
-### `_Unknown/func_002449F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00244A18`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00244A38`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -18199,26 +18191,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00351A80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00352500`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00352708`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00352780`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00352810`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00352A58`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -25421,7 +25393,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamerender`
 
-39 matching, 0 partial, 55 not started (94 total)
+39 matching, 0 partial, 57 not started (96 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26022,7 +25994,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/meshanimnode`
 
-0 matching, 0 partial, 4 not started (4 total)
+0 matching, 0 partial, 9 not started (9 total)
 
 ### `object/modifierblock`
 

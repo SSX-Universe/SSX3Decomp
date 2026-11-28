@@ -8,3 +8,13 @@ INCLUDE_ASM("object/meshanimnode", func_00352208);
 
 INCLUDE_ASM("object/meshanimnode", init__13cMeshAnimNode);
 
+INCLUDE_ASM("object/meshanimnode", update__13cMeshAnimNode);
+
+INCLUDE_ASM("object/meshanimnode", expire__13cMeshAnimNodeb);
+
+INCLUDE_ASM("object/meshanimnode", loseFocus__13cMeshAnimNode);
+
+INCLUDE_ASM("object/meshanimnode", render__13cMeshAnimNode);
+
+INCLUDE_ASM("object/meshanimnode", writeToReplayFrame__13cMeshAnimNodeP14cBxReplayFrame);
+

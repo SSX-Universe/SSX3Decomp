@@ -377,3 +377,7 @@ cSSXStatsObjNode::~cSSXStatsObjNode()
 
 INCLUDE_RODATA("main/gamerender", D_0047D008);
 
+INCLUDE_ASM("main/gamerender", update__16cSSXStatsObjNode);
+
+INCLUDE_ASM("main/gamerender", render__16cSSXStatsObjNode);
+

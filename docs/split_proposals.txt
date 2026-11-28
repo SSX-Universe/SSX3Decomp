@@ -1,28 +1,159 @@
-# File placement plan (scripts/propose_splits.py): 9 of 5023 asm/_Unknown game functions placed
+# File placement plan (scripts/propose_splits.py): 7 of 5014 asm/_Unknown game functions placed
 # why: class = class name, constants = uses that file's constants, callers = only called from that
 # file, july17 = July 17 prototype alignment (--july17), between = lies between functions of that file
 
-gap between object/animobject and object/boostmodifier:
-    0x00341FE8 signal__15cAnimObjectNodeif                                  object/animobject  class
-    0x00342150 writeToReplayFrame__15cAnimObjectNodeP14cBxReplayFrame       object/animobject  class
-    0x003421A0 func_003421A0                                                -  
-    0x003422E8 func_003422E8                                                -  
-    0x00342358 updateNode__15cAnimTeeterNode                                -  
-    0x003424D0 getAnimSpeed__15cAnimTeeterNode                              -  
-    0x00342538 applyForce__15cAnimTeeterNodeRC14tIntersectInfoRC8t4Vector   -  
-    0x00342718 writeToReplayFrame__15cAnimTeeterNodeP14cBxReplayFrame       -  
+gap between main/gamerender and mem/memblock:
+    0x002449F8 update__16cSSXStatsObjNode                                   main/gamerender  class
+    0x00244A18 render__16cSSXStatsObjNode                                   main/gamerender  class
+    0x00244A38 func_00244A38__Fv                                            -  
+    0x00244A40 func_00244A40                                                -  
+    0x00244B48 func_00244B48                                                -  
+    0x00244E60 func_00244E60                                                -  
+    0x00245118 func_00245118                                                -  
+    0x00245140 func_00245140                                                -  
+    0x00245168 func_00245168                                                -  
+    0x002451B0 func_002451B0                                                -  
+    0x00245228 func_00245228                                                -  
+    0x00245248 func_00245248                                                -  
+    0x002452D8 func_002452D8                                                -  
+    0x002453E0 func_002453E0                                                -  
+    0x002453F0 func_002453F0                                                -  
+    0x00245418 func_00245418                                                -  
+    0x002454F8 func_002454F8                                                -  
+    0x00245598 onWidgetCreate__14cGameLoadStateP8cUIThing                   -  
+    0x00245600 func_00245600                                                -  
+    0x00245628 func_00245628                                                -  
+    0x00245690 func_00245690__Fv                                            -  
+    0x00245698 func_00245698                                                -  
+    0x00245708 func_00245708                                                -  
+    0x00245730 func_00245730                                                -  
+    0x002458B0 func_002458B0__Fv                                            -  
+    0x002458B8 func_002458B8                                                -  
+    0x00245928 func_00245928                                                -  
+    0x00245950 cFELoadHintState_onCreateScreen                              -  
+    0x00245AE0 func_00245AE0                                                -  
+    0x00245B50 func_00245B50__Fv                                            -  
+    0x00245B58 func_00245B58                                                -  
+    0x00245B80 cFELoadState_onCreateScreen                                  -  
+    0x00245C60 func_00245C60                                                -  
+    0x00245CD0 onWidgetCreate__12cFELoadStateP8cUIThing                     -  
+    0x00245D28 func_00245D28                                                -  
+    0x00245D50 cFELoadStateInLodge_onCreateScreen                           -  
+    0x00245DB8 func_00245DB8__Fv                                            -  
+    0x00245DC0 func_00245DC0                                                -  
+    0x00245E30 cmpScores__12cGameModeManPCvT1                               -  
+    0x00245E78 cmpTimes__12cGameModeManPCvT1                                -  
+    0x00245EC0 cmpRanks__12cGameModeManPCvT1                                -  
+    0x00245F00 func_00245F00                                                -  
+    0x00245F30 func_00245F30                                                -  
+    0x00245F50 func_00245F50                                                -  
+    0x00246098 func_00246098                                                -  
+    0x002461E0 func_002461E0                                                -  
+    0x00246268 func_00246268                                                -  
+    0x00246278 func_00246278                                                -  
+    0x002464E8 func_002464E8                                                -  
+    0x00246CF8 func_00246CF8                                                -  
+    0x002472C0 cFELoadState_InitwidgetMultiP                                -  
+    0x00247AB0 cFELoadState_widgetCreateQP                                  -  
+    0x00247E20 func_00247E20                                                -  
+    0x00247E40 func_00247E40                                                -  
+    0x00247E60 __18cRenderTogglesMenu                                       -  
+    0x00248970 __22cVisualEffectsTestMenu                                   -  
+    0x00248DC8 __11cPlantsMenu                                              -  
+    0x00249148 __14cLightGlowMenu                                           -  
+    0x002498A0 __13cDepthFogMenu                                            -  
+    0x00249B28 __14cHeightFogMenu                                           -  
+    0x00249C68 __17cDetailSystemMenu                                        -  
+    0x00249F80 cShellRendererMenu_cShellRendererMenu                        -  
+    0x0024A228 __15cScreenTintMenu                                          -  
+    0x0024ABB8 __11cShadowMenu                                              -  
+    0x0024AE90 __16cSnowSurfaceMenu                                         -  
+    0x0024B0E8 __15cBoardTrailMenu                                          -  
+    0x0024B6D0 __10cFlagsMenu                                               -  
+    0x0024B7D0 __21cPowerUpFXTogglesMenu                                    -  
+    0x0024BBE8 __20cSnowfallTogglesMenu                                     -  
+    0x0024BF60 __18cSplashTogglesMenu                                       -  
+    0x0024CCA0 __9cTubeMenu                                                 -  
+    0x0024CEB0 __14cPathArrowMenu                                           -  
+    0x0024D2F0 cVisualEffectsMainMenu_cVisualEffectsMainMenu                -  
+    0x0024D690 func_0024D690                                                -  
+    0x0024D6B0 func_0024D6B0                                                -  
+    0x0024D6D0 func_0024D6D0                                                -  
+    0x0024D710 func_0024D710                                                -  
+    0x0024D998 func_0024D998                                                -  
+    0x0024DAB8 _$_14cLightGlowMenu                                          -  
+    0x0024DC68 func_0024DC68                                                -  
+    0x0024DD70 func_0024DD70                                                -  
+    0x0024DFA0 func_0024DFA0                                                -  
+    0x0024E0F8 func_0024E0F8                                                -  
+    0x0024E200 _$_20cSnowfallTogglesMenu                                    -  
+    0x0024E388 func_0024E388                                                -  
+    0x0024E7C8 func_0024E7C8                                                -  
+    0x0024E8D8 func_0024E8D8                                                -  
+    0x0024F6C0 func_0024F6C0                                                -  
+    0x0024F7E0 onGainFocus__18cRenderTogglesMenuP8cMenuSys                  -  
+    0x0024F800 onLoseFocus__18cRenderTogglesMenu                            -  
+    0x0024F820 onGainFocus__22cVisualEffectsTestMenuP8cMenuSys              -  
+    0x0024F840 onLoseFocus__22cVisualEffectsTestMenu                        -  
+    0x0024F860 _$_11cPlantsMenu                                             -  
+    0x0024F940 onGainFocus__11cPlantsMenuP8cMenuSys                         -  
+    0x0024F960 onLoseFocus__11cPlantsMenu                                   -  
+    0x0024F980 onGainFocus__14cLightGlowMenuP8cMenuSys                      -  
+    0x0024F9A0 onLoseFocus__14cLightGlowMenu                                -  
+    0x0024F9C0 onGainFocus__13cDepthFogMenuP8cMenuSys                       -  
+    0x0024F9E0 onLoseFocus__13cDepthFogMenu                                 -  
+    0x0024FA00 _$_14cHeightFogMenu                                          -  
+    0x0024FA78 onGainFocus__14cHeightFogMenuP8cMenuSys                      -  
+    0x0024FA98 onLoseFocus__14cHeightFogMenu                                -  
+    0x0024FAB8 _$_17cDetailSystemMenu                                       -  
+    0x0024FB80 onGainFocus__17cDetailSystemMenuP8cMenuSys                   -  
+    0x0024FBA0 onLoseFocus__17cDetailSystemMenu                             -  
+    0x0024FBC0 _$_18cShellRendererMenu                                      -  
+    0x0024FC80 func_0024FC80                                                -  
+    0x0024FCA0 func_0024FCA0                                                -  
+    0x0024FCC0 onGainFocus__15cScreenTintMenuP8cMenuSys                     -  
+    0x0024FCE0 onLoseFocus__15cScreenTintMenu                               -  
+    0x0024FD00 _$_11cShadowMenu                                             -  
+    0x0024FDC0 onGainFocus__11cShadowMenuP8cMenuSys                         -  
+    0x0024FDE0 onLoseFocus__11cShadowMenu                                   -  
+    0x0024FE00 _$_16cSnowSurfaceMenu                                        -  
+    0x0024FEA8 onGainFocus__16cSnowSurfaceMenuP8cMenuSys                    -  
+    0x0024FEC8 onLoseFocus__16cSnowSurfaceMenu                              -  
+    0x0024FEE8 onGainFocus__15cBoardTrailMenuP8cMenuSys                     -  
+    0x0024FF08 onLoseFocus__15cBoardTrailMenu                               -  
+    0x0024FF28 _$_10cFlagsMenu                                              -  
+    0x0024FF90 onGainFocus__10cFlagsMenuP8cMenuSys                          -  
+    0x0024FFB0 func_0024FFB0                                                -  
+    0x0024FFD0 onGainFocus__21cPowerUpFXTogglesMenuP8cMenuSys               -  
+    0x0024FFF0 onLoseFocus__21cPowerUpFXTogglesMenu                         -  
+    0x00250010 onGainFocus__20cSnowfallTogglesMenuP8cMenuSys                -  
+    0x00250030 onLoseFocus__20cSnowfallTogglesMenu                          -  
+    0x00250050 onGainFocus__18cSplashTogglesMenuP8cMenuSys                  -  
+    0x00250070 onLoseFocus__18cSplashTogglesMenu                            -  
+    0x00250090 func_00250090                                                -  
+    0x00250128 onGainFocus__9cTubeMenuP8cMenuSys                            -  
+    0x00250148 onLoseFocus__9cTubeMenu                                      -  
+    0x00250168 onGainFocus__14cPathArrowMenuP8cMenuSys                      -  
+    0x00250188 onLoseFocus__14cPathArrowMenu                                -  
+    0x002501A8 func_002501A8                                                -  
+    0x002501C8 func_002501C8                                                -  
+    0x002501E8 __14cAvalancheMenu                                           -  
+    0x002509D8 cAIVisualEffectsMainMenu_cAIVisualEffectsMainMenu            -  
+    0x00250A60 func_00250A60                                                -  
+    0x00250A80 func_00250A80                                                -  
+    0x00250AA0 func_00250AA0                                                -  
+    0x00250AE0 func_00250AE0                                                -  
+    0x00250CB0 func_00250CB0                                                -  
+    0x002515F0 onGainFocus__14cAvalancheMenuP8cMenuSys                      -  
+    0x00251610 onLoseFocus__14cAvalancheMenu                                -  
+    0x00251630 func_00251630                                                -  
+    0x00251690 func_00251690                                                -  
+    0x002516B0 func_002516B0                                                -  
 
-gap between object/animcombo and object/splinemodifier:
-    0x00358EB8 updateNode__14cAnimComboNode                                 object/animcombo  class
-    0x00358F90 updateIntersectInfo__14cAnimComboNodeR14tIntersectInfo       object/animcombo  class
-    0x00358FD0 signal__14cAnimComboNodeif                                   object/animcombo  class
-    0x00359030 func_00359030                                                object/animcombo  callers
-    0x003590C8 loseFocus__14cAnimComboNode                                  object/animcombo  class
-    0x003590F0 writeToReplayFrame__14cAnimComboNodeP14cBxReplayFrame        object/animcombo  class
-    0x00359140 cacheFrame__14cAnimComboNode                                 object/animcombo  class
-    0x00359228 func_00359228                                                -  
-    0x00359270 func_00359270                                                -  
-    0x003592D0 updateNode__14cAnimDeltaNode                                 -  
-    0x003593D0 signal__14cAnimDeltaNodeif                                   -  
-    0x00359410 writeToReplayFrame__14cAnimDeltaNodeP14cBxReplayFrame        -  
+gap between object/meshanimnode and object/modifierblock:
+    0x00352500 update__13cMeshAnimNode                                      object/meshanimnode  class
+    0x00352708 expire__13cMeshAnimNodeb                                     object/meshanimnode  class
+    0x00352780 loseFocus__13cMeshAnimNode                                   object/meshanimnode  class
+    0x00352810 render__13cMeshAnimNode                                      object/meshanimnode  class
+    0x00352A58 writeToReplayFrame__13cMeshAnimNodeP14cBxReplayFrame         object/meshanimnode  class
 
