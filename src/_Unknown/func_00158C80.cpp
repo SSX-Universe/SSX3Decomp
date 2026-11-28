@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00158C80", func_00158C80);
+INCLUDE_ASM("_Unknown/func_00158C80", calculateNextCollectiblesLevel__C18cBERewardInterfaceiii);
