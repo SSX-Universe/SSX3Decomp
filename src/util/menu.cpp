@@ -2048,6 +2048,20 @@ cVectorMenuItem::cVectorMenuItem(int id, t3Vector* vector, float min, float max,
 #endif
 
 INCLUDE_ASM("util/menu", input__15cVectorMenuItem);
+#ifdef SKIP_ASM
+// Normalizes the vector after an edit when Normalize is set.
+tMIR cVectorMenuItem::input()
+{
+    tMIR result = cExpandMenuItem::input();
+    if (Normalize) {
+        t3Vector unit = !t3Vector(X.getValue(), Y.getValue(), Z.getValue());
+        X.setValue(unit.x);
+        Y.setValue(unit.y);
+        Z.setValue(unit.z);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_002D0808);
 

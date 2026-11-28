@@ -289,6 +289,8 @@ class cFloatMenuItem : public cMenuItem {
 public:
     cFloatMenuItem();
     cFloatMenuItem(int id, float* value, float min, float max, const char* caption);
+    float getValue() { return ValueScale * *Value + ValueOffset; }
+    void setValue(float value) { *Value = value; }
     void zeroValue();
     tMIR input();
     tRect preRender();
