@@ -240,7 +240,9 @@ public:
     // slot 80 (PSP name): draws str with font at a screen position
     virtual void DrawString3D(cFont& font, float x, float y, const char* str, float scaleX, float scaleY,
                               float uScale, float vScale, const tARGB& colour, float z);
-    virtual void UnknownVirtual81();
+    // slot 81: the same for a UTF-16 string (cFont::text's overload calls it)
+    virtual void DrawString3D(cFont& font, float x, float y, const unsigned short* str, float scaleX, float scaleY,
+                              float uScale, float vScale, const tARGB& colour, float z);
     virtual void UnknownVirtual82();
     virtual void UnknownVirtual83();
     virtual void UnknownVirtual84();
