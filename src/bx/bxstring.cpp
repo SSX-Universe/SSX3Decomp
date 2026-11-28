@@ -360,7 +360,6 @@ char* cBXString::getBufferSetLength(int length)
 INCLUDE_ASM("bx/bxstring", freeExtra__9cBXString);
 #ifdef SKIP_ASM
 // Shrinks the buffer to the string.
-// Shrinks the buffer to the string.
 void cBXString::freeExtra()
 {
     if (length() != getAllocLength()) {
@@ -453,19 +452,97 @@ void cBXString::makeUpper()
 }
 #endif
 
-INCLUDE_ASM("bx/bxstring", func_00318D90);
+INCLUDE_ASM("bx/bxstring", makeLower__9cBXString);
+#ifdef SKIP_ASM
+void cBXString::makeLower()
+{
+    copyBeforeWrite();
+    char* ch = Str;
+    int i = getData()->DataLength;
+    while (--i >= 0) {
+        *ch = tolower(*ch);
+        ch++;
+    }
+}
+#endif
 
-INCLUDE_ASM("bx/bxstring", func_00318DF8);
+INCLUDE_ASM("bx/bxstring", replace__9cBXStringcc);
+#ifdef SKIP_ASM
+void cBXString::replace(char oldCh, char newCh)
+{
+    copyBeforeWrite();
+    char* ch = Str;
+    int i = getData()->DataLength;
+    while (--i >= 0) {
+        if (*ch == oldCh) {
+            *ch = newCh;
+        }
+        ch++;
+    }
+}
+#endif
 
-INCLUDE_ASM("bx/bxstring", func_00318E68);
+INCLUDE_ASM("bx/bxstring", setAt__9cBXStringic);
+#ifdef SKIP_ASM
+void cBXString::setAt(int index, char ch)
+{
+    copyBeforeWrite();
+    Str[index] = ch;
+}
+#endif
 
-INCLUDE_ASM("bx/bxstring", func_00318EB8);
+INCLUDE_ASM("bx/bxstring", __9cBXStringci);
+#ifdef SKIP_ASM
+// ch repeated repeat times.
+cBXString::cBXString(char ch, int repeat)
+{
+    init();
+    if (repeat > 0) {
+        allocBuffer(repeat);
+        memset(Str, ch, repeat);
+    }
+}
+#endif
 
-INCLUDE_ASM("bx/bxstring", func_00318F20);
+INCLUDE_ASM("bx/bxstring", __as__9cBXStringc);
+#ifdef SKIP_ASM
+const cBXString& cBXString::operator=(char ch)
+{
+    assignCopy(1, &ch);
+    return *this;
+}
+#endif
 
-INCLUDE_ASM("bx/bxstring", func_00318F58);
+INCLUDE_ASM("bx/bxstring", mid__C9cBXStringi);
+#ifdef SKIP_ASM
+cBXString cBXString::mid(int first) const
+{
+    return mid(first, length() - first);
+}
+#endif
 
-INCLUDE_ASM("bx/bxstring", func_00318F90);
+INCLUDE_ASM("bx/bxstring", mid__C9cBXStringii);
+#ifdef SKIP_ASM
+// count characters from first, clipped to the string.
+cBXString cBXString::mid(int first, int count) const
+{
+    if (first < 0) {
+        first = 0;
+    }
+    if (count < 0) {
+        count = 0;
+    }
+    if (first + count > length()) {
+        count = length() - first;
+    }
+    if (first > length()) {
+        count = 0;
+    }
+    cBXString result;
+    allocCopy(result, count, first, 0);
+    return result;
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", right__C9cBXStringi);
 #ifdef SKIP_ASM

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,453 | 22.86% |
+| Matching | 3,460 | 22.90% |
 | Partial | 98 | 0.65% |
-| Not started | 11,556 | 76.49% |
+| Not started | 11,549 | 76.45% |
 | **Total** | **15,107** | |
 
-Code matched: 365,080 of 3,322,488 bytes (10.99%).
+Code matched: 365,744 of 3,322,488 bytes (11.01%).
 
 ## Per-file summary
 
@@ -36,9 +36,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `input/inputparse` | 41 | 4 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
+| `bx/bxstring` | 42 | 1 | 5 | 48 |
 | `replay/replay` | 41 | 2 | 12 | 55 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
-| `bx/bxstring` | 35 | 1 | 12 | 48 |
 | `be/beintplayer` | 33 | 2 | 21 | 56 |
 | `ai/ai` | 33 | 1 | 26 | 60 |
 | `fe/fememcard` | 28 | 6 | 32 | 66 |
@@ -6187,7 +6187,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/bxstring`
 
-35 matching, 1 partial, 12 not started (48 total)
+42 matching, 1 partial, 5 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6200,6 +6200,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBXString::find(char, int) const` | Matching | 100.00% | 72 |
 | `cBXString::find(char const *, int) const` | Matching | 100.00% | 64 |
 | `cBXString::makeUpper` | Matching | 100.00% | 104 |
+| `cBXString::makeLower` | Matching | 100.00% | 104 |
+| `cBXString::replace(char, char)` | Matching | 100.00% | 112 |
 | `cBXString::allocCopy(cBXString &, int, int, int) const` | Matching | 99.97% | 120 |
 | `cBXString::cBXString(char const *)` | Matching | 99.97% | 120 |
 | `cBXString::cBXString(cBXString const &)` | Matching | 99.95% | 88 |
@@ -6207,6 +6209,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBXString::unlockBuffer` | Matching | 98.75% | 32 |
 | `cBXString::concatInPlace(int, char const *)` | Partial | 97.77% | 224 |
 | `operator+(const cBXString&, const char*)` | Matching | 97.47% | 160 |
+| `cBXString::mid(int, int) const` | Matching | 97.34% | 152 |
 | `cBXString::operator=(cBXString const &)` | Matching | 97.25% | 160 |
 | `operator+(const char*, const cBXString&)` | Matching | 97.19% | 144 |
 | `cBXString::concatCopy(int, char const *, int, char const *)` | Matching | 97.06% | 136 |
@@ -6219,14 +6222,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `operator+(cBXString const &, cBXString const &)` | Matching | 96.12% | 104 |
 | `operator+(const cBXString&, char)` | Matching | 96.12% | 104 |
 | `operator+(char, const cBXString&)` | Matching | 96.12% | 104 |
+| `cBXString::cBXString(char, int)` | Matching | 96.12% | 104 |
 | `cBXString::assignCopy(int, char const *)` | Matching | 96.07% | 112 |
 | `cBXString::releaseBuffer(int)` | Matching | 95.89% | 112 |
 | `cBXString::release` | Matching | 95.69% | 104 |
+| `cBXString::setAt(int, char)` | Matching | 95.00% | 80 |
 | `cBXString::reverseFind(char) const` | Matching | 94.44% | 72 |
 | `cBXString::printf(char const *, ...)` | Matching | 94.44% | 72 |
 | `cBXString::findOneOf(char const *) const` | Matching | 93.75% | 64 |
 | `cBXString::operator+=(char)` | Matching | 92.86% | 56 |
 | `cBXString::lockBuffer` | Matching | 92.86% | 56 |
+| `cBXString::operator=(char)` | Matching | 92.86% | 56 |
+| `cBXString::mid(int) const` | Matching | 92.86% | 56 |
 
 ### `bx/bxutil`
 

@@ -23,10 +23,12 @@ public:
     cBXString(const cBXString& other);
     cBXString(const char* str);
     cBXString(const char* str, unsigned int length);
+    cBXString(char ch, int repeat);
     ~cBXString();
 
     const cBXString& operator=(const cBXString& other);
     const cBXString& operator=(const char* str);
+    const cBXString& operator=(char ch);
     void assignCopy(int length, const char* str);
     const cBXString& operator+=(const char* str);
     const cBXString& operator+=(char ch);
@@ -38,6 +40,8 @@ public:
     int reverseFind(char ch) const;
     int findOneOf(const char* chars) const;
     cBXString left(int count) const;
+    cBXString mid(int first) const;
+    cBXString mid(int first, int count) const;
     cBXString right(int count) const;
     void printf(const char* format, ...);
     void vprintf(const char* format, va_list args);
@@ -53,6 +57,9 @@ public:
     static int getDataLengthAt(int str) { return *reinterpret_cast<int*>(str - 0x8); }
     void copyBeforeWrite();
     void makeUpper();
+    void makeLower();
+    void replace(char oldCh, char newCh);
+    void setAt(int index, char ch);
     void allocBeforeWrite(int length);
     void release();
     void allocBuffer(int length);
