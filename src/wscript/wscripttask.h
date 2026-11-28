@@ -4,6 +4,7 @@
 #include "common.h"
 
 class cWScriptProcess;
+struct tWScriptTaskData;
 struct tWScriptEvent;
 class cReplayFramePtr;
 
@@ -24,6 +25,8 @@ public:
 // One task of a world-script process. Size 0x44 (PSP layout).
 class cWScriptTask : public cWScriptTaskState {
 public:
+    cWScriptTask();
+    void initTask(cWScriptProcess* process, tWScriptTaskData* data);
     // Virtual order is from the PS2 vtable (0x00489AE0).
     virtual ~cWScriptTask();
     virtual void func_00308328();

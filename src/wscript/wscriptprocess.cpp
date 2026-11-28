@@ -1,5 +1,6 @@
 #include "common.h"
 #include "bx/memman.h"
+#include "realmem.h"
 #include "wscript/wscriptman.h"
 #include "luno/lunotable.h"
 #include "wscript/wscripttask.h"
@@ -9,6 +10,33 @@
 #include "world/wscriptcache.h"
 
 INCLUDE_ASM("wscript/wscriptprocess", __15cWScriptProcessP11cWScriptManUiPC19tWScriptProcessData);
+#ifdef SKIP_ASM
+cWScriptProcess::cWScriptProcess(cWScriptMan* manager, unsigned int sectionId, const tWScriptProcessData* data)
+{
+    MEM_fill(ProcessScriptCode, 0, sizeof(ProcessScriptCode));
+    SectionId = sectionId;
+    Manager = manager;
+    ProcessId = data->ProcessId;
+    Local = 0;
+    for (int i = 0; i < 3; i++) {
+        ProcessScriptCode[i] = Manager->getScriptCode(data->ProcessScriptId[i]);
+    }
+    for (int j = 0; j < 10; j++) {
+        EventScriptCode[j] = Manager->getScriptCode(data->EventScriptId[j]);
+    }
+    NumTasks = data->NumTasks;
+    // Retail keeps &Tasks in a register from before the event loop; assigning through a reference gives that.
+    cWScriptTask*& tasks = Tasks;
+    tasks = new ("WScriptTasks", 0x20000000, 0) cWScriptTask[NumTasks];
+    tWScriptTaskData* taskData = data->Unknown08;
+    for (int k = 0; k < NumTasks; k++) {
+        Tasks[k].initTask(this, taskData++);
+    }
+    State = 0;
+    RunningTask = NumTasks;
+    Next = 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptprocess", _$_15cWScriptProcess);
 #ifdef SKIP_ASM
@@ -370,9 +398,9 @@ void cWScriptProcess::readFromReplayFrame(cReplayFramePtr* frame)
 }
 #endif
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00308228);
+INCLUDE_ASM("wscript/wscriptprocess", __12cWScriptTask);
 
-INCLUDE_ASM("wscript/wscriptprocess", func_00308278);
+INCLUDE_ASM("wscript/wscriptprocess", initTask__12cWScriptTaskP15cWScriptProcessP16tWScriptTaskData);
 
 INCLUDE_ASM("wscript/wscriptprocess", func_00308328);
 
