@@ -25826,7 +25826,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cEffectModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 48 |
 | `cParticleModifier::render` | Matching | 100.00% | 40 |
 | `cParticleModifier::cParticleModifier(cBxReplayFrame *)` | Matching | 99.96% | 296 |
-| `cEffectModifier::~cEffectModifier(void)` | Matching | 99.54% | 104 |
+| `cEffectModifier::~cEffectModifier(void)` | Matching | 99.92% | 104 |
 | `cParticleModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 97.50% | 160 |
 | `cHaloModifier::cHaloModifier(tAddHaloData const &, tInstanceRecord *)` | Matching | 97.45% | 160 |
 | `cParticleModifier::update` | Matching | 97.00% | 136 |
@@ -25943,6 +25943,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `tModifierBlock::tModifierBlock(void)` | Matching | 100.00% | 64 |
 | `tModifierBlock::getBoundBox(void) const` | Matching | 100.00% | 56 |
 | `tModifierBlock::preUpdate` | Matching | 100.00% | 176 |
 | `tModifierBlock::isComplete` | Matching | 100.00% | 56 |
@@ -25953,7 +25954,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tModifierBlock::fadeEffectModifier` | Matching | 100.00% | 80 |
 | `tModifierBlock::transferEffectModifier(cEffectLink &)` | Matching | 100.00% | 128 |
 | `tModifierBlock::findRail(tResourceID)` | Matching | 100.00% | 48 |
-| `tModifierBlock::tModifierBlock(void)` | Matching | 98.75% | 64 |
 | `tModifierBlock::postUpdate` | Matching | 97.73% | 176 |
 | `tModifierBlock::remRailModifier(tResourceID)` | Matching | 97.37% | 152 |
 | `tModifierBlock::remHaloModifier` | Matching | 97.06% | 136 |
@@ -27625,8 +27625,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIScreen::parseScreenEnd(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 100.00% | 56 |
 | `cUIScrollBar::setScrollVisibile(bool)` | Matching | 100.00% | 192 |
 | `cUIScreen::createAllObjects` | Matching | 99.87% | 312 |
+| `cUIScreen::playFrame(unsigned short, cUIThread::tType)` | Matching | 99.77% | 264 |
 | `cUIScreen::setData(tUIScreenHeader *)` | Matching | 99.75% | 160 |
-| `cUIScreen::playFrame(unsigned short, cUIThread::tType)` | Matching | 99.62% | 264 |
 | `cUIScreen::playFrameByThread(cUIThread *)` | Matching | 99.26% | 592 |
 | `cUIScreen::update` | Matching | 98.28% | 232 |
 | `cUIScreen::~cUIScreen(void)` | Matching | 98.22% | 304 |

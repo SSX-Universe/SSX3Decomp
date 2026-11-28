@@ -147,7 +147,7 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176320);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", _$_16cScriptAlgorithm);
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176358);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", getTargetPos__16cScriptAlgorithm);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", _$_22cScriptManualAlgorithm);
 

@@ -66,7 +66,7 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_00167EE0);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167EE8);
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167EF0);
+INCLUDE_ASM("camera/script/scriptcontroller", getPosition__21cBasicCameraAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167F00);
 
@@ -78,7 +78,7 @@ INCLUDE_ASM("camera/script/scriptcontroller", _$_22cEditorCameraAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167F70);
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167FA0);
+INCLUDE_ASM("camera/script/scriptcontroller", getTargetPos__15cChaseAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167FB0);
 
@@ -149,7 +149,7 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_001680B8);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_001680C8);
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_001680D8);
+INCLUDE_ASM("camera/script/scriptcontroller", setPose__13cSimpleCameraRC5tPose);
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_001680F0);
 
