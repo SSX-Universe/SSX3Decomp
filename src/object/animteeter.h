@@ -26,6 +26,7 @@ class cAnimTeeterNode : public cAnimTeeterNodeState, public cAnimNode {
 public:
     cAnimTeeterNode(const int id, tObjNodeType type, tInstanceRecord* instance);
     virtual ~cAnimTeeterNode();
+    virtual void* getNodeState();
 };
 
 #endif /* OBJECT_ANIMTEETER_H */
