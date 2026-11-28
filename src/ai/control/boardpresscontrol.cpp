@@ -156,6 +156,34 @@ INCLUDE_ASM("ai/control/boardpresscontrol", checkForPivot__18cBoardPressControlR
 INCLUDE_ASM("ai/control/boardpresscontrol", checkForWipeout__18cBoardPressControlRC14tBoardPressCmd);
 
 INCLUDE_ASM("ai/control/boardpresscontrol", checkForExit__18cBoardPressControlRC14tBoardPressCmd);
+#ifdef SKIP_ASM
+// Ends the press once the stick has been let go long enough, or pushed the other way.
+bool cBoardPressControl::checkForExit(const tBoardPressCmd& cmd)
+{
+    float press = cmd.getBoardPress();
+    float pivot = cmd.getBoardPivot();
+
+    if (press == 0.0f && EA::Math::fAbs(pivot) < 0.5f) {
+        PressTimer += TimeWarp * (1.0f / 60.0f);
+    } else {
+        PressTimer = 0.0f;
+    }
+
+    if (PressTimer > 0.5f || (PressMode == kPM_Tail && press > 0.8f)
+        || (PressMode == kPM_Nose && press < -0.8f)) {
+        cRider* rider = this;
+        rider->BoardPressBal.Rate = 2.0f * rider->TimeWarp * (1.0f / 60.0f);
+        rider->BoardPressBal.Terminus = 0.0f;
+        if (BoardPressBal.Value < 0.5f) {
+            return true;
+        }
+    }
+    if (BoardPressBal.Value == 0.0f) {
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", forceExit__18cBoardPressControl);
 #ifdef SKIP_ASM
