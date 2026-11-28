@@ -40,4 +40,19 @@ cEditorCameraAlgorithm::cEditorCameraAlgorithm()
 #endif
 
 INCLUDE_ASM("camera/cameraalgorithms", __15cCameraJitterer);
+#ifdef SKIP_ASM
+cCameraJitterer::cCameraJitterer()
+{
+    FocusJitterTime = 0.05f;
+    RollJitterTime = 0.05f;
+    OldRandomSideJitter = 0.0f;
+    OldRandomUpJitter = 0.0f;
+    OldRandomRollJitter = 0.0f;
+    RandomSideJitter = 0.0f;
+    RandomUpJitter = 0.0f;
+    RandomRollJitter = 0.0f;
+    CurrFocusJitterTime = FocusJitterTime + 1.0f;
+    CurrRollJitterTime = RollJitterTime + 1.0f;
+}
+#endif
 
