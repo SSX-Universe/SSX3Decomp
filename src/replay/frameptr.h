@@ -43,6 +43,7 @@ public:
     cReplayFramePtr();
     virtual void write(const char* data, int size);
     virtual void read(char* data, int size);
+    virtual ~cReplayFramePtr() {} // slot 7, after the six cBxReplayFrame slots
 
     void initBlock(int size);
     void purgeBlock();
