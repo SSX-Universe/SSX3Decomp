@@ -534,6 +534,30 @@ cRider* cComputer::getRival()
 #endif
 
 INCLUDE_ASM("ai/computer", setupWarp__9cComputer);
+#ifdef SKIP_ASM
+// The rubber-band speed factor: above 1 when the rival is far ahead, below 1 when far behind. Which side
+// applies depends on the glue strength level (levels 2 and 3 catch up, 1 and 3 wait).
+float cComputer::setupWarp()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cRider* rival = getRival();
+    if (rival == 0 || mGlueStrengthLevel == 0 || race->getGamePath() == kGAMEPATH_MULTIPLAYER
+        || DistanceLeft < 50000.0f) {
+        return 1.0f;
+    }
+    float lead = rival->getDistanceLeft() - DistanceLeft;
+    float warp;
+    if (lead < LoCheckOffset && (mGlueStrengthLevel == 2 || mGlueStrengthLevel == 3)) {
+        warp = ((lead - LoCheckOffset) / LoCheckOffset + 1.0f) * 1.1f;
+    } else if (lead > HiCheckOffset && (mGlueStrengthLevel == 1 || mGlueStrengthLevel == 3)) {
+        warp = 1.0f / ((lead - HiCheckOffset) / HiCheckOffset + 1.0f);
+        warp *= 1.0f / 1.1f;
+    } else {
+        warp = 1.0f;
+    }
+    return warp;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", flagEventReaction__6cRider13eReactionTypef);
 #ifdef SKIP_ASM
