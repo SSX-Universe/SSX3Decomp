@@ -57,7 +57,7 @@ void cWScriptMan::init()
     MissionTicksEnable = false;
     MissionTicks = 0;
     MissionHeightEnable = false;
-    MissionHeight = 0;
+    MissionHeightBeing = 0;
     MissionTrickEnable = false;
     LocalMissionId = 0xFFFFFFFF;
     LocalMissionCmdId = 0xFFFFFFFF;
@@ -343,6 +343,22 @@ const char* cWScriptMan::getScriptCode(tResourceID scriptId) const
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", getHeightCurr__11cWScriptMan);
+#ifdef SKIP_ASM
+float cWScriptMan::getHeightCurr()
+{
+    if (MissionHeightEnable) {
+        tInstanceRecord* instance = World->getInstanceResource(MissionHeightInstId);
+        cRider* rider = SSXApp->getGame()->getAI()->getRider(MissionHeightBeing);
+        float riderHeight = rider->getPosition().z;
+        t4Vector instancePosition = instance->m_fmTransform.getOffset();
+        float height = riderHeight - instancePosition.z;
+        if (height >= 0.0f) {
+            return height;
+        }
+    }
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", runScript__11cWScriptManRC11tResourceID);
 #ifdef SKIP_ASM
@@ -793,7 +809,7 @@ INCLUDE_ASM("wscript/wscriptman", updateMissionHeight__11cWScriptManiP15tInstanc
 void cWScriptMan::updateMissionHeight(int height, tInstanceRecord* instance)
 {
     MissionHeightEnable = true;
-    MissionHeight = height;
+    MissionHeightBeing = height;
     MissionHeightInstId = instance->m_RID;
 }
 #endif

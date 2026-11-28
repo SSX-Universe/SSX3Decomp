@@ -191,6 +191,8 @@ public:
     void updateMissionTicks(int ticks, int direction);
     void updateMissionHeight(int height, tInstanceRecord* instance);
     void updateMissionTrick(const tTrickNameDef& trick);
+    // How far the mission's rider is above the mission instance, or 0.
+    float getHeightCurr();
     cWScriptProcess* addProcess(unsigned int sectionId, const tWScriptProcessData* data, bool start);
     cWScriptMission* addProcess(unsigned int sectionId, const tWScriptMissionData* data, int sortKey, bool start);
     const char* getScriptCode(tResourceID scriptId) const;
@@ -208,7 +210,7 @@ public:
     /* 0x024 */ int MissionTicksDir;
     /* 0x028 */ bool MissionHeightEnable;
     /* 0x02C */ tResourceID MissionHeightInstId;
-    /* 0x030 */ int MissionHeight;
+    /* 0x030 */ int MissionHeightBeing;
     /* 0x034 */ bool MissionTrickEnable;
     /* 0x038 */ tTrickNameDef MissionTrick;
     /* 0x040 */ tWScriptEventList Events;
