@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ai/rideranim.h"
 
 INCLUDE_ASM("fe/ferider", func_0019E380);
 
@@ -12,7 +13,26 @@ INCLUDE_ASM("fe/ferider", func_0019E538);
 
 INCLUDE_ASM("fe/ferider", func_0019E588);
 
-INCLUDE_ASM("fe/ferider", cFERider_initBoneMap);
+INCLUDE_ASM("fe/ferider", initBoneMap__8cFERider);
+#ifdef SKIP_ASM
+void cFERider::initBoneMap()
+{
+    mBoneMap[0] = mpAnimModel->getBoneSkelIndex(0, "head");
+    mBoneMap[1] = mpAnimModel->getBoneSkelIndex(0, "hips");
+    mBoneMap[2] = mpAnimModel->getBoneSkelIndex(0, "handleft");
+    mBoneMap[3] = mpAnimModel->getBoneSkelIndex(0, "forearmleft");
+    mBoneMap[4] = mpAnimModel->getBoneSkelIndex(0, "thighleft");
+    mBoneMap[5] = mpAnimModel->getBoneSkelIndex(0, "shinleft");
+    mBoneMap[6] = mpAnimModel->getBoneSkelIndex(0, "footleft");
+    mBoneMap[7] = mpAnimModel->getBoneSkelIndex(0, "handright");
+    mBoneMap[8] = mpAnimModel->getBoneSkelIndex(0, "forearmright");
+    mBoneMap[9] = mpAnimModel->getBoneSkelIndex(0, "thighright");
+    mBoneMap[10] = mpAnimModel->getBoneSkelIndex(0, "shinright");
+    mBoneMap[11] = mpAnimModel->getBoneSkelIndex(0, "footright");
+    mBoneMap[12] = mpAnimModel->getBoneSkelIndex(1, "board_rootg");
+    mBoneMap[13] = mpAnimModel->getBoneSkelIndex(1, "board_childg");
+}
+#endif
 
 INCLUDE_ASM("fe/ferider", func_0019E7F0);
 
