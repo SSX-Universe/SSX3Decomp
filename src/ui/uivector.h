@@ -21,6 +21,14 @@ struct tBxVertex {
     /* 0x20 */ t4Vector p;
 };
 
+// A vector shape's record in the screen data (PSP layout); the triangle list follows it.
+struct tUIVector : public tUIBaseObject {
+    /* 0x20 */ char mNumVertices;
+    /* 0x21 */ char mNumTriangles;
+    /* 0x22 */ char mFlags;
+    /* 0x23 */ char mPad;
+};
+
 // A vector-drawn UI element. Only what decompiled code uses is declared.
 class cUIVector : public cUIThing {
 public:
@@ -42,6 +50,7 @@ public:
     cUIVector(cUIScreen* screen, cUIThing* parent);
     ~cUIVector();
     void update(unsigned short ev);
+    virtual void setUIData(tUIBaseObject* data);
     virtual void setColour(const tARGB& colour);
     virtual void setChannelData(unsigned short channel, float value);
     virtual void setChannelDataKCP(unsigned int numChannels, short* data);
