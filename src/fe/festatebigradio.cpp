@@ -17,9 +17,38 @@
 #include "bx/memman.h"
 #include "fe/fepopup.h"
 #include "ustr.h"
+#include "fe/fecustom.h"
+#include "be/beintplayer.h"
 #include "util/bxustr.h"
 #include "fe/fepopup.h"
 INCLUDE_ASM("fe/festatebigradio", __20cFEStateAudioOptionsP9cUIEnginecb);
+#ifdef SKIP_ASM
+cFEStateAudioOptions::cFEStateAudioOptions(cUIEngine* engine, char userNum, bool inStore)
+    : cFEState(engine)
+{
+    mHashName = 16;
+    mUserNum = userNum;
+    cFECustom* custom = static_cast<cFECustom*>(getEngine()->getCustomInterface());
+    if (custom != 0) {
+        mCtrlBits = custom->getPlayerCtrlMask(userNum);
+    }
+    mpHelpText = 0;
+    mpEditRequestOption = 0;
+    mpRequestLineOption = 0;
+    mpPlaylistOption = 0;
+    for (int i = 0; i < 4; i++) {
+        mpChecks[i] = 0;
+    }
+    mInStore = inStore;
+    mpCheckBox = getEngine()->getElement(GetHashValue32("checkbox"));
+    mpEmptyBox = getEngine()->getElement(GetHashValue32("empty box"));
+    mCharID = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
+                  ->getPlayerCharID(mUserNum);
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    mRadioMode = reward->getRadioMode(mUserNum, mCharID);
+    mCreatedRequestList = reward->getNumSongsInPlayList(mUserNum, mCharID) > 0;
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", onCreateScreen__20cFEStateAudioOptions);
 #ifdef SKIP_ASM
