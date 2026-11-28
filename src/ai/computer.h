@@ -56,8 +56,8 @@ class cInput;
 struct tCruiseCmd;
 class cComputer;
 
-// A cruise behaviour. Its parameters aren't known.
-typedef void (cComputer::*tCruiseLogic)();
+// A cruise behaviour: fills in the rest of the cruise command (getCruiseCmd calls it last).
+typedef void (cComputer::*tCruiseLogic)(tCruiseCmd& cmd);
 
 // A computer-controlled rider; cComputerState is at 0xDF0. Only the members used by decompiled code are
 // declared.
@@ -73,6 +73,9 @@ public:
     }
     float calculateDifficultyScore(bool first, bool second, bool third);
     void Init();
+    void getCruiseCmd(tCruiseCmd& cmd);
+    bool checkForPunching(bool& right);
+    bool checkForBlock();
     void initRiderDifficulty();
     void setupRecklessCrouch(tCruiseCmd& cmd);
     void setupCrouch(tCruiseCmd& cmd);

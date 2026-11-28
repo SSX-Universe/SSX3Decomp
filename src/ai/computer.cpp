@@ -80,6 +80,26 @@ void cComputer::readFromReplayFrame(cReplayFramePtr* frame)
 #endif
 
 INCLUDE_ASM("ai/computer", getCruiseCmd__9cComputerR10tCruiseCmd);
+#ifdef SKIP_ASM
+// A punch or a block comes from the attack buttons; blocking holds both.
+void cComputer::getCruiseCmd(tCruiseCmd& cmd)
+{
+    cmd.Reset = checkForReset();
+    mToRail = false;
+    bool right;
+    if (checkForPunching(right)) {
+        if (right) {
+            cmd.AttackRight = 1;
+        } else {
+            cmd.AttackLeft = 1;
+        }
+    } else if (checkForBlock()) {
+        cmd.AttackRight = 1;
+        cmd.AttackLeft = 1;
+    }
+    (this->*cruiseLogic)(cmd);
+}
+#endif
 
 INCLUDE_ASM("ai/computer", getPrewindCmd__9cComputerR11tPrewindCmd);
 
