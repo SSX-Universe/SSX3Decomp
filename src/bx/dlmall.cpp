@@ -38,6 +38,80 @@ int cDynamicMemMan::sYSTRIm(unsigned int pad, malloc_state* av)
 INCLUDE_ASM("bx/dlmall", dlmalloc__14cDynamicMemManUi);
 
 INCLUDE_ASM("bx/dlmall", dlfree__14cDynamicMemManPv);
+#ifdef SKIP_ASM
+// dlmalloc 2.7's free: a small chunk goes to its fast bin; otherwise the chunk is merged with its free
+// neighbours, and a large result consolidates the fast bins and trims the top of the heap.
+// 95.03% (same behaviour): see docs/problematic_functions.md.
+void cDynamicMemMan::dlfree(void* ptr)
+{
+    malloc_state* av = static_cast<malloc_state*>(MallocState);
+    malloc_chunk* p;
+    malloc_chunk** fb;
+    malloc_chunk* nextChunk;
+    malloc_chunk* bck;
+    malloc_chunk* fwd;
+    unsigned int size;
+    unsigned int nextSize;
+    unsigned int prevSize;
+    int nextInUse;
+
+    if (ptr != 0) {
+        size = static_cast<unsigned int*>(ptr)[-1] & ~SIZE_BITS;
+        if (size <= av->max_fast) {
+            av->max_fast |= FASTCHUNKS_BIT | 0x1; // 0x1: dlmalloc's ANYCHUNKS_BIT
+            p = reinterpret_cast<malloc_chunk*>(static_cast<char*>(ptr) - 2 * sizeof(unsigned int));
+            fb = &av->fastbins[(size >> 3) - 2];
+            p->fd = *fb;
+            *fb = p;
+        } else if (!(static_cast<unsigned int*>(ptr)[-1] & IS_MMAPPED)) {
+            av->max_fast |= 0x1;
+            p = reinterpret_cast<malloc_chunk*>(static_cast<char*>(ptr) - 2 * sizeof(unsigned int));
+            nextChunk = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(p) + size);
+            nextSize = nextChunk->size & ~SIZE_BITS;
+            if (!(p->size & PREV_INUSE)) {
+                prevSize = p->prev_size;
+                size += prevSize;
+                p = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(p) - prevSize);
+                fwd = p->fd;
+                bck = p->bk;
+                fwd->bk = bck;
+                bck->fd = fwd;
+            }
+            if (nextChunk != av->top) {
+                nextInUse = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(nextChunk) + nextSize)->size
+                    & PREV_INUSE;
+                nextChunk->size = nextSize;
+                if (!nextInUse) {
+                    size += nextSize;
+                    fwd = nextChunk->fd;
+                    bck = nextChunk->bk;
+                    fwd->bk = bck;
+                    bck->fd = fwd;
+                }
+                fwd = reinterpret_cast<malloc_chunk*>(&av->bins[0])->fd;
+                p->bk = reinterpret_cast<malloc_chunk*>(&av->bins[0]);
+                p->fd = fwd;
+                reinterpret_cast<malloc_chunk*>(&av->bins[0])->fd = p;
+                fwd->bk = p;
+                p->size = size | PREV_INUSE;
+                reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(p) + size)->prev_size = size;
+            } else {
+                size += nextSize;
+                p->size = size | PREV_INUSE;
+                av->top = p;
+            }
+            if (size >= 0x4000) { // dlmalloc's FASTBIN_CONSOLIDATION_THRESHOLD
+                if (av->max_fast & FASTCHUNKS_BIT) {
+                    malloc_consolidate(av);
+                }
+                if ((av->top->size & ~SIZE_BITS) >= av->trim_threshold) {
+                    sYSTRIm(av->top_pad, av);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", malloc_consolidate__14cDynamicMemManP12malloc_state);
 #ifdef SKIP_ASM

@@ -18,7 +18,10 @@ struct malloc_state {
     /* 0x30 */ malloc_chunk* top;
     /* 0x34 */ malloc_chunk* last_remainder;
     /* 0x38 */ malloc_chunk* bins[2]; // the first of the bins; the unsorted chunks are listed here
-    /* 0x40 */ char Unknown40[0x31C];
+    /* 0x40 */ char Unknown40[0x304];
+    /* 0x344 */ unsigned int trim_threshold;
+    /* 0x348 */ unsigned int top_pad;
+    /* 0x34C */ char Unknown34C[0x10];
     /* 0x35C */ unsigned int pagesize;
     /* 0x360 */ char Unknown360[0x8];
     /* 0x368 */ int sbrked_mem;
