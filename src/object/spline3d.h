@@ -13,6 +13,7 @@ class cBxReplayFrame;
 class cSplineSegment {
 public:
     float getLength() const { return mLength; }
+    bool isVisible() const; // PSP name
     float getDistance() const { return mDistance; }
     cSplineSegment* getNextSegment() const { return mpNext; }
     inline cSplineSegment* getStartSegment() const;

@@ -282,7 +282,8 @@ public:
     virtual void UnknownVirtual72();
     virtual void UnknownVirtual73();
     virtual void UnknownVirtual74();
-    virtual void UnknownVirtual75();
+    // slot 75 (the PSP's RenderSplineFast): draws a cubic segment as lines.
+    virtual void RenderSplineFast(const t4Matrix& coefficients, const tARGB& colour, int steps);
     virtual void UnknownVirtual76();
     virtual void DeleteGridMesh(cGridMesh* mesh);
     virtual void UnknownVirtual78();
