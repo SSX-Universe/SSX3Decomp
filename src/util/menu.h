@@ -390,6 +390,7 @@ public:
     virtual void onLoseFocus();
     virtual void drawBox(const tRect& rect, const tARGB& colour);
 
+    void preRender();
     void postRender();
     void addItem(cMenuItem* item, int position);
     void remItem(int index);

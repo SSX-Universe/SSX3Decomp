@@ -40,8 +40,13 @@ struct sDrawState {
     sDrawState() { memset(this, 0, 0x10); }
     int getDrawLayer() const { return static_cast<unsigned int>(Unknown8 & 0x3E0) >> 5; }
     void setDrawLayer(int layer) { Unknown8 = (Unknown8 & ~0x3E0) | ((layer << 5) & 0x3E0); }
+    // Packed GS settings in the second word (PSP method names).
+    void depthTestMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x1800000) | ((mode << 23) & 0x1800000); }
+    void alphaTestMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x300000) | ((mode << 20) & 0x300000); }
+    void alphaTestRef(int ref) { Unknown0[1] = (Unknown0[1] & ~0xFF000) | ((ref << 12) & 0xFF000); }
+    void blendMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x7C) | ((mode << 2) & 0x7C); }
 
-    /* 0x0 */ unsigned int Unknown0[2];
+    /* 0x0 */ int Unknown0[2];
     /* 0x8 */ int Unknown8; // bits 5-9: the draw layer
     /* 0xC */ unsigned int UnknownC;
     /* 0x10 */ sTextureState m_textureState;
@@ -129,7 +134,21 @@ public:
     float getScreenTintOffsetG(eRenderStateQueryId id) const;
     void setScreenTintOffsetB(float value, eRenderStateQueryId id);
     float getScreenTintOffsetB(eRenderStateQueryId id) const;
+    void PushDrawState()
+    {
+        m_currentDrawState[1] = m_currentDrawState[0];
+        m_currentDrawState++;
+    }
     void PopDrawState() { m_currentDrawState--; }
+    sDrawState* CurrentDrawState() { return m_currentDrawState; }
+    void SetDrawLayer(int layer) { CurrentDrawState()->setDrawLayer(layer); }
+    void SetPixelTest(int depthTest, int alphaTest, unsigned int alphaRef)
+    {
+        CurrentDrawState()->depthTestMode(depthTest);
+        CurrentDrawState()->alphaTestMode(alphaTest);
+        CurrentDrawState()->alphaTestRef(alphaRef);
+    }
+    void SetBlendMode(int mode) { CurrentDrawState()->blendMode(mode); }
     void SetTexture(int textureId, unsigned int stage) { m_currentDrawState->m_textureState.m_texid[stage] = textureId; }
     int getEffectTexMap(int effect) const { return m_EffectTexMap[effect]; }
     void setEffectTexMap(int effect, int textureId) { m_EffectTexMap[effect] = textureId; }
@@ -155,20 +174,21 @@ public:
     virtual void UnknownVirtual18();
     virtual void UnknownVirtual19();
     virtual void DrawFrame(); // slot 20 (PSP name)
-    virtual void UnknownVirtual21(); // PushViewport
+    virtual void PushViewport(); // slot 21 (PSP name)
     virtual void PopViewport();
     virtual void UnknownVirtual23();
     virtual void UnknownVirtual24();
     virtual void UnknownVirtual25();
-    virtual void UnknownVirtual26();
+    virtual void SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ,
+                                         float farZ, bool unknown1, bool unknown2); // slot 26 (PSP name)
     virtual void UnknownVirtual27();
     virtual void UnknownVirtual28();
     virtual void UnknownVirtual29();
     virtual void UnknownVirtual30();
-    virtual void UnknownVirtual31(); // PushView
+    virtual void PushView(); // slot 31 (PSP name)
     virtual void PopView();
     virtual void UnknownVirtual33();
-    virtual void UnknownVirtual34();
+    virtual void SetView(const t4Matrix& view); // slot 34 (PSP name)
     virtual void UnknownVirtual35();
     virtual void UnknownVirtual36();
     virtual void UnknownVirtual37();
