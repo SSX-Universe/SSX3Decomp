@@ -1,0 +1,51 @@
+#ifndef VISUALFX_BOARDTRAILFX_H
+#define VISUALFX_BOARDTRAILFX_H
+
+#include "common.h"
+#include "vector.h"
+
+// The texture columns the board trails are drawn with (PSP names).
+class cBoardTrail {
+public:
+    static float& BaseU() { return m_BaseU; }
+    static float& InnerU() { return m_InnerU; }
+    static float& OuterU() { return m_OuterU; }
+    static float m_BaseU;
+    static float m_InnerU;
+    static float m_OuterU;
+};
+
+// One entry of a board trail's vertex strips: 0x30 bytes on the PS2, of which reset() sets the texture
+// coordinates. No PSP name for the PS2 form.
+struct tUnknownBoardTrailVertex {
+    /* 0x00 */ float u;
+    /* 0x04 */ float v;
+    /* 0x08 */ float q;
+    /* 0x0C */ char Unknown0C[0x24];
+};
+
+// A board's trail in the snow. Only the members reset() uses are declared; the PSP names are used.
+class cBoardTrailFX {
+public:
+    void reset();
+
+    /* 0x00 */ char Unknown00[0x4];
+    /* 0x04 */ float LeftRandWidth;
+    /* 0x08 */ float RightRandWidth;
+    /* 0x0C */ int BufId;
+    /* 0x10 */ tUnknownBoardTrailVertex* BufVerts[6];
+    /* 0x28 */ char Unknown28[0x64];
+    /* 0x8C */ int BufHead;
+    /* 0x90 */ int BufLen;
+    /* 0x94 */ int State; // eBoardTrailState
+    /* 0x98 */ float CurAlpha;
+    /* 0x9C */ float CurDepth;
+    /* 0xA0 */ float CurHeight;
+    /* 0xA4 */ float LightSide;
+    /* 0xB0 */ t4Vector LastCen;
+    /* 0xC0 */ t4Vector LastVel;
+    /* 0xD0 */ t4Vector LastSide;
+    /* 0xE0 */ int DelaySampling;
+};
+
+#endif /* VISUALFX_BOARDTRAILFX_H */
