@@ -22,9 +22,8 @@ void func_0014ABE0();
 #include <string.h>
 #include <stdio.h>
 
-// The instances of the interfaces at slots 9 and 13 (see docs/unnamed_symbols.md).
+// The instance of the interface at slot 9 (see docs/unnamed_symbols.md).
 extern cBEInterface* D_004A11C8;
-extern cBEInterface* D_004A1264;
 
 INCLUDE_ASM("be/belibrary", __10cBELibrary);
 #ifdef SKIP_ASM
@@ -81,8 +80,8 @@ cBELibrary::~cBELibrary()
     cBEEconInterface::instance = 0;
     delete cBEAggressionInterface::instance;
     cBEAggressionInterface::instance = 0;
-    delete D_004A1264;
-    D_004A1264 = 0;
+    delete cBERewardInterface::instance;
+    cBERewardInterface::instance = 0;
 }
 #endif
 

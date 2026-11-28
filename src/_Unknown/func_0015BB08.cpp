@@ -1,6 +1,9 @@
 #include "common.h"
+#include "be/beintreward.h"
 
-INCLUDE_ASM("_Unknown/func_0015BB08", func_0015BB08__Fv);
+INCLUDE_ASM("_Unknown/func_0015BB08", discard__18cBERewardInterface);
 #ifdef SKIP_ASM
-void func_0015BB08() {}
+void cBERewardInterface::discard()
+{
+}
 #endif

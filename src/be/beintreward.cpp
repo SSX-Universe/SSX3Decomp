@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/memman.h"
 #include "be/beintecon.h"
 #include "be/beintreward.h"
 #include "be/belibrary.h"
@@ -6,6 +7,16 @@
 #include "be/beintscore.h"
 
 INCLUDE_ASM("be/beintreward", getThis__18cBERewardInterface);
+#ifdef SKIP_ASM
+// 93.00%: retail stores instance after the constructor's two stores, this before. See docs/problematic_functions.md.
+cBERewardInterface* cBERewardInterface::getThis()
+{
+    if (instance == 0) {
+        instance = new ("BERewardInt", 0, 0) cBERewardInterface;
+    }
+    return instance;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", func_00156A10);
 

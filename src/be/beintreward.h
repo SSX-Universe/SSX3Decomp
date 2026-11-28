@@ -20,6 +20,12 @@ public:
     int getChallengesMedalTarget(int location, eBEMedalID medal);
     int getCollectibleMedalTarget(int location, eBEMedalID medal);
     static cBERewardInterface* getThis();
+    virtual void submit();
+    virtual void discard();
+
+    static cBERewardInterface* instance;
+
+    /* 0x10 */ char Unknown10[0x8]; // size 0x18 (getThis allocates that much)
     // Unnamed (see docs/unnamed_symbols.md).
     void func_00159B08(int rider, int peak);
     // -1 when there is no medal.

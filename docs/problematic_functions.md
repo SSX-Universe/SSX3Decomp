@@ -558,3 +558,10 @@ pre-scaled offset, direct assignment.
 Horner evaluation of a cubic. Same loads, multiplies and adds; retail gives each step's result a new float
 register (fv1, then fv0, ft0..ft2 for the loads), GCC here reuses fv0/fv1. Tried: the single Horner
 expression (91.67%), loading the four coefficients into locals first (91.67%), the expanded polynomial (53%).
+
+## be/beintreward: getThis__18cBERewardInterface (93.00%)
+
+Same calls and stores; retail stores the new object in `instance` after the implicit constructor's two stores
+(bIsActive, then the vtable pointer), the C++ stores it first. Tried: `instance = new ... cBERewardInterface;`,
+a local for the result (both 93%). The sibling interfaces' getThis set bIsActive after the new and match; this
+one doesn't.

@@ -12,8 +12,8 @@ Snapshot as of 2026-11-29.
 | | Count | % of total |
 |---|---|---|
 | Matching | 3,902 | 25.83% |
-| Partial | 82 | 0.54% |
-| Not started | 11,123 | 73.63% |
+| Partial | 83 | 0.55% |
+| Not started | 11,122 | 73.62% |
 | **Total** | **15,107** | |
 
 Code matched: 435,592 of 3,330,556 bytes (13.08%).
@@ -58,7 +58,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/objnode` | 28 | 0 | 1 | 29 |
 | `sound/ssxAudio` | 28 | 0 | 55 | 83 |
 | `ui/uiscreen` | 28 | 0 | 10 | 38 |
-| `be/beintreward` | 26 | 0 | 38 | 64 |
+| `be/beintreward` | 26 | 1 | 37 | 64 |
 | `main/game` | 26 | 0 | 11 | 37 |
 | `replay/frame` | 26 | 0 | 8 | 34 |
 | `fe/ovstatemap` | 25 | 0 | 34 | 59 |
@@ -5606,7 +5606,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0015BB00()` | Matching | 100.00% | 8 |
+| `cBERewardInterface::submit` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0015BB08`
 
@@ -5614,7 +5614,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0015BB08()` | Matching | 100.00% | 8 |
+| `cBERewardInterface::discard` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0015BB10`
 
@@ -5622,7 +5622,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0015BB10()` | Matching | 100.00% | 8 |
+| `cBEInterface::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0015BB18`
 
@@ -5630,7 +5630,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0015BB18()` | Matching | 100.00% | 8 |
+| `cBEInterface::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0015BB20`
 
@@ -23718,7 +23718,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintreward`
 
-26 matching, 0 partial, 38 not started (64 total)
+26 matching, 1 partial, 37 not started (64 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -23747,6 +23747,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBERewardInterface::getNumOwnedToys(int, int) const` | Matching | 95.83% | 96 |
 | `cBERewardInterface::getNumOwnedVideos(int, int) const` | Matching | 95.83% | 96 |
 | `cBERewardInterface::markRewardOwned(int, char *) const` | Matching | 93.75% | 64 |
+| `cBERewardInterface::getThis` | Partial | 93.00% | 80 |
 | `cBERewardInterface::isBetterMedal(eBEMedalID, eBEMedalID) const` | Matching | 91.67% | 48 |
 
 ### `be/beintsavefile`

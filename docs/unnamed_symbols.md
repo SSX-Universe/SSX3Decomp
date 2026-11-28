@@ -175,7 +175,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - func_002A4040, func_00295028(int, int), func_00295628(int, int, int, int, int) (cSSXAudio members, sound unit): called in that order by cSSXAudio::RestartEvent after ResetAudioVariables; each of the first two returning nonzero skips the rest.
 - `0x00266DF8` `func_00266DF8(void*)` and `0x004A33F4` `D_004A33F4` (gp+0x304): cGameComm::displayError passes the global to the function when it is set (the PSP calls stopSyncInput at that point).
 - `0x00258CB0` `cGameComm::func_00258CB0()`: called by displayError before it drops the connection.
-- D_004A11C8 and D_004A1264: small-data instance pointers of two unnamed back end interfaces (by their place in cBELibrary::~cBELibrary, slots 9 and 13 of eBE_Interface).
+- D_004A11C8: small-data instance pointer of an unnamed back end interface (by its place in cBELibrary::~cBELibrary, slot 9 of eBE_Interface; slot 13 was cBERewardInterface::instance).
 - `0x00229408` `func_00229408(void*, unsigned int)` (main/crowdman2d) and `0x00343C08` `func_00343C08(void*, unsigned int)` (object/crowdman3d): called by `cGame::sectionUnloading` with the objects in the small-data pointers `D_004A2A00` and `D_004A3FF0` and the section number. The PSP version has no such calls.
 - `func_00136F30__14cWipeoutMotion`, `func_00137138__14cWipeoutMotion`: called first by cWipeoutMotion::step and
   ::resolve. The PSP inlines a loop over the yardsale items there (cYardsaleItem::stepMotion / resolveMotion), so

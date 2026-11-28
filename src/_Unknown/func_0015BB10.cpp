@@ -1,6 +1,9 @@
 #include "common.h"
+#include "be/beintreward.h"
 
-INCLUDE_ASM("_Unknown/func_0015BB10", func_0015BB10__Fv);
+INCLUDE_ASM("_Unknown/func_0015BB10", writeToReplayFrame__12cBEInterfaceP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void func_0015BB10() {}
+void cBEInterface::writeToReplayFrame(cReplayFramePtr* frame)
+{
+}
 #endif
