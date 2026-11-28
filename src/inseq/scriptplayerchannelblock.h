@@ -24,8 +24,20 @@ struct tInSeqBlockChannelKey {
     /* 0x11 */ char dummyPad[3];
 };
 
-struct tInSeqBlock;
-struct tBlockEntry;
+// Layouts from the PSP build.
+struct tInSeqBlock {
+    /* 0x00 */ int value;
+    /* 0x04 */ int track;
+    /* 0x08 */ int scriptStartFrame;
+    /* 0x0C */ int scriptEndFrame;
+    /* 0x10 */ unsigned int overlapInFrames;
+};
+
+struct tBlockEntry {
+    /* 0x00 */ tInSeqBlock data;
+    /* 0x14 */ void* pCustom;
+    /* 0x18 */ tBlockEntry* pNext;
+};
 
 // A channel whose keys are blocks that stay active for a span (PSP layout, 4 bytes further on here).
 // Only what decompiled code uses is declared.
@@ -34,6 +46,9 @@ public:
     cScriptPlayerChannelBlock();
     void LoadNextScriptKey();
     virtual bool Play();
+    virtual void Stop();
+    int GetNextKeyFrame();
+    tBlockEntry* AddActiveKey(tInSeqBlockChannelKey* key);
 
     /* 0x08 */ const char* mpData;
     /* 0x0C */ cScriptPlayerEntity* mpOwner;

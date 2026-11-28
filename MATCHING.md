@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,422 | 22.65% |
+| Matching | 3,426 | 22.68% |
 | Partial | 97 | 0.64% |
-| Not started | 11,588 | 76.71% |
+| Not started | 11,584 | 76.68% |
 | **Total** | **15,107** | |
 
-Code matched: 361,656 of 3,322,488 bytes (10.89%).
+Code matched: 362,120 of 3,322,488 bytes (10.90%).
 
 ## Per-file summary
 
@@ -30,10 +30,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 76 | 1 | 32 | 109 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 63 | 0 | 12 | 75 |
+| `inseq/inseq` | 50 | 0 | 61 | 111 |
 | `object/movenode` | 47 | 1 | 13 | 61 |
 | `render/graphicsman` | 48 | 0 | 1 | 49 |
 | `ai/rider` | 45 | 1 | 68 | 114 |
-| `inseq/inseq` | 46 | 0 | 65 | 111 |
 | `input/inputparse` | 41 | 4 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `replay/replay` | 41 | 2 | 12 | 55 |
@@ -7256,7 +7256,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-46 matching, 0 partial, 65 not started (111 total)
+50 matching, 0 partial, 61 not started (111 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7265,6 +7265,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInSeq::RecyclePlayer(int)` | Matching | 100.00% | 168 |
 | `cInSeq::Play(int, bool)` | Matching | 100.00% | 48 |
 | `cInSeq::GetPlayer(int)` | Matching | 100.00% | 32 |
+| `cScriptPlayerChannelBlock::Stop` | Matching | 100.00% | 104 |
+| `cScriptPlayerChannelBlock::AddActiveKey(tInSeqBlockChannelKey *)` | Matching | 100.00% | 128 |
+| `cScriptPlayerChannelEvent::Stop` | Matching | 100.00% | 104 |
 | `cScriptPlayerChannelEvent::GetNextKeyFrame` | Matching | 100.00% | 56 |
 | `cScriptPlayerEntity::Init(char const *, cScriptPlayerMain *)` | Matching | 100.00% | 72 |
 | `cScriptPlayerEntity::DeInit` | Matching | 100.00% | 96 |
@@ -7283,6 +7286,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerMain::GetScriptLength` | Matching | 100.00% | 152 |
 | `cScriptPlayerMain::GetInSeqCommInterface` | Matching | 100.00% | 32 |
 | `cScriptHeap::AllocMem(unsigned int)` | Matching | 97.50% | 160 |
+| `cScriptPlayerChannelBlock::GetNextKeyFrame` | Matching | 96.88% | 128 |
 | `cScriptPlayerMain::GetNumUpdatesToEndLeft` | Matching | 96.15% | 104 |
 | `cScriptPlayerMain::cScriptPlayerMain(void)` | Matching | 95.83% | 96 |
 | `cScriptPlayerChannelEvent::AddActiveKey(tInSeqEventChannelKey *)` | Matching | 95.00% | 80 |

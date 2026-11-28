@@ -31,6 +31,7 @@ class cScriptPlayerChannelEvent : public cScriptPlayerChannel {
 public:
     cScriptPlayerChannelEvent();
     virtual bool Play();
+    virtual void Stop();
     int GetNextKeyFrame();
     tEventEntry* AddActiveKey(tInSeqEventChannelKey* key);
     void LoadNextScriptKey();

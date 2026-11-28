@@ -310,12 +310,71 @@ INCLUDE_ASM("inseq/inseq", _$_25cScriptPlayerChannelBlock);
 INCLUDE_ASM("inseq/inseq", Play__25cScriptPlayerChannelBlockPCcP19cScriptPlayerEntityRi);
 
 INCLUDE_ASM("inseq/inseq", Stop__25cScriptPlayerChannelBlock);
+#ifdef SKIP_ASM
+void cScriptPlayerChannelBlock::Stop()
+{
+    if (mpOwner != 0) {
+        if (mpBlockArray != 0) {
+            mpOwner->mpOwner->mpManager->mHeap.FreeMem(reinterpret_cast<char*>(mpBlockArray));
+        }
+        mpData = 0;
+        mpOwner = 0;
+        mpHeader = 0;
+        mpNextKey = 0;
+        mNextKeyIndex = 0;
+        mpBlockArray = 0;
+        mpActiveBlockList = 0;
+        mNumActiveBlocks = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Update__25cScriptPlayerChannelBlockffRi);
 
 INCLUDE_ASM("inseq/inseq", GetNextKeyFrame__25cScriptPlayerChannelBlock);
+#ifdef SKIP_ASM
+// The next frame where a block ends or the next one starts, or -1 when there is none.
+int cScriptPlayerChannelBlock::GetNextKeyFrame()
+{
+    if (mpData == 0) {
+        return -1;
+    }
+    if (mpHeader->numKeys == 0) {
+        return -1;
+    }
+    int next = -1;
+    for (tBlockEntry* entry = mpActiveBlockList; entry != 0; entry = entry->pNext) {
+        if (next < 0 || entry->data.scriptEndFrame < next) {
+            next = entry->data.scriptEndFrame;
+        }
+    }
+    if (mpNextKey != 0 && (next < 0 || mpNextKey->frameStart < next)) {
+        next = mpNextKey->frameStart;
+    }
+    return next;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", AddActiveKey__25cScriptPlayerChannelBlockP21tInSeqBlockChannelKey);
+#ifdef SKIP_ASM
+tBlockEntry* cScriptPlayerChannelBlock::AddActiveKey(tInSeqBlockChannelKey* key)
+{
+    tBlockEntry* entry = &mpBlockArray[key->track];
+    entry->data.value = key->enumVal;
+    entry->data.track = key->track;
+    entry->data.overlapInFrames = key->numOverlapFrames;
+    entry->data.scriptStartFrame = key->frameStart;
+    entry->data.scriptEndFrame = key->frameEnd;
+    entry->pCustom = 0;
+    if (key->keySize > 16) {
+        entry->pCustom = &key->customDataStart;
+    }
+    entry->pNext = mpActiveBlockList;
+    mpActiveBlockList = entry;
+    mNumActiveBlocks++;
+    return entry;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", LoadNextScriptKey__25cScriptPlayerChannelBlock);
 #ifdef SKIP_ASM
@@ -351,6 +410,24 @@ INCLUDE_ASM("inseq/inseq", _$_25cScriptPlayerChannelEvent);
 INCLUDE_ASM("inseq/inseq", Play__25cScriptPlayerChannelEventPCcP19cScriptPlayerEntityRi);
 
 INCLUDE_ASM("inseq/inseq", Stop__25cScriptPlayerChannelEvent);
+#ifdef SKIP_ASM
+void cScriptPlayerChannelEvent::Stop()
+{
+    if (mpOwner != 0) {
+        if (mpEventArray != 0) {
+            mpOwner->mpOwner->mpManager->mHeap.FreeMem(reinterpret_cast<char*>(mpEventArray));
+        }
+        mpData = 0;
+        mpOwner = 0;
+        mpHeader = 0;
+        mpNextKey = 0;
+        mNextKeyIndex = 0;
+        mpEventArray = 0;
+        mNumActiveEvents = 0;
+        mEventFrame = 0.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Update__25cScriptPlayerChannelEventffRi);
 

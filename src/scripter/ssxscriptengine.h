@@ -2,6 +2,7 @@
 #define SCRIPTER_SSXSCRIPTENGINE_H
 
 #include "common.h"
+#include "inseq/scriptplayerchannelblock.h"
 #include "scripter/scanimmgr.h"
 #include "scripter/scsndmgr.h"
 #include "scripter/datamanager.h"
@@ -456,15 +457,6 @@ extern cSSXScriptEngine* ScriptEngine;
 
 struct tGameState;
 class cScriptPlayerEntity;
-
-// One block of a sequence track (PSP layout). Size 0x14.
-struct tInSeqBlock {
-    /* 0x00 */ int value;
-    /* 0x04 */ int track;
-    /* 0x08 */ int scriptStartFrame;
-    /* 0x0C */ int scriptEndFrame;
-    /* 0x10 */ unsigned int overlapInFrames;
-};
 
 // A camera block's own data (PSP layout). Size 0x8.
 struct tTagCustomActiveCamera {
