@@ -318,7 +318,7 @@ public:
     void undoRailslideModeOrientation();
     bool isChangeFakieAir();
     void flagEventWipeoutRecover(bool forced);
-    void checkForReset(bool force, eAutoReset reason);
+    bool checkForReset(bool force, eAutoReset reason);
     void flagEventBoostPowerUp(float amount, int source);
     void updateActiveLights();
     float getDistanceLeft() const;

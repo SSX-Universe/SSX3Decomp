@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,435 | 22.74% |
+| Matching | 3,436 | 22.74% |
 | Partial | 98 | 0.65% |
-| Not started | 11,574 | 76.61% |
+| Not started | 11,573 | 76.61% |
 | **Total** | **15,107** | |
 
-Code matched: 363,248 of 3,322,488 bytes (10.93%).
+Code matched: 363,424 of 3,322,488 bytes (10.94%).
 
 ## Per-file summary
 
@@ -206,6 +206,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `ai/motion/handplantmotion` | 2 | 1 | 3 | 6 |
 | `ai/motion/railslidemotion` | 2 | 1 | 4 | 7 |
+| `ai/ridercontrol` | 3 | 0 | 8 | 11 |
 | `camera/script/scriptalgorithms` | 3 | 0 | 8 | 11 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `network/commchannel` | 3 | 0 | 0 | 3 |
@@ -224,7 +225,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/naturalaircontrol` | 1 | 1 | 1 | 3 |
 | `ai/control/resetcontrol` | 2 | 0 | 1 | 3 |
 | `ai/motion/airmotion` | 2 | 0 | 1 | 3 |
-| `ai/ridercontrol` | 2 | 0 | 9 | 11 |
 | `animation/mdfarchive` | 2 | 0 | 4 | 6 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `camera/race/fromfrontchasealgo` | 2 | 0 | 0 | 2 |
@@ -5551,10 +5551,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercontrol`
 
-2 matching, 0 partial, 9 not started (11 total)
+3 matching, 0 partial, 8 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cRider::checkForReset(bool, eAutoReset)` | Matching | 97.70% | 176 |
 | `cRider::getStartGateKneeOffset` | Matching | 95.45% | 88 |
 | `cRider::getStartGateHorizOffset` | Matching | 95.00% | 80 |
 

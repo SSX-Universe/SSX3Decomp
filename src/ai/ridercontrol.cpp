@@ -1,5 +1,12 @@
 #include "common.h"
 #include "ai/rider.h"
+#include "replay/replay.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
+#include "sound/ssxaudio.h"
+#include "sound/audiointerface.h"
+#include "ai/ridermetrix.h"
+#include "ai/riderhandler.h"
 #include "be/beintcharacter.h"
 #include "be/be.h"
 
@@ -39,4 +46,24 @@ INCLUDE_ASM("ai/ridercontrol", checkForReaction__6cRider);
 INCLUDE_ASM("ai/ridercontrol", checkForProximityAction__6cRider);
 
 INCLUDE_ASM("ai/ridercontrol", checkForReset__6cRiderb10eAutoReset);
+#ifdef SKIP_ASM
+// Starts a reset (forced, or for an automatic reason); false when there is nothing to do.
+bool cRider::checkForReset(bool force, eAutoReset reason)
+{
+    if (force || reason != eAR_None) {
+        SpeedBoostSec = 0.0f;
+        TrickBoostSec = 0.0f;
+        if (reason == eAR_ResetSurface || reason == eAR_Scripted) {
+            RiderMetrix->evAutoResetSurface();
+        }
+        RiderHandler->setIsAutoReset(reason != eAR_None);
+        setControlState(CS_Reset);
+        setMotionState(MS_Static);
+        cAudioInterface::bxAudio()->PlayerResetEvent(this);
+        SSXApp->getGame()->getReplay()->eventReset(AIIndex);
+        return true;
+    }
+    return false;
+}
+#endif
 
