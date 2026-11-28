@@ -61,8 +61,10 @@ public:
     void UberRailDeny(cRider* rider);
     void PlayerResetEvent(cRider* rider);
     void RiderCollision(cRider* rider, cRider* other);
+    void Punch(cRider* puncher, cRider* victim);
+    void KnockdownSFX(cRider* rider);
     // A bump reaction in sound/ssxSpeech (no PSP counterpart; see docs/unnamed_symbols.md).
-    void func_002A0A30(cRider* victim, cRider* attacker, int arg3, int knockdown);
+    void func_002A0A30(cRider* attacker, cRider* victim, int arg3, int knockdown);
     int func_00295028(int unknown1, int unknown2);
     void func_00295628(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5);
     void ResumeSFX();

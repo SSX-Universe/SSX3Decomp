@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,506 | 23.21% |
+| Matching | 3,508 | 23.22% |
 | Partial | 99 | 0.66% |
-| Not started | 11,502 | 76.14% |
+| Not started | 11,500 | 76.12% |
 | **Total** | **15,107** | |
 
-Code matched: 370,640 of 3,322,488 bytes (11.16%).
+Code matched: 371,072 of 3,322,488 bytes (11.17%).
 
 ## Per-file summary
 
@@ -46,10 +46,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fepopup` | 32 | 2 | 48 | 82 |
 | `main/gamerender` | 33 | 0 | 61 | 94 |
 | `world/worldcache` | 32 | 1 | 7 | 40 |
+| `ai/computer` | 32 | 0 | 43 | 75 |
 | `fe/fefullkeyboard` | 31 | 0 | 17 | 48 |
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
 | `sound/icepick/worldtriggermanager` | 31 | 0 | 7 | 38 |
-| `ai/computer` | 30 | 0 | 45 | 75 |
 | `animation/animsequencer` | 29 | 0 | 9 | 38 |
 | `render/particle` | 27 | 2 | 17 | 46 |
 | `main/sectionman` | 27 | 1 | 3 | 31 |
@@ -5177,7 +5177,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/computer`
 
-30 matching, 0 partial, 45 not started (75 total)
+32 matching, 0 partial, 43 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5190,6 +5190,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::chooseGrabMain(float)` | Matching | 100.00% | 264 |
 | `cComputer::isFarBehind` | Matching | 100.00% | 88 |
 | `cComputer::isFarAhead` | Matching | 100.00% | 88 |
+| `cRider::flagEventPunchKnockdown(cRider *)` | Matching | 100.00% | 240 |
 | `cRider::flagEventWipeoutRecover(bool)` | Matching | 100.00% | 56 |
 | `cComputer::checkForSpeedZone(float &, bool &)` | Matching | 99.98% | 224 |
 | `cComputer::calculateDifficultyScore(bool, bool, bool)` | Matching | 99.97% | 136 |
@@ -5199,6 +5200,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::setupPrewindState(bool, bool, bool, bool)` | Matching | 98.44% | 256 |
 | `cRider::flagEventBump(cRider *)` | Matching | 97.92% | 192 |
 | `cRider::flagEventBumpKnockdown(cRider *)` | Matching | 97.92% | 192 |
+| `cRider::flagEventPunch(cRider *)` | Matching | 97.92% | 192 |
 | `cComputer::updateRiderPathDifficulty(int, int)` | Matching | 97.38% | 168 |
 | `cComputer::shouldRiderTweak` | Matching | 97.37% | 152 |
 | `cComputer::shouldRiderGrab` | Matching | 97.37% | 152 |

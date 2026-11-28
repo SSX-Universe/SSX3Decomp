@@ -531,8 +531,28 @@ void cRider::flagEventBumpKnockdown(cRider* other)
 #endif
 
 INCLUDE_ASM("ai/computer", flagEventPunch__6cRiderP6cRider);
+#ifdef SKIP_ASM
+// This rider was punched by puncher.
+void cRider::flagEventPunch(cRider* puncher)
+{
+    cAudioInterface::bxAudio()->Punch(puncher, this);
+    cAudioInterface::bxAudio()->func_002A0A30(puncher, this, 0, 0);
+    cBEAggressionInterface::getThis()->applyAggression(puncher->getAIIndex(), getAIIndex(), kAGG_HARDCONTACT);
+}
+#endif
 
 INCLUDE_ASM("ai/computer", flagEventPunchKnockdown__6cRiderP6cRider);
+#ifdef SKIP_ASM
+// This rider was knocked down by puncher, who scores a frag and the boost that comes with it.
+void cRider::flagEventPunchKnockdown(cRider* puncher)
+{
+    cAudioInterface::bxAudio()->Punch(puncher, this);
+    cAudioInterface::bxAudio()->func_002A0A30(puncher, this, 0, 1);
+    cAudioInterface::bxAudio()->KnockdownSFX(puncher);
+    cBEAggressionInterface::getThis()->applyAggression(puncher->getAIIndex(), getAIIndex(), kAGG_BERTUZZI);
+    puncher->flagEventBoostPowerUp(puncher->RiderMetrix->evFrag(), 2);
+}
+#endif
 
 INCLUDE_ASM("ai/computer", flagEventPathCheckpoint__6cRiderPC15tPathCheckpoint);
 #ifdef SKIP_ASM

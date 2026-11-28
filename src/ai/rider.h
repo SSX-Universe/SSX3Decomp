@@ -325,6 +325,8 @@ public:
     void flagEventPathCheckpoint(const tPathCheckpoint* checkpoint);
     void flagEventBump(cRider* other);
     void flagEventBumpKnockdown(cRider* other);
+    void flagEventPunch(cRider* puncher);
+    void flagEventPunchKnockdown(cRider* puncher);
     void setupBoostWarp(bool unknown1, bool unknown2);
     void setupCrouchBrake(float crouch, float brake);
     void undoRailslideModeOrientation();
