@@ -106,12 +106,20 @@ public:
     // Unnamed; see docs/unnamed_symbols.md.
     void func_001D0180();
     void func_001CFE60();
+    void func_001D0BC8(); // writes the "page x of y" line
 
     /* 0x048 */ int mLoadingState;
     /* 0x04C */ int mRewardType; // 3-5 and 7 are pictures, 6 is a video
-    /* 0x050 */ char Unknown050[0x28];
+    /* 0x050 */ char Unknown050[0x8];
+    /* 0x058 */ int mMaxRewardRows;   // rows shown on one page (PSP names from here to mFirstVisibleRow)
+    /* 0x05C */ int mMaxRewardColumns;
+    /* 0x060 */ int mNumRows;
+    /* 0x064 */ int mFirstVisibleRow;
+    /* 0x068 */ char Unknown068[0x10];
     /* 0x078 */ int mNumIcons;
     /* 0x07C */ tIconInfo mIcons[180];
+    /* 0x8EC */ char Unknown8EC[0x18];
+    /* 0x904 */ cUIText* mpPageNumberText;
 };
 
 #endif /* FE_FESTATEREWARDS_H */

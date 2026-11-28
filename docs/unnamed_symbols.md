@@ -203,3 +203,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   the animation id.
 - replay/playbackman: `D_004A3410` (directory string pointer) and `D_004A3418` (path format pointer), used by the cPlaybackMan constructor to open playback.big.
 - visualfx/avalanche: `D_004D5B70` (2048 tBxVertex, line vertices) and `D_004EDB70` (32 tBxVertex), set up by `cAvalanche::init`.
+- `0x001D0BC8` `cFEStateRewardGalleryBase` member (fe/festaterewards): writes the "page x of y" text and shows the shoulder button prompts when there is more than one page. The PSP map has no method for it.
