@@ -96,6 +96,7 @@ struct sDrawState {
 };
 
 class cDynamicColourEmitter;
+class cDynamicEmitter;
 class cGridMesh;
 struct tScreenGrabHandle;
 
@@ -296,7 +297,8 @@ public:
     virtual void DrawString3D(cFont& font, float x, float y, const unsigned short* str, float scaleX, float scaleY,
                               float uScale, float vScale, const tARGB& colour, float z);
     virtual void UnknownVirtual82();
-    virtual void UnknownVirtual83();
+    // slot 83: the same for a cDynamicEmitter (PSP name and call)
+    virtual void RenderDynamicParticleEmitter(const cDynamicEmitter* emitter);
     // slot 84 (PSP name, cPSPGraphicsMan): from the PSP call in cDynamicColourEmitter::render
     virtual void RenderDynamicParticleEmitter(const cDynamicColourEmitter* emitter);
     virtual void UnknownVirtual85();
