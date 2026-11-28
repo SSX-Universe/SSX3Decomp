@@ -706,7 +706,7 @@ from `0x0022C708` (`cGame_renderFogVolumes`, which these notes also call the ins
 sun, air streamers `0x002EF950`, a timed full-screen 640x480 fade `0x002E47E8` (vtable `0x0048817C`, constructor
 `0x002E4228`; the white fade of a forced reset, alpha from `+0x48`/`+0x54`/`+0x58`/`+0x5C`), models via
 `0x0038057C` (inside `0x00380518`). The notes call `0x002D5778` that class's constructor; the decomp names it
-`tActiveAvalancheNode_getFrameData`.
+`getFrameData__20tActiveAvalancheNodef`.
 
 Rider FX container `RFX = *(rider+0x77C)`: components reset by `0x00111890`, updated by `0x00111948` and the rider
 passes at `0x00128F20`..`0x001290F0` (inside `0x00128AF0`), in this order: `+0xD30` light list, `+0x3B0` wake,

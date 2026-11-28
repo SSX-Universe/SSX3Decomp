@@ -56,7 +56,9 @@ struct tParticleEmitter {
     /* 0xC0 */ t4Vector Xr0;
     /* 0xD0 */ t4Vector Xr1;
     /* 0xE0 */ t4Vector Xi;
-    /* 0xF0 */ char UnknownF0[0x60];
+    /* 0xF0 */ char UnknownF0[0x10];
+    /* 0x100 */ t4Vector Cr0; // w: the alpha an avalanche node's emitter is faded by
+    /* 0x110 */ char Unknown110[0x40];
 };
 
 // What a static emitter saves in a replay frame. Size 0xC.

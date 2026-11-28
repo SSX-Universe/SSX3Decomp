@@ -14,7 +14,7 @@ Segment `0x002D48F0`-`0x002D5778`.
 
 Segment `0x002D5778`-`0x002DA390`.
 
-- **`0x002D5778`** `tActiveAvalancheNode_getFrameData` - Constructor of the class with vtable `0x00488664`, whose priority-7 draw method is `0x002D9130`. *[static]*
+- **`0x002D5778`** `getFrameData__20tActiveAvalancheNodef` - Constructor of the class with vtable `0x00488664`, whose priority-7 draw method is `0x002D9130`. *[static]*
   - Possible mismatch with the current name: The name suggests a frame-data getter, but the records describe it as the constructor of the class with vtable `0x00488664`.
 - **`0x002D66A0`** `tAvalancheNode_calculate` - Non-race caller of the visual RNG `0x003177F0` (a load/menu/replay-time consumer). *[static]*
 - **`0x002D9130`** - Priority-7 draw method of the class with vtable `0x00488664` (ctor `0x002D5778`). *[static]*

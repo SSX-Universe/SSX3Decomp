@@ -26,7 +26,7 @@ INCLUDE_ASM("visualfx/avalanche", func_002D5718);
 
 INCLUDE_ASM("visualfx/avalanche", func_002D5750);
 
-INCLUDE_ASM("visualfx/avalanche", tActiveAvalancheNode_getFrameData);
+INCLUDE_ASM("visualfx/avalanche", getFrameData__20tActiveAvalancheNodef);
 
 INCLUDE_ASM("visualfx/avalanche", func_002D6290);
 
@@ -110,6 +110,33 @@ void tActiveAvalancheNode::calculateScale(float currTime)
 #endif
 
 INCLUDE_ASM("visualfx/avalanche", update__20tActiveAvalancheNodef);
+#ifdef SKIP_ASM
+bool tActiveAvalancheNode::update(float currTime)
+{
+    if (!m_node) {
+        return false;
+    }
+    currTime *= m_node->m_speed;
+    tUnknownAvalancheFrameData data = getFrameData(currTime);
+
+    if (currTime * 30.0f < m_node->m_life) {
+        // Retail takes the two addresses the emitter needs as it copies.
+        t4Vector& position = m_position;
+        position = data.position;
+        m_rotation = data.rotation;
+        t4Vector& colour = m_colour;
+        colour = data.colour;
+        if (m_node->getBaseType() != 2 && m_node->m_hasEmitter) {
+            m_emitter.m_emitter.Cr0.w = m_emitterAlphaScale;
+            m_emitter.update(&position, &t4Vector::Zero, &colour, currTime < m_node->m_life, 1.0f / 60.0f);
+        }
+    } else if (m_node->getBaseType() != 2) {
+        end(false);
+        return false;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", end__20tActiveAvalancheNodeb);
 #ifdef SKIP_ASM
