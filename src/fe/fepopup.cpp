@@ -451,6 +451,44 @@ INCLUDE_RODATA("fe/fepopup", D_004660F8);
 INCLUDE_RODATA("fe/fepopup", D_00466110);
 
 INCLUDE_ASM("fe/fepopup", onWidgetMenu__12cScreenPopupP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// Event 5 colours the selected option; the pair's static box is coloured in its place.
+int cScreenPopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    switch (event)
+    {
+    case 5:
+    {
+        int selected = menu->mScrollItemCurrent;
+        for (int i = 0; i < menu->mScrollItemNum; i++)
+        {
+            cUIThing* thing = static_cast<cUIThing*>(menu->mList.getByIndex(i));
+            if (thing == mpTextBoxPair)
+            {
+                thing = mpStaticBox;
+            }
+            if (i == selected)
+            {
+                thing->setColour(mtHighlightedColor);
+            }
+            else
+            {
+                thing->setColour(mtUnhighlightColor);
+            }
+        }
+        break;
+    }
+    case 8:
+    case 9:
+        return 0;
+    case 7:
+        return mbReceivePrev ? 0x101 : 0;
+    case 6:
+        return mbNoEntryOnNext ? 0 : 0x101;
+    }
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", onWidgetEvent__12cScreenPopupP8cUIThingUi);
 
