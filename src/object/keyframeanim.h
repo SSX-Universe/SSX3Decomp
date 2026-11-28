@@ -15,6 +15,7 @@ public:
     virtual ~cAnimFrame() {}
     virtual void update(float time); // slot 2 (0x351538 in cAnimFrame's vtable)
     void init();
+    void setAnimRecord(const tAnimRecord* record);
     void getAngles(t4Vector& angles) const;
 
     /* 0x00 */ char Unknown00[0x40]; // cAnimFrameState base
@@ -26,7 +27,7 @@ public:
 // A keyframed animation that also builds a transform matrix for a mesh.
 class cMeshAnimFrame : public cAnimFrame {
 public:
-    cMeshAnimFrame();
+    cMeshAnimFrame() { init(); }
     void init();
     virtual ~cMeshAnimFrame();
 

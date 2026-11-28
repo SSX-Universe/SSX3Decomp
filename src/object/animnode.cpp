@@ -3,6 +3,7 @@
 #include "object/animnode.h"
 #include "object/instancenode.h"
 #include "object/keyframeanim.h"
+#include "world/chunkresolve.h"
 #include "bx/replayframe.h"
 
 INCLUDE_ASM("object/animnode", func_0034D9B0);
@@ -67,6 +68,36 @@ void cAnimNode::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/animnode", setAnimMeshCache__9cAnimNode);
+#ifdef SKIP_ASM
+// Makes an animation frame for every mesh of the model that is animated.
+void cAnimNode::setAnimMeshCache()
+{
+    tModelRecord* model = Instance->m_pModel;
+    tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+    NumAnimMeshes = 0;
+    int i;
+    for (i = 0; i < model->m_iNumMeshes; i++, mesh++) {
+        if (mesh->m_MeshAnim.m_pAnim) {
+            NumAnimMeshes++;
+        }
+    }
+    if (NumAnimMeshes) {
+        cMeshAnimFrame*& animFrames = AnimFrames; // retail takes the members' addresses before allocating
+        animFrames = new ("IntersectInfo", 0x20000000, 0) cMeshAnimFrame[NumAnimMeshes];
+    } else {
+        AnimFrames = 0;
+    }
+    tMeshVelocity*& meshVelocity = MeshVelocity;
+    meshVelocity = new ("MeshVelocity", 0x20000000, 0) tMeshVelocity[model->m_iNumMeshes];
+    int frame = 0;
+    mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+    for (i = 0; i < model->m_iNumMeshes; i++, mesh++) {
+        if (mesh->m_MeshAnim.m_pAnim) {
+            AnimFrames[frame++].setAnimRecord(mesh->m_MeshAnim.m_pAnim);
+        }
+    }
+}
+#endif
 
 INCLUDE_RODATA("object/animnode", D_0048E860);
 
