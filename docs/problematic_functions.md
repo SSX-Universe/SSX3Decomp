@@ -556,3 +556,9 @@ the clamp out by hand.
 Tried: `i++` and `++i`, the counter declared outside the loop, the bound read through the state pointer, the
 extent vector built by its constructor and member by member. The node pointer local before `getNash()` and the
 `const cMultiSplineModifierState*` local (retail keeps `this + 4` in a register) are both needed.
+
+## cBlockMan::func_00316A48 (bx/blockman, 0x00316A48), 96.42%
+`func_00316A48__9cBlockManiPC21tUnknownBlockPoolDesci`: only the free-list loop differs. Retail keeps the block
+size in $t0 and copies it to $a1 as the loop's stride; ours uses $a1 directly, so it is one instruction shorter
+and the following registers shift. Tried: index, pointer-stepping and inline-helper loop forms, a separate
+stride local, a cached loop bound, and the order of the statements before the loop.
