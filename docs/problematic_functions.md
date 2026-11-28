@@ -532,3 +532,8 @@ tARGB members in several orders (best 92.55%) and a separate tRGB local.
 Same behaviour. At the sprintf call retail moves the format (v0) to a1 first, then a2 (the device name) and a0
 (the message); ours sets a2, a0, a1. Tried: the nested call, a (const) format local, a locale local,
 getStringByHash written out, locals for each argument, &deviceName[0], the popup type set first (much worse).
+## object/splinemodifier: `updateIntersectInfo__15cSplineModifierR14tIntersectInfo` (98.59%)
+
+Behaves like retail. The registers holding yaw and the slope expression are swapped, and the two sq stores of
+the Transform * angVel copy come in the other order. Tried: slope in a local, reversed multiply, pitch computed
+first, either zero-init form, a t2Vector pair, no offset local, a separate result vector.
