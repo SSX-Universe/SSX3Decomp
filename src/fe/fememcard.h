@@ -23,14 +23,16 @@ public:
     void initFEMemCard(int type);
     void createReadBuffer(int size);
     virtual ~cFEMemCard();
+    virtual void onCreateScreen();
     virtual void onDestroyScreen();
+    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
     virtual void onGainFocus(cUIState* pPrevState);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 
     // Slots 25-47 of the retail vtable (0x46C980). Slots whose signature isn't needed yet are placeholders;
     // the comment gives the retail function where it has a name.
     virtual bool allowPauseMenu();
-    virtual void unknownSlot26();
+    virtual void displayStatus(); // slot 26
     virtual void unknownSlot27();
     virtual void unknownSlot28();
     virtual void unknownSlot29();

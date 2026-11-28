@@ -1,6 +1,9 @@
 #include "common.h"
+#include "object/transformmodifier.h"
 
-INCLUDE_ASM("_Unknown/func_00360B30", func_00360B30__Fv);
+INCLUDE_ASM("_Unknown/func_00360B30", update__18cTransformModifier);
 #ifdef SKIP_ASM
-void func_00360B30() {}
+void cTransformModifier::update()
+{
+}
 #endif

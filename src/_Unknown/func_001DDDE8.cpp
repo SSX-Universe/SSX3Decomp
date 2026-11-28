@@ -1,6 +1,9 @@
 #include "common.h"
+#include "fe/fememcard.h"
 
-INCLUDE_ASM("_Unknown/func_001DDDE8", func_001DDDE8__Fv);
+INCLUDE_ASM("_Unknown/func_001DDDE8", onWidgetEvent__10cFEMemCardP8cUIThingUi);
 #ifdef SKIP_ASM
-void func_001DDDE8() {}
+void cFEMemCard::onWidgetEvent(cUIThing* thing, unsigned int event)
+{
+}
 #endif

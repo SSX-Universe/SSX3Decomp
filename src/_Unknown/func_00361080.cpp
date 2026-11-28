@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00361080", func_00361080);
+INCLUDE_ASM("_Unknown/func_00361080", getAnimSpeed__9cAnimNode);

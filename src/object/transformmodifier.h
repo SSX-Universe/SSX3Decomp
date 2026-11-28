@@ -9,9 +9,10 @@ class tIntersectInfo;
 class cWorldIntersectType;
 struct tInstanceRecord;
 class cMoveNode;
+class cBxReplayFrame;
 
 // The abstract base of every root-transform modifier a cMoveNode owns. Size 0x4 (vptr only). Virtual order
-// from the retail vtable (27 slots, the same order as the PSP build); the 27th, writeToReplayFrame, isn't declared.
+// from the retail vtable (27 slots, the same order as the PSP build).
 class cTransformModifier {
 public:
     virtual ~cTransformModifier() {}
@@ -40,6 +41,7 @@ public:
     virtual void updateOverlapSystem();
     virtual cMoveNode* getParent() const;
     virtual int getTransformType() const;
+    virtual void writeToReplayFrame(cBxReplayFrame* frame); // slot 27
 };
 
 #endif /* OBJECT_TRANSFORMMODIFIER_H */

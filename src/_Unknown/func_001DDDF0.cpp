@@ -1,6 +1,9 @@
 #include "common.h"
+#include "fe/fememcard.h"
 
-INCLUDE_ASM("_Unknown/func_001DDDF0", func_001DDDF0__Fv);
+INCLUDE_ASM("_Unknown/func_001DDDF0", displayStatus__10cFEMemCard);
 #ifdef SKIP_ASM
-void func_001DDDF0() {}
+void cFEMemCard::displayStatus()
+{
+}
 #endif

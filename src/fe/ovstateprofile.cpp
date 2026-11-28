@@ -107,11 +107,11 @@ INCLUDE_ASM("fe/ovstateprofile", func_00211A08);
 
 INCLUDE_ASM("fe/ovstateprofile", func_00211AA8);
 
-INCLUDE_ASM("fe/ovstateprofile", func_00211B10);
+INCLUDE_ASM("fe/ovstateprofile", onDestroyScreen__16cOVState_PROFILE);
 
-INCLUDE_ASM("fe/ovstateprofile", func_00211B38);
+INCLUDE_ASM("fe/ovstateprofile", onWidgetMenu__16cOVState_PROFILEP7cUIMenuUiUi);
 
-INCLUDE_ASM("fe/ovstateprofile", func_00211BC8);
+INCLUDE_ASM("fe/ovstateprofile", onWidgetEvent__16cOVState_PROFILEP8cUIThingUi);
 
 INCLUDE_ASM("fe/ovstateprofile", initGeneral__16cOVState_PROFILE);
 #ifdef SKIP_ASM

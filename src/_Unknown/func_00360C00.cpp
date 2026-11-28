@@ -1,6 +1,9 @@
 #include "common.h"
+#include "object/transformmodifier.h"
 
-INCLUDE_ASM("_Unknown/func_00360C00", func_00360C00__Fv);
+INCLUDE_ASM("_Unknown/func_00360C00", writeToReplayFrame__18cTransformModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void func_00360C00() {}
+void cTransformModifier::writeToReplayFrame(cBxReplayFrame* frame)
+{
+}
 #endif

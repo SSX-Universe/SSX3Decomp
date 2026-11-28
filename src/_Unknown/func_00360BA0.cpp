@@ -1,6 +1,9 @@
 #include "common.h"
+#include "object/transformmodifier.h"
 
-INCLUDE_ASM("_Unknown/func_00360BA0", func_00360BA0__Fv);
+INCLUDE_ASM("_Unknown/func_00360BA0", setRadius__18cTransformModifierf);
 #ifdef SKIP_ASM
-void func_00360BA0() {}
+void cTransformModifier::setRadius(float radius)
+{
+}
 #endif

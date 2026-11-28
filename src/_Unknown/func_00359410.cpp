@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00359410", func_00359410);
+INCLUDE_ASM("_Unknown/func_00359410", writeToReplayFrame__14cAnimDeltaNodeP14cBxReplayFrame);

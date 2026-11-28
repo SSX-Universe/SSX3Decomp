@@ -8023,7 +8023,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DDDD8()` | Matching | 100.00% | 8 |
+| `cFEMemCard::onCreateScreen` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DDDE0`
 
@@ -8039,7 +8039,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DDDE8()` | Matching | 100.00% | 8 |
+| `cFEMemCard::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DDDF0`
 
@@ -8047,7 +8047,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DDDF0()` | Matching | 100.00% | 8 |
+| `cFEMemCard::displayStatus` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DDDF8`
 
@@ -18679,7 +18679,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360B30()` | Matching | 100.00% | 8 |
+| `cTransformModifier::update` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360B38`
 
@@ -18699,7 +18699,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360B88()` | Matching | 100.00% | 8 |
+| `cTransformModifier::setBoundBox(tBoundBox const &)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360B90`
 
@@ -18711,7 +18711,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360BA0()` | Matching | 100.00% | 8 |
+| `cTransformModifier::setRadius(float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360BB8`
 
@@ -18731,7 +18731,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360C00()` | Matching | 100.00% | 8 |
+| `cTransformModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360C58`
 
@@ -19147,7 +19147,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00361A50()` | Matching | 100.00% | 8 |
+| `cMagnetModifier::setRadius(float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00361A58`
 
