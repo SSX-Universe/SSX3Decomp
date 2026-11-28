@@ -14,4 +14,25 @@ cSpeedBoostFX::cSpeedBoostFX()
 INCLUDE_ASM("visualfx/speedboostfx", func_002E64C0);
 
 INCLUDE_ASM("visualfx/speedboostfx", reset__13cSpeedBoostFX);
+#ifdef SKIP_ASM
+void cSpeedBoostFX::reset()
+{
+    mAlpha = 0.0f;
+    mWidth = 0.0f;
+    mVOffset = 0.0f;
+    mCurrentTexture = 0x39;
+    mSpeedBoostTrailCurrentLength = 0.0f;
+    mSpeedBoostTrailNumSegs = 0;
+    mSpeedBoostTrailCurrentSeg = 0;
+    mLastSide = t4Vector(1.0f, 0.0f, 0.0f, 1.0f);
+    mStreamBufLen = 0;
+    mStreamBufHead = 0;
+    int maxSegments = 0x12;
+    if (ViewIndex >= 0) {
+        maxSegments = 0x14;
+    }
+    mMaxStreamerSegments = maxSegments;
+    mWasInAir = false;
+}
+#endif
 
