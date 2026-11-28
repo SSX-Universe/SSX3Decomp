@@ -49,8 +49,24 @@ public:
     virtual void* GetCustom();
 };
 
-struct tInSeqSplineChannelHeader;
-struct tInSeqSplineChannelKey;
+// The start of a spline channel's data (PSP layout). The keys follow numKeys.
+struct tInSeqSplineChannelHeader {
+    /* 0x0 */ unsigned int numKeys;
+    /* 0x4 */ char keyStart;
+    /* 0x5 */ char dummyPad[3];
+};
+
+// One spline key (PSP layout). keySize is the offset to the next key.
+struct tInSeqSplineChannelKey {
+    /* 0x00 */ unsigned short keySize;
+    /* 0x02 */ unsigned short frameNum;
+    /* 0x04 */ float splineCoef[4];
+    /* 0x14 */ char customDataStart; // present when the key is bigger than 0x14
+    /* 0x15 */ char dummyPad[3];
+};
+
+// The value of a cubic spline segment at t (PSP name; defined in inseq/inseq).
+float GetCubicSplineValue(float t, float* coefficients);
 
 // A channel that follows a spline of keys (names from the PSP build; PS2 offsets). Play is declared first so
 // that no vtable is emitted here.
