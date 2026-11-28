@@ -96,4 +96,10 @@ public:
     /* 0xB4 */ bool mLoaded;         // PSP 0xA4
 };
 
+// The top times overlay. Only what decompiled code uses is declared.
+class cOVState_TOPTIMES : public cOVState {
+public:
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+};
+
 #endif /* FE_OVSTATES_H */
