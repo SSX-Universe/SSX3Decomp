@@ -216,7 +216,7 @@ void cBankInstance::OnEndAsyncLoad(int bankHandle, eAsyncSysEndState endState, c
 }
 #endif
 
-INCLUDE_ASM("sound/bankmanager", __12cBankManageri14eSOUNDDEF_MODE);
+INCLUDE_ASM("sound/bankmanager", __12cBankManagerii14eSOUNDDEF_MODE);
 
 INCLUDE_ASM("sound/bankmanager", func_0028BB10);
 

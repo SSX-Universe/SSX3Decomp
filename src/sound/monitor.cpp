@@ -38,7 +38,7 @@ void MONITOR_Callback()
 }
 #endif
 
-INCLUDE_ASM("sound/monitor", __8cMonitor14eSOUNDDEF_MODE);
+INCLUDE_ASM("sound/monitor", __8cMonitori14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 // mPaused is left as it is on the PS2.
 cMonitor::cMonitor(eSOUNDDEF_MODE mode)
