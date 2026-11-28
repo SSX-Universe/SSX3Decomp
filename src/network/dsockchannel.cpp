@@ -16,6 +16,12 @@ cDSockChannel::cDSockChannel()
 #endif
 
 INCLUDE_ASM("network/dsockchannel", _$_13cDSockChannel);
+#ifdef SKIP_ASM
+cDSockChannel::~cDSockChannel()
+{
+    disconnect();
+}
+#endif
 
 INCLUDE_ASM("network/dsockchannel", func_00256730);
 
@@ -54,5 +60,5 @@ void cDSockChannel::connect(char* host, unsigned short port)
 }
 #endif
 
-INCLUDE_ASM("network/dsockchannel", func_00256998);
+INCLUDE_ASM("network/dsockchannel", disconnect__13cDSockChannel);
 
