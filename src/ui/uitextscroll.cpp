@@ -1,6 +1,7 @@
 #include "common.h"
 #include "ui/uitextscroll.h"
 #include "bx/memman.h"
+#include "render/font.h"
 #include "ustr.h"
 #include <string.h>
 
@@ -66,6 +67,56 @@ void cUITextScroll::setUnicodeStringWrap(const unsigned short* text)
 #endif
 
 INCLUDE_ASM("ui/uitextscroll", addUnicodeStringWrap__13cUITextScrollPCUs);
+#ifdef SKIP_ASM
+// Appends text as lines that fit the widget's width, broken at spaces. Two backslashes also end a line.
+void cUITextScroll::addUnicodeStringWrap(const unsigned short* string)
+{
+    setCached(true);
+    cFont* font = getFont();
+    if (font) {
+        int length = USTR_length(string);
+        int lastSpace = -1;
+        int i = 0;
+        float width = 0.0f;
+        unsigned short* text = new ("UITEXTTEMP", 0x100, 0) unsigned short[length + 1];
+        int start = 0;
+        USTR_copy(text, string);
+        while (i < length) {
+            if (text[i] == '\\' && text[i + 1] == '\\') {
+                text[i] = 0;
+                i += 2;
+                addUnicodeString(text + start);
+                lastSpace = -1;
+                width = 0.0f;
+                start = i;
+            } else {
+                width += font->charAdvance(text[i]) * mScale.x;
+                if (text[i] == ' ') {
+                    lastSpace = i;
+                }
+                if (mSize.x < width) {
+                    if (lastSpace < 0) {
+                        lastSpace = i - 1;
+                    }
+                    if (lastSpace > 0) {
+                        text[lastSpace] = 0;
+                        i = lastSpace;
+                        width = 0.0f;
+                        addUnicodeString(text + start);
+                        lastSpace = -1;
+                        start = i + 1;
+                    }
+                }
+                i++;
+            }
+        }
+        if (start != i) {
+            addUnicodeString(text + start);
+        }
+        delete[] text;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uitextscroll", addUnicodeStringByID__13cUITextScrollUi);
 #ifdef SKIP_ASM
