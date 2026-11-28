@@ -5,10 +5,13 @@
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
 
+class cFont;
+
 // A scrolling block of text lines. Only the methods used by decompiled code are declared.
 class cUITextScroll : public cUIThing {
 public:
     void addUnicodeStringByID(unsigned int stringID);
+    cFont* getFont();
     void clearBuffer();
     unsigned short allocLine();
     void addUnicodeString(const unsigned short* text);
