@@ -55,6 +55,7 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     void setRootTransformDirty() { Flags |= 1; }
+    void resetRootTransformDirty() { Flags &= ~1; }
 
     /* 0x10 */ short ObjNodeType; // 0x10-0x13 is the cTypeObjNodeState base
     /* 0x12 */ unsigned short Flags;

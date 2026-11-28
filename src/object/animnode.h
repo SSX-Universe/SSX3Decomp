@@ -36,7 +36,8 @@ public:
         FrameStart = 1.0e10f;
         FrameEnd = 1.0e10f;
     }
-    void cacheFrame();
+    virtual void updateRootTransform();
+    virtual void cacheFrame(); // vtable slot 52
     void setAnimMeshCache();
 
     /* 0x40 */ int NumAnimMeshes;
