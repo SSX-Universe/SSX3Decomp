@@ -45,6 +45,8 @@ struct cDelayOpts {
 // members used by decompiled code are declared.
 class cSndPlayOpts : virtual public cSoundSys {
 public:
+    cSndPlayOpts(eSOUNDDEF_MODE mode);
+    ~cSndPlayOpts();
     SNDPLAYOPTS* OPTS_Current();
     const t4Vector* OPTS_GetPos();
     bool OPTS_GetStaticPos();

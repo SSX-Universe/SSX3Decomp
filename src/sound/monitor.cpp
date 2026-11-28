@@ -2,9 +2,21 @@
 #include "sound/monitor.h"
 #include "sound/soundsys.h"
 
-INCLUDE_ASM("sound/monitor", func_002AD848);
+INCLUDE_ASM("sound/monitor", __16cMonitorInstance);
+#ifdef SKIP_ASM
+cMonitorInstance::cMonitorInstance()
+{
+    mEnabled = 0;
+    mCountReset = -1;
+}
+#endif
 
-INCLUDE_ASM("sound/monitor", func_002AD860);
+INCLUDE_ASM("sound/monitor", _$_16cMonitorInstance);
+#ifdef SKIP_ASM
+cMonitorInstance::~cMonitorInstance()
+{
+}
+#endif
 
 INCLUDE_ASM("sound/monitor", func_002AD888);
 
@@ -27,6 +39,14 @@ void MONITOR_Callback()
 #endif
 
 INCLUDE_ASM("sound/monitor", __8cMonitor14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+// mPaused is left as it is on the PS2.
+cMonitor::cMonitor(eSOUNDDEF_MODE mode)
+    : cSoundSys(mode), cSndPlayOpts(mode), mCounter(0), mLastCounter(0), mReEntryCheck(0)
+{
+    gMonitor = this;
+}
+#endif
 
 INCLUDE_ASM("sound/monitor", func_002ADAC8);
 
