@@ -25,6 +25,8 @@ public:
     virtual bool isMiscReleased() const;
     virtual bool isUp() const;
     virtual bool isDown() const;
+    virtual bool isLeft() const;
+    virtual bool isRight() const;
 
     /* 0x0 */ int mKey;
     /* 0x4 */ unsigned char mPadNum;

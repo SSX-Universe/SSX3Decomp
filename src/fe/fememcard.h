@@ -11,6 +11,8 @@ class cFEPopupConfirm;
 
 // The front end's memory card screen. Offsets are the PS2 ones: PS2 bool is 4 bytes, so they're further
 // apart than in the PSP build. Only the members used by decompiled code are declared.
+class cUIInput;
+
 class cFEMemCard : public cOVState {
 protected:
     cFEMemCard() {} // for the derived classes whose constructors aren't declared yet
@@ -59,6 +61,7 @@ public:
     static void callbackFileExists();
     static bool callbackWriteUpdate(int size);
     bool onLoseTransition();
+    bool onInputBegin(cUIInput* input);
     void exitSave();
     int checkNextAvailableDevice(cMCOverlayManager* manager, int device, bool previous);
     void SetLoadPressed(bool pressed);
@@ -91,7 +94,9 @@ public:
     /* 0x1EC */ bool mIsRetryPressed;
     /* 0x1F0 */ bool mIsOverwriteOK;
     /* 0x1F4 */ bool mIsLoadPressed;
-    /* 0x1F8 */ char Unknown1F8[0xC];
+    /* 0x1F8 */ bool Unknown1F8; // set by onInputBegin on right
+    /* 0x1FC */ bool Unknown1FC; // set by onInputBegin on left
+    /* 0x200 */ char Unknown200[0x4];
     /* 0x204 */ bool mAutoLoadOn; // PSP 0x14B
     /* 0x208 */ bool mAutoSaveOn; // PSP 0x14C
     /* 0x20C */ char Unknown20C[0x4]; // mFirstCheck

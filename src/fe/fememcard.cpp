@@ -3,6 +3,8 @@
 #include "main/ssxapp.h"
 #include "main/memcard.h"
 #include "fe/fememcard.h"
+#include "ui/uiinput.h"
+#include "ui/uithread.h"
 #include "fe/fepopup.h"
 #include "fe/felocale.h"
 #include "bx/hashname.h"
@@ -332,6 +334,36 @@ void cFEMemCard::exitSave()
 #endif
 
 INCLUDE_ASM("fe/fememcard", onInputBegin__10cFEMemCardP8cUIInput);
+#ifdef SKIP_ASM
+// Left and right play the matching arrow animation.
+bool cFEMemCard::onInputBegin(cUIInput* input)
+{
+    bool handled = false;
+    if (mIsProcessing == true) {
+        return false;
+    }
+    if (input->isLeft()) {
+        handled = true;
+        Unknown1FC = true;
+        if (mpScreen != 0) {
+            unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("left arr"));
+            if (frame != 0xFFFF) {
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            }
+        }
+    } else if (input->isRight()) {
+        handled = true;
+        Unknown1F8 = true;
+        if (mpScreen != 0) {
+            unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("right arr"));
+            if (frame != 0xFFFF) {
+                mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+            }
+        }
+    }
+    return handled;
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", displayStatusPopup__10cFEMemCard);
 #ifdef SKIP_ASM
