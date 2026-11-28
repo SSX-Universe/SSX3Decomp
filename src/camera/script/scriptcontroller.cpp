@@ -6,6 +6,9 @@
 #include "scripter/scriptentity.h"
 #include "camera/cameraalgorithms.h"
 #include "eamath.h"
+#include "camera/camera.h"
+#include "main/game.h"
+#include "main/ssxapp.h"
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167DE8);
 
@@ -321,6 +324,15 @@ void cScriptCameraController::update()
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", __16cScriptAlgorithm);
+#ifdef SKIP_ASM
+cScriptAlgorithm::cScriptAlgorithm()
+{
+    ScriptObj = 0;
+    AlgorithmType = CAMERA_ALGORITHM_SCRIPT_GENERIC;
+    Controller = SSXApp->getGame()->getGameView(0)->ScriptController;
+    Target = t4Vector::Origin;
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", setScriptObj__16cScriptAlgorithmP16cScriptObjCamera);
 #ifdef SKIP_ASM
