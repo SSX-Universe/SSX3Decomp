@@ -14,10 +14,23 @@ public:
 };
 
 // Asynchronous sound file loading. Size 0x1D8. Only the members used by decompiled code are declared.
+// How an asynchronous load ended. From the PSP debug build's DWARF.
+enum eAsyncSysEndState {
+    keAsyncSysEndState_Complete = 0,
+    keAsyncSysEndState_Cancelled = 1,
+    keAsyncSysEndState_Error = 2,
+};
+
 class cAsyncSys {
 public:
     cAsyncSys();
     virtual ~cAsyncSys();
+    // Callbacks for the user of the loader (cBankManager on the PS2); no base versions in the PSP build.
+    virtual void ASYNCSYS_OnBeginAsyncLoad(int userHandle) = 0;
+    virtual void* ASYNCSYS_OnAsyncMainMemAlloc(int userHandle, int size, int memflags) = 0;
+    virtual int ASYNCSYS_OnAsyncMainMemSize(int userHandle) = 0;
+    virtual void ASYNCSYS_OnEndAsyncLoad(int userHandle, int handle, eAsyncSysEndState endState, char* pFilename,
+                                         void* pBuffer, int size) = 0;
     void ASYNCSYS_Init(unsigned int bufferSize, int memFlags);
     void ASYNCSYS_DeInit();
     void ASYNCSYS_Cancel(int userHandle);
