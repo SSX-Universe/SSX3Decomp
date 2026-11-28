@@ -113,6 +113,7 @@ public:
     virtual bool isComplete();
     virtual void clearComplete();
     virtual const tBoundBox* getBoundBox() const;
+    virtual void setBoundBox(const tBoundBox& box);
     virtual float getRadius() const;
     virtual const t4Matrix* getRootTransform();
     virtual void setRadius(float radius);
