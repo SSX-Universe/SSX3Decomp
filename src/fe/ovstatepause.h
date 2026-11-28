@@ -49,6 +49,7 @@ public:
     void doContinueCancel(cUIThing* widget, unsigned int event);
     void setContinueHighLight(bool highlight);
     void setCancelHighLight(bool highlight);
+    void setContinueOptionVisible(bool visible);
     bool onGainTransition(bool bFirstTime);
 };
 
