@@ -4103,7 +4103,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360720()` | Matching | 100.00% | 8 |
+| `cObjNode::update` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360730`
 
@@ -4111,7 +4111,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360730()` | Matching | 100.00% | 8 |
+| `cObjNode::render` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360788`
 
@@ -4119,7 +4119,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360788()` | Matching | 100.00% | 8 |
+| `cTypeObjNode::update` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360790`
 
@@ -4127,7 +4127,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360790()` | Matching | 100.00% | 8 |
+| `cTypeObjNode::render` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360938`
 
@@ -4135,7 +4135,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360938()` | Matching | 100.00% | 8 |
+| `cInstanceNode::throwMe(t4Vector const &)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003609D0`
 
@@ -4143,7 +4143,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003609D0()` | Matching | 100.00% | 8 |
+| `cInstanceNode::signal(int, float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003609D8`
 
@@ -4151,7 +4151,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003609D8()` | Matching | 100.00% | 8 |
+| `cInstanceNode::makeActive` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003609F0`
 
@@ -4159,7 +4159,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003609F0()` | Matching | 100.00% | 8 |
+| `cInstanceNode::onCollide(tCollideInfo const *, tIntersectInfo const *, cBeing *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003609F8`
 
@@ -4167,7 +4167,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003609F8()` | Matching | 100.00% | 8 |
+| `cInstanceNode::setDebounce(float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360A00`
 
@@ -4175,7 +4175,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360A00()` | Matching | 100.00% | 8 |
+| `cInstanceNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360A08`
 
@@ -4183,7 +4183,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00360A08()` | Matching | 100.00% | 8 |
+| `cInstanceNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360A50`
 

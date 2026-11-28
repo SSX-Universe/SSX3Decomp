@@ -1,6 +1,10 @@
 #include "common.h"
+#include "object/objnode.h"
 
-INCLUDE_ASM("_Unknown/func_00360788", func_00360788__Fv);
+INCLUDE_ASM("_Unknown/func_00360788", update__12cTypeObjNode);
 #ifdef SKIP_ASM
-void func_00360788() {}
+// Empty in the base class (slot name from the PSP vtable).
+void cTypeObjNode::update()
+{
+}
 #endif
