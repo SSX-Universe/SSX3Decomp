@@ -1,10 +1,16 @@
 #include "common.h"
+#include "object/meshanimnode.h"
 
 INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP15tInstanceRecordP17tMakeMeshAnimDataPC12tCollideInfoP13cInstanceNode);
 
 INCLUDE_ASM("object/meshanimnode", func_00352168);
 
 INCLUDE_ASM("object/meshanimnode", _$_13cMeshAnimNode);
+#ifdef SKIP_ASM
+cMeshAnimNode::~cMeshAnimNode()
+{
+}
+#endif
 
 INCLUDE_ASM("object/meshanimnode", init__13cMeshAnimNode);
 
