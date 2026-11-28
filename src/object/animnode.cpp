@@ -140,7 +140,7 @@ INCLUDE_ASM("object/animnode", updateIntersectInfo__9cAnimNodeR14tIntersectInfo)
 
 INCLUDE_ASM("object/animnode", func_0034E798);
 
-INCLUDE_ASM("object/animnode", func_0034EBA0);
+INCLUDE_ASM("object/animnode", frameUpdate__9cAnimNode);
 
 INCLUDE_ASM("object/animnode", frameUpdateEvent__9cAnimNodef);
 #ifdef SKIP_ASM

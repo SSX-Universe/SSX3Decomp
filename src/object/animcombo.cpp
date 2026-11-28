@@ -12,7 +12,7 @@ INCLUDE_ASM("object/animcombo", updateIntersectInfo__14cAnimComboNodeR14tInterse
 
 INCLUDE_ASM("object/animcombo", signal__14cAnimComboNodeif);
 
-INCLUDE_ASM("object/animcombo", func_00359030);
+INCLUDE_ASM("object/animcombo", setComboXform__14cAnimComboNode);
 
 INCLUDE_ASM("object/animcombo", loseFocus__14cAnimComboNode);
 
