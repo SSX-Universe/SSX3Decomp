@@ -330,20 +330,20 @@ public:
     /* 0x000 */ int bFirstTimeWorldCircuit; // PSP 0x19 (cBECharProfileDB), a bool there
     /* 0x004 */ tBEProfileCollectBits mCollectibles[23][1]; // by location; there is one kind
     /* 0x118 */ tBEMissionFlags mMissions[88];
-    /* 0x278 */ unsigned long bPeak1RivalPtsChallengePlayed : 1;
-    /* 0x278 */ unsigned long bPeak2RivalPtsChallengePlayed : 1;
-    /* 0x278 */ unsigned long bPeak3RivalPtsChallengePlayed : 1;
-    /* 0x278 */ unsigned long bPeak1RivalTimeChallengePlayed : 1;
-    /* 0x278 */ unsigned long bPeak2RivalTimeChallengePlayed : 1;
-    /* 0x278 */ unsigned long bPeak3RivalTimeChallengePlayed : 1;
-    /* 0x278 */ unsigned long bPeak1TimeRCLocked : 1;
-    /* 0x278 */ unsigned long bPeak2TimeRCLocked : 1;
-    /* 0x278 */ unsigned long bPeak3TimeRCLocked : 1;
-    /* 0x278 */ unsigned long bPeak1FreeRCLocked : 1;
-    /* 0x278 */ unsigned long bPeak2FreeRCLocked : 1;
-    /* 0x278 */ unsigned long bPeak3FreeRCLocked : 1;
-    /* 0x278 */ unsigned long bPeak2Locked : 1;
-    /* 0x278 */ unsigned long bPeak3Locked : 1;
+    /* 0x278 */ unsigned int bPeak1RivalPtsChallengePlayed : 1;
+    /* 0x278 */ unsigned int bPeak2RivalPtsChallengePlayed : 1;
+    /* 0x278 */ unsigned int bPeak3RivalPtsChallengePlayed : 1;
+    /* 0x278 */ unsigned int bPeak1RivalTimeChallengePlayed : 1;
+    /* 0x278 */ unsigned int bPeak2RivalTimeChallengePlayed : 1;
+    /* 0x278 */ unsigned int bPeak3RivalTimeChallengePlayed : 1;
+    /* 0x278 */ unsigned int bPeak1TimeRCLocked : 1;
+    /* 0x278 */ unsigned int bPeak2TimeRCLocked : 1;
+    /* 0x278 */ unsigned int bPeak3TimeRCLocked : 1;
+    /* 0x278 */ unsigned int bPeak1FreeRCLocked : 1;
+    /* 0x278 */ unsigned int bPeak2FreeRCLocked : 1;
+    /* 0x278 */ unsigned int bPeak3FreeRCLocked : 1;
+    /* 0x278 */ unsigned int bPeak2Locked : 1;
+    /* 0x278 */ unsigned int bPeak3Locked : 1;
     /* 0x27C */ eBELocationID locLastHub;
     /* 0x280 */ char Unknown280[0x8];
     /* 0x288 */ short* Unknown288; // maps an ID back to its slot in Unknown290; each record keeps its own
