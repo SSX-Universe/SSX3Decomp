@@ -127,6 +127,7 @@ public:
     int countHighlights(int player, bool ranked) const;
     void applyBucket(int bucket);
     void restoreBucket(int bucket, cReplayFramePtr* data);
+    void restoreDeadBucket(cReplayFramePtr* data);
     void restoreObject(int bucket, cReplayFramePtr* data);
     void writePadStart();
     void writePad();
