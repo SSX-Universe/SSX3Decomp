@@ -475,6 +475,30 @@ void cMoveNode::restoreOverlapSystem()
 #endif
 
 INCLUDE_ASM("object/movenode", updateOverlapSystem__9cMoveNode);
+#ifdef SKIP_ASM
+// With a transform modifier, fits the modifier block's bound box around the node's position, moves the
+// instance to match in the collision octree and lets the modifier update.
+void cMoveNode::updateOverlapSystem()
+{
+    cTransformModifier* transform = getTransformModifier();
+    if (transform) {
+        tBoundBox box;
+        tBoundBox oldBox = *ModifierBlock->getBoundBox();
+        float radius = ModifierBlock->getRadius();
+        t4Vector extent;
+        extent.x = radius;
+        extent.y = radius;
+        extent.z = radius;
+        extent.w = 0.0f;
+        box.MinPoint = getRootTransform()->getOffset() - extent;
+        box.MaxPoint = getRootTransform()->getOffset() + extent;
+        ModifierBlock->setBoundBox(box);
+        nash::Node* node = reinterpret_cast<nash::Node*>(Instance); // starts with the node's links
+        cObjectInterface::getNash()->movenode(nash::instance, node, box, oldBox);
+        transform->updateOverlapSystem();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/movenode", hasBoundBox__9cMoveNode);
 #ifdef SKIP_ASM
