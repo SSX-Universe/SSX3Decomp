@@ -1,5 +1,6 @@
 #include "common.h"
 #include "animation/gameanimmap.h"
+#include "ai/rideranim.h"
 
 INCLUDE_ASM("animation/gameanimmap", func_00314DD8);
 
@@ -38,6 +39,12 @@ INCLUDE_ASM("animation/gameanimmap", func_003158E0);
 INCLUDE_ASM("animation/gameanimmap", func_003158E8);
 
 INCLUDE_ASM("animation/gameanimmap", setOrientationOffset__14cRiderAnimBaseRC5tPose);
+#ifdef SKIP_ASM
+void cRiderAnimBase::setOrientationOffset(const tPose& offset)
+{
+    OrientationOffset = offset;
+}
+#endif
 
 INCLUDE_ASM("animation/gameanimmap", func_003159A0);
 

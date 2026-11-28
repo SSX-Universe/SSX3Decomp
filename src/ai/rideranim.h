@@ -171,6 +171,7 @@ public:
     float getAIAnimEventTime(tAIAnimID anim, int tag) const;
     void changeHeadingOffset(float heading);
     void changeOrientationOffset(const tPose& offset);
+    void setOrientationOffset(const tPose& offset);
 
     // The one map from AI animations to events (small data).
     static cAIAnimEventMap* AIAnimEventMap;
