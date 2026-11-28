@@ -1210,6 +1210,27 @@ int cSSXScriptEngine::GetBankNumberByDataIdentifier(int dataIdentifier, int star
 INCLUDE_ASM("scripter/ssxscriptengine", ProcessAsyncLoadScriptBankComplete__16cSSXScriptEnginei);
 
 INCLUDE_ASM("scripter/ssxscriptengine", ProcessAsyncLoadTrackTableComplete__16cSSXScriptEnginei);
+#ifdef SKIP_ASM
+// Takes over the loaded filter table and turns each category's offset into a pointer.
+void cSSXScriptEngine::ProcessAsyncLoadTrackTableComplete(int asyncHandle)
+{
+    mFilterTableAsyncHandle = 0;
+    void* data;
+    int size;
+    ASYNCFILE_release(asyncHandle, &data, &size);
+    mNumAsyncs--;
+    if (size != 0) {
+        mpFilterTableHeader = static_cast<tSSXHiveScriptFilterTableHeader*>(data);
+        mpCategoryFilterTable = &mpFilterTableHeader->scriptFilterCategoryStart;
+        for (int i = 0; i < mpFilterTableHeader->numScriptCategories; i++) {
+            if (mpCategoryFilterTable[i].numScripts != 0) {
+                mpCategoryFilterTable[i].scriptFilterPtr =
+                    reinterpret_cast<int>(data) + mpCategoryFilterTable[i].scriptFilterPtr;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", FillOrientationFromStartPointInfo__16cSSXScriptEngineP6cRiderR8t4VectorRfN23);
 
