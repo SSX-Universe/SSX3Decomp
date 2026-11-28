@@ -13,6 +13,7 @@ public:
     void func_00190A08();
     void func_00190CD8();
     void fillDNAInfo();
+    void fillFavesInfo();
     // Fills the biography text.
     void func_00191228();
 

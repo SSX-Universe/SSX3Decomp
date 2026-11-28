@@ -79,7 +79,53 @@ void cFEStateRiderBio::fillDNAInfo()
 }
 #endif
 
-INCLUDE_ASM("fe/festateriderbio", cFEStateRiderBio_fillFavesInfo);
+INCLUDE_ASM("fe/festateriderbio", fillFavesInfo__16cFEStateRiderBio);
+#ifdef SKIP_ASM
+// Fills the twelve lines of the favourites page for the chosen rider.
+void cFEStateRiderBio::fillFavesInfo()
+{
+    const char* stringIDs[10][12] = {
+        {"kT_FAVES1Moby", "kT_FAVES2Moby", "kT_FAVES3Moby", "kT_FAVES4Moby",
+         "kT_FAVES5Moby", "kT_FAVES6Moby", "kT_FAVES7Moby", "kT_FAVES8Moby",
+         "kT_FAVES9Moby", "kT_FAVES10Moby", "kT_FAVES11Moby", "kT_FAVES12Moby"},
+        {"kT_FAVES1Kaori", "kT_FAVES2Kaori", "kT_FAVES3Kaori", "kT_FAVES4Kaori",
+         "kT_FAVES5Kaori", "kT_FAVES6Kaori", "kT_FAVES7Kaori", "kT_FAVES8Kaori",
+         "kT_FAVES9Kaori", "kT_FAVES10Kaori", "kT_FAVES11Kaori", "kT_FAVES12Kaori"},
+        {"kT_FAVES1Allegra", "kT_FAVES2Allegra", "kT_FAVES3Allegra", "kT_FAVES4Allegra",
+         "kT_FAVES5Allegra", "kT_FAVES6Allegra", "kT_FAVES7Allegra", "kT_FAVES8Allegra",
+         "kT_FAVES9Allegra", "kT_FAVES10Allegra", "kT_FAVES11Allegra", "kT_FAVES12Allegra"},
+        {"kT_FAVES1Mac", "kT_FAVES2Mac", "kT_FAVES3Mac", "kT_FAVES4Mac",
+         "kT_FAVES5Mac", "kT_FAVES6Mac", "kT_FAVES7Mac", "kT_FAVES8Mac",
+         "kT_FAVES9Mac", "kT_FAVES10Mac", "kT_FAVES11Mac", "kT_FAVES12Mac"},
+        {"kT_FAVES1Zoe", "kT_FAVES2Zoe", "kT_FAVES3Zoe", "kT_FAVES4Zoe",
+         "kT_FAVES5Zoe", "kT_FAVES6Zoe", "kT_FAVES7Zoe", "kT_FAVES8Zoe",
+         "kT_FAVES9Zoe", "kT_FAVES10Zoe", "kT_FAVES11Zoe", "kT_FAVES12Zoe"},
+        {"kT_FAVES1Griff", "kT_FAVES2Griff", "kT_FAVES3Griff", "kT_FAVES4Griff",
+         "kT_FAVES5Griff", "kT_FAVES6Griff", "kT_FAVES7Griff", "kT_FAVES8Griff",
+         "kT_FAVES9Griff", "kT_FAVES10Griff", "kT_FAVES11Griff", "kT_FAVES12Griff"},
+        {"kT_FAVES1Elise", "kT_FAVES2Elise", "kT_FAVES3Elise", "kT_FAVES4Elise",
+         "kT_FAVES5Elise", "kT_FAVES6Elise", "kT_FAVES7Elise", "kT_FAVES8Elise",
+         "kT_FAVES9Elise", "kT_FAVES10Elise", "kT_FAVES11Elise", "kT_FAVES12Elise"},
+        {"kT_FAVES1Nate", "kT_FAVES2Nate", "kT_FAVES3Nate", "kT_FAVES4Nate",
+         "kT_FAVES5Nate", "kT_FAVES6Nate", "kT_FAVES7Nate", "kT_FAVES8Nate",
+         "kT_FAVES9Nate", "kT_FAVES10Nate", "kT_FAVES11Nate", "kT_FAVES12Nate"},
+        {"kT_FAVES1Psymon", "kT_FAVES2Psymon", "kT_FAVES3Psymon", "kT_FAVES4Psymon",
+         "kT_FAVES5Psymon", "kT_FAVES6Psymon", "kT_FAVES7Psymon", "kT_FAVES8Psymon",
+         "kT_FAVES9Psymon", "kT_FAVES10Psymon", "kT_FAVES11Psymon", "kT_FAVES12Psymon"},
+        {"kT_FAVES1Viggo", "kT_FAVES2Viggo", "kT_FAVES3Viggo", "kT_FAVES4Viggo",
+         "kT_FAVES5Viggo", "kT_FAVES6Viggo", "kT_FAVES7Viggo", "kT_FAVES8Viggo",
+         "kT_FAVES9Viggo", "kT_FAVES10Viggo", "kT_FAVES11Viggo", "kT_FAVES12Viggo"},
+    };
+    for (int i = 0; i < 12; i++) {
+        char textName[16];
+        sprintf(textName, "FAVES%d", i + 1);
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(textName)));
+        if (text) {
+            text->setUnicodeStringByID(GetHashValue32(stringIDs[mCharID][i]));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateriderbio", cFEStateRiderBio_fillQnAInfo);
 
