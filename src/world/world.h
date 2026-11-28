@@ -44,6 +44,7 @@ public:
     tPolyModelList* getPolyModelInfo(const tInstanceRecord* instance);
     tSphTreeInfo* getSphereTreeInfo(const tInstanceRecord* instance);
     void update();
+    bool isValid(tInstanceRecord* instance); // inline in world/worldcache.h
     tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const;
     void resetMap();
     int getNumGlobalScripts(unsigned int section) const;

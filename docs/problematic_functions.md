@@ -616,3 +616,12 @@ stride local, a cached loop bound, and the order of the statements before the lo
   the code is one instruction different). The loops match.
 - **Tried:** `<?` both ways, ternaries in every operand order and comparison, if/else, if after assignment, a
   local or const reference for NumAIPaths, and moving the declaration among the other locals.
+## cDeadFadeNode::render (object/instancenode, 0x00350CB8) - 85.59%
+
+`render__13cDeadFadeNode`. Same behaviour. The same pattern as cMultiSplineModifier::render: across the inner
+GetNetMatrix call retail keeps the graphics manager's vtable pointer in s1 and loads ClipBoundBox's slot from
+it; ours keeps vtable+0x2E8. The load of TheGraphicsMan and the box setup are also ordered differently around
+that. The box vectors must be assigned member by member (their stores then match).
+
+Tried: constructed box locals, the vectors inline in the call, a tBoundBox local, the manager as a reference,
+const pointer, early local or the global at each use, and a local for the clip result.

@@ -5,6 +5,8 @@
 #include "realmem.h"
 #include "util/objectinterface.h"
 #include "replay/frameptr.h"
+#include "world/worldcache.h"
+#include "render/graphicsman.h"
 
 INCLUDE_ASM("object/instancenode", __13cInstanceNodei12tObjNodeTypeP15tInstanceRecord);
 #ifdef SKIP_ASM
@@ -219,6 +221,37 @@ void cDeadFadeNode::loseFocus()
 #endif
 
 INCLUDE_ASM("object/instancenode", render__13cDeadFadeNode);
+#ifdef SKIP_ASM
+// 85.59%: the vtable-pointer pattern around GetNetMatrix (see docs/problematic_functions.md).
+// Draws the dead instance, sunk by Dist and with the Fade alpha, unless its box is off screen.
+void cDeadFadeNode::render()
+{
+    if (!cWorld::getTheWorld()->isValid(Instance)) {
+        return;
+    }
+    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    {
+        t4Vector min;
+        t4Vector max;
+        min.x = Instance->m_fvMin.x;
+        min.y = Instance->m_fvMin.y;
+        min.z = Instance->m_fvMin.z;
+        min.w = 1.0f;
+        max.x = Instance->m_fvMax.x;
+        max.y = Instance->m_fvMax.y;
+        max.z = Instance->m_fvMax.z;
+        max.w = 1.0f;
+        if (graphics->ClipBoundBox(min, max, graphics->GetNetMatrix()) == 1) {
+            return;
+        }
+    }
+    t4Matrix transform;
+    transform.setIdentity();
+    transform.setOffset(t4Vector(0.0f, 0.0f, -Dist, 1.0f));
+    graphics->RenderModel(Instance, reinterpret_cast<tMaterialBlockRecord*>(Instance->m_MaterialBlock), transform,
+                          Fade, AnimMats, 0, 0);
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", writeToReplayFrame__13cDeadFadeNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM

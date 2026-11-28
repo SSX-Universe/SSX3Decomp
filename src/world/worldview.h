@@ -93,6 +93,7 @@ public:
     bool loadSection(unsigned int section, float priority);
     bool unloadSection(unsigned int section);
     bool isSectionLoaded(unsigned int section);
+    bool isSectionIDActive(unsigned int section) const { return mp_SectionState[section].state == kSection_Active; }
     unsigned int getNumHull() const;
     const tBxBSPHull* getHull(unsigned int index) const;
     const char* getSectionName(unsigned int id);

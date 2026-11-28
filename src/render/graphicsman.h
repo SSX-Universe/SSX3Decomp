@@ -128,6 +128,9 @@ struct tTVDisplayFormat { // size 0x14
     /* 0x10 */ float mfYAspectAdjust;
 };
 
+struct tInstanceRecord;
+struct tMaterialBlockRecord;
+
 class cGraphicsMan {
 public:
     void SetScreenOffset(int x, int y);
@@ -303,7 +306,10 @@ public:
     // slot 93 (PSP name): how a box under a transform is clipped; 1 means it is entirely outside the view.
     virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform);
     virtual void UnknownVirtual94();
-    virtual void UnknownVirtual95();
+    // slot 95 (PSP name and signature): draws an instance's model.
+    virtual void RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
+                             const t4Matrix& transform, float alpha, const t4Matrix* animMats,
+                             const t4Matrix* animMats2, int flags);
     virtual void UnknownVirtual96();
     virtual void UnknownVirtual97();
     virtual void UnknownVirtual98();
