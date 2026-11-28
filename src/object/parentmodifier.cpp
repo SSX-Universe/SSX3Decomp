@@ -27,6 +27,24 @@ cParentModifier::cParentModifier(tInstanceRecord* parent, int mesh, const t4Vect
 INCLUDE_ASM("object/parentmodifier", __15cParentModifierP14cBxReplayFrame);
 
 INCLUDE_ASM("object/parentmodifier", updateRootTransform__15cParentModifier);
+#ifdef SKIP_ASM
+// Moves the object with the parent's mesh: the mesh's matrix, with the offset applied in its space.
+void cParentModifier::updateRootTransform()
+{
+    cInstanceNode* node = ParentInst->m_pActiveNode;
+    if (node != 0) {
+        if (node->hasAnimMats()) {
+            Transform = *node->getAnimMat(Mesh);
+        } else {
+            cInstanceNode::buildMeshMat(ParentInst, Mesh, Transform);
+        }
+        // Reading the translation row through t4Matrix::getOffset loads it from a different base register.
+        t4Vector position = t4Vector(reinterpret_cast<t4Vector&>(Transform.Unknown00[3])) + Transform * Offset;
+        reinterpret_cast<t4Vector&>(Transform.Unknown00[3]) = position;
+    }
+    RootTransformDirty = false;
+}
+#endif
 
 INCLUDE_ASM("object/parentmodifier", updateIntersectInfo__15cParentModifierR14tIntersectInfo);
 #ifdef SKIP_ASM
