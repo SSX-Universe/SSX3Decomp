@@ -52,6 +52,9 @@ public:
     void RestartEvent();
     void PartialRestart();
     void ResetAudioVariables();
+    void ResetLift();
+    void WipeoutSlideEnd(cRider* rider);
+    void WipeoutTumbleEnd(cRider* rider);
     // Unnamed; see docs/unnamed_symbols.md.
     int func_002A4040();
     int func_002A4168(); // game mode tests used by PartialRestart; see docs/unnamed_symbols.md
@@ -127,10 +130,16 @@ public:
     /* 0x5824 */ int Unknown5824; // compared with the game mode manager's next heat
     /* 0x5828 */ int Unknown5828; // while set, resuming audio also resets the speech state
     /* 0x582C */ int Unknown582C; // the AI tick at the start of the event
-    /* 0x5830 */ char Unknown5830[0x780];
+    /* 0x5830 */ char Unknown5830[0x1B0];
+    /* 0x59E0 */ int Unknown59E0; // a sound bank handle
+    /* 0x59E4 */ int Unknown59E4; // while above 0, ResetAudioVariables stops that sound
+    /* 0x59E8 */ char Unknown59E8[0x5C8];
     /* 0x5FB0 */ bool mSFXPaused;
     /* 0x5FB4 */ bool mAudioPaused;
-    /* 0x5FB8 */ char Unknown5FB8[0xD4];
+    /* 0x5FB8 */ char Unknown5FB8[0xBC];
+    /* 0x6074 */ float Unknown6074; // the fade time it stops with
+    /* 0x6078 */ int Unknown6078;
+    /* 0x607C */ char Unknown607C[0x10];
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
     /* 0x6090 */ char Unknown6090[0x224];
     /* 0x62B4 */ bool mArcadeSFX;

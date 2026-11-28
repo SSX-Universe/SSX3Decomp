@@ -138,6 +138,27 @@ void cSSXAudio::PartialRestart()
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", ResetAudioVariables__9cSSXAudio);
+#ifdef SKIP_ASM
+// Stops the lift, the uber spin and every rider's wipeout sounds, and restarts the world triggers.
+void cSSXAudio::ResetAudioVariables()
+{
+    ResetLift();
+    EndUberSpin(0);
+    DuckToStream(3, 0.5f, 1.0f);
+    gWorldTriggerManager->ResetStates();
+    int numRiders = cAudioInterface::getAI()->getNumRiders();
+    for (int i = 0; i < numRiders; i++) {
+        WipeoutSlideEnd(cAudioInterface::getAI()->getRider(i));
+        WipeoutTumbleEnd(cAudioInterface::getAI()->getRider(i));
+    }
+    Unknown6074 = 0.0f;
+    Unknown6078 = 0;
+    if (Unknown59E4 > 0) {
+        (*Unknown118)->BANKMONITOR_StopHandle(Unknown59E0, Unknown6074, MONITOR_BANK);
+        Unknown59E4 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ssxAudio", func_002872A8);
 
