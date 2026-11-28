@@ -535,3 +535,8 @@ getStringByHash written out, locals for each argument, &deviceName[0], the popup
 Behaves like retail. The registers holding yaw and the slope expression are swapped, and the two sq stores of
 the Transform * angVel copy come in the other order. Tried: slope in a local, reversed multiply, pitch computed
 first, either zero-init form, a t2Vector pair, no offset local, a separate result vector.
+## cSectionMan::eventbegin (main/sectionman, `eventbegin__11cSectionMan15eSectionManMode`): 96.11%
+
+Same behaviour. Retail tests the game mode as `lb v0; xori v0,v0,4; bnel v0,zero`; ours loads the constant 4 and
+uses `bne`. Tried: the cast getter and the raw char, `!(mode == 4)`, a halfPipe bool local, a negated && chain,
+a flag set by an if, a direct if, and isBackCountry() (PSP name) written two ways.
