@@ -27,6 +27,7 @@ public:
     cAnimTeeterNode(const int id, tObjNodeType type, tInstanceRecord* instance);
     virtual ~cAnimTeeterNode();
     virtual void* getNodeState();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
     int getAnimDir() const;
 };
 
