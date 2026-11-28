@@ -6,6 +6,7 @@
 #include "object/particlenode.h"
 #include "bx/memman.h"
 #include "replay/frameptr.h"
+#include "bx/bxutil.h"
 
 INCLUDE_ASM("render/particle", init__16tParticleEmitteriiffRC8t4Vectorf);
 
@@ -297,6 +298,46 @@ void cBaseClass_DynamicEmitter::reset()
 INCLUDE_ASM("render/particle", setupEmitter__25cBaseClass_DynamicEmitterPC13tParticleDataf);
 
 INCLUDE_ASM("render/particle", updateBASE__25cBaseClass_DynamicEmitterPC8t4VectorT1bf);
+#ifdef SKIP_ASM
+// Restarts the next sub-emitter at the given (or last) position and velocity. The velocity's w is the
+// sub-emitter's life state (0 while disabled), and m_enabledCount counts the live ones.
+void cBaseClass_DynamicEmitter::updateBASE(const t4Vector* position, const t4Vector* velocity, bool enabled,
+                                           float time)
+{
+    if (!m_enabled) {
+        return;
+    }
+    bool wasEnabled = m_velocities[m_subEmitterId].w > 0.0f;
+    if (wasEnabled) {
+        if (!enabled) {
+            m_enabledCount--;
+        }
+    } else if (enabled) {
+        m_enabledCount++;
+    }
+    if (position != 0) {
+        m_currPosition = *position;
+    } else {
+        position = &m_currPosition;
+    }
+    if (velocity != 0) {
+        m_currVelocity = *velocity;
+    } else {
+        velocity = &m_currVelocity;
+    }
+    m_positions[m_subEmitterId] = *position;
+    m_positions[m_subEmitterId].w = 0.0f;
+    m_velocities[m_subEmitterId] = *velocity;
+    m_velocities[m_subEmitterId].w = enabled ? frand(1.0f) + 1.0f : 0.0f;
+    if (--m_subEmitterId < 0) {
+        m_subEmitterId = m_numSubEmitters - 1;
+    }
+    mCurrentFlipTexture += mFlipTextureRate * time;
+    if (static_cast<int>(mCurrentFlipTexture) >= mNumFlipTextures) {
+        mCurrentFlipTexture = 0.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/particle", func_00371268);
 

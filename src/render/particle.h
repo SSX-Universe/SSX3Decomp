@@ -133,7 +133,8 @@ public:
     /* 0x180 */ char Unknown180[0x20]; // m_boundBox
     /* 0x1A0 */ t4Vector* m_positions;
     /* 0x1A4 */ t4Vector* m_velocities;
-    /* 0x1A8 */ char Unknown1A8[0x28]; // m_currPosition, m_currVelocity
+    /* 0x1B0 */ t4Vector m_currPosition;
+    /* 0x1C0 */ t4Vector m_currVelocity;
     /* 0x1D0 */ t4Vector m_currColour;
     /* 0x1E0 */ int m_enabledCount;
     /* 0x1E4 */ sDrawState mDrawState;
