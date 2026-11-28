@@ -137,6 +137,10 @@ public:
     void func_0029B0E0(class cRider* rider);
     void EndUberSpin(class cRider* rider); // PSP name (same call in the PSP's caller)
     void func_00299638(class cRider* rider);
+    void InGamePurge();
+    // Unnamed (sound/crowdsys, sound/ssxSpeech); see docs/unnamed_symbols.md.
+    void func_002A6F38();
+    void func_0029F5E0();
     void func_002997B8(class cRider* rider);
 };
 

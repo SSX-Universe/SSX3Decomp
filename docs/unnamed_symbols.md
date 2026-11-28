@@ -218,3 +218,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x001E3408` `func_001E3408()`: cOVTemplate_PauseMenu::onUpdate pulses the NewMail text while it returns more than 0.
 - sound/icepick/worldtriggermanager: `D_004A3858` (const char*) is the trigger settings path, "data/config/watrig.adl", read by `cWorldTriggerManager::LoadTriggerInfo`.
 - fe/festateprofile: `D_004A19D8` is cleared by `cFEStateProfileLoad::updateDone` before it pushes the title screen (the PSP clears a byte flag there).
+- `cSSXAudio::func_002A6F38()` (sound/crowdsys) and `cSSXAudio::func_0029F5E0()` (sound/ssxSpeech): the first and last calls of `cSSXAudio::InGamePurge`; taken as cSSXAudio members because they get `this`.

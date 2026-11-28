@@ -44,7 +44,7 @@ INCLUDE_RODATA("sound/ssxSpeech", D_00482F48);
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F3F8);
 
-INCLUDE_ASM("sound/ssxSpeech", func_0029F5E0);
+INCLUDE_ASM("sound/ssxSpeech", func_0029F5E0__9cSSXAudio);
 
 INCLUDE_ASM("sound/ssxSpeech", func_0029F620);
 
