@@ -515,6 +515,15 @@ void cFEMemCard::SetLoadPressed(bool pressed)
 #endif
 
 INCLUDE_ASM("fe/fememcard", updateStart__10cFEMemCard);
+#ifdef SKIP_ASM
+void cFEMemCard::updateStart()
+{
+    if (mScreenStatus != 1) {
+        mScreenStatus = 1;
+        triggerDisplayState(1);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", func_001D93A8__Fv);
 #ifdef SKIP_ASM

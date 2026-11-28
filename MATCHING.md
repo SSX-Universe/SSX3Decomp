@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,902 | 25.83% |
+| Matching | 3,903 | 25.84% |
 | Partial | 83 | 0.55% |
-| Not started | 11,122 | 73.62% |
+| Not started | 11,121 | 73.61% |
 | **Total** | **15,107** | |
 
-Code matched: 435,592 of 3,330,556 bytes (13.08%).
+Code matched: 435,656 of 3,330,556 bytes (13.08%).
 
 ## Per-file summary
 
@@ -41,7 +41,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replay` | 43 | 1 | 11 | 55 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
 | `main/gamerender` | 41 | 0 | 55 | 96 |
-| `fe/fememcard` | 34 | 5 | 27 | 66 |
+| `fe/fememcard` | 35 | 5 | 26 | 66 |
 | `ai/ai` | 38 | 0 | 22 | 60 |
 | `fe/fepopup` | 36 | 2 | 44 | 82 |
 | `ai/computer` | 37 | 0 | 38 | 75 |
@@ -24500,11 +24500,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fememcard`
 
-34 matching, 5 partial, 27 not started (66 total)
+35 matching, 5 partial, 26 not started (66 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001D5F38()` | Matching | 100.00% | 8 |
+| `cFEMemCard::updateStart` | Matching | 100.00% | 64 |
 | `func_001D93A8()` | Matching | 100.00% | 8 |
 | `func_001D93C0()` | Matching | 100.00% | 8 |
 | `func_001D93C8()` | Matching | 100.00% | 8 |
