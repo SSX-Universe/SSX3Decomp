@@ -169,6 +169,14 @@ void cStaticEmitter::update(float elapsed)
 #endif
 
 INCLUDE_ASM("render/particle", render__14cStaticEmitterRC9tBoundBoxRC8t4Vector);
+#ifdef SKIP_ASM
+void cStaticEmitter::render(const tBoundBox& box, const t4Vector& position)
+{
+    BoundBox = box;
+    Emitter.Position = position;
+    render();
+}
+#endif
 
 INCLUDE_ASM("render/particle", render__14cStaticEmitter);
 
