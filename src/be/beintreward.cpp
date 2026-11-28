@@ -237,6 +237,20 @@ int cBERewardInterface::buyConceptArt(int profile, int character, int art, bool 
 #endif
 
 INCLUDE_ASM("be/beintreward", buyToy__C18cBERewardInterfaceiiib);
+#ifdef SKIP_ASM
+int cBERewardInterface::buyToy(int profile, int character, int toy, bool charge) const
+{
+    cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    markRewardOwned(toy, cBELibrary::getCareer(profile, character).bToys);
+    if (charge) {
+        econ->reduceMoney(profile, static_cast<eBECharacters>(character), getDB()->getToy(toy)->getCost());
+    }
+    if (getNumOwnedToys(profile, character) == getTotalNumToys()) {
+        buyCheatChar(profile, character, 19, false);
+    }
+    return econ->getMoney(profile, static_cast<eBECharacters>(character));
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", func_00158470);
 
