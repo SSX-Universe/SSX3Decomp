@@ -62,7 +62,7 @@ void cAppMan::timerFunction()
     while (ticks--) {
         timerCallback();
     }
-    ExecutionMan->sync();
+    ExecutionMan->wakeup();
 }
 #endif
 
