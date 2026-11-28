@@ -973,6 +973,22 @@ void cWScriptMan::writeReplayProcessList(const cProcessList& list, cReplayFrameP
 INCLUDE_ASM("wscript/wscriptman", readFromReplayFrame__11cWScriptManP15cReplayFramePtr);
 
 INCLUDE_ASM("wscript/wscriptman", readReplayProcessList__11cWScriptManR12cProcessListP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Moves each saved process from the idle list into list, reading its state.
+void cWScriptMan::readReplayProcessList(cProcessList& list, cReplayFramePtr* frame)
+{
+    int count;
+    frame->read(reinterpret_cast<char*>(&count), sizeof(count));
+    for (int i = 0; i < count; i++) {
+        unsigned int processId;
+        frame->read(reinterpret_cast<char*>(&processId), sizeof(processId));
+        cWScriptProcess* process = IdleList.findProcess(processId);
+        IdleList.removeProcess(process);
+        process->readFromReplayFrame(frame);
+        list.appendProcess(process);
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", checkGate__11cWScriptManG11tResourceIDN21);
 

@@ -128,6 +128,7 @@ class cWScriptMan {
 public:
     virtual ~cWScriptMan();
     void writeReplayProcessList(const cProcessList& list, cReplayFramePtr* frame);
+    void readReplayProcessList(cProcessList& list, cReplayFramePtr* frame);
     void eventTrick(const tTrickNameDef* trick);
     void eventCollide(tResourceID instId);
     void eventJump();
