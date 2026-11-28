@@ -2196,6 +2196,7 @@ onBuddyDelete__8BuddyManP12BuddyApiMsgT = 0x00261970; //type:func
 onBuddySend__8BuddyManP12BuddyApiMsgT = 0x00261A20; //type:func
 onReceiveMessage__8BuddyManP12BuddyApiMsgT = 0x00261A28; //type:func
 func_002668E8__FPv = 0x002668E8; //type:func
+func_00266BA8__FPviPiT2 = 0x00266BA8; //type:func
 func_00266DF8__FPv = 0x00266DF8; //type:func
 func_00267DC8__Fv = 0x00267DC8; //type:func
 isConnected__C13cDSockChannel = 0x00267E00; //type:func

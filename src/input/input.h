@@ -237,6 +237,7 @@ public:
     void func_00244408(cInputMap* map);
     float getValue(eInputStates state);
     bool getState(eInputStates state);
+    bool isActive() const; // inline in the PSP build; defined in util/menu.cpp until another unit needs it
 
     cInputPad* Pad;
     cInputMap* Map;
