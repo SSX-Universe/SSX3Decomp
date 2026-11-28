@@ -7,12 +7,16 @@
 #include "object/objnode.h"
 #include "main/game.h"
 
-// The object node that updates and renders the SSX stats manager. Size 0x14.
-// The SSX stats manager (members not decompiled yet).
+// The SSX stats manager (members not decompiled yet). update and render are empty on the PS2.
 class cSSXStatsMan {
 public:
+    void update();
+    void render();
+
     char Unknown0[4];
 };
+
+// The object node that updates and renders the SSX stats manager. Size 0x14.
 
 class cSSXStatsObjNode : public cObjNode {
 public:
@@ -378,6 +382,18 @@ cSSXStatsObjNode::~cSSXStatsObjNode()
 INCLUDE_RODATA("main/gamerender", D_0047D008);
 
 INCLUDE_ASM("main/gamerender", update__16cSSXStatsObjNode);
+#ifdef SKIP_ASM
+void cSSXStatsObjNode::update()
+{
+    SSXStatsMan->update();
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", render__16cSSXStatsObjNode);
+#ifdef SKIP_ASM
+void cSSXStatsObjNode::render()
+{
+    SSXStatsMan->render();
+}
+#endif
 

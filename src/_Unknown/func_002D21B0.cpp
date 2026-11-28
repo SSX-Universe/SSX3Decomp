@@ -1,6 +1,14 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002D21B0", func_002D21B0__Fv);
+class cSSXStatsMan {
+public:
+    void update();
+    void render();
+};
+
+INCLUDE_ASM("_Unknown/func_002D21B0", update__12cSSXStatsMan);
 #ifdef SKIP_ASM
-void func_002D21B0() {}
+void cSSXStatsMan::update()
+{
+}
 #endif

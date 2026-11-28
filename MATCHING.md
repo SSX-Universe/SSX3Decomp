@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,900 | 25.82% |
+| Matching | 3,902 | 25.83% |
 | Partial | 82 | 0.54% |
-| Not started | 11,125 | 73.64% |
+| Not started | 11,123 | 73.63% |
 | **Total** | **15,107** | |
 
-Code matched: 435,528 of 3,330,556 bytes (13.08%).
+Code matched: 435,592 of 3,330,556 bytes (13.08%).
 
 ## Per-file summary
 
@@ -40,8 +40,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `replay/replay` | 43 | 1 | 11 | 55 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
+| `main/gamerender` | 41 | 0 | 55 | 96 |
 | `fe/fememcard` | 34 | 5 | 27 | 66 |
-| `main/gamerender` | 39 | 0 | 57 | 96 |
 | `ai/ai` | 38 | 0 | 22 | 60 |
 | `fe/fepopup` | 36 | 2 | 44 | 82 |
 | `ai/computer` | 37 | 0 | 38 | 75 |
@@ -15302,7 +15302,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002D21B0()` | Matching | 100.00% | 8 |
+| `cSSXStatsMan::update` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002D21B8`
 
@@ -15310,7 +15310,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002D21B8()` | Matching | 100.00% | 8 |
+| `cSSXStatsMan::render` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_002D21C0`
 
@@ -25351,7 +25351,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamerender`
 
-39 matching, 0 partial, 57 not started (96 total)
+41 matching, 0 partial, 55 not started (96 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25368,6 +25368,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPauseState::set(tPauseState)` | Matching | 92.71% | 56 |
 | `cAIVisualEffectsObjNode::update` | Matching | 91.67% | 48 |
 | `cAIVisualEffectsObjNode::render` | Matching | 91.67% | 48 |
+| `cSSXStatsObjNode::update` | Matching | 87.50% | 32 |
+| `cSSXStatsObjNode::render` | Matching | 87.50% | 32 |
 | `cGame::getCurrentState` | Matching | 0.00% | 8 |
 | `cGame::getCurrentStateInstance` | Matching | 0.00% | 8 |
 | `cGame::getNash` | Matching | 0.00% | 8 |
