@@ -1,6 +1,7 @@
 #include "common.h"
 #include "ai/rideranim.h"
 #include "animation/animsequencer.h"
+#include "animation/gameanimmap.h"
 #include "ai/rider.h"
 #include "ai/riderhandler.h"
 #include "eamath.h"
@@ -8,6 +9,26 @@
 #include "sound/ssxaudio.h"
 
 INCLUDE_ASM("ai/rideranim", updatePosNegSlider__10cRiderAnimP14cAnimSequencerP13cAnimSequencef15tGameAnimDataIDT4f);
+#ifdef SKIP_ASM
+// Shows one of two animations by the slider's sign, at the time its size gives (negative values use the second
+// one). Only the sequence's weight is advanced by time.
+int cRiderAnim::updatePosNegSlider(cAnimSequencer* sequencer, cAnimSequence* sequence, float time,
+                                   tGameAnimDataID first, tGameAnimDataID second, float slider)
+{
+    if (slider < 0.0f) {
+        sequence->setSubAnim(0, cGameAnimMap::TheGameAnimMap->getMap(second));
+        sequence->setSubAnimTime(0, -slider * sequence->getTotalTime(0));
+    } else {
+        sequence->setSubAnim(0, cGameAnimMap::TheGameAnimMap->getMap(first));
+        sequence->setSubAnimTime(0, slider * sequence->getTotalTime(0));
+    }
+    if (sequence->updateWeight(time * (1.0f / 60.0f))) {
+        sequencer->expire(sequence);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", update3Cycle__10cRiderAnimP14cAnimSequencerP13cAnimSequencef15tGameAnimDataIDN24f);
 
