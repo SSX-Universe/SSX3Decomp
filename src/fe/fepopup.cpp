@@ -180,7 +180,6 @@ void cScreenPopup::setPrivateDefaultOption(cUIMenu* menu, int option, ePopupType
 
 INCLUDE_ASM("fe/fepopup", determineAndSetScaling__12cScreenPopupG8t3Vector);
 #ifdef SKIP_ASM
-// 98.29%: only the double-math helper names differ (see docs/problematic_functions.md).
 void cScreenPopup::determineAndSetScaling(t3Vector size)
 {
     switch (meBackgroundType) {

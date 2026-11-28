@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,593 | 23.78% |
+| Matching | 3,594 | 23.79% |
 | Partial | 76 | 0.50% |
-| Not started | 11,438 | 75.71% |
+| Not started | 11,437 | 75.71% |
 | **Total** | **15,107** | |
 
-Code matched: 396,592 of 3,322,488 bytes (11.94%).
+Code matched: 396,872 of 3,322,488 bytes (11.95%).
 
 ## Per-file summary
 
@@ -40,10 +40,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `replay/replay` | 43 | 1 | 11 | 55 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
+| `fe/fepopup` | 34 | 2 | 46 | 82 |
 | `ai/ai` | 34 | 1 | 25 | 60 |
 | `be/beintplayer` | 35 | 0 | 21 | 56 |
 | `fe/fememcard` | 32 | 3 | 31 | 66 |
-| `fe/fepopup` | 33 | 2 | 47 | 82 |
 | `ai/computer` | 33 | 0 | 42 | 75 |
 | `main/gamerender` | 33 | 0 | 61 | 94 |
 | `world/worldcache` | 32 | 1 | 7 | 40 |
@@ -6821,7 +6821,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fepopup`
 
-33 matching, 2 partial, 47 not started (82 total)
+34 matching, 2 partial, 46 not started (82 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6835,6 +6835,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIStateBuyPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.55% | 88 |
 | `cUIStateBuyPopup::initBuyTrick(char const *, int, int)` | Matching | 99.23% | 104 |
 | `cScreenPopup::changePivot(cUIText *, unsigned char, float)` | Matching | 98.48% | 264 |
+| `cScreenPopup::determineAndSetScaling(t3Vector)` | Matching | 98.43% | 280 |
 | `cScreenPopup::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 98.43% | 280 |
 | `cScreenPopup::onPopupEvent(cUIState *, unsigned int)` | Matching | 98.33% | 264 |
 | `cScreenPopup::getMessageLineWrapSize(tPopupElement *, t3Vector &)` | Matching | 98.27% | 256 |
