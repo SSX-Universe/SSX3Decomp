@@ -1,5 +1,15 @@
 #include "common.h"
 
+INCLUDE_ASM("render/ps2bezierman", func_0038AF30);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038B0F8);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038B158);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038B178);
+
+INCLUDE_ASM("render/ps2bezierman", func_0038B190);
+
 INCLUDE_ASM("render/ps2bezierman", func_0038B338);
 
 INCLUDE_ASM("render/ps2bezierman", func_0038B370);

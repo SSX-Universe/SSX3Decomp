@@ -5,6 +5,8 @@
 #include "world/worldcache.h"
 #include "render/graphicsman.h"
 
+INCLUDE_ASM("object/spline3d", func_00345048);
+
 INCLUDE_ASM("object/spline3d", init__7cSplineG11tResourceID);
 #ifdef SKIP_ASM
 void cSpline::init(tResourceID splineId)

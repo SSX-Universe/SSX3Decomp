@@ -13,3 +13,5 @@ cSpeedBoostFX::cSpeedBoostFX()
 
 INCLUDE_ASM("visualfx/speedboostfx", func_002E64C0);
 
+INCLUDE_ASM("visualfx/speedboostfx", reset__13cSpeedBoostFX);
+

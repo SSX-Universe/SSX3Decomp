@@ -67,3 +67,5 @@ void cUVScrollModifier::signal(int signal, float value)
 }
 #endif
 
+INCLUDE_ASM("object/uvscrollmodifier", getTextureMat__C17cUVScrollModifierR8t4Matrix);
+

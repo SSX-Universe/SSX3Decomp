@@ -73,7 +73,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/dlmall` | 22 | 1 | 8 | 31 |
 | `be/beintnewrace` | 22 | 0 | 8 | 30 |
 | `camera/script/scriptcontroller` | 21 | 1 | 76 | 98 |
-| `sound/bankmanager` | 22 | 0 | 7 | 29 |
+| `sound/bankmanager` | 22 | 0 | 9 | 31 |
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
 | `fe/ovstatepause` | 21 | 0 | 7 | 28 |
 | `sound/bankmonitor` | 21 | 0 | 15 | 36 |
@@ -191,7 +191,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamemodehandler` | 5 | 0 | 13 | 18 |
 | `object/flexrailnode` | 4 | 1 | 21 | 26 |
 | `object/keyframeanim` | 5 | 0 | 1 | 6 |
-| `object/spline3d` | 5 | 0 | 3 | 8 |
+| `object/spline3d` | 5 | 0 | 4 | 9 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `sound/monitor` | 5 | 0 | 7 | 12 |
 | `sound/streamsys` | 5 | 0 | 24 | 29 |
@@ -221,7 +221,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animobject` | 3 | 0 | 0 | 3 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `object/skybox` | 3 | 0 | 2 | 5 |
-| `object/uvscrollmodifier` | 3 | 0 | 1 | 4 |
+| `object/uvscrollmodifier` | 3 | 0 | 2 | 5 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `render/irradiance` | 3 | 0 | 1 | 4 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
@@ -619,7 +619,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/spring` | 1 | 0 | 0 | 1 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
-| `render/ps2bezierman` | 1 | 0 | 13 | 14 |
+| `render/ps2bezierman` | 1 | 0 | 18 | 19 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjgs` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
@@ -629,7 +629,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/huffwrite` | 1 | 0 | 12 | 13 |
 | `util/surfprop` | 1 | 0 | 1 | 2 |
 | `visualfx/boardtrailfx` | 1 | 0 | 2 | 3 |
-| `visualfx/speedboostfx` | 1 | 0 | 1 | 2 |
+| `visualfx/speedboostfx` | 1 | 0 | 2 | 3 |
 | `visualfx/transitions` | 1 | 0 | 0 | 1 |
 | `wscript/wscriptfunc` | 1 | 0 | 84 | 85 |
 
@@ -1302,14 +1302,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cBXString_cBXString`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cBankManager_ASYNCSYS_OnAsyncMainMemSize`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cBankManager_ASYNCSYS_OnEndAsyncLoad`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -2873,10 +2865,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/cSpeedBoostFX_reset`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cSplashTogglesMenu_ctor`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -3282,10 +3270,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIThing::updateLocale` | Matching | 100.00% | 8 |
 
 ### `_Unknown/cUIVector_getType`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/cUVScrollModifier_getTextureMat`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -17561,10 +17545,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00345048`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00346258`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -19238,26 +19218,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_0038AEB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0038AF30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0038B0F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0038B158`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0038B178`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0038B190`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -25791,7 +25751,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/spline3d`
 
-5 matching, 0 partial, 3 not started (8 total)
+5 matching, 0 partial, 4 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25856,7 +25816,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/uvscrollmodifier`
 
-3 matching, 0 partial, 1 not started (4 total)
+3 matching, 0 partial, 2 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26108,7 +26068,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2bezierman`
 
-1 matching, 0 partial, 13 not started (14 total)
+1 matching, 0 partial, 18 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26830,7 +26790,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/bankmanager`
 
-22 matching, 0 partial, 7 not started (29 total)
+22 matching, 0 partial, 9 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27848,7 +27808,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/speedboostfx`
 
-1 matching, 0 partial, 1 not started (2 total)
+1 matching, 0 partial, 2 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

@@ -2853,8 +2853,6 @@ segments:
       - [0x18c230, cpp, _Unknown/func_0028B230]  # needs to be sorted
       - [0x18c240, cpp, _Unknown/func_0028B240]  # needs to be sorted
       - [0x18c248, cpp, sound/bankmanager]
-      - [0x18cf10, cpp, _Unknown/cBankManager_ASYNCSYS_OnAsyncMainMemSize]  # needs to be sorted
-      - [0x18cf38, cpp, _Unknown/cBankManager_ASYNCSYS_OnEndAsyncLoad]  # needs to be sorted
       - [0x18cf78, cpp, _Unknown/func_0028BF78]  # needs to be sorted
       - [0x18d2d0, cpp, _Unknown/func_0028C2D0]  # needs to be sorted
       - [0x18d430, cpp, _Unknown/func_0028C430]  # needs to be sorted
@@ -3586,7 +3584,6 @@ segments:
       - [0x1e5228, cpp, visualfx/transitionman]
       - [0x1e5d88, cpp, visualfx/snowfall]
       - [0x1e7320, cpp, visualfx/speedboostfx]
-      - [0x1e7640, cpp, _Unknown/cSpeedBoostFX_reset]  # needs to be sorted
       - [0x1e76b8, cpp, _Unknown/func_002E66B8]  # needs to be sorted
       - [0x1e7c08, cpp, _Unknown/func_002E6C08]  # needs to be sorted
       - [0x1e8a10, cpp, _Unknown/func_002E7A10]  # needs to be sorted
@@ -4176,8 +4173,7 @@ segments:
       - [0x244a18, cpp, _Unknown/func_00343A18]  # needs to be sorted
       - [0x244a68, cpp, _Unknown/func_00343A68]  # needs to be sorted
       - [0x244b28, cpp, object/crowdman3d]
-      - [0x246048, cpp, _Unknown/func_00345048]  # needs to be sorted
-      - [0x2461c0, cpp, object/spline3d]
+      - [0x246048, cpp, object/spline3d]
       - [0x246700, cpp, object/effectmodifier]
       - [0x247258, cpp, _Unknown/func_00346258]  # needs to be sorted
       - [0x2472a0, cpp, _Unknown/func_003462A0]  # needs to be sorted
@@ -4314,7 +4310,6 @@ segments:
       - [0x2600b8, cpp, object/texflipmodifier]
       - [0x260688, cpp, _Unknown/func_0035F688]  # needs to be sorted
       - [0x2606e8, cpp, object/uvscrollmodifier]
-      - [0x260c20, cpp, _Unknown/cUVScrollModifier_getTextureMat]  # needs to be sorted
       - [0x260d98, cpp, _Unknown/func_0035FD98]  # needs to be sorted
       - [0x260dd0, cpp, _Unknown/func_0035FDD0]  # needs to be sorted
       - [0x260e10, cpp, _Unknown/func_0035FE10]  # needs to be sorted
@@ -4689,12 +4684,7 @@ segments:
       - [0x28be60, cpp, _Unknown/cPS2BezierMan_ctor]  # needs to be sorted
       - [0x28beb0, cpp, _Unknown/func_0038AEB0]  # needs to be sorted
       - [0x28bef8, cpp, _Unknown/cBezierMan_construct]  # needs to be sorted
-      - [0x28bf30, cpp, _Unknown/func_0038AF30]  # needs to be sorted
-      - [0x28c0f8, cpp, _Unknown/func_0038B0F8]  # needs to be sorted
-      - [0x28c158, cpp, _Unknown/func_0038B158]  # needs to be sorted
-      - [0x28c178, cpp, _Unknown/func_0038B178]  # needs to be sorted
-      - [0x28c190, cpp, _Unknown/func_0038B190]  # needs to be sorted
-      - [0x28c338, cpp, render/ps2bezierman]
+      - [0x28bf30, cpp, render/ps2bezierman]
       - [0x28ebd0, cpp, render/lightman]
       - [0x28ec20, cpp, _Unknown/func_0038DC20]  # needs to be sorted
       - [0x28ec28, cpp, _Unknown/func_0038DC28]  # needs to be sorted

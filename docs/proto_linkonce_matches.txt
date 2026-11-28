@@ -1,5 +1,5 @@
 # Retail functions matched to July 17 prototype .gnu.linkonce names (scripts/proto_linkonce.py)
-# already named the same: 324; new unique matches: 0; conflicting with an existing name: 1; ambiguous: 58
+# already named the same: 322; new unique matches: 0; conflicting with an existing name: 3; ambiguous: 58
 
 ## Unique matches (address, current name, prototype name, instructions)
 
@@ -7,6 +7,8 @@
 
 ## Conflicts with an existing name (check by hand)
 0x0021CB70  __8t2Vectorff                             Reset__15tRadarRiderInfo
+0x002B92D8  OPTS_GetMapToMaxVol__12cSndPlayOpts       OPTS_GetCloseOnEnd__12cSndPlayOpts
+0x002B9D28  OPTS_MapToMaxVol__12cSndPlayOptsi         OPTS_CloseOnEnd__12cSndPlayOptsb
 
 ## Ambiguous (fingerprint found at several addresses or shared by several names)
 ASYNCSYS_CancelAll__9cAsyncSys  (7 instr)  2 places: 0016D1D8 002B9E90
