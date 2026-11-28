@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/bxutil.h"
 #include "eamath.h"
 #include "bx/appman.h"
 #include "render/particle.h"
@@ -9,6 +10,21 @@
 INCLUDE_ASM("render/particle", init__16tParticleEmitteriiffRC8t4Vectorf);
 
 INCLUDE_ASM("render/particle", randomize__16tParticleEmitter);
+#ifdef SKIP_ASM
+// Picks new random seeds, each in [1, 2).
+void tParticleEmitter::randomize()
+{
+    SeedX0 = frand(1.0f) + 1.0f;
+    SeedX1 = frand(1.0f) + 1.0f;
+    SeedV0 = frand(1.0f) + 1.0f;
+    SeedV1 = frand(1.0f) + 1.0f;
+    SeedV2 = frand(1.0f) + 1.0f;
+    SeedC0 = frand(1.0f) + 1.0f;
+    SeedC1 = frand(1.0f) + 1.0f;
+    SeedSize = frand(1.0f) + 1.0f;
+    SeedLife = frand(1.0f) + 1.0f;
+}
+#endif
 
 INCLUDE_ASM("render/particle", setSize__16tParticleEmitterfff);
 #ifdef SKIP_ASM
