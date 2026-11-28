@@ -56,6 +56,65 @@ char* cScriptHeap::AllocMem(unsigned int size)
 #endif
 
 INCLUDE_ASM("inseq/inseq", FreeMem__11cScriptHeapPc);
+#ifdef SKIP_ASM
+// Puts a block back in the address-ordered free list, joining it with the free blocks next to it.
+void cScriptHeap::FreeMem(char* memory)
+{
+    if (memory == 0) {
+        return;
+    }
+    tFreeBlock* freed = reinterpret_cast<tFreeBlock*>(memory - 8);
+    if (mpTopFreeBlock == 0) {
+        mpTopFreeBlock = freed;
+        return;
+    }
+    tFreeBlock* prev = 0;
+    tFreeBlock* block = mpTopFreeBlock;
+    while (block != 0) {
+        if (freed < block) {
+            if (&freed->blockStart + freed->size == reinterpret_cast<char*>(block)) {
+                freed->pNext = block->pNext;
+                freed->size += block->size + 8;
+                if (prev == 0) {
+                    mpTopFreeBlock = freed;
+                } else {
+                    prev->pNext = freed;
+                }
+            } else {
+                if (prev == 0) {
+                    freed->pNext = mpTopFreeBlock;
+                    mpTopFreeBlock = freed;
+                } else {
+                    freed->pNext = prev->pNext;
+                    prev->pNext = freed;
+                }
+            }
+            return;
+        }
+        if (&block->blockStart + block->size == reinterpret_cast<char*>(freed)) {
+            block->size += freed->size + 8;
+            freed = block;
+            block = freed->pNext;
+            freed->pNext = 0;
+            if (prev == 0) {
+                mpTopFreeBlock = block;
+            } else {
+                prev->pNext = block;
+            }
+        } else {
+            prev = block;
+            block = block->pNext;
+        }
+    }
+    if (prev == 0) {
+        freed->pNext = mpTopFreeBlock;
+        mpTopFreeBlock = freed;
+    } else {
+        freed->pNext = prev->pNext;
+        prev->pNext = freed;
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00272488);
 
