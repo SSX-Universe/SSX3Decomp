@@ -277,7 +277,7 @@ struct tNISList {
     tNISList();
     int AddByScriptCategory(eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2);
     int AddByScriptIndex(int scriptIndex, int arg0, int arg1, int arg2, int arg3);
-    void ReadyList(ePlayOnReady playOnReady);
+    int ReadyList(ePlayOnReady playOnReady); // eNISListState
     int Play(bool arg0, bool arg1);
     void SkipForward(int count, bool skip);
     bool IsPauseMenuAllowed();
