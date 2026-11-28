@@ -247,6 +247,7 @@ public:
     void updateSplitPaused();
     void updateSplit2();
     void updateOrientationImplicit();
+    void rotateOrientation(const t4Vector& axis, float angle);
     void alignRiderAxis(const t4Vector& axis, const t4Vector& velocity, float blend, float maxAngle);
     bool getRenderFlag() const { return RenderRider; }
     void setRenderFlag(bool render)
