@@ -263,6 +263,10 @@ struct tInstCollideRecord {
     /* 0x10 */ tMeshCollideRecord Mesh[24];
 };
 
+namespace nash {
+class Nash;
+}
+
 // Turns the offsets in loaded world chunks into pointers. The virtual order is the PSP build's declaration
 // order; the July 17 prototype's cPspChunkResolve vtable has 19 slots with resolveMeshContext at slot 8, and
 // resolveParticleModel calls slot 15. init/resolve/unresolve aren't in the PSP map: their parameters are
@@ -273,7 +277,7 @@ public:
     static cChunkResolve* construct();
 
     virtual ~cChunkResolve() {}
-    virtual void init();
+    virtual void init(nash::Nash* nash);
     // Resolves one loaded resource's data in place; returns the data to cache.
     virtual char* resolve(eBxStreamDataType type, tResourceID id, char* data);
     virtual char* unresolve(eBxStreamDataType type, tResourceID id, char* data);

@@ -220,7 +220,7 @@ public:
         return mp_DataHeader->m_pSection[section].m_iTable[kBxStreamData_Patch];
     }
     void activateSectionPatches(unsigned int section);
-    void init(const char* name, nash::Nash* nash);
+    bool init(const char* name, nash::Nash* nash);
     unsigned int getNumSections() { return m_WorldView.getNumSections(); }
     const char* getSectionName(unsigned int id) { return m_WorldView.getSectionName(id); }
     void touchPage(unsigned int page, float priority);
