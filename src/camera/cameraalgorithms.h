@@ -292,11 +292,13 @@ public:
     void setupHandplantBlend(cChaseSetup& setup);
     void setupHalfPipeCam(cChaseSetup& setup);
     tPose getPose();
+    void updateRotation(float angle);
     virtual void snapCurrent();
     virtual void doRaceCamFinalPhase(bool ignoreCollisions);
     virtual void updateAlgorithm(bool ignoreCollisions);
 
-    /* 0x40 */ char Unknown40[0x20];
+    /* 0x40 */ t4Vector Position;
+    /* 0x50 */ char Unknown50[0x10];
     /* 0x60 */ tPose CalculatedPose;
     /* 0x80 */ char Unknown80[0x15C];
     /* 0x1DC */ float LastViewScalar;
