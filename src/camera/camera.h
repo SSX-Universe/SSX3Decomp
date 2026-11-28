@@ -65,7 +65,7 @@ public:
     cCamera(int viewIndex);
     virtual ~cCamera();
     // Virtual order from the retail vtable (0x0045B888).
-    virtual void init(float view, float nearPlane, float farPlane);
+    virtual void init(float view, float nearPlane, float farPlane, int viewIndex);
     virtual void update();
 
     const t4Vector& getPosition() const { return Pose.P; }

@@ -866,6 +866,7 @@ switchCamera_SoftReset__22cChaseCameraController = 0x00162138; //type:func
 switchCamera_Restart__22cChaseCameraController = 0x00162170; //type:func
 switchCamera_Slow__22cChaseCameraController = 0x001621A8; //type:func
 switchCamera_EndSlow__22cChaseCameraController = 0x00162218; //type:func
+setTarget__15cChaseAlgorithmP18cRiderCameraTarget = 0x00162310; //type:func
 __21cLookAtChaseAlgorithm = 0x00162318; //type:func
 _$_21cLookAtChaseAlgorithm = 0x00162458; //type:func
 updateAlgorithm__21cLookAtChaseAlgorithmb = 0x001624E8; //type:func

@@ -216,6 +216,7 @@ class cRiderCameraTarget;
 // The base of the chase cameras that follow a rider. Size 0x40.
 class cChaseAlgorithm : public cCameraAlgorithm {
 public:
+    void setTarget(cRiderCameraTarget* target);
     /* 0x14 */ char Unknown14[0xC];
     /* 0x20 */ t4Vector CamTargetPos;
     /* 0x30 */ cRiderCameraTarget* Target;
