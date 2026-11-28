@@ -61,6 +61,7 @@ public:
     static void callbackFileNotFound();
     static void callbackSaveFileCorrupt();
     static void callbackFileExists();
+    static void callbackConfirmFormatDone();
     static bool callbackWriteUpdate(int size);
     bool onLoseTransition();
     bool onInputBegin(cUIInput* input);
