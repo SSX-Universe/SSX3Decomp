@@ -149,13 +149,23 @@ public:
 class cScriptObjCamera;
 class cScriptCameraController;
 
-// Shakes a camera. Only the constructor is declared (PSP name). Size 0x30 (the target algorithm is 0xA0
-// bytes with it at 0x70).
+// Shakes a camera (PSP layout). Size 0x30 (the target algorithm is 0xA0 bytes with it at 0x70).
 class cCameraJitterer {
 public:
     cCameraJitterer();
 
-    /* 0x00 */ char Unknown00[0x30];
+    /* 0x00 */ float OldRandomSideJitter;
+    /* 0x04 */ float OldRandomUpJitter;
+    /* 0x08 */ float OldRandomRollJitter;
+    /* 0x0C */ float RandomSideJitter;
+    /* 0x10 */ float RandomUpJitter;
+    /* 0x14 */ float RandomRollJitter;
+    /* 0x18 */ float FocusJitterFactor;
+    /* 0x1C */ float RollJitterFactor;
+    /* 0x20 */ float CurrFocusJitterTime;
+    /* 0x24 */ float CurrRollJitterTime;
+    /* 0x28 */ float FocusJitterTime;
+    /* 0x2C */ float RollJitterTime;
 };
 
 // An algorithm driven by a script camera. Only the methods used by decompiled code are declared.
