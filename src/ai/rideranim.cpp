@@ -226,6 +226,26 @@ void cRiderAnim::onUpdateASYNC_BP_BAL(cAnimSequencer* sequencer, cAnimSequence* 
 #endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BP_INTO__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+#ifdef SKIP_ASM
+// The board press entry animation follows the entry slider; sequences 0x19 and 0x21 (unnamed) play it
+// backwards. Only its weight is advanced by time.
+int cRiderAnim::onUpdateASYNC_BP_INTO(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+{
+    float into;
+    if (sequence->SequenceID == 0x19 || sequence->SequenceID == 0x21) {
+        float reversed = bracket(0.0f, 1.0f - Rider->BoardPressInto.Value, 1.0f);
+        into = reversed;
+    } else {
+        into = Rider->BoardPressInto.Value;
+    }
+    sequence->setSubAnimTime(0, into * sequence->getTotalTime(0));
+    if (sequence->updateWeight(time * (1.0f / 60.0f))) {
+        sequencer->expire(sequence);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_BP_PIVOT__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 
