@@ -157,6 +157,13 @@ def cmd_next(args):
     git("checkout", "-B", branch, "main")
     task["branch"] = branch
     json.dump(task, open(TASK_FILE, "w"), indent=1)
+    # The server renames tasks as soon as a rename lands on GitHub, but this main can lag behind it. The
+    # function is still here under its old name (same address): say so, so the task isn't given up.
+    here = current_symbol(task)
+    if here != task["symbol"]:
+        print(f"note: the server calls this function {task['symbol']}, but this main still has it as {here} "
+              f"(same address {task['address']}): main is behind GitHub. Work on {here} as it is (its "
+              f"INCLUDE_ASM stub is under that name), or ask for main to be pulled first. Do not give it up.")
     if "--no-build" not in args:
         run_build()
     print_brief(task)
