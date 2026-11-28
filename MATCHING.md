@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,464 | 22.93% |
+| Matching | 3,466 | 22.94% |
 | Partial | 98 | 0.65% |
-| Not started | 11,545 | 76.42% |
+| Not started | 11,543 | 76.41% |
 | **Total** | **15,107** | |
 
-Code matched: 366,192 of 3,322,488 bytes (11.02%).
+Code matched: 366,376 of 3,322,488 bytes (11.03%).
 
 ## Per-file summary
 
@@ -160,6 +160,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animdatabase` | 6 | 0 | 4 | 10 |
 | `be/beintcharacter` | 6 | 0 | 2 | 8 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
+| `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
 | `object/railmodifier` | 6 | 0 | 4 | 10 |
 | `object/texflipmodifier` | 5 | 1 | 1 | 7 |
@@ -193,7 +194,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/handplantcontrol` | 3 | 1 | 1 | 5 |
 | `ai/motion/groundmotion` | 4 | 0 | 6 | 10 |
 | `bx/bigfile` | 4 | 0 | 1 | 5 |
-| `bx/hashname` | 4 | 0 | 2 | 6 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `camera/cameraalgorithms` | 4 | 0 | 3 | 7 |
 | `intersect/worldsphtree` | 4 | 0 | 1 | 5 |
@@ -6289,7 +6289,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/hashname`
 
-4 matching, 0 partial, 2 not started (6 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6297,6 +6297,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `GetHashValue32(const char*)` | Matching | 100.00% | 32 |
 | `tHashName64::getHashValue(char const *)` | Matching | 100.00% | 96 |
 | `GetHashValue64(const char*)` | Matching | 100.00% | 32 |
+| `GetHashValue128(const char*)` | Matching | 100.00% | 48 |
+| `tHashName128::getHashValue(char const *)` | Matching | 97.06% | 136 |
 
 ### `bx/math3d`
 

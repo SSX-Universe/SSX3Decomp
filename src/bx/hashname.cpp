@@ -63,6 +63,27 @@ unsigned long GetHashValue64(const char* name)
 }
 #endif
 
-INCLUDE_ASM("bx/hashname", func_00317710);
+INCLUDE_ASM("bx/hashname", getHashValue__12tHashName128PCc);
+#ifdef SKIP_ASM
+tHashValue128 tHashName128::getHashValue(const char* name)
+{
+    md5_state_t state;
+    tHashValue128 digest;
 
-INCLUDE_ASM("bx/hashname", func_00317798);
+    md5_init(&state);
+    md5_append(&state, (const md5_byte_t*)name, strlen(name));
+    md5_finish(&state, (md5_byte_t*)&digest);
+
+    Value = digest;
+    return Value;
+}
+#endif
+
+INCLUDE_ASM("bx/hashname", GetHashValue128__FPCc);
+#ifdef SKIP_ASM
+tHashValue128 GetHashValue128(const char* name)
+{
+    tHashName128 hash;
+    return hash.getHashValue(name);
+}
+#endif
