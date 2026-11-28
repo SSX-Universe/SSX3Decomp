@@ -41,6 +41,56 @@ void cSplineModifier::setSpeed(float speed)
 #endif
 
 INCLUDE_ASM("object/splinemodifier", update__15cSplineModifier);
+#ifdef SKIP_ASM
+// Moves along the spline. What happens at either end depends on the sequence type: 0 stops there, 2 bounces,
+// 4 stops, and any other type wraps round (at the start, 4 stops at 0 like 0).
+void cSplineModifier::update()
+{
+    if (State.ForceTime > 0.0f) {
+        State.ForceTime -= cObjectInterface::getUpdateTime();
+        State.Velocity += State.Force * cObjectInterface::getUpdateTime();
+    }
+    if (State.Start && !State.Complete) {
+        State.OffsetDistance += State.Velocity * cObjectInterface::getUpdateTime();
+        if (State.OffsetDistance < 0.0f) {
+            if (State.SequenceType == 0) {
+                State.OffsetDistance = 0.0f;
+                State.Velocity = -State.Velocity;
+                State.Complete = true;
+                State.Start = false;
+            } else if (State.SequenceType == 2) {
+                State.Velocity = -State.Velocity;
+                State.OffsetDistance = -State.OffsetDistance;
+            } else if (State.SequenceType == 4) {
+                State.OffsetDistance = 0.0f;
+                State.Velocity = -State.Velocity;
+                State.Complete = true;
+                State.Start = false;
+            } else {
+                State.OffsetDistance += Spline.Length;
+            }
+        } else if (State.OffsetDistance >= Spline.Length) {
+            if (State.SequenceType == 0) {
+                State.OffsetDistance = Spline.Length - 0.1f;
+                State.Velocity = -State.Velocity;
+                State.Complete = true;
+                State.Start = false;
+            } else if (State.SequenceType == 2) {
+                State.Velocity = -State.Velocity;
+                State.OffsetDistance = State.OffsetDistance - (State.OffsetDistance - (Spline.Length - 0.1f));
+            } else if (State.SequenceType == 4) {
+                State.OffsetDistance = Spline.Length - 0.1f;
+                State.Velocity = -State.Velocity;
+                State.Complete = true;
+                State.Start = false;
+            } else {
+                State.OffsetDistance -= Spline.Length;
+            }
+        }
+        State.RootTransformDirty = true;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", updateRootTransform__15cSplineModifier);
 
