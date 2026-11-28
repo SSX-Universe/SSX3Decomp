@@ -101,6 +101,7 @@ public:
     virtual void setupOverlapSystem();
     virtual void restoreOverlapSystem();
     virtual void updateOverlapSystem();
+    virtual void apply(); // cObjNode slot 3: updates the overlap system
     virtual void updateRootTransform();
     virtual bool isMoveNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
