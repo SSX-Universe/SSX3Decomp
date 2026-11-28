@@ -67,13 +67,12 @@ INCLUDE_ASM("ui/uiengine", addScreenByHashName__9cUIEngineP8cUIStateUiP9cUIScree
 INCLUDE_ASM("ui/uiengine", render2D__9cUIEngine);
 #ifdef SKIP_ASM
 // The graphics manager's default draw state (see docs/unnamed_symbols.md).
-extern sDrawState D_00501420;
 
 // Draws the state stack on a 640x480 orthographic screen with the UI's draw state.
 void cUIEngine::render2D()
 {
     cGraphicsMan::TheGraphicsMan->PushDrawState();
-    cGraphicsMan::TheGraphicsMan->SetDrawState(D_00501420);
+    cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
     cGraphicsMan::TheGraphicsMan->PushView();
     cGraphicsMan::TheGraphicsMan->PushViewport();
     cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, -1.0f, 1.0f, false, true);
