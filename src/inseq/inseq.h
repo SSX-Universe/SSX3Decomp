@@ -18,6 +18,7 @@ class cScriptHeap {
 public:
     cScriptHeap(char* heap, int heapSize);
     char* AllocMem(unsigned int size);
+    void FreeMem(char* memory);
 
     /* 0x0 */ char* mpHeap;
     /* 0x4 */ int mHeapSize;
