@@ -4,7 +4,7 @@
 #include "common.h"
 #include "object/transformmodifier.h"
 
-// A root-transform modifier that follows an avalanche spline. The bound box starts the PSP build\x27s
+// A root-transform modifier that follows an avalanche spline. The bound box starts the PSP build's
 // cAvaSplineModifierState. Only what decompiled code uses is declared.
 class cAvaSplineModifier : public cTransformModifier {
 public:
