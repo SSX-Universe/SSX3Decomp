@@ -215,6 +215,9 @@ cPreFELoadScreen::cPreFELoadScreen()
 INCLUDE_ASM("main/loadscreens", _$_18cPreGameLoadScreen);
 
 INCLUDE_ASM("main/loadscreens", _$_16cPreFELoadScreen);
+#ifdef SKIP_ASM
+cPreFELoadScreen::~cPreFELoadScreen() {}
+#endif
 
 INCLUDE_ASM("main/loadscreens", func_002327B0);
 
