@@ -47,6 +47,7 @@ public:
     void setFirstTimeOnTrack(bool firstTime, int rider, eBELocationID location) const;
     void setIsFirstTimeWC(int rider, bool value);
     bool isPeakLocked(int rider, eBEPeakID peak) const;
+    bool isRivalEventLocked(int rider, eBECharacters character, eBEPeakID peak, bool isTime);
     // Whether one of events 6-11 is locked (0x146A70; see docs/unnamed_symbols.md).
     bool func_00146A70(int rider, int character, int gameEvent);
     bool isPeakLocked(int profile, eBECharacters character, eBEPeakID peak) const;
