@@ -140,7 +140,7 @@ INCLUDE_ASM("inseq/inseq", func_00272530);
 
 INCLUDE_ASM("inseq/inseq", func_00272550);
 
-INCLUDE_ASM("inseq/inseq", func_00272570);
+INCLUDE_ASM("inseq/inseq", GetCubicSplineValue__FfPf);
 
 INCLUDE_ASM("inseq/inseq", __26cScriptPlayerChannelSpline);
 #ifdef SKIP_ASM
@@ -158,6 +158,30 @@ cScriptPlayerChannelSpline::cScriptPlayerChannelSpline()
 #endif
 
 INCLUDE_ASM("inseq/inseq", Play__26cScriptPlayerChannelSplinePCcP19cScriptPlayerEntityRi);
+#ifdef SKIP_ASM
+// Starts at the first key; returns whether there is a second one.
+bool cScriptPlayerChannelSpline::Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events)
+{
+    mpData = pScriptData;
+    mpOwner = pOwner;
+    mpHeader = reinterpret_cast<tInSeqSplineChannelHeader*>(const_cast<char*>(mpData));
+    mpCurrKey = reinterpret_cast<tInSeqSplineChannelKey*>(&mpHeader->keyStart);
+    mCurrKeyIndex = 0;
+    if (mpHeader->numKeys > 1) {
+        mpNextKey = reinterpret_cast<tInSeqSplineChannelKey*>(reinterpret_cast<char*>(mpCurrKey)
+                                                              + mpCurrKey->keySize);
+    } else {
+        mpNextKey = 0;
+    }
+    mCurrKeyValue = GetCubicSplineValue(0.0f, mpCurrKey->splineCoef);
+    if (mpCurrKey->keySize > 0x14) {
+        mpCurrKeyCustom = &mpCurrKey->customDataStart;
+    } else {
+        mpCurrKeyCustom = 0;
+    }
+    return mpNextKey != 0;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Stop__26cScriptPlayerChannelSpline);
 #ifdef SKIP_ASM
