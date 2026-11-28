@@ -28,8 +28,8 @@ struct malloc_state {
     /* 0x36C */ char Unknown36C[0xC];
 };
 
-// Sets up an empty allocator state (unnamed; dlmalloc's malloc_init_state).
-void func_0031E260(malloc_state* av);
+// Sets up an empty allocator state (dlmalloc's malloc_init_state).
+void malloc_init_state(malloc_state* av);
 
 #define FASTCHUNKS_BIT 0x2
 #define SIZE_BITS (PREV_INUSE | IS_MMAPPED)
@@ -54,6 +54,7 @@ public:
     void* dlmorecore(long increment);
     void* dlmemalign(unsigned int alignment, unsigned int size);
     // dlmalloc 2.7 names (the public API is prefixed dl; iCOMALLOc is its internal helper).
+    void* dlmalloc(unsigned int bytes);
     void* dlrealloc(void* oldmem, unsigned int bytes);
     void* dlcalloc(unsigned int n, unsigned int elemSize);
     void dlcfree(void* mem);

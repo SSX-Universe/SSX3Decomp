@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,479 | 23.03% |
+| Matching | 3,480 | 23.04% |
 | Partial | 98 | 0.65% |
-| Not started | 11,530 | 76.32% |
+| Not started | 11,529 | 76.32% |
 | **Total** | **15,107** | |
 
-Code matched: 367,040 of 3,322,488 bytes (11.05%).
+Code matched: 367,256 of 3,322,488 bytes (11.05%).
 
 ## Per-file summary
 
@@ -75,6 +75,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldview` | 19 | 2 | 7 | 28 |
 | `camera/trigger/cameratriggerman` | 20 | 0 | 10 | 30 |
 | `fe/festatebigradio` | 18 | 2 | 14 | 34 |
+| `bx/dlmall` | 18 | 1 | 12 | 31 |
 | `main/loadscreens` | 19 | 0 | 26 | 45 |
 | `scripter/scriptdbobject` | 17 | 2 | 0 | 19 |
 | `sound/bankmonitor` | 19 | 0 | 17 | 36 |
@@ -82,7 +83,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/avalanche` | 19 | 0 | 21 | 40 |
 | `world/chunkresolve` | 18 | 1 | 6 | 25 |
 | `be/beintreward` | 18 | 0 | 14 | 32 |
-| `bx/dlmall` | 17 | 1 | 13 | 31 |
 | `object/flagnode` | 18 | 0 | 9 | 27 |
 | `ui/uistate` | 16 | 0 | 3 | 19 |
 | `world/world` | 16 | 0 | 3 | 19 |
@@ -6273,7 +6273,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/dlmall`
 
-17 matching, 1 partial, 13 not started (31 total)
+18 matching, 1 partial, 12 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6287,6 +6287,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicMemMan::cDynamicMemMan(void)` | Matching | 100.00% | 24 |
 | `cDynamicMemMan::dlmorecore(long)` | Matching | 100.00% | 96 |
 | `cDynamicMemMan::sYSTRIm(unsigned int, malloc_state *)` | Matching | 98.75% | 320 |
+| `cDynamicMemMan::dlcalloc(unsigned int, unsigned int)` | Matching | 98.15% | 216 |
 | `cDynamicMemMan::init(void *, unsigned int)` | Matching | 96.67% | 120 |
 | `cDynamicMemMan::dlpvalloc(unsigned int)` | Matching | 96.15% | 104 |
 | `cDynamicMemMan::dlfree(void *)` | Partial | 95.03% | 392 |

@@ -4,7 +4,7 @@
 
 INCLUDE_ASM("bx/dlmall", func_0031E1D8);
 
-INCLUDE_ASM("bx/dlmall", func_0031E260__FP12malloc_state);
+INCLUDE_ASM("bx/dlmall", malloc_init_state__FP12malloc_state);
 
 INCLUDE_ASM("bx/dlmall", sYSMALLOc__14cDynamicMemManUiP12malloc_state);
 
@@ -182,7 +182,7 @@ void cDynamicMemMan::malloc_consolidate(malloc_state* av)
             }
         } while (fb++ != maxfb);
     } else {
-        func_0031E260(av);
+        malloc_init_state(av);
     }
 }
 #endif
@@ -194,6 +194,43 @@ INCLUDE_ASM("bx/dlmall", dlmemalign__14cDynamicMemManUiUi);
 INCLUDE_ASM("bx/dlmall", dlmemalignhdr__14cDynamicMemManUiUiUi);
 
 INCLUDE_ASM("bx/dlmall", dlcalloc__14cDynamicMemManUiUi);
+#ifdef SKIP_ASM
+// dlmalloc 2.7's calloc: small chunks are cleared word by word, larger ones with MEM_fill.
+void* cDynamicMemMan::dlcalloc(unsigned int n, unsigned int elemSize)
+{
+    void* mem = dlmalloc(n * elemSize);
+    if (mem != 0) {
+        unsigned int size = static_cast<unsigned int*>(mem)[-1];
+        if (!(size & IS_MMAPPED)) {
+            unsigned int* d = static_cast<unsigned int*>(mem);
+            unsigned int clearsize = (size & ~SIZE_BITS) - 4;
+            unsigned int nclears = clearsize / 4;
+            if (nclears > 9) {
+                MEM_fill(d, 0, clearsize);
+            } else {
+                d[0] = 0;
+                d[1] = 0;
+                d[2] = 0;
+                if (nclears > 4) {
+                    d[3] = 0;
+                    d[4] = 0;
+                    if (nclears > 6) {
+                        d[5] = 0;
+                        d[6] = 0;
+                        if (nclears > 8) {
+                            d[7] = 0;
+                            d[8] = 0;
+                        }
+                    }
+                }
+            }
+        } else {
+            MEM_fill(mem, 0, (size & ~SIZE_BITS) - 8);
+        }
+    }
+    return mem;
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", dlcfree__14cDynamicMemManPv);
 #ifdef SKIP_ASM
