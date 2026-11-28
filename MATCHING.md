@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,819 | 25.28% |
+| Matching | 3,826 | 25.33% |
 | Partial | 79 | 0.52% |
-| Not started | 11,209 | 74.20% |
+| Not started | 11,202 | 74.15% |
 | **Total** | **15,107** | |
 
-Code matched: 433,384 of 3,330,556 bytes (13.01%).
+Code matched: 433,624 of 3,330,556 bytes (13.02%).
 
 ## Per-file summary
 
@@ -265,6 +265,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cBERewardInterface_getDB` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERewardInterface_getEarningsTarget` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBXLoadIndicator_DeInit` | 1 | 0 | 0 | 1 |
+| `_Unknown/cDataManager_AddToEmptyInstanceList` | 1 | 0 | 0 | 1 |
+| `_Unknown/cDataManager_GetEmptyInstance` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_postpause` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_prepause` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEFlowState_getValue` | 1 | 0 | 0 | 1 |
@@ -348,12 +350,17 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cUIText_setUnicode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIText_setUseDisabledColour` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIText_setUseStaticColour` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_getColour` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_getSize` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_onInput` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_render2D` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_render3D` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_setActive` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_setCached` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_setColour` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_setEnabled` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_setScale` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_setSize` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_setStatic` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_setVisible` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_updateLocale` | 1 | 0 | 0 | 1 |
@@ -1490,7 +1497,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cDataManager_AddToEmptyInstanceList`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cDataManager::AddToEmptyInstanceList(tDataInstanceInfo *)` | Matching | 90.00% | 40 |
 
 ### `_Unknown/cDataManager_AttachDataFromBigfile`
 
@@ -1498,7 +1509,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cDataManager_GetEmptyInstance`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cDataManager::GetEmptyInstance` | Matching | 100.00% | 24 |
 
 ### `_Unknown/cDebounceNode_dtor`
 
@@ -3502,7 +3517,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIThing_getColour`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::getColour(tARGB &)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/cUIThing_getDrawLayer`
 
@@ -3522,7 +3541,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIThing_getSize`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::getSize(t3Vector &)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cUIThing_isActive`
 
@@ -3594,7 +3617,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIThing_setColour`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::setColour(tARGB const &)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/cUIThing_setDrawLayer`
 
@@ -3626,11 +3653,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIThing_setScale`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::setScale(t3Vector const &)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cUIThing_setSize`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::setSize(t3Vector const &)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cUIThing_setStatic`
 

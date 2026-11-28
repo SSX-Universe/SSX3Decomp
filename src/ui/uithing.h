@@ -120,6 +120,8 @@ public:
     void setWrap(bool wrap) { mAttr.mWrap = wrap; }
     unsigned char getPivot() const { return mAttr.mPivot; }
     void setPivot(unsigned char pivot) { mAttr.mPivot = pivot; }
+    void setScale(const t3Vector& scale);
+    void getColour(tARGB& colour);
     void setMiscData(int data) { mMiscData = data; }
     int getMiscData() const { return mMiscData; }
     void deleteAnimation();
