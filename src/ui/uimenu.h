@@ -10,7 +10,7 @@ class cUIScrollBar;
 class cList {
 public:
     cList();
-    virtual ~cList();
+    virtual ~cList() { destroyList(); }
 
     int size();
     cListNode* first();

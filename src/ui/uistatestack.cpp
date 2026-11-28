@@ -3,6 +3,12 @@
 #include "ui/uistate.h"
 
 INCLUDE_ASM("ui/uistatestack", _$_13cUIStateStack);
+#ifdef SKIP_ASM
+cUIStateStack::~cUIStateStack()
+{
+    destroyStates();
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", func_0039EA90);
 
