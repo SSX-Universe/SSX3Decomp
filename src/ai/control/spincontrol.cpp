@@ -59,6 +59,19 @@ void cSpinControl::loseFocus(eControlState next)
 INCLUDE_ASM("ai/control/spincontrol", applyFlipSpinAngle__12cSpinControlR5tPose);
 
 INCLUDE_ASM("ai/control/spincontrol", calcFlipAxisWeight__C12cSpinControl);
+#ifdef SKIP_ASM
+// How much the spin and flip axes are blended: none below a combined speed of 0.3, and most when the two
+// speeds are equal.
+float cSpinControl::calcFlipAxisWeight() const
+{
+    const float kStartSpeed = 0.3f;
+    float speed = EA::Math::fSqrt(SpinAngVel * SpinAngVel + FlipAngVel * FlipAngVel) * 0.1428493f;
+    float angle = EA::Math::fATan2(EA::Math::fAbs(FlipAngVel), EA::Math::fAbs(SpinAngVel));
+    float weight = bracket(0.0f, speed - kStartSpeed, 1.0f - kStartSpeed) * (1.0f / (1.0f - kStartSpeed));
+    float offDiagonal = 1.0f - EA::Math::fAbs(angle - deg2rad(45.0f)) / deg2rad(45.0f);
+    return weight * offDiagonal;
+}
+#endif
 
 INCLUDE_ASM("ai/control/spincontrol", isGrabPlaying__12cSpinControlib);
 
