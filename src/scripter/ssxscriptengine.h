@@ -260,6 +260,7 @@ public:
     T& operator[](int index);
     bool IsEmpty();
     bool IsFull();
+    bool AddToTail(T& entry);
     int IncBufferIndex(int index);
 
     T mBuffer[N];
