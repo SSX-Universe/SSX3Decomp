@@ -357,7 +357,7 @@ INCLUDE_ASM("fe/debugfe", func_0017E490);
 
 INCLUDE_ASM("fe/debugfe", func_0017E4F0);
 
-INCLUDE_ASM("fe/debugfe", func_0017E558);
+INCLUDE_ASM("fe/debugfe", func_0017E558__17cDebugLobbyScreen);
 
 INCLUDE_RODATA("fe/debugfe", D_0045D248);
 
