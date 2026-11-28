@@ -7,6 +7,7 @@
 #include "camera/trigger/cameratriggervolumes.h"
 #include "util/comm/commendian.h"
 #include "bx/memman.h"
+#include "camera/cameraalgorithms.h"
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_camspline__FPPcRP9cCTSpline);
 
@@ -148,6 +149,12 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00176320);
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", _$_16cScriptAlgorithm);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", getTargetPos__16cScriptAlgorithm);
+#ifdef SKIP_ASM
+t4Vector cScriptAlgorithm::getTargetPos()
+{
+    return Target;
+}
+#endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", _$_22cScriptManualAlgorithm);
 
