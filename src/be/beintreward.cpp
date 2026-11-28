@@ -149,6 +149,46 @@ bool cBERewardInterface::isMountainCompleted(int profile, int character) const
 #endif
 
 INCLUDE_ASM("be/beintreward", isPeakConquered__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+// The events of each peak's four trophies.
+extern const tUnknownTrophyEvent D_0045AAD8[3][4][5];
+
+// A peak is conquered with gold or silver in its events (any medal on tracks 4 to 11) and the best medal for
+// both collectibles and big challenges. The fourth trophy doesn't count.
+bool cBERewardInterface::isPeakConquered(int profile, int character, int peak) const
+{
+    for (int trophy = 0; trophy < 4; trophy++) {
+        for (int i = 0; i < 5; i++) {
+            int track = D_0045AAD8[peak][trophy][i].Track;
+            int kind = D_0045AAD8[peak][trophy][i].Kind;
+            if (track < 0) {
+                break;
+            }
+            if (trophy == 3) {
+                continue;
+            }
+            if (trophy == 2) {
+                if (getCollectiblesMedal(profile, character, peak) != kMEDAL_GOLD) {
+                    return false;
+                }
+                if (getBigChallengesMedal(profile, character, peak) != kMEDAL_GOLD) {
+                    return false;
+                }
+            } else {
+                int medal = func_00158910(profile, character, track, kind);
+                if (track >= 4 && track <= 11) {
+                    if (!isBetterMedal(kMEDAL_NONE, static_cast<eBEMedalID>(medal))) {
+                        return false;
+                    }
+                } else if (medal != kMEDAL_GOLD && medal != kMEDAL_SILVER) {
+                    return false;
+                }
+            }
+        }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", isPeakCompleted__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM

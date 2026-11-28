@@ -4,6 +4,13 @@
 #include "common.h"
 #include "be/beintplayer.h"
 #include "be/bedbreward.h"
+#include "be/be.h"
+
+// One event that counts towards a peak trophy (see docs/unnamed_symbols.md). No source name.
+struct tUnknownTrophyEvent {
+    /* 0x0 */ signed char Track; // negative ends the list
+    /* 0x1 */ signed char Kind;
+};
 
 // The reward queries and purchases. Only the members used by decompiled code are declared.
 class cBERewardInterface : public cBEInterface {
@@ -13,6 +20,11 @@ public:
     int getNumOwnedPosters(int profile, int character) const;
     bool isPeakCompleted(int profile, int character, int peak) const;
     bool isPeakConquered(int profile, int character, int peak) const;
+    int getCollectiblesMedal(int profile, int character, int peak) const;
+    int getBigChallengesMedal(int profile, int character, int peak) const;
+    // Unnamed (see docs/unnamed_symbols.md): the medal won in one event.
+    int func_00158910(int profile, int character, int track, int kind) const;
+    bool isBetterMedal(eBEMedalID medal, eBEMedalID other) const;
     bool isMountainConquered(int profile, int character) const;
     bool isTrophyOwned(int profile, int character, int peak, int trophy) const;
     bool isMountainCompleted(int profile, int character) const;
