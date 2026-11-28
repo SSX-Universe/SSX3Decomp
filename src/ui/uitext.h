@@ -42,6 +42,7 @@ public:
     virtual void setUnicode(bool unicode);
     virtual void setUseStaticColour(bool use);
     virtual void setUseDisabledColour(bool use);
+    virtual void setEllipses(bool ellipses);
 
     void setUnicodeStringByID(unsigned int stringID);
     void setFontIndex(unsigned char font) { mAttrText.mFont = font; }
