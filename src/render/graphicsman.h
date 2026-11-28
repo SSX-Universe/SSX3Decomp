@@ -87,6 +87,7 @@ struct sDrawState {
     void depthTestMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x1800000) | ((mode << 23) & 0x1800000); }
     void alphaTestMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x300000) | ((mode << 20) & 0x300000); }
     void alphaTestRef(int ref) { Unknown0[1] = (Unknown0[1] & ~0xFF000) | ((ref << 12) & 0xFF000); }
+    void depthMaskMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x400000) | ((mode << 22) & 0x400000); }
     void blendMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x7C) | ((mode << 2) & 0x7C); }
 
     /* 0x0 */ int Unknown0[2];
@@ -96,6 +97,7 @@ struct sDrawState {
 };
 
 class cDynamicColourEmitter;
+struct tParticleEmitter;
 class cGridMesh;
 struct tScreenGrabHandle;
 
@@ -196,6 +198,7 @@ public:
         CurrentDrawState()->alphaTestRef(alphaRef);
     }
     void SetBlendMode(int mode) { CurrentDrawState()->blendMode(mode); }
+    void SetDepthMask(int mode) { CurrentDrawState()->depthMaskMode(mode); }
     void SetTexture(int textureId, unsigned int stage) { m_currentDrawState->m_textureState.m_texid[stage] = textureId; }
     void SetDrawState(const sDrawState& state) { *m_currentDrawState = state; }
     int getEffectTexMap(int effect) const { return m_EffectTexMap[effect]; }
@@ -295,7 +298,8 @@ public:
     // slot 81: the same for a UTF-16 string (cFont::text's overload calls it)
     virtual void DrawString3D(cFont& font, float x, float y, const unsigned short* str, float scaleX, float scaleY,
                               float uScale, float vScale, const tARGB& colour, float z);
-    virtual void UnknownVirtual82();
+    // slot 82 (PSP name, from the PSP call in cStaticEmitter::render)
+    virtual void RenderParticleEmitter(const tParticleEmitter& emitter);
     virtual void UnknownVirtual83();
     // slot 84 (PSP name, cPSPGraphicsMan): from the PSP call in cDynamicColourEmitter::render
     virtual void RenderDynamicParticleEmitter(const cDynamicColourEmitter* emitter);
