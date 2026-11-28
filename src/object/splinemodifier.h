@@ -77,6 +77,7 @@ public:
     cMultiSplineModifier(const tAddMultiSplineData& data, tInstanceRecord* instance);
     cMultiSplineModifier(cBxReplayFrame* data);
     virtual ~cMultiSplineModifier();
+    virtual const t4Matrix* getRootTransform(); // the first copy's
     const t4Matrix* getRootTransform(tInstanceRecord* instance);
     const t4Matrix* getAnimMats(tInstanceRecord* instance);
     int incFocusCount(tInstanceRecord* instance); // the new count
