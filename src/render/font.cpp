@@ -56,6 +56,18 @@ void cFont::loadFont(const char* fileName, int memFlags)
 INCLUDE_ASM("render/font", linkFont__5cFontPCci);
 
 INCLUDE_ASM("render/font", purge__5cFont);
+#ifdef SKIP_ASM
+// 87.46%: same behaviour, one store scheduled differently (see docs/problematic_functions.md).
+void cFont::purge()
+{
+    delete[] Glyphs;
+    Glyphs = 0;
+    NumGlyphs = 0;
+    if (TextureID >= 0) {
+        cGraphicsMan::TheGraphicsMan->RemoveTexture(TextureID);
+    }
+}
+#endif
 
 INCLUDE_ASM("render/font", downloadTexture__5cFontPC5SHAPE);
 

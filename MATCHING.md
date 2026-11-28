@@ -11,12 +11,12 @@ Snapshot as of 2026-11-28.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,414 | 22.60% |
-| Partial | 96 | 0.64% |
-| Not started | 11,597 | 76.77% |
+| Matching | 3,416 | 22.61% |
+| Partial | 97 | 0.64% |
+| Not started | 11,594 | 76.75% |
 | **Total** | **15,107** | |
 
-Code matched: 361,080 of 3,322,488 bytes (10.87%).
+Code matched: 361,232 of 3,322,488 bytes (10.87%).
 
 ## Per-file summary
 
@@ -104,6 +104,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerlist` | 13 | 0 | 4 | 17 |
 | `luno/lunotable` | 12 | 1 | 12 | 25 |
 | `object/effectmodifier` | 13 | 0 | 11 | 24 |
+| `render/font` | 12 | 1 | 8 | 21 |
 | `replay/playbackman` | 13 | 0 | 7 | 20 |
 | `ui/uidef` | 12 | 1 | 2 | 15 |
 | `ui/uistatestack` | 11 | 2 | 9 | 22 |
@@ -111,7 +112,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/dlmall` | 11 | 1 | 19 | 31 |
 | `fe/feasyncfile` | 12 | 0 | 2 | 14 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
-| `render/font` | 12 | 0 | 9 | 21 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
 | `ai/control/boardpresscontrol` | 11 | 0 | 6 | 17 |
 | `ai/control/wipeoutcontrol` | 10 | 1 | 5 | 16 |
@@ -141,6 +141,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/ssxapp` | 7 | 1 | 9 | 17 |
 | `scripter/scanimmgr` | 8 | 0 | 0 | 8 |
 | `scripter/scriptobj` | 8 | 0 | 0 | 8 |
+| `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `ai/focusbox` | 7 | 0 | 0 | 7 |
 | `be/beintecon` | 5 | 2 | 9 | 16 |
@@ -164,7 +165,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/texflipmodifier` | 5 | 1 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `sound/audiointerface` | 6 | 0 | 3 | 9 |
-| `visualfx/cutscenetransitionman` | 6 | 0 | 2 | 8 |
 | `visualfx/worldlightman` | 6 | 0 | 6 | 12 |
 | `worldpainter/worldpainterquery` | 6 | 0 | 105 | 111 |
 | `ai/airpredictor` | 5 | 0 | 4 | 9 |
@@ -8445,7 +8445,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/font`
 
-12 matching, 0 partial, 9 not started (21 total)
+12 matching, 1 partial, 8 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8461,6 +8461,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFont::righttext(float, float, char const *)` | Matching | 96.43% | 112 |
 | `cFont::vtextf(float, float, char const *, char *)` | Matching | 95.77% | 104 |
 | `cFont::~cFont(void)` | Matching | 94.44% | 72 |
+| `cFont::purge` | Partial | 87.46% | 96 |
 
 ### `render/graphicsman`
 
@@ -10127,16 +10128,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/cutscenetransitionman`
 
-6 matching, 0 partial, 2 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCutSceneTransitionMan::FindTVParameters` | Matching | 99.96% | 184 |
+| `cCutSceneTransitionMan::ForceToCutSceneMode` | Matching | 99.91% | 88 |
 | `cCutSceneTransitionMan::update` | Matching | 98.62% | 296 |
 | `cCutSceneTransitionMan::StartCutScene(float)` | Matching | 98.00% | 200 |
 | `cCutSceneTransitionMan::EndCutScene(float)` | Matching | 97.50% | 160 |
 | `cCutSceneTransitionMan::Pause(bool)` | Matching | 94.44% | 72 |
 | `cCutSceneTransitionMan::cCutSceneTransitionMan(int)` | Matching | 93.89% | 72 |
+| `cCutSceneTransitionMan::ForceToRegularMode` | Matching | 93.69% | 64 |
 
 ### `visualfx/fxloader`
 

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "visualfx/cutscenetransitionman.h"
+#include "render/graphicsman.h"
 #include "bx/appman.h"
 
 INCLUDE_ASM("visualfx/cutscenetransitionman", __22cCutSceneTransitionMani);
@@ -67,8 +68,27 @@ void cCutSceneTransitionMan::EndCutScene(float time)
 #endif
 
 INCLUDE_ASM("visualfx/cutscenetransitionman", ForceToRegularMode__22cCutSceneTransitionMan);
+#ifdef SKIP_ASM
+void cCutSceneTransitionMan::ForceToRegularMode()
+{
+    if (mCurrentState != kRegularMode) {
+        mCurrentState = kRegularMode;
+        cGraphicsMan::TheGraphicsMan->UnknownVirtual41(mRegularTVFormat);
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/cutscenetransitionman", ForceToCutSceneMode__22cCutSceneTransitionMan);
+#ifdef SKIP_ASM
+void cCutSceneTransitionMan::ForceToCutSceneMode()
+{
+    if (mCurrentState == kRegularMode) {
+        FindTVParameters();
+    }
+    mCurrentState = kCutSceneMode;
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual41(mCutSceneTVFormat);
+}
+#endif
 
 INCLUDE_ASM("visualfx/cutscenetransitionman", Pause__22cCutSceneTransitionManb);
 #ifdef SKIP_ASM

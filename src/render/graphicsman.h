@@ -195,7 +195,7 @@ public:
     virtual void UnknownVirtual38();
     virtual void UnknownVirtual39();
     virtual void unknownSlot40(int displayMode); // cVidEngine restores its saved mode with it
-    virtual void UnknownVirtual41(const tTVDisplayFormat& format); // slot 41: sets the TV format
+    virtual void UnknownVirtual41(const tTVDisplayFormat& format); // slot 41: sets the TV format (cCutSceneTransitionMan)
     virtual const tTVDisplayFormat& UnknownVirtual42(); // slot 42: the TV format in use
     virtual t4Matrix GetNetMatrix(); // slot 43 (PSP name)
     virtual void UnknownVirtual44();
