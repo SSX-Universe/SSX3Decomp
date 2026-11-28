@@ -12,6 +12,7 @@ class cUITextScroll : public cUIThing {
 public:
     void addUnicodeStringByID(unsigned int stringID);
     cFont* getFont();
+    void setInputMap(char map);
     void clearBuffer();
     unsigned short allocLine();
     void addUnicodeString(const unsigned short* text);
