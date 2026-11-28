@@ -256,6 +256,16 @@ void cMultiSplineModifier::setupOverlapSystem()
 #endif
 
 INCLUDE_ASM("object/splinemodifier", restoreOverlapSystem__20cMultiSplineModifier);
+#ifdef SKIP_ASM
+// Takes every copy but the first out of the collision tree.
+void cMultiSplineModifier::restoreOverlapSystem()
+{
+    for (int i = 1; i < NumModels; i++) {
+        nash::Node* node = reinterpret_cast<nash::Node*>(NodeInst[i]);
+        cObjectInterface::getNash()->remnode(nash::instance, node, Nodes[i].BoundBox);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", updateOverlapSystem__20cMultiSplineModifier);
 
