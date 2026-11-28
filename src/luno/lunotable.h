@@ -95,6 +95,7 @@ public:
         Type = kLunoVarFunc;
         return *this;
     }
+    void writeToReplayFrame(cBxReplayFrame* frame, const char* scriptBase) const;
     // Reads a saved value; a script function's chunk is saved as its offset from scriptBase.
     void readFromReplayFrame(cBxReplayFrame* frame, const char* scriptBase);
 

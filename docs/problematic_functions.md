@@ -650,3 +650,10 @@ offsettable first operand (`"o"(a)`), but then cWorldSphTree::IsInBoxTransformed
 97.74%: the non-volatile part causes that. `"o"` with volatile keeps IsInBoxTransformed matching and gets this
 function to 98.47% (only the 0.0f load position and one register differ). Also tried: -fforce-addr alone, a
 reference local for ZAxis, locals for the scaled vector, the difference, the dot product and the 0.0f.
+
+## luno::cLunoTable::writeToReplayFrame (luno/lunotable, 0x002257E0) - 98.86%
+
+- **Differs:** two callee-saved registers are swapped in the second loop: retail keeps the counter i in s5 and the
+  next entry pointer in s4; the compiled code has them the other way round. Everything else matches.
+- **Tried:** value as a reference or pointer local (needed to get from 88% to 98.86%), index and value locals in
+  either order, for and while forms, either increment order, one shared counter, indexing Entries by i.

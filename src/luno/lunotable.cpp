@@ -114,6 +114,45 @@ const luno::cLunoVar& luno::cLunoTable::get(const luno::cLunoVar& index) const
 INCLUDE_ASM("luno/lunotable", luno_cLunoTable_set);
 
 INCLUDE_ASM("luno/lunotable", writeToReplayFrame__CQ24luno10cLunoTableP14cBxReplayFramePCc);
+#ifdef SKIP_ASM
+// Saves the table's state, the number of entries in use, then each one's key and value.
+void luno::cLunoTable::writeToReplayFrame(cBxReplayFrame* frame, const char* scriptBase) const
+{
+    frame->write(reinterpret_cast<const char*>(Data), 8); // cLunoTableDataState and RefCount
+    int count = 0;
+    cLunoTableEntry* entry = Data->Entries;
+    for (int i = 0; i <= Data->Modulus; i++, entry++) {
+        if (entry->Value.Type != kLunoVarNil) {
+            count++;
+        }
+        for (cLunoTableEntry* next = entry->Next; next; next = next->Next) {
+            if (next->Value.Type != kLunoVarNil) {
+                count++;
+            }
+        }
+    }
+    frame->write(reinterpret_cast<const char*>(&count), sizeof(count));
+    if (count > 0) {
+        cLunoTableEntry* used = Data->Entries;
+        for (int i = 0; i <= Data->Modulus; i++, used++) {
+            cLunoVar& usedValue = used->Value;
+            if (used->Value.Type != kLunoVarNil) {
+                count--;
+                used->Index.writeToReplayFrame(frame, scriptBase);
+                usedValue.writeToReplayFrame(frame, scriptBase);
+            }
+            for (cLunoTableEntry* next = used->Next; next; next = next->Next) {
+                cLunoVar& nextValue = next->Value;
+                if (next->Value.Type != kLunoVarNil) {
+                    count--;
+                    next->Index.writeToReplayFrame(frame, scriptBase);
+                    nextValue.writeToReplayFrame(frame, scriptBase);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno10cLunoTableP14cBxReplayFramePCc);
 
@@ -129,7 +168,7 @@ luno::cLunoVar::~cLunoVar()
 }
 #endif
 
-INCLUDE_ASM("luno/lunotable", func_00225BE8);
+INCLUDE_ASM("luno/lunotable", writeToReplayFrame__CQ24luno8cLunoVarP14cBxReplayFramePCc);
 
 INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno8cLunoVarP14cBxReplayFramePCc);
 #ifdef SKIP_ASM
