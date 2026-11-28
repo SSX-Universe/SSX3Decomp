@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,795 | 25.12% |
+| Matching | 3,808 | 25.21% |
 | Partial | 79 | 0.52% |
-| Not started | 11,233 | 74.36% |
+| Not started | 11,220 | 74.27% |
 | **Total** | **15,107** | |
 
-Code matched: 432,752 of 3,330,556 bytes (12.99%).
+Code matched: 433,168 of 3,330,556 bytes (13.01%).
 
 ## Per-file summary
 
@@ -286,6 +286,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cInstanceNode_isMoveNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cInstanceNode_updateNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMenuItem_zeroValue` | 1 | 0 | 0 | 1 |
+| `_Unknown/cMoveNode_getTransformModifier` | 1 | 0 | 0 | 1 |
+| `_Unknown/cMoveNode_hasMaterialBlock` | 1 | 0 | 0 | 1 |
+| `_Unknown/cMoveNode_hasTextureMat` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_MAP_onMenuGainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_onMenuGainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_apply` | 1 | 0 | 0 | 1 |
@@ -327,11 +330,21 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cTypeObjNode_isType` | 1 | 0 | 0 | 1 |
 | `_Unknown/cTypeObjNode_shouldRebound` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIListBox_getType` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIListBox_setShadow` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIState_onInputAlways` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIText_getType` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIText_setShadow` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIText_setUnicode` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIText_setUseDisabledColour` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIText_setUseStaticColour` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_onInput` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_render2D` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_render3D` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_setActive` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_setCached` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_setEnabled` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_setStatic` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIThing_setVisible` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIThing_updateLocale` | 1 | 0 | 0 | 1 |
 | `_Unknown/cVisualEffect_deferredRender` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113A98` | 1 | 0 | 0 | 1 |
@@ -2170,15 +2183,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cMoveNode_getTransformModifier`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMoveNode::getTransformModifier(void) const` | Matching | 87.50% | 32 |
 
 ### `_Unknown/cMoveNode_hasMaterialBlock`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMoveNode::hasMaterialBlock(void) const` | Matching | 87.50% | 32 |
 
 ### `_Unknown/cMoveNode_hasTextureMat`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMoveNode::hasTextureMat(void) const` | Matching | 87.50% | 32 |
 
 ### `_Unknown/cMultiSplineModifier_getBoundBox`
 
@@ -3274,7 +3299,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIListBox_setShadow`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIListBox::setShadow(bool)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cUIListBox_setUseStaticColour`
 
@@ -3382,19 +3411,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIText_setShadow`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIText::setShadow(bool)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cUIText_setUnicode`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIText::setUnicode(bool)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cUIText_setUseDisabledColour`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIText::setUseDisabledColour(bool)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cUIText_setUseStaticColour`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIText::setUseStaticColour(bool)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cUIThing_ctor`
 
@@ -3478,11 +3523,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIThing_setActive`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::setActive(bool)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cUIThing_setCached`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::setCached(bool)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cUIThing_setColour`
 
@@ -3494,7 +3547,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIThing_setEnabled`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::setEnabled(bool)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cUIThing_setFocus`
 
@@ -3522,11 +3579,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIThing_setStatic`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::setStatic(bool)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cUIThing_setVisible`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIThing::setVisible(bool)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cUIThing_updateLocale`
 
