@@ -376,6 +376,27 @@ const t4Matrix* cMoveNode::getInstAnimMats(tInstanceRecord* instance)
 INCLUDE_ASM("object/movenode", func_00356128);
 
 INCLUDE_ASM("object/movenode", update__9cMoveNode);
+#ifdef SKIP_ASM
+void cMoveNode::update()
+{
+    if (Debounce > 0) {
+        Debounce--;
+    }
+    // Once nothing focuses on it, the node goes unless its script keeps it.
+    if (hasFocusCount() && getFocusCount() <= 0 && !runOnLoseFocusScript()) {
+        loseFocus();
+        return;
+    }
+    preUpdateModifierBlock();
+    if (updateNode()) {
+        postUpdateModifierBlock();
+        if (ModifierBlock && ModifierBlock->isComplete()) {
+            ModifierBlock->clearComplete();
+            expire(true);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/movenode", render__9cMoveNode);
 

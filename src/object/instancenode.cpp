@@ -74,9 +74,9 @@ bool cInstanceNode::runExpireScript()
 
 INCLUDE_ASM("object/instancenode", runOnLoseFocusScript__13cInstanceNode);
 #ifdef SKIP_ASM
-void cInstanceNode::runOnLoseFocusScript()
+bool cInstanceNode::runOnLoseFocusScript()
 {
-    cObjectInterface::runOnLoseFocusScript(Instance);
+    return cObjectInterface::runOnLoseFocusScript(Instance);
 }
 #endif
 
