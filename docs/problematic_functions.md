@@ -640,3 +640,10 @@ Tried (about 10): the palette as char, unsigned char, unsigned int or byte-quad 
 casts on both arguments, &palette[0], a palette size local, an image size local (much worse). UVScale needs
 a t2Vector local assigned member by member (matches).
 
+
+## cDebugFE::render (fe/debugfe, 0x0017FBF0), 91.24%
+`render__8cDebugFE`. Same behaviour. Only the clear colour differs: retail stores the tARGB temporary's zero channels
+with `sw zero`, reloads R into $f20 and uses it for all three tRGB channels and the later 0.0f arguments; ours keeps
+0.0f in a float register while building the temporaries. Tried: tRGB(tARGB(...)) with the by-reference tARGB
+constructor (the PSP's calls), an implicit conversion, tRGB(0, 0, 0) (82.59%), a named tARGB, assigning the four
+tARGB members in several orders (best 92.55%) and a separate tRGB local.

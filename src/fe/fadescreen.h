@@ -11,6 +11,7 @@ public:
     ~cFadeScreen() {}
     int loseFocus();
     void update();
+    int drawFade(); // nonzero while the fade hides the screen
 
     /* 0x04 */ float FadeTimer;
     /* 0x08 */ int IsEnding; // bool in the PSP build

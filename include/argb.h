@@ -22,6 +22,7 @@ struct tARGB {
 // A floating-point colour.
 struct tRGB {
     tRGB(float r, float g, float b) : R(r), G(g), B(b) {}
+    inline tRGB(const tARGB& argb); // drops the alpha
 
     /* 0x0 */ float R;
     /* 0x4 */ float G;
@@ -34,6 +35,13 @@ inline tARGB::tARGB(const tRGB& rgb)
     R = rgb.R;
     G = rgb.G;
     B = rgb.B;
+}
+
+inline tRGB::tRGB(const tARGB& argb)
+{
+    R = argb.R;
+    G = argb.G;
+    B = argb.B;
 }
 
 #endif /* ARGB_H */
