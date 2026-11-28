@@ -132,6 +132,49 @@ int cPathSys::getNearResetPaths(const t4Vector& position, cAIPath** paths, int m
 #endif
 
 INCLUDE_ASM("path/pathsys", getNearAIPaths__C8cPathSysRC8t4VectorPP7cAIPathib);
+#ifdef SKIP_ASM
+// Fills paths with up to maxPaths AI paths: first those position is within, then the nearest others.
+// With resetOnly, paths that aren't reset paths are left out of the first pass and ranked as taken.
+int cPathSys::getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxPaths, bool resetOnly) const
+{
+    int numWanted = NumAIPaths;
+    if (maxPaths <= numWanted) {
+        numWanted = maxPaths;
+    }
+    float distances[200];
+    int count = 0;
+    int i;
+
+    for (i = 0; i < NumAIPaths; i++) {
+        distances[i] = AIPaths[i].func_0026A9B0(position);
+        if (resetOnly && !AIPaths[i].IsResetPath) {
+            distances[i] = 1.0e37f; // taken
+        }
+        if (distances[i] == 0.0f) {
+            distances[i] = 1.0e37f;
+            paths[count] = &AIPaths[i];
+            count++;
+            if (count == numWanted) {
+                break;
+            }
+        }
+    }
+
+    for (; count < numWanted; count++) {
+        float nearestDistance = distances[0];
+        int nearest = 0;
+        for (i = 1; i < NumAIPaths; i++) {
+            if (distances[i] < nearestDistance) {
+                nearestDistance = distances[i];
+                nearest = i;
+            }
+        }
+        distances[nearest] = 1.0e37f;
+        paths[count] = &AIPaths[nearest];
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", getNearTrackPaths__C8cPathSysRC8t4VectorPP10cTrackPathi);
 #ifdef SKIP_ASM
