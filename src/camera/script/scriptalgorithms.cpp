@@ -42,6 +42,16 @@ INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A510);
 INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A868);
 
 INCLUDE_ASM("camera/script/scriptalgorithms", __24cScriptRelativeAlgorithm);
+#ifdef SKIP_ASM
+cScriptRelativeAlgorithm::cScriptRelativeAlgorithm()
+{
+    Position = t4Vector::Origin;
+    Roll = 0.0f;
+    Heading = 0.0f;
+    Pitch = 0.0f;
+    AlgorithmType = CAMERA_ALGORITHM_SCRIPT_RELATIVE;
+}
+#endif
 
 INCLUDE_RODATA("camera/script/scriptalgorithms", D_0045C718);
 
