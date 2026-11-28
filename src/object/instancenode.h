@@ -135,6 +135,7 @@ public:
     cInstanceNode(const int id, cBxReplayFrame* data);
     virtual ~cInstanceNode();
     virtual unsigned int getSectionId(); // cObjNode slot 11
+    virtual void update();              // cObjNode slot 2
 
     void setActiveNode(tInstanceRecord* instance);
     void clearActiveNode(tInstanceRecord* instance);
