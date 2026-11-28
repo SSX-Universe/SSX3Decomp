@@ -471,6 +471,46 @@ void cAvalanche::resolve(void* data)
 #endif
 
 INCLUDE_ASM("visualfx/avalanche", resolveDataPointers__10cAvalanche);
+#ifdef SKIP_ASM
+// Points the nodes at their records in the loaded data file, once per load.
+void cAvalanche::resolveDataPointers()
+{
+    if (m_avalancheList && m_filedata && !m_resolved) {
+        char* data = static_cast<char*>(m_filedata) + 8;
+        for (tAvalanche* avalanche = m_avalancheList; avalanche; avalanche = avalanche->m_next) {
+            for (tAvalancheNode* node = avalanche->m_nodeList; node; node = node->m_next) {
+                data += 4;
+                const float* start = reinterpret_cast<const float*>(data);
+                node->m_start = t4Vector(start[0], start[1], start[2], 1.0f);
+                data += 12;
+                if (node->m_historyDeleteable && node->m_history) {
+                    delete[] node->m_history;
+                }
+                node->m_history = reinterpret_cast<tAvalanchePackedFrameData*>(data);
+                node->m_historyDeleteable = 0;
+                data += static_cast<int>(node->m_life) * sizeof(tAvalanchePackedFrameData);
+            }
+            avalanche->m_numCollisions = *reinterpret_cast<unsigned short*>(data);
+            data += 2;
+            avalanche->m_numGroundCollisions = *reinterpret_cast<unsigned short*>(data);
+            data += 2;
+            for (int i = 0; i < avalanche->m_numCollisions; i++) {
+                avalanche->m_collisions[i].m_time = *reinterpret_cast<float*>(data);
+                avalanche->m_collisions[i].m_inst = 0;
+                data += 8;
+            }
+            for (int j = 0; j < avalanche->m_numGroundCollisions; j++) {
+                avalanche->m_groundCollisions[j].m_nodeId = *reinterpret_cast<unsigned short*>(data);
+                data += 2;
+                avalanche->m_groundCollisions[j].m_time = *reinterpret_cast<unsigned short*>(data);
+                data += 2;
+            }
+            avalanche->m_numCollisions = 0; // the loaded collisions are not used
+        }
+        m_resolved = true;
+    }
+}
+#endif
 
 INCLUDE_RODATA("visualfx/avalanche", D_00487538);
 

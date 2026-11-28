@@ -11,7 +11,19 @@ class cReplayFramePtr;
 
 // One node of an avalanche. Size 0x120; only what decompiled code uses is declared.
 struct tActiveAvalancheNode;
-struct tAvalanchePackedFrameData;
+// One packed frame of a node's history (PSP layout). Size 0xA.
+struct tAvalanchePackedFrameData {
+    /* 0x0 */ signed char m_x;
+    /* 0x1 */ signed char m_y;
+    /* 0x2 */ signed char m_z;
+    /* 0x3 */ unsigned char m_r;
+    /* 0x4 */ unsigned char m_g;
+    /* 0x5 */ unsigned char m_b;
+    /* 0x6 */ signed char m_rx;
+    /* 0x7 */ signed char m_ry;
+    /* 0x8 */ signed char m_rz;
+    /* 0x9 */ unsigned char m_rs;
+};
 
 // What a node's history gives for one moment. No PSP name.
 struct tUnknownAvalancheFrameData {
@@ -24,7 +36,8 @@ struct tAvalancheNode {
     void calculate(tAvalanche* avalanche);
     unsigned short getBaseType() const { return m_baseType; }
 
-    /* 0x000 */ char Unknown000[0xF0]; // m_data, m_start
+    /* 0x000 */ char Unknown000[0xE0]; // m_data
+    /* 0x0E0 */ t4Vector m_start;
     /* 0x0F0 */ unsigned short m_baseType;
     /* 0x0F2 */ unsigned char m_hasEmitter;
     /* 0x0F3 */ unsigned char m_historyDeleteable;
@@ -84,6 +97,12 @@ struct tAvalancheGroundCollision {
     /* 0x2 */ unsigned short m_nodeId;
 };
 
+// A node's collision with an instance (PSP layout). Size 0x8.
+struct tAvalancheCollision {
+    /* 0x0 */ float m_time;
+    /* 0x4 */ tInstanceRecord* m_inst;
+};
+
 // One avalanche: a list of nodes. Only what decompiled code uses is declared.
 struct tAvalanche {
     void calculate();
@@ -94,7 +113,7 @@ struct tAvalanche {
     /* 0x8 */ tAvalanche* m_next;
     /* 0x00C */ unsigned short m_numCollisions;
     /* 0x00E */ unsigned short m_numGroundCollisions;
-    /* 0x010 */ char Unknown010[0x100]; // m_collisions[32]
+    /* 0x010 */ tAvalancheCollision m_collisions[32];
     /* 0x110 */ tAvalancheGroundCollision m_groundCollisions[64];
 };
 
