@@ -3,6 +3,52 @@
 #include "path/pathsys.h"
 
 INCLUDE_ASM("path/basepath", initPath__5cPathPc);
+#ifdef SKIP_ASM
+// The data starts with a list of extra blocks (type, size, contents), then the counts, the start point and
+// bounds, and the nodes and events.
+int cPath::initPath(char* data)
+{
+    char* start = data;
+    unknownSlot3();
+    int numBlocks;
+    pathREAD_tInt32(&numBlocks, data);
+    data += 4;
+    for (int i = 0; i < numBlocks; i++) {
+        int type;
+        int size;
+        pathREAD_tInt32(&type, data);
+        data += 4;
+        pathREAD_tInt32(&size, data);
+        data += 4;
+        unknownSlot4(data, type, size);
+        data += size;
+    }
+    int value;
+    pathREAD_tInt32(&value, data);
+    data += 4;
+    NumNodes = value;
+    pathREAD_tInt32(&value, data);
+    data += 4;
+    NumEvents = value;
+    pathREAD_t3Vector(&Start, data);
+    data += sizeof(t3Vector);
+    pathREAD_t3Vector(&MinBound, data);
+    data += sizeof(t3Vector);
+    pathREAD_t3Vector(&MaxBound, data);
+    data += sizeof(t3Vector);
+    Nodes = reinterpret_cast<tPathNode*>(data);
+    for (int i = 0; i < NumNodes; i++) {
+        populateNode(data, &Nodes[i]);
+        data += sizeof(tPathNode);
+    }
+    Events = reinterpret_cast<tPathEventNode*>(data);
+    for (int i = 0; i < NumEvents; i++) {
+        populateEvent(data, &Events[i]);
+        data += sizeof(tPathEventNode);
+    }
+    return data - start;
+}
+#endif
 
 INCLUDE_ASM("path/basepath", populateNode__5cPathPcPQ25cPath9tPathNode);
 #ifdef SKIP_ASM

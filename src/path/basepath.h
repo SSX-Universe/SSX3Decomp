@@ -59,8 +59,8 @@ public:
     // Collects the events between two distances along the path; returns how many.
     virtual int getEventsInRange(float start, float end, tPathEventNode* events, int maxEvents);
     virtual void unknownSlot2();
-    virtual void unknownSlot3();
-    virtual void unknownSlot4();
+    virtual void unknownSlot3(); // called before the data is read
+    virtual void unknownSlot4(char* data, int type, int size); // reads one extra block of the data
 
     // The sum of the segments' lengths.
     float getLength() const;
@@ -68,11 +68,13 @@ public:
     // How far position is from the path's bounds, 0 inside them (unnamed; see docs/unnamed_symbols.md).
     float func_0026A9B0(const t4Vector& position) const;
 
-    /* 0x00 */ char Unknown00[0x8];
+    /* 0x00 */ int NumEvents;
+    /* 0x04 */ tPathEventNode* Events;
     /* 0x08 */ int NumNodes;
-    /* 0x0C */ char Unknown0C[0xC];
+    /* 0x0C */ t3Vector Start;
     /* 0x18 */ tPathNode* Nodes;
-    /* 0x1C */ char Unknown1C[0x18];
+    /* 0x1C */ t3Vector MinBound;
+    /* 0x28 */ t3Vector MaxBound;
     /* 0x34 */ // vtable pointer
 };
 
