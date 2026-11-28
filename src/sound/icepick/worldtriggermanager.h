@@ -24,6 +24,21 @@ struct tTriggerType {
     /* 0xC */ int m_DuckAmbientAudio;
 };
 
+// A banked trigger's settings (no source name; 0x18 bytes in the file).
+struct tUnknownBankedTriggerType : public tTriggerType {
+    /* 0x10 */ int Patch;
+    /* 0x14 */ int Instance;
+};
+
+// A random trigger's settings: one patch and four instances with their weights (no source name; 0x38 bytes
+// in the file).
+struct tUnknownRandomTriggerType : public tTriggerType {
+    /* 0x10 */ int Patch;
+    /* 0x14 */ int Instance[4];
+    /* 0x24 */ int Weight[4]; // the last one isn't read: the last instance takes what is left
+    /* 0x34 */ int WeightRange; // the random roll's range
+};
+
 // The start of the trigger settings file; the trigger types follow it (PSP name). Size 0xC.
 struct tTriggerTypeFileHeader {
     /* 0x0 */ char m_cEndian; // 0 for a file this build can read
