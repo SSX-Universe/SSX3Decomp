@@ -133,7 +133,8 @@ public:
     virtual ~cRiderAnimBase();
     // Advances one playing sequence by time (the PSP name and signature; cRiderAnim overrides it).
     virtual void updateRule(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    virtual void unknownSlot3();
+    // Reacts to a sequence that has reached its end (the PSP name; cRiderAnim overrides it).
+    virtual void expireRule(cAnimSequencer* sequencer, cAnimSequence* sequence);
     virtual tGameAnimDataID mapAIDToGAD(tAIAnimID anim) const;
     float getAIAnimDuration(tAIAnimID anim) const;
     float getAIAnimEventTime(tAIAnimID anim, int tag) const;
