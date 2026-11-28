@@ -21,6 +21,9 @@ struct cLightHalo {
 // Draws the lens halos. Only the members used by decompiled code are declared.
 class cLensFxMan {
 public:
+    cLensFxMan();
+    virtual ~cLensFxMan();
+
     void Reset(int view);
     void AddHalo(tHaloRecord* halo, int view);
     void AddLightHalos(const tHaloRecord** halos, int numHalos, GMClipCodes clipCodes, int view);
@@ -28,6 +31,15 @@ public:
     /* 0x00 */ char Unknown00[0x60]; // mViewInfo
     /* 0x60 */ int mNumHalo[2];      // halos queued per view; a single int in the PSP build
     /* 0x68 */ cLightHalo mLightHalo[2][256]; // [view][halo]
+    /* 0x6068 */ char Unknown6068[0x434];
+    // vtable pointer at 0x649C
+};
+
+// The PS2's lens effects (cPSPLensFxMan in the PSP build).
+class cPS2LensFxMan : public cLensFxMan {
+public:
+    cPS2LensFxMan();
+    virtual ~cPS2LensFxMan();
 };
 
 #endif /* VISUALFX_LENSFX_H */
