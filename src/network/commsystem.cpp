@@ -254,4 +254,14 @@ void cCommSystem::netConnFailed(int error)
 #endif
 
 INCLUDE_ASM("network/commsystem", netConnLocalAddr__11cCommSystemPUi);
+#ifdef SKIP_ASM
+void cCommSystem::netConnLocalAddr(unsigned int* address)
+{
+    *address = 0;
+    unsigned int status = NetConnStatus(0x61646472, 0, 0); // 'addr'
+    if (status & 0xFFFFFF00) { // the last byte alone is not a real address yet
+        *address = status;
+    }
+}
+#endif
 
