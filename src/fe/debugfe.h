@@ -81,6 +81,12 @@ public:
 class cDebugLobbyScreen : public cDebugScreen {
 public:
     cDebugLobbyScreen();
+    void func_0017E030(const char* first, const char* second); // closes every menu, then passes both texts on
+
+    // What AccountDetailsMenu runs when its item is chosen (name from the mangled template argument).
+    struct OnCreate {
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
     void func_0017E558(); // closes every menu and opens the one at 0x1044
 
     // What AbortMenu runs when its item is chosen (name from the mangled template argument).
@@ -98,6 +104,20 @@ public:
     virtual tMIR onCommand(cMenuItem* item, int command);
 
     /* 0x130 */ TCallback Callback;
+};
+
+// A menu with two text items for an account's details (name from the mangled symbols). Only the callback and
+// the two text items are declared.
+template <class TCallback>
+class AccountDetailsMenu : public cMenu {
+public:
+    AccountDetailsMenu(const TCallback& callback);
+    virtual tMIR onCommand(cMenuItem* item, int command);
+
+    /* 0x130 */ TCallback Callback;
+    /* 0x134 */ char Unknown134[0x34];
+    /* 0x168 */ cTextMenuItem FirstItem;
+    /* 0x194 */ cTextMenuItem SecondItem;
 };
 
 // The debug front end. Only the members used by decompiled code are declared.
