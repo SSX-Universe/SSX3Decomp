@@ -16,7 +16,13 @@ struct tBoardWakeVertex {
     /* 0x10 */ char Unknown10[0x20];
 };
 
-struct tWakeLine;
+// One segment line of a wake (PSP names; five velocities on the PS2, four on the PSP). Size 0x70.
+struct tWakeLine {
+    /* 0x00 */ t4Vector mVel[5];
+    /* 0x50 */ t4Vector mAngleCorrection;
+    /* 0x60 */ float mExtraInitalVelocityFactor;
+    /* 0x64 */ float mAge;
+};
 
 // The snow spray behind a board (PSP names). The PS2 has five vertex strips (four on the PSP). Its pointer to
 // the shared cRider is at 0x0. Only the members used by decompiled code are declared.
@@ -36,6 +42,7 @@ public:
     };
 
     void reset();
+    t4Vector GetChunkySprayVelocity();
 
     /* 0x04 */ int mNumWakeLines;
     /* 0x08 */ int mCurrentWakeLine;
