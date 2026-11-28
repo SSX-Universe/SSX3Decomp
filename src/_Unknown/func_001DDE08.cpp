@@ -1,6 +1,9 @@
 #include "common.h"
+#include "fe/fememcard.h"
 
-INCLUDE_ASM("_Unknown/func_001DDE08", func_001DDE08__Fv);
+INCLUDE_ASM("_Unknown/func_001DDE08", hideDeleteButton__10cFEMemCardb);
 #ifdef SKIP_ASM
-void func_001DDE08() {}
+void cFEMemCard::hideDeleteButton(bool hide)
+{
+}
 #endif

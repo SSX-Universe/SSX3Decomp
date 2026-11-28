@@ -599,9 +599,11 @@ void cFEMemCard::onGainFocus(cUIState* pPrevState)
 }
 #endif
 
-INCLUDE_ASM("fe/fememcard", func_001D9878__Fv);
+INCLUDE_ASM("fe/fememcard", onLoseFocus__10cFEMemCardP8cUIState);
 #ifdef SKIP_ASM
-void func_001D9878() {}
+void cFEMemCard::onLoseFocus(cUIState* pNextState)
+{
+}
 #endif
 
 INCLUDE_ASM("fe/fememcard", displayFileOK__10cFEMemCard);

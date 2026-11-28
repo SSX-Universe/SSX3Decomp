@@ -8060,7 +8060,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DDDE0()` | Matching | 100.00% | 8 |
+| `cFEMemCard::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DDDE8`
 
@@ -8100,7 +8100,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DDE08()` | Matching | 100.00% | 8 |
+| `cFEMemCard::hideDeleteButton(bool)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DDE10`
 
@@ -8108,7 +8108,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DDE10()` | Matching | 100.00% | 8 |
+| `cFEMemCard::hideMainButton(bool, bool)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DDE18`
 
@@ -22188,7 +22188,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003A5AA8()` | Matching | 100.00% | 8 |
+| `cUIState::onCreateScreen` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003A5B48`
 
@@ -24571,7 +24571,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_001D93D0()` | Matching | 100.00% | 8 |
 | `cFEMemCard::onLoseTransition` | Matching | 100.00% | 16 |
 | `cFEMemCard::triggerArrowPulse(char const *, char const *)` | Matching | 100.00% | 136 |
-| `func_001D9878()` | Matching | 100.00% | 8 |
+| `cFEMemCard::onLoseFocus(cUIState *)` | Matching | 100.00% | 8 |
 | `cFEMemCard::callbackCardsChecked` | Matching | 99.96% | 224 |
 | `cFEMemCard::callbackWriteUpdate(int)` | Matching | 99.90% | 120 |
 | `cFEMemCard::callbackReadSuccess` | Matching | 99.78% | 288 |

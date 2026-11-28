@@ -27,6 +27,8 @@ public:
     virtual void onDestroyScreen();
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
     virtual void onGainFocus(cUIState* pPrevState);
+    virtual void onLoseFocus(cUIState* pNextState);
+    virtual void onMenuGainFocus(cUIGroup* group);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 
     // Slots 25-47 of the retail vtable (0x46C980). Slots whose signature isn't needed yet are placeholders;
@@ -44,8 +46,8 @@ public:
     virtual void triggerDisplayState(int state);
     virtual void getPopup(unsigned short* message, bool a, bool b, int c, bool d, bool e);
     virtual void hideActionButtons(bool hide); // slot 37
-    virtual void unknownSlot38();
-    virtual void unknownSlot39();
+    virtual void hideDeleteButton(bool hide); // slot 38
+    virtual void hideMainButton(bool hide, bool other); // slot 39
     virtual void exit();
     virtual void cancel();
     virtual bool displayFileOK();
