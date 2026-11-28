@@ -237,7 +237,8 @@ public:
 
     virtual ~cChunkResolve() {}
     virtual void init();
-    virtual char* resolve();
+    // Resolves one loaded resource's data in place; returns the data to cache.
+    virtual char* resolve(eBxStreamDataType type, tResourceID id, char* data);
     virtual char* unresolve(eBxStreamDataType type, tResourceID id, char* data);
     virtual bool resolveModel(tModelRecord* model);
     virtual bool resolveModelHeirarchy(tModelRecord* model);

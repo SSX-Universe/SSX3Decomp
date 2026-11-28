@@ -448,6 +448,26 @@ INCLUDE_ASM("world/worldcache", func_003A89C8);
 INCLUDE_ASM("world/worldcache", addBxStreamDataTest__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDUi);
 
 INCLUDE_ASM("world/worldcache", addBxStreamDataSubmit__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDPc);
+#ifdef SKIP_ASM
+void cWorldCache::addBxStreamDataSubmit(unsigned int page, eBxStreamDataType type, tResourceID id, char* data)
+{
+    unsigned int index = id.m_Index;
+    cWorldCacheTable* table;
+    if (id.m_Section == 0xFF) {
+        table = m_pSharedCacheTable;
+    } else {
+        table = m_pSectionCacheTable[id.m_Section];
+    }
+    m_HullPages[page].mp_Page->add(type, id);
+
+    if (data == cStreamMan::NULLCHUNK()) {
+        mp_ChunkResolve->resolve(type, id, 0);
+    } else {
+        data = mp_ChunkResolve->resolve(type, id, data);
+    }
+    table->set(type, index, data);
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", removeBxStreamData__11cWorldCacheUi17eBxStreamDataTypeG11tResourceID);
 #ifdef SKIP_ASM

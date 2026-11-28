@@ -105,6 +105,11 @@ public:
     ~cWorldCacheTable();
 
     static void* TAG24toADD32(int tag) { return reinterpret_cast<void*>(tag << 2); }
+    static int ADD32toTAG24(int address) { return address >> 2; }
+    void set(eBxStreamDataType type, unsigned int index, char* data)
+    {
+        m_pCacheTable[type].m_pDataTag[index].m_bfuiMemLoc = ADD32toTAG24(reinterpret_cast<int>(data));
+    }
     void* get(eBxStreamDataType type, unsigned int index)
     {
         int tag = m_pCacheTable[type].m_pDataTag[index].m_bfuiMemLoc;
@@ -150,6 +155,13 @@ public:
     cHullPage(const tBxBSPHull* bspHull);
     ~cHullPage();
     unsigned int getNumEntry() const { return m_uiCurrentPageEntry; }
+    void add(eBxStreamDataType type, tResourceID id)
+    {
+        m_pPageEntries[m_uiCurrentPageEntry].m_uiType = type;
+        m_pPageEntries[m_uiCurrentPageEntry].m_uiSectionID = id.m_Section;
+        m_pPageEntries[m_uiCurrentPageEntry].m_uiGUID = id.m_Index;
+        m_uiCurrentPageEntry++;
+    }
     void getEntry(unsigned int index, eBxStreamDataType& type, tResourceID& id)
     {
         type = static_cast<eBxStreamDataType>(m_pPageEntries[index].m_uiType);
@@ -239,6 +251,8 @@ public:
     void activateSectionMem(unsigned int section, eWorldBlockMemType type);
     void purgePage(unsigned int page);
     void removeBxStreamData(unsigned int page, eBxStreamDataType type, tResourceID id);
+    // Records a streamed resource on its page and caches it, resolving it unless it is the null chunk.
+    void addBxStreamDataSubmit(unsigned int page, eBxStreamDataType type, tResourceID id, char* data);
     void flushPage(unsigned int page);
     void signalPageLoadComplete(unsigned int uiPage);
     void setPageLock(unsigned int page, bool lock);
