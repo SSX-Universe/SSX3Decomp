@@ -44,6 +44,12 @@ INCLUDE_ASM("be/beintreward", func_00157080);
 INCLUDE_ASM("be/beintreward", func_00157210);
 
 INCLUDE_ASM("be/beintreward", getTotalNumPosters__C18cBERewardInterface);
+#ifdef SKIP_ASM
+int cBERewardInterface::getTotalNumPosters() const
+{
+    return getDB()->mNumPosters;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getTotalNumTradingCards__C18cBERewardInterface);
 
