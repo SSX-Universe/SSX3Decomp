@@ -6,7 +6,9 @@
 <unit> is the source path without .cpp (e.g. main/visualeffectsmenu). Every yaml segment from <start> up to
 (not including) <end> must be an `_Unknown` cpp unit. Their INCLUDE_ASM lines, and any C++ under them, are
 concatenated in address order into src/<unit>.cpp (an empty "//Known file in project" placeholder is
-replaced; an existing file refuses). The units' #include lines are merged at the top. Run
+replaced). With --append, <unit> must be the yaml unit just before <start>: the units are added to its end
+(for a file whose global constructor stubs show it runs on through them). The units' #include lines are
+merged at the top. Run
 `python3 configure.py -c` afterwards and check verify_build.sh.
 
 Evidence first: the start is usually the file's first function (its PSP object's first function), the end the
@@ -44,7 +46,16 @@ def main():
     if not picked or picked[0][1] != start:
         sys.exit("no _Unknown unit starts exactly at the start address")
     target = os.path.join(ROOT, "src", unit + ".cpp")
-    if os.path.exists(target) and open(target).read().strip() not in ("", PLACEHOLDER):
+    append = "--append" in sys.argv
+    if append:
+        prev = None
+        for l in lines[:first[0]]:
+            m = seg.match(l)
+            if m:
+                prev = (m.group(3), (m.group(4) or "").split()[0] if m.group(4) else "")
+        if prev != ("cpp", unit):
+            sys.exit(f"--append: the segment before 0x{start:08X} is {prev}, not {unit}")
+    elif os.path.exists(target) and open(target).read().strip() not in ("", PLACEHOLDER):
         sys.exit(f"{target} already has content")
     includes, bodies = [], []
     for _, _, name in picked:
@@ -56,14 +67,21 @@ def main():
         bodies.append(body.replace(f'INCLUDE_ASM("{name}",', f'INCLUDE_ASM("{unit}",'))
     if '#include "common.h"' in includes:
         includes.remove('#include "common.h"')
-    text = "\n".join(['#include "common.h"'] + includes) + "\n\n" + "\n\n".join(bodies) + "\n"
-    print(f"{len(picked)} units 0x{start:08X}-0x{end:08X} -> {unit}")
+    if append:
+        old = open(target).read()
+        missing = [i for i in includes if i not in old]
+        if missing:
+            old = old.replace('#include "common.h"\n', '#include "common.h"\n' + "\n".join(missing) + "\n", 1)
+        text = old.rstrip("\n") + "\n\n" + "\n\n".join(bodies) + "\n"
+    else:
+        text = "\n".join(['#include "common.h"'] + includes) + "\n\n" + "\n\n".join(bodies) + "\n"
+    print(f"{len(picked)} units 0x{start:08X}-0x{end:08X} -> {unit}" + (" (appended)" if append else ""))
     if not apply:
         return
     keep = {i for i, _, _ in picked}
     out = []
     for i, l in enumerate(lines):
-        if i == first[0]:
+        if i == first[0] and not append:
             out.append(f"{first[1]}- [0x{start - DELTA:x}, cpp, {unit}]")
         elif i not in keep:
             out.append(l)
