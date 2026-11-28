@@ -49,6 +49,7 @@ public:
     void setUIData(tUIBaseObject* data);
     virtual void setFocus(bool focus);
     virtual void render2D(float x, float y);
+    virtual char getType();
     void setInputMap(char map);
     void setScrollableMenu(unsigned char numItems);
     void setSelectedByIndex(unsigned char index);
