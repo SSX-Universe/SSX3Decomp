@@ -55,6 +55,7 @@ public:
     static void callbackSaveSuccess();
     static void callbackCardsChecked();
     static void callbackFileNotFound();
+    static void callbackSaveFileCorrupt();
     static void callbackFileExists();
     static bool callbackWriteUpdate(int size);
     bool onLoseTransition();

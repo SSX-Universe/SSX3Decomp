@@ -12,6 +12,7 @@
 #include "replay/replay.h"
 #include "be/be.h"
 #include "be/beintsavefile.h"
+#include "util/bxustr.h"
 #include "fe/felocale.h"
 
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei12tOVStateEnum);
@@ -138,6 +139,24 @@ INCLUDE_ASM("fe/fememcard", callbackConfirmNoCards__10cFEMemCard);
 INCLUDE_ASM("fe/fememcard", callbackFileCorrupt__10cFEMemCard);
 
 INCLUDE_ASM("fe/fememcard", callbackSaveFileCorrupt__10cFEMemCard);
+#ifdef SKIP_ASM
+// Shows the "corrupt save file" message, naming the memory card it is on.
+// 95.77%: the locale-call register pattern (see docs/problematic_functions.md).
+void cFEMemCard::callbackSaveFileCorrupt()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+    unsigned short deviceName[256];
+    manager->getDeviceNumberString(deviceName, manager->mSelectedDevice);
+    mInstance->mPopupType = 13;
+    sprintf(message, SSXApp->getFELocale()->getString("kT_MEMCorruptSavePS2"), deviceName);
+    mInstance->getPopup(message, false, false, 0, true, false);
+    mInstance->mStatusPopup->setDefaultButton(1);
+    if (message != 0) {
+        delete[] message;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackFileNotFound__10cFEMemCard);
 #ifdef SKIP_ASM
