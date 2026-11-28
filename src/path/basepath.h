@@ -62,6 +62,9 @@ public:
     virtual void unknownSlot3(); // called before the data is read
     virtual void unknownSlot4(char* data, int type, int size); // reads one extra block of the data
 
+    // The direction of travel at a distance along the path.
+    t4Vector getPathHeading(float distance);
+
     // The sum of the segments' lengths.
     float getLength() const;
 

@@ -205,7 +205,9 @@ public:
     /* 0x470 */ float PostFinishSec; // negative until the rider has finished (PSP 0x1080)
     /* 0x474 */ char Unknown474[0xC];
     /* 0x480 */ bool DidNotFinish;
-    /* 0x484 */ char Unknown484[0x3C];
+    /* 0x484 */ char Unknown484[0xC];
+    /* 0x490 */ t4Vector Unknown490; // where cResetControl puts the rider back
+    /* 0x4A0 */ char Unknown4A0[0x20];
     /* 0x4C0 */ float Unknown4C0; // distance along the AI path
     /* 0x4C4 */ float Unknown4C4; // the computer looks for path events up to 50 past this
     /* 0x4C8 */ char Unknown4C8[0x8];
@@ -276,6 +278,8 @@ public:
     void updateDangerLevel();
     void quitEvent();
     void putAt(const t4Vector& position, const t4Vector& direction, float speed, tAIAnimID anim);
+    void cleanupAfterPutAt(bool reset);
+    void switchToResetPath();
     void putAtStartpoint(int index, tPathStartType type);
     void updateLegIK();
     float getTotalPathDistance() const;

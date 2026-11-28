@@ -5,6 +5,12 @@
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "visualfx/transitions.h"
+#include "ai/ridermetrix.h"
+#include "be/be.h"
+#include "be/beintnewrace.h"
+#include "path/basepath.h"
+#include "path/pathsys.h"
+#include "eamath.h"
 
 INCLUDE_ASM("ai/control/resetcontrol", gainFocus__13cResetControl13eControlState);
 #ifdef SKIP_ASM
@@ -27,6 +33,38 @@ void cResetControl::gainFocus(eControlState prev)
 #endif
 
 INCLUDE_ASM("ai/control/resetcontrol", update__13cResetControlRC9tResetCmd);
+#ifdef SKIP_ASM
+// Runs the fade: halfway through, the rider is put back on the reset path; at the end it rides on.
+void cResetControl::update(const tResetCmd& cmd)
+{
+    float lastPercent = FadePercent;
+    FadePercent = rateslide(lastPercent, 1.0f, TimeWarp * (1.5f * (1.0f / 60.0f)));
+    if (lastPercent <= 0.5f && FadePercent > 0.5f) {
+        switchToResetPath();
+        const t4Vector& heading = AIPath->getPathHeading(Unknown4C4);
+        float speed = 200.0f;
+        if (cBE::getBE()->getInterface(kInt_Newrace) && cBENewRaceInterface::newRace.cGameEvent == 2) {
+            speed = 1000.0f;
+        }
+        putAt(Unknown490, heading, speed, static_cast<tAIAnimID>(0x11F)); // no PSP name for the anim
+        cleanupAfterPutAt(true);
+        if (IsAutoReset) {
+            flagEventBoostPowerUp(RiderMetrix->evReset(false), 1);
+        } else {
+            flagEventBoostPowerUp(RiderMetrix->evReset(true), 1);
+        }
+    }
+    if (FadePercent == 1.0f) {
+        if (shouldTransition()) {
+            SSXApp->getGame()->getTransitionMan(ViewIndex)->EndTransition();
+        }
+        RiderMetrix->evTakeoff(false, false);
+        RiderAnim->getCurrentAnimSequence(static_cast<tAIAnimSequencerID>(2))->setTimeScale(1.0f);
+        setControlState(static_cast<eControlState>(4));
+        setMotionState(static_cast<eMotionState>(1));
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/control/resetcontrol", shouldTransition__13cResetControl);
 #ifdef SKIP_ASM
