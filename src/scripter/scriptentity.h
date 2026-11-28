@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "inseq/scriptplayermain.h"
+#include "inseq/inseq.h"
 
 class cScriptPlayerEntity;
 class cScriptPlayerChannel;
@@ -37,9 +38,9 @@ struct tInSeqEntityHeader {
 
 // One channel of a scripted entity's data. The virtual order is the PSP build's; the parameters of the first
 // three aren't confirmed, and only the slots up to GetCustom are declared.
-class cScriptPlayerChannel {
+class cScriptPlayerChannel : public cScriptMemOp {
 public:
-    /* 0x0 */ char Unknown0[0x4];
+    // The empty base takes 4 bytes at 0x0.
     // vtable pointer at 0x4
     virtual bool Play();
     virtual void Stop();
