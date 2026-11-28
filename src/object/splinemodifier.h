@@ -7,6 +7,7 @@
 #include "argb.h"
 
 struct tInstanceRecord;
+struct tIntersectInfo;
 class cBxReplayFrame;
 
 // The part of a spline modifier saved in replays (PSP layout; PS2 bools are 4 bytes). Size 0x50.
@@ -23,6 +24,8 @@ struct cSplineModifierState {
     /* 0x40 */ bool Complete;
     /* 0x44 */ bool Start;
     /* 0x48 */ bool RootTransformDirty;
+
+    float getVelocity() const { return Velocity; }
 };
 
 // What a script asks for to move copies of a model along a spline (PSP layout). Size 0x34.
@@ -110,6 +113,7 @@ public:
     void signal(int signal, float value);
     void setSpeed(float speed);
     void writeToReplayFrame(cBxReplayFrame* data);
+    void updateIntersectInfo(tIntersectInfo& info);
 
     /* 0x04 */ char Unknown04[0xC];
     /* 0x10 */ cSplineModifierState State;

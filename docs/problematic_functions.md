@@ -544,3 +544,9 @@ chained assignment, t4Vector constructor, a box or matrix reference, an instance
 copy assignment, ++i. The tail needed t3Vector::operator=(const t4Vector&) (the PSP calls
 t3Vector::operator=(const t3vect&) there).
 
+
+## object/splinemodifier: `updateIntersectInfo__15cSplineModifierR14tIntersectInfo` (98.59%)
+
+Behaves like retail. The registers holding yaw and the slope expression are swapped, and the two sq stores of
+the Transform * angVel copy come in the other order. Tried: slope in a local, reversed multiply, pitch computed
+first, either zero-init form, a t2Vector pair, no offset local, a separate result vector.

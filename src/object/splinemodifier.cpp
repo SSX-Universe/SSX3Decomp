@@ -9,6 +9,7 @@
 #include "intersect/bxnash.h"
 #include "eamath.h"
 #include "render/graphicsman.h"
+#include "intersect/intersectinfo.h"
 
 INCLUDE_ASM("object/splinemodifier", func_00359460);
 
@@ -95,6 +96,33 @@ void cSplineModifier::update()
 INCLUDE_ASM("object/splinemodifier", updateRootTransform__15cSplineModifier);
 
 INCLUDE_ASM("object/splinemodifier", updateIntersectInfo__15cSplineModifierR14tIntersectInfo);
+#ifdef SKIP_ASM
+// 98.59%: two float registers swapped and one vector copy pair in the other order (see
+// docs/problematic_functions.md).
+// Adds the motion of the spline at the hit point to the hit's velocity and spin.
+void cSplineModifier::updateIntersectInfo(tIntersectInfo& info)
+{
+    cSplineModifierState& state = State;
+    if (state.Start && !state.Complete) {
+        float pitch, yaw;
+        yaw = pitch = 0.0f;
+        if (EA::Math::fAbs(Dir.x) > 0.00001f) {
+            yaw = -X2 / (X2 + Y2) * (DDir.y / Dir.x - Dir.y * DDir.x / X2);
+            pitch = 1.0f / EA::Math::fSqrt(X2 + Y2) * (DDir.z - Dir.z * (DDir.x + DDir.y) / (X2 + Y2));
+        }
+        t4Vector velocity = !Dir * state.Velocity;
+        t4Vector angVel;
+        angVel.x = 0.0f;
+        angVel.z = yaw * State.Velocity;
+        angVel.y = pitch * State.Velocity;
+        angVel.w = 0.0f;
+        angVel = Transform * angVel;
+        t4Vector offset = info.Ipos - Pos;
+        info.Ivel += velocity + offset % angVel;
+        info.Iangvel += angVel;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", signal__15cSplineModifierif);
 #ifdef SKIP_ASM
