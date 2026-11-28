@@ -6660,6 +6660,7 @@ _19cBEMissionInterface$instance = 0x004A1238;
 _17cBEScoreInterface$instance = 0x004A1248;
 _22cBEAggressionInterface$instance = 0x004A124C;
 _8cBEState$pBE = 0x004A1250; // size:0x4
+_16cBEPostRaceState$instance = 0x004A1254; // size:0x4
 _15cBEPreRaceState$instance = 0x004A1258; // size:0x4
 _18cBERewardInterface$instance = 0x004A1264; // size:0x4
 _19cFEStateProfileLoad$mScreenAction = 0x004A15E8;
