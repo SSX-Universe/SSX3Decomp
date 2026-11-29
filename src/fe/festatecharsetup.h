@@ -6,6 +6,11 @@
 #include "ui/uiicon.h"
 
 class cUIText;
+class cTextureElement;
+
+// Sizes a bar picture to scale times its texture's part of a 256 pixel page, or hides it without a
+// texture (unnamed).
+void func_00183D08(cUIThing* thing, const cTextureElement* element, float scale);
 
 // The cheat character select screen. PSP member names; the PS2 has room for 30 characters (82 in the PSP
 // build). Only the members used by decompiled code are declared.
@@ -16,16 +21,19 @@ public:
     // Shows the six pictures that the menu is scrolled to (PSP name).
     void updateCharWidgets();
     virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
 
     /* 0x48 */ cUIThing* mpArrowPrev;
     /* 0x4C */ cUIThing* mpArrowNext;
     /* 0x50 */ cUIText* mpNameWidget;
     /* 0x54 */ cUIIcon* mpCharWidget[6];
     /* 0x6C */ cUIMenu* mpMenu;
-    /* 0x70 */ char Unknown70[0x8]; // mCheatCharID and mDone in the PSP build
+    /* 0x70 */ int mCheatCharID;
+    /* 0x74 */ bool mDone;
     /* 0x78 */ int mNumCharacters;
     /* 0x7C */ int mCharIDs[30];
     /* 0xF4 */ const cTextureElement* mpCharElem[30];
+    /* 0x16C */ char* mpCharNames[30];
 };
 
 // The character setup screen (PSP and July 17 class name; the PSP derives it from cFEStateChar). Only what
@@ -33,12 +41,15 @@ public:
 class cFEStateCharSetup : public cFEState {
 public:
     cFEStateCharSetup(cUIEngine* engine, char userNum);
+    virtual void onCreateScreen();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onDestroyScreen();
     virtual void onUpdate();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001831D0(int state);
     void func_00182EC0();
+    void func_00182DB8();
 
     /* 0x48 */ int Unknown048;
     /* 0x4C */ int Unknown04C;
@@ -48,6 +59,9 @@ public:
 class cFEStateRiderDetail : public cFEStateCharSetup {
 public:
     cFEStateRiderDetail(cUIEngine* engine, char userNum);
+    virtual void onCreateScreen();
+    virtual void onGainFocus(cUIState* state);
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual void onPreRender2D();
     virtual void onRender2D();
     virtual void onUpdate();
@@ -59,11 +73,21 @@ public:
 class cFEStateUberTrick : public cFEState {
 public:
     cFEStateUberTrick(cUIEngine* engine, char userNum);
+    virtual void onDestroyScreen();
+    virtual void onGainFocus(cUIState* state);
+    virtual bool onGainTransition(bool first);
+    virtual void onWidgetCreate(cUIThing* widget);
     void trickVisible(bool visible);
+    void costVisible(bool visible); // shows or hides the cost and money texts
+    // Unnamed (see docs/unnamed_symbols.md).
+    void func_00183B08(); // shows the "choose" help and its arrow
+    void func_00183C08(); // shows the "custom" help and its arrow
+    void func_00183DE0();
+    void func_00184780(bool visible); // shows or hides the sixth button instruction
 
     /* 0x48 */ int Unknown048;
-    /* 0x4C */ int Unknown04C;
-    /* 0x50 */ int Unknown050;
+    /* 0x4C */ cUIMenu* mpMainMenu;
+    /* 0x50 */ cUIMenu* mpTrickMenu;
 };
 
 #endif /* FE_FESTATECHARSETUP_H */
