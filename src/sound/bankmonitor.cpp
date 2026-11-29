@@ -1,4 +1,5 @@
 #include "common.h"
+#include <string.h>
 #include "eamath.h"
 #include "sound/bankmonitor.h"
 #include "sound/streamsys.h"
@@ -83,7 +84,16 @@ bool cBankMonitorInstance::IsFree()
 }
 #endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002ABBD8);
+INCLUDE_ASM("sound/bankmonitor", DistSq__20cBankMonitorInstanceRC8t4VectorT1);
+#ifdef SKIP_ASM
+float cBankMonitorInstance::DistSq(const t4Vector& a, const t4Vector& b)
+{
+    float x = a.x - b.x;
+    float y = a.y - b.y;
+    float z = a.z - b.z;
+    return x * x + y * y + z * z;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", ExpScale__Fiff);
 #ifdef SKIP_ASM
@@ -135,9 +145,24 @@ void cBankMonitorInstance::SetBank(int Bank, int Patch)
 }
 #endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002ABCF8);
+INCLUDE_ASM("sound/bankmonitor", SetStream__20cBankMonitorInstanceiPCci);
+#ifdef SKIP_ASM
+void cBankMonitorInstance::SetStream(int bank, const char* name, int unknown)
+{
+    mRestartBank = bank;
+    strcpy(mRestartName, name);
+    Unknown50 = unknown;
+}
+#endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002ABD38);
+INCLUDE_ASM("sound/bankmonitor", SetMIDI__20cBankMonitorInstanceii);
+#ifdef SKIP_ASM
+void cBankMonitorInstance::SetMIDI(int bank, int patch)
+{
+    mRestartBank = bank;
+    mRestartPatch = patch;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", SetLastDistance__20cBankMonitorInstanceP12cBankMonitor);
 #ifdef SKIP_ASM
@@ -449,15 +474,58 @@ void cBankMonitor::BANKMONITOR_Resume()
 }
 #endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002AD358);
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_FadeOut__12cBankMonitorif12eMonitorType);
+#ifdef SKIP_ASM
+void cBankMonitor::BANKMONITOR_FadeOut(int handle, float fadeTime, eMonitorType type)
+{
+    cBankMonitorInstance* instance = BANKMONITOR_GetHandle(handle, type);
+    if (instance) {
+        instance->Fade(fadeTime, -1, false);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002AD398);
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Destroy__12cBankMonitori);
+#ifdef SKIP_ASM
+void cBankMonitor::BANKMONITOR_Destroy(int index)
+{
+    mBankMonitorInstance[index].Reset();
+}
+#endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002AD3C0);
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_DestroyAll__12cBankMonitor);
+#ifdef SKIP_ASM
+void cBankMonitor::BANKMONITOR_DestroyAll()
+{
+    for (int i = 0; i < 64; i++) {
+        BANKMONITOR_Destroy(i);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002AD410);
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_DestroyAll__12cBankMonitorPM11cControllerFP11cControllerP20cBankMonitorInstancef_v);
+#ifdef SKIP_ASM
+void cBankMonitor::BANKMONITOR_DestroyAll(tSndPlayCallback callback)
+{
+    for (int i = 0; i < 64; i++) {
+        if (mBankMonitorInstance[i].Calls(callback)) {
+            mBankMonitorInstance[i].Reset();
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002AD4D8);
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_DestroyAllWithPtr__12cBankMonitorPv);
+#ifdef SKIP_ASM
+void cBankMonitor::BANKMONITOR_DestroyAllWithPtr(void* ptr)
+{
+    for (int i = 0; i < 64; i++) {
+        if (mBankMonitorInstance[i].mPtr == ptr) {
+            mBankMonitorInstance[i].Reset();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_GetHandle__12cBankMonitori12eMonitorType);
 #ifdef SKIP_ASM
@@ -490,11 +558,51 @@ void cBankMonitor::BANKMONITOR_StopHandle(int handle, float fadeTime, eMonitorTy
 }
 #endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002AD650);
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_StopBank__12cBankMonitorif);
+#ifdef SKIP_ASM
+// A zero fade time stops the sounds at once.
+void cBankMonitor::BANKMONITOR_StopBank(int bank, float fadeTime)
+{
+    for (int i = 0; i < 64; i++) {
+        if (!mBankMonitorInstance[i].IsFree() && mBankMonitorInstance[i].mMonitorType == MONITOR_BANK
+            && mBankMonitorInstance[i].mRestartBank == bank) {
+            if (fadeTime != 0.0f) {
+                mBankMonitorInstance[i].Fade(fadeTime, -1, true);
+            } else {
+                mBankMonitorInstance[i].Reset();
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002AD730);
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Active__12cBankMonitor);
+#ifdef SKIP_ASM
+int cBankMonitor::BANKMONITOR_Active()
+{
+    int count = 0;
+    for (int i = 0; i < 64; i++) {
+        if (!mBankMonitorInstance[i].IsFree() && mBankMonitorInstance[i].mActive) {
+            count++;
+        }
+    }
+    return count;
+}
+#endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002AD7A8);
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Used__12cBankMonitor);
+#ifdef SKIP_ASM
+int cBankMonitor::BANKMONITOR_Used()
+{
+    int count = 0;
+    for (int i = 0; i < 64; i++) {
+        if (!mBankMonitorInstance[i].IsFree()) {
+            count++;
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_CameraChange__12cBankMonitor);
 #ifdef SKIP_ASM
