@@ -82,6 +82,16 @@ INCLUDE_ASM("render/particle", func_0036D020);
 INCLUDE_ASM("render/particle", func_0036D1F0);
 
 INCLUDE_ASM("render/particle", setColour__16tParticleEmitterRC8t4VectorN31f);
+#ifdef SKIP_ASM
+void tParticleEmitter::setColour(const t4Vector& start, const t4Vector& end, const t4Vector& range0,
+                                 const t4Vector& range1, float duration)
+{
+    C0 = start - (range0 + range1) * 1.5f;
+    Ct = (end - start) / (duration * Damp);
+    Cr0 = range0;
+    Cr1 = range1;
+}
+#endif
 
 INCLUDE_ASM("render/particle", setTime__16tParticleEmitterf);
 #ifdef SKIP_ASM

@@ -31,6 +31,8 @@ struct tParticleEmitter {
     void setLife(float minLife, float maxLife);
     void setSize(float size, float finalSize, float sizeRandom);
     void setPlane(const t4Vector& center, const t4Vector& axis0, const t4Vector& axis1);
+    void setColour(const t4Vector& start, const t4Vector& end, const t4Vector& range0, const t4Vector& range1,
+                   float duration);
 
     /* 0x00 */ int NumParticles;
     /* 0x04 */ int NumBlur;
@@ -41,7 +43,11 @@ struct tParticleEmitter {
     /* 0x18 */ float Size0;
     /* 0x1C */ float Life0;
     /* 0x20 */ float SizeFinalDelta;
-    /* 0x24 */ char Unknown24[0x14]; // Dummy1-3, BlurAlpha, BlurStep
+    /* 0x24 */ float Dummy1;
+    /* 0x28 */ float Dummy2;
+    /* 0x2C */ float Dummy3;
+    /* 0x30 */ float BlurAlpha;
+    /* 0x34 */ float BlurStep;
     /* 0x38 */ float SeedX0;
     /* 0x3C */ float SeedX1;
     /* 0x40 */ float SeedV0;
@@ -52,14 +58,21 @@ struct tParticleEmitter {
     /* 0x54 */ float SeedC1;
     /* 0x58 */ float SeedSize;
     /* 0x5C */ float SeedLife;
-    /* 0x60 */ char Unknown60[0x50];
+    /* 0x60 */ t4Vector Force;
+    /* 0x70 */ t4Vector V0;
+    /* 0x80 */ t4Vector Vr0;
+    /* 0x90 */ t4Vector Vr1;
+    /* 0xA0 */ t4Vector Vr2;
     /* 0xB0 */ t4Vector Position; // the emitter's position (cStaticEmitter::getPosition in the PSP build)
     /* 0xC0 */ t4Vector Xr0;
     /* 0xD0 */ t4Vector Xr1;
     /* 0xE0 */ t4Vector Xi;
-    /* 0xF0 */ char UnknownF0[0x10];
+    /* 0xF0 */ t4Vector C0;
     /* 0x100 */ t4Vector Cr0; // w: the alpha an avalanche node's emitter is faded by
-    /* 0x110 */ char Unknown110[0x40];
+    /* 0x110 */ t4Vector Cr1;
+    /* 0x120 */ t4Vector Ct;
+    /* 0x130 */ t4Vector UpperUV;
+    /* 0x140 */ t4Vector LowerUV;
 };
 
 // What a static emitter saves in a replay frame. Size 0xC.
