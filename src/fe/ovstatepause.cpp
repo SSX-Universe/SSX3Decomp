@@ -12,6 +12,7 @@
 #include "ui/uitext.h"
 #include "ui/uistatestack.h"
 #include "main/ssxapp.h"
+#include "fe/messagecenter.h"
 #include "main/game.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
@@ -111,9 +112,6 @@ void cOVTemplate_PauseMenu::onLoseFocus(cUIState *) {}
 
 INCLUDE_ASM("fe/ovstatepause", onUpdate__21cOVTemplate_PauseMenu);
 #ifdef SKIP_ASM
-// Unnamed (see docs/unnamed_symbols.md); positive makes the new mail text pulse.
-int func_001E3408();
-
 void cOVTemplate_PauseMenu::onUpdate()
 {
     if (mPauseMenuType == 1 || mPauseMenuType == 2 || mPauseMenuType == 4) {
