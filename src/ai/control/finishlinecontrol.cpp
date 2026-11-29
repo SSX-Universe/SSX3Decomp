@@ -1,6 +1,8 @@
 #include "common.h"
 #include "ai/control/finishlinecontrol.h"
 #include "ai/ridermetrix.h"
+#include "ai/rideranim.h"
+#include "eamath.h"
 
 INCLUDE_ASM("ai/control/finishlinecontrol", gainFocus__18cFinishLineControl13eControlState);
 #ifdef SKIP_ASM
@@ -20,4 +22,65 @@ void cFinishLineControl::gainFocus(eControlState prev)
 #endif
 
 INCLUDE_ASM("ai/control/finishlinecontrol", update__18cFinishLineControlRC14tFinishLineCmd);
+#ifdef SKIP_ASM
+void cFinishLineControl::update(const tFinishLineCmd& cmd)
+{
+    tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
+    AnimLean.RateSlide(Lean.Value, 1.0f / 30.0f);
+    tAIAnimID oldAnim = anim;
+    switch (FinishState) {
+    case kFINISH_Brake:
+        if (anim == static_cast<tAIAnimID>(0x15) || (SpinAngVel == 0.0f && isChangeFakieGround())) {
+            anim = static_cast<tAIAnimID>(0x15);
+            setupCrouchBrake(0.0f, 0.0f);
+        } else if (getMotionState() == MS_Ground) {
+            setupLean(Lean.Value > 0.0f ? 0.1f : -0.1f);
+            anim = static_cast<tAIAnimID>(0xB);
+            setupBoostWarp(false, false);
+            SpinAngVel = 0.0f;
+            if (GroundNormal.z < 0.8f) {
+                setupCrouchBrake(0.0f, 0.0f);
+            } else {
+                Velocity *= 0.97f;
+                if (EA::Math::fAbs(Brake.Value) == 1.0f || ~Velocity < D_004A4C8C) {
+                    FinishState = kFINISH_IntoStance;
+                } else {
+                    setupCrouchBrake(0.0f, 1.0f);
+                }
+            }
+        }
+        break;
+    case kFINISH_IntoStance:
+        setupCrouchBrake(0.0f, 0.0f);
+        setupLean(0.0f);
+        Velocity *= 0.93f;
+        if (EA::Math::fAbs(Brake.Value) < 0.2f && Lean.Value == 0.0f) {
+            FinishState = kFINISH_Reaction;
+            anim = static_cast<tAIAnimID>(4);
+            if (Unknown100 == 1) {
+                flagEventReaction(kREACT_Pos, 0.0f);
+            } else {
+                flagEventReaction(kREACT_Neg, 0.0f);
+            }
+        }
+        break;
+    case kFINISH_Reaction:
+        Velocity = t4Vector::Zero;
+        RiderAnim->FrameRateFactor = 0.75f;
+        checkForReaction();
+        RiderAnim->FrameRateFactor = 1.0f;
+        if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == 0) {
+            PostFinishSec = PostFinishSec >? 10.0f;
+            FinishState = kFINISH_Done;
+        }
+        break;
+    case kFINISH_Done:
+        Velocity = t4Vector::Zero;
+        break;
+    }
+    if (anim != oldAnim) {
+        RiderAnim->play(anim, false, -1.0f);
+    }
+}
+#endif
 

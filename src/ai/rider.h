@@ -134,7 +134,9 @@ public:
     /* 0x0F0 */ bool PissedOff; // PSP 0x98
     /* 0x0F4 */ int LastPunchTick;
     /* 0x0F8 */ int PissedAIIndex; // the rider this one is angry with
-    /* 0x0FC */ char Unknown0FC[0x14];
+    /* 0x0FC */ char Unknown0FC[0x4];
+    /* 0x100 */ int Unknown100; // cFinishLineControl reacts positively when it's 1
+    /* 0x104 */ char Unknown104[0xC];
     /* 0x110 */ tPose Orientation; // P is the rider position (PSP 0xB0)
     /* 0x130 */ tPose BoardOrientation; // PSP 0xD0
     /* 0x150 */ bool UseBoardOrientation;
@@ -356,6 +358,7 @@ public:
     void flagEventMissionStart();
     void flagEventMissionSuccess(int peak, int cash);
     void flagEventReaction(eReactionType type, float delay);
+    void checkForReaction();
     void flagEventPathCheckpoint(const tPathCheckpoint* checkpoint);
     void flagEventBump(cRider* other);
     void flagEventBumpKnockdown(cRider* other);
