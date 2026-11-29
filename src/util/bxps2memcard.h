@@ -3,6 +3,17 @@
 
 #include "main/memcard.h"
 
+extern "C" {
+// libmc's sceMcSync (still asm in the library units).
+int func_0040A360(int mode, int* cmd, int* result);
+}
+
+// cPS2MemCard's libmc globals; no source names.
+extern int D_004A3938;
+extern int D_004A393C;
+extern int D_004A3940; // the result of the last sceMcSync
+extern int D_004A3944;
+
 // A device's slot in cPS2MemCard. Size 0x14; no source name.
 struct tUnknownMemCardDevice {
     /* 0x00 */ int Unknown00;

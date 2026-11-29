@@ -464,6 +464,27 @@ void cPS2MemCard::func_002C6280()
 #endif
 
 INCLUDE_ASM("util/bxps2memcard", CleanUp__11cPS2MemCard);
+#ifdef SKIP_ASM
+// Waits for a running card operation, then forgets both devices and the file list.
+void cPS2MemCard::CleanUp()
+{
+    if (Unknown0040) {
+        D_004A3940 = 0;
+        func_0040A360(0, 0, &D_004A3940);
+        if (D_004A3940 == -1) {
+            Devices[Device].Changed = 1;
+        }
+    }
+    Unknown0040 = 0;
+    Device = 0;
+    Devices[0].Unknown00 = 0;
+    Devices[0].Unknown04 = 0;
+    Devices[0].Result = 0;
+    Devices[0].Formatted = 0;
+    Unknown003C = 0;
+    func_002C5278();
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C63E8__11cPS2MemCardi);
 #ifdef SKIP_ASM
@@ -474,6 +495,21 @@ bool cPS2MemCard::func_002C63E8(int result)
 #endif
 
 INCLUDE_ASM("util/bxps2memcard", GetDeviceName__11cPS2MemCardiPUsi);
+#ifdef SKIP_ASM
+// Writes the localised "memory card in slot N" name; only for slots 0 and 1.
+void cPS2MemCard::GetDeviceName(int device, unsigned short* name, int size)
+{
+    unsigned short format[8];
+    strcpy(format, "%d");
+    unsigned short number[8];
+    sprintf(number, format, device + 1);
+    if (device < 2) {
+        if (device >= 0) {
+            sprintf(name, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMMemDevicePS2")), number);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", GetFileDate__11cPS2MemCardiPUs);
 #ifdef SKIP_ASM
