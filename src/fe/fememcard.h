@@ -70,6 +70,7 @@ public:
     static void callbackConfirmFormatFail();
     static void callbackConfirmFormatDone();
     static void callbackFileChecked();
+    static void readStart();
     static bool callbackWriteUpdate(int size);
     bool onLoseTransition();
     bool onInputBegin(cUIInput* input);
@@ -107,7 +108,7 @@ public:
     /* 0x1F4 */ bool mIsLoadPressed;
     /* 0x1F8 */ bool Unknown1F8; // set by onInputBegin on right
     /* 0x1FC */ bool Unknown1FC; // set by onInputBegin on left
-    /* 0x200 */ char Unknown200[0x4];
+    /* 0x200 */ bool Unknown200; // set by readStart for a replay: its first block is still to be checked
     /* 0x204 */ bool mAutoLoadOn; // PSP 0x14B
     /* 0x208 */ bool mAutoSaveOn; // PSP 0x14C
     /* 0x20C */ char Unknown20C[0x4]; // mFirstCheck
