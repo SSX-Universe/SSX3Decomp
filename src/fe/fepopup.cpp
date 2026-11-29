@@ -1,4 +1,5 @@
 #include "common.h"
+#include "render/font.h"
 #include "realmem.h"
 #include "ui/uithing.h"
 #include "ui/uitext.h"
@@ -377,6 +378,38 @@ void cScreenPopup::setTextString(cBXString& string, cUIText* text)
 #endif
 
 INCLUDE_ASM("fe/fepopup", getStringSize__12cScreenPopupP7cUITextPC13tPopupElementP5tRect);
+#ifdef SKIP_ASM
+// Measures the element's text in the widget's font and scale; an invalid element has no size.
+void cScreenPopup::getStringSize(cUIText* text, const tPopupElement* element, tRect* rect)
+{
+    t3Vector scale;
+    text->getScale(scale);
+    text->getFont()->setScale(scale.x, scale.y);
+    switch (element->eType) {
+    case ePopupStringType_Unicode:
+        text->getFont()->textExtent(reinterpret_cast<const unsigned short*>(element->Data), rect, false);
+        break;
+    case ePopupStringType_Ascii:
+        text->getFont()->textExtent(reinterpret_cast<const char*>(element->Data), rect, false);
+        break;
+    case ePopupStringType_ID: {
+        const unsigned short* unicode = SSXApp->getFELocale()->getStringByHash(element->Data);
+        if (unicode != 0) {
+            text->getFont()->textExtent(unicode, rect, false);
+        } else {
+            char fallback[64];
+            sprintf(fallback, "String %08x", element->Data);
+            text->getFont()->textExtent(fallback, rect, false);
+        }
+        break;
+    }
+    case ePopupStringType_Invalid:
+        rect->W = 0;
+        rect->H = 0;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", func_001C84A8);
 
