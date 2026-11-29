@@ -10,6 +10,7 @@ public:
     unsigned char getPlayerCtrlMask(char userNum) const;
 
     /* 0x8 */ unsigned char mCtrlMask[2];
+    /* 0xC */ int Unknown0C; // set to 0x27 before the lodge loads a profile
 };
 
 #endif /* FE_FECUSTOM_H */
