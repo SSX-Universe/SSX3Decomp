@@ -7,6 +7,7 @@
 class cPS2GraphicsMan {
 public:
     void PageFlip(bool flag);
+    int GS_ID();
     // Unnamed: does the actual page flip; PageFlip passes true as the second argument.
     void func_00382AF0(bool flag, bool unknownFlag);
 };
