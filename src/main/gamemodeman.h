@@ -26,6 +26,7 @@ public:
 // Freestyle events (slopestyle, big air, superpipe). Size 0x7C.
 class cGMFreestyleHandler : public cGameModeHandler {
 public:
+    virtual ~cGMFreestyleHandler();
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
 

@@ -276,6 +276,9 @@ void cGameModeHandler::readFromReplayFrame(cReplayFramePtr* frame)
 #endif
 
 INCLUDE_ASM("main/gamerender", _$_19cGMFreestyleHandler);
+#ifdef SKIP_ASM
+cGMFreestyleHandler::~cGMFreestyleHandler() {}
+#endif
 
 INCLUDE_ASM("main/gamerender", _$_14cGMRaceHandler);
 
