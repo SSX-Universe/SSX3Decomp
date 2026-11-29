@@ -34,6 +34,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 - Callees of `cRiderMetrix::updateStaticHUD`, with the PSP call each one stands in for: `0x001298C8` (`AITick`, now named AITick__Fv), `0x0029A7D8` (`cSSXAudio::PointsEvent`), `0x0029B0E0` (`StartUberSpin`), `0x0029B3C0` (`EndUberSpin`), `0x00299638` (`MaxPowerEvent`), `0x002997B8` (`LoseMaxPowerEvent`).
 
 - fe/festatecareerstats: `func_001F6F30__19cFEStateCareerStats` and `func_001F5A38__19cFEStateCareerStats`, the two members cFEStateCareerStats::onCreateScreen calls after clearing the statistics.
+- ai/rider PS2-only methods with no PSP counterpart (placeholders by position): `0x0011A0D0` `cRiderMetrix::func_0011A0D0()` returns 0.0f (between evDangerLevelChange and evMissionStart); `0x00120EB8` `cRider::func_00120EB8(bool)` forwards to cRiderHandler::updateRiderFX (between updateSplitMiscFX and updateSplitPaused); `0x00122638` `cRider::func_00122638()` renders Unknown88C's cAttachedEmitterFX (called from cAI::render); `0x0011B678` `func_0011B678(const char*, const char*)` is a strcasecmp wrapper used by the part loaders func_0011BD60/func_0011BE88.
 
 ## Data
 
@@ -44,6 +45,9 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 
 - `D_004A4A70` (char, dirtysock/tags): the tag field separator that TagFieldDivider swaps.
 - `D_00495FC0`, `D_004960C0` (unsigned char[256] each, dirtysock/tags): the high and low hex digit of every byte value; TagFieldSetBinary uses them.
+
+- `D_00459D70` (const char*[6], ai/riderhandler): the eMotionState names read by cRiderHandler::_getMotionStateName; a file-static array in the PSP build (0x18 bytes before ControlStateNames, no symbol).
+- `D_00504FB8` (float[], eamath.h): the sine table behind cSinCosTable::sincos (512 steps per turn, cosine 128 entries on); the PSP build reaches it through a relocation only.
 
 | # | Symbol | Address | Seen in | Note |
 |---|---|---|---|---|

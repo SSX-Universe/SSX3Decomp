@@ -23,14 +23,6 @@ inline void tquat::setAxisAngle(const t4Vector& axis, float angle)
     w = c;
 }
 
-// A bone's pose: position, then rotation (a quaternion, not declared yet). Size 0x20.
-struct tPose {
-    /* 0x00 */ t4Vector P;
-    /* 0x10 */ t4Vector Q;
-
-    static const tPose Identity;
-};
-
 struct tModelPartVariant;
 struct tAnimBlendFrame;
 

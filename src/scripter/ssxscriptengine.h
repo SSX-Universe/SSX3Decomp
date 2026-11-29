@@ -560,7 +560,17 @@ void GetSSXCameraManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameCameraManag
 
 struct tMainAnim;
 struct tSound;
-struct tSpeechEvent;
+// A custom speech event's extra data (PSP layout). Size 0x4.
+struct tTagCustomSpeechEvent {
+    /* 0x0 */ signed char subject; // the subject rider's role
+    /* 0x1 */ signed char padding[3];
+};
+
+// One speech event of an actor's frame (PSP layout). Size 0x8.
+struct tSpeechEvent {
+    /* 0x0 */ int eventID;
+    /* 0x4 */ tTagCustomSpeechEvent* pCustom;
+};
 
 // An actor's frame data (PSP layout). Size 0x30.
 struct tSSXFrameActor {

@@ -101,6 +101,9 @@ inline float fATan2(float y, float x)
 } // namespace Math
 } // namespace EA
 
+// t2vect::operator~ in the PSP build: the vector's length.
+inline float t2Vector::operator~() const { return EA::Math::fSqrt(x * x + y * y); }
+
 // t3Vector operators that need the math helpers (t3vect in the PSP build).
 inline float t3Vector::operator~() const
 {
@@ -125,6 +128,21 @@ inline t3Vector t3Vector::operator!() const return result
 // Degrees to radians (a global helper in the PSP build). Its pi has six digits, not kPi: retail's factor is
 // 0x3C8EFA36 (36 copies in .lit4) and deg2rad(180) is 0x40490FDC, one ulp above kPi.
 inline float deg2rad(float degrees) { return degrees * (3.141593f / 180.0f); }
+
+// The sine table behind cSinCosTable::sincos: 512 steps per turn, the cosine 128 entries on. Its name isn't
+// known (the PSP build reaches it through a relocation only).
+extern float D_00504FB8[];
+
+// Table sine and cosine (PSP name; the PSP build's sincos is out of line, the PS2's is inline).
+class cSinCosTable {
+public:
+    static void sincos(float angle, float& s, float& c)
+    {
+        int index = static_cast<int>(angle * (256.0f / EA::Math::kPi)) & 0x1FF;
+        s = D_00504FB8[index];
+        c = D_00504FB8[index + 0x80];
+    }
+};
 
 // Wraps an angle in radians into [-pi, pi).
 inline float minradian(float angle)

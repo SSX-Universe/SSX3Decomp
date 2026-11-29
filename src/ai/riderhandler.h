@@ -59,7 +59,9 @@ public:
     void updateRiderFX(bool unknown);
     eMotionState _getMotionState() const { return MotionState; }
     eControlState _getControlState() const { return ControlState; }
+    const char* _getMotionStateName() const;
     const char* _getControlStateName() const;
+    void renderRiderFX();
     void _setMotionState(eMotionState state);
     void _setControlState(eControlState state);
     void loseMotionState(eMotionState state);

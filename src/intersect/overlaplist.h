@@ -36,6 +36,7 @@ public:
     // Intersects the splines near a point: queries a box of the radius around it (PSP name and signature).
     void splineIntersect(const t4Vector& point, tIntersectInfo* info, unsigned int flags, float radius);
     unsigned int getNumTyped() { return numtyped; }
+    unsigned int getdeletecount() { return deletecount; } // PSP name
     cTypedSpaceNode* getTyped(int index) { return typed[index]; }
 
     // Layout from the PSP debug info. Size 0xA14.

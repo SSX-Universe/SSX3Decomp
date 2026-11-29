@@ -180,7 +180,7 @@ void cComputer::getBoardPressCmd(tBoardPressCmd& cmd)
     cmd.setCruiseTurn(calcTurn(calculateTargetPos()));
     if (isBoardPress) {
         cmd.setBoardPress(press);
-        t4Vector side = Side;
+        t4Vector side = Transform.getXAxis();
         float balance = bracket(-1.0f, side.z * 2.0f, 1.0f);
         if (EA::Math::fAbs(balance) > 0.1f) {
             cmd.setRailBalance(balance);
@@ -210,7 +210,7 @@ void cComputer::getRailslideCmd(tRailslideCmd& cmd)
         setupPrewindState(flag1, flag0, flag2, flag3);
         return;
     }
-    t4Vector side = Side;
+    t4Vector side = Transform.getXAxis();
     float balance = bracket(-1.0f, side.z * 2.0f, 1.0f);
     if (EA::Math::fAbs(balance) > 0.1f) {
         cmd.RailBalance = static_cast<int>(balance * 31.0f);

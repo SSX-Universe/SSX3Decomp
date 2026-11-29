@@ -16,7 +16,7 @@ extern int D_00536730[10];
 void cGMTimeHandler::raceFinish(int aiIndex)
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    cGameModeMan::uiFinalScores[aiIndex] = SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown478;
+    cGameModeMan::uiFinalScores[aiIndex] = SSXApp->getGame()->getAI()->getRider(aiIndex)->FinishTick;
     D_004A2C70->bAreResultsLocked = true;
     if (SSXApp->getGame()->getAI()->getRider(aiIndex)->DidNotFinish) {
         cGameModeMan::uiFinalScores[aiIndex] = 360000;

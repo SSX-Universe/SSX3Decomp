@@ -96,7 +96,7 @@ INCLUDE_ASM("sound/ssxSpeech", func_0029F330__FP6cRider);
 int func_0029F330(cRider* rider)
 {
     int identity = rider->getIdentity();
-    return func_0029F2B0(identity, rider->func_00123168());
+    return func_0029F2B0(identity, rider->getCheatIdentity());
 }
 #endif
 
@@ -104,7 +104,7 @@ INCLUDE_ASM("sound/ssxSpeech", func_0029F378__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
 int cSSXAudio::func_0029F378(cRider* rider)
 {
-    switch (rider->func_00123168()) {
+    switch (rider->getCheatIdentity()) {
     case 0:
         return rider->getIdentity();
     case 14:
@@ -301,7 +301,7 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A1D48__9cSSXAudioP6cRider);
 int cSSXAudio::func_002A1D48(cRider* rider)
 {
     int identity = rider->getIdentity();
-    return func_002A1DA0(identity, rider->func_00123168());
+    return func_002A1DA0(identity, rider->getCheatIdentity());
 }
 #endif
 
@@ -378,7 +378,7 @@ INCLUDE_ASM("sound/ssxSpeech", func_002A1FA0__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
 int cSSXAudio::func_002A1FA0(cRider* rider)
 {
-    if (rider->func_00123168() == 0) {
+    if (rider->getCheatIdentity() == 0) {
         switch (rider->getIdentity()) {
         case 1:
         case 2:
