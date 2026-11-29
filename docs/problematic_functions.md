@@ -476,11 +476,13 @@ tARGB members in several orders (best 92.55%) and a separate tRGB local.
 Same behaviour. At the sprintf call retail moves the format (v0) to a1 first, then a2 (the device name) and a0
 (the message); ours sets a2, a0, a1. Tried: the nested call, a (const) format local, a locale local,
 getStringByHash written out, locals for each argument, &deviceName[0], the popup type set first (much worse).
-## object/splinemodifier: `updateIntersectInfo__15cSplineModifierR14tIntersectInfo` (98.59%)
+## object/splinemodifier: `updateIntersectInfo__15cSplineModifierR14tIntersectInfo` (99.08%)
 
-Behaves like retail. The registers holding yaw and the slope expression are swapped, and the two sq stores of
-the Transform * angVel copy come in the other order. Tried: slope in a local, reversed multiply, pitch computed
-first, either zero-init form, a t2Vector pair, no offset local, a separate result vector.
+Behaves like retail. Only the two sq stores of the Transform * angVel copy come in the other order (retail
+writes the dead temporary slot first). Splitting yaw as `yaw = -X2 / (X2 + Y2); yaw *= ...;` (DevvyDont's
+order) fixed the swapped float registers. Tried for the stores: a separate result vector, offset assigned
+after declaration, the offset inline in the cross product; before that, slope in a local, reversed multiply,
+pitch computed first, either zero-init form, a t2Vector pair.
 ## cSectionMan::eventbegin (main/sectionman, `eventbegin__11cSectionMan15eSectionManMode`): 96.11%
 
 Same behaviour. Retail tests the game mode as `lb v0; xori v0,v0,4; bnel v0,zero`; ours loads the constant 4 and

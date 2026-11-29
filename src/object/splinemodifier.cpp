@@ -97,8 +97,7 @@ INCLUDE_ASM("object/splinemodifier", updateRootTransform__15cSplineModifier);
 
 INCLUDE_ASM("object/splinemodifier", updateIntersectInfo__15cSplineModifierR14tIntersectInfo);
 #ifdef SKIP_ASM
-// 98.59%: two float registers swapped and one vector copy pair in the other order (see
-// docs/problematic_functions.md).
+// 99.08%: one vector copy pair in the other order (see docs/problematic_functions.md).
 // Adds the motion of the spline at the hit point to the hit's velocity and spin.
 void cSplineModifier::updateIntersectInfo(tIntersectInfo& info)
 {
@@ -107,7 +106,8 @@ void cSplineModifier::updateIntersectInfo(tIntersectInfo& info)
         float pitch, yaw;
         yaw = pitch = 0.0f;
         if (EA::Math::fAbs(Dir.x) > 0.00001f) {
-            yaw = -X2 / (X2 + Y2) * (DDir.y / Dir.x - Dir.y * DDir.x / X2);
+            yaw = -X2 / (X2 + Y2);
+            yaw *= DDir.y / Dir.x - Dir.y * DDir.x / X2;
             pitch = 1.0f / EA::Math::fSqrt(X2 + Y2) * (DDir.z - Dir.z * (DDir.x + DDir.y) / (X2 + Y2));
         }
         t4Vector velocity = !Dir * state.Velocity;
