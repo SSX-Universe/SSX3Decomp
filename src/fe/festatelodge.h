@@ -8,6 +8,7 @@
 class cFEStateLodge : public cFEState {
 public:
     virtual ~cFEStateLodge();
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 };
 
 #endif /* FE_FESTATELODGE_H */
