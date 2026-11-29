@@ -17,6 +17,12 @@ public:
         mpTextureElem = element;
     }
 
+    void setTexture(int textureID)
+    {
+        mTextureID = textureID;
+        mpTextureElem = 0;
+    }
+
     /* 0x74 */ char Unknown74[0x4]; // tAttrIcon mAttrIcon
     /* 0x78 */ int mTextureID;
     /* 0x7C */ const cTextureElement* mpTextureElem;
