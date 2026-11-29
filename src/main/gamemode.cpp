@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include "main/gamemode.h"
 #include "main/gamemodeman.h"
+#include "replay/frameptr.h"
 #include "be/beintnewrace.h"
 #include "be/be.h"
 #include "bx/bxutil.h"
@@ -240,15 +241,72 @@ int cGameModeMan::getHeatScore(int aiIndex, int heat)
 #endif
 
 INCLUDE_ASM("main/gamemode", writeToReplayFrame__12cGameModeManP15cReplayFramePtr);
-
-INCLUDE_ASM("main/gamemode", readFromReplayFrame__12cGameModeManP15cReplayFramePtr);
-
-INCLUDE_ASM("main/gamemode", sortScores__12cGameModeMani);
 #ifdef SKIP_ASM
 // The two sort orders (PSP iRanking/iCharRank; which is which is unconfirmed). See docs/unnamed_symbols.md.
 extern int D_00536708[10];
 extern int D_00536730[10];
+#endif
+#ifdef SKIP_ASM
+void cGameModeMan::writeToReplayFrame(cReplayFramePtr* frame)
+{
+    frame->write(reinterpret_cast<const char*>(&iCurrModeHandler), sizeof(iCurrModeHandler));
+    frame->write(reinterpret_cast<const char*>(&iHeatNum), sizeof(iHeatNum));
+    frame->write(reinterpret_cast<const char*>(&iCurrentGameEvent), sizeof(iCurrentGameEvent));
+    frame->write(reinterpret_cast<const char*>(&iNumberAI), sizeof(iNumberAI));
+    frame->write(reinterpret_cast<const char*>(&iSimAI), sizeof(iSimAI));
+    frame->write(reinterpret_cast<const char*>(iCharacters), sizeof(iCharacters));
+    frame->write(reinterpret_cast<const char*>(&iLocation), sizeof(iLocation));
+    frame->write(reinterpret_cast<const char*>(&iNextLocation), sizeof(iNextLocation));
+    frame->write(reinterpret_cast<const char*>(&iNextHeat), sizeof(iNextHeat));
+    frame->write(reinterpret_cast<const char*>(D_00536730), sizeof(D_00536730));
+    frame->write(reinterpret_cast<const char*>(D_00536708), sizeof(D_00536708));
+    frame->write(reinterpret_cast<const char*>(&uiTimeLimit), sizeof(uiTimeLimit));
+    frame->write(reinterpret_cast<const char*>(&uiPointTarget), sizeof(uiPointTarget));
+    frame->write(reinterpret_cast<const char*>(&bIsEventDone), sizeof(bIsEventDone));
+    frame->write(reinterpret_cast<const char*>(uiFinalScores), sizeof(uiFinalScores));
+    frame->write(reinterpret_cast<const char*>(&Unknown84), sizeof(Unknown84));
+    frame->write(reinterpret_cast<const char*>(&bIsTimedEvent), sizeof(bIsTimedEvent));
+    frame->write(reinterpret_cast<const char*>(&bHasPointTarget), sizeof(bHasPointTarget));
+    frame->write(reinterpret_cast<const char*>(&Unknown90), sizeof(Unknown90));
+    frame->write(reinterpret_cast<const char*>(&Unknown94), sizeof(Unknown94));
+    frame->write(reinterpret_cast<const char*>(&bIsLastHeat), sizeof(bIsLastHeat));
+    frame->write(reinterpret_cast<const char*>(&bAreResultsLocked), sizeof(bAreResultsLocked));
+    aHandler[iCurrModeHandler]->writeToReplayFrame(frame);
+}
+#endif
 
+INCLUDE_ASM("main/gamemode", readFromReplayFrame__12cGameModeManP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cGameModeMan::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(&iCurrModeHandler), sizeof(iCurrModeHandler));
+    frame->read(reinterpret_cast<char*>(&iHeatNum), sizeof(iHeatNum));
+    frame->read(reinterpret_cast<char*>(&iCurrentGameEvent), sizeof(iCurrentGameEvent));
+    frame->read(reinterpret_cast<char*>(&iNumberAI), sizeof(iNumberAI));
+    frame->read(reinterpret_cast<char*>(&iSimAI), sizeof(iSimAI));
+    frame->read(reinterpret_cast<char*>(iCharacters), sizeof(iCharacters));
+    frame->read(reinterpret_cast<char*>(&iLocation), sizeof(iLocation));
+    frame->read(reinterpret_cast<char*>(&iNextLocation), sizeof(iNextLocation));
+    frame->read(reinterpret_cast<char*>(&iNextHeat), sizeof(iNextHeat));
+    frame->read(reinterpret_cast<char*>(D_00536730), sizeof(D_00536730));
+    frame->read(reinterpret_cast<char*>(D_00536708), sizeof(D_00536708));
+    frame->read(reinterpret_cast<char*>(&uiTimeLimit), sizeof(uiTimeLimit));
+    frame->read(reinterpret_cast<char*>(&uiPointTarget), sizeof(uiPointTarget));
+    frame->read(reinterpret_cast<char*>(&bIsEventDone), sizeof(bIsEventDone));
+    frame->read(reinterpret_cast<char*>(uiFinalScores), sizeof(uiFinalScores));
+    frame->read(reinterpret_cast<char*>(&Unknown84), sizeof(Unknown84));
+    frame->read(reinterpret_cast<char*>(&bIsTimedEvent), sizeof(bIsTimedEvent));
+    frame->read(reinterpret_cast<char*>(&bHasPointTarget), sizeof(bHasPointTarget));
+    frame->read(reinterpret_cast<char*>(&Unknown90), sizeof(Unknown90));
+    frame->read(reinterpret_cast<char*>(&Unknown94), sizeof(Unknown94));
+    frame->read(reinterpret_cast<char*>(&bIsLastHeat), sizeof(bIsLastHeat));
+    frame->read(reinterpret_cast<char*>(&bAreResultsLocked), sizeof(bAreResultsLocked));
+    aHandler[iCurrModeHandler]->readFromReplayFrame(frame);
+}
+#endif
+
+INCLUDE_ASM("main/gamemode", sortScores__12cGameModeMani);
+#ifdef SKIP_ASM
 void cGameModeMan::sortScores(int count)
 {
     for (int i = 0; i < 10; i++) {

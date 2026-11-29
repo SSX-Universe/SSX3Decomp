@@ -100,6 +100,8 @@ public:
     void restorePreviousHeat();
     void riderGateHit(int aiIndex, int gate);
     int getHeatScore(int aiIndex, int heat);
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
     void sortScores(int count);
     void sortTimes(int count);
     static int cmpScores(const void* a, const void* b);
