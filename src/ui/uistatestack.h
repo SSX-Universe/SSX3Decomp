@@ -14,6 +14,8 @@ public:
     cUIState* pop(int count);
     cUIState* popToStateInclusive();
     cUIState* getCurrentState();
+    // True when a non-explicit state on the stack is in the mode.
+    bool checkForState(char mode);
     void destroyStates();
     void purgeNormalStates();
     cUIState* findState(unsigned int hashName);
