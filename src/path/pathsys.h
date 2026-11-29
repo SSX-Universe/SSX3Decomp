@@ -32,16 +32,20 @@ struct tPathStartpoint {
 class cAIPath : public cPath {
 public:
     t4Vector getResetPos(float& dist) const; // PSP name
-    /* 0x38 */ char Unknown38[0x4]; // PathAttributes in the PSP build
+    int getPathAttributes() const;
+    int getIsResetPath() const;
+    /* 0x38 */ int PathAttributes;
     /* 0x3C */ bool IsResetPath;
 };
 
 // A track's main path. Size 0x3C; no members declared yet.
 class cTrackPath : public cPath {
 public:
-    virtual void unknownSlot1(); // overrides cPath, so the vtable (0x00481448) lives elsewhere
+    // The only override declared so far, so the vtable (0x00481448) lives with its definition, elsewhere.
+    virtual void populateData(char* data, int type, int size);
+    float getBaseDistanceLeft() const;
 
-    /* 0x38 */ char Unknown38[0x4];
+    /* 0x38 */ float BaseDistanceLeft;
 };
 
 // A checkpoint along the track. Size 0x8.
@@ -60,6 +64,8 @@ public:
     void loadPaths(const char* fileName);
     void removeInjectedPathFile();
     bool isPathfileLoaded();
+    // Loads the AI and track paths of another path file over the current ones.
+    void appendPaths(const char* fileName);
     tPathStartpoint* getStartpointByIndex(int index);
     // The nearest session start point offered at the current location: its argument, or -1.
     int getNearestSessionPoint(t3Vector& position) const;

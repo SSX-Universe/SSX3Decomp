@@ -225,7 +225,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - visualfx/avalanche: `D_004D5B70` (2048 tBxVertex, line vertices) and `D_004EDB70` (32 tBxVertex), set up by `cAvalanche::init`.
 - `D_004A3AFC` (visualfx/splashfx.h): state of the effects' random stream used by the inline `FXRand`.
 - `func_003E1530(handle)` (EA STREAM library, declared in world/streamman.h): cStreamMan::update treats nonzero as the queued file being finished.
-- path/pathsys: `func_0026A9B0__C5cPathRC8t4Vector` (cPath member) returns how far a position is from the path bounds (0 inside); cPathSys::getNearTrackPaths ranks the track paths by it.
 - `D_004A1140` (gp-0x1FB0): pointer to the four-point t2Vector speed curve (km/h) that cGroundMotion::getDigForce evaluates with cfmGraphEval.
 - `func_0014ABE0` (called by the cBELibrary constructor between the score and mission interfaces' getThis): creates a back-end interface the PSP build doesn't have (probably the extra eBE_Interface entry 9).
 - bx/blockman: `cBlockMan::func_00316A20(int)` rounds a size up to the alignment; `func_00316A48` (was cBlockMan_init) sets up the fixed-size block pools; `func_00316BE0` (still asm) checks whether a pointer lies inside a buffer given as {start, size}.
@@ -383,3 +382,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - render/ps2graphicsman cPS2GraphicsMan: `func_00383770` flushes the cache and calls `func_00383808` (8 ints) with the values at 0x5A84 (<<5), 0x5A30 and 0x5A3C; `func_00386D10`/`func_00386DD0` draw each tUnknownStrip of 2+ vertices through `func_00387EC0` (one strip; 0x387EC0 is not decompiled), with shared or per-strip floats. Globals `func_0038A530`/`func_0038A618`: direction, distance and 1/distance from a point to a tLightRecord within its range (the first also gives how much the light faces the point).
 
 - animation/gameanimmap: `func_00314D60` (still in _Unknown) is initMap's qsort comparator; `D_004A3E78` points at the name hashes it compares while initMap sorts. `func_003150B8(char*, ...)` is a compiled-out printf-style function that returns its first argument.
+- path/pathsys: `func_0026BAA8(void*, ...)` is a variadic stub that returns its first argument.

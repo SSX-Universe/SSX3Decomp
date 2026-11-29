@@ -60,9 +60,10 @@ public:
     // cAIPath's vtable (0x00481478) has four slots; their functions aren't named yet.
     // Collects the events between two distances along the path; returns how many.
     virtual int getEventsInRange(float start, float end, tPathEventNode* events, int maxEvents);
-    virtual void unknownSlot2();
-    virtual void unknownSlot3(); // called before the data is read
-    virtual void unknownSlot4(char* data, int type, int size); // reads one extra block of the data
+    // Whether a fork event lies between two distances along the path.
+    virtual bool isForkInPath(float start, float end);
+    virtual void populateDataWithDefaults(); // called before the data is read
+    virtual void populateData(char* data, int type, int size); // reads one extra block of the data
 
     // The direction of travel at a distance along the path.
     t4Vector getPathHeading(float distance);
@@ -75,8 +76,14 @@ public:
     // The sum of the segments' lengths.
     float getLength() const;
 
-    // How far position is from the path's bounds, 0 inside them (unnamed; see docs/unnamed_symbols.md).
-    float func_0026A9B0(const t4Vector& position) const;
+    // How far position is from the path's bounds along the worst axis, 0 inside them.
+    float getProximity(const t4Vector& position) const;
+
+    // Whether the path's bounds reach into a box (compared in x and y only).
+    bool isPathInBox(const t3Vector& boxMin, const t3Vector& boxMax) const;
+
+    tPathEventNode* getAllEvents();
+    int getNumEvents() const;
 
     /* 0x00 */ int NumEvents;
     /* 0x04 */ tPathEventNode* Events;

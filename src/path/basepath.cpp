@@ -9,7 +9,7 @@ INCLUDE_ASM("path/basepath", initPath__5cPathPc);
 int cPath::initPath(char* data)
 {
     char* start = data;
-    unknownSlot3();
+    populateDataWithDefaults();
     int numBlocks;
     pathREAD_tInt32(&numBlocks, data);
     data += 4;
@@ -20,7 +20,7 @@ int cPath::initPath(char* data)
         data += 4;
         pathREAD_tInt32(&size, data);
         data += 4;
-        unknownSlot4(data, type, size);
+        populateData(data, type, size);
         data += size;
     }
     int value;
