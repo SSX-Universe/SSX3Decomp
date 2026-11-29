@@ -167,6 +167,9 @@ public:
     void setTextObjectSize(t3Vector& size);
     void adjustMenuPosition();
     void getTextBoxWrapSize(tPopupElement* element, t3Vector& size, float margin, bool flag);
+    // Wraps a string into text and adds its height to size.
+    void getTextBoxWrapSize(cUIText* text, const unsigned short* string, t3Vector& size);
+    void getTextBoxWrapSize(cUIText* text, const char* string, t3Vector& size);
     void changePivot(cUIText* text, unsigned char pivot, float offset);
     // Adds the wrapped size of a message to size.
     void getMessageLineWrapSize(tPopupElement* element, t3Vector& size);
