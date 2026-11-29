@@ -102,7 +102,8 @@ public:
 class cOVState_TOPTIMES : public cOVState {
 public:
     virtual ~cOVState_TOPTIMES();
-    void handleNext(cUIThing* thing);
+    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+    virtual void handleNext(cUIThing* thing); // slot 26 (+0xD0)
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
 
     /* 0x9C */ int mTopTimesFlow;          // PSP 0x90
