@@ -437,6 +437,20 @@ int cBERewardInterface::buySong(int profile, int character, int song, bool charg
 #endif
 
 INCLUDE_ASM("be/beintreward", buyCheatChar__C18cBERewardInterfaceiiib);
+#ifdef SKIP_ASM
+// Cheat character IDs start at 10.
+int cBERewardInterface::buyCheatChar(int profile, int character, int cheatChar, bool charge) const
+{
+    int index = cheatChar - 10;
+    cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    markRewardOwned(index, cBELibrary::getCareer(profile, character).bCheatChars);
+    if (charge) {
+        econ->reduceMoney(profile, static_cast<eBECharacters>(character),
+                          getDB()->getCheatChar(index)->getCost());
+    }
+    return econ->getMoney(profile, static_cast<eBECharacters>(character));
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getRadioMode__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM

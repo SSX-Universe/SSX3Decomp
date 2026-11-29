@@ -95,8 +95,28 @@ struct tVideoInfo {
     /* 0xF */ char _mPad;
 };
 
-// The reward database loaded from the rewards file. Names from the PSP build; its mpCheatChars and
-// mNumCheatChars are not placed on the PS2 yet.
+// One unlockable cheat character (PSP layout). Size 0x10.
+struct tCheatCharInfo {
+    // Costs are stored in tens.
+    int getCost() const
+    {
+        int cost = mCost;
+        if (cost > 0) {
+            cost *= 10;
+        }
+        return cost;
+    }
+
+    /* 0x0 */ char* mNameStringID;
+    /* 0x4 */ char* mpIconName;
+    /* 0x8 */ char* mpHelpStringID;
+    /* 0xC */ short mCost;
+    /* 0xE */ char mStoreNum;
+    /* 0xF */ char mCheatCharID;
+};
+
+// The reward database loaded from the rewards file. Names from the PSP build; its mNumCheatChars is not
+// placed on the PS2 yet.
 class cBERewardDB {
 public:
     cBERewardDB();
@@ -104,6 +124,7 @@ public:
     tTradingCardInfo* getTradingCard(int index) const { return &mpTradingCards[index]; }
     tConceptArtInfo* getConceptArt(int index) const { return &mpConceptArts[index]; }
     tToyInfo* getToy(int index) const { return &mpToys[index]; }
+    tCheatCharInfo* getCheatChar(int index) const { return &mpCheatChars[index]; }
 
     /* 0x00 */ int mRewardFileIndex;
     /* 0x04 */ char* mpRewardsFile;
@@ -115,7 +136,7 @@ public:
     /* 0x1C */ tConceptArtInfo* mpConceptArts;
     /* 0x20 */ tToyInfo* mpToys;
     /* 0x24 */ tVideoInfo* mpVideos;
-    /* 0x28 */ char Unknown28[0x4]; // the constructor leaves it alone
+    /* 0x28 */ tCheatCharInfo* mpCheatChars; // the constructor leaves it alone
     /* 0x2C */ char* mpStrings;
     /* 0x30 */ int mNumTrophies;
     /* 0x34 */ int mNumMedals;
