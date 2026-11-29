@@ -16,7 +16,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 |---|---|---|---|---|
 | camera/race/racealgorithms | `updateRotation__21cLookAtChaseAlgorithmf` | 98.48% | equivalent | Register choice in two 128-bit copies; everything else matches |
 | fe/fepopup | `onWidgetMenu__16cUIStateBuyPopupP7cUIMenuUiUi` | 56.30% | equivalent | Same result; retail tests event < 10 and then event < 7 with a movn, ours compiles the cases as separate branches |
-| luno/lunotable | `writeToReplayFrame__CQ24luno10cLunoTableP14cBxReplayFramePCc` | 98.86% | equivalent | s4 and s5 are swapped (#2303) |
 | ai/rider | `renderLights__6cRider` | 74.58% | equivalent | Retail returns the loaded mIsRiderOnScreen (0) on the false path with `ld ra` in the delay slot, and sets v0 = 1 after the call; every form tried materialises the 0 or keeps the result in another register |
 | ai/control/handplantcontrol | `playHandplantAnim__17cHandplantControl14eHandplantModeQ222cHandplantControlState14eHandplantType` | 96.56% | equivalent | Retail stores the quaternion product to a second, never-read stack slot (0x0) before copying it to Orientation.Q (frame 0x90, ours 0x80); every other instruction matches. Tried a named local (init, assigned, chained, reference), a separate halfTurn local, a t3Vector axis local, a t4Vector or tPose temporary |
 | object/texflipmodifier | `setupTexFlip__16cTexFlipModifier` | 99.75% | equivalent | The three-short clear of the first material record: retail walks up from record+2, ours down from record+6 (same three stores of -1). An explicit *p++ pointer walks up but starts from a base at record+2 instead of record+0 (97.35%). Tried indexed and pointer forms, a down-counting k, an unsigned k, a record pointer or reference, an inline clear() |
@@ -435,12 +434,6 @@ offsettable first operand (`"o"(a)`), but then cWorldSphTree::IsInBoxTransformed
 function to 98.47% (only the 0.0f load position and one register differ). Also tried: -fforce-addr alone, a
 reference local for ZAxis, locals for the scaled vector, the difference, the dot product and the 0.0f.
 
-## luno::cLunoTable::writeToReplayFrame (luno/lunotable, 0x002257E0) - 98.86%
-
-- **Differs:** two callee-saved registers are swapped in the second loop: retail keeps the counter i in s5 and the
-  next entry pointer in s4; the compiled code has them the other way round. Everything else matches.
-- **Tried:** value as a reference or pointer local (needed to get from 88% to 98.86%), index and value locals in
-  either order, for and while forms, either increment order, one shared counter, indexing Entries by i.
 ## object/splinemodifier: `updateOverlapSystem__20cMultiSplineModifier` (94.55%)
 
 Behaves like retail, same size. Only the order of three instructions at the top of the loop differs (the NodeInst

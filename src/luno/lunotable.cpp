@@ -142,13 +142,14 @@ void luno::cLunoTable::writeToReplayFrame(cBxReplayFrame* frame, const char* scr
     frame->write(reinterpret_cast<const char*>(&count), sizeof(count));
     if (count > 0) {
         cLunoTableEntry* used = Data->Entries;
-        for (int i = 0; i <= Data->Modulus; i++, used++) {
+        for (int i = 0; i <= Data->Modulus; i++) {
             cLunoVar& usedValue = used->Value;
             if (used->Value.Type != kLunoVarNil) {
                 count--;
                 used->Index.writeToReplayFrame(frame, scriptBase);
                 usedValue.writeToReplayFrame(frame, scriptBase);
             }
+            cLunoTableEntry* following = used + 1;
             for (cLunoTableEntry* next = used->Next; next; next = next->Next) {
                 cLunoVar& nextValue = next->Value;
                 if (next->Value.Type != kLunoVarNil) {
@@ -157,6 +158,7 @@ void luno::cLunoTable::writeToReplayFrame(cBxReplayFrame* frame, const char* scr
                     nextValue.writeToReplayFrame(frame, scriptBase);
                 }
             }
+            used = following;
         }
     }
 }
