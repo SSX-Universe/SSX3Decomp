@@ -50,6 +50,7 @@ public:
     void Play(bool loopScript);
     void Play(); // keeps the current looping setting
     void Stop();
+    void DoUpdateFrame();
     // Replaces the user data and returns the previous one.
     void* SetUserData(void* userData);
     void* GetUserData() { return mpUserData; }
