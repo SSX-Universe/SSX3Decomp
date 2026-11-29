@@ -2,6 +2,7 @@
 #define FE_FESTATERULESELECT_H
 
 #include "common.h"
+#include "fe/festate.h"
 
 class cUIMenu;
 class cUIGroup;
@@ -17,6 +18,15 @@ public:
     /* 0x2C */ int mcItemEnableFlag;
     // vtable pointer at 0x30
     virtual ~cBraggingRightsMenu();
+};
+
+// The bragging rights screen. Only what decompiled code uses is declared.
+class cFEStateBraggingRights : public cFEState {
+public:
+    virtual void onWidgetCreate(cUIThing* widget);
+
+    /* 0x048 */ char Unknown48[0x6D0 - 0x48];
+    /* 0x6D0 */ cBraggingRightsMenu mMenuCtrl[2]; // PSP 0x48
 };
 
 #endif /* FE_FESTATERULESELECT_H */
