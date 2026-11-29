@@ -292,6 +292,7 @@ struct tNISList {
     };
 
     tNISList();
+    ~tNISList();
     int AddByScriptCategory(eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2);
     int AddByScriptIndex(int scriptIndex, int arg0, int arg1, int arg2, int arg3);
     int AddByVideoCategory(int category, int controlBits);
@@ -330,6 +331,9 @@ struct tNISList {
     void OnScriptPlay(int requestHandle, cScriptPlayerMain* player);
     int GetPlayState();
     bool IsPausedPendingNextScript();
+    // Unnamed (see docs/unnamed_symbols.md).
+    bool func_00277100();
+    int func_00277248();
 
     /* 0x00 */ cSSXScriptEngine* mpNISEngine;
     /* 0x04 */ bool mIsCutSceneHandler;
@@ -466,6 +470,17 @@ public:
     cTransitionObj* MakeTransitionObject(int transition, int colour);
     tScriptAnimBankInfo* GetAnimationBankInfo(int bankID);
     tScriptSoundBankInfo* GetSoundBankInfo(int userID);
+    // Unnamed NIS list helpers (see docs/unnamed_symbols.md).
+    void func_00278DF0(int viewIndex);
+    int func_00278E20(eNISList list, int category, int controlBits);
+    int func_00278FF8(eNISList to, eNISList from);
+    bool func_00279270(eNISList list);
+    int func_002793B8(eNISList list, eSSXScriptCategory category, bool flag, int arg0, int arg1, int arg2);
+    int func_002793F8(eNISList list, bool noTransition);
+    int func_00279428(eNISList list);
+    void func_00279458(eNISList list);
+    int func_002794E0(eNISList list);
+    int func_002796B8(unsigned int hashID, int mainCharAIIndex, int supportChar0AIIndex, int supportChar1AIIndex);
 
     /* 0x52C */ tSSXHiveScriptMasterTableHeader* mpMasterTableHeader;
     /* 0x530 */ tSSXHiveScriptMaster* mpMasterTable;
