@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,713 | 31.20% |
+| Matching | 4,724 | 31.27% |
 | Partial | 52 | 0.34% |
-| Not started | 10,342 | 68.46% |
+| Not started | 10,331 | 68.39% |
 | **Total** | **15,107** | |
 
-Code matched: 568,064 of 3,330,556 bytes (17.06%).
+Code matched: 573,480 of 3,330,556 bytes (17.22%).
 
 ## Per-file summary
 
@@ -37,6 +37,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fememcard` | 57 | 0 | 9 | 66 |
 | `fe/fepopup` | 53 | 0 | 29 | 82 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
+| `ai/computer` | 50 | 0 | 25 | 75 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `replay/replay` | 47 | 2 | 6 | 55 |
 | `main/visualeffectsmenu` | 48 | 0 | 32 | 80 |
@@ -48,7 +49,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fefullkeyboard` | 43 | 0 | 5 | 48 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
 | `ai/ai` | 40 | 0 | 20 | 60 |
-| `ai/computer` | 40 | 0 | 35 | 75 |
 | `be/beintplayer` | 37 | 0 | 19 | 56 |
 | `world/worldcache` | 34 | 1 | 5 | 40 |
 | `animation/animsequencer` | 32 | 0 | 6 | 38 |
@@ -786,6 +786,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E7920` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E8FC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001F54A8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00212208` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002122E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002124C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002212C0` | 1 | 0 | 0 | 1 |
@@ -11971,7 +11972,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00212208`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVState_AUTOSAVE::onUpdate` | Matching | 99.98% | 216 |
 
 ### `_Unknown/func_002122E0`
 
@@ -24047,7 +24052,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/computer`
 
-40 matching, 0 partial, 35 not started (75 total)
+50 matching, 0 partial, 25 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24058,19 +24063,29 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::shouldRiderWipeout` | Matching | 100.00% | 136 |
 | `cComputer::shouldRiderUber` | Matching | 100.00% | 200 |
 | `cComputer::chooseGrabMain(float)` | Matching | 100.00% | 264 |
+| `cComputer::chooseRandomTweakGrab(float)` | Matching | 100.00% | 584 |
 | `cComputer::isFarBehind` | Matching | 100.00% | 88 |
 | `cComputer::isFarAhead` | Matching | 100.00% | 88 |
 | `cRider::flagEventPunchKnockdown(cRider *)` | Matching | 100.00% | 240 |
 | `cRider::flagEventWipeoutRecover(bool)` | Matching | 100.00% | 56 |
+| `cComputer::getGateCmd(tGateCmd &)` | Matching | 99.99% | 496 |
 | `cComputer::checkForJumpEvent(float &, bool &, bool &, bool &, bool &, bool &)` | Matching | 99.99% | 408 |
 | `cComputer::getBoardPressCmd(tBoardPressCmd &)` | Matching | 99.99% | 352 |
+| `cComputer::getRailslideCmd(tRailslideCmd &)` | Matching | 99.98% | 528 |
+| `cComputer::checkForBlock` | Matching | 99.98% | 480 |
 | `cComputer::checkForSpeedZone(float &, bool &)` | Matching | 99.98% | 224 |
+| `cRider::flagEventPathEvent(tPathEventNode const *, bool, bool)` | Matching | 99.98% | 408 |
 | `cComputer::calculateDifficultyScore(bool, bool, bool)` | Matching | 99.97% | 136 |
 | `cComputer::setupWarp` | Matching | 99.96% | 312 |
 | `cComputer::setupEndSpin(float)` | Matching | 99.96% | 360 |
+| `cComputer::checkForPunching(bool &)` | Matching | 99.95% | 704 |
 | `cComputer::setupCrouch(tCruiseCmd &)` | Matching | 99.95% | 152 |
 | `cComputer::setupRecklessCrouch(tCruiseCmd &)` | Matching | 99.94% | 144 |
 | `cComputer::getRival` | Matching | 99.94% | 64 |
+| `cComputer::setIndividualRiderDifficulty(int, eBEDifficultyLevel)` | Matching | 99.70% | 608 |
+| `cComputer::chooseRandomUberGrab(float)` | Matching | 99.23% | 520 |
+| `cComputer::getNaturalAirCmd(tNaturalAirCmd &)` | Matching | 99.11% | 448 |
+| `cAI::RefreshGroupAI` | Matching | 99.05% | 424 |
 | `cComputer::chooseRandomGrab(float)` | Matching | 98.75% | 320 |
 | `cComputer::getControlCmd(tControlCmd &)` | Matching | 98.68% | 304 |
 | `cComputer::setupPrewindState(bool, bool, bool, bool)` | Matching | 98.44% | 256 |
