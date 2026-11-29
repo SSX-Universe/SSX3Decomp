@@ -1076,195 +1076,194 @@ INCLUDE_RODATA("input/inputparse", D_0048E0D8);
 
 INCLUDE_ASM("input/inputparse", parseTerm__15cInputMapParser);
 #ifdef SKIP_ASM
-// 97.83%: same behaviour; see docs/problematic_functions.md.
 // term := button["." modifier] | config | identifier["." modifier] | constant
 //       | ("+" | "-" | "!") term | "(" expression ")" | function "(" arguments ")"
 cInputMapParser::tParseNode* cInputMapParser::parseTerm()
 {
     tParseNode* node;
 
-    for (;;) {
-        switch (CurrentToken) {
-        case kTokenIdent: {
-            const char* name = TokenText;
+    // The unary plus loops back to the token switch (retail's control flow).
+again:
+    switch (CurrentToken) {
+    case kTokenIdent: {
+        const char* name = TokenText;
 
-            int button = lookupButtonName(name);
-            if (button >= 0) {
+        int button = lookupButtonName(name);
+        if (button >= 0) {
+            readToken();
+            int modifier = kButtonModifier_Default;
+            if (CurrentToken == kTokenPeriod) {
                 readToken();
-                int modifier = kButtonModifier_Default;
-                if (CurrentToken == kTokenPeriod) {
-                    readToken();
-                    if (CurrentToken != kTokenIdent) {
-                        error("Expected modifier after button.");
-                        return 0;
-                    }
-                    modifier = lookupModifierName(name);
-                    if (modifier == kButtonModifier_Num) {
-                        error("Illegal modifier on button: %s.", name);
-                        return 0;
-                    }
-                    readToken();
-                }
-                node = newParseNode();
-                node->Input.Index = button;
-                node->Type = kNodeButton;
-                node->Input.Modifier = modifier;
-                return node;
-            }
-
-            int config = lookupConfigName(name);
-            if (config >= 0) {
-                readToken();
-                node = newParseNode();
-                node->Input.Index = config;
-                node->Type = kNodeConfig;
-                return node;
-            }
-
-            tIdentifier* identifier = lookupIdentifierName(name);
-            if (identifier) {
-                readToken();
-                if (identifier == CurrentIdentifier) {
-                    error("Recursive identifier definition.");
+                if (CurrentToken != kTokenIdent) {
+                    error("Expected modifier after button.");
                     return 0;
                 }
-
-                int modifier = kButtonModifier_Default;
-                if (CurrentToken == kTokenPeriod) {
-                    readToken();
-                    if (CurrentToken != kTokenIdent) {
-                        error("Expected modifier after button.");
-                        return 0;
-                    }
-                    modifier = lookupModifierName(name);
-                    if (modifier == kButtonModifier_Num) {
-                        error("Illegal modifier on reference: %s.", name);
-                        return 0;
-                    }
-                    readToken();
+                modifier = lookupModifierName(name);
+                if (modifier == kButtonModifier_Num) {
+                    error("Illegal modifier on button: %s.", name);
+                    return 0;
                 }
+                readToken();
+            }
+            node = newParseNode();
+            node->Type = kNodeButton;
+            node->Input.Index = button;
+            node->Input.Modifier = modifier;
+            return node;
+        }
 
-                // A reference to a constant is replaced by a copy of the constant.
-                int type = identifier->Expression->Type;
-                if (type == kNodeConstant) {
-                    node = newParseNode();
-                    node->Type = type;
-                    node->Value = identifier->Expression->Value;
-                    return node;
+        int config = lookupConfigName(name);
+        if (config >= 0) {
+            readToken();
+            node = newParseNode();
+            node->Type = kNodeConfig;
+            node->Input.Index = config;
+            return node;
+        }
+
+        tIdentifier* identifier = lookupIdentifierName(name);
+        if (identifier) {
+            readToken();
+            if (identifier == CurrentIdentifier) {
+                error("Recursive identifier definition.");
+                return 0;
+            }
+
+            int modifier = kButtonModifier_Default;
+            if (CurrentToken == kTokenPeriod) {
+                readToken();
+                if (CurrentToken != kTokenIdent) {
+                    error("Expected modifier after button.");
+                    return 0;
                 }
+                modifier = lookupModifierName(name);
+                if (modifier == kButtonModifier_Num) {
+                    error("Illegal modifier on reference: %s.", name);
+                    return 0;
+                }
+                readToken();
+            }
+
+            // A reference to a constant is replaced by a copy of the constant.
+            int type = identifier->Expression->Type;
+            if (type == kNodeConstant) {
                 node = newParseNode();
-                node->Ref.Identifier = identifier;
-                node->Type = kNodeReference;
-                node->Ref.Modifier = modifier;
+                node->Type = type;
+                node->Value = identifier->Expression->Value;
                 return node;
             }
-            error("Unexpected identifier: '%s'", name);
+            node = newParseNode();
+            node->Type = kNodeReference;
+            node->Ref.Identifier = identifier;
+            node->Ref.Modifier = modifier;
+            return node;
+        }
+        error("Unexpected identifier: '%s'", name);
+        return 0;
+    }
+
+    case kTokenConstant: {
+        node = newParseNode();
+        node->Type = kNodeConstant;
+        node->Value = TokenValue;
+        readToken();
+        return node;
+    }
+
+    case kTokenPlus:
+        readToken();
+        goto again;
+
+    case kTokenMinus: {
+        readToken();
+        tParseNode* term = parseTerm();
+        if (!term) {
             return 0;
         }
-
-        case kTokenConstant: {
-            node = newParseNode();
-            node->Type = kNodeConstant;
-            node->Value = TokenValue;
-            readToken();
-            return node;
+        if (term->Type == kNodeConstant) {
+            term->Value = -term->Value;
+            return term;
         }
+        node = newParseNode();
+        node->Type = kNodeNeg;
+        node->Child[0] = term;
+        return node;
+    }
 
-        case kTokenPlus:
-            readToken();
-            continue;
-
-        case kTokenMinus: {
-            readToken();
-            tParseNode* term = parseTerm();
-            if (!term) {
-                return 0;
-            }
-            if (term->Type == kNodeConstant) {
-                term->Value = -term->Value;
-                return term;
-            }
-            node = newParseNode();
-            node->Child[0] = term;
-            node->Type = kNodeNeg;
-            return node;
-        }
-
-        case kTokenNot: {
-            readToken();
-            tParseNode* term = parseTerm();
-            if (!term) {
-                return 0;
-            }
-            if (term->Type == kNodeConstant) {
-                term->Value = (term->Value == 0.0f) ? 1.0f : 0.0f;
-                return term;
-            }
-            node = newParseNode();
-            node->Child[0] = term;
-            node->Type = kNodeNot;
-            return node;
-        }
-
-        case kTokenOpenBracket: {
-            readToken();
-            node = parseExpression();
-            if (CurrentToken != kTokenCloseBracket) {
-                error("Expected ')' in expression");
-                freeParseNode(node);
-                return 0;
-            }
-            readToken();
-            return node;
-        }
-
-        case kTokenMax:
-            readToken();
-            return parseBinaryFunc(kNodeMax);
-        case kTokenMin:
-            readToken();
-            return parseBinaryFunc(kNodeMin);
-        case kTokenPow:
-            readToken();
-            return parseBinaryFunc(kNodePow);
-        case kTokenAtan2:
-            readToken();
-            return parseBinaryFunc(kNodeAtan2);
-        case kTokenAtan:
-            readToken();
-            return parseUnaryFunc(kNodeAtan);
-        case kTokenSin:
-            readToken();
-            return parseUnaryFunc(kNodeSin);
-        case kTokenCos:
-            readToken();
-            return parseUnaryFunc(kNodeCos);
-        case kTokenExp:
-            readToken();
-            return parseUnaryFunc(kNodeExp);
-        case kTokenLog:
-            readToken();
-            return parseUnaryFunc(kNodeLog);
-        case kTokenFloor:
-            readToken();
-            return parseUnaryFunc(kNodeFloor);
-        case kTokenCeil:
-            readToken();
-            return parseUnaryFunc(kNodeCeil);
-        case kTokenAbs:
-            readToken();
-            return parseUnaryFunc(kNodeAbs);
-        case kTokenSqrt:
-            readToken();
-            return parseUnaryFunc(kNodeSqrt);
-        case kTokenMinRadian:
-            readToken();
-            return parseUnaryFunc(kNodeMinRadian);
-
-        default:
-            error("Expected term in expression");
+    case kTokenNot: {
+        readToken();
+        tParseNode* term = parseTerm();
+        if (!term) {
             return 0;
         }
+        if (term->Type == kNodeConstant) {
+            term->Value = (term->Value == 0.0f) ? 1.0f : 0.0f;
+            return term;
+        }
+        node = newParseNode();
+        node->Type = kNodeNot;
+        node->Child[0] = term;
+        return node;
+    }
+
+    case kTokenOpenBracket: {
+        readToken();
+        node = parseExpression();
+        if (CurrentToken != kTokenCloseBracket) {
+            error("Expected ')' in expression");
+            freeParseNode(node);
+            return 0;
+        }
+        readToken();
+        return node;
+    }
+
+    case kTokenMax:
+        readToken();
+        return parseBinaryFunc(kNodeMax);
+    case kTokenMin:
+        readToken();
+        return parseBinaryFunc(kNodeMin);
+    case kTokenPow:
+        readToken();
+        return parseBinaryFunc(kNodePow);
+    case kTokenAtan2:
+        readToken();
+        return parseBinaryFunc(kNodeAtan2);
+    case kTokenAtan:
+        readToken();
+        return parseUnaryFunc(kNodeAtan);
+    case kTokenSin:
+        readToken();
+        return parseUnaryFunc(kNodeSin);
+    case kTokenCos:
+        readToken();
+        return parseUnaryFunc(kNodeCos);
+    case kTokenExp:
+        readToken();
+        return parseUnaryFunc(kNodeExp);
+    case kTokenLog:
+        readToken();
+        return parseUnaryFunc(kNodeLog);
+    case kTokenFloor:
+        readToken();
+        return parseUnaryFunc(kNodeFloor);
+    case kTokenCeil:
+        readToken();
+        return parseUnaryFunc(kNodeCeil);
+    case kTokenAbs:
+        readToken();
+        return parseUnaryFunc(kNodeAbs);
+    case kTokenSqrt:
+        readToken();
+        return parseUnaryFunc(kNodeSqrt);
+    case kTokenMinRadian:
+        readToken();
+        return parseUnaryFunc(kNodeMinRadian);
+
+    default:
+        error("Expected term in expression");
+        return 0;
     }
 }
 #endif
