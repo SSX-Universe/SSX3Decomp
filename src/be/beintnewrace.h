@@ -27,6 +27,8 @@ public:
     void setNumberHumans(int number);
     bool setNumberAI(unsigned int number);
     void setNumberMission(int number);
+    // Points for the given split of a peak race.
+    int getPeakSplitTimePoints(eBEGameEvent gameEvent, int difficulty, int split) const;
     const tBELocationDB* getLocation() const;
     int getLocationID() const;
     void setDebugLocationFile(const char* file);
