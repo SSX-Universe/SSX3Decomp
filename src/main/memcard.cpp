@@ -22,7 +22,13 @@ cMCOverlayManager* cMCOverlayManager::getManager()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_0023C850);
+INCLUDE_ASM("main/memcard", hasManager__17cMCOverlayManager);
+#ifdef SKIP_ASM
+bool cMCOverlayManager::hasManager()
+{
+    return instance != 0;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", purge__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -41,11 +47,29 @@ bool cMCOverlayManager::isManagerDone()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_0023C8A8);
+INCLUDE_ASM("main/memcard", isManagerLoaded__17cMCOverlayManager);
+#ifdef SKIP_ASM
+bool cMCOverlayManager::isManagerLoaded()
+{
+    return mState == static_cast<tMCOverlayManagerState>(0x23);
+}
+#endif
 
-INCLUDE_ASM("main/memcard", func_0023C8B8);
+INCLUDE_ASM("main/memcard", isManagerSaved__17cMCOverlayManager);
+#ifdef SKIP_ASM
+bool cMCOverlayManager::isManagerSaved()
+{
+    return mSaved;
+}
+#endif
 
-INCLUDE_ASM("main/memcard", func_0023C8C0);
+INCLUDE_ASM("main/memcard", isSaveInProgress__17cMCOverlayManager);
+#ifdef SKIP_ASM
+bool cMCOverlayManager::isSaveInProgress()
+{
+    return static_cast<int>(mSaveInProgress) != 0;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", hasCardStatusCriticalError__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -338,7 +362,16 @@ void cMCOverlayManager::managerDeviceSelectUpdate()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_0023D7A8);
+INCLUDE_ASM("main/memcard", func_0023D7A8__17cMCOverlayManager);
+#ifdef SKIP_ASM
+bool cMCOverlayManager::func_0023D7A8()
+{
+    int state = mCurrDeviceStateLast;
+    state &= ~4;
+    state &= ~0x10;
+    return !mCurrDeviceStateAck && state != 0;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", ManagerLoadSaveUpdate__17cMCOverlayManager);
 
@@ -1652,7 +1685,15 @@ void cMCOverlayManager::UpdateCardDamaged()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_00240FB0);
+INCLUDE_ASM("main/memcard", WriteFile__17cMCOverlayManagerPCcPci);
+#ifdef SKIP_ASM
+void cMCOverlayManager::WriteFile(const char* name, char* data, int size)
+{
+    mSaveInProgress = true;
+    mpMemCard->StartFileSlotWrite(name, data, size);
+    mSavedSize = size;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", WriteFile__17cMCOverlayManagerPCUsPci);
 #ifdef SKIP_ASM
@@ -1664,7 +1705,15 @@ void cMCOverlayManager::WriteFile(const unsigned short* name, char* data, int si
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_00241050);
+INCLUDE_ASM("main/memcard", WriteFile__17cMCOverlayManageriPci);
+#ifdef SKIP_ASM
+void cMCOverlayManager::WriteFile(int slot, char* data, int size)
+{
+    mSaveInProgress = true;
+    mpMemCard->StartFileSlotWrite(slot, data, size);
+    mSavedSize = size;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", cleanUp__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -1674,7 +1723,13 @@ void cMCOverlayManager::cleanUp()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_002410D0);
+INCLUDE_ASM("main/memcard", GetMaxFiles__17cMCOverlayManager);
+#ifdef SKIP_ASM
+int cMCOverlayManager::GetMaxFiles()
+{
+    return mMaxFiles < mpMemCard->GetMaxFiles() ? mMaxFiles : mpMemCard->GetMaxFiles();
+}
+#endif
 
 INCLUDE_ASM("main/memcard", WriteData__17cMCOverlayManagerPci);
 #ifdef SKIP_ASM
@@ -1860,9 +1915,29 @@ void cMCOverlayManager::OnHighlightPrevDevice()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_00241678);
+INCLUDE_ASM("main/memcard", OnHighlightPrevFile__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::OnHighlightPrevFile()
+{
+    if (mFileCursor > 0) {
+        mFileCursor--;
+    } else if (mWrapItems) {
+        mFileCursor = GetMaxFiles() - 1;
+    }
+}
+#endif
 
-INCLUDE_ASM("main/memcard", func_002416C0);
+INCLUDE_ASM("main/memcard", OnHighlightNextFile__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::OnHighlightNextFile()
+{
+    if (mFileCursor < GetMaxFiles() - 1) {
+        mFileCursor++;
+    } else if (mWrapItems) {
+        mFileCursor = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", GetDeviceDisplayString__17cMCOverlayManageriPUsi);
 #ifdef SKIP_ASM
@@ -1930,6 +2005,15 @@ void cMCOverlayManager::GetDeviceTotalString(int device, unsigned short* string)
 #endif
 
 INCLUDE_ASM("main/memcard", func_00241AA0__FPUsi);
+#ifdef SKIP_ASM
+extern char D_0047C3A8[]; // the product code
+
+// Copies the product code (the PSP's getProductCode); size isn't used.
+void func_00241AA0(unsigned short* dest, int size)
+{
+    strcpy(dest, D_0047C3A8);
+}
+#endif
 
 INCLUDE_ASM("main/memcard", getMaxDevicesSupported__17cMCOverlayManager);
 #ifdef SKIP_ASM
