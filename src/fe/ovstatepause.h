@@ -48,6 +48,7 @@ public:
 class cOVState_PAUSE_ONLINE_ERROR : public cOVState {
 public:
     void displayPingTimedOut();
+    void displayPingReceived();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onMenuGainFocus(cUIGroup* group);
     void doContinueCancel(cUIThing* widget, unsigned int event);
