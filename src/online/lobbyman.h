@@ -12,6 +12,7 @@ class BuddyMan {
 public:
     void onBuddySend(BuddyApiMsgT* msg);
     void onconnect(BuddyApiMsgT* msg);
+    void onrosterupdate(BuddyApiMsgT* msg);
 
     // Adapts a member function to a DirtySock buddy callback; userData is the BuddyMan.
     template <void (BuddyMan::*Func)(BuddyApiMsgT*)>
