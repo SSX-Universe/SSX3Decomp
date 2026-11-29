@@ -90,6 +90,8 @@ struct sDrawState {
     void alphaTestRef(int ref) { Unknown0[1] = (Unknown0[1] & ~0xFF000) | ((ref << 12) & 0xFF000); }
     void depthMaskMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x400000) | ((mode << 22) & 0x400000); }
     void blendMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x7C) | ((mode << 2) & 0x7C); }
+    void alphaSortMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x3) | (mode & 0x3); }
+    void alphaSortRef(unsigned int ref) { Unknown8 = (Unknown8 & ~0x1FFFFC00) | ((ref << 10) & 0x1FFFFC00); }
     // The first word's bits 2-3.
     void textureClampMode(int mode) { Unknown0[0] = (Unknown0[0] & ~0xC) | ((mode << 2) & 0xC); }
 
@@ -213,6 +215,11 @@ public:
         CurrentDrawState()->alphaTestRef(alphaRef);
     }
     void SetBlendMode(int mode) { CurrentDrawState()->blendMode(mode); }
+    void SetAlphaSort(int mode, unsigned int ref)
+    {
+        CurrentDrawState()->alphaSortMode(mode);
+        CurrentDrawState()->alphaSortRef(ref);
+    }
     void SetDepthMask(int mode) { CurrentDrawState()->depthMaskMode(mode); }
     void SetTextureClamp(int mode) { CurrentDrawState()->textureClampMode(mode); }
     void SetTexture(int textureId, unsigned int stage) { m_currentDrawState->m_textureState.m_texid[stage] = textureId; }
@@ -251,7 +258,7 @@ public:
     virtual void SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ,
                                          float farZ, bool unknown1, bool unknown2); // slot 26 (PSP name)
     virtual void UnknownVirtual27();
-    virtual void UnknownVirtual28();
+    virtual tRect GetViewportWindow(); // slot 28 (PSP name, from cSplashManager::render)
     virtual void UnknownVirtual29();
     virtual void UnknownVirtual30();
     virtual void PushView(); // slot 31 (PSP name)
