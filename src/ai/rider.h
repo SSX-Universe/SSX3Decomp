@@ -10,6 +10,7 @@
 #include "vector.h"
 #include "animation/animmodel.h"
 #include "intersect/overlaplist.h"
+#include "intersect/intersectinfo.h"
 #include "wscript/wscriptman.h"
 #include "scripter/scriptobjrider.h"
 
@@ -256,6 +257,10 @@ public:
     virtual void unknownSlot20(); // the vtable's last slot (0x411530)
     unsigned int syncCheckSum(); // a checksum of the rider's pose for network games
     void updateTestSurface(); // empty on the PS2
+    void updateTrackPath();
+    void updateAIPath();
+    void updateSplit10();
+    bool updateFinishTest();
     void initPath(bool unknown);
     void updateBoundBox(t4Vector* box);
     void setVelocity(const t4Vector& velocity) { Velocity = velocity; }
@@ -429,7 +434,9 @@ public:
     /* 0x8C8 */ unsigned long ReactionGraftingMask; // 64 bits: cRiderAnimBase::GraftingMask for reaction animations
     /* 0x8D0 */ char Unknown8D0[0x100];
     /* 0x9D0 */ t4Vector ResolveOffset; // PSP 0x14F0
-    /* 0x9E0 */ char Unknown9E0[0xD8];
+    /* 0x9E0 */ tIntersectInfo CollideIntersectInfo; // PSP 0x1500
+    /* 0xA60 */ tCollideInfo CollideInfo;              // PSP 0x1580
+    /* 0xAA0 */ char UnknownAA0[0x18];
     /* 0xAB8 */ cAIPath* AIPath; // PSP name from getAIPath
     /* 0xABC */ char UnknownABC[0x8];
     /* 0xAC4 */ bool mPlayingNIS; // PSP 0x15F0

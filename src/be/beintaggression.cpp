@@ -2,6 +2,7 @@
 #include "be/beintaggression.h"
 #include "bx/memman.h"
 #include "be/belibrary.h"
+#include "be/beintnewrace.h"
 
 // Called when player one's rider gets angrier at a character (see docs/unnamed_symbols.md).
 void func_001E2A08(int character, int tick);
@@ -31,6 +32,19 @@ void func_00155AA8() {}
 INCLUDE_ASM("be/beintaggression", func_00155AB0);
 
 INCLUDE_ASM("be/beintaggression", getAggression__22cBEAggressionInterfaceii);
+#ifdef SKIP_ASM
+// How angry victim's character is at attacker's: always 3 for the race rival.
+int cBEAggressionInterface::getAggression(int attacker, int victim)
+{
+    int profile = cBELibrary::getProfileIndex(victim);
+    int attackerCharacter = cBELibrary::getCharacterID(attacker);
+    int victimCharacter = cBELibrary::getCharacterID(victim);
+    if (cBENewRaceInterface::getThis()->getRival() == attackerCharacter) {
+        return 3;
+    }
+    return cBELibrary::profileLib[profile][victimCharacter].mAggression[attackerCharacter].aggLevel;
+}
+#endif
 
 INCLUDE_ASM("be/beintaggression", applyAggression__22cBEAggressionInterfaceii15eBEAggBehaviors);
 #ifdef SKIP_ASM

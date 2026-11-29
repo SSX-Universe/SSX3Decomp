@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,641 | 37.34% |
+| Matching | 5,643 | 37.35% |
 | Partial | 66 | 0.44% |
-| Not started | 9,400 | 62.22% |
+| Not started | 9,398 | 62.21% |
 | **Total** | **15,107** | |
 
-Code matched: 652,552 of 3,330,556 bytes (19.59%).
+Code matched: 652,896 of 3,330,556 bytes (19.60%).
 
 ## Per-file summary
 
@@ -38,7 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
-| `ai/rider` | 55 | 3 | 56 | 114 |
+| `ai/rider` | 56 | 3 | 55 | 114 |
 | `fe/fepopup` | 55 | 0 | 27 | 82 |
 | `sound/musicsys` | 55 | 0 | 30 | 85 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
@@ -206,6 +206,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `ai/airpredictor` | 5 | 0 | 4 | 9 |
 | `ai/control/railslidecontrol` | 5 | 0 | 4 | 9 |
+| `be/beintaggression` | 5 | 0 | 1 | 6 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `bx/cubicspline` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
@@ -229,7 +230,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/handplantcontrol` | 3 | 1 | 3 | 7 |
 | `ai/motion/groundmotion` | 4 | 0 | 6 | 10 |
 | `ai/motion/railslidemotion` | 2 | 2 | 3 | 7 |
-| `be/beintaggression` | 4 | 0 | 2 | 6 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `intersect/worldsphtree` | 4 | 0 | 1 | 5 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
@@ -24316,7 +24316,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-55 matching, 3 partial, 56 not started (114 total)
+56 matching, 3 partial, 55 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24348,6 +24348,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderMetrix::losePoints` | Matching | 98.61% | 288 |
 | `cRiderMetrix::earnName(bool, bool, int, int)` | Matching | 97.90% | 192 |
 | `cRider::putAtStartpoint(int, tPathStartType)` | Matching | 97.83% | 184 |
+| `cRider::updateSplit10` | Matching | 97.80% | 184 |
 | `cRider::updateSplit8` | Matching | 97.62% | 168 |
 | `cRider::updateLegIK` | Matching | 97.38% | 160 |
 | `cRider::estimateFinishScore` | Matching | 97.37% | 152 |
@@ -24699,12 +24700,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintaggression`
 
-4 matching, 0 partial, 2 not started (6 total)
+5 matching, 0 partial, 1 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00155AA0()` | Matching | 100.00% | 8 |
 | `func_00155AA8()` | Matching | 100.00% | 8 |
+| `cBEAggressionInterface::getAggression(int, int)` | Matching | 100.00% | 160 |
 | `cBEAggressionInterface::applyAggression(int, int, eBEAggBehaviors)` | Matching | 99.35% | 616 |
 | `cBEAggressionInterface::getThis` | Matching | 94.35% | 80 |
 

@@ -10,6 +10,14 @@ struct tPatchRecord;
 struct tSplineRecord;
 
 // Where and how something hit the world (PSP names and layout). Size 0x80.
+// A collision's contact (PSP layout). Size 0x40.
+struct tCollideInfo {
+    /* 0x00 */ t4Vector Pos;
+    /* 0x10 */ t4Vector Direct;
+    /* 0x20 */ t4Vector Reflect;
+    /* 0x30 */ float Vel;
+};
+
 struct tIntersectInfo {
     /* 0x00 */ t4Vector Ipos;
     /* 0x10 */ t4Vector Inorm;

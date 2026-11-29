@@ -913,6 +913,29 @@ void cRider::updateSplit9()
 #endif
 
 INCLUDE_ASM("ai/rider", updateSplit10__6cRider);
+#ifdef SKIP_ASM
+void cRider::updateSplit10()
+{
+    tInstanceRecord* instance = CollideIntersectInfo.Inst;
+    if (instance) {
+        if (instance->m_pActiveNode) {
+            instance->m_pActiveNode->onCollide(&CollideInfo, &CollideIntersectInfo, this);
+        } else {
+            cWScriptMan::TheWScriptMan->doOnCollideScript(&CollideInfo, &CollideIntersectInfo, this);
+        }
+    }
+    updateTestSurface();
+    if (!mPlayingNIS) {
+        updateTrackPath();
+    }
+    updateAIPath();
+    updateFinishTest();
+    if (!mPlayingNIS) {
+        RiderMetrix->update();
+    }
+    updateFocus();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateSplit11__6cRider);
 #ifdef SKIP_ASM
