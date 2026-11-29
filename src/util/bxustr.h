@@ -11,6 +11,6 @@ char* strcpy(char* dest, const unsigned short* src);
 int sprintf(unsigned short* dest, const unsigned short* format, ...);
 int sprintf(unsigned short* dest, const char* format, ...);
 // Copies at most size units (unnamed; see docs/unnamed_symbols.md).
-void func_002C25B8(unsigned short* dest, const unsigned short* src, int size);
+unsigned short* func_002C25B8(unsigned short* dest, const unsigned short* src, int size);
 
 #endif /* UTIL_BXUSTR_H */
