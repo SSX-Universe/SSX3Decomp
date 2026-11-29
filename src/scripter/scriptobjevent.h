@@ -5,12 +5,41 @@
 #include "scripter/scriptentity.h"
 #include "scripter/scriptobj.h"
 
-// The script object that runs scripted events (aborting world scripts, sounds). Size 0xF8 in the PSP build,
-// where its own members start at 0x1C. Only what decompiled code uses is declared.
+// A world script to abort (PSP layout).
+struct tScriptObjEventWSAbort {
+    /* 0x0 */ unsigned int hashID;
+    /* 0x4 */ int worldSectionID;
+};
+
+// A sound started by a scripted event (PSP layout; the PS2 bool is 4 bytes).
+struct tScriptObjEventSound {
+    void Reset()
+    {
+        soundID = -1;
+        soundHandle = -1;
+        endSound = false;
+    }
+
+    /* 0x0 */ int soundHandle;
+    /* 0x4 */ bool endSound;
+    /* 0x8 */ int soundID;
+};
+
+struct tScriptSoundBankInfo;
+
+// The script object that runs scripted events (aborting world scripts, sounds). Size 0xFC (PSP 0xF8).
+// Only what decompiled code uses is declared.
 class cScriptObjEvent : public cScriptEntity, public cScriptObject {
 public:
     cScriptObjEvent();
     virtual ~cScriptObjEvent();
+
+    /* 0x1C */ tScriptObjEventWSAbort mAbortWorldScripts[20];
+    /* 0xBC */ tScriptObjEventSound mSounds[4];
+    /* 0xEC */ int mNumAbortWorldScripts;
+    /* 0xF0 */ bool mHasTriggeredSpeechEvents; // PSP 0xF0
+    /* 0xF4 */ bool mCheckForStopOnSpeechEnd;  // PSP 0xF1
+    /* 0xF8 */ tScriptSoundBankInfo* mpSoundBankInfo; // PSP 0xF4
 };
 
 #endif /* SCRIPTER_SCRIPTOBJEVENT_H */
