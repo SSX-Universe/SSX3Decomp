@@ -102,10 +102,55 @@ void cOVState_PROFILE::displayOff()
 INCLUDE_ASM("fe/ovstateprofile", displayOn__16cOVState_PROFILE);
 
 INCLUDE_ASM("fe/ovstateprofile", hideActionButtons__16cOVState_PROFILEb);
+#ifdef SKIP_ASM
+// The action button prompts stay hidden until the overlay is on.
+void cOVState_PROFILE::hideActionButtons(bool hide)
+{
+    bool hidden = true;
+    if (mIsOn) {
+        hidden = hide;
+    }
+    if (mIsHidden != hidden) {
+        cUIThing* button = mpScreen->getObjectByHashName(GetHashValue32("ps2x"));
+        if (button) {
+            button->setVisible(!hidden);
+        }
+        mpScreen->getObjectByHashName(GetHashValue32("x_save"))->setVisible(!hidden);
+        mpScreen->getObjectByHashName(GetHashValue32("delete text"))->setVisible(!hidden);
+        button = mpScreen->getObjectByHashName(GetHashValue32("ps2sq"));
+        if (button) {
+            button->setVisible(!hidden);
+        }
+        mIsHidden = hidden;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateprofile", hideDeleteButton__16cOVState_PROFILEb);
+#ifdef SKIP_ASM
+void cOVState_PROFILE::hideDeleteButton(bool hide)
+{
+    unsigned int hash = GetHashValue32("delete text");
+    bool visible = !hide;
+    mpScreen->getObjectByHashName(hash)->setVisible(visible);
+    mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(visible);
+    mDeleteButtonActive = visible;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateprofile", hideMainButton__16cOVState_PROFILEbT1);
+#ifdef SKIP_ASM
+// Only the second flag is used.
+void cOVState_PROFILE::hideMainButton(bool hide, bool other)
+{
+    unsigned int hash = GetHashValue32("ps2x");
+    bool visible = !other;
+    cUIThing* button = mpScreen->getObjectByHashName(hash);
+    mpScreen->getObjectByHashName(GetHashValue32("x_save"))->setVisible(visible);
+    mMainButtonActive = visible;
+    button->setVisible(visible);
+}
+#endif
 
 INCLUDE_ASM("fe/ovstateprofile", updateDone__16cOVState_PROFILE);
 #ifdef SKIP_ASM
