@@ -4,6 +4,8 @@
 #include "main/memcard.h"
 #include "fe/fememcard.h"
 #include "ui/uitext.h"
+#include "ui/uimenu.h"
+#include "ui/uistatestack.h"
 #include "util/bxustr.h"
 #include "ui/uiinput.h"
 #include "ui/uithread.h"
@@ -16,6 +18,10 @@
 #include "replay/replay.h"
 #include "be/be.h"
 #include "be/beintsavefile.h"
+#include "be/beintoption.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
+#include "realmem.h"
 #include "util/bxustr.h"
 #include "fe/felocale.h"
 
@@ -51,6 +57,115 @@ int cFEMemCard::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int ite
 #endif
 
 INCLUDE_ASM("fe/fememcard", initFEMemCard__10cFEMemCardi);
+#ifdef SKIP_ASM
+// Hooks the screen up to the memory card manager, resets its state and builds the name for a new file.
+void cFEMemCard::initFEMemCard(int type)
+{
+    mInstance = this;
+    mState = 0;
+    mScreenStatus = 0;
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    manager->callbackWriteStart = writeStart;
+    manager->callbackReadStart = readStart;
+    manager->callbackWriteEnd = writeDone;
+    manager->callbackReadEnd = readDone;
+    manager->callbackIsCancelPressed = isCancelPressed;
+    manager->callbackIsDeletePressed = isDeletePressed;
+    manager->callbackIsSavePressed = isSavePressed;
+    manager->callbackIsOverwritePressed = isOWPressed;
+    manager->callbackIsDeviceSelected = isDeviceSelected;
+    manager->callbackIsLoadPressed = isLoadPressed;
+    manager->callbackIsNextDevicePressed = isNextMCPressed;
+    manager->callbackIsPrevDevicePressed = isPrevMCPressed;
+    manager->callbackIsRetryPressed = callbackIsRetryPressed;
+    manager->callbackWriteUpdate = callbackWriteUpdate;
+    manager->callbackConfirmOverwrite = func_001D68E8;
+    manager->callbackFileCorrupt = callbackFileCorrupt;
+    manager->callbackReadUpdate = callbackReadUpdate;
+    manager->callbackIsFormatPressed = isFormatPressed;
+    manager->callbackConfirmFormat = callbackConfirmFormat;
+    manager->callbackConfirmFormatDone = callbackConfirmFormatDone;
+    manager->callbackConfirmFormatFail = callbackConfirmFormatFail;
+    manager->callbackConfirmDelete = callbackConfirmDelete;
+    manager->callbackFileNotFound = callbackFileNotFound;
+    manager->callbackReadSuccess = callbackReadSuccess;
+    manager->callbackConfirmLoadFailed = callbackConfirmLoadFailed;
+    manager->callbackConfirmNoCards = callbackConfirmNoCards;
+    manager->callbackConfirmInvalidCard = callbackConfirmInvalidCard;
+    manager->callbackConfirmSaveFailed = callbackConfirmSaveFailed;
+    manager->callbackSaveSuccess = callbackSaveSuccess;
+    manager->callbackConfirmSaveTooBig = callbackConfirmSaveTooBig;
+    manager->callbackDeleteDone = callbackDeleteDone;
+    manager->callbackDeleteFailed = callbackDeleteFailed;
+    manager->callbackSaveFileCorrupt = callbackSaveFileCorrupt;
+    manager->callbackCardsChecked = callbackCardsChecked;
+    manager->callbackFileChecked = callbackFileChecked;
+    manager->callbackDisplayNoFiles = callbackDisplayNoFiles;
+    manager->callbackDisplayNoCards = callbackDisplayNoCards;
+    manager->callbackConfirmNoFreeBlocks = callbackConfirmNoFreeBlocks;
+    manager->callbackFileExists = callbackFileExists;
+    manager->callbackCardChanged = callbackCardChanged;
+    mPopupType = 25;
+    mIsProcessing = false;
+    mIsDone = false;
+    mIsLoadWait = false;
+    mIsLoadDoneOK = false;
+    mIsInvalidConfirmed = false;
+    mType = type;
+    mSlot = 0;
+    mPlayerIdx = 0;
+    mIsManagerStarted = false;
+    mIsSavePressed = false;
+    mIsDeletePressed = false;
+    mIsCancelPressed = false;
+    mIsFormatPressed = false;
+    mIsRetryPressed = false;
+    mIsOverwriteOK = false;
+    mIsLoadPressed = false;
+    mDoNextMemCard = false;
+    mDoPrevMemCard = false;
+    mLoadBEData = false;
+    mAutoLoadOn = false;
+    mAutoSaveOn = false;
+    mFirstCheck = false;
+    mIsStatusPopupOn = false;
+    mStatusPopup = 0;
+    mLastSelectedDevice = 0;
+    mProcessingKeyboard = false;
+    mpKeyboard = 0;
+    mDeleteButtonActive = false;
+    mMainButtonActive = false;
+    mBufferState = 0;
+    mpStartReadBuffer = 0;
+    mpReadBuffer = 0;
+    mIsReplayAlloc = false;
+    mTitleString[0] = 0;
+    manager->ManagerGainState();
+    cBE::getBE()->getInterface(kInt_Save);
+    if (mType == 2) {
+        int size = cBESaveInterface::getSaveGameSize();
+        manager->writeSetSize(size);
+        manager->readSetSize(size);
+        manager->readSetFileType(kMCFileType_Settings);
+    } else if (mType == 1) {
+        manager->writeSetSize(0x80000);
+        manager->readSetSize(0x80000);
+        manager->readSetFileType(kMCFileType_Replay);
+    } else {
+        int size = cBESaveInterface::getSaveProfileSize();
+        manager->writeSetSize(size);
+        manager->readSetSize(size);
+        manager->readSetFileType(kMCFileType_Profile);
+    }
+    unsigned short name[256];
+    unsigned short prefix[256];
+    unsigned short format[256];
+    manager->getFileName(manager->mFileType, name, 256);
+    strcpy(format, "%s-%s*");
+    func_00241AA0(prefix, 256);
+    sprintf(mFileName, format, prefix, name);
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", onDestroyScreen__10cFEMemCard);
 #ifdef SKIP_ASM
@@ -82,8 +197,90 @@ void cFEMemCard::onDestroyScreen()
 #endif
 
 INCLUDE_ASM("fe/fememcard", writeStart__10cFEMemCard);
+#ifdef SKIP_ASM
+// Writes the settings, replay or profile file, then shows the memory card manager message.
+void cFEMemCard::writeStart()
+{
+    unsigned short name[65];
+    unsigned short path[65];
+    unsigned short prefix[256];
+    unsigned short replayFormat[256];
+    unsigned short profileFormat[256];
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    if (mInstance->mType == 2) {
+        manager->SettingsWriteStart();
+    } else if (mInstance->mType == 1) {
+        cReplay* replay = SSXApp->getGame()->getReplay();
+        mInstance->mIsReplayAlloc = true;
+        replay->func_00270E68();
+        int size = cBE::getBE()->getDataSize();
+        mInstance->createReadBuffer(size);
+        cBE::getBE()->writeToData(mInstance->mpStartReadBuffer);
+        manager->getFileName(kMCFileType_Replay, name, 65);
+        strcpy(replayFormat, "%s-%s%04d");
+        func_00241AA0(prefix, 256);
+        sprintf(path, replayFormat, prefix, name, manager->mFileCursor + 1);
+        manager->WriteFile(path, mInstance->mpStartReadBuffer, size);
+    } else {
+        cMCOverlayManager* profileManager = SSXApp->getMCManager();
+        cBESaveInterface* save = static_cast<cBESaveInterface*>(cBE::getBE()->getInterface(kInt_Save));
+        char* data = save->generateSaveProfile(mInstance->mPlayerIdx);
+        int size = cBESaveInterface::getSaveProfileSize();
+        profileManager->getFileName(kMCFileType_Profile, name, 65);
+        strcpy(profileFormat, "%s-%s%04d");
+        func_00241AA0(prefix, 256);
+        sprintf(path, profileFormat, prefix, name, profileManager->mFileCursor + 1);
+        profileManager->WriteFile(path, data, size);
+    }
+    if (!mInstance->mIsStatusPopupOn && !mInstance->mAutoSaveOn) {
+        mInstance->mPopupType = 22;
+        unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[800];
+        manager->GetMessage(message, 800);
+        mInstance->getPopup(message, true, true, 0, false, true);
+        mInstance->mIsStatusPopupOn = true;
+        if (message != 0) {
+            delete[] message;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackReadUpdate__10cFEMemCardi);
+#ifdef SKIP_ASM
+// Checks a loaded replay file back end data, then hands the memory card manager the next block (type 1).
+bool cFEMemCard::callbackReadUpdate(int size)
+{
+    if (mInstance->mType == 1) {
+        if (mInstance->mLoadBEData) {
+            mInstance->mLoadBEData = false;
+            char* data = mInstance->mpReadBuffer;
+            int crc = MEM_crc16(mInstance->mpReadBuffer, cBE::getBE()->getDataSize() - 4, 0xFBEA);
+            mInstance->mpReadBuffer += cBE::getBE()->getDataSize() - 4;
+            int savedCrc = 0;
+            memcpy(&savedCrc, mInstance->mpReadBuffer, 4);
+            mInstance->mpReadBuffer += 4;
+            if (crc != savedCrc) {
+                cBESaveInterface* save = static_cast<cBESaveInterface*>(cBE::getBE()->getInterface(kInt_Save));
+                save->releaseReplayBuffer();
+                mInstance->mpStartReadBuffer = 0;
+                mInstance->mpReadBuffer = 0;
+                mInstance->mBufferState = 0;
+                return false;
+            }
+            D_004A19B8 = true;
+            cBE::getBE()->readFromData(data);
+        }
+        if (size > 0) {
+            if (size > 0x4000) {
+                size = 0x4000;
+            }
+            SSXApp->getMCManager()->ReadData(mInstance->mpReadBuffer, size);
+            mInstance->mpReadBuffer += size;
+        }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackWriteUpdate__10cFEMemCardi);
 #ifdef SKIP_ASM
@@ -124,7 +321,7 @@ void cFEMemCard::readStart()
         mInstance->mBufferState = 2;
         mInstance->mpStartReadBuffer = mInstance->mpReadBuffer = save->getReplayBuffer();
         manager->readFile(mInstance->mSlot, mInstance->mpReadBuffer, cBE::getBE()->getDataSize());
-        mInstance->Unknown200 = true;
+        mInstance->mLoadBEData = true;
         break;
     case 0: {
         int size = cBESaveInterface::getSaveProfileSize();
@@ -136,12 +333,49 @@ void cFEMemCard::readStart()
 }
 #endif
 
-INCLUDE_ASM("fe/fememcard", func_001D5F38__Fv);
+INCLUDE_ASM("fe/fememcard", writeDone__10cFEMemCard);
 #ifdef SKIP_ASM
-void func_001D5F38() {}
+void cFEMemCard::writeDone() {}
 #endif
 
 INCLUDE_ASM("fe/fememcard", readDone__10cFEMemCard);
+#ifdef SKIP_ASM
+// Unpacks a loaded file, applying the saved sound settings, then frees the read buffer.
+bool cFEMemCard::readDone()
+{
+    cBESaveInterface* save = static_cast<cBESaveInterface*>(cBE::getBE()->getInterface(kInt_Save));
+    switch (mInstance->mType) {
+    case 2:
+        if (!save->loadSaveGame(mInstance->mpReadBuffer)) {
+            return false;
+        }
+        if (cAudioInterface::bxAudio()) {
+            cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+            setSoundMode(options->getOptions().iSoundMode);
+            cAudioInterface::bxAudio()->func_00287410(options->getOptions().iRadioBigVolume);
+            cAudioInterface::bxAudio()->SetSFXVolume(options->getOptions().iSFXVolume);
+            cAudioInterface::bxAudio()->func_00287520(options->getOptions().iCharVolume);
+            cAudioInterface::bxAudio()->func_00287558(options->getOptions().iUseDJSpeech);
+            cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
+        }
+        break;
+    case 0:
+        if (!save->loadSaveProfile(mInstance->mpReadBuffer, mInstance->mPlayerIdx)) {
+            return false;
+        }
+        break;
+    case 1:
+        break;
+    }
+    if (mInstance->mBufferState == 1) {
+        delete[] mInstance->mpStartReadBuffer;
+        mInstance->mpReadBuffer = 0;
+        mInstance->mpStartReadBuffer = 0;
+        mInstance->mBufferState = 0;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", setSoundMode__10cFEMemCardUi);
 
@@ -714,6 +948,202 @@ INCLUDE_RODATA("fe/fememcard", D_004678B0);
 INCLUDE_RODATA("fe/fememcard", D_004678C8);
 
 INCLUDE_ASM("fe/fememcard", onPopupEvent__10cFEMemCardP8cUIStateUi);
+#ifdef SKIP_ASM
+// Handles the answer to the popup that is up (event 15 to 17 gives its button), or its closing (event 22).
+void cFEMemCard::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    if (event >= 15 && event <= 17) {
+int button = 0;
+if (event == 16) button = 1;
+else if (event == 17) button = 2;
+        cMCOverlayManager* manager = SSXApp->getMCManager();
+        switch (mPopupType) {
+        case 2:
+            if (button == 0) {
+                startLoad();
+            } else {
+                mState = 1;
+            }
+            break;
+        case 19:
+            if (button != 0) {
+                mIsRetryPressed = true;
+            } else {
+                mIsOverwriteOK = false;
+                cancel();
+                if (mAutoLoadOn == true) {
+                    manager->mCurrDeviceStateAck = true;
+                    exit();
+                }
+            }
+            break;
+        case 1:
+            if (button == 0) {
+                mState = 3;
+                mIsOverwriteOK = true;
+            } else {
+                cancel();
+                if (mAutoLoadOn == true) {
+                    manager->mCurrDeviceStateAck = true;
+                    exit();
+                }
+            }
+            break;
+        case 9:
+            if (button != 0) {
+                mIsRetryPressed = true;
+            } else {
+                cancel();
+                if (mAutoLoadOn == true) {
+                    manager->mCurrDeviceStateAck = true;
+                    exit();
+                }
+            }
+            break;
+        case 18:
+            if (button == 0) {
+                mIsRetryPressed = true;
+            } else {
+                cancel();
+                if (mAutoLoadOn == true) {
+                    manager->mCurrDeviceStateAck = true;
+                    exit();
+                }
+            }
+            break;
+        case 10:
+            if (button == 0) {
+                cancel();
+                if (mAutoLoadOn == true) {
+                    manager->mCurrDeviceStateAck = true;
+                    exit();
+                }
+            }
+            break;
+        case 11:
+            mIsOverwriteOK = false;
+            cancel();
+            if (mAutoLoadOn == true) {
+                manager->mCurrDeviceStateAck = true;
+                exit();
+            }
+            break;
+        case 4:
+        case 5:
+        case 6:
+            exit();
+            break;
+        case 3:
+            mIsLoadWait = false;
+            if (button == 0) {
+                mIsProcessing = true;
+                mIsDeletePressed = true;
+            } else {
+                cancel();
+                if (mAutoLoadOn == true) {
+                    manager->mCurrDeviceStateAck = true;
+                    exit();
+                }
+            }
+            break;
+        case 12:
+            if (button == 0) {
+                cancel();
+                mState = 1;
+                if (mAutoLoadOn == true) {
+                    manager->mCurrDeviceStateAck = true;
+                    exit();
+                }
+            } else if (button == 1) {
+                mIsRetryPressed = true;
+            } else {
+                callbackSaveFileCorrupt();
+                return;
+            }
+            break;
+        case 13:
+            if (button == 0) {
+                mState = 3;
+                mIsOverwriteOK = true;
+            } else {
+                cancel();
+                if (mAutoLoadOn == true) {
+                    manager->mCurrDeviceStateAck = true;
+                    exit();
+                }
+            }
+            break;
+        case 7:
+            mIsProcessing = false;
+            mIsDeletePressed = false;
+            if (mIsLoadPressed) {
+                cancel();
+            }
+            if (mIsSavePressed) {
+                mIsProcessing = true;
+            }
+            if (mAutoLoadOn == true) {
+                manager->mCurrDeviceStateAck = true;
+                exit();
+            }
+            break;
+        case 16:
+            mIsFormatPressed = false;
+            SetLoadPressed(false);
+            if (mIsSavePressed) {
+                mIsProcessing = true;
+            } else {
+                mIsProcessing = false;
+            }
+            if (mAutoLoadOn == true) {
+                manager->mCurrDeviceStateAck = true;
+                exit();
+            }
+            break;
+        case 17:
+            mIsFormatPressed = false;
+            cancel();
+            break;
+        case 14:
+        case 15:
+            mIsLoadWait = false;
+            if (button == 0) {
+                mIsProcessing = true;
+                mIsFormatPressed = true;
+            } else if (button == 1) {
+                mIsFormatPressed = false;
+                cancel();
+                if (mAutoLoadOn == true) {
+                    manager->mCurrDeviceStateAck = true;
+                    exit();
+                }
+            }
+            break;
+        case 8:
+        case 23:
+            cancel();
+            break;
+        case 24:
+            cancel();
+            break;
+        }
+        if (mPopupType != 22) {
+            mInstance->getEngine()->getStateStack()->pop(1);
+        }
+        mIsStatusPopupOn = false;
+    } else if (event == 22) {
+        if (mInstance->mProcessingKeyboard) {
+            mInstance->mpKeyboard = 0;
+            mInstance->mProcessingKeyboard = false;
+        } else {
+            if (mPopupType == 22) {
+                mIsStatusPopupOn = false;
+            }
+            mInstance->mStatusPopup = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", cancel__10cFEMemCard);
 #ifdef SKIP_ASM
@@ -753,7 +1183,7 @@ bool cFEMemCard::onInputBegin(cUIInput* input)
     }
     if (input->isLeft()) {
         handled = true;
-        Unknown1FC = true;
+        mDoPrevMemCard = true;
         if (mpScreen != 0) {
             unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("left arr"));
             if (frame != 0xFFFF) {
@@ -762,7 +1192,7 @@ bool cFEMemCard::onInputBegin(cUIInput* input)
         }
     } else if (input->isRight()) {
         handled = true;
-        Unknown1F8 = true;
+        mDoNextMemCard = true;
         if (mpScreen != 0) {
             unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("right arr"));
             if (frame != 0xFFFF) {
@@ -793,6 +1223,97 @@ INCLUDE_RODATA("fe/fememcard", D_00467940);
 INCLUDE_RODATA("fe/fememcard", D_00467950);
 
 INCLUDE_ASM("fe/fememcard", onUpdate__10cFEMemCard);
+#ifdef SKIP_ASM
+// Runs the memory card manager and the screen state, then the status popup and the menu buttons.
+void cFEMemCard::onUpdate()
+{
+    if (mStatusPopup == 0 && mpKeyboard == 0) {
+        if (SSXApp->getGame()) {
+            cOVState::onUpdate();
+        } else {
+            cUIState::onUpdate();
+        }
+    }
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    if (!mIsManagerStarted) {
+        manager->ManagerStart();
+        mIsManagerStarted = true;
+        mScreenStatus = 1;
+        triggerDisplayState(1);
+        manager->SetState(kMCOverlay_InitCardsCheck);
+    }
+    if (mState != 6 || (mIsLoadWait == true && !manager->isManagerDone()) ||
+        (!mIsLoadWait && manager->mpMemCard->IsBusy())) {
+        manager->update();
+    }
+    switch (mState) {
+    case 0:
+        updateStart();
+        break;
+    case 1:
+        unknownSlot27();
+        break;
+    case 2:
+        updateSkip();
+        break;
+    case 3:
+        unknownSlot28();
+        break;
+    case 4:
+        unknownSlot30();
+        break;
+    case 5:
+        unknownSlot29();
+        break;
+    case 6: {
+        cMCOverlayManager* doneManager = SSXApp->getMCManager();
+        if (!(mIsLoadWait == true && !doneManager->isManagerDone()) &&
+            !(!mIsLoadWait && doneManager->mpMemCard->IsBusy())) {
+            updateDone();
+        }
+        break;
+    }
+    }
+    if (!mInstance->mIsStatusPopupOn && !mInstance->mAutoSaveOn && !mInstance->mAutoLoadOn) {
+        tMCOverlayManagerState state = manager->GetState();
+        if (state == kMCOverlay_InitFormatProgress ||
+            state == kMCOverlay_FormatProgress ||
+            state == kMCOverlay_CreateFile ||
+            state == kMCOverlay_SaveFile ||
+            state == kMCOverlay_SaveProgress ||
+            state == kMCOverlay_SaveClosing ||
+            state == kMCOverlay_LoadStart ||
+            state == kMCOverlay_LoadClosing ||
+            state == kMCOverlay_LoadProgress ||
+            state == kMCOverlay_LoadDoneWait ||
+            state == kMCOverlay_InitDeleteProgress ||
+            state == kMCOverlay_DeleteProgress ||
+            state == kMCOverlay_DeleteDoneWait) {
+            displayStatusPopup();
+        }
+    }
+    if (mInstance->mIsStatusPopupOn) {
+        unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+        manager->GetMessage(message, 800);
+        mStatusPopup->setMessage(message);
+        if (message != 0) {
+            delete[] message;
+        }
+    }
+    displayStatus();
+    if (mStatusPopup == 0 && manager->mpMemCard->unknownSlot75()) {
+        cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("onmenu")));
+        int slot = mSlot;
+        if (menu) {
+            slot = menu->mScrollItemCurrent;
+        }
+        hideDeleteButton(!manager->mpMemCard->HasFileName(slot) || !manager->mpMemCard->IsAvailable());
+        bool hideMain = !manager->mpMemCard->HasFileName(slot);
+        bool hideOther = !manager->mpMemCard->IsAvailable();
+        hideMainButton(hideMain, hideOther);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", setMenuHighlight__10cFEMemCard);
 #ifdef SKIP_ASM
@@ -896,6 +1417,81 @@ void cFEMemCard::triggerArrowPulse(const char* pName, const char* pTarget)
 #endif
 
 INCLUDE_ASM("fe/fememcard", triggerDisplayState__10cFEMemCardi);
+#ifdef SKIP_ASM
+// Shows the menu or the checking card message that goes with the screen status.
+void cFEMemCard::triggerDisplayState(int state)
+{
+    int frame = 0xFFFF;
+    mScreenStatus = state;
+    switch (state) {
+    case 1: {
+        cUIThing* onMenu = mpScreen->getObjectByHashName(GetHashValue32("onmenu"));
+        if (onMenu) {
+            onMenu->setFocus(false);
+        }
+        cUIThing* offMenu = mpScreen->getObjectByHashName(GetHashValue32("offmenu"));
+        if (offMenu) {
+            offMenu->setFocus(true);
+        }
+        frame = mpScreen->getFrameByLabel(GetHashValue32("off"));
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("text box message")));
+        if (text != 0) {
+            unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[800];
+            cMCOverlayManager* manager = SSXApp->getMCManager();
+            unsigned short device[256];
+            manager->getDeviceNumberString(device, manager->mSelectedDevice);
+            sprintf(message, SSXApp->getFELocale()->getString("kT_MEMFECheckingCardPS2"), device);
+            text->setUnicodeStringWrap(message);
+            text->setVisible(true);
+            if (message != 0) {
+                delete[] message;
+            }
+        }
+        break;
+    }
+    case 2: {
+        cMCOverlayManager* manager = SSXApp->getMCManager();
+        cUIThing* onMenu = mpScreen->getObjectByHashName(GetHashValue32("onmenu"));
+        if (onMenu) {
+            onMenu->setFocus(false);
+        }
+        cUIThing* offMenu = mpScreen->getObjectByHashName(GetHashValue32("offmenu"));
+        if (offMenu) {
+            offMenu->setFocus(true);
+        }
+        frame = mpScreen->getFrameByLabel(GetHashValue32("file display"));
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("text box message")));
+        if (text != 0) {
+            unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[800];
+            unsigned short device[256];
+            manager->getDeviceNumberString(device, manager->mSelectedDevice);
+            sprintf(message, SSXApp->getFELocale()->getString("kT_MEMFECheckingCardPS2"), device);
+            text->setUnicodeStringWrap(message);
+            text->setVisible(true);
+            if (message != 0) {
+                delete[] message;
+            }
+        }
+        break;
+    }
+    case 3: {
+        cUIThing* onMenu = mpScreen->getObjectByHashName(GetHashValue32("onmenu"));
+        if (onMenu) {
+            onMenu->setFocus(true);
+        }
+        cUIThing* offMenu = mpScreen->getObjectByHashName(GetHashValue32("offmenu"));
+        if (offMenu) {
+            offMenu->setFocus(false);
+        }
+        frame = mpScreen->getFrameByLabel(GetHashValue32("on"));
+        break;
+    }
+    }
+    if (frame != 0xFFFF) {
+        mpScreen->jumpToFrame(frame);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", checkNextAvailableDevice__10cFEMemCardP17cMCOverlayManagerib);
 #ifdef SKIP_ASM

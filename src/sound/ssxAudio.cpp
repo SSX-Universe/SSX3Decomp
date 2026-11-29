@@ -170,7 +170,7 @@ float cSSXAudio::Volume2Float(int volume)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00287410);
+INCLUDE_ASM("sound/ssxAudio", func_00287410__9cSSXAudioi);
 
 INCLUDE_ASM("sound/ssxAudio", SetSFXVolume__9cSSXAudioi);
 #ifdef SKIP_ASM
@@ -189,9 +189,9 @@ void cSSXAudio::SetSFXVolume(int volume)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00287520);
+INCLUDE_ASM("sound/ssxAudio", func_00287520__9cSSXAudioi);
 
-INCLUDE_ASM("sound/ssxAudio", func_00287558);
+INCLUDE_ASM("sound/ssxAudio", func_00287558__9cSSXAudiob);
 
 INCLUDE_ASM("sound/ssxAudio", SetArcadeSFX__9cSSXAudiob);
 #ifdef SKIP_ASM

@@ -13,6 +13,10 @@ public:
     static cBESaveInterface* getThis();
     static void purgeInterface();
     char* generateSaveGame();
+    char* generateSaveProfile(int player);
+    // Both return false when the data fails its CRC check.
+    bool loadSaveGame(char* data);
+    bool loadSaveProfile(char* data, int player);
     void releaseBuffer();
     void releaseReplayBuffer();
     char* getReplayBuffer();
