@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,826 | 31.95% |
+| Matching | 4,835 | 32.01% |
 | Partial | 54 | 0.36% |
-| Not started | 10,227 | 67.70% |
+| Not started | 10,218 | 67.64% |
 | **Total** | **15,107** | |
 
-Code matched: 580,904 of 3,330,556 bytes (17.44%).
+Code matched: 582,168 of 3,330,556 bytes (17.48%).
 
 ## Per-file summary
 
@@ -35,7 +35,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintreward` | 59 | 1 | 4 | 64 |
 | `ai/rider` | 55 | 3 | 56 | 114 |
 | `fe/fememcard` | 57 | 0 | 9 | 66 |
-| `fe/fepopup` | 53 | 0 | 29 | 82 |
+| `fe/fepopup` | 54 | 0 | 28 | 82 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
 | `ai/computer` | 52 | 0 | 23 | 75 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
@@ -144,6 +144,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animmodel` | 9 | 0 | 14 | 23 |
 | `bx/appman` | 9 | 0 | 9 | 18 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
+| `object/animcombo` | 8 | 1 | 1 | 10 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
 | `worldpainter/worldpainterman` | 9 | 0 | 9 | 18 |
@@ -196,7 +197,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `main/aivisualeffectsmenu` | 5 | 0 | 7 | 12 |
 | `network/dsockchannel` | 5 | 0 | 2 | 7 |
-| `object/animcombo` | 4 | 1 | 5 | 10 |
 | `object/flexrailnode` | 4 | 1 | 21 | 26 |
 | `object/meshanimnode` | 5 | 0 | 4 | 9 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
@@ -970,6 +970,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0032B460` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003424D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_003584B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003592D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003593D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00359410` | 1 | 0 | 0 | 1 |
@@ -1012,6 +1013,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00360C00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360C58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360C60` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00360C68` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00360C70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360CF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360CF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360D00` | 1 | 0 | 0 | 1 |
@@ -1062,6 +1065,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361BD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361BF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361D88` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361D90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361F90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369FF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00375A00` | 1 | 0 | 0 | 1 |
@@ -19412,7 +19416,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_003584B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPhysicsModifier::writeToReplayFrame(cBxReplayFrame *)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_00359228`
 
@@ -19872,11 +19880,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00360C68`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPhysicsModifier::isActive(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360C70`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPhysicsModifier::getType(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00360C78`
 
@@ -20484,7 +20500,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00361D90`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cAnimComboNode::getAnimDir(void) const` | Matching | 95.00% | 80 |
 
 ### `_Unknown/func_00361E10`
 
@@ -26107,7 +26127,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fepopup`
 
-53 matching, 0 partial, 29 not started (82 total)
+54 matching, 0 partial, 28 not started (82 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26120,6 +26140,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenPopup::handleEntryBox(cPopupInfo *)` | Matching | 100.00% | 784 |
 | `cScreenPopup::centerOffset` | Matching | 100.00% | 64 |
 | `cScreenPopup::centerPopup` | Matching | 100.00% | 656 |
+| `cScreenPopup::FillTextEntryBox` | Matching | 100.00% | 416 |
 | `cUIStateBuyPopup::cUIStateBuyPopup(cUIEngine *, cUIState *, char)` | Matching | 100.00% | 136 |
 | `cScreenPopup::getMessageLineWrapSize(cUIText *, unsigned short const *, t3Vector &)` | Matching | 99.89% | 408 |
 | `cScreenPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.84% | 496 |
@@ -27482,7 +27503,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animcombo`
 
-4 matching, 1 partial, 5 not started (10 total)
+8 matching, 1 partial, 1 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27490,6 +27511,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimComboNode::loseFocus` | Matching | 100.00% | 40 |
 | `cAnimComboNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
 | `cAnimComboNode::cAnimComboNode(int, cBxReplayFrame *)` | Matching | 99.75% | 160 |
+| `cAnimComboNode::cacheFrame` | Matching | 98.28% | 232 |
+| `cAnimComboNode::updateNode` | Matching | 98.13% | 216 |
+| `cAnimComboNode::setComboXform` | Matching | 97.37% | 152 |
+| `cAnimComboNode::signal(int, float)` | Matching | 95.83% | 96 |
 | `cAnimComboNode::cAnimComboNode(int, tInstanceRecord *, tMakeAnimComboData const *)` | Partial | 90.11% | 304 |
 
 ### `object/animdelta`
