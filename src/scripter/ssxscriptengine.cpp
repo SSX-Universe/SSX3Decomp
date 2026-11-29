@@ -3,6 +3,9 @@
 #include "bx/bxutil.h"
 #include "filesys.h"
 #include <string.h>
+#include "eamath.h"
+#include "ai/rider.h"
+#include "path/pathsys.h"
 #include "sound/ssxaudio.h"
 #include "sound/audiointerface.h"
 #include "ui/uistate.h"
@@ -1944,8 +1947,34 @@ void cSSXScriptEngine::ProcessAsyncLoadTrackTableComplete(int asyncHandle)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", FillOrientationFromStartPointInfo__16cSSXScriptEngineP6cRiderR8t4VectorRfN23);
+#ifdef SKIP_ASM
+// 97.10%: only the order of the Dir loads before the square root differs (see docs/problematic_functions.md).
+void cSSXScriptEngine::FillOrientationFromStartPointInfo(cRider* rider, t4Vector& pos, float& roll, float& pitch,
+                                                         float& yaw)
+{
+    tPathStartpoint* start = D_004D33A0.getStartpoint(kPATH_START_Default, rider->getAIIndex());
+    pos = t4Vector(start->Pos.x, start->Pos.y, start->Pos.z, 1.0f);
+    yaw = EA::Math::fATan2(start->Dir.y, start->Dir.x);
+    float height = start->Dir.z;
+    t2Vector flat(start->Dir.x, start->Dir.y);
+    pitch = EA::Math::fATan2(height, EA::Math::fSqrt(flat.x * flat.x + flat.y * flat.y));
+    roll = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", FillOrientationFromRiderOrientationInfo__16cSSXScriptEngineP6cRiderR8t4VectorRfN23);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::FillOrientationFromRiderOrientationInfo(cRider* rider, t4Vector& pos, float& roll, float& pitch,
+                                                               float& yaw)
+{
+    pos = rider->getPosition();
+    t4Vector dir = rider->getFront();
+    yaw = EA::Math::fATan2(dir.y, dir.x);
+    t2Vector flat(dir.x, dir.y);
+    pitch = EA::Math::fATan2(dir.z, EA::Math::fSqrt(flat.x * flat.x + flat.y * flat.y));
+    roll = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", FillOrientationFromObjectOrientationInfo__16cSSXScriptEngineiR8t4VectorRfN2312eBESectionIDP8t4Vector);
 
