@@ -5,6 +5,7 @@
 #include "object/animobject.h"
 
 // The saved state of a blend of two object animations (PSP layout). Size 0x18.
+// The saved state of a combo-animated node (PSP names). Size 0x18.
 class cAnimComboNodeState {
 public:
     /* 0x00 */ float AnimSpeed2;
@@ -25,6 +26,10 @@ class cAnimComboNode : public cAnimComboNodeState, public cAnimObjectNode {
 public:
     cAnimComboNode(int id, tInstanceRecord* instance, const tMakeAnimComboData* data);
     virtual void* getNodeState();
+// An animated object node that combines two animations. Only what decompiled code uses is declared.
+    cAnimComboNode(const int id, cBxReplayFrame* data);
+    virtual ~cAnimComboNode();
+    virtual void loseFocus();
 };
 
 #endif /* OBJECT_ANIMCOMBO_H */
