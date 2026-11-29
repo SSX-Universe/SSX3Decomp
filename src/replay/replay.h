@@ -96,6 +96,7 @@ public:
     void writeHeaderStart();
     void writeHeader();
     void writeFramesStart();
+    void writeFrames();
     void updateCameraSelect();
     void setupReplayCameras();
     void setupGameCamerasOnExitInstantReplay();
@@ -221,7 +222,7 @@ public:
     /* 0x630 */ int CurrentReplayCamIndex; // PSP 0x8A0
     /* 0x634 */ int CurrentInstantReplayCamIndex;
     /* 0x638 */ int WriteState;
-    /* 0x63C */ char Unknown63C[0x4]; // WriteBlock
+    /* 0x63C */ char* WriteBlock; // the 16KB block handed to the memory card
     /* 0x640 */ char* WriteTmp;
     /* 0x644 */ char* WriteSrc;
     /* 0x648 */ int WriteSrcSize;
