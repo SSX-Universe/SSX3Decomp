@@ -306,6 +306,8 @@ public:
     void setupHalfPipeCam(cChaseSetup& setup);
     tPose getPose();
     void updateRotation(float angle);
+    void setupCameraShake(float base, float spread, float variance);
+    void updateCameraShake(bool shaking, bool useDistance, float base, float spread, float variance);
     virtual void snapCurrent();
     virtual void doRaceCamFinalPhase(bool ignoreCollisions);
     virtual void updateAlgorithm(bool ignoreCollisions);

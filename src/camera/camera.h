@@ -21,6 +21,8 @@ enum eCamShakeType {
 // The settings of each shake type. The element type has no known name: of its four floats, [2] scales the
 // shake's strength and [3] is its duration.
 extern float kCamShakeValues[eCST_Num][4];
+// Per shake type, passed to updateCameraShake.
+extern bool D_004C5430[eCST_Num];
 class cManualCameraController;
 class cChaseCameraController;
 class cScriptCameraController;
@@ -82,6 +84,7 @@ public:
     void snapResultAlgorithm();
     void updateStreamFocus();
     void shakeCamera(eCamShakeType type, float intensity, float time);
+    void applyCameraShake();
     bool isStreamReady() { return bStreamIsReady; }
     cChaseCameraController* getChaseController() { return ChaseController; }
 
