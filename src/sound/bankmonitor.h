@@ -67,6 +67,7 @@ public:
     static float Doppler(float delta, float time);
     void PosUpdate(int azimuth, int elevation);
     void SetLastDistance(cBankMonitor* monitor);
+    void InvalidateDoppler() { mLastDist = -1.0f; }
     void Fade(float time, int volume, bool stopAtEnd);
     void Update3D(cBankMonitor* monitor, float delta);
     void Update(cController* controller, float delta);
