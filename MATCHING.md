@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,272 | 41.52% |
-| Partial | 92 | 0.61% |
-| Not started | 8,743 | 57.87% |
+| Matching | 6,307 | 41.75% |
+| Partial | 93 | 0.62% |
+| Not started | 8,707 | 57.64% |
 | **Total** | **15,107** | |
 
-Code matched: 729,240 of 3,330,556 bytes (21.90%).
+Code matched: 737,752 of 3,330,556 bytes (22.15%).
 
 ## Per-file summary
 
@@ -24,7 +24,7 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
-| `scripter/ssxscriptengine` | 160 | 3 | 9 | 172 |
+| `scripter/ssxscriptengine` | 164 | 3 | 5 | 172 |
 | `util/menu` | 156 | 0 | 17 | 173 |
 | `worldpainter/worldpainterquery` | 154 | 0 | 21 | 175 |
 | `inseq/inseq` | 124 | 1 | 7 | 132 |
@@ -34,6 +34,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `be/beintreward` | 88 | 1 | 12 | 101 |
 | `wscript/wscriptman` | 88 | 1 | 20 | 109 |
+| `fe/festatenetcreate` | 77 | 2 | 56 | 135 |
 | `fe/fepopup` | 74 | 2 | 6 | 82 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
 | `sound/ssxSpeech` | 70 | 2 | 30 | 102 |
@@ -41,7 +42,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
-| `fe/festatenetcreate` | 61 | 2 | 72 | 135 |
 | `ai/rider` | 58 | 3 | 53 | 114 |
 | `sound/musicsys` | 55 | 0 | 30 | 85 |
 | `ai/computer` | 53 | 0 | 22 | 75 |
@@ -100,6 +100,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replaysaveload` | 22 | 0 | 7 | 29 |
 | `sound/speechsys` | 21 | 1 | 20 | 42 |
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
+| `object/flexrailnode` | 19 | 2 | 5 | 26 |
 | `world/worldview` | 21 | 0 | 7 | 28 |
 | `sound/ssxmusic` | 19 | 1 | 20 | 40 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
@@ -231,7 +232,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `main/aivisualeffectsmenu` | 5 | 0 | 7 | 12 |
 | `network/dsockchannel` | 5 | 0 | 2 | 7 |
-| `object/flexrailnode` | 4 | 1 | 21 | 26 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `object/spline3d` | 5 | 0 | 4 | 9 |
 | `online/lobbyman` | 4 | 1 | 207 | 212 |
@@ -26279,12 +26279,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetcreate`
 
-61 matching, 2 partial, 72 not started (135 total)
+77 matching, 2 partial, 56 not started (135 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEStateCreateStep1::func_001BA178` | Matching | 100.00% | 160 |
 | `cFEStateCreateStep1::func_001BA218` | Matching | 100.00% | 104 |
+| `cFEStateCreateStep1::func_001BA358` | Matching | 100.00% | 136 |
 | `cFEStateCreateStep2::func_001BB968(int)` | Matching | 100.00% | 72 |
+| `cFEStateCreateStep2::func_001BBAA8` | Matching | 100.00% | 32 |
 | `cFEStateCreateDuplicate::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 136 |
 | `cFEStateLobbyMenu::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 136 |
 | `cFEStateLobbyMenu::func_001BDF60(cUIThing *)` | Matching | 100.00% | 120 |
@@ -26295,14 +26298,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateLobbyMenu::func_001BD540(char const *, char const *)` | Matching | 99.77% | 208 |
 | `cFEStateCreateStep2::onCreateScreen` | Matching | 99.76% | 184 |
 | `cFEStateLobbyMenu::func_001BD460(char const *, char const *)` | Matching | 99.75% | 224 |
+| `cFEStateCreateStep2::func_001BA9F8(int)` | Matching | 99.69% | 144 |
 | `cFEStateCreateStep1::onCreateScreen` | Matching | 99.68% | 136 |
+| `cFEStateCreateDuplicate::func_001BC400` | Matching | 99.67% | 240 |
 | `cFEStateCreateDuplicate::onCreateScreen` | Matching | 99.66% | 128 |
 | `cFEStateCreateStep1::func_001B9740` | Matching | 99.64% | 112 |
 | `cFEStateCreateStep1::func_001B97B0` | Matching | 99.64% | 112 |
 | `cFEStateCreateStep2::func_001BB4B0` | Matching | 99.64% | 112 |
 | `cFEStateCreateStep1::cFEStateCreateStep1(cUIEngine *, void *)` | Matching | 99.61% | 112 |
 | `cFEStateCreateDuplicate::func_001BC290` | Matching | 99.61% | 112 |
+| `cFEStateCreateStep2::func_001BBC40` | Matching | 99.60% | 200 |
 | `cFEStateCreateStep1::func_001B96E0` | Matching | 99.58% | 96 |
+| `cFEStateCreateStep2::func_001BB520(cUIListBox *, int)` | Matching | 99.55% | 176 |
 | `cFEStateNetCreateRoomPopup::func_001BEC78` | Matching | 99.55% | 176 |
 | `cFEStateLogin::~cFEStateLogin(void)` | Matching | 99.55% | 88 |
 | `cFEStateCreateStep1::func_001B95C0` | Matching | 99.50% | 80 |
@@ -26312,11 +26319,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateLogin::func_001DE868(cUIState *)` | Matching | 98.89% | 216 |
 | `cFEStateOnlineMainMenu::func_001DE868(cUIState *)` | Matching | 98.89% | 216 |
 | `cFEStateLobbyMenu::onCreateScreen` | Partial | 98.67% | 120 |
+| `cFEStateLobbyMenu::cFEStateLobbyMenu(cUIEngine *)` | Matching | 97.94% | 216 |
 | `cFEStateLobbyMenu::func_001BE720` | Matching | 97.83% | 184 |
+| `cFEStateCreateStep1::func_001BA280` | Matching | 97.76% | 216 |
+| `cFEStateCreateStep2::func_001BB798(cUIListBox *, int)` | Matching | 97.38% | 168 |
+| `cFEStateCreateStep1::onGainTransition(bool)` | Matching | 97.37% | 152 |
 | `cFEStateLogin::onPopupEvent(cUIState *, unsigned int)` | Matching | 97.37% | 152 |
 | `cFEStateOnlineMainMenu::onCreateScreen` | Matching | 97.31% | 168 |
+| `cFEStateCreateStep2::onPopupEvent(cUIState *, unsigned int)` | Matching | 97.25% | 160 |
+| `cFEStateCreateStep1::func_001B9CD8(char const *)` | Matching | 97.22% | 144 |
+| `cFEStateCreateStep2::func_001BBA18(char const *)` | Matching | 97.22% | 144 |
 | `cFEStateOnlineMainMenu::onWidgetCreate(cUIThing *)` | Matching | 97.04% | 216 |
 | `cFEStateLobbyMenu::func_001BD848(int, void *)` | Matching | 96.88% | 128 |
+| `cFEStateCreateStep2::func_001BB3B0` | Matching | 96.67% | 144 |
 | `cFEStateLobbyMenu::func_001BDD60(cUIState *, unsigned int)` | Matching | 96.47% | 136 |
 | `cFEStateCreateStep2::func_001BB0E8(cUIState *, unsigned int)` | Matching | 96.43% | 112 |
 | `cFEStateLobbyMenu::func_001BDCF8(cUIState *, unsigned int)` | Matching | 96.15% | 104 |
@@ -26336,6 +26351,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCreateDuplicate::cFEStateCreateDuplicate(cUIEngine *, tUnknownNetAccount *)` | Matching | 95.00% | 88 |
 | `cFEStateNetCreateRoomPopup::cFEStateNetCreateRoomPopup(cUIEngine *, cUIState *)` | Matching | 94.45% | 80 |
 | `cFEStateCreateStep2::cFEStateCreateStep2(cUIEngine *)` | Matching | 93.89% | 72 |
+| `cFEStateCreateStep1::func_001B9F68(signed char, signed char, signed char)` | Matching | 92.86% | 56 |
 | `cFEStateLobbyMenu::func_001BD428` | Matching | 92.86% | 56 |
 | `cFEStateLobbyMenu::func_001BE510(int)` | Matching | 91.67% | 48 |
 | `cFEStateNetCreateRoomPopup::func_001A8E40(int, void *)` | Matching | 91.67% | 48 |
@@ -27990,14 +28006,30 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/flexrailnode`
 
-4 matching, 1 partial, 21 not started (26 total)
+19 matching, 2 partial, 5 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFlexRailNode::update` | Matching | 100.00% | 80 |
 | `cFlexRailNode::updateSpaceHash` | Matching | 100.00% | 112 |
+| `cFloatRailNode::getPosition(tFloatRailNode &) const` | Matching | 100.00% | 136 |
+| `cFloatRailNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 100.00% | 168 |
+| `cFloatRailNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 100.00% | 168 |
+| `cFloatRailNode::cFloatRailNode(int, cBxReplayFrame *)` | Matching | 99.85% | 272 |
+| `cSpringRailNode::cSpringRailNode(int, cBxReplayFrame *)` | Matching | 99.85% | 264 |
+| `cFlexRailNode::cFlexRailNode(tObjNodeType, tInstanceRecord *, tMakeFlexRailData const *)` | Matching | 99.79% | 280 |
+| `cFlexRailNode::cFlexRailNode(int, cBxReplayFrame *)` | Matching | 99.74% | 232 |
+| `cFloatRailNode::cFloatRailNode(tInstanceRecord *, tMakeFloatRailData const *)` | Matching | 99.15% | 520 |
 | `cFlexRailNode::remSpaceHash` | Matching | 98.81% | 336 |
+| `cFloatRailNode::updateBoundBox` | Matching | 98.53% | 272 |
+| `cSpringRailNode::updateBoundBox` | Matching | 98.53% | 272 |
+| `cSpringRailNode::cSpringRailNode(tInstanceRecord *, tMakeSpringRailData const *)` | Partial | 98.25% | 616 |
+| `cSpringRailNode::getPosition(tSpringRailNode &) const` | Matching | 97.06% | 136 |
 | `cFlexRailNode::addSpaceHash` | Partial | 97.00% | 184 |
+| `cFlexRailNode::~cFlexRailNode(void)` | Matching | 96.67% | 120 |
+| `cFloatRailNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 96.67% | 120 |
+| `cFloatRailNode::~cFloatRailNode(void)` | Matching | 95.83% | 96 |
+| `cSpringRailNode::~cSpringRailNode(void)` | Matching | 95.83% | 96 |
 | `cFlexRailNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
 
 ### `object/floatingnode`
@@ -29376,7 +29408,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-160 matching, 3 partial, 9 not started (172 total)
+164 matching, 3 partial, 5 not started (172 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29415,6 +29447,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::SelectScriptFromCategory(eSSXScriptCategory, int, int, int)` | Matching | 100.00% | 40 |
 | `cSSXScriptEngine::OnScriptDataReleased(int)` | Matching | 100.00% | 56 |
 | `cSSXScriptEngine::OnDetachData(void *, int, void *, void *)` | Matching | 100.00% | 144 |
+| `cSSXScriptEngine::OnStartScript(cScriptPlayerMain *, int, void *)` | Matching | 100.00% | 624 |
 | `cSSXScriptEngine::AddObject(cScriptObject *)` | Matching | 100.00% | 168 |
 | `cSSXScriptEngine::OnInSeqPlay(cScriptPlayerMain *)` | Matching | 100.00% | 112 |
 | `cSSXScriptEngine::OnInSeqUpdate(cScriptPlayerMain *, float, float)` | Matching | 100.00% | 120 |
@@ -29441,6 +29474,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tNISList::Update` | Matching | 99.99% | 640 |
 | `cSSXScriptEngine::RequestScriptByIndex(int, int, int, int)` | Matching | 99.98% | 232 |
 | `tNISList::IsPlayingScriptOwner(cScriptPlayerMain *)` | Matching | 99.97% | 128 |
+| `cSSXScriptEngine::FillOrientationFromObjectOrientationInfo(int, t4Vector &, float &, float &, float &, eBESectionID, t4Vector *)` | Matching | 99.97% | 624 |
 | `tNISList::DoPause(bool, bool)` | Matching | 99.97% | 464 |
 | `tNISList::DoTransitionToNext` | Matching | 99.95% | 648 |
 | `cSSXScriptEngine::AttachAnchorDataTable(int, char const *)` | Matching | 99.94% | 72 |
@@ -29453,9 +29487,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tNISList::Reset(bool)` | Matching | 99.83% | 304 |
 | `cSSXScriptEngine::ProcessAsyncLoadScriptBankComplete(int)` | Matching | 99.81% | 216 |
 | `cSSXScriptEngine::Load` | Matching | 99.78% | 568 |
+| `cSSXScriptEngine::AppendEndEventSequence` | Matching | 99.59% | 1120 |
 | `tNISList::OnScriptPlay(int, cScriptPlayerMain *)` | Matching | 99.50% | 80 |
 | `cSSXScriptEngine::AsyncLoadTrack` | Matching | 99.50% | 320 |
 | `GetSSXActorFrame(cScriptPlayerEntity*, tSSXFrameActor*)` | Matching | 99.22% | 512 |
+| `cSSXScriptEngine::FillOrientationFromStartPointInfo(cRider *, t4Vector &, float &, float &, float &)` | Matching | 99.14% | 504 |
 | `cSSXScriptEngine::Update` | Matching | 99.10% | 504 |
 | `cSSXScriptEngine::~cSSXScriptEngine(void)` | Matching | 99.06% | 344 |
 | `GetSSXGameEventFrame(cScriptPlayerEntity*, tSSXFrameGameEvent*)` | Matching | 99.06% | 424 |
@@ -29479,11 +29515,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::PurgeScriptBank(int)` | Matching | 97.62% | 168 |
 | `cSSXScriptEngine::AsyncLoadScriptBank(int, char const *, int, int, char *, int)` | Matching | 97.50% | 160 |
 | `tNISList::SetupNextScript(int, bool)` | Partial | 97.35% | 328 |
+| `cSSXScriptEngine::GetAnchorOrientation(int, cScriptPlayerMain *, t4Vector &, float &, float &, float &)` | Partial | 97.27% | 968 |
 | `tNISList::GetScriptPlayer(int)` | Matching | 97.22% | 144 |
 | `tNISList::OnScriptUpdate(int, cScriptPlayerMain *, float, float)` | Matching | 97.22% | 144 |
 | `cSSXScriptEngine::PlayNISList(eNISList, bool, bool)` | Matching | 97.22% | 144 |
 | `cSSXScriptEngine::IsActiveNISSkippable` | Matching | 97.22% | 144 |
-| `cSSXScriptEngine::FillOrientationFromStartPointInfo(cRider *, t4Vector &, float &, float &, float &)` | Partial | 97.10% | 504 |
 | `tNISList::CheckOnLoading` | Matching | 97.06% | 136 |
 | `cSSXScriptEngine::IsObjInUseByPlayer(int, int)` | Matching | 97.06% | 136 |
 | `cSSXScriptEngine::EndTransportSequence` | Matching | 96.94% | 144 |
