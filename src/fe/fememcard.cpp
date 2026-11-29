@@ -728,18 +728,15 @@ INCLUDE_ASM("fe/fememcard", triggerDisplayState__10cFEMemCardi);
 
 INCLUDE_ASM("fe/fememcard", checkNextAvailableDevice__10cFEMemCardP17cMCOverlayManagerib);
 #ifdef SKIP_ASM
-// 68.07%: retail builds the step with movn and sets the return value in the branch delay slots; see
-// docs/problematic_functions.md.
 // 1 if there is a device after (or before, when previous is set) the given one, -1 if not.
 int cFEMemCard::checkNextAvailableDevice(cMCOverlayManager* manager, int device, bool previous)
 {
     int step = previous ? -1 : 1;
     device += step;
-    if (device < 0 || device > manager->mMaxDevices - 1)
-    {
-        return -1;
+    if (device >= 0 && device <= manager->mMaxDevices - 1) {
+        return 1;
     }
-    return 1;
+    return -1;
 }
 #endif
 
