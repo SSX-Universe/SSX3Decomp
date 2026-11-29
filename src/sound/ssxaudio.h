@@ -55,6 +55,9 @@ enum eIconType {
 
 class cSSXAudio {
 public:
+    // Unnamed (see docs/unnamed_symbols.md); the world map calls them as it opens and closes.
+    void func_0028F5B8();
+    void func_0028F678(int unknown);
     void PlayIconSound(eIconType type, cRider* rider, float volume);
     void Lift(cRider* rider);
     void BoostBar(cRider* rider, float bar, float amount);

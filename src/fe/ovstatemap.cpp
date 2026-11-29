@@ -26,9 +26,20 @@
 #include "main/game.h"
 #include "argb.h"
 
+extern char D_004A26E8[]; // the transport overlay's screen name
+
 INCLUDE_ASM("fe/ovstatemap", func_00200388);
 
-INCLUDE_ASM("fe/ovstatemap", func_002006B8);
+INCLUDE_ASM("fe/ovstatemap", func_002006B8__15cUITemplate_MAP);
+#ifdef SKIP_ASM
+void cUITemplate_MAP::func_002006B8()
+{
+    if (static_cast<unsigned int>(mSelectedEvent) > kMAPEVENT_FREESTYLE) {
+        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(0)));
+        mPeak = race->getLocation()->segmentID;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onCreateScreen__15cUITemplate_MAPP9cUIScreenP8cUIState);
 #ifdef SKIP_ASM
@@ -133,7 +144,7 @@ bool cUITemplate_MAP::onGainTransition(bool gained)
 
 INCLUDE_ASM("fe/ovstatemap", onGainFocus__15cUITemplate_MAP);
 
-INCLUDE_ASM("fe/ovstatemap", func_00200AF0);
+INCLUDE_ASM("fe/ovstatemap", onDestroyScreen__15cUITemplate_MAP);
 
 INCLUDE_ASM("fe/ovstatemap", isMapEventCompleted__15cUITemplate_MAPG12tMapLocation9eBEPeakID);
 #ifdef SKIP_ASM
@@ -223,7 +234,17 @@ void cUITemplate_MAP::setupPeakUnlock()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatemap", func_00201868);
+INCLUDE_ASM("fe/ovstatemap", setupScreenExit__15cUITemplate_MAP);
+#ifdef SKIP_ASM
+void cUITemplate_MAP::setupScreenExit()
+{
+    mScreenExiting = true;
+    mMapTextureSet = false;
+    if (mpMap) {
+        mpMap->setVisible(false);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onWidgetEvent__15cUITemplate_MAPP8cUIThingUi);
 
@@ -451,7 +472,21 @@ INCLUDE_ASM("fe/ovstatemap", showEventPath__15cUITemplate_MAPPc);
 
 INCLUDE_ASM("fe/ovstatemap", setupLocationInfo__15cUITemplate_MAP);
 
-INCLUDE_ASM("fe/ovstatemap", func_002083D8);
+INCLUDE_ASM("fe/ovstatemap", setWidgetHiliteColor__15cUITemplate_MAPP7cUITextb);
+#ifdef SKIP_ASM
+void cUITemplate_MAP::setWidgetHiliteColor(cUIText* text, bool hilite)
+{
+    extern const tARGB D_004C8B28;
+    extern const tARGB D_004C8B38;
+    if (text) {
+        if (hilite) {
+            text->setColour(D_004C8B38);
+        } else {
+            text->setColour(D_004C8B28);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setWidgetUnHiliteColor__15cUITemplate_MAPP7cUITextb);
 #ifdef SKIP_ASM
@@ -471,25 +506,97 @@ void cUITemplate_MAP::setWidgetUnHiliteColor(cUIText* text, bool hilite)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatemap", func_00208498);
+INCLUDE_ASM("fe/ovstatemap", onCreateScreen__18cOVState_TRANSPORT);
+#ifdef SKIP_ASM
+void cOVState_TRANSPORT::onCreateScreen()
+{
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32(D_004A26E8), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cOVState::onCreateScreen();
+    mMap.onCreateScreen(mpScreen, this);
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatemap", func_00208518);
+INCLUDE_ASM("fe/ovstatemap", onWidgetCreate__18cOVState_TRANSPORTP8cUIThing);
+#ifdef SKIP_ASM
+void cOVState_TRANSPORT::onWidgetCreate(cUIThing* widget)
+{
+    mMap.onWidgetCreate(widget);
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatemap", func_00208538);
+INCLUDE_ASM("fe/ovstatemap", onGainTransition__18cOVState_TRANSPORTb);
+#ifdef SKIP_ASM
+bool cOVState_TRANSPORT::onGainTransition(bool gained)
+{
+    return mMap.onGainTransition(gained);
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatemap", func_00208558);
+INCLUDE_ASM("fe/ovstatemap", onGainFocus__18cOVState_TRANSPORTP8cUIState);
+#ifdef SKIP_ASM
+void cOVState_TRANSPORT::onGainFocus(cUIState* state)
+{
+    cUIState::onGainFocus(state);
+    mMap.onGainFocus();
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatemap", func_00208588);
+INCLUDE_ASM("fe/ovstatemap", onDestroyScreen__18cOVState_TRANSPORT);
+#ifdef SKIP_ASM
+void cOVState_TRANSPORT::onDestroyScreen()
+{
+    mMap.onDestroyScreen();
+    cOVState::onDestroyScreen();
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatemap", func_002085B8);
+INCLUDE_ASM("fe/ovstatemap", onWidgetEvent__18cOVState_TRANSPORTP8cUIThingUi);
+#ifdef SKIP_ASM
+void cOVState_TRANSPORT::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (mMap.onWidgetEvent(widget, event) == 1) {
+        getEngine()->mStateStack.pop(1);
+        setMode(7);
+        setPendingDelete(true);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatemap", func_00208610);
+INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__18cOVState_TRANSPORTP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cOVState_TRANSPORT::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+{
+    return mMap.onWidgetMenu(menu, event, value) ? 0x101 : 0;
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatemap", func_00208638);
+INCLUDE_ASM("fe/ovstatemap", onInputBegin__18cOVState_TRANSPORTP8cUIInput);
+#ifdef SKIP_ASM
+bool cOVState_TRANSPORT::onInputBegin(cUIInput* input)
+{
+    return mMap.onInputBegin(input);
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatemap", func_00208658);
+INCLUDE_ASM("fe/ovstatemap", onInputAlways__18cOVState_TRANSPORTP8cUIInput);
+#ifdef SKIP_ASM
+void cOVState_TRANSPORT::onInputAlways(cUIInput* input)
+{
+    mMap.onInputAlways(input);
+}
+#endif
 
-INCLUDE_ASM("fe/ovstatemap", func_00208678);
+INCLUDE_ASM("fe/ovstatemap", onUpdate__18cOVState_TRANSPORT);
+#ifdef SKIP_ASM
+void cOVState_TRANSPORT::onUpdate()
+{
+    cOVState::onUpdate();
+    mMap.onUpdate();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", onCreateScreen__12cOVState_MAP);
 #ifdef SKIP_ASM
@@ -807,7 +914,23 @@ void cOVState_MAP::showIndicators()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatemap", func_00209FD0);
+INCLUDE_ASM("fe/ovstatemap", hideIndicators__12cOVState_MAP);
+#ifdef SKIP_ASM
+void cOVState_MAP::hideIndicators()
+{
+    if (mpPlayerIcon) {
+        mpPlayerIcon->setVisible(false);
+    }
+    for (int i = 0; i < mSessionPointsOnPic; i++) {
+        if (mpSessionIcons[i]) {
+            mpSessionIcons[i]->setVisible(false);
+        }
+        if (mpSessionHighlights[i]) {
+            mpSessionHighlights[i]->setVisible(false);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", cleanupIndicators__12cOVState_MAP);
 #ifdef SKIP_ASM
