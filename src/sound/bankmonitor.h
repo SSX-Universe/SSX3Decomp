@@ -5,6 +5,7 @@
 #include "snd.h"
 
 #include "sound/monitor.h"
+#include "sound/sndplayopts.h"
 #include "vector.h"
 
 class cBankMonitor;
@@ -29,7 +30,12 @@ public:
     void RestartSound(cBankMonitor* monitor);
     bool CheckActive(cBankMonitor* monitor, float dist);
     void SetBank(int Bank, int Patch);
+    void SetStream(int bank, const char* name, int unknown);
+    void SetMIDI(int bank, int patch);
+    float DistSq(const t4Vector& a, const t4Vector& b);
     void Reset();
+    // Whether callback is the one this instance calls.
+    bool Calls(tSndPlayCallback callback) { return callback == mCallback; }
     bool DonePlaying();
     bool IsFree();
     void PitchUpdate(int Pitch);
@@ -53,14 +59,18 @@ public:
         /* 0x0C */ int mRestartBank;
         /* 0x0C */ cStreamInstance* mStream; // a stream monitor's
     };
-    /* 0x10 */ int mRestartPatch;
-    /* 0x14 */ char Unknown14[0x40];
+    union {
+        /* 0x10 */ int mRestartPatch;
+        /* 0x10 */ char mRestartName[0x40]; // a stream's file name, by SetStream
+    };
+    /* 0x50 */ int Unknown50;
     /* 0x54 */ int mFading;
     /* 0x58 */ bool mCloseStateLocked;
     /* 0x5C */ float mLastDist;
     /* 0x60 */ char Unknown60[0x10];
     /* 0x70 */ t4Vector mConstPos;
-    /* 0x80 */ char Unknown80[0xC];
+    /* 0x80 */ void* mPtr;
+    /* 0x84 */ char Unknown84[0x8];
     /* 0x8C */ float mRadius;
     /* 0x90 */ float mVolMultiplier;
     /* 0x94 */ char Unknown94[0x8];
@@ -92,6 +102,14 @@ public:
     void BANKMONITOR_CameraChange(); // clears the instances' last distances
     void BANKMONITOR_StopHandle(int handle, float fadeTime, eMonitorType type);
     int FindFreeInstance(int which);
+    void BANKMONITOR_FadeOut(int handle, float fadeTime, eMonitorType type);
+    void BANKMONITOR_Destroy(int index);
+    void BANKMONITOR_DestroyAll();
+    void BANKMONITOR_DestroyAll(tSndPlayCallback callback);
+    void BANKMONITOR_DestroyAllWithPtr(void* ptr);
+    void BANKMONITOR_StopBank(int bank, float fadeTime);
+    int BANKMONITOR_Active();
+    int BANKMONITOR_Used();
     cBankMonitorInstance* BANKMONITOR_GetHandle(int handle, eMonitorType type);
 
     /* 0x8DC */ volatile int mReEntry;
