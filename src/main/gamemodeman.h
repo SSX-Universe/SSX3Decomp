@@ -75,10 +75,15 @@ class cGameModeMan;
 
 // A second pointer to the game mode manager, which getGM sets (see docs/unnamed_symbols.md).
 extern cGameModeMan* D_004A2C70;
-// Time challenge events. Members aren't needed yet.
+// Time challenge events. Only the members used by decompiled code are declared.
 class cGMTimeHandler : public cGameModeHandler {
 public:
     virtual ~cGMTimeHandler();
+    virtual bool riderCheckpointHit(int aiIndex, int checkpoint);
+
+    /* 0x4 */ unsigned int uiTimeToBeat;       // PSP 0x2F4
+    /* 0x8 */ unsigned short uiTrackProgress;  // checkpoints passed (PSP 0x2F8)
+    /* 0xA */ short mCurrentDifficulty;        // PSP 0x2FA
 };
 
 // Runs the current game mode. Only the members used by decompiled code are declared.
