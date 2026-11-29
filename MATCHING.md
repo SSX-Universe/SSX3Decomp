@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,016 | 33.20% |
+| Matching | 5,071 | 33.57% |
 | Partial | 59 | 0.39% |
-| Not started | 10,032 | 66.41% |
+| Not started | 9,977 | 66.04% |
 | **Total** | **15,107** | |
 
-Code matched: 608,160 of 3,330,556 bytes (18.26%).
+Code matched: 611,136 of 3,330,556 bytes (18.35%).
 
 ## Per-file summary
 
@@ -36,6 +36,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
 | `be/beintreward` | 59 | 1 | 4 | 64 |
 | `ai/rider` | 55 | 3 | 56 | 114 |
+| `sound/musicsys` | 55 | 0 | 30 | 85 |
 | `fe/fepopup` | 54 | 0 | 28 | 82 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
 | `ai/computer` | 52 | 0 | 23 | 75 |
@@ -29654,7 +29655,65 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/musicsys`
 
-0 matching, 0 partial, 85 not started (85 total)
+55 matching, 0 partial, 30 not started (85 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownMusicStream::func_002B2018` | Matching | 100.00% | 88 |
+| `tUnknownMusicStream::func_002B2070` | Matching | 100.00% | 88 |
+| `tUnknownMusicStream::func_002B20C8(int, int)` | Matching | 100.00% | 88 |
+| `tUnknownMusicStream::func_002B2120` | Matching | 100.00% | 32 |
+| `tUnknownMusicStream::func_002B2140` | Matching | 100.00% | 32 |
+| `tUnknownMusicStream::func_002B23E8(signed char)` | Matching | 100.00% | 48 |
+| `tUnknownMusicStream::func_002B2550` | Matching | 100.00% | 40 |
+| `tUnknownMusicStream::func_002B2600` | Matching | 100.00% | 64 |
+| `tUnknownMusicStream::func_002B2640` | Matching | 100.00% | 80 |
+| `tUnknownMusicStream::func_002B26B8` | Matching | 100.00% | 64 |
+| `cMusicSys::func_002B3A70` | Matching | 100.00% | 40 |
+| `cMusicSys::func_002B3D10(signed char)` | Matching | 100.00% | 56 |
+| `cMusicSys::func_002B3FE8(int)` | Matching | 100.00% | 120 |
+| `func_002B4060()` | Matching | 100.00% | 8 |
+| `cMusicSys::func_002B4068` | Matching | 100.00% | 8 |
+| `cMusicSys::func_002B4540(int)` | Matching | 100.00% | 40 |
+| `cMusicSys::func_002B46D0` | Matching | 100.00% | 24 |
+| `cMusicSys::func_002B4908` | Matching | 100.00% | 24 |
+| `cMusicSys::func_002B4920` | Matching | 100.00% | 88 |
+| `cMusicSys::func_002B49C0(int)` | Matching | 100.00% | 32 |
+| `cMusicSys::func_002B49E0` | Matching | 100.00% | 40 |
+| `cMusicSys::func_002B4AA0(int)` | Matching | 100.00% | 72 |
+| `cMusicSys::func_002B4AE8` | Matching | 100.00% | 8 |
+| `tUnknownMusicStream::func_002B24C0` | Matching | 99.94% | 64 |
+| `tUnknownMusicStream::func_002B2418(float)` | Matching | 96.43% | 112 |
+| `cMusicSys::func_002B3BC0(int)` | Matching | 96.15% | 104 |
+| `cMusicSys::func_002B4180(int)` | Matching | 96.15% | 104 |
+| `tUnknownMusicStream::func_002B2718` | Matching | 95.83% | 96 |
+| `tUnknownMusicStream::func_002B2578(tUnknownStreamOverhead *)` | Matching | 95.00% | 80 |
+| `cMusicSys::func_002B4388` | Matching | 95.00% | 80 |
+| `tUnknownMusicStream::func_002B2500` | Matching | 94.95% | 80 |
+| `tUnknownMusicStream::func_002B2778` | Matching | 94.44% | 72 |
+| `cMusicSys::func_002B4878` | Matching | 93.75% | 64 |
+| `cMusicSys::func_002B48C8` | Matching | 93.75% | 64 |
+| `tUnknownMusicStream::func_002B2488` | Matching | 92.86% | 56 |
+| `tUnknownMusicStream::func_002B25C8(SNDREQUESTSTATUS *)` | Matching | 92.86% | 56 |
+| `cMusicSys::func_002B3B88(int)` | Matching | 92.86% | 56 |
+| `cMusicSys::func_002B3C28` | Matching | 92.86% | 56 |
+| `cMusicSys::func_002B3C60` | Matching | 92.86% | 56 |
+| `cMusicSys::func_002B3CD8` | Matching | 92.86% | 56 |
+| `cMusicSys::func_002B3D48(float)` | Matching | 92.86% | 56 |
+| `cMusicSys::func_002B3EB0` | Matching | 92.86% | 56 |
+| `cMusicSys::func_002B40F0(int)` | Matching | 91.67% | 48 |
+| `cMusicSys::func_002B4120(int)` | Matching | 91.67% | 48 |
+| `cMusicSys::func_002B4150(int)` | Matching | 91.67% | 48 |
+| `tUnknownMusicStream::func_002B2690` | Matching | 90.00% | 40 |
+| `cMusicSys::func_002B3C98(signed char)` | Matching | 90.00% | 40 |
+| `tUnknownMusicStream::func_002B26F8` | Matching | 87.50% | 32 |
+| `cMusicSys::func_002B46E8` | Matching | 87.50% | 32 |
+| `cMusicSys::func_002B4720` | Matching | 87.50% | 32 |
+| `cMusicSys::func_002B3CC0(int)` | Matching | 83.33% | 24 |
+| `cMusicSys::func_002B4708` | Matching | 83.33% | 24 |
+| `cMusicSys::func_002B4A08(int)` | Matching | 83.33% | 24 |
+| `tUnknownMusicStream::func_002B4868` | Matching | 75.00% | 16 |
+| `tUnknownMusicStream::func_002B48B8` | Matching | 75.00% | 16 |
 
 ### `sound/ps2soundman`
 
