@@ -5,6 +5,7 @@
 #include "object/movenode.h"
 
 class cMeshAnimFrame;
+struct tIntersectInfo;
 
 // How fast one mesh of an animated node is moving (PSP name and layout). Size 0x20.
 struct tMeshVelocity {
@@ -46,6 +47,9 @@ public:
     virtual float getAnimSpeed(); // vtable slot 53
     t4Matrix* getAnimMat(int index);
     void setAnimMeshCache();
+    void calcPosition(tInstanceRecord* instance, int mesh, t4Vector& position);
+    void updateMeshVelocity();
+    void updateIntersectInfo(tIntersectInfo& info);
     bool frameUpdate();
 
     /* 0x40 */ int NumAnimMeshes;

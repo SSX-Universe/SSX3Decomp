@@ -2,6 +2,7 @@
 #include "util/objectinterface.h"
 #include "bx/memman.h"
 #include "object/animnode.h"
+#include "intersect/intersectinfo.h"
 #include "object/instancenode.h"
 #include "object/keyframeanim.h"
 #include "world/chunkresolve.h"
@@ -135,11 +136,31 @@ INCLUDE_RODATA("object/animnode", D_0048E860);
 
 INCLUDE_RODATA("object/animnode", D_0048E870);
 
-INCLUDE_ASM("object/animnode", func_0034E600);
+INCLUDE_ASM("object/animnode", calcPosition__9cAnimNodeP15tInstanceRecordiR8t4Vector);
 
 INCLUDE_ASM("object/animnode", updateIntersectInfo__9cAnimNodeR14tIntersectInfo);
+#ifdef SKIP_ASM
+// Adds the hit mesh's velocity at the contact point to the hit information.
+void cAnimNode::updateIntersectInfo(tIntersectInfo& info)
+{
+    cMoveNode::updateIntersectInfo(info);
+    int mesh = info.Mesh;
+    if (mesh >= 0) {
+        if (MeshVelocityDirty) {
+            updateMeshVelocity();
+        }
+        t4Vector position;
+        calcPosition(info.Inst, mesh, position);
+        t4Vector arm = info.Ipos - position;
+        t4Vector angVel = MeshVelocity[mesh].AngVel;
+        t4Vector velocity = MeshVelocity[mesh].Vel + arm % MeshVelocity[mesh].AngVel;
+        info.Ivel += velocity;
+        info.Iangvel += angVel;
+    }
+}
+#endif
 
-INCLUDE_ASM("object/animnode", func_0034E798);
+INCLUDE_ASM("object/animnode", updateMeshVelocity__9cAnimNode);
 
 INCLUDE_ASM("object/animnode", frameUpdate__9cAnimNode);
 #ifdef SKIP_ASM
