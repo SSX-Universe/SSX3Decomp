@@ -3,7 +3,17 @@
 
 INCLUDE_ASM("main/aivisualeffectsmenu", __14cAvalancheMenu);
 
-INCLUDE_ASM("main/aivisualeffectsmenu", cAIVisualEffectsMainMenu_cAIVisualEffectsMainMenu);
+INCLUDE_ASM("main/aivisualeffectsmenu", __24cAIVisualEffectsMainMenu);
+#ifdef SKIP_ASM
+// The avalanche page (unnamed; see docs/unnamed_symbols.md).
+extern cAvalancheMenu D_004D1C88;
+
+cAIVisualEffectsMainMenu::cAIVisualEffectsMainMenu()
+    : TitleItem("AIVisual Effects Main Menu"), SpaceItem(40), AvalancheItem(&D_004D1C88, "Avalanche Effects")
+{
+    addItem(&AvalancheItem, -1);
+}
+#endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", func_00250A60);
 
