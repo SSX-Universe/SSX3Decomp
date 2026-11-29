@@ -239,3 +239,6 @@ void cChaseCameraController::switchCamera_EndSlow()
 }
 #endif
 
+INCLUDE_ASM("camera/race/racecontroller", switchCamera_EndRace__22cChaseCameraController);
+
+INCLUDE_ASM("camera/race/racecontroller", switchCamera_EndPostRace__22cChaseCameraController);

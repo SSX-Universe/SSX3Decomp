@@ -2,6 +2,8 @@
 #include "bx/cubicspline.h"
 #include "bx/memman.h"
 
+INCLUDE_ASM("bx/cubicspline", __23cCubicSplineInterpolant);
+
 INCLUDE_ASM("bx/cubicspline", _$_23cCubicSplineInterpolant);
 #ifdef SKIP_ASM
 cCubicSplineInterpolant::~cCubicSplineInterpolant()
@@ -58,3 +60,8 @@ void cCubicSplineInterpolant::purge()
 }
 #endif
 
+INCLUDE_ASM("bx/cubicspline", addPoint__23cCubicSplineInterpolantff);
+
+INCLUDE_ASM("bx/cubicspline", calculateSplines__23cCubicSplineInterpolant);
+
+INCLUDE_ASM("bx/cubicspline", evaluate__23cCubicSplineInterpolantf);

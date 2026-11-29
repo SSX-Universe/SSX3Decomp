@@ -12,8 +12,8 @@ Snapshot as of 2026-11-30.
 | | Count | % of total |
 |---|---|---|
 | Matching | 6,187 | 40.95% |
-| Partial | 85 | 0.56% |
-| Not started | 8,835 | 58.48% |
+| Partial | 86 | 0.57% |
+| Not started | 8,834 | 58.48% |
 | **Total** | **15,107** | |
 
 Code matched: 711,392 of 3,330,556 bytes (21.36%).
@@ -27,7 +27,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 156 | 0 | 17 | 173 |
 | `worldpainter/worldpainterquery` | 154 | 0 | 21 | 175 |
 | `scripter/ssxscriptengine` | 148 | 3 | 21 | 172 |
-| `inseq/inseq` | 124 | 1 | 2 | 127 |
+| `inseq/inseq` | 124 | 1 | 7 | 132 |
 | `main/memcard` | 112 | 2 | 6 | 120 |
 | `camera/script/scriptcontroller` | 89 | 4 | 5 | 98 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
@@ -66,7 +66,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldcache` | 34 | 2 | 4 | 40 |
 | `be/beintnewrace` | 35 | 0 | 3 | 38 |
 | `sound/bankmonitor` | 35 | 0 | 5 | 40 |
-| `ai/rideranim` | 33 | 1 | 0 | 34 |
+| `ai/rideranim` | 33 | 1 | 3 | 37 |
 | `render/ps2graphicsman` | 32 | 2 | 114 | 148 |
 | `render/particle` | 32 | 1 | 13 | 46 |
 | `sound/icepick/worldtriggermanager` | 33 | 0 | 7 | 40 |
@@ -116,7 +116,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 17 | 0 | 3 | 20 |
 | `ui/uistatestack` | 15 | 2 | 5 | 22 |
 | `camera/race/racealgorithms` | 14 | 2 | 32 | 48 |
-| `camera/race/racecontroller` | 16 | 0 | 1 | 17 |
+| `camera/race/racecontroller` | 16 | 0 | 3 | 19 |
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `fe/ovstates` | 15 | 1 | 21 | 37 |
 | `network/commsystem` | 16 | 0 | 5 | 21 |
@@ -198,6 +198,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
 | `object/meshanimnode` | 6 | 1 | 2 | 9 |
 | `object/texflipmodifier` | 6 | 1 | 1 | 8 |
+| `scripter/datamanager` | 7 | 0 | 3 | 10 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/worldlightman` | 7 | 0 | 5 | 12 |
@@ -222,7 +223,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/railslidecontrol` | 5 | 0 | 4 | 9 |
 | `be/beintaggression` | 5 | 0 | 1 | 6 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
-| `bx/cubicspline` | 5 | 0 | 0 | 5 |
+| `bx/cubicspline` | 5 | 0 | 4 | 9 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgorithms` | 5 | 0 | 2 | 7 |
 | `fe/ovstatelodge` | 5 | 0 | 0 | 5 |
@@ -248,13 +249,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
 | `render/ps2bezierman` | 4 | 0 | 15 | 19 |
-| `scripter/datamanager` | 4 | 0 | 0 | 4 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `ai/control/resetcontrol` | 3 | 0 | 2 | 5 |
 | `ai/motion/handplantmotion` | 2 | 1 | 5 | 8 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
+| `object/flexbridgenode` | 0 | 3 | 4 | 7 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
 | `render/irradiance` | 3 | 0 | 1 | 4 |
 | `render/ps2lightman` | 3 | 0 | 0 | 3 |
@@ -282,7 +283,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `luno/lunovm` | 2 | 0 | 4 | 6 |
 | `main/inputsync` | 2 | 0 | 1 | 3 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
-| `object/flexbridgenode` | 0 | 2 | 2 | 4 |
 | `render/bezierman` | 2 | 0 | 1 | 3 |
 | `scripter/scriptobjrider` | 2 | 0 | 1 | 3 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
@@ -392,9 +392,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cCrowdSys_CROWD_GetData` | 1 | 0 | 0 | 1 |
 | `_Unknown/cDSockChannel_isConnected` | 1 | 0 | 0 | 1 |
 | `_Unknown/cDangerMan_DeleteTrackedDangerElemRecord` | 1 | 0 | 0 | 1 |
-| `_Unknown/cDataManager_AddToEmptyInstanceList` | 1 | 0 | 0 | 1 |
-| `_Unknown/cDataManager_AttachDataFromBigfile` | 1 | 0 | 0 | 1 |
-| `_Unknown/cDataManager_GetEmptyInstance` | 1 | 0 | 0 | 1 |
 | `_Unknown/cDebounceNode_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cExecutionMan_postpause` | 1 | 0 | 0 | 1 |
@@ -2371,30 +2368,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cDangerMan::DeleteTrackedDangerElemRecord(cDangerMan::tDangerElemInfo *)` | Matching | 100.00% | 24 |
-
-### `_Unknown/cDataManager_AddToEmptyInstanceList`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cDataManager::AddToEmptyInstanceList(tDataInstanceInfo *)` | Matching | 90.00% | 40 |
-
-### `_Unknown/cDataManager_AttachDataFromBigfile`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cDataManager::AttachDataFromBigfile(void *, tDataInstanceInfo *)` | Matching | 100.00% | 312 |
-
-### `_Unknown/cDataManager_GetEmptyInstance`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cDataManager::GetEmptyInstance` | Matching | 100.00% | 24 |
 
 ### `_Unknown/cDebounceNode_dtor`
 
@@ -5368,18 +5341,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_001036A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00103918`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00103AA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00104D50`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -7841,14 +7802,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00161848`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00162258`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00162290`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -14180,38 +14133,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00275388`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275390`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275398`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002753A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002753A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275B08`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275B78`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00275B80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00280458`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -18192,22 +18113,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_0031D5E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0031D7E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0031D8B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0031DEE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_0031E0E0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -18865,18 +18770,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00346300`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00346350`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003464E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00346568`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -24381,7 +24274,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rideranim`
 
-33 matching, 1 partial, 0 not started (34 total)
+33 matching, 1 partial, 3 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25336,7 +25229,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/cubicspline`
 
-5 matching, 0 partial, 0 not started (5 total)
+5 matching, 0 partial, 4 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25558,7 +25451,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/racecontroller`
 
-16 matching, 0 partial, 1 not started (17 total)
+16 matching, 0 partial, 3 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27013,7 +26906,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-124 matching, 1 partial, 2 not started (127 total)
+124 matching, 1 partial, 7 not started (132 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28079,12 +27972,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/flexbridgenode`
 
-0 matching, 2 partial, 2 not started (4 total)
+0 matching, 3 partial, 4 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFlexBridgeNode::updateIntersectInfo(tIntersectInfo &)` | Partial | 95.35% | 408 |
 | `cFlexBridgeNode::initSpringNodes` | Partial | 83.17% | 256 |
+| `cFlexBridgeNode::~cFlexBridgeNode(void)` | Partial | 0.00% | 312 |
 
 ### `object/flexrailnode`
 
@@ -29277,14 +29171,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/datamanager`
 
-4 matching, 0 partial, 0 not started (4 total)
+7 matching, 0 partial, 3 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cDataManager::DetachData(void *)` | Matching | 100.00% | 232 |
+| `cDataManager::AttachDataFromBigfile(void *, tDataInstanceInfo *)` | Matching | 100.00% | 312 |
+| `cDataManager::GetEmptyInstance` | Matching | 100.00% | 24 |
 | `cDataManager::cDataManager(int, int)` | Matching | 99.74% | 152 |
 | `cDataManager::AttachData(char const *, void *, int)` | Matching | 98.44% | 256 |
 | `cDataManager::~cDataManager(void)` | Matching | 95.83% | 96 |
+| `cDataManager::AddToEmptyInstanceList(tDataInstanceInfo *)` | Matching | 90.00% | 40 |
 
 ### `scripter/scanimmgr`
 

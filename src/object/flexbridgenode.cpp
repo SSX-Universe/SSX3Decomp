@@ -2,6 +2,12 @@
 #include "object/flexbridgenode.h"
 #include "intersect/intersectinfo.h"
 
+INCLUDE_ASM("object/flexbridgenode", __15cFlexBridgeNodeiP15tInstanceRecordP19tMakeFlexBridgeData);
+
+INCLUDE_ASM("object/flexbridgenode", __15cFlexBridgeNodeiP14cBxReplayFrame);
+
+INCLUDE_ASM("object/flexbridgenode", _$_15cFlexBridgeNode);
+
 INCLUDE_ASM("object/flexbridgenode", setupGrid__15cFlexBridgeNode);
 
 INCLUDE_ASM("object/flexbridgenode", initSpringNodes__15cFlexBridgeNode);

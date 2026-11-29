@@ -8,6 +8,12 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 
+INCLUDE_ASM("ai/rideranim", updateRule__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+
+INCLUDE_ASM("ai/rideranim", expireRule__10cRiderAnimP14cAnimSequencerP13cAnimSequence);
+
+INCLUDE_ASM("ai/rideranim", checkForSoundEvents__10cRiderAnimP13cAnimSequence);
+
 INCLUDE_ASM("ai/rideranim", updatePosNegSlider__10cRiderAnimP14cAnimSequencerP13cAnimSequencef15tGameAnimDataIDT4f);
 #ifdef SKIP_ASM
 // Shows one of two animations by the slider's sign, at the time its size gives (negative values use the second

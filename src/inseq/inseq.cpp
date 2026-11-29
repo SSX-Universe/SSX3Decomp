@@ -1907,3 +1907,12 @@ bool cScriptPlayerChannelEvent::IsPlaying()
 }
 #endif
 
+INCLUDE_ASM("inseq/inseq", GetValue__26cScriptPlayerChannelObject);
+
+INCLUDE_ASM("inseq/inseq", GetCustom__26cScriptPlayerChannelObject);
+
+INCLUDE_ASM("inseq/inseq", GetType__26cScriptPlayerChannelObject);
+
+INCLUDE_ASM("inseq/inseq", GetOwner__26cScriptPlayerChannelObject);
+
+INCLUDE_ASM("inseq/inseq", IsPlaying__26cScriptPlayerChannelObject);
