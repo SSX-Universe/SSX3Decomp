@@ -64,6 +64,20 @@ public:
 // Empty in retail; in the festatenetaccount unit.
 void func_001A94D8();
 
+// An online screen between cUnknownFEStateNet and cUnknownFEStateNet4687D0 (retail vtable 0x0046B6F8, constructor
+// 0x001ABF70; no source name). It shows the "Blank" screen and overrides purgeRewards and updateSkip.
+class cUnknownFEStateNet46B6F8 : public cUnknownFEStateNet {
+protected:
+    cUnknownFEStateNet46B6F8() {} // for the derived classes whose constructors aren't declared yet
+
+public:
+    cUnknownFEStateNet46B6F8(cUIEngine* engine, cUIState* parentState);
+    virtual ~cUnknownFEStateNet46B6F8();
+    virtual void onCreateScreen();
+    virtual void purgeRewards();
+    virtual void updateSkip();
+};
+
 // Cleared by the challenge popup's constructor; nonzero keeps func_001A9578 out of the chat room (unnamed global).
 extern int D_004A4E88;
 

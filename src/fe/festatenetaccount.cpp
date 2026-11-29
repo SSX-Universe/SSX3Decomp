@@ -136,9 +136,11 @@ INCLUDE_ASM("fe/festatenetaccount", _$_18cUnknownFEStateNet);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A86E8);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8768__Fv);
+INCLUDE_ASM("fe/festatenetaccount", onCreateScreen__18cUnknownFEStateNet);
 #ifdef SKIP_ASM
-void func_001A8768() {}
+void cUnknownFEStateNet::onCreateScreen()
+{
+}
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", onUpdate__18cUnknownFEStateNet);
@@ -164,7 +166,7 @@ void cUnknownFEStateNet::onGainFocus(cUIState* state)
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8828);
 
-INCLUDE_ASM("fe/festatenetaccount", updateSkip__29cFEStateOnlineCharacterSelect);
+INCLUDE_ASM("fe/festatenetaccount", updateSkip__18cUnknownFEStateNet);
 
 INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__18cUnknownFEStateNetP8cUIThingUi);
 #ifdef SKIP_ASM
@@ -403,11 +405,11 @@ INCLUDE_ASM("fe/festatenetaccount", func_001ABE58);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001ABED8);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001ABF70);
+INCLUDE_ASM("fe/festatenetaccount", __24cUnknownFEStateNet46B6F8P9cUIEngineP8cUIState);
 
-INCLUDE_ASM("fe/festatenetaccount", onCreateScreen__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", onCreateScreen__24cUnknownFEStateNet46B6F8);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet::onCreateScreen()
+void cUnknownFEStateNet46B6F8::onCreateScreen()
 {
     cUIEngine* engine = mpEngine;
     mpScreen = engine->addScreenByHashName(this, GetHashValue32("Blank"), 0);

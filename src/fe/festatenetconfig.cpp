@@ -578,7 +578,7 @@ INCLUDE_ASM("fe/festatenetconfig", onCreateScreen__24cUnknownFEStateNet4687D0);
 #ifdef SKIP_ASM
 void cUnknownFEStateNet4687D0::onCreateScreen()
 {
-    cUnknownFEStateNet::onCreateScreen();
+    cUnknownFEStateNet46B6F8::onCreateScreen();
 }
 #endif
 

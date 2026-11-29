@@ -114,8 +114,9 @@ public:
     /* 0x6D4 */ int Unknown6D4;
 };
 
-// An online screen with no known name (retail vtable 0x004687D0).
-class cUnknownFEStateNet4687D0 : public cUnknownFEStateNet {
+// An online screen with no known name (retail vtable 0x004687D0); derives from cUnknownFEStateNet46B6F8 (its
+// constructor 0x001B6ED0 calls that class's).
+class cUnknownFEStateNet4687D0 : public cUnknownFEStateNet46B6F8 {
 public:
     virtual void onCreateScreen();
     // Unnamed (see docs/unnamed_symbols.md).

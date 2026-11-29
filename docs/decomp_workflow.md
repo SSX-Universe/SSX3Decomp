@@ -253,6 +253,9 @@ example, when you replace a stub header they included).
 - **`volatile` is a last resort.** Use it to force a local into a stack slot only after the natural forms
   (taking its address, passing it by reference, a struct copy) fail; comment it and list the function in
   docs/problematic_functions.md so a later pass can look for the real form.
+- **A jump table needs dense cases.** If retail switches through a jump table and ours compiles to a compare tree,
+  list the empty cases explicitly (`case 0x13: case 0x15: break;`): GCC only builds a table when the cases fill
+  the range densely enough.
 - **`for (;;)` and `while (true)` compile differently.** GCC 2.95 lays the loops out differently (one gets
   an entry jump to its test, the other doesn't). If a loop's blocks are in the wrong order, try the other
   form; this took `cInputMapParser::readToken` from 93% to 99.7%.

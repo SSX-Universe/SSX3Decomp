@@ -10019,7 +10019,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUnknownFEStateNet::updateSkip` | Matching | 100.00% | 8 |
+| `cUnknownFEStateNet46B6F8::updateSkip` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE918`
 
@@ -26141,7 +26141,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001A7BB0()` | Matching | 100.00% | 8 |
-| `func_001A8768()` | Matching | 100.00% | 8 |
+| `cUnknownFEStateNet::onCreateScreen` | Matching | 100.00% | 8 |
 | `cUnknownFEStateNet::onUpdate` | Matching | 100.00% | 96 |
 | `func_001A94D8()` | Matching | 100.00% | 8 |
 | `cUnknownFEStateNet::func_001A94E0(cUIState *, unsigned int)` | Matching | 100.00% | 152 |
@@ -26151,7 +26151,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownFEStateNet::onPopupEvent(cUIState *, unsigned int)` | Matching | 97.96% | 216 |
 | `cUnknownFEStateNet::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.11% | 152 |
 | `cUnknownFEStateNet::func_001A93D0(cUIState *, unsigned int)` | Matching | 95.77% | 104 |
-| `cUnknownFEStateNet::onCreateScreen` | Matching | 95.77% | 104 |
+| `cUnknownFEStateNet46B6F8::onCreateScreen` | Matching | 95.77% | 104 |
 | `cUnknownFEStateNet::onGainFocus(cUIState *)` | Matching | 95.45% | 88 |
 | `cUnknownFEStateNet::createPopup` | Partial | 88.75% | 112 |
 
