@@ -22,10 +22,14 @@
 #include "sound/icepick/worldtriggermanager.h"
 #include "sound/ssxaudio.h"
 #include "filesys.h"
+#include <string.h>
 
 // The USB keyboard unit's object (created and destroyed in online/usbkeyboard; its class isn't named yet).
 extern void* D_004A33F0;
 void func_002668E8(void* object);
+
+// Set when the command line turns the HUD off.
+extern int D_004A4540;
 
 INCLUDE_ASM("main/ssxapp", __7cSSXApp);
 #ifdef SKIP_ASM
@@ -58,6 +62,52 @@ INCLUDE_ASM("main/ssxapp", init__7cSSXAppiPPc);
 INCLUDE_ASM("main/ssxapp", loadInputMap__7cSSXAppPCc);
 
 INCLUDE_ASM("main/ssxapp", parseCommandLine__7cSSXAppiPPc);
+#ifdef SKIP_ASM
+// Reads -track <path>, -username <name>, -password <word>, -realfe, -nohud and -autolobby.
+void cSSXApp::parseCommandLine(int argc, char** argv)
+{
+    for (int i = 1; i < argc; i++) {
+        if (argv[i][0] == '-') {
+            char* option = argv[i] + 1;
+            if (strcasecmp(option, "track") == 0) {
+                if (++i >= argc) {
+                    break;
+                }
+                cBXString track(argv[i]);
+                int slash = track.reverseFind('/');
+                int backslash = track.reverseFind('\\');
+                int colon = track.reverseFind(':');
+                int separator = (colon >? backslash) >? slash;
+                if (separator >= 0) {
+                    track = track.right(track.length() - separator - 1);
+                }
+                int dot = track.find('.', 0);
+                if (dot >= 0) {
+                    track = track.left(dot);
+                }
+                CommandLineTrack = track;
+            } else if (strcasecmp(option, "username") == 0) {
+                if (++i >= argc) {
+                    break;
+                }
+                UserName = argv[i];
+            } else if (strcasecmp(option, "password") == 0) {
+                if (++i >= argc) {
+                    break;
+                }
+                Password = argv[i];
+            } else if (strcasecmp(option, "realfe") == 0) {
+                UseRealFE = true;
+            } else if (strcasecmp(option, "nohud") == 0) {
+                Unknown64 = 0;
+            } else if (strcasecmp(option, "autolobby") == 0) {
+                Unknown74 = 1;
+            }
+        }
+    }
+    D_004A4540 = Unknown64 == 0;
+}
+#endif
 
 INCLUDE_ASM("main/ssxapp", flush__C7cSSXApp);
 #ifdef SKIP_ASM
