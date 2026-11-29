@@ -37,6 +37,13 @@ void cAnimComboNode::loseFocus()
 #endif
 
 INCLUDE_ASM("object/animcombo", writeToReplayFrame__14cAnimComboNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cAnimComboNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cAnimObjectNode::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(static_cast<cAnimComboNodeState*>(this)), sizeof(cAnimComboNodeState));
+}
+#endif
 
 INCLUDE_ASM("object/animcombo", cacheFrame__14cAnimComboNode);
 
