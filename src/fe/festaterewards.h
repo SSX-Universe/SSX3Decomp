@@ -8,6 +8,7 @@
 #include "movie/movieplayer.h"
 
 class cUIText;
+class cUIInput;
 class cUIIcon;
 class cUIThing;
 class cUIMenu;
@@ -19,6 +20,7 @@ class cFEStatePeakRoom : public cUIState {
 public:
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg);
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001D3EC8(int trophy);
 
@@ -37,6 +39,7 @@ public:
     virtual void onGainFocus(cUIState* state);
     virtual void onUpdate();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg);
+    virtual bool onInputBegin(cUIInput* input);
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001D31C0();
     void func_001D32E0(); // shows Unknown048, and Unknown04C when Unknown0C4 isn't negative
@@ -55,13 +58,18 @@ public:
 };
 
 // The rewards room screen (class name from the July 17 prototype's sections).
-class cFEStateRewardsRoom : public cUIState {
+class cFEStateRewardsRoom : public cFEState {
 public:
+    cFEStateRewardsRoom(cUIEngine* engine, char userNum, int arg);
     virtual void onCreateScreen();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onWidgetCreate(cUIThing* widget);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg);
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001D4F90(int rewardType, cUIThing* widget);
+
+    /* 0x048 */ int mCharID;
+    /* 0x04C */ int Unknown04C;
 };
 
 // The trophy room screen of the rewards menus, derived from cFEState in the PSP build too.
@@ -71,11 +79,19 @@ public:
     virtual void onGainFocus(cUIState* state);
     virtual void onUpdate();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg);
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001D4A20();
+    void func_001D47A0(int trophy);
+    void func_001D4890(int trophy);
 
-    /* 0x048 */ char Unknown048[0x14];
+    /* 0x048 */ cUIThing* Unknown048;
+    /* 0x04C */ char Unknown04C[0x8];
+    /* 0x054 */ int Unknown054;
+    /* 0x058 */ char Unknown058[0x4];
     /* 0x05C */ int Unknown05C;
+    /* 0x060 */ char Unknown060[0x3C];
+    /* 0x09C */ int Unknown09C;
 };
 
 // The screen that previews one unlocked reward. Only what decompiled code uses is declared.
@@ -158,7 +174,7 @@ public:
     virtual void unknownSlot36();
     virtual void unknownSlot37();
     virtual bool isRewardOwned(int index);
-    virtual void unknownSlot39();
+    virtual void unknownSlot39(int row);
     virtual void unknownSlot40();
     virtual void unknownSlot41(); // func_001D0BC8 (below)
     virtual void unknownSlot42();
