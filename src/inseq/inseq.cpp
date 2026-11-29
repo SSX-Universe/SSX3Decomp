@@ -210,6 +210,32 @@ void cScriptPlayerChannelSpline::Stop()
 #endif
 
 INCLUDE_ASM("inseq/inseq", Update__26cScriptPlayerChannelSplineffRi);
+#ifdef SKIP_ASM
+// Moves on to the next key once its frame is reached, then samples the current spline segment.
+bool cScriptPlayerChannelSpline::Update(float currFrame, float frameDelta, int& eventBits)
+{
+    if (mpNextKey == 0) {
+        return false;
+    }
+    if (mpNextKey->frameNum <= currFrame) {
+        mpCurrKey = mpNextKey;
+        mCurrKeyIndex++;
+        mpCurrKeyCustom = 0;
+        if (mpCurrKey->keySize > 0x14) {
+            mpCurrKeyCustom = &mpCurrKey->customDataStart;
+        }
+        if (mCurrKeyIndex == mpHeader->numKeys - 1) {
+            mpNextKey = 0;
+            mCurrKeyValue = GetCubicSplineValue(0.0f, mpCurrKey->splineCoef);
+            return false;
+        }
+        mpNextKey = reinterpret_cast<tInSeqSplineChannelKey*>(reinterpret_cast<char*>(mpCurrKey)
+                                                              + mpCurrKey->keySize);
+    }
+    mCurrKeyValue = GetCubicSplineValue(currFrame - mpCurrKey->frameNum, mpCurrKey->splineCoef);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", __6cInSeqPcUiiP10cInSeqComm);
 
