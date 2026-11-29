@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,929 | 32.63% |
-| Partial | 57 | 0.38% |
-| Not started | 10,121 | 67.00% |
+| Matching | 4,941 | 32.71% |
+| Partial | 59 | 0.39% |
+| Not started | 10,107 | 66.90% |
 | **Total** | **15,107** | |
 
-Code matched: 600,432 of 3,330,556 bytes (18.03%).
+Code matched: 601,176 of 3,330,556 bytes (18.05%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 155 | 0 | 18 | 173 |
-| `scripter/ssxscriptengine` | 122 | 2 | 48 | 172 |
+| `scripter/ssxscriptengine` | 134 | 2 | 36 | 172 |
 | `main/memcard` | 101 | 1 | 18 | 120 |
 | `inseq/inseq` | 100 | 1 | 26 | 127 |
 | `wscript/wscriptman` | 87 | 1 | 21 | 109 |
@@ -51,7 +51,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ai` | 40 | 0 | 20 | 60 |
 | `be/beintplayer` | 37 | 0 | 19 | 56 |
 | `world/worldcache` | 34 | 1 | 5 | 40 |
-| `ai/rideranim` | 33 | 0 | 1 | 34 |
+| `ai/rideranim` | 33 | 1 | 0 | 34 |
 | `render/particle` | 32 | 1 | 13 | 46 |
 | `animation/animsequencer` | 32 | 0 | 6 | 38 |
 | `sound/icepick/worldtriggermanager` | 32 | 0 | 6 | 38 |
@@ -185,6 +185,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/tree` | 5 | 1 | 17 | 23 |
 | `main/gamemodehandler` | 6 | 0 | 12 | 18 |
 | `object/keyframeanim` | 6 | 0 | 0 | 6 |
+| `object/meshanimnode` | 5 | 1 | 3 | 9 |
 | `object/railmodifier` | 6 | 0 | 4 | 10 |
 | `object/texflipmodifier` | 5 | 1 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
@@ -201,7 +202,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/aivisualeffectsmenu` | 5 | 0 | 7 | 12 |
 | `network/dsockchannel` | 5 | 0 | 2 | 7 |
 | `object/flexrailnode` | 4 | 1 | 21 | 26 |
-| `object/meshanimnode` | 5 | 0 | 4 | 9 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `object/spline3d` | 5 | 0 | 4 | 9 |
 | `object/uvscrollmodifier` | 5 | 0 | 0 | 5 |
@@ -24962,7 +24962,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rideranim`
 
-33 matching, 0 partial, 1 not started (34 total)
+33 matching, 1 partial, 0 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24984,6 +24984,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderAnim::updateIntoCycle(cAnimSequencer *, cAnimSequence *, float, tGameAnimDataID, tGameAnimDataID)` | Matching | 99.93% | 280 |
 | `cRiderAnim::onExpireINTO_SPIN_CYC(cAnimSequencer *, cAnimSequence *)` | Matching | 99.83% | 232 |
 | `cRiderAnim::onUpdateASYNC_GATEROCK(cAnimSequencer *, cAnimSequence *, float)` | Matching | 97.03% | 136 |
+| `cRiderAnim::onUpdateASYNC_AIR_ADJ(cAnimSequencer *, cAnimSequence *, float)` | Partial | 96.90% | 448 |
 | `cRiderAnim::onUpdateFWD(cAnimSequencer *, cAnimSequence *, float)` | Matching | 96.84% | 128 |
 | `cRiderAnim::onUpdateHOLD_LAST(cAnimSequencer *, cAnimSequence *, float)` | Matching | 96.84% | 128 |
 | `cRiderAnim::onUpdateCYCLE(cAnimSequencer *, cAnimSequence *, float)` | Matching | 96.84% | 128 |
@@ -27993,7 +27994,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/meshanimnode`
 
-5 matching, 0 partial, 4 not started (9 total)
+5 matching, 1 partial, 3 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28001,6 +28002,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMeshAnimNode::~cMeshAnimNode(void)` | Matching | 100.00% | 40 |
 | `cMeshAnimNode::loseFocus` | Matching | 97.22% | 144 |
 | `cMeshAnimNode::expire(bool)` | Matching | 96.67% | 120 |
+| `cMeshAnimNode::update` | Partial | 95.63% | 520 |
 | `cMeshAnimNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
 
 ### `object/modifierblock`
@@ -29177,16 +29179,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-122 matching, 2 partial, 48 not started (172 total)
+134 matching, 2 partial, 36 not started (172 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `tNISList::~tNISList(void)` | Matching | 100.00% | 72 |
 | `tNISList::AddByScriptCategory(eSSXScriptCategory, int, bool, int, int, int)` | Matching | 100.00% | 376 |
 | `tNISList::ReadyList(tNISList::ePlayOnReady)` | Matching | 100.00% | 280 |
 | `tNISList::GetVideoCategory(int)` | Matching | 100.00% | 112 |
 | `tNISList::GetScriptIndex(int)` | Matching | 100.00% | 144 |
 | `tNISList::GetPlayState` | Matching | 100.00% | 208 |
 | `tNISList::IsSkipAllowed` | Matching | 100.00% | 96 |
+| `tNISList::func_00277248` | Matching | 100.00% | 80 |
 | `tNISList::IsPausedPendingNextScript` | Matching | 100.00% | 32 |
 | `tNISList::IsInTransition` | Matching | 100.00% | 8 |
 | `tNISList::WaitOnPendingNextScript` | Matching | 100.00% | 152 |
@@ -29197,12 +29201,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::Init` | Matching | 100.00% | 8 |
 | `cSSXScriptEngine::DeInit` | Matching | 100.00% | 8 |
 | `cSSXScriptEngine::DisallowNISListSkip(int)` | Matching | 100.00% | 8 |
+| `cSSXScriptEngine::func_00278E20(eNISList, int, int)` | Matching | 100.00% | 48 |
 | `cSSXScriptEngine::AddToNISListByScriptCategory(eNISList, eSSXScriptCategory, int, bool, int, int, int)` | Matching | 100.00% | 64 |
 | `cSSXScriptEngine::SkipNISListScripts(eNISList, int, bool)` | Matching | 100.00% | 48 |
 | `cSSXScriptEngine::ResetNISList(eNISList)` | Matching | 100.00% | 88 |
 | `cSSXScriptEngine::GetNISListPlayState(eNISList)` | Matching | 100.00% | 40 |
 | `cSSXScriptEngine::GetNISListLength(eNISList)` | Matching | 100.00% | 40 |
+| `cSSXScriptEngine::func_00279270(eNISList)` | Matching | 100.00% | 40 |
+| `cSSXScriptEngine::func_002793F8(eNISList, bool)` | Matching | 100.00% | 48 |
+| `cSSXScriptEngine::func_00279428(eNISList)` | Matching | 100.00% | 48 |
 | `cSSXScriptEngine::RequestScriptByCategory(eSSXScriptCategory, int, int, int)` | Matching | 100.00% | 168 |
+| `cSSXScriptEngine::func_002796B8(unsigned int, int, int, int)` | Matching | 100.00% | 104 |
 | `cSSXScriptEngine::SelectScriptFromCategory(eSSXScriptCategory, int, int, int)` | Matching | 100.00% | 40 |
 | `cSSXScriptEngine::OnScriptDataReleased(int)` | Matching | 100.00% | 56 |
 | `cSSXScriptEngine::OnDetachData(void *, int, void *, void *)` | Matching | 100.00% | 144 |
@@ -29276,22 +29285,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::GetNextAvailableAsyncBankID` | Matching | 95.00% | 80 |
 | `cSSXScriptEngine::IsLoadTrackComplete` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::IsPauseMenuAllowed` | Matching | 94.44% | 72 |
+| `cSSXScriptEngine::func_00278FF8(eNISList, eNISList)` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::GetNISListState(eNISList)` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::IsActiveNISInTransition` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::IsPlayingNISListPlayer(cScriptPlayerMain *)` | Matching | 94.44% | 72 |
+| `cSSXScriptEngine::func_002794E0(eNISList)` | Matching | 94.44% | 72 |
 | `cSSXScriptEngine::OnPendingDataCancelled(int)` | Matching | 94.44% | 72 |
 | `cScriptObjGS::cScriptObjGS(void)` | Matching | 94.00% | 80 |
 | `tNISList::GetState` | Matching | 93.75% | 64 |
 | `tNISList::IsPauseMenuAllowed` | Matching | 93.75% | 64 |
 | `cSSXScriptEngine::AddToNISListByScriptIndex(eNISList, int, int, int, int, int)` | Matching | 93.75% | 64 |
+| `cSSXScriptEngine::func_002793B8(eNISList, eSSXScriptCategory, bool, int, int, int)` | Matching | 93.75% | 64 |
 | `cSSXScriptEngine::DetachAnchorDataTable(int)` | Matching | 93.69% | 64 |
 | `cSSXScriptEngine::ForceEndScriptsAll` | Matching | 92.86% | 56 |
 | `cSSXScriptEngine::Restart` | Matching | 91.67% | 48 |
+| `cSSXScriptEngine::func_00278DF0(int)` | Matching | 91.67% | 48 |
 | `cSSXScriptEngine::ReadyNISList(eNISList)` | Matching | 91.67% | 48 |
 | `cSSXScriptEngine::PauseNISList(eNISList, bool)` | Matching | 91.67% | 48 |
 | `cSSXScriptEngine::GetNISListScriptCategory(eNISList, int)` | Matching | 91.67% | 48 |
 | `cSSXScriptEngine::GetNISListVideoCategory(eNISList, int)` | Matching | 91.67% | 48 |
 | `cSSXScriptEngine::GetNISListScriptIndex(eNISList, int)` | Matching | 91.67% | 48 |
+| `cSSXScriptEngine::func_00279458(eNISList)` | Matching | 91.67% | 48 |
 | `cSSXScriptEngine::ReleaseScriptSetupInfo(tSSXScriptSetupInfo *)` | Matching | 90.00% | 40 |
 | `tNISList::Pause(bool)` | Matching | 87.50% | 32 |
 | `tNISList::GetLength` | Matching | 87.50% | 32 |
