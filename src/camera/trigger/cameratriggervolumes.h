@@ -38,6 +38,20 @@ public:
     // vtable pointer at 0x24
 };
 
+// A trigger action's spline: a placed object and four control points (PSP names). Size 0x58.
+class cCTSpline : public cCTObject {
+public:
+    cCTSpline()
+    {
+        Point[0] = t3Vector::Zero;
+        Point[1] = t3Vector::Zero;
+        Point[2] = t3Vector::Zero;
+        Point[3] = t3Vector::Zero;
+    }
+
+    /* 0x28 */ t3Vector Point[4];
+};
+
 enum eCTVolumeType {
     eCTVolumeEllipse = 0,
     eCTVolumeBox = 1,
