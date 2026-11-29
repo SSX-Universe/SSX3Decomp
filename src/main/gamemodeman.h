@@ -63,13 +63,21 @@ public:
 // Free ride. Only the members used by decompiled code are declared.
 class cGMFreerideHandler : public cGameModeHandler {
 public:
+    virtual ~cGMFreerideHandler();
     virtual void init();
 };
 
 // The rival version of a points event. Only the members used by decompiled code are declared.
 class cGMRivalPointHandler : public cGameModeHandler {
 public:
+    virtual ~cGMRivalPointHandler();
     virtual void init();
+};
+
+// The rival time event rules. Only the destructor is declared.
+class cGMRivalTimeHandler : public cGameModeHandler {
+public:
+    virtual ~cGMRivalTimeHandler();
 };
 
 class cGameModeMan;
