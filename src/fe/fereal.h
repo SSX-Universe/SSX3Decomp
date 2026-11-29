@@ -10,6 +10,7 @@ extern unsigned int D_004A19CC;
 struct tUnknownConnMan {
     char Unknown0[0xC];
 };
+class cGameConnMan;
 
 // The front end's real-time scenes. Only what decompiled code uses is declared.
 class cRealFE {
@@ -24,6 +25,12 @@ public:
 
     /* 0x00000 */ char Unknown00000[0xB5AB0];
     /* 0xB5AB0 */ tUnknownConnMan ConnMan;
+    cGameConnMan* getGameConnMan();
+
+
+    /* 0x00000 */ char Unknown00000[0xB5ABC];
+    // The embedded game connection manager; its class isn't laid out yet.
+    /* 0xB5ABC */ char UnknownB5ABC[0x4];
 };
 
 #endif /* FE_FEREAL_H */
