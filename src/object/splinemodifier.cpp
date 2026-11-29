@@ -433,6 +433,41 @@ void cMultiSplineModifier::postUpdate()
 INCLUDE_ASM("object/splinemodifier", updateNodes__20cMultiSplineModifier);
 
 INCLUDE_ASM("object/splinemodifier", updateIntersectInfo__20cMultiSplineModifierR14tIntersectInfo);
+#ifdef SKIP_ASM
+// 99.98%: one vector copy pair in the other order (see docs/problematic_functions.md).
+// Adds the motion of the copy that was hit (found by its instance) to the hit's velocity and spin, the same way
+// as cSplineModifier::updateIntersectInfo.
+void cMultiSplineModifier::updateIntersectInfo(tIntersectInfo& info)
+{
+    int i;
+    for (i = 0; i < NumModels; i++) {
+        if (NodeInst[i] == info.Inst) {
+            break;
+        }
+    }
+    if (i < NumModels) {
+        tMultiNode* node = &Nodes[i];
+        float pitch, yaw;
+        yaw = pitch = 0.0f;
+        if (EA::Math::fAbs(node->Dir.x) > 0.00001f) {
+            yaw = -node->X2 / (node->X2 + node->Y2);
+            yaw *= node->DDir.y / node->Dir.x - node->Dir.y * node->DDir.x / node->X2;
+            pitch = 1.0f / EA::Math::fSqrt(node->X2 + node->Y2)
+                    * (node->DDir.z - node->Dir.z * (node->DDir.x + node->DDir.y) / (node->X2 + node->Y2));
+        }
+        t4Vector velocity = !node->Dir * Velocity;
+        t4Vector angVel;
+        angVel.x = 0.0f;
+        angVel.z = yaw * Velocity;
+        angVel.y = pitch * Velocity;
+        angVel.w = 0.0f;
+        angVel = NodeInst[i]->m_fmTransform * angVel;
+        t4Vector offset = info.Ipos - node->Pos;
+        info.Ivel += velocity + offset % angVel;
+        info.Iangvel += angVel;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/splinemodifier", render__20cMultiSplineModifier);
 #ifdef SKIP_ASM

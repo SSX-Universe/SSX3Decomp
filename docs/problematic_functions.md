@@ -576,3 +576,10 @@ entries with a pointer to entry 0's mTimer (this+0x1C) and writes the new entry 
 this+i*32; ours uses one pointer. Tried: indexing mEntries[i] throughout (43.46%), testing inactive first (26.12%).
 The parameter order is a guess from the entry's field order.
 - bx/memblockman: the TMemContainer<TMemBlock<N>, Count>::alloc instances for the 64/128/256/512-byte pools (0x00320368, 0x003203B8, 0x00320408, 0x00320448) do not come out of the header template: with the free list past 0x8000 GCC orders the two branches the other way (the 16 and 32-byte pools match). Left as asm.
+
+## object/splinemodifier: `updateIntersectInfo__20cMultiSplineModifierR14tIntersectInfo` (99.98%)
+
+Same behaviour and the same shape as cSplineModifier::updateIntersectInfo (above), per node of the copy that was hit.
+The only difference: the two stores that copy the rotated spin vector (to sp+0x20 and sp+0x10) are in the other order.
+Tried: the rotated vector in its own local (98.22%), a copy into a spin local (99.87%), offset declared early (99.14%).
+

@@ -92,6 +92,7 @@ public:
     virtual const tBoundBox* getBoundBox() const; // the first copy's
     virtual int getTransformType() const;
     virtual void setBoundBox(const tBoundBox& box);
+    virtual void updateIntersectInfo(tIntersectInfo& info); // slot 22
     void update();
     void render();
     void updateNodes();
