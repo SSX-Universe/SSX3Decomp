@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,740 | 31.38% |
+| Matching | 4,745 | 31.41% |
 | Partial | 53 | 0.35% |
-| Not started | 10,314 | 68.27% |
+| Not started | 10,309 | 68.24% |
 | **Total** | **15,107** | |
 
-Code matched: 574,376 of 3,330,556 bytes (17.25%).
+Code matched: 575,640 of 3,330,556 bytes (17.28%).
 
 ## Per-file summary
 
@@ -37,7 +37,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fememcard` | 57 | 0 | 9 | 66 |
 | `fe/fepopup` | 53 | 0 | 29 | 82 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
-| `ai/computer` | 50 | 0 | 25 | 75 |
+| `ai/computer` | 51 | 0 | 24 | 75 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `replay/replay` | 47 | 2 | 6 | 55 |
 | `main/visualeffectsmenu` | 48 | 0 | 32 | 80 |
@@ -51,12 +51,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ai` | 40 | 0 | 20 | 60 |
 | `be/beintplayer` | 37 | 0 | 19 | 56 |
 | `world/worldcache` | 34 | 1 | 5 | 40 |
+| `ai/rideranim` | 33 | 0 | 1 | 34 |
 | `animation/animsequencer` | 32 | 0 | 6 | 38 |
 | `render/particle` | 31 | 1 | 14 | 46 |
 | `sound/icepick/worldtriggermanager` | 32 | 0 | 6 | 38 |
 | `network/gamecomm` | 31 | 0 | 6 | 37 |
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
-| `ai/rideranim` | 30 | 0 | 4 | 34 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `path/pathsys` | 29 | 0 | 13 | 42 |
 | `fe/ovstatemap` | 28 | 0 | 31 | 59 |
@@ -1131,6 +1131,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/makeDead` | 1 | 0 | 0 | 1 |
 | `_Unknown/mergesort` | 1 | 0 | 0 | 1 |
 | `_Unknown/onCommand` | 1 | 0 | 0 | 1 |
+| `_Unknown/onCommand_001DBAD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/onCommand_001DBB48` | 1 | 0 | 0 | 1 |
 | `_Unknown/onCommand_001DBBC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/onCommand_001DBBE8` | 1 | 0 | 0 | 1 |
@@ -23912,7 +23913,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/onCommand_001DBAD8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `ChallengeResponseMenu<cDebugLobbyScreen::OnAcceptChallenge, cDebugLobbyScreen::OnDeclineChallenge>::onCommand(cMenuItem *, int)` | Matching | 0.00% | 72 |
 
 ### `_Unknown/onCommand_001DBB20`
 
@@ -24132,7 +24137,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/computer`
 
-50 matching, 0 partial, 25 not started (75 total)
+51 matching, 0 partial, 24 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24179,6 +24184,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::readFromReplayFrame(cReplayFramePtr *)` | Matching | 96.67% | 120 |
 | `cRider::flagEventReaction(eReactionType, float)` | Matching | 96.43% | 112 |
 | `cRider::flagEventMissionSuccess(int, int)` | Matching | 95.83% | 96 |
+| `cRider::flagEventAddCollectible(int, int)` | Matching | 95.83% | 96 |
 | `cComputer::writeToReplayFrame(cReplayFramePtr *)` | Matching | 95.00% | 80 |
 | `cComputer::myOpponentIndex` | Matching | 93.75% | 64 |
 | `cComputer::resetCounters` | Matching | 91.67% | 48 |
@@ -24507,7 +24513,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rideranim`
 
-30 matching, 0 partial, 4 not started (34 total)
+33 matching, 0 partial, 1 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24523,7 +24529,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderAnim::onUpdateASYNC_BP_PIVOT(cAnimSequencer *, cAnimSequence *, float)` | Matching | 99.98% | 208 |
 | `cRiderAnim::onUpdateASYNC_BP_INTO(cAnimSequencer *, cAnimSequence *, float)` | Matching | 99.98% | 200 |
 | `cRiderAnim::onUpdateASYNC_PREWIND(cAnimSequencer *, cAnimSequence *, float)` | Matching | 99.97% | 160 |
+| `cRiderAnim::update3Cycle(cAnimSequencer *, cAnimSequence *, float, tGameAnimDataID, tGameAnimDataID, tGameAnimDataID, float)` | Matching | 99.97% | 352 |
+| `cRiderAnim::update5Cycle(cAnimSequencer *, cAnimSequence *, float, tGameAnimDataID, tGameAnimDataID, tGameAnimDataID, tGameAnimDataID, tGameAnimDataID, float)` | Matching | 99.97% | 464 |
 | `cRiderAnim::updatePosNegSlider(cAnimSequencer *, cAnimSequence *, float, tGameAnimDataID, tGameAnimDataID, float)` | Matching | 99.95% | 232 |
+| `cRiderAnim::updateIntoCycle(cAnimSequencer *, cAnimSequence *, float, tGameAnimDataID, tGameAnimDataID)` | Matching | 99.93% | 280 |
 | `cRiderAnim::onExpireINTO_SPIN_CYC(cAnimSequencer *, cAnimSequence *)` | Matching | 99.83% | 232 |
 | `cRiderAnim::onUpdateASYNC_GATEROCK(cAnimSequencer *, cAnimSequence *, float)` | Matching | 97.03% | 136 |
 | `cRiderAnim::onUpdateFWD(cAnimSequencer *, cAnimSequence *, float)` | Matching | 96.84% | 128 |
