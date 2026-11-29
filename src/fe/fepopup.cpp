@@ -315,14 +315,13 @@ INCLUDE_ASM("fe/fepopup", resizeBackground__12cScreenPopupG8t3Vectorff);
 
 INCLUDE_ASM("fe/fepopup", centerOffset__12cScreenPopup);
 #ifdef SKIP_ASM
+// How far to move the title so it is centred on the 640-wide screen; none when the text centres itself.
 float cScreenPopup::centerOffset()
 {
-    float offset = 0.0f;
-    if (!mbCenterText)
-    {
-        offset = (640.0f - mvCurSize.x) * 0.5f - mvPosTitle.x;
+    if (mbCenterText) {
+        return 0.0f;
     }
-    return offset;
+    return (640.0f - mvCurSize.x) * 0.5f - mvPosTitle.x;
 }
 #endif
 
