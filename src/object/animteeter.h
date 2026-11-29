@@ -29,6 +29,7 @@ public:
     virtual void* getNodeState();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     int getAnimDir() const;
+    virtual float getAnimSpeed();
 };
 
 #endif /* OBJECT_ANIMTEETER_H */
