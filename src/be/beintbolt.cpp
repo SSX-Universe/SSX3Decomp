@@ -1,6 +1,21 @@
 #include "common.h"
+#include "be/beintbolt.h"
 
-INCLUDE_ASM("be/beintbolt", func_0014B2F8);
+INCLUDE_ASM("be/beintbolt", func_0014B2F8__16cBEBoltInterfacei);
+#ifdef SKIP_ASM
+int cBEBoltInterface::func_0014B2F8(int charID)
+{
+    int num = D_004A6750.func_0014D988(charID);
+    tUnknownCharBolt* bolt = D_004A6750.func_0014D998(charID);
+    int count = 0;
+    for (int i = 0; i < num; i++, bolt++) {
+        if (bolt->Unknown01 == 0) {
+            count++;
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("be/beintbolt", func_0014B378);
 
@@ -8,7 +23,35 @@ INCLUDE_ASM("be/beintbolt", func_0014B478);
 
 INCLUDE_ASM("be/beintbolt", func_0014B560);
 
-INCLUDE_ASM("be/beintbolt", func_0014B700);
+INCLUDE_ASM("be/beintbolt", func_0014B700__16cBEBoltInterfacei);
+#ifdef SKIP_ASM
+const char* cBEBoltInterface::func_0014B700(int charID)
+{
+    switch (charID) {
+    case 0:
+        return "data/char/mobytxp.big|moby_icons.ssh";
+    case 1:
+        return "data/char/kaoritxp.big|kaori_icons.ssh";
+    case 2:
+        return "data/char/allegtxp.big|arielle_icons.ssh";
+    case 3:
+        return "data/char/mactxp.big|mac_icons.ssh";
+    case 4:
+        return "data/char/zoetxp.big|zoe_icons.ssh";
+    case 5:
+        return "data/char/grifftxp.big|grommet_icons.ssh";
+    case 6:
+        return "data/char/elisetxp.big|elise_icons.ssh";
+    case 7:
+        return "data/char/natetxp.big|rocco_icons.ssh";
+    case 8:
+        return "data/char/psymotxp.big|psymon_icons.ssh";
+    case 9:
+        return "data/char/viggotxp.big|deiter_icons.ssh";
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("be/beintbolt", func_0014B7A8);
 
@@ -20,14 +63,50 @@ INCLUDE_ASM("be/beintbolt", func_0014BBA0);
 
 INCLUDE_ASM("be/beintbolt", func_0014BC18);
 
-INCLUDE_ASM("be/beintbolt", func_0014BD78);
+INCLUDE_ASM("be/beintbolt", func_0014BD78__16cBEBoltInterface);
+#ifdef SKIP_ASM
+void cBEBoltInterface::func_0014BD78()
+{
+    D_004A6750.func_0014C6A0();
+}
+#endif
 
-INCLUDE_ASM("be/beintbolt", func_0014BD98);
+INCLUDE_ASM("be/beintbolt", func_0014BD98__16cBEBoltInterface);
+#ifdef SKIP_ASM
+void cBEBoltInterface::func_0014BD98()
+{
+    D_004A6750.func_0014D068();
+}
+#endif
 
-INCLUDE_ASM("be/beintbolt", func_0014BDB8);
+INCLUDE_ASM("be/beintbolt", func_0014BDB8__16cBEBoltInterface);
+#ifdef SKIP_ASM
+cUnknownBoltDB* cBEBoltInterface::func_0014BDB8()
+{
+    return &D_004A6750;
+}
+#endif
 
-INCLUDE_ASM("be/beintbolt", func_0014BDC8);
+INCLUDE_ASM("be/beintbolt", func_0014BDC8__16cBEBoltInterfaceiii);
+#ifdef SKIP_ASM
+void cBEBoltInterface::func_0014BDC8(int charID, int boltID, int value)
+{
+    D_004A6750.func_0014C548(charID, boltID, value);
+}
+#endif
 
-INCLUDE_ASM("be/beintbolt", func_0014BE00);
+INCLUDE_ASM("be/beintbolt", func_0014BE00__16cBEBoltInterfaceiii);
+#ifdef SKIP_ASM
+void cBEBoltInterface::func_0014BE00(int charID, int boltID, int value)
+{
+    D_004A6750.func_0014C590(charID, boltID, value);
+}
+#endif
 
-INCLUDE_ASM("be/beintbolt", func_0014BE38);
+INCLUDE_ASM("be/beintbolt", func_0014BE38__16cBEBoltInterfaceiii);
+#ifdef SKIP_ASM
+void cBEBoltInterface::func_0014BE38(int charID, int boltID, int value)
+{
+    D_004A6750.func_0014C5D8(charID, boltID, value);
+}
+#endif
