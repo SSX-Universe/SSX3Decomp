@@ -1,5 +1,30 @@
 #include "common.h"
+#include "be/beintreward.h"
+#include "realmem.h"
 #include "be/bedbreward.h"
+
+INCLUDE_ASM("be/bedbreward", clear__13cBEUserAwards);
+#ifdef SKIP_ASM
+void cBEUserAwards::clear()
+{
+    MEM_fill(this, 0, 0x174);
+    iCharBoltID = -1;
+}
+#endif
+
+INCLUDE_ASM("be/bedbreward", func_0015A548);
+
+INCLUDE_ASM("be/bedbreward", func_0015A5B0);
+
+INCLUDE_ASM("be/bedbreward", func_0015A5F0);
+
+INCLUDE_ASM("be/bedbreward", func_0015A628);
+
+INCLUDE_ASM("be/bedbreward", func_0015A6F0);
+
+INCLUDE_ASM("be/bedbreward", func_0015A750);
+
+INCLUDE_ASM("be/bedbreward", func_0015A768);
 
 INCLUDE_ASM("be/bedbreward", __11cBERewardDB);
 #ifdef SKIP_ASM

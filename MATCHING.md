@@ -32,12 +32,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 88 | 1 | 20 | 109 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
 | `main/gamerender` | 74 | 0 | 22 | 96 |
+| `be/beintreward` | 71 | 1 | 29 | 101 |
 | `fe/festaterewards` | 69 | 0 | 51 | 120 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `camera/script/scriptcontroller` | 62 | 2 | 34 | 98 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
-| `be/beintreward` | 59 | 1 | 4 | 64 |
 | `ai/rider` | 55 | 3 | 56 | 114 |
 | `fe/fepopup` | 55 | 0 | 27 | 82 |
 | `sound/musicsys` | 55 | 0 | 30 | 85 |
@@ -258,6 +258,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/naturalaircontrol` | 2 | 0 | 3 | 5 |
 | `ai/motion/airmotion` | 2 | 0 | 8 | 10 |
 | `animation/mdfarchive` | 2 | 0 | 4 | 6 |
+| `be/bedbreward` | 2 | 0 | 11 | 13 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
 | `camera/race/fromfrontchasealgo` | 2 | 0 | 0 | 2 |
@@ -280,6 +281,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ps2soundman` | 2 | 0 | 10 | 12 |
 | `util/bxmemcard` | 2 | 0 | 1 | 3 |
 | `util/localefile` | 2 | 0 | 2 | 4 |
+| `util/ssxstatsman` | 2 | 0 | 0 | 2 |
 | `visualfx/boardwakefx` | 2 | 0 | 6 | 8 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
 | `visualfx/speedboostfx` | 2 | 0 | 1 | 3 |
@@ -363,15 +365,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cBEPreRaceState_getState` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBEProfileLib_setLocationVisited` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERaceState_getState` | 1 | 0 | 0 | 1 |
-| `_Unknown/cBERewardInterface_clearUserAwards` | 1 | 0 | 0 | 1 |
-| `_Unknown/cBERewardInterface_getBigChallengesMedal` | 1 | 0 | 0 | 1 |
-| `_Unknown/cBERewardInterface_getChallengesMedalTarget` | 1 | 0 | 0 | 1 |
-| `_Unknown/cBERewardInterface_getCollectibleMedalTarget` | 1 | 0 | 0 | 1 |
-| `_Unknown/cBERewardInterface_getCollectiblesMedal` | 1 | 0 | 0 | 1 |
-| `_Unknown/cBERewardInterface_getDB` | 1 | 0 | 0 | 1 |
-| `_Unknown/cBERewardInterface_getEarningsMedal` | 1 | 0 | 0 | 1 |
-| `_Unknown/cBERewardInterface_getEarningsTarget` | 1 | 0 | 0 | 1 |
-| `_Unknown/cBERewardInterface_getTrackMedal` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBERules_reset` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBXLoadIndicator_DeInit` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBXLoadIndicator_ctor` | 1 | 0 | 0 | 1 |
@@ -715,10 +708,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00140C80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00144068` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0014F100` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00158BE0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00158C80` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00158D58` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0015A510` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB08` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BB10` | 1 | 0 | 0 | 1 |
@@ -971,8 +960,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C41D8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2138` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D2140` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002D21B0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002D21B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002D37D8` | 1 | 0 | 0 | 1 |
@@ -1140,7 +1127,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0038DC60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038DC68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038F7F8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00392D18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00393FA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003942C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003942C8` | 1 | 0 | 0 | 1 |
@@ -1261,7 +1247,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/usprintf` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
 | `ai/motion/staticmotion` | 1 | 0 | 1 | 2 |
-| `be/bedbreward` | 1 | 0 | 4 | 5 |
 | `be/bestatepost` | 1 | 0 | 1 | 2 |
 | `be/bestatepre` | 1 | 0 | 1 | 2 |
 | `be/bestaterace` | 1 | 0 | 1 | 2 |
@@ -1289,6 +1274,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/spring` | 1 | 0 | 0 | 1 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
 | `render/lightman` | 1 | 0 | 0 | 1 |
+| `render/playerlights` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjgs` | 1 | 0 | 0 | 1 |
 | `sound/ssxmusic` | 1 | 0 | 39 | 40 |
@@ -2214,78 +2200,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBERaceState::getState(eBE_State)` | Matching | 99.41% | 88 |
-
-### `_Unknown/cBERewardInterface_clearUserAwards`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBERewardInterface::clearUserAwards(void) const` | Matching | 98.30% | 240 |
-
-### `_Unknown/cBERewardInterface_getBigChallengesMedal`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBERewardInterface::getBigChallengesMedal(int, int, int) const` | Matching | 100.00% | 160 |
-
-### `_Unknown/cBERewardInterface_getChallengesMedalTarget`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBERewardInterface::getChallengesMedalTarget(int, eBEMedalID)` | Matching | 100.00% | 32 |
-
-### `_Unknown/cBERewardInterface_getCollectibleMedalTarget`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBERewardInterface::getCollectibleMedalTarget(int, eBEMedalID)` | Matching | 100.00% | 32 |
-
-### `_Unknown/cBERewardInterface_getCollectiblesMedal`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBERewardInterface::getCollectiblesMedal(int, int, int) const` | Matching | 100.00% | 160 |
-
-### `_Unknown/cBERewardInterface_getDB`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBERewardInterface::getDB` | Matching | 75.00% | 16 |
-
-### `_Unknown/cBERewardInterface_getEarningsMedal`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBERewardInterface::getEarningsMedal(int, int, int) const` | Matching | 100.00% | 128 |
-
-### `_Unknown/cBERewardInterface_getEarningsTarget`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBERewardInterface::getEarningsTarget(int)` | Matching | 100.00% | 24 |
-
-### `_Unknown/cBERewardInterface_getTrackMedal`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBERewardInterface::getTrackMedal(int, int, int, int) const` | Matching | 95.00% | 80 |
 
 ### `_Unknown/cBERules_reset`
 
@@ -4911,10 +4825,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cUIState::~cUIState(void)` | Matching | 99.76% | 168 |
 
-### `_Unknown/cUIState_getUserNum`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/cUIState_hideObjSafe`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -6783,163 +6693,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00158820`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00158848`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001588C8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00158960`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00158B70`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00158BB8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00158BE0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBERewardInterface::calculateNextEarningsLevel(int, int) const` | Matching | 97.50% | 160 |
-
-### `_Unknown/func_00158C80`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBERewardInterface::calculateNextCollectiblesLevel(int, int, int) const` | Matching | 100.00% | 216 |
-
-### `_Unknown/func_00158D58`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBERewardInterface::calculateNextBigChallengesLevel(int, int, int) const` | Matching | 100.00% | 216 |
-
-### `_Unknown/func_00158F20`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00158F30`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00158F50`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00158F60`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00159080`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00159170`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001591E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001597B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00159818`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001599A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00159B08`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00159C68`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00159CD0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015A2E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015A320`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015A358`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015A398`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015A3B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_0015A488`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015A510`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBEUserAwards::clear` | Matching | 92.86% | 56 |
-
-### `_Unknown/func_0015A548`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015A5B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015A5F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015A628`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015A6F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015A750`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0015A768`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -16403,22 +16157,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_002D21B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cSSXStatsMan::update` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002D21B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cSSXStatsMan::render` | Matching | 100.00% | 8 |
-
 ### `_Unknown/func_002D21C0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -21079,14 +20817,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00392D18`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPlayerLights::Clear` | Matching | 93.75% | 64 |
-
 ### `_Unknown/func_00392D58`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -24920,11 +24650,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bedbreward`
 
-1 matching, 0 partial, 4 not started (5 total)
+2 matching, 0 partial, 11 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBERewardDB::cBERewardDB(void)` | Matching | 100.00% | 88 |
+| `cBEUserAwards::clear` | Matching | 92.86% | 56 |
 
 ### `be/beintaggression`
 
@@ -25173,7 +24904,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintreward`
 
-59 matching, 1 partial, 4 not started (64 total)
+71 matching, 1 partial, 29 not started (101 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25213,14 +24944,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBERewardInterface::getPlayList(int, int) const` | Matching | 100.00% | 40 |
 | `cBERewardInterface::getNumOwnedSongs(int, int) const` | Matching | 100.00% | 64 |
 | `cBERewardInterface::getNumSongsInPlayList(int, int) const` | Matching | 100.00% | 64 |
+| `cBERewardInterface::getCollectibleMedalTarget(int, eBEMedalID)` | Matching | 100.00% | 32 |
+| `cBERewardInterface::getChallengesMedalTarget(int, eBEMedalID)` | Matching | 100.00% | 32 |
+| `cBERewardInterface::getEarningsTarget(int)` | Matching | 100.00% | 24 |
+| `cBERewardInterface::getCollectiblesMedal(int, int, int) const` | Matching | 100.00% | 160 |
+| `cBERewardInterface::getBigChallengesMedal(int, int, int) const` | Matching | 100.00% | 160 |
+| `cBERewardInterface::getEarningsMedal(int, int, int) const` | Matching | 100.00% | 128 |
+| `cBERewardInterface::calculateNextCollectiblesLevel(int, int, int) const` | Matching | 100.00% | 216 |
+| `cBERewardInterface::calculateNextBigChallengesLevel(int, int, int) const` | Matching | 100.00% | 216 |
 | `cBERewardInterface::buyReward(int, int, int, int, bool) const` | Matching | 99.77% | 176 |
 | `cBERewardInterface::isTrophyOwned(int, int, int, int) const` | Matching | 98.91% | 368 |
 | `cBERewardInterface::buyPoster(int, int, int, bool) const` | Matching | 98.65% | 296 |
 | `cBERewardInterface::buyTradingCard(int, int, int, bool) const` | Matching | 98.65% | 296 |
 | `cBERewardInterface::buyConceptArt(int, int, int, bool) const` | Matching | 98.65% | 296 |
 | `cBERewardInterface::buyToy(int, int, int, bool) const` | Matching | 98.65% | 296 |
+| `cBERewardInterface::clearUserAwards(void) const` | Matching | 98.30% | 240 |
 | `cBERewardInterface::buySong(int, int, int, bool) const` | Matching | 97.92% | 192 |
 | `cBERewardInterface::isRewardOwned(int, int, int, int) const` | Matching | 97.50% | 176 |
+| `cBERewardInterface::calculateNextEarningsLevel(int, int) const` | Matching | 97.50% | 160 |
 | `cBERewardInterface::getNumOwnedRewards(int, int, int) const` | Matching | 97.38% | 168 |
 | `cBERewardInterface::getTotalNumRewards(int) const` | Matching | 97.25% | 160 |
 | `cBERewardInterface::isPeakCompleted(int, int, int) const` | Matching | 97.22% | 144 |
@@ -25231,12 +24972,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBERewardInterface::getNumOwnedToys(int, int) const` | Matching | 95.83% | 96 |
 | `cBERewardInterface::getNumOwnedVideos(int, int) const` | Matching | 95.83% | 96 |
 | `cBERewardInterface::getTrophy(int, int) const` | Matching | 95.00% | 80 |
+| `cBERewardInterface::getTrackMedal(int, int, int, int) const` | Matching | 95.00% | 80 |
 | `cBERewardInterface::markRewardOwned(int, char *) const` | Matching | 93.75% | 64 |
 | `cBERewardInterface::func_00157EA0(int, int, int) const` | Matching | 93.75% | 64 |
 | `cBERewardInterface::getThis` | Partial | 93.00% | 80 |
 | `cBERewardInterface::isRewardOwned(int, char const *) const` | Matching | 92.86% | 56 |
 | `cBERewardInterface::isBetterMedal(eBEMedalID, eBEMedalID) const` | Matching | 91.67% | 48 |
 | `cBERewardInterface::loadRewards` | Matching | 90.00% | 40 |
+| `cBERewardInterface::getDB` | Matching | 75.00% | 16 |
 
 ### `be/beintsavefile`
 
@@ -28560,6 +28303,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tParticleEmitter::stopMotion` | Matching | 83.33% | 24 |
 | `tParticleEmitter::stepContinous(float)` | Partial | 75.56% | 216 |
 
+### `render/playerlights`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPlayerLights::Clear` | Matching | 93.75% | 64 |
+
 ### `render/ps2bezierman`
 
 4 matching, 0 partial, 15 not started (19 total)
@@ -30459,6 +30210,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cObjectInterface::getCurrentCameraNum` | Matching | 83.17% | 24 |
 | `cObjectInterface::getAITick` | Matching | 83.17% | 24 |
 | `cObjectInterface::getUpdateTime` | Matching | 74.75% | 16 |
+
+### `util/ssxstatsman`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXStatsMan::update` | Matching | 100.00% | 8 |
+| `cSSXStatsMan::render` | Matching | 100.00% | 8 |
 
 ### `util/surfprop`
 

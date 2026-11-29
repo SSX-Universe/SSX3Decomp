@@ -1,4 +1,6 @@
 #include "common.h"
+#include "be/bedbprofile.h"
+#include "be/beintmission.h"
 #include "bx/memman.h"
 #include "be/beintecon.h"
 #include "be/beintreward.h"
@@ -738,3 +740,233 @@ int cBERewardInterface::getNumSongsInPlayList(int profile, int character) const
 }
 #endif
 
+INCLUDE_ASM("be/beintreward", func_001587F8);
+
+INCLUDE_ASM("be/beintreward", func_00158820);
+
+INCLUDE_ASM("be/beintreward", func_00158848);
+
+INCLUDE_ASM("be/beintreward", getCollectibleMedalTarget__18cBERewardInterfacei10eBEMedalID);
+#ifdef SKIP_ASM
+// Per location, the target for each medal (see docs/unnamed_symbols.md).
+extern int D_0045AFE8[][4];
+
+int cBERewardInterface::getCollectibleMedalTarget(int location, eBEMedalID medal)
+{
+    return D_0045AFE8[location][medal];
+}
+#endif
+
+INCLUDE_ASM("be/beintreward", getChallengesMedalTarget__18cBERewardInterfacei10eBEMedalID);
+#ifdef SKIP_ASM
+// Per location, the target for each medal (see docs/unnamed_symbols.md).
+extern int D_0045B018[][4];
+
+int cBERewardInterface::getChallengesMedalTarget(int location, eBEMedalID medal)
+{
+    return D_0045B018[location][medal];
+}
+#endif
+
+INCLUDE_ASM("be/beintreward", getEarningsTarget__18cBERewardInterfacei);
+#ifdef SKIP_ASM
+extern int gEarningsMedalLevel[];
+
+int cBERewardInterface::getEarningsTarget(int level)
+{
+    return gEarningsMedalLevel[level];
+}
+#endif
+
+INCLUDE_ASM("be/beintreward", func_001588C8);
+
+INCLUDE_ASM("be/beintreward", getTrackMedal__C18cBERewardInterfaceiiii);
+#ifdef SKIP_ASM
+int cBERewardInterface::getTrackMedal(int rider, int character, int gameEvent, int location) const
+{
+    // The career record starts with the PSP's cBECharProfileDB part, which holds the score tables.
+    cBECharProfileDB* profile = reinterpret_cast<cBECharProfileDB*>(&cBELibrary::getCareer(rider, character));
+    tBETrackScore* score =
+        profile->getScoreStats(static_cast<eBELocationID>(location), static_cast<eBEGameEvent>(gameEvent));
+
+    if (!score) {
+        return -1;
+    }
+    return score->BestMedal;
+}
+#endif
+
+INCLUDE_ASM("be/beintreward", func_00158960);
+
+INCLUDE_ASM("be/beintreward", getCollectiblesMedal__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+// Collectible medal targets, one row per peak, one column per eBEMedalID (see docs/unnamed_symbols.md).
+
+// The best medal whose target the character's collectible count on the peak reaches; -1 when none.
+int cBERewardInterface::getCollectiblesMedal(int profile, int character, int peak) const
+{
+    cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    int count = mission->getCurrentCollectForPeakByChar(profile, static_cast<eBECharacters>(character),
+                                                        static_cast<eBEPeakID>(peak));
+    for (int medal = 0; medal < 4; medal++) {
+        if (count >= D_0045AFE8[peak][medal]) {
+            return medal;
+        }
+    }
+    return -1;
+}
+#endif
+
+INCLUDE_ASM("be/beintreward", getBigChallengesMedal__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+// The best medal whose target the number of completed missions reaches, or -1.
+int cBERewardInterface::getBigChallengesMedal(int profile, int character, int peak) const
+{
+    cBEMissionInterface* missions = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    int completed = missions->getNumberCompletedMissionsOnPeakByChar(profile, static_cast<eBECharacters>(character),
+                                                                    static_cast<eBEPeakID>(peak));
+    for (int medal = 0; medal < 4; medal++) {
+        if (completed >= D_0045B018[peak][medal]) {
+            return medal;
+        }
+    }
+    return -1;
+}
+#endif
+
+INCLUDE_ASM("be/beintreward", getEarningsMedal__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+// 1 once the character has earned the peak's target, otherwise -1.
+int cBERewardInterface::getEarningsMedal(int profile, int character, int peak) const
+{
+    cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    unsigned int earned = econ->getTotalMoneyEarned(profile, static_cast<eBECharacters>(character));
+    return earned < gEarningsMedalLevel[peak] ? -1 : 1;
+}
+#endif
+
+INCLUDE_ASM("be/beintreward", func_00158B70);
+
+INCLUDE_ASM("be/beintreward", func_00158BB8);
+
+INCLUDE_ASM("be/beintreward", calculateNextEarningsLevel__C18cBERewardInterfaceii);
+
+#ifdef SKIP_ASM
+int cBERewardInterface::calculateNextEarningsLevel(int profile, int character) const
+{
+    for (int level = 0; level < 3; level++) {
+        eBEMedalID medal = static_cast<eBEMedalID>(getEarningsMedal(profile, character, level));
+        if (!isBetterMedal(kMEDAL_NONE, medal)) {
+            return gEarningsMedalLevel[level];
+        }
+    }
+    return 0;
+}
+#endif
+
+// The collectibles needed for each medal, per peak (see docs/unnamed_symbols.md).
+
+INCLUDE_ASM("be/beintreward", calculateNextCollectiblesLevel__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+// The smallest target among the medals better than the one already won, or 0.
+int cBERewardInterface::calculateNextCollectiblesLevel(int profile, int character, int peak) const
+{
+    eBEMedalID medal = static_cast<eBEMedalID>(getCollectiblesMedal(profile, character, peak));
+    int target = 0;
+    for (int level = 0; level < 4; level++) {
+        if (isBetterMedal(medal, static_cast<eBEMedalID>(level))) {
+            if (target == 0 || D_0045AFE8[peak][level] < target) {
+                target = D_0045AFE8[peak][level];
+            }
+        }
+    }
+    return target;
+}
+#endif
+
+INCLUDE_ASM("be/beintreward", calculateNextBigChallengesLevel__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+// The lowest count needed for any medal better than the one already won; 0 when there is none.
+int cBERewardInterface::calculateNextBigChallengesLevel(int profile, int character, int peak) const
+{
+    int medal = getBigChallengesMedal(profile, character, peak);
+    int level = 0;
+    for (int i = 0; i < 4; i++) {
+        if (isBetterMedal(static_cast<eBEMedalID>(medal), static_cast<eBEMedalID>(i))) {
+            if (level == 0 || D_0045B018[peak][i] < level) {
+                level = D_0045B018[peak][i];
+            }
+        }
+    }
+    return level;
+}
+#endif
+
+INCLUDE_ASM("be/beintreward", clearUserAwards__C18cBERewardInterface);
+#ifdef SKIP_ASM
+// Clears the awards, finds the next medal levels for player one's rider and forgets the last event's result.
+void cBERewardInterface::clearUserAwards() const
+{
+    D_004C3EF0.clear();
+
+    int profile = 0;
+    int character = cBELibrary::getCharacterID(cBELibrary::getRiderIndex(profile));
+
+    D_004A1260 = calculateNextEarningsLevel(profile, character);
+    for (int peak = 0; peak < 3; peak++) {
+        D_00440F48[peak] = calculateNextCollectiblesLevel(profile, character, peak);
+    }
+    for (int i = 0; i < 3; i++) {
+        D_00440F58[i] = calculateNextBigChallengesLevel(profile, character, i);
+    }
+
+    instance->mLastEventCashReward = 0;
+    instance->mLastEventMedal = kMEDAL_NONE;
+}
+#endif
+
+INCLUDE_ASM("be/beintreward", func_00158F20);
+
+INCLUDE_ASM("be/beintreward", func_00158F30);
+
+INCLUDE_ASM("be/beintreward", func_00158F50);
+
+INCLUDE_ASM("be/beintreward", func_00158F60);
+
+INCLUDE_ASM("be/beintreward", func_00159080);
+
+INCLUDE_ASM("be/beintreward", func_00159170);
+
+INCLUDE_ASM("be/beintreward", func_001591E8);
+
+INCLUDE_ASM("be/beintreward", func_001597B0__18cBERewardInterfaceii);
+
+INCLUDE_ASM("be/beintreward", func_00159818);
+
+INCLUDE_ASM("be/beintreward", awardUserCollectible__C18cBERewardInterfaceii);
+
+INCLUDE_ASM("be/beintreward", func_00159B08__18cBERewardInterfaceii);
+
+INCLUDE_ASM("be/beintreward", func_00159C68);
+
+INCLUDE_ASM("be/beintreward", func_00159CD0);
+
+INCLUDE_ASM("be/beintreward", func_0015A2E0);
+
+INCLUDE_ASM("be/beintreward", func_0015A320);
+
+INCLUDE_ASM("be/beintreward", func_0015A358);
+
+INCLUDE_ASM("be/beintreward", func_0015A398);
+
+INCLUDE_ASM("be/beintreward", func_0015A3B8);
+
+INCLUDE_ASM("be/beintreward", getDB__18cBERewardInterface);
+#ifdef SKIP_ASM
+// The reward table (see docs/unnamed_symbols.md).
+
+cBERewardDB* cBERewardInterface::getDB()
+{
+    return &D_004C3E98;
+}
+#endif

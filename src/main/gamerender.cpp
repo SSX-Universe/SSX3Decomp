@@ -6,18 +6,10 @@
 #include "visualfx/aivisualeffectsman.h"
 #include "object/objnode.h"
 #include "main/game.h"
+#include "util/ssxstatsman.h"
 #include "main/memcard.h"
 #include "input/input.h"
 #include "visualfx/visualeffectsman.h"
-
-// The SSX stats manager (members not decompiled yet). update and render are empty on the PS2.
-class cSSXStatsMan {
-public:
-    void update();
-    void render();
-
-    char Unknown0[4];
-};
 
 // The object node that updates and renders the SSX stats manager. Size 0x14.
 
