@@ -22,6 +22,9 @@ public:
 };
 
 struct CellKey {
+    // Whether the box overlaps this key's cell (PSP name).
+    bool iscrossingbox(const tBoundBox& box) const;
+
     /* 0x0 */ int level;
     /* 0x4 */ int x;
     /* 0x8 */ int y;

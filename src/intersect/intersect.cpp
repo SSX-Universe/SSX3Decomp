@@ -24,9 +24,9 @@ INCLUDE_ASM("intersect/intersect", func_00334888);
 
 INCLUDE_ASM("intersect/intersect", func_00335128);
 
-INCLUDE_ASM("intersect/intersect", func_00335960);
+INCLUDE_ASM("intersect/intersect", intersectpatch__C15TerrainCallbackP12tPatchRecord);
 
-INCLUDE_ASM("intersect/intersect", func_00335B90);
+INCLUDE_ASM("intersect/intersect", intersectinstance__C15TerrainCallbackP15tInstanceRecord);
 
 INCLUDE_ASM("intersect/intersect", func_00335D78);
 
@@ -34,7 +34,7 @@ INCLUDE_ASM("intersect/intersect", func_00336850);
 
 INCLUDE_ASM("intersect/intersect", getGroundHeight__7cBXNashRC8t4VectorR8t4VectorT2);
 
-INCLUDE_ASM("intersect/intersect", func_00336D40);
+INCLUDE_ASM("intersect/intersect", intersectinstance__C20StaticObjectCallbackP15tInstanceRecord);
 
 INCLUDE_ASM("intersect/intersect", func_00336F30);
 

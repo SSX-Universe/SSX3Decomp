@@ -124,7 +124,7 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_001747A0);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00174808);
 
-INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00174848);
+INCLUDE_ASM("camera/trigger/cameratriggervolumes", helpX__Q34nash5privyt11QueryHelper3Z23CameraCollisionCallbackZ23CameraCollisionCallbackZ9tBoundBoxRC23CameraCollisionCallbackT1RC9tBoundBoxPCQ24nash4CellRCQ24nash7CellKey);
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", func_00175A20);
 

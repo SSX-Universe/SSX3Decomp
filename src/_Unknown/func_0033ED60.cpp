@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_0033ED60", func_0033ED60);
+INCLUDE_ASM("_Unknown/func_0033ED60", helpX__Q34nash5privyt11QueryHelper3Z14SplineCallbackZ14SplineCallbackZ9tBoundBoxRC14SplineCallbackT1RC9tBoundBoxPCQ24nash4CellRCQ24nash7CellKey);
