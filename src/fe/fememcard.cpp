@@ -184,9 +184,37 @@ void cFEMemCard::callbackReadSuccess()
 }
 #endif
 
-INCLUDE_ASM("fe/fememcard", func_001D68E8);
+INCLUDE_ASM("fe/fememcard", func_001D68E8__10cFEMemCard);
+#ifdef SKIP_ASM
+void cFEMemCard::func_001D68E8()
+{
+    unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[800];
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short title[40];
+    manager->mpMemCard->GetTitleString(manager->mFileCursor, title);
+    sprintf(message, SSXApp->getFELocale()->getString("kT_MEMOVOverWriteFile"), title);
+    mInstance->mPopupType = 1;
+    mInstance->getPopup(message, false, false, 0, true, false);
+    if (message != 0) {
+        delete[] message;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/fememcard", func_001D69E0);
+INCLUDE_ASM("fe/fememcard", func_001D69E0__10cFEMemCard);
+#ifdef SKIP_ASM
+void cFEMemCard::func_001D69E0()
+{
+    unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+    strcpy(message, SSXApp->getFELocale()->getString("kT_POPUP200CreateEdit"));
+    mInstance->mPopupType = 2;
+    mInstance->getPopup(message, false, false, 0, false, false);
+    mInstance->mStatusPopup->setDefaultButton(1);
+    if (message != 0) {
+        delete[] message;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmLoadFailed__10cFEMemCard);
 #ifdef SKIP_ASM
@@ -227,13 +255,55 @@ void cFEMemCard::callbackConfirmSaveFailed()
 #endif
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmNoCards__10cFEMemCard);
+#ifdef SKIP_ASM
+// Reports that there is no memory card: a continue button during a save, delete or load, else retry and cancel.
+void cFEMemCard::callbackConfirmNoCards()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+    unsigned short deviceName[256];
+    manager->getDeviceNumberString(deviceName, manager->mSelectedDevice);
+    sprintf(message, SSXApp->getFELocale()->getString("kT_MEMOVNotDetectedPS2"), deviceName);
+    mInstance->mPopupType = 9;
+    if (!manager->isInSaveOperation() && !manager->isInDeleteOperation() && !manager->isInLoadOperation()) {
+        mInstance->getPopup(message, false, false, 0, false, false);
+        mInstance->mStatusPopup->setButtonText(SSXApp->getFELocale()->getString("kT_MEMOVRetry"), 1);
+        mInstance->mStatusPopup->setDefaultButton(1);
+        mInstance->mStatusPopup->setButtonText(SSXApp->getFELocale()->getString("kT_BTNCancel"), 0);
+    } else {
+        mInstance->getPopup(message, true, false, 0, false, false);
+        mInstance->mStatusPopup->setButtonText(SSXApp->getFELocale()->getString("kT_CMNContinue"), 0);
+    }
+    if (message != 0) {
+        delete[] message;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackFileCorrupt__10cFEMemCard);
+#ifdef SKIP_ASM
+// Reports a corrupt file, naming the memory card.
+void cFEMemCard::callbackFileCorrupt()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+    unsigned short deviceName[256];
+    manager->getDeviceNumberString(deviceName, manager->mSelectedDevice);
+    unsigned short title[256];
+    manager->mpMemCard->GetTitleString(manager->mFileCursor, title);
+    mInstance->mPopupType = 12;
+    sprintf(message, SSXApp->getFELocale()->getString("kT_MEMOVGameCorruptPS2"), deviceName);
+    mInstance->getPopup(message, true, false, 0, true, false);
+    mInstance->mStatusPopup->setButtonText(SSXApp->getFELocale()->getString("kT_CMNContinue"), 0);
+    if (message != 0) {
+        delete[] message;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackSaveFileCorrupt__10cFEMemCard);
 #ifdef SKIP_ASM
 // Shows the "corrupt save file" message, naming the memory card it is on.
-// 97.79%: only the sprintf argument moves are ordered differently (see docs/problematic_functions.md).
 void cFEMemCard::callbackSaveFileCorrupt()
 {
     cMCOverlayManager* manager = SSXApp->getMCManager();
@@ -265,7 +335,6 @@ void cFEMemCard::callbackFileNotFound()
 INCLUDE_ASM("fe/fememcard", callbackConfirmFormat__10cFEMemCard);
 #ifdef SKIP_ASM
 // Asks whether to format the memory card, naming it.
-// 99.18%: only the sprintf argument moves are ordered differently (see docs/problematic_functions.md).
 void cFEMemCard::callbackConfirmFormat()
 {
     unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
@@ -303,7 +372,6 @@ void cFEMemCard::callbackConfirmFormatDone()
 INCLUDE_ASM("fe/fememcard", callbackConfirmFormatFail__10cFEMemCard);
 #ifdef SKIP_ASM
 // Reports that the format failed, naming the memory card.
-// 97.94%: only the order the sprintf arguments are set up in. See docs/problematic_functions.md.
 void cFEMemCard::callbackConfirmFormatFail()
 {
     unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
@@ -349,8 +417,44 @@ void cFEMemCard::callbackConfirmDelete()
 #endif
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmInvalidCard__10cFEMemCard);
+#ifdef SKIP_ASM
+// Reports that the memory card can't be found, with retry and cancel buttons.
+void cFEMemCard::callbackConfirmInvalidCard()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+    unsigned short deviceName[256];
+    manager->getDeviceNumberString(deviceName, manager->mSelectedDevice);
+    sprintf(message, SSXApp->getFELocale()->getString("kT_MEMOVNotDetectedPS2"), deviceName);
+    mInstance->mPopupType = 18;
+    mInstance->getPopup(message, false, false, 0, false, false);
+    mInstance->mStatusPopup->setButtonText(SSXApp->getFELocale()->getString("kT_MEMOVRetry"), 0);
+    mInstance->mStatusPopup->setButtonText(SSXApp->getFELocale()->getString("kT_BTNCancel"), 1);
+    if (message != 0) {
+        delete[] message;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmSaveTooBig__10cFEMemCard);
+#ifdef SKIP_ASM
+// Reports that the file is too big to save, with the space it needs.
+void cFEMemCard::callbackConfirmSaveTooBig()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+    mInstance->mPopupType = 19;
+    unsigned short deviceName[256];
+    manager->getDeviceNumberString(deviceName, manager->mSelectedDevice);
+    sprintf(message, SSXApp->getFELocale()->getString("kT_MEMFETooBigPS2"), deviceName,
+            manager->mpMemCard->SpaceRequired());
+    mInstance->getPopup(message, true, false, 3, true, false);
+    mInstance->mStatusPopup->setButtonText(SSXApp->getFELocale()->getString("kT_CMNContinue"), 0);
+    if (message != 0) {
+        delete[] message;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmNoFreeBlocks__10cFEMemCard);
 #ifdef SKIP_ASM
@@ -382,6 +486,24 @@ void cFEMemCard::callbackFileExists()
 #endif
 
 INCLUDE_ASM("fe/fememcard", callbackCardChanged__10cFEMemCard);
+#ifdef SKIP_ASM
+// Says a different memory card was put in, naming it.
+void cFEMemCard::callbackCardChanged()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short deviceName[256];
+    manager->getDeviceNumberString(deviceName, manager->mSelectedDevice);
+    unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[800];
+    sprintf(message, SSXApp->getFELocale()->getString("kT_MEMDifferentMemcardPS2"), deviceName);
+    mInstance->mPopupType = 24;
+    mInstance->getPopup(message, true, false, 0, false, false);
+    mInstance->mStatusPopup->setButtonText(SSXApp->getFELocale()->getString("kT_CMNContinue"), 0);
+    mInstance->mState = 1;
+    if (message != 0) {
+        delete[] message;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackDeleteDone__10cFEMemCard);
 #ifdef SKIP_ASM
