@@ -262,3 +262,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - util/bxmemcard: `func_002C4050__11cPS2MemCard`, called by the cPS2MemCard constructor (probably its member initialisation).
 - `func_003AC358__16cPspChunkResolveP15tInstanceRecord` (world/ps2chunkresolve): called at the end of cPspChunkResolve::resolveInstance with the instance.
 - be/bedbprofile: `0x00151600` `func_00151600__13cBEProfileLibii` (int character, int): a cBEProfileLib member that cBEProfileLib::func_001567B8 calls on each of the ten character records of a row.
+- fe/messagecenter: `0x001E39F8` `func_001E39F8__Fv`: returns the message list (tUnknownMessageList: read flags at 0xC8, count at 0xCC) that func_001E3408 counts unread messages in.

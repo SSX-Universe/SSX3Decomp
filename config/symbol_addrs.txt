@@ -1593,6 +1593,7 @@ func_001E1548__Fv = 0x001E1548; //type:func
 func_001E2A08__Fii = 0x001E2A08; //type:func
 func_001E3408__Fv = 0x001E3408; //type:func
 func_001E3760__Fii = 0x001E3760; //type:func
+func_001E39F8__Fv = 0x001E39F8; //type:func
 func_001E7920__Fv = 0x001E7920; //type:func
 func_001E8FC0__Fv = 0x001E8FC0; //type:func
 onCreateScreen__19cOVStateHiScoreList = 0x001E8FF0; //type:func
