@@ -296,12 +296,55 @@ class cRiderCameraTarget;
 // The base of the chase cameras that follow a rider. Size 0x40.
 class cChaseAlgorithm : public cCameraAlgorithm {
 public:
+    cChaseAlgorithm();
     virtual t4Vector getTargetPos();
     virtual void setTarget(cRiderCameraTarget* target); // slot 12
     /* 0x14 */ char Unknown14[0xC];
     /* 0x20 */ t4Vector CamTargetPos;
     /* 0x30 */ cRiderCameraTarget* Target;
     /* 0x34 */ char Unknown34[0xC];
+};
+
+class cCTActionBoundedCam;
+
+// A chase camera placed by a camera trigger (PSP layout; the July 17 prototype has no vtable symbol for it).
+// Size 0x80.
+class cTriggerAlgorithm : public cChaseAlgorithm {
+public:
+    cTriggerAlgorithm();
+    virtual ~cTriggerAlgorithm();
+    virtual tPose getPose();
+    virtual void snap(int viewIndex);
+    virtual void snapCurrent();
+    virtual void update();
+
+    /* 0x40 */ t4Vector Position;
+    /* 0x50 */ float Heading;
+    /* 0x54 */ float Pitch;
+    /* 0x58 */ float PitchMultiplier;
+    /* 0x5C */ float HeadingAdjustRate;
+    /* 0x60 */ float PitchAdjustRate;
+    /* 0x64 */ float HeadingLookRate;
+    /* 0x68 */ float PitchLookRate;
+    /* 0x6C */ float HeightOffset;
+    /* 0x70 */ float IdealDist;
+    /* 0x74 */ float LeadDistance;
+    /* 0x78 */ float PitchOffset;
+};
+
+// The trigger camera kept inside a bound object (PSP layout; its vtable is also in the July 17 prototype).
+// Size 0x90.
+class cBoundedAlgorithm : public cTriggerAlgorithm {
+public:
+    cBoundedAlgorithm();
+    virtual ~cBoundedAlgorithm();
+    virtual void snap(int viewIndex);
+    virtual void snapCurrent();
+    virtual void update();
+    void setBoundAction(cCTActionBoundedCam* action) { BoundAction = action; }
+    cCTActionBoundedCam* getBoundAction() { return BoundAction; }
+
+    /* 0x80 */ cCTActionBoundedCam* BoundAction;
 };
 
 // What a chase camera needs to know about its rider for one update. At least 0x70 bytes; PSP names, the PS2 bools are

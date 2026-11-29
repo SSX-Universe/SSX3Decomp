@@ -680,3 +680,14 @@ satisfy its constraints", a sign_extend from an FPU register). A {float, float}/
 
 The register choice for the three halfword stores differs. `index + index * 2` gets retail's shift-add address (`index * 3` gives `mult`).
 
+## camera/trigger/cameratriggervolumes: getBoundaryPointClosestTo__9cCTVolumeRC8t4Vectorf (99.10%)
+
+`cCTVolume::getBoundaryPointClosestTo`. Same size; the only differences are two swapped stack temporaries inside the
+first loop (`center + delta * scale`) and the order of the `distance` register copy against the first call's argument
+set-up. Tried: the expression as one statement, a named step or next vector, compound operators and both declaration
+orders of `scale`. The box slot is only freed early (as retail does) through `tBoundBox::getCenter()`.
+
+Not attempted in this unit: both `containsPoint` overrides and the trigger cameras' getPose/snap/update (they need an
+axis-angle matrix helper or long VU0 float code). 0x00176270-0x00176320 and 0x00176438 look like this unit's local
+copies of header inlines (the cCameraAlgorithm set matches in slot order).
+
