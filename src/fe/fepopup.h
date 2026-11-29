@@ -184,6 +184,7 @@ public:
     float centerOffset();
     void centerPopup();
     void resizeBackground(t3Vector size, float x, float y);
+    void createConfirmationPopup(int index);
     void getStringSize(cUIText* text, tRect* rect);
     void getStringSize(cUIText* text, const tPopupElement* element, tRect* rect);
     void createTitleBar(cPopupInfo* pInfo);
@@ -239,16 +240,19 @@ public:
     /* 0x2C4 */ int miDefaultOption;
     /* 0x2C8 */ bool mbCenterOptions; // PSP 0x2B8
     /* 0x2CC */ bool mbCenterText;
-    /* 0x2D0 */ char Unknown2D0[0x3C];
+    /* 0x2D0 */ tConfirmElement mtConfirmation[5]; // PSP 0x2BC
     /* 0x30C */ ePopupType meType;
     /* 0x310 */ bool mbReceivePrev; // PSP 0x2FC
-    /* 0x314 */ char Unknown314[0x8];
+    /* 0x314 */ int miLayerOffset; // PSP 0x300
+    /* 0x318 */ float mfMinSize;
     /* 0x31C */ ePopupBackground meBackgroundType; // PSP 0x308
     /* 0x320 */ int miConfimationReturnCode; // PSP 0x30C (the PSP spelling)
     /* 0x324 */ int miActiveConfirmation;    // PSP 0x310
     /* 0x328 */ char Unknown328[0x4];
     /* 0x32C */ tARGB mtHighlightedColor; // PSP 0x320
     /* 0x33C */ tARGB mtUnhighlightColor; // PSP 0x330
+    /* 0x34C */ tARGB mtIndicatorColor;
+    /* 0x35C */ float mfIndicatorAlpha;
 };
 
 // The confirmation popup. Only what decompiled code uses is declared.
@@ -266,7 +270,6 @@ public:
 
     static bool mUsePreFE;
 
-    /* 0x34C */ char Unknown34C[0x14];
     /* 0x360 */ unsigned short mDisplayText[800];
     /* 0x9A0 */ char Unknown9A0[0x258];
     /* 0xBF8 */ int mNumButtons; // size 0xBFC (getPopup and cFEStateOptionsSaveLoad::onWidgetEvent allocate 0xBFC)

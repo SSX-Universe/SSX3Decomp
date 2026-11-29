@@ -731,6 +731,23 @@ void cScreenPopup::increaseBoxSize(t3Vector& size, tRect& rect)
 #endif
 
 INCLUDE_ASM("fe/fepopup", createConfirmationPopup__12cScreenPopupi);
+#ifdef SKIP_ASM
+// Pushes a yes/no popup that asks the player to confirm the chosen option.
+void cScreenPopup::createConfirmationPopup(int index)
+{
+    cScreenPopup* popup = new ("Confirmation Popup", 0x100, 0) cScreenPopup(mpEngine, this);
+    mpConfirmPopup = popup;
+    popup->info.setPopupType(ePopupType_2Option);
+    popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
+    popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
+    popup->info.mvOffset = t3Vector(30.0f, 40.0f, 0.0f);
+    popup->info.setLayerOffset(miLayerOffset + 3);
+    popup->info.setDefaultOption(mtConfirmation[index].iDefaultOption);
+    popup->info.mtMessage = mtConfirmation[index];
+    miActiveConfirmation = index;
+    mpScreen->getEngine()->getStateStack()->pushPopup(mpConfirmPopup);
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", adjustLayer__12cScreenPopupi);
 
