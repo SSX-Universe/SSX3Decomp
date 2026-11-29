@@ -355,6 +355,41 @@ void cAnimSequence::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("animation/animsequencer", readFromReplayFrame__13cAnimSequenceP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// Reads what writeToReplayFrame saved, rebuilding the trigger list in order.
+void cAnimSequence::readFromReplayFrame(cBxReplayFrame* data)
+{
+    data->read(reinterpret_cast<char*>(&SequenceID), sizeof(SequenceID));
+    data->read(reinterpret_cast<char*>(SubAnims), sizeof(SubAnims));
+    data->read(reinterpret_cast<char*>(&OrientationOffset), sizeof(OrientationOffset));
+    data->read(reinterpret_cast<char*>(&IsFlipped), sizeof(IsFlipped));
+    data->read(reinterpret_cast<char*>(&Priority), sizeof(Priority));
+    data->read(reinterpret_cast<char*>(&Mask), sizeof(Mask));
+    data->read(reinterpret_cast<char*>(&TimeScale), sizeof(TimeScale));
+    data->read(reinterpret_cast<char*>(&CurrentWeight), sizeof(CurrentWeight));
+    data->read(reinterpret_cast<char*>(&TargetWeight), sizeof(TargetWeight));
+    data->read(reinterpret_cast<char*>(&WeightTimer), sizeof(WeightTimer));
+    data->read(reinterpret_cast<char*>(&IsFadeOutExpire), sizeof(IsFadeOutExpire));
+    data->read(reinterpret_cast<char*>(&EndFadeTime), sizeof(EndFadeTime));
+    data->read(reinterpret_cast<char*>(&StartFadeTime), sizeof(StartFadeTime));
+    data->read(reinterpret_cast<char*>(&EventFlags), sizeof(EventFlags));
+    data->read(reinterpret_cast<char*>(&EndEvent), sizeof(EndEvent));
+    data->read(reinterpret_cast<char*>(&CheckTriggersAtCurrentFrame), sizeof(CheckTriggersAtCurrentFrame));
+    int numTriggers;
+    data->read(reinterpret_cast<char*>(&numTriggers), sizeof(numTriggers));
+    tTrigger* last = Triggers;
+    for (int i = 0; i < numTriggers; i++) {
+        tTrigger* trigger = new ("AnimTrigger", 0x20000000, 0) tTrigger;
+        data->read(reinterpret_cast<char*>(trigger), sizeof(tTrigger));
+        if (Triggers) {
+            last->Next = trigger;
+        } else {
+            Triggers = trigger;
+        }
+        last = trigger;
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", init__14cAnimSequencer);
 #ifdef SKIP_ASM
