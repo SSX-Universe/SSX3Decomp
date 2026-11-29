@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,108 | 33.81% |
+| Matching | 5,134 | 33.98% |
 | Partial | 59 | 0.39% |
-| Not started | 9,940 | 65.80% |
+| Not started | 9,914 | 65.63% |
 | **Total** | **15,107** | |
 
-Code matched: 613,888 of 3,330,556 bytes (18.43%).
+Code matched: 616,488 of 3,330,556 bytes (18.51%).
 
 ## Per-file summary
 
@@ -28,7 +28,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/ssxscriptengine` | 139 | 2 | 31 | 172 |
 | `main/memcard` | 101 | 1 | 18 | 120 |
 | `inseq/inseq` | 100 | 1 | 26 | 127 |
-| `wscript/wscriptman` | 87 | 1 | 21 | 109 |
+| `wscript/wscriptman` | 88 | 1 | 20 | 109 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
 | `fe/festaterewards` | 69 | 0 | 51 | 120 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
@@ -87,6 +87,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldview` | 21 | 0 | 7 | 28 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
+| `sound/crowdsys` | 19 | 0 | 15 | 34 |
 | `util/objectinterface` | 19 | 0 | 4 | 23 |
 | `object/flagnode` | 18 | 0 | 9 | 27 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
@@ -153,6 +154,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uivector` | 9 | 0 | 1 | 10 |
 | `worldpainter/worldpainterman` | 9 | 0 | 9 | 18 |
 | `ai/control/gatecontrol` | 8 | 0 | 0 | 8 |
+| `animation/gameanimmap` | 8 | 0 | 14 | 22 |
 | `be/be` | 8 | 0 | 2 | 10 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
 | `fe/festatetitle` | 8 | 0 | 0 | 8 |
@@ -249,7 +251,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/finishlinecontrol` | 2 | 0 | 0 | 2 |
 | `ai/control/naturalaircontrol` | 2 | 0 | 1 | 3 |
 | `ai/motion/airmotion` | 2 | 0 | 6 | 8 |
-| `animation/gameanimmap` | 2 | 0 | 20 | 22 |
 | `animation/mdfarchive` | 2 | 0 | 4 | 6 |
 | `be/beprofilelib` | 2 | 0 | 1 | 3 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
@@ -25344,11 +25345,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/gameanimmap`
 
-2 matching, 0 partial, 20 not started (22 total)
+8 matching, 0 partial, 14 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cGameAnimMap::setMap(unsigned int, tAnimID)` | Matching | 100.00% | 64 |
+| `cGameAnimMap::func_00315070(tAnimID)` | Matching | 100.00% | 64 |
 | `cGameAnimMap::func_003150B0` | Matching | 100.00% | 8 |
+| `tUnknownAnimFlags::func_003159E8(int) const` | Matching | 100.00% | 24 |
+| `cGameAnimMap::remSource(cAdfDataSource *)` | Matching | 97.03% | 136 |
+| `cGameAnimMap::lookupGAD(unsigned int)` | Matching | 96.15% | 104 |
+| `tUnknownAnimFlags::func_003159B8(int)` | Matching | 91.67% | 48 |
 | `cRiderAnimBase::setOrientationOffset(tPose const &)` | Matching | 83.33% | 24 |
 
 ### `animation/mdfarchive`
@@ -29665,7 +29672,29 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/crowdsys`
 
-0 matching, 0 partial, 34 not started (34 total)
+19 matching, 0 partial, 15 not started (34 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `tUnknownCrowdFileList::func_002A4C28(char const *, int)` | Matching | 100.00% | 120 |
+| `tUnknownCrowdFileList::func_002A4CF8` | Matching | 100.00% | 112 |
+| `tUnknownCrowdInstance::~tUnknownCrowdInstance(void)` | Matching | 100.00% | 80 |
+| `tUnknownCrowdInstance::func_002A67F0` | Matching | 100.00% | 24 |
+| `cCrowdSys::func_002A6D18` | Matching | 100.00% | 96 |
+| `cCrowdSys::func_002A73A8(int, int)` | Matching | 100.00% | 48 |
+| `cCrowdSys::func_002A73D8(int, int)` | Matching | 100.00% | 48 |
+| `cCrowdSys::func_002A7408(int)` | Matching | 100.00% | 48 |
+| `cCrowdSys::func_002A7438(int)` | Matching | 100.00% | 48 |
+| `tUnknownCrowdInstance::func_002A6848` | Matching | 99.96% | 104 |
+| `tUnknownCrowdInstance::func_002A62F0(int, float)` | Matching | 98.72% | 320 |
+| `tUnknownCrowdInstance::func_002A6430(float)` | Matching | 96.43% | 112 |
+| `cCrowdSys::func_002A7340(int, int)` | Matching | 96.15% | 104 |
+| `tUnknownCrowdFileList::func_002A4CA0` | Matching | 95.45% | 88 |
+| `tUnknownCrowdFileList::~tUnknownCrowdFileList(void)` | Matching | 94.44% | 72 |
+| `tUnknownCrowdInstance::func_002A6808` | Matching | 93.75% | 64 |
+| `tUnknownCrowdFileList::tUnknownCrowdFileList(void)` | Matching | 92.86% | 56 |
+| `tUnknownCrowdInstance::func_002A5CD8(int, int)` | Matching | 91.67% | 48 |
+| `cCrowdSys::func_002A72C0(int, int *, int *)` | Matching | 83.33% | 24 |
 
 ### `sound/icepick/worldsound`
 
@@ -31115,7 +31144,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptman`
 
-87 matching, 1 partial, 21 not started (109 total)
+88 matching, 1 partial, 20 not started (109 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31157,6 +31186,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptMan::startLocalMission` | Matching | 99.90% | 80 |
 | `cWScriptMan::getCurrentTrick(int, int) const` | Matching | 99.88% | 336 |
 | `cWScriptMan::restartLocalMission` | Matching | 99.88% | 96 |
+| `cCollectPool::collectInst(tResourceID *, int)` | Matching | 99.88% | 544 |
 | `cWScriptMan::runScriptCode(cWScriptTask *, char const *)` | Matching | 99.85% | 272 |
 | `cWScriptMan::runScriptCode(cWScriptProcess *, char const *)` | Matching | 98.38% | 272 |
 | `cWScriptMan::initMissions` | Matching | 98.28% | 232 |
