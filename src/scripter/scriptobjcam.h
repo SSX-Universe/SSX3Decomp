@@ -19,6 +19,7 @@ public:
     virtual void OnStartObjectUse(int playerId);
     virtual void OnEndObjectUse(int playerId);
     virtual cScriptEntity* GetScriptEntity(int index);
+    virtual int GetNumScriptEntities();
     void CalculateBaseTransform(cScriptEntityCamera* entity);
     // Takes a camera entity into use, or (with 0) lets the current one go.
     void SetCameraEntity(cScriptEntityCamera* entity);
