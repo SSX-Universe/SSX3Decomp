@@ -41,6 +41,7 @@ public:
     void purge();
     void reset();
     void cancelStreamRequest(unsigned int hull);
+    bool isActive() { return m_bActive; }
     bool addStreamRequest(unsigned int hull, unsigned int numHullChunk, unsigned int offset);
     int decompressChunk(char* dst, int dstSize, const char* src);
     // False when it ran out of memory part way; it carries on from the same place when called again.

@@ -146,7 +146,8 @@ struct tPageEntry {
 struct tBxBSPHull {
     /* 0x00 */ unsigned short m_uiNumChunk;
     /* 0x02 */ unsigned short m_uiHullIndex;
-    /* 0x04 */ char Unknown04[0x40];
+    /* 0x04 */ unsigned int m_uiOffset; // of the hull's chunks in the stream file
+    /* 0x08 */ char Unknown08[0x3C];
 };
 
 // The pages of streamed data that one hull needs. Size 0x14 in the PSP build.

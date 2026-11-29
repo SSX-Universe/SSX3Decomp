@@ -1,4 +1,5 @@
 #include "common.h"
+#include "render/graphicsman.h"
 #include <string.h>
 #include "world/chunkresolve.h"
 #include "bx/memman.h"
@@ -453,6 +454,58 @@ void cWorldCache::signalPageLoadComplete(unsigned int uiPage)
 #endif
 
 INCLUDE_ASM("world/worldcache", updatePages__11cWorldCache);
+#ifdef SKIP_ASM
+// A second graphics manager pointer (small data; see docs/unnamed_symbols.md).
+extern cGraphicsMan* D_004A5B80;
+
+// Retires the hull pages nothing has touched lately, then loads the queued page that matters most once the
+// stream is free.
+void cWorldCache::updatePages()
+{
+    int tick = cAppMan::getAppMan()->getTick();
+    int bestPage = -1;
+    float bestPriority = -1.0f;
+
+    for (unsigned int i = 0; i < m_uiNumHullPage; i++) {
+        if (m_HullPages[i].m_State == kHullPage_Empty) {
+            continue;
+        }
+        bool stale = !m_HullPages[i].m_bLock && tick - m_HullPages[i].m_iTouchTick >= m_iTouchStaleAge;
+        switch (m_HullPages[i].m_State) {
+        case kHullPage_Queued:
+            if (stale) {
+                m_HullPages[i].m_State = kHullPage_Empty;
+            } else if (bestPriority < m_HullPages[i].m_fPriority) {
+                bestPriority = m_HullPages[i].m_fPriority;
+                bestPage = i;
+            }
+            break;
+        case kHullPage_Loading:
+            break;
+        case kHullPage_Active:
+            if (stale) {
+                m_HullPages[i].m_State = kHullPage_InActive;
+                m_HullPages[i].m_iRenderTick = D_004A5B80->getCurrentFrameCount();
+            }
+            break;
+        case kHullPage_InActive:
+            // The page is kept until the frames that might still draw it are done.
+            if (D_004A5B80->getCurrentFrameCount() - m_HullPages[i].m_iRenderTick >= 5) {
+                purgePage(i);
+                m_HullPages[i].m_State = kHullPage_Empty;
+            }
+            break;
+        }
+    }
+
+    if (bestPage >= 0 && !m_StreamMan.isActive()) {
+        const tBxBSPHull* hull = m_WorldView.getHull(bestPage);
+        m_HullPages[bestPage].mp_Page = new ("cHullPage", 0x20000000, 0) cHullPage(hull);
+        m_StreamMan.addStreamRequest(bestPage, hull->m_uiNumChunk, hull->m_uiOffset);
+        m_HullPages[bestPage].m_State = kHullPage_Loading;
+    }
+}
+#endif
 
 INCLUDE_ASM("world/worldcache", flushInActivePages__11cWorldCache);
 #ifdef SKIP_ASM
