@@ -77,6 +77,7 @@ public:
     void getCruiseCmd(tCruiseCmd& cmd);
     bool checkForPunching(bool& right);
     bool checkForBlock();
+    bool checkForJumpEvent(float& speed, bool& inRange, bool& flag3, bool& flag2, bool& flag1, bool& flag0);
     void initRiderDifficulty();
     void setupRecklessCrouch(tCruiseCmd& cmd);
     void setupCrouch(tCruiseCmd& cmd);

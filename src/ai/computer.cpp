@@ -9,6 +9,7 @@
 #include "be/berules.h"
 #include "ai/rider.h"
 #include "path/pathsys.h"
+#include "path/basepath.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "ai/ai.h"
@@ -176,6 +177,36 @@ void cComputer::getWipeoutCmd(tWipeoutCmd& cmd)
 INCLUDE_ASM("ai/computer", getGateCmd__9cComputerR8tGateCmd);
 
 INCLUDE_ASM("ai/computer", checkForJumpEvent__9cComputerRfRbN42);
+#ifdef SKIP_ASM
+// Unpacks a jump event's argument: the speed to take the jump at and four flags.
+static inline void decodePathJump(int arg, float& speed, bool& flag3, bool& flag2, bool& flag1, bool& flag0)
+{
+    speed = (arg >> 4) * 27.77778f; // km/h to cm/s (retail 0x41DE38E5)
+    flag3 = (arg >> 3) & 1;
+    flag2 = (arg >> 2) & 1;
+    flag1 = (arg >> 1) & 1;
+    flag0 = arg & 1;
+}
+
+// Looks for a jump event within 300 of the rider's path position and sets up the jump from it.
+bool cComputer::checkForJumpEvent(float& speed, bool& inRange, bool& flag3, bool& flag2, bool& flag1, bool& flag0)
+{
+    tPathEventNode events[12];
+    cAIPath* path = AIPath;
+    int numEvents = path->getEventsInRange(Unknown4C0, Unknown4C4 + 300.0f, events, 12);
+
+    for (int i = 0; i < numEvents; i++) {
+        if (events[i].Type == PE_Jump) {
+            decodePathJump(events[i].Arg, speed, flag3, flag2, flag1, flag0);
+            inRange = events[i].ParamStart <= Unknown4C4;
+            mStartJumpPos = path->getPathPos(events[i].ParamStart, 0);
+            mEndJumpPos = path->getPathPos(events[i].ParamEnd, 0);
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", checkForSpeedZone__9cComputerRfRb);
 #ifdef SKIP_ASM

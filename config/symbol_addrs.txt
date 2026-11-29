@@ -2451,6 +2451,7 @@ populateEvent__5cPathPcP14tPathEventNode = 0x0026A378; //type:func
 intersectPath__C5cPathRC8t4VectorR8t4VectorRfR18tPathIntersectInfob = 0x0026A638; //type:func
 getPathHeading__5cPathf = 0x0026A8B8; //type:func
 func_0026A9B0__C5cPathRC8t4Vector = 0x0026A9B0; //type:func
+getPathPos__C5cPathfPb = 0x0026AB20; //type:func
 getLength__C5cPath = 0x0026AC48; //type:func
 loadInjectedPaths__8cPathSysPc = 0x0026AD70; //type:func
 removeInjectedPathFile__8cPathSys = 0x0026ADA0; //type:func
