@@ -210,8 +210,8 @@ void cGame::gainFocus()
     cOVStateManager::mpPDATemplate = 0;
     LoadIndicator->Init();
     ScriptEngine->Init();
-    cBezierMan::getBezierMan()->unknownSlot17();
-    cBezierMan::getBezierMan()->unknownSlot4();
+    cBezierMan::getBezierMan()->ClearPatches();
+    cBezierMan::getBezierMan()->Reset();
     cGraphicsMan::TheGraphicsMan->UploadTextures();
     World->init();
     gWorldTriggerManager->Reset();
