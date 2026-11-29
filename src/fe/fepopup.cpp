@@ -839,6 +839,58 @@ int cScreenPopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int i
 #endif
 
 INCLUDE_ASM("fe/fepopup", onWidgetEvent__12cScreenPopupP8cUIThingUi);
+#ifdef SKIP_ASM
+// The options either ask for a confirmation or report to the parent; the text box opens the keyboard.
+void cScreenPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    switch (event) {
+    case 5:
+        if (meType != 0) {
+            bool handled = false;
+            mbNoEntryOnNext = false;
+            for (int i = 0; i < 5; i++) {
+                if (widget == mpOptions[i]) {
+                    if (mtConfirmation[i].eType) {
+                        createConfirmationPopup(i);
+                    } else {
+                        mpParentState->onPopupEvent(this, i + 15);
+                    }
+                    handled = true;
+                    break;
+                }
+            }
+            if (!handled && widget == mpTextBoxPair) {
+                mpKeyboard = new ("cKeyboardPopup", 0x100, 0) cKeyboardPopup(getEngine(), this, false, 15);
+                mpKeyboard->setMaxCharacters(miMaxCharacters);
+                mpScreen->getEngine()->getStateStack()->pushPopup(mpKeyboard);
+                if (mpStaticBox) {
+                    setTextString(mszStaticText, static_cast<cUIText*>(mpStaticBox));
+                }
+            }
+        } else {
+            mbNoEntryOnNext = true;
+        }
+        break;
+    case 6:
+        if (mbReceivePrev) {
+            mpParentState->onPopupEvent(this, 0x14);
+        }
+        break;
+    case 7:
+    case 8:
+        break;
+    case 13:
+        mszInputText = mpKeyboard->mszEditString;
+        if (mpEntryText && mszInputText.length()) {
+            checkAndFixTextEntry(mpEntryText, mszInputText);
+        }
+        break;
+    default:
+        mpParentState->onWidgetEvent(widget, event);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", hideWidgetSafe__12cScreenPopupP8cUIThing);
 #ifdef SKIP_ASM
