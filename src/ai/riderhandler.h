@@ -75,7 +75,8 @@ public:
     // 0x000-0x1C0: the six motion bases, 0x1C0-0x3B0: the fourteen control bases (offsets from the
     // gain/loseMotionState and gain/loseControlState switches). Each reaches the shared cRider through its own
     // pointer; cGroundMotion's is at 0x18.
-    /* 0x3B0 */ char Unknown3B0[0x980]; // the effect bases (cBoardWakeFX ... in the PSP) aren't declared yet
+    /* 0x3B0 */ char Unknown3B0[0x970]; // the effect bases (cBoardWakeFX ... in the PSP) aren't declared yet
+    /* 0xD20 */ char CheatFX[0x10]; // the cCheatFX base in the PSP
     /* 0xD30 */ char PlayerLights[0xB0]; // the cPlayerLights base in the PSP
     /* 0xDE0 */ eMotionState MotionState;
     /* 0xDE4 */ eControlState ControlState;
