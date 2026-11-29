@@ -2,6 +2,7 @@
 #define CAMERA_TRIGGER_CAMERATRIGGERLIST_H
 
 #include "common.h"
+#include "util/comm/commendian.h" // get_uint, get_float
 
 class cCTVolume;
 class cCTBoundObj;
@@ -27,6 +28,13 @@ public:
 class cCTActionNone : public cCTAction {
 };
 
+// A trigger action that switches the camera. PSP names; size 0x10.
+class cCTActionSwitchCam : public cCTAction {
+public:
+    /* 0x8 */ int SwitchType; // the PSP's eCTSwitchType
+    /* 0xC */ float BlendTime;
+};
+
 // Only the members used by decompiled code are declared.
 class cCTActionBoundedCam : public cCTAction {
 public:
@@ -45,6 +53,7 @@ struct tCameraTrigger;
 
 // Each reads one object from a buffer and advances it; the read functions return 0 on success.
 int get_cCTActionNone(char** buffer, cCTActionNone& action);
+int get_cCTActionSwitchCam(char** buffer, cCTActionSwitchCam& action);
 int readTrigger(char** buffer, tCameraTrigger*& trigger, int version);
 int readVolume(char** buffer, cCTVolume*& volume, int version);
 bool get_camaction(char** buffer, cCTAction*& action);
@@ -52,9 +61,6 @@ void get_camspline(char** buffer, cCTSpline*& spline);
 int readBoundObj(char** buffer, cCTBoundObj*& boundObj, int version);
 int get_camboundobj(char** buffer, cCTBoundObj*& boundObj); // still in an asm segment (0x171690)
 int readAction(char** buffer, cCTAction*& action, int version);
-
-// Reads an unsigned int from a buffer and advances it.
-void get_uint(char** buffer, unsigned int& value);
 
 // A trigger's node in the spatial tree (a cTypedSpaceNode in the PSP build). Size 0x10.
 class cCTNode {
