@@ -149,7 +149,9 @@ public:
     /* 0x5828 */ int Unknown5828; // while set, resuming audio also resets the speech state
     /* 0x582C */ int Unknown582C; // the AI tick at the start of the event
     /* 0x5830 */ int Unknown5830; // cleared once every rider's sounds have started
-    /* 0x5834 */ char Unknown5834[0x1AC];
+    /* 0x5834 */ char Unknown5834[0x158];
+    /* 0x598C */ int Unknown598C; // the surface Surface() uses in motion state 4
+    /* 0x5990 */ char Unknown5990[0x50];
     /* 0x59E0 */ int Unknown59E0; // a sound bank handle
     /* 0x59E4 */ int Unknown59E4; // while above 0, ResetAudioVariables stops that sound
     /* 0x59E8 */ bool mNeedLift[6]; // PSP 0x1D0
