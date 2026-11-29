@@ -1,9 +1,19 @@
 #include "common.h"
 #include "object/animcombo.h"
+#include "bx/memman.h"
+#include "bx/replayframe.h"
 
 INCLUDE_ASM("object/animcombo", __14cAnimComboNodeiP15tInstanceRecordPC18tMakeAnimComboData);
 
 INCLUDE_ASM("object/animcombo", __14cAnimComboNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cAnimComboNode::cAnimComboNode(const int id, cBxReplayFrame* data) : cAnimObjectNode(id, data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cAnimComboNodeState*>(this)), sizeof(cAnimComboNodeState));
+    ComboXform = new ("ComboXform", 0x20000000, 0) t4Matrix[NumAnimMeshes];
+    setComboXform();
+}
+#endif
 
 INCLUDE_ASM("object/animcombo", _$_14cAnimComboNode);
 
