@@ -47,10 +47,36 @@ public:
     /* 0x04 */ char Unknown04[0xCC];
 };
 
+// The multiplayer race rules (PSP name; identified by its overrides and size, 0x2C with ten times where the
+// PSP build has 62). Only what decompiled code uses is declared.
+class cGMMPRaceHandler : public cGameModeHandler {
+public:
+    virtual ~cGMMPRaceHandler();
+
+    /* 0x4 */ unsigned int uiTime[10];
+};
+
+// The multiplayer slopestyle rules (PSP name; identified by its overrides and size, 8).
+class cGMMPSlopeHandler : public cGameModeHandler {
+public:
+    virtual ~cGMMPSlopeHandler();
+    virtual void writeToReplayFrame(cReplayFramePtr* frame);
+    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+
+    /* 0x4 */ short LastCheckpointHit[2];
+};
+
+// The debug game mode (PSP name; it only overrides init).
+class cGMDebugHandler : public cGameModeHandler {
+public:
+    virtual ~cGMDebugHandler();
+};
+
 // The mode that scores rides against a target score (PSP name). Only the members used by decompiled code
 // are declared.
 class cGMPointHandler : public cGameModeHandler {
 public:
+    virtual ~cGMPointHandler();
     virtual void init();
     virtual bool riderCheckpointHit(int aiIndex, int checkpoint);
     virtual void raceFinish(int aiIndex);

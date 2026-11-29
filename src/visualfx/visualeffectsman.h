@@ -9,6 +9,9 @@ public:
     cVisualEffectsMan();
     static cVisualEffectsMan* construct(); // the platform's manager
     virtual ~cVisualEffectsMan();
+    // Called by cVisualEffectsObjNode's update and render.
+    virtual void update();
+    virtual void render();
 
     /* 0x00 */ char Unknown00[0x44];
     /* 0x44 */ // vtable pointer
