@@ -25,7 +25,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | ai/motion/wipeoutmotion | `stepAirMotion__14cWipeoutMotion` | 94.43% | equivalent | The blend rate clamped to one tick: retail shares the TimeWarp load, divides in one arm and multiplies by 59.999996 (1/(1/60)) in the other. `TimeWarp / (cond ? left : 1/60)` reaches 97.60% but divides in that arm (may differ by rounding). Tried: if/else, ternaries with and without a timeLeft local, a reciprocal form, >?, fMax, the expression inside the call |
 | input/inputparse | `parseSum__15cInputMapParser` | 97.33% | equivalent | Copy of the new node pointer: retail builds the node in v0 and moves it to s1; the compiled code goes through v1 |
 | input/inputparse | `parseProduct__15cInputMapParser` | 97.39% | equivalent | Same new-node copy difference as parseSum |
-| input/inputparse | `parseTerm__15cInputMapParser` | 98.10% | equivalent | Which register carries node-type constants and the return value at the node-building returns |
 | util/menu | `input__14cAngleMenuItem` | 97.83% | equivalent | FPU register numbering in the step/clamp block; same family as cFloatMenuItem::input |
 | main/memcard | `managerDeviceSelectUpdate__17cMCOverlayManager` | 92.93% | equivalent | The "not initialising" test: retail compares the state with `xori`/`beqz` per value, ours with `li`/`beq` |
 | main/memcard | `UpdateLoad__17cMCOverlayManager` | 96.74% | equivalent | Retail reads mCurrDeviceStateLast into v0 then copies it to v1, and tests the Load state with `xori`; ours loads into v1 and uses `li`/`beq` |
@@ -106,15 +105,6 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   order of `left = node` and `node->Child[1] = right`.
 - **Also tried:** assigning straight to `left` through a `prev` copy (worse: 92%, an extra saved register).
 - **parseProduct** has the same structure and the same leftover difference (97.39%).
-
-## input/inputparse: parseTerm__15cInputMapParser
-
-- **Best:** 98.10%. Behaves the same.
-- **Found:** a `const char* name = TokenText` local, the unexpected-identifier error after an
-  `if (identifier) { ... }` block, and one `node` variable for the whole function each moved it closer.
-- **Differs:** at the returns that build a node, retail puts the node-type constant in v0 and copies the node
-  into v0 separately; the compiled code uses v1 for the constant. One extra `nop` at the loop head.
-- **Tried:** a single `return node` after the switch with `break`s (worse, 90.7%).
 
 ## util/menu: input__14cAngleMenuItem
 
