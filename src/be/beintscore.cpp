@@ -77,7 +77,13 @@ INCLUDE_ASM("be/beintscore", func_00155190);
 
 INCLUDE_ASM("be/beintscore", func_00155208);
 
-INCLUDE_ASM("be/beintscore", func_00155270);
+INCLUDE_ASM("be/beintscore", func_00155270__17cBEScoreInterfacei);
+#ifdef SKIP_ASM
+tLastEventRiderStats* cBEScoreInterface::func_00155270(int rider)
+{
+    return &LastEventStats[rider];
+}
+#endif
 
 INCLUDE_ASM("be/beintscore", func_00155288);
 
@@ -91,7 +97,20 @@ int cBEScoreInterface::getCurrentHighlightLevel(int highlight)
 }
 #endif
 
-INCLUDE_ASM("be/beintscore", func_001552F8);
+INCLUDE_ASM("be/beintscore", func_001552F8__17cBEScoreInterfaceii);
+#ifdef SKIP_ASM
+// Whether second beats first (is lower). With no second it never does; with no first it always does.
+int cBEScoreInterface::func_001552F8(int first, int second)
+{
+    if (second == -1) {
+        return 0;
+    }
+    if (first == -1) {
+        return 1;
+    }
+    return second < first;
+}
+#endif
 
 INCLUDE_ASM("be/beintscore", convertRankToMedal__17cBEScoreInterfacei);
 #ifdef SKIP_ASM
