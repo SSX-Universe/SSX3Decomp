@@ -36,13 +36,25 @@ public:
     bool func_001A8A40(cUIState* popup);
     // The state's popup (allocation tag "createPopup"): made on first use, otherwise its info is cleared.
     cScreenPopup* createPopup();
+    // onPopupEvent's handlers (unnamed): func_001A94E0 for the popup in Unknown69C, the others by popup id
+    // (miMiscData 0x832-0x83E), func_001A93D0 for any other.
+    void func_001A94E0(cUIState* state, unsigned int event);
+    void func_001A9438();
+    void func_001A9268();
+    void func_001A92D8();
+    void func_001A9578();
+    void func_001A9638();
+    void func_001A9668();
+    void func_001A9710();
+    void func_001A93D0();
     // Handles the events common to the online screens (0xDC-0x116); virtual in retail (slot 0xFC), derived screens
     // also call it directly; only declared (unnamed).
     int func_001A8E40(int event, void* data);
     // Pushes popup on the UI stack, or redraws it if it is already showing (unnamed).
     void func_001A9BC0(cScreenPopup* popup);
 
-    /* 0x048 */ char Unknown048[0x658];
+    /* 0x048 */ char Unknown048[0x654];
+    /* 0x69C */ cUIState* Unknown69C; // a popup whose events go to func_001A94E0
     /* 0x6A0 */ cScreenPopup* mPopup; // made on first use by createPopup
     /* 0x6A4 */ char Unknown6A4[0x2C];
 };

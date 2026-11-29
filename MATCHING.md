@@ -12,8 +12,8 @@ Snapshot as of 2026-11-29.
 | | Count | % of total |
 |---|---|---|
 | Matching | 5,644 | 37.36% |
-| Partial | 66 | 0.44% |
-| Not started | 9,397 | 62.20% |
+| Partial | 67 | 0.44% |
+| Not started | 9,396 | 62.20% |
 | **Total** | **15,107** | |
 
 Code matched: 653,072 of 3,330,556 bytes (19.61%).
@@ -193,6 +193,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memblockman` | 6 | 0 | 0 | 6 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
+| `fe/festatenetaccount` | 4 | 2 | 142 | 148 |
 | `fe/festateriderbio` | 6 | 0 | 1 | 7 |
 | `fe/ovstaterewardslist` | 6 | 0 | 2 | 8 |
 | `input/inputmap` | 6 | 0 | 1 | 7 |
@@ -211,7 +212,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/cubicspline` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgorithms` | 5 | 0 | 2 | 7 |
-| `fe/festatenetaccount` | 4 | 1 | 143 | 148 |
 | `fe/ovstatelodge` | 5 | 0 | 0 | 5 |
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `main/aivisualeffectsmenu` | 5 | 0 | 7 | 12 |
@@ -26136,13 +26136,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetaccount`
 
-4 matching, 1 partial, 143 not started (148 total)
+4 matching, 2 partial, 142 not started (148 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001A7BB0()` | Matching | 100.00% | 8 |
 | `func_001A8768()` | Matching | 100.00% | 8 |
 | `func_001A94D8()` | Matching | 100.00% | 8 |
+| `cUnknownFEStateNet::onPopupEvent(cUIState *, unsigned int)` | Partial | 97.69% | 216 |
 | `cUnknownFEStateNet::onCreateScreen` | Matching | 95.77% | 104 |
 | `cUnknownFEStateNet::createPopup` | Partial | 88.75% | 112 |
 

@@ -166,30 +166,66 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A9150);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A91B0);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9268);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9268__18cUnknownFEStateNet);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A92D8);
+INCLUDE_ASM("fe/festatenetaccount", func_001A92D8__18cUnknownFEStateNet);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A93D0);
+INCLUDE_ASM("fe/festatenetaccount", func_001A93D0__18cUnknownFEStateNet);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9438);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9438__18cUnknownFEStateNet);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A94D8__Fv);
 #ifdef SKIP_ASM
 void func_001A94D8() {}
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A94E0);
+INCLUDE_ASM("fe/festatenetaccount", func_001A94E0__18cUnknownFEStateNetP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9578);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9578__18cUnknownFEStateNet);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9638);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9638__18cUnknownFEStateNet);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9668);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9668__18cUnknownFEStateNet);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9710);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9710__18cUnknownFEStateNet);
 
 INCLUDE_ASM("fe/festatenetaccount", onPopupEvent__18cUnknownFEStateNetP8cUIStateUi);
+#ifdef SKIP_ASM
+// 97.69%: same code; retail computes the case index in a0, ours in a1 (docs/problematic_functions.md).
+void cUnknownFEStateNet::onPopupEvent(cUIState* state, unsigned int event)
+{
+    if (state == Unknown69C) {
+        func_001A94E0(state, event);
+        return;
+    }
+    switch (state->miMiscData) {
+    case 0x832:
+        func_001A9438();
+        break;
+    case 0x833:
+        func_001A9268();
+        break;
+    case 0x834:
+        func_001A92D8();
+        break;
+    case 0x837:
+        func_001A9578();
+        break;
+    case 0x836:
+        func_001A9638();
+        break;
+    case 0x83D:
+        func_001A9668();
+        break;
+    case 0x83E:
+        func_001A9710();
+        break;
+    default:
+        func_001A93D0();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9890);
 
