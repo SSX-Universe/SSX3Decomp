@@ -25,6 +25,17 @@ public:
     void* FreeList; // head of the free blocks, each pointing to the next
 };
 
+// Links every block into the free list.
+template <class TBlock, unsigned int Count>
+TMemContainer<TBlock, Count>::TMemContainer()
+{
+    FreeList = mBlocks;
+    for (unsigned int i = 0; i < Count - 1; i++) {
+        *reinterpret_cast<void**>(&mBlocks[i]) = &mBlocks[i + 1];
+    }
+    *reinterpret_cast<void**>(&mBlocks[Count - 1]) = 0;
+}
+
 // Pushes a block back on the free list.
 template <class TBlock, unsigned int Count>
 void TMemContainer<TBlock, Count>::free(void* p)
@@ -53,5 +64,17 @@ public:
     static TMemContainer<TMemBlock<256>, 512>* m_container256;
     static TMemContainer<TMemBlock<512>, 256>* m_container512;
 };
+
+// Takes the first free block; when the pool is empty, asks cMemBlockMan for a block 4 bytes bigger.
+template <class TBlock, unsigned int Count>
+void* TMemContainer<TBlock, Count>::alloc(unsigned int align)
+{
+    void* block = FreeList;
+    if (block == 0) {
+        return cMemBlockMan::alloc(sizeof(TBlock) + 4, align);
+    }
+    FreeList = *static_cast<void**>(block);
+    return block;
+}
 
 #endif /* BX_MEMBLOCKMAN_H */
