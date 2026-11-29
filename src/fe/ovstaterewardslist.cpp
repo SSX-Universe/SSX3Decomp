@@ -4,6 +4,8 @@
 #include "ui/uiengine.h"
 #include "ui/uiscreen.h"
 #include "ui/uimenu.h"
+#include "argb.h"
+#include "ui/uitext.h"
 #include "be/be.h"
 #include "be/beintreward.h"
 
@@ -83,6 +85,55 @@ int cOVState_REWARDS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned i
 INCLUDE_ASM("fe/ovstaterewardslist", checkRewardList__16cOVState_REWARDSPUsi);
 
 INCLUDE_ASM("fe/ovstaterewardslist", updateMenu__16cOVState_REWARDSi);
+#ifdef SKIP_ASM
+// The arrows' names, "up" and "down", in retail small data (splat leaves their address raw, so a literal
+// of our own can't be compared).
+extern const char D_004A2570[];
+extern const char D_004A2578[];
+
+// Fills the nine reward lines from the first one shown, and shows the arrows for the rest of the list.
+void cOVState_REWARDS::updateMenu(int selection)
+{
+    char name[2] = "0";
+    unsigned short text[200];
+    for (int i = 0; i < 9; i++) {
+        name[0] = '0' + i;
+        checkRewardList(text, i + selection);
+        cUIText* line = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
+        if (line) {
+            line->setUnicodeString(text);
+        }
+        if (mItemSize < 10) {
+            line->mStaticColour = tARGB(1.0f, 101.0f * (1.0f / 255.0f), 184.0f * (1.0f / 255.0f), 201.0f * (1.0f / 255.0f));
+            line->setUseStaticColour(true);
+            line->setStatic(true);
+        }
+    }
+    // The PSP's hideObjSafe/showObjSafe, expanded here.
+    if (selection == 0) {
+        cUIThing* arrow = mpScreen->getObjectByHashName(GetHashValue32(D_004A2570));
+        if (arrow) {
+            arrow->setVisible(false);
+        }
+    } else {
+        cUIThing* arrow = mpScreen->getObjectByHashName(GetHashValue32(D_004A2570));
+        if (arrow) {
+            arrow->setVisible(true);
+        }
+    }
+    if (selection + 9 >= mItemSize) {
+        cUIThing* arrow = mpScreen->getObjectByHashName(GetHashValue32(D_004A2578));
+        if (arrow) {
+            arrow->setVisible(false);
+        }
+    } else {
+        cUIThing* arrow = mpScreen->getObjectByHashName(GetHashValue32(D_004A2578));
+        if (arrow) {
+            arrow->setVisible(true);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstaterewardslist", onGainTransition__16cOVState_REWARDSb);
 
