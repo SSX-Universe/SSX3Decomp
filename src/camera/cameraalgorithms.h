@@ -328,6 +328,7 @@ public:
     void verify();
     void updateDebugCam();
     void calcPitchHeading(bool snap);
+    void calcLookVectorFromPitchAndHeading(t4Vector* look);
     void updatePitchBlending(float maxAngleUp, float maxAngleDown, float smoothnessUp, float smoothnessDown);
     void calcPose();
     void updateCamTarget(const cChaseSetup& setup);
@@ -347,9 +348,12 @@ public:
     virtual void updateAlgorithm(bool ignoreCollisions);
 
     /* 0x40 */ t4Vector Position;
-    /* 0x50 */ char Unknown50[0x10];
+    /* 0x50 */ float Heading;
+    /* 0x54 */ float Pitch;
+    /* 0x58 */ char Unknown58[0x8];
     /* 0x60 */ tPose CalculatedPose;
-    /* 0x80 */ char Unknown80[0x15C];
+    /* 0x80 */ char Unknown80[0x158];
+    /* 0x1D8 */ float LastPitch;
     /* 0x1DC */ float LastViewScalar;
     /* 0x1E0 */ char Unknown1E0[0x4C];
     /* 0x22C */ float HalfPipeInitWait;
