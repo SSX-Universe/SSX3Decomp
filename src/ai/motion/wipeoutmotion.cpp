@@ -76,7 +76,6 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", func_00137550);
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", stepAirMotion__14cWipeoutMotion);
 #ifdef SKIP_ASM
-// 94.43% (docs/problematic_functions.md).
 // Follows the predicted flight, turns the rider to line up with the landing, and damps the spin.
 void cWipeoutMotion::stepAirMotion()
 {
@@ -84,8 +83,13 @@ void cWipeoutMotion::stepAirMotion()
     AirPredictor->updateFlightPath(timeStep, Orientation.P, Velocity);
     if (AirPredictor->isSimDone()) {
         float timeLeft = AirPredictor->getAirTimeLeft();
-        // Never divides by less than one tick.
-        float blend = 1.0f / 60.0f <= timeLeft ? TimeWarp / timeLeft : TimeWarp * (1.0f / (1.0f / 60.0f));
+        // Never divides by less than one tick (retail multiplies by 1 / (1 / 60) there).
+        float blend = TimeWarp;
+        if (timeLeft >= 1.0f / 60.0f) {
+            blend /= timeLeft;
+        } else {
+            blend *= 1.0f / (1.0f / 60.0f);
+        }
         alignRiderAxis(AirPredictor->getLandNormal(), AirPredictor->getLandVelocity(), blend,
                        TimeWarp * deg2rad(380.0f));
     }
