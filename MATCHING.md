@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,677 | 30.96% |
+| Matching | 4,679 | 30.97% |
 | Partial | 54 | 0.36% |
-| Not started | 10,376 | 68.68% |
+| Not started | 10,374 | 68.67% |
 | **Total** | **15,107** | |
 
-Code matched: 555,544 of 3,330,556 bytes (16.68%).
+Code matched: 555,992 of 3,330,556 bytes (16.69%).
 
 ## Per-file summary
 
@@ -45,7 +45,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
 | `replay/replay` | 43 | 1 | 11 | 55 |
-| `fe/fefullkeyboard` | 42 | 0 | 6 | 48 |
+| `fe/fefullkeyboard` | 43 | 0 | 5 | 48 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
 | `ai/ai` | 40 | 0 | 20 | 60 |
 | `ai/computer` | 40 | 0 | 35 | 75 |
@@ -194,6 +194,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `main/aivisualeffectsmenu` | 5 | 0 | 7 | 12 |
 | `network/dsockchannel` | 5 | 0 | 2 | 7 |
+| `object/animcombo` | 4 | 1 | 5 | 10 |
 | `object/flexrailnode` | 4 | 1 | 21 | 26 |
 | `object/keyframeanim` | 5 | 0 | 1 | 6 |
 | `object/meshanimnode` | 5 | 0 | 4 | 9 |
@@ -216,7 +217,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `intersect/worldsphtree` | 4 | 0 | 1 | 5 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
-| `object/animcombo` | 3 | 1 | 6 | 10 |
 | `online/lobbyman` | 4 | 0 | 208 | 212 |
 | `scripter/datamanager` | 4 | 0 | 0 | 4 |
 | `sound/ssxSpeech` | 4 | 0 | 98 | 102 |
@@ -25669,7 +25669,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fefullkeyboard`
 
-42 matching, 0 partial, 6 not started (48 total)
+43 matching, 0 partial, 5 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25678,6 +25678,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cKeyboardPopup::kbMoveRight(bool)` | Matching | 100.00% | 416 |
 | `cKeyboardPopup::kbMoveUp(bool)` | Matching | 100.00% | 448 |
 | `cKeyboardPopup::kbMoveDown(bool)` | Matching | 100.00% | 448 |
+| `cKeyboardPopup::handleMovementUpFromNumberRow(bool)` | Matching | 100.00% | 368 |
 | `cKeyboardPopup::skipRowToTop` | Matching | 100.00% | 80 |
 | `cKeyboardPopup::skipRowToBottom(int)` | Matching | 100.00% | 96 |
 | `cKeyboardPopup::moveUpRows` | Matching | 100.00% | 80 |
@@ -27148,12 +27149,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animcombo`
 
-3 matching, 1 partial, 6 not started (10 total)
+4 matching, 1 partial, 5 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAnimComboNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 100.00% | 64 |
 | `cAnimComboNode::loseFocus` | Matching | 100.00% | 40 |
+| `cAnimComboNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
 | `cAnimComboNode::cAnimComboNode(int, cBxReplayFrame *)` | Matching | 99.75% | 160 |
 | `cAnimComboNode::cAnimComboNode(int, tInstanceRecord *, tMakeAnimComboData const *)` | Partial | 90.11% | 304 |
 
