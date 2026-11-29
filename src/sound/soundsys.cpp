@@ -3,6 +3,14 @@
 #include "sound/soundsys.h"
 
 INCLUDE_ASM("sound/soundsys", __9cSoundSys14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+cSoundSys::cSoundSys(eSOUNDDEF_MODE mode)
+{
+    D_004A377C = this;
+    pManager = cSoundManager::Construct();
+    pManager->Init(mode);
+}
+#endif
 
 INCLUDE_ASM("sound/soundsys", _$_9cSoundSys);
 #ifdef SKIP_ASM
