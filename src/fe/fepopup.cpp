@@ -156,6 +156,46 @@ void cScreenPopup::handlePostPending(cPopupInfo* pInfo)
 #endif
 
 INCLUDE_ASM("fe/fepopup", setTextObjectSize__12cScreenPopupR8t3Vector);
+#ifdef SKIP_ASM
+// Gives the popup's texts a new width and height; a 0 keeps the current one. As in retail, only the post text
+// gets the merged size: the message and title texts are given size itself.
+void cScreenPopup::setTextObjectSize(t3Vector& size)
+{
+    if (mpMessageText != 0) {
+        t3Vector objectSize;
+        mpMessageText->getSize(objectSize);
+        if (size.x != 0.0f) {
+            objectSize.x = size.x;
+        }
+        if (size.y != 0.0f) {
+            objectSize.y = size.y;
+        }
+        mpMessageText->setSize(size);
+    }
+    if (mpPostText != 0) {
+        t3Vector objectSize;
+        mpPostText->getSize(objectSize);
+        if (size.x != 0.0f) {
+            objectSize.x = size.x;
+        }
+        if (size.y != 0.0f) {
+            objectSize.y = size.y;
+        }
+        mpPostText->setSize(objectSize);
+    }
+    if (mpTitleText != 0) {
+        t3Vector objectSize;
+        mpTitleText->getSize(objectSize);
+        if (size.x != 0.0f) {
+            objectSize.x = size.x;
+        }
+        if (size.y != 0.0f) {
+            objectSize.y = size.y;
+        }
+        mpTitleText->setSize(size);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", setPopupMessage__12cScreenPopupP10cPopupInfo);
 #ifdef SKIP_ASM
