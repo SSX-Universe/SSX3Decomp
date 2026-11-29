@@ -1,0 +1,45 @@
+#ifndef ONLINE_SHAREDLOGINMAN_H
+#define ONLINE_SHAREDLOGINMAN_H
+
+#include "common.h"
+
+// Library routines (still asm); no confirmed names.
+extern "C" {
+int func_003F7F48(const void* config, void* work);
+int func_003F8048(void* work);
+int func_003F80C0();
+int func_003FA1D0(const void* source, char* dest);
+}
+
+extern int D_004A33D4; // the state the callbacks below leave for the manager
+extern int D_004A33E0; // cleared when a request starts
+extern char D_00442A60[];
+extern char D_00536760[]; // the request's work buffer; also the first of two 0x11-byte strings
+extern char D_00536771[];
+
+// The 8-byte object func_00265880 allocates; no source name. Its states have no confirmed meanings.
+struct tUnknownLoginState {
+    void func_00265DF0();
+    void func_00265E00();
+    void func_00265E10();
+    void func_00265E20();
+    void func_00265E30();
+    int func_00265E40();
+    int func_00265E80();
+    int func_00265EC8();
+    void func_00265F00();
+
+    /* 0x0 */ int State;
+    /* 0x4 */ int Unknown4;
+};
+
+void func_00265F18(const char* string);
+void func_00265F68(const char* string);
+int func_00266010(const void* source);
+int func_00266038(const void* source);
+int func_002660A0(const void* source);
+void func_00266348();
+void* func_00266728(void* context, int size, int alignment);
+void func_00266760(void* context, char* memory);
+
+#endif /* ONLINE_SHAREDLOGINMAN_H */
