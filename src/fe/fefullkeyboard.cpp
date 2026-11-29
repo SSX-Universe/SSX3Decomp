@@ -6,6 +6,7 @@
 #include "ui/uiscreen.h"
 #include "ui/uistate.h"
 #include <string.h>
+#include <stdio.h>
 #include "bx/memman.h"
 #include "ustr.h"
 #include "fe/fefullkeyboard.h"
@@ -815,6 +816,80 @@ INCLUDE_ASM("fe/fefullkeyboard", onGainTransition__14cKeyboardPopupb);
 INCLUDE_ASM("fe/fefullkeyboard", redrawScreen__14cKeyboardPopup);
 
 INCLUDE_ASM("fe/fefullkeyboard", SetNameForKey__14cKeyboardPopupP7cUITexti);
+#ifdef SKIP_ASM
+// Greyed-out and normal key text colours.
+extern tARGB D_004C67B8;
+extern tARGB D_004C67C8;
+
+// Labels a key's text widget: grey when it can't be picked, with the named keys and the digit row.
+void cKeyboardPopup::SetNameForKey(cUIText* pText, int key)
+{
+    if (!pText) {
+        return;
+    }
+    if (!allowSelection(key, 0)) {
+        pText->setColour(D_004C67B8);
+    } else {
+        pText->setColour(D_004C67C8);
+    }
+    switch (key) {
+    case eKeyboard_BACKSPACE:
+        pText->setUnicodeStringByID(GetHashValue32("kT_POPUPKeyboardBackspace"));
+        break;
+    case eKeyboard_CAPS:
+        pText->setUnicodeStringByID(GetHashValue32("kT_POPUPKeyboardCapsLock"));
+        pText->setColour(D_004C67C8);
+        break;
+    case eKeyboard_LSHIFT:
+        pText->setUnicodeStringByID(GetHashValue32("kT_POPUPKeyboardShift"));
+        pText->setColour(D_004C67C8);
+        break;
+    case eKeyboard_CLEAR:
+        pText->setUnicodeStringByID(GetHashValue32("kT_POPUPKeyboardClear"));
+        break;
+    case eKeyboard_TAB:
+        pText->setUnicodeStringByID(GetHashValue32("kT_POPUPKeyboardTab"));
+        break;
+    case eKeyboard_ENTER:
+        pText->setUnicodeStringByID(GetHashValue32("kT_POPUPKeyboardEnter"));
+        break;
+    case eKeyboard_SPACE:
+        pText->setUnicodeStringByID(GetHashValue32("kT_POPUPKeyboardSpace"));
+        break;
+    case eKeyboard_ESC:
+        if (meType == 1) {
+            pText->setVisible(false);
+        } else {
+            pText->setVisible(true);
+        }
+        pText->setUnicodeStringByID(GetHashValue32("kT_POPUPKeyboardESC"));
+        break;
+    case eKeyboard_1:
+    case eKeyboard_2:
+    case eKeyboard_3:
+    case eKeyboard_4:
+    case eKeyboard_5:
+    case eKeyboard_6:
+    case eKeyboard_7:
+    case eKeyboard_8:
+    case eKeyboard_9:
+    case eKeyboard_0: {
+        if (meType == 1) {
+            pText->setVisible(false);
+        } else {
+            pText->setVisible(true);
+        }
+        char name[16];
+        sprintf(name, "Q%d", key - 3);
+        pText->setAsciiString(name);
+        break;
+    }
+    // The arrow keys keep their labels; listing the last one sizes the jump table as in retail.
+    case eKeyboard_RARROW:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", onInputBegin__14cKeyboardPopupP8cUIInput);
 
