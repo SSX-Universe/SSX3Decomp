@@ -46,6 +46,8 @@ struct tUnknownLoginState {
     /* 0x4 */ int Unknown4;
 };
 
+void func_002658B8(); // unnamed
+void func_00265768(int handle, int code); // unnamed
 void func_00265F18(const char* string);
 void func_00265F68(const char* string);
 int func_00266010(const void* source);

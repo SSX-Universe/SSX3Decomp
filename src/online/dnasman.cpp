@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("online/dnasman", func_002563A8);
+INCLUDE_ASM("online/dnasman", func_002563A8__16tUnknownDNASAuth);
 
 INCLUDE_ASM("online/dnasman", func_002563F8);
 
