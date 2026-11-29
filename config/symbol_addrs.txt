@@ -6470,6 +6470,7 @@ _vt$24cDEFAULT_3ChaseAlgorithm = 0x0045CA38;
 _vt$8cOVSound = 0x00469318;
 _vt$19cFEStateVideoPlayer = 0x00469928;
 _vt$19cBraggingRightsMenu = 0x0046B078;
+_vt$13cFEStateTitle = 0x0046BAB8;
 _vt$14cKeyboardPopup = 0x0046BEC8;
 _vt$9cFELocale = 0x0046BF98; // size:0x30
 _vt$19cFEStateProfileLoad = 0x0046BFD0;
