@@ -19,6 +19,7 @@ public:
                   cInstanceNode* parent);
     virtual ~cMeshAnimNode();
     virtual void expire(const bool runScript);
+    virtual void loseFocus();
 
     char Unknown28[0x688]; // the per-mesh rotations, positions and velocities
     /* 0x6B0 */ int Type;

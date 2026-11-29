@@ -34,6 +34,20 @@ void cMeshAnimNode::expire(const bool runScript)
 #endif
 
 INCLUDE_ASM("object/meshanimnode", loseFocus__13cMeshAnimNode);
+#ifdef SKIP_ASM
+// A node of type 0 just dies; the others give the instance its saved flags back and delete the node.
+void cMeshAnimNode::loseFocus()
+{
+    if (Type) {
+        Instance->m_iFlags &= 0xFFFF0300;
+        Instance->m_iFlags |= Instance->m_iFlags >> 16;
+        Instance->m_iFlags |= 2;
+        delete this;
+    } else {
+        makeThisDead();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/meshanimnode", render__13cMeshAnimNode);
 
