@@ -295,6 +295,7 @@ public:
     bool isUberGrabAllowed() { return (UbersAllowed & 1) != 0; }
     bool isFinishedRace() const { return PostFinishSec >= 10.0f; }
     void setDidNotFinish(bool didNotFinish) { DidNotFinish = didNotFinish; }
+    bool getDidNotFinish() const { return DidNotFinish; } // PSP name
     void doFinishEvent();
     bool isUberRailAllowed() { return (UbersAllowed & 2) != 0; }
     bool isSafeToDelete();

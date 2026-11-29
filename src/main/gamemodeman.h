@@ -146,6 +146,9 @@ public:
     static int cmpTimes(const void* a, const void* b);
     static int cmpRanks(const void* a, const void* b);
 
+    bool isTimed() const { return bIsTimedEvent; } // PSP name
+    int getTimeLimitSec() const { return (unsigned int)(uiTimeLimit * (1.0f / 60.0f)); } // PSP name
+
     static cGameModeMan* instance;
     static unsigned int uiFinalScores[10];
     static cGameModeHandler* aHandler[10];

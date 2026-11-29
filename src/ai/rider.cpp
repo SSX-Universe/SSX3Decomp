@@ -6,6 +6,7 @@
 #include "be/beintstat.h"
 #include "be/beintplayer.h"
 #include "be/be.h"
+#include "be/berules.h"
 #include "realmem.h"
 #include "animation/animmodel.h"
 #include "ai/rideranim.h"
@@ -1284,6 +1285,34 @@ void cRider::applyBoost(const t4Vector& boost)
 INCLUDE_ASM("ai/rider", doFinishEvent__6cRider);
 
 INCLUDE_ASM("ai/rider", updateFinishTest__6cRider);
+#ifdef SKIP_ASM
+// 98.98%: only the name of the float to unsigned helper differs (see docs/problematic_functions.md).
+// For a human rider still racing (not in half pipe): in a timed event with checkpoints, running out of time means
+// did not finish. A rider marked as not finished gets the finish event in game state 4. Returns whether the rider
+// is past the finish line.
+bool cRider::updateFinishTest()
+{
+    if (isHuman() && !isPastFinishLine()) {
+        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        if (race->getGameMode() == kGAMEMODE_HALFPIPE) {
+            return isPastFinishLine();
+        }
+        if (SSXApp->getGameManager()->isTimed() && !cBERules::getNoCheckPoints()) {
+            int tick = SSXApp->getGame()->getAI()->getEventTimerTick();
+            if (SSXApp->getGameManager()->getTimeLimitSec() * 60 < tick) {
+                setDidNotFinish(true);
+                doFinishEvent();
+                cAudioInterface::bxAudio()->func_002A3C00(this, 2);
+                return isPastFinishLine();
+            }
+        }
+        if (getDidNotFinish() == true && SSXApp->getGame()->getCurrentState() == 4) {
+            doFinishEvent();
+        }
+    }
+    return isPastFinishLine();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", quitEvent__6cRider);
 #ifdef SKIP_ASM
