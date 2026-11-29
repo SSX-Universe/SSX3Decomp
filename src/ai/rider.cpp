@@ -9,6 +9,7 @@
 #include "realmem.h"
 #include "animation/animmodel.h"
 #include "ai/rideranim.h"
+#include "animation/animsequencer.h"
 #include "bx/memman.h"
 #include "ai/ridermetrix.h"
 #include "visualfx/worldlightman.h"
@@ -1099,6 +1100,73 @@ int cRider::estimateFinishScore()
 #endif
 
 INCLUDE_ASM("ai/rider", getMissionInt__C6cRider13eMissionQuery);
+#ifdef SKIP_ASM
+// Answers a mission script's question about the rider: a state test (0 or 1) or a points total. Stall, off-axis and
+// inverted are not answered on the PS2 (0).
+int cRider::getMissionInt(eMissionQuery query) const
+{
+    int result;
+    switch (query) {
+    case kMQ_Wipeout:
+        return getMotionState() == MS_Wipeout;
+    case kMQ_Reset:
+        return getControlState() == CS_Reset;
+    case kMQ_Air: {
+        bool air = false;
+        if (getMotionState() == MS_Air ||
+            (getMotionState() == MS_Wipeout && RiderHandler->getWipeoutMotionState() == 1)) {
+            air = true;
+        }
+        return air;
+    }
+    case kMQ_Ground:
+        return getMotionState() == MS_Ground;
+    case kMQ_Railslide:
+        return getMotionState() == MS_Railslide;
+    case kMQ_GrabHeld:
+        result = 0;
+        if (getControlState() == CS_Spin) {
+            result = RiderHandler->isGrabHeld() != 0;
+        }
+        return result;
+    case kMQ_TweakHeld:
+        result = 0;
+        if (getControlState() == CS_Spin) {
+            result = RiderHandler->isTweakHeld() != 0;
+        }
+        return result;
+    case kMQ_UberHeld:
+        result = 0;
+        if (getControlState() == CS_Spin) {
+            result = RiderHandler->isUberHeld() != 0;
+        }
+        return result;
+    case kMQ_NosePress:
+        return PressMode == kPM_Nose;
+    case kMQ_TailPress:
+        return PressMode == kPM_Tail;
+    case kMQ_Boosting:
+        return BoostWarp != 0.0f;
+    case kMQ_TotalPoints:
+        return RiderMetrix->getTotals().TotalPoints;
+    case kMQ_NumPerfectLanding:
+        return RiderMetrix->getTotals().NumPerfectLandingBonus;
+    case kMQ_NumLastSecondLanding:
+        return RiderMetrix->getTotals().NumLastSecondLandingBonus;
+    case kMQ_TotalStylePoints:
+        return RiderMetrix->getTotals().TotalStylePoints;
+    case kMQ_Punching:
+        result = 0;
+        if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch) {
+            if (RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(0)) {
+                result = RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(1) == 0;
+            }
+        }
+        return result;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", getIdentity__C6cRider);
 #ifdef SKIP_ASM
