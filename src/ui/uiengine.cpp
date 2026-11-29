@@ -1,4 +1,6 @@
 #include "common.h"
+#include "ui/uistate.h"
+#include "ui/uiscreen.h"
 #include "bx/memman.h"
 #include "render/font.h"
 #include "ui/uiengine.h"
@@ -66,6 +68,29 @@ bool cUIEngine::loadFile(const char* pName)
 #endif
 
 INCLUDE_ASM("ui/uiengine", addScreenByHashName__9cUIEngineP8cUIStateUiP9cUIScreen);
+#ifdef SKIP_ASM
+// Adds the named screen to the state: a new one unless one is passed in.
+cUIScreen* cUIEngine::addScreenByHashName(cUIState* state, unsigned int hashName, cUIScreen* screen)
+{
+    tUIScreenBlock* block = getScreenBlock();
+    tUnknownUIScreenEntry* entry = 0;
+    tUnknownUIScreenEntry* next = reinterpret_cast<tUnknownUIScreenEntry*>(block + 1);
+    for (unsigned int i = 0; i < block->mNumScreens; i++, next++) {
+        if (next->mHashName == hashName) {
+            entry = next;
+            break;
+        }
+    }
+    tUIScreenHeader* header = reinterpret_cast<tUIScreenHeader*>(reinterpret_cast<char*>(block) + entry->mOffset);
+    if (!screen) {
+        screen = new ("UIScreen", 0x100, 0) cUIScreen(state);
+    }
+    screen->setData(header);
+    state->addScreen(screen);
+    screen->createAllObjects();
+    return screen;
+}
+#endif
 
 INCLUDE_ASM("ui/uiengine", render2D__9cUIEngine);
 #ifdef SKIP_ASM

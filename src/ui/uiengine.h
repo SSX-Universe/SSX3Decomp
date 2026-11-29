@@ -106,8 +106,19 @@ struct tUnknownUITextureEntry {
 struct tUIHeaderBlock {
     /* 0x00 */ char Unknown00[0x8];
     /* 0x08 */ int mAnimBlockOffset;
-    /* 0x0C */ char Unknown0C[0x4];
+    /* 0x0C */ unsigned int mScreenBlockOffset;
     /* 0x10 */ int mTextureBlockOffset;
+};
+
+// The screen table: mNumScreens entries follow (PSP name; the entry type has no PSP name).
+struct tUIScreenBlock {
+    /* 0x0 */ unsigned int mNumScreens;
+};
+
+// One screen table entry: the screen's hash name and its header's offset from the table.
+struct tUnknownUIScreenEntry {
+    /* 0x0 */ unsigned int mHashName;
+    /* 0x4 */ unsigned int mOffset;
 };
 class cUIInput;
 class cUISoundInterface;
@@ -150,6 +161,10 @@ public:
     void update();
     bool loadFile(const char* pName);
     const tUIHeaderBlock* getHeaderBlock() const { return reinterpret_cast<const tUIHeaderBlock*>(mpData); }
+    tUIScreenBlock* getScreenBlock() const
+    {
+        return reinterpret_cast<tUIScreenBlock*>(mpData + getHeaderBlock()->mScreenBlockOffset);
+    }
     char* getAnimBlock() const { return mpData + getHeaderBlock()->mAnimBlockOffset; }
     char* getTextureBlock() const { return mpData + getHeaderBlock()->mTextureBlockOffset; }
     cUIFontInterface* getFontInterface() { return mpFontInterface; }

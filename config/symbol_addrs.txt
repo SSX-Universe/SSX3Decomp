@@ -1612,6 +1612,7 @@ _$_t8RoomMenu2ZQ217cDebugLobbyScreen12OnSelectUserZQ217cDebugLobbyScreen6OnChat 
 _$_t8ChatMenu1ZQ217cDebugLobbyScreen9OnMessage = 0x001DD398; //type:func
 _$_t21ChallengeResponseMenu2ZQ217cDebugLobbyScreen17OnAcceptChallengeZQ217cDebugLobbyScreen18OnDeclineChallenge = 0x001DD440; //type:func
 _$_t9AbortMenu1ZQ217cDebugLobbyScreen16OnAbortChallenge = 0x001DD4C0; //type:func
+__11tAttrScreen = 0x001DD580; //type:func
 func_001DD918__Fv = 0x001DD918; //type:func
 setOffset__10cPopupInfoG8t3Vector = 0x001DD950; //type:func
 getOffset__10cPopupInfo = 0x001DD990; //type:func

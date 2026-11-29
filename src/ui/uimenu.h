@@ -32,6 +32,7 @@ public:
 // 0x74 (PSP 0x80).
 class cUIGroup : public cUIThing {
 public:
+    cUIGroup() : cUIThing(0, 0) {}
     virtual ~cUIGroup() {}
     virtual cUIThing* getObjectByHashName(unsigned int hashName);
     virtual void* traverseFlat(cListOperator* op);
