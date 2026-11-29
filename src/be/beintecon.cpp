@@ -18,11 +18,13 @@ cBEEconInterface* cBEEconInterface::getThis()
 
 INCLUDE_ASM("be/beintecon", getMoney__C16cBEEconInterfacei13eBECharacters);
 #ifdef SKIP_ASM
-// 98.21%: only the final adds' order and registers differ. See docs/problematic_functions.md.
 // Only the two human profiles save a career.
 int cBEEconInterface::getMoney(int profile, eBECharacters character) const
 {
-    return profile < 2 ? cBELibrary::getCareer(profile, character).mMoney : 0;
+    if (profile >= 2) {
+        return 0;
+    }
+    return cBELibrary::profileLib[profile][character].mMoney;
 }
 #endif
 
@@ -38,11 +40,13 @@ int cBEEconInterface::getMoney(int aiIndex) const
 
 INCLUDE_ASM("be/beintecon", getTotalMoneyEarned__C16cBEEconInterfacei13eBECharacters);
 #ifdef SKIP_ASM
-// 98.21%: only the final add differs. See docs/problematic_functions.md.
 // Only the two human profiles save a career.
 unsigned int cBEEconInterface::getTotalMoneyEarned(int profile, eBECharacters character) const
 {
-    return profile < 2 ? cBELibrary::getCareer(profile, character).mTotalMoneyEarned : 0;
+    if (profile >= 2) {
+        return 0;
+    }
+    return cBELibrary::profileLib[profile][character].mTotalMoneyEarned;
 }
 #endif
 
@@ -65,11 +69,13 @@ INCLUDE_ASM("be/beintecon", func_00150AE0);
 
 INCLUDE_ASM("be/beintecon", reduceMoney__16cBEEconInterfacei13eBECharactersUi);
 #ifdef SKIP_ASM
-// Same behaviour, partial: only the operand order of the final add differs. See docs/problematic_functions.md.
 // Only the two human profiles have money.
 int cBEEconInterface::reduceMoney(int profile, eBECharacters character, unsigned int amount)
 {
-    return profile < 2 ? cBELibrary::getCareer(profile, character).mMoney -= amount : 0;
+    if (profile >= 2) {
+        return 0;
+    }
+    return cBELibrary::profileLib[profile][character].mMoney -= amount;
 }
 #endif
 
