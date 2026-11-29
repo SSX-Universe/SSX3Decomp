@@ -41,6 +41,8 @@ public:
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
     int getCurrentHighlightLevel(int highlight);
     int convertRankToMedal(int rank);
+    // The best medal the player has on a track (0-2 medals, 3 none).
+    unsigned int getBestMedalOnTrack(int player, eBELocationID location, eBEGameEvent gameEvent);
     static void processHighlight(cBECharProfileDB* profile, eBEChallengeType type, int value);
 
     static cBEScoreInterface* instance;

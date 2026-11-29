@@ -12,7 +12,7 @@ public:
     virtual ~cGameModeHandler() {}
     virtual void init();
     virtual void purge();
-    virtual void unknownSlot4();
+    virtual void cleanRiderRanksPoints(); // PSP name, from the call in cGMFreerideHandler::init
     virtual void unknownSlot5();
     virtual bool riderCheckpointHit(int aiIndex, int checkpoint); // slot 6
     // Slots 7-11 (PSP names and order; the PS2 has no getEventGoal and later slots).
@@ -51,6 +51,7 @@ public:
 // are declared.
 class cGMPointHandler : public cGameModeHandler {
 public:
+    virtual void init();
     virtual bool riderCheckpointHit(int aiIndex, int checkpoint);
 
     /* 0x4 */ int uiScoreToBeat;               // PSP 0x2F4
@@ -97,11 +98,24 @@ public:
     /* 0x04 */ int iCurrModeHandler; // PSP 0x0
     /* 0x08 */ int iCurrentGameEvent;
     /* 0x0C */ int iCurrentGamePath;
-    /* 0x10 */ char Unknown10[0x60];
+    /* 0x10 */ int iNumberAI;
+    /* 0x14 */ int iSimAI;
+    /* 0x18 */ int iCharacters[10]; // 62 in the PSP build
+    /* 0x40 */ int iCheatCharacters[10]; // 62 in the PSP build
+    /* 0x68 */ int iLocation; // PSP 0x224
+    /* 0x6C */ int iNextLocation; // PSP 0x228
     /* 0x70 */ int iNextHeat; // PSP 0x21C
     /* 0x74 */ int iRestoreHeat;
-    /* 0x78 */ char Unknown78[0xC];
-    /* 0x84 */ int Unknown84; // set to 1 by initGameMode
+    /* 0x78 */ unsigned int uiTimeLimit; // PSP 0x208
+    /* 0x7C */ unsigned int uiPointTarget;
+    /* 0x80 */ bool bIsEventDone; // PSP 0x210
+    /* 0x84 */ int Unknown84; // set to 1 by initGameMode (PS2 only, by the PSP store order)
+    /* 0x88 */ bool bIsTimedEvent;
+    /* 0x8C */ bool bHasPointTarget;
+    /* 0x90 */ int Unknown90;
+    /* 0x94 */ int Unknown94;
+    /* 0x98 */ bool bIsLastHeat; // PSP 0x213
+    /* 0x9C */ bool bAreResultsLocked;
 };
 
 #endif /* MAIN_GAMEMODEMAN_H */
