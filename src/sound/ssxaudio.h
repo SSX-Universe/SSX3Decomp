@@ -77,6 +77,7 @@ public:
     int func_002A4168(); // game mode tests used by PartialRestart; see docs/unnamed_symbols.md
     bool func_002A41C8(int location); // true for locations 8 to 10; see docs/unnamed_symbols.md
     int func_002A41D8();
+    bool func_002A4238(int location); // true for locations 11 to 13; see docs/unnamed_symbols.md
     void func_0029D8E0();
     void func_0029C7B0();         // see docs/unnamed_symbols.md
     void func_0028C8C0(int value); // sets the member at 0x6250

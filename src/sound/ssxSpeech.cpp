@@ -209,8 +209,19 @@ int cSSXAudio::func_002A4168()
 INCLUDE_ASM("sound/ssxSpeech", func_002A41C8__9cSSXAudioi);
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A41D8__9cSSXAudio);
+#ifdef SKIP_ASM
+int cSSXAudio::func_002A41D8()
+{
+    cBENewRaceInterface* newRace =
+        static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (func_002A4238(newRace->getLocation()->locationID)) {
+        return 1;
+    }
+    return cBENewRaceInterface::newRace.cGameMode == kGAMEMODE_TIMETRIAL;
+}
+#endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A4238);
+INCLUDE_ASM("sound/ssxSpeech", func_002A4238__9cSSXAudioi);
 
 INCLUDE_ASM("sound/ssxSpeech", func_002A4248);
 
