@@ -766,11 +766,10 @@ void cFEMemCard::onLoseFocus(cUIState* pNextState)
 INCLUDE_ASM("fe/fememcard", displayFileOK__10cFEMemCard);
 #ifdef SKIP_ASM
 // Whether the files on the checked card can be listed.
-// 96.78%: retail sets the result with movn from a register holding 1, GCC emits sltu here (see
-// docs/problematic_functions.md).
 bool cFEMemCard::displayFileOK()
 {
     bool result = false;
+    bool yes = true; // a register holding 1 gives retail's movn
     cMCOverlayManager* manager = SSXApp->getMCManager();
     if (mState != 0 && mState != 6 && manager->mCheckAllowed && !manager->mGetDir && !manager->mpMemCard->IsBusy()) {
         bool reading = manager->GetState() == kMCOverlay_ReadingCard;
@@ -778,7 +777,7 @@ bool cFEMemCard::displayFileOK()
             bool done = manager->GetState() == kMCOverlay_Done;
             if (!done) {
                 if (manager->mpMemCard->unknownSlot75()) {
-                    result = true;
+                    result = yes;
                 }
             }
         }
