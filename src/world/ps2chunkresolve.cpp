@@ -3,7 +3,7 @@
 #include "world/worldinterface.h"
 #include "world/worldcache.h"
 
-INCLUDE_ASM("world/ps2chunkresolve", func_003ABF20);
+INCLUDE_ASM("world/ps2chunkresolve", func_003ABF20__16cPspChunkResolveP12tModelRecord);
 
 INCLUDE_ASM("world/ps2chunkresolve", func_003ABF50);
 
