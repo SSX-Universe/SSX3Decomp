@@ -26,6 +26,14 @@ public:
     static float& DropMaxRotationChange() { return m_DropMaxRotationChange; }
     static tARGB& DropTintMin() { return m_DropTintMin; }
     static tARGB& DropTintMax() { return m_DropTintMax; }
+    static float& CrystalMinLifeSpan() { return m_CrystalMinLifeSpan; }
+    static float& CrystalMaxLifeSpan() { return m_CrystalMaxLifeSpan; }
+    static float& CrystalMinSize() { return m_CrystalMinSize; }
+    static float& CrystalMaxSize() { return m_CrystalMaxSize; }
+    static float& CrystalMaxWidthHeightDifference() { return m_CrystalMaxWidthHeightDifference; }
+    static float& CrystalMaxRotationChange() { return m_CrystalMaxRotationChange; }
+    static tARGB& CrystalTintMin() { return m_CrystalTintMin; }
+    static tARGB& CrystalTintMax() { return m_CrystalTintMax; }
 
     static int m_NumDrops;
     static int m_NumIceCrystals;
@@ -42,6 +50,14 @@ public:
     static float m_DropMaxRotationChange;
     static tARGB m_DropTintMin;
     static tARGB m_DropTintMax;
+    static float m_CrystalMinLifeSpan;
+    static float m_CrystalMaxLifeSpan;
+    static float m_CrystalMinSize;
+    static float m_CrystalMaxSize;
+    static float m_CrystalMaxWidthHeightDifference;
+    static float m_CrystalMaxRotationChange;
+    static tARGB m_CrystalTintMin;
+    static tARGB m_CrystalTintMax;
 };
 
 // The effects' own random stream: its state is the bits of the last float it made, in [1, 2).
@@ -86,7 +102,17 @@ struct tCrystal {
 
     /* 0x00 */ int mNumSpawned;
     /* 0x04 */ bool mActive;
-    /* 0x08 */ char Unknown08[0x44];
+    /* 0x08 */ t2Vector mPosition;
+    /* 0x10 */ t2Vector mSize;
+    /* 0x18 */ t2Vector mVelocity;
+    /* 0x20 */ float mAge;
+    /* 0x24 */ float mDeath;
+    /* 0x28 */ tARGB mColour; // PSP 0x30
+    /* 0x38 */ float mRotation;
+    /* 0x3C */ float mRotationChangeOverLifetime;
+    /* 0x40 */ float mSmallMovementTimeLeft;
+    /* 0x44 */ float mSmallMovementX;
+    /* 0x48 */ float mSmallMovementY;
 };
 
 // Snow and water drops and ice crystals splashed onto the screen (camera lens). Size 0x1030.
