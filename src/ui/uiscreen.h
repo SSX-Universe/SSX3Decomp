@@ -90,6 +90,7 @@ public:
     unsigned short getFrameByLabel(unsigned int hashname);
     tUIFrameHeader* getFrameByIndex(unsigned short frameNumber);
     bool isVisible() const;
+    void setVisible(bool visible);
     cUIEngine* getEngine() { return mpState->getEngine(); }
     cUIState* getParentState() { return mpState; }
     void parseObjectAnim(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
