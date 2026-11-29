@@ -148,11 +148,29 @@ void cScriptMemOp::operator delete(void* memory)
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00272510);
+INCLUDE_ASM("inseq/inseq", __vd__12cScriptMemOpPv);
+#ifdef SKIP_ASM
+void cScriptMemOp::operator delete[](void* memory)
+{
+    operator delete(memory);
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00272530);
+INCLUDE_ASM("inseq/inseq", func_00272530__FPv);
+#ifdef SKIP_ASM
+void func_00272530(void* memory)
+{
+    cScriptMemOp::operator delete(memory);
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00272550);
+INCLUDE_ASM("inseq/inseq", func_00272550__FPv);
+#ifdef SKIP_ASM
+void func_00272550(void* memory)
+{
+    cScriptMemOp::operator delete(memory);
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetCubicSplineValue__FfPf);
 #ifdef SKIP_ASM
@@ -475,7 +493,13 @@ int cInSeq::GetScriptDataNumEntities(const char* pData)
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00272D40);
+INCLUDE_ASM("inseq/inseq", GetScriptDataNumEntityVariations__6cInSeqPCci);
+#ifdef SKIP_ASM
+int cInSeq::GetScriptDataNumEntityVariations(const char* pData, int entity)
+{
+    return cScriptPlayerEntity::GetNumVariations(func_00274D90(pData, entity));
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", __25cScriptPlayerChannelBlock);
 #ifdef SKIP_ASM
@@ -798,6 +822,30 @@ cScriptPlayerChannelObject::~cScriptPlayerChannelObject()
 #endif
 
 INCLUDE_ASM("inseq/inseq", Play__26cScriptPlayerChannelObjectPCcP19cScriptPlayerEntityRi);
+#ifdef SKIP_ASM
+// Starts the channel on its data, activating the keys at frame 0; false when there are no keys.
+bool cScriptPlayerChannelObject::Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events)
+{
+    mpData = pScriptData;
+    mpOwner = pOwner;
+    mpHeader = reinterpret_cast<tInSeqObjectChannelHeader*>(const_cast<char*>(pScriptData));
+    if (mpHeader->numKeys != 0) {
+        mpObjectArray = reinterpret_cast<tObjectEntry*>(
+            pOwner->mpOwner->mpManager->mHeap.AllocMem(mpHeader->numTracks * sizeof(tObjectEntry)));
+        for (int i = 0; i < mpHeader->numTracks; i++) {
+            // The PSP build clears each entry here; nothing is left of it on the PS2.
+        }
+        mNextKeyIndex = 0;
+        mpNextKey = reinterpret_cast<tInSeqObjectChannelKey*>(&mpHeader->keyStart);
+        while (mpNextKey && mpNextKey->frameStart == 0) {
+            events |= 1;
+            AddActiveKey(mpNextKey);
+            LoadNextScriptKey();
+        }
+    }
+    return mpHeader->numKeys != 0;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Stop__26cScriptPlayerChannelObject);
 #ifdef SKIP_ASM
@@ -820,6 +868,47 @@ void cScriptPlayerChannelObject::Stop()
 #endif
 
 INCLUDE_ASM("inseq/inseq", Update__26cScriptPlayerChannelObjectffRi);
+#ifdef SKIP_ASM
+// Drops the objects that have ended, advances the rest and activates the keys that have started. False when
+// nothing is left.
+bool cScriptPlayerChannelObject::Update(float currFrame, float frameDelta, int& eventBits)
+{
+    tObjectEntry* prev = 0;
+    tObjectEntry* entry = mpActiveObjectList;
+    while (entry != 0) {
+        if (entry->frameEnd <= currFrame) {
+            eventBits |= 2;
+            if (prev == 0) {
+                mpActiveObjectList = entry->pNext;
+                entry = mpActiveObjectList;
+            } else {
+                entry = entry->pNext;
+                prev->pNext = entry;
+            }
+            mNumActiveObjects--;
+        } else {
+            prev = entry;
+            entry->objectFrameStart += entry->playRate * frameDelta;
+            entry = entry->pNext;
+        }
+    }
+    for (;;) {
+        float framesPast;
+        if (mpNextKey != 0 && (framesPast = currFrame - mpNextKey->frameStart) >= 0.0f) {
+            eventBits |= 1;
+        tObjectEntry* added = AddActiveKey(mpNextKey);
+        added->objectFrameStart += framesPast * added->playRate;
+        LoadNextScriptKey();
+    } else {
+            break;
+        }
+    }
+    if (mpActiveObjectList == 0 && mpNextKey == 0) {
+        return false;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetNextKeyFrame__26cScriptPlayerChannelObject);
 #ifdef SKIP_ASM
@@ -1154,7 +1243,14 @@ int cScriptPlayerEntity::GetScriptLength()
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00274358);
+INCLUDE_ASM("inseq/inseq", func_00274358__19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+// The current variation's length in frames, read from the data rather than mpSystemHeader.
+int cScriptPlayerEntity::func_00274358()
+{
+    return reinterpret_cast<const tInSeqEntityHeader*>(mpData + mpVariationTable[mCurrVariation])->numFrames;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetCurrVariation__19cScriptPlayerEntity);
 #ifdef SKIP_ASM
@@ -1172,7 +1268,13 @@ int cScriptPlayerEntity::GetNumVariations()
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00274398);
+INCLUDE_ASM("inseq/inseq", GetNumVariations__19cScriptPlayerEntityPCc);
+#ifdef SKIP_ASM
+int cScriptPlayerEntity::GetNumVariations(const char* pData)
+{
+    return reinterpret_cast<const tInSeqScriptEntityBlockHeader*>(pData)->numVariations;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetProjectID__19cScriptPlayerEntity);
 #ifdef SKIP_ASM
@@ -1182,7 +1284,13 @@ unsigned int cScriptPlayerEntity::GetProjectID()
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_002743B0);
+INCLUDE_ASM("inseq/inseq", GetDataSize__19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+unsigned int cScriptPlayerEntity::GetDataSize()
+{
+    return mpBlockHeader->blockSize;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_002743C0__FPCc);
 #ifdef SKIP_ASM
@@ -1201,7 +1309,15 @@ int cScriptPlayerEntity::GetType()
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_002743D8);
+INCLUDE_ASM("inseq/inseq", GetType__19cScriptPlayerEntityPCc);
+#ifdef SKIP_ASM
+// The type in the first variation's header of raw entity data.
+int cScriptPlayerEntity::GetType(const char* pData)
+{
+    const tInSeqScriptEntityBlockHeader* block = reinterpret_cast<const tInSeqScriptEntityBlockHeader*>(pData);
+    return reinterpret_cast<const tInSeqEntityHeader*>(pData + block->varOffsetTableStart)->type;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", DoFrameUpdate__19cScriptPlayerEntityff);
 #ifdef SKIP_ASM
@@ -1251,7 +1367,13 @@ cScriptPlayerMain::cScriptPlayerMain()
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00274578);
+INCLUDE_ASM("inseq/inseq", _$_17cScriptPlayerMain);
+#ifdef SKIP_ASM
+cScriptPlayerMain::~cScriptPlayerMain()
+{
+    DeInit();
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Init__17cScriptPlayerMainPCcP6cInSeqi);
 #ifdef SKIP_ASM
@@ -1279,6 +1401,33 @@ unsigned int cScriptPlayerMain::Init(const char* script, cInSeq* inSeq, int inde
 #endif
 
 INCLUDE_ASM("inseq/inseq", DeInit__17cScriptPlayerMain);
+#ifdef SKIP_ASM
+void cScriptPlayerMain::DeInit()
+{
+    if (mpData != 0) {
+        Stop();
+        for (int i = 0; i < mpSystemHeader->numEntities; i++) {
+            mpEntityPlayers[i].DeInit();
+        }
+        delete[] mpEntityPlayers;
+        mID = -1;
+        mpData = 0;
+        mpManager = 0;
+        mpUserData = 0;
+        mpSystemHeader = 0;
+        mpDataHeader = 0;
+        mpEntityPlayers = 0;
+        mLoopScript = false;
+        mPlayState = 0;
+        mPlaySpeed = 1.0f;
+        mCurrFrame = 0.0f;
+        mNumPaused = 0;
+        mScriptLength = -1;
+        mJumpFrame = -1;
+        mNumSteps = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", SetPlaySpeed__17cScriptPlayerMainf);
 #ifdef SKIP_ASM
@@ -1320,6 +1469,23 @@ void cScriptPlayerMain::SetLoop(bool loopScript)
 #endif
 
 INCLUDE_ASM("inseq/inseq", Preview__17cScriptPlayerMainP10cInSeqComm);
+#ifdef SKIP_ASM
+void cScriptPlayerMain::Preview(cInSeqComm* comm)
+{
+    float speed = mPlaySpeed;
+    mpPreviewCommInterface = comm;
+    mPlaySpeed = 1.0f;
+    bool loopScript = mLoopScript;
+    Play(false);
+    while (mPlayState != 0) {
+        mPlaySpeed = 1.0f;
+        UpdateFrame();
+    }
+    mPlaySpeed = speed;
+    mLoopScript = loopScript;
+    mpPreviewCommInterface = 0;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GoToFrame__17cScriptPlayerMaini);
 #ifdef SKIP_ASM

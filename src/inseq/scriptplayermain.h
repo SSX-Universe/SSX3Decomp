@@ -23,6 +23,7 @@ struct tInSeqScriptHeader {
 class cScriptPlayerMain {
 public:
     cScriptPlayerMain();
+    ~cScriptPlayerMain();
     unsigned int Init(const char* script, cInSeq* inSeq, int index); // returns the script size
     // The script's own header inside raw script data, or null if the sequence header is shorter than 13 bytes.
     static const char* GetHeader(const char* pData);
