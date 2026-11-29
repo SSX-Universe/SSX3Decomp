@@ -9,7 +9,7 @@ int cMonitor::MONITOR_Create(int delayMs, int (cController::*callback)(cControll
 {
     int slot = func_002ADC30(++mReEntryCheck);
     if (slot >= 0) {
-        mMonitorInstance[slot].func_002AD888(delayMs, callback, ptr, data1, data2, data3, data4);
+        mMonitorInstance[slot].Create(delayMs, callback, ptr, data1, data2, data3, data4);
     }
     mReEntryCheck--;
     return slot;
