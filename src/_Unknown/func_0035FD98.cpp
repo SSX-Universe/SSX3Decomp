@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_0035FD98", func_0035FD98);
+INCLUDE_ASM("_Unknown/func_0035FD98", writeToReplayFrame__17cUVScrollModifierP14cBxReplayFrame);

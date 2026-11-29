@@ -2,6 +2,7 @@
 #include "object/transformmodifier.h"
 #include "object/modifierblock.h"
 #include "object/movenode.h"
+#include "bx/replayframe.h"
 
 INCLUDE_ASM("object/modifierblock", __14tModifierBlock);
 #ifdef SKIP_ASM
@@ -359,6 +360,69 @@ bool tModifierBlock::findRail(tResourceID splineId)
 #endif
 
 INCLUDE_ASM("object/modifierblock", writeToReplayFrame__14tModifierBlockP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void tModifierBlock::writeToReplayFrame(cBxReplayFrame* data)
+{
+    tUnknownModifierBlockReplay state;
+    state.Flags = 0;
+    state.PhysicsType = 0;
+    state.TransformType = 0;
+    state.NumEffects = 0;
+    state.NumRails = 0;
+    for (int i = 0; i < 32; i++) {
+        state.EffectTypes[i] = 0;
+    }
+    if (RootTransform != 0) {
+        state.Flags |= 1;
+        state.TransformType = RootTransform->getTransformType();
+    }
+    if (UVScroll != 0) {
+        state.Flags |= 2;
+    }
+    if (TexFlip != 0) {
+        state.Flags |= 4;
+    }
+    if (Physics != 0) {
+        state.Flags |= 8;
+        state.PhysicsType = Physics->getType();
+    }
+    for (cEffectLink* effect = Effect.getNext(); effect != 0; effect = effect->getNext()) {
+        state.EffectTypes[state.NumEffects++] = effect->getType();
+    }
+    if (state.NumEffects > 0) {
+        state.Flags |= 0x10;
+    }
+    for (cRailLink* rail = Rail.Next; rail != 0; rail = rail->Next) {
+        state.NumRails++;
+    }
+    if (state.NumRails > 0) {
+        state.Flags |= 0x20;
+    }
+    data->write(reinterpret_cast<const char*>(&state), sizeof(state));
+    if (RootTransform != 0) {
+        RootTransform->writeToReplayFrame(data);
+    }
+    if (UVScroll != 0) {
+        UVScroll->writeToReplayFrame(data);
+    }
+    if (TexFlip != 0) {
+        TexFlip->writeToReplayFrame(data);
+    }
+    if (Physics != 0) {
+        Physics->writeToReplayFrame(data);
+    }
+    if (state.NumEffects > 0) {
+        for (cEffectLink* effect = Effect.getNext(); effect != 0; effect = effect->getNext()) {
+            effect->writeToReplayFrame(data);
+        }
+    }
+    if (state.NumRails > 0) {
+        for (cRailLink* rail = Rail.Next; rail != 0; rail = rail->Next) {
+            rail->writeToReplayFrame(data);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/modifierblock", readFromReplayFrame__14tModifierBlockP14cBxReplayFrame);
 

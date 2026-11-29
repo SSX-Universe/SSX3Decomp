@@ -17,6 +17,8 @@ public:
     virtual void update();
     virtual void signal(int signal, float value);
     virtual bool isActive() const;
+    virtual int getType() const;
+    virtual void writeToReplayFrame(class cBxReplayFrame* frame);
 
     /* 0x0 */ bool Active;
     // vtable pointer at 0x4
