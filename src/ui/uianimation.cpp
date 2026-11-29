@@ -100,6 +100,12 @@ cUIAnimation::cUIAnimation(tUIAnimation* header)
 #endif
 
 INCLUDE_ASM("ui/uianimation", _$_12cUIAnimation);
+#ifdef SKIP_ASM
+cUIAnimation::~cUIAnimation()
+{
+    delete[] mpAnimChannels;
+}
+#endif
 
 INCLUDE_ASM("ui/uianimation", func_00397440);
 
