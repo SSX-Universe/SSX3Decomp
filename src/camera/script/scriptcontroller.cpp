@@ -37,7 +37,13 @@ float cCameraAlgorithm::getDefaultView()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167E40);
+INCLUDE_ASM("camera/script/scriptcontroller", getTargetPos__16cCameraAlgorithm);
+#ifdef SKIP_ASM
+t4Vector cCameraAlgorithm::getTargetPos()
+{
+    return t4Vector::Zero;
+}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167E58__Fv);
 #ifdef SKIP_ASM
