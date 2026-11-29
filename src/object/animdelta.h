@@ -13,6 +13,7 @@ public:
     virtual ~cAnimDeltaNode();
     virtual void* getNodeState();
     virtual void signal(int signal, float value);
+    virtual bool updateNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x6C */ float Delta;

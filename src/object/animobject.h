@@ -42,6 +42,7 @@ public:
     float getAnimSpeed();
     virtual void expire(const bool runScript);
     virtual bool isComplete();
+    virtual bool updateNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void signal(int signal, float value);
     void updateCycle();
