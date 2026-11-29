@@ -7,6 +7,7 @@ struct t4Vector;
 
 class cRider;
 class cBankMonitorInstance;
+class cMusicSys;
 
 enum eVolumeControl {
     keVolumeControl_All = -1,
@@ -56,8 +57,6 @@ enum eIconType {
 class cSSXAudio {
 public:
     // Unnamed (see docs/unnamed_symbols.md); the world map calls them as it opens and closes.
-    void func_0028F5B8();
-    void func_0028F678(int unknown);
     void PlayIconSound(eIconType type, cRider* rider, float volume);
     void Lift(cRider* rider);
     void BoostBar(cRider* rider, float bar, float amount);
@@ -125,6 +124,29 @@ public:
     void func_002A3CE8(class cRider* rider, int unknown); // plays checkpoint speech; see docs/unnamed_symbols.md
     void func_002A72D8(int handle, float fadeTime); // stops a crowd sound (sound/crowdsys)
     void func_0028F140(int state); // changes the music state (value at 0x6290); see docs/unnamed_symbols.md
+    // The cMusicSys embedded at 0x118 (its first word is the virtual base pointer Unknown118 names, and its
+    // vtable pointer is at 0x5558).
+    cMusicSys* GetMusicSys() { return reinterpret_cast<cMusicSys*>(&Unknown118); }
+    // Music helpers (sound/ssxmusic, unnamed).
+    int func_0028D898();
+    bool func_0028D960();
+    bool func_0028DEF0(int value);
+    void func_0028DF08();
+    int func_0028DF18(int unknown);
+    bool func_0028E068();
+    void func_0028EF90();
+    void func_0028D5A0(int index);
+    void func_0028D740(int code, cRider* rider);
+    bool func_0028D7D8(cRider* rider);
+    void func_0028F328(int value);
+    int func_0028F3C8(int value);
+    void func_0028F520();
+    void func_0028F558(int location);
+    void func_0028F5B8();
+    void func_0028F678(bool restart);
+    void func_0028F700();
+    void func_0028F730();
+    void func_0028FA98(float fadeTime);
     void SetAudioUpdateState(eUpdateState state);
     void CountdownStart();
     void CountdownBeep(int count);
@@ -232,11 +254,24 @@ public:
     /* 0x6078 */ int Unknown6078;
     /* 0x607C */ char Unknown607C[0x4];
     /* 0x6080 */ float mLastWipeoutRecoverPercent[2]; // PSP 0x860
-    /* 0x6088 */ char Unknown6088[0x4];
+    /* 0x6088 */ int Unknown6088; // set while func_0028F5B8 has paused the sound effects
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
-    /* 0x6090 */ char Unknown6090[0x1C4];
+    /* 0x6090 */ char Unknown6090[0x1AC];
+    /* 0x623C */ int Unknown623C;
+    /* 0x6240 */ int Unknown6240;
+    /* 0x6244 */ char Unknown6244[0x10];
     /* 0x6254 */ int Unknown6254; // while set, func_0028E888 sends music code 19
-    /* 0x6258 */ char Unknown6258[0x5C];
+    /* 0x6258 */ char Unknown6258[0x2C];
+    /* 0x6284 */ int Unknown6284; // the location whose music is set up
+    /* 0x6288 */ char Unknown6288[0x8];
+    /* 0x6290 */ int Unknown6290; // the music state (func_0028F140)
+    /* 0x6294 */ int Unknown6294;
+    /* 0x6298 */ int Unknown6298;
+    /* 0x629C */ int Unknown629C;
+    /* 0x62A0 */ int Unknown62A0; // an AI index, or -1
+    /* 0x62A4 */ char Unknown62A4[0x4];
+    /* 0x62A8 */ int Unknown62A8; // a bank sound's handle, or -1
+    /* 0x62AC */ char Unknown62AC[0x8];
     /* 0x62B4 */ bool mArcadeSFX;
     /* 0x62B8 */ char Unknown62B8[0x4];
     /* 0x62BC */ tVolumeControlInfo mVolumeControl[keVolumeControl_Num];
