@@ -755,6 +755,41 @@ bool cScriptPlayerEntity::ExecutePlay()
 #endif
 
 INCLUDE_ASM("inseq/inseq", Stop__19cScriptPlayerEntity);
+#ifdef SKIP_ASM
+// Releases the comm object, then stops and deletes every channel player.
+void cScriptPlayerEntity::Stop()
+{
+    if (!mIsPlaying) {
+        return;
+    }
+    if (mpEntityComm != 0) {
+        mpEntityComm->OnInSeqRelease(this, mpSystemHeader->type);
+    }
+    mpEntityComm = 0;
+    if (mpSystemHeader->numChannels != 0) {
+        for (int i = 0; i < mpSystemHeader->numChannels; i++) {
+            mpChannelPlayers[i]->Stop();
+            switch (mpChannelPlayers[i]->GetType()) {
+            case 0:
+                delete static_cast<cScriptPlayerChannelSpline*>(mpChannelPlayers[i]);
+                break;
+            case 1:
+                delete static_cast<cScriptPlayerChannelObject*>(mpChannelPlayers[i]);
+                break;
+            case 2:
+                delete static_cast<cScriptPlayerChannelEvent*>(mpChannelPlayers[i]);
+                break;
+            case 3:
+                delete static_cast<cScriptPlayerChannelBlock*>(mpChannelPlayers[i]);
+                break;
+            }
+        }
+        mpOwner->mpManager->mHeap.FreeMem(reinterpret_cast<char*>(mpChannelPlayers));
+        mpChannelPlayers = 0;
+    }
+    mIsPlaying = false;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Restart__19cScriptPlayerEntity);
 
