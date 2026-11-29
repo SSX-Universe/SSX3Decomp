@@ -171,7 +171,7 @@ cFEStateOnlineCharacterSelect::cFEStateOnlineCharacterSelect(cUIEngine* engine)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B0FB0);
+INCLUDE_ASM("fe/festatenetconfig", onCreateScreen__29cFEStateOnlineCharacterSelect);
 
 INCLUDE_ASM("fe/festatenetconfig", onUpdate__29cFEStateOnlineCharacterSelect);
 #ifdef SKIP_ASM
@@ -181,11 +181,11 @@ void cFEStateOnlineCharacterSelect::onUpdate()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B1068);
+INCLUDE_ASM("fe/festatenetconfig", onGainTransition__29cFEStateOnlineCharacterSelectb);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B10F8);
+INCLUDE_ASM("fe/festatenetconfig", onWidgetCreate__29cFEStateOnlineCharacterSelectP8cUIThing);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B1280);
+INCLUDE_ASM("fe/festatenetconfig", onWidgetEvent__29cFEStateOnlineCharacterSelectP8cUIThingUi);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B14D8);
 
@@ -241,9 +241,9 @@ cFEStateChatRoom::~cFEStateChatRoom()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B2070);
+INCLUDE_ASM("fe/festatenetconfig", onCreateScreen__16cFEStateChatRoom);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B22A0);
+INCLUDE_ASM("fe/festatenetconfig", updateSkip__16cFEStateChatRoom);
 
 INCLUDE_ASM("fe/festatenetconfig", onUpdate__16cFEStateChatRoom);
 #ifdef SKIP_ASM
@@ -266,13 +266,13 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B2CD0);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B2DA0);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B2EB8);
+INCLUDE_ASM("fe/festatenetconfig", onWidgetCreate__16cFEStateChatRoomP8cUIThing);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B31A0);
+INCLUDE_ASM("fe/festatenetconfig", onWidgetEvent__16cFEStateChatRoomP8cUIThingUi);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B33D8);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B3490);
+INCLUDE_ASM("fe/festatenetconfig", onGainTransition__16cFEStateChatRoomb);
 
 INCLUDE_ASM("fe/festatenetconfig", onGainFocus__16cFEStateChatRoomP8cUIState);
 #ifdef SKIP_ASM
@@ -349,7 +349,7 @@ void cFEStateChatRoom::onPopupEvent(cUIState* state, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B38D0);
+INCLUDE_ASM("fe/festatenetconfig", onInputBegin__16cFEStateChatRoomP8cUIInput);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B3978);
 
@@ -527,9 +527,9 @@ void cFEStateAuthDNASError::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B6BB8);
+INCLUDE_ASM("fe/festatenetconfig", onWidgetCreate__21cFEStateAuthDNASErrorP8cUIThing);
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B6C98);
+INCLUDE_ASM("fe/festatenetconfig", onGainTransition__21cFEStateAuthDNASErrorb);
 
 INCLUDE_ASM("fe/festatenetconfig", handleEvent__21cFEStateAuthDNASErroriPv);
 #ifdef SKIP_ASM

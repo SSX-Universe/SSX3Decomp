@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,610 | 37.14% |
+| Matching | 5,619 | 37.19% |
 | Partial | 63 | 0.42% |
-| Not started | 9,434 | 62.45% |
+| Not started | 9,425 | 62.39% |
 | **Total** | **15,107** | |
 
-Code matched: 650,296 of 3,330,556 bytes (19.53%).
+Code matched: 650,664 of 3,330,556 bytes (19.54%).
 
 ## Per-file summary
 
@@ -34,8 +34,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 74 | 0 | 22 | 96 |
 | `be/beintreward` | 71 | 1 | 29 | 101 |
 | `fe/festaterewards` | 69 | 0 | 51 | 120 |
+| `camera/script/scriptcontroller` | 66 | 2 | 30 | 98 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
-| `camera/script/scriptcontroller` | 62 | 2 | 34 | 98 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
 | `ai/rider` | 55 | 3 | 56 | 114 |
@@ -146,6 +146,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
 | `ai/riderhandler` | 10 | 0 | 8 | 18 |
+| `animation/animmodel` | 10 | 0 | 13 | 23 |
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 1 | 11 |
@@ -154,7 +155,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uianimation` | 10 | 0 | 2 | 12 |
 | `ui/uitextscroll` | 10 | 0 | 4 | 14 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
-| `animation/animmodel` | 9 | 0 | 14 | 23 |
 | `bx/appman` | 9 | 0 | 9 | 18 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
@@ -257,6 +257,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/finishlinecontrol` | 2 | 0 | 2 | 4 |
 | `ai/control/naturalaircontrol` | 2 | 0 | 3 | 5 |
 | `ai/motion/airmotion` | 2 | 0 | 8 | 10 |
+| `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
 | `animation/mdfarchive` | 2 | 0 | 4 | 6 |
 | `be/bedbreward` | 2 | 0 | 11 | 13 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
@@ -694,6 +695,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00113E48` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E70` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113E78` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00116930` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0013F8F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001406C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140708` | 1 | 0 | 0 | 1 |
@@ -929,6 +931,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00284880` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00291430` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00296308` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00296E18` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00297430` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00297498` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029B7E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029B960` | 1 | 0 | 0 | 1 |
@@ -1246,7 +1250,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/tParticleEmitter_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/usprintf` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
-| `ai/motion/staticmotion` | 1 | 0 | 1 | 2 |
 | `be/bestatepost` | 1 | 0 | 1 | 2 |
 | `be/bestatepre` | 1 | 0 | 1 | 2 |
 | `be/bestaterace` | 1 | 0 | 1 | 2 |
@@ -5587,7 +5590,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00116930`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRider::verifyRailslideModeDEBUG` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00116938`
 
@@ -9699,7 +9706,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DDFA8()` | Matching | 100.00% | 8 |
+| `cFEStateOptionsGame::onLoseFocus(cUIState *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DDFB0`
 
@@ -9715,7 +9722,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DE010()` | Matching | 100.00% | 8 |
+| `cFEStateOptionsSound::onLoseFocus(cUIState *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE018`
 
@@ -9731,7 +9738,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DE078()` | Matching | 100.00% | 8 |
+| `cFEStateOptionsHUD::onLoseFocus(cUIState *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE080`
 
@@ -9747,7 +9754,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DE0E8()` | Matching | 100.00% | 8 |
+| `cFEStateOptionsController::onLoseFocus(cUIState *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE0F0`
 
@@ -10135,7 +10142,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DF5C0()` | Matching | 100.00% | 8 |
+| `cFEStateChatRoom::onMenuGainFocus(cUIGroup *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DF5C8`
 
@@ -10783,7 +10790,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001E0C80()` | Matching | 100.00% | 8 |
+| `cFEStateAuthDNASError::updateSkip` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001E0C88`
 
@@ -14803,11 +14810,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00296E18`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::HandleWipeoutSlide(cBankMonitorInstance *, float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00297430`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSSXAudio::HandleWipeoutTumble(cBankMonitorInstance *, float)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00297498`
 
@@ -24254,10 +24269,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/staticmotion`
 
-1 matching, 0 partial, 1 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cStaticMotion::resolve` | Matching | 100.00% | 8 |
 | `cStaticMotion::step` | Matching | 87.50% | 32 |
 
 ### `ai/motion/wipeoutmotion`
@@ -24500,7 +24516,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animmodel`
 
-9 matching, 0 partial, 14 not started (23 total)
+10 matching, 0 partial, 13 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24508,6 +24524,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::applyOffset(t4Vector const &)` | Matching | 100.00% | 272 |
 | `cAnimModel::getBoneSkelIndex(int, char const *)` | Matching | 100.00% | 160 |
 | `cAnimModel::getGraftMask(int, char const *)` | Matching | 99.91% | 448 |
+| `cAnimModel::func_0030EA80(int, int)` | Matching | 98.21% | 224 |
 | `cAnimModel::buildSkelMatrices` | Matching | 96.15% | 104 |
 | `cAnimModel::isPartEnabled(int, int) const` | Matching | 95.45% | 88 |
 | `cAnimModel::addAnimMinPart(int)` | Matching | 92.86% | 56 |
@@ -25492,7 +25509,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/script/scriptcontroller`
 
-62 matching, 2 partial, 34 not started (98 total)
+66 matching, 2 partial, 30 not started (98 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25500,7 +25517,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBasicCameraAlgorithm::snapCurrent` | Matching | 100.00% | 8 |
 | `cBasicCameraAlgorithm::update` | Matching | 100.00% | 8 |
 | `cCameraAlgorithm::getTargetPos` | Matching | 100.00% | 24 |
-| `func_00167E58()` | Matching | 100.00% | 8 |
+| `cBasicCameraAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
 | `cBasicCameraAlgorithm::doRaceCamFinalPhase(bool)` | Matching | 100.00% | 8 |
 | `cCameraAlgorithm::updateAlgorithm(bool)` | Matching | 100.00% | 40 |
 | `func_00167E90()` | Matching | 100.00% | 8 |
@@ -25534,6 +25551,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCamera::getManualController` | Matching | 100.00% | 8 |
 | `cCamera::getScriptController` | Matching | 100.00% | 8 |
 | `cCamera::getStreamFocusID` | Matching | 100.00% | 8 |
+| `cLazyChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
+| `cLookBackChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
 | `cScriptCameraController::removeCamera(cScriptObjCamera *)` | Matching | 100.00% | 104 |
 | `cScriptCameraController::update` | Matching | 100.00% | 176 |
 | `cScriptAlgorithm::setScriptObj(cScriptObjCamera *)` | Matching | 100.00% | 8 |
@@ -25550,6 +25569,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLookBackChaseAlgorithm::cLookBackChaseAlgorithm(void)` | Matching | 93.75% | 64 |
 | `cMidRightChaseAlgorithm::cMidRightChaseAlgorithm(void)` | Matching | 93.75% | 64 |
 | `cMidLeftChaseAlgorithm::cMidLeftChaseAlgorithm(void)` | Matching | 93.75% | 64 |
+| `cMidRightChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
+| `cMidLeftChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
 | `cScriptCameraController::addAlgorithm(cCameraAlgorithm *, bool)` | Matching | 90.00% | 40 |
 | `cSimpleCamera::update` | Matching | 87.50% | 32 |
 | `cSimpleCamera::setPose(tPose const &)` | Matching | 83.33% | 24 |

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00176DD0", func_00176DD0);
+INCLUDE_ASM("_Unknown/func_00176DD0", getRestDrop__24cDEFAULT_3ChaseAlgorithm);

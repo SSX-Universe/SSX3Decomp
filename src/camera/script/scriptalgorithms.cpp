@@ -13,13 +13,13 @@ cScriptPointAlgorithm::cScriptPointAlgorithm()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptalgorithms", func_00169D58);
+INCLUDE_ASM("camera/script/scriptalgorithms", snap__21cScriptPointAlgorithmi);
 
-INCLUDE_ASM("camera/script/scriptalgorithms", func_00169D80);
+INCLUDE_ASM("camera/script/scriptalgorithms", snapCurrent__21cScriptPointAlgorithm);
 
-INCLUDE_ASM("camera/script/scriptalgorithms", func_00169DB0);
+INCLUDE_ASM("camera/script/scriptalgorithms", update__21cScriptPointAlgorithm);
 
-INCLUDE_ASM("camera/script/scriptalgorithms", func_00169F88);
+INCLUDE_ASM("camera/script/scriptalgorithms", getPose__21cScriptPointAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptalgorithms", __22cScriptTargetAlgorithm);
 #ifdef SKIP_ASM
@@ -33,13 +33,13 @@ cScriptTargetAlgorithm::cScriptTargetAlgorithm()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A4B8);
+INCLUDE_ASM("camera/script/scriptalgorithms", snap__22cScriptTargetAlgorithmi);
 
-INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A4E0);
+INCLUDE_ASM("camera/script/scriptalgorithms", snapCurrent__22cScriptTargetAlgorithm);
 
-INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A510);
+INCLUDE_ASM("camera/script/scriptalgorithms", update__22cScriptTargetAlgorithm);
 
-INCLUDE_ASM("camera/script/scriptalgorithms", func_0016A868);
+INCLUDE_ASM("camera/script/scriptalgorithms", getPose__22cScriptTargetAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptalgorithms", __24cScriptRelativeAlgorithm);
 #ifdef SKIP_ASM

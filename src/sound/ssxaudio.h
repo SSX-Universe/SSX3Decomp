@@ -6,6 +6,7 @@
 struct t4Vector;
 
 class cRider;
+class cBankMonitorInstance;
 
 enum eVolumeControl {
     keVolumeControl_All = -1,
@@ -57,6 +58,9 @@ public:
     void PlayIconSound(eIconType type, cRider* rider, float volume);
     void Lift(cRider* rider);
     void BoostBar(cRider* rider, float bar, float amount);
+    // Empty on the PS2.
+    void HandleWipeoutTumble(cBankMonitorInstance* instance, float value);
+    void HandleWipeoutSlide(cBankMonitorInstance* instance, float value);
     void Avalanche(bool active);
     bool GetSFXPaused() const { return mSFXPaused; }
     void SwapBankStopped(char* swapString); // does nothing on the PS2

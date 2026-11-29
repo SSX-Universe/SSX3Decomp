@@ -51,6 +51,7 @@ public:
 class cFEStateChatRoom : public cUnknownFEStateNet {
 public:
     virtual ~cFEStateChatRoom();
+    virtual void onMenuGainFocus(cUIGroup* group);
     virtual void onGainFocus(cUIState* state);
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* state, unsigned int event);
@@ -75,6 +76,7 @@ class cFEStateAuthDNASError : public cUnknownFEStateNet {
 public:
     cFEStateAuthDNASError(cUIEngine* engine, cUIState* parentState, int arg0, int arg1, int arg2);
     virtual ~cFEStateAuthDNASError();
+    void updateSkip(); // virtual in retail; only declared for its body
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data);

@@ -46,7 +46,7 @@ INCLUDE_ASM("animation/animmodel", compile__10cAnimModelb);
 
 INCLUDE_ASM("animation/animmodel", func_0030E9E0);
 
-INCLUDE_ASM("animation/animmodel", delbigsync__14Bigfile_Loaderii);
+INCLUDE_ASM("animation/animmodel", func_0030EA80__10cAnimModelii);
 #ifdef SKIP_ASM
 void cAnimModel::func_0030EA80(int partID, int lod)
 {

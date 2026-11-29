@@ -254,6 +254,7 @@ public:
     virtual void snap(int viewIndex);
     virtual void snapCurrent();
     virtual void update();
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
     // Virtual in retail; only declared for its body.
     void doRaceCamFinalPhase(bool finalPhase);
     t4Vector getPosition();

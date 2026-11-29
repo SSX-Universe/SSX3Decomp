@@ -1,6 +1,9 @@
 #include "common.h"
+#include "fe/festateoptions.h"
 
-INCLUDE_ASM("_Unknown/func_001DDFA8", func_001DDFA8__Fv);
+INCLUDE_ASM("_Unknown/func_001DDFA8", onLoseFocus__19cFEStateOptionsGameP8cUIState);
 #ifdef SKIP_ASM
-void func_001DDFA8() {}
+void cFEStateOptionsGame::onLoseFocus(cUIState* state)
+{
+}
 #endif

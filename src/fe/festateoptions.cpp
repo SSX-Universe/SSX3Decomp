@@ -40,9 +40,9 @@ void cFEStateOptions::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/festateoptions", func_00188870);
+INCLUDE_ASM("fe/festateoptions", onWidgetCreate__15cFEStateOptionsP8cUIThing);
 
-INCLUDE_ASM("fe/festateoptions", func_00188980);
+INCLUDE_ASM("fe/festateoptions", onWidgetEvent__15cFEStateOptionsP8cUIThingUi);
 
 INCLUDE_ASM("fe/festateoptions", onInputBegin__15cFEStateOptionsP8cUIInput);
 #ifdef SKIP_ASM
@@ -53,9 +53,9 @@ bool cFEStateOptions::onInputBegin(cUIInput* input)
 }
 #endif
 
-INCLUDE_ASM("fe/festateoptions", func_00188C68);
+INCLUDE_ASM("fe/festateoptions", onWidgetMenu__15cFEStateOptionsP7cUIMenuUiUi);
 
-INCLUDE_ASM("fe/festateoptions", func_00188D08);
+INCLUDE_ASM("fe/festateoptions", onPopupEvent__15cFEStateOptionsP8cUIStateUi);
 
 INCLUDE_ASM("fe/festateoptions", func_00188E58);
 
@@ -77,7 +77,7 @@ void cFEStateOptionsGame::onGainFocus(cUIState* state)
 }
 #endif
 
-INCLUDE_ASM("fe/festateoptions", func_00189610);
+INCLUDE_ASM("fe/festateoptions", onPopupEvent__19cFEStateOptionsGameP8cUIStateUi);
 
 INCLUDE_ASM("fe/festateoptions", onWidgetMenu__19cFEStateOptionsGameP7cUIMenuUiUi);
 #ifdef SKIP_ASM
@@ -141,7 +141,7 @@ void cFEStateOptionsSound::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/festateoptions", func_0018A3D8);
+INCLUDE_ASM("fe/festateoptions", onPopupEvent__20cFEStateOptionsSoundP8cUIStateUi);
 
 INCLUDE_ASM("fe/festateoptions", onGainFocus__20cFEStateOptionsSoundP8cUIState);
 #ifdef SKIP_ASM
@@ -174,7 +174,7 @@ int cFEStateOptionsSound::onWidgetPair(cUIPair* pair, unsigned int message)
 }
 #endif
 
-INCLUDE_ASM("fe/festateoptions", func_0018A8D0);
+INCLUDE_ASM("fe/festateoptions", onWidgetEvent__20cFEStateOptionsSoundP8cUIThingUi);
 
 INCLUDE_ASM("fe/festateoptions", updateWidget__20cFEStateOptionsSound);
 
@@ -209,7 +209,7 @@ void cFEStateOptionsHUD::onGainFocus(cUIState* state)
 }
 #endif
 
-INCLUDE_ASM("fe/festateoptions", func_0018C1B8);
+INCLUDE_ASM("fe/festateoptions", onPopupEvent__18cFEStateOptionsHUDP8cUIStateUi);
 
 INCLUDE_ASM("fe/festateoptions", onWidgetMenu__18cFEStateOptionsHUDP7cUIMenuUiUi);
 #ifdef SKIP_ASM
@@ -226,7 +226,7 @@ int cFEStateOptionsHUD::onWidgetMenu(cUIMenu* menu, unsigned int message, unsign
 }
 #endif
 
-INCLUDE_ASM("fe/festateoptions", func_0018C2A0);
+INCLUDE_ASM("fe/festateoptions", onWidgetEvent__18cFEStateOptionsHUDP8cUIThingUi);
 
 INCLUDE_ASM("fe/festateoptions", func_0018C478__18cFEStateOptionsHUD);
 
@@ -287,11 +287,11 @@ void cFEStateOptionsController::onDestroyScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/festateoptions", func_0018C910);
+INCLUDE_ASM("fe/festateoptions", onPopupEvent__25cFEStateOptionsControllerP8cUIStateUi);
 
-INCLUDE_ASM("fe/festateoptions", func_0018CA10);
+INCLUDE_ASM("fe/festateoptions", onWidgetEvent__25cFEStateOptionsControllerP8cUIThingUi);
 
-INCLUDE_ASM("fe/festateoptions", func_0018CCE0);
+INCLUDE_ASM("fe/festateoptions", onWidgetMenu__25cFEStateOptionsControllerP7cUIMenuUiUi);
 
 INCLUDE_ASM("fe/festateoptions", onWidgetPair__25cFEStateOptionsControllerP7cUIPairUi);
 #ifdef SKIP_ASM
@@ -305,7 +305,7 @@ INCLUDE_ASM("fe/festateoptions", func_0018CDC0__25cFEStateOptionsController);
 
 INCLUDE_ASM("fe/festateoptions", func_0018CF50);
 
-INCLUDE_ASM("fe/festateoptions", func_0018D058);
+INCLUDE_ASM("fe/festateoptions", onUpdate__25cFEStateOptionsController);
 
 INCLUDE_ASM("fe/festateoptions", func_0018D108__25cFEStateOptionsControlleriff);
 
@@ -472,7 +472,7 @@ int cFEStateOptionsSaveLoad::onWidgetMenu(cUIMenu* menu, unsigned int message, u
 }
 #endif
 
-INCLUDE_ASM("fe/festateoptions", func_0018D460);
+INCLUDE_ASM("fe/festateoptions", onPopupEvent__23cFEStateOptionsSaveLoadP8cUIStateUi);
 
 INCLUDE_ASM("fe/festateoptions", onWidgetEvent__23cFEStateOptionsSaveLoadP8cUIThingUi);
 #ifdef SKIP_ASM
@@ -534,17 +534,17 @@ cFEStateOptionsDeviceSelect::cFEStateOptionsDeviceSelect(cUIEngine* engine, int 
 
 INCLUDE_ASM("fe/festateoptions", cFEStateOptionsDeviceSelect_onCreateScreen);
 
-INCLUDE_ASM("fe/festateoptions", func_0018DDD0);
+INCLUDE_ASM("fe/festateoptions", onWidgetMenu__27cFEStateOptionsDeviceSelectP7cUIMenuUiUi);
 
-INCLUDE_ASM("fe/festateoptions", func_0018DEA0);
+INCLUDE_ASM("fe/festateoptions", onWidgetEvent__27cFEStateOptionsDeviceSelectP8cUIThingUi);
 
-INCLUDE_ASM("fe/festateoptions", func_0018E178);
+INCLUDE_ASM("fe/festateoptions", hideActionButtons__27cFEStateOptionsDeviceSelectb);
 
-INCLUDE_ASM("fe/festateoptions", func_0018E2C0);
+INCLUDE_ASM("fe/festateoptions", hideDeleteButton__27cFEStateOptionsDeviceSelectb);
 
-INCLUDE_ASM("fe/festateoptions", func_0018E368);
+INCLUDE_ASM("fe/festateoptions", hideMainButton__27cFEStateOptionsDeviceSelectbT1);
 
-INCLUDE_ASM("fe/festateoptions", func_0018E478);
+INCLUDE_ASM("fe/festateoptions", updateDone__27cFEStateOptionsDeviceSelect);
 
-INCLUDE_ASM("fe/festateoptions", func_0018E510);
+INCLUDE_ASM("fe/festateoptions", displayStatus__27cFEStateOptionsDeviceSelect);
 

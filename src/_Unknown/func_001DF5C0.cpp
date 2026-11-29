@@ -1,6 +1,9 @@
 #include "common.h"
+#include "fe/festatenetconfig.h"
 
-INCLUDE_ASM("_Unknown/func_001DF5C0", func_001DF5C0__Fv);
+INCLUDE_ASM("_Unknown/func_001DF5C0", onMenuGainFocus__16cFEStateChatRoomP8cUIGroup);
 #ifdef SKIP_ASM
-void func_001DF5C0() {}
+void cFEStateChatRoom::onMenuGainFocus(cUIGroup* group)
+{
+}
 #endif

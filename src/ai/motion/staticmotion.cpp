@@ -11,6 +11,8 @@ void cStaticMotion::step()
 
 INCLUDE_ASM("ai/motion/staticmotion", resolve__13cStaticMotion);
 #ifdef SKIP_ASM
-void func_00136978() {}
+void cStaticMotion::resolve()
+{
+}
 #endif
 

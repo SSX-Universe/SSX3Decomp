@@ -136,7 +136,7 @@ INCLUDE_ASM("fe/festatenetaccount", onGainFocus__18cUnknownFEStateNetP8cUIState)
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8828);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8830);
+INCLUDE_ASM("fe/festatenetaccount", updateSkip__29cFEStateOnlineCharacterSelect);
 
 INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__18cUnknownFEStateNetP8cUIThingUi);
 
@@ -146,7 +146,7 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A8A40__18cUnknownFEStateNetP8cUIStat
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8AE8);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8B88);
+INCLUDE_ASM("fe/festatenetaccount", handleEvent__16cFEStateChatRoomiPv);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8E40);
 
@@ -205,9 +205,9 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A9C50);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9CC0);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AA9B0);
+INCLUDE_ASM("fe/festatenetaccount", allocRewards__21cFEStateAuthDNASError);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AAB68);
+INCLUDE_ASM("fe/festatenetaccount", getTextureElement__21cFEStateAuthDNASErrori);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AAD50);
 

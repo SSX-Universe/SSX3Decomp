@@ -24,6 +24,7 @@ public:
 class cFEStateOptionsSound : public cUIState {
 public:
     cFEStateOptionsSound(cUIEngine* engine);
+    virtual void onLoseFocus(cUIState* state);
     virtual void onGainFocus(cUIState* state);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
     virtual int onWidgetPair(cUIPair* pair, unsigned int message);
@@ -35,6 +36,7 @@ public:
 class cFEStateOptionsController : public cUIState {
 public:
     cFEStateOptionsController(cUIEngine* engine);
+    virtual void onLoseFocus(cUIState* state);
     virtual void onDestroyScreen();
     virtual int onWidgetPair(cUIPair* pair, unsigned int message);
     virtual void onCreateScreen();
@@ -50,6 +52,7 @@ public:
 class cFEStateOptionsGame : public cUIState {
 public:
     cFEStateOptionsGame(cUIEngine* engine);
+    virtual void onLoseFocus(cUIState* state);
     virtual void onGainFocus(cUIState* state);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
     virtual int onWidgetPair(cUIPair* pair, unsigned int message);
@@ -59,6 +62,7 @@ public:
 class cFEStateOptionsHUD : public cUIState {
 public:
     cFEStateOptionsHUD(cUIEngine* engine);
+    virtual void onLoseFocus(cUIState* state);
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);

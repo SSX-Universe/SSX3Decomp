@@ -51,9 +51,11 @@ t4Vector cCameraAlgorithm::getTargetPos()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00167E58__Fv);
+INCLUDE_ASM("camera/script/scriptcontroller", getRaceCamFinalPhaseData__21cBasicCameraAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
-void func_00167E58() {}
+void cBasicCameraAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+{
+}
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", doRaceCamFinalPhase__21cBasicCameraAlgorithmb);
@@ -402,7 +404,7 @@ float cLazyChaseAlgorithm::getRestDrop()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", getRaceCamFinalPhaseData__19cLazyChaseAlgorithmP23cRaceCamFinalPhaseData);
+INCLUDE_ASM("camera/script/scriptcontroller", getRaceCamFinalPhaseData__19cLazyChaseAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
 void cLazyChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
 {
@@ -410,7 +412,7 @@ void cLazyChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00168338);
+INCLUDE_ASM("camera/script/scriptcontroller", update__19cLazyChaseAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", snap__19cLazyChaseAlgorithmi);
 
@@ -432,7 +434,7 @@ float cLookBackChaseAlgorithm::getRestDrop()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", getRaceCamFinalPhaseData__23cLookBackChaseAlgorithmP23cRaceCamFinalPhaseData);
+INCLUDE_ASM("camera/script/scriptcontroller", getRaceCamFinalPhaseData__23cLookBackChaseAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
 void cLookBackChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
 {
@@ -440,7 +442,7 @@ void cLookBackChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* d
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_001686D0);
+INCLUDE_ASM("camera/script/scriptcontroller", update__23cLookBackChaseAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", snap__23cLookBackChaseAlgorithmi);
 #ifdef SKIP_ASM
@@ -472,7 +474,7 @@ float cMidRightChaseAlgorithm::getRestDrop()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", getRaceCamFinalPhaseData__23cMidRightChaseAlgorithmP23cRaceCamFinalPhaseData);
+INCLUDE_ASM("camera/script/scriptcontroller", getRaceCamFinalPhaseData__23cMidRightChaseAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
 void cMidRightChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
 {
@@ -484,7 +486,7 @@ void cMidRightChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* d
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00168A70);
+INCLUDE_ASM("camera/script/scriptcontroller", update__23cMidRightChaseAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", snap__23cMidRightChaseAlgorithmi);
 #ifdef SKIP_ASM
@@ -517,7 +519,7 @@ float cMidLeftChaseAlgorithm::getRestDrop()
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", getRaceCamFinalPhaseData__22cMidLeftChaseAlgorithmP23cRaceCamFinalPhaseData);
+INCLUDE_ASM("camera/script/scriptcontroller", getRaceCamFinalPhaseData__22cMidLeftChaseAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
 void cMidLeftChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
 {
@@ -529,7 +531,7 @@ void cMidLeftChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* da
 }
 #endif
 
-INCLUDE_ASM("camera/script/scriptcontroller", func_00168D80);
+INCLUDE_ASM("camera/script/scriptcontroller", update__22cMidLeftChaseAlgorithm);
 
 INCLUDE_ASM("camera/script/scriptcontroller", snap__22cMidLeftChaseAlgorithmi);
 #ifdef SKIP_ASM

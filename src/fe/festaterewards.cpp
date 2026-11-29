@@ -147,7 +147,7 @@ void cFEStateRewardGalleryBase::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001CF168);
+INCLUDE_ASM("fe/festaterewards", onGainFocus__31cFEStateRewardGalleryCheatCharsP8cUIState);
 
 INCLUDE_ASM("fe/festaterewards", onUpdate__25cFEStateRewardGalleryBase);
 #ifdef SKIP_ASM
@@ -159,7 +159,7 @@ void cFEStateRewardGalleryBase::onUpdate()
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001CF270);
+INCLUDE_ASM("fe/festaterewards", onInputBegin__31cFEStateRewardGalleryCheatCharsP8cUIInput);
 
 INCLUDE_RODATA("fe/festaterewards", D_00466D88);
 
@@ -211,7 +211,7 @@ INCLUDE_RODATA("fe/festaterewards", D_00466F30);
 
 INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_onWidgetCreate);
 
-INCLUDE_ASM("fe/festaterewards", func_001CFD18);
+INCLUDE_ASM("fe/festaterewards", onPopupEvent__31cFEStateRewardGalleryCheatCharsP8cUIStateUi);
 
 INCLUDE_ASM("fe/festaterewards", getIconID__25cFEStateRewardGalleryBasePCc);
 
