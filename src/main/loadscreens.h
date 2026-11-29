@@ -4,6 +4,7 @@
 #include "common.h"
 #include "_Unknown/cAppModule.h"
 #include "fe/fadescreen.h"
+#include "argb.h"
 
 // The loading screen shown before a game (retail vtable _vt$18cPreGameLoadScreen). Only the members used by decompiled code
 // are declared.
@@ -40,6 +41,7 @@ public:
 // The "loading" text that fades in and out. Only the members used by decompiled code are declared.
 class cLoadIndicator {
 public:
+    cLoadIndicator() : phase(0.0f), alpha(0.0f), locale(0) { colour = tARGB(1.0f, 1.0f, 1.0f, 1.0f); }
     bool istransparent() const { return alpha == 0.0f; }
     void update();
     void render();
@@ -60,6 +62,8 @@ public:
 
     /* 0x0 */ float phase;
     /* 0x4 */ float alpha;
+    /* 0x8 */ unsigned int locale;
+    /* 0xC */ tARGB colour; // PSP 0x10
 };
 
 // Which start screen to show (PSP names).

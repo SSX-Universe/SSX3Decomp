@@ -372,6 +372,8 @@ public:
     virtual void UnknownVirtual120();
     virtual void UnknownVirtual121(); // what UploadTextures calls
 
+    // Creates the platform graphics manager.
+    static cGraphicsMan* construct();
     static cGraphicsMan* TheGraphicsMan;
 
     /* 0x000 */ t2Vector m_screenOffset;

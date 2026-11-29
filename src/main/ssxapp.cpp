@@ -22,6 +22,11 @@
 #include "sound/icepick/worldtriggermanager.h"
 #include "sound/ssxaudio.h"
 #include "filesys.h"
+#include "main/loadscreens.h"
+#include "render/lightman.h"
+#include "render/bezierman.h"
+#include "shape.h"
+#include "_Unknown/cPreStartScreen.h"
 #include <string.h>
 
 // The USB keyboard unit's object (created and destroyed in online/usbkeyboard; its class isn't named yet).
@@ -30,6 +35,13 @@ void func_002668E8(void* object);
 
 // Set when the command line turns the HUD off.
 extern int D_004A4540;
+
+// The 2D renderer object (one byte; created here, its class isn't named yet).
+extern void* D_004A28AC;
+// The load icon's embedded shape file.
+extern char D_0047AB40[];
+// "load", in retail small data (shared, so not a literal here).
+extern const char D_004A28B0[];
 
 INCLUDE_ASM("main/ssxapp", __7cSSXApp);
 #ifdef SKIP_ASM
@@ -58,6 +70,40 @@ cSSXApp::cSSXApp()
 #endif
 
 INCLUDE_ASM("main/ssxapp", init__7cSSXAppiPPc);
+#ifdef SKIP_ASM
+// Sets up the application: the core managers, the input pads, the load icon and indicator, then queues the
+// pre-start screen and creates the async front-end loader.
+void cSSXApp::init(int argc, char** argv)
+{
+    SSXApp = this;
+    ConsoleConfig = cConsoleConfig::construct();
+    // volatile: retail keeps the new cache pointer in a stack slot across init().
+    cPadCache* volatile padCache = new ("PadCache", 0, 0) cPadCache;
+    padCache->init();
+    PadCache = padCache;
+    cGraphicsMan::TheGraphicsMan = cGraphicsMan::construct();
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual02();
+    cLightMan::construct();
+    cBezierMan::construct();
+    D_004A28AC = new ("2DRender", 0, 0) char;
+    for (int i = 0; i < 2; i++) {
+        InputPads[i] = new ("InputPad", 0, 0) cInputPad;
+    }
+    Game = 0;
+    DebugFE = 0;
+    m_pAptFE = 0;
+    parseCommandLine(argc, argv);
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual44(0x100);
+    SSXApp->LoadIconTextureID = cGraphicsMan::TheGraphicsMan->AddTexture(
+        SHAPE_locate(D_0047AB40, D_004A28B0), "loadicon", static_cast<eGMTexLockType>(0), true, -1);
+    cGraphicsMan::TheGraphicsMan->UploadTextures();
+    LoadIndicator = new ("LoadIndicator", 0, 0) cLoadIndicator;
+    setNextModule(new ("PreStartScreen", 0x100, 0) cPreStartScreen);
+    GameModeMan = cGameModeMan::getGM();
+    FEAsyncManager = new ("FEAsyncManager", 0, 0) cFEAsyncManager;
+    FEAsyncManager->Init();
+}
+#endif
 
 INCLUDE_ASM("main/ssxapp", loadInputMap__7cSSXAppPCc);
 
