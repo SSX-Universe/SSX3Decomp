@@ -4390,6 +4390,7 @@ __13cWorldSphTreeP12bxSphereTreeb = 0x003303F0; //type:func
 IsInBoxTransformed__C13cWorldSphTreeRC8t3VectorT1 = 0x00330540; //type:func
 GetIdealParam__C13cWorldSphTree = 0x003306D8; //type:func
 Transform__13cWorldSphTreeRC8t4Matrixf = 0x00330710; //type:func
+__cl__C24OverlapInstancesCallbackRCQ24nash4Cell = 0x003309D8; //type:func
 geteverything__12cOverlapListRC9tBoundBox = 0x00332DB8; //type:func
 initTheAIFwdDiffCache__7cBXNash = 0x00334800; //type:func
 purgeTheAIFwdDiffCache__7cBXNash = 0x00334850; //type:func

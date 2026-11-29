@@ -55,6 +55,9 @@ class Cell {
 public:
     void remnode(NodeType type, Node* node, const CellKey& key, const CellKey& cellKey);
 
+    // Calls the callback on this cell and on the cells below it.
+    template <class T> void descend(const T& callback) const;
+
     bool empty()
     {
         if (children[0][0][0] || children[0][0][1] || children[0][1][0] || children[0][1][1]
@@ -72,6 +75,35 @@ public:
     /* 0x00 */ Cell* children[2][2][2];
     /* 0x20 */ NodeList nodesinside[3];
 };
+
+template <class T> void Cell::descend(const T& callback) const
+{
+    callback(*this);
+    if (children[0][0][0]) {
+        children[0][0][0]->descend(callback);
+    }
+    if (children[0][0][1]) {
+        children[0][0][1]->descend(callback);
+    }
+    if (children[0][1][0]) {
+        children[0][1][0]->descend(callback);
+    }
+    if (children[0][1][1]) {
+        children[0][1][1]->descend(callback);
+    }
+    if (children[1][0][0]) {
+        children[1][0][0]->descend(callback);
+    }
+    if (children[1][0][1]) {
+        children[1][0][1]->descend(callback);
+    }
+    if (children[1][1][0]) {
+        children[1][1][0]->descend(callback);
+    }
+    if (children[1][1][1]) {
+        children[1][1][1]->descend(callback);
+    }
+}
 
 // One of the eight trees around the origin. Size 0x14.
 class Octant {
