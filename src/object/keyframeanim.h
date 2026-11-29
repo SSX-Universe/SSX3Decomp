@@ -38,6 +38,7 @@ public:
 // A keyframed camera animation. Only what decompiled code uses is declared.
 class cCamAnimFrame : public cAnimFrame {
 public:
+    cCamAnimFrame();
     virtual ~cCamAnimFrame();
     void getAngles(t3Vector& angles) const; // channels 3-5
 };
