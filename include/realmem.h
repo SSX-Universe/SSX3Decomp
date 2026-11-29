@@ -28,6 +28,10 @@ void MEM_printclassf(int classID, const char* format, void (*print)(const char* 
 void MEM_printclass(int classID);
 // Allocates a block for an RPC buffer.
 void* RpcAlloc(int size);
+// The class MEM_print prints (0x004A2E78).
+extern MEMCLASS* D_004A2E78;
+void MEM_printclass(MEMCLASS* mem);
+void MEM_print(void);
 }
 
 // The common allocator behind MEM_alloc and MEM_allocalign (C++ linkage). MEM_alloc passes true
