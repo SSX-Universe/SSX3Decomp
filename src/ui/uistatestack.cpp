@@ -10,7 +10,26 @@ cUIStateStack::~cUIStateStack()
 }
 #endif
 
-INCLUDE_ASM("ui/uistatestack", updateLoop__13cUIStateStack);
+INCLUDE_ASM("ui/uistatestack", enableState__13cUIStateStackc);
+#ifdef SKIP_ASM
+bool cUIStateStack::enableState(char mode)
+{
+    cUIState* state = static_cast<cUIState*>(mStack.first());
+    if (state) {
+        do {
+            if (state->getMode() == mode && !state->isExplicit()) {
+                state->setVisible(true);
+                state->setEnabled(true);
+                state->setMode(2);
+                state->setFirstTime(true);
+                return true;
+            }
+            state = static_cast<cUIState*>(state->next());
+        } while (!state->isSentinel());
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ui/uistatestack", checkForState__13cUIStateStackc);
 #ifdef SKIP_ASM
