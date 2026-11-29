@@ -28,6 +28,17 @@ public:
     /* 0x8 */ cBXString Text;
 };
 
+// A ping event (type 0xE5). Size 0x10.
+class PingEvent : public Event {
+public:
+    PingEvent(const char* text, int value) : Event(0xE5), Text(text), Unknown0C(value) {}
+    virtual ~PingEvent();
+    virtual Event* clone() const;
+
+    /* 0x8 */ cBXString Text;
+    /* 0xC */ int Unknown0C;
+};
+
 } // namespace online
 
 #endif /* ONLINE_EVENT_H */
