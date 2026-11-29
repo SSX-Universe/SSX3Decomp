@@ -308,6 +308,78 @@ void* cDynamicMemMan::dlmemalign(unsigned int alignment, unsigned int bytes)
 #endif
 
 INCLUDE_ASM("bx/dlmall", dlmemalignhdr__14cDynamicMemManUiUiUi);
+#ifdef SKIP_ASM
+// dlmemalign that aligns the memory after a header of headerSize bytes rather than its start.
+void* cDynamicMemMan::dlmemalignhdr(unsigned int alignment, unsigned int bytes, unsigned int headerSize)
+{
+    if (alignment <= 16) { // MALLOC_ALIGNMENT
+        return dlmalloc(bytes);
+    }
+    if (alignment < 16) { // MINSIZE
+        alignment = 16;
+    }
+    if ((alignment & (alignment - 1)) != 0) {
+        unsigned int a = 32; // MALLOC_ALIGNMENT * 2
+        while (a < alignment) {
+            a <<= 1;
+        }
+        alignment = a;
+    }
+
+    bytes += headerSize;
+
+    // checked_request2size(bytes, nb)
+    if (bytes >= static_cast<unsigned int>(-32)) {
+        errno = ENOMEM;
+        return 0;
+    }
+    unsigned int nb = (bytes + 4 + 15 < 16) ? 16 : (bytes + 4 + 15) & ~15u;
+
+    char* m = static_cast<char*>(dlmalloc(nb + alignment + 16));
+    if (m == 0) {
+        return 0;
+    }
+    malloc_chunk* p = reinterpret_cast<malloc_chunk*>(m - 8);
+
+    if (reinterpret_cast<unsigned int>(m + headerSize) % alignment != 0) {
+        // The first aligned spot that leaves room for a free chunk in front.
+        char* brk = reinterpret_cast<char*>(
+            ((reinterpret_cast<unsigned int>(m + headerSize) + alignment - 1) & -static_cast<int>(alignment)) - headerSize -
+            8);
+        if (static_cast<unsigned int>(brk - reinterpret_cast<char*>(p)) < 16) {
+            brk += alignment;
+        }
+        malloc_chunk* newp = reinterpret_cast<malloc_chunk*>(brk);
+        unsigned int leadsize = brk - reinterpret_cast<char*>(p);
+        unsigned int newsize = (p->size & ~SIZE_BITS) - leadsize;
+
+        if (p->size & IS_MMAPPED) {
+            newp->prev_size = p->prev_size + leadsize;
+            newp->size = newsize | IS_MMAPPED;
+            return brk + 8;
+        }
+
+        newp->size = newsize | PREV_INUSE;
+        reinterpret_cast<malloc_chunk*>(brk + newsize)->size |= PREV_INUSE;
+        p->size = (p->size & PREV_INUSE) | leadsize;
+        dlfree(m);
+        p = newp;
+    }
+
+    // Give back spare room at the end.
+    if (!(p->size & IS_MMAPPED)) {
+        unsigned int size = p->size & ~SIZE_BITS;
+        if (size > nb + 16) {
+            unsigned int remainderSize = size - nb;
+            malloc_chunk* remainder = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(p) + nb);
+            remainder->size = remainderSize | PREV_INUSE;
+            p->size = (p->size & PREV_INUSE) | nb;
+            dlfree(reinterpret_cast<char*>(remainder) + 8);
+        }
+    }
+    return reinterpret_cast<char*>(p) + 8;
+}
+#endif
 
 INCLUDE_ASM("bx/dlmall", dlcalloc__14cDynamicMemManUiUi);
 #ifdef SKIP_ASM
