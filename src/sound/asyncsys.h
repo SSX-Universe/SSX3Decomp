@@ -12,6 +12,8 @@ public:
     /* 0x8 */ int Head;
     /* 0xC */ int Tail;
 
+    ~cCircBuffer() { delete[] Array; }
+
     // PSP inline: the oldest entry, or -1 when empty.
     int Peek() const
     {

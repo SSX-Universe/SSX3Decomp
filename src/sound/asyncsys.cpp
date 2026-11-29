@@ -34,6 +34,13 @@ cAsyncSys::cAsyncSys()
 #endif
 
 INCLUDE_ASM("sound/asyncsys", _$_9cAsyncSys);
+#ifdef SKIP_ASM
+cAsyncSys::~cAsyncSys()
+{
+    ASYNCSYS_DeInit();
+    D_004A3610 = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Init__9cAsyncSysUii);
 #ifdef SKIP_ASM
