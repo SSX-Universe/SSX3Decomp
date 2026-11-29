@@ -82,31 +82,25 @@ class cDebugLobbyScreen : public cDebugScreen {
 public:
     cDebugLobbyScreen();
     void func_0017E030(const char* first, const char* second); // closes every menu, then passes both texts on
-
-    // What AccountDetailsMenu runs when its item is chosen (name from the mangled template argument).
-    struct OnCreate {
-        /* 0x0 */ cDebugLobbyScreen* Screen;
-    };
     void func_0017E558(); // closes every menu and opens the one at 0x1044
-
-    // What AbortMenu runs when its item is chosen (name from the mangled template argument).
-    struct OnAbortChallenge {
     void func_0017E228(int id); // closes every menu, then passes the chosen item's ID on
-
-    // What DeletePersonaMenu runs when an item is chosen (name from the mangled template argument).
-    struct OnDeletePersona {
     void func_0017E1C0(const char* name); // closes every menu, then passes the new persona's name on
-
-    // What CreatePersonaMenu runs when its item is chosen (name from the mangled template argument).
-    struct OnCreatePersona {
     void func_0017E290(int id); // like func_0017E228 and func_0017E1C0, for the chosen persona
 
-    struct OnCreatePersona;
-    struct OnDeletePersona;
-
-    // What PersonaMenu runs when a persona is chosen, created or deleted (names from the mangled template
-    // arguments). The last two are declared where their menus are.
-    struct OnSelectPersona {
+    // The callbacks the lobby's menus run (names from the mangled template arguments).
+    struct OnCreate { // AccountDetailsMenu
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    struct OnAbortChallenge { // AbortMenu
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    struct OnDeletePersona { // DeletePersonaMenu
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    struct OnCreatePersona { // CreatePersonaMenu
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    struct OnSelectPersona { // PersonaMenu (with OnCreatePersona and OnDeletePersona)
         /* 0x0 */ cDebugLobbyScreen* Screen;
     };
 
@@ -116,23 +110,39 @@ public:
 // A menu with one abort item (name from the mangled symbols). The item at 0x134 isn't declared.
 template <class TCallback>
 class AbortMenu : public cMenu {
+public:
+    virtual tMIR onCommand(cMenuItem* item, int command);
+
+    /* 0x130 */ TCallback Callback;
+};
+
 // A menu of personas to delete (name from the mangled symbols). Only the callback is declared.
+template <class TCallback>
 class DeletePersonaMenu : public cMenu {
 public:
     virtual tMIR onCommand(cMenuItem* item, int command);
 
     /* 0x130 */ TCallback Callback;
+};
+
 // A menu that asks for a new persona's name (name from the mangled symbols). Only the callback and the
 // name's text item are declared.
+template <class TCallback>
 class CreatePersonaMenu : public cMenu {
 public:
     CreatePersonaMenu(const TCallback& callback);
+    virtual tMIR onCommand(cMenuItem* item, int command);
 
+    /* 0x130 */ TCallback Callback;
     /* 0x134 */ char Unknown134[0x34];
     /* 0x168 */ cTextMenuItem NameItem;
+};
+
 // The personas menu (name from the mangled symbols). Only the select callback is declared.
 template <class TSelect, class TCreate, class TDelete>
 class PersonaMenu : public cMenu {
+public:
+    virtual tMIR onCommand(cMenuItem* item, int command);
 
     /* 0x130 */ char Unknown130[0x3B0];
     /* 0x4E0 */ TSelect SelectCallback;
@@ -147,6 +157,7 @@ public:
     virtual tMIR onCommand(cMenuItem* item, int command);
 
     /* 0x130 */ TCallback Callback;
+    /* 0x134 */ char Unknown134[0x34];
     /* 0x168 */ cTextMenuItem FirstItem;
     /* 0x194 */ cTextMenuItem SecondItem;
 };
