@@ -128,6 +128,13 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `D_004C66C8` is also the static colour a new `cUIListBox` starts with.
 
 - `cFEStateMountainRoom::func_001D32E0()` (0x001D32E0): what accepting item 0 of the mountain room does.
+- `func_001CE6F0(int a, int b)` (fe/festaterewards): counts the entries of `D_0045AAD8[a][b]` (5 two-byte
+  entries) before the first negative one.
+- `cFEStateRewardGalleryBase::func_001D0238()` / `func_001CFF10()`: both run from the galleries' onUpdate;
+  probably the PSP updateIconsLoad / updateRewardsLoad, not confirmed.
+- `cFEStatePreviewReward::func_001D2198()`: run by onUpdate while a texture file is loading.
+- `cFEStateMountainRoom::func_001D31C0()` (run by onUpdate unless Unknown0BC is -1) and `func_001D3340()` (run by
+  onGainFocus); `cFEStateTrophyRoom::func_001D4A20()` (run by onUpdate while Unknown05C is positive).
 - `cFEStatePeakRoom::func_001D3EC8(int trophy)` (0x001D3EC8): sets the help text for a peak trophy, "select
   goal" when it's owned, "locked goal" otherwise.
 - `0x002668E8` `func_002668E8(void*)` and `D_004A33F0`: the object of the online/usbkeyboard unit (destroyed by func_002667C0); `cSSXApp::preUpdate` calls func_002668E8 on it each frame. Class not named yet.

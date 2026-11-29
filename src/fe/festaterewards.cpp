@@ -23,6 +23,8 @@
 #include "be/beintplayer.h"
 #include "util/bxustr.h"
 #include "movie/movieplayer.h"
+#include "fe/festatecharequip.h"
+#include <stdio.h>
 #include "ui/uiinput.h"
 
 INCLUDE_ASM("fe/festaterewards", handleQuickKeyPress__14cKeyboardPopupi);
@@ -54,7 +56,24 @@ void cKeyboardPopup::handleQuickKeyPress(int key)
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001CE6F0);
+INCLUDE_ASM("fe/festaterewards", func_001CE6F0__Fii);
+#ifdef SKIP_ASM
+// The table's size and element meaning are unknown; only the sign of each pair's first byte is read here.
+extern signed char D_0045AAD8[][4][5][2];
+
+int func_001CE6F0(int a, int b)
+{
+    int count = 0;
+    for (int i = 0; i < 5; i++) {
+        if (D_0045AAD8[a][b][i][0] >= 0) {
+            count++;
+        } else {
+            break;
+        }
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", setChallengeName);
 
@@ -106,7 +125,7 @@ INCLUDE_RODATA("fe/festaterewards", D_00466D38);
 
 INCLUDE_RODATA("fe/festaterewards", D_00466D50);
 
-INCLUDE_ASM("fe/festaterewards", func_001CEEA0);
+INCLUDE_ASM("fe/festaterewards", __25cFEStateRewardGalleryBaseP9cUIEnginecbi);
 
 INCLUDE_ASM("fe/festaterewards", onCreateScreen__25cFEStateRewardGalleryBase);
 #ifdef SKIP_ASM
@@ -130,7 +149,15 @@ void cFEStateRewardGalleryBase::onCreateScreen()
 
 INCLUDE_ASM("fe/festaterewards", func_001CF168);
 
-INCLUDE_ASM("fe/festaterewards", func_001CF238);
+INCLUDE_ASM("fe/festaterewards", onUpdate__25cFEStateRewardGalleryBase);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryBase::onUpdate()
+{
+    func_001D0238();
+    func_001CFF10();
+    cUIState::onUpdate();
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001CF270);
 
@@ -186,11 +213,11 @@ INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_onWidgetCreate);
 
 INCLUDE_ASM("fe/festaterewards", func_001CFD18);
 
-INCLUDE_ASM("fe/festaterewards", func_001CFDD0);
+INCLUDE_ASM("fe/festaterewards", getIconID__25cFEStateRewardGalleryBasePCc);
 
 INCLUDE_ASM("fe/festaterewards", func_001CFE60__25cFEStateRewardGalleryBase);
 
-INCLUDE_ASM("fe/festaterewards", func_001CFF10);
+INCLUDE_ASM("fe/festaterewards", func_001CFF10__25cFEStateRewardGalleryBase);
 
 INCLUDE_ASM("fe/festaterewards", func_001CFFF8);
 
@@ -198,7 +225,7 @@ INCLUDE_ASM("fe/festaterewards", func_001D00C0);
 
 INCLUDE_ASM("fe/festaterewards", func_001D0180__25cFEStateRewardGalleryBase);
 
-INCLUDE_ASM("fe/festaterewards", func_001D0238);
+INCLUDE_ASM("fe/festaterewards", func_001D0238__25cFEStateRewardGalleryBase);
 
 INCLUDE_ASM("fe/festaterewards", func_001D0320);
 
@@ -236,7 +263,14 @@ void cFEStateRewardGalleryBase::showReward()
 
 INCLUDE_ASM("fe/festaterewards", func_001D0510);
 
-INCLUDE_ASM("fe/festaterewards", func_001D05F0);
+INCLUDE_ASM("fe/festaterewards", isRewardOwned__25cFEStateRewardGalleryBasei);
+#ifdef SKIP_ASM
+bool cFEStateRewardGalleryBase::isRewardOwned(int index)
+{
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    return reward->isRewardOwned(mUserNum, mCharID, mRewardType, index);
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_updateHelpText);
 
@@ -278,71 +312,378 @@ void cFEStateRewardGalleryBase::func_001D0BC8()
 
 INCLUDE_ASM("fe/festaterewards", func_001D0D30);
 
-INCLUDE_ASM("fe/festaterewards", func_001D0E78);
+INCLUDE_ASM("fe/festaterewards", updateAvailableCash__25cFEStateRewardGalleryBase);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryBase::updateAvailableCash()
+{
+    if (mpAvailableCashText) {
+        mpAvailableCashText->setAsciiString(getDollarString(mMoney));
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D0EB8);
+INCLUDE_ASM("fe/festaterewards", updateCounter__25cFEStateRewardGalleryBase);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryBase::updateCounter()
+{
+    char text[32];
+    if (mpTotalRewards) {
+        sprintf(text, "%d", mNumUnlockedRewards);
+        mpTotalRewards->setAsciiString(text);
+    }
+    if (mpNumRewards) {
+        sprintf(text, "%d", mNumTotalRewards);
+        mpNumRewards->setAsciiString(text);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D0F30);
 
-INCLUDE_ASM("fe/festaterewards", func_001D10A8);
+INCLUDE_ASM("fe/festaterewards", updateArrows__25cFEStateRewardGalleryBase);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryBase::updateArrows()
+{
+    if (mpArrowUp) {
+        mpArrowUp->setVisible(mFirstVisibleRow > 0);
+    }
+    if (mpArrowDown) {
+        mpArrowDown->setVisible(mFirstVisibleRow + mMaxRewardRows < mNumRows);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1128);
+INCLUDE_ASM("fe/festaterewards", __28cFEStateRewardGalleryPostersP9cUIEnginecb);
+#ifdef SKIP_ASM
+cFEStateRewardGalleryPosters::cFEStateRewardGalleryPosters(cUIEngine* engine, char userNum, bool inStore)
+    : cFEStateRewardGalleryBase(engine, userNum, inStore, 3)
+{
+    mNumTotalRewards = 0;
+    mpDBPosters = 0;
+    for (int i = 0; i < 43; i++) {
+        mpPosters[i] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1198);
+INCLUDE_ASM("fe/festaterewards", getIconsFileName__28cFEStateRewardGalleryPosters);
+#ifdef SKIP_ASM
+const char* cFEStateRewardGalleryPosters::getIconsFileName()
+{
+    return "data/char/rwrdps2.big|poster_icon.ssh";
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D11A8);
+INCLUDE_ASM("fe/festaterewards", getIconID__28cFEStateRewardGalleryPostersi);
+#ifdef SKIP_ASM
+int cFEStateRewardGalleryPosters::getIconID(int index)
+{
+    char name[5];
+    strncpy(name, mpPosters[index]->mpIconName, 4);
+    name[4] = 0;
+    return cFEStateRewardGalleryBase::getIconID(name);
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D11F8);
+INCLUDE_ASM("fe/festaterewards", allocRewards__28cFEStateRewardGalleryPosters);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryPosters::allocRewards()
+{
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    int num = reward->getTotalNumPosters();
+    mNumTotalRewards = 0;
+    mpDBPosters = cBERewardInterface::getDB()->mpPosters;
+    for (int i = 0; i < num; i++) {
+        mpPosters[mNumTotalRewards++] = &mpDBPosters[i];
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1290);
+INCLUDE_ASM("fe/festaterewards", purgeRewards__28cFEStateRewardGalleryPosters);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryPosters::purgeRewards()
+{
+    mNumTotalRewards = 0;
+    mpDBPosters = 0;
+    for (int i = 0; i < 43; i++) {
+        mpPosters[i] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D12C8);
+INCLUDE_ASM("fe/festaterewards", __33cFEStateRewardGalleryTradingCardsP9cUIEnginecb);
+#ifdef SKIP_ASM
+cFEStateRewardGalleryTradingCards::cFEStateRewardGalleryTradingCards(cUIEngine* engine, char userNum, bool inStore)
+    : cFEStateRewardGalleryBase(engine, userNum, inStore, 4)
+{
+    mpDBTradingCards = 0;
+    for (int i = 0; i < 116; i++) {
+        mpTradingCards[i] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1330);
+INCLUDE_ASM("fe/festaterewards", getIconsFileName__33cFEStateRewardGalleryTradingCards);
+#ifdef SKIP_ASM
+const char* cFEStateRewardGalleryTradingCards::getIconsFileName()
+{
+    return "data/char/rwrdps2.big|tradingcard_icon.ssh";
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1340);
+INCLUDE_ASM("fe/festaterewards", getIconID__33cFEStateRewardGalleryTradingCardsi);
+#ifdef SKIP_ASM
+int cFEStateRewardGalleryTradingCards::getIconID(int index)
+{
+    char name[5];
+    strncpy(name, mpTradingCards[index]->mpIconName, 4);
+    name[4] = 0;
+    return cFEStateRewardGalleryBase::getIconID(name);
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1390);
+INCLUDE_ASM("fe/festaterewards", allocRewards__33cFEStateRewardGalleryTradingCards);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryTradingCards::allocRewards()
+{
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    int num = reward->getTotalNumTradingCards();
+    mNumTotalRewards = 0;
+    mpDBTradingCards = cBERewardInterface::getDB()->mpTradingCards;
+    for (int i = 0; i < num; i++) {
+        mpTradingCards[mNumTotalRewards++] = &mpDBTradingCards[i];
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1428);
+INCLUDE_ASM("fe/festaterewards", purgeRewards__33cFEStateRewardGalleryTradingCards);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryTradingCards::purgeRewards()
+{
+    mNumTotalRewards = 0;
+    mpDBTradingCards = 0;
+    for (int i = 0; i < 116; i++) {
+        mpTradingCards[i] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1460);
+INCLUDE_ASM("fe/festaterewards", __32cFEStateRewardGalleryConceptArtsP9cUIEnginecb);
+#ifdef SKIP_ASM
+cFEStateRewardGalleryConceptArts::cFEStateRewardGalleryConceptArts(cUIEngine* engine, char userNum, bool inStore)
+    : cFEStateRewardGalleryBase(engine, userNum, inStore, 5)
+{
+    mpDBConceptArts = 0;
+    for (int i = 0; i < 100; i++) {
+        mpConceptArts[i] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D14C8);
+INCLUDE_ASM("fe/festaterewards", getIconsFileName__32cFEStateRewardGalleryConceptArts);
+#ifdef SKIP_ASM
+const char* cFEStateRewardGalleryConceptArts::getIconsFileName()
+{
+    return "data/char/rwrdps2.big|gallery_icon.ssh";
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D14D8);
+INCLUDE_ASM("fe/festaterewards", getIconID__32cFEStateRewardGalleryConceptArtsi);
+#ifdef SKIP_ASM
+int cFEStateRewardGalleryConceptArts::getIconID(int index)
+{
+    char name[5];
+    strncpy(name, mpConceptArts[index]->mpIconName, 4);
+    name[4] = 0;
+    return cFEStateRewardGalleryBase::getIconID(name);
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1528);
+INCLUDE_ASM("fe/festaterewards", allocRewards__32cFEStateRewardGalleryConceptArts);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryConceptArts::allocRewards()
+{
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    int num = reward->getTotalNumConceptArts();
+    mNumTotalRewards = 0;
+    mpDBConceptArts = cBERewardInterface::getDB()->mpConceptArts;
+    for (int i = 0; i < num; i++) {
+        mpConceptArts[mNumTotalRewards++] = &mpDBConceptArts[i];
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D15C0);
+INCLUDE_ASM("fe/festaterewards", purgeRewards__32cFEStateRewardGalleryConceptArts);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryConceptArts::purgeRewards()
+{
+    mNumTotalRewards = 0;
+    mpDBConceptArts = 0;
+    for (int i = 0; i < 100; i++) {
+        mpConceptArts[i] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D15F8);
+INCLUDE_ASM("fe/festaterewards", __27cFEStateRewardGalleryVideosP9cUIEnginecb);
+#ifdef SKIP_ASM
+cFEStateRewardGalleryVideos::cFEStateRewardGalleryVideos(cUIEngine* engine, char userNum, bool inStore)
+    : cFEStateRewardGalleryBase(engine, userNum, inStore, 6)
+{
+    mpDBVideos = 0;
+    for (int i = 0; i < 2; i++) {
+        mpVideos[i] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1660);
+INCLUDE_ASM("fe/festaterewards", getIconsFileName__27cFEStateRewardGalleryVideos);
+#ifdef SKIP_ASM
+const char* cFEStateRewardGalleryVideos::getIconsFileName()
+{
+    return "data/char/rwrdps2.big|video_icon.ssh";
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1670);
+INCLUDE_ASM("fe/festaterewards", getIconID__27cFEStateRewardGalleryVideosi);
+#ifdef SKIP_ASM
+int cFEStateRewardGalleryVideos::getIconID(int index)
+{
+    char name[5];
+    strncpy(name, mpVideos[index]->mpIconName, 4);
+    name[4] = 0;
+    return cFEStateRewardGalleryBase::getIconID(name);
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D16C0);
+INCLUDE_ASM("fe/festaterewards", allocRewards__27cFEStateRewardGalleryVideos);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryVideos::allocRewards()
+{
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    int num = reward->getTotalNumVideos();
+    mNumTotalRewards = 0;
+    mpDBVideos = cBERewardInterface::getDB()->mpVideos;
+    for (int i = 0; i < num; i++) {
+        mpVideos[mNumTotalRewards++] = &mpDBVideos[i];
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1758);
+INCLUDE_ASM("fe/festaterewards", purgeRewards__27cFEStateRewardGalleryVideos);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryVideos::purgeRewards()
+{
+    mNumTotalRewards = 0;
+    mpDBVideos = 0;
+    for (int i = 0; i < 2; i++) {
+        mpVideos[i] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1790);
+INCLUDE_ASM("fe/festaterewards", __25cFEStateRewardGalleryToysP9cUIEnginecb);
+#ifdef SKIP_ASM
+cFEStateRewardGalleryToys::cFEStateRewardGalleryToys(cUIEngine* engine, char userNum, bool inStore)
+    : cFEStateRewardGalleryBase(engine, userNum, inStore, 7)
+{
+    mpDBToys = 0;
+    for (int i = 0; i < 28; i++) {
+        mpToys[i] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D17F8);
+INCLUDE_ASM("fe/festaterewards", getIconsFileName__25cFEStateRewardGalleryToys);
+#ifdef SKIP_ASM
+const char* cFEStateRewardGalleryToys::getIconsFileName()
+{
+    return "data/char/rwrdps2.big|toy_icon.ssh";
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1808);
+INCLUDE_ASM("fe/festaterewards", getIconID__25cFEStateRewardGalleryToysi);
+#ifdef SKIP_ASM
+int cFEStateRewardGalleryToys::getIconID(int index)
+{
+    char name[5];
+    strncpy(name, mpToys[index]->mpIconName, 4);
+    name[4] = 0;
+    return cFEStateRewardGalleryBase::getIconID(name);
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1858);
+INCLUDE_ASM("fe/festaterewards", allocRewards__25cFEStateRewardGalleryToys);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryToys::allocRewards()
+{
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    int num = reward->getTotalNumToys();
+    mNumTotalRewards = 0;
+    mpDBToys = cBERewardInterface::getDB()->mpToys;
+    for (int i = 0; i < num; i++) {
+        mpToys[mNumTotalRewards++] = &mpDBToys[i];
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D18F0);
+INCLUDE_ASM("fe/festaterewards", purgeRewards__25cFEStateRewardGalleryToys);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryToys::purgeRewards()
+{
+    mNumTotalRewards = 0;
+    mpDBToys = 0;
+    for (int i = 0; i < 28; i++) {
+        mpToys[i] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1928);
+INCLUDE_ASM("fe/festaterewards", __31cFEStateRewardGalleryCheatCharsP9cUIEnginecb);
+#ifdef SKIP_ASM
+cFEStateRewardGalleryCheatChars::cFEStateRewardGalleryCheatChars(cUIEngine* engine, char userNum, bool inStore)
+    : cFEStateRewardGalleryBase(engine, userNum, inStore, 8)
+{
+    mpDBCheatChars = 0;
+    for (int i = 0; i < 28; i++) {
+        mpCheatChars[i] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1990);
+INCLUDE_ASM("fe/festaterewards", allocRewards__31cFEStateRewardGalleryCheatChars);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryCheatChars::allocRewards()
+{
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    int num = reward->getTotalNumCheatChars();
+    mNumTotalRewards = 0;
+    mpDBCheatChars = cBERewardInterface::getDB()->mpCheatChars;
+    for (int i = 0; i < num; i++) {
+        mpCheatChars[mNumTotalRewards++] = &mpDBCheatChars[i];
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1A28);
+INCLUDE_ASM("fe/festaterewards", purgeRewards__31cFEStateRewardGalleryCheatChars);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryCheatChars::purgeRewards()
+{
+    mNumTotalRewards = 0;
+    mpDBCheatChars = 0;
+    for (int i = 0; i < 28; i++) {
+        mpCheatChars[i] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1A60);
+INCLUDE_ASM("fe/festaterewards", getTextureElement__31cFEStateRewardGalleryCheatCharsi);
+#ifdef SKIP_ASM
+const cTextureElement* cFEStateRewardGalleryCheatChars::getTextureElement(int index)
+{
+    return getEngine()->getElement(GetHashValue32(mpCheatChars[index]->mpIconName));
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", __21cFEStatePreviewRewardP9cUIEngineP8cUIStatec);
 #ifdef SKIP_ASM
@@ -434,9 +775,30 @@ INCLUDE_RODATA("fe/festaterewards", D_004671C0);
 
 INCLUDE_ASM("fe/festaterewards", cFEStatePreviewReward_onWidgetCreate);
 
-INCLUDE_ASM("fe/festaterewards", func_001D1F78);
+INCLUDE_ASM("fe/festaterewards", onWidgetMenu__21cFEStatePreviewRewardP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEStatePreviewReward::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg)
+{
+    switch (event) {
+    case 6:
+    case 8:
+    case 9:
+        return 0x100;
+    }
+    return 0x101;
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1FB0);
+INCLUDE_ASM("fe/festaterewards", onUpdate__21cFEStatePreviewReward);
+#ifdef SKIP_ASM
+void cFEStatePreviewReward::onUpdate()
+{
+    if (mTextureFileIndex >= 0) {
+        func_001D2198();
+    }
+    cUIState::onUpdate();
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D1FF0);
 
@@ -467,12 +829,12 @@ void cFEStatePreviewReward::setReward(int rewardType, const void* reward)
 
 INCLUDE_ASM("fe/festaterewards", func_001D2150__21cFEStatePreviewRewardPCc);
 
-INCLUDE_ASM("fe/festaterewards", func_001D2198);
+INCLUDE_ASM("fe/festaterewards", func_001D2198__21cFEStatePreviewReward);
 
 INCLUDE_ASM("fe/festaterewards", __19cFEStateVideoPlayerP9cUIEngineP8cUIStatec);
 #ifdef SKIP_ASM
 cFEStateVideoPlayer::cFEStateVideoPlayer(cUIEngine* engine, cUIState* parentState, char userNum)
-    : cUIState(engine, parentState)
+    : cFEState(engine, parentState)
 {
     mUserNum = userNum;
     mVideoFileName[0] = 0;
@@ -493,6 +855,14 @@ cFEStateVideoPlayer::cFEStateVideoPlayer(cUIEngine* engine, cUIState* parentStat
 #endif
 
 INCLUDE_ASM("fe/festaterewards", _$_19cFEStateVideoPlayer);
+#ifdef SKIP_ASM
+cFEStateVideoPlayer::~cFEStateVideoPlayer()
+{
+    if (mpMoviePlayer) {
+        delete mpMoviePlayer;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onCreateScreen__19cFEStateVideoPlayer);
 #ifdef SKIP_ASM
@@ -571,6 +941,14 @@ void cFEStateVideoPlayer::setVideoSourceFiles(const char* videoFileName, const c
 INCLUDE_ASM("fe/festaterewards", func_001D25E8__19cFEStateVideoPlayer);
 
 INCLUDE_ASM("fe/festaterewards", func_001D2638__19cFEStateVideoPlayer);
+#ifdef SKIP_ASM
+void cFEStateVideoPlayer::func_001D2638()
+{
+    func_002B3A98(&cAudioInterface::bxAudio()->Unknown118);
+    mStopPending = false;
+    getEngine()->getStateStack()->pop(1);
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", cFEStateMountainRoom_cFEStateMountainRoom);
 
@@ -601,13 +979,34 @@ void cFEStateMountainRoom::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D2A90);
+INCLUDE_ASM("fe/festaterewards", onGainFocus__20cFEStateMountainRoomP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateMountainRoom::onGainFocus(cUIState* state)
+{
+    func_001D3340();
+    cFEState::onGainFocus(state);
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", cFEStateMountainRoom_onWidgetCreate);
 
 INCLUDE_ASM("fe/festaterewards", func_001D2EA0);
 
-INCLUDE_ASM("fe/festaterewards", func_001D2F40);
+INCLUDE_ASM("fe/festaterewards", onWidgetMenu__20cFEStateMountainRoomP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEStateMountainRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg)
+{
+    int result = 0x101;
+    if (event < 10) {
+        if (event < 8) {
+            result = 0x101;
+        } else {
+            return 0x100;
+        }
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onWidgetEvent__20cFEStateMountainRoomP8cUIThingUi);
 #ifdef SKIP_ASM
@@ -667,15 +1066,33 @@ void cFEStateMountainRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D3120);
+INCLUDE_ASM("fe/festaterewards", onUpdate__20cFEStateMountainRoom);
+#ifdef SKIP_ASM
+void cFEStateMountainRoom::onUpdate()
+{
+    if (~Unknown0BC) {
+        func_001D31C0();
+    }
+    cUIState::onUpdate();
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D3160);
 
-INCLUDE_ASM("fe/festaterewards", func_001D31C0);
+INCLUDE_ASM("fe/festaterewards", func_001D31C0__20cFEStateMountainRoom);
 
 INCLUDE_ASM("fe/festaterewards", func_001D32E0__20cFEStateMountainRoom);
+#ifdef SKIP_ASM
+void cFEStateMountainRoom::func_001D32E0()
+{
+    Unknown048->setVisible(true);
+    if (Unknown0C4 >= 0) {
+        Unknown04C->setVisible(true);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D3340);
+INCLUDE_ASM("fe/festaterewards", func_001D3340__20cFEStateMountainRoom);
 
 INCLUDE_ASM("fe/festaterewards", func_001D3780);
 
@@ -692,7 +1109,13 @@ void cFEStatePeakRoom::onCreateScreen()
 
 INCLUDE_ASM("fe/festaterewards", cFEStatePeakRoom_onWidgetCreate);
 
-INCLUDE_ASM("fe/festaterewards", func_001D3C60);
+INCLUDE_ASM("fe/festaterewards", onGainFocus__16cFEStatePeakRoomP8cUIState);
+#ifdef SKIP_ASM
+void cFEStatePeakRoom::onGainFocus(cUIState* state)
+{
+    cUIState::onGainFocus(state);
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D3C80);
 
@@ -729,15 +1152,42 @@ void cFEStateTrophyRoom::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D43D0);
+INCLUDE_ASM("fe/festaterewards", onGainFocus__18cFEStateTrophyRoomP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateTrophyRoom::onGainFocus(cUIState* state)
+{
+    cUIState::onGainFocus(state);
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", cFEStateTrophyRoom_onWidgetCreate);
 
-INCLUDE_ASM("fe/festaterewards", func_001D4660);
+INCLUDE_ASM("fe/festaterewards", onWidgetMenu__18cFEStateTrophyRoomP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEStateTrophyRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg)
+{
+    switch (event) {
+    case 6:
+    case 8:
+    case 9:
+        return 0x100;
+    }
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D4698);
 
-INCLUDE_ASM("fe/festaterewards", func_001D4760);
+INCLUDE_ASM("fe/festaterewards", onUpdate__18cFEStateTrophyRoom);
+#ifdef SKIP_ASM
+void cFEStateTrophyRoom::onUpdate()
+{
+    if (Unknown05C > 0) {
+        func_001D4A20();
+    }
+    cUIState::onUpdate();
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D47A0);
 
@@ -745,7 +1195,7 @@ INCLUDE_ASM("fe/festaterewards", func_001D4890);
 
 INCLUDE_ASM("fe/festaterewards", func_001D4918);
 
-INCLUDE_ASM("fe/festaterewards", func_001D4A20);
+INCLUDE_ASM("fe/festaterewards", func_001D4A20__18cFEStateTrophyRoom);
 
 INCLUDE_ASM("fe/festaterewards", func_001D4B20);
 
@@ -943,7 +1393,21 @@ void cFEStateRewardsRoom::onWidgetCreate(cUIThing* widget)
 
 INCLUDE_ASM("fe/festaterewards", func_001D4EA8);
 
-INCLUDE_ASM("fe/festaterewards", func_001D4F68);
+INCLUDE_ASM("fe/festaterewards", onWidgetMenu__19cFEStateRewardsRoomP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEStateRewardsRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg)
+{
+    int result = 0x101;
+    if (event < 10) {
+        if (event < 8) {
+            result = 0x101;
+        } else {
+            return 0x100;
+        }
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001D4F90__19cFEStateRewardsRoomiP8cUIThing);
 
