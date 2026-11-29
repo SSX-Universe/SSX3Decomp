@@ -2,13 +2,9 @@
 #define SOUND_BANKMANAGER_H
 
 #include "common.h"
+#include "snd.h"
 #include "sound/asyncsys.h"
 #include "sound/bankmonitor.h"
-
-extern "C" {
-int SNDbankremove(int handle);
-int SNDbankadd(int* pHandle, void* pData);
-}
 
 // One loaded sound bank. Size 0x60. Only the members used by decompiled code are declared.
 

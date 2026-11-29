@@ -2,6 +2,7 @@
 #define SOUND_SOUNDSYS_H
 
 #include "common.h"
+#include "snd.h"
 
 // The speaker mode the sound system runs in (PSP enum).
 enum eSOUNDDEF_MODE {
@@ -35,8 +36,6 @@ public:
 };
 
 // Registers a function the sound library calls at 100 Hz (EA sound library, C code).
-extern "C" void SNDSYS_add100hzclient(void (*callback)());
-
 // The base of every sound system class, always inherited virtually (cSndPlayOpts, cBankManager...).
 // Size 0x8 as in the PSP build: the vtable pointer follows pManager. Virtual order from the PS2 vtable
 // (0x483C00): the destructor, then SetMode.

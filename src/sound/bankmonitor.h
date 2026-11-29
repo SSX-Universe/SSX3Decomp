@@ -2,35 +2,8 @@
 #define SOUND_BANKMONITOR_H
 
 #include "common.h"
+#include "snd.h"
 
-// A stream request's state (PSP layout). Size 0x10.
-struct SNDREQUESTSTATUS {
-    /* 0x0 */ int state;
-    /* 0x4 */ int currenttime;
-    /* 0x8 */ int timetoend;
-    /* 0xC */ int timebuffered;
-};
-
-extern "C" {
-int SNDover(int handle);
-int SNDseqstatus(int handle);
-int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status);
-void SNDseqpause(int handle);
-void SNDseqresume(int handle);
-void SNDSYS_entercritical();
-void SNDSYS_leavecritical();
-void SND3dpos(int handle, int azimuth, int elevation);
-void SNDMIDI_azimuth(int handle, int azimuth);
-void SNDautovol(int handle, int fadeTime, int volume);
-void SNDvol(int handle, int volume);
-void SNDseqvol(int handle, int volume);
-// Unnamed library functions (0x003B89E0, 0x003B9920): stop a bank sound or a MIDI sequence.
-void func_003B89E0(int handle);
-void func_003B9920(int handle);
-void SNDseqautovol(int handle, int fadeTime, int volume);
-void SNDpitchmult(int handle, int pitch);
-void SNDMIDI_pitchmult(int handle, int pitch);
-}
 #include "sound/monitor.h"
 #include "vector.h"
 

@@ -139,9 +139,9 @@ int tUnknownMusicStream::func_002B2550()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B2578__19tUnknownMusicStreamP22tUnknownStreamOverhead);
+INCLUDE_ASM("sound/musicsys", func_002B2578__19tUnknownMusicStreamP20tUnknownStreamStatus);
 #ifdef SKIP_ASM
-int tUnknownMusicStream::func_002B2578(tUnknownStreamOverhead* overhead)
+int tUnknownMusicStream::func_002B2578(tUnknownStreamStatus* overhead)
 {
     if (func_002B2488() >= 0) {
         return func_003B7B48(func_002B2488(), overhead);
@@ -154,9 +154,9 @@ INCLUDE_ASM("sound/musicsys", func_002B25C8__19tUnknownMusicStreamP16SNDREQUESTS
 #ifdef SKIP_ASM
 void tUnknownMusicStream::func_002B25C8(SNDREQUESTSTATUS* status)
 {
-    tUnknownStreamOverhead overhead;
+    tUnknownStreamStatus overhead;
     func_002B2578(&overhead);
-    SNDSTRM_requeststatus(overhead.Request, status);
+    SNDSTRM_requeststatus(overhead.CurrentRequest, status);
 }
 #endif
 

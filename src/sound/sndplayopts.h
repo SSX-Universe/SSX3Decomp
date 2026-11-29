@@ -2,6 +2,7 @@
 #define SOUND_SNDPLAYOPTS_H
 
 #include "common.h"
+#include "snd.h"
 #include "sound/soundsys.h"
 
 struct t4Vector;
@@ -10,27 +11,6 @@ class cBankMonitorInstance;
 
 // Called for each monitored sound bank instance.
 typedef void (cController::*tSndPlayCallback)(cBankMonitorInstance*, float);
-
-// The sound library's per-voice play options (names from the PSP debug info). Size 0x18.
-struct SNDPLAYOPTS {
-    /* 0x00 */ signed char vol;
-    /* 0x01 */ signed char bend;
-    /* 0x02 */ signed char keynum;
-    /* 0x03 */ signed char velocity;
-    /* 0x04 */ signed char drylevel;
-    /* 0x05 */ signed char fxlevel0;
-    /* 0x06 */ char pad[2];
-    /* 0x08 */ unsigned short azimuth;
-    /* 0x0A */ short elevation;
-    /* 0x0C */ unsigned short pitchmult;
-    /* 0x0E */ unsigned short timemult;
-    /* 0x10 */ unsigned short tempomult;
-    /* 0x12 */ unsigned short pad2;
-    /* 0x14 */ unsigned short lowpasscutoff;
-    /* 0x16 */ unsigned short highpasscutoff;
-};
-
-extern "C" void SNDplaysetdef(SNDPLAYOPTS* opts);
 
 // Size 0x10.
 struct cDelayOpts {

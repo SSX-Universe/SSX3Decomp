@@ -2,39 +2,14 @@
 #define SOUND_MUSICSYS_H
 
 #include "common.h"
+#include "snd.h"
 #include "sound/bankmonitor.h" // SNDREQUESTSTATUS
 
 class cMusicSys;
 
-// The stream request that func_003B7B48 fills in (no known name). Only the request handle is read.
-struct tUnknownStreamOverhead {
-    /* 0x0 */ int Unknown0;
-    /* 0x4 */ int Request;
-    /* 0x8 */ char Unknown8[0x8];
-};
-
-// What func_003D11B8 fills in for the stream with the given ID (no known name).
-struct tUnknownStreamInfo {
-    /* 0x00 */ char Unknown00[0x24];
-    /* 0x24 */ int Unknown24;
-    /* 0x28 */ char Unknown28[0x8];
-};
-
-extern "C" {
-// Unnamed sound library functions (0x003D0000-0x003D5FFF) and stream functions (0x003B7000).
-void func_003D0D70(int id);
-void func_003D1038(int id, int on);
-void func_003D11B8(int id, tUnknownStreamInfo* info);
-void func_003D15C8(int id);
-void func_003D16F0(int a, short value);
-int func_003D3030(int id);
-void func_003D5508(int id, int value);
-int func_003B7B48(int handle, tUnknownStreamOverhead* overhead);
-void func_003B7EB0(int handle, int a, int b);
 // Returns the entry of D_004D3E98 for a func_003D3030 result (_Unknown/func_002ADFB0).
 int* func_002ADFB0(int index);
-float fmodf(float x, float y);
-}
+extern "C" float fmodf(float x, float y);
 
 // One song's configuration (no known name; mSongConfigurations in the prototypes). Only the members used by
 // decompiled code are declared.
@@ -68,7 +43,7 @@ struct tUnknownMusicStream {
     int func_002B24C0(); // a random number below Song->Unknown40
     int func_002B2500();
     int func_002B2550();
-    int func_002B2578(tUnknownStreamOverhead* overhead);
+    int func_002B2578(tUnknownStreamStatus* overhead);
     void func_002B25C8(SNDREQUESTSTATUS* status);
     float func_002B2600(); // the request's current time, or 0
     float func_002B2640(); // the request's time to end, or func_002B26B8()
