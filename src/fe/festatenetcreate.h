@@ -37,6 +37,7 @@ class cFEStateCreateStep1 : public cFEStateNet {
 public:
     cFEStateCreateStep1(cUIEngine* engine, void* unknown);
     virtual void onCreateScreen();
+    virtual bool onGainTransition(bool first);
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual int func_001A8E40(int event, void* data);
@@ -56,7 +57,12 @@ public:
     bool func_001B9D68();
     bool func_001B9FA0();
     bool func_001BA110();
+    bool func_001B9CD8(const char* email); // true with both '@' and '.'
+    bool func_001B9F68(signed char value, signed char min, signed char max);
+    void func_001BA178(); // keeps the account's details to see later whether they changed
     void func_001BA218();
+    void func_001BA280(); // submits the changes, if there are any
+    void func_001BA358(); // marks the account's changed details
 
     /* 0x6D0 */ tUnknownNetAccount* mpAccount;
     /* 0x6D4 */ cBXString Unknown6D4;
@@ -66,7 +72,7 @@ public:
     /* 0x6E4 */ int Unknown6E4;
     /* 0x6E8 */ char Unknown6E8[0x4];
     /* 0x6EC */ void* Unknown6EC; // the constructor's argument: picks the account and the hash name
-    /* 0x6F0 */ int Unknown6F0;
+    /* 0x6F0 */ cUIThing* Unknown6F0;
 };
 
 // "cFEStateCreateStep2", 0x6E0 bytes.
@@ -75,6 +81,7 @@ public:
     cFEStateCreateStep2(cUIEngine* engine);
     virtual void onCreateScreen();
     virtual void onUpdate();
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
 
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001BA9F8(int unknown);
@@ -87,9 +94,15 @@ public:
     void func_001BB4B0();
     bool func_001BB968(int year);
     int func_001BB9B0(int month, int year);
-    void func_001BBAA8();
+    bool func_001BBAA8();
     void func_001BBAC8(int unknown);
-    void func_001BBC40(bool unknown);
+    int func_001BBC40(); // 1 once the legal terms are accepted; else a popup and 0
+    bool func_001BBA18(const char* email); // true with both '@' and '.'
+    void func_001BB520(cUIListBox* list, int gender); // fills the gender list
+    void func_001BB798(cUIListBox* list, int year); // fills the year list
+    void func_001BADE8(cUIState* popup, unsigned int event);
+    void func_001BAED8(cUIState* popup, unsigned int event);
+    void func_001BB158(cUIState* popup, unsigned int event);
 
     /* 0x6D0 */ tUnknownNetAccount* mpAccount;
     /* 0x6D4 */ int Unknown6D4; // set once the screen is built

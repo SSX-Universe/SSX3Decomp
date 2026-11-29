@@ -54,15 +54,18 @@ struct tUnknownNetAccount {
     /* 0x08 */ cBXString Unknown08; // shown masked in EnterConfirmPassword
     /* 0x0C */ cBXString Unknown0C; // e-mail
     /* 0x10 */ cBXString Unknown10;
-    /* 0x14 */ char Unknown14[0x14];
+    /* 0x14 */ cBXString Unknown14[4]; // the account names offered in place of a taken one
+    /* 0x24 */ int Unknown24;          // how many of them
     /* 0x28 */ int Unknown28; // the LBMonth entry's data
     /* 0x2C */ int Unknown2C; // the LBDay entry's data
-    /* 0x30 */ char Unknown30[0x4];
+    /* 0x30 */ int Unknown30; // the LBYear entry
     /* 0x34 */ int Unknown34; // the LBGender entry's data
     /* 0x38 */ int Unknown38; // LBInformYesNo
     /* 0x3C */ int Unknown3C; // LBShareInfoYesNo
     /* 0x40 */ int Unknown40; // LBLegalYesNo
-    /* 0x44 */ char Unknown44[0xC];
+    /* 0x44 */ int Unknown44; // set when the matching detail has changed
+    /* 0x48 */ int Unknown48;
+    /* 0x4C */ int Unknown4C;
 };
 
 // The online lobby (names from the July 17 prototype). Only the members and methods used by decompiled code
@@ -74,6 +77,7 @@ public:
     static void func_0025B650();
     void func_0025B800(); // unnamed; resets the connection state
     void func_0025B9C8(tUnknownNetAccount* account); // unnamed; submits the account
+    void func_0025BF18(tUnknownNetAccount* account); // unnamed; submits an edited account
     void func_0025A6F8(); // unnamed
     void func_0025AAE0(const char* message); // unnamed; sends a message ("mesg")
     void func_0025AC50(); // unnamed; the per-frame update

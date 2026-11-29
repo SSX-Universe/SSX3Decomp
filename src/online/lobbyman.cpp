@@ -113,7 +113,7 @@ INCLUDE_ASM("online/lobbyman", func_0025BC48);
 
 INCLUDE_ASM("online/lobbyman", onaccountcreated__8LobbyManP12LobbyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_0025BF18);
+INCLUDE_ASM("online/lobbyman", func_0025BF18__8LobbyManP18tUnknownNetAccount);
 
 INCLUDE_ASM("online/lobbyman", onaccountedited__8LobbyManP12LobbyApiMsgT);
 
