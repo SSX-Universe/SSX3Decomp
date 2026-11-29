@@ -16,7 +16,8 @@ enum NodeType {
 // A node in the octree's lists (PSP layout). Size 0x8.
 class Node {
 public:
-    /* 0x0 */ char Unknown0[0x8];
+    /* 0x0 */ Node* next;
+    /* 0x4 */ Node* prev;
 };
 
 struct CellKey {
@@ -32,6 +33,18 @@ public:
     bool empty() const
     {
         return head == 0;
+    }
+
+    void remove(Node* node)
+    {
+        if (node->next) {
+            node->next->prev = node->prev;
+        }
+        if (node->prev) {
+            node->prev->next = node->next;
+        } else {
+            head = node->next;
+        }
     }
 
     /* 0x0 */ Node* head;
