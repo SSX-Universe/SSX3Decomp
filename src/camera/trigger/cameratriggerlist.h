@@ -2,7 +2,8 @@
 #define CAMERA_TRIGGER_CAMERATRIGGERLIST_H
 
 #include "common.h"
-#include "util/comm/commendian.h" // get_uint, get_float
+#include "eamath.h"
+#include "util/comm/commendian.h"
 
 class cCTVolume;
 class cCTBoundObj;
@@ -26,11 +27,20 @@ public:
 };
 
 class cCTActionNone : public cCTAction {
+public:
+    cCTActionNone() { Type = eCTActionNone; }
 };
 
 // A trigger action that switches the camera. PSP names; size 0x10.
 class cCTActionSwitchCam : public cCTAction {
 public:
+    cCTActionSwitchCam()
+    {
+        BlendTime = 1.0f;
+        Type = eCTActionSwitchCam;
+        SwitchType = 0;
+    }
+
     /* 0x8 */ int SwitchType; // the PSP's eCTSwitchType
     /* 0xC */ float BlendTime;
 };
@@ -38,15 +48,52 @@ public:
 // Only the members used by decompiled code are declared.
 class cCTActionBoundedCam : public cCTAction {
 public:
+    cCTActionBoundedCam()
+    {
+        Type = eCTActionBoundedCam;
+        BlendTime = 1.0f;
+        FieldOfView = EA::Math::kPi / 6.0f;
+        IdealDist = 400.0f;
+        PitchOffset = 25.0f;
+        HeightOffset = 70.0f;
+        BoundObj = 0;
+        TargetType = 0;
+        TargetPoint = t3Vector::Zero;
+        LeadDistance = 0.0f;
+    }
     virtual void purge();
-    /* 0x8 */ cCTBoundObj* BoundObj;
+
+    /* 0x08 */ cCTBoundObj* BoundObj;
+    /* 0x0C */ float BlendTime;
+    /* 0x10 */ float IdealDist;
+    /* 0x14 */ float FieldOfView;
+    /* 0x18 */ float HeightOffset;
+    /* 0x1C */ float PitchOffset;
+    /* 0x20 */ float LeadDistance;
+    /* 0x24 */ int TargetType; // eCTTargetType in the PSP build
+    /* 0x28 */ t3Vector TargetPoint;
 };
 
 class cCTActionSpline : public cCTAction {
 public:
+    cCTActionSpline()
+    {
+        Type = eCTActionSpline;
+        BlendTime = 1.0f;
+        FieldOfView = EA::Math::kPi / 6.0f;
+        Time = 4.0f;
+        Spline = 0;
+        LeadDistance = 0.0f;
+        HeightOffset = 0.0f;
+    }
     virtual void purge();
 
-    /* 0x8 */ cCTSpline* Spline;
+    /* 0x08 */ cCTSpline* Spline;
+    /* 0x0C */ float BlendTime;
+    /* 0x10 */ float FieldOfView;
+    /* 0x14 */ float LeadDistance;
+    /* 0x18 */ float Time;
+    /* 0x1C */ float HeightOffset;
 };
 
 struct tCameraTrigger;
@@ -54,9 +101,11 @@ struct tCameraTrigger;
 // Each reads one object from a buffer and advances it; the read functions return 0 on success.
 int get_cCTActionNone(char** buffer, cCTActionNone& action);
 int get_cCTActionSwitchCam(char** buffer, cCTActionSwitchCam& action);
+int get_cCTActionBoundedCam(char** buffer, cCTActionBoundedCam& action);
+int get_cCTActionSpline(char** buffer, cCTActionSpline& action);
 int readTrigger(char** buffer, tCameraTrigger*& trigger, int version);
 int readVolume(char** buffer, cCTVolume*& volume, int version);
-bool get_camaction(char** buffer, cCTAction*& action);
+int get_camaction(char** buffer, cCTAction*& action);
 void get_camspline(char** buffer, cCTSpline*& spline);
 int readBoundObj(char** buffer, cCTBoundObj*& boundObj, int version);
 int get_camboundobj(char** buffer, cCTBoundObj*& boundObj); // still in an asm segment (0x171690)
