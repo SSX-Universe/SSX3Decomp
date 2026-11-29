@@ -255,16 +255,17 @@ inline t4Vector operator*(const t4Vector& a, float scale)
 inline t4Vector operator/(const t4Vector& a, float divisor)
 {
     t4Vector result;
-    asm volatile("mfc1 $4, %2\n"
-                 "qmtc2.ni $4, $vf3\n"
+    int bits; // a compiler-chosen scratch, as in operator*(t4Vector, float) (was a fixed $4)
+    asm volatile("mfc1 %1, %3\n"
+                 "qmtc2.ni %1, $vf3\n"
                  "vdiv Q, $vf0w, $vf3x\n"
-                 "lqc2 $vf4, %1\n"
+                 "lqc2 $vf4, %2\n"
                  "vwaitq\n"
                  "vmulq.xyzw $vf4, $vf4, Q\n"
                  "sqc2 $vf4, %0"
-                 : "=m"(result)
+                 : "=m"(result), "=&r"(bits)
                  : "m"(a), "f"(divisor)
-                 : "$4");
+                 : "memory");
     return result;
 }
 
