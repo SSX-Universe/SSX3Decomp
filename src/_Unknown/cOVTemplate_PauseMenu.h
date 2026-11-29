@@ -12,7 +12,7 @@ class cUIScreen;
 
 class cOVTemplate_PauseMenu : public cOVState {
 public:
-    virtual ~cOVTemplate_PauseMenu();
+    virtual ~cOVTemplate_PauseMenu() {} // inline: derived destructors expand it (a July 17 linkonce)
     void onGainFocus(cUIState* previous);
     void onLoseFocus(cUIState *);
     bool onInputBegin(cUIInput* pInput);

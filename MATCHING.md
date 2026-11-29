@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,108 | 27.19% |
+| Matching | 4,117 | 27.25% |
 | Partial | 82 | 0.54% |
-| Not started | 10,917 | 72.26% |
+| Not started | 10,908 | 72.20% |
 | **Total** | **15,107** | |
 
-Code matched: 447,976 of 3,330,556 bytes (13.45%).
+Code matched: 448,400 of 3,330,556 bytes (13.46%).
 
 ## Per-file summary
 
@@ -271,6 +271,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/IsFull` | 1 | 0 | 0 | 1 |
 | `_Unknown/MEM_alloc` | 1 | 0 | 0 | 1 |
 | `_Unknown/MEM_allocalign` | 1 | 0 | 0 | 1 |
+| `_Unknown/MEM_print` | 1 | 0 | 0 | 1 |
 | `_Unknown/MEM_printclass` | 1 | 0 | 0 | 1 |
 | `_Unknown/RemoveFromHead` | 1 | 0 | 0 | 1 |
 | `_Unknown/Reset` | 1 | 0 | 0 | 1 |
@@ -333,6 +334,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFECustom_getPlayerCtrlMask` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEFlowState_getValue` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEFlowState_setValue` | 1 | 0 | 0 | 1 |
+| `_Unknown/cFEStateAudioOptions_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateLodge_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateNet_fePathIsOnline` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateRequestLine_countBits` | 1 | 0 | 0 | 1 |
@@ -341,6 +343,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cGFGateState_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGFGateState_runScript` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGFTrackStartState_isPreloadComplete` | 1 | 0 | 0 | 1 |
+| `_Unknown/cGFTrackStartState_preloadCancel` | 1 | 0 | 0 | 1 |
+| `_Unknown/cGFTrackStartState_update` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMFreestyleHandler_getHeatScore` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGameLoadState_onWidgetCreate` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGameState_gotoNextState` | 1 | 0 | 0 | 1 |
@@ -389,17 +393,20 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cOVState_AUTOSAVE_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_AUTOSAVE_displayStatus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_AUTOSAVE_onCreateScreen` | 1 | 0 | 0 | 1 |
+| `_Unknown/cOVState_BIGCHALLENGE_START_dtor` | 1 | 0 | 0 | 1 |
+| `_Unknown/cOVState_ENTERLODGE_dtor` | 1 | 0 | 0 | 1 |
+| `_Unknown/cOVState_MAP_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_MAP_onMenuGainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_doContinueCancel` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_onMenuGainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_setContinueHighLight` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_setContinueOptionVisible` | 1 | 0 | 0 | 1 |
+| `_Unknown/cOVState_PAUSE_OPTIONS_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_REPLAY_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_REWARDS_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_TOPTIMES_handleNext` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_TOPTIMES_onWidgetMenu` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_allowPauseMenu` | 1 | 0 | 0 | 1 |
-| `_Unknown/cOVTemplate_PauseMenu_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_apply` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_compare` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_equal` | 1 | 0 | 0 | 1 |
@@ -430,6 +437,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cPreStartScreen_load` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRailManNode_getSectionId` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRealFE_getConnMan` | 1 | 0 | 0 | 1 |
+| `_Unknown/cRealFE_getGameConnMan` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRiderAnim_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_checkForFinishLine` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_getDistanceLeft` | 1 | 0 | 0 | 1 |
@@ -489,6 +497,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cUIMenu_getType` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIScreen_isVisible` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIScreen_setFocus` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIStateBuyPopup_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIState_addScreen` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIState_hideObjSafe` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIState_onDestroyScreen` | 1 | 0 | 0 | 1 |
@@ -1344,7 +1353,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/MEM_print`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEM_print` | Matching | 99.88% | 32 |
 
 ### `_Unknown/MEM_printclass`
 
@@ -2060,7 +2073,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cFEStateAudioOptions_dtor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateAudioOptions::~cFEStateAudioOptions(void)` | Matching | 99.00% | 40 |
 
 ### `_Unknown/cFEStateBackground_onCreateScreen`
 
@@ -2316,7 +2333,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cGFTrackStartState_preloadCancel`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFTrackStartState::preloadCancel` | Matching | 93.62% | 64 |
 
 ### `_Unknown/cGFTrackStartState_preloadInit`
 
@@ -2328,7 +2349,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cGFTrackStartState_update`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGFTrackStartState::update` | Matching | 99.82% | 112 |
 
 ### `_Unknown/cGMFreestyleHandler_getHeatScore`
 
@@ -2852,15 +2877,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cOVState_BIGCHALLENGE_START_dtor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVState_BIGCHALLENGE_START::~cOVState_BIGCHALLENGE_START(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/cOVState_ENTERLODGE_dtor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVState_ENTERLODGE::~cOVState_ENTERLODGE(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/cOVState_MAP_dtor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVState_MAP::~cOVState_MAP(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/cOVState_MAP_onMenuGainFocus`
 
@@ -2920,7 +2957,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cOVState_PAUSE_OPTIONS_dtor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVState_PAUSE_OPTIONS::~cOVState_PAUSE_OPTIONS(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/cOVState_REPLAY_dtor`
 
@@ -2984,11 +3025,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cOVTemplate_PauseMenu_dtor`
 
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cOVTemplate_PauseMenu::~cOVTemplate_PauseMenu(void)` | Matching | 100.00% | 40 |
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/cObjNode_apply`
 
@@ -3344,7 +3381,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cRealFE_getGameConnMan`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRealFE::getGameConnMan` | Matching | 100.00% | 16 |
 
 ### `_Unknown/cRiderAnim_ctor`
 
@@ -4056,7 +4097,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIStateBuyPopup_dtor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIStateBuyPopup::~cUIStateBuyPopup(void)` | Matching | 99.00% | 40 |
 
 ### `_Unknown/cUIState_addScreen`
 

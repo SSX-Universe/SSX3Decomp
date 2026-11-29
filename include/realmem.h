@@ -23,14 +23,13 @@ void MEM_fill(void* dest, unsigned int val, int count);
 void MEM_move(void* d, const void* s, int c);
 void MEM_copy(void* dest, const void* source, int count);
 // Prints a memory class's blocks, each line through print with the given line format.
-void MEM_printclassf(int classID, const char* format, void (*print)(const char* format, ...));
+void MEM_printclassf(MEMCLASS* mem, const char* format, void (*print)(const char* format, ...));
 // MEM_printclassf with the default line format, printed through DEBUG_trace.
-void MEM_printclass(int classID);
+void MEM_printclass(MEMCLASS* mem);
 // Allocates a block for an RPC buffer.
 void* RpcAlloc(int size);
 // The class MEM_print prints (0x004A2E78).
 extern MEMCLASS* D_004A2E78;
-void MEM_printclass(MEMCLASS* mem);
 void MEM_print(void);
 }
 

@@ -23,12 +23,10 @@ public:
 
     static int mStartState;
 
-    /* 0x00000 */ char Unknown00000[0xB5AB0];
-    /* 0xB5AB0 */ tUnknownConnMan ConnMan;
     cGameConnMan* getGameConnMan();
 
-
-    /* 0x00000 */ char Unknown00000[0xB5ABC];
+    /* 0x00000 */ char Unknown00000[0xB5AB0];
+    /* 0xB5AB0 */ tUnknownConnMan ConnMan;
     // The embedded game connection manager; its class isn't laid out yet.
     /* 0xB5ABC */ char UnknownB5ABC[0x4];
 };
