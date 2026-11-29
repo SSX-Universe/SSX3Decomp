@@ -550,3 +550,10 @@ result local, a post-increment test, `m_pDataTag + index`.
 Matches, but only with the new cPadCache pointer declared `cPadCache* volatile`: retail keeps it in a stack slot
 across the `init()` call. The original source probably did something natural that spills it (took its address,
 passed it by reference); a later pass should look for that form.
+
+## main/memcard: `__17cMCOverlayManager` (92.60%)
+
+The cMCOverlayManager constructor. Same stores (every field and callback slot, mSaveInProgress) and calls (SetAction,
+three MEM_fills); retail keeps &mDevices[0] in s0, a copy in s3 and a separate count in s4 for the one-device fill
+loop (stack frame 0x60), ours one register fewer (0x50). Tried: indexing mDevices[i] (87.08%), one shared device
+pointer (92.60%), two pointers (87.08%).

@@ -487,9 +487,9 @@ bool cMCOverlayManager::CallbackTrue()
 
 INCLUDE_ASM("main/gamerender", Callbackpdate__17cMCOverlayManageri);
 #ifdef SKIP_ASM
-int cMCOverlayManager::Callbackpdate(int)
+bool cMCOverlayManager::Callbackpdate(int)
 {
-    return 0;
+    return false;
 }
 #endif
 

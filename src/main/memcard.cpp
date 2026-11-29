@@ -2153,6 +2153,109 @@ void cMCOverlayManager::GatherDeviceInfo(int device)
 #endif
 
 INCLUDE_ASM("main/memcard", __17cMCOverlayManager);
+#ifdef SKIP_ASM
+// 92.60%: same stores and calls; retail keeps the device pointer and the loop count in two more saved registers
+// (docs/problematic_functions.md).
+cMCOverlayManager::cMCOverlayManager()
+{
+    mSave = false;
+    mDelete = false;
+    mFormatPressedBuffered = false;
+    mFileType = kMCFileType_Settings;
+    SetAction(kMCOVAction_DeviceSelect);
+    mState = kMCOverlay_Idle;
+    mFileCursor = 0;
+    mSaveProfileID = -1;
+    mProgress = 0.0f;
+    mStackDepth = 0;
+    mDisplayWaitTicks = 0;
+    mCardChanged = false;
+    mSaveOk = false;
+    mLoadOk = false;
+    mDeleteOk = false;
+    mCancelOk = false;
+    mGetDir = false;
+    mSize = 0;
+    mLoadedSize = 0;
+    mSavedSize = 0;
+    Unknown0F4 = 0;
+    mSaved = false;
+    mMaxFiles = 0;
+    mMaxDevices = -1;
+    mWrapItems = false;
+    mRetryToInit = false;
+    mWriteInProgress = false;
+    mPollForFullCard = false;
+    mPollForUnformatted = false;
+    mPollForNoCard = false;
+    mShowCardChangeNotify = true;
+    mFlash = 1.0f;
+    mFlashStep = 0.01667f;
+    sdevice* device = mDevices;
+    MEM_fill(device, 0, sizeof(sdevice));
+    mLastMountedDevice = -1;
+    mSelectedDevice = 0;
+    mCurrCheckDevice = 0;
+    mCurrDeviceStateLast = 0;
+    mCurrDeviceStateAck = false;
+    MEM_fill(mActiveTitleString, 0, 0x42);
+    mpMemCard = 0;
+    mCheckDeviceTicks = 5;
+    mCheckAllowed = false;
+    mCheckCard = false;
+    mSaveInProgress = false;
+    callbackReadUpdate = Callbackpdate;
+    callbackDeleteFailed = CallbackTrue;
+    mCurrDeleteFile = 0;
+    callbackWriteStart = CallbackMemcard;
+    callbackWriteUpdate = Callbackpdate;
+    callbackWriteEnd = CallbackMemcard;
+    callbackSaveSuccess = CallbackMemcard;
+    callbackConfirmSaveFailed = CallbackMemcard;
+    callbackLoadStart = CallbackMemcard;
+    callbackReadStart = CallbackMemcard;
+    callbackReadEnd = CallbackFalse;
+    callbackConfirmLoadFailed = CallbackMemcard;
+    callbackReadSuccess = CallbackMemcard;
+    callbackReadFailed = CallbackMemcard;
+    callbackDeleteDone = CallbackTrue;
+    callbackFileNotFound = CallbackMemcard;
+    callbackConfirmNoCards = CallbackMemcard;
+    callbackFileCorrupt = CallbackMemcard;
+    callbackConfirmOverwrite = CallbackMemcard;
+    callbackConfirmFormat = CallbackMemcard;
+    callbackConfirmFormatFail = CallbackMemcard;
+    callbackConfirmFormatDone = CallbackMemcard;
+    callbackConfirmDelete = CallbackMemcard;
+    callbackConfirmInvalidCard = CallbackMemcard;
+    callbackConfirmNoFreeBlocks = CallbackMemcard;
+    callbackConfirmSaveTooBig = CallbackMemcard;
+    callbackIsSavePressed = CallbackFalse;
+    callbackIsDeletePressed = CallbackFalse;
+    callbackIsCancelPressed = CallbackFalse;
+    callbackSysRecheckFile = CallbackMemcard;
+    callbackAcknowledgeCardStatusChange = CallbackFalse;
+    callbackIsOverwritePressed = CallbackFalse;
+    callbackIsDeviceSelected = CallbackFalse;
+    callbackIsLoadPressed = CallbackFalse;
+    callbackIsNextDevicePressed = CallbackFalse;
+    callbackIsPrevDevicePressed = CallbackFalse;
+    callbackIsRetryPressed = CallbackFalse;
+    callbackIsFormatPressed = CallbackFalse;
+    callbackSaveFileCorrupt = CallbackMemcard;
+    callbackCardsChecked = CallbackMemcard;
+    callbackFileChecked = CallbackMemcard;
+    callbackDisplayNoFiles = CallbackMemcard;
+    callbackDisplayNoCards = CallbackMemcard;
+    callbackFileExists = CallbackMemcard;
+    callbackLoadReady = CallbackMemcard;
+    callbackCardChanged = CallbackMemcard;
+    for (int i = 0; i < 1; i++) {
+        MEM_fill(device, 0, sizeof(sdevice));
+        device++;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", _$_17cMCOverlayManager);
 #ifdef SKIP_ASM

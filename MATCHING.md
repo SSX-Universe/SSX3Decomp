@@ -12,8 +12,8 @@ Snapshot as of 2026-11-29.
 | | Count | % of total |
 |---|---|---|
 | Matching | 5,633 | 37.29% |
-| Partial | 62 | 0.41% |
-| Not started | 9,412 | 62.30% |
+| Partial | 63 | 0.42% |
+| Not started | 9,411 | 62.30% |
 | **Total** | **15,107** | |
 
 Code matched: 651,904 of 3,330,556 bytes (19.57%).
@@ -28,7 +28,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterquery` | 154 | 0 | 21 | 175 |
 | `scripter/ssxscriptengine` | 145 | 2 | 25 | 172 |
 | `inseq/inseq` | 111 | 1 | 15 | 127 |
-| `main/memcard` | 101 | 1 | 18 | 120 |
+| `main/memcard` | 101 | 2 | 17 | 120 |
 | `wscript/wscriptman` | 88 | 1 | 20 | 109 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
 | `main/gamerender` | 74 | 0 | 22 | 96 |
@@ -27095,7 +27095,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-101 matching, 1 partial, 18 not started (120 total)
+101 matching, 2 partial, 17 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27188,6 +27188,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::UpdateLoadFileNotFound` | Matching | 92.86% | 56 |
 | `cMCOverlayManager::SetAction(tMCOverlayManagerAction)` | Matching | 92.79% | 56 |
 | `cMCOverlayManager::~cMCOverlayManager(void)` | Matching | 92.79% | 56 |
+| `cMCOverlayManager::cMCOverlayManager(void)` | Partial | 92.60% | 576 |
 | `cMCOverlayManager::readClose` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::ManagerLoseState` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::TriggerPollNoCardError` | Matching | 91.67% | 48 |

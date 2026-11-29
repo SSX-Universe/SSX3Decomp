@@ -201,7 +201,7 @@ public:
     static void CallbackMemcard();
     static bool CallbackFalse();
     static bool CallbackTrue();
-    static int Callbackpdate(int);
+    static bool Callbackpdate(int);
     void purge(); // uses no members; retail calls it on the manager
     void cleanUp();
     bool isManagerDone();
@@ -320,7 +320,7 @@ public:
     /* 0x008 */ tCallback callbackWriteEnd;
     /* 0x00C */ tCallback callbackSaveSuccess;
     /* 0x010 */ tCallback callbackConfirmSaveFailed;
-    /* 0x014 */ char Unknown014[0x4];
+    /* 0x014 */ tCallback callbackLoadStart;
     /* 0x018 */ tCallback callbackReadStart;
     /* 0x01C */ bool (*callbackReadUpdate)(int remaining);
     /* 0x020 */ tQueryCallback callbackReadEnd;
@@ -376,7 +376,7 @@ public:
     /* 0x0E8 */ int mLoadedSize;
     /* 0x0EC */ int mMaxFiles;
     /* 0x0F0 */ int mSize;
-    /* 0x0F4 */ char Unknown0F4[0x4];
+    /* 0x0F4 */ int Unknown0F4;
     /* 0x0F8 */ int mFileCursor;
     /* 0x0FC */ int mSaveProfileID; // PSP 0xE0
     /* 0x100 */ bool mWrapItems; // PSP 0xE4
