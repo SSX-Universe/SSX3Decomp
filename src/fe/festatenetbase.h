@@ -61,4 +61,7 @@ public:
 // Empty in retail; in the festatenetaccount unit.
 void func_001A94D8();
 
+// Cleared by the challenge popup's constructor; nonzero keeps func_001A9578 out of the chat room (unnamed global).
+extern int D_004A4E88;
+
 #endif /* FE_FESTATENETBASE_H */

@@ -14,7 +14,6 @@
 
 #ifdef SKIP_ASM
 extern int D_004A33CC;
-extern int D_004A4E88;
 extern char D_00440F68[];
 #endif
 

@@ -2918,6 +2918,7 @@ onpersonadeleted__8LobbyManP12LobbyApiMsgT = 0x0025D2D8; //type:func
 onroomselected__8LobbyManP12LobbyApiMsgT = 0x0025D538; //type:func
 onroomlistupdate__8LobbyManP12LobbyApiMsgT = 0x0025D6C0; //type:func
 onRoomCreated__8LobbyManP12LobbyApiMsgT = 0x0025D8F8; //type:func
+func_0025DA90__8LobbyMan = 0x0025DA90; //type:func
 onPingReceived__8LobbyManP12LobbyApiMsgT = 0x0025DB80; //type:func
 onAbuseReportReceived__8LobbyManP12LobbyApiMsgT = 0x0025DDE0; //type:func
 onNewsRetrieved__8LobbyManP12LobbyApiMsgT = 0x0025DF98; //type:func

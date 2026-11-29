@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,650 | 37.40% |
+| Matching | 5,651 | 37.41% |
 | Partial | 66 | 0.44% |
-| Not started | 9,391 | 62.16% |
+| Not started | 9,390 | 62.16% |
 | **Total** | **15,107** | |
 
-Code matched: 653,856 of 3,330,556 bytes (19.63%).
+Code matched: 654,048 of 3,330,556 bytes (19.64%).
 
 ## Per-file summary
 
@@ -135,11 +135,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/splashfx` | 11 | 2 | 6 | 19 |
 | `ai/control/wipeoutcontrol` | 12 | 0 | 6 | 18 |
+| `fe/festatenetaccount` | 11 | 1 | 136 | 148 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
 | `be/beintbagt` | 11 | 0 | 11 | 22 |
 | `be/beintecon` | 11 | 0 | 5 | 16 |
-| `fe/festatenetaccount` | 10 | 1 | 137 | 148 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `main/gamestate` | 11 | 0 | 10 | 21 |
 | `main/ssxapp` | 11 | 0 | 6 | 17 |
@@ -26136,7 +26136,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetaccount`
 
-10 matching, 1 partial, 137 not started (148 total)
+11 matching, 1 partial, 136 not started (148 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26146,6 +26146,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownFEStateNet::func_001A94E0(cUIState *, unsigned int)` | Matching | 100.00% | 152 |
 | `cUnknownFEStateNet::func_001A9638(cUIState *, unsigned int)` | Matching | 100.00% | 48 |
 | `cUnknownFEStateNet::func_001A9268(cUIState *, unsigned int)` | Matching | 99.64% | 112 |
+| `cUnknownFEStateNet::func_001A9578(cUIState *, unsigned int)` | Matching | 99.44% | 192 |
 | `cUnknownFEStateNet::onPopupEvent(cUIState *, unsigned int)` | Matching | 97.96% | 216 |
 | `cUnknownFEStateNet::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.11% | 152 |
 | `cUnknownFEStateNet::func_001A93D0(cUIState *, unsigned int)` | Matching | 95.77% | 104 |

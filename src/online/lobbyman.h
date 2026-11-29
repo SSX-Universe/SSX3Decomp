@@ -53,6 +53,7 @@ public:
     void func_0025B800(); // unnamed; resets the connection state
     void func_0025A6F8(); // unnamed
     void func_0025AA98(); // unnamed; called while LobbyApi is set
+    const char* func_0025DA90(); // Unknown84 when the lobby API is up and it is not empty, else 0 (unnamed)
     void onincomingmsg(LobbyApiMsgT* msg);
     void onuserlistupdate(LobbyApiMsgT* msg);
     void onroomlistupdate(LobbyApiMsgT* msg);
@@ -95,6 +96,8 @@ public:
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ char Unknown10[0x44];
     /* 0x54 */ LobbyApiRefT* LobbyApi;
+    /* 0x58 */ char Unknown58[0x2C];
+    /* 0x84 */ char* Unknown84;
 };
 
 // The lobby and buddy managers' instances (unnamed globals).

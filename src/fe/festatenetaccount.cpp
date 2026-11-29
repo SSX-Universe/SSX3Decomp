@@ -3,6 +3,8 @@
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
 #include "fe/festatenetbase.h"
+#include "online/lobbyman.h"
+#include "fe/festatenetcreate.h"
 #include "fe/festatenethelppopup.h"
 #include "ui/uistatestack.h"
 #include "fe/festatenetconfig.h"
@@ -251,6 +253,24 @@ void cUnknownFEStateNet::func_001A94E0(cUIState* state, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9578__18cUnknownFEStateNetP8cUIStateUi);
+#ifdef SKIP_ASM
+// Popup 0x837: on 0xF or 0x14, closes it and moves on to the chat room (when in a lobby room) or the online main menu.
+void cUnknownFEStateNet::func_001A9578(cUIState* state, unsigned int event)
+{
+    if (event == 0xF || event == 0x14) {
+        func_001A93D0(state, event);
+        cUIState* next;
+        if (D_004A3028->func_0025DA90() && D_004A4E88 == 0) {
+            next = new ("cFEStateChatRoom", 0, 0) cFEStateChatRoom(mpEngine);
+        } else {
+            next = new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine);
+        }
+        func_001A8A40(next);
+    } else {
+        func_001A93D0(state, event);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9638__18cUnknownFEStateNetP8cUIStateUi);
 #ifdef SKIP_ASM

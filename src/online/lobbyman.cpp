@@ -159,7 +159,7 @@ INCLUDE_ASM("online/lobbyman", func_0025D860);
 
 INCLUDE_ASM("online/lobbyman", onRoomCreated__8LobbyManP12LobbyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_0025DA90);
+INCLUDE_ASM("online/lobbyman", func_0025DA90__8LobbyMan);
 
 INCLUDE_ASM("online/lobbyman", func_0025DAC0);
 
