@@ -15,6 +15,7 @@ class cUIInput;
 
 class cOVState_MAP : public cOVState {
 public:
+    virtual ~cOVState_MAP();
     void onCreateScreen();
     void onDestroyScreen();
     void setupPopup();
