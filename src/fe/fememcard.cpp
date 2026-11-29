@@ -279,7 +279,28 @@ void cFEMemCard::callbackFileExists()
 
 INCLUDE_ASM("fe/fememcard", callbackCardChanged__10cFEMemCard);
 
-INCLUDE_ASM("fe/fememcard", cFEMemCard_callbackDeleteDone);
+INCLUDE_ASM("fe/fememcard", callbackDeleteDone__10cFEMemCard);
+#ifdef SKIP_ASM
+// Says the delete is done and offers to continue, except during an auto load.
+bool cFEMemCard::callbackDeleteDone()
+{
+    if (!mInstance->mAutoLoadOn) {
+        unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+        strcpy(message, SSXApp->getFELocale()->getString("kT_MEMDeleteSuccess"));
+        mInstance->mPopupType = 7;
+        mInstance->getPopup(message, true, false, 0, false, false);
+        unsigned short* text = SSXApp->getFELocale()->getString("kT_CMNContinue");
+        mInstance->mStatusPopup->setButtonText(text, 0);
+        if (message != 0) {
+            delete[] message;
+        }
+    }
+    if (mInstance->mState == 4) {
+        mInstance->mState = 1;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackDeleteFailed__10cFEMemCard);
 
