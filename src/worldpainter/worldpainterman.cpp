@@ -35,7 +35,7 @@ INCLUDE_ASM("worldpainter/worldpainterman", func_002BAFB0);
 
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BB0E0);
 
-INCLUDE_ASM("worldpainter/worldpainterman", func_002BB100);
+INCLUDE_ASM("worldpainter/worldpainterman", __ne__FRC12tWPNameFieldT0);
 
 INCLUDE_ASM("worldpainter/worldpainterman", __16cWorldPainterMan);
 #ifdef SKIP_ASM

@@ -22,6 +22,8 @@ struct tWPNameField {
     };
 };
 
+bool operator!=(const tWPNameField& a, const tWPNameField& b);
+
 // The world painter's in-game values. The getters are virtual on the PS2, in the PSP build's declaration order
 // (slot 1 is Type; SnowFlakeColourR is slot 55 and SnowFlakeColourB slot 57). The vtable pointer is at 0x4.
 // Declared up to slot 65 (readFromReplayFrame).
@@ -92,6 +94,10 @@ public:
     virtual const int& PointRate();
     virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
+
+    // Unnamed (see docs/unnamed_symbols.md): move a value towards a target by a blend factor.
+    void func_002C0AA0(int& value, const int& target, float blend);
+    void func_002C0AF0(float& value, const float& target, float blend);
 
     /* 0x0 */ float m_wpTravelDistance;
     // vtable pointer at 0x4
