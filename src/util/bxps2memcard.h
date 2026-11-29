@@ -3,6 +3,17 @@
 
 #include "main/memcard.h"
 
+extern "C" {
+// libmc's sceMcSync (still asm in the library units).
+int func_0040A360(int mode, int* cmd, int* result);
+}
+
+// cPS2MemCard's libmc globals; no source names.
+extern int D_004A3938;
+extern int D_004A393C;
+extern int D_004A3940; // the result of the last sceMcSync
+extern int D_004A3944;
+
 // A device's slot in cPS2MemCard. Size 0x14; no source name.
 struct tUnknownMemCardDevice {
     /* 0x00 */ int Unknown00;
@@ -119,11 +130,16 @@ public:
     /* 0x0024 */ int SaveDataSize;
     /* 0x0028 */ int Unknown0028;
     /* 0x002C */ char* TransferData;
-    /* 0x0030 */ char Unknown0030[0x10];
+    /* 0x0030 */ int Unknown0030;
+    /* 0x0034 */ int Unknown0034;
+    /* 0x0038 */ int Unknown0038;
+    /* 0x003C */ int Unknown003C;
     /* 0x0040 */ int Unknown0040; // non-zero while a card operation is running
     /* 0x0044 */ int ReadFailed;
     /* 0x0048 */ int WriteFailed;
-    /* 0x004C */ char Unknown004C[0xC];
+    /* 0x004C */ int Unknown004C;
+    /* 0x0050 */ int Unknown0050;
+    /* 0x0054 */ int Unknown0054;
     /* 0x0058 */ char TitleString[0x21];
     /* 0x0079 */ char Unknown0079[0x40];
     /* 0x00B9 */ char FileName[0x40];
@@ -132,9 +148,16 @@ public:
     /* 0x0179 */ char Unknown0179[0x3];
     /* 0x017C */ tUnknownMemCardDevice Devices[2];
     /* 0x01A4 */ tUnknownMemCardFile Files[6];
-    /* 0x0474 */ char Unknown0474[0x1C];
+    /* 0x0474 */ char Unknown0474[0xC];
+    /* 0x0480 */ char Unknown0480[0x10]; // the start of a 0x40 libmc directory entry
     /* 0x0490 */ int FileSize; // in the libmc directory entry at 0x480
-    /* 0x0494 */ char Unknown0494[0x106C]; // size 0x1500 (CreateInstance allocates that much)
+    /* 0x0494 */ char Unknown0494[0x2C];
+    /* 0x04C0 */ char Unknown04C0[0x1000];
+    /* 0x14C0 */ char Unknown14C0[0x20];
+    /* 0x14E0 */ int Unknown14E0;
+    /* 0x14E4 */ int Unknown14E4;
+    /* 0x14E8 */ int Unknown14E8;
+    /* 0x14EC */ char Unknown14EC[0x14]; // size 0x1500 (CreateInstance allocates that much)
 };
 
 #endif /* UTIL_BXPS2MEMCARD_H */
