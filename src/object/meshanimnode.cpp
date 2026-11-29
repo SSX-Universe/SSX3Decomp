@@ -5,6 +5,7 @@
 #include "animation/animmodel.h"
 #include "bx/appman.h"
 #include "bx/replayframe.h"
+#include "bx/bxutil.h"
 
 INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP15tInstanceRecordP17tMakeMeshAnimDataPC12tCollideInfoP13cInstanceNode);
 
@@ -25,6 +26,43 @@ cMeshAnimNode::~cMeshAnimNode()
 #endif
 
 INCLUDE_ASM("object/meshanimnode", init__13cMeshAnimNode);
+#ifdef SKIP_ASM
+// A random float in [0, range), multiplied range first (bxutil.h's frand(range) has the other operand order).
+static inline float frandScaled(float range)
+{
+    union {
+        unsigned int i;
+        float f;
+    } value;
+    value.i = (BXrand() & 0x7FFFFF) | 0x3F800000;
+    return range * (value.f - 1.0f);
+}
+
+// Gives each mesh a random spin (rate and unit axis) and a velocity: the initial velocity per tick plus a random
+// spread of up to Disperse per second (x and y in either direction).
+void cMeshAnimNode::init()
+{
+    tModelRecord* model = Instance->m_pModel;
+    for (int i = 0; i < model->m_iNumMeshes; i++) {
+        Angle[i] = AngVel * frand(0.5f, 1.0f);
+        Axis[i] = t4Vector(frand(-1.0f, 1.0f), frand(-1.0f, 1.0f), frand(-1.0f, 1.0f), 0.0f);
+        Axis[i] = !Axis[i];
+    }
+    for (int j = 0; j < model->m_iNumMeshes; j++) {
+        float vx = frandScaled(Disperse.x) * (1.0f / (float)TheAppMan->TimerHz);
+        if (BXrand() & 1) {
+            vx = -vx;
+        }
+        float vy = frandScaled(Disperse.y) * (1.0f / (float)TheAppMan->TimerHz);
+        if (BXrand() & 1) {
+            vy = -vy;
+        }
+        float vz = frandScaled(Disperse.z) * (1.0f / (float)TheAppMan->TimerHz);
+        Vel[j] = InitVel * TheAppMan->TimerPeriod;
+        Vel[j] += t4Vector(vx, vy, vz, 0.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/meshanimnode", update__13cMeshAnimNode);
 #ifdef SKIP_ASM
