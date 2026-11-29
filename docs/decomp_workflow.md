@@ -244,6 +244,15 @@ example, when you replace a stub header they included).
   declares none. It's emitted in the unit that emits the class's vtable. Writing `~X() {}` adds a vtable
   store, so leave such `_Unknown` stubs until the class's file is known, then let the class go without a
   declared destructor.
+- **No string literals in inline functions in shared headers.** GCC 2.95 emits the literal into `.rodata` in
+  every file that includes the header, even where the inline is never called, so the linked ELF shifts (a
+  `worldcache.h` inline with `"BxStream SHAREDMEM"` moved it by 244,754 bytes). Declare the inline in the
+  header and define it in the one `.cpp` that uses it, under `#ifdef SKIP_ASM`.
+- **The g++ `<?` and `>?` operators** (min and max) sometimes match where `fMin`/`fMax` from `eamath.h` don't:
+  those are inline asm the scheduler can't move. Use the operator with a comment saying so.
+- **`volatile` is a last resort.** Use it to force a local into a stack slot only after the natural forms
+  (taking its address, passing it by reference, a struct copy) fail; comment it and list the function in
+  docs/problematic_functions.md so a later pass can look for the real form.
 - **`for (;;)` and `while (true)` compile differently.** GCC 2.95 lays the loops out differently (one gets
   an entry jump to its test, the other doesn't). If a loop's blocks are in the wrong order, try the other
   form; this took `cInputMapParser::readToken` from 93% to 99.7%.
