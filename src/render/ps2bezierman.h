@@ -17,6 +17,7 @@ public:
 
     /* 0x008 */ char Unknown008[0x444];
     /* 0x44C */ tUnknownVifCacheEntry* VifCache[2]; // the array length is not confirmed
+    /* 0x454 */ char Unknown454[0x983C];
 };
 
 #endif /* RENDER_PS2BEZIERMAN_H */
