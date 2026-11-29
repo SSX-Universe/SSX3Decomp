@@ -88,6 +88,8 @@ public:
     virtual bool SetDisplayMode(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6);
     virtual int GetDisplayMode(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6);
     // Unnamed; see docs/unnamed_symbols.md.
+    void func_003825F8(); // the GS interrupt's work
+    void func_00382688(); // the DMA channel 0 interrupt's work
     // Sets the display up from one mode's values.
     void func_0037BD98(int unknown80, int unknown84, int unknown88, int unknown8C, int unknown90, int unknown94,
                        int unknown98, int unknown1, bool unknown2, bool unknown3, int unknownA0);
@@ -120,12 +122,15 @@ public:
     /* 0x59FC */ char Unknown59FC[0x14];
     /* 0x5A10 */ int Unknown5A10;
     /* 0x5A14 */ char Unknown5A14[0x78];
-    /* 0x5A8C */ int Unknown5A8C;
+    /* 0x5A8C */ volatile int Unknown5A8C; // a state the interrupt handlers move on
     /* 0x5A90 */ int Unknown5A90[2];
-    /* 0x5A98 */ char Unknown5A98[0x28];
+    /* 0x5A98 */ char Unknown5A98[0x20];
+    /* 0x5AB8 */ int Unknown5AB8; // GS interrupts to wait for while Unknown5A8C is 4
+    /* 0x5ABC */ int Unknown5ABC; // GS interrupts counted so far
     /* 0x5AC0 */ int IntcHandlerId; // the GS interrupt handler
     /* 0x5AC4 */ int DmacHandlerId; // the DMA channel 0 handler
-    /* 0x5AC8 */ char Unknown5AC8[0x1018];
+    /* 0x5AC8 */ int SemaId; // signalled from the interrupt handlers
+    /* 0x5ACC */ char Unknown5ACC[0x1014];
     /* 0x6AE0 */ unsigned int ScreenClearColour; // 0xBBGGRR
     /* 0x6AE4 */ char Unknown6AE4[0xB0];
     /* 0x6B94 */ tTVDisplayFormat mTVDisplayFormat;
@@ -147,5 +152,9 @@ public:
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Unknown0C;
 };
+
+// The GS (cause 2) and DMA channel 0 interrupt handlers; arg is the graphics manager (no source names).
+int func_003825C0(int cause, void* arg, void* addr);
+int func_00382650(int channel, void* arg, void* addr);
 
 #endif /* RENDER_PS2GRAPHICSMAN_H */
