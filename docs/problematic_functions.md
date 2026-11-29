@@ -182,12 +182,6 @@ Only register numbering differs: retail keeps the pivot bits in a0 (this is dead
 Tried the bits as int/unsigned char/char locals and reading mAttr.mPivot each time (worse); the
 (pivot & 1) == 0 form is the closest.
 
-## fe/fepopup: centerOffset__12cScreenPopup (81%)
-
-Returns (640 - mvCurSize.x) / 2 - mvPosTitle.x unless mbCenterText, else 0. Retail branches over the
-computation to a shared `return 0`; the closest so far keeps the result in a local initialised to 0. A plain
-if/return was 52%.
-
 ## replay/replay: cancelMarkInstantReplay__7cReplay (97.83%)
 
 If InstantReplayFrame is set and SSXApp's game has one player allocated, clears it (the PSP build also calls
