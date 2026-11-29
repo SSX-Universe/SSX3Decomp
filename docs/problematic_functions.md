@@ -42,6 +42,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | ai/rider | `rotateOrientation__6cRiderRC8t4Vectorf` | 85.39% | equivalent | Retail builds the rotation quaternion at sp+0x10 and swaps which saved register holds this/axis; the VU0 product and the call match. Tried (2): tquat local, t4Vector local cast to tquat |
 | main/sectionman | `activate__11cSectionMan13eBELocationID15eSectionManMode` | 98.23% | equivalent | Only the `sky != 49` test after setSky differs: retail does `xori v0,s6,0x31; beqz`, ours `li v0,0x31; beq` (one instruction shorter). Everything else matches with `int sky = 49; if (...)`, which may help load too. Tried: bool and int locals, inline predicates, `sky ^ 49`, `== false` forms and ternary sky declarations; separate locals get hoisted above the loop |
 | main/sectionman | `load__11cSectionMan13eBELocationID15eSectionManMode` | 92.90% | equivalent | Retail keeps the sky default (0x31) and the loop constants in s5-s7 and builds the -1 compare differently; ours shifts the saved registers by one. Tried (3): mode in place or a new variable, the sky default as if or ternary |
+| render/bxps2tex | `func_00367B60__10cPS2TexMani` | 94.79% | equivalent | Only the operands of the last address add are swapped (retail adds the block table to the offset in v1, ours the table into a1). Tried: index and entry-pointer locals, pointer arithmetic, a ternary and if form for the manager, an int* to the flags, an unsigned index |
 
 <!--
 Template for the details section of an entry:
