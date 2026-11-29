@@ -1,34 +1,105 @@
 #include "common.h"
+#include "util/bxps2memcard.h"
+#include "main/memcard.h"
 #include "online/sharedloginman.h"
 #include "realmem.h"
 #include "bx/memman.h"
 #include <string.h>
+#include <stdio.h>
 
-INCLUDE_ASM("online/sharedloginman", func_00265880);
+INCLUDE_ASM("online/sharedloginman", func_00265880__Fv);
+#ifdef SKIP_ASM
+void func_00265880()
+{
+    D_004A33D0 = new (D_00480F30, 0x20000000, 0) tUnknownLoginState;
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_002658B8);
+INCLUDE_ASM("online/sharedloginman", func_002658B8__Fv);
+#ifdef SKIP_ASM
+void func_002658B8()
+{
+    if (D_004A33D0 != 0) {
+        delete D_004A33D0;
+        D_004A33D0 = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_002658E0);
+INCLUDE_ASM("online/sharedloginman", __18tUnknownLoginState);
+#ifdef SKIP_ASM
+tUnknownLoginState::tUnknownLoginState()
+{
+    func_00265950();
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265908);
+INCLUDE_ASM("online/sharedloginman", _$_18tUnknownLoginState);
+#ifdef SKIP_ASM
+tUnknownLoginState::~tUnknownLoginState()
+{
+    func_002659C0();
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265950);
+INCLUDE_ASM("online/sharedloginman", func_00265950__18tUnknownLoginState);
 
-INCLUDE_ASM("online/sharedloginman", func_002659C0);
+INCLUDE_ASM("online/sharedloginman", func_002659C0__18tUnknownLoginState);
 
-INCLUDE_ASM("online/sharedloginman", func_002659E8);
+INCLUDE_ASM("online/sharedloginman", func_002659E8__Fv);
+#ifdef SKIP_ASM
+void func_002659E8()
+{
+    if (!D_004A33D8->IsBusy()) {
+        D_004A33D8->CheckDevice(D_004A33DC);
+    }
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265A38);
+INCLUDE_ASM("online/sharedloginman", func_00265A38__Fv);
+#ifdef SKIP_ASM
+int func_00265A38()
+{
+    return D_004A33D8->GetFreeSpace();
+}
+#endif
 
 INCLUDE_ASM("online/sharedloginman", func_00265A68);
 
-INCLUDE_ASM("online/sharedloginman", func_00265CB0);
+INCLUDE_ASM("online/sharedloginman", func_00265CB0__Fv);
+#ifdef SKIP_ASM
+bool func_00265CB0()
+{
+    if (D_004A33D8->IsAvailable()) {
+        return !D_004A33D8->IsFormatted();
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265D08);
+INCLUDE_ASM("online/sharedloginman", func_00265D08__Fv);
+#ifdef SKIP_ASM
+void func_00265D08()
+{
+    D_004A33D8->ClearCardChanged();
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265D38);
+INCLUDE_ASM("online/sharedloginman", func_00265D38__Fv);
+#ifdef SKIP_ASM
+bool func_00265D38()
+{
+    return D_004A33D8->CardChanged();
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265D68);
+INCLUDE_ASM("online/sharedloginman", func_00265D68__Fv);
+#ifdef SKIP_ASM
+bool func_00265D68()
+{
+    return !D_004A33D8->IsAvailable();
+}
+#endif
 
 INCLUDE_ASM("online/sharedloginman", func_00265D98);
 
@@ -136,7 +207,17 @@ void func_00265F68(const char* string)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00265FB8);
+INCLUDE_ASM("online/sharedloginman", func_00265FB8__FPCcPCv);
+#ifdef SKIP_ASM
+void func_00265FB8(const char* dir, const void* source)
+{
+    char converted[0x10];
+    func_003FA1D0(source, converted);
+    MEM_fill(D_00537190, 0, 0x40);
+    D_004A33D8->func_002C6810(dir);
+    D_004A33D4 = 2;
+}
+#endif
 
 INCLUDE_ASM("online/sharedloginman", func_00266010__FPCv);
 #ifdef SKIP_ASM
@@ -160,7 +241,19 @@ int func_00266038(const void* source)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266060);
+INCLUDE_ASM("online/sharedloginman", func_00266060__FPCv);
+#ifdef SKIP_ASM
+void func_00266060(const void* source)
+{
+    unsigned char converted[0x10];
+    func_003FA1D0(source, reinterpret_cast<char*>(converted));
+    D_004A33E4 = 9;
+    int device = converted[0];
+    D_004A33DC = device;
+    D_004A33D8->func_002C67E8(device);
+    D_004A33D4 = 1;
+}
+#endif
 
 INCLUDE_ASM("online/sharedloginman", func_002660A0__FPCv);
 #ifdef SKIP_ASM
@@ -173,23 +266,106 @@ int func_002660A0(const void* source)
 }
 #endif
 
-INCLUDE_ASM("online/sharedloginman", func_002660C8);
+INCLUDE_ASM("online/sharedloginman", func_002660C8__FPCcT0PCvi);
+#ifdef SKIP_ASM
+void func_002660C8(const char* first, const char* second, const void* source, int size)
+{
+    char converted[0x10];
+    char name[0x50];
+    func_003FA1D0(source, converted);
+    sprintf(name, D_004A33E8, first, second);
+    D_004A33D8->func_002C6968(name, size);
+    D_004A33D4 = 4;
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266148);
+INCLUDE_ASM("online/sharedloginman", func_00266148__Fv);
+#ifdef SKIP_ASM
+void func_00266148()
+{
+    D_004A33D8->func_002C6A08();
+    D_004A33D4 = 8;
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266170);
+INCLUDE_ASM("online/sharedloginman", func_00266170__FPCciPCv);
+#ifdef SKIP_ASM
+void func_00266170(const char* first, int size, const void* source)
+{
+    char converted[0x10];
+    char name[0x50];
+    func_003FA1D0(source, converted);
+    strcpy(name, first);
+    D_004A33D8->func_002C6C50(name, size);
+    D_004A33D4 = 0xB;
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_002661D8);
+INCLUDE_ASM("online/sharedloginman", func_002661D8__FPCcT0PCv);
+#ifdef SKIP_ASM
+void func_002661D8(const char* first, const char* second, const void* source)
+{
+    char converted[0x10];
+    char name[0x50];
+    func_003FA1D0(source, converted);
+    sprintf(name, D_004A33E8, first, second);
+    D_004A33D8->func_002C6CE0(name);
+    D_004A33D4 = 0xC;
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266240);
+INCLUDE_ASM("online/sharedloginman", func_00266240__FPCcPCv);
+#ifdef SKIP_ASM
+void func_00266240(const char* first, const void* source)
+{
+    char converted[0x10];
+    char name[0x50];
+    func_003FA1D0(source, converted);
+    strcpy(name, first);
+    D_004A33D8->func_002C6CE0(name);
+    D_004A33D4 = 0xD;
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266298);
+INCLUDE_ASM("online/sharedloginman", func_00266298__18tUnknownLoginStatePci);
+#ifdef SKIP_ASM
+void tUnknownLoginState::func_00266298(char* data, int size)
+{
+    D_004A33D8->func_002C6B50(data, size);
+    D_004A33D4 = 6;
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_002662C0);
+INCLUDE_ASM("online/sharedloginman", func_002662C0__18tUnknownLoginStatePci);
+#ifdef SKIP_ASM
+void tUnknownLoginState::func_002662C0(char* data, int size)
+{
+    D_004A33D8->func_002C6BD0(data, size);
+    D_004A33D4 = 0xE;
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_002662E8);
+INCLUDE_ASM("online/sharedloginman", func_002662E8__18tUnknownLoginStateii);
+#ifdef SKIP_ASM
+void tUnknownLoginState::func_002662E8(int slot, int mode)
+{
+    int value = 0;
+    if (mode != 0) {
+        value = mode == 1;
+    }
+    D_004A33D8->func_002C6A60(slot, value);
+    D_004A33D4 = 5;
+}
+#endif
 
-INCLUDE_ASM("online/sharedloginman", func_00266320);
+INCLUDE_ASM("online/sharedloginman", func_00266320__Fv);
+#ifdef SKIP_ASM
+void func_00266320()
+{
+    D_004A33D8->func_002C6AE0();
+    D_004A33D4 = 7;
+}
+#endif
 
 INCLUDE_ASM("online/sharedloginman", func_00266348__Fv);
 #ifdef SKIP_ASM
@@ -201,7 +377,14 @@ void func_00266348()
 
 INCLUDE_ASM("online/sharedloginman", func_00266358);
 
-INCLUDE_ASM("online/sharedloginman", func_00266550);
+INCLUDE_ASM("online/sharedloginman", func_00266550__FPc);
+#ifdef SKIP_ASM
+void func_00266550(char* dest)
+{
+    strcpy(dest, D_00537190);
+    D_004A33D4 = 0x10;
+}
+#endif
 
 INCLUDE_ASM("online/sharedloginman", func_00266578);
 
