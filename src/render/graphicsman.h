@@ -136,6 +136,7 @@ struct tTVDisplayFormat { // size 0x14
 };
 
 struct tInstanceRecord;
+struct tMdfBlendedMatrix;
 struct tMaterialBlockRecord;
 
 enum eGMFilterMode {
@@ -146,6 +147,8 @@ enum eGMFilterMode {
 
 class cGraphicsMan {
 public:
+    // Makes the matrix's weights those of a near-equal matrix in the history, or adds it.
+    void AddBlendedMatrix(tMdfBlendedMatrix& matrix);
     tARGB GetTexel(unsigned int texture, float u, float v, eGMFilterMode filter);
     void SetScreenOffset(int x, int y);
     void UploadTextures();
@@ -390,7 +393,10 @@ public:
     /* 0x274 */ int mViewIndex;
     /* 0x278 */ char Unknown278[0xC0C];
     /* 0xE84 */ sDrawState* m_currentDrawState; // the top of the draw state stack
-    /* 0xE88 */ char UnknownE88[0xC8];
+    /* 0xE88 */ char UnknownE88[0xC0];
+    // The blended matrices seen so far (PSP names), so that near-equal ones share their weights.
+    /* 0xF48 */ tMdfBlendedMatrix* m_blendedMatrixHistory;
+    /* 0xF4C */ int m_blendedMatrixHistorySize;
     /* 0xF50 */ int m_EffectTexMap[81]; // 82 in the PSP build
     /* 0x1094 */ char Unknown1094[0x1C];
     /* 0x10B0 */ int Unknown10B0[10]; // cFXLoader copies m_EffectTexMap[71..80] here
