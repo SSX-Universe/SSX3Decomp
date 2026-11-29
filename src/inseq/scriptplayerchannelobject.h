@@ -14,6 +14,8 @@ class cScriptPlayerChannelObject : public cScriptPlayerChannel {
 public:
     cScriptPlayerChannelObject();
     virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
+    virtual void Stop();
+    virtual ~cScriptPlayerChannelObject(); // slot 10, as in the event and block channels
 
     /* 0x08 */ const char* mpData;
     /* 0x0C */ cScriptPlayerEntity* mpOwner;
