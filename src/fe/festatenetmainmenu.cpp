@@ -381,7 +381,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", func_001C5540);
 
 INCLUDE_ASM("fe/festatenetmainmenu", func_001C55F8);
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C5630);
+INCLUDE_ASM("fe/festatenetmainmenu", clear__10cPopupInfo);
 
 INCLUDE_ASM("fe/festatenetmainmenu", _$_10cPopupInfo);
 #ifdef SKIP_ASM

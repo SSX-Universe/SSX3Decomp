@@ -63,6 +63,7 @@ public:
     tPopupElement* getPopupTitle() { return &mtTitle; }
     tPopupElement* getPopupOptionNames(int index);
     tConfirmElement* getPopupConfirmation(int index);
+    void clear(); // PSP name
     void setPopupOptionNames(int index, unsigned int stringID);
     void setPopupType(int type) { meType = type; }
     void setDefaultOption(int option) { miDefaultOption = option; }

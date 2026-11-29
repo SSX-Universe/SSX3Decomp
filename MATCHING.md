@@ -12,8 +12,8 @@ Snapshot as of 2026-11-29.
 | | Count | % of total |
 |---|---|---|
 | Matching | 5,633 | 37.29% |
-| Partial | 63 | 0.42% |
-| Not started | 9,411 | 62.30% |
+| Partial | 64 | 0.42% |
+| Not started | 9,410 | 62.29% |
 | **Total** | **15,107** | |
 
 Code matched: 651,904 of 3,330,556 bytes (19.57%).
@@ -229,6 +229,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/railslidemotion` | 2 | 2 | 3 | 7 |
 | `be/beintaggression` | 4 | 0 | 2 | 6 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
+| `fe/festatenetaccount` | 3 | 1 | 144 | 148 |
 | `intersect/worldsphtree` | 4 | 0 | 1 | 5 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
@@ -241,7 +242,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/handplantmotion` | 2 | 1 | 5 | 8 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
 | `camera/script/scriptalgorithms` | 3 | 0 | 8 | 11 |
-| `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `movie/ps2/ps2videodriver` | 3 | 0 | 22 | 25 |
 | `object/animteeter` | 3 | 0 | 0 | 3 |
 | `path/basepath` | 3 | 0 | 0 | 3 |
@@ -26112,13 +26112,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetaccount`
 
-3 matching, 0 partial, 145 not started (148 total)
+3 matching, 1 partial, 144 not started (148 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001A7BB0()` | Matching | 100.00% | 8 |
 | `func_001A8768()` | Matching | 100.00% | 8 |
 | `func_001A94D8()` | Matching | 100.00% | 8 |
+| `cUnknownFEStateNet::createPopup` | Partial | 88.75% | 112 |
 
 ### `fe/festatenetconfig`
 

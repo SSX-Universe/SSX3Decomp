@@ -6,6 +6,7 @@
 #include "bx/bxstring.h"
 
 class cUIThing;
+class cScreenPopup;
 
 // The base class of the online front-end screens (retail vtable 0x0046B6F8). No source name is known.
 // Size 0x6D0; only what decompiled code uses is declared. Slots 25-32 aren't identified yet.
@@ -33,8 +34,14 @@ public:
     virtual void unknownSlot32();
     // Pushes popup onto the state stack from the bottom state of this one's parent chain.
     bool func_001A8A40(cUIState* popup);
+    // The state's popup (allocation tag "createPopup"): made on first use, otherwise its info is cleared.
+    cScreenPopup* createPopup();
+    // Pushes popup on the UI stack, or redraws it if it is already showing (unnamed).
+    void func_001A9BC0(cScreenPopup* popup);
 
-    /* 0x048 */ char Unknown048[0x688];
+    /* 0x048 */ char Unknown048[0x658];
+    /* 0x6A0 */ cScreenPopup* mPopup; // made on first use by createPopup
+    /* 0x6A4 */ char Unknown6A4[0x2C];
 };
 
 // Empty in retail; in the festatenetaccount unit.

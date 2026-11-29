@@ -1,4 +1,7 @@
 #include "common.h"
+#include "fe/festatenetbase.h"
+#include "fe/fepopup.h"
+#include "bx/memman.h"
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A3DC8);
 
@@ -199,9 +202,22 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A9AB8);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9B58);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9BC0);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9BC0__18cUnknownFEStateNetP12cScreenPopup);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9C50);
+INCLUDE_ASM("fe/festatenetaccount", createPopup__18cUnknownFEStateNet);
+#ifdef SKIP_ASM
+// 88.75%: same code; retail schedules ld ra after lq s0 (docs/problematic_functions.md).
+cScreenPopup* cUnknownFEStateNet::createPopup()
+{
+    if (mPopup == 0) {
+        mPopup = new ("createPopup", 0x100, 0) cScreenPopup(mpEngine, this);
+    } else {
+        mPopup->info.clear();
+    }
+    mPopup->info.mbCenterText = false;
+    return mPopup;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9CC0);
 
