@@ -133,6 +133,8 @@ public:
     void eventCollide(tResourceID instId);
     void eventJump();
     void doOnCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
+    void writeToReplayFrame(cReplayFramePtr* frame);
+    void readFromReplayFrame(cReplayFramePtr* frame);
 
     static cWScriptMan* TheWScriptMan;
 

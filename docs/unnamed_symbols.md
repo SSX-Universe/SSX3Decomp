@@ -179,6 +179,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x00258CB0` `cGameComm::func_00258CB0()`: called by displayError before it drops the connection.
 - D_004A11C8: small-data instance pointer of an unnamed back end interface (by its place in cBELibrary::~cBELibrary, slot 9 of eBE_Interface; slot 13 was cBERewardInterface::instance).
 - `0x00229408` `func_00229408(void*, unsigned int)` (main/crowdman2d) and `0x00343C08` `func_00343C08(void*, unsigned int)` (object/crowdman3d): called by `cGame::sectionUnloading` with the objects in the small-data pointers `D_004A2A00` and `D_004A3FF0` and the section number. The PSP version has no such calls.
+- `0x00229E20`/`0x00229E58` `(void*, cReplayFramePtr*)` (main/crowdman2d area) and `0x003441A8`/`0x00344240` (object/crowdman3d): the replay save/restore of the managers in `D_004A2A00` and `D_004A3FF0`, called by `cReplay::saveFrame`/`restoreFrame`. The PSP version has no such calls.
 - `func_00136F30__14cWipeoutMotion`, `func_00137138__14cWipeoutMotion`: called first by cWipeoutMotion::step and
   ::resolve. The PSP inlines a loop over the yardsale items there (cYardsaleItem::stepMotion / resolveMotion), so
   these are likely the PS2's out-of-line versions of that loop; no PSP name.

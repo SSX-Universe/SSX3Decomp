@@ -472,7 +472,7 @@ void cAvalanche::writeToReplayFrame(cReplayFramePtr* frame)
 }
 #endif
 
-INCLUDE_ASM("visualfx/avalanche", cAvalanche_readFromReplayFrame);
+INCLUDE_ASM("visualfx/avalanche", readFromReplayFrame__10cAvalancheP15cReplayFramePtr);
 
 INCLUDE_ASM("visualfx/avalanche", resolve__10cAvalanchePv);
 #ifdef SKIP_ASM
