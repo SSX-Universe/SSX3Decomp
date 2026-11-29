@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,666 | 30.89% |
+| Matching | 4,668 | 30.90% |
 | Partial | 54 | 0.36% |
-| Not started | 10,387 | 68.76% |
+| Not started | 10,385 | 68.74% |
 | **Total** | **15,107** | |
 
-Code matched: 552,440 of 3,330,556 bytes (16.59%).
+Code matched: 552,576 of 3,330,556 bytes (16.59%).
 
 ## Per-file summary
 
@@ -201,6 +201,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `sound/asyncsys` | 5 | 0 | 3 | 8 |
 | `sound/monitor` | 5 | 0 | 7 | 12 |
+| `sound/soundsys` | 5 | 0 | 0 | 5 |
 | `sound/streamsys` | 5 | 0 | 24 | 29 |
 | `visualfx/aivisualeffectsman` | 5 | 0 | 0 | 5 |
 | `visualfx/crowdrender2d` | 5 | 0 | 3 | 8 |
@@ -217,7 +218,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/meshanimnode` | 4 | 0 | 5 | 9 |
 | `online/lobbyman` | 4 | 0 | 208 | 212 |
 | `scripter/datamanager` | 4 | 0 | 0 | 4 |
-| `sound/soundsys` | 4 | 0 | 1 | 5 |
 | `sound/ssxSpeech` | 4 | 0 | 98 | 102 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
@@ -504,6 +504,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_displayPingReceived` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_displayPingTimedOut` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_doContinueCancel` | 1 | 0 | 0 | 1 |
+| `_Unknown/cOVState_PAUSE_ONLINE_ERROR_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_onMenuGainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_setCancelHighLight` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_setContinueHighLight` | 1 | 0 | 0 | 1 |
@@ -3523,7 +3524,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cOVState_PAUSE_ONLINE_ERROR_dtor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVState_PAUSE_ONLINE_ERROR::~cOVState_PAUSE_ONLINE_ERROR(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/cOVState_PAUSE_ONLINE_ERROR_onMenuGainFocus`
 
@@ -28843,11 +28848,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/soundsys`
 
-4 matching, 0 partial, 1 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002ADF58()` | Matching | 100.00% | 8 |
+| `cSoundSys::cSoundSys(eSOUNDDEF_MODE)` | Matching | 99.54% | 96 |
 | `cSoundSys::~cSoundSys(void)` | Matching | 96.04% | 112 |
 | `cSoundSys::SetMode(eSOUNDDEF_MODE)` | Matching | 91.67% | 48 |
 | `cSoundSys::SndRand` | Matching | 87.50% | 32 |
