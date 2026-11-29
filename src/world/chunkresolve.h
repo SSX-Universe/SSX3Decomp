@@ -319,6 +319,8 @@ class cPspChunkResolve : public cChunkResolve {
 public:
     cPspChunkResolve() {}
     ~cPspChunkResolve();
+    virtual bool resolveModel(tModelRecord* model);
+    bool func_003ABF20(tModelRecord* model); // relocates the model's offset at +0x24
     void purge();
 
     /* 0xC */ char UnknownC[0x8];
