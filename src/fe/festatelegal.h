@@ -1,0 +1,15 @@
+#ifndef FE_FESTATELEGAL_H
+#define FE_FESTATELEGAL_H
+
+#include "common.h"
+#include "fe/festate.h"
+
+// The legal screen (PSP names). Only the members used by decompiled code are declared.
+class cFEStateLegal : public cFEState {
+public:
+    virtual void onCreateScreen();
+
+    /* 0x48 */ int mDisplayTicks;
+};
+
+#endif /* FE_FESTATELEGAL_H */
