@@ -48,6 +48,7 @@ public:
     virtual void timerCallback() = 0;
     // Runs the timer callbacks that are due, then wakes the main thread.
     void timerFunction();
+    int run(cExecutionMan* execMan, int argc, char** argv);
     void setNextModule(cAppModule* module);
     void checkHalt();
     void wakeup();
