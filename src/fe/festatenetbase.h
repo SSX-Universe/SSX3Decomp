@@ -9,7 +9,8 @@ class cUIThing;
 class cScreenPopup;
 class cTextureElement;
 
-// The base class of the online front-end screens (retail vtable 0x0046B6F8). No source name is known.
+// The base class of the online front-end screens (retail vtable 0x0046B808; 0x0046B6F8 is an intermediate class,
+// see docs/unnamed_symbols.md "TO FIX"). No source name is known.
 // Size 0x6D0; only what decompiled code uses is declared. Slots 25-32 aren't identified yet.
 class cUnknownFEStateNet : public cFEState {
 protected:
