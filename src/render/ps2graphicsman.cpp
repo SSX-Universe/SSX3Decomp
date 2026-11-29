@@ -400,13 +400,61 @@ INCLUDE_ASM("render/ps2graphicsman", func_00381F10);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00382170);
 
-INCLUDE_ASM("render/ps2graphicsman", func_003825C0);
+INCLUDE_ASM("render/ps2graphicsman", func_003825C0__FiPvT1);
+#ifdef SKIP_ASM
+int func_003825C0(int cause, void* arg, void* addr)
+{
+    if (cause != 2) {
+        asm volatile("break 0");
+    }
+    static_cast<cPS2GraphicsMan*>(arg)->func_003825F8();
+    asm volatile("sync\n"
+                 "ei");
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_003825F8);
+INCLUDE_ASM("render/ps2graphicsman", func_003825F8__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// Counts GS interrupts; in state 4, once Unknown5AB8 have passed, moves to state 5 and signals the semaphore.
+void cPS2GraphicsMan::func_003825F8()
+{
+    Unknown5ABC++;
+    if (Unknown5A8C == 4 && Unknown5ABC >= Unknown5AB8) {
+        Unknown5A8C = 5;
+        Unknown5ABC = 0;
+        iSignalSema(SemaId);
+    }
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00382650);
+INCLUDE_ASM("render/ps2graphicsman", func_00382650__FiPvT1);
+#ifdef SKIP_ASM
+int func_00382650(int channel, void* arg, void* addr)
+{
+    if (channel != 1) {
+        asm volatile("break 0");
+    }
+    static_cast<cPS2GraphicsMan*>(arg)->func_00382688();
+    asm volatile("sync\n"
+                 "ei");
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00382688);
+INCLUDE_ASM("render/ps2graphicsman", func_00382688__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// State 1 moves to 2 and signals the semaphore; state 3 moves to 4.
+void cPS2GraphicsMan::func_00382688()
+{
+    if (Unknown5A8C == 1) {
+        Unknown5A8C = 2;
+        iSignalSema(SemaId);
+    } else if (Unknown5A8C == 3) {
+        Unknown5A8C = 4;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_003826E0__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
