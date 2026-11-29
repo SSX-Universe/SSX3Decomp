@@ -76,7 +76,7 @@ class cFEStateAuthDNASError : public cUnknownFEStateNet {
 public:
     cFEStateAuthDNASError(cUIEngine* engine, cUIState* parentState, int arg0, int arg1, int arg2);
     virtual ~cFEStateAuthDNASError();
-    void updateSkip(); // virtual in retail; only declared for its body
+    virtual void updateSkip();
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data);

@@ -116,7 +116,7 @@ INCLUDE_ASM("fe/festatenetconfig", onGainTransition__30cFEStateChallengeReceived
 #ifdef SKIP_ASM
 bool cFEStateChallengeReceivedPopup::onGainTransition(bool gain)
 {
-    unknownSlot32();
+    updateSkip();
     if (gain) {
         func_001B0850(cBE::getBE()->getInterface(kInt_Newrace), mpScreen);
     }

@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-11-29.
+Snapshot as of 2026-11-30.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,644 | 37.36% |
-| Partial | 67 | 0.44% |
-| Not started | 9,396 | 62.20% |
+| Matching | 5,649 | 37.39% |
+| Partial | 66 | 0.44% |
+| Not started | 9,392 | 62.17% |
 | **Total** | **15,107** | |
 
-Code matched: 653,072 of 3,330,556 bytes (19.61%).
+Code matched: 653,704 of 3,330,556 bytes (19.63%).
 
 ## Per-file summary
 
@@ -151,6 +151,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 1 | 11 |
+| `fe/festatenetaccount` | 9 | 1 | 138 | 148 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ui/uianimation` | 10 | 0 | 2 | 12 |
@@ -193,7 +194,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memblockman` | 6 | 0 | 0 | 6 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
-| `fe/festatenetaccount` | 4 | 2 | 142 | 148 |
 | `fe/festateriderbio` | 6 | 0 | 1 | 7 |
 | `fe/ovstaterewardslist` | 6 | 0 | 2 | 8 |
 | `input/inputmap` | 6 | 0 | 1 | 7 |
@@ -9983,7 +9983,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DE868()` | Matching | 100.00% | 8 |
+| `cUnknownFEStateNet::func_001DE868` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE870`
 
@@ -10019,7 +10019,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001DE910()` | Matching | 100.00% | 8 |
+| `cUnknownFEStateNet::updateSkip` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE918`
 
@@ -26136,14 +26136,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetaccount`
 
-4 matching, 2 partial, 142 not started (148 total)
+9 matching, 1 partial, 138 not started (148 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001A7BB0()` | Matching | 100.00% | 8 |
 | `func_001A8768()` | Matching | 100.00% | 8 |
 | `func_001A94D8()` | Matching | 100.00% | 8 |
-| `cUnknownFEStateNet::onPopupEvent(cUIState *, unsigned int)` | Partial | 97.69% | 216 |
+| `cUnknownFEStateNet::func_001A94E0(cUIState *, unsigned int)` | Matching | 100.00% | 152 |
+| `cUnknownFEStateNet::func_001A9638(cUIState *, unsigned int)` | Matching | 100.00% | 48 |
+| `cUnknownFEStateNet::func_001A9268(cUIState *, unsigned int)` | Matching | 99.64% | 112 |
+| `cUnknownFEStateNet::onPopupEvent(cUIState *, unsigned int)` | Matching | 97.96% | 216 |
+| `cUnknownFEStateNet::func_001A93D0(cUIState *, unsigned int)` | Matching | 95.77% | 104 |
 | `cUnknownFEStateNet::onCreateScreen` | Matching | 95.77% | 104 |
 | `cUnknownFEStateNet::createPopup` | Partial | 88.75% | 112 |
 

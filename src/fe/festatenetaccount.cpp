@@ -3,6 +3,8 @@
 #include "ui/uiscreen.h"
 #include "ui/uiengine.h"
 #include "fe/festatenetbase.h"
+#include "ui/uistatestack.h"
+#include "fe/festatenetconfig.h"
 #include "fe/fepopup.h"
 #include "bx/memman.h"
 
@@ -146,7 +148,7 @@ INCLUDE_ASM("fe/festatenetaccount", updateSkip__29cFEStateOnlineCharacterSelect)
 
 INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__18cUnknownFEStateNetP8cUIThingUi);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A89B0);
+INCLUDE_ASM("fe/festatenetaccount", func_001A89B0__18cUnknownFEStateNet);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8A40__18cUnknownFEStateNetP8cUIState);
 
@@ -166,13 +168,48 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A9150);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A91B0);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9268__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9268__18cUnknownFEStateNetP8cUIStateUi);
+#ifdef SKIP_ASM
+// Popup 0x833: on event 0xF, closes it and opens the online character select.
+void cUnknownFEStateNet::func_001A9268(cUIState* state, unsigned int event)
+{
+    if (event == 0xF) {
+        func_001A93D0(state, 0xF);
+        func_001A8A40(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
+    } else {
+        func_001A93D0(state, event);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A92D8__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", func_001A92D8__18cUnknownFEStateNetP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A93D0__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", func_001A93D0__18cUnknownFEStateNetP8cUIStateUi);
+#ifdef SKIP_ASM
+// The default popup handling: most answers close the popup; 0x16 forgets it when it is the state's own.
+void cUnknownFEStateNet::func_001A93D0(cUIState* state, unsigned int event)
+{
+    switch (event) {
+    case 0xF:
+    case 0x10:
+    case 0x11:
+    case 0x12:
+    case 0x14:
+        mpEngine->getStateStack()->pop(1);
+        break;
+    case 0x16:
+        if (state == mPopup) {
+            mPopup = 0;
+        }
+        break;
+    case 0x13:
+    case 0x15:
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9438__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9438__18cUnknownFEStateNetP8cUIStateUi);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A94D8__Fv);
 #ifdef SKIP_ASM
@@ -180,18 +217,44 @@ void func_001A94D8() {}
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A94E0__18cUnknownFEStateNetP8cUIStateUi);
+#ifdef SKIP_ASM
+// The stored popup (Unknown69C): on 0x16 it is skipped and forgotten.
+void cUnknownFEStateNet::func_001A94E0(cUIState* state, unsigned int event)
+{
+    switch (event) {
+    case 0x15:
+        func_001A93D0(state, 0x15);
+        break;
+    case 0x16:
+        updateSkip();
+        Unknown69C = 0;
+        func_001A93D0(state, 0x16);
+        break;
+    default:
+        func_001A93D0(state, event);
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9578__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9578__18cUnknownFEStateNetP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9638__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9638__18cUnknownFEStateNetP8cUIStateUi);
+#ifdef SKIP_ASM
+void cUnknownFEStateNet::func_001A9638(cUIState* state, unsigned int event)
+{
+    if (event != 0xF && event != 0x14) {
+        func_001A93D0(state, event);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9668__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9668__18cUnknownFEStateNetP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9710__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9710__18cUnknownFEStateNetP8cUIStateUi);
 
 INCLUDE_ASM("fe/festatenetaccount", onPopupEvent__18cUnknownFEStateNetP8cUIStateUi);
 #ifdef SKIP_ASM
-// 97.69%: same code; retail computes the case index in a0, ours in a1 (docs/problematic_functions.md).
 void cUnknownFEStateNet::onPopupEvent(cUIState* state, unsigned int event)
 {
     if (state == Unknown69C) {
@@ -200,28 +263,28 @@ void cUnknownFEStateNet::onPopupEvent(cUIState* state, unsigned int event)
     }
     switch (state->miMiscData) {
     case 0x832:
-        func_001A9438();
+        func_001A9438(state, event);
         break;
     case 0x833:
-        func_001A9268();
+        func_001A9268(state, event);
         break;
     case 0x834:
-        func_001A92D8();
+        func_001A92D8(state, event);
         break;
     case 0x837:
-        func_001A9578();
+        func_001A9578(state, event);
         break;
     case 0x836:
-        func_001A9638();
+        func_001A9638(state, event);
         break;
     case 0x83D:
-        func_001A9668();
+        func_001A9668(state, event);
         break;
     case 0x83E:
-        func_001A9710();
+        func_001A9710(state, event);
         break;
     default:
-        func_001A93D0();
+        func_001A93D0(state, event);
         break;
     }
 }
