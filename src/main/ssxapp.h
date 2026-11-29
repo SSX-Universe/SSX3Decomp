@@ -32,6 +32,7 @@ public:
     virtual int flush() const;
     virtual bool preUpdate();
     virtual void timerCallback();
+    void parseCommandLine(int argc, char** argv);
     void startGameLoad();
     void initload();
     void initLocale();
@@ -54,11 +55,11 @@ public:
     cFEAsyncManager* GetFEAsyncManager() { return FEAsyncManager; }
 
     /* 0x60 */ bool UseRealFE; // PSP 0x62
-    /* 0x64 */ int Unknown64;
+    /* 0x64 */ int Unknown64; // cleared by -nohud (ShowHUD in the PSP build)
     /* 0x68 */ int Unknown68;
     /* 0x6C */ int Unknown6C;
     /* 0x70 */ int Unknown70;
-    /* 0x74 */ int Unknown74;
+    /* 0x74 */ int Unknown74; // set by -autolobby (AutoLobby in the PSP build)
     /* 0x78 */ cBE* BE; // PSP 0x70
     /* 0x7C */ cAptFE* m_pAptFE;  // PSP 0x80
     /* 0x80 */ cDebugFE* DebugFE; // PSP 0x84
