@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,794 | 31.73% |
-| Partial | 53 | 0.35% |
-| Not started | 10,260 | 67.92% |
+| Matching | 4,801 | 31.78% |
+| Partial | 54 | 0.36% |
+| Not started | 10,252 | 67.86% |
 | **Total** | **15,107** | |
 
-Code matched: 577,512 of 3,330,556 bytes (17.34%).
+Code matched: 578,080 of 3,330,556 bytes (17.36%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 155 | 0 | 18 | 173 |
-| `scripter/ssxscriptengine` | 121 | 1 | 50 | 172 |
+| `scripter/ssxscriptengine` | 122 | 2 | 48 | 172 |
 | `main/memcard` | 101 | 1 | 18 | 120 |
 | `wscript/wscriptman` | 86 | 1 | 22 | 109 |
 | `inseq/inseq` | 83 | 1 | 43 | 127 |
@@ -76,6 +76,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmanager` | 24 | 0 | 7 | 31 |
 | `animation/rideranimbase` | 23 | 0 | 10 | 33 |
 | `be/beintnewrace` | 23 | 0 | 7 | 30 |
+| `camera/trigger/cameratriggervolumes` | 23 | 0 | 29 | 52 |
 | `sound/bankmonitor` | 23 | 0 | 13 | 36 |
 | `visualfx/avalanche` | 23 | 0 | 17 | 40 |
 | `fe/ovstatepause` | 22 | 0 | 6 | 28 |
@@ -86,7 +87,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `util/objectinterface` | 19 | 0 | 4 | 23 |
-| `camera/trigger/cameratriggervolumes` | 18 | 0 | 34 | 52 |
 | `object/flagnode` | 18 | 0 | 9 | 27 |
 | `fe/debugfe` | 16 | 1 | 36 | 53 |
 | `luno/lunotable` | 17 | 0 | 10 | 27 |
@@ -861,6 +861,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00251D00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00255840` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00256250` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00258C00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00266DF8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00267DC8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00270F18` | 1 | 0 | 0 | 1 |
@@ -13877,7 +13878,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00258C00`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGameComm::func_00258C00` | Matching | 100.00% | 80 |
 
 ### `_Unknown/func_00258C50`
 
@@ -25822,7 +25827,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggervolumes`
 
-18 matching, 0 partial, 34 not started (52 total)
+23 matching, 0 partial, 29 not started (52 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25841,6 +25846,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `get_camvolume(char**, cCTVolume*&)` | Matching | 99.82% | 456 |
 | `get_cCTVolumeEllipse(char**, cCTVolumeEllipse&)` | Matching | 98.33% | 240 |
 | `cScriptAlgorithm::~cScriptAlgorithm(void)` | Matching | 0.00% | 48 |
+| `cCTObject::pos` | Matching | 0.00% | 8 |
+| `cCTObject::heading` | Matching | 0.00% | 8 |
+| `cCTObject::pitch` | Matching | 0.00% | 8 |
+| `cCTObject::roll` | Matching | 0.00% | 8 |
+| `cCTObject::scale` | Matching | 0.00% | 8 |
 | `cCTVolume::cCTVolume(void)` | Matching | 0.00% | 128 |
 | `cCTVolumeEllipse::cCTVolumeEllipse(void)` | Matching | 0.00% | 136 |
 | `cCTVolumeBox::cCTVolumeBox(void)` | Matching | 0.00% | 136 |
@@ -28841,7 +28851,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-121 matching, 1 partial, 50 not started (172 total)
+122 matching, 2 partial, 48 not started (172 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28899,6 +28909,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tNISList::Reset(bool)` | Matching | 99.83% | 304 |
 | `cSSXScriptEngine::ProcessAsyncLoadScriptBankComplete(int)` | Matching | 99.81% | 216 |
 | `tNISList::OnScriptPlay(int, cScriptPlayerMain *)` | Matching | 99.50% | 80 |
+| `cSSXScriptEngine::FillOrientationFromRiderOrientationInfo(cRider *, t4Vector &, float &, float &, float &)` | Matching | 99.04% | 448 |
 | `cSSXScriptEngine::GetSubjectRider(int, cScriptPlayerMain *)` | Matching | 98.96% | 448 |
 | `cSSXScriptEngine::GetScriptFromCategory(eSSXScriptCategory, int, int, int)` | Matching | 98.96% | 424 |
 | `tNISList::AddByScriptIndex(int, int, int, int, int)` | Matching | 98.81% | 336 |
@@ -28918,6 +28929,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tNISList::OnScriptUpdate(int, cScriptPlayerMain *, float, float)` | Matching | 97.22% | 144 |
 | `cSSXScriptEngine::PlayNISList(eNISList, bool, bool)` | Matching | 97.22% | 144 |
 | `cSSXScriptEngine::IsActiveNISSkippable` | Matching | 97.22% | 144 |
+| `cSSXScriptEngine::FillOrientationFromStartPointInfo(cRider *, t4Vector &, float &, float &, float &)` | Partial | 97.10% | 504 |
 | `tNISList::CheckOnLoading` | Matching | 97.06% | 136 |
 | `cSSXScriptEngine::IsObjInUseByPlayer(int, int)` | Matching | 97.06% | 136 |
 | `cSSXScriptEngine::EndTransportSequence` | Matching | 96.94% | 144 |
