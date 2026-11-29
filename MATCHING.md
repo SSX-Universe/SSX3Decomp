@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,622 | 30.60% |
-| Partial | 62 | 0.41% |
-| Not started | 10,423 | 68.99% |
+| Matching | 4,637 | 30.69% |
+| Partial | 54 | 0.36% |
+| Not started | 10,416 | 68.95% |
 | **Total** | **15,107** | |
 
-Code matched: 544,184 of 3,330,556 bytes (16.34%).
+Code matched: 549,440 of 3,330,556 bytes (16.50%).
 
 ## Per-file summary
 
@@ -33,8 +33,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
 | `be/beintreward` | 59 | 1 | 4 | 64 |
 | `ai/rider` | 55 | 3 | 56 | 114 |
+| `fe/fememcard` | 57 | 0 | 9 | 66 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
-| `fe/fememcard` | 42 | 8 | 16 | 66 |
 | `fe/fepopup` | 49 | 0 | 33 | 82 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `main/visualeffectsmenu` | 48 | 0 | 32 | 80 |
@@ -25705,7 +25705,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fememcard`
 
-42 matching, 8 partial, 16 not started (66 total)
+57 matching, 0 partial, 9 not started (66 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25724,26 +25724,33 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEMemCard::~cFEMemCard(void)` | Matching | 99.93% | 56 |
 | `cFEMemCard::callbackWriteUpdate(int)` | Matching | 99.90% | 120 |
 | `cFEMemCard::callbackReadSuccess` | Matching | 99.78% | 288 |
+| `cFEMemCard::callbackConfirmDelete` | Matching | 99.70% | 352 |
 | `cFEMemCard::cFEMemCard(cUIEngine *, int, tOVStateEnum)` | Matching | 99.69% | 128 |
 | `cFEMemCard::callbackFileChecked` | Matching | 99.64% | 392 |
+| `cFEMemCard::callbackConfirmFormat` | Matching | 99.64% | 264 |
+| `cFEMemCard::func_001D68E8` | Matching | 99.63% | 248 |
 | `cFEMemCard::callbackSaveSuccess` | Matching | 99.63% | 280 |
+| `cFEMemCard::callbackConfirmNoCards` | Matching | 99.62% | 648 |
+| `cFEMemCard::callbackConfirmLoadFailed` | Matching | 99.59% | 344 |
+| `cFEMemCard::callbackConfirmInvalidCard` | Matching | 99.56% | 432 |
+| `cFEMemCard::callbackDeleteFailed` | Matching | 99.56% | 320 |
 | `cFEMemCard::callbackConfirmFormatDone` | Matching | 99.53% | 296 |
-| `cFEMemCard::callbackConfirmDelete` | Partial | 99.36% | 352 |
-| `cFEMemCard::callbackConfirmLoadFailed` | Partial | 99.24% | 344 |
-| `cFEMemCard::callbackDeleteFailed` | Partial | 99.19% | 320 |
-| `cFEMemCard::callbackConfirmFormat` | Partial | 99.18% | 264 |
 | `cFEMemCard::readStart` | Matching | 98.68% | 328 |
+| `cFEMemCard::callbackFileCorrupt` | Matching | 98.58% | 384 |
+| `cFEMemCard::callbackConfirmSaveTooBig` | Matching | 98.58% | 384 |
 | `cFEMemCard::getPopup(unsigned short *, bool, bool, int, bool, bool)` | Matching | 98.58% | 320 |
+| `cFEMemCard::callbackConfirmNoFreeBlocks` | Matching | 98.50% | 336 |
+| `cFEMemCard::callbackConfirmSaveFailed` | Matching | 98.45% | 352 |
+| `cFEMemCard::callbackCardChanged` | Matching | 98.45% | 352 |
 | `cFEPopupConfirm::initPopup(unsigned short *, bool, bool, int, bool, bool)` | Matching | 98.45% | 336 |
 | `cFEMemCard::callbackDeleteDone` | Matching | 98.36% | 336 |
+| `cFEMemCard::callbackConfirmFormatFail` | Matching | 98.31% | 320 |
 | `cFEMemCard::onInputBegin(cUIInput *)` | Matching | 98.29% | 280 |
 | `cFEMemCard::onDestroyScreen` | Matching | 98.26% | 232 |
-| `cFEMemCard::callbackConfirmNoFreeBlocks` | Partial | 98.14% | 336 |
-| `cFEMemCard::callbackConfirmSaveFailed` | Partial | 98.11% | 352 |
+| `cFEMemCard::callbackSaveFileCorrupt` | Matching | 98.21% | 280 |
 | `cFEMemCard::callbackFileExists` | Matching | 98.11% | 264 |
 | `cFEMemCard::callbackDisplayNoCards` | Matching | 98.10% | 280 |
-| `cFEMemCard::callbackConfirmFormatFail` | Partial | 97.94% | 320 |
-| `cFEMemCard::callbackSaveFileCorrupt` | Partial | 97.79% | 280 |
+| `cFEMemCard::func_001D69E0` | Matching | 97.95% | 240 |
 | `cFEPopupConfirm::cFEPopupConfirm(cUIEngine *, cUIState *, unsigned short *, bool, bool, int, bool, bool)` | Matching | 97.59% | 184 |
 | `cFEMemCard::setMenuHighlight` | Matching | 97.50% | 176 |
 | `cFEMemCard::displayStatusPopup` | Matching | 96.63% | 120 |
