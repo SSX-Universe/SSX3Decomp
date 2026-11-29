@@ -320,6 +320,8 @@ public:
     cPspChunkResolve() {}
     ~cPspChunkResolve();
     void purge();
+    virtual bool resolveInstance(tInstanceRecord* instance);
+    void func_003AC358(tInstanceRecord* instance); // unnamed; see docs/unnamed_symbols.md
 
     /* 0xC */ char UnknownC[0x8];
 };
