@@ -613,3 +613,8 @@ it) would make this a MATCH. It would also affect the 16 other retail functions 
 Only the registers for the last `cMusicSys` virtual call differ (retail loads the vtable pointer into v1, ours into
 v0), the same difference as `cFEStateLobbyMenu::onCreateScreen`.
 
+
+## scripter/ssxscriptengine: `SetupNextScript__8tNISListib` (97.4%)
+
+Only the registers differ: retail keeps `this` in s2 and the loop index in s1, our build swaps them. Declaring
+the index before or inside the loop didn't change it.

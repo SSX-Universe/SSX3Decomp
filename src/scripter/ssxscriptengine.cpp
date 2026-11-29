@@ -1,4 +1,8 @@
 #include "common.h"
+#include "be/be.h"
+#include "be/beintoption.h"
+#include "be/beintnewrace.h"
+#include "be/beintnetwork.h"
 #include "bx/memman.h"
 #include "bx/bxutil.h"
 #include "filesys.h"
@@ -31,6 +35,18 @@
 #include "scripter/scriptentity.h"
 #include "inseq/inseq.h"
 #include "visualfx/renderstateman.h"
+
+#ifdef SKIP_ASM
+extern tVideoDB D_004823DC[];
+extern tVideoDB D_0048247C[];
+// One step of a start sequence (no source name).
+struct tUnknownNISSequenceStep {
+    /* 0x0 */ eSSXScriptCategory category;
+    /* 0x4 */ int viewIndex;
+};
+extern const tUnknownNISSequenceStep* D_00445488[]; // one start sequence per game path
+extern const tUnknownNISSequenceStep D_00481E80[];  // the network game's start sequence
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", __8tNISList);
 #ifdef SKIP_ASM
@@ -541,6 +557,22 @@ bool tNISList::IsPauseMenuAllowed()
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00277100__8tNISList);
+#ifdef SKIP_ASM
+bool tNISList::func_00277100()
+{
+    if (mState == 1) {
+        return false;
+    }
+    if (mNextPendingScriptIndex < 0) {
+        return true;
+    }
+    tNISListEntry* entry = &mList[mNextPendingScriptIndex];
+    if (IsVideo(entry)) {
+        return entry->scriptHandle >= 0;
+    }
+    return mpNISEngine->GetRequestState(mList[mNextPendingScriptIndex].scriptHandle) == 2;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsListFull__8tNISList);
 #ifdef SKIP_ASM
@@ -652,6 +684,46 @@ void tNISList::OnScriptStop(int requestHandle, cScriptPlayerMain* player)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", SetupNextScript__8tNISListib);
+#ifdef SKIP_ASM
+// Requests the first script (or readies the video) from index on that can be set up; returns its index or -1.
+int tNISList::SetupNextScript(int index, bool skip)
+{
+    int i;
+    int count = mList.GetNumEntries();
+    for (i = index; i < count; i++) {
+        tNISListEntry* entry = &mList[i];
+        if (skip && (entry->controlBits & 2)) {
+            continue;
+        }
+        if (entry->scriptHandle >= 0) {
+            return i;
+        }
+        if (!IsVideo(entry)) {
+            if (entry->scriptIndex >= 0) {
+                entry->scriptHandle = mpNISEngine->RequestScriptByIndex(
+                    entry->scriptIndex, entry->aiCharIndexMain, entry->aiCharIndexSupport0,
+                    entry->aiCharIndexSupport1);
+            } else {
+                entry->scriptHandle = mpNISEngine->RequestScriptByCategory(
+                    static_cast<eSSXScriptCategory>(entry->category), entry->aiCharIndexMain,
+                    entry->aiCharIndexSupport0, entry->aiCharIndexSupport1);
+            }
+            if (entry->scriptHandle >= 0) {
+                return i;
+            }
+        } else {
+            if (mpNISEngine->mpPlayer == 0) {
+                const tVideoDB* video = GetVideoDBRecord(entry);
+                if (mpNISEngine->ReadyVideo(video->pFileName)) {
+                    entry->scriptHandle = 0;
+                }
+            }
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", RemoveFromHead__8tNISListi);
 
@@ -896,6 +968,15 @@ bool tNISList::IsVideo(tNISListEntry* entry)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetVideoDBRecord__8tNISListP13tNISListEntry);
+#ifdef SKIP_ASM
+// The video table record for the entry's category; there is one table for widescreen mode 2 and one for others.
+const tVideoDB* tNISList::GetVideoDBRecord(tNISListEntry* entry)
+{
+    tBEOptionDB options =
+        static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option))->getOptions();
+    return options.iUseWidescreen == 2 ? &D_004823DC[entry->category] : &D_0048247C[entry->category];
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", Clear__18tSSXScriptBankInfo);
 #ifdef SKIP_ASM
@@ -1815,6 +1896,41 @@ bool cSSXScriptEngine::IsInTransportSequence()
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AppendStartSequence__16cSSXScriptEngine18eNISStartSituation);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::AppendStartSequence(eNISStartSituation situation)
+{
+    switch (situation) {
+    case 0: {
+        cBE::getBE()->getInterface(kInt_Newrace);
+        // Pairs of script category and view, ending with a negative category.
+        const tUnknownNISSequenceStep* sequence = D_00445488[cBENewRaceInterface::newRace.cGamePath];
+        cBENetworkInterface* network =
+            static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+        if (network->getIsNetworkGame()) {
+            sequence = D_00481E80;
+        }
+        if (sequence) {
+            for (int i = 0; sequence[i].category >= 0; i++) {
+                ScriptEngine->AddToNISListByScriptCategory(static_cast<eNISList>(0), sequence[i].category,
+                                                           sequence[i].viewIndex, false, -1, -1, -1);
+            }
+        }
+        break;
+    }
+    case 1:
+    case 2:
+        ScriptEngine->AddToNISListByScriptCategory(static_cast<eNISList>(0),
+                                                   keSSXScriptCategory_wcracestartframe, 0, false, -1, -1, -1);
+        break;
+    case 3:
+        ScriptEngine->AddToNISListByScriptCategory(static_cast<eNISList>(0), keSSXScriptCategory_wcracestartgate,
+                                                   3, false, -1, -1, -1);
+        ScriptEngine->AddToNISListByScriptCategory(static_cast<eNISList>(0),
+                                                   keSSXScriptCategory_wcracestartframe, 0, false, -1, -1, -1);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AppendEndEventSequence__16cSSXScriptEngine);
 
