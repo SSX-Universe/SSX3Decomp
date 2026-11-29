@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,307 | 41.75% |
-| Partial | 93 | 0.62% |
-| Not started | 8,707 | 57.64% |
+| Matching | 6,326 | 41.87% |
+| Partial | 95 | 0.63% |
+| Not started | 8,686 | 57.50% |
 | **Total** | **15,107** | |
 
-Code matched: 737,752 of 3,330,556 bytes (22.15%).
+Code matched: 740,424 of 3,330,556 bytes (22.23%).
 
 ## Per-file summary
 
@@ -34,6 +34,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `be/beintreward` | 88 | 1 | 12 | 101 |
 | `wscript/wscriptman` | 88 | 1 | 20 | 109 |
+| `ai/rider` | 76 | 5 | 33 | 114 |
 | `fe/festatenetcreate` | 77 | 2 | 56 | 135 |
 | `fe/fepopup` | 74 | 2 | 6 | 82 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
@@ -42,7 +43,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
-| `ai/rider` | 58 | 3 | 53 | 114 |
 | `sound/musicsys` | 55 | 0 | 30 | 85 |
 | `ai/computer` | 53 | 0 | 22 | 75 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
@@ -149,6 +149,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/wipeoutcontrol` | 12 | 0 | 6 | 18 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
+| `ai/riderhandler` | 11 | 0 | 7 | 18 |
 | `be/beintbagt` | 11 | 0 | 11 | 22 |
 | `be/beintecon` | 11 | 0 | 5 | 16 |
 | `fe/ovstatehud` | 11 | 0 | 15 | 26 |
@@ -158,7 +159,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/animnode` | 10 | 1 | 3 | 14 |
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
-| `ai/riderhandler` | 10 | 0 | 8 | 18 |
 | `animation/animmodel` | 10 | 0 | 15 | 25 |
 | `be/be` | 10 | 0 | 2 | 12 |
 | `be/belibrary` | 10 | 0 | 4 | 14 |
@@ -24146,7 +24146,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-58 matching, 3 partial, 53 not started (114 total)
+76 matching, 5 partial, 33 not started (114 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24155,6 +24155,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderMetrix::checkForMonsterTrick(tTrickNameDef &)` | Matching | 100.00% | 280 |
 | `cRider::initOnce(bool)` | Matching | 100.00% | 104 |
 | `cRider::isLoaded` | Matching | 100.00% | 32 |
+| `cRider::updateOrientationImplicit` | Matching | 100.00% | 184 |
 | `cRider::initBoost` | Matching | 100.00% | 56 |
 | `cRider::updateSplitMiscFX` | Matching | 100.00% | 48 |
 | `cRider::updateSplitPaused` | Matching | 100.00% | 72 |
@@ -24167,17 +24168,24 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::OnInSeqUpdate(cScriptPlayerEntity *, int, float, float, int)` | Matching | 100.00% | 136 |
 | `cRider::setUbersAllowed(int)` | Matching | 100.00% | 24 |
 | `cRider::updateTestSurface` | Matching | 100.00% | 8 |
+| `cRider::OnInSeqKeyEvent(cScriptPlayerEntity *, int, float, int)` | Matching | 99.98% | 264 |
 | `cRider::estimateFinishTick` | Matching | 99.98% | 216 |
+| `cRider::updateSplit1` | Matching | 99.98% | 328 |
 | `cRider::getMass(void) const` | Matching | 99.97% | 160 |
 | `cRider::applyBoost(t4Vector const &)` | Matching | 99.96% | 96 |
 | `cRider::updateSplit11` | Matching | 99.94% | 128 |
+| `cRider::updateWind` | Matching | 99.93% | 352 |
 | `cRider::cancelRiderTransitions` | Matching | 99.93% | 112 |
 | `cRiderMetrix::buildTrickName(tTrickNameDef &, bool, bool, int, int)` | Matching | 99.82% | 2272 |
 | `cRiderMetrix::earnNameAndPoints(bool, bool, int, int, bool)` | Matching | 99.70% | 1408 |
 | `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
 | `cRider::getMissionInt(eMissionQuery) const` | Matching | 99.24% | 576 |
 | `cRider::updateFinishTest` | Matching | 99.03% | 424 |
+| `cRider::updateSplit3` | Matching | 98.74% | 328 |
+| `cRider::updateSplit12` | Matching | 98.70% | 336 |
 | `cRiderMetrix::losePoints` | Matching | 98.61% | 288 |
+| `cRider::doFinishEvent` | Matching | 98.56% | 288 |
+| `cRider::putAtDropOffBC` | Matching | 97.98% | 200 |
 | `cRiderMetrix::earnName(bool, bool, int, int)` | Matching | 97.90% | 192 |
 | `cRider::putAtStartpoint(int, tPathStartType)` | Matching | 97.83% | 184 |
 | `cRider::updateSplit10` | Matching | 97.80% | 184 |
@@ -24187,29 +24195,41 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateDangerLevel` | Matching | 97.03% | 136 |
 | `cRider::quitEvent` | Matching | 96.67% | 120 |
 | `cRider::isGroundNormalValid(void) const` | Matching | 96.15% | 104 |
+| `cRider::cleanupAfterPutAt(bool)` | Partial | 95.84% | 200 |
 | `cRider::isSafeToDelete` | Matching | 95.41% | 88 |
 | `cRider::getGrabAnimSpeedScale(void) const` | Matching | 95.41% | 88 |
 | `cRider::addFocusBox` | Matching | 94.95% | 88 |
 | `cRider::updateActiveLights` | Matching | 94.95% | 80 |
 | `cRider::getIdentity(void) const` | Matching | 93.75% | 64 |
+| `cRider::getCheatIdentity` | Matching | 93.75% | 64 |
 | `cRider::updateTimeWarp(float)` | Matching | 93.69% | 64 |
+| `cRider::initForMission(t4Matrix const &)` | Partial | 92.86% | 296 |
 | `cRider::updateAnimation(float)` | Matching | 92.86% | 56 |
 | `cRider::updateOverlapList` | Matching | 92.86% | 56 |
 | `cRider::isInVertZone` | Matching | 92.79% | 56 |
+| `cRider::getControlCmd(tControlCmd &)` | Matching | 91.67% | 48 |
 | `cRider::EulerToQuat(tQuaternion &, float, float, float)` | Partial | 90.07% | 240 |
 | `cRider::getHipPosition(void) const` | Matching | 90.00% | 40 |
+| `cRider::getHeadPosition(void) const` | Matching | 90.00% | 40 |
 | `cRider::flushActiveLights` | Matching | 90.00% | 40 |
+| `func_0011B678(char const *, char const *)` | Matching | 87.50% | 32 |
 | `cRider::setMotionState(eMotionState)` | Matching | 87.50% | 32 |
+| `cRider::getMotionStateName(void) const` | Matching | 87.50% | 32 |
 | `cRider::setControlState(eControlState)` | Matching | 87.50% | 32 |
 | `cRider::getControlStateName(void) const` | Matching | 87.50% | 32 |
 | `cRider::updateFocus` | Matching | 87.50% | 32 |
+| `cRider::func_00120EB8(bool)` | Matching | 87.50% | 32 |
 | `cRider::updateSplit5` | Matching | 87.50% | 32 |
 | `cRider::updateSplit9` | Matching | 87.50% | 32 |
+| `cRider::renderFX` | Matching | 87.50% | 32 |
+| `cRider::func_00122638` | Matching | 87.50% | 32 |
 | `cRider::isVertZoneApplicable` | Matching | 87.50% | 32 |
 | `cRider::rotateOrientation(t4Vector const &, float)` | Partial | 85.39% | 184 |
 | `cRiderMetrix::evDangerLevelChange(int)` | Matching | 75.00% | 16 |
+| `cRiderMetrix::func_0011A0D0` | Matching | 75.00% | 16 |
 | `cRider::getMotionState(void) const` | Matching | 75.00% | 16 |
 | `cRider::getControlState(void) const` | Matching | 75.00% | 16 |
+| `cRider::getVertDangerAngleMin` | Matching | 74.75% | 16 |
 | `cRider::renderLights` | Partial | 74.58% | 48 |
 
 ### `ai/rideranim`
@@ -24268,7 +24288,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/riderhandler`
 
-10 matching, 0 partial, 8 not started (18 total)
+11 matching, 0 partial, 7 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24281,6 +24301,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderHandler::loseControlState(eControlState)` | Matching | 99.78% | 184 |
 | `cRiderHandler::stepMotion` | Matching | 99.74% | 152 |
 | `cRiderHandler::resolveMotion` | Matching | 99.74% | 152 |
+| `cRiderHandler::_getMotionStateName(void) const` | Matching | 99.17% | 48 |
 | `cRiderHandler::_getControlStateName(void) const` | Matching | 99.17% | 48 |
 
 ### `ai/ridermetrix`
@@ -28755,7 +28776,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStaticEmitter::render(tBoundBox const &, t4Vector const &)` | Matching | 92.86% | 56 |
 | `tParticleEmitter::setSize(float, float, float)` | Matching | 90.00% | 40 |
 | `tParticleEmitter::stopMotion` | Matching | 83.33% | 24 |
-| `tParticleEmitter::stepContinous(float)` | Partial | 75.56% | 216 |
+| `tParticleEmitter::stepContinous(float)` | Partial | 81.11% | 216 |
 
 ### `render/playerlights`
 

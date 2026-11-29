@@ -30,6 +30,8 @@ struct tSSXFrameActor;
 class cScriptPlayerEntity;
 class cFocusBox;
 class cWorldIntersectType;
+class cAttachedEmitterFX;
+union tControlCmd;
 
 enum eUberState {
     eUS_None = 0,
@@ -166,16 +168,14 @@ public:
     /* 0x0F4 */ int LastPunchTick;
     /* 0x0F8 */ int PissedAIIndex; // the rider this one is angry with
     /* 0x0FC */ char Unknown0FC[0x4];
-    /* 0x100 */ int Unknown100; // cFinishLineControl reacts positively when it's 1
+    /* 0x100 */ int Unknown100; // cFinishLineControl reacts positively when it's 1 (PSP ShouldCelebrateAtFinish?)
     /* 0x104 */ char Unknown104[0xC];
     /* 0x110 */ tPose Orientation; // P is the rider position (PSP 0xB0)
     /* 0x130 */ tPose BoardOrientation; // PSP 0xD0
     /* 0x150 */ bool UseBoardOrientation;
-    /* 0x154 */ char Unknown154[0x4C];
-    /* 0x1A0 */ t4Vector Side; // read by cRider::getSide()
-    /* 0x1B0 */ t4Vector Front; // the transform's Y axis: cRider::getFront() in the PSP build
-    /* 0x1C0 */ t4Vector Up; // read by cRider::getUp() in the PSP build
-    /* 0x1D0 */ char Unknown1D0[0x10];
+    /* 0x154 */ char Unknown154[0xC];
+    /* 0x160 */ t4Matrix RiderRoot; // PSP 0x100
+    /* 0x1A0 */ t4Matrix Transform; // PSP 0x140: rows side, front (getFront), up (getUp), then the position
     /* 0x1E0 */ t4Vector Velocity;
     /* 0x1F0 */ cSlider Lean;     // PSP 0xE14
     /* 0x1FC */ cSlider AnimLean; // PSP 0xE20
@@ -231,7 +231,13 @@ public:
     /* 0x390 */ t4Vector DampGroundNormal;
     /* 0x3A0 */ t4Vector SlipDir; // PSP 0xFB0
     /* 0x3B0 */ t4Vector DigDir; // PSP 0xFC0
-    /* 0x3C0 */ char Unknown3C0[0x40];
+    /* 0x3C0 */ t4Vector HalfPipeNormal; // PSP 0xFD0
+    /* 0x3D0 */ t4Vector GroundVelocity; // PSP 0xFE0
+    /* 0x3E0 */ t4Vector LastImpactNormal; // PSP 0xFF0
+    /* 0x3F0 */ float NormalDivergence; // PSP 0x1000
+    /* 0x3F4 */ float AirBounceyFactor; // PSP 0x1004
+    /* 0x3F8 */ float DigForce; // PSP 0x1008
+    /* 0x3FC */ bool InTunnel; // PSP 0x100C
     /* 0x400 */ tBoundBox BoundBox; // cRiderState::BoundBox (PSP 0x1010)
     /* 0x420 */ char Unknown420[0x10];
     /* 0x430 */ tResourceID PatchRID; // the ground patch under the rider (PSP 0x1040)
@@ -240,9 +246,9 @@ public:
     /* 0x43C */ char Unknown43C[0x24];
     /* 0x460 */ t4Vector SurfacePos; // PSP 0x1070
     /* 0x470 */ float PostFinishSec; // negative until the rider has finished (PSP 0x1080)
-    /* 0x474 */ char Unknown474[0x4];
-    /* 0x478 */ int Unknown478; // the finish time in timer ticks (cGMTimeHandler::raceFinish)
-    /* 0x47C */ char Unknown47C[0x4];
+    /* 0x474 */ int StartTick; // PSP 0x1084
+    /* 0x478 */ int FinishTick; // PSP 0x1088
+    /* 0x47C */ int PenaltyTick; // PSP 0x108C
     /* 0x480 */ bool DidNotFinish;
     /* 0x484 */ char Unknown484[0xC];
     /* 0x490 */ t4Vector Unknown490; // where cResetControl puts the rider back
@@ -258,7 +264,8 @@ public:
     /* 0x5AC */ bool RidingFlexRail; // PSP 0x11B9
     /* 0x5B0 */ int DangerLevel; // PSP 0x11BC
     /* 0x5B4 */ float VertAngle; // PSP 0x11C0
-    /* 0x5B8 */ char Unknown5B8[0x108];
+    /* 0x5B8 */ tResourceID IntersectRIDList[64]; // PSP 0x11C4
+    /* 0x6B8 */ char Unknown6B8[0x8];
 };
 
 // cBeing (at 0x6C0) carries the primary vtable; the cScriptObjRider base follows at 0x6D0, with its
@@ -270,9 +277,9 @@ public:
     // cRider's own virtual slots, 9 to 20 of its vtable (0x459C18). 9 to 16 aren't declared with their real
     // signatures yet; the base versions of 17 and 18 are empty (see docs/unnamed_symbols.md).
     bool isComputer() const; // slot 9 (cBeing); true when Human is false
-    virtual void unknownSlot10();
+    virtual void transport(const t4Matrix& mat); // slot 10
     virtual void unknownSlot11();
-    virtual void unknownSlot12();
+    virtual void initForMission(const t4Matrix& mat); // slot 12
     virtual void unknownSlot13();
     virtual void unknownSlot14();
     virtual void unknownSlot15();
@@ -304,10 +311,17 @@ public:
     float getStartGateKneeOffset();
     float getStartGateHorizOffset();
     int getIdentity() const;
-    int func_00123168(); // the player profile's cheat character ID for this rider (ai/rider)
+    int getCheatIdentity(); // PSP name (order after getIdentity); const isn't known
     float getGrabAnimSpeedScale() const;
     void updateSplitPaused();
+    void updateSplit1();
     void updateSplit2();
+    void updateSplit3();
+    void updateSplit12();
+    void updateWind();
+    void updateBoost();
+    void updateTerminalVelocity();
+    void SetNISGroundVectors(t4Vector* vectors);
     void updateSplit8();
     void updateOrientationImplicit();
     void rotateOrientation(const t4Vector& axis, float angle);
@@ -334,6 +348,7 @@ public:
     void updateDangerLevel();
     void quitEvent();
     void putAt(const t4Vector& position, const t4Vector& direction, float speed, tAIAnimID anim);
+    void putAtDropOffBC(); // PSP name (order: between putAt and putAtStartpoint)
     void cleanupAfterPutAt(bool reset);
     void switchToResetPath();
     void putAtStartpoint(int index, tPathStartType type);
@@ -365,12 +380,12 @@ public:
     void setUbersAllowed(int allowed);
     int getViewIndex() const { return ViewIndex; }
     void cancelRiderTransitions();
-    t4Vector getUp() const { return Up; }
+    t4Vector getUp() const { return Transform.getZAxis(); }
     t4Vector getSide() const;
     t4Vector getRotation() const;
     cRiderHandler* getRiderHandler() { return RiderHandler; }
     cAirPredictor* getAirPredictor() { return AirPredictor; } // PSP name
-    t4Vector getFront() const { return Front; }
+    t4Vector getFront() const { return Transform.getYAxis(); }
     float getHeading(); // the angle of the front vector in the ground plane
     // Where this rider starts the event (its default start point).
     t4Vector getEventStartPos();
@@ -388,6 +403,13 @@ public:
     void applyJumpPop(float scale);
     void verifyRailslideModeDEBUG();
     t4Vector getHipPosition() const;
+    t4Vector getHeadPosition() const;
+    const char* getMotionStateName() const;
+    void getControlCmd(tControlCmd& cmd);
+    void renderFX();
+    float getVertDangerAngleMin();
+    void func_00120EB8(bool unknown); // PS2 only: forwards to cRiderHandler::updateRiderFX
+    void func_00122638(); // PS2 only: renders Unknown88C's emitters
     bool isLoaded();
     void initOnce(bool async);
     void loadRider();
@@ -477,23 +499,29 @@ public:
     /* 0x880 */ int LoadingState; // eLoadState in the PSP build (0x1424); 7 = loaded
     /* 0x884 */ bool RenderRider;   // PSP 0x1428
     /* 0x888 */ int SafeRenderTick; // PSP 0x142C
-    /* 0x88C */ void* Unknown88C; // passed to func_002F1A08 in updateSplitMiscFX
+    /* 0x88C */ cAttachedEmitterFX* Unknown88C; // updated by updateSplitMiscFX, rendered by func_00122638
     /* 0x890 */ void* Unknown890; // passed to func_002ECF78 in updateSplitMiscFX
     /* 0x894 */ char Unknown894[0x8];
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
-    /* 0x8A0 */ char Unknown8A0[0x4];
+    /* 0x8A0 */ int BoardRootSkelIndex; // PSP 0x143C
     /* 0x8A4 */ int BoardChildSkelIndex; // PSP 0x1440
-    /* 0x8A8 */ char Unknown8A8[0x20];
+    /* 0x8A8 */ int HeadSkelIndex; // PSP 0x1458 (the PS2 has no ski or pole bones in between)
+    /* 0x8AC */ char Unknown8AC[0x1C];
     /* 0x8C8 */ unsigned long ReactionGraftingMask; // 64 bits: cRiderAnimBase::GraftingMask for reaction animations
     /* 0x8D0 */ char Unknown8D0[0x100];
     /* 0x9D0 */ t4Vector ResolveOffset; // PSP 0x14F0
     /* 0x9E0 */ tIntersectInfo CollideIntersectInfo; // PSP 0x1500
     /* 0xA60 */ tCollideInfo CollideInfo;              // PSP 0x1580
-    /* 0xAA0 */ char UnknownAA0[0x18];
+    /* 0xAA0 */ char UnknownAA0[0x4];
+    /* 0xAA4 */ int UnknownAA4; // cleared at the start of updateSplit1 (PS2 only)
+    /* 0xAA8 */ char UnknownAA8[0x10];
     /* 0xAB8 */ cAIPath* AIPath; // PSP name from getAIPath
     /* 0xABC */ char UnknownABC[0x8];
     /* 0xAC4 */ bool mPlayingNIS; // PSP 0x15F0
-    /* 0xAC8 */ char UnknownAC8[0x50];
+    /* 0xAC8 */ bool mHasTriggeredSpeechEvents; // PSP 0x15F1
+    /* 0xACC */ char UnknownACC[0x30];
+    /* 0xAFC */ bool mNISShowBoardVisualFX; // PSP 0x161C
+    /* 0xB00 */ char UnknownB00[0x18];
     /* 0xB18 */ bool mIsRiderOnScreen; // PSP 0x1634
     /* 0xB1C */ bool mUpdateMinAnimOnly;
     /* 0xB20 */ int mWipeoutRecoveryMode;

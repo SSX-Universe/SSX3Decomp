@@ -262,6 +262,7 @@ public:
     float evAddCash(eRiderMetrixCashSource source, int amount);
     float evAutoResetSurface();
     float evDangerLevelChange(int level);
+    float func_0011A0D0(); // PS2 only, between evDangerLevelChange and evMissionStart; returns 0
     float evMissionStart();
     float evMissionSuccess(int points, int cash);
     void earnName(bool isFakie, bool isPipe, int railslideMode, int pressMode);

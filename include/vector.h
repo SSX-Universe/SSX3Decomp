@@ -11,6 +11,7 @@ struct t2Vector {
         y = y_;
     }
     inline t2Vector(const struct t3Vector& v); // the x and y of v (t2Vector(const t3vect&) in the PSP build)
+    inline t2Vector(const struct t4Vector& v); // the x and y components (PSP signature); defined after t4Vector
     inline float operator~() const;           // length (t2vect::operator~); defined in eamath.h
 
     t2Vector operator+(const t2Vector& v) const { return t2Vector(x + v.x, y + v.y); }
@@ -136,6 +137,12 @@ struct __attribute__((aligned(16))) t4Vector {
 
     inline void normalizeInPlace(); // PSP name; defined with the VU0 operators below
 };
+
+inline t2Vector::t2Vector(const t4Vector& v)
+{
+    x = v.x;
+    y = v.y;
+}
 
 // A quaternion (PSP name). setAxisAngle is defined in animation/animmodel.h.
 struct tquat : public t4Vector {
@@ -314,13 +321,20 @@ inline t4Vector operator%(const t4Vector& a, const t4Vector& b)
 
 inline t4Vector& operator+=(t4Vector& a, const t4Vector& b)
 {
-    asm("lqc2 $vf3, %1
+    // noreorder inside the block: retail never lets the assembler move the sqc2 into a following delay slot.
+    asm(".set push
+"
+        ".set noreorder
+"
+        "lqc2 $vf3, %1
 "
                  "lqc2 $vf4, %2
 "
                  "vadd.xyzw $vf5, $vf3, $vf4
 "
-                 "sqc2 $vf5, %0"
+                 "sqc2 $vf5, %0
+"
+        ".set pop"
                  : "=m"(a)
                  : "m"(a), "m"(b));
     return a;
@@ -648,5 +662,59 @@ inline t4Vector operator*(const t4Matrix& m, const t4Vector& v)
                  : "r"(&m), "m"(v));
     return result;
 }
+
+// A bone's pose: position, then rotation (a quaternion, not declared yet). Size 0x20.
+struct tPose {
+    /* 0x00 */ t4Vector P;
+    /* 0x10 */ t4Vector Q;
+
+    static const tPose Identity;
+
+    // The pose as a matrix: the rotation rows from Q (which must be unit length), then P as the offset row
+    // (VU0; tPose::matrix(t4Matrix&) const in the PSP build). noreorder inside the block: retail never lets the
+    // assembler move the last sqc2 into a following delay slot.
+    void matrix(t4Matrix& m) const
+    {
+        asm(".set push\n"
+            ".set noreorder\n"
+            "lqc2 $vf4, %1\n"
+            "lqc2 $vf3, %0\n"
+            "vaddw.xyz $vf1, $vf0, $vf0w\n"
+            "vadd.xyz $vf5, $vf4, $vf4\n"
+            "vsub.w $vf10, $vf10, $vf10\n"
+            "vsub.w $vf11, $vf11, $vf11\n"
+            "vsub.w $vf12, $vf12, $vf12\n"
+            "vmul.xyz $vf6, $vf5, $vf4\n"
+            "vmulw.xyz $vf7, $vf5, $vf4w\n"
+            "vopmula.xyz ACC, $vf5, $vf4\n"
+            "vmadd.xyz $vf8, $vf0, $vf0\n"
+            "vsubay.x ACC, $vf1, $vf6y\n"
+            "vmsubz.x $vf10, $vf1, $vf6z\n"
+            "vsubaz.y ACC, $vf1, $vf6z\n"
+            "vmsubx.y $vf11, $vf1, $vf6x\n"
+            "vsubax.z ACC, $vf1, $vf6x\n"
+            "vmsuby.z $vf12, $vf1, $vf6y\n"
+            "vaddaz.y ACC, $vf0, $vf8z\n"
+            "vmaddz.y $vf10, $vf1, $vf7z\n"
+            "vaddax.z ACC, $vf0, $vf8x\n"
+            "vmaddx.z $vf11, $vf1, $vf7x\n"
+            "vaddax.y ACC, $vf0, $vf8x\n"
+            "vmsubx.y $vf12, $vf1, $vf7x\n"
+            "vadday.z ACC, $vf0, $vf8y\n"
+            "vmsuby.z $vf10, $vf1, $vf7y\n"
+            "vaddaz.x ACC, $vf0, $vf8z\n"
+            "vmsubz.x $vf11, $vf1, $vf7z\n"
+            "vadday.x ACC, $vf0, $vf8y\n"
+            "vmaddy.x $vf12, $vf1, $vf7y\n"
+            "sqc2 $vf3, 0x30(%2)\n"
+            "sqc2 $vf10, 0x0(%2)\n"
+            "sqc2 $vf11, 0x10(%2)\n"
+            "sqc2 $vf12, 0x20(%2)\n"
+            ".set pop"
+            :
+            : "m"(P), "m"(Q), "r"(&m)
+            : "memory");
+    }
+};
 
 #endif /* VECTOR_H */

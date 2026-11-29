@@ -289,7 +289,14 @@ void cRiderHandler::updateControl(const tControlCmd& cmd)
 }
 #endif
 
-INCLUDE_ASM("ai/riderhandler", func_00111830);
+INCLUDE_ASM("ai/riderhandler", _getMotionStateName__C13cRiderHandler);
+#ifdef SKIP_ASM
+// The bound lets MS_Num through, one past the end of the table, as _getControlStateName does.
+const char* cRiderHandler::_getMotionStateName() const
+{
+    return MotionState >= 0 && MotionState <= MS_Num ? D_00459D70[MotionState] : " -- Invalid -- ";
+}
+#endif
 
 INCLUDE_ASM("ai/riderhandler", _getControlStateName__C13cRiderHandler);
 #ifdef SKIP_ASM
@@ -304,7 +311,7 @@ INCLUDE_ASM("ai/riderhandler", resetRiderFX__13cRiderHandler);
 
 INCLUDE_ASM("ai/riderhandler", updateRiderFX__13cRiderHandlerb);
 
-INCLUDE_ASM("ai/riderhandler", func_001119F8);
+INCLUDE_ASM("ai/riderhandler", renderRiderFX__13cRiderHandler);
 
 INCLUDE_ASM("ai/riderhandler", func_00111AA0);
 

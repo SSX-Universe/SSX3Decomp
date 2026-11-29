@@ -168,6 +168,8 @@ public:
         octant[key.x < 0][key.y < 0][key.z < 0].remnode(type, node, key);
     }
 
+    unsigned int getdeletecount() { return deletecount; } // PSP name
+
     /* 0x00 */ Octant octant[2][2][2];
     /* 0xA0 */ unsigned int deletecount;
 };

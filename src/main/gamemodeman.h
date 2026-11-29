@@ -125,6 +125,8 @@ public:
 };
 
 // Runs the current game mode. Only the members used by decompiled code are declared.
+struct tRiderStats;
+
 class cGameModeMan {
 public:
     ~cGameModeMan() {}
@@ -137,6 +139,7 @@ public:
     bool riderCheckpointHit(int aiIndex, int checkpoint);
     void restorePreviousHeat();
     void riderGateHit(int aiIndex, int gate);
+    void raceFinish(int aiIndex, const tRiderStats* stats);
     int getHeatScore(int aiIndex, int heat);
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);

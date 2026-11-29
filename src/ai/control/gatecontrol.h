@@ -46,6 +46,7 @@ public:
     bool isForceLaunch();
     void doSit(const tGateCmd& cmd);
     void setGateRock() { GateState = GS_GateRock; }
+    void setIsSitting() { GateState = GS_Sit; } // PSP name
 };
 
 #endif /* AI_CONTROL_GATECONTROL_H */

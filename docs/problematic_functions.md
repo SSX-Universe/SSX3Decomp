@@ -44,6 +44,8 @@ Add new entries at the bottom of the table, and put details in a section below i
 | bx/math3d | `fASin__Q22EA4Mathf` | 96.31% | equivalent | The same delay-slot difference as fATan, in the x < -1/sqrt(2) branch: retail loads the first coefficient (D_004A3EE0) in the bc1f delay slot, ours the last. Tried: t first, an x*x local, no coefficient locals, a 1.0f local |
 | ai/rider | `EulerToQuat__6cRiderR11tQuaternionfff` | 90.07% | equivalent | Same products and sums; only the float register assignment differs. Tried (1): the PS2 grouping (cy*cx and sy*sx shared) |
 | ai/rider | `rotateOrientation__6cRiderRC8t4Vectorf` | 85.39% | equivalent | Retail builds the rotation quaternion at sp+0x10 and swaps which saved register holds this/axis; the VU0 product and the call match. Tried (2): tquat local, t4Vector local cast to tquat |
+| ai/rider | `initForMission__6cRiderRC8t4Matrix` | 92.86% | equivalent | `mat * t4Vector::XAxis` (vector.h's VU0 matrix-vector product): retail materialises &XAxis with lui/addiu and loads `lqc2 vf8, 0(v0)`, and loads RiderMetrix after the asm; our "m" operand folds %lo(XAxis) into the lqc2 and schedules the RiderMetrix load first. Tried: a reference local for XAxis, an "r"(&v) form of the operator (91.5%) |
+| ai/rider | `cleanupAfterPutAt__6cRiderb` | 95.8% | equivalent | Only the first instruction of the reset branch: retail puts `lw a0, SSXApp` in the beqz delay slot, ours the `this + 0x6C0` adjust for the getAIIndex virtual call. Tried: locals for the controller, the game and the app, a cBeing cast |
 | main/sectionman | `activate__11cSectionMan13eBELocationID15eSectionManMode` | 98.23% | equivalent | Only the `sky != 49` test after setSky differs: retail does `xori v0,s6,0x31; beqz`, ours `li v0,0x31; beq` (one instruction shorter). Everything else matches with `int sky = 49; if (...)`, which may help load too. Tried: bool and int locals, inline predicates, `sky ^ 49`, `== false` forms and ternary sky declarations; separate locals get hoisted above the loop |
 | main/sectionman | `load__11cSectionMan13eBELocationID15eSectionManMode` | 92.90% | equivalent | Retail keeps the sky default (0x31) and the loop constants in s5-s7 and builds the -1 compare differently; ours shifts the saved registers by one. Tried (3): mode in place or a new variable, the sky default as if or ternary |
 | render/bxps2tex | `func_00367B60__10cPS2TexMani` | 94.79% | equivalent | Only the operands of the last address add are swapped (retail adds the block table to the offset in v1, ours the table into a1). Tried: index and entry-pointer locals, pointer arithmetic, a ternary and if form for the manager, an int* to the flags, an unsigned index |
@@ -97,6 +99,15 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   cRailslideMotion::getRailUpNorm.
 - vector.h: `tquat::normalize()` (PSP name; the same VU0 vrsqrt/vmulq code as operator!, stored back in place),
   added for cMeshAnimNode::update.
+- vector.h: `tPose::matrix(t4Matrix&) const` (PSP name; quaternion-and-position to matrix, VU0 vopmula/vmsub
+  sequence into vf10-vf12; tPose moved from animation/animmodel.h into vector.h for it), added for
+  cRider::updateOrientationImplicit; the same sequence is inlined in 11 other retail functions (cCamera::updateCamMat,
+  cRollerModifier, cMeshAnimNode::render, cAnimModel::compile...).
+- vector.h: `operator+=(t4Vector&, const t4Vector&)` and tPose::matrix wrap their asm in `.set push/.set noreorder`
+  (as t4Matrix::operator= does): retail never has a VU0 sqc2 in a branch delay slot (only 2 in the whole binary,
+  both in hand-written library asm), but our assembler moves the block's last sqc2 into a following jal/jr slot
+  (cRider::putAtDropOffBC). The other helpers that end in sqc2 likely need the same.
+- eamath.h: `cSinCosTable::sincos` (PSP name; out of line in the PSP build) is plain C++ over the D_00504FB8 table.
 - The constraint details (register temps, volatile or not, hard-coded $vf registers) are reconstructions
   tuned to match; the instruction sequences themselves are retail's.
 

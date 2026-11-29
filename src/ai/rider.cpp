@@ -21,6 +21,9 @@
 #include "scripter/ssxscriptengine.h"
 #include "path/pathsys.h"
 #include "replay/replaycache.h"
+#include "replay/replay.h"
+#include "replay/playbackman.h"
+#include "intersect/bxnash.h"
 #include "ai/ai.h"
 #include "ai/dangerman.h"
 #include "main/gamemodeman.h"
@@ -32,6 +35,10 @@
 #include "visualfx/transitionman.h"
 #include "visualfx/renderstateman.h"
 #include "main/sectionman.h"
+#include "visualfx/attachedemitterfx.h"
+#include "network/gamecomm.h"
+#include "camera/camera.h"
+#include "camera/cameracontroller.h"
 
 INCLUDE_ASM("ai/rider", evDangerLevelChange__12cRiderMetrixi);
 #ifdef SKIP_ASM
@@ -42,7 +49,14 @@ float cRiderMetrix::evDangerLevelChange(int level)
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_0011A0D0);
+INCLUDE_ASM("ai/rider", func_0011A0D0__12cRiderMetrix);
+#ifdef SKIP_ASM
+// PS2 only: no PSP counterpart sits between evDangerLevelChange and evMissionStart. Worth nothing.
+float cRiderMetrix::func_0011A0D0()
+{
+    return 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", evMissionStart__12cRiderMetrix);
 #ifdef SKIP_ASM
@@ -548,7 +562,14 @@ INCLUDE_ASM("ai/rider", func_0011B2C0);
 
 INCLUDE_ASM("ai/rider", updateTerminalVelocity__6cRider);
 
-INCLUDE_ASM("ai/rider", func_0011B678);
+INCLUDE_ASM("ai/rider", func_0011B678__FPCcT0);
+#ifdef SKIP_ASM
+// Case-insensitive name compare used by the rider part loaders (func_0011BD60, func_0011BE88).
+int func_0011B678(const char* a, const char* b)
+{
+    return strcasecmp(a, b);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", __6cRider);
 
@@ -626,7 +647,27 @@ bool cRider::isLoaded()
 
 INCLUDE_ASM("ai/rider", putAt__6cRiderRC8t4VectorT1f9tAIAnimID);
 
-INCLUDE_ASM("ai/rider", editStartpoints__13cPathEditNode);
+INCLUDE_ASM("ai/rider", putAtDropOffBC__6cRider);
+#ifdef SKIP_ASM
+// Puts the rider at its session (drop-off) start point, moved out sideways by the start gate offset, already
+// moving. The speed is about 108 km/h in cm/s; no natural expression gives retail's bits.
+void cRider::putAtDropOffBC()
+{
+    tPathStartpoint* start = D_004D33A0.getStartpoint(kPATH_START_Session, AIIndex);
+    t4Vector direction;
+    direction.x = start->Dir.x;
+    direction.y = start->Dir.y;
+    direction.z = start->Dir.z;
+    direction.w = 0.0f;
+    t4Vector position;
+    position.x = start->Pos.x;
+    position.y = start->Pos.y;
+    position.z = start->Pos.z;
+    position.w = 1.0f;
+    position += direction * getStartGateHorizOffset();
+    putAt(position, direction, 2999.94263f, kAID_AirCycle);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", putAtStartpoint__6cRideri14tPathStartType);
 #ifdef SKIP_ASM
@@ -644,6 +685,23 @@ void cRider::putAtStartpoint(int index, tPathStartType type)
 #endif
 
 INCLUDE_ASM("ai/rider", cleanupAfterPutAt__6cRiderb);
+#ifdef SKIP_ASM
+// Starts the rider moving forward at 30 km/h after a putAt, and on a reset snaps the first view's camera and
+// resets the world scripts.
+// 98% (same behaviour): see docs/problematic_functions.md.
+void cRider::cleanupAfterPutAt(bool reset)
+{
+    t4Vector front = Transform.getYAxis();
+    RiderAnim->getCurrentAnimSequence(kSEQR_Body)->TimeScale = 0.0f;
+    Velocity = front * (30.0f * (100.0f / 3.6f));
+    Velocity.z = 0.0f;
+    RiderHandler->resetRiderFX();
+    if (reset) {
+        SSXApp->Game->ViewMan->getView(0)->Controller->snap(getAIIndex());
+        cWScriptMan::TheWScriptMan->eventReset();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", rotateOrientation__6cRiderRC8t4Vectorf);
 #ifdef SKIP_ASM
@@ -665,6 +723,14 @@ void cRider::rotateOrientation(const t4Vector& axis, float angle)
 #endif
 
 INCLUDE_ASM("ai/rider", updateOrientationImplicit__6cRider);
+#ifdef SKIP_ASM
+// Renormalises the rotation and rebuilds the transform from the orientation.
+void cRider::updateOrientationImplicit()
+{
+    reinterpret_cast<tquat&>(Orientation.Q).normalize();
+    Orientation.matrix(Transform);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateBoundBox__6cRiderP8t4Vector);
 
@@ -699,7 +765,13 @@ eMotionState cRider::getMotionState() const
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_0011FEA8);
+INCLUDE_ASM("ai/rider", getMotionStateName__C6cRider);
+#ifdef SKIP_ASM
+const char* cRider::getMotionStateName() const
+{
+    return RiderHandler->_getMotionStateName();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", setControlState__6cRider13eControlState);
 #ifdef SKIP_ASM
@@ -725,7 +797,13 @@ const char* cRider::getControlStateName() const
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_0011FF18);
+INCLUDE_ASM("ai/rider", getControlCmd__6cRiderR11tControlCmd);
+#ifdef SKIP_ASM
+void cRider::getControlCmd(tControlCmd& cmd)
+{
+    RiderHandler->getControlCmd(cmd);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", getHipPosition__C6cRider);
 #ifdef SKIP_ASM
@@ -735,7 +813,13 @@ t4Vector cRider::getHipPosition() const
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_0011FF70);
+INCLUDE_ASM("ai/rider", getHeadPosition__C6cRider);
+#ifdef SKIP_ASM
+t4Vector cRider::getHeadPosition() const
+{
+    return AnimModel->getSkelPose()[HeadSkelIndex].P;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", getMass__C6cRider);
 #ifdef SKIP_ASM
@@ -836,7 +920,14 @@ void cRider::updateSplitMiscFX()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_00120EB8);
+INCLUDE_ASM("ai/rider", func_00120EB8__6cRiderb);
+#ifdef SKIP_ASM
+// PS2 only: forwards to cRiderHandler::updateRiderFX (no PSP counterpart).
+void cRider::func_00120EB8(bool unknown)
+{
+    RiderHandler->updateRiderFX(unknown);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateSplitPaused__6cRider);
 #ifdef SKIP_ASM
@@ -851,6 +942,36 @@ void cRider::updateSplitPaused()
 #endif
 
 INCLUDE_ASM("ai/rider", updateSplit1__6cRider);
+#ifdef SKIP_ASM
+// The first update step: refreshes the overlap list every third tick (or when the world's nodes changed, or
+// while a playback runs), the NIS ground vectors, clears the collision state, then updates the terminal velocity
+// and the time since finishing.
+void cRider::updateSplit1()
+{
+    InTunnel = false;
+    UnknownAA4 = 0;
+    if (AITick() % 3 == AIIndex % 3 ||
+        OverlapList->getdeletecount() != SSXApp->getGame()->getNash()->getdeletecount() ||
+        SSXApp->getGame()->getPlaybackMan()->isActive()) {
+        OverlapList->geteverything(BoundBox);
+        updateActiveLights();
+    }
+    if (mPlayingNIS) {
+        t4Vector* ground = &Orientation.P;
+        if (mNISShowBoardVisualFX) {
+            ground = &AnimModel->getSkelPose()[BoardRootSkelIndex].P;
+        }
+        SetNISGroundVectors(ground);
+    }
+    ResolveOffset = t4Vector::Zero;
+    CollideIntersectInfo.Inst = 0;
+    IntersectRIDList[0].m_ID = 0xFFFFFFFF;
+    updateTerminalVelocity();
+    if (PostFinishSec >= 0.0f) {
+        PostFinishSec += 1.0f / 60.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateSplit2__6cRider);
 #ifdef SKIP_ASM
@@ -863,6 +984,31 @@ void cRider::updateSplit2()
 #endif
 
 INCLUDE_ASM("ai/rider", updateSplit3__6cRider);
+#ifdef SKIP_ASM
+// Decays the impact and bounce trackers, resets a rider who is stuck (diverging ground normals, a long airborne
+// fall or too much bouncing), then updates the boost and the leg IK. The PSP build scales the decay rates by its
+// tick time; the PS2 folds them with a 60 Hz tick.
+void cRider::updateSplit3()
+{
+    const float kDivergenceDecay = 2.64f;
+    const float kMaxDivergence = 4.5f;
+    const float kMaxBouncey = 5.0f;
+    const float kBounceyDecay = 1.3f;
+    LastImpactNormal *= 1.0f - (1.0f / 60.0f) * 1.2f;
+    NormalDivergence *= 1.0f - kDivergenceDecay * (1.0f / 60.0f);
+    AirBounceyFactor *= 1.0f - kBounceyDecay * (1.0f / 60.0f);
+    if (NormalDivergence > kMaxDivergence) {
+        checkForReset(false, eAR_Stuck);
+    } else if (getMotionState() == MS_Air ||
+               (getMotionState() == MS_Wipeout && RiderHandler->getWipeoutMotionState() == 1)) {
+        if ((AirPredictor->isSimDone() && AirPredictor->getAirTimeLeft() > 45.0f) || AirBounceyFactor > kMaxBouncey) {
+            checkForReset(false, eAR_Stuck);
+        }
+    }
+    updateBoost();
+    updateLegIK();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateSplit4__6cRider);
 
@@ -954,6 +1100,26 @@ void cRider::updateSplit11()
 #endif
 
 INCLUDE_ASM("ai/rider", updateSplit12__6cRider);
+#ifdef SKIP_ASM
+// Updates the world painter sounds, eases the vert angle toward the ground normal's angle from vertical (the
+// short way round), then updates the danger level.
+void cRider::updateSplit12()
+{
+    cAudioInterface::bxAudio()->UpdateAudioWorldPainter(this);
+    if (isGroundNormalValid()) {
+        t2Vector horizontal(GroundNormal);
+        float angle = EA::Math::fATan2(~horizontal, GroundNormal.z);
+        float delta = angle - VertAngle;
+        if (delta > EA::Math::kPi) {
+            delta -= EA::Math::kPi * 2.0f;
+        } else if (delta < -EA::Math::kPi) {
+            delta += EA::Math::kPi * 2.0f;
+        }
+        VertAngle += delta * 0.15f;
+    }
+    updateDangerLevel();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", alignRiderAxis__6cRiderRC8t4VectorT1ff);
 
@@ -1001,9 +1167,22 @@ void cRider::renderShadow()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_00122618);
+INCLUDE_ASM("ai/rider", renderFX__6cRider);
+#ifdef SKIP_ASM
+void cRider::renderFX()
+{
+    RiderHandler->renderRiderFX();
+}
+#endif
 
-INCLUDE_ASM("ai/rider", func_00122638);
+INCLUDE_ASM("ai/rider", func_00122638__6cRider);
+#ifdef SKIP_ASM
+// PS2 only: the render step of the effect updateSplitMiscFX updates (called from cAI::render).
+void cRider::func_00122638()
+{
+    Unknown88C->func_002F2088();
+}
+#endif
 
 INCLUDE_ASM("ai/rider", flushActiveLights__6cRider);
 #ifdef SKIP_ASM
@@ -1031,7 +1210,14 @@ t4Vector cRider::getEventStartPos() return pos
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_00122C88);
+INCLUDE_ASM("ai/rider", getVertDangerAngleMin__6cRider);
+#ifdef SKIP_ASM
+// The same limit isInVertZone tests (about 53 degrees in radians; no natural expression gives its bits).
+float cRider::getVertDangerAngleMin()
+{
+    return 0.925081968f;
+}
+#endif
 
 INCLUDE_ASM("ai/rider", isInVertZone__6cRider);
 #ifdef SKIP_ASM
@@ -1178,7 +1364,14 @@ int cRider::getIdentity() const
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_00123168__6cRider);
+INCLUDE_ASM("ai/rider", getCheatIdentity__6cRider);
+#ifdef SKIP_ASM
+int cRider::getCheatIdentity()
+{
+    cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    return player->getRiderCheatCharID(AIIndex);
+}
+#endif
 
 INCLUDE_ASM("ai/rider", isGroundNormalValid__C6cRider);
 #ifdef SKIP_ASM
@@ -1197,6 +1390,29 @@ bool cRider::isGroundNormalValid() const
 INCLUDE_ASM("ai/rider", transport__6cRiderRC8t4Matrix);
 
 INCLUDE_ASM("ai/rider", initForMission__6cRiderRC8t4Matrix);
+#ifdef SKIP_ASM
+// 92.86% (same behaviour): see docs/problematic_functions.md.
+// Puts the rider in its start gate at a mission's start transform (position from the offset row, heading from
+// the X axis).
+void cRider::initForMission(const t4Matrix& mat)
+{
+    SSXApp->Game->Replay->eventReset(AIIndex);
+    t4Vector pos = mat.getOffset();
+    t4Vector dir = mat * t4Vector::XAxis;
+    RiderMetrix->evReset(true);
+    setMotionState(MS_Static);
+    setControlState(CS_Void);
+    putAt(pos, dir, 0.0f, kAID_CruiseFwd);
+    RiderHandler->setIsSitting();
+    setControlState(CS_Gate);
+    cancelRiderTransitions();
+    RiderHandler->resetRiderFX();
+    Unknown88C->func_002F1A00();
+    if (ViewIndex >= 0 && ViewIndex < 2) {
+        SSXApp->Game->ViewMan->getView(ViewIndex)->getChaseController()->snapCurrent();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", resetForMission__6cRider);
 #ifdef SKIP_ASM
@@ -1229,6 +1445,33 @@ void cRider::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int channel, float curr
 #endif
 
 INCLUDE_ASM("ai/rider", OnInSeqKeyEvent__6cRiderP19cScriptPlayerEntityifi);
+#ifdef SKIP_ASM
+// Plays the speech events of a key frame: ids below 100 are the rider's own, 100 and up are custom events about
+// a subject rider, and 102 is skipped.
+void cRider::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key)
+{
+    if (key & 0x10) {
+        tSSXFrameActor frame;
+        GetSSXActorFrame(pEntity, &frame);
+        for (int i = 0; i < frame.numSpeechEvent; i++) {
+            tSpeechEvent* event = &frame.pSpeechEventArray[i];
+            int id = event->eventID;
+            if (id != 0x66) {
+                if (id < 0x64) {
+                    cAudioInterface::bxAudio()->func_002A1B58(id, this);
+                } else {
+                    // func_002A1B88 placeholder signature takes the two riders as ints.
+                    id -= 0x64;
+                    cAudioInterface::bxAudio()->func_002A1B88(
+                        id, reinterpret_cast<int>(this),
+                        reinterpret_cast<int>(ScriptEngine->GetSubjectRider(event->pCustom->subject, pEntity->mpOwner)));
+                }
+                mHasTriggeredSpeechEvents = true;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", GetNISEndPosition__6cRider);
 
@@ -1283,6 +1526,35 @@ void cRider::applyBoost(const t4Vector& boost)
 #endif
 
 INCLUDE_ASM("ai/rider", doFinishEvent__6cRider);
+#ifdef SKIP_ASM
+// Records the finish: the online finished flags, the metrix, the finish tick, the game mode, the end-race camera
+// and the finish sound.
+void cRider::doFinishEvent()
+{
+    cGameComm* gameComm = cGameComm::instance;
+    if (gameComm != 0 && !DidNotFinish && Human) {
+        if (Local) {
+            gameComm->mLocalFinishedRace = true;
+        } else {
+            gameComm->mRemoteFinishedRace = true;
+        }
+    }
+    RiderMetrix->evFinishRace();
+    FinishTick = SSXApp->Game->AI->EventTimerTick + PenaltyTick;
+    if (PostFinishSec < 0.0f) {
+        PostFinishSec = 0.0f;
+    }
+    cGameModeMan* gameModeMan = SSXApp->GameModeMan;
+    gameModeMan->raceFinish(getAIIndex(), &RiderMetrix->Totals);
+    if (ViewIndex >= 0 && ViewIndex < 2) {
+        SSXApp->Game->ViewMan->getView(ViewIndex)->getChaseController()->switchCamera_EndRace();
+    }
+    cAudioInterface::bxAudio()->OnFinishEvent(this);
+    if (DidNotFinish == true) {
+        Unknown100 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateFinishTest__6cRider);
 #ifdef SKIP_ASM
@@ -1340,6 +1612,32 @@ void cRider::setUbersAllowed(int allowed)
 #endif
 
 INCLUDE_ASM("ai/rider", updateWind__6cRider);
+#ifdef SKIP_ASM
+// Pushes a human rider along the environment's wind (10 to 50 km/h) while it moves slower than the wind along
+// the wind's direction.
+void cRider::updateWind()
+{
+    if (Human) {
+        float maxSpeed = 50.0f * (100.0f / 3.6f);
+        float speed = cRenderStateMan::PlayerWindIntensity(static_cast<eRenderStateQueryId>(AIIndex)) * (100.0f / 3.6f);
+        if (speed > maxSpeed) {
+            speed = maxSpeed;
+        }
+        if (speed >= 10.0f * (100.0f / 3.6f)) {
+            float angle = deg2rad(cRenderStateMan::WindRotation(static_cast<eRenderStateQueryId>(AIIndex)));
+            t4Vector direction;
+            direction.z = 0.0f;
+            direction.w = 0.0f;
+            cSinCosTable::sincos(angle, direction.y, direction.x);
+            float deficit = speed - Velocity * direction;
+            if (deficit > direction.z) { // retail compares with the stored zero z, not a constant
+                t4Vector boost = direction * deficit * (0.9f * (1.0f / 60.0f));
+                applyBoost(boost);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/rider", updateTestSurface__6cRider);
 #ifdef SKIP_ASM
