@@ -711,10 +711,43 @@ void cScreenPopup::getMessageLineWrapSize(cUIText* text, const unsigned short* s
 INCLUDE_ASM("fe/fepopup", getMessageLineWrapSize__12cScreenPopupP7cUITextPCcR8t3Vector);
 
 INCLUDE_ASM("fe/fepopup", getTextBoxWrapSize__12cScreenPopupP13tPopupElementR8t3Vectorfb);
+#ifdef SKIP_ASM
+// Sets the message (flag) or post text from the element, adding its wrapped height and the margin to size.
+void cScreenPopup::getTextBoxWrapSize(tPopupElement* element, t3Vector& size, float margin, bool flag)
+{
+    cUIText* text = flag ? mpMessageText : mpPostText;
+    if (text) {
+        switch (element->eType) {
+        case 2:
+            getTextBoxWrapSize(text, reinterpret_cast<const char*>(element->Data), size);
+            break;
+        case 1:
+            getTextBoxWrapSize(text, reinterpret_cast<const unsigned short*>(element->Data), size);
+            break;
+        case 3: {
+            const unsigned short* string = SSXApp->getFELocale()->getStringByHash(element->Data);
+            if (string) {
+                getTextBoxWrapSize(text, string, size);
+            } else {
+                char buffer[64];
+                sprintf(buffer, "String %08x", element->Data);
+                getTextBoxWrapSize(text, buffer, size);
+                return; // the placeholder gets no margin
+            }
+            break;
+        }
+        case 0:
+            setTextString(text, element);
+            return;
+        }
+        size.y += margin;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/fepopup", func_001C9938);
+INCLUDE_ASM("fe/fepopup", getTextBoxWrapSize__12cScreenPopupP7cUITextPCUsR8t3Vector);
 
-INCLUDE_ASM("fe/fepopup", func_001C9B28);
+INCLUDE_ASM("fe/fepopup", getTextBoxWrapSize__12cScreenPopupP7cUITextPCcR8t3Vector);
 
 INCLUDE_ASM("fe/fepopup", increaseBoxSize__12cScreenPopupR8t3VectorR5tRect);
 #ifdef SKIP_ASM
