@@ -79,13 +79,13 @@ INCLUDE_ASM("be/beintbagt", func_001500F8);
 
 INCLUDE_ASM("be/beintbagt", func_00150118);
 
-INCLUDE_ASM("be/beintbagt", func_00150138);
+INCLUDE_ASM("be/beintbagt", getTweakAnim__C16cBEBAGTInterfaceii);
 
 INCLUDE_ASM("be/beintbagt", func_00150158);
 
 INCLUDE_ASM("be/beintbagt", func_00150178);
 
-INCLUDE_ASM("be/beintbagt", func_00150198);
+INCLUDE_ASM("be/beintbagt", getUberAnim__C16cBEBAGTInterfaceiib);
 
 INCLUDE_ASM("be/beintbagt", func_001502C8);
 

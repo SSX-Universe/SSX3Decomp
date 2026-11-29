@@ -5,7 +5,17 @@
 #include "ai/riderstates.h"
 #include "ai/rider.h"
 
-struct tNaturalAirCmd;
+// A natural air command from the controller (PSP layout).
+struct tNaturalAirCmd {
+    /* 0x0 */ unsigned int Count : 12;
+    /* 0x0 */ unsigned int Reset : 1;
+    /* 0x0 */ unsigned int Handplant : 1;
+    /* 0x0 */ unsigned int AttackLeft : 1;
+    /* 0x0 */ unsigned int AttackRight : 1;
+    /* 0x0 */ int GrabID : 8;
+    /* 0x0 */ int CruiseTurn : 6;
+    /* 0x4 */ int CruiseCrouch : 6;
+};
 
 // The natural air control's saved state (PSP names, 4-byte bool). Size 0x14.
 class cNaturalAirControlState {

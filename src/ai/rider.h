@@ -49,7 +49,13 @@ enum eUberState {
 struct tOpponentInfo {
     /* 0x00 */ bool IsValid;
     /* 0x04 */ bool IsHuman;
-    /* 0x08 */ char Unknown08[0x1C];
+    /* 0x08 */ float XYDist;
+    /* 0x0C */ float Theta;
+    /* 0x10 */ int CollideTick;
+    /* 0x14 */ int OverlapTick;
+    /* 0x18 */ int PunchTick;
+    /* 0x1C */ bool ShouldTaunt;
+    /* 0x20 */ int LastTauntTick;
 };
 
 // A value that moves toward a target (PSP layout). Size 0xC.
@@ -361,6 +367,7 @@ public:
     void flagEventReaction(eReactionType type, float delay);
     void checkForReaction();
     void flagEventPathCheckpoint(const tPathCheckpoint* checkpoint);
+    void flagEventPathEvent(const struct tPathEventNode* event, bool unknown1, bool unknown2);
     void flagEventBump(cRider* other);
     void flagEventBumpKnockdown(cRider* other);
     void flagEventPunch(cRider* puncher);

@@ -22,6 +22,12 @@
 #include "be/beintreward.h"
 #include "be/beintbagt.h"
 #include "ai/rideranim.h"
+#include "ai/airpredictor.h"
+#include "main/gamemodeman.h"
+#include "replay/replay.h"
+#include "ai/control/gatecontrol.h"
+#include "ai/control/naturalaircontrol.h"
+#include "ai/control/railslidecontrol.h"
 
 INCLUDE_ASM("ai/computer", __9cComputerib);
 
@@ -184,6 +190,45 @@ void cComputer::getBoardPressCmd(tBoardPressCmd& cmd)
 #endif
 
 INCLUDE_ASM("ai/computer", getRailslideCmd__9cComputerR13tRailslideCmd);
+#ifdef SKIP_ASM
+// Jumps off the rail at a jump event; otherwise balances, spins and boosts up to the speed zone's speed.
+void cComputer::getRailslideCmd(tRailslideCmd& cmd)
+{
+    bool inRange;
+    bool flag3;
+    bool flag2;
+    bool flag1;
+    bool flag0;
+    bool isJump = checkForJumpEvent(mDesiredSpeed, inRange, flag3, flag2, flag1, flag0);
+    mToRail = flag2;
+    cmd.UberGrindID = -1;
+    if (isJump && inRange) {
+        cmd.JumpPressed = 1;
+        cmd.JumpHeld = 1;
+        setupPrewindState(flag1, flag0, flag2, flag3);
+        return;
+    }
+    t4Vector side = Side;
+    float balance = bracket(-1.0f, side.z * 2.0f, 1.0f);
+    if (EA::Math::fAbs(balance) > 0.1f) {
+        cmd.RailBalance = static_cast<int>(balance * 31.0f);
+    }
+    if (static_cast<unsigned int>(RailslideMode - kRSM_FS) >= 2
+        && RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(2)) != 14) {
+        float spin = -1.0f;
+        if (mSpinAxis < 0.0f) {
+            spin = 1.0f;
+        }
+        cmd.RailSpin = static_cast<int>(spin * 31.0f);
+    }
+    bool inZone;
+    bool isZone = checkForSpeedZone(mDesiredSpeed, inZone);
+    float speed = ~Velocity;
+    if (isZone && inZone && speed < mDesiredSpeed - 5.0f * 27.77778f /* 5 km/h in cm/s */) {
+        cmd.BoostHeld = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", setupEndSpin__9cComputerf);
 #ifdef SKIP_ASM
@@ -222,6 +267,47 @@ void cComputer::setupEndSpin(float airTime)
 INCLUDE_ASM("ai/computer", getSpinCmd__9cComputerR8tSpinCmd);
 
 INCLUDE_ASM("ai/computer", getNaturalAirCmd__9cComputerR14tNaturalAirCmd);
+#ifdef SKIP_ASM
+// With enough air time off an unplanned jump it spins (and flips) either way; with little it steers.
+void cComputer::getNaturalAirCmd(tNaturalAirCmd& cmd)
+{
+    cAirPredictor* predictor = AirPredictor;
+    float airTime;
+    if (predictor->isSimDone()) {
+        airTime = predictor->getAirTimeLeft();
+    } else {
+        airTime = 0.0f;
+    }
+    mIsSpinTrick = false;
+    mIsGonnaMessUp = false;
+    mIsNaturalAir = true;
+    mToRail = false;
+    mGrabID = -1;
+    if (airTime > 1.0f) {
+        mIsSpinTrick = true;
+        mSpinAxis = 1.0f;
+        if (AIrand() & 1) {
+            mSpinAxis = -mSpinAxis;
+        }
+    } else {
+        mSpinAxis = 0.0f;
+    }
+    if (airTime > 3.0f) {
+        mIsSpinTrick = true;
+        mFlipAxis = 1.0f;
+        if (AIrand() & 1) {
+            mFlipAxis = -mFlipAxis;
+        }
+    } else {
+        mFlipAxis = 0.0f;
+    }
+    if (airTime < 0.5f && mFlipAxis == 0.0f && mSpinAxis == 0.0f) {
+        cmd.CruiseTurn = static_cast<int>(-calcTurn(calculateTargetPos()) * 31.0f);
+        mGrabID = -1;
+    }
+    cmd.GrabID = mGrabID;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", getWipeoutCmd__9cComputerR11tWipeoutCmd);
 #ifdef SKIP_ASM
@@ -232,6 +318,28 @@ void cComputer::getWipeoutCmd(tWipeoutCmd& cmd)
 #endif
 
 INCLUDE_ASM("ai/computer", getGateCmd__9cComputerR8tGateCmd);
+#ifdef SKIP_ASM
+// At the start gate the first riders launch on time; otherwise the computer rocks by a random amount.
+void cComputer::getGateCmd(tGateCmd& cmd)
+{
+    float ticksLeft = 180.0f - AITick();
+    float launchTick = 33.0f;
+    launchTick -= (getAIIndex() - 1) * 10;
+    if (ticksLeft < launchTick && getAIIndex() < 4) {
+        cmd.Anticipate = 31;
+    } else if (ticksLeft < 72.0f && getAIIndex() < 3) {
+        cmd.Anticipate = -31;
+    } else {
+        if (AITick() % 20 == 0) {
+            mDesiredSpeed = AIrand() * 0.01f;
+            if ((AIrand() & 1) == 0) {
+                mDesiredSpeed = -mDesiredSpeed;
+            }
+        }
+        cmd.Anticipate = static_cast<int>(mDesiredSpeed * 31.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", checkForJumpEvent__9cComputerRfRbN42);
 #ifdef SKIP_ASM
@@ -466,6 +574,108 @@ int cComputer::updateRiderPathDifficulty(int level, int index)
 #endif
 
 INCLUDE_ASM("ai/computer", setIndividualRiderDifficulty__9cComputeri18eBEDifficultyLevel);
+#ifdef SKIP_ASM
+// A rider's tuning for its level (1 to 5). Difficulties 0 and 2 then replace the skill values and the top
+// catch-up distance. The trick difficulty is written as a percentage.
+void cComputer::setIndividualRiderDifficulty(int level, eBEDifficultyLevel difficulty)
+{
+    switch (level) {
+    case 1:
+        mRiderDifficulty = 100.0f;
+        mTrickDifficulty = 86.9153976f;
+        LoCheckOffset = -49670.1406f;
+        HiCheckOffset = 47500.0f;
+        mGlueStrengthLevel = 0;
+        break;
+    case 2:
+        mRiderDifficulty = 80.3891449f;
+        mTrickDifficulty = 79.5998383f;
+        LoCheckOffset = -70000.0f;
+        HiCheckOffset = 45000.0f;
+        mGlueStrengthLevel = 1;
+        break;
+    case 3:
+        mRiderDifficulty = 51.007576f;
+        mTrickDifficulty = 68.9012375f;
+        LoCheckOffset = -81571.1797f;
+        HiCheckOffset = 40000.0f;
+        mGlueStrengthLevel = 1;
+        break;
+    case 4:
+        mRiderDifficulty = 46.6018982f;
+        mTrickDifficulty = 56.8430748f;
+        LoCheckOffset = -80321.1797f;
+        HiCheckOffset = 37500.0f;
+        mGlueStrengthLevel = 1;
+        break;
+    case 5:
+        mRiderDifficulty = 14.000701f;
+        mTrickDifficulty = 42.4410439f;
+        LoCheckOffset = -92500.0f;
+        HiCheckOffset = 32500.0f;
+        mGlueStrengthLevel = 1;
+        break;
+    }
+    if (difficulty == 0) {
+        switch (level) {
+        case 1:
+            mRiderDifficulty = 100.0f;
+            mTrickDifficulty = 83.8930817f;
+            HiCheckOffset = 45000.0f;
+            break;
+        case 2:
+            mRiderDifficulty = 55.8049736f;
+            mTrickDifficulty = 64.6436768f;
+            HiCheckOffset = 42500.0f;
+            break;
+        case 3:
+            mRiderDifficulty = 40.2501869f;
+            mTrickDifficulty = 60.0044975f;
+            HiCheckOffset = 37500.0f;
+            break;
+        case 4:
+            mRiderDifficulty = 15.5423021f;
+            mTrickDifficulty = 52.0049553f;
+            HiCheckOffset = 32500.0f;
+            break;
+        case 5:
+            mRiderDifficulty = 7.95483208f;
+            mTrickDifficulty = 35.0202637f;
+            HiCheckOffset = 30000.0f;
+            break;
+        }
+    } else if (difficulty == 2) {
+        switch (level) {
+        case 1:
+            mRiderDifficulty = 100.0f;
+            mTrickDifficulty = 100.0f;
+            HiCheckOffset = 50000.0f;
+            break;
+        case 2:
+            mRiderDifficulty = 84.9981003f;
+            mTrickDifficulty = 82.6824875f;
+            HiCheckOffset = 47500.0f;
+            break;
+        case 3:
+            mRiderDifficulty = 74.9987259f;
+            mTrickDifficulty = 70.8223801f;
+            HiCheckOffset = 40000.0f;
+            break;
+        case 4:
+            mRiderDifficulty = 54.9958344f;
+            mTrickDifficulty = 59.9440651f;
+            HiCheckOffset = 37500.0f;
+            break;
+        case 5:
+            mRiderDifficulty = 29.9814339f;
+            mTrickDifficulty = 46.9987717f;
+            HiCheckOffset = 32500.0f;
+            break;
+        }
+    }
+    mTrickDifficulty *= 0.01f;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", updateRiderDifficulty__9cComputer);
 
@@ -533,8 +743,83 @@ int cComputer::chooseRandomGrab(float airTime)
 #endif
 
 INCLUDE_ASM("ai/computer", chooseRandomTweakGrab__9cComputerf);
+#ifdef SKIP_ASM
+// The tweak used least that fits in the air time, or -1.
+int cComputer::chooseRandomTweakGrab(float airTime)
+{
+    mIsUber = false;
+    mGrabStartTime = airTime;
+    int best = -1;
+    int bestCount = 10000;
+    cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
+    float speed = getGrabAnimSpeedScale();
+    for (int grab = 1; grab < 15; grab++) {
+        tAIAnimID anim = bagt->getTweakAnim(getAIIndex(), grab);
+        if (anim == static_cast<tAIAnimID>(0x1B6)) { // no tweak
+            continue;
+        }
+        tAIAnimID uber = (UbersAllowed & 1)
+            ? bagt->getUberAnim(getAIIndex(), grab, UberState >= eUS_SuperUberCapable)
+            : static_cast<tAIAnimID>(0x1B6);
+        if (UberStateSec > 0.0f && uber != static_cast<tAIAnimID>(0x1B6)) {
+            continue;
+        }
+        tAIAnimID grabAnim = bagt->getGrabAnim(getAIIndex(), grab);
+        float grabTime = RiderAnim->getAIAnimEventTime(grabAnim, 1) / speed;
+        float holdTime = RiderAnim->getAIAnimEventTime(anim, 1) / speed;
+        float animTime = RiderAnim->getAIAnimEventTime(anim, 2) / speed;
+        if (animTime + grabTime < airTime && TweakHistoryCounter[grab] < bestCount) {
+            mIsTweak = true;
+            best = grab;
+            mHoldToLandTime = animTime - holdTime;
+            mGrabEndTime = airTime - (animTime + grabTime);
+            bestCount = TweakHistoryCounter[grab];
+        }
+    }
+    if (best != -1 && best < 15) {
+        TweakHistoryCounter[best]++;
+    }
+    return best;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", chooseRandomUberGrab__9cComputerf);
+#ifdef SKIP_ASM
+// The uber grab used least that fits in the air time, or -1. Only during the uber state.
+int cComputer::chooseRandomUberGrab(float airTime)
+{
+    mIsTweak = false;
+    if (UberStateSec <= 0.0f) {
+        return -1;
+    }
+    mGrabStartTime = airTime;
+    int best = -1;
+    int bestCount = 10000;
+    cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
+    float speed = getGrabAnimSpeedScale();
+    for (int grab = 0; grab < 15; grab++) {
+        tAIAnimID anim = bagt->getUberAnim(getAIIndex(), grab, UberState >= eUS_SuperUberCapable);
+        if (anim == static_cast<tAIAnimID>(0x1B6)) { // no uber
+            continue;
+        }
+        tAIAnimID grabAnim = bagt->getGrabAnim(getAIIndex(), grab);
+        float grabTime = RiderAnim->getAIAnimEventTime(grabAnim, 1) / speed;
+        float holdTime = RiderAnim->getAIAnimEventTime(anim, 1) / speed;
+        float animTime = RiderAnim->getAIAnimEventTime(anim, 2) / speed;
+        if (animTime + grabTime < airTime && UberHistoryCounter[grab] < bestCount) {
+            mIsUber = true;
+            best = grab;
+            mHoldToLandTime = animTime - holdTime;
+            mGrabEndTime = airTime - (animTime + grabTime);
+            bestCount = UberHistoryCounter[grab];
+        }
+    }
+    if (best != -1 && best < 15) {
+        UberHistoryCounter[best]++;
+    }
+    return best;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", resetCounters__9cComputer);
 #ifdef SKIP_ASM
@@ -635,8 +920,56 @@ bool cComputer::checkForAttack(int aiIndex)
 #endif
 
 INCLUDE_ASM("ai/computer", checkForBlock__9cComputer);
+#ifdef SKIP_ASM
+// Decides every sixth tick whether to block a nearby human who is punching, and sticks to it for two seconds.
+bool cComputer::checkForBlock()
+{
+    if (mBlockTimer < 0.0f) {
+        mBlockTimer = 0.0f;
+    } else if (mBlockTimer > 0.0f) {
+        mBlockTimer -= 1.0f / 60.0f;
+        return mShouldIBlock;
+    } else if (AITick() % 6 == 0) {
+        cAI* ai = SSXApp->getGame()->getAI();
+        for (int i = 0; i < ai->getNumRiders(); i++) {
+            if (i != getAIIndex() && ai->getRider(i)->isHuman() && Opponents[i].XYDist < 200.0f
+                && ai->getRider(i)->RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(1)) == 13) {
+                mShouldIBlock = AIrand() % 100 < 25.0f;
+                mBlockTimer = 2.0f;
+                return mShouldIBlock;
+            }
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", checkForPunching__9cComputerRb);
+#ifdef SKIP_ASM
+// Every sixth tick, looks for a rider beside this one that it is angry enough to punch.
+bool cComputer::checkForPunching(bool& right)
+{
+    if (AITick() % 6 == 0) {
+        cAI* ai = SSXApp->getGame()->getAI();
+        for (int i = 0; i < ai->getNumRiders(); i++) {
+            if (i != getAIIndex() && Opponents[i].XYDist < 200.0f) {
+                float heading = EA::Math::fATan2(getFront().y, getFront().x);
+                float angle = minradian(heading - Opponents[i].Theta);
+                float side = EA::Math::fAbs(angle);
+                if (side > deg2rad(30.0f) && side < deg2rad(150.0f)) {
+                    bool isAngry = cBEAggressionInterface::getThis()->getAggression(getAIIndex(), i) >= 3;
+                    if (isAngry && LastPunchTick + 120 < AITick()) {
+                        right = angle > 0.0f;
+                        LastPunchTick = AITick();
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", getRival__9cComputer);
 #ifdef SKIP_ASM
@@ -755,6 +1088,34 @@ void cRider::flagEventPathCheckpoint(const tPathCheckpoint* checkpoint)
 #endif
 
 INCLUDE_ASM("ai/computer", flagEventPathEvent__6cRiderPC14tPathEventNodebT2);
+#ifdef SKIP_ASM
+// A finish line ends the rider's race when this mode or location uses it; a chapter event marks the replay.
+void cRider::flagEventPathEvent(const tPathEventNode* event, bool, bool)
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cGameModeMan* gameModeMan = SSXApp->getGameManager();
+    int location = race->getLocation()->locationID;
+    bool isFinish = false;
+    if (race->getGameMode() == kGAMEMODE_RACE || race->getGameMode() == kGAMEMODE_SLOPESTYLE
+        || race->getGameMode() == kGAMEMODE_TIMETRIAL || race->getGameMode() == kGAMEMODE_BIGAIR
+        || (race->getGameMode() == kGAMEMODE_FREERIDE && gameModeMan->bIsLastHeat)
+        || (race->getGameMode() == kGAMEMODE_TIMECHALLENGE && gameModeMan->bIsLastHeat)
+        || location == kLOCATION_ASS1 || location == kLOCATION_DSS2 || location == kLOCATION_ESS3
+        || location == kLOCATION_ABA1 || location == kLOCATION_CBA2 || location == kLOCATION_EBA3
+        || location == kLOCATION_BHP1 || location == kLOCATION_CHP2 || location == kLOCATION_EHP3
+        || location == kLOCATION_BRA2 || race->getGamePath() != kGAMEPATH_WORLDCIRCUIT) {
+        isFinish = true;
+    }
+    if (event->Type == PE_FinishLine && isFinish) {
+        if (!isPastFinishLine()) {
+            doFinishEvent();
+        }
+    }
+    if (event->Type == PE_Chapter) {
+        SSXApp->getGame()->getReplay()->eventChapter(getAIIndex(), event->Arg);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", func_0010E770);
 
@@ -807,6 +1168,30 @@ void cAI::InitGroupAI()
 #endif
 
 INCLUDE_ASM("ai/computer", RefreshGroupAI__3cAI);
+#ifdef SKIP_ASM
+// Resets what every rider knows about the others.
+void cAI::RefreshGroupAI()
+{
+    for (int i = 0; i < NumberOfRidersAllocated; i++) {
+        for (int j = 0; j < 6; j++) {
+            Riders[i]->Opponents[j].IsValid = i != j && j < NumberOfRidersAllocated && Riders[i]->isLoaded();
+            if (j < NumberOfRidersAllocated) {
+                Riders[i]->Opponents[j].IsHuman = Riders[j]->isHuman();
+            }
+            Riders[i]->Opponents[j].XYDist = 1.0e10f;
+            Riders[i]->Opponents[j].Theta = 0.0f;
+            Riders[i]->Opponents[j].CollideTick = 0;
+            Riders[i]->Opponents[j].OverlapTick = 0;
+            Riders[i]->Opponents[j].PunchTick = 0;
+            Riders[i]->Opponents[j].ShouldTaunt = false;
+            Riders[i]->Opponents[j].LastTauntTick = 0;
+        }
+        int ranking = -1;
+        Riders[i]->TotalPathDistance = Riders[i]->getDistanceLeft();
+        Riders[i]->PrevRanking = ranking;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", func_0010F560);
 

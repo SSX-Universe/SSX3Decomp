@@ -52,6 +52,11 @@ public:
     /* 0x14A */ char Unknown14A[0x6];
 };
 
+// The difficulty setting. The PS2 values aren't confirmed (the PSP enum has nine levels).
+enum eBEDifficultyLevel {
+    kDIFF_EASY1 = 0,
+};
+
 class cInput;
 struct tCruiseCmd;
 class cComputer;
@@ -75,6 +80,7 @@ public:
     float calculateDifficultyScore(bool first, bool second, bool third);
     void Init();
     void getCruiseCmd(tCruiseCmd& cmd);
+    void setIndividualRiderDifficulty(int level, eBEDifficultyLevel difficulty);
     bool checkForPunching(bool& right);
     bool checkForBlock();
     bool checkForJumpEvent(float& speed, bool& inRange, bool& flag3, bool& flag2, bool& flag1, bool& flag0);
