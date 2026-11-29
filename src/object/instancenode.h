@@ -189,6 +189,12 @@ public:
     cDeadNode(tInstanceRecord* instance);
 };
 
+// Restores an instance that was hidden (PSP name). Size 0x1C.
+class cRestoreNode : public cInstanceNode {
+public:
+    cRestoreNode(tInstanceRecord* instance);
+};
+
 // What to do with an instance when it dies (PSP layout). Size 0xC.
 struct tMakeDeadData {
     /* 0x0 */ tResourceID InstId;
