@@ -409,6 +409,17 @@ void cMoveNode::transferEffectModifier(cMoveNode* node)
 #endif
 
 INCLUDE_ASM("object/movenode", getRootTransform__9cMoveNode);
+#ifdef SKIP_ASM
+// The transform modifier's root transform if there is one, else the instance's own.
+const t4Matrix* cMoveNode::getRootTransform()
+{
+    cTransformModifier* modifier = getTransformModifier();
+    if (modifier) {
+        return modifier->getRootTransform();
+    }
+    return &Instance->m_fmTransform;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", getInstAnimMats__9cMoveNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
