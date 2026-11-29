@@ -55,6 +55,7 @@ public:
     const t4Matrix* getTextureMat(t4Matrix& mat) const;
     void update();
     void signal(int signal, float value);
+    void writeToReplayFrame(class cBxReplayFrame* frame);
 };
 
 // What a script asks for to flip an object's textures (PSP layout).
@@ -86,6 +87,7 @@ public:
     void setupTexFlip();
     void setTexIndex(int index);
     void setupMaterialRecords();
+    void writeToReplayFrame(class cBxReplayFrame* frame);
     int getNumTextures() { return NumTexFlipMaterials; }
     const tMaterialBlockRecord* getMaterialBlock() const
     {
@@ -101,6 +103,16 @@ public:
 // The modifiers attached to a moving object. Names from the PSP build. Only the members used by decompiled
 // code are declared.
 class tIntersectInfo;
+
+// What a modifier block saves ahead of its modifiers (no source name). Size 0x34.
+struct tUnknownModifierBlockReplay {
+    /* 0x00 */ int Flags; // bit 0 transform, 1 UV scroll, 2 texture flip, 3 physics, 4 effects, 5 rails
+    /* 0x04 */ int TransformType;
+    /* 0x08 */ int PhysicsType;
+    /* 0x0C */ int NumEffects;
+    /* 0x10 */ int NumRails;
+    /* 0x14 */ char EffectTypes[32];
+};
 
 struct tModifierBlock {
     tModifierBlock();
