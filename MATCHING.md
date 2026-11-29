@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,838 | 32.02% |
+| Matching | 4,850 | 32.10% |
 | Partial | 56 | 0.37% |
-| Not started | 10,213 | 67.60% |
+| Not started | 10,201 | 67.52% |
 | **Total** | **15,107** | |
 
-Code matched: 583,224 of 3,330,556 bytes (17.51%).
+Code matched: 590,480 of 3,330,556 bytes (17.73%).
 
 ## Per-file summary
 
@@ -120,6 +120,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamemode` | 13 | 0 | 3 | 16 |
 | `object/parentmodifier` | 11 | 2 | 0 | 13 |
 | `ui/uidef` | 13 | 0 | 2 | 15 |
+| `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `ai/control/wipeoutcontrol` | 12 | 0 | 4 | 16 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
@@ -1227,7 +1228,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
 | `ui/uipair` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
-| `util/huffwrite` | 1 | 0 | 12 | 13 |
 | `util/surfprop` | 1 | 0 | 1 | 2 |
 | `visualfx/boardtrailfx` | 1 | 0 | 2 | 3 |
 | `visualfx/transitions` | 1 | 0 | 0 | 1 |
@@ -29784,11 +29784,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/huffwrite`
 
-1 matching, 0 partial, 12 not started (13 total)
+13 matching, 0 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `HUFF_deltabytes(unsigned char *, unsigned char *, int)` | Matching | 100.00% | 64 |
+| `HUFF_treechase(HuffEncodeContext*, unsigned int, unsigned int)` | Matching | 100.00% | 120 |
+| `HUFF_maketree(HuffEncodeContext*)` | Matching | 100.00% | 512 |
+| `HUFF_minrep(HuffEncodeContext*, unsigned int, unsigned int)` | Matching | 100.00% | 264 |
+| `HUFF_writeexp(HuffEncodeContext*, HUFFMemStruct*, unsigned int)` | Matching | 100.00% | 120 |
+| `HUFF_packfile(HuffEncodeContext *, HUFFMemStruct *, HUFFMemStruct *, int, int)` | Matching | 100.00% | 416 |
+| `HUFF_analysis(HuffEncodeContext*, unsigned int, unsigned int)` | Matching | 99.87% | 3072 |
+| `HUFF_pack(HuffEncodeContext*, HUFFMemStruct*, unsigned int)` | Matching | 99.69% | 1304 |
+| `HUFF_writenum(HuffEncodeContext*, HUFFMemStruct*, unsigned int)` | Matching | 99.09% | 440 |
+| `HUFF_init(HuffEncodeContext*)` | Matching | 98.81% | 336 |
+| `HUFF_encode` | Matching | 98.49% | 344 |
+| `HUFF_writebits(HuffEncodeContext*, HUFFMemStruct*, unsigned int, unsigned int)` | Matching | 98.39% | 248 |
+| `HUFF_writecode(HuffEncodeContext*, HUFFMemStruct*, unsigned int)` | Matching | 95.00% | 80 |
 
 ### `util/localefile`
 
