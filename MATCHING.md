@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,530 | 36.61% |
+| Matching | 5,578 | 36.92% |
 | Partial | 62 | 0.41% |
-| Not started | 9,515 | 62.98% |
+| Not started | 9,467 | 62.67% |
 | **Total** | **15,107** | |
 
-Code matched: 646,592 of 3,330,556 bytes (19.41%).
+Code matched: 648,408 of 3,330,556 bytes (19.47%).
 
 ## Per-file summary
 
@@ -31,6 +31,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/memcard` | 101 | 1 | 18 | 120 |
 | `wscript/wscriptman` | 88 | 1 | 20 | 109 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
+| `main/gamerender` | 74 | 0 | 22 | 96 |
 | `fe/festaterewards` | 69 | 0 | 51 | 120 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `camera/script/scriptcontroller` | 62 | 2 | 34 | 98 |
@@ -47,7 +48,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintplayer` | 48 | 0 | 8 | 56 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `main/visualeffectsmenu` | 48 | 0 | 32 | 80 |
-| `main/gamerender` | 47 | 0 | 49 | 96 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
@@ -72,6 +72,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frame` | 28 | 0 | 6 | 34 |
 | `sound/ssxAudio` | 28 | 0 | 55 | 83 |
 | `ui/uiscreen` | 28 | 0 | 10 | 38 |
+| `fe/festateoptions` | 27 | 0 | 33 | 60 |
 | `bx/dlmall` | 26 | 0 | 5 | 31 |
 | `fe/festatebigradio` | 23 | 3 | 8 | 34 |
 | `main/game` | 26 | 0 | 11 | 37 |
@@ -189,7 +190,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memblockman` | 6 | 0 | 0 | 6 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
-| `fe/festateoptions` | 6 | 0 | 54 | 60 |
 | `fe/festateriderbio` | 6 | 0 | 1 | 7 |
 | `fe/ovstaterewardslist` | 6 | 0 | 2 | 8 |
 | `input/inputmap` | 6 | 0 | 1 | 7 |
@@ -27036,16 +27036,37 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festateoptions`
 
-6 matching, 0 partial, 54 not started (60 total)
+27 matching, 0 partial, 33 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateOptions::onCreateScreen` | Matching | 100.00% | 112 |
+| `cFEStateOptionsController::onDestroyScreen` | Matching | 100.00% | 88 |
 | `cFEStateOptionsSaveLoad::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.80% | 424 |
+| `cFEStateOptions::onInputBegin(cUIInput *)` | Matching | 99.75% | 16 |
 | `cFEStateOptionsSound::onCreateScreen` | Matching | 99.49% | 320 |
+| `cFEStateOptionsSaveLoad::cFEStateOptionsSaveLoad(cUIEngine *)` | Matching | 99.38% | 64 |
+| `cFEStateOptionsSound::cFEStateOptionsSound(cUIEngine *)` | Matching | 99.31% | 64 |
+| `cFEStateOptionsHUD::cFEStateOptionsHUD(cUIEngine *)` | Matching | 99.31% | 64 |
+| `cFEStateOptionsSaveLoad::onPreRender2D` | Matching | 99.13% | 120 |
 | `cFEStateOptionsController::onCreateScreen` | Matching | 98.92% | 536 |
 | `cFEStateOptionsSaveLoad::onWidgetCreate(cUIThing *)` | Matching | 97.04% | 216 |
+| `cFEStateOptionsDeviceSelect::cFEStateOptionsDeviceSelect(cUIEngine *, int, bool, bool)` | Matching | 96.30% | 120 |
+| `cFEStateOptionsHUD::onCreateScreen` | Matching | 96.07% | 112 |
 | `cFEStateOptionsSaveLoad::onCreateScreen` | Matching | 95.77% | 104 |
+| `cFEStateOptions::cFEStateOptions(cUIEngine *, bool)` | Matching | 95.38% | 96 |
+| `cFEStateOptionsController::cFEStateOptionsController(cUIEngine *)` | Matching | 93.83% | 72 |
+| `cFEStateOptionsGame::cFEStateOptionsGame(cUIEngine *)` | Matching | 93.12% | 64 |
+| `cFEStateOptionsSound::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 91.67% | 48 |
+| `cFEStateOptionsHUD::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 91.67% | 48 |
+| `cFEStateOptionsSaveLoad::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
+| `cFEStateOptionsGame::onGainFocus(cUIState *)` | Matching | 87.50% | 32 |
+| `cFEStateOptionsSound::onGainFocus(cUIState *)` | Matching | 87.50% | 32 |
+| `cFEStateOptionsHUD::onGainFocus(cUIState *)` | Matching | 87.50% | 32 |
+| `cFEStateOptionsGame::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 83.33% | 24 |
+| `cFEStateOptionsGame::onWidgetPair(cUIPair *, unsigned int)` | Matching | 75.00% | 16 |
+| `cFEStateOptionsSound::onWidgetPair(cUIPair *, unsigned int)` | Matching | 75.00% | 16 |
+| `cFEStateOptionsController::onWidgetPair(cUIPair *, unsigned int)` | Matching | 75.00% | 16 |
 
 ### `fe/festateprofile`
 
@@ -27790,32 +27811,53 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamerender`
 
-47 matching, 0 partial, 49 not started (96 total)
+74 matching, 0 partial, 22 not started (96 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGame::getMultiParticleMan(void) const` | Matching | 100.00% | 8 |
 | `cGame::getCurrentRenderView` | Matching | 100.00% | 24 |
+| `tUnknownVtable47D0E8::func_002443F0(int)` | Matching | 100.00% | 8 |
+| `tUnknownVtable47D0E8::func_002443F8` | Matching | 100.00% | 8 |
+| `cInput::func_00244400(cInputPad *)` | Matching | 100.00% | 8 |
+| `cInput::func_00244408(cInputMap *)` | Matching | 100.00% | 8 |
+| `cGameModeHandler::init` | Matching | 100.00% | 8 |
 | `cGameModeHandler::riderCheckpointHit(int, int)` | Matching | 100.00% | 8 |
 | `cGameModeHandler::riderGateHit(int, int)` | Matching | 100.00% | 8 |
 | `cGameModeHandler::raceFinish(int)` | Matching | 100.00% | 8 |
 | `cGameModeHandler::getHeatScore(int, int)` | Matching | 100.00% | 8 |
 | `cGameModeHandler::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
 | `cGameModeHandler::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cGMMPSlopeHandler::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cGMMPSlopeHandler::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::CallbackMemcard` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::CallbackFalse` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::CallbackTrue` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::Callbackpdate(int)` | Matching | 100.00% | 8 |
+| `func_00244520(cGameModeMan*)` | Matching | 99.50% | 8 |
 | `cGMFreestyleHandler::~cGMFreestyleHandler(void)` | Matching | 99.17% | 48 |
 | `cGMRaceHandler::~cGMRaceHandler(void)` | Matching | 99.17% | 48 |
+| `cGMMPRaceHandler::~cGMMPRaceHandler(void)` | Matching | 99.17% | 48 |
+| `cGMMPSlopeHandler::~cGMMPSlopeHandler(void)` | Matching | 99.17% | 48 |
 | `cGMFreerideHandler::~cGMFreerideHandler(void)` | Matching | 99.17% | 48 |
 | `cGMTimeHandler::~cGMTimeHandler(void)` | Matching | 99.17% | 48 |
 | `cGMRivalTimeHandler::~cGMRivalTimeHandler(void)` | Matching | 99.17% | 48 |
 | `cGMRivalPointHandler::~cGMRivalPointHandler(void)` | Matching | 99.17% | 48 |
+| `cGMPointHandler::~cGMPointHandler(void)` | Matching | 99.17% | 48 |
+| `cGMDebugHandler::~cGMDebugHandler(void)` | Matching | 99.17% | 48 |
 | `cAIVisualEffectsObjNode::~cAIVisualEffectsObjNode(void)` | Matching | 96.15% | 104 |
+| `cVisualEffectsObjNode::~cVisualEffectsObjNode(void)` | Matching | 95.77% | 104 |
+| `cGame::func_00244888` | Matching | 95.45% | 88 |
 | `cSSXStatsObjNode::~cSSXStatsObjNode(void)` | Matching | 95.00% | 80 |
 | `cPauseState::set(tPauseState)` | Matching | 92.71% | 56 |
+| `cVisualEffectsObjNode::update` | Matching | 91.67% | 48 |
+| `cVisualEffectsObjNode::render` | Matching | 91.67% | 48 |
 | `cAIVisualEffectsObjNode::update` | Matching | 91.67% | 48 |
 | `cAIVisualEffectsObjNode::render` | Matching | 91.67% | 48 |
 | `cSSXStatsObjNode::update` | Matching | 87.50% | 32 |
 | `cSSXStatsObjNode::render` | Matching | 87.50% | 32 |
 | `cGame::getCurrentState` | Matching | 0.00% | 8 |
+| `cGame::getPreviousState` | Matching | 0.00% | 8 |
 | `cGame::getCurrentStateInstance` | Matching | 0.00% | 8 |
 | `cGame::getNash` | Matching | 0.00% | 8 |
 | `cGame::getWorld` | Matching | 0.00% | 8 |
@@ -27824,14 +27866,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::getAI` | Matching | 0.00% | 8 |
 | `cGame::getUI` | Matching | 0.00% | 8 |
 | `cGame::getReplay` | Matching | 0.00% | 8 |
+| `cGame::getFXLoader` | Matching | 0.00% | 8 |
 | `cGame::getSurfPropCache` | Matching | 0.00% | 8 |
 | `cGame::getWorldSound` | Matching | 0.00% | 8 |
+| `cGame::getAIVisualEffectsObjNode` | Matching | 0.00% | 8 |
+| `cGame::getVisualEffectsObjNode` | Matching | 0.00% | 8 |
 | `cGame::getCutSceneTransitionman` | Matching | 0.00% | 8 |
 | `cGame::getFlagManager` | Matching | 0.00% | 8 |
+| `cGame::getSnowFall` | Matching | 0.00% | 8 |
 | `cGame::getPlaybackMan` | Matching | 0.00% | 8 |
 | `cGame::getSectionMan` | Matching | 0.00% | 8 |
 | `cGame::getInputSync` | Matching | 0.00% | 8 |
 | `cGame::getSkyBox` | Matching | 0.00% | 8 |
+| `cGame::func_00244328` | Matching | 0.00% | 8 |
+| `cGame::func_00244330` | Matching | 0.00% | 8 |
 | `cGame::getInstanceMan(void) const` | Matching | 0.00% | 8 |
 | `cGame::getOcclusionMan(void) const` | Matching | 0.00% | 8 |
 | `cGame::getWorldLightMan(void) const` | Matching | 0.00% | 8 |
