@@ -380,6 +380,37 @@ void cScreenPopup::createTitleBar(cPopupInfo* pInfo)
 #endif
 
 INCLUDE_ASM("fe/fepopup", adjustMenuPosition__12cScreenPopup);
+#ifdef SKIP_ASM
+// Centres the menu under the widest option and moves the text box pair to match.
+void cScreenPopup::adjustMenuPosition()
+{
+    if (mpMenu != 0) {
+        t3Vector pos;
+        mpOptions[0]->getPosition(pos);
+        float offset = (640.0f - mvLargestOption.x) * 0.5f - pos.x;
+
+        t3Vector menuPos = mvPosMenu;
+        menuPos.y += mvMenuSize.y;
+        menuPos.x += offset;
+        mpMenu->setPosition(menuPos);
+
+        t3Vector pairPos;
+        mpTextBoxPair->getPosition(pairPos);
+        pairPos.x = pairPos.x - offset + 5.0f;
+        mpTextBoxPair->setPosition(pairPos);
+
+        if (mbCenterOptions) {
+            for (int i = 0; i < 5; i++) {
+                if (mpOptions[i] != 0) {
+                    changePivot(mpOptions[i], 0x12, mvLargestOption.x * 0.5f);
+                }
+            }
+        }
+        mvButtonOffset.x = offset;
+        mvButtonOffset.y = mvMenuSize.y;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", adjustButtonPosition__12cScreenPopup);
 #ifdef SKIP_ASM

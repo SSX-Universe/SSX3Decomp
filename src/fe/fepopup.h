@@ -165,6 +165,7 @@ public:
     void handlePostPending(cPopupInfo* pInfo);
     void setPopupMessage(cPopupInfo* pInfo);
     void setTextObjectSize(t3Vector& size);
+    void adjustMenuPosition();
     void getTextBoxWrapSize(tPopupElement* element, t3Vector& size, float margin, bool flag);
     void changePivot(cUIText* text, unsigned char pivot, float offset);
     // Adds the wrapped size of a message to size.
@@ -197,10 +198,13 @@ public:
     /* 0x080 */ char Unknown080[0x4];
     /* 0x084 */ cUIThing* mpStaticBox;   // PSP cUIText
     /* 0x088 */ cUIThing* mpTextBoxPair; // PSP cUIPair
-    /* 0x08C */ char Unknown08C[0x2C];
+    /* 0x08C */ char Unknown08C[0x4];
+    /* 0x090 */ cUIText* mpOptions[5];
+    /* 0x0A4 */ char Unknown0A4[0x14];
     /* 0x0B8 */ bool mbNoEntryOnNext;
     /* 0x0BC */ cPopupInfo info;
-    /* 0x188 */ char Unknown188[0x24];
+    /* 0x188 */ char Unknown188[0x18];
+    /* 0x1A0 */ t3Vector mvPosMenu; // PSP 0x198
     /* 0x1AC */ t3Vector mvPosButtons;
     /* 0x1B8 */ t3Vector mvPosTitle;
     /* 0x1C4 */ char Unknown1C4[0x30];
@@ -213,7 +217,7 @@ public:
     /* 0x278 */ t3Vector mvCurrentScale; // PSP 0x270
     /* 0x284 */ t3Vector mvMenuSize; // PSP 0x27C
     /* 0x290 */ t3Vector mvButtonOffset;
-    /* 0x29C */ char Unknown29C[0xC];
+    /* 0x29C */ t3Vector mvLargestOption; // PSP 0x294
     /* 0x2A8 */ cKeyboardPopup* mpKeyboard;   // PSP 0x2A0
     /* 0x2AC */ cScreenPopup* mpConfirmPopup; // PSP 0x2A4
     /* 0x2B0 */ cBXString mszInputText;
@@ -222,7 +226,7 @@ public:
     /* 0x2BC */ bool mbFirstGainTran;
     /* 0x2C0 */ bool mbPassUpdate;
     /* 0x2C4 */ int miDefaultOption;
-    /* 0x2C8 */ char Unknown2C8[0x4];
+    /* 0x2C8 */ bool mbCenterOptions; // PSP 0x2B8
     /* 0x2CC */ bool mbCenterText;
     /* 0x2D0 */ char Unknown2D0[0x3C];
     /* 0x30C */ ePopupType meType;
