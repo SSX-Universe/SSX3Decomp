@@ -17,6 +17,8 @@ public:
     bool func_00261460(); // nonzero 0xC8 and 0xE0 with 0xD8 not 1 (unnamed)
     void func_002613C8(); // unnamed
     void func_00261408(); // unnamed; resets the buddy connection state (func_00262768, func_00261530)
+    bool func_00262A38(const char* name); // unnamed; true when name is in the list at 0xAC
+    void func_00261EF8(const char* name, int unknown, int* result); // unnamed
     // Sets the buddy presence (unnamed): two numbers and up to three strings go into a tag field sent to the
     // buddy server when connected. The online screens pass (1, 0) or (0, 1), the chat room (1, 3, room name).
     void func_00262768(int state, int detail, const char* text0, const char* text1, const char* text2);
@@ -155,6 +157,11 @@ public:
     /* 0x260 */ tUnknownNetAccount Unknown260;
     /* 0x2B0 */ tUnknownNetAccount Unknown2B0; // size of the instance is 0x300
 };
+
+// Unnamed (see docs/unnamed_symbols.md): a pointer into the lobby unit's data, nonzero at its start after a
+// disconnect, and the function that takes it.
+int* func_002591B8();
+void func_002636F0(int* data, int unknown);
 
 // The lobby and buddy managers' instances (unnamed globals).
 extern LobbyMan* D_004A3028;

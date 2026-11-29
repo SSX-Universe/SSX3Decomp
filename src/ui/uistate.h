@@ -34,6 +34,7 @@ public:
     cUIState* getParentState();
     unsigned int getHashName() const { return mHashName; }
     void setHashName(unsigned int hashName) { mHashName = hashName; }
+    unsigned int getMiscData() const { return miMiscData; }
     void setEnabled(bool enabled) { mEnabled = enabled; }
     void setFirstTime(bool firstTime) { mFirstTime = firstTime; }
     void setVisible(bool visible) { mVisible = visible; }

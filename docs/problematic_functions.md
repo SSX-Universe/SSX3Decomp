@@ -715,3 +715,7 @@ Only the z difference differs: retail loads pos.z before the light's z (register
 func_0038A530 sibling loads them the other way, as ours does. Tried a t3Vector difference (56%), `-pos.z + light.z` (80%)
 and four statement orders for the rest.
 
+
+## fe/festatenetaccount: `func_001A89B0__11cFEStateNetP8cUIState` (94.42%)
+
+Same instructions; retail copies the state argument into a2 in the second instruction, ours after the saves. Tried: a result local, nested ifs, a local hash name and returning 0 or clearing the argument.

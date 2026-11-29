@@ -9,6 +9,7 @@ class cUIThing;
 class cScreenPopup;
 class cTextureElement;
 class cUIText;
+class cUIListBox;
 
 // The base class of the online front-end screens (retail vtable 0x0046B808; 0x0046B6F8 is an intermediate class).
 // Named from the July 17 prototype, whose cFEStateNet constructor (0x001D6890 there, vtable _vt$11cFEStateNet) has
@@ -34,7 +35,8 @@ public:
     // The base's own slots after cUIState's (0xCC-0x104). updateSkip comes from the derived screens' sibling
     // vtables (reward galleries); treat that name as unconfirmed.
     virtual void func_001DE868(cUIState* popup); // onWidgetEvent passes its help popup
-    virtual void func_001A89B0();
+    // Screens pushed through func_001A8A40 pass here first; returns null when the state was thrown away.
+    virtual cUIState* func_001A89B0(cUIState* state);
     virtual void func_001AAB68(); // screen set-up (named getTextureElement from reward-gallery vtables before; the body disagrees)
     virtual void func_001AA9B0(); // screen set-up (likewise named allocRewards before)
     // True here, false on the Blank screen and the DNAS error screen; updateSkip picks the buddy presence from it.
@@ -60,6 +62,21 @@ public:
     // Writes one '*' per character of text (at least one space) into Unknown05C (unnamed).
     void func_001A98B8(const char* text);
     void func_001A9930(); // unnamed
+    // Unnamed (see docs/unnamed_symbols.md).
+    void func_001A8F98();
+    void func_001A9890(const char* text);
+    const char* func_001A98B0();
+    void func_001A9A18(cUIListBox* list, int no);
+    void func_001AB108();
+    void func_001AB178(int event);
+    void func_001AB288(int event);
+    void func_001AB370(const char* name, int unknown);
+    void func_001AB3D0(const char* name, int unknown);
+    void func_001AB478(cScreenPopup* popup, const char* name, int unknown, int selected);
+    void func_001ABB30(const char* name);
+    void func_001ABC50(const char* name, int* result);
+    void func_001ABE58(const char* name, int* result);
+    void func_001ABED8();
     // Open a keyboard popup (stored in Unknown69C) that edits input for target, under the given title (unnamed).
     void func_001A9090(cUIText* target, const char* title, const char* input, bool password, int miscData,
                        int maxChars);
@@ -72,15 +89,24 @@ public:
     void func_001A9BC0(cScreenPopup* popup);
 
     /* 0x048 */ int Unknown48; // set to 1 by onGainFocus
-    /* 0x04C */ char Unknown04C[0x10];
+    /* 0x04C */ char Unknown04C[0xC];
+    /* 0x058 */ int Unknown58; // set when the connection popups drop back to an earlier screen
     /* 0x05C */ char Unknown05C[0x40]; // the last string func_001A98B8 masked
     /* 0x09C */ char Unknown09C[0x600];
     /* 0x69C */ cUIState* Unknown69C; // a popup whose events go to func_001A94E0
     /* 0x6A0 */ cScreenPopup* mPopup; // made on first use by createPopup
     /* 0x6A4 */ cUIText* Unknown6A4; // the text the account screens type into
     /* 0x6A8 */ int Unknown6A8; // cleared by the derived screens' constructors
-    /* 0x6AC */ char Unknown6AC[0x24];
+    /* 0x6AC */ int Unknown6AC; // set while the connection-lost popup is up
+    /* 0x6B0 */ char Unknown6B0[0xC];
+    /* 0x6BC */ int Unknown6BC;
+    /* 0x6C0 */ cBXString Unknown6C0;
+    /* 0x6C4 */ int Unknown6C4; // set while the player-options popup follows the selection
+    /* 0x6C8 */ char Unknown6C8[0x8];
 };
+
+// Stores the front-end path (D_004A1A70); path 0 also resets the buddy connection (unnamed).
+void func_001A86E8(int path);
 
 // Empty in retail; in the festatenetaccount unit.
 void func_001A94D8();

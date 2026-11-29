@@ -13,6 +13,14 @@ class cFEStateNetHelpPopup;
 // has a vtable named cFEStateSelectPersona; the PSP build has neither class). Only what decompiled code uses is
 // declared.
 
+// "cFEStateReadMessagePopup" (retail vtable 0x00467E18, constructor 0x001A77A0), 0x6FC bytes.
+class cFEStateReadMessagePopup : public cFEStateNet {
+public:
+    cFEStateReadMessagePopup(cUIEngine* engine, cUIState* parentState, const char* name);
+
+    /* 0x6D0 */ char Unknown6D0[0x2C];
+};
+
 // "cFEUseExistingAccount" (retail vtable 0x00469068, constructor 0x001AC010).
 class cFEUseExistingAccount : public cFEStateNet {
 public:
