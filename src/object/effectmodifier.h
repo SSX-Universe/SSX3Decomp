@@ -96,6 +96,7 @@ struct cHaloModifierState {
 class cHaloModifier : public cEffectModifier, public cHaloModifierState {
 public:
     cHaloModifier(const tAddHaloData& data, tInstanceRecord* instance);
+    cHaloModifier(cBxReplayFrame* data);
     ~cHaloModifier();
 
     static int HaloCount;
