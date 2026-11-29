@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,707 | 31.16% |
-| Partial | 51 | 0.34% |
-| Not started | 10,349 | 68.50% |
+| Matching | 4,713 | 31.20% |
+| Partial | 52 | 0.34% |
+| Not started | 10,342 | 68.46% |
 | **Total** | **15,107** | |
 
-Code matched: 565,488 of 3,330,556 bytes (16.98%).
+Code matched: 568,064 of 3,330,556 bytes (17.06%).
 
 ## Per-file summary
 
@@ -28,7 +28,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/ssxscriptengine` | 121 | 1 | 50 | 172 |
 | `main/memcard` | 101 | 1 | 18 | 120 |
 | `wscript/wscriptman` | 86 | 1 | 22 | 109 |
-| `inseq/inseq` | 82 | 1 | 44 | 127 |
+| `inseq/inseq` | 83 | 1 | 43 | 127 |
 | `util/bxps2memcard` | 73 | 0 | 20 | 93 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
@@ -38,13 +38,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fepopup` | 53 | 0 | 29 | 82 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
+| `replay/replay` | 47 | 2 | 6 | 55 |
 | `main/visualeffectsmenu` | 48 | 0 | 32 | 80 |
 | `bx/bxstring` | 47 | 0 | 1 | 48 |
 | `main/gamerender` | 47 | 0 | 49 | 96 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
-| `replay/replay` | 43 | 1 | 11 | 55 |
 | `fe/fefullkeyboard` | 43 | 0 | 5 | 48 |
 | `be/beintmission` | 41 | 0 | 11 | 52 |
 | `ai/ai` | 40 | 0 | 20 | 60 |
@@ -90,13 +90,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flagnode` | 18 | 0 | 9 | 27 |
 | `fe/debugfe` | 16 | 1 | 36 | 53 |
 | `luno/lunotable` | 17 | 0 | 10 | 27 |
+| `render/font` | 16 | 1 | 4 | 21 |
 | `ui/uistate` | 17 | 0 | 3 | 20 |
 | `ui/uistatestack` | 15 | 2 | 5 | 22 |
 | `camera/race/racecontroller` | 16 | 0 | 1 | 17 |
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `fe/ovstates` | 15 | 1 | 21 | 37 |
 | `network/commsystem` | 16 | 0 | 5 | 21 |
-| `render/font` | 15 | 1 | 5 | 21 |
 | `replay/replaysaveload` | 16 | 0 | 13 | 29 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
 | `world/world` | 16 | 0 | 3 | 19 |
@@ -26395,7 +26395,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-82 matching, 1 partial, 44 not started (127 total)
+83 matching, 1 partial, 43 not started (127 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26447,6 +26447,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerChannelBlock::~cScriptPlayerChannelBlock(void)` | Matching | 99.50% | 80 |
 | `cScriptPlayerChannelEvent::~cScriptPlayerChannelEvent(void)` | Matching | 99.50% | 80 |
 | `cScriptPlayerEntity::Stop` | Matching | 99.06% | 424 |
+| `cScriptPlayerEntity::Restart` | Matching | 99.02% | 408 |
 | `cInSeq::cInSeq(char *, unsigned int, int, cInSeqComm *)` | Matching | 98.78% | 328 |
 | `cScriptPlayerChannelBlock::Play(char const *, cScriptPlayerEntity *, int &)` | Matching | 98.08% | 208 |
 | `cScriptPlayerChannelEvent::Update(float, float, int &)` | Matching | 97.73% | 176 |
@@ -27840,7 +27841,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/font`
 
-15 matching, 1 partial, 5 not started (21 total)
+16 matching, 1 partial, 4 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27852,6 +27853,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFont::vrighttextf(float, float, char const *, char *)` | Matching | 99.96% | 104 |
 | `cFont::textExtent(float, float, char const *, tRect *, bool) const` | Matching | 99.31% | 576 |
 | `cFont::textExtent(float, float, unsigned short const *, tRect *, bool) const` | Matching | 99.31% | 576 |
+| `cFont::linkFont(char const *, int)` | Matching | 99.28% | 608 |
 | `cFont::downloadTexture(SHAPE const *)` | Partial | 98.90% | 512 |
 | `cFont::charAdvance(char) const` | Matching | 97.83% | 184 |
 | `cFont::charAdvance(unsigned short) const` | Matching | 97.83% | 184 |
@@ -28088,7 +28090,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replay`
 
-43 matching, 1 partial, 11 not started (55 total)
+47 matching, 2 partial, 6 not started (55 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28112,12 +28114,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::countHighlights(int, bool) const` | Matching | 100.00% | 104 |
 | `cReplay::maxHighlights(bool) const` | Matching | 100.00% | 24 |
 | `cReplay::compareHighlights(int, cReplayFrame *, bool) const` | Matching | 100.00% | 144 |
+| `cReplay::endMarkHighlight(int, tRiderStats const *, bool)` | Matching | 100.00% | 248 |
 | `cReplay::cancelMarkHighlight(int)` | Matching | 100.00% | 56 |
+| `cReplay::updateInput(bool)` | Matching | 99.98% | 712 |
 | `cReplay::eventWScript(int, int)` | Matching | 99.98% | 216 |
 | `cReplay::setupGameCamerasOnExitReplay` | Matching | 99.97% | 144 |
 | `cReplay::endMarkInstantReplay(tRiderStats const *, bool)` | Matching | 99.97% | 120 |
+| `cReplay::updateCameraSelect` | Matching | 99.96% | 272 |
 | `cReplay::setupGameCamerasOnExitInstantReplay` | Matching | 99.93% | 56 |
 | `cReplay::addCache` | Matching | 99.62% | 104 |
+| `cReplay::reset` | Partial | 99.12% | 512 |
+| `cReplay::stepFrame(bool)` | Matching | 98.77% | 328 |
 | `cReplay::~cReplay(void)` | Matching | 98.39% | 248 |
 | `cReplay::startReplay(cReplayFrame *, bool, bool)` | Matching | 98.21% | 224 |
 | `cReplay::stopReplay` | Matching | 98.08% | 208 |
