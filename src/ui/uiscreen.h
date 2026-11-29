@@ -73,14 +73,25 @@ struct tUIScreenHeader {
     /* 0xC */ unsigned int mAnimBlockOffset;
 };
 
-// PSP names; a whole word on the PS2.
+// PSP names; 16 bits as in the PSP build (its constructor uses lhu/sh).
 struct tAttrScreen {
-    unsigned int mFocused : 1;
-    unsigned int mBufferAlloc : 1; // mpBuffer holds the unpacked screen
+    tAttrScreen();
+    unsigned short mFocused : 1;
+    unsigned short mBufferAlloc : 1; // mpBuffer holds the unpacked screen
 };
 
 class cUIScreen : public cListNode {
 public:
+    // Inline in retail (cUIEngine::addScreenByHashName expands it).
+    cUIScreen(cUIState* state)
+        : mpBuffer(0)
+        , mpScreenHeader(0)
+        , mpKeyframeBlock(0)
+        , mpObjectBlock(0)
+        , mppObjectList(0)
+        , mpState(state)
+    {
+    }
     virtual ~cUIScreen();
     void setFocus(bool focus);
     void setData(tUIScreenHeader* pHeader);
