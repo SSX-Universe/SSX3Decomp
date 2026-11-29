@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,458 | 36.13% |
+| Matching | 5,530 | 36.61% |
 | Partial | 62 | 0.41% |
-| Not started | 9,587 | 63.46% |
+| Not started | 9,515 | 62.98% |
 | **Total** | **15,107** | |
 
-Code matched: 641,768 of 3,330,556 bytes (19.27%).
+Code matched: 646,592 of 3,330,556 bytes (19.41%).
 
 ## Per-file summary
 
@@ -27,8 +27,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 156 | 0 | 17 | 173 |
 | `worldpainter/worldpainterquery` | 154 | 0 | 21 | 175 |
 | `scripter/ssxscriptengine` | 139 | 2 | 31 | 172 |
+| `inseq/inseq` | 108 | 1 | 18 | 127 |
 | `main/memcard` | 101 | 1 | 18 | 120 |
-| `inseq/inseq` | 100 | 1 | 26 | 127 |
 | `wscript/wscriptman` | 88 | 1 | 20 | 109 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
 | `fe/festaterewards` | 69 | 0 | 51 | 120 |
@@ -75,6 +75,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/dlmall` | 26 | 0 | 5 | 31 |
 | `fe/festatebigradio` | 23 | 3 | 8 | 34 |
 | `main/game` | 26 | 0 | 11 | 37 |
+| `sound/streamsys` | 26 | 0 | 3 | 29 |
 | `object/instancenode` | 24 | 1 | 12 | 37 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
 | `object/splinemodifier` | 22 | 3 | 4 | 29 |
@@ -93,6 +94,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `sound/crowdsys` | 19 | 0 | 15 | 34 |
+| `sound/speechsys` | 19 | 0 | 23 | 42 |
 | `util/objectinterface` | 19 | 0 | 4 | 23 |
 | `fe/debugfe` | 17 | 1 | 35 | 53 |
 | `object/flagnode` | 18 | 0 | 9 | 27 |
@@ -216,7 +218,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `sound/asyncsys` | 5 | 0 | 3 | 8 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
-| `sound/streamsys` | 5 | 0 | 24 | 29 |
 | `visualfx/aivisualeffectsman` | 5 | 0 | 0 | 5 |
 | `visualfx/crowdrender2d` | 5 | 0 | 3 | 8 |
 | `visualfx/snowfall` | 5 | 0 | 6 | 11 |
@@ -958,6 +959,30 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0029E560` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E568` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E570` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AAB98` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AABD0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AAC28` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AAC98` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AAD08` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AAD78` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AADC0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AAE08` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AAE40` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AAE78` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AAEC0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AAF08` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AAF40` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AAF78` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AAFD0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AB028` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AB060` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AB098` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AB0D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AB0F0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AB128` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AB150` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AB188` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AB1C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AD810` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002ADC10` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002ADC30` | 1 | 0 | 0 | 1 |
@@ -15646,95 +15671,187 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002AAB98`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AAB98(int, char const *)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_002AABD0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AABD0(int)` | Matching | 95.45% | 88 |
 
 ### `_Unknown/func_002AAC28`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AAC28` | Matching | 96.43% | 112 |
 
 ### `_Unknown/func_002AAC98`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AAC98` | Matching | 96.43% | 112 |
 
 ### `_Unknown/func_002AAD08`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AAD08` | Matching | 96.43% | 112 |
 
 ### `_Unknown/func_002AAD78`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AAD78(int, int, char const *, int)` | Matching | 94.44% | 72 |
 
 ### `_Unknown/func_002AADC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AADC0(int, int, int, int)` | Matching | 94.44% | 72 |
 
 ### `_Unknown/func_002AAE08`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AAE08(int)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_002AAE40`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AAE40(int)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_002AAE78`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AAE78(int)` | Matching | 94.44% | 72 |
 
 ### `_Unknown/func_002AAEC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AAEC0(int)` | Matching | 94.44% | 72 |
 
 ### `_Unknown/func_002AAF08`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AAF08(int, int)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_002AAF40`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AAF40(int)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_002AAF78`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AAF78(int)` | Matching | 100.00% | 88 |
 
 ### `_Unknown/func_002AAFD0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AAFD0(int)` | Matching | 95.45% | 88 |
 
 ### `_Unknown/func_002AB028`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AB028(int)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_002AB060`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AB060(int)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_002AB098`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AB098(int, int)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_002AB0D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AB0D0(int, float *)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_002AB0F0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AB0F0(int, int)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_002AB128`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AB128(int)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_002AB150`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AB150(int)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_002AB188`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AB188(int)` | Matching | 83.33% | 24 |
 
 ### `_Unknown/func_002AB1A0`
 
@@ -15742,7 +15859,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002AB1C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cStreamSys::func_002AB1C8(int, int)` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_002AB200`
 
@@ -27346,7 +27467,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-100 matching, 1 partial, 26 not started (127 total)
+108 matching, 1 partial, 18 not started (127 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27368,6 +27489,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerChannelEvent::Play(char const *, cScriptPlayerEntity *, int &)` | Matching | 100.00% | 192 |
 | `cScriptPlayerChannelEvent::Stop` | Matching | 100.00% | 104 |
 | `cScriptPlayerChannelEvent::GetNextKeyFrame` | Matching | 100.00% | 56 |
+| `cScriptPlayerChannelObject::~cScriptPlayerChannelObject(void)` | Matching | 100.00% | 80 |
+| `cScriptPlayerChannelObject::Stop` | Matching | 100.00% | 104 |
 | `cScriptPlayerEntity::Init(char const *, cScriptPlayerMain *)` | Matching | 100.00% | 72 |
 | `cScriptPlayerEntity::DeInit` | Matching | 100.00% | 96 |
 | `cScriptPlayerEntity::ExecutePlay` | Matching | 100.00% | 160 |
@@ -27414,8 +27537,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerChannelBlock::Play(char const *, cScriptPlayerEntity *, int &)` | Matching | 98.08% | 208 |
 | `cScriptPlayerChannelEvent::Update(float, float, int &)` | Matching | 97.73% | 176 |
 | `cScriptHeap::AllocMem(unsigned int)` | Matching | 97.50% | 160 |
+| `cScriptPlayerChannelObject::AddActiveKey(tInSeqObjectChannelKey *)` | Matching | 97.37% | 152 |
 | `cScriptPlayerChannelSpline::Play(char const *, cScriptPlayerEntity *, int &)` | Matching | 97.22% | 144 |
 | `cScriptPlayerChannelBlock::GetNextKeyFrame` | Matching | 96.88% | 128 |
+| `cScriptPlayerChannelObject::GetNextKeyFrame` | Matching | 96.88% | 128 |
 | `cScriptPlayerMain::GetNumUpdatesToEndLeft` | Matching | 96.15% | 104 |
 | `cScriptPlayerMain::cScriptPlayerMain(void)` | Matching | 95.83% | 96 |
 | `cScriptPlayerChannelEvent::AddActiveKey(tInSeqEventChannelKey *)` | Matching | 95.00% | 80 |
@@ -27424,6 +27549,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInSeq::UpdateFrame` | Matching | 93.75% | 64 |
 | `cScriptPlayerChannelBlock::LoadNextScriptKey` | Matching | 93.75% | 64 |
 | `cScriptPlayerChannelEvent::LoadNextScriptKey` | Matching | 93.75% | 64 |
+| `cScriptPlayerChannelObject::LoadNextScriptKey` | Matching | 93.75% | 64 |
+| `func_00272488(unsigned int, cScriptHeap&)` | Matching | 93.62% | 64 |
 | `cScriptPlayerChannelObject::cScriptPlayerChannelObject(void)` | Matching | 92.86% | 56 |
 | `cScriptPlayerEntity::cScriptPlayerEntity(void)` | Matching | 92.86% | 56 |
 | `cScriptPlayerChannelSpline::cScriptPlayerChannelSpline(void)` | Matching | 92.14% | 56 |
@@ -27437,12 +27564,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInSeq::Pause(int)` | Matching | 90.00% | 40 |
 | `cInSeq::Resume(int)` | Matching | 90.00% | 40 |
 | `cScriptMemOp::operator delete(void *)` | Matching | 89.90% | 40 |
+| `__vn(unsigned int, cScriptHeap&)` | Matching | 87.50% | 32 |
 | `cInSeq::GetScriptDataProjectID(char const *)` | Matching | 87.50% | 32 |
 | `cInSeq::GetScriptDataSize(char const *)` | Matching | 87.50% | 32 |
 | `cInSeq::GetScriptDataNumEntities(char const *)` | Matching | 87.50% | 32 |
 | `cScriptPlayerMain::Play` | Matching | 87.50% | 32 |
 | `cScriptPlayerEntity::GetChannel(int)` | Matching | 83.33% | 24 |
 | `cScriptPlayerMain::GetEntity(int)` | Matching | 83.33% | 24 |
+| `cScriptPlayerEntity::SetUserData(void *)` | Matching | 75.00% | 16 |
 | `cScriptPlayerEntity::GetScriptLength` | Matching | 75.00% | 16 |
 | `cScriptPlayerEntity::GetNumVariations` | Matching | 75.00% | 16 |
 | `cScriptPlayerEntity::GetType` | Matching | 75.00% | 16 |
@@ -29976,7 +30105,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMusicSys::func_002B3BC0(int)` | Matching | 96.15% | 104 |
 | `cMusicSys::func_002B4180(int)` | Matching | 96.15% | 104 |
 | `tUnknownMusicStream::func_002B2718` | Matching | 95.83% | 96 |
-| `tUnknownMusicStream::func_002B2578(tUnknownStreamOverhead *)` | Matching | 95.00% | 80 |
+| `tUnknownMusicStream::func_002B2578(tUnknownStreamStatus *)` | Matching | 95.00% | 80 |
 | `cMusicSys::func_002B4388` | Matching | 95.00% | 80 |
 | `tUnknownMusicStream::func_002B2500` | Matching | 94.95% | 80 |
 | `tUnknownMusicStream::func_002B2778` | Matching | 94.44% | 72 |
@@ -30079,7 +30208,29 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/speechsys`
 
-0 matching, 0 partial, 42 not started (42 total)
+19 matching, 0 partial, 23 not started (42 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSpeechBank::func_002AFA58(int)` | Matching | 100.00% | 16 |
+| `cSpeechInstance::func_002AFD10(int)` | Matching | 100.00% | 48 |
+| `cSpeechInstance::func_002B07E8(int)` | Matching | 100.00% | 8 |
+| `cSpeechInstance::func_002B07F0(int)` | Matching | 100.00% | 8 |
+| `tUnknownSpeechSys::func_002B0C78` | Matching | 100.00% | 104 |
+| `tUnknownSpeechSys::func_002B1220(int)` | Matching | 100.00% | 40 |
+| `tUnknownSpeechSys::func_002B16A0(int, int)` | Matching | 100.00% | 128 |
+| `tUnknownSpeechSys::func_002B1720` | Matching | 100.00% | 56 |
+| `cSpeechInstance::func_002B0348(char const *, int, void *)` | Matching | 96.36% | 112 |
+| `cSpeechBank::~cSpeechBank(void)` | Matching | 95.83% | 96 |
+| `tUnknownSpeechSys::func_002B0E28(int)` | Matching | 92.86% | 56 |
+| `tUnknownSpeechSys::func_002B0F10(int, int)` | Matching | 92.86% | 56 |
+| `tUnknownSpeechSys::func_002B0FE8(int, int)` | Matching | 92.86% | 56 |
+| `tUnknownSpeechSys::func_002B1020(int, int)` | Matching | 92.86% | 56 |
+| `func_002B11B0(void*, int)` | Matching | 92.86% | 56 |
+| `tUnknownSpeechSys::func_002B11E8(int)` | Matching | 92.86% | 56 |
+| `tUnknownSpeechSys::func_002B1428` | Matching | 91.67% | 48 |
+| `cSpeechBank::cSpeechBank(void)` | Matching | 87.50% | 32 |
+| `tUnknownSpeechSys::func_002B1248` | Matching | 87.50% | 32 |
 
 ### `sound/ssxAudio`
 
@@ -30141,14 +30292,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/streamsys`
 
-5 matching, 0 partial, 24 not started (29 total)
+26 matching, 0 partial, 3 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cStreamInstance::cStreamInstance(int)` | Matching | 100.00% | 24 |
+| `cStreamInstance::func_002A9E78(char const *)` | Matching | 100.00% | 96 |
 | `cStreamInstance::SetBaseVolume(int)` | Matching | 100.00% | 8 |
+| `cStreamInstance::func_002A9F80` | Matching | 100.00% | 160 |
+| `cStreamInstance::func_002AA020(tUnknownStreamStatus *)` | Matching | 100.00% | 72 |
+| `cStreamInstance::func_002AA068(SNDREQUESTSTATUS *, tUnknownStreamStatus *)` | Matching | 100.00% | 88 |
+| `cStreamInstance::func_002AA1E8` | Matching | 100.00% | 40 |
+| `cStreamInstance::func_002AA240(int)` | Matching | 100.00% | 32 |
+| `cStreamInstance::func_002AA2B0` | Matching | 100.00% | 56 |
+| `cStreamInstance::func_002AA2E8` | Matching | 100.00% | 56 |
+| `cStreamInstance::func_002AA320(int, char const *, int)` | Matching | 100.00% | 120 |
+| `cStreamInstance::func_002AA398(int, int, int)` | Matching | 100.00% | 112 |
+| `cStreamInstance::func_002AA428` | Matching | 100.00% | 32 |
+| `cStreamInstance::func_002AA448(int)` | Matching | 100.00% | 72 |
 | `cStreamSys::cStreamSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 98.64% | 440 |
+| `cStreamInstance::~cStreamInstance(void)` | Matching | 97.06% | 136 |
 | `cStreamInstance::Set3DPosition(int, int)` | Matching | 95.45% | 88 |
+| `cStreamInstance::func_002AA260` | Matching | 95.00% | 80 |
 | `cStreamInstance::SetPitch(int)` | Matching | 94.44% | 72 |
+| `cStreamInstance::func_002AA0C0` | Matching | 94.44% | 72 |
+| `cStreamInstance::func_002AA108` | Matching | 94.44% | 72 |
+| `cStreamInstance::func_002AA150(int)` | Matching | 92.86% | 56 |
+| `cStreamInstance::func_002AA188` | Matching | 91.67% | 48 |
+| `cStreamInstance::func_002AA1B8` | Matching | 91.67% | 48 |
+| `cStreamInstance::func_002AA210` | Matching | 91.67% | 48 |
 | `cStreamInstance::Purge` | Matching | 87.50% | 32 |
 
 ### `system/cmn/assert`

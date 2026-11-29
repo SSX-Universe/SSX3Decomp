@@ -6,7 +6,7 @@
 #include "sound/bankmanager.h"
 #include "sound/bankmonitor.h"
 
-int func_0028B240(); // see docs/unnamed_symbols.md
+extern "C" int func_0028B240(); // see docs/unnamed_symbols.md
 
 // One playing audio stream. Names from the PSP build. Size 0x84; only the members used by decompiled
 // code are declared.
