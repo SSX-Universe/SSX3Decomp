@@ -428,6 +428,42 @@ void cScriptPlayerChannelBlock::Stop()
 #endif
 
 INCLUDE_ASM("inseq/inseq", Update__25cScriptPlayerChannelBlockffRi);
+#ifdef SKIP_ASM
+// Drops the blocks that have ended and activates the keys that have started. False when nothing is left.
+bool cScriptPlayerChannelBlock::Update(float frame, float prevFrame, int& events)
+{
+    tBlockEntry* prev = 0;
+    tBlockEntry* entry = mpActiveBlockList;
+    while (entry != 0) {
+        if (entry->data.scriptEndFrame <= frame) {
+            events |= 8;
+            if (prev == 0) {
+                mpActiveBlockList = entry->pNext;
+                entry = mpActiveBlockList;
+            } else {
+                entry = entry->pNext;
+                prev->pNext = entry;
+            }
+            mNumActiveBlocks--;
+        } else {
+            prev = entry;
+            entry = entry->pNext;
+        }
+    }
+    do {
+        if (mpNextKey == 0 || !(frame - mpNextKey->frameStart >= 0.0f)) {
+            break;
+        }
+        events |= 4;
+        AddActiveKey(mpNextKey);
+        LoadNextScriptKey();
+    } while (true);
+    if (mpActiveBlockList == 0 && mpNextKey == 0) {
+        return false;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetNextKeyFrame__25cScriptPlayerChannelBlock);
 #ifdef SKIP_ASM
