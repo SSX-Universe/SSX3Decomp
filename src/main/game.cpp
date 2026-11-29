@@ -41,16 +41,14 @@
 #include "visualfx/lightglow.h"
 #include "object/railmannode.h"
 #include "object/particlenode.h"
+#include "object/crowdman3d.h"
 
 // Unnamed section-unload functions of main/crowdman2d and object/crowdman3d, and the objects they take
 // (see docs/unnamed_symbols.md).
 extern void* D_004A2A00;
-extern void* D_004A3FF0;
 void func_00229408(void* crowd, unsigned int section);
-void func_00343C08(void* crowd, unsigned int section);
 // Their restart functions, called by cGame::partialRestart with the same crowd objects (Unknown38/Unknown3C).
 void func_00229498(void* crowd);
-void func_00343BC0(void* crowd);
 
 INCLUDE_ASM("main/game", __12cGameViewManUi);
 #ifdef SKIP_ASM
@@ -260,7 +258,7 @@ void cGame::partialRestart()
     ScriptEngine->Restart();
     cCamera::onRestart();
     func_00229498(Unknown38);
-    func_00343BC0(Unknown3C);
+    Unknown3C->func_00343BC0();
     MultiParticleMan->reset();
     cUIState* hud = UI->getStateStack()->findState(GetHashValue32("hud"));
     if (hud) {
@@ -305,7 +303,7 @@ void cGame::sectionUnloading(unsigned int section)
     cRailManNode::unloadSection(section);
     cBucketMan& buckets = TheBucketMan; // retail takes the address before the other calls
     func_00229408(D_004A2A00, section);
-    func_00343C08(D_004A3FF0, section);
+    TheCrowdMan3d->func_00343C08(section);
     cMultiParticleMan::TheMultiParticleMan->unloadSection(section);
     buckets.mergeBucket(1);
     buckets.purgeBucket(1, section);

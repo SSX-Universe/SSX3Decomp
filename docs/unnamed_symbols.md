@@ -193,8 +193,8 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x00266DF8` `func_00266DF8(void*)` and `0x004A33F4` `D_004A33F4` (gp+0x304): cGameComm::displayError passes the global to the function when it is set (the PSP calls stopSyncInput at that point).
 - `0x00258CB0` `cGameComm::func_00258CB0()`: called by displayError before it drops the connection.
 - D_004A11C8: small-data instance pointer of an unnamed back end interface (by its place in cBELibrary::~cBELibrary, slot 9 of eBE_Interface; slot 13 was cBERewardInterface::instance).
-- `0x00229408` `func_00229408(void*, unsigned int)` (main/crowdman2d) and `0x00343C08` `func_00343C08(void*, unsigned int)` (object/crowdman3d): called by `cGame::sectionUnloading` with the objects in the small-data pointers `D_004A2A00` and `D_004A3FF0` and the section number. The PSP version has no such calls.
-- `0x00229E20`/`0x00229E58` `(void*, cReplayFramePtr*)` (main/crowdman2d area) and `0x003441A8`/`0x00344240` (object/crowdman3d): the replay save/restore of the managers in `D_004A2A00` and `D_004A3FF0`, called by `cReplay::saveFrame`/`restoreFrame`. The PSP version has no such calls.
+- `0x00229408` `func_00229408(void*, unsigned int)` (main/crowdman2d): called by `cGame::sectionUnloading` with the object in the small-data pointer `D_004A2A00` and the section number (next to cCrowdMan3d::func_00343C08 on TheCrowdMan3d). The PSP version has no such call.
+- `0x00229E20`/`0x00229E58` `(void*, cReplayFramePtr*)` (main/crowdman2d area): the replay save/restore of the manager in `D_004A2A00`, called by `cReplay::saveFrame`/`restoreFrame` (next to cCrowdMan3d's func_003441A8/func_00344240). The PSP version has no such calls.
 - `func_00136F30__14cWipeoutMotion`, `func_00137138__14cWipeoutMotion`: called first by cWipeoutMotion::step and
   ::resolve. The PSP inlines a loop over the yardsale items there (cYardsaleItem::stepMotion / resolveMotion), so
   these are likely the PS2's out-of-line versions of that loop; no PSP name.
@@ -277,7 +277,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - be/bedbprofile: `0x00151600` `func_00151600__13cBEProfileLibii` (int character, int): a cBEProfileLib member that cBEProfileLib::func_001567B8 calls on each of the ten character records of a row.
 - fe/messagecenter: `0x001E39F8` `func_001E39F8__Fv`: returns the message list (tUnknownMessageList: read flags at 0xC8, count at 0xCC) that func_001E3408 counts unread messages in.
 - `func_00369A78__FPC17tMdfBlendedMatrixT0iii` (_Unknown): compares two tMdfBlendedMatrix within three weight tolerances; cGraphicsMan::AddBlendedMatrix calls it.
-- object/crowdman3d: `0x00343BC0` `func_00343BC0__FPv` restarts the manager's five 0x1F4-byte blocks (tUnknownCrowd3DSection) by calling `0x00344348` and `0x003442E0` on each.
+- object/crowdman3d: the class cCrowdMan3d (named from the July 17 "!TheCrowdMan3d" assert; the PSP build has no 3D crowd) and its block tUnknownCrowd3DSection have only placeholder method names (func_00343BC0 to func_00344FF8, each described in object/crowdman3d.h). `func_00344AA0` (builds the mesh matrices) and `func_00344E18` (draws the block with cGraphicsMan::RenderModel, or slot 96 when no material flips) are still asm.
 - `D_004C6310` (char[]): the static buffer `getDollarString` (fe/festatecharequip) returns.
 - input/inputmap: `0x00320D50` `func_00320D50__9cInputMapPCc` (const char* fileName): loads a whole file, passes it to cInputMap::loadMapFile and frees the buffer.
 - `0x0028E8C0` `cSSXAudio::func_0028E8C0(int code, int unknown)` (sound/ssxmusic): handles NIS and travel music codes (19 arrival, 20 travel); called by func_0028E888 with (19, 1).

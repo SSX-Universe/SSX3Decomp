@@ -51,6 +51,9 @@ Add new entries at the bottom of the table, and put details in a section below i
 | fe/festatenetaccount | `func_001AC408__21cFEUseExistingAccount` | 90.00% | equivalent | Same two checks; retail builds the result with `li v1,1` and `movz v1,zero,v0`, ours with `sltu` |
 | sound/ssxSpeech | `func_002A26F0__9cSSXAudioii` | 98.69% | equivalent | Only the second argument's select: retail keeps 1 in a saved register for both selects (movn, movn); ours builds the second with movz from a scratch register. Tried (10): if/ternary forms and statement orders |
 | sound/ssxSpeech | `func_002A1028__9cSSXAudioi` | 97.08% | equivalent | Retail sets the early return value 1 in the bltz delay slot; ours moves the call setup there. Tried (12): early returns, nested and combined ifs, result locals |
+| object/crowdman3d | `func_003443A8__22tUnknownCrowd3DSection` | 99.37% | equivalent | The same three-short clear as setupTexFlip (object/texflipmodifier): retail walks up from record+2, ours down from record+6. Tried an explicit pointer walk (98.44%), a down-counting k, an array reference |
+| object/crowdman3d | `func_00343C60__11cCrowdMan3dG11tResourceID` | 83.14% | equivalent | The inlined add(): retail keeps a byte-offset induction variable for the instance slots next to the slot pointer, so it saves one more register (frame 0x50, ours 0x40). Tried a slot reference, `==` against Invalid(), a direct -1 compare |
+| object/crowdman3d | `func_00344898__22tUnknownCrowd3DSectionUi` | 85.22% | equivalent | The inlined remove() loop: retail forms the slot pointer inside the outer loop, ours hoists it and saves one more register (frame 0x80, ours 0x90). Comparing m_ID by hand gives 92.8% but breaks func_00343F38, which shares remove(). Tried a by-reference parameter, continue, a local ID |
 
 <!--
 Template for the details section of an entry:
