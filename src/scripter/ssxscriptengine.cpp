@@ -17,6 +17,7 @@
 #include "main/game.h"
 #include "main/ssxapp.h"
 #include "scripter/ssxscriptengine.h"
+#include "ai/ai.h"
 #include "scripter/scriptentity.h"
 #include "visualfx/renderstateman.h"
 
@@ -43,13 +44,133 @@ tNISList::tNISList()
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_00275D90);
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00275DD8);
+INCLUDE_ASM("scripter/ssxscriptengine", AddByVideoCategory__8tNISListii);
+#ifdef SKIP_ASM
+int tNISList::AddByVideoCategory(int category, int controlBits)
+{
+    if (mList.IsFull()) {
+        return 0;
+    }
+    tNISListEntry entry;
+    entry.category = category;
+    entry.scriptIndex = -1;
+    entry.controlBits = controlBits;
+    entry.scriptHandle = -1;
+    entry.aiCharIndexMain = -1;
+    entry.aiCharIndexSupport0 = -1;
+    entry.aiCharIndexSupport1 = -1;
+    mList.AddToTail(entry);
+    if (mState != 0 && mNextPendingScriptIndex < 0) {
+        mNextPendingScriptIndex = SetupNextScript(mList.GetNumEntries() - 1, false);
+        if (mState == 3) {
+            if (mpNISEngine->GetRequestPlayerByReqHandle(mList[0].scriptHandle)->IsStopping()) {
+                WaitOnPendingNextScript();
+            }
+        }
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AddByScriptCategory__8tNISList18eSSXScriptCategoryibiii);
+#ifdef SKIP_ASM
+// With selectNow the script is picked from the category at once; otherwise it is picked when it's set up.
+int tNISList::AddByScriptCategory(eSSXScriptCategory category, int controlBits, bool selectNow, int arg0, int arg1,
+                                  int arg2)
+{
+    if (mList.IsFull()) {
+        return 0;
+    }
+    tNISListEntry entry;
+    entry.category = category;
+    entry.scriptIndex = -1;
+    entry.controlBits = controlBits;
+    entry.scriptHandle = -1;
+    entry.aiCharIndexMain = arg0;
+    entry.aiCharIndexSupport0 = arg1;
+    entry.aiCharIndexSupport1 = arg2;
+    if (selectNow) {
+        int scriptIndex = mpNISEngine->SelectScriptFromCategory(category, arg0, arg1, arg2);
+        if (scriptIndex < 0) {
+            return 0;
+        }
+        entry.scriptIndex = scriptIndex;
+    }
+    mList.AddToTail(entry);
+    if (mState != 0 && mNextPendingScriptIndex < 0) {
+        mNextPendingScriptIndex = SetupNextScript(mList.GetNumEntries() - 1, false);
+        if (mState == 3) {
+            bool ending;
+            if (!IsVideo(&mList[0])) {
+                ending = mpNISEngine->GetRequestPlayerByReqHandle(mList[0].scriptHandle)->IsStopping();
+            } else {
+                ending = mpNISEngine->IsVideoOnLastFrame();
+            }
+            if (ending) {
+                WaitOnPendingNextScript();
+            }
+        }
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AddByScriptIndex__8tNISListiiiii);
+#ifdef SKIP_ASM
+int tNISList::AddByScriptIndex(int scriptIndex, int arg0, int arg1, int arg2, int arg3)
+{
+    if (mList.IsFull()) {
+        return 0;
+    }
+    tNISListEntry entry;
+    entry.category = 28;
+    entry.controlBits = arg0;
+    entry.scriptIndex = scriptIndex;
+    entry.aiCharIndexMain = arg1;
+    entry.aiCharIndexSupport0 = arg2;
+    entry.aiCharIndexSupport1 = arg3;
+    entry.scriptHandle = -1;
+    mList.AddToTail(entry);
+    if (mState != 0 && mNextPendingScriptIndex < 0) {
+        mNextPendingScriptIndex = SetupNextScript(mList.GetNumEntries() - 1, false);
+        if (mState == 3) {
+            bool ending;
+            if (!IsVideo(&mList[0])) {
+                ending = mpNISEngine->GetRequestPlayerByReqHandle(mList[0].scriptHandle)->IsStopping();
+            } else {
+                ending = mpNISEngine->IsVideoOnLastFrame();
+            }
+            if (ending) {
+                WaitOnPendingNextScript();
+            }
+        }
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00276198);
+INCLUDE_ASM("scripter/ssxscriptengine", TransferFromNISList__8tNISListP8tNISList);
+#ifdef SKIP_ASM
+// Appends the other list's entries to this one and resets the other list; false if it is playing.
+int tNISList::TransferFromNISList(tNISList* from)
+{
+    int count = mList.GetNumEntries();
+    if (from->mState == 3) {
+        return 0;
+    }
+    if (from->mList.GetNumEntries() != 0) {
+        tNISListEntry entry;
+        while (from->mList.RemoveFromHead(&entry)) {
+            mList.AddToTail(entry);
+        }
+        from->Reset(true);
+        if (mState != 0 && mNextPendingScriptIndex < 0) {
+            mNextPendingScriptIndex = SetupNextScript(count, false);
+        }
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", ReadyList__8tNISListQ28tNISList12ePlayOnReady);
 #ifdef SKIP_ASM
@@ -259,6 +380,85 @@ int tNISList::GetLength()
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", Update__8tNISList);
+#ifdef SKIP_ASM
+void tNISList::Update()
+{
+    if (mState == 1) {
+        CheckOnLoading();
+        return;
+    }
+    if (mState == 2) {
+        if (mPlayOnReady != kePlayOnReady_No) {
+            Play(mPlayOnReady == kePlayOnReady_YesWithTransitionIn, false);
+            mPlayOnReady = kePlayOnReady_No;
+        }
+    }
+    if (mState != 3 || mNumPause != 0) {
+        return;
+    }
+    if (mInScriptTransition) {
+        tNISListEntry* entry = &mList[0];
+        cTransitionMan* transition = SSXApp->Game->getTransitionMan(0);
+        if (mTransitionWaitFrames != 0) {
+            if (--mTransitionWaitFrames == 0) {
+                if (!mIsStartTransition) {
+                    PlayNextScriptOnAvailable();
+                    return;
+                }
+                if (!IsVideo(entry)) {
+                    mpNISEngine->ResumeScript(entry->scriptHandle);
+                } else {
+                    mpNISEngine->PlayVideo();
+                }
+            }
+        }
+        if (!transition->IsTransitionActive() && mTransitionWaitFrames == 0) {
+            mIsStartTransition = false;
+            mInScriptTransition = false;
+        }
+    }
+    if (mPausedOnNextScriptLoading) {
+        tNISListEntry* entry = &mList[mNextPendingScriptIndex];
+        bool ready;
+        if (!IsVideo(entry)) {
+            ready = mpNISEngine->GetRequestState(mList[mNextPendingScriptIndex].scriptHandle) == 2;
+        } else {
+            ready = entry->scriptHandle >= 0;
+        }
+        if (ready) {
+            DoPause(false, true);
+            PlayNextScript();
+        }
+        return;
+    }
+    if (mDoSkip != 0) {
+        if (--mDoSkip == 0) {
+            if (mInScriptTransition) {
+                SSXApp->Game->getTransitionMan(0)->EndTransition();
+                mIsStartTransition = false;
+                mInScriptTransition = false;
+                mTransitionWaitFrames = 0;
+            }
+            PlayNextScriptOnAvailable();
+            return;
+        }
+    }
+    tNISListEntry* entry = &mList[0];
+    bool done = false;
+    if (!IsVideo(entry)) {
+        if (mpNISEngine->GetRequestState(entry->scriptHandle) == 2 ||
+            mpNISEngine->IsRequestPlaybackEnding(entry->scriptHandle)) {
+            done = true;
+        }
+    } else if (mpNISEngine->IsVideoOnLastFrame()) {
+        DoTransitionToNext();
+        done = true;
+    }
+    if (done) {
+        PlayNextScriptOnAvailable();
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", DoSkip__8tNISList);
 #ifdef SKIP_ASM
@@ -520,8 +720,146 @@ void tNISList::PlayNextScript()
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", DoTransitionToNext__8tNISList);
+#ifdef SKIP_ASM
+// Starts the transition out of the playing entry: a script's comes from its header (frames at 60 Hz), a
+// video's from its record. Returns whether a transition to the next entry is now running.
+bool tNISList::DoTransitionToNext()
+{
+    if (mInScriptTransition) {
+        if (mIsStartTransition) {
+            SSXApp->Game->getTransitionMan(0)->EndTransition();
+            return false;
+        }
+        return true;
+    }
+    tNISListEntry* entry = &mList[0];
+    if (!IsVideo(entry)) {
+        tSSXScriptHeader* header = GetSSXScriptHeader(ScriptEngine->GetRequestPlayerByReqHandle(entry->scriptHandle));
+        cTransitionMan* transition = SSXApp->Game->getTransitionMan(0);
+        if (transition->IsTransitionActive()) {
+            transition->EndTransition();
+        }
+        if (header->endFadeToTransitionFrames + header->endHoldTransitionFrames + header->endFadeFromTransitionFrames > 0) {
+            if (header->endTransitionType != 7) {
+                cTransitionObj* transitionIn =
+                    mpNISEngine->MakeTransitionObject(header->endTransitionType, header->endTransitionColour);
+                if (transitionIn == 0) {
+                    return false;
+                }
+                cTransitionObj* transitionOut =
+                    mpNISEngine->MakeTransitionObject(header->endTransitionType, header->endTransitionColour);
+                transition->StartTransition(eTransitionInitiator_NIS, transitionIn, transitionOut,
+                                            header->endFadeToTransitionFrames * (1.0f / 60.0f),
+                                            header->endHoldTransitionFrames * (1.0f / 60.0f),
+                                            header->endFadeFromTransitionFrames * (1.0f / 60.0f), false, 0);
+                mTransitionWaitFrames = header->endFadeToTransitionFrames + header->endHoldTransitionFrames;
+            } else {
+                transition->StartTransitionScreenGrab(eTransitionInitiator_NIS,
+                                                      ScriptEngine->MakeTransitionObject(7, header->endTransitionColour),
+                                                      header->endFadeToTransitionFrames * (1.0f / 60.0f), 0);
+                mTransitionWaitFrames = 0;
+            }
+            if (mTransitionWaitFrames > 0) {
+                mIsStartTransition = false;
+                mInScriptTransition = true;
+            }
+        }
+    } else {
+        const tVideoDB* video = GetVideoDBRecord(entry);
+        cTransitionMan* transition = SSXApp->Game->getTransitionMan(0);
+        if (transition->IsTransitionActive()) {
+            transition->EndTransition();
+        }
+        if (video->transitionOutTime > 0.0f) {
+            if (video->transitionOut != 7) {
+                transition->StartTransitionOut(eTransitionInitiator_NIS,
+                                               mpNISEngine->MakeTransitionObject(video->transitionOut, video->transitionColour),
+                                               video->transitionOutTime);
+                mTransitionWaitFrames = 0;
+            } else {
+                transition->StartTransitionScreenGrab(eTransitionInitiator_NIS,
+                                                      ScriptEngine->MakeTransitionObject(7, video->transitionColour),
+                                                      video->transitionOutTime, 0);
+                mTransitionWaitFrames = 0;
+            }
+        }
+    }
+    return mInScriptTransition;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", DoPause__8tNISListbT1);
+#ifdef SKIP_ASM
+// Pauses or resumes the playing entry (and the cut scene's transitions). Pauses nest, except the one for a
+// next script that is still loading, which is a flag of its own.
+void tNISList::DoPause(bool pauseList, bool isPauseOnLoading)
+{
+    if (mState != 3) {
+        return;
+    }
+    if (!isPauseOnLoading) {
+        int numPause = mNumPause;
+        if (pauseList) {
+            mNumPause = numPause + 1;
+            if (numPause != 0) {
+                return;
+            }
+        } else {
+            if (numPause <= 0) {
+                return;
+            }
+            if (--mNumPause != 0) {
+                return;
+            }
+        }
+        if (mPausedOnNextScriptLoading) {
+            return;
+        }
+    } else {
+        if (mPausedOnNextScriptLoading == pauseList) {
+            return;
+        }
+        mPausedOnNextScriptLoading = pauseList;
+        if (mNumPause != 0) {
+            return;
+        }
+    }
+    if (pauseList) {
+        tNISListEntry* entry = &mList[0];
+        if (!IsVideo(entry)) {
+            int state = mpNISEngine->GetRequestState(entry->scriptHandle);
+            if (state >= 3 && state <= 5) {
+                mpNISEngine->PauseScript(entry->scriptHandle);
+            }
+        } else {
+            mpNISEngine->PauseVideo(true);
+        }
+        if (mIsCutSceneHandler) {
+            SSXApp->Game->CutSceneTransitionMan->Pause(true);
+            cTransitionMan* transition = SSXApp->Game->getTransitionMan(0);
+            if (transition->IsTransitionActive()) {
+                transition->PauseTransition(true);
+            }
+        }
+    } else {
+        tNISListEntry* entry = &mList[0];
+        if (!IsVideo(entry)) {
+            if (mpNISEngine->GetRequestState(entry->scriptHandle) == 5) {
+                mpNISEngine->ResumeScript(entry->scriptHandle);
+            }
+        } else {
+            mpNISEngine->PauseVideo(false);
+        }
+        if (mIsCutSceneHandler) {
+            SSXApp->Game->CutSceneTransitionMan->Pause(false);
+            cTransitionMan* transition = SSXApp->Game->getTransitionMan(0);
+            if (transition->IsTransitionActive()) {
+                transition->PauseTransition(false);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsVideo__8tNISListP13tNISListEntry);
 #ifdef SKIP_ASM
@@ -654,6 +992,23 @@ void cSSXScriptEngine::ForceEndScriptsAll()
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", ForcePlayUpdate__16cSSXScriptEnginei);
+#ifdef SKIP_ASM
+// After the base update, each view's camera manager is updated if the player uses its object.
+bool cSSXScriptEngine::ForcePlayUpdate(int requestHandle)
+{
+    bool updated = cBXScriptEngine::ForcePlayUpdate(requestHandle);
+    if (updated) {
+        for (int i = 0; i < 2; i++) {
+            cScriptObjCameraManager* manager = &mObjectCameraManager[i];
+            int objID = manager->mObjID;
+            if (IsObjInUseByPlayer(objID, GetRequestPlayerByReqHandle(requestHandle)->mID)) {
+                manager->Update();
+            }
+        }
+    }
+    return updated;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AsyncLoadTrack__16cSSXScriptEngine);
 
@@ -936,6 +1291,32 @@ int cSSXScriptEngine::RequestScriptByCategory(eSSXScriptCategory category, int m
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", RequestScriptByIndex__16cSSXScriptEngineiiii);
+#ifdef SKIP_ASM
+// Requests one script, set up for the given characters (an AI index out of range becomes -1).
+int cSSXScriptEngine::RequestScriptByIndex(int scriptIndex, int mainCharAIIndex, int supportChar0AIIndex,
+                                           int supportChar1AIIndex)
+{
+    int numRiders = SSXApp->Game->AI->NumberOfRidersAllocated;
+    if (mainCharAIIndex < 0 || mainCharAIIndex >= numRiders) {
+        mainCharAIIndex = -1;
+    }
+    if (supportChar0AIIndex < 0 || supportChar0AIIndex >= numRiders) {
+        supportChar0AIIndex = -1;
+    }
+    if (supportChar1AIIndex < 0 || supportChar1AIIndex >= numRiders) {
+        supportChar1AIIndex = -1;
+    }
+    tSSXScriptSetupInfo* info = AllocScriptSetupInfo();
+    info->mainCharAIIndex = mainCharAIIndex;
+    info->supportChar0AIIndex = supportChar0AIIndex;
+    info->supportChar1AIIndex = supportChar1AIIndex;
+    int handle = RequestAnimationScript(scriptIndex, info);
+    if (handle < 0) {
+        ReleaseScriptSetupInfo(info);
+    }
+    return handle;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_002796B8);
 
@@ -1299,6 +1680,32 @@ int cSSXScriptEngine::GetBankNumberByDataIdentifier(int dataIdentifier, int star
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", ProcessAsyncLoadScriptBankComplete__16cSSXScriptEnginei);
+#ifdef SKIP_ASM
+// A bank's file has loaded: attaches it, or frees the slot if nothing was read.
+void cSSXScriptEngine::ProcessAsyncLoadScriptBankComplete(int asyncHandle)
+{
+    for (int i = 0; i < 10; i++) {
+        tSSXScriptBankInfo* bank = &mScriptDataBanks[i];
+        if (bank->asyncHandle == asyncHandle) {
+            void* data;
+            int size;
+            ASYNCFILE_release(asyncHandle, &data, &size);
+            mNumAsyncs--;
+            if (size == 0) {
+                bank->Clear();
+            } else {
+                char name[0x80];
+                sprintf(name, "async%08d", bank->dataIdentifier);
+                bank->asyncHandle = 0;
+                mAttachingBank = i;
+                bank->dataBankHandle = AttachData(name, data, size);
+                mAttachingBank = 10;
+            }
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", ProcessAsyncLoadTrackTableComplete__16cSSXScriptEnginei);
 #ifdef SKIP_ASM
