@@ -1270,6 +1270,75 @@ void cScriptPlayerMain::Resume()
 #endif
 
 INCLUDE_ASM("inseq/inseq", UpdateFrame__17cScriptPlayerMain);
+#ifdef SKIP_ASM
+// Advances one frame, or carries out a pending jump to a frame or a pending number of single steps.
+void cScriptPlayerMain::UpdateFrame()
+{
+    bool update = true;
+    if (mJumpFrame >= 0) {
+        int target = mJumpFrame;
+        mJumpFrame = -1;
+        int length = GetScriptLength();
+        int numPaused = mNumPaused;
+        mNumPaused = 0;
+        if (mLoopScript) {
+            target = target % length;
+        }
+        float targetFrame = target;
+        if (mPlayState == 1) {
+            DoUpdateFrame();
+        }
+        if (targetFrame != mCurrFrame) {
+            if (targetFrame < mCurrFrame) {
+                Stop();
+                Play();
+                DoUpdateFrame();
+            }
+            float one = 1.0f;
+            float frame = mCurrFrame;
+            float fraction = static_cast<int>(frame) + 1 - frame;
+            float speed = mPlaySpeed;
+            if (fraction < one) {
+                mPlaySpeed = fraction;
+                DoUpdateFrame();
+            }
+            mPlaySpeed = one;
+            while (IsPlaying() && mCurrFrame < targetFrame) {
+                DoUpdateFrame();
+            }
+            mPlaySpeed = speed;
+        }
+        if (IsPlaying()) {
+            mNumPaused = numPaused;
+        }
+        update = false;
+    }
+    if (mNumSteps != 0) {
+        int steps = mNumSteps;
+        int numPaused = mNumPaused;
+        mNumSteps = 0;
+        mNumPaused = 0;
+        if (IsPlaying()) {
+            do {
+                DoUpdateFrame();
+                steps--;
+                if (!IsPlaying()) {
+                    goto stopped;
+                }
+            } while (steps != 0);
+            mNumPaused = numPaused;
+        }
+    stopped:
+        if (!IsPaused()) {
+            Pause();
+        }
+        update = false;
+    }
+    if (update) {
+        DoUpdateFrame();
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", SetUserData__17cScriptPlayerMainPv);
 #ifdef SKIP_ASM
