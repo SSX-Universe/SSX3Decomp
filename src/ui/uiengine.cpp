@@ -7,6 +7,9 @@
 #include "ui/uisound.h"
 #include "ui/uitext.h"
 #include "filesys.h"
+#include <string.h>
+#include "realmem.h"
+#include "shape.h"
 #include <stdio.h>
 
 INCLUDE_ASM("ui/uiengine", UIAsciiToUnicode__FPUsPCc);
@@ -105,6 +108,39 @@ cUITextureBank::~cUITextureBank()
 #endif
 
 INCLUDE_ASM("ui/uiengine", setData__14cUITextureBankPCcPc);
+#ifdef SKIP_ASM
+// Loads the images of <name>_1.ssh as textures, then makes one element per entry of the texture table.
+void cUITextureBank::setData(const char* pFileName, char* pData)
+{
+    char fileName[100];
+    sprintf(fileName, "%s_1.ssh", pFileName);
+    char* file = FILE_loadpack(fileName, 0x3000100);
+    mNumTextureIDs = INLINESHAPE_count(file);
+    mpTexturesIDs = new ("UITextureIDs", 0, 0) int[mNumTextureIDs];
+    memset(mpTexturesIDs, 0xFF, mNumTextureIDs * 4);
+    for (int i = 0; i < mNumTextureIDs; i++) {
+        SHAPE* shape = static_cast<SHAPE*>(INLINESHAPE_pointer(file, i));
+        if (shape) {
+            mpTexturesIDs[i] = cGraphicsMan::TheGraphicsMan->AddTexture(shape, "UITPage",
+                                                                        static_cast<eGMTexLockType>(0), true, -1);
+        }
+    }
+    MEM_free(file);
+    mpTextureTableHeader = reinterpret_cast<tUITextureTableHeader*>(pData);
+    tUnknownUITextureEntry* entry = reinterpret_cast<tUnknownUITextureEntry*>(mpTextureTableHeader + 1);
+    mNumElements = mpTextureTableHeader->mNumEntries;
+    mpElements = new ("UITextureELs", 0, 0) cTextureElement[mNumElements];
+    memset(mpElements, 0xFF, mNumElements * 4);
+    for (int j = 0; j < mNumElements; j++, entry++) {
+        mpElements[j].mTop = entry->mTop;
+        mpElements[j].mLeft = entry->mLeft;
+        mpElements[j].mBottom = entry->mBottom;
+        mpElements[j].mRight = entry->mRight;
+        mpElements[j].mHashID = entry->mHashID;
+        mpElements[j].mSourceShape = mpTexturesIDs[entry->mShape];
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uiengine", getElementByHashname__14cUITextureBankUi);
 #ifdef SKIP_ASM
