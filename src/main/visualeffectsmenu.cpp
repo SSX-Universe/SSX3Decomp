@@ -305,9 +305,21 @@ INCLUDE_ASM("main/visualeffectsmenu", __14cPathArrowMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", cVisualEffectsMainMenu_cVisualEffectsMainMenu);
 
-INCLUDE_ASM("main/visualeffectsmenu", func_0024D690);
+INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__22cVisualEffectsMainMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cVisualEffectsMainMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
-INCLUDE_ASM("main/visualeffectsmenu", func_0024D6B0);
+INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__22cVisualEffectsMainMenu);
+#ifdef SKIP_ASM
+void cVisualEffectsMainMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", func_0024D6D0);
 
@@ -336,12 +348,36 @@ INCLUDE_ASM("main/visualeffectsmenu", func_0024E8D8);
 INCLUDE_ASM("main/visualeffectsmenu", func_0024F6C0);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__18cRenderTogglesMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cRenderTogglesMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__18cRenderTogglesMenu);
+#ifdef SKIP_ASM
+void cRenderTogglesMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__22cVisualEffectsTestMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cVisualEffectsTestMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__22cVisualEffectsTestMenu);
+#ifdef SKIP_ASM
+void cVisualEffectsTestMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_11cPlantsMenu);
 
@@ -354,48 +390,150 @@ void cPlantsMenu::onGainFocus(cMenuSys* menuSys)
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__11cPlantsMenu);
+#ifdef SKIP_ASM
+void cPlantsMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__14cLightGlowMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cLightGlowMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__14cLightGlowMenu);
+#ifdef SKIP_ASM
+void cLightGlowMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__13cDepthFogMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cDepthFogMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__13cDepthFogMenu);
+#ifdef SKIP_ASM
+void cDepthFogMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_14cHeightFogMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__14cHeightFogMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cHeightFogMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__14cHeightFogMenu);
+#ifdef SKIP_ASM
+void cHeightFogMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_17cDetailSystemMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__17cDetailSystemMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cDetailSystemMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__17cDetailSystemMenu);
+#ifdef SKIP_ASM
+void cDetailSystemMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_18cShellRendererMenu);
 
-INCLUDE_ASM("main/visualeffectsmenu", func_0024FC80);
+INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__18cShellRendererMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cShellRendererMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
-INCLUDE_ASM("main/visualeffectsmenu", func_0024FCA0);
+INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__18cShellRendererMenu);
+#ifdef SKIP_ASM
+void cShellRendererMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__15cScreenTintMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cScreenTintMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__15cScreenTintMenu);
+#ifdef SKIP_ASM
+void cScreenTintMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_11cShadowMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__11cShadowMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cShadowMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__11cShadowMenu);
+#ifdef SKIP_ASM
+void cShadowMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_16cSnowSurfaceMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__16cSnowSurfaceMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cSnowSurfaceMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__16cSnowSurfaceMenu);
+#ifdef SKIP_ASM
+void cSnowSurfaceMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__15cBoardTrailMenuP8cMenuSys);
 #ifdef SKIP_ASM
@@ -416,12 +554,36 @@ void cBoardTrailMenu::onLoseFocus()
 INCLUDE_ASM("main/visualeffectsmenu", _$_10cFlagsMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__10cFlagsMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cFlagsMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
-INCLUDE_ASM("main/visualeffectsmenu", func_0024FFB0);
+INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__10cFlagsMenu);
+#ifdef SKIP_ASM
+void cFlagsMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__21cPowerUpFXTogglesMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cPowerUpFXTogglesMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__21cPowerUpFXTogglesMenu);
+#ifdef SKIP_ASM
+void cPowerUpFXTogglesMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__20cSnowfallTogglesMenuP8cMenuSys);
 #ifdef SKIP_ASM
@@ -440,18 +602,54 @@ void cSnowfallTogglesMenu::onLoseFocus()
 #endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__18cSplashTogglesMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cSplashTogglesMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__18cSplashTogglesMenu);
+#ifdef SKIP_ASM
+void cSplashTogglesMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", _$_9cTubeMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__9cTubeMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cTubeMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__9cTubeMenu);
+#ifdef SKIP_ASM
+void cTubeMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__14cPathArrowMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cPathArrowMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__14cPathArrowMenu);
+#ifdef SKIP_ASM
+void cPathArrowMenu::onLoseFocus()
+{
+    cMenu::onLoseFocus();
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", func_002501A8);
 

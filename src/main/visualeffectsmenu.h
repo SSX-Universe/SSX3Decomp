@@ -40,6 +40,7 @@ public:
     cPlantsMenu();
     virtual ~cPlantsMenu();
     virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
     /* 0x14C */ cSpaceMenuItem SpaceItem;
@@ -62,6 +63,8 @@ class cFlagsMenu : public cMenu {
 public:
     cFlagsMenu();
     virtual ~cFlagsMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
     /* 0x14C */ cSpaceMenuItem SpaceItem;
@@ -74,6 +77,8 @@ class cHeightFogMenu : public cMenu {
 public:
     cHeightFogMenu();
     virtual ~cHeightFogMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
     /* 0x14C */ cSpaceMenuItem SpaceItem;
@@ -87,6 +92,8 @@ class cTubeMenu : public cMenu {
 public:
     cTubeMenu();
     virtual ~cTubeMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
     /* 0x14C */ cSpaceMenuItem SpaceItem;
@@ -103,6 +110,8 @@ class cSnowSurfaceMenu : public cMenu {
 public:
     cSnowSurfaceMenu();
     virtual ~cSnowSurfaceMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
     /* 0x14C */ cSpaceMenuItem SpaceItem;
@@ -120,6 +129,8 @@ class cShadowMenu : public cMenu {
 public:
     cShadowMenu();
     virtual ~cShadowMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
     /* 0x14C */ cSpaceMenuItem SpaceItem;
@@ -139,6 +150,8 @@ class cDetailSystemMenu : public cMenu {
 public:
     cDetailSystemMenu();
     virtual ~cDetailSystemMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
     /* 0x14C */ cSpaceMenuItem SpaceItem;
@@ -159,6 +172,8 @@ class cDepthFogMenu : public cMenu {
 public:
     cDepthFogMenu();
     virtual ~cDepthFogMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
     /* 0x14C */ cSpaceMenuItem SpaceItem;
@@ -177,6 +192,8 @@ class cShellRendererMenu : public cMenu {
 public:
     cShellRendererMenu();
     virtual ~cShellRendererMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
     /* 0x14C */ cSpaceMenuItem SpaceItem;
@@ -189,6 +206,63 @@ public:
     /* 0x284 */ cFloatMenuItem DepthScaleItem;
     /* 0x2B8 */ cFloatMenuItem DepthBrightnessItem;
     /* 0x2EC */ cIntMenuItem MaxShellsItem;
+};
+
+// Debug menu pages whose members are not declared yet.
+class cVisualEffectsMainMenu : public cMenu {
+public:
+    virtual ~cVisualEffectsMainMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
+};
+
+class cRenderTogglesMenu : public cMenu {
+public:
+    virtual ~cRenderTogglesMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
+};
+
+class cVisualEffectsTestMenu : public cMenu {
+public:
+    virtual ~cVisualEffectsTestMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
+};
+
+class cLightGlowMenu : public cMenu {
+public:
+    virtual ~cLightGlowMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
+};
+
+class cScreenTintMenu : public cMenu {
+public:
+    virtual ~cScreenTintMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
+};
+
+class cSplashTogglesMenu : public cMenu {
+public:
+    virtual ~cSplashTogglesMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
+};
+
+class cPowerUpFXTogglesMenu : public cMenu {
+public:
+    virtual ~cPowerUpFXTogglesMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
+};
+
+class cPathArrowMenu : public cMenu {
+public:
+    virtual ~cPathArrowMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onLoseFocus();
 };
 
 #endif /* MAIN_VISUALEFFECTSMENU_H */
