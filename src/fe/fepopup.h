@@ -64,7 +64,15 @@ public:
     tPopupElement* getPopupOptionNames(int index);
     tConfirmElement* getPopupConfirmation(int index);
     void clear(); // PSP name
+    void setPopupOptionNames(int index, const char* name);
+    void setPopupOptionNames(int index, const unsigned short* name);
     void setPopupOptionNames(int index, unsigned int stringID);
+    void setPopupOptionNames(int index, const tPopupElement* element);
+    void setPopupConfirmation(int index, const char* message, int defaultOption);
+    void setPopupConfirmation(int index, const unsigned short* message, int defaultOption);
+    void clearPopupConfirmation(int index);
+    void setPopupConfirmation(int index, unsigned int stringID, int defaultOption);
+    void setPopupConfirmation(int index, const tConfirmElement* element);
     void setPopupType(int type) { meType = type; }
     void setDefaultOption(int option) { miDefaultOption = option; }
     void setPassUpdate(bool passUpdate) { mbPassUpdate = passUpdate; }
@@ -114,6 +122,7 @@ public:
     void setCost(int cost) { mCost = cost; }
     void setCash(int cash) { mMoney = cash; }
     void setCreditsLeft(int credits) { mCreditsLeft = credits; }
+    void initBuyReward(int kind, const char* name, int cost, int cash); // PSP name
     void initBuySongByCredit(const char* name, int credits);
     void initBuySong(const char* name, int cost, int cash);
     void func_001CAB10(const char* name, int cost, int cash); // buying an equipment item
@@ -147,6 +156,7 @@ public:
     virtual ~cUIStateBuyPopup();
     cUIStateBuyPopup(cUIEngine* engine, cUIState* parentState, char userNum);
     virtual void onCreateScreen();
+    virtual void onWidgetCreate(cUIThing* widget);
     void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event);
     void initBuyTrick(const char* name, int cost, int cash);
@@ -180,6 +190,12 @@ public:
     void setPopupMessage(cPopupInfo* pInfo);
     void setTextObjectSize(t3Vector& size);
     void adjustMenuPosition();
+    void SetTextObjectsVisibility(bool visible); // PSP name
+    int getCurrentlySelected();       // PSP name
+    void func_001CA0F0(int index, bool isStatic); // see docs/unnamed_symbols.md
+    void func_001C8EF0(tPopupElement* element, t3Vector& size, float margin, bool flag); // see docs/unnamed_symbols.md
+    void getStringSize(cUIText* text, const char* string, tRect* rect);
+    void getStringSize(cUIText* text, const unsigned short* string, tRect* rect);
     void getTextBoxWrapSize(tPopupElement* element, t3Vector& size, float margin, bool flag);
     // Wraps a string into text and adds its height to size.
     void getTextBoxWrapSize(cUIText* text, const unsigned short* string, t3Vector& size);

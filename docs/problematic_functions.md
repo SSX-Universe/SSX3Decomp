@@ -654,3 +654,10 @@ a separate dot-ratio local, a 0.0f local, and keeping the projection in one vari
 ## fe/festateruleselect: the bragging rights "waiting" frames (`onGainFocus__22cFEStateBraggingRightsP8cUIState` 93.78%, `func_00194080__22cFEStateBraggingRights` 88.70%)
 
 Same calls; only the branches around the two tests (player 1 confirmed and player 2 not, then the reverse) differ. Tried: else-if, two separate ifs (best), an early return, nested ifs and an inline helper that plays a frame by label.
+## fe/fepopup: `getCurrentlySelected__12cScreenPopup` (94.17%), `getTextBoxSize__12cScreenPopupP7cUITextPCUsR8t3Vector` (90.46%)
+
+- getCurrentlySelected: only the register of the selected index differs. Retail loads it into a1, the menu pointer
+  register; ours uses v0. Tried a local (unsigned char or int), a ternary and the opposite branch order.
+- getTextBoxSize(wide string): same logic as the char overload, which matches. Retail keeps the write pointer into
+  the line in a saved register and loads 0xD each time; ours hoists 0xD instead. An explicit write pointer gets
+  91.25% but not a match.
