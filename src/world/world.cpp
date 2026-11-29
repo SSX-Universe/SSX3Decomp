@@ -82,7 +82,7 @@ void cWorld::update()
 }
 #endif
 
-INCLUDE_ASM("world/world", func_003A6948);
+INCLUDE_ASM("world/world", isValidMap__6cWorldPCciPQ26cWorld17tWorldSectionScan);
 
 INCLUDE_ASM("world/world", load__6cWorldPCcPQ24nash4Nash);
 #ifdef SKIP_ASM

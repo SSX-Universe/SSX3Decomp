@@ -10,6 +10,13 @@
 #include "render/graphicsman.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"
+#include "bx/bigfile.h"
+#include "bx/bxstring.h"
+
+// "data/worlds/" (retail rodata, shared with other functions here).
+extern const char D_0045CE20[];
+// ".big", in retail small data (shared, so not a literal here).
+extern const char D_004A1298[];
 
 INCLUDE_ASM("fe/debugfe", testWCBAMStartLocation__13cTrackFileMan13eBELocationID);
 #ifdef SKIP_ASM
@@ -177,6 +184,50 @@ void cTrackFileMan::scanLocations()
 INCLUDE_ASM("fe/debugfe", func_0017A830);
 
 INCLUDE_ASM("fe/debugfe", checkLocation__13cTrackFileManiPQ26cWorld17tWorldSectionScanPCc);
+#ifdef SKIP_ASM
+bool cTrackFileMan::checkLocation(int count, cWorld::tWorldSectionScan* sections, const char* bigFile)
+{
+    bool unlisted = false;
+    int i = 0;
+    for (; i < count; i++) {
+        bool found = false;
+        for (int j = 0; j < NumLocations; j++) {
+            if (strcasecmp(sections[i].sectionName, LocationInfo[j].File) == 0 &&
+                strcasecmp(bigFile, LocationInfo[j].BigFile) == 0) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            unlisted = true;
+            break;
+        }
+    }
+    if (!unlisted) {
+        return false;
+    }
+
+    cBXString path = D_0045CE20 + cBXString(bigFile);
+    cBigFile big(path + D_004A1298, 0x100);
+    bool valid = cWorld::isValidMap(path, count, sections);
+    if (!valid) {
+        return false;
+    }
+    // Clear the sections the list already has.
+    for (int k = 0; k < count; k++) {
+        if (sections[k].bFound) {
+            for (int j = 0; j < NumLocations; j++) {
+                if (strcasecmp(sections[k].sectionName, LocationInfo[j].File) == 0 &&
+                    strcasecmp(bigFile, LocationInfo[j].BigFile) == 0) {
+                    sections[k].bFound = false;
+                    break;
+                }
+            }
+        }
+    }
+    return valid;
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", __14cBackgroundMan);
 #ifdef SKIP_ASM
