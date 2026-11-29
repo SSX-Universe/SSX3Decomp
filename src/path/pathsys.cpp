@@ -17,6 +17,32 @@ INCLUDE_ASM("path/pathsys", func_0026A9B0__C5cPathRC8t4Vector);
 INCLUDE_ASM("path/pathsys", func_0026AA80);
 
 INCLUDE_ASM("path/pathsys", getPathPos__C5cPathfPb);
+#ifdef SKIP_ASM
+// Walks the segments until the distance falls inside one. Past the end it returns the last point, and clears
+// the flag.
+t4Vector cPath::getPathPos(float distance, bool* flag) const
+{
+    t4Vector pos(Start, 1.0f);
+    if (flag) {
+        *flag = true;
+    }
+    for (int i = 0;; i++) {
+        const tPathNode* node = &Nodes[i];
+        if (i == NumNodes) {
+            if (flag) {
+                *flag = false;
+            }
+            return pos;
+        }
+        float len = node->Len;
+        if (distance < len) {
+            return pos + t4Vector(node->Dir, 0.0f) * distance;
+        }
+        distance -= len;
+        pos += t4Vector(node->Dir, 0.0f) * len;
+    }
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", getLength__C5cPath);
 #ifdef SKIP_ASM

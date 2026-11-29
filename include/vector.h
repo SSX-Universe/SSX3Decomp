@@ -100,6 +100,15 @@ struct __attribute__((aligned(16))) t4Vector {
         w = w_;
     }
 
+    // PSP t4Vector::t4Vector(const t3vect&, float)
+    t4Vector(const t3Vector& v, float w_)
+    {
+        x = v.x;
+        y = v.y;
+        z = v.z;
+        w = w_;
+    }
+
     t4Vector(float x_, float y_, float z_, float w_)
     {
         x = x_;
