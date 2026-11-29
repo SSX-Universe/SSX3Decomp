@@ -9,6 +9,7 @@ class cFEStateLodge : public cFEState {
 public:
     virtual ~cFEStateLodge();
     virtual void onCreateScreen();
+    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 
     // PSP names; the PS2 bools are 4 bytes.
