@@ -2,6 +2,7 @@
 #define FE_FEPOPUP_H
 
 #include "common.h"
+#include "fe/festate.h"
 #include "bx/bxstring.h"
 #include "ui/uistate.h"
 #include "vector.h"
@@ -131,8 +132,9 @@ public:
     /* 0x1C */ tPopupElement mQuestion;
 };
 
-class cUIStateBuyPopup : public cUIState {
+class cUIStateBuyPopup : public cFEState {
 public:
+    virtual ~cUIStateBuyPopup();
     cUIStateBuyPopup(cUIEngine* engine, cUIState* parentState, char userNum);
     virtual void onCreateScreen();
     void onWidgetEvent(cUIThing* widget, unsigned int event);

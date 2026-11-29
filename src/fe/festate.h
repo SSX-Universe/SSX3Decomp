@@ -13,6 +13,7 @@ protected:
 public:
     cFEState(cUIEngine* engine) : cUIState(engine) {}
     virtual ~cFEState() {} // inline: derived destructors expand it
+    cFEState(cUIEngine* engine, cUIState* parentState) : cUIState(engine, parentState) {}
     virtual void onGainFocus(cUIState* state);
     virtual void onLoseFocus(cUIState* state);
 };

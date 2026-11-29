@@ -692,7 +692,7 @@ void cBuyPopupInfo::func_001CAB10(const char* name, int cost, int cash)
 INCLUDE_ASM("fe/fepopup", __16cUIStateBuyPopupP9cUIEngineP8cUIStatec);
 #ifdef SKIP_ASM
 cUIStateBuyPopup::cUIStateBuyPopup(cUIEngine* engine, cUIState* parentState, char userNum)
-    : cUIState(engine, parentState)
+    : cFEState(engine, parentState)
 {
     mHashName = 7;
     mUserNum = userNum;
