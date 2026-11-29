@@ -17,8 +17,74 @@
 #include "be/be.h"
 #include "be/beintnewrace.h"
 #include "be/beintnetwork.h"
+#include "sound/audiointerface.h"
+#include "sound/ssxaudio.h"
+#include <string.h>
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVTemplate_PauseMenu);
+#ifdef SKIP_ASM
+// The menu entry texts by option, and the entry the menu was last on (both unnamed).
+extern const char* D_00441BC0[];
+extern unsigned char D_004A2468;
+
+void cOVTemplate_PauseMenu::onCreateScreen()
+{
+    mHashName = GetHashValue32("cOVTemplate_PauseMenu");
+    UnknownC0 = getEngine()->addScreenByHashName(this, GetHashValue32("31paus_freeride"), 0);
+    if (UnknownC0) {
+        UnknownC0->playFrame(0, cUIThread::kTHREAD_PRIMARY);
+    }
+    cOVStateManager::addPDATemplate();
+    cOVState::onCreateScreen();
+
+    char name[2];
+    memset(name, 0, sizeof(name));
+    for (int i = 0; i < 8; i++) {
+        name[0] = '0' + i;
+        cUIThing* entry = UnknownC0->getObjectByHashName(GetHashValue32(name));
+        if (entry) {
+            if (i < mPauseMenuNumOptions) {
+                unsigned int hash = GetHashValue32(D_00441BC0[mPauseMenuOptions[i]]);
+                if (getEngine()->getLocaleInterface()->getStringByHash(hash)) {
+                    static_cast<cUIText*>(entry)->setUnicodeStringByID(hash);
+                } else {
+                    static_cast<cUIText*>(entry)->setAsciiString(D_00441BC0[mPauseMenuOptions[i]]);
+                }
+                entry->setMiscData(mPauseMenuOptions[i]);
+            } else {
+                entry->setVisible(false);
+                entry->setStatic(true);
+            }
+        }
+    }
+
+    mMoveIcons = true;
+    mNewMailAlphaDiff = 0.05f;
+    mNewMailAlpha = 0.0f;
+    mScreenExiting = false;
+    for (int i = 0; i < 14; i++) {
+        UnknownD8[i] = true;
+    }
+    if (SSXApp->getGame()->getCurrentState() == 0xB) {
+        UnknownD8[6] = false;
+    }
+    SSXApp->getBE()->getInterface(kInt_Network);
+    if (!cBENetworkInterface::networkOpt.bIsNetworkGame
+        && (!SSXApp->getGame()->canUserActivatePauseMenu() || SSXApp->getGame()->getControllerUnplugged())) {
+        for (int i = 0; i < 14; i++) {
+            UnknownD8[i] = false;
+            if (i == 1) {
+                UnknownD8[1] = true;
+            }
+        }
+    }
+    cUIThing* menu = UnknownC0->getObjectByHashName(GetHashValue32("Menu"));
+    if (menu) {
+        static_cast<cUIMenu*>(menu)->setSelectedByIndex(D_004A2468);
+    }
+    cAudioInterface::bxAudio()->PauseAudio();
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatepause", onGainTransition__21cOVTemplate_PauseMenub);
 #ifdef SKIP_ASM
