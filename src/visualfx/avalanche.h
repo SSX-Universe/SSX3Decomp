@@ -134,6 +134,7 @@ public:
     virtual void render();
     virtual void init();
     static void writeToReplayFrame(cReplayFramePtr* frame);
+    static void readFromReplayFrame(cReplayFramePtr* frame);
     static tActiveAvalancheNode m_activeNodes[64];
     static tAvalanche* m_avalancheList;
     static tAvalancheNode* m_nodeList[256];

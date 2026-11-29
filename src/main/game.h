@@ -47,6 +47,7 @@ public:
 // The running game. Only the members used by decompiled code are declared.
 class cTransitionMan;
 class cReplay;
+class cReplayFramePtr;
 class cFXLoader;
 class cSplashManager;
 class cSkyBox;
@@ -110,6 +111,16 @@ public:
     bool loseFocus();
     cGame();
     virtual ~cGame();
+    // Slots 2-7 of the retail vtable (0x0047D110) are load, purge, loseFocus, gainFocus, update and render,
+    // which are called directly where decompiled; they're only here to place the two replay virtuals.
+    virtual void unknownSlot2();
+    virtual void unknownSlot3();
+    virtual void unknownSlot4();
+    virtual void unknownSlot5();
+    virtual void unknownSlot6();
+    virtual void unknownSlot7();
+    virtual void writeToReplayFrame(cReplayFramePtr* frame);
+    virtual void readFromReplayFrame(cReplayFramePtr* frame);
     cCamera* getCurrentRenderView();
     void sectionLoaded(unsigned int section);
     void sectionUnloading(unsigned int section);

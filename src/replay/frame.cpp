@@ -9,6 +9,24 @@
 #include "world/worldcache.h"
 #include "util/objectinterface.h"
 #include "object/instancenode.h"
+#include "bx/bxutil.h"
+#include "be/be.h"
+#include "main/ssxapp.h"
+#include "main/game.h"
+#include "ai/ai.h"
+#include "ai/focusbox.h"
+#include "visualfx/avalanche.h"
+#include "wscript/wscriptman.h"
+#include "object/particlenode.h"
+#include "worldpainter/worldpainterman.h"
+
+// Crowd managers (see docs/unnamed_symbols.md) and their replay save and restore.
+extern void* D_004A2A00;
+extern void* D_004A3FF0;
+void func_00229E20(void* manager, cReplayFramePtr* data);
+void func_00229E58(void* manager, cReplayFramePtr* data);
+void func_003441A8(void* manager, cReplayFramePtr* data);
+void func_00344240(void* manager, cReplayFramePtr* data);
 
 INCLUDE_ASM("replay/frame", __12cReplayFrame);
 #ifdef SKIP_ASM
@@ -95,6 +113,31 @@ void cReplay::saveFrame(cReplayFrame* frame, tReplayFrameType type)
 #endif
 
 INCLUDE_ASM("replay/frame", saveFrame__7cReplayP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Writes the whole game state into the block.
+void cReplay::saveFrame(cReplayFramePtr* data)
+{
+    data->writeRewind();
+    unsigned int seed[6];
+    AIgetseed(seed);
+    data->write(reinterpret_cast<const char*>(seed), sizeof(seed));
+    int index = cSortObjNode::ObjNodeSortIndex;
+    data->write(reinterpret_cast<const char*>(&index), sizeof(index));
+    index = cSortObjNode::ObjNodeNoSortIndex;
+    data->write(reinterpret_cast<const char*>(&index), sizeof(index));
+    cBE::getBE()->writeToReplayFrame(data);
+    SSXApp->getGame()->writeToReplayFrame(data);
+    SSXApp->getGame()->getAI()->writeToReplayFrame(data);
+    cAvalanche::writeToReplayFrame(data);
+    cWScriptMan::TheWScriptMan->writeToReplayFrame(data);
+    func_00229E20(D_004A2A00, data);
+    func_003441A8(D_004A3FF0, data);
+    cMultiParticleMan::TheMultiParticleMan->writeToReplayFrame(data);
+    saveBucket(data, 1);
+    saveDeadBucket(data);
+    SSXApp->getGame()->getAI()->getFocusMan()->writeToReplayFrame(data);
+}
+#endif
 
 INCLUDE_ASM("replay/frame", saveBucket__7cReplayP15cReplayFramePtri);
 #ifdef SKIP_ASM
@@ -155,6 +198,40 @@ void cReplay::restoreFrame(cReplayFrame* frame)
 #endif
 
 INCLUDE_ASM("replay/frame", restoreFrame__7cReplayP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Puts the game back to the state saveFrame wrote into the block.
+void cReplay::restoreFrame(cReplayFramePtr* data)
+{
+    TheBucketMan.mergeBucket(1);
+    TheBucketMan.purgeBucket(1);
+    TheBucketMan.purgeBucket(8);
+    cWorld::m_pTheWorld->resetMap();
+    data->readRewind();
+    unsigned int seed[6];
+    data->read(reinterpret_cast<char*>(seed), sizeof(seed));
+    AIsetseed(seed);
+    int index;
+    data->read(reinterpret_cast<char*>(&index), sizeof(index));
+    cSortObjNode::ObjNodeSortIndex = index;
+    data->read(reinterpret_cast<char*>(&index), sizeof(index));
+    cSortObjNode::ObjNodeNoSortIndex = index;
+    cWorldPainterMan::reset();
+    cBE::getBE()->readFromReplayFrame(data);
+    SSXApp->getGame()->readFromReplayFrame(data);
+    SSXApp->getGame()->getAI()->readFromReplayFrame(data);
+    cAvalanche::readFromReplayFrame(data);
+    cWScriptMan::TheWScriptMan->readFromReplayFrame(data);
+    func_00229E58(D_004A2A00, data);
+    func_00344240(D_004A3FF0, data);
+    cMultiParticleMan::TheMultiParticleMan->readFromReplayFrame(data);
+    restoreBucket(1, data);
+    restoreDeadBucket(data);
+    SSXApp->getGame()->getAI()->getFocusMan()->readFromReplayFrame(data);
+    applyBucket(1);
+    SSXApp->getGame()->getAI()->updateOverlapList();
+    SSXApp->getGame()->getViewMan()->updateAll();
+}
+#endif
 
 INCLUDE_ASM("replay/frame", restoreBucket__7cReplayiP15cReplayFramePtr);
 #ifdef SKIP_ASM

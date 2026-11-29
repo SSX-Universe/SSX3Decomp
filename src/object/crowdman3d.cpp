@@ -14,9 +14,9 @@ INCLUDE_ASM("object/crowdman3d", func_003440C8);
 
 INCLUDE_ASM("object/crowdman3d", func_00344138);
 
-INCLUDE_ASM("object/crowdman3d", func_003441A8);
+INCLUDE_ASM("object/crowdman3d", func_003441A8__FPvP15cReplayFramePtr);
 
-INCLUDE_ASM("object/crowdman3d", func_00344240);
+INCLUDE_ASM("object/crowdman3d", func_00344240__FPvP15cReplayFramePtr);
 
 INCLUDE_ASM("object/crowdman3d", func_003442E0);
 
