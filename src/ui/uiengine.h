@@ -70,6 +70,11 @@ public:
 // One texture rectangle in a UI texture bank. Size 0x20.
 class cTextureElement {
 public:
+    cTextureElement()
+        : mSourceShape(-1), mWidth(1.0f), mHeight(1.0f), mTop(0.0f), mLeft(0.0f), mRight(1.0f), mBottom(1.0f)
+    {
+    }
+
     /* 0x00 */ int mSourceShape;
     /* 0x04 */ float mWidth;
     /* 0x08 */ float mHeight;
@@ -80,7 +85,22 @@ public:
     /* 0x1C */ unsigned int mHashID;
 };
 
-struct tUITextureTableHeader;
+// The texture table of a .lui file (PSP name); its entries follow it.
+struct tUITextureTableHeader {
+    /* 0x0 */ unsigned int mNumEntries;
+};
+
+// One texture table entry; no source name.
+struct tUnknownUITextureEntry {
+    /* 0x00 */ unsigned int mHashID;
+    /* 0x04 */ char Unknown04;
+    /* 0x05 */ unsigned char mShape; // which image of the .ssh file
+    /* 0x06 */ char Unknown06[0x2];
+    /* 0x08 */ float mLeft;
+    /* 0x0C */ float mTop;
+    /* 0x10 */ float mRight;
+    /* 0x14 */ float mBottom;
+};
 
 // The start of a loaded .lui file: where its blocks are, from the start of the file.
 struct tUIHeaderBlock {
