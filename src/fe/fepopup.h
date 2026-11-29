@@ -190,7 +190,15 @@ public:
     void setTextString(cBXString& string, const tPopupElement* element);
     void setTextString(cBXString& string, cUIText* text);
 
-    /* 0x048 */ char Unknown048[0x24];
+    /* 0x048 */ cUIThing* mpBackGroundWhite; // PSP cUIVector
+    /* 0x04C */ cUIThing* mpBackGroundRed; // PSP cUIVector
+    /* 0x050 */ cUIThing* mpBackGroundLarge; // PSP cUIVector
+    /* 0x054 */ cUIThing* mpBackGroundLargeOutline; // PSP cUIVector
+    /* 0x058 */ cUIThing* mpBackGroundSmall; // PSP cUIVector
+    /* 0x05C */ cUIThing* mpBackGroundSmallOutline; // PSP cUIVector
+    /* 0x060 */ cUIThing* mpBackGroundShadow; // PSP cUIVector
+    /* 0x064 */ cUIThing* mpBackGroundGreyFade; // PSP cUIVector
+    /* 0x068 */ cUIThing* mpBackGroundBlack; // PSP cUIVector
     /* 0x06C */ cUIMenu* mpMenu;
     /* 0x070 */ cUIGroup* mpButtonGroup;
     /* 0x074 */ cUIText* mpMessageText;
