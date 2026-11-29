@@ -10,6 +10,8 @@ class cAdfDataSource;
 
 // The invalid animation, which unmapped slots hold (unnamed; see docs/unnamed_symbols.md).
 extern tAnimID D_004A5950;
+// The name hashes func_00314D60 compares, set while initMap sorts (see docs/unnamed_symbols.md).
+extern unsigned int* D_004A3E78;
 // The slot names, in slot order.
 extern const char* D_0048CFC0[518];
 // The name returned for an animation that no slot uses.
@@ -25,8 +27,17 @@ struct tUnknownAnimFlags {
     /* 0x8 */ unsigned long Unknown8;
 };
 
+// qsort comparator for GameAnimSort: orders two slot numbers by D_004A3E78's hashes (unnamed; see
+// docs/unnamed_symbols.md).
+int func_00314D60(const void* a, const void* b);
+// A compiled-out printf-style function that returns its first argument (unnamed; see
+// docs/unnamed_symbols.md).
+char* func_003150B8(char* buffer, ...);
+
 class cGameAnimMap {
 public:
+    // Hashes the slot names, sorts the slots by hash and unmaps every slot.
+    void initMap();
     tAnimID getMap(int id) const { return GameAnimMap[id]; }
     // The game anim slot with this name hash, or -1 (binary search of GameAnimSort).
     int lookupGAD(unsigned int hash);
