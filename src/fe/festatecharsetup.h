@@ -11,6 +11,10 @@ class cUIText;
 // build). Only the members used by decompiled code are declared.
 class cFEStateCheatCharSelect : public cFEState {
 public:
+    virtual void onCreateScreen();
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+    // Shows the six pictures that the menu is scrolled to (PSP name).
+    void updateCharWidgets();
     virtual void onWidgetCreate(cUIThing* widget);
 
     /* 0x48 */ cUIThing* mpArrowPrev;
@@ -24,11 +28,42 @@ public:
     /* 0xF4 */ const cTextureElement* mpCharElem[30];
 };
 
-// The uber trick screen. The class name is a placeholder (no PSP symbols); only what decompiled code uses is
-// declared.
+// The character setup screen (PSP and July 17 class name; the PSP derives it from cFEStateChar). Only what
+// decompiled code uses is declared.
+class cFEStateCharSetup : public cFEState {
+public:
+    cFEStateCharSetup(cUIEngine* engine, char userNum);
+    virtual void onDestroyScreen();
+    virtual void onUpdate();
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+    // Unnamed (see docs/unnamed_symbols.md).
+    void func_001831D0(int state);
+    void func_00182EC0();
+
+    /* 0x48 */ int Unknown048;
+    /* 0x4C */ int Unknown04C;
+};
+
+// The rider details screen (PSP class).
+class cFEStateRiderDetail : public cFEStateCharSetup {
+public:
+    cFEStateRiderDetail(cUIEngine* engine, char userNum);
+    virtual void onPreRender2D();
+    virtual void onRender2D();
+    virtual void onUpdate();
+
+    /* 0x50 */ bool Unknown050; // mbCheatCharEnable in the PSP build, by its place
+};
+
+// The uber trick screen (July 17 class name). Only what decompiled code uses is declared.
 class cFEStateUberTrick : public cFEState {
 public:
+    cFEStateUberTrick(cUIEngine* engine, char userNum);
     void trickVisible(bool visible);
+
+    /* 0x48 */ int Unknown048;
+    /* 0x4C */ int Unknown04C;
+    /* 0x50 */ int Unknown050;
 };
 
 #endif /* FE_FESTATECHARSETUP_H */
