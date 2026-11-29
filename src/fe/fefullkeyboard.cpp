@@ -270,6 +270,70 @@ void cKeyboardPopup::kbMoveRight(bool user)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", kbMoveUp__14cKeyboardPopupb);
+#ifdef SKIP_ASM
+// kbMoveLeft upwards: the rows at the bottom and the number row have their own moves.
+void cKeyboardPopup::kbMoveUp(bool user)
+{
+    bool upper;
+    int caps = mbCapsOn != false;
+    if (mbShiftOn) {
+        upper = caps ^ 1;
+    } else {
+        upper = caps != 0;
+    }
+    if (miCurrentKey >= eKeyboard_1 && miCurrentKey <= eKeyboard_EQUALS) {
+        upper = !mbShiftOn;
+    }
+
+    int lastKey = miLastKey;
+    int lastDirection = meLastDirection;
+    if (user) {
+        miLastKey = miCurrentKey;
+        meLastDirection = 0;
+        // Both sides of the upper test check for eKeyStateType_Reg, as retail does.
+        if (lastDirection == 1
+            && (meSkipState == eKeyStateType_Both || (upper && meSkipState == eKeyStateType_Reg)
+                || (!upper && meSkipState == eKeyStateType_Reg))
+            && allowSelection(lastKey, 0)) {
+            miCurrentKey = lastKey;
+            return;
+        }
+    }
+
+    if (miCurrentKey >= eKeyboard_CLEAR && miCurrentKey <= eKeyboard_RARROW) {
+        if (handleMovementUpFromLast(upper)) {
+            return;
+        }
+    } else if (miCurrentKey >= eKeyboard_TILDA && miCurrentKey <= eKeyboard_BACKSPACE) {
+        if (handleMovementUpFromNumberRow(upper)) {
+            return;
+        }
+    } else if (miCurrentKey >= eKeyboard_ESC && miCurrentKey <= eKeyboard_Q10) {
+        if (handleMovementUpFromQuickKeyRow(upper)) {
+            return;
+        }
+    }
+
+    if (miCurrentKey >= eKeyboard_ESC && miCurrentKey <= eKeyboard_Q10) {
+        miCurrentKey += 70;
+    } else {
+        miCurrentKey -= 14;
+    }
+    while (m_KeyValues[miCurrentKey] == '*') {
+        miCurrentKey--;
+    }
+
+    bool otherState;
+    if (allowSelection(miCurrentKey, &otherState)) {
+        meSkipState = eKeyStateType_Both;
+    } else {
+        kbMoveUp(false);
+        if (otherState) {
+            meSkipState = upper ? eKeyStateType_Reg : eKeyStateType_Alt;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", kbMoveDown__14cKeyboardPopupb);
 
