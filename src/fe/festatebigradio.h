@@ -108,7 +108,10 @@ public:
     /* 0x1E8 */ cUIText* mpHelpText;
     /* 0x1EC */ cUIThing* mpArrowUp; // a cUIIcon in the PSP build
     /* 0x1F0 */ cUIThing* mpArrowDown;
-    /* 0x1F4 */ char Unknown1F4[0x10];
+    /* 0x1F4 */ cUIText* mpSelectButtonText;
+    /* 0x1F8 */ cUIThing* mpSelectButtonIcon; // cUIIcon in the PSP build
+    /* 0x1FC */ cUIText* mpPreviewButtonText;
+    /* 0x200 */ cUIThing* mpPreviewButtonIcon; // cUIIcon in the PSP build
     /* 0x204 */ cTextureElement* mpCheckBox;
     /* 0x208 */ cTextureElement* mpEmptyBox;
     /* 0x20C */ cTextureElement* mpDollarSign;
