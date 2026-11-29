@@ -4,6 +4,8 @@
 #include "object/magnetmodifier.h"
 #include "object/instancenode.h"
 #include "intersect/intersectinfo.h"
+#include "ai/being.h"
+#include "util/objectinterface.h"
 
 INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__17cPositionModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -116,6 +118,20 @@ void cMagnetModifier::updateRootTransform()
 INCLUDE_ASM("object/parentmodifier", intersect__15cMagnetModifierR19cWorldIntersectTypeP14tIntersectInfoii);
 
 INCLUDE_ASM("object/parentmodifier", runCollide__15cMagnetModifieri);
+#ifdef SKIP_ASM
+// The first human to collide takes the magnet; only that being collides with it afterwards.
+bool cMagnetModifier::runCollide(int index)
+{
+    if (Being < 0) {
+        if (cObjectInterface::getBeing(index)->isHuman()) {
+            Being = index;
+        }
+    } else if (Being == index) {
+        return AllowCollide;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__15cMagnetModifierP14cBxReplayFrame);
 

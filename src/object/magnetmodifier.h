@@ -31,6 +31,7 @@ public:
     virtual void setBoundBox(const tBoundBox& box);
     virtual float getRadius() const;
     virtual int getTransformType() const;
+    virtual bool runCollide(int index);
 
     /* 0x60 */ t4Matrix Transform;
     /* 0xA0 */ tInstanceRecord* Instance;
