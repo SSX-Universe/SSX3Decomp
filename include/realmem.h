@@ -26,6 +26,8 @@ void MEM_copy(void* dest, const void* source, int count);
 void MEM_printclassf(int classID, const char* format, void (*print)(const char* format, ...));
 // MEM_printclassf with the default line format, printed through DEBUG_trace.
 void MEM_printclass(int classID);
+// Allocates a block for an RPC buffer.
+void* RpcAlloc(int size);
 }
 
 // The common allocator behind MEM_alloc and MEM_allocalign (C++ linkage). MEM_alloc passes true
