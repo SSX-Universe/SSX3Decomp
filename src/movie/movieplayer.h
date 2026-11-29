@@ -6,19 +6,22 @@
 
 namespace RCMP {
 struct FRAME;
-}
+struct DECODER;
 
-// The movie library's video driver. Only the slots decompiled code calls are described; none are identified.
+// The movie library's video driver (the July 17 prototype's name and vtable: slots 2-5 are pure, slot 6 is
+// CompleteDraw). The func_ names are those of the PS2 driver's overrides.
 struct VIDEO_DRIVER {
-    /* 0x0 */ int Unknown0;
+    /* 0x0 */ DECODER* mDecoder;
     /* 0x4 */ // vtable pointer
     virtual ~VIDEO_DRIVER();
-    virtual void unknownSlot2();
-    virtual void unknownSlot3();
-    virtual void unknownSlot4(RCMP::FRAME* frame); // cMoviePlayer::asyncRender passes the new frame
-    virtual void unknownSlot5();
-    virtual void unknownSlot6();
+    virtual void func_002543F0(float x, float y, float z) = 0;
+    virtual void func_00254400(float x, float y) = 0;
+    virtual void unknownSlot4(FRAME* frame) = 0; // cMoviePlayer::asyncRender passes the new frame
+    virtual void func_00254DA0() = 0;
+    virtual void CompleteDraw();
 };
+}
+
 class cGraphicsMan;
 
 // EA's movie library. The PS2 build keeps the PspAvPlayer name the PSP build uses.
@@ -101,7 +104,7 @@ public:
     /* 0x10 */ float m_fSpeed;
     /* 0x14 */ tMoviePlayOptions m_PlayOp;
     /* 0x38 */ RCMP::PspAvPlayer* m_pPlayer; // the AV player
-    /* 0x3C */ VIDEO_DRIVER* m_pVd;
+    /* 0x3C */ RCMP::VIDEO_DRIVER* m_pVd;
     /* 0x40 */ bool mbNewFrame;
 
     static int m_isPlaying; // movies started
