@@ -1,0 +1,95 @@
+#ifndef SOUND_SPEECHSYS_H
+#define SOUND_SPEECHSYS_H
+
+#include "common.h"
+#include "snd.h"
+
+class cBankManager;
+
+// One loaded speech bank ("SpeechBank" is the retail allocation tag). Size 0x4C; only what decompiled code
+// uses is declared.
+class cSpeechBank {
+public:
+    cSpeechBank();
+    ~cSpeechBank();
+    bool func_002AFA58(int bank); // true when bank is this one's handle
+
+    /* 0x00 */ int mBank;
+    /* 0x04 */ char mName[0x3C];
+    /* 0x40 */ char* mBaseName;
+    /* 0x44 */ void* mData;
+    /* 0x48 */ int mOwnsData; // nonzero: mData is freed with the bank
+};
+
+// Loads a speech bank, or returns 0 (sound/speechsys; not decompiled yet).
+cSpeechBank* func_002AF960(const char* name, int unknown, void* data);
+
+// One speaking channel ("SpeechInstance" is the retail allocation tag). Size 0x904; only what decompiled
+// code uses is declared.
+class cSpeechInstance {
+public:
+    void func_002AFC88(int index);
+    void func_002AFD10(int value);
+    void func_002B0088(int index, int unknown1, int unknown2);
+    int func_002B0290();
+    void func_002B0320();
+    void func_002B0348(const char* name, int unknown, void* data); // adds a bank
+    int func_002B07C0();
+    void func_002B07E8(int value);
+    void func_002B07F0(int value);
+
+    /* 0x000 */ int mIndex;
+    /* 0x004 */ int mStream;
+    /* 0x008 */ char Unknown008[0xE8];
+    /* 0x0F0 */ int mNumBanks;
+    /* 0x0F4 */ cSpeechBank* mBanks[500];
+    /* 0x8C4 */ int Unknown8C4;
+    /* 0x8C8 */ int Unknown8C8;
+    /* 0x8CC */ int Unknown8CC;
+    /* 0x8D0 */ int Unknown8D0;
+    /* 0x8D4 */ char Unknown8D4[0x20];
+    /* 0x8F4 */ int Unknown8F4;
+    /* 0x8F8 */ char Unknown8F8[0x8];
+    /* 0x900 */ int Unknown900;
+};
+
+// The number of banks loaded by all channels (small data).
+extern int D_004A37B8;
+
+// One of the speech system's ten entries (no source name). Size 0x20.
+struct tUnknownSpeechEntry {
+    /* 0x00 */ int mActive;
+    /* 0x04 */ int mTimer; // counted down by func_002B1720; the entry ends at 0
+    /* 0x08 */ int mChannel;
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ char Unknown10[0x10];
+};
+
+// Takes the speech system's first word (not decompiled yet).
+void func_002AB1A0(cBankManager** bankManager);
+
+// The speech system, at cSSXAudio + 0x5560 (no source name). Only what decompiled code uses is declared.
+class tUnknownSpeechSys {
+public:
+    int func_002B0E28(int index);
+    void func_002B0F10(int index, int unknown);
+    void func_002B0FE8(int index, int value);
+    void func_002B1020(int index, int value);
+    int func_002B11E8(int index);
+    int func_002B1220(int index); // the channel's mStream, or -1
+    void func_002B1248();
+    void func_002B0C78();
+    void func_002B1428();                      // clears the entries
+    void func_002B16A0(int channel, int value); // ends the matching entries
+    void func_002B1720();                      // counts the entries down
+
+    /* 0x000 */ cBankManager** mBankManager;
+    /* 0x004 */ cSpeechInstance** mChannels;
+    /* 0x008 */ char Unknown008[0x4];
+    /* 0x00C */ int Unknown00C;
+    /* 0x010 */ int Unknown010;
+    /* 0x014 */ char Unknown014[0x4];
+    /* 0x018 */ tUnknownSpeechEntry mEntries[10];
+};
+
+#endif /* SOUND_SPEECHSYS_H */
