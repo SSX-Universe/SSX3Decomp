@@ -31,6 +31,7 @@ enum tOVStateEnum {
 // Manages the overlay states. Its unit isn't split yet; only what decompiled code uses is declared.
 class cOVStateManager {
 public:
+    static void gotoNextOverlay(); // PSP name
     static void addPDATemplate();
     static void removePDATemplate();
     static void triggerOverlay(tOVStateEnum state);

@@ -1202,9 +1202,9 @@ INCLUDE_ASM("ai/computer", func_0010E830);
 
 INCLUDE_ASM("ai/computer", func_0010E8B8);
 
-INCLUDE_ASM("ai/computer", func_0010E910);
+INCLUDE_ASM("ai/computer", flagEventLand__6cRiderb14eRailslideMode10ePressModeRC14tIntersectInfof);
 
-INCLUDE_ASM("ai/computer", func_0010EB30);
+INCLUDE_ASM("ai/computer", flagEventWipeout__6cRider9tAIAnimIDb12eSurfaceTypeRC12tCollideInfo);
 
 INCLUDE_ASM("ai/computer", func_0010F1C0);
 

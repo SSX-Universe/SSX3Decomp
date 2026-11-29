@@ -29,7 +29,7 @@ INCLUDE_ASM("ai/motion/airmotion", func_0013A8F8);
 
 INCLUDE_ASM("ai/motion/airmotion", func_0013A968);
 
-INCLUDE_ASM("ai/motion/airmotion", func_0013AA48);
+INCLUDE_ASM("ai/motion/airmotion", checkTerrainCollisions__10cAirMotionR8t4Vector);
 
 INCLUDE_ASM("ai/motion/airmotion", func_0013ACB0);
 

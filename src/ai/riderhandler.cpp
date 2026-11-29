@@ -300,9 +300,9 @@ const char* cRiderHandler::_getControlStateName() const
 }
 #endif
 
-INCLUDE_ASM("ai/riderhandler", func_00111890);
+INCLUDE_ASM("ai/riderhandler", resetRiderFX__13cRiderHandler);
 
-INCLUDE_ASM("ai/riderhandler", func_00111948);
+INCLUDE_ASM("ai/riderhandler", updateRiderFX__13cRiderHandlerb);
 
 INCLUDE_ASM("ai/riderhandler", func_001119F8);
 

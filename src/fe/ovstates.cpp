@@ -139,7 +139,7 @@ INCLUDE_ASM("fe/ovstates", func_0020CBE8);
 
 INCLUDE_ASM("fe/ovstates", func_0020CC60);
 
-INCLUDE_ASM("fe/ovstates", func_0020CCF8);
+INCLUDE_ASM("fe/ovstates", gotoNextOverlay__15cOVStateManager);
 
 INCLUDE_ASM("fe/ovstates", func_0020CFD0);
 

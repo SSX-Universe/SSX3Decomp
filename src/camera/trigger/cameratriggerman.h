@@ -51,6 +51,7 @@ public:
 
 class cCameraTriggerMan {
 public:
+    void checkCollisions(cRider& rider); // PSP name
     ~cCameraTriggerMan();
     int loadTriggers(const char* fileName);
     void streamIn(char* fileBuffer);

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_0016D320", func_0016D320);
+INCLUDE_ASM("_Unknown/func_0016D320", checkCollisions__17cCameraTriggerManR6cRider);

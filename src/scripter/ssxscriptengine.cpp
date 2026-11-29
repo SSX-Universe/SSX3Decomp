@@ -2540,4 +2540,4 @@ void GetSSXGameStateManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameGameStat
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027CC28);
+INCLUDE_ASM("scripter/ssxscriptengine", GetSSXGameEventFrame__FP19cScriptPlayerEntityP18tSSXFrameGameEvent);

@@ -17,6 +17,7 @@ enum eBEAggBehaviors {
 
 class cBEAggressionInterface : public cBEInterface {
 public:
+    void regressAggression(); // PSP name
     cBEAggressionInterface() : cBEInterface(kNoInit) {}
     virtual void submit();
     virtual void discard();

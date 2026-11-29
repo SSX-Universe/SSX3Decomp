@@ -14,6 +14,7 @@ public:
 // Derives from cRider virtually; its pointer to the shared cRider is at 0x04.
 class cAirMotion : public cAirMotionState, virtual public cRider {
 public:
+    bool checkTerrainCollisions(t4Vector& pos); // PSP name
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();

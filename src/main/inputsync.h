@@ -10,6 +10,9 @@ class cInputPad;
 // mDisabled in front and no sendpos in SyncedPad. Only what decompiled code uses is declared.
 class cInputSync {
 public:
+    // PSP names.
+    bool aiinputready() const;
+    bool aiupdate();
     // One tick of a pad's button values. Size 0x64.
     struct PadSample {
         /* 0x00 */ int NumButtons;

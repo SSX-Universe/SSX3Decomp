@@ -23,6 +23,7 @@ public:
 // decompiled code uses is declared.
 class cFlexBridgeNode : public cInstanceNode, public cFlexBridgeNodeState {
 public:
+    void updateGrid(); // PSP name
     cFlexBridgeNode(const int id, tInstanceRecord* instance, tMakeFlexBridgeData* data);
     cFlexBridgeNode(const int id, cBxReplayFrame* data);
 

@@ -436,6 +436,9 @@ public:
     void checkRailBodyCollisions();
     bool checkHandplantCollisions(bool unknown);
     bool isRailLandSuccess(tIntersectInfo& info);
+    void flagEventLand(bool unknown, eRailslideMode railMode, ePressMode pressMode, const tIntersectInfo& info,
+                       float unknown2);
+    void flagEventWipeout(tAIAnimID anim, bool unknown, eSurfaceType surface, const tCollideInfo& collide);
     bool checkForReset(bool force, eAutoReset reason);
     void flagEventBoostPowerUp(float amount, int source);
     void flagEventAddCollectible(int peak, int cash);

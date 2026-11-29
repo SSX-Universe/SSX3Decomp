@@ -54,6 +54,9 @@ class cRiderHandler : public cGroundMotion,
                       public cUberGrindControl,
                       public cVoidControl {
 public:
+    // PSP names.
+    void resetRiderFX();
+    void updateRiderFX(bool unknown);
     eMotionState _getMotionState() const { return MotionState; }
     eControlState _getControlState() const { return ControlState; }
     const char* _getControlStateName() const;

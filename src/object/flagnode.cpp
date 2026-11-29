@@ -9,7 +9,7 @@
 #include "bx/bxutil.h"
 #include "util/objectinterface.h"
 
-INCLUDE_ASM("object/flagnode", func_0034AC88);
+INCLUDE_ASM("object/flagnode", __10tFlagStateP13tMakeFlagData);
 
 INCLUDE_ASM("object/flagnode", __9cFlagNodeiP15tInstanceRecordP12tMakeFlagData);
 

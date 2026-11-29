@@ -14,6 +14,11 @@ struct tIntHint;
 class cAIFwdDiffCache {
 public:
     void GetFwdDiff(const tPatchRecord& patch, tAIFwdDiff** diff); // PSP name
+    // PSP names.
+    void MoveToAgeQueueTail(tAIFwdDiff* diff);
+    void RemoveFromHash(tAIFwdDiff* diff);
+    void AddToHash(tAIFwdDiff* diff);
+    void TesselatePatch(const tPatchRecord& patch, tAIFwdDiff* diff);
     cAIFwdDiffCache();
     ~cAIFwdDiffCache();
     void Init(int size);
