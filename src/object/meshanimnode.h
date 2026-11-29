@@ -18,6 +18,10 @@ public:
     cMeshAnimNode(const int id, tInstanceRecord* instance, struct tMakeMeshAnimData* data, const tCollideInfo* collide,
                   cInstanceNode* parent);
     virtual ~cMeshAnimNode();
+    virtual void expire(const bool runScript);
+
+    char Unknown28[0x688]; // the per-mesh rotations, positions and velocities
+    /* 0x6B0 */ int Type;
 };
 
 #endif /* OBJECT_MESHANIMNODE_H */
