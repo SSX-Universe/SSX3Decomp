@@ -30,9 +30,13 @@ public:
 
     /* 0x000 */ char Unknown000[0x8];
     /* 0x008 */ cAnimModel* mpAnimModel;
-    /* 0x00C */ char Unknown00C[0xC70];
+    /* 0x00C */ char Unknown00C[0xC20];
+    /* 0xC2C */ int UnknownC2C; // below 0: attached emitters use draw layer 0x16, otherwise this + 1
+    /* 0xC30 */ char UnknownC30[0x4C];
     /* 0xC7C */ int mBoneMap[14];
-    /* 0xCB4 */ char UnknownCB4[0x24];
+    /* 0xCB4 */ char UnknownCB4[0x14];
+    /* 0xCC8 */ int UnknownCC8; // nonzero: render the attached emitters
+    /* 0xCCC */ char UnknownCCC[0xC];
     /* 0xCD8 */ unsigned int mAnimFilter;
 };
 
