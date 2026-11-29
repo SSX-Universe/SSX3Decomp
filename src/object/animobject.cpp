@@ -73,6 +73,42 @@ cAnimObjectNode::~cAnimObjectNode() {}
 #endif
 
 INCLUDE_ASM("object/animobject", updateNode__15cAnimObjectNode);
+#ifdef SKIP_ASM
+bool cAnimObjectNode::updateNode()
+{
+    clearFrameEvent();
+    if (!AnimComplete) {
+        if (AnimActive && Delay >= 0) {
+            if (Delay > 0) {
+                Delay--;
+            } else {
+                FrameStart = CurrTime;
+                switch (AnimType) {
+                case 2:
+                    updateOscillate();
+                    break;
+                case 1:
+                    updateCycle();
+                    break;
+                default:
+                    updateOnce();
+                    break;
+                }
+                if (!frameUpdate()) {
+                    return false;
+                }
+            }
+        }
+        setRootTransformDirty();
+        CacheTime = CurrTime;
+        if (AnimComplete) {
+            expire(true);
+            return false;
+        }
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("object/animobject", updateCycle__15cAnimObjectNode);
 #ifdef SKIP_ASM
