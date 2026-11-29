@@ -130,33 +130,33 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A81F0);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A83D8);
 
-INCLUDE_ASM("fe/festatenetaccount", __18cUnknownFEStateNetP9cUIEngineP8cUIState);
+INCLUDE_ASM("fe/festatenetaccount", __11cFEStateNetP9cUIEngineP8cUIState);
 
-INCLUDE_ASM("fe/festatenetaccount", _$_18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", _$_11cFEStateNet);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A86E8);
 
-INCLUDE_ASM("fe/festatenetaccount", onCreateScreen__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", onCreateScreen__11cFEStateNet);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet::onCreateScreen()
+void cFEStateNet::onCreateScreen()
 {
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", onUpdate__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", onUpdate__11cFEStateNet);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet::onUpdate()
+void cFEStateNet::onUpdate()
 {
     func_001AAB68();
     func_001AA9B0();
     cUIState::onUpdate();
-    cUnknownFEStateNet::handleEvent(0x114, 0);
+    cFEStateNet::handleEvent(0x114, 0);
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", onGainFocus__18cUnknownFEStateNetP8cUIState);
+INCLUDE_ASM("fe/festatenetaccount", onGainFocus__11cFEStateNetP8cUIState);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet::onGainFocus(cUIState* state)
+void cFEStateNet::onGainFocus(cUIState* state)
 {
     updateSkip();
     cUIState::onGainFocus(state);
@@ -166,9 +166,9 @@ void cUnknownFEStateNet::onGainFocus(cUIState* state)
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8828);
 
-INCLUDE_ASM("fe/festatenetaccount", updateSkip__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", updateSkip__11cFEStateNet);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet::updateSkip()
+void cFEStateNet::updateSkip()
 {
     if (func_001DE870()) {
         if (!D_004A3328) {
@@ -196,10 +196,10 @@ void cUnknownFEStateNet::updateSkip()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__18cUnknownFEStateNetP8cUIThingUi);
+INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__11cFEStateNetP8cUIThingUi);
 #ifdef SKIP_ASM
 // Event 7 opens the help popup.
-void cUnknownFEStateNet::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cFEStateNet::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     if (widget && event == 7) {
         cFEStateNetHelpPopup* help = new ("cFEStateNetHelpPopup", 0x100, 0) cFEStateNetHelpPopup(mpEngine, this);
@@ -210,15 +210,15 @@ void cUnknownFEStateNet::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A89B0__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", func_001A89B0__11cFEStateNet);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8A40__18cUnknownFEStateNetP8cUIState);
+INCLUDE_ASM("fe/festatenetaccount", func_001A8A40__11cFEStateNetP8cUIState);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8AE8);
 
-INCLUDE_ASM("fe/festatenetaccount", handleEvent__18cUnknownFEStateNetiPv);
+INCLUDE_ASM("fe/festatenetaccount", handleEvent__11cFEStateNetiPv);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8E40__18cUnknownFEStateNetiPv);
+INCLUDE_ASM("fe/festatenetaccount", func_001A8E40__11cFEStateNetiPv);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8F98);
 
@@ -230,10 +230,10 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A9150);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A91B0);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9268__18cUnknownFEStateNetP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9268__11cFEStateNetP8cUIStateUi);
 #ifdef SKIP_ASM
 // Popup 0x833: on event 0xF, closes it and opens the online character select.
-void cUnknownFEStateNet::func_001A9268(cUIState* state, unsigned int event)
+void cFEStateNet::func_001A9268(cUIState* state, unsigned int event)
 {
     if (event == 0xF) {
         func_001A93D0(state, 0xF);
@@ -244,12 +244,12 @@ void cUnknownFEStateNet::func_001A9268(cUIState* state, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A92D8__18cUnknownFEStateNetP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetaccount", func_001A92D8__11cFEStateNetP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A93D0__18cUnknownFEStateNetP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetaccount", func_001A93D0__11cFEStateNetP8cUIStateUi);
 #ifdef SKIP_ASM
 // The default popup handling: most answers close the popup; 0x16 forgets it when it is the state's own.
-void cUnknownFEStateNet::func_001A93D0(cUIState* state, unsigned int event)
+void cFEStateNet::func_001A93D0(cUIState* state, unsigned int event)
 {
     switch (event) {
     case 0xF:
@@ -271,17 +271,17 @@ void cUnknownFEStateNet::func_001A93D0(cUIState* state, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9438__18cUnknownFEStateNetP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9438__11cFEStateNetP8cUIStateUi);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A94D8__Fv);
 #ifdef SKIP_ASM
 void func_001A94D8() {}
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A94E0__18cUnknownFEStateNetP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetaccount", func_001A94E0__11cFEStateNetP8cUIStateUi);
 #ifdef SKIP_ASM
 // The stored popup (Unknown69C): on 0x16 it is skipped and forgotten.
-void cUnknownFEStateNet::func_001A94E0(cUIState* state, unsigned int event)
+void cFEStateNet::func_001A94E0(cUIState* state, unsigned int event)
 {
     switch (event) {
     case 0x15:
@@ -299,10 +299,10 @@ void cUnknownFEStateNet::func_001A94E0(cUIState* state, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9578__18cUnknownFEStateNetP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9578__11cFEStateNetP8cUIStateUi);
 #ifdef SKIP_ASM
 // Popup 0x837: on 0xF or 0x14, closes it and moves on to the chat room (when in a lobby room) or the online main menu.
-void cUnknownFEStateNet::func_001A9578(cUIState* state, unsigned int event)
+void cFEStateNet::func_001A9578(cUIState* state, unsigned int event)
 {
     if (event == 0xF || event == 0x14) {
         func_001A93D0(state, event);
@@ -319,9 +319,9 @@ void cUnknownFEStateNet::func_001A9578(cUIState* state, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9638__18cUnknownFEStateNetP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9638__11cFEStateNetP8cUIStateUi);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet::func_001A9638(cUIState* state, unsigned int event)
+void cFEStateNet::func_001A9638(cUIState* state, unsigned int event)
 {
     if (event != 0xF && event != 0x14) {
         func_001A93D0(state, event);
@@ -329,13 +329,13 @@ void cUnknownFEStateNet::func_001A9638(cUIState* state, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9668__18cUnknownFEStateNetP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9668__11cFEStateNetP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9710__18cUnknownFEStateNetP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9710__11cFEStateNetP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetaccount", onPopupEvent__18cUnknownFEStateNetP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetaccount", onPopupEvent__11cFEStateNetP8cUIStateUi);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet::onPopupEvent(cUIState* state, unsigned int event)
+void cFEStateNet::onPopupEvent(cUIState* state, unsigned int event)
 {
     if (state == Unknown69C) {
         func_001A94E0(state, event);
@@ -384,12 +384,12 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A9AB8);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9B58);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9BC0__18cUnknownFEStateNetP12cScreenPopup);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9BC0__11cFEStateNetP12cScreenPopup);
 
-INCLUDE_ASM("fe/festatenetaccount", createPopup__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", createPopup__11cFEStateNet);
 #ifdef SKIP_ASM
 // 88.75%: same code; retail schedules ld ra after lq s0 (docs/problematic_functions.md).
-cScreenPopup* cUnknownFEStateNet::createPopup()
+cScreenPopup* cFEStateNet::createPopup()
 {
     if (mPopup == 0) {
         mPopup = new ("createPopup", 0x100, 0) cScreenPopup(mpEngine, this);
@@ -403,9 +403,9 @@ cScreenPopup* cUnknownFEStateNet::createPopup()
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9CC0);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AA9B0__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", func_001AA9B0__11cFEStateNet);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AAB68__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", func_001AAB68__11cFEStateNet);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AAD50);
 
@@ -436,7 +436,7 @@ INCLUDE_ASM("fe/festatenetaccount", func_001ABED8);
 INCLUDE_ASM("fe/festatenetaccount", __24cUnknownFEStateNet46B6F8P9cUIEngineP8cUIState);
 #ifdef SKIP_ASM
 cUnknownFEStateNet46B6F8::cUnknownFEStateNet46B6F8(cUIEngine* engine, cUIState* parentState)
-    : cUnknownFEStateNet(engine, parentState)
+    : cFEStateNet(engine, parentState)
 {
 }
 #endif

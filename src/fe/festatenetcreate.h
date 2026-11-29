@@ -6,13 +6,13 @@
 
 // The online main menu (allocation tag "cFEStateOnlineMainMenu", 0x6D0 bytes: the base's size). Only what decompiled
 // code uses is declared.
-class cFEStateOnlineMainMenu : public cUnknownFEStateNet {
+class cFEStateOnlineMainMenu : public cFEStateNet {
 public:
     cFEStateOnlineMainMenu(cUIEngine* engine);
 };
 
 // The lobby menu (allocation tag "cFEStateLobbyMenu", 0xB84 bytes). Only what decompiled code uses is declared.
-class cFEStateLobbyMenu : public cUnknownFEStateNet {
+class cFEStateLobbyMenu : public cFEStateNet {
 public:
     cFEStateLobbyMenu(cUIEngine* engine);
     virtual void updateSkip();

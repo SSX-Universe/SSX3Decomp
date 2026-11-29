@@ -64,7 +64,7 @@ INCLUDE_ASM("fe/festatenetconfig", __30cFEStateChallengeReceivedPopupP9cUIEngine
 #ifdef SKIP_ASM
 cFEStateChallengeReceivedPopup::cFEStateChallengeReceivedPopup(cUIEngine* engine, cUIState* parentState,
                                                                const char* name)
-    : cUnknownFEStateNet(engine, parentState), mName(name)
+    : cFEStateNet(engine, parentState), mName(name)
 {
     Unknown6D4 = 0;
     mHashName = 0x40;
@@ -95,7 +95,7 @@ INCLUDE_ASM("fe/festatenetconfig", onUpdate__30cFEStateChallengeReceivedPopup);
 #ifdef SKIP_ASM
 void cFEStateChallengeReceivedPopup::onUpdate()
 {
-    cUnknownFEStateNet::onUpdate();
+    cFEStateNet::onUpdate();
 }
 #endif
 
@@ -110,7 +110,7 @@ void cFEStateChallengeReceivedPopup::onPopupEvent(cUIState* state, unsigned int 
     if (state->miMiscData == 0x835) {
         func_001B0628(state, event);
     } else {
-        cUnknownFEStateNet::onPopupEvent(state, event);
+        cFEStateNet::onPopupEvent(state, event);
     }
 }
 #endif
@@ -122,7 +122,7 @@ void cFEStateChallengeReceivedPopup::func_001B0628(cUIState* state, unsigned int
     if (event == 0xF || event == 0x14) {
         mpEngine->getStateStack()->func_0039F698();
     } else {
-        cUnknownFEStateNet::onPopupEvent(state, event);
+        cFEStateNet::onPopupEvent(state, event);
     }
 }
 #endif
@@ -178,7 +178,7 @@ int func_001B0F28(int c)
 INCLUDE_ASM("fe/festatenetconfig", __29cFEStateOnlineCharacterSelectP9cUIEngine);
 #ifdef SKIP_ASM
 cFEStateOnlineCharacterSelect::cFEStateOnlineCharacterSelect(cUIEngine* engine)
-    : cUnknownFEStateNet(engine, 0)
+    : cFEStateNet(engine, 0)
 {
     Unknown6DC = 1;
     mHashName = 0x41;
@@ -192,7 +192,7 @@ INCLUDE_ASM("fe/festatenetconfig", onUpdate__29cFEStateOnlineCharacterSelect);
 #ifdef SKIP_ASM
 void cFEStateOnlineCharacterSelect::onUpdate()
 {
-    cUnknownFEStateNet::onUpdate();
+    cFEStateNet::onUpdate();
 }
 #endif
 
@@ -239,7 +239,7 @@ void cFEStateOnlineCharacterSelect::onPopupEvent(cUIState* state, unsigned int e
         func_001A94D8();
         break;
     default:
-        cUnknownFEStateNet::onPopupEvent(state, event);
+        cFEStateNet::onPopupEvent(state, event);
         break;
     }
 }
@@ -283,7 +283,7 @@ void cFEStateChatRoom::onUpdate()
     if (TheAppMan->TimerTick % 10000 == 0) {
         func_001B3BF0();
     }
-    cUnknownFEStateNet::onUpdate();
+    cFEStateNet::onUpdate();
 }
 #endif
 
@@ -310,7 +310,7 @@ INCLUDE_ASM("fe/festatenetconfig", onGainFocus__16cFEStateChatRoomP8cUIState);
 void cFEStateChatRoom::onGainFocus(cUIState* state)
 {
     func_001B3BF0();
-    cUnknownFEStateNet::onGainFocus(state);
+    cFEStateNet::onGainFocus(state);
 }
 #endif
 
@@ -341,7 +341,7 @@ void cFEStateChatRoom::func_001B3760(cUIState* state, unsigned int event)
         mpEngine->getStateStack()->func_0039F600();
         func_001A8A40(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
     } else {
-        cUnknownFEStateNet::onPopupEvent(state, event);
+        cFEStateNet::onPopupEvent(state, event);
     }
 }
 #endif
@@ -354,7 +354,7 @@ void cFEStateChatRoom::func_001B37D8(cUIState* state, unsigned int event)
         mpEngine->getStateStack()->func_0039F600();
         func_001A8A40(new ("cFEStateOnlineCharacterSelect", 0x100, 0) cFEStateOnlineCharacterSelect(mpEngine));
     } else {
-        cUnknownFEStateNet::onPopupEvent(state, event);
+        cFEStateNet::onPopupEvent(state, event);
     }
 }
 #endif
@@ -374,7 +374,7 @@ void cFEStateChatRoom::onPopupEvent(cUIState* state, unsigned int event)
         func_001B37D8(state, event);
         break;
     default:
-        cUnknownFEStateNet::onPopupEvent(state, event);
+        cFEStateNet::onPopupEvent(state, event);
         break;
     }
 }
@@ -507,7 +507,7 @@ INCLUDE_ASM("fe/festatenetconfig", onWidgetEvent__16cFEStateAuthDNASP8cUIThingUi
 void cFEStateAuthDNAS::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     if (event != 0xD) {
-        cUnknownFEStateNet::onWidgetEvent(widget, event);
+        cFEStateNet::onWidgetEvent(widget, event);
     }
 }
 #endif
@@ -530,7 +530,7 @@ int cFEStateAuthDNAS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned i
 INCLUDE_ASM("fe/festatenetconfig", __21cFEStateAuthDNASErrorP9cUIEngineP8cUIStateiii);
 #ifdef SKIP_ASM
 cFEStateAuthDNASError::cFEStateAuthDNASError(cUIEngine* engine, cUIState* parentState, int arg0, int arg1, int arg2)
-    : cUnknownFEStateNet(engine, parentState)
+    : cFEStateNet(engine, parentState)
 {
     Unknown6D0 = arg0;
     Unknown6D4 = arg1;
@@ -583,7 +583,7 @@ void cFEStateAuthDNASError::onWidgetEvent(cUIThing* widget, unsigned int event)
     case 8:
         break;
     default:
-        cUnknownFEStateNet::onWidgetEvent(widget, event);
+        cFEStateNet::onWidgetEvent(widget, event);
         break;
     }
 }

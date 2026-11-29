@@ -9,17 +9,21 @@ class cUIThing;
 class cScreenPopup;
 class cTextureElement;
 
-// The base class of the online front-end screens (retail vtable 0x0046B808; 0x0046B6F8 is an intermediate class,
-// see docs/unnamed_symbols.md "TO FIX"). No source name is known.
-// Size 0x6D0; only what decompiled code uses is declared. Slots 25-32 aren't identified yet.
-class cUnknownFEStateNet : public cFEState {
+// The base class of the online front-end screens (retail vtable 0x0046B808; 0x0046B6F8 is an intermediate class).
+// Named from the July 17 prototype, whose cFEStateNet constructor (0x001D6890 there, vtable _vt$11cFEStateNet) has
+// the same shape (list link, then a 0xC-byte allocation into the last member) and whose cFEStateOnlineMainMenu derives
+// from it directly. That build also has inline getFEPath() and isProcessingEvents() const.
+// Size 0x6D0; only what decompiled code uses is declared.
+class cFEStateNet : public cFEState {
 protected:
     // For the derived classes whose constructors aren't declared yet.
-    cUnknownFEStateNet() {}
+    cFEStateNet() {}
 
 public:
-    cUnknownFEStateNet(cUIEngine* engine, cUIState* parentState);
-    virtual ~cUnknownFEStateNet();
+    // True on the online path (D_004A1A70 == 1).
+    bool fePathIsOnline();
+    cFEStateNet(cUIEngine* engine, cUIState* parentState);
+    virtual ~cFEStateNet();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
     virtual void onUpdate();
@@ -65,9 +69,9 @@ public:
 // Empty in retail; in the festatenetaccount unit.
 void func_001A94D8();
 
-// An online screen between cUnknownFEStateNet and cUnknownFEStateNet4687D0 (retail vtable 0x0046B6F8, constructor
+// An online screen between cFEStateNet and cUnknownFEStateNet4687D0 (retail vtable 0x0046B6F8, constructor
 // 0x001ABF70; no source name). It shows the "Blank" screen and overrides func_001DE870 and updateSkip.
-class cUnknownFEStateNet46B6F8 : public cUnknownFEStateNet {
+class cUnknownFEStateNet46B6F8 : public cFEStateNet {
 protected:
     cUnknownFEStateNet46B6F8() {} // for the derived classes whose constructors aren't declared yet
 

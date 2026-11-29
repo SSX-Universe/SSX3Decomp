@@ -477,7 +477,7 @@ INCLUDE_ASM("fe/festatenetcreate", func_001BFAE0);
 
 INCLUDE_ASM("fe/festatenetcreate", __22cFEStateOnlineMainMenuP9cUIEngine);
 #ifdef SKIP_ASM
-cFEStateOnlineMainMenu::cFEStateOnlineMainMenu(cUIEngine* engine) : cUnknownFEStateNet(engine, 0)
+cFEStateOnlineMainMenu::cFEStateOnlineMainMenu(cUIEngine* engine) : cFEStateNet(engine, 0)
 {
     mHashName = 0x3B;
 }

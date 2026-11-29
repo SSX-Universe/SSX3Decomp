@@ -15,7 +15,7 @@ class cBEInterface;
 // the July 17 prototype). Only what decompiled code uses is declared.
 
 // The challenge-received popup (retail vtable 0x00468D20, size 0x6D8).
-class cFEStateChallengeReceivedPopup : public cUnknownFEStateNet {
+class cFEStateChallengeReceivedPopup : public cFEStateNet {
 public:
     cFEStateChallengeReceivedPopup(cUIEngine* engine, cUIState* parentState, const char* name);
     virtual bool onGainTransition(bool gain);
@@ -33,7 +33,7 @@ public:
 };
 
 // The online character select screen (retail vtable 0x00468C10, size 0x6E4).
-class cFEStateOnlineCharacterSelect : public cUnknownFEStateNet {
+class cFEStateOnlineCharacterSelect : public cFEStateNet {
 public:
     cFEStateOnlineCharacterSelect(cUIEngine* engine);
     virtual void onUpdate();
@@ -49,7 +49,7 @@ public:
 };
 
 // The online chat room (retail vtable 0x0046AE58, size 0x73C).
-class cFEStateChatRoom : public cUnknownFEStateNet {
+class cFEStateChatRoom : public cFEStateNet {
 public:
     cFEStateChatRoom(cUIEngine* engine); // allocation tag "cFEStateChatRoom"
     virtual ~cFEStateChatRoom();
@@ -75,7 +75,7 @@ public:
 };
 
 // The DNAS authentication error screen (retail vtable 0x004688E0, size 0x6E8).
-class cFEStateAuthDNASError : public cUnknownFEStateNet {
+class cFEStateAuthDNASError : public cFEStateNet {
 public:
     cFEStateAuthDNASError(cUIEngine* engine, cUIState* parentState, int arg0, int arg1, int arg2);
     virtual ~cFEStateAuthDNASError();
@@ -93,7 +93,7 @@ public:
 };
 
 // The DNAS authentication screen (retail vtable 0x004689F0).
-class cFEStateAuthDNAS : public cUnknownFEStateNet {
+class cFEStateAuthDNAS : public cFEStateNet {
 public:
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
@@ -108,7 +108,7 @@ public:
 };
 
 // The network configuration screen (retail vtable 0x00468B00, size 0x91C).
-class cFEStateNetConfig : public cUnknownFEStateNet {
+class cFEStateNetConfig : public cFEStateNet {
 public:
     virtual int onWidgetPair(cUIPair* pair, unsigned int event);
     virtual int onWidgetListBox(cUIListBox* listBox, unsigned int event);

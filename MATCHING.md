@@ -9988,7 +9988,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUnknownFEStateNet::func_001DE868(cUIState *)` | Matching | 100.00% | 8 |
+| `cFEStateNet::func_001DE868(cUIState *)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE870`
 
@@ -9996,7 +9996,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUnknownFEStateNet::func_001DE870` | Matching | 100.00% | 8 |
+| `cFEStateNet::func_001DE870` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_001DE878`
 
@@ -26158,21 +26158,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001A7BB0()` | Matching | 100.00% | 8 |
-| `cUnknownFEStateNet::onCreateScreen` | Matching | 100.00% | 8 |
-| `cUnknownFEStateNet::onUpdate` | Matching | 100.00% | 96 |
+| `cFEStateNet::onCreateScreen` | Matching | 100.00% | 8 |
+| `cFEStateNet::onUpdate` | Matching | 100.00% | 96 |
 | `func_001A94D8()` | Matching | 100.00% | 8 |
-| `cUnknownFEStateNet::func_001A94E0(cUIState *, unsigned int)` | Matching | 100.00% | 152 |
-| `cUnknownFEStateNet::func_001A9638(cUIState *, unsigned int)` | Matching | 100.00% | 48 |
-| `cUnknownFEStateNet::updateSkip` | Matching | 99.74% | 232 |
-| `cUnknownFEStateNet::func_001A9268(cUIState *, unsigned int)` | Matching | 99.64% | 112 |
-| `cUnknownFEStateNet::func_001A9578(cUIState *, unsigned int)` | Matching | 99.44% | 192 |
-| `cUnknownFEStateNet::onPopupEvent(cUIState *, unsigned int)` | Matching | 97.96% | 216 |
-| `cUnknownFEStateNet::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.11% | 152 |
-| `cUnknownFEStateNet::func_001A93D0(cUIState *, unsigned int)` | Matching | 95.77% | 104 |
+| `cFEStateNet::func_001A94E0(cUIState *, unsigned int)` | Matching | 100.00% | 152 |
+| `cFEStateNet::func_001A9638(cUIState *, unsigned int)` | Matching | 100.00% | 48 |
+| `cFEStateNet::updateSkip` | Matching | 99.74% | 232 |
+| `cFEStateNet::func_001A9268(cUIState *, unsigned int)` | Matching | 99.64% | 112 |
+| `cFEStateNet::func_001A9578(cUIState *, unsigned int)` | Matching | 99.44% | 192 |
+| `cFEStateNet::onPopupEvent(cUIState *, unsigned int)` | Matching | 97.96% | 216 |
+| `cFEStateNet::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.11% | 152 |
+| `cFEStateNet::func_001A93D0(cUIState *, unsigned int)` | Matching | 95.77% | 104 |
 | `cUnknownFEStateNet46B6F8::onCreateScreen` | Matching | 95.77% | 104 |
-| `cUnknownFEStateNet::onGainFocus(cUIState *)` | Matching | 95.45% | 88 |
+| `cFEStateNet::onGainFocus(cUIState *)` | Matching | 95.45% | 88 |
 | `cUnknownFEStateNet46B6F8::cUnknownFEStateNet46B6F8(cUIEngine *, cUIState *)` | Matching | 92.86% | 56 |
-| `cUnknownFEStateNet::createPopup` | Partial | 88.75% | 112 |
+| `cFEStateNet::createPopup` | Partial | 88.75% | 112 |
 
 ### `fe/festatenetconfig`
 

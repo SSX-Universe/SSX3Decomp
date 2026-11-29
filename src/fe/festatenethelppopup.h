@@ -16,7 +16,7 @@ public:
 
     // PSP names and layout.
     /* 0x048 */ char Unknown48[0x8];
-    /* 0x050 */ int Unknown50; // set to 1 by cUnknownFEStateNet::onWidgetEvent
+    /* 0x050 */ int Unknown50; // set to 1 by cFEStateNet::onWidgetEvent
     /* 0x054 */ char Unknown54[0xA8 - 0x54];
     /* 0x0A8 */ cUIText* mpScreenName;
     /* 0x0AC */ cUIText* mpDescription;

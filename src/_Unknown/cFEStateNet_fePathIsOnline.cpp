@@ -1,5 +1,5 @@
 #include "common.h"
-#include "_Unknown/cFEStateNet.h"
+#include "fe/festatenetbase.h"
 #include "fe/festateoptions.h"
 
 INCLUDE_ASM("_Unknown/cFEStateNet_fePathIsOnline", fePathIsOnline__11cFEStateNet);

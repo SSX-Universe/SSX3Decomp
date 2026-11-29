@@ -558,7 +558,7 @@ three MEM_fills); retail keeps &mDevices[0] in s0, a copy in s3 and a separate c
 loop (stack frame 0x60), ours one register fewer (0x50). Tried: indexing mDevices[i] (87.08%), one shared device
 pointer (92.60%), two pointers (87.08%).
 
-## fe/festatenetaccount: `createPopup__18cUnknownFEStateNet` (88.75%)
+## fe/festatenetaccount: `createPopup__11cFEStateNet` (88.75%)
 
 Same instructions apart from scheduling: retail loads ra after restoring s0 in the epilogue, ours moves it into the
 gap after the clear__10cPopupInfo call. Tried: swapping the if/else (25.61%).
