@@ -271,3 +271,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - main/aivisualeffectsmenu: `0x004D1C88` `D_004D1C88` (cAvalancheMenu), the page that cAIVisualEffectsMainMenu's "Avalanche Effects" item opens.
 - `0x004A4540` `D_004A4540` (gp+0x1450, main/ssxapp): set by cSSXApp::parseCommandLine to 1 when -nohud cleared cSSXApp+0x64, else 0.
 - `0x0045AFE8` `D_0045AFE8` (int[3][4]): the collectibles targets per peak and medal that cBERewardInterface::calculateNextCollectiblesLevel reads.
+- main/crowdman2d: `0x00229E20` `func_00229E20(void* manager, cReplayFramePtr*)` writes the 2D crowd manager's 0x200 bytes at 0x8 to a replay frame.
