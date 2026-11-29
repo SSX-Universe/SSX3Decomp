@@ -505,3 +505,11 @@ FillOrientationFromRiderOrientationInfo matches with the same shape.
 - update: retail copies the `operator-` result (`lq`) after loading the 50.0f, ours before it (the same placement
   problem as `calculateTargetPos__9cComputer`). Putting the constant in a local, or splitting the assignment, is worse.
 
+
+## util/huffread: `HUFF_decompress__FPUcT0` (99.49%)
+
+EA's Huffman decoder, written from the later version in the C&C Generals source (Compression/EAC/huffdecode.cpp)
+with this version's differences: no 32-bit size field, no `if (n)` guard in SQgetbits (the zero-bit fetch is a
+plain refill), no 0xb2fb/0xb4fb undelta types. Same reads, writes and branches; the rest is two spilled locals in
+swapped stack slots (0x4cc/0x4d0), s5/t9 swapped, and retail reloading the constant 1 for `leap[nextchar] = 1`.
+Tried: dropping the bitnum, cluelen and bitsunshifted initialisers (no gain).

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,850 | 32.10% |
-| Partial | 56 | 0.37% |
-| Not started | 10,201 | 67.52% |
+| Matching | 4,854 | 32.13% |
+| Partial | 57 | 0.38% |
+| Not started | 10,196 | 67.49% |
 | **Total** | **15,107** | |
 
-Code matched: 590,480 of 3,330,556 bytes (17.73%).
+Code matched: 591,080 of 3,330,556 bytes (17.75%).
 
 ## Per-file summary
 
@@ -187,6 +187,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/railmodifier` | 6 | 0 | 4 | 10 |
 | `object/texflipmodifier` | 5 | 1 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
+| `util/huffread` | 5 | 1 | 0 | 6 |
 | `worldpainter/worldpainterquery` | 6 | 0 | 169 | 175 |
 | `ai/airpredictor` | 5 | 0 | 4 | 9 |
 | `ai/control/railslidecontrol` | 5 | 0 | 2 | 7 |
@@ -282,7 +283,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/BuddyMan_invoke__Q28BuddyMant12BuddyFunctor1PM8BuddyManFP8BuddyManP12BuddyApiMsgT_v0_m1_42onReceiveMessage` | 1 | 0 | 0 | 1 |
 | `_Unknown/DisableTextWidget` | 1 | 0 | 0 | 1 |
 | `_Unknown/GetNumEntries` | 1 | 0 | 0 | 1 |
-| `_Unknown/HUFF_decode` | 1 | 0 | 0 | 1 |
 | `_Unknown/IncBufferIndex` | 1 | 0 | 0 | 1 |
 | `_Unknown/IsEmpty` | 1 | 0 | 0 | 1 |
 | `_Unknown/IsFull` | 1 | 0 | 0 | 1 |
@@ -1486,18 +1486,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCircularBuffer<5, tNISListEntry>::GetNumEntries(void)` | Matching | 0.00% | 72 |
-
-### `_Unknown/HUFF_about`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/HUFF_decode`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `HUFF_decode` | Matching | 87.50% | 32 |
 
 ### `_Unknown/IncBufferIndex`
 
@@ -16403,18 +16391,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cPS2MemCard::GetDir(char const *)` | Matching | 92.86% | 56 |
 
-### `_Unknown/func_002C8468`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C84A0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_002C8550`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_002D18B0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -29780,7 +29756,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/huffread`
 
-0 matching, 0 partial, 1 not started (1 total)
+5 matching, 1 partial, 0 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `HUFF_size` | Matching | 100.00% | 80 |
+| `HUFF_decompress(unsigned char *, unsigned char *)` | Partial | 99.49% | 3208 |
+| `HUFF_about` | Matching | 99.17% | 288 |
+| `HUFF_is` | Matching | 97.73% | 176 |
+| `ggetm(const void*, int)` | Matching | 92.86% | 56 |
+| `HUFF_decode` | Matching | 87.50% | 32 |
 
 ### `util/huffwrite`
 

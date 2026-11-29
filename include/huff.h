@@ -1,7 +1,7 @@
 #ifndef HUFF_H
 #define HUFF_H
 
-// Stand-in for EA's C Huffman decompression library, until its real header is reconstructed.
+// EA Canada's Huffman codex (util/huffread, util/huffwrite); the C entry points.
 
 #ifdef __cplusplus
 extern "C" {
@@ -13,8 +13,10 @@ int HUFF_encode(const void* source, int size, void* dest, int* options);
 // Decompresses source into dest and returns the decompressed size (the game passes 0 in the middle).
 int HUFF_decode(const void* source, int unknown, void* dest);
 
-// The decoder HUFF_decode forwards to (util/huffread).
-int func_002C76C0(const void* source, void* dest);
+struct CODEXABOUT;
+CODEXABOUT* HUFF_about();
+int HUFF_is(const void* compresseddata);
+int HUFF_size(const void* compresseddata);
 
 #ifdef __cplusplus
 }
