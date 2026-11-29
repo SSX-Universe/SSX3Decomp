@@ -1197,6 +1197,40 @@ int cCollectPool::collectCount()
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", collectInst__12cCollectPoolP11tResourceIDi);
+#ifdef SKIP_ASM
+// Adds the instances (skipping -1 IDs) to the pool. Ones already collected (or every one, on a game path) are taken
+// out of the world: the active node is deleted and replaced with a cDeadNode. The count isn't checked against 64.
+void cCollectPool::collectInst(tResourceID* instIds, int count)
+{
+    cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    if (count <= 0) {
+        return;
+    }
+    for (int n = count; n != 0; n--, instIds++) {
+        if (*instIds == tResourceID::Invalid()) {
+            continue;
+        }
+        InstIds[NumInstIds] = *instIds;
+        cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+        if (race->getGamePath() == 0) {
+            if (mission->isBitSet(0, NumInstIds, PoolId)) {
+                tInstanceRecord* instance = cWorld::getTheWorld()->getInstanceResource(*instIds);
+                if (instance->m_pActiveNode) {
+                    delete instance->m_pActiveNode;
+                }
+                new ("DeadNode", 0x20000000, 0) cDeadNode(instance);
+            }
+        } else {
+            tInstanceRecord* instance = cWorld::getTheWorld()->getInstanceResource(*instIds);
+            if (instance->m_pActiveNode) {
+                delete instance->m_pActiveNode;
+            }
+            new ("DeadNode", 0x20000000, 0) cDeadNode(instance);
+        }
+        NumInstIds++;
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", writeToReplayFrame__12cCollectPoolP15cReplayFramePtr);
 #ifdef SKIP_ASM
