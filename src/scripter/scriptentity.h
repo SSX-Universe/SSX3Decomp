@@ -79,6 +79,7 @@ public:
     cScriptPlayerChannelSpline();
     virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
     virtual void Stop();
+    virtual bool Update(float currFrame, float frameDelta, int& eventBits);
     virtual void* GetValue();
     virtual void* GetCustom();
     virtual int GetNextKeyFrame();
