@@ -322,6 +322,37 @@ float cAnimSequence::getNetWeight(int index)
 #endif
 
 INCLUDE_ASM("animation/animsequencer", writeToReplayFrame__13cAnimSequenceP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// The members, then the trigger count and the triggers.
+void cAnimSequence::writeToReplayFrame(cBxReplayFrame* data)
+{
+    data->write(reinterpret_cast<const char*>(&SequenceID), sizeof(SequenceID));
+    data->write(reinterpret_cast<const char*>(SubAnims), sizeof(SubAnims));
+    data->write(reinterpret_cast<const char*>(&OrientationOffset), sizeof(OrientationOffset));
+    data->write(reinterpret_cast<const char*>(&IsFlipped), sizeof(IsFlipped));
+    data->write(reinterpret_cast<const char*>(&Priority), sizeof(Priority));
+    data->write(reinterpret_cast<const char*>(&Mask), sizeof(Mask));
+    data->write(reinterpret_cast<const char*>(&TimeScale), sizeof(TimeScale));
+    data->write(reinterpret_cast<const char*>(&CurrentWeight), sizeof(CurrentWeight));
+    data->write(reinterpret_cast<const char*>(&TargetWeight), sizeof(TargetWeight));
+    data->write(reinterpret_cast<const char*>(&WeightTimer), sizeof(WeightTimer));
+    data->write(reinterpret_cast<const char*>(&IsFadeOutExpire), sizeof(IsFadeOutExpire));
+    data->write(reinterpret_cast<const char*>(&EndFadeTime), sizeof(EndFadeTime));
+    data->write(reinterpret_cast<const char*>(&StartFadeTime), sizeof(StartFadeTime));
+    data->write(reinterpret_cast<const char*>(&EventFlags), sizeof(EventFlags));
+    data->write(reinterpret_cast<const char*>(&EndEvent), sizeof(EndEvent));
+    data->write(reinterpret_cast<const char*>(&CheckTriggersAtCurrentFrame), sizeof(CheckTriggersAtCurrentFrame));
+    int numTriggers = 0;
+    tTrigger* trigger;
+    for (trigger = Triggers; trigger; trigger = trigger->Next) {
+        numTriggers++;
+    }
+    data->write(reinterpret_cast<const char*>(&numTriggers), sizeof(numTriggers));
+    for (trigger = Triggers; trigger; trigger = trigger->Next) {
+        data->write(reinterpret_cast<const char*>(trigger), sizeof(tTrigger));
+    }
+}
+#endif
 
 INCLUDE_ASM("animation/animsequencer", readFromReplayFrame__13cAnimSequenceP14cBxReplayFrame);
 
