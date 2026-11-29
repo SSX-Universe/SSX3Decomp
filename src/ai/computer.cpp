@@ -268,16 +268,11 @@ INCLUDE_ASM("ai/computer", getSpinCmd__9cComputerR8tSpinCmd);
 
 INCLUDE_ASM("ai/computer", getNaturalAirCmd__9cComputerR14tNaturalAirCmd);
 #ifdef SKIP_ASM
-// With enough air time off an unplanned jump it spins (and flips) either way; with little it steers.
+// With enough air time left it spins and flips; right before landing it steers at the target instead.
 void cComputer::getNaturalAirCmd(tNaturalAirCmd& cmd)
 {
-    cAirPredictor* predictor = AirPredictor;
-    float airTime;
-    if (predictor->isSimDone()) {
-        airTime = predictor->getAirTimeLeft();
-    } else {
-        airTime = 0.0f;
-    }
+    cAirPredictor* airPredictor = AirPredictor;
+    float airTime = airPredictor->isSimDone() ? airPredictor->getAirTimeLeft() : 0.0f;
     mIsSpinTrick = false;
     mIsGonnaMessUp = false;
     mIsNaturalAir = true;
@@ -302,7 +297,7 @@ void cComputer::getNaturalAirCmd(tNaturalAirCmd& cmd)
         mFlipAxis = 0.0f;
     }
     if (airTime < 0.5f && mFlipAxis == 0.0f && mSpinAxis == 0.0f) {
-        cmd.CruiseTurn = static_cast<int>(-calcTurn(calculateTargetPos()) * 31.0f);
+        cmd.setCruiseTurn(-calcTurn(calculateTargetPos()));
         mGrabID = -1;
     }
     cmd.GrabID = mGrabID;
@@ -921,19 +916,26 @@ bool cComputer::checkForAttack(int aiIndex)
 
 INCLUDE_ASM("ai/computer", checkForBlock__9cComputer);
 #ifdef SKIP_ASM
-// Decides every sixth tick whether to block a nearby human who is punching, and sticks to it for two seconds.
+// When a nearby human rider is punching, decides (now and then) whether to block, and keeps that answer for
+// two seconds.
 bool cComputer::checkForBlock()
 {
     if (mBlockTimer < 0.0f) {
         mBlockTimer = 0.0f;
-    } else if (mBlockTimer > 0.0f) {
+        return false;
+    }
+    if (mBlockTimer > 0.0f) {
         mBlockTimer -= 1.0f / 60.0f;
         return mShouldIBlock;
-    } else if (AITick() % 6 == 0) {
-        cAI* ai = SSXApp->getGame()->getAI();
-        for (int i = 0; i < ai->getNumRiders(); i++) {
-            if (i != getAIIndex() && ai->getRider(i)->isHuman() && Opponents[i].XYDist < 200.0f
-                && ai->getRider(i)->RiderAnim->getCurrentAnimCategory(static_cast<tAIAnimSequencerID>(1)) == 13) {
+    }
+    if (AITick() % 6 != 0) {
+        return false;
+    }
+    cAI* ai = SSXApp->getGame()->getAI();
+    for (int i = 0; i < ai->getNumRiders(); i++) {
+        if (i != getAIIndex()) {
+            if (ai->getRider(i)->isHuman() && Opponents[i].XYDist < 200.0f &&
+                ai->getRider(i)->RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch) {
                 mShouldIBlock = AIrand() % 100 < 25.0f;
                 mBlockTimer = 2.0f;
                 return mShouldIBlock;
