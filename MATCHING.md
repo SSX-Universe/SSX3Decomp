@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,426 | 35.92% |
+| Matching | 5,458 | 36.13% |
 | Partial | 62 | 0.41% |
-| Not started | 9,619 | 63.67% |
+| Not started | 9,587 | 63.46% |
 | **Total** | **15,107** | |
 
-Code matched: 639,640 of 3,330,556 bytes (19.21%).
+Code matched: 641,768 of 3,330,556 bytes (19.27%).
 
 ## Per-file summary
 
@@ -58,6 +58,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/sharedloginman` | 39 | 0 | 6 | 45 |
 | `world/worldcache` | 34 | 2 | 4 | 40 |
 | `ai/rideranim` | 33 | 1 | 0 | 34 |
+| `fe/festatenetconfig` | 33 | 0 | 111 | 144 |
 | `render/particle` | 32 | 1 | 13 | 46 |
 | `animation/animsequencer` | 32 | 0 | 6 | 38 |
 | `sound/icepick/worldtriggermanager` | 32 | 0 | 6 | 38 |
@@ -1295,7 +1296,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fesound` | 1 | 0 | 0 | 1 |
 | `fe/festatecharselect` | 1 | 0 | 7 | 8 |
 | `fe/festatecredits` | 1 | 0 | 1 | 2 |
-| `fe/festatenetconfig` | 1 | 0 | 143 | 144 |
 | `fe/festatenetmainmenu` | 1 | 0 | 87 | 88 |
 | `fe/festateruleselect` | 1 | 0 | 33 | 34 |
 | `fe/ovstatehiscorelist` | 1 | 0 | 0 | 1 |
@@ -26863,11 +26863,43 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetconfig`
 
-1 matching, 0 partial, 143 not started (144 total)
+33 matching, 0 partial, 111 not started (144 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEStateChallengeReceivedPopup::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 72 |
+| `cFEStateChallengeReceivedPopup::onGainTransition(bool)` | Matching | 100.00% | 112 |
+| `func_001B0F28(int)` | Matching | 100.00% | 56 |
+| `cFEStateChatRoom::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 72 |
+| `cFEStateChatRoom::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 128 |
+| `cFEStateNetConfig::onWidgetPair(cUIPair *, unsigned int)` | Matching | 100.00% | 8 |
+| `cFEStateAuthDNASError::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 104 |
+| `cUnknownFEStateNet4687D0::func_001B7778` | Matching | 100.00% | 48 |
+| `cFEStateChatRoom::~cFEStateChatRoom(void)` | Matching | 99.00% | 40 |
+| `cFEStateAuthDNASError::~cFEStateAuthDNASError(void)` | Matching | 99.00% | 40 |
 | `cFEStateAuthDNAS::onWidgetCreate(cUIThing *)` | Matching | 97.58% | 248 |
+| `cFEStateChatRoom::func_001B3760(cUIState *, unsigned int)` | Matching | 96.33% | 120 |
+| `cFEStateChatRoom::func_001B37D8(cUIState *, unsigned int)` | Matching | 96.33% | 120 |
+| `cFEStateAuthDNASError::cFEStateAuthDNASError(cUIEngine *, cUIState *, int, int, int)` | Matching | 96.07% | 112 |
+| `cFEStateAuthDNASError::onCreateScreen` | Matching | 95.77% | 104 |
+| `cFEStateOnlineCharacterSelect::onPopupEvent(cUIState *, unsigned int)` | Matching | 95.45% | 88 |
+| `cFEStateChatRoom::onUpdate` | Matching | 95.41% | 88 |
+| `cFEStateChallengeReceivedPopup::cFEStateChallengeReceivedPopup(cUIEngine *, cUIState *, char const *)` | Matching | 95.38% | 96 |
+| `cFEStateOnlineCharacterSelect::cFEStateOnlineCharacterSelect(cUIEngine *)` | Matching | 94.50% | 80 |
+| `cFEStateChallengeReceivedPopup::func_001B0628(cUIState *, unsigned int)` | Matching | 94.44% | 72 |
+| `cFEStateOnlineCharacterSelect::onInputBegin(cUIInput *)` | Matching | 94.39% | 72 |
+| `cFEStateChatRoom::onGainFocus(cUIState *)` | Matching | 93.75% | 64 |
+| `cFEStateAuthDNAS::handleEvent(int, void *)` | Matching | 91.67% | 48 |
+| `cFEStateAuthDNASError::handleEvent(int, void *)` | Matching | 91.67% | 48 |
+| `cFEStateChallengeReceivedPopup::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
+| `cFEStateNetConfig::onWidgetListBox(cUIListBox *, unsigned int)` | Matching | 90.00% | 40 |
+| `cFEStateAuthDNAS::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 90.00% | 40 |
+| `cFEStateAuthDNAS::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
+| `cFEStateAuthDNASError::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
+| `cUnknownFEStateNet4687D0::func_001B70A8` | Matching | 90.00% | 40 |
+| `cFEStateChallengeReceivedPopup::onUpdate` | Matching | 87.50% | 32 |
+| `cFEStateOnlineCharacterSelect::onUpdate` | Matching | 87.50% | 32 |
+| `cUnknownFEStateNet4687D0::onCreateScreen` | Matching | 87.50% | 32 |
 
 ### `fe/festatenetcreate`
 
