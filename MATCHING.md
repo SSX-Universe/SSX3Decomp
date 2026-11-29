@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,277 | 34.93% |
+| Matching | 5,425 | 35.91% |
 | Partial | 61 | 0.40% |
-| Not started | 9,769 | 64.67% |
+| Not started | 9,621 | 63.69% |
 | **Total** | **15,107** | |
 
-Code matched: 626,800 of 3,330,556 bytes (18.82%).
+Code matched: 639,032 of 3,330,556 bytes (19.19%).
 
 ## Per-file summary
 
@@ -25,6 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 156 | 0 | 17 | 173 |
+| `worldpainter/worldpainterquery` | 154 | 0 | 21 | 175 |
 | `scripter/ssxscriptengine` | 139 | 2 | 31 | 172 |
 | `main/memcard` | 101 | 1 | 18 | 120 |
 | `inseq/inseq` | 100 | 1 | 26 | 127 |
@@ -196,7 +197,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/texflipmodifier` | 5 | 1 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
-| `worldpainter/worldpainterquery` | 6 | 0 | 169 | 175 |
 | `ai/airpredictor` | 5 | 0 | 4 | 9 |
 | `ai/control/railslidecontrol` | 5 | 0 | 2 | 7 |
 | `ai/ridercontrol` | 5 | 0 | 6 | 11 |
@@ -31272,16 +31272,164 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `worldpainter/worldpainterquery`
 
-6 matching, 0 partial, 169 not started (175 total)
+154 matching, 0 partial, 21 not started (175 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `tWPInGameData_MusicTrigger::debugBlend` | Matching | 100.00% | 8 |
+| `tWPInGameData_Mix::debugBlend` | Matching | 100.00% | 8 |
+| `tWPInGameData_Ambience::debugBlend` | Matching | 100.00% | 8 |
+| `tWPInGameData_Speech::debugBlend` | Matching | 100.00% | 8 |
+| `tWPInGameData_Camera::debugBlend` | Matching | 100.00% | 8 |
+| `tWPInGameData_Fog::debugBlend` | Matching | 100.00% | 8 |
+| `tWPInGameData_LightGlow::debugBlend` | Matching | 100.00% | 8 |
+| `tWPInGameData_ScreenTint::debugBlend` | Matching | 100.00% | 8 |
+| `tWPInGameData_SkyBox::debugBlend` | Matching | 100.00% | 8 |
+| `tWPInGameData_Sun::debugBlend` | Matching | 100.00% | 8 |
+| `tWPInGameData_Surface::debugBlend` | Matching | 100.00% | 8 |
+| `tWPInGameData_Lighting::debugBlend` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::debugBlend` | Matching | 100.00% | 8 |
+| `tWPInGameData_Danger::debugBlend` | Matching | 100.00% | 8 |
+| `tWPInGameData_LightGlow::isEqual(tWPData const *)` | Matching | 100.00% | 168 |
+| `tWPInGameData_Lighting::isEqual(tWPData const *)` | Matching | 100.00% | 176 |
+| `tWPInGameData_Weather::isEqual(tWPData const *)` | Matching | 100.00% | 408 |
+| `tWPInGameData_Mix::setDefaults` | Matching | 100.00% | 16 |
+| `tWPInGameData_Ambience::setDefaults` | Matching | 100.00% | 16 |
+| `tWPInGameData_Speech::setDefaults` | Matching | 100.00% | 16 |
+| `tWPInGameData_ScreenTint::setDefaults` | Matching | 100.00% | 40 |
+| `tWPInGameData_Danger::setDefaults` | Matching | 100.00% | 16 |
 | `cWorldPainterQuery::lookupRegion(cWorldPainterLayer *, float, float)` | Matching | 100.00% | 72 |
+| `tWPInGameData::func_002C0AA0(int &, int const &, float)` | Matching | 100.00% | 80 |
+| `tWPInGameData::func_002C0AF0(float &, float const &, float)` | Matching | 100.00% | 64 |
 | `func_002C1458()` | Matching | 100.00% | 8 |
+| `tWPInGameData_MusicTrigger::Type` | Matching | 100.00% | 8 |
+| `tWPInGameData_MusicTrigger::Value` | Matching | 100.00% | 8 |
+| `tWPInGameData_Mix::MixPreset` | Matching | 100.00% | 8 |
+| `tWPInGameData_Ambience::BankID` | Matching | 100.00% | 8 |
+| `tWPInGameData_Speech::SpeechID` | Matching | 100.00% | 8 |
+| `tWPInGameData_Camera::DrawDistance` | Matching | 100.00% | 8 |
+| `tWPInGameData_Fog::FogDensity` | Matching | 100.00% | 8 |
+| `tWPInGameData_Fog::FogNear` | Matching | 100.00% | 8 |
+| `tWPInGameData_Fog::FogFar` | Matching | 100.00% | 8 |
+| `tWPInGameData_Fog::FogColourR` | Matching | 100.00% | 8 |
+| `tWPInGameData_Fog::FogColourG` | Matching | 100.00% | 8 |
+| `tWPInGameData_Fog::FogColourB` | Matching | 100.00% | 8 |
+| `tWPInGameData_LightGlow::LightGlowCutoff` | Matching | 100.00% | 8 |
+| `tWPInGameData_LightGlow::LightGlowCutoffScale` | Matching | 100.00% | 8 |
+| `tWPInGameData_LightGlow::LightGlowCopyIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData_LightGlow::LightGlowSourceIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData_LightGlow::LightGlowFrameIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData_LightGlow::LightGlowBlend2` | Matching | 100.00% | 8 |
+| `tWPInGameData_LightGlow::LightGlowBlend3` | Matching | 100.00% | 8 |
+| `tWPInGameData_ScreenTint::ScreenTintScaleR` | Matching | 100.00% | 8 |
+| `tWPInGameData_ScreenTint::ScreenTintScaleG` | Matching | 100.00% | 8 |
+| `tWPInGameData_ScreenTint::ScreenTintScaleB` | Matching | 100.00% | 8 |
+| `tWPInGameData_ScreenTint::ScreenTintOffsetR` | Matching | 100.00% | 8 |
+| `tWPInGameData_ScreenTint::ScreenTintOffsetG` | Matching | 100.00% | 8 |
+| `tWPInGameData_ScreenTint::ScreenTintOffsetB` | Matching | 100.00% | 8 |
+| `tWPInGameData_SkyBox::SkyBoxRotation` | Matching | 100.00% | 8 |
+| `tWPInGameData_Sun::SunPitchOffset` | Matching | 100.00% | 8 |
+| `tWPInGameData_Sun::SunYawOffset` | Matching | 100.00% | 8 |
+| `tWPInGameData_Sun::SunColorR` | Matching | 100.00% | 8 |
+| `tWPInGameData_Sun::SunColorG` | Matching | 100.00% | 8 |
+| `tWPInGameData_Sun::SunColorB` | Matching | 100.00% | 8 |
+| `tWPInGameData_Sun::SunIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData_Sun::SunType` | Matching | 100.00% | 8 |
+| `tWPInGameData_Sun::LensIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData_Sun::SunRadius` | Matching | 100.00% | 8 |
+| `tWPInGameData_Surface::SnowSparkleDensity` | Matching | 100.00% | 8 |
+| `tWPInGameData_Lighting::LightIrradianceName` | Matching | 100.00% | 8 |
+| `tWPInGameData_Lighting::ShadowIrradianceName` | Matching | 100.00% | 8 |
+| `tWPInGameData_Lighting::TunnelIrradianceName` | Matching | 100.00% | 8 |
+| `tWPInGameData_Lighting::ObjectIrradianceName` | Matching | 100.00% | 8 |
+| `tWPInGameData_Lighting::AmbientLightIntensityOffset` | Matching | 100.00% | 8 |
+| `tWPInGameData_Lighting::RimLightIntensityOffset` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::SnowIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::FlakeSize` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::WindIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::WindRotation` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::PlayerWindIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::Temperature` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::SnowFlurries` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::SnowGravityMultiplier` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::SnowFluffItensity` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::SnowFluffWindIntensity` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::LightningChance` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::SnowFlakeColourA` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::SnowFlakeColourR` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::SnowFlakeColourG` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::SnowFlakeColourB` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::SnowFluffColourA` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::SnowFluffColourR` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::SnowFluffColourG` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::SnowFluffColourB` | Matching | 100.00% | 8 |
+| `tWPInGameData_Danger::Level` | Matching | 100.00% | 8 |
+| `tWPInGameData_Danger::PointRate` | Matching | 100.00% | 8 |
+| `tWPInGameData_Weather::setDefaults` | Matching | 99.96% | 112 |
+| `tWPInGameData_Camera::setDefaults` | Matching | 99.75% | 16 |
+| `tWPInGameData_Lighting::setDefaults` | Matching | 99.67% | 96 |
+| `tWPInGameData_Weather::readFromReplayFrame(cReplayFramePtr *)` | Matching | 99.64% | 1112 |
+| `tWPInGameData_Weather::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 99.64% | 1112 |
+| `tWPInGameData_Sun::tWPInGameData_Sun(void)` | Matching | 99.61% | 112 |
+| `tWPInGameData_LightGlow::tWPInGameData_LightGlow(void)` | Matching | 99.54% | 96 |
+| `tWPInGameData_ScreenTint::tWPInGameData_ScreenTint(void)` | Matching | 99.50% | 88 |
+| `tWPInGameData_Sun::readFromReplayFrame(cReplayFramePtr *)` | Matching | 99.28% | 552 |
+| `tWPInGameData_Sun::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 99.28% | 552 |
+| `tWPInGameData_LightGlow::readFromReplayFrame(cReplayFramePtr *)` | Matching | 99.09% | 440 |
+| `tWPInGameData_LightGlow::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 99.09% | 440 |
+| `tWPInGameData_MusicTrigger::tWPInGameData_MusicTrigger(void)` | Matching | 99.08% | 48 |
+| `tWPInGameData_Danger::tWPInGameData_Danger(void)` | Matching | 99.08% | 48 |
+| `tWPInGameData_Fog::readFromReplayFrame(cReplayFramePtr *)` | Matching | 98.96% | 384 |
+| `tWPInGameData_ScreenTint::readFromReplayFrame(cReplayFramePtr *)` | Matching | 98.96% | 384 |
+| `tWPInGameData_Lighting::readFromReplayFrame(cReplayFramePtr *)` | Matching | 98.96% | 384 |
+| `tWPInGameData_Fog::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 98.96% | 384 |
+| `tWPInGameData_ScreenTint::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 98.96% | 384 |
+| `tWPInGameData_Lighting::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 98.96% | 384 |
+| `tWPInGameData_Mix::tWPInGameData_Mix(void)` | Matching | 98.90% | 40 |
+| `tWPInGameData_Ambience::tWPInGameData_Ambience(void)` | Matching | 98.90% | 40 |
+| `tWPInGameData_Speech::tWPInGameData_Speech(void)` | Matching | 98.90% | 40 |
+| `tWPInGameData_SkyBox::tWPInGameData_SkyBox(void)` | Matching | 98.90% | 40 |
+| `tWPInGameData_Camera::tWPInGameData_Camera(void)` | Matching | 98.80% | 40 |
+| `tWPInGameData_Sun::isEqual(tWPData const *)` | Matching | 98.08% | 208 |
+| `tWPInGameData_Weather::tWPInGameData_Weather(void)` | Matching | 97.93% | 216 |
+| `tWPInGameData_MusicTrigger::readFromReplayFrame(cReplayFramePtr *)` | Matching | 97.50% | 160 |
+| `tWPInGameData_Danger::readFromReplayFrame(cReplayFramePtr *)` | Matching | 97.50% | 160 |
+| `tWPInGameData_MusicTrigger::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 97.50% | 160 |
+| `tWPInGameData_Danger::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 97.50% | 160 |
+| `tWPInGameData_Fog::isEqual(tWPData const *)` | Matching | 97.37% | 152 |
+| `tWPInGameData_ScreenTint::isEqual(tWPData const *)` | Matching | 97.37% | 152 |
 | `cWorldPainterQuery::~cWorldPainterQuery(void)` | Matching | 97.13% | 184 |
+| `tWPInGameData_Mix::readFromReplayFrame(cReplayFramePtr *)` | Matching | 96.15% | 104 |
+| `tWPInGameData_Ambience::readFromReplayFrame(cReplayFramePtr *)` | Matching | 96.15% | 104 |
+| `tWPInGameData_Speech::readFromReplayFrame(cReplayFramePtr *)` | Matching | 96.15% | 104 |
+| `tWPInGameData_Camera::readFromReplayFrame(cReplayFramePtr *)` | Matching | 96.15% | 104 |
+| `tWPInGameData_SkyBox::readFromReplayFrame(cReplayFramePtr *)` | Matching | 96.15% | 104 |
+| `tWPInGameData_Surface::readFromReplayFrame(cReplayFramePtr *)` | Matching | 96.15% | 104 |
+| `tWPInGameData_Mix::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 96.15% | 104 |
+| `tWPInGameData_Ambience::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 96.15% | 104 |
+| `tWPInGameData_Speech::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 96.15% | 104 |
+| `tWPInGameData_Camera::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 96.15% | 104 |
+| `tWPInGameData_SkyBox::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 96.15% | 104 |
+| `tWPInGameData_Surface::writeToReplayFrame(cReplayFramePtr *) const` | Matching | 96.15% | 104 |
+| `tWPInGameData_Fog::tWPInGameData_Fog(void)` | Matching | 95.54% | 104 |
 | `cWorldPainterMan::getQuery(tWorldPainterRegionType const &)` | Matching | 93.89% | 72 |
 | `cWorldPainterQuery::reset` | Matching | 93.62% | 64 |
+| `tWPInGameData_Danger::isEqual(tWPData const *)` | Matching | 92.86% | 56 |
+| `tWPInGameData_Sun::setDefaults` | Matching | 92.86% | 56 |
+| `tWPInGameData_Fog::setDefaults` | Matching | 92.50% | 56 |
+| `tWPInGameData_MusicTrigger::isEqual(tWPData const *)` | Matching | 91.67% | 48 |
+| `tWPInGameData_LightGlow::setDefaults` | Matching | 91.67% | 48 |
+| `tWPInGameData_Surface::tWPInGameData_Surface(void)` | Matching | 90.75% | 48 |
+| `tWPInGameData_Camera::isEqual(tWPData const *)` | Matching | 90.00% | 40 |
+| `tWPInGameData_SkyBox::isEqual(tWPData const *)` | Matching | 90.00% | 40 |
+| `tWPInGameData_Surface::isEqual(tWPData const *)` | Matching | 90.00% | 40 |
 | `cWorldPainterMan::reset` | Matching | 87.50% | 32 |
+| `tWPInGameData_Mix::isEqual(tWPData const *)` | Matching | 83.33% | 24 |
+| `tWPInGameData_Ambience::isEqual(tWPData const *)` | Matching | 83.33% | 24 |
+| `tWPInGameData_Speech::isEqual(tWPData const *)` | Matching | 83.33% | 24 |
+| `tWPInGameData_MusicTrigger::setDefaults` | Matching | 83.33% | 24 |
+| `tWPInGameData_Surface::setDefaults` | Matching | 83.33% | 24 |
+| `tWPInGameData_SkyBox::setDefaults` | Matching | 75.00% | 16 |
 
 ### `wscript/wscriptfunc`
 
