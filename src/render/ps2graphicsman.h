@@ -7,6 +7,16 @@
 #include "util/menu.h"
 
 class cPS2TexMan;
+struct tLightRecord;
+
+// One strip for func_00386D10/func_00386DD0 (no source name). Size 0x14.
+struct tUnknownStrip {
+    /* 0x00 */ const void* Unknown00;
+    /* 0x04 */ const void* Unknown04;
+    /* 0x08 */ int NumVerts; // strips with fewer than 2 are skipped
+    /* 0x0C */ float Unknown0C;
+    /* 0x10 */ float Unknown10;
+};
 
 // One display mode: the name comes first. Size 0xA4 (PSP type name; the PS2 layout isn't known).
 struct tDisplayMode {
@@ -61,6 +71,7 @@ public:
     void SetScreenBrightness(float brightness);
     float GetScreenBrightness();
     virtual bool SetDisplayMode(int mode); // slot 4
+    virtual cGridMesh* CreateGridMesh(int width, int height, int flags);
     virtual void SetDTV(bool dtv);
     virtual void SetScreenClearColour(const tRGB& colour);
     virtual tRect GetViewportWindow();
@@ -90,10 +101,24 @@ public:
     // Unnamed; see docs/unnamed_symbols.md.
     void func_003825F8(); // the GS interrupt's work
     void func_00382688(); // the DMA channel 0 interrupt's work
+    bool func_00383770(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5); // flushes, then func_00383808
+    void func_00383808(int unknown5, int unknown6, int unknown3, int unknown4, int unknown7, int unknown8, int unknown1,
+                       int unknown2);
+    void func_00386D10(const tUnknownStrip* strips, int numStrips, int unknown1, int unknown2, bool unknown3,
+                       float unknown4, float unknown5);
+    void func_00386DD0(const tUnknownStrip* strips, int numStrips, int unknown1, int unknown2, bool unknown3);
+    void func_00387EC0(const void* unknown00, const void* unknown04, int numVerts, int unknown1, int unknown2,
+                       bool unknown3, float unknown4, float unknown5); // draws one strip
     // Sets the display up from one mode's values.
     void func_0037BD98(int unknown80, int unknown84, int unknown88, int unknown8C, int unknown90, int unknown94,
                        int unknown98, int unknown1, bool unknown2, bool unknown3, int unknownA0);
     void func_00389118(); // removes the GS and DMA interrupt handlers (slot 119)
+    bool func_0037BD38(int frameFormat, int zFormat); // whether a z buffer format suits a frame buffer format
+    void func_0037C570(const tRGB& colour);
+    tRGB func_0037C638();
+    t4Vector func_0037DEE0(const t4Vector& v); // to screen coordinates
+    t4Vector func_0037DF40(const t4Vector& v);
+    unsigned int func_0037DF88(const t4Vector& min, const t4Vector& max); // the projected textures the box is in
     void func_0037D090(int textureId, int mmin, int mmag, int l, int k); // sets a texture's TEX1 filtering
     void func_0037C808();
     int func_003826E0();
@@ -113,15 +138,26 @@ public:
     /* 0x18F4 */ cPS2TexMan* mpTexMan; // inferred from the bxps2tex calls on it
     /* 0x18F8 */ int TextureUsed[2000];
     /* 0x3838 */ int TextureUsedSaved[2000];
-    /* 0x5778 */ char Unknown5778[0x24C];
+    /* 0x5778 */ char Unknown5778[0x128];
+    /* 0x58A0 */ t4Matrix Unknown58A0; // projects to the screen (func_0037DEE0, func_0037DF40)
+    /* 0x58E0 */ t4Vector Unknown58E0; // screen scale
+    /* 0x58F0 */ t4Vector Unknown58F0; // screen offset
+    /* 0x5900 */ char Unknown5900[0xC4];
     /* 0x59C4 */ int NumDisplayModes;
     /* 0x59C8 */ int CurrentDisplayMode;
     /* 0x59CC */ tDisplayMode* DisplayModes;
-    /* 0x59D0 */ char Unknown59D0[0x28];
+    /* 0x59D0 */ char Unknown59D0[0x1C];
+    /* 0x59EC */ unsigned int Unknown59EC[3]; // an RGB scale, 128 is 1.0 (func_0037C570/func_0037C638)
     /* 0x59F8 */ unsigned int ScreenFade; // 128 is black, 0 full brightness
     /* 0x59FC */ char Unknown59FC[0x14];
     /* 0x5A10 */ int Unknown5A10;
-    /* 0x5A14 */ char Unknown5A14[0x78];
+    /* 0x5A14 */ char Unknown5A14[0x1C];
+    /* 0x5A30 */ int Unknown5A30;
+    /* 0x5A34 */ char Unknown5A34[0x8];
+    /* 0x5A3C */ int Unknown5A3C;
+    /* 0x5A40 */ char Unknown5A40[0x44];
+    /* 0x5A84 */ int Unknown5A84;
+    /* 0x5A88 */ char Unknown5A88[0x4];
     /* 0x5A8C */ volatile int Unknown5A8C; // a state the interrupt handlers move on
     /* 0x5A90 */ int Unknown5A90[2];
     /* 0x5A98 */ char Unknown5A98[0x20];
@@ -172,5 +208,9 @@ public:
 // The GS (cause 2) and DMA channel 0 interrupt handlers; arg is the graphics manager (no source names).
 int func_003825C0(int cause, void* arg, void* addr);
 int func_00382650(int channel, void* arg, void* addr);
+// The direction and distance from pos to a light, if pos is within the light's range (no source names).
+bool func_0038A530(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist,
+                   float* facing);
+bool func_0038A618(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist);
 
 #endif /* RENDER_PS2GRAPHICSMAN_H */

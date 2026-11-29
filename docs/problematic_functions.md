@@ -709,3 +709,9 @@ Not attempted in this unit: both `containsPoint` overrides and the trigger camer
 axis-angle matrix helper or long VU0 float code). 0x00176270-0x00176320 and 0x00176438 look like this unit's local
 copies of header inlines (the cCameraAlgorithm set matches in slot order).
 
+## render/ps2graphicsman: `func_0038A618__FRC8t3VectorR8t4VectorPC12tLightRecordPfT3` (99.4%)
+
+Only the z difference differs: retail loads pos.z before the light's z (registers swapped), while the
+func_0038A530 sibling loads them the other way, as ours does. Tried a t3Vector difference (56%), `-pos.z + light.z` (80%)
+and four statement orders for the rest.
+
