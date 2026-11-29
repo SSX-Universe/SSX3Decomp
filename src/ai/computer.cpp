@@ -3,6 +3,8 @@
 #include "replay/replaycache.h"
 #include "ai/ridermetrix.h"
 #include "ai/computer.h"
+#include "ai/control/boardpresscontrol.h"
+#include "eamath.h"
 #include "sound/ssxaudio.h"
 #include "sound/audiointerface.h"
 #include "be/beintaggression.h"
@@ -156,6 +158,29 @@ void cComputer::getCruiseCmd(tCruiseCmd& cmd)
 INCLUDE_ASM("ai/computer", getPrewindCmd__9cComputerR11tPrewindCmd);
 
 INCLUDE_ASM("ai/computer", getBoardPressCmd__9cComputerR14tBoardPressCmd);
+#ifdef SKIP_ASM
+// Steers towards the target; on a board press event it also leans into the press.
+void cComputer::getBoardPressCmd(tBoardPressCmd& cmd)
+{
+    bool backwards;
+    bool isBoardPress = checkForBoardPress(backwards);
+    float press = 1.0f;
+    if (backwards) {
+        press = -1.0f;
+    }
+    cmd.setCruiseTurn(calcTurn(calculateTargetPos()));
+    if (isBoardPress) {
+        cmd.setBoardPress(press);
+        t4Vector side = Side;
+        float balance = bracket(-1.0f, side.z * 2.0f, 1.0f);
+        if (EA::Math::fAbs(balance) > 0.1f) {
+            cmd.setRailBalance(balance);
+        }
+    } else {
+        cmd.setBoardPress(0.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", getRailslideCmd__9cComputerR13tRailslideCmd);
 

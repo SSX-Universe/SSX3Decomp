@@ -1,4 +1,6 @@
 _main = 0x00100008; //type:func
+calcTurn__9cComputerRC8t4Vector = 0x00100348; //type:func
+calculateTargetPos__9cComputer = 0x00100610; //type:func
 __10cDangerManP3cAI = 0x00101310; //type:func
 Update__10cDangerMan = 0x001013A8; //type:func
 Reset__10cDangerMan = 0x00101688; //type:func
