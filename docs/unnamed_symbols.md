@@ -270,3 +270,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe: `0x00441B14` `D_00441B14` (int, not small data), cleared by cFEStateLodge::onCreateScreen before it changes the music state (the PSP clears a byte at +7 of an unnamed object there).
 - main/aivisualeffectsmenu: `0x004D1C88` `D_004D1C88` (cAvalancheMenu), the page that cAIVisualEffectsMainMenu's "Avalanche Effects" item opens.
 - `0x004A4540` `D_004A4540` (gp+0x1450, main/ssxapp): set by cSSXApp::parseCommandLine to 1 when -nohud cleared cSSXApp+0x64, else 0.
+- `0x0045AFE8` `D_0045AFE8` (int[3][4]): the collectibles targets per peak and medal that cBERewardInterface::calculateNextCollectiblesLevel reads.
