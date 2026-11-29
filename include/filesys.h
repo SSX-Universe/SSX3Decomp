@@ -66,6 +66,10 @@ int FILE_loadatz(const char* name, void* address, int maxsize);
 // The size of a BIG archive header, or 0 when data is not one.
 int BIG_sizeofheader(const void* data);
 
+// Finds the archive member with this name (or, with a null name, this index) in a BIG header. Stores its
+// offset and size and returns its name, or null.
+char* BIG_locateentryz(const void* data, const char* name, int index, int* offset, int* size);
+
 #ifdef __cplusplus
 }
 #endif
