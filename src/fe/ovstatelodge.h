@@ -10,6 +10,7 @@ class cUIThing;
 // The enter-lodge screen. Only what decompiled code uses is declared.
 class cOVState_ENTERLODGE : public cOVState {
 public:
+    virtual ~cOVState_ENTERLODGE();
     void onCreateScreen();
     void onDestroyScreen();
     void onGainFocus(cUIState* pPrevState);
