@@ -248,7 +248,8 @@ public:
     /* 0x4A0 */ char Unknown4A0[0x20];
     /* 0x4C0 */ float Unknown4C0; // distance along the AI path
     /* 0x4C4 */ float Unknown4C4; // the computer looks for path events up to 50 past this
-    /* 0x4C8 */ char Unknown4C8[0x8];
+    /* 0x4C8 */ float PathDistXY; // PSP 0x10D8
+    /* 0x4CC */ float PathHeading; // PSP 0x10DC
     /* 0x4D0 */ float DistanceLeft; // PSP 0x10E0
     /* 0x4D4 */ char Unknown4D4[0x4];
     /* 0x4D8 */ float TotalPathDistance;
@@ -365,6 +366,7 @@ public:
     t4Vector getSide() const;
     t4Vector getRotation() const;
     cRiderHandler* getRiderHandler() { return RiderHandler; }
+    cAirPredictor* getAirPredictor() { return AirPredictor; } // PSP name
     t4Vector getFront() const { return Front; }
     float getHeading(); // the angle of the front vector in the ground plane
     // Where this rider starts the event (its default start point).

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "math.h"
 #include "realmem.h"
 #include "replay/replaycache.h"
 #include "ai/ridermetrix.h"
@@ -831,6 +832,46 @@ void cComputer::resetCounters()
 #endif
 
 INCLUDE_ASM("ai/computer", checkForReset__9cComputer);
+#ifdef SKIP_ASM
+// Whether the computer rider should be reset: after more than a second of facing over 60 degrees away from the path
+// while it has no target, or after wandering (not in the air and away from the path) for 223 frames. A rider in the
+// air too long, or on a rail while facing the wrong way, is reset at once.
+bool cComputer::checkForReset()
+{
+    float heading = EA::Math::fATan2(getFront().y, getFront().x); // the inlined cRider::getHeading
+    float headingDiff = minradian(PathHeading - heading);
+    if (mTargetID < 0) {
+        // fabsf (the compiler builtin): EA::Math::fAbs schedules differently here
+        if (fabsf(headingDiff) > deg2rad(60.0f)) {
+            mBadHeadingTime++;
+        } else {
+            mBadHeadingTime = 0;
+        }
+    } else {
+        mBadHeadingTime = 0;
+    }
+    bool wrongWay = mBadHeadingTime > 60;
+    if (getMotionState() == MS_Wipeout) {
+        wrongWay = false;
+        mWanderTime++;
+    } else if (getMotionState() == MS_Railslide && mBadHeadingTime > 0) {
+        return true;
+    } else if (getMotionState() == MS_Air || PathDistXY < 1000.0f) {
+        mWanderTime = 0;
+        wrongWay = false;
+        if (getMotionState() == MS_Air && getAirPredictor()->getCurrentAirTime() > 30.0f) {
+            return true;
+        }
+    } else {
+        mWanderTime++;
+    }
+    bool reset = wrongWay || mWanderTime >= 223;
+    if (getControlState() != CS_Wipeout) {
+        reset = reset && mTargetID < 0;
+    }
+    return reset;
+}
+#endif
 
 INCLUDE_ASM("ai/computer", scorePath__9cComputerP7cAIPath);
 
