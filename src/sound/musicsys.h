@@ -128,7 +128,7 @@ public:
     /* 0x124 */ char SongNames[64][11];
     /* 0x3E4 */ char Unknown3E4[0x4];
     /* 0x3E8 */ int NumPlayedSongs;
-    /* 0x3EC */ char Unknown3EC[0x4];
+    /* 0x3EC */ int NumSongs; // the number of entries in Songs
     /* 0x3F0 */ int CurrentSong;
     /* 0x3F4 */ char Unknown3F4[0x4];
     /* 0x3F8 */ long PlayedSongMask;
