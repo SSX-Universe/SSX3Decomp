@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,637 | 37.31% |
+| Matching | 5,640 | 37.33% |
 | Partial | 66 | 0.44% |
-| Not started | 9,404 | 62.25% |
+| Not started | 9,401 | 62.23% |
 | **Total** | **15,107** | |
 
-Code matched: 652,096 of 3,330,556 bytes (19.58%).
+Code matched: 652,408 of 3,330,556 bytes (19.59%).
 
 ## Per-file summary
 
@@ -147,6 +147,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
 | `ai/riderhandler` | 10 | 0 | 8 | 18 |
 | `animation/animmodel` | 10 | 0 | 13 | 23 |
+| `be/be` | 10 | 0 | 2 | 12 |
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 1 | 11 |
@@ -156,7 +157,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uitextscroll` | 10 | 0 | 4 | 14 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `worldpainter/worldpainterman` | 10 | 0 | 8 | 18 |
-| `be/be` | 9 | 0 | 3 | 12 |
 | `bx/appman` | 9 | 0 | 9 | 18 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
@@ -210,6 +210,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/cubicspline` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgorithms` | 5 | 0 | 2 | 7 |
+| `fe/festatenetaccount` | 4 | 1 | 143 | 148 |
 | `fe/ovstatelodge` | 5 | 0 | 0 | 5 |
 | `fe/ovstatemission` | 5 | 0 | 1 | 6 |
 | `main/aivisualeffectsmenu` | 5 | 0 | 7 | 12 |
@@ -230,7 +231,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/railslidemotion` | 2 | 2 | 3 | 7 |
 | `be/beintaggression` | 4 | 0 | 2 | 6 |
 | `bx/md5` | 4 | 0 | 0 | 4 |
-| `fe/festatenetaccount` | 3 | 1 | 144 | 148 |
 | `intersect/worldsphtree` | 4 | 0 | 1 | 5 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
@@ -1246,6 +1246,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/remnode` | 1 | 0 | 0 | 1 |
 | `_Unknown/sprintf` | 1 | 0 | 0 | 1 |
 | `_Unknown/sprintf_002C27C0` | 1 | 0 | 0 | 1 |
+| `_Unknown/strcat` | 1 | 0 | 0 | 1 |
 | `_Unknown/strcpy` | 1 | 0 | 0 | 1 |
 | `_Unknown/strcpy_002C2540` | 1 | 0 | 0 | 1 |
 | `_Unknown/strcpy_002C2580` | 1 | 0 | 0 | 1 |
@@ -23857,7 +23858,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/strcat`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `makeTextPictLine(tTextPictLine*, const char*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 
 ### `_Unknown/strcpy`
 
@@ -24650,11 +24655,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/be`
 
-9 matching, 0 partial, 3 not started (12 total)
+10 matching, 0 partial, 2 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBE::getDataSize` | Matching | 100.00% | 8 |
+| `cBE::writeToData(void *)` | Matching | 100.00% | 112 |
 | `cBE::getInterface(eBE_Interface)` | Matching | 99.94% | 64 |
 | `cBE::getBE` | Matching | 99.64% | 200 |
 | `cBE::writeToReplayFrame(cReplayFramePtr *)` | Matching | 97.47% | 160 |
@@ -26123,13 +26129,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetaccount`
 
-3 matching, 1 partial, 144 not started (148 total)
+4 matching, 1 partial, 143 not started (148 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001A7BB0()` | Matching | 100.00% | 8 |
 | `func_001A8768()` | Matching | 100.00% | 8 |
 | `func_001A94D8()` | Matching | 100.00% | 8 |
+| `cUnknownFEStateNet::onCreateScreen` | Matching | 95.77% | 104 |
 | `cUnknownFEStateNet::createPopup` | Partial | 88.75% | 112 |
 
 ### `fe/festatenetconfig`

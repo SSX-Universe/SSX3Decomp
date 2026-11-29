@@ -1,4 +1,7 @@
 #include "common.h"
+#include "bx/hashname.h"
+#include "ui/uiscreen.h"
+#include "ui/uiengine.h"
 #include "fe/festatenetbase.h"
 #include "fe/fepopup.h"
 #include "bx/memman.h"
@@ -254,6 +257,16 @@ INCLUDE_ASM("fe/festatenetaccount", func_001ABED8);
 INCLUDE_ASM("fe/festatenetaccount", func_001ABF70);
 
 INCLUDE_ASM("fe/festatenetaccount", onCreateScreen__18cUnknownFEStateNet);
+#ifdef SKIP_ASM
+void cUnknownFEStateNet::onCreateScreen()
+{
+    cUIEngine* engine = mpEngine;
+    mpScreen = engine->addScreenByHashName(this, GetHashValue32("Blank"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AC010);
 

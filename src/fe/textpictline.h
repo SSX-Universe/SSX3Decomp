@@ -39,6 +39,7 @@ struct tTextPictLine {
 };
 
 void splitTextPictLine(tTextPictLine* line);
+void makeTextPictLine(tTextPictLine* line, const char* text, cFont* font, const t2Vector& fontScale);
 void makeTextPictLine(tTextPictLine* line, const unsigned short* text, cFont* font, const t2Vector& fontScale);
 
 #endif /* FE_TEXTPICTLINE_H */

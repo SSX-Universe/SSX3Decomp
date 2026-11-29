@@ -1,4 +1,6 @@
 #include "common.h"
+#include "string.h"
+#include "realmem.h"
 #include "be/be.h"
 #include "be/belibrary.h"
 #include "be/bestatepre.h"
@@ -116,6 +118,17 @@ unsigned int cBE::getDataSize()
 INCLUDE_RODATA("be/be", D_0045A638);
 
 INCLUDE_ASM("be/be", writeToData__3cBEPv);
+#ifdef SKIP_ASM
+// Writes the save data with a CRC-16 of everything but its last word in that word.
+void cBE::writeToData(void* data)
+{
+    char* bytes = static_cast<char*>(data);
+    cBELibrary::writeToData(bytes);
+    int crc = MEM_crc16(bytes, getDataSize() - 4, 0xFBEA);
+    bytes += getDataSize() - 4;
+    memcpy(bytes, &crc, 4);
+}
+#endif
 
 INCLUDE_ASM("be/be", readFromData__3cBEPv);
 #ifdef SKIP_ASM
