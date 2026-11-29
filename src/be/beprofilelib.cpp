@@ -3,6 +3,14 @@
 #include "realmem.h"
 
 INCLUDE_ASM("be/beprofilelib", func_001567B8__13cBEProfileLibi);
+#ifdef SKIP_ASM
+void cBEProfileLib::func_001567B8(int unknown)
+{
+    for (int i = 0; i < 10; i++) {
+        this[i].func_00151600(i, unknown);
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beprofilelib", func_00156810);
 

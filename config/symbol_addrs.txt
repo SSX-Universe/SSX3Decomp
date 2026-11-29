@@ -693,6 +693,7 @@ getTotalMoneyEarned__C16cBEEconInterfacei = 0x001509F8; //type:func
 reduceMoney__16cBEEconInterfacei13eBECharactersUi = 0x00150B48; //type:func
 getCollectableCash__C16cBEEconInterface9eBEPeakID = 0x00151178; //type:func
 getMissionCash__C16cBEEconInterfacei = 0x001511B0; //type:func
+func_00151600__13cBEProfileLibii = 0x00151600; //type:func
 getScoreStats__16cBECharProfileDB13eBELocationID12eBEGameEvent = 0x00152398; //type:func
 setLocationVisited__13cBEProfileLib13eBELocationIDb = 0x00152430; //type:func
 getThis__16cBESaveInterface = 0x00152638; //type:func
