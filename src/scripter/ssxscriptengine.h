@@ -150,6 +150,8 @@ public:
     bool PlayVideo();
     void UpdateVideo();
     void ResetVideoEngine();
+    void PauseVideo(bool pause);
+    bool IsVideoOnLastFrame();
 
     // The PSP build packs the bools into one word each of 1 byte; the PS2 ones are 4 bytes.
     /* 0x00 */ cMoviePlayer* mpPlayer;
@@ -193,7 +195,17 @@ class cScriptPlayerMain;
 tSSXScriptHeader* GetSSXScriptHeader(cScriptPlayerMain* player);
 const tSSXScriptHeader* GetSSXScriptHeader(const char* pData);
 
-// A queue of scripted sequences (NIS). Size 0xCC.
+// A video's record: the file and how to leave it (PSP layout). Size 0x1C.
+struct tVideoDB {
+    /* 0x00 */ const char* pFileName;
+    /* 0x04 */ int transitionOut;    // eScriptTransition
+    /* 0x08 */ int transitionColour; // eScriptTransitionColour
+    /* 0x0C */ float transitionOutTime;
+    /* 0x10 */ int musicEventStart;
+    /* 0x14 */ int musicEventSkip;
+    /* 0x18 */ int musicEventEnd;
+};
+
 class cSSXScriptEngine;
 
 // Script categories (PSP values; the PS2 transport sequences use the same 12-14 and 18-20).
@@ -281,9 +293,11 @@ struct tNISList {
     tNISList();
     int AddByScriptCategory(eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2);
     int AddByScriptIndex(int scriptIndex, int arg0, int arg1, int arg2, int arg3);
+    int AddByVideoCategory(int category, int controlBits);
+    int TransferFromNISList(tNISList* from);
     int ReadyList(ePlayOnReady playOnReady); // eNISListState
     int Play(bool arg0, bool arg1);
-    void SkipForward(int count, bool skip);
+    int SkipForward(int count, bool skip); // returns the list state
     bool IsPauseMenuAllowed();
     bool IsListFull();
     void Pause(bool pauseList);
@@ -308,7 +322,9 @@ struct tNISList {
     void OnScriptStop(int requestHandle, cScriptPlayerMain* player);
     void OnScriptStopping(int requestHandle, cScriptPlayerMain* player);
     void OnScriptUpdate(int requestHandle, cScriptPlayerMain* player, float currFrame, float frameDelta);
-    void DoTransitionToNext();
+    bool DoTransitionToNext();
+    void Update();
+    const tVideoDB* GetVideoDBRecord(tNISListEntry* entry);
     bool IsPlayingScriptOwner(cScriptPlayerMain* player);
     void OnScriptPlay(int requestHandle, cScriptPlayerMain* player);
     int GetPlayState();
@@ -383,11 +399,13 @@ public:
     int GetBankNumberByDataIdentifier(int dataIdentifier, int startBankNum);
     void PurgeScriptBank(int bank);
     bool IsObjInUseByPlayer(int objID, int playerID);
+    bool ForcePlayUpdate(int requestHandle);
     void OnDetachData(void* pData, int size, void* dataType, void* dataID);
     const tSSXHiveScriptFilter* GetScriptFromCategory(eSSXScriptCategory category, int arg0, int arg1, int arg2);
     int SelectScriptFromCategory(eSSXScriptCategory category, int arg0, int arg1, int arg2);
     int RequestScriptByCategory(eSSXScriptCategory category, int mainCharAIIndex, int supportChar0AIIndex,
                                 int supportChar1AIIndex);
+    int RequestScriptByIndex(int scriptIndex, int mainCharAIIndex, int supportChar0AIIndex, int supportChar1AIIndex);
     tSSXScriptSetupInfo* AllocScriptSetupInfo();
     void ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info);
     tSSXScriptSetupInfo* GetScriptSetupInfo(cScriptPlayerMain* pPlayer);
@@ -460,6 +478,7 @@ public:
     /* 0x910 */ char Unknown910[0x118]; // the game state and event script objects
     /* 0xA28 */ cScriptAnimBankManager mAnimationBankManager; // PSP 0xF24
     /* 0xA38 */ cScriptSoundBankManager mSoundBankManager;
+    /* 0xA48 */ int mAttachingBank; // the bank slot being attached, else 10
 };
 
 // The script engine (small data, PSP name).
