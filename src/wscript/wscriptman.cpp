@@ -4,7 +4,9 @@
 #include "replay/frameptr.h"
 #include "bx/hashname.h"
 #include "wscript/wscriptman.h"
+#include "ai/trickname.h"
 #include "wscript/wscriptprocess.h"
+#include "wscript/wscripttask.h"
 #include "wscript/wscriptmission.h"
 #include "world/world.h"
 #include "world/wscriptcache.h"
@@ -587,8 +589,52 @@ INCLUDE_ASM("wscript/wscriptman", doProcessCmd__11cWScriptManUii);
 INCLUDE_ASM("wscript/wscriptman", doMissionCmd__11cWScriptManUiii);
 
 INCLUDE_ASM("wscript/wscriptman", runScriptCode__11cWScriptManP15cWScriptProcessPCc);
+#ifdef SKIP_ASM
+// Runs the code on the process's local table (a temporary table without one).
+void cWScriptMan::runScriptCode(cWScriptProcess* process, const char* code)
+{
+    cWScriptProcess* previous = CurrentProcess;
+    CurrentProcess = process;
+    tInstanceRecord* instance = Inst;
+    luno::cLunoFunc func(code, 0);
+    luno::cLunoVar result;
+    luno::cLunoVM vm;
+    luno::cLunoTable* table = CurrentProcess->getLocalTable();
+    if (table) {
+        vm.run(func, *table, result);
+    } else {
+        table = new ("SetupLocalTable", 0x20000000, 0) luno::cLunoTable(8);
+        vm.run(func, *table, result);
+        delete table;
+    }
+    CurrentProcess = previous;
+    Inst = instance;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", runScriptCode__11cWScriptManP12cWScriptTaskPCc);
+#ifdef SKIP_ASM
+// Runs the code on the task's local table (a temporary table without one).
+void cWScriptMan::runScriptCode(cWScriptTask* task, const char* code)
+{
+    cWScriptTask* previous = CurrentTask;
+    CurrentTask = task;
+    tInstanceRecord* instance = Inst;
+    luno::cLunoFunc func(code, 0);
+    luno::cLunoVar result;
+    luno::cLunoVM vm;
+    luno::cLunoTable* table = CurrentTask->Process->getLocalTable();
+    if (table) {
+        vm.run(func, *table, result);
+    } else {
+        table = new ("SetupLocalTable", 0x20000000, 0) luno::cLunoTable(8);
+        vm.run(func, *table, result);
+        delete table;
+    }
+    CurrentTask = previous;
+    Inst = instance;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", getCurrentMission__11cWScriptMan);
 #ifdef SKIP_ASM
@@ -602,6 +648,47 @@ cWScriptMission* cWScriptMan::getCurrentMission()
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", getCurrentTrick__C11cWScriptManii);
+#ifdef SKIP_ASM
+// A field of the current trick's definition, by index (0 without a trick; the first argument is unused).
+int cWScriptMan::getCurrentTrick(int, int field) const
+{
+    if (TrickDef) {
+        switch (field) {
+        case 0:
+            return TrickDef->rail;
+        case 1:
+            return TrickDef->railSpin;
+        case 2:
+            return TrickDef->takeoff;
+        case 3:
+            return TrickDef->orient;
+        case 4:
+            return TrickDef->spin;
+        case 5:
+            return TrickDef->reps;
+        case 6:
+            return TrickDef->flip;
+        case 7:
+            return TrickDef->special;
+        case 8:
+            return TrickDef->postSpin;
+        case 9:
+            return TrickDef->uberGrind;
+        case 10:
+            return TrickDef->grab;
+        case 11:
+            return TrickDef->toLate;
+        case 13:
+            return TrickDef->handplant;
+        case 14:
+            return TrickDef->land;
+        case 15:
+            return TrickDef->press;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", __12cProcessList);
 #ifdef SKIP_ASM
