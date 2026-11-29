@@ -927,7 +927,7 @@ int cFEStateAuthDNASError::onWidgetMenu(cUIMenu* menu, unsigned int event, unsig
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B6ED0);
+INCLUDE_ASM("fe/festatenetconfig", __24cUnknownFEStateNet4687D0P9cUIEngineP8cUIStateiPCcT4);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B7030);
 

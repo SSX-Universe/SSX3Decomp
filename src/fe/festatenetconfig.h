@@ -192,12 +192,15 @@ public:
     /* 0x710 */ int Unknown710;
     /* 0x714 */ int Unknown714;
     /* 0x718 */ int Unknown718;
+    /* 0x71C */ char Unknown71C[0x200]; // size 0x91C (the allocation)
 };
 
 // An online screen with no known name (retail vtable 0x004687D0); derives from cUnknownFEStateNet46B6F8 (its
 // constructor 0x001B6ED0 calls that class's).
 class cUnknownFEStateNet4687D0 : public cUnknownFEStateNet46B6F8 {
 public:
+    cUnknownFEStateNet4687D0(cUIEngine* engine, cUIState* parentState, int unknown, const char* name,
+                             const char* password);
     virtual void onCreateScreen();
     // Unnamed (see docs/unnamed_symbols.md).
     void func_001B70A8();
@@ -218,6 +221,7 @@ public:
     /* 0x6D8 */ char Unknown6D8[0x8];
     /* 0x6E0 */ char Unknown6E0[0x11];
     /* 0x6F1 */ char Unknown6F1[0x11];
+    /* 0x702 */ char Unknown702[0x40E]; // size 0xB10 (the allocation)
 };
 
 // Returns the index of c in the ten characters at D_00440F68, or -1.

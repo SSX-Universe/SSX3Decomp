@@ -691,3 +691,7 @@ Not attempted in this unit: both `containsPoint` overrides and the trigger camer
 axis-angle matrix helper or long VU0 float code). 0x00176270-0x00176320 and 0x00176438 look like this unit's local
 copies of header inlines (the cCameraAlgorithm set matches in slot order).
 
+
+## fe/festatenetaccount: `func_001A89B0__11cFEStateNetP8cUIState` (94.42%)
+
+Same instructions; retail copies the state argument into a2 in the second instruction, ours after the saves. Tried: a result local, nested ifs, a local hash name and returning 0 or clearing the argument.
