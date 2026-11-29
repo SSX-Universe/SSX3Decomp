@@ -1,5 +1,6 @@
 #include "common.h"
 #include "be/berules.h"
+#include "be/beintnetwork.h"
 #include "bx/bxutil.h"
 #include "animation/animmodel.h"
 #include "ai/computer.h"
@@ -575,6 +576,49 @@ unsigned int cAI::syncCheckSum()
 #endif
 
 INCLUDE_ASM("ai/ai", applyPlayerRulesCustom__3cAIP7cPlayeri);
+#ifdef SKIP_ASM
+void cAI::applyPlayerRulesCustom(cPlayer* player, int playerIndex)
+{
+    int boostMode = 1;
+    if (cBERules::getNoBoost()) {
+        boostMode = 3;
+    } else if (cBERules::getUnlimitedBoost()) {
+        boostMode = 0;
+    } else if (cBERules::getLooseAdrenalin(playerIndex)) {
+        boostMode = 2;
+    }
+    player->setBoostMode(boostMode);
+    if (cBERules::getStartFullBoost(playerIndex)) {
+        player->mInitialBoostPower = 1.0f;
+    }
+    if (cBERules::getKOBoostOnly()) {
+        player->mAllowedBoostPowerSources = 2;
+    }
+    if (cBERules::getNoUberTricks(playerIndex)) {
+        player->setUbersAllowed(0);
+    } else if (cBERules::getNoUberRails()) {
+        player->setUbersAllowed(1);
+    }
+    if (cBERules::getFastRecovery(playerIndex)) {
+        player->mWipeoutRecoveryMode = 2;
+    }
+    player->mLaunchDelaySecs = cBERules::getPlayerStartDelaySecs(playerIndex);
+    cBENetworkInterface* network =
+        static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
+    if (network->getIsNetworkGame()) {
+        if (network->getIsRankedGame()) {
+            player->mForcedAttribLevel = 8;
+        }
+    } else if (cBERules::getLevel1Character(playerIndex)) {
+        player->mForcedAttribLevel = 1;
+    }
+    cRiderMetrix* metrix = player->getMetrix();
+    if (cBERules::getHalfPoints(playerIndex)) {
+        metrix->mPointsMultiplier = 0.5f;
+    }
+    metrix->setInitialPointsTotal(cBERules::getStartingPoints(playerIndex));
+}
+#endif
 
 INCLUDE_ASM("ai/ai", applyComputerRulesCustom__3cAIP9cComputer);
 #ifdef SKIP_ASM

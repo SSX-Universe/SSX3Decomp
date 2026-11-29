@@ -6,9 +6,11 @@
 // The rule options. Type and getter names are the PSP build's; the PSP debug info doesn't name the flag bits, so
 // they are named after the getters that read them. The PS2 keeps two bragging-rights records (four on the PSP).
 struct tBEBraggingRights {
-    /* 0x0 */ unsigned int UnknownBits0 : 3;
+    /* 0x0 */ unsigned int FastRecovery : 1;
+    /* 0x0 */ unsigned int Level1Character : 1;
+    /* 0x0 */ unsigned int HalfPoints : 1;
     /* 0x0 */ unsigned int StartFullBoost : 1;
-    /* 0x0 */ unsigned int UnknownBits4 : 1;
+    /* 0x0 */ unsigned int NoUberTricks : 1;
     /* 0x0 */ unsigned int LooseAdrenalin : 1;
     /* 0x4 */ int StartingPoints;
     /* 0x8 */ int HeadStartSecs;
@@ -39,6 +41,12 @@ public:
     static bool getNoCheckPoints() { return mRules.MyRules.NoCheckPoints; }
     static bool getStartFullBoost(int player) { return mRules.Bragging[player].StartFullBoost; }
     static bool getLooseAdrenalin(int player) { return mRules.Bragging[player].LooseAdrenalin; }
+    static bool getFastRecovery(int player) { return mRules.Bragging[player].FastRecovery; }
+    static bool getLevel1Character(int player) { return mRules.Bragging[player].Level1Character; }
+    static bool getHalfPoints(int player) { return mRules.Bragging[player].HalfPoints; }
+    static bool getNoUberTricks(int player) { return mRules.Bragging[player].NoUberTricks; }
+    static int getStartingPoints(int player) { return mRules.Bragging[player].StartingPoints; }
+    static int getPlayerStartDelaySecs(int player);
     static int getAIStartDelaySecs();
     static int getMaxDelaySecs();
     static void reset();
