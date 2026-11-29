@@ -121,6 +121,7 @@ public:
 
     void setInputText(const char* szText);
     void redrawScreen();
+    void SetNameForKey(cUIText* pText, int key);
     void updateCursor();
     void updateViewable(bool flag);
     void updateEdit(bool flag);
