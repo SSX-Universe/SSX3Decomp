@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,480 | 29.66% |
-| Partial | 79 | 0.52% |
-| Not started | 10,548 | 69.82% |
+| Matching | 4,486 | 29.69% |
+| Partial | 76 | 0.50% |
+| Not started | 10,545 | 69.80% |
 | **Total** | **15,107** | |
 
-Code matched: 520,224 of 3,330,556 bytes (15.62%).
+Code matched: 521,440 of 3,330,556 bytes (15.66%).
 
 ## Per-file summary
 
@@ -52,7 +52,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animsequencer` | 32 | 0 | 6 | 38 |
 | `render/particle` | 30 | 2 | 14 | 46 |
 | `sound/icepick/worldtriggermanager` | 32 | 0 | 6 | 38 |
-| `network/gamecomm` | 30 | 1 | 6 | 37 |
+| `network/gamecomm` | 31 | 0 | 6 | 37 |
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `ai/rideranim` | 29 | 0 | 5 | 34 |
@@ -81,7 +81,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
 | `fe/festaterewards` | 21 | 0 | 99 | 120 |
 | `fe/ovstatepause` | 21 | 0 | 7 | 28 |
-| `world/worldview` | 19 | 2 | 7 | 28 |
+| `world/worldview` | 20 | 1 | 7 | 28 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `util/objectinterface` | 19 | 0 | 4 | 23 |
@@ -265,7 +265,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjrider` | 2 | 0 | 1 | 3 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
 | `sound/icepick/worldsound` | 2 | 0 | 15 | 17 |
-| `util/localefile` | 1 | 1 | 2 | 4 |
+| `util/localefile` | 2 | 0 | 2 | 4 |
 | `visualfx/boardwakefx` | 2 | 0 | 6 | 8 |
 | `visualfx/fxloader` | 1 | 1 | 0 | 2 |
 | `visualfx/speedboostfx` | 2 | 0 | 1 | 3 |
@@ -526,8 +526,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cPS2BezierMan_GetVifCache` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2DeferManager_Find` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2GraphicsMan_GS_ID` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPS2GraphicsMan_GS_Revision` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2GraphicsMan_GetCurrentField` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2GraphicsMan_PageFlip` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPS2GraphicsMan_WaitVSync` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2GridMesh_SetScale` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2LensFxMan_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2MemCard_GetStatus` | 1 | 0 | 0 | 1 |
@@ -547,6 +549,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cRealFE_getConnMan` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRealFE_getGameConnMan` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRiderAnim_ctor` | 1 | 0 | 0 | 1 |
+| `_Unknown/cRider_checkForBoardPress` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_checkForFinishLine` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_checkForPrewind` | 1 | 0 | 0 | 1 |
 | `_Unknown/cRider_getDistanceLeft` | 1 | 0 | 0 | 1 |
@@ -3721,7 +3724,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cPS2GraphicsMan_GS_Revision`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2GraphicsMan::GS_Revision` | Matching | 90.00% | 40 |
 
 ### `_Unknown/cPS2GraphicsMan_GetCurrentField`
 
@@ -3745,7 +3752,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cPS2GraphicsMan_WaitVSync`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2GraphicsMan::WaitVSync` | Matching | 100.00% | 104 |
 
 ### `_Unknown/cPS2GridMesh_SetScale`
 
@@ -3989,7 +4000,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cRider_checkForBoardPress`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cRider::checkForBoardPress(float)` | Matching | 100.00% | 248 |
 
 ### `_Unknown/cRider_checkForFinishLine`
 
@@ -26890,7 +26905,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `network/gamecomm`
 
-30 matching, 1 partial, 6 not started (37 total)
+31 matching, 0 partial, 6 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26909,6 +26924,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameComm::readPacket(int, void *, int)` | Matching | 98.44% | 256 |
 | `cGameComm::writePacket(int, void const *, int)` | Matching | 98.42% | 256 |
 | `cGameComm::sendPauseCmd(bool)` | Matching | 98.21% | 224 |
+| `cGameComm::setCommError` | Matching | 98.15% | 216 |
 | `cGameComm::displayError` | Matching | 97.96% | 208 |
 | `cGameComm::setUnPauseTimer` | Matching | 97.60% | 168 |
 | `cGameComm::setState(tGameComm)` | Matching | 97.25% | 160 |
@@ -26916,7 +26932,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameComm::asyncReadUpdate` | Matching | 97.06% | 136 |
 | `cGameComm::updateTimeout` | Matching | 96.67% | 120 |
 | `cGameComm::getLatency` | Matching | 94.33% | 72 |
-| `cGameComm::setCommError` | Partial | 93.98% | 216 |
 | `cGameComm::func_00258870(int, int)` | Matching | 92.86% | 56 |
 | `cGameComm::allocPacket` | Matching | 90.83% | 48 |
 | `cGameComm::freePacket(tGameCommPacket *)` | Matching | 87.50% | 32 |
@@ -29115,12 +29130,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/localefile`
 
-1 matching, 1 partial, 2 not started (4 total)
+2 matching, 0 partial, 2 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cLocaleFile::~cLocaleFile(void)` | Matching | 100.00% | 80 |
-| `cLocaleFile::InitLocale(char const *, char)` | Partial | 97.50% | 224 |
+| `cLocaleFile::InitLocale(char const *, char)` | Matching | 98.04% | 224 |
 
 ### `util/menu`
 
@@ -29733,11 +29748,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldview`
 
-19 matching, 2 partial, 7 not started (28 total)
+20 matching, 1 partial, 7 not started (28 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldCache::activateSectionPatches(unsigned int)` | Matching | 100.00% | 112 |
+| `cWorldView::init(tStreamDataHeader *, cWorldCache *)` | Matching | 100.00% | 384 |
 | `cWorldView::purge` | Matching | 100.00% | 8 |
 | `cWorldView::recursiveFlushPages(tBxBSPNode *)` | Matching | 100.00% | 104 |
 | `cWorldView::recursiveIsEmptyPages(tBxBSPNode *, bool &)` | Matching | 100.00% | 152 |
@@ -29750,7 +29766,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldView::reset` | Matching | 98.08% | 208 |
 | `cWorldView::unloadSection(unsigned int)` | Matching | 96.56% | 128 |
 | `cWorldView::~cWorldView(void)` | Matching | 94.44% | 72 |
-| `cWorldView::init(tStreamDataHeader *, cWorldCache *)` | Partial | 94.41% | 384 |
 | `cWorldView::cWorldView(void)` | Matching | 92.86% | 56 |
 | `cWorldView::getSectionName(unsigned int)` | Matching | 92.86% | 56 |
 | `cWorldView::isSectionUnLoaded(unsigned int)` | Matching | 92.86% | 56 |
