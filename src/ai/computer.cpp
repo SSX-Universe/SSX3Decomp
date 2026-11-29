@@ -381,7 +381,7 @@ INCLUDE_ASM("ai/computer", setIndividualRiderDifficulty__9cComputeri18eBEDifficu
 
 INCLUDE_ASM("ai/computer", updateRiderDifficulty__9cComputer);
 
-INCLUDE_ASM("ai/computer", func_0010C9A8);
+INCLUDE_ASM("ai/computer", func_0010C9A8__9cComputer);
 
 INCLUDE_ASM("ai/computer", initRiderDifficulty__9cComputer);
 #ifdef SKIP_ASM
