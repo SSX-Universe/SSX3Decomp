@@ -67,6 +67,14 @@ struct tGameCmdPacket {
 void func_0031AD18();
 extern int D_004A3ED0;
 void func_00266DF8(void* object);
+#ifdef __cplusplus
+extern "C" {
+#endif
+// An unnamed library function (0x003F6AF0) that func_00266DF8 calls.
+void func_003F6AF0();
+#ifdef __cplusplus
+}
+#endif
 extern void* D_004A33F4;
 
 // The in-race network session. Size 0x5F0 on the PS2 (0x101C in the PSP build). Only the members used by decompiled code are declared.
