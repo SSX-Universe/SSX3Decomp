@@ -361,6 +361,34 @@ void cFEMemCard::callbackDisplayNoFiles()
 #endif
 
 INCLUDE_ASM("fe/fememcard", callbackFileChecked__10cFEMemCard);
+#ifdef SKIP_ASM
+// After the file check: shows the file list, or the "no cards" message if no card is available.
+void cFEMemCard::callbackFileChecked()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    mInstance->mState = 1;
+    manager->SetState(kMCOverlay_CheckCardsWait);
+    if (manager->mpMemCard->IsAvailable()) {
+        if (mInstance->mScreenStatus != 3) {
+            mInstance->mScreenStatus = 3;
+            mInstance->triggerDisplayState(3);
+        }
+    } else {
+        if (mInstance->mScreenStatus != 1) {
+            mInstance->mScreenStatus = 1;
+            mInstance->triggerDisplayState(1);
+        }
+        cUIText* text = static_cast<cUIText*>(mInstance->mpScreen->getObjectByHashName(GetHashValue32("text box message")));
+        if (text != 0) {
+            unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+            strcpy(message, SSXApp->getFELocale()->getString("kT_MEMNoCardsPS2"));
+            text->setUnicodeStringWrap(message);
+            text->setVisible(true);
+            delete[] message;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", getPopup__10cFEMemCardPUsbT2iT2T2);
 
