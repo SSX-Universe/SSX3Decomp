@@ -19,6 +19,13 @@ struct tTrigger {
 struct tAnimID {
     /* 0x0 */ unsigned int SourceID : 8;
     /* 0x0 */ unsigned int AnimID : 24;
+
+    // PSP tAnimID::operator==/!=: the two fields compared as one word.
+    bool operator==(const tAnimID& id) const
+    {
+        return *reinterpret_cast<const unsigned int*>(this) == *reinterpret_cast<const unsigned int*>(&id);
+    }
+    bool operator!=(const tAnimID& id) const { return !(*this == id); }
 };
 
 // A frame of one animation (PSP layout). Size 0x8.

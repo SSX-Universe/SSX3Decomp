@@ -31,10 +31,105 @@ int cRiderAnim::updatePosNegSlider(cAnimSequencer* sequencer, cAnimSequence* seq
 #endif
 
 INCLUDE_ASM("ai/rideranim", update3Cycle__10cRiderAnimP14cAnimSequencerP13cAnimSequencef15tGameAnimDataIDN24f);
+#ifdef SKIP_ASM
+// Blends the middle animation with the first or third one by the size of value; the second follows the
+// progress of the first.
+int cRiderAnim::update3Cycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
+                             tGameAnimDataID second, tGameAnimDataID third, float value)
+{
+    sequence->setSubAnim(0, cGameAnimMap::TheGameAnimMap->getMap(second));
+    if (value > 0.0f) {
+        sequence->setSubAnim(1, cGameAnimMap::TheGameAnimMap->getMap(third));
+    } else {
+        value = -value;
+        sequence->setSubAnim(1, cGameAnimMap::TheGameAnimMap->getMap(first));
+    }
+    sequence->setSubAnimWeight(0, 1.0f - value);
+    sequence->setSubAnimWeight(1, value);
+    sequence->setSubAnimType(0, cAnimSequence::kSequenceLoop);
+    float timeStep = time * (1.0f / 60.0f);
+    sequence->updateSubAnim(0, timeStep);
+    sequence->setSubAnimTime(1, sequence->getTime(0) / sequence->getTotalTime(0) * sequence->getTotalTime(1));
+    if (sequence->updateWeight(timeStep)) {
+        sequencer->expire(sequence);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", update5Cycle__10cRiderAnimP14cAnimSequencerP13cAnimSequencef15tGameAnimDataIDN44f);
+#ifdef SKIP_ASM
+// Blends the pair of neighbouring animations around value (-1 to 1 across the five), keeping the progress of
+// the primary one when it changes.
+int cRiderAnim::update5Cycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
+                             tGameAnimDataID second, tGameAnimDataID third, tGameAnimDataID fourth,
+                             tGameAnimDataID fifth, float value)
+{
+    tGameAnimDataID primary;
+    tGameAnimDataID other;
+    float weight;
+    if (value > 0.5f) {
+        primary = fifth;
+        other = fourth;
+        weight = (value - 0.5f) * 2.0f;
+    } else if (value > 0.0f) {
+        primary = fourth;
+        other = third;
+        weight = value * 2.0f;
+    } else if (value > -0.5f) {
+        primary = third;
+        other = second;
+        weight = value * 2.0f + 1.0f;
+    } else {
+        primary = second;
+        other = first;
+        weight = (value + 1.0f) * 2.0f;
+    }
+    if (cGameAnimMap::TheGameAnimMap->getMap(primary) != sequence->SubAnims[0].AnimID) {
+        float percent = sequence->getTime(0) / sequence->getTotalTime(0);
+        sequence->setSubAnim(0, cGameAnimMap::TheGameAnimMap->getMap(primary));
+        sequence->setSubAnimTime(0, sequence->getTotalTime(0) * percent);
+    }
+    sequence->setSubAnim(1, cGameAnimMap::TheGameAnimMap->getMap(other));
+    sequence->setSubAnimWeight(0, weight);
+    sequence->setSubAnimWeight(1, 1.0f - weight);
+    sequence->setSubAnimType(0, cAnimSequence::kSequenceLoop);
+    float timeStep = time * (1.0f / 60.0f);
+    sequence->updateSubAnim(0, timeStep);
+    sequence->setSubAnimTime(1, sequence->getTime(0) / sequence->getTotalTime(0) * sequence->getTotalTime(1));
+    if (sequence->updateWeight(timeStep)) {
+        sequencer->expire(sequence);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", updateIntoCycle__10cRiderAnimP14cAnimSequencerP13cAnimSequencef15tGameAnimDataIDT4);
+#ifdef SKIP_ASM
+// Plays first once, then loops second.
+int cRiderAnim::updateIntoCycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time,
+                                tGameAnimDataID first, tGameAnimDataID second)
+{
+    if (sequence->SubAnims[0].AnimID == cGameAnimMap::TheGameAnimMap->getMap(first)) {
+        sequence->setSubAnimType(0, cAnimSequence::kSequenceHold);
+        sequence->updateSubAnim(0, time * (1.0f / 60.0f));
+        if (sequence->getTime(0) >= sequence->getTotalTime(0)) {
+            sequence->setSubAnim(0, cGameAnimMap::TheGameAnimMap->getMap(second));
+            sequence->setSubAnimType(0, cAnimSequence::kSequenceLoop);
+            sequence->setSubAnimTime(0, 0.0f);
+        }
+    } else {
+        sequence->updateSubAnim(0, time * (1.0f / 60.0f));
+    }
+    if (sequence->updateWeight(time * (1.0f / 60.0f))) {
+        sequencer->expire(sequence);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_CRUISE3__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 #ifdef SKIP_ASM
