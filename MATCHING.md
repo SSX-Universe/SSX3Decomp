@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,620 | 37.20% |
+| Matching | 5,621 | 37.21% |
 | Partial | 62 | 0.41% |
-| Not started | 9,425 | 62.39% |
+| Not started | 9,424 | 62.38% |
 | **Total** | **15,107** | |
 
-Code matched: 650,864 of 3,330,556 bytes (19.54%).
+Code matched: 651,360 of 3,330,556 bytes (19.56%).
 
 ## Per-file summary
 
@@ -187,6 +187,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/worldlightman` | 7 | 0 | 5 | 12 |
+| `ai/ridercontrol` | 6 | 0 | 5 | 11 |
 | `animation/animdatabase` | 6 | 0 | 4 | 10 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
@@ -205,7 +206,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `ai/airpredictor` | 5 | 0 | 4 | 9 |
 | `ai/control/railslidecontrol` | 5 | 0 | 4 | 9 |
-| `ai/ridercontrol` | 5 | 0 | 6 | 11 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `bx/cubicspline` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
@@ -24407,12 +24407,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercontrol`
 
-5 matching, 0 partial, 6 not started (11 total)
+6 matching, 0 partial, 5 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRider::doChangeFakie` | Matching | 99.98% | 496 |
 | `cRider::snapAxisIncrement(float &, float &, float, float)` | Matching | 99.17% | 504 |
+| `cRider::checkForReaction` | Matching | 99.11% | 496 |
 | `cRider::checkForReset(bool, eAutoReset)` | Matching | 97.70% | 176 |
 | `cRider::getStartGateKneeOffset` | Matching | 95.45% | 88 |
 | `cRider::getStartGateHorizOffset` | Matching | 95.00% | 80 |

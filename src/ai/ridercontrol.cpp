@@ -8,6 +8,7 @@
 #include "sound/audiointerface.h"
 #include "ai/ridermetrix.h"
 #include "ai/riderhandler.h"
+#include "ai/ai.h"
 #include "be/beintcharacter.h"
 #include "be/be.h"
 
@@ -107,6 +108,62 @@ float cRider::getStartGateHorizOffset()
 #endif
 
 INCLUDE_ASM("ai/ridercontrol", checkForReaction__6cRider);
+#ifdef SKIP_ASM
+// Plays the pending reaction (cheer, uber taunt...) within three seconds of its event, unless the rider is busy.
+void cRider::checkForReaction()
+{
+    if (ReactionEventType == kREACT_None) {
+        return;
+    }
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(5)) {
+        return;
+    }
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) != kANCAT_None) {
+        return;
+    }
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == static_cast<tAIAnimCategoryID>(10)) {
+        return;
+    }
+    int elapsed = AITick() - ReactionEventTick;
+    if (elapsed < 180) {
+        if (elapsed < 0) {
+            return;
+        }
+        switch (ReactionEventType) {
+        case kREACT_Pos:
+            RiderAnim->GraftingMask = ReactionGraftingMask;
+            RiderAnim->play(static_cast<tAIAnimID>(0x13B), false, -1.0f);
+            RiderAnim->clearGraftingMask();
+            cAudioInterface::bxAudio()->func_0029FF80(this, 0);
+            break;
+        case kREACT_UberPos:
+            RiderAnim->GraftingMask = ReactionGraftingMask;
+            RiderAnim->play(static_cast<tAIAnimID>(0x13B), false, -1.0f);
+            RiderAnim->clearGraftingMask();
+            cAudioInterface::bxAudio()->func_0029FF80(this, 1);
+            break;
+        case kREACT_EarnComboPos:
+            RiderAnim->GraftingMask = ReactionGraftingMask;
+            RiderAnim->play(static_cast<tAIAnimID>(0x13B), false, -1.0f);
+            RiderAnim->clearGraftingMask();
+            break;
+        case kREACT_Neg:
+            RiderAnim->GraftingMask = ReactionGraftingMask;
+            RiderAnim->play(static_cast<tAIAnimID>(0x13A), false, -1.0f);
+            RiderAnim->clearGraftingMask();
+            break;
+        case kREACT_UberOn:
+        case kREACT_UberOff:
+            if (fabsf(AnimLean.Value) < 0.75f && getControlState() == 0) {
+                RiderAnim->play(static_cast<tAIAnimID>(0x13E), false, -1.0f);
+            }
+            break;
+        }
+    }
+    ReactionEventType = kREACT_None;
+    ReactionEventTick = -1;
+}
+#endif
 
 INCLUDE_ASM("ai/ridercontrol", checkForProximityAction__6cRider);
 

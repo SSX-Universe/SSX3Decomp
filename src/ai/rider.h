@@ -425,7 +425,9 @@ public:
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
     /* 0x8A0 */ char Unknown8A0[0x4];
     /* 0x8A4 */ int BoardChildSkelIndex; // PSP 0x1440
-    /* 0x8A8 */ char Unknown8A8[0x128];
+    /* 0x8A8 */ char Unknown8A8[0x20];
+    /* 0x8C8 */ unsigned long ReactionGraftingMask; // 64 bits: cRiderAnimBase::GraftingMask for reaction animations
+    /* 0x8D0 */ char Unknown8D0[0x100];
     /* 0x9D0 */ t4Vector ResolveOffset; // PSP 0x14F0
     /* 0x9E0 */ char Unknown9E0[0xD8];
     /* 0xAB8 */ cAIPath* AIPath; // PSP name from getAIPath
