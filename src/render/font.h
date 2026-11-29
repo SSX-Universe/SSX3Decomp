@@ -21,6 +21,19 @@ struct tGlyph {
     /* 0xB */ unsigned char pad;
 };
 
+// The header of a font file in memory; no source name. Only the fields linkFont reads are declared.
+struct tUnknownFontFile {
+    /* 0x00 */ char Unknown00[0xA];
+    /* 0x0A */ short NumGlyphs;
+    /* 0x0C */ char Unknown0C[0x4];
+    /* 0x10 */ signed char OffsetX;
+    /* 0x11 */ signed char OffsetY;
+    /* 0x12 */ char Unknown12[0x2];
+    /* 0x14 */ int GlyphTableOffset;
+    /* 0x18 */ char Unknown18[0x4];
+    /* 0x1C */ int ShapeOffset;
+};
+
 // A bitmap font. Size 0x90; layout from the PSP debug info, matching the PS2 code.
 class cFont {
 public:

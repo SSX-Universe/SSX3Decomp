@@ -58,6 +58,53 @@ void cFont::loadFont(const char* fileName, int memFlags)
 #endif
 
 INCLUDE_ASM("render/font", linkFont__5cFontPCci);
+#ifdef SKIP_ASM
+// Copies the file's glyph table, then downloads its texture. A non-breaking space takes the space's glyph.
+void cFont::linkFont(const char* data, int memFlags)
+{
+    const tUnknownFontFile* file = reinterpret_cast<const tUnknownFontFile*>(data);
+    const tGlyph* table = reinterpret_cast<const tGlyph*>(data + file->GlyphTableOffset);
+    Offset = t2Vector(file->OffsetX, file->OffsetY);
+    NumGlyphs = file->NumGlyphs;
+    Glyphs = new ("Glyphs", memFlags, 0) tGlyph[NumGlyphs];
+    MaxCharHeight = 0;
+    LastLinearCode = FirstCode = table[0].code;
+    int space = 0;
+    for (int i = 0; i < NumGlyphs; i++) {
+        Glyphs[i].code = table[i].code;
+        Glyphs[i].width = table[i].width;
+        Glyphs[i].height = table[i].height;
+        Glyphs[i].u = table[i].u;
+        Glyphs[i].v = table[i].v;
+        Glyphs[i].advance = table[i].advance;
+        Glyphs[i].xoffset = table[i].xoffset;
+        Glyphs[i].yoffset = table[i].yoffset;
+        if (i != 0 && Glyphs[i].code == LastLinearCode + 1) {
+            LastLinearCode = Glyphs[i].code;
+        }
+        if (Glyphs[i].code == ' ') {
+            space = i;
+        }
+        if (Glyphs[i].code == 0xAC) {
+            MissingGlyph = &Glyphs[i];
+        }
+        if (Glyphs[i].code == 0xA0) { // non-breaking space
+            Glyphs[i].width = table[space].width;
+            Glyphs[i].height = table[space].height;
+            Glyphs[i].u = table[space].u;
+            Glyphs[i].v = table[space].v;
+            Glyphs[i].advance = table[space].advance;
+            Glyphs[i].xoffset = table[space].xoffset;
+            Glyphs[i].yoffset = table[space].yoffset;
+        }
+        int height = Glyphs[i].height + Glyphs[i].yoffset;
+        if (MaxCharHeight < height) {
+            MaxCharHeight = height;
+        }
+    }
+    downloadTexture(reinterpret_cast<const SHAPE*>(data + file->ShapeOffset));
+}
+#endif
 
 INCLUDE_ASM("render/font", purge__5cFont);
 #ifdef SKIP_ASM
