@@ -12,8 +12,8 @@ Snapshot as of 2026-11-29.
 | | Count | % of total |
 |---|---|---|
 | Matching | 4,687 | 31.03% |
-| Partial | 51 | 0.34% |
-| Not started | 10,369 | 68.64% |
+| Partial | 52 | 0.34% |
+| Not started | 10,368 | 68.63% |
 | **Total** | **15,107** | |
 
 Code matched: 561,320 of 3,330,556 bytes (16.85%).
@@ -65,9 +65,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxAudio` | 28 | 0 | 55 | 83 |
 | `ui/uiscreen` | 28 | 0 | 10 | 38 |
 | `camera/script/scriptcontroller` | 25 | 2 | 71 | 98 |
+| `fe/festatebigradio` | 23 | 3 | 8 | 34 |
 | `main/game` | 26 | 0 | 11 | 37 |
 | `bx/dlmall` | 25 | 0 | 6 | 31 |
-| `fe/festatebigradio` | 23 | 2 | 9 | 34 |
 | `object/instancenode` | 24 | 1 | 12 | 37 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
 | `object/splinemodifier` | 22 | 3 | 4 | 29 |
@@ -25889,7 +25889,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatebigradio`
 
-23 matching, 2 partial, 9 not started (34 total)
+23 matching, 3 partial, 8 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25916,6 +25916,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRequestLine::generatePlayList` | Matching | 97.73% | 176 |
 | `cFEStateRequestLine::updateButtonsText(int)` | Partial | 97.53% | 624 |
 | `cFEStateAudioOptions::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 97.06% | 136 |
+| `cFEStateRequestLine::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 95.14% | 520 |
 | `cFEStateRequestLine::updatePlayList` | Matching | 93.75% | 64 |
 | `cFEStateRequestLine::updatePlayListCheckMarks` | Partial | 88.76% | 280 |
 

@@ -54,6 +54,7 @@ public:
     void updatePlayListCheckMarks();
     void updatePlayListArrows();
     void updatePlayListCounter();
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     void updateHilightedSongInfo(int song);
     void updateButtonsText(int);
