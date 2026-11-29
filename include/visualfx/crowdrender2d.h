@@ -12,6 +12,22 @@ enum eAnimPlayType {
     kAT_CycLoop = 4,
 };
 
+// The 0x20-byte object func_002DB9C8 builds (DevvyDont calls it cCrowdAnim2D; no PSP counterpart). The field
+// meanings are not known yet.
+struct tUnknownCrowdAnim2D {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ int Unknown08; // 4 when built
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ int Unknown10; // copied from D_00445DD0
+    /* 0x14 */ int Unknown14; // 3 when built
+    /* 0x18 */ int Unknown18; // TheAppMan->Tick when built
+    /* 0x1C */ void* Data;
+};
+
+// A table of 0xFFFFFFFF words in .data; only its first word is read (by func_002DB9C8).
+extern int D_00445DD0[];
+
 // 2D crowd rendering. These functions have no PSP counterpart and keep func_ names until the class is known
 // (see docs/unnamed_symbols.md).
 void* func_002DB6D8(void* object);

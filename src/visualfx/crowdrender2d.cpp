@@ -1,6 +1,7 @@
 #include "visualfx/crowdrender2d.h"
 #include <common.h>
 #include "bx/memman.h"
+#include "bx/appman.h"
 
 // The functions in this file have no PSP counterpart, so they keep func_ names (DevvyDont calls them
 // cCrowdRender2D/cCrowdAnim2D methods; see docs/unnamed_symbols.md). They take the object as a plain pointer
@@ -46,6 +47,22 @@ void* func_002DB980(void* data)
 #endif
 
 INCLUDE_ASM("visualfx/crowdrender2d", func_002DB9C8__FPvT0);
+#ifdef SKIP_ASM
+// Constructs the 0x20-byte crowd animation object in memory (see tUnknownCrowdAnim2D).
+void* func_002DB9C8(void* memory, void* data)
+{
+    tUnknownCrowdAnim2D* anim = static_cast<tUnknownCrowdAnim2D*>(memory);
+    anim->Data = data;
+    anim->Unknown08 = 4;
+    anim->Unknown04 = 0;
+    anim->Unknown0C = 0;
+    anim->Unknown10 = D_00445DD0[0];
+    anim->Unknown00 = 0;
+    anim->Unknown18 = TheAppMan->Tick;
+    anim->Unknown14 = 3;
+    return memory;
+}
+#endif
 
 INCLUDE_RODATA("visualfx/crowdrender2d", D_004875C0);
 
