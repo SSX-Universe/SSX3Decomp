@@ -4,6 +4,7 @@
 #include "replay/replay.h"
 #include "replay/replaycache.h"
 #include "replay/frame.h"
+#include "replay/frameptr.h"
 #include "huff.h"
 #include "be/be.h"
 #include "ai/ai.h"
@@ -354,7 +355,14 @@ bool cReplay::load(char* data)
 }
 #endif
 
-INCLUDE_ASM("replay/replaysaveload", func_002718A8);
+INCLUDE_ASM("replay/replaysaveload", func_002718A8__FPCce);
+#ifdef SKIP_ASM
+// A varargs function that only returns its first argument (probably a compiled-out log call).
+const char* func_002718A8(const char* format, ...)
+{
+    return format;
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", func_002718E8);
 
@@ -362,15 +370,45 @@ INCLUDE_ASM("replay/replaysaveload", func_002721D0);
 
 INCLUDE_ASM("replay/replaysaveload", clearBlock__15cReplayFramePtr);
 
-INCLUDE_ASM("replay/replaysaveload", func_00272210);
+INCLUDE_ASM("replay/replaysaveload", func_00272210__15cReplayFramePtr);
+#ifdef SKIP_ASM
+char* cReplayFramePtr::func_00272210()
+{
+    return Block;
+}
+#endif
 
-INCLUDE_ASM("replay/replaysaveload", func_00272218);
+INCLUDE_ASM("replay/replaysaveload", getReadPos__15cReplayFramePtrR9tFramePos);
+#ifdef SKIP_ASM
+void cReplayFramePtr::getReadPos(tFramePos& pos)
+{
+    pos.Data = ReadData;
+}
+#endif
 
-INCLUDE_ASM("replay/replaysaveload", func_00272228);
+INCLUDE_ASM("replay/replaysaveload", setReadPos__15cReplayFramePtrRC9tFramePos);
+#ifdef SKIP_ASM
+void cReplayFramePtr::setReadPos(const tFramePos& pos)
+{
+    ReadData = pos.Data;
+}
+#endif
 
-INCLUDE_ASM("replay/replaysaveload", func_00272238);
+INCLUDE_ASM("replay/replaysaveload", func_00272238__15cReplayFramePtr);
+#ifdef SKIP_ASM
+int cReplayFramePtr::func_00272238()
+{
+    return Size;
+}
+#endif
 
-INCLUDE_ASM("replay/replaysaveload", func_00272240);
+INCLUDE_ASM("replay/replaysaveload", func_00272240__15cReplayFramePtr);
+#ifdef SKIP_ASM
+int cReplayFramePtr::func_00272240()
+{
+    return Size;
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", func_00272248);
 

@@ -7,7 +7,10 @@
 
 class cInstanceNode;
 struct tInstanceRecord;
-struct tFramePos;
+// A saved read position (PSP layout). Size 0x4.
+struct tFramePos {
+    /* 0x0 */ char* Data;
+};
 // The saved form of a cReplayFramePtr's block (PSP layout). Size 0x4.
 struct tFramePtrSave {
     /* 0x0 */ int Type;
@@ -57,6 +60,10 @@ public:
     void getReadPos(tFramePos& pos);
     void setReadPos(const tFramePos& pos);
     tObjNodeType peekObjNodeType();
+    // Unnamed inline copies emitted in replay/replaysaveload.
+    char* func_00272210();
+    int func_00272238();
+    int func_00272240();
 
     /* 0x00 */ // vtable pointer (cBxReplayFrame)
     /* 0x04 */ char* Block;
