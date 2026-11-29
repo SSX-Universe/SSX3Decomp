@@ -7,6 +7,7 @@
 class cFEPopupSelectMultiplayerMode : public cUIState {
 public:
     virtual void onCreateScreen();
+    virtual void onWidgetCreate(cUIThing* widget);
 
     /* 0x48 */ char mMultiMode;
 };
