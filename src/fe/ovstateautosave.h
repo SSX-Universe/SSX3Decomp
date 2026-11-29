@@ -8,6 +8,7 @@
 class cOVState_AUTOSAVE : public cFEMemCard {
 public:
     virtual bool onInputBegin(cUIInput* input);
+    virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
     virtual void displayStatus();
     void displayOn();
