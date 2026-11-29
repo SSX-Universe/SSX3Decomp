@@ -3,9 +3,23 @@
 
 #include "common.h"
 
-struct tTrophyInfo;
-struct tMedalInfo;
-struct tPeakPassInfo;
+// The trophy, medal and peak pass pictures (PSP layouts).
+struct tTrophyInfo {
+    /* 0x0 */ char* mNameStringID;
+    /* 0x4 */ char* mpTextureFileName;
+    /* 0x8 */ char* mpIconName;
+};
+
+struct tMedalInfo {
+    /* 0x0 */ char* mNameStringID;
+    /* 0x4 */ char* mpTextureFileName;
+    /* 0x8 */ char* mpIconName;
+};
+
+struct tPeakPassInfo {
+    /* 0x0 */ char* mNameStringID;
+    /* 0x4 */ char* mpTextureFileName;
+};
 
 // One unlockable poster (PSP layout). Size 0x10.
 struct tPosterInfo {
@@ -87,6 +101,16 @@ struct tToyInfo {
 
 // One unlockable video (PSP layout). Size 0x10.
 struct tVideoInfo {
+    // Costs are stored in tens.
+    int getCost() const
+    {
+        int cost = mCost;
+        if (cost > 0) {
+            cost *= 10;
+        }
+        return cost;
+    }
+
     /* 0x0 */ char* mNameStringID;
     /* 0x4 */ char* mpVideoFileName;
     /* 0x8 */ char* mpIconName;
@@ -115,14 +139,15 @@ struct tCheatCharInfo {
     /* 0xF */ char mCheatCharID;
 };
 
-// The reward database loaded from the rewards file. Names from the PSP build; its mNumCheatChars is not
-// placed on the PS2 yet.
+// The reward database loaded from the rewards file. Names from the PSP build.
 class cBERewardDB {
 public:
     cBERewardDB();
+    void init(bool unknown);
     tPosterInfo* getPoster(int index) const { return &mpPosters[index]; }
     tTradingCardInfo* getTradingCard(int index) const { return &mpTradingCards[index]; }
     tConceptArtInfo* getConceptArt(int index) const { return &mpConceptArts[index]; }
+    tVideoInfo* getVideo(int index) const { return &mpVideos[index]; }
     tToyInfo* getToy(int index) const { return &mpToys[index]; }
     tCheatCharInfo* getCheatChar(int index) const { return &mpCheatChars[index]; }
 
@@ -146,6 +171,7 @@ public:
     /* 0x44 */ int mNumConceptArts;
     /* 0x48 */ int mNumToys;
     /* 0x4C */ int mNumVideos;
+    /* 0x50 */ int mNumCheatChars;
 };
 
 #endif /* BE_BEDBREWARD_H */
