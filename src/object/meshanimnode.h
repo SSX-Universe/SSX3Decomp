@@ -11,17 +11,24 @@ struct cMeshAnimNodeState {
     /* 0x8 */ float FadeTime;
 };
 
-// An instance whose meshes fly apart. The per-mesh arrays aren't declared yet.
+// An instance whose meshes fly apart (PSP layout).
 class cMeshAnimNode : public cInstanceNode, public cMeshAnimNodeState {
 public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     cMeshAnimNode(const int id, tInstanceRecord* instance, struct tMakeMeshAnimData* data, const tCollideInfo* collide,
                   cInstanceNode* parent);
+    cMeshAnimNode(const int id, cBxReplayFrame* data);
     virtual ~cMeshAnimNode();
     virtual void expire(const bool runScript);
     virtual void loseFocus();
 
-    char Unknown28[0x688]; // the per-mesh rotations, positions and velocities
+    /* 0x030 */ tQuaternion Qrot[24]; // per-mesh rotations
+    /* 0x1B0 */ t4Vector Axis[24];
+    /* 0x330 */ float Angle[24];
+    /* 0x390 */ t4Vector Disperse;
+    /* 0x3A0 */ t4Vector InitVel;
+    /* 0x3B0 */ t4Vector Pos[24];
+    /* 0x530 */ t4Vector Vel[24];
     /* 0x6B0 */ int Type;
     /* 0x6B4 */ float Drag;
     /* 0x6B8 */ char Unknown6B8[0x8]; // the size retail allocates is 0x6C0
