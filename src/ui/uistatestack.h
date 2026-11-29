@@ -16,6 +16,8 @@ public:
     cUIState* getCurrentState();
     // True when a non-explicit state on the stack is in the mode.
     bool checkForState(char mode);
+    // Re-shows and restarts the first non-explicit state in the mode.
+    bool enableState(char mode);
     void destroyStates();
     void purgeNormalStates();
     cUIState* findState(unsigned int hashName);

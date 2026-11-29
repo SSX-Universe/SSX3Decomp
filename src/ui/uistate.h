@@ -35,6 +35,7 @@ public:
     unsigned int getHashName() const { return mHashName; }
     void setHashName(unsigned int hashName) { mHashName = hashName; }
     void setEnabled(bool enabled) { mEnabled = enabled; }
+    void setFirstTime(bool firstTime) { mFirstTime = firstTime; }
     void setVisible(bool visible) { mVisible = visible; }
     bool isVisible() const { return mVisible; }
     void setExplicit(bool isExplicit) { mExplicit = isExplicit; }
