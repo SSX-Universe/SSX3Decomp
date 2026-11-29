@@ -12,6 +12,7 @@ public:
 
 class cSnowfallTogglesMenu : public cMenu {
 public:
+    virtual void onGainFocus(cMenuSys* menuSys);
     virtual ~cSnowfallTogglesMenu();
     virtual void onLoseFocus();
 };
