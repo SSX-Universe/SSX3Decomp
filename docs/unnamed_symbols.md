@@ -78,6 +78,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 34 | `-0x3FEC($gp)` | 0x0049F104 | `input__13cCharMenuItem` | Float constant 0.1: stick dead zone. |
 | 35 | `-0x3FE8($gp)` | 0x0049F108 | `input__13cCharMenuItem` | Float constant 0.1: acceleration step. |
 | 36 | `D_004A3970` | 0x004A3970 | `cCharMenuItem::render`, `cIntMenuItem::render` | `"%d"` format string for `sprintf`. |
+| 37 | `func_002D2790__FPPcRc` | 0x002D2790 | `get_string` | Reads one byte from a stream cursor, advances it and returns 1. |
 
 - `0x0014FC40` `func_0014FC40(int)`: for each of 10 characters copies 0x1FE bytes from
   the profile library (source D_004A788E, stride 0xF88 per character) to D_00530EC0[profile][character].
