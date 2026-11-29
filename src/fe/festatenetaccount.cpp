@@ -142,8 +142,25 @@ void func_001A8768() {}
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", onUpdate__18cUnknownFEStateNet);
+#ifdef SKIP_ASM
+void cUnknownFEStateNet::onUpdate()
+{
+    func_001AAB68();
+    func_001AA9B0();
+    cUIState::onUpdate();
+    cUnknownFEStateNet::handleEvent(0x114, 0);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", onGainFocus__18cUnknownFEStateNetP8cUIState);
+#ifdef SKIP_ASM
+void cUnknownFEStateNet::onGainFocus(cUIState* state)
+{
+    updateSkip();
+    cUIState::onGainFocus(state);
+    Unknown48 = 1;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8828);
 
@@ -356,9 +373,9 @@ cScreenPopup* cUnknownFEStateNet::createPopup()
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9CC0);
 
-INCLUDE_ASM("fe/festatenetaccount", allocRewards__18cUnknownFEStateNet);
+INCLUDE_ASM("fe/festatenetaccount", func_001AA9B0__18cUnknownFEStateNet);
 
-INCLUDE_ASM("fe/festatenetaccount", getTextureElement__18cUnknownFEStateNeti);
+INCLUDE_ASM("fe/festatenetaccount", func_001AAB68__18cUnknownFEStateNet);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AAD50);
 

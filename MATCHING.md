@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,651 | 37.41% |
+| Matching | 5,653 | 37.42% |
 | Partial | 66 | 0.44% |
-| Not started | 9,390 | 62.16% |
+| Not started | 9,388 | 62.14% |
 | **Total** | **15,107** | |
 
-Code matched: 654,048 of 3,330,556 bytes (19.64%).
+Code matched: 654,232 of 3,330,556 bytes (19.64%).
 
 ## Per-file summary
 
@@ -121,6 +121,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/spincontrol` | 12 | 2 | 5 | 19 |
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
+| `fe/festatenetaccount` | 13 | 1 | 134 | 148 |
 | `movie/movieplayer` | 14 | 0 | 5 | 19 |
 | `replay/playbackman` | 14 | 0 | 6 | 20 |
 | `sound/monitor` | 14 | 0 | 1 | 15 |
@@ -135,7 +136,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/splashfx` | 11 | 2 | 6 | 19 |
 | `ai/control/wipeoutcontrol` | 12 | 0 | 6 | 18 |
-| `fe/festatenetaccount` | 11 | 1 | 136 | 148 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
 | `be/beintbagt` | 11 | 0 | 11 | 22 |
@@ -26136,12 +26136,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetaccount`
 
-11 matching, 1 partial, 136 not started (148 total)
+13 matching, 1 partial, 134 not started (148 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001A7BB0()` | Matching | 100.00% | 8 |
 | `func_001A8768()` | Matching | 100.00% | 8 |
+| `cUnknownFEStateNet::onUpdate` | Matching | 100.00% | 96 |
 | `func_001A94D8()` | Matching | 100.00% | 8 |
 | `cUnknownFEStateNet::func_001A94E0(cUIState *, unsigned int)` | Matching | 100.00% | 152 |
 | `cUnknownFEStateNet::func_001A9638(cUIState *, unsigned int)` | Matching | 100.00% | 48 |
@@ -26151,6 +26152,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUnknownFEStateNet::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.11% | 152 |
 | `cUnknownFEStateNet::func_001A93D0(cUIState *, unsigned int)` | Matching | 95.77% | 104 |
 | `cUnknownFEStateNet::onCreateScreen` | Matching | 95.77% | 104 |
+| `cUnknownFEStateNet::onGainFocus(cUIState *)` | Matching | 95.45% | 88 |
 | `cUnknownFEStateNet::createPopup` | Partial | 88.75% | 112 |
 
 ### `fe/festatenetconfig`

@@ -25,11 +25,12 @@ public:
     virtual void onPopupEvent(cUIState* state, unsigned int event);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int handleEvent(int event, void* data);
-    // The base's own slots after cUIState's (0xCC-0x104); the reward-style names come from the derived screens.
+    // The base's own slots after cUIState's (0xCC-0x104). purgeRewards and updateSkip come from the derived screens'
+    // sibling vtables (reward galleries); treat those names as unconfirmed.
     virtual void func_001DE868(cUIState* popup); // onWidgetEvent passes its help popup
     virtual void func_001A89B0();
-    virtual const cTextureElement* getTextureElement(int index);
-    virtual void allocRewards();
+    virtual void func_001AAB68(); // screen set-up (named getTextureElement from reward-gallery vtables before; the body disagrees)
+    virtual void func_001AA9B0(); // screen set-up (likewise named allocRewards before)
     virtual void purgeRewards();
     virtual void func_001DE8A8();
     virtual int func_001A8E40(int event, void* data); // the events common to the online screens (0xDC-0x116)
@@ -52,7 +53,8 @@ public:
     // Pushes popup on the UI stack, or redraws it if it is already showing (unnamed).
     void func_001A9BC0(cScreenPopup* popup);
 
-    /* 0x048 */ char Unknown048[0x654];
+    /* 0x048 */ int Unknown48; // set to 1 by onGainFocus
+    /* 0x04C */ char Unknown04C[0x650];
     /* 0x69C */ cUIState* Unknown69C; // a popup whose events go to func_001A94E0
     /* 0x6A0 */ cScreenPopup* mPopup; // made on first use by createPopup
     /* 0x6A4 */ char Unknown6A4[0x2C];
