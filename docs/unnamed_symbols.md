@@ -265,3 +265,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe/messagecenter: `0x001E39F8` `func_001E39F8__Fv`: returns the message list (tUnknownMessageList: read flags at 0xC8, count at 0xCC) that func_001E3408 counts unread messages in.
 - `func_00369A78__FPC17tMdfBlendedMatrixT0iii` (_Unknown): compares two tMdfBlendedMatrix within three weight tolerances; cGraphicsMan::AddBlendedMatrix calls it.
 - object/crowdman3d: `0x00343BC0` `func_00343BC0__FPv` restarts the manager's five 0x1F4-byte blocks (tUnknownCrowd3DSection) by calling `0x00344348` and `0x003442E0` on each.
+- `D_004C6310` (char[]): the static buffer `getDollarString` (fe/festatecharequip) returns.
