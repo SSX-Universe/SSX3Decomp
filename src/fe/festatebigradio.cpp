@@ -292,6 +292,51 @@ INCLUDE_ASM("fe/festatebigradio", onWidgetCreate__19cFEStateRequestLineP8cUIThin
 INCLUDE_ASM("fe/festatebigradio", onWidgetEvent__19cFEStateRequestLineP8cUIThingUi);
 
 INCLUDE_ASM("fe/festatebigradio", onWidgetMenu__19cFEStateRequestLineP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+// Returns 0x10 when a song's check mark may not be toggled; 0x101 is cUIState::onWidgetMenu's result.
+int cFEStateRequestLine::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
+{
+    switch (event) {
+    case 6: {
+        int song = mSongOrder[mFirstVisibleSong + index];
+        if (isOnlySongInPlaylist(song)) {
+            if (!mInStore || isSongOwned(song)) {
+                return 0x10;
+            }
+        } else if (!mInStore) {
+            if (!isSongOwned(song)) {
+                return 0x10;
+            }
+        } else if (mMoney < getSongCost(song) && getNumOwnedSongs() >= 6) {
+            return 0x10;
+        }
+        break;
+    }
+    case 9:
+        return 0;
+    case 8:
+        if (mFirstVisibleSong + static_cast<int>(index) < mNumSongs) {
+            int song = mSongOrder[mFirstVisibleSong + index];
+            if (SSXApp->InGame()) {
+                if (!isSongOwned(song)) {
+                    return 0x10;
+                }
+                cAudioInterface::bxAudio()->Unknown0508 = song;
+                cAudioInterface::bxAudio()->func_0028CF98(0, 0, -1, 1);
+                updateCurrentlyPlaying();
+            } else {
+                func_002B4978(&cAudioInterface::bxAudio()->Unknown118, song);
+            }
+        }
+        break;
+    case 4:
+        mFirstVisibleSong = index;
+        updatePlayList();
+        break;
+    }
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", onPopupEvent__19cFEStateRequestLineP8cUIStateUi);
 #ifdef SKIP_ASM

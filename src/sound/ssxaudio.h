@@ -35,6 +35,8 @@ enum eUpdateState { keUpdateState_Unknown = 0 };
 
 // Unnamed (sound/musicsys, sound/speechsys); see docs/unnamed_symbols.md.
 void func_002B3A98(void* music);
+// Called with &cSSXAudio::Unknown118 and a song; see docs/unnamed_symbols.md.
+void func_002B4978(void* music, int song);
 void func_002B11B0(void* speech, int index);
 void SSXAUDIO_DeInit();
 
@@ -107,6 +109,7 @@ public:
     void InGameInit();
     void func_0028E888(); // see docs/unnamed_symbols.md
     void func_0028E8C0(int code, int unknown); // music code handler; see docs/unnamed_symbols.md
+    void func_0028CF98(int unknown1, int unknown2, int unknown3, int unknown4); // see docs/unnamed_symbols.md
     // Unnamed; see docs/unnamed_symbols.md.
     bool func_002A34D0(cRider* rider, bool flag, int viewPort);
     void func_0028F768(); // starts the load screen's looping sound
@@ -144,7 +147,9 @@ public:
     /* 0x0000 */ char Unknown0000[0x118];
     // Points at an object (unidentified) whose first member is the bank manager.
     /* 0x0118 */ class cBankManager** Unknown118; // retail loads [0x118][0] to get the bank manager; may be a virtual-base pointer rather than a member
-    /* 0x011C */ char Unknown011C[0x5444];
+    /* 0x011C */ char Unknown011C[0x3EC];
+    /* 0x0508 */ int Unknown0508; // the song picked in the request line menu
+    /* 0x050C */ char Unknown050C[0x5054];
     /* 0x5560 */ char Unknown5560[0x2C4]; // a sound/speechsys object (unidentified)
     /* 0x5824 */ int Unknown5824; // compared with the game mode manager's next heat
     /* 0x5828 */ int Unknown5828; // while set, resuming audio also resets the speech state
