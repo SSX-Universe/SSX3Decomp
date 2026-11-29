@@ -278,3 +278,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe (cFEStateMPCircuit): `func_001A34A0__17cFEStateMPCircuitP8cUIThing`, called by onCreateScreen with the screen's "ListBox" object.
 - `0x0043FA88` `D_0043FA88` (char[20][8]): the strings cBECharacterInterface::func_0014EEC8 returns for fields 10-29.
 - `0x00530990` `D_00530990`: records of 0x88 bytes per character starting with a name string (tUnknownCharacterNames).
+- `0x002A41C8` `cSSXAudio::func_002A41C8(int location)` (sound/ssxSpeech): true when the location is 8, 9 or 10; the first test of func_002A4168.
