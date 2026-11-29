@@ -18,6 +18,20 @@ INCLUDE_ASM("object/meshanimnode", init__13cMeshAnimNode);
 INCLUDE_ASM("object/meshanimnode", update__13cMeshAnimNode);
 
 INCLUDE_ASM("object/meshanimnode", expire__13cMeshAnimNodeb);
+#ifdef SKIP_ASM
+void cMeshAnimNode::expire(const bool runScript)
+{
+    if (runScript && runExpireScript()) {
+        return;
+    }
+    if (Type == 0) {
+        makeThisDead();
+    }
+    if (Type == 2) {
+        delete this;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/meshanimnode", loseFocus__13cMeshAnimNode);
 
