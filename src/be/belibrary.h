@@ -210,10 +210,12 @@ public:
     /* 0x10 */ unsigned int iHumanID : 1; // a full int in the PSP build
     /* 0x10 */ unsigned int iUseDualShock : 1;
     /* 0x10 */ unsigned int iIsMissionMan : 1;
+    /* 0x10 */ unsigned int UnknownBit3 : 1;
     /* 0x11 */ char cCharacterID;
     /* 0x12 */ char cCheatCharacterID;
     /* 0x13 */ char cControlMap;
-    /* 0x14 */ char Unknown14[0x8];
+    /* 0x14 */ int Unknown14;
+    /* 0x18 */ int Unknown18;
 };
 
 // One mission of the back-end library: 0x24 bytes on the PS2 (the PSP build's tBEMissionInfoDB is 0x4C and
@@ -228,7 +230,8 @@ struct tBEMissionInfoDB {
     /* 0x18 */ short iDiffLevel;
     /* 0x1A */ char Unknown1A[0x2];
     /* 0x1C */ unsigned int uiNextMissionID;
-    /* 0x20 */ char Unknown20[0x4];
+    /* 0x20 */ char Unknown20[0x2];
+    /* 0x22 */ short Unknown22;
 };
 
 // One game path. Size 0x43 on PS2 (the PSP's has an 8-byte cModes, size 0x44).
@@ -297,7 +300,7 @@ struct tBEStatDefault {
 // One entry of the profile's 525-slot table.
 struct tBEProfileSlot {
     /* 0x0 */ short Unknown0; // an ID, -1 for none
-    /* 0x2 */ short Unknown2;
+    /* 0x2 */ short Unknown2; // flags
 };
 
 // How many entries Unknown288 has (see docs/unnamed_symbols.md).
@@ -356,8 +359,9 @@ public:
     /* 0x27C */ eBELocationID locLastHub;
     /* 0x280 */ char Unknown280[0x8];
     /* 0x288 */ short* Unknown288; // maps an ID back to its slot in Unknown290; each record keeps its own
-    /* 0x28C */ char Unknown28C[0x4];
+    /* 0x28C */ int Unknown28C; // entries of Unknown290 in use, by its use
     /* 0x290 */ tBEProfileSlot Unknown290[525];
+    tBEProfileSlot* getSlot(int id) { return &Unknown290[Unknown288[id]]; } // no source name
     /* 0xAC4 */ int mMoney;
     /* 0xAC8 */ unsigned int mTotalMoneyEarned;
     /* 0xACC */ unsigned int mVisitLocFlags; // a bit per eBELocationID (PSP name, cBECharProfileDB)
@@ -379,6 +383,14 @@ public:
     /* 0xF78 */ char UnknownF78[0x8]; // starts with a bit per song in the playlist (64 bits)
     /* 0xF80 */ int mRadioMode; // cBERewardInterface::getRadioMode
     /* 0xF84 */ char UnknownF84[0x4];
+    void func_001515B8();
+    void func_00151BD0();
+    int func_00151C20(int slot);
+    void func_00151C48(int id, bool value);
+    int func_00152340(int id);
+    int func_00152368(int id, int mask);
+    void func_00156810();
+    void func_001519E0(int character);
 };
 
 // The points a grab trick earns.
@@ -456,6 +468,8 @@ public:
     static unsigned int maxAIRiders[][7];
     // The collectibles on each location, one column per collectible kind (just one so far). The name is unknown.
     static signed char locationCollectibles[][1];
+    // The five-entry high score table of an event at a location, or 0 (see docs/unnamed_symbols.md).
+    static tBEHighScore* func_0014AB20(int location, int gameEvent);
 };
 
 #endif /* BE_BELIBRARY_H */

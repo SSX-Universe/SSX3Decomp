@@ -280,7 +280,13 @@ int cBENewPlayerInterface::getHumanRider(bool second)
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00146F40);
+INCLUDE_ASM("be/beintplayer", func_00146F40__21cBENewPlayerInterfaceiPCc);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::func_00146F40(int rider, const char* name)
+{
+    strncpy(tempPlayers[getPlayerID(rider)].strUserName, name, 12);
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", func_00146F88);
 
@@ -418,7 +424,13 @@ int cBENewPlayerInterface::getPlayerCharID(int player) const
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_001474A8);
+INCLUDE_ASM("be/beintplayer", setPlayerCheatCharID__21cBENewPlayerInterfaceii);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::setPlayerCheatCharID(int player, int charID)
+{
+    tempPlayers[player].cCheatCharacterID = charID;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", getPlayerCheatCharID__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
@@ -428,13 +440,39 @@ int cBENewPlayerInterface::getPlayerCheatCharID(int player) const
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_001474E8);
+INCLUDE_ASM("be/beintplayer", func_001474E8__21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+int cBENewPlayerInterface::func_001474E8(int rider)
+{
+    int player = getPlayerID(rider);
+    return tempPlayers[player].iUseDualShock;
+}
+#endif
 
-INCLUDE_ASM("be/beintplayer", func_00147528);
+INCLUDE_ASM("be/beintplayer", func_00147528__21cBENewPlayerInterfaceib);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::func_00147528(int rider, bool value)
+{
+    tempPlayers[getPlayerID(rider)].iUseDualShock = value;
+}
+#endif
 
-INCLUDE_ASM("be/beintplayer", func_00147580);
+INCLUDE_ASM("be/beintplayer", func_00147580__21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+int cBENewPlayerInterface::func_00147580(int rider)
+{
+    int player = getPlayerID(rider);
+    return tempPlayers[player].UnknownBit3;
+}
+#endif
 
-INCLUDE_ASM("be/beintplayer", func_001475C0);
+INCLUDE_ASM("be/beintplayer", func_001475C0__21cBENewPlayerInterfaceib);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::func_001475C0(int rider, bool value)
+{
+    tempPlayers[getPlayerID(rider)].UnknownBit3 = value;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", getControllerMapping__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
@@ -452,13 +490,37 @@ void cBENewPlayerInterface::setControllerMapping(int rider, int controlMap)
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_00147698);
+INCLUDE_ASM("be/beintplayer", func_00147698__21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+int cBENewPlayerInterface::func_00147698(int rider)
+{
+    return tempPlayers[getPlayerID(rider)].Unknown14;
+}
+#endif
 
-INCLUDE_ASM("be/beintplayer", func_001476D8);
+INCLUDE_ASM("be/beintplayer", func_001476D8__21cBENewPlayerInterfaceii);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::func_001476D8(int rider, int value)
+{
+    tempPlayers[getPlayerID(rider)].Unknown14 = value;
+}
+#endif
 
-INCLUDE_ASM("be/beintplayer", func_00147718);
+INCLUDE_ASM("be/beintplayer", func_00147718__21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+int cBENewPlayerInterface::func_00147718(int rider)
+{
+    return tempPlayers[getPlayerID(rider)].Unknown18;
+}
+#endif
 
-INCLUDE_ASM("be/beintplayer", func_00147758);
+INCLUDE_ASM("be/beintplayer", func_00147758__21cBENewPlayerInterfaceii);
+#ifdef SKIP_ASM
+void cBENewPlayerInterface::func_00147758(int rider, int value)
+{
+    tempPlayers[getPlayerID(rider)].Unknown18 = value;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", getPlayerID__21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
@@ -469,7 +531,16 @@ int cBENewPlayerInterface::getPlayerID(int rider)
 }
 #endif
 
-INCLUDE_ASM("be/beintplayer", func_001477B0);
+INCLUDE_ASM("be/beintplayer", func_001477B0__21cBENewPlayerInterfacei);
+#ifdef SKIP_ASM
+int cBENewPlayerInterface::func_001477B0(int player)
+{
+    if (tempPlayers[player].iControllerID == -1) {
+        return -1;
+    }
+    return tempPlayers[player].iHumanID;
+}
+#endif
 
 INCLUDE_ASM("be/beintplayer", isMissionMan__21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM

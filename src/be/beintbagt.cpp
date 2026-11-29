@@ -61,29 +61,51 @@ INCLUDE_ASM("be/beintbagt", func_00150048);
 
 INCLUDE_ASM("be/beintbagt", getGrabAnim__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
-// One entry per grab slot (seven in the PSP build, which has a second table for the other stance). Only the
-// animation is known.
-struct tUnknownGrabAnimEntry {
-    /* 0x00 */ unsigned short Anim; // a tAIAnimID
-    /* 0x02 */ char Unknown02[0x12];
-};
-extern tUnknownGrabAnimEntry D_0045AEB8[];
-
 tAIAnimID cBEBAGTInterface::getGrabAnim(int aiIndex, int grab) const
 {
     return (tAIAnimID)D_0045AEB8[grab].Anim;
 }
 #endif
 
-INCLUDE_ASM("be/beintbagt", func_001500F8);
+INCLUDE_ASM("be/beintbagt", func_001500F8__C16cBEBAGTInterfaceii);
+#ifdef SKIP_ASM
+int cBEBAGTInterface::func_001500F8(int aiIndex, int grab) const
+{
+    return D_0045AEB8[grab].Unknown02;
+}
+#endif
 
-INCLUDE_ASM("be/beintbagt", func_00150118);
+INCLUDE_ASM("be/beintbagt", func_00150118__C16cBEBAGTInterfaceii);
+#ifdef SKIP_ASM
+int cBEBAGTInterface::func_00150118(int aiIndex, int grab) const
+{
+    return D_0045AEB8[grab].Unknown04;
+}
+#endif
 
 INCLUDE_ASM("be/beintbagt", getTweakAnim__C16cBEBAGTInterfaceii);
+#ifdef SKIP_ASM
+tAIAnimID cBEBAGTInterface::getTweakAnim(int aiIndex, int grab) const
+{
+    return static_cast<tAIAnimID>(D_0045AEB8[grab].TweakAnim);
+}
+#endif
 
-INCLUDE_ASM("be/beintbagt", func_00150158);
+INCLUDE_ASM("be/beintbagt", func_00150158__C16cBEBAGTInterfaceii);
+#ifdef SKIP_ASM
+int cBEBAGTInterface::func_00150158(int aiIndex, int grab) const
+{
+    return D_0045AEB8[grab].Unknown08;
+}
+#endif
 
-INCLUDE_ASM("be/beintbagt", func_00150178);
+INCLUDE_ASM("be/beintbagt", func_00150178__C16cBEBAGTInterfaceii);
+#ifdef SKIP_ASM
+int cBEBAGTInterface::func_00150178(int aiIndex, int grab) const
+{
+    return D_0045AEB8[grab].Unknown0A;
+}
+#endif
 
 INCLUDE_ASM("be/beintbagt", getUberAnim__C16cBEBAGTInterfaceiib);
 
