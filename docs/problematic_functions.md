@@ -497,3 +497,10 @@ named tAttrState member with a constructor, as in the PSP build; that touches ev
 for the split/merge pass. Draft (anonymous union plus both constructor bodies):
 docs/reference/uistate_tAttrState_draft.patch.
 
+
+## replay/replay: reset__7cReplay (99.12%)
+
+Only the order of two loop set-up instructions differs: retail sets up the highlight pointer (this + 0x494)
+before the pointer to its Stats (this + 0x498), ours the other way round. Tried: a reference or pointer local,
+Highlight[i] throughout, static inline helpers (with and without the player id), and swapping the Frame and
+PlayerId stores. The three highlights/chapters need the `markCount` local, and the two loops share `i`.
