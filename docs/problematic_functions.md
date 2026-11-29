@@ -562,3 +562,9 @@ pointer (92.60%), two pointers (87.08%).
 
 Same instructions apart from scheduling: retail loads ra after restoring s0 in the epilogue, ours moves it into the
 gap after the clear__10cPopupInfo call. Tried: swapping the if/else (25.61%).
+
+## online/lobbyman: `func_0025B800__8LobbyMan` (94.22%)
+
+Same calls and stores; retail stores Unknown00 in both branches (a beql delay slot) and then 0x8 and 0xC, ours 0xC
+first. Not retried. (`BuddyMan::func_00261460` was left without C++: retail tests UnknownD8 with xori/beqz, ours
+with li/beq, the same pattern as managerDeviceSelectUpdate; three tries, 35%.)

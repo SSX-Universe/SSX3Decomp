@@ -12,8 +12,8 @@ Snapshot as of 2026-11-29.
 | | Count | % of total |
 |---|---|---|
 | Matching | 5,633 | 37.29% |
-| Partial | 64 | 0.42% |
-| Not started | 9,410 | 62.29% |
+| Partial | 65 | 0.43% |
+| Not started | 9,409 | 62.28% |
 | **Total** | **15,107** | |
 
 Code matched: 651,904 of 3,330,556 bytes (19.57%).
@@ -217,6 +217,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flexrailnode` | 4 | 1 | 21 | 26 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `object/spline3d` | 5 | 0 | 4 | 9 |
+| `online/lobbyman` | 4 | 1 | 207 | 212 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `sound/asyncsys` | 5 | 0 | 3 | 8 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
@@ -233,7 +234,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/worldsphtree` | 4 | 0 | 1 | 5 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
-| `online/lobbyman` | 4 | 0 | 208 | 212 |
 | `render/ps2bezierman` | 4 | 0 | 15 | 19 |
 | `scripter/datamanager` | 4 | 0 | 0 | 4 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
@@ -28046,13 +28046,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-4 matching, 0 partial, 208 not started (212 total)
+4 matching, 1 partial, 207 not started (212 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00259390()` | Matching | 100.00% | 8 |
 | `func_0025FC20()` | Matching | 100.00% | 8 |
 | `BuddyMan::onBuddySend(BuddyApiMsgT *)` | Matching | 100.00% | 8 |
+| `LobbyMan::func_0025B800` | Partial | 94.22% | 72 |
 | `LobbyMan::onincomingmsg(LobbyApiMsgT *)` | Matching | 87.50% | 32 |
 
 ### `online/sharedloginman`

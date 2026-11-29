@@ -10,6 +10,11 @@ struct BuddyApiRefT;
 // The buddy list (names from the July 17 prototype). Only the methods used by decompiled code are declared.
 class BuddyMan {
 public:
+    // Creates the instance (allocation tag "BuddyMan", 0xF0 bytes) and stores it in D_004A3328; the constructor is
+    // inline (unnamed).
+    static void func_00260F80();
+    bool func_00261460(); // nonzero 0xC8 and 0xE0 with 0xD8 not 1 (unnamed)
+    void func_002613C8(); // unnamed
     void onBuddySend(BuddyApiMsgT* msg);
     void onconnect(BuddyApiMsgT* msg);
     void onrosterupdate(BuddyApiMsgT* msg);
@@ -25,12 +30,28 @@ public:
             (static_cast<BuddyMan*>(userData)->*Func)(msg);
         }
     };
+
+    /* 0x00 */ char Unknown00[0x40];
+    /* 0x40 */ int Unknown40; // -1 until set
+    /* 0x44 */ char Unknown44[0x84];
+    /* 0xC8 */ int UnknownC8;
+    /* 0xCC */ char UnknownCC[0xC];
+    /* 0xD8 */ int UnknownD8;
+    /* 0xDC */ char UnknownDC[0x4];
+    /* 0xE0 */ int UnknownE0;
+    /* 0xE4 */ char UnknownE4[0xC];
 };
 
 // The online lobby (names from the July 17 prototype). Only the members and methods used by decompiled code
 // are declared.
 class LobbyMan {
 public:
+    LobbyMan();
+    // Creates the instance (allocation tag "LobbyMan", 0x300 bytes) and stores it in D_004A3028 (unnamed).
+    static void func_0025B650();
+    void func_0025B800(); // unnamed; resets the connection state
+    void func_0025A6F8(); // unnamed
+    void func_0025AA98(); // unnamed; called while LobbyApi is set
     void onincomingmsg(LobbyApiMsgT* msg);
     void onuserlistupdate(LobbyApiMsgT* msg);
     void onroomlistupdate(LobbyApiMsgT* msg);
@@ -67,8 +88,16 @@ public:
         }
     };
 
-    /* 0x00 */ char Unknown00[0x54];
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ char Unknown04[0x4];
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ char Unknown10[0x44];
     /* 0x54 */ LobbyApiRefT* LobbyApi;
 };
+
+// The lobby and buddy managers' instances (unnamed globals).
+extern LobbyMan* D_004A3028;
+extern BuddyMan* D_004A3328;
 
 #endif /* ONLINE_LOBBYMAN_H */
