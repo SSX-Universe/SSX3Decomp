@@ -8,7 +8,14 @@
 class cFEStateLodge : public cFEState {
 public:
     virtual ~cFEStateLodge();
+    virtual void onCreateScreen();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+
+    // PSP names; the PS2 bools are 4 bytes.
+    /* 0x48 */ int mCheatCharID;
+    /* 0x4C */ bool bToNextState;
+    /* 0x50 */ int mPathToSaveProfile;
+    /* 0x54 */ bool mbIsYesOrNo;
 };
 
 #endif /* FE_FESTATELODGE_H */

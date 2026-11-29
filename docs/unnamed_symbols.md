@@ -268,3 +268,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `D_004C6310` (char[]): the static buffer `getDollarString` (fe/festatecharequip) returns.
 - input/inputmap: `0x00320D50` `func_00320D50__9cInputMapPCc` (const char* fileName): loads a whole file, passes it to cInputMap::loadMapFile and frees the buffer.
 - `0x0028E8C0` `cSSXAudio::func_0028E8C0(int code, int unknown)` (sound/ssxmusic): handles NIS and travel music codes (19 arrival, 20 travel); called by func_0028E888 with (19, 1).
+- fe: `0x00441B14` `D_00441B14` (int, not small data), cleared by cFEStateLodge::onCreateScreen before it changes the music state (the PSP clears a byte at +7 of an unnamed object there).
