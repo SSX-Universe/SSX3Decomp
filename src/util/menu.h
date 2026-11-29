@@ -442,6 +442,7 @@ public:
     void popMenu();
 
     void setFont(cFont* font) { Font = font; }
+    cFont* getFont() { return Font; }
     void setInput(cInput* input) { Input = input; }
     void setBoxTexture(int texture) { BoxTexture = texture; }
     int getBoxTexture() { return BoxTexture; }

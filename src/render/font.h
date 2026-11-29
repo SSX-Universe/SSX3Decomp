@@ -48,6 +48,8 @@ public:
     {
         return textExtent(Scale.x, Scale.y, str, rect, shadow);
     }
+    void setShadowOffset(const t2Vector& offset) { ShadowOffset = offset; }
+    void clearShadowOffset() { setShadowOffset(t2Vector(0.0f, 0.0f)); }
     int getTextureID() const { return TextureID; }
     float getMaxCharHeight() const { return MaxCharHeight * BaseScale.y; }
     float charAdvance(char ch) const;
