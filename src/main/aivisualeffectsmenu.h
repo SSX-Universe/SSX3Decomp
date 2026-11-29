@@ -12,4 +12,15 @@ public:
     virtual void onLoseFocus();
 };
 
+// The AI visual effects debug menu (PSP member names). Size 0x180.
+class cAIVisualEffectsMainMenu : public cMenu {
+public:
+    cAIVisualEffectsMainMenu();
+    virtual ~cAIVisualEffectsMainMenu();
+
+    /* 0x130 */ cNullMenuItem TitleItem;
+    /* 0x14C */ cSpaceMenuItem SpaceItem;
+    /* 0x164 */ cSubMenuItem AvalancheItem;
+};
+
 #endif /* MAIN_AIVISUALEFFECTSMENU_H */
