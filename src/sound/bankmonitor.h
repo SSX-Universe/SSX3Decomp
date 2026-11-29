@@ -65,6 +65,8 @@ public:
     void PosUpdate(int azimuth, int elevation);
     void SetLastDistance(cBankMonitor* monitor);
     void Fade(float time, int volume, bool stopAtEnd);
+    void Update3D(cBankMonitor* monitor, float delta);
+    void Update(cController* controller, float delta);
 
     /* 0x00 */ int mMonitorType; // eMonitorType
     /* 0x04 */ int mHandle;
@@ -86,7 +88,8 @@ public:
     /* 0x90 */ float mVolMultiplier;
     /* 0x94 */ char Unknown94[0x8];
     /* 0x9C */ bool mCloseOnEnd;
-    /* 0xA0 */ char UnknownA0[0x10];
+    /* 0xA0 */ char UnknownA0[0x8];
+    /* 0xA8 */ tSndPlayCallback mCallback;
     /* 0xB0 */ int mLastPitch;
     /* 0xB4 */ int mLastVolume;
     /* 0xB8 */ int mLastAzimuth;
