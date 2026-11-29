@@ -11,7 +11,17 @@ int func_003F80C0();
 int func_003FA1D0(const void* source, char* dest);
 }
 
+struct tUnknownLoginState;
+class cPS2MemCard;
+
+extern tUnknownLoginState* D_004A33D0; // the object func_00265880 allocates
 extern int D_004A33D4; // the state the callbacks below leave for the manager
+extern cPS2MemCard* D_004A33D8; // the memory card the functions below drive
+extern int D_004A33DC; // its device
+extern int D_004A33E4;
+extern char D_004A33E8[]; // a sprintf format that joins two strings
+extern char D_00480F30[]; // allocation tag
+extern char D_00537190[]; // 0x40 bytes
 extern int D_004A33E0; // cleared when a request starts
 extern char D_00442A60[];
 extern char D_00536760[]; // the request's work buffer; also the first of two 0x11-byte strings
@@ -19,6 +29,15 @@ extern char D_00536771[];
 
 // The 8-byte object func_00265880 allocates; no source name. Its states have no confirmed meanings.
 struct tUnknownLoginState {
+    tUnknownLoginState();
+    ~tUnknownLoginState();
+    // Unnamed (see docs/unnamed_symbols.md): set up and shut down.
+    void func_00265950();
+    void func_002659C0();
+    // Memory card requests that don't use the object.
+    void func_00266298(char* data, int size);
+    void func_002662C0(char* data, int size);
+    void func_002662E8(int slot, int mode);
     void func_00265DF0();
     void func_00265E00();
     void func_00265E10();
