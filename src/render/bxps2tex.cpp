@@ -312,7 +312,7 @@ void cPS2TexMan::func_00367B60(int id)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_00367BC0);
+INCLUDE_ASM("render/bxps2tex", func_00367BC0__10cPS2TexMani);
 
 INCLUDE_ASM("render/bxps2tex", AddLockedFrameTexture__10cPS2TexManii14eGMTexelFormat);
 #ifdef SKIP_ASM

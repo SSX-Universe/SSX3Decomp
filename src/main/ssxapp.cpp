@@ -93,7 +93,7 @@ void cSSXApp::init(int argc, char** argv)
     DebugFE = 0;
     m_pAptFE = 0;
     parseCommandLine(argc, argv);
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual44(0x100);
+    cGraphicsMan::TheGraphicsMan->InitTextures(0x100);
     SSXApp->LoadIconTextureID = cGraphicsMan::TheGraphicsMan->AddTexture(
         SHAPE_locate(D_0047AB40, D_004A28B0), "loadicon", static_cast<eGMTexLockType>(0), true, -1);
     cGraphicsMan::TheGraphicsMan->UploadTextures();

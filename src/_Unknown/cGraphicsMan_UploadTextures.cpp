@@ -5,6 +5,6 @@ INCLUDE_ASM("_Unknown/cGraphicsMan_UploadTextures", UploadTextures__12cGraphicsM
 #ifdef SKIP_ASM
 void cGraphicsMan::UploadTextures()
 {
-    UnknownVirtual121();
+    PlatformUploadTextures();
 }
 #endif

@@ -232,7 +232,7 @@ public:
     virtual ~cGraphicsMan();
     virtual void UnknownVirtual02();
     virtual void UnknownVirtual03();
-    virtual void UnknownVirtual04();
+    virtual bool SetDisplayMode(int mode); // slot 4 (PSP name, PSP order: Init, Purge, SetDisplayMode)
     virtual void UnknownVirtual05();
     virtual void UnknownVirtual06();
     virtual void UnknownVirtual07();
@@ -274,24 +274,28 @@ public:
     virtual void UnknownVirtual41(const tTVDisplayFormat& format); // slot 41: sets the TV format (cCutSceneTransitionMan)
     virtual const tTVDisplayFormat& UnknownVirtual42(); // slot 42: the TV format in use
     virtual t4Matrix GetNetMatrix(); // slot 43 (PSP name)
-    virtual void UnknownVirtual44(int unknown);
-    virtual void UnknownVirtual45();
+    // Slots 44-61 follow the PSP cGraphicsMan declaration order (anchored by AddTexture, RemoveTexture and the
+    // screen grab slots); the PS2 overrides' code agrees with each name.
+    virtual void InitTextures(int memType);      // slot 44 (PSP name)
+    virtual void SetTextureMemType(int memType); // slot 45 (PSP name)
     virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType, bool flag, int index); // slot 46 (PSP name)
     // slot 47 (PSP name and signature): makes a texture from raw pixels and a palette. The formats are
     // eGMTexelFormat and eGMClutFormat values.
     virtual int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
                            unsigned int unknown, int texelFormat, int clutFormat, const char* clut,
                            eGMTexLockType lockType, bool flag, int index);
-    virtual void UnknownVirtual48();
-    virtual void UnknownVirtual49();
+    virtual void UnknownVirtual48(); // SetNewTextureData in the PSP order
+    // slot 49 (PSP name): replaces a texture's pixels. The formats are eGMTexelFormat and eGMClutFormat values.
+    virtual void SetNewTextureData(int textureId, const char* data, unsigned int width, unsigned int height,
+                                   unsigned int depth, int texelFormat, int clutFormat, const char* clut, bool copy);
     virtual void RemoveTexture(int textureId);
-    virtual void UnknownVirtual51();
-    virtual void UnknownVirtual52();
-    virtual void UnknownVirtual53();
-    virtual void UnknownVirtual54();
-    virtual void UnknownVirtual55();
-    virtual void UnknownVirtual56();
-    virtual void UnknownVirtual57();
+    virtual bool IsValidTexture(int textureId);                               // slot 51 (PSP name)
+    virtual int AddLockedFrameTexture(int width, int height, int texelFormat); // slot 52 (PSP name)
+    virtual void UnknownVirtual53(); // LockFrameToTexture in the PSP order
+    virtual void UnknownVirtual54(); // RestoreFrameLock in the PSP order
+    virtual void UnknownVirtual55(); // ShadowClearLockTexture in the PSP order
+    virtual unsigned int GetTextureWidth(int textureId);  // slot 56 (PSP name)
+    virtual unsigned int GetTextureHeight(int textureId); // slot 57 (PSP name)
     virtual void UnknownVirtual58();
     virtual void CreateScreenGrabTexture(tScreenGrabHandle& handle, unsigned int width,
                                          unsigned int height); // slot 59 (PSP name)
@@ -369,8 +373,8 @@ public:
     virtual void UnknownVirtual117();
     virtual void UnknownVirtual118();
     virtual void UnknownVirtual119();
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual121(); // what UploadTextures calls
+    virtual void PlatformPurgeTextures(); // slot 120 (PSP name, the last two cGraphicsMan virtuals)
+    virtual void PlatformUploadTextures(); // slot 121 (PSP name): what UploadTextures calls
 
     // Creates the platform graphics manager.
     static cGraphicsMan* construct();

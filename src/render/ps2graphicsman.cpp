@@ -2,14 +2,41 @@
 #include "render/ps2graphicsman.h"
 #include "eamath.h"
 #include "realmem.h"
+#include "render/bxps2tex.h"
+#include "visualfx/transitionman.h"
 
 #ifdef SKIP_ASM
 void func_00369FF0();
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00376468);
+INCLUDE_ASM("render/ps2graphicsman", SetDisplayMode__15cPS2GraphicsManiiiiii);
+#ifdef SKIP_ASM
+// Switches to the mode with these properties, if there is one.
+bool cPS2GraphicsMan::SetDisplayMode(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5,
+                                     int unknown6)
+{
+    int mode = GetDisplayMode(unknown1, unknown2, unknown3, unknown4, unknown5, unknown6);
+    if (mode >= 0) {
+        return SetDisplayMode(mode);
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_003764C0);
+INCLUDE_ASM("render/ps2graphicsman", SetDisplayMode__15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+// 79%: the two 0x9C flags compile to compares, not conditional moves (see docs/problematic_functions.md).
+bool cPS2GraphicsMan::SetDisplayMode(int mode)
+{
+    if (CurrentDisplayMode != mode) {
+        tDisplayMode& m = DisplayModes[mode];
+        func_0037BD98(m.Unknown80, m.Unknown84, m.Unknown88, m.Unknown8C, m.Unknown90, m.Unknown94, m.Unknown98, 0,
+                      m.Unknown9C ? true : false, m.Unknown9C ? false : true, m.UnknownA0);
+        CurrentDisplayMode = mode;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", GetDisplayModeName__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
@@ -98,7 +125,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_0037BC40);
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037BD38);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037BD98);
+INCLUDE_ASM("render/ps2graphicsman", func_0037BD98__15cPS2GraphicsManiiiiiiiibT9i);
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037C198);
 
@@ -127,7 +154,15 @@ float cPS2GraphicsMan::GetScreenBrightness()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037C7C0);
+INCLUDE_ASM("render/ps2graphicsman", InitTextures__15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+// Clears the saved texture-use table and sets the texture memory type.
+void cPS2GraphicsMan::InitTextures(int memType)
+{
+    MEM_fill(TextureUsedSaved, 0, sizeof(TextureUsedSaved));
+    mpTexMan->func_00366FE0(memType);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037C808__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -137,31 +172,103 @@ void cPS2GraphicsMan::func_0037C808()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037C830);
+INCLUDE_ASM("render/ps2graphicsman", PlatformPurgeTextures__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// Removes every texture in use.
+void cPS2GraphicsMan::PlatformPurgeTextures()
+{
+    for (int i = 0; i < 2000; i++) {
+        if (TextureUsed[i]) {
+            RemoveTexture(i);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037C8A0);
+INCLUDE_ASM("render/ps2graphicsman", SetTextureMemType__15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::SetTextureMemType(int memType)
+{
+    mpTexMan->func_00366FE0(memType);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037C8C0);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037CAF8);
+INCLUDE_ASM("render/ps2graphicsman", AddTexture__15cPS2GraphicsManPCcT1UiUiUiiiT114eGMTexLockTypebi);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
+                                unsigned int unknown, int texelFormat, int clutFormat, const char* clut,
+                                eGMTexLockType lockType, bool flag, int index)
+{
+    int id = mpTexMan->AddTexture(data, name, width, height, unknown, static_cast<eGMTexelFormat>(texelFormat),
+                                  static_cast<eGMClutFormat>(clutFormat), clut, lockType, flag, index);
+    TextureUsedSaved[id] = 1;
+    return id;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037CB50);
+INCLUDE_ASM("render/ps2graphicsman", RemoveTexture__15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::RemoveTexture(int textureId)
+{
+    mpTexMan->func_00367BC0(textureId);
+    TextureUsed[textureId] = 0;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037CB90);
+INCLUDE_ASM("render/ps2graphicsman", IsValidTexture__15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+bool cPS2GraphicsMan::IsValidTexture(int textureId)
+{
+    return mpTexMan->IsValidTexture(textureId);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037CBC8);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037CBE8);
+INCLUDE_ASM("render/ps2graphicsman", CreateScreenGrabTexture__15cPS2GraphicsManR17tScreenGrabHandleUiUi);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::CreateScreenGrabTexture(tScreenGrabHandle& handle, unsigned int width, unsigned int height)
+{
+    handle.mTextureId = AddLockedFrameTexture(width, height, 0);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037CC30);
+INCLUDE_ASM("render/ps2graphicsman", RemoveScreenGrabTexture__15cPS2GraphicsManR17tScreenGrabHandle);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::RemoveScreenGrabTexture(tScreenGrabHandle& handle)
+{
+    if (handle.mTextureId != -1) {
+        mpTexMan->func_00367B60(handle.mTextureId);
+        RemoveTexture(handle.mTextureId);
+        handle.mTextureId = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037CC98);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037D090);
+INCLUDE_ASM("render/ps2graphicsman", func_0037D090__15cPS2GraphicsManiiiii);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_0037D090(int textureId, int mmin, int mmag, int l, int k)
+{
+    mpTexMan->func_00369130(textureId, mmin, mmag, l, k);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037D0B0);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037D318);
+INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPCcUiUiUiiiT2b);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::SetNewTextureData(int textureId, const char* data, unsigned int width, unsigned int height,
+                                        unsigned int depth, int texelFormat, int clutFormat, const char* clut,
+                                        bool copy)
+{
+    mpTexMan->SetNewTextureData(textureId, data, width, height, depth, static_cast<eGMTexelFormat>(texelFormat),
+                                static_cast<eGMClutFormat>(clutFormat), clut, copy);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037D348);
 
@@ -169,15 +276,33 @@ INCLUDE_ASM("render/ps2graphicsman", func_0037D450);
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037D668);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037D738);
+INCLUDE_ASM("render/ps2graphicsman", AddLockedFrameTexture__15cPS2GraphicsManiii);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::AddLockedFrameTexture(int width, int height, int texelFormat)
+{
+    return mpTexMan->AddLockedFrameTexture(width, height, static_cast<eGMTexelFormat>(texelFormat));
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037D758);
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037D800);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037D908);
+INCLUDE_ASM("render/ps2graphicsman", GetTextureWidth__15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+unsigned int cPS2GraphicsMan::GetTextureWidth(int textureId)
+{
+    return 1 << mpTexMan->TexSlots[textureId].Info->mTex0.TW;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037D938);
+INCLUDE_ASM("render/ps2graphicsman", GetTextureHeight__15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+unsigned int cPS2GraphicsMan::GetTextureHeight(int textureId)
+{
+    return 1 << mpTexMan->TexSlots[textureId].Info->mTex0.TH;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037D968);
 

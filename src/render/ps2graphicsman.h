@@ -9,8 +9,16 @@ class cPS2TexMan;
 
 // One display mode: the name comes first. Size 0xA4 (PSP type name; the PS2 layout isn't known).
 struct tDisplayMode {
-    /* 0x00 */ char Name[0x88];
-    /* 0x88 */ char Unknown88[0x1C];
+    /* 0x00 */ char Name[0x80];
+    /* 0x80 */ int Unknown80;
+    /* 0x84 */ int Unknown84;
+    /* 0x88 */ int Unknown88; // width?
+    /* 0x8C */ int Unknown8C; // height?
+    /* 0x90 */ int Unknown90; // a colour depth code (24, 16 or 32 is asked for)
+    /* 0x94 */ int Unknown94; // a z depth code, likewise
+    /* 0x98 */ int Unknown98;
+    /* 0x9C */ int Unknown9C;
+    /* 0xA0 */ int UnknownA0;
 };
 
 // One entry of the viewport stack. Size 0x230; only the perspective values are known.
@@ -23,7 +31,7 @@ struct tUnknownPS2Viewport {
 };
 
 // The PS2 graphics manager. Only what decompiled code uses is declared.
-class cPS2GraphicsMan {
+class cPS2GraphicsMan : public cGraphicsMan {
 public:
     cPS2GraphicsMan(); // cGraphicsMan::construct allocates it (0x75E0 bytes, tag "PS2GraphicsMan")
     void PageFlip(bool flag);
@@ -41,7 +49,32 @@ public:
     // Inline names from the July 17 prototype.
     void SetScreenBrightness(float brightness);
     float GetScreenBrightness();
+    virtual bool SetDisplayMode(int mode); // slot 4
+    // Texture slots (PSP names, placed by the vtable).
+    virtual void InitTextures(int memType);
+    virtual void SetTextureMemType(int memType);
+    virtual int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
+                           unsigned int unknown, int texelFormat, int clutFormat, const char* clut,
+                           eGMTexLockType lockType, bool flag, int index);
+    virtual void SetNewTextureData(int textureId, const char* data, unsigned int width, unsigned int height,
+                                   unsigned int depth, int texelFormat, int clutFormat, const char* clut, bool copy);
+    virtual void RemoveTexture(int textureId);
+    virtual bool IsValidTexture(int textureId);
+    virtual int AddLockedFrameTexture(int width, int height, int texelFormat);
+    virtual unsigned int GetTextureWidth(int textureId);
+    virtual unsigned int GetTextureHeight(int textureId);
+    virtual void CreateScreenGrabTexture(tScreenGrabHandle& handle, unsigned int width, unsigned int height);
+    virtual void RemoveScreenGrabTexture(tScreenGrabHandle& handle);
+    virtual void PlatformPurgeTextures();
+    // cPS2GraphicsMan's own virtuals, slots 122 and 123: the PSP cPSPGraphicsMan also has a second
+    // SetDisplayMode and GetDisplayMode. 123 finds the mode that has these properties (-1 if none).
+    virtual bool SetDisplayMode(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6);
+    virtual int GetDisplayMode(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5, int unknown6);
     // Unnamed; see docs/unnamed_symbols.md.
+    // Sets the display up from one mode's values.
+    void func_0037BD98(int unknown80, int unknown84, int unknown88, int unknown8C, int unknown90, int unknown94,
+                       int unknown98, int unknown1, bool unknown2, bool unknown3, int unknownA0);
+    void func_0037D090(int textureId, int mmin, int mmag, int l, int k); // sets a texture's TEX1 filtering
     void func_0037C808();
     int func_003826E0();
     bool func_00382730();
@@ -51,13 +84,15 @@ public:
     void func_00386CF0();
 
     // The object is 0x75E0 bytes.
-    /* 0x0000 */ char Unknown0000[0x10DC];
+    // cGraphicsMan is 0x10DC bytes, its vtable pointer at 0x10D8.
     /* 0x10DC */ int CurrentViewport;
     /* 0x10E0 */ char Unknown10E0[0x814];
     /* 0x18F4 */ cPS2TexMan* mpTexMan; // inferred from the bxps2tex calls on it
     /* 0x18F8 */ int TextureUsed[2000];
     /* 0x3838 */ int TextureUsedSaved[2000];
-    /* 0x5778 */ char Unknown5778[0x254];
+    /* 0x5778 */ char Unknown5778[0x24C];
+    /* 0x59C4 */ int NumDisplayModes;
+    /* 0x59C8 */ int CurrentDisplayMode;
     /* 0x59CC */ tDisplayMode* DisplayModes;
     /* 0x59D0 */ char Unknown59D0[0x28];
     /* 0x59F8 */ unsigned int ScreenFade; // 128 is black, 0 full brightness

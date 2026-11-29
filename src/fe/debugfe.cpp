@@ -520,7 +520,7 @@ INCLUDE_ASM("fe/debugfe", load__8cDebugFE);
 #ifdef SKIP_ASM
 void cDebugFE::load()
 {
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual44(0);
+    cGraphicsMan::TheGraphicsMan->InitTextures(0);
     Font = new ("DebugFont", 0, 0) cFont("data/fonts/debugfnt.sfn", 0);
     Font->BaseScale = t2Vector(1.6f, 1.6f);
     Font->Scale = Font->BaseScale;
