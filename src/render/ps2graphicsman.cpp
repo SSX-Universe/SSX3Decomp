@@ -2,6 +2,7 @@
 #include "render/ps2graphicsman.h"
 #include "eamath.h"
 #include "realmem.h"
+#include "eekernel.h"
 #include "render/bxps2tex.h"
 #include "visualfx/transitionman.h"
 
@@ -46,7 +47,14 @@ const char* cPS2GraphicsMan::GetDisplayModeName(int mode)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00376578);
+INCLUDE_ASM("render/ps2graphicsman", SetDTV__15cPS2GraphicsManb);
+#ifdef SKIP_ASM
+// 512x448 with 24-bit colour, a 32-bit z buffer and the given TV mode.
+void cPS2GraphicsMan::SetDTV(bool dtv)
+{
+    SetDisplayMode(512, 448, 24, 32, 24, dtv);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_003765B8);
 
@@ -56,7 +64,15 @@ INCLUDE_ASM("render/ps2graphicsman", func_00376938);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00376A70);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00376B90);
+INCLUDE_ASM("render/ps2graphicsman", GetViewportWindow__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// The current viewport's window, in whole pixels.
+tRect cPS2GraphicsMan::GetViewportWindow()
+{
+    tRect& window = Viewports[CurrentViewport].Window;
+    return tRect((int)window.X, (int)window.Y, (int)window.W, (int)window.H);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", GetViewportFOV__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -83,7 +99,34 @@ INCLUDE_ASM("render/ps2graphicsman", func_00377278);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00377458);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00377950);
+INCLUDE_ASM("render/ps2graphicsman", SetTVDisplayFormat__15cPS2GraphicsMan15GMDisplayFormat);
+#ifdef SKIP_ASM
+// 88.8%: the float stores come out in another order (see docs/problematic_functions.md).
+void cPS2GraphicsMan::SetTVDisplayFormat(GMDisplayFormat format)
+{
+    mTVDisplayFormat.mDisplayFormat = format;
+    switch (format) {
+    case GM_FULLSCREEN:
+        mTVDisplayFormat.mfTVYOffset = 0.0f;
+        mTVDisplayFormat.mfYAspectAdjust = 1.0f;
+        mTVDisplayFormat.mfTVYScale = 1.0f;
+        mTVDisplayFormat.mfXAspectAdjust = 1.0f;
+        break;
+    case GM_WIDESCREEN:
+        mTVDisplayFormat.mfYAspectAdjust = 0.75f;
+        mTVDisplayFormat.mfTVYOffset = 0.125f;
+        mTVDisplayFormat.mfTVYScale = 0.75f;
+        mTVDisplayFormat.mfXAspectAdjust = 0.75f;
+        break;
+    case GM_ANIMORPHIC:
+        mTVDisplayFormat.mfYAspectAdjust = 1.0f;
+        mTVDisplayFormat.mfXAspectAdjust = 0.75f;
+        mTVDisplayFormat.mfTVYOffset = 0.0f;
+        mTVDisplayFormat.mfTVYScale = 1.0f;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetTVDisplayFormat__15cPS2GraphicsManRC16tTVDisplayFormat);
 #ifdef SKIP_ASM
@@ -284,7 +327,19 @@ int cPS2GraphicsMan::AddLockedFrameTexture(int width, int height, int texelForma
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037D758);
+INCLUDE_ASM("render/ps2graphicsman", AddProjectiveTexture__15cPS2GraphicsManRC8t4VectorRC8t4MatrixT2fi);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::AddProjectiveTexture(const t4Vector& position, const t4Matrix& matrix1,
+                                           const t4Matrix& matrix2, float value, int textureId)
+{
+    ProjTextures[NumProjTextures].Position = position;
+    ProjTextures[NumProjTextures].Matrix1 = matrix1;
+    ProjTextures[NumProjTextures].Matrix2 = matrix2;
+    ProjTextures[NumProjTextures].Value = value;
+    ProjTextures[NumProjTextures].TextureId = textureId;
+    NumProjTextures++;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037D800);
 
@@ -485,9 +540,26 @@ INCLUDE_ASM("render/ps2graphicsman", func_003885E0);
 
 INCLUDE_ASM("render/ps2graphicsman", func_003889F0);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00389098);
+INCLUDE_ASM("render/ps2graphicsman", SetScreenClearColour__15cPS2GraphicsManRC4tRGB);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::SetScreenClearColour(const tRGB& colour)
+{
+    ScreenClearColour = (unsigned int)(colour.R * 255.0f) | (unsigned int)(colour.G * 255.0f) << 8 |
+                        (unsigned int)(colour.B * 255.0f) << 16;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00389118);
+INCLUDE_ASM("render/ps2graphicsman", func_00389118__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// Takes the GS interrupt and DMA channel 0 handlers out again.
+void cPS2GraphicsMan::func_00389118()
+{
+    DisableIntc(2);
+    RemoveIntcHandler(2, IntcHandlerId);
+    DisableDmac(1);
+    RemoveDmacHandler(0, DmacHandlerId);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00389160);
 

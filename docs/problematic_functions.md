@@ -624,3 +624,9 @@ Same calls, stack arguments and stores. The two flags that come from the mode's 
 `movz`/`movn` from a preloaded 1 in retail. Ours are `sltu`/`sltiu`, so the code is 4 instructions shorter and the
 registers differ. Tried: `x != 0` / `!x`, `x ? 1 : 0` / `x ? 0 : 1`, `? true : false`, and bool, int, short and char parameters.
 
+## render/ps2graphicsman: `SetTVDisplayFormat__15cPS2GraphicsMan15GMDisplayFormat` (88.8%)
+
+Same switch, constants and stores, but in another order. Retail stores mfYAspectAdjust, mfTVYScale and mfXAspectAdjust in that order,
+and the full-screen and widescreen cases share a tail of the last two stores. Our scheduler reorders the stores
+whatever the source order (five orders tried), and with a reference to mTVDisplayFormat too.
+

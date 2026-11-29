@@ -73,7 +73,7 @@ void cCutSceneTransitionMan::ForceToRegularMode()
 {
     if (mCurrentState != kRegularMode) {
         mCurrentState = kRegularMode;
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual41(mRegularTVFormat);
+        cGraphicsMan::TheGraphicsMan->SetTVDisplayFormat(mRegularTVFormat);
     }
 }
 #endif
@@ -86,7 +86,7 @@ void cCutSceneTransitionMan::ForceToCutSceneMode()
         FindTVParameters();
     }
     mCurrentState = kCutSceneMode;
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual41(mCutSceneTVFormat);
+    cGraphicsMan::TheGraphicsMan->SetTVDisplayFormat(mCutSceneTVFormat);
 }
 #endif
 
@@ -142,7 +142,7 @@ void cCutSceneTransitionMan::update()
             + (mCutSceneTVFormat.mfTVYOffset - mRegularTVFormat.mfTVYOffset) * t;
         format.mfTVYScale = mRegularTVFormat.mfTVYScale
             + (mCutSceneTVFormat.mfTVYScale - mRegularTVFormat.mfTVYScale) * t;
-        D_004A5B80->UnknownVirtual41(format);
+        D_004A5B80->SetTVDisplayFormat(format);
     }
 }
 #endif
@@ -152,7 +152,7 @@ INCLUDE_ASM("visualfx/cutscenetransitionman", FindTVParameters__22cCutSceneTrans
 // Takes the current TV format as the regular one, and makes the cut-scene one to match.
 void cCutSceneTransitionMan::FindTVParameters()
 {
-    mRegularTVFormat = D_004A5B80->UnknownVirtual42();
+    mRegularTVFormat = D_004A5B80->GetTVDisplayFormat();
     float xAspectAdjust = 0.75f;
     float yAspectAdjust = 0.63f;
     if (mRegularTVFormat.mDisplayFormat == GM_ANIMORPHIC) {

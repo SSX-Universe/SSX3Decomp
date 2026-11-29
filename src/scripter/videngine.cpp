@@ -40,7 +40,7 @@ void cVidEngine::ResetVideoEngine()
         if (mIsPlaying != 0) {
             cPauseState::pop();
             cAudioInterface::bxAudio()->ResumeSFX();
-            cGraphicsMan::TheGraphicsMan->unknownSlot40(mSavedDisplayMode);
+            cGraphicsMan::TheGraphicsMan->SetTVDisplayFormat(static_cast<GMDisplayFormat>(mSavedDisplayMode));
             if (mRestoreCutSceneMode != 0) {
                 mRestoreCutSceneMode = 0;
                 SSXApp->getGame()->getCutSceneTransitionman()->ForceToCutSceneMode();
@@ -102,8 +102,8 @@ bool cVidEngine::PlayVideo()
         mRestoreCutSceneMode = 1;
     }
     transition->ForceToRegularMode();
-    mSavedDisplayMode = cGraphicsMan::TheGraphicsMan->UnknownVirtual42().mDisplayFormat;
-    cGraphicsMan::TheGraphicsMan->unknownSlot40(0);
+    mSavedDisplayMode = cGraphicsMan::TheGraphicsMan->GetTVDisplayFormat().mDisplayFormat;
+    cGraphicsMan::TheGraphicsMan->SetTVDisplayFormat(GM_FULLSCREEN);
     cAudioInterface::bxAudio()->PauseSFX();
     return true;
 }
