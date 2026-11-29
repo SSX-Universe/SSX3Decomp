@@ -11,6 +11,7 @@ public:
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 
     // PSP names; the PS2 bools are 4 bytes.
