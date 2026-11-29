@@ -104,6 +104,37 @@ bool cFEMemCard::callbackWriteUpdate(int size)
 #endif
 
 INCLUDE_ASM("fe/fememcard", readStart__10cFEMemCard);
+#ifdef SKIP_ASM
+// Starts reading the highlighted file into the buffer that matches the screen's type.
+void cFEMemCard::readStart()
+{
+    cBESaveInterface* save = static_cast<cBESaveInterface*>(cBE::getBE()->getInterface(kInt_Save));
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    mInstance->mIsLoadWait = true;
+    mInstance->mIsLoadDoneOK = false;
+    manager->mFileCursor = mInstance->mSlot;
+    switch (mInstance->mType) {
+    case 2: {
+        int size = cBESaveInterface::getSaveGameSize();
+        mInstance->createReadBuffer(size);
+        manager->readFile(mInstance->mSlot, mInstance->mpReadBuffer, size);
+        break;
+    }
+    case 1:
+        mInstance->mBufferState = 2;
+        mInstance->mpStartReadBuffer = mInstance->mpReadBuffer = save->getReplayBuffer();
+        manager->readFile(mInstance->mSlot, mInstance->mpReadBuffer, cBE::getBE()->getDataSize());
+        mInstance->Unknown200 = true;
+        break;
+    case 0: {
+        int size = cBESaveInterface::getSaveProfileSize();
+        mInstance->createReadBuffer(size);
+        manager->readFile(mInstance->mSlot, mInstance->mpReadBuffer, size);
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", func_001D5F38__Fv);
 #ifdef SKIP_ASM
