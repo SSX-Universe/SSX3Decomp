@@ -594,3 +594,9 @@ handlers func_003825F8/func_00382688 drive the same state words); the real decla
 
 The only difference is the float-to-unsigned helper's name: cc1plus calls `fptoui`, while config/symbol_addrs.txt
 names 0x4139F8 `__fixunssfsi`. It should match once the symbol is renamed (reported to the decomp manager).
+## object/splinemodifier: `updateIntersectInfo__20cMultiSplineModifierR14tIntersectInfo` (99.98%)
+
+Same behaviour and the same shape as cSplineModifier::updateIntersectInfo (above), per node of the copy that was hit.
+The only difference: the two stores that copy the rotated spin vector (to sp+0x20 and sp+0x10) are in the other order.
+Tried: the rotated vector in its own local (98.22%), a copy into a spin local (99.87%), offset declared early (99.14%).
+
