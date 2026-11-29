@@ -113,7 +113,7 @@ void adjoint(t4mat* mat)
 }
 #endif
 
-INCLUDE_ASM("bx/math3d", func_0031B6C8);
+INCLUDE_ASM("bx/math3d", invert__5t4mat);
 
 INCLUDE_ASM("bx/math3d", func_0031B748);
 

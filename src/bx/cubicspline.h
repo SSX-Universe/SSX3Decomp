@@ -6,6 +6,7 @@
 // One cubic segment (PSP layout). Size 0x14.
 class cCSICubicSpline {
 public:
+    float evaluate(float x); // PSP name
     /* 0x00 */ float A;
     /* 0x04 */ float B;
     /* 0x08 */ float C;

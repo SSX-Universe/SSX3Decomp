@@ -36,9 +36,9 @@ INCLUDE_ASM("wscript/wscriptfunc", func_00300C78);
 
 INCLUDE_ASM("wscript/wscriptfunc", func_00300E28);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00300F50);
+INCLUDE_ASM("wscript/wscriptfunc", collectInst__FUiP11tResourceIDi);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_00301120);
+INCLUDE_ASM("wscript/wscriptfunc", collect__FiUi11tResourceID);
 
 INCLUDE_ASM("wscript/wscriptfunc", func_003012F0);
 

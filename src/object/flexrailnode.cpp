@@ -82,7 +82,7 @@ INCLUDE_ASM("object/flexrailnode", func_00349798);
 
 INCLUDE_ASM("object/flexrailnode", func_00349840);
 
-INCLUDE_ASM("object/flexrailnode", func_003498E8);
+INCLUDE_ASM("object/flexrailnode", updateNodes__14cFloatRailNode);
 
 INCLUDE_ASM("object/flexrailnode", func_00349AD0);
 

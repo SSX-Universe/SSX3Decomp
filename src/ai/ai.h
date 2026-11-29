@@ -59,6 +59,8 @@ class cAI {
 public:
     void UpdateRankingPlacement(); // PSP name
     void UpdateGroupAI(); // PSP name
+    void UpdateAggression(); // PSP name
+    void AIStateUpdate(); // PSP name
     tAIState getAIState() const { return CurrentAIState; }
     int getEndOfRaceTimer() const { return EndOfRaceTimer; }
     int getEventTimerTick() const { return EventTimerTick; }

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00178208", func_00178208);
+INCLUDE_ASM("_Unknown/func_00178208", update__20cSPOKEChaseAlgorithm);

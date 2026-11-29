@@ -1281,7 +1281,7 @@ void cAI::RefreshGroupAI()
 
 INCLUDE_ASM("ai/computer", UpdateGroupAI__3cAI);
 
-INCLUDE_ASM("ai/computer", func_0010F878);
+INCLUDE_ASM("ai/computer", UpdateAggression__3cAI);
 
 INCLUDE_ASM("ai/computer", UpdateRankingPlacement__3cAI);
 

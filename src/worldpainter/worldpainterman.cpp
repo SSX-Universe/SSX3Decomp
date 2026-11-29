@@ -102,7 +102,7 @@ INCLUDE_ASM("worldpainter/worldpainterman", func_002BB3F0);
 
 INCLUDE_ASM("worldpainter/worldpainterman", func_002BB4D8);
 
-INCLUDE_ASM("worldpainter/worldpainterman", func_002BB570);
+INCLUDE_ASM("worldpainter/worldpainterman", load__20cWorldPainterSectionUiP9tWPHeader);
 
 INCLUDE_ASM("worldpainter/worldpainterman", unload__20cWorldPainterSection);
 #ifdef SKIP_ASM

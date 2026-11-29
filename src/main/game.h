@@ -118,6 +118,7 @@ public:
     void renderLightHalos(const FrustumIntersector& frustum, int view); // PSP name
     bool updateStreamLoading(); // PSP name
     bool updateUI(); // PSP name
+    void preUpdateOnline(); // PSP name
     void gainFocus();
     bool loseFocus();
     cGame();
