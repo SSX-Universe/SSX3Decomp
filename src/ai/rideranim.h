@@ -27,17 +27,27 @@ public:
     unsigned int getAnimFilter() const { return mAnimFilter; }
     // Looks up the skeleton index of each bone the front end uses (parts 0 the rider, 1 the board).
     void initBoneMap();
+    // Unnamed (fe/ferider and the _Unknown units).
+    void func_0019E538(int visible);
+    void func_0019FA78(int unknown);
+    void func_0019FBE0(class cBEProfileLib* profile, int unknown1, int unknown2);
 
-    /* 0x000 */ char Unknown000[0x8];
+    /* 0x000 */ int mLoadState;
+    /* 0x004 */ char Unknown004[0x4];
     /* 0x008 */ cAnimModel* mpAnimModel;
-    /* 0x00C */ char Unknown00C[0xC20];
-    /* 0xC2C */ int UnknownC2C; // below 0: attached emitters use draw layer 0x16, otherwise this + 1
+    /* 0x00C */ class cRiderAnim* mpRiderAnim;
+    /* 0x010 */ char Unknown010[0xC1C];
+    /* 0xC2C */ unsigned int UnknownC2C; // below 0: attached emitters use draw layer 0x16, otherwise this + 1
     /* 0xC30 */ char UnknownC30[0x4C];
     /* 0xC7C */ int mBoneMap[14];
-    /* 0xCB4 */ char UnknownCB4[0x14];
-    /* 0xCC8 */ int UnknownCC8; // nonzero: render the attached emitters
-    /* 0xCCC */ char UnknownCCC[0xC];
+    /* 0xCB4 */ int UnknownCB4;
+    /* 0xCB8 */ int UnknownCB8;
+    /* 0xCBC */ char UnknownCBC[0xC];
+    /* 0xCC8 */ bool UnknownCC8; // nonzero: render the attached emitters
+    /* 0xCCC */ int UnknownCCC;
+    /* 0xCD0 */ char UnknownCD0[0x8];
     /* 0xCD8 */ unsigned int mAnimFilter;
+    /* 0xCDC */ char UnknownCDC[0x4];
 };
 
 // From the PSP debug build.

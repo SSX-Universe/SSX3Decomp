@@ -117,7 +117,7 @@ void cAttachedEmitterFX::func_002F2088()
         if (mEmitters[i]) {
             int layer = 7;
             if (mFERider)
-                layer = mFERider->UnknownC2C < 0 ? 0x16 : mFERider->UnknownC2C + 1;
+                layer = static_cast<int>(mFERider->UnknownC2C) < 0 ? 0x16 : mFERider->UnknownC2C + 1;
             cFERider* feRider = mFERider;
             if ((mRider && mRider->mIsRiderOnScreen) || (feRider && feRider->UnknownCC8))
                 mEmitters[i]->render(static_cast<eGMDrawLayer>(layer));

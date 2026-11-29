@@ -58,6 +58,7 @@ public:
     ~tUnknownBoltFileManager();
     void func_0019CE68(); // empties the slots and the index
     void func_0019CF40();
+    void func_0019DC20(int group, int slot); // not decompiled yet
     int func_0019D3B0(int group); // a free slot, else the least recently used idle one, else -1
     bool func_0019E1C0(int group); // no slot of the group is in state 2 or -1
     bool func_0019E208(int group, int slot);

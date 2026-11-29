@@ -9,7 +9,7 @@ INCLUDE_ASM("fe/ferider", func_0019E3D0);
 
 INCLUDE_ASM("fe/ferider", func_0019E498);
 
-INCLUDE_ASM("fe/ferider", func_0019E538);
+INCLUDE_ASM("fe/ferider", func_0019E538__8cFERideri);
 
 INCLUDE_ASM("fe/ferider", func_0019E588);
 
