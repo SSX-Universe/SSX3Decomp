@@ -55,4 +55,7 @@ int get_cCTBoundObjEllipse(char** buffer, cCTBoundObjEllipse& boundObj);
 int get_cCTBoundObjPoint(char** buffer, cCTBoundObjPoint& boundObj);
 int get_cCTBoundObjLine(char** buffer, cCTBoundObjLine& boundObj);
 
+// Reads a box bounding shape from a trigger file buffer and returns the bytes read.
+int get_cCTBoundObjBox(char** buffer, cCTBoundObjBox& bound);
+
 #endif /* CAMERA_TRIGGER_CAMERATRIGGERACTIONS_H */
