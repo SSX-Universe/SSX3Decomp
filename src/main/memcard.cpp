@@ -452,7 +452,6 @@ void cMCOverlayManager::UpdateCheckCardsWait()
 
 INCLUDE_ASM("main/memcard", UpdateCheckCards__17cMCOverlayManager);
 #ifdef SKIP_ASM
-// 94.48%: same device-state register pattern as UpdateLoad; see docs/problematic_functions.md.
 void cMCOverlayManager::UpdateCheckCards()
 {
     if (mpMemCard->IsBusy())
@@ -470,29 +469,34 @@ void cMCOverlayManager::UpdateCheckCards()
     int lastState = mCurrDeviceStateLast;
     if (updateDeviceStateMonitor())
     {
-        int state = mCurrDeviceStateLast;
         if (mPollForNoCard || inOperation)
         {
-            if (state & 8)
+            if (mCurrDeviceStateLast & 8)
             {
                 TriggerPollNoCardError();
                 return;
             }
         }
-        if (!(state & 8))
+        if (!(mCurrDeviceStateLast & 8))
         {
-            if (state & 1)
+            if (mCurrDeviceStateLast & 1)
             {
                 SetState(kMCOverlay_CardInvalid);
                 return;
             }
-            if (mPollForUnformatted && (state & 0x10))
+            if (mPollForUnformatted && (mCurrDeviceStateLast & 0x10))
             {
                 SetState(kMCOverlay_InitFormatConfirm);
                 return;
             }
         }
-        if ((!(state & 8) && (lastState & 8)) || (state == 0 && (lastState & ~4)))
+        if (!(mCurrDeviceStateLast & 8) && (lastState & 8))
+        {
+            InitiateFileCheck();
+            return;
+        }
+        int released = lastState & ~4;
+        if (mCurrDeviceStateLast == 0 && released)
         {
             InitiateFileCheck();
             return;
@@ -640,7 +644,6 @@ void cMCOverlayManager::UpdateCardInvalid()
 
 INCLUDE_ASM("main/memcard", UpdateReadingCard__17cMCOverlayManager);
 #ifdef SKIP_ASM
-// 95.85%: same device-state register pattern as UpdateLoad; see docs/problematic_functions.md.
 void cMCOverlayManager::UpdateReadingCard()
 {
     bool changed = updateDeviceStateMonitor();
@@ -702,22 +705,20 @@ void cMCOverlayManager::UpdateReadingCard()
     }
 
     bool inOperation = isInSaveOperation() || isInDeleteOperation() || isInLoadOperation();
-    int state = mCurrDeviceStateLast;
     if (mPollForNoCard || inOperation)
     {
-        if (state & 8)
+        if (mCurrDeviceStateLast & 8)
         {
             TriggerPollNoCardError();
             return;
         }
     }
-    else if (state & 8)
+    else if (mCurrDeviceStateLast & 8)
     {
-        GatherDeviceInfo();
-        SetState(kMCOverlay_Load);
-        return;
+        // No card: straight to loading (retail shares the tail below).
+        goto load;
     }
-    if (state & 1)
+    if (mCurrDeviceStateLast & 1)
     {
         if (callbackIsLoadPressed())
         {
@@ -729,6 +730,7 @@ void cMCOverlayManager::UpdateReadingCard()
         }
         return;
     }
+load:
     GatherDeviceInfo();
     SetState(kMCOverlay_Load);
 }
@@ -1231,8 +1233,6 @@ void cMCOverlayManager::UpdateLoadProgress()
 
 INCLUDE_ASM("main/memcard", UpdateLoad__17cMCOverlayManager);
 #ifdef SKIP_ASM
-// 96.74%: register choice for the device-state reads and the Load-state test; see
-// docs/problematic_functions.md.
 void cMCOverlayManager::UpdateLoad()
 {
     if (mCheckCard)
@@ -1246,8 +1246,7 @@ void cMCOverlayManager::UpdateLoad()
 
     if (!callbackIsLoadPressed() && changed)
     {
-        int state = mCurrDeviceStateLast;
-        if (state & 8)
+        if (mCurrDeviceStateLast & 8)
         {
             if (mPollForNoCard || callbackIsLoadPressed() || callbackIsDeletePressed() || inOperation)
             {
@@ -1257,24 +1256,29 @@ void cMCOverlayManager::UpdateLoad()
         }
         else
         {
-            if (mPollForUnformatted && (state & 0x10))
+            if (mPollForUnformatted && (mCurrDeviceStateLast & 0x10))
             {
                 SetState(kMCOverlay_InitFormatConfirm);
                 return;
             }
-            if (state & 1)
+            if (mCurrDeviceStateLast & 1)
             {
                 SetState(kMCOverlay_CardInvalid);
                 return;
             }
-            if (mPollForFullCard && (state & 4))
+            if (mPollForFullCard && (mCurrDeviceStateLast & 4))
             {
                 SetState(kMCOverlay_NoFreeBlocks);
                 return;
             }
         }
-        state = mCurrDeviceStateLast;
-        if ((!(state & 8) && (lastState & 8)) || (state == 0 && (lastState & ~4)))
+        if (!(mCurrDeviceStateLast & 8) && (lastState & 8))
+        {
+            InitiateFileCheck();
+            return;
+        }
+        int released = lastState & ~4;
+        if (mCurrDeviceStateLast == 0 && released)
         {
             InitiateFileCheck();
             return;
@@ -1296,7 +1300,8 @@ void cMCOverlayManager::UpdateLoad()
     }
 
     callbackLoadReady();
-    if (GetState() != kMCOverlay_Load)
+    bool loading = GetState() == kMCOverlay_Load;
+    if (!loading)
     {
         return;
     }

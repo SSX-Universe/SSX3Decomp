@@ -27,9 +27,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | input/inputparse | `parseTerm__15cInputMapParser` | 98.10% | equivalent | Which register carries node-type constants and the return value at the node-building returns |
 | util/menu | `input__14cAngleMenuItem` | 97.83% | equivalent | FPU register numbering in the step/clamp block; same family as cFloatMenuItem::input |
 | main/memcard | `managerDeviceSelectUpdate__17cMCOverlayManager` | 92.93% | equivalent | The "not initialising" test: retail compares the state with `xori`/`beqz` per value, ours with `li`/`beq` |
-| main/memcard | `UpdateLoad__17cMCOverlayManager` | 96.74% | equivalent | Retail reads mCurrDeviceStateLast into v0 then copies it to v1, and tests the Load state with `xori`; ours loads into v1 and uses `li`/`beq` |
-| main/memcard | `UpdateCheckCards__17cMCOverlayManager` | 94.48% | equivalent | Same device-state register pattern as UpdateLoad, plus block order in the bit tests |
-| main/memcard | `UpdateReadingCard__17cMCOverlayManager` | 95.85% | equivalent | Same device-state register pattern as UpdateLoad |
 | main/memcard | `OnHighlightNextDevice__17cMCOverlayManager` | 97.44% | equivalent | The `mMaxDevices == -1` early return: retail branches to the shared epilogue, ours restores s0 in the delay slot. Tried for(;;)/while(true), operand order of the final compare |
 | main/memcard | `OnHighlightPrevDevice__17cMCOverlayManager` | 93.59% | equivalent | Loop entry: retail jumps into the loop with `s2 = 1` set in the branch delay slot; ours sets s2 before. Same attempts as OnHighlightNextDevice |
 | sound/asyncsys | `DoCancel__9cAsyncSysb` | 96.29% | equivalent | The first of three identical queue pops: retail sets -1 in the branch delay slot and keeps the other two as a branch to a separate -1, ours lays all three out alike, which also moves two register saves. Tried (6): Pop with a preset -1, a positive test, a post-increment index, a conditional-expression wrap, Peek plus Remove |
@@ -128,17 +125,6 @@ retail does `xori v0, state, N; beqz v0` per value, ours `li v0, N; beq state, v
   directly (GCC folds the four consecutive values into one range check: 72-89%); an `int` copy of the state.
   Going through the inline `GetState()` (a real PSP method) stops the range fold: 92.93%.
 - **Ideas:** a different inline predicate around the chain; the states compared through another enum type.
-
-## main/memcard: UpdateLoad__17cMCOverlayManager (96.74%)
-
-Behaves the same (all branches, calls and states checked against the asm). Remaining differences: the two
-reads of mCurrDeviceStateLast (retail `lw v0; daddu v1, v0`), which register holds callbackLoadReady, and
-the `mState == Load` test (`xori`/`bnezl` in retail). Same family as managerDeviceSelectUpdate.
-UpdateCheckCards (94.48%) has the same mCurrDeviceStateLast pattern; its final IsFormatted/... block
-matched best with the save branch written as `if (bad)` and the load branch as `if (ok)`.
-UpdateReadingCard (95.85%) too: hoisting the in-operation bool and testing `!(state & 8)` first helped.
-- **Tried (3):** GetState() in the Load test (no change); the test through a local bool and unsigned state
-  copies (both much worse).
 
 ## wscript/wscriptman: init__12cCollectPool (77%)
 
