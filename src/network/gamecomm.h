@@ -55,6 +55,14 @@ enum tGameComm {
     kGameComm_GameOver = 15,
 };
 
+// The data of a command packet (type 3). Size 0xC.
+struct tGameCmdPacket {
+    /* 0x0 */ unsigned char Cmd; // the PS2 values are 0-5
+    /* 0x1 */ unsigned char FromPlayerID;
+    /* 0x4 */ int AITick;
+    /* 0x8 */ unsigned int CheckSum;
+};
+
 // Unnamed (see docs/unnamed_symbols.md).
 void func_0031AD18();
 extern int D_004A3ED0;
@@ -76,6 +84,7 @@ public:
     void gameStartGate();
     void freePacket(tGameCommPacket* pPacket);
     void updateWriteQueue();
+    void updateCmdQueue();
     bool asyncReadComplete() const;
     bool asyncWriteComplete() const;
     void asyncRead(void* pData, int size);
@@ -134,7 +143,7 @@ public:
     /* 0x030 */ bool mCommError;
     /* 0x034 */ char Unknown034[0x4];
     /* 0x038 */ int LocalEndSec; // when this machine disconnected, in seconds (descriptive name)
-    /* 0x03C */ char Unknown03C[0x4];
+    /* 0x03C */ int Unknown03C; // when the other machine left, in seconds
     /* 0x040 */ bool m_bInGame;
     /* 0x044 */ char Unknown044[0x4];
     /* 0x048 */ bool mAlone;
@@ -180,7 +189,12 @@ public:
     /* 0x3F4 */ bool mSyncWaitComplete;
     /* 0x3F8 */ int mUnPauseFlag;
     /* 0x3FC */ int mUnPauseTimer; // PSP 0xC40
-    /* 0x400 */ char Unknown400[0x1F0];
+    /* 0x400 */ char Unknown400[0x4];
+    /* 0x404 */ int Unknown404; // set when a checksum arrives (command 4)
+    /* 0x408 */ char Unknown408[0x4];
+    /* 0x40C */ int Unknown40C; // the AI tick of that checksum
+    /* 0x410 */ char Unknown410[0xF0];
+    /* 0x500 */ unsigned int Unknown500[60]; // the checksums received, one per second
 
     static cGameComm* instance;
 };
