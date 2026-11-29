@@ -440,6 +440,21 @@ const t4Matrix* cMoveNode::getInstAnimMats(tInstanceRecord* instance)
 #endif
 
 INCLUDE_ASM("object/movenode", getRootTransform__9cMoveNodeP15tInstanceRecord);
+#ifdef SKIP_ASM
+// The transform modifier's transform for this instance, or its own root transform; else the instance's own.
+const t4Matrix* cMoveNode::getRootTransform(tInstanceRecord* instance)
+{
+    cTransformModifier* modifier = getTransformModifier();
+    if (modifier) {
+        const t4Matrix* transform = modifier->getRootTransform(instance);
+        if (transform) {
+            return transform;
+        }
+        return modifier->getRootTransform();
+    }
+    return &Instance->m_fmTransform;
+}
+#endif
 
 INCLUDE_ASM("object/movenode", update__9cMoveNode);
 #ifdef SKIP_ASM
