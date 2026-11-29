@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ui/uiinput.h"
 #include "ustr.h"
 #include "main/ssxapp.h"
 #include "be/beintoption.h"
@@ -526,6 +527,18 @@ void cFEStateVideoPlayer::onRender2D()
 INCLUDE_ASM("fe/festaterewards", onUpdate__19cFEStateVideoPlayer);
 
 INCLUDE_ASM("fe/festaterewards", onInputBegin__19cFEStateVideoPlayerP8cUIInput);
+#ifdef SKIP_ASM
+bool cFEStateVideoPlayer::onInputBegin(cUIInput* input)
+{
+    if (mInterruptible) {
+        if (input->isNext() || input->isPrevious()) {
+            mStopPending = true;
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", setVideoSourceFiles__19cFEStateVideoPlayerPCcT1);
 #ifdef SKIP_ASM
