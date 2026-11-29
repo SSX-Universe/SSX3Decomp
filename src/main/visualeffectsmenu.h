@@ -23,4 +23,16 @@ public:
     virtual void onGainFocus(cMenuSys* menuSys);
 };
 
+// The cloth flags page.
+class cFlagsMenu : public cMenu {
+public:
+    cFlagsMenu();
+    virtual ~cFlagsMenu();
+
+    /* 0x130 */ cNullMenuItem TitleItem;
+    /* 0x14C */ cSpaceMenuItem SpaceItem;
+    /* 0x164 */ cIntMenuItem EnableUpdateItem;
+    /* 0x194 */ cIntMenuItem EnableRenderItem;
+};
+
 #endif /* MAIN_VISUALEFFECTSMENU_H */

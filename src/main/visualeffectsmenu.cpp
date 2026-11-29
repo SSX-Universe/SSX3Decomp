@@ -1,5 +1,6 @@
 #include "common.h"
 #include "main/visualeffectsmenu.h"
+#include "object/flagnode.h"
 
 INCLUDE_ASM("main/visualeffectsmenu", __18cRenderTogglesMenu);
 
@@ -26,6 +27,19 @@ INCLUDE_ASM("main/visualeffectsmenu", __16cSnowSurfaceMenu);
 INCLUDE_ASM("main/visualeffectsmenu", __15cBoardTrailMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", __10cFlagsMenu);
+#ifdef SKIP_ASM
+cFlagsMenu::cFlagsMenu()
+    : TitleItem("Flags Menu"),
+      SpaceItem(0x28),
+      EnableUpdateItem(0, &cFlags::m_EnableUpdate, 0, 1, "EnableUpdate"),
+      EnableRenderItem(1, &cFlags::m_EnableRender, 0, 1, "EnableRender")
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    addItem(&EnableUpdateItem, -1);
+    addItem(&EnableRenderItem, -1);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", __21cPowerUpFXTogglesMenu);
 
