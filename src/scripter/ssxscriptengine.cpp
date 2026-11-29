@@ -52,7 +52,14 @@ tNISList::tNISList()
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00275D90);
+INCLUDE_ASM("scripter/ssxscriptengine", _$_8tNISList);
+#ifdef SKIP_ASM
+tNISList::~tNISList()
+{
+    Reset(true);
+    mpNISEngine = 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AddByVideoCategory__8tNISListii);
 #ifdef SKIP_ASM
@@ -532,7 +539,7 @@ bool tNISList::IsPauseMenuAllowed()
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00277100);
+INCLUDE_ASM("scripter/ssxscriptengine", func_00277100__8tNISList);
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsListFull__8tNISList);
 #ifdef SKIP_ASM
@@ -558,7 +565,14 @@ bool tNISList::IsPlayingScriptOwner(cScriptPlayerMain* player)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00277248);
+INCLUDE_ASM("scripter/ssxscriptengine", func_00277248__8tNISList);
+#ifdef SKIP_ASM
+// Whether a video is playing at the head of the list.
+int tNISList::func_00277248()
+{
+    return mState == 3 ? IsVideo(&mList[0]) : 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsPausedPendingNextScript__8tNISList);
 #ifdef SKIP_ASM
@@ -1092,9 +1106,24 @@ void cSSXScriptEngine::DisallowNISListSkip(int numFrames)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278DF0);
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278DF0__16cSSXScriptEnginei);
+#ifdef SKIP_ASM
+// Sets both main lists' view.
+void cSSXScriptEngine::func_00278DF0(int viewIndex)
+{
+    for (int i = 0; i < 2; i++) {
+        mpNISLists[i].mViewIndex = viewIndex;
+    }
+}
+#endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278E20);
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278E20__16cSSXScriptEngine8eNISListii);
+#ifdef SKIP_ASM
+int cSSXScriptEngine::func_00278E20(eNISList list, int category, int controlBits)
+{
+    return mpNISLists[list].AddByVideoCategory(category, controlBits);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AddToNISListByScriptCategory__16cSSXScriptEngine8eNISList18eSSXScriptCategoryibiii);
 #ifdef SKIP_ASM
@@ -1150,7 +1179,18 @@ int cSSXScriptEngine::PlayNISList(eNISList list, bool arg0, bool arg1)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00278FF8);
+INCLUDE_ASM("scripter/ssxscriptengine", func_00278FF8__16cSSXScriptEngine8eNISListT1);
+#ifdef SKIP_ASM
+// Moves one list's entries into another.
+int cSSXScriptEngine::func_00278FF8(eNISList to, eNISList from)
+{
+    if (to == from) {
+        return 1;
+    } else {
+        return mpNISLists[to].TransferFromNISList(&mpNISLists[from]);
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", PauseNISList__16cSSXScriptEngine8eNISListb);
 #ifdef SKIP_ASM
@@ -1238,7 +1278,13 @@ int cSSXScriptEngine::GetNISListLength(eNISList list)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279270);
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279270__16cSSXScriptEngine8eNISList);
+#ifdef SKIP_ASM
+bool cSSXScriptEngine::func_00279270(eNISList list)
+{
+    return mpNISLists[list].func_00277100();
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsActiveNISInTransition__16cSSXScriptEngine);
 #ifdef SKIP_ASM
@@ -1277,13 +1323,40 @@ bool cSSXScriptEngine::IsPlayingNISListPlayer(cScriptPlayerMain* pPlayer)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002793B8);
+INCLUDE_ASM("scripter/ssxscriptengine", func_002793B8__16cSSXScriptEngine8eNISList18eSSXScriptCategorybiii);
+#ifdef SKIP_ASM
+// The idle lists' version of AddToNISListByScriptCategory.
+int cSSXScriptEngine::func_002793B8(eNISList list, eSSXScriptCategory category, bool flag, int arg0, int arg1,
+                                    int arg2)
+{
+    return mpIdleLists[list].AddByScriptCategory(category, flag ? 8 : 0, false, arg0, arg1, arg2);
+}
+#endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002793F8);
+INCLUDE_ASM("scripter/ssxscriptengine", func_002793F8__16cSSXScriptEngine8eNISListb);
+#ifdef SKIP_ASM
+int cSSXScriptEngine::func_002793F8(eNISList list, bool noTransition)
+{
+    return mpIdleLists[list].ReadyList(noTransition ? tNISList::kePlayOnReady_YesWithNoTransition
+                                                    : tNISList::kePlayOnReady_No);
+}
+#endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279428);
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279428__16cSSXScriptEngine8eNISList);
+#ifdef SKIP_ASM
+int cSSXScriptEngine::func_00279428(eNISList list)
+{
+    return mpIdleLists[list].Play(false, false);
+}
+#endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_00279458);
+INCLUDE_ASM("scripter/ssxscriptengine", func_00279458__16cSSXScriptEngine8eNISList);
+#ifdef SKIP_ASM
+void cSSXScriptEngine::func_00279458(eNISList list)
+{
+    mpIdleLists[list].Reset(true);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", ResetIdleListAll__16cSSXScriptEngine);
 #ifdef SKIP_ASM
@@ -1295,7 +1368,14 @@ void cSSXScriptEngine::ResetIdleListAll()
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002794E0);
+INCLUDE_ASM("scripter/ssxscriptengine", func_002794E0__16cSSXScriptEngine8eNISList);
+#ifdef SKIP_ASM
+int cSSXScriptEngine::func_002794E0(eNISList list)
+{
+    UpdateLoad();
+    return mpIdleLists[list].GetState();
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", RequestScriptByCategory__16cSSXScriptEngine18eSSXScriptCategoryiii);
 #ifdef SKIP_ASM
@@ -1349,7 +1429,20 @@ int cSSXScriptEngine::RequestScriptByIndex(int scriptIndex, int mainCharAIIndex,
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_002796B8);
+INCLUDE_ASM("scripter/ssxscriptengine", func_002796B8__16cSSXScriptEngineUiiii);
+#ifdef SKIP_ASM
+// Requests the script with this hash; -1 if the master table lacks it.
+int cSSXScriptEngine::func_002796B8(unsigned int hashID, int mainCharAIIndex, int supportChar0AIIndex,
+                                    int supportChar1AIIndex)
+{
+    for (int i = 0; i < mpMasterTableHeader->numScripts; i++) {
+        if (mpMasterTable[i].hashID == hashID) {
+            return RequestScriptByIndex(i, mainCharAIIndex, supportChar0AIIndex, supportChar1AIIndex);
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", PlayRequestScript__16cSSXScriptEngineiibT3);
 #ifdef SKIP_ASM
