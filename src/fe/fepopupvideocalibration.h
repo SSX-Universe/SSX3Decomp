@@ -1,0 +1,16 @@
+#ifndef FE_FEPOPUPVIDEOCALIBRATION_H
+#define FE_FEPOPUPVIDEOCALIBRATION_H
+
+#include "common.h"
+#include "ui/uistate.h"
+
+// The video calibration popup (vtable D_0046B300). The class has no known symbols; the name is a
+// placeholder.
+class cFEPopupVideoCalibration : public cUIState {
+public:
+    virtual void onCreateScreen();
+
+    /* 0x48 */ char Unknown048;
+};
+
+#endif /* FE_FEPOPUPVIDEOCALIBRATION_H */
