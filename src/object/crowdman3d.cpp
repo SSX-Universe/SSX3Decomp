@@ -1,8 +1,20 @@
 #include "common.h"
+#include "object/crowdman3d.h"
 
 INCLUDE_ASM("object/crowdman3d", func_00343B28);
 
 INCLUDE_ASM("object/crowdman3d", func_00343BC0__FPv);
+#ifdef SKIP_ASM
+// Restarts each of the five blocks.
+void func_00343BC0(void* crowd)
+{
+    tUnknownCrowd3DSections* sections = static_cast<tUnknownCrowd3DSections*>(crowd);
+    for (int i = 0; i < 5; i++) {
+        func_00344348(&sections->Sections[i]);
+        func_003442E0(&sections->Sections[i]);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/crowdman3d", func_00343C08__FPvUi);
 
@@ -18,9 +30,9 @@ INCLUDE_ASM("object/crowdman3d", func_003441A8);
 
 INCLUDE_ASM("object/crowdman3d", func_00344240);
 
-INCLUDE_ASM("object/crowdman3d", func_003442E0);
+INCLUDE_ASM("object/crowdman3d", func_003442E0__FP22tUnknownCrowd3DSection);
 
-INCLUDE_ASM("object/crowdman3d", func_00344348);
+INCLUDE_ASM("object/crowdman3d", func_00344348__FP22tUnknownCrowd3DSection);
 
 INCLUDE_ASM("object/crowdman3d", func_00344368);
 
