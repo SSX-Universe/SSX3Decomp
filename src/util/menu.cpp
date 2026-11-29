@@ -171,6 +171,60 @@ bool cMenuItem::getRightShift()
 #endif
 
 INCLUDE_ASM("util/menu", textPreRender__9cMenuItemPCcN21);
+#ifdef SKIP_ASM
+// The text's width in the menu font, or 0 without text (retail builds the result in a temporary).
+static inline float textWidthOrZero(cMenuItem* item, const char* text)
+{
+    float width;
+    if (text) {
+        width = item->getMenu().getMenuSys()->getFont()->textExtent(text, 0, false);
+    } else {
+        width = 0.0f;
+    }
+    return width;
+}
+
+// Measures a row of up to three texts (left, centred, right) in the menu font and returns its rect at (0, 0),
+// padded and at least 100 wide.
+tRect cMenuItem::textPreRender(const char* caption, const char* value, const char* widest)
+{
+    tRect rect;
+    t2Vector scale;
+    float zero = 0.0f;
+    rect.Y = zero;
+    rect.X = zero;
+    cFont* font = Menu->getMenuSys()->getFont();
+    float height = font->getMaxCharHeight();
+    float sx = font->Scale.x / font->BaseScale.x;
+    float sy = font->Scale.y / font->BaseScale.y;
+    scale.x = sx;
+    scale.y = sy;
+    rect.H = height * sy;
+    if (caption && value && widest) {
+        rect.W = Menu->getMenuSys()->getFont()->textExtent(value, 0, false) +
+                 (Menu->getMenuSys()->getFont()->textExtent(caption, 0, false) >
+                          Menu->getMenuSys()->getFont()->textExtent(widest, 0, false)
+                      ? Menu->getMenuSys()->getFont()->textExtent(caption, 0, false)
+                      : Menu->getMenuSys()->getFont()->textExtent(widest, 0, false)) * 2.0f +
+                 32.0f;
+    } else {
+        float width = textWidthOrZero(this, caption);
+        if (value) {
+            width += Menu->getMenuSys()->getFont()->textExtent(value, 0, false);
+        }
+        if (widest) {
+            width += Menu->getMenuSys()->getFont()->textExtent(widest, 0, false);
+        }
+        rect.W = width;
+        if ((caption && (value || widest)) || (value && widest)) {
+            rect.W += 16.0f;
+        }
+    }
+    rect.H += 12.0f;
+    rect.W = (rect.W >? 100.0f) + 32.0f; // g++ min/max operator; fMin/fMax doesn't match here
+    return rect;
+}
+#endif
 
 INCLUDE_ASM("util/menu", textRender__9cMenuItemRC5tRectPCcN22RC5tARGBT5);
 #ifdef SKIP_ASM
