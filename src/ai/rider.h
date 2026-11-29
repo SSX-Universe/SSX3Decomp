@@ -336,6 +336,8 @@ public:
     void setMotionState(eMotionState state);
     eMotionState getMotionState() const;
     bool isChangeFakieGround();
+    bool checkForPrewind(bool pressed, bool force);
+    bool checkForBoardPress(float amount);
     eControlState getControlState() const;
     const char* getControlStateName() const;
     void setControlState(eControlState state);
