@@ -129,3 +129,6 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", resolveGroundMotion__14cWipeoutMotion);
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", func_00138960);
 
+INCLUDE_ASM("ai/motion/wipeoutmotion", func_00138AD8);
+
+INCLUDE_ASM("ai/motion/wipeoutmotion", func_00138B10);

@@ -192,3 +192,6 @@ void cGateControl::doGateLaunch(const tGateCmd& cmd)
 }
 #endif
 
+INCLUDE_ASM("ai/control/gatecontrol", func_0012C558);
+
+INCLUDE_ASM("ai/control/gatecontrol", func_0012C590);

@@ -287,3 +287,6 @@ float cSpinControl::getOffAxisScale() const
 }
 #endif
 
+INCLUDE_ASM("ai/control/spincontrol", func_001361F8);
+
+INCLUDE_ASM("ai/control/spincontrol", func_00136230);

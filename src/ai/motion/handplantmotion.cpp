@@ -34,3 +34,6 @@ void cHandplantMotion::resolve()
 
 INCLUDE_ASM("ai/motion/handplantmotion", calcExitVel__16cHandplantMotion);
 
+INCLUDE_ASM("ai/motion/handplantmotion", func_00139970);
+
+INCLUDE_ASM("ai/motion/handplantmotion", func_001399A8);

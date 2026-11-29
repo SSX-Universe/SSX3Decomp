@@ -99,3 +99,6 @@ bool cRailslideControl::checkAirMotion(const tRailslideCmd& cmd)
 }
 #endif
 
+INCLUDE_ASM("ai/control/railslidecontrol", func_00132840);
+
+INCLUDE_ASM("ai/control/railslidecontrol", func_00132878);

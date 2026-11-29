@@ -31,3 +31,6 @@ INCLUDE_ASM("ai/motion/airmotion", func_0013A968);
 
 INCLUDE_ASM("ai/motion/airmotion", func_0013AA48);
 
+INCLUDE_ASM("ai/motion/airmotion", func_0013ACB0);
+
+INCLUDE_ASM("ai/motion/airmotion", func_0013ACE8);

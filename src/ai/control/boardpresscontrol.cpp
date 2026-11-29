@@ -394,3 +394,6 @@ void cBoardPressControl::blendOutOfPivot()
 }
 #endif
 
+INCLUDE_ASM("ai/control/boardpresscontrol", func_00131598);
+
+INCLUDE_ASM("ai/control/boardpresscontrol", func_001315D0);

@@ -117,8 +117,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerlist` | 15 | 0 | 2 | 17 |
 | `object/effectmodifier` | 15 | 0 | 9 | 24 |
 | `visualfx/transitionman` | 15 | 0 | 3 | 18 |
-| `ai/control/boardpresscontrol` | 14 | 0 | 3 | 17 |
-| `ai/control/spincontrol` | 12 | 2 | 3 | 17 |
+| `ai/control/boardpresscontrol` | 14 | 0 | 5 | 19 |
+| `ai/control/spincontrol` | 12 | 2 | 5 | 19 |
 | `camera/cameracontroller` | 14 | 0 | 2 | 16 |
 | `dirtysock/tags` | 14 | 0 | 26 | 40 |
 | `movie/movieplayer` | 14 | 0 | 5 | 19 |
@@ -134,7 +134,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/parentmodifier` | 11 | 2 | 0 | 13 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/splashfx` | 11 | 2 | 6 | 19 |
-| `ai/control/wipeoutcontrol` | 12 | 0 | 4 | 16 |
+| `ai/control/wipeoutcontrol` | 12 | 0 | 6 | 18 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
 | `be/beintbagt` | 11 | 0 | 11 | 22 |
@@ -162,7 +162,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/videngine` | 9 | 0 | 0 | 9 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
 | `worldpainter/worldpainterman` | 9 | 0 | 9 | 18 |
-| `ai/control/gatecontrol` | 8 | 0 | 0 | 8 |
+| `ai/control/gatecontrol` | 8 | 0 | 2 | 10 |
 | `animation/gameanimmap` | 8 | 0 | 14 | 22 |
 | `be/be` | 8 | 0 | 4 | 12 |
 | `be/beintsavefile` | 8 | 0 | 4 | 12 |
@@ -176,7 +176,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `ai/focusbox` | 7 | 0 | 0 | 7 |
-| `ai/motion/wipeoutmotion` | 7 | 0 | 7 | 14 |
+| `ai/motion/wipeoutmotion` | 7 | 0 | 9 | 16 |
 | `be/bedbprofile` | 7 | 0 | 8 | 15 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
 | `input/padcache` | 7 | 0 | 0 | 7 |
@@ -204,7 +204,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
 | `ai/airpredictor` | 5 | 0 | 4 | 9 |
-| `ai/control/railslidecontrol` | 5 | 0 | 2 | 7 |
+| `ai/control/railslidecontrol` | 5 | 0 | 4 | 9 |
 | `ai/ridercontrol` | 5 | 0 | 6 | 11 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `bx/cubicspline` | 5 | 0 | 0 | 5 |
@@ -224,7 +224,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/crowdrender2d` | 5 | 0 | 3 | 8 |
 | `visualfx/snowfall` | 5 | 0 | 6 | 11 |
 | `world/wscriptcache` | 5 | 0 | 3 | 8 |
-| `ai/control/handplantcontrol` | 3 | 1 | 1 | 5 |
+| `ai/control/handplantcontrol` | 3 | 1 | 3 | 7 |
 | `ai/motion/groundmotion` | 4 | 0 | 6 | 10 |
 | `ai/motion/railslidemotion` | 2 | 2 | 3 | 7 |
 | `be/beintaggression` | 4 | 0 | 2 | 6 |
@@ -237,8 +237,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/datamanager` | 4 | 0 | 0 | 4 |
 | `ai/control/cruisecontrol` | 3 | 0 | 1 | 4 |
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
-| `ai/control/resetcontrol` | 3 | 0 | 0 | 3 |
-| `ai/motion/handplantmotion` | 2 | 1 | 3 | 6 |
+| `ai/control/resetcontrol` | 3 | 0 | 2 | 5 |
+| `ai/motion/handplantmotion` | 2 | 1 | 5 | 8 |
 | `be/beprofilelib` | 3 | 0 | 0 | 3 |
 | `camera/script/scriptalgorithms` | 3 | 0 | 8 | 11 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
@@ -254,9 +254,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/lensfx` | 3 | 0 | 2 | 5 |
 | `worldpainter/quadtree` | 2 | 1 | 8 | 11 |
 | `ai/aistate` | 2 | 0 | 0 | 2 |
-| `ai/control/finishlinecontrol` | 2 | 0 | 0 | 2 |
-| `ai/control/naturalaircontrol` | 2 | 0 | 1 | 3 |
-| `ai/motion/airmotion` | 2 | 0 | 6 | 8 |
+| `ai/control/finishlinecontrol` | 2 | 0 | 2 | 4 |
+| `ai/control/naturalaircontrol` | 2 | 0 | 3 | 5 |
+| `ai/motion/airmotion` | 2 | 0 | 8 | 10 |
 | `animation/mdfarchive` | 2 | 0 | 4 | 6 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
@@ -5724,115 +5724,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_0012C558`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0012C590`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0012C9C0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0012C9F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0012E708`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0012E740`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0012F5B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0012F5E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0012FBF0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0012FC28`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00131598`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001315D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00132840`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00132878`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001330B8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001330F0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001361F8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00136230`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001368E8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00136920`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00136980`
 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00136AD0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00138AD8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00138B10`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00139970`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_001399A8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0013ACB0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_0013ACE8`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -24429,7 +24325,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/boardpresscontrol`
 
-14 matching, 0 partial, 3 not started (17 total)
+14 matching, 0 partial, 5 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24468,7 +24364,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/finishlinecontrol`
 
-2 matching, 0 partial, 0 not started (2 total)
+2 matching, 0 partial, 2 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24477,7 +24373,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/gatecontrol`
 
-8 matching, 0 partial, 0 not started (8 total)
+8 matching, 0 partial, 2 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24492,7 +24388,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/handplantcontrol`
 
-3 matching, 1 partial, 1 not started (5 total)
+3 matching, 1 partial, 3 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24503,7 +24399,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/naturalaircontrol`
 
-2 matching, 0 partial, 1 not started (3 total)
+2 matching, 0 partial, 3 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24522,7 +24418,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/railslidecontrol`
 
-5 matching, 0 partial, 2 not started (7 total)
+5 matching, 0 partial, 4 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24534,7 +24430,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/resetcontrol`
 
-3 matching, 0 partial, 0 not started (3 total)
+3 matching, 0 partial, 2 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24544,7 +24440,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/spincontrol`
 
-12 matching, 2 partial, 3 not started (17 total)
+12 matching, 2 partial, 5 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24565,11 +24461,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/ubergrindcontrol`
 
-0 matching, 0 partial, 2 not started (2 total)
+0 matching, 0 partial, 4 not started (4 total)
 
 ### `ai/control/wipeoutcontrol`
 
-12 matching, 0 partial, 4 not started (16 total)
+12 matching, 0 partial, 6 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24616,7 +24512,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/airmotion`
 
-2 matching, 0 partial, 6 not started (8 total)
+2 matching, 0 partial, 8 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24636,7 +24532,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/handplantmotion`
 
-2 matching, 1 partial, 3 not started (6 total)
+2 matching, 1 partial, 5 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24665,7 +24561,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/wipeoutmotion`
 
-7 matching, 0 partial, 7 not started (14 total)
+7 matching, 0 partial, 9 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

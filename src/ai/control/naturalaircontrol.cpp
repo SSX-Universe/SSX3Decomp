@@ -36,3 +36,6 @@ void cNaturalAirControl::loseFocus(eControlState next)
 }
 #endif
 
+INCLUDE_ASM("ai/control/naturalaircontrol", func_0012FBF0);
+
+INCLUDE_ASM("ai/control/naturalaircontrol", func_0012FC28);

@@ -84,3 +84,6 @@ void cFinishLineControl::update(const tFinishLineCmd& cmd)
 }
 #endif
 
+INCLUDE_ASM("ai/control/finishlinecontrol", func_0012C9C0);
+
+INCLUDE_ASM("ai/control/finishlinecontrol", func_0012C9F8);

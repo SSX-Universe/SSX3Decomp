@@ -82,3 +82,6 @@ void cHandplantControl::playHandplantAnim(eHandplantMode mode, cHandplantControl
 }
 #endif
 
+INCLUDE_ASM("ai/control/handplantcontrol", func_001330B8);
+
+INCLUDE_ASM("ai/control/handplantcontrol", func_001330F0);

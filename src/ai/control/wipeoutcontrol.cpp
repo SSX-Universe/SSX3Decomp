@@ -536,3 +536,6 @@ void cWipeoutControl::loseFocus(eControlState next)
 }
 #endif
 
+INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012E708);
+
+INCLUDE_ASM("ai/control/wipeoutcontrol", func_0012E740);

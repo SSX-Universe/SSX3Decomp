@@ -78,3 +78,6 @@ bool cResetControl::shouldTransition()
 }
 #endif
 
+INCLUDE_ASM("ai/control/resetcontrol", func_0012F5B0);
+
+INCLUDE_ASM("ai/control/resetcontrol", func_0012F5E8);
