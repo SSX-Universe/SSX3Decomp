@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,745 | 31.41% |
+| Matching | 4,794 | 31.73% |
 | Partial | 53 | 0.35% |
-| Not started | 10,309 | 68.24% |
+| Not started | 10,260 | 67.92% |
 | **Total** | **15,107** | |
 
-Code matched: 575,640 of 3,330,556 bytes (17.28%).
+Code matched: 577,512 of 3,330,556 bytes (17.34%).
 
 ## Per-file summary
 
@@ -52,8 +52,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintplayer` | 37 | 0 | 19 | 56 |
 | `world/worldcache` | 34 | 1 | 5 | 40 |
 | `ai/rideranim` | 33 | 0 | 1 | 34 |
+| `render/particle` | 32 | 1 | 13 | 46 |
 | `animation/animsequencer` | 32 | 0 | 6 | 38 |
-| `render/particle` | 31 | 1 | 14 | 46 |
 | `sound/icepick/worldtriggermanager` | 32 | 0 | 6 | 38 |
 | `network/gamecomm` | 31 | 0 | 6 | 37 |
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
@@ -90,6 +90,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flagnode` | 18 | 0 | 9 | 27 |
 | `fe/debugfe` | 16 | 1 | 36 | 53 |
 | `luno/lunotable` | 17 | 0 | 10 | 27 |
+| `online/sharedloginman` | 17 | 0 | 28 | 45 |
 | `render/font` | 16 | 1 | 4 | 21 |
 | `ui/uistate` | 17 | 0 | 3 | 20 |
 | `ui/uistatestack` | 15 | 2 | 5 | 22 |
@@ -737,6 +738,37 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0015C0B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015C188` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015C1B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C250` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C278` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C298` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C2B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C2D8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C2E8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C2F8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C308` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C318` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C328` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C338` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C358` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C368` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C388` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C398` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C3B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C3C8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C3D8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C3E8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C3F8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C408` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C418` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C4D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C4E0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C598` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C5A8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C5B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C5C8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C600` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C610` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C618` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015C6C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015C6D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015C6D8` | 1 | 0 | 0 | 1 |
@@ -7413,11 +7445,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0015C250`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::purgeInterface` | Matching | 89.80% | 40 |
 
 ### `_Unknown/func_0015C278`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::setIsNetworkGame(bool)` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C288`
 
@@ -7425,7 +7465,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0015C298`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::setIsRankedGame(bool)` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C2A8`
 
@@ -7433,7 +7477,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0015C2B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::setIsHost(bool)` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C2C8`
 
@@ -7441,111 +7489,219 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0015C2D8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::setPort(int)` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C2E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::getPort(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C2F8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::setLatency(float)` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C308`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::getLatency(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C318`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::setPlayerID(int)` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C328`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::getPlayerID(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C338`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::setHostName(char const *)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_0015C358`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::getHostName(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C368`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::setGameName(char const *)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_0015C388`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::getGameName(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C398`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::setPassword(char const *)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_0015C3B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::getPassword(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C3C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::setNetworkActive(bool)` | Matching | 74.75% | 16 |
 
 ### `_Unknown/func_0015C3D8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::func_0015C3D8(int)` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C3E8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::func_0015C3E8(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C3F8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::func_0015C3F8(int)` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C408`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::func_0015C408(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C418`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::func_0015C418(tUnknownNetworkRecord const &)` | Matching | 97.83% | 184 |
 
 ### `_Unknown/func_0015C4D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::func_0015C4D0(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C4E0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::func_0015C4E0(tUnknownNetworkRecord const &)` | Matching | 97.83% | 184 |
 
 ### `_Unknown/func_0015C598`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::func_0015C598(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C5A8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::func_0015C5A8` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C5B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::func_0015C5B8` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C5C8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::setOpponentAttributes(unsigned char const *)` | Matching | 100.00% | 56 |
 
 ### `_Unknown/func_0015C600`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::getOpponentAttributes(void) const` | Matching | 75.00% | 16 |
 
 ### `_Unknown/func_0015C610`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::getRankedGameCharacterLevel` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_0015C618`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENetworkInterface::getOverallOpponentLevel(void) const` | Matching | 100.00% | 72 |
 
 ### `_Unknown/func_0015C660`
 
@@ -27851,7 +28007,27 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/sharedloginman`
 
-0 matching, 0 partial, 45 not started (45 total)
+17 matching, 0 partial, 28 not started (45 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00266728(void*, int, int)` | Matching | 99.29% | 56 |
+| `func_00265F18(const char*)` | Matching | 95.00% | 80 |
+| `func_00265F68(const char*)` | Matching | 95.00% | 80 |
+| `tUnknownLoginState::func_00265E80` | Matching | 94.39% | 72 |
+| `tUnknownLoginState::func_00265E40` | Matching | 93.69% | 64 |
+| `tUnknownLoginState::func_00265EC8` | Matching | 92.79% | 56 |
+| `func_00266760(void*, char*)` | Matching | 90.00% | 40 |
+| `func_00266010(const void*)` | Matching | 89.90% | 40 |
+| `func_00266038(const void*)` | Matching | 89.90% | 40 |
+| `func_002660A0(const void*)` | Matching | 89.90% | 40 |
+| `tUnknownLoginState::func_00265F00` | Matching | 83.17% | 24 |
+| `tUnknownLoginState::func_00265DF0` | Matching | 75.00% | 16 |
+| `tUnknownLoginState::func_00265E00` | Matching | 75.00% | 16 |
+| `tUnknownLoginState::func_00265E10` | Matching | 75.00% | 16 |
+| `tUnknownLoginState::func_00265E20` | Matching | 75.00% | 16 |
+| `tUnknownLoginState::func_00265E30` | Matching | 75.00% | 16 |
+| `func_00266348()` | Matching | 74.75% | 16 |
 
 ### `online/usbkeyboard`
 
@@ -28044,7 +28220,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/particle`
 
-31 matching, 1 partial, 14 not started (46 total)
+32 matching, 1 partial, 13 not started (46 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28064,6 +28240,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicColourEmitter::render(eGMDrawLayer)` | Matching | 98.71% | 312 |
 | `cStaticEmitter::setupEmitter(t4Matrix const &, tParticleData const *)` | Matching | 98.65% | 296 |
 | `cDynamicColourEmitter::update(t4Vector const *, t4Vector const *, t4Vector const *, bool, float)` | Matching | 98.65% | 296 |
+| `tParticleEmitter::setColour(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float)` | Matching | 97.92% | 192 |
 | `tParticleEmitter::setPlane(t4Vector const &, t4Vector const &, t4Vector const &)` | Matching | 97.73% | 176 |
 | `cBaseClass_DynamicEmitter::cBaseClass_DynamicEmitter(void)` | Matching | 97.62% | 168 |
 | `cBaseClass_DynamicEmitter::Allocate` | Matching | 96.84% | 152 |
