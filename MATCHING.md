@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,225 | 34.59% |
+| Matching | 5,277 | 34.93% |
 | Partial | 61 | 0.40% |
-| Not started | 9,821 | 65.01% |
+| Not started | 9,769 | 64.67% |
 | **Total** | **15,107** | |
 
-Code matched: 624,024 of 3,330,556 bytes (18.74%).
+Code matched: 626,800 of 3,330,556 bytes (18.82%).
 
 ## Per-file summary
 
@@ -43,17 +43,18 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/computer` | 52 | 0 | 23 | 75 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `replay/replay` | 47 | 2 | 6 | 55 |
+| `be/beintplayer` | 48 | 0 | 8 | 56 |
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `main/visualeffectsmenu` | 48 | 0 | 32 | 80 |
 | `main/gamerender` | 47 | 0 | 49 | 96 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `sound/sndplayopts` | 45 | 0 | 0 | 45 |
+| `be/beintmission` | 43 | 0 | 9 | 52 |
 | `fe/fefullkeyboard` | 43 | 0 | 5 | 48 |
-| `be/beintmission` | 41 | 0 | 11 | 52 |
 | `ai/ai` | 40 | 0 | 20 | 60 |
+| `be/beintstat` | 40 | 0 | 7 | 47 |
 | `online/sharedloginman` | 39 | 0 | 6 | 45 |
-| `be/beintplayer` | 37 | 0 | 19 | 56 |
 | `world/worldcache` | 34 | 1 | 5 | 40 |
 | `ai/rideranim` | 33 | 1 | 0 | 34 |
 | `render/particle` | 32 | 1 | 13 | 46 |
@@ -61,6 +62,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/icepick/worldtriggermanager` | 32 | 0 | 6 | 38 |
 | `network/gamecomm` | 31 | 0 | 6 | 37 |
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
+| `be/beintnewrace` | 30 | 0 | 0 | 30 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `fe/ovstatemap` | 29 | 0 | 30 | 59 |
 | `path/pathsys` | 29 | 0 | 13 | 42 |
@@ -74,12 +76,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/instancenode` | 24 | 1 | 12 | 37 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
 | `object/splinemodifier` | 22 | 3 | 4 | 29 |
-| `be/beintstat` | 24 | 0 | 23 | 47 |
 | `camera/trigger/cameratriggervolumes` | 23 | 1 | 28 | 52 |
 | `object/particlenode` | 24 | 0 | 1 | 25 |
 | `sound/bankmanager` | 24 | 0 | 7 | 31 |
 | `animation/rideranimbase` | 23 | 0 | 10 | 33 |
-| `be/beintnewrace` | 23 | 0 | 7 | 30 |
 | `fe/feboltfilemanager` | 23 | 0 | 15 | 38 |
 | `sound/bankmonitor` | 23 | 0 | 13 | 36 |
 | `visualfx/avalanche` | 23 | 0 | 17 | 40 |
@@ -99,6 +99,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/font` | 16 | 1 | 4 | 21 |
 | `ui/uistate` | 17 | 0 | 3 | 20 |
 | `ui/uistatestack` | 15 | 2 | 5 | 22 |
+| `be/beintscore` | 16 | 0 | 5 | 21 |
 | `camera/race/racecontroller` | 16 | 0 | 1 | 17 |
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `fe/ovstates` | 15 | 1 | 21 | 37 |
@@ -127,9 +128,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/splashfx` | 11 | 2 | 6 | 19 |
 | `ai/control/wipeoutcontrol` | 12 | 0 | 4 | 16 |
-| `be/beintscore` | 12 | 0 | 9 | 21 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
+| `be/beintbagt` | 11 | 0 | 11 | 22 |
 | `be/beintecon` | 11 | 0 | 5 | 16 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `main/gamestate` | 11 | 0 | 10 | 21 |
@@ -169,6 +170,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `ai/focusbox` | 7 | 0 | 0 | 7 |
 | `ai/motion/wipeoutmotion` | 7 | 0 | 7 | 14 |
+| `be/bedbprofile` | 7 | 0 | 8 | 15 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
 | `input/padcache` | 7 | 0 | 0 | 7 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
@@ -179,7 +181,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/worldlightman` | 7 | 0 | 5 | 12 |
 | `animation/animdatabase` | 6 | 0 | 4 | 10 |
-| `be/beintbagt` | 6 | 0 | 16 | 22 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
 | `bx/memblockman` | 6 | 0 | 0 | 6 |
@@ -234,6 +235,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/prewindcontrol` | 3 | 0 | 2 | 5 |
 | `ai/control/resetcontrol` | 3 | 0 | 0 | 3 |
 | `ai/motion/handplantmotion` | 2 | 1 | 3 | 6 |
+| `be/beprofilelib` | 3 | 0 | 0 | 3 |
 | `camera/script/scriptalgorithms` | 3 | 0 | 8 | 11 |
 | `fe/festatenetaccount` | 3 | 0 | 145 | 148 |
 | `movie/ps2/ps2videodriver` | 3 | 0 | 22 | 25 |
@@ -253,7 +255,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/naturalaircontrol` | 2 | 0 | 1 | 3 |
 | `ai/motion/airmotion` | 2 | 0 | 6 | 8 |
 | `animation/mdfarchive` | 2 | 0 | 4 | 6 |
-| `be/beprofilelib` | 2 | 0 | 1 | 3 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
 | `camera/race/fromfrontchasealgo` | 2 | 0 | 0 | 2 |
@@ -1284,7 +1285,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/usprintf` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
 | `ai/motion/staticmotion` | 1 | 0 | 1 | 2 |
-| `be/bedbprofile` | 1 | 0 | 14 | 15 |
 | `be/bedbreward` | 1 | 0 | 4 | 5 |
 | `be/bestatepost` | 1 | 0 | 1 | 2 |
 | `be/bestatepre` | 1 | 0 | 1 | 2 |
@@ -25423,11 +25423,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bedbprofile`
 
-1 matching, 0 partial, 14 not started (15 total)
+7 matching, 0 partial, 8 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBEProfileLib::func_00151BD0` | Matching | 100.00% | 80 |
+| `cBEProfileLib::func_00151C48(int, bool)` | Matching | 100.00% | 72 |
+| `cBEProfileLib::func_00152340(int)` | Matching | 100.00% | 40 |
 | `cBECharProfileDB::getScoreStats(eBELocationID, eBEGameEvent)` | Matching | 95.00% | 80 |
+| `cBEProfileLib::func_001515B8` | Matching | 94.44% | 72 |
+| `cBEProfileLib::func_00152368(int, int)` | Matching | 91.67% | 48 |
+| `cBEProfileLib::func_00151C20(int)` | Matching | 90.00% | 40 |
 
 ### `be/bedbreward`
 
@@ -25450,7 +25456,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintbagt`
 
-6 matching, 0 partial, 16 not started (22 total)
+11 matching, 0 partial, 11 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25460,6 +25466,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEBAGTInterface::submit` | Matching | 98.80% | 368 |
 | `cBEBAGTInterface::discard` | Matching | 98.80% | 368 |
 | `cBEBAGTInterface::getGrabAnim(int, int) const` | Matching | 87.50% | 32 |
+| `cBEBAGTInterface::func_001500F8(int, int) const` | Matching | 87.50% | 32 |
+| `cBEBAGTInterface::func_00150118(int, int) const` | Matching | 87.50% | 32 |
+| `cBEBAGTInterface::getTweakAnim(int, int) const` | Matching | 87.50% | 32 |
+| `cBEBAGTInterface::func_00150158(int, int) const` | Matching | 87.50% | 32 |
+| `cBEBAGTInterface::func_00150178(int, int) const` | Matching | 87.50% | 32 |
 
 ### `be/beintbolt`
 
@@ -25499,7 +25510,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintmission`
 
-41 matching, 0 partial, 11 not started (52 total)
+43 matching, 0 partial, 9 not started (52 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25539,9 +25550,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEMissionInterface::getTotalCollectForSection(eBELocationID) const` | Matching | 93.75% | 64 |
 | `cBEMissionInterface::getNumberMissionsOnTrack(eBELocationID) const` | Matching | 93.75% | 64 |
 | `cBEMissionInterface::getLocationID(unsigned int) const` | Matching | 92.86% | 56 |
+| `cBEMissionInterface::getPoints(unsigned int) const` | Matching | 92.86% | 56 |
 | `cBEMissionInterface::getDiffLevel(unsigned int) const` | Matching | 92.86% | 56 |
 | `cBEMissionInterface::getNextMissionID(unsigned int) const` | Matching | 92.86% | 56 |
 | `cBEMissionInterface::getNumberSessionsOnTrack(eBELocationID) const` | Matching | 92.86% | 56 |
+| `cBEMissionInterface::func_001547A0(unsigned int) const` | Matching | 92.86% | 56 |
 | `cBEMissionInterface::getNumberMissions(void) const` | Matching | 90.00% | 40 |
 | `cBEMissionInterface::getMissionID(int) const` | Matching | 90.00% | 40 |
 
@@ -25560,17 +25573,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintnewrace`
 
-23 matching, 0 partial, 7 not started (30 total)
+30 matching, 0 partial, 0 not started (30 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBENewRaceInterface::getLocation(void) const` | Matching | 100.00% | 32 |
 | `cBENewRaceInterface::getSectionFile(int) const` | Matching | 100.00% | 24 |
 | `cBENewRaceInterface::setGamePath(eBEGamePath)` | Matching | 100.00% | 224 |
+| `cBENewRaceInterface::getEventName(void) const` | Matching | 100.00% | 32 |
+| `cBENewRaceInterface::getEventName(int) const` | Matching | 100.00% | 24 |
+| `cBENewRaceInterface::getModeName(void) const` | Matching | 100.00% | 32 |
+| `cBENewRaceInterface::getModeName(int) const` | Matching | 100.00% | 24 |
 | `cBENewRaceInterface::setGameMode(eBEGameMode)` | Matching | 99.49% | 792 |
 | `cBENewRaceInterface::setGameEvent(eBEGameEvent)` | Matching | 98.84% | 344 |
 | `cBENewRaceInterface::getLocationName(void) const` | Matching | 98.75% | 32 |
+| `cBENewRaceInterface::getLocationShortName(void) const` | Matching | 98.75% | 32 |
 | `cBENewRaceInterface::getPathName(void) const` | Matching | 98.75% | 32 |
+| `cBENewRaceInterface::getLocationBigFile(int) const` | Matching | 98.33% | 24 |
 | `cBENewRaceInterface::getLocationFile(int) const` | Matching | 98.33% | 24 |
 | `cBENewRaceInterface::getLocationName(int) const` | Matching | 98.33% | 24 |
 | `cBENewRaceInterface::submit` | Matching | 97.92% | 192 |
@@ -25585,6 +25604,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewRaceInterface::assignPlayer(int, int)` | Matching | 90.00% | 40 |
 | `cBENewRaceInterface::getLocationPeak(int) const` | Matching | 87.50% | 32 |
 | `cBENewRaceInterface::getLocationType(int) const` | Matching | 87.50% | 32 |
+| `cBENewRaceInterface::getLocationDifficulty(int) const` | Matching | 87.50% | 32 |
 | `cBENewRaceInterface::getSectionType(int) const` | Matching | 87.50% | 32 |
 | `cBENewRaceInterface::getLocationID(void) const` | Matching | 75.00% | 16 |
 
@@ -25610,7 +25630,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintplayer`
 
-37 matching, 0 partial, 19 not started (56 total)
+48 matching, 0 partial, 8 not started (56 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25622,10 +25642,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::isRivalChallengePlayed(int, eBEPeakID, bool) const` | Matching | 100.00% | 464 |
 | `cBENewPlayerInterface::setRivalChallengePlayed(int, eBEPeakID, bool, bool)` | Matching | 100.00% | 432 |
 | `cBENewPlayerInterface::getLastHub(int) const` | Matching | 100.00% | 120 |
+| `cBENewPlayerInterface::func_00146F40(int, char const *)` | Matching | 100.00% | 72 |
 | `cBENewPlayerInterface::setRiderCheatCharID(int, int)` | Matching | 100.00% | 64 |
 | `cBENewPlayerInterface::setPlayerCharID(int, int)` | Matching | 100.00% | 64 |
+| `cBENewPlayerInterface::func_00147528(int, bool)` | Matching | 100.00% | 88 |
+| `cBENewPlayerInterface::func_001475C0(int, bool)` | Matching | 100.00% | 88 |
 | `cBENewPlayerInterface::setControllerMapping(int, int)` | Matching | 100.00% | 64 |
+| `cBENewPlayerInterface::func_001476D8(int, int)` | Matching | 100.00% | 64 |
+| `cBENewPlayerInterface::func_00147758(int, int)` | Matching | 100.00% | 64 |
 | `cBENewPlayerInterface::getPlayerID(int)` | Matching | 100.00% | 24 |
+| `cBENewPlayerInterface::func_001477B0(int)` | Matching | 100.00% | 56 |
 | `cBENewPlayerInterface::resetFromMissionMan(int)` | Matching | 100.00% | 112 |
 | `cBENewPlayerInterface::getHumanRider(bool)` | Matching | 99.76% | 168 |
 | `cBENewPlayerInterface::isRivalEventLocked(int, eBECharacters, eBEPeakID, bool)` | Matching | 99.14% | 464 |
@@ -25641,7 +25667,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::defaultCtrl` | Matching | 95.83% | 96 |
 | `cBENewPlayerInterface::setRiderCharID(int, int)` | Matching | 95.83% | 96 |
 | `cBENewPlayerInterface::setPlayerCtrlID(int, int)` | Matching | 95.00% | 80 |
+| `cBENewPlayerInterface::func_001474E8(int)` | Matching | 93.75% | 64 |
+| `cBENewPlayerInterface::func_00147580(int)` | Matching | 93.75% | 64 |
 | `cBENewPlayerInterface::getControllerMapping(int) const` | Matching | 93.75% | 64 |
+| `cBENewPlayerInterface::func_00147698(int)` | Matching | 93.75% | 64 |
+| `cBENewPlayerInterface::func_00147718(int)` | Matching | 93.75% | 64 |
 | `cBENewPlayerInterface::isMissionMan(int)` | Matching | 93.75% | 64 |
 | `cBENewPlayerInterface::getThis` | Matching | 93.72% | 72 |
 | `cBENewPlayerInterface::setPlayerName(int, char const *)` | Matching | 92.86% | 56 |
@@ -25650,6 +25680,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewPlayerInterface::getRiderCheatCharID(int) const` | Matching | 92.86% | 56 |
 | `cBENewPlayerInterface::getPlayerCtrlID(int) const` | Matching | 87.50% | 32 |
 | `cBENewPlayerInterface::getPlayerCharID(int) const` | Matching | 87.50% | 32 |
+| `cBENewPlayerInterface::setPlayerCheatCharID(int, int)` | Matching | 87.50% | 32 |
 | `cBENewPlayerInterface::getPlayerCheatCharID(int) const` | Matching | 87.50% | 32 |
 
 ### `be/beintreward`
@@ -25736,16 +25767,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintscore`
 
-12 matching, 0 partial, 9 not started (21 total)
+16 matching, 0 partial, 5 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBEScoreInterface::submit` | Matching | 100.00% | 8 |
 | `cBEScoreInterface::processRiderStats(int, tRiderStats const *)` | Matching | 100.00% | 96 |
+| `cBEScoreInterface::func_001550E8(int, int, int)` | Matching | 100.00% | 72 |
+| `cBEScoreInterface::func_00155130(int)` | Matching | 100.00% | 96 |
 | `cBEScoreInterface::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
 | `cBEScoreInterface::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
 | `cBEScoreInterface::processHighlight(cBECharProfileDB *, eBEChallengeType, int)` | Matching | 97.22% | 144 |
+| `cBEScoreInterface::func_00155190(int)` | Matching | 96.63% | 120 |
 | `cBEScoreInterface::discard` | Matching | 96.43% | 112 |
+| `cBEScoreInterface::func_00155208(int)` | Matching | 96.12% | 104 |
 | `cBEScoreInterface::convertRankToMedal(int)` | Matching | 95.45% | 88 |
 | `cBEScoreInterface::getThis` | Matching | 95.29% | 96 |
 | `cBEScoreInterface::getCurrentHighlightLevel(int)` | Matching | 94.44% | 72 |
@@ -25755,10 +25790,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintstat`
 
-24 matching, 0 partial, 23 not started (47 total)
+40 matching, 0 partial, 7 not started (47 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBEStatInterface::func_00148328(int) const` | Matching | 100.00% | 120 |
 | `cBEStatInterface::getSpeed(int) const` | Matching | 100.00% | 96 |
 | `cBEStatInterface::getAccel(int) const` | Matching | 100.00% | 96 |
 | `cBEStatInterface::getTrick(int) const` | Matching | 100.00% | 96 |
@@ -25766,6 +25802,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEStatInterface::getSpin(int) const` | Matching | 100.00% | 96 |
 | `cBEStatInterface::getToughness(int) const` | Matching | 100.00% | 96 |
 | `cBEStatInterface::getStability(int) const` | Matching | 100.00% | 96 |
+| `cBEStatInterface::setHumanSpeed(int, int, int)` | Matching | 100.00% | 40 |
+| `cBEStatInterface::getHumanSpeed(int, int) const` | Matching | 100.00% | 40 |
+| `cBEStatInterface::setHumanAccel(int, int, int)` | Matching | 100.00% | 40 |
+| `cBEStatInterface::getHumanAccel(int, int) const` | Matching | 100.00% | 40 |
+| `cBEStatInterface::setHumanTrick(int, int, int)` | Matching | 100.00% | 40 |
+| `cBEStatInterface::getHumanTrick(int, int) const` | Matching | 100.00% | 40 |
+| `cBEStatInterface::setHumanEdging(int, int, int)` | Matching | 100.00% | 40 |
+| `cBEStatInterface::getHumanEdging(int, int) const` | Matching | 100.00% | 40 |
+| `cBEStatInterface::setHumanSpin(int, int, int)` | Matching | 100.00% | 40 |
+| `cBEStatInterface::getHumanSpin(int, int) const` | Matching | 100.00% | 40 |
+| `cBEStatInterface::setHumanToughness(int, int, int)` | Matching | 100.00% | 40 |
+| `cBEStatInterface::getHumanToughness(int, int) const` | Matching | 100.00% | 40 |
+| `cBEStatInterface::setHumanStability(int, int, int)` | Matching | 100.00% | 40 |
+| `cBEStatInterface::getHumanStability(int, int) const` | Matching | 100.00% | 40 |
 | `cBEStatInterface::submit` | Matching | 99.38% | 192 |
 | `cBEStatInterface::discard` | Matching | 99.38% | 192 |
 | `cBEStatInterface::getStatLevel(int) const` | Matching | 98.84% | 344 |
@@ -25782,6 +25832,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEStatInterface::setSpin(int, int)` | Matching | 96.43% | 112 |
 | `cBEStatInterface::setToughness(int, int)` | Matching | 96.43% | 112 |
 | `cBEStatInterface::setStability(int, int)` | Matching | 96.43% | 112 |
+| `cBEStatInterface::func_001482D0(int) const` | Matching | 95.45% | 88 |
 | `cBEStatInterface::getThis` | Matching | 94.88% | 96 |
 
 ### `be/belibrary`
@@ -25803,11 +25854,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beprofilelib`
 
-2 matching, 0 partial, 1 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBEProfileLib::func_001567B8(int)` | Matching | 100.00% | 88 |
+| `cBEProfileLib::func_00156810` | Matching | 100.00% | 72 |
 | `cBEProfileLib::copy(cBEProfileLib const *)` | Matching | 99.97% | 248 |
 
 ### `be/bestatepost`
