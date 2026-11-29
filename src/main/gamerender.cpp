@@ -294,6 +294,9 @@ INCLUDE_ASM("main/gamerender", func_00244620__Fv);
 INCLUDE_ASM("main/gamerender", func_00244628__Fv);
 
 INCLUDE_ASM("main/gamerender", _$_18cGMFreerideHandler);
+#ifdef SKIP_ASM
+cGMFreerideHandler::~cGMFreerideHandler() {}
+#endif
 
 INCLUDE_ASM("main/gamerender", _$_14cGMTimeHandler);
 #ifdef SKIP_ASM
@@ -303,8 +306,14 @@ cGMTimeHandler::~cGMTimeHandler()
 #endif
 
 INCLUDE_ASM("main/gamerender", _$_19cGMRivalTimeHandler);
+#ifdef SKIP_ASM
+cGMRivalTimeHandler::~cGMRivalTimeHandler() {}
+#endif
 
 INCLUDE_ASM("main/gamerender", _$_20cGMRivalPointHandler);
+#ifdef SKIP_ASM
+cGMRivalPointHandler::~cGMRivalPointHandler() {}
+#endif
 
 INCLUDE_ASM("main/gamerender", _$_15cGMPointHandler);
 

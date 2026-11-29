@@ -1,6 +1,9 @@
 #include "common.h"
 #include "main/gamemodeman.h"
 #include "replay/frameptr.h"
+#include <string.h>
+#include "be/belibrary.h"
+#include "be/beintplayer.h"
 
 INCLUDE_ASM("main/gamemodehandler", writeToReplayFrame__19cGMFreestyleHandlerP15cReplayFramePtr);
 #ifdef SKIP_ASM
@@ -67,4 +70,29 @@ INCLUDE_ASM("main/gamemodehandler", func_0023B070);
 INCLUDE_ASM("main/gamemodehandler", func_0023B0A8);
 
 INCLUDE_ASM("main/gamemodehandler", init__18cGMFreerideHandler);
+#ifdef SKIP_ASM
+void cGMFreerideHandler::init()
+{
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    D_004A2C70->iHeatNum = 1;
+    D_004A2C70->bIsLastHeat = true;
+    D_004A2C70->iNumberAI = 0;
+    D_004A2C70->iSimAI = 0;
+    memset(D_004A2C70->iCharacters, -1, sizeof(D_004A2C70->iCharacters));
+    D_004A2C70->iCharacters[players->getHumanRider(false)] = players->getRiderCharID(players->getHumanRider(false));
+    cleanRiderRanksPoints();
+    D_004A2C70->iNextLocation = -1;
+    D_004A2C70->iNextHeat = 1;
+    D_004A2C70->iRestoreHeat = D_004A2C70->iNextHeat;
+    D_004A2C70->uiTimeLimit = 0;
+    D_004A2C70->uiPointTarget = 0;
+    D_004A2C70->bIsEventDone = false;
+    D_004A2C70->Unknown84 = 0;
+    D_004A2C70->bIsTimedEvent = false;
+    D_004A2C70->bHasPointTarget = false;
+    D_004A2C70->Unknown90 = 0;
+    D_004A2C70->Unknown94 = 0;
+    D_004A2C70->bAreResultsLocked = true;
+}
+#endif
 
