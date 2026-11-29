@@ -9,12 +9,14 @@
 class cBankSys : virtual public cBankManager {
 public:
     cBankSys(int maxBanks, eSOUNDDEF_MODE mode);
+    virtual void func_002BA6B0(int unknown1, int unknown2); // see docs/unnamed_symbols.md
     void SFX_Bank(int bank);
     void SFX_Patch(int patch);
 
     // virtual base pointer (cBankManager) at 0x0
     /* 0x4 */ int* mBank;
     /* 0x8 */ int* mPatch;
+    // vtable pointer at 0xC
 };
 
 #endif /* SOUND_BANKSYS_H */
