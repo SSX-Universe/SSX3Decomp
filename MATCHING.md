@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,040 | 39.98% |
-| Partial | 75 | 0.50% |
-| Not started | 8,992 | 59.52% |
+| Matching | 6,096 | 40.35% |
+| Partial | 78 | 0.52% |
+| Not started | 8,933 | 59.13% |
 | **Total** | **15,107** | |
 
-Code matched: 688,840 of 3,330,556 bytes (20.68%).
+Code matched: 693,488 of 3,330,556 bytes (20.82%).
 
 ## Per-file summary
 
@@ -29,12 +29,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/ssxscriptengine` | 148 | 3 | 21 | 172 |
 | `inseq/inseq` | 124 | 1 | 2 | 127 |
 | `main/memcard` | 112 | 2 | 6 | 120 |
+| `camera/script/scriptcontroller` | 89 | 4 | 5 | 98 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `be/beintreward` | 88 | 1 | 12 | 101 |
 | `wscript/wscriptman` | 88 | 1 | 20 | 109 |
 | `fe/festaterewards` | 78 | 0 | 42 | 120 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
-| `camera/script/scriptcontroller` | 66 | 2 | 30 | 98 |
 | `fe/festatenetconfig` | 67 | 0 | 77 | 144 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
@@ -59,10 +59,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatemap` | 43 | 0 | 16 | 59 |
 | `ai/ai` | 40 | 0 | 20 | 60 |
 | `be/beintstat` | 40 | 0 | 7 | 47 |
+| `main/loadscreens` | 39 | 0 | 6 | 45 |
 | `online/sharedloginman` | 39 | 0 | 6 | 45 |
 | `world/worldcache` | 34 | 2 | 4 | 40 |
 | `be/beintnewrace` | 35 | 0 | 3 | 38 |
+| `sound/bankmonitor` | 35 | 0 | 5 | 40 |
 | `ai/rideranim` | 33 | 1 | 0 | 34 |
+| `render/ps2graphicsman` | 32 | 2 | 114 | 148 |
 | `sound/ssxSpeech` | 34 | 0 | 68 | 102 |
 | `render/particle` | 32 | 1 | 13 | 46 |
 | `sound/icepick/worldtriggermanager` | 33 | 0 | 7 | 40 |
@@ -76,7 +79,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatepause` | 28 | 0 | 6 | 34 |
 | `object/objnode` | 28 | 0 | 1 | 29 |
 | `render/bxps2tex` | 27 | 1 | 20 | 48 |
-| `render/ps2graphicsman` | 27 | 1 | 120 | 148 |
 | `replay/frame` | 28 | 0 | 6 | 34 |
 | `sound/ssxAudio` | 28 | 0 | 55 | 83 |
 | `ui/uiscreen` | 28 | 0 | 10 | 38 |
@@ -89,12 +91,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggervolumes` | 23 | 1 | 28 | 52 |
 | `object/particlenode` | 24 | 0 | 1 | 25 |
 | `sound/bankmanager` | 24 | 0 | 7 | 31 |
-| `sound/bankmonitor` | 24 | 0 | 16 | 40 |
 | `animation/rideranimbase` | 23 | 0 | 10 | 33 |
 | `fe/feboltfilemanager` | 23 | 0 | 15 | 38 |
 | `fe/festatecharequip` | 23 | 0 | 24 | 47 |
 | `visualfx/avalanche` | 23 | 0 | 17 | 40 |
-| `main/loadscreens` | 22 | 0 | 23 | 45 |
 | `replay/replaysaveload` | 22 | 0 | 7 | 29 |
 | `sound/speechsys` | 21 | 1 | 20 | 42 |
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
@@ -25473,6 +25473,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cCamera::~cCamera(void)` | Matching | 100.00% | 216 |
 | `cCamera::update` | Matching | 100.00% | 64 |
 | `cCamera::switchChaseControllerTargetRider(cRider *)` | Matching | 100.00% | 56 |
 | `cCamera::shakeCamera(eCamShakeType, float, float)` | Matching | 99.98% | 256 |
@@ -25481,8 +25482,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCamera::resetChaseControllerSwitches` | Matching | 99.95% | 88 |
 | `cCamera::updateStreamFocus` | Matching | 99.92% | 304 |
 | `cCamera::init(float, float, float, int)` | Matching | 99.82% | 312 |
-| `cCamera::~cCamera(void)` | Matching | 99.81% | 216 |
-| `cCamera::cCamera(int)` | Matching | 98.43% | 280 |
+| `cCamera::cCamera(int)` | Matching | 98.57% | 280 |
 | `cSimpleCamera::init(float, float, float, int)` | Matching | 96.88% | 128 |
 | `cSimpleCamera::cSimpleCamera(void)` | Matching | 96.15% | 104 |
 | `cCamera::setCurrentController(eCamControllerType)` | Matching | 95.45% | 88 |
@@ -25605,7 +25605,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/script/scriptcontroller`
 
-66 matching, 2 partial, 30 not started (98 total)
+89 matching, 4 partial, 5 not started (98 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25616,7 +25616,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBasicCameraAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
 | `cBasicCameraAlgorithm::doRaceCamFinalPhase(bool)` | Matching | 100.00% | 8 |
 | `cCameraAlgorithm::updateAlgorithm(bool)` | Matching | 100.00% | 40 |
-| `func_00167E90()` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::notifyMoveZ(bool)` | Matching | 100.00% | 8 |
 | `cCameraAlgorithm::shouldSnapOnUpdate` | Matching | 100.00% | 8 |
 | `cBasicCameraAlgorithm::~cBasicCameraAlgorithm(void)` | Matching | 100.00% | 48 |
 | `cBasicCameraAlgorithm::setPitch(float)` | Matching | 100.00% | 8 |
@@ -25647,8 +25647,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCamera::getManualController` | Matching | 100.00% | 8 |
 | `cCamera::getScriptController` | Matching | 100.00% | 8 |
 | `cCamera::getStreamFocusID` | Matching | 100.00% | 8 |
+| `cLazyChaseAlgorithm::~cLazyChaseAlgorithm(void)` | Matching | 100.00% | 40 |
 | `cLazyChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
+| `cLookBackChaseAlgorithm::~cLookBackChaseAlgorithm(void)` | Matching | 100.00% | 40 |
 | `cLookBackChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
+| `cMidRightChaseAlgorithm::~cMidRightChaseAlgorithm(void)` | Matching | 100.00% | 40 |
+| `cMidLeftChaseAlgorithm::~cMidLeftChaseAlgorithm(void)` | Matching | 100.00% | 40 |
 | `cScriptCameraController::removeCamera(cScriptObjCamera *)` | Matching | 100.00% | 104 |
 | `cScriptCameraController::update` | Matching | 100.00% | 176 |
 | `cScriptAlgorithm::setScriptObj(cScriptObjCamera *)` | Matching | 100.00% | 8 |
@@ -25658,13 +25662,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMidRightChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
 | `cMidLeftChaseAlgorithm::snap(int)` | Matching | 99.97% | 136 |
 | `cScriptCameraController::cScriptCameraController(int, cCamera *)` | Matching | 99.66% | 232 |
+| `cMidRightChaseAlgorithm::update` | Matching | 99.64% | 480 |
+| `cMidLeftChaseAlgorithm::update` | Matching | 99.64% | 480 |
 | `cScriptCameraController::addCamera(cScriptObjCamera *)` | Matching | 98.29% | 328 |
+| `cScriptCameraController::~cScriptCameraController(void)` | Matching | 97.92% | 192 |
 | `cLookAtChaseAlgorithm::verify` | Partial | 97.78% | 328 |
 | `cScriptAlgorithm::cScriptAlgorithm(void)` | Matching | 97.17% | 144 |
+| `cLazyChaseAlgorithm::update` | Partial | 94.52% | 464 |
 | `cLazyChaseAlgorithm::cLazyChaseAlgorithm(void)` | Matching | 93.75% | 64 |
 | `cLookBackChaseAlgorithm::cLookBackChaseAlgorithm(void)` | Matching | 93.75% | 64 |
 | `cMidRightChaseAlgorithm::cMidRightChaseAlgorithm(void)` | Matching | 93.75% | 64 |
 | `cMidLeftChaseAlgorithm::cMidLeftChaseAlgorithm(void)` | Matching | 93.75% | 64 |
+| `cLookBackChaseAlgorithm::update` | Partial | 93.56% | 624 |
+| `cLazyChaseAlgorithm::snap(int)` | Partial | 93.34% | 328 |
 | `cMidRightChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
 | `cMidLeftChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 91.33% | 48 |
 | `cScriptCameraController::addAlgorithm(cCameraAlgorithm *, bool)` | Matching | 90.00% | 40 |
@@ -25676,7 +25686,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCameraAlgorithm::getDefaultView` | Matching | 74.75% | 16 |
 | `cMidRightChaseAlgorithm::getRestDrop` | Matching | 74.75% | 16 |
 | `cMidLeftChaseAlgorithm::getRestDrop` | Matching | 74.75% | 16 |
-| `cScriptCameraController::~cScriptCameraController(void)` | Partial | 0.00% | 192 |
+| `cCameraController::getType` | Matching | 0.00% | 8 |
+| `cCameraController::getBlendType` | Matching | 0.00% | 8 |
+| `cCameraController::getAlgorithmList` | Matching | 0.00% | 8 |
+| `cChaseCameraController::getLatestAlgoType` | Matching | 0.00% | 8 |
+| `cChaseCameraController::getTarget` | Matching | 0.00% | 8 |
+| `cChaseCameraController::getPreferredChaseAlgorithm` | Matching | 0.00% | 8 |
+| `cManualCameraController::getManualAlgo` | Matching | 0.00% | 8 |
+| `cManualCameraController::getEditorAlgo` | Matching | 0.00% | 8 |
+| `cSimpleCamera::~cSimpleCamera(void)` | Matching | 0.00% | 48 |
+| `cSimpleCamera::setPosition(t4Vector const &)` | Matching | 0.00% | 16 |
+| `cSimpleCamera::setOrientation(t4Vector const &)` | Matching | 0.00% | 16 |
+| `cSimpleCamera::setMaxFar(float)` | Matching | 0.00% | 8 |
+| `cCamera::getChaseController` | Matching | 0.00% | 8 |
+| `cCamera::isStreamReady` | Matching | 0.00% | 8 |
+| `cRiderCameraTarget::setRider(cRider *)` | Matching | 0.00% | 8 |
+| `cRiderCameraTarget::getRider` | Matching | 0.00% | 8 |
 
 ### `camera/trigger/cameratriggeractions`
 
@@ -27401,10 +27426,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/loadscreens`
 
-22 matching, 0 partial, 23 not started (45 total)
+39 matching, 0 partial, 6 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPreStartScreen::loseFocus` | Matching | 100.00% | 40 |
 | `cInitLoadScreen::~cInitLoadScreen(void)` | Matching | 100.00% | 48 |
 | `func_00232710()` | Matching | 100.00% | 8 |
 | `func_00232718()` | Matching | 100.00% | 8 |
@@ -27413,19 +27439,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPreGameLoadScreen::~cPreGameLoadScreen(void)` | Matching | 100.00% | 48 |
 | `cPreFELoadScreen::~cPreFELoadScreen(void)` | Matching | 100.00% | 48 |
 | `cStartScreen::cStartScreen(eStartScreenType)` | Matching | 100.00% | 72 |
+| `cStartScreen::update` | Matching | 100.00% | 56 |
+| `cGameLoadScreen::loseFocus` | Matching | 100.00% | 32 |
+| `cGameLoadScreen::update` | Matching | 100.00% | 48 |
+| `cGameLoadScreen::purge` | Matching | 99.93% | 168 |
+| `cStartScreen::purge` | Matching | 99.91% | 88 |
 | `cFadeScreen::loseFocus` | Matching | 99.90% | 40 |
 | `cPreStartScreen::render` | Matching | 99.88% | 136 |
 | `cInitLoadScreen::render` | Matching | 99.88% | 136 |
+| `cPreGameLoadScreen::render` | Matching | 99.88% | 136 |
+| `cPreFELoadScreen::render` | Matching | 99.88% | 136 |
 | `cFadeScreen::cFadeScreen(void)` | Matching | 99.88% | 32 |
 | `cInitLoadScreen::load` | Matching | 99.88% | 32 |
+| `cStartScreen::gainFocus` | Matching | 99.79% | 96 |
 | `cPreFELoadScreen::update` | Matching | 99.70% | 216 |
 | `cInitLoadScreen::update` | Matching | 99.68% | 200 |
 | `cPreStartScreen::update` | Matching | 99.62% | 320 |
 | `cGameLoadScreen::loadTexture` | Matching | 99.53% | 536 |
+| `cPreGameLoadScreen::update` | Matching | 99.52% | 216 |
+| `cStartScreen::render` | Matching | 96.57% | 120 |
+| `cGameLoadScreen::render` | Matching | 96.57% | 120 |
 | `cGameLoadScreen::gainFocus` | Matching | 96.00% | 104 |
 | `cFadeScreen::update` | Matching | 94.33% | 72 |
+| `cUnknownFadeScreen47D818::loseFocus` | Matching | 93.69% | 64 |
 | `cLoadIndicator::update` | Matching | 93.69% | 64 |
 | `cInitLoadScreen::loseFocus` | Matching | 92.79% | 56 |
+| `cPreGameLoadScreen::loseFocus` | Matching | 92.79% | 56 |
+| `cPreFELoadScreen::loseFocus` | Matching | 92.79% | 56 |
+| `cUnknownFadeScreen47D818::update` | Matching | 87.50% | 32 |
+| `cStartScreen::loseFocus` | Matching | 87.50% | 32 |
 | `cPreStartScreen::cPreStartScreen(void)` | Matching | 86.25% | 32 |
 
 ### `main/memcard`
@@ -28750,11 +28792,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-27 matching, 1 partial, 120 not started (148 total)
+32 matching, 2 partial, 114 not started (148 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2GraphicsMan::SetDisplayMode(int, int, int, int, int, int)` | Matching | 100.00% | 88 |
+| `cPS2GraphicsMan::SetDTV(bool)` | Matching | 100.00% | 64 |
 | `cPS2GraphicsMan::GetViewportFOV` | Matching | 100.00% | 24 |
 | `cPS2GraphicsMan::GetViewportPerspective(float &, float &, float &)` | Matching | 100.00% | 48 |
 | `cPS2GraphicsMan::SetTVDisplayFormat(tTVDisplayFormat const &)` | Matching | 100.00% | 48 |
@@ -28763,8 +28806,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::PlatformPurgeTextures` | Matching | 100.00% | 112 |
 | `cPS2GraphicsMan::AddTexture(char const *, char const *, unsigned int, unsigned int, unsigned int, int, int, char const *, eGMTexLockType, bool, int)` | Matching | 100.00% | 88 |
 | `cPS2GraphicsMan::RemoveTexture(int)` | Matching | 100.00% | 64 |
+| `cPS2GraphicsMan::AddProjectiveTexture(t4Vector const &, t4Matrix const &, t4Matrix const &, float, int)` | Matching | 100.00% | 168 |
 | `cPS2GraphicsMan::GetTextureWidth(int)` | Matching | 100.00% | 48 |
 | `cPS2GraphicsMan::GetTextureHeight(int)` | Matching | 100.00% | 48 |
+| `cPS2GraphicsMan::SetScreenClearColour(tRGB const &)` | Matching | 100.00% | 128 |
+| `cPS2GraphicsMan::func_00389118` | Matching | 100.00% | 72 |
+| `cPS2GraphicsMan::GetViewportWindow` | Matching | 96.88% | 128 |
 | `cPS2GraphicsMan::RemoveScreenGrabTexture(tScreenGrabHandle &)` | Matching | 96.15% | 104 |
 | `cPS2GraphicsMan::GetScreenBrightness` | Matching | 95.00% | 80 |
 | `cPS2GraphicsMan::func_003826E0` | Matching | 95.00% | 80 |
@@ -28773,6 +28820,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::SetNewTextureData(int, char const *, unsigned int, unsigned int, unsigned int, int, int, char const *, bool)` | Matching | 91.67% | 48 |
 | `cPS2GraphicsMan::func_0037C808` | Matching | 90.00% | 40 |
 | `cLineBuilder::cLineBuilder(unsigned long *&)` | Matching | 90.00% | 40 |
+| `cPS2GraphicsMan::SetTVDisplayFormat(GMDisplayFormat)` | Partial | 88.75% | 144 |
 | `cPS2GraphicsMan::SetTextureMemType(int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::func_0037D090(int, int, int, int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::AddLockedFrameTexture(int, int, int)` | Matching | 87.50% | 32 |
@@ -29592,7 +29640,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/bankmonitor`
 
-24 matching, 0 partial, 16 not started (40 total)
+35 matching, 0 partial, 5 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29600,6 +29648,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBankMonitorInstance::DonePlaying` | Matching | 100.00% | 248 |
 | `cBankMonitorInstance::Reset` | Matching | 100.00% | 72 |
 | `cBankMonitorInstance::IsFree` | Matching | 100.00% | 88 |
+| `cBankMonitorInstance::SetStream(int, char const *, int)` | Matching | 100.00% | 64 |
 | `cBankMonitorInstance::SetLastDistance(cBankMonitor *)` | Matching | 100.00% | 72 |
 | `cBankMonitorInstance::PitchUpdate(int)` | Matching | 100.00% | 232 |
 | `cBankMonitorInstance::VolUpdate(int)` | Matching | 100.00% | 544 |
@@ -29607,19 +29656,29 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBankMonitorInstance::Resume` | Matching | 100.00% | 80 |
 | `cBankMonitorInstance::Fade(float, int, bool)` | Matching | 100.00% | 392 |
 | `cBankMonitor::BANKMONITOR_Pause` | Matching | 100.00% | 88 |
+| `cBankMonitor::BANKMONITOR_Destroy(int)` | Matching | 100.00% | 40 |
+| `cBankMonitor::BANKMONITOR_DestroyAll(void (cController::*)(cBankMonitorInstance *, float))` | Matching | 100.00% | 200 |
 | `cBankMonitor::BANKMONITOR_StopHandle(int, float, eMonitorType)` | Matching | 100.00% | 96 |
+| `cBankMonitor::BANKMONITOR_StopBank(int, float)` | Matching | 100.00% | 224 |
+| `cBankMonitor::BANKMONITOR_Active` | Matching | 100.00% | 120 |
+| `cBankMonitor::BANKMONITOR_Used` | Matching | 100.00% | 104 |
 | `cBankMonitor::cBankMonitor(int, eSOUNDDEF_MODE)` | Matching | 99.55% | 312 |
 | `cBankMonitorInstance::PosUpdate(int, int)` | Matching | 98.28% | 232 |
 | `cBankMonitorInstance::StopSound` | Matching | 97.50% | 160 |
 | `cBankMonitor::BANKMONITOR_GetHandle(int, eMonitorType)` | Matching | 97.50% | 160 |
 | `cBankMonitor::FindFreeInstance(int)` | Matching | 96.88% | 128 |
 | `cBankMonitorInstance::CheckActive(cBankMonitor *, float)` | Matching | 96.67% | 120 |
+| `cBankMonitor::BANKMONITOR_DestroyAllWithPtr(void *)` | Matching | 96.67% | 120 |
 | `ExpScale(int, float, float)` | Matching | 96.15% | 104 |
 | `cBankMonitor::BANKMONITOR_Resume` | Matching | 95.45% | 88 |
+| `cBankMonitor::BANKMONITOR_DestroyAll` | Matching | 95.00% | 80 |
 | `cBankMonitorInstance::Doppler(float, float)` | Matching | 94.28% | 72 |
+| `cBankMonitorInstance::DistSq(t4Vector const &, t4Vector const &)` | Matching | 93.75% | 64 |
+| `cBankMonitor::BANKMONITOR_FadeOut(int, float, eMonitorType)` | Matching | 93.75% | 64 |
 | `cBankMonitor::BANKMONITOR_CameraChange` | Matching | 92.86% | 56 |
 | `cBankMonitorInstance::Dist2Vol(int, float, float)` | Matching | 87.50% | 32 |
 | `cBankMonitorInstance::SetBank(int, int)` | Matching | 75.00% | 16 |
+| `cBankMonitorInstance::SetMIDI(int, int)` | Matching | 75.00% | 16 |
 
 ### `sound/banksys`
 
