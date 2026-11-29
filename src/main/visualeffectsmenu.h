@@ -6,6 +6,7 @@
 
 class cBoardTrailMenu : public cMenu {
 public:
+    virtual void onGainFocus(cMenuSys* menuSys);
     virtual ~cBoardTrailMenu();
     virtual void onLoseFocus();
 };
