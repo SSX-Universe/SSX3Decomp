@@ -3,6 +3,7 @@
 #include "realmem.h"
 #include "ui/uithing.h"
 #include "ui/uitext.h"
+#include "ui/uigroup.h"
 #include "fe/fepopup.h"
 #include "fe/fefullkeyboard.h"
 #include "ui/uistatestack.h"
@@ -130,6 +131,62 @@ void cScreenPopup::redrawPopup()
 INCLUDE_ASM("fe/fepopup", func_001C5E58);
 
 INCLUDE_ASM("fe/fepopup", SetTextObjectsAlpha__12cScreenPopupf);
+#ifdef SKIP_ASM
+// Fades every text, the button prompts and the options.
+void cScreenPopup::SetTextObjectsAlpha(float alpha)
+{
+    if (mpButtonGroup) {
+        tARGB colour = mpButtonGroup->mColour;
+        colour.A = alpha;
+        mpButtonGroup->setColour(colour);
+    }
+    if (mpMessageText) {
+        tARGB colour = mpMessageText->mColour;
+        colour.A = alpha;
+        mpMessageText->setColour(colour);
+    }
+    if (mpPostText) {
+        tARGB colour = mpPostText->mColour;
+        colour.A = alpha;
+        mpPostText->setColour(colour);
+    }
+    if (mpTitleText) {
+        tARGB colour = mpTitleText->mColour;
+        colour.A = alpha;
+        mpTitleText->setColour(colour);
+    }
+    if (mpTextBoxPair) {
+        tARGB colour = mpTextBoxPair->mColour;
+        colour.A = alpha;
+        mpTextBoxPair->setColour(colour);
+    }
+    cUIThing* back = mpScreen->getObjectByHashName(GetHashValue32("ngca"));
+    if (back) {
+        tARGB colour = back->mColour;
+        colour.A = alpha;
+        back->setColour(colour);
+    }
+    cUIThing* cross = mpScreen->getObjectByHashName(GetHashValue32("xba"));
+    if (cross) {
+        tARGB colour = cross->mColour;
+        colour.A = alpha;
+        cross->setColour(colour);
+    }
+    cUIThing* confirm = mpScreen->getObjectByHashName(GetHashValue32("ps2x"));
+    if (confirm) {
+        tARGB colour = confirm->mColour;
+        colour.A = alpha;
+        confirm->setColour(colour);
+    }
+    for (int i = 0; i < 5; i++) {
+        if (mpOptions[i]) {
+            tARGB colour = mpOptions[i]->mColour;
+            colour.A = alpha;
+            mpOptions[i]->setColour(colour);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", FillObjectPointers__12cScreenPopup);
 
