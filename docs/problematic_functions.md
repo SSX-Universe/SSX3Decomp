@@ -22,6 +22,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | bx/dlmall | `dlfree__14cDynamicMemManPv` | 95.15% | equivalent | dlmalloc 2.7's free. Retail reads the chunk header and writes the fast chunk's fd through ptr (-4(ptr), 0(ptr)) while keeping the chunk pointer in a3; ours goes through the chunk pointer (one extra instruction). Reading ((unsigned*)ptr)[-1] and storing through ptr reaches 98.31% (an odd -0x8000 address split, 4 bytes long); a volatile header pointer reaches 97.96% with only a lui/lw swap (rejected as unnatural). Also tried dlmalloc's unlink/insert order and several declaration orders |
 | object/railmannode | `unloadSection__12cRailManNodeUi` | 95.84% | equivalent | Retail computes the rail entry's address twice (i*4 + node, then node + i*4) and uses beq with the second addu in the delay slot; the compiled code shares one address and uses beql. Tried nesting, continue, a local node, a tResourceID copy and an entry pointer |
 | input/inputparse | `parseSum__15cInputMapParser` | 97.33% | equivalent | Copy of the new node pointer: retail builds the node in v0 and moves it to s1; the compiled code goes through v1 |
+| ai/motion/wipeoutmotion | `stepAirMotion__14cWipeoutMotion` | 94.43% | equivalent | The blend rate clamped to one tick: retail shares the TimeWarp load, divides in one arm and multiplies by 59.999996 (1/(1/60)) in the other. `TimeWarp / (cond ? left : 1/60)` reaches 97.60% but divides in that arm (may differ by rounding). Tried: if/else, ternaries with and without a timeLeft local, a reciprocal form, >?, fMax, the expression inside the call |
 | input/inputparse | `parseProduct__15cInputMapParser` | 97.39% | equivalent | Same new-node copy difference as parseSum |
 | input/inputparse | `parseTerm__15cInputMapParser` | 98.10% | equivalent | Which register carries node-type constants and the return value at the node-building returns |
 | main/memcard | `managerDeviceSelectUpdate__17cMCOverlayManager` | 92.93% | equivalent | The "not initialising" test: retail compares the state with `xori`/`beqz` per value, ours with `li`/`beq` |
@@ -92,17 +93,6 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   cRailslideMotion::getRailUpNorm.
 - The constraint details (register temps, volatile or not, hard-coded $vf registers) are reconstructions
   tuned to match; the instruction sequences themselves are retail's.
-
-## input/inputparse: parseSum__15cInputMapParser
-
-- **Best:** 97.33%. Behaves the same.
-- **Differs:** only the two newParseNode() tails: retail stores through v0 and copies it to s1 (left), the
-  compiled code first copies v0 to v1.
-- **Tried (5):** if/else vs switch for the operator (switch is right); declaring `op` before `constant`
-  (fixed the s3/s4 swap); `constant = right` before the negation; per-branch vs shared tails, and the
-  order of `left = node` and `node->Child[1] = right`.
-- **Also tried:** assigning straight to `left` through a `prev` copy (worse: 92%, an extra saved register).
-- **parseProduct** has the same structure and the same leftover difference (97.39%).
 
 ## input/inputparse: parseTerm__15cInputMapParser
 
