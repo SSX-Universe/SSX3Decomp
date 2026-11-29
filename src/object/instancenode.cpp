@@ -268,6 +268,13 @@ INCLUDE_ASM("object/instancenode", func_00350F08);
 INCLUDE_ASM("object/instancenode", func_00350F40);
 
 INCLUDE_ASM("object/instancenode", __12cRestoreNodeP15tInstanceRecord);
+#ifdef SKIP_ASM
+cRestoreNode::cRestoreNode(tInstanceRecord* instance) : cInstanceNode(1, ATYPE_RESTORE, instance)
+{
+    Instance->m_iFlags &= ~0x60u;
+    Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", func_00350FD8);
 
