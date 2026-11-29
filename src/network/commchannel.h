@@ -19,6 +19,7 @@ public:
     virtual int readPacket(void* data, int size);
     virtual int writePacket(const void* data, int size);
     void channelOpen();
+    void channelClose();
     bool getError() const { return mError; }
     bool isChannelOpen() const { return mChannelOpen; }
 

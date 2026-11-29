@@ -61,4 +61,21 @@ void cDSockChannel::connect(char* host, unsigned short port)
 #endif
 
 INCLUDE_ASM("network/dsockchannel", disconnect__13cDSockChannel);
+#ifdef SKIP_ASM
+void cDSockChannel::disconnect()
+{
+    if (mState) {
+        channelClose(); // the PSP build calls the inline cCommChannel::disconnect here
+        if (mGameLink) {
+            NetGameLinkDestroy(mGameLink);
+            mGameLink = 0;
+        }
+        if (mGameUtil) {
+            NetGameUtilDestroy(mGameUtil);
+            mGameUtil = 0;
+        }
+        mState = 0;
+    }
+}
+#endif
 
