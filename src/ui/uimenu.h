@@ -47,6 +47,7 @@ public:
 // A menu: a group whose children are selectable items. Only the members used by decompiled code are declared.
 class cUIMenu : public cUIGroup {
 public:
+    virtual ~cUIMenu();
     void setUIData(tUIBaseObject* data);
     virtual void setFocus(bool focus);
     virtual void render2D(float x, float y);
