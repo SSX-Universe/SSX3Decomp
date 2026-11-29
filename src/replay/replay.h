@@ -37,6 +37,7 @@ public:
     ~cReplayHighlight() {} // empty but not trivial: retail keeps cReplay's destroy loop
     void begin(cReplayFrame* frame, const tRiderStats* stats);
     bool isActive() const { return Frame != 0; }
+    cReplayFrame* getFrame() const { return Frame; }
     void end();
     void cancel();
     // Ranks the highlight's frame from the stats gained since it began; false when nothing changed.
@@ -98,6 +99,8 @@ public:
     void writeFramesStart();
     void writeFrames();
     void updateCameraSelect();
+    // Reads the replay pad; returns whether it set a command.
+    bool updateInput(bool stop);
     void setupReplayCameras();
     void setupGameCamerasOnExitInstantReplay();
     void setupGameCamerasOnExitReplay();
@@ -177,7 +180,14 @@ public:
     void purge();
     void setReplayPadNum(int padNum);
     bool isRecording() const { return State == kGameRecording; }
+    bool isPlaybackInput() const
+    {
+        bool input = State == kPlaybackInput;
+        return input;
+    }
     bool isPlayback() const { return State != kGameRecording && State < kPreRace; }
+    bool isEndOfPlayback() const { return isPlayback() && PlaybackTick == EndRecordTick; }
+    bool isStartOfPlayback() const { return isPlayback() && PlaybackTick == 0; }
     bool isPauseAI() const;
     int maxHighlights(bool allPlayers) const;
     void writeCheckSumStart();
@@ -192,7 +202,9 @@ public:
     /* 0x010 */ int MaxChapters;
     /* 0x014 */ int FrameBlockSize;
     /* 0x018 */ int SaveFrameTicks;
-    /* 0x01C */ char Unknown01C[0xC];
+    /* 0x01C */ int Unknown01C; // countdown for slow stepping while the step button is held
+    /* 0x020 */ int Unknown020; // toggles while slow stepping
+    /* 0x024 */ char Unknown024[0x4];
     /* 0x028 */ int PadNum; // PSP 0x24
     /* 0x02C */ cReplayFrame Frames[16];
     /* 0x3AC */ cReplayFrame* NextCandidate;

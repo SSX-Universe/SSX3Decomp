@@ -14,9 +14,14 @@
 #include "camera/trigger/cameratriggerman.h"
 #include "camera/camera.h"
 #include "camera/cameracontroller.h"
+#include "input/input.h"
+#include "ui/uiengine.h"
+#include "ui/uisound.h"
 
 // The chase camera algorithms a replay cycles through.
 extern eCamAlgoType camSubset[9];
+// The default (silent) UI sounds, used when the UI engine has none.
+extern cUISoundInterface D_004A5A58;
 
 INCLUDE_ASM("replay/replay", cycleReplayCameraAlgorithm__7cReplay);
 #ifdef SKIP_ASM
@@ -125,6 +130,85 @@ void cReplay::init()
 #endif
 
 INCLUDE_ASM("replay/replay", reset__7cReplay);
+#ifdef SKIP_ASM
+// 99.12% (two loop set-up instructions swapped): see docs/problematic_functions.md.
+// Clears the recording and gets ready for a new race. One player keeps one highlight of each kind and no
+// chapters; with more, three of each.
+void cReplay::reset()
+{
+    if (!isActive()) {
+        return;
+    }
+    frameSync();
+    SaveState = kReplayInit;
+    setReplayState(kPreRace);
+    EndReplay = false;
+    ReplayError = false;
+    ShowError = 0;
+    PauseRecord = false;
+    PauseRecordTick = 0;
+    PadNum = 0;
+    Loaded = false;
+    PlaybackTick = 0;
+    RecordTick = 0;
+    EndRecordTick = 0;
+    PlaybackFrame = 0;
+    InstantReplayFrame = 0;
+    NextCandidate = 0;
+    SaveFrame = 0;
+    Unknown01C = 0;
+    Unknown020 = 0;
+    Cmd = 0;
+    AutoReplay = false;
+    InstantReplay = false;
+    StartInstantReplay = false;
+    WriteBlock = 0;
+    WriteData = 0;
+    WriteTmp = 0;
+    WriteSrc = 0;
+    WriteSrcSize = 0;
+    WriteState = 0;
+    WriteSize = 0;
+    WriteIndex = 0;
+    WriteIndexMax = 0;
+    WriteFrame = 0;
+    WriteBlockData = 0;
+    WriteBlockDataSize = 0;
+    WriteCmdFrame = 0;
+    WriteCacheSave = 0;
+    WriteSaveSize = 0;
+    WriteRemaining = 0;
+    WriteFrameCount = 0;
+    int i;
+    for (i = 0; i < 2; i++) {
+        if (InputCache[i]) {
+            InputCache[i]->reset();
+        }
+        // retail expands cReplayHighlight::reset() here, with Frame cleared first
+        cReplayHighlight& highlight = Highlight[i];
+        highlight.Frame = 0;
+        highlight.PlayerId = -1;
+        MEM_fill(&highlight.Stats, 0, sizeof(highlight.Stats));
+        highlight.PlayerId = i;
+    }
+    FrameList.reset();
+    FreeFrameList.reset();
+    for (i = 0; i < MaxFrames; i++) {
+        FreeFrameList.addFrame(&Frames[i]);
+    }
+    // single player keeps three highlights and three chapters
+    int markCount = 3;
+    CurrentReplayCamIndex = 0;
+    CurrentInstantReplayCamIndex = 0;
+    if (SSXApp->getGame()->getAI()->getNumPlayers() == 1) {
+        MaxPlayerHighlights = markCount;
+        MaxChapters = markCount;
+    } else {
+        MaxPlayerHighlights = 1;
+        MaxChapters = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", purge__7cReplay);
 #ifdef SKIP_ASM
@@ -269,8 +353,109 @@ void cReplay::endReplay()
 #endif
 
 INCLUDE_ASM("replay/replay", updateCameraSelect__7cReplay);
+#ifdef SKIP_ASM
+// While waiting for playback input, lets the pad refresh the views: the cycle camera button, or any camera
+// axis when the current replay camera is the manual one.
+void cReplay::updateCameraSelect()
+{
+    if (!isPlaybackInput()) {
+        return;
+    }
+    cInput* input = SSXApp->getInput(PadNum);
+    if (input->getState(kIS_ReplayCycleCamera)) {
+        SSXApp->getGame()->getViewMan()->updateAll();
+    }
+    if (camSubset[CurrentReplayCamIndex] != CAMERA_ALGORITHM_CHASE_MANUAL) {
+        return;
+    }
+    if (input->getValue(kIS_CameraPitch) != 0.0f || input->getValue(kIS_CameraTurn) != 0.0f ||
+        input->getValue(kIS_CameraMove) != 0.0f || input->getValue(kIS_CameraStrafe) != 0.0f) {
+        SSXApp->getGame()->getViewMan()->updateAll();
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", updateInput__7cReplayb);
+#ifdef SKIP_ASM
+// Turns the replay pad into the next command (Cmd); returns whether there is one. Does nothing while a command
+// is pending, and clears it during auto and instant replays. Exit stops the replay at once when stop is set.
+bool cReplay::updateInput(bool stop)
+{
+    // cUIEngine::getSoundInterface() in the PSP build: the UI's sounds, or a silent default
+    cUIEngine* ui = SSXApp->getGame()->getUI();
+    cUISoundInterface* sound = &D_004A5A58;
+    if (ui->mpSound) {
+        sound = ui->mpSound;
+    }
+    if (Cmd != 0) {
+        return false;
+    }
+    cInput* input = SSXApp->getInput(PadNum);
+    int cmd = 0;
+    if (!AutoReplay && !InstantReplay) {
+        if (input->getState(kIS_ReplayStepForward)) {
+            Unknown01C = 10;
+            Unknown020 = 0;
+            if (!isPlaybackInput()) {
+                cmd = 7;
+            } else if (!isEndOfPlayback()) {
+                cmd = 5;
+            }
+        } else if (input->getState(kIS_ReplayStepSlow)) {
+            if (Unknown01C > 0) {
+                Unknown01C--;
+            }
+            Unknown020 ^= 1;
+            if (Unknown01C <= 0 && !Unknown020) {
+                if (!isPlaybackInput()) {
+                    cmd = 7;
+                } else if (!isEndOfPlayback()) {
+                    cmd = 5;
+                }
+            }
+        } else if (input->getState(kIS_ReplayPlay)) {
+            if (!isPlaybackInput()) {
+                cmd = 7;
+            } else if (!isEndOfPlayback()) {
+                cmd = 6;
+            }
+        } else if (input->getState(kIS_ReplayExit)) {
+            if (stop) {
+                SSXApp->getGame()->stopReplay();
+                Cmd = 8;
+            } else if (!isPlaybackInput()) {
+                Cmd = 7;
+            }
+            return false;
+        } else if (input->getState(kIS_ReplayFForward)) {
+            if (!isPlaybackInput()) {
+                cmd = 7;
+            } else if (!isEndOfPlayback()) {
+                sound->playSound(2);
+                cmd = 4;
+            } else {
+                sound->playSound(4);
+            }
+        } else if (input->getState(kIS_ReplayFBackward)) {
+            if (isPlaybackInput()) {
+                if (!isStartOfPlayback()) {
+                    sound->playSound(2);
+                    cmd = 3;
+                } else {
+                    sound->playSound(4);
+                }
+            } else {
+                cmd = 7;
+            }
+        } else if (input->getState(kIS_ReplayCycleCamera)) {
+            sound->playSound(2);
+            cycleReplayCameraAlgorithm();
+        }
+    }
+    Cmd = cmd;
+    return cmd != 0;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_0026FE50);
 
@@ -411,6 +596,43 @@ void cReplay::rewind(cReplayFrame* frame)
 INCLUDE_ASM("replay/replay", func_00270378);
 
 INCLUDE_ASM("replay/replay", stepFrame__7cReplayb);
+#ifdef SKIP_ASM
+// Advances playback by one tick. With restore set, first jumps to the frame at the playback tick and
+// restores it. At the end an auto replay starts over; otherwise playback waits for input.
+void cReplay::stepFrame(bool restore)
+{
+    if (restore) {
+        PlaybackFrame = findFrame(PlaybackTick);
+    }
+    if (PlaybackFrame && PlaybackFrame == SaveFrame) {
+        PlaybackFrame = PlaybackFrame->Prev;
+    }
+    if (restore) {
+        PlaybackTick = PlaybackFrame->getFrameStartTick();
+        for (int i = 0; i < 2; i++) {
+            if (InputCache[i]) {
+                InputCache[i]->moveTo(PlaybackTick);
+            }
+        }
+        restoreReplayFrame(PlaybackFrame);
+    } else if (PlaybackTick >= EndRecordTick) {
+        if (AutoReplay) {
+            rewind(0);
+            stepFrame(true);
+            cGameViewMan* viewMan = SSXApp->getGame()->getViewMan();
+            cChaseCameraController* controller = viewMan->getView(0)->getChaseController();
+            controller->switchCamera_Chapter();
+            controller->snapCurrent();
+            viewMan->updateAll();
+        } else {
+            PlaybackTick = EndRecordTick;
+            setReplayState(kPlaybackInput);
+        }
+    } else {
+        PlaybackTick++;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00270538);
 
@@ -682,6 +904,23 @@ cReplayFrame* cReplay::compareHighlights(int player, cReplayFrame* best, bool po
 #endif
 
 INCLUDE_ASM("replay/replay", endMarkHighlight__7cReplayiPC11tRiderStatsb);
+#ifdef SKIP_ASM
+// Ends the player's pending highlight: keeps it if the stats gained rank it, dropping the weakest highlight
+// of its kind when the player already has the maximum.
+void cReplay::endMarkHighlight(int player, const tRiderStats* stats, bool keep)
+{
+    if (Highlight[player].isActive()) {
+        if (Highlight[player].setRanking(stats, keep)) {
+            if (countHighlights(player, keep) >= maxHighlights(keep)) {
+                compareHighlights(player, Highlight[player].getFrame(), keep)->resetHighlight(player);
+            }
+        } else {
+            Highlight[player].cancel();
+        }
+        Highlight[player].end();
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", cancelMarkHighlight__7cReplayi);
 #ifdef SKIP_ASM

@@ -4464,6 +4464,7 @@ wait__7cAppMan = 0x003209F0; //type:func
 getCurrentThreadId__7cAppMan = 0x00320A20; //type:func
 memlog2__Fi = 0x00320B68; //type:func
 getValue__6cInput12eInputStates = 0x00320BF0; //type:func
+getState__6cInput12eInputStates = 0x00320C48; //type:func
 init__9cInputMapi = 0x00320CA0; //type:func
 func_00320D50__9cInputMapPCc = 0x00320D50; //type:func
 loadMapFile__9cInputMapPCci = 0x00320DB0; //type:func
