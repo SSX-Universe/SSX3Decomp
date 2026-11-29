@@ -17,10 +17,30 @@
 #include "filesys.h"
 #include "shape.h"
 #include "stdio.h"
+#include "ui/uiengine.h"
+#include "visualfx/lightglow.h"
+#include "render/screentint.h"
 
-INCLUDE_ASM("main/loadscreens", func_00231C70);
+// Unnamed (its own _Unknown unit).
+void func_0036A020(cGraphicsMan* graphics);
 
-INCLUDE_ASM("main/loadscreens", func_00231CB0);
+INCLUDE_ASM("main/loadscreens", loseFocus__24cUnknownFadeScreen47D818);
+#ifdef SKIP_ASM
+int cUnknownFadeScreen47D818::loseFocus()
+{
+    if (TheAppMan->Unknown038 == 100.0f)
+        return cFadeScreen::loseFocus();
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("main/loadscreens", update__24cUnknownFadeScreen47D818);
+#ifdef SKIP_ASM
+void cUnknownFadeScreen47D818::update()
+{
+    cFadeScreen::update();
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", __11cFadeScreen);
 #ifdef SKIP_ASM
@@ -122,7 +142,15 @@ bool cPreStartScreen::render()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00232510);
+INCLUDE_ASM("main/loadscreens", loseFocus__15cPreStartScreen);
+#ifdef SKIP_ASM
+bool cPreStartScreen::loseFocus()
+{
+    if (progressivetimer < 0.75f)
+        return false;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", _$_15cInitLoadScreen);
 #ifdef SKIP_ASM
@@ -222,15 +250,73 @@ INCLUDE_ASM("main/loadscreens", _$_16cPreFELoadScreen);
 cPreFELoadScreen::~cPreFELoadScreen() {}
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_002327B0);
+INCLUDE_ASM("main/loadscreens", loseFocus__18cPreGameLoadScreen);
+#ifdef SKIP_ASM
+bool cPreGameLoadScreen::loseFocus()
+{
+    ending = true;
+    return SSXApp->getLoadIndicator()->istransparent();
+}
+#endif
 
-INCLUDE_ASM("main/loadscreens", func_002327E8);
+INCLUDE_ASM("main/loadscreens", loseFocus__16cPreFELoadScreen);
+#ifdef SKIP_ASM
+bool cPreFELoadScreen::loseFocus()
+{
+    ending = true;
+    return SSXApp->getLoadIndicator()->istransparent();
+}
+#endif
 
-INCLUDE_ASM("main/loadscreens", func_00232820);
+INCLUDE_ASM("main/loadscreens", render__18cPreGameLoadScreen);
+#ifdef SKIP_ASM
+bool cPreGameLoadScreen::render()
+{
+    bool drawn;
+    if (cGraphicsMan::TheGraphicsMan->IsRenderReady()) {
+        cGraphicsMan::TheGraphicsMan->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
+        SSXApp->getLoadIndicator()->render();
+        cGraphicsMan::TheGraphicsMan->DrawFrame();
+        drawn = true;
+    } else {
+        drawn = false;
+    }
+    return drawn;
+}
+#endif
 
-INCLUDE_ASM("main/loadscreens", func_002328A8);
+INCLUDE_ASM("main/loadscreens", render__16cPreFELoadScreen);
+#ifdef SKIP_ASM
+bool cPreFELoadScreen::render()
+{
+    bool drawn;
+    if (cGraphicsMan::TheGraphicsMan->IsRenderReady()) {
+        cGraphicsMan::TheGraphicsMan->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
+        SSXApp->getLoadIndicator()->render();
+        cGraphicsMan::TheGraphicsMan->DrawFrame();
+        drawn = true;
+    } else {
+        drawn = false;
+    }
+    return drawn;
+}
+#endif
 
-INCLUDE_ASM("main/loadscreens", func_00232930);
+INCLUDE_ASM("main/loadscreens", update__18cPreGameLoadScreen);
+#ifdef SKIP_ASM
+void cPreGameLoadScreen::update()
+{
+    SSXApp->getLoadIndicator()->update();
+    if (ending) {
+        SSXApp->getLoadIndicator()->fadeout();
+    } else {
+        SSXApp->getLoadIndicator()->fadein();
+    }
+    if (!SSXApp->isLoading()) {
+        SSXApp->setNextModule(new ("cGameLoadScreen", 0x100, 0) cGameLoadScreen);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", update__16cPreFELoadScreen);
 #ifdef SKIP_ASM
@@ -254,21 +340,71 @@ INCLUDE_ASM("main/loadscreens", __12cStartScreen16eStartScreenType);
 cStartScreen::cStartScreen(eStartScreenType type)
 {
     meStartScreen_type = type;
-    Unknown0C = 0;
+    mEngine = 0;
 }
 #endif
 
 INCLUDE_ASM("main/loadscreens", func_00232B28);
 
-INCLUDE_ASM("main/loadscreens", func_00232C98);
+INCLUDE_ASM("main/loadscreens", gainFocus__12cStartScreen);
+#ifdef SKIP_ASM
+void cStartScreen::gainFocus()
+{
+    cGraphicsMan::TheGraphicsMan->UploadTextures();
+    DisplayTicks = 0;
+    // Stored through references, as in cGameLoadScreen::gainFocus: retail stores the flags before it
+    // reloads the graphics manager.
+    int& fogEnable = cDepthFog::m_Enable;
+    int& tintEnable = cScreenTint::m_Enable;
+    int& glowEnable = cLightGlow::m_Enable;
+    fogEnable = false;
+    tintEnable = false;
+    glowEnable = false;
+    cGraphicsMan::TheGraphicsMan->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
+}
+#endif
 
-INCLUDE_ASM("main/loadscreens", func_00232CF8);
+INCLUDE_ASM("main/loadscreens", loseFocus__12cStartScreen);
+#ifdef SKIP_ASM
+int cStartScreen::loseFocus()
+{
+    return cFadeScreen::loseFocus();
+}
+#endif
 
-INCLUDE_ASM("main/loadscreens", func_00232D18);
+INCLUDE_ASM("main/loadscreens", update__12cStartScreen);
+#ifdef SKIP_ASM
+void cStartScreen::update()
+{
+    static_cast<cUnknownFadeScreen47D818*>(static_cast<cFadeScreen*>(this))->update();
+    mEngine->update();
+    DisplayTicks++;
+}
+#endif
 
-INCLUDE_ASM("main/loadscreens", func_00232D50);
+INCLUDE_ASM("main/loadscreens", purge__12cStartScreen);
+#ifdef SKIP_ASM
+void cStartScreen::purge()
+{
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual19();
+    delete mEngine;
+    mEngine = 0;
+    func_0036A020(cGraphicsMan::TheGraphicsMan);
+}
+#endif
 
-INCLUDE_ASM("main/loadscreens", func_00232DA8);
+INCLUDE_ASM("main/loadscreens", render__12cStartScreen);
+#ifdef SKIP_ASM
+bool cStartScreen::render()
+{
+    if (!cGraphicsMan::TheGraphicsMan->IsRenderReady())
+        return false;
+    if (!drawFade())
+        mEngine->render2D();
+    cGraphicsMan::TheGraphicsMan->DrawFrame();
+    return true;
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", func_00232E20);
 
@@ -325,13 +461,50 @@ void cGameLoadScreen::gainFocus()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_002332C8);
+INCLUDE_ASM("main/loadscreens", loseFocus__15cGameLoadScreen);
+#ifdef SKIP_ASM
+bool cGameLoadScreen::loseFocus()
+{
+    return cUnknownFadeScreen47D818::loseFocus() != 0;
+}
+#endif
 
-INCLUDE_ASM("main/loadscreens", func_002332E8);
+INCLUDE_ASM("main/loadscreens", purge__15cGameLoadScreen);
+#ifdef SKIP_ASM
+void cGameLoadScreen::purge()
+{
+    cGraphicsMan::TheGraphicsMan->UnknownVirtual19();
+    delete mEngine;
+    for (int i = 0; i < 2; i++) {
+        if (mTexID[i])
+            cGraphicsMan::TheGraphicsMan->RemoveTexture(mTexID[i]);
+    }
+    func_0036A020(cGraphicsMan::TheGraphicsMan);
+    cAudioInterface::bxAudio()->func_0028FA98(1.0f);
+}
+#endif
 
-INCLUDE_ASM("main/loadscreens", func_00233390);
+INCLUDE_ASM("main/loadscreens", render__15cGameLoadScreen);
+#ifdef SKIP_ASM
+bool cGameLoadScreen::render()
+{
+    if (!cGraphicsMan::TheGraphicsMan->IsRenderReady())
+        return false;
+    if (!drawFade())
+        mEngine->render2D();
+    cGraphicsMan::TheGraphicsMan->DrawFrame();
+    return true;
+}
+#endif
 
-INCLUDE_ASM("main/loadscreens", func_00233408);
+INCLUDE_ASM("main/loadscreens", update__15cGameLoadScreen);
+#ifdef SKIP_ASM
+void cGameLoadScreen::update()
+{
+    mEngine->update();
+    cUnknownFadeScreen47D818::update();
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", cFELoadScreen_load);
 

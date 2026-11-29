@@ -6,12 +6,26 @@
 #include "fe/fadescreen.h"
 #include "argb.h"
 
+class cUIEngine;
+
+// A fading screen that stays up while the application loads: the class whose vtable is at 0x0047D818, which
+// cGameLoadScreen and the other load screens' vtables build on. No name in the PSP or July 17 builds. Its
+// loseFocus (slot 4) and update (slot 6) wrap cFadeScreen's.
+class cUnknownFadeScreen47D818 : public cFadeScreen {
+public:
+    int loseFocus(); // cFadeScreen::loseFocus once the load is complete
+    void update();
+};
+
 // The loading screen shown before a game (retail vtable _vt$18cPreGameLoadScreen). Only the members used by decompiled code
 // are declared.
 class cPreGameLoadScreen : public cAppModule {
 public:
     cPreGameLoadScreen();
     virtual ~cPreGameLoadScreen();
+    bool loseFocus();
+    void update();
+    bool render();
 
     // vtable pointer at 0x0
     /* 0x4 */ bool ending;
@@ -23,18 +37,31 @@ public:
     cPreFELoadScreen();
     virtual ~cPreFELoadScreen();
     void update();
+    bool loseFocus();
+    bool render();
 
     // vtable pointer at 0x0
     /* 0x4 */ bool ending;
 };
 
-// The loading screen shown while the game loads. Only the members used by decompiled code are declared.
-class cGameLoadScreen : public cAppModule {
+// The loading screen shown while the game loads (retail vtable 0x0047D788). Only the members used by
+// decompiled code are declared. Size 0x18.
+class cGameLoadScreen : public cUnknownFadeScreen47D818 {
 public:
+    cGameLoadScreen()
+    {
+        mEngine = 0;
+        mTexID[0] = 0;
+        mTexID[1] = 0;
+    }
     void gainFocus();
     void loadTexture();
+    void purge();
+    bool loseFocus();
+    void update();
+    bool render();
 
-    /* 0x04 */ char Unknown04[0xC];
+    /* 0x0C */ cUIEngine* mEngine;
     /* 0x10 */ int mTexID[2];
 };
 
@@ -79,8 +106,13 @@ class cStartScreen : public cFadeScreen {
 public:
     cStartScreen(eStartScreenType type);
     virtual ~cStartScreen();
+    void purge();
+    int loseFocus();
+    void gainFocus();
+    void update();
+    bool render();
 
-    /* 0x0C */ int Unknown0C; // the ctor zeroes it
+    /* 0x0C */ cUIEngine* mEngine;
     /* 0x10 */ int SplashTexID;
     /* 0x14 */ int DisplayTicks;
     /* 0x18 */ eStartScreenType meStartScreen_type;
