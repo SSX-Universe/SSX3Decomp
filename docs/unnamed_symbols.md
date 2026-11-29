@@ -297,3 +297,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - replay: `0x00270E68` `cReplay::func_00270E68()`: calls func_00270F20, clears the save state at +0x638..+0x680 and sets +0x684 to 0xDEADBEEF; cFEMemCard::writeStart calls it before a replay is saved.
 - sound/ssxAudio: `func_00287410__9cSSXAudioi` sets controls 1, 8 and (outside WP ambience) 2 from a 0..11 setting; cFEMemCard::readDone passes iRadioBigVolume. `func_00287520__9cSSXAudioi` sets keVolumeControl_Character from iCharVolume. `func_00287558__9cSSXAudiob` turns control 2 on or off; readDone passes iUseDJSpeech.
 - `0x004A19B8` `D_004A19B8`: bool that cFEMemCard::callbackReadUpdate sets just before cBE::readFromData loads a replay file back end data.
+
+- `func_001E1090__18cUILocaleInterfaceb` (0x001E1090, _Unknown/func_001E1090): called by cUILocaleInterface::setDisplayMode with `mode == 2`.

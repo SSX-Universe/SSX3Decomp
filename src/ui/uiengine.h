@@ -59,6 +59,8 @@ public:
     virtual void setLanguage(char language);
     virtual unsigned short* getStringByHash(unsigned int hash);
     virtual unsigned short* getStringByIndex(unsigned int index);
+    // Unnamed (see docs/unnamed_symbols.md).
+    void func_001E1090(bool enable);
 
     /* 0x0 */ char mDisplayMode;
     /* 0x1 */ char mLanguage;
