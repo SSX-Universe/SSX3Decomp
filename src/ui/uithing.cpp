@@ -96,12 +96,13 @@ INCLUDE_ASM("ui/uithing", applyPivot__8cUIThingP8t3VectorRC8t3Vector);
 // and left/centre/right (0x8, 0x20).
 void cUIThing::applyPivot(t3Vector* pos, const t3Vector& size)
 {
-    unsigned int pivot = mAttr.mPivot;
+    unsigned char pivot = mAttr.mPivot;
     if ((pivot & 0x1) == 0)
     {
         if (pivot & 0x4)
         {
-            pos->y -= size.y;
+            float height = size.y;
+            pos->y -= height;
         }
         else
         {
