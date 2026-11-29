@@ -333,9 +333,27 @@ void cInSeq::RecyclePlayer(int playerID)
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00272A50);
+INCLUDE_ASM("inseq/inseq", RecycleAll__6cInSeq);
+#ifdef SKIP_ASM
+// RecyclePlayer relinks the node, so the next one is taken first.
+void cInSeq::RecycleAll()
+{
+    tScriptMainNode* node = mpScriptUsed;
+    while (node != 0) {
+        int playerID = node->index;
+        node = node->pNext;
+        RecyclePlayer(playerID);
+    }
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00272AA0);
+INCLUDE_ASM("inseq/inseq", Preview__6cInSeqiP10cInSeqComm);
+#ifdef SKIP_ASM
+void cInSeq::Preview(int playerID, cInSeqComm* comm)
+{
+    GetPlayer(playerID)->Preview(comm);
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Play__6cInSeqib);
 #ifdef SKIP_ASM
@@ -345,7 +363,15 @@ void cInSeq::Play(int playerID, bool loopScript)
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00272B00);
+INCLUDE_ASM("inseq/inseq", PlayAll__6cInSeqb);
+#ifdef SKIP_ASM
+void cInSeq::PlayAll(bool loopScript)
+{
+    for (tScriptMainNode* node = mpScriptUsed; node != 0; node = node->pNext) {
+        Play(node->index, loopScript);
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Stop__6cInSeqi);
 #ifdef SKIP_ASM
@@ -355,15 +381,51 @@ void cInSeq::Stop(int playerID)
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00272B80);
+INCLUDE_ASM("inseq/inseq", StopAll__6cInSeq);
+#ifdef SKIP_ASM
+void cInSeq::StopAll()
+{
+    for (tScriptMainNode* node = mpScriptUsed; node != 0; node = node->pNext) {
+        Stop(node->index);
+    }
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00272BD0);
+INCLUDE_ASM("inseq/inseq", Pause__6cInSeqi);
+#ifdef SKIP_ASM
+void cInSeq::Pause(int playerID)
+{
+    GetPlayer(playerID)->Pause();
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00272BF8);
+INCLUDE_ASM("inseq/inseq", PauseAll__6cInSeq);
+#ifdef SKIP_ASM
+void cInSeq::PauseAll()
+{
+    for (tScriptMainNode* node = mpScriptUsed; node != 0; node = node->pNext) {
+        Pause(node->index);
+    }
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00272C48);
+INCLUDE_ASM("inseq/inseq", Resume__6cInSeqi);
+#ifdef SKIP_ASM
+void cInSeq::Resume(int playerID)
+{
+    GetPlayer(playerID)->Resume();
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00272C70);
+INCLUDE_ASM("inseq/inseq", ResumeAll__6cInSeq);
+#ifdef SKIP_ASM
+void cInSeq::ResumeAll()
+{
+    for (tScriptMainNode* node = mpScriptUsed; node != 0; node = node->pNext) {
+        Resume(node->index);
+    }
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetPlayer__6cInSeqi);
 #ifdef SKIP_ASM
@@ -375,11 +437,29 @@ cScriptPlayerMain* cInSeq::GetPlayer(int playerID)
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00272CE0);
+INCLUDE_ASM("inseq/inseq", GetScriptDataProjectID__6cInSeqPCc);
+#ifdef SKIP_ASM
+unsigned int cInSeq::GetScriptDataProjectID(const char* pData)
+{
+    return cScriptPlayerMain::GetProjectID(pData);
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00272D00);
+INCLUDE_ASM("inseq/inseq", GetScriptDataSize__6cInSeqPCc);
+#ifdef SKIP_ASM
+unsigned int cInSeq::GetScriptDataSize(const char* pData)
+{
+    return cScriptPlayerMain::GetDataSize(pData);
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00272D20);
+INCLUDE_ASM("inseq/inseq", GetScriptDataNumEntities__6cInSeqPCc);
+#ifdef SKIP_ASM
+int cInSeq::GetScriptDataNumEntities(const char* pData)
+{
+    return cScriptPlayerMain::GetNumEntities(pData);
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00272D40);
 
@@ -1083,13 +1163,32 @@ void cScriptPlayerMain::Play(bool loopScript)
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00274860);
+INCLUDE_ASM("inseq/inseq", SetLoop__17cScriptPlayerMainb);
+#ifdef SKIP_ASM
+void cScriptPlayerMain::SetLoop(bool loopScript)
+{
+    mLoopScript = loopScript;
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00274868);
+INCLUDE_ASM("inseq/inseq", Preview__17cScriptPlayerMainP10cInSeqComm);
 
-INCLUDE_ASM("inseq/inseq", func_002748F8);
+INCLUDE_ASM("inseq/inseq", GoToFrame__17cScriptPlayerMaini);
+#ifdef SKIP_ASM
+void cScriptPlayerMain::GoToFrame(int frame)
+{
+    mJumpFrame = frame;
+    mNumSteps = 0;
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00274908);
+INCLUDE_ASM("inseq/inseq", StepNextFrame__17cScriptPlayerMain);
+#ifdef SKIP_ASM
+void cScriptPlayerMain::StepNextFrame()
+{
+    mNumSteps++;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", Stop__17cScriptPlayerMain);
 #ifdef SKIP_ASM
@@ -1175,9 +1274,21 @@ const char* cScriptPlayerMain::GetHeader(const char* pData)
 }
 #endif
 
-INCLUDE_ASM("inseq/inseq", func_00274C58);
+INCLUDE_ASM("inseq/inseq", GetProjectID__17cScriptPlayerMainPCc);
+#ifdef SKIP_ASM
+unsigned int cScriptPlayerMain::GetProjectID(const char* pData)
+{
+    return reinterpret_cast<const tInSeqScriptHeader*>(pData)->projectID;
+}
+#endif
 
-INCLUDE_ASM("inseq/inseq", func_00274C60);
+INCLUDE_ASM("inseq/inseq", GetDataSize__17cScriptPlayerMainPCc);
+#ifdef SKIP_ASM
+unsigned int cScriptPlayerMain::GetDataSize(const char* pData)
+{
+    return reinterpret_cast<const tInSeqScriptHeader*>(pData)->size;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", GetNumEntities__17cScriptPlayerMainPCc);
 #ifdef SKIP_ASM

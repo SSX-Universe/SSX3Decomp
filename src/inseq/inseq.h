@@ -55,6 +55,19 @@ public:
     void Play(int playerID, bool loopScript);
     void Stop(int playerID);
     cScriptPlayerMain* GetPlayer(int playerID);
+    // The "All" forms run on every script in use.
+    void RecycleAll();
+    void Preview(int playerID, cInSeqComm* comm);
+    void PlayAll(bool loopScript);
+    void StopAll();
+    void Pause(int playerID);
+    void PauseAll();
+    void Resume(int playerID);
+    void ResumeAll();
+    // These read raw script data.
+    static unsigned int GetScriptDataProjectID(const char* pData);
+    static unsigned int GetScriptDataSize(const char* pData);
+    static int GetScriptDataNumEntities(const char* pData);
     cInSeqComm* GetInSeqCommInterface() { return mpCommInterface; }
 
     /* 0x00 */ cInSeqComm* mpCommInterface;

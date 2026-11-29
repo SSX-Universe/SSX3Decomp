@@ -27,6 +27,13 @@ public:
     // The script's own header inside raw script data, or null if the sequence header is shorter than 13 bytes.
     static const char* GetHeader(const char* pData);
     static int GetNumEntities(const char* pData);
+    static unsigned int GetProjectID(const char* pData);
+    static unsigned int GetDataSize(const char* pData);
+    void SetLoop(bool loopScript);
+    // Plays the script from the start up to its jump frame with comm as the temporary interface.
+    void Preview(cInSeqComm* comm);
+    void GoToFrame(int frame);
+    void StepNextFrame();
     void DeInit();
     void Pause();
     void SetPlaySpeed(float speed);
