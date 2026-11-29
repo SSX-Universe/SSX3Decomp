@@ -41,6 +41,7 @@ public:
 // The radio song-request screen. Members from the PSP build (mCharID at 0x48, mSongOrder[64], mNumSongs).
 class cFEStateRequestLine : public cFEState {
 public:
+    cFEStateRequestLine(cUIEngine* engine, char userNum, bool inStore);
     virtual ~cFEStateRequestLine();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
@@ -49,8 +50,11 @@ public:
     void updateCurrentlyPlaying();
     int getSongCost(int songIndex);
     bool onGainTransition(bool bFirstTime);
+    void onWidgetCreate(cUIThing* widget);
+    void onWidgetEvent(cUIThing* widget, unsigned int event);
     void updatePlayListSongTitles();
     const char* getSongTitle(int song);
+    const char* getSongArtist(int song);
     void updatePlayListCheckMarks();
     void updatePlayListArrows();
     void updatePlayListCounter();
@@ -76,15 +80,17 @@ public:
     int countBits(unsigned long bits);
     void generatePlayList();
     int isOnlySongInPlaylist(int song) const { return (mPlaylist & ~(1UL << song)) == 0; }
-    int isSongSelected(int song) const { return (mPlaylist >> song) & 1; }
-    int isSongOwned(int song) const { return (mOwnedSong >> song) & 1; }
+    bool isSongSelected(int song) const { return (mPlaylist & (1UL << song)) != 0; }
+    bool isSongOwned(int song) const { return (mOwnedSong & (1UL << song)) != 0; }
     void ownSong(int song) { mOwnedSong |= 1UL << song; }
     void selectSong(int song) { mPlaylist |= 1UL << song; }
     int getNumOwnedSongs() const
     {
+        // The PSP build calls countBits(mOwnedSong); the copy stands for its by-value argument.
+        unsigned long bits = mOwnedSong;
         int num = 0;
         for (int i = 0; i < 64; i++) {
-            num += (mOwnedSong >> i) & 1;
+            num += (bits >> i) & 1;
         }
         return num;
     }
@@ -101,9 +107,12 @@ public:
     /* 0x170 */ cUIMenu* mpRadioMenu;
     /* 0x174 */ cUIText* mpSongTitles[8];
     /* 0x194 */ cUIIcon* mpCheckMarks[8];
-    /* 0x1B4 */ char Unknown1B4[0x8];
+    /* 0x1B4 */ cUIText* mpCurSongTitle;
+    /* 0x1B8 */ cUIText* mpCurSongArtist;
     /* 0x1BC */ cUIThing* mpFreeSongMarker[6]; // cUIIcon in the PSP build
-    /* 0x1D4 */ char Unknown1D4[0xC];
+    /* 0x1D4 */ cUIText* mpArtist;
+    /* 0x1D8 */ cUIText* mpCost;
+    /* 0x1DC */ cUIText* mpCostText;
     /* 0x1E0 */ cUIText* mpCash;
     /* 0x1E4 */ cUIText* mpNumSongs;
     /* 0x1E8 */ cUIText* mpHelpText;

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,430 | 42.56% |
+| Matching | 6,436 | 42.60% |
 | Partial | 96 | 0.64% |
-| Not started | 8,581 | 56.80% |
+| Not started | 8,575 | 56.76% |
 | **Total** | **15,107** | |
 
-Code matched: 754,168 of 3,330,556 bytes (22.64%).
+Code matched: 757,392 of 3,330,556 bytes (22.74%).
 
 ## Per-file summary
 
@@ -75,6 +75,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/icepick/worldtriggermanager` | 33 | 0 | 7 | 40 |
 | `animation/animsequencer` | 32 | 0 | 6 | 38 |
 | `fe/debugfe` | 30 | 2 | 21 | 53 |
+| `fe/festatebigradio` | 29 | 3 | 2 | 34 |
 | `network/gamecomm` | 31 | 0 | 6 | 37 |
 | `object/instancenode` | 30 | 1 | 6 | 37 |
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
@@ -87,7 +88,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiscreen` | 28 | 0 | 10 | 38 |
 | `fe/festateoptions` | 27 | 0 | 33 | 60 |
 | `bx/dlmall` | 26 | 0 | 5 | 31 |
-| `fe/festatebigradio` | 23 | 3 | 8 | 34 |
 | `main/game` | 26 | 0 | 11 | 37 |
 | `object/splinemodifier` | 22 | 4 | 3 | 29 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
@@ -26056,7 +26056,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatebigradio`
 
-23 matching, 3 partial, 8 not started (34 total)
+29 matching, 3 partial, 2 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26067,14 +26067,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRequestLine::updatePlayListSongTitles` | Matching | 100.00% | 216 |
 | `cFEStateRequestLine::updateCash` | Matching | 100.00% | 64 |
 | `cFEStateRequestLine::buySong(int)` | Matching | 100.00% | 176 |
+| `cFEStateRequestLine::getSongTitle(int)` | Matching | 100.00% | 48 |
+| `cFEStateRequestLine::getSongArtist(int)` | Matching | 100.00% | 48 |
 | `cFEStateRequestLine::getSongCost(int)` | Matching | 100.00% | 8 |
 | `cFEStateRequestLine::showBuyPopup(int)` | Matching | 99.84% | 256 |
+| `cFEStateRequestLine::updateCurrentlyPlaying` | Matching | 99.75% | 680 |
 | `cFEStateAudioOptions::onDestroyScreen` | Matching | 99.66% | 128 |
 | `cFEStateRequestLine::onDestroyScreen` | Matching | 99.66% | 128 |
 | `cFEStateAudioOptions::onCreateScreen` | Matching | 99.45% | 224 |
 | `cFEStateRequestLine::onCreateScreen` | Matching | 99.40% | 208 |
+| `cFEStateRequestLine::onWidgetCreate(cUIThing *)` | Matching | 99.37% | 1384 |
 | `cFEStateRequestLine::updateHelpText(int)` | Matching | 99.27% | 328 |
 | `cFEStateAudioOptions::onWidgetCreate(cUIThing *)` | Matching | 99.13% | 416 |
+| `cFEStateRequestLine::cFEStateRequestLine(cUIEngine *, char, bool)` | Matching | 98.97% | 544 |
+| `cFEStateRequestLine::updateHilightedSongInfo(int)` | Matching | 98.92% | 520 |
 | `cFEStateAudioOptions::cFEStateAudioOptions(cUIEngine *, char, bool)` | Matching | 98.49% | 344 |
 | `cFEStateRequestLine::updateFreeSongMarkers` | Matching | 98.21% | 224 |
 | `cFEStateAudioOptions::onGainTransition(bool)` | Matching | 98.08% | 208 |
