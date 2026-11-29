@@ -546,11 +546,11 @@ bool cBERewardInterface::isVideoOwned(int profile, int character, int index) con
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", isSongOwned__C18cBERewardInterfaceiii);
+INCLUDE_ASM("be/beintreward", func_00157EA0__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
-// Named by its place between isVideoOwned and isCheatCharOwned. Retail tests the bits at 0xF78, which
-// getPlayList returns, not the owned bits that buySong sets.
-bool cBERewardInterface::isSongOwned(int profile, int character, int song) const
+// Sits between isVideoOwned and isCheatCharOwned, where isSongOwned would go, but it tests the bits at 0xF78
+// (what getPlayList returns), not the owned bits that buySong sets, so it keeps a placeholder name.
+bool cBERewardInterface::func_00157EA0(int profile, int character, int song) const
 {
     cBEProfileLib& record = cBELibrary::getCareer(profile, character);
     return (*reinterpret_cast<unsigned long*>(record.UnknownF78) >> song) & 1;

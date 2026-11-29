@@ -24926,7 +24926,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBERewardInterface::getNumOwnedVideos(int, int) const` | Matching | 95.83% | 96 |
 | `cBERewardInterface::getTrophy(int, int) const` | Matching | 95.00% | 80 |
 | `cBERewardInterface::markRewardOwned(int, char *) const` | Matching | 93.75% | 64 |
-| `cBERewardInterface::isSongOwned(int, int, int) const` | Matching | 93.75% | 64 |
+| `cBERewardInterface::func_00157EA0(int, int, int) const` | Matching | 93.75% | 64 |
 | `cBERewardInterface::getThis` | Partial | 93.00% | 80 |
 | `cBERewardInterface::isRewardOwned(int, char const *) const` | Matching | 92.86% | 56 |
 | `cBERewardInterface::isBetterMedal(eBEMedalID, eBEMedalID) const` | Matching | 91.67% | 48 |

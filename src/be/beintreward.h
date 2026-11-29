@@ -61,7 +61,7 @@ public:
     bool isConceptArtOwned(int profile, int character, int index) const;
     bool isToyOwned(int profile, int character, int index) const;
     bool isVideoOwned(int profile, int character, int index) const;
-    bool isSongOwned(int profile, int character, int song) const;
+    bool func_00157EA0(int profile, int character, int song) const; // tests the 0xF78 play-list bits
     bool isCheatCharOwned(int profile, int character, int cheatChar) const;
     int buyReward(int profile, int character, int kind, int index, bool charge) const;
     int buyVideo(int profile, int character, int video, bool charge) const;
