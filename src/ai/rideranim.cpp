@@ -279,6 +279,59 @@ int cRiderAnim::onUpdateASYNC_PREWIND(cAnimSequencer* sequencer, cAnimSequence* 
 #endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_AIR_ADJ__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
+#ifdef SKIP_ASM
+// 96.90%: same behaviour; the clamp's registers differ (see docs/problematic_functions.md).
+// Mid-air adjustments: each air adjust sequence layers its own animation (the IDs have no PSP names) over the
+// base pose, weighted by the stronger of the two air adjust sliders.
+int cRiderAnim::onUpdateASYNC_AIR_ADJ(cAnimSequencer* sequencer, cAnimSequence* sequence, float time)
+{
+    int anim = 0xA5;
+    switch (sequence->SequenceID) {
+    case 0x129:
+        anim = 0xA5;
+        break;
+    case 0x12A:
+        anim = 0xAB;
+        break;
+    case 0x12B:
+        anim = 0xA8;
+        break;
+    case 0x12C:
+        anim = 0xAC;
+        break;
+    case 0x12D:
+        anim = 0xA6;
+        break;
+    case 0x12E:
+        anim = 0xAA;
+        break;
+    case 0x12F:
+        anim = 0xA7;
+        break;
+    case 0x130:
+        anim = 0xA9;
+        break;
+    }
+    sequence->setSubAnim(1, cGameAnimMap::TheGameAnimMap->getMap(static_cast<tGameAnimDataID>(anim)));
+    sequence->setSubAnimType(1, cAnimSequence::kSequenceLoop);
+    float rotLR = EA::Math::fAbs(Rider->AirAdjRotLR.Value);
+    float rotFB = EA::Math::fAbs(Rider->AirAdjRotFB.Value);
+    float amount = rotFB < rotLR ? rotLR : rotFB;
+    float one = 1.0f;
+    amount = bracket(0.0f, amount, one);
+    float weight = amount * 0.75f + 0.25f;
+    sequence->setSubAnimWeight(0, one - weight);
+    sequence->setSubAnimWeight(1, weight);
+    sequence->setSubAnimTime(0, amount * sequence->getTotalTime(0));
+    float timeStep = time * (1.0f / 60.0f);
+    sequence->updateSubAnim(1, timeStep);
+    if (sequence->updateWeight(timeStep)) {
+        sequencer->expire(sequence);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("ai/rideranim", onUpdateASYNC_AIR_CYC__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 #ifdef SKIP_ASM
