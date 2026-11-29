@@ -39,6 +39,7 @@ public:
 // Race events. Size 0xD0.
 class cGMRaceHandler : public cGameModeHandler {
 public:
+    virtual ~cGMRaceHandler();
     virtual void riderGateHit(int aiIndex, int gate);
     virtual void writeToReplayFrame(cReplayFramePtr* frame);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);

@@ -281,6 +281,9 @@ cGMFreestyleHandler::~cGMFreestyleHandler() {}
 #endif
 
 INCLUDE_ASM("main/gamerender", _$_14cGMRaceHandler);
+#ifdef SKIP_ASM
+cGMRaceHandler::~cGMRaceHandler() {}
+#endif
 
 INCLUDE_ASM("main/gamerender", func_002445C0);
 
