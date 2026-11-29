@@ -119,9 +119,9 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A81F0);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A83D8);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8500);
+INCLUDE_ASM("fe/festatenetaccount", __18cUnknownFEStateNetP9cUIEngineP8cUIState);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A85D0);
+INCLUDE_ASM("fe/festatenetaccount", _$_18cUnknownFEStateNet);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A86E8);
 
@@ -130,19 +130,19 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A8768__Fv);
 void func_001A8768() {}
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8770);
+INCLUDE_ASM("fe/festatenetaccount", onUpdate__18cUnknownFEStateNet);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A87D0);
+INCLUDE_ASM("fe/festatenetaccount", onGainFocus__18cUnknownFEStateNetP8cUIState);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8828);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8830);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8918);
+INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__18cUnknownFEStateNetP8cUIThingUi);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A89B0);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8A40);
+INCLUDE_ASM("fe/festatenetaccount", func_001A8A40__18cUnknownFEStateNetP8cUIState);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8AE8);
 
@@ -183,7 +183,7 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A9668);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9710);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A97B8);
+INCLUDE_ASM("fe/festatenetaccount", onPopupEvent__18cUnknownFEStateNetP8cUIStateUi);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9890);
 
@@ -237,7 +237,7 @@ INCLUDE_ASM("fe/festatenetaccount", func_001ABED8);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001ABF70);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001ABFA8);
+INCLUDE_ASM("fe/festatenetaccount", onCreateScreen__18cUnknownFEStateNet);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AC010);
 
