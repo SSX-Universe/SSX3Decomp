@@ -4,6 +4,8 @@
 #include "common.h"
 #include "object/animobject.h"
 
+class cBxReplayFrame;
+
 // An object animation applied as a delta.
 class cAnimDeltaNode : public cAnimObjectNode {
 public:
@@ -11,6 +13,7 @@ public:
     virtual ~cAnimDeltaNode();
     virtual void* getNodeState();
     virtual void signal(int signal, float value);
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x6C */ float Delta;
 };
