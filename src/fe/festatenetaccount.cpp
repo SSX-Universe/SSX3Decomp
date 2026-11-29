@@ -149,9 +149,9 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A8A40__18cUnknownFEStateNetP8cUIStat
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8AE8);
 
-INCLUDE_ASM("fe/festatenetaccount", handleEvent__16cFEStateChatRoomiPv);
+INCLUDE_ASM("fe/festatenetaccount", handleEvent__18cUnknownFEStateNetiPv);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A8E40);
+INCLUDE_ASM("fe/festatenetaccount", func_001A8E40__18cUnknownFEStateNetiPv);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8F98);
 

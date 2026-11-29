@@ -15,6 +15,7 @@ public:
     static void func_00260F80();
     bool func_00261460(); // nonzero 0xC8 and 0xE0 with 0xD8 not 1 (unnamed)
     void func_002613C8(); // unnamed
+    void func_00261408(); // unnamed; resets the buddy connection state (func_00262768, func_00261530)
     void onBuddySend(BuddyApiMsgT* msg);
     void onconnect(BuddyApiMsgT* msg);
     void onrosterupdate(BuddyApiMsgT* msg);
