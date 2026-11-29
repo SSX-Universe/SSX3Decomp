@@ -209,6 +209,9 @@ struct tVideoDB {
 
 class cSSXScriptEngine;
 
+// PSP name; its values are not known yet, so callers use the numbers.
+enum eNISStartSituation { keNISStartSituation_Unknown = 0 };
+
 // Script categories (PSP values; the PS2 transport sequences use the same 12-14 and 18-20).
 enum eSSXScriptCategory {
     keSSXScriptCategory_wcentryfirsttimearrive = 0,
@@ -456,6 +459,7 @@ public:
     bool EndTransportSequence();
     void DeInitOnce();
     cRider* GetSubjectRider(int role, cScriptPlayerMain* player);
+    void AppendStartSequence(eNISStartSituation situation);
     void InitOnce();
     void SyncLoadScriptBank(int bankNum, const char* pFilename, int memFlags, int dataIdentifier, char* pMem, int memSize);
     void OnAttachData(const char* name, void* data, int size, void*& userData1, void*& userData2);

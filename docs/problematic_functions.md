@@ -602,3 +602,8 @@ the shared 1.0f in fs1 and the old Pitch in fs3. Ours uses fs1, fs3 and fs2, whi
 first calcLookVectorFromPitchAndHeading call.
 Tried: int or bool `up`, ternaries (92%), the declaration and assignment order, the old Pitch declared first, the limit
 computed early (90%), the blend terms reversed, the clamp as its own inline (94.4%), and the angle inline vs. written out.
+
+## scripter/ssxscriptengine: `SetupNextScript__8tNISListib` (97.4%)
+
+Only the registers differ: retail keeps `this` in s2 and the loop index in s1, our build swaps them. Declaring
+the index before or inside the loop didn't change it.
