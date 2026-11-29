@@ -186,6 +186,51 @@ void cAnimObjectNode::expire(const bool runScript)
 #endif
 
 INCLUDE_ASM("object/animobject", signal__15cAnimObjectNodeif);
+#ifdef SKIP_ASM
+// Signals 100-105 control the animation (times are in frames at 30 a second); the rest go to cMoveNode.
+void cAnimObjectNode::signal(int signal, float value)
+{
+    if (signal == 100) {
+        Delay = static_cast<int>(value * TheAppMan->TimerHz);
+    } else if (signal == 101) {
+        value *= 1.0f / 30.0f;
+        if (value >= FromTime && value <= ToTime) {
+            CurrTime = value;
+        }
+    } else if (signal == 102) {
+        value *= 1.0f / 30.0f;
+        AnimSpeed = ticks2secs(value);
+    } else if (signal == 103) {
+        value *= 1.0f / 30.0f;
+        if (value > Instance->m_pModel->m_fAnimTime) {
+            value = Instance->m_pModel->m_fAnimTime;
+        }
+        if (value < 0.0f) {
+            value = 0.0f;
+        }
+        ToTime = value;
+        if (value < CurrTime) {
+            CurrTime = value;
+        }
+    } else if (signal == 104) {
+        value *= 1.0f / 30.0f;
+        if (value > Instance->m_pModel->m_fAnimTime) {
+            value = Instance->m_pModel->m_fAnimTime;
+        }
+        if (value < 0.0f) {
+            value = 0.0f;
+        }
+        FromTime = value;
+        if (CurrTime < value) {
+            CurrTime = value;
+        }
+    } else if (signal == 105) {
+        AnimType = 0;
+    } else {
+        cMoveNode::signal(signal, value);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/animobject", writeToReplayFrame__15cAnimObjectNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
