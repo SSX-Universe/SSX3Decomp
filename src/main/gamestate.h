@@ -31,6 +31,7 @@ public:
 class cGFGateState : public cGameState {
 public:
     virtual ~cGFGateState();
+    virtual void update();
     // Runs the current location's world script function, if it has one.
     // The mangled name takes an argument the PS2 body doesn't use.
     void gainFocus(int unused);
