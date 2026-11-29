@@ -29,6 +29,12 @@ struct tUnknownMemCardFile {
     /* 0x76 */ char Unknown76[0x2];
 };
 
+// A libmc directory entry (sceMcTblGetDir). Size 0x40.
+struct tUnknownMemCardDirEntry {
+    /* 0x00 */ char Unknown00[0x20];
+    /* 0x20 */ char Name[0x20];
+};
+
 // The PS2 memory card device. Only the members used by decompiled code are declared.
 class cPS2MemCard : public cMemCard {
 public:
@@ -45,6 +51,9 @@ public:
     virtual bool IsBusy();
     virtual void CleanUp();
     virtual int GetNumFiles();
+    virtual void GetTitleString(int slot, unsigned short* title);
+    virtual void GetFileDate(int slot, unsigned short* date);
+    virtual void GetFileTime(int slot, unsigned short* time);
     virtual int GetLastSavedFile();
     virtual int GetDataSize();
     virtual void SetDataSize(int size);
@@ -64,6 +73,7 @@ public:
     virtual void StartFileSlotWrite(const char* name, char* data, int size);
     virtual void StartFileSlotWrite(const unsigned short* name, char* data, int size);
     virtual void StartFileSlotWrite(int slot, char* data, int size);
+    virtual void SetFileSlotInfo(const char* name, int unknown);
     virtual void SetBrokenFile(int slot);
     virtual void WriteData(char* data, int size);
     virtual int IsWriteWaiting();
@@ -99,6 +109,24 @@ public:
     virtual bool DidErrorOccur();
     virtual bool FileExistsError();
 
+    void func_002C4290(int slot);
+    void func_002C4410();
+    void func_002C5250();
+    void func_002C52D8();
+    void func_002C5570(int slot);
+    bool func_002C63E8(int result);
+    void func_002C67E8(int device);
+    void func_002C6810(const char* dir);
+    void func_002C68C8(int index, char* name);
+    void func_002C6968(const char* path, int mode);
+    void func_002C6A08();
+    void func_002C6A60(int unknown1, int unknown2);
+    void func_002C6AE0();
+    void func_002C6B50(char* data, int size);
+    void func_002C6BD0(char* data, int size);
+    void func_002C6C50(const char* path, int size);
+    void func_002C6CE0(const char* path);
+    void func_002C6280();
     void func_002C4788(const char* name, char* data, int size); // starts reading the named file
     void func_002C48C0(int state); // runs the card state machine from this state
     int func_002C51D0(int device); // the device's error result, or -10
@@ -119,11 +147,14 @@ public:
     /* 0x0024 */ int SaveDataSize;
     /* 0x0028 */ int Unknown0028;
     /* 0x002C */ char* TransferData;
-    /* 0x0030 */ char Unknown0030[0x10];
+    /* 0x0030 */ char Unknown0030[0xC];
+    /* 0x003C */ int Unknown003C;
     /* 0x0040 */ int Unknown0040; // non-zero while a card operation is running
     /* 0x0044 */ int ReadFailed;
     /* 0x0048 */ int WriteFailed;
-    /* 0x004C */ char Unknown004C[0xC];
+    /* 0x004C */ int Unknown004C;
+    /* 0x0050 */ int Unknown0050;
+    /* 0x0054 */ int Unknown0054;
     /* 0x0058 */ char TitleString[0x21];
     /* 0x0079 */ char Unknown0079[0x40];
     /* 0x00B9 */ char FileName[0x40];
@@ -132,9 +163,16 @@ public:
     /* 0x0179 */ char Unknown0179[0x3];
     /* 0x017C */ tUnknownMemCardDevice Devices[2];
     /* 0x01A4 */ tUnknownMemCardFile Files[6];
-    /* 0x0474 */ char Unknown0474[0x1C];
-    /* 0x0490 */ int FileSize; // in the libmc directory entry at 0x480
-    /* 0x0494 */ char Unknown0494[0x106C]; // size 0x1500 (CreateInstance allocates that much)
+    /* 0x0474 */ char Unknown0474[0xC];
+    /* 0x0480 */ char Unknown0480[0x10]; // a libmc directory entry, filled by sceMcGetDir
+    /* 0x0490 */ int FileSize;           // its FileSizeByte
+    /* 0x0494 */ char Unknown0494[0x2C];
+    /* 0x04C0 */ tUnknownMemCardDirEntry DirEntries[0x40];
+    /* 0x14C0 */ char ProductCode[0x20];
+    /* 0x14E0 */ int Unknown14E0;
+    /* 0x14E4 */ int Unknown14E4;
+    /* 0x14E8 */ int Unknown14E8;
+    /* 0x14EC */ char Unknown14EC[0x14]; // size 0x1500 (CreateInstance allocates that much)
 };
 
 #endif /* UTIL_BXPS2MEMCARD_H */
