@@ -116,13 +116,26 @@ public:
     virtual bool DidErrorOccur();
     virtual bool FileExistsError();
 
+    void func_002C4210();
     void func_002C4290(int slot);
+    void func_002C42B0();
+    void func_002C4388();
+    int func_002C50E0();
     void func_002C4410();
     void func_002C5250();
     void func_002C52D8();
     void func_002C5570(int slot);
     bool func_002C63E8(int result);
     void func_002C67E8(int device);
+    void func_002C6848();
+    void func_002C69A0();
+    void func_002C6A28();
+    void func_002C6A88();
+    void func_002C6B00();
+    void func_002C6B78();
+    void func_002C6BF8();
+    void func_002C6C88();
+    void func_002C6D18();
     void func_002C6810(const char* dir);
     void func_002C68C8(int index, char* name);
     void func_002C6968(const char* path, int mode);
