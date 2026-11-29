@@ -34,6 +34,70 @@ cUVScrollModifier::cUVScrollModifier(cBxReplayFrame* frame)
 #endif
 
 INCLUDE_ASM("object/uvscrollmodifier", update__17cUVScrollModifier);
+#ifdef SKIP_ASM
+void cUVScrollModifier::update()
+{
+    if (TimeOn > 0.0f || TimeOff > 0.0f) {
+        Time += 1.0f / cAppMan::getAppMan()->getTimerHz();
+        if (On) {
+            if (AngVel != 0.0f) {
+                Angle += AngVel;
+                // Retail compares with +2pi both ways (probably meant -2pi).
+                if (AngVel >= 2.0f * EA::Math::kPi) {
+                    AngVel -= 2.0f * EA::Math::kPi;
+                } else if (AngVel <= 2.0f * EA::Math::kPi) {
+                    AngVel += 2.0f * EA::Math::kPi;
+                }
+            }
+            if (Time >= TimeOn) {
+                Time = 0.0f;
+                if (Time < TimeOff) {
+                    On = false;
+                }
+                if (Type == 2 || Type == 6) {
+                    UVScroll = -UVScroll;
+                }
+            }
+            if (On) {
+                if (Type == 6) {
+                    // The speed ramps up to the middle of the on time and back down.
+                    if (UVScroll.x < 0.0f) {
+                        if (Time < TimeOn * 0.5f) {
+                            UV += UVScroll * Time * (1.0f / TimeOn);
+                        } else {
+                            UV += UVScroll * (TimeOn - Time) * (1.0f / TimeOn);
+                        }
+                    } else {
+                        float left = TimeOn - Time;
+                        if (left < TimeOn * 0.5f) {
+                            UV += UVScroll * left * (1.0f / TimeOn);
+                        } else {
+                            UV += UVScroll * (TimeOn - left) * (1.0f / TimeOn);
+                        }
+                    }
+                } else {
+                    UV += UVScroll;
+                }
+                if (UV.x > 1.0f) {
+                    UV.x -= 1.0f;
+                } else if (UV.x < -1.0f) {
+                    UV.x += 1.0f;
+                }
+                if (UV.y > 1.0f) {
+                    UV.y -= 1.0f;
+                } else if (UV.y < -1.0f) {
+                    UV.y += 1.0f;
+                }
+            }
+        } else if (TimeOff <= Time) {
+            Time = 0.0f;
+            if (TimeOn > 0.0f) {
+                On = true;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/uvscrollmodifier", signal__17cUVScrollModifierif);
 #ifdef SKIP_ASM
