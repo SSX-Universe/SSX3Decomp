@@ -567,6 +567,15 @@ void cGameComm::sendPauseCmd(bool pause)
 #endif
 
 INCLUDE_ASM("network/gamecomm", func_00258870__9cGameCommii);
+#ifdef SKIP_ASM
+// Sets the countdown. Without flags, it is left alone while a pause menu is up before the start gate.
+void cGameComm::func_00258870(int ticks, int flags)
+{
+    if (flags || (!mPauseMenu[1] && !mPauseMenu[0]) || mGameStartGate) {
+        Unknown094 = ticks;
+    }
+}
+#endif
 
 INCLUDE_ASM("network/gamecomm", setUnPauseTimer__9cGameComm);
 #ifdef SKIP_ASM
