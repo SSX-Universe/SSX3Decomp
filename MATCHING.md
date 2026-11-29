@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,127 | 27.32% |
+| Matching | 4,139 | 27.40% |
 | Partial | 82 | 0.54% |
-| Not started | 10,898 | 72.14% |
+| Not started | 10,886 | 72.06% |
 | **Total** | **15,107** | |
 
-Code matched: 448,800 of 3,330,556 bytes (13.48%).
+Code matched: 449,296 of 3,330,556 bytes (13.49%).
 
 ## Per-file summary
 
@@ -247,7 +247,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/bxtree` | 1 | 1 | 2 | 4 |
 | `intersect/intersect` | 2 | 0 | 9 | 11 |
 | `luno/lunovm` | 2 | 0 | 4 | 6 |
+| `main/aivisualeffectsmenu` | 2 | 0 | 10 | 12 |
 | `main/inputsync` | 2 | 0 | 1 | 3 |
+| `main/visualeffectsmenu` | 2 | 0 | 78 | 80 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
 | `object/flexbridgenode` | 0 | 2 | 2 | 4 |
 | `object/meshanimnode` | 2 | 0 | 7 | 9 |
@@ -317,6 +319,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cBXLoadIndicator_DeInit` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBXLoadIndicator_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBXString_cBXString` | 1 | 0 | 0 | 1 |
+| `_Unknown/cBezierMan_construct` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBoardWakeFX_GetChunkySprayVelocity` | 1 | 0 | 0 | 1 |
 | `_Unknown/cBraggingRightsMenu_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cCTActionBoundedCam_purge` | 1 | 0 | 0 | 1 |
@@ -338,9 +341,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFEFlowState_setValue` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateAudioOptions_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateLodge_dtor` | 1 | 0 | 0 | 1 |
+| `_Unknown/cFEStateLodge_onWidgetMenu` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateNet_fePathIsOnline` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateRequestLine_countBits` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateRequestLine_unselectSong` | 1 | 0 | 0 | 1 |
+| `_Unknown/cFEStateTitle_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFloatRailNode_getMesh` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGFGateState_gainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGFGateState_runScript` | 1 | 0 | 0 | 1 |
@@ -376,6 +381,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cInstanceNode_update` | 1 | 0 | 0 | 1 |
 | `_Unknown/cInstanceNode_updateNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cKeyboardPopup_onLoseTransition` | 1 | 0 | 0 | 1 |
+| `_Unknown/cLensFxMan_construct` | 1 | 0 | 0 | 1 |
 | `_Unknown/cLightMan_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cListNode_destroyListNode` | 1 | 0 | 0 | 1 |
 | `_Unknown/cListOpOnInput_onListNode` | 1 | 0 | 0 | 1 |
@@ -391,6 +397,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cMultiSplineModifier_getBoundBox` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMultiSplineModifier_getRadius` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMultiSplineModifier_getRootTransform` | 1 | 0 | 0 | 1 |
+| `_Unknown/cMusicSys_MUSIC_SetDelay` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMusicSys_MUSIC_SongName` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_AUTOSAVE_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_AUTOSAVE_displayStatus` | 1 | 0 | 0 | 1 |
@@ -406,6 +413,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cOVState_PAUSE_OPTIONS_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_REPLAY_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_REWARDS_dtor` | 1 | 0 | 0 | 1 |
+| `_Unknown/cOVState_TOPTIMES_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_TOPTIMES_handleNext` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_TOPTIMES_onWidgetMenu` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_allowPauseMenu` | 1 | 0 | 0 | 1 |
@@ -910,6 +918,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/isSet` | 1 | 0 | 0 | 1 |
 | `_Unknown/mergesort` | 1 | 0 | 0 | 1 |
 | `_Unknown/onCommand` | 1 | 0 | 0 | 1 |
+| `_Unknown/onCommand_001DBBC0` | 1 | 0 | 0 | 1 |
+| `_Unknown/onCommand_001DBBE8` | 1 | 0 | 0 | 1 |
+| `_Unknown/onCommand_001DBC10` | 1 | 0 | 0 | 1 |
+| `_Unknown/onCommand_001DBC38` | 1 | 0 | 0 | 1 |
 | `_Unknown/sprintf` | 1 | 0 | 0 | 1 |
 | `_Unknown/strcpy` | 1 | 0 | 0 | 1 |
 | `_Unknown/strcpy_002C2540` | 1 | 0 | 0 | 1 |
@@ -941,9 +953,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/input` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
 | `intersect/aifwddiff` | 1 | 0 | 0 | 1 |
-| `main/aivisualeffectsmenu` | 1 | 0 | 11 | 12 |
 | `main/streampause` | 1 | 0 | 0 | 1 |
-| `main/visualeffectsmenu` | 1 | 0 | 79 | 80 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `object/animcombo` | 1 | 0 | 9 | 10 |
@@ -1859,7 +1869,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cBezierMan_construct`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBezierMan::construct` | Matching | 92.14% | 56 |
 
 ### `_Unknown/cBoardWakeFX_GetChunkySprayVelocity`
 
@@ -2195,7 +2209,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cFEStateLodge_onWidgetMenu`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateLodge::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
 
 ### `_Unknown/cFEStateMPCircuit_onCreateScreen`
 
@@ -2291,7 +2309,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cFEStateTitle_dtor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateTitle::~cFEStateTitle(void)` | Matching | 99.00% | 40 |
 
 ### `_Unknown/cFEStateTransition_onCreateScreen`
 
@@ -2679,7 +2701,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cLensFxMan_construct`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cLensFxMan::construct` | Matching | 92.14% | 56 |
 
 ### `_Unknown/cLightMan_ctor`
 
@@ -2831,7 +2857,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cMusicSys_MUSIC_SetDelay`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMusicSys::MUSIC_SetDelay` | Matching | 100.00% | 32 |
 
 ### `_Unknown/cMusicSys_MUSIC_SongName`
 
@@ -2999,7 +3029,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cOVState_TOPTIMES_dtor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVState_TOPTIMES::~cOVState_TOPTIMES(void)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/cOVState_TOPTIMES_handleNext`
 
@@ -22851,19 +22885,35 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/onCommand_001DBBC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen::OnCreatePersona, cDebugLobbyScreen::OnDeletePersona>::onCommand(cMenuItem *, int)` | Matching | 0.00% | 40 |
 
 ### `_Unknown/onCommand_001DBBE8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `CreatePersonaMenu<cDebugLobbyScreen::OnCreatePersona>::onCommand(cMenuItem *, int)` | Matching | 0.00% | 40 |
 
 ### `_Unknown/onCommand_001DBC10`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `DeletePersonaMenu<cDebugLobbyScreen::OnDeletePersona>::onCommand(cMenuItem *, int)` | Matching | 0.00% | 40 |
 
 ### `_Unknown/onCommand_001DBC38`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `AccountDetailsMenu<cDebugLobbyScreen::OnCreate>::onCommand(cMenuItem *, int)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/onCommand_001DBC68`
 
@@ -24973,7 +25023,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateTitle::onCreateScreen` | Matching | 96.56% | 128 |
 | `cFEStateTitle::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 96.15% | 104 |
 | `cFEStateTitle::onWidgetCreate(cUIThing *)` | Matching | 95.00% | 88 |
-| `cFEStateTitle::cFEStateTitle(cUIEngine *)` | Matching | 93.12% | 64 |
+| `cFEStateTitle::cFEStateTitle(cUIEngine *)` | Matching | 93.75% | 64 |
 | `cFEStateTitle::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 83.33% | 24 |
 
 ### `fe/messagecenter`
@@ -25454,10 +25504,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/aivisualeffectsmenu`
 
-1 matching, 0 partial, 11 not started (12 total)
+2 matching, 0 partial, 10 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cAvalancheMenu::onGainFocus(cMenuSys *)` | Matching | 87.50% | 32 |
 | `cAvalancheMenu::onLoseFocus` | Matching | 87.50% | 32 |
 
 ### `main/crowdman2d`
@@ -25814,10 +25865,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/visualeffectsmenu`
 
-1 matching, 0 partial, 79 not started (80 total)
+2 matching, 0 partial, 78 not started (80 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPlantsMenu::onGainFocus(cMenuSys *)` | Matching | 87.50% | 32 |
 | `cSnowfallTogglesMenu::onLoseFocus` | Matching | 87.50% | 32 |
 
 ### `mem/memblock`
