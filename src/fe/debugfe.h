@@ -89,6 +89,10 @@ public:
 
     // What DeletePersonaMenu runs when an item is chosen (name from the mangled template argument).
     struct OnDeletePersona {
+    void func_0017E1C0(const char* name); // closes every menu, then passes the new persona's name on
+
+    // What CreatePersonaMenu runs when its item is chosen (name from the mangled template argument).
+    struct OnCreatePersona {
         /* 0x0 */ cDebugLobbyScreen* Screen;
     };
 
@@ -104,11 +108,18 @@ public:
     virtual tMIR onCommand(cMenuItem* item, int command);
 
     /* 0x130 */ TCallback Callback;
+// A menu that asks for a new persona's name (name from the mangled symbols). Only the callback and the
+// name's text item are declared.
+class CreatePersonaMenu : public cMenu {
+public:
+    CreatePersonaMenu(const TCallback& callback);
+
+    /* 0x134 */ char Unknown134[0x34];
+    /* 0x168 */ cTextMenuItem NameItem;
 };
 
 // The debug front end. Only the members used by decompiled code are declared.
 class cDebugFE : public cFadeScreen {
-public:
     cDebugFE();
     ~cDebugFE();
     void purge();
