@@ -1286,7 +1286,6 @@ INCLUDE_ASM("ai/rider", doFinishEvent__6cRider);
 
 INCLUDE_ASM("ai/rider", updateFinishTest__6cRider);
 #ifdef SKIP_ASM
-// 98.98%: only the name of the float to unsigned helper differs (see docs/problematic_functions.md).
 // For a human rider still racing (not in half pipe): in a timed event with checkpoints, running out of time means
 // did not finish. A rider marked as not finished gets the finish event in game state 4. Returns whether the rider
 // is past the finish line.

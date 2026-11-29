@@ -590,10 +590,6 @@ The parameter order is a guess from the entry's field order.
 Retail reads the entry at 0x5A90 again for each test. It matches through a `volatile int*` (the interrupt
 handlers func_003825F8/func_00382688 drive the same state words); the real declaration isn't known.
 
-## render/ps2graphicsman: `SetScreenBrightness__15cPS2GraphicsManf` (99.75%)
-
-The only difference is the float-to-unsigned helper's name: cc1plus calls `fptoui`, while config/symbol_addrs.txt
-names 0x4139F8 `__fixunssfsi`. It should match once the symbol is renamed (reported to the decomp manager).
 ## object/splinemodifier: `updateIntersectInfo__20cMultiSplineModifierR14tIntersectInfo` (99.98%)
 
 Same behaviour and the same shape as cSplineModifier::updateIntersectInfo (above), per node of the copy that was hit.
@@ -606,10 +602,3 @@ the shared 1.0f in fs1 and the old Pitch in fs3. Ours uses fs1, fs3 and fs2, whi
 first calcLookVectorFromPitchAndHeading call.
 Tried: int or bool `up`, ternaries (92%), the declaration and assignment order, the old Pitch declared first, the limit
 computed early (90%), the blend terms reversed, the clamp as its own inline (94.4%), and the angle inline vs. written out.
-## ai/rider: `updateFinishTest__6cRider` (98.98%)
-
-All instructions match. The only difference is the libfunc name for the float to unsigned conversion in
-cGameModeMan::getTimeLimitSec. Our compiler emits `jal fptoui` for `(unsigned int)f`, and retail's call goes to 0x4139F8, which
-symbol_addrs.txt names `__fixunssfsi`. This compiler's name for it is `fptoui`: naming 0x4139F8 `fptoui` (or aliasing
-it) would make this a MATCH. It would also affect the 16 other retail functions that call it.
-
