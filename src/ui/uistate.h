@@ -84,17 +84,18 @@ public:
     /* 0x15 */ unsigned char mCtrlBits;
     /* 0x16 */ char Unknown16[0x2];
     /* 0x18 */ unsigned int miMiscData;
-    // tAttrState: bit fields from the least significant bit; a full int on PS2 (a short in the PSP build).
-    /* 0x1C */ unsigned int mIsPopup : 1;
-    /* 0x1C */ unsigned int mHasPopup : 2;
-    /* 0x1C */ unsigned int mVisible : 1;
-    /* 0x1C */ unsigned int mFirstTime : 1;
-    /* 0x1C */ unsigned int mEnabled : 1;
-    /* 0x1C */ unsigned int mExplicit : 1;
-    /* 0x1C */ unsigned int mPendingDelete : 1;
-    /* 0x1C */ unsigned int mMode : 6;
-    /* 0x1C */ unsigned int mPushCheck : 1;
-    /* 0x1C */ unsigned int mPopFloor : 1;
+    // tAttrState (PSP name): bit fields from the least significant bit in one 16-bit word, as in the PSP build.
+    // The constructors set the whole word with one sh (see docs/problematic_functions.md, cUIState ctors).
+    /* 0x1C */ unsigned short mIsPopup : 1;
+    /* 0x1C */ unsigned short mHasPopup : 2;
+    /* 0x1C */ unsigned short mVisible : 1;
+    /* 0x1C */ unsigned short mFirstTime : 1;
+    /* 0x1C */ unsigned short mEnabled : 1;
+    /* 0x1C */ unsigned short mExplicit : 1;
+    /* 0x1C */ unsigned short mPendingDelete : 1;
+    /* 0x1C */ unsigned short mMode : 6;
+    /* 0x1C */ unsigned short mPushCheck : 1;
+    /* 0x1C */ unsigned short mPopFloor : 1;
     /* 0x20 */ cUIState* mpParentState;
     /* 0x24 */ cList mScreens;
     /* 0x40 */ cUIScreen* mpScreen;
