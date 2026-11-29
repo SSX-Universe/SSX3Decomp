@@ -19,14 +19,12 @@
 #include "wscript/wscriptman.h"
 #include "object/particlenode.h"
 #include "worldpainter/worldpainterman.h"
+#include "object/crowdman3d.h"
 
 // Crowd managers (see docs/unnamed_symbols.md) and their replay save and restore.
 extern void* D_004A2A00;
-extern void* D_004A3FF0;
 void func_00229E20(void* manager, cReplayFramePtr* data);
 void func_00229E58(void* manager, cReplayFramePtr* data);
-void func_003441A8(void* manager, cReplayFramePtr* data);
-void func_00344240(void* manager, cReplayFramePtr* data);
 
 INCLUDE_ASM("replay/frame", __12cReplayFrame);
 #ifdef SKIP_ASM
@@ -131,7 +129,7 @@ void cReplay::saveFrame(cReplayFramePtr* data)
     cAvalanche::writeToReplayFrame(data);
     cWScriptMan::TheWScriptMan->writeToReplayFrame(data);
     func_00229E20(D_004A2A00, data);
-    func_003441A8(D_004A3FF0, data);
+    TheCrowdMan3d->func_003441A8(data);
     cMultiParticleMan::TheMultiParticleMan->writeToReplayFrame(data);
     saveBucket(data, 1);
     saveDeadBucket(data);
@@ -222,7 +220,7 @@ void cReplay::restoreFrame(cReplayFramePtr* data)
     cAvalanche::readFromReplayFrame(data);
     cWScriptMan::TheWScriptMan->readFromReplayFrame(data);
     func_00229E58(D_004A2A00, data);
-    func_00344240(D_004A3FF0, data);
+    TheCrowdMan3d->func_00344240(data);
     cMultiParticleMan::TheMultiParticleMan->readFromReplayFrame(data);
     restoreBucket(1, data);
     restoreDeadBucket(data);

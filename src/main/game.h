@@ -17,6 +17,7 @@ class cCamera;
 class cInstanceMan;
 class cSurfPropCache;
 class cWorldSound;
+class cCrowdMan3d;
 
 // Owns the cameras of the player views. Layout from the PSP debug info, checked against PS2 code (the PS2
 // build has two player cameras, the PSP one four). Only the members used by decompiled code are declared.
@@ -199,7 +200,7 @@ public:
     /* 0x30 */ cWScriptMan* WScriptMan;
     /* 0x34 */ cPlaybackMan* PlaybackMan;
     /* 0x38 */ void* Unknown38; // restarted by func_00229498
-    /* 0x3C */ void* Unknown3C; // restarted by func_00343BC0
+    /* 0x3C */ cCrowdMan3d* Unknown3C; // restarted by func_00343BC0
     /* 0x40 */ cMultiParticleMan* MultiParticleMan;
     /* 0x44 */ cSurfPropCache* SurfPropCache;
     /* 0x48 */ cUIEngine* UI; // the PSP build has its Apt in-game UI after it
