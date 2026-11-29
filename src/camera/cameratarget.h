@@ -1,6 +1,8 @@
 #ifndef CAMERA_CAMERATARGET_H
 #define CAMERA_CAMERATARGET_H
 
+#pragma interface
+
 #include "common.h"
 #include "vector.h"
 
@@ -13,7 +15,7 @@ public:
     virtual t4Vector getPosition();
     virtual void unknownSlot2(); // getRotation in the PSP build
     virtual t4Vector getVelocity();
-    virtual void unknownSlot4(); // getFront in the PSP build, and so on in its method order
+    virtual t4Vector getFront(); // slot 4; the following slots are in the PSP method order too
     virtual void unknownSlot5(); // getSide
     virtual void unknownSlot6(); // getUp
     virtual void unknownSlot7(); // getLean
