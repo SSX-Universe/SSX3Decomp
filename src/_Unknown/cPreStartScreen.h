@@ -12,6 +12,7 @@ public:
     cPreStartScreen();
     virtual ~cPreStartScreen();
     bool render();
+    bool loseFocus();
     void load();
     void update();
 

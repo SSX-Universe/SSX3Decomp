@@ -73,7 +73,8 @@ public:
     /* 0x02C */ float FrameRate;
     /* 0x030 */ float FrameRateDamp;
     /* 0x034 */ bool mLock30Fps;
-    /* 0x038 */ char Unknown038[0x24];
+    /* 0x038 */ float Unknown038; // the load screens leave once this is 100 (probably the load progress)
+    /* 0x03C */ char Unknown03C[0x20];
     // vtable pointer at 0x5C
 };
 
