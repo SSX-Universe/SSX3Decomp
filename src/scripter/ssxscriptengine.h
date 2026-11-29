@@ -261,6 +261,7 @@ public:
     bool IsEmpty();
     bool IsFull();
     bool AddToTail(T& entry);
+    bool RemoveFromHead(T* entry);
     int IncBufferIndex(int index);
 
     T mBuffer[N];
