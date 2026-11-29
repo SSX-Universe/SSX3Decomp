@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,580 | 30.32% |
-| Partial | 61 | 0.40% |
-| Not started | 10,466 | 69.28% |
+| Matching | 4,622 | 30.60% |
+| Partial | 62 | 0.41% |
+| Not started | 10,423 | 68.99% |
 | **Total** | **15,107** | |
 
-Code matched: 540,752 of 3,330,556 bytes (16.24%).
+Code matched: 544,184 of 3,330,556 bytes (16.34%).
 
 ## Per-file summary
 
@@ -31,6 +31,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inseq/inseq` | 80 | 1 | 46 | 127 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
+| `be/beintreward` | 59 | 1 | 4 | 64 |
 | `ai/rider` | 55 | 3 | 56 | 114 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
 | `fe/fememcard` | 42 | 8 | 16 | 66 |
@@ -57,7 +58,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
 | `ai/rideranim` | 30 | 0 | 4 | 34 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
-| `be/beintreward` | 27 | 1 | 36 | 64 |
 | `fe/ovstatemap` | 28 | 0 | 31 | 59 |
 | `object/objnode` | 28 | 0 | 1 | 29 |
 | `path/pathsys` | 28 | 0 | 14 | 42 |
@@ -76,9 +76,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmanager` | 24 | 0 | 7 | 31 |
 | `animation/rideranimbase` | 23 | 0 | 10 | 33 |
 | `be/beintnewrace` | 23 | 0 | 7 | 30 |
+| `sound/bankmonitor` | 23 | 0 | 13 | 36 |
 | `visualfx/avalanche` | 23 | 0 | 17 | 40 |
 | `main/loadscreens` | 22 | 0 | 23 | 45 |
-| `sound/bankmonitor` | 22 | 0 | 14 | 36 |
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
 | `fe/festaterewards` | 21 | 0 | 99 | 120 |
 | `fe/ovstatepause` | 21 | 0 | 7 | 28 |
@@ -113,11 +113,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uitext` | 14 | 0 | 1 | 15 |
 | `ui/uithing` | 14 | 0 | 4 | 18 |
 | `ai/control/boardpresscontrol` | 13 | 0 | 4 | 17 |
+| `be/beintoption` | 13 | 0 | 3 | 16 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `main/gamemode` | 13 | 0 | 3 | 16 |
 | `ui/uidef` | 13 | 0 | 2 | 15 |
 | `ai/control/wipeoutcontrol` | 12 | 0 | 4 | 16 |
-| `be/beintoption` | 12 | 0 | 4 | 16 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uiengine` | 12 | 0 | 5 | 17 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
@@ -159,6 +159,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/dangerman` | 7 | 0 | 1 | 8 |
 | `ai/focusbox` | 7 | 0 | 0 | 7 |
+| `ai/motion/wipeoutmotion` | 7 | 0 | 7 | 14 |
 | `be/beintcharacter` | 7 | 0 | 1 | 8 |
 | `input/padcache` | 7 | 0 | 0 | 7 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
@@ -167,7 +168,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/videngine` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/worldlightman` | 7 | 0 | 5 | 12 |
-| `ai/motion/wipeoutmotion` | 6 | 0 | 8 | 14 |
 | `animation/animdatabase` | 6 | 0 | 4 | 10 |
 | `be/beintbagt` | 6 | 0 | 16 | 22 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
@@ -213,6 +213,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/md5` | 4 | 0 | 0 | 4 |
 | `intersect/worldsphtree` | 4 | 0 | 1 | 5 |
 | `main/occlude` | 4 | 0 | 0 | 4 |
+| `object/animcombo` | 3 | 1 | 6 | 10 |
 | `object/meshanimnode` | 4 | 0 | 5 | 9 |
 | `online/lobbyman` | 4 | 0 | 208 | 212 |
 | `scripter/datamanager` | 4 | 0 | 0 | 4 |
@@ -257,7 +258,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/intersect` | 2 | 0 | 9 | 11 |
 | `luno/lunovm` | 2 | 0 | 4 | 6 |
 | `main/inputsync` | 2 | 0 | 1 | 3 |
-| `object/animcombo` | 2 | 0 | 8 | 10 |
 | `object/animdelta` | 2 | 0 | 0 | 2 |
 | `object/flexbridgenode` | 0 | 2 | 2 | 4 |
 | `object/physicsmodifier` | 2 | 0 | 0 | 2 |
@@ -501,6 +501,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cOVState_ENTERLODGE_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_MAP_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_MAP_onMenuGainFocus` | 1 | 0 | 0 | 1 |
+| `_Unknown/cOVState_PAUSE_ONLINE_ERROR_displayPingReceived` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_displayPingTimedOut` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_doContinueCancel` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVState_PAUSE_ONLINE_ERROR_onMenuGainFocus` | 1 | 0 | 0 | 1 |
@@ -698,7 +699,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00140C78` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00140C80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00144068` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001454F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00145668` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00145750` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0014F100` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001558F8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00158BE0` | 1 | 0 | 0 | 1 |
@@ -831,6 +834,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0029E560` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E568` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E570` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002AD810` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002B6A68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2200` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2208` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C25B8` | 1 | 0 | 0 | 1 |
@@ -993,6 +998,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361B80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361B88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361BD8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00361BF0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361D88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361F90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369FF0` | 1 | 0 | 0 | 1 |
@@ -3493,7 +3499,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cOVState_PAUSE_ONLINE_ERROR_displayPingReceived`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cOVState_PAUSE_ONLINE_ERROR::displayPingReceived` | Matching | 97.00% | 160 |
 
 ### `_Unknown/cOVState_PAUSE_ONLINE_ERROR_displayPingTimedOut`
 
@@ -6501,7 +6511,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001454F8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENewRaceInterface::getTimeLimit(int) const` | Matching | 99.98% | 216 |
 
 ### `_Unknown/func_001455D0`
 
@@ -6529,7 +6543,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00145750`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENewRaceInterface::getRival(void) const` | Matching | 100.00% | 200 |
 
 ### `_Unknown/func_00145818`
 
@@ -15157,7 +15175,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002AD810`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBankMonitor::BANKMONITOR_CameraChange` | Matching | 92.86% | 56 |
 
 ### `_Unknown/func_002ADC10`
 
@@ -15373,7 +15395,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002B6A68`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldTriggerManager::TouchAllUsed` | Matching | 100.00% | 56 |
 
 ### `_Unknown/func_002B83B8`
 
@@ -20129,7 +20155,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00361BF0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMultiSplineModifier::setBoundBox(tBoundBox const &)` | Matching | 100.00% | 24 |
 
 ### `_Unknown/func_00361C08`
 
@@ -24247,7 +24277,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/wipeoutmotion`
 
-6 matching, 0 partial, 8 not started (14 total)
+7 matching, 0 partial, 7 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24256,6 +24286,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWipeoutMotion::loseFocus(eMotionState)` | Matching | 100.00% | 8 |
 | `cWipeoutMotion::throwRider(t4Vector const &, t4Vector const &)` | Matching | 99.98% | 184 |
 | `cWipeoutMotion::stepAirMotion` | Matching | 99.94% | 272 |
+| `cWipeoutMotion::gainFocus(eMotionState)` | Matching | 98.27% | 256 |
 | `cWipeoutMotion::func_00136D40(t4Vector const &, t4Vector const &, tPose const &)` | Matching | 97.50% | 160 |
 
 ### `ai/player`
@@ -24772,7 +24803,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintoption`
 
-12 matching, 0 partial, 4 not started (16 total)
+13 matching, 0 partial, 3 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24787,6 +24818,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEOptionInterface::defaultHUD` | Matching | 94.39% | 72 |
 | `cBEOptionInterface::revert` | Matching | 93.75% | 64 |
 | `cBEOptionInterface::getQuickKeyMessage(int)` | Matching | 93.75% | 64 |
+| `cBERules::getPlayerStartDelaySecs(int)` | Matching | 93.75% | 64 |
 | `cBEOptionInterface::defaultCtrl` | Matching | 91.58% | 48 |
 
 ### `be/beintplayer`
@@ -24835,28 +24867,56 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintreward`
 
-27 matching, 1 partial, 36 not started (64 total)
+59 matching, 1 partial, 4 not started (64 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBERewardInterface::isRewardsLoaded(void) const` | Matching | 100.00% | 40 |
+| `cBERewardInterface::getMedal(int, int) const` | Matching | 100.00% | 72 |
+| `cBERewardInterface::getPeakPass(int, int) const` | Matching | 100.00% | 72 |
+| `cBERewardInterface::getTrophies(void) const` | Matching | 100.00% | 32 |
+| `cBERewardInterface::getMedals(void) const` | Matching | 100.00% | 32 |
+| `cBERewardInterface::getPeakPasses(void) const` | Matching | 100.00% | 32 |
+| `cBERewardInterface::getPosters(void) const` | Matching | 100.00% | 32 |
+| `cBERewardInterface::getTradingCards(void) const` | Matching | 100.00% | 32 |
+| `cBERewardInterface::getConceptArts(void) const` | Matching | 100.00% | 32 |
+| `cBERewardInterface::getToys(void) const` | Matching | 100.00% | 32 |
+| `cBERewardInterface::getVideos(void) const` | Matching | 100.00% | 32 |
 | `cBERewardInterface::getTotalNumPosters(void) const` | Matching | 100.00% | 32 |
 | `cBERewardInterface::getTotalNumTradingCards(void) const` | Matching | 100.00% | 32 |
 | `cBERewardInterface::getTotalNumConceptArts(void) const` | Matching | 100.00% | 32 |
 | `cBERewardInterface::getTotalNumToys(void) const` | Matching | 100.00% | 32 |
+| `cBERewardInterface::getTotalNumVideos(void) const` | Matching | 100.00% | 32 |
+| `cBERewardInterface::getTotalNumCheatChars(void) const` | Matching | 100.00% | 32 |
 | `cBERewardInterface::countOwnedRewards(int, char const *) const` | Matching | 100.00% | 96 |
 | `cBERewardInterface::getNumOwnedCheatChars(int, int) const` | Matching | 100.00% | 64 |
 | `cBERewardInterface::isMountainConquered(int, int) const` | Matching | 100.00% | 192 |
 | `cBERewardInterface::isPeakConquered(int, int, int) const` | Matching | 100.00% | 344 |
+| `cBERewardInterface::isPeakLocked(int, int) const` | Matching | 100.00% | 104 |
+| `cBERewardInterface::isPeakLocked(int, int, int) const` | Matching | 100.00% | 128 |
+| `cBERewardInterface::isPosterOwned(int, int, int) const` | Matching | 100.00% | 64 |
+| `cBERewardInterface::isTradingCardOwned(int, int, int) const` | Matching | 100.00% | 64 |
+| `cBERewardInterface::isConceptArtOwned(int, int, int) const` | Matching | 100.00% | 64 |
+| `cBERewardInterface::isToyOwned(int, int, int) const` | Matching | 100.00% | 64 |
+| `cBERewardInterface::isVideoOwned(int, int, int) const` | Matching | 100.00% | 64 |
+| `cBERewardInterface::isCheatCharOwned(int, int, int) const` | Matching | 100.00% | 64 |
+| `cBERewardInterface::buyVideo(int, int, int, bool) const` | Matching | 100.00% | 232 |
 | `cBERewardInterface::buyCheatChar(int, int, int, bool) const` | Matching | 100.00% | 232 |
 | `cBERewardInterface::getRadioMode(int, int) const` | Matching | 100.00% | 40 |
+| `cBERewardInterface::getOwnedSongList(int, int) const` | Matching | 100.00% | 40 |
+| `cBERewardInterface::getPlayList(int, int) const` | Matching | 100.00% | 40 |
+| `cBERewardInterface::getNumOwnedSongs(int, int) const` | Matching | 100.00% | 64 |
 | `cBERewardInterface::getNumSongsInPlayList(int, int) const` | Matching | 100.00% | 64 |
+| `cBERewardInterface::buyReward(int, int, int, int, bool) const` | Matching | 99.77% | 176 |
 | `cBERewardInterface::isTrophyOwned(int, int, int, int) const` | Matching | 98.91% | 368 |
 | `cBERewardInterface::buyPoster(int, int, int, bool) const` | Matching | 98.65% | 296 |
 | `cBERewardInterface::buyTradingCard(int, int, int, bool) const` | Matching | 98.65% | 296 |
 | `cBERewardInterface::buyConceptArt(int, int, int, bool) const` | Matching | 98.65% | 296 |
 | `cBERewardInterface::buyToy(int, int, int, bool) const` | Matching | 98.65% | 296 |
 | `cBERewardInterface::buySong(int, int, int, bool) const` | Matching | 97.92% | 192 |
+| `cBERewardInterface::isRewardOwned(int, int, int, int) const` | Matching | 97.50% | 176 |
 | `cBERewardInterface::getNumOwnedRewards(int, int, int) const` | Matching | 97.38% | 168 |
+| `cBERewardInterface::getTotalNumRewards(int) const` | Matching | 97.25% | 160 |
 | `cBERewardInterface::isPeakCompleted(int, int, int) const` | Matching | 97.22% | 144 |
 | `cBERewardInterface::isMountainCompleted(int, int) const` | Matching | 96.88% | 128 |
 | `cBERewardInterface::getNumOwnedPosters(int, int) const` | Matching | 95.83% | 96 |
@@ -24864,9 +24924,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBERewardInterface::getNumOwnedConceptArts(int, int) const` | Matching | 95.83% | 96 |
 | `cBERewardInterface::getNumOwnedToys(int, int) const` | Matching | 95.83% | 96 |
 | `cBERewardInterface::getNumOwnedVideos(int, int) const` | Matching | 95.83% | 96 |
+| `cBERewardInterface::getTrophy(int, int) const` | Matching | 95.00% | 80 |
 | `cBERewardInterface::markRewardOwned(int, char *) const` | Matching | 93.75% | 64 |
+| `cBERewardInterface::isSongOwned(int, int, int) const` | Matching | 93.75% | 64 |
 | `cBERewardInterface::getThis` | Partial | 93.00% | 80 |
+| `cBERewardInterface::isRewardOwned(int, char const *) const` | Matching | 92.86% | 56 |
 | `cBERewardInterface::isBetterMedal(eBEMedalID, eBEMedalID) const` | Matching | 91.67% | 48 |
+| `cBERewardInterface::loadRewards` | Matching | 90.00% | 40 |
 
 ### `be/beintsavefile`
 
@@ -27042,12 +27106,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animcombo`
 
-2 matching, 0 partial, 8 not started (10 total)
+3 matching, 1 partial, 6 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cAnimComboNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 100.00% | 64 |
 | `cAnimComboNode::loseFocus` | Matching | 100.00% | 40 |
 | `cAnimComboNode::cAnimComboNode(int, cBxReplayFrame *)` | Matching | 99.75% | 160 |
+| `cAnimComboNode::cAnimComboNode(int, tInstanceRecord *, tMakeAnimComboData const *)` | Partial | 90.11% | 304 |
 
 ### `object/animdelta`
 
@@ -28600,7 +28666,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/bankmonitor`
 
-22 matching, 0 partial, 14 not started (36 total)
+23 matching, 0 partial, 13 not started (36 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28623,6 +28689,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBankMonitor::FindFreeInstance(int)` | Matching | 96.88% | 128 |
 | `cBankMonitorInstance::CheckActive(cBankMonitor *, float)` | Matching | 96.67% | 120 |
 | `ExpScale(int, float, float)` | Matching | 96.15% | 104 |
+| `cBankMonitor::BANKMONITOR_Resume` | Matching | 95.45% | 88 |
 | `cBankMonitorInstance::Doppler(float, float)` | Matching | 94.28% | 72 |
 | `cBankMonitorInstance::Dist2Vol(int, float, float)` | Matching | 87.50% | 32 |
 | `cBankMonitorInstance::SetBank(int, int)` | Matching | 75.00% | 16 |
