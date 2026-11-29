@@ -112,6 +112,47 @@ void cReplay::writeFramesStart()
 #endif
 
 INCLUDE_ASM("replay/replaysaveload", writeFrames__7cReplay);
+#ifdef SKIP_ASM
+// Queues the next piece of the frames: each frame's header, then its block, Huffman-compressed. The frame
+// being recorded is skipped.
+void cReplay::writeFrames()
+{
+    if (WriteBlockData) {
+        int options = 0;
+        int size = HUFF_encode(WriteBlockData, WriteBlockDataSize, WriteTmp + 4, &options);
+        *reinterpret_cast<int*>(WriteTmp) = size;
+        writeSetup(WriteTmp, size + 4);
+        WriteBlockData = 0;
+    } else if (WriteFrame) {
+        WriteFrameCount++;
+        WriteFrame->getFrameBlock(true);
+        tReplayFrameSave* save = reinterpret_cast<tReplayFrameSave*>(WriteTmp);
+        save->Type = 0x11111113;
+        save->FrameStartTick = WriteFrame->FrameStartTick;
+        save->FrameEndTick = WriteFrame->FrameEndTick;
+        save->Size = WriteFrame->Size;
+        save->Data.Type = 0x11111111;
+        save->Ranking[0] = WriteFrame->Ranking[0];
+        save->Ranking[1] = WriteFrame->Ranking[1];
+        save->Ranking[2] = WriteFrame->Ranking[2];
+        save->Ranking[3] = WriteFrame->Ranking[3];
+        // Retail copies the last two again and leaves the frame type unwritten.
+        save->Ranking[2] = WriteFrame->Ranking[2];
+        save->Ranking[3] = WriteFrame->Ranking[3];
+        writeSetup(reinterpret_cast<char*>(save), sizeof(tReplayFrameSave));
+        WriteBlockData = WriteFrame->Block;
+        WriteBlockDataSize = WriteFrame->Size;
+        WriteFrame = WriteFrame->Next;
+        if (WriteFrame && WriteFrame == SaveFrame) {
+            WriteFrame = WriteFrame->Next;
+        }
+    } else {
+        WriteSrc = 0;
+        WriteSrcSize = 0;
+        WriteState++;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replaysaveload", writeInputStart__7cReplay);
 #ifdef SKIP_ASM
