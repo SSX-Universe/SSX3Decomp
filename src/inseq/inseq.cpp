@@ -852,6 +852,35 @@ void cScriptPlayerEntity::Stop()
 INCLUDE_ASM("inseq/inseq", Restart__19cScriptPlayerEntity);
 
 INCLUDE_ASM("inseq/inseq", Update__19cScriptPlayerEntityfffb);
+#ifdef SKIP_ASM
+bool cScriptPlayerEntity::Update(float lastFrame, float currFrame, float frameDelta, bool stepKeys)
+{
+    if (!mIsPlaying) {
+        return true;
+    }
+
+    if (stepKeys) {
+        while (true) {
+            float nextFrame = currFrame;
+            for (int i = 0; i < mpSystemHeader->numChannels; i++) {
+                float keyFrame = mpChannelPlayers[i]->GetNextKeyFrame();
+                if (keyFrame >= 0.0f && keyFrame < nextFrame) {
+                    nextFrame = keyFrame;
+                }
+            }
+            if (nextFrame == currFrame) {
+                return DoFrameUpdate(currFrame, currFrame - lastFrame);
+            }
+            float step = nextFrame - lastFrame;
+            lastFrame = nextFrame;
+            if (!DoFrameUpdate(lastFrame, step)) {
+                return false;
+            }
+        }
+    }
+    return DoFrameUpdate(currFrame, frameDelta);
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", func_00274230);
 
@@ -1205,6 +1234,35 @@ INCLUDE_ASM("inseq/inseq", func_00274D90);
 INCLUDE_ASM("inseq/inseq", DoUpdateFrame__17cScriptPlayerMain);
 
 INCLUDE_ASM("inseq/inseq", DoUpdate__17cScriptPlayerMainfff);
+#ifdef SKIP_ASM
+bool cScriptPlayerMain::DoUpdate(float currFrame, float prevFrame, float frameDelta)
+{
+    mCurrFrame = currFrame;
+    bool playing = false;
+    bool newFrame = false;
+    if (frameDelta > 1.0f) {
+        newFrame = true;
+    } else {
+        int curr = static_cast<int>(currFrame);
+        int prev = static_cast<int>(prevFrame);
+        if (curr != currFrame) {
+            newFrame = prev != curr;
+        }
+    }
+    for (int i = 0; i < mpSystemHeader->numEntities; i++) {
+        bool stillPlaying = false;
+        if (mpEntityPlayers[i].Update(prevFrame, mCurrFrame, frameDelta, newFrame) || playing) {
+            stillPlaying = true;
+        }
+        playing = stillPlaying;
+    }
+    cInSeqComm* comm = GetInSeqCommInterface();
+    if (comm != 0) {
+        comm->OnInSeqUpdate(this, mCurrFrame, frameDelta);
+    }
+    return playing;
+}
+#endif
 
 INCLUDE_RODATA("inseq/inseq", _vt$26cScriptPlayerChannelObject);
 
