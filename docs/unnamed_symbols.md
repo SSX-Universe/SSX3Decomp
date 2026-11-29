@@ -276,3 +276,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe/festatecareerstats: `func_001F60E0` and `func_001F6490` (cFEStateCareerStats members): fill the race (page 1) and freestyle (page 2) lists; setupMenuFocus calls them.
 - `0x001D2638` `func_001D2638__19cFEStateVideoPlayer` (fe/festaterewards): called by `onUpdate` once the movie has finished or a stop was asked for.
 - fe (cFEStateMPCircuit): `func_001A34A0__17cFEStateMPCircuitP8cUIThing`, called by onCreateScreen with the screen's "ListBox" object.
+- `0x0043FA88` `D_0043FA88` (char[20][8]): the strings cBECharacterInterface::func_0014EEC8 returns for fields 10-29.
+- `0x00530990` `D_00530990`: records of 0x88 bytes per character starting with a name string (tUnknownCharacterNames).
