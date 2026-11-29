@@ -288,7 +288,31 @@ void cFEMemCard::callbackConfirmFormatFail()
 }
 #endif
 
-INCLUDE_ASM("fe/fememcard", cFEMemCard_callbackConfirmDelete);
+INCLUDE_ASM("fe/fememcard", callbackConfirmDelete__10cFEMemCard);
+#ifdef SKIP_ASM
+// Asks whether to delete the highlighted file, or backs out if there are no files.
+void cFEMemCard::callbackConfirmDelete()
+{
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    if (manager->mpMemCard->GetNumFiles() > 0) {
+        unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+        mInstance->mPopupType = 3;
+        unsigned short title[256];
+        manager->mpMemCard->GetTitleString(manager->mFileCursor, title);
+        sprintf(message, SSXApp->getFELocale()->getString("kT_MEMConfirmDeletePS2"), title);
+        mInstance->getPopup(message, false, false, 0, true, false);
+        mInstance->mStatusPopup->setDefaultButton(1);
+        if (message != 0) {
+            delete[] message;
+        }
+    } else {
+        if (mInstance->mState == 4) {
+            mInstance->mIsProcessing = false;
+            mInstance->mIsDeletePressed = false;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackConfirmInvalidCard__10cFEMemCard);
 
