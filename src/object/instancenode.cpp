@@ -6,6 +6,7 @@
 #include "util/objectinterface.h"
 #include "replay/frameptr.h"
 #include "world/worldcache.h"
+#include "world/chunkresolve.h"
 #include "render/graphicsman.h"
 
 INCLUDE_ASM("object/instancenode", __13cInstanceNodei12tObjNodeTypeP15tInstanceRecord);
@@ -140,6 +141,45 @@ void cInstanceNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/instancenode", buildMeshMat__13cInstanceNodePC15tInstanceRecordiR8t4Matrix);
 
 INCLUDE_ASM("object/instancenode", makeAnimMats__13cInstanceNodePC8t4MatrixP8t4Matrix);
+#ifdef SKIP_ASM
+// local * parent (local in parent space), with the translation of local scaled first (a global helper in the PSP build).
+static inline t4Matrix animscalemult(const t4Matrix& parent, const t4Matrix& local, const t4Vector& scale)
+{
+    t4Matrix scaled;
+    *reinterpret_cast<t4Vector*>(scaled.Unknown00[0]) = local.getXAxis();
+    *reinterpret_cast<t4Vector*>(scaled.Unknown00[1]) = local.getYAxis();
+    *reinterpret_cast<t4Vector*>(scaled.Unknown00[2]) = local.getZAxis();
+    t4Vector scaledOffset;
+    t4Vector offset = local.getOffset();
+    scaledOffset.x = offset.x * scale.x;
+    scaledOffset.y = offset.y * scale.y;
+    scaledOffset.z = offset.z * scale.z;
+    scaledOffset.w = offset.w * scale.w;
+    scaled.setOffset(scaledOffset);
+    return scaled * parent;
+}
+
+// Builds every mesh's matrix: its parent mesh's (or root, for the top meshes) times its own, with the
+// translation scaled by the instance's scale. Parents come before their children.
+void cInstanceNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)
+{
+    tModelRecord* model = Instance->m_pModel;
+    float s = Instance->m_fScale;
+    tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+    t4Vector scale;
+    scale.x = s;
+    scale.y = s;
+    scale.z = s;
+    scale.w = 1.0f;
+    for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
+        if (mesh->m_iParentID != -1) {
+            mats[i] = animscalemult(mats[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);
+        } else {
+            mats[i] = animscalemult(*root, *mesh->m_MeshMatrix.m_pMatrix, scale);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/instancenode", getBoundBoxInfo__C13cInstanceNodeR9tBoundBoxRf);
 #ifdef SKIP_ASM

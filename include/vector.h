@@ -583,6 +583,11 @@ struct __attribute__((aligned(16))) t4Matrix {
         return result;
     }
 
+    // The first three rows (t4mat::getXAxis, getYAxis and getZAxis in the PSP build).
+    t4Vector getXAxis() const { return *reinterpret_cast<const t4Vector*>(Unknown00[0]); }
+    t4Vector getYAxis() const { return *reinterpret_cast<const t4Vector*>(Unknown00[1]); }
+    t4Vector getZAxis() const { return *reinterpret_cast<const t4Vector*>(Unknown00[2]); }
+
     // The translation row (t4mat::getOffset in the PSP build).
     t4Vector getOffset() const { return *reinterpret_cast<const t4Vector*>(Unknown00[3]); }
 
