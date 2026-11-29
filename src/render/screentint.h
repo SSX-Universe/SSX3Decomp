@@ -13,6 +13,7 @@ extern float D_004A46A8;
 // Screen tint and lightning flashes. Only the members decompiled so far are declared.
 class cScreenTint {
 public:
+    static void PlayThunder(); // PSP name
     static unsigned int Colour();
     static float LightningRedColour();
     static float LightningGreenColour();

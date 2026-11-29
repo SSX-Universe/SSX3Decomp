@@ -29,6 +29,7 @@ struct tPathCheckpoint;
 struct tSSXFrameActor;
 class cScriptPlayerEntity;
 class cFocusBox;
+class cWorldIntersectType;
 
 enum eUberState {
     eUS_None = 0,
@@ -419,6 +420,16 @@ public:
     void setupRailBalance(float balance);
     bool isChangeFakieAir();
     void flagEventWipeoutRecover(bool forced);
+    // Collision handling (PSP names).
+    void moveFromCollision(const t4Vector& normal);
+    void turnFromCollision(const tIntersectInfo& info);
+    void reactToCollision(const tCollideInfo& collide, eSurfaceType surface);
+    void checkObjectCollisions(const t4Vector* oldPos);
+    void checkOpponentCollisions();
+    void updateCollideInfo();
+    float calculateAheadDist(bool unknown);
+    float objectIntersect(cWorldIntersectType& test, tIntersectInfo& info);
+    void doOpponentCollision(cRider* opponent, float unknown, t4Vector& normal, bool unknown2);
     bool checkForReset(bool force, eAutoReset reason);
     void flagEventBoostPowerUp(float amount, int source);
     void flagEventAddCollectible(int peak, int cash);

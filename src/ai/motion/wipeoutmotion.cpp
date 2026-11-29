@@ -127,7 +127,7 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", stepGroundMotion__14cWipeoutMotion);
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", resolveGroundMotion__14cWipeoutMotion);
 
-INCLUDE_ASM("ai/motion/wipeoutmotion", func_00138960);
+INCLUDE_ASM("ai/motion/wipeoutmotion", intersectGround__14cWipeoutMotionR14tIntersectInfoRC8t4Vector);
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", func_00138AD8);
 

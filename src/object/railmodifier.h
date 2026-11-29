@@ -41,10 +41,15 @@ struct cRailModifierState {
     /* 0x24 */ int Mesh;
 } __attribute__((aligned(16)));
 
+struct tIntersectInfo;
+
 // A rail attached to a moving object. Only the members used by decompiled code are declared.
 class cRailModifier : public cRailLink, public cRailModifierState {
 public:
     cRailModifier(const tAddRailData& data, tInstanceRecord* instance);
+    // PSP name and signature (the same arguments as cFlexRailNode::splineIntersect).
+    void splineIntersect(const t4Vector& pos, const t4Vector& min, const t4Vector& max, unsigned int flags, bool& hit,
+                         float& dist, tIntersectInfo* info);
     void update();
     void updateBoundBox();
     void writeToReplayFrame(cBxReplayFrame* data);

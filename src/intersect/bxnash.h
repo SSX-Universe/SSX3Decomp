@@ -5,6 +5,9 @@
 #include "intersect/nash.h"
 
 struct tAIFwdDiff;
+class cWorldIntersectType;
+struct tIntersectInfo;
+struct tIntHint;
 
 // Caches forward-difference data for the AI's terrain tests. Only what decompiled code uses is declared.
 class cAIFwdDiffCache {
@@ -25,6 +28,8 @@ class cBXNash : public nash::Nash {
 public:
     void initTheAIFwdDiffCache();
     void purgeTheAIFwdDiffCache();
+    // Intersects the terrain along the test (PSP name and signature).
+    void terrainIntersect(cWorldIntersectType& test, tIntersectInfo& info, tIntHint* hint);
 
     /* 0xA4 */ cAIFwdDiffCache* TheAIFwdDiffCache;
 };

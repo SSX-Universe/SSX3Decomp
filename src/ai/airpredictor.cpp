@@ -64,5 +64,5 @@ INCLUDE_ASM("ai/airpredictor", updateFlightPath__13cAirPredictorfR8t4VectorT2);
 
 INCLUDE_ASM("ai/airpredictor", func_00113998);
 
-INCLUDE_ASM("ai/airpredictor", func_001139A0);
+INCLUDE_ASM("ai/airpredictor", simOneTick__13cAirPredictorRC8t4VectorT1R8t4VectorT3);
 

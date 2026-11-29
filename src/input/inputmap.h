@@ -10,6 +10,7 @@ union tInputOpCode;
 // Maps pad input to game actions through compiled expressions. Layout from the PSP debug info. Size 0x18.
 class cInputMap {
 public:
+    int getState(cInputPad* pad, int state); // PSP name
     void init(int maxMaps);
     void loadMapFile(const char* file, int length);
     void purgeMapFile();

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_0035C698", func_0035C698);
+INCLUDE_ASM("_Unknown/func_0035C698", splineIntersect__14cRailModifierRC8t4VectorN21UiRbRfP14tIntersectInfo);

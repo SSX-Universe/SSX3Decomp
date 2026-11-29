@@ -8,6 +8,10 @@
 // The back end's statistics interface. Size 0x10. Only what decompiled code uses is declared.
 class cBEStatInterface : public cBEInterface {
 public:
+    // PSP names.
+    float getAccelerationAttrib(int rider, int unknown) const;
+    float getStrikingAttrib(int rider, int unknown) const;
+    float getSpeedAttrib(int rider, int unknown) const;
     int getStatLevel(int rider) const;
     void setStatLevel(int rider, int level);
     void setSpeed(int rider, int value);

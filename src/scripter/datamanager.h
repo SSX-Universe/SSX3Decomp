@@ -18,6 +18,7 @@ class cDataManager {
 public:
     cDataManager(int memFlags, int maxDataInstances);
     virtual ~cDataManager();
+    void DetachAll(); // PSP name
     // PSP names; the two out-values are the instance's user data.
     virtual void OnAttachData(const char* name, void* data, int size, void*& userData1, void*& userData2);
     virtual void OnDetachData(void* data, int size, void* userData1, void* userData2);

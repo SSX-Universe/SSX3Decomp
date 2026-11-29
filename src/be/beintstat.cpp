@@ -406,7 +406,7 @@ float cBEStatInterface::getCollisionAttrib(int rider, int level) const
 }
 #endif
 
-INCLUDE_ASM("be/beintstat", func_00149038);
+INCLUDE_ASM("be/beintstat", getStrikingAttrib__C16cBEStatInterfaceii);
 
 INCLUDE_ASM("be/beintstat", func_00149120);
 
@@ -414,9 +414,9 @@ INCLUDE_ASM("be/beintstat", func_00149208);
 
 INCLUDE_ASM("be/beintstat", func_001492F0);
 
-INCLUDE_ASM("be/beintstat", func_001493D8);
+INCLUDE_ASM("be/beintstat", getAccelerationAttrib__C16cBEStatInterfaceii);
 
-INCLUDE_ASM("be/beintstat", func_001494C0);
+INCLUDE_ASM("be/beintstat", getSpeedAttrib__C16cBEStatInterfaceii);
 
 INCLUDE_ASM("be/beintstat", getSpinAttrib__C16cBEStatInterfaceii);
 #ifdef SKIP_ASM

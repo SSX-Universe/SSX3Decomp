@@ -60,6 +60,7 @@ public:
     void func_0028F678(int unknown);
     void PlayIconSound(eIconType type, cRider* rider, float volume);
     void Lift(cRider* rider);
+    void WallCollision(cRider* rider); // PSP name
     void BoostBar(cRider* rider, float bar, float amount);
     // A rider reaction sound (sound/ssxSpeech; see docs/unnamed_symbols.md). cRider::checkForReaction calls it.
     void func_0029FF80(cRider* rider, int unknown);

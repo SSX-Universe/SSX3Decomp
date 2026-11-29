@@ -229,7 +229,7 @@ cIrradiance& cRenderStateMan::LightIrradiance(eRenderStateQueryId id)
 }
 #endif
 
-INCLUDE_ASM("visualfx/renderstateman", func_002EE340);
+INCLUDE_ASM("visualfx/renderstateman", lightMapColour__15cRenderStateMan19eRenderStateQueryId);
 
 INCLUDE_ASM("visualfx/renderstateman", TunnelIrradiance__15cRenderStateMan19eRenderStateQueryId);
 #ifdef SKIP_ASM

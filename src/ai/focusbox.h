@@ -25,6 +25,7 @@ struct FocusRecord {
 // The instances the AI keeps in focus. Only the members used by decompiled code are declared (PS2 offsets).
 class cFocusMan {
 public:
+    void update(); // PSP name
     void reset();
     void addbox(cFocusBox* box);
     void removebox(cFocusBox* box);

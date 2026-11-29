@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00106828", func_00106828);
+INCLUDE_ASM("_Unknown/func_00106828", updateCollideInfo__6cRider);

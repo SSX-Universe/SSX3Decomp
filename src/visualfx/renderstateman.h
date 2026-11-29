@@ -136,6 +136,7 @@ public:
 // code are declared.
 class cRenderStateMan {
 public:
+    static tARGB& lightMapColour(eRenderStateQueryId id); // PSP name
     static float SnowFlakeColourR(eRenderStateQueryId id);
     static int SunType(eRenderStateQueryId id);
     static float ScreenTintScaleR(eRenderStateQueryId id);
