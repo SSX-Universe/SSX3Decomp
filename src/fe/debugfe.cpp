@@ -239,9 +239,33 @@ cBackgroundMan::cBackgroundMan()
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017ABE0);
+INCLUDE_ASM("fe/debugfe", _$_14cBackgroundMan);
+#ifdef SKIP_ASM
+cBackgroundMan::~cBackgroundMan()
+{
+    if (mpiImageTID) {
+        for (int i = 0; i < miNumImage; i++) {
+            if (mpiImageTID[i] >= 0) {
+                cGraphicsMan::TheGraphicsMan->RemoveTexture(mpiImageTID[i]);
+            }
+        }
+        delete[] mpiImageTID;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/debugfe", func_0017AC98);
+INCLUDE_ASM("fe/debugfe", func_0017AC98__14cBackgroundMani);
+#ifdef SKIP_ASM
+bool cBackgroundMan::func_0017AC98(int image)
+{
+    if (image >= 0 && image < miNumImage) {
+        miActiveImage = image;
+    } else {
+        miActiveImage = -1;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", loadImages__14cBackgroundMan);
 #ifdef SKIP_ASM
@@ -399,8 +423,29 @@ INCLUDE_ASM("fe/debugfe", func_0017E290__17cDebugLobbyScreeni);
 INCLUDE_ASM("fe/debugfe", func_0017E2F8);
 
 INCLUDE_ASM("fe/debugfe", func_0017E368__17cDebugLobbyScreen);
+#ifdef SKIP_ASM
+void cDebugLobbyScreen::func_0017E368()
+{
+    cMenuSys* menus = &MenuSys;
+    while (menus->MenuDepth) {
+        menus->popMenu();
+    }
+    Unknown0004 = 13;
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017E3B8__17cDebugLobbyScreen);
+#ifdef SKIP_ASM
+void cDebugLobbyScreen::func_0017E3B8()
+{
+    cMenuSys* menus = &MenuSys;
+    while (menus->MenuDepth) {
+        menus->popMenu();
+    }
+    Unknown0004 = 14;
+    MenuSys.pushMenu(reinterpret_cast<cMenu*>(Unknown1534));
+}
+#endif
 
 INCLUDE_ASM("fe/debugfe", func_0017E418);
 
