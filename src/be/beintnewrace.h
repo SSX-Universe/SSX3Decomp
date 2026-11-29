@@ -8,7 +8,9 @@
 
 // The points of one peak race's splits (no source name). Size 0x14.
 struct tUnknownPeakSplitPoints {
-    /* 0x00 */ char Unknown00[0x8];
+    /* 0x00 */ char Unknown00[0x4];
+    /* 0x04 */ unsigned short Goal;      // getPeakGoal
+    /* 0x06 */ unsigned short TimeLimit; // getPeakTimeLimit, in seconds
     /* 0x08 */ unsigned short SplitPoints[6];
 };
 
