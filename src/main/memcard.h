@@ -197,6 +197,11 @@ public:
     typedef bool (*tQueryCallback)();
 
     static cMCOverlayManager* getManager();
+    // Default callbacks (PSP names; "Callbackpdate" is the PSP spelling).
+    static void CallbackMemcard();
+    static bool CallbackFalse();
+    static bool CallbackTrue();
+    static int Callbackpdate(int);
     void purge(); // uses no members; retail calls it on the manager
     void cleanUp();
     bool isManagerDone();

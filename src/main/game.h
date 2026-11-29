@@ -61,6 +61,9 @@ class cGameState;
 class cSectionMan;
 class cStreamPause;
 class cWorldLightMan;
+class cSnowFall;
+class cAIVisualEffectsObjNode;
+class cVisualEffectsObjNode;
 
 enum tPauseState {
     kPauseState_Init = 0,
@@ -149,6 +152,16 @@ public:
     cFont* getDebugFont() { return DebugFont; }
     cMenuSys* getMenuSys() { return MenuSys; }
     int getCurrentState() { return mCurrentStateID; }
+    int getPreviousState() { return mPrevStateID; }
+    cFXLoader* getFXLoader() { return FXLoader; }
+    cAIVisualEffectsObjNode* getAIVisualEffectsObjNode() { return AIVisualEffectsMan; }
+    cVisualEffectsObjNode* getVisualEffectsObjNode() { return VisualEffectsMan; }
+    cSnowFall* getSnowFall() { return SnowFall; }
+    // Unnamed (see docs/unnamed_symbols.md).
+    void* func_00244328() { return Unknown38; }
+    void* func_00244330() { return Unknown3C; }
+    // Unnamed: updates the stream focus, and flags the stream as paused when it isn't ready.
+    bool func_00244888();
     cGameState* getCurrentStateInstance() { return mCurrentState; }
     cBXNash* getNash() { return BXNash; }
     cWorld* getWorld() { return World; }
@@ -189,12 +202,14 @@ public:
     /* 0x44 */ cSurfPropCache* SurfPropCache;
     /* 0x48 */ cUIEngine* UI; // the PSP build has its Apt in-game UI after it
     /* 0x4C */ cWorldSound* WorldSound; // PSP 0x50
-    /* 0x50 */ char Unknown50[0xC];
+    /* 0x50 */ cAIVisualEffectsObjNode* AIVisualEffectsMan; // PSP 0x54
+    /* 0x54 */ cVisualEffectsObjNode* VisualEffectsMan; // PSP 0x58
+    /* 0x58 */ char Unknown58[0x4];
     /* 0x5C */ cTransitionMan* TransitionMan[2]; // one per player
     /* 0x64 */ cCutSceneTransitionMan* CutSceneTransitionMan;
     /* 0x68 */ cSplashManager* SplashManager[2]; // PSP 0x6C
     /* 0x70 */ cFlagManager* FlagManager;
-    /* 0x74 */ char Unknown74[0x4];
+    /* 0x74 */ cSnowFall* SnowFall; // PSP 0x78
     /* 0x78 */ cSectionMan* SectionMan; // PSP 0x7C
     /* 0x7C */ cInputSync* InputSync; // PSP 0x80
     /* 0x80 */ char Unknown80[0x4];
@@ -204,7 +219,8 @@ public:
     /* 0x90 */ cWorldLightMan* WorldLightMan; // PSP 0x94
     /* 0x94 */ cBXLoadIndicator* LoadIndicator; // PSP 0x98
     /* 0x98 */ cStreamPause* StreamPause; // PSP 0x9C
-    /* 0x9C */ char Unknown9C[0x8];
+    /* 0x9C */ int Unknown9C;
+    /* 0xA0 */ int UnknownA0;
     /* 0xA4 */ cMenuSys* MenuSys; // PSP 0xAC
     /* 0xA8 */ char UnknownA8[0x158];
     /* 0x200 */ cGameState* mCurrentState;

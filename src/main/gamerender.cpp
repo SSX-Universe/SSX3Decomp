@@ -6,6 +6,9 @@
 #include "visualfx/aivisualeffectsman.h"
 #include "object/objnode.h"
 #include "main/game.h"
+#include "main/memcard.h"
+#include "input/input.h"
+#include "visualfx/visualeffectsman.h"
 
 // The SSX stats manager (members not decompiled yet). update and render are empty on the PS2.
 class cSSXStatsMan {
@@ -25,6 +28,22 @@ public:
     void render();
 
     /* 0x10 */ cSSXStatsMan* SSXStatsMan;
+};
+
+// The object node that updates and renders the visual effects manager (cGame's VisualEffectsMan). Size 0x14.
+class cVisualEffectsObjNode : public cObjNode {
+public:
+    ~cVisualEffectsObjNode();
+    void update();
+    void render();
+
+    /* 0x10 */ cVisualEffectsMan* VisualEffectsMan;
+};
+
+// An unnamed class (vtable 0x0047D0E8; see docs/unnamed_symbols.md): its slots 2 and 3.
+struct tUnknownVtable47D0E8 {
+    int func_002443F0(int value);
+    int func_002443F8();
 };
 
 // The object node that updates and renders the AI visual effects. Size 0x14.
@@ -52,7 +71,10 @@ INCLUDE_ASM("main/gamerender", getCurrentState__5cGame);
 // Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
 #endif
 
-INCLUDE_ASM("main/gamerender", func_00244280);
+INCLUDE_ASM("main/gamerender", getPreviousState__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getCurrentStateInstance__5cGame);
 #ifdef SKIP_ASM
@@ -94,7 +116,10 @@ INCLUDE_ASM("main/gamerender", getReplay__5cGame);
 // Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
 #endif
 
-INCLUDE_ASM("main/gamerender", func_002442C8);
+INCLUDE_ASM("main/gamerender", getFXLoader__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getSurfPropCache__5cGame);
 #ifdef SKIP_ASM
@@ -106,9 +131,15 @@ INCLUDE_ASM("main/gamerender", getWorldSound__5cGame);
 // Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
 #endif
 
-INCLUDE_ASM("main/gamerender", func_002442E0);
+INCLUDE_ASM("main/gamerender", getAIVisualEffectsObjNode__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_002442E8);
+INCLUDE_ASM("main/gamerender", getVisualEffectsObjNode__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getCutSceneTransitionman__5cGame);
 #ifdef SKIP_ASM
@@ -120,7 +151,10 @@ INCLUDE_ASM("main/gamerender", getFlagManager__5cGame);
 // Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
 #endif
 
-INCLUDE_ASM("main/gamerender", func_00244300);
+INCLUDE_ASM("main/gamerender", getSnowFall__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getPlaybackMan__5cGame);
 #ifdef SKIP_ASM
@@ -142,9 +176,15 @@ INCLUDE_ASM("main/gamerender", getSkyBox__5cGame);
 // Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
 #endif
 
-INCLUDE_ASM("main/gamerender", func_00244328);
+INCLUDE_ASM("main/gamerender", func_00244328__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244330);
+INCLUDE_ASM("main/gamerender", func_00244330__5cGame);
+#ifdef SKIP_ASM
+// Inline in main/game.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", getMultiParticleMan__C5cGame);
 #ifdef SKIP_ASM
@@ -209,27 +249,80 @@ INCLUDE_ASM("main/gamerender", getCurrentRenderViewNum__5cGame);
 
 INCLUDE_ASM("main/gamerender", func_002443C0);
 
-INCLUDE_ASM("main/gamerender", func_002443F0);
+INCLUDE_ASM("main/gamerender", func_002443F0__20tUnknownVtable47D0E8i);
+#ifdef SKIP_ASM
+int tUnknownVtable47D0E8::func_002443F0(int value)
+{
+    return value;
+}
+#endif
 
-INCLUDE_ASM("main/gamerender", func_002443F8);
+INCLUDE_ASM("main/gamerender", func_002443F8__20tUnknownVtable47D0E8);
+#ifdef SKIP_ASM
+int tUnknownVtable47D0E8::func_002443F8()
+{
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", func_00244400__6cInputP9cInputPad);
+#ifdef SKIP_ASM
+void cInput::func_00244400(cInputPad* pad)
+{
+    Pad = pad;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", func_00244408__6cInputP9cInputMap);
+#ifdef SKIP_ASM
+void cInput::func_00244408(cInputMap* map)
+{
+    Map = map;
+}
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244410);
+INCLUDE_ASM("main/gamerender", _$_21cVisualEffectsObjNode);
+#ifdef SKIP_ASM
+cVisualEffectsObjNode::~cVisualEffectsObjNode()
+{
+    delete VisualEffectsMan;
+}
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244478);
+INCLUDE_ASM("main/gamerender", update__21cVisualEffectsObjNode);
+#ifdef SKIP_ASM
+void cVisualEffectsObjNode::update()
+{
+    VisualEffectsMan->update();
+}
+#endif
 
-INCLUDE_ASM("main/gamerender", func_002444A8);
+INCLUDE_ASM("main/gamerender", render__21cVisualEffectsObjNode);
+#ifdef SKIP_ASM
+void cVisualEffectsObjNode::render()
+{
+    VisualEffectsMan->render();
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", func_002444D8);
 
 INCLUDE_ASM("main/gamerender", func_002444F0);
 
-INCLUDE_ASM("main/gamerender", func_00244520);
+INCLUDE_ASM("main/gamerender", func_00244520__FP12cGameModeMan);
+#ifdef SKIP_ASM
+void func_00244520(cGameModeMan* manager)
+{
+    D_004A2C70 = manager;
+}
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244528__Fv);
+INCLUDE_ASM("main/gamerender", init__16cGameModeHandler);
+#ifdef SKIP_ASM
+void cGameModeHandler::init()
+{
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", riderCheckpointHit__16cGameModeHandlerii);
 #ifdef SKIP_ASM
@@ -285,13 +378,29 @@ INCLUDE_ASM("main/gamerender", _$_14cGMRaceHandler);
 cGMRaceHandler::~cGMRaceHandler() {}
 #endif
 
-INCLUDE_ASM("main/gamerender", func_002445C0);
+INCLUDE_ASM("main/gamerender", _$_16cGMMPRaceHandler);
+#ifdef SKIP_ASM
+cGMMPRaceHandler::~cGMMPRaceHandler() {}
+#endif
 
-INCLUDE_ASM("main/gamerender", func_002445F0);
+INCLUDE_ASM("main/gamerender", _$_17cGMMPSlopeHandler);
+#ifdef SKIP_ASM
+cGMMPSlopeHandler::~cGMMPSlopeHandler() {}
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244620__Fv);
+INCLUDE_ASM("main/gamerender", writeToReplayFrame__17cGMMPSlopeHandlerP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cGMMPSlopeHandler::writeToReplayFrame(cReplayFramePtr* frame)
+{
+}
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244628__Fv);
+INCLUDE_ASM("main/gamerender", readFromReplayFrame__17cGMMPSlopeHandlerP15cReplayFramePtr);
+#ifdef SKIP_ASM
+void cGMMPSlopeHandler::readFromReplayFrame(cReplayFramePtr* frame)
+{
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", _$_18cGMFreerideHandler);
 #ifdef SKIP_ASM
@@ -316,8 +425,14 @@ cGMRivalPointHandler::~cGMRivalPointHandler() {}
 #endif
 
 INCLUDE_ASM("main/gamerender", _$_15cGMPointHandler);
+#ifdef SKIP_ASM
+cGMPointHandler::~cGMPointHandler() {}
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244720);
+INCLUDE_ASM("main/gamerender", _$_15cGMDebugHandler);
+#ifdef SKIP_ASM
+cGMDebugHandler::~cGMDebugHandler() {}
+#endif
 
 INCLUDE_ASM("main/gamerender", func_00244750);
 
@@ -356,16 +471,54 @@ INCLUDE_ASM("main/gamerender", func_00244850);
 INCLUDE_ASM("main/gamerender", func_00244858);
 
 INCLUDE_ASM("main/gamerender", CallbackMemcard__17cMCOverlayManager);
+#ifdef SKIP_ASM
+void cMCOverlayManager::CallbackMemcard()
+{
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", CallbackFalse__17cMCOverlayManager);
+#ifdef SKIP_ASM
+bool cMCOverlayManager::CallbackFalse()
+{
+    return false;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", CallbackTrue__17cMCOverlayManager);
+#ifdef SKIP_ASM
+bool cMCOverlayManager::CallbackTrue()
+{
+    return true;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", Callbackpdate__17cMCOverlayManageri);
+#ifdef SKIP_ASM
+int cMCOverlayManager::Callbackpdate(int)
+{
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", func_00244880);
 
-INCLUDE_ASM("main/gamerender", func_00244888);
+INCLUDE_ASM("main/gamerender", func_00244888__5cGame);
+#ifdef SKIP_ASM
+bool cGame::func_00244888()
+{
+    ViewMan->updateStreamFocus();
+    if (Unknown9C) {
+        return false;
+    }
+    if (!ViewMan->isStreamReady()) {
+        Unknown9C = 1;
+        UnknownA0 = 1;
+        return false;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", _$_23cAIVisualEffectsObjNode);
 #ifdef SKIP_ASM

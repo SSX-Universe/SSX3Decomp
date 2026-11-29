@@ -127,6 +127,10 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - func_0031AD18: called when the game comm becomes active (GameActive); clears a flag (D_004A3ED0 per another decomp, unverified).
 - `D_004C66C8` is also the static colour a new `cUIListBox` starts with.
 
+- main/gamerender: `cGame::func_00244328()` / `func_00244330()` return cGame +0x38 / +0x3C;
+  `cGame::func_00244888()` updates the view manager's stream focus and, the first time the stream isn't ready, sets
+  +0x9C and +0xA0. `func_00244520(cGameModeMan*)` sets D_004A2C70. `tUnknownVtable47D0E8` is the class of the vtable
+  at 0x0047D0E8 (slot 2 returns its argument, slot 3 returns 1; slot 1 is func_002443C0).
 - `cFEStateMountainRoom::func_001D32E0()` (0x001D32E0): what accepting item 0 of the mountain room does.
 - `func_001CE6F0(int a, int b)` (fe/festaterewards): counts the entries of `D_0045AAD8[a][b]` (5 two-byte
   entries) before the first negative one.
