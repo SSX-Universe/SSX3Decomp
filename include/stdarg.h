@@ -11,6 +11,8 @@ typedef char* va_list;
 #define va_start(ap, last) \
     ((ap) = (va_list)__builtin_next_arg(last) - \
             (__builtin_args_info(2) < 8 ? (8 - __builtin_args_info(2)) * 8 : 0))
+// Every argument takes one 8-byte slot (GCC 2.95 va-mips.h for EABI with 64-bit registers).
+#define va_arg(ap, type) (*(type*)((ap += 8) - 8))
 #define va_end(ap) ((void)0)
 
 #endif /* STDARG_H */

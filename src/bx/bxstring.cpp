@@ -5,6 +5,8 @@
 #include "bx/memman.h"
 #include <string.h>
 #include <ctype.h>
+#include <stdlib.h>
+#include <stdio.h>
 
 INCLUDE_ASM("bx/bxstring", __9cBXStringRC9cBXString);
 #ifdef SKIP_ASM
@@ -596,6 +598,113 @@ cBXString cBXString::spanExcluding(const char* chars) const
 #endif
 
 INCLUDE_ASM("bx/bxstring", vprintf__9cBXStringPCcPc);
+#ifdef SKIP_ASM
+// vsprintf into the string: first estimates the formatted length from the format (the MFC CString::FormatV
+// scheme), reserves that much, then formats in place.
+void cBXString::vprintf(const char* format, va_list args)
+{
+    va_list argList = args;
+    int maxLen = 1;
+    const char* fmt;
+    for (fmt = format; *fmt != 0; fmt++) {
+        if (*fmt != '%' || *++fmt == '%') {
+            maxLen++;
+            continue;
+        }
+        int width = 0;
+        bool widthArg = false;
+        for (; *fmt != 0; fmt++) {
+            if (*fmt == '#') {
+                maxLen += 2;
+            } else if (*fmt == '*') {
+                width = va_arg(argList, int);
+                widthArg = true;
+            } else if (*fmt == '-' || *fmt == '+' || *fmt == '0' || *fmt == ' ') {
+            } else {
+                break;
+            }
+        }
+        if (!widthArg) {
+            char* end;
+            width = strtol(fmt, &end, 10);
+            fmt = end;
+        }
+        int precision = 0;
+        if (*fmt == '.') {
+            fmt++;
+            if (*fmt == '*') {
+                precision = va_arg(argList, int);
+                fmt++;
+            } else {
+                char* end;
+                precision = strtol(fmt, &end, 10);
+                fmt = end;
+            }
+        }
+        switch (*fmt) {
+        case 'h':
+        case 'l':
+        case 'F':
+        case 'N':
+        case 'L':
+            fmt++;
+            break;
+        }
+        int itemLen = 0;
+        switch (*fmt) {
+        case 'c':
+        case 'C':
+            itemLen = 2;
+            va_arg(argList, int);
+            break;
+        case 's':
+        case 'S':
+            itemLen = strlen(va_arg(argList, const char*));
+            itemLen = itemLen > 1 ? itemLen : 1;
+            break;
+        }
+        if (itemLen != 0) {
+            itemLen = itemLen > width ? itemLen : width;
+            if (precision != 0) {
+                itemLen = itemLen < precision ? itemLen : precision;
+            }
+        } else {
+            switch (*fmt) {
+            case 'e':
+            case 'f':
+            case 'g':
+            case 'G':
+                va_arg(argList, double);
+                itemLen = 128;
+                itemLen = itemLen > width + precision ? itemLen : width + precision;
+                break;
+            case 'd':
+            case 'i':
+            case 'u':
+            case 'x':
+            case 'X':
+            case 'o':
+                va_arg(argList, int);
+                itemLen = 32;
+                itemLen = itemLen > width + precision ? itemLen : width + precision;
+                break;
+            case 'p':
+                va_arg(argList, void*);
+                itemLen = 32;
+                itemLen = itemLen > width + precision ? itemLen : width + precision;
+                break;
+            case 'n':
+                va_arg(argList, int*);
+                break;
+            }
+        }
+        maxLen += itemLen;
+    }
+    getBuffer(maxLen);
+    vsprintf(Str, format, args);
+    releaseBuffer(-1);
+}
+#endif
 
 INCLUDE_ASM("bx/bxstring", printf__9cBXStringPCce);
 #ifdef SKIP_ASM
