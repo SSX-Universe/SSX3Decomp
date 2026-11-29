@@ -28,6 +28,24 @@ struct tIntersectInfo {
     /* 0x68 */ float T;
     /* 0x6C */ float u;
     /* 0x70 */ float v;
+
+    // PSP name.
+    void Init()
+    {
+        Inst = 0;
+        Mesh = -1;
+        HitType = 2;
+        Patch = 0;
+        Spline = 0;
+        Face = -1;
+        Seg = -1;
+        Stype = -1;
+        Ivel = t4Vector::Zero;
+        Iangvel = t4Vector::Zero;
+        T = 0.0f;
+        u = 0.0f;
+        v = 0.0f;
+    }
 };
 
 #endif /* INTERSECT_INTERSECTINFO_H */

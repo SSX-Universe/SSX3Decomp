@@ -490,3 +490,11 @@ Only the order of two loop set-up instructions differs: retail sets up the highl
 before the pointer to its Stats (this + 0x498), ours the other way round. Tried: a reference or pointer local,
 Highlight[i] throughout, static inline helpers (with and without the player id), and swapping the Frame and
 PlayerId stores. The three highlights/chapters need the `markCount` local, and the two loops share `i`.
+
+## object/parentmodifier: `intersect__15cMagnetModifierR19cWorldIntersectTypeP14tIntersectInfoii` (97.43%), `update__15cMagnetModifier` (97.37%)
+- intersect: only the loop's registers differ (retail leaves a0 free for the loop constants). Calling
+  `unknownSlot7(min = BoundBox.MinPoint, max = BoundBox.MaxPoint, info, mesh)` gives the rest; a `tIntersectInfo&`
+  per element doesn't change it, and a walking pointer is worse.
+- update: retail copies the `operator-` result (`lq`) after loading the 50.0f, ours before it (the same placement
+  problem as `calculateTargetPos__9cComputer`). Putting the constant in a local, or splitting the assignment, is worse.
+
