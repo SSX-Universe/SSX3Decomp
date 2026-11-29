@@ -2,9 +2,32 @@
 #include "eamath.h"
 #include "ai/motion/wipeoutmotion.h"
 #include "ai/airpredictor.h"
+#include "intersect/riderspheretree.h"
+#include "bx/memman.h"
 #include "animation/animmodel.h"
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", gainFocus__14cWipeoutMotion12eMotionState);
+#ifdef SKIP_ASM
+// Starts a wipeout: on the ground the speed into the ground is removed, otherwise the rider is launched into the air.
+void cWipeoutMotion::gainFocus(eMotionState prev)
+{
+    if (!BoardSphereTree) {
+        BoardSphereTree = new ("BoardSphereTree", 0, 0) cRiderSphereTree;
+    }
+    BoardIntersectBox.MinPoint = Orientation.P;
+    BoardIntersectBox.MaxPoint = Orientation.P;
+    if (prev == MS_Ground) {
+        Velocity -= GroundNormal * (Velocity * GroundNormal);
+        WipeoutMotionState = 0;
+    } else {
+        WipeoutMotionState = 1;
+        AirPredictor->startLaunchIntoAir(Orientation.P, Velocity, 3333.3335f);
+    }
+    ForceNaturalAir = false;
+    SpinAngVel = 0.0f;
+    FlipAngVel = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", func_00136D40__14cWipeoutMotionRC8t4VectorT1RC5tPose);
 #ifdef SKIP_ASM
