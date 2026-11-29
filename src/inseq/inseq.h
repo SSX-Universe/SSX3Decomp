@@ -36,6 +36,8 @@ public:
 
 // One script slot. The empty base takes 4 bytes on the PS2 (the PSP lays index at 0x0, the player at 0x4).
 struct tScriptMainNode : public cScriptMemOp {
+    ~tScriptMainNode() {} // retail keeps the element count in front of the array, so it has a destructor
+
     /* 0x04 */ int index;
     /* 0x08 */ cScriptPlayerMain script;
     /* 0x50 */ tScriptMainNode* pNext;
