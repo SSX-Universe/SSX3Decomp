@@ -44,7 +44,7 @@ INCLUDE_ASM("fe/festateruleselect", onWidgetPair__18cFEStateRuleSelectP7cUIPairU
 int cFEStateRuleSelect::onWidgetPair(cUIPair* pair, unsigned int message)
 {
     // cUIPair is a widget; ui/uipair.h doesn't declare its base yet.
-    return reinterpret_cast<cUIThing*>(pair)->getHashName() == GetHashValue32("0") ? 0x101 : 0x100;
+    return pair->getHashName() == GetHashValue32("0") ? 0x101 : 0x100;
 }
 #endif
 

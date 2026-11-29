@@ -2,8 +2,11 @@
 #define UI_UIPAIR_H
 
 #include "common.h"
+#include "ui/uithing.h"
 
-class cUIPair {
+// A widget that pairs an entry with a value widget (PSP: base cUIThing, size 0x90; the July 17 prototype has its
+// vtable and accessors). Only what decompiled code uses is declared.
+class cUIPair : public cUIThing {
 public:
     // Two flag bytes; the constructor keeps only their top two bits. Not in the PSP debug info, so the
     // names are descriptive.

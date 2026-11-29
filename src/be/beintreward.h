@@ -43,7 +43,7 @@ extern int D_0045B018[][4];
 class cBERewardInterface : public cBEInterface {
 public:
     static cBERewardDB* getDB();
-    static void loadRewards();
+    void loadRewards(); // not static: retail callers pass the object (cFEStateRewardsRoom, func_001D0180)
     bool isRewardsLoaded() const;
     const tTrophyInfo* getTrophy(int peak, int trophy) const;
     const tMedalInfo* getMedal(int trophy, int medal) const;
