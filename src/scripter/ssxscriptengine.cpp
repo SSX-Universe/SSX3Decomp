@@ -2156,7 +2156,14 @@ tSSXHeaderCameraManual* GetSSXCameraManualHeader(cScriptPlayerEntity* entity)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C0A0);
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C0A0__FP19cScriptPlayerEntityi);
+#ifdef SKIP_ASM
+// The header of one variation, for one of the typed header getters (unnamed).
+const char* func_0027C0A0(cScriptPlayerEntity* entity, int variation)
+{
+    return entity->GetHeader(variation);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C0C0);
 
@@ -2170,7 +2177,13 @@ tSSXHeaderCameraTarget* GetSSXCameraTargetHeader(cScriptPlayerEntity* entity)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C2B0);
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C2B0__FP19cScriptPlayerEntityi);
+#ifdef SKIP_ASM
+const char* func_0027C2B0(cScriptPlayerEntity* entity, int variation)
+{
+    return entity->GetHeader(variation);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C2D0);
 
@@ -2184,7 +2197,13 @@ tSSXHeaderCameraSubject* GetSSXCameraSubjectHeader(cScriptPlayerEntity* entity)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C4C0);
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C4C0__FP19cScriptPlayerEntityi);
+#ifdef SKIP_ASM
+const char* func_0027C4C0(cScriptPlayerEntity* entity, int variation)
+{
+    return entity->GetHeader(variation);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C4E0);
 
@@ -2199,7 +2218,13 @@ tSSXHeaderCameraAlgorithmic* GetSSXCameraAlgorithmicHeader(cScriptPlayerEntity* 
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6A8);
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6A8__FP19cScriptPlayerEntityi);
+#ifdef SKIP_ASM
+const char* func_0027C6A8(cScriptPlayerEntity* entity, int variation)
+{
+    return entity->GetHeader(variation);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C6C8);
 
@@ -2213,7 +2238,13 @@ tSSXHeaderCameraManager* GetSSXCameraManagerHeader(cScriptPlayerEntity* entity)
 }
 #endif
 
-INCLUDE_ASM("scripter/ssxscriptengine", func_0027C890);
+INCLUDE_ASM("scripter/ssxscriptengine", func_0027C890__FP19cScriptPlayerEntityi);
+#ifdef SKIP_ASM
+const char* func_0027C890(cScriptPlayerEntity* entity, int variation)
+{
+    return entity->GetHeader(variation);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", func_0027C8B0);
 
