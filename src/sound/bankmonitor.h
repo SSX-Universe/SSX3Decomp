@@ -24,6 +24,9 @@ void SNDMIDI_azimuth(int handle, int azimuth);
 void SNDautovol(int handle, int fadeTime, int volume);
 void SNDvol(int handle, int volume);
 void SNDseqvol(int handle, int volume);
+// Unnamed library functions (0x003B89E0, 0x003B9920): stop a bank sound or a MIDI sequence.
+void func_003B89E0(int handle);
+void func_003B9920(int handle);
 void SNDseqautovol(int handle, int fadeTime, int volume);
 void SNDpitchmult(int handle, int pitch);
 void SNDMIDI_pitchmult(int handle, int pitch);

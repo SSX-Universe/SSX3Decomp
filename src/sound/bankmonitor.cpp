@@ -206,6 +206,68 @@ void cBankMonitorInstance::PitchUpdate(int Pitch)
 #endif
 
 INCLUDE_ASM("sound/bankmonitor", VolUpdate__20cBankMonitorInstancei);
+#ifdef SKIP_ASM
+// Applies the monitor's volume multiplier and sends the new volume when it moved by more than 4. A volume
+// of -1 stops the sound instead.
+void cBankMonitorInstance::VolUpdate(int Vol)
+{
+    int requested = Vol;
+    switch (mMonitorType) {
+    case 1: // bank
+        if (mVolMultiplier >= 0.0f) {
+            Vol = static_cast<int>(mVolMultiplier * Vol);
+        }
+        Vol = Vol < 128 ? Vol : 127;
+        Vol = Vol > -1 ? Vol : 0;
+        if (mLastVolume >= 0 && static_cast<unsigned int>(Vol - mLastVolume + 4) <= 8) {
+            return;
+        }
+        mLastVolume = Vol;
+        SNDSYS_entercritical();
+        if (requested == -1) {
+            func_003B89E0(mHandle);
+        } else {
+            SNDvol(mHandle, Vol);
+        }
+        SNDSYS_leavecritical();
+        break;
+    case 2: // MIDI sequence
+        if (mVolMultiplier >= 0.0f) {
+            Vol = static_cast<int>(mVolMultiplier * Vol);
+        }
+        Vol = Vol < 128 ? Vol : 127;
+        Vol = Vol > -1 ? Vol : 0;
+        if (mLastVolume >= 0 && static_cast<unsigned int>(Vol - mLastVolume + 4) <= 8) {
+            return;
+        }
+        mLastVolume = Vol;
+        SNDSYS_entercritical();
+        if (requested == -1) {
+            func_003B9920(mHandle);
+        } else {
+            SNDseqvol(mHandle, Vol);
+        }
+        SNDSYS_leavecritical();
+        break;
+    case 3: // stream
+        if (mVolMultiplier >= 0.0f) {
+            Vol = static_cast<int>(mVolMultiplier * Vol);
+        }
+        Vol = Vol < 128 ? Vol : 127;
+        Vol = Vol > -1 ? Vol : 0;
+        if (mLastVolume >= 0 && static_cast<unsigned int>(Vol - mLastVolume + 4) <= 8) {
+            return;
+        }
+        mLastVolume = Vol;
+        if (requested == -1) {
+            mStream->Purge();
+        } else {
+            mStream->SetBaseVolume(Vol);
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", StopSound__20cBankMonitorInstance);
 #ifdef SKIP_ASM
