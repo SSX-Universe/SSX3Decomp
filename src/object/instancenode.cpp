@@ -192,7 +192,7 @@ cDeadNode::cDeadNode(tInstanceRecord* instance) : cInstanceNode(8, ATYPE_DEAD, i
 }
 #endif
 
-INCLUDE_ASM("object/instancenode", cDeadFadeNode_cDeadFadeNode);
+INCLUDE_ASM("object/instancenode", __13cDeadFadeNodeiP15tInstanceRecordP17tMakeDeadFadeDataP13cInstanceNode);
 
 INCLUDE_ASM("object/instancenode", func_00350B98);
 
