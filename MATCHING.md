@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,687 | 31.03% |
+| Matching | 4,694 | 31.07% |
 | Partial | 52 | 0.34% |
-| Not started | 10,368 | 68.63% |
+| Not started | 10,361 | 68.58% |
 | **Total** | **15,107** | |
 
-Code matched: 561,320 of 3,330,556 bytes (16.85%).
+Code matched: 563,456 of 3,330,556 bytes (16.92%).
 
 ## Per-file summary
 
@@ -25,7 +25,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `util/menu` | 155 | 0 | 18 | 173 |
-| `scripter/ssxscriptengine` | 115 | 1 | 56 | 172 |
+| `scripter/ssxscriptengine` | 121 | 1 | 50 | 172 |
 | `main/memcard` | 101 | 1 | 18 | 120 |
 | `wscript/wscriptman` | 83 | 1 | 25 | 109 |
 | `inseq/inseq` | 82 | 1 | 44 | 127 |
@@ -179,6 +179,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputmap` | 6 | 0 | 1 | 7 |
 | `intersect/tree` | 5 | 1 | 17 | 23 |
 | `main/gamemodehandler` | 6 | 0 | 12 | 18 |
+| `object/keyframeanim` | 6 | 0 | 0 | 6 |
 | `object/railmodifier` | 6 | 0 | 4 | 10 |
 | `object/texflipmodifier` | 5 | 1 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
@@ -196,7 +197,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/dsockchannel` | 5 | 0 | 2 | 7 |
 | `object/animcombo` | 4 | 1 | 5 | 10 |
 | `object/flexrailnode` | 4 | 1 | 21 | 26 |
-| `object/keyframeanim` | 5 | 0 | 1 | 6 |
 | `object/meshanimnode` | 5 | 0 | 4 | 9 |
 | `object/skybox` | 5 | 0 | 0 | 5 |
 | `object/spline3d` | 5 | 0 | 4 | 9 |
@@ -27361,12 +27361,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/keyframeanim`
 
-5 matching, 0 partial, 1 not started (6 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMeshAnimFrame::~cMeshAnimFrame(void)` | Matching | 100.00% | 48 |
 | `cAnimFrame::getAngles(t4Vector &) const` | Matching | 93.75% | 64 |
+| `cMeshAnimFrame::init` | Matching | 92.86% | 56 |
 | `cAnimFrame::cAnimFrame(void)` | Matching | 0.00% | 56 |
 | `cAnimFrame::~cAnimFrame(void)` | Matching | 0.00% | 48 |
 | `cMeshAnimFrame::cMeshAnimFrame(void)` | Matching | 0.00% | 72 |
@@ -28527,7 +28528,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-115 matching, 1 partial, 56 not started (172 total)
+121 matching, 1 partial, 50 not started (172 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -28580,14 +28581,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tNISList::DoTransitionToNext` | Matching | 99.95% | 648 |
 | `cSSXScriptEngine::AttachAnchorDataTable(int, char const *)` | Matching | 99.94% | 72 |
 | `cSSXScriptEngine::GetTransportWorldSectionID` | Matching | 99.90% | 40 |
+| `cSSXScriptEngine::BuildCharacterBitRoleArray(int *, int, int, int)` | Matching | 99.89% | 408 |
 | `cSSXScriptEngine::GetBankNumberByDataIdentifier(int, int)` | Partial | 99.83% | 96 |
 | `tNISList::Reset(bool)` | Matching | 99.83% | 304 |
 | `cSSXScriptEngine::ProcessAsyncLoadScriptBankComplete(int)` | Matching | 99.81% | 216 |
 | `tNISList::OnScriptPlay(int, cScriptPlayerMain *)` | Matching | 99.50% | 80 |
+| `cSSXScriptEngine::GetSubjectRider(int, cScriptPlayerMain *)` | Matching | 98.96% | 448 |
+| `cSSXScriptEngine::GetScriptFromCategory(eSSXScriptCategory, int, int, int)` | Matching | 98.96% | 424 |
 | `tNISList::AddByScriptIndex(int, int, int, int, int)` | Matching | 98.81% | 336 |
 | `tNISList::PlayNextScript` | Matching | 98.77% | 328 |
 | `tNISList::DoSkip` | Matching | 98.57% | 280 |
+| `cSSXScriptEngine::SyncLoadScriptBank(int, char const *, int, int, char *, int)` | Matching | 98.48% | 264 |
 | `tNISList::AddByVideoCategory(int, int)` | Matching | 98.39% | 248 |
+| `cSSXScriptEngine::InitOnce` | Matching | 98.35% | 248 |
+| `cSSXScriptEngine::OnAttachData(char const *, void *, int, void *&, void *&)` | Matching | 98.19% | 288 |
 | `tNISList::TransferFromNISList(tNISList *)` | Matching | 98.15% | 216 |
 | `cSSXScriptEngine::ForcePlayUpdate(int)` | Matching | 98.00% | 200 |
 | `cSSXScriptEngine::UpdateLoad` | Matching | 97.62% | 168 |
