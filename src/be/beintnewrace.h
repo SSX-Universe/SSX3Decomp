@@ -41,6 +41,9 @@ public:
     // The score to beat and the time limit (seconds) of a peak event.
     int getPeakGoal(eBEGameEvent gameEvent, int difficulty) const;
     int getPeakTimeLimit(eBEGameEvent gameEvent, int difficulty) const;
+    // The time limit of a heat, in seconds.
+    int getTimeLimit(int heat) const;
+    int getRival() const;
     const tBELocationDB* getLocation() const;
     int getLocationID() const;
     void setDebugLocationFile(const char* file);
