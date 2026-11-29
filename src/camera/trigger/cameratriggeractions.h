@@ -42,4 +42,7 @@ public:
     void limitPoint(t4Vector& point);
 };
 
+// Reads a point bounding object from a trigger file buffer and returns the bytes read.
+int get_cCTBoundObjPoint(char** buffer, cCTBoundObjPoint& boundObj);
+
 #endif /* CAMERA_TRIGGER_CAMERATRIGGERACTIONS_H */
