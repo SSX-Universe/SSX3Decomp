@@ -16,6 +16,7 @@ public:
     void updateFlightPath(float timeStep, t4Vector& position, t4Vector& velocity);
     bool isSimDone() const { return SimState == 1 || SimState == 3; }
     float getAirTimeLeft() const { return TotalAirTime - CurAirTime; }
+    float getCurrentAirTime() const { return CurAirTime; } // PSP name
     const t4Vector& getLandNormal() const { return GuessLandNormal; }
     const t4Vector& getLandVelocity() const { return GuessLandVelocity; }
 
