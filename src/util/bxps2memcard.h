@@ -2,11 +2,7 @@
 #define UTIL_BXPS2MEMCARD_H
 
 #include "main/memcard.h"
-
-extern "C" {
-// libmc's sceMcSync (still asm in the library units).
-int func_0040A360(int mode, int* cmd, int* result);
-}
+#include "libmc.h"
 
 // cPS2MemCard's libmc globals; no source names.
 extern int D_004A3938;

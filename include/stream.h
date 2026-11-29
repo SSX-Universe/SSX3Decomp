@@ -1,0 +1,25 @@
+#ifndef STREAM_H
+#define STREAM_H
+
+// EA's stream library (C): reads files in chunks in the background.
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int STREAM_overhead(int, int, int);
+int STREAM_create(int, int, int, void* buffer, int bufferSize);
+void STREAM_destroy(int handle);
+int STREAM_queuefile(int handle, const char* fileName, int offset, int id);
+void STREAM_cancelrequest(int handle, int request);
+// The next chunk that has arrived, or 0; it is held until released.
+unsigned char* STREAM_get(int handle);
+void STREAM_release(int handle, void* chunk);
+// Unnamed; nonzero when the queued file has been read to its end (see docs/unnamed_symbols.md).
+int func_003E1530(int handle);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* STREAM_H */

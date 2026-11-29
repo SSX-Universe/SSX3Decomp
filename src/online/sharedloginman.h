@@ -2,15 +2,9 @@
 #define ONLINE_SHAREDLOGINMAN_H
 
 #include "common.h"
+#include "dirtysock.h"
 
 // Library routines (still asm); no confirmed names.
-extern "C" {
-int func_003F7F48(const void* config, void* work);
-int func_003F8048(void* work);
-int func_003F80C0();
-int func_003FA1D0(const void* source, char* dest);
-}
-
 struct tUnknownLoginState;
 class cPS2MemCard;
 

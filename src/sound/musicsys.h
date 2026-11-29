@@ -2,14 +2,14 @@
 #define SOUND_MUSICSYS_H
 
 #include "common.h"
+#include "math.h"
 #include "snd.h"
 #include "sound/bankmonitor.h" // SNDREQUESTSTATUS
 
 class cMusicSys;
 
 // Returns the entry of D_004D3E98 for a func_003D3030 result (_Unknown/func_002ADFB0).
-extern "C" int* func_002ADFB0(int index);
-extern "C" float fmodf(float x, float y);
+int* func_002ADFB0(int index);
 
 // One song's configuration (no known name; mSongConfigurations in the prototypes). Only the members used by
 // decompiled code are declared.

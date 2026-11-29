@@ -1,0 +1,21 @@
+#ifndef DIRTYSOCK_H
+#define DIRTYSOCK_H
+
+// DirtySock library functions (C) that aren't named or placed in a module yet; they sit after ProtoAries.
+// Named ones go into their module's header under src/dirtysock/.
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void func_003F6AF0(); // network/gamecomm's func_00266DF8 calls it
+int func_003F7F48(const void* config, void* work);
+int func_003F8048(void* work);
+int func_003F80C0();
+int func_003FA1D0(const void* source, char* dest);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* DIRTYSOCK_H */

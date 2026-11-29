@@ -2,6 +2,7 @@
 #define WORLD_STREAMMAN_H
 
 #include "common.h"
+#include "stream.h"
 #include "wscript/wscriptman.h"
 
 class cWorldCache;
@@ -15,19 +16,6 @@ enum eBxStreamDataType {
     kBxStreamData_Spline = 8,
     kBxStreamData_Num = 28,
 };
-
-extern "C" {
-int STREAM_overhead(int, int, int);
-int STREAM_create(int, int, int, void* buffer, int bufferSize);
-void STREAM_destroy(int handle);
-int STREAM_queuefile(int handle, const char* fileName, int offset, int id);
-void STREAM_cancelrequest(int handle, int request);
-// The next chunk that has arrived, or 0; it is held until released.
-unsigned char* STREAM_get(int handle);
-void STREAM_release(int handle, void* chunk);
-// Unnamed; nonzero when the queued file has been read to its end (see docs/unnamed_symbols.md).
-int func_003E1530(int handle);
-}
 
 // Streams a world's data file in. Same layout as the PSP build up to m_uiBxChunkSizeLeft; the PS2 bools after it
 // are 4 bytes each. Only the members used by decompiled

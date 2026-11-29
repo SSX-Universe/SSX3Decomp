@@ -11,6 +11,7 @@ float expf(float x);
 float logf(float x);
 float sqrtf(float x);
 float fabsf(float x);
+float fmodf(float x, float y);
 
 #ifdef __cplusplus
 }
