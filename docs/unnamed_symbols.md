@@ -255,3 +255,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe/festaterewards: `func_001D25E8__19cFEStateVideoPlayer` (no arguments), called by cFEStateVideoPlayer::onCreateScreen right after it creates the movie player.
 
 - `func_001A0648__12cFEFlowStatec` (0x001A0648): cFEFlowState; purges, then allocates and zeroes mpValues for numStates states.
+- util/bxmemcard: `func_002C4050__11cPS2MemCard`, called by the cPS2MemCard constructor (probably its member initialisation).

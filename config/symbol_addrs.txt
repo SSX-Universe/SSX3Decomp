@@ -3357,6 +3357,7 @@ sprintf__FPUsPCce = 0x002C27C0; //type:func
 init__14cSurfPropCache = 0x002C2F18; //type:func
 purge__14cSurfPropCache = 0x002C3FA0; //type:func
 __11cPS2MemCard = 0x002C3FA8; //type:func
+func_002C4050__11cPS2MemCard = 0x002C4050; //type:func
 func_002C53E0__11cPS2MemCardiPUs = 0x002C53E0; //type:func
 func_002C5520__Fv = 0x002C5520; //type:func
 _$_11cLocaleFile = 0x002C6D70; //type:func
