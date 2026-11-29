@@ -185,6 +185,38 @@ void cComputer::getBoardPressCmd(tBoardPressCmd& cmd)
 INCLUDE_ASM("ai/computer", getRailslideCmd__9cComputerR13tRailslideCmd);
 
 INCLUDE_ASM("ai/computer", setupEndSpin__9cComputerf);
+#ifdef SKIP_ASM
+// Stops spinning and flipping when there is too little air time left to finish the rotation.
+void cComputer::setupEndSpin(float airTime)
+{
+    float spinSec;
+    float nextSpinSec;
+    float flipSec;
+    float nextFlipSec;
+    RiderHandler->predictSpinSec(spinSec, nextSpinSec);
+    RiderHandler->predictFlipSec(flipSec, nextFlipSec);
+
+    if (isAboutToRail(airTime)) {
+        mFlipAxis = 0.0f;
+        mSpinAxis = 0.0f;
+    } else if (mIsSpinTrick) {
+        if (mSpinAxis != 0.0f) {
+            if (airTime + 0.1f < spinSec) {
+                mSpinAxis = 0.0f;
+            } else if (airTime + 0.1f < nextSpinSec && spinSec - 0.4f < 0.0f) {
+                mSpinAxis = 0.0f;
+            }
+        }
+        if (mFlipAxis != 0.0f) {
+            if (airTime + 0.1f < flipSec) {
+                mSpinAxis = mFlipAxis = 0.0f;
+            } else if (airTime + 0.1f < nextFlipSec && flipSec - 0.4f < 0.0f) {
+                mSpinAxis = mFlipAxis = 0.0f;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", getSpinCmd__9cComputerR8tSpinCmd);
 

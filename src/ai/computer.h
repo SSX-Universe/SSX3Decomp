@@ -109,6 +109,7 @@ public:
     void getNaturalAirCmd(tNaturalAirCmd& cmd);
     void getGateCmd(tGateCmd& cmd);
     float setupWarp();
+    void setupEndSpin(float airTime);
     bool checkForAttack(int aiIndex);
     int myOpponentIndex();
     cRider* getRival();
