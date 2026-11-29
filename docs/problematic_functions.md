@@ -537,3 +537,10 @@ retail copies bracket()'s result into the register that held CrystalMinSize befo
 in the bracket temporary, which swaps two FPU registers and two lui registers. Tried: the two shrink multiplies in
 either order, a separate height local, assigning sizeY in a second statement, a t2Vector size local (89%), and
 counting the loop down (for/while on index).
+## cWorldCache::addBxStreamDataTest (world/worldcache, `addBxStreamDataTest__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDUi`) - 97.81%
+
+Same behaviour. Only the inlined cWorldCacheTable::testIncrement differs: retail adds the tag offset to the table
+base as `index*4 + base` (addu a0, a0, v1) and keeps the scaled index in s0 from the start, and its flag register is
+v1 (ours a0). Tried: the "already referenced" test both ways round (!= 0 first gives retail's block order), a bool
+result local, a post-increment test, `m_pDataTag + index`.
+

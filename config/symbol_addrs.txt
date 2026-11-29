@@ -6330,6 +6330,7 @@ releaseBlock__20cWorldBlockAllocatorP14tWorldMemBlock = 0x003A7790; //type:func
 __22cSectionBlockAllocatorP20cWorldBlockAllocatorUi = 0x003A77B0; //type:func
 _$_22cSectionBlockAllocator = 0x003A77D0; //type:func
 releaseBlocks__22cSectionBlockAllocator = 0x003A7818; //type:func
+allocate__22cSectionBlockAllocatorUii = 0x003A7878; //type:func
 __15cWorldMemoryMan = 0x003A7A20; //type:func
 _$_15cWorldMemoryMan = 0x003A7AA8; //type:func
 activateSectionMem__15cWorldMemoryManUi18eWorldBlockMemType = 0x003A7B18; //type:func
