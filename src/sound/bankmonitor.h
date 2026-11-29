@@ -110,6 +110,7 @@ public:
     void BANKMONITOR_StopBank(int bank, float fadeTime);
     int BANKMONITOR_Active();
     int BANKMONITOR_Used();
+    void func_002ADDA0(); // unnamed (_Unknown/func_002ADDA0)
     cBankMonitorInstance* BANKMONITOR_GetHandle(int handle, eMonitorType type);
 
     /* 0x8DC */ volatile int mReEntry;

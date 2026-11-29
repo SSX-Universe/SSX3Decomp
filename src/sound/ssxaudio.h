@@ -2,13 +2,22 @@
 #define SOUND_SSXAUDIO_H
 
 #include "common.h"
+#include "sound/soundsys.h"
+#include "sound/sndplayopts.h"
 
 struct t4Vector;
 
 class cRider;
+class tWPInGameData;
+struct tResourceID;
 class cBankMonitorInstance;
 class cMusicSys;
 class tUnknownSpeechSys;
+
+// A chunk of user data met in a stream. Only its type is known.
+struct SNDUSERDATACBINFO {
+    int Type;
+};
 
 enum eVolumeControl {
     keVolumeControl_All = -1,
@@ -46,6 +55,8 @@ int func_0029F330(cRider* rider);
 // Passed to cSSXAudio::func_002A4660 after each race (unnamed).
 extern int D_00536730[];
 void SSXAUDIO_DeInit();
+// Called before every sound is destroyed (unnamed).
+extern "C" void func_002A7718(class cSSXAudio* audio);
 // A bit for a rider identity, or 0 (sound/ssxSpeech); see docs/unnamed_symbols.md.
 int func_0029F2B0(int identity, int flag);
 
@@ -190,6 +201,31 @@ public:
     void func_00287410(int volume);
     void func_00287520(int volume);
     void func_00287558(bool useDJSpeech);
+    int func_00287670(); // the music volume as a slider step
+    int func_002876D0(); // the character volume as a slider step
+    // PSP names.
+    void BANKMONITOR_DestroyAll();
+    void BANKMONITOR_DestroyAll(tSndPlayCallback callback);
+    void FrontEndFadeSong();
+    float GetCurrAppliedVolume(eVolumeControl control, int channel);
+    float* GetCurrSetVolumePtr(eVolumeControl control);
+    void IncCurrVolume(eVolumeControl control);
+    void DecCurrVolume(eVolumeControl control);
+    void SetPreset(int preset);
+    void PrevPreset();
+    void NextPreset();
+    int GetClosestCamera(t4Vector* position);
+    int GetClosestCamera(const cRider* rider);
+    static void HandleUserChunk(SNDUSERDATACBINFO* info);
+    void HandleStreamChunk(SNDUSERDATACBINFO* info);
+    void CancelRMSData();
+    int GetCharacterLevel(cRider* rider); // eCharacterLevel in the PSP build
+    void ReactToWPMixEvent(cRider* rider, tWPInGameData* data);
+    eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
+    void MixVolume(int preset);
+    void func_00286CA8(tResourceID rid, char* data); // attaches a track section bank (unnamed)
+    void FrontEndPurge();
+    void ReactToWPAmbienceEvent(cRider* rider, const tWPInGameData* data);
     void SetCurrVolume(eVolumeControl control, float volume);
     float* GetCurrAppliedVolumePtr(eVolumeControl control, int channel);
     bool NeedWPAmbience();
@@ -266,7 +302,8 @@ public:
     /* 0x6080 */ float mLastWipeoutRecoverPercent[2]; // PSP 0x860
     /* 0x6088 */ int Unknown6088; // set while func_0028F5B8 has paused the sound effects
     /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
-    /* 0x6090 */ char Unknown6090[0x1AC];
+    /* 0x6090 */ int Unknown6090;
+    /* 0x6094 */ char Unknown6094[0x1A8];
     /* 0x623C */ int Unknown623C;
     /* 0x6240 */ int Unknown6240;
     /* 0x6244 */ char Unknown6244[0x10];
@@ -281,9 +318,10 @@ public:
     /* 0x62A0 */ int Unknown62A0; // an AI index, or -1
     /* 0x62A4 */ char Unknown62A4[0x4];
     /* 0x62A8 */ int Unknown62A8; // a bank sound's handle, or -1
-    /* 0x62AC */ char Unknown62AC[0x8];
+    /* 0x62AC */ char Unknown62AC[0x4];
+    /* 0x62B0 */ int mAudioMode; // PSP name
     /* 0x62B4 */ bool mArcadeSFX;
-    /* 0x62B8 */ char Unknown62B8[0x4];
+    /* 0x62B8 */ bool mUseDJSpeech;
     /* 0x62BC */ tVolumeControlInfo mVolumeControl[keVolumeControl_Num];
     /* 0x636C */ float mCharacterAppliedVolume[10]; // PS2 only: one per character channel
     /* 0x6394 */ float mDuckLevel[11]; // PSP 0x924 (the duck block is PSP + 0x5A70)
@@ -300,10 +338,18 @@ public:
     /* 0x6410 */ bool mMixing;
     /* 0x6414 */ float mMixStep[11];
     /* 0x6440 */ float mMixFinalValue[11];
-    /* 0x646C */ char Unknown646C[0x8];
+    /* 0x646C */ char Unknown646C[0x4];
+    /* 0x6470 */ int mPreset; // PSP name
     /* 0x6474 */ eUpdateState mUpdateState;
-    /* 0x6478 */ char Unknown6478[0x7E4];
+    /* 0x6478 */ char Unknown6478[0x7E0];
+    /* 0x6C58 */ bool mValidRMSData; // PSP names for the RMS members
     /* 0x6C5C */ float mLastRMSDuckLevel;
+    /* 0x6C60 */ int mRMSStepFrame;
+    /* 0x6C64 */ float mRMSStepValue;
+    /* 0x6C68 */ float mRMSCurValue;
+    /* 0x6C6C */ float mRMSFinalValue;
+    /* 0x6C70 */ int mBankAttached[2]; // the two attachable banks (slots 8 and 9)
+    /* 0x6C78 */ int mAttachedSection[2]; // the section each one came from, or -1
     void func_00290F58(class cRider* rider, float power); // see docs/unnamed_symbols.md
     void func_0029B430(class cRider* rider, int numUbers, int totalUbers); // see docs/unnamed_symbols.md
     void func_0029A7D8(class cRider* rider, int points); // see docs/unnamed_symbols.md

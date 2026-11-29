@@ -120,7 +120,7 @@ public:
     virtual int unknownSlot1(int value);
     virtual void unknownSlot2();
     virtual void unknownSlot3(int value);
-    virtual void unknownSlot4(int value);
+    virtual int unknownSlot4(int value);
 
     /* 0x000 */ char Unknown000[0x4]; // the virtual base pointer (cBankManager)
     /* 0x004 */ tUnknownMusicSong* Songs[64];
