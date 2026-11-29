@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,260 | 41.44% |
-| Partial | 91 | 0.60% |
-| Not started | 8,756 | 57.96% |
+| Matching | 6,272 | 41.52% |
+| Partial | 92 | 0.61% |
+| Not started | 8,743 | 57.87% |
 | **Total** | **15,107** | |
 
-Code matched: 728,176 of 3,330,556 bytes (21.86%).
+Code matched: 729,240 of 3,330,556 bytes (21.90%).
 
 ## Per-file summary
 
@@ -64,6 +64,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintstat` | 40 | 0 | 7 | 47 |
 | `main/loadscreens` | 39 | 0 | 6 | 45 |
 | `online/sharedloginman` | 39 | 0 | 6 | 45 |
+| `camera/trigger/cameratriggervolumes` | 35 | 2 | 15 | 52 |
 | `world/worldcache` | 34 | 2 | 4 | 40 |
 | `be/beintnewrace` | 35 | 0 | 3 | 38 |
 | `sound/bankmonitor` | 35 | 0 | 5 | 40 |
@@ -90,7 +91,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/game` | 26 | 0 | 11 | 37 |
 | `object/splinemodifier` | 22 | 4 | 3 | 29 |
 | `object/modifierblock` | 25 | 0 | 3 | 28 |
-| `camera/trigger/cameratriggervolumes` | 23 | 1 | 28 | 52 |
 | `object/particlenode` | 24 | 0 | 1 | 25 |
 | `sound/bankmanager` | 24 | 0 | 7 | 31 |
 | `animation/rideranimbase` | 23 | 0 | 10 | 33 |
@@ -25647,11 +25647,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggervolumes`
 
-23 matching, 1 partial, 28 not started (52 total)
+35 matching, 2 partial, 15 not started (52 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cCTVolumeEllipse::boundBox` | Matching | 100.00% | 184 |
+| `cCTVolumeBox::boundBox` | Matching | 100.00% | 184 |
 | `get_cCTVolumeBox(char**, cCTVolumeBox&)` | Matching | 100.00% | 240 |
+| `cTriggerAlgorithm::~cTriggerAlgorithm(void)` | Matching | 100.00% | 48 |
 | `func_001762A0()` | Matching | 100.00% | 8 |
 | `func_001762A8()` | Matching | 100.00% | 8 |
 | `func_001762B0()` | Matching | 100.00% | 8 |
@@ -25664,9 +25667,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptTargetAlgorithm::~cScriptTargetAlgorithm(void)` | Matching | 100.00% | 48 |
 | `cScriptRelativeAlgorithm::~cScriptRelativeAlgorithm(void)` | Matching | 100.00% | 48 |
 | `get_camvolume(char**, cCTVolume*&)` | Matching | 99.82% | 456 |
+| `cCTVolume::getBoundaryPointClosestTo(t4Vector const &, float)` | Partial | 99.10% | 536 |
+| `cBoundedAlgorithm::~cBoundedAlgorithm(void)` | Matching | 99.00% | 40 |
 | `get_cCTVolumeEllipse(char**, cCTVolumeEllipse&)` | Matching | 98.33% | 240 |
+| `cTriggerAlgorithm::cTriggerAlgorithm(void)` | Matching | 97.43% | 176 |
+| `cTriggerAlgorithm::snapCurrent` | Matching | 96.15% | 104 |
+| `cBoundedAlgorithm::snapCurrent` | Matching | 96.15% | 104 |
 | `get_camspline(char**, cCTSpline*&)` | Partial | 95.67% | 592 |
+| `func_001731C0(const t3Vector&)` | Matching | 94.44% | 72 |
+| `cBoundedAlgorithm::cBoundedAlgorithm(void)` | Matching | 93.89% | 72 |
+| `func_00174808(int, ...)` | Matching | 93.75% | 64 |
 | `cScriptAlgorithm::~cScriptAlgorithm(void)` | Matching | 0.00% | 48 |
+| `cBoundedAlgorithm::setBoundAction(cCTActionBoundedCam *)` | Matching | 0.00% | 8 |
+| `cBoundedAlgorithm::getBoundAction` | Matching | 0.00% | 8 |
 | `cCTObject::pos` | Matching | 0.00% | 8 |
 | `cCTObject::heading` | Matching | 0.00% | 8 |
 | `cCTObject::pitch` | Matching | 0.00% | 8 |
