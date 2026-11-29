@@ -44,8 +44,10 @@ public:
     int onWidgetListBox(cUIListBox* listBox, unsigned int event);
 };
 
-class cOVState_PAUSE_ONLINE_ERROR : public cOVTemplate_PauseMenu {
+// PSP layout: derives from cOVState directly (members 0xC further on in the PS2; PS2 bools are 4 bytes).
+class cOVState_PAUSE_ONLINE_ERROR : public cOVState {
 public:
+    void displayPingTimedOut();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onMenuGainFocus(cUIGroup* group);
     void doContinueCancel(cUIThing* widget, unsigned int event);
@@ -53,6 +55,9 @@ public:
     void setCancelHighLight(bool highlight);
     void setContinueOptionVisible(bool visible);
     bool onGainTransition(bool bFirstTime);
+
+    /* 0x9C */ unsigned int miStartPingTick;
+    /* 0xA0 */ bool mbShouldDisplayAuxInfo;
 };
 
 class cOVState_PAUSE_QUICKPLAY : public cOVTemplate_PauseMenu {
