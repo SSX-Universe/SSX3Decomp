@@ -355,13 +355,13 @@ INCLUDE_ASM("main/gamerender", func_00244850);
 
 INCLUDE_ASM("main/gamerender", func_00244858);
 
-INCLUDE_ASM("main/gamerender", func_00244860__Fv);
+INCLUDE_ASM("main/gamerender", CallbackMemcard__17cMCOverlayManager);
 
-INCLUDE_ASM("main/gamerender", func_00244868);
+INCLUDE_ASM("main/gamerender", CallbackFalse__17cMCOverlayManager);
 
-INCLUDE_ASM("main/gamerender", func_00244870);
+INCLUDE_ASM("main/gamerender", CallbackTrue__17cMCOverlayManager);
 
-INCLUDE_ASM("main/gamerender", func_00244878);
+INCLUDE_ASM("main/gamerender", Callbackpdate__17cMCOverlayManageri);
 
 INCLUDE_ASM("main/gamerender", func_00244880);
 

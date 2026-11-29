@@ -280,7 +280,7 @@ INCLUDE_ASM("fe/festatenetconfig", func_001B7088);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B70A8);
 
-INCLUDE_ASM("fe/festatenetconfig", callbackConfirmOverwrite__10cFEMemCard);
+INCLUDE_ASM("fe/festatenetconfig", func_001B70D0);
 
 INCLUDE_ASM("fe/festatenetconfig", func_001B7650);
 

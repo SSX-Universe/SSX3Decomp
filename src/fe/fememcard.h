@@ -87,7 +87,7 @@ public:
     static void callbackConfirmSaveTooBig();
     static void callbackConfirmInvalidCard();
     static void callbackConfirmNoCards();
-    static void func_001D68E8(); // asks whether to overwrite the highlighted file
+    static void callbackConfirmOverwrite(); // asks whether to overwrite the highlighted file
     static void func_001D69E0(); // shows the kT_POPUP200CreateEdit question
     static void callbackConfirmFormatFail();
     static void callbackConfirmFormatDone();

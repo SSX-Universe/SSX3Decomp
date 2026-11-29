@@ -224,7 +224,7 @@ void cFEStateUberTrick::trickVisible(bool visible)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharsetup", __19cFEStateRequestLineP9cUIEnginecb);
+INCLUDE_ASM("fe/festatecharsetup", onCreateScreen__17cFEStateUberTrick);
 
 INCLUDE_ASM("fe/festatecharsetup", func_00184B70);
 

@@ -79,7 +79,7 @@ void cFEMemCard::initFEMemCard(int type)
     manager->callbackIsPrevDevicePressed = isPrevMCPressed;
     manager->callbackIsRetryPressed = callbackIsRetryPressed;
     manager->callbackWriteUpdate = callbackWriteUpdate;
-    manager->callbackConfirmOverwrite = func_001D68E8;
+    manager->callbackConfirmOverwrite = cFEMemCard::callbackConfirmOverwrite;
     manager->callbackFileCorrupt = callbackFileCorrupt;
     manager->callbackReadUpdate = callbackReadUpdate;
     manager->callbackIsFormatPressed = isFormatPressed;
@@ -418,9 +418,9 @@ void cFEMemCard::callbackReadSuccess()
 }
 #endif
 
-INCLUDE_ASM("fe/fememcard", func_001D68E8__10cFEMemCard);
+INCLUDE_ASM("fe/fememcard", callbackConfirmOverwrite__10cFEMemCard);
 #ifdef SKIP_ASM
-void cFEMemCard::func_001D68E8()
+void cFEMemCard::callbackConfirmOverwrite()
 {
     unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[800];
     cMCOverlayManager* manager = SSXApp->getMCManager();
