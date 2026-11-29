@@ -524,3 +524,11 @@ with this version's differences: no 32-bit size field, no `if (n)` guard in SQge
 plain refill), no 0xb2fb/0xb4fb undelta types. Same reads, writes and branches; the rest is two spilled locals in
 swapped stack slots (0x4cc/0x4d0), s5/t9 swapped, and retail reloading the constant 1 for `leap[nextchar] = 1`.
 Tried: dropping the bitnum, cluelen and bitsunshifted initialisers (no gain).
+
+## visualfx/splashfx: `init__8tCrystalG8t2Vectori` (98.34%)
+
+Written like the matching tDrop::init (same FXRand/bracket shape) with the crystal toggles. The only difference:
+retail copies bracket()'s result into the register that held CrystalMinSize before the shrink loop; ours keeps it
+in the bracket temporary, which swaps two FPU registers and two lui registers. Tried: the two shrink multiplies in
+either order, a separate height local, assigning sizeY in a second statement, a t2Vector size local (89%), and
+counting the loop down (for/while on index).
