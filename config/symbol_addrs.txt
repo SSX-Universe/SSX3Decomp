@@ -2416,6 +2416,7 @@ setUnPauseTimer__9cGameComm = 0x002588A8; //type:func
 setFinishRaceAlone__9cGameComm = 0x00258950; //type:func
 gameStartGate__9cGameComm = 0x00258968; //type:func
 gameExit__9cGameComm = 0x00258AE0; //type:func
+func_00258C00__9cGameComm = 0x00258C00; //type:func
 func_00258CB0__9cGameComm = 0x00258CB0; //type:func
 func_00259288 = 0x00259288;
 func_00259310 = 0x00259310;

@@ -120,6 +120,7 @@ public:
     void setCommError();
     // Per-tick watchdog for a stalled or lost session.
     void checkActive();
+    void func_00258C00(); // see docs/unnamed_symbols.md
     void func_00258CB0(); // see docs/unnamed_symbols.md
     bool isOverlayTimeout() const { return mOverlayTimeout == 0; }
     void stopPauseTimeout()
