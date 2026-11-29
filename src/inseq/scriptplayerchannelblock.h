@@ -47,6 +47,7 @@ public:
     void LoadNextScriptKey();
     virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
     virtual void Stop();
+    virtual bool Update(float frame, float prevFrame, int& events);
     virtual ~cScriptPlayerChannelBlock();
     virtual void* GetValue();
     virtual void* GetCustom();
