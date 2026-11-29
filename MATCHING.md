@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,704 | 31.14% |
+| Matching | 4,707 | 31.16% |
 | Partial | 51 | 0.34% |
-| Not started | 10,352 | 68.52% |
+| Not started | 10,349 | 68.50% |
 | **Total** | **15,107** | |
 
-Code matched: 564,888 of 3,330,556 bytes (16.96%).
+Code matched: 565,488 of 3,330,556 bytes (16.98%).
 
 ## Per-file summary
 
@@ -124,6 +124,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/splashfx` | 11 | 1 | 7 | 19 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `main/gamestate` | 11 | 0 | 10 | 21 |
+| `object/animnode` | 10 | 1 | 3 | 14 |
 | `object/parentmodifier` | 11 | 0 | 2 | 13 |
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
@@ -133,7 +134,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 1 | 11 |
 | `main/ssxapp` | 10 | 0 | 7 | 17 |
-| `object/animnode` | 9 | 1 | 4 | 14 |
+| `object/animobject` | 10 | 0 | 0 | 10 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ui/uianimation` | 10 | 0 | 2 | 12 |
 | `ui/uitextscroll` | 10 | 0 | 4 | 14 |
@@ -141,7 +142,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/animmodel` | 9 | 0 | 14 | 23 |
 | `bx/appman` | 9 | 0 | 9 | 18 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
-| `object/animobject` | 9 | 0 | 1 | 10 |
 | `scripter/scriptobjcam` | 9 | 0 | 1 | 10 |
 | `ui/uivector` | 9 | 0 | 1 | 10 |
 | `worldpainter/worldpainterman` | 9 | 0 | 9 | 18 |
@@ -172,6 +172,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintbagt` | 6 | 0 | 16 | 22 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
 | `bx/hashname` | 6 | 0 | 0 | 6 |
+| `bx/memblockman` | 6 | 0 | 0 | 6 |
 | `bx/memman` | 6 | 0 | 0 | 6 |
 | `fe/festateoptions` | 6 | 0 | 54 | 60 |
 | `fe/festateriderbio` | 6 | 0 | 1 | 7 |
@@ -188,7 +189,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/railslidecontrol` | 5 | 0 | 2 | 7 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
 | `bx/cubicspline` | 5 | 0 | 0 | 5 |
-| `bx/memblockman` | 5 | 0 | 1 | 6 |
 | `camera/cameraalgolist` | 5 | 0 | 0 | 5 |
 | `camera/cameraalgorithms` | 5 | 0 | 2 | 7 |
 | `fe/ovstatelodge` | 5 | 0 | 0 | 5 |
@@ -18303,7 +18303,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00320518()` | Matching | 100.00% | 8 |
+| `TMemContainer<TMemBlock<8>, 256>::validate(void)` | Matching | 0.00% | 8 |
 
 ### `_Unknown/func_00320520`
 
@@ -18311,7 +18311,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00320520()` | Matching | 100.00% | 8 |
+| `TMemContainer<TMemBlock<16>, 512>::validate(void)` | Matching | 0.00% | 8 |
 
 ### `_Unknown/func_00320528`
 
@@ -18319,7 +18319,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00320528()` | Matching | 100.00% | 8 |
+| `TMemContainer<TMemBlock<32>, 768>::validate(void)` | Matching | 0.00% | 8 |
 
 ### `_Unknown/func_00320530`
 
@@ -18327,7 +18327,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00320530()` | Matching | 100.00% | 8 |
+| `TMemContainer<TMemBlock<64>, 3200>::validate(void)` | Matching | 0.00% | 8 |
 
 ### `_Unknown/func_00320538`
 
@@ -18335,7 +18335,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00320538()` | Matching | 100.00% | 8 |
+| `TMemContainer<TMemBlock<128>, 1200>::validate(void)` | Matching | 0.00% | 8 |
 
 ### `_Unknown/func_00320540`
 
@@ -18343,7 +18343,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00320540()` | Matching | 100.00% | 8 |
+| `TMemContainer<TMemBlock<256>, 512>::validate(void)` | Matching | 0.00% | 8 |
 
 ### `_Unknown/func_00320548`
 
@@ -18351,7 +18351,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00320548()` | Matching | 100.00% | 8 |
+| `TMemContainer<TMemBlock<512>, 256>::validate(void)` | Matching | 0.00% | 8 |
 
 ### `_Unknown/func_00320550`
 
@@ -25300,7 +25300,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/memblockman`
 
-5 matching, 0 partial, 1 not started (6 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25309,6 +25309,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMemBlockMan::free(void *)` | Matching | 98.51% | 288 |
 | `cMemBlockMan::alloc(unsigned int, unsigned int)` | Matching | 98.50% | 288 |
 | `cMemBlockMan::blockSize(void const *)` | Matching | 97.94% | 208 |
+| `cMemBlockMan::validate` | Matching | 95.09% | 88 |
 
 ### `bx/meminfoman`
 
@@ -27201,7 +27202,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animnode`
 
-9 matching, 1 partial, 4 not started (14 total)
+10 matching, 1 partial, 3 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27209,6 +27210,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimNode::cAnimNode(int, tObjNodeType, tInstanceRecord *, bool)` | Matching | 98.41% | 280 |
 | `cAnimNode::~cAnimNode(void)` | Matching | 98.28% | 232 |
 | `cAnimNode::cAnimNode(int, cBxReplayFrame *)` | Matching | 98.04% | 224 |
+| `cAnimNode::calcPosition(tInstanceRecord *, int, t4Vector &)` | Matching | 97.37% | 152 |
 | `cAnimNode::cacheFrame` | Matching | 97.22% | 144 |
 | `cAnimNode::updateRootTransform` | Matching | 97.06% | 136 |
 | `cAnimNode::frameUpdateEvent(float)` | Matching | 96.63% | 120 |
@@ -27218,7 +27220,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animobject`
 
-9 matching, 0 partial, 1 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27228,6 +27230,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimObjectNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
 | `cAnimObjectNode::updateNode` | Matching | 99.98% | 256 |
 | `cAnimObjectNode::cAnimObjectNode(int, tObjNodeType, tInstanceRecord *, tMakeAnimObjectData const *)` | Matching | 99.11% | 480 |
+| `cAnimObjectNode::signal(int, float)` | Matching | 98.82% | 360 |
 | `cAnimObjectNode::updateCycle` | Matching | 96.67% | 120 |
 | `cAnimObjectNode::updateOscillate` | Matching | 96.67% | 120 |
 | `cAnimObjectNode::cAnimObjectNode(int, cBxReplayFrame *)` | Matching | 96.43% | 112 |
