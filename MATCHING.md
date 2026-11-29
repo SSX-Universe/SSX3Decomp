@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,171 | 34.23% |
+| Matching | 5,173 | 34.24% |
 | Partial | 59 | 0.39% |
-| Not started | 9,877 | 65.38% |
+| Not started | 9,875 | 65.37% |
 | **Total** | **15,107** | |
 
-Code matched: 618,072 of 3,330,556 bytes (18.56%).
+Code matched: 619,464 of 3,330,556 bytes (18.60%).
 
 ## Per-file summary
 
@@ -24,7 +24,7 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
-| `util/menu` | 155 | 0 | 18 | 173 |
+| `util/menu` | 156 | 0 | 17 | 173 |
 | `scripter/ssxscriptengine` | 139 | 2 | 31 | 172 |
 | `main/memcard` | 101 | 1 | 18 | 120 |
 | `inseq/inseq` | 100 | 1 | 26 | 127 |
@@ -172,6 +172,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/padcache` | 7 | 0 | 0 | 7 |
 | `intersect/riderspheretree` | 7 | 0 | 2 | 9 |
 | `object/debouncenode` | 7 | 0 | 0 | 7 |
+| `object/meshanimnode` | 6 | 1 | 2 | 9 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `scripter/videngine` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
@@ -189,7 +190,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/tree` | 5 | 1 | 17 | 23 |
 | `main/gamemodehandler` | 6 | 0 | 12 | 18 |
 | `object/keyframeanim` | 6 | 0 | 0 | 6 |
-| `object/meshanimnode` | 5 | 1 | 3 | 9 |
 | `object/railmodifier` | 6 | 0 | 4 | 10 |
 | `object/texflipmodifier` | 5 | 1 | 1 | 7 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
@@ -28258,12 +28258,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/meshanimnode`
 
-5 matching, 1 partial, 3 not started (9 total)
+6 matching, 1 partial, 2 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cMeshAnimNode::cMeshAnimNode(int, cBxReplayFrame *)` | Matching | 100.00% | 160 |
 | `cMeshAnimNode::~cMeshAnimNode(void)` | Matching | 100.00% | 40 |
+| `cMeshAnimNode::init` | Matching | 99.43% | 720 |
 | `cMeshAnimNode::loseFocus` | Matching | 97.22% | 144 |
 | `cMeshAnimNode::expire(bool)` | Matching | 96.67% | 120 |
 | `cMeshAnimNode::update` | Partial | 95.63% | 520 |
@@ -30462,7 +30463,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/menu`
 
-155 matching, 0 partial, 18 not started (173 total)
+156 matching, 0 partial, 17 not started (173 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30547,6 +30548,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCommandMenuItem::cCommandMenuItem(void)` | Matching | 99.44% | 72 |
 | `cNullMenuItem::cNullMenuItem(char const *)` | Matching | 99.44% | 72 |
 | `cSpaceMenuItem::cSpaceMenuItem(int)` | Matching | 99.44% | 72 |
+| `cMenuItem::textPreRender(char const *, char const *, char const *)` | Matching | 99.40% | 672 |
 | `cEnumMenuItem::cEnumMenuItem(int)` | Matching | 99.38% | 64 |
 | `cCallbackMenuItem::cCallbackMenuItem(void)` | Matching | 99.38% | 64 |
 | `cExpandMenuItem::cExpandMenuItem(void)` | Matching | 99.33% | 120 |
