@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,724 | 31.27% |
-| Partial | 52 | 0.34% |
-| Not started | 10,331 | 68.39% |
+| Matching | 4,740 | 31.38% |
+| Partial | 53 | 0.35% |
+| Not started | 10,314 | 68.27% |
 | **Total** | **15,107** | |
 
-Code matched: 573,480 of 3,330,556 bytes (17.22%).
+Code matched: 574,376 of 3,330,556 bytes (17.25%).
 
 ## Per-file summary
 
@@ -58,9 +58,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
 | `ai/rideranim` | 30 | 0 | 4 | 34 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
+| `path/pathsys` | 29 | 0 | 13 | 42 |
 | `fe/ovstatemap` | 28 | 0 | 31 | 59 |
 | `object/objnode` | 28 | 0 | 1 | 29 |
-| `path/pathsys` | 28 | 0 | 14 | 42 |
 | `replay/frame` | 28 | 0 | 6 | 34 |
 | `sound/ssxAudio` | 28 | 0 | 55 | 83 |
 | `ui/uiscreen` | 28 | 0 | 10 | 38 |
@@ -722,6 +722,21 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0015BB18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BCC0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015BCC8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015BEC0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015BEE8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015BF10` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015BF38` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015BF60` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015BFA8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015BFD0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015BFF8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C018` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C040` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C068` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C090` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C0B8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C188` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_0015C1B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015C6C8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015C6D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0015C6D8` | 1 | 0 | 0 | 1 |
@@ -785,6 +800,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001E3408` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E7920` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E8FC0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001E92A8` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001F54A8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00212208` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002122E0` | 1 | 0 | 0 | 1 |
@@ -7220,23 +7236,43 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0015BEC0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setUseMetricUnits(bool)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_0015BEE8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setUseWidescreen(unsigned char)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_0015BF10`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setLanguage(unsigned char)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_0015BF38`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setBrightness(unsigned char)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_0015BF60`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setReplayOption(unsigned char)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_0015BF88`
 
@@ -7248,35 +7284,67 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0015BFA8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setSoundMode(unsigned char)` | Matching | 90.00% | 40 |
 
 ### `_Unknown/func_0015BFD0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setAudioMix(unsigned char)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_0015BFF8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setRadioBigVolume(unsigned char)` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_0015C018`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setCharacterVolume(unsigned char)` | Matching | 90.00% | 40 |
 
 ### `_Unknown/func_0015C040`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setSFXVolume(unsigned char)` | Matching | 90.00% | 40 |
 
 ### `_Unknown/func_0015C068`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setUseArcadeSFX(bool)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_0015C090`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setUseDJSpeechSFX(bool)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_0015C0B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setUseVOIP(bool)` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_0015C0E0`
 
@@ -7312,11 +7380,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_0015C188`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setQuickKeyMessage(int, char const *)` | Matching | 91.67% | 48 |
 
 ### `_Unknown/func_0015C1B8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBEOptionInterface::setHUDDetail(int)` | Matching | 90.00% | 40 |
 
 ### `_Unknown/func_0015C1E0`
 
@@ -11600,7 +11676,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001E92A8`
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `splitTextPictLine(tTextPictLine*)` | Partial | 98.03% | 568 |
 
 ### `_Unknown/func_001E95A0`
 
@@ -27788,7 +27868,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/pathsys`
 
-28 matching, 0 partial, 14 not started (42 total)
+29 matching, 0 partial, 13 not started (42 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27807,6 +27887,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPathSys::getNearAIPaths(t4Vector const &, cAIPath **, int, bool) const` | Matching | 99.09% | 448 |
 | `cPathSys::getNearTrackPaths(t4Vector const &, cTrackPath **, int) const` | Matching | 99.00% | 408 |
 | `cPathSys::getNearestSessionPoint(t3Vector &) const` | Matching | 98.81% | 344 |
+| `cPath::getPathPos(float, bool *) const` | Matching | 98.65% | 296 |
 | `cPathSys::loadTrackPaths(char *)` | Matching | 98.44% | 256 |
 | `cPathSys::loadAIPaths(char *)` | Matching | 98.06% | 248 |
 | `cPathSys::loadCheckpoints(char *)` | Matching | 97.62% | 168 |
