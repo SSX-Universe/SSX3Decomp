@@ -30,6 +30,9 @@ public:
     ~cMonitor();
     virtual void MONITOR_Update(); // the vtable's one new slot (0x483BA8)
     void MONITOR_BeginMonitoring();
+    // Posts a callback to run after delayMs (a delayed sound).
+    int MONITOR_Create(int delayMs, int (cController::*callback)(cController&, cMonitorInstance*), void* ptr,
+                       int data1, int data2, int data3, int data4);
 
     // The PS2 vtable pointer sits at 0x8D8, after the instances, so the counters start 4 bytes earlier than in
     // the PSP build.
