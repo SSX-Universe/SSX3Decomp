@@ -10,6 +10,8 @@ class cUIThing;
 // The attribute-buying screen (PSP class and member names). Only what decompiled code uses is declared.
 class cFEStateBuyAttrib : public cFEState {
 public:
+    virtual void onCreateScreen();
+    void updateExperienceDisplay(); // descriptive name
     void updateTotalCost();
     void updateBank();
     void updateLevels();       // descriptive name
@@ -22,7 +24,7 @@ public:
     /* 0x84 */ int mPotentialExperience[7];
     /* 0xA0 */ int mTotalCost;
     /* 0xA4 */ int mBank;
-    /* 0xA8 */ char UnknownA8[0x4];
+    /* 0xA8 */ int UnknownA8; // cleared when the screen opens
     /* 0xAC */ cUIThing* mpAttribMenu; // the "AttribMenu" widget
 };
 
