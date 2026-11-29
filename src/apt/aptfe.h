@@ -9,6 +9,9 @@
 // The front end's two riders, at cAptFE + 0xB0 (no source name).
 struct tUnknownFERiderList {
     cFERider* func_001A0548(int index);
+    // Unnamed (see docs/unnamed_symbols.md): both forward to one of the two riders.
+    void func_001A0508(int index, int charID, int arg);
+    void func_001A0570(int index, int visible);
 
     /* 0x0000 */ cFERider mRiders[2];
 };

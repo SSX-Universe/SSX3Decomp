@@ -101,6 +101,7 @@ public:
 
     /* 0x48 */ bool mbToSaveOptionScreen;
     /* 0x4C */ bool mbLetFrameGo;
+    /* 0x50 */ char Unknown50[0x4]; // retail allocates 0x54 bytes
 };
 
 #endif /* FE_FESTATEOPTIONS_H */
