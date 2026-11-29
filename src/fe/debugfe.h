@@ -82,6 +82,16 @@ class cDebugLobbyScreen : public cDebugScreen {
 public:
     cDebugLobbyScreen();
     void func_0017E030(const char* first, const char* second); // closes every menu, then passes both texts on
+    void func_0017E3B8(); // closes every menu and opens the one at 0x1534
+    void func_0017E368(); // closes every menu
+
+    // What RoomMenu runs when a user or the chat item is chosen (names from the mangled template arguments).
+    struct OnSelectUser {
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
+    struct OnChat {
+        /* 0x0 */ cDebugLobbyScreen* Screen;
+    };
     void func_0017E558(); // closes every menu and opens the one at 0x1044
     void func_0017E228(int id); // closes every menu, then passes the chosen item's ID on
     void func_0017E1C0(const char* name); // closes every menu, then passes the new persona's name on
@@ -162,6 +172,17 @@ public:
     /* 0x134 */ char Unknown134[0x34];
     /* 0x168 */ cTextMenuItem FirstItem;
     /* 0x194 */ cTextMenuItem SecondItem;
+};
+
+// A lobby room's menu (name from the mangled symbols). Only the two callbacks are declared. Item ID -2 is
+// the chat item; -1 does nothing; any other ID is a user.
+template <class TSelect, class TChat>
+class RoomMenu : public cMenu {
+public:
+    virtual tMIR onCommand(cMenuItem* item, int command);
+
+    /* 0x130 */ TSelect SelectCallback;
+    /* 0x134 */ TChat ChatCallback;
 };
 
 // The debug front end. Only the members used by decompiled code are declared.
