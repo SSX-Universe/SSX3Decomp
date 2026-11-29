@@ -119,7 +119,7 @@ const luno::cLunoVar& luno::cLunoTable::get(const luno::cLunoVar& index) const
 }
 #endif
 
-INCLUDE_ASM("luno/lunotable", luno_cLunoTable_set);
+INCLUDE_ASM("luno/lunotable", set__Q24luno10cLunoTableRCQ24luno8cLunoVarT1);
 
 INCLUDE_ASM("luno/lunotable", writeToReplayFrame__CQ24luno10cLunoTableP14cBxReplayFramePCc);
 #ifdef SKIP_ASM
@@ -163,6 +163,24 @@ void luno::cLunoTable::writeToReplayFrame(cBxReplayFrame* frame, const char* scr
 #endif
 
 INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno10cLunoTableP14cBxReplayFramePCc);
+#ifdef SKIP_ASM
+// Replaces the entries with the saved ones. The first 8 bytes of the table's data are saved as they are.
+void luno::cLunoTable::readFromReplayFrame(cBxReplayFrame* frame, const char* scriptBase)
+{
+    delete[] Data->Entries;
+    frame->read(reinterpret_cast<char*>(Data), 8);
+    Data->Entries = new ("TableData", 0xA0000000, 0) cLunoTableEntry[Data->Modulus + 1];
+    int count;
+    frame->read(reinterpret_cast<char*>(&count), sizeof(count));
+    for (int i = 0; i < count; i++) {
+        cLunoVar index;
+        index.readFromReplayFrame(frame, scriptBase);
+        cLunoVar value;
+        value.readFromReplayFrame(frame, scriptBase);
+        set(index, value);
+    }
+}
+#endif
 
 INCLUDE_ASM("luno/lunotable", _$_Q24luno8cLunoVar);
 #ifdef SKIP_ASM

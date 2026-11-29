@@ -40,6 +40,7 @@ public:
     void writeToReplayFrame(cBxReplayFrame* frame, const char* scriptBase) const;
     void readFromReplayFrame(cBxReplayFrame* frame, const char* scriptBase);
     const cLunoVar& get(const cLunoVar& index) const;
+    void set(const cLunoVar& index, const cLunoVar& value);
 
     /* 0x0 */ cLunoTableData* Data;
 };
