@@ -107,7 +107,7 @@ void LobbyMan::func_0025B800()
 
 INCLUDE_ASM("online/lobbyman", onlobbyconnect__8LobbyManP12LobbyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_0025B9C8);
+INCLUDE_ASM("online/lobbyman", func_0025B9C8__8LobbyManP18tUnknownNetAccount);
 
 INCLUDE_ASM("online/lobbyman", func_0025BC48);
 

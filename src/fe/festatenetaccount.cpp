@@ -374,9 +374,9 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A9890);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A98B0);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A98B8);
+INCLUDE_ASM("fe/festatenetaccount", func_001A98B8__11cFEStateNetPCc);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9930);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9930__11cFEStateNet);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9A18);
 
