@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,425 | 35.91% |
-| Partial | 61 | 0.40% |
-| Not started | 9,621 | 63.69% |
+| Matching | 5,426 | 35.92% |
+| Partial | 62 | 0.41% |
+| Not started | 9,619 | 63.67% |
 | **Total** | **15,107** | |
 
-Code matched: 639,032 of 3,330,556 bytes (19.19%).
+Code matched: 639,640 of 3,330,556 bytes (19.21%).
 
 ## Per-file summary
 
@@ -56,7 +56,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ai` | 40 | 0 | 20 | 60 |
 | `be/beintstat` | 40 | 0 | 7 | 47 |
 | `online/sharedloginman` | 39 | 0 | 6 | 45 |
-| `world/worldcache` | 34 | 1 | 5 | 40 |
+| `world/worldcache` | 34 | 2 | 4 | 40 |
 | `ai/rideranim` | 33 | 1 | 0 | 34 |
 | `render/particle` | 32 | 1 | 13 | 46 |
 | `animation/animsequencer` | 32 | 0 | 6 | 38 |
@@ -135,6 +135,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintecon` | 11 | 0 | 5 | 16 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `main/gamestate` | 11 | 0 | 10 | 21 |
+| `main/ssxapp` | 11 | 0 | 6 | 17 |
 | `object/animnode` | 10 | 1 | 3 | 14 |
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
 | `sound/monitor` | 11 | 0 | 1 | 12 |
@@ -143,7 +144,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 1 | 11 |
-| `main/ssxapp` | 10 | 0 | 7 | 17 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `replay/replaycache` | 10 | 0 | 1 | 11 |
 | `ui/uianimation` | 10 | 0 | 2 | 12 |
@@ -27896,7 +27896,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/ssxapp`
 
-10 matching, 0 partial, 7 not started (17 total)
+11 matching, 0 partial, 6 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27904,6 +27904,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXApp::purge` | Matching | 99.92% | 536 |
 | `cSSXApp::initLocale` | Matching | 99.88% | 320 |
 | `cSSXApp::preUpdate` | Matching | 99.85% | 192 |
+| `cSSXApp::init(int, char **)` | Matching | 99.49% | 608 |
 | `cSSXApp::parseCommandLine(int, char **)` | Matching | 98.98% | 632 |
 | `cSSXApp::startFELoad` | Matching | 96.95% | 152 |
 | `cSSXApp::startGameLoad` | Matching | 95.42% | 96 |
@@ -31164,7 +31165,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/worldcache`
 
-34 matching, 1 partial, 5 not started (40 total)
+34 matching, 2 partial, 4 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -31187,6 +31188,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldCache::addBxStreamDataSubmit(unsigned int, eBxStreamDataType, tResourceID, char *)` | Matching | 98.80% | 336 |
 | `cWorldCache::resetPageMap` | Matching | 98.43% | 280 |
 | `cWorldCache::purge` | Matching | 98.39% | 248 |
+| `cWorldCache::addBxStreamDataTest(unsigned int, eBxStreamDataType, tResourceID, unsigned int)` | Partial | 97.81% | 576 |
 | `cWorldBlockAllocator::~cWorldBlockAllocator(void)` | Matching | 97.62% | 168 |
 | `cWorldMemoryMan::cWorldMemoryMan(void)` | Matching | 97.06% | 136 |
 | `cWorldCache::touchPage(unsigned int, float)` | Matching | 96.84% | 128 |

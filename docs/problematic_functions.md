@@ -544,3 +544,9 @@ base as `index*4 + base` (addu a0, a0, v1) and keeps the scaled index in s0 from
 v1 (ours a0). Tried: the "already referenced" test both ways round (!= 0 first gives retail's block order), a bool
 result local, a post-increment test, `m_pDataTag + index`.
 
+
+## main/ssxapp: `init__7cSSXAppiPPc` (MATCH, only with `volatile`)
+
+Matches, but only with the new cPadCache pointer declared `cPadCache* volatile`: retail keeps it in a stack slot
+across the `init()` call. The original source probably did something natural that spills it (took its address,
+passed it by reference); a later pass should look for that form.
