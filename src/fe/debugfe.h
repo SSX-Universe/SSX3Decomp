@@ -91,13 +91,15 @@ public:
     /* 0x0004 */ char Unknown0004[0x1C14];
 };
 
-// A menu with one abort item (name from the mangled symbols). The item at 0x134 isn't declared.
+// A menu with one abort item (name from the mangled symbols).
 template <class TCallback>
 class AbortMenu : public cMenu {
 public:
+    AbortMenu(const TCallback& callback);
     virtual tMIR onCommand(cMenuItem* item, int command);
 
     /* 0x130 */ TCallback Callback;
+    /* 0x134 */ cCommandMenuItem AbortItem;
 };
 
 // The debug front end. Only the members used by decompiled code are declared.
