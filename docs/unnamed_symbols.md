@@ -291,7 +291,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x0028CF98` `cSSXAudio::func_0028CF98(int, int, int, int)` (sound/ssxmusic): the request line calls it with (0, 0, -1, 1) after storing the picked song at cSSXAudio+0x508; probably starts that song.
 - `0x002B4978` `func_002B4978(void* music, int song)` (sound/musicsys): the request line calls it with &cSSXAudio::Unknown118 outside a game; probably previews the song.
 - func_002ADC30__8cMonitori (cMonitor): index of the nth free mMonitorInstance slot, or -1.
-- func_002AD888__16cMonitorInstance...: sets a monitor slot up (delay, callback, ptr, four data words).
 - be/beintnetwork cBENetworkInterface: `func_0015C3D8`/`func_0015C3E8` and `func_0015C3F8`/`func_0015C408` set and get two ints of networkOpt (0x328, 0x32C); `func_0015C418`/`func_0015C4D0` and `func_0015C4E0`/`func_0015C598` set and get its two 0xAC-byte records (0x330, 0x3DC); `func_0015C5B8` and `func_0015C5A8` return its 16-byte buffers at 0x488 and 0x498.
 | `func_00258C00` | `cGameComm` member: while connected with no error, counts Unknown054[0] up and sends command packet (type 3) command 2. |
 - replay: `0x00270E68` `cReplay::func_00270E68()`: calls func_00270F20, clears the save state at +0x638..+0x680 and sets +0x684 to 0xDEADBEEF; cFEMemCard::writeStart calls it before a replay is saved.

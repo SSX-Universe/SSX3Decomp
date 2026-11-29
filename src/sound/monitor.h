@@ -9,9 +9,14 @@ class cMonitorInstance {
 public:
     cMonitorInstance();
     ~cMonitorInstance();
-    // Sets the slot up to run the callback after delayMs.
-    void func_002AD888(int delayMs, int (cController::*callback)(cController&, cMonitorInstance*), void* ptr,
-                       int data1, int data2, int data3, int data4);
+    // Sets the slot up to run the callback after delayMs (PSP names from here).
+    void Create(int delayMs, int (cController::*callback)(cController&, cMonitorInstance*), void* ptr, int data1,
+                int data2, int data3, int data4);
+    bool IsFree();
+    void Reset();
+    void CountReset(int count);
+    void Enable();
+    void Disable();
 
     /* 0x00 */ int mEnabled;
     /* 0x04 */ int mCountReset;
