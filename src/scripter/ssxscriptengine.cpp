@@ -1,4 +1,8 @@
 #include "common.h"
+#include "bx/memman.h"
+#include "bx/bxutil.h"
+#include "filesys.h"
+#include <string.h>
 #include "sound/ssxaudio.h"
 #include "sound/audiointerface.h"
 #include "ui/uistate.h"
@@ -18,6 +22,9 @@
 #include "main/ssxapp.h"
 #include "scripter/ssxscriptengine.h"
 #include "ai/ai.h"
+#include "ai/rider.h"
+#include "ai/computer.h"
+#include "ai/player.h"
 #include "scripter/scriptentity.h"
 #include "visualfx/renderstateman.h"
 
@@ -888,6 +895,27 @@ INCLUDE_ASM("scripter/ssxscriptengine", __16cSSXScriptEngine);
 INCLUDE_ASM("scripter/ssxscriptengine", _$_16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", InitOnce__16cSSXScriptEngine);
+#ifdef SKIP_ASM
+// Loads the master script table and, when there is one, its debug names, then sets up the base engine.
+void cSSXScriptEngine::InitOnce()
+{
+    mpMasterTableHeader = static_cast<tSSXHiveScriptMasterTableHeader*>(FILE_loadz(D_004A3494, 0));
+    mpMasterTable = &mpMasterTableHeader->masterTableStart;
+    mpMasterTableDebug = static_cast<char*>(FILE_loadz(D_004A3498, 0));
+    if (mpMasterTableDebug) {
+        for (int i = 0; i < mpMasterTableHeader->numScripts; i++) {
+            mpMasterTable[i].debugNamePtr = reinterpret_cast<int>(mpMasterTableDebug) + mpMasterTable[i].debugNamePtr;
+        }
+    } else {
+        for (int i = 0; i < mpMasterTableHeader->numScripts; i++) {
+            mpMasterTable[i].debugNamePtr = 0;
+        }
+    }
+    mNumFramesNoSkip = 0;
+    mNumAsyncs = 0;
+    SetupBXEngine(mpMasterTableHeader->numScripts, 10, 0x4000);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", DeInitOnce__16cSSXScriptEngine);
 #ifdef SKIP_ASM
@@ -1376,6 +1404,27 @@ void cSSXScriptEngine::OnScriptDataReleased(int dataIdentifier)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnAttachData__16cSSXScriptEnginePCcPviRPvT4);
+#ifdef SKIP_ASM
+// Registers attached data by the first three letters of its name: a script (type 0), an animation bank (1)
+// or a sound bank (2). The first user value is the type, the second the bank slot.
+void cSSXScriptEngine::OnAttachData(const char* name, void* data, int size, void*& userData1, void*& userData2)
+{
+    if (strncmp("scr", name, 3) == 0) {
+        tSSXScriptHeader* header = const_cast<tSSXScriptHeader*>(GetSSXScriptHeader(static_cast<char*>(data)));
+        header->bankNum = mAttachingBank;
+        userData1 = 0;
+        AttachScript(data, header->scriptIndex);
+    } else if (strncmp("anm", name, 3) == 0) {
+        userData1 = reinterpret_cast<void*>(1);
+        userData2 = reinterpret_cast<void*>(mAttachingBank);
+        mAnimationBankManager.LinkBank(mAttachingBank, static_cast<char*>(data));
+    } else if (strncmp("snd", name, 3) == 0) {
+        userData1 = reinterpret_cast<void*>(2);
+        userData2 = reinterpret_cast<void*>(mAttachingBank);
+        mSoundBankManager.LinkBank(mAttachingBank, static_cast<char*>(data), size);
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", OnDetachData__16cSSXScriptEnginePviT1T1);
 #ifdef SKIP_ASM
@@ -1475,6 +1524,89 @@ tScriptSoundBankInfo* cSSXScriptEngine::GetSoundBankInfo(int userID)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetSubjectRider__16cSSXScriptEngineiP17cScriptPlayerMain);
+#ifdef SKIP_ASM
+// The rider who plays a script role (the roles of BuildCharacterBitRoleArray), or 0. The computer and actor
+// roles run on into each other's lists.
+cRider* cSSXScriptEngine::GetSubjectRider(int role, cScriptPlayerMain* player)
+{
+    switch (role) {
+    case 0: {
+        int index = GetScriptSetupInfo(player)->mainCharAIIndex;
+        if (index >= 0) {
+            return SSXApp->Game->AI->Riders[index];
+        }
+        break;
+    }
+    case 1: {
+        int index = GetScriptSetupInfo(player)->supportChar0AIIndex;
+        if (index >= 0) {
+            return SSXApp->Game->AI->Riders[index];
+        }
+        break;
+    }
+    case 2: {
+        int index = GetScriptSetupInfo(player)->supportChar1AIIndex;
+        if (index >= 0) {
+            return SSXApp->Game->AI->Riders[index];
+        }
+        break;
+    }
+    case 3:
+    case 4: {
+        int i = role - 3;
+        cAI* ai = SSXApp->Game->AI;
+        if (i < ai->NumberOfPlayersAllocated) {
+            return ai->Players[i];
+        }
+        break;
+    }
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9: {
+        int i = role - 5;
+        cAI* ai = SSXApp->Game->AI;
+        if (i < ai->NumberOfComputersAllocated + ai->NumberOfActorsAllocated) {
+            if (i < ai->NumberOfComputersAllocated) {
+                return ai->Computers[i];
+            }
+            return ai->Actors[i - ai->NumberOfComputersAllocated];
+        }
+        break;
+    }
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14: {
+        int i = role - 10;
+        cAI* ai = SSXApp->Game->AI;
+        if (i < ai->NumberOfActorsAllocated + ai->NumberOfComputersAllocated) {
+            if (i < ai->NumberOfActorsAllocated) {
+                return ai->Actors[i];
+            }
+            return ai->Computers[i - ai->NumberOfActorsAllocated];
+        }
+        break;
+    }
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+    case 19:
+    case 20: {
+        int i = role - 15;
+        cAI* ai = SSXApp->Game->AI;
+        if (i < ai->NumberOfRidersAllocated) {
+            return ai->Riders[i];
+        }
+        break;
+    }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetAnchorOrientation__16cSSXScriptEngineiP17cScriptPlayerMainR8t4VectorRfN24);
 
@@ -1590,8 +1722,89 @@ INCLUDE_ASM("scripter/ssxscriptengine", AppendStartSequence__16cSSXScriptEngine1
 INCLUDE_ASM("scripter/ssxscriptengine", AppendEndEventSequence__16cSSXScriptEngine);
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetScriptFromCategory__16cSSXScriptEngine18eSSXScriptCategoryiii);
+#ifdef SKIP_ASM
+// Picks at random among the category's scripts that fit the characters, keeping only those played least often.
+const tSSXHiveScriptFilter* cSSXScriptEngine::GetScriptFromCategory(eSSXScriptCategory category, int arg0, int arg1,
+                                                                   int arg2)
+{
+    if (mpFilterTableHeader == 0 || mpCategoryFilterTable[category].numScripts == 0) {
+        return 0;
+    }
+    int roleBits[21];
+    BuildCharacterBitRoleArray(roleBits, arg0, arg1, arg2);
+    int fewestPlays = 0xFFFF;
+    int numFound = 0;
+    const tSSXHiveScriptFilter** found = new ("ScriptChoice", 0x100, 0) const tSSXHiveScriptFilter*[100];
+    int numScripts = mpCategoryFilterTable[category].numScripts;
+    const tSSXHiveScriptFilter* filters =
+        reinterpret_cast<const tSSXHiveScriptFilter*>(mpCategoryFilterTable[category].scriptFilterPtr);
+    for (int i = 0; i < numScripts; i++) {
+        const tSSXHiveScriptFilter* filter = &filters[i];
+        int plays = mpMasterTable[filter->scriptIndex].numTimesPlayed;
+        if (plays > fewestPlays) {
+            continue;
+        }
+        bool excluded = false;
+        for (int role = 0; role < 21; role++) {
+            if (filter->charFilters[role] != 0 && (roleBits[role] & filter->charFilters[role]) == 0) {
+                excluded = true;
+                break;
+            }
+        }
+        if (excluded) {
+            continue;
+        }
+        if (plays < fewestPlays) {
+            fewestPlays = plays;
+            numFound = 0;
+        }
+        found[numFound++] = filter;
+    }
+    const tSSXHiveScriptFilter* choice = numFound != 0 ? found[BXrand() % numFound] : 0;
+    if (found != 0) {
+        delete[] found;
+    }
+    return choice;
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", SyncLoadScriptBank__16cSSXScriptEngineiPCciiPci);
+#ifdef SKIP_ASM
+// Loads a script bank at once into a free bank slot, into pMem when given.
+void cSSXScriptEngine::SyncLoadScriptBank(int bankNum, const char* pFilename, int memFlags, int dataIdentifier,
+                                          char* pMem, int memSize)
+{
+    tSSXScriptBankInfo* bank = &mScriptDataBanks[bankNum];
+    if (bank->dataBankHandle != 0) {
+        return;
+    }
+    bank->dataIdentifier = dataIdentifier;
+    char* data;
+    int size = 0;
+    if (pMem != 0) {
+        data = 0;
+        if (FILE_loadatz(pFilename, pMem, 0)) {
+            data = pMem;
+        }
+    } else {
+        data = static_cast<char*>(FILE_loadz(pFilename, memFlags));
+        if (data != 0) {
+            size = BXFILE_size(pFilename);
+        }
+    }
+    if (data == 0) {
+        bank->Clear();
+    } else {
+        mAttachingBank = bankNum;
+        bank->dataBankHandle = AttachData(pFilename, data, size);
+        mAttachingBank = 10;
+        bank->dynamicMem = true;
+        if (pMem != 0) {
+            bank->dynamicMem = false;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", AsyncLoadScriptBank__16cSSXScriptEngineiPCciiPci);
 #ifdef SKIP_ASM
@@ -1762,6 +1975,77 @@ void cSSXScriptEngine::ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", BuildCharacterBitRoleArray__16cSSXScriptEnginePiiii);
+#ifdef SKIP_ASM
+// For each of the 21 script roles, the bit of the character that would play it (0 when nobody does): the
+// three given riders, then the players, computer riders, actors and all riders in order.
+void cSSXScriptEngine::BuildCharacterBitRoleArray(int* roleBits, int arg0, int arg1, int arg2)
+{
+    cAI* ai = SSXApp->Game->AI;
+    int numPlayers = ai->NumberOfPlayersAllocated;
+    int numComputers = ai->NumberOfComputersAllocated;
+    for (int role = 0; role < 21; role++) {
+        roleBits[role] = 0;
+        switch (role) {
+        case 0:
+            if (arg0 < 0) {
+                break;
+            }
+            roleBits[role] = D_00481BB0[ai->Riders[arg0]->getIdentity()];
+            break;
+        case 1:
+            if (arg1 < 0) {
+                break;
+            }
+            roleBits[role] = D_00481BB0[ai->Riders[arg1]->getIdentity()];
+            break;
+        case 2:
+            if (arg2 < 0) {
+                break;
+            }
+            roleBits[role] = D_00481BB0[ai->Riders[arg2]->getIdentity()];
+            break;
+        case 3:
+        case 4:
+            if (role - 3 >= numPlayers) {
+                break;
+            }
+            roleBits[role] = D_00481BB0[ai->Players[role - 3]->getIdentity()];
+            break;
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+            if (role - 5 >= numComputers) {
+                break;
+            }
+            roleBits[role] = D_00481BB0[ai->Computers[role - 5]->getIdentity()];
+            break;
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+            if (role - 10 >= ai->NumberOfActorsAllocated) {
+                break;
+            }
+            roleBits[role] = D_00481BB0[ai->Actors[role - 10]->getIdentity()];
+            break;
+        case 15:
+        case 16:
+        case 17:
+        case 18:
+        case 19:
+        case 20:
+            if (role - 15 >= ai->NumberOfRidersAllocated) {
+                break;
+            }
+            roleBits[role] = D_00481BB0[ai->Riders[role - 15]->getIdentity()];
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsBankLoading__16cSSXScriptEnginei);
 #ifdef SKIP_ASM

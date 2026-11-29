@@ -30,6 +30,7 @@ struct tBXScriptState {
 };
 
 class cScriptPlayerMain;
+class cRider;
 class cScriptPlayerEntity;
 class cInSeqCommEntity;
 class cInSeq;
@@ -447,6 +448,11 @@ public:
     bool IsInTransportSequence();
     bool EndTransportSequence();
     void DeInitOnce();
+    cRider* GetSubjectRider(int role, cScriptPlayerMain* player);
+    void InitOnce();
+    void SyncLoadScriptBank(int bankNum, const char* pFilename, int memFlags, int dataIdentifier, char* pMem, int memSize);
+    void OnAttachData(const char* name, void* data, int size, void*& userData1, void*& userData2);
+    void BuildCharacterBitRoleArray(int* roleBits, int arg0, int arg1, int arg2);
     void AddToNISListByScriptHashID(eNISList list, unsigned int hashID, int arg0, int arg1, int arg2, int arg3);
     bool OnDataUnavailable(int scriptDataIndex);
     void AsyncLoadScriptBank(int bankNum, const char* pFilename, int memFlags, int dataIdentifier, char* pMem, int memSize);
@@ -480,6 +486,13 @@ public:
     /* 0xA38 */ cScriptSoundBankManager mSoundBankManager;
     /* 0xA48 */ int mAttachingBank; // the bank slot being attached, else 10
 };
+
+// The master script table's file name and its debug names' file name (small data, unnamed).
+extern const char* D_004A3494;
+extern const char* D_004A3498;
+
+// One bit per character identity (unnamed table in .rodata).
+extern const int D_00481BB0[];
 
 // The script engine (small data, PSP name).
 extern cSSXScriptEngine* ScriptEngine;
