@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,679 | 30.97% |
-| Partial | 54 | 0.36% |
-| Not started | 10,374 | 68.67% |
+| Matching | 4,687 | 31.03% |
+| Partial | 51 | 0.34% |
+| Not started | 10,369 | 68.64% |
 | **Total** | **15,107** | |
 
-Code matched: 555,992 of 3,330,556 bytes (16.69%).
+Code matched: 561,320 of 3,330,556 bytes (16.85%).
 
 ## Per-file summary
 
@@ -26,7 +26,7 @@ Only files with at least one Matching or Partial function are listed here; files
 |---|---|---|---|---|
 | `util/menu` | 155 | 0 | 18 | 173 |
 | `scripter/ssxscriptengine` | 115 | 1 | 56 | 172 |
-| `main/memcard` | 98 | 4 | 18 | 120 |
+| `main/memcard` | 101 | 1 | 18 | 120 |
 | `wscript/wscriptman` | 83 | 1 | 25 | 109 |
 | `inseq/inseq` | 82 | 1 | 44 | 127 |
 | `util/bxps2memcard` | 73 | 0 | 20 | 93 |
@@ -35,8 +35,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintreward` | 59 | 1 | 4 | 64 |
 | `ai/rider` | 55 | 3 | 56 | 114 |
 | `fe/fememcard` | 57 | 0 | 9 | 66 |
+| `fe/fepopup` | 53 | 0 | 29 | 82 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
-| `fe/fepopup` | 49 | 0 | 33 | 82 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `main/visualeffectsmenu` | 48 | 0 | 32 | 80 |
 | `bx/bxstring` | 47 | 0 | 1 | 48 |
@@ -1097,6 +1097,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/get_cCTActionNone` | 1 | 0 | 0 | 1 |
 | `_Unknown/get_cCTActionSpline` | 1 | 0 | 0 | 1 |
 | `_Unknown/get_cCTActionSwitchCam` | 1 | 0 | 0 | 1 |
+| `_Unknown/get_cCTBoundObjBox` | 1 | 0 | 0 | 1 |
 | `_Unknown/get_cCTBoundObjEllipse` | 1 | 0 | 0 | 1 |
 | `_Unknown/get_cCTBoundObjLine` | 1 | 0 | 0 | 1 |
 | `_Unknown/get_cCTBoundObjPoint` | 1 | 0 | 0 | 1 |
@@ -23685,7 +23686,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/get_cCTBoundObjBox`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `get_cCTBoundObjBox(char**, cCTBoundObjBox&)` | Matching | 100.00% | 240 |
 
 ### `_Unknown/get_cCTBoundObjEllipse`
 
@@ -25800,7 +25805,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fepopup`
 
-49 matching, 0 partial, 33 not started (82 total)
+53 matching, 0 partial, 29 not started (82 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25809,6 +25814,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenPopup::onDestroyScreen` | Matching | 100.00% | 32 |
 | `cScreenPopup::onGainFocus(cUIState *)` | Matching | 100.00% | 168 |
 | `cScreenPopup::onLoseTransition` | Matching | 100.00% | 8 |
+| `cScreenPopup::initScreenPopup(cPopupInfo *)` | Matching | 100.00% | 552 |
+| `cScreenPopup::handleEntryBox(cPopupInfo *)` | Matching | 100.00% | 784 |
 | `cScreenPopup::centerOffset` | Matching | 100.00% | 64 |
 | `cScreenPopup::centerPopup` | Matching | 100.00% | 656 |
 | `cUIStateBuyPopup::cUIStateBuyPopup(cUIEngine *, cUIState *, char)` | Matching | 100.00% | 136 |
@@ -25818,6 +25825,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScreenPopup::setTextString(cBXString &, cUIText *)` | Matching | 99.60% | 200 |
 | `cScreenPopup::setTextString(cBXString &, tPopupElement const *)` | Matching | 99.55% | 368 |
 | `cUIStateBuyPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.55% | 88 |
+| `cScreenPopup::resizeBackground(t3Vector, float, float)` | Matching | 99.50% | 800 |
+| `cScreenPopup::FillOptions(cPopupInfo *)` | Matching | 99.31% | 576 |
 | `cUIStateBuyPopup::initBuyTrick(char const *, int, int)` | Matching | 99.23% | 104 |
 | `cScreenPopup::scaleBackground(t3Vector)` | Matching | 98.98% | 392 |
 | `cScreenPopup::adjustMenuPosition` | Matching | 98.91% | 368 |
@@ -26774,7 +26783,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-98 matching, 4 partial, 18 not started (120 total)
+101 matching, 1 partial, 18 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26790,6 +26799,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::UpdateFileExists` | Matching | 100.00% | 104 |
 | `cMCOverlayManager::UpdateInitFileCheck` | Matching | 100.00% | 88 |
 | `cMCOverlayManager::UpdateInitFileCheckDone` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::UpdateCheckCards` | Matching | 100.00% | 736 |
 | `cMCOverlayManager::UpdateNoCardsError` | Matching | 100.00% | 128 |
 | `cMCOverlayManager::UpdateCardInvalid` | Matching | 100.00% | 128 |
 | `cMCOverlayManager::UpdateFormatProgress` | Matching | 100.00% | 168 |
@@ -26806,6 +26816,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::UpdateLoadDoneWait` | Matching | 100.00% | 192 |
 | `cMCOverlayManager::UpdateLoadConfirm` | Matching | 100.00% | 192 |
 | `cMCOverlayManager::UpdateLoadStart` | Matching | 100.00% | 128 |
+| `cMCOverlayManager::UpdateLoad` | Matching | 100.00% | 768 |
 | `cMCOverlayManager::UpdateLoadClosing` | Matching | 100.00% | 184 |
 | `cMCOverlayManager::UpdateDeleteDoneWait` | Matching | 100.00% | 256 |
 | `cMCOverlayManager::UpdateDeleteDone` | Matching | 100.00% | 104 |
@@ -26823,6 +26834,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::SettingsWriteStart` | Matching | 99.80% | 224 |
 | `cMCOverlayManager::setTitleString(int)` | Matching | 99.67% | 392 |
 | `cMCOverlayManager::GetTitleString(int, unsigned short *)` | Matching | 99.60% | 312 |
+| `cMCOverlayManager::UpdateReadingCard` | Matching | 99.54% | 872 |
 | `cMCOverlayManager::GatherDeviceInfo(int)` | Matching | 99.11% | 448 |
 | `cMCOverlayManager::getDeviceState` | Matching | 99.09% | 440 |
 | `cMCOverlayManager::getFileName(tMCFileType, unsigned short *, int)` | Matching | 99.06% | 128 |
@@ -26844,11 +26856,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::UpdateCardDamaged` | Matching | 96.88% | 128 |
 | `cMCOverlayManager::InitiateFileCheck` | Matching | 96.88% | 128 |
 | `cMCOverlayManager::WriteFailed(bool)` | Matching | 96.84% | 128 |
-| `cMCOverlayManager::UpdateLoad` | Partial | 96.74% | 768 |
 | `cMCOverlayManager::RecheckCard` | Matching | 96.67% | 120 |
 | `cMCOverlayManager::UpdateCardChanged` | Matching | 96.43% | 112 |
 | `cMCOverlayManager::updateDeviceStateMonitor` | Matching | 96.15% | 104 |
-| `cMCOverlayManager::UpdateReadingCard` | Partial | 95.85% | 872 |
 | `cMCOverlayManager::ReturnToDevSelectScreen` | Matching | 95.83% | 96 |
 | `cMCOverlayManager::UpdateDeleteFailed` | Matching | 95.83% | 96 |
 | `cMCOverlayManager::UpdateInitFormatFailed` | Matching | 95.83% | 96 |
@@ -26857,7 +26867,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::CancelCardOp(bool)` | Matching | 95.79% | 96 |
 | `cMCOverlayManager::UpdateFormatFailed` | Matching | 95.45% | 88 |
 | `cMCOverlayManager::getDeviceNumberString(unsigned short *, int)` | Matching | 94.50% | 80 |
-| `cMCOverlayManager::UpdateCheckCards` | Partial | 94.48% | 736 |
 | `cMCOverlayManager::UpdateCheckCardsWait` | Matching | 94.44% | 72 |
 | `cMCOverlayManager::WriteData(char *, int)` | Matching | 94.39% | 72 |
 | `cMCOverlayManager::ReadData(char *, int)` | Matching | 93.75% | 64 |
