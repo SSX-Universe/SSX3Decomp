@@ -85,12 +85,15 @@ public:
     /* 0x4C */ tPopupElement mtPostPending;
     /* 0x54 */ tConfirmElement mtConfirmation[5];
     /* 0x90 */ int miLayerOffset;
-    /* 0x94 */ char Unknown94[0x4];
+    /* 0x94 */ int miMiscData;
     /* 0x98 */ bool mbPassUpdate;
     /* 0x9C */ t3Vector mvOffset;
     /* 0xA8 */ bool mbReceivePrev;
     /* 0xAC */ int miDefaultOption;
-    /* 0xB0 */ char UnknownB0[0x10];
+    /* 0xB0 */ float mfMinSize;
+    /* 0xB4 */ bool mbDeferEventsFlag;
+    /* 0xB8 */ bool mbCenterOptions;
+    /* 0xBC */ bool mbCenterText;
     /* 0xC0 */ ePopupBackground meBackgroundType; // PSP 0xB8
     /* 0xC4 */ int miMaxChars;                    // PSP 0xBC
     /* 0xC8 */ // vtable pointer
@@ -175,6 +178,12 @@ public:
     void getMessageLineWrapSize(tPopupElement* element, t3Vector& size);
     void getMessageLineWrapSize(cUIText* text, const unsigned short* string, t3Vector& size);
     void getMessageLineWrapSize(cUIText* text, const char* string, t3Vector& size);
+    void FillOptions(cPopupInfo* pInfo);
+    bool handleEntryBox(cPopupInfo* pInfo);
+    void FillObjectPointers();
+    void setupBackgroundType(ePopupBackground type);
+    void adjustLayer(int layer);
+    void FillTextEntryBox();
     void restoreElements();
     void initScreenPopup(cPopupInfo* pInfo);
     void scaleBackground(t3Vector size);
@@ -215,12 +224,13 @@ public:
     /* 0x080 */ cUIText* mpEntryText; // shows what the keyboard popup entered
     /* 0x084 */ cUIThing* mpStaticBox;   // PSP cUIText
     /* 0x088 */ cUIThing* mpTextBoxPair; // PSP cUIPair
-    /* 0x08C */ char Unknown08C[0x4];
+    /* 0x08C */ cUIThing* mpEnterBoxBackground; // PSP cUIVector
     /* 0x090 */ cUIText* mpOptions[5];
     /* 0x0A4 */ char Unknown0A4[0x14];
     /* 0x0B8 */ bool mbNoEntryOnNext;
     /* 0x0BC */ cPopupInfo info;
-    /* 0x188 */ char Unknown188[0x18];
+    /* 0x188 */ t3Vector mvPosBackWhite; // PSP 0x180
+    /* 0x194 */ t3Vector mvPosBackRed;
     /* 0x1A0 */ t3Vector mvPosMenu; // PSP 0x198
     /* 0x1AC */ t3Vector mvPosButtons;
     /* 0x1B8 */ t3Vector mvPosTitle;
@@ -228,7 +238,11 @@ public:
     /* 0x1F4 */ t3Vector mvSizeBackWhite; // PSP 0x1EC
     /* 0x200 */ char Unknown200[0x18];
     /* 0x218 */ t3Vector mvSizeBackSmall; // PSP 0x210
-    /* 0x224 */ char Unknown224[0x3C];
+    /* 0x224 */ t3Vector mvPosBackLarge; // PSP 0x21C
+    /* 0x230 */ t3Vector mvPosBackLargeOutline;
+    /* 0x23C */ t3Vector mvPosBackSmall;
+    /* 0x248 */ t3Vector mvPosBackSmallOutline;
+    /* 0x254 */ t3Vector mvPosBackShadow;
     /* 0x260 */ t3Vector mvCurSize;
     /* 0x26C */ t3Vector mvOffset; // PSP 0x264
     /* 0x278 */ t3Vector mvCurrentScale; // PSP 0x270
