@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,700 | 31.11% |
+| Matching | 4,704 | 31.14% |
 | Partial | 51 | 0.34% |
-| Not started | 10,356 | 68.55% |
+| Not started | 10,352 | 68.52% |
 | **Total** | **15,107** | |
 
-Code matched: 564,528 of 3,330,556 bytes (16.95%).
+Code matched: 564,888 of 3,330,556 bytes (16.96%).
 
 ## Per-file summary
 
@@ -706,6 +706,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00140C80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00144068` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001454F8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001455D0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00145600` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00145668` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00145750` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0014F100` | 1 | 0 | 0 | 1 |
@@ -841,6 +843,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0029E568` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E570` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AD810` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002ADCA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002B6A68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2200` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2208` | 1 | 0 | 0 | 1 |
@@ -1172,6 +1175,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/transitions` | 1 | 0 | 0 | 1 |
 | `world/ps2chunkresolve` | 1 | 0 | 7 | 8 |
 | `wscript/wscriptfunc` | 1 | 0 | 84 | 85 |
+| `wscript/wscripttask` | 1 | 0 | 0 | 1 |
 
 ## Full per-file breakdown
 
@@ -6551,11 +6555,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001455D0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENewRaceInterface::getPeakGoal(eBEGameEvent, int) const` | Matching | 91.67% | 48 |
 
 ### `_Unknown/func_00145600`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBENewRaceInterface::getPeakTimeLimit(eBEGameEvent, int) const` | Matching | 91.67% | 48 |
 
 ### `_Unknown/func_00145630`
 
@@ -15223,7 +15235,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002ADCA0`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMonitor::MONITOR_Create(int, int (cController::*)(cController &, cMonitorInstance *), void *, int, int, int, int)` | Matching | 98.15% | 216 |
 
 ### `_Unknown/func_002ADD78`
 
@@ -30274,5 +30290,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscripttask`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWScriptTask::~cWScriptTask(void)` | Matching | 100.00% | 48 |
 
