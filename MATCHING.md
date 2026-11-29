@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,173 | 34.24% |
+| Matching | 5,174 | 34.25% |
 | Partial | 59 | 0.39% |
-| Not started | 9,875 | 65.37% |
+| Not started | 9,874 | 65.36% |
 | **Total** | **15,107** | |
 
-Code matched: 619,464 of 3,330,556 bytes (18.60%).
+Code matched: 620,208 of 3,330,556 bytes (18.62%).
 
 ## Per-file summary
 
@@ -43,8 +43,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/computer` | 52 | 0 | 23 | 75 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `replay/replay` | 47 | 2 | 6 | 55 |
+| `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `main/visualeffectsmenu` | 48 | 0 | 32 | 80 |
-| `bx/bxstring` | 47 | 0 | 1 | 48 |
 | `main/gamerender` | 47 | 0 | 49 | 96 |
 | `wscript/wscriptprocess` | 46 | 0 | 0 | 46 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
@@ -25881,7 +25881,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/bxstring`
 
-47 matching, 0 partial, 1 not started (48 total)
+48 matching, 0 partial, 0 not started (48 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25900,6 +25900,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBXString::allocCopy(cBXString &, int, int, int) const` | Matching | 99.97% | 120 |
 | `cBXString::cBXString(char const *)` | Matching | 99.97% | 120 |
 | `cBXString::cBXString(cBXString const &)` | Matching | 99.95% | 88 |
+| `cBXString::vprintf(char const *, char *)` | Matching | 99.89% | 744 |
 | `cBXString::~cBXString(void)` | Matching | 99.67% | 120 |
 | `cBXString::unlockBuffer` | Matching | 98.75% | 32 |
 | `operator+(const cBXString&, const char*)` | Matching | 97.47% | 160 |
