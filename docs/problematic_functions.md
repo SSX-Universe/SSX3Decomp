@@ -28,7 +28,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | input/inputparse | `parseSum__15cInputMapParser` | 97.33% | equivalent | Copy of the new node pointer: retail builds the node in v0 and moves it to s1; the compiled code goes through v1 |
 | input/inputparse | `parseProduct__15cInputMapParser` | 97.39% | equivalent | Same new-node copy difference as parseSum |
 | input/inputparse | `parseTerm__15cInputMapParser` | 98.10% | equivalent | Which register carries node-type constants and the return value at the node-building returns |
-| util/menu | `input__14cAngleMenuItem` | 97.83% | equivalent | FPU register numbering in the step/clamp block; same family as cFloatMenuItem::input |
 | main/memcard | `managerDeviceSelectUpdate__17cMCOverlayManager` | 92.93% | equivalent | The "not initialising" test: retail compares the state with `xori`/`beqz` per value, ours with `li`/`beq` |
 | main/memcard | `UpdateLoad__17cMCOverlayManager` | 96.74% | equivalent | Retail reads mCurrDeviceStateLast into v0 then copies it to v1, and tests the Load state with `xori`; ours loads into v1 and uses `li`/`beq` |
 | main/memcard | `UpdateCheckCards__17cMCOverlayManager` | 94.48% | equivalent | Same device-state register pattern as UpdateLoad, plus block order in the bit tests |
@@ -128,20 +127,6 @@ fact.** Review these when more evidence turns up (another EA game's source or he
 - **Differs:** at the returns that build a node, retail puts the node-type constant in v0 and copies the node
   into v0 separately; the compiled code uses v1 for the constant. One extra `nop` at the loop head.
 - **Tried:** a single `return node` after the switch with `break`s (worse, 90.7%).
-
-## util/menu: input__14cAngleMenuItem
-
-- **Best:** 97.83%
-- **Differs:** FPU register numbering from the `fMax` to the store of `*Value`.
-- **Tried:** step as a statement, folded into the expression, a `range` local, a `value` local; no change.
-- **Ideas:** same as cFloatMenuItem::input. cColorMenuItem::input matched once the channel value was loaded into
-  a local and then added to (`value = channel; value += stick * step;`).
-
-## fMax register order (cAngleMenuItem::input)
-
-The g++ maximum operator (`a >? b`, which compiles to `max.s`) fixed this for cFloatMenuItem::input and
-cRGBTitleMenuItem::preRender: `EA::Math::fMax`'s inline asm numbers the operands the other way round.
-cAngleMenuItem::input uses `>?` too but still numbers the FPU registers of its step/clamp block differently.
 
 ## main/memcard: managerDeviceSelectUpdate__17cMCOverlayManager (92.93%)
 
