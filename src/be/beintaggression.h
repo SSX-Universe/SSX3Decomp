@@ -25,6 +25,8 @@ public:
     void applyAggression(int attacker, int victim, eBEAggBehaviors behavior);
 
     static cBEAggressionInterface* instance;
+    static void purgeInterface();
+    static void setAggressionActive(bool value);
 };
 
 #endif /* BE_BEINTAGGRESSION_H */

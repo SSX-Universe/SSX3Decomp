@@ -21,6 +21,8 @@ public:
     int getGrabPointsPerSec(eTrickNameGrab grab) const;
 
     static cBEBAGTInterface* instance;
+    static void purgeInterface();
+    static void setBAGTActive(bool value);
 };
 
 #endif /* BE_BEINTBAGT_H */

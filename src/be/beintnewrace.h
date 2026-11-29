@@ -75,6 +75,18 @@ public:
     static bool bIsBamLocation;
     static int mNextLocation;
     static cBXString commandLineTrack;
+    static void purgeInterface();
+    static void setNewRaceActive(bool value);
+    int getNumberRiders() const;
+    int getNumberHumans() const;
+    int getNumberMission() const;
+    void setRaceTime(int time);
+    int getRaceTime() const;
+    void setNextLocationID(int location);
+    int getNextLocationID();
+    bool isDebugBAMLocation();
+    void setDebugNonBAMLocation();
+    void setCmdLineTrack(const char* track);
 };
 
 #endif /* BE_BEINTNEWRACE_H */

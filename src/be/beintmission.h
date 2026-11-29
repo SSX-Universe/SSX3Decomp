@@ -64,6 +64,10 @@ public:
     bool isMissionCompleted(unsigned int missionID) const;
     unsigned int getMissionID(int mission) const;
     unsigned int getMissionIDOnTrack(int mission, eBELocationID location) const;
+    static void purgeInterface();
+    static void setMissionActive(bool value);
+    unsigned int func_0015BCF8() const;
+    void func_0015BD00(unsigned int value);
 };
 
 #endif /* BE_BEINTMISSION_H */
