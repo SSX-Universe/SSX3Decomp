@@ -59,6 +59,9 @@ void func_00167E90() {}
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167E98);
 
 INCLUDE_ASM("camera/script/scriptcontroller", _$_21cBasicCameraAlgorithm);
+#ifdef SKIP_ASM
+cBasicCameraAlgorithm::~cBasicCameraAlgorithm() {}
+#endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", func_00167ED0);
 

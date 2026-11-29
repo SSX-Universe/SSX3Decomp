@@ -239,6 +239,7 @@ public:
 class cBasicCameraAlgorithm : public cCameraAlgorithm {
 public:
     cBasicCameraAlgorithm();
+    virtual ~cBasicCameraAlgorithm();
     t4Vector getPosition();
 
     /* 0x14 */ char Unknown14[0xC];
