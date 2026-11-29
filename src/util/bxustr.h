@@ -8,8 +8,8 @@ int strlen(const unsigned short* string);
 unsigned short* strcpy(unsigned short* dest, const unsigned short* src);
 unsigned short* strcpy(unsigned short* dest, const char* src);
 char* strcpy(char* dest, const unsigned short* src);
-int sprintf(unsigned short* dest, const unsigned short* format, ...);
-int sprintf(unsigned short* dest, const char* format, ...);
+void sprintf(unsigned short* dest, const unsigned short* format, ...);
+void sprintf(unsigned short* dest, const char* format, ...);
 // Copies at most size units (unnamed; see docs/unnamed_symbols.md).
 unsigned short* func_002C25B8(unsigned short* dest, const unsigned short* src, int size);
 
