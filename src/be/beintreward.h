@@ -129,6 +129,7 @@ public:
     int getRadioMode(int profile, int character) const;
     int getNumSongsInPlayList(int profile, int character) const;
     void func_001597B0(int aiIndex, int cash); // see docs/unnamed_symbols.md
+    void awardUserCollectible(int aiIndex, int collectible) const;
 };
 
 #endif /* BE_BEINTREWARD_H */

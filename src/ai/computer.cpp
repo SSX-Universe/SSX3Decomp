@@ -797,6 +797,15 @@ void cRider::flagEventMissionSuccess(int peak, int cash)
 #endif
 
 INCLUDE_ASM("ai/computer", flagEventAddCollectible__6cRiderii);
+#ifdef SKIP_ASM
+// Adds the collectible's cash to the rider's metrics and awards it.
+void cRider::flagEventAddCollectible(int collectible, int cash)
+{
+    RiderMetrix->evAddCash(kCashSource_Collectible, cash);
+    static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
+        ->awardUserCollectible(AIIndex, collectible);
+}
+#endif
 
 INCLUDE_ASM("ai/computer", InitGroupAI__3cAI);
 #ifdef SKIP_ASM
