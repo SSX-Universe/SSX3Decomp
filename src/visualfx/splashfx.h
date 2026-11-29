@@ -17,6 +17,13 @@ public:
     static int& IceCrystalMinGrouping() { return m_IceCrystalMinGrouping; }
     static int& IceCrystalMaxGrouping() { return m_IceCrystalMaxGrouping; }
     static float& DropMaxSize() { return m_DropMaxSize; }
+    static float& DropMinSize() { return m_DropMinSize; }
+    static float& DropMaxWidthHeightDifference() { return m_DropMaxWidthHeightDifference; }
+    static float& DropMinLifeSpan() { return m_DropMinLifeSpan; }
+    static float& DropMaxLifeSpan() { return m_DropMaxLifeSpan; }
+    static float& DropMaxRotationChange() { return m_DropMaxRotationChange; }
+    static tARGB& DropTintMin() { return m_DropTintMin; }
+    static tARGB& DropTintMax() { return m_DropTintMax; }
 
     static int m_NumDrops;
     static int m_NumIceCrystals;
@@ -26,6 +33,13 @@ public:
     static int m_IceCrystalMinGrouping;
     static int m_IceCrystalMaxGrouping;
     static float m_DropMaxSize;
+    static float m_DropMinSize;
+    static float m_DropMaxWidthHeightDifference;
+    static float m_DropMinLifeSpan;
+    static float m_DropMaxLifeSpan;
+    static float m_DropMaxRotationChange;
+    static tARGB m_DropTintMin;
+    static tARGB m_DropTintMax;
 };
 
 // The effects' own random stream: its state is the bits of the last float it made, in [1, 2).
