@@ -1046,6 +1046,21 @@ int cSSXScriptEngine::AddObject(cScriptObject* pObject)
 #endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", RemoveObject__16cSSXScriptEnginei);
+#ifdef SKIP_ASM
+// Takes cameras and transitions off their view's camera manager, then removes the object from the database.
+bool cSSXScriptEngine::RemoveObject(int objID)
+{
+    cScriptObject* pObject = GetObject(objID);
+    if (pObject->GetObjectType() == 1) {
+        cScriptObjCamera* camera = static_cast<cScriptObjCamera*>(pObject);
+        mObjectCameraManager[camera->GetViewIndex()].RemoveCameraObject(camera);
+    } else if (pObject->GetObjectType() == 2) {
+        cScriptObjTransition* transition = static_cast<cScriptObjTransition*>(pObject);
+        mObjectCameraManager[transition->GetViewIndex()].SetTransitionObject(0);
+    }
+    return cScriptDatabaseObject::RemoveObject(objID);
+}
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", IsObjInUseByPlayer__16cSSXScriptEngineii);
 #ifdef SKIP_ASM

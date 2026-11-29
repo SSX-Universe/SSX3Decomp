@@ -393,6 +393,7 @@ public:
     tSSXScriptSetupInfo* GetScriptSetupInfo(cScriptPlayerMain* pPlayer);
     void OnReleaseRequest(int requestHandle, void* pData);
     int AddObject(cScriptObject* pObject);
+    bool RemoveObject(int objID);
     void DeInit();
     void ResetNISList(eNISList list);
     void AddToNISListByScriptCategory(eNISList list, eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2);
