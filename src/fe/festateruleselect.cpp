@@ -10,6 +10,8 @@
 #include "be/beintplayer.h"
 #include "be/beintcharacter.h"
 #include "be/be.h"
+#include "be/berules.h"
+#include "ui/uiscreen.h"
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FA80);
 
@@ -85,7 +87,32 @@ void cBraggingRightsMenu::setConfirmed(bool confirmed)
 }
 #endif
 
-INCLUDE_ASM("fe/festateruleselect", func_001927B0);
+INCLUDE_ASM("fe/festateruleselect", func_001927B0__19cBraggingRightsMenu);
+#ifdef SKIP_ASM
+// No source name. Only a named return value from an inline reproduces how retail builds each colour in the call.
+static inline tARGB makeColour(float a, float r, float g, float b) return colour
+{
+    colour.set(a, r, g, b);
+}
+
+void cBraggingRightsMenu::func_001927B0()
+{
+    if (mpPlayerMenu) {
+        int selected = static_cast<signed char>(mpPlayerMenu->mScrollItemCurrent);
+        for (int i = 0; i < 8; i++) {
+            if (mpListBox[i] && isItemEnable(i)) {
+                if (i == selected) {
+                    mpListBox[i]->setColour(makeColour(1.0f, 1.0f, 1.0f, 1.0f));
+                } else if (mpListBox[i]->getCurrentEntryData()) {
+                    mpListBox[i]->setColour(makeColour(1.0f, 151.0f * (1.0f / 255.0f), 11.0f * (1.0f / 255.0f), 0.0f));
+                } else {
+                    mpListBox[i]->setColour(makeColour(1.0f, 37.0f * (1.0f / 255.0f), 7.0f * (1.0f / 255.0f), 5.0f * (1.0f / 255.0f)));
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", findListBoxP__19cBraggingRightsMenuP10cUIListBox);
 #ifdef SKIP_ASM
@@ -181,7 +208,32 @@ void cFEStateBraggingRights::onRender2D()
 
 INCLUDE_ASM("fe/festateruleselect", func_00193338);
 
-INCLUDE_ASM("fe/festateruleselect", func_00193568);
+INCLUDE_ASM("fe/festateruleselect", onGainFocus__22cFEStateBraggingRightsP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateBraggingRights::onGainFocus(cUIState* state)
+{
+    bool online = D_004A1A70 == 1;
+    if (online) {
+        cFEStateNet::onGainFocus(state);
+    } else {
+        cUIState::onGainFocus(state);
+        if (mMenuCtrl[0].mbConfirmed && !mMenuCtrl[1].mbConfirmed) {
+            unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("wait 1"));
+            if (frame != 0xFFFF) {
+                mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+            }
+        }
+        if (!mMenuCtrl[0].mbConfirmed && mMenuCtrl[1].mbConfirmed) {
+            unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("wait 2"));
+            if (frame != 0xFFFF) {
+                mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+            }
+        }
+        mMenuCtrl[0].func_001927B0();
+        mMenuCtrl[1].func_001927B0();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", onWidgetCreate__22cFEStateBraggingRightsP8cUIThing);
 #ifdef SKIP_ASM
@@ -274,13 +326,136 @@ INCLUDE_RODATA("fe/festateruleselect", D_0045FE80);
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FE98);
 
-INCLUDE_ASM("fe/festateruleselect", func_00193CF8);
+INCLUDE_ASM("fe/festateruleselect", onWidgetMenu__22cFEStateBraggingRightsP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEStateBraggingRights::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    cBraggingRightsMenu* menuCtrl;
+    bool first = false;
+    if (mMenuCtrl[0].mpPlayerMenu == menu) {
+        menuCtrl = &mMenuCtrl[0];
+        first = true;
+    } else {
+        menuCtrl = &mMenuCtrl[1];
+        if (mMenuCtrl[1].mpPlayerMenu != menu) {
+            menuCtrl = 0;
+        }
+    }
+    switch (event) {
+    case 8:
+    case 9:
+        return 0x100;
+    case 5: {
+        bool online = D_004A1A70 == 1;
+        if (online && first) {
+            func_00265458(D_004A33CC, menu->mScrollItemCurrent);
+        }
+        menuCtrl->func_001927B0();
+        return 0x101;
+    }
+    case 6:
+        if (!mMenuCtrl[0].mbConfirmed || !mMenuCtrl[1].mbConfirmed) {
+            return 1;
+        }
+        return 0x101;
+    case 7: {
+        bool online = D_004A1A70 == 1;
+        if (online) {
+            return 0;
+        }
+    }
+    default:
+        return 0x101;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00193DE0);
+#ifdef SKIP_ASM
+// The other player's index. Only an inline reproduces retail's code here.
+static inline int otherPlayer(int player)
+{
+    return player == 0;
+}
+#endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00193F38);
+INCLUDE_ASM("fe/festateruleselect", func_00193DE0__22cFEStateBraggingRightsiii);
+#ifdef SKIP_ASM
+void cFEStateBraggingRights::func_00193DE0(int player, int option, int value)
+{
+    switch (option) {
+    case 0:
+        cBERules::mRules.Bragging[otherPlayer(player)].HeadStartSecs = value;
+        break;
+    case 1:
+        cBERules::mRules.Bragging[otherPlayer(player)].StartFullBoost = value;
+        break;
+    case 2:
+        cBERules::mRules.Bragging[otherPlayer(player)].FastRecovery = value;
+        break;
+    case 3:
+        cBERules::mRules.Bragging[player].NoUberTricks = value;
+        break;
+    case 4:
+        cBERules::mRules.Bragging[player].LooseAdrenalin = value;
+        break;
+    case 5:
+        cBERules::mRules.Bragging[player].Level1Character = value;
+        break;
+    case 6:
+        cBERules::mRules.Bragging[player].HalfPoints = value;
+        break;
+    case 7:
+        cBERules::mRules.Bragging[otherPlayer(player)].StartingPoints = value;
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00194080);
+INCLUDE_ASM("fe/festateruleselect", func_00193F38__22cFEStateBraggingRightsii);
+#ifdef SKIP_ASM
+int cFEStateBraggingRights::func_00193F38(int player, int option)
+{
+    switch (option) {
+    case 0:
+        return cBERules::mRules.Bragging[otherPlayer(player)].HeadStartSecs;
+    case 1:
+        return cBERules::mRules.Bragging[otherPlayer(player)].StartFullBoost;
+    case 2:
+        return cBERules::mRules.Bragging[otherPlayer(player)].FastRecovery;
+    case 3:
+        return cBERules::mRules.Bragging[player].NoUberTricks;
+    case 4:
+        return cBERules::mRules.Bragging[player].LooseAdrenalin;
+    case 5:
+        return cBERules::mRules.Bragging[player].Level1Character;
+    case 6:
+        return cBERules::mRules.Bragging[player].HalfPoints;
+    case 7:
+        return cBERules::mRules.Bragging[otherPlayer(player)].StartingPoints;
+    }
+    return -1;
+}
+#endif
+
+INCLUDE_ASM("fe/festateruleselect", func_00194080__22cFEStateBraggingRights);
+#ifdef SKIP_ASM
+void cFEStateBraggingRights::func_00194080()
+{
+    if (mMenuCtrl[0].mbConfirmed && !mMenuCtrl[1].mbConfirmed) {
+        unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("wait 1"));
+        if (frame != 0xFFFF) {
+            mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+        }
+        return;
+    }
+    if (!mMenuCtrl[0].mbConfirmed && mMenuCtrl[1].mbConfirmed) {
+        unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("wait 2"));
+        if (frame != 0xFFFF) {
+            mpScreen->playFrame(frame, static_cast<cUIThread::tType>(1));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", handleEvent__22cFEStateBraggingRightsiPv);
 #ifdef SKIP_ASM
