@@ -1388,6 +1388,7 @@ onUpdate__19cFEStateVideoPlayer = 0x001D24A8; //type:func
 onInputBegin__19cFEStateVideoPlayerP8cUIInput = 0x001D2518; //type:func
 setVideoSourceFiles__19cFEStateVideoPlayerPCcT1 = 0x001D2598; //type:func
 func_001D25E8__19cFEStateVideoPlayer = 0x001D25E8; //type:func
+func_001D2638__19cFEStateVideoPlayer = 0x001D2638; //type:func
 cFEStateMountainRoom_cFEStateMountainRoom = 0x001D2678; //type:func
 onCreateScreen__20cFEStateMountainRoom = 0x001D2990; //type:func
 cFEStateMountainRoom_onWidgetCreate = 0x001D2AD0; //type:func

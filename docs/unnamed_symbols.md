@@ -273,3 +273,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x0045AFE8` `D_0045AFE8` (int[3][4]): the collectibles targets per peak and medal that cBERewardInterface::calculateNextCollectiblesLevel reads.
 - main/crowdman2d: `0x00229E20` `func_00229E20(void* manager, cReplayFramePtr*)` writes the 2D crowd manager's 0x200 bytes at 0x8 to a replay frame.
 - fe/festatecareerstats: `func_001F60E0` and `func_001F6490` (cFEStateCareerStats members): fill the race (page 1) and freestyle (page 2) lists; setupMenuFocus calls them.
+- `0x001D2638` `func_001D2638__19cFEStateVideoPlayer` (fe/festaterewards): called by `onUpdate` once the movie has finished or a stop was asked for.
