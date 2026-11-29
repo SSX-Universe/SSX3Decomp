@@ -8,7 +8,20 @@
 #include <stdio.h>
 #include "util/bxustr.h"
 
-INCLUDE_ASM("util/bxps2memcard", func_002C4210);
+INCLUDE_ASM("util/bxps2memcard", func_002C4210__11cPS2MemCard);
+#ifdef SKIP_ASM
+// Starts listing the save directory (up to 6 entries).
+void cPS2MemCard::func_002C4210()
+{
+    MEM_fill(DirEntries, 0, sizeof(DirEntries));
+    D_004A3940 = func_0040A688(Device, 0, DirName, 0, 6, DirEntries);
+    if (D_004A3940 < 0) {
+        func_002C48C0(1);
+    } else {
+        func_002C48C0(6);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C4290__11cPS2MemCardi);
 #ifdef SKIP_ASM
@@ -19,7 +32,22 @@ void cPS2MemCard::func_002C4290(int slot)
 }
 #endif
 
-INCLUDE_ASM("util/bxps2memcard", func_002C42B0);
+INCLUDE_ASM("util/bxps2memcard", func_002C42B0__11cPS2MemCard);
+#ifdef SKIP_ASM
+// Starts looking up the save file of the slot being deleted.
+void cPS2MemCard::func_002C42B0()
+{
+    Unknown003C = 0;
+    strcpy(FileName, Files[DeleteSlot].Name);
+    sprintf(FilePath, "/%s/%s", FileName, FileName);
+    D_004A3940 = func_0040A688(Device, 0, FilePath, 0, 1, Unknown0480);
+    if (D_004A3940 < 0) {
+        func_002C48C0(1);
+    } else {
+        func_002C48C0(0x23);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", Format__11cPS2MemCard);
 #ifdef SKIP_ASM
@@ -29,7 +57,19 @@ void cPS2MemCard::Format()
 }
 #endif
 
-INCLUDE_ASM("util/bxps2memcard", func_002C4388);
+INCLUDE_ASM("util/bxps2memcard", func_002C4388__11cPS2MemCard);
+#ifdef SKIP_ASM
+// Starts formatting the card.
+void cPS2MemCard::func_002C4388()
+{
+    D_004A3940 = func_0040A998(Device, 0);
+    if (D_004A3940 < 0) {
+        func_002C48C0(1);
+    } else {
+        func_002C48C0(0x12);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", DeleteFileSlot__11cPS2MemCardi);
 #ifdef SKIP_ASM
@@ -179,6 +219,16 @@ void cPS2MemCard::SetWriteClose()
 #endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C4788__11cPS2MemCardPCcPci);
+#ifdef SKIP_ASM
+void cPS2MemCard::func_002C4788(const char* name, char* data, int size)
+{
+    strcpy(FileName, name);
+    sprintf(FilePath, "/%s/%s", FileName, FileName);
+    TransferData = data;
+    TransferSize = size;
+    func_002C48C0(0x1B);
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", StartFileSlotRead__11cPS2MemCardiPci);
 #ifdef SKIP_ASM
@@ -226,7 +276,20 @@ void cPS2MemCard::SetReadClose()
 
 INCLUDE_ASM("util/bxps2memcard", func_002C48C0__11cPS2MemCardi);
 
-INCLUDE_ASM("util/bxps2memcard", func_002C50E0);
+INCLUDE_ASM("util/bxps2memcard", func_002C50E0__11cPS2MemCard);
+#ifdef SKIP_ASM
+// Starts asking the card for its type, free space and format state.
+int cPS2MemCard::func_002C50E0()
+{
+    D_004A3938 = 0;
+    TransferSize = 0;
+    D_004A3944 = 0;
+    D_004A393C = 0;
+    Unknown0040 = func_0040A498(Device, 0, &D_004A3938, &D_004A393C, &D_004A3944) == 0;
+    Unknown004C = 5;
+    return Unknown0040;
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", IsBusy__11cPS2MemCard);
 #ifdef SKIP_ASM
@@ -258,6 +321,20 @@ bool cPS2MemCard::DidFormatFail()
 #endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C51D0__11cPS2MemCardi);
+#ifdef SKIP_ASM
+int cPS2MemCard::func_002C51D0(int device)
+{
+    switch (Devices[device].Result) {
+    case -7 ... 0:
+    case -10002:
+    case -10001:
+        return Devices[device].Result;
+    case -10 ... -8:
+    default:
+        return -10;
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", DidErrorOccur__11cPS2MemCard);
 #ifdef SKIP_ASM
@@ -352,6 +429,24 @@ bool cPS2MemCard::func_002C53C8(int device)
 #endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C53E0__11cPS2MemCardiPUs);
+#ifdef SKIP_ASM
+void cPS2MemCard::func_002C53E0(int device, unsigned short* text)
+{
+    switch (Devices[device].Formatted != 0 ? Devices[device].Result : -2) {
+    case -2:
+        strcpy(text, " ");
+        break;
+    case 0: {
+        int freeSpace = func_002C5320(device) >? 0; // g++ max operator; an if or fMax does not match
+        sprintf(text, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMFreePS2")), freeSpace);
+        break;
+    }
+    default:
+        strcpy(text, " ");
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C54D0__11cPS2MemCardiPc);
 #ifdef SKIP_ASM
@@ -720,7 +815,20 @@ void cPS2MemCard::func_002C6810(const char* dir)
 }
 #endif
 
-INCLUDE_ASM("util/bxps2memcard", func_002C6848);
+INCLUDE_ASM("util/bxps2memcard", func_002C6848__11cPS2MemCard);
+#ifdef SKIP_ASM
+// Starts listing the save directory (up to 64 entries).
+void cPS2MemCard::func_002C6848()
+{
+    MEM_fill(DirEntries, 0, sizeof(DirEntries));
+    D_004A3940 = func_0040A688(Device, 0, DirName, 0, 0x40, DirEntries);
+    if (D_004A3940 < 0) {
+        func_002C48C0(1);
+    } else {
+        func_002C48C0(0x3D);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C68C8__11cPS2MemCardiPc);
 #ifdef SKIP_ASM
@@ -754,7 +862,20 @@ void cPS2MemCard::func_002C6968(const char* path, int mode)
 }
 #endif
 
-INCLUDE_ASM("util/bxps2memcard", func_002C69A0);
+INCLUDE_ASM("util/bxps2memcard", func_002C69A0__11cPS2MemCard);
+#ifdef SKIP_ASM
+// Starts opening the file.
+void cPS2MemCard::func_002C69A0()
+{
+    Unknown0018 = -1;
+    D_004A3940 = func_00409D10(Device, 0, FilePath, Unknown14E0);
+    if (D_004A3940 < 0) {
+        func_002C48C0(1);
+    } else {
+        func_002C48C0(0x40);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C6A08__11cPS2MemCard);
 #ifdef SKIP_ASM
@@ -764,7 +885,15 @@ void cPS2MemCard::func_002C6A08()
 }
 #endif
 
-INCLUDE_ASM("util/bxps2memcard", func_002C6A28);
+INCLUDE_ASM("util/bxps2memcard", func_002C6A28__11cPS2MemCard);
+#ifdef SKIP_ASM
+// Starts closing the file.
+void cPS2MemCard::func_002C6A28()
+{
+    D_004A3940 = func_00409E70(Unknown0018);
+    func_002C48C0(0x4A);
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C6A60__11cPS2MemCardii);
 #ifdef SKIP_ASM
@@ -776,7 +905,19 @@ void cPS2MemCard::func_002C6A60(int unknown1, int unknown2)
 }
 #endif
 
-INCLUDE_ASM("util/bxps2memcard", func_002C6A88);
+INCLUDE_ASM("util/bxps2memcard", func_002C6A88__11cPS2MemCard);
+#ifdef SKIP_ASM
+// Starts seeking in the file.
+void cPS2MemCard::func_002C6A88()
+{
+    D_004A3940 = func_00409F28(Unknown0018, Unknown14E4, Unknown14E8);
+    if (D_004A3940 < 0) {
+        func_002C48C0(1);
+    } else {
+        func_002C48C0(0x42);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C6AE0__11cPS2MemCard);
 #ifdef SKIP_ASM
@@ -786,7 +927,19 @@ void cPS2MemCard::func_002C6AE0()
 }
 #endif
 
-INCLUDE_ASM("util/bxps2memcard", func_002C6B00);
+INCLUDE_ASM("util/bxps2memcard", func_002C6B00__11cPS2MemCard);
+#ifdef SKIP_ASM
+// Starts flushing the file.
+void cPS2MemCard::func_002C6B00()
+{
+    D_004A3940 = func_0040AB80(Unknown0018);
+    if (D_004A3940 < 0) {
+        func_002C48C0(1);
+    } else {
+        func_002C48C0(0x48);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C6B50__11cPS2MemCardPci);
 #ifdef SKIP_ASM
@@ -798,7 +951,19 @@ void cPS2MemCard::func_002C6B50(char* data, int size)
 }
 #endif
 
-INCLUDE_ASM("util/bxps2memcard", func_002C6B78);
+INCLUDE_ASM("util/bxps2memcard", func_002C6B78__11cPS2MemCard);
+#ifdef SKIP_ASM
+// Starts reading the file.
+void cPS2MemCard::func_002C6B78()
+{
+    D_004A3940 = func_0040A090(Unknown0018, TransferData, SaveDataSize);
+    if (D_004A3940 < 0) {
+        func_002C48C0(1);
+    } else {
+        func_002C48C0(0x44);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C6BD0__11cPS2MemCardPci);
 #ifdef SKIP_ASM
@@ -810,7 +975,19 @@ void cPS2MemCard::func_002C6BD0(char* data, int size)
 }
 #endif
 
-INCLUDE_ASM("util/bxps2memcard", func_002C6BF8);
+INCLUDE_ASM("util/bxps2memcard", func_002C6BF8__11cPS2MemCard);
+#ifdef SKIP_ASM
+// Starts writing the file.
+void cPS2MemCard::func_002C6BF8()
+{
+    D_004A3940 = func_0040A1A8(Unknown0018, TransferData, SaveDataSize);
+    if (D_004A3940 < 0) {
+        func_002C48C0(1);
+    } else {
+        func_002C48C0(0x46);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C6C50__11cPS2MemCardPCci);
 #ifdef SKIP_ASM
@@ -822,7 +999,19 @@ void cPS2MemCard::func_002C6C50(const char* path, int size)
 }
 #endif
 
-INCLUDE_ASM("util/bxps2memcard", func_002C6C88);
+INCLUDE_ASM("util/bxps2memcard", func_002C6C88__11cPS2MemCard);
+#ifdef SKIP_ASM
+// Starts making the directory.
+void cPS2MemCard::func_002C6C88()
+{
+    D_004A3940 = func_00409E38(Device, 0, FilePath);
+    if (D_004A3940 < 0) {
+        func_002C48C0(1);
+    } else {
+        func_002C48C0(0x4C);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", func_002C6CE0__11cPS2MemCardPCc);
 #ifdef SKIP_ASM
@@ -833,5 +1022,17 @@ void cPS2MemCard::func_002C6CE0(const char* path)
 }
 #endif
 
-INCLUDE_ASM("util/bxps2memcard", func_002C6D18);
+INCLUDE_ASM("util/bxps2memcard", func_002C6D18__11cPS2MemCard);
+#ifdef SKIP_ASM
+// Starts deleting the file.
+void cPS2MemCard::func_002C6D18()
+{
+    D_004A3940 = func_0040AA68(Device, 0, FilePath);
+    if (D_004A3940 < 0) {
+        func_002C48C0(1);
+    } else {
+        func_002C48C0(0x4E);
+    }
+}
+#endif
 

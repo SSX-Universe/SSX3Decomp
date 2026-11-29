@@ -57,6 +57,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | object/crowdman3d | `func_003443A8__22tUnknownCrowd3DSection` | 99.37% | equivalent | The same three-short clear as setupTexFlip (object/texflipmodifier): retail walks up from record+2, ours down from record+6. Tried an explicit pointer walk (98.44%), a down-counting k, an array reference |
 | object/crowdman3d | `func_00343C60__11cCrowdMan3dG11tResourceID` | 83.14% | equivalent | The inlined add(): retail keeps a byte-offset induction variable for the instance slots next to the slot pointer, so it saves one more register (frame 0x50, ours 0x40). Tried a slot reference, `==` against Invalid(), a direct -1 compare |
 | object/crowdman3d | `func_00344898__22tUnknownCrowd3DSectionUi` | 85.22% | equivalent | The inlined remove() loop: retail forms the slot pointer inside the outer loop, ours hoists it and saves one more register (frame 0x80, ours 0x90). Comparing m_ID by hand gives 92.8% but breaks func_00343F38, which shares remove(). Tried a by-reference parameter, continue, a local ID |
+| util/bxps2memcard | `func_002C53E0__11cPS2MemCardiPUs` | 91.40% | equivalent | Only the status dispatch: retail branches straight to the first strcpy when the card is not formatted and reloads the row address before reading Result; ours goes through the switch with -2. Tried: an \|\| chain (85.90%), an entry pointer (88.40%), a nested switch (70.07%), a status local (87.32%) |
 
 <!--
 Template for the details section of an entry:
