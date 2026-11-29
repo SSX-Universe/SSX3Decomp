@@ -115,8 +115,8 @@ public:
     virtual void Update();
     virtual int GetDevice();
     virtual void CheckDevice(int device);
-    virtual void GetDir();
-    virtual void GetDir(int);
+    virtual void GetDir(const char* dir);
+    virtual void GetDir(const unsigned short* dir);
     virtual void Format();
     virtual bool DidFormatFail();
     virtual void DeleteFileSlot(int slot);
@@ -143,11 +143,11 @@ public:
     virtual int IsReadWaiting();
     virtual void SetReadClose();
     virtual void SetReadFailed();
-    virtual void CreateFileSlot();
-    virtual void CreateFileSlot(int);
-    virtual void StartFileSlotWrite();
+    virtual void CreateFileSlot(const char* name);
+    virtual void CreateFileSlot(const unsigned short* name);
+    virtual void StartFileSlotWrite(const char* name, char* data, int size);
     virtual void StartFileSlotWrite(const unsigned short* name, char* data, int size);
-    virtual void StartFileSlotWrite(int, int);
+    virtual void StartFileSlotWrite(int slot, char* data, int size);
     virtual void SetFileSlotInfo();
     virtual void SetBrokenFile(int slot);
     virtual void WriteData(char* data, int size);
@@ -170,17 +170,17 @@ public:
     virtual bool IsEncodingCorrect();
     virtual bool IsWrongDevice();
     virtual bool IsWrongDevice(int device);
+    virtual bool IsRemovable(int device);
     virtual bool IsRemovable();
-    virtual bool IsRemovable(int);
     virtual bool CardChanged();
     virtual void GetStatus(unsigned short* text); // the status line for the current device
     virtual bool IsFileSlotBroken(int slot);
-    virtual bool IsFileSlotDisabled();
+    virtual bool IsFileSlotDisabled(int slot);
     virtual bool HasFileName(int slot);
     virtual int GetMaxFiles();
     virtual int GetMaxDevices();
     virtual void GetDeviceName(int device, unsigned short* name, int size);
-    virtual void GetDeviceNameRaw();
+    virtual void GetDeviceNameRaw(int device, unsigned short* name, int size);
     virtual bool HasCustomDeviceName();
     virtual bool DidErrorOccur();
     virtual bool FileExistsError();

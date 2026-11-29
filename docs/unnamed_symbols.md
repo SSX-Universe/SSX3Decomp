@@ -252,7 +252,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - main/gamestate: `D_004A2C68` (gp-0x488), the cGame pointer cGameState::gotoNextState calls setState on (not SSXApp; only this function uses it).
 - `0x004C3EF0` `D_004C3EF0` (cBEUserAwards, 0x174 bytes): the user awards that cBERewardInterface::clearUserAwards clears.
 - `0x004A1260` `D_004A1260` (int, gp-0x1E90), `0x00440F48` `D_00440F48` and `0x00440F58` `D_00440F58` (int[3] each): the next earnings, collectibles and big challenge medal levels that clearUserAwards works out (statics in the PSP build too, unnamed there).
-- util/bxps2memcard: `func_002C53E0__11cPS2MemCardiPUs` (int device, unsigned short* text), a cPS2MemCard member that writes a device's status line (card state at this + 0x184 + device * 0x14). cPS2MemCard::GetStatus(unsigned short*) calls it with the current device (0x0C).
+- util/bxps2memcard: `func_002C53E0__11cPS2MemCardiPUs` (int device, unsigned short* text), a cPS2MemCard member that writes a device's status line (card state in Devices[device]). cPS2MemCard::GetStatus(unsigned short*) calls it with the current device (0x0C).
 - `0x004A2C70` `D_004A2C70` (cGameModeMan*, gp-0x480): a second pointer to the game mode manager, set by cGameModeMan::getGM next to _12cGameModeMan$instance (0x004A2C6C); cGMFreestyleHandler::getHeatScore reads iHeatNum through it.
 - `0x00246278` and `0x002464E8` (cGameLoadState methods taking the widget): onWidgetCreate calls 0x00246278 for game path 2 (a multiplayer match) and 0x002464E8 otherwise.
 - bx/memman: `D_004A3E84` (int, 0 in the image), the flags argument that the plain operator new (__builtin_new, __builtin_vec_new) passes to new(size, "default", flags, 0). D_004A3E88 is that "default" string.
@@ -278,3 +278,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe (cFEStateMPCircuit): `func_001A34A0__17cFEStateMPCircuitP8cUIThing`, called by onCreateScreen with the screen's "ListBox" object.
 - `0x0043FA88` `D_0043FA88` (char[20][8]): the strings cBECharacterInterface::func_0014EEC8 returns for fields 10-29.
 - `0x00530990` `D_00530990`: records of 0x88 bytes per character starting with a name string (tUnknownCharacterNames).
+- util/bxps2memcard cPS2MemCard members: `func_002C48C0__11cPS2MemCardi` (runs the card state machine from the given state), `func_002C4788__11cPS2MemCardPCcPci` (starts reading the named file), `func_002C54D0__11cPS2MemCardiPc` (copies a file slot name), `func_002C5278__11cPS2MemCard` (clears the file list), `func_002C51D0__11cPS2MemCardi` (device error result or -10), `func_002C5320__11cPS2MemCardi` (free-space field of a device entry), `func_002C53C8__11cPS2MemCardi` (device changed flag).
