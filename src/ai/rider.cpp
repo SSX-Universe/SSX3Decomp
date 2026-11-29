@@ -1178,7 +1178,7 @@ int cRider::getIdentity() const
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_00123168);
+INCLUDE_ASM("ai/rider", func_00123168__6cRider);
 
 INCLUDE_ASM("ai/rider", isGroundNormalValid__C6cRider);
 #ifdef SKIP_ASM

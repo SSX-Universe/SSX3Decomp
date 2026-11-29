@@ -49,6 +49,8 @@ Add new entries at the bottom of the table, and put details in a section below i
 | fe/festateruleselect | `onGainFocus__22cFEStateBraggingRightsP8cUIState` | 93.78% | equivalent | Branch layout of the two "waiting" tests only (after the first playFrame retail jumps past the second test) |
 | fe/festateruleselect | `func_00194080__22cFEStateBraggingRights` | 88.70% | equivalent | The same two tests; ours threads or re-tests one branch differently from retail |
 | fe/festatenetaccount | `func_001AC408__21cFEUseExistingAccount` | 90.00% | equivalent | Same two checks; retail builds the result with `li v1,1` and `movz v1,zero,v0`, ours with `sltu` |
+| sound/ssxSpeech | `func_002A26F0__9cSSXAudioii` | 98.69% | equivalent | Only the second argument's select: retail keeps 1 in a saved register for both selects (movn, movn); ours builds the second with movz from a scratch register. Tried (10): if/ternary forms and statement orders |
+| sound/ssxSpeech | `func_002A1028__9cSSXAudioi` | 97.08% | equivalent | Retail sets the early return value 1 in the bltz delay slot; ours moves the call setup there. Tried (12): early returns, nested and combined ifs, result locals |
 
 <!--
 Template for the details section of an entry:

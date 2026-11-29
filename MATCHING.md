@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,156 | 40.75% |
-| Partial | 83 | 0.55% |
-| Not started | 8,868 | 58.70% |
+| Matching | 6,192 | 40.99% |
+| Partial | 85 | 0.56% |
+| Not started | 8,830 | 58.45% |
 | **Total** | **15,107** | |
 
-Code matched: 704,856 of 3,330,556 bytes (21.16%).
+Code matched: 711,432 of 3,330,556 bytes (21.36%).
 
 ## Per-file summary
 
@@ -36,6 +36,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 78 | 0 | 42 | 120 |
 | `fe/fepopup` | 74 | 2 | 6 | 82 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
+| `sound/ssxSpeech` | 70 | 2 | 30 | 102 |
 | `fe/festatenetconfig` | 67 | 0 | 77 | 144 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
@@ -67,7 +68,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmonitor` | 35 | 0 | 5 | 40 |
 | `ai/rideranim` | 33 | 1 | 0 | 34 |
 | `render/ps2graphicsman` | 32 | 2 | 114 | 148 |
-| `sound/ssxSpeech` | 34 | 0 | 68 | 102 |
 | `render/particle` | 32 | 1 | 13 | 46 |
 | `sound/icepick/worldtriggermanager` | 33 | 0 | 7 | 40 |
 | `animation/animsequencer` | 32 | 0 | 6 | 38 |
@@ -30071,16 +30071,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSpeech`
 
-34 matching, 0 partial, 68 not started (102 total)
+70 matching, 2 partial, 30 not started (102 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSSXAudio::func_0029F0D8` | Matching | 100.00% | 80 |
 | `func_0029F2B0(int, int)` | Matching | 100.00% | 128 |
 | `cSSXAudio::func_0029F5E0` | Matching | 100.00% | 64 |
+| `cSSXAudio::func_002A10C0(int)` | Matching | 100.00% | 120 |
 | `cSSXAudio::func_002A1B58(int, cRider *)` | Matching | 100.00% | 48 |
 | `cSSXAudio::func_002A1B88(int, int, int)` | Matching | 100.00% | 72 |
 | `cSSXAudio::func_002A1BD0` | Matching | 100.00% | 8 |
+| `cSSXAudio::func_002A1D48(cRider *)` | Matching | 100.00% | 88 |
 | `cSSXAudio::func_002A4040` | Matching | 100.00% | 56 |
 | `cSSXAudio::func_002A4078` | Matching | 100.00% | 104 |
 | `cSSXAudio::func_002A40E0(int)` | Matching | 100.00% | 8 |
@@ -30088,13 +30090,49 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_002A4248` | Matching | 100.00% | 72 |
 | `cSSXAudio::func_002A4290` | Matching | 100.00% | 56 |
 | `cSSXAudio::func_002A4590(int)` | Matching | 100.00% | 48 |
+| `cSSXAudio::func_002A3B18(cRider *, int)` | Matching | 99.98% | 232 |
+| `cSSXAudio::func_002A3C00(cRider *, int)` | Matching | 99.98% | 232 |
+| `cSSXAudio::func_002A23D0(int)` | Matching | 99.98% | 224 |
+| `cSSXAudio::func_002A2188` | Matching | 99.98% | 216 |
+| `cSSXAudio::func_002A2860(int)` | Matching | 99.98% | 216 |
+| `cSSXAudio::func_002A2938` | Matching | 99.98% | 216 |
+| `cSSXAudio::func_002A3400` | Matching | 99.98% | 208 |
+| `cSSXAudio::func_002A16B0(int)` | Matching | 99.98% | 200 |
+| `cSSXAudio::func_002A2018` | Matching | 99.98% | 184 |
+| `cSSXAudio::func_002A20D0` | Matching | 99.98% | 184 |
+| `cSSXAudio::func_002A2260` | Matching | 99.98% | 184 |
+| `cSSXAudio::func_002A2318` | Matching | 99.98% | 184 |
+| `cSSXAudio::func_002A2638` | Matching | 99.98% | 184 |
+| `cSSXAudio::func_002A2AD0` | Matching | 99.98% | 184 |
+| `cSSXAudio::func_002A2CF0(int)` | Matching | 99.98% | 176 |
+| `cSSXAudio::func_002A2DA0(int)` | Matching | 99.98% | 176 |
+| `cSSXAudio::func_002A45C0` | Matching | 99.97% | 160 |
 | `cSSXAudio::func_002A1DA0(int, int)` | Matching | 99.69% | 128 |
+| `cSSXAudio::func_002A26F0(int, int)` | Partial | 98.69% | 232 |
+| `cSSXAudio::func_002A3CE8(cRider *, int)` | Matching | 98.37% | 248 |
+| `cSSXAudio::func_002A31C0` | Matching | 98.30% | 240 |
+| `cSSXAudio::func_002A3DE0(cRider *, int)` | Matching | 98.13% | 216 |
+| `cSSXAudio::func_002A3EB8(cRider *, int)` | Matching | 98.13% | 216 |
+| `cSSXAudio::func_002A2568(int)` | Matching | 98.06% | 208 |
+| `cSSXAudio::func_002A2A10` | Matching | 97.90% | 192 |
+| `cSSXAudio::func_002A2C30` | Matching | 97.90% | 192 |
+| `cSSXAudio::func_002A24B0(int)` | Matching | 97.80% | 184 |
+| `cSSXAudio::func_002A4660(int, int, int, bool)` | Matching | 97.80% | 184 |
+| `cSSXAudio::func_002A1778(int)` | Matching | 97.60% | 168 |
+| `cSSXAudio::func_002A2B88` | Matching | 97.60% | 168 |
+| `cSSXAudio::func_002A32B0` | Matching | 97.60% | 168 |
+| `cSSXAudio::func_002A3358` | Matching | 97.60% | 168 |
+| `cSSXAudio::func_002A1028(int)` | Partial | 97.08% | 152 |
+| `cSSXAudio::func_002A27D8` | Matching | 97.03% | 136 |
+| `cSSXAudio::func_0029F378(cRider *)` | Matching | 96.88% | 128 |
+| `cSSXAudio::func_002A1FA0(cRider *)` | Matching | 96.33% | 120 |
 | `cSSXAudio::func_002A4168` | Matching | 95.83% | 96 |
 | `cSSXAudio::func_002A41D8` | Matching | 95.83% | 96 |
 | `cSSXAudio::func_002A4718` | Matching | 95.45% | 88 |
 | `cSSXAudio::func_002A42C8` | Matching | 95.00% | 80 |
 | `cSSXAudio::func_002A4318` | Matching | 95.00% | 80 |
 | `cSSXAudio::func_002A4368` | Matching | 95.00% | 80 |
+| `func_0029F330(cRider*)` | Matching | 94.44% | 72 |
 | `cSSXAudio::func_002A3F90` | Matching | 94.44% | 72 |
 | `cSSXAudio::func_002A3FE8` | Matching | 94.44% | 72 |
 | `cSSXAudio::func_002A1E20(int)` | Matching | 93.89% | 72 |

@@ -304,6 +304,7 @@ public:
     float getStartGateKneeOffset();
     float getStartGateHorizOffset();
     int getIdentity() const;
+    int func_00123168(); // the player profile's cheat character ID for this rider (ai/rider)
     float getGrabAnimSpeedScale() const;
     void updateSplitPaused();
     void updateSplit2();
