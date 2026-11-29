@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,202 | 34.43% |
-| Partial | 60 | 0.40% |
-| Not started | 9,845 | 65.17% |
+| Matching | 5,225 | 34.59% |
+| Partial | 61 | 0.40% |
+| Not started | 9,821 | 65.01% |
 | **Total** | **15,107** | |
 
-Code matched: 621,728 of 3,330,556 bytes (18.67%).
+Code matched: 624,024 of 3,330,556 bytes (18.74%).
 
 ## Per-file summary
 
@@ -80,6 +80,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/bankmanager` | 24 | 0 | 7 | 31 |
 | `animation/rideranimbase` | 23 | 0 | 10 | 33 |
 | `be/beintnewrace` | 23 | 0 | 7 | 30 |
+| `fe/feboltfilemanager` | 23 | 0 | 15 | 38 |
 | `sound/bankmonitor` | 23 | 0 | 13 | 36 |
 | `visualfx/avalanche` | 23 | 0 | 17 | 40 |
 | `fe/ovstatepause` | 22 | 0 | 6 | 28 |
@@ -124,11 +125,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/parentmodifier` | 11 | 2 | 0 | 13 |
 | `ui/uidef` | 13 | 0 | 2 | 15 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
+| `visualfx/splashfx` | 11 | 2 | 6 | 19 |
 | `ai/control/wipeoutcontrol` | 12 | 0 | 4 | 16 |
 | `be/beintscore` | 12 | 0 | 9 | 21 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
-| `visualfx/splashfx` | 11 | 1 | 7 | 19 |
 | `be/beintecon` | 11 | 0 | 5 | 16 |
 | `fe/ovstateprofile` | 11 | 0 | 2 | 13 |
 | `main/gamestate` | 11 | 0 | 10 | 21 |
@@ -26470,7 +26471,33 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/feboltfilemanager`
 
-0 matching, 0 partial, 38 not started (38 total)
+23 matching, 0 partial, 15 not started (38 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBoltFileIndexManager::func_0019C880` | Matching | 100.00% | 80 |
+| `cBoltFileIndexManager::func_0019C920(tUnknownBoltIndexNode *)` | Matching | 100.00% | 24 |
+| `cBoltFileIndexManager::func_0019CA70(tUnknownBoltIndexNode *)` | Matching | 100.00% | 200 |
+| `cBoltFileIndexManager::cBoltFileIndexManager(void)` | Matching | 100.00% | 40 |
+| `cBoltFileIndexManager::func_0019CB60` | Matching | 100.00% | 128 |
+| `tUnknownBoltFileManager::func_0019E2B0(int, int)` | Matching | 100.00% | 64 |
+| `tUnknownBoltFileManager::func_0019E2F0(int, int)` | Matching | 100.00% | 64 |
+| `tUnknownBoltFileManager::func_0019E330(int, int)` | Matching | 100.00% | 80 |
+| `tUnknownBoltFileManager::func_0019CE68` | Matching | 99.96% | 216 |
+| `tUnknownBoltFileManager::~tUnknownBoltFileManager(void)` | Matching | 99.94% | 72 |
+| `cBoltFileIndexManager::func_0019C938(int, int, bool)` | Matching | 98.72% | 312 |
+| `cBoltFileIndexManager::func_0019CC30(int, int, int)` | Matching | 97.83% | 184 |
+| `cBoltFileIndexManager::func_0019CD38(int, int, int)` | Matching | 97.83% | 184 |
+| `tUnknownBoltFileManager::func_0019D3B0(int)` | Matching | 96.67% | 120 |
+| `cBoltFileIndexManager::func_0019CBE0(int, int)` | Matching | 95.00% | 80 |
+| `cBoltFileIndexManager::func_0019CCE8(int, int)` | Matching | 95.00% | 80 |
+| `tUnknownBoltFileManager::func_0019E1C0(int)` | Matching | 94.44% | 72 |
+| `tUnknownBoltFileManager::func_0019E268(int, int)` | Matching | 94.44% | 72 |
+| `tUnknownBoltFileManager::func_0019E208(int, int)` | Matching | 91.67% | 48 |
+| `tUnknownBoltFileManager::func_0019E238(int, int)` | Matching | 91.67% | 48 |
+| `tUnknownBoltFileManager::tUnknownBoltFileManager(void)` | Matching | 91.58% | 48 |
+| `cBoltFileIndexManager::func_0019C8D0(tUnknownBoltIndexNode *)` | Matching | 90.00% | 40 |
+| `cBoltFileIndexManager::func_0019C8F8(tUnknownBoltIndexNode *)` | Matching | 90.00% | 40 |
 
 ### `fe/fefullkeyboard`
 
@@ -30942,7 +30969,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/splashfx`
 
-11 matching, 1 partial, 7 not started (19 total)
+11 matching, 2 partial, 6 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30954,6 +30981,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSplashManager::AddCrystal(t2Vector const &, int)` | Matching | 99.91% | 360 |
 | `cSplashManager::AddSplashes` | Matching | 99.89% | 440 |
 | `tDrop::init(t2Vector, t2Vector const &)` | Matching | 99.25% | 632 |
+| `tCrystal::init(t2Vector, int)` | Partial | 98.34% | 704 |
 | `cSplashManager::CameraSnapped(cCamera *)` | Matching | 97.70% | 184 |
 | `tDrop::tDrop(void)` | Matching | 75.00% | 16 |
 | `tCrystal::tCrystal(void)` | Matching | 75.00% | 16 |
