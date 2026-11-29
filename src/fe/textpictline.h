@@ -6,10 +6,24 @@
 
 class cFont;
 
-// PSP name and layout.
+// A picture that "@name" in a line stands for; no source name. Size 0x24.
+struct tUnknownTextPict {
+    /* 0x00 */ unsigned int hashName; // 0 ends the table
+    /* 0x04 */ char Unknown04[0x8];
+    /* 0x0C */ float width;
+    /* 0x10 */ float height;
+    /* 0x14 */ char Unknown14[0x10];
+};
+
+extern tUnknownTextPict D_004C8980[];
+
+// PSP name and layout. Even elements are runs of text and odd ones pictures.
 struct tTextPictElemSpec {
     /* 0x0 */ float width;
-    /* 0x4 */ char Unknown004[0x4];
+    /* 0x4 */ union {
+        unsigned short* text;
+        const tUnknownTextPict* pict;
+    };
 };
 
 // A line of text with inline pictures (PSP name and layout). Size 0x14C.
