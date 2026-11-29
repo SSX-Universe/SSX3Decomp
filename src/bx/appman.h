@@ -52,6 +52,7 @@ public:
     void checkHalt();
     void wakeup();
     unsigned int getCurrentThreadId();
+    void wait();
     static cAppMan* getAppMan();
     int getTick() { return Tick; }
     int getTimerHz() { return TimerHz; }
