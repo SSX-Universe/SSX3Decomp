@@ -137,6 +137,20 @@ INCLUDE_RODATA("object/animnode", D_0048E860);
 INCLUDE_RODATA("object/animnode", D_0048E870);
 
 INCLUDE_ASM("object/animnode", calcPosition__9cAnimNodeP15tInstanceRecordiR8t4Vector);
+#ifdef SKIP_ASM
+// A mesh's world position: from the node's own matrices, or built for another instance.
+void cAnimNode::calcPosition(tInstanceRecord* instance, int mesh, t4Vector& position)
+{
+    t4Vector offset;
+    if (instance == Instance) {
+        position = offset = reinterpret_cast<const t4Vector&>(getAnimMat(mesh)->Unknown00[3]);
+    } else {
+        t4Matrix mats[24];
+        makeAnimMats(&instance->m_fmTransform, mats);
+        position = offset = reinterpret_cast<const t4Vector&>(mats[mesh].Unknown00[3]);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/animnode", updateIntersectInfo__9cAnimNodeR14tIntersectInfo);
 #ifdef SKIP_ASM
