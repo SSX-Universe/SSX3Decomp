@@ -21,6 +21,7 @@ public:
 class cMagnetModifier : public cTransformModifier, public cMagnetModifierState {
 public:
     cMagnetModifier(tInstanceRecord* instance, const t4Matrix& transform, float radius, float strength);
+    cMagnetModifier(cBxReplayFrame* data);
     virtual ~cMagnetModifier();
     virtual void setRadius(float radius);
     virtual void updateRootTransform();

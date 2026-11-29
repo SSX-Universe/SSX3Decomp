@@ -103,6 +103,15 @@ cMagnetModifier::cMagnetModifier(tInstanceRecord* instance, const t4Matrix& tran
 #endif
 
 INCLUDE_ASM("object/parentmodifier", __15cMagnetModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cMagnetModifier::cMagnetModifier(cBxReplayFrame* data)
+{
+    Instance = data->readReplayInstance();
+    data->read(reinterpret_cast<char*>(static_cast<cMagnetModifierState*>(this)), sizeof(cMagnetModifierState));
+    data->read(reinterpret_cast<char*>(&Transform), sizeof(Transform));
+    RootTransformDirty = true;
+}
+#endif
 
 INCLUDE_ASM("object/parentmodifier", update__15cMagnetModifier);
 
