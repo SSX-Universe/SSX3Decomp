@@ -1138,6 +1138,46 @@ void cWScriptMan::writeReplayProcessList(const cProcessList& list, cReplayFrameP
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", readFromReplayFrame__11cWScriptManP15cReplayFramePtr);
+#ifdef SKIP_ASM
+// Restores the script state from a replay frame: the saved block, the collect pools, the running processes
+// (all are first returned to the idle list) and the global tables.
+void cWScriptMan::readFromReplayFrame(cReplayFramePtr* frame)
+{
+    frame->read(reinterpret_cast<char*>(this), 0x28C);
+    for (int i = 0; i < 1; i++) {
+        CollectPools[i].readFromReplayFrame(frame);
+    }
+    cWScriptProcess* process;
+    while ((process = ActiveList.removeHead()) != 0) {
+        process->State = 0;
+        IdleList.addProcess(process);
+    }
+    while ((process = AddList.removeHead()) != 0) {
+        process->State = 0;
+        IdleList.addProcess(process);
+    }
+    readReplayProcessList(ActiveList, frame);
+    readReplayProcessList(AddList, frame);
+    for (int i = 0; i < 50; i++) {
+        if (GlobalTables[i]) {
+            GlobalTables[i]->emptyTable();
+        }
+    }
+    int numTables;
+    frame->read(reinterpret_cast<char*>(&numTables), sizeof(numTables));
+    for (int i = 0; i < numTables; i++) {
+        int table;
+        frame->read(reinterpret_cast<char*>(&table), sizeof(table));
+        const char* base = reinterpret_cast<const char*>(World->getWScriptCache()->getScriptBase(table));
+        GlobalTables[table]->readFromReplayFrame(frame, base);
+    }
+    Inst = 0;
+    CollideInfo = 0;
+    IntersectInfo = 0;
+    CurrentProcess = 0;
+    CurrentTask = 0;
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", readReplayProcessList__11cWScriptManR12cProcessListP15cReplayFramePtr);
 #ifdef SKIP_ASM

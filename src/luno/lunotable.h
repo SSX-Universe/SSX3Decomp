@@ -37,6 +37,7 @@ public:
     cLunoTable& operator=(const cLunoTable& other);
     void constructTable(int size);
     void destroyTable();
+    void emptyTable();
     void writeToReplayFrame(cBxReplayFrame* frame, const char* scriptBase) const;
     void readFromReplayFrame(cBxReplayFrame* frame, const char* scriptBase);
     const cLunoVar& get(const cLunoVar& index) const;
