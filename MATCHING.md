@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,476 | 29.63% |
-| Partial | 83 | 0.55% |
+| Matching | 4,480 | 29.66% |
+| Partial | 79 | 0.52% |
 | Not started | 10,548 | 69.82% |
 | **Total** | **15,107** | |
 
-Code matched: 518,632 of 3,330,556 bytes (15.57%).
+Code matched: 520,224 of 3,330,556 bytes (15.62%).
 
 ## Per-file summary
 
@@ -24,7 +24,7 @@ Only files with at least one Matching or Partial function are listed here; files
 
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
-| `util/menu` | 153 | 1 | 19 | 173 |
+| `util/menu` | 154 | 0 | 19 | 173 |
 | `scripter/ssxscriptengine` | 105 | 1 | 66 | 172 |
 | `main/memcard` | 96 | 6 | 18 | 120 |
 | `wscript/wscriptman` | 82 | 1 | 26 | 109 |
@@ -58,7 +58,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/rideranim` | 29 | 0 | 5 | 34 |
 | `be/beintreward` | 27 | 1 | 36 | 64 |
 | `object/objnode` | 28 | 0 | 1 | 29 |
-| `path/pathsys` | 27 | 1 | 14 | 42 |
+| `path/pathsys` | 28 | 0 | 14 | 42 |
 | `replay/frame` | 28 | 0 | 6 | 34 |
 | `sound/ssxAudio` | 28 | 0 | 55 | 83 |
 | `ui/uiscreen` | 28 | 0 | 10 | 38 |
@@ -111,7 +111,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `movie/movieplayer` | 14 | 0 | 5 | 19 |
 | `replay/playbackman` | 14 | 0 | 6 | 20 |
 | `ui/uitext` | 14 | 0 | 1 | 15 |
-| `ui/uithing` | 13 | 1 | 4 | 18 |
+| `ui/uithing` | 14 | 0 | 4 | 18 |
 | `ai/control/boardpresscontrol` | 13 | 0 | 4 | 17 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
 | `main/gamemode` | 13 | 0 | 3 | 16 |
@@ -199,7 +199,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/spline3d` | 5 | 0 | 4 | 9 |
 | `object/uvscrollmodifier` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
-| `sound/asyncsys` | 4 | 1 | 3 | 8 |
+| `sound/asyncsys` | 5 | 0 | 3 | 8 |
 | `sound/monitor` | 5 | 0 | 7 | 12 |
 | `sound/streamsys` | 5 | 0 | 24 | 29 |
 | `visualfx/aivisualeffectsman` | 5 | 0 | 0 | 5 |
@@ -27509,7 +27509,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/pathsys`
 
-27 matching, 1 partial, 14 not started (42 total)
+28 matching, 0 partial, 14 not started (42 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27525,13 +27525,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `pathREAD_float(float*, const char*)` | Matching | 100.00% | 32 |
 | `func_0026C410()` | Matching | 100.00% | 8 |
 | `func_0026C418()` | Matching | 100.00% | 8 |
+| `cPathSys::getNearAIPaths(t4Vector const &, cAIPath **, int, bool) const` | Matching | 99.09% | 448 |
 | `cPathSys::getNearTrackPaths(t4Vector const &, cTrackPath **, int) const` | Matching | 99.00% | 408 |
 | `cPathSys::getNearestSessionPoint(t3Vector &) const` | Matching | 98.81% | 344 |
 | `cPathSys::loadTrackPaths(char *)` | Matching | 98.44% | 256 |
 | `cPathSys::loadAIPaths(char *)` | Matching | 98.06% | 248 |
 | `cPathSys::loadCheckpoints(char *)` | Matching | 97.62% | 168 |
 | `cPathSys::getStartpoint(tPathStartType, int) const` | Matching | 96.15% | 104 |
-| `cPathSys::getNearAIPaths(t4Vector const &, cAIPath **, int, bool) const` | Partial | 95.90% | 448 |
 | `cPathSys::getTrackPathIndex(cTrackPath const *) const` | Matching | 94.44% | 72 |
 | `cPathSys::getAIPathIndex(cAIPath const *) const` | Matching | 94.44% | 72 |
 | `cPathSys::isStartpoint(tPathStartType, int) const` | Matching | 94.44% | 72 |
@@ -28416,14 +28416,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/asyncsys`
 
-4 matching, 1 partial, 3 not started (8 total)
+5 matching, 0 partial, 3 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cAsyncSys::DoCancel(bool)` | Matching | 100.00% | 616 |
 | `cAsyncSys::ASYNCSYS_DeInit` | Matching | 100.00% | 104 |
 | `cAsyncSys::~cAsyncSys(void)` | Matching | 99.97% | 160 |
 | `cAsyncSys::cAsyncSys(void)` | Matching | 99.82% | 240 |
-| `cAsyncSys::DoCancel(bool)` | Partial | 96.29% | 616 |
 | `cAsyncSys::ASYNCSYS_Init(unsigned int, int)` | Matching | 93.89% | 72 |
 
 ### `sound/audiointerface`
@@ -28984,18 +28984,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uithing`
 
-13 matching, 1 partial, 4 not started (18 total)
+14 matching, 0 partial, 4 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIThing::~cUIThing(void)` | Matching | 100.00% | 128 |
 | `cUIThing::setUIData(tUIBaseObject *)` | Matching | 100.00% | 184 |
+| `cUIThing::applyPivot(t3Vector *, t3Vector const &)` | Matching | 100.00% | 152 |
 | `cUIThing::getEngine` | Matching | 100.00% | 16 |
 | `cUIThing::getKeyframerEvent(char)` | Matching | 100.00% | 40 |
 | `cUIThing::setChannelDataKCP(unsigned int, short *)` | Matching | 98.60% | 312 |
 | `cUIThing::cUIThing(cUIScreen *, cUIThing *)` | Matching | 98.57% | 280 |
 | `cUIThing::setChannelData(unsigned short, float)` | Matching | 98.40% | 272 |
-| `cUIThing::applyPivot(t3Vector *, t3Vector const &)` | Partial | 98.16% | 152 |
 | `cUIThing::playAnimation(cUIAnimation *, unsigned char, unsigned short, bool)` | Matching | 96.43% | 112 |
 | `cUIThing::deleteAnimation` | Matching | 94.44% | 72 |
 | `cUIThing::update(unsigned short)` | Matching | 94.44% | 72 |
@@ -29124,7 +29124,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/menu`
 
-153 matching, 1 partial, 19 not started (173 total)
+154 matching, 0 partial, 19 not started (173 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29217,6 +29217,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMenuItem::~cMenuItem(void)` | Matching | 99.17% | 48 |
 | `cMenu::~cMenu(void)` | Matching | 99.17% | 48 |
 | `prettyFloat(float)` | Matching | 99.16% | 296 |
+| `cAngleMenuItem::input` | Matching | 98.89% | 376 |
 | `cExpandMenuItem::render(tRect const &)` | Matching | 98.81% | 336 |
 | `cEnumMenuItem::preRender` | Matching | 98.61% | 288 |
 | `cBoolMenuItem::preRender` | Matching | 98.53% | 272 |
@@ -29225,7 +29226,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cTextMenuItem::preRender` | Matching | 98.17% | 240 |
 | `cBoolMenuItem::input` | Matching | 98.08% | 208 |
 | `cMenu::remItem(int)` | Matching | 97.92% | 192 |
-| `cAngleMenuItem::input` | Partial | 97.83% | 376 |
 | `cMenu::setFocus(int)` | Matching | 97.50% | 160 |
 | `cVectorTitleMenuItem::preRender` | Matching | 97.50% | 176 |
 | `cEnumMenuItem::render(tRect const &)` | Matching | 97.22% | 144 |
