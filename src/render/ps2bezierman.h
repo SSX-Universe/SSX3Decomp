@@ -8,9 +8,11 @@ struct tUnknownVifCacheEntry {
     char Unknown00[0x100];
 };
 
-// The PS2 patch renderer (the PSP's cPSPBezierMan). Only the members used by decompiled code are declared.
+// The PS2 patch renderer (the PSP's cPSPBezierMan). Size 0x9C90. Only the members used by decompiled code are
+// declared.
 class cPS2BezierMan : public cBezierMan {
 public:
+    cPS2BezierMan();
     tUnknownVifCacheEntry* GetVifCache(int entry, int buffer);
 
     /* 0x008 */ char Unknown008[0x444];

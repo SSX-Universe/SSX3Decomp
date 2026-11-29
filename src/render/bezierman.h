@@ -8,6 +8,8 @@
 class cBezierMan {
 public:
     static cBezierMan* getBezierMan() { return TheBezierMan; }
+    // Creates the platform's patch manager.
+    static cBezierMan* construct();
 
     /* 0x0 */ char Unknown0[0x4];
     // vtable pointer at 0x4
@@ -31,5 +33,6 @@ public:
 
     static cBezierMan* TheBezierMan;
 };
+
 
 #endif /* RENDER_BEZIERMAN_H */
