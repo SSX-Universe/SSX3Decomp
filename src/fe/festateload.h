@@ -9,7 +9,9 @@
 // declared.
 class cFELoadState : public cUIState {
 public:
+    virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* thing);
+    void InitwidgetMultiP(int player); // descriptive name
     void widgetCreateQP(cUIThing* thing); // descriptive name; used outside multiplayer
 };
 
