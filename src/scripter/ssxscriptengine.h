@@ -8,6 +8,8 @@
 #include "scripter/datamanager.h"
 #include "scripter/scriptdbobject.h"
 #include "scripter/scriptobjcammgr.h"
+#include "scripter/scriptobjgs.h"
+#include "scripter/scriptobjevent.h"
 
 // A loaded script data bank. Size 0x10 on PS2 (cSSXScriptEngine indexes mScriptDataBanks 0x10 apart); the PSP
 // build also has bankMemSize and a 64-byte debug file name.
@@ -89,6 +91,7 @@ public:
 // callbacks (cInSeqComm at 0x2AC) are its bases, as in the PSP build.
 class cBXScriptEngine : public cScriptDatabaseObject, public cInSeqComm {
 public:
+    cBXScriptEngine();
     virtual ~cBXScriptEngine();
     void SetupBXEngine(int scriptDatabaseSize, int maxScripts, int heapSize);
     void PurgeBXEngine();
@@ -468,8 +471,14 @@ public:
     bool OnDataUnavailable(int scriptDataIndex);
     void AsyncLoadScriptBank(int bankNum, const char* pFilename, int memFlags, int dataIdentifier, char* pMem, int memSize);
     void OnPendingDataCancelled(int dataIdentifier);
-    void PlayRequestScript(int viewIndex, int requestHandle, bool autoRecycle, bool loop);
+    int PlayRequestScript(int viewIndex, int requestHandle, bool autoRecycle, bool loop); // eScriptRequestState
     void PurgeTrack();
+    void AsyncLoadTrack();
+    void Load();
+    void Purge();
+    void Update();
+    void OnStartScript(cScriptPlayerMain* pPlayer, int scriptIndex, void* pUserData);
+    void PlayTransportSequence(bool isGondolaSequence, bool doLeave);
     void DisallowNISListSkip(int numFrames);
     cTransitionObj* MakeTransitionObject(int transition, int colour);
     tScriptAnimBankInfo* GetAnimationBankInfo(int bankID);
@@ -503,7 +512,8 @@ public:
     /* 0x628 */ tSSXScriptBankInfo mScriptDataBanks[10];
     /* 0x6C8 */ char Unknown6C8[0x8];
     /* 0x6D0 */ cScriptObjCameraManager mObjectCameraManager[2]; // one per view (4 in the PSP build)
-    /* 0x910 */ char Unknown910[0x118]; // the game state and event script objects
+    /* 0x910 */ cScriptObjGS mObjectGameState;
+    /* 0x92C */ cScriptObjEvent mObjectEvent;
     /* 0xA28 */ cScriptAnimBankManager mAnimationBankManager; // PSP 0xF24
     /* 0xA38 */ cScriptSoundBankManager mSoundBankManager;
     /* 0xA48 */ int mAttachingBank; // the bank slot being attached, else 10
@@ -512,6 +522,8 @@ public:
 // The master script table's file name and its debug names' file name (small data, unnamed).
 extern const char* D_004A3494;
 extern const char* D_004A3498;
+// The main script bank's file name (small data, unnamed).
+extern const char* D_004A349C;
 
 // One bit per character identity (unnamed table in .rodata).
 extern const int D_00481BB0[];
@@ -567,6 +579,26 @@ struct tSSXFrameActor {
 };
 
 void GetSSXActorFrame(cScriptPlayerEntity* pEntity, tSSXFrameActor* frame);
+
+struct tWorldScriptEvent;
+struct tMusicEvent;
+struct tEnviroState;
+
+// The game event manager's frame data (PSP layout). Size 0x28.
+struct tSSXFrameGameEvent {
+    /* 0x00 */ int numWorldScriptEvent;
+    /* 0x04 */ tWorldScriptEvent* pWorldScriptEventArray;
+    /* 0x08 */ int numMusicEvent;
+    /* 0x0C */ tMusicEvent* pMusicEventArray;
+    /* 0x10 */ int numSpeechEvent;
+    /* 0x14 */ tSpeechEvent* pSpeechEventArray;
+    /* 0x18 */ int numSound;
+    /* 0x1C */ tSound* pSoundList;
+    /* 0x20 */ int numEnviroState;
+    /* 0x24 */ tEnviroState* pEnviroStateList;
+};
+
+void GetSSXGameEventFrame(cScriptPlayerEntity* pEntity, tSSXFrameGameEvent* frame);
 
 // The game state manager's frame data (PSP debug info).
 struct tSSXFrameGameStateManager {

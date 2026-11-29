@@ -1,6 +1,8 @@
 #ifndef SCRIPTER_SCRIPTOBJEVENT_H
 #define SCRIPTER_SCRIPTOBJEVENT_H
 
+#pragma interface
+
 #include "common.h"
 #include "scripter/scriptentity.h"
 #include "scripter/scriptobj.h"
@@ -32,7 +34,9 @@ struct tScriptSoundBankInfo;
 class cScriptObjEvent : public cScriptEntity, public cScriptObject {
 public:
     cScriptObjEvent();
-    virtual ~cScriptObjEvent();
+    // Inline: the engine destructor expands it (linkonce in the July 17 build).
+    virtual ~cScriptObjEvent() {}
+    void Update();
 
     /* 0x1C */ tScriptObjEventWSAbort mAbortWorldScripts[20];
     /* 0xBC */ tScriptObjEventSound mSounds[4];
