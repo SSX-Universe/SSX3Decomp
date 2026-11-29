@@ -33,7 +33,6 @@ cWorldView::~cWorldView()
 
 INCLUDE_ASM("world/worldview", init__10cWorldViewP17tStreamDataHeaderP11cWorldCache);
 #ifdef SKIP_ASM
-// 94.41%: register allocation and the alignment mask's construction differ. See docs/problematic_functions.md.
 // Points the view at loaded stream data: the sections follow the header, then the BSP nodes (16-byte
 // aligned), then the hulls. The file's node and hull indices are turned into pointers (-1 becomes null).
 bool cWorldView::init(tStreamDataHeader* pHeader, cWorldCache* pWorldCache)
@@ -41,8 +40,11 @@ bool cWorldView::init(tStreamDataHeader* pHeader, cWorldCache* pWorldCache)
     mp_WorldCache = pWorldCache;
     mp_Hdr = pHeader;
     mp_Section = reinterpret_cast<tBxSection*>(pHeader + 1);
-    mp_Nodes = reinterpret_cast<tBxBSPNode*>((reinterpret_cast<int>(&mp_Section[pHeader->m_uiNumSections]) + 15) & ~15);
-    mp_Hulls = reinterpret_cast<tBxBSPHull*>(&mp_Nodes[pHeader->m_uiNumBSPNodes]);
+    char* data = reinterpret_cast<char*>(&mp_Section[pHeader->m_uiNumSections]);
+    data = reinterpret_cast<char*>((reinterpret_cast<unsigned int>(data) + 0xF) & 0xFFFFFFF0);
+    tBxBSPNode* nodes = reinterpret_cast<tBxBSPNode*>(data);
+    mp_Nodes = nodes;
+    mp_Hulls = reinterpret_cast<tBxBSPHull*>(&nodes[pHeader->m_uiNumBSPNodes]);
     unsigned int i;
     for (i = 0; i < mp_Hdr->m_uiNumSections; i++) {
         mp_Section[i].m_pRootNode = &mp_Nodes[reinterpret_cast<int>(mp_Section[i].m_pRootNode)];

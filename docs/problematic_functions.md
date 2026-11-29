@@ -201,14 +201,6 @@ bit field in `$t1`, this build in `$v1` (3 rows). Tried: `while`, `for`, `do`/`w
 bit-field stores (all 99.71%); a ternary store or a local copy of `visible` (96.2%); an `isDeleting()` getter
 (87%).
 
-## world/worldview: init__10cWorldViewP17tStreamDataHeaderP11cWorldCache (94.41%)
-
-Sets the section, BSP node (16-byte aligned) and hull pointers after the stream data header, turns the file's
-node and hull indices into pointers (-1 becomes null) and copies the root node's box into m_WorldBoundBox.
-Same behaviour. Retail builds the alignment mask with lui/ori (an unsigned 0xFFFFFFF0) and allocates
-registers differently throughout; with an unsigned mask (`~15u`) the mask matches but the rest drops to 91%.
-Tried: `pHeader + 1` for the section start, swapping the first stores.
-
 ## scripter/scriptdbobject: GetAvailableEntities__21cScriptDatabaseObjectiPP13cScriptEntityi (88.39%)
 
 Copies up to maxEntities entities that aren't in use and aren't reserved for another player into the output
