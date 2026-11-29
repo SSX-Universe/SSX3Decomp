@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,695 | 31.08% |
-| Partial | 52 | 0.34% |
-| Not started | 10,360 | 68.58% |
+| Matching | 4,700 | 31.11% |
+| Partial | 51 | 0.34% |
+| Not started | 10,356 | 68.55% |
 | **Total** | **15,107** | |
 
-Code matched: 563,520 of 3,330,556 bytes (16.92%).
+Code matched: 564,528 of 3,330,556 bytes (16.95%).
 
 ## Per-file summary
 
@@ -27,7 +27,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 155 | 0 | 18 | 173 |
 | `scripter/ssxscriptengine` | 121 | 1 | 50 | 172 |
 | `main/memcard` | 101 | 1 | 18 | 120 |
-| `wscript/wscriptman` | 83 | 1 | 25 | 109 |
+| `wscript/wscriptman` | 86 | 1 | 22 | 109 |
 | `inseq/inseq` | 82 | 1 | 44 | 127 |
 | `util/bxps2memcard` | 73 | 0 | 20 | 93 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
@@ -96,7 +96,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateprofile` | 16 | 0 | 2 | 18 |
 | `fe/ovstates` | 15 | 1 | 21 | 37 |
 | `network/commsystem` | 16 | 0 | 5 | 21 |
-| `render/font` | 14 | 2 | 5 | 21 |
+| `render/font` | 15 | 1 | 5 | 21 |
 | `replay/replaysaveload` | 16 | 0 | 13 | 29 |
 | `scripter/scriptobjcammgr` | 16 | 0 | 1 | 17 |
 | `world/world` | 16 | 0 | 3 | 19 |
@@ -1148,6 +1148,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/inputpad` | 1 | 0 | 0 | 1 |
 | `intersect/aifwddiff` | 1 | 0 | 0 | 1 |
 | `main/streampause` | 1 | 0 | 0 | 1 |
+| `mem/memblock` | 1 | 0 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
 | `object/boostmodifier` | 1 | 0 | 1 | 2 |
@@ -27021,7 +27022,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `mem/memblock`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEM_initblock` | Matching | 100.00% | 32 |
 
 ### `mem/memclass`
 
@@ -27816,7 +27821,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/font`
 
-14 matching, 2 partial, 5 not started (21 total)
+15 matching, 1 partial, 5 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27833,9 +27838,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFont::charAdvance(unsigned short) const` | Matching | 97.83% | 184 |
 | `cFont::loadFont(char const *, int)` | Matching | 96.56% | 128 |
 | `cFont::righttext(float, float, char const *)` | Matching | 96.43% | 112 |
+| `cFont::purge` | Matching | 95.79% | 96 |
 | `cFont::vtextf(float, float, char const *, char *)` | Matching | 95.77% | 104 |
 | `cFont::~cFont(void)` | Matching | 94.44% | 72 |
-| `cFont::purge` | Partial | 87.46% | 96 |
 
 ### `render/graphicsman`
 
@@ -30107,7 +30112,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `wscript/wscriptman`
 
-83 matching, 1 partial, 25 not started (109 total)
+86 matching, 1 partial, 22 not started (109 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30146,7 +30151,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptMan::collect(int, unsigned int, tResourceID)` | Matching | 99.98% | 224 |
 | `cWScriptMan::~cWScriptMan(void)` | Matching | 99.98% | 176 |
 | `cWScriptMan::startLocalMission` | Matching | 99.90% | 80 |
+| `cWScriptMan::getCurrentTrick(int, int) const` | Matching | 99.88% | 336 |
 | `cWScriptMan::restartLocalMission` | Matching | 99.88% | 96 |
+| `cWScriptMan::runScriptCode(cWScriptTask *, char const *)` | Matching | 99.85% | 272 |
+| `cWScriptMan::runScriptCode(cWScriptProcess *, char const *)` | Matching | 98.38% | 272 |
 | `cWScriptMan::initMissions` | Matching | 98.28% | 232 |
 | `cWScriptMan::downFocusScript(tInstanceRecord *)` | Matching | 98.28% | 232 |
 | `cProcessList::unloadSection(unsigned int)` | Matching | 98.08% | 208 |
