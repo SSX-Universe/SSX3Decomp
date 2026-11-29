@@ -231,15 +231,12 @@ void cRiderAnimBase::setupAnimation(bool minimalOnly)
 
 INCLUDE_ASM("animation/rideranimbase", getAIAnimFrame__14cRiderAnimBase9tAIAnimIDfG7tAnimID);
 #ifdef SKIP_ASM
-// The invalid animation (unnamed; see docs/unnamed_symbols.md).
-extern unsigned int D_004A5950;
-
 tAnimBlendFrame cRiderAnimBase::getAIAnimFrame(tAIAnimID anim, float time, tAnimID animID)
 {
     tAnimBlendFrame frames[64];
     cAnimSequencer sequencer;
     sequencer.init();
-    if (reinterpret_cast<unsigned int&>(animID) == D_004A5950) {
+    if (reinterpret_cast<unsigned int&>(animID) == reinterpret_cast<unsigned int&>(D_004A5950)) {
         tGameAnimDataID data = mapAIDToGAD(anim);
         animID = cGameAnimMap::TheGameAnimMap->getMap(data);
     }

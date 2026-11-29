@@ -8,9 +8,32 @@
 // (803 in the PSP build). Only the members used by decompiled code are declared.
 class cAdfDataSource;
 
+// The invalid animation, which unmapped slots hold (unnamed; see docs/unnamed_symbols.md).
+extern tAnimID D_004A5950;
+// The slot names, in slot order.
+extern const char* D_0048CFC0[518];
+// The name returned for an animation that no slot uses.
+extern const char D_0048A4C0[];
+
+// Two 64-bit flag sets (class unknown). Size 0x10.
+struct tUnknownAnimFlags {
+    // Unnamed (see docs/unnamed_symbols.md): move one bit of Unknown0 into Unknown8; test a bit of Unknown0.
+    void func_003159B8(int bit);
+    bool func_003159E8(int bit) const;
+
+    /* 0x0 */ unsigned long Unknown0;
+    /* 0x8 */ unsigned long Unknown8;
+};
+
 class cGameAnimMap {
 public:
     tAnimID getMap(int id) const { return GameAnimMap[id]; }
+    // The game anim slot with this name hash, or -1 (binary search of GameAnimSort).
+    int lookupGAD(unsigned int hash);
+    void setMap(unsigned int hash, tAnimID anim);
+    void remSource(cAdfDataSource* source);
+    // Unnamed (see docs/unnamed_symbols.md): the name of the first slot mapped to anim.
+    const char* func_00315070(tAnimID anim);
     // Unnamed (see docs/unnamed_symbols.md).
     void func_00314F30(int sourceID, cAdfDataSource* source);
     void func_003150B0();
