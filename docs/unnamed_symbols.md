@@ -357,3 +357,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe/ovstatemap: `cUITemplate_MAP::func_002006B8` takes the map's peak from the race location unless a peak event is selected; `cSSXAudio::func_0028F5B8` / `func_0028F678(int)` are called as the world map gains focus and closes; `D_004A26E8` is the transport overlay's screen name.
 - sound/ssxmusic: the unnamed cSSXAudio music helpers declared under "Music helpers" in sound/ssxaudio.h; `cMusicSys::func_002B3AC0`, and vtable slot 4 (+0x20, `unknownSlot4`), which sends a music event.
 - fe/festatecharsetup: `cFEStateCharSetup::func_001831D0(int)` and `func_00182EC0()` drive the 3D character of the character screens.
+- be/beintreward cBERewardInterface `func_00159C68` (the per-rider form of awardUser) and cBEUserAwards `func_0015A768` (reads the int array at 0x174, past what clear() zeroes) keep func_ names.

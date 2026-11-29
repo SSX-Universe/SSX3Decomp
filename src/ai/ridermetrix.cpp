@@ -1617,7 +1617,7 @@ float cRiderMetrix::evAddCash(eRiderMetrixCashSource source, int amount)
     }
     cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
     func_001E3760(Rider->getAIIndex(), amount);
-    reward->func_001597B0(Rider->getAIIndex(), amount);
+    reward->awardUserCash(Rider->getAIIndex(), amount);
     addHUDfx(kHFX_CashOrPointsAdded, amount, 0.7f, 0);
     switch (source)
     {

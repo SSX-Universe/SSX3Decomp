@@ -18,9 +18,17 @@ public:
     void clear();
 
     // clear() zeroes all of it (the PSP's tUserAwardsData).
-    /* 0x000 */ char Unknown000[0x4];
+    /* 0x000 */ unsigned int mCash;
     /* 0x004 */ short iCharBoltID; // -1 when cleared
-    /* 0x006 */ char Unknown006[0x16E];
+    /* 0x006 */ signed char mAwards[32][10];
+    /* 0x146 */ char Unknown146[0x2E];
+    /* 0x174 */ int Unknown174[1]; // past what clear() zeroes
+    int coutBits(int count, const unsigned char* bits) const;
+    void setBit(int bit, unsigned char* bits) const;
+    bool isBitSet(int bit, const unsigned char* bits) const;
+    int getTotalNumAwards() const;
+    int getNumAwards(int group, int kind) const;
+    int func_0015A768(int index) const;
 };
 
 // The user awards, and the next medal levels worked out from them (see docs/unnamed_symbols.md).
@@ -128,8 +136,27 @@ public:
     int buyPoster(int profile, int character, int poster, bool charge) const;
     int getRadioMode(int profile, int character) const;
     int getNumSongsInPlayList(int profile, int character) const;
-    void func_001597B0(int aiIndex, int cash); // see docs/unnamed_symbols.md
     void awardUserCollectible(int aiIndex, int collectible) const;
+    void setRadioMode(int profile, int character, int mode) const;
+    void setOwnedSongList(int profile, int character, unsigned long songs) const;
+    void setPlayList(int profile, int character, unsigned long songs) const;
+    int calculateCollectibleMedal(int peak, int count) const;
+    int calculateBigChallengeMedal(int peak, int count) const;
+    int calculateEarningMedal(int peak, unsigned int earned) const;
+    unsigned int getTrackHighScore(int profile, int character, int gameEvent, int location) const;
+    const cBEUserAwards* getUserAwards() const;
+    int getTotalNumUserAwards() const;
+    unsigned int getAwardedCash() const;
+    bool isAwardReceived(int profile, int character, int award) const;
+    bool isBitSet(int bit, const unsigned char* bits) const;
+    void setBit(int bit, unsigned char* bits) const;
+    eBEPeakID getTrackPeakID(int location) const;
+    void awardUserCash(int aiIndex, unsigned int cash) const;
+    void func_00159C68(int aiIndex, int award) const;
+    void awardUserCash(int profile, int character, unsigned int cash) const;
+    void awardUser(int profile, int character, int award) const;
+    int getAwardTrophyCategory(int profile, int character, eBEPeakID peak, eBETrophyID trophy) const;
+    void awardUserTrophy(int profile, int character, eBEPeakID peak, eBETrophyID trophy) const;
 };
 
 #endif /* BE_BEINTREWARD_H */
