@@ -282,3 +282,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x00530990` `D_00530990`: records of 0x88 bytes per character starting with a name string (tUnknownCharacterNames).
 - `0x002A41C8` `cSSXAudio::func_002A41C8(int location)` (sound/ssxSpeech): true when the location is 8, 9 or 10; the first test of func_002A4168.
 - `0x002A4238` `cSSXAudio::func_002A4238(int location)` (sound/ssxSpeech): true when the location is 11, 12 or 13; the first test of func_002A41D8.
+- sound/ssxSpeech: `0x002A3DE0` `func_002A3DE0__9cSSXAudioP6cRideri` (cRider*, int): a cSSXAudio member that func_0029B7E0 calls with 8 for a local human rider; it skips replays and riders that fail func_0029F160.
