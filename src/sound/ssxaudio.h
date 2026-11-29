@@ -8,6 +8,7 @@ struct t4Vector;
 class cRider;
 class cBankMonitorInstance;
 class cMusicSys;
+class tUnknownSpeechSys;
 
 enum eVolumeControl {
     keVolumeControl_All = -1,
@@ -40,6 +41,10 @@ void func_002B3A98(void* music);
 // Called with &cSSXAudio::Unknown118 and a song; see docs/unnamed_symbols.md.
 void func_002B4978(void* music, int song);
 void func_002B11B0(void* speech, int index);
+// A rider's speech identity bit (sound/ssxSpeech).
+int func_0029F330(cRider* rider);
+// Passed to cSSXAudio::func_002A4660 after each race (unnamed).
+extern int D_00536730[];
 void SSXAUDIO_DeInit();
 // A bit for a rider identity, or 0 (sound/ssxSpeech); see docs/unnamed_symbols.md.
 int func_0029F2B0(int identity, int flag);
@@ -219,10 +224,12 @@ public:
     /* 0x5774 */ int Unknown5774;
     /* 0x5778 */ char Unknown5778[0x4];
     /* 0x577C */ int Unknown577C;
-    /* 0x5780 */ char Unknown5780[0x4];
+    /* 0x5780 */ int Unknown5780; // set once func_002A2B88 has run
     /* 0x5784 */ int Unknown5784;
     /* 0x5788 */ int Unknown5788;
-    /* 0x578C */ char Unknown578C[0x6C];
+    /* 0x578C */ char Unknown578C[0x8];
+    /* 0x5794 */ int Unknown5794; // cleared by func_002A26F0
+    /* 0x5798 */ char Unknown5798[0x60];
     /* 0x57F8 */ int Unknown57F8;
     /* 0x57FC */ int Unknown57FC;
     /* 0x5800 */ int Unknown5800;
@@ -337,6 +344,45 @@ public:
     void func_002A6F38();
     void func_0029F5E0();
     void func_002997B8(class cRider* rider);
+    // Speech events (sound/ssxSpeech, unnamed: neither the PSP build nor July 17 names them). Each queues a request
+    // in the speech system and, if it is taken, sends the event to the speech library.
+    tUnknownSpeechSys* GetSpeechSys() { return reinterpret_cast<tUnknownSpeechSys*>(Unknown5560); }
+    int func_0029F198(); // the speaker bit for the announcer option
+    int func_0029F378(cRider* rider);
+    cRider* GetFocusRider(int unknown); // PSP name
+    int func_002A1028(int value); // ends the current speech stream if its monitor holds value
+    void func_002A16B0(int identity);
+    void func_002A1778(int identity);
+    void func_002A31C0();
+    void func_002A3400();
+    void func_002A3B18(cRider* rider, int value);
+    void func_002A45C0();
+    void func_002A4660(int value, int frags, int ubers, bool unknown);
+    int func_002A1BD8(int value, int unknown);
+    int func_002A1D48(cRider* rider); // the rider's identity bit
+    int func_002A1FA0(cRider* rider);
+    void func_002A2018();
+    void func_002A20D0();
+    void func_002A2188();
+    void func_002A2260();
+    void func_002A2318();
+    void func_002A23D0(int location);
+    void func_002A24B0(int value);
+    void func_002A2568(int value);
+    void func_002A2638();
+    void func_002A26F0(int arg1, int arg2);
+    void func_002A27D8();
+    void func_002A2860(int index);
+    void func_002A2938();
+    void func_002A2A10();
+    void func_002A2AD0();
+    void func_002A2B88();
+    void func_002A2C30();
+    void func_002A2CF0(int value);
+    void func_002A2DA0(int value);
+    void func_002A32B0();
+    void func_002A3358();
+    void func_002A3EB8(cRider* rider, int value);
 };
 
 extern cSSXAudio* gSSXAudio;

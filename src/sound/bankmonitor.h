@@ -60,7 +60,8 @@ public:
     /* 0x5C */ float mLastDist;
     /* 0x60 */ char Unknown60[0x10];
     /* 0x70 */ t4Vector mConstPos;
-    /* 0x80 */ char Unknown80[0xC];
+    /* 0x80 */ int Unknown80; // compared by the speech code (sound/ssxSpeech)
+    /* 0x84 */ char Unknown84[0x8];
     /* 0x8C */ float mRadius;
     /* 0x90 */ float mVolMultiplier;
     /* 0x94 */ char Unknown94[0x8];

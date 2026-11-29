@@ -56,6 +56,12 @@ void SNDSYS_entercritical();
 void SNDSYS_leavecritical();
 void SNDSYS_add100hzclient(void (*callback)());
 
+// Speech events
+// Packs an event header into one word.
+int func_003D8008(int type, int unknown, int id);
+// The speech library's event handler; numArgs word arguments follow.
+extern void (*D_004A482C)(int header, int numArgs, ...);
+
 // Banks and voices
 int SNDbankadd(int* pHandle, void* pData);
 int SNDbankremove(int handle);
