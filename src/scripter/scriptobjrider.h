@@ -13,6 +13,7 @@ struct tScriptSoundBankInfo;
 class cScriptObjRider : public cScriptEntity, public cScriptObject {
 public:
     cScriptObjRider();
+    virtual ~cScriptObjRider();
     virtual void OnEndObjectUse(int playerId);
 
     /* 0x1C */ tScriptAnimBankInfo* mpAnimBankInfo;
