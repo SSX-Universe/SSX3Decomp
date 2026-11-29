@@ -1911,6 +1911,7 @@ __Q24luno10cLunoTablei = 0x00224DA0; //type:func
 _$_Q24luno10cLunoTable = 0x00224DF0; //type:func
 constructTable__Q24luno10cLunoTablei = 0x00224E50; //type:func
 destroyTable__Q24luno10cLunoTable = 0x00224F30; //type:func
+emptyTable__Q24luno10cLunoTable = 0x00224F68; //type:func
 __as__Q24luno10cLunoTableRCQ24luno10cLunoTable = 0x00225068; //type:func
 get__CQ24luno10cLunoTableRCQ24luno8cLunoVar = 0x00225248; //type:func
 set__Q24luno10cLunoTableRCQ24luno8cLunoVarT1 = 0x00225338; //type:func
