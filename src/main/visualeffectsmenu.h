@@ -10,4 +10,11 @@ public:
     virtual void onLoseFocus();
 };
 
+// The plants page of the visual effects debug menu. Only the members used by decompiled code are declared.
+class cPlantsMenu : public cMenu {
+public:
+    virtual ~cPlantsMenu();
+    virtual void onGainFocus(cMenuSys* menuSys);
+};
+
 #endif /* MAIN_VISUALEFFECTSMENU_H */
