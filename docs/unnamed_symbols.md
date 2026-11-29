@@ -290,3 +290,5 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - util/bxps2memcard: more unnamed cPS2MemCard members (func_002C4290 to func_002C6CE0 range). Most store their arguments and start the card state machine (func_002C48C0) in one state; func_002C6280 disables empty slots that don't fit the free space, func_002C68C8 copies a directory entry's name, func_002C63E8 tests for a result in -9999..-10.
 - `0x0028CF98` `cSSXAudio::func_0028CF98(int, int, int, int)` (sound/ssxmusic): the request line calls it with (0, 0, -1, 1) after storing the picked song at cSSXAudio+0x508; probably starts that song.
 - `0x002B4978` `func_002B4978(void* music, int song)` (sound/musicsys): the request line calls it with &cSSXAudio::Unknown118 outside a game; probably previews the song.
+- func_002ADC30__8cMonitori (cMonitor): index of the nth free mMonitorInstance slot, or -1.
+- func_002AD888__16cMonitorInstance...: sets a monitor slot up (delay, callback, ptr, four data words).
