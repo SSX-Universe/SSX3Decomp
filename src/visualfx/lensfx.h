@@ -23,6 +23,7 @@ class cLensFxMan {
 public:
     cLensFxMan();
     virtual ~cLensFxMan();
+    static cLensFxMan* construct(); // the platform's lens effect manager
 
     void Reset(int view);
     void AddHalo(tHaloRecord* halo, int view);
@@ -35,11 +36,13 @@ public:
     // vtable pointer at 0x649C
 };
 
-// The PS2's lens effects (cPSPLensFxMan in the PSP build).
+// The PS2's lens effects (cPSPLensFxMan in the PSP build). Size 0x6820.
 class cPS2LensFxMan : public cLensFxMan {
 public:
     cPS2LensFxMan();
     virtual ~cPS2LensFxMan();
+
+    /* 0x64A0 */ char Unknown64A0[0x380];
 };
 
 #endif /* VISUALFX_LENSFX_H */
