@@ -1,1 +1,92 @@
-//Known file in project
+#ifndef BE_BEDBBOLT_H
+#define BE_BEDBBOLT_H
+
+#include "common.h"
+
+// The character bolt-on tables, from data/char/boltps2.dat. Neither the PSP build nor the July 17
+// prototype's section headers name the class or its records. The prototype's assert strings in
+// source/be/bedbbolt.h give mTotalNumCharBolts, mNumCharBolts, mpCharBolts and the getCharID/getBoltID
+// accessors.
+
+// One character bolt-on. Size 0x38. Only the members used by decompiled code are declared.
+struct tUnknownCharBolt {
+    /* 0x00 */ signed char CharID;
+    /* 0x01 */ signed char Unknown01;
+    /* 0x02 */ char Unknown02[2];
+    /* 0x04 */ short BoltID;
+    /* 0x06 */ short ParentBoltID; // -1 at the top of a chain, by its use
+    /* 0x08 */ char Unknown08[4];
+    /* 0x0C */ short Unknown0C;
+    /* 0x0E */ char Unknown0E[2];
+    /* 0x10 */ signed char Unknown10;
+    /* 0x11 */ char Unknown11[0x27];
+};
+
+// A record of the second table. Size 0xC.
+struct tUnknownBoltRecord08 {
+    /* 0x0 */ signed char CharID;
+    /* 0x1 */ signed char Unknown01;
+    /* 0x2 */ short Unknown02; // the records of a character are sorted by it
+    /* 0x4 */ char Unknown04[8];
+};
+
+// A record of the third and fourth tables. Size 0x8.
+struct tUnknownBoltRecord0C {
+    /* 0x0 */ signed char CharID;
+    /* 0x1 */ char Unknown01[7];
+};
+
+class cUnknownBoltDB {
+public:
+    cUnknownBoltDB();
+    ~cUnknownBoltDB();
+    // Counts each character's bolts and notes where they start.
+    void func_0014C2B0();
+    void func_0014C548(int charID, int boltID, int value);
+    void func_0014C590(int charID, int boltID, int value);
+    void func_0014C5D8(int charID, int boltID, int value);
+    void func_0014C6A0(); // loads the tables
+    void func_0014D068();
+    void func_0014D240(); // frees the tables
+    int func_0014D448(int charID, int boltID); // the bolt's index, or -1
+    int func_0014D4C8(int charID, int parentBoltID);
+    bool func_0014D908(tUnknownCharBolt* bolt, int parentBoltID);
+    int func_0014D988(int charID);
+    tUnknownCharBolt* func_0014D998(int charID);
+    tUnknownCharBolt* func_0014D9D0(int charID);
+    int func_0014DA08(int charID);
+    int func_0014DA18(int charID);
+    int func_0014DA28(int charID, int group);
+    tUnknownBoltRecord08* func_0014DAA0(int charID, int group);
+    tUnknownBoltRecord08* func_0014DAC0(int charID, int group, int* count);
+    int func_0014DC00(int charID);
+    tUnknownBoltRecord0C* func_0014DC10(int charID);
+
+    /* 0x000 */ int Unknown000;
+    /* 0x004 */ tUnknownCharBolt* mpCharBolts;
+    /* 0x008 */ tUnknownBoltRecord08* Unknown008;
+    /* 0x00C */ tUnknownBoltRecord0C* Unknown00C;
+    /* 0x010 */ tUnknownBoltRecord0C* Unknown010;
+    /* 0x014 */ int Unknown014;
+    /* 0x018 */ int Unknown018;
+    /* 0x01C */ int mTotalNumCharBolts;
+    /* 0x020 */ int Unknown020; // records in Unknown008
+    /* 0x024 */ int Unknown024; // records in Unknown00C
+    /* 0x028 */ int Unknown028; // records in Unknown010
+    /* 0x02C */ int mNumCharBolts[30];
+    /* 0x0A4 */ int Unknown0A4[30]; // first bolt of each character
+    /* 0x11C */ short* Unknown11C[30];
+    /* 0x194 */ short* Unknown194[30];
+    /* 0x20C */ int Unknown20C[30]; // counts and first indices in Unknown008
+    /* 0x284 */ int Unknown284[30];
+    /* 0x2FC */ int Unknown2FC[30]; // counts and first indices in Unknown00C
+    /* 0x374 */ int Unknown374[30];
+    /* 0x3EC */ int Unknown3EC[30]; // counts and first indices in Unknown010
+    /* 0x464 */ int Unknown464[30];
+    /* 0x4DC */ short* Unknown4DC[30]; // by bolt ID: the bolt's index
+};
+
+// The one bolt table (see docs/unnamed_symbols.md).
+extern cUnknownBoltDB D_004A6750;
+
+#endif /* BE_BEDBBOLT_H */
