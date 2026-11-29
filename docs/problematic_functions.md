@@ -632,3 +632,10 @@ Matched until #3152 added cDebugLobbyScreen's cBXString members and handlers to 
 difference objdiff reports is the relocation of the second `lui a0, %hi(D_0045D4F8)` (0xF8): ours pairs it as
 `%hi([.rodata])` with `%lo([.rodata]+0xa0)`, retail as `%hi(D_0045D4F8)`. The instruction bytes and the linked ELF are
 identical. Likely fixed once the unit's rodata strings are split out as named symbols.
+## fe/fepopup: `getCurrentlySelected__12cScreenPopup` (94.17%), `getTextBoxSize__12cScreenPopupP7cUITextPCUsR8t3Vector` (90.46%)
+
+- getCurrentlySelected: only the register of the selected index differs. Retail loads it into a1, the menu pointer
+  register; ours uses v0. Tried a local (unsigned char or int), a ternary and the opposite branch order.
+- getTextBoxSize(wide string): same logic as the char overload, which matches. Retail keeps the write pointer into
+  the line in a saved register and loads 0xD each time; ours hoists 0xD instead. An explicit write pointer gets
+  91.25% but not a match.

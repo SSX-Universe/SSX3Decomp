@@ -15,15 +15,35 @@
 #include "util/bxustr.h"
 #include "main/ssxapp.h"
 #include "fe/felocale.h"
+#include "fe/festatecharequip.h"
 #include <stdio.h>
+#include <string.h>
 #include "ustr.h"
 
 // "Start", in retail small data (shared, so not a literal here).
 extern const char D_004A1C48[];
+// '\\': two in a row are a line break in popup text.
+extern char D_004A1C38;
+// "...", in retail small data (shared, so not a literal here).
+extern const char D_004A1BD0[];
 
-INCLUDE_ASM("fe/fepopup", func_001C5780);
+INCLUDE_ASM("fe/fepopup", setPopupOptionNames__10cPopupInfoiPCc);
+#ifdef SKIP_ASM
+void cPopupInfo::setPopupOptionNames(int index, const char* name)
+{
+    mtOptionNames[index].Data = reinterpret_cast<int>(name);
+    mtOptionNames[index].eType = ePopupStringType_Ascii;
+}
+#endif
 
-INCLUDE_ASM("fe/fepopup", func_001C57A0);
+INCLUDE_ASM("fe/fepopup", setPopupOptionNames__10cPopupInfoiPCUs);
+#ifdef SKIP_ASM
+void cPopupInfo::setPopupOptionNames(int index, const unsigned short* name)
+{
+    mtOptionNames[index].Data = reinterpret_cast<int>(name);
+    mtOptionNames[index].eType = ePopupStringType_Unicode;
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", setPopupOptionNames__10cPopupInfoiUi);
 #ifdef SKIP_ASM
@@ -34,7 +54,13 @@ void cPopupInfo::setPopupOptionNames(int index, unsigned int stringID)
 }
 #endif
 
-INCLUDE_ASM("fe/fepopup", func_001C57E0);
+INCLUDE_ASM("fe/fepopup", setPopupOptionNames__10cPopupInfoiPC13tPopupElement);
+#ifdef SKIP_ASM
+void cPopupInfo::setPopupOptionNames(int index, const tPopupElement* element)
+{
+    mtOptionNames[index] = *element;
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", getPopupOptionNames__10cPopupInfoi);
 #ifdef SKIP_ASM
@@ -44,15 +70,51 @@ tPopupElement* cPopupInfo::getPopupOptionNames(int index)
 }
 #endif
 
-INCLUDE_ASM("fe/fepopup", func_001C5810);
+INCLUDE_ASM("fe/fepopup", setPopupConfirmation__10cPopupInfoiPCci);
+#ifdef SKIP_ASM
+void cPopupInfo::setPopupConfirmation(int index, const char* message, int defaultOption)
+{
+    mtConfirmation[index].Data = reinterpret_cast<int>(message);
+    mtConfirmation[index].eType = ePopupStringType_Ascii;
+    mtConfirmation[index].iDefaultOption = defaultOption;
+}
+#endif
 
-INCLUDE_ASM("fe/fepopup", func_001C5838);
+INCLUDE_ASM("fe/fepopup", setPopupConfirmation__10cPopupInfoiPCUsi);
+#ifdef SKIP_ASM
+void cPopupInfo::setPopupConfirmation(int index, const unsigned short* message, int defaultOption)
+{
+    mtConfirmation[index].Data = reinterpret_cast<int>(message);
+    mtConfirmation[index].eType = ePopupStringType_Unicode;
+    mtConfirmation[index].iDefaultOption = defaultOption;
+}
+#endif
 
-INCLUDE_ASM("fe/fepopup", func_001C5860);
+INCLUDE_ASM("fe/fepopup", clearPopupConfirmation__10cPopupInfoi);
+#ifdef SKIP_ASM
+void cPopupInfo::clearPopupConfirmation(int index)
+{
+    mtConfirmation[index].eType = ePopupStringType_Invalid;
+}
+#endif
 
-INCLUDE_ASM("fe/fepopup", func_001C5878);
+INCLUDE_ASM("fe/fepopup", setPopupConfirmation__10cPopupInfoiUii);
+#ifdef SKIP_ASM
+void cPopupInfo::setPopupConfirmation(int index, unsigned int stringID, int defaultOption)
+{
+    mtConfirmation[index].Data = stringID;
+    mtConfirmation[index].eType = ePopupStringType_ID;
+    mtConfirmation[index].iDefaultOption = defaultOption;
+}
+#endif
 
-INCLUDE_ASM("fe/fepopup", func_001C58A0);
+INCLUDE_ASM("fe/fepopup", setPopupConfirmation__10cPopupInfoiPC15tConfirmElement);
+#ifdef SKIP_ASM
+void cPopupInfo::setPopupConfirmation(int index, const tConfirmElement* element)
+{
+    mtConfirmation[index] = *element;
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", getPopupConfirmation__10cPopupInfoi);
 #ifdef SKIP_ASM
@@ -178,7 +240,28 @@ void cScreenPopup::redrawPopup()
 }
 #endif
 
-INCLUDE_ASM("fe/fepopup", func_001C5E58);
+INCLUDE_ASM("fe/fepopup", SetTextObjectsVisibility__12cScreenPopupb);
+#ifdef SKIP_ASM
+// Shows or hides the button prompts, message, post, title and text box widgets.
+void cScreenPopup::SetTextObjectsVisibility(bool visible)
+{
+    if (mpButtonGroup) {
+        mpButtonGroup->setVisible(visible);
+    }
+    if (mpMessageText) {
+        mpMessageText->setVisible(visible);
+    }
+    if (mpPostText) {
+        mpPostText->setVisible(visible);
+    }
+    if (mpTitleText) {
+        mpTitleText->setVisible(visible);
+    }
+    if (mpTextBoxPair) {
+        mpTextBoxPair->setVisible(visible);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", SetTextObjectsAlpha__12cScreenPopupf);
 #ifdef SKIP_ASM
@@ -849,9 +932,31 @@ void cScreenPopup::getStringSize(cUIText* text, const tPopupElement* element, tR
 }
 #endif
 
-INCLUDE_ASM("fe/fepopup", func_001C84A8);
+INCLUDE_ASM("fe/fepopup", getStringSize__12cScreenPopupP7cUITextPCcP5tRect);
+#ifdef SKIP_ASM
+// Measures string in the widget's font and scale; the height is one line.
+void cScreenPopup::getStringSize(cUIText* text, const char* string, tRect* rect)
+{
+    t3Vector scale;
+    text->getScale(scale);
+    text->getFont()->setScale(scale.x, scale.y);
+    text->getFont()->textExtent(string, rect, false);
+    rect->H = scale.y * text->getFont()->getMaxCharHeight();
+}
+#endif
 
-INCLUDE_ASM("fe/fepopup", func_001C8568);
+INCLUDE_ASM("fe/fepopup", getStringSize__12cScreenPopupP7cUITextPCUsP5tRect);
+#ifdef SKIP_ASM
+// Measures string in the widget's font and scale; the height is one line.
+void cScreenPopup::getStringSize(cUIText* text, const unsigned short* string, tRect* rect)
+{
+    t3Vector scale;
+    text->getScale(scale);
+    text->getFont()->setScale(scale.x, scale.y);
+    text->getFont()->textExtent(string, rect, false);
+    rect->H = scale.y * text->getFont()->getMaxCharHeight();
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", getStringSize__12cScreenPopupP7cUITextP5tRect);
 #ifdef SKIP_ASM
@@ -968,11 +1073,129 @@ void cScreenPopup::changePivot(cUIText* text, unsigned char pivot, float offset)
 
 INCLUDE_ASM("fe/fepopup", restoreElements__12cScreenPopup);
 
-INCLUDE_ASM("fe/fepopup", func_001C8EF0);
+INCLUDE_ASM("fe/fepopup", func_001C8EF0__12cScreenPopupP13tPopupElementR8t3Vectorfb);
+#ifdef SKIP_ASM
+// Like getTextBoxWrapSize, but measures without wrapping.
+void cScreenPopup::func_001C8EF0(tPopupElement* element, t3Vector& size, float margin, bool flag)
+{
+    cUIText* text = flag ? mpMessageText : mpPostText;
+    if (text) {
+        switch (element->eType) {
+        case 2:
+            getTextBoxSize(text, reinterpret_cast<const char*>(element->Data), size);
+            break;
+        case 1:
+            getTextBoxSize(text, reinterpret_cast<const unsigned short*>(element->Data), size);
+            break;
+        case 3: {
+            const unsigned short* string = SSXApp->getFELocale()->getStringByHash(element->Data);
+            if (string) {
+                getTextBoxSize(text, string, size);
+            } else {
+                char buffer[64];
+                sprintf(buffer, "String %08x", element->Data);
+                getTextBoxSize(text, buffer, size);
+                return; // the placeholder gets no margin
+            }
+            break;
+        }
+        case 0:
+            return;
+        }
+        size.y += margin;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", getTextBoxSize__12cScreenPopupP7cUITextPCUsR8t3Vector);
+#ifdef SKIP_ASM
+// Adds each line's size to the box; lines end at "\\" or a carriage return.
+void cScreenPopup::getTextBoxSize(cUIText* text, const unsigned short* string, t3Vector& size)
+{
+    tRect rect;
+    int count = 0;
+    int i = 0;
+    unsigned short* line = new ("getTextBoxSize", 0x100, 0) unsigned short[USTR_length(string) + 1];
+    line[0] = 0;
+    int length = USTR_length(string);
+    while (i < length) {
+        unsigned short c = string[i];
+        unsigned short next = string[i + 1];
+        if (c == D_004A1C38 && next == c) {
+            line[count] = 0;
+            getStringSize(text, line, &rect);
+            i += 2;
+            increaseBoxSize(size, rect);
+            count = 0;
+            size.y += 3.0f;
+        } else if (c == 0xD) {
+            line[count] = 0;
+            getStringSize(text, line, &rect);
+            i++;
+            increaseBoxSize(size, rect);
+            count = 0;
+            size.y += 3.0f;
+        } else {
+            line[count] = c;
+            i++;
+            count++;
+        }
+    }
+    if (count != 0) {
+        line[count] = 0;
+        getStringSize(text, line, &rect);
+        increaseBoxSize(size, rect);
+        size.y += 3.0f;
+    }
+    if (line) {
+        delete[] line;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", getTextBoxSize__12cScreenPopupP7cUITextPCcR8t3Vector);
+#ifdef SKIP_ASM
+void cScreenPopup::getTextBoxSize(cUIText* text, const char* string, t3Vector& size)
+{
+    tRect rect;
+    int count = 0;
+    int i = 0;
+    char* line = new ("getTextBoxSize", 0x100, 0) char[strlen(string) + 1];
+    line[0] = 0;
+    int length = strlen(string);
+    while (i < length) {
+        char c = string[i];
+        char next = string[i + 1];
+        if (c == '\\' && next == c) {
+            line[count] = 0;
+            getStringSize(text, line, &rect);
+            i += 2;
+            increaseBoxSize(size, rect);
+            count = 0;
+            size.y += 3.0f;
+        } else if (c == 0xD) {
+            line[count] = 0;
+            getStringSize(text, line, &rect);
+            i++;
+            increaseBoxSize(size, rect);
+            count = 0;
+            size.y += 3.0f;
+        } else {
+            line[count] = c;
+            i++;
+            count++;
+        }
+    }
+    if (count != 0) {
+        line[count] = 0;
+        getStringSize(text, line, &rect);
+        increaseBoxSize(size, rect);
+    }
+    if (line) {
+        delete[] line;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", getMessageLineWrapSize__12cScreenPopupP13tPopupElementR8t3Vector);
 #ifdef SKIP_ASM
@@ -1009,7 +1232,6 @@ void cScreenPopup::getMessageLineWrapSize(tPopupElement* element, t3Vector& size
 INCLUDE_ASM("fe/fepopup", getMessageLineWrapSize__12cScreenPopupP7cUITextPCUsR8t3Vector);
 #ifdef SKIP_ASM
 // The break character: two in a row end a line (unnamed small data).
-extern char D_004A1C38;
 
 // Sets size.x to the width of the string's first line: up to the character that passes the widget's width.
 void cScreenPopup::getMessageLineWrapSize(cUIText* text, const unsigned short* string, t3Vector& size)
@@ -1090,8 +1312,64 @@ void cScreenPopup::getTextBoxWrapSize(tPopupElement* element, t3Vector& size, fl
 #endif
 
 INCLUDE_ASM("fe/fepopup", getTextBoxWrapSize__12cScreenPopupP7cUITextPCUsR8t3Vector);
+#ifdef SKIP_ASM
+// Breaks the string at spaces so that no line is wider than the widget, adds its size and shows it.
+void cScreenPopup::getTextBoxWrapSize(cUIText* text, const unsigned short* string, t3Vector& size)
+{
+    text->setWrap(true);
+    cFont* font = text->getFont();
+    if (font != 0) {
+        int length = USTR_length(string);
+        int space = -1;
+        float width = 0.0f;
+        unsigned short* copy = new ("UITEXTTEMP", 0x100, 0) unsigned short[length + 1];
+        int i = 0;
+        USTR_copy(copy, string);
+        t3Vector scale;
+        t3Vector textSize;
+        text->getSize(textSize);
+        text->getScale(scale);
+        while (i < length) {
+            if (copy[i] == D_004A1C38 && copy[i + 1] == copy[i]) {
+                space = -1;
+                width = 0.0f;
+                i += 2;
+            } else if (copy[i] == 0xD) {
+                width = 0.0f;
+                space = -1;
+                i++;
+            } else {
+                width += font->charAdvance(copy[i]) * scale.x;
+                if (copy[i] == 0x20) {
+                    space = i;
+                }
+                if (width > textSize.x && space >= 0) {
+                    copy[space] = 0xD;
+                    i = space;
+                    width = 0.0f;
+                    space = -1;
+                }
+                i++;
+            }
+        }
+        getTextBoxSize(text, copy, size);
+        text->setUnicodeString(copy);
+        if (copy != 0) {
+            delete[] copy;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", getTextBoxWrapSize__12cScreenPopupP7cUITextPCcR8t3Vector);
+#ifdef SKIP_ASM
+// An ASCII string is not wrapped.
+void cScreenPopup::getTextBoxWrapSize(cUIText* text, const char* string, t3Vector& size)
+{
+    getTextBoxSize(text, string, size);
+    text->setAsciiString(string);
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", increaseBoxSize__12cScreenPopupR8t3VectorR5tRect);
 #ifdef SKIP_ASM
@@ -1127,9 +1405,33 @@ void cScreenPopup::createConfirmationPopup(int index)
 
 INCLUDE_ASM("fe/fepopup", adjustLayer__12cScreenPopupi);
 
-INCLUDE_ASM("fe/fepopup", func_001CA0F0);
+INCLUDE_ASM("fe/fepopup", func_001CA0F0__12cScreenPopupib);
+#ifdef SKIP_ASM
+// Sets whether option text index is static; it then uses its static colour.
+void cScreenPopup::func_001CA0F0(int index, bool isStatic)
+{
+    cUIText* option = mpOptions[index];
+    if (option) {
+        option->setStatic(isStatic);
+        option->setUseStaticColour(true);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/fepopup", func_001CA150);
+INCLUDE_ASM("fe/fepopup", getCurrentlySelected__12cScreenPopup);
+#ifdef SKIP_ASM
+// The selected button, or the default option while there is no menu.
+int cScreenPopup::getCurrentlySelected()
+{
+    if (!mpMenu) {
+        return info.miDefaultOption;
+    }
+    if (meType != ePopupType_EntryBox) {
+        return mpMenu->mScrollItemCurrent - 1;
+    }
+    return mpMenu->mScrollItemCurrent;
+}
+#endif
 
 INCLUDE_RODATA("fe/fepopup", D_00465FA8);
 
@@ -1361,6 +1663,41 @@ void cScreenPopup::onPopupEvent(cUIState* popup, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/fepopup", checkAndFixTextEntry__12cScreenPopupP7cUITextPCc);
+#ifdef SKIP_ASM
+// Shows the typed string, cut short with "..." if it doesn't fit the widget.
+void cScreenPopup::checkAndFixTextEntry(cUIText* text, const char* string)
+{
+    t3Vector scale;
+    t3Vector textSize;
+    text->getScale(scale);
+    text->getSize(textSize);
+    text->getFont()->setScale(scale.x, scale.y);
+    bool trimmed = false;
+    char* buffer = new ("checkAndFixTextEntry", 0x100, 0) char[miMaxCharacters + 4];
+    int last = strlen(string) - 1;
+    strcpy(buffer, string);
+    tRect rect;
+    tRect ellipsisRect;
+    const char* ellipsis = D_004A1BD0;
+    text->getFont()->textExtent(ellipsis, &ellipsisRect, false);
+    text->getFont()->textExtent(buffer, &rect, false);
+    while (textSize.x - ellipsisRect.W - 1.0f < rect.W) {
+        trimmed = true;
+        buffer[last] = 0;
+        last--;
+        text->getFont()->textExtent(buffer, &rect, false);
+    }
+    if (trimmed) {
+        strcat(buffer, ellipsis);
+        text->setAsciiString(buffer);
+    } else {
+        text->setAsciiString(string);
+    }
+    if (buffer) {
+        delete[] buffer;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", clear__13cBuyPopupInfo);
 #ifdef SKIP_ASM
@@ -1401,7 +1738,38 @@ void cBuyPopupInfo::initBuySong(const char* name, int cost, int cash)
 }
 #endif
 
-INCLUDE_ASM("fe/fepopup", func_001CAA18);
+INCLUDE_ASM("fe/fepopup", initBuyReward__13cBuyPopupInfoiPCcii);
+#ifdef SKIP_ASM
+// Offers a reward for sale; the item type names its kind (3 to 8).
+void cBuyPopupInfo::initBuyReward(int kind, const char* name, int cost, int cash)
+{
+    setItemName(name);
+    setQuestion(GetHashValue32("kT_OVRCMNBuyItem"));
+    setCreditsLeft(-1);
+    setCost(cost);
+    setCash(cash);
+    switch (kind) {
+    case 3:
+        setItemType(GetHashValue32("kT_OVRCMNPosterColon"));
+        break;
+    case 4:
+        setItemType(GetHashValue32("kT_OVRCMNCardColon"));
+        break;
+    case 5:
+        setItemType(GetHashValue32("kT_OVRCMNArtColon"));
+        break;
+    case 6:
+        setItemType(GetHashValue32("kT_OVRCMNVideoColon"));
+        break;
+    case 7:
+        setItemType(GetHashValue32("kT_OVRCMNToyColon"));
+        break;
+    case 8:
+        setItemType(GetHashValue32("kT_OVRCMNCheatCharColon"));
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", func_001CAB10__13cBuyPopupInfoPCcii);
 #ifdef SKIP_ASM
@@ -1443,6 +1811,61 @@ void cUIStateBuyPopup::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/fepopup", onWidgetCreate__16cUIStateBuyPopupP8cUIThing);
+#ifdef SKIP_ASM
+// Fills the popup's texts from mInfo and hides the cost or cash group, depending on the credits.
+void cUIStateBuyPopup::onWidgetCreate(cUIThing* widget)
+{
+    cUIText* text = static_cast<cUIText*>(widget);
+    unsigned int hashName = widget->getHashName();
+    if (hashName == GetHashValue32("item type")) {
+        if (mInfo.mItemType.eType == ePopupStringType_Ascii) {
+            text->setAsciiString(reinterpret_cast<const char*>(mInfo.mItemType.Data));
+        } else if (mInfo.mItemType.eType == ePopupStringType_Unicode) {
+            text->setUnicodeString(reinterpret_cast<const unsigned short*>(mInfo.mItemType.Data));
+        } else if (mInfo.mItemType.eType == ePopupStringType_ID) {
+            text->setUnicodeStringByID(mInfo.mItemType.Data);
+        }
+    } else if (hashName == GetHashValue32("item name")) {
+        if (mInfo.mItemName.eType == ePopupStringType_Ascii) {
+            text->setAsciiString(reinterpret_cast<const char*>(mInfo.mItemName.Data));
+        } else if (mInfo.mItemName.eType == ePopupStringType_Unicode) {
+            text->setUnicodeString(reinterpret_cast<const unsigned short*>(mInfo.mItemName.Data));
+        } else if (mInfo.mItemName.eType == ePopupStringType_ID) {
+            text->setUnicodeStringByID(mInfo.mItemName.Data);
+        }
+    } else if (hashName == GetHashValue32("question")) {
+        if (mInfo.mQuestion.eType == ePopupStringType_Ascii) {
+            text->setAsciiString(reinterpret_cast<const char*>(mInfo.mQuestion.Data));
+        } else if (mInfo.mQuestion.eType == ePopupStringType_Unicode) {
+            text->setUnicodeString(reinterpret_cast<const unsigned short*>(mInfo.mQuestion.Data));
+        } else if (mInfo.mQuestion.eType == ePopupStringType_ID) {
+            text->setUnicodeStringByID(mInfo.mQuestion.Data);
+        }
+    } else if (hashName == GetHashValue32("cost_answer")) {
+        if (mInfo.mCreditsLeft <= 0) {
+            text->setAsciiString(getDollarString(mInfo.mCost));
+        }
+    } else if (hashName == GetHashValue32("you have_answer")) {
+        if (mInfo.mCreditsLeft <= 0) {
+            text->setAsciiString(getDollarString(mInfo.mMoney));
+        }
+    } else if (hashName == GetHashValue32("credits remain")) {
+        if (mInfo.mCreditsLeft > 0) {
+            char buffer[16];
+            sprintf(buffer, "%d", mInfo.mCreditsLeft);
+            text->setAsciiString(buffer);
+        }
+    } else if (hashName == GetHashValue32("group credit")) {
+        if (mInfo.mCreditsLeft <= 0) {
+            widget->setVisible(false);
+        }
+    } else if (hashName == GetHashValue32("group cash")) {
+        if (mInfo.mCreditsLeft > 0) {
+            widget->setVisible(false);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", onWidgetMenu__16cUIStateBuyPopupP7cUIMenuUiUi);
 #ifdef SKIP_ASM

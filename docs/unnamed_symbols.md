@@ -365,3 +365,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - inseq/inseq: `func_00272530` and `func_00272550` (FPv) forward to cScriptMemOp::operator delete and have no caller; `cScriptPlayerEntity::func_00274358` reads the current variation length in frames from the raw data.
 - fe/festatenetcreate (group 2): the unnamed methods of cFEStateLobbyMenu, cFEStateLogin and cFEStateNetCreateRoomPopup declared in fe/festatenetcreate.h, cFEStateNet::func_001A9150 (makes the keyboard popup), and cFEStateNetHelpPopup's three setters (func_001DA510/528/530; the members have the PSP names).
 - fe/debugfe lobby handlers: the unnamed cDebugLobbyScreen methods (0x0017D688 is `update`, the class's vtable slot 2) and the LobbyMan methods they call, declared in online/lobbyman.h.
+- fe/fepopup cScreenPopup: `func_001C8EF0(tPopupElement*, t3Vector&, float, bool)` is the unwrapped form of
+  getTextBoxWrapSize(tPopupElement*, ...); `func_001CA0F0(int, bool)` sets option text n static and turns on its static
+  colour. Neither has a PSP counterpart.
