@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,840 | 38.66% |
+| Matching | 5,845 | 38.69% |
 | Partial | 72 | 0.48% |
-| Not started | 9,195 | 60.87% |
+| Not started | 9,190 | 60.83% |
 | **Total** | **15,107** | |
 
-Code matched: 670,888 of 3,330,556 bytes (20.14%).
+Code matched: 672,040 of 3,330,556 bytes (20.18%).
 
 ## Per-file summary
 
@@ -68,9 +68,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/icepick/worldtriggermanager` | 33 | 0 | 7 | 40 |
 | `animation/animsequencer` | 32 | 0 | 6 | 38 |
 | `network/gamecomm` | 31 | 0 | 6 | 37 |
+| `object/instancenode` | 30 | 1 | 6 | 37 |
 | `scripter/bxscriptengine` | 31 | 0 | 9 | 40 |
 | `main/sectionman` | 27 | 3 | 1 | 31 |
-| `object/instancenode` | 29 | 1 | 7 | 37 |
 | `path/pathsys` | 29 | 0 | 13 | 42 |
 | `fe/ovstatepause` | 28 | 0 | 6 | 34 |
 | `object/objnode` | 28 | 0 | 1 | 29 |
@@ -92,6 +92,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/feboltfilemanager` | 23 | 0 | 15 | 38 |
 | `fe/festatecharequip` | 23 | 0 | 24 | 47 |
 | `visualfx/avalanche` | 23 | 0 | 17 | 40 |
+| `fe/debugfe` | 21 | 1 | 31 | 53 |
 | `main/loadscreens` | 22 | 0 | 23 | 45 |
 | `replay/replaysaveload` | 22 | 0 | 7 | 29 |
 | `sound/speechsys` | 21 | 1 | 20 | 42 |
@@ -102,7 +103,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `sound/crowdsys` | 19 | 0 | 15 | 34 |
 | `util/objectinterface` | 19 | 0 | 4 | 23 |
-| `fe/debugfe` | 17 | 1 | 35 | 53 |
 | `movie/ps2/ps2videodriver` | 18 | 0 | 7 | 25 |
 | `object/flagnode` | 18 | 0 | 9 | 27 |
 | `visualfx/attachedemitterfx` | 18 | 0 | 1 | 19 |
@@ -25815,7 +25815,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-17 matching, 1 partial, 35 not started (53 total)
+21 matching, 1 partial, 31 not started (53 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25824,6 +25824,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cTrackFileMan::getNextLocation(int, eBEGameMode)` | Matching | 100.00% | 168 |
 | `cTrackFileMan::checkLocation(int, cWorld::tWorldSectionScan *, char const *)` | Matching | 100.00% | 592 |
 | `cBackgroundMan::cBackgroundMan(void)` | Matching | 100.00% | 24 |
+| `cDebugLobbyScreen::func_0017E368` | Matching | 100.00% | 80 |
 | `cDebugFE::~cDebugFE(void)` | Matching | 100.00% | 48 |
 | `cDebugFE::loseFocus` | Matching | 100.00% | 32 |
 | `cDebugMenuScreen::setGamePath(int)` | Matching | 99.97% | 160 |
@@ -25832,10 +25833,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDebugFE::load` | Matching | 98.49% | 504 |
 | `cBackgroundMan::loadImages` | Matching | 98.32% | 312 |
 | `cDebugFE::purge` | Matching | 97.94% | 200 |
+| `cBackgroundMan::~cBackgroundMan(void)` | Matching | 97.80% | 184 |
 | `cTrackFileMan::getPrevLocation(int, eBEGameMode)` | Matching | 97.73% | 176 |
 | `cTrackFileMan::getPrevWCBAMStartLocation(int)` | Matching | 97.50% | 160 |
 | `cTrackFileMan::testWCBAMStartLocation(eBELocationID)` | Matching | 95.83% | 96 |
+| `cDebugLobbyScreen::func_0017E3B8` | Matching | 95.83% | 96 |
 | `cDebugFE::update` | Matching | 95.41% | 88 |
+| `cBackgroundMan::func_0017AC98(int)` | Matching | 91.67% | 48 |
 | `cDebugFE::render` | Partial | 91.24% | 512 |
 
 ### `fe/fe`
@@ -27866,7 +27870,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/instancenode`
 
-29 matching, 1 partial, 7 not started (37 total)
+30 matching, 1 partial, 6 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27878,6 +27882,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDeadFadeNode::update` | Matching | 100.00% | 88 |
 | `cInstanceMan::~cInstanceMan(void)` | Matching | 100.00% | 80 |
 | `cInstanceMan::freeInstance(tInstanceRecord *)` | Matching | 100.00% | 16 |
+| `cInstanceNode::makeAnimMats(t4Matrix const *, t4Matrix *)` | Matching | 99.46% | 744 |
 | `cInstanceMan::cInstanceMan(int, int)` | Matching | 98.17% | 240 |
 | `cInstanceNode::expire(bool)` | Matching | 97.22% | 144 |
 | `cInstanceMan::allocInstance(tResourceID)` | Matching | 97.22% | 144 |
