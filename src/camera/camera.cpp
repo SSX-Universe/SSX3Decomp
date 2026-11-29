@@ -256,6 +256,49 @@ void cCamera::shakeCamera(eCamShakeType type, float intensity, float time)
 #endif
 
 INCLUDE_ASM("camera/camera", applyCameraShake__7cCamera);
+#ifdef SKIP_ASM
+// Outside pause, a boosting target shakes the camera harder the faster it goes (from 60 to 120 km/h). Then
+// this frame's strongest shake is passed to the result algorithm.
+void cCamera::applyCameraShake()
+{
+    cRiderCameraTarget* target = ChaseController->getTarget();
+    float boost = target->getBoostWarp();
+    bool running = !cPauseState::isPaused(1);
+    if (running && boost > 0.1f) {
+        float speed = ~target->getVelocity() * 0.036f;
+        float intensity;
+        if (speed >= 60.0f) {
+            if (speed <= 120.0f) {
+                intensity = (speed - 60.0f) / 60.0f;
+            } else {
+                intensity = 1.0f;
+            }
+        } else {
+            intensity = 0.0f;
+        }
+        if (boost > 0.7f) {
+            shakeCamera(eCST_MaxBoost, intensity, 0.0f);
+        } else if (boost > 0.4f) {
+            shakeCamera(eCST_MedBoost, intensity, 0.0f);
+        } else {
+            shakeCamera(eCST_MinBoost, intensity, 0.0f);
+        }
+    }
+
+    eCamShakeType type = DominantCamShakeType;
+    float base = kCamShakeValues[type][0];
+    bool useDistance = D_004C5430[type];
+    float spread = kCamShakeValues[type][1];
+    float variance = MaxShakeVariance;
+    if (DoingCamShake && !DoingCamShakeLastFrame) {
+        ResultAlgorithm.setupCameraShake(base, spread, variance);
+    }
+    ResultAlgorithm.updateCameraShake(DoingCamShake, useDistance, base, spread, variance);
+    DoingCamShakeLastFrame = DoingCamShake;
+    DoingCamShake = false;
+    MaxShakeVariance = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("camera/camera", updateCamMat__7cCamera);
 
