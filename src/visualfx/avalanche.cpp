@@ -81,6 +81,39 @@ void cAvalanche::init()
 #endif
 
 INCLUDE_ASM("visualfx/avalanche", fixVelocity__14tAvalancheNodeR8t4Vector);
+#ifdef SKIP_ASM
+// An infinity or a quiet NaN.
+static inline bool isBadFloat(const float& value)
+{
+    unsigned int bits = *reinterpret_cast<const unsigned int*>(&value);
+    bool bad = false;
+    if (bits == 0x7F800000 || bits == 0x7FC00000 || bits == 0xFF800000 || bits == 0xFFC00000) {
+        bad = true;
+    }
+    return bad;
+}
+
+// PSP name.
+static inline bool isBadVector(t4Vector& v)
+{
+    bool bad = false;
+    if (isBadFloat(v.x) || isBadFloat(v.y) || isBadFloat(v.z) || isBadFloat(v.w)) {
+        bad = true;
+    }
+    return bad;
+}
+
+// Limits the speed, and replaces a velocity that isn't a number.
+void tAvalancheNode::fixVelocity(t4Vector& velocity)
+{
+    if (~velocity > cAvalanche::m_MaxVelocity) {
+        velocity = !velocity * cAvalanche::m_MaxVelocity;
+    }
+    if (isBadVector(velocity)) {
+        velocity = t4Vector(10.0f, 10.0f, 10.0f, 0.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", calculate__14tAvalancheNodeP10tAvalanche);
 

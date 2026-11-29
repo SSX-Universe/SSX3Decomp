@@ -34,6 +34,7 @@ struct tUnknownAvalancheFrameData {
 
 struct tAvalancheNode {
     void calculate(tAvalanche* avalanche);
+    void fixVelocity(t4Vector& velocity); // doesn't use the node
     unsigned short getBaseType() const { return m_baseType; }
 
     /* 0x000 */ char Unknown000[0xE0]; // m_data
@@ -139,6 +140,7 @@ public:
     static tAvalanche* m_avalancheList;
     static tAvalancheNode* m_nodeList[256];
     static int m_numNodes;
+    static float m_MaxVelocity;
     static void calculate();
     static void getTransform(tInstanceRecord* instance, t4Matrix& matrix);
     static void reset();
