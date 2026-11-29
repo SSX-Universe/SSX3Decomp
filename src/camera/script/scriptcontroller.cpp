@@ -877,3 +877,10 @@ cScriptManualAlgorithm::cScriptManualAlgorithm()
 }
 #endif
 
+INCLUDE_ASM("camera/script/scriptcontroller", snap__22cScriptManualAlgorithmi);
+
+INCLUDE_ASM("camera/script/scriptcontroller", snapCurrent__22cScriptManualAlgorithm);
+
+INCLUDE_ASM("camera/script/scriptcontroller", update__22cScriptManualAlgorithm);
+
+INCLUDE_ASM("camera/script/scriptcontroller", getPose__22cScriptManualAlgorithm);

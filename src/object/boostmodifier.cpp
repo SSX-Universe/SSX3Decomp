@@ -18,3 +18,12 @@ cBoostModifier::cBoostModifier(const tAddBoostData& data, tInstanceRecord* insta
 
 INCLUDE_ASM("object/boostmodifier", __14cBoostModifierP14cBxReplayFrame);
 
+INCLUDE_ASM("object/boostmodifier", update__14cBoostModifier);
+
+INCLUDE_ASM("object/boostmodifier", func_003429E0);
+
+INCLUDE_ASM("object/boostmodifier", func_00342A88);
+
+INCLUDE_ASM("object/boostmodifier", func_00342B80);
+
+INCLUDE_ASM("object/boostmodifier", writeToReplayFrame__14cBoostModifierP14cBxReplayFrame);

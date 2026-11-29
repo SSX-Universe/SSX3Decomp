@@ -30,7 +30,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inseq/inseq` | 124 | 1 | 7 | 132 |
 | `main/memcard` | 112 | 2 | 6 | 120 |
 | `fe/festaterewards` | 98 | 0 | 22 | 120 |
-| `camera/script/scriptcontroller` | 89 | 4 | 5 | 98 |
+| `camera/script/scriptcontroller` | 89 | 4 | 9 | 102 |
 | `main/gamerender` | 92 | 0 | 4 | 96 |
 | `be/beintreward` | 88 | 1 | 12 | 101 |
 | `wscript/wscriptman` | 88 | 1 | 20 | 109 |
@@ -158,7 +158,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
 | `ai/riderhandler` | 10 | 0 | 8 | 18 |
-| `animation/animmodel` | 10 | 0 | 13 | 23 |
+| `animation/animmodel` | 10 | 0 | 15 | 25 |
 | `be/be` | 10 | 0 | 2 | 12 |
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
@@ -203,6 +203,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `ui/uigroup` | 7 | 0 | 0 | 7 |
 | `visualfx/worldlightman` | 7 | 0 | 5 | 12 |
+| `ai/airpredictor` | 6 | 0 | 6 | 12 |
 | `ai/ridercontrol` | 6 | 0 | 5 | 11 |
 | `animation/animdatabase` | 6 | 0 | 4 | 10 |
 | `be/beintnetwork` | 6 | 0 | 4 | 10 |
@@ -220,7 +221,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/uvscrollmodifier` | 6 | 0 | 0 | 6 |
 | `scripter/scriptobjtransition` | 6 | 0 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
-| `ai/airpredictor` | 5 | 0 | 4 | 9 |
 | `ai/control/railslidecontrol` | 5 | 0 | 4 | 9 |
 | `be/beintaggression` | 5 | 0 | 1 | 6 |
 | `bx/bigfile` | 5 | 0 | 0 | 5 |
@@ -692,7 +692,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/free_003204D0` | 1 | 0 | 0 | 1 |
 | `_Unknown/free_003204E8` | 1 | 0 | 0 | 1 |
 | `_Unknown/free_00320500` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00113A98` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113CB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113CE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00113D10` | 1 | 0 | 0 | 1 |
@@ -1282,7 +1281,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `mem/memblock` | 1 | 0 | 0 | 1 |
 | `mem/memfree` | 1 | 0 | 0 | 1 |
 | `mem/meminit` | 1 | 0 | 0 | 1 |
-| `object/boostmodifier` | 1 | 0 | 1 | 2 |
+| `object/boostmodifier` | 1 | 0 | 6 | 7 |
 | `object/floatingnode` | 1 | 0 | 0 | 1 |
 | `object/spring` | 1 | 0 | 0 | 1 |
 | `render/bxshadow` | 1 | 0 | 0 | 1 |
@@ -5429,22 +5428,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00113A98`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00113A98()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00113AA0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00113AD8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00113C20`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -7806,22 +7789,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_001622B0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00169518`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00169540`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00169570`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00169828`
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -17797,14 +17764,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00310EA8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00310EE0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_00312C20`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -18692,26 +18651,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAnimTeeterNode::getAnimSpeed` | Matching | 100.00% | 104 |
-
-### `_Unknown/func_00342880`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003429E0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00342A88`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00342B80`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00342BA0`
-
-0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00343010`
 
@@ -23870,12 +23809,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/airpredictor`
 
-5 matching, 0 partial, 4 not started (9 total)
+6 matching, 0 partial, 6 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAirPredictor::reset` | Matching | 100.00% | 104 |
 | `cAirPredictor::initLaunch(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 48 |
+| `func_00113A98()` | Matching | 100.00% | 8 |
 | `cAirPredictor::startLaunchIntoAir(t4Vector const &, t4Vector const &, float)` | Matching | 95.83% | 96 |
 | `cAirPredictor::cAirPredictor(void)` | Matching | 92.86% | 56 |
 | `cAirPredictor::~cAirPredictor(void)` | Matching | 90.00% | 40 |
@@ -24430,7 +24370,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `animation/animmodel`
 
-10 matching, 0 partial, 13 not started (23 total)
+10 matching, 0 partial, 15 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25488,7 +25428,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/script/scriptcontroller`
 
-89 matching, 4 partial, 5 not started (98 total)
+89 matching, 4 partial, 9 not started (102 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -27945,7 +27885,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/boostmodifier`
 
-1 matching, 0 partial, 1 not started (2 total)
+1 matching, 0 partial, 6 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

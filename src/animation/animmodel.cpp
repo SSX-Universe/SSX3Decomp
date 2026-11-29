@@ -214,3 +214,6 @@ INCLUDE_RODATA("animation/animmodel", D_00489D30);
 
 INCLUDE_RODATA("animation/animmodel", D_00489D40);
 
+INCLUDE_ASM("animation/animmodel", writeToReplayFrame__10cAnimModelP14cBxReplayFrame);
+
+INCLUDE_ASM("animation/animmodel", readFromReplayFrame__10cAnimModelP14cBxReplayFrame);

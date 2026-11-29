@@ -66,3 +66,11 @@ INCLUDE_ASM("ai/airpredictor", func_00113998);
 
 INCLUDE_ASM("ai/airpredictor", simOneTick__13cAirPredictorRC8t4VectorT1R8t4VectorT3);
 
+INCLUDE_ASM("ai/airpredictor", func_00113A98__Fv);
+#ifdef SKIP_ASM
+void func_00113A98() {}
+#endif
+
+INCLUDE_ASM("ai/airpredictor", writeToReplayFrame__13cAirPredictorP15cReplayFramePtr);
+
+INCLUDE_ASM("ai/airpredictor", readFromReplayFrame__13cAirPredictorP15cReplayFramePtr);

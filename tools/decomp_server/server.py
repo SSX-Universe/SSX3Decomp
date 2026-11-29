@@ -409,7 +409,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def submit(self, conn, task_id, data):
         agent = data.get("agent", "anonymous")
-        if self.owned(conn, task_id, agent) is None:
+        row = conn.execute("SELECT * FROM tasks WHERE id=?", (task_id,)).fetchone()
+        if row is not None and row["state"] == "submitted" and row["agent"] == agent:
+            # A resubmission by the same agent (e.g. rebased onto main): it supersedes its pending submission.
+            for old in conn.execute("SELECT id FROM submissions WHERE task_id=? AND agent=? AND state='pending'",
+                                    (task_id, agent)).fetchall():
+                conn.execute("UPDATE submissions SET state='rejected', review_notes=?, reviewed=? WHERE id=?",
+                             ("superseded by a resubmission", time.time(), old["id"]))
+                add_note(conn, task_id, agent, f"#{old['id']} superseded by a resubmission")
+        elif self.owned(conn, task_id, agent) is None:
             return
         for key in ("branch", "commit"):
             if not data.get(key):
