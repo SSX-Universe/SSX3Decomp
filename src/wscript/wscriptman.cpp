@@ -175,6 +175,24 @@ void cWScriptMan::unloadSection(unsigned int sectionId)
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", initMissions__11cWScriptMan);
+#ifdef SKIP_ASM
+// Drops every process, then reactivates the sections whose scripts are loaded and purges the others.
+void cWScriptMan::initMissions()
+{
+    ActiveList.deleteAll();
+    AddList.deleteAll();
+    IdleList.deleteAll();
+    init();
+    int numSections = World->getNumSections();
+    for (int section = 0; section < numSections; section++) {
+        if (World->getWScriptCache()->hasScriptData(section)) {
+            activeSection(section);
+        } else {
+            purgeSection(section);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("wscript/wscriptman", processLocalMissionCmd__11cWScriptMan);
 
