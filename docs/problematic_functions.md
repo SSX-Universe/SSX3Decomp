@@ -585,3 +585,12 @@ The parameter order is a guess from the entry's field order.
 - Left in asm: `func_001B9558` and `func_001BA110` (chains of conditions). Retail builds each step with `movn` from a
   register holding 1; every form tried here gives `sltu` (best 67%).
 
+## render/ps2graphicsman: `func_003826E0__15cPS2GraphicsMan` (MATCH, only with `volatile`)
+
+Retail reads the entry at 0x5A90 again for each test. It matches through a `volatile int*` (the interrupt
+handlers func_003825F8/func_00382688 drive the same state words); the real declaration isn't known.
+
+## render/ps2graphicsman: `SetScreenBrightness__15cPS2GraphicsManf` (99.75%)
+
+The only difference is the float-to-unsigned helper's name: cc1plus calls `fptoui`, while config/symbol_addrs.txt
+names 0x4139F8 `__fixunssfsi`. It should match once the symbol is renamed (reported to the decomp manager).
