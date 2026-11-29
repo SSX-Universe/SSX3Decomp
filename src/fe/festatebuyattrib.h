@@ -12,10 +12,14 @@ class cFEStateBuyAttrib : public cFEState {
 public:
     void updateTotalCost();
     void updateBank();
+    void updateLevels();       // descriptive name
+    void updateCostPerLevel(); // descriptive name
     virtual void onWidgetCreate(cUIThing* widget);
 
     /* 0x48 */ cUIScreen* mpScreen;
-    /* 0x4C */ char Unknown4C[0x54];
+    /* 0x4C */ int mExperience[7];
+    /* 0x68 */ int mExperienceLevel[7];
+    /* 0x84 */ int mPotentialExperience[7];
     /* 0xA0 */ int mTotalCost;
     /* 0xA4 */ int mBank;
     /* 0xA8 */ char UnknownA8[0x4];

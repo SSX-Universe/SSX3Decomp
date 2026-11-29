@@ -278,3 +278,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe (cFEStateMPCircuit): `func_001A34A0__17cFEStateMPCircuitP8cUIThing`, called by onCreateScreen with the screen's "ListBox" object.
 - `0x0043FA88` `D_0043FA88` (char[20][8]): the strings cBECharacterInterface::func_0014EEC8 returns for fields 10-29.
 - `0x00530990` `D_00530990`: records of 0x88 bytes per character starting with a name string (tUnknownCharacterNames).
+- be/beintecon: `0x00150E50` `func_00150E50__16cBEEconInterfacei` (int level): the price of an attribute level, which cFEStateBuyAttrib::updateCostPerLevel shows (called with the level minus one).
