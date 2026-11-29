@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,673 | 37.55% |
+| Matching | 5,675 | 37.57% |
 | Partial | 66 | 0.44% |
-| Not started | 9,368 | 62.01% |
+| Not started | 9,366 | 62.00% |
 | **Total** | **15,107** | |
 
-Code matched: 655,616 of 3,330,556 bytes (19.68%).
+Code matched: 655,720 of 3,330,556 bytes (19.69%).
 
 ## Per-file summary
 
@@ -269,6 +269,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `fe/festatenetcreate` | 2 | 0 | 133 | 135 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
+| `input/ps2pad` | 2 | 0 | 5 | 7 |
 | `intersect/bxtree` | 1 | 1 | 2 | 4 |
 | `intersect/intersect` | 2 | 0 | 9 | 11 |
 | `luno/lunovm` | 2 | 0 | 4 | 6 |
@@ -26691,7 +26692,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `input/ps2pad`
 
-0 matching, 0 partial, 7 not started (7 total)
+2 matching, 0 partial, 5 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2PadDevice::cPS2PadDevice(int, int)` | Matching | 100.00% | 96 |
+| `cPS2PadDevice::numActuators` | Matching | 100.00% | 8 |
 
 ### `inseq/inseq`
 

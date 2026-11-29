@@ -14,7 +14,7 @@ public:
     void clearAllVibrations();
 };
 
-// Creates up to maxDevices (at most 2) PS2 pads ("PS2Pad" allocations) into devices and returns how many
+// Creates up to maxDevices (at most 2) cPS2PadDevices ("PS2Pad" allocations) into devices and returns how many
 // (input/ps2pad). Unnamed (see docs/unnamed_symbols.md).
 int func_00326D60(cPadDevice** devices, int maxDevices);
 
