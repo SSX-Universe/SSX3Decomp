@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/replayframe.h"
 #include "object/modifierblock.h"
 #include "bx/appman.h"
 #include "bx/bxutil.h"
@@ -168,3 +169,12 @@ void cTexFlipModifier::signal(int signal, float value)
 }
 #endif
 
+INCLUDE_ASM("object/texflipmodifier", writeToReplayFrame__16cTexFlipModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cTexFlipModifier::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    frame->write(reinterpret_cast<const char*>(static_cast<cTexFlipModifierState*>(this)),
+                 sizeof(cTexFlipModifierState));
+    frame->writeReplayInstance(Instance);
+}
+#endif

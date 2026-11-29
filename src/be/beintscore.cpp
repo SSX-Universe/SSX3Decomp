@@ -209,3 +209,23 @@ INCLUDE_ASM("be/beintscore", processRiderBest__17cBEScoreInterfaceiPC11tRiderSta
 
 INCLUDE_ASM("be/beintscore", func_001557E0);
 
+INCLUDE_ASM("be/beintscore", func_00155848);
+
+INCLUDE_ASM("be/beintscore", getBestMedalOnTrack__17cBEScoreInterfacei13eBELocationID12eBEGameEvent);
+#ifdef SKIP_ASM
+int cBEScoreInterface::getBestMedalOnTrack(int player, eBELocationID location, eBEGameEvent gameEvent)
+{
+    if (cBELibrary::raceDB.cGamePath == 0) {
+        int profileIndex = cBELibrary::getProfileIndex(player);
+        if (static_cast<unsigned int>(profileIndex) < 3) {
+            cBECharProfileDB* profile = reinterpret_cast<cBECharProfileDB*>(
+                &cBELibrary::getCareer(profileIndex, cBELibrary::getCharacterID(player)));
+            tBETrackScore* stats = profile->getScoreStats(location, gameEvent);
+            if (stats) {
+                return stats->BestMedal;
+            }
+        }
+    }
+    return -1;
+}
+#endif

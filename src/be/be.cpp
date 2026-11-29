@@ -115,3 +115,6 @@ unsigned int cBE::getDataSize()
 
 INCLUDE_RODATA("be/be", D_0045A638);
 
+INCLUDE_ASM("be/be", writeToData__3cBEPv);
+
+INCLUDE_ASM("be/be", readFromData__3cBEPv);

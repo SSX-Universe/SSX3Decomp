@@ -142,3 +142,28 @@ void cVidEngine::RenderVideo()
 }
 #endif
 
+INCLUDE_ASM("scripter/videngine", PauseVideo__10cVidEngineb);
+#ifdef SKIP_ASM
+// Pauses nest.
+void cVidEngine::PauseVideo(bool pause)
+{
+    if (mpPlayer != 0 && mIsPlaying != 0) {
+        if (pause) {
+            mNumPause++;
+        } else if (mNumPause != 0) {
+            mNumPause--;
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("scripter/videngine", IsVideoOnLastFrame__10cVidEngine);
+#ifdef SKIP_ASM
+bool cVidEngine::IsVideoOnLastFrame()
+{
+    if (mpPlayer == 0 || mIsPlaying == 0) {
+        return false;
+    }
+    return mpPlayer->mbMovieFinished;
+}
+#endif

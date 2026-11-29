@@ -111,3 +111,43 @@ INCLUDE_RODATA("sound/monitor", _vt$8cMonitor);
 
 INCLUDE_RODATA("sound/monitor", D_00483BC0);
 
+INCLUDE_ASM("sound/monitor", MONITOR_Update__8cMonitor);
+#ifdef SKIP_ASM
+// Counts the 100 Hz ticks while not paused.
+void cMonitor::MONITOR_Update()
+{
+    if (!mPaused) {
+        mCounter++;
+    }
+}
+#endif
+
+INCLUDE_ASM("sound/monitor", func_002ADC30__8cMonitori);
+#ifdef SKIP_ASM
+int cMonitor::func_002ADC30(int nth)
+{
+    for (int i = 0; i < 48; i++) {
+        if (mMonitorInstance[i].IsFree()) {
+            if (--nth == 0) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+#endif
+
+INCLUDE_ASM("sound/monitor", MONITOR_Create__8cMonitoriPM11cControllerFP11cControllerR11cControllerP16cMonitorInstance_iPviiii);
+#ifdef SKIP_ASM
+// Posts the callback in a free slot. Nested calls take successive free slots.
+int cMonitor::MONITOR_Create(int delayMs, int (cController::*callback)(cController&, cMonitorInstance*), void* ptr,
+                             int data1, int data2, int data3, int data4)
+{
+    int slot = func_002ADC30(++mReEntryCheck);
+    if (slot >= 0) {
+        mMonitorInstance[slot].Create(delayMs, callback, ptr, data1, data2, data3, data4);
+    }
+    mReEntryCheck--;
+    return slot;
+}
+#endif

@@ -322,3 +322,274 @@ cStreamSys::cStreamSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
 
 INCLUDE_ASM("sound/streamsys", _$_10cStreamSys);
 
+INCLUDE_ASM("sound/streamsys", func_002AA7F0);
+
+INCLUDE_ASM("sound/streamsys", func_002AA870);
+
+INCLUDE_ASM("sound/streamsys", func_002AA910);
+
+INCLUDE_ASM("sound/streamsys", func_002AAB98__10cStreamSysiPCc);
+#ifdef SKIP_ASM
+void cStreamSys::func_002AAB98(int stream, const char* path)
+{
+    if (mStreamInstance[stream]) {
+        mStreamInstance[stream]->func_002A9E78(path);
+    }
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AABD0__10cStreamSysi);
+#ifdef SKIP_ASM
+void cStreamSys::func_002AABD0(int stream)
+{
+    delete mStreamInstance[stream];
+    mStreamInstance[stream] = 0;
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AAC28__10cStreamSys);
+#ifdef SKIP_ASM
+void cStreamSys::func_002AAC28()
+{
+    for (int i = 0; i < mNumStreams; i++) {
+        if (mStreamInstance[i]) {
+            mStreamInstance[i]->func_002A9F80();
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AAC98__10cStreamSys);
+#ifdef SKIP_ASM
+void cStreamSys::func_002AAC98()
+{
+    for (int i = 0; i < mNumStreams; i++) {
+        if (mStreamInstance[i]) {
+            mStreamInstance[i]->func_002AA2B0();
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AAD08__10cStreamSys);
+#ifdef SKIP_ASM
+void cStreamSys::func_002AAD08()
+{
+    for (int i = 0; i < mNumStreams; i++) {
+        if (mStreamInstance[i]) {
+            mStreamInstance[i]->func_002AA2E8();
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AAD78__10cStreamSysiiPCci);
+#ifdef SKIP_ASM
+int cStreamSys::func_002AAD78(int stream, int priority, const char* name, int offset)
+{
+    if (mStreamInstance[stream]) {
+        return mStreamInstance[stream]->func_002AA320(priority, name, offset);
+    }
+    return -1;
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AADC0__10cStreamSysiiii);
+#ifdef SKIP_ASM
+int cStreamSys::func_002AADC0(int stream, int priority, int index, int offset)
+{
+    if (mStreamInstance[stream]) {
+        return mStreamInstance[stream]->func_002AA398(priority, index, offset);
+    }
+    return -1;
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AAE08__10cStreamSysi);
+#ifdef SKIP_ASM
+int cStreamSys::func_002AAE08(int stream)
+{
+    if (mStreamInstance[stream]) {
+        return mStreamInstance[stream]->func_002AA428();
+    }
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AAE40__10cStreamSysi);
+#ifdef SKIP_ASM
+void cStreamSys::func_002AAE40(int stream)
+{
+    if (mStreamInstance[stream]) {
+        mStreamInstance[stream]->Purge();
+    }
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AAE78__10cStreamSysi);
+#ifdef SKIP_ASM
+float cStreamSys::func_002AAE78(int stream)
+{
+    if (stream < 0 || !mStreamInstance[stream]) {
+        return 0.0f;
+    }
+    return mStreamInstance[stream]->func_002AA108();
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AAEC0__10cStreamSysi);
+#ifdef SKIP_ASM
+float cStreamSys::func_002AAEC0(int stream)
+{
+    if (stream < 0 || !mStreamInstance[stream]) {
+        return 0.0f;
+    }
+    return mStreamInstance[stream]->func_002AA260();
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AAF08__10cStreamSysii);
+#ifdef SKIP_ASM
+bool cStreamSys::func_002AAF08(int stream, int count)
+{
+    if (mStreamInstance[stream]) {
+        return mStreamInstance[stream]->func_002AA150(count);
+    }
+    return false;
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AAF40__10cStreamSysi);
+#ifdef SKIP_ASM
+bool cStreamSys::func_002AAF40(int stream)
+{
+    if (mStreamInstance[stream]) {
+        return mStreamInstance[stream]->func_002AA188();
+    }
+    return false;
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AAF78__10cStreamSysi);
+#ifdef SKIP_ASM
+// True once a stream request is in state 3, or can't be queried.
+bool cStreamSys::func_002AAF78(int request)
+{
+    SNDREQUESTSTATUS status;
+    SNDSYS_entercritical();
+    int result = SNDSTRM_requeststatus(request, &status);
+    SNDSYS_leavecritical();
+    bool done = false;
+    if (status.state == 3 || result < 0) {
+        done = true;
+    }
+    return done;
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AAFD0__10cStreamSysi);
+#ifdef SKIP_ASM
+// True while a stream request is in state 2.
+bool cStreamSys::func_002AAFD0(int request)
+{
+    SNDREQUESTSTATUS status;
+    SNDSYS_entercritical();
+    int result = SNDSTRM_requeststatus(request, &status);
+    SNDSYS_leavecritical();
+    return status.state == 2 && result >= 0;
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AB028__10cStreamSysi);
+#ifdef SKIP_ASM
+bool cStreamSys::func_002AB028(int stream)
+{
+    if (mStreamInstance[stream]) {
+        return mStreamInstance[stream]->func_002AA1B8();
+    }
+    return false;
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AB060__10cStreamSysi);
+#ifdef SKIP_ASM
+void cStreamSys::func_002AB060(int stream)
+{
+    if (mStreamInstance[stream]) {
+        mStreamInstance[stream]->func_002AA1E8();
+    }
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AB098__10cStreamSysii);
+#ifdef SKIP_ASM
+void cStreamSys::func_002AB098(int stream, int request)
+{
+    if (mStreamInstance[stream]) {
+        mStreamInstance[stream]->func_002AA240(request);
+    }
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AB0D0__10cStreamSysiPf);
+#ifdef SKIP_ASM
+void cStreamSys::func_002AB0D0(int stream, float* volumeScale)
+{
+    if (mStreamInstance[stream]) {
+        mStreamInstance[stream]->mVolumeScale = volumeScale;
+    }
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AB0F0__10cStreamSysii);
+#ifdef SKIP_ASM
+void cStreamSys::func_002AB0F0(int stream, int volume)
+{
+    if (mStreamInstance[stream]) {
+        mStreamInstance[stream]->SetBaseVolume(volume);
+    }
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AB128__10cStreamSysi);
+#ifdef SKIP_ASM
+int cStreamSys::func_002AB128(int stream)
+{
+    if (mStreamInstance[stream]) {
+        return mStreamInstance[stream]->mHandle;
+    }
+    return -1;
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AB150__10cStreamSysi);
+#ifdef SKIP_ASM
+int cStreamSys::func_002AB150(int stream)
+{
+    if (mStreamInstance[stream]) {
+        return mStreamInstance[stream]->func_002AA210();
+    }
+    return -1;
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AB188__10cStreamSysi);
+#ifdef SKIP_ASM
+cStreamInstance* cStreamSys::func_002AB188(int stream)
+{
+    return mStreamInstance[stream];
+}
+#endif
+
+INCLUDE_ASM("sound/streamsys", func_002AB1A0__FPP12cBankManager);
+
+INCLUDE_ASM("sound/streamsys", func_002AB1C8__10cStreamSysii);
+#ifdef SKIP_ASM
+int cStreamSys::func_002AB1C8(int stream, int request)
+{
+    if (mStreamInstance[stream]) {
+        return mStreamInstance[stream]->func_002AA448(request);
+    }
+    return -1;
+}
+#endif

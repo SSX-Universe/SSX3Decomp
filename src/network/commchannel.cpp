@@ -26,3 +26,13 @@ void cCommChannel::channelOpen()
 }
 #endif
 
+INCLUDE_ASM("network/commchannel", channelClose__12cCommChannel);
+#ifdef SKIP_ASM
+void cCommChannel::channelClose()
+{
+    if (mChannelOpen) {
+        mChannelOpen = false;
+        mError = false;
+    }
+}
+#endif

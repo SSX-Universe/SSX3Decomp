@@ -360,3 +360,82 @@ const char* cBENewRaceInterface::getModeName(int mode) const
 
 INCLUDE_RODATA("be/beintnewrace", D_0045A0F0);
 
+INCLUDE_ASM("be/beintnewrace", func_001453D0);
+
+INCLUDE_ASM("be/beintnewrace", getTimeLimit__C19cBENewRaceInterfacei);
+#ifdef SKIP_ASM
+// The peak events keep their limits in a table of their own. Otherwise the limit is looked up by location and
+// heat, first for the current location and then for the next one.
+int cBENewRaceInterface::getTimeLimit(int heat) const
+{
+    if (newRace.cGameEvent >= 6 && newRace.cGameEvent <= 11) {
+        return getPeakTimeLimit(static_cast<eBEGameEvent>(newRace.cGameEvent), heat);
+    }
+    if (heat == 0) {
+        heat = 1;
+    }
+    for (int i = 0; i < 30; i++) {
+        if (D_00440B38[i].Location == newRace.iLocationIdx && D_00440B38[i].Heat == heat) {
+            return D_00440B38[i].TimeLimit;
+        }
+    }
+    for (int i = 0; i < 30; i++) {
+        if (D_00440B38[i].Location == mNextLocation && D_00440B38[i].Heat == heat) {
+            return D_00440B38[i].TimeLimit;
+        }
+    }
+    return -1;
+}
+#endif
+
+INCLUDE_ASM("be/beintnewrace", getPeakGoal__C19cBENewRaceInterface12eBEGameEventi);
+#ifdef SKIP_ASM
+int cBENewRaceInterface::getPeakGoal(eBEGameEvent gameEvent, int difficulty) const
+{
+    difficulty += (gameEvent - 6) * 3;
+    return D_00440D18[difficulty].Goal;
+}
+#endif
+
+INCLUDE_ASM("be/beintnewrace", getPeakTimeLimit__C19cBENewRaceInterface12eBEGameEventi);
+#ifdef SKIP_ASM
+int cBENewRaceInterface::getPeakTimeLimit(eBEGameEvent gameEvent, int difficulty) const
+{
+    difficulty += (gameEvent - 6) * 3;
+    return D_00440D18[difficulty].TimeLimit;
+}
+#endif
+
+INCLUDE_ASM("be/beintnewrace", func_00145630);
+
+INCLUDE_ASM("be/beintnewrace", getPeakSplitTimePoints__C19cBENewRaceInterface12eBEGameEventii);
+#ifdef SKIP_ASM
+// Peak race game events start at 6; there are three difficulties each.
+int cBENewRaceInterface::getPeakSplitTimePoints(eBEGameEvent gameEvent, int difficulty, int split) const
+{
+    difficulty += (gameEvent - 6) * 3;
+    return D_00440D18[difficulty].SplitPoints[split];
+}
+#endif
+
+INCLUDE_ASM("be/beintnewrace", func_001456A0);
+
+INCLUDE_ASM("be/beintnewrace", getRival__C19cBENewRaceInterface);
+#ifdef SKIP_ASM
+// The rival of the human rider at this peak.
+int cBENewRaceInterface::getRival() const
+{
+    int charID = cBENewPlayerInterface::getThis()->getRiderCharID(
+        cBENewPlayerInterface::getThis()->getHumanRider(false));
+    switch (getLocationPeak(newRace.iLocationIdx)) {
+    case kPEAK_1:
+        return charID == 3 ? 5 : 3;
+    case kPEAK_2:
+        return charID == 7 ? 4 : 7;
+    case kPEAK_3:
+        return charID == 8 ? 6 : 8;
+    default:
+        return 3;
+    }
+}
+#endif

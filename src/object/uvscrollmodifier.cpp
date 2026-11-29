@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/replayframe.h"
 #include "object/modifierblock.h"
 #include "bx/appman.h"
 #include "replay/frameptr.h"
@@ -174,3 +175,10 @@ const t4Matrix* cUVScrollModifier::getTextureMat(t4Matrix& mat) const
 }
 #endif
 
+INCLUDE_ASM("object/uvscrollmodifier", writeToReplayFrame__17cUVScrollModifierP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cUVScrollModifier::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    frame->write(reinterpret_cast<const char*>(this), sizeof(cUVScrollModifier));
+}
+#endif

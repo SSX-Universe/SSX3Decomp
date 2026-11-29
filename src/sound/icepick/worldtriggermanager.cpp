@@ -545,3 +545,17 @@ bool cWorldTriggerManager::ObjectRefFirstFrame(int objectRef, cWorldTriggerInsta
 }
 #endif
 
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_002B6A38);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", TouchAllUsed__20cWorldTriggerManager);
+#ifdef SKIP_ASM
+// Marks every instance in use as touched.
+void cWorldTriggerManager::TouchAllUsed()
+{
+    for (int i = 0; i < 40; i++) {
+        if (m_aWorldTriggerInstances[i].InUse() == true) {
+            m_aWorldTriggerInstances[i].Touch(true);
+        }
+    }
+}
+#endif

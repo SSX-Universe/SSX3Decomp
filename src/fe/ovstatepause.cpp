@@ -1,4 +1,6 @@
 #include "common.h"
+#include "ai/ai.h"
+#include "argb.h"
 #include <stdio.h>
 #include "ui/uithread.h"
 #include "_Unknown/cOVTemplate_PauseMenu.h"
@@ -497,3 +499,118 @@ void cOVState_PAUSE_ONLINE_ERROR::onWidgetEvent(cUIThing* widget, unsigned int e
 }
 #endif
 
+INCLUDE_ASM("fe/ovstatepause", displayPingTimedOut__27cOVState_PAUSE_ONLINE_ERROR);
+#ifdef SKIP_ASM
+// Shows the "server check timed out" text.
+void cOVState_PAUSE_ONLINE_ERROR::displayPingTimedOut()
+{
+    if (mpScreen) {
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextInfo")));
+        if (text && mbShouldDisplayAuxInfo) {
+            text->setUnicodeStringByID(GetHashValue32("kT_PauseErrorServerCheckTimedOut"));
+        }
+        text->setVisible(mbShouldDisplayAuxInfo);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatepause", displayPingReceived__27cOVState_PAUSE_ONLINE_ERROR);
+#ifdef SKIP_ASM
+// Shows the "opponent disconnected" text and offers to continue.
+void cOVState_PAUSE_ONLINE_ERROR::displayPingReceived()
+{
+    if (mpScreen) {
+        cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextInfo")));
+        if (text && mbShouldDisplayAuxInfo) {
+            text->setUnicodeStringByID(GetHashValue32("kT_PauseErrorOpponentDisconnected"));
+        }
+        text->setVisible(mbShouldDisplayAuxInfo);
+        setContinueOptionVisible(true);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatepause", doContinueCancel__27cOVState_PAUSE_ONLINE_ERRORP8cUIThingUi);
+#ifdef SKIP_ASM
+// Closes the error popup; choice 4 finishes the remote player and carries on, otherwise the game exits.
+void cOVState_PAUSE_ONLINE_ERROR::doContinueCancel(cUIThing* widget, unsigned int event)
+{
+    getEngine()->getStateStack()->pop(1);
+    setMode(7);
+    setPendingDelete(true);
+    switch (widget->getMiscData()) {
+    case 4:
+        SSXApp->getGame()->getAI()->finishRemotePlayer();
+        cPauseState::pop();
+        break;
+    case 0:
+    default:
+        SSXApp->getGame()->exit(false);
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatepause", setContinueOptionVisible__27cOVState_PAUSE_ONLINE_ERRORb);
+#ifdef SKIP_ASM
+// Shows or hides the "continue racing" option (choice 4); the menu goes back to its first item when shown.
+void cOVState_PAUSE_ONLINE_ERROR::setContinueOptionVisible(bool visible)
+{
+    cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("Text_ContinueGame"));
+    if (thing) {
+        cUIText* text = static_cast<cUIText*>(thing);
+        text->setUnicodeStringByID(GetHashValue32("kT_OVRContinueRacing"));
+        text->setStatic(!visible);
+        text->setVisible(visible);
+        text->setMiscData(4);
+    }
+
+    thing = mpScreen->getObjectByHashName(GetHashValue32("Menu"));
+    if (thing) {
+        if (visible) {
+            static_cast<cUIMenu*>(thing)->setSelectedByIndex(0);
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatepause", setContinueHighLight__27cOVState_PAUSE_ONLINE_ERRORb);
+#ifdef SKIP_ASM
+// White text and its button prompt when highlighted, otherwise black with the prompt hidden.
+void cOVState_PAUSE_ONLINE_ERROR::setContinueHighLight(bool highlight)
+{
+    cUIThing* text = mpScreen->getObjectByHashName(GetHashValue32("Text_ContinueGame"));
+    cUIThing* button = mpScreen->getObjectByHashName(GetHashValue32("Continueps2X"));
+    cUIThing* back = mpScreen->getObjectByHashName(GetHashValue32("ContinueButtonBack"));
+
+    // The black goes through set() inside the call: only this fetches the virtual before the stores.
+    if (highlight) {
+        text->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    } else {
+        tARGB colour;
+        text->setColour((colour.set(1.0f, 0.0f, 0.0f, 0.0f), colour));
+    }
+    button->setVisible(highlight);
+    back->setVisible(highlight);
+}
+#endif
+
+INCLUDE_ASM("fe/ovstatepause", setCancelHighLight__27cOVState_PAUSE_ONLINE_ERRORb);
+#ifdef SKIP_ASM
+// The highlighted "Cancel Game" row: white text with its button prompt and backing, otherwise black.
+void cOVState_PAUSE_ONLINE_ERROR::setCancelHighLight(bool highlight)
+{
+    cUIThing* text = mpScreen->getObjectByHashName(GetHashValue32("Text_CancelGame"));
+    cUIThing* button = mpScreen->getObjectByHashName(GetHashValue32("Cancelps2X"));
+    cUIThing* back = mpScreen->getObjectByHashName(GetHashValue32("CancelButtonBack"));
+    // The black goes through set() inside the call, as in setContinueHighLight.
+    if (highlight) {
+        text->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    } else {
+        tARGB colour;
+        text->setColour((colour.set(1.0f, 0.0f, 0.0f, 0.0f), colour));
+    }
+    button->setVisible(highlight);
+    back->setVisible(highlight);
+}
+#endif
