@@ -39,6 +39,8 @@ void func_002B3A98(void* music);
 void func_002B4978(void* music, int song);
 void func_002B11B0(void* speech, int index);
 void SSXAUDIO_DeInit();
+// A bit for a rider identity, or 0 (sound/ssxSpeech); see docs/unnamed_symbols.md.
+int func_0029F2B0(int identity, int flag);
 
 // The in-game reward icons (PSP names).
 enum eIconType {
@@ -162,7 +164,38 @@ public:
     /* 0x011C */ char Unknown011C[0x3EC];
     /* 0x0508 */ int Unknown0508; // the song picked in the request line menu
     /* 0x050C */ char Unknown050C[0x5054];
-    /* 0x5560 */ char Unknown5560[0x2C4]; // a sound/speechsys object (unidentified)
+    /* 0x5560 */ char Unknown5560[0x1E0]; // a sound/speechsys object (unidentified)
+    // The speech state, which func_002A4550 clears. It may belong to the object at 0x5560.
+    /* 0x5740 */ int Unknown5740;
+    /* 0x5744 */ int Unknown5744;
+    /* 0x5748 */ char Unknown5748[0x4];
+    /* 0x574C */ int Unknown574C;
+    /* 0x5750 */ int Unknown5750;
+    /* 0x5754 */ int Unknown5754;
+    /* 0x5758 */ int Unknown5758;
+    /* 0x575C */ char Unknown575C[0x4];
+    /* 0x5760 */ int Unknown5760;
+    /* 0x5764 */ char Unknown5764[0x4];
+    /* 0x5768 */ int Unknown5768;
+    /* 0x576C */ int Unknown576C;
+    /* 0x5770 */ int Unknown5770;
+    /* 0x5774 */ int Unknown5774;
+    /* 0x5778 */ char Unknown5778[0x4];
+    /* 0x577C */ int Unknown577C;
+    /* 0x5780 */ char Unknown5780[0x4];
+    /* 0x5784 */ int Unknown5784;
+    /* 0x5788 */ int Unknown5788;
+    /* 0x578C */ char Unknown578C[0x6C];
+    /* 0x57F8 */ int Unknown57F8;
+    /* 0x57FC */ int Unknown57FC;
+    /* 0x5800 */ int Unknown5800;
+    /* 0x5804 */ int Unknown5804;
+    /* 0x5808 */ int Unknown5808;
+    /* 0x580C */ int Unknown580C;
+    /* 0x5810 */ int Unknown5810;
+    /* 0x5814 */ int Unknown5814;
+    /* 0x5818 */ int Unknown5818;
+    /* 0x581C */ char Unknown581C[0x8];
     /* 0x5824 */ int Unknown5824; // compared with the game mode manager's next heat
     /* 0x5828 */ int Unknown5828; // while set, resuming audio also resets the speech state
     /* 0x582C */ int Unknown582C; // the AI tick at the start of the event
@@ -217,6 +250,37 @@ public:
     void EndUberSpin(class cRider* rider); // PSP name (same call in the PSP's caller)
     void func_00299638(class cRider* rider);
     void InGamePurge();
+    // Unnamed speech tests and state (sound/ssxSpeech); see docs/unnamed_symbols.md.
+    int func_0029F0A0();
+    int func_0029F0D8();
+    int func_0029F128();
+    int func_0029F160();
+    int func_002A1B58(int event, cRider* rider);
+    int func_002A1B88(int event, int arg1, int arg2);
+    int func_002A1BD0();
+    int func_002A1DA0(int identity, int flag);
+    int func_002A1E20(int index);
+    int func_002A3F90();
+    bool func_002A3FD8(int location);
+    int func_002A3FE8();
+    bool func_002A4030(int location);
+    int func_002A4078();
+    bool func_002A40E0(int location);
+    int func_002A40E8();
+    bool func_002A4158(int location);
+    int func_002A4248();
+    int func_002A4290();
+    int func_002A42C8();
+    int func_002A4318();
+    int func_002A4368();
+    void func_002A4590(int resetAll);
+    int func_002A4718();
+    int func_002A4A38();
+    int func_002A4A68();
+    void func_002A1400(cRider* rider);
+    void func_002A1138(int arg1, int arg2);
+    void func_002A1280(int arg1, int arg2);
+    int func_002A10C0(int arg);
     // Unnamed (sound/crowdsys, sound/ssxSpeech); see docs/unnamed_symbols.md.
     void func_002A6F38();
     void func_0029F5E0();
