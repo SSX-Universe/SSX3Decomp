@@ -23,6 +23,9 @@ API (JSON):
     GET  /api/submission/ID                   one submission, with base_commit and patch
     GET  /api/submission/ID/bundle            the raw git bundle of the submitted commit
     POST /api/submission/ID/decision          {decision: accepted|rejected, notes}
+    POST /api/splits                          {agent, unit, start, end, mode, evidence, task}   propose a file split
+    GET  /api/splits?state=pending            split proposals (pending, accepted, rejected)
+    POST /api/split/ID/decision               {decision: accepted|rejected, notes}
     GET  /api/stats                           counts
     GET  /api/guide                           AGENTS.md, workflow and style guide text
 """
@@ -69,7 +72,24 @@ CREATE TABLE IF NOT EXISTS submissions (
     bundle_b64 TEXT,                        -- base64 `git bundle` of base_commit..commit_sha
     patch TEXT                              -- `git format-patch` of the commit, fallback if the base is missing
 );
+CREATE TABLE IF NOT EXISTS splits (
+    id INTEGER PRIMARY KEY,
+    agent TEXT,
+    unit TEXT NOT NULL,                     -- the real file, e.g. input/ps2pad (no .cpp)
+    start TEXT NOT NULL,                    -- first vram address, 0x...
+    end_addr TEXT NOT NULL,                 -- end vram address (exclusive)
+    mode TEXT NOT NULL,                     -- new, append, prepend (scripts/merge_unknown.py), or other
+    evidence TEXT NOT NULL,
+    task_id INTEGER,                        -- the task the agent was on, if any
+    created REAL,
+    state TEXT NOT NULL DEFAULT 'pending',  -- pending, accepted, rejected
+    review_notes TEXT,
+    reviewed REAL
+);
 """
+SPLIT_MODES = ("new", "append", "prepend", "other")
+HEX = re.compile(r"^0x[0-9A-Fa-f]{1,8}$")
+UNIT = re.compile(r"^[A-Za-z0-9_]+(/[A-Za-z0-9_]+)*$")
 MAX_BODY = int(os.environ.get("DECOMP_MAX_BODY", str(5 * 1024 * 1024)))
 # Columns of a submission returned as JSON: everything except the (large) bundle.
 SUB_COLS = ("s.id, s.task_id, s.agent, s.branch, s.commit_sha, s.matched, s.percent, s.notes, s.created, s.state, "
@@ -244,7 +264,8 @@ def stats(conn=None):
     conn = conn or db()
     counts = {r["state"]: r["n"] for r in conn.execute("SELECT state, COUNT(*) n FROM tasks GROUP BY state")}
     subs = {r["state"]: r["n"] for r in conn.execute("SELECT state, COUNT(*) n FROM submissions GROUP BY state")}
-    result = {"tasks": counts, "submissions": subs}
+    splits = {r["state"]: r["n"] for r in conn.execute("SELECT state, COUNT(*) n FROM splits GROUP BY state")}
+    result = {"tasks": counts, "submissions": subs, "splits": splits}
     print(json.dumps(result, indent=1))
     return result
 
@@ -301,6 +322,10 @@ class Handler(BaseHTTPRequestHandler):
                     self.end_headers()
                     self.wfile.write(body)
                     return
+                if url.path == "/api/splits":
+                    rows = conn.execute("SELECT * FROM splits WHERE state=? ORDER BY id",
+                                        (q.get("state", "pending"),)).fetchall()
+                    return self.reply(200, [dict(r) for r in rows])
                 if url.path == "/api/stats":
                     return self.reply(200, stats(conn))
                 if url.path == "/api/guide":
@@ -330,6 +355,10 @@ class Handler(BaseHTTPRequestHandler):
                     return self.release(conn, int(parts[2]), data)
                 if parts[:2] == ["api", "submission"] and len(parts) == 4 and parts[3] == "decision":
                     return self.decide(conn, int(parts[2]), data)
+                if parts == ["api", "splits"]:
+                    return self.propose_split(conn, data)
+                if parts[:2] == ["api", "split"] and len(parts) == 4 and parts[3] == "decision":
+                    return self.decide_split(conn, int(parts[2]), data)
                 return self.reply(404, {"error": "unknown endpoint"})
             finally:
                 conn.commit()
@@ -422,6 +451,41 @@ class Handler(BaseHTTPRequestHandler):
         conn.execute("UPDATE tasks SET state=?, agent=NULL, claimed_at=NULL WHERE id=?", (new_state, row["task_id"]))
         add_note(conn, row["task_id"], "reviewer", f"{decision} #{sub_id}: {data.get('notes', '')}".strip())
         return self.reply(200, {"task_state": new_state})
+
+    def propose_split(self, conn, data):
+        """A file split an agent found evidence for. The reviewer applies it (merge_unknown.py) and verifies."""
+        agent = data.get("agent", "anonymous")
+        unit, mode, evidence = data.get("unit", ""), data.get("mode", ""), (data.get("evidence") or "").strip()
+        start, end = data.get("start", ""), data.get("end", "")
+        if not UNIT.match(unit) or unit.startswith("_Unknown"):
+            return self.reply(400, {"error": "unit must be a real source path without .cpp, e.g. input/ps2pad"})
+        if not HEX.match(start) or not HEX.match(end) or int(start, 16) >= int(end, 16):
+            return self.reply(400, {"error": "start and end must be 0x addresses with start < end"})
+        if mode not in SPLIT_MODES:
+            return self.reply(400, {"error": f"mode must be one of {', '.join(SPLIT_MODES)}"})
+        if len(evidence) < 40:
+            return self.reply(400, {"error": "give the evidence (PSP object, July 17 assert path or section name, "
+                                             "shared class, static-constructor stubs, callers): at least 40 characters"})
+        dup = conn.execute("SELECT id FROM splits WHERE state='pending' AND unit=? AND start=? AND end_addr=?",
+                           (unit, start.lower(), end.lower())).fetchone()
+        if dup:
+            return self.reply(409, {"error": f"already proposed as split #{dup['id']}"})
+        cur = conn.execute("INSERT INTO splits (agent, unit, start, end_addr, mode, evidence, task_id, created) "
+                           "VALUES (?,?,?,?,?,?,?,?)", (agent, unit, start.lower(), end.lower(), mode, evidence,
+                                                        data.get("task"), time.time()))
+        if data.get("task"):
+            add_note(conn, data["task"], agent, f"proposed split #{cur.lastrowid}: {unit} {start}-{end} ({mode})")
+        return self.reply(200, {"split": cur.lastrowid})
+
+    def decide_split(self, conn, split_id, data):
+        decision = data.get("decision")
+        if decision not in ("accepted", "rejected"):
+            return self.reply(400, {"error": "decision must be accepted or rejected"})
+        if conn.execute("SELECT id FROM splits WHERE id=?", (split_id,)).fetchone() is None:
+            return self.reply(404, {"error": "no such split"})
+        conn.execute("UPDATE splits SET state=?, review_notes=?, reviewed=? WHERE id=?",
+                     (decision, data.get("notes", ""), time.time(), split_id))
+        return self.reply(200, {"split": split_id, "state": decision})
 
 
 def serve():

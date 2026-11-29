@@ -12,6 +12,8 @@ Each agent works in its own git worktree, never in the main checkout:
     python3 scripts/agent_client.py giveup --notes "why"            stuck: hand it back with notes
     python3 scripts/agent_client.py release --notes "why"           not stuck, just not doing it
     python3 scripts/agent_client.py status
+    python3 scripts/agent_client.py propose-split --unit input/ps2pad --start 0x326D60 --end 0x326DF0 \
+            --mode prepend --evidence "why"                         propose a file split for the reviewer
 
 Environment: DECOMP_SERVER (default http://127.0.0.1:8765), DECOMP_AGENT (default: the worktree name).
 Read docs/agent_task_prompt.md first.
@@ -304,8 +306,36 @@ def cmd_status(args):
     print(json.dumps(api("GET", "/api/stats"), indent=1))
 
 
+def opt(args, name):
+    return args[args.index(name) + 1] if name in args and args.index(name) + 1 < len(args) else ""
+
+
+def cmd_propose_split(args):
+    """Propose merging a run of one-function _Unknown units into a real file. Checked locally with
+    merge_unknown.py's dry run; the reviewer applies it and verifies the build. See docs/agent_task_prompt.md."""
+    unit, start, end = opt(args, "--unit"), opt(args, "--start"), opt(args, "--end")
+    mode, evidence = opt(args, "--mode") or "new", opt(args, "--evidence")
+    if not (unit and start and end and evidence):
+        sys.exit("usage: propose-split --unit <file> --start 0x.. --end 0x.. --mode new|append|prepend|other "
+                 "--evidence \"...\"")
+    if mode != "other":
+        flag = {"new": [], "append": ["--append"], "prepend": ["--prepend"]}.get(mode)
+        if flag is None:
+            sys.exit("--mode must be new, append, prepend or other")
+        r = subprocess.run([sys.executable, "scripts/merge_unknown.py", unit, start, end, *flag], cwd=ROOT,
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.exit("merge_unknown.py rejects this split (nothing was sent):\n" + (r.stdout + r.stderr).strip())
+        print((r.stdout.strip().splitlines() or ["(dry run ok)"])[0])
+    task = json.load(open(TASK_FILE)) if os.path.exists(TASK_FILE) else {}
+    reply = api("POST", "/api/splits", {"agent": agent_name(), "unit": unit, "start": start, "end": end,
+                                        "mode": mode, "evidence": evidence, "task": task.get("id")})
+    print(f"proposed as split #{reply['split']}; the reviewer applies it. Carry on with your task.")
+
+
 COMMANDS = {"setup": cmd_setup, "next": cmd_next, "check": cmd_check, "submit": cmd_submit,
-            "giveup": lambda a: release(a, True), "release": lambda a: release(a, False), "status": cmd_status}
+            "giveup": lambda a: release(a, True), "release": lambda a: release(a, False), "status": cmd_status,
+            "propose-split": cmd_propose_split}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS or any(a in ("-h", "--help") for a in sys.argv[2:]):

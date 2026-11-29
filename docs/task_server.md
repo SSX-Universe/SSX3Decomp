@@ -89,6 +89,15 @@ A rejected submission sends its task back to the queue with the review notes att
 agent to claim it sees them. Tasks given up with `giveup` stay `stuck` until you look at them; their notes
 are in `show` and in the task history.
 
+### Split proposals
+
+Agents propose splits with `agent_client.py propose-split` (format and evidence rules in
+`docs/agent_task_prompt.md`); `review_queue.py list` says when some are pending. `review_queue.py splits` shows
+them with their evidence. `accept-split ID` applies one with `merge_unknown.py`, regenerates, runs the full-link
+verify and the lost-match check, and commits it (not pushed), restoring main if anything fails; then push and
+run `server.py sync`. Mode `other` is applied by hand and marked with `accept-split ID --manual`.
+`reject-split ID --notes ".."` turns one down.
+
 ## Manager work outside the queue
 
 The project manager (a person, or the main Claude session) may decompile, rename and merge directly

@@ -42,6 +42,25 @@ Useful lookups: `python3 scripts/psp_class.py <class>` (PSP member layout; PS2 b
 members shift), `python3 scripts/vtable_slots.py <class|0xVTABLE>` (retail virtual order; `--has <symbol>` finds
 the vtables and slot of a function), `python3 scripts/devvy_body.py <symbol>` (DevvyDont structure, a hint only).
 
+## Proposing a file split
+
+You may not edit `config/ssx3_us.yaml`, but you can propose a split for the reviewer to apply. Use it when you
+find evidence that a run of one-function `src/_Unknown/` units belongs to a real file:
+
+    python3 scripts/agent_client.py propose-split --unit <dir/file> --start 0x<first> --end 0x<next file's start> \
+        --mode new|append|prepend|other --evidence "<the evidence>"
+
+- `new`: the units become a new file `src/<unit>.cpp`. `append`: they join the end of `<unit>`, the file just
+  before `--start`. `prepend`: they join the front of `<unit>`, the file that starts at `--end`. `other`
+  (anything `scripts/merge_unknown.py` can't do, such as moving units out of a wrong file): describe it
+  exactly in the evidence. The client dry-runs `merge_unknown.py` first and refuses a split it can't apply.
+- **Evidence** must be concrete, and come from both the PSP build and the July 17 prototype where they have
+  it: the PSP object the functions belong to, a July 17 assert path or `.gnu.linkonce` section name, an
+  allocation tag, the class the functions share, the file's static-constructor/destructor stubs, or callers
+  only from that file. "Looks related" is not evidence.
+- Send it whenever you notice it, even mid-task; it doesn't touch your worktree or your submission. Don't
+  move the code yourself, and keep working on your task with the files as they are.
+
 ## Writing the header
 
 Many headers are still a one-line placeholder (`//Known file in project`). Replace it with a normal header

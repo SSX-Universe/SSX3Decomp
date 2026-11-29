@@ -10,6 +10,14 @@ Run from the main checkout (WSL, venv active), on a clean `main`:
             the same for several at once: one rebuild and one full-link verify for the whole batch
     python3 scripts/review_queue.py reject ID --notes ".."   send it back to the queue with your notes
 
+Split proposals (agents send them with `agent_client.py propose-split`):
+    python3 scripts/review_queue.py splits                   pending proposals with their evidence
+    python3 scripts/review_queue.py accept-split ID [--notes ".."]
+            apply it with merge_unknown.py, regenerate, full-link verify, commit (not pushed); undone if it fails
+    python3 scripts/review_queue.py accept-split ID --manual [--notes ".."]
+            mark a mode "other" proposal accepted after applying it by hand
+    python3 scripts/review_queue.py reject-split ID --notes ".."
+
 The automatic checks only flag things; the reviewer reads the code against docs/decomp_workflow.md and
 docs/style_guide.md before accepting.
 """
@@ -142,6 +150,9 @@ def cmd_list(args):
     subs = api("GET", "/api/submissions?state=pending")
     if not subs:
         print("no pending submissions")
+    n_splits = len(api("GET", "/api/splits?state=pending"))
+    if n_splits:
+        print(f"{n_splits} pending split proposal(s): review_queue.py splits")
     for s in subs:
         status = "MATCH" if s["matched"] else f"{s['percent'] or 0:.2f}%"
         print(f"#{s['id']:<4} task {s['task_id']:<5} {status:>7}  {s['agent']:<14} {s['unit']}  {s['symbol']}")
@@ -429,6 +440,68 @@ def matched_functions(report):
     return set(re.findall(r"^\| `([^`]+)` \| Matching \|", report, re.M))
 
 
+def cmd_splits(args):
+    splits = api("GET", "/api/splits?state=" + (args[0] if args else "pending"))
+    if not splits:
+        print("no pending split proposals")
+    for p in splits:
+        print(f"split #{p['id']:<4} {p['mode']:<8} {p['unit']}  {p['start']}-{p['end_addr']}  by {p['agent']}"
+              + (f" (task {p['task_id']})" if p["task_id"] else ""))
+        print(f"        evidence: {p['evidence']}")
+
+
+def get_split(split_id):
+    for p in api("GET", "/api/splits?state=pending"):
+        if str(p["id"]) == str(split_id):
+            return p
+    sys.exit(f"split #{split_id} is not pending")
+
+
+def cmd_accept_split(args):
+    p = get_split(args[0])
+    notes = args[args.index("--notes") + 1] if "--notes" in args else ""
+    if "--manual" in args:
+        api("POST", f"/api/split/{p['id']}/decision", {"decision": "accepted", "notes": notes or "applied by hand"})
+        return print(f"split #{p['id']} marked accepted")
+    if p["mode"] == "other":
+        sys.exit("mode 'other': apply it by hand, verify, then accept-split ID --manual")
+    if sh("git status --porcelain --untracked-files=no -- src config include").strip():
+        sys.exit("src/, config/ or include/ has uncommitted changes; commit or stash them first")
+    before = sh("git rev-parse HEAD").strip()
+    flag = {"new": "", "append": "--append", "prepend": "--prepend"}[p["mode"]]
+    try:
+        print(sh(f". venv/bin/activate && python3 scripts/merge_unknown.py {p['unit']} {p['start']} "
+                 f"{p['end_addr']} {flag} --apply").strip())
+        print("regenerating and verifying the full link ...")
+        out = sh(". venv/bin/activate && python3 configure.py -c > /dev/null && scripts/verify_build.sh", check=False)
+        if "IDENTICAL" not in out:
+            raise RuntimeError("full ELF is not identical after the split:\n" + out[-1500:])
+        sh(". venv/bin/activate && python3 scripts/matching_report.py > /dev/null", check=False)
+        lost = matched_functions(sh(f"git show {before}:MATCHING.md", check=False)) - \
+            matched_functions(open(os.path.join(ROOT, "MATCHING.md"), encoding="utf-8").read())
+        if lost:
+            raise RuntimeError("functions stopped matching:\n  " + "\n  ".join(sorted(lost)))
+        sh("git add -A src config/ssx3_us.yaml MATCHING.md docs/progress.svg")
+        sh("git -c user.name=GlitcherOG -c user.email=54088472+GlitcherOG@users.noreply.github.com commit -q "
+           f"--no-verify -m 'Split: {p['unit']} {p['start']}-{p['end_addr']} ({p['mode']}, proposed by {p['agent']})"
+           f"\n\nEvidence: {p['evidence'].replace(chr(39), '')}'")
+    except RuntimeError as e:
+        sh(f"git reset -q --hard {before}", check=False)
+        sh("git clean -fdq -- src", check=False)
+        sys.exit(f"accept-split failed, main restored (reject it with a note, or fix and retry):\n{e}")
+    api("POST", f"/api/split/{p['id']}/decision", {"decision": "accepted", "notes": notes})
+    print(f"split #{p['id']} accepted; main is now {sh('git rev-parse --short HEAD').strip()} (not pushed). "
+          "Run tools/decomp_server/server.py sync after pushing.")
+
+
+def cmd_reject_split(args):
+    if "--notes" not in args:
+        sys.exit("say why with --notes \"...\"")
+    get_split(args[0])
+    api("POST", f"/api/split/{args[0]}/decision", {"decision": "rejected", "notes": args[args.index("--notes") + 1]})
+    print(f"split #{args[0]} rejected")
+
+
 def cmd_reject(args):
     if "--notes" not in args:
         sys.exit("say what to fix with --notes \"...\"")
@@ -438,9 +511,10 @@ def cmd_reject(args):
 
 
 COMMANDS = {"list": cmd_list, "show": cmd_show, "accept": cmd_accept, "accept-batch": cmd_accept_batch,
-            "reject": cmd_reject}
+            "reject": cmd_reject, "splits": cmd_splits, "accept-split": cmd_accept_split,
+            "reject-split": cmd_reject_split}
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS or (sys.argv[1] != "list" and len(sys.argv) < 3):
+    if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS or (sys.argv[1] not in ("list", "splits") and len(sys.argv) < 3):
         sys.exit(__doc__)
     COMMANDS[sys.argv[1]](sys.argv[2:])
