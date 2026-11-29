@@ -576,3 +576,11 @@ entries with a pointer to entry 0's mTimer (this+0x1C) and writes the new entry 
 this+i*32; ours uses one pointer. Tried: indexing mEntries[i] throughout (43.46%), testing inactive first (26.12%).
 The parameter order is a guess from the entry's field order.
 - bx/memblockman: the TMemContainer<TMemBlock<N>, Count>::alloc instances for the 64/128/256/512-byte pools (0x00320368, 0x003203B8, 0x00320408, 0x00320448) do not come out of the header template: with the free list past 0x8000 GCC orders the two branches the other way (the 16 and 32-byte pools match). Left as asm.
+
+## ai/rider: `updateFinishTest__6cRider` (98.98%)
+
+All instructions match. The only difference is the libfunc name for the float to unsigned conversion in
+cGameModeMan::getTimeLimitSec. Our compiler emits `jal fptoui` for `(unsigned int)f`, and retail's call goes to 0x4139F8, which
+symbol_addrs.txt names `__fixunssfsi`. This compiler's name for it is `fptoui`: naming 0x4139F8 `fptoui` (or aliasing
+it) would make this a MATCH. It would also affect the 16 other retail functions that call it.
+
