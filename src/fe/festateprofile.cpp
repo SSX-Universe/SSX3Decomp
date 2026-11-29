@@ -264,6 +264,35 @@ void cFEStateProfileLoad::startSave()
 INCLUDE_ASM("fe/festateprofile", onWidgetEvent__19cFEStateProfileLoadP8cUIThingUi);
 
 INCLUDE_ASM("fe/festateprofile", initGeneral__19cFEStateProfileLoad);
+#ifdef SKIP_ASM
+void cFEStateProfileLoad::initGeneral()
+{
+    cUIThing* thing;
+    thing = mpScreen->getObjectByHashName(GetHashValue32("Title_SaveProfile"));
+    thing->setVisible(false);
+    thing = mpScreen->getObjectByHashName(GetHashValue32("Title_LoadProfile"));
+    thing->setVisible(false);
+    thing = mpScreen->getObjectByHashName(GetHashValue32("helptext_save"));
+    thing->setVisible(false);
+    thing = mpScreen->getObjectByHashName(GetHashValue32("helptext_load"));
+    thing->setVisible(false);
+    thing = mpScreen->getObjectByHashName(GetHashValue32("btext3"));
+    thing->setVisible(false);
+    thing = mpScreen->getObjectByHashName(GetHashValue32("btext3a"));
+    thing->setVisible(false);
+    thing = mpScreen->getObjectByHashName(GetHashValue32("btext5"));
+    thing->setVisible(false);
+    char name[16];
+    for (int i = 1; i < 7; i++) {
+        sprintf(name, "%d", i);
+        static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)))->setAsciiString(name);
+        sprintf(name, "player%d", i);
+        mpScreen->getObjectByHashName(GetHashValue32(name))->setMiscData(i - 1);
+    }
+    mpScreen->getObjectByHashName(GetHashValue32("onmenu"))->setFocus(false);
+    mpScreen->getObjectByHashName(GetHashValue32("offmenu"))->setFocus(true);
+}
+#endif
 
 INCLUDE_ASM("fe/festateprofile", initCreateScreen__19cFEStateProfileLoad);
 #ifdef SKIP_ASM
