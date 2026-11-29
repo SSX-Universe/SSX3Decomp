@@ -655,6 +655,30 @@ void cScreenPopup::centerPopup()
 #endif
 
 INCLUDE_ASM("fe/fepopup", FillTextEntryBox__12cScreenPopup);
+#ifdef SKIP_ASM
+// Widens the entry box to the popup's right edge (less a margin) and fits its background to it.
+void cScreenPopup::FillTextEntryBox()
+{
+    t3Vector entryPos;
+    t3Vector staticPos;
+    t3Vector menuPos;
+    t3Vector size;
+    mpEntryText->getPosition(entryPos);
+    mpMenu->getPosition(menuPos);
+    mpStaticBox->getPosition(staticPos);
+    mpEntryText->getSize(size);
+    size.x = mvCurSize.x - (entryPos.x - staticPos.x) - 10.0f;
+    mpEntryText->setSize(size);
+    t3Vector scale((size.x + 6.0f) / mvSizeBackEnterBox.x, 1.0f, 1.0f);
+    if (mpEnterBoxBackground) {
+        t3Vector backPos(entryPos);
+        backPos.y = backPos.y + mvSizeBackEnterBox.y * 0.5f + menuPos.y - 3.0f;
+        backPos.x = backPos.x + (size.x + 6.0f) * 0.5f;
+        mpEnterBoxBackground->setPosition(backPos);
+        mpEnterBoxBackground->mScale = scale;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", setTextString__12cScreenPopupP7cUITextPC13tPopupElement);
 #ifdef SKIP_ASM

@@ -236,7 +236,8 @@ public:
     /* 0x1B8 */ t3Vector mvPosTitle;
     /* 0x1C4 */ char Unknown1C4[0x30];
     /* 0x1F4 */ t3Vector mvSizeBackWhite; // PSP 0x1EC
-    /* 0x200 */ char Unknown200[0x18];
+    /* 0x200 */ char Unknown200[0xC];
+    /* 0x20C */ t3Vector mvSizeBackEnterBox; // PSP 0x204
     /* 0x218 */ t3Vector mvSizeBackSmall; // PSP 0x210
     /* 0x224 */ t3Vector mvPosBackLarge; // PSP 0x21C
     /* 0x230 */ t3Vector mvPosBackLargeOutline;
