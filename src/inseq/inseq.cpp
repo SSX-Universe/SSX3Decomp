@@ -238,6 +238,28 @@ bool cScriptPlayerChannelSpline::Update(float currFrame, float frameDelta, int& 
 #endif
 
 INCLUDE_ASM("inseq/inseq", __6cInSeqPcUiiP10cInSeqComm);
+#ifdef SKIP_ASM
+cInSeq::cInSeq(char* heap, unsigned int heapSize, int maxScripts, cInSeqComm* comm) : mHeap(heap, heapSize)
+{
+    mpCommInterface = comm;
+    mMaxScripts = maxScripts;
+    mpScriptHeap = 0;
+    mpScriptUnused = 0;
+
+    mpScriptHeap = new (mHeap) tScriptMainNode[mMaxScripts];
+
+    for (unsigned int i = 0; i < mMaxScripts; i++) {
+        mpScriptHeap[i].index = i;
+        mpScriptHeap[i].pNext = &mpScriptHeap[i + 1];
+        mpScriptHeap[i].pPrev = &mpScriptHeap[i - 1];
+    }
+    mpScriptHeap[0].pPrev = 0;
+    mpScriptHeap[mMaxScripts - 1].pNext = 0;
+
+    mpScriptUsed = 0;
+    mpScriptUnused = mpScriptHeap;
+}
+#endif
 
 INCLUDE_ASM("inseq/inseq", _$_6cInSeq);
 #ifdef SKIP_ASM
