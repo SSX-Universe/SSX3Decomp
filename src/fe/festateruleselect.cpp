@@ -1,5 +1,8 @@
 #include "common.h"
 #include "fe/festateruleselect.h"
+#include "ui/uistate.h"
+#include "ui/uithing.h"
+#include "ui/uipair.h"
 #include "ui/uitext.h"
 #include "ui/uimenu.h"
 #include "ui/uilistbox.h"
@@ -26,11 +29,24 @@ INCLUDE_RODATA("fe/festateruleselect", D_0045FB20);
 
 INCLUDE_ASM("fe/festateruleselect", cFEStateRuleSelect_onCreateScreen);
 
-INCLUDE_ASM("fe/festateruleselect", func_00191C48);
+INCLUDE_ASM("fe/festateruleselect", onGainFocus__18cFEStateRuleSelectP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateRuleSelect::onGainFocus(cUIState* state)
+{
+    cUIState::onGainFocus(state);
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", func_00191C68);
 
-INCLUDE_ASM("fe/festateruleselect", func_00191E08);
+INCLUDE_ASM("fe/festateruleselect", onWidgetPair__18cFEStateRuleSelectP7cUIPairUi);
+#ifdef SKIP_ASM
+int cFEStateRuleSelect::onWidgetPair(cUIPair* pair, unsigned int message)
+{
+    // cUIPair is a widget; ui/uipair.h doesn't declare its base yet.
+    return reinterpret_cast<cUIThing*>(pair)->getHashName() == GetHashValue32("0") ? 0x101 : 0x100;
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", func_00191E48);
 
@@ -42,21 +58,74 @@ INCLUDE_ASM("fe/festateruleselect", func_00192380);
 
 INCLUDE_ASM("fe/festateruleselect", func_00192488);
 
-INCLUDE_ASM("fe/festateruleselect", func_001926F0);
+INCLUDE_ASM("fe/festateruleselect", __19cBraggingRightsMenu);
+#ifdef SKIP_ASM
+cBraggingRightsMenu::cBraggingRightsMenu()
+{
+    for (int i = 0; i < 8; i++) {
+        mpListBox[i] = 0;
+    }
+    mpPlayerMenu = 0;
+    mcItemEnableFlag = 0;
+    mbConfirmed = false;
+    mpGroup = 0;
+}
+#endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00192740);
+INCLUDE_ASM("fe/festateruleselect", setConfirmed__19cBraggingRightsMenub);
+#ifdef SKIP_ASM
+void cBraggingRightsMenu::setConfirmed(bool confirmed)
+{
+    mbConfirmed = confirmed;
+    for (int i = 0; i < 8; i++) {
+        if (mpListBox[i]) {
+            mpListBox[i]->setStatic(confirmed);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", func_001927B0);
 
-INCLUDE_ASM("fe/festateruleselect", func_00192918);
+INCLUDE_ASM("fe/festateruleselect", findListBoxP__19cBraggingRightsMenuP10cUIListBox);
+#ifdef SKIP_ASM
+int cBraggingRightsMenu::findListBoxP(cUIListBox* listBox)
+{
+    for (int i = 0; i < 8; i++) {
+        if (mpListBox[i] == listBox) {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00192948);
+INCLUDE_ASM("fe/festateruleselect", isItemEnable__19cBraggingRightsMenui);
+#ifdef SKIP_ASM
+bool cBraggingRightsMenu::isItemEnable(int item)
+{
+    return (mcItemEnableFlag & static_cast<signed char>(1 << item)) != 0;
+}
+#endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00192968);
+INCLUDE_ASM("fe/festateruleselect", setEnableFlag__19cBraggingRightsMenui);
+#ifdef SKIP_ASM
+void cBraggingRightsMenu::setEnableFlag(int flag)
+{
+    mcItemEnableFlag = flag;
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", func_00192970);
 
-INCLUDE_ASM("fe/festateruleselect", func_00192D00);
+INCLUDE_ASM("fe/festateruleselect", __22cFEStateBraggingRightsP9cUIEngine);
+#ifdef SKIP_ASM
+cFEStateBraggingRights::cFEStateBraggingRights(cUIEngine* engine) : cFEStateNet(engine, 0)
+{
+    setHashName(0x14);
+    Unknown738 = 0;
+}
+#endif
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FBC8);
 
@@ -94,9 +163,21 @@ INCLUDE_RODATA("fe/festateruleselect", D_0045FD08);
 
 INCLUDE_ASM("fe/festateruleselect", cFEStateBraggingRights_onCreateScreen);
 
-INCLUDE_ASM("fe/festateruleselect", func_00193310);
+INCLUDE_ASM("fe/festateruleselect", onGainTransition__22cFEStateBraggingRightsb);
+#ifdef SKIP_ASM
+bool cFEStateBraggingRights::onGainTransition(bool gained)
+{
+    return false;
+}
+#endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00193318);
+INCLUDE_ASM("fe/festateruleselect", onRender2D__22cFEStateBraggingRights);
+#ifdef SKIP_ASM
+void cFEStateBraggingRights::onRender2D()
+{
+    cUIState::onRender2D();
+}
+#endif
 
 INCLUDE_ASM("fe/festateruleselect", func_00193338);
 
@@ -201,9 +282,32 @@ INCLUDE_ASM("fe/festateruleselect", func_00193F38);
 
 INCLUDE_ASM("fe/festateruleselect", func_00194080);
 
-INCLUDE_ASM("fe/festateruleselect", func_00194138);
+INCLUDE_ASM("fe/festateruleselect", handleEvent__22cFEStateBraggingRightsiPv);
+#ifdef SKIP_ASM
+int cFEStateBraggingRights::handleEvent(int event, void* data)
+{
+    bool online = D_004A1A70 == 1;
+    if (online) {
+        return cFEStateNet::handleEvent(event, data);
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("fe/festateruleselect", func_00194168);
+INCLUDE_ASM("fe/festateruleselect", onPopupEvent__22cFEStateBraggingRightsP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateBraggingRights::onPopupEvent(cUIState* state, unsigned int event)
+{
+    bool online = D_004A1A70 == 1;
+    if (online) {
+        if (state->miMiscData == 0x838) {
+            func_00194440(state, event);
+        } else {
+            cFEStateNet::onPopupEvent(state, event);
+        }
+    }
+}
+#endif
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FF10);
 
@@ -211,5 +315,5 @@ INCLUDE_RODATA("fe/festateruleselect", D_0045FF28);
 
 INCLUDE_ASM("fe/festateruleselect", func_001941B0);
 
-INCLUDE_ASM("fe/festateruleselect", func_00194440);
+INCLUDE_ASM("fe/festateruleselect", func_00194440__22cFEStateBraggingRightsP8cUIStateUi);
 
