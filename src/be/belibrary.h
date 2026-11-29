@@ -387,13 +387,31 @@ struct tBEGrabPointsDB { // size 0x8
     /* 0x4 */ int pointsPerSec;
 };
 
-// The network game's settings (PSP name; the PSP's is 0x330 bytes). Size 0x4B0 on the PS2; its members
-// aren't laid out yet.
+// A 0xAC-byte record the network settings hold two of (no source name; its fields aren't known).
+struct tUnknownNetworkRecord {
+    /* 0x00 */ int Unknown00[0x2B];
+};
+
+// The network game's settings (PSP name; the PSP's is 0x330 bytes). Size 0x4B0 on the PS2. The PS2's bools
+// are words; the members from nPlayerID to strPassword are at their PSP offsets.
 struct tBENetworkDB {
     /* 0x000 */ bool bIsNetworkGame;
     /* 0x004 */ bool bIsRankedGame;
     /* 0x008 */ bool bIsHost; // cBENetworkInterface::getIsHost reads it
-    /* 0x00C */ int Unknown00C[0x129];
+    /* 0x00C */ int iPort;
+    /* 0x010 */ float fLatency;
+    /* 0x014 */ char Unknown014[0x200];
+    /* 0x214 */ int nPlayerID;
+    /* 0x218 */ char strHostName[120];
+    /* 0x290 */ char strGameName[120];
+    /* 0x308 */ char strPassword[30];
+    /* 0x328 */ int Unknown328;
+    /* 0x32C */ int Unknown32C;
+    /* 0x330 */ tUnknownNetworkRecord Unknown330;
+    /* 0x3DC */ tUnknownNetworkRecord Unknown3DC;
+    /* 0x488 */ char Unknown488[0x10];
+    /* 0x498 */ char Unknown498[0x10];
+    /* 0x4A8 */ unsigned char oppCharacterAttributes[7];
 };
 
 // One entry of a high score table (PSP names; the PS2 name field is 12 bytes, 24 on the PSP). Size 0x14.
