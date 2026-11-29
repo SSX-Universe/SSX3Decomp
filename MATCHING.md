@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,919 | 32.56% |
+| Matching | 4,929 | 32.63% |
 | Partial | 57 | 0.38% |
-| Not started | 10,131 | 67.06% |
+| Not started | 10,121 | 67.00% |
 | **Total** | **15,107** | |
 
-Code matched: 599,512 of 3,330,556 bytes (18.00%).
+Code matched: 600,432 of 3,330,556 bytes (18.03%).
 
 ## Per-file summary
 
@@ -27,7 +27,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 155 | 0 | 18 | 173 |
 | `scripter/ssxscriptengine` | 122 | 2 | 48 | 172 |
 | `main/memcard` | 101 | 1 | 18 | 120 |
-| `inseq/inseq` | 99 | 1 | 27 | 127 |
+| `inseq/inseq` | 100 | 1 | 26 | 127 |
 | `wscript/wscriptman` | 87 | 1 | 21 | 109 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
@@ -60,11 +60,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/sectionman` | 27 | 3 | 1 | 31 |
 | `fe/ovstatemap` | 29 | 0 | 30 | 59 |
 | `path/pathsys` | 29 | 0 | 13 | 42 |
+| `camera/script/scriptcontroller` | 26 | 2 | 70 | 98 |
 | `object/objnode` | 28 | 0 | 1 | 29 |
 | `replay/frame` | 28 | 0 | 6 | 34 |
 | `sound/ssxAudio` | 28 | 0 | 55 | 83 |
 | `ui/uiscreen` | 28 | 0 | 10 | 38 |
-| `camera/script/scriptcontroller` | 25 | 2 | 71 | 98 |
 | `fe/festatebigradio` | 23 | 3 | 8 | 34 |
 | `main/game` | 26 | 0 | 11 | 37 |
 | `bx/dlmall` | 25 | 0 | 6 | 31 |
@@ -131,6 +131,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamestate` | 11 | 0 | 10 | 21 |
 | `object/animnode` | 10 | 1 | 3 | 14 |
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
+| `sound/monitor` | 11 | 0 | 1 | 12 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
 | `ai/riderhandler` | 10 | 0 | 8 | 18 |
 | `be/belibrary` | 10 | 0 | 4 | 14 |
@@ -206,7 +207,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/uvscrollmodifier` | 5 | 0 | 0 | 5 |
 | `render/screentint` | 5 | 0 | 0 | 5 |
 | `sound/asyncsys` | 5 | 0 | 3 | 8 |
-| `sound/monitor` | 5 | 0 | 7 | 12 |
 | `sound/soundsys` | 5 | 0 | 0 | 5 |
 | `sound/streamsys` | 5 | 0 | 24 | 29 |
 | `visualfx/aivisualeffectsman` | 5 | 0 | 0 | 5 |
@@ -952,6 +952,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0029E568` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0029E570` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002AD810` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002ADC10` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_002ADC30` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002ADCA0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002B6A68` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2200` | 1 | 0 | 0 | 1 |
@@ -15747,11 +15749,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_002ADC10`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMonitor::MONITOR_Update` | Matching | 100.00% | 32 |
 
 ### `_Unknown/func_002ADC30`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cMonitor::func_002ADC30(int)` | Matching | 96.43% | 112 |
 
 ### `_Unknown/func_002ADCA0`
 
@@ -26017,13 +26027,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/script/scriptcontroller`
 
-25 matching, 2 partial, 71 not started (98 total)
+26 matching, 2 partial, 70 not started (98 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00167E18()` | Matching | 100.00% | 8 |
 | `func_00167E20()` | Matching | 100.00% | 8 |
 | `func_00167E28()` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::getTargetPos` | Matching | 100.00% | 24 |
 | `func_00167E58()` | Matching | 100.00% | 8 |
 | `func_00167E60()` | Matching | 100.00% | 8 |
 | `func_00167E90()` | Matching | 100.00% | 8 |
@@ -26957,7 +26968,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inseq/inseq`
 
-99 matching, 1 partial, 27 not started (127 total)
+100 matching, 1 partial, 26 not started (127 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26996,6 +27007,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerMain::Stop` | Matching | 100.00% | 208 |
 | `cScriptPlayerMain::Pause` | Matching | 100.00% | 32 |
 | `cScriptPlayerMain::Resume` | Matching | 100.00% | 40 |
+| `cScriptPlayerMain::UpdateFrame` | Matching | 100.00% | 480 |
 | `cScriptPlayerMain::GetHeader(char const *)` | Matching | 100.00% | 32 |
 | `cScriptPlayerMain::GetProjectID(char const *)` | Matching | 100.00% | 8 |
 | `cScriptPlayerMain::GetDataSize(char const *)` | Matching | 100.00% | 8 |
@@ -29463,15 +29475,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/monitor`
 
-5 matching, 0 partial, 7 not started (12 total)
+11 matching, 0 partial, 1 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMonitorInstance::Create(int, int (cController::*)(cController &, cMonitorInstance *), void *, int, int, int, int)` | Matching | 100.00% | 168 |
+| `cMonitorInstance::IsFree` | Matching | 100.00% | 16 |
+| `cMonitorInstance::Reset` | Matching | 100.00% | 48 |
+| `cMonitorInstance::Disable` | Matching | 100.00% | 8 |
 | `cMonitor::MONITOR_BeginMonitoring` | Matching | 100.00% | 32 |
 | `cMonitor::cMonitor(int, eSOUNDDEF_MODE)` | Matching | 99.75% | 256 |
 | `MONITOR_Callback()` | Matching | 91.58% | 48 |
 | `cMonitorInstance::~cMonitorInstance(void)` | Matching | 90.00% | 40 |
 | `cMonitorInstance::cMonitorInstance(void)` | Matching | 83.33% | 24 |
+| `cMonitorInstance::CountReset(int)` | Matching | 75.00% | 16 |
+| `cMonitorInstance::Enable` | Matching | 75.00% | 16 |
 
 ### `sound/musicsys`
 
