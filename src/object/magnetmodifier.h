@@ -32,6 +32,7 @@ public:
     virtual float getRadius() const;
     virtual int getTransformType() const;
     virtual bool runCollide(int index);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x60 */ t4Matrix Transform;
     /* 0xA0 */ tInstanceRecord* Instance;
