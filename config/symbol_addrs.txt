@@ -3225,6 +3225,7 @@ func_002ADF58__Fv = 0x002ADF58; //type:func
 SndRand__9cSoundSys = 0x002ADF60; //type:func
 SetMode__9cSoundSys14eSOUNDDEF_MODE = 0x002ADF80; //type:func
 func_002B11B0__FPvi = 0x002B11B0; //type:func
+func_002B2488__19tUnknownMusicStream = 0x002B2488; //type:func
 func_002B2850__19tUnknownMusicStreamP9cMusicSys = 0x002B2850; //type:func
 func_002B3A98__FPv = 0x002B3A98; //type:func
 func_002B4060__Fv = 0x002B4060; //type:func
