@@ -1759,15 +1759,13 @@ void cMCOverlayManager::ManagerStart()
 
 INCLUDE_ASM("main/memcard", OnHighlightNextDevice__17cMCOverlayManager);
 #ifdef SKIP_ASM
-// 97.44%: early-return epilogue placement; see docs/problematic_functions.md.
 void cMCOverlayManager::OnHighlightNextDevice()
 {
+    int device = mSelectedDevice;
     if (mMaxDevices == -1)
     {
         return;
     }
-
-    int device = mSelectedDevice;
     for (;;)
     {
         if (device < mMaxDevices - 1)
@@ -1810,15 +1808,13 @@ void cMCOverlayManager::OnHighlightNextDevice()
 
 INCLUDE_ASM("main/memcard", OnHighlightPrevDevice__17cMCOverlayManager);
 #ifdef SKIP_ASM
-// 93.59%: loop entry block placement; see docs/problematic_functions.md.
 void cMCOverlayManager::OnHighlightPrevDevice()
 {
+    int device = mSelectedDevice;
     if (mMaxDevices == -1)
     {
         return;
     }
-
-    int device = mSelectedDevice;
     for (;;)
     {
         if (device > 0)
