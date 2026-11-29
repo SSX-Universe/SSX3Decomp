@@ -185,7 +185,7 @@ INCLUDE_ASM("online/lobbyman", func_0025E420);
 
 INCLUDE_ASM("online/lobbyman", onPlayerFound__8LobbyManP12LobbyApiMsgT);
 
-INCLUDE_ASM("online/lobbyman", func_0025E6D0);
+INCLUDE_ASM("online/lobbyman", func_0025E6D0__8LobbyManPCc);
 
 INCLUDE_ASM("online/lobbyman", onQuickMatchResponse__8LobbyManP12LobbyApiMsgT);
 
@@ -235,7 +235,7 @@ INCLUDE_ASM("online/lobbyman", func_0025FA48);
 
 INCLUDE_ASM("online/lobbyman", func_0025FAD0);
 
-INCLUDE_ASM("online/lobbyman", func_0025FB58);
+INCLUDE_ASM("online/lobbyman", func_0025FB58__8LobbyManPCci);
 
 INCLUDE_ASM("online/lobbyman", func_0025FB80);
 
@@ -451,7 +451,7 @@ INCLUDE_ASM("online/lobbyman", func_00265688);
 
 INCLUDE_ASM("online/lobbyman", func_00265700);
 
-INCLUDE_ASM("online/lobbyman", func_00265768);
+INCLUDE_ASM("online/lobbyman", func_00265768__Fii);
 
 INCLUDE_RODATA("online/lobbyman", D_00480610);
 

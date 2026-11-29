@@ -76,6 +76,8 @@ public:
     void func_0025B9C8(tUnknownNetAccount* account); // unnamed; submits the account
     void func_0025A6F8(); // unnamed
     void func_0025AA98(); // unnamed; called while LobbyApi is set
+    void func_0025E6D0(const char* name); // unnamed
+    void func_0025FB58(const char* name, int ctrl); // unnamed
     const char* func_0025DA90(); // Unknown84 when the lobby API is up and it is not empty, else 0 (unnamed)
     void onincomingmsg(LobbyApiMsgT* msg);
     void onuserlistupdate(LobbyApiMsgT* msg);
@@ -119,9 +121,12 @@ public:
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ char Unknown10[0x44];
     /* 0x54 */ LobbyApiRefT* LobbyApi;
-    /* 0x58 */ char Unknown58[0x2C];
+    /* 0x58 */ char Unknown58[0x28];
+    /* 0x80 */ int Unknown80;
     /* 0x84 */ char* Unknown84;
-    /* 0x88 */ char Unknown88[0x1D8];
+    /* 0x88 */ char Unknown88[0x10];
+    /* 0x98 */ const char* Unknown98; // the buddy presence text of the online screens
+    /* 0x9C */ char Unknown9C[0x1C4];
     /* 0x260 */ tUnknownNetAccount Unknown260;
     /* 0x2B0 */ tUnknownNetAccount Unknown2B0; // size of the instance is 0x300
 };
