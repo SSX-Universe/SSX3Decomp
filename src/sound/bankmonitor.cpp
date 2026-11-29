@@ -438,6 +438,16 @@ void cBankMonitor::BANKMONITOR_Pause()
 #endif
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Resume__12cBankMonitor);
+#ifdef SKIP_ASM
+// Resumes every instance and clears the pause flag.
+void cBankMonitor::BANKMONITOR_Resume()
+{
+    for (int i = 0; i < 64; i++) {
+        mBankMonitorInstance[i].Resume();
+    }
+    mPaused = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", func_002AD358);
 
