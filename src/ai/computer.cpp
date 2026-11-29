@@ -19,6 +19,7 @@
 #include "replay/frameptr.h"
 #include "be/beintnewrace.h"
 #include "be/be.h"
+#include "be/beintstat.h"
 #include "be/beintreward.h"
 #include "be/beintbagt.h"
 #include "ai/rideranim.h"
@@ -694,6 +695,39 @@ void cRider::flagEventReaction(eReactionType type, float delay)
 #endif
 
 INCLUDE_ASM("ai/computer", flagEventBoostPowerUp__6cRiderfi);
+#ifdef SKIP_ASM
+// Fills (or drains) the boost bar from an allowed source. Filling it with ubers allowed starts the uber state.
+void cRider::flagEventBoostPowerUp(float amount, int source)
+{
+    if (mBoostMode == 3) {
+        return;
+    }
+    if (amount == 0.0f) {
+        return;
+    }
+    if (amount > 0.0f) {
+        static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))->getTrickAttrib(AIIndex, mForcedAttribLevel);
+        if ((source & mAllowedBoostPowerSources) == 0) {
+            return;
+        }
+    }
+    cAudioInterface::bxAudio()->BoostBar(this, BoostPowerBar, amount);
+    BoostPowerBar = bracket(0.0f, BoostPowerBar + amount, 1.0f);
+    if (BoostPowerBar == 1.0f && amount > 0.0f && UbersAllowed) {
+        if (UberStateSec == 0.0f) {
+            flagEventReaction(kREACT_UberOn, 0.0f);
+        }
+        if (UberState <= eUS_None) {
+            UberState = static_cast<eUberState>(UberState + 1);
+        }
+        if (UberState >= eUS_UberCapable && UberState <= eUS_SuperUberFour) {
+            UberStateSec = UberStateSec >? 20.0f; // g++ max operator; fMax doesn't match here
+        }
+    } else if (amount < 0.0f && UberState < eUS_SuperUberMax) {
+        UberStateSec = 0.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/computer", flagEventBump__6cRiderP6cRider);
 #ifdef SKIP_ASM

@@ -54,6 +54,7 @@ class cSSXAudio {
 public:
     void PlayIconSound(eIconType type, cRider* rider, float volume);
     void Lift(cRider* rider);
+    void BoostBar(cRider* rider, float bar, float amount);
     void Avalanche(bool active);
     bool GetSFXPaused() const { return mSFXPaused; }
     void SwapBankStopped(char* swapString); // does nothing on the PS2

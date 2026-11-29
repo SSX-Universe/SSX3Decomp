@@ -3207,6 +3207,7 @@ func_002997B8__9cSSXAudioP6cRider = 0x002997B8; //type:func
 UberRailDeny__9cSSXAudioP6cRider = 0x00299B70; //type:func
 PlayerResetEvent__9cSSXAudioP6cRider = 0x0029A220; //type:func
 func_0029A7D8__9cSSXAudioP6cRideri = 0x0029A7D8; //type:func
+BoostBar__9cSSXAudioP6cRiderff = 0x0029AB08; //type:func
 func_0029B0E0__9cSSXAudioP6cRider = 0x0029B0E0; //type:func
 EndUberSpin__9cSSXAudioP6cRider = 0x0029B3C0; //type:func
 func_0029B430__9cSSXAudioP6cRiderii = 0x0029B430; //type:func
