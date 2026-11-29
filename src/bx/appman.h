@@ -51,6 +51,7 @@ public:
     void setNextModule(cAppModule* module);
     void checkHalt();
     void wakeup();
+    unsigned int getCurrentThreadId();
     static cAppMan* getAppMan();
     int getTick() { return Tick; }
     int getTimerHz() { return TimerHz; }
