@@ -157,6 +157,7 @@ public:
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+    virtual bool onGainTransition(bool bFirstTime);
     virtual bool onLoseTransition();
     virtual void onUpdate();
     virtual void onRender2D();
@@ -226,7 +227,9 @@ public:
     /* 0x088 */ cUIThing* mpTextBoxPair; // PSP cUIPair
     /* 0x08C */ cUIThing* mpEnterBoxBackground; // PSP cUIVector
     /* 0x090 */ cUIText* mpOptions[5];
-    /* 0x0A4 */ char Unknown0A4[0x14];
+    /* 0x0A4 */ int miGainTransistionCount;
+    /* 0x0A8 */ int miStartFrame;
+    /* 0x0AC */ t3Vector mvAnimateIncrement;
     /* 0x0B8 */ bool mbNoEntryOnNext;
     /* 0x0BC */ cPopupInfo info;
     /* 0x188 */ t3Vector mvPosBackWhite; // PSP 0x180

@@ -18,6 +18,9 @@
 #include <stdio.h>
 #include "ustr.h"
 
+// "Start", in retail small data (shared, so not a literal here).
+extern const char D_004A1C48[];
+
 INCLUDE_ASM("fe/fepopup", func_001C5780);
 
 INCLUDE_ASM("fe/fepopup", func_001C57A0);
@@ -105,6 +108,53 @@ void cScreenPopup::onGainFocus(cUIState* previous)
 #endif
 
 INCLUDE_ASM("fe/fepopup", onGainTransition__12cScreenPopupb);
+#ifdef SKIP_ASM
+// Runs the opening transition. The first call lays the popup out at a fifth of its size; a blue background then
+// grows to mvCurrentScale over miStartFrame frames (the screen's "Start" label, else 25). Returns true when done.
+bool cScreenPopup::onGainTransition(bool bFirstTime)
+{
+    if (bFirstTime) {
+        t3Vector start;
+        start.x = 0.2f;
+        start.y = 0.2f;
+        start.z = 1.0f;
+        mbFirstGainTran = true;
+        initScreenPopup(&info);
+        scaleBackground(start);
+        if (meBackgroundType == 1) {
+            SetTextObjectsAlpha(0.0f);
+        }
+        unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32(D_004A1C48));
+        if (frame != 0xFFFF) {
+            miStartFrame = frame;
+        } else {
+            miStartFrame = 25;
+        }
+        if (miStartFrame == 1) {
+            miStartFrame = 2;
+        }
+        miGainTransistionCount = 1;
+        mvAnimateIncrement.x = (mvCurrentScale.x - 0.2f) / (float)(miStartFrame - 1);
+        mvAnimateIncrement.y = (mvCurrentScale.y - 0.2f) / (float)(miStartFrame - 1);
+    }
+    if (meBackgroundType == 1) {
+        float step = (float)miGainTransistionCount;
+        t3Vector pos;
+        mpBackGroundSmall->getPosition(pos);
+        t3Vector scale;
+        scale.x = step * mvAnimateIncrement.x + 0.2f;
+        scale.y = step * mvAnimateIncrement.y + 0.2f;
+        scaleBackground(scale);
+        if (miGainTransistionCount < miStartFrame) {
+            miGainTransistionCount++;
+            return false;
+        }
+    } else {
+        scaleBackground(mvCurrentScale);
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("fe/fepopup", onLoseTransition__12cScreenPopup);
 #ifdef SKIP_ASM
