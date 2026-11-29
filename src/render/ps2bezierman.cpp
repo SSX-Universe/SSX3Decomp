@@ -1,7 +1,7 @@
 #include "common.h"
 #include "render/ps2bezierman.h"
 
-INCLUDE_ASM("render/ps2bezierman", func_0038AF30);
+INCLUDE_ASM("render/ps2bezierman", Init__13cPS2BezierMan);
 
 INCLUDE_ASM("render/ps2bezierman", Purge__13cPS2BezierMan);
 #ifdef SKIP_ASM

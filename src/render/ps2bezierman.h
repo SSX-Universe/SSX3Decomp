@@ -9,12 +9,21 @@ struct tUnknownVifCacheEntry {
     char Unknown00[0x100];
 };
 
+// An element with an empty constructor: retail keeps the set-up of a two-element constructor loop in
+// cPS2BezierMan's constructor. Which member holds the pair isn't known.
+struct tUnknownBezierElement {
+    tUnknownBezierElement() {}
+
+    char Unknown0[0x4];
+};
+
 // The PS2 patch renderer (the PSP's cPSPBezierMan). Size 0x9C90. Only the members used by decompiled code are
 // declared.
 class cPS2BezierMan : public cBezierMan {
 public:
     cPS2BezierMan();
     virtual ~cPS2BezierMan();
+    virtual void Init();
     virtual void Purge();
     virtual void Reset();
     virtual void SetNearLOD(float lod);
@@ -40,7 +49,8 @@ public:
     /* 0x034C */ bool mLightMapsEnabled;
     /* 0x0350 */ bool mShadowsEnabled;
     /* 0x0354 */ int mLmapStart;
-    /* 0x0358 */ char Unknown358[0xE8];
+    /* 0x0358 */ tUnknownBezierElement Unknown358[2];
+    /* 0x0360 */ char Unknown360[0xE0];
     // Three buffers that Purge frees; their element types aren't known.
     /* 0x0440 */ char* Unknown440;
     /* 0x0444 */ char* Unknown444;

@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,608 | 37.12% |
+| Matching | 5,610 | 37.14% |
 | Partial | 62 | 0.41% |
-| Not started | 9,437 | 62.47% |
+| Not started | 9,435 | 62.45% |
 | **Total** | **15,107** | |
 
-Code matched: 650,192 of 3,330,556 bytes (19.52%).
+Code matched: 650,296 of 3,330,556 bytes (19.53%).
 
 ## Per-file summary
 
@@ -546,6 +546,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cObjNode_renderModel` | 1 | 0 | 0 | 1 |
 | `_Unknown/cObjNode_writeToReplayFrame` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2BezierMan_GetVifCache` | 1 | 0 | 0 | 1 |
+| `_Unknown/cPS2BezierMan_ctor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2DeferManager_Find` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2GraphicsMan_GS_ID` | 1 | 0 | 0 | 1 |
 | `_Unknown/cPS2GraphicsMan_GS_Revision` | 1 | 0 | 0 | 1 |
@@ -1176,6 +1177,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00361D90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00361F90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00369FF0` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_00374C90` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00374CA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00375A00` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0038AE28` | 1 | 0 | 0 | 1 |
@@ -3935,7 +3937,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cPS2BezierMan_ctor`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2BezierMan::cPS2BezierMan(void)` | Matching | 95.00% | 80 |
 
 ### `_Unknown/cPS2DeferManager_Find`
 
@@ -21367,7 +21373,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00374C90`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBezierMan::cBezierMan(void)` | Matching | 98.17% | 24 |
 
 ### `_Unknown/func_00374CA8`
 
