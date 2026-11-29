@@ -65,6 +65,9 @@ public:
     // The direction of travel at a distance along the path.
     t4Vector getPathHeading(float distance);
 
+    // The position at a distance along the path (the PSP's second argument is a flag it may set).
+    t4Vector getPathPos(float distance, bool* flag) const;
+
     t4Vector getStart() const;
 
     // The sum of the segments' lengths.

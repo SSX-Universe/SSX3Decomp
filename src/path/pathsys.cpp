@@ -16,7 +16,7 @@ INCLUDE_ASM("path/pathsys", func_0026A9B0__C5cPathRC8t4Vector);
 
 INCLUDE_ASM("path/pathsys", func_0026AA80);
 
-INCLUDE_ASM("path/pathsys", func_0026AB20);
+INCLUDE_ASM("path/pathsys", getPathPos__C5cPathfPb);
 
 INCLUDE_ASM("path/pathsys", getLength__C5cPath);
 #ifdef SKIP_ASM
