@@ -28,6 +28,13 @@
 #include "fe/festatecharequip.h"
 #include <stdio.h>
 #include "ui/uiinput.h"
+#include "apt/aptfe.h"
+#include "fe/feboltfilemanager.h"
+#include "render/graphicsman.h"
+#include "shape.h"
+#include "ui/uiicon.h"
+#include "fe/fepopup.h"
+#include "be/beintecon.h"
 
 #ifdef SKIP_ASM
 extern cUISoundInterface D_004A5A58; // the silent default sound interface
@@ -83,9 +90,9 @@ int func_001CE6F0(int a, int b)
 
 INCLUDE_ASM("fe/festaterewards", setChallengeName);
 
-INCLUDE_ASM("fe/festaterewards", setChallengeStats);
+INCLUDE_ASM("fe/festaterewards", setChallengeStats__FP7cUITextiiiii);
 
-INCLUDE_ASM("fe/festaterewards", func_001CED90);
+INCLUDE_ASM("fe/festaterewards", func_001CED90__Fiiiii);
 
 INCLUDE_RODATA("fe/festaterewards", D_00466BB8);
 
@@ -146,9 +153,9 @@ void cFEStateRewardGalleryBase::onCreateScreen()
         mIcons[i].mID = -1;
     }
     mNumIcons = 0;
-    func_001D0180();
+    loadRewards();
     if (((mLoadingState >> 3) & 1) == 0) {
-        func_001CFE60();
+        loadIcons();
     }
 }
 #endif
@@ -159,8 +166,8 @@ INCLUDE_ASM("fe/festaterewards", onUpdate__25cFEStateRewardGalleryBase);
 #ifdef SKIP_ASM
 void cFEStateRewardGalleryBase::onUpdate()
 {
-    func_001D0238();
-    func_001CFF10();
+    updateRewardsLoad();
+    updateIconsLoad();
     cUIState::onUpdate();
 }
 #endif
@@ -218,6 +225,27 @@ INCLUDE_RODATA("fe/festaterewards", D_00466F30);
 INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_onWidgetCreate);
 
 INCLUDE_ASM("fe/festaterewards", onPopupEvent__31cFEStateRewardGalleryCheatCharsP8cUIStateUi);
+#ifdef SKIP_ASM
+// Popup events 0x15 and 0x16; hash name 7 is the buy popup.
+void cFEStateRewardGalleryCheatChars::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    switch (event) {
+    case 0x15:
+        if (popup->getHashName() != 7) {
+            setVisible(false);
+        }
+        break;
+    case 0x16:
+        if (!isVisible()) {
+            setVisible(true);
+        }
+        if (popup->getHashName() == 7 && static_cast<cUIStateBuyPopup*>(popup)->mAccept) {
+            buyReward(mFirstVisibleRow * mMaxRewardColumns + mpSelected->getMiscData());
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", getIconID__25cFEStateRewardGalleryBasePCc);
 #ifdef SKIP_ASM
@@ -232,19 +260,129 @@ int cFEStateRewardGalleryBase::getIconID(const char* name)
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001CFE60__25cFEStateRewardGalleryBase);
+INCLUDE_ASM("fe/festaterewards", loadIcons__25cFEStateRewardGalleryBase);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryBase::loadIcons()
+{
+    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    if (getIconsFileName()) {
+        mIconsFileIndex = files->func_0019DA10(mCharID, getIconsFileName(), 9, 1, 0);
+        mLoadingState = (mLoadingState & ~8) | 4;
+    } else {
+        mLoadingState = (mLoadingState | 8) & ~4;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001CFF10__25cFEStateRewardGalleryBase);
+INCLUDE_ASM("fe/festaterewards", updateIconsLoad__25cFEStateRewardGalleryBase);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryBase::updateIconsLoad()
+{
+    if (((mLoadingState >> 3) & 1) == 0) {
+        tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+        if (files->func_0019E238(mCharID, mIconsFileIndex)) {
+            allocIcons(static_cast<tShapeFile*>(files->func_0019E2B0(mCharID, mIconsFileIndex)));
+            files->func_0019DC20(mCharID, mIconsFileIndex);
+            mIconsFileIndex = -1;
+            mLoadingState = (mLoadingState & ~4) | 8;
+            if ((mLoadingState >> 1) & 1) {
+                mpSelected = mpIcons[0][0];
+                updateList();
+                unknownSlot33(0);
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001CFFF8);
+INCLUDE_ASM("fe/festaterewards", allocIcons__25cFEStateRewardGalleryBaseP10tShapeFile);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryBase::allocIcons(tShapeFile* file)
+{
+    if (!file) {
+        mNumIcons = 0;
+    } else {
+        mNumIcons = file->ImageCount;
+        for (int i = 0; i < mNumIcons; i++) {
+            func_003B3D00(file, i, mIcons[i].mName);
+            mIcons[i].mName[4] = 0;
+            mIcons[i].mID = cGraphicsMan::TheGraphicsMan->AddTexture(
+                static_cast<SHAPE*>(INLINESHAPE_pointer(file, i)), mIcons[i].mName, static_cast<eGMTexLockType>(0),
+                true, -1);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D00C0);
+INCLUDE_ASM("fe/festaterewards", purgeIcons__25cFEStateRewardGalleryBase);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryBase::purgeIcons()
+{
+    for (int i = 0; i < mNumIcons; i++) {
+        if (mIcons[i].mID >= 0) {
+            cGraphicsMan::TheGraphicsMan->RemoveTexture(mIcons[i].mID);
+        }
+        mIcons[i].mID = -1;
+        mIcons[i].mName[0] = 0;
+    }
+    if (mIconsFileIndex >= 0) {
+        SSXApp->m_pAptFE->mBoltFiles.func_0019DC20(mCharID, mIconsFileIndex);
+        mIconsFileIndex = -1;
+    }
+    mLoadingState &= ~8;
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D0180__25cFEStateRewardGalleryBase);
+INCLUDE_ASM("fe/festaterewards", loadRewards__25cFEStateRewardGalleryBase);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryBase::loadRewards()
+{
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    if (!reward->isRewardsLoaded()) {
+        mLoadingState = (mLoadingState & ~2) | 1;
+        reward->loadRewards();
+    } else {
+        mLoadingState = (mLoadingState & ~1) | 2;
+        allocRewards();
+        mNumRows = (mNumTotalRewards + mMaxRewardColumns - 1) / mMaxRewardColumns;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D0238__25cFEStateRewardGalleryBase);
+INCLUDE_ASM("fe/festaterewards", updateRewardsLoad__25cFEStateRewardGalleryBase);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryBase::updateRewardsLoad()
+{
+    if (((mLoadingState >> 1) & 1) == 0) {
+        cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+        if (reward->isRewardsLoaded()) {
+            mLoadingState = (mLoadingState & ~1) | 2;
+            allocRewards();
+            mNumRows = (mNumTotalRewards + mMaxRewardColumns - 1) / mMaxRewardColumns;
+            if ((mLoadingState >> 3) & 1) {
+                mpSelected = mpIcons[0][0];
+                updateList();
+                unknownSlot33(0);
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D0320);
+INCLUDE_ASM("fe/festaterewards", buyReward__25cFEStateRewardGalleryBasei);
+#ifdef SKIP_ASM
+void cFEStateRewardGalleryBase::buyReward(int index)
+{
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    reward->buyReward(mUserNum, mCharID, mRewardType, index, true);
+    cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
+    mMoney = econ->getMoney(mUserNum, static_cast<eBECharacters>(mCharID));
+    unknownSlot42();
+    unknownSlot33(index);
+    updateAvailableCash();
+    unknownSlot45();
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", showReward__25cFEStateRewardGalleryBase);
 #ifdef SKIP_ASM
@@ -293,10 +431,10 @@ INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_updateHelpText);
 
 INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_updateRow);
 
-INCLUDE_ASM("fe/festaterewards", unknownSlot40__25cFEStateRewardGalleryBase);
+INCLUDE_ASM("fe/festaterewards", updateList__25cFEStateRewardGalleryBase);
 #ifdef SKIP_ASM
 // Redraws every visible row and the counters.
-void cFEStateRewardGalleryBase::unknownSlot40()
+void cFEStateRewardGalleryBase::updateList()
 {
     for (int i = 0; i < mMaxRewardRows; i++) {
         unknownSlot39(i);
@@ -304,16 +442,16 @@ void cFEStateRewardGalleryBase::unknownSlot40()
     updateArrows();
     unknownSlot45();
     updateCounter();
-    unknownSlot41();
+    updatePageNumber();
     unknownSlot42();
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D0BC8__25cFEStateRewardGalleryBase);
+INCLUDE_ASM("fe/festaterewards", updatePageNumber__25cFEStateRewardGalleryBase);
 #ifdef SKIP_ASM
 // Writes the "page x of y" line (blank without the localised format) and shows the shoulder button prompts
 // when there is more than one page.
-void cFEStateRewardGalleryBase::func_001D0BC8()
+void cFEStateRewardGalleryBase::updatePageNumber()
 {
     if (mpPageNumberText) {
         cUILocaleInterface* locale = mpScreen->getEngine()->getLocaleInterface();
@@ -719,7 +857,7 @@ const cTextureElement* cFEStateRewardGalleryCheatChars::getTextureElement(int in
 INCLUDE_ASM("fe/festaterewards", __21cFEStatePreviewRewardP9cUIEngineP8cUIStatec);
 #ifdef SKIP_ASM
 cFEStatePreviewReward::cFEStatePreviewReward(cUIEngine* engine, cUIState* parentState, char userNum)
-    : cUIState(engine, parentState)
+    : cFEState(engine, parentState)
 {
     mHashName = 48;
     mUserNum = userNum;
@@ -738,7 +876,20 @@ cFEStatePreviewReward::cFEStatePreviewReward(cUIEngine* engine, cUIState* parent
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1B68);
+INCLUDE_ASM("fe/festaterewards", _$_21cFEStatePreviewReward);
+#ifdef SKIP_ASM
+cFEStatePreviewReward::~cFEStatePreviewReward()
+{
+    if (mTextureID >= 0) {
+        cGraphicsMan::TheGraphicsMan->RemoveTexture(mTextureID);
+    }
+    if (mTextureFileIndex >= 0) {
+        SSXApp->m_pAptFE->mBoltFiles.func_0019DC20(mCharID, mTextureFileIndex);
+    }
+    mTextureFileIndex = -1;
+    mTextureID = -1;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onCreateScreen__21cFEStatePreviewReward);
 #ifdef SKIP_ASM
@@ -825,13 +976,35 @@ INCLUDE_ASM("fe/festaterewards", onUpdate__21cFEStatePreviewReward);
 void cFEStatePreviewReward::onUpdate()
 {
     if (mTextureFileIndex >= 0) {
-        func_001D2198();
+        updateTextureLoad();
     }
     cUIState::onUpdate();
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D1FF0);
+INCLUDE_ASM("fe/festaterewards", onInputBegin__21cFEStatePreviewRewardP8cUIInput);
+#ifdef SKIP_ASM
+bool cFEStatePreviewReward::onInputBegin(cUIInput* input)
+{
+    if (input->isPrevious()) {
+        // cUIEngine::getSoundInterface() in the PSP build: the UI's sounds, or a silent default
+        cUIEngine* engine = getEngine();
+        cUISoundInterface* sound = engine->mpSound ? engine->mpSound : &D_004A5A58;
+        if (sound) {
+            sound->playSound(3);
+        }
+        for (int i = 0; i < 3; i++) {
+            if (mpIcon[i]) {
+                mpIcon[i]->setVisible(false);
+            }
+        }
+        mpScreen->playFrame(mpScreen->getFrameByLabel(GetHashValue32("TransitionOut")), cUIThread::kTHREAD_NORMAL);
+        getEngine()->getStateStack()->pop(1);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", setReward__21cFEStatePreviewRewardiPCv);
 #ifdef SKIP_ASM
@@ -843,24 +1016,59 @@ void cFEStatePreviewReward::setReward(int rewardType, const void* reward)
     mpReward = reward;
     switch (rewardType) {
     case 3:
-        func_001D2150(static_cast<const tPosterInfo*>(reward)->mpTextureFileName);
+        loadTexture(static_cast<const tPosterInfo*>(reward)->mpTextureFileName);
         break;
     case 4:
-        func_001D2150(static_cast<const tTradingCardInfo*>(reward)->mpTextureFileName);
+        loadTexture(static_cast<const tTradingCardInfo*>(reward)->mpTextureFileName);
         break;
     case 5:
-        func_001D2150(static_cast<const tConceptArtInfo*>(reward)->mpTextureFileName);
+        loadTexture(static_cast<const tConceptArtInfo*>(reward)->mpTextureFileName);
         break;
     case 7:
-        func_001D2150(static_cast<const tToyInfo*>(reward)->mpTextureFileName);
+        loadTexture(static_cast<const tToyInfo*>(reward)->mpTextureFileName);
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D2150__21cFEStatePreviewRewardPCc);
+INCLUDE_ASM("fe/festaterewards", loadTexture__21cFEStatePreviewRewardPCc);
+#ifdef SKIP_ASM
+void cFEStatePreviewReward::loadTexture(const char* textureFileName)
+{
+    mTextureFileIndex = SSXApp->m_pAptFE->mBoltFiles.func_0019DA10(mCharID, textureFileName, 9, 1, 0);
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D2198__21cFEStatePreviewReward);
+INCLUDE_ASM("fe/festaterewards", updateTextureLoad__21cFEStatePreviewReward);
+#ifdef SKIP_ASM
+void cFEStatePreviewReward::updateTextureLoad()
+{
+    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    if (files->func_0019E238(mCharID, mTextureFileIndex)) {
+        tShapeFile* file = static_cast<tShapeFile*>(files->func_0019E2B0(mCharID, mTextureFileIndex));
+        SHAPE* shape = static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0));
+        int width = shape->width;
+        int height = shape->height;
+        if (height < width) {
+            mOrientation = 1;
+        } else if (width < height) {
+            mOrientation = 2;
+        } else {
+            mOrientation = 0;
+        }
+        char name[16];
+        func_003B3D00(file, 0, name);
+        name[4] = 0;
+        mTextureID = cGraphicsMan::TheGraphicsMan->AddTexture(shape, name, static_cast<eGMTexLockType>(0), true, -1);
+        files->func_0019DC20(mCharID, mTextureFileIndex);
+        mTextureFileIndex = -1;
+        if (mpIcon[mOrientation] && mpGroup[mOrientation]) {
+            mpIcon[mOrientation]->setTexture(mTextureID);
+            mpGroup[mOrientation]->setVisible(true);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", __19cFEStateVideoPlayerP9cUIEngineP8cUIStatec);
 #ifdef SKIP_ASM
@@ -995,7 +1203,19 @@ void cFEStateVideoPlayer::func_001D2638()
 
 INCLUDE_ASM("fe/festaterewards", cFEStateMountainRoom_cFEStateMountainRoom);
 
-INCLUDE_ASM("fe/festaterewards", func_001D28F8);
+INCLUDE_ASM("fe/festaterewards", _$_20cFEStateMountainRoom);
+#ifdef SKIP_ASM
+cFEStateMountainRoom::~cFEStateMountainRoom()
+{
+    if (mTextureFileIndex >= 0) {
+        SSXApp->m_pAptFE->mBoltFiles.func_0019DC20(mCharID, mTextureFileIndex);
+        mTextureFileIndex = -1;
+    }
+    if (mFrontTextureID >= 0) {
+        cGraphicsMan::TheGraphicsMan->RemoveTexture(mFrontTextureID);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", onCreateScreen__20cFEStateMountainRoom);
 #ifdef SKIP_ASM
@@ -1037,7 +1257,7 @@ INCLUDE_ASM("fe/festaterewards", onInputBegin__20cFEStateMountainRoomP8cUIInput)
 #ifdef SKIP_ASM
 bool cFEStateMountainRoom::onInputBegin(cUIInput* input)
 {
-    bool shown = Unknown048 != 0 && Unknown048->isVisible();
+    bool shown = mpPassGroup != 0 && mpPassGroup->isVisible();
     if (shown) {
         if (input->isPrevious()) {
             // cUIEngine::getSoundInterface() in the PSP build: the UI's sounds, or a silent default
@@ -1047,7 +1267,7 @@ bool cFEStateMountainRoom::onInputBegin(cUIInput* input)
                 sound = &D_004A5A58;
             }
             sound->playSound(3);
-            Unknown048->setVisible(false);
+            mpPassGroup->setVisible(false);
         }
         return true;
     }
@@ -1073,7 +1293,7 @@ int cFEStateMountainRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsign
 
 INCLUDE_ASM("fe/festaterewards", onWidgetEvent__20cFEStateMountainRoomP8cUIThingUi);
 #ifdef SKIP_ASM
-// Accept moves to the state for the chosen item (item 0 is handled by func_001D32E0), back returns, and
+// Accept moves to the state for the chosen item (item 0 is handled by showPassFront), back returns, and
 // event 1 shows the item's help line.
 void cFEStateMountainRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
@@ -1083,7 +1303,7 @@ void cFEStateMountainRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
     switch (event) {
     case 5:
         if (widget->getMiscData() == 0) {
-            func_001D32E0();
+            showPassFront();
         } else {
             cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData() - 1);
             getEngine()->getStateStack()->push(next);
@@ -1133,24 +1353,50 @@ INCLUDE_ASM("fe/festaterewards", onUpdate__20cFEStateMountainRoom);
 #ifdef SKIP_ASM
 void cFEStateMountainRoom::onUpdate()
 {
-    if (~Unknown0BC) {
-        func_001D31C0();
+    if (~mTextureFileIndex) {
+        updateTextureLoad();
     }
     cUIState::onUpdate();
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D3160);
-
-INCLUDE_ASM("fe/festaterewards", func_001D31C0__20cFEStateMountainRoom);
-
-INCLUDE_ASM("fe/festaterewards", func_001D32E0__20cFEStateMountainRoom);
+INCLUDE_ASM("fe/festaterewards", loadPeakPass__20cFEStateMountainRoom);
 #ifdef SKIP_ASM
-void cFEStateMountainRoom::func_001D32E0()
+void cFEStateMountainRoom::loadPeakPass()
 {
-    Unknown048->setVisible(true);
-    if (Unknown0C4 >= 0) {
-        Unknown04C->setVisible(true);
+    if (mTextureFileIndex < 0 && mpPeakPassInfo) {
+        mTextureFileIndex =
+            SSXApp->m_pAptFE->mBoltFiles.func_0019DA10(mCharID, mpPeakPassInfo->mpTextureFileName, 10, 1, 0);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festaterewards", updateTextureLoad__20cFEStateMountainRoom);
+#ifdef SKIP_ASM
+void cFEStateMountainRoom::updateTextureLoad()
+{
+    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    if (mpPassIcon && files->func_0019E238(mCharID, mTextureFileIndex)) {
+        tShapeFile* file = static_cast<tShapeFile*>(files->func_0019E2B0(mCharID, mTextureFileIndex));
+        mFrontTextureID = cGraphicsMan::TheGraphicsMan->AddTexture(
+            static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "pass", static_cast<eGMTexLockType>(0), true, -1);
+        mpPassIcon->setTexture(mFrontTextureID);
+        if (isPassVisible() && !isPassFrontVisible()) {
+            showPassFront();
+        }
+        files->func_0019DC20(mCharID, mTextureFileIndex);
+        mTextureFileIndex = -1;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/festaterewards", showPassFront__20cFEStateMountainRoom);
+#ifdef SKIP_ASM
+void cFEStateMountainRoom::showPassFront()
+{
+    mpPassGroup->setVisible(true);
+    if (mFrontTextureID >= 0) {
+        mpPassFrontGroup->setVisible(true);
     }
 }
 #endif
@@ -1268,19 +1514,19 @@ void cFEStateTrophyRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     switch (event) {
     case 6: {
-        if (Unknown048) {
-            Unknown048->setVisible(false);
+        if (mpBigIcon) {
+            mpBigIcon->setVisible(false);
         }
-        cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, Unknown054);
+        cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, mPeakNum);
         if (prev != 0) {
             getEngine()->getStateStack()->push(prev);
         }
         break;
     }
     case 1:
-        Unknown09C = widget->getMiscData();
-        func_001D47A0(widget->getMiscData());
-        func_001D4890(widget->getMiscData());
+        mCurSelection = widget->getMiscData();
+        updateBigArt(widget->getMiscData());
+        updateStats(widget->getMiscData());
         break;
     }
 }
@@ -1290,22 +1536,114 @@ INCLUDE_ASM("fe/festaterewards", onUpdate__18cFEStateTrophyRoom);
 #ifdef SKIP_ASM
 void cFEStateTrophyRoom::onUpdate()
 {
-    if (Unknown05C > 0) {
-        func_001D4A20();
+    if (mNumLoadingFiles > 0) {
+        updateTexturesLoad();
     }
     cUIState::onUpdate();
 }
 #endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D47A0__18cFEStateTrophyRoomi);
+INCLUDE_ASM("fe/festaterewards", updateBigArt__18cFEStateTrophyRoomi);
+#ifdef SKIP_ASM
+void cFEStateTrophyRoom::updateBigArt(int trophy)
+{
+    if (trophy < 0) {
+        mpBigIcon->setVisible(false);
+        return;
+    }
+    int textureID = -1;
+    if (trophy == 0) {
+        cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+        if (reward->isTrophyOwned(mUserNum, mCharID, mPeakNum, mTrophyType)) {
+            textureID = mTextureIDs[0];
+        }
+    } else {
+        int medal = func_001CED90(mUserNum, mCharID, mPeakNum, mTrophyType, trophy - 1);
+        if (medal != -1) {
+            textureID = mTextureIDs[medal + 1];
+        }
+    }
+    if (textureID < 0) {
+        mpBigIcon->setVisible(false);
+        return;
+    }
+    mpBigIcon->setVisible(true);
+    mpBigIcon->setTexture(textureID);
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D4890__18cFEStateTrophyRoomi);
+INCLUDE_ASM("fe/festaterewards", updateStats__18cFEStateTrophyRoomi);
+#ifdef SKIP_ASM
+void cFEStateTrophyRoom::updateStats(int trophy)
+{
+    if (mpStats) {
+        if (trophy == 0) {
+            mpStats->setVisible(false);
+        } else {
+            mpStats->setVisible(true);
+            setChallengeStats(mpStats, mUserNum, mCharID, mPeakNum, mTrophyType, trophy - 1);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D4918);
+INCLUDE_ASM("fe/festaterewards", loadTextures__18cFEStateTrophyRoom);
+#ifdef SKIP_ASM
+// The trophy's own picture, then one for each of its four medals that has one.
+void cFEStateTrophyRoom::loadTextures()
+{
+    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    const tTrophyInfo* trophy = reward->getTrophy(mPeakNum, mTrophyType);
+    mTextureFileIndex[0] = files->func_0019DA10(mCharID, trophy->mpTextureFileName, 10, 1, 0);
+    mNumLoadingFiles = 1;
+    for (int i = 0; i < 4; i++) {
+        const tMedalInfo* medal = reward->getMedal(mTrophyType, i);
+        if (medal->mpTextureFileName) {
+            mTextureFileIndex[i + 1] = files->func_0019DA10(mCharID, medal->mpTextureFileName, 10, 1, 0);
+            mNumLoadingFiles++;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D4A20__18cFEStateTrophyRoom);
+INCLUDE_ASM("fe/festaterewards", updateTexturesLoad__18cFEStateTrophyRoom);
+#ifdef SKIP_ASM
+void cFEStateTrophyRoom::updateTexturesLoad()
+{
+    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    for (int i = 0; i < 5; i++) {
+        if (mTextureFileIndex[i] >= 0 && files->func_0019E238(mCharID, mTextureFileIndex[i])) {
+            tShapeFile* file = static_cast<tShapeFile*>(files->func_0019E2B0(mCharID, mTextureFileIndex[i]));
+            mTextureIDs[i] = cGraphicsMan::TheGraphicsMan->AddTexture(
+                static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "trph", static_cast<eGMTexLockType>(0), true,
+                -1);
+            files->func_0019DC20(mCharID, mTextureFileIndex[i]);
+            mTextureFileIndex[i] = -1;
+            mNumLoadingFiles--;
+            updateBigArt(mCurSelection);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festaterewards", func_001D4B20);
+INCLUDE_ASM("fe/festaterewards", purgeTextures__18cFEStateTrophyRoom);
+#ifdef SKIP_ASM
+void cFEStateTrophyRoom::purgeTextures()
+{
+    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    for (int i = 0; i < 5; i++) {
+        if (mTextureIDs[i] >= 0) {
+            cGraphicsMan::TheGraphicsMan->RemoveTexture(mTextureIDs[i]);
+        }
+        mTextureIDs[i] = -1;
+        if (mTextureFileIndex[i] >= 0) {
+            files->func_0019DC20(mCharID, mTextureFileIndex[i]);
+        }
+        mTextureFileIndex[i] = -1;
+    }
+}
+#endif
 
 INCLUDE_RODATA("fe/festaterewards", D_00467208);
 

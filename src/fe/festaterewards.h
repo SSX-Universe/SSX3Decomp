@@ -6,6 +6,7 @@
 #include "fe/festate.h"
 #include "be/bedbreward.h"
 #include "movie/movieplayer.h"
+#include "ui/uithing.h"
 
 class cUIText;
 class cUIInput;
@@ -13,6 +14,7 @@ class cUIIcon;
 class cUIThing;
 class cUIMenu;
 class cTextureElement;
+struct tShapeFile;
 
 // The peak room screen of the rewards menus. The PSP build derives it from cFEState; only what decompiled
 // code uses is declared.
@@ -40,21 +42,27 @@ public:
     virtual void onUpdate();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg);
     virtual bool onInputBegin(cUIInput* input);
+    virtual ~cFEStateMountainRoom();
+    // PSP names (the two inlines are the July 17 prototype's too).
+    void loadPeakPass();
+    void updateTextureLoad();
+    void showPassFront(); // shows the pass, and its front when that texture is loaded
+    bool isPassVisible() { return mpPassGroup && mpPassGroup->isVisible(); }
+    bool isPassFrontVisible() { return isPassVisible() && mpPassFrontGroup && mpPassFrontGroup->isVisible(); }
     // Unnamed (see docs/unnamed_symbols.md).
-    void func_001D31C0();
-    void func_001D32E0(); // shows Unknown048, and Unknown04C when Unknown0C4 isn't negative
     void func_001D3340();
 
-    /* 0x048 */ cUIThing* Unknown048;
-    /* 0x04C */ cUIThing* Unknown04C;
-    /* 0x050 */ char Unknown050[0x4];
+    /* 0x048 */ cUIThing* mpPassGroup;
+    /* 0x04C */ cUIThing* mpPassFrontGroup;
+    /* 0x050 */ cUIIcon* mpPassIcon;
     /* 0x054 */ cUIText* mpHelpText;
-    /* 0x058 */ char Unknown058[0x5C];
+    /* 0x058 */ char Unknown058[0x58]; // PSP: the track marker icons and the done / not done elements
+    /* 0x0B0 */ int mCharID;
     /* 0x0B4 */ int mPeakNum;
-    /* 0x0B8 */ char Unknown0B8[0x4];
-    /* 0x0BC */ int Unknown0BC; // -1 when nothing is loading
-    /* 0x0C0 */ char Unknown0C0[0x4];
-    /* 0x0C4 */ int Unknown0C4;
+    /* 0x0B8 */ int mLevel;
+    /* 0x0BC */ int mTextureFileIndex; // -1 when nothing is loading
+    /* 0x0C0 */ const tPeakPassInfo* mpPeakPassInfo;
+    /* 0x0C4 */ int mFrontTextureID;
 };
 
 // The rewards room screen (class name from the July 17 prototype's sections).
@@ -80,34 +88,42 @@ public:
     virtual void onUpdate();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    // Unnamed (see docs/unnamed_symbols.md).
-    void func_001D4A20();
-    void func_001D47A0(int trophy);
-    void func_001D4890(int trophy);
+    // PSP names; each body does what its name says.
+    void updateBigArt(int trophy);
+    void updateStats(int trophy);
+    void loadTextures();
+    void updateTexturesLoad();
+    void purgeTextures();
 
-    /* 0x048 */ cUIThing* Unknown048;
-    /* 0x04C */ char Unknown04C[0x8];
-    /* 0x054 */ int Unknown054;
-    /* 0x058 */ char Unknown058[0x4];
-    /* 0x05C */ int Unknown05C;
-    /* 0x060 */ char Unknown060[0x3C];
-    /* 0x09C */ int Unknown09C;
+    // PSP names; the PS2 has five textures where the PSP has four.
+    /* 0x048 */ cUIIcon* mpBigIcon;
+    /* 0x04C */ cUIText* mpStats;
+    /* 0x050 */ int mCharID;
+    /* 0x054 */ int mPeakNum;
+    /* 0x058 */ int mTrophyType;
+    /* 0x05C */ int mNumLoadingFiles;
+    /* 0x060 */ int mTextureIDs[5];
+    /* 0x074 */ int mTextureFileIndex[5];
+    /* 0x088 */ const char* mpMedalStats[5];
+    /* 0x09C */ int mCurSelection;
 };
 
 // The screen that previews one unlocked reward. Only what decompiled code uses is declared.
 // The PS2 object is 0x78.
-class cFEStatePreviewReward : public cUIState {
+class cFEStatePreviewReward : public cFEState {
 public:
     cFEStatePreviewReward(cUIEngine* engine, cUIState* parentState, char userNum);
     virtual void onCreateScreen();
     void setReward(int rewardType, const void* reward);
     virtual void onUpdate();
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int arg);
-    // Unnamed (see docs/unnamed_symbols.md).
-    void func_001D2150(const char* textureFileName);
-    void func_001D2198();
+    virtual ~cFEStatePreviewReward();
+    virtual bool onInputBegin(cUIInput* input);
+    // PSP names.
+    void loadTexture(const char* textureFileName);
+    void updateTextureLoad();
 
-    /* 0x48 */ cUIIcon* mpIcon[3];
+    /* 0x48 */ cUIIcon* mpIcon[3]; // by orientation
     /* 0x54 */ cUIThing* mpGroup[3];
     /* 0x60 */ const void* mpReward;
     /* 0x64 */ int mCharID;
@@ -164,10 +180,12 @@ public:
     virtual const cTextureElement* getTextureElement(int index);
     virtual void allocRewards();
     virtual void purgeRewards();
-    virtual void unknownSlot30();
+    // PSP names (this one, updateList and updatePageNumber; the bodies agree).
+    virtual void buyReward(int index);
     virtual void showReward();
     virtual void unknownSlot32();
-    virtual void unknownSlot33();
+    // cFEStateRewardGalleryBase_updateHelpText (probably the PSP updateHelpText).
+    virtual void unknownSlot33(int index);
     // The selected reward data (func_001DFF98 here; probably the PSP getReward).
     virtual const void* unknownSlot34();
     virtual void unknownSlot35();
@@ -175,8 +193,8 @@ public:
     virtual void unknownSlot37();
     virtual bool isRewardOwned(int index);
     virtual void unknownSlot39(int row);
-    virtual void unknownSlot40();
-    virtual void unknownSlot41(); // func_001D0BC8 (below)
+    virtual void updateList();
+    virtual void updatePageNumber();
     virtual void unknownSlot42();
     virtual void updateAvailableCash();
     virtual void updateCounter();
@@ -184,12 +202,13 @@ public:
     virtual void updateArrows();
     // The ID of the icon with this name, or -1.
     int getIconID(const char* name);
-    // Unnamed; see docs/unnamed_symbols.md.
-    void func_001D0180();
-    void func_001D0238();
-    void func_001CFE60();
-    void func_001CFF10();
-    void func_001D0BC8(); // writes the "page x of y" line
+    // PSP names; each body does what its name says.
+    void loadRewards();
+    void updateRewardsLoad();
+    void loadIcons();
+    void updateIconsLoad();
+    void allocIcons(tShapeFile* file); // names each icon after its image and makes its texture
+    void purgeIcons();
 
     /* 0x048 */ int mLoadingState;
     /* 0x04C */ int mRewardType; // 3-5 and 7 are pictures, 6 is a video
@@ -201,10 +220,15 @@ public:
     /* 0x064 */ int mFirstVisibleRow;
     /* 0x068 */ int mNumTotalRewards;
     /* 0x06C */ int mNumUnlockedRewards;
-    /* 0x070 */ char Unknown070[0x8];
+    /* 0x070 */ float mHorizHilighterOffset;
+    /* 0x074 */ float mVertHilighterOffset;
     /* 0x078 */ int mNumIcons;
     /* 0x07C */ tIconInfo mIcons[180];
-    /* 0x8EC */ char Unknown8EC[0x14];
+    /* 0x8EC */ int mIconsFileIndex;
+    /* 0x8F0 */ int mStoreNum;
+    /* 0x8F4 */ cUIThing* mpMenu;
+    /* 0x8F8 */ cUIThing* mpHilighter;
+    /* 0x8FC */ cUIIcon* mpSelected;
     /* 0x900 */ cUIText* mpHelpText;
     /* 0x904 */ cUIText* mpPageNumberText;
     /* 0x908 */ char Unknown908[0x8];
@@ -213,7 +237,8 @@ public:
     /* 0x918 */ cUIText* mpTotalRewards;
     /* 0x91C */ cUIThing* mpArrowUp;
     /* 0x920 */ cUIThing* mpArrowDown;
-    /* 0x924 */ char Unknown924[0x100];
+    /* 0x924 */ cUIIcon* mpIcons[8][4];
+    /* 0x9A4 */ cUIThing* mpIconBacks[8][4];
 };
 
 // PSP layout. Size 0xAD4.
@@ -294,10 +319,16 @@ public:
     virtual const cTextureElement* getTextureElement(int index);
     virtual void allocRewards();
     virtual void purgeRewards();
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
 
     /* 0xA24 */ const tCheatCharInfo* mpDBCheatChars;
     /* 0xA28 */ const tCheatCharInfo* mpCheatChars[28];
 };
+
+// Formats one trophy medal's statistics into the text (not decompiled yet).
+void setChallengeStats(cUIText* text, int userNum, int character, int peak, int trophy, int medal);
+// The best medal level of one trophy event (see docs/unnamed_symbols.md).
+int func_001CED90(int userNum, int character, int peak, int trophy, int medal);
 
 // Counts the entries of D_0045AAD8[a][b] before the first negative one (at most 5, at least 1); unnamed.
 int func_001CE6F0(int a, int b);
