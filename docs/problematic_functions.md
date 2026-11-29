@@ -185,16 +185,6 @@ instructions; only the loop's base pointer differs: retail walks a pointer to ea
 (+0x62C, reading asyncHandle at +4 and dataBankHandle at -4), this build walks the bank start (+0x628). Tried
 indexing and a pointer to the bank; the IsAvailable() test comes first in both.
 
-## be/beintecon: getTotalMoneyEarned__C16cBEEconInterfacei13eBECharacters (98.21%), reduceMoney__16cBEEconInterfacei13eBECharactersUi (98.12%), getMoney__C16cBEEconInterfacei13eBECharacters (98.21%)
-
-The three `profile < 2 ? profileLib[profile][character]... : 0` functions (getMoney's (int, eBECharacters) overload
-is in the source at 98.21% with `getCareer()`). Same behaviour and instruction count;
-only the order and registers of the final adds differ. Declaring `profileLib[3][10]` with its size (instead of
-`[][10]`) fixed the same difference in getMoney, getTotalMoneyEarned(int), getLastHub and setLastHub, but not
-these two. Tried: the direct subscript (95.71% / 98.12%), `getCareer()` (98.21% / 98.12%), an if/return instead
-of the ternary (67% / 71%), `mMoney -= amount` on the subscript (96.25%), and before the size was declared: a
-local reference or pointer to the career (69-90%), a nested ten-character row type (88%).
-
 ## ui/uistatestack: pop__13cUIStateStacki (85%)
 
 Walks `count` states from the top of `mStack`, setting each one's mode to 6 and mPendingDelete, and returns the
