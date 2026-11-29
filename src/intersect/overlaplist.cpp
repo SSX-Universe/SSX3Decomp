@@ -10,3 +10,10 @@ INCLUDE_ASM("intersect/overlaplist", func_00331E90__12cOverlapListRC9tBoundBox);
 
 INCLUDE_ASM("intersect/overlaplist", geteverything__12cOverlapListRC9tBoundBox);
 
+INCLUDE_ASM("intersect/overlaplist", func_00333EF8);
+
+INCLUDE_ASM("intersect/overlaplist", terrainIntersect__12cOverlapListR19cWorldIntersectTypeR14tIntersectInfoP8tIntHint);
+
+INCLUDE_ASM("intersect/overlaplist", func_00334458);
+
+INCLUDE_ASM("intersect/overlaplist", splineIntersect__12cOverlapListRC8t4VectorP14tIntersectInfoUif);

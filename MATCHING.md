@@ -18678,22 +18678,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/func_00333EF8`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_003342D0`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00334458`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/func_00334680`
-
-0 matching, 0 partial, 1 not started (1 total)
-
 ### `_Unknown/func_003378C0`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -26983,7 +26967,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/overlaplist`
 
-0 matching, 0 partial, 5 not started (5 total)
+0 matching, 0 partial, 9 not started (9 total)
 
 ### `intersect/riderspheretree`
 
