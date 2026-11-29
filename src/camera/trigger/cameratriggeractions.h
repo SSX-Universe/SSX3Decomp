@@ -41,6 +41,7 @@ public:
     // In slot 6 of the retail vtable 0x0045C1E8, so cCTBoundObj::unknownSlot6 is limitPoint.
     void limitPoint(t4Vector& point);
 };
+int get_cCTBoundObjEllipse(char** buffer, cCTBoundObjEllipse& boundObj);
 
 // Reads a point bounding object from a trigger file buffer and returns the bytes read.
 int get_cCTBoundObjPoint(char** buffer, cCTBoundObjPoint& boundObj);
