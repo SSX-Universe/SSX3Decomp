@@ -3,6 +3,7 @@
 #include "bx/hashname.h"
 #include "ui/uimenu.h"
 #include "ui/uitext.h"
+#include "ui/uiscreen.h"
 
 INCLUDE_ASM("fe/festatecharsetup", func_001817E8);
 
@@ -183,7 +184,45 @@ INCLUDE_ASM("fe/festatecharsetup", cFEStateUberTrick_costVisible);
 
 INCLUDE_ASM("fe/festatecharsetup", func_00184780);
 
-INCLUDE_ASM("fe/festatecharsetup", cFEStateUberTrick_trickVisible);
+INCLUDE_ASM("fe/festatecharsetup", trickVisible__17cFEStateUberTrickb);
+#ifdef SKIP_ASM
+// Shows or hides the trick list and its button instructions.
+void cFEStateUberTrick::trickVisible(bool visible)
+{
+    cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
+    cUIThing* thing;
+
+    thing = screen->getObjectByHashName(GetHashValue32("To Execute info"));
+    if (thing) {
+        thing->setVisible(visible);
+    }
+
+    thing = screen->getObjectByHashName(GetHashValue32("Checkboxes"));
+    if (thing) {
+        thing->setVisible(visible);
+    }
+
+    thing = screen->getObjectByHashName(GetHashValue32("MenuTrick"));
+    if (thing) {
+        thing->setVisible(visible);
+    }
+
+    thing = screen->getObjectByHashName(GetHashValue32("InstBtn0"));
+    if (thing) {
+        thing->setVisible(visible);
+    }
+
+    thing = screen->getObjectByHashName(GetHashValue32("InstBtn1"));
+    if (thing) {
+        thing->setVisible(visible);
+    }
+
+    thing = screen->getObjectByHashName(GetHashValue32("InstBtn2"));
+    if (thing) {
+        thing->setVisible(visible);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatecharsetup", __19cFEStateRequestLineP9cUIEnginecb);
 

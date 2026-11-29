@@ -24,4 +24,11 @@ public:
     /* 0xF4 */ const cTextureElement* mpCharElem[30];
 };
 
+// The uber trick screen. The class name is a placeholder (no PSP symbols); only what decompiled code uses is
+// declared.
+class cFEStateUberTrick : public cFEState {
+public:
+    void trickVisible(bool visible);
+};
+
 #endif /* FE_FESTATECHARSETUP_H */
