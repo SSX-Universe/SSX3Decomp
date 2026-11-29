@@ -576,3 +576,13 @@ entries with a pointer to entry 0's mTimer (this+0x1C) and writes the new entry 
 this+i*32; ours uses one pointer. Tried: indexing mEntries[i] throughout (43.46%), testing inactive first (26.12%).
 The parameter order is a guess from the entry's field order.
 - bx/memblockman: the TMemContainer<TMemBlock<N>, Count>::alloc instances for the 64/128/256/512-byte pools (0x00320368, 0x003203B8, 0x00320408, 0x00320448) do not come out of the header template: with the free list past 0x8000 GCC orders the two branches the other way (the 16 and 32-byte pools match). Left as asm.
+
+## render/ps2graphicsman: `func_003826E0__15cPS2GraphicsMan` (MATCH, only with `volatile`)
+
+Retail reads the entry at 0x5A90 again for each test. It matches through a `volatile int*` (the interrupt
+handlers func_003825F8/func_00382688 drive the same state words); the real declaration isn't known.
+
+## render/ps2graphicsman: `SetScreenBrightness__15cPS2GraphicsManf` (99.75%)
+
+The only difference is the float-to-unsigned helper's name: cc1plus calls `fptoui`, while config/symbol_addrs.txt
+names 0x4139F8 `__fixunssfsi`. It should match once the symbol is renamed (reported to the decomp manager).

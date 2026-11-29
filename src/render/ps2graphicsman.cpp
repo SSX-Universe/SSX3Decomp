@@ -1,11 +1,23 @@
 #include "common.h"
 #include "render/ps2graphicsman.h"
+#include "eamath.h"
+#include "realmem.h"
+
+#ifdef SKIP_ASM
+void func_00369FF0();
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00376468);
 
 INCLUDE_ASM("render/ps2graphicsman", func_003764C0);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00376560);
+INCLUDE_ASM("render/ps2graphicsman", GetDisplayModeName__15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+const char* cPS2GraphicsMan::GetDisplayModeName(int mode)
+{
+    return DisplayModes[mode].Name;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00376578);
 
@@ -19,9 +31,24 @@ INCLUDE_ASM("render/ps2graphicsman", func_00376A70);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00376B90);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00376C10);
+INCLUDE_ASM("render/ps2graphicsman", GetViewportFOV__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+float cPS2GraphicsMan::GetViewportFOV()
+{
+    return Viewports[CurrentViewport].FOV;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00376C28);
+INCLUDE_ASM("render/ps2graphicsman", GetViewportPerspective__15cPS2GraphicsManRfN21);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::GetViewportPerspective(float& fov, float& nearZ, float& farZ)
+{
+    tUnknownPS2Viewport* viewport = &Viewports[CurrentViewport];
+    fov = viewport->FOV;
+    nearZ = viewport->NearZ;
+    farZ = viewport->FarZ;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00376C58);
 
@@ -31,7 +58,13 @@ INCLUDE_ASM("render/ps2graphicsman", func_00377458);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00377950);
 
-INCLUDE_ASM("render/ps2graphicsman", func_003779E0);
+INCLUDE_ASM("render/ps2graphicsman", SetTVDisplayFormat__15cPS2GraphicsManRC16tTVDisplayFormat);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::SetTVDisplayFormat(const tTVDisplayFormat& format)
+{
+    mTVDisplayFormat = format;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00377A10);
 
@@ -73,13 +106,36 @@ INCLUDE_ASM("render/ps2graphicsman", func_0037C570);
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037C638);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037C720);
+INCLUDE_ASM("render/ps2graphicsman", SetScreenBrightness__15cPS2GraphicsManf);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::SetScreenBrightness(float brightness)
+{
+    float level = 0.0f;
+    float full = 1.0f;
+    if (brightness >= 0.0f) {
+        level = EA::Math::fMin(brightness, full);
+    }
+    ScreenFade = static_cast<unsigned int>((full - level) * 128.0f);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037C770);
+INCLUDE_ASM("render/ps2graphicsman", GetScreenBrightness__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+float cPS2GraphicsMan::GetScreenBrightness()
+{
+    return 1.0f - static_cast<float>(ScreenFade) * (1.0f / 128.0f);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037C7C0);
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037C808);
+INCLUDE_ASM("render/ps2graphicsman", func_0037C808__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_0037C808()
+{
+    MEM_copy(TextureUsed, TextureUsedSaved, sizeof(TextureUsed));
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_0037C830);
 
@@ -171,13 +227,40 @@ INCLUDE_ASM("render/ps2graphicsman", func_00382650);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00382688);
 
-INCLUDE_ASM("render/ps2graphicsman", func_003826E0);
+INCLUDE_ASM("render/ps2graphicsman", func_003826E0__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::func_003826E0()
+{
+    // volatile is a matching device (retail reads the entry again for each test); interrupt handlers change it.
+    volatile int* state = Unknown5A90;
+    state += Unknown5A10;
+    if (*state == 0 || *state == 1) {
+        if (*state == 0) {
+            *state = 1;
+        }
+        return 1;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00382730);
+INCLUDE_ASM("render/ps2graphicsman", func_00382730__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+bool cPS2GraphicsMan::func_00382730()
+{
+    return Unknown5A8C == 0;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00382740);
+INCLUDE_ASM("render/ps2graphicsman", func_00382740__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_00382740()
+{
+    func_00382760();
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00382760);
+INCLUDE_ASM("render/ps2graphicsman", func_00382760__15cPS2GraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00382AF0__15cPS2GraphicsManbT1);
 
@@ -242,13 +325,26 @@ INCLUDE_ASM("render/ps2graphicsman", func_00386640);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00386688);
 
-INCLUDE_ASM("render/ps2graphicsman", func_003866E0);
+INCLUDE_ASM("render/ps2graphicsman", func_003866E0__15cPS2GraphicsManii);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_003866E0(int arg0, int arg1)
+{
+    Unknown6D0C = arg0;
+    Unknown6D10 = arg1;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_003866F0);
 
 INCLUDE_ASM("render/ps2graphicsman", func_00386BD0);
 
-INCLUDE_ASM("render/ps2graphicsman", func_00386CF0);
+INCLUDE_ASM("render/ps2graphicsman", func_00386CF0__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_00386CF0()
+{
+    func_00369FF0();
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_00386D10);
 
