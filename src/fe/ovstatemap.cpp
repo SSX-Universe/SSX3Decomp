@@ -511,10 +511,10 @@ void cOVState_MAP::onUpdate()
 
     if (mIndicatorSizeDiff > 0.0f) {
         if (mIndicatorSize > 21.5f) {
-            mIndicatorSizeDiff = -0.2f;
+            mIndicatorSizeDiff = -0.16f;
         }
     } else if (mIndicatorSize < 18.0f) {
-        mIndicatorSizeDiff = 0.2f;
+        mIndicatorSizeDiff = 0.16f;
     }
     mIndicatorSize += mIndicatorSizeDiff;
 
