@@ -7,6 +7,7 @@
 // An animation thread of a UI screen. Size 0x14, same layout as the PSP build.
 class cUIThread : public cListNode {
 public:
+    virtual ~cUIThread();
     enum tType {
         kTHREAD_PRIMARY = 0,
         kTHREAD_NORMAL = 1,
