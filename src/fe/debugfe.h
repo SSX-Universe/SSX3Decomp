@@ -85,6 +85,10 @@ public:
 
     // What AbortMenu runs when its item is chosen (name from the mangled template argument).
     struct OnAbortChallenge {
+    void func_0017E228(int id); // closes every menu, then passes the chosen item's ID on
+
+    // What DeletePersonaMenu runs when an item is chosen (name from the mangled template argument).
+    struct OnDeletePersona {
         /* 0x0 */ cDebugLobbyScreen* Screen;
     };
 
@@ -94,6 +98,8 @@ public:
 // A menu with one abort item (name from the mangled symbols). The item at 0x134 isn't declared.
 template <class TCallback>
 class AbortMenu : public cMenu {
+// A menu of personas to delete (name from the mangled symbols). Only the callback is declared.
+class DeletePersonaMenu : public cMenu {
 public:
     virtual tMIR onCommand(cMenuItem* item, int command);
 
