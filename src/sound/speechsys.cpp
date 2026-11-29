@@ -56,6 +56,12 @@ INCLUDE_ASM("sound/speechsys", func_002B0088__15cSpeechInstanceiii);
 INCLUDE_ASM("sound/speechsys", func_002B0290__15cSpeechInstance);
 
 INCLUDE_ASM("sound/speechsys", func_002B0320__15cSpeechInstance);
+#ifdef SKIP_ASM
+void cSpeechInstance::func_002B0320()
+{
+    D_004A37B4->mStreamSys->func_002AAE40(mStream);
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002B0348__15cSpeechInstancePCciPv);
 #ifdef SKIP_ASM
@@ -74,6 +80,12 @@ INCLUDE_ASM("sound/speechsys", func_002B03B8);
 INCLUDE_ASM("sound/speechsys", func_002B04D8);
 
 INCLUDE_ASM("sound/speechsys", func_002B07C0__15cSpeechInstance);
+#ifdef SKIP_ASM
+int cSpeechInstance::func_002B07C0()
+{
+    return D_004A37B4->mStreamSys->func_002AB028(mStream);
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002B07E8__15cSpeechInstancei);
 #ifdef SKIP_ASM
@@ -186,11 +198,11 @@ int tUnknownSpeechSys::func_002B1220(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_002B1248__17tUnknownSpeechSys);
+INCLUDE_ASM("sound/speechsys", func_002B1248__17tUnknownSpeechSysP16cMonitorInstance);
 #ifdef SKIP_ASM
-void tUnknownSpeechSys::func_002B1248()
+int tUnknownSpeechSys::func_002B1248(cMonitorInstance* instance)
 {
-    func_002AB1A0(mBankManager);
+    return mStreamSys->func_002AB1A0(instance);
 }
 #endif
 

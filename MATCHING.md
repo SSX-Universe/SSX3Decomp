@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,630 | 37.27% |
+| Matching | 5,633 | 37.29% |
 | Partial | 62 | 0.41% |
-| Not started | 9,415 | 62.32% |
+| Not started | 9,412 | 62.30% |
 | **Total** | **15,107** | |
 
-Code matched: 651,784 of 3,330,556 bytes (19.57%).
+Code matched: 651,904 of 3,330,556 bytes (19.57%).
 
 ## Per-file summary
 
@@ -43,7 +43,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/musicsys` | 55 | 0 | 30 | 85 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
 | `ai/computer` | 52 | 0 | 23 | 75 |
-| `sound/streamsys` | 50 | 0 | 7 | 57 |
+| `sound/streamsys` | 51 | 0 | 6 | 57 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `replay/replay` | 47 | 2 | 6 | 55 |
 | `be/beintplayer` | 48 | 0 | 8 | 56 |
@@ -92,11 +92,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/loadscreens` | 22 | 0 | 23 | 45 |
 | `replay/replaysaveload` | 22 | 0 | 7 | 29 |
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
+| `sound/speechsys` | 21 | 0 | 21 | 42 |
 | `world/worldview` | 21 | 0 | 7 | 28 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
 | `sound/crowdsys` | 19 | 0 | 15 | 34 |
-| `sound/speechsys` | 19 | 0 | 23 | 42 |
 | `util/objectinterface` | 19 | 0 | 4 | 23 |
 | `fe/debugfe` | 17 | 1 | 35 | 53 |
 | `object/flagnode` | 18 | 0 | 9 | 27 |
@@ -29436,7 +29436,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/speechsys`
 
-19 matching, 0 partial, 23 not started (42 total)
+21 matching, 0 partial, 21 not started (42 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29457,8 +29457,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_002B11B0(void*, int)` | Matching | 92.86% | 56 |
 | `tUnknownSpeechSys::func_002B11E8(int)` | Matching | 92.86% | 56 |
 | `tUnknownSpeechSys::func_002B1428` | Matching | 91.67% | 48 |
+| `cSpeechInstance::func_002B0320` | Matching | 89.90% | 40 |
+| `cSpeechInstance::func_002B07C0` | Matching | 89.90% | 40 |
 | `cSpeechBank::cSpeechBank(void)` | Matching | 87.50% | 32 |
-| `tUnknownSpeechSys::func_002B1248` | Matching | 87.50% | 32 |
+| `tUnknownSpeechSys::func_002B1248(cMonitorInstance *)` | Matching | 87.50% | 32 |
 
 ### `sound/ssxAudio`
 
@@ -29550,7 +29552,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/streamsys`
 
-50 matching, 0 partial, 7 not started (57 total)
+51 matching, 0 partial, 6 not started (57 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29602,6 +29604,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStreamInstance::func_002AA188` | Matching | 91.67% | 48 |
 | `cStreamInstance::func_002AA1B8` | Matching | 91.67% | 48 |
 | `cStreamInstance::func_002AA210` | Matching | 91.67% | 48 |
+| `cStreamSys::func_002AB1A0(cMonitorInstance *)` | Matching | 90.00% | 40 |
 | `cStreamInstance::Purge` | Matching | 87.50% | 32 |
 | `cStreamSys::func_002AB188(int)` | Matching | 83.33% | 24 |
 

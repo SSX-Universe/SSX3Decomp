@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "snd.h"
+#include "sound/streamsys.h"
 
 class cBankManager;
 
@@ -65,9 +66,6 @@ struct tUnknownSpeechEntry {
     /* 0x10 */ char Unknown10[0x10];
 };
 
-// Takes the speech system's first word (not decompiled yet).
-void func_002AB1A0(cBankManager** bankManager);
-
 // The speech system, at cSSXAudio + 0x5560 (no source name). Only what decompiled code uses is declared.
 class tUnknownSpeechSys {
 public:
@@ -77,13 +75,13 @@ public:
     void func_002B1020(int index, int value);
     int func_002B11E8(int index);
     int func_002B1220(int index); // the channel's mStream, or -1
-    void func_002B1248();
+    int func_002B1248(cMonitorInstance* instance); // forwards a monitor callback to cStreamSys::func_002AB1A0
     void func_002B0C78();
     void func_002B1428();                      // clears the entries
     void func_002B16A0(int channel, int value); // ends the matching entries
     void func_002B1720();                      // counts the entries down
 
-    /* 0x000 */ cBankManager** mBankManager;
+    /* 0x000 */ cStreamSys* mStreamSys;
     /* 0x004 */ cSpeechInstance** mChannels;
     /* 0x008 */ char Unknown008[0x4];
     /* 0x00C */ int Unknown00C;
@@ -91,5 +89,8 @@ public:
     /* 0x014 */ char Unknown014[0x4];
     /* 0x018 */ tUnknownSpeechEntry mEntries[10];
 };
+
+// The speech system (cSSXAudio + 0x5560): the global the speech code reaches it through ($gp + 0x6C4; unnamed).
+extern tUnknownSpeechSys* D_004A37B4;
 
 #endif /* SOUND_SPEECHSYS_H */

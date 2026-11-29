@@ -581,7 +581,14 @@ cStreamInstance* cStreamSys::func_002AB188(int stream)
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", func_002AB1A0__FPP12cBankManager);
+INCLUDE_ASM("sound/streamsys", func_002AB1A0__10cStreamSysP16cMonitorInstance);
+#ifdef SKIP_ASM
+int cStreamSys::func_002AB1A0(cMonitorInstance* instance)
+{
+    func_003B7D80(instance->mData1, 0);
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("sound/streamsys", func_002AB1C8__10cStreamSysii);
 #ifdef SKIP_ASM

@@ -6,6 +6,8 @@
 #include "sound/bankmanager.h"
 #include "sound/bankmonitor.h"
 
+class cMonitorInstance;
+
 int func_0028B240(); // see docs/unnamed_symbols.md
 
 // One playing audio stream. Names from the PSP build. Size 0x84; only the members used by decompiled
@@ -85,6 +87,8 @@ public:
     int func_002AB128(int stream);
     int func_002AB150(int stream);
     cStreamInstance* func_002AB188(int stream);
+    // A monitor callback: stops the request in the instance's mData1 (func_003B7D80); returns 1.
+    int func_002AB1A0(cMonitorInstance* instance);
     int func_002AB1C8(int stream, int request);
 };
 
