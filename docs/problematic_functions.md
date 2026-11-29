@@ -487,3 +487,13 @@ Same size and behaviour. Retail loads TheAppMan (for the inline ticks2secs) befo
 loads the 1/30 constant first, which also swaps two FPU registers. Tried: ticks2secs with a local argument, a
 local timer rate (int or float) inside or outside the helper, a cAppMan pointer local (91.4%), writing the
 division out (91.4%), a reference to AnimSpeed2, and moving the Stop assignments (worse).
+## cUIState constructors (_Unknown/cUIState_ctor_0039E318 `__8cUIStateP9cUIEngineP8cUIState`, _Unknown/cUIState_ctor `__8cUIStateP9cUIEngine`) - not written
+
+Retail sets the whole tAttrState word at 0x1C with one `sh 0x218` (visible = 1, first time = 1, mode = 2) BEFORE the
+mScreens cList constructor runs. The bit fields are 16-bit now (unsigned short: zero regressions over 133 units). An
+anonymous union { struct { bits }; unsigned short mAttrState; } gives the single sh, but GCC 2.95 runs the anonymous
+union's mem-initializer after the cList member constructor: 62.13% (8350, with parent) and 68.80% (9564). The fix is a
+named tAttrState member with a constructor, as in the PSP build; that touches every user of the bits, so it is left
+for the split/merge pass. Draft (anonymous union plus both constructor bodies):
+docs/reference/uistate_tAttrState_draft.patch.
+

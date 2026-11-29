@@ -1,0 +1,94 @@
+diff --git a/src/_Unknown/cUIState_ctor.cpp b/src/_Unknown/cUIState_ctor.cpp
+index 334a5ce3..7282353b 100644
+--- a/src/_Unknown/cUIState_ctor.cpp
++++ b/src/_Unknown/cUIState_ctor.cpp
+@@ -1,3 +1,18 @@
+ #include "common.h"
++#include "ui/uistate.h"
+ 
+ INCLUDE_ASM("_Unknown/cUIState_ctor", __8cUIStateP9cUIEngine);
++#ifdef SKIP_ASM
++// Visible, first time, mode 2 (0x218); no current control.
++cUIState::cUIState(cUIEngine* engine)
++    : mHashName(0)
++    , mpEngine(engine)
++    , mCurrentCtrl(-1)
++    , mCtrlBits(0xF)
++    , mAttrState(0x218)
++    , mpParentState(0)
++{
++    mpScreen = 0;
++    mUserNum = -1;
++}
++#endif
+diff --git a/src/_Unknown/cUIState_ctor_0039E318.cpp b/src/_Unknown/cUIState_ctor_0039E318.cpp
+index 2a95687c..2f263a4d 100644
+--- a/src/_Unknown/cUIState_ctor_0039E318.cpp
++++ b/src/_Unknown/cUIState_ctor_0039E318.cpp
+@@ -1,3 +1,18 @@
+ #include "common.h"
++#include "ui/uistate.h"
+ 
+ INCLUDE_ASM("_Unknown/cUIState_ctor_0039E318", __8cUIStateP9cUIEngineP8cUIState);
++#ifdef SKIP_ASM
++// Visible, first time, mode 2 (0x218); no current control.
++cUIState::cUIState(cUIEngine* engine, cUIState* parent)
++    : mHashName(0)
++    , mpEngine(engine)
++    , mCurrentCtrl(-1)
++    , mCtrlBits(0xF)
++    , mAttrState(0x218)
++    , mpParentState(parent)
++{
++    mpScreen = 0;
++    mUserNum = -1;
++}
++#endif
+diff --git a/src/ui/uistate.h b/src/ui/uistate.h
+index 1172ab5a..d54ff29c 100644
+--- a/src/ui/uistate.h
++++ b/src/ui/uistate.h
+@@ -29,7 +29,7 @@ protected:
+ 
+ public:
+     cUIState(cUIEngine* engine);
+-    cUIState(cUIEngine* engine, cUIState* parentState);
++    cUIState(cUIEngine* engine, cUIState* parent);
+     cUIEngine* getEngine() { return mpEngine; }
+     cUIState* getParentState();
+     unsigned int getHashName() const { return mHashName; }
+@@ -84,17 +84,23 @@ public:
+     /* 0x15 */ unsigned char mCtrlBits;
+     /* 0x16 */ char Unknown16[0x2];
+     /* 0x18 */ unsigned int miMiscData;
+-    // tAttrState: bit fields from the least significant bit; a full int on PS2 (a short in the PSP build).
+-    /* 0x1C */ unsigned int mIsPopup : 1;
+-    /* 0x1C */ unsigned int mHasPopup : 2;
+-    /* 0x1C */ unsigned int mVisible : 1;
+-    /* 0x1C */ unsigned int mFirstTime : 1;
+-    /* 0x1C */ unsigned int mEnabled : 1;
+-    /* 0x1C */ unsigned int mExplicit : 1;
+-    /* 0x1C */ unsigned int mPendingDelete : 1;
+-    /* 0x1C */ unsigned int mMode : 6;
+-    /* 0x1C */ unsigned int mPushCheck : 1;
+-    /* 0x1C */ unsigned int mPopFloor : 1;
++    // tAttrState (PSP name): bit fields from the least significant bit in one 16-bit word. The constructors
++    // set the whole word at once (retail does one sh), so the bits share an anonymous union with it.
++    union {
++        struct {
++            /* 0x1C */ unsigned short mIsPopup : 1;
++            /* 0x1C */ unsigned short mHasPopup : 2;
++            /* 0x1C */ unsigned short mVisible : 1;
++            /* 0x1C */ unsigned short mFirstTime : 1;
++            /* 0x1C */ unsigned short mEnabled : 1;
++            /* 0x1C */ unsigned short mExplicit : 1;
++            /* 0x1C */ unsigned short mPendingDelete : 1;
++            /* 0x1C */ unsigned short mMode : 6;
++            /* 0x1C */ unsigned short mPushCheck : 1;
++            /* 0x1C */ unsigned short mPopFloor : 1;
++        };
++        /* 0x1C */ unsigned short mAttrState;
++    };
+     /* 0x20 */ cUIState* mpParentState;
+     /* 0x24 */ cList mScreens;
+     /* 0x40 */ cUIScreen* mpScreen;
