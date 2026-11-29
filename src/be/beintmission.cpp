@@ -218,7 +218,14 @@ int cBEMissionInterface::getLocationID(unsigned int missionID) const
 }
 #endif
 
-INCLUDE_ASM("be/beintmission", func_00153F68);
+INCLUDE_ASM("be/beintmission", getPoints__C19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+int cBEMissionInterface::getPoints(unsigned int missionID) const
+{
+    int mission = getMissionIdx(missionID);
+    return cBELibrary::missionInfo[mission].iPoints;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", getDiffLevel__C19cBEMissionInterfaceUi);
 #ifdef SKIP_ASM
@@ -465,7 +472,18 @@ const char* cBEMissionInterface::getPictureFileName(eBELocationID location) cons
 }
 #endif
 
-INCLUDE_ASM("be/beintmission", func_001547A0);
+INCLUDE_ASM("be/beintmission", func_001547A0__C19cBEMissionInterfaceUi);
+#ifdef SKIP_ASM
+int cBEMissionInterface::func_001547A0(unsigned int missionID) const
+{
+    for (int i = 0; i < 88; i++) {
+        if (cBELibrary::missionInfo[i].uiMissionID == missionID) {
+            return cBELibrary::missionInfo[i].Unknown22;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("be/beintmission", func_001547D8__Fv);
 #ifdef SKIP_ASM

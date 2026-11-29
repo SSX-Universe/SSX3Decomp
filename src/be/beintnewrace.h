@@ -24,6 +24,11 @@ struct tUnknownHeatTimeLimit {
 
 extern tUnknownHeatTimeLimit D_00440B38[30];
 
+// The event and game mode names, one per row (the tables they are part of aren't laid out; see
+// docs/unnamed_symbols.md).
+extern char D_0043E97C[][0x54];
+extern char D_0043E7D0[][0x3C];
+
 // [peak race game event - 6][difficulty]
 extern tUnknownPeakSplitPoints D_00440D18[];
 
@@ -87,6 +92,13 @@ public:
     bool isDebugBAMLocation();
     void setDebugNonBAMLocation();
     void setCmdLineTrack(const char* track);
+    const char* getLocationShortName() const;
+    const char* getLocationBigFile(int location) const;
+    int getLocationDifficulty(int location) const;
+    const char* getEventName() const;
+    const char* getEventName(int gameEvent) const;
+    const char* getModeName() const;
+    const char* getModeName(int mode) const;
 };
 
 #endif /* BE_BEINTNEWRACE_H */

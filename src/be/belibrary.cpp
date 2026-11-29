@@ -164,7 +164,7 @@ INCLUDE_ASM("be/belibrary", writeToData__10cBELibraryPv);
 
 INCLUDE_ASM("be/belibrary", readFromData__10cBELibraryPv);
 
-INCLUDE_ASM("be/belibrary", func_0014AB20);
+INCLUDE_ASM("be/belibrary", func_0014AB20__10cBELibraryii);
 
 INCLUDE_ASM("be/belibrary", getScoreType__10cBELibrary13eBELocationID12eBEGameEvent);
 #ifdef SKIP_ASM

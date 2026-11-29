@@ -5,6 +5,8 @@
 #include "be/beintplayer.h"
 
 class cReplayFramePtr;
+// The name used when there is no high score table (see docs/unnamed_symbols.md).
+extern char* D_004A1244;
 struct tRiderStats;
 class cBECharProfileDB;
 
@@ -55,6 +57,10 @@ public:
     /* 0x180 */ char Unknown180[0xB0]; // getThis allocates 0x230; discard() clears only two LastEventStats
     static void purgeInterface();
     static void setScoreActive(bool value);
+    int func_001550E8(int index, int location, int gameEvent);
+    int func_00155130(int index);
+    const char* func_00155190(int index);
+    const char* func_00155208(int index);
 };
 
 #endif /* BE_BEINTSCORE_H */

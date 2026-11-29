@@ -46,9 +46,21 @@ void cBEStatInterface::discard()
 
 INCLUDE_ASM("be/beintstat", func_00148158);
 
-INCLUDE_ASM("be/beintstat", func_001482D0);
+INCLUDE_ASM("be/beintstat", func_001482D0__C16cBEStatInterfacei);
+#ifdef SKIP_ASM
+tBEStatDefault cBEStatInterface::func_001482D0(int character) const
+{
+    return cBELibrary::statDefault[character];
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00148328);
+INCLUDE_ASM("be/beintstat", func_00148328__C16cBEStatInterfacei);
+#ifdef SKIP_ASM
+tBEStatDefault cBEStatInterface::func_00148328(int rider) const
+{
+    return cBELibrary::statDefault[cBELibrary::getCharacterID(rider)];
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", setSpeed__16cBEStatInterfaceii);
 #ifdef SKIP_ASM
@@ -225,33 +237,117 @@ void cBEStatInterface::setStatLevel(int rider, int level)
 }
 #endif
 
-INCLUDE_ASM("be/beintstat", func_00148B50);
+INCLUDE_ASM("be/beintstat", setHumanSpeed__16cBEStatInterfaceiii);
+#ifdef SKIP_ASM
+void cBEStatInterface::setHumanSpeed(int profile, int value, int character)
+{
+    currentStat[profile][character].cSpeed = value;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00148B78);
+INCLUDE_ASM("be/beintstat", getHumanSpeed__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+int cBEStatInterface::getHumanSpeed(int profile, int character) const
+{
+    return currentStat[profile][character].cSpeed;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00148BA0);
+INCLUDE_ASM("be/beintstat", setHumanAccel__16cBEStatInterfaceiii);
+#ifdef SKIP_ASM
+void cBEStatInterface::setHumanAccel(int profile, int value, int character)
+{
+    currentStat[profile][character].cAccel = value;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00148BC8);
+INCLUDE_ASM("be/beintstat", getHumanAccel__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+int cBEStatInterface::getHumanAccel(int profile, int character) const
+{
+    return currentStat[profile][character].cAccel;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00148BF0);
+INCLUDE_ASM("be/beintstat", setHumanTrick__16cBEStatInterfaceiii);
+#ifdef SKIP_ASM
+void cBEStatInterface::setHumanTrick(int profile, int value, int character)
+{
+    currentStat[profile][character].cTrick = value;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00148C18);
+INCLUDE_ASM("be/beintstat", getHumanTrick__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+int cBEStatInterface::getHumanTrick(int profile, int character) const
+{
+    return currentStat[profile][character].cTrick;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00148C40);
+INCLUDE_ASM("be/beintstat", setHumanEdging__16cBEStatInterfaceiii);
+#ifdef SKIP_ASM
+void cBEStatInterface::setHumanEdging(int profile, int value, int character)
+{
+    currentStat[profile][character].cEdging = value;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00148C68);
+INCLUDE_ASM("be/beintstat", getHumanEdging__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+int cBEStatInterface::getHumanEdging(int profile, int character) const
+{
+    return currentStat[profile][character].cEdging;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00148C90);
+INCLUDE_ASM("be/beintstat", setHumanSpin__16cBEStatInterfaceiii);
+#ifdef SKIP_ASM
+void cBEStatInterface::setHumanSpin(int profile, int value, int character)
+{
+    currentStat[profile][character].cSpin = value;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00148CB8);
+INCLUDE_ASM("be/beintstat", getHumanSpin__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+int cBEStatInterface::getHumanSpin(int profile, int character) const
+{
+    return currentStat[profile][character].cSpin;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00148CE0);
+INCLUDE_ASM("be/beintstat", setHumanToughness__16cBEStatInterfaceiii);
+#ifdef SKIP_ASM
+void cBEStatInterface::setHumanToughness(int profile, int value, int character)
+{
+    currentStat[profile][character].cToughness = value;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00148D08);
+INCLUDE_ASM("be/beintstat", getHumanToughness__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+int cBEStatInterface::getHumanToughness(int profile, int character) const
+{
+    return currentStat[profile][character].cToughness;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00148D30);
+INCLUDE_ASM("be/beintstat", setHumanStability__16cBEStatInterfaceiii);
+#ifdef SKIP_ASM
+void cBEStatInterface::setHumanStability(int profile, int value, int character)
+{
+    currentStat[profile][character].cStability = value;
+}
+#endif
 
-INCLUDE_ASM("be/beintstat", func_00148D58);
+INCLUDE_ASM("be/beintstat", getHumanStability__C16cBEStatInterfaceii);
+#ifdef SKIP_ASM
+int cBEStatInterface::getHumanStability(int profile, int character) const
+{
+    return currentStat[profile][character].cStability;
+}
+#endif
 
 INCLUDE_ASM("be/beintstat", getBrakingAttrib__C16cBEStatInterfaceii);
 #ifdef SKIP_ASM

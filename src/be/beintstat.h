@@ -40,6 +40,22 @@ public:
     static tBEStatDB currentStat[3][10]; // [profile][character] on the PS2 (currentStat[4] in the PSP build)
     static void purgeInterface();
     static void setStatActive(bool value);
+    tBEStatDefault func_001482D0(int character) const;
+    tBEStatDefault func_00148328(int rider) const;
+    void setHumanSpeed(int profile, int value, int character);
+    int getHumanSpeed(int profile, int character) const;
+    void setHumanAccel(int profile, int value, int character);
+    int getHumanAccel(int profile, int character) const;
+    void setHumanTrick(int profile, int value, int character);
+    int getHumanTrick(int profile, int character) const;
+    void setHumanEdging(int profile, int value, int character);
+    int getHumanEdging(int profile, int character) const;
+    void setHumanSpin(int profile, int value, int character);
+    int getHumanSpin(int profile, int character) const;
+    void setHumanToughness(int profile, int value, int character);
+    int getHumanToughness(int profile, int character) const;
+    void setHumanStability(int profile, int value, int character);
+    int getHumanStability(int profile, int character) const;
 };
 
 #endif /* BE_BEINTSTAT_H */

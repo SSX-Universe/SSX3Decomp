@@ -12,7 +12,15 @@ void cBEProfileLib::func_001567B8(int unknown)
 }
 #endif
 
-INCLUDE_ASM("be/beprofilelib", func_00156810);
+INCLUDE_ASM("be/beprofilelib", func_00156810__13cBEProfileLib);
+#ifdef SKIP_ASM
+void cBEProfileLib::func_00156810()
+{
+    for (int i = 0; i < 10; i++) {
+        this[i].func_001519E0(i);
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beprofilelib", copy__13cBEProfileLibPC13cBEProfileLib);
 #ifdef SKIP_ASM

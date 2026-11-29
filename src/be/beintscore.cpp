@@ -1,4 +1,7 @@
 #include "common.h"
+#include "be/beintcharacter.h"
+#include "be/beintnewrace.h"
+#include "be/be.h"
 #include "bx/memman.h"
 #include "be/beintscore.h"
 #include "be/belibrary.h"
@@ -69,13 +72,53 @@ INCLUDE_ASM("be/beintscore", processEventRiderStats__17cBEScoreInterfaceiPC11tRi
 
 INCLUDE_ASM("be/beintscore", processRiderRanking__17cBEScoreInterfaceiiUi);
 
-INCLUDE_ASM("be/beintscore", func_001550E8);
+INCLUDE_ASM("be/beintscore", func_001550E8__17cBEScoreInterfaceiii);
+#ifdef SKIP_ASM
+int cBEScoreInterface::func_001550E8(int index, int location, int gameEvent)
+{
+    tBEHighScore* table = cBELibrary::func_0014AB20(location, gameEvent);
+    if (table != 0) {
+        return table[index].uiHighScore;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("be/beintscore", func_00155130);
+INCLUDE_ASM("be/beintscore", func_00155130__17cBEScoreInterfacei);
+#ifdef SKIP_ASM
+int cBEScoreInterface::func_00155130(int index)
+{
+    cBE::getBE()->getInterface(kInt_Newrace); // the result isn't used
+    tBEHighScore* table = cBELibrary::func_0014AB20(cBELibrary::raceDB.iLocationIdx, cBENewRaceInterface::newRace.cGameEvent);
+    if (table != 0) {
+        return table[index].uiHighScore;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("be/beintscore", func_00155190);
+INCLUDE_ASM("be/beintscore", func_00155190__17cBEScoreInterfacei);
+#ifdef SKIP_ASM
+const char* cBEScoreInterface::func_00155190(int index)
+{
+    cBE::getBE()->getInterface(kInt_Newrace); // the result isn't used
+    tBEHighScore* table = cBELibrary::func_0014AB20(cBELibrary::raceDB.iLocationIdx, cBENewRaceInterface::newRace.cGameEvent);
+    return table != 0 ? D_00530990[table[index].cCharacter].Name : D_004A1244;
+}
+#endif
 
-INCLUDE_ASM("be/beintscore", func_00155208);
+INCLUDE_ASM("be/beintscore", func_00155208__17cBEScoreInterfacei);
+#ifdef SKIP_ASM
+const char* cBEScoreInterface::func_00155208(int index)
+{
+    cBE::getBE()->getInterface(kInt_Newrace); // the result isn't used
+    tBEHighScore* table = cBELibrary::func_0014AB20(cBELibrary::raceDB.iLocationIdx, cBENewRaceInterface::newRace.cGameEvent);
+    if (table != 0) {
+        return table[index].strUserName;
+    }
+    return D_004A1244;
+}
+#endif
 
 INCLUDE_ASM("be/beintscore", func_00155270__17cBEScoreInterfacei);
 #ifdef SKIP_ASM

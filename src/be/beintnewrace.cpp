@@ -91,9 +91,21 @@ const char* cBENewRaceInterface::getLocationName() const
 }
 #endif
 
-INCLUDE_ASM("be/beintnewrace", func_00144C10);
+INCLUDE_ASM("be/beintnewrace", getLocationShortName__C19cBENewRaceInterface);
+#ifdef SKIP_ASM
+const char* cBENewRaceInterface::getLocationShortName() const
+{
+    return cBELibrary::locationDB[newRace.iLocationIdx].shortName;
+}
+#endif
 
-INCLUDE_ASM("be/beintnewrace", func_00144C30);
+INCLUDE_ASM("be/beintnewrace", getLocationBigFile__C19cBENewRaceInterfacei);
+#ifdef SKIP_ASM
+const char* cBENewRaceInterface::getLocationBigFile(int location) const
+{
+    return cBELibrary::locationDB[location].bigfileName;
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", getLocationFile__C19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
@@ -150,7 +162,13 @@ eBELocationID cBENewRaceInterface::getLocationIDFromScript(int script) const
 }
 #endif
 
-INCLUDE_ASM("be/beintnewrace", func_00144D18);
+INCLUDE_ASM("be/beintnewrace", getLocationDifficulty__C19cBENewRaceInterfacei);
+#ifdef SKIP_ASM
+int cBENewRaceInterface::getLocationDifficulty(int location) const
+{
+    return cBELibrary::locationDB[location].difficulty;
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", getSectionFile__C19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
@@ -300,9 +318,21 @@ bool cBENewRaceInterface::setGameEvent(eBEGameEvent gameEvent)
 }
 #endif
 
-INCLUDE_ASM("be/beintnewrace", func_00145340);
+INCLUDE_ASM("be/beintnewrace", getEventName__C19cBENewRaceInterface);
+#ifdef SKIP_ASM
+const char* cBENewRaceInterface::getEventName() const
+{
+    return D_0043E97C[newRace.cGameEvent];
+}
+#endif
 
-INCLUDE_ASM("be/beintnewrace", func_00145360);
+INCLUDE_ASM("be/beintnewrace", getEventName__C19cBENewRaceInterfacei);
+#ifdef SKIP_ASM
+const char* cBENewRaceInterface::getEventName(int gameEvent) const
+{
+    return D_0043E97C[gameEvent];
+}
+#endif
 
 INCLUDE_ASM("be/beintnewrace", getPathName__C19cBENewRaceInterface);
 #ifdef SKIP_ASM
@@ -312,9 +342,21 @@ const char* cBENewRaceInterface::getPathName() const
 }
 #endif
 
-INCLUDE_ASM("be/beintnewrace", func_00145398);
+INCLUDE_ASM("be/beintnewrace", getModeName__C19cBENewRaceInterface);
+#ifdef SKIP_ASM
+const char* cBENewRaceInterface::getModeName() const
+{
+    return D_0043E7D0[newRace.cGameMode];
+}
+#endif
 
-INCLUDE_ASM("be/beintnewrace", func_001453B8);
+INCLUDE_ASM("be/beintnewrace", getModeName__C19cBENewRaceInterfacei);
+#ifdef SKIP_ASM
+const char* cBENewRaceInterface::getModeName(int mode) const
+{
+    return D_0043E7D0[mode];
+}
+#endif
 
 INCLUDE_RODATA("be/beintnewrace", D_0045A0F0);
 
