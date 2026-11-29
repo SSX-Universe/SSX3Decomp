@@ -30,7 +30,7 @@ void func_00155AA8() {}
 
 INCLUDE_ASM("be/beintaggression", func_00155AB0);
 
-INCLUDE_ASM("be/beintaggression", func_00155B50);
+INCLUDE_ASM("be/beintaggression", getAggression__22cBEAggressionInterfaceii);
 
 INCLUDE_ASM("be/beintaggression", applyAggression__22cBEAggressionInterfaceii15eBEAggBehaviors);
 #ifdef SKIP_ASM
