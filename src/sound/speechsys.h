@@ -63,7 +63,10 @@ struct tUnknownSpeechEntry {
     /* 0x04 */ int mTimer; // counted down by func_002B1720; the entry ends at 0
     /* 0x08 */ int mChannel;
     /* 0x0C */ int Unknown0C;
-    /* 0x10 */ char Unknown10[0x10];
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ int Unknown14;
+    /* 0x18 */ float Unknown18;
+    /* 0x1C */ int Unknown1C;
 };
 
 // The speech system, at cSSXAudio + 0x5560 (no source name). Only what decompiled code uses is declared.
@@ -80,6 +83,10 @@ public:
     void func_002B1428();                      // clears the entries
     void func_002B16A0(int channel, int value); // ends the matching entries
     void func_002B1720();                      // counts the entries down
+    // Queues a speech request in a free entry (180 ticks), or, for one already queued on the same channel and id,
+    // refreshes its timer when refresh is set. 1 when queued or refreshed (unnamed; parameter order follows the
+    // entry's fields).
+    int func_002B1458(int channel, int id, int unknown3, int unknown4, float unknown5, int unknown6, bool refresh);
 
     /* 0x000 */ cStreamSys* mStreamSys;
     /* 0x004 */ cSpeechInstance** mChannels;

@@ -12,8 +12,8 @@ Snapshot as of 2026-11-29.
 | | Count | % of total |
 |---|---|---|
 | Matching | 5,633 | 37.29% |
-| Partial | 65 | 0.43% |
-| Not started | 9,409 | 62.28% |
+| Partial | 66 | 0.44% |
+| Not started | 9,408 | 62.28% |
 | **Total** | **15,107** | |
 
 Code matched: 651,904 of 3,330,556 bytes (19.57%).
@@ -91,8 +91,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/avalanche` | 23 | 0 | 17 | 40 |
 | `main/loadscreens` | 22 | 0 | 23 | 45 |
 | `replay/replaysaveload` | 22 | 0 | 7 | 29 |
+| `sound/speechsys` | 21 | 1 | 20 | 42 |
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
-| `sound/speechsys` | 21 | 0 | 21 | 42 |
 | `world/worldview` | 21 | 0 | 7 | 28 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
@@ -29439,7 +29439,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/speechsys`
 
-21 matching, 0 partial, 21 not started (42 total)
+21 matching, 1 partial, 20 not started (42 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -29464,6 +29464,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechInstance::func_002B07C0` | Matching | 89.90% | 40 |
 | `cSpeechBank::cSpeechBank(void)` | Matching | 87.50% | 32 |
 | `tUnknownSpeechSys::func_002B1248(cMonitorInstance *)` | Matching | 87.50% | 32 |
+| `tUnknownSpeechSys::func_002B1458(int, int, int, int, float, int, bool)` | Partial | 59.66% | 200 |
 
 ### `sound/ssxAudio`
 

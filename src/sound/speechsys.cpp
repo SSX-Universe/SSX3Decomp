@@ -219,7 +219,43 @@ void tUnknownSpeechSys::func_002B1428()
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_002B1458);
+INCLUDE_ASM("sound/speechsys", func_002B1458__17tUnknownSpeechSysiiiifib);
+#ifdef SKIP_ASM
+// 59.66%: same logic; retail walks the entries with a pointer into mTimer and keeps the base in another
+// register (docs/problematic_functions.md).
+int tUnknownSpeechSys::func_002B1458(int channel, int id, int unknown3, int unknown4, float unknown5, int unknown6,
+                                     bool refresh)
+{
+    int freeIndex = -1;
+    for (int i = 0; i < 10; i++) {
+        tUnknownSpeechEntry& entry = mEntries[i];
+        if (entry.mActive) {
+            if (entry.mChannel == channel && entry.Unknown0C == id) {
+                if (refresh) {
+                    entry.mTimer = 180;
+                    return 1;
+                }
+                return 0;
+            }
+        } else if (freeIndex == -1) {
+            freeIndex = i;
+        }
+    }
+    if (freeIndex == -1) {
+        return 0;
+    }
+    tUnknownSpeechEntry& entry = mEntries[freeIndex];
+    entry.mActive = 1;
+    entry.mTimer = 180;
+    entry.mChannel = channel;
+    entry.Unknown0C = id;
+    entry.Unknown10 = unknown3;
+    entry.Unknown14 = unknown4;
+    entry.Unknown18 = unknown5;
+    entry.Unknown1C = unknown6;
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002B1520);
 

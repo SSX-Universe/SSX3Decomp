@@ -60,6 +60,8 @@ public:
     void BoostBar(cRider* rider, float bar, float amount);
     // A rider reaction sound (sound/ssxSpeech; see docs/unnamed_symbols.md). cRider::checkForReaction calls it.
     void func_0029FF80(cRider* rider, int unknown);
+    // Uses only this; called by most of the rider sound events (unnamed, ~52 callers).
+    void func_002906B8();
     // A rider finish sound (sound/ssxSpeech; see docs/unnamed_symbols.md). cRider::updateFinishTest calls it with 2.
     void func_002A3C00(cRider* rider, int unknown);
     // Empty on the PS2.

@@ -568,3 +568,10 @@ gap after the clear__10cPopupInfo call. Tried: swapping the if/else (25.61%).
 Same calls and stores; retail stores Unknown00 in both branches (a beql delay slot) and then 0x8 and 0xC, ours 0xC
 first. Not retried. (`BuddyMan::func_00261460` was left without C++: retail tests UnknownD8 with xori/beqz, ours
 with li/beq, the same pattern as managerDeviceSelectUpdate; three tries, 35%.)
+
+## sound/speechsys: `func_002B1458__17tUnknownSpeechSysiiiifib` (59.66%)
+
+Same reads, writes and returns (find a matching or free entry among the ten; refresh or fill it). Retail walks the
+entries with a pointer to entry 0's mTimer (this+0x1C) and writes the new entry through both this+0x18+i*32 and
+this+i*32; ours uses one pointer. Tried: indexing mEntries[i] throughout (43.46%), testing inactive first (26.12%).
+The parameter order is a guess from the entry's field order.
