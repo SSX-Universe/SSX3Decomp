@@ -41,7 +41,10 @@ public:
 class cBackgroundMan {
 public:
     cBackgroundMan();
+    ~cBackgroundMan();
     bool loadImages();
+    // Makes that image the active one, or none (-1) if it is out of range; returns true (unnamed).
+    bool func_0017AC98(int image);
 
     /* 0x00 */ int* mpiImageTID;
     /* 0x04 */ int miNumImage;
@@ -124,7 +127,10 @@ public:
         /* 0x0 */ cDebugLobbyScreen* Screen;
     };
 
-    /* 0x0004 */ char Unknown0004[0x1C14];
+    /* 0x0004 */ int Unknown0004; // which page the lobby shows (each handler sets its own value)
+    /* 0x0008 */ cMenuSys MenuSys;
+    /* 0x0070 */ char Unknown0070[0x14C4];
+    /* 0x1534 */ char Unknown1534[0x6E4]; // the menu func_0017E3B8 opens starts here
 };
 
 // A menu with one abort item (name from the mangled symbols).
