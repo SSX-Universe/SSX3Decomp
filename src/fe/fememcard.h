@@ -77,6 +77,7 @@ public:
     int checkNextAvailableDevice(cMCOverlayManager* manager, int device, bool previous);
     void SetLoadPressed(bool pressed);
     static void exitDelete();
+    static void callbackConfirmDelete();
 
     static cFEMemCard* mInstance; // gp-0x10C8
 
