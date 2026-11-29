@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,854 | 32.13% |
+| Matching | 4,875 | 32.27% |
 | Partial | 57 | 0.38% |
-| Not started | 10,196 | 67.49% |
+| Not started | 10,175 | 67.35% |
 | **Total** | **15,107** | |
 
-Code matched: 591,080 of 3,330,556 bytes (17.75%).
+Code matched: 598,152 of 3,330,556 bytes (17.96%).
 
 ## Per-file summary
 
@@ -31,10 +31,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptman` | 86 | 1 | 22 | 109 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
+| `fe/fememcard` | 64 | 0 | 2 | 66 |
 | `visualfx/renderstateman` | 64 | 0 | 11 | 75 |
 | `be/beintreward` | 59 | 1 | 4 | 64 |
 | `ai/rider` | 55 | 3 | 56 | 114 |
-| `fe/fememcard` | 57 | 0 | 9 | 66 |
 | `fe/fepopup` | 54 | 0 | 28 | 82 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
 | `ai/computer` | 52 | 0 | 23 | 75 |
@@ -122,6 +122,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uidef` | 13 | 0 | 2 | 15 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `ai/control/wipeoutcontrol` | 12 | 0 | 4 | 16 |
+| `be/beintscore` | 12 | 0 | 9 | 21 |
 | `object/rollermodifier` | 12 | 0 | 0 | 12 |
 | `ui/uilistbox` | 12 | 0 | 5 | 17 |
 | `visualfx/splashfx` | 11 | 1 | 7 | 19 |
@@ -132,7 +133,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/frameptr` | 11 | 0 | 4 | 15 |
 | `ui/uimenu` | 11 | 0 | 3 | 14 |
 | `ai/riderhandler` | 10 | 0 | 8 | 18 |
-| `be/beintscore` | 10 | 0 | 11 | 21 |
 | `be/belibrary` | 10 | 0 | 4 | 14 |
 | `bx/bxutil` | 10 | 0 | 0 | 10 |
 | `fe/felocale` | 10 | 0 | 1 | 11 |
@@ -268,6 +268,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjrider` | 2 | 0 | 1 | 3 |
 | `sound/banksys` | 2 | 0 | 0 | 2 |
 | `sound/icepick/worldsound` | 2 | 0 | 15 | 17 |
+| `sound/ps2soundman` | 2 | 0 | 10 | 12 |
 | `util/bxmemcard` | 2 | 0 | 1 | 3 |
 | `util/localefile` | 2 | 0 | 2 | 4 |
 | `visualfx/boardwakefx` | 2 | 0 | 6 | 8 |
@@ -793,6 +794,16 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_001DCCA8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD580` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DD918` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DDD28` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DDD38` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DDD48` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DDD58` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DDD68` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DDD78` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DDD88` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DDD98` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DDDA8` | 1 | 0 | 0 | 1 |
+| `_Unknown/func_001DDDB8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DDDD8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DDDE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001DDDE8` | 1 | 0 | 0 | 1 |
@@ -9741,43 +9752,83 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_001DDD28`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEMemCard::isSavePressed` | Matching | 74.75% | 16 |
 
 ### `_Unknown/func_001DDD38`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEMemCard::isLoadPressed` | Matching | 74.75% | 16 |
 
 ### `_Unknown/func_001DDD48`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEMemCard::isDeletePressed` | Matching | 74.75% | 16 |
 
 ### `_Unknown/func_001DDD58`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEMemCard::isCancelPressed` | Matching | 99.75% | 16 |
 
 ### `_Unknown/func_001DDD68`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEMemCard::isOWPressed` | Matching | 74.75% | 16 |
 
 ### `_Unknown/func_001DDD78`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEMemCard::isDeviceSelected` | Matching | 74.75% | 16 |
 
 ### `_Unknown/func_001DDD88`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEMemCard::isNextMCPressed` | Matching | 99.75% | 16 |
 
 ### `_Unknown/func_001DDD98`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEMemCard::isPrevMCPressed` | Matching | 99.75% | 16 |
 
 ### `_Unknown/func_001DDDA8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEMemCard::isFormatPressed` | Matching | 74.75% | 16 |
 
 ### `_Unknown/func_001DDDB8`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEMemCard::callbackIsRetryPressed` | Matching | 99.75% | 16 |
 
 ### `_Unknown/func_001DDDC8`
 
@@ -25281,7 +25332,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintscore`
 
-10 matching, 0 partial, 11 not started (21 total)
+12 matching, 0 partial, 9 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25295,6 +25346,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEScoreInterface::getThis` | Matching | 95.29% | 96 |
 | `cBEScoreInterface::getCurrentHighlightLevel(int)` | Matching | 94.44% | 72 |
 | `cBEScoreInterface::cBEScoreInterface(void)` | Matching | 92.86% | 56 |
+| `cBEScoreInterface::func_001552F8(int, int)` | Matching | 91.67% | 48 |
+| `cBEScoreInterface::func_00155270(int)` | Matching | 83.33% | 24 |
 
 ### `be/beintstat`
 
@@ -26044,11 +26097,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fememcard`
 
-57 matching, 0 partial, 9 not started (66 total)
+64 matching, 0 partial, 2 not started (66 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_001D5F38()` | Matching | 100.00% | 8 |
+| `cFEMemCard::writeDone` | Matching | 100.00% | 8 |
 | `cFEMemCard::updateStart` | Matching | 100.00% | 64 |
 | `func_001D93A8()` | Matching | 100.00% | 8 |
 | `func_001D93C0()` | Matching | 100.00% | 8 |
@@ -26059,21 +26112,28 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEMemCard::checkNextAvailableDevice(cMCOverlayManager *, int, bool)` | Matching | 100.00% | 56 |
 | `cFEMemCard::onLoseFocus(cUIState *)` | Matching | 100.00% | 8 |
 | `cFEMemCard::displayFileOK` | Matching | 99.98% | 200 |
+| `cFEMemCard::readDone` | Matching | 99.97% | 1408 |
 | `cFEMemCard::callbackCardsChecked` | Matching | 99.96% | 224 |
+| `cFEMemCard::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.96% | 1248 |
 | `cFEMemCard::~cFEMemCard(void)` | Matching | 99.93% | 56 |
+| `cFEMemCard::callbackReadUpdate(int)` | Matching | 99.92% | 336 |
 | `cFEMemCard::callbackWriteUpdate(int)` | Matching | 99.90% | 120 |
-| `cFEMemCard::callbackReadSuccess` | Matching | 99.78% | 288 |
 | `cFEMemCard::callbackConfirmDelete` | Matching | 99.70% | 352 |
 | `cFEMemCard::cFEMemCard(cUIEngine *, int, tOVStateEnum)` | Matching | 99.69% | 128 |
 | `cFEMemCard::callbackFileChecked` | Matching | 99.64% | 392 |
+| `cFEMemCard::callbackReadSuccess` | Matching | 99.64% | 288 |
 | `cFEMemCard::callbackConfirmFormat` | Matching | 99.64% | 264 |
 | `cFEMemCard::func_001D68E8` | Matching | 99.63% | 248 |
 | `cFEMemCard::callbackSaveSuccess` | Matching | 99.63% | 280 |
 | `cFEMemCard::callbackConfirmNoCards` | Matching | 99.62% | 648 |
 | `cFEMemCard::callbackConfirmLoadFailed` | Matching | 99.59% | 344 |
+| `cFEMemCard::initFEMemCard(int)` | Matching | 99.58% | 1072 |
 | `cFEMemCard::callbackConfirmInvalidCard` | Matching | 99.56% | 432 |
 | `cFEMemCard::callbackDeleteFailed` | Matching | 99.56% | 320 |
 | `cFEMemCard::callbackConfirmFormatDone` | Matching | 99.53% | 296 |
+| `cFEMemCard::onUpdate` | Matching | 99.49% | 1144 |
+| `cFEMemCard::triggerDisplayState(int)` | Matching | 99.35% | 880 |
+| `cFEMemCard::writeStart` | Matching | 99.24% | 648 |
 | `cFEMemCard::readStart` | Matching | 98.68% | 328 |
 | `cFEMemCard::callbackFileCorrupt` | Matching | 98.58% | 384 |
 | `cFEMemCard::callbackConfirmSaveTooBig` | Matching | 98.58% | 384 |
@@ -29204,7 +29264,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ps2soundman`
 
-0 matching, 0 partial, 12 not started (12 total)
+2 matching, 0 partial, 10 not started (12 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2SoundManager::cPS2SoundManager(void)` | Matching | 99.17% | 48 |
+| `cSoundManager::Construct` | Matching | 92.14% | 56 |
 
 ### `sound/sndplayopts`
 
