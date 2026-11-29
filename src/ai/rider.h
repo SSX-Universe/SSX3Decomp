@@ -324,6 +324,7 @@ public:
     void cancelRiderTransitions();
     t4Vector getUp() const { return Up; }
     t4Vector getSide() const;
+    t4Vector getRotation() const;
     cRiderHandler* getRiderHandler() { return RiderHandler; }
     t4Vector getFront() const { return Front; }
     float getHeading(); // the angle of the front vector in the ground plane
