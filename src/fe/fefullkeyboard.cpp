@@ -507,6 +507,70 @@ bool cKeyboardPopup::handleMovementDownFromLast(bool wrap)
 #endif
 
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementUpFromNumberRow__14cKeyboardPopupb);
+#ifdef SKIP_ASM
+// Up from the number row: to the quick keys when ESC can be selected, otherwise to the bottom row.
+bool cKeyboardPopup::handleMovementUpFromNumberRow(bool wrap)
+{
+    bool otherState;
+    bool escAllowed = allowSelection(eKeyboard_ESC, 0);
+    if (escAllowed) {
+        if (miCurrentKey >= eKeyboard_2 && miCurrentKey <= eKeyboard_3) {
+            miCurrentKey = eKeyboard_Q1;
+            return true;
+        } else if (miCurrentKey == eKeyboard_4) {
+            miCurrentKey = eKeyboard_Q2;
+            return true;
+        }
+        return false;
+    }
+    if (miCurrentKey >= eKeyboard_1 && miCurrentKey <= eKeyboard_8) {
+        if (allowSelection(eKeyboard_SPACE, &otherState)) {
+            miCurrentKey = eKeyboard_SPACE;
+        } else {
+            if (otherState) {
+                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            }
+            if (miCurrentKey == eKeyboard_6) {
+                skipRowToBottom(eKeyboard_N);
+            } else {
+                skipRowToBottom(-1);
+            }
+        }
+        return true;
+    } else if (miCurrentKey == eKeyboard_9) {
+        if (allowSelection(eKeyboard_LARROW, &otherState)) {
+            miCurrentKey = eKeyboard_LARROW;
+        } else {
+            if (otherState) {
+                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            }
+            skipRowToBottom(-1);
+        }
+        return true;
+    } else if (miCurrentKey == eKeyboard_EQUALS) {
+        if (allowSelection(eKeyboard_RARROW, &otherState)) {
+            miCurrentKey = eKeyboard_RARROW;
+        } else {
+            if (otherState) {
+                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            }
+            skipRowToBottom(-1);
+        }
+        return true;
+    } else if (miCurrentKey >= eKeyboard_0 && miCurrentKey <= eKeyboard_MINUS) {
+        if (allowSelection(eKeyboard_DARROW, &otherState)) {
+            miCurrentKey = eKeyboard_DARROW;
+        } else {
+            if (otherState) {
+                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            }
+            skipRowToBottom(-1);
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementUpFromLast__14cKeyboardPopupb);
 #ifdef SKIP_ASM
