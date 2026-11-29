@@ -252,12 +252,17 @@ bool cWorldView::loadSection(unsigned int section, float priority)
         {
         case kSection_Empty:
             mp_SectionState[section].state = kSection_LoadQueue;
-            return true;
+            break;
         case kSection_UnLoadQueue:
             mp_SectionState[section].state = kSection_Loaded;
             break;
         case kSection_UnLoading:
             return false;
+        case kSection_LoadQueue:
+        case kSection_Loading:
+        case kSection_Loaded:
+        case kSection_Active:
+            break;
         }
     }
     return true;

@@ -157,12 +157,6 @@ counting down from the last entry. Retail builds the fill value with `lui/ori` (
 PoolId) before the loop; ours gets `addiu -1`. Tried: assigning `m_ID = 0xFFFFFFFF` directly or through a
 setter (81%), and Invalid() with an initializer (77%).
 
-## world/worldview: loadSection__10cWorldViewUif (50%)
-
-Behaviour and instruction count match (a jump-table switch on the section state). Retail moves this into a2
-and reuses a0 for section * 8, keeping &mp_SectionState and the offset in separate registers; ours keeps this
-in a0. Tried an early return instead of the enclosing if (worse).
-
 ## ui/uithing: applyPivot__8cUIThingP8t3VectorRC8t3Vector (98%)
 
 Only register numbering differs: retail keeps the pivot bits in a0 (this is dead after the load), ours in v1.
