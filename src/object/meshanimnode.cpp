@@ -5,6 +5,13 @@
 INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP15tInstanceRecordP17tMakeMeshAnimDataPC12tCollideInfoP13cInstanceNode);
 
 INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cMeshAnimNode::cMeshAnimNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cMeshAnimNodeState*>(this)), sizeof(cMeshAnimNodeState));
+    Life = -1.0f;
+}
+#endif
 
 INCLUDE_ASM("object/meshanimnode", _$_13cMeshAnimNode);
 #ifdef SKIP_ASM
