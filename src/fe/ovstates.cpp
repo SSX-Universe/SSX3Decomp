@@ -10,6 +10,9 @@
 #include "main/gamestate.h"
 #include "main/ssxapp.h"
 #include "fe/felocale.h"
+#include "be/be.h"
+#include "be/beintnewrace.h"
+#include "network/gamecomm.h"
 #include "ui/uitext.h"
 #include "ui/uimenu.h"
 #include "ui/uithing.h"
@@ -122,6 +125,18 @@ void cPDATemplate::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/ovstates", getResultsOverlay__15cOVStateManagerii);
+#ifdef SKIP_ASM
+int cOVStateManager::getResultsOverlay(int unknown, int unknown2)
+{
+    if (unknown >= 6 && unknown <= 11) {
+        return 0x16;
+    }
+    if ((unknown >= 4 && unknown <= 5) || unknown == 0 || unknown2 == 3) {
+        return 0xB;
+    }
+    return 0xA;
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", func_0020A8F8);
 
@@ -131,13 +146,59 @@ INCLUDE_ASM("fe/ovstates", func_0020BAB8);
 
 INCLUDE_ASM("fe/ovstates", func_0020CA10);
 
-INCLUDE_ASM("fe/ovstates", func_0020CB58);
+INCLUDE_ASM("fe/ovstates", replayOverlayActive__15cOVStateManager);
+#ifdef SKIP_ASM
+bool cOVStateManager::replayOverlayActive()
+{
+    return SSXApp->getGame()->getUI()->mStateStack.findState(GetHashValue32("64replay")) != 0;
+}
+#endif
 
-INCLUDE_ASM("fe/ovstates", func_0020CBA0);
+INCLUDE_ASM("fe/ovstates", pauseOverlayActive__15cOVStateManager);
+#ifdef SKIP_ASM
+bool cOVStateManager::pauseOverlayActive()
+{
+    return SSXApp->getGame()->getUI()->mStateStack.findState(GetHashValue32("cOVTemplate_PauseMenu")) != 0;
+}
+#endif
 
-INCLUDE_ASM("fe/ovstates", func_0020CBE8);
+INCLUDE_ASM("fe/ovstates", allowPauseMenu__15cOVStateManager);
+#ifdef SKIP_ASM
+bool cOVStateManager::allowPauseMenu()
+{
+    cUIEngine* ui = SSXApp->getGame()->getUI();
+    if (pauseOverlayActive()) {
+        return false;
+    }
+    cUIState* state = ui->mStateStack.getCurrentState();
+    if (state != 0) {
+        if (state->isPopup()) {
+            return false;
+        }
+        return static_cast<cOVState*>(state)->allowPauseMenu();
+    }
+    return true;
+}
+#endif
 
-INCLUDE_ASM("fe/ovstates", func_0020CC60);
+INCLUDE_ASM("fe/ovstates", triggerFinishOverlay__15cOVStateManager);
+#ifdef SKIP_ASM
+void cOVStateManager::triggerFinishOverlay()
+{
+    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(0)));
+    eBEGameMode mode = race->getGameMode();
+    eBEGamePath path = race->getGamePath();
+    if (mode == 0 || path == 2) {
+        triggerOverlay(static_cast<tOVStateEnum>(0xC));
+    } else if ((mode >= 1 && mode <= 3) || mode == 6) {
+        triggerOverlay(static_cast<tOVStateEnum>(0xD));
+    } else if (mode == 4) {
+        setStatus(kOVSTATUS_EXIT);
+    } else {
+        triggerOverlay(static_cast<tOVStateEnum>(0xC));
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", gotoNextOverlay__15cOVStateManager);
 
@@ -170,9 +231,23 @@ void cOVStateManager::removePDATemplate()
 
 INCLUDE_ASM("fe/ovstates", func_0020D1D8);
 
-INCLUDE_ASM("fe/ovstates", func_0020D308);
+INCLUDE_ASM("fe/ovstates", onWidgetMenu__18cOVTemplate_SimpleP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cOVTemplate_Simple::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+{
+    return event == 6 ? 0x101 : 0;
+}
+#endif
 
-INCLUDE_ASM("fe/ovstates", func_0020D318);
+INCLUDE_ASM("fe/ovstates", onWidgetEvent__18cOVTemplate_SimpleP8cUIThingUi);
+#ifdef SKIP_ASM
+void cOVTemplate_Simple::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget != 0 && event == 5) {
+        cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", onCreateScreen__18cOVTemplate_Dialog);
 #ifdef SKIP_ASM
@@ -219,12 +294,40 @@ void cOVTemplate_Dialog::onCreateScreen()
 #endif
 
 INCLUDE_ASM("fe/ovstates", onWidgetCreate__18cOVTemplate_DialogP8cUIThing);
+#ifdef SKIP_ASM
+// Selects the second choice of the dialog's menu, or the first for dialog type 6.
+void cOVTemplate_Dialog::onWidgetCreate(cUIThing* widget)
+{
+    unsigned int hashName = widget->mHashName;
+    if (hashName == GetHashValue32("Menu0000")) {
+        if (mDialogType == 6) {
+            static_cast<cUIMenu*>(widget)->setSelectedByIndex(0);
+        } else {
+            static_cast<cUIMenu*>(widget)->setSelectedByIndex(1);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", func_0020D568);
 
 INCLUDE_ASM("fe/ovstates", onWidgetEvent__18cOVTemplate_DialogP8cUIThingUi);
 
-INCLUDE_ASM("fe/ovstates", func_0020DBD0);
+INCLUDE_ASM("fe/ovstates", onUpdate__18cOVTemplate_Dialog);
+#ifdef SKIP_ASM
+// Closes the dialog when the online game's pause or overlay timer has run out.
+void cOVTemplate_Dialog::onUpdate()
+{
+    cOVState::onUpdate();
+    if (cGameComm::instance != 0 && cGameComm::instance->isPauseTimeout()) {
+        int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
+        if (frame != 0xFFFF) {
+            mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
+        }
+        getEngine()->mStateStack.pop(1);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstates", onCreateScreen__15cOVState_REPLAY);
 #ifdef SKIP_ASM
