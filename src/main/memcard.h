@@ -1,6 +1,9 @@
 #ifndef MAIN_MEMCARD_H
 #define MAIN_MEMCARD_H
 
+// main/gamerender emits the out-of-line copies of the inline functions.
+#pragma interface
+
 #include "common.h"
 
 enum tMCOverlayManagerState {
@@ -210,6 +213,22 @@ public:
     void PollForFullCard(bool poll) { mPollForFullCard = poll; }
     bool isInDeleteOperation() { return mDelete; }
     bool isInLoadOperation() { return callbackIsLoadPressed(); }
+    cMemCard* getMemCard() const { return mpMemCard; }
+    void forceCardStatusAck() { mCurrDeviceStateAck = true; }
+    // Inline in the PSP build; defined in main/gamerender, because including util/bxustr.h here changes how
+    // cFEMemCard's constructor compiles.
+    void setNewFileName(const unsigned short* name);
+    void setNewFileName(const char* name);
+    unsigned short* getNewFileName() { return mNewFileName; }
+    // Inline copies with no PSP name (main/gamerender).
+    void func_00244840(bool poll) { mPollForUnformatted = poll; }
+    void func_00244848(bool poll) { mPollForNoCard = poll; }
+    void func_00244850(bool show) { mShowCardChangeNotify = show; }
+    void func_00244858(bool retry) { mRetryToInit = retry; }
+    bool func_00244790() { return !mCurrDeviceStateAck && mCurrDeviceStateLast != 0; }
+    bool func_002447B0() { return mCurrDeviceStateLast != 0; }
+    int func_002447C0() { return mCurrDeviceStateLast; }
+    int func_002447D8() { return ((static_cast<unsigned int>(mCurrDeviceStateLast) >> 5) & 0xF) - 1; }
     bool updateDeviceStateMonitor();
     int getDeviceState(); // sDeviceState in the PSP build
     void TriggerPollNoCardError();
@@ -396,7 +415,9 @@ public:
     /* 0x1B4 */ unsigned short mMatch[32]; // the file name pattern a load looks for
     /* 0x1F4 */ char Unknown1F4[0x40];
     /* 0x234 */ unsigned short mActiveTitleString[32]; // PSP 0x188
-    /* 0x274 */ char Unknown274[0xC4];
+    /* 0x274 */ char Unknown274[0x2];
+    /* 0x276 */ unsigned short mNewFileName[32]; // the length is not known
+    /* 0x2B6 */ char Unknown2B6[0x82];
     /* 0x338 */ bool mCheckCard; // PSP 0x248
     /* 0x33C */ int mCheckDeviceTicks;
     /* 0x340 */ bool mCheckAllowed;

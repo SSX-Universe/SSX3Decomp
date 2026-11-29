@@ -1,5 +1,6 @@
 #ifdef SKIP_ASM
 #pragma implementation "game.h"
+#pragma implementation "memcard.h"
 #endif
 #include "common.h"
 #include "main/gamemodeman.h"
@@ -8,6 +9,7 @@
 #include "main/game.h"
 #include "util/ssxstatsman.h"
 #include "main/memcard.h"
+#include "util/bxustr.h"
 #include "input/input.h"
 #include "visualfx/visualeffectsman.h"
 
@@ -426,41 +428,101 @@ INCLUDE_ASM("main/gamerender", _$_15cGMDebugHandler);
 cGMDebugHandler::~cGMDebugHandler() {}
 #endif
 
-INCLUDE_ASM("main/gamerender", func_00244750);
+INCLUDE_ASM("main/gamerender", getMemCard__C17cMCOverlayManager);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244758);
+INCLUDE_ASM("main/gamerender", GetState__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244760);
+INCLUDE_ASM("main/gamerender", isInSaveOperation__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244768);
+INCLUDE_ASM("main/gamerender", isInDeleteOperation__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244770);
+INCLUDE_ASM("main/gamerender", isInLoadOperation__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244790);
+INCLUDE_ASM("main/gamerender", func_00244790__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_002447B0);
+INCLUDE_ASM("main/gamerender", func_002447B0__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_002447C0);
+INCLUDE_ASM("main/gamerender", func_002447C0__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_002447C8);
+INCLUDE_ASM("main/gamerender", forceCardStatusAck__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_002447D8);
+INCLUDE_ASM("main/gamerender", func_002447D8__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_002447F0);
+INCLUDE_ASM("main/gamerender", setNewFileName__17cMCOverlayManagerPCUs);
+#ifdef SKIP_ASM
+void cMCOverlayManager::setNewFileName(const unsigned short* name)
+{
+    strcpy(mNewFileName, name);
+}
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244810);
+INCLUDE_ASM("main/gamerender", setNewFileName__17cMCOverlayManagerPCc);
+#ifdef SKIP_ASM
+void cMCOverlayManager::setNewFileName(const char* name)
+{
+    strcpy(mNewFileName, name);
+}
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244830);
+INCLUDE_ASM("main/gamerender", getNewFileName__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244838);
+INCLUDE_ASM("main/gamerender", PollForFullCard__17cMCOverlayManagerb);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244840);
+INCLUDE_ASM("main/gamerender", func_00244840__17cMCOverlayManagerb);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244848);
+INCLUDE_ASM("main/gamerender", func_00244848__17cMCOverlayManagerb);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244850);
+INCLUDE_ASM("main/gamerender", func_00244850__17cMCOverlayManagerb);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
-INCLUDE_ASM("main/gamerender", func_00244858);
+INCLUDE_ASM("main/gamerender", func_00244858__17cMCOverlayManagerb);
+#ifdef SKIP_ASM
+// Inline in main/memcard.h; emitted here by the #pragma implementation at the top of this file.
+#endif
 
 INCLUDE_ASM("main/gamerender", CallbackMemcard__17cMCOverlayManager);
 #ifdef SKIP_ASM
