@@ -28,6 +28,7 @@ public:
     // The script's own header inside raw script data, or null if the sequence header is shorter than 13 bytes.
     static const char* GetHeader(const char* pData);
     static int GetNumEntities(const char* pData);
+    int GetNumEntities() { return mpSystemHeader->numEntities; }
     static unsigned int GetProjectID(const char* pData);
     static unsigned int GetDataSize(const char* pData);
     void SetLoop(bool loopScript);

@@ -41,6 +41,8 @@ public:
     void purgeTheAIFwdDiffCache();
     // Intersects the terrain along the test (PSP name and signature).
     void terrainIntersect(cWorldIntersectType& test, tIntersectInfo& info, tIntHint* hint);
+    // Finds the ground below a point (PSP name and signature); false when there is none.
+    bool getGroundHeight(const t4Vector& pos, t4Vector& groundPos, t4Vector& groundNormal);
 
     /* 0xA4 */ cAIFwdDiffCache* TheAIFwdDiffCache;
 };

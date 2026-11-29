@@ -10,6 +10,8 @@ struct t2Vector {
         x = x_;
         y = y_;
     }
+    inline t2Vector(const struct t3Vector& v); // the x and y of v (t2Vector(const t3vect&) in the PSP build)
+    inline float operator~() const;           // length (t2vect::operator~); defined in eamath.h
 
     t2Vector operator+(const t2Vector& v) const { return t2Vector(x + v.x, y + v.y); }
     t2Vector operator-() const { return t2Vector(-x, -y); }
@@ -80,6 +82,12 @@ struct t3Vector {
 
     static const t3Vector Zero; // (0, 0, 0); t3vect::Zero in the PSP build
 };
+
+inline t2Vector::t2Vector(const t3Vector& v)
+{
+    x = v.x;
+    y = v.y;
+}
 
 // Only the components are declared so far. The PSP build derives t4Vector from t4vect, which holds them in an
 // anonymous union and has static Zero/Origin/XAxis/YAxis/ZAxis constants. Size 0x10, 16-byte aligned (the PS2

@@ -100,6 +100,8 @@ inline float fATan2(float y, float x)
 
 } // namespace Math
 } // namespace EA
+// t2vect::operator~ in the PSP build: the vector's length.
+inline float t2Vector::operator~() const { return EA::Math::fSqrt(x * x + y * y); }
 
 // t3Vector operators that need the math helpers (t3vect in the PSP build).
 inline float t3Vector::operator~() const

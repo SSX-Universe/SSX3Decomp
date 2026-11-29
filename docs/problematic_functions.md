@@ -505,13 +505,17 @@ Only the order of two loop set-up instructions differs: retail sets up the highl
 before the pointer to its Stats (this + 0x498), ours the other way round. Tried: a reference or pointer local,
 Highlight[i] throughout, static inline helpers (with and without the player id), and swapping the Frame and
 PlayerId stores. The three highlights/chapters need the `markCount` local, and the two loops share `i`.
-## cSSXScriptEngine::FillOrientationFromStartPointInfo (scripter/ssxscriptengine) - 97.10%
+## cSSXScriptEngine::GetAnchorOrientation (scripter/ssxscriptengine) - 97.27%
 
-`FillOrientationFromStartPointInfo__16cSSXScriptEngineP6cRiderR8t4VectorRfN23`. Same behaviour. Only the scheduling of
-the start point's Dir loads before the pitch square root differs: retail loads x, then z, then y, and stores flat.x
-right after the x load. Tried: z in a local before or after the t2Vector, a separate length local, building flat
-member by member (97.56%, unnatural), and t3Vector or t4Vector copies of Dir (78-80%). The sibling
-FillOrientationFromRiderOrientationInfo matches with the same shape.
+`GetAnchorOrientation__16cSSXScriptEngineiP17cScriptPlayerMainR8t4VectorRfN24`. Same behaviour. Only anchor 25
+differs: retail keeps the `pos.z -= 1000.0f` store ahead of the SSXApp->Game->BXNash loads, so that case keeps its own
+copy of the ground-height setup and only shares the call with the other ground cases. Ours hoists the loads above the
+store, and cross-jumping then shares the whole setup (12 bytes shorter). Taking the nash pointer into a local first
+keeps the separate copy (968 bytes, 96.85%) but still schedules the loads early. Tried: the subtraction inside or
+outside the ground block, `pos.z = pos.z - 1000.0f`, `+= -1000.0f`, the members (`SSXApp->Game->BXNash`) instead of
+the accessors, a cGame or cSSXApp local, function-scope hit/normal vectors, an inverted ground test, and t4Vector's
+components in an anonymous union (as in the PSP's t4vect). The rest (60-case jump table, the lazily built static
+offset table) matches.
 
 ## object/parentmodifier: `intersect__15cMagnetModifierR19cWorldIntersectTypeP14tIntersectInfoii` (97.43%), `update__15cMagnetModifier` (97.37%)
 - intersect: only the loop's registers differ (retail leaves a0 free for the loop constants). Calling

@@ -10,6 +10,7 @@
 #include "scripter/scriptobjcammgr.h"
 #include "scripter/scriptobjgs.h"
 #include "scripter/scriptobjevent.h"
+#include "be/belibrary.h"
 
 // A loaded script data bank. Size 0x10 on PS2 (cSSXScriptEngine indexes mScriptDataBanks 0x10 apart); the PSP
 // build also has bankMemSize and a 64-byte debug file name.
@@ -463,6 +464,7 @@ public:
     void DeInitOnce();
     cRider* GetSubjectRider(int role, cScriptPlayerMain* player);
     void AppendStartSequence(eNISStartSituation situation);
+    void AppendEndEventSequence();
     void InitOnce();
     void SyncLoadScriptBank(int bankNum, const char* pFilename, int memFlags, int dataIdentifier, char* pMem, int memSize);
     void OnAttachData(const char* name, void* data, int size, void*& userData1, void*& userData2);
@@ -479,6 +481,13 @@ public:
     void Update();
     void OnStartScript(cScriptPlayerMain* pPlayer, int scriptIndex, void* pUserData);
     void PlayTransportSequence(bool isGondolaSequence, bool doLeave);
+    // The position and rotation of a script anchor: a subject rider, a rider's start point or an anchor object.
+    void GetAnchorOrientation(int anchor, cScriptPlayerMain* player, t4Vector& pos, float& roll, float& pitch,
+                              float& yaw);
+    // The world position and rotation of an anchor object of a section's anchor table (section 50: the race
+    // location's own section), optionally moved by an offset in the object's frame.
+    void FillOrientationFromObjectOrientationInfo(int anchorIndex, t4Vector& pos, float& roll, float& pitch,
+                                                  float& yaw, eBESectionID section, t4Vector* offset);
     void DisallowNISListSkip(int numFrames);
     cTransitionObj* MakeTransitionObject(int transition, int colour);
     tScriptAnimBankInfo* GetAnimationBankInfo(int bankID);
@@ -524,6 +533,15 @@ extern const char* D_004A3494;
 extern const char* D_004A3498;
 // The main script bank's file name (small data, unnamed).
 extern const char* D_004A349C;
+
+// The world section of each race location (unnamed table in .rodata).
+extern const eBESectionID D_00482660[23];
+
+// The AI index of the rider in each place of the last race (unnamed; cGameModeMan::iCharRank in the PSP build).
+extern int D_00536708[10];
+
+// The roleBits index of each actor role, or -1 for none (unnamed table in .rodata).
+extern const int D_00482608[22];
 
 // One bit per character identity (unnamed table in .rodata).
 extern const int D_00481BB0[];
@@ -606,7 +624,12 @@ struct tSSXFrameGameStateManager {
     /* 0x4 */ tGameState* pGameStateList;
 };
 
-struct tSSXHeaderActor;
+// An actor's script header (PSP name). The PS2 layout differs from the PSP's: its character mask is 16-bit.
+struct tSSXHeaderActor {
+    /* 0x0 */ signed char role;
+    /* 0x1 */ signed char anchorPos;
+    /* 0x2 */ short character; // one bit per character identity (D_00481BB0); 0 for anyone
+};
 // The actor script header at the start of the entity's header data.
 const tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* pEntity);
 // The actor header of one variation (cScriptPlayerEntity::GetHeader(int)).
