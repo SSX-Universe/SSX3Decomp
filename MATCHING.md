@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,672 | 30.93% |
+| Matching | 4,677 | 30.96% |
 | Partial | 54 | 0.36% |
-| Not started | 10,381 | 68.72% |
+| Not started | 10,376 | 68.68% |
 | **Total** | **15,107** | |
 
-Code matched: 552,960 of 3,330,556 bytes (16.60%).
+Code matched: 555,544 of 3,330,556 bytes (16.68%).
 
 ## Per-file summary
 
@@ -413,6 +413,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cFEStateLodgeRiderDetail_onWidgetCreate` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateLodge_dtor` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateLodge_onCreateScreen` | 1 | 0 | 0 | 1 |
+| `_Unknown/cFEStateLodge_onWidgetCreate` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateLodge_onWidgetEvent` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateLodge_onWidgetMenu` | 1 | 0 | 0 | 1 |
 | `_Unknown/cFEStateMPCircuit_onCreateScreen` | 1 | 0 | 0 | 1 |
@@ -442,6 +443,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cGMPointHandler_raceFinish` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMPointHandler_riderCheckpointHit` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMRivalPointHandler_init` | 1 | 0 | 0 | 1 |
+| `_Unknown/cGMRivalPointHandler_raceFinish` | 1 | 0 | 0 | 1 |
+| `_Unknown/cGMTimeHandler_init` | 1 | 0 | 0 | 1 |
+| `_Unknown/cGMTimeHandler_raceFinish` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGMTimeHandler_riderCheckpointHit` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGameLoadState_onWidgetCreate` | 1 | 0 | 0 | 1 |
 | `_Unknown/cGameState_gotoNextState` | 1 | 0 | 0 | 1 |
@@ -633,6 +637,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cUIState_onInputAlways` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIState_onMenuGainFocus` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIState_onRender2D` | 1 | 0 | 0 | 1 |
+| `_Unknown/cUIState_onUpdate` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIState_showObjSafe` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIState_updateScreens` | 1 | 0 | 0 | 1 |
 | `_Unknown/cUIText_dtor` | 1 | 0 | 0 | 1 |
@@ -2652,7 +2657,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cFEStateLodge_onWidgetCreate`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFEStateLodge::onWidgetCreate(cUIThing *)` | Matching | 98.13% | 504 |
 
 ### `_Unknown/cFEStateLodge_onWidgetEvent`
 
@@ -2952,7 +2961,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cGMRivalPointHandler_raceFinish`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGMRivalPointHandler::raceFinish(int)` | Matching | 99.43% | 792 |
 
 ### `_Unknown/cGMRivalTimeHandler_init`
 
@@ -2964,11 +2977,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cGMTimeHandler_init`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGMTimeHandler::init` | Matching | 99.93% | 512 |
 
 ### `_Unknown/cGMTimeHandler_raceFinish`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cGMTimeHandler::raceFinish(int)` | Matching | 98.97% | 400 |
 
 ### `_Unknown/cGMTimeHandler_riderCheckpointHit`
 
@@ -4864,7 +4885,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/cUIState_onUpdate`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUIState::onUpdate` | Matching | 98.94% | 376 |
 
 ### `_Unknown/cUIState_showObjSafe`
 
