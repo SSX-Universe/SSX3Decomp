@@ -1,4 +1,5 @@
 #include "common.h"
+#include "be/belibrary.h"
 #include "bx/memman.h"
 #include "be/beintecon.h"
 
@@ -61,11 +62,39 @@ unsigned int cBEEconInterface::getTotalMoneyEarned(int rider) const
 }
 #endif
 
-INCLUDE_ASM("be/beintecon", func_00150A58);
+INCLUDE_ASM("be/beintecon", func_00150A58__16cBEEconInterfaceiii);
+#ifdef SKIP_ASM
+void cBEEconInterface::func_00150A58(int profile, int character, int money)
+{
+    if (profile < 2) {
+        cBELibrary::profileLib[profile][character].mMoney = money;
+    }
+}
+#endif
 
-INCLUDE_ASM("be/beintecon", func_00150A90);
+INCLUDE_ASM("be/beintecon", func_00150A90__16cBEEconInterfaceiii);
+#ifdef SKIP_ASM
+// Adds to the money and to the total earned, and returns the new money (players 0 and 1 only).
+int cBEEconInterface::func_00150A90(int profile, int character, int amount)
+{
+    if (profile >= 2) {
+        return 0;
+    }
+    int money = cBELibrary::profileLib[profile][character].mMoney += amount;
+    cBELibrary::profileLib[profile][character].mTotalMoneyEarned += amount;
+    return money;
+}
+#endif
 
-INCLUDE_ASM("be/beintecon", func_00150AE0);
+INCLUDE_ASM("be/beintecon", func_00150AE0__16cBEEconInterfaceii);
+#ifdef SKIP_ASM
+int cBEEconInterface::func_00150AE0(int rider, int amount)
+{
+    int profile = cBELibrary::getProfileIndex(rider);
+    int character = cBELibrary::getCharacterID(rider);
+    return func_00150A90(profile, character, amount);
+}
+#endif
 
 INCLUDE_ASM("be/beintecon", reduceMoney__16cBEEconInterfacei13eBECharactersUi);
 #ifdef SKIP_ASM
