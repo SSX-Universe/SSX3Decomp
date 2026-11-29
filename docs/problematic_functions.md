@@ -48,6 +48,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | render/bxps2tex | `func_00367B60__10cPS2TexMani` | 94.79% | equivalent | Only the operands of the last address add are swapped (retail adds the block table to the offset in v1, ours the table into a1). Tried: index and entry-pointer locals, pointer arithmetic, a ternary and if form for the manager, an int* to the flags, an unsigned index |
 | fe/festateruleselect | `onGainFocus__22cFEStateBraggingRightsP8cUIState` | 93.78% | equivalent | Branch layout of the two "waiting" tests only (after the first playFrame retail jumps past the second test) |
 | fe/festateruleselect | `func_00194080__22cFEStateBraggingRights` | 88.70% | equivalent | The same two tests; ours threads or re-tests one branch differently from retail |
+| fe/festatenetaccount | `func_001AC408__21cFEUseExistingAccount` | 90.00% | equivalent | Same two checks; retail builds the result with `li v1,1` and `movz v1,zero,v0`, ours with `sltu` |
 
 <!--
 Template for the details section of an entry:
@@ -661,3 +662,6 @@ Same calls; only the branches around the two tests (player 1 confirmed and playe
 - getTextBoxSize(wide string): same logic as the char overload, which matches. Retail keeps the write pointer into
   the line in a saved register and loads 0xD each time; ours hoists 0xD instead. An explicit write pointer gets
   91.25% but not a match.
+## fe/festatenetaccount: `func_001AC408__21cFEUseExistingAccount` (90.00%)
+
+Returns true when both func_001AC360 and func_001AC2B8 do. Only the last two instructions differ (retail `addiu v1,1; movz v1,zero,v0`, ours `sltu v1,zero,v0`). Tried: `return a && b`, early returns, if/else, ternaries and a local holding 1 (bulletin 51) in int and bool.

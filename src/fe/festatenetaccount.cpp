@@ -10,6 +10,18 @@
 #include "fe/festatenetconfig.h"
 #include "fe/fepopup.h"
 #include "bx/memman.h"
+#include "fe/festatenetaccount.h"
+#include "fe/fefullkeyboard.h"
+#include "ui/uitext.h"
+#include "ui/uimenu.h"
+#include <string.h>
+
+// What the lobby sends back for a new persona (no source name).
+struct tUnknownPersonaReply {
+    /* 0x0 */ int Unknown00; // an event code, passed on to the base
+    /* 0x4 */ char Unknown04[0x4];
+    /* 0x8 */ unsigned int Unknown08; // a four-character code
+};
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A3DC8);
 
@@ -222,13 +234,51 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A8E40__11cFEStateNetiPv);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A8F98);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9090);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9090__11cFEStateNetP7cUITextPCcT2bii);
+#ifdef SKIP_ASM
+void cFEStateNet::func_001A9090(cUIText* target, const char* title, const char* input, bool password, int miscData,
+                                int maxChars)
+{
+    func_001A91B0(target, password, miscData, maxChars);
+    static_cast<cKeyboardPopup*>(Unknown69C)->setStatic(title);
+    static_cast<cKeyboardPopup*>(Unknown69C)->setInputText(input);
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A90F0);
+INCLUDE_ASM("fe/festatenetaccount", func_001A90F0__11cFEStateNetP7cUITextPCUsPCcbii);
+#ifdef SKIP_ASM
+void cFEStateNet::func_001A90F0(cUIText* target, const unsigned short* title, const char* input, bool password, int miscData,
+                                int maxChars)
+{
+    func_001A91B0(target, password, miscData, maxChars);
+    static_cast<cKeyboardPopup*>(Unknown69C)->setStatic(title);
+    static_cast<cKeyboardPopup*>(Unknown69C)->setInputText(input);
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9150__11cFEStateNetiUiPCciii);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9150__11cFEStateNetP7cUITextUiPCcbii);
+#ifdef SKIP_ASM
+void cFEStateNet::func_001A9150(cUIText* target, unsigned int titleID, const char* input, bool password, int miscData,
+                                int maxChars)
+{
+    func_001A91B0(target, password, miscData, maxChars);
+    static_cast<cKeyboardPopup*>(Unknown69C)->setStatic(titleID);
+    static_cast<cKeyboardPopup*>(Unknown69C)->setInputText(input);
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A91B0);
+INCLUDE_ASM("fe/festatenetaccount", func_001A91B0__11cFEStateNetP7cUITextbii);
+#ifdef SKIP_ASM
+void cFEStateNet::func_001A91B0(cUIText* target, bool password, int miscData, int maxChars)
+{
+    cKeyboardPopup* keyboard = new ("cKeyboardPopup", 0x100, 0) cKeyboardPopup(mpEngine, this, password, 0xF);
+    Unknown69C = keyboard;
+    mpScreen->getEngine()->getStateStack()->pushPopup(keyboard);
+    Unknown69C->miMiscData = miscData;
+    static_cast<cKeyboardPopup*>(Unknown69C)->setMaxCharacters(maxChars);
+    Unknown6A4 = target;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9268__11cFEStateNetP8cUIStateUi);
 #ifdef SKIP_ASM
@@ -272,6 +322,19 @@ void cFEStateNet::func_001A93D0(cUIState* state, unsigned int event)
 #endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9438__11cFEStateNetP8cUIStateUi);
+#ifdef SKIP_ASM
+// Popup 0x832: on 0x16, goes to the login screen.
+void cFEStateNet::func_001A9438(cUIState* state, unsigned int event)
+{
+    if (event == 0x16) {
+        updateSkip();
+        func_001A8A40(new ("cFEStateLogin MemoryCard", 0, 0) cFEStateLogin(mpEngine));
+        func_001A93D0(state, 0x16);
+    } else {
+        func_001A93D0(state, event);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A94D8__Fv);
 #ifdef SKIP_ASM
@@ -375,6 +438,20 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A9890);
 INCLUDE_ASM("fe/festatenetaccount", func_001A98B0);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A98B8__11cFEStateNetPCc);
+#ifdef SKIP_ASM
+void cFEStateNet::func_001A98B8(const char* text)
+{
+    int length = strlen(text);
+    for (int i = 0; i < length && i < 0x3F; i++) {
+        Unknown05C[i] = '*';
+    }
+    if (length == 0) {
+        Unknown05C[0] = ' ';
+        length = 1;
+    }
+    Unknown05C[length] = '\0';
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9930__11cFEStateNet);
 
@@ -385,6 +462,20 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A9AB8);
 INCLUDE_ASM("fe/festatenetaccount", func_001A9B58);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A9BC0__11cFEStateNetP12cScreenPopup);
+#ifdef SKIP_ASM
+void cFEStateNet::func_001A9BC0(cScreenPopup* popup)
+{
+    cUIState* top = mpScreen->getEngine()->getStateStack()->func_0039FAE8();
+    if (popup->mbShowing == 0) {
+        if (popup != top) {
+            mpScreen->getEngine()->getStateStack()->pushPopup(popup);
+        }
+    } else {
+        popup->setMode(5);
+        mPopup->redrawPopup();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", createPopup__11cFEStateNet);
 #ifdef SKIP_ASM
@@ -453,69 +544,613 @@ void cUnknownFEStateNet46B6F8::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC010);
+INCLUDE_ASM("fe/festatenetaccount", __21cFEUseExistingAccountP9cUIEngine);
+#ifdef SKIP_ASM
+cFEUseExistingAccount::cFEUseExistingAccount(cUIEngine* engine) : cFEStateNet(engine, 0)
+{
+    setHashName(0x35);
+    Unknown6D0 = 0;
+    mpTextForgotPassword = 0;
+    Unknown6A8 = 0;
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC068);
+INCLUDE_ASM("fe/festatenetaccount", _$_21cFEUseExistingAccount);
+#ifdef SKIP_ASM
+cFEUseExistingAccount::~cFEUseExistingAccount()
+{
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC0B8);
+INCLUDE_ASM("fe/festatenetaccount", onCreateScreen__21cFEUseExistingAccount);
+#ifdef SKIP_ASM
+void cFEUseExistingAccount::onCreateScreen()
+{
+    cUIEngine* engine = mpEngine;
+    mpScreen = engine->addScreenByHashName(this, GetHashValue32("204use_existing_account"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+    D_004A3028->Unknown48 = "";
+    D_004A3028->Unknown4C = "";
+    cFEStateNet::onCreateScreen();
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC150);
+INCLUDE_ASM("fe/festatenetaccount", onUpdate__21cFEUseExistingAccount);
+#ifdef SKIP_ASM
+void cFEUseExistingAccount::onUpdate()
+{
+    cFEStateNet::onUpdate();
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC170);
+INCLUDE_ASM("fe/festatenetaccount", onWidgetCreate__21cFEUseExistingAccountP8cUIThing);
+#ifdef SKIP_ASM
+void cFEUseExistingAccount::onWidgetCreate(cUIThing* widget)
+{
+    if (widget->getHashName() == GetHashValue32("PairAccountName")) {
+        widget->setMiscData(0);
+    } else if (widget->getHashName() == GetHashValue32("PairPassword")) {
+        widget->setMiscData(1);
+    } else if (widget->getHashName() == GetHashValue32("TextForgotPassword")) {
+        mpTextForgotPassword = widget;
+        widget->setMiscData(2);
+        static_cast<cUIText*>(mpTextForgotPassword)->setUseStaticColour(true);
+        mpTextForgotPassword->setStatic(true);
+    } else if (widget->getHashName() == GetHashValue32("TextForgotAccount")) {
+        widget->setMiscData(3);
+    } else if (widget->getHashName() == GetHashValue32("EnterAccountName")
+        || widget->getHashName() == GetHashValue32("EnterPassword")) {
+        static_cast<cUIText*>(widget)->setAsciiString("");
+    } else if (widget->getHashName() == GetHashValue32("TextOK")) {
+        widget->setMiscData(4);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC2B8);
+INCLUDE_ASM("fe/festatenetaccount", func_001AC2B8__21cFEUseExistingAccount);
+#ifdef SKIP_ASM
+bool cFEUseExistingAccount::func_001AC2B8()
+{
+    if (strlen(D_004A3028->Unknown4C) == 0) {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP210PasswordMissing"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x80D;
+        func_001A9BC0(popup);
+        return false;
+    }
+    return true;
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC360);
+INCLUDE_ASM("fe/festatenetaccount", func_001AC360__21cFEUseExistingAccount);
+#ifdef SKIP_ASM
+bool cFEUseExistingAccount::func_001AC360()
+{
+    if (strlen(D_004A3028->Unknown48) == 0) {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameMissing"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x80D;
+        func_001A9BC0(popup);
+        return false;
+    }
+    return true;
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC408);
+INCLUDE_ASM("fe/festatenetaccount", func_001AC408__21cFEUseExistingAccount);
+#ifdef SKIP_ASM
+bool cFEUseExistingAccount::func_001AC408()
+{
+    int ok = func_001AC360();
+    int result = 0;
+    if (ok) {
+        int second = func_001AC2B8();
+        result = 1;
+        if (!second) {
+            result = 0;
+        }
+    }
+    return result;
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC448);
+INCLUDE_ASM("fe/festatenetaccount", func_001AC448__21cFEUseExistingAccount);
+#ifdef SKIP_ASM
+bool cFEUseExistingAccount::func_001AC448()
+{
+    if (Unknown6DC.length() == 0) {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP210EmailMissing"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x80D;
+        func_001A9BC0(popup);
+        return false;
+    }
+    return true;
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC4F0);
+INCLUDE_ASM("fe/festatenetaccount", func_001DE868__21cFEUseExistingAccountP8cUIState);
+#ifdef SKIP_ASM
+void cFEUseExistingAccount::func_001DE868(cUIState* state)
+{
+    cFEStateNetHelpPopup* popup = static_cast<cFEStateNetHelpPopup*>(state);
+    popup->func_001DA528(3);
+    popup->muiScreenName = GetHashValue32("kT_HELP204UseAnotherAccount");
+    popup->func_001DA530(0, GetHashValue32("kT_HELP204UseAnotherAccountMessage"));
+    popup->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    popup->func_001DA510(1, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    popup->func_001DA510(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC5A8);
+INCLUDE_ASM("fe/festatenetaccount", onWidgetMenu__21cFEUseExistingAccountP7cUIMenuUiUi);
+#ifdef SKIP_ASM
+int cFEUseExistingAccount::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+{
+    if (event == 9) {
+        return 0x100;
+    }
+    return 0x101;
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AC5C0);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC920);
+INCLUDE_ASM("fe/festatenetaccount", onPopupEvent__21cFEUseExistingAccountP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEUseExistingAccount::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    switch (popup->miMiscData) {
+    case 0x80E:
+        func_001ACA88(popup, event);
+        break;
+    case 0x80F:
+        func_001AC9C0(popup, event);
+        break;
+    case 0x82C:
+        func_001ACB48(popup, event);
+        break;
+    case 0x81E:
+        func_001ACCD0(popup, event);
+        break;
+    default:
+        cFEStateNet::onPopupEvent(popup, event);
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AC9C0);
+INCLUDE_ASM("fe/festatenetaccount", func_001AC9C0__21cFEUseExistingAccountP8cUIStateUi);
+#ifdef SKIP_ASM
+// Popup 0x80F: on 0xF, takes the typed e-mail address and requests the account.
+void cFEUseExistingAccount::func_001AC9C0(cUIState* popup, unsigned int event)
+{
+    if (event == 0xF) {
+        cFEStateNet::onPopupEvent(popup, 0xF);
+        Unknown6DC = static_cast<const char*>(static_cast<cScreenPopup*>(popup)->mszInputText);
+        cScreenPopup* wait = createPopup();
+        wait->info.setPopupType(0);
+        wait->info.setPopupMessage(GetHashValue32("kT_POPUP204RequestAccount"));
+        wait->info.miMiscData = 0x810;
+        wait->info.setReceivePrevCommand(false);
+        func_001A9BC0(wait);
+        if (func_001AC448()) {
+            Unknown6D8 = 3;
+            D_004A3028->func_0025B6D8(0);
+        }
+    } else {
+        cFEStateNet::onPopupEvent(popup, event);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001ACA88);
+INCLUDE_ASM("fe/festatenetaccount", func_001ACA88__21cFEUseExistingAccountP8cUIStateUi);
+#ifdef SKIP_ASM
+// Popup 0x80E: cancelling resets the buddy and lobby connections.
+void cFEUseExistingAccount::func_001ACA88(cUIState* popup, unsigned int event)
+{
+    if (event == 0xF || event == 0x14) {
+        if (!D_004A3328) {
+            BuddyMan::func_00260F80();
+        }
+        if (!D_004A3328->func_00261460()) {
+            D_004A3328->func_002613C8();
+        }
+        if (!D_004A3328) {
+            D_004A3028->func_0025B800();
+        }
+        D_004A3328->func_00261408();
+        D_004A3028->func_0025B800();
+        cFEStateNet::onPopupEvent(popup, event);
+    } else {
+        cFEStateNet::onPopupEvent(popup, event);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001ACB48);
+INCLUDE_ASM("fe/festatenetaccount", func_001ACB48__21cFEUseExistingAccountP8cUIStateUi);
+#ifdef SKIP_ASM
+// Popup 0x82C.
+void cFEUseExistingAccount::func_001ACB48(cUIState* popup, unsigned int event)
+{
+    switch (event) {
+    case 0xF:
+    case 0x10:
+        Unknown6D4 = 0;
+        cFEStateNet::onPopupEvent(popup, event);
+        func_001A8A40(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
+        break;
+    case 0x11:
+        Unknown6D4 = 1;
+        cFEStateNet::onPopupEvent(popup, 0x11);
+        break;
+    case 0x16:
+        if (Unknown6D4) {
+            cScreenPopup* save = createPopup();
+            save->info.setPopupType(2);
+            save->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
+            save->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
+            save->info.miMiscData = 0x81E;
+            save->info.mtMessage.Data = GetHashValue32("kT_POPUP204SaveAccount");
+            save->info.mtMessage.eType = 3;
+            save->info.setDefaultOption(0);
+            save->info.setReceivePrevCommand(false);
+            func_001A9BC0(save);
+        }
+        Unknown6D4 = 0;
+        cFEStateNet::onPopupEvent(popup, 0x16);
+        break;
+    default:
+        cFEStateNet::onPopupEvent(popup, event);
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001ACCD0);
+INCLUDE_ASM("fe/festatenetaccount", func_001ACCD0__21cFEUseExistingAccountP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001ACDD0);
+INCLUDE_ASM("fe/festatenetaccount", func_001ACDD0__21cFEUseExistingAccount);
+#ifdef SKIP_ASM
+// The keyboard popup's result: stores the account name or the password.
+void cFEUseExistingAccount::func_001ACDD0()
+{
+    cKeyboardPopup* keyboard = static_cast<cKeyboardPopup*>(Unknown69C);
+    switch (keyboard->miMiscData) {
+    case 6: {
+        const char* text = keyboard->mszEditString;
+        cUIText* name = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterAccountName")));
+        if (name) {
+            name->setAsciiString(text);
+        }
+        if (strlen(text)) {
+            mpTextForgotPassword->setStatic(false);
+        } else {
+            mpTextForgotPassword->setStatic(true);
+        }
+        D_004A3028->Unknown48 = text;
+        break;
+    }
+    case 7: {
+        const char* text = keyboard->mszEditString;
+        if (mpScreen->getObjectByHashName(GetHashValue32("EnterPassword"))) {
+            func_001A98B8(text);
+            Unknown6A4->setAsciiString(Unknown05C);
+        }
+        D_004A3028->Unknown4C = text;
+        break;
+    }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001ACEF8);
+INCLUDE_ASM("fe/festatenetaccount", func_001A8E40__21cFEUseExistingAccountiPv);
+#ifdef SKIP_ASM
+int cFEUseExistingAccount::func_001A8E40(int event, void* data)
+{
+    switch (event) {
+    case 0xC9:
+        switch (Unknown6D8) {
+        case 2:
+            D_004A3028->func_0025C3F8(D_004A3028->Unknown48);
+            break;
+        case 3:
+            D_004A3028->func_0025C1E0(Unknown6DC);
+            break;
+        case 4:
+            D_004A3028->func_0025C610();
+            break;
+        }
+        break;
+    case 0xCF: {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP204MailAccount"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x811;
+        func_001A9BC0(popup);
+        break;
+    }
+    case 0xD2: {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP204MailPassword"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x813;
+        func_001A9BC0(popup);
+        break;
+    }
+    case 0xD4: {
+        cScreenPopup* save = createPopup();
+        save->info.setPopupType(2);
+        save->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
+        save->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
+        save->info.miMiscData = 0x81E;
+        save->info.mtMessage.Data = GetHashValue32("kT_POPUP204SaveAccount");
+        save->info.mtMessage.eType = 3;
+        save->info.setDefaultOption(0);
+        save->info.setReceivePrevCommand(false);
+        func_001A9BC0(save);
+        break;
+    }
+    default:
+        return cFEStateNet::func_001A8E40(event, data);
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AD130);
+INCLUDE_ASM("fe/festatenetaccount", __21cFEStateSelectPersonaP9cUIEngine);
+#ifdef SKIP_ASM
+cFEStateSelectPersona::cFEStateSelectPersona(cUIEngine* engine) : cFEStateNet(engine, 0)
+{
+    setHashName(0x38);
+    Unknown6D0 = 0;
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AD178);
+INCLUDE_ASM("fe/festatenetaccount", onCreateScreen__21cFEStateSelectPersona);
+#ifdef SKIP_ASM
+void cFEStateSelectPersona::onCreateScreen()
+{
+    cUIEngine* engine = mpEngine;
+    mpScreen = engine->addScreenByHashName(this, GetHashValue32("220select_persona"), 0);
+    if (mpScreen) {
+        mpScreen->playFrame(0, static_cast<cUIThread::tType>(0));
+    }
+    cFEStateNet::onCreateScreen();
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AD1E8);
+INCLUDE_ASM("fe/festatenetaccount", onUpdate__21cFEStateSelectPersona);
+#ifdef SKIP_ASM
+void cFEStateSelectPersona::onUpdate()
+{
+    cFEStateNet::onUpdate();
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AD208);
+INCLUDE_ASM("fe/festatenetaccount", func_001AD208__21cFEStateSelectPersonaPCc);
+#ifdef SKIP_ASM
+// Submits a new persona name of at least three characters.
+void cFEStateSelectPersona::func_001AD208(const char* name)
+{
+    if (static_cast<int>(strlen(name)) < 3) {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP220PersonaNameLength"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x814;
+        func_001A9BC0(popup);
+    } else {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(0);
+        popup->info.mtMessage.Data = GetHashValue32("kT_POPUP220SubmittingPersona");
+        popup->info.mtMessage.eType = 3;
+        popup->info.miMiscData = 0x815;
+        popup->info.setReceivePrevCommand(false);
+        func_001A9BC0(popup);
+        D_004A3028->func_0025D1B8(name);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AD308);
+INCLUDE_ASM("fe/festatenetaccount", onWidgetCreate__21cFEStateSelectPersonaP8cUIThing);
+#ifdef SKIP_ASM
+void cFEStateSelectPersona::onWidgetCreate(cUIThing* widget)
+{
+    LobbyMan* lobby = D_004A3028;
+    if (widget->getHashName() == GetHashValue32("PersonaMenu")) {
+        func_001AD3E8(static_cast<cUIMenu*>(widget));
+    } else if (widget->getHashName() == GetHashValue32("EditAccount")) {
+        widget->setMiscData(-1);
+    } else if (widget->getHashName() == GetHashValue32("TextAccountName")) {
+        static_cast<cUIText*>(widget)->setAsciiString(lobby->Unknown48);
+    } else if (widget->getHashName() == GetHashValue32("TextESRBNotice")) {
+        static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_220ESRBNotice"));
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AD3E8);
+INCLUDE_ASM("fe/festatenetaccount", func_001AD3E8__21cFEStateSelectPersonaP7cUIMenu);
+#ifdef SKIP_ASM
+// Lists the account's personas, then "create new" entries up to four.
+void cFEStateSelectPersona::func_001AD3E8(cUIMenu* menu)
+{
+    LobbyMan* lobby = D_004A3028;
+    int i;
+    for (i = 0; i < lobby->Unknown6C; i++) {
+        cUIText* entry = static_cast<cUIText*>(menu->mList.getByIndex(i));
+        entry->setMiscData(i);
+        entry->setAsciiString(lobby->Unknown70[i]);
+        entry->setVisible(true);
+    }
+    for (; i < 4; i++) {
+        cUIText* entry = static_cast<cUIText*>(menu->mList.getByIndex(i));
+        entry->setMiscData(i);
+        entry->setUnicodeStringByID(GetHashValue32("kT_220CreateNewPersona"));
+        entry->setVisible(true);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AD4F0);
+INCLUDE_ASM("fe/festatenetaccount", func_001DE868__21cFEStateSelectPersonaP8cUIState);
+#ifdef SKIP_ASM
+void cFEStateSelectPersona::func_001DE868(cUIState* state)
+{
+    cFEStateNetHelpPopup* popup = static_cast<cFEStateNetHelpPopup*>(state);
+    popup->func_001DA528(4);
+    popup->muiScreenName = GetHashValue32("kT_HELP220Persona");
+    popup->func_001DA530(0, GetHashValue32("kT_HELP220CreateName"));
+    popup->func_001DA530(1, GetHashValue32("kT_HELP220SelectName"));
+    popup->func_001DA510(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
+    popup->func_001DA510(1, GetHashValue32("kT_HELP220DeleteName"), 2);
+    popup->func_001DA510(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
+    popup->func_001DA510(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001AD5E8);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AD8C0);
+INCLUDE_ASM("fe/festatenetaccount", onPopupEvent__21cFEStateSelectPersonaP8cUIStateUi);
+#ifdef SKIP_ASM
+void cFEStateSelectPersona::onPopupEvent(cUIState* popup, unsigned int event)
+{
+    switch (popup->miMiscData) {
+    case 0x816:
+        func_001AD9C8(popup, event);
+        break;
+    case 0x819:
+        func_001AD930(popup, event);
+        break;
+    default:
+        cFEStateNet::onPopupEvent(popup, event);
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AD930);
+INCLUDE_ASM("fe/festatenetaccount", func_001AD930__21cFEStateSelectPersonaP8cUIStateUi);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001AD9C8);
+INCLUDE_ASM("fe/festatenetaccount", func_001AD9C8__21cFEStateSelectPersonaP8cUIStateUi);
+#ifdef SKIP_ASM
+// Popup 0x816: deletes the persona.
+void cFEStateSelectPersona::func_001AD9C8(cUIState* popup, unsigned int event)
+{
+    if (event == 0xF) {
+        D_004A3028->func_0025D428(Unknown6D4);
+        cFEStateNet::onPopupEvent(popup, 0xF);
+    } else {
+        cFEStateNet::onPopupEvent(popup, event);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001ADA30);
+INCLUDE_ASM("fe/festatenetaccount", func_001A8E40__21cFEStateSelectPersonaiPv);
+#ifdef SKIP_ASM
+int cFEStateSelectPersona::func_001A8E40(int event, void* data)
+{
+    switch (event) {
+    case 0xD9: {
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(0);
+        popup->info.mtMessage.Data = GetHashValue32("kT_POPUP220SelectingPersona");
+        popup->info.mtMessage.eType = 3;
+        popup->info.miMiscData = 0x817;
+        popup->info.setReceivePrevCommand(false);
+        func_001A9BC0(popup);
+        break;
+    }
+    case 0x104: {
+        if (!D_004A3328) {
+            BuddyMan::func_00260F80();
+        }
+        if (!D_004A3328->func_00261460()) {
+            D_004A3328->func_002613C8();
+        }
+        if (!D_004A3328) {
+            D_004A3028->func_0025B800();
+        }
+        D_004A3328->func_00261408();
+        D_004A3028->func_0025B800();
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNErrorEAMessenger"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x819;
+        popup->info.setReceivePrevCommand(false);
+        func_001A9BC0(popup);
+    } // falls through
+    case 0xD6:
+        mpEngine->getStateStack()->pop(1);
+        // falls through
+    case 0xD8:
+        onWidgetCreate(mpScreen->getObjectByHashName(GetHashValue32("PersonaMenu")));
+        break;
+    case 0xE1:
+        break;
+    case 0x102:
+        func_001ADC30(data);
+        break;
+    case 0x111:
+        func_001A8A40(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
+        break;
+    default:
+        return cFEStateNet::func_001A8E40(event, data);
+    }
+    return -1;
+}
+#endif
 
-INCLUDE_ASM("fe/festatenetaccount", func_001ADC30);
+INCLUDE_ASM("fe/festatenetaccount", func_001ADC30__21cFEStateSelectPersonaPv);
+#ifdef SKIP_ASM
+// The lobby's answer to a new persona: a duplicate name, an invalid one, or a rejected one.
+void cFEStateSelectPersona::func_001ADC30(void* data)
+{
+    tUnknownPersonaReply* reply = static_cast<tUnknownPersonaReply*>(data);
+    switch (reply->Unknown08) {
+    case 0x6475706C: // 'dupl'
+        func_001A8A40(new ("cFEStateCreateDuplicate", 0, 0) cFEStateCreateDuplicate(mpEngine, 0));
+        break;
+    case 0x696E616D: { // 'inam'
+        cScreenPopup* popup = createPopup();
+        popup->info.setPopupType(1);
+        popup->info.setPopupMessage(GetHashValue32("kT_POPUP220PersonaNameLength"));
+        popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        popup->info.miMiscData = 0x818;
+        func_001A9BC0(popup);
+        break;
+    }
+    case 0x66696C74: { // 'filt'
+        cScreenPopup* popup = createPopup();
+        cPopupInfo& info = popup->info;
+        info.setPopupType(1);
+        if (Unknown6D0 == 0) {
+            info.mtMessage.Data = GetHashValue32("kT_POPUPCMNProfanityPersona");
+            info.mtMessage.eType = 3;
+            info.miMiscData = 0x818;
+        } else {
+            info.mtMessage.Data = GetHashValue32("kT_POPUPCMNProfanity");
+            info.mtMessage.eType = 3;
+            info.miMiscData = 0x83D;
+        }
+        info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
+        func_001A9BC0(popup);
+        break;
+    }
+    default:
+        cFEStateNet::func_001A8E40(reply->Unknown00, data);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/festatenetaccount", func_001ADDD0);
 

@@ -8,6 +8,7 @@
 class cUIThing;
 class cScreenPopup;
 class cTextureElement;
+class cUIText;
 
 // The base class of the online front-end screens (retail vtable 0x0046B808; 0x0046B6F8 is an intermediate class).
 // Named from the July 17 prototype, whose cFEStateNet constructor (0x001D6890 there, vtable _vt$11cFEStateNet) has
@@ -59,9 +60,14 @@ public:
     // Writes one '*' per character of text (at least one space) into Unknown05C (unnamed).
     void func_001A98B8(const char* text);
     void func_001A9930(); // unnamed
-    // Makes the keyboard popup (in Unknown69C) with a title and its first text (unnamed).
-    void func_001A9150(int unknown, unsigned int titleID, const char* text, int unknown2, int unknown3,
-                       int maxCharacters);
+    // Open a keyboard popup (stored in Unknown69C) that edits input for target, under the given title (unnamed).
+    void func_001A9090(cUIText* target, const char* title, const char* input, bool password, int miscData,
+                       int maxChars);
+    void func_001A90F0(cUIText* target, const unsigned short* title, const char* input, bool password, int miscData,
+                       int maxChars);
+    void func_001A9150(cUIText* target, unsigned int titleID, const char* input, bool password, int miscData,
+                       int maxChars);
+    void func_001A91B0(cUIText* target, bool password, int miscData, int maxChars);
     // Pushes popup on the UI stack, or redraws it if it is already showing (unnamed).
     void func_001A9BC0(cScreenPopup* popup);
 
@@ -71,7 +77,7 @@ public:
     /* 0x09C */ char Unknown09C[0x600];
     /* 0x69C */ cUIState* Unknown69C; // a popup whose events go to func_001A94E0
     /* 0x6A0 */ cScreenPopup* mPopup; // made on first use by createPopup
-    /* 0x6A4 */ char Unknown6A4[0x4];
+    /* 0x6A4 */ cUIText* Unknown6A4; // the text the account screens type into
     /* 0x6A8 */ int Unknown6A8; // cleared by the derived screens' constructors
     /* 0x6AC */ char Unknown6AC[0x24];
 };
