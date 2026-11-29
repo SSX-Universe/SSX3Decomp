@@ -222,7 +222,7 @@ void cDeadFadeNode::loseFocus()
 
 INCLUDE_ASM("object/instancenode", render__13cDeadFadeNode);
 #ifdef SKIP_ASM
-// 85.59%: the vtable-pointer pattern around GetNetMatrix (see docs/problematic_functions.md).
+// 92.48%: the vtable-pointer pattern around GetNetMatrix (see docs/problematic_functions.md).
 // Draws the dead instance, sunk by Dist and with the Fade alpha, unless its box is off screen.
 void cDeadFadeNode::render()
 {
@@ -231,17 +231,16 @@ void cDeadFadeNode::render()
     }
     cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
     {
-        t4Vector min;
-        t4Vector max;
-        min.x = Instance->m_fvMin.x;
-        min.y = Instance->m_fvMin.y;
-        min.z = Instance->m_fvMin.z;
-        min.w = 1.0f;
-        max.x = Instance->m_fvMax.x;
-        max.y = Instance->m_fvMax.y;
-        max.z = Instance->m_fvMax.z;
-        max.w = 1.0f;
-        if (graphics->ClipBoundBox(min, max, graphics->GetNetMatrix()) == 1) {
+        t4Vector box[2];
+        box[0].x = Instance->m_fvMin.x;
+        box[0].y = Instance->m_fvMin.y;
+        box[0].z = Instance->m_fvMin.z;
+        box[0].w = 1.0f;
+        box[1].x = Instance->m_fvMax.x;
+        box[1].y = Instance->m_fvMax.y;
+        box[1].z = Instance->m_fvMax.z;
+        box[1].w = 1.0f;
+        if (graphics->ClipBoundBox(box[0], box[1], graphics->GetNetMatrix()) == 1) {
             return;
         }
     }

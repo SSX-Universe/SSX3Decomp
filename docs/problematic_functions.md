@@ -458,15 +458,16 @@ stride local, a cached loop bound, and the order of the statements before the lo
   the code is one instruction different). The loops match.
 - **Tried:** `<?` both ways, ternaries in every operand order and comparison, if/else, if after assignment, a
   local or const reference for NumAIPaths, and moving the declaration among the other locals.
-## cDeadFadeNode::render (object/instancenode, 0x00350CB8) - 85.59%
+## cDeadFadeNode::render (object/instancenode, 0x00350CB8) - 92.48%
 
-`render__13cDeadFadeNode`. Same behaviour. The same pattern as cMultiSplineModifier::render: across the inner
-GetNetMatrix call retail keeps the graphics manager's vtable pointer in s1 and loads ClipBoundBox's slot from
-it; ours keeps vtable+0x2E8. The load of TheGraphicsMan and the box setup are also ordered differently around
-that. The box vectors must be assigned member by member (their stores then match).
+`render__13cDeadFadeNode`. Same behaviour. The same pattern as cMultiSplineModifier::render: retail loads the
+graphics manager's vtable pointer (s1) and ClipBoundBox's adjusted this (s0) before it stores the box and calls
+GetNetMatrix, then loads ClipBoundBox's slot from s1; ours does the vtable lookup after GetNetMatrix. The box as
+one `t4Vector box[2]` (DevvyDont's form) took it from 85.59% to 92.48% (frame and stack slots now match); the
+components must be assigned member by member.
 
 Tried: constructed box locals, the vectors inline in the call, a tBoundBox local, the manager as a reference,
-const pointer, early local or the global at each use, and a local for the clip result.
+const pointer, early local or the global at each use, a local for the clip result, the offset as a named local.
 ## cFXLoader::cFXLoader (visualfx/fxloader, __9cFXLoaderb)
 
 99.72%. In the 81-effect loop, retail keeps effect * 4 in s2 and effect + 1 in s3; ours has them the other way
