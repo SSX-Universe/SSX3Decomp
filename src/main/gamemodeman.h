@@ -53,6 +53,7 @@ class cGMPointHandler : public cGameModeHandler {
 public:
     virtual void init();
     virtual bool riderCheckpointHit(int aiIndex, int checkpoint);
+    virtual void raceFinish(int aiIndex);
 
     /* 0x4 */ int uiScoreToBeat;               // PSP 0x2F4
     /* 0x8 */ unsigned short uiTrackProgress;  // checkpoints passed (PSP 0x2F8)
