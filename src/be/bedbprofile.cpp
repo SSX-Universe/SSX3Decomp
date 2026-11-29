@@ -5,7 +5,7 @@ INCLUDE_ASM("be/bedbprofile", func_001513B8);
 
 INCLUDE_ASM("be/bedbprofile", func_001515B8);
 
-INCLUDE_ASM("be/bedbprofile", func_00151600);
+INCLUDE_ASM("be/bedbprofile", func_00151600__13cBEProfileLibii);
 
 INCLUDE_ASM("be/bedbprofile", func_001519E0);
 

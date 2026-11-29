@@ -261,3 +261,4 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_001A0648__12cFEFlowStatec` (0x001A0648): cFEFlowState; purges, then allocates and zeroes mpValues for numStates states.
 - util/bxmemcard: `func_002C4050__11cPS2MemCard`, called by the cPS2MemCard constructor (probably its member initialisation).
 - `func_003AC358__16cPspChunkResolveP15tInstanceRecord` (world/ps2chunkresolve): called at the end of cPspChunkResolve::resolveInstance with the instance.
+- be/bedbprofile: `0x00151600` `func_00151600__13cBEProfileLibii` (int character, int): a cBEProfileLib member that cBEProfileLib::func_001567B8 calls on each of the ten character records of a row.

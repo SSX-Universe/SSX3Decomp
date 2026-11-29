@@ -331,6 +331,8 @@ public:
     void copy(const cBEProfileLib* source);
     // Unnamed (see docs/unnamed_symbols.md): calls func_00151600 on all ten characters of a profile row.
     void func_001567B8(int unknown);
+    // Unnamed (be/bedbprofile; see docs/unnamed_symbols.md): called per character by func_001567B8.
+    void func_00151600(int character, int unknown);
     bool hasVisitedLocation(eBELocationID location) { return (mVisitLocFlags & (1 << location)) != 0; }
     void setLocationVisited(eBELocationID location, bool visited);
 
