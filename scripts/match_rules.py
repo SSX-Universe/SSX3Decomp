@@ -16,6 +16,8 @@ A function matches when objdiff reports 100%, or when the only differences are:
   - a %lo immediate that splat left raw in the retail asm (it reuses an earlier %hi register, e.g.
     `addiu v0, a2, 0x2168`), where the C++ has `%lo(symbol)`: accepted only when the low 16 bits of the
     symbol's address in config/symbol_addrs.txt equal the immediate, so the linked code is identical.
+  - the same for a raw `lui rd, 0xNN` against `lui rd, %hi(symbol)`: accepted when 0xNN is the symbol's
+    carry-adjusted high half (splat leaves a %hi raw when two branch paths share one lui).
 """
 import re
 
@@ -46,6 +48,7 @@ RETAIL_NAMED_DATA = re.compile(r"%(?:hi|lo)\(([A-Za-z_$][\w$]*)(?:[+-]0x[0-9a-fA
 
 
 LO_SYM = re.compile(r"%lo\(([A-Za-z_$][\w$]*)([+-]0x[0-9a-fA-F]+)?\)")
+HI_SYM = re.compile(r"%hi\(([A-Za-z_$][\w$]*)([+-]0x[0-9a-fA-F]+)?\)")
 RAW_IMM_END = re.compile(r"(-?0x[0-9a-fA-F]+)$")
 _sym_addrs = None
 
@@ -84,6 +87,24 @@ def _same_raw_lo(a, b):
     return (int(r.group(1), 16) & 0xFFFF) == (addr & 0xFFFF)
 
 
+def _same_raw_hi(a, b):
+    """`lui rd, 0xNN` on one side against `lui rd, %hi(symbol[+off])` on the other, where 0xNN is the symbol's
+    carry-adjusted high half ((address + 0x8000) >> 16). splat leaves a %hi raw when one lui is shared by
+    two branch paths and it can't pair it with a %lo."""
+    if HI_SYM.search(a) and not HI_SYM.search(b):
+        a, b = b, a
+    m = HI_SYM.search(b)
+    r = RAW_IMM_END.search(a.strip())
+    if not m or not r or not a.strip().startswith("lui") or a[:r.start()].strip() != b[:m.start()].strip():
+        return False
+    addr = _symbol_address(m.group(1))
+    if addr is None:
+        return False
+    if m.group(2):
+        addr += int(m.group(2), 16)
+    return (int(r.group(1), 16) & 0xFFFF) == (((addr + 0x8000) >> 16) & 0xFFFF)
+
+
 def _strip_syms(text):
     # $gp-relative operands: retail shows a raw offset, the C++ a section reference or %gp_rel(symbol).
     text = GP_SECTION.sub("gpsym(gp)", text)
@@ -105,6 +126,10 @@ def compare(left, right):
         if i >= len(lr) or i >= len(rr):
             return False
         a, b = lr[i][0], rr[i][0]
+        if _same_raw_hi(a, b):
+            raw, sym = (a, b) if HI_SYM.search(b) else (b, a)
+            data_renames.add((RAW_IMM_END.search(raw.strip()).group(1), HI_SYM.search(sym).group(0)))
+            return True
         if _same_raw_lo(a, b):
             raw, sym = (a, b) if LO_SYM.search(b) else (b, a)
             data_renames.add((RAW_IMM_END.search(raw.strip()).group(1), LO_SYM.search(sym).group(0)))
