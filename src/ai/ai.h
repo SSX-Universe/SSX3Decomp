@@ -86,6 +86,7 @@ public:
     unsigned int syncCheckSum();
     int getNumPlayers() { return NumberOfPlayersAllocated; }
     void applyComputerRulesCustom(cComputer* computer);
+    void applyPlayerRulesCustom(cPlayer* player, int playerIndex);
     cPlayer* getPlayer(int index) { return Players[index]; }
     int getAITick() { return AITick; }
     cDangerMan* getDangerMan() const { return DangerMan; }

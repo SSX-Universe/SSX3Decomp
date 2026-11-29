@@ -15,6 +15,8 @@ public:
 
     static cBENetworkInterface* instance;
     static tBENetworkDB networkOpt; // the settings being edited
+    bool getIsNetworkGame() const { return networkOpt.bIsNetworkGame; }
+    bool getIsRankedGame() const { return networkOpt.bIsRankedGame; }
     bool getIsHost() const { return networkOpt.bIsHost; }
     int getSyncDataSize() const;
     void copyProfile(int source, int destination);

@@ -682,6 +682,7 @@ defaultHUD__18cBEOptionInterface = 0x0014F600; //type:func
 defaultCtrl__18cBEOptionInterface = 0x0014F648; //type:func
 getDefaultQuickKeyMessageHashValue__18cBEOptionInterfacei = 0x0014F678; //type:func
 getQuickKeyMessage__18cBEOptionInterfacei = 0x0014F6A8; //type:func
+getPlayerStartDelaySecs__8cBERulesi = 0x0014F7A8; //type:func
 getAIStartDelaySecs__8cBERules = 0x0014F7E8; //type:func
 getMaxDelaySecs__8cBERules = 0x0014F870; //type:func
 getThis__16cBEBAGTInterface = 0x0014F900; //type:func

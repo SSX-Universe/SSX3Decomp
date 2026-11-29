@@ -145,7 +145,7 @@ INCLUDE_ASM("be/beintoption", func_0014F6E8);
 
 INCLUDE_ASM("be/beintoption", func_0014F758);
 
-INCLUDE_ASM("be/beintoption", func_0014F7A8);
+INCLUDE_ASM("be/beintoption", getPlayerStartDelaySecs__8cBERulesi);
 
 INCLUDE_ASM("be/beintoption", getAIStartDelaySecs__8cBERules);
 #ifdef SKIP_ASM
