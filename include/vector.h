@@ -145,11 +145,20 @@ struct tquat : public t4Vector {
     void setAxisAngle(const t4Vector& axis, float angle);
     tquat operator*(const t4Vector& q) const;
     t4Vector xform(const t4Vector& v) const;
+    inline void normalize(); // PSP name; scales to unit length in place (VU0, below)
 };
 
 // A quaternion with its own constructors (PSP name; derives from tquat there too).
 struct tQuaternion : public tquat {
     tQuaternion() {}
+    tQuaternion(const tquat& q) { *static_cast<tquat*>(this) = q; } // PSP signature
+    tQuaternion(float w_, float x_, float y_, float z_) // PSP signature: w first
+    {
+        w = w_;
+        x = x_;
+        y = y_;
+        z = z_;
+    }
 };
 
 // The quaternion product, in VU0 macro code.
@@ -357,6 +366,24 @@ inline float operator~(const t4Vector& a)
                  : "=f"(result), "=r"(bits)
                  : "m"(a));
     return result;
+}
+
+// Scales the quaternion to unit length in place (tquat::normalize in the PSP build; same VU0 code as operator!).
+inline void tquat::normalize()
+{
+    asm("lqc2 $vf3, %0\n"
+        "vaddw.x $vf6, $vf0, $vf0w\n"
+        "vmul.xyzw $vf4, $vf3, $vf3\n"
+        "vadday.x ACC, $vf4, $vf4y\n"
+        "vmaddaz.x ACC, $vf6, $vf4z\n"
+        "vmaddw.x $vf4, $vf6, $vf4w\n"
+        "vrsqrt Q, $vf0w, $vf4x\n"
+        "vwaitq\n"
+        "vmulq.xyzw $vf5, $vf3, Q\n"
+        "sqc2 $vf5, %0"
+        : "+m"(*this)
+        :
+        : "memory");
 }
 
 // The vector scaled to unit length (t4vect::operator! in the PSP build).

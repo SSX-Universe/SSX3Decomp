@@ -81,6 +81,8 @@ fact.** Review these when more evidence turns up (another EA game's source or he
   cLookAtChaseAlgorithm::updateRotation.
 - vector.h: `operator!(const t4Vector&)` (PSP t4vect::operator!; VU0 vrsqrt/vmulq normalise), added for
   cRailslideMotion::getRailUpNorm.
+- vector.h: `tquat::normalize()` (PSP name; the same VU0 vrsqrt/vmulq code as operator!, stored back in place),
+  added for cMeshAnimNode::update.
 - The constraint details (register temps, volatile or not, hard-coded $vf registers) are reconstructions
   tuned to match; the instruction sequences themselves are retail's.
 
@@ -504,4 +506,12 @@ FillOrientationFromRiderOrientationInfo matches with the same shape.
   per element doesn't change it, and a walking pointer is worse.
 - update: retail copies the `operator-` result (`lq`) after loading the 50.0f, ours before it (the same placement
   problem as `calculateTargetPos__9cComputer`). Putting the constant in a local, or splitting the assignment, is worse.
+## cMeshAnimNode::update (object/meshanimnode, `update__13cMeshAnimNode`) - 95.63%
+
+Same behaviour. Uses the PSP tQuaternion(w, x, y, z) constructor and tquat::normalize (in-place vrsqrt), which put
+the FPU registers and the quaternion stores in retail order. What differs: retail has the turn quaternion at sp+0x10
+and the product copy at sp+0x0 (ours the other way round), and schedules the two loop counter increments around the
+fSinCos call. Tried: turn as a tquat filled member by member (94.94%), the tQuaternion temporary inline in
+`Qrot[i] = Qrot[i] * tQuaternion(...)` (92.24%, bigger frame), a named product local declared first (93.91%),
+separate or shared loop counters.
 

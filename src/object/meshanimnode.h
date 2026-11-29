@@ -21,6 +21,7 @@ public:
     virtual ~cMeshAnimNode();
     virtual void expire(const bool runScript);
     virtual void loseFocus();
+    void update();
 
     /* 0x030 */ tQuaternion Qrot[24]; // per-mesh rotations
     /* 0x1B0 */ t4Vector Axis[24];
