@@ -6,6 +6,8 @@
 
 // One node of a spring rail (PSP layout). Size 0x60.
 struct tSpringRailNode {
+    tSpringRailNode() { InstId.m_ID = 0xFFFFFFFF; }
+
     /* 0x00 */ t4Vector P;
     /* 0x10 */ t4Vector V;
     /* 0x20 */ t4Vector O;
@@ -15,17 +17,32 @@ struct tSpringRailNode {
     /* 0x54 */ int Mesh;
 };
 
-// A flex rail held by springs. Only what decompiled code uses is declared.
-class cSpringRailNode : public cFlexRailNode {
-public:
-    cSpringRailNode(const int id, cBxReplayFrame* data);
-    virtual int getMesh(int index);
+struct tIntersectInfo;
 
-    /* 0x60 */ float ASpring; // the PSP build's cSpringRailNodeState, with ADamp and TorqueScale
-    /* 0x64 */ float ADamp;
-    /* 0x68 */ float TorqueScale;
-    /* 0x6C */ char Unknown6C[0x4];
-    /* 0x70 */ tSpringRailNode* Nodes;
+// PSP layout. Size 0xC.
+class cSpringRailNodeState {
+public:
+    /* 0x0 */ float ASpring;
+    /* 0x4 */ float ADamp;
+    /* 0x8 */ float TorqueScale;
+};
+
+// A sprung rail. Only what decompiled code uses is declared. Vtable 0x0048FD90.
+class cSpringRailNode : public cFlexRailNode, public cSpringRailNodeState {
+public:
+    cSpringRailNode(tInstanceRecord* instance, const tMakeSpringRailData* data);
+    cSpringRailNode(const int id, cBxReplayFrame* data);
+    virtual ~cSpringRailNode();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void updateIntersectInfo(tIntersectInfo& info);
+    virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
+    virtual void updateNodes();
+    virtual void updateMats();
+    virtual int getMesh(int index);
+    virtual void updateBoundBox();
+    void getPosition(tSpringRailNode& node) const;
+
+    /* 0x70 */ tSpringRailNode* Nodes; // PSP 0x6C
 };
 
 #endif /* OBJECT_SPRINGRAILNODE_H */

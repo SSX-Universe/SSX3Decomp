@@ -8,6 +8,8 @@
 
 // One floating node of a cFloatRailNode (PSP layout). Size 0x50.
 struct tFloatRailNode {
+    tFloatRailNode() { InstId.m_ID = 0xFFFFFFFF; }
+
     /* 0x00 */ t4Vector Force;
     /* 0x10 */ t4Vector Vel;
     /* 0x20 */ t4Vector Pos;
@@ -16,14 +18,31 @@ struct tFloatRailNode {
     /* 0x44 */ int Mesh;
 };
 
-// A floating rail. Only what decompiled code uses is declared.
-class cFloatRailNode : public cFlexRailNode {
+struct tIntersectInfo;
+
+// PSP layout. Size 0xC.
+class cFloatRailNodeState {
 public:
+    /* 0x0 */ float LSpring;
+    /* 0x4 */ float LDamp;
+    /* 0x8 */ float ForceScale;
+};
+
+// A floating rail. Only what decompiled code uses is declared. Vtable 0x0048FF30.
+class cFloatRailNode : public cFlexRailNode, public cFloatRailNodeState {
+public:
+    cFloatRailNode(tInstanceRecord* instance, const tMakeFloatRailData* data);
     cFloatRailNode(const int id, cBxReplayFrame* data);
     virtual ~cFloatRailNode();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void updateIntersectInfo(tIntersectInfo& info);
+    virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
+    virtual void updateNodes();
+    virtual void updateMats();
     virtual int getMesh(int index);
+    virtual void updateBoundBox();
+    void getPosition(tFloatRailNode& node) const;
 
-    char Unknown60[0x10]; // includes the PSP's cFloatRailNodeState floats
     /* 0x70 */ tFloatRailNode* Nodes; // PSP 0x6C
 };
 
