@@ -23,6 +23,9 @@ struct tBoardPressCmd {
     // The stick values, -1 to 1.
     float getBoardPress() const { return BoardPress * (1.0f / 31.0f); }
     float getBoardPivot() const { return BoardPivot * (1.0f / 31.0f); }
+    void setCruiseTurn(float value) { CruiseTurn = static_cast<int>(value * 31.0f); }
+    void setRailBalance(float value) { RailBalance = static_cast<int>(value * 31.0f); }
+    void setBoardPress(float value) { BoardPress = static_cast<int>(value * 31.0f); }
 };
 
 // Not mapped yet; sized so that cBoardPressControl is 0x20 bytes on the PS2.

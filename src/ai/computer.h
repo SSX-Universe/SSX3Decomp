@@ -101,6 +101,9 @@ public:
     void getWipeoutCmd(tWipeoutCmd& cmd);
     void getPrewindCmd(tPrewindCmd& cmd);
     void getBoardPressCmd(tBoardPressCmd& cmd);
+    t4Vector calculateTargetPos();
+    // The stick value that turns towards the target.
+    float calcTurn(const t4Vector& target);
     void getRailslideCmd(tRailslideCmd& cmd);
     void getSpinCmd(tSpinCmd& cmd);
     void getNaturalAirCmd(tNaturalAirCmd& cmd);
