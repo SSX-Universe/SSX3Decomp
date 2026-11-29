@@ -64,5 +64,5 @@ int bxSphereTree::Load(unsigned char* data, int treeID)
 
 INCLUDE_ASM("intersect/bxtree", func_00327F18);
 
-INCLUDE_ASM("intersect/bxtree", func_00328030);
+INCLUDE_ASM("intersect/bxtree", Is2SidedTriCollision__12bxSphereTreeRC8t4VectorN31R8t4VectorT5);
 

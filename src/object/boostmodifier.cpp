@@ -16,5 +16,5 @@ cBoostModifier::cBoostModifier(const tAddBoostData& data, tInstanceRecord* insta
 }
 #endif
 
-INCLUDE_ASM("object/boostmodifier", func_00342808);
+INCLUDE_ASM("object/boostmodifier", __14cBoostModifierP14cBxReplayFrame);
 

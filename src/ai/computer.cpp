@@ -1198,15 +1198,15 @@ INCLUDE_ASM("ai/computer", func_0010E770);
 
 INCLUDE_ASM("ai/computer", func_0010E7D0);
 
-INCLUDE_ASM("ai/computer", func_0010E830);
+INCLUDE_ASM("ai/computer", flagEventTrickMultiplier__6cRiderf);
 
-INCLUDE_ASM("ai/computer", func_0010E8B8);
+INCLUDE_ASM("ai/computer", flagEventAddPoints__6cRideri);
 
 INCLUDE_ASM("ai/computer", flagEventLand__6cRiderb14eRailslideMode10ePressModeRC14tIntersectInfof);
 
 INCLUDE_ASM("ai/computer", flagEventWipeout__6cRider9tAIAnimIDb12eSurfaceTypeRC12tCollideInfo);
 
-INCLUDE_ASM("ai/computer", func_0010F1C0);
+INCLUDE_ASM("ai/computer", flagEventWorld__6cRiderif);
 
 INCLUDE_ASM("ai/computer", flagEventWipeoutRecover__6cRiderb);
 #ifdef SKIP_ASM
@@ -1279,11 +1279,11 @@ void cAI::RefreshGroupAI()
 }
 #endif
 
-INCLUDE_ASM("ai/computer", func_0010F560);
+INCLUDE_ASM("ai/computer", UpdateGroupAI__3cAI);
 
 INCLUDE_ASM("ai/computer", func_0010F878);
 
-INCLUDE_ASM("ai/computer", func_0010F998);
+INCLUDE_ASM("ai/computer", UpdateRankingPlacement__3cAI);
 
 INCLUDE_ASM("ai/computer", func_0010FBF0);
 

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_0021F660", func_0021F660);
+INCLUDE_ASM("_Unknown/func_0021F660", renderFinishMessage__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoib);

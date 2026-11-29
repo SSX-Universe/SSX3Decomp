@@ -440,6 +440,10 @@ public:
     void flagEventLand(bool unknown, eRailslideMode railMode, ePressMode pressMode, const tIntersectInfo& info,
                        float unknown2);
     void flagEventWipeout(tAIAnimID anim, bool unknown, eSurfaceType surface, const tCollideInfo& collide);
+    void flagEventTrickMultiplier(float multiplier); // PSP name
+    void flagEventAddPoints(int points); // PSP name
+    void flagEventWorld(int event, float unknown); // PSP name
+    bool isRailBoardIntersect(const t4Vector& start, const t4Vector& end); // PSP name
     bool checkForReset(bool force, eAutoReset reason);
     void flagEventBoostPowerUp(float amount, int source);
     void flagEventAddCollectible(int peak, int cash);

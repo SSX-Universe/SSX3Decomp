@@ -15,6 +15,7 @@ public:
 class cAirMotion : public cAirMotionState, virtual public cRider {
 public:
     bool checkTerrainCollisions(t4Vector& pos); // PSP name
+    void intersectBoard(tIntersectInfo& info); // PSP name
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();

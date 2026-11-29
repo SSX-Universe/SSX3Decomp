@@ -12,6 +12,7 @@ public:
     float getAccelerationAttrib(int rider, int unknown) const;
     float getStrikingAttrib(int rider, int unknown) const;
     float getSpeedAttrib(int rider, int unknown) const;
+    bool shouldCelebrateTrick(int rider, int trick) const;
     int getStatLevel(int rider) const;
     void setStatLevel(int rider, int level);
     void setSpeed(int rider, int value);

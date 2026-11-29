@@ -5,6 +5,8 @@
 #include "wscript/wscriptman.h"
 #include "camera/trigger/cameratriggerlist.h"
 
+class cCTAction;
+
 // The camera trigger manager. Only the members used by decompiled code are declared.
 // The camera triggers a rider is inside, newest on top. Only the members used by decompiled code are declared.
 class cCameraTriggerStack {
@@ -52,6 +54,7 @@ public:
 class cCameraTriggerMan {
 public:
     void checkCollisions(cRider& rider); // PSP name
+    static void doTriggerAction(cCTAction* action, cRider& rider); // PSP name
     ~cCameraTriggerMan();
     int loadTriggers(const char* fileName);
     void streamIn(char* fileBuffer);

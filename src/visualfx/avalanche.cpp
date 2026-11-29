@@ -24,7 +24,7 @@ INCLUDE_ASM("visualfx/avalanche", func_002D55C0);
 
 INCLUDE_ASM("visualfx/avalanche", func_002D5658);
 
-INCLUDE_ASM("visualfx/avalanche", func_002D56B0);
+INCLUDE_ASM("visualfx/avalanche", _$_20tActiveAvalancheNode);
 
 INCLUDE_ASM("visualfx/avalanche", func_002D5718);
 

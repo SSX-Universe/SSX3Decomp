@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,192 | 40.99% |
+| Matching | 6,187 | 40.95% |
 | Partial | 85 | 0.56% |
-| Not started | 8,830 | 58.45% |
+| Not started | 8,835 | 58.48% |
 | **Total** | **15,107** | |
 
-Code matched: 711,432 of 3,330,556 bytes (21.36%).
+Code matched: 711,392 of 3,330,556 bytes (21.36%).
 
 ## Per-file summary
 
@@ -905,7 +905,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00229F80` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00233B88` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00236AF0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00237030` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00237948` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002438E0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002438E8` | 1 | 0 | 0 | 1 |
@@ -1066,10 +1065,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00360A58` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360A60` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360A68` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00360A98` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00360AA0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00360AA8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00360AB0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360AE0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360AE8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00360AF0` | 1 | 0 | 0 | 1 |
@@ -12951,11 +12946,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00237030`
 
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00237030()` | Matching | 100.00% | 8 |
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00237038`
 
@@ -19407,35 +19398,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `_Unknown/func_00360A98`
 
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00360A98()` | Matching | 100.00% | 8 |
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00360AA0`
 
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00360AA0()` | Matching | 100.00% | 8 |
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00360AA8`
 
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00360AA8()` | Matching | 100.00% | 8 |
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00360AB0`
 
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00360AB0()` | Matching | 100.00% | 8 |
+0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/func_00360AB8`
 

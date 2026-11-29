@@ -97,7 +97,7 @@ void cFont::textf(float x, float y, const char* format, ...)
 
 INCLUDE_ASM("fe/ovstatehud", func_0021D1A0);
 
-INCLUDE_ASM("fe/ovstatehud", func_0021D9A0);
+INCLUDE_ASM("fe/ovstatehud", renderWipeoutMeter__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPCQ213cOVStateHUD1P10tBarConfigfibR8t2Vectorf);
 
 INCLUDE_ASM("fe/ovstatehud", func_0021E1B0);
 

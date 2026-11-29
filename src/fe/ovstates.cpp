@@ -121,7 +121,7 @@ void cPDATemplate::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstates", func_0020A8B0);
+INCLUDE_ASM("fe/ovstates", getResultsOverlay__15cOVStateManagerii);
 
 INCLUDE_ASM("fe/ovstates", func_0020A8F8);
 
@@ -141,7 +141,7 @@ INCLUDE_ASM("fe/ovstates", func_0020CC60);
 
 INCLUDE_ASM("fe/ovstates", gotoNextOverlay__15cOVStateManager);
 
-INCLUDE_ASM("fe/ovstates", func_0020CFD0);
+INCLUDE_ASM("fe/ovstates", update__15cOVStateManager);
 
 INCLUDE_ASM("fe/ovstates", addPDATemplate__15cOVStateManager);
 #ifdef SKIP_ASM
@@ -218,7 +218,7 @@ void cOVTemplate_Dialog::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstates", func_0020D4F0);
+INCLUDE_ASM("fe/ovstates", onWidgetCreate__18cOVTemplate_DialogP8cUIThing);
 
 INCLUDE_ASM("fe/ovstates", func_0020D568);
 

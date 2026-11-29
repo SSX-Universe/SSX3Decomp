@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00234008", func_00234008);
+INCLUDE_ASM("_Unknown/func_00234008", loseFocus__18cGFFinishlineState);

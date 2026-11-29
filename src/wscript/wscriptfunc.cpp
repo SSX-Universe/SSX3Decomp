@@ -143,7 +143,7 @@ INCLUDE_ASM("wscript/wscriptfunc", func_00304E38);
 
 INCLUDE_ASM("wscript/wscriptfunc", func_00304FF0);
 
-INCLUDE_ASM("wscript/wscriptfunc", func_003050F0);
+INCLUDE_ASM("wscript/wscriptfunc", cameraShake__FiiP15tInstanceRecordf);
 
 INCLUDE_ASM("wscript/wscriptfunc", func_00305478);
 

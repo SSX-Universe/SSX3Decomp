@@ -18,6 +18,7 @@ public:
 class cCubicSplineInterpolant {
 public:
     void calculateSplines(); // PSP name
+    float evaluate(float x); // PSP name
     void addPoint(float x, float y); // PSP name
     ~cCubicSplineInterpolant();
     void initCommon(int numSplines);

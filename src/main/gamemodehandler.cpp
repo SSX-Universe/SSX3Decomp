@@ -61,7 +61,7 @@ void cGMRaceHandler::readFromReplayFrame(cReplayFramePtr* frame)
 
 INCLUDE_ASM("main/gamemodehandler", func_0023AC88);
 
-INCLUDE_ASM("main/gamemodehandler", func_0023AE00);
+INCLUDE_ASM("main/gamemodehandler", raceFinish__13cGMCommonBasei);
 
 INCLUDE_ASM("main/gamemodehandler", func_0023B038);
 

@@ -626,7 +626,7 @@ bool cRider::isLoaded()
 
 INCLUDE_ASM("ai/rider", putAt__6cRiderRC8t4VectorT1f9tAIAnimID);
 
-INCLUDE_ASM("ai/rider", func_0011DD98);
+INCLUDE_ASM("ai/rider", editStartpoints__13cPathEditNode);
 
 INCLUDE_ASM("ai/rider", putAtStartpoint__6cRideri14tPathStartType);
 #ifdef SKIP_ASM

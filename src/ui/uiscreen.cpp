@@ -12,7 +12,7 @@ INCLUDE_ASM("ui/uiscreen", func_0039C2C8);
 
 INCLUDE_ASM("ui/uiscreen", func_0039C300);
 
-INCLUDE_ASM("ui/uiscreen", func_0039C398);
+INCLUDE_ASM("ui/uiscreen", update__11cUIProgressUs);
 
 INCLUDE_ASM("ui/uiscreen", func_0039C428);
 

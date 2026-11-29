@@ -32,6 +32,8 @@ enum tOVStateEnum {
 class cOVStateManager {
 public:
     static void gotoNextOverlay(); // PSP name
+    static int getResultsOverlay(int unknown, int unknown2); // PSP name
+    static void update(); // PSP name
     static void addPDATemplate();
     static void removePDATemplate();
     static void triggerOverlay(tOVStateEnum state);

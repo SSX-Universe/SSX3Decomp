@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00234A30", func_00234A30);
+INCLUDE_ASM("_Unknown/func_00234A30", readFromReplayFrame__18cGFEventStartStateP15cReplayFramePtr);

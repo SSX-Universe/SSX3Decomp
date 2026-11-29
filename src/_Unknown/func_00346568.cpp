@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00346568", func_00346568);
+INCLUDE_ASM("_Unknown/func_00346568", _$_15cFlexBridgeNode);

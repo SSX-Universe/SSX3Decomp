@@ -7,6 +7,8 @@
 #include "util/menu.h"
 #include "fe/fadescreen.h"
 
+class FrustumIntersector;
+
 class cFlagManager;
 class cFont;
 class cAI;
@@ -113,6 +115,9 @@ class cGame : public cFadeScreen {
 public:
     void renderVideo(); // PSP name
     void updateAI(); // PSP name
+    void renderLightHalos(const FrustumIntersector& frustum, int view); // PSP name
+    bool updateStreamLoading(); // PSP name
+    bool updateUI(); // PSP name
     void gainFocus();
     bool loseFocus();
     cGame();
