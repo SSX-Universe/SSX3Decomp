@@ -203,7 +203,7 @@ void cFEStateNet::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     if (widget && event == 7) {
         cFEStateNetHelpPopup* help = new ("cFEStateNetHelpPopup", 0x100, 0) cFEStateNetHelpPopup(mpEngine, this);
-        help->Unknown50 = 1;
+        help->mbReferEventsToParent = 1;
         func_001DE868(help);
         mpEngine->getStateStack()->pushPopup(help);
     }
@@ -226,7 +226,7 @@ INCLUDE_ASM("fe/festatenetaccount", func_001A9090);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A90F0);
 
-INCLUDE_ASM("fe/festatenetaccount", func_001A9150);
+INCLUDE_ASM("fe/festatenetaccount", func_001A9150__11cFEStateNetiUiPCciii);
 
 INCLUDE_ASM("fe/festatenetaccount", func_001A91B0);
 

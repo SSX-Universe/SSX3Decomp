@@ -59,6 +59,9 @@ public:
     // Writes one '*' per character of text (at least one space) into Unknown05C (unnamed).
     void func_001A98B8(const char* text);
     void func_001A9930(); // unnamed
+    // Makes the keyboard popup (in Unknown69C) with a title and its first text (unnamed).
+    void func_001A9150(int unknown, unsigned int titleID, const char* text, int unknown2, int unknown3,
+                       int maxCharacters);
     // Pushes popup on the UI stack, or redraws it if it is already showing (unnamed).
     void func_001A9BC0(cScreenPopup* popup);
 

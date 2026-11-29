@@ -6,6 +6,8 @@
 #include "online/lobbyman.h"
 
 class cUIPair;
+class cUIListBox;
+class cUIMenu;
 class cUIText;
 
 // The online screens below are named from their retail allocation tags; the July 17 prototype has a vtable for each
@@ -18,6 +20,14 @@ public:
     virtual ~cFEStateLogin();
     virtual void onCreateScreen();
     virtual void onUpdate();
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual void func_001DE868(cUIState* popup);
+    // The class's one new slot (0x108).
+    virtual void func_001BF378(cUIState* popup, unsigned int event);
+
+    // Unnamed (see docs/unnamed_symbols.md).
+    void func_001BF438(cUIState* popup, unsigned int event);
+    void func_001BF5A8(cUIState* popup, unsigned int event);
 
     /* 0x6D0 */ char* Unknown6D0;
 };
@@ -115,6 +125,10 @@ public:
     virtual void onCreateScreen();
     virtual void onUpdate();
     virtual int onWidgetPair(cUIPair* pair, unsigned int event);
+    virtual void func_001DE868(cUIState* popup);
+    virtual int func_001A8E40(int event, void* data);
+
+    bool func_001BEC78(); // false, with a popup, while the room has no name (unnamed)
 
     /* 0x6D0 */ char Unknown6D0[0xC];
     /* 0x6DC */ cBXString Unknown6DC;
@@ -129,6 +143,8 @@ public:
     cFEStateOnlineMainMenu(cUIEngine* engine);
     virtual void onCreateScreen();
     virtual void onUpdate();
+    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void func_001DE868(cUIState* popup);
 };
 
 // The lobby menu (allocation tag "cFEStateLobbyMenu", 0xB84 bytes). Only what decompiled code uses is declared.
@@ -137,9 +153,51 @@ public:
     cFEStateLobbyMenu(cUIEngine* engine);
     virtual void onCreateScreen();
     virtual void onUpdate();
+    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+    virtual int onWidgetPair(cUIPair* pair, unsigned int event);
     virtual void updateSkip();
 
-    /* 0x6D0 */ char Unknown6D0[0x4B4];
+    // Unnamed (see docs/unnamed_symbols.md).
+    void func_001BD428(); // joins the room with the password typed in the keyboard popup
+    void func_001BD460(const char* room, const char* password); // joins a room
+    void func_001BD540(const char* room, const char* password); // joins a room, keeping the name as given
+    void func_001BD610(const char* name, const char* unknown, const char* password); // creates a room
+    void func_001BD848(int event, void* data);
+    void func_001BD8C8(void* data);
+    void func_001BDA88(void* data);
+    void func_001BDCF8(cUIState* popup, unsigned int event); // the create-room popup's events
+    void func_001BDD60(cUIState* popup, unsigned int event); // the room password popup's events
+    void func_001BDF60(cUIThing* pair); // shows the arrow of the given channel's pair
+    void func_001BDFD8(); // hides every arrow
+    void func_001BE038(); // restores the channel lists' selections
+    void func_001BE3A8(cUIThing* pair);
+    void func_001BE510(int room);
+    void func_001BE540(int room); // fills the player list
+    void func_001BE720(); // shows the player list's scroll arrows
+
+    /* 0x6D0 */ cUIMenu* Unknown6D0; // "MenuPlayers"
+    /* 0x6D4 */ cUIMenu* Unknown6D4; // "MenuRoomMenus"
+    /* 0x6D8 */ cUIText* Unknown6D8[10]; // "TextPlayer%d"
+    /* 0x700 */ cUIText* Unknown700; // "TextCreateRoom"
+    /* 0x704 */ cUIText* Unknown704; // "3inroom"
+    /* 0x708 */ cUIListBox* Unknown708[4]; // the channel lists: Beginner, Voice, Advanced, Expert
+    /* 0x718 */ cUIThing* Unknown718[4]; // their pairs
+    /* 0x728 */ cUIThing* Unknown728; // "player up"
+    /* 0x72C */ cUIThing* Unknown72C; // "player down"
+    /* 0x730 */ cUIThing* Unknown730[4]; // their arrows
+    /* 0x740 */ cUIThing* Unknown740[4]; // their locks
+    /* 0x750 */ unsigned int Unknown750[4]; // the selected entry of each list
+    /* 0x760 */ int Unknown760;
+    /* 0x764 */ int Unknown764;
+    /* 0x768 */ int Unknown768;
+    /* 0x76C */ cBXString Unknown76C;
+    /* 0x770 */ int Unknown770; // set when a room is joined with a password
+    /* 0x774 */ int Unknown774;
+    /* 0x778 */ int Unknown778; // the first player shown
+    /* 0x77C */ int Unknown77C; // the number of players
+    /* 0x780 */ char Unknown780[0x400];
+    /* 0xB80 */ cBXString Unknown0B80; // the room being joined
 };
 
 #endif /* FE_FESTATENETCREATE_H */
