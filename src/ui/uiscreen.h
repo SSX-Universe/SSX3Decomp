@@ -98,7 +98,8 @@ public:
     cUIThread* getPrimaryThread();
     void playFrameByThread(cUIThread* thread);
     void update();
-    bool onInput(const cUIInput* input);
+    virtual bool onInput(const cUIInput* input); // slot 4 (retail vtable 0x494670)
+    bool hasFocus() const { return mAttrScreen.mFocused; }
     cUIThing* getObjectByHashName(unsigned int hashname);
     cUIThread* playFrame(unsigned short frame, cUIThread::tType type);
     void parseKeyframeSpawn(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
