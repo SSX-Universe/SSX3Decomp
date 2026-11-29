@@ -16,6 +16,8 @@ A function matches when objdiff reports 100%, or when the only differences are:
   - a %lo immediate that splat left raw in the retail asm (it reuses an earlier %hi register, e.g.
     `addiu v0, a2, 0x2168`), where the C++ has `%lo(symbol)`: accepted only when the low 16 bits of the
     symbol's address in config/symbol_addrs.txt equal the immediate, so the linked code is identical.
+  - two spellings of one address (`%lo(cBELibrary::missionInfo+0xC28)` against `%lo(D_0043FA88-0x50)`):
+    compared by resolved address.
   - the same for a raw `lui rd, 0xNN` against `lui rd, %hi(symbol)`: accepted when 0xNN is the symbol's
     carry-adjusted high half (splat leaves a %hi raw when two branch paths share one lui).
 """
@@ -105,6 +107,43 @@ def _same_raw_hi(a, b):
     return (int(r.group(1), 16) & 0xFFFF) == (((addr + 0x8000) >> 16) & 0xFFFF)
 
 
+SYM_OPERAND = re.compile(r"%(hi|lo)\(([A-Za-z_$][\w$:]*)([+-]0x[0-9a-fA-F]+)?\)")
+
+
+def _resolve(name, off):
+    """A symbol operand's address: objdiff prints static members demangled (cBELibrary::missionInfo), which GCC
+    2.95 mangles as _10cBELibrary$missionInfo."""
+    if "::" in name:
+        cls, member = name.rsplit("::", 1)
+        if "::" in cls:
+            return None
+        name = f"_{len(cls)}{cls}${member}"
+    addr = _symbol_address(name)
+    if addr is None:
+        m = re.fullmatch(r"(?:D|lit|jtbl)_([0-9A-Fa-f]{8})", name)   # a splat placeholder is its own address
+        if not m:
+            return None
+        addr = int(m.group(1), 16)
+    return addr + (int(off, 16) if off else 0)
+
+
+def _same_address(a, b):
+    """The same instruction with two spellings of one address on the two sides, e.g. retail
+    %lo(cBELibrary::missionInfo+0xC28) against %lo(D_0043FA88-0x50): compared by resolved address (the %hi
+    by its carry-adjusted high half, the %lo by its low 16 bits)."""
+    ma, mb = SYM_OPERAND.search(a), SYM_OPERAND.search(b)
+    if not ma or not mb or ma.group(1) != mb.group(1):
+        return False
+    if a[:ma.start()].strip() != b[:mb.start()].strip() or a[ma.end():].strip() != b[mb.end():].strip():
+        return False
+    x, y = _resolve(ma.group(2), ma.group(3)), _resolve(mb.group(2), mb.group(3))
+    if x is None or y is None:
+        return False
+    if ma.group(1) == "hi":
+        return ((x + 0x8000) >> 16) & 0xFFFF == ((y + 0x8000) >> 16) & 0xFFFF
+    return x & 0xFFFF == y & 0xFFFF
+
+
 def _strip_syms(text):
     # $gp-relative operands: retail shows a raw offset, the C++ a section reference or %gp_rel(symbol).
     text = GP_SECTION.sub("gpsym(gp)", text)
@@ -126,6 +165,9 @@ def compare(left, right):
         if i >= len(lr) or i >= len(rr):
             return False
         a, b = lr[i][0], rr[i][0]
+        if a != b and _same_address(a, b):
+            data_renames.add((SYM_OPERAND.search(a).group(0), SYM_OPERAND.search(b).group(0)))
+            return True
         if _same_raw_hi(a, b):
             raw, sym = (a, b) if HI_SYM.search(b) else (b, a)
             data_renames.add((RAW_IMM_END.search(raw.strip()).group(1), HI_SYM.search(sym).group(0)))
