@@ -199,18 +199,21 @@ INCLUDE_ASM("camera/script/scriptcontroller", func_00168148);
 INCLUDE_ASM("camera/script/scriptcontroller", verify__21cLookAtChaseAlgorithm);
 #ifdef SKIP_ASM
 // Snaps the camera behind and above its rider when it is too close to the target or far off.
-// 85.95%: only constant and DoSnap set-up scheduling around the VU0 scales differs (see docs/problematic_functions.md).
+// 97.78%: only the t4Vector::ZAxis address set-up differs (see docs/problematic_functions.md).
 void cLookAtChaseAlgorithm::verify()
 {
+    float minDistance = 20.0f;
     t4Vector delta = CamTargetPos - Position;
     float distance = ~delta;
-    if (distance < 20.0f || distance > 1.0e20f) {
+    if (distance < minDistance || distance > 1.0e20f) {
         t4Vector front = Target->getRider()->getFront();
         t4Vector targetPos = Target->getPosition();
-        t4Vector position = targetPos - front * 200.0f + t4Vector::ZAxis * 50.0f;
+        int one = 1;
+        float liftHeight = 50.0f;
+        t4Vector position = targetPos - front * 200.0f + t4Vector::ZAxis * liftHeight;
         Position = position;
         CamTargetPos = targetPos;
-        DoSnap = true;
+        DoSnap = one;
     }
 }
 #endif
