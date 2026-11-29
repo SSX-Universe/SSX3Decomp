@@ -11,12 +11,12 @@ Snapshot as of 2026-11-29.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,640 | 37.33% |
+| Matching | 5,641 | 37.34% |
 | Partial | 66 | 0.44% |
-| Not started | 9,401 | 62.23% |
+| Not started | 9,400 | 62.22% |
 | **Total** | **15,107** | |
 
-Code matched: 652,408 of 3,330,556 bytes (19.59%).
+Code matched: 652,552 of 3,330,556 bytes (19.59%).
 
 ## Per-file summary
 
@@ -33,7 +33,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
 | `main/gamerender` | 74 | 0 | 22 | 96 |
 | `be/beintreward` | 71 | 1 | 29 | 101 |
-| `fe/festaterewards` | 69 | 0 | 51 | 120 |
+| `fe/festaterewards` | 70 | 0 | 50 | 120 |
 | `camera/script/scriptcontroller` | 66 | 2 | 30 | 98 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
@@ -26250,7 +26250,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festaterewards`
 
-69 matching, 0 partial, 51 not started (120 total)
+70 matching, 0 partial, 50 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -26288,6 +26288,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRewardGalleryToys::allocRewards` | Matching | 97.37% | 152 |
 | `cFEStateRewardGalleryCheatChars::allocRewards` | Matching | 97.37% | 152 |
 | `cFEStateMountainRoom::onCreateScreen` | Matching | 97.34% | 256 |
+| `cFEStateRewardGalleryBase::getIconID(char const *)` | Matching | 97.22% | 144 |
 | `cFEStateRewardGalleryBase::updateArrows` | Matching | 96.88% | 128 |
 | `cFEStateVideoPlayer::onInputBegin(cUIInput *)` | Matching | 96.88% | 128 |
 | `cFEStatePreviewReward::setReward(int, void const *)` | Matching | 96.67% | 120 |

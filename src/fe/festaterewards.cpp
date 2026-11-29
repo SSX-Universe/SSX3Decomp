@@ -214,6 +214,17 @@ INCLUDE_ASM("fe/festaterewards", cFEStateRewardGalleryBase_onWidgetCreate);
 INCLUDE_ASM("fe/festaterewards", onPopupEvent__31cFEStateRewardGalleryCheatCharsP8cUIStateUi);
 
 INCLUDE_ASM("fe/festaterewards", getIconID__25cFEStateRewardGalleryBasePCc);
+#ifdef SKIP_ASM
+int cFEStateRewardGalleryBase::getIconID(const char* name)
+{
+    for (int i = 0; i < mNumIcons; i++) {
+        if (strcmp(mIcons[i].mName, name) == 0) {
+            return mIcons[i].mID;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("fe/festaterewards", func_001CFE60__25cFEStateRewardGalleryBase);
 

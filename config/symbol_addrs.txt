@@ -6325,6 +6325,7 @@ func_00394D40__Fv = 0x00394D40; //type:func
 func_00394D48__Fv = 0x00394D48; //type:func
 Find__16cPS2DeferManagerPC14cDrawStateListG7cTexKeyUci = 0x00395000; //type:func
 __as__Q215cPS2GraphicsMan14sViewportStackRCQ215cPS2GraphicsMan14sViewportStack = 0x003950C0; //type:func
+__15cPS2GraphicsMan = 0x00395288; //type:func
 func_00395508__Fv = 0x00395508; //type:func
 GS_Revision__15cPS2GraphicsMan = 0x00395660; //type:func
 GS_ID__15cPS2GraphicsMan = 0x00395688; //type:func

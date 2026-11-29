@@ -7,6 +7,7 @@
 // The PS2 graphics manager. Only what decompiled code uses is declared.
 class cPS2GraphicsMan {
 public:
+    cPS2GraphicsMan(); // cGraphicsMan::construct allocates it (0x75E0 bytes, tag "PS2GraphicsMan")
     void PageFlip(bool flag);
     int GS_ID();
     int GS_Revision();
