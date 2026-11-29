@@ -303,6 +303,25 @@ bool cFEMemCard::callbackDeleteDone()
 #endif
 
 INCLUDE_ASM("fe/fememcard", callbackDeleteFailed__10cFEMemCard);
+#ifdef SKIP_ASM
+// Reports that deleting a file failed, naming the memory card.
+bool cFEMemCard::callbackDeleteFailed()
+{
+    unsigned short* message = new ("Temp String", 0x100, 0) unsigned short[1000];
+    cMCOverlayManager* manager = SSXApp->getMCManager();
+    unsigned short deviceName[256];
+    manager->getDeviceNumberString(deviceName, manager->mSelectedDevice);
+    sprintf(message, SSXApp->getFELocale()->getString("kT_MEMOVDeleteFailedError"), deviceName);
+    mInstance->mPopupType = 8;
+    mInstance->getPopup(message, true, false, 0, false, false);
+    unsigned short* continueText = SSXApp->getFELocale()->getString("kT_CMNContinue");
+    mInstance->mStatusPopup->setButtonText(continueText, 0);
+    if (message != 0) {
+        delete[] message;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("fe/fememcard", callbackCardsChecked__10cFEMemCard);
 #ifdef SKIP_ASM
