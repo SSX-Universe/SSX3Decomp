@@ -3204,6 +3204,7 @@ func_002A6430 = 0x002A6430; //type:func
 func_002A6F38__9cSSXAudio = 0x002A6F38; //type:func
 func_002A72D8__9cSSXAudioif = 0x002A72D8; //type:func
 __11cControllerii14eSOUNDDEF_MODE = 0x002A8140; //type:func
+Construct__13cSoundManager = 0x002A8FA0; //type:func
 __12cSndPlayOptsi14eSOUNDDEF_MODE = 0x002A9350; //type:func
 cStreamInstance_cStreamInstance = 0x002A99D8; //type:func
 Set3DPosition__15cStreamInstanceii = 0x002A9ED8; //type:func

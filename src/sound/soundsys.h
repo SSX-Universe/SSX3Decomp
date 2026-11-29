@@ -22,7 +22,9 @@ enum eSOUNDMANAGER_SETMODE {
 // slots no decompiled code calls are unknown.
 class cSoundManager {
 public:
-    virtual void Init();
+    // Creates the platform's sound manager (cPS2SoundManager on the PS2).
+    static cSoundManager* Construct();
+    virtual void Init(eSOUNDDEF_MODE mode);
     virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
     virtual void Shutdown();
     virtual int AllocSoundMem(int size);

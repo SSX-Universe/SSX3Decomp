@@ -10,7 +10,7 @@ INCLUDE_ASM("sound/ps2soundman", func_002A8D90);
 
 INCLUDE_ASM("sound/ps2soundman", func_002A8F50);
 
-INCLUDE_ASM("sound/ps2soundman", func_002A8FA0);
+INCLUDE_ASM("sound/ps2soundman", Construct__13cSoundManager);
 
 INCLUDE_ASM("sound/ps2soundman", func_002A8FD8);
 
