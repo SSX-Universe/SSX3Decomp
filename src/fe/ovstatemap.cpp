@@ -481,6 +481,56 @@ void cOVState_MAP::onInputAlways(cUIInput* input)
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", onUpdate__12cOVState_MAP);
+#ifdef SKIP_ASM
+// Fades the map picture in once its texture has loaded, and pulses the session highlights.
+void cOVState_MAP::onUpdate()
+{
+    cOVState::onUpdate();
+    if (mScreenExiting) {
+        return;
+    }
+    if (mMapTextureSet) {
+        if (mMapPicAlpha < 1.0f) {
+            mMapPicAlpha += 0.1f;
+        }
+        tARGB colour = mpMap->mColour;
+        colour[0] = mMapPicAlpha;
+        mpMap->setColour(colour);
+        mpMap->setVisible(true);
+    } else {
+        mMapPicAlpha = 0.0f;
+        mpMap->setVisible(false);
+    }
+
+    cFEAsyncManager* async = SSXApp->GetFEAsyncManager();
+    if (async->GetFileStatus(mFEAsyncMapFileIndex) == 3 && !mMapTextureSet && mpMap) {
+        mpMap->setTexture(async->fileList[mFEAsyncMapFileIndex].texID);
+        mMapTextureSet = true;
+        mMapPicAlpha = 0.0f;
+    }
+
+    if (mIndicatorSizeDiff > 0.0f) {
+        if (mIndicatorSize > 21.5f) {
+            mIndicatorSizeDiff = -0.2f;
+        }
+    } else if (mIndicatorSize < 18.0f) {
+        mIndicatorSizeDiff = 0.2f;
+    }
+    mIndicatorSize += mIndicatorSizeDiff;
+
+    for (int i = 0; i < 8; i++) {
+        if (mpSessionHighlights[i]) {
+            t3Vector pos;
+            float offset = (mIndicatorSize - 18.0f) * 0.5f;
+            const t3Vector& original = mHighlightOriginalPos[i];
+            pos.x = original.x - offset;
+            pos.y = original.y - offset;
+            mpSessionHighlights[i]->setPosition(pos);
+            mpSessionHighlights[i]->setSize(t3Vector(mIndicatorSize, mIndicatorSize, 0.0f));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/ovstatemap", setWidgetHiliteColor__12cOVState_MAPP7cUITextb);
 #ifdef SKIP_ASM
