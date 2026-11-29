@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 6,389 | 42.29% |
-| Partial | 97 | 0.64% |
-| Not started | 8,621 | 57.07% |
+| Matching | 6,415 | 42.46% |
+| Partial | 96 | 0.64% |
+| Not started | 8,596 | 56.90% |
 | **Total** | **15,107** | |
 
-Code matched: 748,032 of 3,330,556 bytes (22.46%).
+Code matched: 750,216 of 3,330,556 bytes (22.53%).
 
 ## Per-file summary
 
@@ -48,6 +48,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/musicsys` | 55 | 0 | 30 | 85 |
 | `ai/computer` | 53 | 0 | 22 | 75 |
 | `object/movenode` | 53 | 0 | 8 | 61 |
+| `sound/ssxAudio` | 53 | 0 | 30 | 83 |
 | `sound/streamsys` | 51 | 0 | 6 | 57 |
 | `render/graphicsman` | 49 | 0 | 0 | 49 |
 | `replay/replay` | 47 | 2 | 6 | 55 |
@@ -83,7 +84,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/objnode` | 28 | 0 | 1 | 29 |
 | `render/bxps2tex` | 27 | 1 | 20 | 48 |
 | `replay/frame` | 28 | 0 | 6 | 34 |
-| `sound/ssxAudio` | 28 | 0 | 55 | 83 |
 | `ui/uiscreen` | 28 | 0 | 10 | 38 |
 | `fe/festateoptions` | 27 | 0 | 33 | 60 |
 | `bx/dlmall` | 26 | 0 | 5 | 31 |
@@ -102,7 +102,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
 | `object/flexrailnode` | 19 | 2 | 5 | 26 |
 | `world/worldview` | 21 | 0 | 7 | 28 |
-| `sound/ssxmusic` | 19 | 1 | 20 | 40 |
+| `sound/ssxmusic` | 20 | 0 | 20 | 40 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `be/bedbbolt` | 19 | 0 | 14 | 33 |
 | `fe/festateruleselect` | 17 | 2 | 15 | 34 |
@@ -30061,35 +30061,60 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxAudio`
 
-28 matching, 0 partial, 55 not started (83 total)
+53 matching, 0 partial, 30 not started (83 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cSSXAudio::SetMode(eSOUNDDEF_MODE)` | Matching | 100.00% | 80 |
+| `cSSXAudio::FrontEndFadeSong` | Matching | 100.00% | 48 |
+| `cSSXAudio::FrontEndPurge` | Matching | 100.00% | 168 |
 | `cSSXAudio::RestartEvent` | Matching | 100.00% | 104 |
 | `cSSXAudio::SetSFXVolume(int)` | Matching | 100.00% | 152 |
+| `cSSXAudio::func_00287670` | Matching | 100.00% | 48 |
 | `cSSXAudio::GetSFXVolume` | Matching | 100.00% | 48 |
+| `cSSXAudio::func_002876D0` | Matching | 100.00% | 48 |
 | `cSSXAudio::GetCurrSetVolume(eVolumeControl)` | Matching | 100.00% | 16 |
+| `cSSXAudio::GetCurrSetVolumePtr(eVolumeControl)` | Matching | 100.00% | 16 |
 | `cSSXAudio::GetCameraPos(int)` | Matching | 100.00% | 32 |
 | `cSSXAudio::ReplayMode` | Matching | 100.00% | 96 |
 | `cSSXAudio::InCameraView(t4Vector const &, float)` | Matching | 100.00% | 224 |
 | `cSSXAudio::GetNumViews` | Matching | 100.00% | 48 |
+| `cSSXAudio::PrevPreset` | Matching | 100.00% | 48 |
+| `cSSXAudio::HandleStreamChunk(SNDUSERDATACBINFO *)` | Matching | 100.00% | 8 |
 | `cSSXAudio::DuckByRMS(float)` | Matching | 100.00% | 80 |
 | `cSSXAudio::NeedWPAmbience` | Matching | 100.00% | 16 |
 | `cSSXAudio::RiderCreated(cRider *)` | Matching | 100.00% | 8 |
 | `cSSXAudio::PlayAniTag(cRider *, int)` | Matching | 100.00% | 88 |
 | `cSSXAudio::ResumeAudio` | Matching | 100.00% | 96 |
+| `cSSXAudio::GetCharacterLevel(cRider *)` | Matching | 100.00% | 128 |
+| `cSSXAudio::ReactToWPMixEvent(cRider *, tWPInGameData *)` | Matching | 100.00% | 112 |
 | `cSSXAudio::StartEvent` | Matching | 99.97% | 128 |
 | `cSSXAudio::ChangeMixFinalAndStepValues(int, float, float, bool)` | Matching | 99.95% | 80 |
 | `cSSXAudio::Volume2Float(int)` | Matching | 99.93% | 56 |
+| `cSSXAudio::HandleUserChunk(SNDUSERDATACBINFO *)` | Matching | 99.92% | 48 |
+| `cSSXAudio::ReactToWPAmbienceEvent(cRider *, tWPInGameData const *)` | Matching | 98.39% | 248 |
 | `cSSXAudio::ResetAudioVariables` | Matching | 98.37% | 248 |
 | `cSSXAudio::DuckToStream(int, float, float)` | Matching | 98.00% | 200 |
 | `cSSXAudio::CameraInRange(t4Vector const &, float)` | Matching | 98.00% | 200 |
 | `cSSXAudio::InGamePurge` | Matching | 97.62% | 168 |
 | `cSSXAudio::PartialRestart` | Matching | 97.60% | 168 |
 | `cSSXAudio::SetArcadeSFX(bool)` | Matching | 97.50% | 160 |
+| `cSSXAudio::GetClosestCamera(cRider const *)` | Matching | 97.50% | 160 |
+| `cSSXAudio::func_00287410(int)` | Matching | 96.67% | 120 |
+| `cSSXAudio::func_00287558(bool)` | Matching | 96.67% | 120 |
+| `cSSXAudio::func_00286CA8(tResourceID, char *)` | Matching | 96.43% | 112 |
 | `cSSXAudio::BEAudioModeToAudioMode(unsigned char)` | Matching | 95.45% | 88 |
+| `cSSXAudio::PauseAudio` | Matching | 94.44% | 72 |
 | `cSSXAudio::MixIntToFloat(int, int)` | Matching | 93.69% | 64 |
+| `cSSXAudio::BANKMONITOR_DestroyAll` | Matching | 92.86% | 56 |
+| `cSSXAudio::func_00287520(int)` | Matching | 92.86% | 56 |
+| `cSSXAudio::GetCurrAppliedVolume(eVolumeControl, int)` | Matching | 92.86% | 56 |
 | `cSSXAudio::GetCurrAppliedVolumePtr(eVolumeControl, int)` | Matching | 92.86% | 56 |
+| `cSSXAudio::NextPreset` | Matching | 92.86% | 56 |
+| `cSSXAudio::BANKMONITOR_DestroyAll(void (cController::*)(cBankMonitorInstance *, float))` | Matching | 91.67% | 48 |
+| `cSSXAudio::IncCurrVolume(eVolumeControl)` | Matching | 91.58% | 48 |
+| `cSSXAudio::DecCurrVolume(eVolumeControl)` | Matching | 91.58% | 48 |
+| `cSSXAudio::CancelRMSData` | Matching | 90.00% | 40 |
 | `cSSXAudio::RiderDeleted(cRider *)` | Matching | 87.50% | 32 |
 | `cSSXAudio::SetAudioUpdateState(eUpdateState)` | Matching | 83.33% | 24 |
 | `StreamToDuckVolumeControl(int)` | Matching | 75.00% | 16 |
@@ -30179,7 +30204,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxmusic`
 
-19 matching, 1 partial, 20 not started (40 total)
+20 matching, 0 partial, 20 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -30193,9 +30218,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::func_0028F730` | Matching | 100.00% | 56 |
 | `cSSXAudio::func_0028F140(int)` | Matching | 99.79% | 192 |
 | `cSSXAudio::func_0028D7D8(cRider *)` | Matching | 97.92% | 192 |
+| `cSSXAudio::func_0028F5B8` | Matching | 97.92% | 192 |
 | `cSSXAudio::func_0028F3C8(int)` | Matching | 97.68% | 176 |
 | `cSSXAudio::func_0028F328(int)` | Matching | 97.45% | 160 |
-| `cSSXAudio::func_0028F5B8` | Partial | 97.40% | 192 |
 | `cSSXAudio::func_0028F2C0` | Matching | 96.15% | 104 |
 | `cSSXAudio::func_0028F558(int)` | Matching | 95.83% | 96 |
 | `cSSXAudio::func_0028FA98(float)` | Matching | 94.44% | 72 |

@@ -247,7 +247,7 @@ INCLUDE_ASM("sound/crowdsys", func_002A7468);
 
 INCLUDE_ASM("sound/crowdsys", func_002A7678);
 
-INCLUDE_ASM("sound/crowdsys", func_002A7718);
+INCLUDE_ASM("sound/crowdsys", func_002A7718__FP9cSSXAudio);
 
 INCLUDE_RODATA("sound/crowdsys", D_00483108);
 
