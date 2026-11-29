@@ -290,6 +290,11 @@ INCLUDE_ASM("main/gamerender", func_00244628__Fv);
 INCLUDE_ASM("main/gamerender", _$_18cGMFreerideHandler);
 
 INCLUDE_ASM("main/gamerender", _$_14cGMTimeHandler);
+#ifdef SKIP_ASM
+cGMTimeHandler::~cGMTimeHandler()
+{
+}
+#endif
 
 INCLUDE_ASM("main/gamerender", _$_19cGMRivalTimeHandler);
 

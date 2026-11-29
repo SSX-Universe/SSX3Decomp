@@ -9,7 +9,7 @@ class cReplayFramePtr;
 // at 0x0 on the PS2.
 class cGameModeHandler {
 public:
-    virtual ~cGameModeHandler();
+    virtual ~cGameModeHandler() {}
     virtual void init();
     virtual void purge();
     virtual void unknownSlot4();
@@ -49,6 +49,11 @@ class cGameModeMan;
 
 // A second pointer to the game mode manager, which getGM sets (see docs/unnamed_symbols.md).
 extern cGameModeMan* D_004A2C70;
+// Time challenge events. Members aren't needed yet.
+class cGMTimeHandler : public cGameModeHandler {
+public:
+    virtual ~cGMTimeHandler();
+};
 
 // Runs the current game mode. Only the members used by decompiled code are declared.
 class cGameModeMan {
