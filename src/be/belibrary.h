@@ -69,6 +69,16 @@ enum eBEGameEvent {
     kGAMEEVENT_NUM = 15,
 };
 
+// PSP values; the PS2 values haven't been checked one by one.
+enum eBETrophyID {
+    kTROPHY_NONE = -1,
+    kTROPHY_RACE = 0,
+    kTROPHY_FREESTYLE = 1,
+    kTROPHY_EXPLORE = 2,
+    kTROPHY_EARNINGS = 3,
+    kTROPHY_NUM = 4,
+};
+
 enum eBEPeakID {
     kPEAK_1 = 0,
     kPEAK_2 = 1,
@@ -371,7 +381,8 @@ public:
     /* 0xBC1 */ tBERelationDB mAggression[10]; // toward each character (PSP: cBEAggressionInterface, [4][4])
     /* 0xBDF */ tBEStatDB statDB; // PSP 0x460
     /* 0xBE6 */ tUnknownBAGTData UnknownBE6; // cBEBAGTInterface::submit stores it
-    /* 0xDE4 */ char UnknownDE4[0x14C];
+    /* 0xDE4 */ char UnknownDE4[0x144];
+    /* 0xF28 */ unsigned char UnknownF28[8]; // a bit per award received
     /* 0xF30 */ char bPosters[6]; // owned bits
     /* 0xF36 */ char bTradingCards[15];
     /* 0xF45 */ char bConceptArts[13];

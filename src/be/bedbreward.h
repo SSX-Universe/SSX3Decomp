@@ -143,7 +143,9 @@ struct tCheatCharInfo {
 class cBERewardDB {
 public:
     cBERewardDB();
+    ~cBERewardDB();
     void init(bool unknown);
+    void purge();
     tPosterInfo* getPoster(int index) const { return &mpPosters[index]; }
     tTradingCardInfo* getTradingCard(int index) const { return &mpTradingCards[index]; }
     tConceptArtInfo* getConceptArt(int index) const { return &mpConceptArts[index]; }

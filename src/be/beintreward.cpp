@@ -11,6 +11,11 @@
 #ifdef SKIP_ASM
 // The reward table (see docs/unnamed_symbols.md).
 extern cBERewardDB D_004C3E98;
+
+// The medal target tables (see docs/unnamed_symbols.md).
+extern int D_0045AFE8[][4];
+extern int D_0045B018[][4];
+extern int gEarningsMedalLevel[];
 #endif
 
 INCLUDE_ASM("be/beintreward", getThis__18cBERewardInterface);
@@ -740,11 +745,29 @@ int cBERewardInterface::getNumSongsInPlayList(int profile, int character) const
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_001587F8);
+INCLUDE_ASM("be/beintreward", setRadioMode__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+void cBERewardInterface::setRadioMode(int profile, int character, int mode) const
+{
+    cBELibrary::getCareer(profile, character).mRadioMode = mode;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00158820);
+INCLUDE_ASM("be/beintreward", setOwnedSongList__C18cBERewardInterfaceiiUl);
+#ifdef SKIP_ASM
+void cBERewardInterface::setOwnedSongList(int profile, int character, unsigned long songs) const
+{
+    cBELibrary::getCareer(profile, character).UnknownF70 = songs;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00158848);
+INCLUDE_ASM("be/beintreward", setPlayList__C18cBERewardInterfaceiiUl);
+#ifdef SKIP_ASM
+void cBERewardInterface::setPlayList(int profile, int character, unsigned long songs) const
+{
+    *reinterpret_cast<unsigned long*>(cBELibrary::getCareer(profile, character).UnknownF78) = songs;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getCollectibleMedalTarget__18cBERewardInterfacei10eBEMedalID);
 #ifdef SKIP_ASM
@@ -778,7 +801,18 @@ int cBERewardInterface::getEarningsTarget(int level)
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_001588C8);
+INCLUDE_ASM("be/beintreward", calculateCollectibleMedal__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+int cBERewardInterface::calculateCollectibleMedal(int peak, int count) const
+{
+    for (int medal = 0; medal < 4; medal++) {
+        if (count >= D_0045AFE8[peak][medal]) {
+            return medal;
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getTrackMedal__C18cBERewardInterfaceiiii);
 #ifdef SKIP_ASM
@@ -796,7 +830,20 @@ int cBERewardInterface::getTrackMedal(int rider, int character, int gameEvent, i
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_00158960);
+INCLUDE_ASM("be/beintreward", getTrackHighScore__C18cBERewardInterfaceiiii);
+#ifdef SKIP_ASM
+unsigned int cBERewardInterface::getTrackHighScore(int profile, int character, int gameEvent, int location) const
+{
+    // The career record starts with the PSP's cBECharProfileDB part, which holds the score tables.
+    cBECharProfileDB* record = reinterpret_cast<cBECharProfileDB*>(&cBELibrary::getCareer(profile, character));
+    tBETrackScore* score =
+        record->getScoreStats(static_cast<eBELocationID>(location), static_cast<eBEGameEvent>(gameEvent));
+    if (!score) {
+        return 0;
+    }
+    return score->uiHighScore;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", getCollectiblesMedal__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
@@ -845,9 +892,26 @@ int cBERewardInterface::getEarningsMedal(int profile, int character, int peak) c
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_00158B70);
+INCLUDE_ASM("be/beintreward", calculateBigChallengeMedal__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+int cBERewardInterface::calculateBigChallengeMedal(int peak, int count) const
+{
+    for (int medal = 0; medal < 4; medal++) {
+        if (count >= D_0045B018[peak][medal]) {
+            return medal;
+        }
+    }
+    return -1;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00158BB8);
+INCLUDE_ASM("be/beintreward", calculateEarningMedal__C18cBERewardInterfaceiUi);
+#ifdef SKIP_ASM
+int cBERewardInterface::calculateEarningMedal(int peak, unsigned int earned) const
+{
+    return earned < gEarningsMedalLevel[peak] ? -1 : 1;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", calculateNextEarningsLevel__C18cBERewardInterfaceii);
 
@@ -925,39 +989,110 @@ void cBERewardInterface::clearUserAwards() const
 }
 #endif
 
-INCLUDE_ASM("be/beintreward", func_00158F20);
+INCLUDE_ASM("be/beintreward", getUserAwards__C18cBERewardInterface);
+#ifdef SKIP_ASM
+const cBEUserAwards* cBERewardInterface::getUserAwards() const
+{
+    return &D_004C3EF0;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00158F30);
+INCLUDE_ASM("be/beintreward", getTotalNumUserAwards__C18cBERewardInterface);
+#ifdef SKIP_ASM
+int cBERewardInterface::getTotalNumUserAwards() const
+{
+    return D_004C3EF0.getTotalNumAwards();
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00158F50);
+INCLUDE_ASM("be/beintreward", getAwardedCash__C18cBERewardInterface);
+#ifdef SKIP_ASM
+unsigned int cBERewardInterface::getAwardedCash() const
+{
+    return D_004C3EF0.mCash;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", func_00158F60);
 
-INCLUDE_ASM("be/beintreward", func_00159080);
+INCLUDE_ASM("be/beintreward", getAwardTrophyCategory__C18cBERewardInterfaceii9eBEPeakID11eBETrophyID);
 
-INCLUDE_ASM("be/beintreward", func_00159170);
+INCLUDE_ASM("be/beintreward", awardUserTrophy__C18cBERewardInterfaceii9eBEPeakID11eBETrophyID);
+#ifdef SKIP_ASM
+void cBERewardInterface::awardUserTrophy(int profile, int character, eBEPeakID peak, eBETrophyID trophy) const
+{
+    int award = getAwardTrophyCategory(profile, character, peak, trophy);
+    if (!isAwardReceived(profile, character, award)) {
+        awardUser(profile, character, award);
+    }
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", func_001591E8);
 
-INCLUDE_ASM("be/beintreward", func_001597B0__18cBERewardInterfaceii);
+INCLUDE_ASM("be/beintreward", awardUserCash__C18cBERewardInterfaceiUi);
+#ifdef SKIP_ASM
+void cBERewardInterface::awardUserCash(int aiIndex, unsigned int cash) const
+{
+    int profile = cBELibrary::getProfileIndex(aiIndex);
+    int character = cBELibrary::getCharacterID(aiIndex);
+    awardUserCash(profile, character, cash);
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00159818);
+INCLUDE_ASM("be/beintreward", awardUserCash__C18cBERewardInterfaceiiUi);
 
 INCLUDE_ASM("be/beintreward", awardUserCollectible__C18cBERewardInterfaceii);
 
 INCLUDE_ASM("be/beintreward", func_00159B08__18cBERewardInterfaceii);
 
-INCLUDE_ASM("be/beintreward", func_00159C68);
+INCLUDE_ASM("be/beintreward", func_00159C68__C18cBERewardInterfaceii);
+#ifdef SKIP_ASM
+void cBERewardInterface::func_00159C68(int aiIndex, int award) const
+{
+    int profile = cBELibrary::getProfileIndex(aiIndex);
+    int character = cBELibrary::getCharacterID(aiIndex);
+    awardUser(profile, character, award);
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_00159CD0);
+INCLUDE_ASM("be/beintreward", awardUser__C18cBERewardInterfaceiii);
 
-INCLUDE_ASM("be/beintreward", func_0015A2E0);
+INCLUDE_ASM("be/beintreward", isAwardReceived__C18cBERewardInterfaceiii);
+#ifdef SKIP_ASM
+bool cBERewardInterface::isAwardReceived(int profile, int character, int award) const
+{
+    return isBitSet(award, cBELibrary::getCareer(profile, character).UnknownF28);
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_0015A320);
+INCLUDE_ASM("be/beintreward", isBitSet__C18cBERewardInterfaceiPCUc);
+#ifdef SKIP_ASM
+bool cBERewardInterface::isBitSet(int bit, const unsigned char* bits) const
+{
+    unsigned int byteIndex = static_cast<unsigned int>(bit) >> 3;
+    int shift = bit % 8;
+    return (bits[byteIndex] >> shift) & 1;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_0015A358);
+INCLUDE_ASM("be/beintreward", setBit__C18cBERewardInterfaceiPUc);
+#ifdef SKIP_ASM
+void cBERewardInterface::setBit(int bit, unsigned char* bits) const
+{
+    unsigned int byteIndex = static_cast<unsigned int>(bit) >> 3;
+    int shift = bit % 8;
+    bits[byteIndex] |= 1 << shift;
+}
+#endif
 
-INCLUDE_ASM("be/beintreward", func_0015A398);
+INCLUDE_ASM("be/beintreward", getTrackPeakID__C18cBERewardInterfacei);
+#ifdef SKIP_ASM
+eBEPeakID cBERewardInterface::getTrackPeakID(int location) const
+{
+    return cBELibrary::locationDB[location].segmentID;
+}
+#endif
 
 INCLUDE_ASM("be/beintreward", func_0015A3B8);
 
