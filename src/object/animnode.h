@@ -44,6 +44,7 @@ public:
     virtual void updateRootTransform();
     virtual void cacheFrame(); // vtable slot 52
     virtual float getAnimSpeed(); // vtable slot 53
+    t4Matrix* getAnimMat(int index);
     void setAnimMeshCache();
     bool frameUpdate();
 

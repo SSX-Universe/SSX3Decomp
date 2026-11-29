@@ -57,6 +57,7 @@ public:
 
     void setRootTransformDirty() { Flags |= 1; }
     void resetRootTransformDirty() { Flags &= ~1; }
+    bool isRootTransformDirty() const { return Flags & 1; } // PSP inline
 
     /* 0x10 */ short ObjNodeType; // 0x10-0x13 is the cTypeObjNodeState base
     /* 0x12 */ unsigned short Flags;
