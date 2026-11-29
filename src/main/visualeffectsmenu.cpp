@@ -172,6 +172,12 @@ INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__21cPowerUpFXTogglesMenuP8cMen
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__21cPowerUpFXTogglesMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__20cSnowfallTogglesMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cSnowfallTogglesMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/visualeffectsmenu", onLoseFocus__20cSnowfallTogglesMenu);
 #ifdef SKIP_ASM
