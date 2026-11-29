@@ -11,12 +11,12 @@ Snapshot as of 2026-11-30.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 5,845 | 38.69% |
-| Partial | 72 | 0.48% |
-| Not started | 9,190 | 60.83% |
+| Matching | 5,918 | 39.17% |
+| Partial | 73 | 0.48% |
+| Not started | 9,116 | 60.34% |
 | **Total** | **15,107** | |
 
-Code matched: 672,040 of 3,330,556 bytes (20.18%).
+Code matched: 678,000 of 3,330,556 bytes (20.36%).
 
 ## Per-file summary
 
@@ -29,11 +29,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/ssxscriptengine` | 145 | 2 | 25 | 172 |
 | `inseq/inseq` | 111 | 1 | 15 | 127 |
 | `main/memcard` | 101 | 2 | 17 | 120 |
+| `be/beintreward` | 88 | 1 | 12 | 101 |
 | `wscript/wscriptman` | 88 | 1 | 20 | 109 |
+| `fe/festaterewards` | 78 | 0 | 42 | 120 |
 | `util/bxps2memcard` | 75 | 0 | 18 | 93 |
 | `main/gamerender` | 74 | 0 | 22 | 96 |
-| `be/beintreward` | 71 | 1 | 29 | 101 |
-| `fe/festaterewards` | 70 | 0 | 50 | 120 |
 | `camera/script/scriptcontroller` | 66 | 2 | 30 | 98 |
 | `ai/ridermetrix` | 65 | 0 | 0 | 65 |
 | `fe/fememcard` | 64 | 0 | 2 | 66 |
@@ -98,6 +98,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/speechsys` | 21 | 1 | 20 | 42 |
 | `camera/trigger/cameratriggerman` | 21 | 0 | 9 | 30 |
 | `world/worldview` | 21 | 0 | 7 | 28 |
+| `sound/ssxmusic` | 19 | 1 | 20 | 40 |
 | `world/chunkresolve` | 19 | 1 | 5 | 25 |
 | `be/bedbbolt` | 19 | 0 | 14 | 33 |
 | `scripter/scriptdbobject` | 18 | 1 | 0 | 19 |
@@ -136,6 +137,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uithing` | 14 | 0 | 4 | 18 |
 | `be/beintoption` | 13 | 0 | 3 | 16 |
 | `fe/feasyncfile` | 13 | 0 | 1 | 14 |
+| `fe/festatecharsetup` | 13 | 0 | 30 | 43 |
+| `fe/festateruleselect` | 13 | 0 | 21 | 34 |
 | `main/gamemode` | 13 | 0 | 3 | 16 |
 | `object/parentmodifier` | 11 | 2 | 0 | 13 |
 | `render/ps2graphicsman` | 13 | 0 | 135 | 148 |
@@ -165,6 +168,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uitextscroll` | 10 | 0 | 4 | 14 |
 | `world/streamman` | 10 | 0 | 1 | 11 |
 | `worldpainter/worldpainterman` | 10 | 0 | 8 | 18 |
+| `be/bedbreward` | 9 | 0 | 4 | 13 |
 | `bx/appman` | 9 | 0 | 9 | 18 |
 | `bx/math3d` | 7 | 2 | 6 | 15 |
 | `object/animcombo` | 8 | 1 | 1 | 10 |
@@ -266,12 +270,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/airmotion` | 2 | 0 | 8 | 10 |
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
 | `animation/mdfarchive` | 2 | 0 | 4 | 6 |
-| `be/bedbreward` | 2 | 0 | 11 | 13 |
 | `bx/blockman` | 1 | 1 | 1 | 3 |
 | `bx/bx` | 2 | 0 | 0 | 2 |
 | `camera/race/fromfrontchasealgo` | 2 | 0 | 0 | 2 |
 | `camera/trigger/cameratriggeractions` | 2 | 0 | 0 | 2 |
-| `fe/festatecharsetup` | 2 | 0 | 41 | 43 |
 | `fe/festatedebug` | 2 | 0 | 0 | 2 |
 | `fe/ovstateautosave` | 2 | 0 | 5 | 7 |
 | `input/ps2pad` | 2 | 0 | 5 | 7 |
@@ -1274,7 +1276,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatecharselect` | 1 | 0 | 7 | 8 |
 | `fe/festatecredits` | 1 | 0 | 1 | 2 |
 | `fe/festatenetmainmenu` | 1 | 0 | 87 | 88 |
-| `fe/festateruleselect` | 1 | 0 | 33 | 34 |
 | `fe/ovstatehiscorelist` | 1 | 0 | 0 | 1 |
 | `fe/ovstatenewrecord` | 1 | 0 | 13 | 14 |
 | `fe/ovstatetrophy` | 1 | 0 | 0 | 1 |
@@ -1294,7 +1295,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/playerlights` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjevent` | 1 | 0 | 0 | 1 |
 | `scripter/scriptobjgs` | 1 | 0 | 0 | 1 |
-| `sound/ssxmusic` | 1 | 0 | 39 | 40 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uiicon` | 1 | 0 | 0 | 1 |
 | `ui/uipair` | 1 | 0 | 0 | 1 |
@@ -24722,12 +24722,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bedbreward`
 
-2 matching, 0 partial, 11 not started (13 total)
+9 matching, 0 partial, 4 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBEUserAwards::coutBits(int, unsigned char const *) const` | Matching | 100.00% | 104 |
+| `cBEUserAwards::getNumAwards(int, int) const` | Matching | 100.00% | 24 |
+| `cBEUserAwards::func_0015A768(int) const` | Matching | 100.00% | 16 |
 | `cBERewardDB::cBERewardDB(void)` | Matching | 100.00% | 88 |
+| `cBEUserAwards::getTotalNumAwards(void) const` | Matching | 95.83% | 96 |
+| `cBERewardDB::~cBERewardDB(void)` | Matching | 94.44% | 72 |
+| `cBEUserAwards::setBit(int, unsigned char *) const` | Matching | 93.75% | 64 |
 | `cBEUserAwards::clear` | Matching | 92.86% | 56 |
+| `cBEUserAwards::isBitSet(int, unsigned char const *) const` | Matching | 92.86% | 56 |
 
 ### `be/beintaggression`
 
@@ -24988,7 +24995,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintreward`
 
-71 matching, 1 partial, 29 not started (101 total)
+88 matching, 1 partial, 12 not started (101 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -25028,14 +25035,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBERewardInterface::getPlayList(int, int) const` | Matching | 100.00% | 40 |
 | `cBERewardInterface::getNumOwnedSongs(int, int) const` | Matching | 100.00% | 64 |
 | `cBERewardInterface::getNumSongsInPlayList(int, int) const` | Matching | 100.00% | 64 |
+| `cBERewardInterface::setRadioMode(int, int, int) const` | Matching | 100.00% | 40 |
+| `cBERewardInterface::setOwnedSongList(int, int, unsigned long) const` | Matching | 100.00% | 40 |
+| `cBERewardInterface::setPlayList(int, int, unsigned long) const` | Matching | 100.00% | 40 |
 | `cBERewardInterface::getCollectibleMedalTarget(int, eBEMedalID)` | Matching | 100.00% | 32 |
 | `cBERewardInterface::getChallengesMedalTarget(int, eBEMedalID)` | Matching | 100.00% | 32 |
 | `cBERewardInterface::getEarningsTarget(int)` | Matching | 100.00% | 24 |
 | `cBERewardInterface::getCollectiblesMedal(int, int, int) const` | Matching | 100.00% | 160 |
 | `cBERewardInterface::getBigChallengesMedal(int, int, int) const` | Matching | 100.00% | 160 |
 | `cBERewardInterface::getEarningsMedal(int, int, int) const` | Matching | 100.00% | 128 |
+| `cBERewardInterface::calculateEarningMedal(int, unsigned int) const` | Matching | 100.00% | 40 |
 | `cBERewardInterface::calculateNextCollectiblesLevel(int, int, int) const` | Matching | 100.00% | 216 |
 | `cBERewardInterface::calculateNextBigChallengesLevel(int, int, int) const` | Matching | 100.00% | 216 |
+| `cBERewardInterface::getTotalNumUserAwards(void) const` | Matching | 100.00% | 32 |
+| `cBERewardInterface::awardUserTrophy(int, int, eBEPeakID, eBETrophyID) const` | Matching | 100.00% | 120 |
+| `cBERewardInterface::awardUserCash(int, unsigned int) const` | Matching | 100.00% | 104 |
+| `cBERewardInterface::func_00159C68(int, int) const` | Matching | 100.00% | 104 |
+| `cBERewardInterface::isAwardReceived(int, int, int) const` | Matching | 100.00% | 64 |
 | `cBERewardInterface::buyReward(int, int, int, int, bool) const` | Matching | 99.77% | 176 |
 | `cBERewardInterface::isTrophyOwned(int, int, int, int) const` | Matching | 98.91% | 368 |
 | `cBERewardInterface::buyPoster(int, int, int, bool) const` | Matching | 98.65% | 296 |
@@ -25057,12 +25073,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBERewardInterface::getNumOwnedVideos(int, int) const` | Matching | 95.83% | 96 |
 | `cBERewardInterface::getTrophy(int, int) const` | Matching | 95.00% | 80 |
 | `cBERewardInterface::getTrackMedal(int, int, int, int) const` | Matching | 95.00% | 80 |
+| `cBERewardInterface::getTrackHighScore(int, int, int, int) const` | Matching | 95.00% | 80 |
+| `cBERewardInterface::calculateCollectibleMedal(int, int) const` | Matching | 94.44% | 72 |
+| `cBERewardInterface::calculateBigChallengeMedal(int, int) const` | Matching | 94.44% | 72 |
 | `cBERewardInterface::markRewardOwned(int, char *) const` | Matching | 93.75% | 64 |
 | `cBERewardInterface::func_00157EA0(int, int, int) const` | Matching | 93.75% | 64 |
+| `cBERewardInterface::setBit(int, unsigned char *) const` | Matching | 93.75% | 64 |
 | `cBERewardInterface::getThis` | Partial | 93.00% | 80 |
 | `cBERewardInterface::isRewardOwned(int, char const *) const` | Matching | 92.86% | 56 |
+| `cBERewardInterface::isBitSet(int, unsigned char const *) const` | Matching | 92.86% | 56 |
 | `cBERewardInterface::isBetterMedal(eBEMedalID, eBEMedalID) const` | Matching | 91.67% | 48 |
 | `cBERewardInterface::loadRewards` | Matching | 90.00% | 40 |
+| `cBERewardInterface::getTrackPeakID(int) const` | Matching | 87.50% | 32 |
+| `cBERewardInterface::getUserAwards(void) const` | Matching | 75.00% | 16 |
+| `cBERewardInterface::getAwardedCash(void) const` | Matching | 75.00% | 16 |
 | `cBERewardInterface::getDB` | Matching | 75.00% | 16 |
 
 ### `be/beintsavefile`
@@ -26177,12 +26201,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecharsetup`
 
-2 matching, 0 partial, 41 not started (43 total)
+13 matching, 0 partial, 30 not started (43 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEStateCheatCharSelect::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 104 |
+| `cFEStateCharSetup::onDestroyScreen` | Matching | 100.00% | 48 |
+| `cFEStateUberTrick::cFEStateUberTrick(cUIEngine *, char)` | Matching | 99.64% | 112 |
+| `cFEStateCharSetup::cFEStateCharSetup(cUIEngine *, char)` | Matching | 99.62% | 104 |
 | `cFEStateCheatCharSelect::onWidgetCreate(cUIThing *)` | Matching | 98.85% | 520 |
 | `cFEStateUberTrick::trickVisible(bool)` | Matching | 98.37% | 392 |
+| `cFEStateRiderDetail::cFEStateRiderDetail(cUIEngine *, char)` | Matching | 96.07% | 112 |
+| `cFEStateCheatCharSelect::onCreateScreen` | Matching | 95.77% | 104 |
+| `cFEStateRiderDetail::onPreRender2D` | Matching | 95.00% | 88 |
+| `cFEStateCharSetup::onUpdate` | Matching | 91.67% | 48 |
+| `cFEStateRiderDetail::onUpdate` | Matching | 91.67% | 48 |
+| `cFEStateRiderDetail::onRender2D` | Matching | 87.50% | 32 |
+| `cFEStateCharSetup::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 83.33% | 24 |
 
 ### `fe/festatecredits`
 
@@ -26382,10 +26417,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festaterewards`
 
-70 matching, 0 partial, 50 not started (120 total)
+78 matching, 0 partial, 42 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFEStateRewardGalleryBase::unknownSlot40` | Matching | 100.00% | 200 |
 | `cFEStateRewardGalleryBase::updateAvailableCash` | Matching | 100.00% | 64 |
 | `cFEStateRewardGalleryPosters::cFEStateRewardGalleryPosters(cUIEngine *, char, bool)` | Matching | 100.00% | 112 |
 | `cFEStateRewardGalleryTradingCards::cFEStateRewardGalleryTradingCards(cUIEngine *, char, bool)` | Matching | 100.00% | 104 |
@@ -26398,9 +26434,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateVideoPlayer::onDestroyScreen` | Matching | 100.00% | 56 |
 | `cFEStateVideoPlayer::onRender2D` | Matching | 100.00% | 64 |
 | `cFEStateVideoPlayer::setVideoSourceFiles(char const *, char const *)` | Matching | 100.00% | 80 |
+| `cFEStateVideoPlayer::func_001D25E8` | Matching | 100.00% | 80 |
 | `cFEStateVideoPlayer::func_001D2638` | Matching | 100.00% | 64 |
 | `cFEStateMountainRoom::onUpdate` | Matching | 100.00% | 64 |
 | `cFEStateMountainRoom::func_001D32E0` | Matching | 100.00% | 96 |
+| `cFEStateRewardsRoom::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 192 |
+| `cFEStateMountainRoom::onInputBegin(cUIInput *)` | Matching | 99.97% | 160 |
 | `cFEStateRewardGalleryBase::onCreateScreen` | Matching | 99.78% | 184 |
 | `cFEStateRewardsRoom::onCreateScreen` | Matching | 99.67% | 120 |
 | `cFEStateRewardGalleryBase::showReward` | Matching | 99.64% | 280 |
@@ -26412,7 +26451,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cKeyboardPopup::handleQuickKeyPress(int)` | Matching | 98.51% | 272 |
 | `cFEStateRewardGalleryBase::func_001D0BC8` | Matching | 98.44% | 360 |
 | `cFEStateRewardsRoom::onWidgetCreate(cUIThing *)` | Matching | 98.10% | 464 |
+| `cFEStateTrophyRoom::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.00% | 200 |
+| `cFEStatePeakRoom::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 97.92% | 192 |
 | `cFEStatePreviewReward::cFEStatePreviewReward(cUIEngine *, cUIState *, char)` | Matching | 97.80% | 200 |
+| `cFEStateRewardsRoom::func_001D4F90(int, cUIThing *)` | Matching | 97.38% | 168 |
 | `cFEStateRewardGalleryPosters::allocRewards` | Matching | 97.37% | 152 |
 | `cFEStateRewardGalleryTradingCards::allocRewards` | Matching | 97.37% | 152 |
 | `cFEStateRewardGalleryConceptArts::allocRewards` | Matching | 97.37% | 152 |
@@ -26421,6 +26463,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRewardGalleryCheatChars::allocRewards` | Matching | 97.37% | 152 |
 | `cFEStateMountainRoom::onCreateScreen` | Matching | 97.34% | 256 |
 | `cFEStateRewardGalleryBase::getIconID(char const *)` | Matching | 97.22% | 144 |
+| `cFEStateRewardsRoom::cFEStateRewardsRoom(cUIEngine *, char, int)` | Matching | 97.11% | 152 |
 | `cFEStateRewardGalleryBase::updateArrows` | Matching | 96.88% | 128 |
 | `cFEStateVideoPlayer::onInputBegin(cUIInput *)` | Matching | 96.88% | 128 |
 | `cFEStatePreviewReward::setReward(int, void const *)` | Matching | 96.67% | 120 |
@@ -26472,11 +26515,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festateruleselect`
 
-1 matching, 0 partial, 33 not started (34 total)
+13 matching, 0 partial, 21 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBraggingRightsMenu::findListBoxP(cUIListBox *)` | Matching | 100.00% | 48 |
+| `cBraggingRightsMenu::setEnableFlag(int)` | Matching | 100.00% | 8 |
+| `cFEStateBraggingRights::onGainTransition(bool)` | Matching | 100.00% | 8 |
+| `cFEStateBraggingRights::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.94% | 72 |
+| `cFEStateBraggingRights::handleEvent(int, void *)` | Matching | 99.92% | 48 |
+| `cFEStateBraggingRights::cFEStateBraggingRights(cUIEngine *)` | Matching | 99.69% | 128 |
 | `cFEStateBraggingRights::onWidgetCreate(cUIThing *)` | Matching | 98.94% | 680 |
+| `cBraggingRightsMenu::setConfirmed(bool)` | Matching | 96.43% | 112 |
+| `cBraggingRightsMenu::cBraggingRightsMenu(void)` | Matching | 95.00% | 80 |
+| `cFEStateRuleSelect::onWidgetPair(cUIPair *, unsigned int)` | Matching | 93.12% | 64 |
+| `cFEStateRuleSelect::onGainFocus(cUIState *)` | Matching | 87.50% | 32 |
+| `cBraggingRightsMenu::isItemEnable(int)` | Matching | 87.50% | 32 |
+| `cFEStateBraggingRights::onRender2D` | Matching | 87.50% | 32 |
 
 ### `fe/festatetitle`
 
@@ -29594,7 +29649,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tUnknownMusicStream::func_002B2488` | Matching | 92.86% | 56 |
 | `tUnknownMusicStream::func_002B25C8(SNDREQUESTSTATUS *)` | Matching | 92.86% | 56 |
 | `cMusicSys::func_002B3B88(int)` | Matching | 92.86% | 56 |
-| `cMusicSys::func_002B3C28` | Matching | 92.86% | 56 |
+| `cMusicSys::func_002B3C28(int)` | Matching | 92.86% | 56 |
 | `cMusicSys::func_002B3C60` | Matching | 92.86% | 56 |
 | `cMusicSys::func_002B3CD8` | Matching | 92.86% | 56 |
 | `cMusicSys::func_002B3D48(float)` | Matching | 92.86% | 56 |
@@ -29797,11 +29852,30 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxmusic`
 
-1 matching, 0 partial, 39 not started (40 total)
+19 matching, 1 partial, 20 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cSSXAudio::func_0028D5A0(int)` | Matching | 100.00% | 144 |
+| `cSSXAudio::func_0028D740(int, cRider *)` | Matching | 100.00% | 152 |
+| `cSSXAudio::func_0028D898` | Matching | 100.00% | 8 |
+| `cSSXAudio::func_0028D960` | Matching | 100.00% | 40 |
+| `cSSXAudio::func_0028E068` | Matching | 100.00% | 32 |
 | `cSSXAudio::func_0028E888` | Matching | 100.00% | 56 |
+| `cSSXAudio::func_0028F678(bool)` | Matching | 100.00% | 136 |
+| `cSSXAudio::func_0028F730` | Matching | 100.00% | 56 |
+| `cSSXAudio::func_0028F140(int)` | Matching | 99.79% | 192 |
+| `cSSXAudio::func_0028D7D8(cRider *)` | Matching | 97.92% | 192 |
+| `cSSXAudio::func_0028F3C8(int)` | Matching | 97.68% | 176 |
+| `cSSXAudio::func_0028F328(int)` | Matching | 97.45% | 160 |
+| `cSSXAudio::func_0028F5B8` | Partial | 97.40% | 192 |
+| `cSSXAudio::func_0028F2C0` | Matching | 96.15% | 104 |
+| `cSSXAudio::func_0028F558(int)` | Matching | 95.83% | 96 |
+| `cSSXAudio::func_0028FA98(float)` | Matching | 94.44% | 72 |
+| `cSSXAudio::func_0028F520` | Matching | 92.86% | 56 |
+| `cSSXAudio::func_0028F700` | Matching | 91.58% | 48 |
+| `cSSXAudio::func_0028DEF0(int)` | Matching | 83.33% | 24 |
+| `cSSXAudio::func_0028DF08` | Matching | 75.00% | 16 |
 
 ### `sound/streamsys`
 
