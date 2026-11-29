@@ -114,6 +114,8 @@ public:
     virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts);
 
     void BANKMONITOR_Pause();
+    void BANKMONITOR_Resume();
+    void BANKMONITOR_CameraChange(); // clears the instances' last distances
     void BANKMONITOR_StopHandle(int handle, float fadeTime, eMonitorType type);
     int FindFreeInstance(int which);
     cBankMonitorInstance* BANKMONITOR_GetHandle(int handle, eMonitorType type);

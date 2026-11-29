@@ -437,7 +437,7 @@ void cBankMonitor::BANKMONITOR_Pause()
 }
 #endif
 
-INCLUDE_ASM("sound/bankmonitor", func_002AD300);
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Resume__12cBankMonitor);
 
 INCLUDE_ASM("sound/bankmonitor", func_002AD358);
 

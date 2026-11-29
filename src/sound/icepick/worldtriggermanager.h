@@ -119,6 +119,7 @@ public:
     void Reset();
     void Update();
     void StopAllTriggers();
+    void TouchAllUsed();
     void ResetStates();
     bool AdvancedTriggerToString(int type, char* text);
     bool SyncToAnimationTrigger(int type);
