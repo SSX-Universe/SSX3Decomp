@@ -16,6 +16,12 @@ INCLUDE_ASM("main/aivisualeffectsmenu", _$_14cAvalancheMenu);
 INCLUDE_ASM("main/aivisualeffectsmenu", func_00250CB0);
 
 INCLUDE_ASM("main/aivisualeffectsmenu", onGainFocus__14cAvalancheMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cAvalancheMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
 INCLUDE_ASM("main/aivisualeffectsmenu", onLoseFocus__14cAvalancheMenu);
 #ifdef SKIP_ASM

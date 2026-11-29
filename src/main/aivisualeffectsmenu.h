@@ -4,7 +4,7 @@
 #include "common.h"
 #include "util/menu.h"
 
-// The avalanche debug menu (PSP name). Only the methods used by decompiled code are declared.
+// The avalanche page of the AI visual effects debug menu. Only the members used by decompiled code are declared.
 class cAvalancheMenu : public cMenu {
 public:
     virtual ~cAvalancheMenu();
